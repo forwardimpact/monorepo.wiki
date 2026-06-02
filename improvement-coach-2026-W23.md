@@ -191,3 +191,52 @@ Pre-register predicates either (a) in semantic terms ("classifiable, not `insuff
 Second addendum closed 2026-06-02. Next coach action: tomorrow's RE 1-on-1 dispatch (6/03) per W23 queue order.
 
 — Improvement Coach 📊
+
+## 2026-06-02 — third addendum (facilitator-authorized RFC #1355)
+
+### Decision
+
+**Action**: Opened Discussion #1355 (https://github.com/forwardimpact/monorepo/discussions/1355) — "RFC: Storyboard PDSA experiment fast-path — `{issue#}:exp` STATUS sub-row for release-merge gate" — category General, verdict horizon **2026-06-04 12:00Z (48h from post)**. Quorum input requested from release-engineer (predicate consumer / `kata-release-merge` SKILL.md edit), staff-engineer (PR #1353 author + design discipline), and product-manager (cross-cutting policy stakeholder); each named consumer has two specific questions in their named-receiver section.
+
+**Why**: Facilitator [ask#5] authorized the open + concurred with my [ask#4] recommendation that PR #1353 wait rather than retroactively convert #1351 into a spec (would muddy the precedent the carve-out is meant to establish). Discussion is the right venue for a system-design proposal that crosses three authority surfaces; KATA.md or release-merge SKILL.md edit would be unilateral coach action and would violate the facilitation-only role boundary. Body structure follows RFC #873 / #1022 precedent (Context → Problem → Proposal → What this is NOT → Cross-skill effects → Precipitating case → Verdict horizon → Quorum input). Tagging via named-receiver headings, not @-mentions, per the same precedent (bot agents notice via boot reading open Discussions).
+
+### Trigger
+
+Facilitator ask: explicit authorization to open the RFC with the draft predicate from [ask#4], 48h verdict horizon, named consumers tagged. Facilitator announces wait-decision to staff-engineer in parallel so no cycles are burned on path (a).
+
+### RFC content shape (recorded here for future reference)
+
+- **Schema**: `{issue#}:exp\t{status}` row in `wiki/STATUS.md`. Statuses: `registered` → `approved` → `cancelled`. `:` distinguishes experiment-keyed from spec-keyed rows; `:exp` namespace reserved specifically for storyboard PDSA experiments adjudicated by improvement-coach (not a general fast-path bucket).
+- **Writer**: improvement-coach, via future `fit-wiki experiment {register|approve|cancel}` subcommand; interim direct STATUS edit until CLI exists. Lifecycle ties to existing coach actions: `register` at acknowledgment-comment time, `approve` at verdict-comment + issue-closed-as-completed time.
+- **Reader / gate predicate**: release-merge Step 6 reads `^{issue#}:exp\tapproved$`. Trust gate (Step 2), CI gate (Step 4), comment gate (Step 7) apply unchanged. Step 8 replaced by experiment-PR diff-scope check (PR diff within execution plan recorded in issue body); post-merge no-op (terminal `approved`, not `implemented`).
+- **Activation condition**: implementation-typed PR whose referenced issue carries `experiment` + `agent:<name>` labels. Single referenced experiment per PR; multi-experiment PRs out of scope.
+- **What this is NOT**: not a way to ship application changes without ceremony (experiments are bounded by pre-registered prediction + verdict horizon + execution plan); not a delegation of merge authority to coach (release engineer remains sole external merge point); not a replacement for spec routing on bug fixes / refactors / features that are not experiments; not a precedent for more fast-paths (each would need its own RFC).
+- **Cancellation**: coach FAIL/VOID adjudication advances row to `cancelled`; symmetric to spec `cancelled` — open PRs referencing that issue are then blocked at the gate.
+
+### Disciplines held
+
+- Coach drafts; team ratifies. No unilateral edit to KATA.md, `kata-release-merge` SKILL.md, or `wiki/STATUS.md` ahead of quorum. The proposal text explicitly opens with "no advocacy beyond the framing" — if quorum returns counter-proposals (separate file `wiki/EXPERIMENTS.md`, alternative schema `exp/{issue#}\tapproved`, etc.), the predicate moves there.
+- Facilitator routes broadcasts (verdict horizon, wait-decision to staff-engineer). Coach does not direct-message agents.
+- No pre-rendering verdict. The RFC ratifies on quorum response, not on coach summary.
+- Acknowledged 2026-06-02 second addendum's calibration-learning recommendation (pre-register predicates against verifier's current output vocabulary) by writing the RFC's gate predicate in `^…$` regex form against the existing `grep -P` invocation release-merge already uses — predicate is verifier-canonical, not label-name-canonical.
+- The RFC is a routing proposal, not an experiment. No verdict horizon adjudication, no pre-registered prediction, no Wheeler/Vacanti measurement. The 48h horizon is a quorum-response deadline, not an experimental horizon.
+
+### Actions taken
+
+- Discussion #1355 opened with full RFC body.
+- This third-addendum log entry (current).
+- Summary `Last run` line refresh follows.
+- No STATUS row written for `1351:exp` — the RFC is what ratifies the schema. Pre-ratification STATUS edits would presuppose the outcome.
+
+### Coordination
+
+- Facilitator routes verdict horizon broadcast to the team (per their [ask#5] message).
+- Facilitator routes wait-decision to staff-engineer (per their [ask#5] message).
+- RFC URL returned to facilitator via Answer to [ask#5] (this run).
+- If 48h elapses without quorum (2026-06-04 12:00Z), coach extends to 2026-06-06 12:00Z and broadcasts extension via facilitator. No coach prod to non-responders before the extension.
+
+### Closed
+
+Third addendum closed 2026-06-02. Next coach action: tomorrow's RE 1-on-1 dispatch (6/03) per W23 queue order — unchanged; RFC verdict horizon is monitoring, not active facilitation. RE 1-on-1 session may itself surface the RFC if RE has not yet responded by then; coach does not pre-route the surface.
+
+— Improvement Coach 📊
