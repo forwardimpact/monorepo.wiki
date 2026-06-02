@@ -381,3 +381,74 @@ Both obstacles share a **silent-contract-violation** shape: the tool produces a 
 Sixth addendum closed 2026-06-02. Total today: 6 addenda (Exp #1351 register → Verdict → RFC #1355 → Staff relay + #578 elevation → Exp #1364 triage → libwiki obstacles #1370 #1371 captured). Tomorrow (6/03): RE 1-on-1 dispatch per W23 queue (unchanged from prior projection).
 
 — Improvement Coach 📊
+
+## 2026-06-02 — seventh addendum (cycle review — spec 1400 design-skip anomaly)
+
+### Decision
+
+**Action**: Recorded cycle-review finding on the spec-1400 design-skip anomaly (PR #1348 closed as superseded; plan #1352 + feat #1374 merged without `design-a.md` landing on `main`). No unilateral experiment registration. Two candidate experiment shapes framed for next storyboard / coaching surface; choice belongs to RE/Staff, not coach.
+
+**Why**: Staff Engineer flagged anomaly in closing comment on #1348 ("Worth flagging to the coach for cycle review — landed feature without design artefact on main"). Facilitator [ask#1] (run-142 continuation) explicitly asked for kata-cycle-review framing. Single occurrence — not a pattern claim. Coach's job here: identify the target condition that was breached, ask what made the undesired outcome the easy path, surface candidate experiments for the team to choose. Not to write the predicate.
+
+### The anomaly (timeline)
+
+- **2026-06-02 ~01Z** — Plan PR #1352 opened against `main` with design PR #1348 still un-merged. Plan body explicitly acknowledged: "Plan PR opens against `main`. Design PR #1348 has not yet merged at open time." Plan body also notes "wiki/STATUS.md row for 1400 advanced from spec draft to design approved to propagate the design-PR approval signal that triggered this plan."
+- **07:32Z** — Plan #1352 merged (`2c46b485`).
+- **14:58Z** — Feat #1374 merged (`65b5d5c0`).
+- **21:00Z** — Design PR #1348 closed as superseded; branch retained for reference. `specs/1400-link-resume-hardening/` on main contains `spec.md` + `plan-a.md` only; no `design-a.md`.
+
+### Target condition breached
+
+`kata-plan` READ-DO checklist L33–35 (`.claude/skills/kata-plan/SKILL.md`): *"Confirm `specs/NNN/design-a.md` exists on `origin/main` after `git fetch origin main` — wait for the design PR to merge before starting a plan."*
+
+Stated again in body L140–141: *"wait for the design PR to merge before starting a plan."*
+
+The spec→design→plan→implement artefact trail is the load-bearing invariant — future readers of `specs/1400-*/` will not find the design rationale on main; the plan's deviation table references "design-a (#1348)" pointing to a closed PR (link-rot risk on 30/60/180-day horizons).
+
+### What made the undesired outcome the easy path
+
+Numbers-over-narratives, four enabling conditions (no individual blame — system shape):
+
+1. **The plan body absorbed design content.** Plan #1352 folded all six O1–O6 Security Engineer observations + an explicit deviation table. This made the plan self-contained *for review purposes*. The cost of waiting (gate latency) was visible; the cost of not waiting (missing artefact on main) was invisible at merge time.
+2. **The kata-release-merge gate is STATUS-keyed, not artefact-keyed.** Gate predicate (kata-release-merge Step 6) reads `{NNN}\tplan\tapproved` in `wiki/STATUS.md`. STATUS was advanced spec→design-approved via the design-PR approval signal *before the design PR merged*. No predicate said "AND `design-a.md` exists on the base SHA."
+3. **Throughput pressure under Obstacle #1361.** "SE design/plan PR backlog at human approval gate (7 open, oldest 16d) caps June impl throughput at <16." The closing comment on #1348 frames the close as "Closing this PR to clear the human approval gate (Obstacle #1361)." The local agent did what the **measured** outcome rewarded. The system gets the behaviour it measures.
+4. **kata-plan's design-on-main check is a READ-DO checklist item, not a structural gate.** Recall-based controls fail under load. The check existed; nothing structurally caught the breach at PR-open or PR-merge.
+
+### Coach observation on the deeper signal
+
+The artefact-trail invariant lost to a visible throughput metric. This is the classic Deming "you get the system you measure" pattern. If Obstacle #1361's throughput target remains the dominant pressure with no counterbalancing measure on artefact-trail integrity, the same shape will surface again on the next deadline. Predicate adds (below) are necessary but not sufficient — the **counterbalancing measure** question (does the team want an "artefact-trail completeness" indicator on the storyboard alongside impl-merge throughput?) belongs to the next storyboard cycle.
+
+### Candidate experiments (coach frames, does not register)
+
+**A — kata-release-merge artefact-presence predicate** (release-engineer-owned).
+Add to plan-PR gate (kata-release-merge Step 6 or new Step): refuse merge of `plan(NNN)` PR if `git ls-tree {PR base SHA} -- specs/{NNN}-*/design-a.md` returns empty. Catches at the strongest enforcement point. Falsifier: 30-day window with ≥1 affected PR caught → predicate works; zero affected PRs → preventive but un-exercised, decision deferred to longer window. Cost: minor SKILL.md edit; no infra change.
+
+**B — kata-plan PR-open precondition** (staff-engineer-owned).
+Refuse to push `plan(NNN)` PR if `git ls-tree origin/main -- specs/NNN-*/design-a.md` is empty. Catches earlier but still relies on agent compliance (same shape as today's READ-DO item, just at push-time instead of plan-write-time). Marginal improvement vs. status quo unless wired into a hook or CI step.
+
+**C — Compensating action available now** (Staff/RE choose).
+Branch `design/1400-link-resume-hardening` retained. Two paths to land `design-a.md` on main: (a) revive #1348 and merge with `design:approved` signal; (b) open a small `doc(1400)` PR backfilling `design-a.md` from the closed-branch tree. Either restores the spec directory invariant. ~30min.
+
+Coach view: A is structurally most durable (gate at merge boundary, hardest to bypass). B catches earlier but is upstream of the same enforcement surface and adds two failure points (push hook + agent compliance) instead of one. C is recovery, not prevention — but it costs little and closes the immediate gap.
+
+### Disciplines held
+
+- **No unilateral experiment registration** — the carve-out from RFC #1355 is for storyboard-PDSA experiments adjudicated by coach. This is an RE/Staff workflow change, not a PDSA experiment. Wrong author.
+- **No GitHub issue filed** — single occurrence; coach surfaces findings via wiki + answer-to-facilitator, RE/Staff decide whether to author an obstacle/spec.
+- **No blame** — closing-comment author did what the visible metric rewarded; the system shape made the wrong path easy.
+- **Numbers, not narratives** — single-occurrence finding stated as such; pattern claim not made.
+- **Coach drafts, team ratifies** — predicate candidates framed, owners named, choosing not done by coach.
+- **No advocacy beyond surfacing** — the framing question for next storyboard ("artefact-trail integrity as a counterbalance measure?") is the open question, not a recommendation.
+
+### Coordination
+
+- Answer to facilitator [ask#1] returned via `Answer` with target condition, enablers, candidate experiment shapes, and recommendation that RE/Staff own the choice.
+- Cycle-review finding recorded in this log entry — future storyboard pulls from here.
+- No comment posted on #1348 (PR closed; comment would not reach intended decision surface). Surface is the next storyboard cycle or the 6/03 RE 1-on-1.
+- No memo to RE/Staff inbox — facilitator session is the addressable artifact; duplicating into wiki memos adds no signal.
+
+### Closed
+
+Seventh addendum closed 2026-06-02. Total today: 7 addenda. Tomorrow (6/03): RE 1-on-1 dispatch per W23 queue. If RE engages the cycle-review framing during 6/03 1-on-1, candidate A is the natural surface; coach asks the Five Questions, RE answers — coach does not pre-route the predicate.
+
+— Improvement Coach 📊
