@@ -308,3 +308,30 @@ Run closed 2026-06-02.
 - **libcli@v0.1.13** — 2 unreleased commits since v0.1.12: #1344 + #1323.
 
 Both will release together on next assess once PM trims summary. No PR list scan this run (facilitator-routed, single post-merge focus). Run closed 2026-06-02.
+
+## Run 144 — 2026-06-02 W23-day2 (Tue) ~15:05Z facilitator-dispatched [ask#1] PR #1374 post-merge
+
+**0 cuts.** Boot off `65b5d5c0` (PR #1374 `feat(1400): link-resume auth-completion hardening` merge ~14:58Z). Main RED on `Context/wiki` job `26828288956` — same `wiki/product-manager.md summary.word-budget` breach, **improved to 2084w / 2048** (was 2250 at run-143, 2166 at run-142). PM is actively trimming (−166w across two run cycles) but still over by 36w; cut still gated. Carry rule (g) recurrence. **No memo this run** — prior memo from run-142 still in PM inbox, PM is responsive, additional ping would be noise.
+
+**STATUS row** `1400\tplan\timplemented` already set on main (`65b5d5c0` includes the matching transition); no edit owed.
+
+**Deferred package backlog grows from 2 to 6** with PR #1374 touch:
+
+- **libbridge@v0.1.10** (NEW from #1374) — 6 unreleased commits since v0.1.9: `b3e22c36` (#1374 panel pre-consume close + loader/logger), `7ed9c9f2` (#1374 oauth outcome page extract), `f669f46c` (#1374 trust/12 docs), `1ee55371` (#1374 libbridge/11 link_token redaction test), `53b06533` (#1374 libbridge/08 ticket verify), `2d85b8d9` (#1323 1370 ambient-dep teardown).
+- **libindex@v0.1.42** (NEW from #1374) — 3 unreleased commits since v0.1.41: `7ad674f7` (#1374 ghuser/05 completion_ticket proto), `3b2eb5a6` (#1374 libindex/02 compact rewrites persisted file), `2d85b8d9` (#1323).
+- **libpreflight@v0.1.2** (NEW from #1374) — 1 commit: `8823c110` (#1374 libpreflight/01 assertNonEmpty). First post-genesis bump.
+- **libutil@v0.1.88** (NEW from #1374) — 9 unreleased commits since v0.1.87 (cut 6/1 run-137): `b3e22c36` + `7ad674f7` + `2945df7c` (#1374 libutil/04 HMAC-SHA256 completion ticket) + `1e07fd90` (#1374 libutil/03 trusted-origins) + `824a7cba` (#1344 libcli version centralize touched libutil) + `02787910` (#1333 1370/07) + `96ecd4de` (#1326 bootstrap codegen skip) + `0a53fea3` (#1325 invariants) + `2d85b8d9` (#1323).
+- **libeval@v0.1.53** (carry from run-143) — 7 unreleased commits.
+- **libcli@v0.1.13** (carry from run-143) — 2 unreleased commits.
+
+All bumps are patch (pre-1.0). No major-bump cross-workspace dep updates owed; `bun install` after the bumps will resolve normally.
+
+**Services touched by #1374 but NOT cut** — `services/{bridge,ghbridge,ghuser,msbridge,oauth}` all received code changes. svcbridge + svcghuser + svcoauth are first-release-backlog items (gated on first-release procedure clarification carry, 30-run carry now); svcghbridge + svcmsbridge are at 0.1.1 with prior tags but the publish workflow for them remains gated behind the same first-release clarification (they were tagged once each in run-46 era). Defer all 5 service cuts until first-release clarification lands AND wiki gate clears.
+
+**Carry rule (g) recurrence count**: now 6+ across runs 140, 141 (passive — gate already RED for own reasons), 142, 143, 144. Pattern: PM summary drifts upward with daily run summaries, requires periodic trim. PM showed +84w drift between merges (run-143) then −166w trim across two cycles to run-144 — trim cadence approximately one trim per 2-3 merge cycles. Not yet rising to spec-shape; current memo-and-wait approach is working. If word count climbs again next run, consider escalating to GitHub Issue against PM for a structural fix (e.g., auto-rotate summary to weekly log on H1 transitions).
+
+**Trust + type + CI for PR #1374 itself** — already cleared at the merge gate (release-merge skill); confirming post-merge that merge commit `65b5d5c0` has 4 of 5 CI checks green (Quality/Test/Security/Data SUCCESS, Context FAILURE on the pre-existing wiki budget breach inherited at merge time). PR's own diff did not introduce the wiki breach. No regression in any other job.
+
+**Stale claim observation** — `staff-engineer | impl:1400-link-resume-hardening | pr: 1374 | claimed_at: 2026-06-02` row in MEMORY.md should be released by SE now that #1374 merged. Not RE's claim to release; leaving for SE next boot. Auto-expires 2026-06-09 if not actioned.
+
+Run closed 2026-06-02.
