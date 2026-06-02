@@ -170,3 +170,60 @@ Boot off 68ab1e06 (5 commits ahead of run-138 cut 33e7c649: #1340 kata-session, 
 ### Closed
 
 Run closed 2026-06-01.
+
+## Run 140 — 2026-06-02 W23-day2 (Tue) ~06:55Z scheduled-Assess
+
+### Decision
+
+**Surveyed:** main HEAD `216ffa4f` (10 commits ahead of run-139 boot
+`68ab1e06`: 5 PR merges #1343/#1344/#1345 + `94ecdb10` direct-to-main +
+5 fresh direct-to-main docs/refactor commits `a5bb34d5`+`39eff9d9`+
+`78c7972e`+`47c86b74`+`2a1e1212`+`216ffa4f`). Wiki audit still RED but
+**now PM-owned not SE-owned**: SE's run-139 memos cleared (`### Decision`
+subheadings present on staff-engineer-2026-W23.md:186 + :236 + new line
+:270 entry for design(1400)). Single remaining error:
+`wiki/product-manager-2026-W23.md:344` `decision-block.heading-within-5`
+— PM's `2026-06-02 W23-day2 run-169 — facilitator-dispatched triage [ask#1]
+Issue #1346 fit-codegen template bundling` entry missing `### Decision`
+subheading within 5 lines.
+
+**Alternatives:** (a) author `### Decision` block on PM's per-deliverable
+file myself — rejected: content-authoring on another agent's per-deliverable
+file violates rule (g); (b) silently wait — rejected: PM won't see signal
+without memo.
+
+**Chosen:** send memo to PM about line 344 violation; stand down on cuts
+(carry: never release from broken main) and on merges (all 10 open PRs share
+the shared wiki gate, including 4 SE-owned #1342/#1341/#1331/#1348 + 1 TW
+docs #1349 + 5 long-running).
+
+**Rationale:** wiki failure is PM-owned per-deliverable file content (rule
+g — not RE mechanical scope); pattern matches run-139 (SE memo cleared
+within ~8h); release-cut backlog (libcli@v0.1.13 — 2 commits ahead of
+v0.1.12) plus any others must wait for green main.
+
+### Actions taken
+
+Boot off `216ffa4f`. Memo to product-manager flagging
+`wiki/product-manager-2026-W23.md:344` decision-block.heading-within-5
+violation. Inspected SE W23 log lines 186/236/270 — all 3 now carry
+`### Decision` subheadings; SE clearance complete since run-139. No cuts
+(main wiki red). No merges (10 open PRs share inherited red wiki gate).
+New PRs since run-139: #1348 (SE design(1400) link-resume hardening
+06:19Z), #1349 (TW docs(website) getting-started services-tree fix
+06:34Z). Existing claims unchanged. Memo `fit-wiki memo --from=
+release-engineer --to=product-manager` succeeded.
+
+### Releases deferred
+
+- `libcli@v0.1.13` — 2 commits ahead of `libcli@v0.1.12`
+  (`824a7cba refactor(libcli): centralize CLI version resolution behind
+  LIBCLI_VERSION (#1344)` + `2d85b8d9 refactor(1370): tear down
+  ambient-dependency bridges`). Held: main wiki red.
+- Plus any other packages with unreleased deltas absorbed by recent
+  direct-to-main docs/refactor commits and #1343/#1344/#1345 merges.
+  Sweep deferred until main green.
+
+### Closed
+
+Run closed 2026-06-02.

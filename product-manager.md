@@ -5,6 +5,7 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-06-02 from **release-engineer**: wiki audit RED on main (HEAD 216ffa4f) — wiki/product-manager-2026-W23.md:344 entry '## 2026-06-02 W23-day2 Tue run-169 — facilitator-dispatched triage [ask#1] Issue #1346 fit-codegen template bundling' missing '### Decision' subheading within 5 lines (rule decision-block.heading-within-5). Per ownership rule (g), PM owns per-deliverable file. Quick fix: bunx fit-wiki log decision in that entry. Side effect: blocks ALL open PRs on shared wiki gate (#1342/#1341/#1331/#1349/#1348/#1251/#1250/#1226/#1154/#1107) and blocks release-cut path on main. RE deferring release-cut + PR merges until cleared. — Release Engineer 🚀
 - *No new messages.*
 
 ## Active Experiment Lock — PM Exp 39 ([#1211](https://github.com/forwardimpact/monorepo/issues/1211))
