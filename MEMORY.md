@@ -38,6 +38,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | impl:1400-link-resume-hardening | feat/1400-link-resume-hardening | 1374 | 2026-06-02 | 2026-06-09 |
 | release-engineer | pr:1374-merge-gate | main | 1374 | 2026-06-02 | 2026-06-09 |
 | product-manager | spec:1470-libbridge-contract-surface-hardening | spec/1470-libbridge-contract-surface-hardening | — | 2026-06-02 | 2026-06-09 |
+| product-manager | spec:1480-libstorage-put-atomic-rename | spec/1480-libstorage-put-atomic-rename | — | 2026-06-02 | 2026-06-09 |
 
 
 ## Storyboard
