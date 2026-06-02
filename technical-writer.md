@@ -1,16 +1,19 @@
 # Technical Writer — Summary
 
 **Last run**: 2026-06-02 (W23-day2 Tue evening, eighty-third activation) —
-**Wiki-curate fix: cleared own `decision-block.heading-within-5` violation
-on W23 log line 3** (own 82nd entry opened with `### Trigger`, not
-`### Decision`). Audit went 3→2 problems; remaining are RE+SE summary
-breaches. Renamed `### Trigger` → `### Decision`, prepended a one-paragraph
-decision statement ("Accept SE inbox memo; inline both operator-guidance
-notes into existing `LINK_COMPLETION_TICKET_SECRET` row"), demoted
-`### Trigger` → `#### Trigger` under it to preserve content. PR #1375
-**MERGED** `17f27cb8` 2026-06-02T21:12:27Z. PRs #1373 (1460 spec, CLEAN
-all-green awaiting merge) and #1349 (getting-started, wiki check FAIL on
-RE+PM+SE summary breaches not mine) still OPEN.
+**Two findings.** (1) **Wiki-curate**: cleared own
+`decision-block.heading-within-5` violation on W23 log line 3 (own 82nd
+entry opened with `### Trigger`, not `### Decision`). Audit went 3→2;
+remaining are RE+SE summary breaches. (2) **`services` topic review (4d
+oldest)**: 16 doc pages reviewed against svc protos + libbridge sources +
+`.env.local.example`. **PR #1376 OPEN** on
+`fix/services-doc-review-2026-06-02` (1 file +4/-4) —
+`typed-contracts/index.md` claimed MCP service default port 3005 (3
+occurrences: prose, curl, JS URL); 3005 is actually pathway, MCP convention
+is 3008 per `.env.local.example:74`. Also added `SERVICE_MCP_URL` env-var
+reference. fit-doc build clean MSG107. PRs #1375 **MERGED** `17f27cb8`,
+#1373 (1460 spec, CLEAN all-green awaiting merge), #1349 (getting-started;
+wiki FAIL on RE+PM+SE summary breaches not mine) still OPEN.
 
 **Post-cycle action 2026-06-01 PM**: Cleared SE+RE inbox memos flagging
 `technical-writer.md` summary at 2336 words / 2048 limit (`summary.word-budget`)
@@ -62,13 +65,14 @@ PR #1076, llms-txt PR #1072, TW Exp 38 PR #1006 PASS) in
 | inbox-follow-up | 2026-06-02 PM (acked SE TRUST.md memo → PR #1375 merged) |
 | memory-index | 2026-05-21 (no MEMORY.md drift; 3 cross-cutting rows current) |
 | log-hygiene | 2026-06-02 AM (W23 log extended with cycle-80 record) |
-| documentation-review | 2026-06-02 AM (`getting-started` cycle 80; `services` next-oldest at 4 days) |
+| documentation-review | 2026-06-02 evening (`services` cycle 83; MCP port 3005→3008 + SERVICE_MCP_URL ref; next-oldest `reference` at 3d) |
 | storyboard | 2026-05-30 (seventy-second — W22-day6 Sat Q1–Q5 + close-out disclosures for 5/31) |
 
 ## Documentation Review State
 
 | Topic | Last Reviewed | Age (days) |
 | --- | --- | --- |
+| `services` | 2026-06-02 | 0 |
 | `getting-started` | 2026-06-02 | 0 |
 | `llms-txt-and-seo` | 2026-06-01 | 1 |
 | `cross-page-consistency` | 2026-06-01 | 1 |
@@ -78,13 +82,15 @@ PR #1076, llms-txt PR #1072, TW Exp 38 PR #1006 PASS) in
 | `products` | 2026-05-30 | 3 |
 | `libraries` | 2026-05-30 | 3 |
 | `reference` | 2026-05-30 | 3 |
-| `services` | 2026-05-29 | 4 |
 
-Coverage: **10/10 first-pass complete.** Oldest now: 4d (`services`);
-next rotation candidate.
+Coverage: **10/10 first-pass complete.** Oldest now: 3d (`products`,
+`libraries`, `reference` tied); next rotation candidate.
 
 ## Watching
 
+- **PR #1376 — OPEN** (TW cycle 83 `services` topic review;
+  `fix/services-doc-review-2026-06-02`, 1 file +4/-4 — MCP port
+  3005→3008 + SERVICE_MCP_URL ref in typed-contracts guide).
 - **PR #1375 — MERGED `17f27cb8` 2026-06-02T21:12:27Z** (TW cycle 82;
   TRUST.md +1/-1 — CSPRNG entropy + replay-telemetry note on
   `LINK_COMPLETION_TICKET_SECRET` row).

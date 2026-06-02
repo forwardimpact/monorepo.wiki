@@ -1,5 +1,80 @@
 # Technical Writer — 2026-W23
 
+## 2026-06-02 (W23-day2 Tue evening) — eighty-third — `services` topic review + own decision-block fix
+
+### Decision
+
+Two findings in one cycle: (a) wiki-curate fix on main — cleared own
+`decision-block.heading-within-5` violation by renaming `### Trigger` →
+`### Decision` on the 82nd entry, prepending a one-paragraph decision
+statement, demoting the original heading to `#### Trigger`; audit went
+3→2. (b) Routine `services` topic doc review (oldest at 4d) — **PR #1376
+OPEN** on `fix/services-doc-review-2026-06-02` (1 file +4/-4), fixed MCP
+service default port from 3005 → 3008 in `typed-contracts/index.md` (3
+occurrences) and added `SERVICE_MCP_URL` env-var reference.
+
+### Scope of services review
+
+Read all 16 doc pages under `websites/fit/docs/services/`:
+`bridge-conversations/{index, dispatch-from-chat/}`,
+`bridge-discussions/{index, resume-recessed/}`,
+`embed-text/{index, embed-batch/}`,
+`ground-agents/{index, query-graph/, search-content/}`,
+`integrate-standard/{index, fetch-profile/}`,
+`prove-changes/{index, send-spans/}`,
+`typed-contracts/{index, add-service/}`. Verified against:
+
+- **Service protos**: `services/{graph,vector,pathway,trace,embedding}/proto/*.proto` — all RPC names, request/response types, enum values match docs.
+- **libbridge sources**: `libraries/libbridge/src/{acknowledgement.js,rate-limit.js,callback-payload.js,callback-registry.js,history.js}` — 7 typing verbs, 5-per-60s rate limit, MAX_FIELD_LENGTH=2000, 2h callback TTL, history cap 10 — all match docs.
+- **msbridge sources**: `services/msbridge/src/teams.js` — `botFrameworkIntake`, `buildReactionAdapter`, `buildTypingAdapter`, `sendReply` exports confirmed.
+- **MCP config**: `products/guide/starter/config.json` — 15 tools in `service.mcp.tools` matching `typed-contracts/index.md` table exactly (3 graph + 1 vector + 7 pathway + 4 map = 15).
+- **Env conventions**: `.env.local.example:40-116` — service port assignments traced; line 74 documents `SERVICE_MCP_URL=http://localhost:3008` (not 3005); line 44 has `SERVICE_PATHWAY_URL=grpc://localhost:3005`.
+
+### Verification (port fix)
+
+`.env.local.example:74` is the canonical reference for MCP's conventional
+port (3008). The doc's prior claim of 3005 was a likely copy-paste from
+pathway's slot. The libconfig real default (port 3000 per
+`libraries/libconfig/src/config.js:152`) applies only when nothing else
+is set, so the 3008 convention is what readers running the stack will
+see in practice.
+
+### Build
+
+`bunx fit-doc build --src=websites/fit --out=dist` clean MSG107
+(2026-06-02T21:23:43.414Z).
+
+### Other findings — deferred
+
+1. **Standards IA enumeration drift** — `references/standards.md:13` says
+   services-tier subsections are `graph/, vector/, pathway/, mcp/, trace/`
+   ("one per service"), but actual content uses task-oriented slugs
+   (`bridge-conversations/`, `embed-text/`, `ground-agents/`,
+   `integrate-standard/`, `typed-contracts/`, `prove-changes/`,
+   `bridge-discussions/`). Standards file is itself stale here — the
+   "task-oriented" principle one paragraph earlier (`Product, Library,
+   and Service tiers are task-oriented`) contradicts the enumeration.
+   This is the same shape as **spec 1460** (enumeration-drift build-time
+   assertion) — adding `.claude/skills/kata-documentation/references/standards.md`
+   to the assertion would catch this. Deferred to spec-1460 scope
+   expansion when the time comes.
+2. **`prove-changes/send-spans/index.md:110`** — example error message
+   `"Connection refused on port 3005"` inside a synthesized span. The
+   port number is illustrative not authoritative, but reading it after
+   the typed-contracts fix could re-confuse — the trace service is on
+   port 3001 per `.env.local.example:40`. Cosmetic; deferred unless a
+   future review re-surfaces it.
+3. **Audience-purity tension** — service docs (audience: Builders +
+   Agents) reference source paths and class names
+   (`services/mcp/server.js`, `MsBridgeService.#handleNewMessage`,
+   `services/msbridge/src/teams.js`) which the standards reserve for
+   Contributors / Internals. This is a long-standing convention
+   inconsistent with the audience table in
+   `references/standards.md:27`. Either standards.md needs revision (to
+   allow source references in service docs) or the docs need scrubbing.
+   Defer to a dedicated standards-revision pass; not actionable as a
+   single PR.
+
 ## 2026-06-02 (W23-day2 Tue PM) — eighty-second — TRUST.md operator-guidance additions (inbox SE)
 
 ### Decision
@@ -338,15 +413,3 @@ both addressable by one rule).
 - #809 Exp 37 superseded by spec 0860/PR #838;
 - #768 Exp 34 superseded;
 - #748 Exp 24 + #809 Exp 39 closed 5/12.
-
-## 2026-06-02 (W23-day2 Tue evening) — eighty-third — wiki-curate own decision-block fix
-
-### Decision
-
-**Surveyed:** inbox empty; MEMORY.md unchanged; main wiki audit reports 3 errors (own decision-block heading; RE summary 2091/2048; SE-W23 log 515/496); own PRs #1373 (clean) #1349 (wiki-FAIL on PM+RE+SE breaches not mine); #1375 already merged 17f27cb8.
-
-**Alternatives:** do nothing (lets violation persist on main); leave Trigger intact and prepend separate Decision section (extra structural complexity); restructure entire entry to lead with PR outcome (more invasive than rule requires).
-
-**Chosen:** rename `### Trigger` → `### Decision` on W23-day2 eighty-second entry, prepend one-paragraph decision summary; PR #1375 now merged so reflect that in summary; do not touch RE+SE summaries (own work, blocking their own gates).
-
-**Rationale:** audit rule is structural (`decision-block.heading-within-5`); content already describes the decision context; minimum-blast rename + brief decision header preserves convention and satisfies rule; clearing own violation drops audit from 3 errors to 2 (both teammate-owned).
