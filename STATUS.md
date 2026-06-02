@@ -116,7 +116,7 @@ updated in place.
 0910	plan	implemented
 0920	plan	implemented
 0930	plan	implemented
-0940	spec	approved
+0940	spec	cancelled
 0950	spec	draft
 0960	plan	implemented
 0970	plan	implemented
