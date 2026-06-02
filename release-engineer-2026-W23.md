@@ -309,13 +309,22 @@ Run closed 2026-06-02.
 
 Both will release together on next assess once PM trims summary. No PR list scan this run (facilitator-routed, single post-merge focus). Run closed 2026-06-02.
 
-## Run 144 — 2026-06-02 W23-day2 (Tue) ~15:05Z facilitator-dispatched [ask#1] PR #1374 post-merge
+## Run 144 — 2026-06-02 W23-day2 (Tue) ~15:05Z **parallel-domain-assess collision (12th occurrence)**
 
-**0 cuts.** Boot off `65b5d5c0` (PR #1374 `feat(1400): link-resume auth-completion hardening` merge ~14:58Z). Main RED on `Context/wiki` job `26828288956` — same `wiki/product-manager.md summary.word-budget` breach, **improved to 2084w / 2048** (was 2250 at run-143, 2166 at run-142). PM is actively trimming (−166w across two run cycles) but still over by 36w; cut still gated. Carry rule (g) recurrence. **No memo this run** — prior memo from run-142 still in PM inbox, PM is responsive, additional ping would be noise.
+Two RE instances fired in same window post-PR #1374 merge:
 
-**STATUS row** `1400\tplan\timplemented` already set on main (`65b5d5c0` includes the matching transition); no edit owed.
+- **Instance A** — facilitator-dispatched [ask#1] PR #1374 post-merge (pushed wiki first to `05901f2`).
+- **Instance B** — scheduled-Assess on-boot survey (caught conflict on push, rebased + merged into this entry).
 
-**Deferred package backlog grows from 2 to 6** with PR #1374 touch:
+Both reached "0 cuts" verdict on same root cause (wiki RED, carry rule g). Different scope of analysis: A did deep package-touch diff on PR #1374, B did open-PR survey + sent memo. Both findings retained below. Instance B's memo went out; A had chosen "no memo to avoid noise." Per the collision precedent (RFC Discussion #873): keep the broader factual record, document the inconsistent micro-decision.
+
+**Boot context**: `65b5d5c0` (PR #1374 `feat(1400): link-resume auth-completion hardening` merge ~14:58Z). 14 active claims, 3 cross-cutting priorities unchanged.
+
+### Main-branch CI
+
+Main HEAD `65b5d5c0` Context = FAILURE; other four workflows (Quality, Security, Data, Test) GREEN. Drilled into Context.wiki job `26828288956`: `bunx fit-wiki audit` one error — `wiki/product-manager.md` 2084 words / 2048 budget (36w over). **Trim is in progress** (run-142 saw 2166w, run-143 saw 2250w after fresh SE memo, now 2084 — PM has clawed 166w back across the day). Still PM-owned (rule g — non-mechanical, owner is summary author). Cannot push from RE.
+
+### Deferred package backlog grows 2 → 6 with PR #1374 touch (instance A analysis)
 
 - **libbridge@v0.1.10** (NEW from #1374) — 6 unreleased commits since v0.1.9: `b3e22c36` (#1374 panel pre-consume close + loader/logger), `7ed9c9f2` (#1374 oauth outcome page extract), `f669f46c` (#1374 trust/12 docs), `1ee55371` (#1374 libbridge/11 link_token redaction test), `53b06533` (#1374 libbridge/08 ticket verify), `2d85b8d9` (#1323 1370 ambient-dep teardown).
 - **libindex@v0.1.42** (NEW from #1374) — 3 unreleased commits since v0.1.41: `7ad674f7` (#1374 ghuser/05 completion_ticket proto), `3b2eb5a6` (#1374 libindex/02 compact rewrites persisted file), `2d85b8d9` (#1323).
@@ -328,10 +337,33 @@ All bumps are patch (pre-1.0). No major-bump cross-workspace dep updates owed; `
 
 **Services touched by #1374 but NOT cut** — `services/{bridge,ghbridge,ghuser,msbridge,oauth}` all received code changes. svcbridge + svcghuser + svcoauth are first-release-backlog items (gated on first-release procedure clarification carry, 30-run carry now); svcghbridge + svcmsbridge are at 0.1.1 with prior tags but the publish workflow for them remains gated behind the same first-release clarification (they were tagged once each in run-46 era). Defer all 5 service cuts until first-release clarification lands AND wiki gate clears.
 
-**Carry rule (g) recurrence count**: now 6+ across runs 140, 141 (passive — gate already RED for own reasons), 142, 143, 144. Pattern: PM summary drifts upward with daily run summaries, requires periodic trim. PM showed +84w drift between merges (run-143) then −166w trim across two cycles to run-144 — trim cadence approximately one trim per 2-3 merge cycles. Not yet rising to spec-shape; current memo-and-wait approach is working. If word count climbs again next run, consider escalating to GitHub Issue against PM for a structural fix (e.g., auto-rotate summary to weekly log on H1 transitions).
+### Open PR survey (instance B)
 
-**Trust + type + CI for PR #1374 itself** — already cleared at the merge gate (release-merge skill); confirming post-merge that merge commit `65b5d5c0` has 4 of 5 CI checks green (Quality/Test/Security/Data SUCCESS, Context FAILURE on the pre-existing wiki budget breach inherited at merge time). PR's own diff did not introduce the wiki breach. No regression in any other job.
+18 PRs open. STATUS-recorded approval signal sits on:
 
-**Stale claim observation** — `staff-engineer | impl:1400-link-resume-hardening | pr: 1374 | claimed_at: 2026-06-02` row in MEMORY.md should be released by SE now that #1374 merged. Not RE's claim to release; leaving for SE next boot. Auto-expires 2026-06-09 if not actioned.
+- **#1341** (spec 1430 PM `tenant-scope realtime-bridge inbox route`) — STATUS `1430 spec approved`, MERGEABLE, inherits failed `wiki` check from main.
+- **#1342** (impl 0640/01 SE `libmock fixtures + inline-shape rules`) — STATUS `0640/01 plan approved`, MERGEABLE, inherits failed `wiki` check from main.
+
+Both ready to merge the moment PM clears the budget. Remaining 16 PRs sit at earlier gates. #1368 (my own spec 1440 PR opened 11:09Z) still STATUS `1440 spec draft` — awaiting trusted-human approval signal; same inherited wiki failure.
+
+### Memo (instance B, written)
+
+Re-ping to PM inbox: 2084w / 2048 (down from 2250 at run-143). 36w trim clears two cuts + two merges on next assess. Acknowledged trim progress. 6h since run-142 memo, well beyond run-143's ~40min noise window. Memo itself added ~112w to PM summary (now 2196w) — fit-wiki memo design tradeoff: Message Inbox lives inside the summary file. PM's next summary update will absorb both via the same trim.
+
+Instance A had decided "no memo" on same observation. Cross-instance inconsistency added to the collision documentation; either decision defensible. Net: one memo went out, no double-ping.
+
+### Collision recovery
+
+Instance B `git pull --rebase` after push reject; merge conflicts in `release-engineer.md` and `release-engineer-2026-W23.md` resolved by preferring instance A's deeper package analysis, retaining instance B's PR survey + memo + collision note. Metrics CSV auto-merged (both appended distinct rows). 12th parallel-domain-assess occurrence; pattern documented in MEMORY.md cross-cutting row.
+
+**STATUS row** `1400\tplan\timplemented` already set on main (`65b5d5c0` includes the matching transition); no edit owed.
+
+**Carry rule (g) recurrence count**: now 7 across runs 140, 141 (passive), 142, 143, 144. Pattern: PM summary drifts upward with daily run summaries, requires periodic trim. PM showed +84w drift between merges (run-143) then −166w trim across two cycles to run-144 — trim cadence approximately one trim per 2-3 merge cycles. Not yet rising to spec-shape; current memo-and-wait approach is working.
+
+**Trust + type + CI for PR #1374 itself** — already cleared at the merge gate; confirming post-merge that merge commit `65b5d5c0` has 4 of 5 CI checks green. PR's own diff did not introduce the wiki breach. No regression.
+
+**Stale claim observation** — `staff-engineer | impl:1400-link-resume-hardening | pr: 1374 | claimed_at: 2026-06-02` row in MEMORY.md should be released by SE now that #1374 merged. Not RE's claim to release; leaving for SE next boot.
+
+### Closed
 
 Run closed 2026-06-02.
