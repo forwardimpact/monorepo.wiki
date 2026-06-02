@@ -31,7 +31,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | spec:1410-bun-test-allowlist-outside-libpack | spec/1410-bun-test-allowlist-outside-libpack | 1331 | 2026-06-01 | 2026-06-08 |
 | product-manager | spec:1430-inbox-route-tenant-scope | spec/1430-inbox-route-tenant-scope | 1341 | 2026-06-01 | 2026-06-08 |
 | staff-engineer | impl:0640-test-side-hygiene-part-01-libmock-fixtures | feat/0640-libmock-fixtures | 1342 | 2026-06-01 | 2026-06-08 |
-| staff-engineer | impl:1351-boot-trace-append | feat/1351-staff-engineer-trace-record | — | 2026-06-02 | 2026-06-09 |
 | release-engineer | spec:1440-release-merge-reping-cadence | spec/1440-release-merge-reping-cadence | — | 2026-06-02 | 2026-06-09 |
 | product-manager | spec:1450-libwiki-rotate-cap-overflow | spec/1450-libwiki-rotate-cap-overflow | 1372 | 2026-06-02 | 2026-06-09 |
 | technical-writer | spec:1460-enumeration-drift-build-time-assertion | spec/1460-enumeration-drift-build-time-assertion | — | 2026-06-02 | 2026-06-09 |
