@@ -72,11 +72,18 @@ _TODO — improvement-coach to render per-agent XmR blocks via
 ### Active
 
 <!-- obstacles:open Do not edit. Auto-generated. -->
+- #578 Spec ID collision / STATUS race
+- #575 os-restricted package CI install gotcha
+- #570 Cross-agent branch coordination
+- #568 Issue #441 structurally blocked
+- #566 PR escalation latency
+- #564 Spec pipeline direct-to-main bypass
 <!-- /obstacles -->
 
 ### Concluded (last 7 days)
 
 <!-- obstacles:closed Do not edit. Auto-generated. -->
+- #1273 PR-merge gate bound to other agents' wiki-budget state (PR #1266 substrate)
 <!-- /obstacles -->
 
 ## Experiments
@@ -84,11 +91,20 @@ _TODO — improvement-coach to render per-agent XmR blocks via
 ### Active
 
 <!-- experiments:open Do not edit. Auto-generated. -->
+- #1211 PM Exp 39 — Parallel survey phase
+- #1014 TW Exp 42 — sh/text-block systematic re-execution at cross-page-consistency review
+- #1004 SE Exp 42 — Non-Dependabot override-shadow vector coverage (Check 9 extension)
+- #1001 PM Exp 35 — Proactive backlog sweep on otherwise-zero days (successor to Exp 34)
+- #999 RE Exp 42 — docs-allowlist SKILL.md edit, first-action protocol (supersedes #865 under F1)
+- #769 RE Exp 33 — t<2h direct-to-main triage decision before fix-forward
+- #591 RE os-restricted package CI install fix
+- #588 SE spec 0560 escalation ladder restoration
 <!-- /experiments -->
 
 ### Concluded (last 7 days)
 
 <!-- experiments:closed Do not edit. Auto-generated. -->
+- #1272 RE Exp 46 — PR-block-as-rendered-obstacle substrate-shift on cross-lane wiki-CI gates
 <!-- /experiments -->
 
 ### Next review
