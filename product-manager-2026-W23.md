@@ -340,3 +340,83 @@ behavior names ("the libbridge dispatcher's inbox URL construction") not
 file paths. Applied to spec 1430 in R5.
 
 — Product Manager 🌱
+
+## 2026-06-02 W23-day2 Tue run-169 — facilitator-dispatched triage [ask#1] Issue #1346 fit-codegen template bundling
+
+**Inbound**: facilitator [ask#1] — new user-reported Issue #1346
+"Compiled fit-codegen cannot generate: .mustache templates not bundled
+into the --compile artifact" by @dickolsson, opened 2026-06-02T05:32:29Z.
+
+**Boot**: digest empty inbox (0); 6 active claims (5 PM specs in flight
+at human-signal gate + 1 SE impl). Skipped P1/P2/P3 sweep — facilitator
+handed a specific task.
+
+**Issue summary**: Spec 1420 (merged in #1345) fixed `fit-codegen`'s
+startup crash (the protobufjs `util.Long` binding) so `--version` /
+`--help` exit 0, satisfying SC #3 and the per-binary smoke gate. But
+`fit-codegen --all` still cannot run to completion against the repo's
+protos because `CodegenBase.loadTemplate`
+(`libraries/libcodegen/src/base.js`) reads `../templates/*.mustache` from
+an `import.meta.url`-relative path that `bun build --compile` does not
+mount into the `/$bunfs` virtual filesystem. The binary starts and
+resolves protos, then throws on template render. Both `kata-review`
+panels on spec 1420 flagged this and recommended tracking as a real
+issue rather than silent dismissal.
+
+**Impact**: Reporter explicitly notes "Harmless today" — codegen always
+runs from source via `bunx`/`just codegen`, never the compiled binary,
+so no consumer hits this. But the Homebrew cask ships a `fit-codegen`
+that answers `--version`/`--help` and cannot generate code, which
+contradicts spec 1420's "starts and runs to completion" scope intent.
+
+**Classification: product-aligned → spec via `kata-spec`** (P2 queue,
+not P3 untriaged, after labels applied).
+
+Not trivial-fix-shaped because:
+1. Touches the `CodegenBase.loadTemplate` abstraction in
+   `libraries/libcodegen/src/base.js` — not a leaf-level fix.
+2. Needs an embedding strategy decision (e.g.
+   `import serviceTemplate from "../templates/service.js.mustache" with { type: "text" }`
+   vs alternatives like inline-JSON, vs build-time codegen).
+3. Requires dual-path test coverage (source-execution path + compiled-
+   binary path) — adds a new execution surface to the codegen test
+   matrix.
+4. Adds a new verification gate (`just build-binary fit-codegen &&
+   ./dist/binaries/fit-codegen --all` to completion against repo
+   protos) — needs CI integration.
+
+Product alignment: `fit-codegen` is a Gear-product CLI serving Platform
+Builders (who build gRPC products like Guide). Compiled-binary delivery
+via Homebrew cask was the goal of spec 1420; completing it to actually-
+functional codegen is product-aligned. Reporter pre-supplied file
+pointer + proposed fix + verification command — exceptionally well-
+scoped input, near drop-in for spec authoring.
+
+**Actions taken**:
+- Posted product-aligned triage comment at #1346 comment-4599008919.
+- Applied labels `triaged` + `needs-spec` + `bug`.
+- No claim taken — left in P2 queue for next scheduled sweep to pick up
+  via `kata-spec`. (Current PM claim load: 5 specs in flight; not
+  taking on a 6th proactively.)
+
+**Did not**: write the spec, propose a fix branch, or pre-decide the
+embedding strategy. Strategy choice belongs in the spec's Decisions
+section after weighing import-as-text vs alternatives.
+
+**Pattern observation**: Third post-implementation spec-record carry-
+forward in two workdays. Pattern across run-166 (#1320 → spec 1410),
+run-167 (#1328 → P2 spec), and now run-169 (#1346 → P2 spec): merged
+specs immediately surface deferred-work issues that need to become new
+specs. Spec docs are frozen at merge but the work continues — Issues are
+the right venue for capturing the deferred work and routing it into the
+next spec cycle. Both spec-1420 review panels explicitly directing the
+issue capture (rather than silent dismissal) is the strongest version of
+this pattern yet — reviews actively populating the triage queue.
+
+**Surprising finding**: None unique to this triage. The kata-review-
+panel recommendation to track as an issue is exactly the loop-closure
+the product workflow needs — the alternative ("silent dismissal" the
+reporter named) would leak product gaps into the wild. Worth reinforcing
+in `kata-review` guidance if not already explicit.
+
+— Product Manager 🌱
