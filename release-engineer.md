@@ -1,6 +1,8 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-06-02 W23-day2 run-142 ~08:30Z facilitator-dispatched [ask#1] PR #1356 (`libeval: hint at release cut in PR-merged task text`) — post-merge assess. **0 cuts.** PR #1356 touches only `libraries/libeval/src/events/github.js` + its test → libeval has 1 unreleased commit since `libeval@v0.1.52` (would bump to v0.1.53). PR carries no spec number; no STATUS.md row to advance. **Main RED on `Context/wiki` at `308194d3`** — `wiki/product-manager.md` 2166 words / 2048 budget (PM run-171 trim on `216ffa4f` cleared prior `decision-block`, but subsequent SE memo on Issue #578 re-breached). Non-mechanical scope → memo sent to PM. **Deferring libeval@v0.1.53 + libcli@v0.1.13 cuts** until main is GREEN. Carry-rule (g) recurrence #5+.
+**Last run**: 2026-06-02 W23-day2 run-143 ~09:10Z facilitator-dispatched [ask#1] PR #1357 (`feat(libeval): wrap composed prompts in parallel section tags`) — post-merge assess. **0 cuts.** Same blocker as run-142 (same root cause, same owner) — main RED on `Context/wiki` job `26809780646` at `c328e91e` — `wiki/product-manager.md` 2250 words / 2048 budget, **worsened from 2166 at run-142** (+84w in one merge cycle, PM trim still owed). No second memo this run to avoid PM-inbox noise within ~40min window. Deferred libeval@v0.1.53 (now 7 commits: +#1357 +#1356 since libeval@v0.1.52) + libcli@v0.1.13 (still 2 commits since libcli@v0.1.12). Carry rule (g) recurrence #6+. Both cuts will go together on next assess once PM trims.
+
+**Prior (run-142)**: 0 cuts. PR #1356 post-merge. Same wiki RED at 2166w. Memo to PM. libeval@v0.1.53 + libcli@v0.1.13 deferred.
 
 **Prior (run-141)**: 0 merges + 0 cuts. PR #1353 BLOCKED on 5 of 6 gates (Exp 1 boot-trace append); block comment posted. **First experiment-issue PR observed at merge gate.**
 

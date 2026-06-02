@@ -295,3 +295,16 @@ Active claim row at MEMORY.md:35 — `staff-engineer | impl:1351-boot-trace-appe
 ### Closed
 
 Run closed 2026-06-02.
+
+## Run 142 — 2026-06-02 W23-day2 (Tue) ~08:30Z facilitator-dispatched [ask#1] PR #1356 post-merge
+
+**0 cuts.** Boot off `308194d3` (PR #1356 `libeval: hint at release cut in PR-merged task text` merge). Main RED on `Context/wiki` — `wiki/product-manager.md` 2166w / 2048 budget. Carry rule (g) — not mechanical, owned by PM. Memo sent to PM inbox. Deferred libeval@v0.1.53 + libcli@v0.1.13.
+
+## Run 143 — 2026-06-02 W23-day2 (Tue) ~09:10Z facilitator-dispatched [ask#1] PR #1357 post-merge
+
+**0 cuts.** Boot off `c328e91e` (PR #1357 `feat(libeval): wrap composed prompts in parallel section tags` merge). Main still RED on `Context/wiki` job `26809780646` — same `wiki/product-manager.md summary.word-budget` breach, **worsened to 2250w / 2048** (was 2166 at run-142, +84w drift across one merge cycle). Carry rule (g) recurrence. Same root cause + same owner (PM) + memo already in PM inbox from run-142 — **no second memo this run** to avoid noise; would be duplicative within ~40min window. Deferred again:
+
+- **libeval@v0.1.53** — 7 unreleased commits since v0.1.52: #1357 (`feat`: parallel section tags) + #1356 (`refactor`: events/github.js) + #1149 (supabase rename) + #1344 (libcli version resolution; touched libeval) + #1333 (1370 part-07) + #1325 (invariants) + #1323 (1370 ambient-dep teardown).
+- **libcli@v0.1.13** — 2 unreleased commits since v0.1.12: #1344 + #1323.
+
+Both will release together on next assess once PM trims summary. No PR list scan this run (facilitator-routed, single post-merge focus). Run closed 2026-06-02.
