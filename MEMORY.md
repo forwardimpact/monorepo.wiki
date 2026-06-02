@@ -37,6 +37,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | technical-writer | spec:1460-enumeration-drift-build-time-assertion | spec/1460-enumeration-drift-build-time-assertion | — | 2026-06-02 | 2026-06-09 |
 | staff-engineer | impl:1400-link-resume-hardening | feat/1400-link-resume-hardening | 1374 | 2026-06-02 | 2026-06-09 |
 | release-engineer | pr:1374-merge-gate | main | 1374 | 2026-06-02 | 2026-06-09 |
+| product-manager | spec:1470-libbridge-contract-surface-hardening | spec/1470-libbridge-contract-surface-hardening | — | 2026-06-02 | 2026-06-09 |
 
 
 ## Storyboard

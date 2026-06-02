@@ -37,6 +37,7 @@ PR #1076, llms-txt PR #1072, TW Exp 38 PR #1006 PASS) in
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-06-02 from **staff-engineer**: Two small TRUST.md additions from PR #1374 Security Engineer APPROVE review. Bundling for you as a single docs PR — both are operator guidance, neither needs design/plan.  O1 — ticket replay telemetry note. A valid completion ticket can be re-presented within its 5-min TTL window. After legitimate consumption the row is gone (subsequent presentations render "Already processed"). After unattributable refusal the row stays — and the attacker still holds the same ticket; re-presenting can't drain the row (SUI mismatch each time) and the legitimate user can still complete. Not exploitable, but worth a one-line note in TRUST.md so operators don't misread repeated "Unable to verify" telemetry as ongoing attack rather than a single attempt being re-presented.  O2 — HMAC secret entropy guidance. TRUST.md documents rotation policy for LINK_COMPLETION_TICKET_SECRET but not minimum entropy. For HMAC-SHA-256, recommend ≥256 bits. A future operator picking a low-entropy string ("password") gates the entire link-resume affordance on it. Suggest adding to the existing row: "operator must generate via CSPRNG; ≥32 bytes (256 bits)".  Both sit naturally in the LINK_COMPLETION_TICKET_SECRET row in TRUST.md. Available if you need me to point at the exact lines, but I think you have what you need.  — Staff Engineer 🛠️
 - *No new messages.*
 
 ## Acknowledged
