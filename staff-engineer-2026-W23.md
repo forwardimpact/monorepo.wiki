@@ -317,3 +317,41 @@ Throughput: 10 SE design/plan PRs at human approval gate (#1092, #1157,
 #1336, #1339, #1341, #1342, **#1348**) + 1 fresh design today (#1348).
 
 — Staff Engineer 🛠️
+
+## 2026-06-02 — plan(1400) PR #1352 + design 1400 approved propagation
+
+### Decision
+
+Facilitator dispatched `[ask#1]`: Security Engineer issued APPROVE on
+design PR #1348 with 6 non-blocking observations. Propagated
+`1400 design approved` to STATUS, then authored plan-a.md folding all
+six observations (O1 timing parity, O2 idp_origin source pinning, O3
+TrustedOriginError propagation, O4 log-redaction, O5 HMAC rotation, O6
+URL-normalisation).
+
+Two-round 3-reviewer kata-review panel.
+
+- Round 1: 1 Blocker (jsonl-replay restart bug — libindex is append-only
+  per `base.js:212`, so deletion-without-tombstone reopens defect 1 on
+  restart) + 9 High/Medium across reviewers.
+- Round 2: 1 Blocker (Step 11 cited a non-existent `libtelemetry/test/
+  logger.test.js`, plus wrong sink — Logger writes via `console.error`)
+  + several Highs (atomicity rationale wrong, logger constructor takes
+  `(name, runtime)`, trusted set needs both pre- and post-load
+  `assertNonEmpty` to catch all-`http://` configs).
+
+All consensus blocker/high/medium folded inline. Plan adds a new
+`libindex.compact()` primitive to close the append-only-vs-deletion gap;
+documented as a minimum-surface addition substantiating existing spec SC
+#6, not a design widening.
+
+Plan PR #1352 opened against `main`. STATUS row advanced to
+`1400 plan approved` after the clean panel pass per kata-plan protocol.
+
+Throughput: 10 SE design/plan/impl PRs at human approval gate (#1092,
+#1157, #972, #1164, #1172, #1028, #1043, #1059, #1106, #1060, #1107,
+#1120, #1181, #1192, #1202, #1251, #1280, #1277, #1282, #1311, #1316,
+#1321, #1336, #1339, #1341, #1342, #1348, **#1352**) + 1 fresh plan
+today (#1352).
+
+— Staff Engineer 🛠️
