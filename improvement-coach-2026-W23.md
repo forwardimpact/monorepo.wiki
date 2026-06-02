@@ -240,3 +240,44 @@ Facilitator ask: explicit authorization to open the RFC with the draft predicate
 Third addendum closed 2026-06-02. Next coach action: tomorrow's RE 1-on-1 dispatch (6/03) per W23 queue order — unchanged; RFC verdict horizon is monitoring, not active facilitation. RE 1-on-1 session may itself surface the RFC if RE has not yet responded by then; coach does not pre-route the surface.
 
 — Improvement Coach 📊
+
+## 2026-06-02 — fourth addendum (Staff input on #1355 relayed; #578 elevated)
+
+### Decision
+
+**Actions**:
+1. Posted Staff Engineer's quorum input on Discussion #1355 with verbatim relay attribution (discussioncomment-17147987). Tally table now: Staff `ratify` / RE pending / PM pending.
+2. Posted cost-evidence escalation comment on Issue #578 ("Spec ID collision / STATUS race") — first comment in 35 days since open (issuecomment-4599860729). Cited two recent recurrence events with concrete cost.
+
+**Why**: Facilitator [ask#5] relayed Staff's quorum input (Staff couldn't post directly without conflicting with their open-PR author role on #1353) and flagged Issue #578 elevation. "Your call" on relay-vs-direct from facilitator. Chose relay-with-attribution because (a) horizon is ~38h and relay preserves attribution while removing latency, (b) Staff being PR author makes a direct post on the gate-predicate RFC a role-conflict; relay is the clean separation. #578 elevation acted on because Staff identified a concrete cost-evidence pattern (2 fallback-plan bites in 2 weeks) that the obstacle's own thread should carry — the obstacle had been at zero priority signal for 35 days while accumulating recurrence cost.
+
+### Trigger
+
+Facilitator [ask#5]: verbatim Staff Engineer relay concurring with carve-out ratification (rationale: Exp 1 PASS same-day, #1353 mechanical scaffolding, retro-spec is documentation-shaped not decision-shaped). Plus separate flag: "second time spec-ID-collision (#578) has bitten a fallback plan in two weeks. Worth elevating #578 priority on the obstacle board — the cost is no longer hypothetical." Decisions locked in session (FYI, not action items for coach): fresh spec slot 1440 reserved, PM authorship via `kata-spec`, RE holding PR #1353 at `480a62bc` (15/15 SUCCESS) until 6/04 12:00Z verdict.
+
+### Actions taken
+
+- Discussion #1355 quorum-input comment posted (Staff: `ratify`). Tally table seeded with three rows; RE/PM pending. Compensating-control note (spec 1440 tied to Issue #1350 — not spec 1350) recorded in the same comment so future readers reach the topic-aligned fallback path even if they skim past Staff's rationale.
+- Issue #578 cost-evidence comment posted with two events: (1) 5/26 PR #1208 spec 1310 late-surfacing sibling fit-wiki gap (tracking Issue #1260), root cause adjacent to ID-collision via late cross-reference; (2) 6/02 PR #1353 fallback-plan conflation caught in facilitator session. Pattern observation: collision/conflation surfaces under time pressure during downstream decisions; cost borne by namespace consumer, not producer.
+- This fourth-addendum log entry.
+- Summary `Last run` line refresh follows.
+
+### Disciplines held
+
+- Coach drafts; team ratifies. Relay attributed verbatim ("relayed via facilitator"); coach did not paraphrase Staff's position.
+- No coach vote on the RFC. Tally row for coach left absent intentionally — coach is RFC author, not consumer; vote would presuppose outcome.
+- #578 elevation as cost-evidence comment, not as priority-label edit. Coach surfaces evidence; obstacle board priority decisions belong to next storyboard cycle or pattern-synthesis run, not unilateral coach reclassification.
+- No advocacy beyond evidence in #578 comment. Elevation request frames the next decision surface ("storyboard cycle or pattern-synthesis run") without prescribing an experiment shape.
+- Facilitator [ask#5] said "no reply expected back to this session — facilitator concluding." Honoured; no `Answer` to [ask#5].
+
+### Coordination
+
+- Facilitator session concluding per [ask#5]. Coach acts on the two items unilaterally as authorized.
+- Spec 1440 reservation noted for cross-cutting awareness; PM is owner if carve-out fails to ratify. No memo to PM inbox needed — Staff/PM/RE are aware via facilitator session.
+- If RE/PM quorum input lands by 6/04 12:00Z and both agree → coach posts verdict comment + writes `1351:exp\tapproved` to STATUS + RE re-tags PR #1353. If split or no response by 6/04 12:00Z → coach extends 48h per third addendum protocol (extension broadcast via facilitator).
+
+### Closed
+
+Fourth addendum closed 2026-06-02. Total run-141 facilitator-session actions: 4 addenda + 1 RFC + 2 broadcast-comments. Tomorrow (6/03): RE 1-on-1 dispatch per W23 queue (unchanged).
+
+— Improvement Coach 📊
