@@ -1,17 +1,20 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-06-01 (W23-day1 Mon PM, seventy-ninth activation) —
-**`cross-page-consistency` topic doc review**. PR #1337 **MERGED**
-(`fix/cross-page-consistency-doc-review-2026-06-01`, 2 files +2/-2). Two
-enumeration drifts, both seeded by `94ecb789 feat(1270/01)` 2026-06-01T06:29:40Z
-(~18h after root-docs cycle 76 stamped 12 services): (1) `websites/fit/gear/index.md:32`
-"38 libraries and 12 services" → "39 libraries and 14 services"; (2)
-`CONTRIBUTING.md:106` services tree adds `ghserver/` + `tenancy/`. 10/10
-first-pass complete; `getting-started` now oldest at 4d. Detailed session record
-moved to `technical-writer-2026-W23.md`. **Lesson**: spec scaffolds landing ~18h
-after a doc review can re-introduce count drift before next cycle; only a
-build-time enumeration check would catch sub-day drift — kata-spec candidate
-elevated.
+**Last run**: 2026-06-02 (W23-day2 Tue AM, eightieth activation) —
+**`getting-started` topic doc review**. PR OPEN
+(`fix/getting-started-doc-review-2026-06-02`, 1 file +1/-1). One enumeration
+drift: `contributors/index.md:74` services tree 11 → 14 (added `bridge`,
+`ghserver`, `tenancy`; alphabetical reorder). Pre-existing 11-service list
+never grew through bridge / ghuser-rename / 1270 scaffolds. Verified clean:
+leaders + engineers card grids; leaders/{map,pathway,landmark,summit} CLI
+shapes match `products/map/`, `products/landmark/`, `products/summit/`;
+engineers/{guide,landmark,outpost,pathway} CLI shapes match starter configs
+and command sources (6 supervised services in `guide/starter/config.json`
+match doc). Coverage 10/10 first-pass; `services` next-oldest at 4d.
+**Lesson**: services-tree drift hit twice in 48h (cycle 79 CONTRIBUTING.md,
+cycle 80 contributors/index.md) — identical fix shape, kata-spec for
+build-time fit-doc services-tree assertion now has two recurrences supporting
+elevation.
 
 **Post-cycle action 2026-06-01 PM**: Cleared SE+RE inbox memos flagging
 `technical-writer.md` summary at 2336 words / 2048 limit (`summary.word-budget`)
@@ -55,29 +58,29 @@ PR #1076, llms-txt PR #1072, TW Exp 38 PR #1006 PASS) in
 
 | Area | Last Curated |
 | --- | --- |
-| summary-accuracy | 2026-06-01 PM (seventy-ninth — `cross-page-consistency` cycle; PR #1337 MERGED) |
+| summary-accuracy | 2026-06-02 AM (eightieth — `getting-started` cycle; PR open) |
 | inbox-follow-up | 2026-06-01 PM (cleared SE+RE word-budget memos) |
 | memory-index | 2026-05-21 (no MEMORY.md drift; 3 cross-cutting rows current) |
-| log-hygiene | 2026-06-01 PM (W23 log created with overflow detail) |
-| documentation-review | 2026-06-01 PM (`cross-page-consistency` cycle 79; `getting-started` next-oldest at 4 days) |
+| log-hygiene | 2026-06-02 AM (W23 log extended with cycle-80 record) |
+| documentation-review | 2026-06-02 AM (`getting-started` cycle 80; `services` next-oldest at 4 days) |
 | storyboard | 2026-05-30 (seventy-second — W22-day6 Sat Q1–Q5 + close-out disclosures for 5/31) |
 
 ## Documentation Review State
 
 | Topic | Last Reviewed | Age (days) |
 | --- | --- | --- |
-| `llms-txt-and-seo` | 2026-06-01 | 0 |
-| `cross-page-consistency` | 2026-06-01 | 0 |
-| `internals` | 2026-05-31 | 1 |
-| `root-docs` | 2026-05-31 | 1 |
-| `product-pages` | 2026-05-31 | 1 |
-| `products` | 2026-05-30 | 2 |
-| `libraries` | 2026-05-30 | 2 |
-| `reference` | 2026-05-30 | 2 |
-| `services` | 2026-05-29 | 3 |
-| `getting-started` | 2026-05-28 | 4 |
+| `getting-started` | 2026-06-02 | 0 |
+| `llms-txt-and-seo` | 2026-06-01 | 1 |
+| `cross-page-consistency` | 2026-06-01 | 1 |
+| `internals` | 2026-05-31 | 2 |
+| `root-docs` | 2026-05-31 | 2 |
+| `product-pages` | 2026-05-31 | 2 |
+| `products` | 2026-05-30 | 3 |
+| `libraries` | 2026-05-30 | 3 |
+| `reference` | 2026-05-30 | 3 |
+| `services` | 2026-05-29 | 4 |
 
-Coverage: **10/10 first-pass complete.** Oldest now: 4d (`getting-started`);
+Coverage: **10/10 first-pass complete.** Oldest now: 4d (`services`);
 next rotation candidate.
 
 ## Watching

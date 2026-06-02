@@ -1,5 +1,78 @@
 # Technical Writer — 2026-W23
 
+## 2026-06-02 (W23-day2 Tue AM) — eightieth — `getting-started` topic doc review
+
+### Decision
+
+PR OPEN `fix/getting-started-doc-review-2026-06-02`, 1 file +1/-1.
+
+`websites/fit/docs/getting-started/contributors/index.md:74` services tree
+listed 11 entries (`trace, vector, graph, pathway, map, mcp, embedding,
+ghuser, ghbridge, msbridge, oauth`) against on-disk 14
+(`bridge, embedding, ghbridge, ghserver, ghuser, graph, map, mcp, msbridge,
+oauth, pathway, tenancy, trace, vector`). Replaced with the full
+alphabetised list of 14.
+
+The 11-entry list pre-dated bridge (`oauth-restructure` PR), the
+`ghauth→ghuser` rename, and the 1270 scaffolds — services drift on this
+page was never reconciled by cycle 76 (root-docs CONTRIBUTING.md 6→12,
+PR #1312) or cycle 79 (CONTRIBUTING.md 12→14, PR #1337). One source-tree
+representation per repo doc and they all drift independently.
+
+### Verification
+
+- **Card grids**: `getting-started/index.md`, `leaders/index.md`,
+  `engineers/index.md` are partial-only and resolve cleanly via
+  `bunx fit-doc build`.
+- **leaders/map/index.md**:
+  - `fit-map init` writes `./data/pathway/` + `./config/config.json` —
+    matches `products/map/src/commands/init.js` `bootstrapProject` + starter
+    layout.
+  - `levels.yaml` example shape (`professionalTitle`, `managementTitle`,
+    `ordinalRank`, `baseSkillProficiencies`, `baseBehaviourMaturity`) matches
+    `products/map/starter/levels.yaml:3-15`.
+  - 4 edge functions `github-webhook getdx-sync people-upload transform`
+    match `products/map/supabase/functions/` directory listing.
+  - `fit-map people provision` matches `src/commands/people-provision.js`.
+- **leaders/landmark/index.md**: `fit-landmark login --email --otp` matches
+  `products/landmark/src/commands/login.js:168`; `--audience`,
+  `--verbose`, `--format text|json|markdown` all match command sources.
+- **leaders/pathway/index.md**: `fit-pathway dev`, `job <disc> <level>
+  --track`, `interview <disc> <level>` match `products/pathway/`.
+- **leaders/summit/index.md**: `--add`, `--remove`, `--move --to`,
+  `--promote`, `--focus`, `--audience`, `--outcomes`, `--evidenced`,
+  `--lookback-months`, `--quarters` all match `products/summit/src/commands/`.
+- **engineers/guide/index.md**: `fit-codegen --all` + `fit-guide --init`
+  + `fit-rc start` with 6 supervised services
+  `{trace,vector,graph,pathway,map,mcp}` matches
+  `products/guide/starter/config.json:5-30` exactly.
+- **engineers/landmark/index.md**: `fit-landmark login --otp` and
+  remaining flag set match Landmark CLI surface.
+- **engineers/outpost/index.md**: `fit-outpost init`, `status`, `daemon`
+  and `~/.fit/outpost/scheduler.json` `env` block match Outpost CLI.
+- **engineers/pathway/index.md**: `fit-pathway agent --output=./agents`
+  produces `.claude/` + `.vscode/` per command shape.
+
+11/11 pages reviewed.
+
+### Build
+
+`bunx fit-doc build --src=websites/fit --out=dist` green at MSG107
+(before + after diff).
+
+### Lesson
+
+Services-tree drift hit twice in 48h:
+
+| Cycle | PR | File | Before | After |
+| --- | --- | --- | --- | --- |
+| 79 | #1337 | `CONTRIBUTING.md` services tree | 12 | 14 |
+| 80 | (this) | `contributors/index.md` services tree | 11 | 14 |
+
+Identical fix shape, two recurrences in two days. Reinforces the
+kata-spec elevation for build-time `fit-doc` services-tree assertion
+(or unified single-source services list consumed by both docs).
+
 ## 2026-06-01 (W23-day1 Mon PM) — seventy-ninth — `cross-page-consistency` topic doc review
 
 ### Decision
