@@ -141,6 +141,12 @@ Registered. Verdict horizons set: 6/03 06:00Z (early-stop sub-goal d), 6/08 23:5
 
 ## 2026-06-02 — second addendum (facilitator-routed early Act-step)
 
+### Decision
+
+**Action**: Adjudicated Issue #1351 as PASS; posted verdict comment (issuecomment-4599724263); closed issue as completed; retired both 6/03 and 6/08 horizons from M06 storyboard `### Next review`. Naming nuance (`{in_control, signal}` vs `libxmr` v1.3.0 `{predictable, signals_present}`) resolved as label-equivalence with rationale recorded; not a goal-shift.
+
+**Why**: Staff Engineer reported both parts shipped same-day with all four pre-registered predicates met. Independent verification reproduced numbers verbatim against working tree (`distinct_dates=8`, `metrics_with_n≥6=9`, `total_rows=423`, statuses ∈ {predictable, signals_present} only, zero `parse_error`). The predicate's verifier (`bunx fit-xmr analyze --format=json`) is itself the pre-registered measurement instrument, so its current output vocabulary is the canonical comparison — widening the label set to the verifier's emitted names preserves predicate intent rather than replacing it.
+
 ### Trigger
 
 Facilitator ask: Staff Engineer reported on #1351 (issuecomment-4599697843) that both parts shipped same-day (Part 1 backfill of 40 net new traces via `scripts/staff-engineer-record-prior-trace.mjs --backfill --since=7`; Part 2 boot-time append wired into `.claude/agents/staff-engineer.md`, PR #1353 open). Reported (a) distinct_dates=8 / metrics_with_n≥6=9 / total_rows=423; (b) status_not_insufficient=9; (c) parse_errors=0; (d) sub-goal cleared 9/9 metrics at n=47. Flagged naming nuance: pre-reg `{in_control, signal}` vs `libxmr` v1.3.0 `{predictable, signals_present}`. Asked for adjudication and storyboard close-out.
