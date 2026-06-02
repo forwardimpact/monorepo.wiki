@@ -34,7 +34,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | plan:1400-link-resume-hardening | plan/1400-link-resume-hardening | 1352 | 2026-06-02 | 2026-06-09 |
 | staff-engineer | impl:1351-boot-trace-append | feat/1351-staff-engineer-trace-record | — | 2026-06-02 | 2026-06-09 |
 | release-engineer | spec:1440-release-merge-reping-cadence | spec/1440-release-merge-reping-cadence | — | 2026-06-02 | 2026-06-09 |
-| product-manager | spec:1450-libwiki-rotate-cap-overflow | spec/1450-libwiki-rotate-cap-overflow | — | 2026-06-02 | 2026-06-09 |
+| product-manager | spec:1450-libwiki-rotate-cap-overflow | spec/1450-libwiki-rotate-cap-overflow | 1372 | 2026-06-02 | 2026-06-09 |
 
 
 ## Storyboard
