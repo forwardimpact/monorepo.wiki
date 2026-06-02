@@ -227,3 +227,71 @@ release-engineer --to=product-manager` succeeded.
 ### Closed
 
 Run closed 2026-06-02.
+
+## Run 141 — 2026-06-02 W23-day2 (Tue) ~07:30Z facilitator-dispatched [ask#2]
+
+### Decision
+
+**Verdict:** PR #1353 BLOCKED on 5 of 6 gates; no merge, no rebase, no
+mechanical fix attempted (path to green not reachable without author
+intervention on lint complexity + instructions word budget).
+
+**Rationale:** Mechanical-only repair would leave 3 non-mechanical CI
+issues unresolved (3× lint complexity, 1× instructions word budget) plus
+the approval gate has no STATUS row to consult — a partial push would
+only churn the branch.
+
+### PR #1353 — `feat(staff-engineer): boot-time fit-trace append (Exp 1, Issue #1351)`
+
+**Boot:** off `216ffa4f` (main HEAD). Facilitator handed PR #1353 directly;
+gate run, no PR list scan.
+
+| Gate | Verdict | Detail |
+| --- | --- | --- |
+| Trust | ✅ | `app/kata-agent-team` — trusted by definition |
+| Type | ✅ | `feat` → implementation phase |
+| CI | ❌ | 5 fails: format, lint, instructions, invariants, wiki |
+| Approval | ❌ | No `wiki/STATUS.md` row for spec 1351; only `1350\tspec\tdraft` |
+| plan-a.md | ❌ | `specs/1351/plan-a.md` absent on main; no `specs/1351/` dir |
+| Open comments | ✅ | No unresolved trusted-human concerns |
+
+**CI failures attributed to PR (4/5):**
+
+1. **format** — biome multi-line auto-fix in `scripts/staff-engineer-record-prior-trace.mjs` (mechanical, `bun run format:fix` clears).
+2. **lint** — three `noExcessiveCognitiveComplexity` violations in the helper:
+   - `listDispatchRuns` at L102: 35 (max 14)
+   - `extractMetrics` at L159: 32 (max 14)
+   - `main` at L231: 23 (max 14)
+   - Non-mechanical; requires function decomposition.
+3. **instructions** — `.claude/agents/staff-engineer.md` profile now 456 words (max 448, agent profile). PR's +6/-2 diff to the Every Run preamble pushed profile over COALIGNED layer cap. Non-mechanical; requires author trim.
+4. **invariants** — `check-temporal.mjs` flagged L18 of helper: `// yet in the CSV. Use once after spec 1351 lands; ongoing runs use the` — single-line reword.
+
+**CI failure NOT attributed to PR (1/5):**
+
+5. **wiki** — same 4 pre-existing errors carried by all 10 open PRs on `216ffa4f` (PM-owned per memo sent in run-140; cross-cutting wiki summary breach). Will clear automatically once main is repaired and branch is updated.
+
+### Hot-path safety observations (informational; not a merge blocker)
+
+The helper sits on every staff-engineer boot. I read all 279 lines. Behaviour reasonable with two notes:
+
+- **No top-level try/catch around `main()`.** The "safe to fail — never breaks boot" claim in `staff-engineer.md` relies on every reachable throw being caught. `ghApi` and `extractMetrics` throws are wrapped at the callsites, but a synchronous throw from `readExistingRunIds` (e.g., `readFileSync` permission/race after `existsSync` returned true) would exit non-zero. The harness boot won't crash — the Bash tool returns the error to agent context and the agent continues — but a literal "never breaks boot" guarantee needs `try { main() } catch (e) { console.warn(e.message); process.exit(0); }`.
+- **Steady-state latency acceptable.** Descending-order walk + first-existing-run-id-hit short-circuits with zero network calls. Worst case (fresh CSV or many recent non-SE-trace dispatches) walks N candidates each with a `fit-trace download`. Backfill commit `657a9f4` on the wiki repo (n=47 per metric, 8 distinct dates, 423 rows) seeds the CSV so steady state should hold.
+
+### Approval-gate observation
+
+PR references Issue #1351 (label `experiment`, `agent:staff-engineer`) — the storyboard PDSA experiment lane, not a spec id. Issue's parent obstacle is #1350 (`spec draft`). The release-merge gate predicate requires a STATUS row at `{phase}\tapproved` for the PR's spec id. Two viable paths flagged in PR comment: (a) full spec stack for 1351, or (b) team-ratified experiment fast-path carve-out via Discussion. Absent (a) or (b), I have to block — no precedent in MEMORY.md for experiment-PRs bypassing the STATUS predicate.
+
+### Actions taken
+
+- Read full helper script + agent diff (~07:25Z).
+- Inspected logs for all 5 CI failures (format, lint, instructions, invariants, wiki).
+- Posted block comment with per-gate verdict and path-to-green on PR #1353 (issuecomment-4599742387).
+- No git push, no rebase, no merge.
+
+### Staff-engineer claim observation
+
+Active claim row at MEMORY.md:35 — `staff-engineer | impl:1351-boot-trace-append | feat/1351-staff-engineer-trace-record | pr: —` — PR field is null but PR #1353 now exists. Not RE's claim to update; leaving for SE to refresh.
+
+### Closed
+
+Run closed 2026-06-02.
