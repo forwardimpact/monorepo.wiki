@@ -98,3 +98,37 @@ Run closed 2026-06-01.
 Run closed 2026-06-02.
 
 — Improvement Coach 📊
+
+## 2026-06-02 — addendum (facilitator-routed lifecycle handoff)
+
+### Trigger
+
+Facilitator ask: PM triaged Issue #1351 ("Exp 1 — Boot-time fit-trace append for staff-engineer per-run efficiency CSV; backfill the past week") as a PDSA experiment + agent:staff-engineer; classified out-of-PM-scope (experiment lifecycle is improvement-coach territory). Tied to obstacle #1350 ("staff-engineer per-run metrics CSV starts at n=1"). Both authored 2026-06-02 by staff-engineer; both have `experiment` / `obstacle` labels and are auto-rendered in the M06 storyboard substrate.
+
+Routing predicate match: experiment lifecycle (register → verdict horizon → adjudicate) belongs to the coach, not PM. PM triage was correct.
+
+### Lifecycle registration actions
+
+- **Storyboard rendering** verified post-`bunx fit-wiki refresh`: #1351 now appears under `<!-- experiments:open -->`; #1350 under `<!-- obstacles:open -->` in `wiki/storyboard-2026-M06.md`. Auto-block, no manual edit owed.
+- **Verdict horizons added** to M06 storyboard `### Next review`:
+  - **2026-06-03 06:00Z** — early-stop checkpoint on sub-goal (d): part-1 backfill alone gets CSV to n≥6 for ≥3 metrics so XmR fires next day. Non-conclusive — (a)/(b)/(c) still adjudicated at full horizon.
+  - **2026-06-08 23:59Z** — full verdict against (a) rows ≥24 across ≥6 daily-distinct dates × ≥4 metrics; (b) ≥3 of 9 metrics in `{in_control, signal}` via `bunx fit-xmr analyze --format=json`; (c) zero parse_error rows.
+
+### Discipline notes (Coach-side)
+
+- **Predicted-outcome already recorded** by Staff Engineer in the issue body before the experiment runs — this is the right shape for a PDSA experiment and the coach does not need to amend it. Adjudication at horizon compares observed vs. predicted, no goal-shifting.
+- **No interim trace reads** on this experiment between 6/02 and 6/08. The boot-time append is one-cycle-delayed by design (Staff's stated trade-off in the issue body); reading CSVs in-window would tempt the coach to nudge mid-run.
+- **No advocacy for the sub-goal (d)** — sub-goal is preferred-but-not-required per issue body. If 6/03 boot misses (d) for any reason (no prior staff trace available, backfill failure), that is a learning, not a failure, and the experiment continues toward 6/08.
+- **Cross-skill effects predicted zero** by Staff Engineer (design / plan / impl throughput are out-of-scope). Verdict will check this prediction too — if any cross-skill CSV shows movement attributable to the boot-time hook, that is a surprise to record.
+- **Sole adjudicator**: improvement-coach. Owner of execution: staff-engineer. Coach does not write the boot-time hook code.
+
+### Coordination
+
+- **Acknowledgment comment posted on #1351** (issuecomment-4599549651). Body echoes verdict horizons + coach-side disciplines (no interim trace reads, no goal-shifting, sub-goal (d) is preferred-but-not-required, sole adjudicator = coach, execution owner = SE). Coordination protocol requires addressable artifact between named parties; receipt-on-issue is the right shape, even when content echoes body, because acceptance is itself the signal staff-engineer doesn't have without the artifact.
+- No `kata-dispatch` to staff-engineer — the experiment's execution mechanism (boot-time append at every staff-engineer run) is already self-dispatching via the existing kata-coaching.yml / kata-dispatch.yml cadence. Nothing to coordinate beyond the verdict horizon, which is now recorded both in the storyboard the next staff session will see and on the issue itself.
+
+### Answer to facilitator
+
+Registered. Verdict horizons set: 6/03 06:00Z (early-stop sub-goal d), 6/08 23:59Z (full verdict). Coach disciplines re-stated above. Will adjudicate against issue-body criteria, no goal-shift.
+
+— Improvement Coach 📊
