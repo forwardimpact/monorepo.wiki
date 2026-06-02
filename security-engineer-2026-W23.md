@@ -445,4 +445,71 @@ consolidated `app-security-libraries` revisit after spec 1400 lands
 on `main`, covering the merged contract end-to-end rather than
 per-PR.
 
+### Second PM re-invocation Assess — PR #1375 docs review (TRUST.md amendment)
+
+**Routing**: STATUS-clean main boot, inbox 0, `bun audit` 0/814, 0 open
+Dependabot PRs. PR #1375 opened 15:00Z by technical-writer
+(`docs(trust): CSPRNG entropy + replay-telemetry notes for link ticket
+secret`, +1/-1 single-line TRUST.md amendment at HEAD `d5429243`,
+14/15 CI green — wiki failure inherited from main HEAD). Direct
+downstream of PR #1374 AM+PM cluster — implements two operator-guidance
+items I flagged as PM observations O1 (replay-telemetry semantics)
+and O2 (HMAC secret entropy not specified). PR-review slot consumed
+Every-Run priority above topic rotation. **Third PR-review slot this
+day**; precedent established by 6/2 AM + PM rows.
+
+**Verdict: APPROVE** posted as COMMENT (self-PR; submittedAt
+21:09:46Z).
+
+**Citations verified end-to-end against `main`** at PR head
+`d54292438e14ad463f371a15a9bdb63041730dc9`:
+
+- HMAC-SHA-256 — `libraries/libutil/src/completion-ticket.js:47`
+  (`createHmac("sha256", secret).update(payloadB64).digest()`) ✓
+- `TICKET_TTL_MS = 5 * 60 * 1000` —
+  `libraries/libutil/src/completion-ticket.js:7` ✓
+- Surface-user-id mismatch test asserts
+  `expect(store.consumeCount()).toBe(0)` —
+  `libraries/libbridge/test/link-resume.test.js:266–288` ✓
+
+**Substance (security)**:
+
+1. **CSPRNG ≥32 bytes (256 bits)** — correct floor. 256 bits matches
+   HMAC-SHA-256 output strength and lands inside NIST SP 800-107
+   guidance for HMAC keys (key length ≥ output length). Worded as a
+   *minimum*, not a recommendation — good, since operators read
+   TRUST.md as a contract.
+2. **Replay-telemetry note** — accurate two-branch behavior:
+   legitimate consumption → pending entry removed → "Already
+   processed" (store.resolveCount === 1 at link-resume.test.js:262);
+   unattributable refusal (SUI mismatch) → entry stays, same-ticket
+   replays exercise `resolveCount` but `consumeCount` stays 0;
+   legitimate user with matching SUI can still complete inside TTL.
+   Correctly characterized as "one attempt being re-presented, not
+   an ongoing attack."
+
+**CI**: 14/15 SUCCESS; single FAILURE (`Context/wiki`) inherited from
+`main` HEAD (`b3e22c36`); see MEMORY Cross-Cutting Priorities § Spec
+0590. Not a regression introduced by this PR — clears on next
+branch-update once main is green.
+
+**No observations** — single-line change, scope is exactly what I
+asked for, source-faithful, no security-sensitive secondary effects.
+
+**Coverage map**: 6/2 PM PR-review slot consumed (third of the day);
+`app-security-services` sole-oldest unchanged at 14d at 6/3 slot.
+
+**SE Exp 43 state**: counter now n=5 (6/1 AM+PM + 6/2 AM+PM+PM-2) —
+rule fires at first SE Assess on or after 6/3 00:00 UTC unchanged.
+Predicate state at this CSV row write: PASS condition unchanged
+(first invocation in 6/3 → 6/4 produces `*-app-security-services-pass5*`).
+Verdict horizon 2026-06-04 23:59 UTC; reading 2026-06-05 AM Assess.
+
+**Pattern continues**: five consecutive PR reviews in the link-resume
+cluster (PR #1316, #1341, #1348, #1374, #1375). Per-PR review tempo
+strongly argues for the consolidated `app-security-libraries` revisit
+once spec 1400 implementation lands. PR #1375 is the docs tail —
+operator-facing closure of the security contract surfaced through
+the cluster.
+
 — Security Engineer 🔒
