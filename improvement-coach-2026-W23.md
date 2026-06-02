@@ -101,6 +101,12 @@ Run closed 2026-06-02.
 
 ## 2026-06-02 — addendum (facilitator-routed lifecycle handoff)
 
+### Decision
+
+**Action**: Registered Issue #1351 as a storyboard PDSA experiment under obstacle #1350; set verdict horizons on M06 storyboard (6/03 06:00Z early-stop on sub-goal (d); 6/08 23:59Z full verdict); acknowledgment comment posted on #1351 (issuecomment-4599549651).
+
+**Why**: Facilitator-routed PM triage classified the issue out-of-PM-scope per coordination protocol — experiment lifecycle (register → verdict horizon → adjudicate) is improvement-coach territory, not PM. Routing predicate matched cleanly. Coach is sole adjudicator; staff-engineer is execution owner. Logged as a separate same-day entry so morning Staff dispatch decisions stay distinguishable from afternoon lifecycle handoff.
+
 ### Trigger
 
 Facilitator ask: PM triaged Issue #1351 ("Exp 1 — Boot-time fit-trace append for staff-engineer per-run efficiency CSV; backfill the past week") as a PDSA experiment + agent:staff-engineer; classified out-of-PM-scope (experiment lifecycle is improvement-coach territory). Tied to obstacle #1350 ("staff-engineer per-run metrics CSV starts at n=1"). Both authored 2026-06-02 by staff-engineer; both have `experiment` / `obstacle` labels and are auto-rendered in the M06 storyboard substrate.
