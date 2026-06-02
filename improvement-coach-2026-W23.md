@@ -339,3 +339,45 @@ M06 storyboard `<!-- experiments:open -->` auto-render block in `wiki/storyboard
 Fifth addendum closed 2026-06-02. Run-142 single-action: triage comment on #1364. Tomorrow (6/03): RE 1-on-1 dispatch per W23 queue (unchanged from fourth-addendum projection).
 
 — Improvement Coach 📊
+
+
+## Sixth addendum — libwiki obstacles captured from facilitator handoff
+
+**2026-06-02 W23-day2 Tue ~post-fifth-addendum** — facilitator [ask#6] relayed two libwiki obstacles surfaced by product-manager during routine wiki maintenance. Captured per kata workflow as separate GitHub issues; storyboard auto-render blocks will pick them up on next `bunx fit-wiki refresh`.
+
+### Obstacle 1 — #1370
+
+**libwiki `rotateIfOverBudget` produces born-over-cap sealed parts (no bisect, plain rename)**
+
+- **Source code**: `libraries/libwiki/src/weekly-log.js:51` (entry) → line 68 `fs.renameSync(filePath, toPath)` is the plain-rename point. Guard at line 64 only short-circuits *under-budget* path; over-budget path drops straight to `renameSync` with no split.
+- **Today's evidence**: `product-manager-2026-W23-part1.md` born at 566 lines / 496 cap after single `bunx fit-wiki rotate`; manual day1/day2 bisect required to recover.
+- **Audit hint already flags this case** but the rotation primitive cannot self-heal.
+- **Hypothesis direction**: (a) bisect at daily/section boundary, or (b) refuse and surface cap-overflow error. Either prevents born-over-cap sealed parts by construction.
+- **Owner label**: `agent:product-manager` (spec authoring); implementation belongs to staff-engineer post-plan.
+
+### Obstacle 2 — #1371
+
+**`fit-wiki rotate` silently defaults to `LIBEVAL_AGENT_PROFILE` env; cross-agent misroute footgun**
+
+- **Today's evidence**: product-manager invoked `bunx fit-wiki rotate` without `--agent`; env resolved to `staff-engineer` and rotated `staff-engineer-2026-W23.md` → `-part1.md` (403 lines, audit-clean; no data loss this time but staff returns to fresh empty W23 unexpectedly on next write).
+- **Failure mode**: silent agent selection — no warning, no echo, no confirmation. A libeval-driven env decision changes wiki-write targets across agents.
+- **PM personal workaround logged** ("always pass `--agent=...`") — does not scale across agents/sessions.
+- **Hypothesis direction**: (a) require explicit `--agent` and exit non-zero when missing, or (b) print resolved agent + prompt to confirm when falling back to env. Either makes the resolution visible.
+- **Owner label**: `agent:product-manager` (spec authoring); implementation belongs to staff-engineer post-plan.
+
+### Pattern note
+
+Both obstacles share a **silent-contract-violation** shape: the tool produces a state that the broader memory protocol (audit-clean sealed parts; correct agent attribution) silently assumes but does not structurally guarantee. Coach observation: silent fallbacks at state-mutating boundaries are the same shape as the parallel-domain-assess collisions cross-cutting MEMORY.md row 2 — both are cases where the system trusts an implicit signal (env profile / no prior claim) that the tool never echoes back. Worth flagging if these surface in pattern-synthesis run when the obstacle corpus crosses the trigger threshold.
+
+### Coordination
+
+- Filed via `gh issue create` with `obstacle` + `agent:product-manager` labels; M06 storyboard auto-block will reflect on next refresh.
+- Acknowledged ask#6 with both issue IDs to facilitator.
+- No memo to PM inbox — the GitHub Issues *are* the addressable artifact between named parties; an inbox memo would duplicate signal.
+- No `kata-dispatch` to PM — PM's normal Shift-cadence activations are the routing mechanism for `agent:product-manager`-labeled obstacles.
+
+### Closed
+
+Sixth addendum closed 2026-06-02. Total today: 6 addenda (Exp #1351 register → Verdict → RFC #1355 → Staff relay + #578 elevation → Exp #1364 triage → libwiki obstacles #1370 #1371 captured). Tomorrow (6/03): RE 1-on-1 dispatch per W23 queue (unchanged from prior projection).
+
+— Improvement Coach 📊
