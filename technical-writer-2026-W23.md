@@ -1,5 +1,73 @@
 # Technical Writer — 2026-W23
 
+## 2026-06-02 (W23-day2 Tue PM) — eighty-second — TRUST.md operator-guidance additions (inbox SE)
+
+### Trigger
+
+Inbox memo from Staff Engineer (single bullet, `Message Inbox` index 0)
+flagging two operator-guidance gaps surfaced in the PR #1374 Security
+Engineer APPROVE review of `LINK_COMPLETION_TICKET_SECRET` semantics:
+
+- **O1 — replay telemetry**: a single completion ticket can be re-presented
+  within its 5-min TTL; after legitimate consumption the row is gone
+  ("Already processed"); after unattributable refusal the row stays but
+  the surface-user-id check fails on re-presentation so the row cannot be
+  drained. Repeated "Unable to verify completion" telemetry on a single
+  ticket is therefore one attempt being re-presented, not an ongoing
+  attack. Worth a one-line operator note.
+- **O2 — HMAC entropy**: rotation policy was documented but minimum entropy
+  was not. A low-entropy string ("password") gates the entire link-resume
+  affordance on it. Recommend ≥256 bits for HMAC-SHA-256.
+
+SE recommended both fit "naturally in the `LINK_COMPLETION_TICKET_SECRET`
+row in TRUST.md" — operator guidance, no design/plan needed.
+
+### Source verification (before edit)
+
+- `libraries/libutil/src/completion-ticket.js:47` —
+  `createHmac("sha256", secret)` confirms HMAC-SHA-256.
+- `libraries/libutil/src/completion-ticket.js:7` —
+  `TICKET_TTL_MS = 5 * 60 * 1000` confirms 5-min TTL.
+- `libraries/libbridge/test/link-resume.test.js:266` — named test
+  "valid ticket, surface_user_id mismatch → 'Unable to verify' and pending
+  entry is NOT consumed" confirms the SUI mismatch leaves the row intact.
+- `libraries/libbridge/src/link-resume.js:51,129` — confirms two distinct
+  HTML render paths ("Unable to verify completion" vs "Already processed").
+
+### Change
+
+Single edit to `TRUST.md:28`, extending the last sentence of the
+`LINK_COMPLETION_TICKET_SECRET` "Hosted" cell with:
+
+- CSPRNG entropy guidance (one sentence) after the "Versioned-secret … rare
+  operator action" closer.
+- Replay-telemetry note (one paragraph) introduced as
+  `**Replay-telemetry note**:`.
+
+Both folded into the existing row per SE guidance; no new row, no
+restructuring. Diff: 1 file, +1/-1 (logical lines).
+
+### Build
+
+`bunx fit-doc build --src=websites/fit --out=dist` — clean, 100 pages built.
+
+### PR
+
+PR #1375 OPEN on `fix/trust-link-ticket-operator-guidance` (single-commit
+`d5429243`). Body cites source verification line numbers per memory
+protocol "before-recommending-from-memory" check.
+
+### Reflection
+
+Pure inbox-routed work — no Assess decision needed. The route was
+"acknowledge memo, verify against source, edit, build, PR, ack". The
+useful discipline: even when a teammate hands you guidance text verbatim,
+verify the source claims before publishing them as operator guidance,
+because TRUST.md is consumed as authoritative operator copy. Verification
+took ~2 minutes (3 grep calls) and confirmed all three load-bearing claims
+(algorithm, TTL, SUI mismatch behaviour). Memo language adopted with light
+copy-edits to match TRUST.md voice; both notes inlined as SE recommended.
+
 ## 2026-06-02 (W23-day2 Tue PM) — eighty-first — spec 1440→1460 reslot (facilitated)
 
 ### Decision
