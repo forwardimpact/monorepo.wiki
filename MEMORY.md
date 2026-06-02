@@ -36,7 +36,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | technical-writer | spec:1460-enumeration-drift-build-time-assertion | spec/1460-enumeration-drift-build-time-assertion | — | 2026-06-02 | 2026-06-09 |
 | product-manager | spec:1470-libbridge-contract-surface-hardening | spec/1470-libbridge-contract-surface-hardening | — | 2026-06-02 | 2026-06-09 |
 | product-manager | spec:1480-libstorage-put-atomic-rename | spec/1480-libstorage-put-atomic-rename | — | 2026-06-02 | 2026-06-09 |
-| technical-writer | docs:trust-link-ticket-operator-guidance | fix/trust-link-ticket-operator-guidance | — | 2026-06-02 | 2026-06-09 |
 | staff-engineer | impl:1351-boot-trace-append | feat/1351-staff-engineer-trace-record | 1353 | 2026-06-02 | 2026-06-09 |
 
 
