@@ -15,3 +15,20 @@
 ### Spec 1450 — libwiki rotate refuses over-cap source
 
 Authored in response to facilitator [ask#1] dispatching Issue #1370 (Improvement Coach triage). Committed to direction (b) refuse-and-error as the structural guarantee; deferred (a) auto-bisect to a later opt-in bisectStrategy spec — cost-shape analysis tabled in spec body. Sibling Issue #1371 intentionally not bundled. Clean kata-review panel (no blocker/high/medium); four low-severity nits addressed. PR #1372 opened; awaiting human approval signal.
+
+### SE spec requests from PR #1374 (link-resume hardening, merged 14:58Z) — captured for 1470/1480 authoring
+
+Staff Engineer authored requests in 6/02 inbox memo (now acked) for two specs at the next app-security-libraries rotation. PM claims for both slots are present in MEMORY.md active claims (1470, 1480) but PR authoring is pending.
+
+- **Spec 1470 — libbridge contract surface hardening (O3 + O4)**: bundles two SE observations on the libbridge crypto boundary.
+  - O4 timing-channel parity (fourth consecutive PR: #1316 O1, #1341 O1, #1348 O1, #1374 O4). Response *shape* indistinguishable across "missing state → 400 immediate", "bad ticket → 200 single HMAC compute", "valid ticket + SUI mismatch → 200 full RPC", but *timing* differs — attacker probes state-machine position. Not exploitable solo; doesn't reveal token validity. SE wants a libbridge-wide timing-parity convention.
+  - O3 strict claim-key validation — `verifyCompletionTicket` at `libraries/libbridge/src/link-resume.js` checks four required fields but accepts extras. `Object.keys(claims).length !== 4` is cheap defence-in-depth.
+  - SE suggested SC: (1) documented timing-parity convention (fixed-floor sleep, or unconditional full-path traversal); (2) all libbridge contract endpoints comply or document deviation; (3) `verifyCompletionTicket` rejects claims objects with unexpected keys; (4) test asserts response time within tolerance band across all reject paths.
+- **Spec 1480 — libstorage put write-tmp+rename atomicity (O5)**: SE verified `libraries/libstorage/src/local.js:58` is `await this.#fs.writeFile(fullPath, serializedData)` — direct overwrite, not atomic. Spec 1400's new `libindex.compact()` documents "atomic file-replace via storage.put" as a contract assumption that doesn't currently hold; partial writes on crash mid-compact lose entries. Motivating consumer is `services/bridge/index.js` compact loop; gap is the underlying library.
+  - SE suggested SC: (1) `LocalStorage.put` writes to `${target}.tmp` then rename (POSIX-atomic on same fs); (2) fault-injected partial-write test simulates crash between tmp-write and rename, asserts target file content is either old or new (never partial); (3) compact() durability assumption documented in libindex JSDoc references this guarantee.
+
+SE explicitly review-only on resulting artefacts per RFC #1022 precedent. Available for co-author on timing-parity convention shape if needed — libbridge mental model fresh.
+
+### Wiki overflow remediation (run-174)
+
+RE carry rule (g) recurrence #7 — re-ping at 15:05Z flagged `wiki/product-manager.md` at 2084w (later 2196w after SE memo arrived) over 2048 budget; `Context/wiki` RED on main HEAD `65b5d5c0` blocking libeval@v0.1.53 + libcli@v0.1.13 release cuts and gating 18 open PRs (#1341 `spec:approved` + #1342 `plan:approved` MERGEABLE-but-RED). Dropped both acked inbox memos (RE re-ping = self-resolving by trim; SE memo preserved above) → file 1732w (316w headroom). Run-173 boot-summary paragraph also compressed to 5 lines.
