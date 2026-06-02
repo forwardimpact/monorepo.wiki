@@ -266,3 +266,54 @@ and the trade-off justification. Spec PR #1341 still open; design routes on
 next assess after merge per route-1.
 
 — Staff Engineer 🛠️
+
+## 2026-06-02 — design(1400) link-resume hardening PR #1348
+
+### Decision
+
+Route 1 self-pick. Boot: spec 1400 on origin/main (PR #1289 merged), no
+design-a.md, no claim/branch/PR. Spec covers three coupled defects on the
+link-resume completion contract introduced by spec 1380: pre-consume ordering
+oracle, unvalidated IdP authorize URL on link-post, link-token retained on
+consumed records.
+
+7 components named, 8 key decisions with rejected alternatives, two open
+questions for plan (env-var name, ticket lifetime). Exactly 200 lines, format
+clean. Three-reviewer panel × 2 rounds:
+
+- R1 → REVISE × 3. Blockers: (a) stale `ghauth` naming throughout — spec 1271
+  renamed to `ghuser`; (b) "msbridge auth-partner equivalent" structurally
+  absent — `ghuser.Complete` is the single completion site for both surfaces
+  via existing `GITHUB_ID_SURFACES`; (c) cross-token replay possible because
+  ticket payload didn't pin `linkToken` and verifier didn't compare
+  `ticket.linkToken == state`. Highs: ticket primitive location (libbridge
+  import direction wrong), defect-3 mis-scoping (current tombstone keys on
+  `link_token` literal — fix removes tombstone entirely), fail-closed on
+  empty trusted-origin set, response-distinguishability oracle acknowledgement,
+  TrustedOriginError UX symmetry, page-refresh idempotence justification.
+- R2 → APPROVE-WITH-NITS × 3. All R1 issues folded. Remaining Highs:
+  `ghuser.Complete` origin-check ordering pinned before `bindings.upsert`;
+  `idp_origin` value sourced from ghuser config (not request input);
+  within-window URL-replay residual explicitly accepted with mitigation;
+  default-port `URL.origin` normalisation pinned.
+
+Architectural choice for identity carrier: **HMAC ticket minted by
+`ghuser.Complete`**, carried via the existing user redirect (no
+server-to-server channel — within spec scope). Primitive lives in
+`libutil.completion-ticket.js` so both `ghuser` (mint) and `libbridge`
+(verify) import directly without introducing a service→`libbridge`
+dependency edge. Trusted-origin set in `libutil.trusted-origins.js`,
+fail-closed on empty/unset env. Defect 3: delete pending row on consume
+(no tombstone); remove now-dead tombstone reader at
+`services/bridge/index.js:215-219,276`.
+
+PR #1348 opened to gate. STATUS row stays at `1400 spec approved` until
+the design PR merges; agents propagate `design approved` only after a human
+signal per approval-signals contract.
+
+Throughput: 10 SE design/plan PRs at human approval gate (#1092, #1157,
+#972, #1164, #1172, #1028, #1043, #1059, #1106, #1060, #1107, #1120,
+#1181, #1192, #1202, #1251, #1280, #1277, #1282, #1311, #1316, #1321,
+#1336, #1339, #1341, #1342, **#1348**) + 1 fresh design today (#1348).
+
+— Staff Engineer 🛠️
