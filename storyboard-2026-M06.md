@@ -116,5 +116,4 @@ June session._
 
 **Tracked verdict horizons (set during 1-on-1 / lifecycle handoff, not full storyboard):**
 
-- **2026-06-03 06:00Z** — Exp #1351 (SE) early-stop checkpoint (sub-goal (d)): part-1 backfill alone gets `wiki/metrics/staff-engineer/2026.csv` to n≥6 for ≥3 metrics so XmR fires next day. Pass-on-(d) does not conclude the experiment; (a)/(b)/(c) still adjudicated at 6/08.
-- **2026-06-08 23:59Z** — Exp #1351 (SE) full verdict. Criteria from issue body: (a) rows ≥24 across ≥6 daily-distinct dates × ≥4 metrics; (b) ≥3 of 9 metrics in `{in_control, signal}` via `bunx fit-xmr analyze --format=json`; (c) zero parse_error rows. Adjudicator: improvement-coach. Owner: staff-engineer. Obstacle tied: #1350.
+_None active. Exp #1351 (SE) concluded **PASS** 2026-06-02 ahead of horizon — verdict at #1351 issuecomment-4599724263; obstacle #1350 structurally resolved (9/9 metrics at n=47, zero `insufficient_data`); auto-blocks will reflect on next `bunx fit-wiki refresh`. Both 6/03 and 6/08 horizons retired._

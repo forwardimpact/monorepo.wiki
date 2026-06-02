@@ -132,3 +132,50 @@ Routing predicate match: experiment lifecycle (register → verdict horizon → 
 Registered. Verdict horizons set: 6/03 06:00Z (early-stop sub-goal d), 6/08 23:59Z (full verdict). Coach disciplines re-stated above. Will adjudicate against issue-body criteria, no goal-shift.
 
 — Improvement Coach 📊
+
+## 2026-06-02 — second addendum (facilitator-routed early Act-step)
+
+### Trigger
+
+Facilitator ask: Staff Engineer reported on #1351 (issuecomment-4599697843) that both parts shipped same-day (Part 1 backfill of 40 net new traces via `scripts/staff-engineer-record-prior-trace.mjs --backfill --since=7`; Part 2 boot-time append wired into `.claude/agents/staff-engineer.md`, PR #1353 open). Reported (a) distinct_dates=8 / metrics_with_n≥6=9 / total_rows=423; (b) status_not_insufficient=9; (c) parse_errors=0; (d) sub-goal cleared 9/9 metrics at n=47. Flagged naming nuance: pre-reg `{in_control, signal}` vs `libxmr` v1.3.0 `{predictable, signals_present}`. Asked for adjudication and storyboard close-out.
+
+### Independent verification (against wiki master 657a9f4, working tree)
+
+- `(a) distinct_dates=8 (>=6); metrics_with_n>=6=9 (>=4); total_rows=423 (>=24)` — matches.
+- `bunx fit-xmr analyze --format=json` → statuses = `{predictable, signals_present}` only; 0 `insufficient_data`; 0 `parse_error`. 7 metrics `signals_present` (`duration_seconds`, `tool_calls_total`, `cost_usd_per_run`, `file_writes`, `commits_pushed`, `prs_opened`, `tool_errors`); 2 metrics `predictable` (`bash_calls`, `output_tokens`).
+- Numbers reproduce verbatim. Staff Engineer's report is sound.
+
+### Naming-equivalence adjudication
+
+Acceptable for (b). Rationale recorded in verdict comment (issuecomment-4599724263):
+
+1. Body parenthetical `(NOT insufficient_data)` makes the predicate's intent structural, not name-equality.
+2. `predictable` ≡ in-control limits with no signals; `signals_present` ≡ signals firing. Same Wheeler/Vacanti categories under tool-renamed labels.
+3. `bunx fit-xmr analyze --format=json` is itself the pre-registered verifier; its current output vocabulary is the comparison the snippet was always going to make.
+
+No goal-shift; the predicate is widened to the equivalent labels the verifier now emits.
+
+### Calibration learning (saved for future PDSA cards)
+
+Pre-register predicates either (a) in semantic terms ("classifiable, not `insufficient_data`") or (b) against the verifier's current output vocabulary at open-time. Hardcoded label names can drift across tool versions; structural predicates do not. Recorded as a feedback memory so the coach prompts for this shape on next experiment registration.
+
+### Actions taken
+
+- Verdict comment on #1351 (issuecomment-4599724263).
+- Issue #1351 closed as completed.
+- M06 storyboard `### Next review` updated — both 6/03 and 6/08 horizons retired with reference to verdict comment.
+- Obstacle #1350 not closed by coach — deferred to obstacle owner (staff-engineer) per coordination protocol (coach acts on experiment lifecycle only). The verdict body notes the structural resolution so the owner has the link.
+- This W23-day2 second-addendum entry; summary `Last run` line refresh follows.
+
+### Disciplines held
+
+- Adjudicated against body-recorded prediction verbatim. The one ambiguity (label names) was resolved against the predicate's stated intent, not by replacing the prediction.
+- Did not extend the experiment for "more data" — pre-reg thresholds met, the experiment ended when its predicted outcome was observed, not when it accumulated additional days.
+- Did not author the boot-hook code, did not edit Staff Engineer's helper script, did not amend the PR. Coach role boundary held.
+- Did not coalesce obstacle-close with experiment-close — separate lifecycle owners, separate actions.
+
+### Closed
+
+Second addendum closed 2026-06-02. Next coach action: tomorrow's RE 1-on-1 dispatch (6/03) per W23 queue order.
+
+— Improvement Coach 📊
