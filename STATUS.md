@@ -146,7 +146,7 @@ updated in place.
 1220	spec	approved
 1230	plan	implemented
 1240	design	draft
-1250	spec	draft
+1250	spec	cancelled
 1260	spec	cancelled
 1270	plan	approved
 1270/libbridge-tenancy	plan	implemented
