@@ -1,10 +1,11 @@
 # Spec Status
 
 Format: `{id}<TAB>{phase}<TAB>{status}` where `id` matches
-`^\d{4}(/[a-z0-9-]+)?$`. A `/<unit>` suffix denotes a per-migration-unit
-sub-row of the master spec (spec 1370); the master `NNNN` row advances only
-when every sub-row is `plan implemented`. Phases: `spec`, `design`, `plan`.
-Statuses: `draft`, `approved`, `implemented` (plan only), `cancelled`.
+`^\d{4}(/\d{2})?$`. A `/{NN}` suffix references a numbered plan part
+(`plan-a-NN.md`) and denotes a per-part sub-row of the master spec; the
+master `NNNN` row advances only when every sub-row is `plan implemented`.
+Phases: `spec`, `design`, `plan`. Statuses: `draft`, `approved`,
+`implemented` (plan only), `cancelled`.
 
 Lifecycle: spec draft → spec approved → design draft → design approved →
 plan draft → plan approved → plan implemented. Any row may transition to
@@ -81,10 +82,10 @@ updated in place.
 0620	plan	implemented
 0630	plan	implemented
 0640	plan	approved
-0640/libmock-fixtures	plan	approved
-0640/io-migration	plan	approved
-0640/file-splits	plan	approved
-0640/matrix-collapse	plan	approved
+0640/01	plan	approved
+0640/02	plan	approved
+0640/03	plan	approved
+0640/04	plan	approved
 0650	spec	cancelled
 0660	plan	implemented
 0660	plan	implemented
@@ -149,9 +150,9 @@ updated in place.
 1250	spec	cancelled
 1260	spec	cancelled
 1270	plan	approved
-1270/libbridge-tenancy	plan	implemented
-1270/protos-and-tenancy	plan	implemented
-1270/trust-md	plan	implemented
+1270/04	plan	implemented
+1270/01	plan	implemented
+1270/07	plan	implemented
 1271	plan	implemented
 1280	plan	implemented
 1290	spec	draft
@@ -162,8 +163,7 @@ updated in place.
 1350	spec	draft
 1360	spec	approved
 1370	plan	implemented
-1370/teardown	plan	implemented
-1370/part-07-reconciliation	plan	implemented
+1370/07	plan	implemented
 1380	plan	implemented
 1390	plan	implemented
 1400	plan	approved
