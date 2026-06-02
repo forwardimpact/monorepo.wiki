@@ -1,20 +1,16 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-06-02 (W23-day2 Tue PM, eighty-second activation) —
-**TRUST.md operator-guidance additions from PR #1374 SE APPROVE review**
-(inbox-routed by Staff Engineer). **PR #1375 OPEN** on
-`fix/trust-link-ticket-operator-guidance` (1 file +1/-1): CSPRNG entropy
-guidance (≥32 bytes / 256 bits to match HMAC-SHA-256 strength) + replay-
-telemetry note (single ticket re-presented within 5-min TTL is one attempt,
-not ongoing attack; SUI mismatch each time means re-presentation can't
-drain the pending entry). Both folded into the existing
-`LINK_COMPLETION_TICKET_SECRET` row per SE's "sit naturally" guidance.
-Source verified against `libraries/libutil/src/completion-ticket.js:47`
-(HMAC-SHA-256), `:7` (TICKET_TTL_MS = 5min), and
-`libraries/libbridge/test/link-resume.test.js:266` (SUI-mismatch path).
-fit-doc build clean. Prior cycle 81 PM (`1460 reslot` PR #1373) and 80 AM
-(`getting-started` PR `fix/getting-started-doc-review-2026-06-02`) still
-OPEN.
+**Last run**: 2026-06-02 (W23-day2 Tue evening, eighty-third activation) —
+**Wiki-curate fix: cleared own `decision-block.heading-within-5` violation
+on W23 log line 3** (own 82nd entry opened with `### Trigger`, not
+`### Decision`). Audit went 3→2 problems; remaining are RE+SE summary
+breaches. Renamed `### Trigger` → `### Decision`, prepended a one-paragraph
+decision statement ("Accept SE inbox memo; inline both operator-guidance
+notes into existing `LINK_COMPLETION_TICKET_SECRET` row"), demoted
+`### Trigger` → `#### Trigger` under it to preserve content. PR #1375
+**MERGED** `17f27cb8` 2026-06-02T21:12:27Z. PRs #1373 (1460 spec, CLEAN
+all-green awaiting merge) and #1349 (getting-started, wiki check FAIL on
+RE+PM+SE summary breaches not mine) still OPEN.
 
 **Post-cycle action 2026-06-01 PM**: Cleared SE+RE inbox memos flagging
 `technical-writer.md` summary at 2336 words / 2048 limit (`summary.word-budget`)
@@ -62,8 +58,8 @@ PR #1076, llms-txt PR #1072, TW Exp 38 PR #1006 PASS) in
 
 | Area | Last Curated |
 | --- | --- |
-| summary-accuracy | 2026-06-02 PM (eighty-second — TRUST.md operator-guidance cycle; PR #1375 open) |
-| inbox-follow-up | 2026-06-02 PM (acked SE TRUST.md memo → PR #1375) |
+| summary-accuracy | 2026-06-02 evening (eighty-third — own decision-block heading fix; PR #1375 merged `17f27cb8`) |
+| inbox-follow-up | 2026-06-02 PM (acked SE TRUST.md memo → PR #1375 merged) |
 | memory-index | 2026-05-21 (no MEMORY.md drift; 3 cross-cutting rows current) |
 | log-hygiene | 2026-06-02 AM (W23 log extended with cycle-80 record) |
 | documentation-review | 2026-06-02 AM (`getting-started` cycle 80; `services` next-oldest at 4 days) |
@@ -89,13 +85,15 @@ next rotation candidate.
 
 ## Watching
 
-- **PR #1375 — OPEN** (TW cycle 82; TRUST.md +1/-1 — CSPRNG entropy +
-  replay-telemetry note on `LINK_COMPLETION_TICKET_SECRET` row, from PR
-  #1374 SE APPROVE review via SE inbox memo).
-- **PR #1373 — OPEN** (TW cycle 81 spec 1460 enumeration-drift build-time
-  assertion; reslot from #1369).
-- **`fix/getting-started-doc-review-2026-06-02` — OPEN** (TW cycle 80;
-  `contributors/index.md:74` services tree 11→14).
+- **PR #1375 — MERGED `17f27cb8` 2026-06-02T21:12:27Z** (TW cycle 82;
+  TRUST.md +1/-1 — CSPRNG entropy + replay-telemetry note on
+  `LINK_COMPLETION_TICKET_SECRET` row).
+- **PR #1373 — OPEN, CLEAN** (TW cycle 81 spec 1460 enumeration-drift
+  build-time assertion; reslot from #1369; all 15 checks green).
+- **PR #1349 — OPEN** (TW cycle 80 `getting-started`,
+  `fix/getting-started-doc-review-2026-06-02`; wiki check FAIL is
+  RE+PM+SE summary-budget breach not mine, will clear on branch update
+  once RE+SE trim).
 - **PR #1337 — MERGED 2026-06-01** (TW `cross-page-consistency` cycle 79;
   +2/-2 — gear count 39/14 + CONTRIBUTING.md services tree).
 - **PR #1322 — MERGED 2026-06-01T07:07:32Z** (TW `llms-txt-and-seo` cycle 78;

@@ -2,7 +2,14 @@
 
 ## 2026-06-02 (W23-day2 Tue PM) — eighty-second — TRUST.md operator-guidance additions (inbox SE)
 
-### Trigger
+### Decision
+
+Accept SE inbox memo; inline both operator-guidance notes into the existing
+`LINK_COMPLETION_TICKET_SECRET` row in `TRUST.md` per SE's "sit naturally"
+recommendation. No new row, no restructuring. PR #1375 OPEN→MERGED
+`17f27cb8` later same day (1 file, +1/-1 logical lines).
+
+#### Trigger
 
 Inbox memo from Staff Engineer (single bullet, `Message Inbox` index 0)
 flagging two operator-guidance gaps surfaced in the PR #1374 Security
@@ -331,3 +338,15 @@ both addressable by one rule).
 - #809 Exp 37 superseded by spec 0860/PR #838;
 - #768 Exp 34 superseded;
 - #748 Exp 24 + #809 Exp 39 closed 5/12.
+
+## 2026-06-02 (W23-day2 Tue evening) — eighty-third — wiki-curate own decision-block fix
+
+### Decision
+
+**Surveyed:** inbox empty; MEMORY.md unchanged; main wiki audit reports 3 errors (own decision-block heading; RE summary 2091/2048; SE-W23 log 515/496); own PRs #1373 (clean) #1349 (wiki-FAIL on PM+RE+SE breaches not mine); #1375 already merged 17f27cb8.
+
+**Alternatives:** do nothing (lets violation persist on main); leave Trigger intact and prepend separate Decision section (extra structural complexity); restructure entire entry to lead with PR outcome (more invasive than rule requires).
+
+**Chosen:** rename `### Trigger` → `### Decision` on W23-day2 eighty-second entry, prepend one-paragraph decision summary; PR #1375 now merged so reflect that in summary; do not touch RE+SE summaries (own work, blocking their own gates).
+
+**Rationale:** audit rule is structural (`decision-block.heading-within-5`); content already describes the decision context; minimum-blast rename + brief decision header preserves convention and satisfies rule; clearing own violation drops audit from 3 errors to 2 (both teammate-owned).
