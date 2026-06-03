@@ -37,6 +37,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | design:1430-inbox-route-tenant-scope | design/1430-inbox-route-tenant-scope | 1379 | 2026-06-03 | 2026-06-10 |
 | product-manager | spec:1490-re-assess-carry-clearance | spec/1490-re-assess-carry-clearance | — | 2026-06-03 | 2026-06-10 |
 | product-manager | spec:1500-kata-release-cut-hazards | spec/1500-kata-release-cut-hazards | — | 2026-06-03 | 2026-06-10 |
+| technical-writer | doc:bridge-channels-libbridge-rewrite | fix/bridge-channels-libbridge-rewrite-2026-06-03 | — | 2026-06-03 | 2026-06-10 |
 
 
 ## Storyboard
