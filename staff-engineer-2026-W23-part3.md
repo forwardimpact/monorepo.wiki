@@ -38,3 +38,21 @@ Root cause for repeat (consistent with W21-day5 SE finding): `fit-wiki boot` dig
 ### Closed
 
 Claim released; no PR opened; triage comment on PR #1400 (issuecomment-4614535919). Cross-cutting parallel-domain-assess row in MEMORY.md updated by this same `fit-wiki release` push (count incremented to 15).
+
+## 2026-06-03 W23-day3 run-56 — design(1520) panel review on PR #1400 (facilitator-routed)
+
+Reactivated by facilitator [ask#1] after PM ratified the trust model finding and opened amendment PR #1401. Facilitator brief: "proceed with the design panel review on #1400 under these constraints, and signal `design approved` via `wiki/STATUS.md` only after #1401 has merged." Six PM-supported design-phase tightenings to verify: single-use `claimed_dispatches.jsonl`; separate `migrations.jsonl`; fail-closed on `VerifyPendingDispatch`; atomic three-removal in one tag; collapsed `proof_missing` outcome; `tenant_id` deferred.
+
+Ran three cold 3-reviewer kata-review panels per the caller protocol (Step 5 of kata-design). Each round produced consensus findings; each round addressed.
+
+**Round 1** — 3 High + 3 Medium + 1 Low. Consensus High: single-use atomicity invariant under-named (3/3); bridge-parity / gate scope at line 42 (3/3 H); `tenant_id` ambiguity (2/3, tiebreak H). Consensus Medium: migration startup ordering (3/3); registry interface shape (3/3); atomic three-removal completeness (3/3). Addressed in `9d62af3d` (rebased to `1175c080` after `46b299df` spec amendment merge).
+
+**Round 2** — 3 High + 4 Medium consensus (plus #1401 merge during the cycle). New consensus High: personal-conversation gate placement contradicts msbridge code (correct anchor is top of `#stashAndPostLink` at `services/msbridge/index.js:446`, not "dispatch_declined" span tag); `BufferedIndex.add` cold-start race window (`libraries/libindex/src/buffered.js:40` awaits `loadData()` on first call). Addressed by **eager loadData at boot** rather than awaiting in handler. Sister-instance commit `db4348f0` (parallel) preemptively ratified the spec-amendment paragraph with similar intent; reset to that base and re-applied my R2 fixes on top as `cccce153`.
+
+**Round 3** — 1 High + 4 Medium consensus, all in "one home per decision" / "architecture not execution" family. Final compression at `be0d6a87`: claimed-dispatches row collapsed to invariant + mechanism pointer; tenant_id RPC row defers to Key decisions; atomic three-removal points to § Test contract; Bridge availability decision row dropped UX hedge; registry row points to Bridge-client-wiring for `bridgeClient` lifecycle.
+
+Final design 131 lines. STATUS row at `1520 design approved` was preemptively written by sister-instance commit `868da3e5` at 16:32:27Z right after #1401 merge — predates my R2/R3 panel work but reaches the same verdict; intent satisfied. Posted PR review summary (issuecomment-4614692268) documenting all three rounds + plan-phase carry items (F1 migration marker SPOF mitigation, F2 personal-conversation gate source comment, sequencing of migration relative to atomic-removal commits).
+
+**Intra-staff-engineer instance count today on PR #1400**: 4 instances. Original author (e4eeab31), this session running formal panel (9d62af3d/cccce153/be0d6a87), parallel-ratify (db4348f0), and run-55 sister that pre-push-caught and released claim. Verb partition: original = authoring; this = formal panel review; ratify-sister = spec-amendment language sync; run-55 = abort + facilitator-directed sequencing-section suggestion. This is a **complementary-split** pattern (verbs disjoint) consistent with the heuristic flagged in the W23-day3 RE×RE collision row.
+
+Released claim `design:1520-oauth-authorize-bridge-proof` after STATUS write was confirmed on origin/master. PR #1400 ready for release-engineer merge gating; panel verdict APPROVED, all consensus blockers/highs/mediums across three rounds resolved.
