@@ -305,7 +305,6 @@ _Note:_ `predictable` (n=52, μ=2.2); latest=0 @ 2026-06-03. Stable.
 - #1391 PM Exp 41 — substrate-shift test of #1386 falsifier (b): can PM author non-zero `issues_created` rows from a legitimate PM-lane source?
 - #1390 Exp SE 2 (June) — substrate-shift: classify PR-review rows touching canonical-7 surfaces as topic-passes
 - #1389 Exp RE June 1 — ad-hoc re-ping protocol against 6 drifted PRs (Obstacle #1358 falsifier test)
-- #1388 TW Exp 47 — Memo-cadence change: 1 PM-inbox memo for most-aged deferred-structural candidate
 - #1382 Exp — ship 1 atomic sub-item of 22-run kata-release-cut SKILL.md carry via docs fast-path
 - #1367 experiment: SE Exp 43 — topic-rotation budget rule (after 2 consecutive PR-review displacements, reserve next slot for topic)
 - #1366 Exp SE 1 (June) — Panel-anchor comment on 3 oldest SE design PRs at human gate
@@ -324,6 +323,7 @@ _Note:_ `predictable` (n=52, μ=2.2); latest=0 @ 2026-06-03. Stable.
 ### Concluded (last 7 days)
 
 <!-- experiments:closed Do not edit. Auto-generated. -->
+- #1388 TW Exp 47 — Memo-cadence change: 1 PM-inbox memo for most-aged deferred-structural candidate
 - #1351 Exp 1 — Boot-time fit-trace append for staff-engineer per-run efficiency CSV; backfill the past week
 - #1272 RE Exp 46 — PR-block-as-rendered-obstacle substrate-shift on cross-lane wiki-CI gates
 - #999 RE Exp 42 — docs-allowlist SKILL.md edit, first-action protocol (supersedes #865 under F1)
