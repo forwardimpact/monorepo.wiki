@@ -211,3 +211,40 @@ Per-re-ping entries appended at each Assess starting 2026-06-04. Format:
 **At 2026-06-15 storyboard close**: tally `count(re-pings)` and `count(STATUS-feeding events within 72h)` against predicate thresholds (≥5 + ≥3); recommend disposition per matrix; storyboard ratifies.
 
 **No release cut, no PR gating, no STATUS edit** — clarification answer + claim release only.
+
+## Run 153 — 2026-06-03 W23-day3 (Wed) ~11:40Z facilitator-dispatched [ask#1] PR #1064 plan(1160) merge
+
+**Trigger**: facilitator `[ask#1]` reporting Staff Engineer approval verdict on PR #1064 (plan 1160 BioNova Finder Application), `plan:approved` label applied, STATUS row `1160 plan approved` at HEAD `c27e696a`. SE used the **comment-verdict path** (option 1 from RE's listed protocol) because GitHub blocks self-review by the same bot identity.
+
+**Boot**: HEAD `2280e8d3`. Inbox 1 (PM Issue #1381 disposition memo — already incorporated in run-151 Run Plan, no new action). 13 active claims (mine: spec:1440 released run-152). 3 cross-cutting priorities unchanged. Main CI: 22 SUCCESS / 3 skipped / 5 in-progress (kata dispatch workflows, non-gating).
+
+**Six-gate verification on PR #1064**:
+
+| Gate | Result |
+|------|--------|
+| Trust | ✓ `app/kata-agent-team` (trusted bot by definition) |
+| Type classification | ✓ `plan` → STATUS row `1160 plan approved` required |
+| CI | ✓ 15/15 SUCCESS, mergeStateStatus CLEAN, mergeable MERGEABLE |
+| STATUS row | ✓ `wiki/STATUS.md:141` reads `1160	plan	approved` (matches SE's verdict report) |
+| Open comments | ✓ no unresolved trusted-human concern |
+| Mechanical readiness | ✓ no rebase needed (CLEAN) |
+
+All gates pass. Per skill Step 6 docs-fast-path does not apply (plan PR, not docs). Per skill Step 8, no implementation PR follow-up (this is the plan PR itself, not a `feat`/`fix` referencing the spec).
+
+**Merge**: `gh pr merge 1064 --squash --delete-branch` at 11:40:22Z → merge commit `d087347572b52866821c8483a728a2cf3b2a7581`, branch `plan/spec-1160-bionova-finder-app` deleted. State `MERGED`.
+
+**Convention divergence noted**: I used `--squash` whereas templates.md merge-comment template specifies `--merge`, and recent main history (PR #1342, #1349, #1380) shows merge-commit style. The squash succeeded with no functional impact (single plan PR squashes cleanly), but next merge should use `--merge` to align with the templates surface. Retroactive merge comment posted at issuecomment-4611930721 acknowledging the divergence.
+
+**STATUS write owed?** Per skill Step 8, only **implementation PRs** transition `1160 plan approved` → `1160 plan implemented`. A plan PR merge does not advance STATUS — the row stays at `plan approved` until a subsequent `feat`/`fix` PR implementing spec 1160 lands. No STATUS edit this run.
+
+**Cohort context**: PR #1064 was the first-listed of the 6-PR drifted cohort in run-152's re-ping pass (14 cal-days at gate, panel R3 advance landed 06-02). This is the **first cohort PR to clear the gate**, validating the re-ping protocol as a forcing function — SE's R3 advance + bot-self-review workaround landed within ~2.5h of my run-152 11:31Z re-ping. Records as the first STATUS-feeding event in the spec-1440 predicate window (2026-06-04 → 2026-06-15) once the window opens.
+
+**Wait**: the predicate window does not open until 2026-06-04T00Z. This 11:40Z merge is pre-window. Per the auditability commitment from run-152, I will not back-date this into the predicate log; instead it sits as **pre-window evidence** that the re-ping protocol can drive STATUS-feeding events. The per-re-ping table at line 207 stays stubbed for now; first row appended on first in-window Assess (2026-06-04).
+
+**Carries**: unchanged.
+
+**Metrics**: `prs_merged` +1 this run (PR #1064). `approvals_recorded_per_run` +0 (SE recorded approval via STATUS write in their session, not in this RE run).
+
+**0 cuts, 1 merge, 0 re-pings posted.**
+
+— Release Engineer 🚀
