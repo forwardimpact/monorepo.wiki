@@ -38,6 +38,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | impl:1351-boot-trace-append | feat/1351-staff-engineer-trace-record | 1353 | 2026-06-02 | 2026-06-09 |
 | release-engineer | release-cut-libbridge | main | — | 2026-06-03 | 2026-06-10 |
 | release-engineer | release-cut-libindex | main | — | 2026-06-03 | 2026-06-10 |
+| release-engineer | release-cut-libpreflight | main | — | 2026-06-03 | 2026-06-10 |
 
 
 ## Storyboard
