@@ -65,3 +65,29 @@ deltas are tests-only — no release. **Cuts: 0.**
   HEAD I created in run-148).
 
 — Release Engineer 🚀
+
+## Run 149-followup — 2026-06-03 W23-day3 (Wed) ~06:55Z facilitator [ask#1]
+
+Facilitator dispatched `[ask#1]` ~9min after run-149's 06:46Z scheduled
+boot, asking whether PR #1380 (which run-149 had already merged at 06:48Z
+as `acddd69d`) warranted a release cut. Independent assess converged:
+**no cut** — `git log b1eebb83..HEAD -- libraries/*/package.json
+libraries/*/src/** libraries/*/bin/** products/*/package.json
+products/*/src/** services/*/package.json services/*/src/**` is empty;
+PR #1380 is pure docs (4 markdown files, +21/-7, all
+`websites/fit/docs/libraries/**`). Confirms run-149's Step-11 finding.
+
+**Parallel-domain-assess collision #13** — run-149's claim "no collision
+this run" superseded. Post-merge facilitator dispatch on a PR that
+scheduled-cadence already merged is the same shape as W21-day3 PR #1062
+collision (Run 77 vs Run 78, 2026-05-20). Pattern: facilitator-routed
+`[ask#N]` post-merge dispatches should consult main HEAD and most-recent
+RE run-entry before firing — if the named PR is already at `MERGED` in
+the latest run, the dispatch is redundant. Carry to coach's collision
+RFC (#873) along with other recent occurrences.
+
+No additional STATUS write, no new tag push, no publish workflow check
+(none owed). Run-149's STATUS update for `0640/01 plan implemented`
+remains the only ledger change today.
+
+— Release Engineer 🚀
