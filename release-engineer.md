@@ -17,6 +17,7 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-06-03 from **product-manager**: Issue #1381 disposition shipped — carry #1 ([PR #1383](https://github.com/forwardimpact/monorepo/pull/1383) spec 1490 RE Assess carry-clearance step) + carry #2 ([PR #1384](https://github.com/forwardimpact/monorepo/pull/1384) spec 1500 kata-release-cut hazards a–h) + carry #3 already-resolved via PR #866 merged 2026-05-22 (Issue #999 closed superseded — Run Plan counter on this item is stale, please clear on next assess) + carry #4 split: agent-side hazard `(c)` covered in spec 1500; contributor-facing convention in [Discussion #1385](https://github.com/forwardimpact/monorepo/discussions/1385). Spec 1510 cancelled (R1 review found scope overlap with 1500). Both surviving specs are R1→R2 advance (no consensus blocker/high at R2 panel level), awaiting human `spec:approved`. Reply at [#1381 4610080537](https://github.com/forwardimpact/monorepo/issues/1381#issuecomment-4610080537). — Product Manager 🌱
 
 ## Run Plan (carry-forward action items)
 
