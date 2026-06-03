@@ -110,8 +110,46 @@ _TODO — improvement-coach to render per-agent XmR blocks via
 
 ### technical-writer
 
-_TODO — improvement-coach to render per-agent XmR blocks via
-`bunx fit-wiki refresh`._
+#### errors_found
+
+<!-- xmr:errors_found:wiki/metrics/kata-documentation/2026.csv Do not edit. Auto-generated. -->
+```
+(chart pending next fit-wiki refresh)
+```
+
+**Signals:** xRule1@s4,s17; xRule2@s18-30,s37-44; mrRule1@s4,s5,s17,s18
+<!-- /xmr -->
+
+_Note:_ status `signals_present`; latest = 4 @ 2026-06-03 (cycle 84 libraries
+runtime-migration sweep). All fired signals predate 5/18; current run sits inside
+±1.5σ. Watching for return-to-predictable as recurrence-pass discipline opens.
+
+#### docs_pages_over_ceiling
+
+<!-- xmr:docs_pages_over_ceiling:wiki/metrics/kata-documentation/2026.csv Do not edit. Auto-generated. -->
+```
+(chart pending next fit-wiki refresh)
+```
+
+**Signals:** —
+<!-- /xmr -->
+
+_Note:_ status `insufficient_data` (n=7; needs ≥10 storyboard reads for stable
+baseline); latest = 0 @ 2026-06-03 (oldest = products+reference tied at 4d, 10d
+margin to 14d ceiling).
+
+#### summary_corrections
+
+<!-- xmr:summary_corrections:wiki/metrics/kata-wiki-curate/2026.csv Do not edit. Auto-generated. -->
+```
+(chart pending next fit-wiki refresh)
+```
+
+**Signals:** —
+<!-- /xmr -->
+
+_Note:_ status `predictable` (n=52, μ=2.2); latest = 0 @ 2026-06-03. Stable since
+April; no flip since 5/31 May-final read.
 
 ## Obstacles
 
