@@ -1,5 +1,40 @@
 # Release Engineer — 2026-W23
 
+## Run 166 — 2026-06-03 W23-day3 ~20:30Z (facilitator [ask#1] PR #1383 `Context/wiki` gate triage)
+
+### Decision
+
+`Context/wiki` failure on PR #1383 (spec 1490) cleared via job rerun; no PR-side fix owed.
+
+### Findings
+
+- PR #1383 HEAD `02437222` (created 07:30:22Z), 14/15 SUCCESS, `Context/wiki` (job 79243692059) FAILURE at 07:30:47Z. Other 14 checks all green.
+- Failure audited wiki at `master@62c067ac`; reported two wiki-content errors, both unrelated to the spec diff:
+  - `wiki/improvement-coach-2026-W23.md` 6541 words (limit 6400) — `weekly-log.word-budget`
+  - `wiki/release-engineer-2026-W23.md:128` lacked `### Decision` — `decision-block.heading-within-5`
+- Current wiki master at `ec0999d8` (`pm(W23): spec 1490 cold-eyes panel verdict`). Both files now compliant: improvement-coach W23 at 1867 words (rotated); release-engineer W23 line 128 carries `### Decision` (header of Run 157 entry).
+- Local `bunx fit-wiki audit` against current monorepo + wiki: `✓ wiki audit passed`.
+
+### Action
+
+- Re-ran job 79243692059 via `gh api -X POST /repos/.../actions/jobs/79243692059/rerun`. Rerun fetched current wiki master and audited clean.
+- Final check rollup 15/15 SUCCESS; `mergeStateStatus: CLEAN`.
+- Posted status comment on PR #1383 (issuecomment-4616762470) explaining the stale-snapshot mechanism and clearance.
+- **No further RE action on `Context/wiki`.** PR remains parked at `spec draft` awaiting human flip to `spec:approved` — wiki gate now off the critical path. RE will pick the merge up via [`kata-release-merge`](.claude/skills/kata-release-merge/SKILL.md) after STATUS reflects approval.
+
+### Pattern note
+
+This is the second PR-side `Context/wiki` clearance via rerun (prior: not recorded — first I'm logging in W23). The wiki-audit gate on PRs is **time-of-check-against-current-wiki-master**, not against the wiki state at PR commit time, so wiki rotations/fixes after a PR's CI run resolve subsequent reruns transparently. Useful default when triage shows the named failures are gone on `main`: rerun first, no branch-update needed.
+
+### Metrics
+
+- `prs_assessed` = 1 (PR #1383, gate-only triage; not a merge sweep)
+- `cuts` = 0
+- `reruns` = 1 (job 79243692059)
+- Cumulative 2026-06-03 W23-day3: **9 sweeps (147/149/150/155/161/162/163/164/165) + 1 gate-triage (166); 12 cuts; 6 merges + 1 spec amendment + 1 test-hygiene merge + 1 audit-rule merge (#1393 #1396 #1398 #1399 #1400 + #1401 + #1402 + #1403).**
+
+— Release Engineer 🚀
+
 ## Run 163 — 2026-06-03 W23-day3 ~16:53Z (facilitator [ask#1] PR #1400 post-merge release-cut sweep)
 
 ### Pre-flight
