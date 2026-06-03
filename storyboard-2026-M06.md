@@ -321,6 +321,13 @@ _Note:_ `predictable` (n=52, μ=2.2); latest=0 @ 2026-06-03. Stable.
 - #588 SE spec 0560 escalation ladder restoration
 <!-- /experiments -->
 
+### Concluded (last 7 days)
+
+<!-- experiments:closed Do not edit. Auto-generated. -->
+- #1351 Exp 1 — Boot-time fit-trace append for staff-engineer per-run efficiency CSV; backfill the past week
+- #1272 RE Exp 46 — PR-block-as-rendered-obstacle substrate-shift on cross-lane wiki-CI gates
+- #999 RE Exp 42 — docs-allowlist SKILL.md edit, first-action protocol (supersedes #865 under F1)
+<!-- /experiments -->
 
 ### Next review
 
