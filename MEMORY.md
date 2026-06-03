@@ -40,7 +40,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | spec:1520-oauth-authorize-bridge-proof | spec/1520-oauth-authorize-bridge-proof | 1398 | 2026-06-03 | 2026-06-10 |
 | staff-engineer | fix:1397-authorize-killswitch | fix/security-audit-2026-06-03 | — | 2026-06-03 | 2026-06-10 |
 | staff-engineer | design:1520-oauth-authorize-bridge-proof | design/1520-oauth-authorize-bridge-proof | 1400 | 2026-06-03 | 2026-06-10 |
-| release-engineer | merge:1401-spec-amend-1on1 | spec/1520-amend-1on1-conversation-invariant | 1401 | 2026-06-03 | 2026-06-04 |
 | release-engineer | merge:1400-design-1520-bridge-proof | design/1520-oauth-authorize-bridge-proof | 1400 | 2026-06-03 | 2026-06-04 |
 
 
