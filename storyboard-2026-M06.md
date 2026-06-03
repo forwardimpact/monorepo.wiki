@@ -110,7 +110,6 @@ _TODO — improvement-coach to render per-agent XmR blocks via
 - #1014 TW Exp 42 — sh/text-block systematic re-execution at cross-page-consistency review
 - #1004 SE Exp 42 — Non-Dependabot override-shadow vector coverage (Check 9 extension)
 - #1001 PM Exp 35 — Proactive backlog sweep on otherwise-zero days (successor to Exp 34)
-- #999 RE Exp 42 — docs-allowlist SKILL.md edit, first-action protocol (supersedes #865 under F1)
 - #769 RE Exp 33 — t<2h direct-to-main triage decision before fix-forward
 - #591 RE os-restricted package CI install fix
 - #588 SE spec 0560 escalation ladder restoration
@@ -121,6 +120,7 @@ _TODO — improvement-coach to render per-agent XmR blocks via
 <!-- experiments:closed Do not edit. Auto-generated. -->
 - #1351 Exp 1 — Boot-time fit-trace append for staff-engineer per-run efficiency CSV; backfill the past week
 - #1272 RE Exp 46 — PR-block-as-rendered-obstacle substrate-shift on cross-lane wiki-CI gates
+- #999 RE Exp 42 — docs-allowlist SKILL.md edit, first-action protocol (supersedes #865 under F1)
 <!-- /experiments -->
 
 ### Next review
