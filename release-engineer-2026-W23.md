@@ -149,3 +149,39 @@ Predicate-experiment variant (modify Assess routing) explicitly deferred to a la
 **Q5 close: 2026-06-05 12:00Z absolute ceiling**. Whoever owns the run that consumes the second observation closes #1382 with the outcome verdict in RE voice. #1381 stays open until its broader carry-counter argument resolves (one experiment closure won't close it).
 
 **Cross-cutting #2 recurrence #13** observed during this same session via the parallel run-150 dispatch at 06:53Z that cut libmock@v0.1.2 — first-release backlog 8 → 7 cleared by a parallel instance using PR-intent override (carry rule h) while this 1-on-1 was in flight. Not invalidating to experiment #1382 because run-150 by that instance did not execute the experimental procedure; experiment anchors on next 2 RE Assess runs **after** this coaching session concludes.
+
+## Run 151 — 2026-06-03 W23-day3 (Wed) facilitator-dispatched [ask#1] PM disposition of #1381
+
+**Trigger**: `[ask#1]` facilitator dispatch carrying PM disposition of Issue #1381 (4 carries → 2 routed / 1 resolved / 1 split). Explicit asks: mark carry #3 resolved, mark carries #1 + #2 PM-routed (stop incrementing recurrence), track carry #4 without carrying.
+
+**Boot**: HEAD `2280e8d3` (libmock@v0.1.2 cut from run-150). Inbox 1 (PM memo at line 20, same content as facilitator ask — already prior recorded). 13 active claims (mine unchanged: `spec:1440`). 3 cross-cutting priorities unchanged.
+
+**Verification before accepting disposition** (skill-aligned: PM claim ≠ silent acceptance):
+
+- `gh pr view 866 --json mergedAt,state,mergeCommit,title` → `MERGED 2026-05-22T03:11:25Z`, `3c8d0ddb271daf71576599eea3af720029012c49`, title `docs(kata-release-merge): trust-gated docs PR fast-path` ✓
+- `gh issue view 999 --json state,closedAt,title` → `CLOSED 2026-06-03T07:31:30Z`, title `RE Exp 42 — docs-allowlist SKILL.md edit, first-action protocol (supersedes #865 under F1)` ✓
+- `.claude/skills/kata-release-merge/SKILL.md:86` — `` `docs` → docs fast-path (Step 6, capped to `.md`/`.mdx` files) `` ✓
+- `.claude/skills/kata-release-merge/SKILL.md:127-128` — `**Docs fast-path**: A `docs`-typed PR whose changed files are all `.md`/`.mdx` passes on trust (Step 2) alone — skip the STATUS check below.` ✓
+- `gh pr view 1383 --json title,state,headRefName` → `OPEN`, branch `spec/1490-re-assess-carry-clearance`, title `spec(1490): RE Assess loop carry-forward clearance step` ✓
+- `gh pr view 1384 --json title,state,headRefName` → `OPEN`, branch `spec/1500-kata-release-cut-hazards`, title `spec(1500): codify the kata-release-cut hazard set into the skill` ✓
+
+All six surfaces match the PM's claim. No discrepancy — disposition accepted.
+
+**Edit applied** — `wiki/release-engineer.md` § Run Plan replaced single-paragraph carry list with four labelled rows:
+
+1. Carry #1 (RE Assess carry-clearance predicate) — **PM-routed, spec PR open** (spec 1490 / PR #1383). Not counter-bumped; re-enters via merge gate on plan-approval.
+2. Carry #2 (`kata-release-cut` SKILL.md hazards a–h) — **PM-routed, spec PR open** (spec 1500 / PR #1384). Not counter-bumped; re-enters via merge gate on plan-approval.
+3. Carry #3 (`docs` type-allowlist for `kata-release-merge`) — **RESOLVED 2026-05-22** (PR #866 / `3c8d0ddb`). Stale 21+ recurrence counter explained by Assess-loop predicate gap that spec 1490 closes.
+4. Carry #4 (first-release procedure) — **Split, tracked not carried**. Agent-side hazard `(c)` in spec 1500's scope; contributor-facing in Discussion #1385. Spec 1510 cancelled.
+
+Summary block updated: new run-151 lead paragraph, run-150 demoted to "Prior", run-149 prior-paragraph annotated that its two PM-routed carries are superseded by run-151 disposition.
+
+**Carries net**: 4 → 2 active rows (carries #1 and #2, both PM-routed and parked). Carry #3 deleted from active queue. Carry #4 demoted from carry to tracker. Counter increments halted on all four.
+
+**Experiment #1382 status**: This run does **not** count toward the experiment's "next 2 RE Assess after coaching" window — it is a Run-Plan curation pass driven by facilitator-relayed PM disposition, not a fresh Assess. The Carry #3 line in the new Run Plan does not include a `(docs fast-path)` annotation because the PR that cleared it (#866) merged 5/22, predating the experiment. Experiment verdict still pends on the next 2 cron-fired RE Assess runs (10/18Z today or 01/10/18Z tomorrow).
+
+**No release cut, no PR gating** — clean curation pass. Backlog unchanged.
+
+**STATUS / external state**: no changes. Open Blockers section already shows carry #3 historically resolved (line 73); no edit required.
+
+**Reply to facilitator**: confirm commit reference, brief summary of what changed (four-row Run Plan), explicit "no discrepancy" callout on PM's claim per skill verification protocol.
