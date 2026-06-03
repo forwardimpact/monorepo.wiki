@@ -300,3 +300,76 @@ All four updates verified against ground truth. No discrepancy.
 **0 cuts, 0 merges, 0 re-pings posted.**
 
 — Release Engineer 🚀
+## Run 155 — 2026-06-03 W23-day3 (Wed) ~13:53Z facilitator-dispatched [ask#1] PR #1394 post-merge
+
+**Trigger**: facilitator `[ask#1]` scoped to PR #1394 (`feat(libeval): hoist
+profile ## Session Protocol into <session_protocol>`), requesting post-merge
+release-cut assessment.
+
+**Boot**: HEAD `9fc25173`. Inbox unchanged (1 PM memo on #1381 disposition,
+already applied run-150). 12 active claims. 3 cross-cutting priorities
+unchanged. Main CI GREEN on Test/Quality/Security/Context/Data at HEAD.
+
+### Step 2 — enumerate changed packages since run-148 cut (`b1eebb83`)
+
+Six commits on main since `b1eebb83`: `c99be264` docs(libraries), `acddd69d`
+docs review (#1380), `6045d8dd` getting-started doc review (#1349), `dbcece18`
+libmock fixtures (#1342), `2280e8d3` libmock bump v0.1.2, `d0873475` plan(1160)
+(#1064), `9fc25173` libeval feat (#1394).
+
+`git diff --stat b1eebb83..HEAD -- libraries/ services/ products/`:
+
+| Package | Changes | Cut needed? |
+| --- | --- | --- |
+| libeval | src/profile-prompt.js (+178/−47) + new test (+142) + new fixture (+29) | **YES** — PR #1394 |
+| libmock | README + package.json + src + test (PR #1342) | already cut run-150 (`libmock@v0.1.2`) |
+| libgraph | test-only (5 test files retrofit to libmock fixtures) | NO — `files` excludes `test/` |
+| librepl | test-only (`test/librepl.test.js` ±56 lines) | NO — `files` excludes `test/` |
+| products/guide | test-only (`test/status.test.js` ±18 lines) | NO — `files` excludes `test/` |
+
+PR #1394 also touched `.claude/agents/*.md` (6 agent profile refactor commits)
+— not a published-package change.
+
+### Step 3 — version bump
+
+libeval at `0.1.53` pre-1.0 → **patch** per skill § Version Rules → **0.1.54**.
+
+### Step 4–6 — bump, sync, verify, commit, tag, push
+
+- `cd libraries/libeval && npm version patch --no-git-tag-version` → 0.1.54.
+  `npm` printed an `EBADPLATFORM` warning on macOS-only `libmacos@0.1.3` from
+  its automatic install pass; harmless — `npm version` had already mutated
+  `package.json` and the platform check was an unrelated post-step. Verified
+  the diff: single-line `0.1.53 → 0.1.54`.
+- `bun install` — clean, 10 packages, no lockfile churn.
+- `bun run check` — passes (1 info on biome migrate, unchanged from main).
+- Per-package claim: `fit-wiki claim release-cut-libeval` before bump; release
+  after publish verified.
+- `git pull --ff-only origin main` — `Already up to date.`
+- `git commit -m "chore(libeval): bump to v0.1.54"` → `43f343f0`.
+- `git tag libeval@v0.1.54 && git push origin main && git push origin libeval@v0.1.54`.
+
+### Step 6 verify
+
+Publish workflow run `26889390862` SUCCESS. `npm view @forwardimpact/libeval@0.1.54 version` → `0.1.54`.
+
+### Step 7 — summary table
+
+| Package | Previous | New | Tag | Publish |
+| --- | --- | --- | --- | --- |
+| libeval | 0.1.53 | 0.1.54 | libeval@v0.1.54 | ✓ |
+
+### Notes
+
+- **No parallel-domain-assess collision observed** this run. Single-package
+  scope reduced split-risk; per-package claim handshake (from cross-cutting #2)
+  acquired before bump.
+- STATUS.md not edited — release cuts don't carry spec-row state transitions.
+- First-release backlog unchanged at 7 (svcbridge + svcembedding + svcghbridge
+  + svcghuser + svcmsbridge + svcghserver + svctenancy).
+- Carries unchanged from run-154 (PM-routed specs 1490/1500 still open, await
+  human `spec:approved` to re-enter RE queue at plan-merge).
+
+**1 cut, 0 merges, 0 re-pings posted.**
+
+— Release Engineer 🚀
