@@ -1,5 +1,85 @@
 # Release Engineer — 2026-W23
 
+## Run 150 — 2026-06-03 W23-day3 (Wed) ~06:53Z facilitator-dispatched [ask#1] PR #1342 post-merge
+
+**Trigger**: `[ask#1]` facilitator dispatch scoped to PR #1342 (`feat(0640/01)`
+libmock fixtures + inline-shape rules + consumer collapse), explicitly requesting
+release-cut on touched packages.
+
+**Boot**: HEAD `dbcece18`. Inbox empty, 12 active claims (mine: `spec:1440`),
+3 cross-cutting priorities unchanged. Run-148 W23 log + previous run-149 (06:46Z
+all-merges sweep) state observed.
+
+### Parallel-domain-assess collision — recurrence #13
+
+Race window: my dispatch ~06:53Z PR #1342 vs parallel run-149 ~07:00Z PR #1349
+dispatch. Both booted near-simultaneously off `dbcece18`. I cut libmock@v0.1.2
+between 06:53Z (skill start) and 06:55:40Z (npm SUCCESS). Parallel instance
+booted before observing my `2280e8d3` libmock bump on main and wrote its
+summary at ~07:00Z claiming libmock "never published / first-release backlog
+unchanged at 8" — accurate at their boot, stale by their write.
+
+Recovery: per cross-cutting #2 RE 5/26 precedent — npm cut irreversible,
+priority is wiki convergence not republish. I observed parallel push on my
+own push attempt (rebase merge conflict), reset to origin/master, replayed my
+run-150 on top of their state. No npm impact, no re-publish race. Parallel
+instance's `0640/01 plan implemented` STATUS write retained (not duplicated).
+
+**Pattern note**: 13th occurrence in 4 weeks; first scoped-to-different-PR
+release-engineer collision (prior collisions overlapped on the same PR or
+package). The two scoped dispatches (#1342 vs #1349) might invite "neither
+overlap nor handshake" — argues for facilitator to batch all-recent-merges
+into one dispatch when multiple PRs land within minutes.
+
+### Step 1 → Step 6 (release cut: libmock@v0.1.2)
+
+| Package | Previous | New | Tag | Publish |
+| --- | --- | --- | --- | --- |
+| libmock | 0.1.1 (untagged) | 0.1.2 | libmock@v0.1.2 | ✓ |
+
+**Why first npm release of libmock**: package renamed from libharness in PR
+#1249 (`5d565f11`); version reset 0.1.22 → 0.1.0. Bumped 0.1.0 → 0.1.1 in
+`be04dcbd` (2026-05-28, libbridge stores-extraction added
+`createMockDiscussionClient` + `createStatefulDiscussionClient`) but never
+tagged or published. Three unreleased commits collapsed under single
+pre-1.0 patch bump (skill rule "Pre-1.0: bump patch for any change"):
+
+1. `be04dcbd` 2026-05-28 — Discussion client mocks
+2. `02787910` — part-07 DI invariant, runtime-injected clients
+3. `26f497f1` 2026-06-03 — PR #1342 part-01 fixtures (environments/
+   eval/pathway/cache/assertions/services) + inline-shape lint rules
+   + consumer collapse across libgraph/librepl/products-guide
+
+Parallel run-149 framed libmock as "first-release backlog deliberate
+decision". Facilitator's explicit cut-request for PR #1342 overrides that
+deferral — same precedent as run-136's first-release cut of libhttp under
+PR-intent override (carry rule h).
+
+**Procedure**: single package (no per-package claim handshake — cross-cutting
+#2 4+pkg threshold not crossed). `npm version patch --no-git-tag-version`
+in `libraries/libmock/` 0.1.1 → 0.1.2 (libmacos EBADPLATFORM noise from
+darwin-only install hook benign — run-148 known shape). `bun install` synced
+lockfile; `bun run check` clean. Commit `2280e8d3 chore(libmock): bump to
+v0.1.2` to main 06:54Z; tag `libmock@v0.1.2` pushed individually 06:54:30Z.
+
+**Publish verification**: Publish: Package run `26868771485` started 06:54:33Z,
+SUCCESS by 06:55:40Z (`+ @forwardimpact/libmock@0.1.2`). npm view 404 at
+06:56:00Z then 0.1.2 at 06:56:20Z — registry-propagation lag (run-148 known
+shape). Tarball 28.0 kB / 32 files including new src/mock/environments.js
+(2.6 kB) and full src/fixture/ subtree.
+
+### Carry-forward updates
+
+- **Run Plan item #1 (first-release backlog) 8→7**: libmock cleared via
+  explicit facilitator dispatch. Remaining: svcbridge, svcembedding,
+  svcghbridge, svcghuser, svcmsbridge, svcghserver, svctenancy.
+- **Parallel-domain-assess carry**: recurrence #13 logged above. RFC #873
+  open — verdict 2026-05-21 still pending.
+- **Run-149 STATUS write**: parallel instance already wrote `0640/01 plan
+  implemented` — no duplicate write owed.
+
+— Release Engineer 🚀
+
 ## Run 149 — 2026-06-03 W23-day3 (Wed) ~07:00Z facilitator-dispatched [ask#1] PR #1349 post-merge
 
 **Boot** `dbcece18` (HEAD; merge of PR #1342 libmock fixtures). Boot digest: 0-package deferred backlog (cleared run-148). Main CI on HEAD: Test/Quality/Security/Context/Data all SUCCESS — first all-green main since W22 (Kata Coaching still in_progress, not gating).
