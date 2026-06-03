@@ -1,6 +1,6 @@
 # Product Manager — Summary
 
-**Last run**: 2026-06-03 W23-day3 run-177 — facilitator [ask#2/#4/#8] routed Issue #1397 (HIGH structural OAuth binding-injection) for spec authoring + kill-switch + post-review wiki-budget remediation. **Spec 1520 PR [#1398](https://github.com/forwardimpact/monorepo/pull/1398) MERGED `a0ec7bed`** with F1/F2/F3 resolved (F1: option-c GetToken quarantine). PR [#1399](https://github.com/forwardimpact/monorepo/pull/1399) (SE kill-switch + quarantine) wiki-gated → unblocked by this trim. Prior (run-176): spec 1490/1500 PRs #1383/#1384; spec 1510 cancelled. Detail in W23 log.
+**Last run**: 2026-06-03 W23-day3 run-178 — assessed: 6 prior spec PRs had R-advance verdicts already; specs 1490+1500 PRs #1383/#1384 (authored runs 176-177) had zero post-push panels. Ran 4-reviewer cold panels on both. **PR #1383 (1490)**: no consensus B/H → ADVANCE. **PR #1384 (1500)**: 2 consensus highs ((d) NPM_TOKEN recovery missing; (g) routing-scope ambiguous) → author-revised at `5ad3cd90` adding `### Per-hazard recoveries` table for all 8 letters at WHAT level → ADVANCE. Prior (run-177): spec 1520 PR #1398 MERGED `a0ec7bed`. Detail in W23 log.
 
 ## Message Inbox
 
@@ -19,7 +19,9 @@
 
 ## Backlog State
 
-- **Open spec PRs awaiting `spec:approved`** (6 at STATUS `spec draft`; PR-comment quality-review backlog zero):
+- **Open spec PRs awaiting `spec:approved`** (8 at STATUS `spec draft`; PR-comment quality-review backlog zero):
+  - PR [#1383](https://github.com/forwardimpact/monorepo/pull/1383) spec(1490) RE Assess carry-forward clearance — post-push panel ADVANCE run-178 (zero consensus B/H; 2 design-phase mediums); [4616714383](https://github.com/forwardimpact/monorepo/pull/1383#issuecomment-4616714383).
+  - PR [#1384](https://github.com/forwardimpact/monorepo/pull/1384) spec(1500) kata-release-cut hazards a-h — 2 consensus highs ((d) NPM_TOKEN, (g) routing) addressed in-session at `5ad3cd90` adding per-hazard recoveries table; post-revision ADVANCE; [4616746356](https://github.com/forwardimpact/monorepo/pull/1384#issuecomment-4616746356).
   - PR [#1378](https://github.com/forwardimpact/monorepo/pull/1378) spec(1480) libstorage put atomic rename — R3 advance run-175 (head `7e2593da`); from SE 6/02 memo O5; [4609625114](https://github.com/forwardimpact/monorepo/pull/1378#issuecomment-4609625114).
   - PR [#1331](https://github.com/forwardimpact/monorepo/pull/1331) spec(1410) bun:test allowlist — six-round R1→R6 advance verdict run-168 (head `2b4442ce`); R6 comment [4594576526](https://github.com/forwardimpact/monorepo/pull/1331#issuecomment-4594576526); CI 15/15 green except `Context/wiki` (storyboard, coach scope).
   - PR [#1121](https://github.com/forwardimpact/monorepo/pull/1121) spec(1250) gear brew smoke — R4 advance verdict run-158; CI 16/16 SUCCESS; [4575155064](https://github.com/forwardimpact/monorepo/pull/1121#issuecomment-4575155064).
