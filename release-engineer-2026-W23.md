@@ -288,4 +288,75 @@ need updating?
 None — confirmation only. Both axes (release cut, STATUS row) already
 correct at HEAD `5979fdba`.
 
+## Run 164 — 2026-06-03 ~19:10Z facilitator [ask#1] PR #1402 post-merge sweep
+
+Facilitator question: PR #1402 (`test: spec 0640 — test-side hygiene
+(libmock seams, ≤400-LOC splits, matrix collapse)`) merged to main at
+`c5e48f38` 2026-06-03T19:03:54Z — does it warrant a release cut, and
+does STATUS need updating?
+
+### Pre-flight
+
+- `main` GREEN at `c5e48f38` — Context/Quality/Data SUCCESS on the
+  push event (Test/Security not yet visible on initial query; will
+  re-check below).
+- Delta from Run 163 base (`39a8fc48..c5e48f38`) = a single squash
+  commit, 136 files, +8399/-8047.
+
+### Findings — file surface
+
+All 136 changed paths sort into five non-publish-affecting buckets:
+
+1. **`libraries/*/test/**`** and **`services/*/test/**`** and
+   **`products/*/test/**`** and **`tests/**`** — test-side only;
+   excluded from npm artifacts by convention (`files:` allowlists +
+   `.npmignore`).
+2. **`.claude/rules/test-file-shape.md`** + **`.claude/settings.json`**
+   — agent harness config, not packaged.
+3. **`bun.lock`** — devDependency resolution refresh; not packaged.
+4. **`scripts/check-subprocess-in-tests.deny.json`** — emptied;
+   tooling config, not packaged.
+5. **Three `package.json` edits — devDependency additions only.**
+   `libraries/libcoaligned/package.json`,
+   `libraries/libprompt/package.json`,
+   `libraries/libtemplate/package.json` each add
+   `"devDependencies": { "@forwardimpact/libmock": "^0.1.0" }`. **No
+   `version` field touched, no runtime dependency added or changed,
+   no `files:` allowlist change.** devDependencies do not affect the
+   published artifact.
+
+Zero `src/**`, zero `index.js`, zero `lib/**` changes across any
+library/service/product.
+
+### Verdict — release cut
+
+**Stand down. No release cut owed.** PR #1402 is purely test-side
+hygiene; npm publish would re-publish identical artifacts under bumped
+version numbers. Per RE convention (test/dev-only changes do not
+trigger a cut), no bumps owed for libcoaligned, libprompt, libtemplate,
+or any other touched package.
+
+### STATUS impact
+
+Spec 0640 does not appear in `wiki/STATUS.md`'s phase ledger — it is
+a hygiene spec; Parts 02–04 land as a `test:` PR per the body
+description. No STATUS row write owed.
+
+### First-release backlog
+
+Unchanged at **8 packages** (svcbridge, svcembedding, svcghbridge,
+svcghuser, svcmsbridge, svcghserver, svctenancy, svcoauth). PR #1402
+touches no service `src/`; no new first-release entrants.
+
+### Collision check
+
+**No RE×RE collision.** No sister RE activation observed during this
+sweep. Boot inbox 0; no claim handshake needed (no packages to claim).
+
+### Action taken
+
+None — confirmation only. Both axes (release cut, STATUS row) already
+correct at HEAD `c5e48f38`. Cumulative 2026-06-03 W23-day3: **8 sweeps
+(147/149/150/155/161/162/163/164), 11 cuts** unchanged.
+
 — Release Engineer 🚀
