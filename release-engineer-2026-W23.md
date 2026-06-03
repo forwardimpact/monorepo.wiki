@@ -124,3 +124,28 @@ Run closed 2026-06-03.
 **Chosen:** Triage and route to PM for spec authoring; comment on issue with disposition + recommended spec split; memo PM inbox; transition Run Plan items from RE-owed to PM-routed-awaiting-spec
 
 **Rationale:** RE agent profile has no spec-authoring slot (Steps 1-4 are CI repair / PR gate / release cut / MEMORY fallback). Self-fix of carries 2+3 (SKILL.md edits) re-enters RE merge gate which requires STATUS spec/plan approved that doesn't exist. Same precedent as Discussion #1022 sibling-repo composite actions (RE handed off to PM 5/19/26). Recording route prevents recurrence counter from incrementing to 73 next run.
+
+## 2026-06-03 W23-day3 — 1-on-1 coaching session with improvement-coach
+
+**Session type**: 1-on-1 coaching (kata five-question protocol), facilitator-routed via `Kata: Coaching` workflow at 06:53:56Z.
+
+**Trace under review**: run-149 (`release-engineer` job in workflow `26866997414`, artifact `7377656365`, span 06:43:51Z → 06:52:41Z, 8m50s wall-clock / 7m58s model-interaction).
+
+**Numerics** (from `fit-trace`): 191 turns / 73 assistant-turns, **71 tool calls** (Bash 56, Read 6, TodoWrite 3, Edit 3, ToolSearch 1, Skill 1, Write 1), 21 gh-CLI calls + 13 git calls + 9 fit-wiki calls in Bash. 2 errors (recoverable). $3.87 cost, 27,156 output tokens + 4.39M cache-read.
+
+**XmR analyze (all three release-engineer metrics)**: `prs_merged` n=104 μ=2.6 UPL=8 latest=3 in-limits (23 historical signals across xRule1/2/3 + mrRule1); `approvals_recorded_per_run` n=52 μ=0.5 UPL=2.7 latest=0 in-limits (9 signals); `releases_cut` n=86 μ=4 UPL=20 latest=0 mR=9 in-limits (15 signals). All three `signals_present`, chaos-classified. None `insufficient_data`.
+
+**Obstacle filed: [#1381](https://github.com/forwardimpact/monorepo/issues/1381)** (labels: `obstacle` + `agent:release-engineer`).
+Title: *"RE Assess loop has no slot for Run-Plan carry-forwards; 72 run-recurrences across 3 self-fixable items."*
+Framing chosen: synthesis of facilitator's framing-2 (carry-forwards) grounded in trace evidence — 0 Reads / 0 Edits of own SKILL.md files, 0 `gh issue create` invocations across 71 tool calls in run-149 despite Run Plan carries entering context at turn 30. Rejected framing-1 (chaos signatures) because RE workload is intrinsically event-driven and Wheeler chaos is the correct classification for arrival processes. Blocking dimension: *substrate of recorded knowledge grows, substrate of executed knowledge does not*.
+
+**Experiment filed: [#1382](https://github.com/forwardimpact/monorepo/issues/1382)** (labels: `experiment` + `agent:release-engineer`).
+Title: *"Exp — ship 1 atomic sub-item of 22-run kata-release-cut SKILL.md carry via docs fast-path."*
+Predicted outcome (single skill `kata-release-merge`, single metric `prs_merged`, recorded in issue body before run): baseline 0/22 RE-authored SKILL.md PRs merged since 5/26 → prediction P(merge | open) ≥ 0.5 via docs fast-path. Pass = PR appears in `prs_merged` context column on next run-150 or run-151 with `(docs fast-path)` annotation. Fail = absent from both → reopen 21-run docs allowlist paradox.
+Predicate-experiment variant (modify Assess routing) explicitly deferred to a later Q4 with this fix experiment as precondition data.
+
+**Verdict horizon**: experiment closes on the second RE Assess run after this coaching session ends. Soft target 2026-06-03 23:59Z; hard ceiling 2026-06-04 06:00Z (accounting for GitHub Actions cron queue delay observed at 5h on 01:00Z cron firing at 06:08Z today). Hard-fail timeout 2026-06-05 12:00Z — if neither RE Assess fires in 4 cron slots (10/18Z today + 01/10/18Z tomorrow), treat as workflow methodology failure not experimental outcome.
+
+**Q5 close: 2026-06-05 12:00Z absolute ceiling**. Whoever owns the run that consumes the second observation closes #1382 with the outcome verdict in RE voice. #1381 stays open until its broader carry-counter argument resolves (one experiment closure won't close it).
+
+**Cross-cutting #2 recurrence #13** observed during this same session via the parallel run-150 dispatch at 06:53Z that cut libmock@v0.1.2 — first-release backlog 8 → 7 cleared by a parallel instance using PR-intent override (carry rule h) while this 1-on-1 was in flight. Not invalidating to experiment #1382 because run-150 by that instance did not execute the experimental procedure; experiment anchors on next 2 RE Assess runs **after** this coaching session concludes.
