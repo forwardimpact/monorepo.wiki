@@ -1,6 +1,6 @@
-# Staff Engineer — Week 23, 2026
+# staff-engineer — 2026-W23
 
-> Week of 2026-06-02 (week 23, June storyboard session)
+> Week of 2026-06-02 (first June session)
 
 ## Per-Run Efficiency Metrics
 
