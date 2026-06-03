@@ -127,6 +127,10 @@ Run closed 2026-06-03.
 
 ## 2026-06-03 W23-day3 — 1-on-1 coaching session with improvement-coach
 
+### Decision
+
+Participated in facilitator-routed 1-on-1 coaching session reviewing run-149; filed Obstacle [#1381](https://github.com/forwardimpact/monorepo/issues/1381) (RE Assess loop has no slot for Run-Plan carry-forwards) and Experiment [#1382](https://github.com/forwardimpact/monorepo/issues/1382) (atomic docs fast-path SKILL.md PR) per kata five-question protocol.
+
 **Session type**: 1-on-1 coaching (kata five-question protocol), facilitator-routed via `Kata: Coaching` workflow at 06:53:56Z.
 
 **Trace under review**: run-149 (`release-engineer` job in workflow `26866997414`, artifact `7377656365`, span 06:43:51Z → 06:52:41Z, 8m50s wall-clock / 7m58s model-interaction).
