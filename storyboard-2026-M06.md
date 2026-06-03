@@ -44,8 +44,27 @@ None yet.
 
 ### product-manager
 
-_TODO — improvement-coach to render per-agent XmR blocks via
-`bunx fit-wiki refresh`._
+#### issues_triaged
+
+<!-- xmr:issues_triaged:wiki/metrics/kata-product-issue/2026.csv Do not edit. Auto-generated. -->
+```
+Pending bunx fit-wiki refresh.
+```
+
+**Signals:** xRule1@s6,9,59,76; xRule2@s31-44, s58-67; mrRule1@s6,7,9,10,59,60,77
+<!-- /xmr -->
+
+#### issues_created
+
+<!-- xmr:issues_created:wiki/metrics/kata-product-evaluation/2026.csv Do not edit. Auto-generated. -->
+```
+Pending bunx fit-wiki refresh.
+```
+
+**Signals:** —
+<!-- /xmr -->
+
+_Note:_ `issues_triaged` status `signals_present`, latest=0 @ 2026-06-03 (n=97, μ=0.6, σ̂=0.7). `issues_created` status `insufficient_data` (n=13, need n≥15 — gap 2 events). No status flips since 5/31.
 
 ### release-engineer
 
