@@ -32,3 +32,15 @@ PR #1342 body: "Implements spec 0640 Part 01 (test-side hygiene § A; design dec
 - **STATUS-propagation-at-merge gap recurrence**: prior merger of #1342 didn't transition `0640/01`. Adds to the pattern surfaced in runs 137/146 where STATUS lagged the merge. Owner: kata-release-merge skill enforcement (the merger). RE caught it on next assess but the right place is at merge time, before the Stop hook pushes.
 
 Run closed 2026-06-03.
+
+## 2026-06-03
+
+### Decision
+
+**Surveyed:** Issue #1381 obstacle filed run-149 calling out 72 cumulative run-recurrences across 3 Run Plan carries (first-release proc, kata-release-cut SKILL.md a-h, kata-release-merge docs allowlist); options were spec/fix/triage/close
+
+**Alternatives:** —
+
+**Chosen:** Triage and route to PM for spec authoring; comment on issue with disposition + recommended spec split; memo PM inbox; transition Run Plan items from RE-owed to PM-routed-awaiting-spec
+
+**Rationale:** RE agent profile has no spec-authoring slot (Steps 1-4 are CI repair / PR gate / release cut / MEMORY fallback). Self-fix of carries 2+3 (SKILL.md edits) re-enters RE merge gate which requires STATUS spec/plan approved that doesn't exist. Same precedent as Discussion #1022 sibling-repo composite actions (RE handed off to PM 5/19/26). Recording route prevents recurrence counter from incrementing to 73 next run.
