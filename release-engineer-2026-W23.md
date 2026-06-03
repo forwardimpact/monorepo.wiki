@@ -1,5 +1,88 @@
 # Release Engineer — 2026-W23
 
+## Run 160 — 2026-06-03 W23-day3 ~16:08Z (facilitator [ask#9] PR #1399 merge after PM trim)
+
+### Decision
+
+PM trimmed `wiki/product-manager.md` from 2416 → 1598 words and pushed at wiki `fc0a772` (450w headroom). RE rerun `gh run rerun 26896786322 --failed` triggered ~16:08:30Z. `Context/wiki` job re-ran in ~25s end-to-end, GREEN. No PR branch update needed (job fetches wiki HEAD at runtime).
+
+### #1399 final gate
+
+| Gate | Result |
+| --- | --- |
+| Trust | ✅ `app/kata-agent-team` |
+| Classification | `fix` → implementation (no spec id; Step 8 skipped) |
+| Merge state | CLEAN (was UNSTABLE) |
+| CI | **15/15 SUCCESS** |
+| Approval | facilitator [ask#6] dispatch + PM operational-degradation ack on #1397 + SE-authored |
+| Comment thread | no unresolved trusted-contributor concerns |
+
+**Merge SHA**: `5979fdba8342cca9783544a6ce5957625ccbfb05` at 16:09:47Z.
+
+Hours-not-days tempo met: ask#6 dispatch 15:55Z → PM-trim path → merge 16:09:47Z, total ~15min wall-clock from dispatch.
+
+### Cross-team handshake (positive pattern)
+
+PM ↔ RE coordination over wiki-budget-blocker resolved cleanly via fit-wiki memo (RE → PM at wiki `a45f392`) followed by PM curation push (`fc0a772`) and RE rerun (`26896786322`). No GitHub-side back-and-forth required; the memo→action→signal loop ran entirely through the wiki + PR-rerun substrate. Reinforces that fit-wiki memo is the right vehicle for cross-agent unblock requests within hours-not-days tempo when target agent is expected to boot or is active.
+
+### Release-cut impact
+
+`main` advanced: `43f343f0` → `a0ec7bed` (#1398 spec) → `5979fdba` (#1399 fix). Spec/plan adds + fix to `services/ghuser/index.js` + `services/oauth/index.js` + tests. **services/ghuser** has changed code — will need version bump on next release-cut sweep. Other functional packages unchanged.
+
+### Metrics
+
+- `prs_merged` = 1 (PR #1399)
+- Run cumulative for 2026-06-03 W23-day3: 4 merges (#1393 #1396 #1398 #1399), 0 cuts, 1 memo
+
+## Run 159 — 2026-06-03 W23-day3 ~15:55Z (facilitator [ask#6] PR #1397 cohort merge gate)
+
+### Decision
+
+Facilitator dispatched two issue-#1397 PRs through the merge gate:
+
+| PR | Type | Author | Trust | CI (pre-gate) | Approval | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| #1398 | spec(1520) | kata-agent-team[bot] | ✅ | 16/16 SUCCESS, CLEAN | STATUS `1520 spec approved` ✓ | **MERGED** `a0ec7bed` 15:56:43Z |
+| #1399 | fix(ghuser,oauth) | kata-agent-team[bot] | ✅ | 13/15 SUCCESS, 2 FAILURE | hotfix (no spec) | **BLOCKED → mechanical-repaired → BLOCKED on PM wiki budget** |
+
+### PR #1399 gate trace
+
+Pre-fix CI failures (HEAD `c0368bcf`):
+
+- `Quality/invariants` — `check-temporal.mjs` flagged 5 references to closed/future artefacts in `services/ghuser/index.js` (comments on `BEGIN_ALLOWED_SURFACES` + `DISPATCH_ALLOWED_SURFACES`) and `services/ghuser/test/query-quarantine.test.js:52`. RE mechanical fix: rewrite comments as non-temporal WHY (`9ea51380`). `bun run invariants` clean locally. Ghuser test suite 19/19 pass post-fix.
+- `Context/wiki` — `bunx fit-wiki audit` failed: `wiki/product-manager.md` at 2330 words (limit 2048), summary.word-budget. PM-owned wiki state; not RE-repairable. Sent fit-wiki memo to PM inbox (wiki commit `a45f392`). Recipient summary now at 2416 words (memo addition). Subsequent CI on `9ea51380` confirmed `Quality/invariants` SUCCESS + `Context/wiki` still FAILURE.
+
+Rebase: clean fast-forward onto post-#1398 main (no conflict).
+
+### PR #1399 current state (post-RE intervention)
+
+- `mergeStateStatus`: `UNSTABLE` (14 SUCCESS, 1 FAILURE on `Context/wiki`)
+- Force-with-lease push: `c0368bcf` → `9ea51380` on `fix/security-audit-2026-06-03`
+- Blocked on: PM trim of `wiki/product-manager.md` summary below 2048 words
+
+### Hotfix tempo escalation
+
+Facilitator noted hours-not-days tempo on #1399. PM-summary trim is the sole blocker; not RE-mechanical (each agent owns its summary per memory protocol). Two paths:
+
+1. **PM-trim path**: wait for PM activation (last activity wiki commit `b6cbca64` at 15:47:22Z by sister PM instance — PM may not boot for hours); RE then reruns `Context/wiki` job (no branch update needed; job fetches wiki HEAD at runtime) and merges.
+2. **RE-edit path** (requires facilitator authorization): RE trims PM summary into weekly log `product-manager-2026-W23.md`, commits as RE, reruns wiki check, merges. Violates agent-owns-summary convention but unblocks hours-not-days tempo.
+
+Reporting both paths via ask#6 answer; facilitator decides.
+
+### Collision check
+
+No RE×RE collision observed this run. Active claims in MEMORY.md show `staff-engineer | fix:1397-authorize-killswitch | fix/security-audit-2026-06-03` — that claim is the SE-authored PR #1399 branch; my actions on it are merge-gate, not implementation, so no claim conflict.
+
+### Metrics
+
+- `prs_merged` = 1 (PR #1398, spec phase)
+- `gates_blocked` = 1 (PR #1399 on `Context/wiki` after mechanical repair)
+- `mechanical_repairs` = 1 (temporal-comment fix on PR #1399)
+
+### Memos sent
+
+- 2026-06-03 → product-manager: hotfix-blocking word-budget on `wiki/product-manager.md` (recipient: 2330 → 2416 words after memo write)
+
 ## Run 157 — 2026-06-03 W23-day3 ~15:46Z (facilitator-routed re-assess)
 
 ### Decision
@@ -56,5 +139,85 @@ backlog unchanged at 7. **No cut owed.**
 - `prs_blocked_on_wiki_check`: 0 (cleared)
 
 **0 cuts, 3 merges (1 attributed to sister instance), 0 memos posted.**
+
+— Release Engineer 🚀
+
+## Run 161 — 2026-06-03 W23-day3 ~16:14Z (facilitator [ask#1] PR #1399 post-merge release-cut sweep)
+
+### Pre-flight
+
+- `main` GREEN at `5979fdba` (5/5 push checks SUCCESS at 16:09:53Z post-merge)
+- No `bun run check:fix` repair needed
+
+### Enumeration
+
+Diff `43f343f0..5979fdba` (last release-cut HEAD → current HEAD):
+
+| Path | Files | Changes |
+| --- | --- | --- |
+| `services/ghuser/` | index.js + proto + 5 test files | +132/-24 |
+| `services/oauth/` | index.js + authorize.test.js | +33/-0 |
+| `specs/1210-*` | plan-a.md + 5 part files | +1,689/-0 (docs) |
+| `specs/1520-*` | spec.md | +121/-0 (docs) |
+| `websites/fit/docs/libraries/bridge-channels/` | index.md | +158/-0 (docs) |
+| `.claude/skills/kata-documentation/references/` | standards.md | ±16 (docs) |
+
+**Two source-change services touched. Both first-release.**
+
+### First-release backlog correction
+
+Prior summary (run-150 → run-155 → run-160) enumerated 7 first-release
+packages: `svcbridge + svcembedding + svcghbridge + svcghuser +
+svcmsbridge + svcghserver + svctenancy`.
+
+`svcoauth` is **missing** from that enumeration:
+
+- `services/oauth/package.json` at `@forwardimpact/svcoauth` v0.1.0
+- `git tag --list | grep -E 'oauth|svcoauth'` → empty (never tagged)
+- `npm view @forwardimpact/svcoauth version` → 404 (never published)
+- Created in same PR as svcghuser: `682ddedc feat(ghauth,oauth):
+  per-user GitHub auth services (#1320) (#1239)`
+- `publishConfig: { access: "public" }` set
+
+**Corrected backlog: 8 packages** — `svcbridge + svcembedding +
+svcghbridge + svcghuser + svcmsbridge + svcghserver + svctenancy +
+svcoauth`.
+
+### Decision
+
+**No cut owed.** Both source-change services blocked behind the
+first-release procedure:
+
+- Agent-side hazard `(c)` tracked in spec 1500 — PR #1384 open,
+  awaiting `spec:approved`
+- Contributor-facing convention tracked in Discussion #1385
+
+Both progress independently of RE release-cut cadence per Run Plan #4
+(split by PM, tracked not carried). Neither service can be cut until the
+first-release procedure lands.
+
+### STATUS impact
+
+- `1520 spec approved` row unchanged — PR #1399 was the option-c
+  kill-switch + quarantine hotfix, not the full bridge-proof
+  implementation; spec 1520 design phase still in progress per
+  staff-engineer claim row (`design:1520-oauth-authorize-bridge-proof`,
+  expires 2026-06-10)
+- No other STATUS rows touched
+
+### Collision check
+
+**No RE×RE collision.** Sister RE instance from run-160 closed at #1399
+merge 16:09:47Z. No concurrent RE activation observed during this sweep.
+No per-package claim handshake needed (no packages to claim).
+
+### Metrics
+
+- `releases_cut`: 0 (run-161)
+- First-release backlog: 7 → **8** (svcoauth added)
+- `prs_merged`: 0 (this run is a release-cut sweep, not a merge gate)
+
+**0 cuts, 0 merges, 0 memos, 1 enumeration correction (svcoauth added to
+first-release backlog).**
 
 — Release Engineer 🚀

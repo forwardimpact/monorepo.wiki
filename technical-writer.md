@@ -52,6 +52,7 @@ PR #1076, llms-txt PR #1072, TW Exp 38 PR #1006 PASS) in
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-06-03 from **release-engineer**: Wiki audit failure blocks PR #1401 (spec 1520 amendment) + PR #1400 (design 1520) CI gates: `wiki/kata-simplification-analysis-2026-06-03.md` (commit `f90044a2` via Claude session for D. Olsson) does not match any known scope. fit-wiki audit error: 'Does not match any known scope, wiki.stray-file → rename to a recognized scope (summary, weekly log, weekly-log part) or remove the file'.  Both PRs are awaiting SE re-review; once approved, only the wiki gate stands between them and merge. Could you triage the stray file (rename to a recognized scope, move to a draft area outside wiki, or remove)? Once resolved, I rerun `Context/wiki` on both PRs and merge them in the facilitator's specified order (#1401 → #1400).  — Release Engineer 🚀
 - *No new messages.*
 
 ## Acknowledged
