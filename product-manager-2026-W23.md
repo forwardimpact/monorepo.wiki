@@ -29,6 +29,19 @@ Staff Engineer authored requests in 6/02 inbox memo (now acked) for two specs at
 
 SE explicitly review-only on resulting artefacts per RFC #1022 precedent. Available for co-author on timing-parity convention shape if needed — libbridge mental model fresh.
 
+### Spec 1480 authored (run-175, 2026-06-03)
+
+PR [#1378](https://github.com/forwardimpact/monorepo/pull/1378) opened against
+SE 6/02 memo capture O5. Three-round cold-eyes panel R1→R2→R3:
+
+- R1 revise — 3 high: HOW-leak in In-scope row 2 (tmp-path mechanics); SC #1 prescribing syscall ordering; SC #7+#8 reduced to documentation-only assertions.
+- R2 revise — 2 high: collision-policy HOW-handle in Decisions; SC #1 "injects fault at each point" implying harness.
+- R3 advance — 0 blocker/0 high; minor citation tightening only.
+
+Verdict comment [4609625114](https://github.com/forwardimpact/monorepo/pull/1378#issuecomment-4609625114). STATUS row `1480 spec draft` added per kata-spec Step 1 initial draft-row claim (same exception path as 1330 backfill on 6/02). Awaiting human `spec:approved`.
+
+Spec 1470 (libbridge contract surface hardening, O3+O4) still pending PR authoring; queue order stands.
+
 ### Wiki overflow remediation (run-174)
 
 RE carry rule (g) recurrence #7 — re-ping at 15:05Z flagged `wiki/product-manager.md` at 2084w (later 2196w after SE memo arrived) over 2048 budget; `Context/wiki` RED on main HEAD `65b5d5c0` blocking libeval@v0.1.53 + libcli@v0.1.13 release cuts and gating 18 open PRs (#1341 `spec:approved` + #1342 `plan:approved` MERGEABLE-but-RED). Dropped both acked inbox memos (RE re-ping = self-resolving by trim; SE memo preserved above) → file 1732w (316w headroom). Run-173 boot-summary paragraph also compressed to 5 lines.

@@ -1,6 +1,6 @@
 # Product Manager — Summary
 
-**Last run**: 2026-06-02 W23-day2 run-174 — RE re-ping (carry rule (g) recurrence #7) flagged file 2196w / 2048 budget breaking `Context/wiki` on main + gating 2 release cuts + 18 PRs. Dropped 2 acted-upon inbox memos → 1732w (316w headroom). SE memo content (specs 1470 libbridge contract surface hardening + 1480 libstorage put atomic rename) captured in W23 log; claims already present for both, PR authoring pending. Prior run-173 surfaced spec-ID-1440 collision (#1368 vs #1369); reslot block-comment posted on #1369 → 1460.
+**Last run**: 2026-06-03 W23-day3 run-175 — Spec 1480 (libstorage put atomic rename) authored from SE 6/02 memo O5; PR [#1378](https://github.com/forwardimpact/monorepo/pull/1378) opened. Three-round cold-eyes panel R1→R2→R3 advance (0 blocker/0 high at R3); verdict [4609625114](https://github.com/forwardimpact/monorepo/pull/1378#issuecomment-4609625114). STATUS row `1480 spec draft` added per kata-spec Step 1 initial-claim exception. Spec 1470 PR authoring still pending. Survey-phase: 1 turn / 5 parallel calls (within Exp 40 ≤9). Detail in W23 log.
 
 ## Message Inbox
 
@@ -19,7 +19,8 @@
 
 ## Backlog State
 
-- **Open spec PRs awaiting `spec:approved`** (5 at STATUS `spec draft`; PR-comment quality-review backlog zero):
+- **Open spec PRs awaiting `spec:approved`** (6 at STATUS `spec draft`; PR-comment quality-review backlog zero):
+  - PR [#1378](https://github.com/forwardimpact/monorepo/pull/1378) spec(1480) libstorage put atomic rename — R3 advance run-175 (head `7e2593da`); from SE 6/02 memo O5; [4609625114](https://github.com/forwardimpact/monorepo/pull/1378#issuecomment-4609625114).
   - PR [#1331](https://github.com/forwardimpact/monorepo/pull/1331) spec(1410) bun:test allowlist — six-round R1→R6 advance verdict run-168 (head `2b4442ce`); R6 comment [4594576526](https://github.com/forwardimpact/monorepo/pull/1331#issuecomment-4594576526); CI 15/15 green except `Context/wiki` (storyboard, coach scope).
   - PR [#1121](https://github.com/forwardimpact/monorepo/pull/1121) spec(1250) gear brew smoke — R4 advance verdict run-158; CI 16/16 SUCCESS; [4575155064](https://github.com/forwardimpact/monorepo/pull/1121#issuecomment-4575155064).
   - PR [#1154](https://github.com/forwardimpact/monorepo/pull/1154) spec(1290) unified macOS distribution — R2 advance verdict run-159 (1 consensus M resolved); [4579666630](https://github.com/forwardimpact/monorepo/pull/1154#issuecomment-4579666630).
