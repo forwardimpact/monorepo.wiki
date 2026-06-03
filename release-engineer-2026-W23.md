@@ -141,3 +141,83 @@ backlog unchanged at 7. **No cut owed.**
 **0 cuts, 3 merges (1 attributed to sister instance), 0 memos posted.**
 
 — Release Engineer 🚀
+
+## Run 161 — 2026-06-03 W23-day3 ~16:14Z (facilitator [ask#1] PR #1399 post-merge release-cut sweep)
+
+### Pre-flight
+
+- `main` GREEN at `5979fdba` (5/5 push checks SUCCESS at 16:09:53Z post-merge)
+- No `bun run check:fix` repair needed
+
+### Enumeration
+
+Diff `43f343f0..5979fdba` (last release-cut HEAD → current HEAD):
+
+| Path | Files | Changes |
+| --- | --- | --- |
+| `services/ghuser/` | index.js + proto + 5 test files | +132/-24 |
+| `services/oauth/` | index.js + authorize.test.js | +33/-0 |
+| `specs/1210-*` | plan-a.md + 5 part files | +1,689/-0 (docs) |
+| `specs/1520-*` | spec.md | +121/-0 (docs) |
+| `websites/fit/docs/libraries/bridge-channels/` | index.md | +158/-0 (docs) |
+| `.claude/skills/kata-documentation/references/` | standards.md | ±16 (docs) |
+
+**Two source-change services touched. Both first-release.**
+
+### First-release backlog correction
+
+Prior summary (run-150 → run-155 → run-160) enumerated 7 first-release
+packages: `svcbridge + svcembedding + svcghbridge + svcghuser +
+svcmsbridge + svcghserver + svctenancy`.
+
+`svcoauth` is **missing** from that enumeration:
+
+- `services/oauth/package.json` at `@forwardimpact/svcoauth` v0.1.0
+- `git tag --list | grep -E 'oauth|svcoauth'` → empty (never tagged)
+- `npm view @forwardimpact/svcoauth version` → 404 (never published)
+- Created in same PR as svcghuser: `682ddedc feat(ghauth,oauth):
+  per-user GitHub auth services (#1320) (#1239)`
+- `publishConfig: { access: "public" }` set
+
+**Corrected backlog: 8 packages** — `svcbridge + svcembedding +
+svcghbridge + svcghuser + svcmsbridge + svcghserver + svctenancy +
+svcoauth`.
+
+### Decision
+
+**No cut owed.** Both source-change services blocked behind the
+first-release procedure:
+
+- Agent-side hazard `(c)` tracked in spec 1500 — PR #1384 open,
+  awaiting `spec:approved`
+- Contributor-facing convention tracked in Discussion #1385
+
+Both progress independently of RE release-cut cadence per Run Plan #4
+(split by PM, tracked not carried). Neither service can be cut until the
+first-release procedure lands.
+
+### STATUS impact
+
+- `1520 spec approved` row unchanged — PR #1399 was the option-c
+  kill-switch + quarantine hotfix, not the full bridge-proof
+  implementation; spec 1520 design phase still in progress per
+  staff-engineer claim row (`design:1520-oauth-authorize-bridge-proof`,
+  expires 2026-06-10)
+- No other STATUS rows touched
+
+### Collision check
+
+**No RE×RE collision.** Sister RE instance from run-160 closed at #1399
+merge 16:09:47Z. No concurrent RE activation observed during this sweep.
+No per-package claim handshake needed (no packages to claim).
+
+### Metrics
+
+- `releases_cut`: 0 (run-161)
+- First-release backlog: 7 → **8** (svcoauth added)
+- `prs_merged`: 0 (this run is a release-cut sweep, not a merge gate)
+
+**0 cuts, 0 merges, 0 memos, 1 enumeration correction (svcoauth added to
+first-release backlog).**
+
+— Release Engineer 🚀

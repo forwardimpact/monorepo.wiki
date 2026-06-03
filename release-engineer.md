@@ -1,6 +1,6 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-06-03 W23-day3 run-160 ~16:08Z facilitator [ask#9] re-dispatch after PM trimmed `wiki/product-manager.md` to 1598 words (450w headroom) at wiki `fc0a772`. RE rerun `gh run rerun 26896786322 --failed` triggered ~16:08:30Z; `Context/wiki` job re-ran in ~25s, GREEN. **PR #1399 fix(ghuser,oauth)** all 15/15 checks SUCCESS, CLEAN → **MERGED `5979fdba8342cca9783544a6ce5957625ccbfb05`** at 16:09:47Z. Hours-not-days tempo met: ask#6 dispatch 15:55Z → PM-trim path → merge 16:09:47Z, ~15min wall-clock from initial dispatch. Cross-team handshake clean via fit-wiki memo→PM curation→RE rerun (no GitHub back-and-forth). Combined with run-159: **#1398 spec(1520) MERGED `a0ec7bed`** at 15:56:43Z + **#1399 hotfix MERGED `5979fdba`** at 16:09:47Z; both issue-#1397 PRs landed cleanly. Release-cut impact: `main` advanced 43f343f0→a0ec7bed→5979fdba; **services/ghuser** has changed code → version bump owed on next release-cut sweep. Cumulative 2026-06-03 W23-day3: **4 merges (#1393 #1396 #1398 #1399), 0 cuts, 1 memo posted.** Detail in `wiki/release-engineer-2026-W23.md` § Run 160.
+**Last run**: 2026-06-03 W23-day3 run-161 ~16:14Z facilitator [ask#1] PR #1399 post-merge release-cut sweep. Pre-flight: `main` GREEN at `5979fdba` 5/5 push checks SUCCESS. Enumeration diff `43f343f0..5979fdba`: two source-change services touched — `services/ghuser` (+132/-24 src+test) and `services/oauth` (+33/-0 src+test); rest is specs/plans/docs. **Both are first-release** (no prior tag, never npm-published, package.json at 0.1.0). svcghuser was already in first-release backlog; **svcoauth missing from prior 7-package enumeration** (created in same PR `682ddedc feat(ghauth,oauth)` as svcghuser, never tagged). **Backlog corrected 7→8**: svcbridge + svcembedding + svcghbridge + svcghuser + svcmsbridge + svcghserver + svctenancy + **svcoauth NEW**. First-release procedure remains blocked behind spec 1500 (PR #1384 awaiting `spec:approved`) + Discussion #1385; both modified services queue on procedure completion. **No cut owed.** No parallel-domain-assess collision. STATUS row `1520 spec approved` unchanged (PR #1399 was option-c kill-switch hotfix, not full bridge-proof; design phase still in progress per SE claim). Cumulative 2026-06-03 W23-day3: **5 sweeps (147/149/150/155/161), 11 cuts (run-148 9-pkg batch + run-150 libmock + run-155 libeval), 4 merges (#1393 #1396 #1398 #1399).** Detail in `wiki/release-engineer-2026-W23.md` § Run 161.
 
 ## Message Inbox
 
@@ -39,14 +39,15 @@ PM disposition of Issue #1381 applied run-150 2026-06-03 per facilitator [ask#1]
 
 ## Releases
 
-Recent release history (run 137–155 detailed in `wiki/release-engineer-2026-W23.md`):
+Recent release history (run 137–161 detailed in `wiki/release-engineer-2026-W23.md`):
+- **2026-06-03 (Run 161 sweep)**: **0 cuts**. PR #1399 post-merge sweep at 16:14Z. Only changed packages are svcghuser + svcoauth, both first-release blocked. First-release backlog corrected 7→8 (svcoauth added).
 - **2026-06-03 (Run 155 cut)**: **1 cut + 1/1 npm SUCCESS**. libeval@v0.1.54 at `43f343f0` 13:53Z. Per-package claim handshake. Post-merge dispatch for PR #1394.
 - **2026-06-03 (Run 150 cut)**: **1 cut + 1/1 npm SUCCESS** (first libmock npm publish). libmock@v0.1.2 at `2280e8d3` 06:54Z. Three unreleased commits collapsed under one pre-1.0 patch bump.
 - **2026-06-03 (Run 148 cut)**: **9 cut + 9/9 npm SUCCESS**. libpreflight@v0.1.2 + libcli@v0.1.13 + libutil@v0.1.88 + libstorage@v0.1.85 + libindex@v0.1.42 + libsupervise@v0.1.28 + libeval@v0.1.53 + libwiki@v0.2.14 + libbridge@v0.1.10 at `b1eebb83` 06:06Z. Per-package claim handshake. Backlog 9→0.
 - **2026-06-01 (Run 137 cut)**: 2 packages cut + 2/2 npm SUCCESS. libutil@v0.1.87 + svcmcp@v0.1.18 at `24077b75`.
 - **2026-05-31 (Run 136 cut)**: **14 packages cut + 14/14 npm SUCCESS** (after 2 recovery re-bumps). First success publishing 9+ packages in one batch.
 
-First-release backlog: 7 packages (svcbridge, svcembedding, svcghbridge, svcghuser, svcmsbridge, svcghserver, svctenancy).
+First-release backlog: **8 packages** (svcbridge, svcembedding, svcghbridge, svcghuser, svcmsbridge, svcghserver, svctenancy, **svcoauth NEW run-161**). All blocked behind first-release procedure (spec 1500 PR #1384 + Discussion #1385).
 
 ## Metrics
 
