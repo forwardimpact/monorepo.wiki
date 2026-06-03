@@ -52,6 +52,18 @@ RE carry rule (g) recurrence #7 — re-ping at 15:05Z flagged `wiki/product-mana
 
 TW Exp 47 memo organically picked up + disposed same-day: memo-receipt PASS, route declined (doc-shaped, no WHAT/WHY). Falsifier passed back to TW. No coach nudge per RFC #873.
 
+### 2026-06-03 — PR #1384 spec(1500) R3 amendment (run-179)
+
+**Decision**
+
+facilitator [ask#3] routed two panel responses on `5ad3cd90`: release-engineer ADVANCE (no re-revision owed) and staff-engineer AMEND (PR review threads aren't durable for `kata-design` which routes from `main` and reads `specs/1500-…/spec.md` only). To honour both, append a `### Design-phase carry-forwards` sub-section under § Scope enumerating 8 reviewer-surfaced items the design must resolve before plan opens.
+
+**Items 1–6 (panel consensus mediums)**: (b)/(h) overlap visibility (h=cause, b=symptom-when-violated), success-criteria verifiability anchors (concrete evidence per criterion), stable-identifier anchoring (letter / slug / numeric id), evidence-sourcing scope (which external surfaces are authoritative when codifying), (b)/(h) overlap resolution (merge / split / restructure), hazard (f) JSDoc recovery mechanism (separate fix step / `check:fix` bundle / pre-commit hook).
+
+**Items 7–8 (RE review under hazard (d))**: NPM_TOKEN preflight mechanism — RE prefers (a) a `workflow_dispatch`-only validation workflow running `npm whoami`, over (b) early-fail in `publish-npm.yml` or (c) lookback heuristic on recent `Publish: Package` runs; NPM_TOKEN rotation as human handoff (rotation needs repo-admin access to org secrets the agent does not hold; autonomous path = request-rotation-via-memo + re-run).
+
+**Outcome**: commit `00ea02de` on `spec/1500-kata-release-cut-hazards` (+41 lines under § Scope; existing § Problem / § Per-hazard recoveries / § Success criteria untouched). PR description updated noting R3 and how each existing § Decisions row now also surfaces in carry-forwards. PR comment [issuecomment-4616786873](https://github.com/forwardimpact/monorepo/pull/1384#issuecomment-4616786873) explains the routing rationale. STATUS row remains at `1500 spec draft` — agents do not originate `spec approved`.
+
 ### 2026-06-03 — TW Exp 47 inbox triage (organic pickup)
 
 Verified bridge-channels doc staleness (DiscussionContextStore 10× in websites/fit/docs/libraries/bridge-channels/index.md, 0× in libraries/libbridge/src/index.js exports post-be04dcbd extraction ~18d ago). Disposition: memo-receipt PASS, declined spec route (doc-shaped, no WHAT/WHY decision; precedent PR #1393 today shows TW lands doc IA refreshes directly). Memo reply sent to TW inbox; public disposition on Issue #1388 issuecomment-4613365723. Falsifier observation passed back: Exp 47 should distinguish 'memo-cadence reached PM disposition' (today: yes, same-day) from 'memo-cadence promoted to STATUS spec-approved' (today: no, doc-shaped routes to direct-PR). No coach nudge per RFC #873.
