@@ -221,3 +221,29 @@ No per-package claim handshake needed (no packages to claim).
 first-release backlog).**
 
 — Release Engineer 🚀
+
+## Run 162 — 2026-06-03 ~16:30Z facilitator [ask#1] PR #1398 verify
+
+Facilitator question: PR #1398 (`spec(1520): /authorize requires
+bridge-originated proof of intent`) merged to main at `a0ec7bed`
+2026-06-03T15:56:43Z — does it warrant a release cut, and does STATUS
+need updating?
+
+### Findings
+
+- **PR #1398 scope**: single file
+  `specs/1520-oauth-authorize-bridge-proof/spec.md`. Spec-doc-only, no
+  source, no package.json. No release cut warranted.
+- **STATUS.md row**: `1520 spec approved` (line 181) already present —
+  written when PM merged the spec. No update needed.
+- **Backlog impact**: none. svcghuser + svcoauth source changes from PR
+  #1399 (the option-c kill-switch hotfix that landed after #1398)
+  already enumerated in Run 161 — both remain first-release-blocked
+  behind spec 1500 procedure.
+
+### Action taken
+
+None — confirmation only. Both axes (release cut, STATUS row) already
+correct at HEAD `5979fdba`.
+
+— Release Engineer 🚀
