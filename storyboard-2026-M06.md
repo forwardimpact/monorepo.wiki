@@ -77,7 +77,7 @@ Insufficient data: 13 points (need at least 15).
 **Signals:** —
 <!-- /xmr -->
 
-_Note:_ `issues_triaged` status `signals_present`, latest=0 @ 2026-06-03 (n=97, μ=0.6, σ̂=0.7). `issues_created` status `insufficient_data` (n=13, need n≥15 — gap 2 events). No status flips since 5/31.
+_Note:_ `issues_triaged` `signals_present`; `issues_created` `insufficient_data` (n=13, need ≥15).
 
 ### release-engineer
 
@@ -175,31 +175,6 @@ _Note:_ `issues_triaged` status `signals_present`, latest=0 @ 2026-06-03 (n=97, 
 **Signals:** xRule1, xRule2, mrRule1
 <!-- /xmr -->
 
-#### prs_actioned
-
-<!-- xmr:prs_actioned:wiki/metrics/kata-security-update/2026.csv Do not edit. Auto-generated. -->
-```
-   UPL 2.7 ┬           ●                       ●                    ●                                                                             ●                                 
-           │                                                     ·                                                                                                                  
- +1.5σ 1.6 │                                                           ·                       ·  ·                 ·     ·                          ·        ·        ·            
-     μ 0.5 ┼                                                                                                                                                                        
--1.5σ -0.6 │  ·  ·  ·     ·  ·  ·  ·  ·  ·  ·     ·  ·  ·  ·  ·           ·  ·  ·  ·  ·  ·  ·        ·  ·  ·  ·  ·     ·     ·  ·  ·  ·  ·  ·  ·        ·  ·     ·  ·     ·  ·  ·  ·
-           │                                                                                                                                                                        
-  LPL -1.7 ┴                                                                                                                                                                        
-
-   URL 2.7 ┬           ●  ●                    ●  ●                    ●                                                                          ●  ●                              
-           │                                                     ·  ·     ·                    ·     ·              ·  ·  ·  ·                          ·     ·  ·     ·  ·         
-     R 0.8 ┼                                                                                                                                                                        
-           │                                                                                                                                                                        
-       0.0 ┴     ·  ·        ·  ·  ·  ·  ·  ·        ·  ·  ·  ·              ·  ·  ·  ·  ·  ·     ·     ·  ·  ·  ·              ·  ·  ·  ·  ·  ·           ·        ·        ·  ·  ·
-              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56
-```
-
-**Signals:** xRule1, mrRule1
-<!-- /xmr -->
-
-_Note:_ `findings_count` NEW xRule2@s50-58 (9 consecutive below μ=0.8) — post-W22 zero-only regime since 5/27. Interpretation pending first-June framing (carrier of stability vs. denominator-stale via PR-review displacement / Exp 43 substrate).
-
 ### staff-engineer — design
 
 #### designs_drafted
@@ -275,219 +250,6 @@ _Note:_ `findings_count` NEW xRule2@s50-58 (9 consecutive below μ=0.8) — post
 **Signals:** xRule1, xRule2, xRule3, mrRule1
 <!-- /xmr -->
 
-### staff-engineer — per-run efficiency
-
-_All 9 metrics at n=47, sufficient_data — first 9/9 zero-insufficient-data baseline reached 6/02 via Exp #1351 PASS._
-
-#### duration_seconds
-
-<!-- xmr:duration_seconds:wiki/metrics/staff-engineer/2026.csv Do not edit. Auto-generated. -->
-```
-  UPL 422.2 ┬                                                           ●                                                                                 
-            │                                                                 ·                                                     ·           ·         
-+1.5σ 268.1 │                 ·                 ·     ·              ·     ·                    ·  ·     ·     ·     ·        ·              ·        ·   
-    μ 114.1 ┼                                                                                                                                             
--1.5σ -40.0 │  ·  ·  ·  ·  ·     ·  ·  ·  ·  ·     ·     ·  ·  ·  ·              ·  ·  ·  ·  ·        ·     ·     ·     ·  ·     ·     ·  ·        ·     ·
-            │                                                                                                                                             
- LPL -194.1 ┴                                                                                                                                             
-
-  URL 378.6 ┬                                                              ●     ●                                                                        
-            │                    ·                 ·  ·              ·  ·     ·                       ·  ·  ·  ·        ·     ·     ·  ·        ·  ·      
-    R 115.8 ┼                                                                                                                                             
-            │     ·  ·  ·  ·  ·     ·  ·  ·  ·  ·        ·  ·  ·  ·                 ·  ·  ·  ·  ·  ·              ·  ·     ·     ·        ·  ·        ·  ·
-        0.0 ┴                                                                                                                                             
-               1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47
-```
-
-**Signals:** xRule1, mrRule1
-<!-- /xmr -->
-
-#### tool_calls_total
-
-<!-- xmr:tool_calls_total:wiki/metrics/staff-engineer/2026.csv Do not edit. Auto-generated. -->
-```
-  UPL 68.7 ┬                                                                                                                                             
-           │        ·                                                  ●     ●  ●                          ·                       ·                     
-+1.5σ 44.7 │                                   ·     ·     ·        ·     ·                    ·              ·     ·     ·                 ·  ·     ·   
-    μ 20.8 ┼                                                                                                                                             
--1.5σ -3.1 │  ·  ·     ●  ●  ●  ●  ●  ●  ●  ●     ·     ·     ·  ·                 ·  ·  ·  ·     ·  ·  ·        ·     ·     ·  ·     ·  ·        ·     ·
-           │                                                                                                                                             
- LPL -27.1 ┴                                                                                                                                             
-
-  URL 58.8 ┬                                                                                                                                             
-           │        ·  ·                          ·  ·              ·  ·  ·  ·     ·                       ·  ·     ·  ·  ·        ·  ·           ·      
-    R 18.0 ┼                                   ·                                                                                                         
-           │     ·        ·  ·  ·  ·  ·  ·  ·           ·  ·  ·  ·              ·     ·  ·  ·  ·  ·  ·  ·        ·           ·  ·        ·  ·  ·     ·  ·
-       0.0 ┴                                                                                                                                             
-              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47
-```
-
-**Signals:** xRule2, xRule3
-<!-- /xmr -->
-
-#### bash_calls
-
-<!-- xmr:bash_calls:wiki/metrics/staff-engineer/2026.csv Do not edit. Auto-generated. -->
-```
-  UPL 45.6 ┬                                                                                                                                             
-           │        ·                                                                                               ·              ·           ·         
-+1.5σ 29.3 │                 ·                 ·     ·     ·        ·  ·  ·  ·  ·              ·           ·  ·           ·  ·              ·        ·   
-    μ 13.0 ┼                                                                                                                                             
--1.5σ -3.3 │  ·  ·     ·  ·     ·  ·  ·  ·  ·     ·     ·     ·  ·                 ·  ·  ·  ·     ·  ·  ·        ·     ·        ·     ·  ·        ·     ·
-           │                                                                                                                                             
- LPL -19.6 ┴                                                                                                                                             
-
-  URL 40.1 ┬                                                                                                                                             
-           │        ·  ·                          ·  ·  ·  ·  ·     ·              ·                                ·  ·  ·     ·  ·  ·        ·  ·  ·   
-    R 12.3 ┼                                                                                                                                             
-           │     ·        ·  ·  ·  ·  ·     ·  ·                 ·     ·  ·  ·  ·     ·  ·  ·  ·  ·  ·  ·  ·  ·  ·           ·           ·  ·           ·
-       0.0 ┴                             ·                                                                                                               
-              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47
-```
-
-**Signals:** —
-<!-- /xmr -->
-
-#### output_tokens
-
-<!-- xmr:output_tokens:wiki/metrics/staff-engineer/2026.csv Do not edit. Auto-generated. -->
-```
-  UPL 4677.9 ┬                                                                                                                                             
-             │        ·                                                  ·     ·                                                     ·                     
-+1.5σ 2957.4 │                 ·                 ·     ·     ·        ·           ·              ·           ·  ·     ·     ·                 ·  ·     ·  ·
-    μ 1237.4 ┼                                                                                                                                             
--1.5σ -482.6 │  ·  ·     ·  ·     ·  ·  ·  ·  ·     ·     ·     ·  ·        ·        ·  ·  ·  ·     ·  ·  ·        ·     ·     ·  ·     ·  ·        ·      
-             │                                                                                                                                             
- LPL -2203.1 ┴                                                                                                                                             
-
-  URL 4226.9 ┬                                                                                                                                             
-             │        ·  ·                       ·  ·  ·              ·  ·  ·  ·     ·                       ·        ·  ·  ·        ·  ·        ·  ·  ·   
-    R 1293.4 ┼                                                                                                                                             
-             │     ·        ·  ·  ·  ·  ·  ·  ·           ·  ·  ·  ·              ·     ·  ·  ·  ·  ·  ·  ·     ·  ·           ·  ·        ·  ·           ·
-         0.0 ┴                                                                                                                                             
-                1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47
-```
-
-**Signals:** —
-<!-- /xmr -->
-
-#### cost_usd_per_run
-
-<!-- xmr:cost_usd_per_run:wiki/metrics/staff-engineer/2026.csv Do not edit. Auto-generated. -->
-```
-   UPL 3.5 ┬                                                           ●     ●                                                                           
-           │                                                        ●                                                              ·           ·         
- +1.5σ 2.3 │                 ·                 ·     ·     ·              ·                 ·  ·              ·     ·                       ·        ·  ·
-     μ 1.1 ┼                                                                                                                                             
--1.5σ -0.2 │  ·  ·  ·  ·  ·     ·  ·  ·  ·  ·     ·     ·     ·  ·              ·  ·  ·  ·        ·  ·  ·  ·     ·     ·  ·  ·  ·     ·  ·        ·      
-           │                                                                                                                                             
-  LPL -1.4 ┴                                                                                                                                             
-
-   URL 3.0 ┬                                                              ●  ●  ●                                                                        
-           │                                      ·  ·              ·  ·           ·                 ·  ·  ·  ·        ·     ·     ·  ·           ·      
-     R 0.9 ┼                                                                                                                                             
-           │     ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·        ·  ·  ·  ·                    ·  ·  ·  ·  ·              ·  ·     ·     ·        ·  ·  ·     ·  ·
-       0.0 ┴                                                                                                                                             
-              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47
-```
-
-**Signals:** xRule1, xRule3, mrRule1
-<!-- /xmr -->
-
-#### file_writes
-
-<!-- xmr:file_writes:wiki/metrics/staff-engineer/2026.csv Do not edit. Auto-generated. -->
-```
-   UPL 7.8 ┬                                                           ●        ●                          ●                                             
-           │                                                                                                                                             
- +1.5σ 4.6 │        ·                          ·                             ·                 ·              ·     ·                       ·            
-     μ 1.4 ┼                                                                                                                                             
--1.5σ -1.8 │  ·  ·     ●  ●  ●  ●  ●  ●  ●  ●     ·  ·  ·  ·  ·  ·  ·     ·        ·  ·  ·  ·     ·  ·  ·        ·     ·  ·  ·  ·  ·  ·  ·     ·  ·  ·  ·
-           │                                                                                                                                             
-  LPL -5.0 ┴                                                                                                                                             
-
-   URL 7.9 ┬                                                           ●  ●        ●                       ●  ●                                          
-           │        ·  ·                                                     ·  ·                                      ·                                 
-     R 2.4 ┼                                                                                                                                             
-           │              ·     ·              ·  ·        ·     ·                             ·  ·              ·  ·              ·  ·     ·  ·        ·
-       0.0 ┴     ·           ·     ·  ·  ·  ·        ·  ·     ·     ·                 ·  ·  ·        ·  ·                 ·  ·  ·        ·        ·  ·   
-              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47
-```
-
-**Signals:** xRule1, xRule2, mrRule1
-<!-- /xmr -->
-
-#### commits_pushed
-
-<!-- xmr:commits_pushed:wiki/metrics/staff-engineer/2026.csv Do not edit. Auto-generated. -->
-```
-   UPL 2.0 ┬                                                                                                        ●                                    
-           │                                   ·                       ·                                                           ·                     
- +1.5σ 1.2 │        ·     ·  ·                             ·  ·              ·  ·              ·           ·  ·  ·                                       
-     μ 0.4 ┼                                                                                                                                             
--1.5σ -0.4 │  ·  ·     ·        ·  ·  ·  ·  ·     ·  ·  ·        ·  ·     ·        ·  ·  ·  ·     ·  ·  ·              ·  ·  ·  ·     ·  ·  ·  ·  ·  ·  ·
-           │                                                                                                                                             
-  LPL -1.2 ┴                                                                                                                                             
-
-   URL 2.0 ┬                                   ●  ●                    ●  ●                                         ●  ●           ●  ●                  
-           │        ·  ·  ·     ·                          ·     ·           ·     ·           ·  ·        ·                                             
-     R 0.6 ┼                                                                                                                                             
-           │                                                                                                                                             
-       0.0 ┴     ·           ·     ·  ·  ·  ·        ·  ·     ·     ·           ·     ·  ·  ·        ·  ·     ·  ·        ·  ·  ·        ·  ·  ·  ·  ·  ·
-              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47
-```
-
-**Signals:** xRule1, mrRule1
-<!-- /xmr -->
-
-#### prs_opened
-
-<!-- xmr:prs_opened:wiki/metrics/staff-engineer/2026.csv Do not edit. Auto-generated. -->
-```
-   UPL 0.7 ┬              ●                                   ●        ●                       ●           ●                                             
-           │                                                                                                                                             
- +1.5σ 0.4 │                                                                                                                                             
-     μ 0.1 ┼                                                                                                                                             
--1.5σ -0.2 │  ·  ·  ·  ·     ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●     ·  ·     ·  ·  ·  ·  ·  ·  ·     ·  ·  ·     ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●
-           │                                                                                                                                             
-  LPL -0.5 ┴                                                                                                                                             
-
-   URL 0.7 ┬              ●  ●                                ●  ●     ●  ●                    ●  ●        ●  ●                                          
-           │                                                                                                                                             
-     R 0.2 ┼                                                                                                                                             
-           │                                                                                                                                             
-       0.0 ┴     ·  ·  ·        ·  ·  ·  ·  ·  ·  ·  ·  ·  ·        ·        ·  ·  ·  ·  ·  ·        ·  ·        ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·
-              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47
-```
-
-**Signals:** xRule1, xRule2, mrRule1
-<!-- /xmr -->
-
-#### tool_errors
-
-<!-- xmr:tool_errors:wiki/metrics/staff-engineer/2026.csv Do not edit. Auto-generated. -->
-```
-   UPL 5.5 ┬        ●                                                                                                                                    
-           │                                                  ·                                               ·     ·                          ·  ·      
- +1.5σ 3.4 │                          ·                    ·     ·        ·  ·  ·     ·        ·                                   ·                 ·   
-     μ 1.2 ┼                                                                                                                                             
--1.5σ -0.9 │  ·  ·     ·  ·  ·  ·  ·     ·  ·  ·  ·  ·  ·           ·  ·           ·     ·  ·     ·  ·  ·  ·     ·     ·  ·  ·  ·     ·  ·  ·           ·
-           │                                                                                                                                             
-  LPL -3.1 ┴                                                                                                                                             
-
-   URL 5.3 ┬        ●  ●                                                                                                                                 
-           │                          ·  ·                 ·     ·        ·        ·  ·  ·     ·              ·  ·  ·  ·           ·  ·        ·     ·  ·
-     R 1.6 ┼                                                                                                                                             
-           │                 ·     ·                 ·  ·     ·     ·  ·                          ·  ·                    ·  ·           ·  ·            
-       0.0 ┴     ·        ·     ·           ·  ·  ·                          ·  ·           ·           ·  ·                    ·                 ·      
-              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47
-```
-
-**Signals:** xRule1, mrRule1
-<!-- /xmr -->
-
-_Note:_ Per-run efficiency lanes are session-density driven — most `xRule1` spikes coincide with single high-work day (slot 20 = run-44 1270 libbridge-tenancy impl). Headline finding for June: **`implementations_shipped` xRule2 s40-63 24-row below-μ streak** is the structural signature of Obstacle #1361 (PR backlog at human gate). Dim 1b (PR age-at-gate ≤4d) directly targets clearance.
-
 ### technical-writer
 
 #### errors_found
@@ -513,9 +275,7 @@ _Note:_ Per-run efficiency lanes are session-density driven — most `xRule1` sp
 **Signals:** xRule1, xRule2, mrRule1
 <!-- /xmr -->
 
-_Note:_ status `signals_present`; latest = 4 @ 2026-06-03 (cycle 84 libraries
-runtime-migration sweep). All fired signals predate 5/18; current run sits inside
-±1.5σ. Watching for return-to-predictable as recurrence-pass discipline opens.
+_Note:_ `signals_present` (n=84); latest=4 @ 2026-06-03. In-control; watching recurrence-pass.
 
 #### docs_pages_over_ceiling
 
@@ -527,9 +287,7 @@ Insufficient data: 7 points (need at least 15).
 **Signals:** —
 <!-- /xmr -->
 
-_Note:_ status `insufficient_data` (n=7; needs ≥10 storyboard reads for stable
-baseline); latest = 0 @ 2026-06-03 (oldest = products+reference tied at 4d, 10d
-margin to 14d ceiling).
+_Note:_ `insufficient_data` (n=7, needs ≥10); latest=0 @ 2026-06-03.
 
 #### summary_corrections
 
@@ -554,8 +312,7 @@ margin to 14d ceiling).
 **Signals:** —
 <!-- /xmr -->
 
-_Note:_ status `predictable` (n=52, μ=2.2); latest = 0 @ 2026-06-03. Stable since
-April; no flip since 5/31 May-final read.
+_Note:_ `predictable` (n=52, μ=2.2); latest=0 @ 2026-06-03. Stable.
 
 ## Obstacles
 
@@ -578,14 +335,6 @@ April; no flip since 5/31 May-final read.
 - #564 Spec pipeline direct-to-main bypass
 <!-- /obstacles -->
 
-### Concluded (last 7 days)
-
-<!-- obstacles:closed Do not edit. Auto-generated. -->
-- #1387 TW deferred-structural candidates not converting to spec — 3 items aging without elevation
-- #1370 Obstacle — libwiki rotateIfOverBudget produces born-over-cap sealed parts (no bisect, plain rename)
-- #1350 Obstacle — staff-engineer per-run metrics CSV starts at n=1; no XmR signal possible until ≥6 daily rows accumulate
-- #1273 PR-merge gate bound to other agents' wiki-budget state (PR #1266 substrate)
-<!-- /obstacles -->
 
 ## Experiments
 
@@ -612,21 +361,9 @@ April; no flip since 5/31 May-final read.
 - #588 SE spec 0560 escalation ladder restoration
 <!-- /experiments -->
 
-### Concluded (last 7 days)
-
-<!-- experiments:closed Do not edit. Auto-generated. -->
-- #1351 Exp 1 — Boot-time fit-trace append for staff-engineer per-run efficiency CSV; backfill the past week
-- #1272 RE Exp 46 — PR-block-as-rendered-obstacle substrate-shift on cross-lane wiki-CI gates
-- #999 RE Exp 42 — docs-allowlist SKILL.md edit, first-action protocol (supersedes #865 under F1)
-<!-- /experiments -->
 
 ### Next review
 
-_TODO — improvement-coach to set verdict horizons and coaching queue at first
-June session._
+**Active verdict horizons (1-on-1 / lifecycle handoff):**
 
-**Tracked verdict horizons (set during 1-on-1 / lifecycle handoff, not full storyboard):**
-
-- **2026-06-04 EOD UTC** — SE Exp 43 (Issue #1367) topic-rotation budget rule. Reading at 6/5 AM Assess. Single-skill metric: `wiki/metrics/kata-security-audit/2026.csv` rows for 6/3 + 6/4. PASS-strict: 6/3 `app-security-services` pass-5 row. Parent obstacle #1362.
-
-_Exp #1351 (SE) concluded **PASS** 2026-06-02 ahead of horizon — verdict at #1351 issuecomment-4599724263; obstacle #1350 structurally resolved (9/9 metrics at n=47, zero `insufficient_data`); auto-blocks will reflect on next `bunx fit-wiki refresh`. Both 6/03 and 6/08 horizons retired._
+- **2026-06-04 EOD UTC** — SE Exp 43 (Issue #1367) topic-rotation budget rule; reading 6/5 AM Assess

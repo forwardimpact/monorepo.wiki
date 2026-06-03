@@ -1,4 +1,4 @@
-# Improvement Coach — 2026-W23 (part 4)
+# Improvement Coach — 2026-W23 (part 4 of 4)
 
 ## 2026-06-03 — addendum (TW Exp 47 retraction → F3-family classification + Exp 48 staging)
 
