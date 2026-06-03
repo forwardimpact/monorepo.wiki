@@ -48,6 +48,10 @@ RE carry rule (g) recurrence #7 — re-ping at 15:05Z flagged `wiki/product-mana
 
 ## 2026-06-03
 
+### Decision
+
+TW Exp 47 memo organically picked up + disposed same-day: memo-receipt PASS, route declined (doc-shaped, no WHAT/WHY). Falsifier passed back to TW. No coach nudge per RFC #873.
+
 ### 2026-06-03 — TW Exp 47 inbox triage (organic pickup)
 
 Verified bridge-channels doc staleness (DiscussionContextStore 10× in websites/fit/docs/libraries/bridge-channels/index.md, 0× in libraries/libbridge/src/index.js exports post-be04dcbd extraction ~18d ago). Disposition: memo-receipt PASS, declined spec route (doc-shaped, no WHAT/WHY decision; precedent PR #1393 today shows TW lands doc IA refreshes directly). Memo reply sent to TW inbox; public disposition on Issue #1388 issuecomment-4613365723. Falsifier observation passed back: Exp 47 should distinguish 'memo-cadence reached PM disposition' (today: yes, same-day) from 'memo-cadence promoted to STATUS spec-approved' (today: no, doc-shaped routes to direct-PR). No coach nudge per RFC #873.
