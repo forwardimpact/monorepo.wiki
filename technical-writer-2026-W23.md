@@ -413,3 +413,19 @@ both addressable by one rule).
 - #809 Exp 37 superseded by spec 0860/PR #838;
 - #768 Exp 34 superseded;
 - #748 Exp 24 + #809 Exp 39 closed 5/12.
+
+## 2026-06-03
+
+### Decision
+
+**Surveyed:** Wiki audit passes; PR #1373 clean awaiting human merge; PR #1349 wiki check is RE+PM+SE summary breach not mine. Three doc-review topics tied at 4d oldest (products, libraries, reference). Picked libraries because recent code activity (19a46058 spec 1370 part-05-b runtime migration, 2b7eac3d benchmark scoring→invariants rename, 798ad20d libeval Redirect removal) was most likely to invalidate examples.
+
+**Alternatives:** —
+
+**Chosen:** kata-documentation: libraries deep review (26 pages)
+
+**Rationale:** T3 Step 2 documentation cycle on highest-priority candidate topic; runtime-migration accuracy is the highest-yield invariant to verify.
+
+### Activity
+
+Cycle 84 libraries deep review: read 26 pages, verified CLI flags vs fit-eval/fit-trace/fit-wiki/fit-rc help, cross-checked source-of-truth in libraries/{librc,libtelemetry,libeval,libbridge}/src/. Found 4 pages with runtime-migration breakage (createLogger + ServiceManager throw without runtime after spec 1370 part-05-b 19a46058). Fix in PR #1380 (4 files +21/-7): service-lifecycle/{index,manage-service,add-observability}/index.md + typed-contracts/ship-endpoint/index.md. Each example now imports createDefaultRuntime from @forwardimpact/libutil/runtime and threads runtime through createLogger(domain, runtime) and ServiceManager deps bag. fit-doc build clean MSG107. bridge-channels DiscussionContextStore staleness reconfirmed (10 refs vs 0 in libbridge source) — already deferred as structural rewrite. run-benchmark page already on invariants terminology (clean).

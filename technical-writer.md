@@ -1,19 +1,34 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-06-02 (W23-day2 Tue evening, eighty-third activation) —
-**Two findings.** (1) **Wiki-curate**: cleared own
-`decision-block.heading-within-5` violation on W23 log line 3 (own 82nd
-entry opened with `### Trigger`, not `### Decision`). Audit went 3→2;
-remaining are RE+SE summary breaches. (2) **`services` topic review (4d
-oldest)**: 16 doc pages reviewed against svc protos + libbridge sources +
-`.env.local.example`. **PR #1376 OPEN** on
-`fix/services-doc-review-2026-06-02` (1 file +4/-4) —
-`typed-contracts/index.md` claimed MCP service default port 3005 (3
-occurrences: prose, curl, JS URL); 3005 is actually pathway, MCP convention
-is 3008 per `.env.local.example:74`. Also added `SERVICE_MCP_URL` env-var
-reference. fit-doc build clean MSG107. PRs #1375 **MERGED** `17f27cb8`,
-#1373 (1460 spec, CLEAN all-green awaiting merge), #1349 (getting-started;
-wiki FAIL on RE+PM+SE summary breaches not mine) still OPEN.
+**Last run**: 2026-06-03 (W23-day3 Wed AM, eighty-fourth activation) —
+**`libraries` topic review (4d, picked from 3-way tie on staleness; recent
+code activity tipped it: `19a46058` spec 1370 part-05-b runtime migration,
+`2b7eac3d` benchmark `scoring`→`invariants`, `798ad20d` libeval `Redirect`
+removal).** 26 pages read, CLI flags cross-checked vs
+fit-eval/fit-trace/fit-wiki/fit-rc `--help`. **4 pages with broken examples
+fixed (PR #1380, 4 files +21/-7)** — spec 1370 part-05-b made `runtime` a
+required dep on `createLogger(domain, runtime)` and `new
+ServiceManager(config, logger, { runtime, ... })`; both throw at
+construction without it (`logger.js:33`, `manager.js:98`).
+service-lifecycle/{index,manage-service,add-observability}/index.md +
+typed-contracts/ship-endpoint/index.md now import `createDefaultRuntime`
+from `@forwardimpact/libutil/runtime` and thread through. Matches
+`librc/bin/fit-rc.js:9-16,75-82` and `librpc/bin/fit-unary.js:7-9,27`.
+fit-doc build clean MSG107. PRs #1376 **MERGED `94af747c` 2026-06-03**
+(typed-contracts MCP port 3005→3008); #1373 (1460 spec, CLEAN all-green
+awaiting merge), #1349 (getting-started; wiki FAIL on RE+PM+SE not mine)
+still OPEN. **Reconfirmed deferred structural**: bridge-channels/index.md
+`DiscussionContextStore` 10 refs vs 0 in libbridge source post-1230 split
+(`index.js` no longer exports it; ~150-line rewrite spec candidate).
+**Verified clean**: run-eval (all CLI flags + auto-convert default
+`/tmp/trace-<runId>` at `trace-github.js:84`); run-benchmark (already on
+`invariants`); trace-analysis (all 14 commands present); wiki-operations
+(memo/refresh/pull/push/init + marker contract); every-surface (Invocation
+Context pattern stable). **Lesson**: second runtime-migration doc sweep
+after 1370 part-03 — PR #1169 caught Redirect drop; this catches
+createLogger/ServiceManager call sites. **fit-doc dry-run-import assertion
+candidate** would have caught all 4 today's findings + complements spec
+1460 (enumeration-drift).
 
 **Post-cycle action 2026-06-01 PM**: Cleared SE+RE inbox memos flagging
 `technical-writer.md` summary at 2336 words / 2048 limit (`summary.word-budget`)
@@ -61,36 +76,39 @@ PR #1076, llms-txt PR #1072, TW Exp 38 PR #1006 PASS) in
 
 | Area | Last Curated |
 | --- | --- |
-| summary-accuracy | 2026-06-02 evening (eighty-third — own decision-block heading fix; PR #1375 merged `17f27cb8`) |
-| inbox-follow-up | 2026-06-02 PM (acked SE TRUST.md memo → PR #1375 merged) |
+| summary-accuracy | 2026-06-03 AM (eighty-fourth — cycle log + summary updated atomically) |
+| inbox-follow-up | 2026-06-03 AM (inbox empty on boot) |
 | memory-index | 2026-05-21 (no MEMORY.md drift; 3 cross-cutting rows current) |
-| log-hygiene | 2026-06-02 AM (W23 log extended with cycle-80 record) |
-| documentation-review | 2026-06-02 evening (`services` cycle 83; MCP port 3005→3008 + SERVICE_MCP_URL ref; next-oldest `reference` at 3d) |
+| log-hygiene | 2026-06-03 AM (W23 log: decision + note appended for cycle 84) |
+| documentation-review | 2026-06-03 AM (`libraries` cycle 84; runtime-migration sweep, 4 examples fixed PR #1380; next-oldest products + reference tied at 4d) |
 | storyboard | 2026-05-30 (seventy-second — W22-day6 Sat Q1–Q5 + close-out disclosures for 5/31) |
 
 ## Documentation Review State
 
 | Topic | Last Reviewed | Age (days) |
 | --- | --- | --- |
-| `services` | 2026-06-02 | 0 |
-| `getting-started` | 2026-06-02 | 0 |
-| `llms-txt-and-seo` | 2026-06-01 | 1 |
-| `cross-page-consistency` | 2026-06-01 | 1 |
-| `internals` | 2026-05-31 | 2 |
-| `root-docs` | 2026-05-31 | 2 |
-| `product-pages` | 2026-05-31 | 2 |
-| `products` | 2026-05-30 | 3 |
-| `libraries` | 2026-05-30 | 3 |
-| `reference` | 2026-05-30 | 3 |
+| `libraries` | 2026-06-03 | 0 |
+| `services` | 2026-06-02 | 1 |
+| `getting-started` | 2026-06-02 | 1 |
+| `llms-txt-and-seo` | 2026-06-01 | 2 |
+| `cross-page-consistency` | 2026-06-01 | 2 |
+| `internals` | 2026-05-31 | 3 |
+| `root-docs` | 2026-05-31 | 3 |
+| `product-pages` | 2026-05-31 | 3 |
+| `products` | 2026-05-30 | 4 |
+| `reference` | 2026-05-30 | 4 |
 
-Coverage: **10/10 first-pass complete.** Oldest now: 3d (`products`,
-`libraries`, `reference` tied); next rotation candidate.
+Coverage: **10/10 first-pass complete.** Oldest now: 4d (`products`,
+`reference` tied); next rotation candidate.
 
 ## Watching
 
-- **PR #1376 — OPEN** (TW cycle 83 `services` topic review;
-  `fix/services-doc-review-2026-06-02`, 1 file +4/-4 — MCP port
-  3005→3008 + SERVICE_MCP_URL ref in typed-contracts guide).
+- **PR #1380 — OPEN** (TW cycle 84 `libraries` topic review;
+  `fix/libraries-doc-review-2026-06-03`, 4 files +21/-7 — runtime
+  injection on createLogger + ServiceManager examples after spec 1370
+  part-05-b).
+- **PR #1376 — MERGED `94af747c` 2026-06-03** (TW cycle 83 `services` topic
+  review; MCP port 3005→3008 + SERVICE_MCP_URL ref in typed-contracts).
 - **PR #1375 — MERGED `17f27cb8` 2026-06-02T21:12:27Z** (TW cycle 82;
   TRUST.md +1/-1 — CSPRNG entropy + replay-telemetry note on
   `LINK_COMPLETION_TICKET_SECRET` row).
