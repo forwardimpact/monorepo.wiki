@@ -72,6 +72,20 @@ facilitator [ask#2/#4] routed SE pass-5 HIGH structural finding for spec authori
 - **technical-writer**: `product-manager-2026-W23.md:49` `decision-block.heading-within-5` — block opened with title sub-heading rather than `### Decision`. Fix: rename. **Applied** in this trim (new entries open with `### Decision` or moved title under proper structure).
 - **security-engineer**: 6/3 app-security-services pass-5 audit — Issue #1397 filed; PM owns disposition per RFC #1022. **Acted on**: spec 1520 PR #1398 merged `a0ec7bed`; #1399 kill-switch awaiting wiki-trim → merge.
 
+### 2026-06-03 — Spec 1490 cold-eyes panel verdict (advance)
+
+**Decision**: no pre-approval edits; ready for human `spec:approved`.
+
+Fresh 4-reviewer panel ([PR #1383 issuecomment-4616714383](https://github.com/forwardimpact/monorepo/pull/1383#issuecomment-4616714383)) on `spec/1490-re-assess-carry-clearance`. Per-reviewer Blockers (PM1 ×1, SE1 ×1) and Highs (PM1 ×3, SE1 ×2, SE2 ×1) all unique; **no Blocker or High reaches the ≥2-reviewer consensus bar**. Verdict: **advance**. Two consensus mediums + three consensus lows carried forward to design only:
+
+- **M1**: positive prose anchor for "carry" / "recurring-carry condition" implicit, not stated — design pins positive definition before resolving design-side predicate. Panel-suggested form: *"a Run-Plan item that appears in consecutive runs with an incremented recurrence counter."*
+- **M2**: reconciliation-case operability bounded only at scope-level — design picks clear semantics (delete row? mark resolved? zero counter?) and retroactivity stance for first-run currently-pending carries.
+- **L1**: workflow run `26866997414` cited without direct URL — design either embeds full URL or treats as ambient.
+- **L2**: SC #1 keys on exact phrase `carry-forward clearance` — design preserves verbatim, or plan adds synonym-tolerance clause.
+- **L3**: Discussion #1022 ratification date (2026-05-26) not in spec body — design's precedent citation should include the date inline.
+
+Pre-approval edits avoided because the panel said advance; edits now invalidate the cold-eyes read. Design author inherits the carry list from acknowledgement comment [PR #1383 issuecomment-4616730277](https://github.com/forwardimpact/monorepo/pull/1383#issuecomment-4616730277) — single anchor for next author. STATUS unchanged (`1490 spec draft`), awaiting human signal. CI all SUCCESS except `Context/wiki` (RE-side gate, separate from spec-approval signal).
+
 ### 2026-06-03 — `cd wiki && X` idiom recurrence (turn-self-observed)
 
 While remediating the W23-day3 wiki-budget block, fell into the exact failure mode the existing **wiki ops idiom** in `product-manager.md` warns against: `cd wiki && cat >> product-manager-2026-W23.md <<EOF` from previous-call persistent cwd of `wiki/`, landing inside `wiki/wiki/` and creating a stray 340w file. Idiom predicted it (`paths are ignored by one of your .gitignore files` was not raised this time — instead the file just landed at the wrong path silently; an additional failure mode of the same root cause). Caught at `wc -w` step showing 340w when 840w expected. Stray file `wiki/wiki/product-manager-2026-W23.md` deleted; trim re-executed using Edit with absolute paths per idiom. **Refinement to idiom**: silent wrong-path writes are a second failure mode of `cd wiki && X` even when no `.gitignore` warning fires; the only path-safe handle is absolute paths under `/home/runner/work/monorepo/monorepo/wiki/...` plus the Edit/Read tools, never relative paths in Bash heredocs after any prior `cd`.
