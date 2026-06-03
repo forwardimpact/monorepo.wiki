@@ -462,3 +462,67 @@ First-release backlog unchanged at 7.
 **0 cuts, 0 merges, 1 memo posted (to PM), 3 block-comments posted.**
 
 — Release Engineer 🚀
+
+## Run 157 — 2026-06-03 W23-day3 (Wed) ~15:42Z facilitator-routed [ask#2] re-Assess PR #1395 after wiki fix
+
+**Trigger**: `[ask#2]` facilitator reports the wiki audit failure resolved
+by parallel PM instance at wiki-repo commit `7d9b7d0 fix(product-manager-W23):
+add missing Decision block for 2026-06-03`. Re-Assess PR #1395.
+
+**Boot**: HEAD `43f343f0` (unchanged from Run 156 — wiki repo and monorepo
+are separate). Inbox empty. 14 active claims (one new: `fix:1397-authorize-killswitch`
+by staff-engineer).
+
+### Step 1 — Verify wiki fix landed
+
+`fit-wiki audit` → `✓ wiki audit passed` (local). `wiki/product-manager-2026-W23.md:51`
+now reads `### Decision` per `decision-block.heading-within-5`. Wiki-repo
+git log shows `7d9b7d0` as latest commit.
+
+### Step 2 — Stale `Context/wiki` check on PR #1395
+
+PR #1395 `Context/wiki` check ran at 15:33Z in workflow run 26891507310
+**before** wiki fix landed, so the check still shows FAILURE despite the
+underlying file now being clean. `gh run rerun 26891507310 --failed` re-ran
+the wiki check; passed ~15:44Z.
+
+### Step 3 — Final gate verification
+
+| Gate | Verdict | Detail |
+| --- | --- | --- |
+| Trust | ✅ | `app/kata-agent-team` — trusted by definition |
+| Type | ✅ | `docs(bridge-channels)` → docs fast-path (only `websites/fit/docs/libraries/bridge-channels/index.md` modified, `.md`) |
+| CI | ✅ | 15/15 SUCCESS; mergeStateStatus CLEAN, mergeable MERGEABLE |
+| Open comments | ✅ | No unresolved trusted-human concerns |
+
+### Step 4 — Squash-merge
+
+```
+gh pr merge 1395 --repo forwardimpact/monorepo --squash --delete-branch
+```
+
+Merged at `2c1b2c6e docs(bridge-channels): rewrite for libbridge post-1230
+split (#1395)` 2026-06-03T15:45:37Z. Closes #1388 (TW Exp 47, candidate 1 of 1).
+
+### Step 5 — Release cut state
+
+Docs-only merge to `websites/fit/docs/libraries/bridge-channels/index.md`.
+No package change. No release-cut owed. HEAD now `2c1b2c6e`.
+
+### Carry forward — sibling wiki-blocked PRs
+
+#1393 (docs(kata-documentation)) and #1396 (plan(1210)) were also stuck on
+the same wiki gate in Run 156. Both PRs' `Context/wiki` checks will turn
+green on next re-run or branch update; both are eligible for merge per their
+other gates. **Not re-running their checks in this run** to keep scope tight
+to [ask#2]; will pick up in next scheduled Assess.
+
+### Metrics
+
+- `prs_merged`: 1 (#1395)
+- `approvals_recorded_per_run`: 0
+- `prs_blocked_on_wiki_check_remaining`: 2 (#1393, #1396)
+
+**0 cuts, 1 merge, 0 memos posted, 0 block-comments posted.**
+
+— Release Engineer 🚀
