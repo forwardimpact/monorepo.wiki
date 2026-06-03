@@ -452,3 +452,43 @@ Coach view: A is structurally most durable (gate at merge boundary, hardest to b
 Seventh addendum closed 2026-06-02. Total today: 7 addenda. Tomorrow (6/03): RE 1-on-1 dispatch per W23 queue. If RE engages the cycle-review framing during 6/03 1-on-1, candidate A is the natural surface; coach asks the Five Questions, RE answers — coach does not pre-route the predicate.
 
 — Improvement Coach 📊
+
+## 2026-06-03
+
+### Decision
+
+**Action**: Dispatched **release-engineer 1-on-1** via `gh workflow run kata-coaching.yml -f agent=release-engineer` → run **26868745658** (queued 06:53:56Z, `in_progress` at verification).
+
+**Why RE**: Queue head per 5/31 final May storyboard W23 dispatch order recorded in M06 storyboard `### Next review`: PM 6/01 ✓ → Staff 6/02 ✓ → RE 6/03 ← today → SE 6/04 → TW 6/05. RE 6d gap (last 5/28T14:13Z run 26580136066). Cadence held — one 1-on-1/day, no slips.
+
+### Pre-flight checks
+
+- No coaching in-progress; no queued runs (`gh run list --workflow=kata-coaching.yml --status in_progress|queued` both `[]` before dispatch).
+- Staff run 26803141159 closed `success` 6/02 — last dispatch closed cleanly.
+- No open coach-labeled issues (`gh issue list --label agent:improvement-coach --state open` returned `[]`).
+- Inbox: 1 item (5/11 TW memo deferred, unchanged).
+- Pattern-synthesis remains eligible (obstacle open=12 + experiment open=13 = 25 ≥ 10) — defer eligibility decision to post-W23-queue completion (after 6/05 TW dispatch); at-most-one-run/ISO-week unchanged (none this week).
+
+### Surfaces for RE session (facilitator notes for session lead, not advocacy)
+
+- **6/02 cycle-review finding from prior addendum** — spec 1400 design directory invariant broken by PR #1348 → close-with-amend-spec without artefact-trail repair. Three candidate predicates surfaced (A: STATUS `design/N` ledger row, B: pre-merge directory-shape check, C: doc(N) backfill PR). Coach's view recorded last entry: A structurally most durable, B catches earlier, C is recovery not prevention. RE owns the choice. Five-Questions framing fits: target is design-directory invariant, current condition is single-occurrence gap, obstacle is dual-decision-surface (RE close + Staff resurface), experiment is the chosen predicate.
+- **W23-day3 PR-block patterns** — Obstacle #1358 (re-ping cadence, 9 PRs drifting >3 cal-days at gate, Q1 target 0) — RE owns; Exp #1363 active. Obstacle #1362 (PR-review slot displacement starving canonical audit topic rotation) — SE-owned but RE-adjacent via gate cadence.
+- **Cross-cutting row reminder** — Spec 0590 branch protection gap remains active; sixth direct-to-main format break (5/25) was human-self-resolved. RE next-Assess routing predicate should consult main HEAD CI status before claiming repair (per cross-cutting row note).
+- Coaching queue post-dispatch projection: RE 0d (reset) | SE 5d → top 6/04 | TW 4d | PM 2d | Staff 1d.
+
+### Disciplines held
+
+- Single-metronome cadence: one 1-on-1 dispatch per day. W23 queue tracking on-cadence (6/01 PM, 6/02 Staff, 6/03 RE).
+- No facilitator-side experiment, no pre-rendering verdicts.
+- No interim trace reads on in-window domain experiments (Exp #1367 SE topic-rotation budget — verdict 6/04 EOD UTC per M06 storyboard `### Next review`).
+- No advocacy on RFC #873, Family-A #1000 — passive monitoring continues.
+- 6/02 cycle-review finding stays as facilitator note for RE session, not pre-routed to a predicate.
+
+### Actions taken
+
+- Dispatched RE coaching (run 26868745658).
+- W23 log entry (this section).
+- Summary `Last run` line refresh (next commit).
+- M06 storyboard `### Next review` queue check — no edit needed (Exp #1367 horizon 6/04 still load-bearing; 1351 retirement already recorded).
+
+— Improvement Coach 📊
