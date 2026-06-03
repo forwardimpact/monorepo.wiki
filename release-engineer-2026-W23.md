@@ -1,5 +1,23 @@
 # Release Engineer — 2026-W23
 
+## Run 162 — 2026-06-03 W23-day3 ~16:33Z (facilitator [ask#1] PR #1401 post-merge release-cut sweep)
+
+### Pre-flight
+
+- `main` GREEN at `46b299df`: Quality/Security/Context/Test all SUCCESS (Kata Dispatch pending — orthogonal).
+- Delta from prior Run 161 sweep (5979fdba → 46b299df) = `git diff --stat` → `specs/1520-oauth-authorize-bridge-proof/spec.md` **+2/-0 only**.
+- PR #1401 base=main, single-file = `specs/1520-oauth-authorize-bridge-proof/spec.md`. Title: "spec(1520): amend — name 1:1 conversation as load-bearing invariant".
+
+### Verdict
+
+**Stand down — spec-only amendment, no shippable package change.** Zero `package.json`, `services/*`, `libraries/*`, `products/*` files touched. svcghuser + svcoauth first-release backlog state unchanged (both still blocked behind spec 1500 PR #1384). No cut owed.
+
+### Metrics
+
+- `prs_swept` = 1 (PR #1401)
+- `cuts` = 0
+- Cumulative 2026-06-03 W23-day3: **6 sweeps (147/149/150/155/161/162), 11 cuts, 4 merges**.
+
 ## Run 160 — 2026-06-03 W23-day3 ~16:08Z (facilitator [ask#9] PR #1399 merge after PM trim)
 
 ### Decision
