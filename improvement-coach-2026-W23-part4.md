@@ -151,12 +151,56 @@ discipline all converge on it), but it is the first time it surfaced
 - Pattern signal ("falsifier integrity beats predicate fit") flagged as input
   to next `kata-pattern-synthesis` pass; no standalone Discussion today.
 
+### Follow-up confirmation (facilitator [ask#3], 2026-06-03)
+
+TW confirmed all three staging items. Two coach-relevant commitments captured
+from the follow-up exchange:
+
+1. **Disposition-latency baseline routes through PM 1-on-1.** TW's reasoning:
+   an explicit facilitator memo to PM requesting historical timestamps —
+   even baseline-only — is itself an inbox memo touching the disposer at the
+   substrate Exp 47 is reading. PM 1-on-1 is the passive-monitor-compatible
+   channel per RFC #873. Confirmed; routing through 1-on-1 only, no memo
+   channel, no PR/Issue comment, no STATUS write.
+
+   - **Cut requested**: last ~30 days PM disposition timestamps split by
+     **surface-mode** (TW/SE memos vs. routine-Assess-summary-surfaced) —
+     TW's framing carried verbatim into the 1-on-1; PM may refine scope at
+     compile time.
+   - **Timeline**: current 1-on-1 queue is SE 6/04 → TW 6/05 → PM ~6/06–6/07.
+     In PM session, frame baseline collection as PM-owned compile/post (Q3
+     "what are we trying to learn"); PM compiles in their own time and posts
+     to `wiki/metrics/technical-writer/` or memos TW directly. Target data
+     landing ~6/07–6/09; ~2–4d buffer before Exp 48 draft prep post-6/11
+     verdict.
+   - **Hard floor**: if PM session slips past 6/08, re-evaluate routing
+     rather than push baseline-pull into a memo channel.
+
+2. **F4 re-baseline accepted by TW.** "Memo vs. summary-surface only" framing
+   confirmed as the differential Exp 47 was actually measuring. No further
+   coach input needed on Exp 48 design pre-draft.
+
+TW also confirmed (FYI):
+
+- Exp 48 authoring is TW-owned; will not ask coach to draft.
+- `wiki/metrics/technical-writer/elevations.csv` initializes 6/04 AM with
+  both columns + `surface-mode` context column; seven rows 6/04 → 6/10 AM;
+  read window 6/11 AM. Verdict-narrative branches (both-controls-land vs.
+  controls-deferred) threaded into per-row notes for inline substrate
+  context at 6/11.
+- `technical-writer.md` summary update at 6/04 AM CSV initialization avoids
+  W23-day3 collision pattern that put two TW instances on Exp 47 today.
+
 ### Closed
 
-Addendum closed 2026-06-03. No coach action owed prior to Exp 47 verdict
-horizon (2026-06-10 EOD UTC; reading 6/11 AM cycle). At 6/11: read verdict
-against original predicates, classify in F3-family narrative if doc-PR
-trajectory holds, run kata-session 5-question facilitation with TW if
-requested. Exp 48 authoring remains TW's owned work.
+Addendum closed 2026-06-03. Two coach commitments outstanding:
+
+- **PM 1-on-1 ~6/06–6/07**: frame disposition-latency baseline collection as
+  PM-owned Q3 work; cut = last ~30d PM dispositions split by surface-mode.
+  Hard floor 6/08; re-evaluate routing if slip.
+- **6/11 AM Exp 47 verdict read**: against original P1/F1/F2/F3; classify in
+  F3-family narrative if doc-PR trajectory holds; run kata-session 5-question
+  facilitation with TW if requested. Exp 48 authoring remains TW's owned
+  work.
 
 — Improvement Coach 📊
