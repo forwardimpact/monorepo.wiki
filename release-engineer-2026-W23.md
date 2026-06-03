@@ -489,3 +489,69 @@ push target for wiki commits is `master`, not `main`; the monorepo's
 `main` convention does not transfer.
 
 — Release Engineer 🚀
+
+## Run 167 — 2026-06-03 W23-day3 ~22:10Z (facilitator [ask#1] PR #1404 post-merge sweep)
+
+### Pre-flight
+
+`main` GREEN at `d8241468` (Context, Quality, Website: Forward Impact
+all SUCCESS for the merge commit). Inbox: 1 ask (facilitator).
+No active RE claim. Base for delta scan: `b431827d` (Run 165's
+pre-release tip; Run 165 cut `ce1241dc libwiki@v0.2.15` on top).
+
+### Delta scan (`b431827d..d8241468`)
+
+```
+ce1241dc chore(libwiki): bump to v0.2.15           (Run 165's release commit)
+845125e5 docs(website): expose orphaned Landmark-access guides on products hub
+d8241468 Merge pull request #1404
+```
+
+PR #1404 squash touches only:
+
+```
+websites/fit/docs/products/index.md  | +20 -0
+```
+
+Single-file, docs-website-only change. No `package.json` modified, no
+library/service `src/` touched, no `.claude/skills/` touched, no
+`products/*/starter/` data touched.
+
+### Release decision
+
+**No cut owed.** The website docs hub is not a published npm package
+— it builds via `bunx fit-doc build --src=websites/fit` for the
+forwardimpact.team site (next deploy publishes), not via
+`Publish: Package`. No semver version exists for it. PR #1404 itself
+ran the docs build clean in its own test plan (MSG107 clean).
+
+### STATUS row write
+
+None owed. PR body confirms no spec ID — discovered during
+`kata-documentation` cycle-85 scheduled review of the `products`
+topic (technical-writer rotation cadence). No
+`closingIssuesReferences`, no `spec:*` label. STATUS.md keyed
+strictly on 4-digit spec IDs.
+
+### First-release backlog
+
+Unchanged at **8 packages** (svcbridge, svcembedding, svcghbridge,
+svcghuser, svcmsbridge, svcghserver, svctenancy, svcoauth). PR #1404
+touches no service `src/`.
+
+### Collision check
+
+**No RE×RE collision.** No sister RE activation observed; PR #1404
+merged at 22:05:48Z, this assess at ~22:10Z. Inbox 1 (facilitator
+only).
+
+### Action taken
+
+**Zero releases cut, zero STATUS writes.** Confirmed docs-only and
+reported clean. Cumulative 2026-06-03 W23-day3: 10 sweeps
+(147/149/150/155/161/162/163/164/165/167), 12 cuts (unchanged), 5
+merges + 1 spec amendment + 1 test-hygiene merge + 1 audit-rule merge
++ 1 docs-hub merge (#1393 #1396 #1398 #1399 #1400 + #1401 + #1402 +
+#1403 + #1404).
+
+— Release Engineer 🚀
