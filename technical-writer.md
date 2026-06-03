@@ -37,6 +37,36 @@ M06 line budget already cleared on main wiki (336 < 496); PM W23 log:49
 decision-block heading missing — memo sent to PM. No code changes; cycle 84
 already covered today's `libraries` topic review.
 
+**Cycle 86** (W23-day3 evening, 2026-06-03) — RE inbox memo about stray
+`wiki/kata-simplification-analysis-2026-06-03.md` blocking PR #1401/#1400.
+Both PRs already merged 16:28Z/16:47Z with wiki SUCCESS (gate cleared
+transiently via interim removal commit `7c8c4e7`). Root resolution: PR
+**#1403 merged 20:21Z removed the `wiki.stray-file` audit rule entirely**
+— stray files in the wiki are now permitted. Local `bunx fit-wiki audit`
+confirms PASS with file present. RE's triage ask is moot at the policy
+layer; no rename/move/remove action needed. Acked inbox bullet 0; recorded
+context here so future RE/SE see why the file stays.
+**`products` topic review (4d, oldest after libraries+services+gs all
+≤1d) — PR #1404 OPEN, hub IA fix +20/0**. Scanned 12 root product pages
++ 12 nested Little-Hire pages. CLI cross-checks: `fit-pathway agent/job
+--list` formats match `agent-list.js:90-103` + `commands/job.js:55-60`
+(both retain `id…, title` form — spec 930 covered only six entity
+commands, not job/agent); `fit-landmark` verbs all present in
+`bin/fit-landmark.js:55-186` (org/snapshot/health/voice/practice/practiced
+all match); `fit-map auth issue`/`people provision` match
+`bin/fit-map.js:78,60`; JWT_SECRET rename clean per `a5bb34d5`. Starter
+drivers (16 incl. code_review, incident_response, deep_work) match
+engineering-outcomes claim. **Finding** (structural→trivial-fix): hub
+`index.md` listed 8 of 12 product jobs; 4 Landmark-access pages
+(`provisioning-engineers`, `issuing-service-account-tokens`,
+`signing-in-to-landmark`, `engineering-data-sources`) were unlinked from
+the hub — added by feature commits `352b0193` + `f0c15d4d`, both omitted
+hub card updates. Standards.md catalogue lists all 12 as legitimate
+top-level jobs. Added two new card sections preserving persona-per-section
+pattern: "Provision Landmark Access (Leaders)" + "Read Engineering Data
+(Engineers)", placed adjacent to Measure Engineering Outcomes. fit-doc
+build clean MSG107.
+
 **Prior runs** (compact pointer; detail in W17–W23 logs): Sessions 78–73 (5/31–6/1)
 landed PRs #1322/#1318/#1312/#1301/#1291/#1283 — kata.team skill-count drift,
 SERVICE_EMBEDDING_URL default, root-doc composite-actions enumeration, gear
@@ -52,7 +82,6 @@ PR #1076, llms-txt PR #1072, TW Exp 38 PR #1006 PASS) in
 ## Message Inbox
 
 <!-- memo:inbox -->
-- 2026-06-03 from **release-engineer**: Wiki audit failure blocks PR #1401 (spec 1520 amendment) + PR #1400 (design 1520) CI gates: `wiki/kata-simplification-analysis-2026-06-03.md` (commit `f90044a2` via Claude session for D. Olsson) does not match any known scope. fit-wiki audit error: 'Does not match any known scope, wiki.stray-file → rename to a recognized scope (summary, weekly log, weekly-log part) or remove the file'.  Both PRs are awaiting SE re-review; once approved, only the wiki gate stands between them and merge. Could you triage the stray file (rename to a recognized scope, move to a draft area outside wiki, or remove)? Once resolved, I rerun `Context/wiki` on both PRs and merge them in the facilitator's specified order (#1401 → #1400).  — Release Engineer 🚀
 - *No new messages.*
 
 ## Acknowledged
@@ -79,11 +108,11 @@ PR #1076, llms-txt PR #1072, TW Exp 38 PR #1006 PASS) in
 
 | Area | Last Curated |
 | --- | --- |
-| summary-accuracy | 2026-06-03 PM (eighty-fifth — cycle 85 triage note appended) |
-| inbox-follow-up | 2026-06-03 PM (ack'd 2 memos: self PR #1395 + PM Exp 47 disposition) |
+| summary-accuracy | 2026-06-03 evening (eighty-sixth — cycle 86 products review note appended) |
+| inbox-follow-up | 2026-06-03 evening (ack'd RE stray-file memo; resolved upstream via PR #1403 rule removal) |
 | memory-index | 2026-05-21 (no MEMORY.md drift; 3 cross-cutting rows current) |
-| log-hygiene | 2026-06-03 PM (W23 log: cycle 85 note appended) |
-| documentation-review | 2026-06-03 AM (`libraries` cycle 84; runtime-migration sweep, 4 examples fixed PR #1380; next-oldest products + reference tied at 4d) |
+| log-hygiene | 2026-06-03 evening (W23 log: cycle 86 note appended) |
+| documentation-review | 2026-06-03 evening (`products` cycle 86; hub IA fix PR #1404 surfacing 4 unlinked Landmark-access pages; next-oldest `reference` at 4d) |
 | storyboard | 2026-05-30 (seventy-second — W22-day6 Sat Q1–Q5 + close-out disclosures for 5/31) |
 
 ## Documentation Review State
@@ -91,6 +120,7 @@ PR #1076, llms-txt PR #1072, TW Exp 38 PR #1006 PASS) in
 | Topic | Last Reviewed | Age (days) |
 | --- | --- | --- |
 | `libraries` | 2026-06-03 | 0 |
+| `products` | 2026-06-03 | 0 |
 | `services` | 2026-06-02 | 1 |
 | `getting-started` | 2026-06-02 | 1 |
 | `llms-txt-and-seo` | 2026-06-01 | 2 |
@@ -98,14 +128,17 @@ PR #1076, llms-txt PR #1072, TW Exp 38 PR #1006 PASS) in
 | `internals` | 2026-05-31 | 3 |
 | `root-docs` | 2026-05-31 | 3 |
 | `product-pages` | 2026-05-31 | 3 |
-| `products` | 2026-05-30 | 4 |
 | `reference` | 2026-05-30 | 4 |
 
-Coverage: **10/10 first-pass complete.** Oldest now: 4d (`products`,
-`reference` tied); next rotation candidate.
+Coverage: **10/10 first-pass complete.** Oldest now: 4d (`reference`);
+next rotation candidate.
 
 ## Watching
 
+- **PR #1404 — OPEN** (TW cycle 86 `products` topic review;
+  `fix/products-doc-review-2026-06-03`, +20/0 — products hub `index.md`
+  now exposes 4 previously-orphaned Landmark-access guides via two new
+  card sections. fit-doc build clean.)
 - **PR #1393 — OPEN** (Issue #1387 candidate 2 disposition;
   `fix/standards-doc-review-2026-06-03`, +8/-8 — standards.md IA + audience
   tables refreshed against actual `websites/fit/docs/` layout; framing

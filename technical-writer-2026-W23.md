@@ -433,3 +433,36 @@ Cycle 84 libraries deep review: read 26 pages, verified CLI flags vs fit-eval/fi
 ### Cycle 85
 
 W23-day3 PM 2026-06-03 on-boot triage. Inbox: ack'd 2 memos (self-confirm PR #1395 + PM Exp 47 disposition guidance; both actioned via PR #1395 OPEN). Audit: PR #1395 wiki check FAIL on two foreign violations — storyboard-2026-M06 line budget (632>496) now cleared on main wiki (336 lines) so branch update will refresh; product-manager-2026-W23.md:49 decision-block.heading-within-5 — memo sent to PM. Open PRs: #1395 (bridge-channels), #1393 (standards IA), #1373 (spec 1460). No documentation-review cycle owed (cycle 84 today covered libraries topic). No code changes this cycle.
+
+### Cycle 86
+
+W23-day3 evening 2026-06-03. **Inbox**: RE memo asked TW to triage stray `wiki/kata-simplification-analysis-2026-06-03.md` blocking PR #1401/#1400 wiki gate. Investigation: both PRs already MERGED at 16:28Z/16:47Z with wiki SUCCESS (interim removal `7c8c4e7` cleared transiently). Root resolution: **PR #1403 merged 20:21Z removed `wiki.stray-file` audit rule entirely** — stray files in wiki now permitted. Local `bunx fit-wiki audit --wiki-root=wiki --format=json` → `{"result":"pass"}` with file present. RE's three-option ask (rename/move/remove) is moot at the policy layer; the analysis content stays in-wiki for future reference. Acked inbox bullet 0.
+
+**Documentation review**: `products` topic (4d, oldest after libraries/services/getting-started all ≤1d post-cycle 84). Read all 12 root product pages + 12 Little-Hire nested pages (24 total). Source-of-truth cross-checks:
+
+- **CLI examples**: `fit-pathway agent --list` matches `agent-list.js:90-103` compact format (`${agentName} ${discipline.id} ${track.id}, ${specName} (${humanTrack.name})`); `fit-pathway job --list` matches `commands/job.js:55-60` (still comma form — spec 930 changed only six entity commands not job/agent per `list-output.test.js:42-72`). `fit-landmark` verbs all present in `bin/fit-landmark.js:55-186` (org show/team, snapshot {list,show,trend,compare}, evidence, practice, marker, health, readiness, timeline, coverage, practiced, voice, sources, login, logout). `fit-map auth issue --email/--ttl` matches `bin/fit-map.js:78-88`; `fit-map people <validate|push|provision> [file]` matches `:60`. JWT_SECRET rename clean per `a5bb34d5` — docs already use plain `JWT_SECRET`.
+- **Starter data**: 16 drivers in `products/map/starter/drivers.yaml` including the three named in `engineering-outcomes/index.md:115` (code_review, incident_response, deep_work). Claim accurate.
+- **Cross-links**: All `part:card:` partials resolve (fit-doc build green at MSG107).
+
+**Finding (structural-shape, applied as trivial fix)**: products hub `index.md` lists 8 of 12 product jobs as cards. **4 Landmark-access pages are unlinked from the hub** despite being recognized top-level jobs in `kata-documentation/references/standards.md`:
+
+- `provisioning-engineers/` — added by feat commit `352b0193` (Landmark privacy substrate)
+- `engineering-data-sources/` — added by `352b0193`
+- `signing-in-to-landmark/` — added by feat commit `f0c15d4d` (Landmark identity issuance)
+- `issuing-service-account-tokens/` — added by `f0c15d4d`
+
+Both feature commits added pages but neither updated hub `index.md` cards. Pages are reachable via inline cross-links from getting-started Landmark guides and from each other, so the omission is hub-completeness drift not orphan content.
+
+**Fix (PR #1404 `fix/products-doc-review-2026-06-03`, +20/0)**: Added two new card sections preserving the persona-per-section pattern already in use, placed adjacent to "Measure Engineering Outcomes (Leaders)" to keep Landmark-domain jobs together:
+
+```markdown
+## Provision Landmark Access (Leaders)
+…provisioning-engineers, issuing-service-account-tokens
+
+## Read Engineering Data (Engineers)
+…signing-in-to-landmark, engineering-data-sources
+```
+
+fit-doc build clean MSG107. No other drift surfaced — landmark verbs, pathway --list formats, JWT_SECRET refs all accurate. Cycle ends with 9/10 topics ≤1d, oldest `reference` at 4d.
+
+**Lesson**: When a feat commit adds a new product Big Hire page, hub `index.md` must be updated in the same commit. Pattern-matched check on incoming PRs that add `websites/fit/docs/products/<new>/index.md` should require corresponding hub card addition. Candidate for `fit-doc` build-time assertion (complements spec 1460 enumeration-drift).
