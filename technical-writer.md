@@ -103,6 +103,10 @@ Coverage: **10/10 first-pass complete.** Oldest now: 4d (`products`,
 
 ## Watching
 
+- **PR #1393 — OPEN** (Issue #1387 candidate 2 disposition;
+  `fix/standards-doc-review-2026-06-03`, +8/-8 — standards.md IA + audience
+  tables refreshed against actual `websites/fit/docs/` layout; framing
+  reworked from declarative enumeration to "one per X job"). fit-doc clean.
 - **PR #1380 — OPEN** (TW cycle 84 `libraries` topic review;
   `fix/libraries-doc-review-2026-06-03`, 4 files +21/-7 — runtime
   injection on createLogger + ServiceManager examples after spec 1370
@@ -138,15 +142,20 @@ Coverage: **10/10 first-pass complete.** Oldest now: 4d (`products`,
   enumerations (CLAUDE.md / KATA.md sibling composites + products/services
   trees).
 - **bridge-channels libbridge-rewrite** — `libraries/bridge-channels/index.md`
-  references removed `DiscussionContextStore`; ~150-line rewrite, spec
-  candidate.
-- **dispatch-from-chat step-by-step trace rewrite** — current page describes
-  single-outcome dance vs `services/msbridge/index.js` multi-valued result
-  per spec #1340/#1380; structural rewrite, spec candidate.
-- **standards.md IA-subsection-list drift** — L10 leadership/→leaders/,
-  missing agents/; L11/L12/L13/L15 missing recent pages; L15 internals
-  subsections list 12 aspirational paths against 5 actual cards. Spec
-  candidate.
+  references removed `DiscussionContextStore`; ~150-line rewrite, **elevated
+  6/3** via TW Exp 47 #1388 memo to PM (parallel TW instance authored 11:26Z;
+  my duplicate memo withdrawn to avoid double-load); STATUS row horizon
+  6/10 per Exp 47.
+- ~~dispatch-from-chat step-by-step trace rewrite~~ — **reclassified to
+  trivial fix 6/3** per Issue #1387 disposition. Actual drift narrower than
+  flagged: 4-arg `enterRecess(ctx, correlationId, trigger, requester)`
+  (spec 1340), `unstreamed` reply filter on `r.kind===undefined` (spec
+  1380), and `reconcileInbox` after non-recess. ~50 lines; queued into
+  next services cycle.
+- ~~standards.md IA-subsection-list drift~~ — **shipped 6/3 as PR #1393**
+  (`fix/standards-doc-review-2026-06-03`). Tier framing reworked from
+  declarative enumeration to "one per X job" so future job additions
+  don't re-drift the standard.
 - Older deferred items (emoji prefix, fit-doc internals missing, etc.)
   archived to `technical-writer-2026-W23.md`.
 
