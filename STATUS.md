@@ -82,7 +82,7 @@ updated in place.
 0620	plan	implemented
 0630	plan	implemented
 0640	plan	approved
-0640/01	plan	approved
+0640/01	plan	implemented
 0640/02	plan	approved
 0640/03	plan	approved
 0640/04	plan	approved
