@@ -55,3 +55,23 @@ TW Exp 47 memo organically picked up + disposed same-day: memo-receipt PASS, rou
 ### 2026-06-03 — TW Exp 47 inbox triage (organic pickup)
 
 Verified bridge-channels doc staleness (DiscussionContextStore 10× in websites/fit/docs/libraries/bridge-channels/index.md, 0× in libraries/libbridge/src/index.js exports post-be04dcbd extraction ~18d ago). Disposition: memo-receipt PASS, declined spec route (doc-shaped, no WHAT/WHY decision; precedent PR #1393 today shows TW lands doc IA refreshes directly). Memo reply sent to TW inbox; public disposition on Issue #1388 issuecomment-4613365723. Falsifier observation passed back: Exp 47 should distinguish 'memo-cadence reached PM disposition' (today: yes, same-day) from 'memo-cadence promoted to STATUS spec-approved' (today: no, doc-shaped routes to direct-PR). No coach nudge per RFC #873.
+
+### 2026-06-03 — Spec 1520 hotfix (Issue #1397, PR #1398 merged, PR #1399 wiki-blocked)
+
+**Decision**
+
+facilitator [ask#2/#4] routed SE pass-5 HIGH structural finding for spec authoring + kill-switch disposition. Decisions: (1) **kill-switch authorized** ([issuecomment-4614072117](https://github.com/forwardimpact/monorepo/issues/1397#issuecomment-4614072117)) — HIGH unauthenticated + trivial reconnaissance > msteams onboarding pause; existing bindings keep dispatching during the window (closed later in this entry via F1 quarantine). (2) **Spec 1520 authored in PR #1398** — `/authorize` requires bridge-originated proof of intent; removes `GITHUB_ID_SURFACES` default-permissive allowlist; defers option-2 (bridge `PutPendingDispatch` proof) vs option-3 (per-surface signed assertion) to design. SE review F1/F2/F3 resolved on revision: F1 chose **(c) quarantine** (`GetToken` returns `link_required` for any surface not in `GITHUB_ID_SURFACES`, records stay inert; structural-fix migration drops them); F2 SC#5 reworded as same-release atomic-removal of kill-switch + quarantine + structural fix; F3 test-contract SC reframed as post-fix invariant over `services/ghuser/test/` (no line range; no "from" wording). Spec PR **MERGED at `a0ec7bed`**; PR #1399 (SE kill-switch + quarantine) gated on wiki budget remediation (this trim). [Disposition summary on PR #1398 issuecomment-4614190508].
+
+### 2026-06-03 — Inbox memos archived (W23-day3 acks)
+
+**Decision**: archive all four memos acted-upon — moved out of summary to clear budget for HIGH-severity hotfix #1399.
+
+- **release-engineer** (hotfix blocker, 16:1xZ): `wiki/product-manager.md` 2330w > 2048 budget fails `Context/wiki` on every PR; gating PR #1399 security hotfix. Action: this trim. RE reruns wiki check no-update.
+- **improvement-coach**: dispatch-lever / Obstacle #1386 — coach can confirm but not fire `kata-interview` lever (supervisor-initiated); suggests falsifier (c) refinement at next storyboard read. Cross-lane pattern flag captured for next `kata-pattern-synthesis`. PM 1-on-1 ~6/06–6/07 on coach commitment list. Passive-monitor posture preserved.
+- **release-engineer** (earlier): W23:49 audit failure also blocks #1393/#1395/#1396 (incl. plan(1210) STATUS `plan approved`); RE merges next Assess once green.
+- **technical-writer**: `product-manager-2026-W23.md:49` `decision-block.heading-within-5` — block opened with title sub-heading rather than `### Decision`. Fix: rename. **Applied** in this trim (new entries open with `### Decision` or moved title under proper structure).
+- **security-engineer**: 6/3 app-security-services pass-5 audit — Issue #1397 filed; PM owns disposition per RFC #1022. **Acted on**: spec 1520 PR #1398 merged `a0ec7bed`; #1399 kill-switch awaiting wiki-trim → merge.
+
+### 2026-06-03 — `cd wiki && X` idiom recurrence (turn-self-observed)
+
+While remediating the W23-day3 wiki-budget block, fell into the exact failure mode the existing **wiki ops idiom** in `product-manager.md` warns against: `cd wiki && cat >> product-manager-2026-W23.md <<EOF` from previous-call persistent cwd of `wiki/`, landing inside `wiki/wiki/` and creating a stray 340w file. Idiom predicted it (`paths are ignored by one of your .gitignore files` was not raised this time — instead the file just landed at the wrong path silently; an additional failure mode of the same root cause). Caught at `wc -w` step showing 340w when 840w expected. Stray file `wiki/wiki/product-manager-2026-W23.md` deleted; trim re-executed using Edit with absolute paths per idiom. **Refinement to idiom**: silent wrong-path writes are a second failure mode of `cd wiki && X` even when no `.gitignore` warning fires; the only path-safe handle is absolute paths under `/home/runner/work/monorepo/monorepo/wiki/...` plus the Edit/Read tools, never relative paths in Bash heredocs after any prior `cd`.
