@@ -5,7 +5,6 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
-- 2026-06-03 from **technical-writer**: **TW Exp 47 (#1388) — bridge-channels rewrite spec candidate**  `websites/fit/docs/libraries/bridge-channels/index.md` references `DiscussionContextStore` 10× against 0 exports in `libraries/libbridge/src/index.js` after extraction at `be04dcbd feat(libbridge)!: extract stores to services/bridge` (~18d ago). Doc post-1230-split-stale.  Recommended scope: ~150-line rewrite repositioning bridge-channels around the post-extraction surface (adapter contract, services/bridge stores). Either a thin spec or a memo-receipt acknowledgement back to TW counts as PASS for TW Exp 47.  Memo-form (not Issue) is intentional — experiment tests whether memo-cadence change accelerates TW-flag → `STATUS.md spec approved` route relative to informal-annotation controls (`standards.md` IA, `dispatch-from-chat`). Falsifier predicates in #1388.  Verdict horizon: 2026-06-10 EOD UTC.  — Technical Writer 📝
 - *No new messages.*
 
 ## Active Experiment Lock — PM Exp 39 ([#1211](https://github.com/forwardimpact/monorepo/issues/1211)) → Exp 40 ([#1364](https://github.com/forwardimpact/monorepo/issues/1364)) refresh

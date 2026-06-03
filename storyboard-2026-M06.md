@@ -48,17 +48,30 @@ None yet.
 
 <!-- xmr:issues_triaged:wiki/metrics/kata-product-issue/2026.csv Do not edit. Auto-generated. -->
 ```
-Pending bunx fit-wiki refresh.
+   UPL 2.7 ┬                 ●        ●                                                                                                                                                     ●                                                  ●                                                               
+           │                                               ·           ·                                                                                                                                                                                                                                       
+ +1.5σ 1.6 │           ·           ·                    ·        ·                 ·           ·     ·                                            ·                 ·              ·     ●     ●  ●  ●  ●  ●  ●  ●  ●     ·  ·  ·           ·              ·  ·  ·                       ·        ·  ·  ·      
+     μ 0.6 ┼                                                                                                                                                                                                                                                                                                   
+-1.5σ -0.5 │  ·  ·  ·     ·     ·        ·  ·  ·  ·  ·        ·     ·     ·  ·  ·     ·  ·  ·     ·     ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●     ·  ·  ·  ·  ·     ·  ·  ·  ·     ·                                ·           ·  ·  ·        ·  ·  ·           ·  ·  ·  ·  ·  ·  ·     ·  ·           ·  ·
+           │                                                                                                                                                                                                                                                                                                   
+  LPL -1.5 ┴                                                                                                                                                                                                                                                                                                   
+
+   URL 2.6 ┬                 ●  ●     ●  ●                                                                                                                                                  ●  ●                                                  ●                                                            
+           │           ·  ·        ·                    ·  ·  ·  ·  ·  ·  ·        ·  ·        ·  ·  ·  ·                                         ·  ·              ·  ·           ·  ·  ·                             ·  ·        ·        ·  ·           ·        ·                    ·  ·     ·        ·   
+     R 0.8 ┼                                                                                                                                                                                                                                                                                                   
+           │                                                                                                                                                                                                                                                                                                   
+       0.0 ┴     ·  ·                       ·  ·  ·  ·                       ·  ·        ·  ·              ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·        ·  ·  ·  ·        ·  ·  ·                 ·  ·  ·  ·  ·  ·  ·        ·  ·     ·  ·           ·  ·     ·  ·     ·  ·  ·  ·  ·  ·        ·     ·  ·     ·
+              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97
 ```
 
-**Signals:** xRule1@s6,9,59,76; xRule2@s31-44, s58-67; mrRule1@s6,7,9,10,59,60,77
+**Signals:** xRule1, xRule2, mrRule1
 <!-- /xmr -->
 
 #### issues_created
 
 <!-- xmr:issues_created:wiki/metrics/kata-product-evaluation/2026.csv Do not edit. Auto-generated. -->
 ```
-Pending bunx fit-wiki refresh.
+Insufficient data: 13 points (need at least 15).
 ```
 
 **Signals:** —
@@ -72,30 +85,69 @@ _Note:_ `issues_triaged` status `signals_present`, latest=0 @ 2026-06-03 (n=97, 
 
 <!-- xmr:releases_cut:wiki/metrics/kata-release-cut/2026.csv Do not edit. Auto-generated. -->
 ```
-Pending bunx fit-wiki refresh.
+  UPL 19.4 ┬                                                           ●        ●                                                                                                              ●                       ●                                                               
+           │                                                                                ·  ·                                                                    ·                                                                             ·                                    
++1.5σ 11.7 │                                                  ·  ·  ·     ·                             ·  ·  ·                 ·                                         ·  ·        ·                                                                                   ·            
+     μ 3.9 ┼                                                                                                                                                                                                                                                                           
+-1.5σ -3.8 │  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●                 ·     ·  ·  ·        ·  ·           ·  ·  ·  ·  ·     ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●     ·        ·  ·     ·  ·     ·  ·  ·  ·  ·  ·  ·     ●  ●  ●  ●  ●  ●  ●  ●     ·  ·  ·  ·  ·  ·  ·     ·  ·  ·  ·
+           │                                                                                                                                                                                                                                                                           
+ LPL -11.6 ┴                                                                                                                                                                                                                                                                           
+
+  URL 19.1 ┬                                                           ●  ●     ●  ●                                                                                                           ●  ●                    ●  ●                                                            
+           │                                                  ·              ·              ·     ·              ·                                                  ·  ·        ·        ·                                                        ·  ·                    ·  ·         
+     R 5.8 ┼                                                                                                                                                                                                                                                                           
+           │                                                     ·  ·                 ·  ·     ·        ·  ·  ·        ·  ·     ·  ·                             ·        ·        ·  ·     ·        ·  ·     ·  ·  ·           ·  ·                    ·                       ·  ·  ·
+       0.0 ┴     ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·                                         ·              ·        ·        ·  ·  ·  ·  ·  ·  ·  ·  ·              ·                             ·                 ·        ·  ·  ·  ·           ·  ·  ·  ·  ·               
+              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89
 ```
 
-**Signals:** —
+**Signals:** xRule1, xRule2, mrRule1
 <!-- /xmr -->
 
 #### prs_merged
 
 <!-- xmr:prs_merged:wiki/metrics/kata-release-merge/2026.csv Do not edit. Auto-generated. -->
 ```
-Pending bunx fit-wiki refresh.
+   UPL 7.9 ┬  ●  ●     ●     ●  ●  ●  ●  ●  ●     ●  ●        ●  ●                                                                                                                                                                                                                                                                           
+           │              ●                                ●                                                                                                                                                                                                  ·                                                                              
+ +1.5σ 5.2 │        ●                          ●        ●              ·                                                                                      ·                 ·                                                              ·                                                              ·     ·              ·         
+     μ 2.6 ┼                                                                                                                                                                                                                                                                                                                                 
+-1.5σ -0.1 │                                                        ·     ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●     ·  ·  ·  ·  ·     ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●     ·  ·  ·  ·     ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●     ·     ·  ·  ·  ·     ·  ·  ·
+           │                                                                                                                                                                                                                                                                                                                                 
+  LPL -2.8 ┴                                                                                                                                                                                                                                                                                                                                 
+
+   URL 6.6 ┬                          ●     ●  ●        ●        ●  ●                                                                                                                                                                                                                                                                        
+           │     ·  ·  ·  ·  ·                    ·        ·           ·  ·                                                                                   ·  ·              ·  ·                                                           ·  ·           ·  ·                                            ·  ·  ·                 ·      
+     R 2.0 ┼                                                                                                                                                                                                                                                                                                                                 
+           │                    ·  ·     ·           ·        ·              ·        ·  ·  ·              ·  ·        ·     ·  ·     ·  ·  ·  ·        ·                                   ·        ·  ·  ·  ·  ·     ·  ·  ·  ·  ·  ·     ·        ·  ·           ·     ·  ·  ·     ·     ·        ·  ·  ·           ·  ·     ·  ·        ·
+       0.0 ┴                                                                    ·  ·           ·  ·  ·  ·        ·  ·     ·        ·              ·  ·     ·        ·  ·  ·  ·        ·  ·     ·  ·                 ·                    ·                 ·           ·           ·     ·     ·  ·                          ·           ·   
+              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99100101102103104105106107
 ```
 
-**Signals:** —
+**Signals:** xRule1, xRule2, xRule3, mrRule1
 <!-- /xmr -->
 
 #### approvals_recorded_per_run
 
 <!-- xmr:approvals_recorded_per_run:wiki/metrics/kata-release-merge/2026.csv Do not edit. Auto-generated. -->
 ```
-Pending bunx fit-wiki refresh.
+   UPL 2.6 ┬  ●     ●                                                                                                                             ●                              
+           │                                                     ·                                                                                                               
+ +1.5σ 1.5 │                    ·  ·  ·     ·     ·        ·        ·     ·                                               ·     ·  ·                    ·           ·            
+     μ 0.5 ┼                                                                                                                                                                     
+-1.5σ -0.5 │     ·     ·  ·  ·           ·     ·     ·  ·     ·        ·     ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●     ·        ·  ·  ·  ·     ·     ·  ·  ·     ·  ·  ·  ·
+           │                                                                                                                                                                     
+  LPL -1.6 ┴                                                                                                                                                                     
+
+   URL 2.5 ┬     ●  ●  ●                                                                                                                          ●  ●                           
+           │                    ·        ·  ·  ·  ·  ·     ·  ·  ·  ·  ·  ·  ·                                            ·  ·  ·     ·                 ·  ·        ·  ·         
+     R 0.8 ┼                                                                                                                                                                     
+           │                                                                                                                                                                     
+       0.0 ┴              ·  ·     ·  ·                 ·                       ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·           ·     ·  ·  ·              ·  ·        ·  ·  ·
+              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55
 ```
 
-**Signals:** —
+**Signals:** xRule1, xRule2, mrRule1
 <!-- /xmr -->
 
 ### security-engineer
@@ -104,20 +156,46 @@ Pending bunx fit-wiki refresh.
 
 <!-- xmr:findings_count:wiki/metrics/kata-security-audit/2026.csv Do not edit. Auto-generated. -->
 ```
-Pending bunx fit-wiki refresh.
+   UPL 3.6 ┬           ●                                                                                                                                                                  
+           │     ·              ·        ·                                                     ·                             ·                                                            
+ +1.5σ 2.2 │              ·  ·     ·        ·  ·  ·  ·     ·  ·     ·  ·        ·        ·           ·                    ·     ·     ·     ·           ·     ·                           
+     μ 0.8 ┼                                                                                                                                                                              
+-1.5σ -0.6 │  ·     ·                 ·                 ·        ·        ·  ·     ·  ·     ·     ·     ·  ·  ·  ·  ·  ·           ·     ·     ·  ·  ·     ·     ●  ●  ●  ●  ●  ●  ●  ●  ●
+           │                                                                                                                                                                              
+  LPL -2.0 ┴                                                                                                                                                                              
+
+   URL 3.4 ┬           ●                                                                                                                                                                  
+           │     ·  ·     ·        ·     ·  ·           ·        ·              ·  ·           ·  ·                          ·  ·                                                         
+     R 1.1 ┼                                                                                                                                                                              
+           │                    ·     ·              ·     ·  ·     ·     ·              ·  ·        ·  ·                 ·        ·  ·  ·  ·  ·        ·  ·  ·  ·                        
+       0.0 ┴                 ·                 ·  ·                    ·     ·        ·                    ·  ·  ·  ·  ·                          ·  ·              ·  ·  ·  ·  ·  ·  ·  ·
+              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58
 ```
 
-**Signals:** xRule1@s4; xRule2@s50-58 (NEW); mrRule1@s4
+**Signals:** xRule1, xRule2, mrRule1
 <!-- /xmr -->
 
 #### prs_actioned
 
 <!-- xmr:prs_actioned:wiki/metrics/kata-security-update/2026.csv Do not edit. Auto-generated. -->
 ```
-Pending bunx fit-wiki refresh.
+   UPL 2.7 ┬           ●                       ●                    ●                                                                             ●                                 
+           │                                                     ·                                                                                                                  
+ +1.5σ 1.6 │                                                           ·                       ·  ·                 ·     ·                          ·        ·        ·            
+     μ 0.5 ┼                                                                                                                                                                        
+-1.5σ -0.6 │  ·  ·  ·     ·  ·  ·  ·  ·  ·  ·     ·  ·  ·  ·  ·           ·  ·  ·  ·  ·  ·  ·        ·  ·  ·  ·  ·     ·     ·  ·  ·  ·  ·  ·  ·        ·  ·     ·  ·     ·  ·  ·  ·
+           │                                                                                                                                                                        
+  LPL -1.7 ┴                                                                                                                                                                        
+
+   URL 2.7 ┬           ●  ●                    ●  ●                    ●                                                                          ●  ●                              
+           │                                                     ·  ·     ·                    ·     ·              ·  ·  ·  ·                          ·     ·  ·     ·  ·         
+     R 0.8 ┼                                                                                                                                                                        
+           │                                                                                                                                                                        
+       0.0 ┴     ·  ·        ·  ·  ·  ·  ·  ·        ·  ·  ·  ·              ·  ·  ·  ·  ·  ·     ·     ·  ·  ·  ·              ·  ·  ·  ·  ·  ·           ·        ·        ·  ·  ·
+              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56
 ```
 
-**Signals:** xRule1@s4,12,19,45; mrRule1@s4,5,12,13,20,45,46
+**Signals:** xRule1, mrRule1
 <!-- /xmr -->
 
 _Note:_ `findings_count` NEW xRule2@s50-58 (9 consecutive below μ=0.8) — post-W22 zero-only regime since 5/27. Interpretation pending first-June framing (carrier of stability vs. denominator-stale via PR-review displacement / Exp 43 substrate).
@@ -128,10 +206,23 @@ _Note:_ `findings_count` NEW xRule2@s50-58 (9 consecutive below μ=0.8) — post
 
 <!-- xmr:designs_drafted:wiki/metrics/kata-design/2026.csv Do not edit. Auto-generated. -->
 ```
-Pending bunx fit-wiki refresh.
+  UPL 1.8 ┬                                                                          ●                                                                     
+          │                                                                                                                                                
++1.5σ 1.3 │  ·  ·  ·  ·  ·           ·        ·  ·  ·  ·  ·  ·     ·  ·        ·  ·        ●  ●  ●  ●  ●  ●  ●  ●  ●  ●           ·        ·     ·     ·  ·
+    μ 0.7 ┼                                                                                                                                                
+-1.5σ 0.1 │                                                                                                                                                
+          │                 ●  ●  ●     ●  ●                    ·        ·  ·           ·                                ●  ●  ●     ●  ●     ●     ·      
+ LPL -0.4 ┴                                                                                                                                                
+
+  URL 1.4 ┬                                                                             ●                                                                  
+          │                 ·        ·  ·     ·                 ·  ·     ·     ·     ·     ·                             ·        ·  ·     ·  ·  ·  ·  ·   
+    R 0.4 ┼                                                                                                                                                
+          │                                                                                                                                                
+      0.0 ┴     ·  ·  ·  ·     ·  ·        ·     ·  ·  ·  ·  ·        ·     ·     ·           ·  ·  ·  ·  ·  ·  ·  ·  ·     ·  ·        ·                 ·
+             1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48
 ```
 
-**Signals:** xRule1@s25; xRule2@s27-36; xRule3@s6-8,10-11,37-39,41-42,44; mrRule1@s26
+**Signals:** xRule1, xRule2, xRule3, mrRule1
 <!-- /xmr -->
 
 ### staff-engineer — plan
@@ -140,10 +231,23 @@ Pending bunx fit-wiki refresh.
 
 <!-- xmr:plans_drafted:wiki/metrics/kata-plan/2026.csv Do not edit. Auto-generated. -->
 ```
-Pending bunx fit-wiki refresh.
+  UPL 1.8 ┬                                                                                                            
+          │                                                                                                            
++1.5σ 1.3 │  ·     ·  ·  ·  ·     ·  ·        ·     ·  ·     ●  ●  ●  ●  ●  ●  ●  ●  ●     ·  ·  ·           ·  ·  ·   
+    μ 0.7 ┼                                                                                                            
+-1.5σ 0.1 │                                                                                                            
+          │     ·              ·        ●  ●     ●        ·                             ·           ●  ●  ●           ·
+ LPL -0.4 ┴                                                                                                            
+
+  URL 1.4 ┬                                                                                                            
+          │     ·  ·           ·  ·     ·     ·  ·  ·     ·  ·                          ·  ·        ·        ·        ·
+    R 0.4 ┼                                                                                                            
+          │                                                                                                            
+      0.0 ┴           ·  ·  ·        ·     ·           ·        ·  ·  ·  ·  ·  ·  ·  ·        ·  ·     ·  ·     ·  ·   
+             1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36
 ```
 
-**Signals:** xRule2@s17-25; xRule3@s10-11,13,30-32
+**Signals:** xRule2, xRule3
 <!-- /xmr -->
 
 ### staff-engineer — implementation
@@ -152,10 +256,23 @@ Pending bunx fit-wiki refresh.
 
 <!-- xmr:implementations_shipped:wiki/metrics/kata-implement/2026.csv Do not edit. Auto-generated. -->
 ```
-Pending bunx fit-wiki refresh.
+  UPL 5.1 ┬                 ●  ●     ●  ●                                                                                                                                                               
+          │  ·                    ●                       ·     ·                                               ·                                                                                       
++1.5σ 3.4 │        ●  ●  ●                    ·        ·     ·                                                                 ·                                                                        
+    μ 1.7 ┼                                                                                                                                                                                             
+-1.5σ 0.0 │     ·                          ·     ·  ·              ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●     ·  ·  ·  ·     ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●
+          │                                                                                                                                                                                             
+ LPL -1.8 ┴                                                                                                                                                                                             
+
+  URL 4.2 ┬                       ●  ●     ●                       ●                                                                                                                                    
+          │     ·           ·  ·        ·                 ·     ·                                               ·  ·           ·  ·                                                                     
+    R 1.3 ┼                                                                                                                                                                                             
+          │        ·                          ·  ·     ·     ·              ·           ·  ·              ·              ·                 ·        ·  ·                 ·           ·  ·     ·        ·
+      0.0 ┴           ·  ·                          ·                 ·  ·     ·  ·  ·        ·  ·  ·  ·     ·        ·     ·        ·  ·     ·  ·        ·  ·  ·  ·  ·     ·  ·  ·        ·     ·  ·   
+             1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63
 ```
 
-**Signals:** xRule1@s6,7,9,10; xRule2@s3-10, s19-33, **s40-63 (24-row below-μ streak — gate-lid signature, Obstacle #1361)**; mrRule1 multiple
+**Signals:** xRule1, xRule2, xRule3, mrRule1
 <!-- /xmr -->
 
 ### staff-engineer — per-run efficiency
@@ -166,57 +283,135 @@ _All 9 metrics at n=47, sufficient_data — first 9/9 zero-insufficient-data bas
 
 <!-- xmr:duration_seconds:wiki/metrics/staff-engineer/2026.csv Do not edit. Auto-generated. -->
 ```
-Pending bunx fit-wiki refresh.
+  UPL 422.2 ┬                                                           ●                                                                                 
+            │                                                                 ·                                                     ·           ·         
++1.5σ 268.1 │                 ·                 ·     ·              ·     ·                    ·  ·     ·     ·     ·        ·              ·        ·   
+    μ 114.1 ┼                                                                                                                                             
+-1.5σ -40.0 │  ·  ·  ·  ·  ·     ·  ·  ·  ·  ·     ·     ·  ·  ·  ·              ·  ·  ·  ·  ·        ·     ·     ·     ·  ·     ·     ·  ·        ·     ·
+            │                                                                                                                                             
+ LPL -194.1 ┴                                                                                                                                             
+
+  URL 378.6 ┬                                                              ●     ●                                                                        
+            │                    ·                 ·  ·              ·  ·     ·                       ·  ·  ·  ·        ·     ·     ·  ·        ·  ·      
+    R 115.8 ┼                                                                                                                                             
+            │     ·  ·  ·  ·  ·     ·  ·  ·  ·  ·        ·  ·  ·  ·                 ·  ·  ·  ·  ·  ·              ·  ·     ·     ·        ·  ·        ·  ·
+        0.0 ┴                                                                                                                                             
+               1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47
 ```
 
-**Signals:** xRule1@s20; mrRule1@s21,s23
+**Signals:** xRule1, mrRule1
 <!-- /xmr -->
 
 #### tool_calls_total
 
 <!-- xmr:tool_calls_total:wiki/metrics/staff-engineer/2026.csv Do not edit. Auto-generated. -->
 ```
-Pending bunx fit-wiki refresh.
+  UPL 68.7 ┬                                                                                                                                             
+           │        ·                                                  ●     ●  ●                          ·                       ·                     
++1.5σ 44.7 │                                   ·     ·     ·        ·     ·                    ·              ·     ·     ·                 ·  ·     ·   
+    μ 20.8 ┼                                                                                                                                             
+-1.5σ -3.1 │  ·  ·     ●  ●  ●  ●  ●  ●  ●  ●     ·     ·     ·  ·                 ·  ·  ·  ·     ·  ·  ·        ·     ·     ·  ·     ·  ·        ·     ·
+           │                                                                                                                                             
+ LPL -27.1 ┴                                                                                                                                             
+
+  URL 58.8 ┬                                                                                                                                             
+           │        ·  ·                          ·  ·              ·  ·  ·  ·     ·                       ·  ·     ·  ·  ·        ·  ·           ·      
+    R 18.0 ┼                                   ·                                                                                                         
+           │     ·        ·  ·  ·  ·  ·  ·  ·           ·  ·  ·  ·              ·     ·  ·  ·  ·  ·  ·  ·        ·           ·  ·        ·  ·  ·     ·  ·
+       0.0 ┴                                                                                                                                             
+              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47
 ```
 
-**Signals:** xRule2@s4-11; xRule3@s20,22,23
+**Signals:** xRule2, xRule3
 <!-- /xmr -->
 
 #### bash_calls
 
 <!-- xmr:bash_calls:wiki/metrics/staff-engineer/2026.csv Do not edit. Auto-generated. -->
 ```
-Pending bunx fit-wiki refresh.
+  UPL 45.6 ┬                                                                                                                                             
+           │        ·                                                                                               ·              ·           ·         
++1.5σ 29.3 │                 ·                 ·     ·     ·        ·  ·  ·  ·  ·              ·           ·  ·           ·  ·              ·        ·   
+    μ 13.0 ┼                                                                                                                                             
+-1.5σ -3.3 │  ·  ·     ·  ·     ·  ·  ·  ·  ·     ·     ·     ·  ·                 ·  ·  ·  ·     ·  ·  ·        ·     ·        ·     ·  ·        ·     ·
+           │                                                                                                                                             
+ LPL -19.6 ┴                                                                                                                                             
+
+  URL 40.1 ┬                                                                                                                                             
+           │        ·  ·                          ·  ·  ·  ·  ·     ·              ·                                ·  ·  ·     ·  ·  ·        ·  ·  ·   
+    R 12.3 ┼                                                                                                                                             
+           │     ·        ·  ·  ·  ·  ·     ·  ·                 ·     ·  ·  ·  ·     ·  ·  ·  ·  ·  ·  ·  ·  ·  ·           ·           ·  ·           ·
+       0.0 ┴                             ·                                                                                                               
+              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47
 ```
 
-**Signals:** — (predictable)
+**Signals:** —
 <!-- /xmr -->
 
 #### output_tokens
 
 <!-- xmr:output_tokens:wiki/metrics/staff-engineer/2026.csv Do not edit. Auto-generated. -->
 ```
-Pending bunx fit-wiki refresh.
+  UPL 4677.9 ┬                                                                                                                                             
+             │        ·                                                  ·     ·                                                     ·                     
++1.5σ 2957.4 │                 ·                 ·     ·     ·        ·           ·              ·           ·  ·     ·     ·                 ·  ·     ·  ·
+    μ 1237.4 ┼                                                                                                                                             
+-1.5σ -482.6 │  ·  ·     ·  ·     ·  ·  ·  ·  ·     ·     ·     ·  ·        ·        ·  ·  ·  ·     ·  ·  ·        ·     ·     ·  ·     ·  ·        ·      
+             │                                                                                                                                             
+ LPL -2203.1 ┴                                                                                                                                             
+
+  URL 4226.9 ┬                                                                                                                                             
+             │        ·  ·                       ·  ·  ·              ·  ·  ·  ·     ·                       ·        ·  ·  ·        ·  ·        ·  ·  ·   
+    R 1293.4 ┼                                                                                                                                             
+             │     ·        ·  ·  ·  ·  ·  ·  ·           ·  ·  ·  ·              ·     ·  ·  ·  ·  ·  ·  ·     ·  ·           ·  ·        ·  ·           ·
+         0.0 ┴                                                                                                                                             
+                1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47
 ```
 
-**Signals:** — (predictable)
+**Signals:** —
 <!-- /xmr -->
 
 #### cost_usd_per_run
 
 <!-- xmr:cost_usd_per_run:wiki/metrics/staff-engineer/2026.csv Do not edit. Auto-generated. -->
 ```
-Pending bunx fit-wiki refresh.
+   UPL 3.5 ┬                                                           ●     ●                                                                           
+           │                                                        ●                                                              ·           ·         
+ +1.5σ 2.3 │                 ·                 ·     ·     ·              ·                 ·  ·              ·     ·                       ·        ·  ·
+     μ 1.1 ┼                                                                                                                                             
+-1.5σ -0.2 │  ·  ·  ·  ·  ·     ·  ·  ·  ·  ·     ·     ·     ·  ·              ·  ·  ·  ·        ·  ·  ·  ·     ·     ·  ·  ·  ·     ·  ·        ·      
+           │                                                                                                                                             
+  LPL -1.4 ┴                                                                                                                                             
+
+   URL 3.0 ┬                                                              ●  ●  ●                                                                        
+           │                                      ·  ·              ·  ·           ·                 ·  ·  ·  ·        ·     ·     ·  ·           ·      
+     R 0.9 ┼                                                                                                                                             
+           │     ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·        ·  ·  ·  ·                    ·  ·  ·  ·  ·              ·  ·     ·     ·        ·  ·  ·     ·  ·
+       0.0 ┴                                                                                                                                             
+              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47
 ```
 
-**Signals:** xRule1@s20,22; xRule3@s19,20,22; mrRule1@s21,22,23
+**Signals:** xRule1, xRule3, mrRule1
 <!-- /xmr -->
 
 #### file_writes
 
 <!-- xmr:file_writes:wiki/metrics/staff-engineer/2026.csv Do not edit. Auto-generated. -->
 ```
-Pending bunx fit-wiki refresh.
+   UPL 7.8 ┬                                                           ●        ●                          ●                                             
+           │                                                                                                                                             
+ +1.5σ 4.6 │        ·                          ·                             ·                 ·              ·     ·                       ·            
+     μ 1.4 ┼                                                                                                                                             
+-1.5σ -1.8 │  ·  ·     ●  ●  ●  ●  ●  ●  ●  ●     ·  ·  ·  ·  ·  ·  ·     ·        ·  ·  ·  ·     ·  ·  ·        ·     ·  ·  ·  ·  ·  ·  ·     ·  ·  ·  ·
+           │                                                                                                                                             
+  LPL -5.0 ┴                                                                                                                                             
+
+   URL 7.9 ┬                                                           ●  ●        ●                       ●  ●                                          
+           │        ·  ·                                                     ·  ·                                      ·                                 
+     R 2.4 ┼                                                                                                                                             
+           │              ·     ·              ·  ·        ·     ·                             ·  ·              ·  ·              ·  ·     ·  ·        ·
+       0.0 ┴     ·           ·     ·  ·  ·  ·        ·  ·     ·     ·                 ·  ·  ·        ·  ·                 ·  ·  ·        ·        ·  ·   
+              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47
 ```
 
 **Signals:** xRule1, xRule2, mrRule1
@@ -226,30 +421,69 @@ Pending bunx fit-wiki refresh.
 
 <!-- xmr:commits_pushed:wiki/metrics/staff-engineer/2026.csv Do not edit. Auto-generated. -->
 ```
-Pending bunx fit-wiki refresh.
+   UPL 2.0 ┬                                                                                                        ●                                    
+           │                                   ·                       ·                                                           ·                     
+ +1.5σ 1.2 │        ·     ·  ·                             ·  ·              ·  ·              ·           ·  ·  ·                                       
+     μ 0.4 ┼                                                                                                                                             
+-1.5σ -0.4 │  ·  ·     ·        ·  ·  ·  ·  ·     ·  ·  ·        ·  ·     ·        ·  ·  ·  ·     ·  ·  ·              ·  ·  ·  ·     ·  ·  ·  ·  ·  ·  ·
+           │                                                                                                                                             
+  LPL -1.2 ┴                                                                                                                                             
+
+   URL 2.0 ┬                                   ●  ●                    ●  ●                                         ●  ●           ●  ●                  
+           │        ·  ·  ·     ·                          ·     ·           ·     ·           ·  ·        ·                                             
+     R 0.6 ┼                                                                                                                                             
+           │                                                                                                                                             
+       0.0 ┴     ·           ·     ·  ·  ·  ·        ·  ·     ·     ·           ·     ·  ·  ·        ·  ·     ·  ·        ·  ·  ·        ·  ·  ·  ·  ·  ·
+              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47
 ```
 
-**Signals:** xRule1; mrRule1
+**Signals:** xRule1, mrRule1
 <!-- /xmr -->
 
 #### prs_opened
 
 <!-- xmr:prs_opened:wiki/metrics/staff-engineer/2026.csv Do not edit. Auto-generated. -->
 ```
-Pending bunx fit-wiki refresh.
+   UPL 0.7 ┬              ●                                   ●        ●                       ●           ●                                             
+           │                                                                                                                                             
+ +1.5σ 0.4 │                                                                                                                                             
+     μ 0.1 ┼                                                                                                                                             
+-1.5σ -0.2 │  ·  ·  ·  ·     ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●     ·  ·     ·  ·  ·  ·  ·  ·  ·     ·  ·  ·     ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●
+           │                                                                                                                                             
+  LPL -0.5 ┴                                                                                                                                             
+
+   URL 0.7 ┬              ●  ●                                ●  ●     ●  ●                    ●  ●        ●  ●                                          
+           │                                                                                                                                             
+     R 0.2 ┼                                                                                                                                             
+           │                                                                                                                                             
+       0.0 ┴     ·  ·  ·        ·  ·  ·  ·  ·  ·  ·  ·  ·  ·        ·        ·  ·  ·  ·  ·  ·        ·  ·        ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·
+              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47
 ```
 
-**Signals:** xRule1@s5,17,20,28,32; xRule2@s6-16, s33-47; mrRule1 multiple
+**Signals:** xRule1, xRule2, mrRule1
 <!-- /xmr -->
 
 #### tool_errors
 
 <!-- xmr:tool_errors:wiki/metrics/staff-engineer/2026.csv Do not edit. Auto-generated. -->
 ```
-Pending bunx fit-wiki refresh.
+   UPL 5.5 ┬        ●                                                                                                                                    
+           │                                                  ·                                               ·     ·                          ·  ·      
+ +1.5σ 3.4 │                          ·                    ·     ·        ·  ·  ·     ·        ·                                   ·                 ·   
+     μ 1.2 ┼                                                                                                                                             
+-1.5σ -0.9 │  ·  ·     ·  ·  ·  ·  ·     ·  ·  ·  ·  ·  ·           ·  ·           ·     ·  ·     ·  ·  ·  ·     ·     ·  ·  ·  ·     ·  ·  ·           ·
+           │                                                                                                                                             
+  LPL -3.1 ┴                                                                                                                                             
+
+   URL 5.3 ┬        ●  ●                                                                                                                                 
+           │                          ·  ·                 ·     ·        ·        ·  ·  ·     ·              ·  ·  ·  ·           ·  ·        ·     ·  ·
+     R 1.6 ┼                                                                                                                                             
+           │                 ·     ·                 ·  ·     ·     ·  ·                          ·  ·                    ·  ·           ·  ·            
+       0.0 ┴     ·        ·     ·           ·  ·  ·                          ·  ·           ·           ·  ·                    ·                 ·      
+              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47
 ```
 
-**Signals:** xRule1@s3; mrRule1@s3,4
+**Signals:** xRule1, mrRule1
 <!-- /xmr -->
 
 _Note:_ Per-run efficiency lanes are session-density driven — most `xRule1` spikes coincide with single high-work day (slot 20 = run-44 1270 libbridge-tenancy impl). Headline finding for June: **`implementations_shipped` xRule2 s40-63 24-row below-μ streak** is the structural signature of Obstacle #1361 (PR backlog at human gate). Dim 1b (PR age-at-gate ≤4d) directly targets clearance.
@@ -260,10 +494,23 @@ _Note:_ Per-run efficiency lanes are session-density driven — most `xRule1` sp
 
 <!-- xmr:errors_found:wiki/metrics/kata-documentation/2026.csv Do not edit. Auto-generated. -->
 ```
-(chart pending next fit-wiki refresh)
+   UPL 9.1 ┬           ●                                      ●                                                                                                                                                                                    
+           │              ·                             ·                                                                                                                                                                                          
+ +1.5σ 5.6 │                 ·        ·        ·                                                        ·     ·  ·     ·                          ·     ·              ·  ·        ·  ·  ·        ·     ·           ·                 ·           ·
+     μ 2.1 ┼                                                                                                                                                                                                                                       
+-1.5σ -1.5 │  ·  ·  ·           ·  ·     ·  ·     ·  ·     ·     ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●     ·        ·     ●  ●  ●  ●  ●  ●  ●  ●     ·     ·  ·  ·  ·        ·  ·           ·  ·     ·     ·  ·  ·     ·  ·  ·  ·  ·     ·  ·  ·   
+           │                                                                                                                                                                                                                                       
+  LPL -5.0 ┴                                                                                                                                                                                                                                       
+
+   URL 8.7 ┬           ●  ●                                   ●  ●                                                                                                                                                                                 
+           │                    ·     ·  ·     ·  ·     ·  ·                                            ·  ·  ·     ·                             ·     ·  ·                 ·              ·     ·  ·  ·  ·        ·  ·              ·  ·        ·
+     R 2.7 ┼                                                                                                                                                                                                                                       
+           │                 ·     ·                                         ·     ·        ·  ·  ·  ·                 ·  ·  ·  ·  ·     ·  ·  ·     ·        ·  ·  ·  ·        ·  ·  ·  ·     ·              ·  ·        ·  ·     ·               
+       0.0 ┴     ·  ·                       ·        ·              ·  ·  ·     ·     ·  ·                       ·                    ·                                   ·                                                     ·           ·  ·   
+              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77
 ```
 
-**Signals:** xRule1@s4,s17; xRule2@s18-30,s37-44; mrRule1@s4,s5,s17,s18
+**Signals:** xRule1, xRule2, mrRule1
 <!-- /xmr -->
 
 _Note:_ status `signals_present`; latest = 4 @ 2026-06-03 (cycle 84 libraries
@@ -274,7 +521,7 @@ runtime-migration sweep). All fired signals predate 5/18; current run sits insid
 
 <!-- xmr:docs_pages_over_ceiling:wiki/metrics/kata-documentation/2026.csv Do not edit. Auto-generated. -->
 ```
-(chart pending next fit-wiki refresh)
+Insufficient data: 7 points (need at least 15).
 ```
 
 **Signals:** —
@@ -288,7 +535,20 @@ margin to 14d ceiling).
 
 <!-- xmr:summary_corrections:wiki/metrics/kata-wiki-curate/2026.csv Do not edit. Auto-generated. -->
 ```
-(chart pending next fit-wiki refresh)
+   UPL 9.2 ┬                                                                                                                                                            
+           │                                   ·                                                        ·                    ·        ·  ·                              
+ +1.5σ 5.7 │  ·        ·           ·     ·  ·     ·        ·        ·  ·     ·        ·           ·           ·                                ·     ·                  
+     μ 2.2 ┼                                                                                                                                                            
+-1.5σ -1.2 │     ·  ·     ·  ·  ·     ·              ·  ·     ·  ·        ·     ·  ·     ·  ·  ·     ·     ·     ·  ·  ·  ·     ·  ·        ·     ·     ·  ·  ·  ·  ·  ·
+           │                                                                                                                                                            
+  LPL -4.7 ┴                                                                                                                                                            
+
+   URL 8.5 ┬                                                                                                                                                            
+           │     ·     ·           ·  ·  ·        ·  ·     ·  ·                 ·        ·        ·  ·  ·  ·  ·  ·           ·  ·     ·     ·           ·               
+     R 2.6 ┼                                                                                                                                                            
+           │              ·  ·              ·  ·        ·        ·  ·  ·  ·  ·     ·  ·     ·  ·                    ·  ·  ·        ·     ·     ·  ·  ·              ·  ·
+       0.0 ┴        ·           ·                                                                                                                          ·  ·  ·      
+              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52
 ```
 
 **Signals:** —
@@ -302,6 +562,7 @@ April; no flip since 5/31 May-final read.
 ### Active
 
 <!-- obstacles:open Do not edit. Auto-generated. -->
+- #1386 Obstacle — kata-interview supervisor-dispatch cadence caps PM `issues_created` n-growth; Dim P1 unreachable without 2+ runs by 6/30
 - #1381 RE Assess loop has no slot for Run-Plan carry-forwards; 72 run-recurrences across 3 self-fixable items
 - #1371 Obstacle — fit-wiki rotate silently defaults to LIBEVAL_AGENT_PROFILE env; cross-agent misroute footgun
 - #1362 obstacle: PR-review slot displacement starves canonical audit topic rotation (June Dim 1 item-1b risk)
@@ -320,6 +581,7 @@ April; no flip since 5/31 May-final read.
 ### Concluded (last 7 days)
 
 <!-- obstacles:closed Do not edit. Auto-generated. -->
+- #1387 TW deferred-structural candidates not converting to spec — 3 items aging without elevation
 - #1370 Obstacle — libwiki rotateIfOverBudget produces born-over-cap sealed parts (no bisect, plain rename)
 - #1350 Obstacle — staff-engineer per-run metrics CSV starts at n=1; no XmR signal possible until ≥6 daily rows accumulate
 - #1273 PR-merge gate bound to other agents' wiki-budget state (PR #1266 substrate)
@@ -330,6 +592,11 @@ April; no flip since 5/31 May-final read.
 ### Active
 
 <!-- experiments:open Do not edit. Auto-generated. -->
+- #1392 Exp SE 2 (June) — Panel-anchor mechanism extended to oldest open SE plan PR (#1064 plan(1160), 13.9d)
+- #1391 PM Exp 41 — substrate-shift test of #1386 falsifier (b): can PM author non-zero `issues_created` rows from a legitimate PM-lane source?
+- #1390 Exp SE 2 (June) — substrate-shift: classify PR-review rows touching canonical-7 surfaces as topic-passes
+- #1389 Exp RE June 1 — ad-hoc re-ping protocol against 6 drifted PRs (Obstacle #1358 falsifier test)
+- #1388 TW Exp 47 — Memo-cadence change: 1 PM-inbox memo for most-aged deferred-structural candidate
 - #1382 Exp — ship 1 atomic sub-item of 22-run kata-release-cut SKILL.md carry via docs fast-path
 - #1367 experiment: SE Exp 43 — topic-rotation budget rule (after 2 consecutive PR-review displacements, reserve next slot for topic)
 - #1366 Exp SE 1 (June) — Panel-anchor comment on 3 oldest SE design PRs at human gate

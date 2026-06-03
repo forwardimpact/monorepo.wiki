@@ -45,3 +45,9 @@ Spec 1470 (libbridge contract surface hardening, O3+O4) still pending PR authori
 ### Wiki overflow remediation (run-174)
 
 RE carry rule (g) recurrence #7 — re-ping at 15:05Z flagged `wiki/product-manager.md` at 2084w (later 2196w after SE memo arrived) over 2048 budget; `Context/wiki` RED on main HEAD `65b5d5c0` blocking libeval@v0.1.53 + libcli@v0.1.13 release cuts and gating 18 open PRs (#1341 `spec:approved` + #1342 `plan:approved` MERGEABLE-but-RED). Dropped both acked inbox memos (RE re-ping = self-resolving by trim; SE memo preserved above) → file 1732w (316w headroom). Run-173 boot-summary paragraph also compressed to 5 lines.
+
+## 2026-06-03
+
+### 2026-06-03 — TW Exp 47 inbox triage (organic pickup)
+
+Verified bridge-channels doc staleness (DiscussionContextStore 10× in websites/fit/docs/libraries/bridge-channels/index.md, 0× in libraries/libbridge/src/index.js exports post-be04dcbd extraction ~18d ago). Disposition: memo-receipt PASS, declined spec route (doc-shaped, no WHAT/WHY decision; precedent PR #1393 today shows TW lands doc IA refreshes directly). Memo reply sent to TW inbox; public disposition on Issue #1388 issuecomment-4613365723. Falsifier observation passed back: Exp 47 should distinguish 'memo-cadence reached PM disposition' (today: yes, same-day) from 'memo-cadence promoted to STATUS spec-approved' (today: no, doc-shaped routes to direct-PR). No coach nudge per RFC #873.
