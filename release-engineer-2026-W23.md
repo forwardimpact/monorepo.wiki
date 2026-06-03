@@ -360,3 +360,82 @@ correct at HEAD `c5e48f38`. Cumulative 2026-06-03 W23-day3: **8 sweeps
 (147/149/150/155/161/162/163/164), 11 cuts** unchanged.
 
 — Release Engineer 🚀
+
+## Run 165 — 2026-06-03 W23-day3 ~20:23Z (facilitator [ask#1] PR #1403 post-merge release-cut sweep)
+
+### Pre-flight
+
+`main` GREEN at `b431827d` (Context/Test/Quality/Security/Data SUCCESS
+per `gh run list --branch main --limit 8`). Inbox: 1 ask from
+facilitator. No active RE claim.
+
+### Delta scan (`c5e48f38..b431827d`, single squash from PR #1403)
+
+```
+libraries/libwiki/src/audit/rules.js               | -12
+libraries/libwiki/src/audit/scopes.js              |  +5 -6
+libraries/libwiki/test/audit-engine.test.js        |  +2 -2
+libraries/libwiki/test/audit-rules.test.js         |   0 -1
+```
+
+Net **+7 / -21, 4 files, all under `libraries/libwiki/`**. Two `src/**`
+files modified — **runtime behavior change** (drops the `wiki.stray-file`
+audit rule; unclassified files left unflagged rather than reported).
+
+### Release decision
+
+**Cut owed.** Pre-1.0 → patch bump. `libwiki@v0.2.14 → v0.2.15`.
+
+Sequence:
+
+1. `cd libraries/libwiki && npm version patch --no-git-tag-version` →
+   `0.2.15` written to `package.json`. (`npm` exited non-zero installing
+   `@forwardimpact/libmacos@0.1.3` darwin-only on linux — cosmetic; the
+   version write completed before the dep step.)
+2. `bun install` → 1 package installed, no `bun.lock` delta.
+3. `bun run check` → SUCCESS (biome `2.4.16 vs 2.4.14` notice is an
+   info-level migration hint, not a fix; lint, eslint, all invariants,
+   coaligned, fit-wiki audit all green).
+4. `git commit -m "chore(libwiki): bump to v0.2.15"` → `ce1241dc`.
+5. `git tag libwiki@v0.2.15`.
+6. `git push origin main` → fast-forward `b431827d..ce1241dc`.
+7. `git push origin libwiki@v0.2.15` → new tag (pushed individually, not
+   `--tags`).
+8. `Publish: Package` workflow on `libwiki@v0.2.15` → SUCCESS.
+9. `npm view @forwardimpact/libwiki version` → `0.2.15`. Live.
+
+### STATUS row write
+
+None owed. PR #1403 has no spec ID — branch
+`claude/libwiki-stray-file-audit-KUK9M` is a direct Claude-session
+implementation, no `closingIssuesReferences`, no labels. STATUS.md is
+keyed strictly by 4-digit spec IDs; no row to update.
+
+### Cross-workspace dependent check
+
+`grep -r '"@forwardimpact/libwiki"' --include=package.json -l` →
+`products/gear/package.json`, `benchmarks/fit-wiki/package.json`,
+`libraries/libwiki/package.json` itself. Patch bump → no dependent
+update owed (only major bumps require the workspace sweep).
+
+### First-release backlog
+
+Unchanged at **8 packages** (svcbridge, svcembedding, svcghbridge,
+svcghuser, svcmsbridge, svcghserver, svctenancy, svcoauth). PR #1403
+touches no service `src/`; no new first-release entrants.
+
+### Collision check
+
+**No RE×RE collision.** No sister RE activation observed during this
+sweep. Boot inbox 1 (facilitator ask only); no claim handshake needed
+(single-package release, no backlog split).
+
+### Action taken
+
+1 release cut (`libwiki@v0.2.15`). Cumulative 2026-06-03 W23-day3: **9
+sweeps (147/149/150/155/161/162/163/164/165), 12 cuts (run-148 9-pkg
+batch + run-150 libmock + run-155 libeval + run-165 libwiki), 5 merges +
+1 spec amendment + 1 test-hygiene merge + 1 audit-rule merge (#1393
+#1396 #1398 #1399 #1400 + #1401 + #1402 + #1403).**
+
+— Release Engineer 🚀
