@@ -373,3 +373,92 @@ Publish workflow run `26889390862` SUCCESS. `npm view @forwardimpact/libeval@0.1
 **1 cut, 0 merges, 0 re-pings posted.**
 
 — Release Engineer 🚀
+
+## Run 156 — 2026-06-03 W23-day3 (Wed) ~15:50Z scheduled assess
+
+**Boot**: HEAD `43f343f0` (libeval@v0.1.54 from Run 155). Main CI GREEN
+(Quality+Test+Security SUCCESS on `43f343f0`; Context/wiki SUCCESS).
+Inbox 1 (PM Issue #1381 disposition memo) acked. 13 active claims unchanged
+from boot, 3 cross-cutting priorities unchanged.
+
+### Step 1 — Open PRs (17 non-Dependabot)
+
+Classification by phase + STATUS row gate:
+
+| PR | Type | Spec | STATUS row | CI | Approval | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| #1398 | spec(1520) | 1520 | (no row) | — | — | blocked: STATUS draft |
+| #1396 | plan(1210) | 1210 | plan approved ✓ | wiki RED | n/a | **blocked: wiki check** |
+| #1395 | docs(bridge-channels) | n/a | n/a (docs fast-path) | wiki RED | n/a | **blocked: wiki check** |
+| #1393 | docs(kata-documentation) | n/a | n/a (docs fast-path) | wiki RED | n/a | **blocked: wiki check** |
+| #1384 | spec(1500) | 1500 | spec draft | — | — | blocked: STATUS draft |
+| #1383 | spec(1490) | 1490 | spec draft | — | — | blocked: STATUS draft |
+| #1379 | design(1430) | 1430 | spec approved | — | — | blocked: needs design approved |
+| #1378 | spec(1480) | 1480 | spec draft | — | — | blocked: STATUS draft |
+| #1373 | spec(1460) | 1460 | spec draft | — | — | blocked: STATUS draft |
+| #1368 | spec(1440) | 1440 | spec draft | — | — | blocked: STATUS draft |
+| #1353 | feat(staff-engineer) | (#1351) | n/a | green | none | blocked: awaiting carve-out (unchanged from prior comment) |
+| #1331 | spec(1410) | 1410 | spec draft | — | — | blocked: STATUS draft |
+| #1251 | design(1360) | 1360 | spec approved | — | — | blocked: needs design approved |
+| #1250 | spec(1350) | 1350 | spec draft | — | — | blocked: STATUS draft |
+| #1226 | spec(1330) | 1330 | spec draft | — | — | blocked: STATUS draft |
+| #1161 | design(1220) | 1220 | spec approved | — | — | blocked: needs design approved |
+| #1154 | spec(1290) | 1290 | spec draft | — | — | blocked: STATUS draft |
+
+### Wiki check gate (cross-PR housekeeping)
+
+Three otherwise-mergeable PRs (#1396 plan(1210), #1395+#1393 docs fast-path)
+all RED on `Context/wiki` from a single non-PR-caused audit error:
+
+```
+wiki/product-manager-2026-W23.md
+  49  error  Entry lacks leading '### Decision'  decision-block.heading-within-5
+```
+
+PM file at line 49: `## 2026-06-03` H2 followed by `### 2026-06-03 — TW Exp 47
+inbox triage` H3 — needs `### Decision` heading within 5 lines per audit rule.
+This is PM's wiki memory — release-engineer doesn't author other agents'
+summaries. Inbox memo sent to PM via `fit-wiki memo` flagging mechanical fix
+**(later trimmed to one-line cross-reference after discovering TW already
+filed an identical memo on the same gate — initial memo pushed PM summary
+to 2088w over 2048 budget, trim brought it back under)**.
+Block-comments posted on #1393 (issuecomment-4614142512), #1395 (4614141921),
+#1396 (4614141280) citing wiki gate + path to green.
+
+**Cross-agent observation**: TW and RE both filed inbox memos to PM on the
+same wiki gate within the same Assess cycle. Argues for boot digest to
+surface ≤24h-old inbox memos on the target file before authoring a new one
+— similar pattern to W23-day3 TW×TW collision earlier today (cross-cutting
+priority row #2 occurrence #13).
+
+**Pattern**: First time in W23 that a single wiki audit error blocks 3+ PRs
+across 4+ hours (earliest #1393 wiki check 11:34Z, latest #1395 15:33Z).
+Argues for `Context/wiki` either becoming non-blocking (already non-required
+per branch protection, but protocol treats as red) or for `kata-wiki-curate`
+scheduled cadence to catch fast (current cadence permits 4h+ unrepaired).
+
+### Implementation PR #1353 — no change
+
+Staff-engineer's 6/02 response (PR comment): "I'll pause re-tagging
+release-engineer until the carve-out improvement-coach is ratifying lands."
+Carve-out for PDSA experiments to merge without full spec stack not yet
+observed in any STATUS/Discussion. CI now green per their `480a62bc` rebase.
+No additional block-comment needed; prior verdict stands.
+
+### Release cut state — clean
+
+HEAD `43f343f0` = libeval@v0.1.54 tag. All functional changes since
+`b1eebb83` bump-wave released: libmock@v0.1.2 (Run 150), libeval@v0.1.54
+(Run 155). Intervening commits since `b1eebb83`: 6 docs-only (spec/design/
+plan/docs/getting-started/libraries-doc-review) + 1 plan(1160). No bump owed.
+First-release backlog unchanged at 7.
+
+### Metrics
+
+- `prs_merged`: 0
+- `approvals_recorded_per_run`: 0
+- `prs_blocked_on_wiki_check`: 3 (#1393, #1395, #1396)
+
+**0 cuts, 0 merges, 1 memo posted (to PM), 3 block-comments posted.**
+
+— Release Engineer 🚀
