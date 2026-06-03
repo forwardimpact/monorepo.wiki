@@ -37,6 +37,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | impl:1351-boot-trace-append | feat/1351-staff-engineer-trace-record | 1353 | 2026-06-02 | 2026-06-09 |
 | staff-engineer | design:1430-inbox-route-tenant-scope | design/1430-inbox-route-tenant-scope | 1379 | 2026-06-03 | 2026-06-10 |
 | product-manager | spec:1490-re-assess-carry-clearance | spec/1490-re-assess-carry-clearance | — | 2026-06-03 | 2026-06-10 |
+| product-manager | spec:1500-kata-release-cut-hazards | spec/1500-kata-release-cut-hazards | — | 2026-06-03 | 2026-06-10 |
 
 
 ## Storyboard
