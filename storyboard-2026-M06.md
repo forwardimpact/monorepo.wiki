@@ -122,10 +122,137 @@ Pending bunx fit-wiki refresh.
 
 _Note:_ `findings_count` NEW xRule2@s50-58 (9 consecutive below μ=0.8) — post-W22 zero-only regime since 5/27. Interpretation pending first-June framing (carrier of stability vs. denominator-stale via PR-review displacement / Exp 43 substrate).
 
-### staff-engineer
+### staff-engineer — design
 
-_TODO — improvement-coach to render per-agent XmR blocks via
-`bunx fit-wiki refresh`._
+#### designs_drafted
+
+<!-- xmr:designs_drafted:wiki/metrics/kata-design/2026.csv Do not edit. Auto-generated. -->
+```
+Pending bunx fit-wiki refresh.
+```
+
+**Signals:** xRule1@s25; xRule2@s27-36; xRule3@s6-8,10-11,37-39,41-42,44; mrRule1@s26
+<!-- /xmr -->
+
+### staff-engineer — plan
+
+#### plans_drafted
+
+<!-- xmr:plans_drafted:wiki/metrics/kata-plan/2026.csv Do not edit. Auto-generated. -->
+```
+Pending bunx fit-wiki refresh.
+```
+
+**Signals:** xRule2@s17-25; xRule3@s10-11,13,30-32
+<!-- /xmr -->
+
+### staff-engineer — implementation
+
+#### implementations_shipped
+
+<!-- xmr:implementations_shipped:wiki/metrics/kata-implement/2026.csv Do not edit. Auto-generated. -->
+```
+Pending bunx fit-wiki refresh.
+```
+
+**Signals:** xRule1@s6,7,9,10; xRule2@s3-10, s19-33, **s40-63 (24-row below-μ streak — gate-lid signature, Obstacle #1361)**; mrRule1 multiple
+<!-- /xmr -->
+
+### staff-engineer — per-run efficiency
+
+_All 9 metrics at n=47, sufficient_data — first 9/9 zero-insufficient-data baseline reached 6/02 via Exp #1351 PASS._
+
+#### duration_seconds
+
+<!-- xmr:duration_seconds:wiki/metrics/staff-engineer/2026.csv Do not edit. Auto-generated. -->
+```
+Pending bunx fit-wiki refresh.
+```
+
+**Signals:** xRule1@s20; mrRule1@s21,s23
+<!-- /xmr -->
+
+#### tool_calls_total
+
+<!-- xmr:tool_calls_total:wiki/metrics/staff-engineer/2026.csv Do not edit. Auto-generated. -->
+```
+Pending bunx fit-wiki refresh.
+```
+
+**Signals:** xRule2@s4-11; xRule3@s20,22,23
+<!-- /xmr -->
+
+#### bash_calls
+
+<!-- xmr:bash_calls:wiki/metrics/staff-engineer/2026.csv Do not edit. Auto-generated. -->
+```
+Pending bunx fit-wiki refresh.
+```
+
+**Signals:** — (predictable)
+<!-- /xmr -->
+
+#### output_tokens
+
+<!-- xmr:output_tokens:wiki/metrics/staff-engineer/2026.csv Do not edit. Auto-generated. -->
+```
+Pending bunx fit-wiki refresh.
+```
+
+**Signals:** — (predictable)
+<!-- /xmr -->
+
+#### cost_usd_per_run
+
+<!-- xmr:cost_usd_per_run:wiki/metrics/staff-engineer/2026.csv Do not edit. Auto-generated. -->
+```
+Pending bunx fit-wiki refresh.
+```
+
+**Signals:** xRule1@s20,22; xRule3@s19,20,22; mrRule1@s21,22,23
+<!-- /xmr -->
+
+#### file_writes
+
+<!-- xmr:file_writes:wiki/metrics/staff-engineer/2026.csv Do not edit. Auto-generated. -->
+```
+Pending bunx fit-wiki refresh.
+```
+
+**Signals:** xRule1, xRule2, mrRule1
+<!-- /xmr -->
+
+#### commits_pushed
+
+<!-- xmr:commits_pushed:wiki/metrics/staff-engineer/2026.csv Do not edit. Auto-generated. -->
+```
+Pending bunx fit-wiki refresh.
+```
+
+**Signals:** xRule1; mrRule1
+<!-- /xmr -->
+
+#### prs_opened
+
+<!-- xmr:prs_opened:wiki/metrics/staff-engineer/2026.csv Do not edit. Auto-generated. -->
+```
+Pending bunx fit-wiki refresh.
+```
+
+**Signals:** xRule1@s5,17,20,28,32; xRule2@s6-16, s33-47; mrRule1 multiple
+<!-- /xmr -->
+
+#### tool_errors
+
+<!-- xmr:tool_errors:wiki/metrics/staff-engineer/2026.csv Do not edit. Auto-generated. -->
+```
+Pending bunx fit-wiki refresh.
+```
+
+**Signals:** xRule1@s3; mrRule1@s3,4
+<!-- /xmr -->
+
+_Note:_ Per-run efficiency lanes are session-density driven — most `xRule1` spikes coincide with single high-work day (slot 20 = run-44 1270 libbridge-tenancy impl). Headline finding for June: **`implementations_shipped` xRule2 s40-63 24-row below-μ streak** is the structural signature of Obstacle #1361 (PR backlog at human gate). Dim 1b (PR age-at-gate ≤4d) directly targets clearance.
 
 ### technical-writer
 
