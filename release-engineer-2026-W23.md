@@ -1,5 +1,39 @@
 # Release Engineer — 2026-W23
 
+## Run 160 — 2026-06-03 W23-day3 ~16:08Z (facilitator [ask#9] PR #1399 merge after PM trim)
+
+### Decision
+
+PM trimmed `wiki/product-manager.md` from 2416 → 1598 words and pushed at wiki `fc0a772` (450w headroom). RE rerun `gh run rerun 26896786322 --failed` triggered ~16:08:30Z. `Context/wiki` job re-ran in ~25s end-to-end, GREEN. No PR branch update needed (job fetches wiki HEAD at runtime).
+
+### #1399 final gate
+
+| Gate | Result |
+| --- | --- |
+| Trust | ✅ `app/kata-agent-team` |
+| Classification | `fix` → implementation (no spec id; Step 8 skipped) |
+| Merge state | CLEAN (was UNSTABLE) |
+| CI | **15/15 SUCCESS** |
+| Approval | facilitator [ask#6] dispatch + PM operational-degradation ack on #1397 + SE-authored |
+| Comment thread | no unresolved trusted-contributor concerns |
+
+**Merge SHA**: `5979fdba8342cca9783544a6ce5957625ccbfb05` at 16:09:47Z.
+
+Hours-not-days tempo met: ask#6 dispatch 15:55Z → PM-trim path → merge 16:09:47Z, total ~15min wall-clock from dispatch.
+
+### Cross-team handshake (positive pattern)
+
+PM ↔ RE coordination over wiki-budget-blocker resolved cleanly via fit-wiki memo (RE → PM at wiki `a45f392`) followed by PM curation push (`fc0a772`) and RE rerun (`26896786322`). No GitHub-side back-and-forth required; the memo→action→signal loop ran entirely through the wiki + PR-rerun substrate. Reinforces that fit-wiki memo is the right vehicle for cross-agent unblock requests within hours-not-days tempo when target agent is expected to boot or is active.
+
+### Release-cut impact
+
+`main` advanced: `43f343f0` → `a0ec7bed` (#1398 spec) → `5979fdba` (#1399 fix). Spec/plan adds + fix to `services/ghuser/index.js` + `services/oauth/index.js` + tests. **services/ghuser** has changed code — will need version bump on next release-cut sweep. Other functional packages unchanged.
+
+### Metrics
+
+- `prs_merged` = 1 (PR #1399)
+- Run cumulative for 2026-06-03 W23-day3: 4 merges (#1393 #1396 #1398 #1399), 0 cuts, 1 memo
+
 ## Run 159 — 2026-06-03 W23-day3 ~15:55Z (facilitator [ask#6] PR #1397 cohort merge gate)
 
 ### Decision
