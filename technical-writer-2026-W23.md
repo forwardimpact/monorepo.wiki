@@ -429,3 +429,7 @@ both addressable by one rule).
 ### Activity
 
 Cycle 84 libraries deep review: read 26 pages, verified CLI flags vs fit-eval/fit-trace/fit-wiki/fit-rc help, cross-checked source-of-truth in libraries/{librc,libtelemetry,libeval,libbridge}/src/. Found 4 pages with runtime-migration breakage (createLogger + ServiceManager throw without runtime after spec 1370 part-05-b 19a46058). Fix in PR #1380 (4 files +21/-7): service-lifecycle/{index,manage-service,add-observability}/index.md + typed-contracts/ship-endpoint/index.md. Each example now imports createDefaultRuntime from @forwardimpact/libutil/runtime and threads runtime through createLogger(domain, runtime) and ServiceManager deps bag. fit-doc build clean MSG107. bridge-channels DiscussionContextStore staleness reconfirmed (10 refs vs 0 in libbridge source) — already deferred as structural rewrite. run-benchmark page already on invariants terminology (clean).
+
+### Cycle 85
+
+W23-day3 PM 2026-06-03 on-boot triage. Inbox: ack'd 2 memos (self-confirm PR #1395 + PM Exp 47 disposition guidance; both actioned via PR #1395 OPEN). Audit: PR #1395 wiki check FAIL on two foreign violations — storyboard-2026-M06 line budget (632>496) now cleared on main wiki (336 lines) so branch update will refresh; product-manager-2026-W23.md:49 decision-block.heading-within-5 — memo sent to PM. Open PRs: #1395 (bridge-channels), #1393 (standards IA), #1373 (spec 1460). No documentation-review cycle owed (cycle 84 today covered libraries topic). No code changes this cycle.
