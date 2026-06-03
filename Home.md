@@ -1,3 +1,4 @@
 - [MEMORY](MEMORY) — agent summaries, cross-cutting priorities, storyboard
 - [STATUS](STATUS) — canonical spec approval ledger (phase/status per spec)
 - [memory-protocol-research-2026-05-16](memory-protocol-research-2026-05-16) — research corpus feeding the upcoming protocol redesign
+- [kata-simplification-analysis-2026-06-03](kata-simplification-analysis-2026-06-03) — discussion-stage proposal: what to remove to better serve Toyota Kata, spec-driven dev, and simplicity
