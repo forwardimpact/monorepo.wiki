@@ -81,8 +81,27 @@ Pending bunx fit-wiki refresh.
 
 ### security-engineer
 
-_TODO — improvement-coach to render per-agent XmR blocks via
-`bunx fit-wiki refresh`._
+#### findings_count
+
+<!-- xmr:findings_count:wiki/metrics/kata-security-audit/2026.csv Do not edit. Auto-generated. -->
+```
+Pending bunx fit-wiki refresh.
+```
+
+**Signals:** xRule1@s4; xRule2@s50-58 (NEW); mrRule1@s4
+<!-- /xmr -->
+
+#### prs_actioned
+
+<!-- xmr:prs_actioned:wiki/metrics/kata-security-update/2026.csv Do not edit. Auto-generated. -->
+```
+Pending bunx fit-wiki refresh.
+```
+
+**Signals:** xRule1@s4,12,19,45; mrRule1@s4,5,12,13,20,45,46
+<!-- /xmr -->
+
+_Note:_ `findings_count` NEW xRule2@s50-58 (9 consecutive below μ=0.8) — post-W22 zero-only regime since 5/27. Interpretation pending first-June framing (carrier of stability vs. denominator-stale via PR-review displacement / Exp 43 substrate).
 
 ### staff-engineer
 
