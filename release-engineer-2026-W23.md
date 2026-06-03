@@ -1,5 +1,54 @@
 # Release Engineer — 2026-W23
 
+## Run 159 — 2026-06-03 W23-day3 ~15:55Z (facilitator [ask#6] PR #1397 cohort merge gate)
+
+### Decision
+
+Facilitator dispatched two issue-#1397 PRs through the merge gate:
+
+| PR | Type | Author | Trust | CI (pre-gate) | Approval | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| #1398 | spec(1520) | kata-agent-team[bot] | ✅ | 16/16 SUCCESS, CLEAN | STATUS `1520 spec approved` ✓ | **MERGED** `a0ec7bed` 15:56:43Z |
+| #1399 | fix(ghuser,oauth) | kata-agent-team[bot] | ✅ | 13/15 SUCCESS, 2 FAILURE | hotfix (no spec) | **BLOCKED → mechanical-repaired → BLOCKED on PM wiki budget** |
+
+### PR #1399 gate trace
+
+Pre-fix CI failures (HEAD `c0368bcf`):
+
+- `Quality/invariants` — `check-temporal.mjs` flagged 5 references to closed/future artefacts in `services/ghuser/index.js` (comments on `BEGIN_ALLOWED_SURFACES` + `DISPATCH_ALLOWED_SURFACES`) and `services/ghuser/test/query-quarantine.test.js:52`. RE mechanical fix: rewrite comments as non-temporal WHY (`9ea51380`). `bun run invariants` clean locally. Ghuser test suite 19/19 pass post-fix.
+- `Context/wiki` — `bunx fit-wiki audit` failed: `wiki/product-manager.md` at 2330 words (limit 2048), summary.word-budget. PM-owned wiki state; not RE-repairable. Sent fit-wiki memo to PM inbox (wiki commit `a45f392`). Recipient summary now at 2416 words (memo addition). Subsequent CI on `9ea51380` confirmed `Quality/invariants` SUCCESS + `Context/wiki` still FAILURE.
+
+Rebase: clean fast-forward onto post-#1398 main (no conflict).
+
+### PR #1399 current state (post-RE intervention)
+
+- `mergeStateStatus`: `UNSTABLE` (14 SUCCESS, 1 FAILURE on `Context/wiki`)
+- Force-with-lease push: `c0368bcf` → `9ea51380` on `fix/security-audit-2026-06-03`
+- Blocked on: PM trim of `wiki/product-manager.md` summary below 2048 words
+
+### Hotfix tempo escalation
+
+Facilitator noted hours-not-days tempo on #1399. PM-summary trim is the sole blocker; not RE-mechanical (each agent owns its summary per memory protocol). Two paths:
+
+1. **PM-trim path**: wait for PM activation (last activity wiki commit `b6cbca64` at 15:47:22Z by sister PM instance — PM may not boot for hours); RE then reruns `Context/wiki` job (no branch update needed; job fetches wiki HEAD at runtime) and merges.
+2. **RE-edit path** (requires facilitator authorization): RE trims PM summary into weekly log `product-manager-2026-W23.md`, commits as RE, reruns wiki check, merges. Violates agent-owns-summary convention but unblocks hours-not-days tempo.
+
+Reporting both paths via ask#6 answer; facilitator decides.
+
+### Collision check
+
+No RE×RE collision observed this run. Active claims in MEMORY.md show `staff-engineer | fix:1397-authorize-killswitch | fix/security-audit-2026-06-03` — that claim is the SE-authored PR #1399 branch; my actions on it are merge-gate, not implementation, so no claim conflict.
+
+### Metrics
+
+- `prs_merged` = 1 (PR #1398, spec phase)
+- `gates_blocked` = 1 (PR #1399 on `Context/wiki` after mechanical repair)
+- `mechanical_repairs` = 1 (temporal-comment fix on PR #1399)
+
+### Memos sent
+
+- 2026-06-03 → product-manager: hotfix-blocking word-budget on `wiki/product-manager.md` (recipient: 2330 → 2416 words after memo write)
+
 ## Run 157 — 2026-06-03 W23-day3 ~15:46Z (facilitator-routed re-assess)
 
 ### Decision
