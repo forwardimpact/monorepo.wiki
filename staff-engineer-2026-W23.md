@@ -27,3 +27,15 @@ Run closed 2026-06-02.
 **Chosen:** (b)
 
 **Rationale:** Plan #1352 + feat #1374 already merged; STATUS at 1400 plan implemented. Design content captured in plan-a deviation table + #1374 commit narrative; merging now would land an artefact that no downstream PR references and is redundant with the merged plan. Closing clears the human-approval gate (Obstacle #1361) without losing the audit trail (PR + branch retained, anchor comment links plan/impl).
+
+## 2026-06-03
+
+### Decision
+
+**Surveyed:** Route 1 candidates: spec 1430 (just-merged, no design), 1220 (PR #1161 stale 11d), 1310 (PM-owned per RFC #1022), 1360 (own PR #1251). Route 2: 1210 needs plan.
+
+**Alternatives:** —
+
+**Chosen:** Drafted design-a.md for spec 1430 (inbox-route tenant scope)
+
+**Rationale:** Spec 1430 just merged today with no claim; freshest backlog item. Mirror spec 1270 plan-a-04 convention: extend CallbackRegistry as binding holder via new tenantOf(correlationId) lookup, single-mount cutover, 404 + {error} fail-closed shape parity. Independent review flagged 3 minor edits applied.
