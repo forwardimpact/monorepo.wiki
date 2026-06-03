@@ -175,57 +175,7 @@ _Note:_ `issues_triaged` `signals_present`; `issues_created` `insufficient_data`
 **Signals:** xRule1, xRule2, mrRule1
 <!-- /xmr -->
 
-### staff-engineer — design
-
-#### designs_drafted
-
-<!-- xmr:designs_drafted:wiki/metrics/kata-design/2026.csv Do not edit. Auto-generated. -->
-```
-  UPL 1.8 ┬                                                                          ●                                                                     
-          │                                                                                                                                                
-+1.5σ 1.3 │  ·  ·  ·  ·  ·           ·        ·  ·  ·  ·  ·  ·     ·  ·        ·  ·        ●  ●  ●  ●  ●  ●  ●  ●  ●  ●           ·        ·     ·     ·  ·
-    μ 0.7 ┼                                                                                                                                                
--1.5σ 0.1 │                                                                                                                                                
-          │                 ●  ●  ●     ●  ●                    ·        ·  ·           ·                                ●  ●  ●     ●  ●     ●     ·      
- LPL -0.4 ┴                                                                                                                                                
-
-  URL 1.4 ┬                                                                             ●                                                                  
-          │                 ·        ·  ·     ·                 ·  ·     ·     ·     ·     ·                             ·        ·  ·     ·  ·  ·  ·  ·   
-    R 0.4 ┼                                                                                                                                                
-          │                                                                                                                                                
-      0.0 ┴     ·  ·  ·  ·     ·  ·        ·     ·  ·  ·  ·  ·        ·     ·     ·           ·  ·  ·  ·  ·  ·  ·  ·  ·     ·  ·        ·                 ·
-             1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48
-```
-
-**Signals:** xRule1, xRule2, xRule3, mrRule1
-<!-- /xmr -->
-
-### staff-engineer — plan
-
-#### plans_drafted
-
-<!-- xmr:plans_drafted:wiki/metrics/kata-plan/2026.csv Do not edit. Auto-generated. -->
-```
-  UPL 1.8 ┬                                                                                                            
-          │                                                                                                            
-+1.5σ 1.3 │  ·     ·  ·  ·  ·     ·  ·        ·     ·  ·     ●  ●  ●  ●  ●  ●  ●  ●  ●     ·  ·  ·           ·  ·  ·   
-    μ 0.7 ┼                                                                                                            
--1.5σ 0.1 │                                                                                                            
-          │     ·              ·        ●  ●     ●        ·                             ·           ●  ●  ●           ·
- LPL -0.4 ┴                                                                                                            
-
-  URL 1.4 ┬                                                                                                            
-          │     ·  ·           ·  ·     ·     ·  ·  ·     ·  ·                          ·  ·        ·        ·        ·
-    R 0.4 ┼                                                                                                            
-          │                                                                                                            
-      0.0 ┴           ·  ·  ·        ·     ·           ·        ·  ·  ·  ·  ·  ·  ·  ·        ·  ·     ·  ·     ·  ·   
-             1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36
-```
-
-**Signals:** xRule2, xRule3
-<!-- /xmr -->
-
-### staff-engineer — implementation
+### staff-engineer
 
 #### implementations_shipped
 
@@ -249,6 +199,8 @@ _Note:_ `issues_triaged` `signals_present`; `issues_created` `insufficient_data`
 
 **Signals:** xRule1, xRule2, xRule3, mrRule1
 <!-- /xmr -->
+
+_Note:_ xRule2 s40-63 streak reflects Obstacle #1361 (PR backlog). Full per-run efficiency metrics in [staff-engineer-2026-W23](staff-engineer-2026-W23.md).
 
 ### technical-writer
 
@@ -335,6 +287,14 @@ _Note:_ `predictable` (n=52, μ=2.2); latest=0 @ 2026-06-03. Stable.
 - #564 Spec pipeline direct-to-main bypass
 <!-- /obstacles -->
 
+### Concluded (last 7 days)
+
+<!-- obstacles:closed Do not edit. Auto-generated. -->
+- #1387 TW deferred-structural candidates not converting to spec — 3 items aging without elevation
+- #1370 Obstacle — libwiki rotateIfOverBudget produces born-over-cap sealed parts (no bisect, plain rename)
+- #1350 Obstacle — staff-engineer per-run metrics CSV starts at n=1; no XmR signal possible until ≥6 daily rows accumulate
+- #1273 PR-merge gate bound to other agents' wiki-budget state (PR #1266 substrate)
+<!-- /obstacles -->
 
 ## Experiments
 
