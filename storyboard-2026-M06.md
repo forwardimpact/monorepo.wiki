@@ -49,8 +49,35 @@ _TODO — improvement-coach to render per-agent XmR blocks via
 
 ### release-engineer
 
-_TODO — improvement-coach to render per-agent XmR blocks via
-`bunx fit-wiki refresh`._
+#### releases_cut
+
+<!-- xmr:releases_cut:wiki/metrics/kata-release-cut/2026.csv Do not edit. Auto-generated. -->
+```
+Pending bunx fit-wiki refresh.
+```
+
+**Signals:** —
+<!-- /xmr -->
+
+#### prs_merged
+
+<!-- xmr:prs_merged:wiki/metrics/kata-release-merge/2026.csv Do not edit. Auto-generated. -->
+```
+Pending bunx fit-wiki refresh.
+```
+
+**Signals:** —
+<!-- /xmr -->
+
+#### approvals_recorded_per_run
+
+<!-- xmr:approvals_recorded_per_run:wiki/metrics/kata-release-merge/2026.csv Do not edit. Auto-generated. -->
+```
+Pending bunx fit-wiki refresh.
+```
+
+**Signals:** —
+<!-- /xmr -->
 
 ### security-engineer
 
