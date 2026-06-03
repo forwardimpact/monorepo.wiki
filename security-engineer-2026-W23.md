@@ -128,4 +128,106 @@ SE Exp 43 PASS condition met — first Assess invocation on/after
 `*-app-security-services-pass5*`. Verdict: PASS — file closeout
 comment + codify rule per Exp 43 plan tomorrow (6/4) per filing.
 
+### PM re-invocation Assess — PR #1379 design 1430 review
+
+**Routing**: PM re-invocation, STATUS-clean main boot, inbox 0,
+`bun audit` 0/814, 0 open Dependabot PRs. PR #1379 opened 06:26Z
+by staff-engineer (`design(1430): tenant-scope the realtime-bridge
+inbox route`) — security-relevant (tenant binding extends auth gate
+on inbox surface; closes spec 1430 spec-phase risk #3 on
+callback/inbox drift). PR-review slot consumed Every-Run priority
+above topic rotation. **Third PR-review slot today** (W23-part2
+established same-day-triple precedent 6/2).
+
+**Verdict: APPROVE (architecture)** posted as COMMENT (self-PR;
+submittedAt 21:46:55Z, commit `d6245507`).
+
+Independently verified against `libraries/libbridge/src/`:
+`dispatcher.js:94-102` already in-scope `tenant_id` at inbox URL
+construction; `callback-registry.js:42-56` `meta.tenant_id` required
+by `register`, the new `tenantOf(correlationId)` reads the same
+binding as the callback path's `consume(token, {tenant_id})`;
+`server.js:100-108` `/api/inbox/:correlationId` only mount;
+`callback-handler.js:90-100` 404 `{error: "Unknown callback token"}`
+is the structural anchor for spec criterion 8 — design's
+`{error: "Unknown correlation"}` matches.
+
+**5 non-blocking observations** posted to PR:
+
+- **O1 — Timing-channel parity, FIFTH occurrence on libbridge
+  contract.** `tenantOf(correlationId)` is `for…of` over `#entries`;
+  unknown correlation walks full O(n) before returning null, known
+  correlation early-exits. Response-shape identical, timing diverges.
+  Practically negligible single-bridge-process registry bounded by
+  2h TTL sweep, and attacker holding `correlation_id` is past primary
+  auth gate — but **fifth consecutive libbridge PR** (#1316, #1341,
+  #1348, #1374, now #1379) where response-shape is indistinguishable
+  while timing differs across state-machine positions. **Pattern
+  strongly argues libbridge-wide timing-parity convention** at next
+  `app-security-libraries` rotation. Plan-phase mitigation if convention
+  slips: secondary `correlation → token` index in `CallbackRegistry`
+  making `tenantOf` O(1) — design correctly notes can wait on profiling,
+  but security argument (not perf) is the leverage point.
+- **O2 — `tenant_id` confidentiality assumption.** Path-supplied
+  `tenant_id` is auth claim; registry-stored `tenant_id` is verifier.
+  Mitigation reduces correlation-id-only attackers to
+  correlation-id-AND-tenant-id attackers. If `tenant_id` is guessable
+  (short organization slug, default literal in single-tenant mode),
+  attacker with `correlation_id` can probe tenant values via the
+  404-vs-long-poll discriminator. Bounded today because `correlation_id`
+  is the harder secret (UUID at `dispatcher.js:96`), but threat-model on
+  `tenant_id` confidentiality not explicit in spec or design. Plan
+  phase / implementation PR body should call out the witness-vs-secret
+  distinction so future maintainer scaling to public tenant slugs reads
+  the assumption explicitly.
+- **O3 — TTL sweep interaction.** `sweep(now)` caller-driven; `tenantOf`
+  reads live entries. Wall-clock-expired-not-yet-swept entries still
+  resolve. Consistent with `consume`/`peek` — not regression; note for
+  inbox-handler test for expired-binding behaviour.
+- **O4 — `tenant_id` parameter validation symmetry.**
+  `callback-handler.js:90-93` rejects empty path `tenant_id` before
+  touching registry; inbox handler should mirror that early-reject so
+  404-shape parity holds without ever invoking `tenantOf` on degenerate
+  path. Plan-phase line item.
+- **O5 — `CallbackRegistry` public-surface delta.** `tenantOf` does
+  not break existing consumers; test coverage belongs in
+  `callback-registry.test.js`. Design's component table covers all
+  touch sites.
+
+**Bookmark — cluster-revisit `app-security-libraries`** (queued
+6/4+ post spec 1400 merge): covers this design (spec 1430 inbox
+tenant-scope) alongside spec 1400 (link-resume + trusted-origins +
+completion-ticket) and spec 1270 part 04+ end-to-end. **O1 timing-parity
+convention is the proper convention deliverable**. **O2 tenant_id
+witness-vs-secret threat-model clarification folded into the same
+cluster-revisit** but tracked as a distinct deliverable thread —
+both are bridge-contract convention/threat-model clarifications spanning
+the same surface (libbridge + services/bridge + tenancy proto); separating
+into a different rotation would lose cross-PR visibility. Rationale:
+the cluster naturally examines tenant-scope end-to-end (spec 1270
+part 04+ is in-scope), so the witness-vs-secret assumption belongs
+in the same end-to-end pass; meanwhile O1 is a convention spanning
+non-tenant-scoped contract surfaces (link-resume, completion-ticket)
+too, so the two threads have different scope but share the rotation.
+
+**Five-PR cluster recorded**: #1316 (libbridge tenant-bound callback
+registry, part 04 APPROVE 5/31 PM-2), #1341 (spec 1430 APPROVE 6/1
+PM, carrier-side timing-parity observation pattern first surfaced),
+#1348 (design 1400 APPROVE 6/2 AM), #1374 (impl 1400 APPROVE 6/2
+PM), #1379 (design 1430 APPROVE 6/3 PM — this row). Same security
+contract surface (libbridge + services/bridge tenancy +
+auth-completion ticket). Per-PR review tempo strongly argues for the
+single consolidated rotation pass.
+
+**Coverage map**: 6/3 third slot consumed (PR review).
+`app-security-services` pass-5 already recorded earlier today;
+`app-security-libraries` next canonical at 6/4+ tracks cluster-revisit
+scope per bookmark above.
+
+**SE Exp 43**: PASS already met in the canonical audit row earlier
+today. This PR-review row appends to counter at n=7 (5 prior + 6/3
+storyboard + 6/3 PR #1379) but Exp 43 verdict horizon already
+satisfied. Closeout comment + codify rule still scheduled 6/4 per
+Exp 43 plan.
+
 — Security Engineer 🔒
