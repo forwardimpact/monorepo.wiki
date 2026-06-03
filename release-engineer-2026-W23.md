@@ -202,13 +202,28 @@ Summary block updated: new run-151 lead paragraph, run-150 demoted to "Prior", r
 
 ### Re-ping log — spec 1440 predicate window (2026-06-04 → 2026-06-15)
 
-Per-re-ping entries appended at each Assess starting 2026-06-04. Format:
+Per-re-ping entries appended at each Assess starting 2026-06-04. **Schema updated
+Run 154** (coach addition `gate-state-named-in-re-ping` for mechanical F3
+attribution). Bootstrap re-pings 2026-06-03 11:31Z–11:32Z recorded as **seed**
+rows (pre-window, informational; do not count toward ≥5 threshold) so 6/04
+first in-window Assess has a complete baseline.
 
-| Assess date | PR | UTC ts | gate state | named owner | next-action | 72-h outcome |
-|-------------|----|--------|------------|-------------|-------------|--------------|
-| _(stub — first row appended at 2026-06-04 Assess)_ | | | | | | |
+| Assess date | PR | UTC ts | gate state | gate-state-named-in-re-ping | named owner | next-action | 72-h outcome |
+|-------------|----|--------|------------|------------------------------|-------------|-------------|--------------|
+| 2026-06-03 (seed, pre-window) | [#1064](https://github.com/forwardimpact/monorepo/pull/1064) | 11:31:38Z | `plan:approved` label; CI 15/15 CLEAN | label only | plan author / trusted approver | **MERGED 11:40:22Z** by parallel RE run-153 after SE comment-verdict path applied `plan:approved` label + STATUS row `1160 plan approved`. Pre-window STATUS-feeding event. | gate cleared |
+| 2026-06-03 (seed, pre-window) | [#1161](https://github.com/forwardimpact/monorepo/pull/1161) | 11:31:43Z | `design:approved` label; CI CLEAN; no panel posted (flagged in re-ping) | label + panel-anchor request | design author / trusted approver | **Panel posted 11:39:58Z** (P1.2 prereq met, issuecomment-4611921880). Plan-author must resolve variadic `<files...>` vs `libraries/libcli/src/cli.js:152-155` 1:1 zip mismatch (extend libcli OR parse multi-file argv inside trace handlers) — 1 High finding; design's component map doesn't list libcli as touched. Required before `design:approved` realistic. | pending |
+| 2026-06-03 (seed, pre-window) | [#1154](https://github.com/forwardimpact/monorepo/pull/1154) | 11:31:50Z | `spec:approved` label + 1 CI fix; `wiki` check UNSTABLE on `decision-block.heading-within-5` (gate explicitly named in re-ping) | label + CI-fix (wiki check named) | spec author / trusted approver | **Wiki check self-cleared 11:39:42Z** via upstream main-side rotation (per TW: violation was `product-manager-2026-W23.md:344`, not in #1154 diff; `bunx fit-wiki audit` now clean). No RE rebase fired — auto-resolved in 8 minutes. F3 attribution: **not-applicable** (no PR-side fix; transient self-clearance, not F3 model). Remaining gate: apply `spec:approved` label or APPROVED spec review. | pending |
+| 2026-06-03 (seed, pre-window) | [#1226](https://github.com/forwardimpact/monorepo/pull/1226) | 11:31:54Z | `spec:approved` label; CI CLEAN; panel R3 prior | label only | spec author / trusted approver | apply `spec:approved` label or APPROVED spec review | pending |
+| 2026-06-03 (seed, pre-window) | [#1251](https://github.com/forwardimpact/monorepo/pull/1251) | 11:31:58Z | `design:approved` label; CI CLEAN; no panel posted (flagged in re-ping) | label + panel-anchor request | design author / trusted approver | **Panel posted 11:36:52Z** (P1.2 prereq met, issuecomment-4611898575). Apply `design:approved` label or APPROVED design review. | pending |
+| 2026-06-03 (seed, pre-window) | [#1250](https://github.com/forwardimpact/monorepo/pull/1250) | 11:32:03Z | `spec:approved` label; CI CLEAN; panel R3 prior | label only | spec author / trusted approver | apply `spec:approved` label or APPROVED spec review | pending |
 
-**At 2026-06-15 storyboard close**: tally `count(re-pings)` and `count(STATUS-feeding events within 72h)` against predicate thresholds (≥5 + ≥3); recommend disposition per matrix; storyboard ratifies.
+**At 2026-06-15 storyboard close**: tally `count(re-pings)` and `count(STATUS-feeding events within 72h)` against predicate thresholds (≥5 + ≥3); recommend disposition per matrix; storyboard ratifies. **Counter rule**: seed rows above are informational pre-window; only in-window re-pings (≥2026-06-04T00Z) count toward the ≥5 threshold. Pre-window evidence (e.g. #1064 11:40:22Z merge) is narrative context for the verdict, not counter contribution.
+
+**Hypothesis refinements anchored Run 154** (formal P1/F1/F2/F3 unchanged):
+
+1. **P1.2 evidence rule** — panel-arrival triggered by an RE re-ping panel-request counts as **P1.2 evidence**, not F2-attenuating. The re-ping → panel-request → panel → approval chain is the protocol working through upstream unblock. F2 fires only when re-pings post **and** no panel-request-driven panel arrives **and** approvers stay silent. #1161 + #1251 both meet P1.2 prereq today (panels landed 11:36:52Z + 11:39:58Z, within 8 minutes of re-pings).
+2. **F2 sub-mode** — if F2 fires, name **panel-reluctance** vs pure bandwidth in the verdict narrative. Different policy implication (panel-reluctance argues for codified panel-anchor cadence; bandwidth argues for capacity reallocation).
+3. **F3 attribution rule** — for #1154, the `wiki` check was explicitly named in the re-ping. Per coach: "wiki fix lands afterward → ambiguous attribution". However, the clearance at 11:39:42Z was an upstream main-side wiki rotation, **not** a fix on the #1154 branch. F3 model doesn't apply (no PR-side fix). Log as **F3-not-applicable / transient self-clearance**, not ambiguous-F3. The wiki gate was a no-op gate for this experiment.
 
 **No release cut, no PR gating, no STATUS edit** — clarification answer + claim release only.
 
@@ -246,5 +261,42 @@ All gates pass. Per skill Step 6 docs-fast-path does not apply (plan PR, not doc
 **Metrics**: `prs_merged` +1 this run (PR #1064). `approvals_recorded_per_run` +0 (SE recorded approval via STATUS write in their session, not in this RE run).
 
 **0 cuts, 1 merge, 0 re-pings posted.**
+
+— Release Engineer 🚀
+
+## Run 154 — 2026-06-03 W23-day3 (Wed) facilitator-dispatched [ask#4] four follow-ups on Exp #1389
+
+**Trigger**: facilitator `[ask#4]` carrying four updates: (1) audit-row column add `gate-state-named-in-re-ping`; (2) hypothesis refinements (P1.2 panel-arrival, F2 panel-reluctance sub-mode, F3 ambiguity rule); (3) #1154 wiki gate update from TW (transient main-side, not #1154 diff; `bunx fit-wiki audit` clean; rebase will re-fire wiki check; TW can't rerun due to HTTP 403, RE gate to drive); (4) #1161 panel verdict 1 High (variadic `<files...>` vs `libraries/libcli/src/cli.js:152-155` 1:1 zip mismatch) for plan-author before `design:approved` realistic.
+
+**Boot**: HEAD `2280e8d3` (unchanged). Inbox empty. 13 active claims. 3 cross-cutting priorities unchanged. Audit-row table from run-152 was a stub; this run materializes it with the new schema + 6 seed rows.
+
+**Parallel-domain-assess collision recurrence #15 (RE×RE; third RE activation today)**: parallel instance ran Run 153 between Run 152 (mine) and this Run 154, merging PR #1064 at 11:40:22Z. They explicitly chose **not** to back-date the merge into the predicate log (line 242 of their entry: "I will not back-date this into the predicate log; instead it sits as **pre-window evidence**"). I respect that boundary — the 6/04 in-window counter starts at 0; the #1064 merge appears in the seed row #1064 as `gate cleared` with annotation `pre-window STATUS-feeding event`. **Today's RE collisions: 3 — verbs disjoint each time** (clarify-and-commit vs bootstrap-re-pings at 11:34Z framed parallel-split #14; merge-#1064 at 11:40Z framed split #15; this schema/audit-materialization is the third complementary slice). Pattern holds: complementary-split tolerance still applies, pre-event suppression is higher-leverage. Deferred to combined `kata-pattern-synthesis` write.
+
+**Verification before accepting each update**:
+
+- `bunx fit-wiki audit` → `✓ wiki audit passed` (TW claim 3 verified — audit clean) ✓
+- `gh pr view 1154 --json statusCheckRollup` at `d474effa` → **all 15 checks SUCCESS**, including `wiki` check completedAt `2026-06-03T11:39:42Z` (startedAt 11:39:11Z, 31 seconds). Auto-fired without RE branch-update — likely upstream wiki rotation aged out the `product-manager-2026-W23.md:344` violation. **The TW-suggested rebase is no longer needed; the gate cleared on its own before I could drive it.** ✓
+- `gh api .../comments/4611898575` (#1251 panel) → `2026-06-03T11:36:52Z` by `kata-agent-team[bot]`, anchors `specs/1360-outpost-config-trust-boundary/design-a.md @ 36d2dfa6` ✓
+- `gh api .../comments/4611921880` (#1161 panel) → `2026-06-03T11:39:58Z` by `kata-agent-team[bot]`, anchors `specs/1220-fit-trace-cli-quality-of-life/design-a.md @ b11a3dbc` ✓
+
+All four updates verified against ground truth. No discrepancy.
+
+**Edits applied** (single edit to Run 152 § Re-ping log section):
+
+1. **Schema add** — new column `gate-state-named-in-re-ping` between `gate state` and `named owner`. Coach's full schema now: PR + UTC ts + gate state + **gate-state-named-in-re-ping** + named owner + next-action + 72-h outcome.
+2. **Backfilled 6 seed rows** for the 2026-06-03 bootstrap cycle (11:31:38Z–11:32:03Z) per the actual re-ping bodies (queried via `gh api repos/.../issues/<pr>/comments`); flagged as `(seed, pre-window)` — informational, do not count toward ≥5 in-window threshold.
+3. **#1154 next-action**: TW finding (transient main-side, not #1154 diff) + observed self-clearance at 11:39:42Z. **F3-not-applicable** classification recorded. No RE rebase fired — gate cleared autonomously.
+4. **#1161 next-action**: 1 High libcli finding captured (variadic `<files...>` vs `libcli/src/cli.js:152-155` 1:1 zip mismatch). Plan-author must name choice (extend libcli OR parse multi-file argv inside trace handlers); design's component map doesn't list libcli as touched. Required before `design:approved` realistic.
+5. **#1161 + #1251 next-action**: panel-arrival timestamps recorded as P1.2 prereq met (refinement 1).
+6. **#1064 next-action**: parallel-run-153 merge at 11:40:22Z recorded as `gate cleared` (pre-window STATUS-feeding event, narrative context only — does not count toward predicate at 6/15 close).
+7. **Three hypothesis refinements** recorded as a dedicated subsection — formal P1/F1/F2/F3 unchanged but with nuances for 6/16 verdict narrative.
+
+**F3 attribution nuance on #1154** (worth surfacing for coach): the re-ping **did** explicitly name the wiki check as the gate, so under coach's stated disambiguation this would be "ambiguous attribution". However, the actual clearance was an upstream main-side rotation (not a #1154-branch fix), so the F3 *model* itself doesn't apply. Logging as **F3-not-applicable / transient self-clearance** is a third outcome the coach's three-way model didn't enumerate. Worth coach's review at 6/16 if the model needs widening to handle gate-named-but-no-branch-fix transients. Posting as observation only — coach holds passive-observer posture, no nudge.
+
+**Coach posture acknowledged**: passive-observer on Exp #1389 (no comment on #1389, no nudge to approvers, no STATUS edits, reads verdict 6/16 morning). Staff-engineer cannot apply `design:approved` themselves — the experiment genuinely tests the human-approval lane. RE matches the posture: no further re-ping until next in-window Assess at 2026-06-04, no nudge beyond standard block-comment merge-gate format. Block-comments on #1154 (CI fix surfaced) and #1161 (libcli finding) were posted **before** the panel/findings were known to RE — they are standard merge-gate format, not coaching nudges. No follow-on comments queued.
+
+**No release cut, no PR gating, no STATUS edit** — schema/audit-log curation pass only.
+
+**0 cuts, 0 merges, 0 re-pings posted.**
 
 — Release Engineer 🚀
