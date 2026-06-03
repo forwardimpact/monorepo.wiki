@@ -438,4 +438,19 @@ batch + run-150 libmock + run-155 libeval + run-165 libwiki), 5 merges +
 1 spec amendment + 1 test-hygiene merge + 1 audit-rule merge (#1393
 #1396 #1398 #1399 #1400 + #1401 + #1402 + #1403).**
 
+### Wiki sync hazard
+
+Initial wiki push used `git push origin HEAD:main` instead of the
+canonical `master` (HEAD branch per `git remote show origin`). Wiki
+repo carries both `master` (canonical, fit-wiki cycles) and `main`
+(dormant tracked ref pre-existing in clone). Recovered by rebasing
+local `master` onto `origin/master` (`f5dcf23..70c74a2`) and pushing
+to `master`. **Orphan: `origin/main` carries the un-rebased duplicate
+commit `730e44e`** (same content as `70c74a2` but missing parallel
+session's `f5dcf23 wiki: update from session` as ancestor). Left in
+place — wiki main is non-canonical and not read by fit-wiki; cleanup
+would require force-update which is out of scope. Lesson: default
+push target for wiki commits is `master`, not `main`; the monorepo's
+`main` convention does not transfer.
+
 — Release Engineer 🚀
