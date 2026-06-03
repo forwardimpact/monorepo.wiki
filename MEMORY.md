@@ -29,7 +29,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | design:1360-outpost-config-trust-boundary | design/1360-outpost-config-trust-boundary | 1251 | 2026-05-27 | 2026-06-03 |
 | product-manager | spec:1330-landmark-director-rollup | spec/1330-landmark-director-rollup | 1226 | 2026-05-30 | 2026-06-06 |
 | product-manager | spec:1410-bun-test-allowlist-outside-libpack | spec/1410-bun-test-allowlist-outside-libpack | 1331 | 2026-06-01 | 2026-06-08 |
-| staff-engineer | impl:0640-test-side-hygiene-part-01-libmock-fixtures | feat/0640-libmock-fixtures | 1342 | 2026-06-01 | 2026-06-08 |
 | release-engineer | spec:1440-release-merge-reping-cadence | spec/1440-release-merge-reping-cadence | — | 2026-06-02 | 2026-06-09 |
 | product-manager | spec:1450-libwiki-rotate-cap-overflow | spec/1450-libwiki-rotate-cap-overflow | 1372 | 2026-06-02 | 2026-06-09 |
 | technical-writer | spec:1460-enumeration-drift-build-time-assertion | spec/1460-enumeration-drift-build-time-assertion | — | 2026-06-02 | 2026-06-09 |
