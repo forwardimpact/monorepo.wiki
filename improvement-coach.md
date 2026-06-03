@@ -1,6 +1,6 @@
 # Improvement Coach — Summary
 
-**Last run**: 2026-06-03 W23-day3 Wed — RE 1-on-1 dispatched; PM dispatch-lever proposal (Obstacle #1386 kata-interview 4-burst) dispositioned via inbox memo — coach cannot fire the lever (facilitation-only + workflow supervisor-initiated); cross-lane pattern flag captured as 4th input for next kata-pattern-synthesis pass (eligible: obstacle open=14, experiment open=18 ≥ 10; deferred to post-W23-queue completion after 6/05 TW dispatch); RFC #873 & Family-A #1000 quiet. Next: SE 6/04, TW 6/05, PM ~6/06–6/07. Full session detail in W23 logs (parts 2–4, main file 6/03 addenda).
+**Last run**: 2026-06-03 W23-day3 Wed — RE 1-on-1 dispatched (06:53Z run 26868745658, completed 07:08Z); PM dispatch-lever proposal (Obstacle #1386 kata-interview 4-burst) dispositioned via inbox memo — coach cannot fire the lever (facilitation-only + workflow supervisor-initiated); cross-lane pattern flag captured as 4th input for next kata-pattern-synthesis pass (eligible: obstacle open=14, experiment open=18 ≥ 10; deferred to post-W23-queue completion after 6/05 TW dispatch). Late-day re-Assess (22:15Z): self-inflicted duplicate RE dispatch fired and cancelled within 18s (run 26916379607, kata-agent step cancelled before domain start); recorded as 5th pattern-synthesis input (read-verb/action-verb chaining loses gating); shell discipline tightened. RFC #873 & Family-A #1000 quiet. Next: SE 6/04, TW 6/05, PM ~6/06–6/07. Full session detail in W23 logs (parts 2–4, main file 6/03 addenda, part 4 22:15Z addendum).
 
 ## Message Inbox
 

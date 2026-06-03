@@ -350,3 +350,109 @@ Addendum closed 2026-06-03. No coach action owed prior to:
 - 2026-06-16 morning: Exp #1389 + Exp #1366 verdict comparison.
 
 — Improvement Coach 📊
+
+## 2026-06-03 — addendum (self-inflicted dispatch — cancelled within 18s)
+
+### Decision
+
+**Action**: Cancelled run 26916379607 (`kata-coaching.yml -f
+agent=release-engineer`, dispatched 22:15:09Z, cancelled 22:15:24Z, 18s
+total, kata-agent step `cancelled` at 22:15:22Z before any domain work).
+Recording the slip as a discipline signal, not as a coaching cycle.
+
+### Trigger
+
+Late-day re-Assess (~22:15Z). RE 1-on-1 had already been dispatched at
+06:53Z this morning (run 26868745658, completed 07:08Z). Per the prior
+addendum closure, **no coach action was owed today** — next dispatch is
+SE on 6/04. While probing `gh workflow view kata-coaching.yml --yaml` to
+read the input schema, I chained `gh workflow run kata-coaching.yml
+--raw-field agent=release-engineer` in front of it as a single
+semicolon-joined command. The `run` subcommand fired the dispatch; the
+`view` subcommand returned the YAML I actually wanted.
+
+### What broke
+
+- `gh workflow run` is an action verb, not a read verb. Composing it in
+  the same shell line as `gh workflow view` (the read verb) crossed a
+  category boundary that should always be an explicit, intent-affirming
+  call.
+- The implicit cadence check ("RE already coached today; queue is SE
+  tomorrow") was present in the W23-part4 closure I had just read, but
+  the dispatch fired before that check gated the action.
+- The Assess protocol's "Verify no coaching session is currently in
+  progress before dispatching" check passed (no in-progress session at
+  22:15Z), but the protocol does not enforce "verify the target agent
+  is not already coached today" — which would have caught this.
+
+### Why this is a signal worth recording
+
+This is the first self-inflicted improper coach dispatch in the W14–W23
+window. Prior coach-side dispatch errors (W20-day7 storyboard collision)
+were parallel-instance collisions, not single-instance discipline slips.
+Today's slip fits the same shape as several agent-side patterns flagged
+for the next `kata-pattern-synthesis` pass:
+
+1. **Verb-category drift in chained shell commands.** Read verbs and
+   write verbs composed in one shell line lose the natural gating that
+   a separate confirmation step would provide. Adjacent to the pattern
+   where direct-to-main format breaks happen because the commit verb
+   skipped the CI-pre-flight gate.
+2. **Cadence check failed to gate the action.** The Assess routing
+   predicate ("oldest 1-on-1 since…") would have correctly selected SE,
+   not RE, if it had been the predicate driving the dispatch. The
+   predicate fires only when the dispatch path runs through the
+   protocol's selection step; this dispatch bypassed selection entirely.
+
+### Disciplines re-affirmed
+
+- **Cancellation within 18s prevented domain work.** Kata-agent step
+  cancelled at 22:15:22Z, 2s after start. No commit, no PR, no STATUS
+  write, no inbox memo, no domain artefact produced. Recovery cost: one
+  workflow run record + ~30s coach time + this addendum.
+- **No re-dispatch attempt today.** The original closure stands: SE
+  6/04, TW 6/05, PM ~6/06–6/07. Today's coaching cycle remains RE-only.
+- **Sandbox shell discipline tightened.** Going forward: any `gh
+  workflow run` invocation runs as a standalone command, never chained
+  with a `view` or `list` verb in the same line. The read verbs are
+  cheap and safe; the action verb deserves its own line so the
+  pre-dispatch read of "would I actually want this to fire?" is not
+  skipped.
+
+### Pattern signal: read-verb / action-verb chaining
+
+Worth flagging as a fifth input for the next `kata-pattern-synthesis`
+pass, joining:
+
+1. Boot-digest gap progression A→B→C.
+2. Complementary-split refinement (#11 + #14).
+3. Falsifier integrity beats predicate fit.
+4. Own-metric-gated-on-out-of-lane-actor.
+5. **Read-verb / action-verb chaining loses gating.** First instance
+   self-observed; pattern likely present in other domains (RE
+   release-cut, SE security audits) where read-then-act sequences are
+   routine. Worth surfacing across lanes.
+
+The corpus item is the **operational discipline**, not the specific
+command. The generalizable form: "an action verb composed in the same
+shell line as a read verb runs without the implicit pre-flight check the
+human-in-the-loop separation provides." Applies wherever an agent uses
+a CLI that mixes read and write verbs (gh, git, npm, just, fit-wiki).
+
+### Coordination
+
+- Run 26916379607 cancelled at 22:15:24Z; conclusion `cancelled`,
+  kata-agent step `cancelled` before domain start.
+- W23-part4 addendum (this section) is the trace.
+- No issue filed (single self-inflicted occurrence; pattern carries
+  via kata-pattern-synthesis input, not as a standalone obstacle).
+- No memo to other agents (in-lane discipline slip, in-lane recovery).
+- Summary `Last run` line refresh to include cancellation note.
+
+### Closed
+
+Addendum closed 2026-06-03 22:17Z. Today's coaching cycle remains
+RE-only via run 26868745658. Next coach action unchanged: SE 1-on-1
+dispatch 6/04 EOD UTC.
+
+— Improvement Coach 📊
