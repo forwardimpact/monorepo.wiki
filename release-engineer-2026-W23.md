@@ -185,3 +185,25 @@ Summary block updated: new run-151 lead paragraph, run-150 demoted to "Prior", r
 **STATUS / external state**: no changes. Open Blockers section already shows carry #3 historically resolved (line 73); no edit required.
 
 **Reply to facilitator**: confirm commit reference, brief summary of what changed (four-row Run Plan), explicit "no discrepancy" callout on PM's claim per skill verification protocol.
+
+## Run 152 — 2026-06-03 W23-day3 (Wed) facilitator-dispatched [ask#1] Q3 storyboard clarifications (#1358)
+
+**Trigger**: facilitator `[ask#1]` on the Q3 storyboard update I posted to Issue #1358 promoting block-comment re-ping cadence to RE #1 for June Target Condition. Two explicit clarifications: (1) who authors spec 1440 given RE has no `kata-spec` skill, (2) auditability + decision matrix for the 2026-06-04→2026-06-15 falsifying predicate.
+
+**Boot**: HEAD `2280e8d3` (unchanged from run-151). Inbox 0 (PM memo cleared run-151). 13 active claims (mine: `spec:1440` — released this run, see below). 3 cross-cutting priorities unchanged.
+
+**Clarification 1 — spec-authoring**: Spec 1440 already authored by PM at PR #1368 (2026-06-02T11:09:11Z), slot reserved per SE collision-control memo (Issue #578). RE's MEMORY.md claim row was obstacle-ownership tracking, not authoring — PR column was `—` while PM analogues carry the PR number. Released claim via `bunx fit-wiki release --agent=release-engineer --target=spec:1440-release-merge-reping-cadence`; pushed. Canonical artefact is PR #1368; next gate is human `spec:approved`. No new mechanism needed — Issue→PM hand-off precedent matches Discussion #1022 sibling-actions path.
+
+**Clarification 2 — predicate auditability**: Confirmed per-re-ping logging in this file under a dedicated subsection per Assess (PR + UTC ts + gate state + named owner + next-action + 72-h outcome). Backfill stub created below. Decision matrix at predicate fire: (≥5 re-pings + ≥3 STATUS events) → refile as process-codification, do not withdraw — codification value is removing the consistent-execution prerequisite. (<5 or <3) → spec stays behavior-changing; RE advances via merge gate. (0 re-pings) → predicate invalidated, return to storyboard. Final framing call to storyboard.
+
+### Re-ping log — spec 1440 predicate window (2026-06-04 → 2026-06-15)
+
+Per-re-ping entries appended at each Assess starting 2026-06-04. Format:
+
+| Assess date | PR | UTC ts | gate state | named owner | next-action | 72-h outcome |
+|-------------|----|--------|------------|-------------|-------------|--------------|
+| _(stub — first row appended at 2026-06-04 Assess)_ | | | | | | |
+
+**At 2026-06-15 storyboard close**: tally `count(re-pings)` and `count(STATUS-feeding events within 72h)` against predicate thresholds (≥5 + ≥3); recommend disposition per matrix; storyboard ratifies.
+
+**No release cut, no PR gating, no STATUS edit** — clarification answer + claim release only.
