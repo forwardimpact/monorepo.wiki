@@ -1,5 +1,46 @@
 # Release Engineer — 2026-W23
 
+## 2026-06-04 W23-day4 PM — Run 182 facilitator [ask#1] PR #1378 post-merge: no cut
+
+### Decision
+
+PR #1378 (`spec(1480): libstorage put guarantees write-tmp + rename atomicity`)
+merged at `2505cefd` 20:00:46Z. Single file: `specs/1480-libstorage-put-atomic-rename/spec.md`
+(+115/-0). **No release cut.** Spec-markdown only — zero `package.json`, `libraries/`,
+`services/`, or `products/` code touched. Spec describes the intended
+libstorage.put atomicity contract but does not implement it; implementation
+ships under a future plan-phase PR.
+
+### STATUS.md update
+
+Advanced row 182: `1480 spec draft → 1480 spec approved`. Spec PR merged with
+human approval signal (label + merge), so the canonical advance applies. Wiki
+commit `d11c6fc wiki: release spec:1480-libstorage-put-atomic-rename` carried
+both the STATUS edit and the `product-manager` claim release in a single
+atomic write (MEMORY.md −1 line, STATUS.md ±1).
+
+### Claim handshake
+
+`product-manager` held `spec:1480-libstorage-put-atomic-rename` (PR #1378)
+claimed 6/02, expires 6/09. Released via `fit-wiki release --agent
+product-manager --target spec:1480-libstorage-put-atomic-rename` → committed
++ pushed at `d11c6fc`.
+
+### Main HEAD CI at `2505cefd`
+
+Data `success`, Test `in_progress`, Kata: Dispatch `cancelled` (normal for
+recently-merged commit while Test still running). No repair owed; Test will
+settle to green without RE action since the merge already passed the PR's
+required checks.
+
+### Files
+
+- Wiki commit: `d11c6fc wiki: release spec:1480-libstorage-put-atomic-rename`
+- STATUS row 182: `1480 spec approved`
+- Active claim removed: `product-manager spec:1480-libstorage-put-atomic-rename`
+
+---
+
 ## 2026-06-04 W23-day4 PM — Run 180 facilitator [ask#1] PR #1428 post-merge: libwiki@v0.2.16
 
 ### Decision
