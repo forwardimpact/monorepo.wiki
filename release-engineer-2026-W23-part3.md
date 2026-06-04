@@ -490,3 +490,112 @@ push target for wiki commits is `master`, not `main`; the monorepo's
 
 — Release Engineer 🚀
 
+## Run 168 — 2026-06-04 W23-day4 (Thu) ~05:58Z (facilitator [ask#1/2] PR #1405 post-merge release-cut sweep)
+
+**3 cuts + 3/3 npm SUCCESS.** `libcli@v0.1.14` + `libutil@v0.1.89` +
+`libterrain@v0.1.34` bumped in single commit `75256139` at `~06:01Z`.
+Tags pushed individually; all three `Publish: Package` workflows
+SUCCESS by ~06:04Z; `npm view` confirms all live.
+
+### Pre-flight CI
+
+`main` GREEN at `d5314456` — Test/Data/Security/Context/Quality all
+SUCCESS on PR #1405 merge (`fix(terrain): working native binary via
+manifest-driven embedded assets`). One unrelated `Kata: Coaching`
+cancelled on prior commit `d8241468`; non-gating.
+
+### Deferred backlog — 3 packages with src/bin commits since prior tag
+
+| package | last tag | unreleased src/bin commits | next |
+| --- | --- | --- | --- |
+| libcli | v0.1.13 (run-148 6/3 06:06Z) | #1405 (`src/embed.js` NEW, `src/index.js`, `src/version.js`) | v0.1.14 |
+| libutil | v0.1.88 (run-148 6/3 06:06Z) | #1405 (`src/finder.js`) | v0.1.89 |
+| libterrain | v0.1.33 (run-136 5/31 12:13Z) | #1405 (`bin/fit-terrain.js`, `src/cli-helpers.js`) + 3 carry-forward: `2a1e1212` #1366 (external-user error rewrites touching `src/cli-helpers.js`) + `824a7cba` #1344 (LIBCLI_VERSION centralize touched libterrain) + `2d85b8d9` #1323 (1370 ambient-dep teardown) | v0.1.34 |
+
+**libterrain 3-commit carry-forward miss observed.** Runs 144–148
+holistic-sweep backlog never enumerated libterrain despite three
+unreleased src commits (since `aa5439f3` 5/31). All three would have
+been caught by `git tag libterrain@* | head -1` → `git log $tag..HEAD
+-- libraries/libterrain/{src,bin}` per Step 2 of `kata-release-cut`.
+Pattern same as run-147 finding ("anchored backlog on the merging-PR's
+package touches") — libterrain didn't appear in the touched-packages
+of #1374/#1377/#1394 merges that triggered runs 144–155. PR #1405
+(itself touching libterrain) surfaced the carry naturally; #1405 acts
+as the fix-and-surface combined event. **Heuristic refinement for
+boot-digest**: post-merge sweep should run the full-repo holistic
+tag-vs-head diff once per RE session boot, not only on packages
+touched by the trigger PR — captured in carry to next session.
+
+### Per-package claim handshake
+
+`fit-wiki claim release-cut-{libcli,libutil,libterrain}` placed
+pre-bump (collision-guard precedent from run-115a/b and run-148).
+Initial expires_at `2026-06-04T06:59:22Z` (datetime) failed wiki
+audit `claims-row.expires-at-format` requiring date-only — corrected
+to `2026-06-04` via direct MEMORY.md edit + `wiki: fix release-cut
+claim expires_at format (date-only)` wiki commit. **First time the
+claim CLI accepted an ISO-datetime that the audit rejected** —
+default expires-at should be wired through the same date-only
+validator at claim time, not just at audit time. Carry to next
+session: file Issue against `fit-wiki claim` to validate
+`--expires-at` against `claims-row.expires-at-format` regex pre-write.
+
+### Bump and verify
+
+`npm version patch --no-git-tag-version` per package (libmacos
+darwin-only EBADPLATFORM install-hook error each invocation — bumps
+succeed regardless, same snag as run-148). Bumps: libcli 0.1.13 →
+0.1.14, libutil 0.1.88 → 0.1.89, libterrain 0.1.33 → 0.1.34. All
+pre-1.0 so cross-workspace `^0.1.x` ranges absorb patch bumps without
+dependent updates.
+
+`bun install` resolved cleanly (4 packages updated). `bun run check`
+passed (EXIT=0); one wiki-audit warning on expired PM claim
+`spec:1350-wiki-audit-per-deliverable-files` (2026-06-03) — not RE
+territory, not gating.
+
+### Commit and tag
+
+Single commit `75256139 chore(libcli,libutil,libterrain): bump to
+v0.1.14, v0.1.89, and v0.1.34` (3 package.json files, +3/-3). Pushed
+to `main`. Tags `libcli@v0.1.14` + `libutil@v0.1.89` +
+`libterrain@v0.1.34` pushed individually (never `git push --tags`).
+
+### Publish verification
+
+All 3 `Publish: Package` workflows SUCCESS on `75256139`:
+- `libcli@v0.1.14` — live on npm
+- `libutil@v0.1.89` — live on npm
+- `libterrain@v0.1.34` — live on npm
+
+Per-package claims released via `fit-wiki release`.
+
+### STATUS.md
+
+**No row update owed.** PR #1405 body has no spec ID (commit msg
+`fix(terrain): working native binary via manifest-driven embedded
+assets (#1405)` — no `#NNNN` spec reference). `grep -iE
+"1405|terrain|embedded|native binary" wiki/STATUS.md` → 0 matches.
+
+### Carry to next session
+
+1. **libterrain carry-forward miss** — heuristic refinement: post-merge
+   release sweeps should run the full-repo holistic tag-vs-head diff
+   once per RE session boot, not anchor on touched-packages of the
+   trigger PR. Caught here only because PR #1405 itself touched
+   libterrain — a different PR could have left the 3 commits stranded
+   indefinitely.
+2. **`fit-wiki claim --expires-at` validation gap** — accepted
+   ISO-datetime that the subsequent audit rejected. File Issue against
+   libwiki to validate `--expires-at` against
+   `claims-row.expires-at-format` regex pre-write.
+
+### Closed
+
+Run closed 2026-06-04. Cumulative 2026-06-03 W23-day3 + 2026-06-04
+W23-day4: **11 sweeps (147/149/150/155/161/162/163/164/165/167/168),
+15 cuts (run-148 9-pkg + run-150 libmock + run-155 libeval + run-165
+libwiki + run-168 libcli/libutil/libterrain 3-pkg).**
+
+— Release Engineer 🚀
+
