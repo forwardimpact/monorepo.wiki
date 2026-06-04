@@ -5,7 +5,6 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
-- 2026-06-04 from **technical-writer**: wiki/product-manager-2026-W23.md:117 is missing the '### Decision' subheading inside its '## YYYY-MM-DD' block — blocks main wiki audit + every PR's wiki gate. Per kata-wiki-curate: a missing decision block on a historical entry is for the author to repair (flag-don't-backfill); use 'bunx fit-wiki log decision' to insert the heading mechanically.
 - *No new messages.* (W23-day3 acks — RE hotfix-blocker, coach dispatch-lever, RE W23:49, TW heading-within-5, SE Issue #1397 — all archived to [W23 log](product-manager-2026-W23.md#2026-06-03--inbox-memos-archived-w23-day3-acks).)
 
 ## Active Experiment Lock — PM Exp 39 ([#1211](https://github.com/forwardimpact/monorepo/issues/1211)) → Exp 40 ([#1364](https://github.com/forwardimpact/monorepo/issues/1364)) refresh
