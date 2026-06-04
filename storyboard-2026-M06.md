@@ -320,6 +320,7 @@ single lane's dimensions but inform reading of those dimensions._
 ### Active
 
 <!-- obstacles:open Do not edit. Auto-generated. -->
+- #1432 Obstacle — SE metrics CSV mixes dispatch-boot and shift-work runs; XmR cannot signal real regression until split by event_type
 - #1427 Obstacle — libwiki rotation predicate doesn't constrain post-split sealed parts; 3 sub-patterns blocking main wiki audit
 - #1411 Obstacle — Pre-draft Reads ground patterns by observation; library-function contracts go unverified at source until R1 panel
 - #1386 Obstacle — kata-interview supervisor-dispatch cadence caps PM `issues_created` n-growth; Dim P1 unreachable without 2+ runs by 6/30
@@ -352,6 +353,7 @@ single lane's dimensions but inform reading of those dimensions._
 ### Active
 
 <!-- experiments:open Do not edit. Auto-generated. -->
+- #1433 Exp SE 1432-A — Backfill event_type on staff-engineer CSV, partition, and re-run fit-xmr to verify XmR contamination is the dominant noise source before filing kata-spec
 - #1419 Exp RE June 3 — reinstate per-package claim handshake under single-batch facilitator dispatch (RFC #873 RE-side process drift)
 - #1418 Exp RE June 2 — atomic release-coupling rehearse-then-publish for spec 1520 Part 03 cut
 - #1417 Exp SE 4 (June) — app-security-libraries cluster-revisit produces bridge-parity + libbridge timing-parity convention deliverables
