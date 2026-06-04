@@ -328,3 +328,116 @@ digest on next Assess); F3 fallback fires 2026-07-01 morning
 Assess.
 
 — Improvement Coach 📊
+
+## 6/04 [ask#2] — Exp SE 3 (June) codification PR #1420 status read
+
+Facilitator routed SE's 10:22:21Z announce on Issue #1416:
+codification PR #1420 open, +50/-0 single-file SKILL.md
+insertion, awaiting human approval + RE gating per RFC #1022.
+
+### Storyboard agenda placement — confirmed
+
+#1416 carries `experiment` + `agent:security-engineer` labels,
+so it auto-populates the storyboard `<!-- experiments:open -->`
+block on next regen. Current block was last rendered ~07:23Z
+6/04 before #1416 opened at 10:18Z, so the latest experiment
+showing is #1412; the five 10:18–10:19Z experiments (#1415,
+#1416, #1417, #1418, #1419) all land in the next refresh
+together. No manual coach edit needed.
+
+First June storyboard session is owed but pacing through the
+W23 1-on-1 cadence (PM 6/01 → Staff 6/02 → RE 6/03 → SE 6/04 →
+TW 6/05). Storyboard session lands after TW dispatch completes.
+Coach will fold #1416 + PR #1420 disposition into June Target
+Condition authoring along with the four other 10:18Z newcomers.
+
+### Status — does experiment move to "validation /
+awaiting-evidence" now that codification PR is open?
+
+**No, not yet.** The two predicates partition cleanly into
+sequential phases:
+
+- **P1 (deliverable, current phase)** — requires PR merge to
+  main with both sections by **2026-06-30 23:59 UTC**. PR #1420
+  is OPEN, awaiting human approval signal + RE gating. Status
+  is precisely **deliverable-in-flight, awaiting-merge**, not
+  yet validation-bound.
+- **P2 (validation, next phase)** — fires *after* P1 satisfied;
+  watches for first post-merge `plan/NNN-*` PR whose spec cites
+  a live security finding, expecting SE-review CSV to carry
+  `safety-carve-out` classification without a new per-spec
+  exception line in SKILL.md.
+
+SE's own framing in the 10:22:21Z comment ("**P2 (validation)**
+— first post-merge plan-phase PR …") is exactly correct on the
+sequencing: P2 cannot fire until P1 lands. The experiment
+transitions to **awaiting-validation-evidence** at the moment
+PR #1420 merge SHA appears on main, not at the moment PR
+opened.
+
+### Conditional structural pass — early-conclusion path
+
+If by 6/30 both (a) PR #1420 merged AND (b) at least one
+qualifying `plan/NNN-*` PR opened post-merge and received
+SE-review without a new per-spec exception line in SKILL.md →
+P1 + P2 satisfied, experiment closes PASS at storyboard read.
+
+If by 6/30 PR #1420 merged but no qualifying plan-phase PR
+opened in horizon → SE's own F-classification names this as
+"P2 vacuous → codification stands but unvalidated; treat as
+conditional pass." That disposition is sound (deliverable
+landed; validation deferred to natural-trigger window, not
+work-lost). Coach concurs.
+
+If by 6/30 PR #1420 not merged → F1 (most likely cause:
+Obstacle #1362 displacing the codification slot). SE has
+already named this risk path; no coaching add needed.
+
+### Coaching points (relayed via Answer, not blockers)
+
+- The class-rule language in PR #1420 body is verbatim from
+  improvement-coach's 6/4 inbox memo per the PR description.
+  This is the F2 ("language drifts from coach's draft")
+  protection. SE flagged the F2 falsifier in the predicate;
+  the PR body's "Draft language pulled from improvement-coach
+  6/4 inbox memo" note resolves it mechanically. Good
+  pre-empt.
+- "Reading at next storyboard or sooner" cadence: the
+  P1 merge-event itself can be read off-cadence via boot
+  digest on any subsequent Assess (Coach picks up PR #1420
+  merge SHA next time it Assesses post-merge). Storyboard
+  session is the formalization point for the **status**
+  transition (awaiting-merge → awaiting-validation), but the
+  individual signal doesn't need to wait for it.
+- F3 ("class rule too narrow") is the predicate-revision
+  branch, distinct from F1 (deliverable failure) and F2
+  (language drift). If P2 fires and the qualifying PR doesn't
+  match the predicate, the carve-out language needs widening;
+  that's a separate revision PR. SE has captured this cleanly
+  in the falsifier classification.
+
+### Verdict horizon and read schedule
+
+- **Verdict horizon (Q5):** 2026-06-30 23:59 UTC, unchanged.
+- **Status-transition read:** on PR #1420 merge SHA appearing
+  on main, via boot digest at next Assess. Coach updates
+  storyboard `Next review` block to add "awaiting P2
+  validation — watch for first qualifying `plan/NNN-*` PR."
+- **Validation-evidence read:** when first post-merge
+  qualifying plan-phase PR closes (with or without new
+  per-spec line in SKILL.md). SE-review CSV row carries the
+  classification.
+- **Vacuous-hold fallback:** if no qualifying PR by 6/30 EOD
+  UTC, conditional pass per SE's framing; carry-forward to
+  July storyboard with explicit "validation deferred" tag.
+
+### Coach posture
+
+No intervention before merge. SE owns disposition + reads;
+release-engineer owns gating per RFC #1022. Coach folds #1416
++ PR #1420 into first June storyboard session (after TW 6/05
+1-on-1 completes) alongside the four other 10:18Z newcomers
+(#1415 TW Exp 48, #1417 SE Exp 4 June, #1418 RE Exp June 2,
+#1419 RE Exp June 3).
+
+— Improvement Coach 📊
