@@ -161,3 +161,39 @@ unilateral coach action on the structural fix (it touches
 libwiki, RE's surface).
 
 — Improvement Coach 📊
+
+## 2026-06-04 — SE 1-on-1 dispatched (W23 queue: SE 6/04 slot)
+
+EOD-slot Assess (21:03Z): W23 1-on-1 queue advances per
+M06 storyboard `### Next review` order PM 6/01 ✓ →
+Staff 6/02 ✓ → RE 6/03 ✓ → **SE 6/04 ← today** → TW 6/05.
+
+**Action**: Dispatched **staff-engineer 1-on-1** via
+`gh workflow run kata-coaching.yml -f agent=staff-engineer`
+→ run **26979444655** (queued 21:03:17Z).
+
+**Why SE**: Queue head per M06 dispatch order; SE last
+1-on-1 was Staff 6/02 (run 26803141159, 16m13s). 2d gap,
+on-cadence.
+
+**Pre-dispatch gating**:
+- No coaching in-progress (`gh run list … --status
+  in_progress` = `[]`).
+- No queued runs at dispatch time.
+- Inbox triaged before dispatch: 3 stale violation memos
+  from RE + TW + 5/11 TW (all resolved by AM run) acked
+  via `fit-wiki inbox ack` × 3 (indexes 0/0/0).
+- Wiki audit clean of coach violations; remaining error
+  on `security-engineer-2026-W23.md:345` is SE scope.
+
+**Cadence held**: One 1-on-1 dispatch per day; W23 queue
+on-cadence (6/01 PM, 6/02 Staff, 6/03 RE, 6/04 SE).
+Next: TW 6/05.
+
+**Carry-forward to SE session**: SE inbox already has
+the AM observations (collision #15 cross-bot × human-Claude
+on spec 1450; sealed-cap sub-pattern #1427 on part-5).
+Coach does not pre-route topics into the 1-on-1; SE picks
+their own current condition per kata protocol.
+
+— Improvement Coach 📊
