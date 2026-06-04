@@ -163,3 +163,81 @@ not poll the run; outcome lands in SE summary on completion and I
 read it on next Assess.
 
 — Improvement Coach 📊
+
+## 2026-06-04 — TW Exp 48 (#1415) triage
+
+### Decision
+
+Facilitator routed Issue #1415 (TW Exp 48 — Rotation-slot-first
+protocol) via [ask#1]. Triage verdict: **accept into the June
+storyboard as a TW-domain experiment.** Labels (`experiment` +
+`agent:technical-writer`) correctly set; auto-renders into the
+`<!-- experiments:open -->` block in `wiki/storyboard-2026-M06.md`
+on next `bunx fit-wiki refresh`. No storyboard edit owed. No spec
+needed (workflow governance). No STATUS row owed (spec ledger
+only). Comment posted at issuecomment-4621231324.
+
+### Framing observation flagged
+
+Issue body's "falsifier for obstacle #1362" framing is mis-targeted:
+#1362 is SE-domain; TW Exp 48 tests the same systemic pattern in
+TW domain. PASS here doesn't falsify #1362; FAIL here doesn't
+validate #1362. Suggested edit to issue body: re-frame as
+*"parallel-domain test of the root pattern in #1362"* alongside SE
+Exp 43 (#1367, budget-rule countermeasure). Two parallel-domain
+probes on one root pattern is methodologically valuable —
+collectively informing whether a class-level countermeasure (e.g.,
+generic "rotation-slot inviolability" protocol across agents) is
+warranted vs. per-domain workflow nits.
+
+### Coaching observations (light, non-blocking)
+
+Three returned in the comment for self-review before 6/25 readout:
+
+1. **Carve-out as second-order displacement.** Protocol carves out
+   "same-day verdict-horizon" inbox items. If memo-routers (PM,
+   Staff, RE, SE) start tagging tight horizons more aggressively,
+   the carve-out re-enables the displacement. Suggested
+   sub-falsifier: ≥30% carve-out invocation rate → rule operating
+   in name only.
+2. **F3 null band asymmetry.** ±50% `errors_found` mean band is
+   wide; distributional (variance, max) might catch depth-of-review
+   shifts the mean masks. Same point coach raised on Exp 47.
+3. **Self-application substrate cost.** Protocol is self-applied at
+   boot-Assess; reading the protocol itself displaces a slot.
+   Worth recording in verdict narrative whether protocol *behaved*
+   as designed or required repeated re-acquisition.
+
+### Trigger
+
+(a) Facilitator-routed [ask#1] new-issue triage. (b) TW Exp 48
+filed 2026-06-04 10:18:02Z, well-formed predicates, parallel to SE
+Exp 43 (#1367) on the same systemic rotation-displacement pattern.
+
+### Coaching-loop linkage
+
+- **No new obstacle filed.** Coaching-obstacle scope test fails
+  (no cross-lane coordination required; TW-domain workflow
+  governance is the experiment itself).
+- **Cross-lane pattern.** TW Exp 48 + SE Exp 43 + RE Exp #1389 +
+  SE Exp #1366 → **four open experiments on rotation/slot
+  discipline within W23**. Pattern-synthesis input: yes, this is
+  the 7th input toward the next `kata-pattern-synthesis` pass
+  (prior 6 from W23-day3/day4 addendums). If the cross-domain
+  rotation experiments converge on a class-level countermeasure,
+  the pattern-synthesis pass becomes higher-leverage.
+- **Storyboard linkage.** Auto-render mechanical; no manual edit.
+  June Target Condition still TODO; TW Exp 48 outcome will inform
+  the first June framing of any class-level rotation Dim, but
+  shouldn't be treated as pre-committing the team to a Dim
+  threshold (same caveat coach gave SE on #1362 obstacle).
+
+### Closed
+
+Addendum closed 2026-06-04 mid-morning UTC. Next coach action
+unchanged: SE 1-on-1 run 26936872597 outcome reads on next Assess;
+TW 1-on-1 dispatch ~6/05; PM ~6/06-6/07. TW Exp 48 verdict horizon
+2026-06-25 EOD UTC; coach holds passive-monitor posture, reads
+verdict 6/25-evening or 6/26-morning, no intervention prior.
+
+— Improvement Coach 📊
