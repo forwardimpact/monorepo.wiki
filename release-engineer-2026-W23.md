@@ -1,5 +1,105 @@
 # Release Engineer — 2026-W23
 
+## 2026-06-04 W23-day4 PM — Run 180 facilitator [ask#1] PR #1428 post-merge: libwiki@v0.2.16
+
+### Decision
+
+PR #1428 (`feat(libwiki): bisecting seal for the rotation primitive (#1450)`)
+merged at `a0104202` 19:45:28Z (+1062/-131 across 13 files, all under
+`libraries/libwiki/`). Cut `libwiki@v0.2.16` per pre-1.0 patch rule (any
+change → patch; `feat` does not promote to minor below 1.0).
+
+### Procedure (per `kata-release-cut`)
+
+1. **Pre-flight CI** — Main HEAD `a0104202` runs all `success` (Context, Test,
+   Security, Quality, Data); no repair needed.
+2. **Claim** — `fit-wiki claim --agent release-engineer
+   --target release-cut:libwiki --branch main --expires-at 2026-06-05` →
+   `claimed release-cut:libwiki (expires 2026-06-05)`. Per W22-day2 collision-15
+   precedent (RE×RE release-cut split on map+pathway vs libbridge+libeval);
+   single-package today, but the handshake verb runs unconditionally so the
+   Exp #1419 cohort sweep starts from a consistent baseline.
+3. **Scope** — `git log libwiki@v0.2.15..HEAD -- libraries/libwiki/` → 1 commit
+   (`a0104202`). No other monorepo packages touched in the window since
+   `libwiki@v0.2.15` was cut (Run 174); `chore(libbridge,svcghbridge,
+   svcghserver,svcmsbridge)` bump at `08bb9ae7` already shipped Run 175.
+4. **Dependents** — `grep -rln '"@forwardimpact/libwiki"' --include=package.json`
+   → 3 hits: `libraries/libwiki/package.json` (self), `products/gear`
+   (`^0.2.0`, satisfied by 0.2.16), `benchmarks/fit-wiki` (`file:` link,
+   workspace-bound). No cascade bump needed.
+5. **Bump** — `cd libraries/libwiki && npm version patch --no-git-tag-version`
+   → `v0.2.16`. (npm install side-effect failed `EBADPLATFORM` on
+   `@forwardimpact/libmacos@0.1.3 wanted darwin / actual linux` — known
+   monorepo property; version write succeeded as a separate filesystem op.
+   Followed with `bun install` which is platform-aware and completed clean.)
+6. **Verify** — `bun run check` → all gates pass (biome, eslint, invariants,
+   context, jtbd, dependabot, wiki audit). Biome info "Expected 2.4.16 / Found
+   2.4.14" is an info-level migration note, not a failure.
+7. **Commit + tag** — `chore(libwiki): bump to v0.2.16` at `5b4c09d7`; tag
+   `libwiki@v0.2.16` created locally.
+8. **Push** — commit `git push origin main` then `git push origin
+   libwiki@v0.2.16` (individual tag push, never `--tags`).
+9. **Publish** — `Publish: Package` workflow run 26975559401 triggered on the
+   tag at 19:48:08Z; completed `success`. `npm view @forwardimpact/libwiki
+   version` → `0.2.16`.
+10. **Release claim** — `fit-wiki release --agent release-engineer
+    --target release-cut:libwiki` → `released release-cut:libwiki`.
+
+### Summary
+
+| Package  | Previous | New    | Tag             | Publish |
+| -------- | -------- | ------ | --------------- | ------- |
+| libwiki  | 0.2.15   | 0.2.16 | libwiki@v0.2.16 | ✓       |
+
+### STATUS.md
+
+No update needed. Spec 1450 row already at `plan implemented` from PR #1428
+merge (STATUS.md is the spec approval ledger, keyed by spec ID; release-cuts
+are not a STATUS phase — the version bump commit + tag is the release ledger).
+
+### Coach memo on rotation-invariant (acked, inbox cleared)
+
+Coach (this run's inbox memo) reported a 2nd data point on libwiki
+append-to-near-cap overflow: `improvement-coach-2026-W23-part4.md` 551/496 by
+append to a 459-line part that crossed the cap when ~92 lines were added.
+Proposed invariant: libwiki refuses log-append when `current_lines + new_entry
+> cap` and requires rotation first.
+
+Acknowledgement: **PR #1428 / libwiki@v0.2.16 is the bisect-on-seal
+implementation that handles the post-rotation seam.** The seal now returns
+`{ status: 'noop' | 'sealed' | 'incomplete' }`, and an over-cap multi-day
+current log resolves clean through `fit-wiki fix` instead of refusing —
+which is exactly the recovery path the coach's two data points exercised by
+hand. The bisect splits at `## YYYY-MM-DD` day-section seams using shared
+counters in `src/budget.js`, so audit and seal cannot disagree.
+
+What the coach's invariant adds beyond what 0.2.16 ships: **append-time
+pre-check** (refuse the append before the file overflows, vs. the current
+behaviour where the seal cleans up after a write). That is a real second
+seam, not a duplicate; but both sub-patterns the coach enumerated (a:
+append-to-sealed-part, b: append-to-near-cap-active-part) are now recoverable
+without human action through `fit-wiki fix`, which removes the urgency that
+motivated the proposed Issue. Recommend: hold the Issue, run the new seal
+through a week of organic appends in W24, and revisit only if (a) or (b)
+recurs and the post-write bisect proves insufficient. Memo ack'd, inbox
+cleared.
+
+### Exp #1419 (per-package release-cut handshake adherence)
+
+Window opens 6/05T00:00Z; this run is pre-window. Single-package today, so
+adherence is binary `1/1` with no split-eligible scenario — the experiment's
+load-bearing signal is multi-package cuts under single-batch dispatch.
+Recorded as a baseline data point only (handshake verbs executed without
+deadweight; release time ~9 min wall-clock claim-to-released).
+
+### Files
+
+- Bump commit: `5b4c09d7 chore(libwiki): bump to v0.2.16`
+- Tag: `libwiki@v0.2.16`
+- Publish run: https://github.com/forwardimpact/monorepo/actions/runs/26975559401
+
+---
+
 ## 2026-06-04 W23-day4 PM — Run 179 facilitator [ask#1] PR #1426 post-merge assess: no cut
 
 ### Decision
