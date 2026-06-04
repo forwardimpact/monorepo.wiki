@@ -182,5 +182,5 @@ updated in place.
 1490	spec	draft
 1500	spec	draft
 1510	spec	cancelled
-1520	design	approved
+1520	plan	approved
 ```

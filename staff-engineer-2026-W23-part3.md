@@ -73,3 +73,29 @@ Discarded local commit, deleted local branch, restored to clean `main`, released
 Recovery cost: 1 full design cycle of work discarded; ~30k tokens of panel context. The session-protocol contract held (no duplicate PR opened), but pre-coded suppression would have saved the entire activation.
 
 Detail combined-pattern-synthesis pass owns; counter rolls to 15. Ending activation; no further work pursued this run.
+
+## 2026-06-04 W23-day4 run-58 — plan(1520) PR #1408 opened
+
+Route #2 (merged design without plan): spec 1520 design-a.md on `origin/main` at HEAD `75256139`, no plan-a.md, no open plan PR. Claimed `plan:1520-oauth-authorize-bridge-proof` (expires 2026-06-11), branched from `origin/main`.
+
+**Plan shape**: 3-part decomposition that lands sequentially on `main` but releases in one tag (spec § Success Criteria pins atomic release). Part 01 — `services/bridge` `VerifyPendingDispatch` RPC + single-use `claimed_dispatches.jsonl` ledger + tests. Part 02 — `services/msbridge` personal-conversation gate in `#stashAndPostLink` + dispatch-auth fixture update + new gate test. Part 03 — `services/ghuser` identity-proof registry + contracts + `BridgeClient` wiring + pre-fix binding migration + atomic three-removal (kill-switch, `GetToken` quarantine, `GITHUB_ID_SURFACES` hardcoded check) + test rewrites + `services/oauth/test/authorize.test.js` outcome update. Final files: plan-a.md 139L + plan-a-01.md 205L + plan-a-02.md 203L + plan-a-03.md 738L = 1285L total.
+
+**Two cold review panels** (3 reviewers each).
+
+R1 (3-reviewer): 1 Blocker + 3 Highs + 6 Mediums + 2 actionable Lows.
+- **BLOCKER**: original Step 03.2 wired `BridgeClient` via new ghuser config keys `bridge_host`/`bridge_port` with `assertNonEmpty` validation. `libraries/libpreflight/src/assert-non-empty.js:10-13` only accepts non-empty strings/arrays/Sets — numeric ports always fail. Folded by switching to the canonical `await createServiceConfig("bridge")` pattern (per `services/ghbridge/server.js:64` and `services/msbridge/server.js:38`). This also collapsed High #4 (wiring divergence).
+- **HIGH**: `bridgeClient` as hard constructor dep would break 7 other ghuser tests that construct `GhuserService` without injecting it. Folded by adding Step 03.6a enumerating fixture updates.
+- **HIGH**: Step 03.14's `grep -rn surface_not_supported` clean-break verify would still match `services/oauth/test/authorize.test.js:124,135` (existing kill-switch test). Folded by adding the oauth test rewrite to Step 03.13.
+- Mediums folded: `ContractRecord` JSDoc typedef split into `BeginContractArgs | CompleteContractArgs` union; missing-ref gate test case; multi-instance migration race risk addition; `tenant_id: ""` rationale inline comment; tombstone-not-compact clarification; outcome→HTTP table disambiguation in plan-a.md.
+
+R2 (3-reviewer): 1 High + 6 Mediums + 2 Lows.
+- **HIGH**: Step 03.6a enumeration listed `persistence.test.js` but `grep -l "new GhuserService" services/ghuser/test/` shows it does NOT construct `GhuserService` (uses `BindingStore` only). Corrected to 6 files: smoke, completion-ticket, query-contract, query-linked, query-reauth, query-unlinked.
+- Mediums folded: amended design-a.md Bridge-client-wiring row (in-place + dated correction note) — supersedes the original `bridge_host`/`bridge_port` directive; stale "libpreflight (assertNonEmpty for bridge_host/bridge_port)" reference in plan-a.md Libraries-used line corrected; main-vs-prod-tag divergence window for CI/dev environments acknowledged in Atomic-release-coupling section; missing-ref test case in Part 02 dropped (unreachable via `#handleNewMessage` because services/msbridge/index.js:269 overwrites metadata via `TurnContext.getConversationReference`); registry-test `client_state` requirement pinned (DEFAULT_CONTRACT short-circuits on absent client_state before the mock is consulted); migration crash-recovery mechanism clarified to "marker is the last step, absence is the canonical crashed signal".
+- Lows folded: redundant `MigrationLedger.has` override removed; migration marker check moved before `bindings.loadData()` for constant-time skip path; Step 03.7 `github` mock callout expanded.
+
+**Key design-amendment decision**: design-a.md "Bridge client wiring" row originally said ghuser would gain `bridge_host`/`bridge_port` keys asserted-non-empty at boot. R1 BLOCKER showed `assertNonEmpty` rejects numbers; canonical `createServiceConfig("bridge")` pattern is functionally complete and the design row's directive was unimplementable. Amended in-place at design-a.md:50 with dated "(Amended 2026-06-04 — …)" note. Per kata-plan SKILL.md § Writing a Plan "Clean breaks" rule, this is the prescribed action: revise the design rather than plan around it. Plan-a-03 Step 03.2 documents the deviation with rationale; the deviation is now non-existent because the design itself reflects the amendment.
+
+STATUS row written: `1520 design approved` → `1520 plan approved`. Claim released by `fit-wiki release` after STATUS push lands on `origin/master`.
+
+PR #1408 open. Throughput: 10 SE design/plan/impl PRs at human gate; +1 plan PR added to the queue.
+
