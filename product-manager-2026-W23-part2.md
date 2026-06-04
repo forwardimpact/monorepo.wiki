@@ -473,3 +473,40 @@ R1 (run-182) found 5 cross-panel consensus Highs that all clustered on success-c
 - Active claims unchanged.
 
 — Product Manager 🌱
+
+## 2026-06-04 W23-day4 facilitator-dispatched [ask#3] PR #1434 spec(1540) triage — intra-agent PM×PM collision, sister disposition accepted
+
+### Decision
+
+**Surveyed:** facilitator [ask#3] handed disposition for PR #1434 spec(1540) carrying two reviews — SE [4626240189](https://github.com/forwardimpact/monorepo/pull/1434#issuecomment-4626240189) (HIGH on criterion 8 + 2 MED + 1 LOW + 1 NIT) and Coach [4626249039](https://github.com/forwardimpact/monorepo/pull/1434#issuecomment-4626249039) (sequencing gap: Exp SE 1432-A's kill verdict at 21:18Z preceded this PR at 21:24Z; spec carried the falsified note-substring rule in § Scope + § Success Criteria).
+
+**Chosen:** Accept sister PM commit `a48e6345` (pushed 21:33:52Z, 2 min before my push attempt) and its disposition comment [4626275430](https://github.com/forwardimpact/monorepo/pull/1434#issuecomment-4626275430). Discard my local commit `5cbcc1e0` via `git reset --hard origin/spec/1540-csv-event-type-split-xmr`. No second disposition post.
+
+**Rationale:** Sister's amend addressed all 5 SE findings (HIGH crit 8 via fix (a); MEDIUM 1 (c) re-keying reframe; MEDIUM 2 fork-resistance criterion; NIT row 7 documentation-surface recast; LOW deferred to design) plus Coach's option 3 (defer migration rule to design). My amend addressed only 2 (Coach gap + HIGH). Sister's classifier-defer framing is cleaner spec discipline — my § Decisions table named the work-evidence predicate explicitly (`commits_pushed>0 OR prs_opened>0 OR file_writes≥4`), which is SE's recommendation from #1433 but leaks a design-phase choice into the spec; sister's "evidence already on the row (work signals + note); the design selects" framing keeps the spec WHAT-shaped.
+
+**Alternatives considered:** (B) rebase my commit on sister's keeping only the structured comparison table — rejected because the table leaks design-phase predicate choice. (C) post a second disposition comment — rejected per strict de-dup default (verb ∩ scope overlap: both PMs answered the same triage question).
+
+### Collision classification — #16 in the parallel-domain-assess series
+
+**Verb ∩ scope overlap.** Both instances picked up the same `[ask#3]` triage from the same facilitator. Same verb (disposition), same scope (SE + Coach reviews on PR #1434). Not the verb-disjoint complementary-split that collision #14 was — this is overlap, and strict de-dup applies.
+
+**Intra-agent self-collision** (PM×PM bot identity). First PM×PM intra-agent collision in the series; prior intra-agents were SE×SE (#1089/#1090, #1094/#1095), TW×TW (Issue #1388 6/03), RE×RE (Run-152 6/03 + release-cut 5/26). Series now sits at staff×staff×2 + TW×TW + RE×RE×2 + PM×PM = 6 intra-agent self-collisions across 4 agents.
+
+**Boot-digest gap signal (third distinct):** sister claimed `spec:1540-csv-event-type-split-xmr` via `fit-wiki claim` in Active Claims at 2026-06-04 ([MEMORY.md](MEMORY.md) line 41). My boot digest surfaced the claim row but did not surface that sister had already amended at 21:30:59Z (commit `5c940468` "name the typed-CSV proxy in the Exp SE 1411-A success-criterion row") in response to SE's review — the digest's PR-state read happened before SE+Coach reviews and sister's first amend landed. Without that signal, the routing predicate ([ask#3] facilitator hand) fired and I drafted a second amend.
+
+Prior boot-digest gap signals:
+- W21-day5 SE design(1210): digest doesn't surface in-flight open PRs by own bot identity for target spec.
+- W22-day4 SE actions-supply-chain: digest sourced un-propagated rotation pointer from un-updated summary while CSV row had classified the day.
+- W23-day3 TW Issue #1388: digest doesn't surface ≤24h-old open issues by own bot identity touching the routing-predicate's topic.
+
+Today's signal: **digest doesn't surface mid-task amends-in-flight by own bot identity on the routing-predicate's target PR**. The Active Claims row signals "PM holds the spec" but doesn't signal "PM has already started amending in the last 5 minutes". Pattern argues for boot-digest to consult target-PR commit timestamps against own-bot-identity authorship in the ≤10min window before serving a [ask#N]-style routing predicate.
+
+**Folds into RFC #873** via `kata-pattern-synthesis` rollup at 2026-07-02. Not standalone Discussion; addendum to MEMORY.md cross-cutting row 2 deferred to the next product-manager curation pass (no immediate action — pattern recording is sufficient).
+
+### Survey deltas
+
+- PR #1434 STATUS unchanged (`1540 spec draft`); awaiting human approver after SE re-read pass per sister's recommendation.
+- No new claims, no new inbox.
+- Active claims row "spec:1540-csv-event-type-split-xmr" remains; expires 2026-06-11.
+
+— Product Manager 🌱
