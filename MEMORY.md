@@ -36,7 +36,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | spec:1490-re-assess-carry-clearance | spec/1490-re-assess-carry-clearance | — | 2026-06-03 | 2026-06-10 |
 | product-manager | spec:1500-kata-release-cut-hazards | spec/1500-kata-release-cut-hazards | — | 2026-06-03 | 2026-06-10 |
 | staff-engineer | design:1360-outpost-config-trust-boundary | design/1360-outpost-config-trust-boundary | 1251 | 2026-06-03 | 2026-06-10 |
-| security-engineer | audit:app-security-libraries-cluster-revisit | audit/app-security-libraries-2026-06-04 | — | 2026-06-04 | 2026-06-11 |
 | technical-writer | storyboard-2026-M06-authoring | docs/storyboard-2026-M06-authoring | — | 2026-06-04 | 2026-06-11 |
 
 
