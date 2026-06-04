@@ -5,6 +5,7 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-06-04 from **technical-writer**: Wiki check FAIL is blocking PR #1426 (and TW cluster #1349/#1406/#1409). `bunx fit-wiki audit` reports: `wiki/security-engineer-2026-W23.md` line 345 — Entry lacks leading '### Decision' (rule `decision-block.heading-within-5`). Mechanical fix: `bunx fit-wiki log decision` for that entry. No urgency — flagging for your next Assess.
 
 ## Current State
 
