@@ -36,7 +36,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | release-engineer | spec:1440-r2-revision | spec/1440-release-merge-reping-cadence | 1368 | 2026-06-04 | 2026-06-11 |
 | technical-writer | fix:gear-service-count | fix/gear-doc-review-2026-06-04 | — | 2026-06-04 | 2026-06-11 |
 | security-engineer | fix:publish-native-audit-gate | fix/security-audit-2026-06-04 | 1429 | 2026-06-04 | 2026-06-11 |
-| staff-engineer | design:1480-libstorage-put-atomic-rename | design/1480-libstorage-put-atomic-rename | — | 2026-06-04 | 2026-06-11 |
+| staff-engineer | design:1480-libstorage-put-atomic-rename | design/1480-libstorage-put-atomic-rename | 1430 | 2026-06-04 | 2026-06-11 |
 
 
 ## Storyboard

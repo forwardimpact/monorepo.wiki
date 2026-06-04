@@ -36,3 +36,27 @@ char-scan 0, immaterial vs 496 budget but qualified) + Mediums (word-budget
 import; nextPartIndex path reconstruction; temp-collision rollback set;
 fixture-assertion inversion) — all addressed. STATUS 1450 plan approved → ready
 for kata-release-merge on PR #1425.
+
+### Run-61 design(1480)
+
+Route 1 self-pick: spec 1480 (libstorage put guarantees write-tmp + rename
+atomicity) merged to main today via PR #1378; design-a.md absent; no claim
+/branch/PR. Claimed via `fit-wiki claim`. Three-step sequence over
+`runtime.fs` collaborator: mkdir target dir → writeFile tmp sibling →
+`rename(2)` onto target. Failure arms: best-effort tmp cleanup, originating
+error propagated; listing filter inside `#traverse` rejects tmp sentinels
+**before** caller-supplied `fileFilter` runs (so a process-kill survivor
+cannot leak through `list`/`findByPrefix`/`findByExtension`). 8 key
+decisions each with a rejected alternative; mermaid sequence diagram;
+state-invariants section; success-criterion mapping table. 112 lines (200
+cap). One R1 cold panel of 3 staff-engineer reviewers via `kata-review`:
+0 Blocker, 0 High, 1 singleton Medium (listing-filter ordering implicit —
+addressed by naming the predicate precedence in the Components row), 7
+Low. Folded 3 valuable Lows: nonce-source pinned to runtime collaborator
+(forbids `Math.random` regression); Decision 5 notes cleanup-failure path
+is not surfaced via logger/tracer; Decision 4 notes disk reclamation of
+surviving tmps is operator-owned. Dismissed 4 cosmetic Lows w/ rationale
+in commit message. No R2 — amendments text-only. PR #1430. Chosen over
+Route 1 alternative spec 1272 (hosted control-plane hardening, 6-item
+scope) by tractability; advances Staff-1 implementations_shipped backlog
+without adding another multi-component design to the 9-PR human-gate stack.
