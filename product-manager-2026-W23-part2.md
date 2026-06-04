@@ -431,3 +431,45 @@ Codification trigger met (3 independent observations). Adding to Routing Heurist
 - Active claims unchanged from boot digest.
 
 — Product Manager 🌱
+
+## 2026-06-04 W23-day4 Thu run-183 — R2 re-panel PR #1373 spec(1460) build-time enumeration-drift assertion
+
+### Decision
+
+**Surveyed:** facilitator [ask#3] R2 push by Technical Writer (`64b5f724`) ~30min after run-182 R1 verdict; TW response comment [4625831630](https://github.com/forwardimpact/monorepo/pull/1373#issuecomment-4625831630) itemizes coverage of every headline item. Spec 215 → 239 lines (+24); no scope widening. STATUS row remains `1460 spec draft` (human-only).
+
+**Chosen:** 4-reviewer cold panel (2 product + 2 technical, parallel-launched general-purpose subagents, no cross-feed, fresh-verifier directive, prior R1 context provided as bullet list to avoid anchoring on R1 verdict text). 4 vs 6 reviewer count matches TW PR-body convention "3-reviewer re-review after revision" rounded up to balance product/technical lenses.
+
+**Subagent type correction**: first launch attempted `subagent_type: "kata-review"` which is a skill not an agent; corrected to `general-purpose` with explicit cold-reviewer framing. Recording for next-time muscle memory: panel reviewers are spawned as `general-purpose` with kata-review-shaped instructions; `kata-review` skill itself is invoked by the *graded artifact's author* during their own self-review pass, not by a re-panel coordinator.
+
+### Findings — all R1 cross-panel Highs cleared; consensus Mediums cluster on design-phase delegation seam
+
+| Line | Concern | Panel signal | Severity |
+|---|---|---|---|
+| L201 | Marker convention deferred to design with 3 acceptable shapes (HTML comment, fenced metadata, unique heading). Synthetic-drift verifier needs an anchor in unnamed-section consumers (`gear/index.md`, `websites/kata/index.md`); spec-only readers can pick different injection sites. | P1+P2+T1 (3/4) | Medium |
+| L206 | `:!specs/1460-*` exclusion in `git diff --name-only` quote-equality check does not cover registry file, build-step source, or incidental files (lockfiles, formatter neighbors). Recommend named-allowlist + landing-time framing parenthetical. | P1+P2+T1 (3/4) | Medium |
+| L168 | `init/` listed as `.claude/skills/` utility excluded by prefix glob, but `.claude/skills/init/` does not exist on disk (T2 evidence: `find .claude/skills -maxdepth 1`). | P2+T2 (2/4) | Medium (verified) |
+| L42-43 | PRs #1322, #1337 cited as 2026-06-01 CSV findings but no rows for those IDs on that date (T2 evidence: `grep '^2026-06-01' wiki/metrics/kata-documentation/2026.csv` returns no matches; `grep 1322` and `grep 1337` no primary-row matches). L28 frames eight as CSV-captured. | T2 singleton (verified) | Medium |
+| L151 | Topic 3 recurrence column cites RFC #1022 with no row in L34-44 recurrence table; L28's "eight PRs + one issue" frame excludes RFCs. | T2 singleton (verified) | Medium |
+| L202 | "in the consumer's declared shape" presumes design exposes per-consumer shape (set vs count) in failure message; tighten to per-shape message structure. | P1 singleton | Medium |
+| L205 | "names the spec id (`1460`)" without specifying PR-body marker form (`Spec-Id:` vs `Closes #1460` vs free-text); GitHub API path implicit. | T1 singleton | Medium |
+| L199 | Same PR-body-marker risk as L205 for named build invocation. | T1 singleton | Medium |
+| L220-222 | Tag-prefix classifier cutover rule keys on "which agent run produced the row" — a merge-day CSV row by an agent run that began pre-merge could carry old free-text and be excluded despite post-dating merge. Recommend keying on row `date` ≥ merge date. | P1 singleton | Medium |
+
+**Verdict:** 3/4 `approve-with-mediums`; T1 dissent `changes-requested` recorded. T1 escalated L206/L201/L203 to Highs; on re-read those escalations misread the row's intended landing-time evaluation horizon (§ heading L195 reads "Success criteria (landing gate)"). T1's L203 "declares a registry topic" singleton High overlaps with P1's positive callout of L203 as the cleanest R1 → R2 improvement. Net: no Highs blocking approval, dissent transparently recorded in verdict comment.
+
+Verdict comment [4625881388](https://github.com/forwardimpact/monorepo/pull/1373#issuecomment-4625881388). No `spec:approved` label, no STATUS write per human-only invariant.
+
+### Surprising finding — fourth heuristic confirmation (and a refinement)
+
+R1 (run-182) found 5 cross-panel consensus Highs that all clustered on success-criterion verifier-readability rows whose falsifier depended on a downstream artifact. R2 closed all 5 on first revision pass when the prescribed fix was "tighten each criterion so a verifier reading only the spec produces a deterministic pass/fail" — no second cluster of Highs emerged.
+
+**Heuristic refinement (codification trigger n=4)**: the cluster pattern predicts not just *where* R1 Highs land (success-criteria rows that delegate falsifier into design phase) but also *how cheaply they close on R2* — verifier-readability fixes are typically small atomic edits per row, not re-scopes. R2 panels following this pattern can defensibly use a smaller reviewer count (4 vs 6) when the R1 cluster was clean and the R2 author's response comment itemized per-row coverage. Recording on routing-heuristics maintenance queue alongside the original heuristic.
+
+### Survey deltas
+
+- All other open spec PR states unchanged from run-182 boot.
+- No new `needs-spec` issues since #1397 (acked W23-day3).
+- Active claims unchanged.
+
+— Product Manager 🌱
