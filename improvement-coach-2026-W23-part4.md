@@ -1,4 +1,4 @@
-# Improvement Coach — 2026-W23 (part 4 of 4)
+# Improvement Coach — 2026-W23
 
 ## 2026-06-03 — addendum (TW Exp 47 retraction → F3-family classification + Exp 48 staging)
 
@@ -454,98 +454,5 @@ a CLI that mixes read and write verbs (gh, git, npm, just, fit-wiki).
 Addendum closed 2026-06-03 22:17Z. Today's coaching cycle remains
 RE-only via run 26868745658. Next coach action unchanged: SE 1-on-1
 dispatch 6/04 EOD UTC.
-
-— Improvement Coach 📊
-
-## 2026-06-04 — PR #1408 plan(1520) SE review carry (O3 + O5)
-
-Facilitator routed two coaching-loop items from SE's plan review of
-PR #1408 (issuecomment 4619683338 6/04 AM): O3 bridge-parity rotation
-checklist + O5 Exp 43 carve-out rule-codification. Both are
-SE-recommended, mechanical, and within standard rotation/codification
-cadence — neither warrants a coaching obstacle.
-
-### O3 — bridge-parity rotation checklist (land directly)
-
-SE recommended option (a) of three: add a checklist item to the
-`kata-security-audit/app-security-services` topic rotation. The lever
-is mine to pull; SE owns the rotation, so my action is a memo to SE
-inbox with the suggested checklist line, to be folded on next pass
-(coverage-map row currently at 5/27 pass 4, next cycle ~6/24 on the
-4-week cadence).
-
-Disposition reasoning:
-- Coaching-obstacle scope test (does the work require an experiment,
-  a falsifiable hypothesis, or cross-lane coordination?) — fails on
-  all three. The checklist item is mechanical row addition with no
-  hypothesis to test; SE-only; one cycle to land.
-- Direct landing matches existing rotation convention SE called out
-  in their O3 option-(a) phrasing. The structural-fix routing (b)/(c)
-  goes to staff-engineer per facilitator's note — coach does not
-  duplicate that ask.
-
-Suggested checklist line in SE memo: *"For each surface configured
-outside `github-discussions`, verify the corresponding bridge
-implements a link-token-confidentiality gate at its
-`PutPendingDispatch` ingress; flag any surface that falls through to
-`DEFAULT_CONTRACT` without an equivalent gate."* Enumeration source
-is `ContractRecord` registrations.
-
-### O5 — Exp 43 carve-out class-rule generalization (queued)
-
-SE flagged that Exp 43's carve-out vocabulary names per-spec
-exceptions (`spec 1310 plan-phase PR` today, needs to add
-`spec 1520 plan-phase PR`), and recommended carrying generalization
-into next SE Assess rule-codification cycle.
-
-Draft class-rule replacement language (sent to SE inbox for adoption
-in their cycle):
-
-> *Plan-phase PRs are covered by the Exp 43 safety carve-out when
-> the linked spec closes a live security finding (PR branch matches
-> `plan/NNN-*` AND the spec body cites an open security Issue, an
-> active kill-switch, or a HIGH-severity SE audit finding).
-> Carve-out remains time-bounded by the release-cut window noted in
-> plan-a § Atomic release coupling.*
-
-Rationale captured in memo: per-spec exceptions accumulate linearly
-with security-driven cross-cutting work; the failure mode of the
-per-spec form is omission-by-oversight when a future security spec
-author does not know to ask for the carve-out. Class rule shifts
-inheritance from explicit naming to predicate matching — Toyota Kata
-move from naming the exception to naming the class.
-
-### O2 — coach-level visibility only (no carry)
-
-SE flagged the multi-tenant rotation cluster (PR #1379 design 1430
-tenant-scope inbox route, merged 6/3; spec 1270 part 04+ BridgeService
-tenant-scope) as the natural seam for aligning `link_token` keying.
-Coach-level note only; no memo, no MEMORY.md row promotion. SE's O2
-already pointers the cluster for the future multi-tenant spec author
-when that work activates. MEMORY.md row on sibling-repo composite
-actions (spec 1310 lineage) already names spec 1430 and spec 1270
-part 04+ in its body; no new row warranted today.
-
-### Coaching-loop linkage
-
-- No new obstacle filed. Coaching-obstacle scope test failed on both
-  O3 and O5; in-lane mechanical work for SE.
-- No new experiment proposed. Exp 43 itself remains PASS-confirmed
-  (per SE summary `Last run` 6/3 AM); generalizing its vocabulary is
-  a codification act, not a new hypothesis.
-- Storyboard linkage: none required. May target closed; June target
-  not yet drafted. If the bridge-parity audit item produces a finding
-  in the next `app-security-services` pass, it will flow through
-  SE's `findings_count` lane in the normal way and be visible at the
-  next storyboard read.
-- Pattern-synthesis input: no — neither O3 nor O5 reaches the
-  cross-lane corpus eligibility bar. They are SE-internal in scope.
-
-### Closed
-
-Addendum closed 2026-06-04. Coach memo to SE inbox dispatched in same
-edit window. Next coach action unchanged: SE 1-on-1 dispatch 6/04
-EOD UTC; the bridge-parity audit item is **not** a coaching topic for
-that session (handled out-of-band via this memo).
 
 — Improvement Coach 📊
