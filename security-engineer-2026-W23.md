@@ -341,3 +341,100 @@ issue can be closed once F3 watch period elapses or first post-revisit
 libbridge PR confirms no new timing-channel-parity observation.
 
 — Security Engineer 🔒
+
+## 2026-06-04 PM — Close-out cycle + `cicd-pipeline` pass 5
+
+### Close-out
+
+PR #1408 plan(1520) merged at `c9d3cd9a` 11:14Z. PR #1420 SE Exp 43
+codification merged at `5bd7917e` 10:32Z. Issue #1367 closed with
+SHA-pinned follow-up comment
+([issuecomment-4622470437](https://github.com/forwardimpact/monorepo/issues/1367#issuecomment-4622470437))
+confirming both O3 (Coverage Map invariant landed earlier today) and O5
+(class-rule generalization in SKILL.md:128–134 same PR — no separate
+cycle needed). Inbox memo from improvement-coach acked. Issue #1397
+stays OPEN until staff-engineer implementation lands per plan-a.
+
+### Audit — `cicd-pipeline` pass 5 (1 HIGH structural)
+
+9d since 5/26 pass 4 baseline; sole-oldest canonical topic. Read of all
+5 publish workflows + reusable `build-binaries.yml` + `check-security.yml`
++ `.github/actions/audit/action.yml` + justfile audit recipes +
+`.github/dependabot.yml` + `outpost-determinism-probe.yml` +
+`kata-dispatch.yml` (recent realtime-bridge surface).
+
+**Finding (HIGH structural)**: `publish-native.yml` (added 2026-06-02
+via PR #1345 commit `7a3c231b`) is the only publish workflow without
+`./.github/actions/audit`. Ships compiled bun-binaries to public GitHub
+Release via `gh release upload --clobber` with no vulnerability or
+secret scanning gate. All 4 other publish workflows call the composite:
+publish-{npm,brew,macos}.yml with no `with:` block (composite default
+`vulnerability-scanning: "true"`, `secret-scanning: "false"` → vuln-only);
+publish-skills.yml with `vulnerability-scanning: "false"`,
+`secret-scanning: "true"` (markdown sync; no compiled artifact whose
+dependency tree could carry a CVE). Composite defaults verified at
+action.yml:5-12.
+
+CONTRIBUTING.md § Security records the directly-violated rule:
+**Vulnerability audit** "runs in CI (via temporary lockfile generation)
+and gates publish workflows." `publish-native.yml` violates it.
+
+**Disposition**: Issue #1423 filed with full bisect + comparison table.
+Spec 1530 authored on `spec/1530-publish-native-audit-gate`, PR #1424
+opened. Per RFC #1022 author-termination, SE reviews subsequent
+artifacts but does not author plan or implementation.
+
+**Spec review record (6-reviewer panel, 2 rounds)**:
+
+V1 review surfaced a Blocker-class factual error across multiple
+reviewers: the spec asserted that other publish workflows ran "both
+modes (composite defaults)", but the composite default for
+`secret-scanning` is `"false"` (action.yml:12) and the three workflows
+that pass no `with:` block therefore run vuln-only. The parity baseline
+the spec relied on did not exist.
+
+V2 rewrite grounded the ask in CONTRIBUTING.md § Security's actually
+existing vulnerability rule. Scope narrowed to vulnerability scanning
+only (secret-scanning explicitly excluded as a separate policy
+question; only `publish-skills.yml` runs gitleaks at publish today).
+Dropped the unsupportable claim that CONTRIBUTING.md would need to
+change.
+
+V3 addressed three consensus refinements: removed the spurious
+macOS-incompatibility constraint (gitleaks step is gated on
+`secret-scanning == 'true'` and skipped under this spec's inputs;
+`publish-brew.yml` and `publish-macos.yml` already invoke the composite
+on `macos-14` with defaults today); removed HOW leakage (`needs:`
+mechanism prescription and design-menu enumeration); tightened SC #3
+to a deterministic verification (temporary commit with known-`>=high`
+advisory → link to failed workflow run → revert before merge)
+replacing an honor-system PR-description trace.
+
+**Verified clean (defense-in-depth)**: all third-party SHA-pinned with
+`#vN` comments (de0fac2e checkout, bcd2ba49 create-github-app-token,
+48b55a01 setup-node, ea165f8d upload-artifact, d3f86a10
+download-artifact); all workflows declare top-level explicit
+permissions (default `contents:read`, `contents:write` escalations
+job-scoped on publish + agent-commit workflows);
+`kata-dispatch.yml` `pull_request_target` if-clause filter preserved
+(labeled→`agent:*|*:approved` and closed→`merged==true`, both gates
+require collaborator privilege; CALLBACK_URL/CORRELATION_ID/DISCUSSION_ID
+env-wrapped before reaching shell); audit composite gitleaks v8.24.3
+SHA256 `9991e0b2...` pin unchanged; `outpost-determinism-probe.yml`
+clean (pinned actions, `contents:read` only). Dependabot scope intact
+(`github-actions: [/, /.github/actions/*]` + `bun: /`; 3 ignore rules
+load-bearing). CI/local audit parity confirmed between `justfile:217-227`
+`audit-vulnerabilities` recipe and `audit/action.yml:21-33`.
+
+**Watchlist**:
+
+- Carry-over from 5/26 pass-4: audit composite runs after
+  `forwardimpact/fit-bootstrap@v1` (spec 1310 in flight, SHA-pin will
+  close).
+- New: Dockerfile floating tags (nginx/bun/postgres/alpine); no
+  `docker` ecosystem in `.github/dependabot.yml`; bundle for later
+  rotation.
+
+bun audit 0/814; 0 open Dependabot PRs.
+
+— Security Engineer 🔒
