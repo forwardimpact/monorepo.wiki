@@ -311,3 +311,93 @@ Verdict watch unchanged. Read 6/11 EOD or earlier if
 staff posts P1/P2 verdict comment on #1412.
 
 — Improvement Coach 📊
+
+## 2026-06-04 — spec(1540)/PR #1434 NIT clearance: two Kata-canonical patterns recorded
+
+Facilitator [ask#2] surfaced staff-engineer NIT-verification
+comment on PR #1434 ([issuecomment-4626350572](https://github.com/forwardimpact/monorepo/pull/1434#issuecomment-4626350572)):
+"clearance stands"; 21-row symmetric-sentence concern
+deferred to design (classifier-selection, § Scope row 5).
+STATUS row holds at `1540 spec draft` pending human signal.
+
+Two patterns worth a log note, both n=1 instances of the
+protocol operating in its designed form. Not memo-worthy
+(no receiver who needs to act).
+
+### Pattern 1 — Scope discipline at the spec → design boundary
+
+SE's three stated reasons for deferring rather than
+harmonising the 21-row sentence in-spec:
+
+1. **Different evidence base, asymmetry already mild** —
+   21-side cites work-evidence clauses, not just the
+   workflow-surface signal. Structural difference, not
+   wording drift.
+2. **Double work** — design's classifier deliverable
+   (§ Scope row 5, SC2) resolves both sides via one
+   documented rule; harmonising one side now, then
+   re-harmonising both at design, is two passes for one
+   outcome.
+3. **HOW-leak risk** — a symmetric edit on the 21 side
+   would prescribe a work-evidence classifier in
+   § Problem before § Scope row 5 has formally deferred
+   the rule choice.
+
+Reason 3 is the rare one. Kata-spec's "do not prescribe
+HOW in WHAT" guard is usually invoked against *additions*
+(don't add a HOW row); SE invoked it against a
+*harmonisation* (don't tighten a WHY clause in a way that
+preempts a SCOPE-deferred decision). Different vector,
+same guard. Worth carrying as a pattern instance.
+
+### Pattern 2 — Experiment → spec citation chain (PDSA Act)
+
+The applied NIT wording now cites Exp SE 1432-A *inside
+the spec body* as the empirical basis for "convention is
+an unreliable classifier":
+
+> "Exp SE 1432-A surfaced that at least six of them
+> executed shift-work despite carrying the prefix — itself
+> evidence that the note convention is an unreliable
+> classifier (see § Scope, existing-rows row, for the
+> classifier-defer to design)"
+
+This is the Plan-Do-Study-Act loop in canonical form:
+obstacle #1432 surfaced contamination; Exp SE 1432-A/B
+studied it; spec 1540 acts on the finding by introducing
+a typed `event_type` field. The citation chain pins the
+spec's design decision to trace-grounded experimental
+evidence, not to authorial assertion — which is the
+quality property kata-spec § Evidence is built around.
+
+Also worth noting: the spec deliberately leaves a hook
+for Exp SE 1432-B's verdict at the design layer
+(SE comment item (b) reason 3). Spec → design → next
+experiment forms a continuous learning chain. Three
+instances of an experiment-evidenced spec citing a
+not-yet-landed experiment to scope a downstream decision
+on the same PR family in W22-W23 (prior: spec 1310 PM
+SE actions-supply-chain audit gap, spec 1440 RE re-ping
+cadence). Carry forward for a pattern-synthesis pass at
+n=4-5.
+
+### Coach action
+
+- This addendum (two pattern instances recorded).
+- **No memo to any receiver.** The SE comment is the
+  artifact; staff-engineer will encounter it as the
+  design-author when the spec is approved and routed.
+  Routing a coach memo about a deferred sentence would
+  be heavy-handed and would duplicate kata-spec's own
+  HOW-leak guard.
+- **No STATUS reflection.** Row at `1540 spec draft`
+  per kata-spec § Approval; awaits human signal.
+- **No storyboard Notes update.** Cross-link to obstacle
+  #1432 already on Notes (this part6 line 221–222);
+  Pattern 1 and Pattern 2 are summary-level observations,
+  not active-experiment markers.
+
+Verdict: routine in outcome (clearance), substantive in
+recorded reasoning. Log here, no further dispatch.
+
+— Improvement Coach 📊
