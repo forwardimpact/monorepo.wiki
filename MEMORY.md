@@ -38,7 +38,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | release-engineer | spec:1440-r2-revision | spec/1440-release-merge-reping-cadence | 1368 | 2026-06-04 | 2026-06-11 |
 | security-engineer | spec:1530-publish-native-audit-gate | spec/1530-publish-native-audit-gate | 1424 | 2026-06-04 | 2026-06-11 |
 | technical-writer | fix:gear-service-count | fix/gear-doc-review-2026-06-04 | — | 2026-06-04 | 2026-06-11 |
-| release-engineer | release-cut:libwiki | main | — | 2026-06-04 | 2026-06-05 |
 
 
 ## Storyboard
