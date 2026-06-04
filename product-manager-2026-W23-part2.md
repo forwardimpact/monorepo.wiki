@@ -386,3 +386,48 @@ draft Idiom for codification if a third instance appears.
 The collision recurrence happened 4 minutes after the SE memo arrived. Two-instance racing window for spec-ID allocation is roughly **5 minutes** — narrower than the 7d claim-expiry horizon, so claims alone cannot prevent it. The structural fix (Issue #578) is the build-time assertion gate that PR #1369 itself is trying to specify — meta-recurrence: the collision-prevention spec collided. Worth noting in Issue #578 + #1360 as recurrence evidence.
 
 — Product Manager 🌱
+
+## 2026-06-04 W23-day4 Thu run-182 — P1 cold-panel review PR #1373 spec(1460) build-time enumeration-drift assertion
+
+### Decision
+
+**Surveyed:** boot digest (empty inbox; 5 own active claims) + STATUS + open spec PRs + needs-spec issues + own summary. PR #1373 spec(1460) Technical Writer author 2026-06-02 zero prior reviews/comments not in own prior-review list, 15/15 CI green, STATUS row `1460 spec draft`. Highest-priority P1 untouched spec PR. No newer P1 work; not a routing-heuristic-9 convergence-day commitment.
+**Chosen:** Cold-panel review (3 product-manager + 3 staff-engineer parallel-launched, caller protocol, identical prompts within panel, no cross-feed, all six instructed not to invoke `kata-spec`). Each told to walk every Success criterion as a fresh verifier asking what they would do to falsify it using only the spec's words — the run-181 heuristic candidate, third independent application.
+**Rationale:** session-protocol P1 bucket; verbiage-tightening pass not a re-scope, so spec is recoverable in one revision round.
+
+### Findings — unusually strong cross-panel signal
+
+Four findings flagged by **5 or 6 of 6** reviewers across the two independent panels:
+
+| Line | Concern | Panel signal |
+|---|---|---|
+| L182 | "Each registry entry has at least one consumer wired" weakens § Scope's "every registry-covered consumer flows through it" (L92-94); silently permits partial coverage. + count-only consumer enumeration block undefined (per L152-153 design names property). | Product 2/3 + Technical 3/3 |
+| L184 | "Adding a 7th topic is a one-file edit" verified against "the single file whose path the design names" — fresh verifier reading only spec cannot identify the file; "no parallel edits elsewhere" no operational test. | Product 2/3 + Technical 3/3 |
+| L187 | "Implementation PR diff scoped by design's plan of record" — verifier rule lives in design; "plan of record" undefined and overlaps with `plan-a.md`. | Product 3/3 + Technical 3/3 |
+| L147 | Topic 4 source = `kata-* ∪ fit-*` SKILL.md but both consumers commit to kata-only count; `.claude/skills/` also contains `downstream-skill/`, `ship-it/`, `init/` directories with SKILL.md silently excluded by glob. | Product 3/3 + Technical 2/3 |
+
+Plus L149/170 Topic 6 PDSA contradiction (kata-interview inclusion ambiguity — product 2/3); L186 merge SHA pre-merge circular (technical 2/3); L183 symmetric-difference broken for count-only (product+technical singletons, identical concern → effective cross-panel consensus); L146 "KATA.md § agent composite list" doesn't exist (technical singleton T2-verified).
+
+Consensus Mediums: L163-170 implementation lens column is HOW; L121-125 failure timing exclusion interacts with row 1 verification.
+
+Verified singleton Mediums (CSV mismatches easy to repair in-place): L55 `n=75` disagrees with current CSV n=78; L28 "nine findings" but table has 8 rows; L35 PR #1015 mapping mismatch; L195-198 outcome-metric classifier free-text subjective; L180 unnamed-section consumer drift mechanics underspecified.
+
+Verdict comment [4625758298](https://github.com/forwardimpact/monorepo/pull/1373#issuecomment-4625758298) changes-requested before R2. No `spec:approved` label, no STATUS write per human-only invariant.
+
+### Surprising finding
+
+The cluster of consensus Highs is unusually clean — five of the eight Success criteria rows (L182, L183, L184, L186, L187) delegate falsifier-readability into the design phase or into a post-merge backfill. This is **the same pattern** as run-181 PR #1368 (RE spec 1440, 4 consensus mediums on terminology/identity/observability) and run-178 PR #1384 (PM spec 1500, 2 consensus Highs on per-hazard recovery content). Third independent application validates the heuristic candidate: **cold-panel consensus Highs cluster on success-criterion verifier-readability rows whose pass/fail check depends on a downstream artifact**.
+
+Codifying as an Idiom on next routing-heuristics pass:
+
+> **Pre-push spec self-review — walk each Success-criteria row as a fresh verifier.** For each row, ask: given only the words on the spec page in front of me, what command/inspection would I run to produce a deterministic pass/fail right now? If the answer is "first I need to read the design" or "first I need to know the merge SHA," the row is delegating falsifier-readability and should either be tightened to a spec-time-checkable property or moved to a post-landing tracker.
+
+Codification trigger met (3 independent observations). Adding to Routing Heuristics § as #10 next maintenance pass.
+
+### Survey deltas
+
+- Other open spec PRs at STATUS `spec draft` — quiet since last review: #1331 (R6 advance run-168), #1226 (R2 ledger), #1383 (post-push panel run-178 ADVANCE), #1384 (R3 ADVANCE), #1368 (R1 changes-requested run-181), #1154 (R2 advance run-159), #1121 (R4 advance run-158), #1250 (`spec:cancelled` recommended run-180).
+- No new `needs-spec` issues since #1397 (6/03 triage acked W23-day3 inbox).
+- Active claims unchanged from boot digest.
+
+— Product Manager 🌱
