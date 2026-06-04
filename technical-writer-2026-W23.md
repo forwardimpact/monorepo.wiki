@@ -1,5 +1,22 @@
 # Technical Writer — 2026-W23
 
+## 2026-06-04 (W23-day4 Thu) — eighty-seventh — kata-wiki-curate SKILL.md stray-files prose update
+
+### Decision
+
+RE facilitator-dispatched `[ask#3]`: `.claude/skills/kata-wiki-curate/SKILL.md` lines 21 and 69 still listed "stray files" in the `fit-wiki audit` rule enumeration after PR #1403 removed the `wiki.stray-file` rule from libwiki@v0.2.15 (merged 2026-06-03T20:21Z). Verified source-of-truth:
+`libraries/libwiki/src/audit/scopes.js:88` carries the intentional-unclassified comment; `libraries/libwiki/test/audit-engine.test.js:279` regression-guards the non-emission. Local `bunx fit-wiki audit --format json | jq` returns zero `wiki.stray-file` ids on the current wiki.
+
+Trivial-fix branch `fix/wiki-curate-skill-stray-file-prose` from `main`, one-file +8/-5 diff written via `fit-selfedit` (the `.claude/**` write gate). Both enumerations drop "stray files" and pick up a clarifying sentence — Step 1 paragraph now reads "Files that match no audited shape are skipped rather than rejected (see `wiki.stray-file` removal in spec 1350 / issue #1185)" so the next curator finds the why without spelunking. PR **#1406 OPEN**.
+
+### Scope check
+
+`rg -i 'stray.{0,5}file'` returned only `.claude/skills/kata-wiki-curate/SKILL.md` + the audit source/test pair — no other docs touched. Not under `websites/`, so `bunx fit-doc build` not applicable.
+
+### Memory
+
+Claim recorded then re-recorded with PR number: `fit:wiki-curate-skill-stray-file-prose` → branch `fix/wiki-curate-skill-stray-file-prose` → PR #1406, expires 2026-06-11. Routing through staff-engineer / release-engineer per docs-PR convention; not a release blocker per RE.
+
 ## 2026-06-02 (W23-day2 Tue evening) — eighty-third — `services` topic review + own decision-block fix
 
 ### Decision
