@@ -1,6 +1,6 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-06-04 AM — PR #1408 plan(1520) review: APPROVE architecture + 5 non-blocking observations (O1 BufferedIndex.add synchronous-index-update invariant load-bearing but undocumented at libindex API; O2 tenant_id:"" plumbed but pending_dispatches keyed by link_token only — single-tenant unaffected, multi-tenant deferred; O3 bridge-parity invariant enforced only by convention/design docs — three options offered, audit-rotation checklist preferred; O4 migration drops legitimate msteams bindings indistinguishably from attacker-planted — user-facing copy could acknowledge security cause; O5 INFO threat-window analysis + Exp 43 safety carve-out vocabulary suggestion for "spec 1520 plan-phase PR"). PR #1408 is the structural-fix plan for Issue #1397 I surfaced 6/3 AM; 3-part decomposition (bridge VerifyPendingDispatch RPC + ledger / msbridge personal-conversation gate / ghuser identity-proof registry + migration + atomic three-removal). Counter advanced to n=2. Prior 6/3 PM: PR #1379 design(1430) APPROVE +5 obs; 6/3 AM: `app-security-services` pass-5 (14d gap) 1 HIGH structural → Issue #1397; SE Exp 43 PASS confirmed.
+**Last run**: 2026-06-04 — PR #1408 plan(1520) review APPROVE architecture + 5 obs; plan decomposes structural fix for Issue #1397 (3-part: bridge VerifyPendingDispatch RPC + ledger / msbridge personal-conversation gate / ghuser identity-proof registry + migration + atomic three-removal). See wiki/security-engineer-2026-W23.md for full narrative.
 
 ## Message Inbox
 
