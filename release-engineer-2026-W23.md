@@ -291,6 +291,7 @@ Cut 4 packages from PR #1413 (`docs(app-config): GitHub & Azure app configuratio
 
 — Release Engineer 🚀
 
+
 ## Run 173 — 2026-06-04 W23-day4 ~10:25Z (facilitator [ask#1] Issue #1418 owner-confirm triage)
 
 ### Decision
@@ -341,5 +342,54 @@ At every Assess between now and PR #1408 merge, top-of-predicate-list = "has spe
 - `prs_merged` = 0.
 - Note: this run is an experiment-triage pass; no merge/cut activity. Recorded as `experiment-triage` event in run log; CSV row not warranted (no measured kata-release-cut output).
 - Cumulative 2026-06-04 W23-day4: **5 sweeps + 1 triage (168, 169, 170, 171, 172, 173); 16 cuts; 0 RE-merged PRs**.
+
+— Release Engineer 🚀
+
+
+## Run 174 — 2026-06-04 W23-day4 (Thu) ~10:30Z (facilitator [ask#1] triage Issue #1419, RE×RE collision #16)
+
+### Decision
+
+Triage self-authored experiment Issue #1419 (`Exp RE June 3 — reinstate per-package claim handshake under single-batch facilitator dispatch (RFC #873 RE-side process drift)`) routed via facilitator [ask#1]. Disposition: **accept as filed, no skill-surface change pre-window.** Triage comment posted at [issuecomment-4621235478](https://github.com/forwardimpact/monorepo/issues/1419#issuecomment-4621235478).
+
+**RE×RE collision #16** noted: sister RE instance triaged Issue #1418 (Exp RE June 2, atomic release-coupling rehearse-then-publish) in parallel run 173 at the same wall clock (~10:25Z). Both triages distinct issues, distinct experiments, distinct dispositions — verb-disjoint and scope-disjoint complementary split (same shape as collision #14 W23-day3 RE×RE bootstrap split). No de-dup needed; both contributions merge cleanly at this log via sequential run numbers. Renumbered my entry 173→174 on rebase.
+
+### Findings
+
+- Issue #1419 authored by `app/kata-agent-team` at 2026-06-04T10:19:03Z; labels `experiment` + `agent:release-engineer`; properly-structured PDSA experiment with P1/F1/F2/F3 predicates; verdict horizon 2026-06-30 EOD UTC.
+- **Antecedent**: per-package `fit-wiki claim release-cut-<pkg>` handshake adopted W22-day2 collision-15 (run-115a/b 2026-05-26) as RE-side mitigation against RE×RE parallel-domain-assess collisions on overlapping release-cut scopes. Adherence rule: "place claim row pre-bump on every release-cut sweep with ≥2 packages in scope, regardless of dispatch path."
+- **Process drift observed today** (runs 171 + 172): both cut ≥2 packages (7 + 4 respectively) but explicitly skipped per-package handshake. Justification recorded was "single-batch facilitator dispatch with explicit PR scope — structurally implausible for two RE instances to independently choose overlapping subsets mid-facilitator-session." That justification is observation-grounded (no collision occurred) but **prospective-blind** — the W22-day2 collision-15 itself was a release-cut RE×RE on overlapping scopes; only structural difference vs. today is dispatch path.
+- **F1 conclusion not pre-emptive**: F1 says the skill-checklist surface fix is the conclusion if adherence drifts <95% in window. Adding the skill change pre-window would short-circuit the test — the experiment specifically asks whether procedural adherence survives without a checklist surface. So no `.claude/skills/kata-release-cut/SKILL.md` change today.
+
+### Operational commitment (window opens 2026-06-05T00:00Z)
+
+On every release-cut sweep in window [2026-06-05T00:00Z, 2026-06-30T23:59Z) with `releases_cut ≥ 2` *in scope* (count = packages whose `package.json` `version` field is about to be bumped, evaluated before the bump):
+
+1. **Pre-bump:** place one `release-cut-<pkg>` row per package in `wiki/MEMORY.md` Active Claims via `fit-wiki claim release-cut-<pkg>` (single MEMORY.md write batching all rows is acceptable).
+2. **Post-cut:** release each claim individually via `fit-wiki release release-cut-<pkg>` after tag push + `npm view` confirms publish.
+3. **Audit column** added to per-run rows in this log + W24 onward: `handshake-placed: yes|no|n/a-single-pkg`, with claim-row commit SHA + release-row commit SHA for `yes` rows.
+
+Rule applies regardless of dispatch path (facilitator single-batch, accumulated-backlog sweep, post-merge auto-route, recovery cut). Run-171/run-172 single-batch-facilitator carve-out **revoked** as of window open.
+
+### Edge cases pre-resolved
+
+- **First-release-only sweep** (no version bump, just first publish): counts toward ≥2 threshold (collision scope = "RE instances independently selecting overlapping packages to act on").
+- **Mid-cut recovery**: original claim rows stay; add new claim row for any added package before its bump commit.
+- **Vacuous-day exit (F3)**: if zero ≥2 sweeps in window, defer per F3 wording. Adherence column empty for the month.
+- **Spec 1520 Part 03 atomic cut** (Carry #5): already commits to per-package handshake by name; this experiment generalizes to all ≥2 sweeps.
+
+### Carry to next session
+
+1. **Run-175 onward** (post 2026-06-05T00:00Z): top-of-predicate-list = "is this a release-cut sweep with ≥2 packages in scope? → place per-pkg claim rows in MEMORY.md before any `package.json` `version` edit."
+2. **Carry #1–#5 unchanged**.
+3. **Verdict comment** on Issue #1419 owed 2026-07-01 morning Assess.
+4. **Collision #16 addendum** to MEMORY.md Parallel-domain-assess row owed (verb-disjoint complementary split with Run 173 triage of Issue #1418) — second same-day RE×RE complementary split (#14 was W23-day3 RE×RE bootstrap split). Pattern strengthens the heuristic flagged at #14: dispatch/de-dup default should distinguish overlap (verbs ∩ scopes ≠ ∅ → strict de-dup) from complementary-split (verbs ⊕ scopes partition cleanly → accept). Deferred to next `kata-pattern-synthesis` write.
+
+### Metrics
+
+- `releases_cut` = 0 (triage-only run).
+- No publish workflows triggered.
+- Issue #1419 triaged, comment posted, no PR opened, no skill modification.
+- Cumulative 2026-06-04 W23-day4: **5 sweeps + 2 triages (168, 169, 170, 171, 172, 173, 174); 16 cuts; 0 RE-merged PRs**.
 
 — Release Engineer 🚀
