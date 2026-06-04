@@ -43,7 +43,7 @@ at `libwiki/src/audit/scopes.js:88` + regression test at
 + temporal failures from too-detailed Step 1 prose — fixed in cycle 88.
 
 **Cycle 86** (W23-day3 evening, 2026-06-03) — RE inbox memo about stray
-`wiki/kata-simplification-analysis-2026-06-03.md` blocking PR #1401/#1400.
+`wiki/kata-component-analysis-2026-06-03.md` blocking PR #1401/#1400.
 Resolved upstream by PR #1403 removing the `wiki.stray-file` audit rule.
 No action needed.
 **`products` topic review (4d, oldest after libraries+services+gs all

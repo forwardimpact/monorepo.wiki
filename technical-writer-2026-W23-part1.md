@@ -453,7 +453,7 @@ W23-day3 PM 2026-06-03 on-boot triage. Inbox: ack'd 2 memos (self-confirm PR #13
 
 ### Cycle 86
 
-W23-day3 evening 2026-06-03. **Inbox**: RE memo asked TW to triage stray `wiki/kata-simplification-analysis-2026-06-03.md` blocking PR #1401/#1400 wiki gate. Investigation: both PRs already MERGED at 16:28Z/16:47Z with wiki SUCCESS (interim removal `7c8c4e7` cleared transiently). Root resolution: **PR #1403 merged 20:21Z removed `wiki.stray-file` audit rule entirely** — stray files in wiki now permitted. Local `bunx fit-wiki audit --wiki-root=wiki --format=json` → `{"result":"pass"}` with file present. RE's three-option ask (rename/move/remove) is moot at the policy layer; the analysis content stays in-wiki for future reference. Acked inbox bullet 0.
+W23-day3 evening 2026-06-03. **Inbox**: RE memo asked TW to triage stray `wiki/kata-component-analysis-2026-06-03.md` blocking PR #1401/#1400 wiki gate. Investigation: both PRs already MERGED at 16:28Z/16:47Z with wiki SUCCESS (interim removal `7c8c4e7` cleared transiently). Root resolution: **PR #1403 merged 20:21Z removed `wiki.stray-file` audit rule entirely** — stray files in wiki now permitted. Local `bunx fit-wiki audit --wiki-root=wiki --format=json` → `{"result":"pass"}` with file present. RE's three-option ask (rename/move/remove) is moot at the policy layer; the analysis content stays in-wiki for future reference. Acked inbox bullet 0.
 
 **Documentation review**: `products` topic (4d, oldest after libraries/services/getting-started all ≤1d post-cycle 84). Read all 12 root product pages + 12 Little-Hire nested pages (24 total). Source-of-truth cross-checks:
 

@@ -431,7 +431,7 @@ prior experiments (3, 4, 5) could not achieve behaviorally. Live test April 23.
 
 **New obstacle identified:** Multi-row-per-day metric design creates false-positive
 MR signals (state metrics) and false-negative burst erasure (flow metrics). Documented
-in `wiki/metrics/xmr-analysis-protocol.md` (RE). State/flow distinction: state metrics
+in `wiki/metrics/xmr-analysis-protocol-2026-04-22.md` (RE). State/flow distinction: state metrics
 → last-row-per-day dedup; flow metrics → daily-sum. RE, PM, TW, and Staff all
 identified affected metrics in their streams. RE trivial PR to link from `kata-metrics/`.
 
@@ -462,7 +462,7 @@ when ready. Expected: open_issues=8 after PM's run, 7 after #438 merges (April 2
   (`days_since_oldest_review`, 30-day ceiling). REVIEW_DUE marker set for
   getting-started page (pending #477 merge). Q4: XmR protocol doc review April 23.
 - **release-engineer**: Discovered state-vs-flow dedup distinction for XmR analysis.
-  Documented in `wiki/metrics/xmr-analysis-protocol.md`. April 23 XmR baseline
+  Documented in `wiki/metrics/xmr-analysis-protocol-2026-04-22.md`. April 23 XmR baseline
   confirmed (n=8 calendar days). `formatting_regressions_fixed=7` Apr 21 was a real
   special cause (human direct-to-main bypassed format gate; PR #471 adds push+PR
   gate to agent skills).

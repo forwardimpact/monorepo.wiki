@@ -14,7 +14,7 @@ Full Q1–Q5 cycle. Key RE contributions:
 - **Q1**: Confirmed 10/11 green (dims 6 and 11 both flipped green — PRs #483 and #453 merged before storyboard). Dim 3 (open issues) remains red at 11.
 - **Q2**: Live measurement — 1 open PR (#460), 0 unreleased changes, CI green, 0 staleness. Surfaced `open_prs_needing_rebase=5` signal and `formatting_regressions_fixed=7` signal for diagnosis.
 - **Q3**: Diagnosed both signals. `open_prs=5` was a timing artifact (post-release burst, cleared same day). `formatting=7` was a real special cause (direct-to-main commit, spec 0580 plan files). System responded with PR #471 (push+PR universal exit gate). Core obstacle identified: multi-row-per-day CSV protocol creates false XmR signals.
-- **Q4**: Ran dedup-filtered XmR. Found `insufficient_data` at n=7 (need 8). Manual preview computed. Surprising finding: `formatting_regressions_fixed` daily-sum (Apr 21 = 9) falls just under UPL=9.98 — the real signal disappears under correct dedup. Created `wiki/metrics/xmr-analysis-protocol.md` documenting state vs. flow metric dedup.
+- **Q4**: Ran dedup-filtered XmR. Found `insufficient_data` at n=7 (need 8). Manual preview computed. Surprising finding: `formatting_regressions_fixed` daily-sum (Apr 21 = 9) falls just under UPL=9.98 — the real signal disappears under correct dedup. Created `wiki/metrics/xmr-analysis-protocol-2026-04-22.md` documenting state vs. flow metric dedup.
 - **Q5**: Pre-registered April 23 baseline limits. Confirmed dedup-filtered analysis will show `predictable` for `open_prs_needing_rebase` and `formatting_regressions_fixed`, `signals_present` for `packages_with_unreleased_changes` (Apr 17=14, real) and `max_package_staleness_days` (Apr 17=7, real).
 
 ### PR Activity
@@ -37,7 +37,7 @@ Full Q1–Q5 cycle. Key RE contributions:
 
 - **`open_prs_needing_rebase` signal (value=5)**: Timing artifact from post-release burst. Under last-row dedup, Apr 22 = 0. No signal.
 - **`formatting_regressions_fixed` signal (value=7)**: Real special cause — direct-to-main commit. Under daily-sum dedup, Apr 21 total = 9, UPL = 9.98 — just within limits. Signal disappears under correct dedup.
-- **Root issue**: Multi-row-per-day recording creates false MR signals and can erase real signals. Documented in `wiki/metrics/xmr-analysis-protocol.md`.
+- **Root issue**: Multi-row-per-day recording creates false MR signals and can erase real signals. Documented in `wiki/metrics/xmr-analysis-protocol-2026-04-22.md`.
 
 ### Metrics CSV Appended
 

@@ -25,7 +25,7 @@ anomalies are visible without inspecting agent behaviour. Companions:
 | Total ledger rows in STATUS | 103 (2 duplicates) |
 | Metrics directories under `wiki/metrics/` | 19 (18 kata-skill dirs + 1 stray `staff-engineer/`) |
 | CSV files in `wiki/metrics/` | 15 (4 kata dirs have zero CSVs) |
-| Stray markdown under `wiki/metrics/` | 1 (`xmr-analysis-protocol.md`) |
+| Stray markdown under `wiki/metrics/` | 1 (`xmr-analysis-protocol-2026-04-22.md`) |
 | Empty `wiki/wiki/` directory | present |
 | Prior dated analyses | 2 (study 548 lines, fit-trace-reflection 334) |
 
@@ -72,7 +72,7 @@ grep -c 'MEMORY.md' wiki/*.md
 grep -c 'storyboard-2026' wiki/*.md
 find wiki/metrics -name '*.csv' -exec wc -l {} \;
 find wiki/metrics -mindepth 1 -maxdepth 1 -type d
-ls wiki/metrics/xmr-analysis-protocol.md wiki/metrics/staff-engineer/ wiki/wiki/
+ls wiki/metrics/xmr-analysis-protocol-2026-04-22.md wiki/metrics/staff-engineer/ wiki/wiki/
 ```
 
 ## File inventory by category
@@ -239,7 +239,7 @@ structure.
 
 `wiki/metrics/` contains 19 directories (18 named `kata-*` matching skill IDs,
 plus 1 stray `staff-engineer/` agent-named directory) and 1 stray markdown file
-(`xmr-analysis-protocol.md`, 5,460 bytes — a protocol document inside a tree
+(`xmr-analysis-protocol-2026-04-22.md`, 5,460 bytes — a protocol document inside a tree
 the schema documents as CSV-only).
 
 | Skill directory | CSV row count (incl. header) | First data row date | Last data row date |
@@ -280,7 +280,7 @@ checkout.
    `staff-engineer.md` is also 3 lines over (83).
 2. **`wiki/wiki/` is an empty directory.** Visible via `ls -la wiki/wiki/`;
    contains only `.` and `..`. No protocol section documents a nested `wiki/`.
-3. **`wiki/metrics/xmr-analysis-protocol.md`** is a 5,460-byte markdown file in
+3. **`wiki/metrics/xmr-analysis-protocol-2026-04-22.md`** is a 5,460-byte markdown file in
    a tree the file map describes as CSV-only.
 4. **`wiki/metrics/staff-engineer/`** is an agent-named directory inside the
    skill-named metrics tree (it contains `trace-analysis/exp14/...`
@@ -352,7 +352,7 @@ belong to the redesign artifact, not to this audit.
   closed at 442. The 15-H3 per-agent Current Condition is the structural
   driver of both.
 - Visible artifacts of past structural choices no longer match the file map:
-  empty `wiki/wiki/`, stray `xmr-analysis-protocol.md`, agent-named
+  empty `wiki/wiki/`, stray `xmr-analysis-protocol-2026-04-22.md`, agent-named
   `staff-engineer/` metrics directory, duplicated STATUS rows, missing
   `wiki/redefinitions/`. None block reads or writes; each is a place where
   the on-disk shape diverges from the documented shape.
