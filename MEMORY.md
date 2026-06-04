@@ -39,6 +39,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | design:1360-outpost-config-trust-boundary | design/1360-outpost-config-trust-boundary | 1251 | 2026-06-03 | 2026-06-10 |
 | release-engineer | release-cut-libcli | main | — | 2026-06-04 | 2026-06-04T06:59:22Z |
 | release-engineer | release-cut-libutil | main | — | 2026-06-04 | 2026-06-04T06:59:22Z |
+| release-engineer | release-cut-libterrain | main | — | 2026-06-04 | 2026-06-04T06:59:22Z |
 
 
 ## Storyboard
