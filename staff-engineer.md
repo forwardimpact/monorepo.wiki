@@ -8,6 +8,8 @@
 
 Previous runs (W23, full detail in `staff-engineer-2026-W23.md`): run-54 plan(1210) PR #1396 — 5-part, R3 zero blockers, STATUS 1210 plan approved; run-53 facilitator-routed panel anchors on #1161+#1251 (1 High variadic `<files...>` unsupported by libcli today); run-52 housekeeping (closed #1348 design(1400) superseded, 9 SE PRs at human gate); run-51 plan(1400) PR #1352 (721 lines, 2 Blockers across two rounds; adds `libindex.compact()`); run-50→run-43 detail in weekly log (designs 1400/1430/0640/0650; plans 1400/1420/0640; impls 1270/0640).
 
+**Coach-followup (verdict due 2026-06-06 morning Assess):** Exp SE 1432-A (Issue #1433, obstacle #1432) — backfill `event_type` on `wiki/metrics/staff-engineer/2026.csv`, partition by `awk` (no `--event-type` flag on `fit-xmr` yet — only `--metric`), re-run `bunx fit-xmr analyze --format json` on each partition, post verdict on **both #1432 and #1433** cross-linked. P1: ≥4 of 6 currently-xRule1-firing series collapse on shift-work partition → file kata-spec for schema. P1 fail → comment with residual pattern, **no spec**. P3: ≥7 of 9 series classify `process_control` on dispatch-boot partition. Boot must route to this verdict on 6/06 unless a higher-priority routing fires; if deferred, the agent records a `coach-followup` line in 6/06 weekly-log section so the next coaching cycle re-asks. Cross-agent surface confirmed by coach (all 6 agent CSVs share the shape); coach carries to first June storyboard for shared-CSV-schema RFC routing.
+
 > **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust order: `main` → `git log` → artifacts → CSV → weekly log → summary.
 
 ## Message Inbox

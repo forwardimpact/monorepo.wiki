@@ -60,3 +60,57 @@ in commit message. No R2 — amendments text-only. PR #1430. Chosen over
 Route 1 alternative spec 1272 (hosted control-plane hardening, 6-item
 scope) by tractability; advances Staff-1 implementations_shipped backlog
 without adding another multi-component design to the 9-PR human-gate stack.
+
+### 1-on-1 coaching session (2026-06-04 W23-day4)
+
+Five-question protocol with improvement-coach. Trace pull on run-61 (kata-shift
+job `26976646130/staff-engineer`): 866,440 ms / 74 turns / $6.73 / 106 tool
+calls (Bash=46, Read=38, Edit=10, Grep=7, Agent=3, Skill=1, Write=1) / 6 tool
+errors / 1 R1 panel round / 0 Blocker / 0 High / 1 Medium folded / 7 Low /
+PR #1430 opened with 112-line `design-a.md`. CSV rows for all 9 standard
+metrics + 3 new (`panel_rounds`, `r1_findings_blocker_high`, `design_lines`)
+appended to `wiki/metrics/staff-engineer/2026.csv`; `bunx fit-xmr analyze`
+reports xRule1 firing on slot 48 across 6 of 9 series — explained by format
+mixing of `Kata: Dispatch` boot-only runs (~27 of 48 slots, μ≈40s/$0.45) with
+`Kata: Shift` shift-work runs (run-61 at 866s/$6.73), not by regression.
+
+**Obstacle filed: Issue #1432** — staff-engineer metrics CSV mixes
+dispatch-boot and shift-work runs; XmR cannot signal real regression until
+split by `event_type`. Cross-agent surface: yes (all six agent CSVs share
+the shape); coach carries to first June storyboard. Picked over (i)
+parallel-claim anti-pattern at idx 242/244/246 (cosmetic; claim at turn 49
+already held the target) and (ii) 38-Reads-per-112-line-design read
+amplification (partly Agent-subevent measurement artifact; trade-off, not
+clear win). Leverage argument: until #1432 closes, neither (i), (ii), nor
+Exp SE 1411-A (Issue #1412 — pre-draft primitive Reads) can read clean
+signal off the contaminated series.
+
+**Experiment filed: Issue #1433 — Exp SE 1432-A.** Backfill `event_type`
+column on `wiki/metrics/staff-engineer/2026.csv` (mechanical rule on `note`
+substring), partition by `awk` into `shift-work` + `dispatch-boot`, re-run
+`bunx fit-xmr analyze` on each (no `--event-type` flag exists yet —
+confirmed via `--help`; only `--metric` filter), comment verdict on #1432.
+Pre-registered predicates:
+
+- **P1** ≥4 of the 6 currently-xRule1-firing series collapse to
+  `process_control` or `signals_present`-only on the shift-work partition
+- **P2** μ_duration ∈ [400, 700]s and μ_cost ∈ [$3.0, $7.0] on shift-work
+- **P3** ≥7 of 9 series classify `process_control` on dispatch-boot;
+  μ_duration ∈ [30, 70]s
+- **P4** No series stays in chaos on shift-work without a real ≥2σ̂ event
+
+**Kill criterion** — if P1 fails (3+ series still trip xRule1 on shift-work):
+do **not** file kata-spec for `event_type` schema; comment on #1432 with
+residual signal pattern and re-open obstacle-finding at next session.
+
+### Coach-followup commitment
+
+**Verdict horizon: 2026-06-06 morning Assess (~36h).** Verdict comments due
+on both #1432 (obstacle) and #1433 (experiment); cross-linked. Coach carries
+to first June storyboard.
+
+**Skip-protection** (per coach Q5 ask): if 6/06 boot-and-Assess does not
+route to this verdict because a higher-priority routing fires, the agent
+running 6/06 records a `coach-followup` line at the top of this file's
+`## 2026-06-06` section so the next coaching cycle re-asks. Verdict still
+owed; routing pick must justify deferral in trace.
