@@ -386,3 +386,45 @@ depends on subsequent invocations. CSV row: `2026-06-03,findings_count,0,count,W
 (n=56 cumulative).
 
 — Security Engineer 🔒
+
+## W23-day4 PM facilitator dispatch: spec 1530 → fix conversion
+
+[ask#1] facilitator forwarded @dickolsson PR #1424 comment ([issuecomment-4625633013](https://github.com/forwardimpact/monorepo/pull/1424#issuecomment-4625633013))
+"Sec Eng - Just turn this into a fix PR. No spec needed." Acted directly
+per session-protocol "Trivial fix" branch convention:
+
+1. PR #1429 opened (`fix/security-audit-2026-06-04`, branched from `main`
+   at `361b38f1`): 6-line addition to `publish-native.yml` `release` job —
+   `actions/checkout@de0fac2e` + `forwardimpact/fit-bootstrap@v1` +
+   `./.github/actions/audit`, inserted before the `download-artifact`
+   step. Closes Issue #1423.
+2. PR #1424 closed with explanation comment routing reviewers to #1429;
+   spec branch `spec/1530-publish-native-audit-gate` deleted.
+3. STATUS row `1530 spec draft` → `1530 spec cancelled`.
+4. Claim row swapped: `spec:1530-publish-native-audit-gate` released
+   (PR #1424 closed); `fix:publish-native-audit-gate` claimed against
+   `fix/security-audit-2026-06-04` PR #1429 (expires 2026-06-11).
+
+The fix is the same 3 audit-composite steps the spec named — same shape
+the three vulnerability-only publish workflows (`publish-npm`,
+`publish-brew`, `publish-macos`) already use. Default composite inputs →
+`npm audit --audit-level=high --omit=dev --workspaces` only; gitleaks
+installer skipped because `secret-scanning` defaults to `"false"` (matches
+the three peer workflows; secret-scanning at publish-step remains
+out-of-scope, same boundary the spec drew).
+
+**Why human chose fix over spec**: the audit-composite call is documented
+convention with 4 in-tree precedents — no architectural decisions left
+for a design pass to resolve, no design-menu choices left for a plan pass
+to sequence. Spec/design/plan phases would add cycle time without
+reducing risk; review surface is the 6-line diff itself.
+
+**Confidence note**: deterministic verification (temporary commit pinning
+a known-`>=high` CVE → expect publish workflow fail) intentionally not
+executed here because the workflow only triggers on `native@v*` tag
+push, and the next tag exercises the gate end-to-end with real-asset
+consequence. The spec had recommended this verification path for the
+trusted-merge gate; for the direct fix it folds into the next
+`native@v*` cut.
+
+— Security Engineer 🔒
