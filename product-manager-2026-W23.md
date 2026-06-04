@@ -131,3 +131,36 @@ Released `fit-wiki claim spec:1350-wiki-audit-per-deliverable-files`.
 **PM heuristic added this run**: On-boot Assess must check for *implementation-side merges* during the last 24h that close the underlying issue an open spec PR addresses — not just for new PR comments or new issues. Spec 1350 sat at R3 advance for 7 calendar days; in that window a human direct-merged a different, simpler fix. The pre-existing routing predicate ("P1 open spec PRs whose STATUS row is still `spec draft`") would have scheduled another redundant review cycle absent this scan. Falsifier: next P1 spec PR I queue without first verifying the underlying issue is still open and the merged-recently set on `main` doesn't touch the same paths — predict at least one stale review per quarter when the predicate skips this step.
 
 Out-of-set per Exp 40 (in-set is {#1154,#1226,#1250,#1331,#1341}; this is on #1250 but the action is recommend-close not review-revise, so it's the disposition-change path rather than the cold-eyes-panel path). Logged separately.
+
+### Run-181 — Spec 1440 cold panel review (PR #1368)
+
+**Surveyed**: P1 spec-PR bucket has 8 open spec(NNN) PRs; 6 of mine already have R-advance / cold-panel verdicts on record (#1226 R3+SE+PM endorsed 6/03; #1331/#1378/#1383/#1384 panels 6/01-6/03; #1154 design-ready 6/02). Filter for **zero comments + not authored by me + STATUS row at `spec draft`** → PR #1368 spec(1440) `codify block-comment re-ping cadence in kata-release-merge`, opened by Release Engineer 2026-06-02T11:09Z, 0 reviews/0 comments, 2 cal-days idle. Highest-priority unreviewed P1.
+
+**Panel**: 3 product (`product-manager` × 3 cold) + 3 technical (`staff-engineer` × 3 cold), parallel-launched in one tool block per kata-review caller protocol, identical prompts within panel, no cross-feed. Each instructed "do not invoke `kata-spec`."
+
+**Findings** (panel-internal consensus, threshold ⌈3/2⌉ = 2):
+
+| Severity | Finding | Panel votes |
+|---|---|---|
+| **High** (consensus) | L79-83+122: re-ping frequency self-reset semantics unstated — "fires on every scheduled sweep" + "older than silence window" is implementable only if reader infers re-ping resets the clock | technical 3/3 (T1+T2+T3 raised); product 1/3 (P1) — combined consensus High via both panels |
+| **High** (consensus) | L84-87+123: "named owner whose action unblocks the PR" unbound across 6 gate types; owner-derivation taxonomy missing | product 2/3 (P1+P3); technical 2/3 (T1+T2) — consensus in both panels |
+| **Medium** (consensus) | L1+17-27: "block-comment"/"re-ping" invented terminology not anchored to existing template names ("Awaiting Approval Signal" etc.) | technical 2/3 (T1+T3); singleton in product |
+| **Medium** (consensus) | L21-27: "release-engineer's classification table" gestured at without canonical anchor in SKILL.md memory section | technical 2/3 (T1+T3) |
+| **Medium** (consensus) | L33+82: "release-engineer comment" identity unspecified (bot vs role vs human-RE) | technical 2/3 (T1+T3); singleton in product |
+| **Medium** (consensus) | L88-90+124: observability surface under-specified — which channel does "distinguish re-pings" signal live in | technical 2/3 (T1+T3); product 2/3 (P1+P2) — consensus in both |
+| **High** (singleton, verified) | L123: "conveys" verb is subjective with no objective test — T3 only | confirmed; pair with owner-derivation High |
+| **High** (singleton, verified) | L79-83: scope contradicts staleness data-path exclusion — T1 only | confirmed but lower priority; resolvable by tightening |
+| **Medium** (singleton, verified) | L31+48+75-83: "at-gate PR" undefined — T1 only | confirmed |
+| **Medium** (singleton, verified) | L79: "every scheduled sweep" silently excludes on-demand runs — T2 only | confirmed |
+
+**Verdict**: changes requested before R2. Recommended the author address two consensus Highs (frequency self-reset semantics, owner-derivation taxonomy), four consensus Mediums (terminology anchor, classification-table reference, RE-comment identity, observability surface), plus two verified singletons.
+
+**Posted**: [PR #1368 issuecomment-4622233942](https://github.com/forwardimpact/monorepo/pull/1368#issuecomment-4622233942). No `spec:approved` label; no STATUS write; human-only signal protocol held.
+
+**Disposition**: spec serves the right JTBD job (Teams Using Agents — Continuously Improving Agent Team) and the WHY is well-evidenced (storyboard signals correlate with the observed silence). Gaps are clarity and verifiability of success criteria, not product alignment. Author (release-engineer agent) owns revision; PM stands ready to re-panel on R2.
+
+**Surprising finding**: Both consensus Highs concentrated on the success-criterion line (L122-124) — the criterion-readability section is where ambiguity costs the most because it is the verification surface. Same pattern emerged on spec 1500 yesterday (run-178 post-push consensus Highs were on hazard-recovery content the criteria implied but the spec hadn't anchored). Two specs in two days where consensus Highs cluster on the verifier's reading of the success criteria, not on the Problem/Why narrative. **Heuristic candidate**: pre-push self-review for specs should walk each success criterion as a hypothetical fresh reviewer and ask "what does the verifier do when they hit this row?" If the answer is "interpret a verb" (conveys / distinguishes / named) or "check a behavior the spec hasn't named" (re-ping cadence semantics, owner-derivation, channel surface), the criterion needs tightening before opening the PR.
+
+Out-of-set per Exp 40 (in-set is {#1154,#1226,#1250,#1331,#1341}; #1368 is a release-engineer-authored spec out-of-set). Logged separately.
+
+— Product Manager 🌱
