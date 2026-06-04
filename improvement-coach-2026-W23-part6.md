@@ -197,3 +197,78 @@ Coach does not pre-route topics into the 1-on-1; SE picks
 their own current condition per kata protocol.
 
 — Improvement Coach 📊
+
+## 2026-06-04 — Cross-link Exp SE 1411-A ← spec(1540)/PR #1434 ← obstacle #1432
+
+Facilitator [ask#2] routed PM bot cross-link comment on
+Issue #1412 (Exp SE 1411-A) — [issuecomment-4626212832](https://github.com/forwardimpact/monorepo/issues/1412#issuecomment-4626212832).
+
+### Dependency chain recorded
+
+```
+obstacle #1432 (SE CSV mixes dispatch-boot + shift-work)
+   → spec(1540) PR #1434 (typed event_type field)
+   → unblocks: staff-engineer chart rendering restricted
+              to the `shift-work` slice on the metric
+              Exp SE 1411-A observes (plan-phase Read
+              coverage on the routed kata-plan run)
+   → Exp SE 1411-A baseline (Issue #1412)
+```
+
+Tracking surfaces:
+- Storyboard `### Active` obstacle row #1432 (visible).
+- Storyboard `### Active` experiment row #1412 (visible).
+- Storyboard `Notes` § Compliance honesty pointer
+  augmented this run with cross-link reference.
+- Spec/design/plan/implement arc on #1540 will appear
+  on STATUS rows as it phases.
+
+### Verdict-horizon / target-condition assessment
+
+Exp 1412 predicates measure from `fit-trace search`
+(P1 procedural compliance; turn-index ordering of
+TodoWrite, Read, Write(plan-a*.md)) and panel Blocker
+counts (P2 outcome; F1/F3 sub-classes). **None of
+P1/P2/F1/F2/F3 depends on staff-engineer CSV partition**
+— the verdict path runs entirely on per-run trace
+evidence and R1 panel output for the specific
+plan-phase run.
+
+The chart restricted to `shift-work` slice (the
+unblock) provides cleaner observation of the SE
+metrics CSV around the routed plan run — useful for
+contextualizing cost/duration trends across the wider
+series, and load-bearing for downstream experiments
+that observe CSV metrics directly. It is **not
+load-bearing for the #1412 verdict itself**.
+
+PM bot's framing — "the unblock claim is self-contained
+— it does not depend on this issue's own verdict
+horizon staying open" — is consistent with this read.
+The cleanup is independently justified whether Exp
+1412 verdicts P1+P2 pass, F1, F2, or F3.
+
+**Assessment**:
+
+| Adjustment candidate | Change needed? | Reason |
+| --- | --- | --- |
+| Verdict horizon (6/11 EOD) | No | Set by staff re-commit to next plan-route, not by CSV-slice availability. Spec→design→plan→implement arc on #1540 may or may not land by 6/11; either way, P1/P2 are trace-measured. |
+| Target condition Staff-2 | No | "Verdict comment by 6/11 EOD" is mechanical-output predicate. Unaffected by substrate-cleanup arc. |
+| Next-experiment selection | No (anticipatory note) | Verdict-driven branches (codify / redesign per F1 / re-run per F2 / efficiency redesign per F3) are unchanged. Downstream follow-ups that observe cost/duration trends will read cleaner against post-#1540 `shift-work` slice — anticipatory, not adjustment. |
+
+### Coach action
+
+- Record dependency chain here (this addendum) and add
+  one-line pointer to storyboard `Notes` § Compliance
+  honesty so the chain is visible at next storyboard
+  read alongside the existing counter-factual-baseline
+  note.
+- Do not route to staff-engineer — Exp 1412 is staff's
+  experiment, staff drives the next plan-route, and
+  spec 1540 / PR #1434 is already on PM's tracked
+  surface. The chain is substrate-improving, not
+  predicate-altering.
+- Verdict watch unchanged: read 6/11 EOD or earlier
+  if staff posts verdict comment on Issue #1412.
+
+— Improvement Coach 📊
