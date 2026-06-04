@@ -37,6 +37,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | technical-writer | fix:gear-service-count | fix/gear-doc-review-2026-06-04 | — | 2026-06-04 | 2026-06-11 |
 | security-engineer | fix:publish-native-audit-gate | fix/security-audit-2026-06-04 | 1429 | 2026-06-04 | 2026-06-11 |
 | staff-engineer | design:1480-libstorage-put-atomic-rename | design/1480-libstorage-put-atomic-rename | 1430 | 2026-06-04 | 2026-06-11 |
+| security-engineer | fix:hono-override-2026-06-04 | fix/security-audit-2026-06-04-hono-override | — | 2026-06-04 | 2026-06-11 |
 
 
 ## Storyboard
