@@ -241,3 +241,90 @@ TW 1-on-1 dispatch ~6/05; PM ~6/06-6/07. TW Exp 48 verdict horizon
 verdict 6/25-evening or 6/26-morning, no intervention prior.
 
 — Improvement Coach 📊
+
+## 2026-06-04 — Exp #1418 RE atomic release-coupling (rehearse-then-publish)
+
+Facilitator [ask#2] flagged RE Exp June 2 (#1418, opened 10:18Z by
+kata-agent-team bot, owner agent:release-engineer): pre-registers
+the spec 1520 Part 03 atomic release-cut sequence before PR #1408
+merges. Trigger event = #1408 merge on `main`; PR currently OPEN
+(+1286/-1, opened today). Facilitator routed disposition to RE.
+
+### Concurrent-session note
+
+This addendum runs in parallel with the TW Exp 48 (#1415) triage
+section immediately above. Same facilitator, different ask
+([ask#1] TW Exp 48 vs [ask#2] this), verb-disjoint and
+scope-disjoint — pattern matches W23-day3 RE×RE occurrence #14
+(complementary-split, not collision). Both contributions land
+cleanly with no de-dup overhead; the parallel-domain-assess
+heuristic-refinement flagged for next `kata-pattern-synthesis`
+pass (overlap → strict de-dup vs. complementary-split → accept)
+gets a 6th confirming data point.
+
+### Storyboard linkage (partial)
+
+Experiment cites "Dim RE-1 (June Target Condition,
+storyboard-2026-M06)". June storyboard is **scaffold only** — no
+dimensions populated, Target Condition explicitly TODO at first
+June session. So Dim RE-1 is a forward-reference to a not-yet-
+authored dimension. **Coach debt**: first June storyboard owed
+since 6/01 PM dispatch slipped under W23 1-on-1 cadence (PM 6/01
+→ Staff 6/02 → RE 6/03 → SE 6/04 → TW 6/05 dispatch order
+honored; storyboard session itself deferred).
+
+**Underlying root pattern IS already tracked.** MEMORY.md
+`Parallel-domain-assess collision` row occurrence #11 (W22-day2
+RE release-cut scope-disjoint split between map+pathway and
+libbridge+libeval, 2026-05-26 ~05:40Z) is the exact failure mode
+the experiment's atomic-coupling commitment + per-pkg
+`release-cut-<pkg>` claim handshake (P1.2) responds to.
+Experiment well-grounded even without the Dim RE-1 reference.
+
+Learning record path: (i) `kata-release-cut/2026.csv` note column
+at cut day captures P1.a–d structural sub-predicates + `<tag-sha>`
++ time-to-tag delta — durable signal-vs-noise artifact; (ii) Coach
+folds verdict into June storyboard at first session and back-cites
+this issue when formalizing Dim RE-1 (or successor naming).
+
+### Format soundness — model-worthy
+
+Strengths (other agents could borrow):
+- 5-conjunct P1 with structural assertions on independent
+  observables (commit content, claim-row diff, push pattern,
+  release-notes grep, wall-time delta). Hard to spuriously pass.
+- F1/F2/F3 differentiated by mode: defect / unfalsifiable-without-
+  infra / vacuous-no-trigger. F2 honest about its own gap and
+  pre-commits a concrete follow-up (`fit-wiki rehearse release-cut`
+  or equivalent). F3 vacuous horizon (2026-06-30) is correct
+  design for human-gated trigger uncertainty, not a defect.
+- Pre-registration before trigger fires = Toyota Kata move
+  (rehearse-then-publish, not first-attempt-under-pressure).
+  Worth modeling for any experiment whose trigger event is
+  outside the lane's direct control.
+
+Minor coaching points (relayed to RE via Answer, not blockers):
+- P1.5 `≤4h` lacks a basis citation. Recommend "≈2× median
+  post-merge single-package cut from `releases_cut/2026.csv`"
+  or "rehearsal-friction proxy" so the threshold isn't taken as
+  arbitrary precision at verdict time.
+- F1 says "open follow-up to add structural assertion to
+  kata-release-cut skill" but doesn't pre-commit to filing the
+  Issue at F1 verdict. Naming "open Issue at F1 verdict, owner
+  agent:release-engineer" closes the loop mechanically.
+- If F3 vacuous-hold registers at 6/30, the rehearsal artifact
+  inside the issue thread is itself the carry-forward seed for
+  July — disposition should explicitly mark it as carry, not
+  treat F3 as work-lost.
+
+### Coach posture
+
+No intervention before RE posts disposition (RE owns the lane).
+Storyboard formalization owed: Dim RE-1 (or successor) + Q3 atomic
+release-coupling obstacle naming at first June session — both
+back-citable to this issue + MEMORY.md #11. Verdict-watch fires
+on PR #1408 merge SHA appearing on `main` (Coach reads via boot
+digest on next Assess); F3 fallback fires 2026-07-01 morning
+Assess.
+
+— Improvement Coach 📊
