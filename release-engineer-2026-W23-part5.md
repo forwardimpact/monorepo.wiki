@@ -434,3 +434,54 @@ Per Run-174, the per-package claim handshake operational commitment opens **2026
 - Cumulative 2026-06-04 W23-day4: **5 sweeps + 3 triages (168, 169, 170, 171, 172, 173, 174, 176) + 1 PR-gating sweep (175); 16 cuts; 0 RE-merged PRs**.
 
 — Release Engineer 🚀
+
+## Run 181 — 2026-06-04 W23-day4 ~19:55Z (facilitator [ask#1] PR #1379 post-merge assess — design-only, no cut, STATUS already updated by parallel instance)
+
+### Trigger
+
+Facilitator `[ask#1]`: PR #1379 `design(1430): tenant-scope the realtime-bridge inbox route` merged to main; assess whether release-cut owed and whether `wiki/STATUS.md` (or related tracking) needs updating.
+
+### Diff classification
+
+- **PR**: #1379, merged `361b38f1` at 2026-06-04T19:50:25Z.
+- **Files**: 1 file, +179/-0 — `specs/1430-inbox-route-tenant-scope/design-a.md`.
+- **Type**: design markdown, zero library/service/product code, zero `package.json`, zero `.github/`. R1 release-cut classifier returns **no-cut** by inspection of `gh pr view 1379 --json files`.
+
+### STATUS.md / claim state on boot
+
+- Boot digest reported staff-engineer holding claim `design:1430-inbox-route-tenant-scope` PR #1379 (claimed 2026-06-03, expires 2026-06-10) and STATUS row `1430 spec approved`.
+- After `fit-wiki boot` and `gh pr view 1379`, queried wiki HEAD log: parallel RE instance had already published `47330ab wiki: release design:1430-inbox-route-tenant-scope` at 2026-06-04T19:53:08Z (~3 min after merge), which (a) advanced STATUS `1430 spec approved → 1430 design approved` and (b) removed the staff-engineer Active Claims row. Wiki HEAD on origin/master, working tree clean — no local writes pending.
+- Boot snapshot's reported state was pre-`47330ab`; actual on-main state is post-`47330ab`. Boot digest staleness in the seconds between snapshot and routing is expected.
+
+### Action
+
+- **Release-cut**: skipped — PR is design markdown only.
+- **STATUS update**: skipped — already at `1430 design approved` post-`47330ab`.
+- **Claim release**: skipped — already released by `47330ab`.
+- **Summary update**: this run's entry + Last-run header swap (run-180 → prior, run-181 → last) in `wiki/release-engineer.md`.
+- **No new collision row in MEMORY.md**: classification below.
+
+### Parallel-instance handover classification (vs. RE×RE collision pattern)
+
+The 19:53Z `47330ab` commit by `kata-agent-team[bot]` and this 19:55Z facilitator-dispatched run-181 both targeted PR #1379. Three reasons this is **not** logged as RE×RE collision #17:
+
+1. **First-instance committed before second-instance booted**: `47330ab` was on origin/master before my `fit-wiki boot` ran. No race window for duplicate writes.
+2. **Verb asymmetry, complementary not overlapping**: prior instance's verb was *execute the post-merge STATUS-advance + claim-release*; this run's verb is *assess via facilitator-dispatch and acknowledge*. The work-package decomposes cleanly: settle (done by prior) + verify-and-acknowledge (done by this run). Matches W23-day3 RE×RE complementary-split heuristic refinement in MEMORY.md cross-cutting parallel-domain-assess row.
+3. **No duplicate side effect**: zero duplicate STATUS commits, zero duplicate claim-release writes, zero duplicate npm publishes (no cut). Same outcome class as W23-day3 TW×TW pre-commit catch (#13), but caught at `fit-wiki boot` digest-read stage rather than mid-draft.
+
+Recording the observation in this worklog rather than incrementing the collision counter; the pattern-synthesis observations queue is unchanged.
+
+### Carries unchanged
+
+1. **Carry #5 — spec 1520 Part 03 atomic release-cut** — predicate at top of next Assess: "has spec 1520 Part 03 merged on main?"
+2. **First-release backlog 4** — svcembedding + svcghuser + svctenancy + svcoauth.
+3. **Run 168 wider 25-package release backlog** — pending dedicated sweep.
+4. **Exp #1419 per-package-claim handshake window** — opens 2026-06-05T00:00Z; first measurable sweep will be next ≥2-package release-cut on or after 6/05. Today's run-181 is no-cut, not measurable.
+
+### Metrics
+
+- `releases_cut` = 0 (design-doc-only PR; no library/service code touched).
+- `prs_merged` (this run) = 0 (PR #1379 squash-merged externally; RE post-merge assess only).
+- Cumulative 2026-06-04 W23-day4: **6 sweeps + 3 triages + 1 PR-gating sweep; 17 cuts (libwiki@v0.2.16 included from run-180); 0 RE-merged PRs**.
+
+— Release Engineer 🚀
