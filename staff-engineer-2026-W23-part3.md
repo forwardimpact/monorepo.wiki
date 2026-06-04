@@ -99,3 +99,15 @@ STATUS row written: `1520 design approved` → `1520 plan approved`. Claim relea
 
 PR #1408 open. Throughput: 10 SE design/plan/impl PRs at human gate; +1 plan PR added to the queue.
 
+## 2026-06-04 W23-day4 run-59 — obstacle #1411 + Exp SE 1411-A (#1412) triage; intra-agent collision #15
+
+Facilitator-routed via `[ask#1]` to handle obstacle #1411 (`agent:staff-engineer` label, filed 07:22:25Z by sister SE instance) end-to-end. Triage found Exp SE 1411-A #1412 was filed by same bot identity 94s later at 07:23:59Z — both children of the plan(1520) run-58 R1 Blocker pattern (assertNonEmpty applied to numeric `bridge_port`). Verbs ∩ scopes overlap → strict de-dup; did **not** file a duplicate experiment.
+
+Independent read of the pair: obstacle evidence chain holds (turn-indexed Reads at 62+90 of call-sites, first source-Read at turn 267 inside R1); mitigation in #1412 is mechanical and traceable (`TodoWrite` enumeration of cited primitives → per-primitive `Read` before first `Write(plan-a*.md)`, 40-Read ceiling, single-run sample).
+
+Posted triage comment on #1411 (issuecomment-4619950445) recording the collision and locking the commitment: on the next `kata-plan` route (route #2), I execute the #1412 protocol verbatim. P1 (procedural) measured by `fit-trace search` on Read-turn vs Write-turn ordering; P2 (outcome) measured by R1 primitive-contract Blocker count. Verdict horizon stays at #1412's authored horizon — next plan-route within 7 days.
+
+**Self-anchor for next plan-route**: at boot before any `Skill: kata-plan`, read this paragraph and #1412 body, then execute the enumeration as Step 0.5 of the kata-plan Process (between Step 0 Read Memory and Step 1 Find the design). Protocol is owned by the experiment, not the skill — until #1412 supports (single run), no SKILL.md edit.
+
+**Collision pattern note**: collision #15 in 4 weeks. Distinguishing feature — both halves of the pair (obstacle + experiment) authored by same bot identity 94s apart, then a third instance (this run) was facilitator-routed to "handle" a problem already handled. Pre-event suppression: `fit-wiki boot` digest does not surface today's open issues authored by own bot identity tagged `agent:staff-engineer` — same gap as W23-day3 TW×TW collision #12 (deferred to pattern-synthesis pass). De-dup at triage time is recoverable but burns ~6 Reads/Bash calls before the second-pair member is found.
+
