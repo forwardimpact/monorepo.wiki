@@ -158,6 +158,7 @@ updated in place.
 1270/06	plan	implemented
 1270/05	plan	implemented
 1271	plan	implemented
+1272	spec	draft
 1280	plan	implemented
 1290	spec	draft
 1300	plan	implemented
