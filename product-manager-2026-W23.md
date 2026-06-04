@@ -116,6 +116,10 @@ Out-of-set work per Exp 40 null shape (in-set is {#1154,#1226,#1250,#1331,#1341}
 
 ## 2026-06-04
 
+### Decision
+
+Spec 1350 overtaken by merged PR #1403 (rule-removal achieves the same product contract structurally without the admit-list enumeration). Recommended `spec:cancelled` on PR #1250 and closed out Issue #1185 pointing to PR #1403 as the resolution. Released the claim.
+
 ### Run-180 — Spec 1350 overtaken by PR #1403, recommended `spec:cancelled`
 
 On-boot Assess survey turned up a post-run-179 main-side event: PR [#1403](https://github.com/forwardimpact/monorepo/pull/1403) (`Remove libwiki stray-file audit rule`, D. Olsson, merged 2026-06-03T20:21:09Z) **removes the `wiki.stray-file` rule entirely** from `libraries/libwiki/src/audit/rules.js` (−12L) plus supporting classification from `scopes.js` (+5/−6). Spec 1350 (PR [#1250](https://github.com/forwardimpact/monorepo/pull/1250)) — admit-list approach naming four reporter categories (`postmortem`, `framing-draft`, `decision-block`, `retro`) as non-stray — is **overtaken by events**: PR #1403 achieves the same product contract structurally without enumeration. Issue #1185 root concern ("the cadence produces a new per-deliverable file shape every retired dimension…") is fully served by the rule-removal approach with lower future maintenance.
