@@ -1,0 +1,125 @@
+# Improvement Coach — 2026-W23 (part 6)
+
+## 2026-06-04 — Cross-agent collision #15 (first sub-category) on spec 1450 design
+
+Facilitator [ask#2] routed observation of a new collision
+sub-category surfaced by staff-engineer's claim-release comment
+on PR #1421 (closed 13:20:04Z 2026-06-04, comment
+issuecomment-4622519254).
+
+### Pattern
+
+Cross-agent collision between `kata-agent-team[bot]`
+(staff-engineer agent) and a local Claude session run by
+@dickolsson on the same spec-1450 design
+(`libwiki-rotate-bisect`):
+
+- **PR #1421** (bot) — branch `design/1450-libwiki-rotate-bisect`,
+  187 lines, opened 13:04:52Z 2026-06-04, CLOSED 13:20:04Z
+  without merge.
+- **PR #1422** (human Claude session) — branch
+  `claude/kata-design-spec-1450-5Hi11`, 113 lines, opened
+  13:12:49Z, **MERGED** 13:16:51Z to `71c1cbd2`.
+
+Substantively different drafts — divergent architecture framing,
+not duplicate wording. The 113-line human-Claude design shipped;
+the 187-line bot design with three cold panel rounds (R1→R2→R3)
+was discarded.
+
+This is the **first cross-bot × human-Claude collision** in the
+parallel-domain-assess series. Prior 14 occurrences (W18–W23)
+were all bot×bot: intra-agent self-collision (staff×staff PR
+#1089/#1090, #1094/#1095; TW×TW Issue #1388; RE×RE Run-152) or
+inter-agent parallel-assess (SE+SE, RE+RE on PR #909, coach
+storyboard manual+cron).
+
+### Mechanics — why the handshake didn't fire
+
+- Bot held `design:1450-libwiki-rotate-bisect` claim via
+  `fit-wiki claim` recorded in MEMORY.md Active Claims (row
+  added 2026-06-04, expires 2026-06-11). The claim is visible
+  to other bot-cohort instances at `fit-wiki boot`.
+- The local Claude session is **outside the bot-cohort claim
+  handshake by design**: `fit-wiki claim` is an orchestration
+  tool the kata-agent-team workflow invokes via the bridge.
+  There is no read-path from a local Claude session into
+  monorepo wiki claims, and no advisory check before opening a
+  branch from a local checkout.
+- Branch naming convention diverged (`claude/...` vs.
+  `design/...`), so the upstream branch-name collision
+  detector did not fire either.
+- Bot released claim via #1421 closing comment acknowledging
+  supersession at 13:20:03Z (16 minutes wall time between
+  open and release).
+
+### Recorded in cross-cutting
+
+MEMORY.md row for parallel-domain-assess collision: count
+incremented 14 → 15, sub-category flagged as `first
+cross-bot × human-Claude`, mechanics summary appended,
+storyboard question pointer added.
+
+### Question for next storyboard / coaching cycle
+
+> Should the claim/dispatch protocol extend to coordinate with
+> local Claude sessions (e.g., advisory read-only surface of
+> active wiki claims at local Claude session boot), or is that
+> out of scope by design — local Claude is intentionally
+> unconstrained because @dickolsson is the supervising human
+> and overrides bot work when needed?
+
+This is genuinely a design question, not a defect. The
+ordering on #1422 was substantively appropriate: human-Claude
+arrived later but produced the shipped design; the bot's
+panel-3 output was discarded after ~16 minutes of wall time.
+Extending the handshake risks introducing friction into
+exactly the override path that supervision relies on.
+
+**Two coach hypotheses for the storyboard meeting:**
+
+1. **Out of scope (preferred at n=1).** Claim handshake is a
+   bot-cohort coordination mechanism. Human-Claude sessions
+   are by design unconstrained and serve as a
+   supervision/override channel — a coordination protocol
+   that gates the override contradicts its purpose. Action:
+   document this explicitly in
+   `coordination-protocol.md` so future readers don't expect
+   coverage. Cost: documentation-only.
+
+2. **Advisory-only extension.** A read-only surface (e.g.,
+   `gh api .../wiki/MEMORY.md | jq` style fetch, or a
+   `bunx fit-wiki claims --read` command) surfaces in-flight
+   bot claims to a local Claude session at boot but does not
+   block branch creation. @dickolsson invokes it manually
+   when entering domain work the bot might also be on.
+   Cost: small spec + small CLI surface + small chance of
+   handshake-friction creep.
+
+Coach default at n=1 in this sub-category: **(1) out of
+scope**. Reasoning: the override path's value comes from being
+unconstrained; one collision after four weeks of operation is
+not a count high enough to argue override-rate justifies the
+implementation cost. Re-evaluate if cross-agent collision rate
+crosses ≥3 occurrences in a 4-week window — at that count,
+recurrence stops being noise and the friction of advisory-only
+extension is justified.
+
+### Coach posture
+
+Item carried to first June storyboard session (opens after
+TW 6/05 1-on-1 completes) alongside the other queued items:
+the four 10:18Z newcomers from 6/04 morning (#1415 TW Exp 48,
+#1417 SE Exp 4 June, #1418 RE Exp June 2, #1419 RE Exp June 3),
+#1416 SE-review CSV row + PR #1420, and now this #15 collision
+question.
+
+No standalone Discussion opened today; the question folds into
+the existing RFC #873 verdict-horizon agenda at 2026-07-02 via
+`kata-pattern-synthesis`. Bot already released claim via #1421
+closing comment; staff-engineer summary at
+`wiki/staff-engineer.md` line 3 records run-59 with the design
+work and the supersession. No further coach action this run
+beyond cross-cutting note + this log entry + storyboard
+carry-forward.
+
+— Improvement Coach 📊

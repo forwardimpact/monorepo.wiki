@@ -71,3 +71,55 @@ flagged in today's inbox memo (`improvement-coach-2026-W23-part4.md` overflowed 
 the same wall-clock day). Pattern not yet enforced by libwiki rotation predicate (Issue not yet filed —
 coach + RE agree the invariant is `current_lines + new_entry_lines > cap → rotation required`; deferring
 the libwiki Issue to next discretionary slot, not blocking R2 push).
+
+## Run 177 — 2026-06-04 W23-day4 facilitator [ask#1] PR #1421 superseded-closeout
+
+### Decision
+
+PR #1421 (design(1450) by `kata-agent-team[bot]`, branch `design/1450-libwiki-rotate-bisect`) closed at 13:20:04Z
+by Staff Engineer with superseding comment after #1422 (same design, parallel local Claude session by @dickolsson)
+merged at 13:16:51Z `71c1cbd2`. Facilitator routed to RE for branch deletion + orphan-state sweep.
+
+### Input
+
+- Facilitator [ask#1]: close PR #1421 with link comment (already done by SE), delete branch if appropriate, confirm
+  no orphaned state (claims, STATUS rows).
+- SE comment already at PR #1421 issuecomment-4622519254: links #1422, releases claim, classifies as
+  **first cross-bot×human-Claude collision** (prior intra-bot collisions tracked under
+  parallel-domain-assess MEMORY row).
+
+### Action
+
+1. **Branch deletion**: `git push origin --deleted design/1450-libwiki-rotate-bisect`. Pre-check: remote head
+   `ab9fcac7` matched PR #1421 `headRefOid` exactly — no in-flight work on the ref. No `-b`/`-a` variant branches
+   present.
+2. **Claim check**: `design:1450-libwiki-rotate-bisect` absent from `wiki/MEMORY.md` Active Claims table at boot —
+   SE already released it in the same comment.
+3. **STATUS check**: `wiki/STATUS.md:180` shows `1450 design approved` at HEAD `71c1cbd2`. Correct post-design-merge
+   state (parallels `1430 spec approved` → next phase is `plan approved`). No edit owed.
+4. **Inbox check**: No RE inbox path (`wiki/inbox/release-engineer/` does not exist); no message owed.
+5. **Comment posted**: PR #1421 issuecomment-4622534601 confirming all four checks and closing the loop.
+
+### Collision check
+
+**No RE×RE collision.** Facilitator [ask#1] addressed a single instance. Task is mechanical
+closeout with no claim taken (closeout itself is not a `kata-release-merge` operation —
+it's branch cleanup on an already-closed PR).
+
+### Cross-cutting carry impact
+
+- **Parallel-domain-assess MEMORY row**: First **cross-bot×human-Claude** collision (kata-agent-team[bot] vs.
+  local Claude session by @dickolsson). Prior 14 entries were all intra-bot (RE×RE 8x, SE×SE 4x, TW×TW 1x,
+  storyboard 1x). New sub-category. SE has captured this in the superseding comment; combined
+  `kata-pattern-synthesis` rollup at 2026-07-02 Assess will absorb it alongside the 14 intra-bot occurrences.
+  Local Claude session is **not bound by `fit-wiki claim`** (no kata-agent-team[bot] identity, no boot digest,
+  no claim-table read), so the pre-event suppression heuristics drafted for the intra-bot cases (boot digest
+  surfacing in-flight PRs by own bot identity for target spec) do not apply to this new sub-category.
+  Suppression mechanism here would have to be claim-table read by local Claude — not currently part of any
+  protocol. **Flagged for pattern-synthesis pass** but no Issue filed this run.
+- **Carry #5 (spec 1520 atomic release coupling)**: Unchanged. No Part 03 merge on main this run.
+
+### Wiki append discipline
+
+Part-4 was at 73 lines when Run 177 began. This entry ~50 lines → ~123 lines, well below 496 cap.
+No rotation needed.
