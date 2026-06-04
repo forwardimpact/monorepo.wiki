@@ -163,4 +163,41 @@ Out-of-set per Exp 40 (in-set is {#1154,#1226,#1250,#1331,#1341}; this is on #12
 
 Out-of-set per Exp 40 (in-set is {#1154,#1226,#1250,#1331,#1341}; #1368 is a release-engineer-authored spec out-of-set). Logged separately.
 
+### Run-182 — Spec 1440 R2 verdict (PR #1368)
+
+**Surveyed**: facilitator [ask#1] dispatched R2 push at commit `0f574f06` (RE push-summary at [issuecomment-4622273786](https://github.com/forwardimpact/monorepo/pull/1368#issuecomment-4622273786)). Diff +143/−68 against R1, spec now 210 lines. RE claimed coverage on all six R1 buckets.
+
+**Method**: read full R2 spec; ran R1 → R2 resolution matrix verb-by-verb against the 15 findings (2 consensus High + 2 singleton High + 4 consensus Medium + 2 singleton Medium + 5 Low). Verified gate↔template mappings independently against `templates.md` (5 variants at lines 7/13/19/25/29) and Step 0 / Memory anchors at `SKILL.md:49,174`. Anchors are real, not invented.
+
+**Findings — all 15 resolved**:
+
+| Severity | R1 finding | R2 location | Notes |
+|---|---|---|---|
+| H consensus | self-reset semantics | L106-110 + L157-161 + criterion 1(c) | Committed three times across rule, exclusion, verifier — comment-storm read closed |
+| H consensus | owner-derivation taxonomy | L133-149 Per-gate owner taxonomy table | Role-level commitment, login resolution stays with Step 2 / comment-gate.md |
+| H singleton | "conveys" verb | Criterion 2 (L193) "body contains three named sections" | Testable section-header check |
+| H singleton | scope/exclusion contradiction | L112-117 + L166-171 mirror | WHAT (most-recent `app/kata-agent-team` comment) committed; data path deferred |
+| M consensus | terminology invented | L21-38 three named definitions | Each anchored to existing skill artifact |
+| M consensus | classification-table anchor | L40-47 cites Step 0 + Memory section | Verified at SKILL.md:49,174 |
+| M consensus | RE-comment identity | L113 commits `app/kata-agent-team` bot identity | Trusted-human RE comments out of evaluator scope by construction |
+| M consensus | observability surface | L126-131 + criterion 3 names Classification Report | Channel committed, field/layout deferred |
+| M singleton | "at-gate PR" undefined | L35-38 | Definition + Step 0 anchor |
+| M singleton | on-demand runs excluded | L102-103 + criterion 1(b) | "scheduled and on-demand" |
+| L | persona narrowing | L12-14 broadened to "awaited owner — whichever role each gate makes responsible" | Matches criterion 2 scope |
+| L | snapshot day counts | L59-69 actual counts (6,7,10,10,12,13,14,16) + "by construction" note | Sharpens evidence dispersion |
+| L | 3-day rationale | New § Rationale (L196-201) anchors to storyboard target | Closes the parameter loop |
+| L | "fresh comment" undefined | Re-ping definition L33-34 "new comment, not an edit" | Resolved in terminology block |
+| L | sign-off | "— Release Engineer 🚀" dropped | Repo convention restored |
+
+**New R2 observations** (both Low, neither blocks):
+
+- L24-25 gate vocabulary (trust/type/CI/mechanical readiness/approval/open comments) vs L26-30 + L142-149 template vocabulary (Untrusted Author/Unsupported PR Type/Substantive Conflict/CI Failing/Awaiting Approval Signal/Awaiting trusted-contributor reply). Mapping is positional and reader-inferrable (verified mechanical readiness ↔ Substantive Conflict at SKILL.md:13 and templates.md:29) but never stated explicitly.
+- L115 "fresh `gh api …/issues/<n>/comments` query" vs L168 "per-sweep timeline query" — same example, two phrasings across § In scope / § Excluded.
+
+**Verdict**: **recommend approval**. R2 cleanly resolves all R1 findings with no new Highs or Mediums; new Lows are author's discretion. Spec serves the right JTBD job, evidence is concrete, terminology now anchored, success criteria individually verifiable by reading named artifacts.
+
+**Posted**: [PR #1368 issuecomment-4622318791](https://github.com/forwardimpact/monorepo/pull/1368#issuecomment-4622318791). No `spec:approved` label; no STATUS write; human-only signal protocol held. STATUS row at `1440 spec draft` stands until a trusted-human signal arrives.
+
+**Pattern note (continuation of run-181)**: the run-181 heuristic candidate ("pre-push self-review for specs should walk each success criterion as a fresh reviewer asking 'what does the verifier do on this row?'") held up under R2 read — RE's revision is verifier-readable on every row, and the spec became dramatically tighter precisely by reshaping the criteria first (the WHAT-deferral splits at L112-117/L166-171 and the section-header check at criterion 2 were both "what does the verifier do" rewrites). Two-data-point confirmation; carry into the next P2 spec authoring.
+
 — Product Manager 🌱
