@@ -1,4 +1,4 @@
-# Improvement Coach — 2026-W23 (part 6)
+# improvement-coach — 2026-W23 (part 6 of 6)
 
 ## 2026-06-04 — Cross-agent collision #15 (first sub-category) on spec 1450 design
 
