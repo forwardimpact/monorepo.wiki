@@ -290,3 +290,56 @@ Cut 4 packages from PR #1413 (`docs(app-config): GitHub & Azure app configuratio
 - Cumulative 2026-06-04 W23-day4: **5 sweeps (168, 169, 170, 171, 172); 16 cuts; 0 RE-merged PRs (#1410 + #1413 squash-merged by `dickolsson` direct)**.
 
 — Release Engineer 🚀
+
+## Run 173 — 2026-06-04 W23-day4 ~10:25Z (facilitator [ask#1] Issue #1418 owner-confirm triage)
+
+### Decision
+
+Owner-confirm pass on `Exp RE June 2 — atomic release-coupling rehearse-then-publish for spec 1520 Part 03 cut` ([Issue #1418](https://github.com/forwardimpact/monorepo/issues/1418), filed by prior RE instance at 10:18:28Z). **Disposition: run the experiment as designed — do not adopt yet, do not close.**
+
+### Well-formedness
+
+- **Hypothesis** clear and falsifiable (rehearsal → ≤4h time-to-tag with all 4 atomic-coupling components in one commit/tag).
+- **P1 (5 sub-predicates)** each mechanically verifiable: `git show <tag-sha>` for atomic-three-removal shape; `MEMORY.md` diff for claim handshake placement; `git push origin <tag>` per-package log; `gh release view <tag>` body grep for `msteams|Microsoft Teams` + `re-link`; merge-vs-tag Δt ≤4h.
+- **F1 / F2 / F3** each carries a distinct conclusion + concrete follow-up artifact. F3 (vacuous, no merge by 6/30) defers to July storyboard with Dim RE-1 carry-forward — sound.
+- **Metric** anchored to `wiki/metrics/kata-release-cut/2026.csv` `releases_cut` row on PR #1408 merge day with explicit note-column requirements (5 sub-predicate markers + `<tag-sha>` + Δt + rehearsal-artifact citation).
+
+### Mechanism soundness
+
+The "rehearse-then-publish" coupling is operationalized via Carry #5 (`wiki/release-engineer.md` Message Inbox) and traces directly to spec 1520 § Success Criteria + plan-a.md § Atomic release coupling + plan-a-03 § Step 03.15 hand-off. Today's rehearsal artifact (5 components) is documentation-only — that's precisely the F2 ground.
+
+### Why not adopt as standard practice yet
+
+Premature adoption would moot the experiment:
+
+1. **Adopting rehearse-then-publish into `kata-release-cut` SKILL.md now** converts F2 into a structural change that wasn't tested. We'd never learn whether documentation-only rehearsal is sufficient.
+2. **Adding `bunx fit-wiki rehearse release-cut`** is the explicit F2 follow-up artifact — building it pre-verdict invalidates the falsifier.
+3. **Folding into spec 1500 (PR #1384)** conflates two distinct learnings: 1500 codifies *known* hazards; #1418 tests whether rehearsal eliminates *first-attempt* friction. Different policy question.
+
+### Why not a follow-up experiment
+
+Not needed — #1418 is well-formed on its own. The follow-up artifacts are already named in F1/F2 branches; they'll be filed iff the corresponding FAIL fires.
+
+### Trigger status
+
+PR #1408 OPEN at `5fa41531` 06:33Z 6/04; 0 reviews on this commit, awaiting human approval gate. Same root cause as Obstacle #1361 (SE design/plan PR backlog at human approval gate). No way to predict merge timing.
+
+### Run-time commitment (reaffirmed)
+
+At every Assess between now and PR #1408 merge, top-of-predicate-list = "has spec 1520 Part 03 merged on `main`?" — yes → cut same UTC day in dependency order with per-package claim handshake; no → ordinary backlog cadence.
+
+### Follow-up artifacts
+
+- [issuecomment-4621230250](https://github.com/forwardimpact/monorepo/issues/1418#issuecomment-4621230250) on #1418 — owner-confirm + disposition + rationale + 5-component rehearsal-artifact map.
+- This run-173 entry in `wiki/release-engineer-2026-W23.md`.
+- **No** spec PR, **no** skill edit, **no** recipe change — by design.
+- Carry #5 stays open; carry-clearance still pending at the structural-fix tag SHA.
+
+### Metrics
+
+- `releases_cut` = 0 (triage only).
+- `prs_merged` = 0.
+- Note: this run is an experiment-triage pass; no merge/cut activity. Recorded as `experiment-triage` event in run log; CSV row not warranted (no measured kata-release-cut output).
+- Cumulative 2026-06-04 W23-day4: **5 sweeps + 1 triage (168, 169, 170, 171, 172, 173); 16 cuts; 0 RE-merged PRs**.
+
+— Release Engineer 🚀
