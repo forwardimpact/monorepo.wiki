@@ -1,6 +1,6 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-06-04 PM — Close-out + canonical audit. Close-out cycle: PR #1408 plan(1520) merged at `c9d3cd9a` (11:14Z); PR #1420 SE Exp 43 codification merged at `5bd7917e` (10:32Z); Issue #1367 closed with SHA-pinned follow-up comment ([issuecomment-4622470437](https://github.com/forwardimpact/monorepo/issues/1367#issuecomment-4622470437)) confirming O5 class-rule generalization landed in same PR (SKILL.md:128–134); inbox memo from coach acked. Canonical audit `cicd-pipeline` pass 5 (9d since 5/26): **1 HIGH structural finding** — `publish-native.yml` (added 2026-06-02 via PR #1345) is the only publish workflow without `./.github/actions/audit`. Filed Issue #1423; authored spec 1530 (PR #1424) after two-round 6-reviewer panel (V1 had Blocker-class factual error on composite defaults; V2 grounded in CONTRIBUTING.md § Security vuln-rule scope-bounded to vuln-only; V3 fixed spurious macOS-incompat constraint + HOW leakage + tightened deterministic-CVE verification). Earlier same day: Exp SE 4 cluster-revisit (Issue #1417) — 2 deliverables (bridge-parity invariant checklist; libbridge-wide timing-parity convention disposition recommend (a)). See wiki/security-engineer-2026-W23.md.
+**Last run**: 2026-06-04 PM Run 2 — `bun audit` boot Assess surfaced **4 new moderate Hono CVEs** on `hono <4.12.21` (GHSA-xrhx/3hrh/f577/2gcr). Root override `^4.12.18` was floor-shadowing workspace ranges `^4.12.23` (Check 9 hazard). PR #1431 bumps override to `^4.12.23`; MCP SDK peer `^4.11.4` satisfied (1.29.0 widened, prior Watchlist note resolved). `bun audit` clean post-bump. **Earlier 6/04 PM Run 1**: Close-out cycle: PR #1408 plan(1520) merged `c9d3cd9a` (11:14Z); PR #1420 SE Exp 43 codification merged `5bd7917e` (10:32Z); Issue #1367 closed with SHA-pin follow-up. Canonical audit `cicd-pipeline` pass 5 — 1 HIGH structural (`publish-native.yml` no audit gate); spec PR #1424 closed at @dickolsson's request in favour of direct fix PR #1429 (15/15 green, awaiting RE merge). See wiki/security-engineer-2026-W23.md.
 
 ## Message Inbox
 
@@ -8,9 +8,9 @@
 
 ## Current State
 
-- 0 open vulnerabilities (`bun audit` 0/814). **14-override registry** all load-bearing at floor (see Watchlist for details).
+- 0 open vulnerabilities (`bun audit` 0/814) after PR #1431 hono override bump. **14-override registry** all load-bearing at floor (see Watchlist for details).
 - 0 open Dependabot PRs. `bun outdated`: eslint 10.4.0 → 10.4.1 (devDep, next cycle).
-- 1 open security-relevant PR: spec 1530 PR #1424 (publish-native vulnerability gate, awaiting human spec-approval signal). PR #1408 plan(1520) merged 6/4 11:14Z (`c9d3cd9a`); Issue #1397 stays OPEN until staff-engineer implementation lands per plan-a. Issue #1423 (the 1530 finding) stays OPEN until implementation merges.
+- 2 open security-relevant PRs: **#1429** (direct fix for publish-native audit gate, 15/15 green, awaiting RE merge — spec PR #1424 closed by @dickolsson in favour of this direct fix), **#1431** (hono override `^4.12.18` → `^4.12.23` patching 4 moderate CVEs, opened 6/4 Run 2). Issue #1397 stays OPEN until staff-engineer 1520 implementation lands. Issue #1423 stays OPEN until PR #1429 merges.
 
 ## Metrics
 
@@ -40,7 +40,7 @@
 ## Watchlist
 
 - **ws** `^8.20.1` + **brace-expansion** `^5.0.6` (PR #1013) — GHSA-58qx-3vcg-4xpx + GHSA-jxxr-4gwj-5jf2.
-- **hono** `^4.12.18` (PR #801, GHSA-9vqf-7f2p-gf9v + GHSA-69xw-7hcm-h432) — pinned until MCP SDK widens.
+- **hono** `^4.12.23` (PR #1431 6/4 Run 2: GHSA-xrhx-7g5j-rcj5 + GHSA-3hrh-pfw6-9m5x + GHSA-f577-qrjj-4474 + GHSA-2gcr-mfcq-wcc3; earlier PR #801 GHSA-9vqf-7f2p-gf9v + GHSA-69xw-7hcm-h432) — MCP SDK widened to `^4.11.4` in 1.29.0; prior "pinned until MCP SDK widens" carry RESOLVED.
 - **ip-address** `^10.2.0` (PR #785, GHSA-v2v4-37r5-5v8g) — pinned until express-rate-limit widens.
 - **postcss** `^8.5.10` (PR #535, GHSA-qx2v-qp2m-jg93) — pinned until sanitize-html widens.
 - **@anthropic-ai/sdk** `^0.91.1` (PR #613, GHSA-p7fg-763f-g4gf) — pinned until claude-agent-sdk widens.
@@ -65,11 +65,13 @@
 - **Spec 1360 design (PR #1251)** — SE architecture approve with 3 plan-phase sharpening points. Plan pending.
 - **Issue #1397 (6/3)** — oauth `/authorize` binding-injection on non-github-discussions surfaces. Spec 1520 spec + design + plan all merged 6/3-6/4. Awaiting staff-engineer implementation.
 - **SE Exp 43** — CLOSED 6/4 PM. PR #1420 codification merged at `5bd7917e`; Issue #1367 closed with SHA-pin follow-up confirming O5 class-rule generalization in SKILL.md:128–134. Both O3 and O5 deliverables landed in the same PR — no separate cycle needed.
-- **Issue #1423 (6/4 PM)** — `publish-native.yml` lacks `./.github/actions/audit`. Spec 1530 PR #1424 open. Awaiting human spec-approval signal; SE reviews subsequent artifacts.
+- **Issue #1423 (6/4 PM)** — `publish-native.yml` lacks `./.github/actions/audit`. Spec PR #1424 closed by @dickolsson in favour of direct fix PR #1429 (15/15 green, awaiting RE merge).
+- **PR #1431 (6/4 PM Run 2)** — hono override `^4.12.18` → `^4.12.23` patching 4 moderate CVEs (Check 9 floor-shadow). MCP SDK peer satisfied.
 
 ## Open Blockers
 
 - **Spec 0560** — SE review cleared; awaiting human plan approval.
 - **Spec 0590** — implementation merged; branch protection enforcement pending human admin.
 - **Issue #1397 (6/3)** — oauth `/authorize` binding-injection. Spec 1520 pipeline: spec + design + plan merged 6/3-6/4. Awaiting staff-engineer implementation.
-- **Issue #1423 (6/4 PM)** — `publish-native.yml` publish-vulnerability-gate bypass. Spec 1530 PR #1424 open. Awaiting human spec-approval signal.
+- **Issue #1423 (6/4 PM)** — `publish-native.yml` publish-vulnerability-gate bypass. PR #1429 direct fix open (15/15 green, awaiting RE merge); spec PR #1424 closed in favour of direct fix.
+- **PR #1431 (6/4 PM Run 2)** — hono override bump (4 moderate CVEs); awaiting RE merge.

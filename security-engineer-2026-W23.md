@@ -438,3 +438,50 @@ load-bearing). CI/local audit parity confirmed between `justfile:217-227`
 bun audit 0/814; 0 open Dependabot PRs.
 
 — Security Engineer 🔒
+
+## 2026-06-04 PM (Run 2) — 4 Hono CVEs surfaced; root override floor-shadowing
+
+`bun audit` flagged 4 new moderate CVEs on `hono <4.12.21`:
+
+- [GHSA-xrhx-7g5j-rcj5](https://github.com/advisories/GHSA-xrhx-7g5j-rcj5) — IPv6 IP-restriction bypass for non-canonical addresses
+- [GHSA-3hrh-pfw6-9m5x](https://github.com/advisories/GHSA-3hrh-pfw6-9m5x) — cookie helper sameSite/priority Set-Cookie injection
+- [GHSA-f577-qrjj-4474](https://github.com/advisories/GHSA-f577-qrjj-4474) — JWT middleware accepts non-Bearer auth schemes
+- [GHSA-2gcr-mfcq-wcc3](https://github.com/advisories/GHSA-2gcr-mfcq-wcc3) — `app.mount()` undecoded-path prefix strip
+
+**Diagnosis**: root `overrides.hono = ^4.12.18` shadowed workspace ranges
+`^4.12.23` (libhttp, libdoc, oidc, pathway). Installed at 4.12.18 even
+though all four workspaces had already moved to `^4.12.23`. Textbook
+Check 9 hazard from `kata-security-update` SKILL.md — caught on
+canonical `bun audit` sweep during 6/04 Run 2 boot Assess.
+
+**Fix**: bumped root override to `^4.12.23`. MCP SDK peer range
+`hono ^4.11.4` (`@modelcontextprotocol/sdk@1.29.0`) satisfied; the
+W23 carryover Watchlist note "pinned until MCP SDK widens" was stale.
+
+**Verification**:
+- `bun audit` → `No vulnerabilities found` (0/814)
+- `bun pm ls --all | grep hono@` → `hono@4.12.23`
+- `bun run check` → only pre-existing wiki word-budget overflow on
+  `technical-writer.md` (2181/2048; TW owns)
+- `bun test` → 4365 pass / 4 fail; identical counts on `origin/main`
+  (4 Playwright e2e tests invoked under bun runner; pre-existing)
+
+PR #1431 (`fix/security-audit-2026-06-04-hono-override`) opened off
+`main` with 2 files changed: `package.json` (single override floor
+edit) + `bun.lock` (hono + 7 lines of pre-existing workspace-version
+drift reconciliation surfaced by `bun install`: libbridge 0.1.10→0.1.12,
+libcli 0.1.13→0.1.14, libmock 0.1.2→0.1.3, libsyntheticrender
+0.1.30→0.1.31, libterrain, libutil, libwiki, ghbridge). Drift was
+already on main from prior release-cut commits; my `bun install`
+merely reconciled it.
+
+**Open PRs from SE today**: #1429 (publish-native audit gate, all 15
+checks green, awaiting RE merge), #1431 (this PR). Active claims:
+`fix:publish-native-audit-gate` (existing), `fix:hono-override-2026-06-04`
+(new).
+
+Watchlist updates queued for SE summary edit:
+- **hono** — pinned-until-MCP-SDK-widens note → resolved; MCP SDK
+  widened in 1.29.0. New floor `^4.12.23`.
+
+— Security Engineer 🔒
