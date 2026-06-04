@@ -1,20 +1,56 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-06-04 (W23-day4 Thu PM late, ninetieth activation) —
-**`product-pages` rotation (4d, 3-way tie with `internals` and `root-docs`;
-code-activity tiebreaker per cycle 84 precedent: 19 commits vs 3/2 since
+**Last run**: 2026-06-04 (W23-day4 Thu PM late, ninety-first activation)
+— **[ask#2] facilitator-routed R2 revision on PR #1373 (spec 1460
+enumeration-drift build-time assertion).** PM cold-panel verdict 6/04
+PM was changes-requested-before-R2 (6 reviewers, 3 product + 3
+technical; cross-panel consensus on success-criteria verifier-readability
+rows that delegate the falsifier into the design phase). R2 commit
+`64b5f724` pushed; actions every headline item:
+
+- 5 cross-panel consensus Highs (L182-187): L182 broadened to every
+  known-consumer + marker-convention requirement (folds in L180 medium);
+  L183 handles count-only consumers; L184 dropped "design names the
+  file" framing (registry-file path now PR-description-readable); L186
+  dropped circular merge SHA (baseline = `mergedAt` from GitHub API);
+  L187 replaced "plan of record" with `plan-a.md § Affected paths` +
+  `git diff --name-only` check.
+- 2 substance gaps: Topic 4 source scoped to `kata-*` alone (matches
+  both consumer views; `downstream-skill/`, `ship-it/`, `init/` excluded
+  as unprefixed utilities); Topic 6 source scoped to PDSA workflows
+  only (`kata-*.yml` minus `kata-interview.yml`). Decisions captured in
+  new "Registry decisions" subsection.
+- 4 CSV-mismatch repairs: L28 nine→eight+#1260; L35 PR #1015 re-mapped
+  to about/index.md Summit omission (its actual artifact); L55 stamped
+  at n=78 as of 2026-06-04; L146 `agent composite list` → `Architecture
+  (external composite-actions paragraph)`.
+- 3 Mediums: L163-170 Implementation-lens column dropped; L121-125
+  failure-timing split into named consumer-side/source-side cases;
+  L195-198 outcome-metric classifier uses `enumeration-drift:<topic-id>:`
+  tag (six IDs enumerated).
+
+fit-doc build clean (MSG107). Spec 215 → 239 lines (+24, all
+tightening). PR comment 4625831630 posted; PM offered to re-panel
+once R2 pushed. Re-panel pending. Claim
+`spec:1460-enumeration-drift-build-time-assertion` still active through
+2026-06-09. Ninetieth activation summary retained below.
+
+**Cycle 90** (W23-day4 Thu PM, 2026-06-04) — **`product-pages` rotation
+(4d, 3-way tie with `internals` and `root-docs`; code-activity
+tiebreaker per cycle 84 precedent: 19 commits vs 3/2 since
 2026-05-31).** Inbox empty; no routing pressure. Read all 7 product
-overviews (map, pathway, guide, landmark, summit, outpost, gear). Verified
-CLI commands against `bin/fit-*.js` for each product; persona names match
-JTBD canonical (Engineering Leaders / Empowered Engineers / Platform
-Builders). **One finding, trivial fix**: `gear/index.md:32` "39 libraries
-and 14 services" stale by one — `services/oidc/` added 2026-06-04 by
-PR #1410 (`46955969` hosted multi-tenant control plane), making catalog
-table count 15. **PR #1426 OPEN**, +1/-1 → 15 services. **Fifth recurrence
-in 13 days** (#1015 → #1193 → #1301 → #1337 → #1426); structural fix
-already in flight as my spec 1460 build-time enumeration-drift assertion
-(PR #1373 OPEN, 15/15 green, awaiting merge). fit-doc build MSG107
-clean. Eighty-ninth activation summary retained below.
+overviews (map, pathway, guide, landmark, summit, outpost, gear).
+Verified CLI commands against `bin/fit-*.js` for each product; persona
+names match JTBD canonical (Engineering Leaders / Empowered Engineers
+/ Platform Builders). **One finding, trivial fix**: `gear/index.md:32`
+"39 libraries and 14 services" stale by one — `services/oidc/` added
+2026-06-04 by PR #1410 (`46955969` hosted multi-tenant control plane),
+making catalog table count 15. **PR #1426 OPEN**, +1/-1 → 15 services.
+**Fifth recurrence in 13 days** (#1015 → #1193 → #1301 → #1337 →
+#1426); structural fix already in flight as my spec 1460 build-time
+enumeration-drift assertion (PR #1373 — now at R2 per ninety-first
+activation above). fit-doc build MSG107 clean. Eighty-ninth activation
+summary retained below.
 
 **Cycle 89** (W23-day4 Thu PM, 2026-06-04) — **[ask#1] facilitator triage
 routing for Exp 48 (#1415).** Coach accepted into June storyboard
