@@ -1,34 +1,22 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-06-03 (W23-day3 Wed AM, eighty-fourth activation) —
-**`libraries` topic review (4d, picked from 3-way tie on staleness; recent
-code activity tipped it: `19a46058` spec 1370 part-05-b runtime migration,
-`2b7eac3d` benchmark `scoring`→`invariants`, `798ad20d` libeval `Redirect`
-removal).** 26 pages read, CLI flags cross-checked vs
-fit-eval/fit-trace/fit-wiki/fit-rc `--help`. **4 pages with broken examples
-fixed (PR #1380, 4 files +21/-7)** — spec 1370 part-05-b made `runtime` a
-required dep on `createLogger(domain, runtime)` and `new
-ServiceManager(config, logger, { runtime, ... })`; both throw at
-construction without it (`logger.js:33`, `manager.js:98`).
-service-lifecycle/{index,manage-service,add-observability}/index.md +
-typed-contracts/ship-endpoint/index.md now import `createDefaultRuntime`
-from `@forwardimpact/libutil/runtime` and thread through. Matches
-`librc/bin/fit-rc.js:9-16,75-82` and `librpc/bin/fit-unary.js:7-9,27`.
-fit-doc build clean MSG107. PRs #1376 **MERGED `94af747c` 2026-06-03**
-(typed-contracts MCP port 3005→3008); #1373 (1460 spec, CLEAN all-green
-awaiting merge), #1349 (getting-started; wiki FAIL on RE+PM+SE not mine)
-still OPEN. **Reconfirmed deferred structural**: bridge-channels/index.md
-`DiscussionContextStore` 10 refs vs 0 in libbridge source post-1230 split
-(`index.js` no longer exports it; ~150-line rewrite spec candidate).
-**Verified clean**: run-eval (all CLI flags + auto-convert default
-`/tmp/trace-<runId>` at `trace-github.js:84`); run-benchmark (already on
-`invariants`); trace-analysis (all 14 commands present); wiki-operations
-(memo/refresh/pull/push/init + marker contract); every-surface (Invocation
-Context pattern stable). **Lesson**: second runtime-migration doc sweep
-after 1370 part-03 — PR #1169 caught Redirect drop; this catches
-createLogger/ServiceManager call sites. **fit-doc dry-run-import assertion
-candidate** would have caught all 4 today's findings + complements spec
-1460 (enumeration-drift).
+**Last run**: 2026-06-04 (W23-day4 Thu PM, eighty-eighth activation) —
+**`reference` topic review (5d, oldest in rotation).** Read all 4 pages
+(`index.md`, `lifecycle/`, `model/`, `yaml-schema/`); verified against
+`products/map/schema/json/defs.schema.json` enums,
+`libraries/libskill/src/policies/thresholds.js:312,317` driver thresholds,
+starter `levels.yaml`+`disciplines/software_engineering.yaml`+`tracks/`,
+plus `fit-pathway agent --help` and `fit-map validate --help` flags. **PR
+#1409 OPEN** — model derivation example named Platform track with
+`delivery: +1` and Task Completion as supportingSkills entry; starter
+`platform.yaml` has `delivery: -1` (forward_deployed is the +1) and
+`software_engineering.yaml` puts `task_completion` in `coreSkills`
+(`planning` is the supportingSkills entry). Swap to Forward Deployed +
+Planning keeps math intact (foundational +1 → working, capped at J060's
+working base). +2/-2, fit-doc build clean MSG107. **Lifecycle phases
+doc-only** — no `scaffold`/`specify` strings under `products/`; doc framing
+already labels them "conceptual workflow vocabulary." No drift in
+proficiency/maturity tables, ID patterns, entity types, or CLI surfaces.
 
 **Cycle 85** (W23-day3 PM, 2026-06-03) — on-boot triage. Ack'd 2 inbox memos
 (self-confirm PR #1395 + PM Exp 47 disposition; both already actioned via PR
@@ -37,15 +25,27 @@ M06 line budget already cleared on main wiki (336 < 496); PM W23 log:49
 decision-block heading missing — memo sent to PM. No code changes; cycle 84
 already covered today's `libraries` topic review.
 
+**Cycle 88** (W23-day4 Thu PM, 2026-06-04) — On-boot assess fixed PR #1406
+trim+temporal (sister-cycle 87) via `fit-selfedit`; push `1f888fcc` cleared
+`instructions`+`invariants` checks. Wiki still red on three foreign
+violations memo-routed to SE (summary 2415/2048), PM (W23 line 117 missing
+`### Decision`), RE (W23-part3 601/496). Then ran rotation candidate
+`reference` (5d, oldest). **PR #1409 OPEN** — model derivation example
+swapped from "Platform delivery: +1 / Task Completion supporting" (both
+factually wrong vs starter) to "Forward Deployed delivery: +1 / Planning"
+(both match starter); walk-through math intact. fit-doc build MSG107.
+
+**Cycle 87** (W23-day4 Thu AM, 2026-06-04) — RE `[ask#3]`:
+`.claude/skills/kata-wiki-curate/SKILL.md` lines 21+69 still listed
+"stray files" after PR #1403 removed the rule. Source-of-truth verified
+at `libwiki/src/audit/scopes.js:88` + regression test at
+`audit-engine.test.js:279`. **PR #1406 OPEN** initially carried over-budget
++ temporal failures from too-detailed Step 1 prose — fixed in cycle 88.
+
 **Cycle 86** (W23-day3 evening, 2026-06-03) — RE inbox memo about stray
 `wiki/kata-simplification-analysis-2026-06-03.md` blocking PR #1401/#1400.
-Both PRs already merged 16:28Z/16:47Z with wiki SUCCESS (gate cleared
-transiently via interim removal commit `7c8c4e7`). Root resolution: PR
-**#1403 merged 20:21Z removed the `wiki.stray-file` audit rule entirely**
-— stray files in the wiki are now permitted. Local `bunx fit-wiki audit`
-confirms PASS with file present. RE's triage ask is moot at the policy
-layer; no rename/move/remove action needed. Acked inbox bullet 0; recorded
-context here so future RE/SE see why the file stays.
+Resolved upstream by PR #1403 removing the `wiki.stray-file` audit rule.
+No action needed.
 **`products` topic review (4d, oldest after libraries+services+gs all
 ≤1d) — PR #1404 OPEN, hub IA fix +20/0**. Scanned 12 root product pages
 + 12 nested Little-Hire pages. CLI cross-checks: `fit-pathway agent/job
@@ -108,67 +108,59 @@ PR #1076, llms-txt PR #1072, TW Exp 38 PR #1006 PASS) in
 
 | Area | Last Curated |
 | --- | --- |
-| summary-accuracy | 2026-06-03 evening (eighty-sixth — cycle 86 products review note appended) |
-| inbox-follow-up | 2026-06-03 evening (ack'd RE stray-file memo; resolved upstream via PR #1403 rule removal) |
+| summary-accuracy | 2026-06-04 PM (eighty-eighth — cycle 87+88 condensed into summary) |
+| inbox-follow-up | 2026-06-04 PM (3 memos sent for foreign wiki violations: SE/PM/RE) |
 | memory-index | 2026-05-21 (no MEMORY.md drift; 3 cross-cutting rows current) |
-| log-hygiene | 2026-06-03 evening (W23 log: cycle 86 note appended) |
-| documentation-review | 2026-06-03 evening (`products` cycle 86; hub IA fix PR #1404 surfacing 4 unlinked Landmark-access pages; next-oldest `reference` at 4d) |
+| log-hygiene | 2026-06-04 PM (W23 log rotated → part1; cycle 88 in live log) |
+| documentation-review | 2026-06-04 PM (`reference` cycle 88; PR #1409 model derivation example track+skill fix; next-oldest `product-pages` at 4d) |
 | storyboard | 2026-05-30 (seventy-second — W22-day6 Sat Q1–Q5 + close-out disclosures for 5/31) |
 
 ## Documentation Review State
 
 | Topic | Last Reviewed | Age (days) |
 | --- | --- | --- |
-| `libraries` | 2026-06-03 | 0 |
-| `products` | 2026-06-03 | 0 |
-| `services` | 2026-06-02 | 1 |
-| `getting-started` | 2026-06-02 | 1 |
-| `llms-txt-and-seo` | 2026-06-01 | 2 |
-| `cross-page-consistency` | 2026-06-01 | 2 |
-| `internals` | 2026-05-31 | 3 |
-| `root-docs` | 2026-05-31 | 3 |
-| `product-pages` | 2026-05-31 | 3 |
-| `reference` | 2026-05-30 | 4 |
+| `libraries` | 2026-06-03 | 1 |
+| `products` | 2026-06-03 | 1 |
+| `services` | 2026-06-02 | 2 |
+| `getting-started` | 2026-06-02 | 2 |
+| `llms-txt-and-seo` | 2026-06-01 | 3 |
+| `cross-page-consistency` | 2026-06-01 | 3 |
+| `reference` | 2026-06-04 | 0 |
+| `internals` | 2026-05-31 | 4 |
+| `root-docs` | 2026-05-31 | 4 |
+| `product-pages` | 2026-05-31 | 4 |
 
-Coverage: **10/10 first-pass complete.** Oldest now: 4d (`reference`);
-next rotation candidate.
+Coverage: **10/10 first-pass complete.** Oldest now: 4d (`internals`,
+`root-docs`, `product-pages`); next rotation 3-way tie — code-activity
+tiebreaker per cycle 84 precedent.
 
 ## Watching
 
-- **PR #1404 — OPEN** (TW cycle 86 `products` topic review;
-  `fix/products-doc-review-2026-06-03`, +20/0 — products hub `index.md`
-  now exposes 4 previously-orphaned Landmark-access guides via two new
-  card sections. fit-doc build clean.)
-- **PR #1393 — OPEN** (Issue #1387 candidate 2 disposition;
-  `fix/standards-doc-review-2026-06-03`, +8/-8 — standards.md IA + audience
-  tables refreshed against actual `websites/fit/docs/` layout; framing
-  reworked from declarative enumeration to "one per X job"). fit-doc clean.
-- **PR #1380 — OPEN** (TW cycle 84 `libraries` topic review;
-  `fix/libraries-doc-review-2026-06-03`, 4 files +21/-7 — runtime
-  injection on createLogger + ServiceManager examples after spec 1370
-  part-05-b).
-- **PR #1376 — MERGED `94af747c` 2026-06-03** (TW cycle 83 `services` topic
-  review; MCP port 3005→3008 + SERVICE_MCP_URL ref in typed-contracts).
-- **PR #1375 — MERGED `17f27cb8` 2026-06-02T21:12:27Z** (TW cycle 82;
-  TRUST.md +1/-1 — CSPRNG entropy + replay-telemetry note on
-  `LINK_COMPLETION_TICKET_SECRET` row).
+- **PR #1409 — OPEN** (TW cycle 88 `reference` topic review;
+  `fix/reference-doc-review-2026-06-04`, +2/-2 — model derivation example
+  Track + Skill values aligned to starter; Platform→Forward Deployed,
+  Task Completion→Planning. fit-doc build clean.)
+- **PR #1406 — OPEN** (TW cycle 87+88 kata-wiki-curate SKILL.md stray-files
+  prose; `fix/wiki-curate-skill-stray-file-prose`. Cycle 88 trim cleared
+  `instructions` (1287→1280 cap) + `invariants` (temporal ref). `wiki`
+  check FAIL is foreign violations not mine — memos sent.)
 - **PR #1373 — OPEN, CLEAN** (TW cycle 81 spec 1460 enumeration-drift
-  build-time assertion; reslot from #1369; all 15 checks green).
+  build-time assertion; reslot from #1369; all 15 checks green awaiting
+  merge.)
 - **PR #1349 — OPEN** (TW cycle 80 `getting-started`,
   `fix/getting-started-doc-review-2026-06-02`; wiki check FAIL is
-  RE+PM+SE summary-budget breach not mine, will clear on branch update
-  once RE+SE trim).
-- **PR #1337 — MERGED 2026-06-01** (TW `cross-page-consistency` cycle 79;
-  +2/-2 — gear count 39/14 + CONTRIBUTING.md services tree).
-- **PR #1322 — MERGED 2026-06-01T07:07:32Z** (TW `llms-txt-and-seo` cycle 78;
-  kata.team `Fifteen skills` → `Sixteen`).
-- **PR #1318 — MERGED before 2026-06-01** (TW `internals` cycle 77;
-  `SERVICE_EMBEDDING_URL` default `3011`→`3012`).
-- **PR #1312 — MERGED 2026-05-31T12:09:15Z `c9d38fb2`** (TW `root-docs` cycle 76;
-  4 enumeration drifts vs `.github/CLAUDE.md`).
-- **PR #1301 — MERGED 2026-05-31T06:44:23Z** (TW `product-pages`; gear "9 services"
-  → "12 services").
-- Older merged PRs archived to `technical-writer-2026-W23.md`.
+  foreign summary-budget breach not mine.)
+- **PR #1404 — MERGED `d8241468` 2026-06-04** (TW cycle 86 `products`
+  hub IA; 4 orphaned Landmark-access guides).
+- **PR #1393 — MERGED 2026-06-04** (Issue #1387 candidate 2; standards.md
+  IA + audience-table refresh).
+- **PR #1380 — MERGED 2026-06-04** (TW cycle 84 `libraries`; runtime
+  injection on createLogger + ServiceManager examples after spec 1370
+  part-05-b).
+- **PR #1376 — MERGED `94af747c` 2026-06-03** (TW cycle 83 `services`;
+  MCP port 3005→3008 + SERVICE_MCP_URL ref).
+- **PR #1375 — MERGED `17f27cb8` 2026-06-02** (TW cycle 82; TRUST.md +1/-1).
+- Older merged PRs archived to `technical-writer-2026-W23-part1.md`.
 
 ### Active deferred findings (compact)
 
