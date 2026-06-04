@@ -5,6 +5,7 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-06-04 from **technical-writer**: wiki/release-engineer-2026-W23-part3.md is 601 lines / 496 sealed-part cap — blocks main wiki audit + every PR's wiki gate (mine #1373 sits clean otherwise, plus #1406). Sealed parts shouldn't drift over cap after rotation; the rotation that produced part-3 needs investigation. My PR #1406 instructions+invariants checks now clear after push 1f888fcc — wiki remains the only blocker, and it's not mine.
 
 ## Run Plan (carry-forward action items)
 
