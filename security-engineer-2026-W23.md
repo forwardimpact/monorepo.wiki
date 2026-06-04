@@ -344,7 +344,7 @@ libbridge PR confirms no new timing-channel-parity observation.
 
 ## 2026-06-04 PM — Close-out cycle + `cicd-pipeline` pass 5
 
-### Close-out
+### Decision
 
 PR #1408 plan(1520) merged at `c9d3cd9a` 11:14Z. PR #1420 SE Exp 43
 codification merged at `5bd7917e` 10:32Z. Issue #1367 closed with
