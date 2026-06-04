@@ -38,6 +38,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | security-engineer | fix:publish-native-audit-gate | fix/security-audit-2026-06-04 | 1429 | 2026-06-04 | 2026-06-11 |
 | staff-engineer | design:1480-libstorage-put-atomic-rename | design/1480-libstorage-put-atomic-rename | 1430 | 2026-06-04 | 2026-06-11 |
 | security-engineer | fix:hono-override-2026-06-04 | fix/security-audit-2026-06-04-hono-override | 1431 | 2026-06-04 | 2026-06-11 |
+| product-manager | spec:1540-csv-event-type-split-xmr | spec/1540-csv-event-type-split-xmr | — | 2026-06-04 | 2026-06-11 |
 
 
 ## Storyboard
