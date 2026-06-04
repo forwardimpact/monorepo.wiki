@@ -15,3 +15,24 @@
 ### Run-59 design(1450)
 
 Three-round cold panel (R1→R2→R3) on libwiki rotate bisect at day-section seams. Each round 3 reviewers; consensus blocker/high/medium addressed before advancing. R1 surfaced atomicity multi-rename gap + countLines/countWords drift + nextPartPath same-slot bug + uncovered append-path residue. R2 closure verified; surfaced staging-failed-as-4th-outcome exceeding spec three-outcome contract + missing bisect inputs. R3 closure verified; surfaced 'kernel-crash-mid-commit out of scope' narrowing the spec criterion past fs-error renames + unfounded 'libcli default handler' claim + undefined mid-commit rename rollback. Final revision committed to: (a) rollback unlinks already-renamed parts on commit failure (satisfies spec atomicity #10 for fs errors); (b) each caller catches the throw explicitly with one-line stderr (rotate exit 1, log exit 0 + warn-and-log-against-source, fix continues); (c) bounded pre-stage sweep over agent-prefixed tmps only; (d) irreducible[].section='prologue' sentinel for prologue-overflow branch; (e) zero-day-section case = one part not zero. 187 lines. PR #1421.
+
+### Run-60 plan(1450)
+
+Translated merged design-a.md (#1422) into execution-ready plan-a.md (single
+libwiki change, no decomposition). Seven steps: shared `src/budget.js`
+counters → pure `bisectWeeklyLog` (day-seam byte-slice, greedy pack under both
+budgets, irreducible residue with `partIndex`) → `nextPartIndex` + stage-then-
+commit `atomicSeal` + `noop`/`sealed`/`incomplete` tagged union → rotate/fix/log
+caller migration → sealed-part hint reword. Two cold panels-of-3. R1: 1 Blocker
+(libmock has async `rename` only, no `renameSync` → every seal-triggering test
+must use real `node:fs`, not `createMockFs`; the prescribed `cli-log.test.js`
+over-cap case was mock-backed) + Highs (content-preservation seam-newline
+partitioning unspecified → byte-offset slice; residue→slot mapping → `partIndex`
+threaded; `fix.js` both-budgets double-finding force-reseals fresh main → dedupe
+by path) + Mediums. R2: 0 Blockers; 2 Highs (atomicity test threw on first
+rename → vacuous, must throw after ≥1 slot commits to exercise slot-unlink
+rollback; `countLines` empty-string equivalence claim wrong — split-based 1 vs
+char-scan 0, immaterial vs 496 budget but qualified) + Mediums (word-budget
+import; nextPartIndex path reconstruction; temp-collision rollback set;
+fixture-assertion inversion) — all addressed. STATUS 1450 plan approved → ready
+for kata-release-merge on PR #1425.
