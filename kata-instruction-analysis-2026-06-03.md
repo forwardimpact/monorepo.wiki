@@ -4,10 +4,6 @@
 **Author:** Claude (interactive research session)
 **Status:** Proposal — not yet specced or approved
 
-> A related but separate proposal lives at
-> `wiki/kata-component-analysis-2026-06-03.md`. This document stands on its
-> own; read the two independently.
-
 ## Background
 
 The **Kata Agent Team** is an autonomous, continuously-improving agent team that
