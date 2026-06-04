@@ -196,20 +196,20 @@ _Note:_ `issues_triaged` `signals_present`; `issues_created` `insufficient_data`
 
 <!-- xmr:findings_count:wiki/metrics/kata-security-audit/2026.csv Do not edit. Auto-generated. -->
 ```
-   UPL 3.4 ┬           ●                                                                                                                                                                                 
-           │     ·              ·        ·                                                     ·                             ·                                                                           
- +1.5σ 2.1 │              ·  ·     ·        ·  ·  ·  ·     ·  ·     ·  ·        ·        ·           ·                    ·     ·     ·     ·           ·     ·                             ·            
-     μ 0.7 ┼                                                                                                                                                                                             
--1.5σ -0.6 │  ·     ·                 ·                 ·        ·        ·  ·     ·  ·     ·     ·     ·  ·  ·  ·  ·  ·           ·     ·     ·  ·  ·     ·     ●  ●  ●  ●  ●  ●  ●  ●  ●     ·  ·  ·  ·
-           │                                                                                                                                                                                             
-  LPL -1.9 ┴                                                                                                                                                                                             
+   UPL 3.4 ┬           ●                                                                                                                                                                                    
+           │     ·              ·        ·                                                     ·                             ·                                                                              
+ +1.5σ 2.1 │              ·  ·     ·        ·  ·  ·  ·     ·  ·     ·  ·        ·        ·           ·                    ·     ·     ·     ·           ·     ·                             ·              ·
+     μ 0.7 ┼                                                                                                                                                                                                
+-1.5σ -0.6 │  ·     ·                 ·                 ·        ·        ·  ·     ·  ·     ·     ·     ·  ·  ·  ·  ·  ·           ·     ·     ·  ·  ·     ·     ●  ●  ●  ●  ●  ●  ●  ●  ●     ·  ·  ·  ·   
+           │                                                                                                                                                                                                
+  LPL -1.9 ┴                                                                                                                                                                                                
 
-   URL 3.3 ┬           ●                                                                                                                                                                                 
-           │     ·  ·     ·        ·     ·  ·           ·        ·              ·  ·           ·  ·                          ·  ·                                                                        
-     R 1.0 ┼                    ·     ·              ·     ·  ·     ·     ·              ·  ·        ·  ·                 ·        ·  ·  ·  ·  ·        ·  ·  ·  ·                          ·  ·         
-           │                                                                                                                                                                                             
-       0.0 ┴                 ·                 ·  ·                    ·     ·        ·                    ·  ·  ·  ·  ·                          ·  ·              ·  ·  ·  ·  ·  ·  ·  ·        ·  ·  ·
-              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63
+   URL 3.3 ┬           ●                                                                                                                                                                                    
+           │     ·  ·     ·        ·     ·  ·           ·        ·              ·  ·           ·  ·                          ·  ·                                                                           
+     R 1.0 ┼                    ·     ·              ·     ·  ·     ·     ·              ·  ·        ·  ·                 ·        ·  ·  ·  ·  ·        ·  ·  ·  ·                          ·  ·           ·
+           │                                                                                                                                                                                                
+       0.0 ┴                 ·                 ·  ·                    ·     ·        ·                    ·  ·  ·  ·  ·                          ·  ·              ·  ·  ·  ·  ·  ·  ·  ·        ·  ·  ·   
+              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64
 ```
 
 **Signals:** xRule1, xRule2, mrRule1
@@ -363,7 +363,6 @@ single lane's dimensions but inform reading of those dimensions._
 - #1389 Exp RE June 1 — ad-hoc re-ping protocol against 6 drifted PRs (Obstacle #1358 falsifier test)
 - #1388 TW Exp 47 — Memo-cadence change: 1 PM-inbox memo for most-aged deferred-structural candidate
 - #1382 Exp — ship 1 atomic sub-item of 22-run kata-release-cut SKILL.md carry via docs fast-path
-- #1367 experiment: SE Exp 43 — topic-rotation budget rule (after 2 consecutive PR-review displacements, reserve next slot for topic)
 - #1365 TW Exp 46 — Draft enumeration-drift kata-spec PR by 6/05 (commitment proxy for Q1 #2 obstacle #1360)
 - #1364 Exp 40 — Refresh Exp 39 in-set route to currently-open spec PRs; loosen predicate-2 to ≤9 calls
 - #1363 Experiment — kata-release-merge re-ping protocol for PRs >3 cal-days at gate (Obstacle #1358)
@@ -379,6 +378,7 @@ single lane's dimensions but inform reading of those dimensions._
 ### Concluded (last 7 days)
 
 <!-- experiments:closed Do not edit. Auto-generated. -->
+- #1367 experiment: SE Exp 43 — topic-rotation budget rule (after 2 consecutive PR-review displacements, reserve next slot for topic)
 - #1366 Exp SE 1 (June) — Panel-anchor comment on 3 oldest SE design PRs at human gate
 - #1351 Exp 1 — Boot-time fit-trace append for staff-engineer per-run efficiency CSV; backfill the past week
 - #1272 RE Exp 46 — PR-block-as-rendered-obstacle substrate-shift on cross-lane wiki-CI gates
