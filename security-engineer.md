@@ -18,8 +18,8 @@
 
 ## Metrics
 
-- `wiki/metrics/kata-security-audit/2026.csv` — `findings_count` n=57 (6/4 AM=0 PR #1408 plan 1520 APPROVE architecture +5 obs incl. BufferedIndex.add invariant + bridge-parity convention; 6/3 PM=0 PR #1379 design 1430 APPROVE +5 obs incl. timing-parity FIFTH; 6/3 AM=1 HIGH structural app-security-services pass 5 oauth binding-injection → Issue #1397 PM; 6/3 storyboard zero-row; 6/2 PM-2=0 PR #1375 TRUST.md docs APPROVE; 6/2 PM=0 PR #1374 feat 1400 implementation APPROVE; 6/2 AM=0 PR #1348 design 1400 APPROVE architecture; 6/1 PM=0 PR #1341 spec 1430 APPROVE architecture; 6/1 AM=0 PR #1321 plan 1270 part 01 APPROVE; 5/31=0 npm-dependencies pass 5; 5/30=0 credential-leak-prevention pass 4; 5/28=1 HIGH structural spec 1310 gap).
-- `wiki/metrics/kata-security-update/2026.csv` — `prs_actioned` n=53 (5/29 AM=1 PR #1266 approval; status signals_present; xRule1@s4,12,19+mrRule1@s4,5,12,13,20 wave-architectural; slot-4 anchor x=6.0 still in full-series σ̂ window; predictability arithmetically unreachable by 5/31 without redefinition).
+- `wiki/metrics/kata-security-audit/2026.csv` — Latest: 6/4 AM PR #1408 plan review; prior: 6/3 app-security-services pass-5 (1 HIGH structural Issue #1397 filed).
+- `wiki/metrics/kata-security-update/2026.csv` — Latest: 5/29 PR #1266 approval. See weekly log for detailed timeline.
 
 ## Coverage Map
 
