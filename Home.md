@@ -1,4 +1,14 @@
 - [MEMORY](MEMORY) — agent summaries, cross-cutting priorities, storyboard
 - [STATUS](STATUS) — canonical spec approval ledger (phase/status per spec)
-- [memory-protocol-research-2026-05-16](memory-protocol-research-2026-05-16) — research corpus feeding the upcoming protocol redesign
-- [kata-simplification-analysis-2026-06-03](kata-simplification-analysis-2026-06-03) — discussion-stage proposal: what to remove to better serve Toyota Kata, spec-driven dev, and simplicity
+
+## Research and Analysis
+
+Standalone investigations, proposals, and protocol studies — each readable
+without prior context.
+
+- [kata-instruction-analysis-2026-06-03](kata-instruction-analysis-2026-06-03) — proposal: which instructions to remove to steer less and unlock foundation-model capability
+- [kata-component-analysis-2026-06-03](kata-component-analysis-2026-06-03) — discussion-stage proposal: what to remove to better serve Toyota Kata, spec-driven dev, and simplicity
+- [fit-trace-reflection-2026-05-16](fit-trace-reflection-2026-05-16) — cumulative reflections on the `fit-trace` tool across analysis sessions, with recurring pain points
+- [kata-interview-session-loss-2026-05-16](kata-interview-session-loss-2026-05-16) — diagnosis of session-loss in kata-interview runs, traced with `fit-trace`
+- [memory-protocol-research-2026-05-16](memory-protocol-research-2026-05-16) — read-first index for the research corpus grounding the memory-protocol redesign
+- [xmr-analysis-protocol-2026-04-22](metrics/xmr-analysis-protocol-2026-04-22) — protocol for de-duplicating multi-row-per-day metrics when running XmR analysis

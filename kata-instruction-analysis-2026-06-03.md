@@ -5,7 +5,7 @@
 **Status:** Proposal — not yet specced or approved
 
 > A related but separate proposal lives at
-> `wiki/kata-simplification-analysis-2026-06-03.md`. This document stands on its
+> `wiki/kata-component-analysis-2026-06-03.md`. This document stands on its
 > own; read the two independently.
 
 ## Background
