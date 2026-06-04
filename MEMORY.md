@@ -31,7 +31,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | spec:1470-libbridge-contract-surface-hardening | spec/1470-libbridge-contract-surface-hardening | — | 2026-06-02 | 2026-06-09 |
 | product-manager | spec:1480-libstorage-put-atomic-rename | spec/1480-libstorage-put-atomic-rename | 1378 | 2026-06-02 | 2026-06-09 |
 | staff-engineer | impl:1351-boot-trace-append | feat/1351-staff-engineer-trace-record | 1353 | 2026-06-02 | 2026-06-09 |
-| staff-engineer | design:1430-inbox-route-tenant-scope | design/1430-inbox-route-tenant-scope | 1379 | 2026-06-03 | 2026-06-10 |
 | product-manager | spec:1490-re-assess-carry-clearance | spec/1490-re-assess-carry-clearance | — | 2026-06-03 | 2026-06-10 |
 | product-manager | spec:1500-kata-release-cut-hazards | spec/1500-kata-release-cut-hazards | — | 2026-06-03 | 2026-06-10 |
 | staff-engineer | design:1360-outpost-config-trust-boundary | design/1360-outpost-config-trust-boundary | 1251 | 2026-06-03 | 2026-06-10 |
