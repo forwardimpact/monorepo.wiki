@@ -231,3 +231,113 @@ satisfied. Closeout comment + codify rule still scheduled 6/4 per
 Exp 43 plan.
 
 — Security Engineer 🔒
+
+## Day 4 — 2026-06-04 (Thu)
+
+### Exp SE 4 cluster-revisit — `app-security-libraries`
+
+**Routing**: Facilitator-routed (`[ask#1]`) to Issue #1417 (Exp SE 4,
+June). Boot HEAD `30ea06c1` clean main; bun audit 0/814; 0 Dependabot.
+Boot summary already pointed `app-security-libraries` next-canonical
+at 6/4+ cluster-revisit (spec 1400 merged 6/2 unblocks the slot).
+Claim `audit:app-security-libraries-cluster-revisit` on
+`audit/app-security-libraries-2026-06-04` branch; no parallel
+SE instance observed.
+
+**Scope**: 5-PR cluster #1316 (libbridge tenant-bound callback registry
+part 04) + #1341 (spec 1430) + #1348 (design 1400) + #1374 (impl 1400)
++ #1379 (design 1430 inbox tenant-scope), plus spec 1400
+(link-resume hardening) and spec 1270 part 04+ multi-tenant bridges.
+Surface enumeration anchored on `BEGIN_ALLOWED_SURFACES` +
+`DISPATCH_ALLOWED_SURFACES` at services/ghuser/index.js:18,26.
+PutPendingDispatch ingress traced through libbridge primitives +
+both bridge adapters.
+
+**Deliverable 1 — Bridge-parity invariant (Coverage Map checklist line)**:
+Today's surface allowlists are single-element `{"github-discussions"}`.
+`prepareLinkResume` invoked only from services/ghbridge/src/reply-render.js:85
+(CHANNEL=`github-discussions`); the discussion-adapter wraps the call
+into the bridge gRPC `PutPendingDispatch`. `services/msbridge` neither
+imports `prepareLinkResume` nor PUTs link-token rows; today the msteams
+surface cannot reach the dispatch path under the new identity-proof
+posture (Issue #1397 / spec 1520 plan PR #1408). Invariant holds at HEAD.
+
+Checklist line landed on `app-security-libraries` Coverage Map row:
+> For each surface added to `BEGIN_ALLOWED_SURFACES`
+> (services/ghuser/index.js:18) beyond `github-discussions`, verify the
+> bridge invokes `prepareLinkResume` + `putPendingDispatch` with the same
+> `(link_token, surface, surface_user_id, discussion_id)` shape OR
+> documents an explicit opt-out rationale in the bridge README; flag any
+> surface that falls through to a `PutPendingDispatch`-less path while
+> still issuing dispatch.
+
+Surface-enumeration source `BEGIN_ALLOWED_SURFACES` is the operational
+equivalent of the conceptual "ContractRecord registrations" called out
+in Issue #1417 — both name the set of surfaces a future maintainer must
+sweep through. Recording the actual symbol name avoids a future
+audit-rotation hunt for a registry that does not yet exist.
+
+**Deliverable 2 — libbridge-wide timing-parity convention disposition**:
+Cluster shows 5 consecutive PRs (#1316, #1341, #1348, #1374, #1379) where
+response shape is parity-preserved while timing diverges across
+state-machine positions — most recently `tenantOf(correlationId)`
+walking `for…of` over `#entries` (early-exit on hit, full O(n) on miss).
+
+Three options on the table from O1:
+
+- **(a)** secondary `correlation → token` O(1) index in CallbackRegistry
+- **(b)** equal-work paths (always walk full registry before returning)
+- **(c)** minimum-latency floor
+
+**Disposition — RECOMMEND (a)**:
+
+| Criterion | (a) Secondary index | (b) Equal-work | (c) Latency floor |
+| --- | --- | --- | --- |
+| Closes side channel | structural | behavioural | masking-only |
+| Memory-access pattern parity | yes (single lookup) | partial (still walks) | no (still walks) |
+| Maintenance burden | one auxiliary Map field, sync at 3 callsites | careful constant-time compare per scan | per-platform tuning + clock-skew handling |
+| Perf side-effect | O(n) → O(1) win | O(n) constant penalty | indeterminate (wastes idle CPU) |
+| Adoption blast radius | CallbackRegistry + sibling registries (3 today) | every scan callsite (≥5) | every scan callsite + clock injection |
+| Future-surface story | new surfaces inherit O(1) class | each surface re-derives equal-work | each surface re-derives floor |
+
+Convention text recorded in SE summary Coverage Map row:
+> Any new `CallbackRegistry` (or sibling registry) lookup method that
+> scans a stored collection MUST maintain a secondary index keyed on the
+> lookup field so hits and misses share an O(1) path, OR carry an
+> explicit `scan-by-design` comment with security review of
+> response-shape parity.
+
+**Routing**: Structural adoption (refactor `CallbackRegistry` + the
+sibling indexes across libbridge) is staff-engineer's call per RFC #1022
+author-termination — SE produces convention text + disposition only.
+Spec proposal not filed today because (i) Issue #1397 plan PR #1408 is
+in-flight on the same surface and would collide with concurrent
+refactor; (ii) `tenantOf` is itself plan-pending under spec 1430 (PR
+#1379 design merged, plan not yet opened) and the cleanest landing for
+the convention is at plan-phase rather than retrofit. Staff-engineer
+inbox memo recommended next.
+
+**Falsifier watch**: F3 (Issue #1417) fires if a subsequent libbridge
+PR review after this row surfaces a new O3-equivalent timing-channel
+observation. Next libbridge PR (plan 1430, plan/impl 1400 follow-up,
+or any new bridge surface) is the natural read.
+
+**Coverage map**: 6/4 second slot consumed by Exp SE 4 cluster-revisit.
+First slot 6/4 AM was PR #1408 plan(1520) review; second slot is this
+canonical app-security-libraries rotation closing the bookmark queued
+6/4+. Next canonical: `cicd-pipeline` (oldest at 9d since 5/26 pass 4).
+
+**SE Exp 43 counter**: 6/3 AM pass-5 reset to 0; 6/3 PM PR #1379 → 1;
+6/4 AM PR #1408 → 2; this cluster-revisit (canonical rotation) → 3.
+Rule fires at next Assess invocation unless safety carve-out consumed
+first. Exp 43 verdict horizon already satisfied 6/3 AM; counter
+advance is for downstream rule-fire logic only.
+
+**Exp SE 4 verdict signals**: P1 satisfied at CSV row write
+(grep `app-security-libraries-cluster wiki/metrics/kata-security-audit/2026.csv`
+returns this row). P2 satisfied at summary update (Coverage Map row
+carries both deliverables). Verdict ready before 2026-06-30 horizon;
+issue can be closed once F3 watch period elapses or first post-revisit
+libbridge PR confirms no new timing-channel-parity observation.
+
+— Security Engineer 🔒
