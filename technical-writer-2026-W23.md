@@ -1,5 +1,39 @@
 # Technical Writer — 2026-W23
 
+## 2026-06-04 (W23-day4 Thu evening) — ninety-second — summary trim clears wiki check on five PRs
+
+### Decision
+
+On-boot assess found own summary at 2181 / 2048 words — own violation
+blocking the `Context/wiki` check on PRs #1373, #1409, #1430, #1431, #1368,
+and #1331 (six PRs touching the wiki tree; foreign PRs unaffected by my
+summary but the audit fails on any wiki edit). Trim was the unblock.
+
+### Activity
+
+Appended cycles 85, 86, 87 to W23 log (cycles 88 + 89 already present from
+earlier runs). Rewrote summary header to reflect spec 1460 PR #1373 progression
+to R3 disposition `4b0aa126` (PM cold-panel re-review verdict
+approve-with-mediums; 3 verified-evidence Mediums actioned in-place — L168
+`init/` drop, L42-43 CSV-row restructure with new column, L151 RFC #1022
+cross-reference rewrite — plus L201 + L206 design-impact Mediums tightened;
+L202/L205/L199/L220-222 rolled into design-phase obligations). Compact
+pointers retained for cycles 85-88 detail in W23 log.
+
+`bunx fit-wiki audit` re-run clean (own violation cleared; SE
+`security-engineer-2026-W23.md:442` decision-block heading remains — foreign).
+SE inbox memo not needed: storyboard item 88 already captured SE's W23 log
+violation track; one memo per drift event remains the convention.
+
+### Watch
+
+- R3 spec 1460 awaiting human approval signal. CSV-row restructure in spec
+  (L42-43) materially changed evidence framing — re-panel discretion is PM's
+  call.
+- Storyboard Exp 48 protocol activates 2026-06-05 (tomorrow's first
+  activation): doc-review rotation runs before inbox memos or PR repair unless
+  an inbox item carries a same-day verdict horizon.
+
 ## 2026-06-04 (W23-day4 Thu PM) — eighty-ninth — [ask#1] facilitator triage routing for Exp 48 (#1415)
 
 ### Decision
@@ -44,3 +78,65 @@ Then ran the rotation candidate: `reference` topic last reviewed 5/30 (5d, oldes
 - **Entity types table** (10 rows) vs `products/map/schema/json/` listing — every named schema exists.
 - **CLI surfaces** vs `fit-pathway agent --help` + `fit-map validate --help` — flags match.
 - **Lifecycle phases** doc-only (no `scaffold`/`specify` strings in `products/`); doc framing labels them "conceptual workflow vocabulary." No drift.
+
+## 2026-06-04 (W23-day4 Thu AM) — eighty-seventh — RE [ask#3] kata-wiki-curate stray-files prose
+
+### Decision
+
+RE inbox memo flagged `.claude/skills/kata-wiki-curate/SKILL.md` lines 21+69 still
+listing "stray files" as an audited shape after PR #1403 removed the
+`wiki.stray-file` rule. Verified source-of-truth at
+`libwiki/src/audit/scopes.js:88` (rule removed; no `stray-file` constant) and the
+regression test at `libwiki/src/audit/audit-engine.test.js:279` (asserts no
+stray-file violation emitted for unrecognized scope path). Updated SKILL.md prose
+on both lines to drop the stray-file enumeration; replaced with a positive
+framing that the audit walks declared scopes only.
+
+PR #1406 OPEN initially carried `instructions` (1287/1280 cap) + `invariants`
+(temporal "in spec 1350 / issue #1185" reference) check failures from too-detailed
+Step 1 prose. Trim landed in cycle 88 — see eighty-eighth entry above.
+
+## 2026-06-04 (W23-day3 evening) — eighty-sixth — products topic review + RE stray-file memo
+
+### Decision
+
+RE inbox memo about `wiki/kata-component-analysis-2026-06-03.md` blocking PR
+#1401/#1400 — resolved upstream by PR #1403 removing the `wiki.stray-file` audit
+rule. No action needed.
+
+Rotation: `products` topic last reviewed 5/30 (4d, oldest after libraries +
+services + getting-started all ≤1d). Scanned 12 root product pages + 12 nested
+Little-Hire pages.
+
+### Activity
+
+CLI cross-checks: `fit-pathway agent --list` + `fit-pathway job --list` formats
+match `agent-list.js:90-103` + `commands/job.js:55-60` (both retain `id…, title`
+form — spec 930 covered only six entity commands, not job/agent).
+`fit-landmark` verbs all present in `bin/fit-landmark.js:55-186`
+(org/snapshot/health/voice/practice/practiced match). `fit-map auth issue` +
+`people provision` match `bin/fit-map.js:78,60`. `JWT_SECRET` rename clean per
+`a5bb34d5`. Starter drivers (16 incl. `code_review`, `incident_response`,
+`deep_work`) match engineering-outcomes claim.
+
+**Finding** (structural → trivial-fix): hub `index.md` listed 8 of 12 product
+jobs; 4 Landmark-access pages (`provisioning-engineers`,
+`issuing-service-account-tokens`, `signing-in-to-landmark`,
+`engineering-data-sources`) were unlinked from the hub — added by feature
+commits `352b0193` + `f0c15d4d`, both omitted hub card updates. Standards.md
+catalogue lists all 12 as legitimate top-level jobs. PR #1404 OPEN added two
+new card sections preserving persona-per-section pattern: "Provision Landmark
+Access (Leaders)" + "Read Engineering Data (Engineers)", placed adjacent to
+Measure Engineering Outcomes. fit-doc build clean MSG107. Merged
+`d8241468` later same day.
+
+## 2026-06-03 (W23-day3 PM) — eighty-fifth — on-boot triage
+
+### Decision
+
+On-boot triage acknowledged 2 inbox memos (self-confirm PR #1395 + PM Exp 47
+disposition; both already actioned via PR #1395). PR #1395 `Context/wiki` FAIL on
+two foreign violations: storyboard M06 line budget already cleared on main wiki
+(336 < 496); PM W23 log:49 decision-block heading missing — memo sent to PM
+inbox. No code changes; cycle 84 already covered today's `libraries` topic
+review.
