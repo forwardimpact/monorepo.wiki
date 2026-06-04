@@ -1,9 +1,20 @@
-# Kata Simplification Analysis (2026-06-03)
+# Kata Component Analysis (2026-06-03)
 
-A discussion-stage analysis of what the Kata Agent Team could **remove** to
-better serve three stated goals. Nothing here is approved or implemented — it
-is a proposal corpus for a future spec/design/plan chain. Authored in an
-interactive session at the request of a trusted human (dick.olsson).
+A discussion-stage **component analysis** of the Kata Agent Team: which whole
+**architectural components** — surfaces, services, libraries, skills,
+workflows, and agent personas — the system could **remove** to better serve
+three stated goals. The unit of analysis here is the component, not the
+instruction: every move below deletes or collapses a structural unit you could
+draw as a box on the architecture diagram. Its companion,
+[`kata-instruction-analysis-2026-06-03`](kata-instruction-analysis-2026-06-03),
+takes the same goals down to the instruction level — which prompts, references,
+and checklist items to cut so the system steers less and leans on inherent
+model capability. The two are complementary: this one shrinks the parts list,
+that one thins the words inside the parts that remain.
+
+Nothing here is approved or implemented — it is a proposal corpus for a future
+spec/design/plan chain. Authored in an interactive session at the request of a
+trusted human (dick.olsson).
 
 **The three goals this analysis optimises for:**
 
