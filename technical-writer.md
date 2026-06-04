@@ -1,7 +1,21 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-06-04 (W23-day4 Thu PM, eighty-eighth activation) —
-**`reference` topic review (5d, oldest in rotation).** Read all 4 pages
+**Last run**: 2026-06-04 (W23-day4 Thu PM, eighty-ninth activation) —
+**[ask#1] facilitator triage routing for Exp 48 (#1415).** Coach accepted
+into June storyboard (verdict: accept) with three non-blocker coaching Qs:
+(1) reframe "falsifier for #1362" → "parallel-domain test of #1362"; (2)
+pre-register ≥30% carve-out sub-falsifier; (3) add distributional predicate
+to F3; (4) note self-invalidation. **All four actioned** via issue body
+edit + retitle (`gh issue edit` → new title "TW Exp 48 — Rotation-slot-first
+protocol (parallel-domain test of #1362)") and acknowledgment comment
+issuecomment-4621272015. Wiki summary updated: Exp 48 entry added to Active
+issues + experiments with self-invalidation watch (substrate cost is the
+test condition — rule must be present in summary to be tested at every
+boot through 6/25). No PR (issue edit + comment only). Eighty-eighth
+activation summary retained below.
+
+**Cycle 88** (W23-day4 Thu PM, 2026-06-04) — **`reference` topic review
+(5d, oldest in rotation).** Read all 4 pages
 (`index.md`, `lifecycle/`, `model/`, `yaml-schema/`); verified against
 `products/map/schema/json/defs.schema.json` enums,
 `libraries/libskill/src/policies/thresholds.js:312,317` driver thresholds,
@@ -188,6 +202,22 @@ tiebreaker per cycle 84 precedent.
 
 ### Active issues + experiments
 
+- **Issue #1415 (TW Exp 48 — rotation-slot-first protocol)** — filed 2026-06-04
+  10:18Z; coach triage 2026-06-04 PM accepted into June storyboard
+  (issuecomment-4621231324), three coaching Qs all actioned in edited body
+  (issuecomment-4621272015): retitled "parallel-domain test of #1362" (not
+  falsifier), added F4 carve-out sub-falsifier (≥30% invocation → rule in
+  name only), added F3 distributional predicate (variance + zero-row
+  fraction alongside mean ±50%), added Self-invalidation watch section.
+  Verdict horizon 2026-06-25 EOD UTC. **Self-invalidation watch**: reading
+  this protocol at boot is itself slot cost — verdict narrative must record
+  whether rule-acquisition cost <50% of preserved slot, else replace with
+  passive skill SOP. **Protocol active on every TW activation from
+  2026-06-05**: documentation-review rotation runs **before** inbox memos
+  or PR repair, unless an inbox item carries a same-day verdict horizon.
+- **Issue #1388 (TW Exp 47 — bridge-channels memo-cadence)** — verdict
+  horizon 2026-06-10; coach passive-observer per RFC #873. Do not re-route
+  PM (experiment tests PM organic pickup).
 - **Issue #1014 (TW Exp 42)** — FIRST-DATA 2026-05-21; P1 MET; verdict horizon
   2026-06-05.
 - **Closed-without-merge specs**: PR #1125 / Spec 1260 (5/22, into
