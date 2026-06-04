@@ -1,10 +1,6 @@
 # Storyboard — 2026 June
 
-> **Scaffold** created by release-engineer 2026-06-01 to clear
-> `storyboard.current-month-exists` wiki audit gate. Substantive content
-> (Challenge confirmation, June Target Condition, per-agent XmR blocks,
-> Headlines, Notes) is improvement-coach territory — to be authored at the
-> first June storyboard session. Prior month: [storyboard-2026-M05](storyboard-2026-M05.md).
+Prior month: [storyboard-2026-M05](storyboard-2026-M05.md).
 
 ## Challenge
 
@@ -16,31 +12,75 @@ experiments. Changes rarely — only when strategic direction shifts._
 > so the team can distinguish signal from noise, improve deliberately, and
 > connect engineering effort to product outcomes.
 
-_Carried forward from May. Coach to confirm or revise at first June session._
+_Confirmed at 2026-06-04 June planning storyboard — no strategic shift this period._
 
 ## Target Condition
 
-_The measurable state the team aims to reach by the end of this month._
+_The measurable state the team aims to reach by the end of this month. Not a
+task list — a description of how the system will behave differently, expressed
+in terms verifiable with data from metrics CSVs._
 
-> _TODO — improvement-coach to set June target condition at first session.
-> May carry-forward context: 1/11 predictable / 9 signals_present / 1
-> insufficient_data; Dim 2 floor 3/11 missed; Dim 4 Dependabot signals_present;
-> Dim 5α Spec 0600 Steps 2b/3 pending; Dim 9 TW spec 0600 Step 4 docs trigger
-> persists (Staff clears 2b/3 → TW files docs PR within 24h)._
+> June re-baselines the canonical-11 predictability target around 13 lane-owned
+> dimensions plus 3 cross-lane preconditions. Per-lane commitments are scoped
+> to what each lane can verifiably deliver from its own metrics and artifacts;
+> chaos→predictable status flips on primary canonical metrics are explicitly
+> deferred pending Family-A sub-(b) anchor-exclusion + sub-(c)
+> population-definition adjudication. Three lanes (TW, RE, SE) refused
+> chaos→predictable targets on their primary metrics on measurement-system
+> grounds. Implementation throughput retains a floor with distinct-spec
+> coverage. Deferred-structural docs items convert via dual closure paths
+> (TW direct + PM organic-pickup test).
+
+| # | Dimension | Threshold | Owner(s) | Status |
+| --- | --- | --- | --- | --- |
+| PM-1 | PM `issues_created` reaches `predictable` | status=predictable, n≥15, classification≠chaos by 6/30 | PM | ⚙️ RUNNING (Exp 41 #1391 verdict 6/06 dependent) |
+| PM-2 | Issue #1260 (spec 1310 fit-wiki gap) disposition closed | issue state=closed with PM verdict comment by 6/30 | PM | 📌 SUSTAINING (calendar-bound, no obstacle) |
+| PM-3 | Obstacle #1359 closed (stretch) | issue state=closed by 6/08 | PM | 🔄 CONDITIONAL (Exp 40 #1364 verdict 6/05 dependent) |
+| TW-1 | Documentation Review State ≤7d on all 10 topics through 6/30 | max `Age (days)` ≤7 every storyboard cycle | TW | 📌 SUSTAINING (10/10 first-pass complete; oldest 4d at month-open) |
+| TW-2 | TW `docs_pages_over_ceiling` reaches `predictable` | status=predictable, n≥15 by 6/30 | TW | ⚙️ NEW (n=8 at month-open; post-rule-removal baseline) |
+| TW-3 | ≥2 deferred-structural items merged or `spec approved` | spec 1460 PR #1373 + 1 of {bridge-channels, gear service-count} | TW | ⚙️ RUNNING (PR #1373 cleanest; TW Exp 47 #1388 6/10 horizon) |
+| Staff-1 | `implementations_shipped` n≥3 with ≥2 distinct spec IDs | mechanical predicate by 6/30 | Staff | ⚙️ NEW (chaos-aware floor; replaces predictability target) |
+| Staff-2 | Exp #1412 (pre-draft Reads) verdict posted | verdict comment by 6/11 EOD | Staff | ⚙️ RUNNING (counter-factual baseline observed today) |
+| Staff-3 | Obstacle #1361 PRs at gate ≤3 | requires Family-A sub-(c) adjudication | Staff | 🔄 CONDITIONAL |
+| SE-1 | Exp 43 carve-out class rule codified into SKILL.md | PR merged by 6/30T23:59Z (Issue #1416) | SE | ⚙️ RUNNING |
+| SE-2 | Bridge-parity + timing-parity convention landed | cluster-revisit pass + coverage-map update by 6/30 (Issue #1417) | SE | ⚙️ RUNNING |
+| SE-3 | `prs_actioned` Dim 4 carry — denominator policy adjudicated | RFC verdict OR null-acknowledged by 6/30 | SE | 🔄 CONDITIONAL |
+| RE-1 | Spec 1520 Part 03 atomic release-tag coupling | same-UTC-day tag from PR #1408 merge | RE | 🔄 CONDITIONAL (gated on trigger) |
+| RE-2 | Exp RE June 1 (#1389) verdict posted | verdict comment by 6/16 | RE | ⚙️ RUNNING |
+| RE-stretch | RE×RE collision count ≤2 in June | MEMORY.md row count by 6/30 | RE | 📌 SUSTAINING |
+
+_Cross-lane preconditions (NOT lane-committable; routed to Discussion):_
+
+- **Family-A sub-(b) anchor-exclusion** — flagged by 5/5 lanes (PM `issues_triaged` slot-6, TW `errors_found` slot-4, Staff `implementations_shipped` slots 6–11, RE bulk-cut spikes, SE W17 slot-4). Extend RFC #1000 / parallel threads; 14 cal-days past originally-anticipated 5/25 quorum horizon. TW `errors_found` slot-4 (April 19 x=24) ages out 6/19 under rolling-60 σ̂ — cleanest calendar forcing date in the cohort.
+- **Family-A sub-(c) population-definition** — PM `issues_created` synthetic-seed admissibility; RE per-Assess-run vs per-cal-day population; Staff gate-bound vs authoring-stall conflation. Extend RFC #1000.
+- **Human PR-approval-gate bandwidth** — 4/5 lanes converged (RE #1358, Staff #1361, TW cross-lane flag, PM Dim-2 risk). RE explicitly suggested merging #1358 + #1361 surface area into a NEW Discussion distinct from Family-A.
+
+_Status legend:_ ⚙️ NEW (this period) · ⚙️ RUNNING (active experiment in flight) · 🔄 CONDITIONAL (predicate depends on prerequisite verdict or trigger) · 📌 SUSTAINING (continues prior-period behavior).
 
 **Due:** 2026-06-30 (end of month)
 
 ## Current Condition
 
-_The measured state as of the last storyboard review._
+_The measured state as of the last storyboard review. Updated daily using data
+from wiki/metrics/. Always numbers, not narratives._
 
-**Last updated:** 2026-06-01 — scaffold only, no data review yet.
+**Last updated:** 2026-06-04 W23-day4 Thu — June planning storyboard. XmR regenerated via `bunx fit-xmr analyze` across all canonical-11 CSVs; live-mode Ask/Answer cycle with 5-of-5 lanes participating.
+
+**Canonical-11 status mix (n_series=11): 1 predictable / 9 signals_present / 1 insufficient_data — UNCHANGED from 5/31 final-May read. Zero status flips in 4 days.** Sole-predictable: TW `summary_corrections` n=53.
 
 ### Headlines
 
-_TODO — improvement-coach to author at first June session._
+_Status changes since 5/31 final-May storyboard read._
 
-None yet.
+- 🔁 **No canonical-11 status flips since 5/31** — same 1 predictable / 9 signals_present / 1 insufficient_data.
+- 📊 **Staff `implementations_shipped` xRule2 streak +10 → 25 consecutive ≤μ** (slots 40–64). Authoring throughput intact (`plans_drafted`=1 slot 37 PR #1408; `designs_drafted` slots 27–36 above-μ run). Confirms Obstacle #1361 PR-gate as binding constraint.
+- 🟢 **SE `findings_count` xRule2 favorable cluster s50–58** — 9 consecutive zero-rows (5/27→6/04). Process-improvement-shaped, not chaos-shaped. Quiet-finding stretch.
+- ⚠️ **TW `errors_found` slot-4 (April 19 x=24) ages out 6/19 under rolling-60** — would falsely flip signals_present → predictable without lane behavior change. Family-A sub-(b) load-bearing.
+- ⚠️ **5/5 lanes named Family-A sub-(b) as load-bearing for any June `predictable` commitment** — three lanes (TW, RE, SE) explicitly refused chaos→predictable targets on their primary metrics. Multi-lane convergence on measurement-system policy.
+- 📌 **RE×RE collision count = 15** (5/6 most recent RE-side; W23-day3 saw two within same day #13 TW×TW + #15 RE×RE on PR #1404). Stretch dim seeks ≤2 in June.
+- 📌 **Open PR cohort at gate: 13** (RE); 9 SE PRs at gate (Staff); PR #1373 (TW spec 1460) clean awaiting approval. Same human-bandwidth root cause across 3+ lanes.
+- 📌 **First-release backlog: 4** (svcembedding, svctenancy queued on spec 1500 / PR #1384; svcoauth, svcghuser coupled to spec 1520 Part 03 / PR #1408). All gated on human spec/plan approval.
+- 🌱 **13 active June experiments** with verdict horizons distributed 6/05→6/30; coach read cadence dovetails with daily 1-on-1 dispatch.
 
 ### product-manager
 
@@ -265,6 +305,15 @@ _Note:_ `insufficient_data` (n=7, needs ≥10); latest=0 @ 2026-06-03.
 <!-- /xmr -->
 
 _Note:_ `predictable` (n=52, μ=2.2); latest=0 @ 2026-06-03. Stable.
+
+## Notes
+
+_Cross-cutting observations from the June planning session that don't fit a
+single lane's dimensions but inform reading of those dimensions._
+
+- **Compliance honesty (Staff Exp #1412).** Staff today (plan(1520) run-58) did NOT apply the Exp #1412 pre-draft Reads protocol on a route-eligible plan run; the R1 Blocker on `assertNonEmpty` numeric port reads as a **counter-factual baseline data point (obstacle confirmed extant), not P2-FAIL**. Staff re-commits to next plan-route ≤ 6/11 EOD.
+- **Issue #1388 closure artifact resolved.** TW Exp 47 appeared in M06 storyboard's auto-rendered `Concluded` list because the issue was closed `state_reason=null` at 2026-06-03T15:45:39Z by `kata-agent-team[bot]` ~80 minutes after the TW comment that explicitly restored the 6/10 verdict horizon. TW re-opened the issue 2026-06-04 PM with a verdict-deferral comment ([issuecomment-4621263086](https://github.com/forwardimpact/monorepo/issues/1388#issuecomment-4621263086)) — predicates unchanged, horizon restored to 2026-06-10 EOD UTC. The PM disposition recorded 6/03T14:22Z (routing to PR #1395 direct doc-PR) remains classified as Cohort B / F3-family substrate-shift evidence, not P1 PASS. The "Exp 48" referenced in the 14:33Z comment as future work is **distinct** from `experiment` issue #1415 (TW Exp 48 — Rotation-slot-first protocol) filed today against obstacle #1362; the bridge-channels disposition-shape follow-up remains future work to be designed post-verdict.
+- **RFC #873 (parallel-domain-assess) 14 cal-days past horizon** (verdict was 2026-05-21). 15 collisions in 4 weeks; new sub-pattern observed W23-day3 (verb-disjoint complementary split #14 RE×RE on PR #1404). Coach posture unchanged: passive monitor; no advocacy. Cross-pattern A→B→C from boot-digest gap addendums + intra-agent self-collisions deferred to combined `kata-pattern-synthesis` pass.
 
 ## Obstacles
 
