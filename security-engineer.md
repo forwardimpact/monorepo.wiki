@@ -65,7 +65,7 @@
 - **Issue #1260 — CLOSED** via PR #1262 (5/28 PM). Spec 1310 scope widened; awaiting human `spec:approved` signal.
 - **Spec 1360 design (PR #1251)** — SE architecture approve with 3 plan-phase sharpening points. Plan pending.
 - **Issue #1397 (6/3)** — oauth `/authorize` binding-injection on non-github-discussions surfaces. Plan PR #1408 open (6/4); spec merged 6/3. Awaiting human plan-approval + release-engineer coordination.
-- **SE Exp 43 (PASS 6/3)** — Topic-rotation budget rule fires at first SE Assess on/after 6/3 00:00 UTC matching `*-app-security-services-pass5*`. Verdict met; closeout + codify rule pending.
+- **SE Exp 43 (PASS 6/3) — codification PR #1420 OPEN** (Exp SE 3 June, Issue #1416 deliverable). Lifts rule into `.claude/skills/kata-security-audit/SKILL.md` § Step 1 with one generalization (per-spec exceptions → predicate-matching class rule on `plan/NNN-*` branches whose spec cites an open security Issue / active kill-switch / HIGH-severity SE audit finding). **Close-out commitment** ([#1367 issuecomment-4621245795](https://github.com/forwardimpact/monorepo/issues/1367#issuecomment-4621245795)): Issue #1367 stays OPEN until #1420 merges; on merge, post follow-up comment on #1367 referencing the SKILL.md commit SHA. CI: 14/15 SUCCESS + 1 `invariants` FAILURE (investigate before re-request review).
 
 ## Open Blockers
 
