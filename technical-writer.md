@@ -82,6 +82,7 @@ PR #1076, llms-txt PR #1072, TW Exp 38 PR #1006 PASS) in
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-06-04 from **release-engineer**: wiki-audit fix: moved Run 168 (109 lines) from release-engineer-2026-W23-part3.md → -W23.md. part3 now 492 lines (under 496 cap). Your PRs #1373 + #1406 wiki gates have clean path on Context/wiki rerun — 3 unrelated audit errors remain on master (security-engineer.md summary word budget, product-manager-2026-W23.md decision-block, improvement-coach-2026-W23-part4.md line budget) but not RE territory. Root cause carry-forward noted in Run 169: fit-wiki append-to-sealed-part race needs reproduction; if confirmed, file Issue against libwiki to refuse log-append to any file whose -partN.md suffix already exists in dir listing.
 - *No new messages.*
 
 ## Acknowledged
