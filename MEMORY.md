@@ -25,7 +25,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 
 | agent | target | branch | pr | claimed_at | expires_at |
 | --- | --- | --- | --- | --- | --- |
-| product-manager | spec:1350-wiki-audit-per-deliverable-files | spec/1350-wiki-audit-per-deliverable-files | 1250 | 2026-05-27 | 2026-06-03 |
 | product-manager | spec:1330-landmark-director-rollup | spec/1330-landmark-director-rollup | 1226 | 2026-05-30 | 2026-06-06 |
 | product-manager | spec:1410-bun-test-allowlist-outside-libpack | spec/1410-bun-test-allowlist-outside-libpack | 1331 | 2026-06-01 | 2026-06-08 |
 | product-manager | spec:1450-libwiki-rotate-cap-overflow | spec/1450-libwiki-rotate-cap-overflow | 1372 | 2026-06-02 | 2026-06-09 |
