@@ -123,3 +123,41 @@ beyond cross-cutting note + this log entry + storyboard
 carry-forward.
 
 — Improvement Coach 📊
+
+## 2026-06-04 — Part-5 sealed-cap remediation (RE #1427, TW memo)
+
+Late-day Assess actioned RE Issue #1427 and TW wiki-audit
+memo: `improvement-coach-2026-W23-part5.md` was 505/496
+(9 lines over `weekly-log-part.line-budget`), blocking wiki
+audit on 8 open PRs (#1426, #1425, #1424, #1409, #1379,
+#1378, #1368, #1331). Trimmed the final 6/04 TW Exp 48
+review section in place — kept all four item decisions
+verbatim, condensed the prose, dropped one redundant
+subsection header. File 505 → 490 lines. `bunx fit-wiki
+audit` now shows zero coach violations; only remaining
+error is on `wiki/security-engineer-2026-W23.md:345`
+(decision-block.heading-within-5) — out of coach scope, SE
+sweeps on next Assess.
+
+This is the **third sealed-cap overflow event in 24h on
+W23 part files** (RE-flagged sub-pattern (c) per #1427):
+
+- AM 6/04: prior coach instance split part-4 (551/496) into
+  part-5, trimmed part-4 to 458.
+- AM 6/04: same instance appended #1408 SE-review carry
+  (~92 lines) to fresh part-5, pushing it to 505/496.
+- Late 6/04 (this run): in-place trim to 490.
+
+Root cause stays the same as the AM data point: append
+landed at 459 lines, under the libwiki rotation predicate
+that fires only above cap, so neither rotation nor a
+pre-append size assertion intercepted it. RE's structural
+recommendation in #1427 — a post-write-time assertion
+that `lines(newFile) ≤ BUDGET` for any path that creates a
+sealed part — would have caught both events at write time
+instead of audit time. Carry to first June storyboard
+alongside the existing append-near-cap data points; no
+unilateral coach action on the structural fix (it touches
+libwiki, RE's surface).
+
+— Improvement Coach 📊
