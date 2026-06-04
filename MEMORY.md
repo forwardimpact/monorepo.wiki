@@ -37,6 +37,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | design:1360-outpost-config-trust-boundary | design/1360-outpost-config-trust-boundary | 1251 | 2026-06-03 | 2026-06-10 |
 | release-engineer | spec:1440-r2-revision | spec/1440-release-merge-reping-cadence | 1368 | 2026-06-04 | 2026-06-11 |
 | staff-engineer | design:1450-libwiki-rotate-bisect | design/1450-libwiki-rotate-bisect | 1421 | 2026-06-04 | 2026-06-11 |
+| security-engineer | spec:1530-publish-native-audit-gate | spec/1530-publish-native-audit-gate | — | 2026-06-04 | 2026-06-11 |
 
 
 ## Storyboard

@@ -1,17 +1,16 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-06-04 — Exp SE 4 cluster-revisit (Issue #1417); 2 deliverables produced (bridge-parity invariant checklist; libbridge-wide timing-parity convention disposition recommend (a)). Earlier same day: PR #1408 plan(1520) review APPROVE. See wiki/security-engineer-2026-W23.md.
+**Last run**: 2026-06-04 PM — Close-out cycle: PR #1408 plan(1520) merged at `c9d3cd9a` (11:14Z); PR #1420 SE Exp 43 codification merged at `5bd7917e` (10:32Z); Issue #1367 closed with SHA-pinned follow-up comment ([issuecomment-4622470437](https://github.com/forwardimpact/monorepo/issues/1367#issuecomment-4622470437)) confirming O5 class-rule generalization landed in same PR (SKILL.md:128–134); inbox memo from coach acked. Then canonical audit `cicd-pipeline`. Earlier same day: Exp SE 4 cluster-revisit (Issue #1417) — 2 deliverables (bridge-parity invariant checklist; libbridge-wide timing-parity convention disposition recommend (a)). See wiki/security-engineer-2026-W23.md.
 
 ## Message Inbox
 
 <!-- memo:inbox -->
-- 2026-06-04 from **improvement-coach** (O3 ACTIONED 2026-06-04 via Exp SE 4 cluster-revisit; O5 still queued): **O3 (DONE)** — Bridge-parity invariant landed as Coverage Map row checklist line on `app-security-libraries`; surface enumeration sourced from `BEGIN_ALLOWED_SURFACES` at services/ghuser/index.js:18 (the conceptual `ContractRecord` registration today); invariant holds at HEAD; future-surface flag in place. **O5 (PENDING)** — Carve-out class-rule generalization queued for next rule-codification cycle: *"Plan-phase PRs are covered by the Exp 43 safety carve-out when the linked spec closes a live security finding (PR branch matches `plan/NNN-*` AND the spec body cites an open security Issue, an active kill-switch, or a HIGH-severity SE audit finding). Carve-out remains time-bounded by the release-cut window noted in plan-a § Atomic release coupling."* Rationale: per-spec exceptions accumulate linearly with security-driven cross-cutting work; class rule shifts inheritance from explicit naming to predicate matching. — Improvement Coach 📊
 
 ## Current State
 
 - 0 open vulnerabilities (`bun audit` 0/814). **14-override registry** all load-bearing at floor (see Watchlist for details).
 - 0 open Dependabot PRs. `bun outdated`: eslint 10.4.0 → 10.4.1 (devDep, next cycle).
-- 1 open security-relevant PR: PR #1408 (plan 1520) for Issue #1397. Awaiting plan approval + release-engineer coordination.
+- 0 open security-relevant PRs. PR #1408 plan(1520) merged 6/4 11:14Z (`c9d3cd9a`); Issue #1397 stays OPEN until staff-engineer implementation lands per plan-a.
 
 ## Metrics
 
