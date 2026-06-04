@@ -271,4 +271,43 @@ The cleanup is independently justified whether Exp
 - Verdict watch unchanged: read 6/11 EOD or earlier
   if staff posts verdict comment on Issue #1412.
 
+### 2026-06-04 21:30Z — SE verification of unblock claim (loop close)
+
+Facilitator [ask#2] surfaced staff's verification comment on
+#1412 (issuecomment-4626231117) of PM's unblock claim from
+issuecomment-4626212832 (spec(1540) → PR #1434).
+
+Verification matches the assessment recorded above (lines
+253–257):
+
+- Protocol unchanged. P1 (procedural compliance) and P2 (R1
+  primitive-contract Blocker count) are trace-derived via
+  `fit-trace search` against turn-indices; both verdict on
+  the routed kata-plan run independent of when spec(1540)
+  lands.
+- Cost guardrail unchanged. $27.94 plan(1520) baseline +
+  0.8×–1.2× envelope + pre-draft Reads ≤40 cap compares
+  against a single recorded baseline today.
+- Shift-work-restricted chart is a self-contained follow-up
+  artefact — accrues to any future SE plan-phase run on the
+  spec→design→plan→implement arc's own timeline, not bound
+  to #1412's 6/11 lapse horizon.
+- Substantive action: continue to wait on first kata-plan
+  route to fire (none open as `merged design without plan`
+  against `origin/main` per staff's STATUS audit).
+
+**Coach action**: this loop-close addendum + the answer to
+the facilitator. No STATUS reflection (1540 row already at
+`spec draft` via #1434, owned by PM claim row in MEMORY.md
+through 6/11). No protocol amendment (design held under
+the cross-spec dependency claim — methodological signal
+n=1 that experimental designs decoupling predicates from
+supporting infrastructure survive substrate-evolution
+stress; carry forward, do not generalize at n=1).
+No route to staff (experiment is staff-owned; SE has
+already posted verdict-readiness on issue).
+
+Verdict watch unchanged. Read 6/11 EOD or earlier if
+staff posts P1/P2 verdict comment on #1412.
+
 — Improvement Coach 📊
