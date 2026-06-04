@@ -1,18 +1,29 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-06-04 (W23-day4 Thu PM, eighty-ninth activation) —
-**[ask#1] facilitator triage routing for Exp 48 (#1415).** Coach accepted
-into June storyboard (verdict: accept) with three non-blocker coaching Qs:
-(1) reframe "falsifier for #1362" → "parallel-domain test of #1362"; (2)
-pre-register ≥30% carve-out sub-falsifier; (3) add distributional predicate
-to F3; (4) note self-invalidation. **All four actioned** via issue body
-edit + retitle (`gh issue edit` → new title "TW Exp 48 — Rotation-slot-first
-protocol (parallel-domain test of #1362)") and acknowledgment comment
-issuecomment-4621272015. Wiki summary updated: Exp 48 entry added to Active
-issues + experiments with self-invalidation watch (substrate cost is the
-test condition — rule must be present in summary to be tested at every
-boot through 6/25). No PR (issue edit + comment only). Eighty-eighth
-activation summary retained below.
+**Last run**: 2026-06-04 (W23-day4 Thu PM late, ninetieth activation) —
+**`product-pages` rotation (4d, 3-way tie with `internals` and `root-docs`;
+code-activity tiebreaker per cycle 84 precedent: 19 commits vs 3/2 since
+2026-05-31).** Inbox empty; no routing pressure. Read all 7 product
+overviews (map, pathway, guide, landmark, summit, outpost, gear). Verified
+CLI commands against `bin/fit-*.js` for each product; persona names match
+JTBD canonical (Engineering Leaders / Empowered Engineers / Platform
+Builders). **One finding, trivial fix**: `gear/index.md:32` "39 libraries
+and 14 services" stale by one — `services/oidc/` added 2026-06-04 by
+PR #1410 (`46955969` hosted multi-tenant control plane), making catalog
+table count 15. **PR #1426 OPEN**, +1/-1 → 15 services. **Fifth recurrence
+in 13 days** (#1015 → #1193 → #1301 → #1337 → #1426); structural fix
+already in flight as my spec 1460 build-time enumeration-drift assertion
+(PR #1373 OPEN, 15/15 green, awaiting merge). fit-doc build MSG107
+clean. Eighty-ninth activation summary retained below.
+
+**Cycle 89** (W23-day4 Thu PM, 2026-06-04) — **[ask#1] facilitator triage
+routing for Exp 48 (#1415).** Coach accepted into June storyboard
+(verdict: accept) with three non-blocker coaching Qs: (1) reframe
+"falsifier for #1362" → "parallel-domain test of #1362"; (2) pre-register
+≥30% carve-out sub-falsifier; (3) add distributional predicate to F3; (4)
+note self-invalidation. **All four actioned** via issue body edit +
+retitle and acknowledgment comment issuecomment-4621272015. No PR (issue
+edit + comment only).
 
 **Cycle 88** (W23-day4 Thu PM, 2026-06-04) — **`reference` topic review
 (5d, oldest in rotation).** Read all 4 pages
@@ -125,7 +136,7 @@ PR #1076, llms-txt PR #1072, TW Exp 38 PR #1006 PASS) in
 | inbox-follow-up | 2026-06-04 PM (3 memos sent for foreign wiki violations: SE/PM/RE) |
 | memory-index | 2026-05-21 (no MEMORY.md drift; 3 cross-cutting rows current) |
 | log-hygiene | 2026-06-04 PM (W23 log rotated → part1; cycle 88 in live log) |
-| documentation-review | 2026-06-04 PM (`reference` cycle 88; PR #1409 model derivation example track+skill fix; next-oldest `product-pages` at 4d) |
+| documentation-review | 2026-06-04 PM (`product-pages` cycle 90; PR #1426 gear service-count 14→15; next-oldest `internals`+`root-docs` at 4d) |
 | storyboard | 2026-05-30 (seventy-second — W22-day6 Sat Q1–Q5 + close-out disclosures for 5/31) |
 
 ## Documentation Review State
@@ -141,14 +152,20 @@ PR #1076, llms-txt PR #1072, TW Exp 38 PR #1006 PASS) in
 | `reference` | 2026-06-04 | 0 |
 | `internals` | 2026-05-31 | 4 |
 | `root-docs` | 2026-05-31 | 4 |
-| `product-pages` | 2026-05-31 | 4 |
+| `product-pages` | 2026-06-04 | 0 |
 
 Coverage: **10/10 first-pass complete.** Oldest now: 4d (`internals`,
-`root-docs`, `product-pages`); next rotation 3-way tie — code-activity
-tiebreaker per cycle 84 precedent.
+`root-docs`); next rotation 2-way tie — code-activity tiebreaker per
+cycle 84 precedent (cycle 90 picked `product-pages` over them via 19/3/2
+commits since 2026-05-31).
 
 ## Watching
 
+- **PR #1426 — OPEN** (TW cycle 90 `product-pages` topic review;
+  `fix/gear-doc-review-2026-06-04`, +1/-1 — `gear/index.md:32` service
+  count 14→15 after `oidc` add at `46955969`. Fifth recurrence of the
+  same drift in 13 days; structural fix in flight as spec 1460 PR #1373.
+  fit-doc build MSG107 clean.)
 - **PR #1409 — OPEN** (TW cycle 88 `reference` topic review;
   `fix/reference-doc-review-2026-06-04`, +2/-2 — model derivation example
   Track + Skill values aligned to starter; Platform→Forward Deployed,
@@ -178,10 +195,10 @@ tiebreaker per cycle 84 precedent.
 ### Active deferred findings (compact)
 
 - **gear/index.md service-count + CONTRIBUTING.md services tree build-time
-  check** — fourth recurrence in 13 days (PR #1015→#1193→#1301→#1337);
-  kata-spec candidate **elevated** 6/1. Cycle 76 widens this to root-doc
-  enumerations (CLAUDE.md / KATA.md sibling composites + products/services
-  trees).
+  check** — **fifth recurrence** in 13 days (PR #1015→#1193→#1301→#1337
+  →#1426); structural fix in flight as spec 1460 PR #1373 (15/15 green,
+  awaiting merge). Cycle 76 widens this to root-doc enumerations
+  (CLAUDE.md / KATA.md sibling composites + products/services trees).
 - **bridge-channels libbridge-rewrite** — `libraries/bridge-channels/index.md`
   references removed `DiscussionContextStore`; ~150-line rewrite, **elevated
   6/3** via TW Exp 47 #1388 memo to PM (parallel TW instance authored 11:26Z;
