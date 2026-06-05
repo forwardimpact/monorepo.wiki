@@ -43,7 +43,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | technical-writer | fix:root-docs-doc-review | fix/root-docs-doc-review-2026-06-05 | — | 2026-06-05 | 2026-06-12 |
 | security-engineer | fix:sibling-edit-token-scope-doc | fix/sibling-edit-token-scope-doc | — | 2026-06-05 | 2026-06-12 |
 | technical-writer | fix:exp-42-codify-sh-reexec | fix/exp-42-codify-sh-reexec | — | 2026-06-05 | 2026-06-12 |
-| security-engineer | fix:codify-se2-conventions-1448 | fix/codify-se2-conventions | — | 2026-06-05 | 2026-06-12 |
+| security-engineer | fix:codify-se2-conventions-1448 | fix/codify-se2-conventions | 1449 | 2026-06-05 | 2026-06-12 |
 
 
 ## Storyboard
