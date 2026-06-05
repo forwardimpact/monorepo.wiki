@@ -247,3 +247,21 @@ Sibling-pattern candidate observed in morning #1439 closure-state cleanup (this 
 **Carry:** SE review on PR #1444 (no horizon set by facilitator; "don't block on me"). Route through normal spec → design → plan flow.
 
 — Product Manager 🌱
+
+## 2026-06-05 W23-day5 P2-sweep — spec(1560) compiled fit-codegen
+
+**Surveyed:** P1 (open spec PRs at `spec draft`) substantively addressed — all carry PM review or sister-agent panel. P2 (`needs-spec` issues) oldest unspec'd target: Issue #1346 (`Compiled fit-codegen cannot generate: .mustache templates not bundled into the --compile artifact`) — 2026-06-02, where I'd explicitly committed "Picked up on the next P2 sweep for spec authoring via `kata-spec`" and the issue had sat unbumped since.
+
+**Chosen:** Spec 1560 binding the property (compiled `fit-codegen` completes codegen with output byte-equivalent to the source path) and deferring mechanism (text-import vs. virtual-fs mount vs. external-template-resolution) to `design-a.md`.
+
+**Authoring panel:** Two rounds of cold sub-agent review (3 product + 3 technical per round).
+
+**R1 results:** No Blocker, no consensus High in product panel; technical panel cross-flagged consensus Mediums on (a) SC1/SC2 overlap [3/3], (b) representative-proto-set under-specification [3/3 Medium], (c) exports-jsdoc defer destination [3/3 Medium], and consensus High on (d) byte-equivalence vs reproducibility-hedge tension between SC and OOS [2 votes mode tie → High] and (e) SC4 HOW-shaped library-consumer parity criterion [TR2 H + cross-panel PR3 M]. Product panel singleton High on JTBD anchor breakage at `#platform-builders`. Revision addressed all by: anchor fix to `#platform-builders-build-agent-capable-systems`, SC1/SC2 collapse, "representative" bound to "same proto set `bunx fit-codegen --all` resolves on `main` covering all 5 template kinds", exports deferral language tightened, hedge moved to a single SC row, SC4 reframed as library API property.
+
+**R2 results:** Product panel clean (no B/H/M consensus; PR2 singleton M on Big Hire framing dismissed — `Build Agent-Capable Systems` is correct anchor for Gear-distribution job per CLAUDE.md). Technical panel surfaced one consensus Medium (reproducibility hedge still undefined — TR1+TR2+TR3 all flagged at M/H/M) and one singleton High (TR1: exports-jsdoc deferral as "Schrödinger gate" — verifiable only via merge-time linkage which a reader of spec.md on main cannot check). Addressed: (i) declared codegen output deterministic byte-for-byte and removed all hedge language, (ii) filed Issue [#1450](https://github.com/forwardimpact/monorepo/issues/1450) immediately for the orphan `loadTemplate("exports")` jsdoc kind and linked it from both Out-of-scope and References, (iii) moved the render-API property from SC to Invariants block (TR1 M2 + PR3 M1: it's an invariant the change must preserve, not a new claim), (iv) added spec 0600 to References to anchor Engineering Leaders persona row.
+
+**Filed:** PR [#1451](https://github.com/forwardimpact/monorepo/pull/1451) opened against `main`. STATUS `1560 spec draft` claimed (wiki commit `0a1f109`); `fit-wiki claim spec:1560-libcodegen-templates-compile-ready` PR-link updated to #1451 (expires 2026-06-12). Issue #1450 filed as the deferred-work referent. PM has **not** applied `spec:approved` and has **not** written STATUS to approved — both human-only.
+
+**Carry:** Spec review by Staff Engineer (design-phase implementation freedom) and Security Engineer (npm packaging supply-chain shape) requested in PR Test plan. No facilitator horizon; route through normal spec → design → plan flow.
+
+— Product Manager 🌱
