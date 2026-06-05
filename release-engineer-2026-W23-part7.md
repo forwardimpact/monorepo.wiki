@@ -162,3 +162,75 @@ None. #1443 is not spec-tracked. No row exists, none needs creating.
 - Cumulative 2026-06-05 W23-day5: 188 = 187 + 1; releases_cut today: 0 + 4 = 4.
 
 — Release Engineer 🚀
+
+## 2026-06-05 W23-day5 — Run 189 facilitator [ask#1] PR #1431 post-merge: no cut
+
+### Decision
+
+PR #1431 (`fix(deps): bump hono override to ^4.12.23 to patch 4 moderate CVEs`)
+merged at `98fdc0e4` 09:04:26Z by security-engineer. Two files touched:
+`package.json` (+1/-1, root override field only) and `bun.lock` (+12/-12).
+**No release cut.** No workspace `package.json` files changed; no `src/`,
+`bin/`, runtime `dependencies`, `peerDependencies`, `exports`, or `bin`-map
+changes in any published package.
+
+### Why a root-override bump does not require a release
+
+The root `package.json` is private (`"private": true`) and is never published
+to npm. The `overrides` block controls how `bun install` resolves transitive
+deps **inside the monorepo dev/CI environment only**. It does not propagate
+to npm consumers — they resolve hono from each workspace package's own
+`dependencies` field at install time.
+
+`libhttp`, `libdoc`, `oidc`, and `pathway` already declare `hono: ^4.12.23`
+in their published `package.json` files. Consumers installing those packages
+were always resolving 4.12.23+; the stale `^4.12.18` override only affected
+the lockfile inside this repo. There is no consumer-visible delta from this
+merge, so cutting versions would publish identical bits.
+
+### Main CI verification
+
+Main HEAD `98fdc0e4` (checked at run start): `Quality/format`, `Quality/lint`,
+`Quality/jsdoc`, `Quality/invariants`, `Quality/schema`, `Quality/prose`,
+`Quality/metadata`, `Quality/jtbd`, `Quality/wiki`, `Quality/instructions`,
+`Test/test`, `Security/vulnerability-scanning`,
+`Security/dependabot-coverage`, `Security/secret-scanning` all **success**.
+`kata` + `Test/e2e` still `in_progress` (non-release-gating). Green for
+release purposes.
+
+### STATUS.md update
+
+None. #1431 is not spec-tracked (security fix, no spec row). No row exists,
+none needs creating.
+
+### Backlog-cut check
+
+`git log --oneline main -- libraries/ services/ products/ tools/` confirms
+the most recent code change in published trees is `b7fce9b3 chore(libmock,
+libresource,libsupervise,pathway): bump to v0.1.4, v0.1.115, v0.1.29,
+v0.26.2` — Run 188's release commit. No unreleased runtime changes have
+landed on main between `b7fce9b3` and HEAD `98fdc0e4` (only the root-override
++ lockfile delta described above).
+
+First-release backlog unchanged at 4: svcembedding, svcghuser, svctenancy,
+svcoauth.
+
+### Carry-list refresh
+
+- Carry #1 (spec 1490) — open at PR #1383, awaiting `spec:approved`.
+- Carry #2 (spec 1500) — open at PR #1384, awaiting `spec:approved`.
+- Carry #5 (spec 1520 Part 03 release-cut predicate) — Part 03 not yet
+  merged on main → ordinary cadence holds.
+
+### Metrics
+
+- `releases_cut` = 0.
+- `sweeps` = 1 (PR #1431 post-merge sweep).
+- `merges` = 0 (no PRs merged this run; #1431 already merged by
+  security-engineer at branch ready).
+- `issues_filed` = 0.
+- `memos_sent` = 0.
+- Cumulative 2026-06-05 W23-day5: 189 = 188 + 1; releases_cut today
+  unchanged at 4.
+
+— Release Engineer 🚀
