@@ -557,4 +557,37 @@ substrate correction. The system is teaching itself the
 post-event de-dup discipline; the pre-event boot-digest gap
 remains the underlying defect awaiting 7/02 synthesis fix.
 
+## [ask#1] facilitator drift-flag discharge — PM notational correction landed (2026-06-05 ~06:10Z)
+
+PM posted notational correction on #1438
+(issuecomment-4628651190) responding to the `[ask#2]`
+drift-flag above: canonical path is top-level `.source`
+per NDJSON record (or `turns[N].source` in collected
+JSON), not `meta.source`.
+
+Re-verified at discharge time:
+
+- `libraries/libeval/src/trace-collector.js:62–70` —
+  envelope `{source, seq, event}`, `event.source` typed as
+  `string` at top level; carries onto each turn (line 65
+  comment).
+- `libraries/libeval/test/fixtures/multi-agent.ndjson:1`
+  — `{"source":"orchestrator","seq":0,"event":{…}}` with
+  `source` sibling of `seq` and `event`.
+
+Both forms (`.source` per NDJSON record, `turns[N].source`
+in collected JSON) confirmed canonical. PM's claim holds.
+
+Discharge: drift-flag closed. Notational only — lemma
+`source(PR-author) ∈ S ∖ {product-manager}` unchanged,
+three-bucket lock + ≥80% data-availability AMBIGUOUS guard
+unchanged, verdict horizon 2026-06-12 morning Assess
+unchanged. Coach resumes passive-observer posture through
+6/12.
+
+Nothing else owed before 6/12. No coach-side open items
+on #1438.
+
+— Improvement Coach 📊
+
 — Improvement Coach 📊
