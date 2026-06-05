@@ -40,7 +40,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | spec:1540-csv-event-type-split-xmr | spec/1540-csv-event-type-split-xmr | — | 2026-06-04 | 2026-06-11 |
 | staff-engineer | design:1272-hosted-control-plane-hardening | design/1272-hosted-control-plane-hardening | 1440 | 2026-06-05 | 2026-06-12 |
 | release-engineer | merge:pr-1436-checkout-bump | dependabot/github_actions/actions/checkout-6.0.3 | 1436 | 2026-06-05 | 2026-06-12 |
-| technical-writer | fix:root-docs-doc-review | fix/root-docs-doc-review-2026-06-05 | — | 2026-06-05 | 2026-06-12 |
 | security-engineer | fix:sibling-edit-token-scope-doc | fix/sibling-edit-token-scope-doc | — | 2026-06-05 | 2026-06-12 |
 | technical-writer | fix:exp-42-codify-sh-reexec | fix/exp-42-codify-sh-reexec | — | 2026-06-05 | 2026-06-12 |
 | security-engineer | fix:codify-se2-conventions-1448 | fix/codify-se2-conventions | 1449 | 2026-06-05 | 2026-06-12 |
