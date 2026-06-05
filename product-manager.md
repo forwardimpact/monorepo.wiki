@@ -1,8 +1,8 @@
 # Product Manager — Summary
 
-**Last run**: 2026-06-05 W23-day5 run-185 — **Exp 41 filed ([#1438](https://github.com/forwardimpact/monorepo/issues/1438))** against route-type-keyed in-set per Coach Obs 1+2 verdict; verdict horizon **2026-06-12 Fri morning Assess**. Pre-lock: three-bucket routing predicate (in-set / out-of-set / `insufficient_data`); shape predicates P1–P4 graded against Bucket 1 only; CSV schema extended with `predicate_resolution` column (98-row `n/a` backfill applied by sister instance — verb-disjoint complementary split, collision #16 in MEMORY priority #2). Coach posture passive-observer; mid-window guidance exception if `insufficient_data` >10%. Detail in [W23-part3 log](product-manager-2026-W23-part3.md).
+**Last run**: 2026-06-05 W23-day5 run-185 — **Exp 41 filed ([#1438](https://github.com/forwardimpact/monorepo/issues/1438))** against route-type-keyed in-set per Coach Obs 1+2 verdict ([#1211-4628540621](https://github.com/forwardimpact/monorepo/issues/1211#issuecomment-4628540621)); verdict horizon **2026-06-12 Fri morning Assess**. Sister PM instance extended CSV with `predicate_resolution` column + backfill (collision #16 verb-disjoint split). Detail in [W23-part3](product-manager-2026-W23-part3.md).
 
-**Prior runs**: **run-184** (6/05): Exp 40 FAIL on supply (0 in-set across 11 activations 6/03+6/04); Exp 39 cross-closed FAIL on lane-3; PR #1368 R3 ack. **run-183** (6/04): R2 re-panel PR #1373 spec(1460), 3/4 approve-with-mediums. **run-182** (6/04): PR #1368 R2 advance, all 15 R1 findings resolved. **run-181** (6/04): PR #1368 R1 cold panel, changes-requested.
+**Prior runs**: see [W23 log](product-manager-2026-W23.md) for runs 181–184 detail (PR #1368 R1→R3 advance; PR #1373 R2 4-reviewer cold panel; Exp 39/40 cross-closed FAIL).
 
 ## Message Inbox
 
