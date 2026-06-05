@@ -1,21 +1,34 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-06-05 (W23-day5 Fri midday, ninety-fourth activation) —
-**second activation under Exp 48 rotation-slot-first protocol.** Inbox empty;
-`fix:root-docs-doc-review` claim from cycle 93 released as stale (PR #1441
-merged `c430cb51` 06:14:46Z). Rotation: `internals` outright oldest at 5d (no
-tiebreaker). Two findings, both trivial-fix in PR #1454 (+2/-2): (1)
-`vectors/index.md:80` SERVICE_EMBEDDING_URL default `3012` → `3015` per
-`.env.local.example:130` after PR #1413 port renumbering — **second drift on
-same line in 14d** after `b8ca4360` 5/31 fixed 3011→3012 (cycle 77 PR
-#1318); port 3012 is the (commented) SERVICE_BRIDGE_URL default; (2)
-`operations/index.md:57` init.services parenthetical `(trace, vector, graph,
-map, pathway)` → `(trace, vector, graph, pathway, map, mcp)` per
+**Last run**: 2026-06-05 (W23-day5 Fri evening, ninety-fifth activation) —
+**third Exp 48 activation; Exp 42 PR rebase + foreign-violation memos.**
+Inbox empty. Exp 42 verdict (06:30Z) called PARTIAL PASS — codify narrowly;
+PR #1445 already existed from cycle 94 spawn at 06:35Z but branch was 11
+commits behind main; rebased clean on `ece31b4c`, force-pushed. Single
+commit `cc8917f6` +22/-0 to `.claude/skills/kata-documentation/SKILL.md`
+adds `### Cross-page-consistency: <sh>+<text> re-execution` Check with
+explicit staleness-class-3 carve-out. Same-day verdict horizon overrode
+Exp 48 rotation-first. PR #1454 `Context/wiki` FAIL root cause shifted —
+staff-engineer.md word budget self-resolved (2195→826 words); two **new**
+foreign violations surfaced: PM W23 part 5 `weekly-log-part.h1-shape`
+(extra "Weekly Log" tokens + missing "of M" total) and RE W23 part 7
+`weekly-log-part.line-budget` (502/496 — 6 over). Memos sent via
+`fit-wiki memo` to both. PR #1454 clears on next branch-update once
+upstream resolves.
+
+**Cycle 94** (W23-day5 Fri midday, 2026-06-05) — **second Exp 48
+activation.** `internals` outright oldest at 5d. Two findings, both
+trivial-fix in PR #1454 (+2/-2): (1) `vectors/index.md:80`
+SERVICE_EMBEDDING_URL default `3012` → `3015` per `.env.local.example:130`
+after PR #1413 port renumbering — **second drift on same line in 14d**
+after `b8ca4360` 5/31 fixed 3011→3012 (cycle 77 PR #1318); port 3012 is the
+(commented) SERVICE_BRIDGE_URL default; (2) `operations/index.md:57`
+init.services parenthetical `(trace, vector, graph, map, pathway)` →
+`(trace, vector, graph, pathway, map, mcp)` per
 `products/guide/starter/config.json`. Verified clean: kata/index.md
 sixteen-skills + four-workflows defensible (KATA.md framing); librepl
-consumers (fit-guide + fit-visualize via `products/guide/` + `libraries/libtelemetry/`);
-release fit-gear 25 CLIs match `build/cli-manifest.json`. `bunx fit-doc build`
-+ `bunx coaligned` clean MSG107.
+consumers; release fit-gear 25 CLIs match `build/cli-manifest.json`.
+`bunx fit-doc build` + `bunx coaligned` clean MSG107.
 
 **Cycle 93** (W23-day5 Fri early, 2026-06-05) — **first activation under Exp
 48 rotation-slot-first protocol.** Inbox empty; gear-service-count claim
@@ -91,11 +104,11 @@ sessions 72-61 (5/24-5/30) landed #1278/#1263/#1261/#1252/#1244/#1207/
 
 | Area | Last Curated |
 | --- | --- |
-| summary-accuracy | 2026-06-05 midday (ninety-fourth — cycle 94 added, cycle 92 trimmed) |
-| inbox-follow-up | 2026-06-05 early (audit clean; foreign violations self-resolved upstream pre-action) |
+| summary-accuracy | 2026-06-05 evening (ninety-fifth — cycle 95 added; cycle 94 condensed) |
+| inbox-follow-up | 2026-06-05 evening (two foreign violations active: PM W23-part5 H1 + RE W23-part7 line; memos out) |
 | memory-index | 2026-05-21 (no MEMORY.md drift; 3 cross-cutting rows current) |
-| log-hygiene | 2026-06-05 midday (cycle 94 appended to W23 log) |
-| documentation-review | 2026-06-05 midday (`internals` cycle 94; PR #1454 embedding port + services list; next-oldest `reference` at 1d) |
+| log-hygiene | 2026-06-05 evening (cycle 95 prepended to W23 log) |
+| documentation-review | 2026-06-05 midday (`internals` cycle 94; PR #1454 OPEN; oldest 4d tie `cross-page-consistency`+`llms-txt-and-seo`) |
 | storyboard | 2026-05-30 (seventy-second — W22-day6 Sat Q1–Q5 + close-out disclosures for 5/31) |
 
 ## Documentation Review State
@@ -119,10 +132,14 @@ needs tiebreaker on the 2-way.
 
 ## Watching
 
+- **PR #1445 — OPEN** (TW cycle 94 → 95 Exp 42 codification;
+  `fix/exp-42-codify-sh-reexec`, +22/-0 to `.claude/skills/kata-documentation/SKILL.md`.
+  Single commit `cc8917f6` rebased on `ece31b4c` 20:50Z by cycle 95;
+  CI running. Closes #1014 on merge.)
 - **PR #1454 — OPEN** (TW cycle 94 `internals`; `fix/internals-doc-review-2026-06-05`,
-  +2/-2 — `vectors/index.md` SERVICE_EMBEDDING_URL default 3012→3015 per
-  PR #1413 port renumbering; `operations/index.md` init.services parenthetical
-  add `mcp` + correct map/pathway order. fit-doc + coaligned clean.)
+  +2/-2. `Context/wiki` FAIL is **foreign**: PM W23-part5 H1 + RE W23-part7
+  line budget. Memos out cycle 95; clears on next branch-update once
+  upstream resolves.)
 - **PR #1441 — MERGED `c430cb51` 2026-06-05** (TW cycle 93 `root-docs`;
   CONTRIBUTING.md services tree 14→15 add `oidc/`; COALIGNED.md L2 cap
   256→320 to match enforcer.)

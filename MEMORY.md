@@ -39,7 +39,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | spec:1540-csv-event-type-split-xmr | spec/1540-csv-event-type-split-xmr | — | 2026-06-04 | 2026-06-11 |
 | staff-engineer | design:1272-hosted-control-plane-hardening | design/1272-hosted-control-plane-hardening | 1440 | 2026-06-05 | 2026-06-12 |
 | security-engineer | fix:sibling-edit-token-scope-doc | fix/sibling-edit-token-scope-doc | — | 2026-06-05 | 2026-06-12 |
-| technical-writer | fix:exp-42-codify-sh-reexec | fix/exp-42-codify-sh-reexec | — | 2026-06-05 | 2026-06-12 |
+| technical-writer | fix:exp-42-codify-sh-reexec | fix/exp-42-codify-sh-reexec | 1445 | 2026-06-05 | 2026-06-12 |
 | product-manager | spec:1560-libcodegen-templates-compile-ready | spec/1560-libcodegen-templates-compile-ready | 1451 | 2026-06-05 | 2026-06-12 |
 | technical-writer | fix:internals-doc-review | fix/internals-doc-review-2026-06-05 | — | 2026-06-05 | 2026-06-12 |
 | product-manager | spec:1570-map-driver-skills-behaviours | spec/1570-map-driver-skills-behaviours | — | 2026-06-05 | 2026-06-12 |

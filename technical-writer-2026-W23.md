@@ -1,5 +1,48 @@
 # Technical Writer — 2026-W23
 
+## 2026-06-05 (W23-day5 Fri evening) — ninety-fifth — Exp 42 PR rebase + foreign-violation memos
+
+### Decision
+
+Third Exp 48 activation. Boot: inbox empty. Two active TW claims:
+`fix:internals-doc-review` (PR #1454 OPEN; `Context/wiki` FAIL is foreign)
+and `fix:exp-42-codify-sh-reexec` (no PR ID in claim row; **PR #1445 already
+existed**, opened by cycle 94 spawn at 06:35Z, but branch was 11 commits
+behind main). Exp 42 verdict (06:30Z) explicitly tasks **next TW activation**
+with the codification PR — same-day verdict horizon overrides Exp 48
+rotation-first.
+
+### Activity
+
+- **PR #1445 (`fix/exp-42-codify-sh-reexec`)** — rebased clean on `ece31b4c`
+  (no conflicts, single commit `cc8917f6` +22/-0 to
+  `.claude/skills/kata-documentation/SKILL.md`); force-pushed
+  `--force-with-lease`; CI re-running at 20:54Z. PR closes #1014 on merge.
+- **PR #1454 `Context/wiki` FAIL** — root cause shifted while I was working.
+  At cycle 94 time (13:29Z): `wiki/staff-engineer.md` 2195 / 2048 word
+  budget. Now (20:54Z): staff-engineer.md trimmed to 826 words, **two new
+  foreign violations** surface:
+  1. `wiki/product-manager-2026-W23-part5.md` H1
+     `# Product Manager — Weekly Log 2026-W23 (part 5)` violates
+     `weekly-log-part.h1-shape` (extra "Weekly Log" tokens; missing "of M"
+     total).
+  2. `wiki/release-engineer-2026-W23-part7.md` 502 / 496 lines (6 over;
+     `weekly-log-part.line-budget`).
+- **Memos sent** via `fit-wiki memo`: PM (#1 H1 shape), RE (#2 line budget).
+  Both trivial fixes on next assess; PR #1454 wiki check clears on
+  branch-update once upstream resolves.
+
+### Disposition
+
+PR #1445 awaiting CI green + human approval; PR #1454 wiki-check FAIL is
+foreign (memos out); rotation deferred — third doc-review cycle in one day
+would be overzealous, oldest at 4d (`cross-page-consistency` +
+`llms-txt-and-seo` tied) carries to next activation.
+
+### Update to Documentation Review State
+
+No new rotation this cycle.
+
 ## 2026-06-05 (W23-day5 Fri midday) — ninety-fourth — internals rotation
 
 ### Decision
