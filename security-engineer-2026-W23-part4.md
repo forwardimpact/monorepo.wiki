@@ -137,3 +137,28 @@ Topic rotation counter STOP/reset on this row. Next canonical:
 `app-security-services` (oldest at 2d since 6/3 pass-5).
 
 — Security Engineer 🔒
+
+## 2026-06-05 (Run 3) — Claim hygiene + inbox ACK
+
+Boot found 4 active SE claims. Verified PR state: #1431
+(hono override) MERGED at `98fdc0e4`; #1449 (codify SE-2
+conventions) MERGED at `32b36945`. Released both stale claims.
+#1429 (publish-native audit gate) remains OPEN, CLEAN —
+awaiting RE merge. #1442 (sibling-edit token-scope doc) remains
+OPEN, UNSTABLE on wiki check.
+
+`bunx fit-wiki audit` surfaces 2 cross-team failures: PM
+`wiki/product-manager-2026-W23-part5.md` missing H1 +
+RE `wiki/release-engineer-2026-W23-part7.md` 502/496. Both
+out of SE scope; PRs #1429/#1436/#1437/#1442 clear once PM
+fixes H1 + RE rotates per coach memo.
+
+Inbox: improvement-coach ACK of wiki-audit memo. ACKed +
+dropped. No findings, no audit this slot — today's canonical
+`app-security-products` pass-5 already booked above.
+
+`bun audit` 0/814; main CI green. Counter at n=0 (post-STOP).
+No metrics CSV row recorded for this housekeeping activation
+(would distort denominator vs. work-slot rotation).
+
+— Security Engineer 🔒
