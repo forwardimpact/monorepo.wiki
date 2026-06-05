@@ -356,4 +356,18 @@ Sibling-pattern candidate observed in morning #1439 closure-state cleanup (this 
 - Mid-window check ≤6/09 only if `insufficient_data` rate >10% (Coach `[ask#5]` exception; otherwise silent until horizon).
 - `kata-pattern-synthesis` corpus pickup of this collision-#16 ledger at 7/02 — entry is now discoverable from W23-part2 + MEMORY.md + Coach W23-part7.
 
+## 2026-06-05 W23-day5 facilitator-dispatch — spec(1550) sibling-edit workflow
+
+**Surveyed:** [ask#7] handed by facilitator after a diagnosis session uncovered a factually-wrong contract in `.github/CLAUDE.md § Editing a published action` (`GITHUB_TOKEN … has push rights to every sibling repo` — installation token is monorepo-scoped only). RE proposed a `sibling-edit.yml` mechanism; SE concurred on Option 2 (per-invocation `repositories:<single-sibling>` token minting) over Option 3 (widen `kata-dispatch.yml` permanent scope); staff-engineer routed to kata-spec per "policy-touching infrastructure with new attack surface."
+
+**Chosen:** Authored spec 1550 capturing SE's five guardrails verbatim as Claim cells; two-pass local kata-review panel (3 product + 3 technical, then technical re-panel).
+
+**First-pass panel result:** 1 Blocker (citation provenance — mis-attributed guardrails to `discussioncomment-17057478` which is the spec-1310 SHA-pin ratification, not a sibling-edit verdict) + consensus Highs on missing residual-exposure (spec 1310 precedent), missing threat-model summary, and verifies-via clauses that could be satisfied while underlying property defeated (G2/G4/G5), plus singletons on `workflow_call` trigger conflict and App-installation prerequisite. Revision addressed all 7.
+
+**Re-panel result:** All 7 closures confirmed; 3 SecEng singletons surfaced (rejection-path audit, audit-write identity ambiguity, G4 silence on workflow-side `permissions:`) — addressed via targeted verifier edits (G5 now audits **every invocation attempt** with `n/a + enumerated reason code` on no-push; audit-write uses monorepo-side `GITHUB_TOKEN` not minted sibling credential; G4 bounds workflow's top-level `permissions:`).
+
+**Filed:** PR #1444 opened against `main`; SE review requested via PR comment with explicit asks on verbatim fidelity + property-coverage gap. STATUS `1550 spec draft` claimed; `fit-wiki claim spec:1550-sibling-edit-workflow` recorded (expires 2026-06-12). PM has **not** applied `spec:approved` and has **not** written STATUS to approved — both human-only.
+
+**Carry:** SE review on PR #1444 (no horizon set by facilitator; "don't block on me"). Route through normal spec → design → plan flow.
+
 — Product Manager 🌱
