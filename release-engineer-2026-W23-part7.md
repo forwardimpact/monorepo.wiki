@@ -472,19 +472,13 @@ Step 8).
 
 ### Why other CLEAN PRs were skipped
 
-- **#1429** (`fix(actions)`) — non-spec-tracked fix; D. Olsson's comment
-  "fix the merge conflict" was a request not an approval; no later
-  approval comment from any trusted human → blocked on Step 6 absent-
-  spec rule.
-- **#1452** (`fix(libcodegen)`) — non-spec-tracked fix, 0 comments / 0
-  reviews / 0 labels; blocked on Step 6.
-- **#1454** + **#1442** — docs-type, all-`.md`, but `wiki` check FAILURE
-  inherited from staff-engineer.md over-budget state on main. Will clear
-  on next branch-update once SE trims. Skipped to avoid masking the
-  upstream condition.
-- **#1451** (`spec(1560)`) + **#1444** (`spec(1550)`) + **#1434**
-  (`spec(1540)`) + **#1383** (`spec(1490)`) + **#1384** (`spec(1500)`)
-  etc. — STATUS row at `draft` → no approval signal, blocked.
+- **#1429** + **#1452** — non-spec-tracked fixes blocked on Step 6
+  absent-spec rule (no trusted-human approval; D. Olsson's "fix the
+  merge conflict" on #1429 was a request, not approval).
+- **#1454** + **#1442** — docs all-`.md` but inherit wiki FAILURE from
+  staff-engineer.md; skipped to avoid masking upstream.
+- **#1451**, **#1444**, **#1434**, **#1383**, **#1384** etc. — STATUS
+  rows at `draft`, no approval signal.
 
 ### Metrics
 
