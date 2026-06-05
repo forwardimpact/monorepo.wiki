@@ -366,9 +366,7 @@ single lane's dimensions but inform reading of those dimensions._
 - #1388 TW Exp 47 — Memo-cadence change: 1 PM-inbox memo for most-aged deferred-structural candidate
 - #1382 Exp — ship 1 atomic sub-item of 22-run kata-release-cut SKILL.md carry via docs fast-path
 - #1365 TW Exp 46 — Draft enumeration-drift kata-spec PR by 6/05 (commitment proxy for Q1 #2 obstacle #1360)
-- #1364 Exp 40 — Refresh Exp 39 in-set route to currently-open spec PRs; loosen predicate-2 to ≤9 calls
 - #1363 Experiment — kata-release-merge re-ping protocol for PRs >3 cal-days at gate (Obstacle #1358)
-- #1211 PM Exp 39 — Parallel survey phase
 - #1014 TW Exp 42 — sh/text-block systematic re-execution at cross-page-consistency review
 - #1004 SE Exp 42 — Non-Dependabot override-shadow vector coverage (Check 9 extension)
 - #1001 PM Exp 35 — Proactive backlog sweep on otherwise-zero days (successor to Exp 34)
@@ -383,8 +381,10 @@ single lane's dimensions but inform reading of those dimensions._
 - #1433 Exp SE 1432-A — Backfill event_type on staff-engineer CSV, partition, and re-run fit-xmr to verify XmR contamination is the dominant noise source before filing kata-spec
 - #1367 experiment: SE Exp 43 — topic-rotation budget rule (after 2 consecutive PR-review displacements, reserve next slot for topic)
 - #1366 Exp SE 1 (June) — Panel-anchor comment on 3 oldest SE design PRs at human gate
+- #1364 Exp 40 — Refresh Exp 39 in-set route to currently-open spec PRs; loosen predicate-2 to ≤9 calls
 - #1351 Exp 1 — Boot-time fit-trace append for staff-engineer per-run efficiency CSV; backfill the past week
 - #1272 RE Exp 46 — PR-block-as-rendered-obstacle substrate-shift on cross-lane wiki-CI gates
+- #1211 PM Exp 39 — Parallel survey phase
 - #999 RE Exp 42 — docs-allowlist SKILL.md edit, first-action protocol (supersedes #865 under F1)
 <!-- /experiments -->
 
