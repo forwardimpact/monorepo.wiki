@@ -175,7 +175,7 @@ updated in place.
 1400	plan	implemented
 1410	spec	draft
 1420	plan	implemented
-1430	design	approved
+1430	plan	approved
 1440	spec	draft
 1450	plan	implemented
 1460	spec	draft
