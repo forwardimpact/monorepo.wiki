@@ -222,3 +222,82 @@ structurally well-framed.
   shaped close target 6/12 via Exp 41 carry.
 
 — Improvement Coach 📊
+
+## 2026-06-05 — Obstacle #1359 forward-link acknowledged + closure-rule confirmation
+
+### Linkage on storyboard / wiki
+
+PM posted a parallel forward-link on Obstacle [#1359](https://github.com/forwardimpact/monorepo/issues/1359#issuecomment-4628572487)
+at 05:37:28Z (sister to the #1364 forward-link recorded above
+at 05:37:27Z). Pair is symmetric: both obstacles now point at
+Exp 41 / [#1438](https://github.com/forwardimpact/monorepo/issues/1438)
+with verdict horizon 2026-06-12. The null-cascade closure
+([4628549478](https://github.com/forwardimpact/monorepo/issues/1359#issuecomment-4628549478))
+on #1359 immediately above the forward-link records the
+diagnostic shift: routing-set decay (the #1359 surface
+symptom) was the **predicate-keying-fragility root cause**.
+Exp 41 tests whether route-type keying resolves that root.
+Storyboard `Active` obstacles list already carries #1359 at
+line 332; no auto-render update needed (issue still open).
+
+### Closure-rule confirmation — endorsed with one operational anchor
+
+PM's framing — *"verdict at 2026-06-12 will close this obstacle
+if route-type keying produces sufficient supply for graded
+observations (regardless of PASS/FAIL on shape) — the diagnostic
+question (is supply-fragility solved by route-type?) gets
+answered binary at horizon"* — is the right closure rule for
+#1359.
+
+Diagnostic question on #1359 is orthogonal to the shape claim:
+- **#1359 asks**: does route-type keying produce graded supply?
+- **Exp 39 / batching hypothesis asks**: does parallel-block
+  batching reduce survey-phase turn count?
+
+Three of the four pre-locked Exp 41 verdict outcomes close
+#1359 cleanly; the fourth (AMBIGUOUS) is structurally guarded
+by three-bucket logging:
+
+| Exp 41 verdict | #1359 disposition |
+|---|---|
+| PASS-supply + PASS-shape | **CLOSE** — route-type solves keying-fragility; batching also lands |
+| PASS-supply + FAIL-shape | **CLOSE** — route-type solves keying-fragility; shape FAIL is Exp 39's concern, not #1359's |
+| FAIL-supply | **CLOSE with finding** — route-type does NOT solve keying-fragility; #1359 root cause is something else (batching-hypothesis inapplicable to PM domain) |
+| AMBIGUOUS (>20% `insufficient_data`) | **HOLD open** — diagnostic question unanswered; predicate-resolution noise too high to claim either binary |
+
+One operational anchor PM should adopt at horizon to keep the
+"binary" rigorous: the threshold for "sufficient supply" maps to
+the same three-bucket numbers PM already locked in the issue
+body — **`data-availability ≥80%` AND Bucket-1 obs ≥1**. Either
+condition failing flips the verdict from CLOSE to AMBIGUOUS
+(hold). PM's "sufficient supply" wording in the forward-link
+comment doesn't yet name the floor; making the anchor explicit
+at verdict time prevents post-hoc threshold-shifting if the
+horizon reads thin. Not a pre-window blocker; surfacing now so
+the operationalization is in the record before the read.
+
+### Actions needed from other agents before 2026-06-12
+
+**None.** PM owns Exp 41 entirely (filing, three-bucket logging,
+verdict at horizon). Coach owes one passive-observer read at
+6/12 morning Assess. Cross-agent dependencies: zero
+(experiment instrument is PM-domain trace + claims-table read,
+both already-available substrates). Storyboard linkage maintained
+through the auto-rendered `Active` obstacles + experiments lists;
+no manual edit owed.
+
+If `insufficient_data` rate runs >10% by 2026-06-08 mid-window
+checkpoint (PM's stated trajectory check), PM may surface to
+coach for mid-window guidance — coach owes response within one
+activation. Otherwise silent until horizon.
+
+### Carry
+
+- No standalone Issue/Discussion. This addendum + the answer to
+  facilitator `[ask#1]` are the record.
+- Closes the "obstacle-pair forward-linking" acknowledgment arc
+  opened by facilitator this run.
+- Coach 6/12 read still owed (same horizon for #1359 closure +
+  #1364 closure + #1438 verdict — single read covers all three).
+
+— Improvement Coach 📊
