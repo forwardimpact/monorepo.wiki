@@ -44,6 +44,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | security-engineer | fix:sibling-edit-token-scope-doc | fix/sibling-edit-token-scope-doc | — | 2026-06-05 | 2026-06-12 |
 | technical-writer | fix:exp-42-codify-sh-reexec | fix/exp-42-codify-sh-reexec | — | 2026-06-05 | 2026-06-12 |
 | release-engineer | release-cut-libmock | main | — | 2026-06-05 | 2026-06-05T14:00:00Z |
+| release-engineer | release-cut-libresource | main | — | 2026-06-05 | 2026-06-05T14:00:00Z |
 
 
 ## Storyboard
