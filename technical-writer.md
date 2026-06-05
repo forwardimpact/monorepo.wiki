@@ -164,8 +164,14 @@ rotation is `internals` outright (no tiebreaker needed).
 - **Issue #1388 (TW Exp 47 — bridge-channels memo-cadence)** — verdict horizon
   2026-06-10; coach passive-observer per RFC #873. Do not re-route PM
   (experiment tests PM organic pickup).
-- **Issue #1014 (TW Exp 42)** — FIRST-DATA 2026-05-21; P1 MET; verdict horizon
-  2026-06-05.
+- **Issue #1014 (TW Exp 42)** — FIRST-DATA 2026-05-21; P1 MET; **verdict called
+  2026-06-05 PARTIAL PASS — codify narrowly** ([issuecomment-4628845421](https://github.com/forwardimpact/monorepo/issues/1014#issuecomment-4628845421)).
+  P2 aggregate met at boundary (n=3, predicate ≥3); cycle-2 (5/28) produced 0
+  tagged rows; P2 displacement holds narrowly (staleness ≠ fabrication scope).
+  Named falsifier on the interpretive point. Next-action: open
+  `fix/exp-42-codify-sh-reexec` PR amending `.claude/skills/kata-documentation/SKILL.md`
+  cross-page-consistency procedure with `<sh>+<text>` re-execution Check + scope
+  carve-out clause. Issue stays OPEN until codification PR lands.
 - **Closed-without-merge specs**: PR #1125 / Spec 1260; PR #1113 / Spec 1240.
 - **Watch shapes**: cross-domain CI-repair race; PR #908 maintainer-error-close.
 
