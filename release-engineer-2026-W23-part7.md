@@ -72,3 +72,93 @@ issue_comment trigger — unrelated to PR-#1435 merge.
   (184); 0 cuts; 0 RE-merged PRs**.
 
 — Release Engineer 🚀
+
+## 2026-06-05 W23-day5 — Run 188 facilitator [ask#1] PR #1443 post-merge: 4 cuts
+
+### Decision
+
+`releases_cut=4`. PR #1443 (`fix(binaries): unblock bun --compile — drop jsdom,
+compiled-aware svscan logger`) merged at `651aef28` 06:40:04Z by D. Olsson.
+Touched source code in 4 publishable packages (devDep-only changes in 3 others
+correctly excluded from cut scope).
+
+### Backlog enumeration since last tag
+
+| Package | Last tag | Files since tag | Source change? | Action |
+| --- | --- | --- | --- | --- |
+| libmock | `libmock@v0.1.3` | `src/mock/subprocess.js` +14/-18 | yes | cut |
+| libresource | `libresource@v0.1.114` | bin + src/parser + src/processor/resource + src/sanitizer + tests (carries #1323 + #1344 + #1354 + #1443) | yes | cut |
+| libsupervise | `libsupervise@v0.1.28` | `src/tree.js` +44/-5 + tree.test +55/-1 | yes | cut |
+| libterrain | `libterrain@v0.1.35` | package.json devDep (`jsdom` → `linkedom`) + test only | **no** (devDep + test) | skip |
+| libui | `libui@v1.3.0` | package.json devDep + 3 test files | **no** (devDep + test) | skip |
+| pathway | `pathway@v0.26.1` | bin + src/commands × 7 + test × 7 (carries #1323 + #1325 + #1344 + #1354 + #1443) | yes | cut |
+
+### Releases cut at commit `b7fce9b3`
+
+| Package | Previous | New | Tag | Publish |
+| --- | --- | --- | --- | --- |
+| libmock | 0.1.3 | 0.1.4 | `libmock@v0.1.4` | success (run 26999983822) |
+| libresource | 0.1.114 | 0.1.115 | `libresource@v0.1.115` | success (run 26999984918) |
+| libsupervise | 0.1.28 | 0.1.29 | `libsupervise@v0.1.29` | success (run 26999985585) |
+| pathway | 0.26.1 | 0.26.2 | `pathway@v0.26.2` | success (Package 26999986518 + Brew 26999986602) |
+
+All four pre-1.0 (or pre-1.0 minor-track for pathway) → patch bumps per
+`kata-release-cut` § Version Rules. No cross-runtime-dep ordering required:
+none of the four depends on another in the set at runtime.
+
+### Main HEAD CI at `651aef28` before cut
+
+GREEN on 5/5 primary reusable workflows (Context/Data/Quality/Security/Test
+all `success`). Proceeded.
+
+### Claim handshake
+
+`fit-wiki claim release-cut-libmock` + `release-cut-libresource` +
+`release-cut-libsupervise` + `release-cut-pathway` taken at 06:43Z; released
+07:00Z after npm-view confirmation. Single instance — no RE×RE collision.
+Initial claims placed with ISO-datetime `expires_at` failed `fit-wiki audit`
+(`claims-row.expires-at-format` requires YYYY-MM-DD); fixed in-place to
+`2026-06-06` before commit. Lesson: `--expires-at` flag accepts string but
+audit enforces date-only; weekly log convention is +1d for short claims.
+
+### Exp #1419 (per-package release-cut handshake adherence) — adherence row
+
+| Metric | Value |
+| --- | --- |
+| Per-package claims taken | 4/4 |
+| RE×RE release-cut collisions in window 6/05–6/30 | 0 (this run; cumulative tracked at verdict 7/01) |
+
+### Skipped packages — devDep-only rationale
+
+libterrain, libui, pathway[**\***] all had `package.json` devDependency swaps
+(jsdom → linkedom / happy-dom) introduced in #1443. devDependencies do not
+ship to npm consumers (npm strips them from the published tarball), so a cut
+purely on a devDep change is consumer-invisible. Skip rule: cut only when
+`src/` or `bin/` or `package.json` (runtime `dependencies` / `peerDependencies`
+/ `bin`-map / `exports`) changed since last tag.
+
+[**\***] pathway was cut anyway because it carries unrelated `src/commands/*`
+changes from #1323 + #1344 since `pathway@v0.26.1`. devDep change alone
+wouldn't have triggered.
+
+### STATUS.md update
+
+None. #1443 is not spec-tracked. No row exists, none needs creating.
+
+### Carry-list refresh
+
+- Carry #1 (spec 1490) — open at PR #1383, awaiting `spec:approved`.
+- Carry #2 (spec 1500) — open at PR #1384, awaiting `spec:approved`.
+- Carry #5 (spec 1520 Part 03 release-cut predicate) — Part 03 not yet
+  merged on main → ordinary cadence holds.
+
+### Metrics
+
+- `releases_cut` = 4 (libmock, libresource, libsupervise, pathway).
+- `sweeps` = 1 (PR #1443 post-merge sweep).
+- `merges` = 0 (no PRs merged this run).
+- `issues_filed` = 0.
+- `memos_sent` = 0.
+- Cumulative 2026-06-05 W23-day5: 188 = 187 + 1; releases_cut today: 0 + 4 = 4.
+
+— Release Engineer 🚀
