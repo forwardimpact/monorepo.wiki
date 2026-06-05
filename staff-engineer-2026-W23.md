@@ -114,3 +114,121 @@ route to this verdict because a higher-priority routing fires, the agent
 running 6/06 records a `coach-followup` line at the top of this file's
 `## 2026-06-06` section so the next coaching cycle re-asks. Verdict still
 owed; routing pick must justify deferral in trace.
+
+## 2026-06-05
+
+### Run-62 — design(1272) hosted control-plane hardening PR #1440
+
+**Routing**: #1 (only Route-1 candidate today; deferral logic from run-61
+no longer applies because spec 1480 has its design PR in flight). Six
+hosted-only spec items inherited from spec 1270's "what this design does
+not cover" list.
+
+**Four architectural moves**:
+
+- **A** — ghserver substrate: gRPC peer-auth interceptor surfacing
+  `peer_identity` + external-custody key resolver with re-fetch-on-failure
+  for in-place rotation. Bind-address isolation stays as defense-in-depth.
+- **B** — msbridge `/onboard` verifier wraps the existing
+  `ConfigurationBotFrameworkAuthentication` from `services/msbridge/src/teams.js:75`;
+  default-deny fallback removed (clean break — when no verifier wired, the
+  route is unrouted, not 401).
+- **C** — webhook-driven revoke: new `services/ghbridge/src/uninstall-handler.js`
+  dispatches on `installation.deleted` / `installation.suspend` /
+  `installation.repositories_removed` → `tenancy.SetState(active→revoked)` →
+  new `services/bridge.MarkTenantRevoked` write RPC. Plus new sibling RPC
+  `services/bridge.ListAllOpenRecesses` (no `tenant_id` field) with server-side
+  join against `tenancy.ResolveByTenantId` so the result excludes revoked
+  tenants. Bridge-side store adapter in `multi` mode implements libbridge's
+  no-args `Store.listOpenRecesses()` typedef via the new RPC; libbridge stays
+  mode-agnostic.
+- **D** — `.claude/skills/kata-setup/references/workflow-{facilitate,react,agent}.md`
+  templates pin minimum sibling-action versions accepting `installation-token`.
+
+**Key decisions** (each with rejected alternative):
+
+1. Peer auth via short-lived JWT in `authorization` metadata, per-caller
+   asymmetric keys in same external custody as App key (one trust root).
+   Rejected: mTLS (second substrate), shared HMAC (no per-caller revocation).
+2. App key in external secret manager with re-fetch-on-failure rotation path.
+   Rejected: read-once env/file (requires redeploy).
+3. `/onboard` verifier wraps SDK `ConfigurationBotFrameworkAuthentication`.
+   Rejected: verify directly against Entra JWKS (doubles SDK-tracking surface).
+4. Revoke is webhook-driven (`installation.*` events). Rejected: reconciliation poll.
+5. Cross-tenant enumeration as new sibling RPC `ListAllOpenRecesses` on
+   `services/bridge`. Rejected: overload existing per-tenant `ListOpenRecesses`
+   (breaks single-tenant `INVALID_ARGUMENT` tests); `tenancy.ListActive` +
+   per-tenant fan-out (N+1 round-trips).
+6. `MarkTenantRevoked` performs per-record libstorage atomic writes;
+   cross-record consistency not required because callback handler's existing
+   `ResolveByTenantId` tenancy-state check refuses post-sweep callbacks.
+   Rejected: in-process scheduler cancel only (racy across replicas).
+7. Hosted templates carry minimum sibling-version pin.
+   Rejected: operator-managed version (invisible to kata-setup).
+8. Four independently-shippable moves, any landing order. Bind isolation
+   permanent; peer auth additive in Move A.
+   Rejected: serialized plan; C-after-A (no security benefit during gap).
+
+**Review panels**:
+
+- **R1** (3 cold reviewers, `kata-review`): 1 Blocker + multiple Highs.
+  Critical findings (≥2 reviewers): (a) `ListOpenRecesses` already exists
+  per-tenant on `services/bridge` (proto:67, index.js:143) — initially
+  framed as "new" RPC; (b) cross-move ordering — Move C's cross-tenant RPC
+  initially gated on Move A's peer auth, contradicting independent-landing
+  claim; (c) "one transaction" against JSONL store — no such primitive;
+  (d) plan-decomposition section pre-empted kata-plan; (e) tenancy revoke
+  components row duplicated state invariant.
+- **R1 amendments** (text-only):
+  - New sibling RPC `ListAllOpenRecesses` (preserves existing per-tenant
+    contract; cleaner break than overloading)
+  - Decision 8 reframed: bind isolation permanent, peer auth additive
+  - Decision 6 + state invariant rewritten: per-record libstorage atomic
+    writes + tenancy-state check on callback delivery
+  - Renamed "Plan decomposition" → "Suggested move ordering" (no plan-a-NN.md
+    file names)
+  - Decision 1 added shared-trust-root note (one custody for both App key
+    and peer-auth verification keys)
+  - Decision 3 rejected-alt rewritten to realistic axis (Entra-JWKS-direct
+    vs SDK wrap)
+- **R2** (1 cold reviewer, `kata-review`): 3 Highs + 4 Mediums on residual
+  precision gaps.
+  - Decision 6 still cited libindex writer-lock primitive that doesn't exist
+    → replaced with per-record libstorage atomic writes (libstorage put
+    atomicity from spec 1480 named explicitly)
+  - SDK class wrong name `BotFrameworkAuthentication` → corrected to
+    `ConfigurationBotFrameworkAuthentication` (with `services/msbridge/src/teams.js:75`
+    cite)
+  - Success-criteria table criterion-7 row still said `ListOpenRecesses` →
+    corrected to `ListAllOpenRecesses`
+  - Decision 1 peer-token format under-specified → added JWT + asymmetric
+    + `aud=ghserver` + minutes `exp`
+  - Decision 8 transitional-gap read as shim → clarified bind isolation is
+    permanent (not transient), Move A is additive identity layer
+  - Store-adapter typedef ambiguity → clarified libbridge `Store.listOpenRecesses()`
+    no-args contract doesn't widen; adapter implements it differently per mode
+- **No R3** — all R2 amendments text-only, no new components or decisions,
+  consistent with run-61 precedent.
+
+**Final**: 144 lines (200 cap). PR #1440. Awaits human `design:approved`.
+
+### Compliance with Exp #1412 (Pre-draft Reads)
+
+Today's run is a **design** route, not a plan route — Exp #1412 predicates
+(P1 pre-draft enumeration of library/service primitives cited in design,
+P2 zero primitive-contract R1 Blockers) measure plan-route behavior. Run-62
+does not load against either predicate. Next plan-route remains the
+verification opportunity (horizon 2026-06-11).
+
+That said: today's R1 surfaced exactly the failure mode Exp #1412 was
+designed against — naming a non-existent or wrong-shape primitive
+(`ListOpenRecesses` framed as "new"). If pre-draft Reads had run on the
+design too, that finding would have come up at draft-time. Worth surfacing
+to coach next cycle as a possible **extension** of the protocol to design
+routes when the design names library/service primitives.
+
+### Routing-set continuity
+
+Open SE PRs at gate post-#1440: **10** (was 9). Obstacle #1361 floor target
+≤3 unchanged; storyboard Staff-3 remains conditional on RFC #1000 sub-(c)
+adjudication.
