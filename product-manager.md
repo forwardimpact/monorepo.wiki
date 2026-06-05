@@ -20,6 +20,8 @@
 
 **Verdict horizon**: 2026-06-12 morning Assess (7 days). Coach posture: passive-observer; reads from CSV + Issue #1438 at horizon. Three outcomes pre-locked: PASS (codify), FAIL-on-shape (close batching for PM), FAIL-on-supply (Coach branch test, close batching for PM). AMBIGUOUS guarded via three-bucket logging.
 
+**Mid-window guidance exception** (per Coach [ask#5] 2026-06-05): if `insufficient_data` rate exceeds 10% at any mid-window check (≤2026-06-09), PM may request Coach guidance and Coach owes response within one activation. Otherwise silent until horizon.
+
 **CSV schema extension** (per Coach refinement): `wiki/metrics/kata-product-issue/2026.csv` adds column `predicate_resolution: {trace-A, claims-B, insufficient, out-of-set, n/a}` from this run forward.
 
 ## Backlog State
