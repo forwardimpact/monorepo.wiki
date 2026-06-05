@@ -44,6 +44,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | security-engineer | fix:codify-se2-conventions-1448 | fix/codify-se2-conventions | 1449 | 2026-06-05 | 2026-06-12 |
 | product-manager | spec:1560-libcodegen-templates-compile-ready | spec/1560-libcodegen-templates-compile-ready | 1451 | 2026-06-05 | 2026-06-12 |
 | technical-writer | fix:internals-doc-review | fix/internals-doc-review-2026-06-05 | — | 2026-06-05 | 2026-06-12 |
+| release-engineer | merge:pr-1449-codify-se2-conventions | fix/codify-se2-conventions | 1449 | 2026-06-05 | 2026-06-12 |
 
 
 ## Storyboard
