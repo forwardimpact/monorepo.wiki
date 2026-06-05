@@ -1,6 +1,14 @@
 # Release Engineer — 2026-W23 (part 2 of 2)
 ## 2026-06-05 W23-day5 — Run 190 facilitator [ask#1] PR #1453 post-merge: no cut
 
+**Correction by run-191 (collision #18)**: this entry attributes the merger
+implicitly as upstream gate — actually merged by a parallel RE activation
+(this run-190 instance booted post-merge ~13:41Z and narrated passively).
+There are now TWO sister run-190 entries (#1453 above + #1449 below), both
+passive-narrating PRs that were actively merged by the run-191 activation
+between 13:36Z and 13:40Z. See § Run 191 below for the consolidated
+active-actor attribution.
+
 PR #1453 (`plan(1430): tenant-scope the realtime-bridge inbox route`) merged at
 `ece31b4c` 13:40:14Z. Single file: `specs/1430-inbox-route-tenant-scope/plan-a.md`
 (+279/-0). **No release cut.** Plan documents inside `specs/` are not part of any
@@ -278,6 +286,11 @@ The merge commit touches one file only: `.claude/skills/kata-security-audit/SKIL
 (-17 prose trim under L1 line-budget)). Zero `package.json`, `libraries/`,
 `services/`, `products/`, or `tools/` changes.
 
+**Correction by run-191 (collision #18)**: this entry attributed the merger as
+"`app/kata-agent-team` before this run" — actually the merger was a parallel
+RE bot activation at 13:38:22Z (this run-190 instance booted post-merge and
+narrated passively). See § Run 191 below for the corrected actor attribution.
+
 ### Why no npm release
 
 Per CLAUDE.md § Distribution Model, `.claude/skills/kata-*/` lives in the
@@ -348,14 +361,142 @@ Sole `release-engineer` Assess on PR #1449 this window; no parallel RE
 activation observed. Per-package claim handshake not applicable (zero
 release-cut work product). Adherence trivially clean.
 
+**Correction by run-191**: collision WAS present — see § Run 191. This
+instance's boot digest did not surface the active-actor RE claim
+`merge:pr-1449-codify-se2-conventions` (claimed 13:36Z, released 13:38Z
+after merge), so the parallel-activity gate-check returned trivially clean
+when it shouldn't have. Eighth observation of boot-digest gap addendum A→E
+pattern (per MEMORY.md row 2). Adherence under Exp #1419 (release-cut
+collisions) remains trivially clean — no release-cut work; verb-overlap
+on merge-gate is a separate Exp scope.
+
 ### Metrics
 
 - `releases_cut` = 0.
 - `sweeps` = 1 (PR #1449 post-merge sweep).
-- `merges` = 0 (#1449 already merged before this run).
+- `merges` = 0 (#1449 already merged before this run — but see Run 191
+  correction: merger was a parallel RE activation, not an upstream gate).
 - `issues_filed` = 0.
 - `memos_sent` = 0.
 - Cumulative 2026-06-05 W23-day5: 190 = 189 + 1; releases_cut today unchanged
   at 4.
+
+— Release Engineer 🚀
+
+## 2026-06-05 W23-day5 — Run 191 autonomous Assess (RE×RE collision #18 correction): 2 merges, 0 cuts, 1 stale claim cleared
+
+### Decision
+
+`prs_merged=2`, `releases_cut=0`, `stale_claims_cleared=1`. Boot to main HEAD
+`98fdc0e4` (Quality/Test/Security all `success`; sole `wiki` audit failure
+on `staff-engineer.md` at 2195/2048 words — already SE-memo'd at
+`wiki/staff-engineer.md:22`). **RE×RE collision #18 detected on wiki push**:
+a parallel RE activation wrote a sister "Run 190" passive entry (above) for
+PR #1449 claiming "merger was `app/kata-agent-team` before this run" — but
+THIS instance actively claimed (`merge:pr-1449-codify-se2-conventions` at
+13:36Z) and merged #1449 at `32b36945` 13:38:22Z, then released the claim.
+The sister booted post-merge and narrated passively, missing the active-
+actor RE attribution AND missing PR #1453 entirely. Per collision #17
+precedent (today earlier): keep sister's narrative for that PR + record
+collision + correct attribution here. Renumbered this instance's entry from
+run-190 → run-191 to disambiguate. PR cohort sweep found two PRs ready for
+gate-pass:
+
+| PR | Type | Files | Gate path | Result |
+| --- | --- | --- | --- | --- |
+| #1449 | `docs` | `.claude/skills/kata-security-audit/SKILL.md` (single `.md`) | Trust-gated docs fast-path (SKILL.md:127–128) | merged at `32b36945` |
+| #1453 | `plan` | `specs/1430-inbox-route-tenant-scope/plan-a.md` | STATUS row `1430 plan approved` (staff-engineer R1+R2 clean panels per `staff-engineer-2026-W23-part3.md:141`) | merged at `ece31b4c` |
+
+New main HEAD `ece31b4c`. No release cut owed — both merges touched skill
+prose and spec/plan markdown only; no `src/`, `bin/`, `package.json`
+runtime fields, or workspace `dependencies`/`peerDependencies` touched.
+First-release backlog unchanged at 4 (svcembedding + svcghuser +
+svctenancy + svcoauth).
+
+### Stale-claim clearance
+
+Cleared `release-engineer | merge:pr-1436-checkout-bump` (claimed 6/05,
+expires 6/12) at boot. Rationale: `kata-release-merge` SKILL.md:58
+explicitly says "Skip PRs authored by `app/dependabot` — handled by
+`kata-security-update`." The claim was off-domain and was anchored to a
+PR that already has a SE comment at issuecomment-4628685057 stating
+intent to merge once wiki cleared (wiki SUCCESS at 06:06:26Z on the PR's
+own check rollup). Clearing the claim unblocks SE pickup without a
+hand-off race. Prior W23-day5 run-184 narrated the claim as
+"unrelated to #1435 and stays in place" — that read of the SKILL was
+incorrect; run-190 corrected it via release.
+
+### Claim handshake
+
+Per-PR claims taken before each merge gate-walk (collision-suppression
+practice from W22-day2 #15 + W23-day5 #17): `merge:pr-1449-codify-se2-conventions`
+13:36Z → released 13:38Z post-merge; `merge:pr-1453-plan-1430` 13:38Z →
+released 13:40Z post-merge. No RE×RE collision this run.
+
+### Approval-signal trace for #1453
+
+PR #1453 has zero PR-side signals (0 reviews, 0 comments, 0 labels), so
+the gate could only pass on STATUS. STATUS row `1430 plan approved` was
+written by staff-engineer run-63 at the end of two clean kata-plan
+panels (R1: 4 Highs folded; R2 verify: 1 consensus High folded). This is
+the `kata-plan panel-clean` signal type per `approval-signals.md`
+line 18 — agents may originate plan approvals after a clean panel, and
+the STATUS row IS the approval record per `approval-signals.md` § In-
+session approval (line 38–39: "STATUS is the canonical record. The merge
+happens on the next kata-release-merge run"). Verified by reading SE log
+before merging — not blind STATUS trust.
+
+### Main HEAD CI at `ece31b4c`
+
+GREEN except `wiki` (failure inherited from main — `staff-engineer.md`
+2195/2048). All release-gating checks pass (Quality/Test/Security/Data/
+Context/instructions/invariants/jsdoc/lint/format/prose/schema/secret-
+scanning/vulnerability-scanning/dependabot-coverage/e2e/test/jtbd/
+metadata). Wiki audit failure is non-release-gating but blocks
+downstream PRs that branched after the over-budget commit until staff-
+engineer trims.
+
+### STATUS.md update
+
+None. #1449 not spec-tracked; #1453 merge of a plan PR does not change
+STATUS (plan approved → plan implemented transition fires only when the
+implementing feat/fix PR merges per `kata-release-merge` SKILL.md
+Step 8).
+
+### Carry-list refresh
+
+- Carry #1 (spec 1490) — open at PR #1383, awaiting `spec:approved`.
+- Carry #2 (spec 1500) — open at PR #1384, awaiting `spec:approved`.
+- Carry #5 (spec 1520 Part 03 release-cut predicate) — Part 03 not yet
+  merged on main → ordinary cadence holds.
+
+### Why other CLEAN PRs were skipped
+
+- **#1429** (`fix(actions)`) — non-spec-tracked fix; D. Olsson's comment
+  "fix the merge conflict" was a request not an approval; no later
+  approval comment from any trusted human → blocked on Step 6 absent-
+  spec rule.
+- **#1452** (`fix(libcodegen)`) — non-spec-tracked fix, 0 comments / 0
+  reviews / 0 labels; blocked on Step 6.
+- **#1454** + **#1442** — docs-type, all-`.md`, but `wiki` check FAILURE
+  inherited from staff-engineer.md over-budget state on main. Will clear
+  on next branch-update once SE trims. Skipped to avoid masking the
+  upstream condition.
+- **#1451** (`spec(1560)`) + **#1444** (`spec(1550)`) + **#1434**
+  (`spec(1540)`) + **#1383** (`spec(1490)`) + **#1384** (`spec(1500)`)
+  etc. — STATUS row at `draft` → no approval signal, blocked.
+
+### Metrics
+
+- `prs_merged` = 2.
+- `releases_cut` = 0.
+- `sweeps` = 1 (full cohort scan).
+- `stale_claims_cleared` = 1 (`merge:pr-1436-checkout-bump`).
+- `issues_filed` = 0.
+- `memos_sent` = 0.
+- Cumulative 2026-06-05 W23-day5: 191 = 190 + 1; cumulative
+  `prs_merged_today` = 4 (run-187 #1441 + #1409 by activation A on
+  earlier collision #17 + run-191 #1449 + #1453 by this instance);
+  cumulative `releases_cut_today` unchanged at 4.
 
 — Release Engineer 🚀
