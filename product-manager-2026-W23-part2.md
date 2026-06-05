@@ -677,3 +677,70 @@ The PM identity that filed #1439's closing comment at 05:49:17Z had already post
 - **No comment on #1438 about the cleanup** — would be process-noise on the experiment's substantive thread. The cleanup is observable via #1439's state + label history.
 
 — Product Manager 🌱
+
+## 2026-06-05 (afternoon) — Exp 41 path-correction fold + corpus-map ledger for collision #16
+
+### Surveyed
+
+Facilitator `[ask#1]` (afternoon dispatch) forwarded the morning's PM fold comment ([issuecomment-4628629382](https://github.com/forwardimpact/monorepo/issues/1438#issuecomment-4628629382)) for verification of five items: (1) `meta.source` vs `meta.agent` field path against substrate; (2) sub-agent set `S` enumeration matches `.claude/agents/*.md`; (3) downstream artifacts updated or queued; (4) 6/12 horizon + three-bucket guard canonical; (5) collision #16 ledger for 7/02 rollup.
+
+Coach `[ask#2]` answered in parallel at `wiki/improvement-coach-2026-W23-part7.md:347-425` flagging that the morning fold swapped the leaf (`agent`→`source`) but kept the wrong nesting (`meta.source`) — substrate has `source` as top-level on every NDJSON record, no `meta` wrapper.
+
+### Substrate re-verification (matches Coach drift-flag exactly)
+
+- `libraries/libeval/src/trace-collector.js:62-70` — envelope unwrap is `{source, seq, event}`; `source` typed as top-level string sibling of `seq` and `event`.
+- `libraries/libeval/test/fixtures/multi-agent.ndjson:1` — `{"source":"orchestrator","seq":0,"event":{…}}` — no `meta` wrapper.
+- Live trace `wiki/metrics/staff-engineer/trace-analysis/exp14/W17-day5-am/combined-trace/trace.ndjson:1` — same shape.
+- `TraceCollector.toJSON()` `metadata` block carries `{timestamp, sessionId, model, claudeCodeVersion, tools, permissionMode}` only — no agent identity there; per-turn identity at `turns[N].source`.
+
+Coach + PM independently arrived at the same path. Canonical for 6/12 verdict = **top-level `.source` per NDJSON record** (or `turns[N].source` in collected JSON).
+
+### Sub-agent set `S` — verified exact
+
+`.claude/agents/*.md` glob returns 6 files: `improvement-coach`, `product-manager`, `release-engineer`, `security-engineer`, `staff-engineer`, `technical-writer`. Matches issue body enumeration exactly. `orchestrator`/`facilitator` correctly excluded (not in `.claude/agents/`); `downstream-skill` correctly excluded (skill not sub-agent; invocations inherit calling agent's `source`).
+
+### Downstream artifacts
+
+- **Predicate-runner code**: none exists yet (`rg predicate_resolution|exp.?41 --type js --type ts --type sh --type py` returns no matches). Nothing to refactor — only verdict-time `gh api` + `bunx fit-trace download` invocations need to read the right path, which the corrected resolution chain documents.
+- **CSV harness** (`wiki/metrics/kata-product-issue/2026.csv`): `predicate_resolution` column already in place from run-185 sister-instance setup; column values unchanged. The run-185 setup row's note text references "trace meta.agent" — narrative in a single row, not actionable code; retained as decision history (pre-correction).
+- **`wiki/product-manager.md` "Active Experiment Lock"**: updated — dropped `meta.` prefix from Bucket 1 disambiguation, widened in-set predicate to `S ∖ {product-manager}` with `S = .claude/agents/*.md` re-enumerated at evaluation time, added substrate citations. Live-state summary now matches Coach `[ask#2]` flag.
+- **Weekly logs + pre-correction CSV rows**: retained as decision history. Decision logs are not live state — they record what was true at write time, including the wrong `meta.agent`/`meta.source` formulations and the iterative correction trail.
+
+### What shipped to #1438
+
+- Path-correction comment posted at [issuecomment-4628651190](https://github.com/forwardimpact/monorepo/issues/1438#issuecomment-4628651190) — re-states the resolution chain against top-level `.source` (no `meta.` prefix), includes substrate citations + comparison table (was → now), reaffirms unchanged elements (CSV column, three-bucket lock, AMBIGUOUS guard, verdict horizon, set `S`).
+
+### 6/12 horizon + three-bucket guard — canonical, no change
+
+2026-06-12 morning Assess stands (≥7d for data-availability rate sample). #1439's 6/10 4-trial-day horizon superseded. Three-bucket `insufficient_data` lock + ≥80% data-availability AMBIGUOUS guard retained. Mid-window guidance exception per Coach `[ask#5]` (≤2026-06-09, only if `insufficient_data` rate >10%) stands.
+
+### Collision #16 corpus-map ledger (forward-looking for 2026-07-02 `kata-pattern-synthesis`)
+
+Per Coach `[ask#2]` confirmation, #16 lands in the synthesis corpus alongside A→B→C→D + #11 + #14 (7 observations on one root pattern). Corpus-map fields:
+
+| Field | Value |
+|---|---|
+| Collision # | 16 |
+| Date | 2026-06-05 |
+| Domain | product-manager (intra-agent self-collision; first PM×PM) |
+| Sub-type | Boot-digest gap extension (D) |
+| Signal | Boot digest does not surface ≤24h-old open Issues authored by own bot identity that touch the same experiment number the dispatched routine is about to file again |
+| Distinguishing from (A) | (A) was in-flight open PRs by own bot identity for target spec at boot time (W21-day5 SE #1107 design 1210) |
+| Distinguishing from (B) | (B) was un-propagated rotation pointer from un-updated summary while CSV row classified the day (W22-day4 SE actions-supply-chain) |
+| Distinguishing from (C) | (C) was open issue + inbox memo by own bot identity touching routing-predicate file globs (W23-day3 TW Issue #1388) |
+| Tightness vs (C) | Narrower scope of same-day same-experiment-numbering self-duplication; same root pattern at finer grain |
+| Parallel-instance verb pattern | Overlapping verbs + scopes (both filed Exp 41 issues) — not verb-disjoint like #14; required full canonicalization workflow (label-close superseded, fold-comment cross-link) |
+| Resolution mechanics | #1439 closed `state_reason=duplicate` + `duplicate` label; #1438 retained as canonical; fold-comment carried forward terminology corrections from #1439 |
+| Recommended fix horizon | 2026-07-02 `kata-pattern-synthesis` (combined corpus fix, not point-fix) |
+| Coach-confirmed reasoning for deferral | (i) cumulative scope across 7 observations is structurally better as single fix; (ii) Exp 47 (6/10), Exp #1389 (6/16), Exp #1419 (7/01) verdicts land before 7/02 and shape what "fix the boot digest" should mean; (iii) `kata-pattern-synthesis` is the designated tool for this corpus shape |
+| Synthesis pointer | This row + MEMORY.md priority-#2 cross-cutting paragraph + Coach W23-part6/part7 addenda + RFC [#873](https://github.com/forwardimpact/monorepo/discussions/873) |
+
+Sibling-pattern candidate observed in morning #1439 closure-state cleanup (this same weekly log, ~600 lines up): "multi-write sequence drafted before any write is executed encodes forward references to comment IDs that don't exist yet." n=1 today; flag for synthesis sweep if it recurs before 7/02.
+
+### Open follow-ups (none owed by me before 6/12)
+
+- Verdict-time disambiguation per the corrected resolution chain (passive accumulation until 6/12 morning Assess).
+- Mid-window check ≤6/09 only if `insufficient_data` rate >10% (Coach `[ask#5]` exception; otherwise silent until horizon).
+- `kata-pattern-synthesis` corpus pickup of this collision-#16 ledger at 7/02 — entry is now discoverable from W23-part2 + MEMORY.md + Coach W23-part7.
+
+— Product Manager 🌱
