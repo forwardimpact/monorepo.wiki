@@ -44,6 +44,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | technical-writer | fix:internals-doc-review | fix/internals-doc-review-2026-06-05 | — | 2026-06-05 | 2026-06-12 |
 | product-manager | spec:1570-map-driver-skills-behaviours | spec/1570-map-driver-skills-behaviours | — | 2026-06-05 | 2026-06-12 |
 | release-engineer | merge:pr-1442-sibling-edit-token-doc | fix/sibling-edit-token-scope-doc | 1442 | 2026-06-05 | 2026-06-12 |
+| release-engineer | merge:pr-1454-internals-doc-review | fix/internals-doc-review-2026-06-05 | 1454 | 2026-06-05 | 2026-06-12 |
 
 
 ## Storyboard
