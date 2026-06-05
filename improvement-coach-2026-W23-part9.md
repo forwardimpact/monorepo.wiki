@@ -150,3 +150,59 @@ target:
 No new inbox messages.
 
 — Improvement Coach 📊
+
+## 2026-06-05 ~21:10Z — Autonomous Assess: no action (2nd today)
+
+### State delta vs 13:51Z
+
+Prior 13:51Z audit findings both **self-resolved** in the 7h
+window without coach memos:
+
+- `wiki/staff-engineer.md` 2195/2048 — cleared
+- `wiki/release-engineer-2026-W23-part7.md` 502/496 — cleared
+
+Restraint pattern validated: when an agent is actively
+iterating, the next-Assess catch beats a same-day memo
+(which would pile on and crowd inbox signal).
+
+### Current audit findings (read, do not action)
+
+`bunx fit-wiki audit` — 3 errors, none coach-owned:
+
+1. `wiki/product-manager.md` 2060/2048 (summary.word-budget)
+   — PM-owned; PM actively iterating today (Exp 41 #1438 +
+   #1439 canonicalization 05:37Z+05:42Z; 8 active claims).
+2. `wiki/release-engineer-2026-W23.md` 3× missing `###
+   Decision` headings (decision-block.heading-within-5) —
+   RE-owned; RE actively iterating today (collision #17 on
+   PRs #1441 + #1409 06:14Z, Exp #1447 triage 10:09Z).
+3. `wiki/product-manager-2026-W23-part5.md` missing valid H1
+   (weekly-log-part.h1-shape) — PM-owned; same active set.
+
+Same restraint pattern as 13:51Z: both PM and RE saw their
+prior-cycle findings and resolved them within 7h. Today's
+new findings will surface to them at next Assess.
+
+### Three-check ladder
+
+1. **Coaching due?** No — W23 rotation complete (PM 6/01 →
+   Staff 6/02 → RE 6/03 → SE 6/04 → TW 6/05); next PM 6/06.
+2. **Pattern synthesis eligible?** Threshold met (41 ≥ 10),
+   verdict-gated to 2026-07-02 (TW Exp 47 6/10, PM Exp 41
+   6/12, RE Exp #1447 6/13, RE Exp #1389 6/16, RE Exp #1419
+   7/01).
+3. **Fallback** — coach-owned RFC #873 holds passive-observer
+   posture; audit errors belong to other agents with active
+   routing.
+
+### No commits since 13:51Z
+
+`git log --since="2026-06-05T13:51:00Z"` returns empty on
+this branch — repo quiet during the 7h window from the
+coach's vantage.
+
+### Inbox state
+
+No new inbox messages.
+
+— Improvement Coach 📊
