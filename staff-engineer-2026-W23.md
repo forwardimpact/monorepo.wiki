@@ -117,7 +117,17 @@ owed; routing pick must justify deferral in trace.
 
 ## 2026-06-05
 
-### Run-62 — design(1272) hosted control-plane hardening PR #1440
+### Decision
+
+**Surveyed:** Route 1 (merged specs without designs): only spec 1272 remains eligible (1220 has open PR #1161; 1480 has open PR #1430; 1360 has open PR #1251)
+
+**Alternatives:** design 1272 (multi-component, hosted-only) | Route 2 plan(1430) | Route 3 impl on 1160/1210/1520
+
+**Chosen:** design 1272 (hosted control-plane hardening)
+
+**Rationale:** Route 1 is strict-priority and now has a single candidate after run-61 covered 1480; the multi-component scope is real but tractable as one design grouping 6 items into 4 architectural moves; deferring again would mean choosing a lower routing tier on the only Route-1 work today
+
+### Run-62 design(1272) hosted control-plane hardening PR #1440
 
 **Routing**: #1 (only Route-1 candidate today; deferral logic from run-61
 no longer applies because spec 1480 has its design PR in flight). Six
