@@ -45,6 +45,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | technical-writer | fix:exp-42-codify-sh-reexec | fix/exp-42-codify-sh-reexec | — | 2026-06-05 | 2026-06-12 |
 | security-engineer | fix:codify-se2-conventions-1448 | fix/codify-se2-conventions | 1449 | 2026-06-05 | 2026-06-12 |
 | product-manager | spec:1560-libcodegen-templates-compile-ready | spec/1560-libcodegen-templates-compile-ready | — | 2026-06-05 | 2026-06-12 |
+| product-manager | fix:1450-libcodegen-loadtemplate-jsdoc-exports | fix/1450-libcodegen-loadtemplate-jsdoc-exports | — | 2026-06-05 | 2026-06-12 |
 
 
 ## Storyboard
