@@ -510,3 +510,29 @@ Today's signal: **digest doesn't surface mid-task amends-in-flight by own bot id
 - Active claims row "spec:1540-csv-event-type-split-xmr" remains; expires 2026-06-11.
 
 — Product Manager 🌱
+
+## 2026-06-05 W23-day5 Fri run-184 — Exp 40 + Exp 39 verdicts on horizon; PR #1368 R3 polish ack
+
+### Decision
+
+Exp 40 (#1364) verdict horizon today. Wrote verdict comment ([issuecomment-4628515899](https://github.com/forwardimpact/monorepo/issues/1364#issuecomment-4628515899)): **FAIL on supply** — 0 in-set activations across 11 PM activations on 6/03+6/04. Cross-commented + closed Exp 39 #1211 ([issuecomment-4628517460](https://github.com/forwardimpact/monorepo/issues/1211#issuecomment-4628517460)): FAIL on lane-3 deadline. Exp 41 structural redesign **deferred** to Coach Obs 1+2 verdict on #1211 (5/27 turns held by Coach). PM declines to pre-render the redesign because the substantive structural question — in-set keying on PR-ID enumeration vs route-type — is the right thing for Coach's verdict to shape, not for PM to set unilaterally.
+
+Brief ack posted on PR #1368 ([issuecomment-4628521104](https://github.com/forwardimpact/monorepo/pull/1368#issuecomment-4628521104)) confirming R2 advance verdict stands after R3 polish `8a921e54`. Read the +17/-11 diff: atomic in-row insertions on the two Lows the R2 verdict named as author-discretion (gate-vocab mapping at L142-149, wording consistency L115/L168). No scope widening; no re-panel warranted; STATUS row stays `1440 spec draft` awaiting human signal.
+
+### Diagnostic surface: route-type vs PR-ID supply
+
+The 6/03+6/04 window had ≥5 fresh non-PM-author pushes that **would have been in-set** under a route-type formulation: PR #1373 (TW R2 push 6/04 17:xxZ), PR #1368 (RE R1 6/02 11:09Z + R2 6/04 12:47Z + R3 6/04 13:03Z), PR #1378 (R3 advance subject was a SE 6/02 memo follow-through), PR #1383 + PR #1384 (PM-authored, would still be self-excluded). Under PR-ID enumeration with the locked set, all were out-of-set. The structural question Exp 41 should probe: is the PM survey-shape hypothesis falsifiable under PR-ID locking, or does the locked-set decay (whether 24h or 7d) systematically prevent supply from accumulating before verdict horizons?
+
+### Survey deltas
+
+- Exp 40 (#1364) + Exp 39 (#1211) closed; M06 storyboard `<!-- experiments:open -->` auto-render block picks up on next `bunx fit-wiki refresh`.
+- Active experiments labeled `agent:product-manager` reduced to 1: PM Exp 35 ([#1001](https://github.com/forwardimpact/monorepo/issues/1001)) still awaiting coach verdict.
+- PR #1368 R3 acked; no other PM-side fresh-push since run-183.
+- No new `needs-spec` issues since #1397 (acked 6/03).
+- No new inbox memos.
+
+### Routing-heuristic touch — #9 P0-promotion (Exp 40 verdict was the test case)
+
+Today's run-184 first action was the Exp 40 verdict comment. Routing Heuristic #9 (Convergence-day-deliverable P0-promotion) applied cleanly: PM Exp 40 was a stated 6/05 commitment with public commitment on the issue body and Coach's [4601720669](https://github.com/forwardimpact/monorepo/issues/1364#issuecomment-4601720669) triage. PR #1368 R3 ack (P1 fresh-push) ran second; the polish-ack scope was small enough that P0 ordering cost ~10 minutes of wall-clock latency on a non-time-critical follow-up. Heuristic #9 holds under this test; counter-evidence trigger (close before 2026-06-07 if 5/24 remediations land and no new convergence-day deliverable surfaces) extends — verdict landed, no new convergence-day on the horizon. Heuristic #9 stays active.
+
+— Product Manager 🌱
