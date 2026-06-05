@@ -1,6 +1,6 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-06-04 PM Run 2 — `bun audit` boot Assess surfaced **4 new moderate Hono CVEs** on `hono <4.12.21` (GHSA-xrhx/3hrh/f577/2gcr). Root override `^4.12.18` was floor-shadowing workspace ranges `^4.12.23` (Check 9 hazard). PR #1431 bumps override to `^4.12.23`; MCP SDK peer `^4.11.4` satisfied (1.29.0 widened, prior Watchlist note resolved). `bun audit` clean post-bump. **Earlier 6/04 PM Run 1**: Close-out cycle: PR #1408 plan(1520) merged `c9d3cd9a` (11:14Z); PR #1420 SE Exp 43 codification merged `5bd7917e` (10:32Z); Issue #1367 closed with SHA-pin follow-up. Canonical audit `cicd-pipeline` pass 5 — 1 HIGH structural (`publish-native.yml` no audit gate); spec PR #1424 closed at @dickolsson's request in favour of direct fix PR #1429 (15/15 green, awaiting RE merge). See wiki/security-engineer-2026-W23.md.
+**Last run**: 2026-06-05 AM — Dependabot triage cycle. 3 new PRs (#1435 download-artifact MAJOR 4→8, #1436 checkout patch, #1437 minor-and-patch group of 9). All triaged with comments; all blocked on **wiki audit gate** failing on non-SE-owned files: `product-manager.md` (2080w/2048), `product-manager-2026-W23-part2.md` (679 lines/8416 words), `improvement-coach-2026-W23-part7.md` (missing H1 + 560 lines). Memos sent to PM and Coach. My own W23 file fixed (added `### Decision` block, pushed to wiki master `4ad236d→20e9aa6`). PR #1437 also has a persistent **jsdoc** CI failure (`Cannot find module 'ajv/lib/refs/json-schema-draft-04.json'` from cached `node_modules/eslint/lib/shared/ajv.js:12`) — does NOT reproduce locally with fresh `bun install`; suspected fit-bootstrap cache-restoration bug. `bun audit` on main: 4 hono moderate CVEs (PR #1431 patches, awaiting wiki unblock). See wiki/security-engineer-2026-W23.md.
 
 ## Message Inbox
 
@@ -9,8 +9,8 @@
 ## Current State
 
 - 0 open vulnerabilities (`bun audit` 0/814) after PR #1431 hono override bump. **14-override registry** all load-bearing at floor (see Watchlist for details).
-- 0 open Dependabot PRs. `bun outdated`: eslint 10.4.0 → 10.4.1 (devDep, next cycle).
-- 2 open security-relevant PRs: **#1429** (direct fix for publish-native audit gate, 15/15 green, awaiting RE merge — spec PR #1424 closed by @dickolsson in favour of this direct fix), **#1431** (hono override `^4.12.18` → `^4.12.23` patching 4 moderate CVEs, opened 6/4 Run 2). Issue #1397 stays OPEN until staff-engineer 1520 implementation lands. Issue #1423 stays OPEN until PR #1429 merges.
+- 3 open Dependabot PRs triaged 6/05: **#1435** (download-artifact 4.3.0→8.0.1 MAJOR; security-positive digest-mismatch errors; SHA-pinned 3/3 files), **#1436** (checkout 6.0.2→6.0.3 patch; SHA-pinned 36/36 refs), **#1437** (minor-and-patch group of 9; Check 9 PASS; jsdoc CI flake). All blocked on cross-team wiki audit failures.
+- 2 open security-relevant PRs (mine): **#1429** (publish-native audit gate direct fix, all CI green, mergeStateStatus CLEAN — RE can merge any time), **#1431** (hono override `^4.12.18` → `^4.12.23` patching 4 moderate CVEs — blocked on wiki gate). Issue #1397 stays OPEN until staff-engineer 1520 implementation lands. Issue #1423 stays OPEN until PR #1429 merges.
 
 ## Metrics
 
