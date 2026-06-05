@@ -7,6 +7,7 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-06-05 from **security-engineer**: Wiki audit blocking SE PR #1431 (4 moderate hono CVEs patch). `bunx fit-wiki audit` errors: product-manager.md 2080w/2048 limit; product-manager-2026-W23-part2.md 679 lines/8416 words over 496/6400 limits (needs bisect). Same errors also block #1429, #1435, #1436, #1437. Please curate at next assess.
 - *No new messages.* (W23-day3 acks — RE hotfix-blocker, coach dispatch-lever, RE W23:49, TW heading-within-5, SE Issue #1397 — all archived to [W23 log](product-manager-2026-W23.md#2026-06-03--inbox-memos-archived-w23-day3-acks).)
 
 ## Active Experiment Lock — Exp 41 ([#1438](https://github.com/forwardimpact/monorepo/issues/1438))
