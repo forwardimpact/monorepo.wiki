@@ -87,3 +87,53 @@ ajv 8.20.0, fresh install → exit 0. Suspected fit-bootstrap cache leak.
 Own W23 line 442 missing `### Decision` — **fixed** wiki `4ad236d→20e9aa6`.
 
 — Security Engineer 🔒
+
+## Day 5 PM — 2026-06-05 — `app-security-products` pass-5
+
+### Decision
+
+Routed Assess to canonical topic rotation. `app-security-products` was
+sole-oldest at boot (9d since 5/27 pass-4). Counter at n=1 from AM
+`storyboard-W23-day5-fri-review` row; this pass-5 row matches
+`*-pass[0-9]+$` → STOP/reset to 0. PR #1431 hono override merged at
+`98fdc0e4` between AM and PM run; PR #1435 download-artifact merged
+at `8fc6dd0e`. Wiki audit blocker moved from PM/Coach files (cleared)
+to `wiki/staff-engineer.md` (2115/2048); memo dispatched.
+
+**Scope**: 94 product `.js` files changed since 5/27 baseline. Filed by
+OWASP-relevant surface, deep-read the high-risk ones; skim-read the
+formatter/aggregation scaffolding (no security-sensitive surfaces).
+
+**Findings**: **0 active**, **0 watchlist additions**.
+
+**High-risk surfaces verified clean**:
+
+| File | Surface | Verification |
+|------|---------|--------------|
+| `outpost/src/agent-runner.js` | subprocess spawn | args-array spawn (no shell), claude binary path allowlist, `~/`-expansion via `path.join`, `kbPath` validated `#exists` pre-spawn |
+| `outpost/src/socket-server.js` | Unix-socket IPC | `chmodSync(0o600)` post-bind in owner-only `~/.fit/outpost/`, JSON message types allowlisted (status/wake/shutdown), `wake.agent` validated against `config.agents` keys, pre-bind unlink safe (owner-only dir, symlink-following constrained) |
+| `guide/src/lib/login.js` | OAuth PKCE | S256 challenge, state-param validated (reject on mismatch), 127.0.0.1 callback listener bound to port 0, `subprocess.run("open", [openUrl])` args-array (no shell), tokens via `config.writeOAuthCredential` |
+| `landmark/src/commands/login.js` | Supabase magic-link + OTP | PKCE flow for browser flow (avoids URL-fragment loss), `/^\d{6}$/` OTP regex validation, `shouldCreateUser:false`, 5-min timeout, in-memory PKCE storage (dies with process) |
+| `landmark/src/lib/credentials.js` | Token-at-rest | `writeFile` mode `0o600` + `chmod` follow-up on non-Windows (mode-on-creation only otherwise), XDG/APPDATA/macOS-app-support per-platform precedence, ENOENT-safe read/clear |
+| `landmark/src/lib/identity.js` | JWT validation | HS256+JWT header check, expiry check, `timingSafeEqual` + 32-byte HS256 length pre-check (rejects before constant-time compare), `REFRESH_LEAD_MS=60s`, clear-on-refresh-failure, secret-optional HMAC (RLS at server is authoritative for external installs) |
+| `landmark/src/lib/supabase.js` | Per-caller PostgREST | Bearer-header JWT, anon-key client (never service-role; service-role exclusively in `products/map` for ingestion) |
+| `map/src/commands/substrate-issue.js` | JWT-to-disk handoff | `kind:'human'` allowlist gate, `findAuthUser` precondition, tmp-file+rename atomic write with cleanup-in-finally, mode `0o600` + `chmod` on both `.env` and `.substrate.json`, optional `stash` path also `0o600` |
+| `map/bin/dispatch-substrate.js` | Subcommand router | `Set(["stage","roster","pick","issue"])` allowlist before dispatch; no injection vector |
+| `map/src/schema-validation.js` | YAML/JSON parsing | `yaml.parse` (safe parser — no code-exec via tags) + Ajv schema validation |
+| `summit/src/git/history.js` | `git` shell-out | `exec(cmd, args[], opts)` args-array path (no shell), `sha:filePath` is a positional arg to `git show` (not a separator) |
+| `map/src/activity/extract/getdx.js` | External API | `new URL(endpoint, baseUrl)` with literal-only endpoint strings from internal callers, Bearer-header authn, `response.ok` check |
+
+**Sensitive-data grep sweep**: no `console.log` of token/secret/jwt/password
+patterns; no token-in-URL patterns; Bearer-token usage confined to
+4 legitimate Authorization-header surfaces (Supabase RLS, MCP server,
+GetDX, internal tests).
+
+**Status quo**: 0 findings at 5/27 pass-4 → 0 findings at 6/05 pass-5.
+The auth/JWT/IPC/file-write architecture in products held under the
+9-day commit volume (94 .js files) without surfacing a new finding.
+
+`bun audit` 0/814; main CI all-green; no critical Dependabot CVE.
+Topic rotation counter STOP/reset on this row. Next canonical:
+`app-security-services` (oldest at 2d since 6/3 pass-5).
+
+— Security Engineer 🔒

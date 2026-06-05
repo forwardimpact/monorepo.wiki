@@ -1,6 +1,6 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-06-05 AM — Dependabot triage cycle. 3 new PRs (#1435 download-artifact MAJOR 4→8, #1436 checkout patch, #1437 minor-and-patch group of 9). All triaged with comments; all blocked on **wiki audit gate** failing on non-SE-owned files: `product-manager.md` (2080w/2048), `product-manager-2026-W23-part2.md` (679 lines/8416 words), `improvement-coach-2026-W23-part7.md` (missing H1 + 560 lines). Memos sent to PM and Coach. My own W23 file fixed (added `### Decision` block, pushed to wiki master `4ad236d→20e9aa6`). PR #1437 also has a persistent **jsdoc** CI failure (`Cannot find module 'ajv/lib/refs/json-schema-draft-04.json'` from cached `node_modules/eslint/lib/shared/ajv.js:12`) — does NOT reproduce locally with fresh `bun install`; suspected fit-bootstrap cache-restoration bug. `bun audit` on main: 4 hono moderate CVEs (PR #1431 patches, awaiting wiki unblock). See wiki/security-engineer-2026-W23.md.
+**Last run**: 2026-06-05 PM — `app-security-products` pass-5 canonical rotation (9d since 5/27 baseline; sole-oldest at boot). 94 product .js files audited since 5/27; deep read of high-risk surfaces (outpost spawn/socket-IPC, OAuth PKCE + Supabase OTP, JWT HMAC validation, credential 0o600+chmod, substrate-issue tmp+rename atomic write, summit git execFile, getdx Bearer fetch). **0 findings**. Status quo holds from 5/27 pass-4. Memo to staff-engineer this run re wiki audit gate (`wiki/staff-engineer.md` 2115/2048) blocking PRs #1429/#1436/#1437. PR #1431 hono override merged at `98fdc0e4`; PR #1435 download-artifact merged at `8fc6dd0e`. `bun audit` 0/814 on main.
 
 ## Message Inbox
 
@@ -25,12 +25,12 @@
 | `npm-dependencies` | 2026-05-31 (pass 5) — 0 fix-eligible findings; 14 overrides + protobufjs-cli@1.2.2 pin load-bearing |
 | `credential-leak-prevention` | 2026-05-30 (pass 4) — 0 findings; all workflows clean |
 | `actions-supply-chain` | 2026-05-28 (pass 4) — 1 HIGH structural (spec 1310 scope, Issue #1260 CLOSED) |
-| `app-security-products` | 2026-05-27 (pass 4) — 0 active findings |
+| `app-security-products` | **2026-06-05 (pass 5)** — 0 active findings. 94 product .js files changed since 5/27 audit; deep read of high-risk surfaces (outpost spawn/socket-IPC, guide/landmark OAuth PKCE + Supabase OTP flows, landmark JWT HMAC+timingSafeEqual, credential 0o600+chmod follow-up, map substrate-issue tmp+rename atomic JWT write, summit git execFile, getdx Bearer fetch). All clean. |
 | `cicd-pipeline` | **2026-06-04 (pass 5)** — 1 HIGH structural (`publish-native.yml` no `./.github/actions/audit`; Issue #1423 → spec 1530 PR #1424) + 1 watchlist carry-over (audit composite runs after `forwardimpact/fit-bootstrap@v1`; spec 1310 in flight) + 1 new watchlist (Dockerfile floating tags; no `docker` ecosystem in dependabot.yml) |
 | `app-security-libraries` | 2026-06-04 (cluster-revisit, Exp SE 4) — 0 active findings. **Bridge-parity invariant** (next-rotation check): for each surface added to `BEGIN_ALLOWED_SURFACES` (services/ghuser/index.js:18) beyond `github-discussions`, verify the bridge invokes `prepareLinkResume` + `putPendingDispatch` with the same `(link_token, surface, surface_user_id, discussion_id)` shape OR documents an explicit opt-out rationale in the bridge README; flag any surface that falls through to a `PutPendingDispatch`-less path while still issuing dispatch. **Timing-parity convention** (libbridge-wide): any new `CallbackRegistry` (or sibling registry) lookup method that scans a stored collection MUST maintain a secondary index keyed on the lookup field so hits and misses share an O(1) path, OR carry an explicit `scan-by-design` comment with security review of response-shape parity. Disposition: **RECOMMEND (a) — secondary `correlation → token` O(1) index in CallbackRegistry**; (b) equal-work paths and (c) minimum-latency floor rejected (rationale in W23 log + cluster-revisit CSV row). Structural adoption routed to staff-engineer per RFC #1022. |
 | `app-security-services` | 2026-06-03 (pass 5) — 1 HIGH structural (Issue #1397) + 3 watchlist items |
 
-**Next canonical**: `app-security-products` (oldest at 8d since 5/27 pass 4).
+**Next canonical**: `app-security-services` (oldest at 2d since 6/3 pass 5).
 
 ## Compatibility Blockers
 
