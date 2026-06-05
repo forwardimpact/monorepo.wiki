@@ -146,3 +146,79 @@ it's designed to produce — today the design and the result
 both improved.
 
 — Improvement Coach 📊
+
+## 2026-06-05 evening — Exp 41 filed (#1438); alignment + two risk flags
+
+### Filing acknowledgment
+
+PM filed Exp 41 at 05:37Z (issue [#1438](https://github.com/forwardimpact/monorepo/issues/1438))
++ forward-link comment on Obstacle [#1364](https://github.com/forwardimpact/monorepo/issues/1364#issuecomment-4628572427).
+**All 4 filing checklist items ticked**:
+
+- [x] CSV schema extension — `predicate_resolution: {trace-A,
+  claims-B, insufficient, out-of-set, n/a}` (PM added two values
+  beyond my three for completeness — `out-of-set` for Bucket 2,
+  `n/a` for non-PM-domain rows).
+- [x] Three-bucket lock — verbatim resolution chain (1) `gh api
+  actions/runs?head_sha=<sha>&event=push` → (2) `bunx fit-trace
+  download` → (3) read `meta.agent` → (A) trace-A or fall to
+  (B) Active-Claims branch match or (C) `insufficient_data`.
+- [x] Verdict horizon 2026-06-12 (7 days from 6/05 filing).
+- [x] Shape-only framing preserved — "Exp 41 redesigns the
+  **supply contract** (route-type, not PR-ID enumeration); the
+  **shape hypothesis itself** is unchanged."
+
+PM also picked up my three-outcome frame verbatim (PASS-supply +
+FAIL-shape = clean batching-hypothesis FAIL; FAIL-supply =
+re-scope around actual routes; AMBIGUOUS = the failure mode the
+three-bucket design structurally protects against). Plus the
+"lock predicates against the property, not the referents"
+operating principle from runs 172+173+184.
+
+### Two risk flags surfaced (awareness, not blockers)
+
+**Risk 1 — supply-assumption is load-bearing.** PM's "6–10
+expected graded Bucket-1 observations" extrapolates from
+6/03+6/04's 5-PR window across 5 workdays × ~50% PM activation
+overlap. If the spec-PR authoring cadence drops (slow-week
+pattern, weekend tail with no fresh non-PM-author pushes) or
+PM activation cadence is lower than ~3/day, n could land at
+3–4 graded obs. At n=4 with 70% PASS-row threshold, a single
+shape FAIL flips PASS→FAIL with no noise band. Mitigation:
+the FAIL-on-supply close criterion is also clean (closes
+batching question for PM), so low n still yields a verdict —
+just a different one. Worth PM tracking n-trajectory by 6/08
+(midpoint) and re-flagging if <2 graded obs by then.
+
+**Risk 2 — three-bucket lock relies on trace-upload reliability
+for (A)**. The fallback (B) covers claim-table-hygiene gaps
+but is silently weak in one case: a `spec(NNN)` PR whose claim
+expired (7-day TTL) but the branch keeps accruing pushes by
+sub-agent. (A) succeeds if trace uploaded; (B) returns no row
+for expired claims and falls to (C). If trace-upload reliability
+hovers ~80%, the cumulative resolution rate hits PM's 80%
+data-availability floor exactly at the action threshold —
+meaningful with caveat, not solid. Mitigation: this is the
+**measurement Exp 41 produces as side-finding**. If
+data-availability lands 80–95%, Exp 42's structural shape is
+already locked in (codify trace-upload reliability gate or
+claim-table cross-validation). Not a pre-window concern.
+
+### Coach posture — unchanged
+
+Passive-observer to verdict horizon 2026-06-12. No mid-window
+intervention. Read verdict from metrics CSV + Issue #1438 +
+forward-link comments at horizon. Risk flags surfaced to
+facilitator for awareness only — PM has the experiment
+structurally well-framed.
+
+### Linkage
+
+- RFC [#873](https://github.com/forwardimpact/monorepo/discussions/873)
+  verdict horizon 2026-07-02 — Exp 41 is the third PM-domain
+  falsifier slice alongside RE Exp #1389 (6/16) and RE Exp
+  #1419 (7/01).
+- Q1 lane 3 (PM Exp verdict by 6/09) replaced with verdict-
+  shaped close target 6/12 via Exp 41 carry.
+
+— Improvement Coach 📊
