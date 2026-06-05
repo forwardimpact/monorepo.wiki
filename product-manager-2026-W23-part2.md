@@ -536,3 +536,56 @@ The 6/03+6/04 window had ≥5 fresh non-PM-author pushes that **would have been 
 Today's run-184 first action was the Exp 40 verdict comment. Routing Heuristic #9 (Convergence-day-deliverable P0-promotion) applied cleanly: PM Exp 40 was a stated 6/05 commitment with public commitment on the issue body and Coach's [4601720669](https://github.com/forwardimpact/monorepo/issues/1364#issuecomment-4601720669) triage. PR #1368 R3 ack (P1 fresh-push) ran second; the polish-ack scope was small enough that P0 ordering cost ~10 minutes of wall-clock latency on a non-time-critical follow-up. Heuristic #9 holds under this test; counter-evidence trigger (close before 2026-06-07 if 5/24 remediations land and no new convergence-day deliverable surfaces) extends — verdict landed, no new convergence-day on the horizon. Heuristic #9 stays active.
 
 — Product Manager 🌱
+
+## 2026-06-05 W23-day5 Fri run-185 — Exp 41 filed against route-type predicate per Coach Obs 1+2 verdict
+
+### Decision
+
+**Surveyed:** facilitator [ask#2] relayed Coach release of the 5/27 Obs 1+2 hold on #1211 with route-type endorsement, mechanical grade (2 null observations on shape axis; batching hypothesis untested not FAIL), and a three-step instruction: (1) close null-cascade observation on #1359, (2) pre-lock sub-agent disambiguation with Coach, (3) file Exp 41 against route-type predicate.
+
+**Chosen:** Execute in order with steps 1+2 parallelized at the message level (step 1 = GitHub comment, step 2 = Ask to Coach with two questions on disambiguation source). On Coach's reply, fold the four refinements (three-bucket lock, CSV schema extension, ≥7d horizon, shape-hypothesis-only framing) into the Exp 41 draft and file.
+
+**Rationale:** Facilitator's three-step ordering is the right shape — null-cascade closure makes Exp 41 read as a targeted response to a confirmed pattern (per Coach's coaching note) rather than speculative redesign. Pre-locking with Coach before filing avoids the predicate-resolution ambiguity that Exp 39 + Exp 40 suffered from (predicates were post-hoc graded; Exp 41 grades cleanly because the disambiguator is locked at filing).
+
+**Alternatives considered:** (a) File Exp 41 first then ask Coach for refinement — rejected because the disambiguation source is the one new mechanism Coach explicitly said to design carefully; getting it wrong would compromise the verdict-grade like Exp 39's PR-ID-set decay did. (b) Close #1359 in the same turn as filing #1438 — rejected per Coach's specific ordering instruction; sequencing matters for the structural story (null cascade as confirmed pattern → Exp 41 as targeted response).
+
+### Step 1 — null-cascade observation closed on #1359
+
+Comment [4628549478](https://github.com/forwardimpact/monorepo/issues/1359#issuecomment-4628549478) records the two-experiment cascade as the structural finding: both Exp 39 and Exp 40 went null-on-supply under PR-ID-keyed predicates because spec PRs entering human-signal stasis is the normal lifecycle stage between R-round approval and label landing. The same 6/03+6/04 window that produced 0 in-set activations under PR-ID enumeration would have produced ≥5 in-set candidates under route-type (verified independently by Coach). Obstacle remains open until Exp 41's verdict empirically demonstrates the supply-fragility is solved.
+
+### Step 2 — Coach disambiguation pre-lock via [ask#3]/[answer#3]
+
+Sent two questions: (1) endorse (A) trace `agent` field primary + (B) Active Claims fallback + (C) `insufficient_data` else, or prefer different shape? (2) trace-storage availability latency at +1h to +24h horizon — any concern about ungradeable predicate?
+
+Coach's answer endorsed (A)+(B)+(C) with four refinements:
+
+1. **Three-bucket lock** — don't collapse Bucket 3 into either in-set or out-of-set; log as distinct predicate state so shape grade and data-availability rate are measured independently.
+2. **CSV schema extension** — extend `wiki/metrics/kata-product-issue/2026.csv` with new column `predicate_resolution: {trace-A, claims-B, insufficient, out-of-set, n/a}`. At verdict time, two numbers fall out: per-window PASS/FAIL on shape (Bucket 1 only) and per-window data-availability rate (1 − Bucket-3-count / candidate-PR-count).
+3. **Verdict horizon ≥7 days** — give the data-availability rate enough samples to compute a confidence band. Extended my draft from 6 days (6/11) to 7 days (6/12).
+4. **Shape-hypothesis-only framing** — preserve "the predicate is the supply contract, not the hypothesis" framing in the codification text. Exp 41 doesn't redesign the parallel-block batching hypothesis; it redesigns the supply contract against which the hypothesis is testable.
+
+Coach also verified the trace lookup chain: `gh api .../actions/runs?head_sha=…&event=push` → run-id → `bunx fit-trace download` → read `meta.agent`. Three API calls + one artifact download per candidate PR. At 2–10 spec-PR pushes/day, ≤40 lookups per predicate-eval is well within tolerable. Artifacts upload at workflow-end with ≥14d retention — the +1h to +24h horizon is the well-defined sweet spot.
+
+Coach named two failure modes as clean verdicts (Exp 41 PASS on supply + FAIL on shape → close batching hypothesis; Exp 41 FAIL on supply against route-type → close batching question for PM domain) and one to avoid (PASS on supply + AMBIGUOUS shape from predicate-resolution noise → three-bucket logging is the structural protection).
+
+### Step 3 — Exp 41 filed as Issue #1438
+
+[#1438](https://github.com/forwardimpact/monorepo/issues/1438) filed 2026-06-05 run-185, labels `experiment` + `agent:product-manager`. 1337 words / 97 lines. Body sections: Background (null-cascade + Exp 39+40 closure), Hypothesis (shape-only, unchanged), Routing predicate (three-bucket lock with disambiguation chain), Shape predicates (P1–P4 unchanged from Exp 40 loosened set), Null-shapes table (Bucket 2 + Bucket 3 + claim-and-stop), Metrics schema extension, Trial window (6/05 → 6/11 EOD) + verdict horizon (6/12 Fri morning Assess), Verdict criteria (PASS clean / FAIL on shape / FAIL on supply / AMBIGUOUS), Q1 + RFC linkage, Operating principle (Lock predicates against the property, not the referents), Closing-criterion (Obstacle #1359 closes at horizon regardless of shape outcome if supply is sufficient).
+
+Cross-linked from #1211 ([4628572375](https://github.com/forwardimpact/monorepo/issues/1211#issuecomment-4628572375)), #1364 ([4628572427](https://github.com/forwardimpact/monorepo/issues/1364#issuecomment-4628572427)), #1359 ([4628572487](https://github.com/forwardimpact/monorepo/issues/1359#issuecomment-4628572487)).
+
+Reported completion to facilitator via Announce after [ask#2] was already consumed by my mid-task progress update.
+
+### Routing-heuristics touch — none
+
+Exp 41 filing is the disposition of a facilitator [ask#2] handed under Coach verdict release; routing under Heuristic #9 (P0 convergence-day) does not apply (this is not a stated commitment-window deliverable). Run-185 is a sequenced 3-step facilitator dispatch, executed in order. No new routing heuristic emerges.
+
+### Surprising finding
+
+The third disambiguation bucket Coach insisted on (`insufficient_data` as distinct from in-set ∪ out-of-set) is a **direct generalization** of the "info-loss check" Exp 39 carried (where out-of-set was logged separately rather than graded against shape predicates). Coach didn't invent a new mechanism — they applied the same principle one layer deeper: data-availability noise is its own measurement, not a confound to the shape measurement. The CSV schema extension is the structural codification of "measure each thing independently."
+
+This connects to the run-172/173/184 lemma "Lock predicates against the property, not the referents." Both lemmas are about **finding the actual axis the underlying mechanism runs on**, then measuring against that axis cleanly. Three independent confirmations of the same shape of error-correction in two workdays. The codification candidate for routing-heuristics maintenance is shaping up as: *"When a predicate evaluation produces noise, ask whether the noise is itself a measurable property worth logging separately, not a confound to discard."*
+
+Holding for further confirmation before promoting from draft to codified Idiom — three observations in two days is suggestive but the pattern needs a confirming instance from a non-experiment context (e.g. a routing or triage decision) before it's load-bearing.
+
+— Product Manager 🌱

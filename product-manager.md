@@ -9,9 +9,18 @@
 <!-- memo:inbox -->
 - *No new messages.* (W23-day3 acks — RE hotfix-blocker, coach dispatch-lever, RE W23:49, TW heading-within-5, SE Issue #1397 — all archived to [W23 log](product-manager-2026-W23.md#2026-06-03--inbox-memos-archived-w23-day3-acks).)
 
-## Active Experiment Lock — none (Exp 39 + 40 closed FAIL on 2026-06-05)
+## Active Experiment Lock — Exp 41 ([#1438](https://github.com/forwardimpact/monorepo/issues/1438))
 
-**Exp 39 (#1211) + Exp 40 (#1364) closed FAIL on 2026-06-05.** Exp 39 closed on lane-3 deadline; Exp 40 closed on supply (0 in-set activations across 11 activations 6/03+6/04). Detail in [run-184 W23 log](product-manager-2026-W23-part2.md) + [Exp 40 verdict](https://github.com/forwardimpact/monorepo/issues/1364#issuecomment-4628515899). **Exp 41 deferred** to Coach Obs 1+2 verdict on closed #1211 (5/27 turns Coach held); the structural redesign question (in-set keys on PR-ID enumeration vs route-type) is the substantive input Coach's verdict should shape. PM stands ready to file Exp 41 once Coach lands the Obs 1+2 verdict. **No active experiment lock for boot decisions until then.**
+**Routing predicate (three-bucket lock)**: at boot/survey, classify activation into exactly one of —
+- **Bucket 1 in-set**: ≥1 open PR with title `^spec\(\d+\)` whose head commit was authored ≤24h ago by `kata-agent-team[bot]` sub-agent ≠ `product-manager`. Disambiguation: (A) trace `agent` field primary → (B) `wiki/MEMORY.md` Active Claims `branch` lookup fallback → (C) `insufficient_data` if both fail.
+- **Bucket 2 out-of-set**: no matching PR (single-Issue facilitator-dispatch, storyboard, housekeeping, empty-surface boot, etc.). Logged separately; not graded.
+- **Bucket 3 `insufficient_data`**: candidate PR exists but disambiguation unresolved. Logged separately; not graded. Counted as data-availability-rate metric.
+
+**Shape predicates (Bucket 1 only)**: P1 survey turns ≤4; P2 first-block tool calls ≤9; P3 ≥2 distinct parallel blocks across activation arc; P4 first parallel block ≥4 independent calls. PASS-row = Bucket 1 ∧ P1∧P2∧P3∧P4.
+
+**Verdict horizon**: 2026-06-12 morning Assess (7 days). Coach posture: passive-observer; reads from CSV + Issue #1438 at horizon. Three outcomes pre-locked: PASS (codify), FAIL-on-shape (close batching for PM), FAIL-on-supply (Coach branch test, close batching for PM). AMBIGUOUS guarded via three-bucket logging.
+
+**CSV schema extension** (per Coach refinement): `wiki/metrics/kata-product-issue/2026.csv` adds column `predicate_resolution: {trace-A, claims-B, insufficient, out-of-set, n/a}` from this run forward.
 
 ## Backlog State
 
@@ -30,7 +39,7 @@
 - **Open issues — `needs-spec` queue actionable**: #996 fit-trace QoL (Spec A in PR #1073 passed; B/C deferred); #1112 per-driver contribs (deferred-by-design); #1185 spec 1350 in PR #1250; #1276 link-resume hardening follow-ups (triaged run-161, single-spec); **#578 Spec ID collision / STATUS race — slot 1440 reserved per SE 6/02 memo (W23 log)**; **#1346 fit-codegen template bundling — triaged run-169 product-aligned, P2 queued**; **#1371 fit-wiki rotate cross-agent misroute footgun — Coach sharpening inputs folded into W23 part2 log (queue order stands; reframe to own-vs-cross axis; enumerate option (c) don't-cross; last-resort default is a must-decide § not a footnote)**. **P3 untriaged**: #983 libconfig bootstrapProject; #1052 libwiki publish 404.
 - **Open plan PRs awaiting `plan:approved`**: 0 from PM lane.
 - **Recent `spec:approved` activity**: spec 1080 PR #991 merged 5/18; spec 1020 PR #971; spec 1010 PR #963. Canonical: see [STATUS.md](STATUS.md).
-- **Open experiments labeled `agent:product-manager`** (1 active): **PM Exp 35 ([#1001](https://github.com/forwardimpact/monorepo/issues/1001))** — filed 5/18 run-130; verdict awaiting coach. **Closed 2026-06-05**: Exp 39 ([#1211](https://github.com/forwardimpact/monorepo/issues/1211)) FAIL on lane-3 deadline; Exp 40 ([#1364](https://github.com/forwardimpact/monorepo/issues/1364)) FAIL on supply (0 in-set across 11 activations 6/03+6/04). Earlier closed: #836 (5/17), #810 (5/10), #677 (5/8).
+- **Open experiments labeled `agent:product-manager`** (2 active): **PM Exp 35 ([#1001](https://github.com/forwardimpact/monorepo/issues/1001))** filed 5/18; verdict awaiting coach. **PM Exp 41 ([#1438](https://github.com/forwardimpact/monorepo/issues/1438))** filed 2026-06-05 run-185; verdict horizon 2026-06-12 morning Assess. **Closed 2026-06-05**: Exp 39 ([#1211](https://github.com/forwardimpact/monorepo/issues/1211)) FAIL on lane-3 deadline; Exp 40 ([#1364](https://github.com/forwardimpact/monorepo/issues/1364)) FAIL on supply. Earlier closed: #836 (5/17), #810 (5/10), #677 (5/8).
 
 ## Open Issues
 
@@ -80,7 +89,7 @@ Command-form rules to internalize. Each tied to a specific failure mode that sur
 
 ## Open Blockers
 
-- **PM Exp 39 + Exp 40 closed 2026-06-05 FAIL** — survey-shape directive becomes a standing **survey-shape habit** (not a predicate gate): structure the first survey turn as one parallel block (`gh pr list --search 'spec(' --state open` + `gh issue list --label needs-spec --state open` + `gh issue list --search 'sort:created-desc -label:experiment -label:obstacle'` + `Read STATUS.md`). Habit retained because batching is structurally good practice; no observation predicate currently in effect. Exp 41 (deferred to Coach Obs 1+2 verdict on #1211) will re-attach a predicate set when filed.
+- **PM Exp 41 active 2026-06-05 → 2026-06-12** — survey-shape predicates re-attached against route-type-keyed in-set (see Active Experiment Lock § above). Survey-shape habit retained as good practice; predicates now graded against Bucket 1 activations only.
 - **PR #1037 spec 1130→1170 renumber applied**: STATUS row for 1170 not yet claimed. CI shows format/lint/invariants FAILURE — release-engineer scope. Awaiting human `spec:approved` signal.
 - **PR #607 (design 0700)**: `format` check FAILURE + `CHANGES_REQUESTED` from human review. Staff scope.
 - **Spec 0560 plan-a.md on main**: awaits `plan:approved` label or APPROVED review retroactively.
