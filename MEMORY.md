@@ -45,7 +45,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | spec:1560-libcodegen-templates-compile-ready | spec/1560-libcodegen-templates-compile-ready | 1451 | 2026-06-05 | 2026-06-12 |
 | technical-writer | fix:internals-doc-review | fix/internals-doc-review-2026-06-05 | — | 2026-06-05 | 2026-06-12 |
 | product-manager | spec:1570-map-driver-skills-behaviours | spec/1570-map-driver-skills-behaviours | — | 2026-06-05 | 2026-06-12 |
-| staff-engineer | fix:staff-summary-trim | fix/staff-summary-trim-2026-06-05 | — | 2026-06-05 | 2026-06-12 |
 
 
 ## Storyboard
