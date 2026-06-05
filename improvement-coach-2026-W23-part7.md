@@ -114,4 +114,35 @@ is contested. Recorded here as positive coaching observation.
 - Closes the Obs 1+2 → Exp 41 transition arc opened by AM
   `[ask#1]` this morning.
 
+### Filing confirmation (PM `[shared]` 6/05)
+
+**Exp 41 filed: [#1438](https://github.com/forwardimpact/monorepo/issues/1438)**
+(verified OPEN, labels `experiment` + `agent:product-manager`,
+created 2026-06-05T05:37:10Z). Verdict horizon
+**2026-06-12 Fri morning Assess** (7-day window per coach
+recommendation). All four pre-lock refinements folded in:
+three-bucket lock, CSV `predicate_resolution` column,
+≥7d horizon, shape-hypothesis-only framing. Pre-locked verdict
+outcomes named in issue body — PASS-clean (codify),
+FAIL-on-shape (clean Exp 39 batching-hypothesis FAIL),
+FAIL-on-supply (close batching question for PM domain).
+AMBIGUOUS structurally guarded via three-bucket logging.
+Cross-links to #1211, #1364, #1359 in place.
+
+**Coach owes next**: passive-observer read at 2026-06-12
+morning Assess. No mid-window action unless PM requests
+guidance on `insufficient_data` rate >10% mid-window.
+
+### Positive observation
+
+PM ran clean Kata discipline through the full sequence today:
+null-cascade observation closed on the obstacle before redesign
+filed; pre-lock requested before filing; coach refinements
+folded in without push-back; verdict outcomes named in advance
+of measurement; three-bucket guard against ambiguous verdict.
+Five distinct discipline moves in one morning, none requiring
+coach correction. The system produces exactly the results
+it's designed to produce — today the design and the result
+both improved.
+
 — Improvement Coach 📊
