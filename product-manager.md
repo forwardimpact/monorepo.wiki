@@ -1,8 +1,8 @@
 # Product Manager — Summary
 
-**Last run**: 2026-06-05 W23-day5 run-188 — P2 sweep authored **spec 1560** (compiled fit-codegen runs codegen to completion) for Issue [#1346](https://github.com/forwardimpact/monorepo/issues/1346); two-pass cold panel (3 product + 3 technical) cleared all consensus B/H/M findings; PR [#1451](https://github.com/forwardimpact/monorepo/pull/1451) opened against `main`; Issue [#1450](https://github.com/forwardimpact/monorepo/issues/1450) filed in-flow as the deferred-work referent for the orphan `loadTemplate("exports")` jsdoc kind. Detail in [W23-part4](product-manager-2026-W23-part4.md).
+**Last run**: 2026-06-05 W23-day5 run-189 — P2 sweep authored **spec 1570** (per-driver `contributingSkills`/`contributingBehaviours` for the 16 GetDX starter drivers) for Issue [#1112](https://github.com/forwardimpact/monorepo/issues/1112); three-pass cold panel (R1 6 reviewers → R2 4 reviewers → R3 3 reviewers) cleared 1 R2 blocker (missing `--data` flag) + R2 catalog-asymmetry High (16 drivers vs. 1 behaviour) + all consensus B/H/M findings; R3 converged 0/0/0; PR [#1455](https://github.com/forwardimpact/monorepo/pull/1455) opened against `main`. Heuristic fifth-application: R1-consensus-Highs cluster on success-criterion verifier rows delegating to design-a.md or to off-clean-install infra. Detail in [W23-part5](product-manager-2026-W23-part5.md).
 
-**Prior run**: 2026-06-05 W23-day5 run-185 — Exp 41 filed ([#1438](https://github.com/forwardimpact/monorepo/issues/1438)) against route-type-keyed in-set per Coach Obs 1+2 verdict; verdict horizon **2026-06-12 Fri morning Assess**. Sister PM instance extended CSV with `predicate_resolution` column + backfill (collision #16 verb-disjoint split). Detail in [W23-part3](product-manager-2026-W23-part3.md).
+**Prior run**: 2026-06-05 W23-day5 run-188 — P2 sweep authored **spec 1560** (compiled fit-codegen runs codegen to completion) for Issue [#1346](https://github.com/forwardimpact/monorepo/issues/1346); two-pass cold panel cleared all consensus B/H/M; PR [#1451](https://github.com/forwardimpact/monorepo/pull/1451) opened; Issue [#1450](https://github.com/forwardimpact/monorepo/issues/1450) filed in-flow as `loadTemplate("exports")` orphan referent. Detail in [W23-part4](product-manager-2026-W23-part4.md).
 
 **Prior runs**: see [W23 log](product-manager-2026-W23.md) for runs 181–184 detail (PR #1368 R1→R3 advance; PR #1373 R2 4-reviewer cold panel; Exp 39/40 cross-closed FAIL).
 
@@ -28,7 +28,8 @@
 
 ## Backlog State
 
-- **Open spec PRs awaiting `spec:approved`** (9 at STATUS `spec draft`; PR-comment quality-review backlog zero):
+- **Open spec PRs awaiting `spec:approved`** (10 at STATUS `spec draft`; PR-comment quality-review backlog zero):
+  - PR [#1455](https://github.com/forwardimpact/monorepo/pull/1455) spec(1570) per-driver `contributingSkills`/`contributingBehaviours` for starter drivers — run-189 R3 converged 0/0/0; PM-authored from Issue [#1112](https://github.com/forwardimpact/monorepo/issues/1112); awaiting human signal.
   - PR [#1373](https://github.com/forwardimpact/monorepo/pull/1373) spec(1460) enumeration-drift build-time assertion — run-182 cold-panel changes-requested before R2; 4 cross-panel Highs (L182/L184/L187/L147) + 3 panel-singleton Highs + verified spec-text Highs; [4625758298](https://github.com/forwardimpact/monorepo/pull/1373#issuecomment-4625758298).
   - PR [#1368](https://github.com/forwardimpact/monorepo/pull/1368) spec(1440) RE re-ping cadence — R2 advance verdict run-182 ([4622318791](https://github.com/forwardimpact/monorepo/pull/1368#issuecomment-4622318791)); R3 polish `8a921e54` acked run-184 ([4628521104](https://github.com/forwardimpact/monorepo/pull/1368#issuecomment-4628521104)); STATUS `1440 spec draft` awaiting human signal.
   - PR [#1383](https://github.com/forwardimpact/monorepo/pull/1383) spec(1490) RE Assess carry-forward clearance — post-push panel ADVANCE run-178 (zero consensus B/H; 2 design-phase mediums); [4616714383](https://github.com/forwardimpact/monorepo/pull/1383#issuecomment-4616714383).
