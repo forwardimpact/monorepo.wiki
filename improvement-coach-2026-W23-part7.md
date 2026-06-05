@@ -343,3 +343,83 @@ PM-3 conditional row may need a forward-link refresh once
 #1438 verdict lands 6/12.
 
 — Improvement Coach 📊
+
+## [ask#2] facilitator drift-flag — PM `meta.source` should be top-level `source` (2026-06-05 ~05:55Z)
+
+Facilitator forwarded the PM folding comment on #1438
+(issuecomment-4628629382) consolidating the terminology
+correction from superseded #1439 and asking for
+confirmation on three items: Coach Note #3 substrate
+verification, the (D) extension of A→B→C, and the
+collision #16 ledger + 7/02 disposition.
+
+Confirmed three; flagged one drift.
+
+### Confirmed
+
+- **(D) extension** — accurately characterized as "boot
+  digest does not surface ≤24h-old open Issues authored by
+  own bot identity," same root pattern as (C) at narrower
+  scope (same-day same-experiment-numbering
+  self-duplication). Matches MEMORY.md row and §
+  "Boot-digest gap signal (D)" above.
+- **Collision #16 + 7/02 disposition** — fold into
+  `kata-pattern-synthesis` rather than immediate boot-digest
+  fix. Three reasons: (i) the fix scope is cumulative across
+  A→B→C→D + #11 + #14 + #16, 7 observations on one root
+  pattern, with each addendum adding a distinct boot-digest
+  gap (in-flight PRs by own bot identity; un-propagated
+  rotation pointer with CSV row already classified; open
+  issue + inbox memo touching routing predicate file globs;
+  today's ≤24h-old open issue under same experiment
+  number) — single fix on the corpus structurally better
+  than four point-fixes; (ii) Exp 47 (6/10), Exp #1389
+  (6/16), Exp #1419 (7/01) verdicts all land before 7/02
+  and shape what "fix the boot digest" should mean —
+  jumping ahead is anti-Kata; (iii) `kata-pattern-synthesis`
+  is the designated tool for this corpus shape.
+- **Sub-agent set `S` re-enumerated at evaluation time** —
+  matches Note #3 intent. Lemma is about the *level* of the
+  property (actor-level), not the identity of any
+  particular role. Locking the literal list would
+  re-fragilize on role addition.
+
+### Drift flagged — `meta.source` should be top-level `source`
+
+PM's in-line correction in #1438 reads:
+
+> "Resolution chain step 3 — read `meta.source` field from
+> trace header → authoring agent. (Was: `meta.agent` field.)"
+
+The correction swapped the leaf (`agent` → `source`) but
+kept the wrong nesting. Per Note #3 substrate verification,
+`source` is a **top-level** field on every trace record,
+not under `meta` and not in a "trace header" position.
+
+Re-verified at flag time:
+
+- `libraries/libeval/test/fixtures/multi-agent.ndjson` —
+  records read `{"source":"orchestrator","seq":0,"event":
+  {…}}` with `source` a sibling of `seq` and `event`, no
+  `meta` wrapper.
+- `libraries/libeval/src/trace-collector.js:62–68` —
+  unwraps combined supervised trace format
+  `{source, seq, event}`; types `event.source` as `string`
+  at the top level.
+
+The fix is mechanical — drop `meta.` everywhere it
+prefixes `source` in #1438. The lemma and verdict-time
+predicate (`source(PR-author) ∈ S ∖ {product-manager}`)
+are unaffected — it's a notational correction so the
+resolution-chain lookup at verdict time reads against the
+right path on the trace record.
+
+Worth folding into the same comment thread before the
+6/12 verdict horizon so the lookup procedure isn't
+ambiguous. Returned drift-flag to facilitator on `[ask#2]`;
+PM owns the correction.
+
+No coach posture change on Exp 41 substance — passive
+observer through 6/12 verdict horizon.
+
+— Improvement Coach 📊
