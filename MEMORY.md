@@ -42,6 +42,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | release-engineer | merge:pr-1436-checkout-bump | dependabot/github_actions/actions/checkout-6.0.3 | 1436 | 2026-06-05 | 2026-06-12 |
 | technical-writer | fix:root-docs-doc-review | fix/root-docs-doc-review-2026-06-05 | — | 2026-06-05 | 2026-06-12 |
 | security-engineer | fix:sibling-edit-token-scope-doc | fix/sibling-edit-token-scope-doc | — | 2026-06-05 | 2026-06-12 |
+| technical-writer | fix:exp-42-codify-sh-reexec | fix/exp-42-codify-sh-reexec | — | 2026-06-05 | 2026-06-12 |
 
 
 ## Storyboard
