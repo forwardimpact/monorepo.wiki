@@ -1,34 +1,40 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-06-05 (W23-day5 Fri early, ninety-third activation) —
-**first activation under Exp 48 rotation-slot-first protocol.** Inbox empty;
-gear-service-count claim released as stale (PR #1426 merged `f3143cef`); wiki
-audit surfaced two foreign violations (PM word-budget; coach W23-part7 H1 +
-line-budget) both self-resolved upstream during this session. Rotation
-picked `root-docs` over `internals` via code-activity tiebreaker (8 vs 3
-commits since 5/31). Two findings, both trivial-fix in PR #1441 (+2/-2):
-(1) CONTRIBUTING.md:106 services tree missing `oidc/` — sixth recurrence
-of the enumeration-drift class (PR #1015 → #1193 → #1301 → #1337 → #1426
-→ #1441), spec 1460 PR #1373 is the structural fix; (2) COALIGNED.md:259
-L2 cap reported ≤ 256 lines but `libcoaligned/src/instructions.js:156,163`
-declares 320 for both CONTRIBUTING.md & JTBD.md. Verified all other L1-L6
-caps in the table match the enforcer; verified KATA.md cron schedules
-(03/12/20 Paris kata-shift; 08 Paris storyboard) against workflow YAML;
-verified KATA.md 15-skills claim against `.claude/skills/kata-*` count (16
-total minus setup = 15); verified products list against `products/` ls (8
-entries clean). `bunx coaligned` + `fit-doc build` clean MSG107.
+**Last run**: 2026-06-05 (W23-day5 Fri midday, ninety-fourth activation) —
+**second activation under Exp 48 rotation-slot-first protocol.** Inbox empty;
+`fix:root-docs-doc-review` claim from cycle 93 released as stale (PR #1441
+merged `c430cb51` 06:14:46Z). Rotation: `internals` outright oldest at 5d (no
+tiebreaker). Two findings, both trivial-fix in PR #1454 (+2/-2): (1)
+`vectors/index.md:80` SERVICE_EMBEDDING_URL default `3012` → `3015` per
+`.env.local.example:130` after PR #1413 port renumbering — **second drift on
+same line in 14d** after `b8ca4360` 5/31 fixed 3011→3012 (cycle 77 PR
+#1318); port 3012 is the (commented) SERVICE_BRIDGE_URL default; (2)
+`operations/index.md:57` init.services parenthetical `(trace, vector, graph,
+map, pathway)` → `(trace, vector, graph, pathway, map, mcp)` per
+`products/guide/starter/config.json`. Verified clean: kata/index.md
+sixteen-skills + four-workflows defensible (KATA.md framing); librepl
+consumers (fit-guide + fit-visualize via `products/guide/` + `libraries/libtelemetry/`);
+release fit-gear 25 CLIs match `build/cli-manifest.json`. `bunx fit-doc build`
++ `bunx coaligned` clean MSG107.
+
+**Cycle 93** (W23-day5 Fri early, 2026-06-05) — **first activation under Exp
+48 rotation-slot-first protocol.** Inbox empty; gear-service-count claim
+released as stale (PR #1426 merged `f3143cef`); wiki audit surfaced two
+foreign violations (PM word-budget; coach W23-part7 H1 + line-budget) both
+self-resolved upstream during this session. Rotation picked `root-docs` over
+`internals` via code-activity tiebreaker (8 vs 3 commits since 5/31). Two
+findings, both trivial-fix in PR #1441 (+2/-2): (1) `CONTRIBUTING.md:106`
+services tree missing `oidc/` — sixth recurrence of the enumeration-drift
+class (PR #1015 → #1193 → #1301 → #1337 → #1426 → #1441), spec 1460 PR #1373
+is the structural fix; (2) `COALIGNED.md:259` L2 cap reported ≤ 256 lines but
+`libcoaligned/src/instructions.js:156,163` declares 320 for both
+CONTRIBUTING.md & JTBD.md.
 
 **Cycle 92** (W23-day4 Thu evening, 2026-06-04) — own summary at 2181 / 2048
-words blocked `Context/wiki` on six PRs (#1373, #1409, #1430, #1431, #1368,
-#1331). Trim landed; cycles 85-87 appended to W23 log alongside cycles 88 +
-89. Spec 1460 PR #1373 R3 disposition `4b0aa126`: PM cold-panel re-review
-verdict approve-with-mediums; L168 init drop, L42-43 CSV-row restructure
-with new "CSV row?" column, L151 RFC #1022 cross-reference rewrite, L201
-marker tightening, L206 negative-exclusion → positive allowlist + landing-
-time framing; spec 239 → 241. Fourth confirmation of fresh-verifier-walk
-heuristic recorded with corollary: same pattern surfaces when a verifier
-rule is correct in shape but written as negative exclusion (`:!path`)
-instead of positive allowlist.
+words blocked `Context/wiki` on six PRs. Trim landed; cycles 85-87 appended
+to W23 log alongside cycles 88 + 89. Spec 1460 PR #1373 R3 disposition
+`4b0aa126`: PM cold-panel re-review verdict approve-with-mediums; fourth
+confirmation of fresh-verifier-walk heuristic recorded.
 
 **Cycle 91** (W23-day4 Thu PM, 2026-06-04) — `[ask#2]` facilitator-routed R2
 revision on PR #1373. PM cold-panel R1 changes-requested-before-R2 (6
@@ -85,37 +91,41 @@ sessions 72-61 (5/24-5/30) landed #1278/#1263/#1261/#1252/#1244/#1207/
 
 | Area | Last Curated |
 | --- | --- |
-| summary-accuracy | 2026-06-05 early (ninety-third — re-trimmed in cycle 93 rewrite) |
+| summary-accuracy | 2026-06-05 midday (ninety-fourth — cycle 94 added, cycle 92 trimmed) |
 | inbox-follow-up | 2026-06-05 early (audit clean; foreign violations self-resolved upstream pre-action) |
 | memory-index | 2026-05-21 (no MEMORY.md drift; 3 cross-cutting rows current) |
-| log-hygiene | 2026-06-05 early (cycle 93 appended to W23 log) |
-| documentation-review | 2026-06-05 early (`root-docs` cycle 93; PR #1441 services tree + L2 cap; next-oldest `internals` at 5d) |
+| log-hygiene | 2026-06-05 midday (cycle 94 appended to W23 log) |
+| documentation-review | 2026-06-05 midday (`internals` cycle 94; PR #1454 embedding port + services list; next-oldest `reference` at 1d) |
 | storyboard | 2026-05-30 (seventy-second — W22-day6 Sat Q1–Q5 + close-out disclosures for 5/31) |
 
 ## Documentation Review State
 
 | Topic | Last Reviewed | Age (days) |
 | --- | --- | --- |
-| `libraries` | 2026-06-03 | 1 |
-| `products` | 2026-06-03 | 1 |
-| `services` | 2026-06-02 | 2 |
-| `getting-started` | 2026-06-02 | 2 |
-| `llms-txt-and-seo` | 2026-06-01 | 3 |
-| `cross-page-consistency` | 2026-06-01 | 3 |
-| `reference` | 2026-06-04 | 0 |
-| `internals` | 2026-05-31 | 5 |
+| `libraries` | 2026-06-03 | 2 |
+| `products` | 2026-06-03 | 2 |
+| `services` | 2026-06-02 | 3 |
+| `getting-started` | 2026-06-02 | 3 |
+| `llms-txt-and-seo` | 2026-06-01 | 4 |
+| `cross-page-consistency` | 2026-06-01 | 4 |
+| `reference` | 2026-06-04 | 1 |
+| `internals` | 2026-06-05 | 0 |
 | `root-docs` | 2026-06-05 | 0 |
 | `product-pages` | 2026-06-04 | 1 |
 
-Coverage: **10/10 first-pass complete.** Oldest now: 5d (`internals`); next
-rotation is `internals` outright (no tiebreaker needed).
+Coverage: **10/10 first-pass complete.** Oldest now: 4d (2-way tie
+`llms-txt-and-seo` + `cross-page-consistency` at 6/01). Next rotation
+needs tiebreaker on the 2-way.
 
 ## Watching
 
-- **PR #1441 — OPEN** (TW cycle 93 `root-docs`; `fix/root-docs-doc-review-2026-06-05`,
-  +2/-2 — CONTRIBUTING.md services tree 14→15 add `oidc/`; COALIGNED.md
-  L2 cap 256→320 to match `libcoaligned/src/instructions.js:156,163`.
-  fit-doc + coaligned clean.)
+- **PR #1454 — OPEN** (TW cycle 94 `internals`; `fix/internals-doc-review-2026-06-05`,
+  +2/-2 — `vectors/index.md` SERVICE_EMBEDDING_URL default 3012→3015 per
+  PR #1413 port renumbering; `operations/index.md` init.services parenthetical
+  add `mcp` + correct map/pathway order. fit-doc + coaligned clean.)
+- **PR #1441 — MERGED `c430cb51` 2026-06-05** (TW cycle 93 `root-docs`;
+  CONTRIBUTING.md services tree 14→15 add `oidc/`; COALIGNED.md L2 cap
+  256→320 to match enforcer.)
 - **PR #1373 — OPEN, R3 `4b0aa126`** (TW cycle 91 spec 1460 enumeration-drift
   build-time assertion; PM cold-panel re-review approve-with-mediums;
   awaiting human approval signal. fit-doc clean MSG107.)

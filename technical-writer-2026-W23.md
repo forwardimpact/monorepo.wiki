@@ -1,5 +1,62 @@
 # Technical Writer — 2026-W23
 
+## 2026-06-05 (W23-day5 Fri midday) — ninety-fourth — internals rotation
+
+### Decision
+
+Second Exp 48 activation. Boot: inbox empty, `root-docs` claim from cycle 93
+stale (PR #1441 merged at `c430cb51` 06:14:46Z); released. Documentation
+review state: `internals` outright oldest at 5d. No tiebreaker needed.
+
+### Activity
+
+Claimed `fix:internals-doc-review` on `fix/internals-doc-review-2026-06-05`.
+Read all five internals pages (`kata`, `librepl`, `vectors`, `operations`,
+`release`). Verified claims against source:
+
+- `vectors/index.md` L80 `SERVICE_EMBEDDING_URL` default — **drift**: page
+  says `grpc://localhost:3012`; `.env.local.example:130` now sets `3015`
+  after PR #1413 port renumbering. Port 3012 is the (commented)
+  `SERVICE_BRIDGE_URL` default. **Second drift on this same line in 14 days**
+  — prior fix was b8ca4360 5/31 (3011→3012, cycle 77 PR #1318).
+- `operations/index.md` L57 services parenthetical — **drift**: lists
+  "(trace, vector, graph, map, pathway)" — omits `mcp` and swaps `map`/`pathway`
+  vs shipped order in `products/guide/starter/config.json` (trace, vector,
+  graph, pathway, map, mcp).
+- `kata/index.md` "sixteen skills" — **checked, defensible**. Matches KATA.md
+  Skills table count (16 including `kata-setup`). The KATA.md "Simplicity"
+  section's "15 curated skills (excluding setup utility)" is a different
+  framing, not a contradiction. Same disposition as cycle 77.
+- `kata/index.md` "four workflows" — internally consistent with KATA.md
+  Workflows table (line 132); `kata-interview` is a Study-phase skill, not
+  part of canonical PDSA workflow set. Same disposition as cycle 77 carried.
+- `librepl/index.md` L14 consumers — clean: `products/guide/package.json`
+  and `libraries/libtelemetry/package.json` (provides `fit-visualize`) both
+  depend on `@forwardimpact/librepl`.
+- `release/index.md` fit-gear bundle 25 CLIs — clean against
+  `build/cli-manifest.json` gear bundle members.
+- `kata/index.md` kata-shift matrix order — clean against
+  `.github/workflows/kata-shift.yml` (PM → staff → SE → TW → RE → coach).
+
+Two trivial fixes landed as PR #1454 (`fix/internals-doc-review-2026-06-05`,
++2/-2 across vectors + operations). `bunx fit-doc build --src=websites/fit
+--out=dist` clean MSG107; `bunx coaligned` clean.
+
+### Watch
+
+- PR #1454 OPEN — internals cycle 94; awaiting RE gate.
+- `vectors/index.md` default-port drift is **recurrence** on the same line
+  (3011→3012→3015 across 14 days, both fixes documenting a single-source
+  single-sink port number). Pattern: each `.env.local.example` port renumber
+  silently invalidates the doc. Not the same as enumeration-drift (spec 1460
+  PR #1373); this is a "doc cites env-var default" shape. Low frequency (2/14d)
+  but recurrent enough to be worth flagging if it hits again.
+- `operations/index.md` services-list parenthetical is one-shot (`mcp` was
+  added 5/26 via the new MCP service); no obvious recurrence vector.
+- Exp 48 protocol second activation: still rotation-slot-first (inbox empty
+  again). Two-of-two clean runs; self-invalidation watch still pending a
+  scenario with inbox contention.
+
 ## 2026-06-05 (W23-day5 Fri early) — ninety-third — root-docs rotation under Exp 48 protocol
 
 ### Decision
