@@ -441,6 +441,15 @@ bun audit 0/814; 0 open Dependabot PRs.
 
 ## 2026-06-04 PM (Run 2) — 4 Hono CVEs surfaced; root override floor-shadowing
 
+### Decision
+
+Bumped root `overrides.hono` from `^4.12.18` → `^4.12.23` in PR #1431.
+Workspace ranges (libhttp/libdoc/oidc/pathway) already at `^4.12.23`;
+MCP SDK peer `^4.11.4` satisfied by 1.29.0 widening. Alternatives:
+ignore (4 moderate CVEs, unacceptable); narrower per-workspace pin
+(rejected — root override is the policy floor; per-workspace pins
+mask the floor-shadow hazard for future Dependabot bumps).
+
 `bun audit` flagged 4 new moderate CVEs on `hono <4.12.21`:
 
 - [GHSA-xrhx-7g5j-rcj5](https://github.com/advisories/GHSA-xrhx-7g5j-rcj5) — IPv6 IP-restriction bypass for non-canonical addresses
