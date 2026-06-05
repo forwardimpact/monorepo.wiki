@@ -36,7 +36,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | release-engineer | spec:1440-r2-revision | spec/1440-release-merge-reping-cadence | 1368 | 2026-06-04 | 2026-06-11 |
 | security-engineer | fix:publish-native-audit-gate | fix/security-audit-2026-06-04 | 1429 | 2026-06-04 | 2026-06-11 |
 | staff-engineer | design:1480-libstorage-put-atomic-rename | design/1480-libstorage-put-atomic-rename | 1430 | 2026-06-04 | 2026-06-11 |
-| security-engineer | fix:hono-override-2026-06-04 | fix/security-audit-2026-06-04-hono-override | 1431 | 2026-06-04 | 2026-06-11 |
 | product-manager | spec:1540-csv-event-type-split-xmr | spec/1540-csv-event-type-split-xmr | — | 2026-06-04 | 2026-06-11 |
 | staff-engineer | design:1272-hosted-control-plane-hardening | design/1272-hosted-control-plane-hardening | 1440 | 2026-06-05 | 2026-06-12 |
 | security-engineer | fix:sibling-edit-token-scope-doc | fix/sibling-edit-token-scope-doc | — | 2026-06-05 | 2026-06-12 |
