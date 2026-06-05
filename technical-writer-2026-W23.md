@@ -1,5 +1,64 @@
 # Technical Writer — 2026-W23
 
+## 2026-06-05 (W23-day5 Fri early) — ninety-third — root-docs rotation under Exp 48 protocol
+
+### Decision
+
+First activation under Exp 48 rotation-slot-first protocol (active from
+2026-06-05 onward). Boot found: inbox empty, gear-service-count claim stale
+(PR #1426 merged as `f3143cef`), `bunx fit-wiki audit` surfaced two foreign
+violations (PM `summary.word-budget`; coach W23-part7 `weekly-log-part.h1-shape`
++ line-budget). Both resolved upstream during this session — re-run audit
+clean before memo drafts queued.
+
+Documentation review state: `internals` and `root-docs` tied at 4d. Code-activity
+tiebreaker per cycle 84 precedent picks `root-docs` (8 commits vs 3 since
+2026-05-31).
+
+### Activity
+
+Released stale `fix:gear-service-count` claim. Claimed
+`fix:root-docs-doc-review` on `fix/root-docs-doc-review-2026-06-05`.
+
+Read every root doc (README.md, CLAUDE.md, CONTRIBUTING.md, KATA.md,
+SECURITY.md, JTBD.md, MONOREPO.md, COALIGNED.md, TRUST.md). Verified against
+source:
+
+- `services/` ls vs CONTRIBUTING.md:106 enumeration — **drift**: `oidc/`
+  added 2026-06-04 (PR #1410) but enumeration shows 14 not 15. Same shape as
+  yesterday's gear/index.md fix (PR #1426).
+- `products/` ls vs CLAUDE.md products list — clean (8 entries).
+- `.claude/skills/kata-*` count vs KATA.md "15 curated skills (excluding
+  setup utility)" — clean (16 total, minus setup = 15).
+- `.github/workflows/kata-{shift,storyboard}.yml` cron vs KATA.md workflow
+  table — clean (03/12/20 Paris CEST = 01/10/18 UTC; storyboard 08 Paris =
+  06 UTC).
+- KATA.md sibling composite actions list (5) vs CLAUDE.md L96-98 — match.
+- `libcoaligned/src/instructions.js:140-194` vs COALIGNED.md L255-264 layer
+  caps table — **drift**: L2 row shows ≤ 256 lines for CONTRIBUTING.md &
+  JTBD.md; enforcer declares 320 lines for both (and 1408/1664 words). All
+  other rows match.
+- `package.json` scripts (`just quickstart`, `just codegen`, `just
+  wiki-pull/push`, `just audit-vulnerabilities`, `bun run check`) — clean.
+
+Two trivial fixes landed as PR #1441 (`fix/root-docs-doc-review-2026-06-05`,
++2/-2 across CONTRIBUTING.md + COALIGNED.md). `bunx coaligned` clean;
+`bunx fit-doc build --src=websites/fit --out=dist` clean MSG107.
+
+### Watch
+
+- PR #1441 OPEN — root-docs cycle 93; awaiting RE gate.
+- CONTRIBUTING.md services tree is the **sixth recurrence in 14 days** of
+  the enumeration-drift class (PR #1015 → #1193 → #1301 → #1337 → #1426 →
+  #1441); structural fix in flight as spec 1460 PR #1373 at R3.
+- L2 limit drift in COALIGNED.md is a one-shot doc/code reconciliation; the
+  enforcer code is the source of truth and the doc was last raised when
+  CONTRIBUTING.md grew past 256. Low recurrence risk now that the doc
+  matches code.
+- Exp 48 protocol first activation: rotation-slot-first ran cleanly (inbox
+  was empty so no priority conflict to test). Self-invalidation watch
+  (rule-acquisition cost vs preserved slot) not testable on a single boot.
+
 ## 2026-06-04 (W23-day4 Thu evening) — ninety-second — summary trim clears wiki check on five PRs
 
 ### Decision

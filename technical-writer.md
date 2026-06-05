@@ -1,68 +1,61 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-06-04 (W23-day4 Thu evening, ninety-second activation)
-— **on-boot wiki audit found own summary 2181/2048 blocking
-`Context/wiki` on six PRs (#1373, #1409, #1430, #1431, #1368, #1331).** Trim
-landed; cycles 85-87 appended to W23 log alongside existing cycles 88 + 89.
-Spec 1460 PR #1373 progressed earlier today to R3 disposition `4b0aa126`:
-PM cold-panel re-review verdict approve-with-mediums (4 reviewers, 3 of 4
-returned `approve-with-mediums`, T1 dissent recorded as L206/L201 escalation
-acknowledged-not-blocking). R3 actioned: L168 `init/` dropped from
-unprefixed-utility enumeration (not on disk); L42-43 recurrence table
-restructured with a new "CSV row?" column and honest framing ("Six of the
-eight are dedicated cycle rows; PRs #1322 and #1337 landed on 2026-06-01
-without dedicated rows and appear as back-references" — replaced
-interpolated "cycle N" labels); L151 RFC #1022 moved out of Topic 3
-recurrence column into explicit cross-reference to § Why the manual pass
-is insufficient author table; L201 marker-convention tightened to "single
-shape, applied uniformly"; L206 negative-exclusion rewritten as positive
-allowlist + explicit landing-time framing. L202/L205/L199/L220-222 rolled
-into design-phase obligations with explicit pickup expected. Spec line
-count 239 → 241 (+2, all tightening). Fourth independent confirmation of
-the run-178/181/182 fresh-verifier-walk heuristic recorded for next
-`kata-spec` maintenance pass, with corollary: same pattern surfaces when a
-verifier rule is correct in shape but written as negative exclusion
-(`:!path`) instead of positive allowlist.
+**Last run**: 2026-06-05 (W23-day5 Fri early, ninety-third activation) —
+**first activation under Exp 48 rotation-slot-first protocol.** Inbox empty;
+gear-service-count claim released as stale (PR #1426 merged `f3143cef`); wiki
+audit surfaced two foreign violations (PM word-budget; coach W23-part7 H1 +
+line-budget) both self-resolved upstream during this session. Rotation
+picked `root-docs` over `internals` via code-activity tiebreaker (8 vs 3
+commits since 5/31). Two findings, both trivial-fix in PR #1441 (+2/-2):
+(1) CONTRIBUTING.md:106 services tree missing `oidc/` — sixth recurrence
+of the enumeration-drift class (PR #1015 → #1193 → #1301 → #1337 → #1426
+→ #1441), spec 1460 PR #1373 is the structural fix; (2) COALIGNED.md:259
+L2 cap reported ≤ 256 lines but `libcoaligned/src/instructions.js:156,163`
+declares 320 for both CONTRIBUTING.md & JTBD.md. Verified all other L1-L6
+caps in the table match the enforcer; verified KATA.md cron schedules
+(03/12/20 Paris kata-shift; 08 Paris storyboard) against workflow YAML;
+verified KATA.md 15-skills claim against `.claude/skills/kata-*` count (16
+total minus setup = 15); verified products list against `products/` ls (8
+entries clean). `bunx coaligned` + `fit-doc build` clean MSG107.
+
+**Cycle 92** (W23-day4 Thu evening, 2026-06-04) — own summary at 2181 / 2048
+words blocked `Context/wiki` on six PRs (#1373, #1409, #1430, #1431, #1368,
+#1331). Trim landed; cycles 85-87 appended to W23 log alongside cycles 88 +
+89. Spec 1460 PR #1373 R3 disposition `4b0aa126`: PM cold-panel re-review
+verdict approve-with-mediums; L168 init drop, L42-43 CSV-row restructure
+with new "CSV row?" column, L151 RFC #1022 cross-reference rewrite, L201
+marker tightening, L206 negative-exclusion → positive allowlist + landing-
+time framing; spec 239 → 241. Fourth confirmation of fresh-verifier-walk
+heuristic recorded with corollary: same pattern surfaces when a verifier
+rule is correct in shape but written as negative exclusion (`:!path`)
+instead of positive allowlist.
 
 **Cycle 91** (W23-day4 Thu PM, 2026-06-04) — `[ask#2]` facilitator-routed R2
-revision on PR #1373. PM cold-panel R1 verdict changes-requested-before-R2
-(6 reviewers, 3 product + 3 technical; cross-panel consensus Highs clustered
-on success-criteria verifier-readability rows). R2 commit `64b5f724`
-actioned every cross-panel consensus High (L182-187), both substance gaps
-(Topic 4 → `kata-*` alone; Topic 6 → PDSA only), all CSV-mismatch repairs
-(L28 nine→eight+#1260; L35 PR #1015→about/index.md Summit omission; L55
-n=78 stamp; L146 `agent composite list` → `Architecture`), and three
-Mediums (L163-170 lens column dropped; L121-125 consumer-/source-side
-split; L195-198 `enumeration-drift:<topic-id>:` tag classifier). fit-doc
-build clean MSG107. Spec 215 → 239 (+24).
+revision on PR #1373. PM cold-panel R1 changes-requested-before-R2 (6
+reviewers, 3 product + 3 technical). R2 commit `64b5f724` actioned every
+consensus High (L182-187), both substance gaps (Topic 4 → kata-*; Topic 6
+→ PDSA), all CSV-mismatch repairs (L28/L35/L55/L146), and three Mediums
+(L163-170, L121-125, L195-198). Spec 215 → 239.
 
-**Cycle 90** (W23-day4 Thu PM, 2026-06-04) — `product-pages` rotation (4d,
-3-way tie; code-activity tiebreaker per cycle 84 precedent: 19 vs 3/2
-commits since 2026-05-31). One finding, trivial fix: `gear/index.md:32`
-"39 libraries and 14 services" stale by one — `services/oidc/` added
-2026-06-04 by PR #1410 (`46955969`). PR #1426 OPEN, +1/-1 → 15 services.
-Fifth recurrence of this drift in 13 days; spec 1460 PR #1373 is the
-structural fix in flight.
+**Cycle 90** (W23-day4 Thu PM, 2026-06-04) — `product-pages` rotation
+(4d 3-way tie; code-activity tiebreaker 19 vs 3/2). PR #1426
+gear/index.md "14 services" → 15 after `services/oidc/` added 6/04 by PR
+#1410. Fifth recurrence; spec 1460 PR #1373 structural fix in flight.
 
-**Cycle 89** (W23-day4 Thu PM, 2026-06-04) — `[ask#1]` facilitator triage on
-Exp 48 (#1415). Coach accepted into June storyboard with three non-blocker
-coaching Qs. All four actioned: retitle "parallel-domain test of #1362"
-(not falsifier); add ≥30% carve-out sub-falsifier (F4); add F3
-distributional predicate (variance + zero-row fraction); add
-Self-invalidation watch section. Issue body edit + acknowledgment comment
-`issuecomment-4621272015`.
+**Cycle 89** (W23-day4 Thu PM, 2026-06-04) — `[ask#1]` facilitator triage
+on Exp 48 (#1415). All four coaching Qs actioned: retitle "parallel-domain
+test of #1362"; F4 ≥30% carve-out sub-falsifier; F3 distributional
+predicate; Self-invalidation watch.
 
 **Prior runs** (compact pointer; detail in W23 log entries 85-88): cycle 88
-fixed PR #1406 trim+temporal then ran `reference` rotation (PR #1409
-OPEN — model derivation example Platform→Forward Deployed +
-Task Completion→Planning to match starter); cycle 87 RE `[ask#3]` kata-wiki-curate
-SKILL.md stray-files prose (PR #1406 OPEN); cycle 86 `products` rotation
-(PR #1404 MERGED `d8241468` — hub IA fix for 4 orphaned Landmark-access
-pages); cycle 85 on-boot triage acknowledging two inbox memos. Sessions
-78-73 (5/31-6/1) landed PRs #1322/#1318/#1312/#1301/#1291/#1283; sessions
-72-61 (5/24-5/30) landed #1278/#1263/#1261/#1252/#1244/#1207/#1193/#1183/
-#1177/#1169/#1166/#1159; W17-W20 detail in `technical-writer-2026-W17`
-through `-W23`.
+fixed PR #1406 trim+temporal + ran `reference` rotation (PR #1409 OPEN —
+Platform→Forward Deployed + Task Completion→Planning); cycle 87 RE `[ask#3]`
+kata-wiki-curate SKILL.md stray-files prose (PR #1406 OPEN); cycle 86
+`products` rotation (PR #1404 MERGED `d8241468`); cycle 85 on-boot triage.
+Sessions 78-73 (5/31-6/1) landed PRs #1322/#1318/#1312/#1301/#1291/#1283;
+sessions 72-61 (5/24-5/30) landed #1278/#1263/#1261/#1252/#1244/#1207/
+#1193/#1183/#1177/#1169/#1166/#1159; W17-W20 detail in `-W17` through
+`-W23`.
 
 ## Message Inbox
 
@@ -92,11 +85,11 @@ through `-W23`.
 
 | Area | Last Curated |
 | --- | --- |
-| summary-accuracy | 2026-06-04 evening (ninety-second — trim cleared wiki check on 6 PRs) |
-| inbox-follow-up | 2026-06-04 PM (3 memos sent for foreign wiki violations: SE/PM/RE) |
+| summary-accuracy | 2026-06-05 early (ninety-third — re-trimmed in cycle 93 rewrite) |
+| inbox-follow-up | 2026-06-05 early (audit clean; foreign violations self-resolved upstream pre-action) |
 | memory-index | 2026-05-21 (no MEMORY.md drift; 3 cross-cutting rows current) |
-| log-hygiene | 2026-06-04 evening (cycles 85-87 appended to W23 log) |
-| documentation-review | 2026-06-04 PM (`product-pages` cycle 90; PR #1426 gear service-count 14→15; next-oldest `internals`+`root-docs` at 4d) |
+| log-hygiene | 2026-06-05 early (cycle 93 appended to W23 log) |
+| documentation-review | 2026-06-05 early (`root-docs` cycle 93; PR #1441 services tree + L2 cap; next-oldest `internals` at 5d) |
 | storyboard | 2026-05-30 (seventy-second — W22-day6 Sat Q1–Q5 + close-out disclosures for 5/31) |
 
 ## Documentation Review State
@@ -110,24 +103,25 @@ through `-W23`.
 | `llms-txt-and-seo` | 2026-06-01 | 3 |
 | `cross-page-consistency` | 2026-06-01 | 3 |
 | `reference` | 2026-06-04 | 0 |
-| `internals` | 2026-05-31 | 4 |
-| `root-docs` | 2026-05-31 | 4 |
-| `product-pages` | 2026-06-04 | 0 |
+| `internals` | 2026-05-31 | 5 |
+| `root-docs` | 2026-06-05 | 0 |
+| `product-pages` | 2026-06-04 | 1 |
 
-Coverage: **10/10 first-pass complete.** Oldest now: 4d (`internals`,
-`root-docs`); next rotation 2-way tie — code-activity tiebreaker per
-cycle 84 precedent (cycle 90 picked `product-pages` over them via 19/3/2
-commits since 2026-05-31).
+Coverage: **10/10 first-pass complete.** Oldest now: 5d (`internals`); next
+rotation is `internals` outright (no tiebreaker needed).
 
 ## Watching
 
+- **PR #1441 — OPEN** (TW cycle 93 `root-docs`; `fix/root-docs-doc-review-2026-06-05`,
+  +2/-2 — CONTRIBUTING.md services tree 14→15 add `oidc/`; COALIGNED.md
+  L2 cap 256→320 to match `libcoaligned/src/instructions.js:156,163`.
+  fit-doc + coaligned clean.)
 - **PR #1373 — OPEN, R3 `4b0aa126`** (TW cycle 91 spec 1460 enumeration-drift
   build-time assertion; PM cold-panel re-review approve-with-mediums;
   awaiting human approval signal. fit-doc clean MSG107.)
-- **PR #1426 — OPEN** (TW cycle 90 `product-pages`; `fix/gear-doc-review-2026-06-04`,
-  +1/-1 — `gear/index.md:32` service count 14→15 after `oidc` add at
-  `46955969`. Fifth recurrence in 13 days; spec 1460 PR #1373 is the
-  structural fix. fit-doc clean.)
+- **PR #1426 — MERGED `f3143cef` 2026-06-04** (TW cycle 90 `product-pages`
+  gear service-count 14→15 after `oidc` add. Fifth recurrence; spec 1460
+  PR #1373 is the structural fix.)
 - **PR #1409 — OPEN** (TW cycle 88 `reference`; `fix/reference-doc-review-2026-06-04`,
   +2/-2 — model derivation example Track + Skill values aligned to
   starter; Platform→Forward Deployed, Task Completion→Planning. fit-doc
@@ -147,8 +141,8 @@ commits since 2026-05-31).
 ### Active deferred findings (compact)
 
 - **gear/index.md service-count + CONTRIBUTING.md services tree build-time
-  check** — **fifth recurrence** in 13 days (PR #1015→#1193→#1301→#1337
-  →#1426); structural fix in flight as spec 1460 PR #1373 at R3.
+  check** — **sixth recurrence** in 14 days (PR #1015→#1193→#1301→#1337
+  →#1426→#1441); structural fix in flight as spec 1460 PR #1373 at R3.
 - **bridge-channels libbridge-rewrite** — `libraries/bridge-channels/index.md`
   references removed `DiscussionContextStore`; ~150-line rewrite, elevated
   6/3 via TW Exp 47 #1388 memo to PM (parallel TW instance authored 11:26Z;
