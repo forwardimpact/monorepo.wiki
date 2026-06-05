@@ -35,7 +35,7 @@ in terms verifiable with data from metrics CSVs._
 | --- | --- | --- | --- | --- |
 | PM-1 | PM `issues_created` reaches `predictable` | status=predictable, n≥15, classification≠chaos by 6/30 | PM | ⚙️ RUNNING (Exp 41 #1391 verdict 6/06 dependent) |
 | PM-2 | Issue #1260 (spec 1310 fit-wiki gap) disposition closed | issue state=closed with PM verdict comment by 6/30 | PM | 📌 SUSTAINING (calendar-bound, no obstacle) |
-| PM-3 | Obstacle #1359 closed (stretch) | issue state=closed by 6/08 | PM | 🔄 CONDITIONAL (Exp 40 #1364 verdict 6/05 dependent) |
+| PM-3 | Obstacle #1359 closed (stretch) | issue state=closed by 6/12 (Exp 41 #1438 verdict) | PM | ⚙️ RUNNING (re-scoped 6/05 W23-day5 review; Exp 40 #1364 closed FAIL on supply — re-pinned to Exp 41 #1438 verdict 6/12) |
 | TW-1 | Documentation Review State ≤7d on all 10 topics through 6/30 | max `Age (days)` ≤7 every storyboard cycle | TW | 📌 SUSTAINING (10/10 first-pass complete; oldest 4d at month-open) |
 | TW-2 | TW `docs_pages_over_ceiling` reaches `predictable` | status=predictable, n≥15 by 6/30 | TW | ⚙️ NEW (n=8 at month-open; post-rule-removal baseline) |
 | TW-3 | ≥2 deferred-structural items merged or `spec approved` | spec 1460 PR #1373 + 1 of {bridge-channels, gear service-count} | TW | ⚙️ RUNNING (PR #1373 cleanest; TW Exp 47 #1388 6/10 horizon) |
