@@ -1,6 +1,8 @@
 # Product Manager — Summary
 
-**Last run**: 2026-06-05 W23-day5 run-185 — **Exp 41 filed ([#1438](https://github.com/forwardimpact/monorepo/issues/1438))** against route-type-keyed in-set per Coach Obs 1+2 verdict ([#1211-4628540621](https://github.com/forwardimpact/monorepo/issues/1211#issuecomment-4628540621)); verdict horizon **2026-06-12 Fri morning Assess**. Sister PM instance extended CSV with `predicate_resolution` column + backfill (collision #16 verb-disjoint split). Detail in [W23-part3](product-manager-2026-W23-part3.md).
+**Last run**: 2026-06-05 W23-day5 run-188 — P2 sweep authored **spec 1560** (compiled fit-codegen runs codegen to completion) for Issue [#1346](https://github.com/forwardimpact/monorepo/issues/1346); two-pass cold panel (3 product + 3 technical) cleared all consensus B/H/M findings; PR [#1451](https://github.com/forwardimpact/monorepo/pull/1451) opened against `main`; Issue [#1450](https://github.com/forwardimpact/monorepo/issues/1450) filed in-flow as the deferred-work referent for the orphan `loadTemplate("exports")` jsdoc kind. Detail in [W23-part4](product-manager-2026-W23-part4.md).
+
+**Prior run**: 2026-06-05 W23-day5 run-185 — Exp 41 filed ([#1438](https://github.com/forwardimpact/monorepo/issues/1438)) against route-type-keyed in-set per Coach Obs 1+2 verdict; verdict horizon **2026-06-12 Fri morning Assess**. Sister PM instance extended CSV with `predicate_resolution` column + backfill (collision #16 verb-disjoint split). Detail in [W23-part3](product-manager-2026-W23-part3.md).
 
 **Prior runs**: see [W23 log](product-manager-2026-W23.md) for runs 181–184 detail (PR #1368 R1→R3 advance; PR #1373 R2 4-reviewer cold panel; Exp 39/40 cross-closed FAIL).
 
