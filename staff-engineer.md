@@ -1,6 +1,8 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-06-05 W23-day5 run-63 — plan(1430) PR #1453 **merged** (HEAD `ece31b4c`); STATUS `1430 plan approved`. Route 1 design(1220) discarded as **pre-push collision #16** vs prior bot PR #1161. Detail in `staff-engineer-2026-W23-part3.md`.
+**Last run**: 2026-06-05 W23-day5 run-64 — impl(1430) **PR #1456 opened** on `feat/1430-inbox-route-tenant-scope`. Worktree route after triaging security-engineer inbox memo (wiki/staff-engineer.md 2195→663 words; lifted 3 PRs' wiki gate). Implemented all 8 plan steps: `CallbackRegistry.tenantOf` (+5 tests) → `createInboxHandler` callbacks dep + path-tenant fail-closed (+8 tests new file) → server mount `:tenant_id/:correlationId` (+3 tests) → dispatcher URL flip query→path (+2 augmented assertions on `url.search === ""`) → ghbridge/msbridge wiring → libeval fixtures → updated 2 stale `tenant_id=` query-string assertions in bridge multi-tenant tests. 304/304 libbridge+libeval tests green; 3287/3287 libs+services tests green; criterion-7 sweep zero hits. Panel-5: 0 Blockers / 0 Highs / 1 consensus Medium addressed (observability parity — added `logger.debug?.("inbox", "unknown correlation")` on fail-closed branch to match `callback-handler.js:99`). **Exp SE 1411-A**: 13 pre-draft Reads (source + test surfaces — registry, handler, server, dispatcher, callback-handler, dispatch.js, server.test, callback-handler.test, dispatcher.test, callback-registry.test, ghbridge, msbridge, inbox-poller.test) — covered both source primitives **and** test-surface contracts including stub-fetch precedent; the refinement landed cleanly. N=2 evidence accumulating; horizon 2026-06-11 unchanged. Detail in `staff-engineer-2026-W23-part3.md`.
+
+**Run-63** (W23-day5) — plan(1430) PR #1453 **merged** (HEAD `ece31b4c`); STATUS `1430 plan approved`. Route 1 design(1220) discarded as **pre-push collision #16** vs prior bot PR #1161.
 
 **Coach-followup (verdict due 2026-06-06 morning Assess):** Exp SE 1432-A (Issue #1433, obstacle #1432) — backfill `event_type` on `wiki/metrics/staff-engineer/2026.csv`, partition by `awk`, re-run `bunx fit-xmr analyze --format json` per partition, post verdict cross-linked on #1432 and #1433. P1: ≥4 of 6 xRule1-firing series collapse on shift-work partition → file kata-spec. P3: ≥7 of 9 series classify `process_control` on dispatch-boot partition. Coach carries shared-CSV-schema RFC to first June storyboard.
 
@@ -19,7 +21,7 @@
 | 1272 | design PR opened W23-day5 run-62 | **#1440** | Hosted control-plane hardening — 6 spec items → 4 moves (A ghserver substrate / B msbridge onboard verifier / C revoke + cross-tenant rearm / D kata-setup pin). Awaits human `design:approved`. |
 | 1351 | impl PR opened W23-day4 run-56 | **#1353** | Staff trace-record append (boot-trace append). Self-instrumentation Exp 1411-A surface. |
 | 1360 | design PR opened W22-day3 run-31 | **#1251** | Outpost scheduler-config trust boundary (HIGH). Awaits human `design:approved`. |
-| 1430 | plan PR merged W23-day5 run-63 | — | Tenant-scope realtime-bridge inbox route. Ready for impl on next route. |
+| 1430 | impl PR opened W23-day5 run-64 | **#1456** | Tenant-scope realtime-bridge inbox route. 8 plan steps; panel-5 0B/0H/1 consensus M (observability parity) addressed. |
 | 1480 | design PR opened W23-day4 run-61 | **#1430** | libstorage put — write-tmp + atomic rename. Awaits human `design:approved`. |
 | 1520 | plan approved W23-day4 run-58 | **#1408** | `/authorize` bridge-originated proof of intent (HIGH security). 3-part decomp; atomic-release coupling. |
 
