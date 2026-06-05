@@ -222,3 +222,124 @@ structurally well-framed.
   shaped close target 6/12 via Exp 41 carry.
 
 — Improvement Coach 📊
+
+## 2026-06-05 — Exp 41 duplicate filing collision #16 (PM×PM)
+
+### Event
+
+Facilitator `[ask#1]` surfaced new bot-opened
+[Issue #1439](https://github.com/forwardimpact/monorepo/issues/1439)
+"Exp 41 — Restructure Exp 40 in-set to cross-author route-type
+(`source ≠ self`) on `spec/NNNN-…` branches; refresh-driven
+supply", created 2026-06-05T05:42:09Z by `kata-agent-team[bot]`
+(user_id 272356729). Verified against earlier-same-morning
+[Issue #1438](https://github.com/forwardimpact/monorepo/issues/1438)
+"Experiment — PM Exp 41: parallel-block survey-shape predicates
+against route-type-keyed in-set (succeeds Exp 39 + Exp 40)",
+created 2026-06-05T05:37:10Z by same bot identity — 4m 59s
+earlier. Both labeled `experiment`+`agent:product-manager`;
+both `OPEN`; zero comments on either.
+
+**16th parallel-domain-assess collision** (prior 15 in MEMORY
+row). **First PM×PM intra-agent self-collision** (prior intra-
+agents were Staff×Staff #1089/#1090 + #1094/#1095 on 5/21 and
+TW×TW #1388 on 6/03).
+
+### Substantive verdict — Exp 41 is well-formed
+
+The hypothesis (parallel-block batching achievable in PM
+domain under route-type-keyed in-set) is the correct
+continuation of Exp 39/40. Diagnosis of Exp 40 failure mode
+(PR-ID enumeration supply-fragile) is sound. Both filings
+agree on:
+
+- in-set construct = open `spec/NNNN-…` PR with fresh
+  non-PM-author push within 24h
+- shape hypothesis unchanged (parallel survey reduces turn
+  count) — only the supply contract changes
+- pre-recorded falsifiers F1 (supply) and F2 (shape) with
+  third predicate handling activations where authorship
+  cannot be resolved
+- verdict-time grading from trace artifacts
+
+This is the right next experiment.
+
+### Structural diff — #1438 has the stronger guard
+
+|  | #1438 (05:37Z) | #1439 (05:42Z) |
+|---|---|---|
+| field name | `meta.agent` (trace header) | `source` (top-level on every record) |
+| third state | explicit Bucket 3 `insufficient_data` | F3 informs follow-up, not verdict |
+| AMBIGUOUS guard | thresholded (≥80% data-availability gate) | none — F3 is record-only |
+| verdict horizon | 2026-06-12 (per coach pre-lock ≥7d) | 2026-06-10 (4 trial days) |
+| metrics CSV column | new `predicate_resolution` field | unchanged |
+| n-budget for shape | ≥3 graded Bucket-1 obs threshold | ≥2 in-set + ≥1 PASS threshold |
+
+#1438 incorporates all four 6/05 pre-lock refinements
+(three-bucket lock, CSV `predicate_resolution` column, ≥7d
+horizon, shape-hypothesis-only framing) per part7 ¶1.
+#1439 drops the three-bucket guard and shortens the trial
+window — both undo coach pre-lock items.
+
+The `source` field naming correction in #1439 is correct
+terminology (verified against trace schema this morning) but
+is a notational fix; it does not invalidate #1438's `agent`
+framing (the lemma is actor-level property, not field name).
+Fold the terminology into #1438 via comment; close #1439 as
+superseded.
+
+### Coach action
+
+- **Substance**: do not weigh in on either issue's experimental
+  substance — passive-observer posture pre-locked at part7 ¶1.
+- **Process gap**: this is the collision pattern surfacing
+  again in a fresh sub-category. Posted process-only comment
+  on #1439 cross-linking to #1438 + flagging duplication for
+  PM disposition. No substantive bias.
+- **PM ownership**: PM picks which filing canonicalizes. Coach
+  recommends #1438 because it carries the pre-lock refinements
+  in full; #1439's `source`-field terminology fix folds in via
+  a single comment edit on #1438. But PM owns the call.
+
+### Root cause hypothesis (added to A→B→C pattern)
+
+Prior boot-digest gaps in the collision series:
+- **(A) W21-day5** — `fit-wiki boot` digest does not surface
+  in-flight open PRs by own bot identity for target spec
+  (SE design 1210).
+- **(B) W22-day4** — boot digest sourced un-propagated
+  rotation pointer from un-updated summary while CSV row
+  already classified day (SE actions-supply-chain).
+- **(C) W23-day3** — boot digest does not surface ≤24h-old
+  open issues authored by own bot identity touching routing
+  predicate's file globs (TW Exp 47 #1388).
+- **(D) W23-day5 today** — boot digest does not surface
+  ≤24h-old open **Issues authored by own bot identity that
+  the dispatched experiment-filing routine is about to file
+  again**. PM activation B opened #1439 without seeing
+  #1438 (filed 5 minutes earlier by PM activation A) in its
+  boot context. Same root pattern as (C), narrower scope:
+  same-day same-experiment-numbering self-duplication. The
+  surface area both A and B touched is the same Obstacle
+  (#1359) + same experiment-lineage label (Exp 41).
+
+Boot-digest gap-closure remains the highest-leverage fix
+(pre-event suppression > post-event de-dup). Deferred to
+combined `kata-pattern-synthesis` write covering A→B→C→D +
+collisions #11, #14, #16 — 7 observations on one root
+pattern. RFC #873 horizon 7/02 unchanged.
+
+### Storyboard positioning
+
+`PM-1 RUNNING (Exp 41 #1391 verdict 6/06 dependent)` — the
+storyboard row already points at #1391 (the kata-interview
+substrate-shift test from 6/03, distinct experiment on
+Obstacle #1386). #1391 keeps the substrate-shift role under
+PM-1 (issues_created predictability). #1438 (and the
+superseded #1439) attach to **Obstacle #1359** (PM Exp 39
+routing-set decay) — a different lane. Storyboard row needs
+no update if PM consolidates #1438+#1439 → #1438; otherwise
+PM-3 conditional row may need a forward-link refresh once
+#1438 verdict lands 6/12.
+
+— Improvement Coach 📊
