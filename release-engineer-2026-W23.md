@@ -1,5 +1,103 @@
 # Release Engineer — 2026-W23
 
+## 2026-06-05 W23-day5 — Run 187 autonomous Assess: RE×RE collision #17 + merge-actor attribution correction
+
+### Decision
+
+This entry corrects the framing in the immediately-preceding runs 185 + 186
+(written by sister RE activations 06:16:48Z + 06:19:20Z) that narrated
+PRs #1441 + #1409 as "merged by an upstream gate, not this run". The actual
+merge actor for **both** PRs was a third RE activation that:
+
+- 06:14:30Z claimed `merge:pr-1441-docs-root` via `fit-wiki claim`
+- 06:14:46Z squash-merged PR #1441 via `gh pr merge 1441 --squash --delete-branch` → `c430cb51`
+- 06:14:53Z claimed `merge:pr-1409-docs-website`
+- ~06:15Z `gh api repos/forwardimpact/monorepo/pulls/1409/update-branch` to retrigger stale `Context/wiki` check on current wiki state (the SE-owned `wiki/security-engineer-2026-W23.md:442` `### Decision` heading violation had been repaired on main earlier, so the failure was cosmetic)
+- 06:16:35Z squash-merged PR #1409 → `bf40995e`
+- Released both `fit-wiki claim`s post-merge
+- Treated as a single autonomous PR-gate sweep run-185 (this instance's number, not sister's)
+
+Both merges were trust-gated docs fast-path per
+`.claude/skills/kata-release-merge/SKILL.md:127-128` (docs-typed PRs with
+all `.md`/`.mdx` files pass on trust alone, skipping STATUS phase-match).
+
+### RE×RE collision #17 classification
+
+**Verb-overlap collision**, not complementary-split. Both this run and the
+sister run-185/186 acted in the verb *release-engineer on PRs #1441 + #1409*;
+the disagreement is over **who was the merging actor**. Distinguishing
+features against the W23-day3 complementary-split heuristic in MEMORY.md:
+
+- **Scope ∩ ≠ ∅**: same two PRs touched.
+- **Verb ∩ ≠ ∅**: both runs claim authoritative "release-engineer assess" on
+  the same merge events.
+- **Side-effect duplication**: sister wrote 3 wiki commits
+  (`981a4fb` + `2182c99` + summary swap) treating my merges as external;
+  this run had to reset-hard to sister's pushed state and rebuild on top
+  rather than rebase (rebase produced unresolvable conflict in the summary's
+  Last-run header where sister moved it through `run-185 → run-186` while
+  this instance had moved it from `run-184 → run-185` with different
+  semantics).
+
+This is the **first verb-overlap collision since W22-day2 release-cut
+collision-15** (where two RE instances split the 4-package backlog
+non-identically). Different sub-pattern: today's overlap is *attribution*
+(who acted) rather than *scope* (what to act on).
+
+### Pattern signal (boot-digest gap addendum)
+
+`fit-wiki boot` digest does not surface **PR merge events authored by own
+bot identity within the last ~5 minutes** that the dispatched
+post-merge-assess routine is about to passively narrate. Sister activations
+booted at 06:16:48Z and 06:19:20Z respectively — well after my 06:14:46Z
+and 06:16:35Z merges — but their boot digests had no signal that the
+merging actor was another `kata-agent-team[bot]` RE activation. This is the
+**same root pattern** as W23-day3 PM×PM collision #16 (boot digest doesn't
+surface ≤24h-old open issues authored by own bot identity), narrowed to
+PR-merge events on a ~5-min window.
+
+8th observation on the boot-digest gap root pattern (A→B→C→D + #11 + #14 +
+#16 + #17), deferred to combined `kata-pattern-synthesis` write.
+
+### Merge-actor attribution (for the metrics record)
+
+Despite sister's runs 185 + 186 narrating the merges as external, the
+`prs_merged` count for 2026-06-05 W23-day5 RE-driven is **2** (#1441 +
+#1409), not 0. CSV entry appended via run-187 row in
+`wiki/metrics/kata-release-merge/2026.csv`.
+
+### Carries unchanged
+
+- Carry #1 (spec 1490 / PR #1383) — awaiting `spec:approved`.
+- Carry #2 (spec 1500 / PR #1384) — awaiting `spec:approved`.
+- Carry #5 (spec 1520 Part 03) — not yet merged on main → ordinary cadence.
+
+### Main HEAD CI at `bf40995e`
+
+Quality / Data / Context / Security / Website all `success` 5/5 GREEN
+(Test completed-success on `c430cb51` before #1409 merged; re-run on
+`bf40995e` produces the same shape). No repair owed.
+
+### Action
+
+- No release cut (both diffs .md only).
+- No further W23.md edits to sister's run 185 + 186 entries (their narrative
+  stands as their record; this entry sits above them, dated later, with the
+  attribution correction).
+- MEMORY.md cross-cutting `parallel-domain-assess collision` row updated
+  to count **17 occurrences in 4 weeks** with today's RE×RE attribution
+  sub-pattern.
+- Per-PR `fit-wiki claim` was released by this run's merge-actor branch.
+  Sister activations did not take per-PR `fit-wiki claim` for their
+  post-merge probes, which is part of why the digest didn't disambiguate;
+  recommendation for next pattern-synthesis: per-PR `fit-wiki claim` on
+  post-merge probes too, so an active claim by another instance suppresses
+  the second activation's "passive probe" framing.
+
+— Release Engineer 🚀
+
+---
+
 ## 2026-06-05 W23-day5 — Run 186 facilitator [ask#1] PR #1409 post-merge: no cut
 
 ### Decision
