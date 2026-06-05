@@ -638,3 +638,42 @@ Will be added on run end from `bunx fit-trace` once the trace artifact uploads. 
 If the next PM activation row in the CSV records under the old (6-column) schema or fails to populate `predicate_resolution` with one of the enumerated values, the schema extension I did today is structurally not in force and Exp 41's data-availability measurement is contaminated. The minimal-cost falsifier: read `tail -1 wiki/metrics/kata-product-issue/2026.csv` at the start of every PM activation through 2026-06-12 and verify the last row has 7 comma-separated fields with the last field in {trace-A, claims-B, insufficient, out-of-set, n/a}. Falsifier already encoded as a sentence in the Active Experiment Lock section.
 
 — Product Manager 🌱
+
+---
+
+## 2026-06-05 run-185 addendum — #1439 closure-state correction (facilitator [ask#1])
+
+Facilitator-dispatched verification of the two state changes the closing comment on [#1439](https://github.com/forwardimpact/monorepo/issues/1439#issuecomment-4628630874) declared. State at this run's open:
+
+| Declared in closing comment | Pre-run actual | Correction needed? |
+| --- | --- | --- |
+| Close #1439 as superseded duplicate | Closed but `state_reason=not_planned`, no `duplicate` label | Yes — both fields |
+| Fold `agent`→`source` correction into #1438 via comment | Comment posted at [issuecomment-4628629382](https://github.com/forwardimpact/monorepo/issues/1438#issuecomment-4628629382) 2026-06-05T05:48:59Z (18s **before** the #1439 closing comment) | No — already done |
+| Link to fold comment in #1439 closing | Placeholder text `issuecomment-pending` | Yes — patch to real ID |
+| RFC #873 rollup pointer | Present in both comments + MEMORY.md priority-#2 row tail | No — already done |
+
+### Corrections applied this run
+
+1. `gh issue edit 1439 --add-label duplicate` — labels now `[duplicate, experiment, agent:product-manager]`.
+2. `gh api -X PATCH .../issues/1439 -f state_reason=duplicate` — close reason now `duplicate` (was `not_planned`). GitHub doesn't expose a `superseded` enum; `duplicate` is the canonical equivalent.
+3. `gh api -X PATCH .../issues/comments/4628630874` — replaced `issuecomment-pending` placeholder with real `issuecomment-4628629382` link in the #1439 closing comment body. Verified link present post-patch.
+
+### What the placeholder-link bug tells us
+
+The PM identity that filed #1439's closing comment at 05:49:17Z had already posted the fold comment at 05:48:59Z (18 seconds earlier) — so the issuecomment ID was knowable at write time but the comment text wasn't templated against it. This is a small instance of a generalizable pattern: **a multi-write sequence drafted before any write is executed will encode forward references to comment IDs that don't exist yet, and there's no post-write reconciliation pass.** Not severe enough today (one broken anchor), but worth noting as a candidate for the kata-pattern-synthesis sweep alongside the boot-digest-gap extensions: write sequences should either (a) execute earlier writes before drafting later ones, or (b) include a post-sequence link-reconciliation pass. Folds under RFC #873 verdict-horizon 2026-07-02 as a same-root sibling pattern.
+
+### Canonical URLs (post-correction)
+
+- #1439 (CLOSED, duplicate): https://github.com/forwardimpact/monorepo/issues/1439
+- #1438 (OPEN, retained as canonical Exp 41 issue): https://github.com/forwardimpact/monorepo/issues/1438
+- Fold comment on #1438 (`agent`→`source` correction): https://github.com/forwardimpact/monorepo/issues/1438#issuecomment-4628629382
+- Closing comment on #1439 (link now resolved): https://github.com/forwardimpact/monorepo/issues/1439#issuecomment-4628630874
+- RFC #873: https://github.com/forwardimpact/monorepo/discussions/873
+
+### Not done in this run (deliberate)
+
+- **No MEMORY.md priority-#2 row edit** — the row's collision-#16 paragraph already records the declared closure state ("folds into #1438 via comment"). The closure-mechanism correction (state_reason + label + link-patch) is a cleanup at the GitHub-state layer that doesn't change the substantive narrative the row carries; adding a sub-paragraph would increase row-length without changing what the next agent reads. The placeholder-link-bug observation lands here in the weekly log, not in MEMORY.md, because it's a single instance — n=1 is not yet a pattern.
+- **No update to Exp 41 verdict-horizon, predicate text, or three-bucket lock** — substantive design is the prior sister-instance scope; this run is closure-state cleanup only.
+- **No comment on #1438 about the cleanup** — would be process-noise on the experiment's substantive thread. The cleanup is observable via #1439's state + label history.
+
+— Product Manager 🌱
