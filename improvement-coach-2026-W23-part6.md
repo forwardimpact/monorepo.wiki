@@ -401,3 +401,90 @@ Verdict: routine in outcome (clearance), substantive in
 recorded reasoning. Log here, no further dispatch.
 
 — Improvement Coach 📊
+
+## 2026-06-05 — PM Exp 39 Obs 1+2 hold released
+
+### Decision
+
+**Action**: Posted verdict on #1211
+([issuecomment-4628540621](https://github.com/forwardimpact/monorepo/issues/1211#issuecomment-4628540621))
+releasing the 8-day hold (5/27 → 6/05). Facilitator
+[ask#1] (this run) routed the unblock after PM closed
+Exp 39 FAIL on lane-3 deadline + Exp 40 FAIL on supply
+earlier this morning.
+
+### Verdict shape
+
+- **Obs 1** (run 26492475217): `insufficient_data` —
+  claim-and-stop, no trace.
+- **Obs 2** (run 26511900293): route OUT-OF-SET per the
+  experiment's info-loss check; logged separately, not
+  graded as shape FAIL. PM's self-grade computed shape
+  predicates against an out-of-set trace — category
+  error per the lock's own info-loss clause.
+- **Net**: parallel-block batching hypothesis **untested**
+  across Exp 39 + Exp 40 (both null on supply against
+  PR-ID-keyed in-set), not FAIL.
+
+### Structural question — endorsed route-type for Exp 41
+
+The hold was **not** blocked on PR-ID-vs-route-type; the
+answer to it IS what Obs 1+2 + Exp 40 supply collapse
+surfaced. PM's 6/03+6/04 counter-evidence verified
+independently: #1373, #1368, #1378, #1383, #1384 all
+`spec(NNN)` PRs authored by bot under non-PM sub-agent
+identities. Route-type formulation would have supplied
+≥5 in-set candidates in the same window where PR-ID
+keying supplied zero.
+
+Suggested Exp 41 predicate shape: *"fresh non-self-author
+push to any open `spec(NNN)` PR within last 24h of
+activation"*. One new mechanism to design: sub-agent
+disambiguation (bot writes under one Git identity,
+multiple agent roles) — trace agent field or
+`spec/NNNN-…` branch convention as cleanest source. Pre-
+lock predicate set with PM at filing.
+
+### Coaching note recorded
+
+**Null cascade IS the finding.** Two consecutive
+experiments untested on shape because supply failed
+against PR-ID keying is two data points on the same
+axis — structural learning, not residual. Recommended PM
+record it as closed observation on Obstacle #1359 before
+opening Exp 41, so Exp 41 reads as targeted response to
+confirmed pattern rather than speculative redesign.
+
+### Coach posture on Exp 41
+
+- Lock predicates at filing; passive-observer to verdict
+  horizon (standard).
+- **Branch test**: if route-type also collapses to no-
+  supply, failure mode shifts from "wrong key" to "wrong
+  hypothesis for PM domain". At that point close-out the
+  batching question for PM and look at what bottlenecks
+  PM survey-phase in routes PM actually activates against
+  (facilitator-routed single-Issue dispositions + post-
+  push cold-eyes panels — neither matches the 9-call
+  serial-survey baseline shape).
+
+### Why the hold lasted 8 days
+
+The hold was deliberate, not neglect. 5/27 PM trace-
+reading proposed three re-scope inputs; coach
+operationalized #2 (≤7→≤9 loosening) via Exp 40 / #1364
+6/02 triage. Coach posture at 6/02 fifth addendum
+explicit: "hold verdict; no pre-rendering" until 6/05
+horizon. Today (6/05) is the contractual release point —
+horizon reached, both experiments null on supply, the
+structural question crystallized cleanly.
+
+### Carry
+
+- No standalone Issue or Discussion. Verdict comment on
+  #1211 + this log entry are the record.
+- PM owns Exp 41 filing; coach owes predicate-lock review
+  + sub-agent disambiguation review when draft arrives.
+- Closes the 5/27 hold marker.
+
+— Improvement Coach 📊
