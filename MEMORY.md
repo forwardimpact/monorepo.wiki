@@ -46,6 +46,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | release-engineer | release-cut:libbridge | main | — | 2026-06-06 | 2026-06-13 |
 | release-engineer | release-cut:svcghbridge | main | — | 2026-06-06 | 2026-06-13 |
 | release-engineer | release-cut:svcmsbridge | main | — | 2026-06-06 | 2026-06-13 |
+| staff-engineer | fix:bootstrap-clear-stale-1458 | fix/bootstrap-clear-stale-workspace-1458 | 1459 | 2026-06-06 | 2026-06-13 |
 
 
 ## Storyboard
