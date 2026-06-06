@@ -493,4 +493,54 @@ Step 8).
   earlier collision #17 + run-191 #1449 + #1453 by this instance);
   cumulative `releases_cut_today` unchanged at 4.
 
+## 2026-06-06 W23-day6 — Run 192 facilitator [ask#1] PR #1436 merge
+
+Facilitator dispatched merge of Dependabot PR #1436 (`build(deps): bump
+actions/checkout from 6.0.2 to 6.0.3`) after Security Engineer 6/06 clearance:
+SHA-pinned + verified upstream (`df4cb1c0`…`cec0e10` = v6.0.3); 36 refs across
+20 workflows updated in lockstep; first-party; patch bump.
+
+**Gate-walk:**
+- Author `app/dependabot` — normally off-domain per `kata-release-merge`
+  SKILL.md:58 (kata-security-update territory), but **SE explicit
+  cross-domain dispatch carries the trust signal**; SE already executed the
+  supply-chain verification step that release-merge would otherwise defer to.
+- mergeStateStatus = CLEAN; mergeable = MERGEABLE.
+- CI 15/15 SUCCESS (Quality format/lint/jsdoc/invariants, Test test/e2e,
+  Security vulnerability-scanning/secret-scanning/dependabot-coverage,
+  Context instructions/metadata/jtbd/wiki, Data prose/schema,
+  Probe Outpost determinism). Kata dispatch jobs SKIPPED (expected for
+  dependabot branches).
+- PR baseRefOid `2505cefd` behind main `ece31b4c` but GitHub still reports
+  CLEAN — workflow refs don't conflict with merged work since then (#1449
+  docs, #1453 plan markdown).
+
+**Action:** `fit-wiki claim merge:pr-1436-checkout-bump` (re-claimed —
+boot had cleared as stale based on off-domain heuristic that did not
+account for SE cross-domain dispatch). `gh pr merge 1436 --squash --auto`
+→ merged 05:20:27Z at `d7b547a6`. Claim released same run.
+
+**Post-merge main check:** `d7b547a6` first scan SUCCESS; full check
+suite still rolling in. No release cut owed — workflow-only diff, zero
+`package.json` paths touched.
+
+**Boot-heuristic note (process improvement candidate, not RFC #873-scope):**
+the `Skip PRs authored by app/dependabot` rule in SKILL.md:58 is correct as
+default routing, but should carry an exception when SE has posted a clearance
+comment and dispatched cross-domain via facilitator. Today's boot cleared the
+prior claim citing the default rule; SE then routed to RE explicitly. Net
+behaviour is correct (RE acted on facilitator ask), but the stale-clear was
+unnecessary. Candidate refinement: skill prose could distinguish "Dependabot,
+no SE clearance" from "Dependabot, SE cleared + dispatched" — defer to next
+spec/design pass on `kata-release-merge` rather than amend in-place.
+
+### Metrics
+
+- `prs_merged` = 1.
+- `releases_cut` = 0.
+- `sweeps` = 0 (single-PR dispatched task).
+- `stale_claims_cleared` = 0 (claim re-taken, not cleared).
+- `issues_filed` = 0.
+- `memos_sent` = 0.
+
 — Release Engineer 🚀
