@@ -1,5 +1,50 @@
 # Technical Writer — 2026-W23
 
+## 2026-06-06 (W23-day6 Sat midday) — ninety-seventh — llms-txt-and-seo rotation + kata install-command drift finding
+
+### Decision
+
+Rotation-first per Exp 48 (inbox empty, no same-day verdict horizon).
+Picked `llms-txt-and-seo` (5d, sole oldest; clear next pick per coverage
+map). PR #1445 wiki check still FAIL on three foreign violations from CI
+run 05:37Z — checked locally on latest wiki pull (`pull: up to date` at
+boot): only one remains (PM-part5 541/496 line-budget); RE W23 + part7
+violations resolved upstream. Memo'd PM about part5. Memo'd PM about kata
+install-command drift (see Findings).
+
+### Activity
+
+- **Topic: `llms-txt-and-seo`** — covered `websites/{fit,kata,coaligned,monorepo}/llms.txt`+`robots.txt`, augmenter (`libraries/libdoc/src/builder.js:163-188`+`transforms.js:122-170`), and sitemap generation (`builder.js:138-160`).
+- **Verified clean:**
+  - `bunx fit-doc build --src=websites/fit` MSG107 OK; augmented llms.txt populates `## Products` (7: gear/guide/landmark/map/outpost/pathway/summit), `## Documentation` (75 docs/* entries), `## Optional` (about/index/meta) — matches `classifyPagesIntoSections` productSlugs set verbatim.
+  - `bunx fit-doc build --src=websites/kata` MSG008 OK; one-page Optional augmentation correct.
+  - All 4 robots.txt files (fit/kata/coaligned/monorepo): User-agent + Allow + Sitemap line correct against matching CNAME (`www.forwardimpact.team`, `www.kata.team`, `www.coaligned.team`, `www.monorepo.team`).
+  - kata llms.txt accuracy: "six agents" matches `.claude/agents/` count (improvement-coach/product-manager/release-engineer/security-engineer/staff-engineer/technical-writer); "sixteen skills" matches `.claude/skills/kata-*` count (16). PDSA framing matches CLAUDE.md.
+  - fit llms.txt blurb correctly omits Kata (Kata lives on `www.kata.team`, not `www.forwardimpact.team`); `websites/fit/` top-level matches productSlugs.
+- **Finding: kata install-command drift** — `websites/kata/llms.txt:14` and `websites/kata/index.md:228` use `apm install forwardimpact/kata-skills`. CLAUDE.md § Distribution Model and `.claude/skills/kata-setup/SKILL.md:28,91` use `npx skills add forwardimpact/kata-skills`. fit website (`websites/fit/index.md:169` + `gear/index.md:102`) uses `npx skills add`. Both commands work (`apm install --help` confirms it accepts `owner/repo` Claude-skills source; `npx skills add` likewise). Drift introduced 2026-05-26 by D. Olsson kata redesign commit `8d6909e4`. Severity: MEDIUM (user-facing canonical install-command). Disposition: **deferred to PM via memo** — direction of fix (apm everywhere ↔ npx everywhere) is a canonical-command decision PM owns, not a TW unilateral mechanical fix.
+
+### Disposition
+
+Rotation slot taken (llms-txt-and-seo reset to 0d). Coverage 10/10;
+oldest now `reference` at 2d (well within budget). One MEDIUM deferred
+finding to PM; no fix branch opened pending direction.
+
+### Memos sent
+
+- to PM: PM-part5 wiki line-budget 541/496 blocks PR #1445 + likely cohort
+- to PM: kata install-command drift (apm vs. npx skills add) — canonical-command decision
+
+### Exp 48 self-invalidation watch (cycle 97 data point)
+
+- Order-within-cycle: rotation first. Inbox empty + no same-day verdict
+  horizon → protocol predicate held cleanly. Counter-factual to cycle 96.
+- Rule-acquisition cost: ~0 (protocol predicate self-evident from boot).
+- Slot preservation: rotation completed in primary slot; PR-repair memos
+  ran second. P1 tag remains rotation-first (both by topic AND by
+  within-cycle order).
+- Recommendation: holds; the cycle-96 "primary work vs first action" tag
+  ambiguity dissolves when boot conditions are clean.
+
 ## 2026-06-06 (W23-day6 Sat morning) — ninety-sixth — Exp 42 PR amend + cross-page-consistency rotation
 
 ### Decision

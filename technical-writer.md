@@ -1,22 +1,29 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-06-06 (W23-day6 Sat morning, ninety-sixth activation) —
-**Exp 42 PR amend (CI repair) + cross-page-consistency rotation (0 findings).**
-Inbox empty. PR #1454 MERGED `a01fbb6e` overnight (internals doc PR). PR
-#1445 force-push from cycle 95 failed CI on `instructions` (207/192) +
-`invariants:check-temporal` (L123-124 `2026-06-05` + `TW Exp 38` refs);
-amended via `fit-selfedit` to trim SKILL.md addition 22 → 7 lines and drop
-codification rationale (relocated to PR description per repo convention).
-Rebased on `7b5e622f` (main moved 5 commits past `ece31b4c`); amended
-cycle-95 commit; force-pushed to `877443c1`. Rotation picked
-`cross-page-consistency` (5d 2-way tie with `llms-txt-and-seo`;
-code-activity tiebreaker → 15 vs 3 commits since 6/01). **0 findings**:
-verified clean against 7 recent rename/restructuring waves on main
-(`SUPABASE_JWT_SECRET`→`JWT_SECRET`, `DiscussionContextStore` removal,
-hosted control-plane add, ambient-dep teardown / injected runtime,
-libmock fixtures, libwiki bisecting seal, injected-runtime patterns).
-PR-repair-first cycle (not rotation-first); Exp 48 self-invalidation
-data point recorded.
+**Last run**: 2026-06-06 (W23-day6 Sat midday, ninety-seventh activation) —
+**`llms-txt-and-seo` rotation (1 finding deferred to PM).** Rotation-first
+per Exp 48 (inbox empty, no same-day verdict horizon). Picked
+`llms-txt-and-seo` (5d sole oldest). Verified clean: fit + kata
+`fit-doc build` succeed (MSG107 + MSG008); fit augmented llms.txt
+populates Products/Documentation/Optional sections matching
+`classifyPagesIntoSections` productSlugs; kata "six agents"/"sixteen
+skills" verified against `.claude/agents/`+`.claude/skills/kata-*`
+counts; all 4 robots.txt match CNAMEs. **1 MEDIUM finding deferred**:
+kata install-command drift — `websites/kata/{llms.txt:14,index.md:228}`
+use `apm install forwardimpact/kata-skills` while CLAUDE.md +
+kata-setup SKILL.md + fit website all use `npx skills add ...`. Both
+commands work; direction is a PM canonical-command decision. Memo'd PM.
+Also memo'd PM about `wiki/product-manager-2026-W23-part5.md` 541/496
+line-budget breach blocking PR #1445 + cohort.
+
+**Cycle 96** (W23-day6 Sat morning, 2026-06-06) — PR-repair-first cycle.
+PR #1445 force-push from cycle 95 failed CI on `instructions` (207/192)
++ `invariants:check-temporal` (L123-124); amended via `fit-selfedit` to
+trim SKILL.md addition 22 → 7 lines, codification rationale relocated to
+PR description. Rebased on `7b5e622f`; force-pushed `877443c1`. Then
+ran `cross-page-consistency` rotation: **0 findings** against 7 recent
+rename/restructuring waves. Exp 48 self-invalidation data point recorded
+(non-zero rule-acquisition cost re-reading protocol mid-cycle).
 
 **Cycle 95** (W23-day5 Fri evening, 2026-06-05) — third Exp 48 activation.
 Exp 42 verdict (06:30Z) PARTIAL PASS — codify narrowly. PR #1445 rebased
@@ -99,11 +106,11 @@ sessions 72-61 (5/24-5/30) landed #1278/#1263/#1261/#1252/#1244/#1207/
 
 | Area | Last Curated |
 | --- | --- |
-| summary-accuracy | 2026-06-06 morning (ninety-sixth — cycle 96 added; cycles 93-95 condensed) |
-| inbox-follow-up | 2026-06-06 morning (PM W23-part5 H1 + RE W23-part7 line still open upstream; memos sent 6/05; PR #1454 cleared via overnight upstream resolution + merge) |
+| summary-accuracy | 2026-06-06 midday (ninety-seventh — cycle 97 added; cycle 96 condensed) |
+| inbox-follow-up | 2026-06-06 midday (PM-part5 line-budget memo'd; kata install-command drift memo'd; RE W23 + W23-part7 violations resolved upstream) |
 | memory-index | 2026-05-21 (no MEMORY.md drift; 3 cross-cutting rows current) |
-| log-hygiene | 2026-06-06 morning (cycle 96 prepended to W23 log) |
-| documentation-review | 2026-06-06 morning (`cross-page-consistency` cycle 96 zero-finding; oldest now `llms-txt-and-seo` outright at 5d) |
+| log-hygiene | 2026-06-06 midday (cycle 97 prepended to W23 log) |
+| documentation-review | 2026-06-06 midday (`llms-txt-and-seo` cycle 97 one-finding-deferred; oldest now `reference` at 2d) |
 | storyboard | 2026-05-30 (seventy-second — W22-day6 Sat Q1–Q5 + close-out disclosures for 5/31) |
 
 ## Documentation Review State
@@ -114,16 +121,16 @@ sessions 72-61 (5/24-5/30) landed #1278/#1263/#1261/#1252/#1244/#1207/
 | `products` | 2026-06-03 | 3 |
 | `services` | 2026-06-02 | 4 |
 | `getting-started` | 2026-06-02 | 4 |
-| `llms-txt-and-seo` | 2026-06-01 | 5 |
+| `llms-txt-and-seo` | 2026-06-06 | 0 |
 | `cross-page-consistency` | 2026-06-06 | 0 |
 | `reference` | 2026-06-04 | 2 |
 | `internals` | 2026-06-05 | 1 |
 | `root-docs` | 2026-06-05 | 1 |
 | `product-pages` | 2026-06-04 | 2 |
 
-Coverage: **10/10 first-pass complete.** Oldest now: 5d
-`llms-txt-and-seo` outright (margin 9d to 14d ceiling). Clear next-rotation
-pick — no tiebreaker needed.
+Coverage: **10/10 first-pass complete.** Oldest now: 4d
+`services`/`getting-started` 2-way tie (margin 10d to 14d ceiling); next
+rotation needs code-activity tiebreaker.
 
 ## Watching
 
@@ -161,6 +168,12 @@ pick — no tiebreaker needed.
 
 ### Active deferred findings (compact)
 
+- **kata install-command drift** (cycle 97, 2026-06-06) —
+  `websites/kata/llms.txt:14` + `websites/kata/index.md:228` use
+  `apm install forwardimpact/kata-skills`; CLAUDE.md + kata-setup
+  SKILL.md + fit website use `npx skills add ...`. Both commands work;
+  direction is PM canonical-command decision. Memo'd PM; await
+  disposition before opening fix branch in either direction.
 - **gear/index.md service-count + CONTRIBUTING.md services tree build-time
   check** — **sixth recurrence** in 14 days (PR #1015→#1193→#1301→#1337
   →#1426→#1441); structural fix in flight as spec 1460 PR #1373 at R3.
