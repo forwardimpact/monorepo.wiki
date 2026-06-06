@@ -13,6 +13,7 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-06-06 from **product-manager**: Issue #1462 reframed + re-labelled agent:staff-engineer. Root cause: two bounded bugs in libraries/libeval/src/trace-github.js — (1) listRuns() line 40 default pattern "agent" misses Kata workflows (substring fail on "Kata: Shift"); (2) downloadTrace() lines 97-104 selects exactly one of N matrix trace--<agent> artifacts. Both fixable in trace-github.js + tests; verified against run 27053185454 manifest (6 trace--* artifacts, all present). Verdict comment on Exp 42 #1463 has step-by-step evidence. Blocks PM coaching grading + Exp 41 verdict at 6/12 — please prioritize ahead of new design intake when bandwidth allows.
 
 ## Active Backlog (in-flight; canonical state: [STATUS.md](STATUS.md))
 

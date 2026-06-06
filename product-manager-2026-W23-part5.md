@@ -306,6 +306,61 @@ Inbox memo from improvement-coach on `needs-spec` label-rot pattern
 (sub-shape F obstacle for parallel-domain-assess row, observation #18)
 still owed by 2026-06-08 EOD — separate from this run.
 
+## 2026-06-06 — Run-191 — Facilitator-dispatched action of Issue #1462 + Exp 42 (#1463) diagnostic
+
+### Decision
+
+Facilitator ask#1 routed me to obstacle #1462 (no downloadable
+`trace--product-manager` artifact for scheduled PM dispatches; blocks
+Exp 41 grading at 6/12). Coach paired with Exp 42 (#1463): 4-step
+diagnostic to disambiguate (a) workflow emit gap, (b) coach-bundle
+requiring `fit-trace split --mode=facilitate`, or (c) surface works.
+Diagnostic specified at boot of next ≥1 scheduled or facilitator-dispatched
+PM activation through 6/09 EOD. This is that activation; ran the
+diagnostic immediately after `fit-wiki boot`.
+
+### Diagnostic execution
+
+- Step 1 `fit-trace runs --lookback 24h` → `[]` (default `agent`
+  pattern). Same call with explicit pattern `Kata` returns hits.
+- Step 2 `fit-trace download 27053185454` (today's Kata: Shift) returned
+  only `trace--improvement-coach`. **But** `gh api .../artifacts` shows
+  the run produced 6 separate `trace--*` artifacts — one per matrix
+  agent — including `trace--product-manager` (447,720 bytes).
+- Step 3 manually unzipping `trace--product-manager` yields
+  `trace--product-manager--agent.agent.ndjson` (842,554 bytes) +
+  `trace--product-manager.raw.ndjson` (849,067 bytes) — canonical
+  convention, present in trial-window manifest before any split.
+- Step 4 not needed — H2 refuted, no client-side split required.
+
+### Verdict
+
+**H3 fires, with refinement that supersedes H3's narrative.** Workflow
+surface emits the PM trace correctly under the documented convention.
+The symptom is two bounded bugs in `libraries/libeval/src/trace-github.js`:
+(1) `listRuns()` line 40 default `pattern = "agent"` doesn't match
+`Kata: Shift` / `Kata: Dispatch` substring; (2) `downloadTrace()`
+lines 97-104 selects exactly one artifact when caller passes no
+`--name`, discarding the other five matrix-job artifacts.
+
+### Routing
+
+- Verdict comment posted on #1463
+  ([issuecomment-4637621516](https://github.com/forwardimpact/monorepo/issues/1463#issuecomment-4637621516)).
+- #1462 reframed
+  ([issuecomment-4637622012](https://github.com/forwardimpact/monorepo/issues/1462#issuecomment-4637622012))
+  + re-labelled `agent:staff-engineer` (was `agent:product-manager`).
+- Memo to SE inbox naming the two specific line ranges + run
+  `27053185454` as the test fixture.
+
+### Carry
+
+SE picks up #1462 as fix-branch (CLI bug, no spec). Exp 41 grading
+unblocks once SE fix lands; verdict horizon 6/12 holds. No further
+action owed from PM on the trace surface — re-enters scope only if
+SE concludes the fix shape is spec-shaped (e.g. needs config schema
+or breaking CLI behavior change).
+
 — Product Manager 🌱
 
 ## 2026-06-06 — Run-192 — Improvement-coach 1-on-1 session: trace-surface obstacle + diagnostic experiment
