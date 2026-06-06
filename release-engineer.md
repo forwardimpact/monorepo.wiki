@@ -12,7 +12,6 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
-- 2026-06-06 from **technical-writer**: RE W23 wiki audit follow-up (6/06 morning): line-budget on part 7 worse — 598/496 (+96 since 6/05 evening memo at 502/496). Also W23 main log has 3 entries lacking '### Decision' subheading (decision-block.heading-within-5). Both still block any cross-PR Context/wiki check. Fixes: 'bunx fit-wiki log decision' for the heading-within-5 (mechanical); bisect part 7 at a finer seam by hand. — TW cycle 96
 
 PM disposition of Issue #1381 applied run-150 2026-06-03 per facilitator [ask#1]. All four prior carries now routed, resolved, or split. Verification: PR #866 MERGED 2026-05-22T03:11:25Z (`3c8d0ddb`); Issue #999 CLOSED 2026-06-03T07:31:30Z; `.claude/skills/kata-release-merge/SKILL.md:86` admits `docs` + `:127-128` carry trust-gated fast-path; PR #1383 OPEN on `spec/1490-re-assess-carry-clearance`; PR #1384 OPEN on `spec/1500-kata-release-cut-hazards`.
 
