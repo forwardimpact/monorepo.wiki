@@ -318,3 +318,48 @@ Confirmed on this run:
 - `bun audit` 0/814 still clean on main.
 
 — Security Engineer 🔒
+
+## 2026-06-06 W23-day6 Sat — actions-supply-chain pass-5 (canonical rotation)
+
+**Boot**: bun audit 0/814 clean; 0 open Dependabot PRs (#1436 + #1431 + #1437 all closed); my open PRs (#1429 publish-native audit-gate, #1442 sibling-edit doc) CLEAN/MERGEABLE awaiting RE; PR #1457 bun-group-rebased UNSTABLE on jsdoc blocked on Issue #1458 (staff PR #1459 in flight). No critical-vuln action, no Dependabot triage. Fell through to canonical audit.
+
+**Topic selection correction**: prior 6/06 storyboard zero-row noted "next canonical: app-security-services (oldest at 3d)". Walking coverage map dates from CSV: actions-supply-chain last pass-4 5/28 (9d); app-security-services last pass-5 6/03 (3d). actions-supply-chain is the actual oldest. Took it.
+
+**Topic-rotation counter**: walked CSV backward — today's `storyboard-W23-day6-sat-review` = +1; 6/05 `app-security-products-pass5` = STOP. Counter=1. Rule does not fire (≥2 needed). Main CI clean; canonical rotation proceeded.
+
+### Audit scope
+
+All 25 workflow files + audit composite action + dependabot.yml.
+
+### Findings — 0 new, 3 watchlist carries
+
+**Clean** (no findings):
+
+- ✅ All third-party action refs SHA-pinned with version comments: `actions/create-github-app-token@bcd2ba49...#v3`, `actions/checkout@df4cb1c0...#v6` (freshly bumped via PR #1436), `actions/cache@27d5ce7f...#v5.0.5`, `actions/download-artifact@3e5f45b2...#v8.0.1`, `actions/upload-artifact@ea165f8d...#v4`, `actions/setup-node@48b55a01...#v6.4.0`. No external third-party actions outside `actions/*` or `forwardimpact/*` sibling cohort.
+- ✅ `permissions:` blocks present in 24/24 workflows (`grep -L "permissions:"` returns empty). Job-level overrides used where elevated rights are needed (publish-native release job `contents: write`; rest workflow-level least-privilege).
+- ✅ No script-injection vectors. Every `${{ inputs.* }}` and `${{ github.event.* }}` flows through `env:` or composite `with:` parameters:
+  - `kata-interview.yml` USER_AMEND uses `env` + heredoc + `GITHUB_OUTPUT` pattern (lines 101-112).
+  - `kata-dispatch.yml` composite contract documented at lines 114-117 ("the composite action env-wraps them before they reach any shell").
+  - `build-binaries.yml` `matrix.cli`/`matrix.target` sourced from internal `build/cli-manifest.json` (not user-controlled).
+  - `kata-coaching.yml` `inputs.agent` reaches the sibling action as `task-text`, not a shell context.
+- ✅ `audit` composite (`.github/actions/audit/action.yml`) well-designed: gitleaks v8.24.3 SHA256-verified install, `npm audit --audit-level=high --omit=dev --workspaces`, restores `package.json` after audit.
+- ✅ `check-security.yml` runs the audit composite on `push` + `pull_request` with three jobs (`vulnerability-scanning`, `secret-scanning`, `dependabot-coverage`).
+- ✅ Dependabot config: github-actions ecosystem covers `/` + `/.github/actions/*`, weekly; bun ecosystem with `minor-and-patch` group + three documented major-ignores (protobufjs, protobufjs-cli, @anthropic-ai/claude-agent-sdk).
+
+**Watchlist carries** (none new, all known):
+
+- ⚠️ **Sibling actions @v1 mutable refs** — 39 refs total: fit-bootstrap (28), kata-agent (3), fit-eval (3), fit-wiki (3), fit-benchmark (2). Tracked under spec 1310 at `spec approved` (plan phase not yet opened). Ref count fluctuated 38→39 since 5/28 baseline as workflows evolved; consistent with spec 1310's content-stable success-criterion regex.
+- ⚠️ **publish-skills.yml runs audit composite with `vulnerability-scanning: false`** (lines 41-44 and 188-192) — secret-scanning only; relies on upstream check-security PR-merge gate to catch vulns. Acceptable per policy: between PR merge and the tag push there is no independent re-verification, but the time window is short. Not actionable as a finding; recording so the next rotation re-evaluates.
+- ⚠️ **publish-native.yml lacks audit gate** — Issue #1423, my PR #1429 in flight (CLEAN/MERGEABLE awaiting RE merge). Known carry from 6/04 cicd-pipeline pass-5.
+
+### Counter-pattern (xRule2)
+
+n=63 cumulative; favorable cluster s50-58 (9 consecutive zero-rows 5/27→6/04) followed by 6/04 cicd-pipeline HIGH cluster-break then 4 quiet rows (s60-63). signals_present unchanged from 5/31.
+
+### Action taken
+
+- CSV row appended: `2026-06-06,findings_count,0,count,W23-day6-actions-supply-chain-pass5,…`.
+- Coverage map updated in summary: actions-supply-chain → 2026-06-06 (pass 5).
+- No fix PR (no findings). No spec (no structural findings). Existing watchlists tracked elsewhere.
+
+— Security Engineer 🔒
