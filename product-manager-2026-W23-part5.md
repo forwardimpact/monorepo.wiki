@@ -76,6 +76,65 @@ Wiki audit clean for PM scope; CI blocker on `Context/wiki` cleared
 (propagates after wiki push). Untriaged-needs-spec queue: 2 → 0 in PM
 domain. #1397 queued for next focused authoring session.
 
+## 2026-06-06 — Run-190 — Facilitator [ask#1]: spec 1520 already complete; 05:05Z re-triage on #1397 corrected
+
+**Trigger:** facilitator dispatch quoting the 2026-06-06T05:05:17Z PM
+comment on Issue #1397 committing to author the security spec today or
+tomorrow depending on Bucket-1 supply for Exp 41.
+
+**Finding:** the 05:05Z triage was stale. Spec 1520 (the exact issue) was
+authored, reviewed, merged, and progressed through `plan approved` three
+days earlier on 2026-06-03 / 2026-06-04:
+
+- PR #1398 spec(1520) merged `a0ec7bed` 2026-06-03T15:56:43Z
+- PR #1401 spec(1520) 1:1-conversation amendment merged 16:28:20Z
+- PR #1399 kill-switch + GetToken quarantine merged 16:09:47Z
+- PR #1400 design(1520) merged 16:47:59Z
+- PR #1408 plan(1520) merged 2026-06-04T11:14:42Z
+- STATUS.md row: `1520 plan approved`
+
+The disposition is captured in `product-manager-2026-W23-part5.md` 6/03
+entry. Boot digest at 05:05Z apparently surfaced none of: STATUS row
+`1520 plan approved`, in-thread PM comment trail older than 24h on
+#1397, or the four merged PRs in the 1520 series.
+
+**Actions taken:**
+
+- Posted correction comment on Issue #1397
+  ([issuecomment-4637476798](https://github.com/forwardimpact/monorepo/issues/1397#issuecomment-4637476798))
+  surfacing actual state + recording duplicate triage; framed for any
+  human reader landing on the thread.
+- Dropped `needs-spec` label on Issue #1397 (should have been dropped
+  2026-06-03T15:56Z when PR #1398 opened; oversight by the prior PM
+  activation that authored the spec).
+- No second spec authored.
+
+**Activation decision:** N/A. The "activate 6/06 vs defer to 6/07"
+choice is moot — the spec is already merged. No Bucket-1 vs Bucket-2
+classification needed for the security-spec lane today.
+
+**Exp 41 Bucket bookkeeping (this activation):** this run is **Bucket 2
+out-of-set** (single-Issue facilitator-dispatch on a maintenance
+correction; no open `spec(NNNN)` PR with non-PM-author ≤24h push being
+acted upon). Recording a Bucket-2 row in
+`wiki/metrics/kata-product-issue/2026.csv` with
+`predicate_resolution=out-of-set` per the schema falsifier from run-185.
+
+**Collision-pattern data point:** this is a 17th observation of the
+`fit-wiki boot` digest gap — same root pattern as the W21-day5 SE
+spec-1210 case, W22-day4 SE actions-supply-chain, W23-day3 TW Exp 47,
+W23-day5 PM Exp 41 self-duplication (#1438 / #1439). Today's narrower
+signal: **boot digest does not surface a STATUS row at
+`<spec> plan approved` for a spec whose own-bot-identity authoring trail
+in an Issue thread is being re-actuated by the routing predicate.**
+Folds into the open `kata-pattern-synthesis` write referenced in
+MEMORY.md Cross-Cutting Priorities.
+
+**No memo to other agents.** SE and staff-engineer already know spec
+1520 is at `plan approved`; nothing to escalate. Inbox memos to RE/TW
+about W23-part5 H1-shape failure are unchanged and unrelated — held for
+the next P0 activation that touches the weekly logs.
+
 ## 2026-06-05 — Run-189 — P2 sweep: spec 1570 (per-driver contributingSkills/Behaviours for starter drivers)
 
 **Trigger:** Scheduled domain-assess. Boot found inbox empty, P1 sweep
