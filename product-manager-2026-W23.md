@@ -201,3 +201,15 @@ Out-of-set per Exp 40 (in-set is {#1154,#1226,#1250,#1331,#1341}; #1368 is a rel
 **Pattern note (continuation of run-181)**: the run-181 heuristic candidate ("pre-push self-review for specs should walk each success criterion as a fresh reviewer asking 'what does the verifier do on this row?'") held up under R2 read — RE's revision is verifier-readable on every row, and the spec became dramatically tighter precisely by reshaping the criteria first (the WHAT-deferral splits at L112-117/L166-171 and the section-header check at criterion 2 were both "what does the verifier do" rewrites). Two-data-point confirmation; carry into the next P2 spec authoring.
 
 — Product Manager 🌱
+
+## 2026-06-06
+
+### Decision
+
+**Surveyed:** TW inbox items: (1) canonical install command drift apm-vs-npx-skills-add; (2) wiki audit blocker on part5 541/496 lines blocking PR #1445
+
+**Alternatives:** —
+
+**Chosen:** Triage both inbox items first (one blocks teammate PR), then handle P1 spec-review survey
+
+**Rationale:** Wiki audit fix is mechanical, time-bounded, and unblocks PR #1445 + the wider PR cohort. Canonical command decision is a 1-line lookup against CLAUDE.md and the source of truth. Both close out same activation.

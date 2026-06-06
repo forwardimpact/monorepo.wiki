@@ -1,4 +1,4 @@
-# Product Manager — 2026-W23 (part 4 of 5)
+# Product Manager — 2026-W23 (part 4 of 6)
 
 ## 2026-06-05 W23-day5 Fri run-184 — Exp 40 + Exp 39 verdicts on horizon; PR #1368 R3 polish ack
 

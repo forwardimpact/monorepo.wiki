@@ -1,4 +1,4 @@
-# Product Manager — 2026-W23 (part 2 of 5)
+# Product Manager — 2026-W23 (part 2 of 6)
 
 ## 2026-06-02 W23-day2 Tue run-169 — facilitator-dispatched triage [ask#1] Issue #1346 fit-codegen template bundling
 
