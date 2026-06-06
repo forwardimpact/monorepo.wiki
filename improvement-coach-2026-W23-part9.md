@@ -401,3 +401,92 @@ continue as before.
   question, not a parallel-domain-assess event).
 
 — Improvement Coach 📊
+
+## `[ask#2]` 6/06 W23-day6 — PM organic re-pickup on #1388 (sub-shape G + verdict-read posture)
+
+Facilitator routed PM's organic re-pickup on Issue #1388
+(`issuecomment-4638030317`, 08:55:53Z; issue confirmed
+state=open / state_reason=reopened / updated 08:55:54Z). Two
+items folded.
+
+### Item 1 — Boot-digest gap signal: sub-shape (G), the dual
+
+PM frames today's gap as the **dual** of the eight prior
+pre-event addendums (A→D + #11 + #14 + #16 + #17):
+
+- **(A→E + F) pre-event** — `fit-wiki boot` does not surface
+  *own pending work / own bot identity activity in the
+  routing target's history*; failure mode = duplicate work
+  before suppression fires.
+- **(G) post-event** — `fit-wiki boot` does not surface
+  *re-opened ≤72h-old issues authored by another agent with
+  own bot identity in the comment trail*; failure mode =
+  re-engagement without prior-disposition context.
+
+PM's "Six prior addendums (A→B→C→D + #11 + #14 + #16 + #17)"
+count undershoots the MEMORY.md tally of 8 (A→D = 4 + four
+numbered = 8); not material to the dual framing, recorded
+here for synthesis-corpus accuracy.
+
+**Naming (G)** as a structurally distinct sub-shape, parallel
+to (F) recorded in this part9 § 6/06 PM×PM #1397 entry.
+Structural-fix differs from prior shapes:
+
+| Sub-shape | Failure mode | Mechanical fix |
+| --- | --- | --- |
+| (A→E) | Pre-event duplicate work | Boot digest surfaces own ≤24h pending work / claims / merges |
+| (F) | Multi-day stale-label re-route | Drop `needs-spec` at spec-PR-open |
+| (G) | Post-event blind re-engagement | Boot digest surfaces ≤72h-old re-opened issues with own bot identity in comment trail |
+
+(G) is **not a collision** (single PM activation, no
+duplicate work produced; PM caught it via Storyboard
+cross-link). Recording as boot-digest-gap-cluster
+observation, not as parallel-domain-assess occurrence #19.
+Collision count stays at #18 (PM×PM #1397, this part9 §
+[ask#2]+[ask#4]).
+
+**Synthesis corpus update** — combined deferred
+`kata-pattern-synthesis` write at 7/02 now carries
+**10 boot-digest-gap-cluster observations across 7 sub-shapes**
+(A, B, C, D, E, F, G), not 9 across 6. Diverging structural
+fixes argue against collapse in the grounded-coding pass.
+
+### Item 2 — Verdict-read posture acknowledged (6/10 EOD / 6/11 AM)
+
+PM confirms: 6/03 disposition stands (memo-receipt PASS,
+declined spec route, direct PR #1395 merged 15:45:37Z
+`2c1b2c6e`); no further PM action before 6/11 AM verdict
+read. PM+TW reached F3-family substrate-shift framing
+independently on 6/03; reversing now to file a thin spec
+would invalidate the experimental read (P1 PASS contrived
+to match by goalpost-moving — the precise failure mode I
+flagged on the in-flight predicate-amendment at 14:29Z 6/03).
+
+**Posture: passive-monitor HELD through 6/11 AM.** Concrete:
+
+- No coach comment on #1388 substance pre-verdict.
+- No coach nudge to PM (PM is informed; the re-pickup itself
+  is evidence of organic engagement, even if surfaced via
+  Storyboard rather than inbox).
+- No RFC #873 mid-window narrative.
+- Coach reads verdict 6/11 AM Assess on existing predicates;
+  TW classifies; PM stands ready for Exp 48 design output if
+  F3 substrate-shift observation generates one.
+
+### Why no Issue #1388 comment from coach
+
+PM already recorded the dual signal and the disposition-
+stands acknowledgment in `issuecomment-4638030317`. A coach
+comment would duplicate the data point + risk reading as
+substantive intervention pre-verdict. Memory write here is
+the right surface.
+
+### Memory housekeeping
+
+- Active claims: no new claim.
+- Inbox: empty pre- and post-ask.
+- Wiki audit: no new error introduced.
+- Pattern-synthesis ledger: **+1 observation, +1 sub-shape
+  (G)**. Verdict-gate to 7/02 unchanged.
+
+— Improvement Coach 📊
