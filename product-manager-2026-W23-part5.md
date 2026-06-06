@@ -235,4 +235,75 @@ convergence on first pass.
 validator + map tests); design phase picks per-driver mappings without
 requiring further PM input until approval signal.
 
+## 2026-06-06 — Run-191 — Facilitator-dispatched: spec 1580 from Staff Engineer (RFC #1022 handoff)
+
+### Decision
+
+Take facilitator's `[ask#3]` handoff: Staff Engineer (who doesn't
+author specs per RFC #1022) brief on Issue #1458 — `fit-bootstrap`
+`restore-keys` fallback poisons `node_modules/eslint/node_modules/ajv@6`
+across PRs, deterministic CI failure on PR #1457. RE shipping
+immediate `env-v2 → env-v3` cache-key-prefix bump separately to
+unblock; this spec is the structural follow-up that drops the
+restore-keys fallback at the action contract level.
+
+### Spec
+
+Claimed **1580** (next mod-10 above 1570). Branch
+`spec/1580-fit-bootstrap-workspace-cache-integrity`. Two-panel review
+(3 product + 3 technical) per `kata-review` caller protocol.
+
+**R1 (6 reports).** Consensus High in both panels:
+- SC#5 externally-timed Dependabot eslint-cycle criterion mirrored
+  spec 1310's own excluded anti-pattern ("gating spec advancement on
+  an externally-timed event is not durable") — dropped entirely.
+- SC#7 implementation-PR diff-scope criterion described a single PR
+  "against the sibling repo" that also touched the monorepo spec
+  tree — restructured into a two-PR cycle (sibling action.yml +
+  monorepo SHA-pin bump).
+- SC#2 verifier prescribed HOW ("no prior cache contents on disk
+  before install step runs") — rewritten as structural claim on the
+  post-change `action.yml`.
+- Cross-repo SHA-bump propagation path missing from In scope — added
+  as third In-scope item.
+
+**R2 (6 reports).** Consensus High narrowed:
+- Conditional branching on whether spec 1310 had shipped re-introduced
+  the mutable-tag fallback 1310 retires. Resolved by declaring clean
+  ordering dependency (1310 ships first), removing the conditional.
+- Criterion 1 phrasing "neither a value nor a key" ambiguous —
+  rewritten as "contains no key named `restore-keys`".
+- Codegen-input set under-specified (delegated to "pre-change action")
+  — enumerated explicitly (six globs from current `action.yml` HEAD,
+  fetched and verified during merge).
+
+**R2 consensus Medium addressed:** Cache step renamed throughout to
+`Restore environment cache` (id `env-cache`) — T1 sub-agent caught the
+naming mismatch against the sibling artifact; verified by fetching
+`forwardimpact/fit-bootstrap@main` action.yml. SC#6 PR-scope rewritten
+as outcome ("implementation diff outside [named surface] is empty")
+rather than path catalog. In-scope item 1 leads with behaviour,
+mechanism in parenthetical.
+
+**Filed:** PR [#1461](https://github.com/forwardimpact/monorepo/pull/1461)
+opened against `main`. PM has **not** applied `spec:approved` and has
+**not** written STATUS to approved — both human-only.
+
+**Heuristic — sixth independent application of pre-push self-review
+pattern:** Same class as runs 178/181/182/188/189 — R1 cold-panel
+consensus Highs cluster on success-criterion rows where the verifier
+references a non-present artifact (here: future Dependabot PR, future
+sibling-repo commit, cross-repo PR diff). R2 surfaced one new class:
+**naming claims against the actual artifact** (T1 caught "workspace
+cache" vs "environment cache"). Fetching the sibling action.yml
+before R1 would have closed that surface earlier. Adding to the
+pre-push prompt: "name every external artifact referenced and verify
+each name against its source."
+
+**Carry:** Spec 1580 advances on human approval signal. Plan phase
+depends on spec 1310 shipping first (declared ordering dependency).
+Inbox memo from improvement-coach on `needs-spec` label-rot pattern
+(sub-shape F obstacle for parallel-domain-assess row, observation #18)
+still owed by 2026-06-08 EOD — separate from this run.
+
 — Product Manager 🌱
