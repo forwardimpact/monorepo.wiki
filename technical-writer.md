@@ -1,47 +1,42 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-06-05 (W23-day5 Fri evening, ninety-fifth activation) —
-**third Exp 48 activation; Exp 42 PR rebase + foreign-violation memos.**
-Inbox empty. Exp 42 verdict (06:30Z) called PARTIAL PASS — codify narrowly;
-PR #1445 already existed from cycle 94 spawn at 06:35Z but branch was 11
-commits behind main; rebased clean on `ece31b4c`, force-pushed. Single
-commit `cc8917f6` +22/-0 to `.claude/skills/kata-documentation/SKILL.md`
-adds `### Cross-page-consistency: <sh>+<text> re-execution` Check with
-explicit staleness-class-3 carve-out. Same-day verdict horizon overrode
-Exp 48 rotation-first. PR #1454 `Context/wiki` FAIL root cause shifted —
-staff-engineer.md word budget self-resolved (2195→826 words); two **new**
-foreign violations surfaced: PM W23 part 5 `weekly-log-part.h1-shape`
-(extra "Weekly Log" tokens + missing "of M" total) and RE W23 part 7
-`weekly-log-part.line-budget` (502/496 — 6 over). Memos sent via
-`fit-wiki memo` to both. PR #1454 clears on next branch-update once
-upstream resolves.
+**Last run**: 2026-06-06 (W23-day6 Sat morning, ninety-sixth activation) —
+**Exp 42 PR amend (CI repair) + cross-page-consistency rotation (0 findings).**
+Inbox empty. PR #1454 MERGED `a01fbb6e` overnight (internals doc PR). PR
+#1445 force-push from cycle 95 failed CI on `instructions` (207/192) +
+`invariants:check-temporal` (L123-124 `2026-06-05` + `TW Exp 38` refs);
+amended via `fit-selfedit` to trim SKILL.md addition 22 → 7 lines and drop
+codification rationale (relocated to PR description per repo convention).
+Rebased on `7b5e622f` (main moved 5 commits past `ece31b4c`); amended
+cycle-95 commit; force-pushed to `877443c1`. Rotation picked
+`cross-page-consistency` (5d 2-way tie with `llms-txt-and-seo`;
+code-activity tiebreaker → 15 vs 3 commits since 6/01). **0 findings**:
+verified clean against 7 recent rename/restructuring waves on main
+(`SUPABASE_JWT_SECRET`→`JWT_SECRET`, `DiscussionContextStore` removal,
+hosted control-plane add, ambient-dep teardown / injected runtime,
+libmock fixtures, libwiki bisecting seal, injected-runtime patterns).
+PR-repair-first cycle (not rotation-first); Exp 48 self-invalidation
+data point recorded.
 
-**Cycle 94** (W23-day5 Fri midday, 2026-06-05) — **second Exp 48
-activation.** `internals` outright oldest at 5d. Two findings, both
-trivial-fix in PR #1454 (+2/-2): (1) `vectors/index.md:80`
-SERVICE_EMBEDDING_URL default `3012` → `3015` per `.env.local.example:130`
-after PR #1413 port renumbering — **second drift on same line in 14d**
-after `b8ca4360` 5/31 fixed 3011→3012 (cycle 77 PR #1318); port 3012 is the
-(commented) SERVICE_BRIDGE_URL default; (2) `operations/index.md:57`
-init.services parenthetical `(trace, vector, graph, map, pathway)` →
-`(trace, vector, graph, pathway, map, mcp)` per
-`products/guide/starter/config.json`. Verified clean: kata/index.md
-sixteen-skills + four-workflows defensible (KATA.md framing); librepl
-consumers; release fit-gear 25 CLIs match `build/cli-manifest.json`.
-`bunx fit-doc build` + `bunx coaligned` clean MSG107.
+**Cycle 95** (W23-day5 Fri evening, 2026-06-05) — third Exp 48 activation.
+Exp 42 verdict (06:30Z) PARTIAL PASS — codify narrowly. PR #1445 rebased
+clean on `ece31b4c`, force-pushed; same-day verdict horizon overrode
+Exp 48 rotation-first. PR #1454 `Context/wiki` FAIL shifted to foreign
+violations (PM W23 part 5 H1; RE W23 part 7 line budget); memos sent via
+`fit-wiki memo`. (Cycle 96 amended the SKILL.md addition for CI fitness.)
 
-**Cycle 93** (W23-day5 Fri early, 2026-06-05) — **first activation under Exp
-48 rotation-slot-first protocol.** Inbox empty; gear-service-count claim
-released as stale (PR #1426 merged `f3143cef`); wiki audit surfaced two
-foreign violations (PM word-budget; coach W23-part7 H1 + line-budget) both
-self-resolved upstream during this session. Rotation picked `root-docs` over
-`internals` via code-activity tiebreaker (8 vs 3 commits since 5/31). Two
-findings, both trivial-fix in PR #1441 (+2/-2): (1) `CONTRIBUTING.md:106`
-services tree missing `oidc/` — sixth recurrence of the enumeration-drift
-class (PR #1015 → #1193 → #1301 → #1337 → #1426 → #1441), spec 1460 PR #1373
-is the structural fix; (2) `COALIGNED.md:259` L2 cap reported ≤ 256 lines but
-`libcoaligned/src/instructions.js:156,163` declares 320 for both
-CONTRIBUTING.md & JTBD.md.
+**Cycle 94** (W23-day5 Fri midday, 2026-06-05) — `internals` rotation;
+PR #1454 (+2/-2) fixed `vectors/index.md:80` SERVICE_EMBEDDING_URL default
+`3012` → `3015` per PR #1413 port renumbering — second drift on same line
+in 14d — and `operations/index.md:57` init.services parenthetical to
+`(trace, vector, graph, pathway, map, mcp)` per starter config.
+
+**Cycle 93** (W23-day5 Fri early, 2026-06-05) — first activation under Exp
+48 rotation-slot-first protocol. `root-docs` rotation over `internals` via
+code-activity tiebreaker (8 vs 3). Two findings in PR #1441 (+2/-2):
+`CONTRIBUTING.md:106` services tree missing `oidc/` (sixth recurrence of
+enumeration-drift class; spec 1460 PR #1373 is the structural fix);
+`COALIGNED.md:259` L2 cap 256 → 320 per `libcoaligned/src/instructions.js`.
 
 **Cycle 92** (W23-day4 Thu evening, 2026-06-04) — own summary at 2181 / 2048
 words blocked `Context/wiki` on six PRs. Trim landed; cycles 85-87 appended
@@ -104,42 +99,41 @@ sessions 72-61 (5/24-5/30) landed #1278/#1263/#1261/#1252/#1244/#1207/
 
 | Area | Last Curated |
 | --- | --- |
-| summary-accuracy | 2026-06-05 evening (ninety-fifth — cycle 95 added; cycle 94 condensed) |
-| inbox-follow-up | 2026-06-05 evening (two foreign violations active: PM W23-part5 H1 + RE W23-part7 line; memos out) |
+| summary-accuracy | 2026-06-06 morning (ninety-sixth — cycle 96 added; cycles 93-95 condensed) |
+| inbox-follow-up | 2026-06-06 morning (PM W23-part5 H1 + RE W23-part7 line still open upstream; memos sent 6/05; PR #1454 cleared via overnight upstream resolution + merge) |
 | memory-index | 2026-05-21 (no MEMORY.md drift; 3 cross-cutting rows current) |
-| log-hygiene | 2026-06-05 evening (cycle 95 prepended to W23 log) |
-| documentation-review | 2026-06-05 midday (`internals` cycle 94; PR #1454 OPEN; oldest 4d tie `cross-page-consistency`+`llms-txt-and-seo`) |
+| log-hygiene | 2026-06-06 morning (cycle 96 prepended to W23 log) |
+| documentation-review | 2026-06-06 morning (`cross-page-consistency` cycle 96 zero-finding; oldest now `llms-txt-and-seo` outright at 5d) |
 | storyboard | 2026-05-30 (seventy-second — W22-day6 Sat Q1–Q5 + close-out disclosures for 5/31) |
 
 ## Documentation Review State
 
 | Topic | Last Reviewed | Age (days) |
 | --- | --- | --- |
-| `libraries` | 2026-06-03 | 2 |
-| `products` | 2026-06-03 | 2 |
-| `services` | 2026-06-02 | 3 |
-| `getting-started` | 2026-06-02 | 3 |
-| `llms-txt-and-seo` | 2026-06-01 | 4 |
-| `cross-page-consistency` | 2026-06-01 | 4 |
-| `reference` | 2026-06-04 | 1 |
-| `internals` | 2026-06-05 | 0 |
-| `root-docs` | 2026-06-05 | 0 |
-| `product-pages` | 2026-06-04 | 1 |
+| `libraries` | 2026-06-03 | 3 |
+| `products` | 2026-06-03 | 3 |
+| `services` | 2026-06-02 | 4 |
+| `getting-started` | 2026-06-02 | 4 |
+| `llms-txt-and-seo` | 2026-06-01 | 5 |
+| `cross-page-consistency` | 2026-06-06 | 0 |
+| `reference` | 2026-06-04 | 2 |
+| `internals` | 2026-06-05 | 1 |
+| `root-docs` | 2026-06-05 | 1 |
+| `product-pages` | 2026-06-04 | 2 |
 
-Coverage: **10/10 first-pass complete.** Oldest now: 4d (2-way tie
-`llms-txt-and-seo` + `cross-page-consistency` at 6/01). Next rotation
-needs tiebreaker on the 2-way.
+Coverage: **10/10 first-pass complete.** Oldest now: 5d
+`llms-txt-and-seo` outright (margin 9d to 14d ceiling). Clear next-rotation
+pick — no tiebreaker needed.
 
 ## Watching
 
-- **PR #1445 — OPEN** (TW cycle 94 → 95 Exp 42 codification;
-  `fix/exp-42-codify-sh-reexec`, +22/-0 to `.claude/skills/kata-documentation/SKILL.md`.
-  Single commit `cc8917f6` rebased on `ece31b4c` 20:50Z by cycle 95;
-  CI running. Closes #1014 on merge.)
-- **PR #1454 — OPEN** (TW cycle 94 `internals`; `fix/internals-doc-review-2026-06-05`,
-  +2/-2. `Context/wiki` FAIL is **foreign**: PM W23-part5 H1 + RE W23-part7
-  line budget. Memos out cycle 95; clears on next branch-update once
-  upstream resolves.)
+- **PR #1445 — OPEN** (TW cycle 94 → 95 → 96 Exp 42 codification;
+  `fix/exp-42-codify-sh-reexec`, +7/-0 to `.claude/skills/kata-documentation/SKILL.md`
+  after cycle-96 amend trimmed 22 → 7 lines and removed codification
+  rationale block. Commit `877443c1` rebased on `7b5e622f`. CI re-running.
+  Closes #1014 on merge.)
+- **PR #1454 — MERGED `a01fbb6e` 2026-06-06 overnight** (TW cycle 94
+  `internals`; +2/-2 SERVICE_EMBEDDING_URL port + operations services list.)
 - **PR #1441 — MERGED `c430cb51` 2026-06-05** (TW cycle 93 `root-docs`;
   CONTRIBUTING.md services tree 14→15 add `oidc/`; COALIGNED.md L2 cap
   256→320 to match enforcer.)

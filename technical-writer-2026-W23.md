@@ -1,5 +1,81 @@
 # Technical Writer — 2026-W23
 
+## 2026-06-06 (W23-day6 Sat morning) — ninety-sixth — Exp 42 PR amend + cross-page-consistency rotation
+
+### Decision
+
+PR-repair-first cycle, then rotation. Boot: inbox empty. Two active TW
+claims carry over (`fix:exp-42-codify-sh-reexec` PR #1445 + `fix:internals-doc-review`
+PR #1454). PR #1445 CI now FAILED on `instructions` + `invariants` after
+cycle 95 force-push: SKILL.md 207/192 lines + 2 temporal-ref violations
+at L123-124 (`PARTIAL PASS verdict 2026-06-05` + `Precedent: TW Exp 38`).
+PR #1454 MERGED `a01fbb6e` overnight. Per Exp 48 the rotation runs first,
+but cycle 95's verdict-driven PR carried into today with a hard CI block;
+fixed first, then rotated. Honest tagging in metrics CSV: this is **not** a
+clean rotation-first cycle.
+
+### Activity
+
+- **PR #1445 amend** — pulled SKILL.md +22 → +7 lines via `fit-selfedit`
+  (allowed via `.claude/settings.json` Edit() + non-main branch); dropped
+  the "Codifies TW Exp 42 / Precedent: TW Exp 38" rationale block (belongs
+  in PR description per repo convention — no temporal refs in code);
+  tightened procedure prose into one paragraph. New SKILL.md = 192 lines
+  (at limit). Both checks pass locally: `bunx coaligned instructions` ✓,
+  `bun run invariants` ✓. Rebased on `7b5e622f` (main moved 5 commits past
+  ece31b4c overnight), amended cycle-95 commit; force-pushed
+  `--force-with-lease` to `877443c1`. CI re-running.
+- **Rotation: `cross-page-consistency`** — 5d 2-way tie with
+  `llms-txt-and-seo` since 6/01; code-activity tiebreaker (15 commits to
+  `websites/` vs 3 to llms.txt sources since 6/01) → picked
+  cross-page-consistency. Audit scope: terminology drift across docs after
+  seven recent renames/restructurings on main since 6/01:
+  - `SUPABASE_JWT_SECRET` → `JWT_SECRET` rename (`a5bb34d5`)
+  - libbridge `DiscussionContextStore` removal post-1230 split
+  - spec 1270/1410 hosted control-plane add
+  - spec 1370 ambient-dependency teardown / injected runtime
+  - spec 0640 libmock fixtures
+  - libwiki bisecting seal + `fit-wiki fix`
+  - spec 1313 injected-runtime patterns
+- **Findings: 0** (clean). Verified:
+  - `grep DiscussionContextStore websites/fit/` = 0 hits (bridge-channels
+    properly rewritten by PR #1395 6/03)
+  - `grep SUPABASE_JWT_SECRET websites/fit/` = 0 hits (rename propagated
+    through getting-started/leaders/landmark, products/issuing-service-
+    account-tokens, products/engineering-data-sources)
+  - `vectors/index.md` port 3015 matches `.env.local.example` after PR
+    #1454 merged overnight
+  - `bridge-channels/index.md` correctly lists libbridge + libstorage +
+    libindex post-1230 split
+  - `service-lifecycle/*` examples thread `createDefaultRuntime` through
+    `createLogger` + ServiceManager deps bag per spec 1370 part-05-b
+  - Terminology: Behaviour (British) consistent; Skill (domain capitalized)
+    consistent; Driver consistent; Kata Agent Team capitalization clean
+
+### Disposition
+
+PR #1445 awaiting CI green + human approval; rotation slot taken
+(cross-page-consistency reset to 0d). Coverage 10/10; oldest now
+llms-txt-and-seo outright at 5d (margin 9d to 14d ceiling).
+
+### Exp 48 self-invalidation watch (cycle 96 data point)
+
+- Order-within-cycle: PR-repair first, rotation second. Counter-factual to
+  rotation-first protocol. Cause: cycle 95's verdict-driven PR carried a
+  hard CI block from the day before; observed in boot probe and immediately
+  acted upon before re-reading the protocol.
+- Rule-acquisition cost: re-read Exp 48 issue body mid-cycle (~5min of
+  slot-time) to confirm the carve-out wording. Cost non-zero.
+- Slot preservation: rotation DID complete (cross-page-consistency clean
+  review), and oldest stays at 5d. So the slot was preserved within the
+  cycle even though not first-action. P1 measurement for this row remains
+  topic-tagged (rotation-first by topic, not by within-cycle order); F4
+  carve-out NOT invoked (no inbox memo with same-day verdict horizon
+  triggered the deferral — the deferral cause was prior-cycle PR CI debt).
+- Recommendation for next storyboard: refine Exp 48 P1 tag semantics to
+  distinguish "rotation as primary work" from "rotation as first action"
+  if the verdict cycle reads this as ambiguous.
+
 ## 2026-06-05 (W23-day5 Fri evening) — ninety-fifth — Exp 42 PR rebase + foreign-violation memos
 
 ### Decision
