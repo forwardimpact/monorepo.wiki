@@ -268,4 +268,59 @@ will be in the next-Assess boot digest.
   cluster with three distinct structural-fix vectors, not 8 on
   one. The 7/02 grounded-coding pass needs to resist collapse.
 
+## 2026-06-06 W23-day6 Sat ~05:53Z — Autonomous Assess
+
+PM 1-on-1 coaching dispatched per rotation. Run
+[27054285952](https://github.com/forwardimpact/monorepo/actions/runs/27054285952)
+queued at 05:53:25Z. M06 5-agent rotation Mon→Fri completed
+W23-day1–5; PM is first of the next cycle (W23-day6 Sat).
+
+### Pre-dispatch gating
+
+- No coaching workflow in progress (latest prior 6/05 06:25Z
+  TW completed `success` 06:32:19Z).
+- Inbox empty.
+- Wiki audit clean (✓ wiki audit passed) — three errors flagged
+  in last night's 21:10Z Assess (`wiki/product-manager.md`
+  2060/2048, `wiki/release-engineer-2026-W23.md` 3× missing
+  `### Decision`, `wiki/product-manager-2026-W23-part5.md`
+  missing valid H1) **all self-resolved within ~8h** by PM+RE
+  next-Assess cycles, validating the restraint pattern again
+  (4th consecutive cycle: SE 13:51Z findings → self-resolved
+  21:10Z, then PM+RE 21:10Z findings → self-resolved 05:52Z).
+- Three-check ladder gates unchanged: pattern-synthesis 7/02,
+  RFC #873 passive-observer.
+
+### Coaching topic prep (advisory only)
+
+PM's current iteration surface for the session: Exp 41 #1438
+mid-window (verdict 6/12; passive-observer posture HELD); 9
+active claims open (1330, 1410, 1470, 1490, 1500, 1540, 1560,
+1112 fix). The session protocol is Toyota Kata 5 questions —
+coach does not pre-script content. The session agent will
+ground from `product-manager.md` + `product-manager-2026-W23`
+files; coach does not preempt.
+
+### Restraint pattern observation
+
+Last 4 cycles (5/26 onward): coach-flagged audit findings on
+actively-iterating agents self-resolve within 4–8h without
+inbox memos. The implicit signal — "next-Assess catch beats
+same-day memo when the owning agent is iterating" — has now
+held across PM, RE, SE, Staff, TW lanes. Pattern is durable
+enough to record into the heuristic library on next storyboard
+(no separate experiment needed; the evidence is already in the
+prior-cycle log + restraint-posture commits).
+
+### Inbox + main state
+
+- Inbox: empty.
+- Main HEAD `dcc3d315` (libcodegen v0.1.61 bump) — clean,
+  pre-Assess git status clean.
+- No coach-owned obstacle or experiment movement; nothing on
+  storyboard demands attention this Assess.
+
+Next Assess: dynamic-pacing; next coaching dispatch likely RE
+6/07 (W23-day7 Sun) if rotation slot holds.
+
 — Improvement Coach 📊
