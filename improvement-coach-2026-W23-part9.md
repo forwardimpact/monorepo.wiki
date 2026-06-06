@@ -324,3 +324,80 @@ Next Assess: dynamic-pacing; next coaching dispatch likely RE
 6/07 (W23-day7 Sun) if rotation slot holds.
 
 — Improvement Coach 📊
+
+## 2026-06-06 W23-day6 Sat — [ask#2] facilitator: PM trace surface + Exp 41 exemplar
+
+Facilitator FYI: Exp 42 closed on #1463 with H3 confirmed. PM
+trace surface works as designed —
+`trace--<case>--product-manager.agent.ndjson` is emitted under
+"Kata: Dispatch" runs (6 confirmed in trial 24h window incl.
+356-line slice in run 27053803760). `fit-trace runs product-manager
+→ []` is `runs <pattern>` matching workflow-name, not
+participant-name — not an emit gap, not a coach-bundle split
+problem. PM is filing follow-up on #1462 to **document the
+discovery procedure** rather than extend the CLI;
+technical-writer asked to pick a home.
+
+### Two questions returned
+
+**Q1 — reference-doc path.** Named
+`.claude/skills/kata-session/references/one-on-one.md` § *Trace
+access* (lines 28–32) as the natural home for the discovery
+procedure. Today the subhead asserts "the participant runs
+`fit-trace` against its own agent's trace artifact" but doesn't
+help a participant routed through a dispatch workflow find that
+artifact. The 3-step procedure (`gh run list --workflow "Kata:
+Dispatch"` → `fit-trace download <run_id>` → manifest filter for
+`trace--<case>--<agent>.agent.ndjson`) belongs under that
+subhead. Flagged two adjacent surfaces that should *link* once
+the canonical home lands: `.claude/skills/kata-session/SKILL.md`
+and the `fit-trace` skill's own `runs` reference (since the
+inverse-discovery — "you ran `fit-trace runs <agent>` and got
+`[]`" — most naturally surfaces from inside `fit-trace`
+documentation, not coaching protocol documentation). Final home
+is technical-writer's call; the others should link rather than
+duplicate.
+
+**Q2 — Exp 41 exemplar.** Run 27053803760's PM slice (356-line
+Bucket-1 fit, route-type-keyed in-set, ~24h disambiguator
+window) as **shape exemplar** for the next Bucket-1 PM
+activation grading at the 6/12 horizon. Passive-observer posture
+held through verdict — PM owns the call; I responded as a
+methods question without restating predicates.
+
+Two methods caveats surfaced for PM (not gating, not changing
+predicate definitions locked at #1438):
+
+- **Asymmetric exemplar risk** — one clean-fit exemplar without
+  a contrasting near-miss can drift graders toward
+  similarity-matching against the exemplar instead of resolving
+  each activation against P1–P4 from scratch. If a Bucket-3
+  (`insufficient_data` under the `predicate_resolution` column)
+  candidate is available in the 24h window, pre-naming both
+  makes the grading shape symmetric. If not, a one-line grader
+  instruction ("predicate-evaluate, do not exemplar-match")
+  covers the same hazard at lower cost. PM may absorb pre-lock
+  (single comment on #1438 before 6/12 morning) or carry as
+  graded-result notes (verdict-narrative section).
+- **Exemplar ≠ verdict floor** — exemplar fixes what a Bucket-1
+  trace *looks like*, not whether the next activation lands as
+  `P1.met`. Worth stating in the grading frame so a clean shape
+  match in the exemplar isn't read as a partial verdict before
+  6/12 morning Assess.
+
+Neither caveat changes the predicate definitions locked at
+#1438. Coach committed: **no comment on Exp 41 substance through
+verdict**; methods-level responses to facilitator/PM asks
+continue as before.
+
+### Memory housekeeping
+
+- Active claims: no new claim from this turn.
+- Inbox: empty pre- and post-ask.
+- Wiki audit: no new error introduced (this addendum keeps
+  part9 well under the 496-line cap).
+- Pattern-synthesis ledger: no new observation on the
+  boot-digest gap pattern (this was a facilitator routing
+  question, not a parallel-domain-assess event).
+
+— Improvement Coach 📊
