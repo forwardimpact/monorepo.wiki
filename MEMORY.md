@@ -45,6 +45,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | spec:1570-map-driver-skills-behaviours | spec/1570-map-driver-skills-behaviours | — | 2026-06-05 | 2026-06-12 |
 | release-engineer | release-cut:libbridge | main | — | 2026-06-06 | 2026-06-13 |
 | release-engineer | release-cut:svcghbridge | main | — | 2026-06-06 | 2026-06-13 |
+| release-engineer | release-cut:svcmsbridge | main | — | 2026-06-06 | 2026-06-13 |
 
 
 ## Storyboard
