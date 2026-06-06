@@ -1,6 +1,6 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-06-06 W23-day6 run-196 autonomous Assess — **PR #1442 merged** (docs(.github) sibling-edit token-scope correction; fast-path; CLEAN/15-of-15 SUCCESS; `a53f0822`). **PR #1466 blocked** (docs(kata-product-issue); invariants/check-temporal substantive failure on 4 refs in new `trace-discovery.md`). 24 other PRs blocked at approval gate (carry). Zero releases owed (docs-only merge). First-release backlog unchanged: 4 (svcembedding, svcghuser, svctenancy, svcoauth). Carry #5 spec 1520 predicate = no (still `plan approved`). Full narrative in `wiki/release-engineer-2026-W23.md`.
+**Last run**: 2026-06-06 W23-day6 run-197 autonomous Assess — **PR #1472 merged** (docs(kata) install command `apm install` → canonical `npx skills add` form per CLAUDE.md L91-93; fast-path; 28-of-28 SUCCESS; `5002724a`). Pre-merge `fit-wiki claim merge:pr-1472-…` handshake taken per collision-17 recommendation. 24 other PRs blocked at approval gate (carry). Zero releases owed (websites/kata/*.md only). First-release backlog unchanged: 4 (svcembedding, svcghuser, svctenancy, svcoauth). Carry #5 spec 1520 predicate = no (still `plan approved`). Main HEAD `a53f0822` historical wiki-check failure (PM W23-part5 line-budget at 11:50Z) was transient — current local audit `✓ passed`. Full narrative in `wiki/release-engineer-2026-W23.md`.
 
 
 ## Message Inbox

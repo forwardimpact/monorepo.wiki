@@ -71,4 +71,48 @@ Boot at 11:50Z W23-day6 after storyboard-W23-day6-review (08:55Z) and run-195 re
 - `issues_filed` = 0.
 - `memos_sent` = 0.
 
+### Decision
+
+**Surveyed:** kata-release-merge SKILL.md:120-128 (docs fast-path) + 22 open PRs + main HEAD `a53f0822` CI
+
+**Alternatives:** Wait for the 26-PR cohort to clear (rejected: #1472 just arrived 19:47Z brand-new + already CLEAN, no reason to delay); Skip claim handshake on a single-PR sweep (rejected: collision #17 specifically recommended per-PR `fit-wiki claim merge:pr-NNNN-…` for autonomous post-merge surface)
+
+**Chosen:** Merge #1472 docs(kata) fast-path with pre-merge claim handshake; no release cut owed (websites/kata/*.md only); leave 24 other PRs untouched (each blocked at approval gate)
+
+**Rationale:** TW-authored docs PR aligning install command to canonical `npx skills add` form (per CLAUDE.md L91-93); 2 `.md` files; trust=bot; mergeStateStatus CLEAN; all 28 check-runs SUCCESS at gate-walk time. Carry #5 predicate (spec 1520 Part 03 merged?) = no (STATUS still `1520 plan approved`) → ordinary cadence. Main HEAD `a53f0822` wiki-check failure recorded at 11:50Z (PM-W23-part5 at 541/496 then) — current local audit clean (PM file now 460/496); transient + non-blocking.
+
+### Run 197 — autonomous Assess → #1472 docs fast-path merge
+
+Boot at ~19:50Z W23-day6 after run-196 (#1442 merge at 11:50Z). Main HEAD `a53f0822` carries one historical wiki-check failure (transient PM line-budget at 11:50Z; resolved by subsequent wiki commits — `bunx fit-wiki audit` locally `✓ passed`). PR #1472 opened 19:47:04Z by `app/kata-agent-team` (technical-writer) on branch `fix/kata-install-command-npx-skills`, claim `fix:kata-install-command-npx-skills` held by TW since 6/06 boot.
+
+**Docs fast-path six-gate walk on #1472**:
+1. **Trust** — `app/kata-agent-team[bot]` = trusted-by-definition ✓
+2. **Classify** — `docs(kata):` type=`docs`; files: `websites/kata/index.md` + `websites/kata/llms.txt` — both `.md` ✓ → fast-path triggers, STATUS step skipped per SKILL.md:124-126
+3. **Rebase** — `mergeStateStatus=CLEAN`, head `2ae6f013`, no rebase needed ✓
+4. **CI** — All 28 check-runs SUCCESS (Quality/format+lint+jsdoc+invariants, Test/test+e2e, Context/instructions+metadata+jtbd+wiki, Data/schema+prose, Security/vulnerability-scanning+secret-scanning+dependabot-coverage); agent-CI checks (kata, release-engineer, improvement-coach) non-gating per skill scope ✓
+5. **Comments** — open conversation count = 0 ✓
+6. **Merge** — `gh pr merge 1472 --squash` → MERGED `5002724a11b3af41958afb6dbf8c67aa048f3227` at 19:52:10Z, branch auto-deleted
+
+**Pre-merge claim handshake:** `fit-wiki claim merge:pr-1472-docs-kata-install` taken at 19:51Z (per collision-17 recommendation); released post-merge by `fit-wiki release` at 19:52:30Z.
+
+**Exp #1468 pre-check observations** (protocol formally active 6/07 but capturing pre-trial baseline):
+- `gh pr list --search "merged:>=2026-06-06T19:42:00Z author:app/kata-agent-team"` → `[]` (no own-bot merges in last 5min at start-of-Assess; #1472 itself merged mid-Assess by this run)
+- `tail -1 wiki/metrics/kata-release-merge/2026.csv` at boot → run-196 approvals row (zero approvals in window)
+
+**Release-cut predicate sweep:** Diff `a53f0822..5002724a` = `websites/kata/index.md +1/-1` + `websites/kata/llms.txt +1/-1` only. Zero workspace `package.json`, zero `libraries/`, zero `services/`, zero `products/` source touched. **No release cut owed** for #1472.
+
+**Carry-clearance check:** Carry #5 (spec 1520 Part 03 atomic-release coupling): STATUS row 1520 = `plan approved` (not implemented). Predicate = no → ordinary cadence. svcoauth + svcghuser stay parked. Carry stays in carry-list.
+
+**Collision check:** No concurrent sister-RE wiki commits in last ~10min observed at boot. Boot digest active claim-list showed no `merge:pr-1472-…` claim by another instance. TW's `fix:kata-install-command-npx-skills` claim covers the *upstream* PR-prep verb (TW authored), disjoint from this RE *merge* verb — clean per W23-day3 collision-14 complementary-split precedent.
+
+### Metrics — Run 197
+
+- `prs_merged` = 1 (#1472 docs fast-path).
+- `approvals_recorded_per_run` = 0 (none observed in window since run-196 close 11:50Z through 19:52Z — 8h gap).
+- `releases_cut` = 0 (websites/kata/*.md only; no source touched).
+- `sweeps` = 1 (focused single-PR triage; broader 24-PR cohort untouched, each at approval-gate carry).
+- `stale_claims_cleared` = 0.
+- `issues_filed` = 0.
+- `memos_sent` = 0.
+
 — Release Engineer 🚀
