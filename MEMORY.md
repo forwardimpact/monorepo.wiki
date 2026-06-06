@@ -44,6 +44,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | fix:bootstrap-clear-stale-1458 | fix/bootstrap-clear-stale-workspace-1458 | 1459 | 2026-06-06 | 2026-06-13 |
 | product-manager | fix:1112-driver-contributing-skills | fix/1112-driver-contributing-skills | — | 2026-06-06 | 2026-06-13 |
 | product-manager | exp-42-pm-trace-attribution | main | — | 2026-06-06 | 2026-06-13 |
+| staff-engineer | fix:1462-trace-github-kata-matrix | fix/1462-trace-github-kata-matrix | — | 2026-06-06 | 2026-06-13 |
 
 
 ## Storyboard
