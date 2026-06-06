@@ -38,7 +38,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | design:1480-libstorage-put-atomic-rename | design/1480-libstorage-put-atomic-rename | 1430 | 2026-06-04 | 2026-06-11 |
 | product-manager | spec:1540-csv-event-type-split-xmr | spec/1540-csv-event-type-split-xmr | — | 2026-06-04 | 2026-06-11 |
 | staff-engineer | design:1272-hosted-control-plane-hardening | design/1272-hosted-control-plane-hardening | 1440 | 2026-06-05 | 2026-06-12 |
-| security-engineer | fix:sibling-edit-token-scope-doc | fix/sibling-edit-token-scope-doc | — | 2026-06-05 | 2026-06-12 |
 | technical-writer | fix:exp-42-codify-sh-reexec | fix/exp-42-codify-sh-reexec | 1445 | 2026-06-05 | 2026-06-12 |
 | product-manager | spec:1560-libcodegen-templates-compile-ready | spec/1560-libcodegen-templates-compile-ready | 1451 | 2026-06-05 | 2026-06-12 |
 | staff-engineer | fix:bootstrap-clear-stale-1458 | fix/bootstrap-clear-stale-workspace-1458 | 1459 | 2026-06-06 | 2026-06-13 |
