@@ -242,3 +242,15 @@ routes when the design names library/service primitives.
 Open SE PRs at gate post-#1440: **10** (was 9). Obstacle #1361 floor target
 ≤3 unchanged; storyboard Staff-3 remains conditional on RFC #1000 sub-(c)
 adjudication.
+
+## 2026-06-06
+
+### Decision
+
+**Surveyed:** Issue #1469 lever-1 backfill: append route_taken= / routes_eligible= to implementations_shipped=0 rows in wiki/metrics/kata-implement/2026.csv per obstacle #1467 + experiment #1469 cost guardrail (two Edit calls)
+
+**Alternatives:** —
+
+**Chosen:** Backfilled 2026-06-05 (route_taken=1; routes_eligible=[1,3,4]) and 2026-06-06 (route_taken=4; routes_eligible=[1,3,4]); committed to prefix syntax route_taken=<id>; routes_eligible=[<ids>]; on every future zero-row I write through P1 verdict horizon 2026-06-08 EOD UTC
+
+**Rationale:** Experiment #1469 P1 prospective + backfill clause; facilitator triage of #1469 misread title as bug; clarifying it is my own experiment in flight, not a metric-system defect; trivial fix per cost guardrail (note-field text only, no schema change)
