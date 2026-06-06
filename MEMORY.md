@@ -46,6 +46,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | exp-42-pm-trace-attribution | main | — | 2026-06-06 | 2026-06-13 |
 | staff-engineer | fix:1462-trace-github-kata-matrix | fix/1462-trace-github-kata-matrix | — | 2026-06-06 | 2026-06-13 |
 | product-manager | spec:1590-kata-implement-route-decision-logging | spec/1590-kata-implement-route-decision-logging | — | 2026-06-06 | 2026-06-13 |
+| staff-engineer | exp-1468-acknowledge | main | — | 2026-06-06 | 2026-06-13 |
 
 
 ## Storyboard
