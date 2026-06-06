@@ -9,8 +9,8 @@
 ## Current State
 
 - 0 open vulnerabilities (`bun audit` 0/814) after PR #1431 hono override bump. **14-override registry** all load-bearing at floor (see Watchlist for details).
-- 1 open Dependabot PR after 6/06 triage: **#1436** (checkout 6.0.2→6.0.3 patch, all CI green, CLEAN, routed to RE). #1437 closed 6/06 as superseded by #1457 (rebased; clean install reproduces eslint nested ajv@6.15.0 correctly).
-- 2 open security-relevant PRs (mine): **#1429** (publish-native audit gate direct fix, 15/15 CLEAN after RE rebase 6/05 09:07Z — RE merge pending), **#1457** (bun group of 9 rebased from #1437; awaiting CI + RE merge). Issue #1397 stays OPEN until staff-engineer 1520 implementation lands. Issue #1423 stays OPEN until PR #1429 merges.
+- 1 open Dependabot PR after 6/06 triage: **#1436** (checkout 6.0.2→6.0.3 patch, all CI green, CLEAN, routed to RE). #1437 closed 6/06 as superseded by #1457; #1457 BLOCKED on Issue #1458 (fit-bootstrap cache poisoning).
+- 2 open security-relevant PRs (mine): **#1429** (publish-native audit gate direct fix, 15/15 CLEAN after RE rebase 6/05 09:07Z — RE merge pending), **#1457** (bun group of 9 rebased from #1437; BLOCKED on Issue #1458 CI infra fix). Issue #1397 stays OPEN until staff-engineer 1520 implementation lands. Issue #1423 stays OPEN until PR #1429 merges. **Issue #1458 (new 6/06)** stays OPEN until staff-engineer / release-engineer addresses CI cache restore-key fallback hazard.
 
 ## Metrics
 
