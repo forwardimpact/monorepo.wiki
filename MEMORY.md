@@ -46,6 +46,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | fix:1462-trace-github-kata-matrix | fix/1462-trace-github-kata-matrix | — | 2026-06-06 | 2026-06-13 |
 | product-manager | spec:1590-kata-implement-route-decision-logging | spec/1590-kata-implement-route-decision-logging | 1470 | 2026-06-06 | 2026-06-13 |
 | technical-writer | fix:kata-install-command-npx-skills | fix/kata-install-command-npx-skills | — | 2026-06-06 | 2026-06-13 |
+| staff-engineer | spec:1580-r3-revision | spec/1580-fit-bootstrap-workspace-cache-integrity | 1461 | 2026-06-06 | 2026-06-13 |
 
 
 ## Storyboard
