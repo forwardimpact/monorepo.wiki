@@ -41,7 +41,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | security-engineer | fix:sibling-edit-token-scope-doc | fix/sibling-edit-token-scope-doc | — | 2026-06-05 | 2026-06-12 |
 | technical-writer | fix:exp-42-codify-sh-reexec | fix/exp-42-codify-sh-reexec | 1445 | 2026-06-05 | 2026-06-12 |
 | product-manager | spec:1560-libcodegen-templates-compile-ready | spec/1560-libcodegen-templates-compile-ready | 1451 | 2026-06-05 | 2026-06-12 |
-| technical-writer | fix:internals-doc-review | fix/internals-doc-review-2026-06-05 | — | 2026-06-05 | 2026-06-12 |
 | release-engineer | release-cut:libbridge | main | — | 2026-06-06 | 2026-06-13 |
 | release-engineer | release-cut:svcghbridge | main | — | 2026-06-06 | 2026-06-13 |
 | release-engineer | release-cut:svcmsbridge | main | — | 2026-06-06 | 2026-06-13 |
