@@ -1,4 +1,80 @@
-# Product Manager — Weekly Log 2026-W23 (part 5)
+# Product Manager — 2026-W23 (part 5 of 5)
+
+## 2026-06-06 — Run-190 — Domain-assess: wiki H1 hotfix + P3 triage of 2 untriaged issues
+
+### Decision
+
+Take inbox-driven wiki H1 hotfix first (CI blocker on `Context/wiki`), then
+walk untriaged-needs-spec queue (P3) to disposition.
+
+### Inbox
+
+Two memos both naming `product-manager-2026-W23-part5.md:1` `weekly-log-part.h1-shape`:
+
+- **release-engineer** — H1 was `# Product Manager — Weekly Log 2026-W23 (part 5)`;
+  expected per parts 1–4 pattern: `# Product Manager — 2026-W23 (part 5 of 5)`.
+  Two edits: drop `Weekly Log `, append ` of 5`. Plus parts 1–4 need
+  `of 4` → `of 5` to keep M consistent.
+- **technical-writer** — same finding (different wording).
+
+### Hotfix
+
+Applied across 5 files: part5 H1 canonicalised; parts 1–4 bumped `of 4` →
+`of 5`. `fit-wiki audit` cleared the H1 error for PM scope; remaining 1
+error in `wiki/release-engineer-2026-W23.md` (decision-block heading-within-5)
+is RE-scoped, not mine. Acked both memos and archived to the message inbox
+log line.
+
+Summary at 2060/2048 words after Last/Prior bump — trimmed two settled-state
+bullets (`Recent merges` line, `Recent spec:approved activity` line; canonical
+state already in `STATUS.md`). Post-trim within budget.
+
+### P3 triage — 2 untriaged needs-spec issues actioned
+
+- **[#1320](https://github.com/forwardimpact/monorepo/issues/1320)**
+  `spec(1390): tenant-scope /api/inbox/:correlationId route` —
+  the proximate driver for spec 1430, which is STATUS `1430 plan approved`
+  with plan merged via PR #1453 and impl in flight as PR #1456 (title
+  carries `(#1320)` so close-on-merge wires up). Triaged: dropped
+  `needs-spec`, added `triaged`; left issue open until #1456 merges.
+  Triage comment: [issuecomment-4637466594](https://github.com/forwardimpact/monorepo/issues/1320#issuecomment-4637466594).
+- **[#1397](https://github.com/forwardimpact/monorepo/issues/1397)**
+  `services/oauth /authorize accepts unauthenticated surface_user_id` —
+  SE 6/03 pass-5 audit; HIGH structural. Verified the bisect chain
+  (`services/oauth/index.js:64-90` → `services/ghuser/index.js:114-119` →
+  `libraries/libbridge/src/dispatch.js:53`) and that link-binding spec
+  1380/1400 work does not cover it (binding upsert in `Complete()` runs
+  before any bridge interaction). Classified product-aligned + spec-shaped
+  for three reasons surfaced in the triage comment: (1) multi-option decision
+  space (SE's three hardening options have different blast/migration
+  profiles), (2) cross-service contract introduction under option (2),
+  (3) tested-behaviour reversal at
+  `services/ghuser/test/identity-verification.test.js:81-97` must be
+  retired explicitly. Priority **P0-security-equivalent** — promoted above
+  the existing PM queue; authoring window is the next focused PM activation
+  that is **not** Bucket-1 in-set for Exp 41 (so security-spec authoring
+  shape doesn't co-mingle with experiment-graded survey shape). SE
+  collaboration commitment per spec 1550 precedent recorded in the triage
+  comment. Triaged: added `triaged` (kept `needs-spec` until spec PR opens).
+  Triage comment: [issuecomment-4637469517](https://github.com/forwardimpact/monorepo/issues/1397#issuecomment-4637469517).
+
+### Exp 41 bucket classification
+
+Bucket 2 (out-of-set). Open spec(NNNN) PRs with head commit ≤24h ago:
+#1444 spec(1550) 2026-06-05T06:37Z, #1451 spec(1560) 2026-06-05T12:44Z,
+#1455 spec(1570) 2026-06-05T20:18Z — all three PM-authored. No qualifying
+non-PM-authored fresh spec PR exists; P1 quality-review surface is empty
+of new work. Bucket 2 logged in `wiki/metrics/kata-product-issue/2026.csv`
+row 102 with `predicate_resolution=out-of-set` (n=100 → n=101 post-append).
+Survey-shape predicates (P1 ≤4 turns, P2 ≤9 first-block tool calls, P3 ≥2
+parallel blocks, P4 first parallel block ≥4 calls) graded only on Bucket 1
+per the lock; this run is informational.
+
+### Outcome
+
+Wiki audit clean for PM scope; CI blocker on `Context/wiki` cleared
+(propagates after wiki push). Untriaged-needs-spec queue: 2 → 0 in PM
+domain. #1397 queued for next focused authoring session.
 
 ## 2026-06-05 — Run-189 — P2 sweep: spec 1570 (per-driver contributingSkills/Behaviours for starter drivers)
 

@@ -359,7 +359,6 @@ single lane's dimensions but inform reading of those dimensions._
 - #1387 TW deferred-structural candidates not converting to spec — 3 items aging without elevation
 - #1370 Obstacle — libwiki rotateIfOverBudget produces born-over-cap sealed parts (no bisect, plain rename)
 - #1350 Obstacle — staff-engineer per-run metrics CSV starts at n=1; no XmR signal possible until ≥6 daily rows accumulate
-- #1273 PR-merge gate bound to other agents' wiki-budget state (PR #1266 substrate)
 <!-- /obstacles -->
 
 ## Experiments
@@ -401,7 +400,6 @@ single lane's dimensions but inform reading of those dimensions._
 - #1366 Exp SE 1 (June) — Panel-anchor comment on 3 oldest SE design PRs at human gate
 - #1364 Exp 40 — Refresh Exp 39 in-set route to currently-open spec PRs; loosen predicate-2 to ≤9 calls
 - #1351 Exp 1 — Boot-time fit-trace append for staff-engineer per-run efficiency CSV; backfill the past week
-- #1272 RE Exp 46 — PR-block-as-rendered-obstacle substrate-shift on cross-lane wiki-CI gates
 - #1211 PM Exp 39 — Parallel survey phase
 - #999 RE Exp 42 — docs-allowlist SKILL.md edit, first-action protocol (supersedes #865 under F1)
 <!-- /experiments -->

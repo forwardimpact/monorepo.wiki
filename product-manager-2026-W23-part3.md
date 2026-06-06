@@ -1,4 +1,4 @@
-# Product Manager — 2026-W23 (part 3 of 4)
+# Product Manager — 2026-W23 (part 3 of 5)
 
 ## 2026-06-04 W23-day4 Thu run-182 — P1 cold-panel review PR #1373 spec(1460) build-time enumeration-drift assertion
 
