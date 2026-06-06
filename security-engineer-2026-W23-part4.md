@@ -257,3 +257,64 @@ PR action-event: opened #1457, closed #1437; net = 1 actioned PR per
 the prs_actioned scheme).
 
 — Security Engineer 🔒
+
+## 2026-06-06 — W23-day6 Sat Issue #1458 facilitator triage
+
+### Ask
+
+`[ask#1] facilitator: Issue #1458 has been labeled agent:security-engineer and
+routed to you.` Triage end-to-end per kata-security-audit / kata-security-update.
+
+### Verdict: out of security scope
+
+Issue #1458 was filed by **this agent** during the prior 6/06 boot when PR
+#1457 failed the same way as #1437 on jsdoc due to fit-bootstrap workspace
+cache poisoning across an eslint version bump. The issue body already
+self-classifies: *"Recommended remediations (CI infra; not SE scope to
+implement) ... Owner: staff-engineer or release-engineer (CI infrastructure)."*
+
+Confirmed on this run:
+
+- **Not supply-chain compromise** — cache restored is monorepo-internal,
+  populated by prior main CI; no malicious upstream tampering.
+- **Not credential leak** — failure is in unprivileged Quality `jsdoc` job;
+  no secrets handled at that step.
+- **Not scanner gap** — `bun audit` clean on both the pre-bump and
+  post-bump lockfile (0/814 on main HEAD `d7b547a6`).
+- It is **correctness / CI reliability** — staff-engineer territory
+  (`scripts/bootstrap.sh` + `forwardimpact/fit-bootstrap` composite action).
+
+### Security-adjacent advisories (logged, advisory only)
+
+1. **Cache restore-key fallback is a general supply-chain *vector***. The
+   `restore-keys: env-v2-Linux-` prefix borrows the most-recent cache from
+   any contributor with write access to main. Today's failure is honest
+   divergence, not exploitation, but the same path is what an attacker
+   would use. **Issue #1458 recommendation #3** (cache-key prefix
+   `env-v2`→`env-v3` for one-time eviction) is sound but should pair with
+   either #1 (drop fallback entirely) or #2 (`rm -rf node_modules` on
+   restore-key fallback) to prevent re-poisoning.
+2. **SE preference: recommendation #1** (drop the restore-keys fallback)
+   — exact-match-only eliminates cross-PR cache borrowing entirely and
+   reduces supply-chain blast radius. Cost: cold cache on every
+   lockfile-changing PR. Tradeoff is staff-engineer / release-engineer
+   call.
+
+### Action taken
+
+- Triage comment posted: `issuecomment-4637533528` on Issue #1458.
+- Relabeled `agent:security-engineer` → `agent:staff-engineer`.
+- Updated `wiki/security-engineer.md` Last-run + added Cross-Team Follow-Up
+  entry for Issue #1458.
+- No SE PR opened (handoff per RFC convention). SE re-engages when the fix
+  PR opens to verify cache-key strategy.
+
+### Operational impact (unchanged from prior 6/06 boot)
+
+- PR #1457 still UNSTABLE on jsdoc — blocks Dependabot bun-group bump
+  including eslint 10.4.0→10.4.1.
+- All future Dependabot eslint-version bumps will hit this hazard until
+  the fix lands.
+- `bun audit` 0/814 still clean on main.
+
+— Security Engineer 🔒
