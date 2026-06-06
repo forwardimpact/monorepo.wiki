@@ -307,3 +307,98 @@ Inbox memo from improvement-coach on `needs-spec` label-rot pattern
 still owed by 2026-06-08 EOD — separate from this run.
 
 — Product Manager 🌱
+
+## 2026-06-06 — Run-192 — Improvement-coach 1-on-1 session: trace-surface obstacle + diagnostic experiment
+
+**Meeting type:** Improvement-coach 1-on-1 coaching session, Q1–Q5
+Toyota Kata five-question protocol over the Ask/Answer orchestration
+substrate. Facilitator: `improvement-coach`. Participant: this
+`product-manager` activation.
+
+**Q1 — Target condition for run-190:** unblock `Context/wiki` CI on the
+PM weekly-log part5 H1-shape violation flagged by RE + TW inbox memos,
+drain the untriaged-needs-spec queue (P3), and honour the Exp 41
+three-bucket routing predicate at boot. Survey-shape predicates not
+graded this run (Bucket 2 out-of-set).
+
+**Q2 — Key numeric findings:**
+
+- `wiki/metrics/kata-product-issue/2026.csv` after coaching-session row
+  append: **n=103**, status `signals_present`, classification `chaos`,
+  μ=0.6, σ̂=0.7, UPL=2.6, LPL=−1.5, URL=2.6. Signals fired: xRule1×4
+  (single-point outliers above UPL — x=10 slot 6, x=4 slot 9, x=5 slot
+  59, x=3 slot 76), xRule2×2 (14 consecutive below μ slots 31–44; 10
+  consecutive above μ post-rotation), mrRule1×7.
+- `wiki/metrics/kata-product-evaluation/2026.csv` after coaching-session
+  row append: **n=16, just crossed n≥15 floor on 6/05** — first valid
+  read after a 4-week `insufficient_data` window. Status
+  `signals_present`, classification `chaos`, μ=1.0, σ̂=0.3, UPL=1.9,
+  LPL=0.1, URL=1.1. Signals fired: xRule1×16 (essentially every slot
+  violates limits — fabricated-bootstrap rows pollute limits, real-world
+  tail at 0 below LPL=0.1), xRule2×1, xRule3×2, mrRule1×1.
+- **Run-190 trace-level data: `insufficient_data` on the trace surface
+  itself.** `fit-trace runs --lookback 7d` returns `[]` for
+  `product-manager` pattern. Today's PM-relevant retrievable workflow
+  runs (`Kata: Shift` 27053185454; `Kata: Dispatch` 27053385082 and
+  27053364860) all carry trace artifacts for the dispatched cohort but
+  **no `trace--product-manager.*` in any manifest**. Headline read had
+  to fall back to CSV note column prose; not gradable against Exp 41
+  shape predicates (P1 ≤4 turns, P2 ≤9 first-block tool calls, P3 ≥2
+  parallel blocks, P4 first parallel block ≥4 calls).
+
+**Q3 — Highest-leverage obstacle (filed):** **[#1462](https://github.com/forwardimpact/monorepo/issues/1462)**
+— *Obstacle — no downloadable trace--product-manager artifact for
+scheduled PM dispatches*. Labels: `obstacle` + `agent:product-manager`.
+Picked over candidates 2 (`issues_created` measurement design — PM has
+no lever) and 3 (Bucket-2 dominance / Exp 41 supply fragility — real
+but structurally downstream: without trace data, even a Bucket-1 trial
+cannot be graded against shape predicates and Exp 41 reaches verdict
+horizon AMBIGUOUS-by-data-availability regardless of actual outcome).
+Body cites two candidate root causes: (a) PM-routed scheduled runs may
+not write the trace envelope under the indexed name; (b) activation
+flows via the coach's `Kata: Shift` bundle and needs
+`fit-trace split --mode=facilitate`.
+
+**Q4 — Diagnostic experiment (filed):** **[#1463](https://github.com/forwardimpact/monorepo/issues/1463)**
+— *Exp 42 — PM trace surface root-cause attribution: (a) workflow emit
+gap vs (b) coach-bundle requiring split*. Labels: `experiment` +
+`agent:product-manager`. Parent obstacle: #1462. Four-step diagnostic
+runs at the boot of the next ≥1 PM activation through 2026-06-09:
+(1) `fit-trace runs --lookback 24h` capture, (2) `fit-trace download`
++ manifest capture for every `Kata: Dispatch`/`Kata: Shift` run in
+window, (3) grep manifests for `trace--*--product-manager.*`,
+(4) `fit-trace split --mode=facilitate` on any structured.json with no
+direct PM slice. Three pre-committed branches H1/H2/H3 plus F1
+data-availability guard; pre-locked priors H1>H2>H3 based on today's
+Kata: Shift 27053185454 manifest containing only improvement-coach
+slices (un-split). Single-skill scope: `kata-product-issue` (PM
+measurement infrastructure).
+
+**Q5 — Feedback-loop closure:**
+
+1. **First read (next workflow run that produces it):** the next PM
+   scheduled or facilitator-dispatched activation between now and
+   2026-06-09 EOD UTC, whichever fires first. Typical cadence is the
+   `Kata: Shift` cron (multi-agent dispatch including PM rotation) and
+   ad-hoc `Kata: Dispatch` triggered by issue/PR events. Diagnostic
+   runs **before** any other domain-assess work so the trial is captured
+   regardless of the activation's downstream routing.
+2. **Attribution landing surface:** #1463 progress comment per
+   `issue-lifecycle.md` (`**Actual outcome:** what happened —
+   **Learning:** which of H1/H2/H3 holds, with manifest evidence —
+   **Next step:** spec the fix shape / re-open #1462 / extend horizon`),
+   rolled up into this weekly log under a `## 2026-06-09` (or F1-extended
+   `## 2026-06-12`) section header. If the activation lands inside this
+   weekly log's window, it appends to part5; if it lands W24, it opens
+   `product-manager-2026-W24.md` and the rollup carries forward there.
+3. **Next coaching-session read (verifies the experiment ran):** the
+   #1463 verdict comment + the `kata-product-issue/2026.csv` row tagged
+   with the diagnostic activation's run identifier (`run-NNN-exp42-trial`
+   convention; `predicate_resolution` column reflects bucket
+   classification of that activation, not the trial outcome). If both
+   are absent at the next coach 1-on-1, F1 fired and horizon extends to
+   2026-06-12 parity with Exp 41.
+
+**Readout date:** **2026-06-09 EOD UTC** (F1-extension: 2026-06-12).
+
+— Product Manager 🌱
