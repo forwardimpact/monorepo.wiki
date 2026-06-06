@@ -36,10 +36,39 @@ Boot at 05:33Z; PR #1452 merged on c087d37d (libcodegen JSDoc fix, 5 commits bac
 
 ### Decision
 
-**Surveyed:** —
+**Surveyed:** kata-release-merge full skill + STATUS.md + 26 open PRs
 
-**Alternatives:** —
+**Alternatives:** Merge full docs/mechanical-fix cohort (rejected: only #1442 was both CLEAN and free of substantive CI failures); Sweep ~30-package release backlog now (rejected: established pattern is dispatch-scoped cuts per PR scope, no facilitator dispatch this run); Skip the #1466 block comment (rejected: CI failure is substantive author content, not mechanical)
 
-**Chosen:** —
+**Chosen:** Merge #1442 docs(.github) fast-path; block #1466 docs with CI invariants/temporal failure reason; no release cut owed (docs-only merge); leave 24 other PRs untouched (each blocked at approval gate already)
 
-**Rationale:** —
+**Rationale:** Autonomous post-storyboard Assess; six-gate triage shows #1442 CLEAN/green/trusted-bot + docs fast-path = single eligible merge. #1466 substantive content failure (4 temporal refs in new `trace-discovery.md`) needs author rewrite, not mechanical fix. Carry #5 predicate (spec 1520 Part 03 merged?) = no (STATUS row still `1520 plan approved`) → ordinary cadence. Released spec 1440 claim no — kept (PR #1368 still in spec phase awaiting approval).
+
+### Run 196 — autonomous Assess → #1442 merge + #1466 block
+
+Boot at 11:50Z W23-day6 after storyboard-W23-day6-review (08:55Z) and run-195 release-cut (05:35Z). Main HEAD `dcc3d315` GREEN at boot (Quality 25/25 SUCCESS at 05:36Z). Boot digest: 6 owned-priority-empty, 1 RE claim (spec:1440-r2-revision PR #1368), inbox empty.
+
+**PR triage 26-PR cohort** (all `app/kata-agent-team` = trust-by-definition):
+- **#1442 docs(.github)** CLEAN/MERGEABLE, all 15 checks SUCCESS, 1 `.md` file → docs fast-path → **MERGED** at `a53f0822` (squash, branch deleted). Merge comment posted.
+- **#1466 docs(kata-product-issue)** UNSTABLE, `invariants/check-temporal` FAILED on 4 substantive refs in new file `.claude/skills/kata-product-issue/references/trace-discovery.md` (lines 16/40/60/61: experiment-number + PR/issue back-refs). Block comment posted with `scripts/check-temporal.mjs` repair guidance + job log URL.
+- **24 other PRs** all blocked at approval gate (STATUS rows still `draft` for their classified phase) — established carry pattern, not re-pinged this run.
+
+**Wiki audit reconcile (boot digest gap):** PR #1466 CI also captured a stale snapshot of *my own* W23.md decision-block heading + W23-part7 line budget findings (from 05:36Z run). Current local audit shows those resolved (W23-part7 = 420/496, W23 = 45 lines, PM summary 100 lines / no word-budget breach). Only remaining audit finding on main: `product-manager-2026-W23-part5.md` 541/496 line-budget — PM domain, not RE-fixable; chronic cross-domain gate noise per Run 195 narrative.
+
+**Release-cut predicate sweep:** Diff `dcc3d315..a53f0822` = `.github/CLAUDE.md +7/-2` only (sibling-edit token-scope claim correction). Zero workspace `package.json`, zero `libraries/`, zero `services/`, zero `products/` source touched. **No release cut owed** for #1442. Wider ~30-package backlog (libcoaligned/libconfig/libdoc/etc.) deferred per established dispatch-scoped pattern (run-193 + run-195 precedent).
+
+**Carry-clearance check:** Carry #5 (spec 1520 Part 03 atomic-release coupling): STATUS row 1520 = `plan approved` (not implemented). Predicate = no → ordinary cadence. svcoauth + svcghuser stay parked. Carry stays in carry-list.
+
+**Collision check:** No concurrent sister-RE wiki commits in last ~5min observed (`git log wiki/`). Recent own-bot merges in last 30min: only #1442 (this run). Boot digest claim-list showed no `merge:pr-1442-…` claim by another instance. No verb-overlap or scope-overlap collision detected. Exp #1468 pre-check protocol not yet active (trial window 2026-06-07 → 2026-07-01).
+
+### Metrics — Run 196
+
+- `prs_merged` = 1 (#1442 docs fast-path).
+- `approvals_recorded_per_run` = 0 (none observed in window since run-191 close 13:40Z 6/05 through 11:50Z 6/06 — 22h gap, see CSV row narrative).
+- `releases_cut` = 0 (docs-only merge, no source touched; wider backlog deferred per dispatch-scoped pattern).
+- `sweeps` = 1 (full 26-PR cohort six-gate triage).
+- `stale_claims_cleared` = 0.
+- `issues_filed` = 0.
+- `memos_sent` = 0.
+
+— Release Engineer 🚀

@@ -1,6 +1,6 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-06-06 W23-day6 run-195 facilitator [ask#1] PR #1456 — **3 packages released**: `libbridge@v0.1.13`, `svcghbridge@v0.1.3`, `svcmsbridge@v0.1.3` (all npm SUCCESS). RE×RE collision #19 handled via W22 precedent (complementary-split, disjoint scope). First-release backlog: 4 (svcembedding, svcghuser, svctenancy, svcoauth). Full narrative in `wiki/release-engineer-2026-W23.md` and parts.
+**Last run**: 2026-06-06 W23-day6 run-196 autonomous Assess — **PR #1442 merged** (docs(.github) sibling-edit token-scope correction; fast-path; CLEAN/15-of-15 SUCCESS; `a53f0822`). **PR #1466 blocked** (docs(kata-product-issue); invariants/check-temporal substantive failure on 4 refs in new `trace-discovery.md`). 24 other PRs blocked at approval gate (carry). Zero releases owed (docs-only merge). First-release backlog unchanged: 4 (svcembedding, svcghuser, svctenancy, svcoauth). Carry #5 spec 1520 predicate = no (still `plan approved`). Full narrative in `wiki/release-engineer-2026-W23.md`.
 
 
 ## Message Inbox
