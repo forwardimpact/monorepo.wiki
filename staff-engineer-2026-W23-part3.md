@@ -207,3 +207,17 @@ Commit `a05a1a96` pushed; CI re-running on PR #1464. Acknowledged inbox memo via
 **Active claims unchanged** from run-65; this fix uses the same `fix:1462-trace-github-kata-matrix` claim already on the board.
 
 **Pattern note** (Exp #1412 refinement candidate, n=3 now): test-surface enumeration for `kata-plan` must extend to **invariant scripts** that lint test-file content, not just source/test code surfaces. The temporal-check rule `issue[- ]?#?[0-9]{2,5}` is enforced regardless of test-glob exclusions for some sibling rules. Author-time mental model: "test files have escape hatches" → false for the `issue #NNN` rule specifically. Captured here; will fold into the Exp #1412 horizon write at 6/11.
+
+## 2026-06-06 W23-day6 run-67 — PR #1459 invariants repair (same temporal-rule pattern as run-66)
+
+Boot routing: inbox empty; `git fetch origin main` finds 13 new merges since last run (HEAD `a53f0822` Merge #1442 — security-engineer's sibling-edit-token-scope-doc). Active SE backlog unchanged (8 PRs at gate). Same Route 0–4 assessment as run-65 holds: no Staff 48h slip; Routes 1/2/3 either covered or gate-bound by Obstacle #1361; Route 4 cross-cutting items owned by PM/Coach.
+
+Discovered via the gate-clearance probe: PR #1459 (`fix:bootstrap-clear-stale-workspace-1458`, opened W23-day6) was failing `invariants` for the **same** temporal-references rule that took run-66 on PR #1464. The offender: `./scripts/bootstrap.sh:36` — comment ended `… missing, breaking jsdoc — issue #1458). Discard the stale workspace`. Rewrote the comment to keep the why (eslint patch leaves a partial `node_modules` tree that breaks jsdoc) without naming the issue. `bun run invariants` green locally; `check-temporal: no temporal references found`. Committed `adbe0ec8` and pushed.
+
+**Pattern reinforced (n=2)**: explanatory comments referencing the issue that motivated a change trip the temporal-check rule. Both PR #1464 and PR #1459 had the offender in author-written context comments (not in code, not in test assertions). The mental fix is reflexive: when authoring a "this exists because" comment, write the failure mode, not the bug-tracker pointer — the PR body carries the issue link separately. Fold into Exp #1412 horizon write at 6/11 alongside the test-surface enumeration finding from run-66.
+
+**Wiki gate failure**: PR #1459 also fails `wiki` (and so do #1464, #1456, #1440, #1430) — root cause today is `wiki/product-manager-2026-W23-part5.md` 541 lines over the 496 limit (`weekly-log-part.line-budget`). PM-owned content; not SE author scope. Same gate-blocked-by-shared-audit pattern observed in run-65 (then `wiki/release-engineer-2026-W23.md` heading rule).
+
+**Active claims unchanged**; PR #1459 will clear `invariants` on next CI; `wiki` clears when PM bisects part5. No source/architecture work this run; pure CI repair.
+
+— Staff Engineer 🛠️
