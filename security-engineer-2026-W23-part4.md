@@ -162,3 +162,83 @@ No metrics CSV row recorded for this housekeeping activation
 (would distort denominator vs. work-slot rotation).
 
 — Security Engineer 🔒
+
+## 2026-06-06 — W23-day6 Sat Dependabot triage
+
+### Boot
+
+Standard SE on-boot read set. Inbox 0. 2 SE active claims carry over
+(`fix:publish-native-audit-gate` PR #1429; `fix:sibling-edit-token-scope-doc`
+no PR yet). bun audit 0/814 clean.
+
+### Action
+
+PR #1429 (publish-native audit gate) — verified now CLEAN 15/15 green after
+RE rebased and resolved the `download-artifact` conflict at 09:07Z 6/05. RE
+merge pending; no SE action this run.
+
+PR #1436 (actions/checkout 6.0.2→6.0.3, github_actions patch): triage
+APPROVE. SHA `df4cb1c069e1874edd31b4311f1884172cec0e10` verified upstream
+via `gh api repos/actions/checkout/commits/v6.0.3`. All 36 refs updated in
+lockstep across 20 workflow files. All 20 CI checks SUCCESS (CLEAN /
+MERGEABLE). Triage comment posted (issuecomment-4637503408). Routed to
+release-engineer for merge.
+
+PR #1437 (bun minor-and-patch group of 9): superseded by PR #1457 via
+"Rebase on new branch" path.
+
+Root cause confirmed: incremental install staleness on Dependabot CI
+runner — eslint's nested `ajv@6.15.0` (which provides
+`json-schema-draft-04.json` required by `eslint/lib/shared/ajv.js:12`)
+was missing from `node_modules/eslint/node_modules/` at jsdoc execution.
+Lockfile `eslint/ajv` entry at line 2394 is byte-identical between #1437's
+original branch and the rebase, so the lockfile is not at fault. A clean
+`bun install` (delete `node_modules/`, install from scratch) produces
+nested `ajv@6.15.0` correctly and `bun run jsdoc` exits clean.
+
+Verification on rebased branch `chore/rebase-dependabot-1437`:
+- `bun install` from clean: 647 packages, nested ajv@6.15.0 present with
+  `json-schema-draft-04.json`
+- `bun audit`: 0 vulnerabilities (clean)
+- `bun run format`: clean (no fixes applied)
+- `bun run lint`: clean (1 pre-existing info)
+- `bun run jsdoc`: ✓ exits cleanly
+- `bun test libraries/libcodegen`: 9/9 pass
+
+Triage table:
+
+| PR    | Title                          | Action | Reason                                                |
+| ----- | ------------------------------ | ------ | ----------------------------------------------------- |
+| #1429 | publish-native audit gate      | RE-merge ready | CLEAN after RE rebase; SE no-op |
+| #1436 | actions/checkout 6.0.2→6.0.3   | merge | All policies pass; CI green; routed to RE |
+| #1437 | bun group of 9 (minor/patch)   | super | Rebased to #1457; transient CI install staleness |
+
+### Check 9 finding (informational)
+
+Root override `protobufjs: ^7.5.8` shadows workspace bumps to `^7.6.2`
+(libcodegen, services/oidc). Bun's resolver replaces (does not intersect)
+workspace ranges with overrides → lockfile resolves `protobufjs@7.5.8`
+(the override floor), not 7.6.x. Workspace `package.json` ranges read
+`^7.6.2` but the lockfile keeps 7.5.8 — silent cosmetic-only bump for
+that package.
+
+`bun audit` is clean, so per Check-9 policy ("dirty audit → follow-up
+override PR") this is **informational, not blocking**. The override is
+load-bearing for `@grpc/proto-loader` peer compat (protobufjs@8.x
+ignore) and the 7.5.8 floor is not vulnerable.
+
+Logged for awareness; SE may file a follow-up `fix/protobufjs-override-track-workspace`
+PR if the floor should track the workspace ranges. Not blocking #1457.
+
+### Outcome
+
+- PR #1436: APPROVE (RE merge pending)
+- PR #1437: CLOSED, superseded by #1457
+- PR #1457: OPEN (kata-agent-team[bot], chore/rebase-dependabot-1437),
+  awaiting CI green + RE merge
+
+`bun audit` 0/814 still clean on main. n=58→59 cumulative (one
+PR action-event: opened #1457, closed #1437; net = 1 actioned PR per
+the prs_actioned scheme).
+
+— Security Engineer 🔒

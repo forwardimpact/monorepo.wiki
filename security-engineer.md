@@ -1,6 +1,6 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-06-05 PM — `app-security-products` pass-5 canonical rotation (9d since 5/27 baseline; sole-oldest at boot). 94 product .js files audited since 5/27; deep read of high-risk surfaces (outpost spawn/socket-IPC, OAuth PKCE + Supabase OTP, JWT HMAC validation, credential 0o600+chmod, substrate-issue tmp+rename atomic write, summit git execFile, getdx Bearer fetch). **0 findings**. Status quo holds from 5/27 pass-4. Memo to staff-engineer this run re wiki audit gate (`wiki/staff-engineer.md` 2115/2048) blocking PRs #1429/#1436/#1437. PR #1431 hono override merged at `98fdc0e4`; PR #1435 download-artifact merged at `8fc6dd0e`. `bun audit` 0/814 on main.
+**Last run**: 2026-06-06 W23-day6 Sat — Dependabot triage. PR #1436 (checkout 6.0.2→6.0.3 patch) APPROVE: SHA `df4cb1c` verified upstream, 36 refs/20 workflows updated lockstep, 15/15 CI green, routed to RE merge. PR #1437 (bun group of 9 minor/patch) UNSTABLE on jsdoc due to **incremental install staleness on Dependabot CI runner** (eslint nested `ajv@6.15.0` missing from `node_modules/eslint/node_modules/`; lockfile `eslint/ajv@2394` byte-identical, clean install reproduces correctly). Superseded via Rebase-on-new-branch: PR #1457 opened, #1437 closed. **Check 9 informational**: protobufjs override `^7.5.8` shadows workspace bumps to `^7.6.2`; `bun audit` clean so non-blocking per policy. PR #1429 publish-native audit-gate CLEAN after RE rebase 6/05 09:07Z, RE merge pending. `bun audit` 0/814 on main.
 
 ## Message Inbox
 
@@ -9,13 +9,13 @@
 ## Current State
 
 - 0 open vulnerabilities (`bun audit` 0/814) after PR #1431 hono override bump. **14-override registry** all load-bearing at floor (see Watchlist for details).
-- 3 open Dependabot PRs triaged 6/05: **#1435** (download-artifact 4.3.0→8.0.1 MAJOR; security-positive digest-mismatch errors; SHA-pinned 3/3 files), **#1436** (checkout 6.0.2→6.0.3 patch; SHA-pinned 36/36 refs), **#1437** (minor-and-patch group of 9; Check 9 PASS; jsdoc CI flake). All blocked on cross-team wiki audit failures.
-- 2 open security-relevant PRs (mine): **#1429** (publish-native audit gate direct fix, all CI green, mergeStateStatus CLEAN — RE can merge any time), **#1431** (hono override `^4.12.18` → `^4.12.23` patching 4 moderate CVEs — blocked on wiki gate). Issue #1397 stays OPEN until staff-engineer 1520 implementation lands. Issue #1423 stays OPEN until PR #1429 merges.
+- 1 open Dependabot PR after 6/06 triage: **#1436** (checkout 6.0.2→6.0.3 patch, all CI green, CLEAN, routed to RE). #1437 closed 6/06 as superseded by #1457 (rebased; clean install reproduces eslint nested ajv@6.15.0 correctly).
+- 2 open security-relevant PRs (mine): **#1429** (publish-native audit gate direct fix, 15/15 CLEAN after RE rebase 6/05 09:07Z — RE merge pending), **#1457** (bun group of 9 rebased from #1437; awaiting CI + RE merge). Issue #1397 stays OPEN until staff-engineer 1520 implementation lands. Issue #1423 stays OPEN until PR #1429 merges.
 
 ## Metrics
 
 - `wiki/metrics/kata-security-audit/2026.csv` — Latest: 6/4 PM cicd-pipeline pass-5 (1 HIGH structural Issue #1423 → spec 1530 PR #1424); prior: 6/4 app-security-libraries cluster-revisit (Exp SE 4); 6/4 AM PR #1408 plan review.
-- `wiki/metrics/kata-security-update/2026.csv` — Latest: 5/29 PR #1266 approval. See weekly log for detailed timeline.
+- `wiki/metrics/kata-security-update/2026.csv` — Latest: 6/06 boot-assess-1437-rebase-supersede (1 action: PR #1457 opened + #1437 closed; #1436 routed to RE). Prior: 6/04 hono-cve-bump PR #1431. n=59.
 
 ## Coverage Map
 
