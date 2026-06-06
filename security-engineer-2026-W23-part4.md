@@ -187,14 +187,26 @@ release-engineer for merge.
 PR #1437 (bun minor-and-patch group of 9): superseded by PR #1457 via
 "Rebase on new branch" path.
 
-Root cause confirmed: incremental install staleness on Dependabot CI
-runner — eslint's nested `ajv@6.15.0` (which provides
-`json-schema-draft-04.json` required by `eslint/lib/shared/ajv.js:12`)
-was missing from `node_modules/eslint/node_modules/` at jsdoc execution.
-Lockfile `eslint/ajv` entry at line 2394 is byte-identical between #1437's
-original branch and the rebase, so the lockfile is not at fault. A clean
-`bun install` (delete `node_modules/`, install from scratch) produces
-nested `ajv@6.15.0` correctly and `bun run jsdoc` exits clean.
+Initial hypothesis (incremental install staleness on Dependabot runner)
+was too narrow — PR #1457 reproduces the same `jsdoc` failure on a fresh
+CI run ([job 79853758365](https://github.com/forwardimpact/monorepo/actions/runs/27053672001/job/79853758365)).
+Deeper root cause: **fit-bootstrap workspace-cache restore-key fallback**
++ `bun install --frozen-lockfile` does not regenerate
+`node_modules/eslint/node_modules/ajv@6.15.0` (required for
+`json-schema-draft-04.json` at `eslint/lib/shared/ajv.js:12`) after an
+eslint version bump (10.4.0 → 10.4.1). Cache key `d371538…` is
+poisoned — likely from a prior failed eslint-bump PR — and perpetuates
+across restore-key fallbacks. Lockfile `eslint/ajv` entry at line 2394
+is byte-identical between #1437 and #1457; lockfile is not at fault.
+
+A clean `bun install` from a clean tree on either branch produces nested
+`ajv@6.15.0` correctly and `bun run jsdoc` exits clean — confirming
+the issue is the CI cache, not the bump itself.
+
+Full diagnosis + recommended remediations filed as **Issue #1458**
+(owner: staff-engineer or release-engineer; CI infrastructure scope).
+Recommended fixes: drop restore-keys fallback OR clean node_modules on
+exact-key miss OR bump `env-v2` → `env-v3` to invalidate poisoned cache.
 
 Verification on rebased branch `chore/rebase-dependabot-1437`:
 - `bun install` from clean: 647 packages, nested ajv@6.15.0 present with
@@ -211,7 +223,7 @@ Triage table:
 | ----- | ------------------------------ | ------ | ----------------------------------------------------- |
 | #1429 | publish-native audit gate      | RE-merge ready | CLEAN after RE rebase; SE no-op |
 | #1436 | actions/checkout 6.0.2→6.0.3   | merge | All policies pass; CI green; routed to RE |
-| #1437 | bun group of 9 (minor/patch)   | super | Rebased to #1457; transient CI install staleness |
+| #1437 | bun group of 9 (minor/patch)   | super | Rebased to #1457; structural CI cache hazard → Issue #1458 |
 
 ### Check 9 finding (informational)
 
@@ -234,8 +246,11 @@ PR if the floor should track the workspace ranges. Not blocking #1457.
 
 - PR #1436: APPROVE (RE merge pending)
 - PR #1437: CLOSED, superseded by #1457
-- PR #1457: OPEN (kata-agent-team[bot], chore/rebase-dependabot-1437),
-  awaiting CI green + RE merge
+- PR #1457: OPEN, awaiting Issue #1458 infra fix (CI cache poisoning).
+  Reproducing the failure on fresh CI revealed the structural hazard;
+  closing #1457 would just send Dependabot back to retry on the same
+  poisoned cache. Leave open for infra hand-off.
+- Issue #1458: OPEN, owner: staff-engineer or release-engineer
 
 `bun audit` 0/814 still clean on main. n=58→59 cumulative (one
 PR action-event: opened #1457, closed #1437; net = 1 actioned PR per

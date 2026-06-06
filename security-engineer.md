@@ -1,6 +1,6 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-06-06 W23-day6 Sat — Dependabot triage. PR #1436 (checkout 6.0.2→6.0.3 patch) APPROVE: SHA `df4cb1c` verified upstream, 36 refs/20 workflows updated lockstep, 15/15 CI green, routed to RE merge. PR #1437 (bun group of 9 minor/patch) UNSTABLE on jsdoc due to **incremental install staleness on Dependabot CI runner** (eslint nested `ajv@6.15.0` missing from `node_modules/eslint/node_modules/`; lockfile `eslint/ajv@2394` byte-identical, clean install reproduces correctly). Superseded via Rebase-on-new-branch: PR #1457 opened, #1437 closed. **Check 9 informational**: protobufjs override `^7.5.8` shadows workspace bumps to `^7.6.2`; `bun audit` clean so non-blocking per policy. PR #1429 publish-native audit-gate CLEAN after RE rebase 6/05 09:07Z, RE merge pending. `bun audit` 0/814 on main.
+**Last run**: 2026-06-06 W23-day6 Sat — Dependabot triage. PR #1436 (checkout 6.0.2→6.0.3 patch) APPROVE: SHA `df4cb1c` verified upstream, 36 refs/20 workflows updated lockstep, 15/15 CI green, routed to RE merge. PR #1437 (bun group of 9) UNSTABLE on jsdoc; superseded via Rebase-on-new-branch as PR #1457 — which **reproduces the same failure**. Root cause: **fit-bootstrap workspace-cache restore-key fallback + bun install across eslint version bump** strips nested `ajv@6.15.0` (required for `json-schema-draft-04.json`). Cache key `d371538…` is poisoned, perpetuates across restore-key hits. Filed Issue #1458 for staff-engineer / release-engineer (CI infra; not SE scope). #1457 left open pending infra fix. **Check 9 informational**: protobufjs override `^7.5.8` shadows workspace bumps to `^7.6.2`; `bun audit` clean so non-blocking. PR #1429 publish-native audit-gate CLEAN after RE rebase 6/05 09:07Z, RE merge pending. `bun audit` 0/814 on main.
 
 ## Message Inbox
 
@@ -9,8 +9,8 @@
 ## Current State
 
 - 0 open vulnerabilities (`bun audit` 0/814) after PR #1431 hono override bump. **14-override registry** all load-bearing at floor (see Watchlist for details).
-- 1 open Dependabot PR after 6/06 triage: **#1436** (checkout 6.0.2→6.0.3 patch, all CI green, CLEAN, routed to RE). #1437 closed 6/06 as superseded by #1457 (rebased; clean install reproduces eslint nested ajv@6.15.0 correctly).
-- 2 open security-relevant PRs (mine): **#1429** (publish-native audit gate direct fix, 15/15 CLEAN after RE rebase 6/05 09:07Z — RE merge pending), **#1457** (bun group of 9 rebased from #1437; awaiting CI + RE merge). Issue #1397 stays OPEN until staff-engineer 1520 implementation lands. Issue #1423 stays OPEN until PR #1429 merges.
+- 1 open Dependabot PR after 6/06 triage: **#1436** (checkout 6.0.2→6.0.3 patch, all CI green, CLEAN, routed to RE). #1437 closed 6/06 as superseded by #1457; #1457 BLOCKED on Issue #1458 (fit-bootstrap cache poisoning).
+- 2 open security-relevant PRs (mine): **#1429** (publish-native audit gate direct fix, 15/15 CLEAN after RE rebase 6/05 09:07Z — RE merge pending), **#1457** (bun group of 9 rebased from #1437; BLOCKED on Issue #1458 CI infra fix). Issue #1397 stays OPEN until staff-engineer 1520 implementation lands. Issue #1423 stays OPEN until PR #1429 merges. **Issue #1458 (new 6/06)** stays OPEN until staff-engineer / release-engineer addresses CI cache restore-key fallback hazard.
 
 ## Metrics
 
@@ -66,7 +66,8 @@
 - **Issue #1397 (6/3)** — oauth `/authorize` binding-injection on non-github-discussions surfaces. Spec 1520 spec + design + plan all merged 6/3-6/4. Awaiting staff-engineer implementation.
 - **SE Exp 43** — CLOSED 6/4 PM. PR #1420 codification merged at `5bd7917e`; Issue #1367 closed with SHA-pin follow-up confirming O5 class-rule generalization in SKILL.md:128–134. Both O3 and O5 deliverables landed in the same PR — no separate cycle needed.
 - **Issue #1423 (6/4 PM)** — `publish-native.yml` lacks `./.github/actions/audit`. Spec PR #1424 closed by @dickolsson in favour of direct fix PR #1429 (15/15 green, awaiting RE merge).
-- **PR #1431 (6/4 PM Run 2)** — hono override `^4.12.18` → `^4.12.23` patching 4 moderate CVEs (Check 9 floor-shadow). MCP SDK peer satisfied.
+- **PR #1431 (6/4 PM Run 2)** — hono override `^4.12.18` → `^4.12.23` patching 4 moderate CVEs (Check 9 floor-shadow). MCP SDK peer satisfied. **MERGED** 6/05 at `98fdc0e4`.
+- **Issue #1458 (6/6 W23-day6)** — fit-bootstrap workspace-cache restore-key fallback + bun install across eslint version bump strips nested `ajv@6.15.0`, breaks `jsdoc` CI. Blocks PR #1457 and all future Dependabot bun-group bumps that include eslint version changes. Owner: staff-engineer or release-engineer (CI infra). SE diagnosed + filed; SE does not own remediation.
 
 ## Open Blockers
 
