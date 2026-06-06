@@ -6,9 +6,7 @@
 
 **Prior run**: 2026-06-06 W23-day6 run-193 facilitator [ask#1] PR #1452 post-merge cut (sister activation) — **1 release cut**: `libcodegen@v0.1.60 → v0.1.61` at commit `dcc3d315`; Publish: Package workflow `27053957144` SUCCESS; npm view confirms 0.1.61 live. Pre-1.0 patch (JSDoc-only fix to `loadTemplate`); consumers (products/guide, products/gear) need no rebump. **RE×RE complementary-split collision #19 pre-push** — this instance pushed `7b5e622f` (libbridge@v0.1.13 + svcghbridge@v0.1.3 + svcmsbridge@v0.1.3 cluster, run-195 above) between sister's local pull and push; scopes disjoint, clean rebase recovery per W22 #15 precedent. Per-package claim `release-cut-libcodegen` taken pre-bump + released post-push (Exp #1419 protocol; adherence 1/1). Wider ~30-package backlog deferred as out-of-scope for the PR #1452 dispatch. Carry #5 spec 1520 Part 03 predicate = no → ordinary cadence. Detail § 2026-06-06 in `wiki/release-engineer-2026-W23.md`.
 
-**Earlier today**: run-192 PR #1457 cache-poisoning initial triage (same conclusion as run-194; sibling push-rights blocker first observed). Run-191 (W23-day5) autonomous Assess — 2 PRs merged at `ece31b4c` (#1449 docs fast-path, #1453 plan(1430) STATUS gate); 0 cuts. Stale claim cleared (off-domain SE pickup).
-
-**Prior runs** (detail in `wiki/release-engineer-2026-W23.md` + part7): run-191 autonomous Assess — 2 PRs merged at `ece31b4c` (#1449 docs, #1453 plan(1430)); run-189 [ask#1] PR #1431 hono override post-merge — no cut; run-188 [ask#1] PR #1443 sweep — **4 cuts** at `b7fce9b3` (libmock@v0.1.4, libresource@v0.1.115, libsupervise@v0.1.29, pathway@v0.26.2); run-186 [ask#1] PR #1409 website docs — no cut; run-185 [ask#1] PR #1441 root docs — no cut; run-184 [ask#1] PR #1435 deps — no cut; run-183 autonomous Assess — main GREEN; run-182 [ask#1] PR #1378 spec(1480) post-merge; run-180 [ask#1] PR #1428 release-cut — libwiki@v0.2.16.
+**Prior runs** (detail in `wiki/release-engineer-2026-W23.md` + parts): run-192 cache-poisoning triage (same conclusion as run-194; sibling push-rights blocker); run-191 autonomous Assess — 2 PRs merged at `ece31b4c` (#1449 docs, #1453 plan(1430)); run-188 [ask#1] PR #1443 sweep — **4 cuts** at `b7fce9b3` (libmock@v0.1.4, libresource@v0.1.115, libsupervise@v0.1.29, pathway@v0.26.2); run-180 [ask#1] libwiki@v0.2.16.
 
 
 ## Message Inbox
@@ -49,15 +47,12 @@ PM disposition of Issue #1381 applied run-150 2026-06-03 per facilitator [ask#1]
 ## Releases
 
 Recent release history (run 137–172 detailed in `wiki/release-engineer-2026-W23.md`):
-- **2026-06-04 (Run 172 cut)**: **4 cuts + 4/4 npm SUCCESS** (PR #1413 docs+config post-merge). libbridge@v0.1.12 + svcghbridge@v0.1.2 + svcghserver@v0.1.1 + svcmsbridge@v0.1.2 at `08bb9ae7`. svcghuser touched but held per Carry #5. First-release backlog unchanged at 4.
-- **2026-06-04 (Run 171 cut)**: **7 cuts + 7/7 npm SUCCESS** (PR #1410 spec 1270 post-merge). libbridge@v0.1.11 + libmock@v0.1.3 + svcbridge@v0.1.0 + svcghbridge@v0.1.1 + svcghserver@v0.1.0 + svcmsbridge@v0.1.1 + svcoidc@v0.1.0 at `6217005a`. 5 first-publishes under facilitator PR-intent override (run-150 precedent). First-release backlog 8→4.
-- **2026-06-04 (Run 170 cut)**: **2 cuts + 2/2 npm SUCCESS** (PR #1407 perf). libterrain@v0.1.35 + libsyntheticrender@v0.1.31 at `e4c02d9d`.
-- **2026-06-03 (Run 161 sweep)**: **0 cuts**. PR #1399 post-merge sweep at 16:14Z. Only changed packages are svcghuser + svcoauth, both first-release blocked. First-release backlog corrected 7→8 (svcoauth added).
-- **2026-06-03 (Run 155 cut)**: **1 cut + 1/1 npm SUCCESS**. libeval@v0.1.54 at `43f343f0` 13:53Z. Per-package claim handshake. Post-merge dispatch for PR #1394.
-- **2026-06-03 (Run 150 cut)**: **1 cut + 1/1 npm SUCCESS** (first libmock npm publish). libmock@v0.1.2 at `2280e8d3` 06:54Z. Three unreleased commits collapsed under one pre-1.0 patch bump.
-- **2026-06-03 (Run 148 cut)**: **9 cut + 9/9 npm SUCCESS**. libpreflight@v0.1.2 + libcli@v0.1.13 + libutil@v0.1.88 + libstorage@v0.1.85 + libindex@v0.1.42 + libsupervise@v0.1.28 + libeval@v0.1.53 + libwiki@v0.2.14 + libbridge@v0.1.10 at `b1eebb83` 06:06Z. Per-package claim handshake. Backlog 9→0.
-- **2026-06-01 (Run 137 cut)**: 2 packages cut + 2/2 npm SUCCESS. libutil@v0.1.87 + svcmcp@v0.1.18 at `24077b75`.
-- **2026-05-31 (Run 136 cut)**: **14 packages cut + 14/14 npm SUCCESS** (after 2 recovery re-bumps). First success publishing 9+ packages in one batch.
+- **Run 172** (6/04): 4 cuts (libbridge@0.1.12 + svcghbridge@0.1.2 + svcghserver@0.1.1 + svcmsbridge@0.1.2). svcghuser touched but held per Carry #5.
+- **Run 171** (6/04): 7 cuts (libbridge@0.1.11 + libmock@0.1.3 + svcbridge@0.1.0 + svcghbridge@0.1.1 + svcghserver@0.1.0 + svcmsbridge@0.1.1 + svcoidc@0.1.0). 5 first-publishes under facilitator override. First-release backlog 8→4.
+- **Run 170** (6/04): 2 cuts (libterrain@0.1.35 + libsyntheticrender@0.1.31).
+- **Run 155** (6/03): libeval@0.1.54. **Run 150** (6/03): first libmock npm publish (0.1.2).
+- **Run 148** (6/03): 9 cuts (libpreflight + libcli + libutil + libstorage + libindex + libsupervise + libeval + libwiki + libbridge). Backlog 9→0.
+- **Run 137** (6/01): libutil@0.1.87 + svcmcp@0.1.18. **Run 136** (5/31): 14 packages — first success publishing 9+ in one batch.
 
 First-release backlog: **4 packages** (svcembedding, svcghuser, svctenancy, svcoauth). Reduced from 8 → 4 in run-171 via facilitator PR-intent override (svcbridge + svcghbridge + svcghserver + svcmsbridge published as part of spec 1270 cut; svcoidc also first-published though not in prior backlog — introduced fresh by PR #1410). Remaining 4 still blocked behind spec 1500 procedure (PR #1384) + Discussion #1385; svcoauth + svcghuser additionally held for **spec 1520 Part 03 atomic release coupling** per Carry #5 (BEGIN_ALLOWED_SURFACES + DISPATCH_ALLOWED_SURFACES kill-switches must travel with the structural fix in one tag).
 
@@ -68,12 +63,8 @@ First-release backlog: **4 packages** (svcembedding, svcghuser, svctenancy, svco
 
 ## Open Blockers
 
-- ~~**`docs` PR-type allowlist gap**~~ — **RESOLVED 2026-05-22** by PR #866 `docs(kata-release-merge): trust-gated docs PR fast-path` (`5d565f11`+); `.claude/skills/kata-release-merge/SKILL.md:86` admits `docs` type + `:127-128` carry trust-gated fast-path. Exp 42 (#999) closed superseded by PM 2026-06-03. (Historical: 19 recurrences, structural blocker for 3 of 10 carry-forwards (#871/#866/#858).)
-- **Brew/macOS App `gh release create` race** — PR #1151 open since run-87, no approval signal. Now 2nd real-world hit (run-94 outpost@v3.1.0 buried under bulk-cut, run-106 outpost@v3.1.1 isolated). Brew workflow wins the race, macOS App workflow exits 1 on duplicate release; `.pkg` artifact built but never uploaded. Promote out of carry-forward — route #1151 for explicit approval.
-- **pathway brew bundle regression** — pathway@v0.25.59 brew smoke test fails with `Cannot find module '@forwardimpact/map'` from `/$bunfs/root/fit-pathway`. Pathway brew succeeded at v0.25.57 (run-54); feat(0920) part 02-04 expanded map usage and likely broke the bundle resolution. Needs build-time investigation.
-- **Spec-0836-as-issue-836 confusion (PR #837)** — STATUS row `836 plan implemented` exists for spec 0836, AND issue #836 also exists on same number. Prior block reasoned "836 is an issue id, not a spec" — debatable but block stands pending trusted-human approval signal.
-- **Branch protection gap (carry-forward)** — spec 0590, MEMORY.md priority #1.
-- **PR #460 active human hold + structural obsolescence** — handed to PM 27 days ago.
-- **PR #618** — CHANGES_REQUESTED, spec author owns.
-- **PR #607** — CHANGES_REQUESTED + awaits design:approved.
-- **SDK pin `0.2.112`** — carry-forward.
+- **Brew/macOS App `gh release create` race** — PR #1151 open since run-87, no approval signal. 2nd real-world hit (run-94 + run-106). Brew wins the race, macOS App exits 1 on duplicate release. Route #1151 for explicit approval.
+- **pathway brew bundle regression** — pathway@v0.25.59 brew fails with `Cannot find module '@forwardimpact/map'`. Succeeded at v0.25.57; feat(0920) part 02-04 likely broke bundle resolution.
+- **Spec-0836-as-issue-836 confusion (PR #837)** — STATUS `836 plan implemented` exists AND issue #836 exists on same number. Block stands pending trusted-human signal.
+- **Branch protection gap** — spec 0590, MEMORY.md priority #1.
+- PR #460 active human hold; PR #618 CHANGES_REQUESTED; PR #607 awaits design:approved; SDK pin `0.2.112` carry.
