@@ -45,7 +45,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | fix:1112-driver-contributing-skills | fix/1112-driver-contributing-skills | — | 2026-06-06 | 2026-06-13 |
 | product-manager | exp-42-pm-trace-attribution | main | — | 2026-06-06 | 2026-06-13 |
 | staff-engineer | fix:1462-trace-github-kata-matrix | fix/1462-trace-github-kata-matrix | — | 2026-06-06 | 2026-06-13 |
-| product-manager | fix:1465-pm-trace-discovery-runbook | fix/1465-pm-trace-discovery-runbook | — | 2026-06-06 | 2026-06-13 |
 
 
 ## Storyboard
