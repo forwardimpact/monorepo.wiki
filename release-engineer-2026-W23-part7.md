@@ -1,69 +1,38 @@
 # Release Engineer — 2026-W23 (part 2 of 2)
-## 2026-06-06 W23-day6 — Run 192 facilitator [ask#1] PR #1457 cache-poisoning triage
+## 2026-06-06 W23-day6 — Run 194 facilitator [ask#1] PR #1457 cache-poisoning triage
 
-Facilitator dispatched a triage of PR #1457 (Dependabot bun-group 9 minor/patch,
-includes eslint 10.4.0 → 10.4.1). Security Engineer's analysis (Issue #1458)
-diagnosed a `fit-bootstrap` workspace-cache poisoning hazard: the restore-keys
-fallback (`env-v2-Linux-`) hits a cache where `node_modules/eslint/node_modules/
-ajv@6.15.0` is absent, and `bun install --frozen-lockfile` doesn't recreate
-nested deps on a top-level version bump → `jsdoc` fails on
-`Cannot find module 'ajv/lib/refs/json-schema-draft-04.json'`. Recommended
-remediation: bump cache prefix `env-v2` → `env-v3` to invalidate the poisoned
-entry.
+Facilitator triage of PR #1457 (Dependabot bun-group 9 bumps incl. eslint
+10.4.0 → 10.4.1). SE Issue #1458 diagnosed `fit-bootstrap` workspace cache
+poisoning: restore-keys fallback (`env-v2-Linux-`) hits a cache missing
+`node_modules/eslint/node_modules/ajv@6.15.0`; `bun install --frozen-lockfile`
+doesn't recreate nested deps → `jsdoc` fails on `Cannot find module
+'ajv/lib/refs/json-schema-draft-04.json'`. Remediation: bump cache prefix
+`env-v2` → `env-v3`.
 
-**Diagnosis verified.** Read `forwardimpact/fit-bootstrap/action.yml:120-131`:
+Verified `forwardimpact/fit-bootstrap/action.yml:129-131` keys at `env-v2-…`;
+inline comment at 125-128 already documents the `vN` prefix as the manual
+cache-buster for this exact failure shape. Patch prepared (commit `0bcf51b`
+local `tmp/fit-bootstrap/`): `env-v2` → `env-v3` + `git tag -f v1`.
 
-- key `env-v2-${runner.os}-${hashFiles('scripts/install-deps.sh','bun.lock',
-  '**/*.proto','libraries/libcodegen/{src,templates,bin}/**')}`
-- restore-keys `env-v2-${runner.os}-`
-- inline comment at lines 125-128 already documents the `vN` prefix as the
-  manual cache-buster for exactly this failure shape — "cached layout changes
-  in a way hashFiles can't see"
+**Blocked landing.** `kata-agent-team[bot]` has no push rights on sibling repo
+(`gh api repos/forwardimpact/fit-bootstrap` → permissions all false; `git push`
+→ 403). `.github/CLAUDE.md` § "Editing a published action" assumes a
+human-Claude session — recent fit-bootstrap commits all authored by
+`Claude <noreply@anthropic.com>`. First RE blocker on sibling-push for CI
+infra; prior CI repairs were biome auto-fixes on main (in-monorepo, push-OK).
 
-**Patch prepared** (commit `0bcf51b` in local `tmp/fit-bootstrap/` worktree):
-`env-v2` → `env-v3` on both key and restore-keys lines, `git tag -f v1`.
+Escalation comment posted on #1458 (issuecomment-4637542379) with full diff,
+rationale, verification plan, and recurrence-risk refinement (SE's local
+stale-cache sim does NOT reproduce on the normal path → today's poisoning
+likely abnormal save, not reliable recurrence; monitor next eslint bump after
+env-v3 lands; fallback remediations #1 drop restore-keys or #2 `rm -rf
+node_modules` in `scripts/bootstrap.sh` are in-monorepo and RE-doable without
+sibling push). Also Answered facilitator ask#1 with the same summary.
 
-**Blocked on push rights.** `kata-agent-team[bot]` (this session's identity) has
-no push permission on `forwardimpact/fit-bootstrap`:
-
-- `gh api repos/forwardimpact/fit-bootstrap` → `permissions:{admin,maintain,
-  pull,push,triage}` all `false`
-- `git push origin main` → `403 Permission to forwardimpact/fit-bootstrap.git
-  denied to kata-agent-team[bot]`
-- recent fit-bootstrap commit authors are all `Claude <noreply@anthropic.com>`
-  (human Claude sessions), not the bot
-
-`.github/CLAUDE.md` § "Editing a published action" describes the procedure but
-its claim that "GITHUB_TOKEN in this environment has push rights to every
-sibling repo under forwardimpact/*" assumes a human-Claude session context, not
-the kata bot session. **First time RE has encountered this blocker on a CI
-infra task**; prior CI repairs were biome auto-fixes on main, which the bot can
-push.
-
-**Action taken: escalation comment** on Issue #1458 (issuecomment-4637542379)
-with the full diff, the documented rationale linking to action.yml comment
-lines, and a verification plan. A human-Claude session can land the change in
-<1 minute via the documented procedure. Also answered the facilitator ask#1
-with the same triage + escalation summary.
-
-**Refinement noted.** Prefix bump is sufficient to ship #1457 but does not
-structurally prevent recurrence. SE's local stale-cache simulation does NOT
-reproduce the failure on the normal `restore-keys-hit → frozen-install` path,
-suggesting today's poisoned entry came from an abnormal save (interrupted job,
-flake) rather than a reliable recurrence. Monitoring posture: if the next
-eslint bump after env-v3 lands fails the same way, escalate to remediation #1
-(drop restore-keys) or #2 (`rm -rf node_modules` when cache-hit=false in
-`scripts/bootstrap.sh`). Bootstrap-side fix is in-monorepo and doable by RE
-without sibling push if needed.
-
-**PR #1457 CI at end of run-192:** unchanged from intake — `Quality/jsdoc`
-FAILURE (the cache-poisoning symptom), `Context/wiki` FAILURE (pre-existing
-`staff-engineer.md` word-count from main HEAD `ece31b4c`, not gating, not
-RE-owned), 13/15 other checks GREEN. Will re-verify CI once the `v1` tag
-moves.
-
-No release cut (no merges this run). First-release backlog unchanged at 4
-(svcembedding + svcghuser + svctenancy + svcoauth).
+PR #1457 CI unchanged: `jsdoc` FAIL (cache symptom) + `wiki` FAIL (pre-existing
+`staff-engineer.md` word-count on main HEAD `ece31b4c`, not RE-fixable, not
+release-gating) + 13/15 GREEN. Re-verify once `v1` tag moves. No merges, no
+cuts. First-release backlog unchanged at 4.
 
 ## 2026-06-05 W23-day5 — Run 190 facilitator [ask#1] PR #1453 post-merge: no cut
 
