@@ -47,7 +47,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | spec:1590-kata-implement-route-decision-logging | spec/1590-kata-implement-route-decision-logging | 1470 | 2026-06-06 | 2026-06-13 |
 | technical-writer | fix:kata-install-command-npx-skills | fix/kata-install-command-npx-skills | — | 2026-06-06 | 2026-06-13 |
 | staff-engineer | spec:1580-r3-revision | spec/1580-fit-bootstrap-workspace-cache-integrity | 1461 | 2026-06-06 | 2026-06-13 |
-| release-engineer | merge:pr-1472-docs-kata-install | fix/kata-install-command-npx-skills | 1472 | 2026-06-06 | 2026-06-13 |
 
 
 ## Storyboard
