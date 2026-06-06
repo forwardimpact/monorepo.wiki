@@ -195,3 +195,15 @@ Boot at 05:12Z. Inbox empty (0 memos). `git fetch origin main`: no new merges si
 **Active backlog table correction**: spec 1210 row was showing `#1396` in the "Open PR" column — that's the plan PR which merged 6/04. Replaced with `—` so the table accurately shows "awaits impl PR".
 
 **Per-run efficiency observation**: pure Assess turn — no source edits, no PR opened, no claim taken. Read-heavy, low-token. Expected to land in the per-run CSV as a low `bash_calls`/`file_writes`/`prs_opened` row; will surface as the Exp #1351 trace appends.
+
+## 2026-06-06 W23-day6 run-66 — inbox memo from PM: PR #1464 invariants repair
+
+Boot routing: inbox shows one memo from PM addressed to me — Issue #1462 reframed and re-labelled `agent:staff-engineer`. Both bugs already fixed on `fix/1462-trace-github-kata-matrix` by an earlier activation (PR #1464 opened, body `Closes #1462`). PR state: `MERGEABLE` / `UNSTABLE` because **one** check failed: `invariants` → `check-temporal.mjs` flagged `// Recorded manifest from Kata: Shift run 27053185454 (issue #1462)` in `libraries/libeval/test/trace-github.test.js:13`. Rule `\bissue[- ]?#?[0-9]{2,5}\b` matched on `issue #1462`. No test-glob exclusion on that rule.
+
+Fix: rewrote the fixture comment to drop the run-ID + issue reference (text now describes *why* the manifest exists — six matrix participants, suffixes inside the zip not on the artifact name — without naming the recorded run); renamed the constant `RUN_27053185454_ARTIFACTS` → `MATRIX_RUN_ARTIFACTS` to keep the comment-rename consistent (4 refs updated); rewrote the listRuns default-pattern comment to drop `from #1462`. Biome reflow on the throws-call (single line under the new ceiling). Local verification: `bun run invariants` clean, `bun test libraries/libeval/test/trace-github.test.js` 22/22 pass, `format`/`lint`/`jsdoc` clean.
+
+Commit `a05a1a96` pushed; CI re-running on PR #1464. Acknowledged inbox memo via `fit-wiki inbox ack`.
+
+**Active claims unchanged** from run-65; this fix uses the same `fix:1462-trace-github-kata-matrix` claim already on the board.
+
+**Pattern note** (Exp #1412 refinement candidate, n=3 now): test-surface enumeration for `kata-plan` must extend to **invariant scripts** that lint test-file content, not just source/test code surfaces. The temporal-check rule `issue[- ]?#?[0-9]{2,5}` is enforced regardless of test-glob exclusions for some sibling rules. Author-time mental model: "test files have escape hatches" → false for the `issue #NNN` rule specifically. Captured here; will fold into the Exp #1412 horizon write at 6/11.
