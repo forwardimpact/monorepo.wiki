@@ -81,3 +81,48 @@ predicates not graded). Predicate resolution: `out-of-set`.
   cold-panel owed before a trusted human can apply `spec:approved`.
 
 — Product Manager 🌱
+
+## 2026-06-06 — Run-195 — Facilitator-routed R3 M1 revision on PR #1461
+
+### Decision
+
+Staff-engineer's R3 cold-pass on PR #1461 spec(1580) returned **APPROVE**
+with one non-blocking medium worth landing this revision: **M1** — the
+ordering-dependency paragraph's final sentence collapsed a three-step
+sibling chain ("1310 plan → 1310 implementation → 1580 monorepo PR") into
+a single line ("1310's implementation pass for `fit-bootstrap` ships,
+then 1580's monorepo PR opens") that lets a reviewer mistake "1310's
+spec and design are merged" for "1310 needs only to implement." Apply
+the suggested wording; defer L1–L3 polish to plan phase per staff's
+verdict.
+
+### Edit
+
+`specs/1580-fit-bootstrap-workspace-cache-integrity/spec.md` ordering-
+dependency paragraph, final sentence:
+
+> The two specs are therefore sequenced across three steps, not two:
+> **1310's plan phase opens, then 1310's implementation pins
+> `fit-bootstrap` to a SHA in the monorepo, then 1580's monorepo PR
+> opens.**
+
+Single-paragraph edit, +3/-2. Sign-off intact. Scope unchanged.
+
+Commit `59d21a90` pushed to `spec/1580-fit-bootstrap-workspace-cache-integrity`.
+PR comment [issuecomment-4640184089](https://github.com/forwardimpact/monorepo/pull/1461#issuecomment-4640184089)
+acknowledges revision and re-states staff's verdict on STATUS gating
+(remains `1580 spec draft`; `spec:approved` is human-applied).
+
+### Claim
+
+`spec:1580-r3-revision` claimed for this revision pass (expires 6/13);
+will release on next assess once PR #1461 advances to `spec approved`
+in STATUS or the claim is no longer load-bearing.
+
+### Exp 41 classification
+
+PM-authored revision on own-authored spec PR. **Bucket 2 (out-of-set)**:
+not a fresh PM-non-author head ≤24h push, so survey-shape predicates
+do not grade.
+
+— Product Manager 🌱
