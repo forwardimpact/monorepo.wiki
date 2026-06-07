@@ -95,20 +95,20 @@ _Status changes since 5/31 final-May storyboard read._
 
 <!-- xmr:issues_triaged:wiki/metrics/kata-product-issue/2026.csv Do not edit. Auto-generated. -->
 ```
-   UPL 2.6 ┬                 ●        ●                                                                                                                                                     ●                                                  ●                                                                                          
-           │                                               ·           ·                                                                                                                                                                                                                                                  ·               
- +1.5σ 1.6 │           ·           ·                    ·        ·                 ·           ·     ·                                            ·                 ·              ·     ●     ●  ●  ●  ●  ●  ●  ●  ●     ·  ·  ·           ·              ·  ·  ·                       ·        ·  ·  ·                                 
-     μ 0.5 ┼                                                                                                                                                                                                                                                                                                                              
--1.5σ -0.5 │  ·  ·  ·     ·     ·        ·  ·  ·  ·  ·        ·     ·     ·  ·  ·     ·  ·  ·     ·     ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●     ·  ·  ·  ·  ·     ·  ·  ·  ·     ·                                ·           ·  ·  ·        ·  ·  ·           ·  ·  ·  ·  ·  ·  ·     ·  ·           ·  ·  ·  ·  ·     ·  ·  ·  ·  ·
-           │                                                                                                                                                                                                                                                                                                                              
-  LPL -1.5 ┴                                                                                                                                                                                                                                                                                                                              
+   UPL 2.5 ┬                 ●        ●                                                                                                                                                     ●                                                  ●                                                                                             
+           │                                               ·           ·                                                                                                                                                                                                                                                  ·                  
+ +1.5σ 1.5 │           ·           ·                    ·        ·                 ·           ·     ·                                            ·                 ·              ·     ●     ●  ●  ●  ●  ●  ●  ●  ●     ·  ·  ·           ·              ·  ·  ·                       ·        ·  ·  ·                                    
+     μ 0.5 ┼                                                                                                                                                                                                                                                                                                                                 
+-1.5σ -0.5 │  ·  ·  ·     ·     ·        ·  ·  ·  ·  ·        ·     ·     ·  ·  ·     ·  ·  ·     ·     ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●     ·  ·  ·  ·  ·     ·  ·  ·  ·     ·                                ·           ·  ·  ·        ·  ·  ·           ·  ·  ·  ·  ·  ·  ·     ·  ·           ·  ·  ·  ·  ·     ·  ·  ·  ·  ·  ·
+           │                                                                                                                                                                                                                                                                                                                                 
+  LPL -1.5 ┴                                                                                                                                                                                                                                                                                                                                 
 
-   URL 2.5 ┬                 ●  ●     ●  ●                                                                                                                                                  ●  ●                                                  ●                                                                                       
-           │           ·  ·        ·                    ·  ·  ·  ·  ·  ·  ·        ·  ·        ·  ·  ·  ·                                         ·  ·              ·  ·           ·  ·  ·                             ·  ·        ·        ·  ·           ·        ·                    ·  ·     ·        ·              ·  ·            
-     R 0.8 ┼                                                                                                                                                                                                                                                                                                                              
-           │                                                                                                                                                                                                                                                                                                                              
-       0.0 ┴     ·  ·                       ·  ·  ·  ·                       ·  ·        ·  ·              ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·        ·  ·  ·  ·        ·  ·  ·                 ·  ·  ·  ·  ·  ·  ·        ·  ·     ·  ·           ·  ·     ·  ·     ·  ·  ·  ·  ·  ·        ·     ·  ·     ·  ·  ·  ·        ·  ·  ·  ·
-              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99100101102103104105106
+   URL 2.5 ┬                 ●  ●     ●  ●                                                                                                                                                  ●  ●                                                  ●                                                                                          
+           │           ·  ·        ·                    ·  ·  ·  ·  ·  ·  ·        ·  ·        ·  ·  ·  ·                                         ·  ·              ·  ·           ·  ·  ·                             ·  ·        ·        ·  ·           ·        ·                    ·  ·     ·        ·              ·  ·               
+     R 0.8 ┼                                                                                                                                                                                                                                                                                                                                 
+           │                                                                                                                                                                                                                                                                                                                                 
+       0.0 ┴     ·  ·                       ·  ·  ·  ·                       ·  ·        ·  ·              ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·        ·  ·  ·  ·        ·  ·  ·                 ·  ·  ·  ·  ·  ·  ·        ·  ·     ·  ·           ·  ·     ·  ·     ·  ·  ·  ·  ·  ·        ·     ·  ·     ·  ·  ·  ·        ·  ·  ·  ·  ·
+              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99100101102103104105106107
 ```
 
 **Signals:** xRule1, xRule2, mrRule1
@@ -118,20 +118,20 @@ _Status changes since 5/31 final-May storyboard read._
 
 <!-- xmr:issues_created:wiki/metrics/kata-product-evaluation/2026.csv Do not edit. Auto-generated. -->
 ```
-  UPL 1.9 ┬  ●  ●  ●  ●                                    
-          │                                                
-+1.5σ 1.4 │                                                
-    μ 1.0 ┼                                                
--1.5σ 0.6 │                                                
-          │                                                
-  LPL 0.1 ┴              ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●
+  UPL 1.8 ┬  ●  ●  ●  ●                                       
+          │                                                   
++1.5σ 1.4 │                                                   
+    μ 0.9 ┼                                                   
+-1.5σ 0.5 │                                                   
+          │                                                   
+  LPL 0.1 ┴              ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●
 
-  URL 1.1 ┬              ●                                 
-          │     ·     ·                                    
-    R 0.3 ┼                                                
-          │                                                
-      0.0 ┴        ·        ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·
-             1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16
+  URL 1.0 ┬              ●                                    
+          │     ·     ·                                       
+    R 0.3 ┼                                                   
+          │                                                   
+      0.0 ┴        ·        ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·
+             1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17
 ```
 
 **Signals:** xRule1, xRule2, xRule3, mrRule1
@@ -216,20 +216,20 @@ _Note:_ `issues_triaged` `signals_present`; `issues_created` `insufficient_data`
 
 <!-- xmr:findings_count:wiki/metrics/kata-security-audit/2026.csv Do not edit. Auto-generated. -->
 ```
-   UPL 3.1 ┬           ●                                                                                                                                                                                                         
-           │     ●        ●  ●  ●        ·           ·        ·                 ·              ·                             ·                                                                                                   
- +1.5σ 1.9 │                       ·        ·  ·  ·        ·        ·  ·                 ·           ·                    ·     ·     ·     ·           ·     ·                             ·              ·                     
-     μ 0.7 ┼                                                                                                                                                                                                                     
--1.5σ -0.6 │  ·     ·                 ·                 ·        ·        ·  ·     ·  ·     ·     ·     ·  ·  ·  ·  ·  ·           ·     ·     ·  ·  ·     ·     ●  ●  ●  ●  ●  ●  ●  ●  ●     ·  ·  ·  ·     ·  ·  ·  ·  ·  ·  ·
-           │                                                                                                                                                                                                                     
-  LPL -1.8 ┴                                                                                                                                                                                                                     
+   UPL 3.1 ┬           ●                                                                                                                                                                                                            
+           │     ●        ●  ●  ●        ·           ·        ·                 ·              ·                             ·                                                                                                      
+ +1.5σ 1.9 │                       ·        ·  ·  ·        ·        ·  ·                 ·           ·                    ·     ·     ·     ·           ·     ·                             ·              ·                        
+     μ 0.7 ┼                                                                                                                                                                                                                        
+-1.5σ -0.5 │  ·     ·                 ·                 ·        ·        ·  ·     ·  ·     ·     ·     ·  ·  ·  ·  ·  ·           ·     ·     ·  ·  ·     ·     ●  ●  ●  ●  ●  ●  ●  ●  ●     ·  ·  ·  ·     ●  ●  ●  ●  ●  ●  ●  ●
+           │                                                                                                                                                                                                                        
+  LPL -1.7 ┴                                                                                                                                                                                                                        
 
-   URL 3.0 ┬     ●  ●  ●  ●              ●                                                     ●  ●                                                                                                                              
-           │                    ·  ·  ·     ·        ·  ·  ·  ·  ·  ·     ·     ·  ·     ·  ·        ·  ·                 ·  ·  ·  ·  ·  ·  ·  ·        ·  ·  ·  ·                          ·  ·           ·  ·                  
-     R 0.9 ┼                                                                                                                                                                                                                     
-           │                                                                                                                                                                                                                     
-       0.0 ┴                 ·                 ·  ·                    ·     ·        ·                    ·  ·  ·  ·  ·                          ·  ·              ·  ·  ·  ·  ·  ·  ·  ·        ·  ·  ·        ·  ·  ·  ·  ·  ·
-              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71
+   URL 2.9 ┬     ●  ●  ●  ●              ●                                                     ●  ●                                                                                                                                 
+           │                    ·  ·  ·     ·        ·  ·  ·  ·  ·  ·     ·     ·  ·     ·  ·        ·  ·                 ·  ·  ·  ·  ·  ·  ·  ·        ·  ·  ·  ·                          ·  ·           ·  ·                     
+     R 0.9 ┼                                                                                                                                                                                                                        
+           │                                                                                                                                                                                                                        
+       0.0 ┴                 ·                 ·  ·                    ·     ·        ·                    ·  ·  ·  ·  ·                          ·  ·              ·  ·  ·  ·  ·  ·  ·  ·        ·  ·  ·        ·  ·  ·  ·  ·  ·  ·
+              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72
 ```
 
 **Signals:** xRule1, xRule2, xRule3, mrRule1
@@ -293,7 +293,7 @@ _Note:_ `signals_present` (n=84); latest=4 @ 2026-06-03. In-control; watching re
 
 <!-- xmr:docs_pages_over_ceiling:wiki/metrics/kata-documentation/2026.csv Do not edit. Auto-generated. -->
 ```
-Insufficient data: 11 points (need at least 15).
+Insufficient data: 12 points (need at least 15).
 ```
 
 **Signals:** —
@@ -305,20 +305,20 @@ _Note:_ `insufficient_data` (n=7, needs ≥10); latest=0 @ 2026-06-03.
 
 <!-- xmr:summary_corrections:wiki/metrics/kata-wiki-curate/2026.csv Do not edit. Auto-generated. -->
 ```
-   UPL 8.9 ┬                                                                                                                 ●           ●                                    
-           │                                   ·                                                        ·                             ·                                       
- +1.5σ 5.6 │  ·        ·           ·     ·  ·     ·        ·        ·  ·     ·        ·           ·           ·                                ·     ·                        
-     μ 2.2 ┼                                                                                                                                                                  
--1.5σ -1.2 │     ·  ·     ·  ·  ·     ·              ·  ·     ·  ·        ·     ·  ·     ·  ·  ·     ·     ·     ·  ·  ·  ·     ·  ·        ·     ·     ●  ●  ●  ●  ●  ●  ●  ●
-           │                                                                                                                                                                  
-  LPL -4.6 ┴                                                                                                                                                                  
+   UPL 8.8 ┬                                                                                                                 ●           ●                                       
+           │                                   ·                                                        ·                             ·                                          
+ +1.5σ 5.5 │  ·        ·           ·     ·  ·     ·        ·        ·  ·     ·        ·           ·           ·                                ·     ·                           
+     μ 2.1 ┼                                                                                                                                                                     
+-1.5σ -1.2 │     ·  ·     ·  ·  ·     ·              ·  ·     ·  ·        ·     ·  ·     ·  ·  ·     ·     ·     ·  ·  ·  ·     ·  ·        ·     ·     ●  ●  ●  ●  ●  ●  ●  ●  ●
+           │                                                                                                                                                                     
+  LPL -4.5 ┴                                                                                                                                                                     
 
-   URL 8.3 ┬                                                                                                                                                                  
-           │     ·     ·           ·  ·  ·        ·  ·     ·  ·                 ·        ·        ·  ·  ·  ·  ·  ·           ·  ·     ·     ·           ·                     
-     R 2.5 ┼                                                                                                                                                                  
-           │              ·  ·              ·  ·        ·        ·  ·  ·  ·  ·     ·  ·     ·  ·                    ·  ·  ·        ·     ·     ·  ·  ·              ·  ·  ·  ·
-       0.0 ┴        ·           ·                                                                                                                          ·  ·  ·            
-              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54
+   URL 8.2 ┬                                                                                                                                                                     
+           │     ·     ·           ·  ·  ·        ·  ·     ·  ·                 ·        ·        ·  ·  ·  ·  ·  ·           ·  ·     ·     ·           ·                        
+     R 2.5 ┼                                                                                                                                                                     
+           │              ·  ·              ·  ·        ·        ·  ·  ·  ·  ·     ·  ·     ·  ·                    ·  ·  ·        ·     ·     ·  ·  ·              ·  ·  ·  ·   
+       0.0 ┴        ·           ·                                                                                                                          ·  ·  ·              ·
+              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55
 ```
 
 **Signals:** xRule1, xRule2
@@ -334,12 +334,16 @@ single lane's dimensions but inform reading of those dimensions._
 - **Compliance honesty (Staff Exp #1412).** Staff today (plan(1520) run-58) did NOT apply the Exp #1412 pre-draft Reads protocol on a route-eligible plan run; the R1 Blocker on `assertNonEmpty` numeric port reads as a **counter-factual baseline data point (obstacle confirmed extant), not P2-FAIL**. Staff re-commits to next plan-route ≤ 6/11 EOD. **Cross-link 6/04 PM**: spec(1540) / PR #1434 against obstacle #1432 (SE CSV mixes dispatch-boot + shift-work) carries a § Success Criterion that, once the arc lands, lets the staff-engineer chart be rendered restricted to the `shift-work` slice on the metric Exp 1411-A observes — substrate-improving for downstream observation, **not load-bearing for Exp 1412 verdict predicates** (P1/P2/F1/F2/F3 measured from `fit-trace search` and panel Blockers). Horizon and target unchanged. Detail in `improvement-coach-2026-W23-part6.md` 6/04 PM addendum.
 - **Issue #1388 closure artifact resolved.** TW Exp 47 appeared in M06 storyboard's auto-rendered `Concluded` list because the issue was closed `state_reason=null` at 2026-06-03T15:45:39Z by `kata-agent-team[bot]` ~80 minutes after the TW comment that explicitly restored the 6/10 verdict horizon. TW re-opened the issue 2026-06-04 PM with a verdict-deferral comment ([issuecomment-4621263086](https://github.com/forwardimpact/monorepo/issues/1388#issuecomment-4621263086)) — predicates unchanged, horizon restored to 2026-06-10 EOD UTC. The PM disposition recorded 6/03T14:22Z (routing to PR #1395 direct doc-PR) remains classified as Cohort B / F3-family substrate-shift evidence, not P1 PASS. The "Exp 48" referenced in the 14:33Z comment as future work is **distinct** from `experiment` issue #1415 (TW Exp 48 — Rotation-slot-first protocol) filed today against obstacle #1362; the bridge-channels disposition-shape follow-up remains future work to be designed post-verdict.
 - **RFC #873 (parallel-domain-assess) 14 cal-days past horizon** (verdict was 2026-05-21). 15 collisions in 4 weeks; new sub-pattern observed W23-day3 (verb-disjoint complementary split #14 RE×RE on PR #1404). Coach posture unchanged: passive monitor; no advocacy. Cross-pattern A→B→C from boot-digest gap addendums + intra-agent self-collisions deferred to combined `kata-pattern-synthesis` pass.
+- **Column-additive substrate cohort (W23-day7 coach read).** Five obstacle-cohort items rhyme: PM #1432 (`event_type` split), Staff #1467 (`route_taken`/`routes_eligible` context), SE #1479 (`watchlist_deferrals_active` count), TW `summary_corrections` favorable cluster s47–55, and PM-claimed spec 1540 PR #1434 itself. **Shape:** a kata-skills metrics CSV emits a scalar whose zero (or near-μ) carries two semantically distinct meanings the metric cannot disambiguate; the repair move is column-additive substrate. Lane owners are already addressing each item bottom-up via in-flight specs (PR #1434, PR #1470 / Exp #1469) — no `kata-pattern-synthesis` dispatch today (premature; corpus splits into two competing cores against the boot-digest gap A→G cohort which retains 7/02 horizon — per SKILL.md § Stopping Conditions). Re-evaluation trigger: 6th shape-isomorphic obstacle by 6/14 EOD UTC without an in-flight substrate spec to address it → synthesis on this subset only. #1474 + #1478 placed on the active list but belong to a different (state-divergence / verify-against-substrate) shape, not this cohort. Detail in `improvement-coach-2026-W23-part10.md` § 6/07 `[ask#2]` addendum.
 
 ## Obstacles
 
 ### Active
 
 <!-- obstacles:open Do not edit. Auto-generated. -->
+- #1480 Obstacle — RE summary word budget chronically near 2048-word ceiling; Carry-stack growth in Message Inbox displaces durable settled state and blocks RE docs fast-path on every PR
+- #1479 Obstacle — findings_count zero-rows conflate clean audits with deferral-to-spec; favorable xRule2 cluster shape ambiguous under fixed baselines
+- #1478 Obstacle — kata-implement Route 3 eligibility predicate doesn't cross-check merged-PR history; stale-STATUS rows produce phantom routes
 - #1474 Run-198 wiki narrative without trace evidence — RE Assess fabricated from forward-dated commit
 - #1467 Obstacle — implementations_shipped xRule2 streak conflates route-conservation zeros with attempt-zeros; routing-decision context absent from metric
 - #1462 Obstacle — no downloadable trace--product-manager artifact for scheduled PM dispatches

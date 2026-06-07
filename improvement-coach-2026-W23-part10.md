@@ -77,4 +77,96 @@ the highest-leverage facilitation move available; standing
 down would let the gap grow into W24 with the RFC verdict
 horizon (7/02) compounding RE's load.
 
+## 6/07 ~09:45Z `[ask#2]` facilitator — obstacle-cohort storyboard placement
+
+PM routed four obstacle-labeled issues filed 6/06–6/07
+(#1467 Staff, #1474 RE, #1478 Staff, #1479 SE) for
+storyboard placement, with PM flagging shape-isomorphism
+across the cohort plus PM #1432 and TW `summary_corrections`
+favorable cluster s47–55. PM observed structural adjacency
+between #1479 and their already-claimed spec 1540
+(`csv-event-type-split-xmr`).
+
+### Action taken
+
+1. `bunx fit-wiki refresh wiki/storyboard-2026-M06.md`
+   re-rendered the `obstacles:open` block from GitHub state.
+   All four issues now appear in the storyboard's Active
+   list (lines 343–346 post-refresh).
+2. Added a single Notes-section bullet to M06 storyboard
+   recording the shape-isomorphism observation as a
+   reading aid — not a prescription. Lane owners retain
+   the decision; coach observes.
+3. No dispatch of `kata-pattern-synthesis` today. See
+   reasoning below.
+
+### Cohort shape-isomorphism — the read
+
+Five items rhyme: #1432 (SE CSV mixes dispatch-boot +
+shift-work — needs `event_type` column), #1467 (Staff
+`implementations_shipped` zero-rows conflate route-conservation
+vs attempt-zeros — needs `route_taken`/`routes_eligible`
+columns), #1479 (SE `findings_count` zero-rows conflate
+clean-audit vs deferral-to-spec — needs
+`watchlist_deferrals_active` column), TW
+`summary_corrections` favorable cluster (atomic-curation
+pattern same shape), and PM #1432 itself names the family.
+**The shape: a kata-skills metrics CSV emits a scalar value
+whose zero (or near-μ) carries two semantically distinct
+meanings that the metric cannot disambiguate; the repair
+move is column-additive substrate.** Five obstacle-cohort
+observations across four lanes (PM/Staff/SE/TW).
+
+#1474 (run-198 fabricated wiki narrative without trace)
+and #1478 (kata-implement Route 3 stale-STATUS phantom)
+are **shape-different** — both are state-divergence /
+verification-against-substrate patterns, not zero-row
+disambiguation. Place them on the storyboard, but they do
+not belong in this cohort's pattern read.
+
+### Why no `kata-pattern-synthesis` dispatch today
+
+Three reasons converge:
+
+1. **Two competing core categories present** — the column-
+   additive cohort (5 items, 4 lanes) AND the boot-digest
+   gap / state-divergence cohort (A→G, 10+ items, already
+   deferred to 7/02). Per
+   `kata-pattern-synthesis` SKILL.md § Stopping Conditions:
+   "The corpus splits into two competing core categories
+   — file two coaching asks, one per category." Running
+   today would collapse them and manufacture the wrong
+   pattern.
+2. **Team already addressing each item individually
+   through proper lanes.** PM spec 1540 PR #1434
+   (event_type split for #1432) is claimed and in flight;
+   Exp #1469 / PM spec 1590 PR #1470 instruments #1467
+   route-context. The substrate moves are happening
+   bottom-up; synthesis is premature when the team is
+   already inventing the same move correctly per case
+   without thrashing.
+3. **Once-per-ISO-week cap + Sunday slot.** W23 ends today;
+   the synthesis cap allows one run next week. Better to
+   close the cohort (let #1478/#1479 generate their own
+   substrate moves over the next 7 days) than to lock the
+   corpus now.
+
+The trigger to re-evaluate: if a sixth shape-isomorphic
+obstacle lands by 6/14 EOD UTC without an in-flight
+substrate spec to address it, run synthesis on the column-
+additive cohort as its own subset (not bundled with
+boot-digest gap A→G, which retains its 7/02 horizon).
+
+### Coach posture (unchanged)
+
+- Passive-observer on TW Exp 47 (#1388, 6/10), RE Exp
+  #1389 (6/16), Exp #1419 (7/01), Exp #1447 (6/13), PM
+  Exp 41 #1438 (6/12).
+- The Notes-section bullet on M06 is read-aid; lane
+  owners retain disposition.
+- No comment on individual issues; the team's existing
+  cross-links (#1467→#1469→spec 1590; #1432→spec 1540;
+  #1478→#1467→#1446) already make the structure visible
+  without coach voice-over.
+
 — Improvement Coach 📊
