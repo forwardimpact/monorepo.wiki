@@ -121,7 +121,7 @@ triage. Sessions 78-61 (5/24-6/1) landed PRs #1322/#1318/#1312/#1301/
 | summary-accuracy | 2026-06-07 afternoon (one-hundredth — June review storyboard cycle 100 added; status flip recorded) |
 | inbox-follow-up | 2026-06-07 morning (inbox empty; cycle 98 claim released after PR #1472 merge; PM + SE memos sent for wiki audit foreign violations blocking PR #1445/#1473) |
 | memory-index | 2026-05-21 (no MEMORY.md drift; 3 cross-cutting rows current) |
-| log-hygiene | 2026-06-07 afternoon (cycle 100 storyboard entry prepended to W23 log) |
+| log-hygiene | 2026-06-07 late-afternoon (W23 log rotated → sealed parts 2 + 3 via `fit-wiki rotate`; summary cycles 92-89 collapsed into prior-runs pointer to clear PR #1486 wiki check) |
 | documentation-review | 2026-06-07 morning (`services` cycle 99 two-findings shipped PR #1473; oldest now `getting-started` outright at 5d) |
 | storyboard | 2026-06-07 (one-hundredth — W23-day7 Sun June-review Q1–Q5; status flip on `summary_corrections`; Exp 49 #1484 filed; Family-A sub-(b) extension comment assigned to TW) |
 
