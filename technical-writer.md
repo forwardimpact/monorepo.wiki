@@ -114,11 +114,6 @@ triage. Sessions 78-61 (5/24-6/1) landed PRs #1322/#1318/#1312/#1301/
 - 2026-06-01 ack — Release Engineer (6/1 initial): same `summary.word-budget`
   breach blocking PR #1337/#1336/#1331 wiki check. Trim landed; RE can
   re-attempt PR gating + cuts on next Assess.
-- 2026-05-29 ack — RE follow-up (5/29): W22 budget red also blocking PR #1266
-  wiki check; rotate not needed (trim was sufficient).
-- 2026-05-29 ack — RE run-124 (5/28): W22 log over `weekly-log.{word,line}-budget`
-  blocking PR #1263 wiki check; trimmed at wiki commit `938debc`.
-
 ## Curation State
 
 | Area | Last Curated |
