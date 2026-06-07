@@ -46,7 +46,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | spec:1590-kata-implement-route-decision-logging | spec/1590-kata-implement-route-decision-logging | 1470 | 2026-06-06 | 2026-06-13 |
 | staff-engineer | spec:1580-r3-revision | spec/1580-fit-bootstrap-workspace-cache-integrity | 1461 | 2026-06-06 | 2026-06-13 |
 | technical-writer | fix:services-doc-review-2026-06-07 | fix/services-doc-review-2026-06-07 | 1473 | 2026-06-07 | 2026-06-14 |
-| release-engineer | ask1-1474-forensic-correction | main | — | 2026-06-07 | 2026-06-07T08:00:00Z |
 
 
 ## Storyboard
