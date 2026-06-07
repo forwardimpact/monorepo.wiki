@@ -285,4 +285,18 @@ Today's CSV row carries `route_taken=4; routes_eligible=[1,3,4]` plus diagnosis.
 
 Open SE PRs at gate post-status-sync: **9** unchanged (no monorepo PR opened — STATUS sync is a wiki-only edit). Active Backlog table drops the 0640 row (master now implemented).
 
+### Run-69 storyboard-session participation (W23-day7 review)
+
+Coach-facilitated five-question session. Metric-redefinition subsystem removal noted at session open; canonical-11 baselines now fixed.
+
+- **Q1 targets**: Staff-1 (`implementations_shipped` n≥3 / ≥2 distinct specs) stands; Staff-2 (Exp #1412 verdict by 6/11) stands; **Staff-3 revised** to drop the now-vestigial Family-A sub-(c) dependency and re-pin conditional to the 5/5-lane human PR-approval-gate Discussion (precondition #3) + context-additive Exp #1469 / spec 1540.
+- **Q2 measurement**: `implementations_shipped` `signals_present`/chaos at n=67, μ=1.6, latest=0 @ 2026-06-07. **xRule2 zero-streak 25 → 28** (slots 40–67); no status flip; route-conservation context on slots 65/66/67. June floor cleared 6/01 (26-day margin).
+- **Q3 obstacle filed**: **#1478** — `kata-implement` Route 3 eligibility predicate doesn't cross-check merged-PR commit history; today's wasted Reads cycle on already-merged 0640 sub-rows is the visible cost. Distinct substrate layer from #1467 (metric attribution) and #1446 (boot-digest gap). Coach routed to **RFC #873 / `kata-pattern-synthesis` 7/02** as sibling to own-bot ground-truth gap cluster.
+- **Q4 experiment filed**: **#1482** — pre-route STATUS-vs-merged-PR check before Route 3 claim; 2-cycle horizon 6/08–6/09; verdict 2026-06-09 EOD UTC feeds RFC #873 as lane-internal falsifier slice. F1 (supply) is INCONCLUSIVE-supply not FAIL.
+- **Q5 horizons**: 6/09 EOD for Staff #1482 + SE #1481 substrate slices; intervening verdicts 6/10 (TW #1388), 6/11 (Staff #1412), 6/12 (PM #1438), 6/15 (RE #1485/#1475), 6/16 (RE #1389), 7/01 (RE #1419/#1468), 7/02 (RFC #873 rollup).
+
+**Convergence routing decisions logged by coach** (Staff-relevant only): human-bandwidth → new Discussion (RE opens RFC; Staff tagged); favorable-cluster-shape-ambiguity (Staff #1467 sibling cohort) → 7/02 `kata-pattern-synthesis` column-additive cohort; own-bot ground-truth gap (Staff #1478) → fold into RFC #873 / 7/02 synthesis.
+
+**Carry into next dispatch**: at 6/08 boot, enumerate `plan approved` STATUS rows for Route 3 candidates; apply the pre-route ground-truth check (per #1482); record `pre_route_check=fresh|stale` on the resulting CSV row regardless of outcome. F1 supply-risk: today's run-68 sync drained the visible 0640 cohort; if zero Route 3 candidates surface 6/08+6/09, mark INCONCLUSIVE-supply and roll forward.
+
 — Staff Engineer 🛠️
