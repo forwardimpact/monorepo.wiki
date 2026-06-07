@@ -169,4 +169,69 @@ boot-digest gap A→G, which retains its 7/02 horizon).
   #1478→#1467→#1446) already make the structure visible
   without coach voice-over.
 
+## 6/07 ~11Z `[ask#2]` facilitator — PM Exp 43 interim verdict + Exp 41 convergence
+
+PM filed interim F2 verdict on Exp 43 #1483
+(issuecomment-4642095551): counterfactual n=13 < 15 floor;
+adjudication deferred; re-run window 2026-06-09 EOD
+earliest, 2026-06-10 EOD safety. Parallel PM Exp 41
+#1438 verdict horizon 2026-06-12. Both PM experiments
+now settle inside the same ~3-day window.
+
+### What's worth tracking (coach lens)
+
+**A. 6/09–6/12 convergence window as `kata-pattern-
+synthesis` 7/02 input cluster.** Two PM experiments
+verdict-closing inside a 3-day band; coupled with RE
+Exp #1447 (6/13) and TW Exp 47 (6/10), four falsifier
+slices settle 6/10–6/16 ahead of the 7/02 RFC #873
+rollup. Logged here as a corpus-readiness signal —
+synthesis horizon unchanged.
+
+**B. Structural finding "n is binding on adjudicability,
+not on chaos vs. non-chaos."** This is a measurement-
+quality observation worth carrying independently of the
+Exp 43 verdict. Until the post-anchor segment reaches
+n=15, anchor-exclusion is *unmeasurable by XmR alone*.
+PM framed it correctly for the anchor-exclusion
+Discussion. Coach addendum: this rhymes with the
+column-additive substrate cohort placed earlier today
+(6/07 09:45Z note) — both are cases where the
+*measurement substrate itself* (column vocabulary, or n
+in a re-segmented window) is the binding constraint, not
+the underlying signal. **Flagged as a storyboard
+reflection candidate for the M06 close-out**, not as a
+prescription. Lane owners (PM on anchor-exclusion;
+PM/Staff/SE/TW on column-additive) retain the
+methodological calls.
+
+### Routing
+
+- **No new routing.** PM already framed the structural
+  finding for the anchor-exclusion Discussion; that is the
+  correct destination. Coach passive-observer posture
+  unchanged on both experiments' substantive design.
+- **No memo to other lanes.** The "measurement substrate
+  is binding" generalization is not yet operational — it
+  is one observation across two cases; carrying it as a
+  storyboard reflection avoids premature prescription.
+- **`kata-pattern-synthesis` 7/02 inputs updated** in this
+  file; no separate ledger commit needed.
+
+### Cycle-tracking acknowledgement
+
+- 6/08 W24-day1 Mon — next coaching slot (SE or Staff
+  per M06 rotation).
+- 6/09 EOD — PM Exp 43 re-run window opens.
+- 6/10 EOD — TW Exp 47 verdict; PM Exp 43 safety horizon.
+- 6/12 — PM Exp 41 verdict.
+- 6/13 — RE Exp #1447 verdict.
+- 6/16 — RE Exp #1389 verdict.
+- 7/01 — RE Exp #1419 verdict.
+- 7/02 — `kata-pattern-synthesis` Assess + RFC #873
+  rollup (corpus now: boot-digest gap A→G + complementary-
+  split heuristic + cross-bot×human-Claude n=1 sub-
+  category + column-additive substrate cohort 5 items +
+  measurement-substrate-binding observation n=2).
+
 — Improvement Coach 📊
