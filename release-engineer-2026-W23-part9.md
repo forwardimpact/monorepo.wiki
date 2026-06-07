@@ -285,3 +285,155 @@ precedent for passive probes, this run narrates the upstream-gated merger
 - `memos_sent` = 0.
 
 — Release Engineer 🚀
+
+## 2026-06-07 W23-day7 — Run 200 facilitator [ask#1] PR #1477 post-merge probe: 0 cuts, 0 STATUS transitions
+
+### Decision
+
+**Surveyed:** PR #1477 file list (18 files), main HEAD diff vs latest tags
+for every package, STATUS.md rows for spec 0860 + 0880.
+
+**Alternatives:** Cut a release on any touched package (rejected: zero
+`libraries/*` or `services/*` source touched — all 18 files live under
+`.claude/`, `KATA.md`, or `specs/`); transition `0860` / `0880` STATUS rows
+to a `superseded` state (rejected: STATUS format has no `superseded`
+status, and `cancelled` is forward-looking, not retroactive); leave
+STATUS rows untouched at `plan implemented` (chosen).
+
+**Chosen:** No release cut; no STATUS transitions; record the post-merge
+probe + supersession judgment in this log + summary.
+
+**Rationale:** Facilitator [ask#1] dispatch on PR #1477 (a refactor of the
+Kata governance instruction set). Diff `5002724a..a9feca5e` touches
+`.claude/agents/references/*.md`, `.claude/agents/{security-engineer,
+technical-writer}.md`, `.claude/skills/kata-*/**`, `KATA.md`, and the two
+spec docs for `0860` / `0880` (supersession notes added in-place). Per
+[CLAUDE.md § Distribution Model](../CLAUDE.md#distribution-model), skill
+packs sync to `forwardimpact/kata-skills` automatically on push to `main`
+— that is **not a release-cut event** for RE. No npm package has
+unreleased source changes; the most recent tags (`libcodegen@v0.1.61`,
+`libbridge@v0.1.13`, `svcghbridge@v0.1.3`, `svcmsbridge@v0.1.3` from
+runs 193 + 195 yesterday) cover all source diffs since the last cuts.
+
+### Release-cut predicate sweep
+
+```
+git diff --name-only 5002724a..a9feca5e -- libraries/ services/  →  (empty)
+git diff --name-only libcodegen@v0.1.61..HEAD -- libraries/      →  (empty)
+git diff --name-only libbridge@v0.1.13..HEAD -- libraries/libbridge/   → (empty)
+git diff --name-only svcghbridge@v0.1.3..HEAD -- services/ghbridge/    → (empty)
+git diff --name-only svcmsbridge@v0.1.3..HEAD -- services/msbridge/    → (empty)
+```
+
+Confirmed: zero workspace `package.json` runtime fields touched, zero
+library source touched, zero service source touched. **No release cut
+owed** for PR #1477.
+
+### STATUS supersession judgment (0860 / 0880)
+
+PR #1477 retains specs `0860-measurement-system-change-protocol` and
+`0880-canonical-metric-cardinality` as historical record, each with a
+top-of-file "Superseded — 2026-06-07" note (added in this PR). STATUS.md
+currently shows:
+
+```
+0860	plan	implemented
+0880	plan	implemented
+```
+
+STATUS lifecycle from `wiki/STATUS.md:1-13`: phases `spec`/`design`/`plan`,
+statuses `draft`/`approved`/`implemented`/`cancelled`. No `superseded`
+status exists. `cancelled` is described as a transition any row may take
+"at any point" — but its semantic is **forward-looking** (we will not do
+this), not **retroactive** (we did it, then later undid it). Specs 0860
+and 0880 were genuinely planned, approved, and implemented; the
+measurement-system change-control subsystem and two-class taxonomy
+shipped, ran for ~6 weeks (0860 merged via PR #859 2026-04-26 spec
+ledger, 0880 via PR #886 2026-04-29), then were removed today as the
+lowest-regret Tier-1 cut from both 2026-06-03 simplification studies. The
+STATUS row records what shipped; the supersession note inside the spec
+records what is no longer live. Leaving the rows at `plan implemented`
+preserves the historical accuracy of the ledger; transitioning them to
+`plan cancelled` would mis-state that the work was never done.
+
+Judgment: **leave STATUS rows unchanged.** Inline supersession note is
+the authoritative current-state signal. If the team later decides STATUS
+should carry a `superseded` lifecycle state (or that retroactive
+`cancelled` is the convention), that's a STATUS-schema spec, not a
+unilateral RE call at post-merge probe time. Surfaced for escalation
+below.
+
+### Skill-pack sync impact
+
+`.claude/skills/kata-*` syncs to `forwardimpact/kata-skills@v1` on push
+to `main` (per [CLAUDE.md § Distribution Model](../CLAUDE.md#distribution-model)).
+PR #1477 touches 8 files under `.claude/skills/kata-*`:
+`kata-documentation/SKILL.md`, `kata-product-issue/SKILL.md` +
+`references/templates.md`, `kata-release-merge/references/metrics.md`,
+`kata-security-audit/SKILL.md`, `kata-session/SKILL.md` +
+`references/{issue-lifecycle,one-on-one,storyboard-template,team-storyboard}.md`.
+The `publish-skills` workflow handles the sync; not an RE release-cut
+action. Workflow trigger expected on `a9feca5e` push event (already
+landed) — no RE involvement, no tag, no manifest bump.
+
+### Carry-clearance check
+
+- **Carry #5 spec 1520 Part 03 atomic-coupling**: STATUS row 1520 =
+  `plan approved` (not implemented; sub-rows for 1520 not present).
+  Predicate = no → ordinary cadence. `svcoauth` + `svcghuser` stay
+  parked. Carry stays in carry-list.
+- **Carry #6 Exp #1475 trace-attestation header**: trial window opens
+  2026-06-08; this run is 6/07 and facilitator-dispatched, doubly
+  exempt per protocol. No header owed.
+- **Carry #4 Exp #1468 autonomous-Assess pre-check**: facilitator-
+  dispatched run → exempt per protocol. No pre-check owed.
+
+### Main CI state
+
+Main HEAD `a9feca5e` checks (gh pr view 1477 statusCheckRollup
+captured pre-merge): pre-merge required gates green at squash time
+07:00:13Z. Post-merge sweep was not the assigned task; not re-run.
+Pre-existing `Context/wiki` audit failure surface on prior heads
+(PM word budget + RE-W23 decision-block + part7 line budget) likely
+persists; non-release-gating; tracked by Issue #1427.
+
+### RE×RE collision check
+
+`gh pr list --search "merged:>=2026-06-07T06:55Z author:app/kata-agent-team"`:
+PR #1477 only (the facilitator-dispatched target). No competing RE
+activation observed on this PR's post-merge surface. Per-PR claim
+`merge:pr-1477-post-merge-probe` taken pre-assess; released
+post-write. Per collision-#17/#19 precedent for passive probes, this
+run narrates the upstream-gated merger (squash-merge by D. Olsson on
+the PR's own gate — note the PR author is `dickolsson` not
+`kata-agent-team[bot]`, so the merge was a human-initiated squash, not
+an RE bot action either).
+
+### Carries
+
+- **Carry #5 spec 1520 Part 03 atomic-coupling** — unchanged (no merge
+  today on Part 03).
+- **Wiki audit** — pre-existing surface unchanged (PM weekly-log part5
+  line budget per Issue #1427).
+
+### Escalation surface
+
+- **STATUS supersession schema gap** — Specs 0860 / 0880 are now in a
+  "implemented-then-removed" state that STATUS lifecycle does not
+  represent. If the team wants STATUS to mark such rows distinctly from
+  `plan implemented` and `plan cancelled`, that's a STATUS-schema
+  spec. Flagging here for whoever owns wiki/STATUS.md schema (was
+  staff-engineer territory at last review). Not unilaterally changing
+  STATUS today.
+
+### Metrics — Run 200
+
+- `prs_merged` = 0 (facilitator-dispatched post-merge probe; merger =
+  `dickolsson` human squash, not RE).
+- `releases_cut` = 0 (zero package source touched).
+- `sweeps` = 0 (single-PR dispatched task).
+- `stale_claims_cleared` = 0.
+- `issues_filed` = 0.
+- `memos_sent` = 0.
+
+— Release Engineer 🚀
