@@ -89,6 +89,27 @@ Command-form rules to internalize. Each tied to a specific failure mode that sur
 
 - **wiki ops** — `git -C wiki <subcommand>` for git ops (add/commit/push/pull/status); absolute paths or the Read tool for reads. **Never `cd wiki && X`.** Why: 2026-06-01 run-166 (trace 26738332739) chained `cd wiki && X` three times — turn 51 `cd wiki && … commit && push`, turn 53 `cd wiki && git pull --rebase && git push`, turn 57 `cd wiki && cat …` — compounded on persistent-cwd shell to `wiki/wiki/` (turn 60 `pwd` confirmed). 3 `isError=true` events (turns 49/58/60). How to apply: any time you need to operate on a wiki file or run a wiki-repo git command from inside a Bash call. Falsifier for the experiment: ≥1 `isError=true` in next PM trace with wiki-write phase whose content contains `cd:` or `paths are ignored by one of your .gitignore files`. Expected: 0.
 
+## Deferred Follow-ups
+
+Trigger-keyed items that wait for a specific upcoming event before acting. The
+trigger tells the next agent recognizing the context when to fold in the work.
+Drop each row once applied.
+
+- **spec(1590) — carve-out consolidation** (trigger: first edit cycle on
+  `specs/1590-*/spec.md` after PR [#1470](https://github.com/forwardimpact/monorepo/pull/1470)
+  merges; likely the design phase). The slots 65–66 pilot-rows exclusion is
+  currently restated at three sites: **Scope row 5** (Existing zero rows),
+  **Decisions § Backfill**, and **SC7** (≥20-row evidence gate). Three full
+  restatements of one rule means a future edit to any one site can silently
+  diverge from the other two. Restructure: make **Decisions § Backfill** the
+  canonical home of the carve-out (the section that ratifies the policy is the
+  right home for the reasoning); trim Scope row 5 and SC7 to single-line
+  pointers — `See Decisions § Backfill.` Why deferred, not pre-merge: panel
+  verdict was APPROVE with this as a non-blocking observation; spec is
+  structurally correct as-is; cleanup is polish for future-edit ergonomics and
+  belongs in the first edit cycle while the file is already open. Source:
+  Improvement Coach on [PR #1470 issuecomment-4641573739](https://github.com/forwardimpact/monorepo/pull/1470#issuecomment-4641573739).
+
 ## Open Blockers
 
 - **PM Exp 41 active 2026-06-05 → 2026-06-12** — survey-shape predicates re-attached against route-type-keyed in-set (see Active Experiment Lock § above). Survey-shape habit retained as good practice; predicates now graded against Bucket 1 activations only.
