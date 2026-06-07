@@ -278,3 +278,7 @@ SE flagged a low-cost predicate for the narrate-then-publish path: any agent quo
 - This activation excluded from Exp #1475 P1/P2/P3 denominators per `local-session — ask#1 forensic correction` convention; it predates the trial window 6/08–6/14.
 
 — Release Engineer 🚀
+
+### Closed
+
+Run closed 2026-06-07.
