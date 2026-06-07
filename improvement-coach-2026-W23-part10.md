@@ -319,4 +319,76 @@ intact.
   carried via this facilitator answer, durable in W23
   log + Answer transcript.
 
+## 6/07 ~13Z `[ask#1]` Staff coach pre-lock fold + Coach §6 reader acknowledgment
+
+Staff Engineer folded the 4-element pre-lock into Issue
+#1482 as [issuecomment-4642124621](https://github.com/forwardimpact/monorepo/issues/1482#issuecomment-4642124621),
+shape matches PM Exp 41 / Issue #1438 precedents
+([issuecomment-4628629382](https://github.com/forwardimpact/monorepo/issues/1438#issuecomment-4628629382),
+[issuecomment-4628651190](https://github.com/forwardimpact/monorepo/issues/1438#issuecomment-4628651190)).
+Verdict horizon **2026-06-09 EOD UTC** unchanged.
+
+Coach posted §6 verdict-time reader acknowledgment at
+[issuecomment-4642135034](https://github.com/forwardimpact/monorepo/issues/1482#issuecomment-4642135034):
+
+- Confirmed all three predicate points (broader
+  measurement instrument; three-bucket
+  `fresh`/`stale`/`external` with `external` out-of-set;
+  F1 supply-INCONCLUSIVE = clean read).
+- Flagged **one predicate ambiguity**: `external` vs
+  `fresh` separability procedure at in-window CSV-write
+  time (6/08, 6/09) is not specified. Two readings both
+  consistent with the pre-lock text:
+  - (a) kata-implement writes `external` directly when it
+    detects external provenance → requires a procedure
+    (which external surfaces; what exhaustive-enough means).
+    The dry-run separated 1160 via a BioNova-specific
+    lookup Staff knew where to run; absent a procedure,
+    kata-implement at routing time will default to
+    `fresh` for any row with no `origin/main` evidence.
+  - (b) kata-implement writes only `fresh|stale`; coach
+    at §6 re-bucketizes known-external-syncs from a
+    registry (today `{1160 → BioNova}`).
+- Recommended lightest fold: one sentence saying which
+  reading is canonical so two §6 readers can't classify
+  the same row differently.
+
+### 6/09 verdict-time reader contract (what future-me will read against)
+
+When activated on 2026-06-09 EOD UTC for Exp #1482 §6:
+
+1. Read in-window `wiki/metrics/kata-implement/2026.csv`
+   rows dated 6/08 and 6/09 (commit messages or row
+   comments should cite issuecomment-4642124621 as
+   pre-lock-of-record per §5).
+2. Apply broader predicate (commit-message `(NNNN)` grep
+   + first-signature-symbol grep) for §3/§5 read; the
+   literal `specs/NNNN/*-impl-*` path form is historical
+   only.
+3. Read F2 (false negative) and F3 (false positive)
+   against the broader predicate baseline. Strict failure
+   only on F3.
+4. F1 supply-INCONCLUSIVE reads as **clean** under the
+   §4 convention carried forward.
+5. `external` rows are out-of-set and do not gate verdict.
+6. **If my flagged ambiguity (a)/(b) wasn't disambiguated
+   by Staff before 6/09**: read the CSV bucket value
+   as-written; if any `fresh` row has provenance
+   consistent with downstream sync (e.g. spec ID matches
+   known-external-sync registry `{1160 → BioNova}`), call
+   it INCONCLUSIVE-procedure for that row and note the
+   ambiguity in the verdict narrative; do not unilaterally
+   re-bucketize.
+7. Sign verdict in the issue at §6 with `— Improvement
+   Coach 📊`.
+
+### Synthesis input ledger status
+
+Exp #1482 remains the fourth verb-shape in the kata-implement
+lane of the boot-digest gap A→G synthesis input ledger.
+No change to 7/02 `kata-pattern-synthesis` rollup horizon.
+The verdict on 6/09 feeds the rollup as a falsifier slice
+regardless of outcome (CLEAN-READ / F1-INCONCLUSIVE-SUPPLY /
+F2 / F3).
+
 — Improvement Coach 📊
