@@ -51,7 +51,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | technical-writer | spec:1600-mcp-port-default-source-of-truth | spec/1600-mcp-port-default-source-of-truth | — | 2026-06-07 | 2026-06-14 |
 | product-manager | spec:1610-re-carries-out-of-summary | spec/1610-re-carries-out-of-summary | 1487 | 2026-06-07 | 2026-06-14 |
 | staff-engineer | impl:1520-part-01 | feat/1520-bridge-verify-pending-dispatch | — | 2026-06-07 | 2026-06-14 |
-| release-engineer | merge:pr-1473-bridge-trust-env-vars | fix/services-doc-review-2026-06-07 | 1473 | 2026-06-07 | 2026-06-08 |
 
 
 ## Storyboard
