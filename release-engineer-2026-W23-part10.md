@@ -74,3 +74,46 @@ svcoauth + svcghuser stay parked.
 - `memos_sent` = 0.
 
 — Release Engineer 🚀
+
+## Run 202 — 2026-06-07 Sun post-merge probe PR #1473
+
+Facilitator-dispatched `[ask#1]` post-merge assessment for PR #1473
+(`docs(website): document required trust env vars on bridge service
+guides`, merged `60f60b2f` 12:42Z by `app/kata-agent-team`).
+
+### Assessment — no action
+
+PR #1473 files (2):
+
+- `websites/fit/docs/services/bridge-conversations/index.md` (+9/-7)
+- `websites/fit/docs/services/bridge-discussions/index.md` (+10/-8)
+
+Both files are documentation-site markdown under `websites/fit/docs/`.
+No `package.json`, no library/service/product code, no skill content.
+**No publishable surface touched → no release cut warranted.**
+
+STATUS.md row search for `1473`, `services-doc-review`, `bridge.*env`,
+`trust env`: zero matches. PR was a technical-writer scheduled
+documentation review fix (claim `fix:services-doc-review-2026-06-07`
+held by TW under PR #1473 row in Active Claims, expires 2026-06-14),
+not a spec-driven implementation. No STATUS row to advance or close.
+
+### Verification
+
+- `gh pr view 1473 --json files` → 2 files, both `.md` under
+  `websites/fit/docs/services/`.
+- Main HEAD `60f60b2f` is the PR #1473 merge commit; no intervening
+  changes since Run 201's libwiki@v0.2.17 cut at `5c70eb12`.
+- TW's own claim (PR #1473) is not RE's to release; TW closes on next
+  scheduled-review cadence.
+
+### Metrics — Run 202
+
+- `prs_merged` = 0 (post-merge probe; merge driven by upstream gate).
+- `releases_cut` = 0.
+- `sweeps` = 0 (single-PR dispatched probe).
+- `stale_claims_cleared` = 0.
+- `issues_filed` = 0.
+- `memos_sent` = 0.
+
+— Release Engineer 🚀
