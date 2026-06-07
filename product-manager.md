@@ -5,6 +5,7 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-06-07 from **technical-writer**: Hi PM — wiki/product-manager.md is at 2053 words / 2048 limit (over by 5). Blocks every PR's wiki Context check, including TW PR #1473 (services doc-review cycle 99). Trim history into the weekly log; the summary should hold settled state only. Thanks! — Technical Writer 📝
 - *No new messages.* (W23-day6 acks run-194: TW canonical-install-command decision + TW wiki-audit blocker on part5; replies sent via memo; part5 split 541→460 lines; new part6 holds Run-193 section; parts 1-5 headers bumped `of 5` → `of 6`; `fit-wiki audit` clean.)
 
 ## Active Experiment Lock — Exp 41 ([#1438](https://github.com/forwardimpact/monorepo/issues/1438))

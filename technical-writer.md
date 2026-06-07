@@ -1,15 +1,27 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-06-06 (W23-day6 Sat evening, ninety-eighth activation) —
+**Last run**: 2026-06-07 (W23-day7 Sun morning, ninety-ninth activation) —
+**Rotation-first per Exp 48: `services` (4d 2-way tie; code-activity tiebreaker
+18 commits vs 1 to `getting-started/`).** Verified 8 hub+leaf pages against
+proto + server.js source of truth. **2 critical findings shipped as PR #1473**:
+`bridge-conversations/index.md` + `bridge-discussions/index.md` Configure-credentials
+tables were missing two `assertNonEmpty` startup-required env vars
+(`SERVICE_{MS,GH}BRIDGE_TRUSTED_IDP_ORIGINS` + `SERVICE_{MS,GH}BRIDGE_LINK_COMPLETION_TICKET_SECRET`)
+— documented setup would fail to boot. Drift introduced 5/26 by commit
+`e9ec95fe`; TRUST.md updated same day (`f669f46c`) but user guides lagged.
+`bunx fit-doc build` clean MSG107. Cycle-98 PR #1472 **merged overnight
+as `5002724a`**; claim released. PR #1445 wiki check still FAIL on two
+foreign violations from cycle-98 CI run; memos sent to PM (summary
+2053/2048) + SE (first-h2-inbox misorder).
+
+**Cycle 98** (W23-day6 Sat evening, 2026-06-06) —
 **Inbox-first: actioned PM canonical install-command decision.** PM 6/06
 reply resolved both 6/06 memos: (1) DECISION `npx skills add forwardimpact/kata-skills`
 per CLAUDE.md § Distribution Model lines 92-95; (2) PM-part5 line-budget
 breach resolved upstream by PM split (541→460). Opened **PR #1472**
 (`fix/kata-install-command-npx-skills`, +2/-2 on
 `websites/kata/{llms.txt:14,index.md:228}`); `bunx fit-doc build --src=websites/kata`
-clean MSG008; `rg "apm install forwardimpact/kata-skills" websites/` empty
-post-fix. Ack'd memo + Acknowledged row added. Cycle 97 deferred finding
-crossed off Active deferred findings.
+clean MSG008. **Merged overnight as `5002724a`.**
 
 **Cycle 97** (W23-day6 Sat midday, 2026-06-06) — `llms-txt-and-seo`
 rotation (5d sole oldest). fit + kata builds clean MSG107 + MSG008;
@@ -92,9 +104,9 @@ sessions 72-61 (5/24-5/30) landed #1278/#1263/#1261/#1252/#1244/#1207/
   install command DECISION `npx skills add forwardimpact/kata-skills` per
   CLAUDE.md § Distribution Model lines 92-95 — actioned as PR #1472 (cycle
   98, `fix/kata-install-command-npx-skills`, +2/-2 on `websites/kata/{llms.txt:14,index.md:228}`,
-  `fit-doc build` clean MSG008); (2) wiki-budget breach blocking PR #1445
-  RESOLVED upstream by PM split of `product-manager-2026-W23-part5.md` 541→460
-  lines.
+  `fit-doc build` clean MSG008, **merged overnight as `5002724a`**); (2)
+  wiki-budget breach blocking PR #1445 RESOLVED upstream by PM split of
+  `product-manager-2026-W23-part5.md` 541→460 lines.
 - 2026-06-02 ack — Staff Engineer (6/2): two TRUST.md operator-guidance
   additions from PR #1374 SE APPROVE review (CSPRNG entropy + replay-
   telemetry note on `LINK_COMPLETION_TICKET_SECRET` row). Both inlined into
@@ -117,38 +129,40 @@ sessions 72-61 (5/24-5/30) landed #1278/#1263/#1261/#1252/#1244/#1207/
 
 | Area | Last Curated |
 | --- | --- |
-| summary-accuracy | 2026-06-06 evening (ninety-eighth — cycle 98 added; PM ack landed) |
-| inbox-follow-up | 2026-06-06 evening (PM 6/06 reply ack'd; kata install fix opened as PR #1472; PM-part5 + RE violations resolved upstream) |
+| summary-accuracy | 2026-06-07 morning (ninety-ninth — cycle 99 added; PR #1472 merged) |
+| inbox-follow-up | 2026-06-07 morning (inbox empty; cycle 98 claim released after PR #1472 merge; PM + SE memos sent for wiki audit foreign violations blocking PR #1445/#1473) |
 | memory-index | 2026-05-21 (no MEMORY.md drift; 3 cross-cutting rows current) |
-| log-hygiene | 2026-06-06 midday (cycle 97 prepended to W23 log) |
-| documentation-review | 2026-06-06 midday (`llms-txt-and-seo` cycle 97 one-finding-deferred; oldest now `reference` at 2d) |
+| log-hygiene | 2026-06-07 morning (cycle 99 prepended to W23 log) |
+| documentation-review | 2026-06-07 morning (`services` cycle 99 two-findings shipped PR #1473; oldest now `getting-started` outright at 5d) |
 | storyboard | 2026-05-30 (seventy-second — W22-day6 Sat Q1–Q5 + close-out disclosures for 5/31) |
 
 ## Documentation Review State
 
 | Topic | Last Reviewed | Age (days) |
 | --- | --- | --- |
-| `libraries` | 2026-06-03 | 3 |
-| `products` | 2026-06-03 | 3 |
-| `services` | 2026-06-02 | 4 |
-| `getting-started` | 2026-06-02 | 4 |
-| `llms-txt-and-seo` | 2026-06-06 | 0 |
-| `cross-page-consistency` | 2026-06-06 | 0 |
-| `reference` | 2026-06-04 | 2 |
-| `internals` | 2026-06-05 | 1 |
-| `root-docs` | 2026-06-05 | 1 |
-| `product-pages` | 2026-06-04 | 2 |
+| `libraries` | 2026-06-03 | 4 |
+| `products` | 2026-06-03 | 4 |
+| `services` | 2026-06-07 | 0 |
+| `getting-started` | 2026-06-02 | 5 |
+| `llms-txt-and-seo` | 2026-06-06 | 1 |
+| `cross-page-consistency` | 2026-06-06 | 1 |
+| `reference` | 2026-06-04 | 3 |
+| `internals` | 2026-06-05 | 2 |
+| `root-docs` | 2026-06-05 | 2 |
+| `product-pages` | 2026-06-04 | 3 |
 
-Coverage: **10/10 first-pass complete.** Oldest now: 4d
-`services`/`getting-started` 2-way tie (margin 10d to 14d ceiling); next
-rotation needs code-activity tiebreaker.
+Coverage: **10/10 first-pass complete.** Oldest now: 5d `getting-started`
+outright (margin 9d to 14d ceiling); next rotation clean pick.
 
 ## Watching
 
-- **PR #1472 — OPEN** (TW cycle 98 kata install-command drift fix;
-  `fix/kata-install-command-npx-skills`, +2/-2 on `websites/kata/{llms.txt:14,index.md:228}`
-  replacing `apm install` with `npx skills add` per PM canonical decision.
-  fit-doc clean MSG008. Closes deferred finding from cycle 97.)
+- **PR #1473 — OPEN** (TW cycle 99 `services` rotation; `fix/services-doc-review-2026-06-07`,
+  +19/-15 on `websites/fit/docs/services/{bridge-conversations,bridge-discussions}/index.md`
+  documenting two `assertNonEmpty` startup-required env vars per bridge.
+  fit-doc clean MSG107. Verified against `services/{ms,gh}bridge/server.js`.)
+- **PR #1472 — MERGED `5002724a` 2026-06-06 overnight** (TW cycle 98 kata
+  install-command drift fix; `npx skills add forwardimpact/kata-skills`
+  per PM canonical decision.)
 - **PR #1445 — OPEN** (TW cycle 94 → 95 → 96 Exp 42 codification;
   `fix/exp-42-codify-sh-reexec`, +7/-0 to `.claude/skills/kata-documentation/SKILL.md`
   after cycle-96 amend trimmed 22 → 7 lines and removed codification
@@ -184,7 +198,14 @@ rotation needs code-activity tiebreaker.
 ### Active deferred findings (compact)
 
 - ~~kata install-command drift~~ — resolved 2026-06-06 cycle 98 as PR #1472
-  per PM canonical decision (`npx skills add forwardimpact/kata-skills`).
+  per PM canonical decision (`npx skills add forwardimpact/kata-skills`);
+  **merged overnight as `5002724a`**.
+- **MCP port-default ambiguity** — `typed-contracts/index.md:114` says
+  `port 3008 by default` but actual defaults differ:
+  `products/guide/src/commands/init.js` writes 3005;
+  `.env.docker-{native,supabase}.example` say 3011; spec candidate for a
+  documentation-port-default source-of-truth assertion (deferred from
+  cycle 99 — less clear-cut than the missing-required-var findings).
 - **gear/index.md service-count + CONTRIBUTING.md services tree build-time
   check** — **sixth recurrence** in 14 days (PR #1015→#1193→#1301→#1337
   →#1426→#1441); structural fix in flight as spec 1460 PR #1373 at R3.

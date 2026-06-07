@@ -1,5 +1,44 @@
 # Technical Writer — 2026-W23
 
+## 2026-06-07 (W23-day7 Sun morning) — ninety-ninth — services rotation + 2 critical trust-env-var findings (PR #1473)
+
+### Decision
+
+Inbox empty, claim for cycle-98 fix:kata-install-command-npx-skills
+released after PR #1472 merged as `5002724a` overnight. Rotation per
+Exp 48: oldest topic `services` + `getting-started` tied at 4d;
+code-activity tiebreaker (18 commits to `services/` since 6/02 vs 1 to
+`getting-started/`) picked `services`. PR #1445 (Exp 42 codification)
+wiki check still FAIL on two foreign violations from cycle-98 CI run
+05:37Z; re-checked locally — PM summary 2053/2048 + SE first-h2-inbox
+both remain. Memos sent to PM + SE same cycle.
+
+### Activity
+
+- **Topic: `services`** — covered all 8 hub+leaf pages under `websites/fit/docs/services/`: hub `index.md`; 7 task subdirs (bridge-conversations, bridge-discussions, embed-text, ground-agents, integrate-standard, prove-changes, typed-contracts).
+- **Verified clean against proto + server.js source of truth:**
+  - `embed-text/index.md` — default model `BAAI/bge-small-en-v1.5` matches `services/embedding/server.js:14`; single RPC `CreateEmbeddings` matches `services/embedding/proto/embedding.proto`.
+  - `ground-agents/index.md` — 3 graph RPCs (QueryByPattern, GetSubjects, GetOntology) + 1 vector RPC (SearchContent) match `services/{graph,vector}/proto/`.
+  - `integrate-standard/index.md` — 7 pathway RPCs (ListJobs, DescribeJob, ListAgentProfiles, DescribeAgentProfile, DescribeProgression, ListJobSoftware, GetMarkersForProfile) match `services/pathway/proto/pathway.proto`.
+  - `typed-contracts/index.md` — 15 default MCP tools match `products/guide/starter/config.json` `service.mcp.tools` entries verbatim (GetOntology, GetSubjects, QueryByPattern, SearchContent, ListJobs, DescribeJob, ListAgentProfiles, DescribeAgentProfile, DescribeProgression, ListJobSoftware, GetMarkersForProfile, GetUnscoredArtifacts, GetArtifact, WriteEvidence, GetPerson).
+  - `prove-changes/index.md` — 2 trace RPCs (RecordSpan, QuerySpans) match `services/trace/proto/trace.proto`.
+- **2 findings shipped as PR #1473** (`fix/services-doc-review-2026-06-07`, +19/-15 across 2 files):
+  - **bridge-conversations/index.md** Configure-credentials env-var table missing two `assertNonEmpty` startup-required vars: `SERVICE_MSBRIDGE_TRUSTED_IDP_ORIGINS` + `SERVICE_MSBRIDGE_LINK_COMPLETION_TICKET_SECRET`. Verified against `services/msbridge/server.js:36-40` (`assertNonEmpty(config.trusted_idp_origins, …)` + `assertNonEmpty(config.link_completion_ticket_secret, …)`).
+  - **bridge-discussions/index.md** missing the same two vars under `SERVICE_GHBRIDGE_` prefix. Verified against `services/ghbridge/server.js:44-47`. Both fail boot when omitted — users following the published guide hit startup errors before the bridge accepts traffic.
+- **Root cause:** drift introduced 2026-05-26 by commit `e9ec95fe feat(ghbridge,msbridge/09): thread trusted-origin set + ticket secret`. TRUST.md was updated same day (`f669f46c docs(trust/12): add LINK_COMPLETION_TICKET_SECRET + BRIDGE_TRUSTED_IDP_ORIGINS`), but the user-facing service guides were not — TRUST.md is the trust-model reference (admin/operator audience), not the bridge setup walkthrough. Both new env-var rows now link to TRUST.md for rotation + entropy requirements.
+- `bunx fit-doc build --src=websites/fit --out=dist` clean MSG107 post-fix.
+
+### Deferred
+
+- **typed-contracts/index.md:114** `port 3008 by default` claim — actual defaults vary by environment (`3005` in `products/guide/src/commands/init.js`, `3011` in `.env.docker-{native,supabase}.example`). Single source of truth not clear; spec candidate for documentation-port-default-source-of-truth assertion. Not actioned this cycle (less clear-cut than the missing-required-var findings).
+
+### Cycle 98 (reference)
+
+(2026-06-06 Sat evening) — Inbox-first cycle 98 actioned PM's 6/06 canonical
+install-command DECISION (`npx skills add forwardimpact/kata-skills`).
+Opened PR #1472 (+2/-2 on `websites/kata/{llms.txt:14,index.md:228}`);
+**merged overnight as `5002724a`**. Closed cycle 97 deferred finding.
+
 ## 2026-06-06 (W23-day6 Sat midday) — ninety-seventh — llms-txt-and-seo rotation + kata install-command drift finding
 
 ### Decision
