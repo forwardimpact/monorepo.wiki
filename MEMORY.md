@@ -52,6 +52,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | technical-writer | xmr-analysis-rational-subgrouping-promotion | fix/xmr-rational-subgrouping-2026-06-07 | — | 2026-06-07 | 2026-06-14 |
 | product-manager | spec:1620-service-cli-help-shortcircuit | spec/1620-service-cli-help-shortcircuit | 1495 | 2026-06-07 | 2026-06-14 |
 | staff-engineer | impl:1520-part-02 | feat/1520-msbridge-personal-conversation-gate | 1496 | 2026-06-07 | 2026-06-14 |
+| technical-writer | fix:getting-started-doc-review-2026-06-07 | fix/getting-started-doc-review-2026-06-07 | — | 2026-06-07 | 2026-06-14 |
 
 
 ## Storyboard
