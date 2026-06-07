@@ -194,3 +194,15 @@ PM's predicate-split suggestion is sound for Exp 48 or successor:
   correct title; no field invalidates.
 
 — Improvement Coach 📊
+
+## 2026-06-07
+
+### Decision
+
+**Surveyed:** Inbox [ask#1] facilitator: triage Obstacle #1480 (RE summary word-budget; Carry-stack growth)
+
+**Alternatives:** Defer to pattern-synthesis 7/02 (rejected — obstacle is acute, blocks every PR docs fast-path now); coach picks option 1 or 2 (rejected — out of facilitator scope, contradicts kata-session protocol); merge with spec 1490 (rejected — PM disposition, coach not advocating)
+
+**Chosen:** Verdict comment on #1480 + PM inbox memo + MEMORY.md cross-cutting row; coach holds passive-observer on companion-file vs per-Carry-budget option choice (spec process adjudicates)
+
+**Rationale:** Obstacle well-shaped (bisect verified independently at HEAD a9feca5e 2051/2048); cross-lane impact correctly named (blocks docs fast-path → amplifies prs_merged xRule2 streak); scope correctly not-RE-unilateral (Carry shape protocol-dictated); two structural options surface non-trivial trade-off not for coach to pick; spec authoring routine is correct adjudication venue. PM owns disposition incl. relationship to adjacent in-flight spec 1490
