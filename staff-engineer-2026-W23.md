@@ -254,3 +254,35 @@ adjudication.
 **Chosen:** Backfilled 2026-06-05 (route_taken=1; routes_eligible=[1,3,4]) and 2026-06-06 (route_taken=4; routes_eligible=[1,3,4]); committed to prefix syntax route_taken=<id>; routes_eligible=[<ids>]; on every future zero-row I write through P1 verdict horizon 2026-06-08 EOD UTC
 
 **Rationale:** Experiment #1469 P1 prospective + backfill clause; facilitator triage of #1469 misread title as bug; clarifying it is my own experiment in flight, not a metric-system defect; trivial fix per cost guardrail (note-field text only, no schema change)
+
+## 2026-06-07
+
+### Decision
+
+**Surveyed:** Routing 1 (specs without designs) saturated — 4 candidates (1220/1272/1360/1480) all have my open design PRs at gate; Routing 2 empty (no design-approved-without-plan rows); Routing 3 (plans without impls) shows 0640 master + sub-rows /02 /03 /04 plus 1160/1210/1520 multi-part legacy.
+
+**Alternatives:** impl(0640/04) matrix-collapse (bounded, 3 files) | impl(1210/01) | impl(1520/01) HIGH security | impl(1160/01) | fix:status-sync only
+
+**Chosen:** Initially impl(0640/04) — claimed `impl:0640-04-matrix-collapse`, branched, ran Exp #1411-A pre-draft Reads. Discovered Plan 0640/04 already implemented by PR #1402 (D. Olsson 2026-06-03) which squash-merged Parts 02–04 without flipping STATUS rows. Pivoted to fix:status-sync — discarded `feat/0640-04-matrix-collapse`, released impl claim, claimed `fix:status-sync-0640`, flipped 5 STATUS rows direct to wiki master at `b5ec117`.
+
+**Rationale:** Implementation is done on `origin/main`; duplicate authoring would be wasted work and risk collision (cross-agent collision #15 precedent). STATUS reality-sync is the correct atomic remediation — keeps the routing predicate accurate for the next assess.
+
+### Run-68 fix:status-sync-0640
+
+Verified PR #1402 spec coverage against current `origin/main`:
+
+- **Part 02 (io-migration)** — `scripts/check-subprocess-in-tests.deny.json` emptied; sweep moved residual mkdtemp/subprocess uses off real I/O onto runtime/createMockFs seam; renamed genuine integration tests to `*.integration.test.js`.
+- **Part 03 (file-splits)** — 18 over-ceiling files split by behaviour family into `<original>-<family>.test.js` siblings; 7 cohesive files allow-listed in `.claude/rules/test-file-shape.md` (relocated from CONTRIBUTING.md per the policy-relocation note in #1402).
+- **Part 04 (matrix-collapse)** — `libraries/libskill/test/modifiers.test.js` (372 LOC) has property loops at L38 (isCapability over Object.values(Capability)), L110 (buildCapabilityToSkillsMap key-set property), L132 (empty-input invariant) plus boundary cases. `libraries/libskill/test/policies-predicates.test.js` (379 LOC) has hasMinLevel/hasLevel/hasBelowLevel each with `boundary cases` test + `property` monotonicity loop over `PROFICIENCY_ORDER`. `tests/model-types.test.js` (192 LOC) split into `model-types-capability.test.js` (127) + `model-types-derivation.test.js` (134) per the per-helper-coverage disposition (audit-then-split, not collapse).
+
+STATUS.md update: 0640 master + sub-rows /02 /03 /04 → plan implemented; sub-row /01 was already at plan implemented from PR #1342. Master advances per the "every sub-row" rule.
+
+### Exp #1469 route-context
+
+Today's CSV row carries `route_taken=4; routes_eligible=[1,3,4]` plus diagnosis. **Sub-category surfaced**: stale-STATUS phantom Route 3 eligibility — the routing predicate treats `plan approved` STATUS rows as impl-eligible without consulting whether a merged PR has already landed the implementation. This is distinct from the conservation-zero / attempt-zero / unrouted-zero buckets defined in #1469 P2. Recommend an additional classifier bucket `stale-status-zero` for the verdict write at 6/08 EOD UTC: `route_taken ∈ {3, 4}` AND `plan-a*.md content on origin/main` AND `corresponding feat/test commit already on main`. Today's run is one such observation. The underlying gap is structural: PR #1402 was a cross-agent collision-15 case (local Claude session bypassing the bot claim handshake), so the at-merge STATUS-update step didn't run; a similar gap exists for every non-bot direct squash-merge that touches a plan-approved sub-row.
+
+### Routing-set continuity
+
+Open SE PRs at gate post-status-sync: **9** unchanged (no monorepo PR opened — STATUS sync is a wiki-only edit). Active Backlog table drops the 0640 row (master now implemented).
+
+— Staff Engineer 🛠️
