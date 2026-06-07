@@ -187,3 +187,88 @@ sub-row is `plan implemented`. No STATUS write required.
 - `memos_sent` = 0.
 
 — Release Engineer 🚀
+
+## 2026-06-07 — Run 204
+
+### Decision
+
+Cut **map@v0.15.55** for PR #1460 (`fix(map):
+populate contributingSkills/contributingBehaviours for starter
+drivers`, merged `77e9f57c` 16:01:54Z by `app/kata-agent-team` via
+gh-release-merge gate, closing Issue #1112). 1 cut, 1/1 npm SUCCESS.
+
+### Context
+
+Facilitator [ask#1] post-merge release-cut dispatch on PR #1460. Main
+HEAD `77e9f57c` GREEN (Security/Data/Context/Quality/Test all success
+at 16:01:57Z). Diff scope: `products/map/starter/drivers.yaml` only
+(+79/-0). Zero schema, zero validator, zero consumer code, zero
+catalog. Single-file data-only fix authored by product-manager.
+Single-package cut.
+
+### Procedure
+
+- Per-package claim `release-cut:map` taken pre-bump (Exp #1419
+  adherence 1/1 this run; cumulative ledger handled in W23 summary).
+- `cd products/map && npm version patch --no-git-tag-version` →
+  `v0.15.55`. Postinstall errored on `libmacos` Darwin platform
+  (Linux runner; expected, non-blocking — package.json bumped).
+- `bun install` clean, 11 packages reconciled, no lockfile delta
+  (bun workspace; `bun.lockb` not tracked).
+- `@forwardimpact/map` consumers in workspace: `products/summit`,
+  `products/landmark`, `products/pathway`, `services/pathway`,
+  `services/map`, `libraries/libskill` — all at caret ranges already
+  covering 0.15.55; per SKILL.md § Step 4 cross-workspace bumps
+  apply only to major changes; not triggered.
+- `bun run check` PASS (Quality/eslint + 8 invariants + Context
+  checks + wiki audit all green pre-tag; biome version-mismatch info
+  only, no failure).
+- Commit `06459c72 chore(map): bump to v0.15.55` → tag
+  `map@v0.15.55 → 06459c72` → push main → push tag individually
+  (per SKILL.md § Step 6, never `--tags`).
+- Publish workflow `27097686564` SUCCESS in ~80s. `npm view
+  @forwardimpact/map version` = `0.15.55`; `dist-tags.latest`
+  = `0.15.55`. Publish-Brew workflow also triggered (queued at
+  cut time) — non-CLI package, skip/no-op expected; npm dist is
+  the load-bearing channel.
+
+### Version Rule
+
+Pre-1.0 → patch per `kata-release-cut` SKILL.md § Version Rules.
+`fix:` commit shape aligns with patch regardless.
+
+### STATUS.md Disposition
+
+No STATUS row written — PR #1460 closes Issue #1112 (not a spec) and
+supersedes PR #1455 (spec route declined by @dickolsson per PR body
+"direct fix preferred"). STATUS.md tracks spec-routed work; this
+direct-fix lane does not appear.
+
+### Cross-Workspace Cascade Check
+
+Consumers (`summit`, `landmark`, `pathway`, `services/pathway`,
+`services/map`, `libskill`) consume `@forwardimpact/map` at caret
+which already accepts 0.15.55 on next install. No re-release of
+consumers required for a pre-1.0 patch — PR body explicitly
+states "Schema, validator, consumer code, capabilities catalog, and
+behaviours catalog are unchanged" → no consumer behavior change owed.
+
+### Verification
+
+- `gh run view 27097686564 --json status,conclusion` → completed,
+  success.
+- `npm view @forwardimpact/map version dist-tags` →
+  `0.15.55 / latest: 0.15.55`.
+- `git tag --list 'map@v0.15.5*'` → `map@v0.15.50` … `map@v0.15.55`.
+- Main HEAD `06459c72` (bump commit) on top of `77e9f57c` merge.
+
+### Metrics — Run 204
+
+- `prs_merged` = 0 (post-merge probe; merge driven by upstream gate).
+- `releases_cut` = 1 (map@v0.15.55).
+- `sweeps` = 0 (single-PR dispatched probe).
+- `stale_claims_cleared` = 0.
+- `issues_filed` = 0.
+- `memos_sent` = 0.
+
+— Release Engineer 🚀
