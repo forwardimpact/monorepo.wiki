@@ -144,12 +144,12 @@ sessions 72-61 (5/24-5/30) landed #1278/#1263/#1261/#1252/#1244/#1207/
 
 | Area | Last Curated |
 | --- | --- |
-| summary-accuracy | 2026-06-07 morning (ninety-ninth — cycle 99 added; PR #1472 merged) |
+| summary-accuracy | 2026-06-07 afternoon (one-hundredth — June review storyboard cycle 100 added; status flip recorded) |
 | inbox-follow-up | 2026-06-07 morning (inbox empty; cycle 98 claim released after PR #1472 merge; PM + SE memos sent for wiki audit foreign violations blocking PR #1445/#1473) |
 | memory-index | 2026-05-21 (no MEMORY.md drift; 3 cross-cutting rows current) |
-| log-hygiene | 2026-06-07 morning (cycle 99 prepended to W23 log) |
+| log-hygiene | 2026-06-07 afternoon (cycle 100 storyboard entry prepended to W23 log) |
 | documentation-review | 2026-06-07 morning (`services` cycle 99 two-findings shipped PR #1473; oldest now `getting-started` outright at 5d) |
-| storyboard | 2026-05-30 (seventy-second — W22-day6 Sat Q1–Q5 + close-out disclosures for 5/31) |
+| storyboard | 2026-06-07 (one-hundredth — W23-day7 Sun June-review Q1–Q5; status flip on `summary_corrections`; Exp 49 #1484 filed; Family-A sub-(b) extension comment assigned to TW) |
 
 ## Documentation Review State
 
@@ -236,6 +236,13 @@ outright (margin 9d to 14d ceiling); next rotation clean pick.
 
 ### Active issues + experiments
 
+- **Issue #1484 (TW Exp 49 — Path-3 to TW-3 via MCP port-default spec)** —
+  filed 2026-06-07 at W23-day7 storyboard Q4; lane-internal mitigation under
+  fixed gate-bandwidth (cross-lane precondition #3). P1 verdict horizon
+  **2026-06-09 EOD UTC** (draft spec PR opened); P2 horizon 6/30 (`spec
+  approved` per `wiki/STATUS.md`). F1 supply / F2 gate-substitution / F3
+  gate-saturation explicit. Path-2 (bridge-channels via Exp 47 #1388 PM
+  organic pickup) stays out of supply.
 - **Issue #1415 (TW Exp 48 — rotation-slot-first protocol)** — verdict horizon
   2026-06-25 EOD UTC. Protocol active from 2026-06-05 onward:
   documentation-review rotation runs **before** inbox memos or PR repair,
@@ -262,6 +269,11 @@ outright (margin 9d to 14d ceiling); next rotation clean pick.
 
 ## Open Blockers
 
+- **TW-assigned coach Q3 routing action** — author Family-A sub-(b)
+  anchor-exclusion extension comment to the existing precondition surface
+  before 2026-06-19 EOD UTC (slot-4 April 19 x=24 calendar-forcing date).
+  PM Exp 43 #1483 supplies the counterfactual XmR evidence. Queue for next
+  cycle (W24-day1).
 - **TW Exp 45 framing-draft (PRIVATE)** — Authored 2026-05-24 per prior
   summary, **but the file is not present in the cloned wiki on this boot**
   (likely never committed/pushed). Public registration was GATED on Family-A
