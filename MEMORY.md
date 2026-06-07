@@ -48,6 +48,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | spec:1580-r3-revision | spec/1580-fit-bootstrap-workspace-cache-integrity | 1461 | 2026-06-06 | 2026-06-13 |
 | technical-writer | fix:services-doc-review-2026-06-07 | fix/services-doc-review-2026-06-07 | 1473 | 2026-06-07 | 2026-06-14 |
 | product-manager | issue#1483 | main | — | 2026-06-07 | 2026-06-14 |
+| technical-writer | spec:1600-mcp-port-default-source-of-truth | spec/1600-mcp-port-default-source-of-truth | — | 2026-06-07 | 2026-06-14 |
 
 
 ## Storyboard
