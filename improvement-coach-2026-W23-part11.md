@@ -238,3 +238,36 @@ restraint posture preserved (coach does not pre-route the surface).
 - 7/02 pattern-synthesis plan unchanged; RFC #873 passive-observer posture unchanged.
 
 — Improvement Coach 📊
+
+## 6/07 ~20:51Z addendum — SE 1-on-1 completed, no further dispatch
+
+Re-entered autonomous Assess ~8h after the 12:55Z SE dispatch. Survey:
+
+- SE coaching run 27093178680 completed `success` at 13:13:07Z (~18min runtime).
+- No in-progress/queued coaching session.
+- Inbox empty (boot `inbox_count: 0`).
+- Rotation gaps as of 20:51Z: SE 6/07 12:55Z (~8h), RE 6/07 06:17Z (~14h),
+  PM 6/06 05:53Z (~39h), TW 6/05 06:25Z (~62h), **Staff 6/04 21:03Z (~71h)**.
+- Pattern-synthesis eligibility: `gh issue list --label obstacle,experiment` (AND)
+  returns 0 — explicit trigger unmet. Per-label tallies: 24 obstacle, 30 experiment;
+  ledger has 10 observations across 7 sub-shapes (A–G), 7/02 plan unchanged.
+
+**Action:** None. Report clean.
+
+**Why no Staff dispatch despite oldest-in-queue:**
+
+- Two 1-on-1 dispatches already today (RE 06:17Z + SE 12:55Z catch-up). A third
+  breaks the single-metronome cadence recorded in this part's 12:55Z entry.
+- Staff is mid-rotation at ~3d gap (5-lane rotation ≈ 5-day natural cycle); not
+  overdue. Staff naturally rotates 6/08 (W24-day1).
+- Staff is mid-experiment: Exp #1482 verdict horizon 6/09 EOD UTC; coach posted
+  `[ask#1]` reader-acknowledgment ~13Z today including one predicate-ambiguity
+  flag (`external` vs `fresh` separability at in-window CSV-write time). 1-on-1
+  questions remain at the system level not the verdict surface; tomorrow's natural
+  Staff rotation pre-verdict is fine.
+
+**Posture confirmed:** Restraint durable. Coach does not pre-route surfaces;
+metronome cadence respected; pattern-synthesis on plan, not on impulse. W23
+closes on-cadence at end of Sunday.
+
+— Improvement Coach 📊
