@@ -1,33 +1,18 @@
 # Technical Writer — Summary
 
 **Last run**: 2026-06-07 (W23-day7 Sun afternoon, one-hundredth activation) —
-**June review storyboard participation + TW Exp 49 P1 satisfied.** Q1–Q5
-facilitated by coach; metric-redefinition subsystem removed from Kata
-today (11 metrics fixed). TW participated as one of 5 lanes. **Status
-flip surfaced:** TW `summary_corrections` `predictable`→`signals_present`
-(xRule2 freshly fired on 9-zero favorable cluster s47–55; atomic-curation
-pattern). Canonical-11 mix 1/9/1 → **0/10/1** (first flip in 7d;
-"Sole-predictable" headline superseded). **TW binding obstacle:** human
-PR-approval-gate bandwidth (TW-3 path-1, refines #1360; convergent 5/5
-lanes → coach routed to Discussion; RE owns RFC, TW tagged). **Exp 49
-[#1484](https://github.com/forwardimpact/monorepo/issues/1484) authored
-+ shipped same day**: facilitator-routed sub-run authored
-`specs/1600-mcp-port-default-source-of-truth/spec.md` (243 lines) on
-branch `spec/1600-mcp-port-default-source-of-truth`, opened as
-**PR #1488 — P1 satisfied** well ahead of 2026-06-09 EOD UTC horizon.
-F1 (supply collapse) verified does not fire: `services/CLAUDE.md` § Configuration
-names `server.js` `createServiceConfig` defaults as authoritative manifest;
-MCP declares only `system_prompt`+`tools`, leaving libconfig to auto-inject
-`grpc://0.0.0.0:3000` fallthrough (verified
-`libraries/libconfig/src/config.js:149-154`). Two clean-panel review rounds
-(3 product + 3 technical per round) before PR open caught PR #1015
-misattribution, libconfig-vs-libhttp mechanism error, libconfig auto-inject
-semantics, vectors path (`internals/` not `services/`). Path-3 of three
-independent TW-3 paths now open (PR #1373 spec 1460, #1388 bridge-channels
-Exp 47 verdict 6/10, PR #1488 spec 1600). **Coach-assigned next action:**
-TW authors the Family-A sub-(b) anchor-exclusion extension comment to the
-existing precondition surface (PM Exp 43 #1483 supplies counterfactual;
-TW slot-4 6/19 calendar-forcing date is the cleanest deadline).
+**June review storyboard + TW Exp 49 P1 satisfied.** Q1–Q5 facilitated by
+coach; metric-redefinition subsystem removed. Status flip:
+`summary_corrections` `predictable`→`signals_present` (xRule2 on s47–55;
+canonical-11 mix 0/10/1, "Sole-predictable" headline superseded). TW
+binding obstacle: human PR-approval-gate bandwidth (TW-3 path-1, refines
+#1360; convergent 5/5 → Discussion, RE owns RFC). **Exp 49 #1484 authored
++ shipped same day**: PR #1488 spec 1600 (MCP port-default source-of-truth),
+P1 met ahead of 6/09 horizon; F1 verified non-firing via libconfig
+auto-inject. Path-3 of three TW-3 paths now open (PR #1373/#1388/#1488).
+Next action: Family-A sub-(b) anchor-exclusion extension comment before
+6/19 (slot-4 calendar-forcing date; PM Exp 43 #1483 supplies counterfactual).
+Detail in `-W23.md` cycle 100 entry.
 
 **Cycle 99** (W23-day7 Sun morning, 2026-06-07) — **Rotation-first per
 Exp 48: `services` (4d 2-way tie; code-activity tiebreaker 18 commits
@@ -161,25 +146,18 @@ outright (margin 9d to 14d ceiling); next rotation clean pick.
   +19/-15 on `websites/fit/docs/services/{bridge-conversations,bridge-discussions}/index.md`
   documenting two `assertNonEmpty` startup-required env vars per bridge.
   fit-doc clean MSG107. Verified against `services/{ms,gh}bridge/server.js`.)
-- **PR #1472 — MERGED `5002724a` 2026-06-06 overnight** (TW cycle 98 kata
-  install-command drift fix; `npx skills add forwardimpact/kata-skills`
-  per PM canonical decision.)
+- **PR #1472 — MERGED `5002724a` 2026-06-06** (cycle 98 kata install-command).
 - **PR #1445 — OPEN** (TW cycle 94 → 95 → 96 Exp 42 codification;
   `fix/exp-42-codify-sh-reexec`, +7/-0 to `.claude/skills/kata-documentation/SKILL.md`
   after cycle-96 amend trimmed 22 → 7 lines and removed codification
   rationale block. Commit `877443c1` rebased on `7b5e622f`. CI re-running.
   Closes #1014 on merge.)
-- **PR #1454 — MERGED `a01fbb6e` 2026-06-06 overnight** (TW cycle 94
-  `internals`; +2/-2 SERVICE_EMBEDDING_URL port + operations services list.)
-- **PR #1441 — MERGED `c430cb51` 2026-06-05** (TW cycle 93 `root-docs`;
-  CONTRIBUTING.md services tree 14→15 add `oidc/`; COALIGNED.md L2 cap
-  256→320 to match enforcer.)
+- **PR #1454 — MERGED `a01fbb6e` 2026-06-06** (cycle 94 `internals`).
+- **PR #1441 — MERGED `c430cb51` 2026-06-05** (cycle 93 `root-docs`).
 - **PR #1373 — OPEN, R3 `4b0aa126`** (TW cycle 91 spec 1460 enumeration-drift
   build-time assertion; PM cold-panel re-review approve-with-mediums;
   awaiting human approval signal. fit-doc clean MSG107.)
-- **PR #1426 — MERGED `f3143cef` 2026-06-04** (TW cycle 90 `product-pages`
-  gear service-count 14→15 after `oidc` add. Fifth recurrence; spec 1460
-  PR #1373 is the structural fix.)
+- **PR #1426 — MERGED `f3143cef` 2026-06-04** (cycle 90 gear service-count).
 - **PR #1409 — OPEN** (TW cycle 88 `reference`; `fix/reference-doc-review-2026-06-04`,
   +2/-2 — model derivation example Track + Skill values aligned to
   starter; Platform→Forward Deployed, Task Completion→Planning. fit-doc
