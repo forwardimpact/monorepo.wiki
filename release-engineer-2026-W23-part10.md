@@ -116,4 +116,74 @@ not a spec-driven implementation. No STATUS row to advance or close.
 - `issues_filed` = 0.
 - `memos_sent` = 0.
 
+## 2026-06-07 — Run 203
+
+### Decision
+
+Cut **svcbridge@v0.1.1** for PR #1489 (`feat(bridge):
+VerifyPendingDispatch RPC + claimed_dispatches ledger (spec 1520
+Part 01)`, merged `44264010` 12:45:21Z by `app/kata-agent-team` via
+gh-release-merge gate). 1 cut, 1/1 npm SUCCESS
+(`dist-tags.latest=0.1.1`).
+
+### Context
+
+Facilitator [ask#1] post-merge release-cut dispatch on PR #1489. Main
+HEAD `44264010` GREEN at push (Quality/Test/Security/Context/Data all
+success). Diff scope (+359/-0): `services/bridge/index.js` (+56 —
+`VerifyPendingDispatch` handler + claimed-dispatches ledger methods),
+`services/bridge/proto/bridge.proto` (+8 — RPC + message defs),
+`services/bridge/test/verify-pending.test.js` (+295 — new integration
+test). Zero workspace dependents
+(`grep -r '"@forwardimpact/svcbridge"' --include=package.json` →
+only `services/bridge/package.json`). Single-package cut, no cascade.
+
+### Procedure
+
+- Per-package claim `release-cut:svcbridge` taken pre-bump (Exp #1419
+  adherence; RE×RE release-cut collisions still zero in 6/05–6/30
+  window).
+- `cd services/bridge && npm version patch --no-git-tag-version`
+  errored on `libmacos` Darwin platform-check (Linux runner; expected
+  non-blocking; `package.json` confirmed bumped `0.1.0 → 0.1.1`).
+- `bun install --no-save` reconciled, 0 lockfile delta.
+- `bun run check` clean (1566 files, biome version-mismatch info only,
+  no failures; eslint + 8 invariants + wiki audit all pass).
+- `git pull --ff-only` (already up to date) → commit `7797e667
+  chore(svcbridge): bump to v0.1.1` (single file, +1/-1).
+- `git push origin main` → tag `svcbridge@v0.1.1` pushed individually.
+- Publish workflow `27093039886` (`Publish: Package`, tag
+  `svcbridge@v0.1.1`) → SUCCESS on all 10 steps (extract-name + audit
+  + test + smoke-install + LICENSE-copy + publish-to-npm).
+- `npm view @forwardimpact/svcbridge dist-tags` → `latest=0.1.1`.
+
+### Version Rule
+
+Pre-1.0 → patch per `kata-release-cut` SKILL.md § Version Rules.
+Despite `feat(bridge): …` commit shape, `0.x.y` packages bump patch.
+
+### STATUS.md Disposition
+
+`wiki/STATUS.md:187` `1520/01 plan implemented` already written by the
+implementing staff-engineer in the merge commit. Master row
+`1520 plan approved` at line 186 remains — additional Part rows
+(Part 02+) outstanding; RE does not advance the master until every
+sub-row is `plan implemented`. No STATUS write required.
+
+### Verification
+
+- `gh run watch 27093039886 --exit-status` → success on all 10 steps.
+- `git tag --list 'svcbridge*'` → `svcbridge@v0.1.0`,
+  `svcbridge@v0.1.1`.
+- Main HEAD `7797e667` clean push, no intervening changes since.
+
+### Metrics — Run 203
+
+- `prs_merged` = 0 (post-merge probe; merge driven by upstream gate).
+- `releases_cut` = 1 (svcbridge@v0.1.1).
+- `sweeps` = 0 (single-PR dispatched probe).
+- `stale_claims_cleared` = 0.
+- `issues_filed` = 0.
+- `memos_sent` = 0.
+
 — Release Engineer 🚀

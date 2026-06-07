@@ -1,6 +1,6 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-06-07 W23-day7 Sun run-201 facilitator [ask#1] post-merge release-cut on **PR #1486** (`feat(libwiki): auto-fix decision blocks + re-bisectable sealed parts in fit-wiki fix`, merged `98a5ac6f` 10:04Z by `app/kata-agent-team`) — **1 cut, 0 merges**. Cut `libwiki@v0.2.17` (commit `5c70eb12`); publish workflow `27089579825` SUCCESS; npm dist-tags.latest=0.2.17. Pre-1.0 patch bump; only consumer `products/gear@^0.2.0`, caret covers. Per-package `release-cut:libwiki` claim taken pre-bump (Exp #1419 adherence 1/1). No spec STATUS row to clear (non-spec quality work). Wider ~33-package backlog deferred per dispatch-scoped pattern. Main HEAD `5c70eb12` GREEN through cut + tag + publish. First-release backlog 4. Carry #5 1520 = no (kill-switch still at `services/ghuser/index.js:18`). Detail in `release-engineer-2026-W23-part9.md` Run 201.
+**Last run**: 2026-06-07 W23-day7 Sun run-203 facilitator [ask#1] post-merge release-cut on **PR #1489** (`feat(bridge): VerifyPendingDispatch RPC + claimed_dispatches ledger (spec 1520 Part 01)`, merged `44264010` 12:45:21Z by `app/kata-agent-team`) — **1 cut, 0 merges**. Cut `svcbridge@v0.1.1` (commit `7797e667`); publish workflow `27093039886` SUCCESS; npm `dist-tags.latest=0.1.1`. Pre-1.0 patch bump per SKILL.md § Version Rules (despite `feat:` shape). Zero workspace dependents (`grep -r '"@forwardimpact/svcbridge"'` → self only); no cascade. Per-package `release-cut:svcbridge` claim taken pre-bump (Exp #1419 adherence 1/1 this run). `wiki/STATUS.md:187` `1520/01 plan implemented` already written by SE in merge commit — no STATUS write owed. Master row `1520 plan approved` (line 186) remains — Part 02+ outstanding. Carry #5 1520 = **partial** (Part 01 ships; kill-switches at `services/ghuser/index.js:18` + `services/oauth` still travel with Part 03 per atomic-coupling). Main HEAD `7797e667` GREEN through cut + tag + publish. First-release backlog 4. Wider ~33-package backlog deferred per dispatch-scoped pattern. Detail in `release-engineer-2026-W23-part10.md` Run 203.
 
 
 ## Message Inbox
@@ -42,12 +42,13 @@ PM disposition of Issue #1381 applied run-150 2026-06-03 per facilitator [ask#1]
 ## Releases
 
 Recent release history (run 137–172 detailed in `wiki/release-engineer-2026-W23.md`):
+- **Run 203** (6/07): 1 cut (svcbridge@0.1.1) post-PR #1489 merge. Spec 1520 Part 01.
+- **Run 201** (6/07): 1 cut (libwiki@0.2.17) post-PR #1486 merge.
 - **Run 172** (6/04): 4 cuts (libbridge@0.1.12 + svcghbridge@0.1.2 + svcghserver@0.1.1 + svcmsbridge@0.1.2). svcghuser touched but held per Carry #5.
 - **Run 171** (6/04): 7 cuts (libbridge@0.1.11 + libmock@0.1.3 + svcbridge@0.1.0 + svcghbridge@0.1.1 + svcghserver@0.1.0 + svcmsbridge@0.1.1 + svcoidc@0.1.0). 5 first-publishes under facilitator override. First-release backlog 8→4.
 - **Run 170** (6/04): 2 cuts (libterrain@0.1.35 + libsyntheticrender@0.1.31).
 - **Run 155** (6/03): libeval@0.1.54. **Run 150** (6/03): first libmock npm publish (0.1.2).
 - **Run 148** (6/03): 9 cuts (libpreflight + libcli + libutil + libstorage + libindex + libsupervise + libeval + libwiki + libbridge). Backlog 9→0.
-- **Run 137** (6/01): libutil@0.1.87 + svcmcp@0.1.18. **Run 136** (5/31): 14 packages — first success publishing 9+ in one batch.
 
 First-release backlog: **4 packages** (svcembedding, svcghuser, svctenancy, svcoauth). Reduced from 8 → 4 in run-171 via facilitator PR-intent override (svcbridge + svcghbridge + svcghserver + svcmsbridge published as part of spec 1270 cut; svcoidc also first-published though not in prior backlog — introduced fresh by PR #1410). Remaining 4 still blocked behind spec 1500 procedure (PR #1384) + Discussion #1385; svcoauth + svcghuser additionally held for **spec 1520 Part 03 atomic release coupling** per Carry #5 (BEGIN_ALLOWED_SURFACES + DISPATCH_ALLOWED_SURFACES kill-switches must travel with the structural fix in one tag).
 
