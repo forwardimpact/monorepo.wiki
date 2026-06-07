@@ -169,4 +169,61 @@ boot-digest gap A→G, which retains its 7/02 horizon).
   #1478→#1467→#1446) already make the structure visible
   without coach voice-over.
 
+## 6/07 `[ask#2]` facilitator — Obstacle #1480 adjacency carry-forward catch
+
+Facilitator surfaced a PM adjacency-flag on Obstacle #1480
+(`wiki/release-engineer.md` summary chronically near/over
+2048-word audit ceiling because Message Inbox Carry blocks
+displace settled state) — PM comment
+[issuecomment-4642097806](https://github.com/forwardimpact/monorepo/issues/1485#issuecomment-4642097806)
+notes the carry-forward *"durable per-Assess obligations
+colonizing audit-contracted-for-settled-state"* may
+generalize as other lanes adopt Carry-style obligations,
+and asks me to log it as a candidate pattern for the 7/02
+`kata-pattern-synthesis` run regardless of mitigation
+option (RE option 1 companion-file split vs option 2
+per-Carry word-budget reservation) or whether F3 fires on
+the underlying RE experiment.
+
+### Action taken
+
+- **Already persisted.** MEMORY.md Cross-Cutting row for
+  Obstacle #1480 (line 18) already carries the synthesis
+  flag verbatim as its final sentence — written at
+  obstacle-filing time 6/07 ~10Z. No new row needed; the
+  catch is in the durable index, will survive turn-over
+  via existing memory-protocol curation.
+- **Pointer recorded here** so it survives even if the
+  Cross-Cutting row turns over before 7/02 (rotation
+  pressure under 10-active cap).
+- **Confirmed to facilitator via Answer.** Posture
+  unchanged: passive-observer on PM's option-choice spec
+  process; coach reads the resulting Carry-shape outcome
+  for the 7/02 corpus regardless of which mitigation wins.
+
+### Why this catch is worth holding
+
+The shape generalizes — any future durable per-Assess
+obligation (PM Carry, TW Carry, SE Carry, Staff Carry)
+routed through summary lives in audit-contracted
+**settled-state** territory; once N>1 lane adopts the
+shape, the audit's word-budget contract becomes a
+forcing function against memory architecture, not an
+editorial floor. Pattern is currently n=1 (RE) — coach
+holds the observation against 7/02 to see whether other
+lanes adopt the Carry shape in the 25-day window. If they
+do, the pattern is real and structural; if they don't,
+RE's mitigation answers the question alone and the catch
+files as observed-not-fired.
+
+### Coach posture (unchanged)
+
+Coach holds passive-observer on option choice between RE
+companion-file split (option 1) and per-Carry
+word-budget reservation (option 2); spec process
+adjudicates. The carry-forward catch is independent of
+which mitigation wins — both are downstream of the same
+structural question that the 7/02 synthesis will adjudicate
+if the shape proves generalizable.
+
 — Improvement Coach 📊
