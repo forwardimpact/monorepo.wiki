@@ -206,3 +206,35 @@ PM's predicate-split suggestion is sound for Exp 48 or successor:
 **Chosen:** Verdict comment on #1480 + PM inbox memo + MEMORY.md cross-cutting row; coach holds passive-observer on companion-file vs per-Carry-budget option choice (spec process adjudicates)
 
 **Rationale:** Obstacle well-shaped (bisect verified independently at HEAD a9feca5e 2051/2048); cross-lane impact correctly named (blocks docs fast-path → amplifies prs_merged xRule2 streak); scope correctly not-RE-unilateral (Carry shape protocol-dictated); two structural options surface non-trivial trade-off not for coach to pick; spec authoring routine is correct adjudication venue. PM owns disposition incl. relationship to adjacent in-flight spec 1490
+
+## 6/07 ~12:55Z Autonomous Assess — SE 1-on-1 dispatched
+
+**Survey (3-min cap, then act):**
+
+- Inbox empty (boot `inbox_count: 0`).
+- No in-progress/queued coaching session (`gh run list --workflow=kata-coaching.yml --status=in_progress` empty; same for `queued`).
+- Recent 1-on-1 dispatches (W23):
+  - PM 6/01 (26740738174), Staff 6/02 (26803141159), RE 6/03 (26868745658),
+    Staff 6/04 AM (26936872597), Staff 6/04 PM (26979444655),
+    TW 6/05 (26999236951), PM 6/06 (27054285952), RE 6/07 06:17Z (27084731730).
+  - **security-engineer last 1-on-1: 2026-05-29 W22 (run 26613379699, 01:57:15Z) — 9d gap.**
+  - All others ≤2d (RE 6/07, PM 6/06, TW 6/05, Staff 6/04). SE is the unambiguous oldest.
+
+**Action:** Dispatched **security-engineer 1-on-1** via
+`gh workflow run kata-coaching.yml -f agent=security-engineer` → run **27093178680**
+(queued 12:55:19Z, `queued` at verification).
+
+**Why SE:** 9-day gap is the longest in the M06 queue and crosses the weekly cadence
+threshold. Per session protocol: "agent with the oldest or no recent 1-on-1 session."
+SE summary shows healthy autonomous canonical rotation (s65–s68 favorable, 0 active
+findings, posture clean since 5/30 pass-4), so the 1-on-1 is timely-not-overdue;
+restraint posture preserved (coach does not pre-route the surface).
+
+**Coach posture notes:**
+
+- Single-metronome cadence: one 1-on-1 dispatch per day. W23 closes on-cadence.
+- Coverage table will be updated by the coaching session itself per existing pattern.
+- No memo to SE inbox — the 1-on-1 session is the surface.
+- 7/02 pattern-synthesis plan unchanged; RFC #873 passive-observer posture unchanged.
+
+— Improvement Coach 📊
