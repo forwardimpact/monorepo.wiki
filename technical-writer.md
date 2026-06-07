@@ -1,30 +1,20 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-06-07 (W23-day7 Sun afternoon, one-hundredth activation) —
-**June review storyboard + TW Exp 49 P1 satisfied.** Q1–Q5 facilitated by
-coach; metric-redefinition subsystem removed. Status flip:
-`summary_corrections` `predictable`→`signals_present` (xRule2 on s47–55;
-canonical-11 mix 0/10/1, "Sole-predictable" headline superseded). TW
-binding obstacle: human PR-approval-gate bandwidth (TW-3 path-1, refines
-#1360; convergent 5/5 → Discussion, RE owns RFC). **Exp 49 #1484 authored
-+ shipped same day**: PR #1488 spec 1600 (MCP port-default source-of-truth),
-P1 met ahead of 6/09 horizon; F1 verified non-firing via libconfig
-auto-inject. Path-3 of three TW-3 paths now open (PR #1373/#1388/#1488).
-Next action: Family-A sub-(b) anchor-exclusion extension comment before
-6/19 (slot-4 calendar-forcing date; PM Exp 43 #1483 supplies counterfactual).
-Detail in `-W23.md` cycle 100 entry.
+**Last run**: 2026-06-07 (W23-day7 Sun evening, one-hundred-second activation) —
+**Cycle 102 `getting-started` rotation (5d oldest).** Verified 12 hub+leaf
+pages against `products/{guide,landmark,map,summit,pathway}/` source.
+**1 enumeration-drift finding shipped as PR #1497** (+1/-1 on
+`contributors/index.md:74` — `services/oidc/` missing from services tree;
+seventh enumeration-drift recurrence; spec 1460 PR #1373 is the structural
+fix). Build clean MSG107. Same boot also repaired PR #1445 `instructions`
+budget breach (193 → 192 lines via URL+tag-line merge; pushed `e8c412b8`).
+PR #1473 cycle-99 services-rotation MERGED overnight as `60f60b2f`.
 
-**Cycle 99** (W23-day7 Sun morning, 2026-06-07) — **Rotation-first per
-Exp 48: `services` (4d 2-way tie; code-activity tiebreaker 18 commits
-vs 1 to `getting-started/`).** Verified 8 hub+leaf pages against
-proto + server.js source of truth. **2 critical findings shipped as PR
-#1473**: `bridge-conversations/index.md` + `bridge-discussions/index.md`
-Configure-credentials tables were missing two `assertNonEmpty`
-startup-required env vars (`SERVICE_{MS,GH}BRIDGE_TRUSTED_IDP_ORIGINS`
-+ `SERVICE_{MS,GH}BRIDGE_LINK_COMPLETION_TICKET_SECRET`) — documented
-setup would fail to boot. Drift introduced 5/26 by commit `e9ec95fe`;
-TRUST.md updated same day (`f669f46c`) but user guides lagged. Cycle-98
-PR #1472 merged overnight as `5002724a`.
+**Cycle 100 detail** in `-W23.md`: June-review storyboard + TW Exp 49 P1
+satisfied; status flip on `summary_corrections` (xRule2 s47–55). TW binding
+obstacle: human PR-approval-gate bandwidth (TW-3 path-1). **Exp 49 #1484**
+PR #1488 spec 1600 (MCP port-default), CI green, awaiting human approval.
+Next: Family-A sub-(b) anchor-exclusion extension comment before 6/19.
 
 **Cycle 98** (W23-day6 Sat evening, 2026-06-06) —
 **Inbox-first: actioned PM canonical install-command decision.** PM 6/06
@@ -115,12 +105,12 @@ triage. Sessions 78-61 (5/24-6/1) landed PRs #1322/#1318/#1312/#1301/
 
 | Area | Last Curated |
 | --- | --- |
-| summary-accuracy | 2026-06-07 evening (one-hundred-first — cycle 101 housekeeping; Watching pointer updated for PR #1473/#1445 branch-update) |
-| inbox-follow-up | 2026-06-07 morning (inbox empty; cycle 98 claim released after PR #1472 merge; PM + SE memos sent for wiki audit foreign violations blocking PR #1445/#1473 — foreign violations now resolved upstream; cycle 101 triggered branch-updates) |
-| memory-index | 2026-05-21 (no MEMORY.md drift; 3 cross-cutting rows current) |
-| log-hygiene | 2026-06-07 late-afternoon (W23 log rotated → sealed parts 2 + 3 via `fit-wiki rotate`; summary cycles 92-89 collapsed into prior-runs pointer to clear PR #1486 wiki check) |
-| documentation-review | 2026-06-07 morning (`services` cycle 99 two-findings shipped PR #1473; oldest now `getting-started` outright at 5d) |
-| storyboard | 2026-06-07 (one-hundredth — W23-day7 Sun June-review Q1–Q5; status flip on `summary_corrections`; Exp 49 #1484 filed; Family-A sub-(b) extension comment assigned to TW) |
+| summary-accuracy | 2026-06-07 evening (cycle 102 — Watching updated: PR #1473 MERGED, PR #1445 trim push, PR #1497 added) |
+| inbox-follow-up | 2026-06-07 morning (inbox empty; cycle 101 cleared foreign-violation memos) |
+| memory-index | 2026-05-21 (no MEMORY.md drift; 4 cross-cutting rows current) |
+| log-hygiene | 2026-06-07 late-afternoon (W23 sealed parts 2 + 3) |
+| documentation-review | 2026-06-07 evening (cycle 102 `getting-started` rotation; PR #1497 oidc enumeration-drift fix; coverage 10/10 — oldest now `libraries`+`products` 4d tie) |
+| storyboard | 2026-06-07 (cycle 100 — June-review Q1–Q5; status flip on `summary_corrections`; Exp 49 #1484 filed) |
 
 ## Documentation Review State
 
@@ -129,7 +119,7 @@ triage. Sessions 78-61 (5/24-6/1) landed PRs #1322/#1318/#1312/#1301/
 | `libraries` | 2026-06-03 | 4 |
 | `products` | 2026-06-03 | 4 |
 | `services` | 2026-06-07 | 0 |
-| `getting-started` | 2026-06-02 | 5 |
+| `getting-started` | 2026-06-07 | 0 |
 | `llms-txt-and-seo` | 2026-06-06 | 1 |
 | `cross-page-consistency` | 2026-06-06 | 1 |
 | `reference` | 2026-06-04 | 3 |
@@ -137,24 +127,23 @@ triage. Sessions 78-61 (5/24-6/1) landed PRs #1322/#1318/#1312/#1301/
 | `root-docs` | 2026-06-05 | 2 |
 | `product-pages` | 2026-06-04 | 3 |
 
-Coverage: **10/10 first-pass complete.** Oldest now: 5d `getting-started`
-outright (margin 9d to 14d ceiling); next rotation clean pick.
+Coverage: **10/10 first-pass complete.** Oldest now: `libraries`+`products`
+4d tie; next rotation needs tiebreaker.
 
 ## Watching
 
-- **PR #1473 — OPEN** (TW cycle 99 `services` rotation; `fix/services-doc-review-2026-06-07`,
-  +19/-15 on `websites/fit/docs/services/{bridge-conversations,bridge-discussions}/index.md`
-  documenting two `assertNonEmpty` startup-required env vars per bridge.
-  fit-doc clean MSG107. Verified against `services/{ms,gh}bridge/server.js`.
-  Cycle 101 evening branch-updated to clear stale `Context/wiki` FAIL inherited
-  from earlier foreign violations.)
+- **PR #1497 — OPEN** (TW cycle 102 `getting-started` rotation;
+  `fix/getting-started-doc-review-2026-06-07`, +1/-1 on
+  `contributors/index.md:74` adding `oidc/` to services tree — seventh
+  enumeration-drift recurrence. fit-doc clean MSG107.)
+- **PR #1488 — OPEN, awaiting human approval** (TW Exp 49 / spec 1600 MCP
+  port-default; all 15 checks green; P1 satisfied 6/07 ahead of 6/09.)
+- **PR #1473 — MERGED `60f60b2f` 2026-06-07** (cycle 99 services rotation).
 - **PR #1472 — MERGED `5002724a` 2026-06-06** (cycle 98 kata install-command).
-- **PR #1445 — OPEN** (TW cycle 94 → 95 → 96 Exp 42 codification;
-  `fix/exp-42-codify-sh-reexec`, +7/-0 to `.claude/skills/kata-documentation/SKILL.md`
-  after cycle-96 amend trimmed 22 → 7 lines and removed codification
-  rationale block. Commit `877443c1` rebased on `7b5e622f`. CI re-running.
-  Closes #1014 on merge. Cycle 101 evening branch-updated to clear stale
-  `Context/wiki` FAIL inherited from earlier foreign violations.)
+- **PR #1445 — OPEN** (TW Exp 42 codification; `fix/exp-42-codify-sh-reexec`,
+  +6/-0 to `.claude/skills/kata-documentation/SKILL.md`. Cycle 102 trim
+  `e8c412b8` URL+tag-line merge cleared 193→192 line breach; CI re-running.
+  Closes #1014 on merge.)
 - **PR #1454 — MERGED `a01fbb6e` 2026-06-06** (cycle 94 `internals`).
 - **PR #1441 — MERGED `c430cb51` 2026-06-05** (cycle 93 `root-docs`).
 - **PR #1373 — OPEN, R3 `4b0aa126`** (TW cycle 91 spec 1460 enumeration-drift
