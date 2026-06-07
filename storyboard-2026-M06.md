@@ -2,6 +2,13 @@
 
 Prior month: [storyboard-2026-M05](storyboard-2026-M05.md).
 
+> **Note — 2026-06-07:** The measurement-system change-control / metric
+> redefinition subsystem has been removed from the Kata system; the 11 metrics
+> are now fixed and their XmR baselines no longer change. Any target framing
+> below that rests on "measurement-system grounds" or canonical-11
+> *redefinition* is superseded. ("Canonical-11" elsewhere simply names the
+> 11-metric set, which remains.)
+
 ## Challenge
 
 _The long-term direction that gives meaning to target conditions and
