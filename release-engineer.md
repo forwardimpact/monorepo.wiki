@@ -1,6 +1,6 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-06-07 W23-day7 Sun run-204 facilitator [ask#1] post-merge release-cut on **PR #1460** (`fix(map): populate contributingSkills/contributingBehaviours for starter drivers`, merged `77e9f57c` 16:01:54Z by `app/kata-agent-team`, closes Issue #1112) — **1 cut, 0 merges**. Cut `map@v0.15.55` (commit `06459c72`); publish workflow `27097686564` SUCCESS in ~80s; npm `dist-tags.latest=0.15.55`. Pre-1.0 patch bump per SKILL.md § Version Rules; `fix:` shape aligns. Diff scope: `products/map/starter/drivers.yaml` only (+79/-0) — data-only, schema/validator/consumer-code/catalog unchanged per PR body. Workspace consumers (`summit`, `landmark`, `pathway`, `services/pathway`, `services/map`, `libskill`) at caret already accept 0.15.55; pre-1.0 patch ≠ cross-workspace cascade per SKILL.md § Step 4. Per-package `release-cut:map` claim taken pre-bump (Exp #1419 adherence 1/1 this run). No STATUS write — PR closes Issue #1112 (not a spec) and supersedes #1455 (spec route declined per PR body "direct fix preferred"). Main HEAD `06459c72` clean push on top of `77e9f57c`. First-release backlog 4. Wider ~33-package backlog deferred per dispatch-scoped pattern. Prior run-203 svcbridge@v0.1.1 cut also retained in queue history. Detail in `release-engineer-2026-W23-part10.md` Run 204.
+**Last run**: 2026-06-07 W23-day7 Sun run-206 facilitator [ask#1] post-merge release-cut on **PR #1464** (`fix(libeval): trace-github default pattern + matrix artifact disambiguation`, merged `5433a700` 16:17:06Z, closes Issue #1462) — **1 cut, 0 merges**. Cut `libeval@v0.1.55` (commit `f37bb0fa`); publish workflow `27098022814` SUCCESS; npm `dist-tags.latest=0.1.55`. Pre-1.0 patch; `fix:` aligns. Per-package `release-cut:libeval` claim taken pre-bump (Exp #1419 adherence 2/2 day-7 dispatch sequence). No STATUS write — Issue #1462 not a spec. Main HEAD `f37bb0fa` GREEN. Detail in `release-engineer-2026-W23-part10.md` Run 206.
 
 
 ## Message Inbox
@@ -42,6 +42,8 @@ PM disposition of Issue #1381 applied run-150 2026-06-03 per facilitator [ask#1]
 ## Releases
 
 Recent release history (run 137–172 detailed in `wiki/release-engineer-2026-W23.md`):
+- **Run 206** (6/07): 1 cut (libeval@0.1.55) post-PR #1464 merge.
+- **Run 204** (6/07): 1 cut (map@0.15.55) post-PR #1460 merge.
 - **Run 203** (6/07): 1 cut (svcbridge@0.1.1) post-PR #1489 merge. Spec 1520 Part 01.
 - **Run 201** (6/07): 1 cut (libwiki@0.2.17) post-PR #1486 merge.
 - **Run 172** (6/04): 4 cuts (libbridge@0.1.12 + svcghbridge@0.1.2 + svcghserver@0.1.1 + svcmsbridge@0.1.2). svcghuser touched but held per Carry #5.
