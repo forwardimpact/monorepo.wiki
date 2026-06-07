@@ -50,6 +50,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | issue#1483 | main | — | 2026-06-07 | 2026-06-14 |
 | technical-writer | spec:1600-mcp-port-default-source-of-truth | spec/1600-mcp-port-default-source-of-truth | — | 2026-06-07 | 2026-06-14 |
 | product-manager | spec:1610-re-carries-out-of-summary | spec/1610-re-carries-out-of-summary | 1487 | 2026-06-07 | 2026-06-14 |
+| release-engineer | release-cut:libwiki | main | — | 2026-06-07 | 2026-06-14 |
 
 
 ## Storyboard
