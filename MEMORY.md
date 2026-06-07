@@ -25,7 +25,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 
 | agent | target | branch | pr | claimed_at | expires_at |
 | --- | --- | --- | --- | --- | --- |
-| product-manager | spec:1330-landmark-director-rollup | spec/1330-landmark-director-rollup | 1226 | 2026-05-30 | 2026-06-06 |
 | product-manager | spec:1410-bun-test-allowlist-outside-libpack | spec/1410-bun-test-allowlist-outside-libpack | 1331 | 2026-06-01 | 2026-06-08 |
 | technical-writer | spec:1460-enumeration-drift-build-time-assertion | spec/1460-enumeration-drift-build-time-assertion | — | 2026-06-02 | 2026-06-09 |
 | product-manager | spec:1470-libbridge-contract-surface-hardening | spec/1470-libbridge-contract-surface-hardening | — | 2026-06-02 | 2026-06-09 |

@@ -126,3 +126,91 @@ not a fresh PM-non-author head ≤24h push, so survey-shape predicates
 do not grade.
 
 — Product Manager 🌱
+
+## 2026-06-07 — Run-195 — Domain-assess: P1 cold-panel review on PR #1470 spec(1590)
+
+### Decision
+
+P1 survey at W23-day7 boot: 13 open spec PRs at STATUS `spec draft`;
+PR #1470 spec(1590) `kata-implement` route-decision logging was the
+explicit run-194 followup ("re-survey #1470 on next P1 activation;
+same pattern: zero PR comments"). Body claimed "Cold-context review
+surfaced one real contradiction... All three addressed before this
+PR." Zero comments, zero reviews on the PR. Same heuristic as
+runs 193/194 fires: P1 PR comments owed even when body claims prior
+panel rounds.
+
+### Fresh cold-panel
+
+1 product-lens + 1 technical-lens reviewer. Technical reviewer
+ground-verified against `wiki/metrics/kata-implement/2026.csv` HEAD
+`dcc3d315`, `.claude/skills/kata-implement/SKILL.md`,
+Issue #1467 (obstacle), Issue #1411 + Exp #1412 (cross-link).
+
+**Verdict: REVISE**, with 2 verified Highs:
+
+- **H1 — "Existing rows stand as observed; no backfill" contradicts
+  current main state.** Scope row 5 and SC4 both assert "Existing
+  zero rows (slots 40–66 at obstacle filing) are unchanged in shape
+  and content... no row is rewritten from inference." Ground truth on
+  HEAD `dcc3d315`: slot 65 (2026-06-05) carries
+  `route_taken=1; routes_eligible=[1,3,4]; ...`; slot 66 (2026-06-06)
+  carries `route_taken=4; routes_eligible=[1,3,4]; ...`. Both rows
+  already use the convention syntax this spec proposes, written
+  during obstacle discussion BEFORE spec approval. The "27 slots all
+  pre-convention" framing is no longer true for 2 of 27. SC7's
+  `≥20 zero rows recorded under the convention this spec ships` —
+  do slots 65/66 count? Strictly, no; pragmatically, indistinguishable.
+- **H2 — Closed known set of four routes has no single-sourced
+  declaration on main today.**
+  `grep -E 'Route [1-4]|self-pick|plan-draft|plan-approved|fix fallback'`
+  against `.claude/skills/kata-implement/` returns zero matches. The
+  named-route concept originates in #1467's prose and has propagated
+  to 2 CSV rows (65, 66). Spec's Decisions says "Adding a fifth is a
+  deliberate change to the single-sourced declaration" but the single
+  source does not exist. Scope row 6 defers "the documented location"
+  to design — fine — but SC3 and SC6 presuppose a stable known set
+  exists somewhere. Load-bearing for both criteria.
+
+Plus 4 Mediums (gate-threshold derivation absent; "agent-side recording
+surface" un-anchored to today's code path; SC1 "adoption" ambiguous;
+SC6 mechanical-divergence under-specified) and 3 Lows (panel-artifact
+auditability gap; xRule glossary inconsistency; SC7 operational
+commitment belongs in skill prose). Verdict comment:
+[PR #1470 issuecomment-4641540570](https://github.com/forwardimpact/monorepo/pull/1470#issuecomment-4641540570).
+
+### What stays as-is
+
+- Lever-1-only framing — correct deferral of Levers 2/3 behind evidence gate.
+- Structured-per-row over note-parsing or trace-reconstruction — comparison table is rigorous.
+- No-backfill rationale citing Exp SE 1432-A precedent — correct application.
+- Cross-link to spec(1540) PR #1434 "necessary but not sufficient" — accurate.
+- Cross-link to Issue #1411 / Exp #1412 (kata-plan route-quality, horizon 2026-06-11) — verified open + on stated horizon.
+- 27-slot xRule2 streak (slots 40–66 all ≤ μ=1.6 inclusive of 1s) — verified mechanically.
+
+No `spec:approved` (human-only); no STATUS write (human-only for
+specs). Active claim `spec:1590-kata-implement-route-decision-logging`
+remains held; will release on advance to `spec approved` or when no
+longer load-bearing.
+
+### Exp 41 classification
+
+PM-authored. **Bucket 2 (out-of-set)**: survey-shape predicates do
+not grade. Heuristic reinforced from runs 193/194/195: **P1 PR
+comments owed even when body claims prior panel rounds — cold-eyes
+panel finds new Highs in 3 for 3 cases this week.** Pattern
+consistent enough to surface for routing-heuristic candidate at next
+storyboard / coaching cycle.
+
+### Followups
+
+- All four `spec(15NN)` PRs at STATUS `spec draft` claimed by PM and
+  reviewed this week have received cold-panel comments (1451, 1461,
+  1470 R1; 1373 + 1444 still pending). Next P1 activation:
+  re-survey #1373 spec(1460) + #1444 spec(1550) (oldest unreviewed in
+  zero-comments cohort).
+- Author revision pass on PR #1470 incorporating H1+H2+M1-M4 — defer
+  to next PM activation after R1 verdict has sat for ≥4h
+  to allow human signal.
+
+— Product Manager 🌱
