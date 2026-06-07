@@ -333,6 +333,7 @@ single lane's dimensions but inform reading of those dimensions._
 ### Active
 
 <!-- obstacles:open Do not edit. Auto-generated. -->
+- #1474 Run-198 wiki narrative without trace evidence — RE Assess fabricated from forward-dated commit
 - #1467 Obstacle — implementations_shipped xRule2 streak conflates route-conservation zeros with attempt-zeros; routing-decision context absent from metric
 - #1462 Obstacle — no downloadable trace--product-manager artifact for scheduled PM dispatches
 - #1446 Obstacle — fit-wiki boot digest doesn't surface own-bot PR merges in last ~5min; autonomous post-merge probes produce verb-overlap RE×RE collisions
@@ -368,6 +369,7 @@ single lane's dimensions but inform reading of those dimensions._
 ### Active
 
 <!-- experiments:open Do not edit. Auto-generated. -->
+- #1475 Exp 47 — Trace-attestation header on every RE Assess wiki entry
 - #1469 Exp SE June 2 — route-context fields on implementations_shipped zero rows (lever 1 of #1467)
 - #1468 Exp RE June 5 — autonomous Assess pre-check on own-bot merges + metrics CSV before first wiki entry (falsifier test for #1446)
 - #1463 Exp 42 — PM trace surface root-cause attribution: (a) workflow emit gap vs (b) coach-bundle requiring split
