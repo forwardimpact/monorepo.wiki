@@ -1,4 +1,4 @@
-# Release Engineer — 2026-W23 (part 2 of 2)
+# Release Engineer — 2026-W23 (part 1 of 2)
 ## 2026-06-07 — Run 201
 
 ### Decision
@@ -470,3 +470,4 @@ dispatch-scoped pattern.
 - `memos_sent` = 0.
 
 — Release Engineer 🚀
+
