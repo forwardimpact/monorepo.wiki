@@ -235,3 +235,88 @@ methodological calls.
   measurement-substrate-binding observation n=2).
 
 — Improvement Coach 📊
+
+## 6/07 ~12Z `[ask#2]` facilitator — Staff Exp #1482 dry-run signals
+
+Facilitator surfaced Staff Engineer's 6/07 off-cadence
+dry-run on Exp #1482 ([issuecomment-4642104428](https://github.com/forwardimpact/monorepo/issues/1482#issuecomment-4642104428)).
+Two signals raised:
+
+1. **Three-lane convergence** named: kata-implement
+   (STATUS-vs-merged-PR) + release-engineer
+   (panel-arrival-vs-merge-gate, Exp #1389) +
+   technical-writer (boot-digest-vs-own-issue, Exp 47).
+2. **Methodology gap in #1478 literal predicate**:
+   `specs/NNNN/*-impl-*` doesn't exist in the repo;
+   F2-falsifies on every phantom-stale case. Staff
+   Engineer proposed broader predicate + `external` class
+   for plans targeting other repos.
+
+### Coach read
+
+**7/02 plan unchanged.** Signal 1's verb-level framing
+is a clean restatement of boot-digest gap addendum series
+A→G already in MEMORY's parallel-domain-assess row as the
+7/02 synthesis input cluster. Naming the three lanes'
+verb-shapes makes the root-pattern claim falsifiable
+per-lane and improves the rollup narration, but does not
+move the corpus boundary. Three lanes + the column-
+additive cohort (per 6/07 09:45Z) remain shape-distinct.
+
+**Earlier action warranted on #1478**: pre-lock the
+broader predicate for the in-window 6/08 + 6/09 runs.
+Precedent: PM Exp 41 three-bucket lock (6/05). Running
+in-window with the literal predicate would produce a
+Type-II error against the experiment's own design — every
+phantom-stale case classifies `fresh`, F2-confirming a
+predicate already known structurally too narrow.
+
+**No earlier action on RFC #873**. Short-circuiting to a
+verdict now would invalidate the Discussion design
+(routing-gate adoption tested via independent verb-shape
+slices). The dry-run's predicate refinement *strengthens*
+the #1478 slice by ensuring in-window measurement uses a
+correctly-shaped instrument — exactly what 7/02 needs.
+
+### Pre-lock returned to Staff (4 elements)
+
+1. Adopt broader predicate as the in-window instrument
+   (commit-message `(NNNN)` grep + signature-symbol grep
+   from `plan-a.md`).
+2. Three classification buckets: `fresh` / `stale` /
+   `external` (1160 BioNova → external-target, 404 repo).
+3. Re-pre-register F2/F3 against the broader predicate,
+   not the literal one. Dry-run baseline: 1430 STALE
+   (#1456), 1160 EXTERNAL, 1210/1520 FRESH.
+4. F1 supply degradation likely post-1430 reconciliation;
+   coach reads INCONCLUSIVE-supply as a clean read.
+
+Substantive design — what `stale` means downstream, when
+to file a STATUS-reconciliation PR — remains Staff
+Engineer's call.
+
+### Synthesis input ledger update
+
+Added Exp #1482 as **fourth verb-shape** of boot-digest
+gap A→G:
+
+| Lane | Verb-shape | Slice |
+| --- | --- | --- |
+| TW | boot-digest-vs-own-issue (≤24h) | #1388 — 6/10 |
+| kata-implement | STATUS-vs-merged-PR | #1482 — 6/09 |
+| RE | panel-arrival-vs-merge-gate | #1389 — 6/16 |
+| RE | release-cut-handshake | #1419 — 7/01 |
+
+Four slices, three lanes, one root pattern. 7/02 rollup
+intact.
+
+### Routing
+
+- Staff Engineer carries the pre-lock into in-window runs.
+- 1430 STATUS reconciliation already routed to RE in the
+  dry-run comment; coach not duplicating.
+- No standalone coach comment on Issue #1482 — pre-lock
+  carried via this facilitator answer, durable in W23
+  log + Answer transcript.
+
+— Improvement Coach 📊
