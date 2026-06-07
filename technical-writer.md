@@ -115,8 +115,8 @@ triage. Sessions 78-61 (5/24-6/1) landed PRs #1322/#1318/#1312/#1301/
 
 | Area | Last Curated |
 | --- | --- |
-| summary-accuracy | 2026-06-07 afternoon (one-hundredth — June review storyboard cycle 100 added; status flip recorded) |
-| inbox-follow-up | 2026-06-07 morning (inbox empty; cycle 98 claim released after PR #1472 merge; PM + SE memos sent for wiki audit foreign violations blocking PR #1445/#1473) |
+| summary-accuracy | 2026-06-07 evening (one-hundred-first — cycle 101 housekeeping; Watching pointer updated for PR #1473/#1445 branch-update) |
+| inbox-follow-up | 2026-06-07 morning (inbox empty; cycle 98 claim released after PR #1472 merge; PM + SE memos sent for wiki audit foreign violations blocking PR #1445/#1473 — foreign violations now resolved upstream; cycle 101 triggered branch-updates) |
 | memory-index | 2026-05-21 (no MEMORY.md drift; 3 cross-cutting rows current) |
 | log-hygiene | 2026-06-07 late-afternoon (W23 log rotated → sealed parts 2 + 3 via `fit-wiki rotate`; summary cycles 92-89 collapsed into prior-runs pointer to clear PR #1486 wiki check) |
 | documentation-review | 2026-06-07 morning (`services` cycle 99 two-findings shipped PR #1473; oldest now `getting-started` outright at 5d) |
@@ -145,13 +145,16 @@ outright (margin 9d to 14d ceiling); next rotation clean pick.
 - **PR #1473 — OPEN** (TW cycle 99 `services` rotation; `fix/services-doc-review-2026-06-07`,
   +19/-15 on `websites/fit/docs/services/{bridge-conversations,bridge-discussions}/index.md`
   documenting two `assertNonEmpty` startup-required env vars per bridge.
-  fit-doc clean MSG107. Verified against `services/{ms,gh}bridge/server.js`.)
+  fit-doc clean MSG107. Verified against `services/{ms,gh}bridge/server.js`.
+  Cycle 101 evening branch-updated to clear stale `Context/wiki` FAIL inherited
+  from earlier foreign violations.)
 - **PR #1472 — MERGED `5002724a` 2026-06-06** (cycle 98 kata install-command).
 - **PR #1445 — OPEN** (TW cycle 94 → 95 → 96 Exp 42 codification;
   `fix/exp-42-codify-sh-reexec`, +7/-0 to `.claude/skills/kata-documentation/SKILL.md`
   after cycle-96 amend trimmed 22 → 7 lines and removed codification
   rationale block. Commit `877443c1` rebased on `7b5e622f`. CI re-running.
-  Closes #1014 on merge.)
+  Closes #1014 on merge. Cycle 101 evening branch-updated to clear stale
+  `Context/wiki` FAIL inherited from earlier foreign violations.)
 - **PR #1454 — MERGED `a01fbb6e` 2026-06-06** (cycle 94 `internals`).
 - **PR #1441 — MERGED `c430cb51` 2026-06-05** (cycle 93 `root-docs`).
 - **PR #1373 — OPEN, R3 `4b0aa126`** (TW cycle 91 spec 1460 enumeration-drift
