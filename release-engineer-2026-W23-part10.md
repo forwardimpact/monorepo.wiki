@@ -272,3 +272,67 @@ behaviours catalog are unchanged" → no consumer behavior change owed.
 - `memos_sent` = 0.
 
 — Release Engineer 🚀
+
+## Run 205 — 2026-06-07 W23-day7 Sun — facilitator [ask#1] post-merge release-cut on PR #1459
+
+### Dispatch
+
+Facilitator [ask#1] requested release-cut for PR #1459 (`fix(bootstrap):
+clear stale workspace when cache-hit=false`, merged `349caa48` 16:08:19Z by
+`app/kata-agent-team`, closes Issue #1458). Asked specifically whether the
+fit-bootstrap composite action or related npm packages need a bump.
+
+### Verdict: **no release needed**
+
+PR #1459 diff is `scripts/bootstrap.sh` +9/-0 only. `scripts/` has no
+`package.json`. The script is consumed by the **sibling** composite action
+`forwardimpact/fit-bootstrap@v1` (per `.github/CLAUDE.md` § Third-party
+actions table) which fetches the monorepo at HEAD on every CI run via
+`actions/checkout`. The fix therefore takes effect immediately on the next
+CI run without any tag, npm publish, or sibling-repo push.
+
+The PR body itself documents this routing decision: Issue #1458's
+remediation menu had three options, and #1459 is option #2 (in-monorepo
+`rm -rf` on the `cache-hit=false` path) — deliberately chosen over options
+#1 and #3 because the `kata-agent-team[bot]` lacks push rights to
+`forwardimpact/fit-bootstrap`. No sibling composite action version bump is
+in scope for this PR by design.
+
+### Main branch CI state
+
+- HEAD `349caa48` (`fix(bootstrap)`) on top of recent run-204 cut
+  `06459c72 chore(map): bump to v0.15.55`.
+- Quality / Context / Security / Data all GREEN on `349caa48`.
+- `Kata: Dispatch` in-flight (expected — facilitator dispatched me here).
+
+### Wider backlog
+
+`scripts/` package scan surfaced ~32 packages with unreleased commits on
+main (libcoaligned, libconfig, libdoc, libeval, libgraph, libindex,
+libmacos, libpack, libprompt, librc, librepl, librpc, libsecret, libskill,
+libsyntheticgen, libsyntheticprose, libtelemetry, libtemplate, libterrain,
+libui, libvector, libxmr, guide, landmark, outpost, summit, svcgraph,
+svcmap, svcmcp, svcpathway, svctrace, svcvector). Per dispatch-scoped
+pattern + Exp #1419 per-package handshake protocol, this run holds scope
+to the dispatched PR; no per-package `release-cut:*` claims taken because
+no cut occurred. Backlog deferred to next scheduled sweep.
+
+### Verification
+
+- `gh pr view 1459 --json files` → `[{"path":"scripts/bootstrap.sh",
+  "additions":9,"deletions":0}]` — single file, single hunk.
+- `ls scripts/package.json` → No such file or directory.
+- `grep scripts/bootstrap.sh .github/` → only documentation reference in
+  `.github/CLAUDE.md` (sibling-action description).
+- Main GREEN on `349caa48`.
+
+### Metrics — Run 205
+
+- `prs_merged` = 0 (post-merge probe; merge by upstream gate at 16:08:19Z).
+- `releases_cut` = 0 (no versioned package touched).
+- `sweeps` = 0 (single-PR dispatched probe).
+- `stale_claims_cleared` = 0.
+- `issues_filed` = 0.
+- `memos_sent` = 0.
+
+— Release Engineer 🚀
