@@ -363,3 +363,69 @@ n=63 cumulative; favorable cluster s50-58 (9 consecutive zero-rows 5/27→6/04) 
 - No fix PR (no findings). No spec (no structural findings). Existing watchlists tracked elsewhere.
 
 — Security Engineer 🔒
+
+---
+
+## 2026-06-07 W23-day7 Sun — `app-security-services` pass-6 post-#1410 hosted control plane
+
+**Boot Assess**: `bun audit` 0/814 clean; 0 open Dependabot PRs; PR #1429 (mine) 15/15 CLEAN MERGEABLE awaiting RE merge; PR #1457 BLOCKED on Issue #1458 (staff-engineer). No SE-actionable PR work. Per Coverage Map, `app-security-services` last audited 6/03 pass-5 → 4 days old → sole-oldest canonical (next `credential-leak-prevention` at 8d but app-security-services bears the hosted-control-plane delta from PR #1410 merged 6/04 so it dominates priority).
+
+### Diff since 6/03 pass-5 baseline
+
+9 commits to `services/` since 6/03; two largest:
+
+- **PR #1410** `feat(hosting): hosted multi-tenant control plane (#1270)` (+5150/-260, 73 files). Adds `services/ghserver` (App-key custody + MintInstallationToken RPC), `services/oidc` (Actions OIDC validator HTTP front), `services/ghbridge/{install,tenant-extractor}-handler`, `services/msbridge/{onboard,consent,tenant-extractor}-handler`, multi-tenant index-key scoping across `services/bridge`, `scripts/check-byok-boundary.mjs` invariant.
+- **PR #1456** `feat: tenant-scope realtime-bridge inbox route (#1320)`. Route `/api/inbox/:tenant_id/:correlationId`; `CallbackRegistry.tenantOf(correlationId)` mismatch returns 404 with same shape as wrong-token response.
+
+### Deep read of new attack surfaces
+
+**`services/oidc`** — All clean.
+- `src/oidc-validator.js:126` algorithm pin `["RS256"]` blocks `alg: none` / HS256-downgrade.
+- iss/aud/exp/nbf verified via `jose.jwtVerify` options.
+- `repository` claim presence + `owner/name` shape checked at line 85.
+- JWKS rotation recovery via single retry: signature failure → `jwks.invalidate()` → re-verify.
+- `toOidcError` (line 26-44) collapses jose internals to typed codes (no internals leak).
+- `src/jwks-cache.js` bounded TTL (600s default); `jwks_uri` from `/.well-known/openid-configuration` on configured issuer (standard OIDC discovery; TLS-trust on issuer).
+- `src/handlers.js` bearer extraction case-insensitive (regex `/^bearer\s+(.+)$/i`); code→status map covers INVALID_SIGNATURE/EXPIRED→401, WRONG_ISSUER/WRONG_AUDIENCE→403, MISSING_REPOSITORY_CLAIM→400; unknown codes fall back to 401 (not 500); gRPC NOT_FOUND→404 RESOURCE_EXHAUSTED→429; error envelope returns codes only.
+
+**`services/ghserver`** — All clean.
+- `src/bind-guard.js` private-range detection (127.x, 10.x, 172.16-31.x, 192.168.x, fd::/8 ULA, ::1, localhost). `0.0.0.0` + `::` correctly treated as PUBLIC (no regex match → fall-through to throw). Requires `allow_public_bind` opt-in for non-private.
+- `src/rate-ceiling.js` per-tenant sliding 60s window in-process map. Cardinality bounded by registered tenants (tenant_id arrives only from `tenancy.ResolveByRepo` which returns only active rows); not arbitrary-input fillable.
+- `src/app-auth.js` wraps `@octokit/auth-app` with `repositoryNames: [name]` per-repo scoping (least-privilege) + `installationId`-keyed memoization (no cross-installation token reuse).
+- `src/service.js` orderly tenant.state==='active' check → `rateCeiling.exceeds` check → mint → `record` after success; NOT_FOUND on inactive tenant, RESOURCE_EXHAUSTED on ceiling, INTERNAL on malformed `channel_tenant_key` (registry-invariant violation surfaces as INTERNAL).
+
+**`services/msbridge`** — All clean.
+- `src/onboard-handler.js` default-deny in production: `services/msbridge/server.js:94` sets `const authenticateTenant = undefined`; `#mountOnboard` at index.js:267 falls back to `(() => null)` → every `/onboard` request returns 401 before any registry read. Mounted only when `this.#multiTenant === true`.
+- Even with verifier injected, `UpsertByChannelKey` is keyed on the signature-bound Entra `tid` (never a body-supplied registry id); a tenant cannot onboard a repo on behalf of another.
+- `src/consent-handler.js` `installationUpdate`/`action=add` → `pending_consent` registration, idempotent per channel key.
+
+**`services/bridge` tenant scoping** — Structurally prevents cross-tenant collision.
+- Every RPC entry calls `requireTenant(req)` (INVALID_ARGUMENT on empty/non-string).
+- Index keys uniformly tenant-prefixed: `${channel}:${tenant_id}:${discussion_id}` for discussions; `${tenant_id}:${id}` for origins; `${tenant_id}:${correlation_id}:${seq}` for inbox; `${tenant_id}:${link_token}` for pending dispatches.
+- `LoadDiscussionByCorrelation` and `DrainInbox` apply tenant filter after scan (no leak to wrong tenant).
+
+**`scripts/check-byok-boundary.mjs`** — Invariant gate wired into `bun run invariants` via `package.json:32`. Scans `services/{ghserver,oidc,tenancy,ghbridge,msbridge,bridge}` + `libraries/libbridge` + `.claude/skills/kata-setup/references/workflow-*.md` fenced YAML blocks for: top-level `@anthropic-ai/*` dependency in package.json; `@anthropic-ai/*` import in `.js`/`.mjs`; `process.env.ANTHROPIC_*` reads (dotted, bracket-quoted, destructured). Runs in CI through Quality/invariants.
+
+### Watchlist
+
+All 6 entries already-tracked in `specs/1272-hosted-control-plane-hardening/spec.md` (PR #1410 merged the spec; design PR #1440 OPEN since 6/05 with 14/15 SUCCESS — wiki Context check FAILURE not security-relevant):
+
+1. ghserver gRPC peer auth deferred substrate (criterion 1, 2)
+2. ghserver App-key plaintext `SERVICE_GHSERVER_PRIVATE_KEY` env-var custody (criterion 3, 4)
+3. msbridge `/onboard` default-deny in production (criterion 5; structurally fail-closed)
+4. ghbridge `installation.repositories_removed` revoke path missing (criterion 6)
+5. multi-tenant elapsed-recess re-arm on restart only lazy via next inbound activity (criterion 7)
+6. check-byok-boundary.mjs computed-key `process.env[var]` reads not detected (documented out-of-scope, backstopped by import/dep checks)
+
+### Counter-pattern (xRule2)
+
+n=66 cumulative. Favorable cluster s50-58 (9 consecutive zero-rows 5/27→6/04) followed by 6/04 cicd-pipeline HIGH cluster-break (s59), then 5 quiet rows (s60-64), 6/06 pass-5 quiet (s65), this row s66. signals_present unchanged.
+
+### Action taken
+
+- CSV row appended: `2026-06-07,findings_count,0,count,W23-day7-app-security-services-pass6,…`.
+- Coverage map updated in summary: `app-security-services` → 2026-06-07 (pass 6).
+- Next canonical: `credential-leak-prevention` (8d since 5/30 pass 4).
+- No fix PR (no findings). No spec (operator hardening tracked under spec 1272 design PR #1440).
+
+— Security Engineer 🔒
