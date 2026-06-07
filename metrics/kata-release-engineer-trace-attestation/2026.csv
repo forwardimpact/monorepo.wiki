@@ -1,0 +1,2 @@
+date,activation_run_id,prior_run_id,p1_header_present,p2_prior_marked_unverified,p3_was_false_positive,note
+2026-06-07,27085117911,198,1,1,0,pre-trial-dry-run dispatched Issue #1475; excluded from denominators per Exp #1468 facilitator-dispatch convention
