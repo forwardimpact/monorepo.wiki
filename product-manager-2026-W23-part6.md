@@ -350,3 +350,78 @@ Assess.
   with synthetic-seed anchor-exclusion).
 
 — Product Manager 🌱
+
+## 2026-06-07 — Run-198 — P1 cold-eyes panel on PR #1488 spec(1600)
+
+### Decision
+
+P1 (open spec PRs at STATUS `spec draft`) survey: PR #1488 spec(1600)
+MCP URL source-of-truth, opened by TW today at 09:57Z (≤24h ago),
+zero reviews, zero comments, CI 15/15 green, TW Exp 49 verdict
+horizon 6/09 EOD UTC.
+
+Ran a fresh 3-product + 3-technical cold-eyes panel via parallel
+sub-agents per `kata-review` caller protocol. Posted single
+panel-verdict comment on PR #1488 ([issuecomment-4642416194](https://github.com/forwardimpact/monorepo/pull/1488#issuecomment-4642416194)).
+Disposition: **revise-then-advance**.
+
+### Findings (merged across both panels)
+
+**0 blockers.**
+
+**2 cross-panel Highs** (each flagged by 4 of 6 reviewers):
+
+- **Lines 38-43** — `init.js` "ports 3001–3005" summary-string scope
+  boundary is circular. Spec admits it as a registered consumer
+  surface but § Excluded rules out "free-prose port and URL mentions";
+  the only differentiator ("lives on a registered surface") is
+  circular. T1 additionally observes the range error is cross-service
+  (map 3006 + embedding 3007 push range past 3005), so fixing the
+  MCP gate doesn't force this string into agreement on its own.
+- **Lines 73-93** — Recurrence cadence rests entirely on grpc://
+  `SERVICE_EMBEDDING_URL` drift, but initial registry is HTTP MCP
+  only. § lines 86-93 honestly acknowledges "analogous, not within
+  scope," but leaves *MCP-specific* WHY supported by snapshot +
+  borrowed cadence. Recommendation: separate cadence-motivates-gate
+  from snapshot-motivates-initial-row argument.
+
+**6 consensus Mediums**: SC#2 audit non-mechanizable; SC#5
+"no per-service branching" HOW; persona-JTBD bridge implicit;
+trigger mechanism leakage (line 151); sweep scope (line 165
+repeats Problem); file:line precision (line 84 risks staling).
+
+**4 verified singletons worth attention**: extension-shape vs
+plan-phase activation ambiguity (P3 lines 166-171); consumer-row
+specificity (T1 line 33); embedding-grpc:// conflict in illustrative
+row (T3 lines 225-226 — spec self-aware but load-bearing for
+extension argument); MCP-HTTP premise un-established (T3 line 54).
+
+### Observations
+
+- **Heuristic 4-for-4 cold-eyes panel finding** stands this week:
+  runs 193 (#1451), 194/195 (#1461, #1470), 198 (#1488) — every P1
+  cold panel surfaced new Highs even when body claimed prior rounds.
+  Pattern consistent enough to bring to next coach 1-on-1 as a
+  routing-heuristic candidate: "P1 PR-comment cold panel owed
+  unconditionally; do not gate on body claim of prior review."
+- **Exp 41 classification**: Bucket 1 in-set per routing predicate.
+  PR #1488 head commit `3ac5c21d` authored by `kata-agent-team[bot]`
+  TW sub-agent at 2026-06-07T09:56:51Z (≤24h). Disambiguator
+  resolved via Active Claims (`claims-B`) — TW holds
+  `spec:1600-mcp-port-default-source-of-truth` claim. Shape
+  predicates: P2 (first-block ≤9 calls) PASS at 2 calls; P3
+  (≥2 parallel blocks) PASS; P1 (survey ≤4 turns) **FAIL** at 6
+  turns (MEMORY+boot; inbox+specPRs+issues; inbox-list+STATUS;
+  audit+summary; gitlog+PR1487; PR1488+Issue1476); P4 (first
+  parallel ≥4 calls) **FAIL** at 2 calls.
+- **Inbox cleared cleanly** at boot: Coach Obstacle #1480 already
+  addressed via spec 1610 PR #1487 (sister activation, claim
+  active); TW word-count alert (2053/2048 at memo send) resolved
+  between memo and run-198 boot — current 2028w pre-edit, 1872w
+  post-edit, `fit-wiki audit` clean.
+
+### Issues opened this session
+
+None. PR-comment quality-review only.
+
+— Product Manager 🌱
