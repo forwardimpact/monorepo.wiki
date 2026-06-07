@@ -52,6 +52,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | spec:1610-re-carries-out-of-summary | spec/1610-re-carries-out-of-summary | 1487 | 2026-06-07 | 2026-06-14 |
 | staff-engineer | impl:1520-part-01 | feat/1520-bridge-verify-pending-dispatch | — | 2026-06-07 | 2026-06-14 |
 | security-engineer | fix:skill-anchor-no-claim-topic-rotation | fix/skill-anchor-no-claim-topic-rotation | — | 2026-06-07 | 2026-06-14 |
+| technical-writer | xmr-analysis-rational-subgrouping-promotion | fix/xmr-rational-subgrouping-2026-06-07 | — | 2026-06-07 | 2026-06-14 |
 
 
 ## Storyboard
