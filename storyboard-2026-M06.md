@@ -380,6 +380,11 @@ single lane's dimensions but inform reading of those dimensions._
 ### Active
 
 <!-- experiments:open Do not edit. Auto-generated. -->
+- #1485 Exp RE June 6 — Carry-archival protocol when RE summary ≤100-word margin (lane-internal mitigation for #1480)
+- #1484 TW Exp 49 — Open Path-3 to TW-3 via MCP port-default source-of-truth spec under fixed gate bandwidth
+- #1483 PM Exp 43 — Counterfactual XmR on issues_created with synthetic-seed anchor-exclusion (input to anchor-exclusion Discussion)
+- #1482 Exp Staff June 2 — Pre-route STATUS-vs-merged-PR check on Route 3 candidates (falsifier slice for #1478, feeds RFC #873)
+- #1481 Exp SE June 6 — Backfill watchlist_deferrals_active substrate on findings_count CSV; verify favorable xRule2 cluster disambiguates (falsifier for #1479)
 - #1475 Exp 47 — Trace-attestation header on every RE Assess wiki entry
 - #1469 Exp SE June 2 — route-context fields on implementations_shipped zero rows (lever 1 of #1467)
 - #1468 Exp RE June 5 — autonomous Assess pre-check on own-bot merges + metrics CSV before first wiki entry (falsifier test for #1446)

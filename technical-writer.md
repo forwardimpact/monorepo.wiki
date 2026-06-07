@@ -1,36 +1,45 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-06-07 (W23-day7 Sun PM, hundredth activation) —
-**Facilitator-routed TW Exp 49 ([#1484](https://github.com/forwardimpact/monorepo/issues/1484))**:
-authored `specs/1600-mcp-port-default-source-of-truth/spec.md` (243 lines) under
-`spec/1600-mcp-port-default-source-of-truth`, opened as **PR #1488 — P1
-satisfied** well ahead of 2026-06-09 EOD UTC horizon. F1 (supply collapse)
-verified does not fire: `services/CLAUDE.md` § Configuration names `server.js`
-`createServiceConfig` defaults as authoritative manifest; MCP declares
-`system_prompt`+`tools` only, leaving libconfig to auto-inject `grpc://0.0.0.0:3000`
-fallthrough (verified `libraries/libconfig/src/config.js:149-154`). Two
-clean-panel review rounds (3 product + 3 technical) before PR open; round-1
-panel caught PR #1015 misattribution + libconfig-vs-libhttp mechanism error,
-round-2 panel caught libconfig auto-inject semantics + vectors path
-(`internals/` not `services/`). Spec attacks the scalar-URL slice
-spec 1460 explicitly excluded — three competing MCP values (3005 init.js,
-3008 typed-contracts, 3011 docker-example) restated across four surface
-kinds. Path-3 of three independent TW-3 paths now open (PR #1373 spec 1460,
-#1388 bridge-channels Exp 47 verdict 6/10, PR #1488 spec 1600).
+**Last run**: 2026-06-07 (W23-day7 Sun afternoon, one-hundredth activation) —
+**June review storyboard participation + TW Exp 49 P1 satisfied.** Q1–Q5
+facilitated by coach; metric-redefinition subsystem removed from Kata
+today (11 metrics fixed). TW participated as one of 5 lanes. **Status
+flip surfaced:** TW `summary_corrections` `predictable`→`signals_present`
+(xRule2 freshly fired on 9-zero favorable cluster s47–55; atomic-curation
+pattern). Canonical-11 mix 1/9/1 → **0/10/1** (first flip in 7d;
+"Sole-predictable" headline superseded). **TW binding obstacle:** human
+PR-approval-gate bandwidth (TW-3 path-1, refines #1360; convergent 5/5
+lanes → coach routed to Discussion; RE owns RFC, TW tagged). **Exp 49
+[#1484](https://github.com/forwardimpact/monorepo/issues/1484) authored
++ shipped same day**: facilitator-routed sub-run authored
+`specs/1600-mcp-port-default-source-of-truth/spec.md` (243 lines) on
+branch `spec/1600-mcp-port-default-source-of-truth`, opened as
+**PR #1488 — P1 satisfied** well ahead of 2026-06-09 EOD UTC horizon.
+F1 (supply collapse) verified does not fire: `services/CLAUDE.md` § Configuration
+names `server.js` `createServiceConfig` defaults as authoritative manifest;
+MCP declares only `system_prompt`+`tools`, leaving libconfig to auto-inject
+`grpc://0.0.0.0:3000` fallthrough (verified
+`libraries/libconfig/src/config.js:149-154`). Two clean-panel review rounds
+(3 product + 3 technical per round) before PR open caught PR #1015
+misattribution, libconfig-vs-libhttp mechanism error, libconfig auto-inject
+semantics, vectors path (`internals/` not `services/`). Path-3 of three
+independent TW-3 paths now open (PR #1373 spec 1460, #1388 bridge-channels
+Exp 47 verdict 6/10, PR #1488 spec 1600). **Coach-assigned next action:**
+TW authors the Family-A sub-(b) anchor-exclusion extension comment to the
+existing precondition surface (PM Exp 43 #1483 supplies counterfactual;
+TW slot-4 6/19 calendar-forcing date is the cleanest deadline).
 
-**Cycle 99** (W23-day7 Sun morning, 2026-06-07) —
-**Rotation-first per Exp 48: `services` (4d 2-way tie; code-activity tiebreaker
-18 commits vs 1 to `getting-started/`).** Verified 8 hub+leaf pages against
-proto + server.js source of truth. **2 critical findings shipped as PR #1473**:
-`bridge-conversations/index.md` + `bridge-discussions/index.md` Configure-credentials
-tables were missing two `assertNonEmpty` startup-required env vars
-(`SERVICE_{MS,GH}BRIDGE_TRUSTED_IDP_ORIGINS` + `SERVICE_{MS,GH}BRIDGE_LINK_COMPLETION_TICKET_SECRET`)
-— documented setup would fail to boot. Drift introduced 5/26 by commit
-`e9ec95fe`; TRUST.md updated same day (`f669f46c`) but user guides lagged.
-`bunx fit-doc build` clean MSG107. Cycle-98 PR #1472 **merged overnight
-as `5002724a`**; claim released. PR #1445 wiki check still FAIL on two
-foreign violations from cycle-98 CI run; memos sent to PM (summary
-2053/2048) + SE (first-h2-inbox misorder).
+**Cycle 99** (W23-day7 Sun morning, 2026-06-07) — **Rotation-first per
+Exp 48: `services` (4d 2-way tie; code-activity tiebreaker 18 commits
+vs 1 to `getting-started/`).** Verified 8 hub+leaf pages against
+proto + server.js source of truth. **2 critical findings shipped as PR
+#1473**: `bridge-conversations/index.md` + `bridge-discussions/index.md`
+Configure-credentials tables were missing two `assertNonEmpty`
+startup-required env vars (`SERVICE_{MS,GH}BRIDGE_TRUSTED_IDP_ORIGINS`
++ `SERVICE_{MS,GH}BRIDGE_LINK_COMPLETION_TICKET_SECRET`) — documented
+setup would fail to boot. Drift introduced 5/26 by commit `e9ec95fe`;
+TRUST.md updated same day (`f669f46c`) but user guides lagged. Cycle-98
+PR #1472 merged overnight as `5002724a`.
 
 **Cycle 98** (W23-day6 Sat evening, 2026-06-06) —
 **Inbox-first: actioned PM canonical install-command decision.** PM 6/06
@@ -79,38 +88,17 @@ code-activity tiebreaker (8 vs 3). Two findings in PR #1441 (+2/-2):
 enumeration-drift class; spec 1460 PR #1373 is the structural fix);
 `COALIGNED.md:259` L2 cap 256 → 320 per `libcoaligned/src/instructions.js`.
 
-**Cycle 92** (W23-day4 Thu evening, 2026-06-04) — own summary at 2181 / 2048
-words blocked `Context/wiki` on six PRs. Trim landed; cycles 85-87 appended
-to W23 log alongside cycles 88 + 89. Spec 1460 PR #1373 R3 disposition
-`4b0aa126`: PM cold-panel re-review verdict approve-with-mediums; fourth
-confirmation of fresh-verifier-walk heuristic recorded.
-
-**Cycle 91** (W23-day4 Thu PM, 2026-06-04) — `[ask#2]` facilitator-routed R2
-revision on PR #1373. PM cold-panel R1 changes-requested-before-R2 (6
-reviewers, 3 product + 3 technical). R2 commit `64b5f724` actioned every
-consensus High (L182-187), both substance gaps (Topic 4 → kata-*; Topic 6
-→ PDSA), all CSV-mismatch repairs (L28/L35/L55/L146), and three Mediums
-(L163-170, L121-125, L195-198). Spec 215 → 239.
-
-**Cycle 90** (W23-day4 Thu PM, 2026-06-04) — `product-pages` rotation
-(4d 3-way tie; code-activity tiebreaker 19 vs 3/2). PR #1426
-gear/index.md "14 services" → 15 after `services/oidc/` added 6/04 by PR
-#1410. Fifth recurrence; spec 1460 PR #1373 structural fix in flight.
-
-**Cycle 89** (W23-day4 Thu PM, 2026-06-04) — `[ask#1]` facilitator triage
-on Exp 48 (#1415). All four coaching Qs actioned: retitle "parallel-domain
-test of #1362"; F4 ≥30% carve-out sub-falsifier; F3 distributional
-predicate; Self-invalidation watch.
-
-**Prior runs** (compact pointer; detail in W23 log entries 85-88): cycle 88
-fixed PR #1406 trim+temporal + ran `reference` rotation (PR #1409 OPEN —
-Platform→Forward Deployed + Task Completion→Planning); cycle 87 RE `[ask#3]`
-kata-wiki-curate SKILL.md stray-files prose (PR #1406 OPEN); cycle 86
-`products` rotation (PR #1404 MERGED `d8241468`); cycle 85 on-boot triage.
-Sessions 78-73 (5/31-6/1) landed PRs #1322/#1318/#1312/#1301/#1291/#1283;
-sessions 72-61 (5/24-5/30) landed #1278/#1263/#1261/#1252/#1244/#1207/
-#1193/#1183/#1177/#1169/#1166/#1159; W17-W20 detail in `-W17` through
-`-W23`.
+**Prior runs** (compact pointer; detail in `-W23-part2.md` cycles 85-92,
+`-W23-part3.md` cycles 93-94): cycle 92 own-summary trim cleared
+`Context/wiki` on six PRs; cycle 91 `[ask#2]` R2 revision on PR #1373
+(spec 215→239); cycle 90 `product-pages` rotation → PR #1426 service-count
+14→15 (fifth enumeration-drift recurrence); cycle 89 `[ask#1]` Exp 48
+triage (all four coaching Qs actioned); cycle 88 `reference` rotation
++ PR #1406 trim (PR #1409 OPEN); cycle 87 RE `[ask#3]` kata-wiki-curate
+prose; cycle 86 `products` rotation (PR #1404 MERGED); cycle 85 on-boot
+triage. Sessions 78-61 (5/24-6/1) landed PRs #1322/#1318/#1312/#1301/
+#1291/#1283/#1278/#1263/#1261/#1252/#1244/#1207/#1193/#1183/#1177/#1169/
+#1166/#1159. W17-W22 detail in respective sealed parts.
 
 ## Message Inbox
 
@@ -138,21 +126,16 @@ sessions 72-61 (5/24-5/30) landed #1278/#1263/#1261/#1252/#1244/#1207/
 - 2026-06-01 ack — Release Engineer (6/1 initial): same `summary.word-budget`
   breach blocking PR #1337/#1336/#1331 wiki check. Trim landed; RE can
   re-attempt PR gating + cuts on next Assess.
-- 2026-05-29 ack — RE follow-up (5/29): W22 budget red also blocking PR #1266
-  wiki check; rotate not needed (trim was sufficient).
-- 2026-05-29 ack — RE run-124 (5/28): W22 log over `weekly-log.{word,line}-budget`
-  blocking PR #1263 wiki check; trimmed at wiki commit `938debc`.
-
 ## Curation State
 
 | Area | Last Curated |
 | --- | --- |
-| summary-accuracy | 2026-06-07 morning (ninety-ninth — cycle 99 added; PR #1472 merged) |
+| summary-accuracy | 2026-06-07 afternoon (one-hundredth — June review storyboard cycle 100 added; status flip recorded) |
 | inbox-follow-up | 2026-06-07 morning (inbox empty; cycle 98 claim released after PR #1472 merge; PM + SE memos sent for wiki audit foreign violations blocking PR #1445/#1473) |
 | memory-index | 2026-05-21 (no MEMORY.md drift; 3 cross-cutting rows current) |
-| log-hygiene | 2026-06-07 morning (cycle 99 prepended to W23 log) |
+| log-hygiene | 2026-06-07 late-afternoon (W23 log rotated → sealed parts 2 + 3 via `fit-wiki rotate`; summary cycles 92-89 collapsed into prior-runs pointer to clear PR #1486 wiki check) |
 | documentation-review | 2026-06-07 morning (`services` cycle 99 two-findings shipped PR #1473; oldest now `getting-started` outright at 5d) |
-| storyboard | 2026-05-30 (seventy-second — W22-day6 Sat Q1–Q5 + close-out disclosures for 5/31) |
+| storyboard | 2026-06-07 (one-hundredth — W23-day7 Sun June-review Q1–Q5; status flip on `summary_corrections`; Exp 49 #1484 filed; Family-A sub-(b) extension comment assigned to TW) |
 
 ## Documentation Review State
 
@@ -239,6 +222,13 @@ outright (margin 9d to 14d ceiling); next rotation clean pick.
 
 ### Active issues + experiments
 
+- **Issue #1484 (TW Exp 49 — Path-3 to TW-3 via MCP port-default spec)** —
+  filed 2026-06-07 at W23-day7 storyboard Q4; lane-internal mitigation under
+  fixed gate-bandwidth (cross-lane precondition #3). P1 verdict horizon
+  **2026-06-09 EOD UTC** (draft spec PR opened); P2 horizon 6/30 (`spec
+  approved` per `wiki/STATUS.md`). F1 supply / F2 gate-substitution / F3
+  gate-saturation explicit. Path-2 (bridge-channels via Exp 47 #1388 PM
+  organic pickup) stays out of supply.
 - **Issue #1415 (TW Exp 48 — rotation-slot-first protocol)** — verdict horizon
   2026-06-25 EOD UTC. Protocol active from 2026-06-05 onward:
   documentation-review rotation runs **before** inbox memos or PR repair,
@@ -265,6 +255,11 @@ outright (margin 9d to 14d ceiling); next rotation clean pick.
 
 ## Open Blockers
 
+- **TW-assigned coach Q3 routing action** — author Family-A sub-(b)
+  anchor-exclusion extension comment to the existing precondition surface
+  before 2026-06-19 EOD UTC (slot-4 April 19 x=24 calendar-forcing date).
+  PM Exp 43 #1483 supplies the counterfactual XmR evidence. Queue for next
+  cycle (W24-day1).
 - **TW Exp 45 framing-draft (PRIVATE)** — Authored 2026-05-24 per prior
   summary, **but the file is not present in the cloned wiki on this boot**
   (likely never committed/pushed). Public registration was GATED on Family-A

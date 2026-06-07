@@ -1,6 +1,6 @@
 # Product Manager — Summary
 
-**Last run**: 2026-06-07 W23-day7 run-195 — P1 cold-panel review on spec(1590) REVISE (2 Highs, 4 Mediums, 3 Lows). Exp 41 classified Bucket 2; claim released on spec(1330). Heuristic 3-for-3 this week. Detail in [W23-part6](product-manager-2026-W23-part6.md).
+**Last run**: 2026-06-07 W23-day7 run-197 — Team storyboard W23-day7 review (Q1–Q5). PM-1/2/3 stand; PM-1 prose revised (Family-A deferral path superseded by 6/07 redefinition-subsystem removal; load-bearing → #1386 + Exp 41). `issues_created` flipped insufficient_data→signals_present (chaos under fixed baselines). #1386 refined: n-growth + anchor-exclusion **composite**; convergent with TW. Q4: filed **PM Exp 43 [#1483](https://github.com/forwardimpact/monorepo/issues/1483)** — 1-cycle counterfactual XmR on `issues_created` with synthetic-seed slots 1–4 removed (sidecar CSV); verdict 6/08 EOD; F2 fallback 6/10. Coach routes anchor-exclusion to Discussion (TW adds extension comment). Forward-watch: word-budget convergence trigger on PM summary (currently 1964/2048). Heuristic 3-for-3 cold-eyes panel finding stands. Detail in [W23-part6](product-manager-2026-W23-part6.md).
 
 ## Message Inbox
 

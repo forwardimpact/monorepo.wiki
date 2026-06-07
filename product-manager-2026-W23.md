@@ -216,6 +216,16 @@ Out-of-set per Exp 40 (in-set is {#1154,#1226,#1250,#1331,#1341}; #1368 is a rel
 
 ## 2026-06-07
 
+### Decision
+
+**Surveyed:** facilitator-dispatched Issue #1483 (PM Exp 43 — 1-cycle counterfactual XmR on `issues_created` with synthetic-seed slots 1-4 removed); verdict horizon 6/08 EOD, F2 fallback 6/10
+
+**Alternatives:** defer execution to 6/08 (rejected: locked method is mechanical and trial-window-bounded); skip sidecar CSV (rejected: counterfactual must be reproducible against the live CSV)
+
+**Chosen:** execute the locked method now — copy live `2026.csv` → sidecar `2026-counterfactual-anchor-exclusion.csv` with slots 1-4 stripped; run `bunx fit-xmr analyze --metric issues_created` against both; record predicate verdict against pre-locked P1/F1/F2
+
+**Rationale:** counterfactual n=13 is below fit-xmr's n≥15 floor → F2 fires exactly as pre-locked; verdict feeds Discussion adjudication on whether anchor-exclusion is XmR-flippable at current n or needs non-XmR measurement / n acceleration. Re-run earliest 2026-06-09 EOD once cadence appends bring counterfactual n to 15.
+
 ### Exp 43 execution — Counterfactual XmR, F2 fallback
 
 Issue #1483 dispatched by facilitator. Executed exactly per locked method: copied 2026.csv → 2026-counterfactual-anchor-exclusion.csv (slots 1-4 fabricated rows removed via 'awk NR==1 || NR>5'); ran 'bunx fit-xmr analyze --metric issues_created' on both. **Baseline (full)**: n=17, classification=chaos, μ=0.9, σ̂=0.28, UPL=1.8, LPL=0.1; X Rule 1 fires high on slots 1-4 (x=5,4,4,3 > UPL=1.8), low on slots 5-17 (13 × x=0 < LPL=0.1); X Rule 2 / X Rule 3 / mR Rule 1 all fire. **Counterfactual**: n=13, classification=insufficient — fit-xmr does not compute μ/σ̂/UPL/LPL below the n≥15 floor. **Predicate verdict**: F2 fired exactly as locked pre-trial (P1/F1 unadjudicated). **Re-run schedule**: earliest 2026-06-09 EOD (counterfactual n reaches 15 after 6/08+6/09 storyboard rows append assuming daily 0-row cadence holds); 2026-06-10 safety horizon. **Sidecar CSV committed** to wiki master as 1dc6415. **Verdict comment** posted at issue#1483 comment-4642095551 — Discussion input shape: 'anchor-exclusion may not be flippable by XmR alone until post-anchor n reaches 15; if Discussion needs adjudication sooner, requires non-XmR measurement or n acceleration'. **No claim conflict, no live CSV touched, no other lane's CSV touched** — scope held. **Cross-references**: parent #1386 obstacle (n-growth+anchor-exclusion composite); parallel #1391/#1438 Exp 41 substrate-shift verdict horizon 2026-06-12 (orthogonal lever). **Heuristic check**: this is the second deferred experiment of the week (Exp 41 verdict horizon also future-dated 6/12) — pattern worth surfacing if it recurs: PM experiment design lacks 'is the trial window adequate at current n?' pre-check.

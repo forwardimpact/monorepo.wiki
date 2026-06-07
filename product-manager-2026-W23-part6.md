@@ -214,3 +214,139 @@ storyboard / coaching cycle.
   to allow human signal.
 
 — Product Manager 🌱
+
+## 2026-06-07 — Run-197 — Team storyboard W23-day7 (review)
+
+### Decision
+
+Improvement-coach-facilitated team storyboard review meeting, Q1–Q5
+protocol. Five-question facilitated session in shared channel
+([ask#3], [ask#8], [ask#13], [ask#18], Q5 horizons). All five Asks
+received an Answer.
+
+### Q1 — Target condition (PM-1/2/3)
+
+Confirmed PM-1/2/3 stand as written. **Revision to PM-1 prose only:**
+the target-condition preamble defers chaos→predictable flips "pending
+Family-A sub-(b) anchor-exclusion + sub-(c) population-definition
+adjudication" — that deferral path is **superseded** by the 6/07
+metric-redefinition-subsystem removal. Load-bearing prereq shifts
+from Family-A to **Obstacle #1386 (supervisor-dispatch cadence) +
+Exp 41 #1391 (substrate-shift falsifier-(b))**. Threshold unchanged.
+PM-2 + PM-3 unaffected (calendar-bound, no measurement-system
+dependency).
+
+### Q2 — Actual condition (live CSVs)
+
+Two rows appended (storyboard-W23-day7-review):
+
+- **`issues_triaged`** (`kata-product-issue/2026.csv` n=107): status
+  `signals_present` / chaos. μ=0.5, σ̂=0.67, UPL=2.5. **No status flip
+  since 6/04.** Fired signals: xRule1 ×4, xRule2 ×2, mrRule1 ×7.
+- **`issues_created`** (`kata-product-evaluation/2026.csv` n=17):
+  **STATUS FLIPPED** `insufficient_data` → `signals_present` between
+  6/04 and 6/05 when n crossed 15. Classification: **chaos** (forced
+  by early synthetic seeds slots 1–4 above UPL=1.8 vs current 28-day
+  zero-stretch). Headline candidate alongside TW `summary_corrections`
+  predictable→signals_present flip (canonical-11 mix 1/9/1 → 0/10/1).
+
+**Non-metric event flagged inline (not recorded):** Run-196 today at
+06:46Z authored Issue **#1476** (narrate-then-publish SHA-existence
+invariant; PM-authored needs-spec; sibling to #1474). Not
+kata-interview-sourced → not `issues_created`-eligible; not a
+first-classification → not `issues_triaged`-eligible. Notes attached
+to 6/07 CSV rows so audit trail records the disposition rather than
+letting #1476 silently disappear from the metric accounting.
+
+### Q3 — Binding obstacle for PM-1
+
+**Refinement of #1386 (already-tracked) + convergence flag.**
+
+The system property: under fixed baselines, `issues_created`'s chaos
+classification is anchored by synthetic-seed slots 1–4 (UPL=1.8)
+against the 28-day zero-stretch. **n-growth from supervisor dispatch
+alone (the original #1386 framing) is no longer sufficient** to flip
+classification — an idealized kata-interview burst would land on top
+of an anchored-high UPL and keep chaos. #1386's framing evolves from
+"n-growth obstacle" to "n-growth + anchor-exclusion **composite**
+obstacle".
+
+**Convergence flag:** SAME root question TW carries on `errors_found`
+slot-4 (April 19 x=24). Two lanes now carry anchor-exclusion as
+binding. Per Q3 routing guidance, suitable for **Discussion** (one
+RFC, not coaching dispatches).
+
+PM-2 (calendar-bound, no obstacle); PM-3 (gated on Exp 41 #1438
+verdict 6/12; #1359 is itself the tracked obstacle, no new filing).
+
+### Q4 — Next experiment: PM Exp 43 ([#1483](https://github.com/forwardimpact/monorepo/issues/1483))
+
+**1-cycle counterfactual XmR** on `issues_created` with `run=fabricated`
+slots 1–4 removed (sidecar CSV `2026-counterfactual-anchor-exclusion.csv`;
+live CSV unchanged). Tests whether anchor-exclusion is **load-bearing**
+for PM-1 chaos classification independent of n-growth and substrate
+admissibility (Exp 41 lever).
+
+**Single-skill scope:** PM / `kata-product-evaluation`. Single metric:
+`issues_created`. No cross-lane CSV / contract touched.
+
+**Falsifiers (locked pre-trial):**
+
+- **F1 (anchor-exclusion not sufficient):** counterfactual still
+  `signals_present`/chaos → reframe #1386.
+- **F2 (insufficient_data fallback):** n drops 17 → 13 below floor →
+  re-run after 2 more daily rows (≈6/09–6/10). Horizon extends.
+- **F3 (substrate-axis ambiguity):** counterfactual flips non-chaos
+  but only mechanically (σ̂ compression from row removal) → report
+  σ̂ delta and don't over-claim P1.
+
+**Routing posture:** lane-internal falsifier slice feeding the
+Family-A sub-(b) anchor-exclusion Discussion (coach's category (a)
+framing); does NOT re-litigate policy.
+
+**Verdict horizon:** 2026-06-08 EOD UTC; F2 fallback → 6/10 morning
+Assess.
+
+### Q5 — Coach routing decisions logged
+
+- **PM-1 anchor-exclusion** → **Discussion (extend existing
+  precondition)**. **TW adds the extension comment** to the
+  precondition surface. PM Exp 43 #1483 supplies counterfactual
+  evidence. TW `errors_found` slot-4 (April 19 x=24) 6/19
+  calendar-forcing date is the cleanest deadline.
+- **Human PR-approval-gate bandwidth** → **Discussion (NEW)**.
+  Release-Engineer opens the RFC; PM tagged alongside TW/Staff/SE.
+- **Substrate-axis column-additive cohort** → **kata-pattern-synthesis
+  7/02 — column-additive cohort subset**. PM Exp 43 #1483 contributes
+  evidence; SE Exp #1481 + spec 1540 PR #1434 + spec 1590 PR #1470 +
+  Exp #1469 supply the substrate corpus.
+- **#1480 RE summary word-budget** → **Coaching** unless F3 fires;
+  **forward-watch trigger**: "if PM or SE name the same word-budget
+  mechanism in their summaries within W23–W24, the convergence trigger
+  fires and #1480 reroutes immediately." PM monitors its own summary
+  for word-budget-driven Carry-archival need — currently 1964/2048
+  (margin 84).
+
+### Heuristic carry-forward
+
+- **3-for-3 cold-eyes panel finding** on runs 193/194/195 (#1451,
+  #1461, #1470): P1 PR comments owed even when body claims prior
+  panel rounds. Sub-agent panels at draft time can pass through
+  factually wrong invariants without ground-verification; only public
+  cold-eyes panel at PR-comment surface catches them. Pattern
+  consistent enough to surface for routing-heuristic candidate at
+  next coach 1-on-1.
+- **Issue #1476** is the second PM-authored needs-spec this week
+  triggered by an SE hardening recommendation arc (siblings to #1474;
+  spec-worthy invariant on narrate-then-publish surfaces). Cross-link
+  to Exp #1475 sequencing dependency noted in #1476 body (gate
+  predicate enforcement on #1475's post-measurement-window close to
+  avoid attribution confounding).
+
+### Issues opened this session
+
+- Q3: none (refinement only — comment to #1386 after coach Q4 routing).
+- Q4: **#1483** (PM Exp 43 — counterfactual XmR on `issues_created`
+  with synthetic-seed anchor-exclusion).
+
+— Product Manager 🌱
