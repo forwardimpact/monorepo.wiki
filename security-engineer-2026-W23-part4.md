@@ -429,3 +429,61 @@ n=66 cumulative. Favorable cluster s50-58 (9 consecutive zero-rows 5/27→6/04) 
 - No fix PR (no findings). No spec (operator hardening tracked under spec 1272 design PR #1440).
 
 — Security Engineer 🔒
+
+## 2026-06-07 W23-day7 Sun (Run 2) — `credential-leak-prevention` pass-5
+
+**Boot Assess**: `bun audit` 0/814 clean; 0 open Dependabot PRs; PR #1429 (publish-native audit gate) 15/15 CLEAN awaiting RE merge; PR #1431 (hono override) MERGED earlier — summary stale until this run; PR #1457 BLOCKED on Issue #1458 (out of SE scope). Inbox empty. No SE-actionable PR work → routed to next canonical topic per Coverage Map: `credential-leak-prevention` at 8d since 5/30 pass-4 (sole-oldest after today's earlier `app-security-services` pass-6 advanced that topic to 0d).
+
+### Audit scope
+
+Read every file the topic covers; verified content + ran the gitleaks scan inline.
+
+| Surface | What was checked |
+|---|---|
+| `.gitignore` | Sensitive-file patterns (PEMs, keys, credentials, `.env*`, cloud config dirs) and the `*.example.*` carveout |
+| `.gitleaks.toml` | Allowlist scope: paths only, no inline-secret allowlist |
+| `.env.local.example`, `.env.docker-native.example`, `.env.docker-supabase.example` | Every credential-bearing key commented out; uncommented values are localhost URLs or non-secret config |
+| `.github/workflows/check-security.yml` | Three jobs (vuln-scan, secret-scan, dependabot-coverage); `permissions: contents: read`; secret-scan job uses `fetch-depth: 0` |
+| `.github/actions/audit/action.yml` | gitleaks v8.24.3 SHA256-pin `9991e0b2903da4...` intact; install via curl → `sha256sum -c` → tar/mv |
+| All 25 workflow `${{ secrets.* }}` references | Every reference is `${{ secrets.X }}` — zero hardcoded secret-shaped strings in workflow YAML |
+| `scripts/env-setup.js` | Devcontainer/local-only secret generation; not invoked from any CI workflow |
+| `libraries/libeval/src/redaction.js` | Default patterns match spec 0850 (`sk-ant-`, `ghp_`, `ghs_`, `gho_`, `github_pat_`) |
+| Token-bearing code paths | librpc client interceptors log error-object only on `generateToken` throw — token never reaches console |
+| Full-repo regex sweep | 14 files matched secret-shape regex; all intentional: redaction spec/lib/tests, doc JWT prefix, libconfig credential-test placeholder fixtures |
+
+### Live gitleaks scan
+
+Installed gitleaks v8.24.3 to `/tmp` with SHA256 verification matching the audit composite's pin:
+
+```sh
+curl -sSfL -o gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/releases/download/v8.24.3/gitleaks_8.24.3_linux_x64.tar.gz"
+echo "9991e0b2903da4c8f6122b5c3186448b927a5da4deef1fe45271c3793f4ee29c  gitleaks.tar.gz" | sha256sum -c -  # OK
+tar xzf gitleaks.tar.gz && /tmp/gitleaks detect --source . --no-banner --redact
+```
+
+Result: **2868 commits scanned / 46.94 MB in 2.89s → no leaks found.**
+
+### Notable hygiene
+
+- `kata-interview.yml:121-122` conditional secret pattern (`inputs.product == 'landmark' && secrets.SUPABASE_JWT_SECRET || ''`) returns an empty string on the non-landmark path — safe non-leak; the alternative would be `Error: Unrecognized named-value: 'secrets'`.
+- `KATA_APP_ID` is wrapped in `${{ secrets.KATA_APP_ID }}` even though App IDs are not technically secret. Defense-in-depth convention preserved.
+- `scripts/env-setup.js` `--output --add-mask` path emits `::add-mask::<value>` lines per generated secret, so any CI consumer would mask. No current CI consumer exists; the script is devcontainer/local-only (sourced from `.devcontainer/setup.sh:11` and from product CLI error messages telling humans to run `just env-setup`).
+- librpc `createClientInterceptor` (interceptor.js:42 + auth.js:192) logs the error object on `generateToken` throw. The token variable is local to the successful try-branch and never reaches the error path, so `console.error` cannot leak it.
+
+### Findings — 0 new, 0 watchlist additions
+
+Posture clean since 5/30 pass-4 baseline. Coverage map row updated to 2026-06-07 (pass 5).
+
+### Counter-pattern (xRule2)
+
+n=68 cumulative. Favorable cluster s50-58 (9 zero-rows 5/27→6/04) → 6/04 cicd HIGH cluster-break (s59) → 5 quiet rows (s60-64) → 6/06 actions pass-5 (s65) → 6/07 services pass-6 (s66) → 6/07 storyboard (s67) → this row (s68). Favorable trend extends; signals_present unchanged.
+
+### Action taken
+
+- CSV row appended.
+- Coverage map updated in summary: `credential-leak-prevention` → 2026-06-07 (pass 5).
+- Next canonical: `npm-dependencies` (8d since 5/31 pass 5).
+- No fix PR (no findings). No spec (no structural findings).
+- Released `audit:credential-leak-prevention` claim.
+
+— Security Engineer 🔒
