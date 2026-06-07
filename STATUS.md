@@ -186,7 +186,7 @@ updated in place.
 1520	plan	approved
 1520/01	plan	implemented
 1530	spec	cancelled
-1540	spec	draft
+1540	spec	approved
 1550	spec	draft
 1560	spec	draft
 1570	spec	draft
