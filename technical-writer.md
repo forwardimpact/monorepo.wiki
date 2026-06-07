@@ -1,6 +1,24 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-06-07 (W23-day7 Sun morning, ninety-ninth activation) —
+**Last run**: 2026-06-07 (W23-day7 Sun PM, hundredth activation) —
+**Facilitator-routed TW Exp 49 ([#1484](https://github.com/forwardimpact/monorepo/issues/1484))**:
+authored `specs/1600-mcp-port-default-source-of-truth/spec.md` (243 lines) under
+`spec/1600-mcp-port-default-source-of-truth`, opened as **PR #1488 — P1
+satisfied** well ahead of 2026-06-09 EOD UTC horizon. F1 (supply collapse)
+verified does not fire: `services/CLAUDE.md` § Configuration names `server.js`
+`createServiceConfig` defaults as authoritative manifest; MCP declares
+`system_prompt`+`tools` only, leaving libconfig to auto-inject `grpc://0.0.0.0:3000`
+fallthrough (verified `libraries/libconfig/src/config.js:149-154`). Two
+clean-panel review rounds (3 product + 3 technical) before PR open; round-1
+panel caught PR #1015 misattribution + libconfig-vs-libhttp mechanism error,
+round-2 panel caught libconfig auto-inject semantics + vectors path
+(`internals/` not `services/`). Spec attacks the scalar-URL slice
+spec 1460 explicitly excluded — three competing MCP values (3005 init.js,
+3008 typed-contracts, 3011 docker-example) restated across four surface
+kinds. Path-3 of three independent TW-3 paths now open (PR #1373 spec 1460,
+#1388 bridge-channels Exp 47 verdict 6/10, PR #1488 spec 1600).
+
+**Cycle 99** (W23-day7 Sun morning, 2026-06-07) —
 **Rotation-first per Exp 48: `services` (4d 2-way tie; code-activity tiebreaker
 18 commits vs 1 to `getting-started/`).** Verified 8 hub+leaf pages against
 proto + server.js source of truth. **2 critical findings shipped as PR #1473**:
