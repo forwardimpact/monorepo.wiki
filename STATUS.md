@@ -81,11 +81,11 @@ updated in place.
 0610	plan	implemented
 0620	plan	implemented
 0630	plan	implemented
-0640	plan	approved
+0640	plan	implemented
 0640/01	plan	implemented
-0640/02	plan	approved
-0640/03	plan	approved
-0640/04	plan	approved
+0640/02	plan	implemented
+0640/03	plan	implemented
+0640/04	plan	implemented
 0650	spec	cancelled
 0660	plan	implemented
 0660	plan	implemented
