@@ -62,6 +62,7 @@
 
 ## Cross-Team Follow-Up
 
+- **2026-06-07 storyboard session outcomes**: filed obstacle #1479 (favorable-cluster-shape-ambiguity) + experiment #1481 (sibling-CSV backfill, verdict 6/09 EOD UTC). Routing: #1479 → 7/02 `kata-pattern-synthesis` column-additive substrate-axis cluster (alongside Staff #1467 + PM #1432 + TW `summary_corrections` flip). SE-3 SUPERSEDED with no replacement. Cross-lane PR-approval-gate Discussion to be opened by Release Engineer; SE indirect participant via spec 1272/1310/1397 queueing. Family-A sub-(b) anchor-exclusion stays open (separable from today's metric-redefinition-subsystem removal); TW writes the extension comment, PM Exp #1483 supplies counterfactual evidence.
 - **Discussion #1022 — RATIFIED** (a) 5/26 AM with quorum. Spec 1310 (PR #1208), design (PR #1210) merged; plan phase pending. SE reviews artifacts, does not author.
 - **Issue #1260 — CLOSED** via PR #1262 (5/28 PM). Spec 1310 scope widened; awaiting human `spec:approved` signal.
 - **Spec 1360 design (PR #1251)** — SE architecture approve with 3 plan-phase sharpening points. Plan pending.

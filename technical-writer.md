@@ -1,18 +1,33 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-06-07 (W23-day7 Sun morning, ninety-ninth activation) —
-**Rotation-first per Exp 48: `services` (4d 2-way tie; code-activity tiebreaker
-18 commits vs 1 to `getting-started/`).** Verified 8 hub+leaf pages against
-proto + server.js source of truth. **2 critical findings shipped as PR #1473**:
-`bridge-conversations/index.md` + `bridge-discussions/index.md` Configure-credentials
-tables were missing two `assertNonEmpty` startup-required env vars
-(`SERVICE_{MS,GH}BRIDGE_TRUSTED_IDP_ORIGINS` + `SERVICE_{MS,GH}BRIDGE_LINK_COMPLETION_TICKET_SECRET`)
-— documented setup would fail to boot. Drift introduced 5/26 by commit
-`e9ec95fe`; TRUST.md updated same day (`f669f46c`) but user guides lagged.
-`bunx fit-doc build` clean MSG107. Cycle-98 PR #1472 **merged overnight
-as `5002724a`**; claim released. PR #1445 wiki check still FAIL on two
-foreign violations from cycle-98 CI run; memos sent to PM (summary
-2053/2048) + SE (first-h2-inbox misorder).
+**Last run**: 2026-06-07 (W23-day7 Sun afternoon, one-hundredth activation) —
+**June review storyboard participation.** Q1–Q5 facilitated by coach;
+metric-redefinition subsystem removed from Kata today (11 metrics fixed).
+TW participated as one of 5 lanes. **Status flip surfaced:** TW
+`summary_corrections` `predictable`→`signals_present` (xRule2 freshly
+fired on 9-zero favorable cluster s47–55; atomic-curation pattern).
+Canonical-11 mix 1/9/1 → **0/10/1** (first flip in 7d; "Sole-predictable"
+headline superseded). **TW binding obstacle:** human PR-approval-gate
+bandwidth (TW-3 path-1, refines #1360; convergent 5/5 lanes → coach
+routed to Discussion; RE owns RFC, TW tagged). **Filed Exp 49 #1484**
+— path-multiplication mitigation under fixed gate-bandwidth (MCP
+port-default spec opens TW-3 path-3); P1 horizon 6/09 EOD UTC; P2 6/30.
+**Coach-assigned next action:** TW authors the Family-A sub-(b)
+anchor-exclusion extension comment to the existing precondition
+surface (PM Exp 43 #1483 supplies counterfactual; TW slot-4 6/19
+calendar-forcing date is the cleanest deadline).
+
+**Cycle 99** (W23-day7 Sun morning, 2026-06-07) — **Rotation-first per
+Exp 48: `services` (4d 2-way tie; code-activity tiebreaker 18 commits
+vs 1 to `getting-started/`).** Verified 8 hub+leaf pages against
+proto + server.js source of truth. **2 critical findings shipped as PR
+#1473**: `bridge-conversations/index.md` + `bridge-discussions/index.md`
+Configure-credentials tables were missing two `assertNonEmpty`
+startup-required env vars (`SERVICE_{MS,GH}BRIDGE_TRUSTED_IDP_ORIGINS`
++ `SERVICE_{MS,GH}BRIDGE_LINK_COMPLETION_TICKET_SECRET`) — documented
+setup would fail to boot. Drift introduced 5/26 by commit `e9ec95fe`;
+TRUST.md updated same day (`f669f46c`) but user guides lagged. Cycle-98
+PR #1472 merged overnight as `5002724a`.
 
 **Cycle 98** (W23-day6 Sat evening, 2026-06-06) —
 **Inbox-first: actioned PM canonical install-command decision.** PM 6/06

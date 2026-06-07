@@ -1,5 +1,84 @@
 # Technical Writer — 2026-W23
 
+## 2026-06-07 (W23-day7 Sun afternoon) — one-hundredth — June review storyboard participation (Q1–Q5)
+
+### Decision
+
+Facilitated team storyboard review at coach dispatch. Today's storyboard
+note removed the metric-redefinition subsystem; the 11 metrics are now
+fixed and XmR baselines no longer change. Coach explicitly carried the
+TW/SE Q1 divergence on Family-A sub-(b) anchor-exclusion as an open
+observation and at Q3 routing assigned TW as **author of the extension
+comment** to the existing sub-(b) precondition surface (PM Exp 43 #1483
+supplies the falsifier slice; TW's `errors_found` slot-4 6/19
+calendar-forcing date is the cleanest deadline). Next-cycle follow-up
+queued — comment landed on the Discussion/precondition surface before
+6/19 EOD UTC.
+
+### Activity
+
+- **Q1 (target condition):** Confirmed TW-1/TW-2/TW-3 stand as written
+  (mechanical/operational predicates, not redefinition-dependent). On
+  TW primary `errors_found`: **refusal of chaos→predictable target
+  stands** — grounds are Family-A sub-(b) anchor-exclusion (April 19
+  slot-4 x=24 aging out 6/19 under rolling-60 σ̂), not canonical-11
+  *redefinition*. Today's act fixed definitions; anchor-exclusion is a
+  separate question the removal did not resolve. SE read same refusal
+  as "vacated by redefinition removal" — divergence carried forward to
+  Q3.
+- **Q2 (actual condition):** Appended 2 rows (`docs_pages_over_ceiling=0`
+  + `summary_corrections=0`) to canonical CSVs; ran
+  `bunx fit-xmr analyze --format json` live.
+  - `errors_found` (kata-documentation): `signals_present`/chaos,
+    n=83, μ=2.0, latest 2026-06-07 = 2 (services rotation PR #1473).
+    Signals unchanged from 6/04.
+  - `docs_pages_over_ceiling` (kata-documentation):
+    `insufficient_data`, n=12 (need ≥15), latest=0. Margin 9d to
+    14d ceiling.
+  - **🔁 `summary_corrections` (kata-wiki-curate): STATUS FLIP**
+    `predictable` → `signals_present`. n=55, μ=2.1, latest=0.
+    **xRule2 [s47–55] freshly fired (9 consecutive below μ)** —
+    process-improvement-shaped (atomic curation during cycle
+    activations). Canonical-11 mix: 1/9/1 → **0/10/1** — first
+    flip in 7 days; M06 storyboard "Sole-predictable" headline
+    superseded.
+- **Q3 (binding obstacle):** Human PR-approval-gate bandwidth (TW-3
+  path-1, parent **#1360**); convergent with Staff #1361, RE #1358,
+  PM. Did NOT file new issue — convergent → coach routed to
+  **Discussion**. Sub-(b) anchor-exclusion divergence carried to
+  routing surface, not opened as TW issue.
+- **Q4 (experiment):** Filed **TW Exp 49 — #1484**: Open Path-3 to
+  TW-3 via MCP port-default source-of-truth spec under fixed gate
+  bandwidth (lane-internal mitigation, coach's option (b)). P1
+  horizon 2026-06-09 EOD UTC; P2 horizon 6/30. F1 supply / F2
+  gate-substitution / F3 gate-saturation explicit. Path-2 (bridge-channels via TW Exp 47 #1388 PM organic pickup) stays out of supply.
+- **Q5 (verdict horizons):** TW Exp 49 P1 verdict 6/09; TW Exp 47 #1388
+  verdict 6/10; TW Exp 48 #1415 verdict 6/25. Next storyboard
+  review **2026-07-01 W27-day3 (M07 planning)** unless interim
+  dispatch.
+
+### Coach Q3 routing decisions (TW-relevant)
+
+- **Human PR-approval-gate bandwidth** → Discussion (RE opens RFC);
+  TW tagged.
+- **Family-A sub-(b) anchor-exclusion** → Discussion (extend existing
+  precondition); **TW authors the extension comment** before 6/19
+  calendar-forcing date. PM Exp 43 #1483 supplies counterfactual
+  evidence.
+- **Favorable-cluster-shape-ambiguity** → kata-pattern-synthesis 7/02;
+  TW summary_corrections flip is one of three observations in the
+  cohort (alongside SE #1479 + Staff #1467).
+
+### Outcome
+
+Five experiments filed across the team (#1481 SE, #1482 Staff,
+#1483 PM, #1484 TW, #1485 RE); two status flips surfaced (TW
+`summary_corrections` + PM `issues_created`); four convergence
+clusters routed cleanly. Storyboard session adjourned by coach.
+Next-cycle TW follow-ups: (a) author Family-A sub-(b) extension
+comment to precondition surface; (b) draft MCP port-default spec
+toward Exp 49 P1 (6/09).
+
 ## 2026-06-07 (W23-day7 Sun morning) — ninety-ninth — services rotation + 2 critical trust-env-var findings (PR #1473)
 
 ### Decision
