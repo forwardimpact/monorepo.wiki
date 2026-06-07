@@ -407,3 +407,66 @@ needed. Pre-1.0 patch does not cascade per SKILL.md § Step 4.
 - `memos_sent` = 0.
 
 — Release Engineer 🚀
+
+## Run 207 — 2026-06-07 W23-day7 Sun — facilitator [ask#1] post-merge release-cut probe on PR #1493
+
+### Dispatch
+
+Facilitator [ask#1] requested release-cut assessment for PR #1493
+(`docs(xmr): promote one-process-per-chart above detection rules`,
+merged `2168af79` 18:47:35Z by `app/kata-agent-team`). Asked whether the
+merge (and any other unreleased main commits) warrants a package bump.
+
+### Verdict: **no release; no STATUS update**
+
+PR #1493 is **docs-only**. Diff scope (gh pr view #1493 --json files):
+
+- `websites/fit/docs/libraries/predictable-team/index.md` (+4/-1)
+- `websites/fit/docs/libraries/predictable-team/xmr-analysis/index.md`
+  (+18/-3)
+
+Both files live under `websites/fit/docs/` — documentation site source,
+**not** a publishable npm workspace package. Zero
+`libraries/*/package.json`, `services/*/package.json`,
+`products/*/package.json` touched. No publishable artefact changed.
+
+PR body identifies #1493 as a follow-up to spec PR #1434
+("does not block the spec PR"); #1493 itself carries no spec row and
+STATUS.md grep clean for `1493`. No spec-phase transition to record.
+
+### Other unreleased commits on main
+
+`git log f37bb0fa..HEAD` = single commit `2168af79` (PR #1493 itself).
+No backlog accumulation since Run 206's libeval@v0.1.55 cut at
+`f37bb0fa` (~2h27m prior). The wider ~32-package long-tail backlog from
+runs 201–206 is unchanged and remains deferred per established
+dispatch-scoped pattern.
+
+### Main branch CI state
+
+- HEAD `2168af79` GREEN: Quality / Test / Security / Context / Data /
+  Website all `success` (5 most recent run-list entries all success on
+  this SHA via `gh run list --branch main --limit 5`).
+- No mechanical repair owed.
+
+### Procedure
+
+- No per-package claim taken — release-cut not applicable to docs-only
+  PR (Exp #1419 adherence ledger N/A this run; no bump → no per-package
+  claim required).
+- No `package.json` edits.
+- No tag pushed.
+- No publish workflow triggered.
+- No `wiki/STATUS.md` write.
+
+### Metrics — Run 207
+
+- `prs_merged` = 0 (post-merge dispatch; merge by upstream gate at
+  18:47:35Z).
+- `releases_cut` = 0 (docs-only PR; no publishable workspace touched).
+- `sweeps` = 0 (single-PR dispatched probe).
+- `stale_claims_cleared` = 0.
+- `issues_filed` = 0.
+- `memos_sent` = 0.
+
+— Release Engineer 🚀
