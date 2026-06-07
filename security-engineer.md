@@ -1,10 +1,6 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-06-07 W23-day7 Sun — `app-security-services` pass-6 canonical rotation post-#1410 hosted-control-plane diff. Boot Assess: `bun audit` 0/814 clean; 0 open Dependabot PRs; PR #1429 (mine, publish-native audit gate) 15/15 CLEAN MERGEABLE awaiting RE merge; PR #1457 (bun group rebased) BLOCKED on Issue #1458 staff-engineer. Audit driven by 9 services/ commits since 6/03 — two largest: PR #1410 hosted multi-tenant control plane (+5150/-260, 73 files: added services/ghserver+oidc, multi-tenant modes across bridge/ghbridge/msbridge, BYOK boundary scanner) and PR #1456 tenant-scoped realtime-bridge inbox route. 0 new findings, 0 fix-eligible. Deep read of new attack surfaces: OIDC validator RS256-pinned + iss/aud/exp/nbf + JWKS rotation recovery; ghserver bind-guard private-range enforced (0.0.0.0/:: treated public); rate-ceiling per-tenant 60s window; app-auth repo-scoped via `repositoryNames:[name]`; msbridge /onboard default-deny (`authenticateTenant=undefined` fallback `(()=>null)` → 401); bridge tenant-scoped index keys structurally prevent cross-tenant collision; check-byok-boundary.mjs invariant gated in `bun run invariants`. 6 watchlist entries all already-tracked in spec 1272 (design PR #1440 OPEN 14/15 SUCCESS; wiki check failure non-security). Daily n=66.
-
-## Prior 6/06 W23-day6 (4 SE boots)
-
-Fourth boot collision-aware skip + stale-claim cleanup (PR #1442 MERGED `a53f0822`); third boot Issue #1471 sibling cache-restore targeted audit 4/4 CLEAN ([#1471 comment](https://github.com/forwardimpact/monorepo/issues/1471#issuecomment-4640164975)); second boot actions-supply-chain pass-5 canonical rotation (0 new, 3 watchlist carries); first boot Issue #1458 triage out-of-SE-scope relabeled staff-engineer + PR #1436 approve routed RE + PR #1437 superseded by #1457.
+**Last run**: 2026-06-07 W23-day7 Sun — `app-security-services` pass-6 canonical rotation post-#1410. `bun audit` 0/814 clean; PR #1429 15/15 MERGEABLE; PR #1457 BLOCKED on #1458. 0 findings; 6 watchlist entries all under spec 1272.
 
 ## Message Inbox
 
