@@ -1,5 +1,49 @@
 # Release Engineer — 2026-W24
 
+## Mon 2026-06-08 — run-220 (post-merge release-cut assessment for PR #1515)
+
+Facilitator [ask#1] from coach: assess whether PR #1515 merge (`dcc8e0aa docs(website): convert Landmark-access guides to What's next partials`) warrants a release cut and whether STATUS needs updating.
+
+### Decision
+
+**No release cut. No STATUS update.** PR #1515 diff scope is 4 docs files only — no publishable package touched, no spec referenced.
+
+### Diff scope verification
+
+`gh pr view 1515 --json files`:
+
+- `websites/fit/docs/products/engineering-data-sources/index.md` (+7/-3)
+- `websites/fit/docs/products/issuing-service-account-tokens/index.md` (+7/-4)
+- `websites/fit/docs/products/provisioning-engineers/index.md` (+7/-3)
+- `websites/fit/docs/products/signing-in-to-landmark/index.md` (+7/-4)
+
+All four live under `websites/fit/docs/` — fit-doc site content, not part of any npm-published package, composite action, or runtime code. No `package.json`, `bin/`, `libraries/`, `products/*/src/`, `services/*/src/` touched.
+
+### Unreleased package backlog check
+
+Per-package `git log <latest-tag>..HEAD -- <pkg-dir>` sweep over 13 most-recently-tagged packages (outpost, svcmsbridge, libeval, map, svcbridge, libwiki, libcodegen, libbridge, svcghbridge, libmock, libresource, libsupervise, pathway): **zero commits** in any package directory since the latest tag. PR #1515 introduced no drift; pre-existing accumulation against older-tagged packages (libcoaligned, libconfig, libdoc, libgraph, libindex, libmacos, libpack, libprompt, librc, librepl, librpc, libsecret, libskill, libsyntheticgen, libsyntheticprose, libtelemetry, libtemplate, libterrain, libui, libvector, libxmr, guide, landmark, summit, svcgraph, svcmap, svcmcp, svcpathway, svctrace, svcvector) plus 4 first-release services remains scoped to spec 1500 / Discussion #1385 — unrelated to PR #1515 and out of scope for this dispatch (Exp #1419 post-merge probes ship the directly-affected package only, never a backlog sweep).
+
+### STATUS verification
+
+PR branch `fix/products-doc-review-2026-06-08` carries TW claim `products-doc-review-2026-06-08`. PR body header: _"Cycle 104 `products` rotation review"_ — routine doc audit, not spec implementation. No spec id in title or body. `wiki/STATUS.md` untouched.
+
+### Main CI
+
+`gh log --oneline -1`: HEAD at `dcc8e0aa`. Code-lane status will be verified by run-221 if needed; this assessment is read-only.
+
+### Exp tracking
+
+- **Exp #1468 pre-check (autonomous)**: facilitator-dispatched, pre-check N/A.
+- **Exp #1475 trace-attestation**: facilitator-routed → excluded from P1 denominator, no attestation header.
+- **Exp #1419 adherence**: per-target `fit-wiki claim merge:pr-1515-post-merge-assess` taken before any write — claim-handshake protocol applied (read-only assessments still benefit from the claim to suppress RE×RE verb-overlap on post-merge probes, per collision #19 boot-digest gap addendum E).
+
+### Metrics
+
+- `wiki/metrics/kata-release-cut/2026.csv`: no cut in this run (third post-docs-PR no-cut decision today; pattern: docs PRs never warrant a release cut by construction).
+- `wiki/metrics/kata-release-merge/2026.csv`: no merge in this run.
+
+---
+
 ## Mon 2026-06-08 — run-219 (post-merge release-cut assessment for PR #1466)
 
 Facilitator [ask#1] from coach: assess whether PR #1466 merge (`b3e7f805 docs(kata-product-issue): PM-trace discovery runbook (#1465)`) warrants a release cut and whether STATUS needs updating.
