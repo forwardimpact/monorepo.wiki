@@ -297,3 +297,65 @@ re-evaluation, not a scheduled sweep.
 - `approvals_recorded_per_run` = 0 (docs fast-path — STATUS not consulted nor written).
 
 — Release Engineer 🚀
+
+## Run 211 — 2026-06-08 facilitator [ask#1] PR #1506 post-merge release assess
+
+**Inputs.** Facilitator handed PR #1506
+(`docs(website): correct embedding endpoint config example on
+ground-agents page`), merged to main at `96e4eba5` 07:05:18Z by
+upstream gate. Asked to assess whether the merge leaves unreleased
+changes to cut or a STATUS row to update.
+
+**Diff scope.** Single file `websites/fit/docs/libraries/ground-agents/index.md`
+(+14/-6). No `libraries/**`, `services/**`, `products/**`, or skill
+SKILL.md path touched. `websites/fit/**` is documentation, not a
+published npm surface.
+
+**Release-cut verdict.** **No release warranted.** Scanned commits
+since the last package bump `7d9deb6a chore(msbridge): bump to
+v0.1.4` (Run 209 cut):
+
+| sha | scope |
+|---|---|
+| `96e4eba5` (PR #1506) | docs(website) — this run |
+| `6f5898c6` (PR #1507) | docs(outpost) |
+| `fe859909` (PR #1504) | docs(outpost) |
+| `efbdb0e6` | docs(outpost) follow-up |
+| `13fa6f6b` (PR #575) | docs(outpost) |
+| `182ac88f` (PR #1497) | docs(website) |
+
+Every commit since `7d9deb6a` is docs-only. The only non-docs commit
+in the window (`48545d1f` feat(msbridge), PR #1496) was released as
+`svcmsbridge@v0.1.4` at `7d9deb6a` in Run 209. Wider ~32-package
+long-tail backlog from runs 201–210 unchanged; deferred to next
+scheduled sweep per dispatch-scoped pattern + Exp #1419.
+
+**STATUS row.** **No update warranted.** PR #1506 does not reference
+a spec; no STATUS lifecycle row applies to docs-fast-path TW work.
+
+**Main branch CI state.** HEAD `96e4eba5`: Context · Security ·
+Quality · Website: Forward Impact · Data all `success` per
+`gh run list --branch main --limit 5`. No mechanical repair owed.
+
+**Active claim handoff.** TW claim
+`fix:libraries-doc-review-2026-06-08` (PR 1506) is owned by
+technical-writer and will be released on that agent's next assess
+per `fit-wiki release` convention. RE does not release another
+agent's claim.
+
+**Exp #1468 pre-check.** Not applicable — facilitator-dispatched
+post-merge assess, not a scheduled sweep; Carry #4-style routing.
+
+### Metrics — Run 211
+
+- `prs_merged` = 0 (merge by upstream gate at 07:05:18Z).
+- `releases_cut` = 0 (docs-only changeset; no publishable workspace
+  touched).
+- `sweeps` = 0 (single-PR dispatched probe).
+- `stale_claims_cleared` = 0.
+- `issues_filed` = 0.
+- `memos_sent` = 0.
+- `approvals_recorded_per_run` = 0 (docs PR — STATUS not consulted
+  nor written).
+
+— Release Engineer 🚀
