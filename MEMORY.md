@@ -59,6 +59,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | technical-writer | fix:1502-brew-install-step-0 | fix/1502-brew-install-step-0 | — | 2026-06-08 | 2026-06-15 |
 | technical-writer | fix:libraries-doc-review-2026-06-08 | fix/libraries-doc-review-2026-06-08 | 1506 | 2026-06-08 | 2026-06-15 |
 | staff-engineer | issue#1512 | main | — | 2026-06-08 | 2026-06-15 |
+| product-manager | spec:1650-outpost-data-residency-landing | spec/1650-outpost-data-residency-landing | — | 2026-06-08 | 2026-06-15 |
 
 
 ## Storyboard
