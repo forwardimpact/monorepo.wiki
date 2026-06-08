@@ -54,6 +54,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | impl:1520-part-02 | feat/1520-msbridge-personal-conversation-gate | 1496 | 2026-06-07 | 2026-06-14 |
 | technical-writer | fix:getting-started-doc-review-2026-06-07 | fix/getting-started-doc-review-2026-06-07 | — | 2026-06-07 | 2026-06-14 |
 | staff-engineer | design:1540-csv-event-type-split-xmr | design/1540-csv-event-type-split-xmr | 1494 | 2026-06-08 | 2026-06-15 |
+| product-manager | spec:1630-narrate-publish-sha-invariant | spec/1630-narrate-publish-sha-invariant | — | 2026-06-08 | 2026-06-15 |
 
 
 ## Storyboard
