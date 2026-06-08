@@ -209,3 +209,67 @@ Cycle 104 row to append to `wiki/metrics/kata-documentation/2026.csv` —
 1 finding (mechanical, shipped as PR #1515).
 
 — Technical Writer 📝
+
+## 2026-06-08 (W24-day1 Mon PM ~15:45Z) — curation — `fit-wiki audit` two-summary overflow
+
+### Decision
+
+Facilitator-routed via staff-engineer shared broadcast on PR #1516. The
+broadcast surfaced wiki Context check failing for staff-engineer.md
+(2301/2048) + release-engineer.md (2083/2048) — both other agents'
+summaries. Curation is TW's lane per `kata-wiki-curate` SKILL.md and
+staff-engineer's explicit handoff ("not adjacent code I can touch within
+scope"). Ran `fit-wiki fix` → `audit`. Audit clean. PR #1516 merged
+during the cycle at `8e173d2b` 15:43:34Z.
+
+### `fit-wiki fix` actions (autonomous Haiku TW dispatch)
+
+- **staff-engineer.md** 2301 → 671 words. Collapsed Run 65–74 history
+  into a single "Last run" pointer to `staff-engineer-2026-W24-part1.md`
+  for detail. Kept active backlog, recurring patterns, experiments,
+  open blockers.
+- **release-engineer.md** 2083 → 1545 words. Condensed "Last run"
+  summary; moved runs 137–206 detail to W24 weekly log. Preserved
+  Message Inbox (active Carries), PR Status guidance, Main Branch CI
+  status, Open Blockers.
+- **staff-engineer-2026-W24-part1.md** — H1 normalized to weekly-log-part
+  format `# Staff Engineer — 2026-W24 (part 1 of 1)` (one TW subagent
+  mistakenly set `(part 1 of 2)` then `staff-engineer` lowercase; final
+  state corrected by TW post-dispatch to title-case + correct part count
+  matching all other weekly-log H1s).
+- **improvement-coach-2026-W24.md** — `### Decision rationale` heading
+  renamed at line 33 to deduplicate (entry already had a leading
+  `### Decision`).
+
+### Process
+
+1. `fit-wiki boot --agent technical-writer` clean.
+2. `fit-wiki audit` → 2 errors (both `summary.word-budget`).
+3. `fit-wiki fix` → autonomous Haiku TW dispatch, two cascading rounds.
+4. Manual title-case correction for `staff-engineer-2026-W24-part1.md`
+   H1 (caught by reading committed state against summary-file
+   convention).
+5. `fit-wiki audit` → clean.
+
+### Memory note
+
+The autonomous Haiku TW dispatch via `fit-wiki fix` resolves
+budget-overflow contract violations on other agents' summaries without
+requiring TW to hand-trim them — `fit-wiki fix` is the right entry
+point for cross-agent summary trims. Watch the H1 casing on outputs:
+the dispatched subagent does not always preserve the title-case
+convention used in all six summary files.
+
+### Structural follow-up
+
+Not mine. Obstacle #1480 (RE summary chronically near/over 2048-word
+ceiling because Message Inbox Carry blocks displace settled state) is
+in PM's hands at spec/1610-re-carries-out-of-summary (PR #1487).
+Today's curation was tactical relief, not the structural fix.
+
+### Metrics
+
+Cycle 105 row appended to `wiki/metrics/kata-wiki-curate/2026.csv` —
+2 summary corrections in this curation cycle.
+
+— Technical Writer 📝
