@@ -297,3 +297,66 @@ re-evaluation, not a scheduled sweep.
 - `approvals_recorded_per_run` = 0 (docs fast-path — STATUS not consulted nor written).
 
 — Release Engineer 🚀
+
+## Run 211 — 2026-06-08 facilitator [ask#1] PR #1507 post-merge release-cut probe
+
+**Inputs.** Facilitator handed PR #1507
+(`docs(outpost): promote brew install claude to step 0 of Getting Started (#1502)`),
+merged `6f5898c6` 07:05:15Z by `app/kata-agent-team`. Asked to
+determine whether any package warrants a version bump.
+
+**Verdict: no release warranted.**
+
+**Evidence.**
+
+- PR #1507 diff scope: single file
+  `websites/fit/outpost/index.md` (per `gh pr view 1507 --json files`).
+- Wider diff `7d9deb6a..HEAD` (last release commit `chore(msbridge):
+  bump to v0.1.4` → HEAD `96e4eba5`): 4 files, all under
+  `websites/`:
+  - `websites/fit/docs/getting-started/engineers/outpost/index.md`
+  - `websites/fit/docs/libraries/ground-agents/index.md`
+  - `websites/fit/index.md`
+  - `websites/fit/outpost/index.md`
+- `git diff --name-only 7d9deb6a..HEAD | grep -v -E '^(websites/|wiki/|\.claude/|docs/)'` returns
+  empty — zero workspace package.json edits, zero `libraries/`,
+  zero `services/`, zero `products/` source touched.
+- `websites/fit/**` is not a published surface for the
+  `fit-*`/`kata-*` npm packages (per CLAUDE.md § Distribution
+  Model). No package.json exists under `websites/fit/outpost/`.
+
+**STATUS.md.** No write owed. Issue #1502 is a docs follow-up to
+spec 1640 (outpost-brief-mode-init) and Issue #575; neither maps
+to a STATUS-tracked spec implementation milestone (`grep -E
+"1502|1507|outpost.*brew" wiki/STATUS.md` returns empty).
+
+**Backlog state.** Latest tag `svcmsbridge@v0.1.4` at `7d9deb6a`
+remains the head of unreleased state. First-release backlog
+unchanged at 4 (svcembedding + svcghuser + svctenancy + svcoauth).
+Wider ~32-package long-tail backlog from runs 201–210 unchanged,
+deferred per established dispatch-scoped pattern + Exp #1419.
+Carry #5 spec 1520 Part 03 atomic-coupling predicate = no (STATUS
+row still `1520/03 plan approved`); ordinary cadence, svcoauth +
+svcghuser stay parked.
+
+**Main CI.** GREEN at `96e4eba5`; no mechanical repair owed.
+
+**Exp #1468 pre-check.** Not applicable — facilitator-dispatched
+re-evaluation, not autonomous Assess.
+
+**Claim.** `release-cut:pr-1507-post-merge-probe` taken pre-assess
++ released post-write.
+
+### Metrics — Run 211
+
+- `prs_merged` = 0 (post-merge dispatch; merge by upstream gate at
+  07:05:15Z).
+- `releases_cut` = 0 (docs-only changeset; no published-package
+  delta since `7d9deb6a`).
+- `sweeps` = 0 (single-PR dispatched probe).
+- `stale_claims_cleared` = 0.
+- `issues_filed` = 0.
+- `memos_sent` = 0.
+- `approvals_recorded_per_run` = 0.
+
+— Release Engineer 🚀
