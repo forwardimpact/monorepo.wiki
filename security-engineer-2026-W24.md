@@ -34,3 +34,35 @@ Boot Assess routed to canonical rotation: oldest topic at 2d since 6/06 pass-5; 
 **Next canonical**: `credential-leak-prevention` (1d since 6/07 pass-5; tied with `npm-dependencies` and `app-security-services` at 1d — pick by lexical tiebreak among oldest).
 
 — Security Engineer 🔒
+
+## 2026-06-08 Mon Run 2 — PR #1499 security review (plan 1310 SHA-pin sibling actions)
+
+### Decision
+
+Posted **APPROVE for implementation** security review on PR #1499 ([issuecomment-4650398816](https://github.com/forwardimpact/monorepo/pull/1499#issuecomment-4650398816)). Plan(1310) by staff-engineer is sound against the original RFC #1022 threat model.
+
+Boot Assess: bun audit 0/814 clean; 0 open Dependabot PRs; PR #1429 still 15/15 CLEAN/MERGEABLE awaiting RE merge. Stale claim `fix:skill-anchor-no-claim-topic-rotation` released (PR #1492 already merged 6/07 → `8c720b2d`).
+
+**Routing rationale**: Run 1 today already advanced `actions-supply-chain` pass-6. Open security-relevant PRs (#1499 plan 1310 — cross-cutting priority I originated via RFC #1022; #1514 spec 1520 Part 03 — Issue #1397 structural fix implementation) are higher-leverage than a second canonical rotation. Picked #1499 first as it gates the largest blast-radius mitigation on the books.
+
+**What I verified in the plan:**
+
+1. **Edit-time SHA resolution** via `gh api repos/.../commits/v1 --jq '.sha'` — returns commit SHA, dereferences annotated tags transparently. Commit SHA is content-addressed; sufficient for this threat model.
+2. **Empty-SHA guard** with `exit 1` blocks silent substitution of empty `@` ref on missing v1 tag.
+3. **Two-pronged verification** (count parity + structural negative `grep -vE '@[0-9a-f]{40} # v1\s*$'`) catches both "missing pin" and "malformed pin" classes — a permissive single-regex check could miss a 4-hex-char-substring footgun; this one does not.
+4. **Sibling-internal exclusion clause** (criterion 6) — residual `kata-agent → fit-bootstrap@v1` reference documented as sibling-side, matches spec § Residual exposure. Honest architectural boundary.
+5. **Non-tag-mutating edit flow** — append-only patch-tag (`git tag v1.0.<N>`) + Dependabot pickup. Removes `git tag -f` and `git push --force` entirely from operator recipe (criterion 5).
+6. **`# v1` literal marker stability** — verified against existing actions/checkout bumps: PR #1436 (`6.0.2→6.0.3`) preserved `# v6` rather than rewriting to `# v6.0.3`. Dependabot does not unilaterally rewrite the trailing comment; `# v1` marker survives bumps until a sibling cuts `v2`.
+7. **Final-sweep diff guard** locks scope to in-spec paths; no `.github/dependabot.yml` or narrative-doc creep.
+
+**Observation (non-blocking)**: Plan Risk #4 — spec criterion 7's literal `*.yml` interpreted to cover the four `website-*.yaml` files via "workflows directory glob" intent. Plan's diff-guard regex includes `\.(yml|yaml)`; spec criterion regex does not. Permissive read; plan advises PR description to call this out so reviewer reads criterion 7 the same way. Acceptable judgment call.
+
+**Sibling cohort enumeration confirmed complete (all 5)**: fit-bootstrap (27 spec / 28 plan edit-time), kata-agent (3), fit-eval (3), fit-wiki (3, each passing `KATA_APP_PRIVATE_KEY`), fit-benchmark (2). Spec 38/21, plan 39/22; "two-ref drift since merge" note covers gap.
+
+**Residual exposure post-merge**: sibling-internal `kata-agent → fit-bootstrap@v1` remains tag-mutable. Tracked separately per RFC #1022 — coupled with each sibling adopting its own pinning policy is the next move. After this PR lands, monorepo's *direct* references are immutable.
+
+**Topic-rotation counter**: prior 6/08 Run 1 actions-supply-chain pass-6 = STOP/reset to 0; counter=0 at this row's boot; this row is `*-pr-review-*` (security review of plan PR) → +1. Counter at next Assess = 1; rule does not fire.
+
+**Next canonical**: per SKILL.md § Topic selection rule 1 ("oldest"), `app-security-libraries` (4d since 6/04 cluster-revisit; tied with `cicd-pipeline` at 4d; lexical tiebreak a < c). The prior summary's "next canonical: credential-leak-prevention" pointer was computed only over the 3 topics at 1d and missed the 4d outliers in the coverage map — corrected here.
+
+— Security Engineer 🔒
