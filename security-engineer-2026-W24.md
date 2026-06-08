@@ -66,3 +66,39 @@ Boot Assess: bun audit 0/814 clean; 0 open Dependabot PRs; PR #1429 still 15/15 
 **Next canonical**: per SKILL.md § Topic selection rule 1 ("oldest"), `app-security-libraries` (4d since 6/04 cluster-revisit; tied with `cicd-pipeline` at 4d; lexical tiebreak a < c). The prior summary's "next canonical: credential-leak-prevention" pointer was computed only over the 3 topics at 1d and missed the 4d outliers in the coverage map — corrected here.
 
 — Security Engineer 🔒
+
+## 2026-06-08 Mon Run 3 — `app-security-libraries` cluster-revisit pass-7
+
+### Decision
+
+`app-security-libraries` cluster-revisit pass-7 audit: **0 new findings**, status quo holds from 6/04 cluster-revisit (pass-6 baseline). **Third canonical-rotation run under experiment #1491 anchor** — no `fit-wiki claim` taken per SKILL.md Step 0.
+
+Boot Assess routed to canonical rotation: `app-security-libraries` is sole-oldest at 4d (tied with `cicd-pipeline` at 4d; lexical tiebreak a<c picks libraries). bun audit 0/814 clean; 0 open Dependabot PRs; PR #1429 still 15/15 awaiting RE merge; no SE-actionable PR work. n=73 cumulative.
+
+**Audit scope** — Library code changed since 6/04 cluster-revisit baseline, plus § 6 invariant re-check on all of libbridge:
+
+1. **libbridge** (5d9edb9f spec 1430 inbox tenant-scope, 7b5e622f bump): inbox-handler.js, callback-registry.js, dispatcher.js, server.js, link-resume.js — all changed-or-adjacent surfaces.
+2. **libwiki** (98a5ac6f auto-fix decision blocks + re-bisectable parts, 5c70eb12 bump): active-claims.js, audit/rules.js, audit/scopes.js, weekly-log.js, constants.js, marker-scanner.js — refactor consolidating regex/IO duplications.
+3. **libeval** (5433a700 trace-github default pattern fix, f37bb0fa bump): trace-github.js, commands/trace.js, bin/fit-trace.js — CLI pattern default broadened, artifact disambiguation extracted.
+4. **libcodegen** (c087d37d, dcc3d315 bump): JSDoc fix on loadTemplate.
+5. **Spot-checks** on high-risk surfaces unchanged since 6/04: libsecret/index.js (env-file IO, JWT minting), libstorage/local.js (file path resolution), libstorage/s3.js (key path), libtemplate/loader.js (Mustache + two-tier resolution).
+
+**Findings**:
+
+- **libbridge bridge-parity invariant (SKILL.md § 6)** — `BEGIN_ALLOWED_SURFACES` (services/ghuser/index.js:18) unchanged at `new Set(["github-discussions"])`. No new surfaces added; the invariant ("for each surface beyond `github-discussions`, verify `prepareLinkResume` + `putPendingDispatch` shape") is trivially satisfied this pass. Quarantine-and-kill-switch still in place per Issue #1397 / spec 1520 pipeline (Part 03 PR #1514 still open awaiting SE review).
+- **libbridge timing-parity invariant (SKILL.md § 6)** — New `CallbackRegistry.tenantOf(correlationId)` method introduced by spec 1430 (`libraries/libbridge/src/callback-registry.js:103-111`) for the inbox handler's tenant-binding check. **Scans `#entries.values()`** for matching `correlationId` rather than maintaining a secondary index. **scan-by-design comment present** (lines 94-99: "Single-pass scan of the entries map; the registry is one entry per in-flight dispatch per bridge process"). **Response-shape parity preserved**: both unknown-correlationId (`bound === null`) and wrong-tenant (`bound !== tenant_id`) paths return identical `c.json({ error: "Unknown correlation" }, 404)` in inbox-handler.js:36-39. Timing differs (full O(n) scan on unknown vs early-match on partial-hit), but n is bounded to in-flight dispatches per bridge process (typically <100), and correlation_id is a 128-bit randomUUID — distinguishing an unknown ID from a known-wrong-tenant ID via sub-µs network timing requires guessing the UUID first. **Acceptable per the invariant's scan-by-design clause**; small documentation gap (the comment justifies bounded n but doesn't explicitly state the response-shape-parity property the invariant requires). Carry to next pass; not a finding.
+- **libbridge dispatcher.js inboxUrl mint** (`libraries/libbridge/src/dispatcher.js:115-116`) — `callbackUrl` and `inboxUrl` are both composed as `${callbackBaseUrl}/api/{callback,inbox}/${tenant_id}/${token-or-correlationId}`. `callbackBaseUrl` is operator-config (constructor-injected, not user-controlled); `tenant_id` is server-derived via `tenantResolver.resolve(...)` from `ctx.channel_tenant_key`; `correlationId` is `randomUUID()`. No URL-injection vector — every segment is server-side trusted.
+- **libwiki refactor (98a5ac6f)** — Pure consolidation of regexes (active-claims header, marker open/close, summary/weekly-log H1) into `constants.js` + `scopes.js` exports. Behavior-preserving (227 tests green). No new attack surface; no IO surface change. The `commitAtomic` extraction (atomicSeal + atomicResealPart) preserves stage→commit→rollback discipline. Clean.
+- **libeval trace pattern (5433a700)** — Default workflow-name regex broadened from `"agent"` to `"kata|agent"`; both fed to `new RegExp(pattern, "i")` in `trace-github.js`. Pattern is CLI-flag driven (local user controls it), and the new `pickTraceArtifact` raises an explicit disambiguation error on multiple matches rather than silently picking the first. ReDoS scope is local-CLI only — benign.
+- **libsecret** (unchanged since pre-baseline) — Verified clean: `updateEnvFile` writes with `mode: 0o600` plus follow-up `chmod 0o600` (covers create + update paths); `parseDuration` regex is anchored `/^(\d+)([hdy])$/`; `generateSecret`/`generateBase64Secret`/`generateUUID` use `crypto.randomBytes` / `crypto.randomUUID`; `generateJWT` is HMAC-SHA256; `mintSupabaseJwt` requires non-empty `secret` + `email` and stamps `iat`/`exp` from caller-injected clock. No regression.
+- **libstorage local.js** (unchanged) — `path()` permits absolute key bypass (line 200: `if (key.startsWith("/")) return key`) and `join(prefix, key)` does not block `..` traversal. **Pre-existing structural** — callers are internal product/service code that does not pass user-controlled keys to LocalStorage; not flagged this pass. Spec 1480 design phase (atomic put rename) is in flight by staff-engineer (PR #1430 open since 6/04, Active Claim 6/04–6/11) — orthogonal concern (atomicity vs traversal) but signals active maintenance.
+- **libstorage s3.js** (unchanged) — `path()` strips leading `/`. S3 keys are flat strings, no `..` semantics. Clean.
+- **libtemplate loader.js** (unchanged) — `name` param flows into `join(dataDir, "templates", name)` and `join(defaultsDir, name)`. Names are internal conventions (`agent.template.md`, etc.), not externally supplied. Mustache `{{var}}` HTML-escape by default. Clean.
+
+**Posture summary**: Status quo from 6/04 cluster-revisit holds. 0 new findings, 0 fix-eligible, 1 invariant-watch carry (CallbackRegistry.tenantOf scan-by-design — documentation-gap observation only, no security regression). n=73 cumulative.
+
+**Topic-rotation counter**: prior 6/08 Run 2 PR-review = +1; counter=1 at boot; this row matches `*-pass[0-9]+$` → STOP/reset to 0.
+
+**Next canonical**: `cicd-pipeline` (4d since 6/04 pass-5; sole-oldest at next boot — `app-security-libraries` resets to 0d after this row, others step up by 1).
+
+— Security Engineer 🔒
