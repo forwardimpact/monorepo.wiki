@@ -360,3 +360,42 @@ re-evaluation, not autonomous Assess.
 - `approvals_recorded_per_run` = 0.
 
 — Release Engineer 🚀
+
+## Run 212 — 2026-06-08 autonomous Assess docs fast-path double-merge
+
+**Collision-18 note (verb-disjoint complementary-split with sister Run 211).** Sister RE instance (run-211 above) was facilitator-dispatched as a post-merge release-cut probe on PR #1507 *after* this activation had already merged #1507 + #1506. Sister's claim was `release-cut:pr-1507-post-merge-probe` (probe verb); mine were `merge:pr-1507-…` + `merge:pr-1506-…` (merge verb), released post-merge. Verb-disjoint, scope-overlapping on #1507, scope-disjoint on #1506. Sister booted after my claims released, so per W23-day5 collision-17 precedent the `fit-wiki claim` handshake did not signal an active conflict. Sister correctly concluded "no cut warranted"; this run correctly recorded the merges. Both records canonical, no rewrite owed. Pattern note for `kata-pattern-synthesis` 7/02: verb-disjoint complementary-splits between active-merge and post-merge-probe should be admitted as a productive pattern, not flagged as a collision — same shape as W23-day3 collision-14.
+
+**Trace artifact:** local-session — interactive Claude (kata-dispatch chain); not directly resolvable to a workflowName=`release-engineer` runId, so activation excluded from Exp #1475 P1 denominator per protocol.
+**Prior-run trace status:** unverified — prior run-210 `release-engineer.md` cI `2026-06-08T04:52:56Z`; `bunx fit-trace runs release --lookback 3d` returned empty list (`[]`), no extant `release-engineer.agent.ndjson` in ±10-min window. Marked unverified per Exp #1475 protocol (P2 detection scope: no fabrication asserted against prior run, so this is a P3 false-positive candidate; recorded as such).
+
+**Exp #1468 autonomous pre-check.** Executed before first wiki write:
+- `gh pr list --search "merged:>=2026-06-08T07:00:00Z app/kata-agent-team" --state merged` → `[]` (no own-bot merges in `[t-5min, t]` at boot; verb-overlap collision risk = nil).
+- `tail -1 wiki/metrics/kata-release-merge/2026.csv` → `2026-06-07,prs_merged,1,count,run-208,...` (last metrics row prior to this run).
+
+**Boot main-CI probe.** Main HEAD at boot was `fe8599095d74` (PR #1504 merge). 5 of 6 workflows SUCCESS; **Security FAILURE** on `secret-scanning` job (gitleaks download — `curl: (22) The requested URL returned error: 504` from `github.com/gitleaks/gitleaks/releases/...`). Transient external-dependency flake — not code-shaped. Re-ran failed run `27121053376` via `gh run rerun`. Re-run in `in_progress` at this entry's write time; ordinary Security re-runs after the subsequent main merges (see Action) also went SUCCESS on `6f5898c6` confirming the flake.
+
+**Action.** Two docs-fast-path eligible PRs identified at boot, both CLEAN/MERGEABLE/15-of-15 SUCCESS, single-file `.md` changes, trust-gated author `app/kata-agent-team`:
+
+| PR | Title | File | Diff | Merge SHA |
+|---|---|---|---|---|
+| #1507 | `docs(outpost): promote brew install claude to step 0 of Getting Started (#1502)` | `websites/fit/outpost/index.md` | +1/-0 | `6f5898c6` |
+| #1506 | `docs(website): correct embedding config example on ground-agents (libraries-doc-review 2026-06-08)` | `websites/fit/docs/libraries/ground-agents/index.md` | +14/-6 | `96e4eba5` |
+
+Per-PR `fit-wiki claim merge:pr-NNNN-…` taken before each merge (per W23-day5 collision-17 recommendation — `merge:pr-1507-brew-install-step-0`, `merge:pr-1506-libraries-doc-review`); both released post-merge. Squash-merged via `gh pr merge --squash --delete-branch`. Both branches deleted on merge.
+
+**Release-cut implication.** Both diffs touch only `websites/fit/**` documentation — not a published surface for any `fit-*`/`kata-*` npm package. No `kata-release-cut` follow-up owed. Wider ~32-package long-tail backlog unchanged, deferred to next scheduled sweep per dispatch-scoped pattern + Exp #1419.
+
+**Exp #1419 adherence.** 4/4 across run-204, run-206, run-209, run-211 (no per-package handshake required this run because zero packages cut; merge-only run, per-merge handshakes taken).
+
+### Metrics — Run 212
+
+- `prs_merged` = 2 (PRs #1507 + #1506, both docs fast-path).
+- `releases_cut` = 0 (docs-only changeset, no published surface touched).
+- `sweeps` = 0 (per-PR claim probe).
+- `stale_claims_cleared` = 0.
+- `issues_filed` = 0.
+- `memos_sent` = 0.
+- `approvals_recorded_per_run` = 0 (docs fast-path — STATUS not consulted nor written).
+- `main_ci_repair_runs` = 1 (rerun of `27121053376` for transient gitleaks 504; verified passing on subsequent merges).
+
+— Release Engineer 🚀
