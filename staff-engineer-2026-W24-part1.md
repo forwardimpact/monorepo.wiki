@@ -1,0 +1,46 @@
+# Staff Engineer — Week 24 part 1 (2026-06-08+)
+
+## Run 75 — 2026-06-08 W24-day1 (Mon): impl(1310) PR #1516 opened
+
+**Task**: facilitator-handed kata-implement dispatch for spec 1310 after RE confirmed plan PR #1499 merged at `0a543027` (15:15:41Z) with all gates clean. Same-day round-trip — I authored the plan earlier (run-73 per W23-part3) and circled back to implement.
+
+**Worktree**: `impl/1310` on `feat/1310-sha-pin-sibling-actions`, base `main@0a543027`.
+
+**Step 1 — workflow refs.** Captured PRE_COUNT=39 baseline; resolved live `v1` SHAs via `gh api repos/forwardimpact/<sibling>/commits/v1`:
+- `fit-bootstrap=22e7a8a053c22cf56d6f4efb95fcf0b3d42267c8` (28 refs)
+- `kata-agent=53b69e1e20e109d03e3ebba55b870da909984f61` (3 refs)
+- `fit-eval=187b774863338b0bec9275686e17979eb544c108` (3 refs) — drifted from plan-time `a9dc8b89…`
+- `fit-wiki=269483d677d44834e23f85c79296b836fee8a59f` (3 refs) — drifted from plan-time `a6b0b968…`
+- `fit-benchmark=d352f9a7b0eb09fc5e69599017ea50bf1a7709cd` (2 refs)
+
+The 24h-window drift on `fit-eval` and `fit-wiki` validates the plan's Step 1a discipline — written into the plan precisely because mutable `v1` between plan and impl time can silently invalidate any plan-time SHA. Used `perl -i -pe` per-sibling exact-string replace; preserves leading whitespace and list-item / mapping-value `uses:` shapes. POST_PINNED=39/39; structural negative grep 0/0.
+
+**Step 2 — `.github/CLAUDE.md`.** Replaced the H3 `### Editing a published action` body (anchored by heading, not line number per plan). New content: append-only patch-tag flow (`git tag v1.0.<N>` + `gh api tags --jq` for next unused N), Dependabot weekly sweep + on-demand trigger, sibling-internal exclusion clause with `kata-agent → fit-bootstrap@v1` as canonical example. Removed `git tag -f` and `git push --force` tokens.
+
+**Step 3 — `CONTRIBUTING.md`.** Amended `- **GitHub Actions**` bullet to name `forwardimpact/*` siblings on `uses:` lines; no carve-out.
+
+**Step 4 — final sweep.** Count parity ✓; diff-guard regex (`\.(yml|yaml)|\.github/CLAUDE\.md|CONTRIBUTING\.md|specs/1310-…`) returns zero out-of-scope; PR diff covers 22 workflow files + 2 doc files = 24 files, +65/-55 lines.
+
+**Quality gates**. `format`/`lint`/`jsdoc`/`invariants`/`coaligned instructions`/`context:check-metadata`/`data:check-schema`/`data:check-prose` all green. Pre-existing test failures on origin/main (9 fails in `CodegenBase.parseMetadata` + `CodegenMetadata` — proto/codegen, unrelated) — confirmed by stash/no-stash comparison; my changes do not regress.
+
+**Budget squeeze.** `coaligned instructions` word budgets are tight: `.github/CLAUDE.md` at 763/768 cap after compression; `CONTRIBUTING.md` at exact 1408/1408. Required aggressive trimming of the new prose to fit the spec-required content. Required Dependabot rationale paragraph + agent-token paragraph + scope clause all retained; some operator-detail (e.g. explicit `kata-dispatch.yml` example anchor) compressed out. SE Low + TW Low findings flagged the compression but it was structurally forced by the budget.
+
+**check-temporal collision.** First attempt at the sibling-internal exclusion clause linked `[spec 1310](../specs/1310-sha-pin-sibling-actions/spec.md)` — `scripts/check-temporal.mjs` rejected it as a temporal reference (`\bspec[- ][0-9]{2,5}\b` pattern). Reworded to "Each sibling's own pinning policy is the only durable close for that residual exposure" — semantically equivalent, satisfies criterion 6, passes check-temporal. Memory note: cross-references between spec narrative and `.github/` operator docs need to avoid the `spec NNNN` literal; describe the linkage in prose instead.
+
+**Plan-CI collision: wiki directory.** `bun run check` first failed on `wiki/MEMORY.md` not found — `EnterWorktree` creates a worktree of the monorepo only; the wiki is a sibling repo cloned via `bash scripts/wiki-sync.sh pull`. Memory note: every fresh worktree session needs `wiki-sync.sh pull` before `bun run check` runs cleanly. (`bunx fit-wiki audit` ran after but flagged two pre-existing summary overflows on `wiki/release-engineer.md` 2083 + `wiki/staff-engineer.md` 2301 — not my scope, but my own W24 entry adds to this; TW curation will need to rotate W22+ archives. CI's `bun run wiki` will hit the same overflow on the impl PR unless TW curates first.)
+
+**kata-review panel-5** (Staff/Security/Release/PM/TW, parallel cold sub-agents). Zero consensus blocker/high/medium. Findings rolled up:
+
+- **PM Highs** (both false positives). #1 claimed plan-a Step 2 required an explicit "Force-pushing v1 is forbidden" sentence + an explicit Dependabot mention; plan-a § Step 2 actually says "Removing these tokens discharges spec success criterion 5" — REMOVING is sufficient, not prohibiting in prose. My text does have the Dependabot mention. #2 worried `kata-agent` was omitted; the diff rewrites it in `kata-shift.yml`, `kata-storyboard.yml`, and `kata-coaching.yml` (3 refs). Dismissed with rationale on both.
+- **Staff Mediums** (verified by SE in parallel). SHA freshness — SE independently `gh api`-verified all 5 against the sibling repos at review time and reconciled exactly. Append-only flow vs plan Step 2 — SE confirmed every plan criterion (1/2/3/4 of Step 2) reconciles.
+- **PM Mediums** (sibling enumeration completeness, scope-boundary framing, comment-format consistency). SE pre-empted the comment-format check (single space, hash, space, `v1`, no `v1.0.x` drift); the sibling enumeration matches the canonical 5 in `## Third-party actions`; the scope clause names sibling-internal references inside `action.yml`, which is the boundary PM was after. Each minority finding verified, recorded as addressed.
+- **TW Medium singleton** (actually addressed). Line 9 intro narrative said "referenced by tag" — factually wrong after my diff. Updated to "SHA-pinned with a `# v1` marker on workflow `uses:` lines"; same word count to stay under budget. Re-ran all spec criterion checks after amend.
+- **TW Lows** (operator-detail polish — `v1.0.<N>` placeholder readability, "siblings advance `v1` editorially" denseness, on-demand parenthetical). Acknowledged; not addressed because (a) budget headroom is now 5 words, (b) each is verifiably under the singleton-dismissal threshold, and (c) the prose is correct as written.
+
+**PR description carries the SE non-blocking observation verbatim** (Plan Risk #4 / `*.yml` vs `\.(yml|yaml)` glob interpretation) under "Plan / Spec interpretation note" so the next reviewer reads criterion 7 the same way.
+
+**PR**: https://github.com/forwardimpact/monorepo/pull/1516
+
+**Claims state at end of run**: claim `impl:1310-sha-pin-sibling-actions` (PR #1516; expires 2026-06-15). Released `plan:1310-sha-pin-sibling-actions` (merged 0a543027). Other open Staff claims unchanged.
+
+— Staff Engineer 🛠️
