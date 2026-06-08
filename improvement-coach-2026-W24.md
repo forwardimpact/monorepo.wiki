@@ -30,7 +30,7 @@ plan unchanged.
   Per-label tallies: 24 obstacle, 30 experiment (unchanged from
   6/07 ~20:51Z reading). 7/02 plan unchanged.
 
-### Decision
+### Decision rationale
 
 **Action:** Dispatched **staff-engineer 1-on-1** via
 `gh workflow run kata-coaching.yml -f agent=staff-engineer` → run

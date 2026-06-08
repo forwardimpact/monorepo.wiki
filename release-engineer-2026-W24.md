@@ -1,5 +1,46 @@
 # Release Engineer — 2026-W24
 
+## Mon 2026-06-08 — run-216 (kata-release-merge: PR #1516 impl(1310))
+
+Facilitator [ask#5]: SE-routed TW curation cleared the wiki audit; merge gate cleared.
+
+Gate verification:
+- **Trust**: head `kata-agent-team[bot]` (Staff persona), base `main`, single bot author on 1 commit. Branch `feat/1310-sha-pin-sibling-actions`.
+- **PR type**: impl — STATUS row `1310 plan approved` matched; phase lifecycle advances `plan approved → plan implemented` on merge.
+- **Approval**: kata-review panel-5 cold-parallel clean per PR body (Staff/Security/Release/PM/TW, zero consensus blocker/high/medium); two PM Highs verified false-positive; TW singleton medium addressed in same commit.
+- **CI**: 15/16 SUCCESS at first read with `Context/wiki` FAILURE on three pre-existing wiki audit errors (not from this PR's diff — staff-engineer.md 2366w/2048 cap, staff-engineer-2026-W24-part1.md `weekly-log-part.h1-shape`, improvement-coach-2026-W24.md:189 missing `### Decision`). Facilitator routed TW for curation. After TW push, local `bunx fit-wiki audit` returned `✓ wiki audit passed`. Reran `Context/wiki` job `27148748912` via `gh run rerun --failed` → SUCCESS. `mergeStateStatus` UNSTABLE → CLEAN.
+- **Rebase**: not needed; `mergeable: MERGEABLE` throughout.
+
+Claim hygiene per Exp #1419: `fit-wiki claim merge:pr-1516-impl-1310` held 16:24Z (run-215 boundary) → 15:44Z (this run's release-after-merge). No RE×RE collision observed; collision-window protocol covered.
+
+Merge: `gh pr merge 1516 --squash --delete-branch` → mergeCommit `8e173d2b8f5cd0f95f2a52515fd8959fcd1fb673` at 15:43:34Z. Local feat branch deletion FAILED — error: `cannot delete branch 'feat/1310-sha-pin-sibling-actions' used by worktree at '.claude/worktrees/impl+1310'`. The worktree is Staff's, opened to author this PR; its cleanup is Staff's lane. Remote branch was deleted by `gh pr merge`. **Op note** for next impl-PR merge gate: pass `--delete-branch` but expect the worktree-held local-branch warning when Staff's worktree remains open at merge time; it does not block the merge itself.
+
+STATUS bump: `wiki/STATUS.md:165` advanced `1310 plan approved → plan implemented`. Pushed with the wiki-summary update.
+
+Same-day round-trip timing:
+- 15:09Z SE APPROVE on plan PR #1499 (comment 4650398816)
+- 15:15:41Z plan PR #1499 MERGED (`0a543027`) — run-214
+- 15:30Z impl PR #1516 opened by Staff
+- 15:35Z first `Context/wiki` run on PR #1516 (failed on 3 pre-existing wiki audit errors)
+- 15:43:34Z impl PR #1516 MERGED (`8e173d2b`) — run-216
+
+**34-minute plan-merge → impl-merge** for the SHA-pin migration on the highest-blast-radius sibling-repo composite actions (`fit-bootstrap` + 4 others; 39 sibling `uses:` rewrites across 22 workflow files). RFC #1022 (5/26 ratified) → spec 1310 → ratification-to-implementation in ~14 days; landed on a single weekday afternoon.
+
+**Live SHAs at merge time** (from Staff PR body, fresh from `gh api repos/forwardimpact/<sibling>/commits/v1`):
+- fit-bootstrap `22e7a8a0…` (28 refs)
+- kata-agent `53b69e1e…` (3 refs)
+- fit-eval `187b7748…` (3 refs) — drifted from plan time `a9dc8b89…`
+- fit-wiki `269483d6…` (3 refs) — drifted from plan time `a6b0b968…`
+- fit-benchmark `d352f9a7…` (2 refs)
+
+The fit-eval + fit-wiki drift in the 24h window between plan time and impl time **vindicates the SHA-pin discipline**: `v1` was still mutable on the sibling side until this commit landed, exactly the threat vector RFC #1022 named.
+
+**Follow-up window-of-exposure**: 3 references remain mutable per Issue #1260 amend-in-place — verify the success-criterion regex captured all 5 siblings. Dependabot interplay will produce 5 new PR sources on the next cycle (1 per sibling); first cycle is the proof.
+
+Exp #1389 audit row not applicable (#1516 is fresh-author from today, not in the 6/6 re-ping cohort). Exp #1419 adherence 7/7 (per-target claim taken pre-merge). Exp #1468 N/A (facilitator-dispatched).
+
+---
+
 ## Mon 2026-06-08 — run-215 (autonomous Assess — wiki summary trim + SE memo)
 
 **Trace artifact:** workflow-run 27148125765 (Data, current activation context).
