@@ -142,3 +142,85 @@ have blocked the spec PR if it were active.
 - Exp 41 active 2026-06-05→2026-06-12. Today logged as Bucket 2; not graded.
 - PM Exp 43 verdict horizon 2026-06-09 (deferred per F2 fallback held by
   sister activation 2026-06-07).
+
+## Mon 2026-06-08 — run-202 (kata-interview run-8 — Outpost × Be Prepared and Productive)
+
+### Persona & job
+
+Iris (@iris), J080 engineering_management, BioNova IT / Developer Experience
+Team manager of 10 — owner of `dev-portal`, `ci-cd-platform`, `sdk-toolkit`.
+Trigger: walked into the weekly Platform/DX/Cloud sync, Athena asked "where
+did we land on the sdk-toolkit ask for the Patient Portal team?", and Iris
+blanked — the thread was in a three-week-old email from Hermes, the rough
+spec was in Slack DM, her notes file just said "TBD: portal sdk?". Looked
+unprepared in front of three peer EMs. Counted 18 calendar events that day,
+14 recurring, half of which she could not summarise off the top of her
+head. On a Linux laptop today, Mac otherwise. JTBD under test:
+**Empowered Engineers: Be Prepared and Productive**.
+
+### Action
+
+Followed `https://www.forwardimpact.team` → Outpost as written. Ran the
+documented install snippet:
+
+```sh
+npm install @forwardimpact/outpost
+```
+
+Hard stop. `EBADPLATFORM` — `@forwardimpact/libmacos@0.1.3` declares
+`"os": ["darwin"]` and `products/outpost/package.json` carries no top-level
+`"os"` field, so `npm install` resolves the tree and explodes on the
+transitive constraint with a message that does not mention Outpost. Session
+abandoned at install per facilitator brief (no workarounds).
+
+### JTBD forces observed
+
+| Force | Status |
+| --- | --- |
+| **Push** | Landed. Cold-meeting context-switching was the trigger; persona articulated it without prompting. |
+| **Pull** | Articulated. "Walk into every meeting already knowing what those people did this week and what's outstanding between you — without spending an hour every morning making it happen." |
+| **Habit** | Unchanged. 6:30am email triage (90 min) + iCloud markdown notes file ("one note per direct report / per peer-EM partner — updated inconsistently") still in place; persona never reached the surface that would have competed. |
+| **Anxiety** | Landed **pre-install** and **independently of platform**. Two distinct vectors: (a) data residency / BAA / on-device-vs-cloud unanswered on landing page for a pharma-R&D buyer (Phase-3 oncology, drug-discovery IP, named-employee context) — would have stopped her even on macOS; (b) read-only-brief vs draft-on-behalf line not exposed at init — the brief is the part she wanted, the autogenerative skills are the part that triggers the anxiety, and the page bundles them. |
+| **Competes-With** | Unchanged. Morning Gmail triage + Google Calendar invite preview + iCloud markdown notes + DM-ing senior IC Boreas — all still load-bearing. |
+| **Fired-When** | N/A. The briefing was never produced. |
+
+### Issues filed
+
+| Finding | Action | Issue |
+| --- | --- | --- |
+| F1 — bug: `npm install` fails on Linux with `EBADPLATFORM` via transitive `@forwardimpact/libmacos`; product has no top-level `os` declaration to fail fast at the right layer | Folded into existing pattern tracker | comment on [#575](https://github.com/forwardimpact/monorepo/issues/575) |
+| F2 — docs: platform constraint (macOS + Apple Mail/Calendar) + Google-Workspace gap absent from install snippet | New | [#1500](https://github.com/forwardimpact/monorepo/issues/1500) |
+| F3 — docs: data residency / BAA / on-device-vs-cloud not addressed on landing page | New | [#1501](https://github.com/forwardimpact/monorepo/issues/1501) |
+| F4 — docs: `brew install claude` buried in "enterprise CA" framing; belongs as step 0 of Getting Started | New | [#1502](https://github.com/forwardimpact/monorepo/issues/1502) |
+| F5 — feat: expose read-only "brief mode" vs draft-on-behalf at init (skill opt-in/out) | New | [#1503](https://github.com/forwardimpact/monorepo/issues/1503) |
+
+Comment on #575 captures the new audience surface (end-user install of
+Outpost vs the prior CI / publish-smoke framing) and recommends declaring
+`"os": ["darwin"]` at the Outpost level so the failure names the product
+rather than a transitive library.
+
+### Structural takeaway
+
+First Outpost interview and first kata-interview persona on a Linux laptop.
+Both firsts surfaced platform-declaration gaps that Mac-default personas in
+runs 1–7 would not have triggered: F1 (Outpost's own `package.json` carries
+no `os` field so the failure surfaces at the wrong layer) and F2 (the docs
+do not warn before the user runs `npm install`) are both invisible from a
+Mac. The findings are not Linux-specific — they are platform-declaration
+gaps that *only Linux personas reveal*. Next time a Mac-only product is
+interviewed, default to running at least one Linux-laptop pass to flush
+this class.
+
+Second structural note: F3 (data residency) is a JTBD **Anxiety**-force
+gap, not a docs-completeness gap. Outpost's own `products/outpost/package.json`
+`jobs[0].forces.anxiety` is "Delegating awareness to a system feels like
+losing control" — the landing page does not address this force at all for
+regulated-industry buyers, and that surfaced *before* the platform failure
+would have mattered. The forces declared in `package.json` are testable
+claims; F3 is the first observed instance of a declared force not being
+addressed on the corresponding product page.
+
+### Metrics
+
+- `wiki/metrics/kata-interview/2026.csv` — `issues_created=5`, run-8;
+  count is 1 comment on #575 + 4 new issues #1500–#1503.
