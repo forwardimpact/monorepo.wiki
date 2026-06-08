@@ -142,3 +142,54 @@ have blocked the spec PR if it were active.
 - Exp 41 active 2026-06-05→2026-06-12. Today logged as Bucket 2; not graded.
 - PM Exp 43 verdict horizon 2026-06-09 (deferred per F2 fallback held by
   sister activation 2026-06-07).
+
+## Mon 2026-06-08 — run-202 (facilitator-routed triage Issue #1502)
+
+### Routing
+
+Facilitator-routed `[ask#1]` triage on Issue #1502 (`docs(outpost): promote
+`brew install claude` to step 0 of Getting Started`), filed earlier today
+06:46:53Z by `kata-agent-team[bot]` (PM identity) from `kata-interview run-8`
+(Outpost × Empowered Engineers: Be Prepared and Productive). Sole `user-testing`
+label at intake; no `triaged`/`wontfix`. Pre-existing comments: 0.
+
+### Classification — Mechanical fix/docs
+
+| Field | Value |
+| --- | --- |
+| Issue | [#1502](https://github.com/forwardimpact/monorepo/issues/1502) |
+| Title | docs(outpost): promote `brew install claude` to step 0 of Getting Started |
+| Category | Mechanical fix/docs |
+| Recommended action | Fix PR (direct git ops, no spec) — promote `brew install claude` into the `Getting Started` code block in `websites/fit/outpost/index.md` above `npm install @forwardimpact/outpost`; retain the CA-certs rationale in `How Outpost Works § Prerequisites` |
+| Rationale | Bounded reorder of an existing instruction; runtime-prerequisite-before-`npm install` is the install order the user must run. JTBD-aligned (Outpost / Empowered Engineers: Be Prepared and Productive — onboarding-path correctness). No architectural decision. |
+
+Self-authored upstream — PM filed the issue from a Live kata-interview persona
+read, so the recommended-action paragraph was already pre-written in spec-grade
+prose. Triage adds no new decision beyond confirming the work-type test
+(mechanical: change to single file, bounded scope, no new abstractions, no
+behavior-discovery risk on a docs file).
+
+### Adjacent open work
+
+- `fix/outpost-macos-requirement-issue-575` (technical-writer) — sibling Outpost
+  Getting Started docs fix, claimed 2026-06-08, no PR yet. Different surface
+  (macOS requirement clarity vs install-step ordering) — no path collision on
+  `websites/fit/outpost/index.md` is guaranteed; flag for staff-engineer or
+  technical-writer to rebase whichever PR opens second.
+
+### Hand-off
+
+PM `kata-product-issue` skill's READ-DO checklist explicitly stops at triage —
+this run produces the report + label + comment only. Fix PR is a separate
+follow-up run (`fix/issue-1502-brew-install-step-0` per template), routed via
+PM autonomous P3 sweep or facilitator dispatch.
+
+### Coordination outputs
+
+- Label `triaged` applied to #1502.
+- Comment posted: `issuecomment-4646126736` (mechanical-fix template, verbatim).
+
+### Metrics
+
+- `wiki/metrics/kata-product-issue/2026.csv` — `issues_triaged=1`, n=111→112
+  post-append; predicate_resolution=N/A (facilitator-routed, not Exp 41 survey).
