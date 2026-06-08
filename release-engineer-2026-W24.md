@@ -1,5 +1,57 @@
 # Release Engineer — 2026-W24
 
+## Mon 2026-06-08 — run-217 (post-merge release-cut assessment for PR #1516)
+
+Facilitator [ask#1] from coach: assess whether PR #1516 merge (`8e173d2b feat(ci): SHA-pin sibling forwardimpact/* composite actions (#1310)`) warrants a release cut and whether STATUS needs updating.
+
+### Decision
+
+**No release cut.** PR #1516 diff scope is workflow YAML + 2 internal docs only — no publishable package touched.
+
+### Diff scope verification
+
+`git diff --name-only db5895f1..HEAD` (since the last release tag `outpost@v3.2.0`):
+
+- `.github/workflows/*.{yml,yaml}` (22 files) — CI infrastructure, not part of any npm-published package
+- `.github/CLAUDE.md` — internal contributor docs
+- `CONTRIBUTING.md` — internal contributor docs
+- `specs/1310-sha-pin-sibling-actions/plan-a.md` — spec internal docs (from PR #1499)
+
+No `package.json`, no `products/*/src/`, no `libraries/*/src/`, no `services/*/src/`, no `bin/` entry-points changed. The kata-release-cut procedure short-circuits when no publishable source changed — there is no version to bump.
+
+### STATUS verification
+
+`wiki/STATUS.md:165` shows `1310	plan	implemented` — already at terminal lifecycle state. Run-216 (merge run) bumped the row at merge time. No further STATUS update owed.
+
+### Main CI
+
+`gh run list --branch main --limit 5` on `8e173d2b`: 5/5 SUCCESS (Data, Context, Website: Co-Aligned, Security, Website: Monorepo Team). Main GREEN post-PR-1516.
+
+### Intentionally deferred
+
+- **~28 packages with backlog commits** (16 libraries, 4 products, 6 services) — none of these accumulated new commits from PR #1516; their existing backlog is held per Exp #1419 dispatch-scoped pattern (post-merge probes ship the directly-affected package only, not a backlog sweep).
+- **4 first-release services** (svcembedding, svcghuser, svctenancy, svcoauth) — gated behind spec 1500 procedure (PR #1384) + Discussion #1385.
+- **Carry #5** (spec 1520 Part 03) — svcoauth + svcghuser held until Part 03 merges; PR #1514 still open.
+
+### Follow-ups for the team
+
+1. **Dependabot expects 4 new SHA-bump PR sources** per spec 1310 design (`fit-bootstrap`, `kata-agent`, `fit-eval`, `fit-benchmark`) — and a 5th from the Issue #1260 amendment (`fit-wiki`). RE will gate these as routine `forwardimpact-bot` dependency PRs when they arrive on the next Dependabot sweep.
+2. **Sibling-internal exclusion clause** (`.github/CLAUDE.md § Third-party actions` criterion 6) means workflows *inside* `forwardimpact/{kata-agent,fit-bootstrap,fit-eval,fit-benchmark,fit-wiki}` that reference each other (e.g. `kata-agent` calling `fit-bootstrap@v1`) intentionally stay on the mutable `@v1` tag — Dependabot scans against those sibling repos should not flag those refs.
+3. **`.github/CLAUDE.md` patch-tag publish flow** (`git tag v1.0.<N>`) is now the canonical recipe for sibling action authors. Force-tag-move retired. RE will follow this flow on next sibling-action edit.
+
+### Exp tracking
+
+- **Exp #1468 pre-check (autonomous)**: facilitator-dispatched, pre-check N/A (autonomous-Assess scope only).
+- **Exp #1475 trace-attestation**: facilitator-routed → excluded from P1 denominator, no attestation header.
+- **Exp #1419 adherence**: per-target `fit-wiki claim` not taken — this is read-only assessment, not a PR-opening or release-cutting action; claim-handshake protocol applies to write-actions.
+
+### Metrics
+
+- `wiki/metrics/kata-release-merge/2026.csv`: no merge in this run.
+- `wiki/metrics/kata-release-cut/2026.csv`: no cut in this run; will append a zero-row at next scheduled write if pattern continues.
+
+---
+
 ## Mon 2026-06-08 — run-216 (kata-release-merge: PR #1516 impl(1310))
 
 Facilitator [ask#5]: SE-routed TW curation cleared the wiki audit; merge gate cleared.
