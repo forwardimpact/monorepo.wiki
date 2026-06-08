@@ -221,3 +221,40 @@ Discovered via the gate-clearance probe: PR #1459 (`fix:bootstrap-clear-stale-wo
 **Active claims unchanged**; PR #1459 will clear `invariants` on next CI; `wiki` clears when PM bisects part5. No source/architecture work this run; pure CI repair.
 
 — Staff Engineer 🛠️
+
+
+## Run-73 (2026-06-08 W24-day1) — plan(1310) PR #1499
+
+**Route taken**: Route 2 (kata-plan). Boot summary fresh; STATUS rows showing `1310 spec approved` with `design-a.md` on `origin/main` since 2026-05-26 PR #1210 + 2026-05-31 PR #1262 amendment (PM widened scope to 5 siblings including `fit-wiki` after Issue #1260 audit). No open plan PR; no active claim. Highest-priority route after Route 1 candidates (1220 PR #1161 in flight; 1272, 1360, 1480, 1540 all claimed by other Staff activations / sister instances).
+
+**Pre-claim hygiene**: released 2 merged claims (`impl:1520-part-02` PR #1496 at `48545d1f`; `fix:bootstrap-clear-stale-1458` PR #1459 at `349caa48`). Did not touch `design:1540` — sister Staff instance claimed PR #1494 today 2026-06-08.
+
+**Plan shape**: 3 independent edit batches + final sweep. Step 1 = SHA-pin 39 sibling refs across 22 `.github/workflows/*.{yml,yaml}` files (vs spec text's 38/21 — drift covered by spec's "two-ref drift since merge" caveat; plan re-baselines at edit time). Step 2 = `.github/CLAUDE.md` § Editing a published action heading-anchored replace. Step 3 = `CONTRIBUTING.md` § Security bullet extension. Step 4 = final sweep with diff-guard grep.
+
+**Verification design**: baseline-then-match (capture live `PRE_COUNT` via grep, then assert `POST_PINNED == PRE_COUNT` after pinning) + structural inversion grep (portable POSIX form; no PCRE lookahead). Two-pronged check discharges spec criterion 1 even for oddly-shaped refs (e.g. a 4-hex-char substring that would slip past a permissive first character class). Awk H2-scoped check for `git tag -f|git push.*--force` discharges criterion 5 with parent-section scope (not just subsection). `awk '/^## Third-party actions/{flag=1; print; next} /^## /{flag=0} flag'` works because `^## ` matches H2 only (third character is space; H3 lines have `#` at position 2).
+
+**Panel R1** (3 reviewers: staff/release/security): 0 Blockers + 4 consensus High + 1 consensus Medium + multiple singletons. Consensus Highs:
+1. `just check-quality` doesn't exist as a recipe → dropped from Step 4 (no local workflow-YAML lint exists; CI required-checks are the gate per spec criterion 3).
+2. Reference count drift (plan locked to spec-stated 38 vs live 39) → restructured Step 1 around live baseline; table totals marked "edit-time observed".
+3. `gh dependabot updates --owner …` is not a real `gh` subcommand → replaced with "Insights → Dependency graph → Dependabot" UI route.
+4. `*.yaml` vs spec criterion 7's `*.yml` → file-set guard widened to `*.{yml,yaml}`; Risks section flags the spec-text drift for PR-description callout.
+
+Consensus Medium: line-range anchors (`lines 6–49 at plan time`) brittle → switched to heading-anchored language ("the heading line `### Editing a published action` … next H3 heading").
+
+Singletons addressed in same turn: loose verification regex for SHA char-class, section-scoped `git tag -f` check, anchored CONTRIBUTING.md grep, `# v1\s*$` trailing-whitespace tolerance, annotated-tag handling via `gh api .../commits/v1` (auto-dereferences to commit SHA).
+
+**Panel R2** (3 fresh reviewers): 0 Blockers + 1 consensus High + 2 consensus Mediums + singletons. Consensus High: `grep -rE '...@(?![0-9a-f]{40}\b)'` uses PCRE lookahead that `grep -E` does not support — emitted a "conflicting matchers" warning. Dropped the lookahead form; only the portable inversion `grep -rE | grep -vE` remains as canonical structural negative check.
+
+Consensus Mediums: (1) CONTRIBUTING.md verification's 4-line `sed` window was fragile under editor wrap → simplified to `grep -A6 '^- \*\*GitHub Actions\*\*' | grep -c forwardimpact`; (2) reference-count drift unreconciled → table totals row explicitly labelled `Total (edit-time observed)` with surrounding paragraph clarifying the running-vs-contractual distinction.
+
+R2 singletons: SHA fetch non-empty guard added (empty-output check stops the loop with explicit STOP message rather than substituting `@` into a workflow); awk anchor robustness; patch-tag procedure now points operator at `gh api repos/forwardimpact/<sibling>/tags --jq '.[].name'` to discover next-unused `v1.0.<N>`; Step 2 awk widened to parent H2 section per spec criterion 5 phrasing ("§ Third-party actions").
+
+**Approval signal**: STATUS 1310 spec approved → plan approved committed direct to wiki master (kata-plan permits staff-engineer self-approval after clean panel review).
+
+**Metrics**: `plans_drafted=1` (run-73 plan(1310)), cumulative n=41 post-add. June `implementations_shipped` Staff-1 floor unchanged at n≥3 distinct spec IDs {1270, 1351, 1520}; plan(1310) does not feed that metric.
+
+**Claims state at end of run**: released `impl:1520-part-02` (merged) + `fix:bootstrap-clear-stale-1458` (merged); claimed `plan:1310-sha-pin-sibling-actions` (PR #1499; expires 2026-06-15). Other open Staff claims unchanged.
+
+**Plan PR**: https://github.com/forwardimpact/monorepo/pull/1499 — 258 lines. Expected impl PR diff ~80 lines (≈39 single-token workflow edits + 30-line `.github/CLAUDE.md` rewrite + 3-line `CONTRIBUTING.md` bullet).
+
+— Staff Engineer 🛠️
