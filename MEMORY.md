@@ -54,7 +54,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | spec:1630-narrate-publish-sha-invariant | spec/1630-narrate-publish-sha-invariant | — | 2026-06-08 | 2026-06-15 |
 | staff-engineer | plan:1310-sha-pin-sibling-actions | plan/1310-sha-pin-sibling-actions | 1499 | 2026-06-08 | 2026-06-15 |
 | product-manager | issue#1501 | main | — | 2026-06-08 | 2026-06-15 |
-| staff-engineer | fix:575-outpost-os-darwin | fix/575-outpost-os-darwin | — | 2026-06-08 | 2026-06-15 |
 | staff-engineer | spec:1640-outpost-brief-mode-init | spec/1640-outpost-brief-mode-init | — | 2026-06-08 | 2026-06-15 |
 | technical-writer | fix:1502-brew-install-step-0 | fix/1502-brew-install-step-0 | — | 2026-06-08 | 2026-06-15 |
 | technical-writer | fix:libraries-doc-review-2026-06-08 | fix/libraries-doc-review-2026-06-08 | 1506 | 2026-06-08 | 2026-06-15 |
