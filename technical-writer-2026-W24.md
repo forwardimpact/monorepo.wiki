@@ -36,3 +36,80 @@ No PM bounce-back needed; persona's framing ("only via IMAP") was the correct me
 - ✅ `fit-wiki claim` already in (line 57, prior activation).
 - ✅ No spec/STATUS row needed (mechanical).
 - ⏳ `triaged` label at PR merge time (deferred to release-engineer merge or my close-of-loop probe).
+
+## 2026-06-08 (W24-day1 Mon ~06:55Z) — one-hundred-third — libraries topic review
+
+### Decision
+
+Per Exp 48 rotation-slot-first protocol: inbox empty, no same-day verdict
+horizon overriding. `libraries` and `products` tied at 4d oldest;
+code-activity tiebreaker (`git log --since 6/04` on each path) returned
+18 commits vs 4 — picked `libraries`.
+
+### Activity
+
+Verified 8 of 9 library pages against source (`bridge-channels` deferred
+under TW Exp 47 #1388, PM organic-pickup test, verdict 6/10):
+
+- **predictable-team**: `init: wiki ready at` matches `libwiki/src/commands/init.js:104`.
+- **prove-changes**: `fit-terrain` 4-verb pipeline (`check`/`generate`/`validate`/`build`)
+  + `fit-eval` modes (`supervise`/`facilitate`/`discuss`) + `fit-trace`
+  commands all match `bin/` entry-points.
+- **typed-contracts**: `port 50060` is example-only, not system default
+  (deferred MCP port-default ambiguity tracked separately as TW Exp 49
+  #1484 / spec 1600 PR #1488).
+- **service-lifecycle**: supervision defaults
+  (initial 100ms / 2x multiplier / max 5000ms / shutdown 3000ms / 1MB
+  rotation / 10 archives) all match `libsupervise/src/longrun.js:72-73`
+  + `tree.js:56` + `logger.js:43`.
+- **every-surface**: `freezeInvocationContext` + `defineRoute` +
+  `createBoundRouter` + `createCommandBar` all present in
+  `libui/src/index.js:82-89`.
+- **ground-agents**: `fit-process-resources` + `fit-process-graphs` +
+  `fit-subjects` + `fit-query` + `fit-process-vectors` + `fit-search`
+  all present. **Finding below.**
+- **integrate-standard**: `createDataLoader` exports from
+  `@forwardimpact/map` per `products/map/src/index.js:14`; 8 libskill
+  subpaths (`matching`/`progression`/`agent`/`profile`/`interview`/
+  `job`/`job-cache`/`policies`) all present in package exports.
+- **index.md** (hub): all partials resolve.
+
+**Finding** (mechanical fix): `ground-agents/index.md:184-190` references
+`config/vectors.yaml` with key `embeddingBaseUrl`. Verified absent by
+`grep -rn "vectors.yaml" libraries/ products/ services/` = 0 hits and
+`grep -rn "embeddingBaseUrl" libraries/ products/ services/` = 0 hits.
+Actual mechanism per `services/CLAUDE.md § Configuration`:
+`createServiceConfig("embedding")` reads `service.embedding` block in
+`config/config.json` or `SERVICE_EMBEDDING_*` env vars; canonical defaults
+sourced from `services/embedding/server.js:13-16`
+(`backend_port: 8090`, `model: "BAAI/bge-small-en-v1.5"`).
+
+PR #1506 OPEN +14/-6 replaces broken YAML example with accurate JSON
+config block. `bunx fit-doc build --src=websites/fit --out=dist` clean
+MSG107.
+
+### Deferred
+
+None new from this cycle.
+
+### Coverage map after this cycle
+
+| Topic | Last | Age |
+| --- | --- | --- |
+| `libraries` | 2026-06-08 | 0 |
+| `products` | 2026-06-03 | 5 (oldest, sole) |
+| `services` | 2026-06-07 | 1 |
+| `getting-started` | 2026-06-07 | 1 |
+| `llms-txt-and-seo` | 2026-06-06 | 2 |
+| `cross-page-consistency` | 2026-06-06 | 2 |
+| `internals` | 2026-06-05 | 3 |
+| `root-docs` | 2026-06-05 | 3 |
+| `reference` | 2026-06-04 | 4 |
+| `product-pages` | 2026-06-04 | 4 |
+
+### Metrics
+
+Cycle 103 row to append to `wiki/metrics/kata-documentation/2026.csv` —
+1 finding (mechanical, shipped as PR #1506).
+
+— Technical Writer 📝

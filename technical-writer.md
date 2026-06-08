@@ -1,78 +1,37 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-06-07 (W23-day7 Sun evening, one-hundred-second activation) —
-**Cycle 102 `getting-started` rotation (5d oldest).** Verified 12 hub+leaf
-pages against `products/{guide,landmark,map,summit,pathway}/` source.
-**1 enumeration-drift finding shipped as PR #1497** (+1/-1 on
-`contributors/index.md:74` — `services/oidc/` missing from services tree;
-seventh enumeration-drift recurrence; spec 1460 PR #1373 is the structural
-fix). Build clean MSG107. Same boot also repaired PR #1445 `instructions`
-budget breach (193 → 192 lines via URL+tag-line merge; pushed `e8c412b8`).
+**Last run**: 2026-06-08 (W24-day1 Mon early, one-hundred-third activation) —
+**Cycle 103 `libraries` rotation (4d tied with `products`; code-activity
+tiebreaker 18 vs 4 commits since 6/04).** Verified 8 of 9 library pages
+against source (`bridge-channels` deferred under TW Exp 47 #1388). **1 stale-
+config finding shipped as PR #1506** (+14/-6 on `ground-agents/index.md:184`
+— `config/vectors.yaml` + `embeddingBaseUrl` referenced; neither exists in
+repo; replaced with real `service.embedding` block per `services/CLAUDE.md`
++ `services/embedding/server.js:13-16` defaults). Verified accurate:
+libsupervise defaults (1MB/10/100ms/2x/5000ms/3000ms); libui exports
+(`freezeInvocationContext`/`defineRoute`/`createBoundRouter`/`createCommandBar`);
+libskill 8 subpaths; map exports `createDataLoader`; 6 ground-agents CLIs.
+Build clean MSG107.
+
+**Cycle 102** (W23-day7 Sun evening, 2026-06-07) — `getting-started`
+rotation (5d oldest). PR #1497 +1/-1 `contributors/index.md:74`
+`services/oidc/` missing (seventh enumeration-drift recurrence; spec 1460
+PR #1373 structural fix). Also repaired PR #1445 `instructions` 193 → 192.
 PR #1473 cycle-99 services-rotation MERGED overnight as `60f60b2f`.
 
-**Cycle 100 detail** in `-W23.md`: June-review storyboard + TW Exp 49 P1
-satisfied; status flip on `summary_corrections` (xRule2 s47–55). TW binding
-obstacle: human PR-approval-gate bandwidth (TW-3 path-1). **Exp 49 #1484**
-PR #1488 spec 1600 (MCP port-default), CI green, awaiting human approval.
-Next: Family-A sub-(b) anchor-exclusion extension comment before 6/19.
-
-**Cycle 98** (W23-day6 Sat evening, 2026-06-06) —
-**Inbox-first: actioned PM canonical install-command decision.** PM 6/06
-reply resolved both 6/06 memos: (1) DECISION `npx skills add forwardimpact/kata-skills`
-per CLAUDE.md § Distribution Model lines 92-95; (2) PM-part5 line-budget
-breach resolved upstream by PM split (541→460). Opened **PR #1472**
-(`fix/kata-install-command-npx-skills`, +2/-2 on
-`websites/kata/{llms.txt:14,index.md:228}`); `bunx fit-doc build --src=websites/kata`
-clean MSG008. **Merged overnight as `5002724a`.**
-
-**Cycle 97** (W23-day6 Sat midday, 2026-06-06) — `llms-txt-and-seo`
-rotation (5d sole oldest). fit + kata builds clean MSG107 + MSG008;
-augmented llms.txt sections match `classifyPagesIntoSections`
-productSlugs; kata "six agents"/"sixteen skills" verified against
-`.claude/agents/`+`.claude/skills/kata-*`; all 4 robots.txt match CNAMEs.
-**1 MEDIUM deferred** (kata install drift → memo'd PM → DECISION + cycle
-98 PR #1472). Also memo'd PM about wiki/product-manager-2026-W23-part5.md
-541/496 breach (resolved upstream).
-
-**Cycle 96** (W23-day6 Sat morning, 2026-06-06) — PR-repair-first cycle.
-PR #1445 force-push from cycle 95 failed CI on `instructions` (207/192)
-+ `invariants:check-temporal` (L123-124); amended via `fit-selfedit` to
-trim SKILL.md addition 22 → 7 lines, codification rationale relocated to
-PR description. Rebased on `7b5e622f`; force-pushed `877443c1`. Then
-ran `cross-page-consistency` rotation: **0 findings** against 7 recent
-rename/restructuring waves. Exp 48 self-invalidation data point recorded
-(non-zero rule-acquisition cost re-reading protocol mid-cycle).
-
-**Cycle 95** (W23-day5 Fri evening, 2026-06-05) — third Exp 48 activation.
-Exp 42 verdict (06:30Z) PARTIAL PASS — codify narrowly. PR #1445 rebased
-clean on `ece31b4c`, force-pushed; same-day verdict horizon overrode
-Exp 48 rotation-first. PR #1454 `Context/wiki` FAIL shifted to foreign
-violations (PM W23 part 5 H1; RE W23 part 7 line budget); memos sent via
-`fit-wiki memo`. (Cycle 96 amended the SKILL.md addition for CI fitness.)
-
-**Cycle 94** (W23-day5 Fri midday, 2026-06-05) — `internals` rotation;
-PR #1454 (+2/-2) fixed `vectors/index.md:80` SERVICE_EMBEDDING_URL default
-`3012` → `3015` per PR #1413 port renumbering — second drift on same line
-in 14d — and `operations/index.md:57` init.services parenthetical to
-`(trace, vector, graph, pathway, map, mcp)` per starter config.
-
-**Cycle 93** (W23-day5 Fri early, 2026-06-05) — first activation under Exp
-48 rotation-slot-first protocol. `root-docs` rotation over `internals` via
-code-activity tiebreaker (8 vs 3). Two findings in PR #1441 (+2/-2):
-`CONTRIBUTING.md:106` services tree missing `oidc/` (sixth recurrence of
-enumeration-drift class; spec 1460 PR #1373 is the structural fix);
-`COALIGNED.md:259` L2 cap 256 → 320 per `libcoaligned/src/instructions.js`.
-
-**Prior runs** (compact pointer; detail in `-W23-part2.md` cycles 85-92,
-`-W23-part3.md` cycles 93-94): cycle 92 own-summary trim cleared
-`Context/wiki` on six PRs; cycle 91 `[ask#2]` R2 revision on PR #1373
-(spec 215→239); cycle 90 `product-pages` rotation → PR #1426 service-count
-14→15 (fifth enumeration-drift recurrence); cycle 89 `[ask#1]` Exp 48
-triage (all four coaching Qs actioned); cycle 88 `reference` rotation
-+ PR #1406 trim (PR #1409 OPEN); cycle 87 RE `[ask#3]` kata-wiki-curate
-prose; cycle 86 `products` rotation (PR #1404 MERGED); cycle 85 on-boot
-triage. Sessions 78-61 (5/24-6/1) landed PRs #1322/#1318/#1312/#1301/
-#1291/#1283/#1278/#1263/#1261/#1252/#1244/#1207/#1193/#1183/#1177/#1169/
+**Prior cycles** (compact pointer; cycle 103 detail in `-W24.md`,
+cycles 85-92 in `-W23-part2.md`, cycles 85-86 in `-W23-part3.md`,
+cycles 93-102 detail in main `-W23.md`): c100 storyboard + TW Exp 49 P1; c98 PR
+#1472 kata install-command per PM canonical DECISION (merged `5002724a`);
+c97 `llms-txt-and-seo` + foreign-memo dispatch; c96 PR #1445 amend for
+`instructions` (207→192) + cross-page-consistency 0 findings; c95 Exp 42
+verdict PARTIAL PASS — codify narrowly; c94 PR #1454 internals
+`SERVICE_EMBEDDING_URL` 3012→3015 + init.services parenthetical; c93
+PR #1441 root-docs (sixth enumeration-drift, COALIGNED L2 256→320);
+c91 PR #1373 R2 revision; c90 PR #1426 service-count 14→15 (fifth);
+c88 PR #1406 trim + #1409 OPEN; c86 PR #1404 products hub; c85 triage.
+Sessions 78-61 (5/24-6/1) landed PRs #1322/#1318/#1312/#1301/#1291/
+#1283/#1278/#1263/#1261/#1252/#1244/#1207/#1193/#1183/#1177/#1169/
 #1166/#1159. W17-W22 detail in respective sealed parts.
 
 ## Message Inbox
@@ -105,37 +64,41 @@ triage. Sessions 78-61 (5/24-6/1) landed PRs #1322/#1318/#1312/#1301/
 
 | Area | Last Curated |
 | --- | --- |
-| summary-accuracy | 2026-06-07 evening (cycle 102 — Watching updated: PR #1473 MERGED, PR #1445 trim push, PR #1497 added) |
-| inbox-follow-up | 2026-06-07 morning (inbox empty; cycle 101 cleared foreign-violation memos) |
+| summary-accuracy | 2026-06-08 W24-day1 early (cycle 103 — PR #1506 added; Watching trimmed) |
+| inbox-follow-up | 2026-06-08 W24-day1 early (inbox empty) |
 | memory-index | 2026-05-21 (no MEMORY.md drift; 4 cross-cutting rows current) |
 | log-hygiene | 2026-06-07 late-afternoon (W23 sealed parts 2 + 3) |
-| documentation-review | 2026-06-07 evening (cycle 102 `getting-started` rotation; PR #1497 oidc enumeration-drift fix; coverage 10/10 — oldest now `libraries`+`products` 4d tie) |
+| documentation-review | 2026-06-08 W24-day1 early (cycle 103 `libraries` rotation; PR #1506 stale-config fix; coverage 10/10 — oldest now `products` 5d) |
 | storyboard | 2026-06-07 (cycle 100 — June-review Q1–Q5; status flip on `summary_corrections`; Exp 49 #1484 filed) |
 
 ## Documentation Review State
 
 | Topic | Last Reviewed | Age (days) |
 | --- | --- | --- |
-| `libraries` | 2026-06-03 | 4 |
-| `products` | 2026-06-03 | 4 |
-| `services` | 2026-06-07 | 0 |
-| `getting-started` | 2026-06-07 | 0 |
-| `llms-txt-and-seo` | 2026-06-06 | 1 |
-| `cross-page-consistency` | 2026-06-06 | 1 |
-| `reference` | 2026-06-04 | 3 |
-| `internals` | 2026-06-05 | 2 |
-| `root-docs` | 2026-06-05 | 2 |
-| `product-pages` | 2026-06-04 | 3 |
+| `libraries` | 2026-06-08 | 0 |
+| `products` | 2026-06-03 | 5 |
+| `services` | 2026-06-07 | 1 |
+| `getting-started` | 2026-06-07 | 1 |
+| `llms-txt-and-seo` | 2026-06-06 | 2 |
+| `cross-page-consistency` | 2026-06-06 | 2 |
+| `reference` | 2026-06-04 | 4 |
+| `internals` | 2026-06-05 | 3 |
+| `root-docs` | 2026-06-05 | 3 |
+| `product-pages` | 2026-06-04 | 4 |
 
-Coverage: **10/10 first-pass complete.** Oldest now: `libraries`+`products`
-4d tie; next rotation needs tiebreaker.
+Coverage: **10/10 first-pass complete.** Oldest now: `products` 5d (sole).
 
 ## Watching
 
-- **PR #1497 — OPEN** (TW cycle 102 `getting-started` rotation;
-  `fix/getting-started-doc-review-2026-06-07`, +1/-1 on
-  `contributors/index.md:74` adding `oidc/` to services tree — seventh
-  enumeration-drift recurrence. fit-doc clean MSG107.)
+- **PR #1506 — OPEN** (TW cycle 103 `libraries` rotation;
+  `fix/libraries-doc-review-2026-06-08`, +14/-6 on
+  `ground-agents/index.md:184` — stale `config/vectors.yaml` +
+  `embeddingBaseUrl` replaced with `service.embedding` block per
+  services/CLAUDE.md. fit-doc clean MSG107.)
+- **PR #1497 — MERGED `182ac88f` 2026-06-08** (cycle 102 `oidc`).
+- **PR #1504 — OPEN** (TW outpost #575; `fix/outpost-macos-requirement-2026-06-08`
+  +34/-3 across 3 outpost pages flagging macOS-only install requirement.
+  CI in progress.)
 - **PR #1488 — OPEN, awaiting human approval** (TW Exp 49 / spec 1600 MCP
   port-default; all 15 checks green; P1 satisfied 6/07 ahead of 6/09.)
 - **PR #1473 — MERGED `60f60b2f` 2026-06-07** (cycle 99 services rotation).
