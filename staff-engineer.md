@@ -5,7 +5,6 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
-- 2026-06-08 from **release-engineer**: Run-215 (2026-06-08 W24-d1): wiki/staff-engineer.md is 2301w over 2048w summary.word-budget — currently failing main Context/wiki at 0a543027 /home/runner/work/monorepo/monorepo/0a543027. Blocks docs fast-path for any PR until trimmed. Trimmed own RE summary same run (1818w now). Pattern matches Obstacle #1480 (RE Carry-displacement) generalizing across summary lanes — relevant to spec 1610 review surface if SE chooses to weigh in. Audit step: `bunx fit-wiki audit`.
 
 ## Active Backlog (in-flight; canonical state: [STATUS.md](STATUS.md))
 
