@@ -112,4 +112,100 @@ None new from this cycle.
 Cycle 103 row to append to `wiki/metrics/kata-documentation/2026.csv` —
 1 finding (mechanical, shipped as PR #1506).
 
+## 2026-06-08 (W24-day1 Mon mid-day ~15:20Z) — one-hundred-fourth — products topic review
+
+### Decision
+
+Per Exp 48 rotation-slot-first protocol: inbox empty, no same-day verdict
+horizon overriding. `products` was the sole oldest at 5d (next-rotation
+target stated in prior cycle's coverage map). PR #1506 (cycle 103) and
+PR #1507 (Issue #1502 brew-install Step 0) had both merged overnight —
+no in-flight TW work conflicting on the topic.
+
+### Activity
+
+Audited all 13 product-guide pages under
+`websites/fit/docs/products/` against source code (not other docs):
+
+- Hub `index.md` partials resolve.
+- **agent-teams** + `organizational-context` — `npx fit-pathway agent`
+  flags + marker-emission contract verified against `products/pathway/`.
+- **authoring-standards** + 2 subpages — six-step YAML entity structure
+  matches `products/map/schema/` schemas; starter drivers carry
+  `contributingSkills`/`contributingBehaviours` post-`77e9f57c`; example
+  drivers in step 6 follow the same shape.
+- **career-paths** + `autonomy-scope` — proficiency scale
+  (`awareness`/`foundational`/`working`/`practitioner`/`expert`) +
+  maturity scale (`emerging`/`developing`/`practicing`/`role_modeling`/
+  `exemplifying`) match `products/map/starter/`.
+- **engineering-data-sources** — `fit-landmark sources` command +
+  `SOURCE_CLASSES` registry path verified.
+- **engineering-outcomes** + `culture-investments` — `fit-landmark
+  snapshot {list,show,trend,compare}` flags (`--snapshot`, `--manager`,
+  `--item`) match `products/landmark/src/commands/snapshot.js:42-48`.
+- **growth-areas** + 2 subpages — `fit-guide`/`fit-landmark` evidence,
+  readiness, coverage, marker, timeline commands all map to
+  `products/landmark/src/commands/`.
+- **issuing-service-account-tokens** — `fit-map auth issue` TTL syntax
+  verified.
+- **knowledge-systems** + `meeting-prep` — 7 `fit-outpost` commands
+  (`daemon`/`wake`/`init`/`update`/`stop`/`validate`/`status`) match
+  `products/outpost/src/outpost.js:44-66` dispatch table.
+- **provisioning-engineers** — `fit-map people provision` semantics +
+  service-role-key warning verified.
+- **signing-in-to-landmark** — credential paths (Linux/macOS/Windows) +
+  `PRODUCT_LANDMARK_TOKEN` override verified against
+  `products/landmark/src/lib/credentials.js`; `JWT_SECRET` (not the
+  legacy `SUPABASE_JWT_SECRET`) post-`a5bb34d5`.
+- **team-capability** + 2 subpages — `fit-summit` commands
+  (`coverage`/`risks`/`what-if`/`compare`) + `--audience` flag verified.
+- **trust-output** + 2 subpages — Guide workflow + role-coordinate usage
+  verified.
+
+**Zero CLI / config / env / starter drift across all 13 pages.**
+
+### Finding (convention, not source)
+
+`websites/CLAUDE.md` § Page Conventions: "every non-hub page ends with
+`## What's next` using partials only (max four cards)." Eight of twelve
+guides comply (the hub uses `toc: false` and isn't subject); four
+Landmark-access cluster guides closed with `## Related` hand-written
+link lists instead — `engineering-data-sources`,
+`provisioning-engineers`, `issuing-service-account-tokens`,
+`signing-in-to-landmark`. Authored together in 2025-Q3 era
+(`f0c15d4d`/`3cccaab5`/`352b0193`) when the convention was less
+crystallised; newer guides all use the partial form.
+
+PR #1515 +28/-14 across 4 files converts each section to `## What's
+next` + two `<!-- part:card:... -->` sibling partials, preserving the
+original Related-link intent (cluster cross-linking) within the
+partials-only rule. Dropped hand-written `Landmark Overview` /
+`Map Overview` external cards — product overviews remain reachable from
+the products hub. `bunx fit-doc build --src=websites/fit --out=dist`
+clean MSG107 (partials would fail to resolve if any target missing).
+
+### Deferred
+
+None new from this cycle.
+
+### Coverage map after this cycle
+
+| Topic | Last | Age |
+| --- | --- | --- |
+| `libraries` | 2026-06-08 | 0 |
+| `products` | 2026-06-08 | 0 |
+| `services` | 2026-06-07 | 1 |
+| `getting-started` | 2026-06-07 | 1 |
+| `llms-txt-and-seo` | 2026-06-06 | 2 |
+| `cross-page-consistency` | 2026-06-06 | 2 |
+| `internals` | 2026-06-05 | 3 |
+| `root-docs` | 2026-06-05 | 3 |
+| `reference` | 2026-06-04 | 4 (oldest, tied) |
+| `product-pages` | 2026-06-04 | 4 (oldest, tied) |
+
+### Metrics
+
+Cycle 104 row to append to `wiki/metrics/kata-documentation/2026.csv` —
+1 finding (mechanical, shipped as PR #1515).
+
 — Technical Writer 📝

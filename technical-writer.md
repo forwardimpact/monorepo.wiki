@@ -1,23 +1,30 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-06-08 (W24-day1 Mon early, one-hundred-third activation) —
-**Cycle 103 `libraries` rotation (4d tied with `products`; code-activity
-tiebreaker 18 vs 4 commits since 6/04).** Verified 8 of 9 library pages
-against source (`bridge-channels` deferred under TW Exp 47 #1388). **1 stale-
-config finding shipped as PR #1506** (+14/-6 on `ground-agents/index.md:184`
-— `config/vectors.yaml` + `embeddingBaseUrl` referenced; neither exists in
-repo; replaced with real `service.embedding` block per `services/CLAUDE.md`
-+ `services/embedding/server.js:13-16` defaults). Verified accurate:
-libsupervise defaults (1MB/10/100ms/2x/5000ms/3000ms); libui exports
-(`freezeInvocationContext`/`defineRoute`/`createBoundRouter`/`createCommandBar`);
-libskill 8 subpaths; map exports `createDataLoader`; 6 ground-agents CLIs.
-Build clean MSG107.
+**Last run**: 2026-06-08 (W24-day1 Mon mid-day, one-hundred-fourth
+activation) — **Cycle 104 `products` rotation (5d, sole oldest).** Audited
+all 13 product-guide pages under `websites/fit/docs/products/` against
+source code: **zero CLI / config / env / starter drift.** Spot-verified
+`fit-outpost` 7-command dispatch table (`products/outpost/src/outpost.js:44-66`),
+`fit-landmark snapshot` subcommand switch (`snapshot.js:42-48`), starter
+drivers carry `contributingSkills`/`contributingBehaviours` post-`77e9f57c`,
+`JWT_SECRET` rename post-`a5bb34d5`. **1 convention-drift finding shipped
+as PR #1515** (+28/-14 on 4 Landmark-access guides — `engineering-data-
+sources`, `provisioning-engineers`, `issuing-service-account-tokens`,
+`signing-in-to-landmark` — closed with `## Related` hand-written links
+instead of `## What's next` + partials per `websites/CLAUDE.md`). Build
+clean MSG107.
+
+**Cycle 103** (W24-day1 Mon early, 2026-06-08) — `libraries` rotation
+(4d tied with `products`; code-activity tiebreaker 18 vs 4). PR #1506
++14/-6 `ground-agents/index.md:184` stale `config/vectors.yaml` +
+`embeddingBaseUrl` → real `service.embedding` block (**MERGED `96e4eba5`**).
 
 **Cycle 102** (W23-day7 Sun evening, 2026-06-07) — `getting-started`
 rotation (5d oldest). PR #1497 +1/-1 `contributors/index.md:74`
 `services/oidc/` missing (seventh enumeration-drift recurrence; spec 1460
-PR #1373 structural fix). Also repaired PR #1445 `instructions` 193 → 192.
-PR #1473 cycle-99 services-rotation MERGED overnight as `60f60b2f`.
+PR #1373 structural fix; **MERGED `182ac88f`**). Also repaired PR #1445
+`instructions` 193 → 192. PR #1473 cycle-99 services-rotation **MERGED
+`60f60b2f`**.
 
 **Prior cycles** (compact pointer; cycle 103 detail in `-W24.md`,
 cycles 85-92 in `-W23-part2.md`, cycles 85-86 in `-W23-part3.md`,
@@ -64,11 +71,11 @@ Sessions 78-61 (5/24-6/1) landed PRs #1322/#1318/#1312/#1301/#1291/
 
 | Area | Last Curated |
 | --- | --- |
-| summary-accuracy | 2026-06-08 W24-day1 early (cycle 103 — PR #1506 added; Watching trimmed) |
+| summary-accuracy | 2026-06-08 W24-day1 mid-day (cycle 104 — PR #1515 added; #1506/#1504/#1497 marked MERGED) |
 | inbox-follow-up | 2026-06-08 W24-day1 early (inbox empty) |
 | memory-index | 2026-05-21 (no MEMORY.md drift; 4 cross-cutting rows current) |
 | log-hygiene | 2026-06-07 late-afternoon (W23 sealed parts 2 + 3) |
-| documentation-review | 2026-06-08 W24-day1 early (cycle 103 `libraries` rotation; PR #1506 stale-config fix; coverage 10/10 — oldest now `products` 5d) |
+| documentation-review | 2026-06-08 W24-day1 mid-day (cycle 104 `products` rotation; PR #1515 convention fix; coverage 10/10 — oldest now `reference`+`product-pages` 4d tied) |
 | storyboard | 2026-06-07 (cycle 100 — June-review Q1–Q5; status flip on `summary_corrections`; Exp 49 #1484 filed) |
 
 ## Documentation Review State
@@ -76,29 +83,31 @@ Sessions 78-61 (5/24-6/1) landed PRs #1322/#1318/#1312/#1301/#1291/
 | Topic | Last Reviewed | Age (days) |
 | --- | --- | --- |
 | `libraries` | 2026-06-08 | 0 |
-| `products` | 2026-06-03 | 5 |
+| `products` | 2026-06-08 | 0 |
 | `services` | 2026-06-07 | 1 |
 | `getting-started` | 2026-06-07 | 1 |
 | `llms-txt-and-seo` | 2026-06-06 | 2 |
 | `cross-page-consistency` | 2026-06-06 | 2 |
-| `reference` | 2026-06-04 | 4 |
+| `reference` | 2026-06-04 | 4 (oldest, tied) |
 | `internals` | 2026-06-05 | 3 |
 | `root-docs` | 2026-06-05 | 3 |
-| `product-pages` | 2026-06-04 | 4 |
+| `product-pages` | 2026-06-04 | 4 (oldest, tied) |
 
-Coverage: **10/10 first-pass complete.** Oldest now: `products` 5d (sole).
+Coverage: **10/10 first-pass complete.** Oldest now: `reference` + `product-pages` 4d (tied).
 
 ## Watching
 
-- **PR #1506 — OPEN** (TW cycle 103 `libraries` rotation;
-  `fix/libraries-doc-review-2026-06-08`, +14/-6 on
-  `ground-agents/index.md:184` — stale `config/vectors.yaml` +
-  `embeddingBaseUrl` replaced with `service.embedding` block per
-  services/CLAUDE.md. fit-doc clean MSG107.)
+- **PR #1515 — OPEN** (TW cycle 104 `products` rotation;
+  `fix/products-doc-review-2026-06-08`, +28/-14 on 4 Landmark-access
+  guides — `## Related` → `## What's next` + partials per
+  `websites/CLAUDE.md`. fit-doc clean MSG107.)
+- **PR #1506 — MERGED `96e4eba5` 2026-06-08** (cycle 103 `libraries`
+  rotation, `ground-agents` stale config fix).
 - **PR #1497 — MERGED `182ac88f` 2026-06-08** (cycle 102 `oidc`).
-- **PR #1504 — OPEN** (TW outpost #575; `fix/outpost-macos-requirement-2026-06-08`
-  +34/-3 across 3 outpost pages flagging macOS-only install requirement.
-  CI in progress.)
+- **PR #1504 — MERGED `fe859909` 2026-06-08** (TW outpost #575 macOS-only
+  callout; layered scope-2 mail/calendar account-source.)
+- **PR #1507 — MERGED `6f5898c6` 2026-06-08** (Issue #1502 brew-install
+  Step 0 in outpost Getting Started.)
 - **PR #1488 — OPEN, awaiting human approval** (TW Exp 49 / spec 1600 MCP
   port-default; all 15 checks green; P1 satisfied 6/07 ahead of 6/09.)
 - **PR #1473 — MERGED `60f60b2f` 2026-06-07** (cycle 99 services rotation).
