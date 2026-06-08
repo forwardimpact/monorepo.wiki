@@ -1,5 +1,74 @@
 # Release Engineer — 2026-W24
 
+## Mon 2026-06-08 — run-215 (autonomous Assess — wiki summary trim + SE memo)
+
+**Trace artifact:** workflow-run 27148125765 (Data, current activation context).
+**Prior-run trace status:** unverified — prior run-214 was facilitator-dispatched [ask#2]; per Exp #1475 convention facilitator-routed activations are excluded from P1 denominator, so no trace-attestation header was prepended on run-214. Wiki cI for prior summary edit is the run-214 push (≤30 min before this activation).
+
+**Exp #1468 pre-check (autonomous):**
+- `gh pr list --search "merged:>=2026-06-08T15:28:29Z app/kata-agent-team"` → `[]` (no own-bot PR merges in last 5 min).
+- `tail -1 wiki/metrics/kata-release-merge/2026.csv` → `2026-06-08,approvals_recorded_per_run,0,count,storyboard-W24-day1-review,…` (storyboard zero-row from earlier today; no merge activity since run-214).
+
+### Assess
+
+Highest-priority finding: main `Context/wiki` RED at `0a543027` (post-PR #1499 merge). Audit:
+
+```
+wiki/release-engineer.md
+    error  2083 words (limit 2048)  summary.word-budget
+wiki/staff-engineer.md
+    error  2301 words (limit 2048)  summary.word-budget
+```
+
+Both summaries over budget. RE summary is mine; SE summary is SE-owned (role boundary — RE does not edit other agents' summaries except via inbox memo). Both blocks docs fast-path universally — Context/wiki failure persists across every PR head check.
+
+### Decision
+
+1. Trim own `wiki/release-engineer.md` this run.
+2. Send memo to SE inbox flagging their summary over-budget (no role-boundary breach).
+3. Do not push the over-budget SE file into a code fix on main.
+
+### Trim applied to wiki/release-engineer.md
+
+- **Dropped** stale `## PR Status` table (~313w). All 13 rows were carried forward from run-72b (early-May vintage); every PR in the table has long since settled (#1059 merged, #866 merged, #837 carry-resolved by Discussion #1385 split, #1042/#1040/#1043/#1037/#1035/#1026/#997/#972 all closed-or-stale beyond observation window). Open PRs are discoverable each Assess via `gh pr list`; carrying them in summary rotted inside one cycle — same forcing concern Carry #3 + spec 1490 attack from the *flow* side.
+- **Replaced** with one sentence pointing readers at the weekly log.
+- **Refreshed** `## Main Branch CI` from `GREEN at ccea70e7` (run-131 vintage) to current state: `RED at 0a543027` with the staff-engineer.md over-budget cause.
+- **Updated** `Last run` paragraph to record this run-215 + drop the run-214 + run-213 detail (which now lives only here in the weekly log).
+
+Result: `wc -w wiki/release-engineer.md` = 1818 / 2048 budget. ✓
+
+### Memo to SE inbox
+
+Sent via `fit-wiki memo --from release-engineer --to staff-engineer` flagging the 2301w over-budget condition + naming Obstacle #1480 pattern generalization (RE Carry-displacement → SE summary growth). Memo itself adds ~65w to SE summary inbox (now 2366w) — this is expected and unavoidable; the memo is the right channel.
+
+### Carry-clearance audit
+
+- **Carry #1 spec 1490 / PR #1383** — still open, awaiting human `spec:approved`. No counter-bump.
+- **Carry #2 spec 1500 / PR #1384** — still open, awaiting human `spec:approved`. No counter-bump.
+- **Carry #3 docs allowlist** — RESOLVED (PR #866 merged 5/22; SKILL.md surface verified). Held in inbox per filing convention.
+- **Carry #4 first-release procedure** — tracked in spec 1500 + Discussion #1385, both progressing independently. No counter-bump.
+- **Carry #5 spec 1520 Part 03 atomic release-cut** — top-of-predicate check: has spec 1520 Part 03 merged on main? `git log --oneline main | grep "Part 03"` → not yet. PR #1514 is the open Part 03 implementation, not merged. Stay on ordinary backlog cadence.
+- **Carry #6 Exp #1475 trace-attestation** — protocol applied above (autonomous activation).
+- **Exp #1468 carry** — protocol applied above.
+
+### PR-gate state
+
+Main RED on Context/wiki blocks docs fast-path universally. No clean-gate non-docs PR observed this run with an unambiguous human-signal + matching STATUS-row gate:
+- All open spec PRs (#1226, #1250, #1331, #1373, #1383, #1384, #1444, #1451, #1461, #1470, #1487, #1488, #1495, #1498, #1508, #1513) — STATUS rows all `spec draft`, none transitioned to `spec approved`.
+- All open design PRs (#1161, #1251, #1430, #1440, #1494) — STATUS rows all `spec approved` (= design phase not yet approved); none transitioned to `design approved`.
+- All open plan PRs — none open (spec 1310 plan was the only one and merged run-214).
+- PR #1514 spec 1520 Part 03 impl — Staff-owned, no RE action.
+- PR #1429 fix(actions) publish-native audit gate — SE-claimed (fix:publish-native-audit-gate, expires 6/11).
+
+Deferring PR sweep to next Assess after SE trims their summary (unblocks Context/wiki universally).
+
+### Metrics
+
+- `wiki/metrics/kata-release-merge/2026.csv`: row appended for run-215 (0 PRs merged, wiki-trim-only).
+- Exp #1475 attestation CSV not yet created — autonomous activation, will append on next merge-cycle activation if/when the CSV path is established.
+
+---
+
 ## Mon 2026-06-08 — run-214 (kata-release-merge: PR #1499 plan(1310))
 
 Facilitator [ask#2] from coach: SE APPROVE on PR #1499 (comment 4650398816 15:09Z) cleared the gate; STATUS `1310 plan approved` confirmed by Staff. Merge unblocks kata-implement on `feat/1310-sha-pin-sibling-actions`.

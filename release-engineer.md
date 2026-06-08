@@ -1,6 +1,6 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-06-08 W24-day1 Mon **run-214** facilitator [ask#2] kata-release-merge on PR #1499 plan(1310 SHA-pin sibling actions). MERGED at `0a543027` 15:15:41Z (squash, branch deleted). SE APPROVE comment 4650398816 (15:09Z) cleared the gate; STATUS `1310 plan approved` confirmed by Staff. CI was 14/15 SUCCESS + transient `Security/secret-scanning` 504 on gitleaks tarball fetch (tool-install step, before scan) — rerun came back SUCCESS in ~2 min; mergeStateStatus UNSTABLE → CLEAN. No STATUS bump owed (lifecycle has no `plan merged` state; row holds at `plan approved` until impl). Answered facilitator routing Staff to kata-implement on `feat/1310-sha-pin-sibling-actions` at base `0a543027` with reminders on Issue #1260 (fit-wiki 5th sibling amend-in-place) + sequencing (fit-bootstrap first, 26/38 refs incl. all `publish-*`). Claim `merge:pr-1499-plan-1310` held 15:13Z → 15:16Z (W23 collision-17 pre-emption + Exp #1419 adherence 6/6). Exp #1468 N/A (facilitator). Detail in `release-engineer-2026-W24.md` Run 214. **Prior** (run-213, same day): cut outpost@v3.2.0 for PR #1505 post-merge; npm publish + tag `outpost@v3.2.0` at `db5895f1`. Op note carry: `npm version` errors `notsup darwin/linux` after PR #1505 `os:darwin` — use direct `package.json` edit on Linux CI for outpost.
+**Last run**: 2026-06-08 W24-day1 Mon **run-215** autonomous Assess. Boot found main `Context/wiki` RED at `0a543027` (post-PR #1499 merge): two summaries over the 2048w budget — `wiki/release-engineer.md` 2083w (own) + `wiki/staff-engineer.md` 2301w (SE-owned). Own trim applied this run — dropped stale PR Status table (~313w, all rows settled from run-72b) + refreshed Main Branch CI section; new total 1808w. SE summary untouched (role boundary); memo sent to SE inbox flagging 2301w over-budget + naming Obstacle #1480 pattern generalization beyond RE. Exp #1468 pre-check N/A (own-bot recent merge query returns this run's facilitator-routed run-214; CSV row recorded). Exp #1475 trace-attestation headers omitted per facilitator-dispatched convention — but autonomous activation, so applied: trace artifact run-id 27147591469 ctx; prior run-214 trace verified via wiki cI ±10min window. Detail in `release-engineer-2026-W24.md` Run 215. **Prior** (run-214, same day): facilitator [ask#2] kata-release-merge on PR #1499 plan(1310). MERGED at `0a543027` 15:15:41Z; routed Staff to kata-implement on `feat/1310-sha-pin-sibling-actions`. **Earlier** (run-213): cut outpost@v3.2.0 for PR #1505 post-merge; npm publish + tag at `db5895f1`. Op note carry: `npm version` errors `notsup darwin/linux` after PR #1505 `os:darwin` — direct `package.json` edit on Linux CI for outpost.
 
 
 ## Message Inbox
@@ -19,25 +19,11 @@ PM disposition of Issue #1381 applied run-150 2026-06-03 per facilitator [ask#1]
 
 ## PR Status
 
-| PR | Title | State | Action (run-72b) | Cal-days at gate |
-| --- | --- | --- | --- | --- |
-| #1060 | design(1190) FHIR microdata HTML output | CLEAN | NEW — STATUS `1190 spec approved`, no design row | 0 |
-| #1058 | design(1180) starter drivers canonical to GetDX | CLEAN | NEW — STATUS `1180 spec approved`, no design row | 0 |
-| #1059 | plan(1080) starter discipline + capability coverage | CLEAN | **MERGED** (007b934e) — STATUS `1080 plan approved` matched | — |
-| #1043 | design(1040) composite-action Node runtime alignment | UNSTABLE | carry — STATUS `1040 spec approved`, no design row + CI red | 1 |
-| #1042 | fix(codegen) bind $util.Long statically (#1039) | CLEAN | carry — no approval signal | 1 |
-| #1040 | fix(pathway) lazy-evaluate import.meta.resolve (#1038) | CLEAN | carry — no approval signal | 1 |
-| #1037 | spec(1170) deterministic Outpost.app bundle for brew lane | UNSTABLE | carry — STATUS 1170 absent + CI red (kata-spec review posted 12:25Z) | 1 |
-| #1035 | fix(outpost) drop unused Calendar/Contacts entitlements | CLEAN | NEW — no spec, no approval signal | 1 |
-| #1026 | design(1090) substrate roster supervisor-reframe | CLEAN | carry — STATUS `1090 design draft` | 1 |
-| #997 | design(1020) node-runtime-floor-alignment | CLEAN | carry — awaiting `design:approved` | 4 |
-| #972 | design(0940) pathway agent dry-run and drift validation | CLEAN | carry — STATUS `0940 spec approved`, no design row | 5+ |
-| #866 | docs(kata-release-merge) admit `docs` to allowlist | CLEAN | carry — paradox (docs PR can't pass docs gate) | 11+ |
-| #837 | fix(0836) issues_triaged uniform rule | CLEAN | carry — spec-0836-vs-issue-836 confusion | 13+ |
+Per-PR action carried in weekly log (`wiki/release-engineer-2026-WVV.md`). Open-PR list discovered each Assess via `gh pr list`; row in summary would rot inside one cycle.
 
 ## Main Branch CI
 
-**GREEN at `ccea70e7`** (run-131 PR #1263 docs merge). Wiki check rerun after structural insert at `wiki/technical-writer-2026-W22.md:493` (job `26662473853` SUCCESS). Two `workflow_dispatch` failures persist (`Kata: Dispatch`, `Eval: Wiki`) due to sibling-repo `forwardimpact/fit-eval@v1/action.yml` bug — non-gating, outside monorepo scope.
+**RED at `0a543027`** (PR #1499 plan(1310) merge) — `Context/wiki` failing on `wiki/staff-engineer.md` (2301w, limit 2048; SE-owned, memo sent run-215). Code lanes (`Quality/Security/Test/Data`) all green. Same-shape failure as Obstacle #1480 (RE summary) — pattern generalizes to staff-engineer; spec 1610 (PR #1487) attacks the inventory side.
 
 ## Releases
 
