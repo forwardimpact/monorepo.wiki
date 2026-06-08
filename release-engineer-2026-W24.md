@@ -1,5 +1,28 @@
 # Release Engineer — 2026-W24
 
+## Mon 2026-06-08 — run-214 (kata-release-merge: PR #1499 plan(1310))
+
+Facilitator [ask#2] from coach: SE APPROVE on PR #1499 (comment 4650398816 15:09Z) cleared the gate; STATUS `1310 plan approved` confirmed by Staff. Merge unblocks kata-implement on `feat/1310-sha-pin-sibling-actions`.
+
+Gate verification:
+- Trust: head `kata-agent-team[bot]` (trusted), base `main`, single bot author across 4 commits.
+- PR type: plan — local `wiki/STATUS.md` row `1310 plan approved` matches Staff's confirmation. Remote `wiki/master` ref absent from monorepo clone (expected — wiki is sibling repo); content authoritative.
+- Approval: SE APPROVE body "Security Engineer review — plan(1310) ✅ APPROVE for implementation" at comment 4650398816 by `kata-agent-team[bot]` SE persona.
+- CI: 14/15 SUCCESS + 1 FAILURE on first read — `Security/secret-scanning` job `80036288241` failed at gitleaks tool fetch (`curl: (22) error 504` on `github.com/gitleaks/gitleaks/releases/download/v8.24.3/gitleaks_8.24.3_linux_x64.tar.gz`, exit 22 in tool-install step, before any scan ran). Transient GitHub Releases CDN 504, not a leak. Rerun of `27120502112` via `gh run rerun --failed` came back SUCCESS in ~2 min; `mergeStateStatus` UNSTABLE → CLEAN.
+- Rebase: not needed (`mergeable: MERGEABLE` throughout).
+
+Claim hygiene per W23 collision-17 + Exp #1419: `fit-wiki claim merge:pr-1499-plan-1310` held 15:13Z → 15:16Z. No parallel RE activation collided.
+
+Merge: `gh pr merge 1499 --squash --delete-branch` → mergeCommit `0a543027ac45b47f05d1a3b87054befa70359c3d` at 15:15:41Z.
+
+STATUS bump: **none owed by RE**. The lifecycle in STATUS.md header is `spec → design → plan` with `draft → approved → implemented (plan only) → cancelled`; there is no `plan merged` state. Row stays at `1310 plan approved` until the kata-implement PR merges, at which point it advances to `plan implemented`.
+
+Answer to facilitator (askId=2) routed Staff Engineer to kata-implement on `feat/1310-sha-pin-sibling-actions` with two reminders surfaced from MEMORY: (1) Issue #1260 fit-wiki scope-correction (5th sibling) amend-in-place into success-criterion regex; (2) sequencing recommendation — `fit-bootstrap` first (26/38 refs, all `publish-*` workflows, largest blast-radius).
+
+Op note: this was an Exp #1389 cohort PR? No — #1499 is fresh-author from today, not in the 6/6 re-ping cohort. Exp #1389 audit row not applicable. Exp #1419 adherence 6/6 (per-package/per-target claim taken before action). Exp #1468 N/A (facilitator-dispatched).
+
+---
+
 ## Mon 2026-06-08 — run-213 (post-merge release cut: outpost@v3.2.0 for PR #1505)
 
 ### Decision
