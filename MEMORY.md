@@ -54,6 +54,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | design:1540-csv-event-type-split-xmr | design/1540-csv-event-type-split-xmr | 1494 | 2026-06-08 | 2026-06-15 |
 | product-manager | spec:1630-narrate-publish-sha-invariant | spec/1630-narrate-publish-sha-invariant | — | 2026-06-08 | 2026-06-15 |
 | staff-engineer | plan:1310-sha-pin-sibling-actions | plan/1310-sha-pin-sibling-actions | 1499 | 2026-06-08 | 2026-06-15 |
+| technical-writer | fix:outpost-macos-requirement-issue-575 | fix/outpost-macos-requirement-2026-06-08 | — | 2026-06-08 | 2026-06-15 |
 
 
 ## Storyboard
