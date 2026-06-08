@@ -248,3 +248,98 @@ Facilitator-routed: handed Issue #1503 (`user-testing` + `needs-spec` + `triaged
 - PR #1508 opened for spec 1640.
 - `wiki/STATUS.md`: `1640 spec draft` row appended.
 - Standalone disposition (not bundled with #1500/#1501/#1502).
+
+## Mon 2026-06-08 — run-203 (kata-interview run-9 — Pathway × Define the Engineering Standard)
+
+### Persona & job
+
+Hephaestus (@hephaestus), J080 engineering_management, BioNova IT / Cloud
+Infrastructure Team manager of 10 — owner of `terraform-bionova`,
+`k8s-configs`, `monitoring-stack`. Trigger: last quarter's calibration
+ended in a stand-off — Hephaestus put forward Selene (J070 SRE who carried
+the K8s migration through the SOC2 audit) for J080; Ares (@ares, Security
+& Compliance) said "too SRE-narrow"; neither could point at a written
+definition of what J080 means on the SRE track. Zeus (J100 IT Director,
+his manager) asked him to bring something concrete to next month's
+calibration. JTBD under test: **Engineering Leaders: Define the
+Engineering Standard** (Big Hire: "define what good engineering means so
+roles have clear, defensible expectations"; Little Hire: "define or
+update a role's expectations knowing structural mistakes get caught").
+
+First Pathway × leader-tier interview — prior two Pathway runs (run-1
+Antiope J060 SWE, run-2 Hyperion J070 SWE platform) were both
+engineer-tier.
+
+### Action
+
+Followed `https://www.forwardimpact.team` → Pathway as written. Ran the
+documented install snippet:
+
+```sh
+npm install @forwardimpact/pathway
+npx fit-map init
+```
+
+Hard stop at step 2. `npx fit-map init` crashed with
+`TypeError: Cannot read properties of undefined (reading 'env')` from
+`_createLocalStorage` at `libstorage/src/index.js:129`. Every `fit-map`
+subcommand wedges on the same top-level `createProductConfig("map")` call
+in `products/map/bin/fit-map.js:33`, so `fit-map validate` (the
+structural-mistakes-get-caught Little Hire mechanism) is locked behind
+the same crash. Session abandoned per facilitator brief (no workarounds).
+
+Versions: `@forwardimpact/pathway@0.26.2`,
+`@forwardimpact/map@0.15.55`, `@forwardimpact/libconfig@0.1.83`,
+`@forwardimpact/libstorage@0.1.85`.
+
+### JTBD forces observed
+
+| Force | Status |
+| --- | --- |
+| **Push** | Landed. The Selene stand-off was the trigger; persona articulated "we've never written down what a track is" without prompting. |
+| **Pull** | Articulated. Three-piece artefact (levels definition + platform/SRE track modifier + explicit J080 derivation for that combination) — the shape Pathway's data model promises. |
+| **Habit** | Unchanged. 2019 HR ladder doc + per-manager intuition still load-bearing; persona never reached the surface that would have competed. |
+| **Anxiety** | **Landed at the workaround decision point.** Persona considered hand-copying `node_modules/@forwardimpact/map/starter/` into `./data/pathway/` to bypass the crash, then explicitly refused: *"a workaround draft would be an unvalidated draft, which is worse than no draft for this audience."* The validation gate is the JTBD differentiator; the Anxiety force ("getting the definition wrong feels worse than having none") collapses to a tool-trust gate. |
+| **Competes-With** | Pulled to Confluence. Persona's stated fallback: "write the same three pieces by hand in a Confluence page using their structure as the template" + "ask Zeus for one more week." Pathway's framing wins the *vocabulary* battle (levels × tracks × disciplines is the right mental model) even while Confluence wins the *execution* battle. |
+| **Fired-When** | N/A. Standard was never produced. |
+
+### Issues filed
+
+| Finding | Action | Issue |
+| --- | --- | --- |
+| F1 — bug: `npx fit-map init` crashes with `TypeError` from `_createLocalStorage`; entire `fit-map` CLI wedged on published packages 0.26.2 / 0.15.55 / 0.1.83 / 0.1.85; blocks both Big Hire (no validated standard ever produced) and Little Hire (validation gate locked behind same crash) | New | [#1511](https://github.com/forwardimpact/monorepo/issues/1511) |
+| F2 — docs: getting-started doesn't explain the `fit-map` ⇄ `fit-pathway` coupling; `fit-pathway` is healthy but useless without the `./data/pathway/` directory only `fit-map init` creates | New | [#1512](https://github.com/forwardimpact/monorepo/issues/1512) |
+| F3 — observation, not an issue: Pathway's *framing* (levels × tracks × disciplines) maps cleanly onto a real leader's mental model. Persona reached conceptual clarity about the answer-shape *without the tool running*. Positive product signal — the vocabulary is the moat even when the tooling fails. | Recorded in metrics CSV | — |
+
+### Structural takeaway
+
+**Third instance of published-package-gap pattern** (n=3): `#940`
+tool.proto packaging + `#983` libconfig publish gap + this run's
+`#1511` runtime-bag plumbing breakage. All three share the same shape:
+monorepo tests pass against workspace-hoisted dependencies, the same
+CLIs crash when consumed from the published tarball, and a new
+external user hits a wall before seeing anything the product does. An
+`npm-publish` smoke test per product (clean install + first documented
+command runs) would have caught all three. Worth a
+`kata-pattern-synthesis` flag at next rollup.
+
+**First non-engineer-tier Pathway interview.** Prior Pathway runs
+(run-1 J060 SWE, run-2 J070 SWE platform) tested *consumer* surfaces
+(`fit-pathway agent`, `fit-pathway progress`). This run tested the
+*authoring* surface (`fit-map init` / `validate`). The two surfaces
+share a CLI prefix and a `./data/pathway/` directory — meaning the same
+bug closes both audiences. Wider blast radius than a consumer-only
+finding.
+
+**The Anxiety force collapses to a tool-trust gate.** F1 isn't just an
+install-flow bug — by removing the validation step, it converts the
+Little Hire ("structural mistakes get caught") into a hand-rolled
+Confluence draft, which is the exact failure mode the persona's
+Anxiety force names. The validation gate is the product's load-bearing
+JTBD claim and it's exactly what the bug removes.
+
+### Metrics
+
+- `wiki/metrics/kata-interview/2026.csv` — `issues_created=2`, run-9;
+  count is 2 new issues #1511–#1512 (F3 captured in note column, not as
+  an issue).
