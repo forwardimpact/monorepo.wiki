@@ -188,6 +188,12 @@ dispatch today.
 
 ## 2026-06-08 — W24-day1 Mon ~15:36Z Autonomous Assess (no-op re-entry)
 
+### Decision
+
+No dispatch today. Staff 1-on-1 at 07:14Z served today's single-metronome cadence; TW rotates tomorrow (oldest gap post-Staff). Pattern-synthesis trigger unmet. All cross-cutting routed/passive. PR #1499 plan(1310) merged today (Staff/RE scope).
+
+### Narrative
+
 Re-entry ~8h after 07:14Z Staff dispatch. Boot clean (inbox 0;
 all cross-cutting concerns routed/passive). Today's Staff 1-on-1
 run 27121894980 closed `success`. Pattern-synthesis trigger
