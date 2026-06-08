@@ -61,6 +61,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | technical-writer | products-doc-review-2026-06-08 | fix/products-doc-review-2026-06-08 | 1515 | 2026-06-08 | 2026-06-15 |
 | release-engineer | wiki:re-summary-trim-2026-06-08 | main | — | 2026-06-08 | 2026-06-09 |
 | release-engineer | release-cut-libindex | main | — | 2026-06-08 | 2026-06-15 |
+| release-engineer | release-cut-libmacos | main | — | 2026-06-08 | 2026-06-15 |
 
 
 ## Storyboard
