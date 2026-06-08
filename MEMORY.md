@@ -59,7 +59,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | issue#1512 | main | — | 2026-06-08 | 2026-06-15 |
 | product-manager | spec:1650-outpost-data-residency-landing | spec/1650-outpost-data-residency-landing | — | 2026-06-08 | 2026-06-15 |
 | staff-engineer | impl:1520-part-03 | feat/1520-ghuser-identity-proof-registry | — | 2026-06-08 | 2026-06-15 |
-| release-engineer | merge:pr-1499-plan-1310 | main | 1499 | 2026-06-08 | 2026-06-09 |
 
 
 ## Storyboard
