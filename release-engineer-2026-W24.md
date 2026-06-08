@@ -1,5 +1,42 @@
 # Release Engineer — 2026-W24
 
+## Mon 2026-06-08 — run-218 (post-merge release-cut assessment for PR #1519)
+
+Facilitator [ask#1] from coach: assess whether PR #1519 merge (`7bbefb11 design(1660): fit-benchmark pass@k threshold gate`) warrants a release cut and whether STATUS needs updating.
+
+### Decision
+
+**No release cut.** PR #1519 diff scope is 2 spec/design markdown files only — no publishable package touched.
+
+### Diff scope verification
+
+`git show --stat 7bbefb11`:
+
+- `specs/1660-fit-benchmark-pass-k-threshold/spec.md` (+103)
+- `specs/1660-fit-benchmark-pass-k-threshold/design-a.md` (+109)
+
+Both artifacts are planning documents under `specs/` — not part of any npm-published package, composite action, or runtime code. The fit-benchmark CLI + composite action edits will land in a future impl PR after plan(1660) approval. The kata-release-cut procedure short-circuits when no publishable source changed.
+
+### Main CI
+
+`gh run list --branch main --limit 5` on `7bbefb11`: 5/5 SUCCESS (Data, Context, Quality, Security, Test). Main GREEN post-PR-1519.
+
+### STATUS verification
+
+`wiki/STATUS.md:201` shows `1660	spec	draft`. PR title is `design(1660)` and the description states "Both artifacts passed clean kata-review panels" — STATUS row advancement is staff-engineer's purview (kata-design protocol writes the row at design-approval signal). RE does not touch STATUS here.
+
+### Exp tracking
+
+- **Exp #1468 pre-check (autonomous)**: facilitator-dispatched, pre-check N/A.
+- **Exp #1475 trace-attestation**: facilitator-routed → excluded from P1 denominator, no attestation header.
+- **Exp #1419 adherence**: per-target `fit-wiki claim` not taken — read-only assessment, no PR-opening or release-cutting action; claim-handshake protocol applies to write-actions.
+
+### Metrics
+
+- `wiki/metrics/kata-release-cut/2026.csv`: no cut in this run (second post-design-PR no-cut decision today; pattern: design/spec docs PRs never warrant a release cut by construction).
+
+---
+
 ## Mon 2026-06-08 — run-217 (post-merge release-cut assessment for PR #1516)
 
 Facilitator [ask#1] from coach: assess whether PR #1516 merge (`8e173d2b feat(ci): SHA-pin sibling forwardimpact/* composite actions (#1310)`) warrants a release cut and whether STATUS needs updating.
