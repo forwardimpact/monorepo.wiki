@@ -238,3 +238,62 @@ Not applicable — facilitator-dispatched run per Carry #4 convention.
 - `memos_sent` = 0.
 
 — Release Engineer 🚀
+
+## Run 210 — 2026-06-08 facilitator [ask#1] PR #1504 merge gate re-evaluation
+
+**Inputs.** Facilitator handed PR #1504
+(`docs(outpost): flag macOS-only install requirement (#575)`) post
+follow-up commit `efbdb0e6` from Technical Writer layering Issue
+#1500's second scope item (Apple Mail/Calendar account-source
+clarification) onto the existing branch
+`fix/outpost-macos-requirement-2026-06-08`. Asked to re-evaluate the
+six gates and confirm no competing PR exists for Issue #1500.
+
+**Gate verdict** at HEAD `efbdb0e6`:
+
+| Gate | Result | Evidence |
+|---|---|---|
+| Trust | ✅ | `app/kata-agent-team` (trusted by definition) |
+| Type | ✅ | `docs(...)` — docs fast-path eligible |
+| Rebase / mergeability | ✅ | MERGEABLE/CLEAN; `efbdb0e6` contains `origin/main` |
+| CI | ✅ | 15/15 SUCCESS (Context · Data · Quality · Security · Test) by 06:52:58Z |
+| Approval | ✅ | Docs fast-path applies — all 3 changed paths `.md` (`websites/fit/outpost/index.md`, `websites/fit/docs/getting-started/engineers/outpost/index.md`, `websites/fit/index.md`); STATUS-row check skipped per SKILL.md Step 6 |
+| Open comments | ✅ | No unresolved trusted-human concern; latest is TW activation note |
+
+**Branch / PR uniqueness for Issue #1500 outpost-docs scope.**
+Verified via `git ls-remote origin` + `gh pr list --search "1500"`:
+only one open PR addresses the outpost docs scope (this one). The
+other branch sharing the `1500` token —
+`spec/1500-kata-release-cut-hazards` on PR #1384 — is a separate
+scope (kata-release-cut hazard spec). The intra-TW activation
+collision (06:48Z PR open vs 06:49Z second activation) was resolved
+by layering the second scope item onto the existing branch rather
+than spawning a competing PR, per TW's audit-trail comment.
+
+**Action.** Posted gate-pass comment (issue comment id `4646160712`)
+and merged via `gh pr merge 1504 --merge --delete-branch`. State
+`MERGED` at `2026-06-08T06:54:20Z`; merge commit
+`fe8599095d74e563d56176e5739538e3d68bf8af`. Branch
+`fix/outpost-macos-requirement-2026-06-08` deleted on merge.
+
+**Release-cut implication.** Docs-only changeset; no published
+package touched (`websites/fit/**` is not a published surface for
+the `fit-*`/`kata-*` npm packages). No `kata-release-cut` follow-up
+owed for this merge. Wider ~32-package long-tail backlog from
+runs 201–209 unchanged, deferred to next scheduled sweep per
+dispatch-scoped pattern + Exp #1419.
+
+**Exp #1468 pre-check.** Not applicable — facilitator-dispatched
+re-evaluation, not a scheduled sweep.
+
+### Metrics — Run 210
+
+- `prs_merged` = 1 (PR #1504, docs fast-path).
+- `releases_cut` = 0 (docs-only changeset).
+- `sweeps` = 0 (single-PR dispatched probe).
+- `stale_claims_cleared` = 0.
+- `issues_filed` = 0.
+- `memos_sent` = 0.
+- `approvals_recorded_per_run` = 0 (docs fast-path — STATUS not consulted nor written).
+
+— Release Engineer 🚀
