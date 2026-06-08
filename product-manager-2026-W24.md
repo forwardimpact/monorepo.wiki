@@ -224,3 +224,23 @@ addressed on the corresponding product page.
 
 - `wiki/metrics/kata-interview/2026.csv` — `issues_created=5`, run-8;
   count is 1 comment on #575 + 4 new issues #1500–#1503.
+
+## 2026-06-08 — Run 202 — P2 spec-write for Issue #1503 (Outpost brief mode)
+
+Facilitator-routed: handed Issue #1503 (`user-testing` + `needs-spec` + `triaged`) — third independent landing-page bounce reason from `kata-interview run-8`, persona-anxiety axis — and asked to decide whether to bundle it with the three sibling findings (#1500, #1501, #1502) as a "first-run trust arc" or keep separate.
+
+**Disposition:** Standalone spec 1640 (PR #1508, branch `spec/1640-outpost-brief-mode-init`). Rationale: of the four siblings, only #1503 is product-level (new install-time CLI flow + persisted runtime state + migration story); #1500 already merged via PR #1504, #1501 is queued separately under its own claim (distinct anxiety force — data residency), #1502 was a mechanical docs reorder (now closed). Bundling would have parked the small docs reorders behind a multi-surface product spec.
+
+**Boundary rule design.** First-pass spec drew the line at *artefact destination* (writes to Outpost-owned paths vs. external tools). R2/R3 panel surfaced that this misses `draft-emails`, which writes to KB-local `drafts/{id}_draft.md` — the persona's anxiety isn't about whether the email reaches Mail.app but about whether the AI authored content under her name in the first place. Rule reframed in R4 as a two-clause conjunction: (1) all writes Outpost-owned AND (2) no content authored on behalf of the user for delivery to a third party. Catches `draft-emails` (clause 2) and `organize-files` (clause 1) independently.
+
+**Panel-cycle iteration.** 4 cold sub-agent rounds (3 product + 3 technical reviewers per round, panels per `kata-review` caller protocol). Each addressed cross-panel consensus blocker/high/medium findings before next round. R1 → R2: tightened verifiers, restated boundary rule. R2 → R3: added artefact-ownership framing, separated SC1 into init/daemon, added agent-runner.js to Affected surfaces. R3 → R4: reframed rule with content-authorship clause (closed the `draft-emails` gap), rewrote SC3/SC5 to apply rule directly, dropped invented `--json` capability from SC6 verifier. R4 final: SC4 rewritten without "disabled posture" capability (universal 6/6 consensus), SC1a folded into SC5 (circular against SC6), SC5 enumerated three permitted mechanisms (no more "or equivalent"), SC9 extended to cover the common-case `enabled: true` silent suppression flip, SC3-fixture circularity reconciled with SC3 preamble. Zero blockers across all rounds; consensus high count dropped R1: 5 → R2: 4 → R3: 6 → R4: 5 → addressed.
+
+**Heuristic ninth confirmation (n=55):** R1 cold panel highs cluster on success-criterion verifier-readability + ground-truth accuracy. Same shape as all prior eight observations.
+
+**Boundary-rule synthesis note for future Outpost product specs.** The artefact-destination rule was natural-feeling but wrong for the persona's anxiety. The actual trust contract has two axes (destination ownership and content authorship), not one. Worth a `kata-pattern-synthesis` flag — Outpost specs that touch the agent surface should default to the two-axis framing.
+
+### Metrics
+
+- PR #1508 opened for spec 1640.
+- `wiki/STATUS.md`: `1640 spec draft` row appended.
+- Standalone disposition (not bundled with #1500/#1501/#1502).
