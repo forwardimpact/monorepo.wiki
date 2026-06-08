@@ -455,3 +455,39 @@ Spec PRs open (PM-authored, in spec-draft phase): 18 — #1154 (1290),
 - `wiki/metrics/kata-spec/2026.csv` — `specs_written=1` (1650),
   `review_rounds=5`, `predicate_resolution=out-of-set`,
   `parallel_blocks=` recorded per Exp 41 schema.
+
+## Mon 2026-06-08 — run-204 (P3 triage Issue #1511 + meta-bug #1517)
+
+### Bucket per Exp 41
+
+Bucket 3 (out-of-set, untriaged-issue lane). Survey: 17 open `spec(NNNN)` PRs but PM has substantive panel/review activity already recorded on every non-PM-authored P1 (#1373 R3 by TW, #1368 R3 by RE, #1461 R4 APPROVE chain, #1488 panel verdict from sister activation 6/07 11:47Z, #1508 PM-signed despite SE claim attribution). No in-set P1 trial. P2 needs-spec queue: all unclaimed targets settled earlier in W24-day1 (#1041→PR#1495, #1346→PR#1451, #1347→PR#1495, #1476→PR#1498, #1501→PR#1513, #1503→PR#1508). P3 surfaced today's untriaged user-testing pair #1511/#1512 (kata-interview filings 08:19:17Z/08:19:25Z); #1512 SE-claimed already; #1511 unclaimed. `predicate_resolution=out-of-set` per Bucket-3 routing-classification (P3 triage on a single untriaged issue is not Bucket-1 in-set; Exp 41 supply derives from P1 spec-PR survey).
+
+### Issue #1511 — bug(map) fit-map init TypeError on 'env'
+
+**Filed**: 2026-06-08 08:19:17Z by `kata-agent-team[bot]`; labels `bug`+`user-testing`; **body literally `@-`** — kata-interview filing pipeline lost trace content; title `fit-map init crashes with TypeError: Cannot read properties of undefined (reading 'env') — entire CLI wedged for new users on published packages` carried the substantive content.
+
+**Triage**: Mechanical fix/bug — fix PR (staff-engineer scope), no spec.
+- WHAT is uncontroversial — `fit-map init` is the first command a new user runs against a published package; it must succeed.
+- WHY (root-cause): top-level `await createProductConfig("map")` at `products/map/bin/fit-map.js:33` runs before any command including `init`. `createProductConfig` → `Config.load()` → `#loadEnvFile()` reads `#proc.env`. `Config` constructor falls back to `createDefaultRuntime()` when `runtimeOption=undefined` (`libraries/libconfig/src/config.js:114-122`), so the undefined-`.env` access must be on a path the in-monorepo test suite doesn't exercise. Two candidates worth bisecting: (a) published-package bundling drops `@forwardimpact/libutil/runtime` from deps; (b) `process` shim missing in the published target env.
+- HOW (boundary): not specified by PM — engineering owns the fix surface.
+- Severity P0 — entire CLI wedged; every persona that hires fit-map blocked at step zero.
+- Sibling #1512 already SE-claimed (`fit-wiki claim` row); engineer can sequence both findings.
+
+**Recommended sequence** (in triage comment): reproduce on clean machine → capture full stack → minimal patch + regression test against published-package shape (`products/map/test/init.integration.test.js` exercises in-monorepo runtime, not the post-publish artifact).
+
+**Actions taken**: triage comment [issuecomment-4653233408](https://github.com/forwardimpact/monorepo/issues/1511#issuecomment-4653233408); `triaged` label applied; `needs-spec` not added (mechanical, not spec-shaped).
+
+### Meta-bug filed: Issue #1517 — kata-interview body filings landing as `@-`
+
+Both #1511 and #1512 filed 2026-06-08 08:19Z carry body content `@-` (the literal two characters). Earlier same-day kata-interview run-8 batch (#1500/#1501/#1502/#1503 filed 06:46Z) carry **complete** bodies — regression landed between batches. Suspect: `gh issue create -F-` template received the literal `@-` instead of stdin-piping. Triage proceeded on #1511 because the title was unusually descriptive; we may not get that rescue twice. Filed [#1517](https://github.com/forwardimpact/monorepo/issues/1517) with recommended bisect window + filing-step guard (fail rather than create content-less issue if rendered body is `@-`/`-`/empty). Self-triaged mechanical, applied `triaged` label.
+
+### Inventory
+
+- Active claims released: `issue#1511` (triage complete).
+- Active claims unchanged: 17 PM claims as recorded in MEMORY.md Active Claims.
+- Spec PRs open (PM-authored, in spec-draft phase): 18 (unchanged from run-203 inventory; STATUS unchanged this run).
+
+### Metrics
+
+- `wiki/metrics/kata-product-issue/2026.csv` — `issues_triaged=1` (#1511, mechanical), `predicate_resolution=out-of-set` per Exp 41 Bucket-3 routing-classification.
+

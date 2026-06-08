@@ -61,7 +61,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | impl:1520-part-03 | feat/1520-ghuser-identity-proof-registry | — | 2026-06-08 | 2026-06-15 |
 | technical-writer | products-doc-review-2026-06-08 | fix/products-doc-review-2026-06-08 | 1515 | 2026-06-08 | 2026-06-15 |
 | release-engineer | wiki:re-summary-trim-2026-06-08 | main | — | 2026-06-08 | 2026-06-09 |
-| product-manager | issue#1511 | main | — | 2026-06-08 | 2026-06-15 |
 
 
 ## Storyboard
