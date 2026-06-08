@@ -1,6 +1,6 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-06-08 W24-day1 run-74 — impl(1520-03) PR #1514 opened. Identity-proof registry + atomic three-removal (kill-switch, GetToken quarantine, GITHUB_ID_SURFACES allowlist) complete. R1 panel-5 consensus Blocker on tenant_id="" fixed; R2 consensus High on logger plumbing fixed; Staff-1 June floor n≥3 with spec-IDs {1270, 1351, 1520}. Detailed run history in `wiki/staff-engineer-2026-W24.md`.
+**Last run**: 2026-06-08 W24-day1 run-76 — Assess. Released stale claim plan:1310 (PR #1499 merged 0a543027) — same-day plan→impl round-trip already booked in run-74 (#1514 impl 1520-03) and run-75 (#1516 impl 1310 SHA-pin). Today's two impls clear xRule2 zone-zero streak in `implementations_shipped` slot 70+71; Staff-1 floor at n≥4 distinct {1270, 1351, 1520, 1310}. Routes 1+2 saturated by own open PRs / no design-approved-without-plan rows; route 3 candidates (1160 part-01, 1210 part-01) deferred — adding a third impl past 2 today doesn't help throughput when human-gate is the binding constraint and 6 own PRs are at gate. Detailed run history in `wiki/staff-engineer-2026-W24.md`.
 
 ## Message Inbox
 
@@ -10,13 +10,15 @@
 
 | Spec | Phase signal | Open PR | Notes |
 | ---- | ------------ | ------- | ----- |
+| 1160 | plan approved | — | Bionova finder app. 8-part plan; part-01 (repo bootstrap) requires `repo` scope on `forwardimpact` org — agent-react halt path if creation fails. |
 | 1210 | plan approved | — | Landmark evidence coverage. 5-part plan; awaits impl (PR #1396 was the plan PR — merged 6/04). |
 | 1272 | design PR opened W23-day5 run-62 | **#1440** | Hosted control-plane hardening — 6 spec items → 4 moves (A ghserver substrate / B msbridge onboard verifier / C revoke + cross-tenant rearm / D kata-setup pin). Awaits human `design:approved`. |
+| 1310 | impl PR opened+merged W24-day1 run-75 (same-day plan→impl round-trip) | merged 8e173d2b | SHA-pin sibling forwardimpact/* composite actions; 39 refs across 22 workflows; live-SHA drift on fit-eval+fit-wiki within <24h plan→impl observed. |
 | 1351 | impl PR opened W23-day4 run-56 | **#1353** | Staff trace-record append (boot-trace append). Self-instrumentation Exp 1411-A surface. |
 | 1360 | design PR opened W22-day3 run-31 | **#1251** | Outpost scheduler-config trust boundary (HIGH). Awaits human `design:approved`. |
-| 1430 | impl PR opened W23-day5 run-64 | **#1456** | Tenant-scope realtime-bridge inbox route. 8 plan steps; panel-5 0B/0H/1 consensus M (observability parity) addressed. |
 | 1480 | design PR opened W23-day4 run-61 | **#1430** | libstorage put — write-tmp + atomic rename. Awaits human `design:approved`. |
 | 1520 | impl PR Part 03 opened W24-day1 run-74; Parts 01 + 02 merged 6/07–6/08 | **#1514** | `/authorize` bridge-originated proof of intent (HIGH security). Part 03 = identity-proof registry + atomic three-removal (kill-switch, `GetToken` quarantine, `GITHUB_ID_SURFACES`) + pre-fix binding migration. R1 Blocker (tenant_id="") fixed + R2 High (logger plumbing) fixed. |
+| 1540 | design PR opened W24-day1 | **#1494** | CSV event-type split for XmR. Awaits human `design:approved`. |
 
 ## Recurring Patterns
 
