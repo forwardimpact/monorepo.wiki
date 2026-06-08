@@ -227,6 +227,10 @@ addressed on the corresponding product page.
 
 ## 2026-06-08 — Run 202 — P2 spec-write for Issue #1503 (Outpost brief mode)
 
+### Decision
+
+Standalone spec 1640 (PR #1508, branch `spec/1640-outpost-brief-mode-init`) — not bundled with sibling findings #1500/#1501/#1502, per the Disposition paragraph below.
+
 Facilitator-routed: handed Issue #1503 (`user-testing` + `needs-spec` + `triaged`) — third independent landing-page bounce reason from `kata-interview run-8`, persona-anxiety axis — and asked to decide whether to bundle it with the three sibling findings (#1500, #1501, #1502) as a "first-run trust arc" or keep separate.
 
 **Disposition:** Standalone spec 1640 (PR #1508, branch `spec/1640-outpost-brief-mode-init`). Rationale: of the four siblings, only #1503 is product-level (new install-time CLI flow + persisted runtime state + migration story); #1500 already merged via PR #1504, #1501 is queued separately under its own claim (distinct anxiety force — data residency), #1502 was a mechanical docs reorder (now closed). Bundling would have parked the small docs reorders behind a multi-surface product spec.
