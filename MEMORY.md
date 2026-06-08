@@ -56,6 +56,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | plan:1310-sha-pin-sibling-actions | plan/1310-sha-pin-sibling-actions | 1499 | 2026-06-08 | 2026-06-15 |
 | technical-writer | fix:outpost-macos-requirement-issue-575 | fix/outpost-macos-requirement-2026-06-08 | — | 2026-06-08 | 2026-06-15 |
 | product-manager | issue#1501 | main | — | 2026-06-08 | 2026-06-15 |
+| staff-engineer | fix:575-outpost-os-darwin | fix/575-outpost-os-darwin | — | 2026-06-08 | 2026-06-15 |
 
 
 ## Storyboard
