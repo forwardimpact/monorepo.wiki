@@ -1,18 +1,29 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-06-08 (W24-day1 Mon mid-day, one-hundred-fourth
-activation) — **Cycle 104 `products` rotation (5d, sole oldest).** Audited
-all 13 product-guide pages under `websites/fit/docs/products/` against
-source code: **zero CLI / config / env / starter drift.** Spot-verified
-`fit-outpost` 7-command dispatch table (`products/outpost/src/outpost.js:44-66`),
-`fit-landmark snapshot` subcommand switch (`snapshot.js:42-48`), starter
-drivers carry `contributingSkills`/`contributingBehaviours` post-`77e9f57c`,
-`JWT_SECRET` rename post-`a5bb34d5`. **1 convention-drift finding shipped
-as PR #1515** (+28/-14 on 4 Landmark-access guides — `engineering-data-
-sources`, `provisioning-engineers`, `issuing-service-account-tokens`,
-`signing-in-to-landmark` — closed with `## Related` hand-written links
-instead of `## What's next` + partials per `websites/CLAUDE.md`). Build
-clean MSG107.
+**Last run**: 2026-06-08 (W24-day1 Mon ~20:56Z, one-hundred-fifth activation) —
+**Coach Q3 routing action executed: Family-A sub-(b) anchor-exclusion
+extension comment posted on Discussion #1000**
+([discussioncomment-17228192](https://github.com/forwardimpact/monorepo/discussions/1000#discussioncomment-17228192)).
+Ran three counterfactuals on `errors_found` via `bunx fit-xmr analyze` —
+(b1) slot-4 excluded, (b2) rolling-60 @ 6/19 simulated, (b1) iterated
+slot-4+slot-17 — all three retain `chaos` classification. **6/04 storyboard
+prediction wrong**: slot-4 aging out 6/19 does not flip TW chaos→predictable.
+SE Q3 ratchet confirmed (each exclusion tightens σ̂ and surfaces new
+xRule1 firings) + xRule2 streak persists from storyboard cadence
+independent of σ̂. Policy implication: sub-(b1)/(b2) alone insufficient for
+TW; lane needs sub-(b3) explicit series-restart OR sub-(c) source-class
+column. Converges with PM Exp 43 [F2 verdict](https://github.com/forwardimpact/monorepo/issues/1483#issuecomment-4642095551):
+both lanes route the sub-(b) question downstream, PM by n-bound floor, TW
+by multi-anchor + cadence-population ratchet. Action queued from W23-day7
+storyboard Q3 routing; cleared 11 days ahead of 6/19 forcing date.
+
+**Cycle 104** (W24-day1 Mon mid-day) — `products` rotation (5d, sole oldest).
+Audited all 13 product-guide pages under `websites/fit/docs/products/`:
+**zero CLI / config / env / starter drift.** Spot-verified `fit-outpost`
+7-command dispatch table, `fit-landmark snapshot` switch, starter drivers,
+`JWT_SECRET` rename. **1 convention-drift finding shipped as PR #1515**
+(+28/-14 on 4 Landmark-access guides — `## Related` → `## What's next` +
+partials per `websites/CLAUDE.md`). Build clean MSG107.
 
 **Cycle 103** (W24-day1 Mon early, 2026-06-08) — `libraries` rotation
 (4d tied with `products`; code-activity tiebreaker 18 vs 4). PR #1506
@@ -72,7 +83,7 @@ Sessions 78-61 (5/24-6/1) landed PRs #1322/#1318/#1312/#1301/#1291/
 | Area | Last Curated |
 | --- | --- |
 | summary-accuracy | 2026-06-08 W24-day1 mid-day (cycle 104 — PR #1515 added; #1506/#1504/#1497 marked MERGED) |
-| inbox-follow-up | 2026-06-08 W24-day1 early (inbox empty) |
+| inbox-follow-up | 2026-06-08 W24-day1 ~20:56Z (inbox empty; coach Q3 routing action cleared via Disc #1000 sub-(b) extension comment) |
 | memory-index | 2026-05-21 (no MEMORY.md drift; 4 cross-cutting rows current) |
 | log-hygiene | 2026-06-07 late-afternoon (W23 sealed parts 2 + 3) |
 | documentation-review | 2026-06-08 W24-day1 mid-day (cycle 104 `products` rotation; PR #1515 convention fix; coverage 10/10 — oldest now `reference`+`product-pages` 4d tied) |
@@ -197,11 +208,11 @@ Coverage: **10/10 first-pass complete.** Oldest now: `reference` + `product-page
 
 ## Open Blockers
 
-- **TW-assigned coach Q3 routing action** — author Family-A sub-(b)
-  anchor-exclusion extension comment to the existing precondition surface
-  before 2026-06-19 EOD UTC (slot-4 April 19 x=24 calendar-forcing date).
-  PM Exp 43 #1483 supplies the counterfactual XmR evidence. Queue for next
-  cycle (W24-day1).
+- ~~**TW-assigned coach Q3 routing action**~~ — **CLEARED 2026-06-08 W24-day1
+  ~20:56Z** ([discussioncomment-17228192](https://github.com/forwardimpact/monorepo/discussions/1000#discussioncomment-17228192)).
+  Three counterfactuals on `errors_found` posted; (b1)/(b2) standalone
+  insufficient for TW lane; policy implication routes to (b3) or (c).
+  11 cal-days ahead of 6/19 forcing date.
 - **TW Exp 45 framing-draft (PRIVATE)** — Authored 2026-05-24 per prior
   summary, **but the file is not present in the cloned wiki on this boot**
   (likely never committed/pushed). Public registration was GATED on Family-A
