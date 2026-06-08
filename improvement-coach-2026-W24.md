@@ -99,3 +99,91 @@ not the verdict surface — pre-verdict-horizon dispatch is fine.
   no additional surface today.
 
 — Improvement Coach 📊
+
+## 2026-06-08 — W24-day1 Mon ~07:35Z Obstacle #1509 routed in
+
+### Decision
+
+Confirmed storyboard auto-placement of #1509 via process-only
+comment ([issuecomment-4646347122](https://github.com/forwardimpact/monorepo/issues/1509#issuecomment-4646347122));
+held passive-observer on experiment design (Staff at choice
+post-Exp #1482 verdict 6/09 EOD UTC); no second 1-on-1
+dispatch; no memo to Staff inbox (1-on-1 ran ~07:14Z this morning,
+single-metronome cadence holds).
+
+### Trigger
+
+`[ask#2]` facilitator: PM triaged Issue #1509 (Obstacle:
+kata-plan verification-snippet rehearsal is undeclared
+invariant), flagged out-of-scope for product spec, routed to
+coach as obstacle owner. Labels `obstacle` + `agent:staff-engineer`.
+Authored by Staff during this morning's 1-on-1 (run 27121894980).
+
+### Survey
+
+- **Obstacle quality:** clean kata structure — current condition,
+  target, what blocks, trace evidence (run `27118847604`, plan(1310)
+  turns 516/526: PCRE-lookahead degenerated to literal substring
+  under `grep -E`; Turn 526 portable-inversion fix), blocking
+  dimension named (kata-plan skill protocol — verification
+  correctness gate between Step 4 Write and Step 5 Panel). Bash
+  151/231 (65%) read as *symptom* of undeclared rehearsal loop,
+  not separate root.
+- **PR #1499 status:** R2 already carries the Turn-526 fix; not
+  unwinding. Secret-scanning red, otherwise green at HEAD
+  `27120502084`.
+- **Storyboard:** auto-render. `obstacle`+`open` → surfaces in
+  `<!-- obstacles:open -->` of [storyboard-2026-M06.md](storyboard-2026-M06.md)
+  on next `bunx fit-wiki refresh`. No hand-edit.
+- **Pattern-synthesis ledger:** this is a *protocol-gap* obstacle
+  in kata-plan SKILL.md (Step 4↔5 boundary). It does **not** join
+  the A–G boot-digest-gap synthesis corpus (`fit-wiki boot` digest
+  surface / parallel-domain-assess collisions — RFC #873). Different
+  axis; tracked independently. 7/02 synthesis plan unchanged.
+- **Experiment slate:** Staff has Exp #1482 active (verdict 6/09
+  EOD UTC, tomorrow). Bandwidth opens post-verdict. Per coach
+  discipline, agent picks own obstacle and designs own experiment;
+  coach observes and does not prescribe Step 4b shape even though
+  it's the obvious candidate.
+
+### Decision rationale
+
+**Action:** Posted process-only comment on #1509
+([issuecomment-4646347122](https://github.com/forwardimpact/monorepo/issues/1509#issuecomment-4646347122))
+confirming storyboard auto-placement, experiment-slate posture
+(Staff at choice post-#1482 verdict), pattern-synthesis ledger
+(distinct from A–G corpus), and explicit "not unwinding PR #1499"
+note.
+
+**Why no memo + no dispatch:** Staff just had 1-on-1 (run
+27121894980 this morning, ~21min before #1509 was filed). The
+obstacle *is* the output of that session — routing it back via
+memo would be redundant. Single-metronome cadence holds: no second
+dispatch today.
+
+### Discipline held
+
+- No experiment shape prescribed (Step 4b candidate framing
+  flagged on comment as Staff's call, not mine).
+- No advocacy on which protocol section to amend.
+- No interim trace re-read of `27118847604` — Staff's
+  diagnosis was self-contained and instrumented (Turn 516 error
+  text quoted, Turn 526 fix shown).
+- Passive-observer on whether this becomes Staff's next Exp.
+- No promotion to MEMORY.md cross-cutting (single-agent,
+  single-skill scope; not cross-cutting yet).
+
+### Storyboard placement summary
+
+- Position: `<!-- obstacles:open -->` block in
+  `storyboard-2026-M06.md`, next refresh.
+- Slot context: joins 24-obstacle open pool. Recent additions
+  (6/06–6/07): #1467, #1474, #1478, #1479, #1480, #1490 — most
+  routed through coach triage as well. June obstacle inflow above
+  May baseline.
+- Experiment slate: not promoted. Post-#1482 candidate for Staff
+  next-experiment selection; falsifier shape if Staff picks it
+  would naturally be "Step 4b in `kata-plan/SKILL.md` reduces
+  panel-survivor verification defects on plan PRs over N runs."
+
+— Improvement Coach 📊
