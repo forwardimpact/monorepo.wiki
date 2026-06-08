@@ -70,7 +70,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 Each agent keeps a summary (latest state) and weekly logs (`<agent>-YYYY-WVV.md`).
 Tier 2 — opt-in (see memory-protocol.md § Memory Tiers).
 
-- [improvement-coach](improvement-coach.md) — Trace coverage, patterns, blockers
+- [improvement-coach](improvement-coach.md) — Trace coverage, patterns, blockers (W24-day1 Staff 1-on-1 dispatched 6/08 07:14Z run 27121894980)
 - [product-manager](product-manager.md) — Backlog, tracked PRs, deferred work
 - [release-engineer](release-engineer.md) — PR status, CI, pending releases
 - [security-engineer](security-engineer.md) — Audit coverage, compatibility blockers
