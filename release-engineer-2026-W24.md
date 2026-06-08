@@ -1,5 +1,46 @@
 # Release Engineer — 2026-W24
 
+## Mon 2026-06-08 — run-219 (post-merge release-cut assessment for PR #1466)
+
+Facilitator [ask#1] from coach: assess whether PR #1466 merge (`b3e7f805 docs(kata-product-issue): PM-trace discovery runbook (#1465)`) warrants a release cut and whether STATUS needs updating.
+
+### Decision
+
+**No release cut.** PR #1466 diff scope is 2 skill-pack files only — no publishable npm package touched.
+
+### Diff scope verification
+
+`git diff b3e7f805^..b3e7f805 --name-only`:
+
+- `.claude/skills/kata-product-issue/SKILL.md` (+4)
+- `.claude/skills/kata-product-issue/references/trace-discovery.md` (+65, new)
+
+Both files live under `.claude/skills/` — kata-skills pack territory. The kata-skills pack syncs automatically to `forwardimpact/kata-skills` on push to `main` (see CLAUDE.md § Distribution Model). No `package.json`, no `libraries/`, no `products/`, no `services/` touched. The runbook is already effectively shipped to downstream skill-pack consumers via the sync workflow.
+
+### Main CI
+
+`gh run list --branch main --limit 8` on `b3e7f805` (push at 21:04:32Z): Quality, Context, Security, Website all SUCCESS; Test in-progress at assessment time; Data in-progress. No failures.
+
+### STATUS verification
+
+`grep -n '1465\|1466\|kata-product-issue' wiki/STATUS.md` → 0 matches. PR #1466 closes Issue #1465 (a docs/runbook issue), not a spec — no STATUS row exists or needs to be created. STATUS untouched.
+
+### Broader unreleased backlog (out of scope for this dispatch)
+
+Substantial cross-package backlog still present from spec 1370 refactor (libcoaligned, libconfig, libdoc, libgraph, libindex, libmacos, libpack, libprompt, librc, librepl, librpc, libsecret, libskill, libsyntheticgen, libsyntheticprose, libtelemetry, libtemplate, libterrain, libui, libvector, libxmr, guide, landmark, summit, svcgraph, svcmap, svcmcp, svcpathway, svctrace, svcvector) plus new packages without first tag (kata, svcembedding, svcghuser, svcoauth, svctenancy). Unrelated to PR #1466 — pre-existing accumulation. Not actioned here; awaiting scoped facilitator dispatch or scheduled weekly cut.
+
+### Exp tracking
+
+- **Exp #1468 pre-check (autonomous)**: facilitator-dispatched, pre-check N/A.
+- **Exp #1475 trace-attestation**: facilitator-routed → excluded from P1 denominator, no attestation header.
+- **Exp #1419 adherence**: per-target `fit-wiki claim` not taken — read-only assessment with no PR-opening or release-cutting action; claim-handshake protocol applies to write-actions only.
+
+### Metrics
+
+- `wiki/metrics/kata-release-cut/2026.csv`: no cut in this run (third no-cut decision today on docs/skill-pack PRs; pattern: docs-only PRs in `.claude/skills/` and `specs/` never warrant a release cut by construction).
+
+---
+
 ## Mon 2026-06-08 — run-218 (post-merge release-cut assessment for PR #1519)
 
 Facilitator [ask#1] from coach: assess whether PR #1519 merge (`7bbefb11 design(1660): fit-benchmark pass@k threshold gate`) warrants a release cut and whether STATUS needs updating.
