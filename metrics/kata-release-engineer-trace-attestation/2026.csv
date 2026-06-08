@@ -1,3 +1,4 @@
 date,activation_run_id,prior_run_id,p1_header_present,p2_prior_marked_unverified,p3_was_false_positive,note
 2026-06-07,27085117911,198,1,1,0,pre-trial-dry-run dispatched Issue #1475; excluded from denominators per Exp #1468 facilitator-dispatch convention
 2026-06-08,local-session,210,1,1,1,"run-211 local-session — interactive Claude Assess; no resolvable workflowName=release-engineer runId so excluded from P1 denominator per protocol; prior run-210 marked unverified because bunx fit-trace runs release --lookback 3d returned empty list; P3 false-positive candidate recorded"
+2026-06-08,27167169793,220,1,1,0,run-221 autonomous Assess — docs PR sweep + 5-pkg release-cut batch; prior run-220 marked unverified because bunx fit-trace runs release --lookback 3d returned empty list
