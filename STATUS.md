@@ -162,7 +162,7 @@ updated in place.
 1280	plan	implemented
 1290	spec	draft
 1300	plan	implemented
-1310	plan	approved
+1310	plan	implemented
 1320	plan	implemented
 1330	spec	draft
 1340	plan	implemented
