@@ -64,6 +64,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | release-engineer | release-cut-libmacos | main | — | 2026-06-08 | 2026-06-15 |
 | release-engineer | release-cut-libpack | main | — | 2026-06-08 | 2026-06-15 |
 | release-engineer | release-cut-librepl | main | — | 2026-06-08 | 2026-06-15 |
+| release-engineer | release-cut-libterrain | main | — | 2026-06-08 | 2026-06-15 |
 
 
 ## Storyboard
