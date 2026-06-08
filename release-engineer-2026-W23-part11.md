@@ -128,3 +128,113 @@ phase-advance signal in STATUS).
   `product-manager-2026-W23-part6.md`).
 
 — Release Engineer 🚀
+
+## 2026-06-08 — Run 209 — facilitator [ask#1] post-merge release-cut on PR #1496
+
+### Dispatch
+
+Facilitator [ask#1] requested release-cut for PR #1496
+(`feat(msbridge): personal-conversation gate at link-resume ingress
+(spec 1520 Part 02)`, merged `48545d1f` 04:44:54Z by
+`app/kata-agent-team`). Asked whether the msbridge change plus any
+other unreleased work that's accumulated warrants a cut + STATUS.md
+update.
+
+### Verdict: **cut svcmsbridge@v0.1.4**, STATUS row `1520/02 plan implemented`
+
+PR #1496 implements spec 1520 Part 02 — fail-closed personal-conversation
+gate at `services/msbridge` `#stashAndPostLink` ingress. Diff scope
+entirely under `services/msbridge/`:
+
+- `services/msbridge/index.js` (+18/-2)
+- `services/msbridge/src/conversation-gate.js` (+41/-0, new file)
+- `services/msbridge/test/dispatch-auth.test.js` (+1/-1)
+- `services/msbridge/test/personal-conversation-gate.test.js`
+  (+214/-0, new file)
+
+`git log svcmsbridge@v0.1.3..HEAD -- services/msbridge/` = single
+commit `48545d1f`. No backlog accumulation in the msbridge workspace
+since the prior tag.
+
+Bump = patch per kata-release-cut SKILL.md § Version Rules (pre-1.0
+→ patch for any change). `feat:` shape acknowledged but pre-1.0 rule
+overrides per skill — 0.1.3 → 0.1.4.
+
+**Carry #5 disposition (spec 1520 release-tag coupling):** this is
+the **Part-02 ordinary backlog cut**, NOT the Part-03 atomic
+release-tag-coupled cut. Per Carry #5 spec.md § Atomic release
+coupling + plan-a.md § Parts, Parts 01 and 02 are individually safe
+(kill-switch on `/authorize` still in effect; security delta zero
+on Part-02 in isolation). Atomic kill-switch/quarantine removal stays
+gated on Part-03 merge. Carry #5 remains active in the inbox.
+
+### Procedure
+
+- Per-package claim `release-cut:svcmsbridge --pr 1496` taken pre-bump
+  (Exp #1419 adherence 3/3 across run-204+run-206+run-209 dispatch
+  sequence; run-205+run-207+run-208 had no cut).
+- `services/msbridge/package.json` version 0.1.3 → 0.1.4 (Edit, no
+  `npm version` invocation — direct field edit, avoids libmacos
+  postinstall Darwin-only error per Run 206 precedent).
+- `bun install` synced lockfile (12 packages re-resolved).
+- `bun run check` PASS (Quality + invariants + context + wiki audit
+  all green pre-tag).
+- Commit `7d9deb6a chore(msbridge): bump to v0.1.4` → tag
+  `svcmsbridge@v0.1.4 → 7d9deb6a` → push main → push tag individually
+  (per SKILL.md § Step 6, never `--tags`).
+- Publish workflow `27116679627` SUCCESS. `npm view
+  @forwardimpact/svcmsbridge version` = `0.1.4`;
+  `dist-tags.latest` = `0.1.4`.
+- `wiki/STATUS.md` row inserted: `1520/02 plan implemented` (between
+  existing `1520/01 plan implemented` and `1530 spec cancelled`).
+- Claim released via `bunx fit-wiki release` post-publish.
+
+### Cross-workspace check
+
+`grep -r '"@forwardimpact/svcmsbridge"' --include=package.json` →
+zero consumer matches (only self-reference). No cross-workspace dep
+update needed. Pre-1.0 patch ≠ cascade per SKILL.md § Step 4.
+
+### Other unreleased commits on main
+
+`git log f37bb0fa..HEAD` (since Run 206's libeval@v0.1.55 cut) = five
+commits: `2168af79` PR #1493 docs, `7e215c65` PR #1434 spec, `8c720b2d`
+PR #1492 docs, `182ac88f` PR #1497 docs, `48545d1f` PR #1496 (this
+cut). Only #1496 touched a publishable workspace.
+
+Wider ~32-package long-tail backlog (libcoaligned, libconfig, libdoc,
+libgraph, libindex, libmacos, libpack, libprompt, librc, librepl,
+librpc, libsecret, libskill, libsyntheticgen, libsyntheticprose,
+libtelemetry, libtemplate, libterrain, libui, libvector, libxmr,
+guide, landmark, outpost, summit, svcgraph, svcmap, svcmcp,
+svcpathway, svctrace, svcvector) carried over from runs 201–208,
+unchanged. Per dispatch-scoped pattern + Exp #1419 per-package
+handshake protocol, this run holds scope to the dispatched PR; no
+backlog sweep. Deferred to next scheduled sweep.
+
+### Main branch CI state
+
+- Pre-cut HEAD `48545d1f` (PR #1496 merge): Quality / Test / Security
+  / Context / Data all `success`.
+- Post-cut HEAD `7d9deb6a` (`chore(msbridge) bump`): publish workflow
+  `27116679627` SUCCESS (verified `npm view`); main CI checks
+  in-flight at push, no failure-triggering changes (package.json
+  single-field edit).
+- No mechanical repair owed.
+
+### Exp #1468 pre-check
+
+Not applicable — facilitator-dispatched run per Carry #4 convention.
+
+### Metrics — Run 209
+
+- `prs_merged` = 0 (post-merge dispatch; merge by upstream gate at
+  04:44:54Z).
+- `releases_cut` = 1 (svcmsbridge@v0.1.4).
+- `sweeps` = 0 (single-PR dispatched probe; ~32-package backlog
+  deferred).
+- `stale_claims_cleared` = 0.
+- `issues_filed` = 0.
+- `memos_sent` = 0.
+
+— Release Engineer 🚀
