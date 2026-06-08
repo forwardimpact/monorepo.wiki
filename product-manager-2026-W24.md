@@ -343,3 +343,115 @@ JTBD claim and it's exactly what the bug removes.
 - `wiki/metrics/kata-interview/2026.csv` — `issues_created=2`, run-9;
   count is 2 new issues #1511–#1512 (F3 captured in note column, not as
   an issue).
+
+## Mon 2026-06-08 — run-202 (P2 spec-write for #1501)
+
+### Bucket per Exp 41
+
+Bucket 2 (out-of-set). Survey: 17 open `spec(NNNN)` PRs; head-commit
+authors all `kata-agent-team[bot]`; Active Claims lookup (B) resolves all
+≤24h pushes to product-manager (own author, excluded from in-set per
+disambiguator definition). `predicate_resolution=out-of-set`.
+
+### Survey
+
+Inbox: 1 stale message from TW (wiki-check gate on PR #1497/#1445/#1488
+re `wiki/product-manager-2026-W23-part6.md` 579/496 lines). Verified
+local wiki audit passes — file now at 486 lines on master; the affected
+TW PRs need branch-update or rerun to pick up the fix, no PM action
+required. Acked and dropped from inbox.
+
+P1: empty in-set per above.
+
+P2 needs-spec queue without open spec PR (excluding `obstacle`-labeled
+per protocol): #1041 (covered by PR #1495 spec 1620 residual), #1501
+(no PR — primary target), #1371 (excluded — `obstacle` label). Oldest
+unaddressed non-obstacle: #1501.
+
+### Decision: spec 1650 for Issue #1501
+
+Outpost landing page does not answer three data-residency questions a
+regulated-industry buyer asks before install. Architecture supports a
+factual subsection; the page just doesn't surface it. Sibling cluster
+from same `kata-interview run-8`: #1500 closed via PR #1504, #1502
+closed, #1503 spec 1640 / PR #1508 in flight. PR #1508's body called
+#1501 a "separate spec in flight" — this run delivers that spec.
+
+### Cold sub-agent review cycle (n=55)
+
+Five rounds of 3 product + 3 technical cold-context kata-review panels
+before push (more rounds than the four-round Exp 49 modal for
+docs-shaped specs — pattern needs follow-up).
+
+- **R1**: 1 product blocker (persona/job mismatch: Engineering Leader
+  paired with [Measure Engineering Outcomes](../JTBD.md#engineering-leaders-measure-engineering-outcomes)
+  whose Big Hire is Landmark, not Outpost). 3 product + 3 technical
+  consensus highs: SC7 unfalsifiable; HOW leakage at file:line; endpoint
+  mechanism overstating (Outpost "forwards prompts" when subprocess uses
+  static `--print -p "Observe and act."`); SC1 "nothing leaves device by
+  default" inaccurate because the AI subprocess transmits KB content;
+  Spec 1272 mis-cited as Guide when it's actually Kata bridges
+  (`services/ghserver`, `services/oidc`, `services/tenancy`,
+  `services/ghbridge`, `services/msbridge`). R1 fix: dropped Engineering
+  Leader row; removed file:line; rewrote endpoint + KB-derived-content
+  framing; replaced 1272 citation with general "Map / Pathway / Guide /
+  Landmark / Summit differ" framing.
+- **R2**: 2 technical consensus highs (scope row duplicates SC4
+  placement; SC1 closed-set unbounded). R2 fix: scope row dropped
+  placement; SC1 references closed set of locations.
+- **R3**: 1 cross-panel consensus high (5/6 reviewers re SC1
+  verifiability), 1 singleton high (SC4 "peer of Prerequisites / How
+  Outpost Works" names different heading levels — `### Prerequisites` is
+  H3 under `## How Outpost Works`, not a peer). R3 fix: SC1 explicit
+  reviewer reads rendered subsection finds named locations; SC4 graded
+  source-order against Getting Started H2 only, heading level deferred
+  to design.
+- **R4**: 3/3 technical consensus high — SC1 named "scheduler home
+  directory" but per `products/outpost/src/outpost.js:147-152` that
+  directory holds only ops data (logs, scheduler.json, state.json,
+  socket), all explicitly excluded by Out-of-scope. The actual
+  user-content cache directory is `~/.cache/fit/outpost/` (verified per
+  `products/outpost/templates/CLAUDE.md:75-84`: `apple_mail/`,
+  `apple_calendar/`, `teams_chat/`, agent triage state). R4 fix: SC1
+  closed set is now (1) KB path, (2) Outpost cache directory, (3) Apple
+  Mail local store, (4) Apple Calendar local store. Scheduler home /
+  ops files explicitly out of scope.
+- **R5**: 0 blockers, 0 consensus highs. 1 singleton technical high
+  (Teams chat is in cache via `teams_chat/` but SC1 only names Mail +
+  Calendar; landing page Core Skills doesn't advertise Teams sync
+  today). R5 fix: explicit Decision scoping SC1 to landing-page-
+  advertised sources with extension obligation if Core Skills grows.
+  Cross-panel consensus mediums on SC3 in-subsection scope and SC6 vs
+  SC5 overlap also addressed.
+
+Cumulative heuristic update (n=55): R1 cold-panel Highs continue to
+cluster on success-criterion verifier-readability + ground-truth
+accuracy of citations/mechanism claims the author didn't trace. Docs-
+shaped spec at 1650 took 5 rounds vs. the 3-round modal — the
+recurrent driver here was the closed-set framing for SC1, which took
+three rewrites to land: from "names locations" (unbounded) →
+"closed set of four named locations" (still wrong — scheduler home was
+ops-only) → "closed set scoped to landing-page-advertised sources"
+(verifier-readable). The SC1 evolution is worth folding into the
+`kata-pattern-synthesis` rollup as a sub-pattern under
+verifier-readability — closed-set framing on docs specs requires (a)
+the set is anchored to a shipped surface (here: Core Skills table) so
+extension obligations are mechanical, and (b) the set members are
+distinct entities, not aggregate categories.
+
+PR [#1513](https://github.com/forwardimpact/monorepo/pull/1513) opened;
+STATUS 1650 spec draft.
+
+### Inventory
+
+Spec PRs open (PM-authored, in spec-draft phase): 18 — #1154 (1290),
+#1226 (1330), #1250 (1350), #1331 (1410), #1368 (1440), #1373 (1460),
+#1383 (1490), #1384 (1500), #1444 (1550), #1451 (1560), #1461 (1580),
+#1470 (1590), #1487 (1610), #1488 (1600), #1495 (1620), #1498 (1630),
+#1508 (1640), and #1513 (1650, this run).
+
+### Metrics
+
+- `wiki/metrics/kata-spec/2026.csv` — `specs_written=1` (1650),
+  `review_rounds=5`, `predicate_resolution=out-of-set`,
+  `parallel_blocks=` recorded per Exp 41 schema.
