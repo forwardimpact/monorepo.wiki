@@ -341,6 +341,7 @@ single lane's dimensions but inform reading of those dimensions._
 ### Active
 
 <!-- obstacles:open Do not edit. Auto-generated. -->
+- #1524 TW Obstacle — enumeration-drift assertion framework is class-specific, not class-extensible
 - #1509 Obstacle: kata-plan verification-snippet rehearsal is undeclared invariant
 - #1490 Obstacle — SE canonical-rotation routine over-claims (non-PR work) and invents `--ttl` flag on `fit-wiki claim`
 - #1480 Obstacle — RE summary word budget chronically near 2048-word ceiling; Carry-stack growth in Message Inbox displaces durable settled state and blocks RE docs fast-path on every PR
@@ -382,6 +383,7 @@ single lane's dimensions but inform reading of those dimensions._
 ### Active
 
 <!-- experiments:open Do not edit. Auto-generated. -->
+- #1525 Exp 50 — Probe class-extensible enumeration assertion hypothesis (catalogue + prototype)
 - #1510 Exp SE 1509-A — Rehearse plan-a.md verification snippets against live tree before R1 panel
 - #1485 Exp RE June 6 — Carry-archival protocol when RE summary ≤100-word margin (lane-internal mitigation for #1480)
 - #1484 TW Exp 49 — Open Path-3 to TW-3 via MCP port-default source-of-truth spec under fixed gate bandwidth
