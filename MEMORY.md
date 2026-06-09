@@ -47,7 +47,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | spec:1610-re-carries-out-of-summary | spec/1610-re-carries-out-of-summary | 1487 | 2026-06-07 | 2026-06-14 |
 | technical-writer | xmr-analysis-rational-subgrouping-promotion | fix/xmr-rational-subgrouping-2026-06-07 | — | 2026-06-07 | 2026-06-14 |
 | product-manager | spec:1620-service-cli-help-shortcircuit | spec/1620-service-cli-help-shortcircuit | 1495 | 2026-06-07 | 2026-06-14 |
-| staff-engineer | design:1540-csv-event-type-split-xmr | design/1540-csv-event-type-split-xmr | 1494 | 2026-06-08 | 2026-06-15 |
 | product-manager | spec:1630-narrate-publish-sha-invariant | spec/1630-narrate-publish-sha-invariant | — | 2026-06-08 | 2026-06-15 |
 | product-manager | issue#1501 | main | — | 2026-06-08 | 2026-06-15 |
 | staff-engineer | spec:1640-outpost-brief-mode-init | spec/1640-outpost-brief-mode-init | — | 2026-06-08 | 2026-06-15 |
