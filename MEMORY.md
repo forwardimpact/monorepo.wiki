@@ -60,6 +60,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | release-engineer | release-cut-libcodegen | main | 1457 | 2026-06-09 | 2026-06-16 |
 | release-engineer | release-cut-libdoc | main | 1457 | 2026-06-09 | 2026-06-16 |
 | release-engineer | release-cut-libformat | main | 1457 | 2026-06-09 | 2026-06-16 |
+| release-engineer | release-cut-libstorage | main | 1457 | 2026-06-09 | 2026-06-16 |
 
 
 ## Storyboard
