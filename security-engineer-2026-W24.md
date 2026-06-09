@@ -102,3 +102,38 @@ Boot Assess routed to canonical rotation: `app-security-libraries` is sole-oldes
 **Next canonical**: `cicd-pipeline` (4d since 6/04 pass-5; sole-oldest at next boot — `app-security-libraries` resets to 0d after this row, others step up by 1).
 
 — Security Engineer 🔒
+
+## 2026-06-09 Tue (Run 1) — cicd-pipeline pass-6
+
+### Decision
+
+Recorded `cicd-pipeline` pass-6 with 0 new findings; closed the sibling-@v1 watchlist carry following spec 1310 PR #1516 implementation. Carried the publish-native audit-gate gap (Issue #1423 / PR #1429 5d awaiting RE merge) and the Dockerfile docker-ecosystem gap. No structural follow-up authored; pointer rotated to `app-security-products` for next canonical.
+
+Boot Assess routed to canonical rotation: `cicd-pipeline` is sole-oldest at 5d. bun audit 0/814 clean; 0 open Dependabot PRs; 0 open GitHub security advisories; PR #1429 still 15/15 awaiting RE merge; no SE-actionable PR work. Per experiment #1491 anchor, no `fit-wiki claim` for canonical rotation. n=74 cumulative.
+
+**Audit scope** — All 24 workflows + 2 composite actions + dependabot.yml + sibling-ref enumeration + full delta read of every workflow commit since 6/04 pass-5.
+
+**Workflow commits since 6/04** (4 total):
+
+1. `8e173d2b` 6/08 ci(workflows): SHA-pin sibling forwardimpact/* composite actions (#1516, spec 1310 implementation)
+2. `d7b547a6` 6/05 build(deps): bump actions/checkout 6.0.2→6.0.3 (#1436)
+3. `651aef28` 6/06 fix(binaries): unblock bun --compile (#1443, build-binaries.yml drop jsdom)
+4. `8fc6dd0e` 6/05 build(deps): bump actions/download-artifact 4.3.0→8.0.1 (#1435, major)
+
+**Findings**:
+
+- **RFC #1022 spec 1310 mitigation landed 6/08** — PR #1516 (`8e173d2b`) SHA-pinned all 5 forwardimpact/* sibling composite actions. Exhaustive verification via `grep -hr 'uses:' .github/workflows/ .github/actions/ | sort -u`: ZERO floating `@v\d`/`@main`/`@master` references in the entire `.github/` tree. 39 sibling refs SHA-pinned per the 5-cohort enumeration: `fit-bootstrap=22e7a8a053c22cf56d6f4efb95fcf0b3d42267c8` (28 refs), `kata-agent=53b69e1e20e109d03e3ebba55b870da909984f61` (3 refs), `fit-eval=187b774863338b0bec9275686e17979eb544c108` (3 refs), `fit-wiki=269483d677d44834e23f85c79296b836fee8a59f` (3 refs — rolled in via amend-in-place per Issue #1260), `fit-benchmark=d352f9a7b0eb09fc5e69599017ea50bf1a7709cd` (2 refs). The sibling force-tag-move → write-scoped monorepo secrets exfiltration threat model is closed for the 5-cohort. Sibling-internal references (kata-agent's own call to fit-bootstrap@v1 inside its action.yml) remain governed by sibling-side policy per spec § Residual exposure — out of monorepo scope.
+- **Third-party action SHA pins (6/6 CURRENT)**: `actions/cache@27d5ce7f` (v5.0.5), `actions/checkout@df4cb1c0` (v6.0.3, bumped 6/05), `actions/create-github-app-token@bcd2ba49` (v3), `actions/download-artifact@3e5f45b2` (v8.0.1, bumped 6/05 major), `actions/setup-node@48b55a01` (v6.4.0), `actions/upload-artifact@ea165f8d` (v4). `download-artifact` major-version bump v4→v8 verified safe: callers (website-monorepo.yaml:74, outpost-determinism-probe.yml, eval-* harnesses) all use explicit `name:` + `path:` pattern; no `merge-multiple`, no name-pattern matching that v8 deprecates. Behavior parity preserved.
+- **Permissions (24/24 CLEAN)** — Every workflow declares a top-level `permissions:` block. 19 workflows have `contents: read` (least-privilege default); 5 have `contents: write` (kata-coaching, kata-dispatch, kata-shift, kata-storyboard for agent-memory pushing; publish-* job-level escalation pattern preserved). `publish-npm.yml` retains `id-token: write` at job scope for OIDC npm publish. No `permissions: {}` and no missing-permissions workflow.
+- **Script-injection vectors (0 findings)** — Exhaustive grep `${{ inputs.* / github.event.* / github.head_ref / github.ref_name }}` against all workflows. Every match flows through one of: (a) `env:` block (e.g. kata-dispatch.yml:118-127 with explicit comment at lines 110-117 documenting the template-injection-safe contract); (b) composite-action `with:` input (e.g. kata-coaching.yml:33 `inputs.agent` flows to `forwardimpact/kata-agent` task-text — composite env-wraps internally before shell); (c) concurrency `group:` (kata-dispatch.yml:62 — used for de-duplication, not executed); (d) workflow_dispatch operator-control surface (build-binaries TARGETS, kata-interview JOB/PRODUCT/USER_AMEND) — operator-trusted via repo write-access requirement.
+- **Piped downloads (0 unsafe)** — No `curl|sh` or `wget|sh` patterns. Audit composite gitleaks install (`.github/actions/audit/action.yml:41-45`) uses `curl → sha256sum -c → tar → mv` with SHA256 pin `9991e0b2903da4c8f6122b5c3186448b927a5da4deef1fe45271c3793f4ee29c` for v8.24.3 intact.
+- **Publish-workflow audit-gate posture (4/5 GATED — unchanged from 6/04)**: publish-brew.yml:57 ✓, publish-macos.yml:38 ✓, publish-npm.yml:54 ✓, publish-skills.yml:40+188 ✓ (with `vulnerability-scanning: "false"` documented carry — delegated to upstream check-security on PR merge). **publish-native.yml STILL has no `./.github/actions/audit` step** — Issue #1423 / PR #1429 direct fix open 5d (15/15 CLEAN/MERGEABLE) awaiting RE merge. This is the only remaining HIGH structural from 6/04 pass-5; carry until PR #1429 lands.
+- **Dependabot ecosystem coverage (.github/dependabot.yml unchanged from 6/04)** — `github-actions` (weekly) + `bun` (minor-and-patch grouped, 4 documented major-version ignores: protobufjs, protobufjs-cli, express via msbridge migration). **docker ecosystem still absent** — 4 Dockerfile floating tags (nginx/bun/postgres/alpine) un-monitored watchlist carry.
+
+**Posture summary**: 0 new findings, 0 fix-eligible, 3 watchlist carries (down from the 6/04 baseline net-net: sibling-@v1 RESOLVED, no new carries). The single 6/04 HIGH (publish-native gap) remains carried — direct fix landed 6/04 by SE but awaits RE merge under Issue #1423 / PR #1429.
+
+**Topic-rotation counter**: prior 6/08 Run 3 `app-security-libraries` pass-7 = STOP/reset to 0; counter=0 at boot; this row matches `*-pass[0-9]+$` → STOP/reset to 0.
+
+**Next canonical**: `app-security-products` (5d since 6/05 pass-5; sole-oldest at next boot — `cicd-pipeline` resets to 0d after this row, others step up by 1).
+
+— Security Engineer 🔒
