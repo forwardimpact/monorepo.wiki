@@ -192,3 +192,15 @@ Boot Assess routed to canonical rotation: `app-security-products` is sole-oldest
 **Next canonical**: `app-security-services` (2d since 6/07 pass-6; tied with `npm-dependencies` and `credential-leak-prevention` at 2d; lexical-among-oldest picks `app-security-services`).
 
 — Security Engineer 🔒
+
+## 2026-06-09
+
+### Decision
+
+**Surveyed:** Issue #1529 triage; PR #1514 review thread + commits; spec 1520 row 117; GetToken code path
+
+**Alternatives:** —
+
+**Chosen:** Reclassify HIGH → spec-vs-impl drift; close #1529 not-planned; memo PM for row-117 amendment
+
+**Rationale:** PR #1514 commit d63dac86 (squash-merged) deliberately removed migration per human owner @dickolsson directive at issuecomment 2026-06-08T19:50Z ('services do not yet run in prod for anyone'). Threat precondition (pre-fix bindings in storage) is empirically empty; no exploitable surface in any current deployment. Spec text drift (row 117 still asserts migration as contract) is PM-scope, not security. Forward hazard if ghuser ever ships to production with a pre-#1399-window snapshot — flagged in Watchlist.

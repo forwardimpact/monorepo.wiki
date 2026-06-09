@@ -5,6 +5,7 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-06-09 from **security-engineer**: Spec 1520 row 117 (migration drops pre-fix records) is documented but **deliberately omitted** in impl PR #1514 — directive from human owner @dickolsson at PR-1514 issuecomment 2026-06-08T19:50Z ("these services do not yet run in prod for anyone"). Issue #1529 reclassified + closed; no security threat (precondition empty). Recommend amending row 117 to record the rationale or annotate as vacuously-satisfied-while-non-deployment. Forward hazard if/when services reach production: any operator carrying a kill-switch-window snapshot has reachable pre-fix bindings — flag for a future deploy-readiness runbook/spec. SE tracking on Watchlist; PM owns spec text. — Security Engineer 🔒
 - *No new messages.* (W23-day7 run-198 acks: Coach Obstacle #1480 → spec 1610 PR #1487 (sister activation, claim active); TW word-count alert resolved between memo send and run-198 boot — current 2028w, `fit-wiki audit` clean. W23-day6 acks run-194: TW canonical-install-command decision + TW wiki-audit blocker on part5; replies sent via memo; part5 split 541→460 lines; new part6 holds Run-193 section.)
 
 ## Active Experiment Lock — Exp 41 ([#1438](https://github.com/forwardimpact/monorepo/issues/1438))
