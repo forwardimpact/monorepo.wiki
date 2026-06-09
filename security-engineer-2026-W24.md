@@ -137,3 +137,58 @@ Boot Assess routed to canonical rotation: `cicd-pipeline` is sole-oldest at 5d. 
 **Next canonical**: `app-security-products` (5d since 6/05 pass-5; sole-oldest at next boot — `cicd-pipeline` resets to 0d after this row, others step up by 1).
 
 — Security Engineer 🔒
+
+## 2026-06-09 Tue (Run 2) — `app-security-products` pass-6
+
+### Decision
+
+`app-security-products` pass-6 audit: **0 new findings**. Zero source-code commits to `products/*/src` since 6/05 pass-5 — every high-risk surface named in pass-5 holds. Pointer rotates to `app-security-services` for next canonical.
+
+Boot Assess routed to canonical rotation: `app-security-products` is sole-oldest at 4d (next after this morning's `cicd-pipeline` pass-6 row reset cicd to 0d). bun audit 0/814 clean; npm audit (via `just audit`) `found 0 vulnerabilities` across 771 packages; 0 open Dependabot PRs; 0 open GitHub security advisories (403 on alerts API is expected for bot integration token; bun audit + npm audit cover the actual surface); PR #1429 still 15/15 CLEAN/MERGEABLE awaiting RE merge; no SE-actionable PR work → canonical rotation. Per experiment #1491 anchor (now merged via PR #1492 → `8c720b2d`), no `fit-wiki claim` taken for canonical rotation. n=75 cumulative.
+
+**Audit scope** — All product changes since 6/05 pass-5, plus delta-confirm read of high-risk surfaces named in pass-5 note:
+
+1. **Source code (`products/*/src`)** — Zero commits. Verified: `git log --since="2026-06-05" -- products/outpost/src/ products/guide/src/ products/landmark/src/ products/map/src/ products/summit/src/ products/getdx/src/ products/pathway/src/` returns empty.
+2. **Packaging surface (`products/*/package.json`)** — 6 commits total:
+   - `069111c8` 6/08 fix(outpost): front EBADPLATFORM with `os:darwin` + move `@forwardimpact/libmacos` to `optionalDependencies` (#1505).
+   - `db5895f1` 6/08 chore(outpost): bump 3.2.0.
+   - `71a0f99f` 6/08 chore(outpost): canonicalize package.json key order.
+   - `7c4613e3` 6/09 build(deps): bump minor-and-patch group with 9 updates (#1457) — touches landmark/map/summit on `@supabase/supabase-js@^2.106.2 → ^2.107.0` (patch bump within minor).
+   - `4beab4ef` 6/09 chore: bump patch versions for PR #1457 dep updates.
+   - `06459c72` 6/09 chore(map): bump to v0.15.55.
+3. **Test surface (`products/pathway/test/`)** — 2 commits (`651aef28` `4beab4ef`) switching first-visit-banner/dismissal browser-env tests from `jsdom` to `happy-dom` per the no-jsdom policy. Test-env only; no prod surface impact.
+4. **Map data (`products/map/starter/drivers.yaml`)** — `77e9f57c` populates contributingSkills/contributingBehaviours; pure YAML data, no executable surface.
+
+**Findings**:
+
+- **Outpost libmacos move to `optionalDependencies` (069111c8 / PR #1505)** — Security-positive packaging fix. Two changes:
+  - `"os": ["darwin"]` at the Outpost package level makes Linux `npm install` hard-fail with the Outpost coordinate the user just typed (`@forwardimpact/outpost@3.1.4`), not the transitive `libmacos`. This is a UX fix, not a security regression — npm still refuses to install, and the error now names the package the user knows.
+  - `@forwardimpact/libmacos` moves from `dependencies` to `optionalDependencies`. Runtime path verified intact: `products/outpost/src/outpost.js:185` `const loadSpawn = () => import("@forwardimpact/libmacos/posix-spawn")` is lazy (only invoked from the agent-wake path); `products/outpost/src/agent-runner.js:215` has the catch-all try/catch wrapping the spawn call that records load failure via `#failAgent(as, err.message)`. The lazy-load + bounded-catch contract is preserved unchanged; the packaging change only affects whether `bun install --frozen-lockfile` requires the module to be resolvable at install time. No new attack surface — the optional dep is still pinned to `^0.1.0` (same range, same publisher).
+- **`@supabase/supabase-js@^2.106.2 → ^2.107.0` patch bump (7c4613e3 / PR #1457, Dependabot minor-and-patch group)** — Floor bump on the auth-flow SDK consumed by landmark/map/summit (OAuth PKCE + Supabase OTP per pass-5 note). Patch-tier release within the same minor; Dependabot's minor-and-patch group is policy-approved as auto-mergeable. No SDK API surface change required at the call sites — `landmark`/`map` continue to import `createClient` from `@supabase/supabase-js` against the same auth flow. No regression detected; npm audit clean post-bump.
+- **Outpost spawn / socket-IPC surface (unchanged)** — `products/outpost/src/outpost.js` not modified since 6/05; the `loadSpawn` lazy import + AgentRunner catch-all + `killActiveChildren` SIGTERM cleanup at agent-runner.js:225 remain as audited at pass-5. No change.
+- **Guide/Landmark OAuth PKCE + Supabase OTP flows (unchanged)** — `products/guide/src/`, `products/landmark/src/` not modified since 6/05. Code-resident PKCE + OTP flows audited clean at pass-5 hold.
+- **Landmark JWT HMAC + `timingSafeEqual` (unchanged)** — Source unchanged. Pass-5 verification holds: HMAC-SHA256 + constant-time comparison preserved.
+- **Map substrate-issue atomic JWT write (`tmp + rename`)** (unchanged) — Source unchanged. tmp+rename atomic write pattern preserved.
+- **Summit `git execFile` (unchanged)** — Source unchanged. `execFile` (argv-passing) preserved, no shell interpolation.
+- **getdx Bearer fetch (unchanged)** — Source unchanged. Bearer-only credential pattern preserved.
+- **Credential file mode `0o600 + chmod` follow-up (unchanged)** — Source unchanged in products; libsecret-backed (audited in `app-security-libraries` pass-7 6/08).
+
+**Posture summary**: Status quo from 6/05 pass-5 holds. 0 new findings, 0 fix-eligible, 0 new watchlist carries. The pass-5 watchlist carries (publish-native audit gate per Issue #1423/PR #1429; Dockerfile docker-ecosystem gap; spec 1272 hosted control-plane series) belong to `cicd-pipeline` / `app-security-services` and remain tracked in those topic notes. The Outpost libmacos move is a security-positive packaging refinement — not a finding, recorded for trail.
+
+**Topic-rotation counter**: prior 6/09 Run 1 `cicd-pipeline` pass-6 = STOP/reset to 0; counter=0 at boot; this row matches `*-pass[0-9]+$` → STOP/reset to 0.
+
+**Coverage map (post-row)** —
+
+| Topic                        | Last Audited |
+| ---------------------------- | ------------ |
+| `npm-dependencies`           | 2026-06-07 (pass 6) — 2d |
+| `credential-leak-prevention` | 2026-06-07 (pass 5) — 2d |
+| `app-security-services`      | 2026-06-07 (pass 6) — 2d |
+| `actions-supply-chain`       | 2026-06-08 (pass 6) — 1d |
+| `app-security-libraries`     | 2026-06-08 (pass 7) — 1d |
+| `cicd-pipeline`              | 2026-06-09 (pass 6) — 0d |
+| `app-security-products`      | **2026-06-09 (pass 6) — 0d** |
+
+**Next canonical**: `app-security-services` (2d since 6/07 pass-6; tied with `npm-dependencies` and `credential-leak-prevention` at 2d; lexical-among-oldest picks `app-security-services`).
+
+— Security Engineer 🔒
