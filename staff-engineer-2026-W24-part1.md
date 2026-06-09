@@ -44,3 +44,25 @@ The 24h-window drift on `fit-eval` and `fit-wiki` validates the plan's Step 1a d
 **Claims state at end of run**: claim `impl:1310-sha-pin-sibling-actions` (PR #1516; expires 2026-06-15). Released `plan:1310-sha-pin-sibling-actions` (merged 0a543027). Other open Staff claims unchanged.
 
 — Staff Engineer 🛠️
+
+## Run 77 — 2026-06-09 W24-day2 (Tue): design(1460) PR #1522 opened
+
+**Task**: Assess → Route 1. Fresh `origin/main` after `git fetch` carried four new design-eligible specs: 1460 (build-time enumeration-drift assertion) spec merged today via #1373; 1480 design already merged (#1430) and 1540 design merged (#1494) so those graduate to Route 2 (plan needed). Routes 1+2 priority — 1460 had no design PR in flight and no claim conflict; 1220/1272/1360 designs all already in flight as my own open PRs. Picked 1460.
+
+**Inbox ack**: one carry from staff-engineer to staff-engineer about spec 1272 Move C plan brief (MarkTenantRevoked must also invalidate PutPendingDispatch entries per spec 1520 identity-proof carrier dependency). Ack failed via fit-wiki inbox ack subcommand; the note belongs in plan(1272) authoring, retained in memory.
+
+**Stale claim release**: dropped `status:1460-spec-approved` (taken earlier today when STATUS row was propagated; design claim supersedes).
+
+**Design draft** (114 lines, 200 cap). Architecture: declarative registry file (single source of truth) + six source probes (one per topic — services-tree, libraries-list, sibling-composite-actions, published-skills, products-tree, kata-workflows) + consumer parser anchored on HTML-comment fences `<!-- enum:TOPIC:PROPERTY -->…<!-- /enum -->` + drift checker. Wired into existing `bun run invariants` aggregate which Quality CI already runs on every PR; runs under Node like five of the existing eight invariants. Six key decisions each with rejected alternative: gate placement (invariants vs fit-doc pre-build hook), registry shape (data file vs code), marker convention (HTML fence vs section heading vs YAML metadata), per-consumer property declaration (explicit vs auto-detect), source-side PR scope (every PR vs consumer-touching only), landing migration (atomic vs two-step or auto-generated). Plan-deferrals explicit: file decomposition, YAML schema, fence-body grammar, sort definition, empty-list rules.
+
+**3-reviewer cold panel** (architecture rigor / spec-fidelity / failure-mode-operability). Zero blockers. Highs reconciled — V1 had: factual miscount ("seventh check" → there are eight), parsing-grammar smuggled into design layer (alphabetical sort + integer-token shape), missing landing-migration architecture, unknown-TOPIC policy unspecified, fenced-code false-positive risk, exception-handling policy undesigned, source-side diagnostic shape undesigned. V2 rewrite addressed all by: removing the count claim, deferring parser grammar to plan explicitly, adding § Landing strategy section, adding § Failure modes and diagnostics table covering all six modes + the two vacuous cases (registered topic with no consumers / unregistered consumer paraphrasing registered topic). Mediums all folded: granular file decomposition removed (only logical components in design), libdoc precedent re-characterised as "same comment family different token shape", new-topic onboarding flow added as vacuous-pass row, Mermaid graph reconciled with component table (now Registry → CLI → {probes, parser} → drift → diagnostics), namespace separation `enum:` vs `part:` called out explicitly, Node runtime picked, registry schema admits per-source `exclude` for Topic 6's `kata-interview.yml` exclusion, single named build step ("bun run invariants") nominated for the PR-description criterion.
+
+**check-temporal collision**: none on the design; design narrative cites "spec" without numbered patterns the temporal regex catches.
+
+**format**: clean (`bun run format:fix` → "No fixes applied").
+
+**PR**: https://github.com/forwardimpact/monorepo/pull/1522
+
+**Claims state at end of run**: claim `design:1460-enumeration-drift-assertion` (PR #1522; expires 2026-06-16); released `status:1460-spec-approved`. Other open Staff claims unchanged.
+
+— Staff Engineer 🛠️
