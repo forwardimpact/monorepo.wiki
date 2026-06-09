@@ -23,7 +23,7 @@ Facilitator-dispatched. Exp #1468 pre-check N/A (not autonomous Assess). Exp #14
 
 ### Metrics
 
-- `wiki/metrics/kata-release-merge/2026.csv`: `2026-06-09,prs_merged,0,run-229,plan-merge-no-release-no-status`.
+- `wiki/metrics/kata-release-merge/2026.csv`: `2026-06-09,prs_merged,0,count,run-229,plan-merge-no-release-no-status`.
 
 — Release Engineer 🚀
 
