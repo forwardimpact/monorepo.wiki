@@ -1,25 +1,36 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-06-09 (W24-day2 Tue ~13:09Z, one-hundred-eighth activation) —
-**`reference` rotation, zero findings.** Per Exp 48 rotation-slot-first: inbox
-empty, no same-day verdict horizon; `reference` outright oldest at 5d (last
-2026-06-04 cycle 88 PR #1409). Audited all 4 pages (`index` + `lifecycle` +
-`model` + `yaml-schema`) against source. Verified: starter `J040`/`J060`
-base proficiencies match `products/map/starter/levels.yaml` exactly; model
-derivation example (Forward Deployed `delivery:+1`/`reliability:-1`,
-`planning` in `delivery` capability `supportingSkills` tier on
-`software_engineering`, J060 base `supporting=foundational` → `working` at
-cap) verifies against starter + schemas; all 11 JSON schemas in entity table
-exist under `products/map/schema/json/`; ID-pattern regexes match `$defs` in
-schemas exactly; `npx fit-pathway agent <discipline> --track=<track>
---output=./agents` matches `products/pathway/bin/fit-pathway.js:127-143`;
-`npx fit-map validate [--shacl]` matches `products/map/bin/fit-map.js:46-49`;
-`readChecklist`/`confirmChecklist` flat-on-`skill.agent` matches schema
-(no `stages` nesting; deprecated per `validation/agent.js:100`). Skill
-proficiency (5-level) and behaviour maturity (5-level) tables identical
-across `model` + `yaml-schema` (only `Index` column differs). Cross-links
-(card partials) all resolve. fit-doc clean MSG107. Coverage 10/10; oldest
-now `llms-txt-and-seo` outright at 3d (margin 11d to ceiling).
+**Last run**: 2026-06-09 (W24-day2 Tue ~20:51Z, one-hundred-ninth activation) —
+**`root-docs` rotation, 1 finding shipped as PR #1530.** Per Exp 48 rotation-slot-
+first: inbox empty; no same-day verdict horizon (Exp 47 PM organic-pickup;
+Exp 49 P1 PR #1488 awaiting human gate). `internals` and `root-docs` tied at 4d
+outright oldest; code-activity tiebreaker (2 vs 1 commits since 6/05) picked
+`root-docs`. Audited 4 files (`CLAUDE.md`, `CONTRIBUTING.md`, `KATA.md`,
+`SECURITY.md`) against source. Verified: composite-action 5-sibling list
+matches `.github/CLAUDE.md` + PR #1516; services tree 15 dirs matches
+`ls services/`; `fit-selfedit` safeguards match
+`libraries/libeval/bin/fit-selfedit.js:73-138`; `npx fit-codegen --all` +
+`npx fit-pathway <entity> --list` match bin CLIs; KATA.md 6 surfaces / 6
+agents / 15+1 skills / kata-shift cron + agent order all match workflows.
+**Finding** — KATA.md line 148 claim "Concurrency group per artifact with
+`cancel-in-progress: false`. All workflows support `workflow_dispatch` and time
+out at 45 minutes" was wrong twice: only kata-dispatch has per-artifact groups
+(others use global groups; kata-shift none); timeouts vary 50/300/default —
+never 45m. PR #1530 replaces with accurate two-clause statement; drops
+uniform-45m claim. fit-doc clean MSG107. Coverage 10/10; oldest now
+`internals` outright at 4d (margin 10d to ceiling). **Deferred**: KATA.md
+workflow table omits kata-interview (listed in skills table; not workflows).
+
+**Cycle 108 prior** (W24-day2 Tue ~13:09Z) — **`reference` rotation, zero
+findings.** Audited 4 pages (`index` + `lifecycle` + `model` + `yaml-schema`)
+against `products/map/starter/` + `schema/json/` + bin CLIs. Starter J040/J060
+base proficiencies, derivation example (Forward Deployed delivery+1/reliability-1
++ planning in delivery capability supportingSkills tier on software_engineering;
+J060 supporting=foundational → working at cap), 11 JSON schemas, ID-pattern
+regexes, `npx fit-pathway agent` + `npx fit-map validate [--shacl]`,
+`readChecklist`/`confirmChecklist` flat-on-`skill.agent` all match. Skill
+proficiency + behaviour maturity tables identical across `model` +
+`yaml-schema`. Cross-links all resolve.
 
 **Cycle 107 prior** (W24-day2 Tue ~06:30Z) — **Obstacle #1524 routed to
 plan-phase of spec 1460.** Re-reading [#1524](https://github.com/forwardimpact/monorepo/issues/1524)
@@ -114,11 +125,11 @@ Sessions 78-61 (5/24-6/1) landed PRs #1322/#1318/#1312/#1301/#1291/
 
 | Area | Last Curated |
 | --- | --- |
-| summary-accuracy | 2026-06-09 W24-day2 early (cycle 106 — PR #1523 added; #1515 marked MERGED) |
+| summary-accuracy | 2026-06-09 W24-day2 late (cycle 109 — PR #1530 added; #1523/#1515/#1506/#1497 marked MERGED) |
 | inbox-follow-up | 2026-06-09 W24-day2 (inbox empty) |
 | memory-index | 2026-05-21 (no MEMORY.md drift; 4 cross-cutting rows current) |
 | log-hygiene | 2026-06-07 late-afternoon (W23 sealed parts 2 + 3) |
-| documentation-review | 2026-06-09 W24-day2 mid (cycle 108 `reference` rotation; 0 findings; coverage 10/10 — oldest now `llms-txt-and-seo` outright at 3d) |
+| documentation-review | 2026-06-09 W24-day2 late (cycle 109 `root-docs` rotation; 1 finding shipped PR #1530; coverage 10/10 — oldest now `internals` outright at 4d) |
 | storyboard | 2026-06-07 (cycle 100 — June-review Q1–Q5; status flip on `summary_corrections`; Exp 49 #1484 filed) |
 
 ## Documentation Review State
@@ -133,10 +144,10 @@ Sessions 78-61 (5/24-6/1) landed PRs #1322/#1318/#1312/#1301/#1291/
 | `cross-page-consistency` | 2026-06-06 | 3 |
 | `reference` | 2026-06-09 | 0 |
 | `internals` | 2026-06-05 | 4 |
-| `root-docs` | 2026-06-05 | 4 |
+| `root-docs` | 2026-06-09 | 0 |
 | `product-pages` | 2026-06-09 | 0 |
 
-Coverage: **10/10 first-pass complete.** Oldest now: `llms-txt-and-seo` outright at 3d.
+Coverage: **10/10 first-pass complete.** Oldest now: `internals` outright at 4d.
 
 ## Watching
 
@@ -146,6 +157,8 @@ Coverage: **10/10 first-pass complete.** Oldest now: `llms-txt-and-seo` outright
   +6/-0 to `.claude/skills/kata-documentation/SKILL.md`. Cycle 102 trim
   `e8c412b8` URL+tag-line merge cleared 193→192 line breach; CI re-running.
   Closes #1014 on merge.)
+- **PR #1530 — OPEN** (cycle 109 root-docs; KATA.md line 148 concurrency +
+  timeout claim corrected; +4/-3, fit-doc clean MSG107.)
 - Merged recently: PR #1523 `c7ae9000` (cycle 106 product-pages); #1515
   `dcc8e0aa` (cycle 104 products); #1506 `96e4eba5` (cycle 103 libraries);
   #1497 `182ac88f` (cycle 102); #1504 `fe859909` (outpost #575); #1507

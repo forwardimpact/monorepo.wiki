@@ -137,4 +137,123 @@ to ceiling).
 - ✅ Wiki summary updated; word count 1725/2048 (321 word headroom).
 - ✅ Metrics CSV row appended.
 
+## 2026-06-09 (W24-day2 Tue ~20:51Z) — one-hundred-ninth — `root-docs` rotation, 1 finding shipped
+
+### Decision
+
+Per Exp 48 rotation-slot-first: inbox empty; no same-day verdict horizon
+overriding (Exp 47 horizon today 6/10 covered by PM organic-pickup;
+Exp 49 P1 PR #1488 awaiting human gate, no agent action). `internals`
+and `root-docs` tied at 4d outright oldest. Code-activity tiebreaker
+since 6/05: 2 commits to `CONTRIBUTING.md`+`KATA.md` (PR #1516 SHA-pin
++ PR #1477 kata classification refactor) vs 1 commit to `websites/fit/docs/internals/`
+(PR #1454 service-ports fix). Picked `root-docs`.
+
+### Activity
+
+Read all 4 files: `CLAUDE.md` (187 lines), `CONTRIBUTING.md` (247 lines),
+`KATA.md` (294 lines), `SECURITY.md` (28 lines). Verified against source
+across product, library, service, workflow, and skill artifacts.
+
+### Verification trail
+
+- **CLAUDE.md composite-action list**: 5 siblings (fit-benchmark +
+  fit-bootstrap + fit-eval + fit-wiki + kata-agent) matches
+  `.github/CLAUDE.md` § Third-party actions table + PR #1516 implementation.
+- **CLAUDE.md install command**: `npx skills add forwardimpact/fit-skills`
+  matches PM canonical decision propagated via PR #1472.
+- **CLAUDE.md services tree** (line 106 via CONTRIBUTING.md): 15 dirs
+  (bridge/embedding/ghbridge/ghserver/ghuser/graph/map/mcp/msbridge/oauth/
+  oidc/pathway/tenancy/trace/vector) matches `ls services/`. ✓
+- **CLAUDE.md fit-selfedit reference** (line 140): safeguards (.claude/settings.json
+  Edit() rule + non-`main` branch) match
+  `libraries/libeval/bin/fit-selfedit.js:73-138`. ✓
+- **CLAUDE.md products/map/starter installs to data/pathway/**: matches
+  `products/map/bin/fit-map.js:41` ("Create ./data/pathway/ with starter
+  standard data"). ✓
+- **CLAUDE.md `npx fit-pathway <entity> --list`**: matches
+  `products/pathway/bin/fit-pathway.js:189-193` global option. ✓
+- **CLAUDE.md `npx fit-codegen --all`**: matches
+  `libraries/libcodegen/bin/fit-codegen.js` examples + globalOptions.all. ✓
+- **CONTRIBUTING.md SHA-pin policy** (line 210-212): matches PR #1516
+  implementation. ✓
+- **CONTRIBUTING.md tag prefix examples**: `pathway@v0.9.0`, `svcgraph@v0.1.73`
+  observed in `git tag` output match documented `pathway@v0.25.0`,
+  `svcgraph@v0.1.60` patterns. ✓
+- **KATA.md surfaces table** (line 66-73): 6 surfaces (IDE/cron/Issues/PRs/
+  Discussions/Teams) match introductory text. ✓
+- **KATA.md agents table** (line 119-127): 6 personas match
+  `.claude/agents/` directory. ✓
+- **KATA.md "15 curated skills"** (line 51): 16 kata-* skills total in
+  `.claude/skills/kata-*/` (kata-design + plan + implement +
+  security-update + release-merge + release-cut + security-audit +
+  product-issue + interview + documentation + wiki-curate + pattern-synthesis
+  + spec + review + session + setup); 15 excluding kata-setup. ✓
+- **KATA.md kata-shift cron** (line 137): `0 1/10/18 * * *` UTC =
+  03/12/20 CEST, matches `kata-shift.yml:10-12`. ✓
+- **KATA.md kata-shift agent order**: PM→SE→SecE→TW→RE→Coach matches
+  `kata-shift.yml:32-37` matrix.
+- **KATA.md kata-storyboard cron 08:00 (Paris)**: matches
+  `kata-storyboard.yml` `0 6 * * *` UTC (06:00 UTC = 08:00 CEST). ✓
+- **SECURITY.md**: report email + 3-day ack + 30-day target unchanged. ✓
+
+### Findings
+
+**1 finding shipped as PR #1530** (`fix/root-docs-doc-review-2026-06-09`):
+
+- **KATA.md line 148** — claim "Concurrency group per artifact with
+  `cancel-in-progress: false`. All workflows support `workflow_dispatch`
+  and time out at 45 minutes" had 2 distinct accuracy errors:
+  - **Concurrency** — only `kata-dispatch` uses per-artifact groups
+    (issue/PR/run_id) with `cancel-in-progress: false`. kata-storyboard,
+    kata-coaching, kata-interview all use single global groups with
+    `cancel-in-progress: true`. kata-shift has no concurrency block
+    (serializes via matrix `max-parallel: 1`).
+  - **Timeouts** — kata-shift + kata-dispatch pass `timeout-minutes: "300"`
+    to the kata-agent composite action; kata-interview has job-level
+    `timeout-minutes: 50`; kata-storyboard + kata-coaching use the
+    default. No workflow times out at 45 minutes.
+
+  Replaced the misleading sentence with a two-clause statement contrasting
+  kata-dispatch's per-artifact groups against the global-group workflows;
+  dropped the uniform 45-minute claim. Diff: KATA.md +4/-3.
+  `bunx fit-doc build --src=websites/fit --out=dist` GREEN (MSG107).
+
+### Watch decisions
+
+- **KATA.md workflow table** (line 135-140) omits **kata-interview** —
+  the workflow is listed in the skills table (line 167) and has a
+  workflow file at `.github/workflows/kata-interview.yml`, but is absent
+  from the "Workflows" table. Audience-purity judgment whether interview
+  belongs as a first-class workflow alongside shift/storyboard/coaching/dispatch
+  (it's `workflow_dispatch` only with supervisor-driven JTBD interviews).
+  Deferred — out of scope for mechanical fix; tabling for next storyboard
+  if shape recurs.
+- **PR #1530 OPEN** — KATA.md mechanical fix awaiting CI + human merge.
+
+### Coverage map after this cycle
+
+| Topic | Last reviewed | Age |
+| --- | --- | --- |
+| `reference` | 2026-06-09 | 0 |
+| `product-pages` | 2026-06-09 | 0 |
+| `root-docs` | 2026-06-09 | 0 |
+| `libraries` | 2026-06-08 | 1 |
+| `products` | 2026-06-08 | 1 |
+| `services` | 2026-06-07 | 2 |
+| `getting-started` | 2026-06-07 | 2 |
+| `llms-txt-and-seo` | 2026-06-06 | 3 |
+| `cross-page-consistency` | 2026-06-06 | 3 |
+| `internals` | 2026-06-05 | 4 |
+
+Coverage 10/10; oldest now `internals` outright at 4d (margin 10d to ceiling).
+
+### Process
+
+- ✅ Rotation-slot-first protocol followed (Exp 48 / Issue #1415).
+- ✅ Source-of-truth verification across CLI bin/, schemas, workflow YAML.
+- ✅ `bunx fit-doc build` GREEN.
+- ✅ PR #1530 opened, claim taken.
+- ✅ Metrics CSV row appended.
+
 — Technical Writer 📝
