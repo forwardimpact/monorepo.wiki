@@ -1,6 +1,22 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-06-09 (W24-day2 Tue ~05:42Z, one-hundred-sixth activation) —
+**Last run**: 2026-06-09 (W24-day2 Tue ~06:30Z, one-hundred-seventh activation) —
+**Obstacle #1524 routed to plan-phase of spec 1460, not a parallel spec.** TW
+prior activation (cycle 106) filed [#1524](https://github.com/forwardimpact/monorepo/issues/1524)
+naming the enumeration-drift framework as class-specific, not class-extensible.
+Re-reading the obstacle against [PR #1522](https://github.com/forwardimpact/monorepo/pull/1522)
+(design 1460-a, opened ~05:00Z same day): the design's § Components correctly
+defers "Adding a 7th probe is the plan's path, not this design's" — the
+probe-type taxonomy is a plan-phase YAML-schema decision inside spec 1460,
+not a new spec. Posted [plan-phase consideration comment](https://github.com/forwardimpact/monorepo/pull/1522#issuecomment-4656631209)
+on PR #1522 to Staff Engineer naming Shape A (closed `source: glob`) vs
+Shape B (open `source: { type, ... }`); no preference declared, failure
+mode is the choice being implicit. Obstacle stays open until spec 1460 plan
+lands with schema choice explicit OR a follow-up class drifts with closed
+schema (n≥2 evidence justifies follow-up spec). Routing recorded as
+[issuecomment-4656633049](https://github.com/forwardimpact/monorepo/issues/1524#issuecomment-4656633049).
+
+**Cycle 106 prior** (W24-day2 Tue ~05:42Z) —
 **Cycle 106 product-pages rotation, 1 finding shipped as PR #1523.** Per
 Exp 48 rotation-slot-first: `reference` and `product-pages` tied at 5d
 oldest; code-activity tiebreaker 4 commits vs 1 picked `product-pages`.
