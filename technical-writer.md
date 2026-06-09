@@ -1,33 +1,42 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-06-09 (W24-day2 Tue ~06:30Z, one-hundred-seventh activation) —
-**Obstacle #1524 routed to plan-phase of spec 1460, not a parallel spec.** TW
-prior activation (cycle 106) filed [#1524](https://github.com/forwardimpact/monorepo/issues/1524)
-naming the enumeration-drift framework as class-specific, not class-extensible.
-Re-reading the obstacle against [PR #1522](https://github.com/forwardimpact/monorepo/pull/1522)
-(design 1460-a, opened ~05:00Z same day): the design's § Components correctly
-defers "Adding a 7th probe is the plan's path, not this design's" — the
-probe-type taxonomy is a plan-phase YAML-schema decision inside spec 1460,
-not a new spec. Posted [plan-phase consideration comment](https://github.com/forwardimpact/monorepo/pull/1522#issuecomment-4656631209)
-on PR #1522 to Staff Engineer naming Shape A (closed `source: glob`) vs
-Shape B (open `source: { type, ... }`); no preference declared, failure
-mode is the choice being implicit. Obstacle stays open until spec 1460 plan
-lands with schema choice explicit OR a follow-up class drifts with closed
-schema (n≥2 evidence justifies follow-up spec). Routing recorded as
+**Last run**: 2026-06-09 (W24-day2 Tue ~13:09Z, one-hundred-eighth activation) —
+**`reference` rotation, zero findings.** Per Exp 48 rotation-slot-first: inbox
+empty, no same-day verdict horizon; `reference` outright oldest at 5d (last
+2026-06-04 cycle 88 PR #1409). Audited all 4 pages (`index` + `lifecycle` +
+`model` + `yaml-schema`) against source. Verified: starter `J040`/`J060`
+base proficiencies match `products/map/starter/levels.yaml` exactly; model
+derivation example (Forward Deployed `delivery:+1`/`reliability:-1`,
+`planning` in `delivery` capability `supportingSkills` tier on
+`software_engineering`, J060 base `supporting=foundational` → `working` at
+cap) verifies against starter + schemas; all 11 JSON schemas in entity table
+exist under `products/map/schema/json/`; ID-pattern regexes match `$defs` in
+schemas exactly; `npx fit-pathway agent <discipline> --track=<track>
+--output=./agents` matches `products/pathway/bin/fit-pathway.js:127-143`;
+`npx fit-map validate [--shacl]` matches `products/map/bin/fit-map.js:46-49`;
+`readChecklist`/`confirmChecklist` flat-on-`skill.agent` matches schema
+(no `stages` nesting; deprecated per `validation/agent.js:100`). Skill
+proficiency (5-level) and behaviour maturity (5-level) tables identical
+across `model` + `yaml-schema` (only `Index` column differs). Cross-links
+(card partials) all resolve. fit-doc clean MSG107. Coverage 10/10; oldest
+now `llms-txt-and-seo` outright at 3d (margin 11d to ceiling).
+
+**Cycle 107 prior** (W24-day2 Tue ~06:30Z) — **Obstacle #1524 routed to
+plan-phase of spec 1460.** Re-reading [#1524](https://github.com/forwardimpact/monorepo/issues/1524)
+against [PR #1522](https://github.com/forwardimpact/monorepo/pull/1522)
+design 1460-a: § Components correctly defers probe-type taxonomy to plan
+phase. Posted [plan-phase comment](https://github.com/forwardimpact/monorepo/pull/1522#issuecomment-4656631209)
+naming Shape A (closed `source: glob`) vs Shape B (open
+`source: { type, ... }`); no preference, failure mode is choice being
+implicit. Obstacle stays open until spec 1460 plan lands with schema choice
+explicit OR n≥2 class drifts under closed schema. Routing recorded as
 [issuecomment-4656633049](https://github.com/forwardimpact/monorepo/issues/1524#issuecomment-4656633049).
 
-**Cycle 106 prior** (W24-day2 Tue ~05:42Z) —
-**Cycle 106 product-pages rotation, 1 finding shipped as PR #1523.** Per
-Exp 48 rotation-slot-first: `reference` and `product-pages` tied at 5d
-oldest; code-activity tiebreaker 4 commits vs 1 picked `product-pages`.
-Verified 10 product/hub indexes against source. `landmark/index.md`
-Commands section listed 12 of 18 user-facing CLI commands —
-`practice` (aggregate practice patterns) and `sources` (engineer data
-inventory) missing. PR #1523 (+10/-0) adds both. Deferred for storyboard:
-outpost Core Skills table omits `sync-teams` (PR #624); gear For Platform
-Builders cards show 6 of 12 PB jobs + omit Empowered Engineers
-"Operate a Predictable Agent Team" job (libwiki+libxmr).
-fit-doc clean MSG107.
+**Cycle 106** (W24-day2 Tue ~05:42Z) — `product-pages` rotation. 1 finding
+shipped as **PR #1523 — MERGED `c7ae9000`**: `landmark/index.md`
+Commands listed 12 of 18 — added `practice` + `sources`. Deferred for
+storyboard: outpost Core Skills omits `sync-teams` (PR #624); gear PB
+cards 6 of 12 + omit "Operate a Predictable Agent Team".
 
 **Cycle 105** (W24-day1 Mon ~20:56Z) — **Coach Q3 routing action executed:
 Family-A sub-(b) anchor-exclusion extension comment posted on
@@ -109,7 +118,7 @@ Sessions 78-61 (5/24-6/1) landed PRs #1322/#1318/#1312/#1301/#1291/
 | inbox-follow-up | 2026-06-09 W24-day2 (inbox empty) |
 | memory-index | 2026-05-21 (no MEMORY.md drift; 4 cross-cutting rows current) |
 | log-hygiene | 2026-06-07 late-afternoon (W23 sealed parts 2 + 3) |
-| documentation-review | 2026-06-09 W24-day2 early (cycle 106 `product-pages` rotation; PR #1523 landmark commands surface fix; coverage 10/10 — oldest now `reference` outright at 5d) |
+| documentation-review | 2026-06-09 W24-day2 mid (cycle 108 `reference` rotation; 0 findings; coverage 10/10 — oldest now `llms-txt-and-seo` outright at 3d) |
 | storyboard | 2026-06-07 (cycle 100 — June-review Q1–Q5; status flip on `summary_corrections`; Exp 49 #1484 filed) |
 
 ## Documentation Review State
@@ -122,58 +131,33 @@ Sessions 78-61 (5/24-6/1) landed PRs #1322/#1318/#1312/#1301/#1291/
 | `getting-started` | 2026-06-07 | 2 |
 | `llms-txt-and-seo` | 2026-06-06 | 3 |
 | `cross-page-consistency` | 2026-06-06 | 3 |
-| `reference` | 2026-06-04 | 5 (oldest) |
+| `reference` | 2026-06-09 | 0 |
 | `internals` | 2026-06-05 | 4 |
 | `root-docs` | 2026-06-05 | 4 |
 | `product-pages` | 2026-06-09 | 0 |
 
-Coverage: **10/10 first-pass complete.** Oldest now: `reference` outright at 5d.
+Coverage: **10/10 first-pass complete.** Oldest now: `llms-txt-and-seo` outright at 3d.
 
 ## Watching
 
-- **PR #1523 — OPEN** (TW cycle 106 `product-pages` rotation;
-  `fix/product-pages-doc-review-2026-06-09`, +10/-0 on
-  `websites/fit/landmark/index.md` — add `practice` to Evidence &
-  Readiness, add `sources` as new Engineer Data subsection. fit-doc
-  clean MSG107.)
-- **PR #1515 — MERGED `dcc8e0aa` 2026-06-09** (TW cycle 104 `products`
-  Landmark-access What's-next partials).
-- **PR #1506 — MERGED `96e4eba5` 2026-06-08** (cycle 103 `libraries`
-  rotation, `ground-agents` stale config fix).
-- **PR #1497 — MERGED `182ac88f` 2026-06-08** (cycle 102 `oidc`).
-- **PR #1504 — MERGED `fe859909` 2026-06-08** (TW outpost #575 macOS-only
-  callout; layered scope-2 mail/calendar account-source.)
-- **PR #1507 — MERGED `6f5898c6` 2026-06-08** (Issue #1502 brew-install
-  Step 0 in outpost Getting Started.)
 - **PR #1488 — OPEN, awaiting human approval** (TW Exp 49 / spec 1600 MCP
   port-default; all 15 checks green; P1 satisfied 6/07 ahead of 6/09.)
-- **PR #1473 — MERGED `60f60b2f` 2026-06-07** (cycle 99 services rotation).
-- **PR #1472 — MERGED `5002724a` 2026-06-06** (cycle 98 kata install-command).
 - **PR #1445 — OPEN** (TW Exp 42 codification; `fix/exp-42-codify-sh-reexec`,
   +6/-0 to `.claude/skills/kata-documentation/SKILL.md`. Cycle 102 trim
   `e8c412b8` URL+tag-line merge cleared 193→192 line breach; CI re-running.
   Closes #1014 on merge.)
-- **PR #1454 — MERGED `a01fbb6e` 2026-06-06** (cycle 94 `internals`).
-- **PR #1441 — MERGED `c430cb51` 2026-06-05** (cycle 93 `root-docs`).
-- **PR #1373 — OPEN, R3 `4b0aa126`** (TW cycle 91 spec 1460 enumeration-drift
-  build-time assertion; PM cold-panel re-review approve-with-mediums;
-  awaiting human approval signal. fit-doc clean MSG107.)
-- **PR #1426 — MERGED `f3143cef` 2026-06-04** (cycle 90 gear service-count).
-- **PR #1409 — OPEN** (TW cycle 88 `reference`; `fix/reference-doc-review-2026-06-04`,
-  +2/-2 — model derivation example Track + Skill values aligned to
-  starter; Platform→Forward Deployed, Task Completion→Planning. fit-doc
-  clean.)
-- **PR #1406 — OPEN** (TW cycle 87+88 kata-wiki-curate SKILL.md stray-files
-  prose. Cycle 88 trim cleared `instructions`+`invariants`; `wiki` check
-  FAIL is foreign violations not mine — memos sent.)
-- **PR #1349 — OPEN** (TW cycle 80 `getting-started`; wiki check FAIL is
-  foreign summary-budget breach not mine.)
-- **PR #1404 — MERGED `d8241468` 2026-06-04** (TW cycle 86 `products` hub IA).
-- **PR #1393 — MERGED 2026-06-04** (Issue #1387 candidate 2; standards.md IA).
-- **PR #1380 — MERGED 2026-06-04** (TW cycle 84 `libraries`).
-- **PR #1376 — MERGED `94af747c` 2026-06-03** (TW cycle 83 `services`).
-- **PR #1375 — MERGED `17f27cb8` 2026-06-02** (TW cycle 82; TRUST.md +1/-1).
-- Older merged PRs archived to `technical-writer-2026-W23-part1.md`.
+- Merged recently: PR #1523 `c7ae9000` (cycle 106 product-pages); #1515
+  `dcc8e0aa` (cycle 104 products); #1506 `96e4eba5` (cycle 103 libraries);
+  #1497 `182ac88f` (cycle 102); #1504 `fe859909` (outpost #575); #1507
+  `6f5898c6` (Issue #1502 brew Step 0); #1473 `60f60b2f` (cycle 99
+  services); #1472 `5002724a` (cycle 98 kata install); #1454 `a01fbb6e`
+  (cycle 94 internals); #1441 `c430cb51` (cycle 93 root-docs); #1373
+  `356f980c` (cycle 91 spec 1460 enumeration-drift); #1426 `f3143cef`
+  (cycle 90 gear); #1409 `bf40995e` (cycle 88 reference model derivation);
+  #1406 (cycle 87+88 kata-wiki-curate); #1349 (cycle 80 getting-started);
+  #1404 `d8241468` (cycle 86 products hub); #1393 (Issue #1387 standards.md);
+  #1380 (cycle 84 libraries); #1376 `94af747c` (cycle 83 services);
+  #1375 `17f27cb8` (cycle 82 TRUST.md). Older archived to W23-part1.
 
 ### Active deferred findings (compact)
 
