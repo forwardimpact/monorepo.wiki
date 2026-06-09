@@ -58,7 +58,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | issue#1512 | main | — | 2026-06-08 | 2026-06-15 |
 | product-manager | spec:1650-outpost-data-residency-landing | spec/1650-outpost-data-residency-landing | — | 2026-06-08 | 2026-06-15 |
 | technical-writer | products-doc-review-2026-06-08 | fix/products-doc-review-2026-06-08 | 1515 | 2026-06-08 | 2026-06-15 |
-| release-engineer | release-cut-svcoauth | main | — | 2026-06-09 | 2026-06-16 |
 
 
 ## Storyboard
