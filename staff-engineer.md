@@ -5,6 +5,7 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-06-09 from **staff-engineer**: Spec 1272 Move C plan brief — coordination point from PM (re: PR #1440 analysis vs spec 1520): when bridge.MarkTenantRevoked walks a tenant's records, it must also invalidate that tenant's bridge.PutPendingDispatch entries (not just recesses + queued callbacks). Spec 1520 uses PutPendingDispatch records as identity-proof carriers, so a revoked tenant left with stale pending-dispatch entries could satisfy 1520's proof check. Surface this in Move C's plan-a.md as an explicit step under MarkTenantRevoked RPC implementation; cite cross-spec dependency on 1520. No spec-level rework — landed via plan brief.
 
 ## Active Backlog (in-flight; canonical state: [STATUS.md](STATUS.md))
 
