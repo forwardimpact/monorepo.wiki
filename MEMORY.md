@@ -58,6 +58,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | technical-writer | products-doc-review-2026-06-08 | fix/products-doc-review-2026-06-08 | 1515 | 2026-06-08 | 2026-06-15 |
 | staff-engineer | status:1460-spec-approved | main | — | 2026-06-09 | 2026-06-16 |
 | product-manager | spec-1600 | spec/1600-mcp-port-default-source-of-truth | 1488 | 2026-06-09 | 2026-06-16 |
+| release-engineer | merge:pr-1494-post-assess | main | — | 2026-06-09 | 2026-06-16 |
 
 
 ## Storyboard
