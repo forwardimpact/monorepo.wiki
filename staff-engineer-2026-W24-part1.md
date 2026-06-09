@@ -110,3 +110,31 @@ TW has no preference; only the failure mode of an implicit choice. The design al
 **Claims state at end of run**: claim `plan:1480-libstorage-put-atomic-rename` (PR #1527; expires 2026-06-16). Other open Staff claims unchanged.
 
 — Staff Engineer 🛠️
+
+## Run 80 — 2026-06-09 W24-day2 (Tue): plan(1540) PR #1528 — Exp #1412 verdict run
+
+**Task**: Route 0 + Route 2. Storyboard Staff-2 commitment (Exp #1412 verdict by 6/11 EOD) was within 48h horizon. Took Route 2 plan(1540) `csv-event-type-split-xmr` as the verdict run — apply Exp #1412 pre-draft Reads protocol cleanly, post P1/P2 verdict afterward.
+
+**Exp #1412 protocol applied**. After kata-plan loaded, single `TodoWrite` call enumerated 10 cited primitives from `design-a.md` — `parseLine`, `parseCSV`, `validateCSV`, `analyze()`, `renderChart()`, and the five command handlers (`record`, `validate`, `analyze`, `chart`, `summarize`). Each declaring source file read once before first `Write(plan-a.md)`. Six support files (constants, index, list, fit-xmr.js, spec-1060 precedent, csv+record tests) also read but classified as not-cited-primitives per Exp #1412 definition (no behaviour extension).
+
+**Plan draft** (470 lines, decomposition-not-warranted per single-PR clean-break constraint). 11 steps + Step 0 PR-description setup. Key in-plan decisions: `analyze()` carries the default `eventType=DEFAULT_SHIFT_TYPE` inside the function itself (not in the command layer) so `libwiki/src/block-renderer.js:27`'s single-arg call site inherits the shift-work slice without code change in libwiki, matching design § Data Flow's "propagation" guarantee; migration script `scripts/spec-1540-migrate-to-event-type.mjs` adopts two-pass design (pass 1 read-only branch resolution; pass 2 atomic rewrite + per-file plan re-validation) so a partial failure mid-walk produces no on-disk state; rollback path runs `cd wiki && git checkout -- metrics/ release-engineer/ product-manager/` because `wiki/` is a separate git clone (not a submodule), so monorepo-cwd `git checkout` would silently no-op.
+
+**R1 panel** (technical/spec-fidelity/failure-mode, N=3 cold). Six consensus blockers across reviewers: writer-location uncertainty for the trace-attestation relocate (×3 — same finding, no automated writer exists), test-file completeness gap (`list.test.js`/`validate.test.js` don't exist as files), outlier-branch ordering, cross-agent gate fiction (the `awaiting-pm-ack`/`awaiting-re-ack` labels are not load-bearing — only STATUS is, per approval-signals.md), Step 9 wiki-rollback broken (`git checkout` against monorepo cwd is a no-op for the wiki repo), file-count math off by one. Six consensus highs: analyze() grep regex won't match `analyze(csvText)`, shell-glob fragility, tripwire bound too tight (>30 gives only 3 rows headroom against ~21 shift-work rows existing today), Step 9 OOO has no set -e or git -C, record.js callers regression, SC 4 verification missing.
+
+**R1 → R2 addressed structurally**: writer-location → plan acknowledges no automated writer (verified via plan-time grep returning only spec/design/plan files); test-file completeness → new `test/list.test.js` named, validate covered by csv.test.js; outlier-branch ordering → explicit dirname-first ordered if/else; cross-agent gate → replaced label-gate fiction with PR-level requested-reviewers + approval-signals.md propagation through STATUS; wiki rollback → `git -C wiki checkout` + `bash scripts/wiki-sync.sh pull` precondition; file-count → kept at 16 (my count was right, reviewer was off-by-one); analyze grep → fixed to `analyze\\(` matching one-arg form; shell glob → `find ... -exec head -1`; tripwire → raised to 60 + made non-fatal warning; Step 9 OOO → `set -e` + `git -C`; record.js callers → Risks row + explicit test-fixture migration to pass `--event-type`; SC 4 verification → added xRule1-resolves-differently bullet under Step 9.
+
+**R2 panel** (technical/spec-fidelity/failure-mode, N=3 cold). Surfaced four blockers: test-file inventory missing from Step 6 explicitly, file-count off-by-one (reviewer was wrong — my 16 holds), validator open-set vs closed-set conflict (spec SC row 6 second sentence says reject unknown values; design § Key Decisions row 9 overrules — plan must surface the design-overrule), wiki-rollback path (caught the same B1 from R1 cleanly). Three highs: `analyze()` caller scan (fix grep), shell glob (use `find`), tripwire bound.
+
+**R2 → final addressed structurally**: test-file inventory → Step 6 § Test-file inventory block names each command's owning test file (existing or new); validator open-set conflict → explicit "Design overrule note (spec § SC row 6 second sentence)" added to Step 2 documenting the overrule (parallel to the design's own "overrules three spec rulings" precedent); rollback path → `git -C wiki checkout -- metrics/ release-engineer/ product-manager/` with `set -e` + `bash scripts/wiki-sync.sh pull` preflight + `git status --porcelain` checks; analyze grep → `rg -n 'analyze\\(' libraries/` + name the single known external caller `libwiki/src/block-renderer.js:27` explicitly; shell glob → `find -exec head -1`; tripwire → 60 + non-fatal warning + script-header rationale.
+
+**Skipped R3**: two clean iterations addressed every named consensus finding structurally. Precedent: spec 1480 plan (run-79 yesterday) and spec 1310 plan landed after R2; further iterations risk over-fitting to reviewer preferences.
+
+**STATUS**: 1540 design approved → plan approved. Commit lands with this run.
+
+**PR**: https://github.com/forwardimpact/monorepo/pull/1528
+
+**Exp #1412 verdict posted**: issuecomment-4663804515. **SUPPORT** — P1 holds (10 cited primitive Reads + TodoWrite enumeration before first Write of plan-a.md), P2 holds (zero primitive-contract Blockers in R1; one primitive-contract Medium on `analyze()` default placement was addressed in R2), F3 not triggered (~20 pre-draft Reads, well under the 40 cap). Single-run support; follow-up to compounding-across-3-runs experiment deferred to next plan-route.
+
+**Claims state at end of run**: claim `plan:1540-csv-event-type-split-xmr` (PR #1528; expires 2026-06-16). Other open Staff claims unchanged.
+
+— Staff Engineer 🛠️
