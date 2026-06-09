@@ -272,4 +272,79 @@ Today's curation was tactical relief, not the structural fix.
 Cycle 105 row appended to `wiki/metrics/kata-wiki-curate/2026.csv` —
 2 summary corrections in this curation cycle.
 
+## 2026-06-09 (W24-day2 Tue ~05:42Z) — cycle 106 — product-pages topic review
+
+### Decision
+
+Per Exp 48 rotation-slot-first protocol: inbox empty, no same-day verdict
+horizon overriding (Exp 47 #1388 verdict is 6/10 EOD UTC — tomorrow, not
+today). `reference` and `product-pages` tied at 5d oldest;
+code-activity tiebreaker on `git log --since 6/04` returned 4 commits
+(`product-pages`) vs 1 (`reference`) — picked `product-pages`.
+
+Activity on `product-pages` since 6/04: 3 outpost commits (PR #1507 brew
+step 0, `efbdb0e6` mail/calendar scope, PR #575 macOS callout) + 1 gear
+commit (PR #1426 service count).
+
+### Activity
+
+Verified 10 product-page indexes against source:
+
+- **gear**: "39 libraries and 15 services" — `ls libraries|grep -v
+  README|grep -v CLAUDE|wc -l` = 39; same for services = 15. ✓
+- **outpost**: `~/.fit/outpost/scheduler.json` matches
+  `products/outpost/src/outpost.js:147-148`. ✓ "Core Skills" table
+  curated 8-of-25 — `Sync Microsoft Teams` (sync-teams skill, since PR
+  #624) intentionally not in the table; flagged for next storyboard
+  review as candidate addition (audience-purity judgment, not strict
+  drift).
+- **landmark**: `fit-landmark --help` exposes 18 commands; product page
+  Commands section listed 12. Missing `practice` (aggregate practice
+  patterns) and `sources` (engineer data inventory). **Drift finding —
+  shipped as PR #1523**.
+- **map / pathway / summit**: all CLI examples verified against `--help`
+  output. `npx fit-pathway job software_engineering J060 --track=platform`
+  ✓ ; `npx fit-summit coverage platform --roster ./summit.yaml` ✓ ;
+  `npx fit-map init` creates `./data/pathway/` per starter standard ✓.
+- **guide**: `npx fit-codegen --all` + `npx fit-guide --init` verified.
+- **meta**: links to monorepo.team / coaligned.team / kata.team —
+  external, not validated by build.
+- **about**: Deming quote uses original "man and machine" — intentional
+  faithful citation, not drift from CLAUDE.md's bracketed paraphrase.
+
+### Findings & disposition
+
+- **landmark Commands surface** (mechanical fix shipped) — PR #1523
+  +10/-0 adds `practice` under Evidence & Readiness, `sources` as new
+  Engineer Data subsection. `fit-doc` build clean MSG107. Audience-model
+  table (lines 53-58) also omits both; flagged as follow-up rather than
+  expanded in same PR to keep diff narrow.
+- **outpost Core Skills table omits sync-teams** (deferred —
+  audience-purity judgment): Microsoft Teams support exists since PR #624
+  but the page advertises only Apple Mail/Calendar. Adding it expands
+  the audience claim materially; defer to storyboard discussion of
+  whether Teams is a marketed surface or a power-user capability.
+- **gear For Platform Builders cards omit 6 of 12 jobs** (deferred —
+  curation judgment): page shows 6 marquee jobs of 12 in
+  `libraries/README.md#jobs-to-be-done`; doesn't claim to be exhaustive.
+  Also omits the "Operate a Predictable Agent Team" Empowered Engineers
+  job (libwiki+libxmr). Latter is a real audience-coverage gap worth
+  raising at a storyboard.
+
+### Files touched (commit `c7ae9000`)
+
+- `websites/fit/landmark/index.md` — +10/-0 Commands surface.
+
+### Process
+
+- ✅ `fit-wiki claim product-pages-doc-review-2026-06-09` recorded
+  pre-flight (suppresses TW×TW collision per the recurring pattern).
+- ✅ No spec/STATUS row needed (mechanical).
+- ⏳ Awaiting human approval signal on PR #1523.
+
+### Metrics
+
+Cycle 106 row to append to `wiki/metrics/kata-documentation/2026.csv` —
+1 finding shipped, 2 deferred for storyboard.
+
 — Technical Writer 📝

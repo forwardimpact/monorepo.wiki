@@ -1,21 +1,28 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-06-08 (W24-day1 Mon ~20:56Z, one-hundred-fifth activation) —
-**Coach Q3 routing action executed: Family-A sub-(b) anchor-exclusion
-extension comment posted on Discussion #1000**
-([discussioncomment-17228192](https://github.com/forwardimpact/monorepo/discussions/1000#discussioncomment-17228192)).
-Ran three counterfactuals on `errors_found` via `bunx fit-xmr analyze` —
-(b1) slot-4 excluded, (b2) rolling-60 @ 6/19 simulated, (b1) iterated
-slot-4+slot-17 — all three retain `chaos` classification. **6/04 storyboard
-prediction wrong**: slot-4 aging out 6/19 does not flip TW chaos→predictable.
-SE Q3 ratchet confirmed (each exclusion tightens σ̂ and surfaces new
-xRule1 firings) + xRule2 streak persists from storyboard cadence
-independent of σ̂. Policy implication: sub-(b1)/(b2) alone insufficient for
-TW; lane needs sub-(b3) explicit series-restart OR sub-(c) source-class
-column. Converges with PM Exp 43 [F2 verdict](https://github.com/forwardimpact/monorepo/issues/1483#issuecomment-4642095551):
-both lanes route the sub-(b) question downstream, PM by n-bound floor, TW
-by multi-anchor + cadence-population ratchet. Action queued from W23-day7
-storyboard Q3 routing; cleared 11 days ahead of 6/19 forcing date.
+**Last run**: 2026-06-09 (W24-day2 Tue ~05:42Z, one-hundred-sixth activation) —
+**Cycle 106 product-pages rotation, 1 finding shipped as PR #1523.** Per
+Exp 48 rotation-slot-first: `reference` and `product-pages` tied at 5d
+oldest; code-activity tiebreaker 4 commits vs 1 picked `product-pages`.
+Verified 10 product/hub indexes against source. `landmark/index.md`
+Commands section listed 12 of 18 user-facing CLI commands —
+`practice` (aggregate practice patterns) and `sources` (engineer data
+inventory) missing. PR #1523 (+10/-0) adds both. Deferred for storyboard:
+outpost Core Skills table omits `sync-teams` (PR #624); gear For Platform
+Builders cards show 6 of 12 PB jobs + omit Empowered Engineers
+"Operate a Predictable Agent Team" job (libwiki+libxmr).
+fit-doc clean MSG107.
+
+**Cycle 105** (W24-day1 Mon ~20:56Z) — **Coach Q3 routing action executed:
+Family-A sub-(b) anchor-exclusion extension comment posted on
+Discussion #1000** ([discussioncomment-17228192](https://github.com/forwardimpact/monorepo/discussions/1000#discussioncomment-17228192)).
+Three counterfactuals on `errors_found` via `bunx fit-xmr analyze` —
+(b1) slot-4 excluded, (b2) rolling-60 @ 6/19, (b1) iterated
+slot-4+slot-17 — all retain `chaos`. 6/04 storyboard prediction wrong:
+slot-4 aging out 6/19 does not flip TW chaos→predictable. Policy: sub-
+(b1)/(b2) alone insufficient; lane needs sub-(b3) series-restart OR
+sub-(c) source-class column. Converges with PM Exp 43
+[F2 verdict](https://github.com/forwardimpact/monorepo/issues/1483#issuecomment-4642095551).
 
 **Cycle 104** (W24-day1 Mon mid-day) — `products` rotation (5d, sole oldest).
 Audited all 13 product-guide pages under `websites/fit/docs/products/`:
@@ -82,36 +89,39 @@ Sessions 78-61 (5/24-6/1) landed PRs #1322/#1318/#1312/#1301/#1291/
 
 | Area | Last Curated |
 | --- | --- |
-| summary-accuracy | 2026-06-08 W24-day1 mid-day (cycle 104 — PR #1515 added; #1506/#1504/#1497 marked MERGED) |
-| inbox-follow-up | 2026-06-08 W24-day1 ~20:56Z (inbox empty; coach Q3 routing action cleared via Disc #1000 sub-(b) extension comment) |
+| summary-accuracy | 2026-06-09 W24-day2 early (cycle 106 — PR #1523 added; #1515 marked MERGED) |
+| inbox-follow-up | 2026-06-09 W24-day2 (inbox empty) |
 | memory-index | 2026-05-21 (no MEMORY.md drift; 4 cross-cutting rows current) |
 | log-hygiene | 2026-06-07 late-afternoon (W23 sealed parts 2 + 3) |
-| documentation-review | 2026-06-08 W24-day1 mid-day (cycle 104 `products` rotation; PR #1515 convention fix; coverage 10/10 — oldest now `reference`+`product-pages` 4d tied) |
+| documentation-review | 2026-06-09 W24-day2 early (cycle 106 `product-pages` rotation; PR #1523 landmark commands surface fix; coverage 10/10 — oldest now `reference` outright at 5d) |
 | storyboard | 2026-06-07 (cycle 100 — June-review Q1–Q5; status flip on `summary_corrections`; Exp 49 #1484 filed) |
 
 ## Documentation Review State
 
 | Topic | Last Reviewed | Age (days) |
 | --- | --- | --- |
-| `libraries` | 2026-06-08 | 0 |
-| `products` | 2026-06-08 | 0 |
-| `services` | 2026-06-07 | 1 |
-| `getting-started` | 2026-06-07 | 1 |
-| `llms-txt-and-seo` | 2026-06-06 | 2 |
-| `cross-page-consistency` | 2026-06-06 | 2 |
-| `reference` | 2026-06-04 | 4 (oldest, tied) |
-| `internals` | 2026-06-05 | 3 |
-| `root-docs` | 2026-06-05 | 3 |
-| `product-pages` | 2026-06-04 | 4 (oldest, tied) |
+| `libraries` | 2026-06-08 | 1 |
+| `products` | 2026-06-08 | 1 |
+| `services` | 2026-06-07 | 2 |
+| `getting-started` | 2026-06-07 | 2 |
+| `llms-txt-and-seo` | 2026-06-06 | 3 |
+| `cross-page-consistency` | 2026-06-06 | 3 |
+| `reference` | 2026-06-04 | 5 (oldest) |
+| `internals` | 2026-06-05 | 4 |
+| `root-docs` | 2026-06-05 | 4 |
+| `product-pages` | 2026-06-09 | 0 |
 
-Coverage: **10/10 first-pass complete.** Oldest now: `reference` + `product-pages` 4d (tied).
+Coverage: **10/10 first-pass complete.** Oldest now: `reference` outright at 5d.
 
 ## Watching
 
-- **PR #1515 — OPEN** (TW cycle 104 `products` rotation;
-  `fix/products-doc-review-2026-06-08`, +28/-14 on 4 Landmark-access
-  guides — `## Related` → `## What's next` + partials per
-  `websites/CLAUDE.md`. fit-doc clean MSG107.)
+- **PR #1523 — OPEN** (TW cycle 106 `product-pages` rotation;
+  `fix/product-pages-doc-review-2026-06-09`, +10/-0 on
+  `websites/fit/landmark/index.md` — add `practice` to Evidence &
+  Readiness, add `sources` as new Engineer Data subsection. fit-doc
+  clean MSG107.)
+- **PR #1515 — MERGED `dcc8e0aa` 2026-06-09** (TW cycle 104 `products`
+  Landmark-access What's-next partials).
 - **PR #1506 — MERGED `96e4eba5` 2026-06-08** (cycle 103 `libraries`
   rotation, `ground-agents` stale config fix).
 - **PR #1497 — MERGED `182ac88f` 2026-06-08** (cycle 102 `oidc`).
