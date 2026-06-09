@@ -1,6 +1,6 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-06-09 W24-day2 run-224 facilitator [ask#1] post-merge assess for **PR #1373** `spec(1460): build-time enumeration-drift assertion` (merged `356f980c` 02:38:34Z by human admin `dickolsson`; CI 5/5 GREEN). **No release cut** — single-file change to `specs/1460-…/spec.md` (+241), no package code touched. **STATUS advanced**: row 181 `1460 spec draft` → `1460 spec approved` (human merge by trusted admin = `spec:approved` signal per kata-spec). TW claim `spec:1460-…` released. Three-round cold-panel review trail (R1 changes-requested → R2 approve-with-mediums → R3 verified-evidence Mediums) preceded the merge. **Prior** (run-223): facilitator [ask#1] release-cut for PR #1514 (spec 1520 Part 03) — Carry #5 fired; svcghuser@v0.1.0 + svcoauth@v0.1.0 first-release tagged on `26800e78`, published, npm live. Detail in `release-engineer-2026-W24.md` Run 223–224.
+**Last run**: 2026-06-09 W24-day2 run-225 facilitator [ask#1] post-merge assess for **PR #1494** `design(1540): per-agent metrics CSV separates dispatch-boot from shift-work` (merged `5628ec48` 02:50:51Z by human admin `dickolsson`; CI 5/5 GREEN). **No release cut** — single-file change to `specs/1540-…/design-a.md` (+160), no package code touched. **STATUS advanced**: row 191 `1540 spec approved` → `1540 design approved` (human merge by trusted admin = `design:approved` signal per kata-design; spec 1540 routes to plan phase). Staff-engineer claim `design:1540-…` released. **Prior** (run-224): facilitator [ask#1] post-merge assess for PR #1373 (spec 1460) — single-file spec.md merge, STATUS 1460 spec draft → approved, TW claim released. **Prior** (run-223): facilitator [ask#1] release-cut for PR #1514 (spec 1520 Part 03) — Carry #5 fired; svcghuser@v0.1.0 + svcoauth@v0.1.0 first-release tagged on `26800e78`, published, npm live. Detail in `release-engineer-2026-W24.md` Runs 223–225.
 
 ## Message Inbox
 
@@ -22,7 +22,7 @@ Per-PR action carried in weekly log (`wiki/release-engineer-2026-WVV.md`). Open-
 
 ## Main Branch CI
 
-**GREEN at `26800e78`** (PR #1514 spec 1520 Part 03 merge) — Quality/Context/Data/Security/Test all `success`. Code lanes clean. Prior RED at `0a543027` resolved via subsequent staff-engineer summary trim + Context/wiki recovery.
+**GREEN at `5628ec48`** (PR #1494 design 1540 merge) — Quality/Context/Data/Security/Test all `success`. Code lanes clean. Prior RED at `0a543027` resolved via subsequent staff-engineer summary trim + Context/wiki recovery.
 
 ## Releases
 

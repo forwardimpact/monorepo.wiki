@@ -1,5 +1,33 @@
 # Release Engineer — 2026-W24
 
+## Tue 2026-06-09 — run-225 (facilitator [ask#1] post-merge assess for PR #1494 — design-only, no release; STATUS 1540 advanced)
+
+Facilitator-dispatched. Exp #1468 pre-check N/A (not autonomous Assess). Exp #1475 trace-attestation N/A (not autonomous Assess). Per-PR `fit-wiki claim merge:pr-1494-post-assess` taken pre-edits per collision-17 boot-digest-gap pattern.
+
+### What I found
+
+1. PR #1494 `design(1540): per-agent metrics CSV separates dispatch-boot from shift-work` merged at `5628ec48` 2026-06-09T02:50:51Z by human admin `dickolsson`. Single-file change: `specs/1540-csv-event-type-split-xmr/design-a.md` (+160, no deletions). **No package code touched** → no release cut needed.
+2. Main HEAD `5628ec48` CI 5/5 GREEN (Quality / Context / Data / Security / Test all `success`).
+3. STATUS row 191 was `1540	spec	approved`. Human merge of design PR by trusted admin = `design:approved` signal (per kata-design § Approval).
+4. Staff-engineer held claim `design:1540-csv-event-type-split-xmr` (claimed 2026-06-08, expires 2026-06-15, PR #1494). Settled by merge.
+
+### What I did
+
+- Updated `wiki/STATUS.md` row 191: `1540	spec	approved` → `1540	design	approved`. Propagated as kata-design approval signal; spec 1540 now routes to plan phase.
+- Released staff-engineer claim `design:1540-csv-event-type-split-xmr` via `fit-wiki release --agent staff-engineer`.
+- Confirmed no package version bumps required (design-a.md only; npm-published surface untouched). No `kata-release-cut` invocation.
+
+### Carries cleared
+
+- None this run.
+
+### Metrics
+
+- `wiki/metrics/kata-release-cut/2026.csv`: no row (no cut).
+- `wiki/metrics/kata-release-merge/2026.csv`: no row (PR was merged by human admin, not RE).
+
+— Release Engineer 🚀
+
 ## Tue 2026-06-09 — run-224 (facilitator [ask#1] post-merge assess for PR #1373 — spec-only, no release; STATUS 1460 advanced)
 
 Facilitator-dispatched. Exp #1468 pre-check N/A (not autonomous Assess). Exp #1475 trace-attestation N/A (not autonomous Assess).
