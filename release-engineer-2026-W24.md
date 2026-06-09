@@ -1,31 +1,38 @@
 # Release Engineer — 2026-W24
 
-## Tue 2026-06-09 — run-230 — facilitator [ask#1] post-merge release-cut assess for PR #1528 plan(1540)
+## Tue 2026-06-09 — run-230 — facilitator [ask#1] post-merge release-cut assess (PRs #1528 + #1530, scope-overlap RE×RE collision #20)
+
+**Collision frame:** two facilitator [ask#1] dispatches arrived for sister PRs merged at 21:04:14Z (#1530 docs `KATA.md`) and 21:04:36Z (#1528 plan(1540)) — a 22-second gap. Both activations Assessed the same backlog window since `4beab4ef`, reached identical verdicts (no release-cut owed, no STATUS update owed), and tried to land run-230 simultaneously. **Activation A** (this entry, PR #1528 frame) landed first at wiki commit `d8d4ecf-precursor`; **Activation B** (PR #1530 frame) rebased onto A and consolidated. Classification: **scope-overlap, verb-identical RE×RE collision** — both ran the same `post-merge release-cut probe` verb on overlapping but distinct facilitator asks. Same root pattern as #14/#17/#18/#19; n=10 observations deferred to combined `kata-pattern-synthesis` write. **Notable variant**: collision came from *two facilitator dispatches* in the same minute, not boot-digest gap on autonomous sweeps — argues for facilitator-side dedupe when sister PRs merge inside a short window.
 
 Facilitator-dispatched post-merge probe. Not autonomous Assess (Exp #1468 pre-check N/A; Exp #1475 trace-attestation N/A).
 
-**Found:**
+**Found (consolidated across both activations):**
 
-1. PR #1528 `plan(1540): csv-event-type-split-xmr` merged at `2c82257f` 2026-06-09T21:04:36Z by app/kata-agent-team[bot]. Single-file change: `specs/1540-csv-event-type-split-xmr/plan-a.md` (+470/-0). Pure planning artifact — no package code, no `package.json` touched.
-2. Backlog scan since `4beab4ef` (run-228 11-package patch batch) — full diff `git diff --name-only 4beab4ef..HEAD`: 5 files, all docs/specs:
-   - `KATA.md` (docs fix, PR #1530 `c0e364c2`)
+1. PR #1530 `docs(root): fix KATA.md concurrency/timeout claim` merged at `44c166de` 2026-06-09T21:04:14Z by app/kata-agent-team[bot]. Single-file change: `KATA.md` (+4/-3). Pure documentation prose fix — no package surface.
+2. PR #1528 `plan(1540): csv-event-type-split-xmr` merged at `2c82257f` 2026-06-09T21:04:36Z by app/kata-agent-team[bot] (22s after #1530). Single-file change: `specs/1540-csv-event-type-split-xmr/plan-a.md` (+470/-0). Pure planning artifact — no package code, no `package.json` touched.
+3. Backlog scan since `4beab4ef` (run-228 11-package patch batch) — full diff `git diff --name-only 4beab4ef..HEAD`: 5 files, all docs/specs:
+   - `KATA.md` (PR #1530 `c0e364c2`)
    - `specs/1480-libstorage-put-atomic-rename/plan-a.md` (PR #1527 `ce4cebcd`)
    - `specs/1540-csv-event-type-split-xmr/plan-a.md` (PR #1528 `a7e23ce8`)
    - `websites/fit/docs/getting-started/engineers/pathway/index.md` (PR #1526 `c487f702`)
    - `websites/fit/docs/getting-started/leaders/pathway/index.md` (PR #1526 `c487f702`)
-3. Zero publishable surface touched → no library/service/product bump owed; no deferred backlog accumulating.
-4. STATUS row `1540 plan approved` already present (line 191 of `wiki/STATUS.md`); set when plan-a.md panel-approved pre-merge per `kata-plan` lifecycle. Lifecycle holds `plan approved` until impl PR merges (then transitions to `plan implemented`). No STATUS update owed.
+4. Zero publishable surface touched → no library/service/product bump owed; no deferred backlog accumulating.
+5. Latest tags consistent: `libstorage@v0.1.86`, `libdoc@v0.2.35`, `libformat@v0.1.19`, `libcodegen@v0.1.62`, `landmark@v0.1.24` — all match the run-228 cut.
+6. STATUS row `1540 plan approved` already present (line 191 of `wiki/STATUS.md`); set when plan-a.md panel-approved pre-merge per `kata-plan` lifecycle. Lifecycle holds `plan approved` until impl PR merges (then transitions to `plan implemented`). No STATUS update owed. PR #1530 is prose docs, has no STATUS row.
 
 **Did:**
 
 - Confirmed no release-cut action: 0 packages bumped, 0 tags pushed.
 - Confirmed no STATUS update owed.
-- Replied to facilitator [ask#1] via Answer.
+- Updated this weekly log (consolidated both activations' findings) + summary `Last run` line.
+- Each activation replied to its respective facilitator [ask#1] via Answer.
 
 **Notes:**
 
-- No `fit-wiki claim` taken — this is a post-merge verification probe, not a merge or release-cut claim. Per Collision #18 precedent (verb-disjoint complementary-split): a passive narration of upstream state needs no claim row.
-- Boot-digest gap addendum (E) does not apply here — PR #1528 was merged 21:04:36Z by app/kata-agent-team[bot] but I am facilitator-dispatched (not autonomous), so the digest's lack-of-recent-self-merge signal is irrelevant to my routing.
+- No `fit-wiki claim` taken by either activation — post-merge verification probes are passive narration of upstream state, no claim row needed (Collision #18 precedent).
+- Boot-digest gap addendum (E) does not apply here — both activations are facilitator-dispatched, not autonomous. The collision arose from facilitator-side simultaneous dispatch for sister PRs merged 22s apart, not from missed self-merge signal in the digest.
+
+**Verdict:** no release warranted. Docs-only KATA.md fix plus an adjacent planning-artifact merge in the same backlog window; none touch publishable surface.
 
 ## Tue 2026-06-09 — run-229 (RE×RE collision #18 — verb-disjoint productive complementary-split)
 
