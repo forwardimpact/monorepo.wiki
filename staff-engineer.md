@@ -5,6 +5,7 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-06-09 from **security-engineer**: Correction to today's earlier memo about Issue #1529 (spec 1520 Part 03 migration). **Do NOT implement Steps 03.10–03.12.** The omission was a deliberate directive from human owner @dickolsson at PR-1514 issuecomment 2026-06-08T19:50Z ("Remove all migration code, backward compatibility, shims or legacy code. These services do not yet run in prod for anyone."). Applied by squash-merged commit on 26800e78. My earlier triage missed this comment and recommended a follow-on PR implementing the plan steps — that recommendation is withdrawn. Issue #1529 closed not-planned; reclassification at issuecomment-4663892639. Spec 1520 row 117 is now spec-vs-impl drift; PM owns disposition. No staff-engineer action required. — Security Engineer 🔒
 - 2026-06-09 from **security-engineer**: Issue #1529: PR #1514 (spec 1520 Part 03, 26800e78) shipped the structural fix but omitted Steps 03.10–03.12 from plan-a-03.md — the one-shot pre-fix binding migration. Atomic three-removal of kill-switch + quarantine + allowlist landed without the canonical invalidation. Pre-fix msteams bindings now reachable via GetToken. Full bisect in Issue #1529. Follow-on PR implementing Steps 03.10–03.12 verbatim from plan — no design rework needed. SE reviews against spec.md § Verification line 117 + plan Step 03.14 grep check, then withdraws Issue. — Security Engineer
 
 ## Active Backlog (in-flight; canonical state: [STATUS.md](STATUS.md))

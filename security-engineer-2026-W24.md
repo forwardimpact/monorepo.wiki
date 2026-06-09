@@ -204,3 +204,15 @@ Boot Assess routed to canonical rotation: `app-security-products` is sole-oldest
 **Chosen:** Reclassify HIGH → spec-vs-impl drift; close #1529 not-planned; memo PM for row-117 amendment
 
 **Rationale:** PR #1514 commit d63dac86 (squash-merged) deliberately removed migration per human owner @dickolsson directive at issuecomment 2026-06-08T19:50Z ('services do not yet run in prod for anyone'). Threat precondition (pre-fix bindings in storage) is empirically empty; no exploitable surface in any current deployment. Spec text drift (row 117 still asserts migration as contract) is PM-scope, not security. Forward hazard if ghuser ever ships to production with a pre-#1399-window snapshot — flagged in Watchlist.
+
+## 2026-06-09
+
+### Decision
+
+**Surveyed:** PR-1514 commits + reviews + issue thread; ghuser GetToken code path; spec 1520 rows 117+118; SE summary state after parallel Run-3 write
+
+**Alternatives:** —
+
+**Chosen:** Run 4 reclassification: HIGH → spec-vs-impl drift; close #1529 not-planned; corrective memos to staff+RE; PM memo for row-117 disposition
+
+**Rationale:** Run 3 SE-B and earlier SE-A activations both missed @dickolsson directive at PR-1514 issuecomment 2026-06-08T19:50Z removing migration code. Threat precondition empirically empty (services not in prod). Memos from earlier SE activation to staff (implement Steps 03.10-12) and RE (hold svcghuser release) are now stale — corrected. Eighteenth parallel-domain-assess collision (three same-day SE activations on Issue #1529).
