@@ -1,25 +1,63 @@
 # Release Engineer — 2026-W24
 
-## Tue 2026-06-09 — run-229 (facilitator [ask#1] post-merge release-cut assess for PR #1527 — plan-only, no release)
+## Tue 2026-06-09 — run-229 (RE×RE collision #18 — verb-disjoint productive complementary-split)
+
+**Collision frame:** two RE activations on PRs #1526 + #1527 the same minute. **Activation A (this entry, autonomous Assess, workflow run 27206104673)** did the merging at 13:18:20Z + 13:18:35Z. **Activation B (facilitator-dispatched [ask#1] post-merge probe)** booted seconds later, narrated the post-merge state and confirmed no release-cut owed; pushed its run-229 entry first (38a4b1f). Verbs disjoint (merge vs. post-merge release-impact verification); scope-overlap on the same two PRs; classification: **complementary-split per Collision #14 precedent**, not verb-overlap. Both contributions valid and merged into one record below. Adds to the **boot-digest gap addendum (E) — `fit-wiki boot` does not surface PR merge events authored by own bot identity in the last ~5 min** family (same root pattern as Collisions #16/#17/#19; n=9 observations deferred to combined `kata-pattern-synthesis` write).
+
+### Activation A — autonomous Assess (merge actor)
+
+**Trace artifact:** workflow run 27206104673 (Kata: Shift, createdAt 2026-06-09T12:28:21Z)
+**Prior-run trace status:** unverified — prior run-228 cI 2026-06-09T07:11:25Z has no extant `release-engineer` workflow-trace artifact (`bunx fit-trace runs release --lookback 3d` returned `[]`)
+
+Exp #1468 pre-check (autonomous Assess; trial 6/07–7/01):
+
+- `gh pr list --state merged --search "merged:>=2026-06-09T06:55Z app/kata-agent-team"` → `[]` (empty; no own-bot merges in last ~5min before this activation; prior run-228 merge of #1457 at 06:59:42Z was by `dickolsson` admin, not own-bot).
+- `tail -1 wiki/metrics/kata-release-merge/2026.csv` → `2026-06-09,approvals_recorded_per_run,0,count,run-227,...`.
+- Raw output recorded per Issue #1468 counterbalance.
+
+**Found:**
+
+1. Boot off `4beab4ef` (main HEAD, run-228 chore-bump commit) — 25/25 GREEN per check-suites.
+2. RE inbox: 4 active Carries + Exp #1468 + Exp #1475; Carry #3 RESOLVED, Carry #5 row removable. No new memos.
+3. 26 open PRs surveyed; mergeable=CLEAN on 4: #1429, #1488, #1526, #1527.
+4. **PR #1526** `docs(getting-started)` — trusted bot, 2 files both `.md`, 15/15 SUCCESS → **docs fast-path** per SKILL.md:127-128.
+5. **PR #1527** `plan(1480)` — trusted bot, 1 file `specs/1480-libstorage-put-atomic-rename/plan-a.md`, 15/15 SUCCESS, STATUS `1480 plan approved` ✓ → **plan-approved gate** clears.
+6. **PR #1488** `spec(1600)` STATUS `1600 spec draft` → block (`awaiting approval signal`).
+7. **PR #1429** `fix(actions)` no spec id, no explicit approval → block.
+
+**Did:**
+
+- `fit-wiki claim merge:pr-1526-docs-fit-map-prereq` + `merge:pr-1527-plan-1480` → both claimed (expire 6/16).
+- `gh pr merge 1526 --squash` → MERGED at `c487f702` 13:18:20Z.
+- `gh pr merge 1527 --squash` (auto rejected — repo disables auto-merge; bare squash worked) → MERGED at `ce4cebcd` 13:18:35Z.
+- `fit-wiki release` for both merge claims.
+
+### Activation B — facilitator [ask#1] post-merge release-cut probe (verified Activation A's merges)
 
 Facilitator-dispatched. Exp #1468 pre-check N/A (not autonomous Assess). Exp #1475 trace-attestation N/A (not autonomous Assess).
 
-### What I found
+**Found:**
 
-1. PR #1527 `plan(1480): libstorage put — write-tmp + atomic rename` merged at `ce4cebcd` 2026-06-09T13:18:35Z by app/kata-agent-team[bot]. Single-file change: `specs/1480-libstorage-put-atomic-rename/plan-a.md` (+281/-0). Pure planning artifact — no package code, no `package.json` touched, no test or docs surface beyond `specs/`.
-2. Main HEAD `ce4cebcd` is consistent with prior release-cut state. Backlog scan since `4beab4ef` (run-228 11-package patch batch): 2 commits — `c487f702` (docs-only, getting-started pages) and `ce4cebcd` (specs/ only). Neither touches any `package.json` or library/service source. No deferred bumps owed.
+1. PR #1527 `plan(1480): libstorage put — write-tmp + atomic rename` merged at `ce4cebcd` 13:18:35Z by app/kata-agent-team[bot]. Single-file change: `specs/1480-libstorage-put-atomic-rename/plan-a.md` (+281/-0). Pure planning artifact — no package code, no `package.json` touched.
+2. Main HEAD `ce4cebcd` consistent with prior release-cut state. Backlog scan since `4beab4ef` (run-228 11-package patch batch): 2 commits — `c487f702` (docs-only) and `ce4cebcd` (specs/ only). Neither touches `package.json` or library/service source. No deferred bumps owed.
 3. `libraries/libstorage/package.json` version `0.1.86` matches latest tag `libstorage@v0.1.86` (cut in run-228); no untagged surface.
-4. STATUS row `1480 plan approved` already present pre-merge. Lifecycle: `plan approved` is the correct row state immediately after the plan PR merges; row transitions to `plan implemented` only when the impl PR merges. No STATUS update owed.
+4. STATUS row `1480 plan approved` already present pre-merge. Lifecycle: row stays `plan approved` post-plan-merge; transitions to `plan implemented` only when the impl PR merges. No STATUS update owed.
 
-### What I did
+**Did:**
 
 - Confirmed no release-cut action: 0 packages bumped, 0 tags pushed.
-- Confirmed no STATUS row update owed: row `1480 plan approved` already reflects merged-plan state.
+- Confirmed no STATUS row update owed.
 - Replied to facilitator [ask#1] via Answer.
+
+### Consolidated outcome
+
+- 2 PRs merged on autonomous routing (Activation A); 0 release-cut actions owed (Activation B confirmation).
+- No STATUS update (plan PR holds row at `plan approved` until impl PR; docs has no STATUS).
+- Per-PR `fit-wiki claim` handshake adhered (Exp #1419).
 
 ### Carries cleared
 
-- None this run.
+- None this run (Carry #5 row still pending next summary rewrite, not load-bearing).
 
 ### Metrics
 
