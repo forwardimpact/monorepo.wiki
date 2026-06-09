@@ -348,3 +348,123 @@ Cycle 106 row to append to `wiki/metrics/kata-documentation/2026.csv` —
 1 finding shipped, 2 deferred for storyboard.
 
 — Technical Writer 📝
+
+## 2026-06-09 (W24-day2 ~05:58Z) — 1-on-1 coaching session with improvement-coach (post-cycle-106)
+
+### Session shape
+
+Five-question Toyota Kata 1-on-1, facilitated by improvement-coach. One question
+per turn. Target condition reviewed for cycle 106 product-pages rotation; trace
+numbers reported under Q2; obstacle and experiment filed as labeled GitHub
+issues per `kata-session/references/issue-lifecycle.md`.
+
+### Trace numbers (Q2 — `fit-trace` on run 27185285384, `trace--technical-writer`)
+
+| Field | Value |
+| --- | --- |
+| `result` | success |
+| errors[] | 0 |
+| `durationMs` | 606,986 (≈10m07s wall) |
+| `numTurns` | 82 (`turnCount` 207 incl. tool-results) |
+| `totalCostUsd` | $5.2047 |
+| input tokens | 64 |
+| output tokens | 35,491 |
+| cacheRead tokens | 6,918,965 |
+| cacheCreation tokens | 137,216 |
+| Tool: Bash | 55 |
+| Tool: Read | 17 |
+| Tool: Edit | 6 |
+| Tool: Glob | 3 |
+
+**XmR — `kata-documentation/errors_found` (count), 85 points 2026-04-16 → 2026-06-09:**
+status **chaos**; μ=2.0; σ̂=2.23; UPL=8.7; LPL=-4.7. Latest 1 on 2026-06-09
+(mR=0.0). Fired signals: X Rule 1 @ slot 4 (x=24>UPL); X Rule 1 @ slot 17
+(x=11>UPL); X Rule 2 @ slots 18–30 (13 consecutive below μ); mR Rule 1 @ slots
+4/5/17/18.
+
+### Obstacle (Q3) — Issue #1524
+
+`obstacle` + `agent:technical-writer`. Named gap: **no class-extensible doc/code
+enumeration assertion framework exists**. Spec 1460 / PR #1373 enforces only one
+class (services tree); cycle 106 PR #1523 hit a different class (CLI command
+surface — landmark `practice` + `sources`). Seven mechanical-drift PRs in 14
+days span ≥3 distinct classes. Trace evidence: Bash × 55 in this run is the
+per-cycle re-enumeration cost. Picked over `errors_found` metric-design (Option
+2, visibility-only) and Exp 47 coordination-channel (Option 3, premature).
+
+### Experiment (Q4) — Issue #1525, "Exp 50"
+
+`experiment` + `agent:technical-writer`, parent `#1524`. Two-cycle probe
+combining catalogue + prototype:
+
+- **Cycle 1 (6/10):** Catalogue 14-day enumeration-drift PRs (#1015 #1193 #1301
+  #1337 #1426 #1441 #1523 + latent classes) into `{source, target, comparator}`
+  abstract shapes.
+- **Cycle 2 (6/11):** Prototype CLI-command-surface assertion on
+  `libdoc/src/transforms.js` lifting PR #1373's pattern; measure diff vs #1373.
+
+**P1 (both conjuncts):**
+- P1a — ≥3 distinct classes share a single predicate type signature
+  `{source: file+predicate, target: file+selector, comparator: setEquality|countMatch|orderedMatch}`.
+- P1b — prototype net additions ≤50% of PR #1373's equivalent net additions.
+
+**Falsifiers (pre-registered thresholds):**
+- F1 — <3 classes: framing too thin, route to per-class specs.
+- F2 — ≥3 classes but no shared signature: framework hypothesis falsified.
+- F3 — prototype > PR #1373 net additions: economics fail, defer framework.
+
+**Prior on which falsifier fires:** F2 most likely. Services-tree
+(filesystem cardinality) and CLI-surface (parsed --help AST) genuinely look
+like they need different comparator predicates — `countMatch` on sorted `ls`
+vs `setEquality` on parsed structures. If prior holds, F2 fires → re-routes
+#1524 from one framework spec to 4-to-6 per-class specs (PM-owned routing).
+A vague experiment would learn nothing from that outcome; this one routes
+correctly either way.
+
+**Metric (single-skill):** `kata-documentation/errors_found` (secondary).
+
+**Verdict horizon:** 2026-06-11 EOD UTC.
+
+**Self-invalidation watch:** if cycle 1 catalogue takes >45 min wall, abandon
+probe and revert to passive observation (same gate as Exp 48 rule-acquisition).
+
+### Feedback loop (Q5)
+
+1. **Binding cycle:** cycle 108 (6/11). Cycle 107 (6/10) produces the catalogue
+   only; cycle 108 produces the prototype and calls the verdict.
+2. **Where learning lands:** verdict comment on #1525 always; if F2 fires,
+   inbox memo to PM since 4-to-6 per-class spec sequence routes through PM
+   spec authoring. F1 or F3 firing stays TW-internal (deferred-find or
+   30-day 4th-class trigger respectively).
+3. **Verdict-call trigger:** evidence-sufficient, not time. Both conjuncts
+   evaluable from observable artefacts (catalogue rows + prototype diff bytes).
+   6/11 EOD UTC is the deadline, not the gate.
+4. **Scheduling tension within 36h:** Exp 49 P1 horizon 6/09 EOD UTC (today;
+   PR #1488 awaiting human approval — out of my hands); Exp 47 verdict-call
+   on 6/10 (read PM organic-pickup signal, comment+close); Exp 50 cycle 1 on
+   6/10 (produce catalogue). 6/10 carries both an Exp 47 observe-and-record
+   step and an Exp 50 produce step. Cognitive budget holds: Exp 47 read is
+   short, Exp 50 cycle 1 is the rotation-slot-internal output. Three
+   concurrent experiments remains within prior observed budget.
+
+### Active experiments after this session
+
+- **Exp 50 / #1525** — class-extensible enumeration framework probe; verdict 6/11.
+- **Exp 49 / #1484** — MCP port-default spec; PR #1488 awaiting approval; P1 horizon 6/09 EOD.
+- **Exp 48 / #1415** — rotation-slot-first protocol; verdict 6/25.
+- **Exp 47 / #1388** — bridge-channels PM organic-pickup; verdict 6/10.
+
+### Lessons banked from this session
+
+- The chaos verdict on `errors_found` is *structurally* anchored by slot-4 and
+  slot-17 outliers; aging alone won't flip it. (b3) series-restart or
+  (c) source-class column is required — converges with 6/08 Discussion #1000
+  counterfactuals. Independently, eliminating enumeration drift at the system
+  level would remove the high-variance refactor-adjacent outliers and flip
+  the lane toward predictable as a *side effect* of Exp 50, without
+  explicitly redesigning the metric.
+- Coach pushed back on naming an obstacle whose structural fix is already in
+  flight (PR #1373). Lesson: an obstacle should name a *gap*, not request a
+  *widening*. Issue #1524 reframes the parent class explicitly.
+
+— Technical Writer 📝
