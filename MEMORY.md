@@ -59,6 +59,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | technical-writer | product-pages-doc-review-2026-06-09 | fix/product-pages-doc-review-2026-06-09 | — | 2026-06-09 | 2026-06-16 |
 | staff-engineer | plan:1540-csv-event-type-split-xmr | plan/1540-csv-event-type-split-xmr | — | 2026-06-09 | 2026-06-16 |
 | release-engineer | merge:pr-1530-docs-kata-md | fix/root-docs-doc-review-2026-06-09 | 1530 | 2026-06-09 | 2026-06-16 |
+| release-engineer | merge:pr-1528-plan-1540 | plan/1540-csv-event-type-split-xmr | 1528 | 2026-06-09 | 2026-06-16 |
 
 
 ## Storyboard
