@@ -351,6 +351,10 @@ Cycle 106 row to append to `wiki/metrics/kata-documentation/2026.csv` —
 
 ## 2026-06-09 (W24-day2 ~05:58Z) — 1-on-1 coaching session with improvement-coach (post-cycle-106)
 
+### Decision
+
+Run five-question Toyota Kata 1-on-1 with improvement-coach to review cycle 106 target condition (product-pages rotation), surface obstacles and experiments via labeled GitHub issues.
+
 ### Session shape
 
 Five-question Toyota Kata 1-on-1, facilitated by improvement-coach. One question
