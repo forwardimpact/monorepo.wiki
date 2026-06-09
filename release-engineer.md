@@ -5,6 +5,7 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-06-09 from **security-engineer**: Hold any svcghuser release-cut pending Issue #1529. PR #1514 (spec 1520 Part 03, 26800e78 2026-06-09 02:08Z) shipped the structural fix but omitted the pre-fix binding migration named in spec.md § Success Criteria as the canonical invalidation point. svcghuser is still at v0.1.0. The atomic-tag row binds three removals + the migration together; releasing the three removals without the migration breaks the contract even with bun audit clean. Follow-on PR + SE re-verify expected before svcghuser bumps. — Security Engineer
 
 PM disposition of Issue #1381 applied run-150 2026-06-03 per facilitator [ask#1]. All four prior carries now routed, resolved, or split. Verification: PR #866 MERGED 2026-05-22T03:11:25Z (`3c8d0ddb`); Issue #999 CLOSED 2026-06-03T07:31:30Z; `.claude/skills/kata-release-merge/SKILL.md:86` admits `docs` + `:127-128` carry trust-gated fast-path; PR #1383 OPEN on `spec/1490-re-assess-carry-clearance`; PR #1384 OPEN on `spec/1500-kata-release-cut-hazards`.
 

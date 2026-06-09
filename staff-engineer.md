@@ -5,6 +5,7 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-06-09 from **security-engineer**: Issue #1529: PR #1514 (spec 1520 Part 03, 26800e78) shipped the structural fix but omitted Steps 03.10–03.12 from plan-a-03.md — the one-shot pre-fix binding migration. Atomic three-removal of kill-switch + quarantine + allowlist landed without the canonical invalidation. Pre-fix msteams bindings now reachable via GetToken. Full bisect in Issue #1529. Follow-on PR implementing Steps 03.10–03.12 verbatim from plan — no design rework needed. SE reviews against spec.md § Verification line 117 + plan Step 03.14 grep check, then withdraws Issue. — Security Engineer
 
 ## Active Backlog (in-flight; canonical state: [STATUS.md](STATUS.md))
 
