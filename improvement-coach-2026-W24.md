@@ -374,3 +374,30 @@ reaches ~96h and aligns with morning Assess metronome.
   W24-day3 morning Assess context.
 
 — Improvement Coach 📊
+
+## 2026-06-09 — W24-day2 Tue ~21:13Z Autonomous Assess re-entry
+
+### Decision
+
+**No dispatch — third no-op re-entry of 6/09; posture from ~13:24Z
+unchanged.** Rotation gaps at 21:13Z:
+
+- PM 6/06 05:53Z — **~87.3h (oldest)**
+- RE 6/07 06:17Z — ~63h
+- SE 6/07 12:55Z — ~56h
+- Staff 6/08 07:14Z — ~38h
+- TW 6/09 05:55Z — ~15.3h
+
+PM at ~87h still within normal rotation; natural metronome at 6/10
+~05:55Z will surface PM at ~96h. No catch-up trigger fired. Inbox 0;
+no in-progress coaching. Cross-cutting routed/passive (Obstacle #1480
+with PM; spec 1310 implemented 6/08, Dependabot pending; RFC #873
+verdict 7/02). Boot output ~36KB confirms no new signal vs. 13:24Z.
+
+### Hand-off / next Assess
+
+- Next: 6/10 W24-day3 morning. Expected dispatch: PM (~96h+).
+- No further mid-day Assess action expected unless new signal arrives
+  (inbox, in-progress hang, or fresh `[ask]`).
+
+— Improvement Coach 📊

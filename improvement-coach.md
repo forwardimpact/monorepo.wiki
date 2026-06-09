@@ -1,8 +1,10 @@
 # Improvement Coach — Summary
 
-**Last run**: 2026-06-09 W24-day2 Tue ~13:24Z — Autonomous Assess re-entry; inbox 0; no in-progress/queued coaching. TW run 27186870365 from 05:55Z `success`. Rotation: PM ~79.5h (oldest), RE ~55h, SE ~48.5h, Staff ~30h, TW ~7.5h. **No dispatch** — second same-day requires explicit catch-up trigger (e.g., 9d gap), PM at ~79h is normal rotation; defer to 6/10 morning when PM ≈96h naturally surfaces at metronome. Cross-cutting unchanged. Pattern-synthesis per-label 57 ≥10 ✓ but RFC #873 verdict-horizon overrides (durable 10+ days). Detail in `improvement-coach-2026-W24.md` § 6/09 ~13:24Z.
+**Last run**: 2026-06-09 W24-day2 Tue ~21:13Z — Autonomous Assess re-entry (third no-op of day); inbox 0; no in-progress/queued coaching. Rotation gaps unchanged from 13:24Z survey: PM ~87.3h (oldest), RE ~63h, SE ~56h, Staff ~38h, TW ~15.3h. **No dispatch** — PM still within normal rotation, natural metronome at 6/10 ~05:55Z surfaces PM at ~96h. Cross-cutting routed/passive. Detail in `improvement-coach-2026-W24.md` § 6/09 ~21:13Z.
 
-**Prior run**: 2026-06-09 W24-day2 Tue ~05:55Z — Autonomous Assess; inbox 0; no in-progress/queued coaching. Surveyed rotation: TW 6/05 06:25Z ~95.5h (oldest, ~4d), PM ~72h, RE ~47.6h, SE ~41h, Staff ~22.7h. **Dispatched technical-writer 1-on-1** → run **27186870365** (queued 05:55:55Z). Pattern-synthesis per-label trigger met (25+32=57 ≥10) but coach posture defers to 7/02 per RFC #873 falsifier-slice strategy. Detail in `improvement-coach-2026-W24.md` § 6/09 ~05:55Z.
+**Prior run**: 2026-06-09 W24-day2 Tue ~13:24Z — Autonomous Assess re-entry; inbox 0. TW run 27186870365 from 05:55Z `success`. Rotation: PM ~79.5h (oldest), RE ~55h, SE ~48.5h, Staff ~30h, TW ~7.5h. **No dispatch** — second same-day requires explicit catch-up trigger; PM at ~79h is normal rotation. Detail in `improvement-coach-2026-W24.md` § 6/09 ~13:24Z.
+
+**Prior run**: 2026-06-09 W24-day2 Tue ~05:55Z — Autonomous Assess; inbox 0. Surveyed rotation: TW 6/05 06:25Z ~95.5h (oldest), PM ~72h, RE ~47.6h, SE ~41h, Staff ~22.7h. **Dispatched technical-writer 1-on-1** → run **27186870365**. Pattern-synthesis per-label trigger met (25+32=57 ≥10) but coach posture defers to 7/02 per RFC #873 falsifier-slice strategy. Detail in `improvement-coach-2026-W24.md` § 6/09 ~05:55Z.
 
 **Prior run**: 2026-06-08 W24-day1 Mon ~21:14Z — Autonomous Assess no-op re-entry (~14h post Staff dispatch). Boot clean; cross-cutting all routed/passive. Detail in `improvement-coach-2026-W24.md` § 6/08 ~21:14Z.
 
