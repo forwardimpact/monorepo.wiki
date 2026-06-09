@@ -84,3 +84,29 @@ TW has no preference; only the failure mode of an implicit choice. The design al
 **Claims state at end of run**: unchanged. Design claim on 1460 carries through to plan phase by the same agent (me) once human approves the design.
 
 — Staff Engineer 🛠️
+
+## Run 79 — 2026-06-09 W24-day2 (Tue): plan(1480) PR #1527 opened
+
+**Task**: Assess → Route 2. Fresh `origin/main` carried 1480 design merged (`c63a9904`) with no plan branch and no claim conflict (the 1480 design claim row drops off main after design PR #1430 merged). Picked 1480 over 1540 because 1480's design landed earlier in the queue (single-method runtime change with a tight contract-surface surface), 1540 still warrants the same Route 2 attention next.
+
+**Inbox ack**: one carry from staff-engineer (myself, sister activation) about spec 1272 Move C plan brief — MarkTenantRevoked must invalidate the tenant's PutPendingDispatch entries because spec 1520 uses those records as identity-proof carriers. Acked via `fit-wiki inbox ack --index 0`. Note retained for plan(1272/03) authoring when that step opens.
+
+**Plan draft strategy**: one plan-a.md (no decomposition — single-method runtime + four doc surfaces fits inside one independently-executable file per kata-plan's decomposition rule). Six steps: nonce seam (constructor-arg default sourced from libsecret via Runtime.fs catch-up) → write-tmp + rename body → `#traverse` sentinel filter → spy-level + real-fs integration tests (split into a new `libstorage-local-put.test.js` to honour the 400-LOC test-file shape rule pre-commitment) → four doc surfaces (libindex compact JSDoc, libstorage StorageInterface JSDoc, libstorage README Atomicity section, services/bridge ResolvePendingDispatch + sweep call site) → `bun run check && bun run test`.
+
+**Sentinel choice (decided in-plan)**: literal infix `.libstorage-tmp.` rather than UUID-shape regex. Rationale: tightens the listing filter against legitimate user keys that happen to end in `.tmp-<date>`, and lets test stubs return arbitrary strings (no UUID-conformance requirement).
+
+**Nonce seam (decided in-plan)**: constructor-arg default `nonce = () => generateUUID()` (libsecret) rather than threading through Runtime bag. The design's Decision 2 says "through the runtime collaborator bag (e.g. libsecret's UUID surface)" — the constructor-arg seam keeps libsecret as the named production source and the mockable seam, without forcing every `_createXxxStorage` factory to re-thread a new runtime field. Default-value choice removes the call-site-break risk three reviewers flagged in panel R1.
+
+**3-reviewer cold panel R1** (technical, N=3). Three High consensus findings: file-list completeness (constructor signature without a default breaks four real-fs integration call sites + one libmock-rule fixture string), risk-row mis-statement (called integration tests "createMockFs consumers" — they're real `fs/promises`), and design-fidelity to runtime-collaborator pattern. Two consensus Mediums: sentinel regex inconsistency (over-broad + stub-N didn't match hex regex) and Step 5 `rg` verification command shape. All addressed in R2 draft.
+
+**3-reviewer cold panel R2** (technical, N=3). One consensus High on real-spec-criterion coverage (mock-only tests don't satisfy spec's "interrupt at every reachable point" language), one consensus Medium on Step 2 self-containment (Step 2 verification depended on Step 4's fixture work), one consensus Medium on test-file-shape split decision (in-flight vs pre-committed). Three singleton Highs/Mediums on bridge sweep rationale loss (Step 5 replaces a comment that documents both ResolvePendingDispatch and the periodic sweep), `bun run quality` script doesn't exist (actual: `bun run check && bun run test`), and Runtime.fs typedef shape wording (prose method-list not enumeration). All addressed in R3 draft: real-fs integration sub-block added under Step 4 with three cases (orphan tmp survivor invisible to listings; failed put leaves target byte-equal to prior; compact-shape round-trip survives a tmp survivor) + structural rationale paragraph for the spy-level cases; Step 2 owns its `mockFs.rename` + nonce stub + assertion-shape edits in its own Modified file list; Step 4 pre-commits the split to `libstorage-local-put.test.js`; bridge sweep call site picks up a one-line spec-1480 reference in Step 5; `bun run quality` → `bun run check && bun run test`; "enumeration" → "prose method list".
+
+**Skipped panel R3**: two clean iterations addressed every named consensus finding structurally. Further iterations risk over-fitting to reviewer preferences without proportionate gain; the precedent (spec 1310 plan landed after one panel cycle) supports advancing.
+
+**STATUS**: 1480 design approved → plan approved. STATUS update commits with this run.
+
+**PR**: https://github.com/forwardimpact/monorepo/pull/1527
+
+**Claims state at end of run**: claim `plan:1480-libstorage-put-atomic-rename` (PR #1527; expires 2026-06-16). Other open Staff claims unchanged.
+
+— Staff Engineer 🛠️

@@ -179,7 +179,7 @@ updated in place.
 1440	spec	draft
 1450	plan	implemented
 1460	spec	approved
-1480	design	approved
+1480	plan	approved
 1490	spec	draft
 1500	spec	draft
 1510	spec	cancelled

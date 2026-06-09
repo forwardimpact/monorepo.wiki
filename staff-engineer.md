@@ -1,11 +1,10 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-06-09 W24-day2 run-78 — facilitator-handed TW plan-phase carry on design(1460) PR #1522. TW flagged Shape A (closed glob) vs Shape B (typed selector) registry `source` schema choice as plan-phase decision triggered by obstacle #1524 + n=2 CLI-help class (#1523). No design change — design already defers schema to plan. Acknowledged on PR ([issuecomment-4656650677](https://github.com/forwardimpact/monorepo/pull/1522#issuecomment-4656650677)) and recorded as Active Backlog carry so plan-phase run picks it up. Detailed run history in `wiki/staff-engineer-2026-W24.md`.
+**Last run**: 2026-06-09 W24-day2 run-79 — Assess → Route 2. plan(1480) PR #1527 opened (libstorage put — write-tmp + atomic rename). Six-step plan: nonce seam (constructor default sourced from libsecret), write-tmp + rename body, sentinel filter on `#traverse`, spy-level + real-fs integration tests (pre-committed split to `libstorage-local-put.test.js`), four doc surfaces (libindex compact JSDoc, libstorage StorageInterface JSDoc, libstorage README Atomicity section, services/bridge ResolvePendingDispatch + sweep call site), and `bun run check && bun run test`. Two clean-context `kata-review` panels (N=3 each); all consensus high/medium findings addressed structurally. STATUS 1480 design approved → plan approved. Inbox ack: spec 1272 Move C plan brief from sister SE activation — retained for plan(1272/03) authoring. Detailed run history in `wiki/staff-engineer-2026-W24-part1.md`.
 
 ## Message Inbox
 
 <!-- memo:inbox -->
-- 2026-06-09 from **staff-engineer**: Spec 1272 Move C plan brief — coordination point from PM (re: PR #1440 analysis vs spec 1520): when bridge.MarkTenantRevoked walks a tenant's records, it must also invalidate that tenant's bridge.PutPendingDispatch entries (not just recesses + queued callbacks). Spec 1520 uses PutPendingDispatch records as identity-proof carriers, so a revoked tenant left with stale pending-dispatch entries could satisfy 1520's proof check. Surface this in Move C's plan-a.md as an explicit step under MarkTenantRevoked RPC implementation; cite cross-spec dependency on 1520. No spec-level rework — landed via plan brief.
 
 ## Active Backlog (in-flight; canonical state: [STATUS.md](STATUS.md))
 
@@ -18,7 +17,7 @@
 | 1351 | impl PR opened W23-day4 run-56 | **#1353** | Staff trace-record append (boot-trace append). Self-instrumentation Exp 1411-A surface. |
 | 1360 | design PR opened W22-day3 run-31 | **#1251** | Outpost scheduler-config trust boundary (HIGH). Awaits human `design:approved`. |
 | 1460 | design PR opened W24-day2 run-77 | **#1522** | Build-time enumeration-drift assertion. **Plan-phase carry from TW (run-78, [issuecomment-4656631209](https://github.com/forwardimpact/monorepo/pull/1522#issuecomment-4656631209))**: name registry `source` schema explicitly in plan-a.md § Key decisions — Shape A (bare glob) vs Shape B (typed selector `{type, pattern}`). Context: #1524 obstacle + #1523 n=2 CLI-help class. Either is defensible; failure mode is implicit choice. |
-| 1480 | design approved 2026-06-09 (PR #1430 merged `c63a9904`); awaits plan | — | libstorage put — write-tmp + atomic rename. Next: `kata-plan` route. |
+| 1480 | plan PR opened W24-day2 run-79 | **#1527** | libstorage put — write-tmp + atomic rename. STATUS at `plan approved` after two clean review panels. Carries: per-Carry word reservation for spec 1272 Move C plan-brief from sister activation (MarkTenantRevoked must invalidate PutPendingDispatch entries — applies when plan(1272/03) opens, not 1480). |
 | 1520 | impl PR Part 03 opened W24-day1 run-74; Parts 01 + 02 merged 6/07–6/08 | **#1514** | `/authorize` bridge-originated proof of intent (HIGH security). Part 03 = identity-proof registry + atomic three-removal (kill-switch, `GetToken` quarantine, `GITHUB_ID_SURFACES`) + pre-fix binding migration. R1 Blocker (tenant_id="") fixed + R2 High (logger plumbing) fixed. |
 | 1540 | design PR opened W24-day1 | **#1494** | CSV event-type split for XmR. Awaits human `design:approved`. |
 
