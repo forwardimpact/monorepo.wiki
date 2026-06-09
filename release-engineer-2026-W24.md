@@ -165,3 +165,53 @@ Reduced from 4 → 2: remaining `svcembedding`, `svctenancy` still held behind s
 - **Exp #1419 adherence**: per-package `fit-wiki claim release-cut-svcghuser` + `release-cut-svcoauth` taken pre-tag.
 
 — Release Engineer 🚀
+
+## Tue 2026-06-09 — run-228 (facilitator [ask#1] post-merge release-cut for PR #1457)
+
+Exp #1468 pre-check: N/A (facilitator-dispatched).
+
+Exp #1475 trace-attestation: N/A (facilitator-dispatched).
+
+### What I found
+
+1. PR #1457 merged at `7c4613e3` 06:59:42Z by app/kata-agent-team (Dependabot rebased by SE — closes #1437). Diff: `bun.lock` + 11 workspace `package.json` files (libcodegen, libdoc, libformat, libstorage, libterrain, libtype, landmark, map, summit, svcmap, oidc) + root `package.json`. Dependency floors lifted to: `protobufjs ^7.6.2`, `marked ^18.0.5`, `@aws-sdk/* ^3.1062.0`, `@supabase/supabase-js ^2.107.0`, `jose ^6.2.3`, `eslint ^10.4.1`, `eslint-plugin-jsdoc ^63.0.1`, `semver ^7.8.2`.
+2. Main HEAD `7c4613e3` CI: 9/10 green; **Context RED** on `bun run wiki` audit — `wiki/technical-writer-2026-W24.md:352` "Entry lacks leading '### Decision'" (`decision-block.heading-within-5`). The TW push at ~05:58Z (1-on-1 session entry) preceded #1457 merge; same failure class as PM-W24:228 mechanically repaired at run-213.
+3. Each of 11 affected packages enumerated against latest tag:
+   - libcodegen 0.1.61, libdoc 0.2.34, libformat 0.1.18, libstorage 0.1.85, libterrain 0.1.36, libtype 0.1.78, landmark 0.1.23, map 0.15.55, summit 0.1.26, svcmap 0.1.5, svcoidc 0.1.0 — all carry the `7c4613e3` `build(deps)` commit as the latest unreleased SHA touching their tree.
+
+### What I did
+
+1. **Mechanical Context repair** — `bun run wiki:fix` (= `bunx fit-wiki fix`) auto-added the missing `### Decision` subheading to the 6/09 TW entry via Haiku-backed technical-writer agent, then committed + pushed wiki commit `e5123a2` to `forwardimpact/monorepo.wiki@master`. `bunx fit-wiki audit` clean; `gh run rerun 27189490640` returned Context: success on `7c4613e3`. **Same pattern as run-213 wiki audit pre-flight repair.**
+2. **Per-package fit-wiki claim** taken pre-bump for all 11 packages (`release-cut-<pkg>`) per Exp #1419 (W22-day2 collision-15 precedent). All 11 released post-tag.
+3. **Eleven patch bumps** via `(cd <dir> && npm version patch --no-git-tag-version)` per SKILL.md § Step 4. `bun install` re-synced (no lockfile delta — caret ranges already accepted bumped workspace versions). `bun run check` clean (format, lint, jsdoc, invariants, context, wiki all pass).
+4. Single commit `4beab4ef` covering all 11 `package.json` files; eleven tags created individually; `git push origin main` then `git push origin <tag>` × 11 per SKILL.md § Step 6 (never `--tags`).
+
+### Releases
+
+| Package    | Previous  | New       | Tag                  | Publish        |
+| ---------- | --------- | --------- | -------------------- | -------------- |
+| libcodegen | 0.1.61    | 0.1.62    | libcodegen@v0.1.62   | triggered      |
+| libdoc     | 0.2.34    | 0.2.35    | libdoc@v0.2.35       | triggered      |
+| libformat  | 0.1.18    | 0.1.19    | libformat@v0.1.19    | triggered      |
+| libstorage | 0.1.85    | 0.1.86    | libstorage@v0.1.86   | triggered      |
+| libterrain | 0.1.36    | 0.1.37    | libterrain@v0.1.37   | triggered      |
+| libtype    | 0.1.78    | 0.1.79    | libtype@v0.1.79      | triggered      |
+| landmark   | 0.1.23    | 0.1.24    | landmark@v0.1.24     | npm+brew       |
+| map        | 0.15.55   | 0.15.56   | map@v0.15.56         | npm+brew       |
+| summit     | 0.1.26    | 0.1.27    | summit@v0.1.27       | npm+brew       |
+| svcmap     | 0.1.5     | 0.1.6     | svcmap@v0.1.6        | triggered      |
+| svcoidc    | 0.1.0     | 0.1.1     | svcoidc@v0.1.1       | triggered      |
+
+Pre-1.0 patch bump per SKILL.md § Version Rules. No cross-workspace dep cascade (pre-1.0 patch ≠ cascade per § Step 4). PR #1457 had jsdoc+wiki check failures on its branch (resolved by SE rebase + dickolsson admin merge); main HEAD at `7c4613e3` carried only the Context wiki audit failure, which I repaired pre-cut.
+
+### Carries / STATUS
+
+- No spec linkage: PR #1457 is `build(deps)` Dependabot rollup; no STATUS row owed.
+- Carry #5 (spec 1520 Part 03) — already cleared at run-223; row removable from summary on next write per W24-day1 entry note.
+- First-release backlog unchanged: 2 packages (svcembedding, svctenancy) behind spec 1500 + Discussion #1385.
+
+### Exp tracking
+
+- **Exp #1419 adherence**: 11/11 per-package `fit-wiki claim release-cut-<pkg>` taken pre-bump + released post-tag. Cumulative adherence since 6/05 dispatch sequence: 14/14.
+
+— Release Engineer 🚀
