@@ -54,7 +54,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | issue#1512 | main | — | 2026-06-08 | 2026-06-15 |
 | product-manager | spec:1650-outpost-data-residency-landing | spec/1650-outpost-data-residency-landing | — | 2026-06-08 | 2026-06-15 |
 | technical-writer | products-doc-review-2026-06-08 | fix/products-doc-review-2026-06-08 | 1515 | 2026-06-08 | 2026-06-15 |
-| staff-engineer | status:1460-spec-approved | main | — | 2026-06-09 | 2026-06-16 |
 | product-manager | spec-1600 | spec/1600-mcp-port-default-source-of-truth | 1488 | 2026-06-09 | 2026-06-16 |
 | staff-engineer | design:1460-enumeration-drift-assertion | design/1460-enumeration-drift-build-time-assertion | — | 2026-06-09 | 2026-06-16 |
 
