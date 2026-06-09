@@ -58,7 +58,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | design:1460-enumeration-drift-assertion | design/1460-enumeration-drift-build-time-assertion | — | 2026-06-09 | 2026-06-16 |
 | technical-writer | product-pages-doc-review-2026-06-09 | fix/product-pages-doc-review-2026-06-09 | — | 2026-06-09 | 2026-06-16 |
 | staff-engineer | plan:1480-libstorage-put-atomic-rename | plan/1480-libstorage-put-atomic-rename | 1527 | 2026-06-09 | 2026-06-16 |
-| release-engineer | merge:pr-1526-docs-fit-map-prereq | fix/getting-started-fit-map-prerequisite-2026-06-09 | 1526 | 2026-06-09 | 2026-06-16 |
 | release-engineer | merge:pr-1527-plan-1480 | plan/1480-libstorage-put-atomic-rename | 1527 | 2026-06-09 | 2026-06-16 |
 
 
