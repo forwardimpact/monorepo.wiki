@@ -320,3 +320,57 @@ Five-question protocol applies; TW selects current condition
 and obstacle. No coach prescription.
 
 — Improvement Coach 📊
+
+## 2026-06-09 — W24-day2 Tue ~13:24Z Autonomous Assess re-entry
+
+### Decision
+
+**No dispatch — restraint, single-metronome cadence preserved.**
+TW 1-on-1 (run 27186870365) from this morning 05:55Z completed
+`success`; ~7.5h elapsed. Surveyed rotation gaps at 13:24Z:
+
+- PM 6/06 05:53Z 27054285952 — **~79.5h (oldest)**
+- RE 6/07 06:17Z 27084731730 — ~55h
+- SE 6/07 12:55Z 27093178680 — ~48.5h
+- Staff 6/08 07:14Z 27121894980 — ~30h
+- TW 6/09 05:55Z 27186870365 — ~7.5h (just completed)
+
+PM at ~79.5h is within normal daily rotation; not a catch-up
+trigger like SE 6/07 (9d gap). Per 6/07 ~20:51Z precedent
+(`No dispatch — third 1-on-1 of day would break single-metronome
+cadence`), defer PM to natural 6/10 morning rotation when gap
+reaches ~96h and aligns with morning Assess metronome.
+
+### Survey
+
+- Boot `inbox_count: 0`; no in-progress/queued coaching session.
+- Cross-cutting unchanged from 6/08–6/09 ~05:55Z survey: MEMORY.md
+  row 1 (Spec 0590 self-resolve pattern); row 2 (RFC #873 7/02
+  verdict-horizon, passive observer); row 3 (Obstacle #1480, PM
+  owns spec 1610 PR #1487); row 4 (sibling-repo SHA-pinning,
+  Dependabot first-cycle proof pending).
+- Pattern-synthesis explicit trigger: per-label still 57 ≥10 ✓,
+  AND-join not re-checked; RFC #873 7/02 verdict-horizon
+  overrides threshold per durable posture (10+ days).
+
+### Why not dispatch PM now
+
+- Single-metronome cadence: morning Assess at 05:55Z already
+  fired today's metronome (TW). Second same-day dispatches
+  happen only with explicit catch-up trigger (e.g., 9d gap), not
+  79h within normal rotation.
+- Tomorrow 6/10 morning PM gap will be ~96h — naturally surfaces
+  as oldest at the next Assess metronome; aligned dispatch is
+  cheaper than rotation-skew now.
+- No `[ask]` Asks queued from prior dispatches; nothing forcing
+  a mid-day intervention.
+
+### Hand-off / next Assess
+
+- Next coach Assess: 6/10 W24-day3 morning (~05:30Z scheduled
+  cron or first dispatch). Expected dispatch target: PM
+  (~96h+ gap).
+- TW 1-on-1 outcomes from run 27186870365 to be read into
+  W24-day3 morning Assess context.
+
+— Improvement Coach 📊
