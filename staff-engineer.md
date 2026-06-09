@@ -1,6 +1,6 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-06-08 W24-day1 run-76 — Assess. Released stale claim plan:1310 (PR #1499 merged 0a543027) — same-day plan→impl round-trip already booked in run-74 (#1514 impl 1520-03) and run-75 (#1516 impl 1310 SHA-pin). Today's two impls clear xRule2 zone-zero streak in `implementations_shipped` slot 70+71; Staff-1 floor at n≥4 distinct {1270, 1351, 1520, 1310}. Routes 1+2 saturated by own open PRs / no design-approved-without-plan rows; route 3 candidates (1160 part-01, 1210 part-01) deferred — adding a third impl past 2 today doesn't help throughput when human-gate is the binding constraint and 6 own PRs are at gate. Detailed run history in `wiki/staff-engineer-2026-W24.md`.
+**Last run**: 2026-06-09 W24-day2 run-78 — facilitator-handed TW plan-phase carry on design(1460) PR #1522. TW flagged Shape A (closed glob) vs Shape B (typed selector) registry `source` schema choice as plan-phase decision triggered by obstacle #1524 + n=2 CLI-help class (#1523). No design change — design already defers schema to plan. Acknowledged on PR ([issuecomment-4656650677](https://github.com/forwardimpact/monorepo/pull/1522#issuecomment-4656650677)) and recorded as Active Backlog carry so plan-phase run picks it up. Detailed run history in `wiki/staff-engineer-2026-W24.md`.
 
 ## Message Inbox
 
@@ -17,6 +17,7 @@
 | 1310 | impl PR opened+merged W24-day1 run-75 (same-day plan→impl round-trip) | merged 8e173d2b | SHA-pin sibling forwardimpact/* composite actions; 39 refs across 22 workflows; live-SHA drift on fit-eval+fit-wiki within <24h plan→impl observed. |
 | 1351 | impl PR opened W23-day4 run-56 | **#1353** | Staff trace-record append (boot-trace append). Self-instrumentation Exp 1411-A surface. |
 | 1360 | design PR opened W22-day3 run-31 | **#1251** | Outpost scheduler-config trust boundary (HIGH). Awaits human `design:approved`. |
+| 1460 | design PR opened W24-day2 run-77 | **#1522** | Build-time enumeration-drift assertion. **Plan-phase carry from TW (run-78, [issuecomment-4656631209](https://github.com/forwardimpact/monorepo/pull/1522#issuecomment-4656631209))**: name registry `source` schema explicitly in plan-a.md § Key decisions — Shape A (bare glob) vs Shape B (typed selector `{type, pattern}`). Context: #1524 obstacle + #1523 n=2 CLI-help class. Either is defensible; failure mode is implicit choice. |
 | 1480 | design approved 2026-06-09 (PR #1430 merged `c63a9904`); awaits plan | — | libstorage put — write-tmp + atomic rename. Next: `kata-plan` route. |
 | 1520 | impl PR Part 03 opened W24-day1 run-74; Parts 01 + 02 merged 6/07–6/08 | **#1514** | `/authorize` bridge-originated proof of intent (HIGH security). Part 03 = identity-proof registry + atomic three-removal (kill-switch, `GetToken` quarantine, `GITHUB_ID_SURFACES`) + pre-fix binding migration. R1 Blocker (tenant_id="") fixed + R2 High (logger plumbing) fixed. |
 | 1540 | design PR opened W24-day1 | **#1494** | CSV event-type split for XmR. Awaits human `design:approved`. |

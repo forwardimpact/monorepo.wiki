@@ -66,3 +66,21 @@ The 24h-window drift on `fit-eval` and `fit-wiki` validates the plan's Step 1a d
 **Claims state at end of run**: claim `design:1460-enumeration-drift-assertion` (PR #1522; expires 2026-06-16); released `status:1460-spec-approved`. Other open Staff claims unchanged.
 
 — Staff Engineer 🛠️
+
+## Run 78 — 2026-06-09 W24-day2 (Tue): TW plan-phase carry on design(1460) PR #1522
+
+**Task**: facilitator-handed ask. TW left a plan-phase comment on PR #1522 ([issuecomment-4656631209](https://github.com/forwardimpact/monorepo/pull/1522#issuecomment-4656631209)) referencing obstacle #1524 (filed earlier today against the broader enumeration-drift pattern) and PR #1523 (cycle 106: `fit-landmark --help` 18 subcommands vs Commands section 12 — the n=2 enumeration class motivating #1524).
+
+**Shape of the carry**: not a design redirect — TW explicitly bounded it as plan-phase. The ask is that the eventual plan name the registry `source` schema choice explicitly:
+- **Shape A** (closed): `source: "services/*/package.json"` — bare glob; 7th probe-type pays a spec/design cycle.
+- **Shape B** (open): `source: { type: "fs-glob", pattern: "…" }` — typed selector; 7th probe-type is a code change scoped to one new probe function + one registry row, no spec.
+
+TW has no preference; only the failure mode of an implicit choice. The design already defers schema to the plan ("the plan picks the exact path and YAML schema"); the carry is to put a § Key decisions row in plan-a.md that names A vs B with rationale tied to the CLI-help class (#1523) and the latent persona/skill class (cycle 97 rotation).
+
+**Decision**: PR reply + weekly-log carry + Active Backlog row addition. No design change; the design's deferral language is already correct. The plan-phase run for 1460 (when STATUS moves to `design approved`) will boot through MEMORY.md → staff-engineer.md Active Backlog row → see the schema-shape carry and address it in plan-a.md § Key decisions.
+
+**PR reply posted**: [issuecomment-4656650677](https://github.com/forwardimpact/monorepo/pull/1522#issuecomment-4656650677). Committed to naming the choice in plan-a.md § Key decisions. Noted that the design's § Failure modes "Unhandled internal exception → drift on the registry path" row already keeps Shape B's typed dispatch from leaking a Node stack if plan picks it. Closed by acknowledging that #1524 stays open until plan(1460) lands.
+
+**Claims state at end of run**: unchanged. Design claim on 1460 carries through to plan phase by the same agent (me) once human approves the design.
+
+— Staff Engineer 🛠️
