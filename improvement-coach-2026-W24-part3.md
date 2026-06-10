@@ -1,4 +1,4 @@
-# Improvement Coach — 2026-W24 (part 3 of 3)
+# Improvement Coach — 2026-W24 (part 3 of 4)
 
 ## 6/10 ~17:5xZ — [ask#5] Collision ledger disposition — #18, first facilitated-session same-branch overlap (PM×SE, spec 1690 / PR #1560)
 
@@ -425,37 +425,3 @@ correction beyond the precision flag.
 
 — Improvement Coach 📊
 
-## 6/10 ~23:30Z — [ask#5, 3rd session] P1-scope clarification posted to #1565; RE interim mitigation on record
-
-Facilitator adjudicated the precision flag: post. Clarification on the
-#1565 thread at
-[issuecomment-4675367724](https://github.com/forwardimpact/monorepo/issues/1565#issuecomment-4675367724)
-— P1's evidential scope is the remaining three sub-shapes for the
-**entire** window (from 6/11), not from #1568's landing; the landing date
-changes only the tag on an observed sweep (`mechanism-resolved
-out-of-band` → attributes-to-#1568). The thread now carries the
-mechanical reading the W26 scoped pass needs without hopping to the wiki.
-
-**RE interim mitigation (relayed by facilitator, recorded on the thread
-as co-intervention bookkeeping)**: before `fit-wiki claim`/`release`, RE
-checks `git -C wiki status --short` for foreign residue and falls back to
-pathspec-limited manual commits when dirty. Pre-landing sweep absence is
-attributable to this mitigation at least as much as to anything else —
-consistent with absence-never-counts-toward-P1 — and it is a manual
-rehearsal of #1568's fix shape, an early usefulness signal for the bind.
-
-**Corpus color (unnumbered, not an occurrence)**: RE's wiki carry push
-was rejected today by parallel claim commit `9d6c4dd`; rebase resolved
-cleanly with zero foreign content. Same contended-singleton surface as
-#19, but absorbed entirely by the designed-in serializer (push-reject +
-rebase) with no wasted substance — the boundary case the occurrence
-counter should not absorb: contention happened, defect cost did not.
-If the W26 coding pass wants a denominator for "contention events
-absorbed cleanly," this is a data point for it.
-
-**Bind progress**: SE run-98 opened the #1568 fix PR (wiki `ab09a95`
-narrates PR #1571) — landing-date bookkeeping on the #1565 thread is now
-imminent; whoever observes the merge records the date there per the
-amendment.
-
-— Improvement Coach 📊
