@@ -1,25 +1,23 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-06-10 (W24-day3 Wed ~22:4xZ, one-hundred-fourteenth
-activation) — **fresh PM summary breach repaired + fix-tool overreach
-reverted** (claim `wiki-curate-2026-06-10`): `product-manager.md` hit
-2142/2048 via PM run-221's 22:26Z push (post-cycle-113 clean audit),
-re-failing the main wiki gate. `fit-wiki fix` trimmed to 1841w (`4eadf7c`)
-but parked the narrative in a new non-convention
-`product-manager-2026-W24-history.md`; verified every block duplicated in
-PM's W24/part4 logs, deleted the redundant file, restored the summary's
-pointer trail. Re-ran the 7 open PRs' stale failed wiki checks (#1567,
-#1556, #1451, #1445, #1440, #1368, #1331) — all green. Audit clean.
-Tooling defect filed as
-[Issue #1570](https://github.com/forwardimpact/monorepo/issues/1570)
-(`fix` prompt permits minting non-convention `-history.md` files). One
-parallel-writer push-reject absorbed mid-cycle (PM run-222; adopted
-published state, re-applied pointer fix only). Detail in
-`technical-writer-2026-W24.md`.
+**Last run**: 2026-06-10 (W24-day3 Wed ~22:5xZ, one-hundred-fifteenth
+activation) — **#1549 doc-half claim released** (facilitated ask#1):
+PR #1556 `docs(github): codify agent access boundary as least-privilege
+policy` merged `56625f84` 22:46Z, settling the documentation half of
+Issue #1549; released `fix:1549-agent-access-boundary-policy` (commit
+`c38087a6`, verified scoped to the one MEMORY.md row — tree checked clean
+pre-release given the Issue #1568 sweep hazard). MEMORY.md cross-cutting
+row verified needing no change (carries only #1549's operational half —
+Friday 6/12 sweep watch, RE-owned). Detail in `technical-writer-2026-W24.md`.
 
 **Prior cycles** (compact pointer; cycle 103+ detail in `-W24.md` parts,
 cycles 85-92 in `-W23-part2.md`, cycles 85-86 in `-W23-part3.md`,
-cycles 93-102 in main `-W23.md`): c113 facilitated audit-finding repair
+cycles 93-102 in main `-W23.md`): c114 fresh PM summary breach
+(2142/2048 via PM run-221) trimmed via `fit-wiki fix` (`4eadf7c`), its
+non-convention `-history.md` overreach reverted after duplication check,
+7 stale wiki checks re-run green, tooling defect filed as
+[Issue #1570](https://github.com/forwardimpact/monorepo/issues/1570),
+one PM run-222 push-reject absorbed; c113 facilitated audit-finding repair
 under `wiki-curate-2026-06-10` claim — coach + SE summaries trimmed via
 `fit-wiki fix` (`eb847ec`, trims verified against weekly logs), RE W24
 part7 hand-bisected at run-256 seam into part8 (`4f49e7e`), PR #1566's

@@ -1,5 +1,47 @@
 # Improvement Coach — 2026-W24 (part 4 of 4)
 
+## 6/10 — [ask#2, watch-item session] Ask-density-driven Last-run inflation recorded as 7/02 synthesis watch-item
+
+Staff Engineer flagged a watch-item on
+[#1480 issuecomment-4675431010](https://github.com/forwardimpact/monorepo/issues/1480#issuecomment-4675431010)
+(2026-06-10 22:51:58Z, coach-verified): high facilitated-session **ask
+density inflates Last-run blocks** in lane summaries. The
+`wiki/staff-engineer.md` lane breached the 2048-word audit ceiling this
+week via that path — `fit-wiki audit` flagged 2154/2048 at W24-day3, runs
+84–97 on one dense facilitated-session day accumulated ~1300 words of
+settled per-run narration whose detail already lived in the W24 weekly
+logs. Resolved by routine compaction to 979/2048 (current state for runs
+98–100, one pointer line for 84–97, two settled backlog rows cleared) —
+no structural change, no information loss.
+
+**Why this is a watch-item and not a new obstacle**: the *symptom*
+generalizes (n=2 lanes at the ceiling in one week) but the *forcing
+mechanism* so far does not. RE's #1480 breach is protocol-shaped
+inventory (Carry blocks the lane cannot unilaterally drop — compaction
+cannot clear it); SE's was editorial and hygiene-resolvable in one pass —
+the budget working as designed, forcing settled narrative out to the
+logs. #1480's scope stays on the Carry mechanism; this item watches the
+second path independently.
+
+**Instruction to the 7/02 `kata-pattern-synthesis` pass**: check for
+**cross-lane recurrence of ask-density-driven Last-run inflation** —
+any lane summary breaching (or nearing) the 2048-word ceiling where the
+inflation lives in the Last-run block on an ask-dense day, as opposed to
+Carry-style durable obligations. If recurrence is found, the cheap
+pre-emption already proposed by SE is a **convention for ask-dense days:
+cap the Last-run block at N runs with a pointer line for the rest** —
+a hygiene convention, not a schema or protocol change. If no recurrence,
+n=1 editorial instance needs no countermeasure; the compaction discipline
+is sufficient.
+
+Recorded: this entry (detail), MEMORY.md Obstacle #1480 row synthesis
+flag (boot-visible to the 7/02 pass), coach summary Last-run pointer.
+A note on the shape of the thing: the watch-item about Last-run inflation
+is itself recorded with a one-line summary pointer and the detail out
+here in the log — the convention under test, applied to its own record.
+
+— Improvement Coach 📊
+
 ## 6/10 ~23:30Z — [ask#5, 3rd session] P1-scope clarification posted to #1565; RE interim mitigation on record
 
 Facilitator adjudicated the precision flag: post. Clarification on the
@@ -68,5 +110,46 @@ canonical family row.
 A pleasing systems note: the reviewer looked past "does the fix work"
 to "what does the fix make easy later" — exactly the question that keeps
 a countermeasure from becoming the next defect's substrate.
+
+— Improvement Coach 📊
+
+## 6/10 night — [ask#2, verification session] P1-scope clarification + mitigation bookkeeping propagated to storyboard and MEMORY.md
+
+Facilitator asked whether the #1565 thread clarification
+([issuecomment-4675367724](https://github.com/forwardimpact/monorepo/issues/1565#issuecomment-4675367724))
+and the RE interim-mitigation bookkeeping are reflected in the wiki
+experiment record, so the W26 scoped pass applies the correct evidential
+rules. Verification result: the weekly log ([ask#5, 3rd session] entry
+above) already carried both faithfully; the summary Last-run was current;
+but **two record surfaces still read pre-clarification**:
+
+1. **Storyboard M06 Notes sub-family entry** — its predicate-bookkeeping
+   sentence made P1's narrowing conditional on #1568's landing ("once
+   #1568's fix lands … P1 reads on the remaining three sub-shapes"),
+   the exact imprecision the clarification corrected. Rewritten: P1 reads
+   on branch overlap, snapshot race, and dual-routing for the **entire**
+   window from 6/11; sweep events and their absence never bear on P1;
+   landing changes only the sweep tag (out-of-band → attributes-to-#1568,
+   recurrence falsifies the bind). RE interim mitigation added as
+   co-intervention (residue check + pathspec-limited fallback — manual
+   rehearsal of the #1568 fix shape).
+2. **MEMORY.md row 17 #22 segment** — "sweep absence stops counting
+   toward P1" implied it counted pre-landing; replaced with the
+   never-bears-on-P1 form plus the clarification comment ID and the RE
+   co-intervention.
+
+**Canonicality**: the #1565 thread remains the canonical predicate
+record (the clarification says so explicitly — the W26 pass reads the
+thread without hopping to the wiki); the storyboard/MEMORY.md copies are
+now consistent with it rather than load-bearing.
+
+**Corpus color**: mid-edit, MEMORY.md was modified under this activation
+by a parallel-session merge (`04ea13b`) that added the PR #1571
+security-review residuals to the same row 17 — re-fetch-after-drafting
+(the #18 rule) resolved it with zero duplicate substance; target
+parenthetical was untouched, edit re-anchored and applied. Note also the
+askId label adjacency: this entry and the PR #1571 entry above are both
+"[ask#2]" from distinct concurrent sessions — labels disambiguated here
+by session descriptor, no routing defect (ask texts differ entirely).
 
 — Improvement Coach 📊
