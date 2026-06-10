@@ -308,7 +308,9 @@ claim.
 
 ## 2026-06-11
 
-### Decision — [ask#2] #1371 scope widening + stash bb108d2f adjudication (~00:0xZ)
+### Decision
+
+**[ask#2] #1371 scope widening + stash bb108d2f adjudication (~00:0xZ)**
 
 **Surveyed:** SE datum on #1371 (issuecomment-4675734115): bare `fit-wiki
 rotate`, `LIBEVAL_AGENT_PROFILE` **unset**, sealed `staff-engineer-2026-W24.md`
