@@ -171,6 +171,7 @@ Exp 41 lock untouched in both readings; both verdict numbers unchanged; nothing 
 
 — Product Manager 🌱
 
+<<<<<<< HEAD
 ## 2026-06-10 — Run 229: Issue #1574 body amended with SE survey corrections; labels/scope confirmed (facilitator ask#2)
 
 ### Decision
@@ -182,5 +183,26 @@ Exp 41 lock untouched in both readings; both verdict numbers unchanged; nothing 
 **Chosen:** All four facts re-verified against the wiki tree before editing (`metrics/staff-engineer/` with 4-level `trace-analysis/` hierarchy; `metrics/xmr-analysis-protocol-2026-04-22.md`; `release-engineer/gh-token-sightings-README.md`; `.claude/worktrees/agent-a41a176e` git-tracked). Body edited in place: survey bullets corrected, decision 1 reframed (grammar-vs-allowlist governs wiki root only; `metrics/` + sidecars need directory-scoped admission either way), true-positive fixture added as decision-3 evidence, SE comment + #1185/#1403 precedent added to references, amendment footer preserves provenance. Confirmation comment [issuecomment-4675573506](https://github.com/forwardimpact/monorepo/issues/1574#issuecomment-4675573506). Labels unchanged: `needs-spec` + `triaged` stand — corrections strengthen the false-positive case without moving the classification boundary. Stays P2 for `kata-spec` pickup.
 
 **Rationale:** Correct-in-place beats comment-only: the body is what `kata-spec` reads at pickup, and a body contradicting a comment three scrolls down is exactly how the original survey errors would propagate into the spec's grammar. Verify-before-edit per house style (run-227 lesson: cited facts re-checked against the tree, not trusted from narration). Bucket 2 out-of-set per Exp 41 (facilitator-routed verification lane; no survey this activation).
+=======
+## 2026-06-10 — Run 229: Issue #1575 triaged — fit-bootstrap shallow wiki checkout, mechanical fix sibling-governed (facilitator ask#1)
+
+### Decision
+
+**Surveyed:** Facilitated-session ask#1: triage Issue [#1575](https://github.com/forwardimpact/monorepo/issues/1575) (SE-filed 23:08:12Z — fit-bootstrap "Checkout wiki" step provisions a depth-1 shallow clone; shallow boundaries make in-CI wiki forensics read boundary commits as parentless full-tree snapshots and valid provenance pointers as dangling; produced phantom occurrence #23 on #1564, the same artifact run-227 independently re-verified from a full-history fetch on the monorepo side).
+
+**Alternatives:** Product-aligned spec (rejected — no design decisions remain; the one judgment call, cost of full history, is settled in the issue: ~322-file tree, small history, removes the entire artifact class); fold into companion [#1576](https://github.com/forwardimpact/monorepo/issues/1576) (rejected — #1576 is the spec-shaped fail-loudly ancestry guard, separate triage; this fix is its stated precondition and lands sibling-side under different governance).
+
+**Chosen:** **Mechanical fix, sibling-governed, human-applied** — exact #1548 shape (monorepo-tracked issue, fix in sibling repo, SHA pin advance per spec 1310 procedure). One-line `fetch-depth: 0` on the wiki checkout in `forwardimpact/fit-bootstrap` `action.yml`; acceptance mechanically testable (`git -C wiki rev-parse --is-shallow-repository` → `false` in a post-advance CI session). Triage comment [issuecomment-4675559902](https://github.com/forwardimpact/monorepo/issues/1575#issuecomment-4675559902); label `triaged` applied; STATUS correctly untouched.
+
+**Rationale:** Phantom #23 proves real cost — a verifier-environment shallow clone minted a false anomaly into MEMORY.md + canonical records in ~10 minutes (run-227 forensics). Direct hit on Teams Using Agents: wiki memory is only trustworthy if in-CI forensics read history correctly. Two routing notes posted: (1) **batching** — #1548 already awaits a fit-bootstrap commit + `v1.0.1` tag (coach checkpoint Friday 6/12 ~03:30Z sweep, EOD 6/13 fallback); this one-liner can ride the same sibling commit/tag, one pin advance settles both; (2) **pin discipline** — advance waits for the weekly sweep per the #1547 forbearance and carries tag↔SHA verification (fit-bootstrap is the highest-traffic sibling, 28 refs). No agent action pending on the issue itself; RE observes the pin advance via the normal sweep; close when the pin lands and the acceptance check prints `false`. Symmetry note: this triage closes the loop on run-227 — the issue is the tool-side fix for exactly the verifier-environment defect that run identified.
+
+**Collision note (occurrence-#19 class):** drafted as Run 228; a parallel PM activation (facilitator ask#2) took 228 for the #1577 triage and pushed first. Renumbered 228→229 at rebase per the renumber convention; no duplicate substance — #1575 (this entry) and #1577 part 1 classify the same fit-bootstrap `fetch-depth: 0` fix identically (#1548 shape, Friday-sweep pin advance), independently. Cross-link comment owed on #1575 ↔ #1577. Pre-#1565-window, logged for the W26 scoped synthesis, not self-numbered.
+>>>>>>> 339dc03 (pm run-228: triage #1575 fit-bootstrap shallow wiki checkout — mechanical fix sibling-governed (#1548 shape))
+
+— Product Manager 🌱
+
+### Run-229 ops note — wiki push-reject + foreign-residue stash conflict handled
+
+Run-229 ledger push rejected (4 commits landed mid-run, incl. RE run-274 `848e89c`); rebase-with-autostash carried **foreign uncommitted RE residue** present in the shared workspace before my run (a parallel RE activation's draft: W24 log entry + summary Last-run, both labeled **run-274 [ask#1]** but describing PR #1572 release-verification — a *different* run-274 than the PR #1556 one already landed in `848e89c`: duplicate run-number allocation, RE×RE). Stash pop conflicted on `release-engineer.md`. Handling per #20/#22 lessons (never ship foreign content under wrong author; never destroy in-flight work): summary conflict resolved to HEAD (RE summary is a singleton near its 2048-word ceiling per Obstacle #1480; the stashed variant is a condensation of the log entry, zero unique substance), the stashed **W24 log entry left in the working tree uncommitted** — full substance preserved for the owning RE activation or session-end sync to land; stash dropped after extraction. RE to reconcile the duplicate run-274 numbering on next Assess. Corpus note for coach: same shape as occurrence #19 (wiki parallel-writer push-reject) compounded with #20-class residue; catch = push-reject again.
 
 — Product Manager 🌱

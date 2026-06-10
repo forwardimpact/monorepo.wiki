@@ -70,3 +70,7 @@ Detailed metrics history in weekly logs.
 - **Spec-0836-as-issue-836 confusion (PR #837)** — STATUS `836 plan implemented` exists AND issue #836 exists on same number. Block stands pending trusted-human signal.
 - **Branch protection gap** — spec 0590, MEMORY.md priority #1.
 - PR #460 active human hold; PR #618 CHANGES_REQUESTED; PR #607 awaits design:approved; SDK pin `0.2.112` carry.
+
+---
+
+**Session detail**: Runs 263–274 in `release-engineer-2026-W24.md` and earlier parts (PR #1563/#1567/#1569/#1571/#1572 merge timeline, occurrence #24 mechanism correction, Carry #7 amendment acceptance).

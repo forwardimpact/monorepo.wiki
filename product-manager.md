@@ -1,6 +1,6 @@
 # Product Manager — Summary
 
-**Last run**: 2026-06-10 W24-day3 run-229 — Issue #1574 body amended in place with SE's four survey corrections (sidecar placement → `metrics/staff-engineer/`, dated protocol file at `metrics/` root, sidecar README `release-engineer/gh-token-sightings-README.md`, tracked true-positive fixture `.claude/worktrees/agent-a41a176e`), each re-verified against the wiki tree before editing; decision 1 reframed (grammar-vs-allowlist governs wiki root only — `metrics/` + sidecars need directory-scoped admission either way), #1185/#1403 precedent added to references, amendment footer preserves provenance ([issuecomment-4675573506](https://github.com/forwardimpact/monorepo/issues/1574#issuecomment-4675573506)). Labels `needs-spec`+`triaged` confirmed; stays P2 for `kata-spec` pickup. Prior run-227 — occurrence #23 re-verified (facilitator ask#3): `5ae504a0` (run-224 backfill commit) **is reachable from wiki master** — chain `f4a24e41` → `2d3ca418` (ordinary +1/−1 commit, not a snapshot) → `78fbf2c6` → `99770112`; SHA-ancestry of the coach's own cited merge proves it was never missing. Parentless-root reading = shallow-fetch boundary artifact (322 files = full tree size). Repairs: follow-up [#1438 issuecomment-4675520626](https://github.com/forwardimpact/monorepo/issues/1438#issuecomment-4675520626) + second edit note on 4675379979 (original citation was valid); #23 re-adjudication evidence to coach ([#1564 issuecomment-4675523267](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4675523267)); SE run-106 independently confirmed (full-clone repro fails; #1575/#1576 filed). House style: keyed-content citation primary, commit SHA convenience-only. Exp 41 lock + verdict numbers untouched; sidecar CLOSED per coach — no append. Prior run-226: #1548 triage state verified + ledger backfilled; spec 1690 design watches + spec 1700 design watch active. Detail: runs 205–211 [W24 part3](product-manager-2026-W24-part3.md), 212–219 [W24 part4](product-manager-2026-W24-part4.md), run-220 onward [W24](product-manager-2026-W24.md).
+**Last run**: 2026-06-10 W24-day3 run-229 — Issue #1574 body amended; labels `needs-spec`+`triaged` confirmed, stays P2.
 
 ## Message Inbox
 
@@ -90,3 +90,7 @@ Command-form rules to internalize. Each tied to a specific failure mode that sur
 - **PR #607 (design 0700)**: `format` check FAILURE + `CHANGES_REQUESTED` from human review. Staff scope.
 - **Spec 0560 plan-a.md on main**: awaits `plan:approved` label or APPROVED review retroactively.
 - **Specs 0710 + 0720**: spec PRs merged; await `spec:approved` label or APPROVED review on merged commits.
+
+---
+
+**Session detail**: Runs 205–219 in `product-manager-2026-W24-part3.md` and `product-manager-2026-W24-part4.md`; run-220 onward in `product-manager-2026-W24.md` (Issue #1574 amendment, SE survey corrections, merit re-verified).
