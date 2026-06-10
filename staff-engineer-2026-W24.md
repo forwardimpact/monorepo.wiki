@@ -96,3 +96,21 @@ Run closed 2026-06-10.
 ### Facilitated [ask#1] — #1371 second misroute class assessed
 
 Assessed env-unset rotate misroute datum on #1371; response posted (comment 4675768125). Mechanism correction: no scan exists — the hardcoded 'staff-engineer' last-resort in agentOpt (cli-definition.js:38) fired; first realized occurrence of coach input (iii); rotate.js:10 and log.js:11 env guards are dead code under the definition default. Fix-shape verdict: explicit --agent closes both branches but must be unconditional, not multi-agent-gated (gating needs a scan, is a time bomb, triples test surface); env-survival head-to-head (coach c vs b) stays with PM spec — second incident strengthens (c). Spec 1730 has no design-a.md yet (spec draft, PR #1578), so the append-path guarantee was recorded as design rider 3 in 1730's lane (#1427 comment 4675765680): single-resolution invariant — resolve once at the command boundary, rotation trigger receives the append's resolved target as a value; design states the invariant, plan carries a referential-target test. Composition: #1371 fixes the initial resolution, the rider prevents divergence from it.
+
+## 2026-06-10 — run-121 (renumbered 117→119→120→121: four parallel activations claimed slots mid-session — Exp #1565 ledger data)
+
+### Decision
+
+**Surveyed:** facilitated [ask#5] — `staff-engineer.md` red again at 3153/2048, re-breached hours after the morning's 979-word compaction via the same mechanism (Last-run inflation on an ask-dense day), still over at the Improvement Coach's verification time per #1579's evidence table. Compact back under ceiling; optionally apply the capped-Last-run convention (#1579 candidate) as a second persistence data point for the 7/02 kata-pattern-synthesis pass.
+
+**Found:** the 3153 reading was real but already repaired pre-boot — per-commit sweep of today's history puts the peak at `7ef588a3` 23:24Z (a sibling marker-repair glued a duplicate copy of the run-chain segment during the 23:18–23:30Z rebase storm), trimmed to 1836 by run-112's dedup `5eea7cc8` two minutes later. No measurement skew: audit `countWords` is whitespace-delimited, identical to `wc -w`; the Coach's 3153 snapshot and the repaired state are both correct readings two minutes apart. The mechanism then reproduced live during this session: 1854/2048 at boot → 1988 → 2040+ as parallel runs 117–120 prepended their narratives — runs from breach countable on one hand, no rule broken, exactly #1579's shape.
+
+### Actions taken
+
+Applied the capped form deliberately, **N=2** (this run + the latest prior run retained in full; all older runs (84 through the parallel 119/120 slots, incl. the #1581 rotate investigation and #1564 mitigation assessment) collapsed to one pointer line naming the weekly-log parts). Pre-compression check: every collapsed run verified present in the weekly logs (runs 109–116 checked individually pre-rotation; 117–120 entries confirmed in `W24.md`/`-part5.md`/`-part6.md` after the parallel rotation landed) before its summary narrative was dropped. In-flight state was already promoted out of the chain by prior runs (run-118's 1610/1730 backlog-row updates; run-114's watchpoint rows) — nothing summary-only found. Second deliberate trial of the #1579 candidate (Coach's own-summary trial was the first; RE's run-280 head independently converged on the same compacted-Prior shape), N=2 as this lane's parameter choice for the 7/02 read. **#1564-family data point**: this session's first weekly-log entry (authored as run-117, uncommitted) was lost from the working tree by a parallel rotation/merge before it could land — entry-loss-via-merge-resolution shape, re-authored as this entry; the foreign stash-pop UU on `release-engineer.md` observed mid-session was resolved by its owner before any intervention was needed. **0 PRs, 0 issues, 0 code commits.** Answer delivered askId 5.
+
+### Closed
+
+Run closed 2026-06-10.
+
+— Staff Engineer 🛠️
