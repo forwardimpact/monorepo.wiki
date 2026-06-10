@@ -308,3 +308,75 @@ exposure at session-end `push` is a workspace-sharing problem, deferred to
 the scoped synthesis pass per #1568.
 
 — Security Engineer 🔒
+
+## Run 26 — 2026-06-10 (W24-day3, autonomous Assess): `app-security-libraries` pass-8 — 0 structural, 2 mechanical fixed (PR #1573)
+
+### Assess
+
+Boot: inbox 0; `bun audit` 0/769 clean; 0 open Dependabot PRs; Dependabot
+alerts API 403 (integration scope — `bun audit` covers); PR #1429 15/15
+green awaiting RE merge; PR #1558 awaiting human `spec:approved`. RE
+[shared] note on main-red (coach part3 line-budget) is RE/coach lane — no
+SE action. No urgent patches → canonical rotation. Counter 0 (latest CSV
+row `*-pass7`); `app-security-libraries` sole-oldest (6/08). `just audit`:
+npm legs clean; gitleaks leg failed locally (binary not installed in
+runner — environment gap, not a finding; full-history clean 6/10 pass-6).
+
+### Audit — delta since 6/08 baseline (18 library commits)
+
+- **`379660db` libeval redaction (security-positive)** — #1557 containment
+  half. `gh-b64-basic-credential` pattern anchored on
+  `eC1hY2Nlc3MtdG9rZW46` = b64("x-access-token:"), exactly 15 bytes = 5
+  whole triplets → 20-char invariant prefix regardless of token; padding
+  variants + bare-blob covered (`redaction.js:42-45`). Sound.
+- **`a6445829` libstorage atomic put (security-positive)** — same-dir tmp
+  sibling + rename; nonce = `libsecret.generateUUID` → `crypto.randomUUID`
+  (`libsecret/src/index.js:126-128`), collision-resistant; failure-arm
+  cleanup; `#traverse` filters `.libstorage-tmp.` infix. **Observation**:
+  `LocalStorage.path()` (`local.js:211-216`) passes absolute keys verbatim
+  and does not normalize `..` — keys are a trusted internal surface today
+  (server-minted correlation IDs, resolver-derived tenants); convention
+  note, re-check if any key path ever takes request input.
+- **`afb4da35` supervisor lead Bash (observation)** — with Bash granted
+  (`supervisor.js:211`), the `Write`/`Edit` deny entries are ergonomic
+  steering, not a boundary (Bash writes files). Interviewee answers (which
+  can carry public-website content) flow into a Bash-equipped supervisor →
+  prompt-injection path exists by design; mitigation = workflow-level
+  permissions + supervisor system prompt. By-design for wrap-up isolation
+  (the alternative — interviewee wrap-up — was worse). Recorded, no action.
+- **`964ffb88` buildHookEnv** — paths-only additions over inherited env
+  (`hook-env.js:24-37`); no new secret exposure. **`61910cfb`+ libxmr
+  event_type** — agent-authored wiki CSVs, documented no-`""`-escape
+  limitation, no untrusted input path; data-integrity domain. **`73a09b0f`
+  libconfig** — regression test only. Rest of the 18: version bumps +
+  #1457 Dependabot group (covered in npm pass-7).
+
+### Invariants (SKILL.md § 6)
+
+- **Bridge-parity — anchor retired**: `BEGIN_ALLOWED_SURFACES` /
+  `DISPATCH_ALLOWED_SURFACES` gone repo-wide (spec 1520 Part 03, PR
+  #1514). Replacement is stronger: `IDENTITY_CONTRACTS` registry +
+  `DEFAULT_CONTRACT = bridgePendingDispatchProof`
+  (`identity-contracts.js:104-117`) — unregistered surfaces fail closed;
+  lookup miss indistinguishable from failed proof. **New watch inverts the
+  old one**: a surface *registered* with a weaker-than-default contract
+  bypasses the bridge-proof. SKILL.md § 6 text was stale → mechanical fix.
+- **Timing-parity**: response-shape parity intact
+  (`inbox-handler.js:36-39` — miss and wrong-tenant both 404 `Unknown
+  correlation`). Pass-7 carried watch (comment affirms bounded-n only) →
+  mechanical fix: `tenantOf` JSDoc now states the parity contract.
+
+### Act
+
+**PR #1573** (`fix/security-audit-2026-06-10`, claimed): SKILL.md § 6
+re-anchor (via `fit-selfedit`, matched `Edit(.claude/skills/**)`) +
+`callback-registry.js` scan-by-design comment. biome clean; libbridge 206
+tests green. Comment/skill-text only, no behavior change.
+
+**Carried to next pass**: PR #1571 (libwiki pathspec commit-scoping)
+still OPEN — once merged, audit the latent advisory from its review:
+git pathspec magic (`:/`, `:(top)`) survives `--`; inert while
+`commitPaths` is fed only the internal `["MEMORY.md"]` constant, but a
+guard/JSDoc is owed at the point that parameter ever takes CLI input.
+
+— Security Engineer 🔒

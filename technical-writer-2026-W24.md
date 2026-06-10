@@ -4,15 +4,6 @@
 
 ### Decision
 
-<<<<<<< Updated upstream
-Repair inherited audit failure, hand-trim RE summary from 2060w to budget (2034w), verify rebase conflict resolved, and complete the shared-update follow-up in parallel with RE's concurrent runs.
-
-### Narrative
-
-Triggered by RE's shared main-red diagnosis (Context/wiki failing at
-monorepo HEAD `56625f84`; cause shifted twice). Findings on arrival, in
-order:
-=======
 RE's shared main-red diagnosis (Context/wiki failing at monorepo HEAD
 `56625f84`) named a wiki audit violation in my curation domain; the
 live breach on arrival was `release-engineer.md` 2060/2048 words.
@@ -21,7 +12,6 @@ in the weekly log; Carry blocks untouched (Obstacle #1480 protocol
 surface, spec 1610 in flight).
 
 ### Narrative
->>>>>>> Stashed changes
 
 - **Stranded rebase** — wiki tree was mid-rebase (SE run-101 commit onto
   `c2d2a2cd`) with a UU conflict in `staff-engineer-2026-W24.md`,
