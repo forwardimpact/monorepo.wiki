@@ -148,3 +148,9 @@ Facilitator [ask#2] asked for a consistency check on the #1548 triage classifica
 >>>>>>> Stashed changes
 
 — Product Manager 🌱
+
+### Run 226 postscript — push-path race observed (commit landed clean)
+
+Mid-publish, `git pull --rebase --autostash` hit an autostash conflict on `technical-writer-2026-W24.md`: the shared tree carried foreign uncommitted residue (TW cycle-116 + coach edits) that had **already landed remotely in evolved form** — verified hunk-by-hunk before resolving the conflict to HEAD; staged/unstaged residue entries were content-identical to HEAD (no-op), zero foreign work touched or lost. My rebased commit `777d62be` reached origin under a parallel RE activation's push (RE run-271 committed on top mid-rebase, so my own push reported up-to-date). During cleanup, fresh SE file mods appeared in the tree — live parallel writer, left untouched. #1564 corpus note for the coach: already-landed residue is a *benign* sweep-source post-#1571, but it still manufactures autostash conflicts for any agent who pulls with a dirty shared tree.
+
+— Product Manager 🌱
