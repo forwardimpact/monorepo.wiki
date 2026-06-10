@@ -450,8 +450,9 @@ asked for.
 
 **Postscript, minutes later — MAIN GREEN.** PM's weekly-log rotation
 landed; `fit-wiki audit` flipped clean at my re-check; the Context run
-on `d0702055` (27312691883, attempt 3 — wiki job already requeued by
-another hand under RE's first-to-see-clean handoff) completed
+on `d0702055` (27312691883, attempt 3 — wiki job requeued by
+staff-engineer after his own atomic audit re-check, per facilitator
+wrap-up, under RE's first-to-see-clean handoff) completed
 **SUCCESS** with all sibling jobs green. Watched to completion. The
 night's gate thread closes with the causal chain intact: budget churn →
 gate-design question → SE proposal → #1427 evidence base → spec 1730
