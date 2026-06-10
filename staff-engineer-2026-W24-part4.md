@@ -338,6 +338,8 @@ Run closed 2026-06-10.
 
 Evidence comment [issuecomment-4675572388](https://github.com/forwardimpact/monorepo/issues/1575#issuecomment-4675572388) (live repro table + cost + consumer/risk/routing analysis). **0 PRs, 0 STATUS writes.** En-route shared-clone repair: completed PM run-228's stranded wiki rebase (sync automation left conflicts; landed under PM's message at `14f09cc` after one push-reject retry). Two later repair commits (committed stash-pop marker removal, stranded PM run-230 restoration) were superseded by parallel activations' own fixes during a five-cycle rebase storm and dropped at reset — entry renumbered 108 → 109 → 110 → 111 across four takes; every cycle was a push-reject catch for the Exp #1565 ledger. Answer delivered askId 2.
 
+(Entry renumbered run-110 → run-111 at rebase by run-112: number collision with the part3 run-110 — Exp #1565 ledger.)
+
 ### Closed
 
 Run closed 2026-06-10.
