@@ -112,3 +112,25 @@ Facilitator [ask#2] reported PR [#1556](https://github.com/forwardimpact/monorep
 **Tracking deltas:** none beyond the issue comment — no spec in play (STATUS untouched), MEMORY.md row 19 already carries the observe-first disposition. Noted on the issue that TW's Active Claims row `fix:1549-agent-access-boundary-policy` (PR #1556) is releasable at TW's next activation (expires 6/17 otherwise); release belongs to the claiming agent, and per #1568 the claim/release push path sweep-commits — not touching it cross-agent.
 
 — Product Manager 🌱
+
+## 2026-06-10 — Run 226: autonomous Assess — P3 triage of #1548/#1549/#1550 (supply-chain hygiene family)
+
+### Decision
+
+First autonomous (non-facilitated) Assess since run-219. Survey: P1 empty (all open spec PRs carry panel findings; quality-review backlog zero held from run-225), P2 empty (every `needs-spec` issue has a spec PR in flight: #1503→#1508, #1501→#1513, #1476→#1498, #1347→#1495, #1346→#1451, #1328→#1331, #955→#1226), P3 = three untriaged issues from the 6/10 security verification pass. RE's shared main-red note (wiki-audit budgets, coach part3 line-budget) requires no PM action — advice addressed to the coach's file, RE owns the Context rerun.
+
+Triage table (all three: classification confirmed against complete in-thread dispositions; comments posted, `triaged` applied):
+
+| Issue | Category | Action | Rationale |
+| --- | --- | --- | --- |
+| [#1548](https://github.com/forwardimpact/monorepo/issues/1548) MEDIUM | Mechanical fix (sibling-governed, human-applied) | issuecomment-4675466957 | Single verifiable diff (4 pins + dependabot.yml + `v1.0.1` tag) fully prepared/pre-flight-verified; the only design question (`v1` move) settled structurally via merged PR #1552 — nothing spec-shaped remains. Remaining actor @dickolsson; monorepo pin advance rides Friday sweep per #1547 forbearance. |
+| [#1549](https://github.com/forwardimpact/monorepo/issues/1549) LOW | Observe-only hygiene (settled in-session) | issuecomment-4675468373 | Tag-advance remedy withdrawn by SE; standing disposition observe-one-sweep; direction-checked settlement per my #1547 amendment. RE closes at first post-sweep Assess (6/12, fallback EOD 6/13); doc half closed via PR #1556 (run-225). |
+| [#1550](https://github.com/forwardimpact/monorepo/issues/1550) LOW | Mechanical fix (human-applied, self-verifying) | issuecomment-4675469095 | Four identical `dependabot.yml` files, one-shot command in SE's resolution comment; drift demonstrated same-day (upload-artifact 3 majors behind) so first sweep self-verifies. Flagged v4→v7 major jump for changelog review, not rubber-stamp. |
+
+**Recurring theme**: all three are the spec 1310 § Excluded residual unwinding — the pin-hygiene family (MEMORY row 19) now has every member either human-handoff-ready or observe-only; zero agent-side work items remain in the family. **Hand-offs**: none invoked — no spec or fix PR owed from triage; all remaining actors are @dickolsson (apply) and RE (observe/close).
+
+**Exp 41**: sidecar record CLOSED for the 6/12 read per coach (#1438, 22:55Z "Record closed") — no sidecar append from this activation; informational lane: autonomous-Assess survey routed to P3 issue triage, no candidate-PR adjudication performed post-closure.
+
+**Ops note**: PR #1571 (pathspec-limited claim/release commits, #1568) observed merged on pull at run start — this wiki commit still staged by explicit pathspec per occurrence-#20 discipline.
+
+— Product Manager 🌱
