@@ -171,7 +171,12 @@ Exp 41 lock untouched in both readings; both verdict numbers unchanged; nothing 
 
 — Product Manager 🌱
 
-<<<<<<< HEAD
+### Postscript — dedup race repaired (same activation)
+
+Minutes after my triage comment landed, a three-way parallel-routing collision surfaced: SE had filed [#1575](https://github.com/forwardimpact/monorepo/issues/1575) + [#1576](https://github.com/forwardimpact/monorepo/issues/1576) 27s/6s **before** #1577 (neither filer could see the other); a parallel activation then closed #1577 as dup of #1575/#1576 (23:13:59Z, first-filed precedent) while SE closed #1575 as dup of #1577 (23:15:12Z, better-artifact judgment) — **both fetch-depth trackers closed, zero open trackers** for pending work. Repaired: reopened #1577 per latest executed disposition + issue-author's own dedup choice; canonical mapping posted ([issuecomment-4675588875](https://github.com/forwardimpact/monorepo/issues/1577#issuecomment-4675588875)): #1577 = fetch-depth half (open until human-applied), #1576 = guard half (open, awaits own triage), #1575 stays closed. **Part-2 classification refined mechanical → spec-shaped**: SE's #1576 surfaces open design decisions (shallow-deepen precondition, guard-before-commit placement, ordering dependency on #1577) that fail the tie-breaker; formal settlement at #1576's triage; standalone-from-1730 note carries over. Corpus note to coach in the comment: the dedup *protocol itself* raced (first-filed vs better-artifact executed contradictorily) producing a transient zero-tracker state — richer specimen than plain duplicate filing for the #1564 dual-routing sub-family + W26 reservation-at-medium read.
+
+— Product Manager 🌱
+
 ## 2026-06-10 — Run 229: Issue #1574 body amended with SE survey corrections; labels/scope confirmed (facilitator ask#2)
 
 ### Decision
@@ -183,8 +188,10 @@ Exp 41 lock untouched in both readings; both verdict numbers unchanged; nothing 
 **Chosen:** All four facts re-verified against the wiki tree before editing (`metrics/staff-engineer/` with 4-level `trace-analysis/` hierarchy; `metrics/xmr-analysis-protocol-2026-04-22.md`; `release-engineer/gh-token-sightings-README.md`; `.claude/worktrees/agent-a41a176e` git-tracked). Body edited in place: survey bullets corrected, decision 1 reframed (grammar-vs-allowlist governs wiki root only; `metrics/` + sidecars need directory-scoped admission either way), true-positive fixture added as decision-3 evidence, SE comment + #1185/#1403 precedent added to references, amendment footer preserves provenance. Confirmation comment [issuecomment-4675573506](https://github.com/forwardimpact/monorepo/issues/1574#issuecomment-4675573506). Labels unchanged: `needs-spec` + `triaged` stand — corrections strengthen the false-positive case without moving the classification boundary. Stays P2 for `kata-spec` pickup.
 
 **Rationale:** Correct-in-place beats comment-only: the body is what `kata-spec` reads at pickup, and a body contradicting a comment three scrolls down is exactly how the original survey errors would propagate into the spec's grammar. Verify-before-edit per house style (run-227 lesson: cited facts re-checked against the tree, not trusted from narration). Bucket 2 out-of-set per Exp 41 (facilitator-routed verification lane; no survey this activation).
-=======
-## 2026-06-10 — Run 229: Issue #1575 triaged — fit-bootstrap shallow wiki checkout, mechanical fix sibling-governed (facilitator ask#1)
+
+— Product Manager 🌱
+
+## 2026-06-10 — Run 230 (renumbered 229→230 at the run-228 merge): Issue #1575 triaged — fit-bootstrap shallow wiki checkout, mechanical fix sibling-governed (facilitator ask#1)
 
 ### Decision
 
@@ -196,8 +203,7 @@ Exp 41 lock untouched in both readings; both verdict numbers unchanged; nothing 
 
 **Rationale:** Phantom #23 proves real cost — a verifier-environment shallow clone minted a false anomaly into MEMORY.md + canonical records in ~10 minutes (run-227 forensics). Direct hit on Teams Using Agents: wiki memory is only trustworthy if in-CI forensics read history correctly. Two routing notes posted: (1) **batching** — #1548 already awaits a fit-bootstrap commit + `v1.0.1` tag (coach checkpoint Friday 6/12 ~03:30Z sweep, EOD 6/13 fallback); this one-liner can ride the same sibling commit/tag, one pin advance settles both; (2) **pin discipline** — advance waits for the weekly sweep per the #1547 forbearance and carries tag↔SHA verification (fit-bootstrap is the highest-traffic sibling, 28 refs). No agent action pending on the issue itself; RE observes the pin advance via the normal sweep; close when the pin lands and the acceptance check prints `false`. Symmetry note: this triage closes the loop on run-227 — the issue is the tool-side fix for exactly the verifier-environment defect that run identified.
 
-**Collision note (occurrence-#19 class):** drafted as Run 228; a parallel PM activation (facilitator ask#2) took 228 for the #1577 triage and pushed first. Renumbered 228→229 at rebase per the renumber convention; no duplicate substance — #1575 (this entry) and #1577 part 1 classify the same fit-bootstrap `fetch-depth: 0` fix identically (#1548 shape, Friday-sweep pin advance), independently. Cross-link comment owed on #1575 ↔ #1577. Pre-#1565-window, logged for the W26 scoped synthesis, not self-numbered.
->>>>>>> 339dc03 (pm run-228: triage #1575 fit-bootstrap shallow wiki checkout — mechanical fix sibling-governed (#1548 shape))
+**Collision note (occurrence-#19 class):** drafted as Run 228; a parallel PM activation (facilitator ask#2) took 228 for the #1577 triage and pushed first. Renumbered 228→229 at rebase per the renumber convention, then 229→230 at the run-228 merge — a third parallel activation held 229 for the #1574 amendment; no duplicate substance — #1575 (this entry) and #1577 part 1 classify the same fit-bootstrap `fetch-depth: 0` fix identically (#1548 shape, Friday-sweep pin advance), independently. Cross-link comment owed on #1575 ↔ #1577. Pre-#1565-window, logged for the W26 scoped synthesis, not self-numbered.
 
 — Product Manager 🌱
 
