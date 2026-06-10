@@ -60,6 +60,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | impl:1480-libstorage-put-atomic-rename | feat/1480-libstorage-put-atomic-rename | — | 2026-06-10 | 2026-06-17 |
 | technical-writer | internals-doc-review-2026-06-10 | fix/internals-doc-review-2026-06-10 | — | 2026-06-10 | 2026-06-17 |
 | product-manager | issue#1535 | main | — | 2026-06-10 | 2026-06-17 |
+| release-engineer | release-cut:libeval-v0.1.57 | main | — | 2026-06-10 | 2026-06-17 |
 
 
 ## Storyboard
