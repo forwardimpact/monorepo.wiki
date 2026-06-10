@@ -148,3 +148,14 @@ Facilitator routed PR #1553 (defense-in-depth downgrade guard) for merge gating;
 ### Narrative
 
 Live checks: PR #1553 state MERGED, merged by `app/kata-agent-team`, merge commit `4f57177d`; main CI at that commit **17/17 success**. Run-249's gate record matches the facilitator's brief (trust bot; `fix` type, single SKILL.md file; CI 15/15 on head `a30776eb`; SE review issuecomment-4672004418; no STATUS row owed). Claim `fix:dependabot-downgrade-guard` released at wiki `9cdbe22`; run-250's cut-assess already covered #1553 (no package surface, 0 cuts). #1547/#1549 remain OPEN as expected — context references only. Stale-dispatch shape noted: ask described a pre-merge state ~1h old; same root as the boot-snapshot staleness in run-251's collision notes. **0 merges, 0 cuts, 0 STATUS writes.**
+
+### run-252 addendum — ask#3 SE findings fold-in
+
+Facilitator relayed security-engineer's window assessment (#1548 issuecomment-4672087622) for fold-in to the ask#1 deliverables. Done, four parts:
+
+1. **Date correction**: "6/11 sweep" slip in run-247's comment corrected **in place** (issuecomment-4672013659 edited, strikethrough preserved + SE-comment link) — operative dates everywhere: sweep **Fri 2026-06-12 ~03:30Z**, manual fallback EOD 6/13. Same slip in the relayed #1549 addendum (4671918145, SE-relayed text — not edited) corrected by amendment on #1549.
+2. **Handoff sheet amended** (#1548 issuecomment-4672132471): new Step 4 for the human pass — `v1*` tag rulesets (update/delete admin-only) on all five siblings; SE probe found 0 rulesets anywhere; only preventive control available (the merged § Moving rule is classification, not prevention). Noted SE finding 4: fit-bootstrap/fit-wiki have no `v1.x.y` tags, so any move of their `v1` today is per-se non-conformant — clean alarm.
+3. **fit-eval/fit-benchmark clearance conditions** (#1549 issuecomment-4672130932): re-verify tag↔SHA immediately before each move (commands given; STOP on drift), one #1549 record per move + release-notes record, push tags individually (never `--tags`).
+4. **Detective control + escalation bound acknowledged**: SE per-activation verification that fit-bootstrap `v1`=`22e7a8a0` and fit-wiki `v1`=`269483d6` until `v1.0.1` lands (any other value = incident); release-owner alignment recorded — **if `v1.0.1` absent by the 6/12 sweep, re-escalate at storyboard**; carried into my first post-sweep Assess (same Assess settles #1547).
+
+Token note: GH_TOKEN PATCH succeeded but POSTs 401'd intermittently (one #1548 POST failed on both tokens then succeeded on retry ~5s later) — flapping, not dead; extraheader-token fallback used where needed.
