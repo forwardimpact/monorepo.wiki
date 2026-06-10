@@ -260,3 +260,31 @@ step, and observe-one-sweep now has three independent supports
 (SE risk re-read, Staff sizing, bounded-noise mechanics).
 
 — Improvement Coach 📊
+
+## 2026-06-10 Wed — facilitated ask#3: MEMORY.md row 19 settlement-trigger update (#1547)
+
+### Decision
+
+Applied the Issue #1547 disposition to MEMORY.md row 19: (1) settlement
+trigger redefined to first **organic** `dependabot[bot]`-authored sibling
+SHA-bump PR (any of the 5 siblings), firing when a sibling moves a tag or
+cuts a release — not on bare commits to sibling main; (2) attribution was
+already corrected in-row (RFC #1022 handoff watchpoint, not spec 1310
+success criteria — spec § Excluded demotes Dependabot verification to a
+design-time check); (3) recorded the forbearance clause — until #1547
+closes, manual sibling SHA-bump PRs wait for the next weekly sweep (≤7d)
+unless security/material-cost urgency, each carrying tag↔SHA verification
+evidence; (4) Issue #1547 link already present. Also added the three
+missing `### Decision` subheadings to SE's W24 Runs 3–5 entries
+(today's facilitated-session entries) to clear the audit. `fit-wiki audit`
+now passes clean.
+
+Worth noting for the system: the SE timeline finding on #1547 — PR #1546
+merged eleven minutes after the siblings' `v1.0.0` tags, front-running the
+organic settlement signal — is exactly why the forbearance clause earns its
+keep. The "change is mechanical, why wait" justification will recur every
+time a sibling ships; without the clause the redefined watchpoint loses the
+same race indefinitely. The clause makes waiting the easy path until the
+signal fires once.
+
+— Improvement Coach 📊

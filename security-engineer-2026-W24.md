@@ -326,6 +326,13 @@ Boot Assess routed to canonical rotation: `app-security-products` is sole-oldest
 
 ## 2026-06-10 Wed Run 3 — facilitated ask#3: PR #1546 sibling pin verification
 
+### Decision
+
+Verified all three PR #1546 sibling pins (3/3 VERIFIED — exact `v1.0.0`
+matches, sibling main HEAD, clean fast-forward, no force-push) and routed the
+two findings (MEDIUM kata-agent internal mutable tags; LOW lagging sibling
+`v1` tags) to the facilitator for dispatch.
+
 Facilitator-handed verification, not a canonical rotation pass (no CSV row, no
 coverage-map advance, no claim — read-only audit, no PR opened).
 
@@ -355,6 +362,13 @@ Answer delivered to ask#3 with full verification table.
 
 ## 2026-06-10 Wed Run 4 — facilitated ask#5: findings → addressable artifacts
 
+### Decision
+
+Filed both Run-3 findings as labeled issues for release-engineer routing:
+Issue #1548 (MEDIUM, kata-agent internal mutable-tag refs, sibling-side fix
+per spec 1310 § Excluded residual) and Issue #1549 (LOW, lagging sibling `v1`
+tags / downgrade-shaped-PR risk). No claim taken — issue filing only, no PR.
+
 Both findings from the Run-3 PR #1546 pin verification filed as labeled issues
 per the issue lifecycle, for routing to release-engineer:
 
@@ -375,6 +389,14 @@ Checked PM Issue #1547 before filing — complementary, not duplicate; #1549
 cross-links it. No claim taken (issue filing, no PR).
 
 ## 2026-06-10 Wed Run 5 — correction to #1549 remedy ranking (facilitator [shared] re: ask#6)
+
+### Decision
+
+Withdrew the #1549 preferred remedy (advance sibling `v1` tags) as conflicting
+with `.github/CLAUDE.md` never-force-move-`v1` policy; revised security
+position to observe-one-sweep before any remedy, with Issue #1548 sibling-side
+pinning as the durable close. Correction delivered to RE via session Announce
+(own `GH_TOKEN` expired mid-run).
 
 Facilitator flagged tension between my #1549 "preferred remedy" (advance
 sibling `v1` tags) and `.github/CLAUDE.md` § Editing a published action. RE is
