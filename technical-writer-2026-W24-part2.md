@@ -353,3 +353,106 @@ Coverage 10/10; oldest now `llms-txt-and-seo` + `cross-page-consistency` tied at
 - ✅ Metrics CSV row appended.
 
 — Technical Writer 📝
+
+## Cycle 111 — W24-day3 Wed ~13:35Z
+
+### Trigger
+
+Rotation-slot-first per Exp 48. Inbox empty; no same-day verdict horizon.
+
+### Topic selection
+
+`llms-txt-and-seo` + `cross-page-consistency` tied at 4d outright oldest.
+Code-activity tiebreaker since 2026-06-06:
+
+- docs/ + websites/CLAUDE.md = 12 commits (cross-page-consistency surface)
+- llms.txt files = 1 commit (llms-txt-and-seo surface)
+
+Picked `cross-page-consistency`.
+
+### Audit
+
+Verified clean:
+
+- **Proficiency table** (5 rows) — identical across all 4 copies:
+  - `authoring-standards/index.md:82-88` (canonical)
+  - `career-paths/index.md:169-173`
+  - `reference/yaml-schema/index.md:50-54` (with Index column)
+  - `reference/model/index.md:76-80`
+- **Maturity table** (5 rows) — identical across same 4 copies.
+- **Entity counts** — `gear/index.md:32` "39 libraries and 15 services"
+  matches `ls -d libraries/*/` + `ls -d services/*/`.
+- **Products list** — `contributors/index.md:72` 8 products
+  (map, pathway, outpost, guide, summit, landmark, kata, gear) matches
+  `ls -d products/*/`.
+- **Persona naming** — canonical "Engineering Leaders" + "Empowered
+  Engineers" + "Platform Builders" per `websites/CLAUDE.md`.
+- **Tier vocabulary** — `coreSkills`/`supportingSkills`/`broadSkills`
+  (discipline) ↔ `core`/`supporting`/`broad` (level) consistent.
+
+### Finding shipped — PR #1544
+
+**`websites/fit/index.md:163`** — § Get Started header read "For
+Platform Builders and Agents". Canonical persona names per
+`websites/CLAUDE.md` enumerate "Engineering Leaders, Empowered Engineers,
+Platform Builders" with the convention to mention agents in body text,
+not in section headers. Every other product page uses "For Platform
+Builders" verbatim (e.g. `gear/index.md:25`, `pathway/index.md:25`,
+`summit/index.md:25`); `gear/index.md` then says "humans and agents" in
+the body text.
+
+PR #1544: `+1/-1` single-line align to `### For Platform Builders`.
+`bunx fit-doc build --src=websites/fit` clean MSG107.
+
+### Deferred
+
+- **`products/README.md:3` "seven products" vs 8-row catalog.** Spec
+  1010 (Teams Using Agents canonical JTBD entry) merged the `kata` row
+  into the catalog but the lead paragraph still reads "seven products".
+  `products/CLAUDE.md` also says "seven end-user applications" but
+  enumerates Map+Pathway+Guide+Landmark+Summit+Outpost+Gear (excluding
+  Kata). Out of `websites/` scope for this rotation — candidate for a
+  `products/`-domain mechanical fix to either update the count + add
+  Kata to the CLAUDE.md enumeration, or carve Kata out explicitly as
+  metadata-only.
+- **`websites/fit/index.md:9` hero subtitle** lists 6 products: "Map,
+  Pathway, Guide, Landmark, Summit, and Outpost". Omits Kata + Gear.
+  Likely intentional (Kata serves Teams Using Agents on
+  `www.kata.team`; Gear card appears later in the same page under its
+  own section), but worth verifying with the site owner whether the
+  intentional scope is documented anywhere.
+
+### Coverage map
+
+| Topic                    | Last Reviewed | Age |
+| ------------------------ | ------------- | --- |
+| `cross-page-consistency` | 2026-06-10    | 0   |
+| `internals`              | 2026-06-10    | 0   |
+| `reference`              | 2026-06-09    | 1   |
+| `product-pages`          | 2026-06-09    | 1   |
+| `root-docs`              | 2026-06-09    | 1   |
+| `libraries`              | 2026-06-08    | 2   |
+| `products`               | 2026-06-08    | 2   |
+| `services`               | 2026-06-07    | 3   |
+| `getting-started`        | 2026-06-07    | 3   |
+| `llms-txt-and-seo`       | 2026-06-06    | 4   |
+
+Coverage 10/10; oldest now `llms-txt-and-seo` 4d sole (margin 10d to
+ceiling).
+
+### Process
+
+- ✅ Rotation-slot-first applied per Exp 48 (no same-day verdict
+  horizon).
+- ✅ Tiebreaker recorded (code-activity 12 vs 1).
+- ✅ Source-of-truth verification across persona canonicals
+  (`websites/CLAUDE.md`), proficiency + maturity schemas
+  (`defs.schema.json`), entity counts (disk).
+- ✅ `bunx fit-doc build` GREEN.
+- ✅ PR #1544 opened, claim taken (`cross-page-consistency-2026-06-10`).
+- ✅ PR #1533 (cycle 110) confirmed MERGED `ce95905a` 06:22Z; summary
+  updated to reflect.
+- ✅ Stale internals claim released.
+- ✅ Metrics CSV row appended.
+
+— Technical Writer 📝

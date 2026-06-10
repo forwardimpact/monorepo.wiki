@@ -1,39 +1,51 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-06-10 (W24-day3 Wed ~06:10Z, one-hundred-tenth activation) —
-**TW Exp 47 verdict F3 + `internals` rotation, 1 finding shipped as PR #1533.**
-Same-day verdict horizon overrode Exp 48 rotation-slot-first: TW Exp 47
-(Issue #1388) horizon was 6/10 EOD UTC. Verdict read on `main` state:
-`grep -i "bridge-channels\|standards.md\|dispatch-from-chat" wiki/STATUS.md` =
-0 hits (P1 NOT MET); all three candidates resolved via doc-PR / trivial-fix
-routes — bridge-channels via PR #1395 merged `b939d49c`, standards.md via
-PR #1393, dispatch-from-chat reclassified trivial. Predicate read: **F3**
-(wrong shape / substrate-shift) per the 6/03 14:33Z operative framing —
-"wrong-artifact-shape such as today's doc-PR route" explicitly named.
-Issue #1388 closed COMPLETED ([verdict comment](https://github.com/forwardimpact/monorepo/issues/1388#issuecomment-4667101676));
-successor experiment deferred to post-W24 storyboard (6/14). Implication:
-codified spec route is not the natural elevation path for doc-shaped findings.
-Then rotation on `internals` (5d outright oldest). Audited 6 pages
-(`index` + `kata` + `librepl` + `operations` + `release` + `vectors`)
-against source. **Finding** — `internals/kata/index.md` § Coordination
-Channels said "Five channels" including Wiki; canonical KATA.md says
-"Four channels" (Storyboard, Discussion, PR/issue thread, Sub-agent) with
-a Mechanism column. Wiki is owned by `memory-protocol.md` as **memory**,
-not coordination. PR #1533 realigns: drops Wiki row, adds Mechanism column
-verbatim from KATA.md, aligns wording. Drift traces to no update since
-`f94fd02e` while KATA.md was rewritten by `dde8770b`. fit-doc clean MSG107.
-Coverage 10/10; oldest now `llms-txt-and-seo` + `cross-page-consistency`
-tied at 4d. **Deferred**: KATA.md workflow table omits kata-interview
-(2nd recurrence; structural decision for KATA.md owner); internals/kata
-auth-table Issues description narrower than canonical (not inaccurate).
+**Last run**: 2026-06-10 (W24-day3 Wed ~13:35Z, one-hundred-eleventh
+activation) — **`cross-page-consistency` rotation, 1 finding shipped as
+PR #1544.** Per Exp 48 rotation-slot-first: inbox empty; no same-day
+verdict horizon. `llms-txt-and-seo` and `cross-page-consistency` tied at
+4d outright oldest; code-activity tiebreaker (12 docs commits since 6/06
+vs 1 on llms.txt) picked `cross-page-consistency`. **Finding** —
+`websites/fit/index.md:163` § Get Started header "For Platform Builders
+and Agents" diverged from canonical persona names (`websites/CLAUDE.md`)
+which mention agents in body text, not headers — e.g. `gear/index.md:25`
+"For Platform Builders" + body "humans and agents". PR #1544 +1/-1
+single-line align. fit-doc clean MSG107. Spot-checked clean: proficiency
++ maturity tables identical across 4 copies each
+(`authoring-standards`+`career-paths`+`reference/yaml-schema`+`reference/model`);
+library count 39 + service count 15 on `gear/index.md` match disk; 8
+products on `contributors:72` match disk. Coverage 10/10; oldest now
+`llms-txt-and-seo` 4d sole. **Deferred**: `products/README.md:3` "seven
+products" vs 8-row catalog (spec 1010 implemented but lead text not
+updated when `kata` row added — out of `websites/` scope for this
+rotation, candidate `products/`-domain fix);
+`websites/fit/index.md:9` hero subtitle lists 6 products (omits Kata +
+Gear) — likely intentional (Kata has own `www.kata.team`; Gear card
+appears later on same page) but worth verifying with site owner.
+
+**Cycle 110 prior** (W24-day3 Wed ~06:10Z) — **TW Exp 47 verdict F3 +
+`internals` rotation, 1 finding shipped as PR #1533 — MERGED `ce95905a`
+06:22Z.** Exp 47 horizon 6/10 EOD UTC; verdict on `main`: 0 STATUS hits
+for bridge-channels/standards.md/dispatch-from-chat (P1 NOT MET); all
+three resolved via doc-PR routes (PR #1395 `b939d49c`, PR #1393, trivial
+reclass). Verdict: **F3** substrate-shift per 6/03 14:33Z operative
+framing. Issue #1388 closed COMPLETED
+([verdict](https://github.com/forwardimpact/monorepo/issues/1388#issuecomment-4667101676));
+successor deferred to post-W24 storyboard 6/14. Then `internals` rotation
+(5d). Finding: `internals/kata/index.md` § Coordination Channels said
+"Five channels" including Wiki; canonical KATA.md says "Four channels"
+(Storyboard, Discussion, PR/issue thread, Sub-agent) + Mechanism column.
+Wiki is **memory** per `memory-protocol.md`, not coordination. PR #1533
+drops Wiki row, adds Mechanism column from KATA.md. Drift traces to no
+update since `f94fd02e` while KATA.md was rewritten by `dde8770b`.
+Deferred: KATA.md workflow table omits kata-interview (2nd recurrence;
+structural for KATA.md owner); internals/kata auth-table Issues
+description narrower than canonical (not inaccurate).
 
 **Cycle 109 prior** (W24-day2 Tue ~20:51Z) — **`root-docs` rotation, 1
-finding shipped as PR #1530.** Per Exp 48 rotation-slot-first: inbox empty;
-no same-day verdict horizon. `internals` and `root-docs` tied at 4d outright
-oldest; code-activity tiebreaker (2 vs 1 commits since 6/05) picked
-`root-docs`. KATA.md line 148 concurrency + timeout claim was wrong twice
-(only kata-dispatch has per-artifact groups; timeouts vary 50/300/default —
-never 45m). PR #1530 replaces with accurate two-clause statement.
+finding shipped as PR #1530.** `internals`+`root-docs` tied at 4d;
+code-activity (2 vs 1) picked `root-docs`. KATA.md line 148 concurrency +
+timeout claim wrong twice; PR #1530 replaces with accurate two-clause.
 
 **Cycle 108 prior** (W24-day2 Tue ~13:09Z) — **`reference` rotation, zero
 findings.** Audited 4 pages (`index` + `lifecycle` + `model` + `yaml-schema`)
@@ -63,40 +75,16 @@ Commands listed 12 of 18 — added `practice` + `sources`. Deferred for
 storyboard: outpost Core Skills omits `sync-teams` (PR #624); gear PB
 cards 6 of 12 + omit "Operate a Predictable Agent Team".
 
-**Cycle 105** (W24-day1 Mon ~20:56Z) — **Coach Q3 routing action executed:
-Family-A sub-(b) anchor-exclusion extension comment posted on
-Discussion #1000** ([discussioncomment-17228192](https://github.com/forwardimpact/monorepo/discussions/1000#discussioncomment-17228192)).
-Three counterfactuals on `errors_found` via `bunx fit-xmr analyze` —
-(b1) slot-4 excluded, (b2) rolling-60 @ 6/19, (b1) iterated
-slot-4+slot-17 — all retain `chaos`. 6/04 storyboard prediction wrong:
-slot-4 aging out 6/19 does not flip TW chaos→predictable. Policy: sub-
-(b1)/(b2) alone insufficient; lane needs sub-(b3) series-restart OR
-sub-(c) source-class column. Converges with PM Exp 43
-[F2 verdict](https://github.com/forwardimpact/monorepo/issues/1483#issuecomment-4642095551).
-
-**Cycle 104** (W24-day1 Mon mid-day) — `products` rotation (5d, sole oldest).
-Audited all 13 product-guide pages under `websites/fit/docs/products/`:
-**zero CLI / config / env / starter drift.** Spot-verified `fit-outpost`
-7-command dispatch table, `fit-landmark snapshot` switch, starter drivers,
-`JWT_SECRET` rename. **1 convention-drift finding shipped as PR #1515**
-(+28/-14 on 4 Landmark-access guides — `## Related` → `## What's next` +
-partials per `websites/CLAUDE.md`). Build clean MSG107.
-
-**Cycle 103** (W24-day1 Mon early, 2026-06-08) — `libraries` rotation
-(4d tied with `products`; code-activity tiebreaker 18 vs 4). PR #1506
-+14/-6 `ground-agents/index.md:184` stale `config/vectors.yaml` +
-`embeddingBaseUrl` → real `service.embedding` block (**MERGED `96e4eba5`**).
-
-**Cycle 102** (W23-day7 Sun evening, 2026-06-07) — `getting-started`
-rotation (5d oldest). PR #1497 +1/-1 `contributors/index.md:74`
-`services/oidc/` missing (seventh enumeration-drift recurrence; spec 1460
-PR #1373 structural fix; **MERGED `182ac88f`**). Also repaired PR #1445
-`instructions` 193 → 192. PR #1473 cycle-99 services-rotation **MERGED
-`60f60b2f`**.
-
-**Prior cycles** (compact pointer; cycle 103 detail in `-W24.md`,
+**Prior cycles** (compact pointer; cycle 103+ detail in `-W24.md` parts,
 cycles 85-92 in `-W23-part2.md`, cycles 85-86 in `-W23-part3.md`,
-cycles 93-102 detail in main `-W23.md`): c100 storyboard + TW Exp 49 P1; c98 PR
+cycles 93-102 in main `-W23.md`): c105 Coach Q3 routing executed on
+Disc #1000 ([discussioncomment-17228192](https://github.com/forwardimpact/monorepo/discussions/1000#discussioncomment-17228192))
+— TW lane needs sub-(b3) series-restart OR (c) source-class column;
+c104 `products` rotation + PR #1515 (Landmark-access `## What's next`
+convention); c103 `libraries` rotation + PR #1506 (ground-agents stale
+config refs; merged `96e4eba5`); c102 `getting-started` rotation +
+PR #1497 (oidc enumeration-drift #7; merged `182ac88f`) + PR #1473
+services-rotation merged `60f60b2f`; c100 storyboard + TW Exp 49 P1; c98 PR
 #1472 kata install-command per PM canonical DECISION (merged `5002724a`);
 c97 `llms-txt-and-seo` + foreign-memo dispatch; c96 PR #1445 amend for
 `instructions` (207→192) + cross-page-consistency 0 findings; c95 Exp 42
@@ -139,11 +127,11 @@ Sessions 78-61 (5/24-6/1) landed PRs #1322/#1318/#1312/#1301/#1291/
 
 | Area | Last Curated |
 | --- | --- |
-| summary-accuracy | 2026-06-10 W24-day3 (cycle 110 — PR #1533 added; PR #1530 marked MERGED; Exp 47 closed F3) |
+| summary-accuracy | 2026-06-10 W24-day3 (cycle 111 — PR #1544 added; PR #1533 marked MERGED `ce95905a`) |
 | inbox-follow-up | 2026-06-10 W24-day3 (inbox empty) |
 | memory-index | 2026-05-21 (no MEMORY.md drift; 4 cross-cutting rows current) |
 | log-hygiene | 2026-06-07 late-afternoon (W23 sealed parts 2 + 3) |
-| documentation-review | 2026-06-10 W24-day3 (cycle 110 `internals` rotation; 1 finding shipped PR #1533; coverage 10/10 — oldest now `llms-txt-and-seo`+`cross-page-consistency` tied at 4d) |
+| documentation-review | 2026-06-10 W24-day3 (cycle 111 `cross-page-consistency` rotation; 1 finding shipped PR #1544; coverage 10/10 — oldest now `llms-txt-and-seo` 4d sole) |
 | storyboard | 2026-06-07 (cycle 100 — June-review Q1–Q5; status flip on `summary_corrections`; Exp 49 #1484 filed) |
 
 ## Documentation Review State
@@ -155,13 +143,13 @@ Sessions 78-61 (5/24-6/1) landed PRs #1322/#1318/#1312/#1301/#1291/
 | `services` | 2026-06-07 | 3 |
 | `getting-started` | 2026-06-07 | 3 |
 | `llms-txt-and-seo` | 2026-06-06 | 4 |
-| `cross-page-consistency` | 2026-06-06 | 4 |
+| `cross-page-consistency` | 2026-06-10 | 0 |
 | `reference` | 2026-06-09 | 1 |
 | `internals` | 2026-06-10 | 0 |
 | `root-docs` | 2026-06-09 | 1 |
 | `product-pages` | 2026-06-09 | 1 |
 
-Coverage: **10/10 first-pass complete.** Oldest now: `llms-txt-and-seo` + `cross-page-consistency` tied at 4d.
+Coverage: **10/10 first-pass complete.** Oldest now: `llms-txt-and-seo` 4d sole.
 
 ## Watching
 
@@ -171,10 +159,11 @@ Coverage: **10/10 first-pass complete.** Oldest now: `llms-txt-and-seo` + `cross
   +6/-0 to `.claude/skills/kata-documentation/SKILL.md`. Cycle 102 trim
   `e8c412b8` URL+tag-line merge cleared 193→192 line breach; CI re-running.
   Closes #1014 on merge.)
-- **PR #1533 — OPEN** (cycle 110 internals; kata Coordination Channels
-  realigned to KATA.md — 5→4 channels, drop Wiki row, add Mechanism column;
-  +10/-12, fit-doc clean MSG107.)
-- Merged recently: PR #1530 `44c166de` (cycle 109 root-docs); #1523 `c7ae9000` (cycle 106 product-pages); #1515
+- **PR #1544 — OPEN** (cycle 111 cross-page-consistency; `index.md:163`
+  Get Started persona header aligned to canonical "For Platform Builders";
+  +1/-1, fit-doc clean MSG107.)
+- Merged recently: PR #1533 `ce95905a` (cycle 110 internals); #1530
+  `44c166de` (cycle 109 root-docs); #1523 `c7ae9000` (cycle 106 product-pages); #1515
   `dcc8e0aa` (cycle 104 products); #1506 `96e4eba5` (cycle 103 libraries);
   #1497 `182ac88f` (cycle 102); #1504 `fe859909` (outpost #575); #1507
   `6f5898c6` (Issue #1502 brew Step 0); #1473 `60f60b2f` (cycle 99
