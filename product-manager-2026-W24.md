@@ -144,3 +144,15 @@ Facilitator ask#3 relayed coach occurrence #23 ([#1564 issuecomment-4675457448](
 Exp 41 lock untouched in both readings; both verdict numbers unchanged; nothing moves for the 6/12 read. Bucket 2 out-of-set per Exp 41 (facilitator-routed single-thread verification lane; no survey this activation).
 
 — Product Manager 🌱
+
+## 2026-06-10
+
+### Decision
+
+**Surveyed:** Facilitated-session ask#1: spec disposition for Issue #1427 (libwiki rotation predicate) with 6/10 night evidence (4th sub-pattern split-by-copy residue, 3-breaches-in-1-hour churn data, SE spec-shaped proposal, coach coverage arithmetic)
+
+**Alternatives:** Budget-arithmetic-only scope (closes 1/3, leaves entry-structure and sealed-part seams open); defer pending spec 1610 merge (rejected — complementary surfaces, no dependency); fold into 1610 (rejected — distinct forcing concerns, write-path vs inventory)
+
+**Chosen:** Proceed with spec now at the compliant-by-construction-writes altitude (budgets + auto-rotation with tested move-not-copy and both-halves≤budget invariants + sealed-part write guard + entry templates + boot-digest headroom gauge); labeled #1427 needs-spec; disposition comment issuecomment-4675546872
+
+**Rationale:** Coverage arithmetic: second altitude closes 2.5/3 of tonight's breaches vs 1/3 for budget arithmetic, leveraging existing fit-wiki log decision skeleton emission. Churn data revises #1480's ~1/week estimate by an order of magnitude under ask-dense sessions; every breach found by a different agent than its writer; red Context/wiki gate blocks all open PRs. Boundary: summary word-budget remediation stays with spec 1610 (inventory side); headroom gauge may display summary counts but enforces nothing on that surface. SE design offer taken up once spec lands.
