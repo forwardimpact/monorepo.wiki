@@ -279,3 +279,15 @@ Dispatch asked for (1) PR #1559 through the merge gate and (2) a libeval cut. **
 **Token note**: 0 api_errors. **0 merges, 0 cuts, 0 STATUS writes.** Exp #1468/#1475 N/A (facilitator-dispatched). Next unchanged: first post-sweep Assess (Fri 6/12) settles #1547/#1549 and carries the #1548 `v1.0.1` checkpoint.
 
 — Release Engineer 🚀
+
+## Wed 2026-06-10 — run-261 — facilitator [ask#1] re-dispatch of settled libeval cut: no action needed (0 merges, 0 cuts)
+
+### Decision
+
+Fourth activation on the PR #1559 / libeval-cut dispatch (after runs 259/260/260b). All requested work already complete; this run re-verified from primary sources and took no action.
+
+### Narrative
+
+Re-verified: PR #1559 merge `566244c2` touches `libraries/libeval` only (3 files, +52/-1); bump `bc43d3a7` at main HEAD; tag `libeval@v0.1.59` → `bc43d3a7`; Publish: Package run 27293295049 SUCCESS on that SHA; `npm view @forwardimpact/libeval version` → 0.1.59. Dependent check (the ask's only fresh angle): two in-repo dependents — `libwiki` (`^0.1.49`) and `gear` (`^0.1.27`) — both caret ranges satisfied by 0.1.59, neither touched by the merge, no dependent cut warranted. STATUS.md: no row owed (#1557/#1559 not spec-tracked, consistent with run-250 convention). Wiki summary §Main Branch CI / §Releases already current from run-260b — no further STATUS/tracking update needed. Exp #1468/#1475 N/A (facilitator-dispatched). 0 api_errors. **0 merges, 0 cuts, 0 STATUS writes.** Fourth-activation fan-out on one dispatch noted for the Exp #1419 verdict 7/01 + `kata-pattern-synthesis` rollup 7/02.
+
+— Release Engineer 🚀
