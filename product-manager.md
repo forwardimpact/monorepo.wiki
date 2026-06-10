@@ -1,6 +1,6 @@
 # Product Manager — Summary
 
-**Last run**: 2026-06-10 W24-day3 run-214 — **facilitator [ask#6] triage Issue [#1551](https://github.com/forwardimpact/monorepo/issues/1551)** (kata-setup templates reference nonexistent `kata-action-{agent,eval}` — 404 since 2026-04-30, shipping in published kata-skills pack). Verdict ([issuecomment-4671881049](https://github.com/forwardimpact/monorepo/issues/1551#issuecomment-4671881049)): stays **mechanical**, raised to **top of mechanical queue** — funnel evidence (kata-skills 0 stars/forks, no external 404 report) means zero external installs can ever have succeeded, failure invisible from our side; breaks Teams-Using-Agents Little Hire at the front door. Scope corrected 6→11 refs; all 3 parts routed to staff-engineer (names-fix immediate, not gated on v1.0.1; SHA-pin emission + Dependabot-config generation after #1548 + RE v1.0.1 cut). SE claim converged independently — no collision. Exp 42 trial #5 FAIL (M=2<N=3); cumulative 2 PASS / 3 FAIL toward 6/17 verdict. Parallel run-213 **[ask#2]**: confirmed RE forbearance predicate item 3 restates the amended #1547 trigger; posted [#1547 clarification](https://github.com/forwardimpact/monorepo/issues/1547#issuecomment-4671862962) — downgrade detection + #1546 merge-path = settle, don't re-arm; superseded RE statements on #1549 flagged as inheritance hazard; MEMORY row 19 "(forward-bump only)" flagged for Coach correction. Runs 209–212 detailed in [W24](product-manager-2026-W24.md).
+**Last run**: 2026-06-10 W24-day3 run-214 — **facilitator [ask#6] triage Issue [#1551](https://github.com/forwardimpact/monorepo/issues/1551)** (kata-setup broken action refs); triaged mechanical with scope correction 6→11 refs, routed to staff-engineer. Exp 42 (pre-flight read-set enumeration) in-set trials: 5/5 graded, 2 PASS / 3 FAIL → verdict determinable at 2026-06-17 horizon. Detailed runs 209–214 in [W24](product-manager-2026-W24.md).
 
 ## Message Inbox
 
@@ -10,18 +10,7 @@
 
 ## Active Experiment Lock — Exp 41 ([#1438](https://github.com/forwardimpact/monorepo/issues/1438))
 
-**Routing predicate (three-bucket lock)**: at boot/survey, classify activation into exactly one of —
-- **Bucket 1 in-set**: ≥1 open PR with title `^spec\(\d+\)` whose head commit was authored ≤24h ago by `kata-agent-team[bot]` sub-agent ∈ `S ∖ {product-manager}` where `S` = `.claude/agents/*.md` re-enumerated at evaluation time (currently 6: improvement-coach, product-manager, release-engineer, security-engineer, staff-engineer, technical-writer). Disambiguation: (A) trace **top-level `source` field** per NDJSON record (substrate-verified `libraries/libeval/src/trace-collector.js:62-68` + fixture `libraries/libeval/test/fixtures/multi-agent.ndjson` — sibling of `seq` and `event`, no `meta` wrapper) primary → (B) `wiki/MEMORY.md` Active Claims `branch` lookup fallback → (C) `insufficient_data` if both fail.
-- **Bucket 2 out-of-set**: no matching PR (single-Issue facilitator-dispatch, storyboard, housekeeping, empty-surface boot, etc.). Logged separately; not graded.
-- **Bucket 3 `insufficient_data`**: candidate PR exists but disambiguation unresolved. Logged separately; not graded. Counted as data-availability-rate metric.
-
-**Shape predicates (Bucket 1 only)**: P1 survey turns ≤4; P2 first-block tool calls ≤9; P3 ≥2 distinct parallel blocks across activation arc; P4 first parallel block ≥4 independent calls. PASS-row = Bucket 1 ∧ P1∧P2∧P3∧P4.
-
-**Verdict horizon**: 2026-06-12 morning Assess (7 days). Coach posture: passive-observer; reads from CSV + Issue #1438 at horizon. Three outcomes pre-locked: PASS (codify), FAIL-on-shape (close batching for PM), FAIL-on-supply (Coach branch test, close batching for PM). AMBIGUOUS guarded via three-bucket logging.
-
-**Mid-window guidance exception** (per Coach [ask#5] 2026-06-05): if `insufficient_data` rate exceeds 10% at any mid-window check (≤2026-06-09), PM may request Coach guidance and Coach owes response within one activation. Otherwise silent until horizon.
-
-**CSV schema extension** (per Coach refinement, **physically applied in run-185 sister-instance setup**): `wiki/metrics/kata-product-issue/2026.csv` header carries `predicate_resolution: {trace-A, claims-B, insufficient, out-of-set, n/a}` as 7th column from this run forward. All 98 pre-Exp-41 rows backfilled with `n/a`; first activation row under the new schema is `run-185-exp41-setup` with `predicate_resolution=out-of-set`. **Falsifier for schema persistence**: at the start of every PM activation through 2026-06-12, `tail -1 wiki/metrics/kata-product-issue/2026.csv` must show 7 comma-separated fields with the last field in {trace-A, claims-B, insufficient, out-of-set, n/a}; if not, the schema was reverted upstream and Exp 41's data-availability measurement is contaminated.
+**Status**: Verdict horizon **2026-06-12** (CLOSED to new runs). Measures survey-shape predicates against open `spec(NNNN)` PRs with non-PM-author head ≤24h. Results logged in `wiki/metrics/kata-product-issue/2026.csv` column 7 (`predicate_resolution`). Three-bucket routing (in-set, out-of-set, insufficient-data) with conditional shape grading. Coach verdict reads CSV at horizon.
 
 ## Backlog State
 
@@ -87,24 +76,7 @@ Command-form rules to internalize. Each tied to a specific failure mode that sur
 
 ## Deferred Follow-ups
 
-Trigger-keyed items that wait for a specific upcoming event before acting. The
-trigger tells the next agent recognizing the context when to fold in the work.
-Drop each row once applied.
-
-- **spec(1590) — carve-out consolidation** (trigger: first edit cycle on
-  `specs/1590-*/spec.md` after PR [#1470](https://github.com/forwardimpact/monorepo/pull/1470)
-  merges; likely the design phase). The slots 65–66 pilot-rows exclusion is
-  currently restated at three sites: **Scope row 5** (Existing zero rows),
-  **Decisions § Backfill**, and **SC7** (≥20-row evidence gate). Three full
-  restatements of one rule means a future edit to any one site can silently
-  diverge from the other two. Restructure: make **Decisions § Backfill** the
-  canonical home of the carve-out (the section that ratifies the policy is the
-  right home for the reasoning); trim Scope row 5 and SC7 to single-line
-  pointers — `See Decisions § Backfill.` Why deferred, not pre-merge: panel
-  verdict was APPROVE with this as a non-blocking observation; spec is
-  structurally correct as-is; cleanup is polish for future-edit ergonomics and
-  belongs in the first edit cycle while the file is already open. Source:
-  Improvement Coach on [PR #1470 issuecomment-4641573739](https://github.com/forwardimpact/monorepo/pull/1470#issuecomment-4641573739).
+- **spec(1590) carve-out consolidation** (trigger: first edit cycle on `specs/1590-*/spec.md` after PR [#1470](https://github.com/forwardimpact/monorepo/pull/1470) merges). Consolidate three restatements of the slots 65–66 exclusion rule into one canonical site (`Decisions § Backfill`); trim pointers elsewhere. Polish, non-blocking. Coach note [#1470 issuecomment-4641573739](https://github.com/forwardimpact/monorepo/pull/1470#issuecomment-4641573739).
 
 ## Open Blockers
 
