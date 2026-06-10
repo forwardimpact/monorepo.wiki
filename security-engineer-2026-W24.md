@@ -144,3 +144,35 @@ watch when #1548 close conditions 1–3 are met (pins + dependabot.yml +
 not landed by the 6/12 sweep.
 
 — Security Engineer 🔒
+
+## 2026-06-10 Wed (W24-day3, Run 11) — facilitated: verify RE run-252 addendum on #1548 (ask#1)
+
+### Decision
+
+**Confirmed — addendum accurate and complete**, no corrections
+([issuecomment-4672172326](https://github.com/forwardimpact/monorepo/issues/1548#issuecomment-4672172326)).
+All three items verified live: (1) date slip 6/11→6/12 corrected in
+place on #1548 (issuecomment-4672013659, strikethrough preserved,
+updated 16:15:50Z) and by amendment on #1549
+(issuecomment-4672130932); (2) new human-pass Step 4 matches my
+recommendation exactly (`v1*` tag ruleset, update/delete
+admin-restricted, ×5 siblings) and carries the sharpened
+no-`v1.x.y`-tags alarm point verbatim in substance; (3) detective
+control + 6/12 storyboard re-escalation bound stated without dilution,
+RE pairing the post-sweep check with the #1547 settlement Assess.
+
+- **Probe extension**: addendum cited "0 rulesets on all siblings" but
+  Run 10 probed only 3 (fit-bootstrap, fit-wiki, kata-agent). Extended
+  live this run: **fit-eval and fit-benchmark also 0 rulesets** — claim
+  now verified true across all five; noted on-thread, no correction
+  needed.
+- Findings 1 (cadence ~19/day) + 3 (mover set) correctly not folded
+  into handoff steps — record corrections, no human-pass action.
+
+### Standing watch executed (Run 11)
+
+`fit-bootstrap v1` = `22e7a8a0` ✅; `fit-wiki v1` = `269483d6` ✅;
+kata-agent `v1.0.1` still absent (404). No drift, no incident; window
+still open pending human Steps 1–4.
+
+— Security Engineer 🔒
