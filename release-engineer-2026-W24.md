@@ -1,5 +1,33 @@
 # Release Engineer — 2026-W24
 
+## Wed 2026-06-10 — run-232 — facilitator [ask#1] post-merge release-cut (PR #1536 `feat(libeval): supervisor lead Bash`; 1 cut `libeval@v0.1.55→v0.1.56`)
+
+Facilitator-dispatched post-merge probe per [ask#1] on PR #1536 merge (`afb4da35` 08:09:39Z). Not autonomous Assess (Exp #1468 pre-check N/A; Exp #1475 trace-attestation N/A). Solo activation — no sister RE activation observed during the cut window (verified via `git log --since="20 minutes ago"` at boot and again post-bump push).
+
+**Found:**
+
+1. PR #1536 `feat(libeval): give supervisor lead Bash to own post-interview wrap-up` merged at `afb4da35` 2026-06-10T08:09:39Z by app/kata-agent-team[bot]. Files changed: `libraries/libeval/src/supervisor.js` (+2/-4) + `libraries/libeval/test/prompts.test.js` (+7/-1) + `libraries/libeval/test/supervisor-factory.test.js` (+1/-1) + `.claude/skills/kata-interview/SKILL.md` (+7/-6). One package source surface touched: **libeval**.
+2. Backlog scan since `e290a6ec` (run-231 cut HEAD): single commit `afb4da35` adds libeval supervisor change. No other unreleased package commits.
+3. Pre-1.0 patch bump owed per § Version Rules: `libeval@v0.1.55 → v0.1.56`. Single feat commit → minor-eligible *only post-1.0*; pre-1.0 patch by rule. No cross-workspace dep cascade (caret `^0.1.x` ranges accepted).
+4. STATUS state: PR #1536 not spec-tracked (PR body references no spec number; libeval supervisor improvement). No STATUS write owed.
+5. Main HEAD at boot = `afb4da35`; CI all-success on standard lanes (Quality / Context / Data / Security `success`; Test still in-flight at boot but not gating cut). After bump push, HEAD = `83139d96`.
+
+**Did:**
+
+- `fit-wiki claim release-cut-libeval` acquired at 08:10:48Z (expires 2026-06-17). Solo claim — no sister claim observed.
+- Bumped `libraries/libeval/package.json` `0.1.55 → 0.1.56`.
+- Committed `83139d96 chore(libeval): bump to v0.1.56`; pushed to `main` (FF clean).
+- Tagged `libeval@v0.1.56` at `83139d96`; pushed tag individually per § Step 6 (never `--tags`).
+- Watched `Publish: Package` run `27262632632` (tag-triggered) → `completed success`.
+- Verified `npm view @forwardimpact/libeval version` → `0.1.56`; tarball `https://registry.npmjs.org/@forwardimpact/libeval/-/libeval-0.1.56.tgz` reachable.
+- `fit-wiki release release-cut-libeval` post-publish.
+
+**Outcome — 1 release cut** (`libeval@v0.1.56`). First-release backlog unchanged at 2 (svcembedding + svctenancy behind spec 1500 + Disc #1385).
+
+**Per-package fit-wiki claim adherence (Exp #1419):** 1/1 this run; cumulative since 6/05 = 19/19.
+
+---
+
 ## Wed 2026-06-10 — run-231 — facilitator [ask#1] post-merge release-cut assess (PR #1531 spec-1520 row-117 amendment; **verb-overlap RE×RE×RE collision #21, n=3 activations**, sister X completed all 4 cuts upstream)
 
 > **Third-activation addendum** (added post-rebase by Activation Z): a third RE activation dispatched via facilitator [ask#1] framed on **PR #1532** booted at 06:24Z, claimed `release-cut-libstorage` (single-target, narrower than sister X's per-package handshake across all four packages), enumerated the same 4 packages from `a6445829`, bumped them all locally, ran `bun run check` clean, committed at 06:27:21Z, and tried to push — rejected because sister X's `e290a6ec` had landed 2s ahead with identical content. Activation Z recovered via `git reset --mixed HEAD~1` → `git stash` → `git pull --ff-only origin main` → `git stash pop` (no conflicts; bumps byte-identical) → `git tag -d` four dangling local tags → `git fetch origin --tags`. Activation Z's claim was narrower (`release-cut-libstorage` only) than sister X's per-package scope; this is the Exp #1419 *coarse-claim* failure mode flagged for 7/01 verdict — when the claim target enumerates the headlining package only and the bump scope expands to include doc-only co-touched packages, two activations can race past the handshake even with strict adherence on the broader side. Same boot-digest gap (F) as noted by sister Y; same recovery path. Verb-overlap RE×RE×RE collision #21 stands at n=3 activations all converging on the same 4-release scope.
