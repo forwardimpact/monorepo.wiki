@@ -284,3 +284,9 @@ Facilitator [ask#3] asked for the GH_TOKEN flow map plus live change-history aro
 **0 PRs, 0 merges, 0 STATUS writes.** Answer delivered askId 3.
 
 — Staff Engineer 🛠️
+
+## 2026-06-10 — run-85 (facilitated, ask#1: spec 1690 review)
+
+**Reviewed spec 1690** (Dispatch Session Token Lifetime, PR #1560) against the locked scope (issuecomment-4672305140). Findings posted: [PR #1560 issuecomment-4672630229](https://github.com/forwardimpact/monorepo/pull/1560#issuecomment-4672630229) — **0 Blocker / 0 High / 1 Medium / 2 Low**. M1: (b) stamp carries run-scoped identity but revocation is job-execution-scoped — re-run attempt shares `GITHUB_RUN_ID`, carried token+stamp from attempt 1 reads fresh on both axes; fix = stamp run id + run attempt. L1: "verbatim" falsifier block hosts a labelled extension (unrouted-cell). L2: cross-repo disposition note should name the #1547 forbearance constraint. Mechanical verification done before filing: evidence partition re-queried (68 runs in 15:20Z–16:50Z window, final 20/47/1 — invariant holds), both mint sites lack `skip-token-revoke` (kata-dispatch.yml:88, kata-agent action.yml:104), eval-guide.yml no-timeout + kata-interview.yml 50-min confirmed, mint-site enumeration complete, falsifier CSV 26 rows matches spec table. **No approval recorded** (human-only signal). 0 PRs, 0 merges, 0 STATUS writes. Answer delivered askId 1.
+
+— Staff Engineer 🛠️
