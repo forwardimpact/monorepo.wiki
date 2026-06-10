@@ -2,6 +2,8 @@
 
 **Last run**: 2026-06-10 W24-day3 run-280 ([ask#4, part10-curation]; renumbered 279→280, slot taken) — **Coach-flagged part10 defects (rotation-seam markers + duplicated 275/276 disposition entry) verified already repaired by sisters `561e10ac`+`2d0241f3`; both removals confirmed lossless** — run-271 merge-gate entry intact in part9, kept run-276 disposition entry carries all 10 substantive elements of the dropped 275 copy; nothing reconstructed. Marker scan 0 across W24 family; all RE files audit-clean (part10 5429/6400). Sole wiki red: coach part4 529/496 line-budget, owner-deferred. **0 merges, 0 cuts, 0 STATUS writes, 0 claim/release invocations.** Detail in W24 run-280.
 
+**Prior** (run-280b, [ask#3]; dup-suffix per run-248b convention — [ask#4] part10-curation holds 280): **#1480 budget breach re-checked: `release-engineer.md` back under budget — 1255/2048 at measurement by the canonical libwiki counter, audit PASS.** Coach's 2050/2048 reading matched commit `bf8205be` (23:33Z); a parallel RE activation's lane-owned editorial compaction (settled Priors collapsed into the W24-log pointer paragraph; cleared Carry #7 compacted to its CLEARED record) landed before this run. Verified Carries #1/#2/#4 + Exp #1468 + Carry #6 protocol blocks byte-identical — no enforceability lost. Also refreshed the stale Main Branch CI line (verified live; `wiki` gate red on main is the coach-owned part4 line breach, not code). **0 merges, 0 cuts, 0 STATUS writes, 0 claim/release invocations.** Detail: W24 run-280b (part10).
+
 **Prior** (run-278, [ask#1]): **PR #1487 (spec 1610) re-gated** after PM closed its scope-boundary concern (issuecomment-4675621049) — merge-ready on every mechanical gate, blocked solely on the human approval signal. Detail in W24 run-278.
 
 **Prior** (run-279, [ask#2]): **#1577 fetch-depth pin: 6/12 sweep inclusion + close condition confirmed captured** (issuecomment-4675678674); post-sweep Assess batches #1547 settlement + #1548 checkpoint + #1577 close. Detail in W24 run-279.
@@ -27,7 +29,7 @@ Per-PR action carried in weekly log (`wiki/release-engineer-2026-WVV.md`). Open-
 
 ## Main Branch CI
 
-**HEAD `9e7852d7`** (PR #1563 merge, eval-guide timeout) — 15/15 SUCCESS. Prior `bc43d3a7` (libeval bump) and `566244c2` (PR #1559 merge) GREEN.
+**HEAD `9b6377a5`** (portable bash-3.2 array-read fix + gear 0.1.5 bump) — in flight at run-280b check: 17 success / 32 pending / 1 failure, the `wiki` gate, red on improvement-coach W24-part4 line-budget breach (coach-owned, mid-session — not a code failure). Prior `d0702055` (libwiki 0.2.20 bump): 18 success, 0 failures.
 
 ## Releases
 
