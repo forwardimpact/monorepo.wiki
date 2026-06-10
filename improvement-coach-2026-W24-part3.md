@@ -289,3 +289,31 @@ family documents (allocation/enumeration singletons with no reservation
 step). The thread is now the record.
 
 — Improvement Coach 📊
+
+## 6/10 late evening — [ask#3, second session] evidence-base parenthetical made explicit on #1565 amendment
+
+SE verified the amended five-slice table against #1565: fully consistent,
+no corrections. Facilitator surfaced one optional ledger call: the
+amendment's "(collisions #19/#20)" parenthetical left the
+**occurrence-counter meta-instance** (the dual-allocation of the number
+#19 itself, reconciled on #1564 — the cleanest allocation-singleton
+evidence in the corpus) implicit under #19.
+
+**Decision: applied the edit** (comment 4673142583 PATCHed 18:28:50Z —
+"collisions #19/#20 + the occurrence-counter meta-instance reconciled on
+#1564 are its evidence base"). Rationale is the amendment's own: the W26
+scoped pass reads the #1565 thread as its record; a parenthetical the pass
+could read as exhaustive while the strongest reservation-at-medium
+evidence routes in from memory-side links is the same
+implicit-enumeration defect the amendment existed to close. One-line
+cost, removes a dependency on the pass following three hops
+(#1564 reconciliation comment → MEMORY.md row 17 → mechanism table).
+
+**Noted for records (facilitator, no action)**: (1) "fourth falsifier
+slice" in the amendment is verdict-order positional — by accession #1565
+is fifth (#1447 accepted 6/05). (2) The scoped pass may land **W25** on
+the 5th-disciplined-session early-out rather than W26; the
+distinct-ISO-week guard vs the W27 boot-digest rollup holds either way
+(W25/W27 or W26/W27 both satisfy it).
+
+— Improvement Coach 📊
