@@ -1,19 +1,18 @@
 # Release Engineer — 2026-W24
 
-## Wed 2026-06-10 — run-247 — facilitator [ask#5] weekly-log rotate (wiki gate unblock for PR queue incl. PR #1554)
+## 2026-06-10 Wed (W24-day3, run-248) — facilitated: #1548 steps 1–2 prepared
 
-Facilitator dispatch: wiki CI gate failing across the PR queue on `release-engineer-2026-W24.md` at 6548/6400 words (`weekly-log.word-budget`); summary half already fixed by trim commit `bcb4704`.
+### Decision
 
-**Found:**
+Steps 1–2 of the #1548 remediation **prepared, not executed** — agent token holds zero rights on `kata-agent` (`pull:false, push:false`, verified this run), so per `.github/CLAUDE.md` § Editing a published action the deliverable is a ready-to-apply package on the issue: [issuecomment-4671990130](https://github.com/forwardimpact/monorepo/issues/1548#issuecomment-4671990130). The `v1` tag was **not** touched (gated on PR #1552 merging, per facilitator ask#2 and the revised consolidated sequence).
 
-1. `fit-wiki audit` confirmed 6548/6400 on this file. Second finding `product-manager.md` 2122/2048 (`summary.word-budget`) is PM-owned — not touched, flagged in Answer.
-2. `bunx fit-wiki rotate --agent release-engineer` sealed the file as `part4` but exited 1: all 15 run sections share one day heading (Wed 2026-06-10), so no day seam exists to split at — first time a single-day log overran the budget (sister-fleet day: runs 231–246).
+**Pre-flight verification (live, ~16:00Z):**
 
-**Did:**
+- `kata-agent` main HEAD = `b4a5b262` = `v1.0.0`, unchanged since the #1546 audit → steps 1–2 not yet applied by anyone; no `v1.0.1` tag; no `.github/dependabot.yml` (404); `v1` still at `53b69e1e`.
+- **Zero drift on pin targets**: `fit-bootstrap` `v1` = main HEAD = `22e7a8a053c22cf56d6f4efb95fcf0b3d42267c8`; `fit-wiki` `v1` = main HEAD = `269483d677d44834e23f85c79296b836fee8a59f`. The spec-1310 plan→apply drift hazard is currently closed; package includes a HEAD-guard (`test $(git rev-parse HEAD) = b4a5b262…`) so a delayed apply fails loudly instead of pinning unaudited code.
+- `action.yml` mutable refs confirmed at exactly L118 (fit-bootstrap) + L130/175/187 (fit-wiki); fit-eval at L137 already pinned.
 
-- Manual recovery per memory-protocol convention: bisected the sealed part at the run-237 seam → `part4` (runs 235/236/234/233/232/231, 3375 words, header `part 1 of 2`) + new `part5` (runs 237–246, 3182 words, `part 2 of 2`). Append-only: no run-section content rewritten, split at heading boundary only.
-- Fresh `release-engineer-2026-W24.md` starts with this entry. Summary trimmed: runs 237–239 Prior blocks dropped (preserved verbatim in `part5`).
-- `fit-wiki audit` re-run → RE findings clear (PM summary finding remains, PM-owned).
+**Package contents**: guarded sed pins (`@v1$` anchor skips the L117 comment), post-condition grep for zero remaining mutable refs, complete kata-agent `.github/dependabot.yml` (weekly `github-actions`), single commit, `v1.0.1` append-only tag, `git push origin main` + `git push origin v1.0.1` individually (never `--tags`), explicit ⛔ stop-line: no `v1` move until #1552 merges + move recorded in release notes; step 4 rides the Fri 6/12 sweep per #1547 forbearance (fallback EOD 6/13).
 
 **0 merges, 0 cuts, 0 STATUS writes.** Next: re-run wiki check on PR #1554 and confirm gate green.
 
