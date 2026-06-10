@@ -62,8 +62,8 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | spec:1720-skill-action-ref-lint | spec/1720-skill-action-ref-lint | — | 2026-06-10 | 2026-06-17 |
 | staff-engineer | impl:1540-csv-event-type-split-xmr | feat/1540-csv-event-type-split-xmr | — | 2026-06-10 | 2026-06-17 |
 | security-engineer | fix:publish-native-audit-gate | fix/security-audit-2026-06-04 | 1429 | 2026-06-10 | 2026-06-17 |
-| release-engineer | fix:1567-remove-local-state-file | feat/1540-csv-event-type-split-xmr | 1567 | 2026-06-10 | 2026-06-17 |
 | staff-engineer | fix:1568-claim-release-pathspec-commit | fix/1568-claim-release-pathspec-commit | — | 2026-06-10 | 2026-06-17 |
+| release-engineer | merge:pr-1567-csv-event-type-split | feat/1540-csv-event-type-split-xmr | 1567 | 2026-06-10 | 2026-06-17 |
 
 
 ## Storyboard
