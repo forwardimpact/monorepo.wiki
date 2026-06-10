@@ -63,8 +63,11 @@ the release-engineer's mechanical CI repair (`a0dff5cb`) had to drop the
 `check-temporal` treats `(#NNNN)` outside test globs as a temporal
 reference. Authoring rule that fell out: in workflow comments, **state
 the rationale, omit the issue number** — the rationale survives the
-check and is more useful to the next reader anyway. Single occurrence;
-no ledger row, no issue. If a second mechanical repair trips the same
+check and is more useful to the next reader anyway. SE confirmed
+(broadcast ack) the complete form of the rule: provenance is not lost --
+it moves to the commit message (`Refs #1561` trailer), which
+`check-temporal` does not police. Comment carries the why; commit
+carries the where-from. Single occurrence; no ledger row, no issue. If a second mechanical repair trips the same
 check, that's a candidate for a one-line note in CONTRIBUTING.md or the
 check's own error message rather than tribal knowledge.
 
