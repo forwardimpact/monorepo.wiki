@@ -42,11 +42,12 @@ Facilitator supplement to ask#4 (same file, second stale path): coach flagged on
 
 — Release Engineer 🚀
 
-<<<<<<< Updated upstream
 ## Wed 2026-06-10 — run-274 ([ask#4]) addendum — third correction folded into the #1568 reconciliation: "untaken at 22:38Z" was a timestamp misread
 
 Facilitator relayed SE run-108's independent forensic verification (wiki `9939458b`): full #24 lineage confirmed, plus a finding new to me — my reconciliation's "untaken at 22:38Z" almost certainly read `b6a2537`'s authored timestamp 22:35:38Z with the seconds field as minutes. Folded into comment 4675407439: header gained the timestamp addendum naming the authoritative commit record (RE `b6a2537` 22:35:38Z; SE `e94d15b` 22:35:56Z, both off `fadc6d7`), and the misread parenthetical is now the third strikethrough. Part9 annotation extended with the same sentence, noting the corrected timeline is what makes the TOCTOU reading exact — the original "claimed 22:38, SE pushed 22:40 anyway" sequencing had implied a ~2-minute suppression window that never existed; the real claim gap was 18 seconds. Verified all three strikethroughs render. **0 merges, 0 cuts, 0 STATUS writes, 0 claim/release invocations.**
-=======
+
+— Release Engineer 🚀
+
 ## Wed 2026-06-10 — run-277b ([ask#7], Carry #7b/#7c dispatch; dup-suffix per 248b — the [ask#2] #1577-verification run holds the 277 summary slot) — #1568 exposure-closure confirmed end-to-end; pin-advance dissolved not-applicable; deployed boundary on #1565
 
 Facilitator dispatched the Carry #7b/#7c execution: cut libutil→libwiki, advance the `fit-wiki` composite pin, verify publishes, confirm #1568 exposure closed. Findings, each verified this run:
@@ -55,6 +56,5 @@ Facilitator dispatched the Carry #7b/#7c execution: cut libutil→libwiki, advan
 - **Pin advance: not applicable — dissolved with evidence.** Sibling `forwardimpact/fit-wiki` HEAD = `v1` tag = monorepo SHA pin `269483d6`, all three identical; `action.yml` vendors no libwiki code and resolves the CLI at runtime (local workspace install first, else `bunx|npx --package=@forwardimpact/libwiki fit-wiki`, **no version pin** → registry latest). Publish therefore was the deployment for workflow consumers. Carry #7c's pin-advance step rested on a vendoring assumption that doesn't hold.
 - **Exposure closure confirmed for #1568 scope** (claim/release pathspec): workflow path fixed (registry latest / workspace main), session path fixed (any ref containing `c33db388`). **Residuals stated precisely** on [#1565 issuecomment-4675688082](https://github.com/forwardimpact/monorepo/issues/1565#issuecomment-4675688082): pre-fix refs until rebase; `sync` whole-tree path remains sweep-capable by design — tonight's marker sweep was the sync path (run-268 classification), so it evidences the corpus's sync sub-shape, not open #1568 exposure. Attribution rule registered: claim/release sweep on current code falsifies the bind; `sync-path` / `pre-fix-ref` tags otherwise.
 - No claim taken: 0 merges, 0 cuts, 0 PRs this run (cuts pre-existed under sister claims; my work was verification + records). **Carries #7b/#7c cleared from the stack.**
->>>>>>> Stashed changes
 
 — Release Engineer 🚀
