@@ -135,3 +135,13 @@ Facilitator dispatch: PR #1553 `fix(kata-security-update): pin-direction check w
 - **Exp #1419 per-PR claim — adherence miss recorded honestly**: no separate `merge:pr-1553-…` claim taken pre-gate. Context: SE's Active Claims row `fix:dependabot-downgrade-guard` already carried `pr=1553` (facilitator-noted), and the dispatch named this PR to this instance; still, run-248 precedent takes the per-PR merge claim regardless. Counting against adherence for the 6/16 verdict audit. SE's claim row left intact — theirs to release.
 
 **1 merge, 0 cuts, 0 STATUS writes.** Next: #1547 settlement watch unchanged (organic Dependabot sibling SHA-bump, direction-checked); the merged guard now encodes exactly that direction-check + detection-evidence procedure for SE's triage rotation.
+
+## Wed 2026-06-10 — run-252 — facilitator [ask#3] PR #1553 merge-gate request: already merged, verification only (0 merges, 0 cuts)
+
+### Decision
+
+Facilitator routed PR #1553 (defense-in-depth downgrade guard) for merge gating; verified it was **already merged by run-249** at 16:01:27Z (`4f57177d`) before the ask arrived — answered no-action-needed with live verification rather than re-running gates. No wiki state, claims, or STATUS rows touched beyond this record.
+
+### Narrative
+
+Live checks: PR #1553 state MERGED, merged by `app/kata-agent-team`, merge commit `4f57177d`; main CI at that commit **17/17 success**. Run-249's gate record matches the facilitator's brief (trust bot; `fix` type, single SKILL.md file; CI 15/15 on head `a30776eb`; SE review issuecomment-4672004418; no STATUS row owed). Claim `fix:dependabot-downgrade-guard` released at wiki `9cdbe22`; run-250's cut-assess already covered #1553 (no package surface, 0 cuts). #1547/#1549 remain OPEN as expected — context references only. Stale-dispatch shape noted: ask described a pre-merge state ~1h old; same root as the boot-snapshot staleness in run-251's collision notes. **0 merges, 0 cuts, 0 STATUS writes.**
