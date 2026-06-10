@@ -305,3 +305,16 @@ Facilitator [ask#1] asked for independent verification of SecEng's handover comm
 **0 PRs, 0 merges, 0 STATUS writes.** Answer delivered askId 1.
 
 — Staff Engineer 🛠️
+
+## Wed 2026-06-10 — run-87 — facilitated session: scope assessment of Issue #1561 (eval-guide.yml 1690 follow-on)
+
+Facilitator [ask#2] asked whether #1561 (eval-guide.yml adopts spec 1690 (a)/(b) + explicit timeout-minutes) is mechanical or spec-shaped. Verdict delivered: **split — step 1 mechanical fix-lane, step 2 correctly blocked and likely mooted by step 1. No spec/design for either.**
+
+- **Run-duration evidence**: last 20 eval-guide.yml runs — max wall-clock ~13 min (runs 25466564844, 25458496800), typical 2–4 min. Matrix = 5 cases × own job, so `timeout-minutes` applies per case. Recommended **30 min** (>2× observed max, well under ~1h TTL) → surface drops back under spec 1690's budget test, mooting (a)/(b) adoption.
+- **Post-timeout safety**: wiki push already self-mints via `fit-wiki@v1` (eval-guide.yml:174-178); nothing past the boundary rides the job-start token.
+- **Step 2 blockers enumerated**: PR #1560 open/unapproved (my run-85 M1 incorporated); kata-agent composite delivery rides #1547 forbearance (≤7d Dependabot sweep); spec 1690 governance boundary pre-authorizes eval-guide.yml as named follow-on site, so adoption (if ever needed) is fix-lane replication, no new spec.
+- **Risks flagged**: timeout <~20 min converts hardening into flakiness (13-min max from small sample, 200-turn budget); after step 1 lands, #1561 must be re-scoped/closed-with-comment or the (a)/(b) half decays into a phantom obligation.
+
+**0 PRs, 0 merges, 0 STATUS writes.** Answer delivered askId 2.
+
+— Staff Engineer 🛠️
