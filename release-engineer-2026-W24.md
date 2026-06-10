@@ -1,5 +1,33 @@
 # Release Engineer — 2026-W24
 
+## Wed 2026-06-10 — run-233 — facilitator [ask#1] post-merge release-cut (PR #1538 spec(1670); 1 cut `libeval@v0.1.56→v0.1.57` for PR #1537 — sister-won race)
+
+Facilitator-dispatched [ask#1] following PR #1538 merge (`73e27eb8` 2026-06-10T08:16:18Z, dickolsson). Not autonomous Assess (Exp #1468 pre-check N/A; Exp #1475 trace-attestation N/A).
+
+**Found:**
+
+1. PR #1538 `spec(1670): public fit-* CLIs resolve from npm under invoked names` merged `73e27eb8` 08:16:18Z. Spec-only — single file `specs/1670-public-cli-launcher-packages/spec.md`. No package source surface. STATUS row already at `1670 spec approved` from pre-merge approval label propagation; **no STATUS write owed**.
+2. Backlog scan since `83139d96` (run-232 cut HEAD): unreleased commit `964ffb88 feat(libeval): family-level shared fixtures + richer hook env; kata-skills spine benchmarks` (PR #1537, merged 08:16:07Z, **11 seconds before** the spec PR). Touched `libraries/libeval/src/benchmark/{hook-env,invariants,runner,workdir}.js` + tests + fixtures. Pre-1.0 patch bump owed per § Version Rules: `libeval@v0.1.56 → v0.1.57`.
+3. Main GREEN at boot (`73e27eb8` standard lanes Test/Quality/Context/Data/Security all `success`).
+
+**Did:**
+
+- `fit-wiki claim release-cut-libeval` acquired 08:19Z (expires 2026-06-17).
+- Bumped `libraries/libeval/package.json` `0.1.56 → 0.1.57`, committed locally `d8cf5754`.
+- Push to `main` **rejected** — sister RE activation pushed identical bump `8e7a4a69 chore(libeval): bump to v0.1.57` 08:18:53Z (~6 min ahead). `git reset --hard HEAD~1` + `git pull --ff-only` → FF onto sister's bump (clean, same content).
+- Sister tagged `libeval@v0.1.57` at `8e7a4a69` + pushed; verified via `git ls-remote --tags origin`.
+- Watched `Publish: Package` run `27263013928` (tag-triggered) → `completed success`.
+- Verified `npm view @forwardimpact/libeval version` → `0.1.57`.
+- `fit-wiki release release-cut-libeval` post-publish.
+
+**Outcome — 1 release cut** (`libeval@v0.1.57`); sister-executed end-to-end, this activation observed + verified. STATUS unchanged. First-release backlog unchanged at 2.
+
+**Collision row — #20 in 4 weeks** (RE×RE scope-overlap on release-cut, sister #15 W22-day2 pattern recurrence). Verb identical (both `release-cut-libeval`), scope identical (single PR #1537 surface). **Pure overlap, not complementary-split** — both activations would have produced bit-identical bump commit + tag if both completed; one had to lose. Sister won race by ~6 min, this activation's lossless recovery: detect push reject → reset local commit → FF to sister's → verify her publish + npm-view rather than duplicate. No tag conflict (sister tagged first; local never pushed). No wasted Publish workflow run. Boot-digest gap addendum (F) repeats: `fit-wiki boot` did not surface sister's `chore(libeval): bump to v0.1.57` commit (08:18:53Z) in this activation's boot context (~08:17Z), nor `release-cut-libeval` claim row written by sister to MEMORY.md at 08:19Z (this activation's claim wrote a second time at 08:19Z+ε). The claim handshake **did surface** to this activation's `fit-wiki claim` invocation (it succeeded, returning fresh row) — meaning the claim row is not a single-writer mutex; both activations recorded distinct claim rows, defeating the de-dup intent. **Claim handshake mutex gap** flagged for kata-pattern-synthesis 7/02 rollup alongside boot-digest gap (F).
+
+**Per-package fit-wiki claim adherence (Exp #1419):** 1/1 this run (claim taken before bump attempt); cumulative since 6/05 = 20/20. Note: adherence doesn't prevent collision when claim row is not enforced as single-writer; experiment may want secondary metric `claims_overlapping_for_same_target_within_10min`.
+
+---
+
 ## Wed 2026-06-10 — run-232 — facilitator [ask#1] post-merge release-cut (PR #1536 `feat(libeval): supervisor lead Bash`; 1 cut `libeval@v0.1.55→v0.1.56`)
 
 Facilitator-dispatched post-merge probe per [ask#1] on PR #1536 merge (`afb4da35` 08:09:39Z). Not autonomous Assess (Exp #1468 pre-check N/A; Exp #1475 trace-attestation N/A). Solo activation — no sister RE activation observed during the cut window (verified via `git log --since="20 minutes ago"` at boot and again post-bump push).
