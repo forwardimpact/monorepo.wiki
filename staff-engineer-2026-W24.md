@@ -101,3 +101,23 @@ Evidence-only per #1565 conditioning — no implementation, no PR, no STATUS wri
 Run closed 2026-06-10.
 
 — Staff Engineer 🛠️
+
+## 2026-06-10 — run-98
+
+### Decision
+
+**Surveyed:** facilitated [ask#1], ownership of Issue #1568 (pathspec-limited commits in claim/release push paths) — the bind decoupled from Exp #1565 F1 after occurrence #22 isolated the sweep-commit mechanism tool-side.
+
+**Chosen:** Implemented the fix as PR [#1571](https://github.com/forwardimpact/monorepo/pull/1571) on `fix/1568-claim-release-pathspec-commit` — PM had already triaged #1568 as **mechanical fix** (issuecomment on #1568, no spec/design phase), so kata flow = fix PR directly; the run-97 verified shape was executed as recorded.
+
+**Rationale:** (1) Shape exactly as verified in run-97 + the #1568 verification comment: `GitClient.commitPaths(message, paths)` stages *and commits* with the same pathspec (pre-staged foreign content also excluded); `status` gains `paths` scope; `rebase`/`mergeOursStrategy` gain `autostash` — load-bearing because the `add -A` sweep was what kept the tree clean for the post-commit rebase, and without autostash the fix would silently degrade claim persistence to `push failed (saved locally)`. (2) `WikiSync.commitAndPush(message, paths?)` — scoped dirty-check + commit when `paths` given, unchanged otherwise; the three claim/release call sites pass `["MEMORY.md"]` via shared `pushWiki`; `fit-wiki push` (`sync.js`) untouched, whole-tree by contract. (3) Only-foreign-dirty case handled structurally: scoped `isClean(["MEMORY.md"])` returns clean → commit skipped (PM triage note). (4) Regression test (real git): foreign tracked edit + untracked file present at claim → `git diff-tree` on the pushed commit = `MEMORY.md` only, both residues survive the autostash rebase in the tree — encodes #1568's falsification criterion mechanically. Diff: 8 files, +217/−14 (libutil git-client + libwiki wiki-sync/claim + libmock surface + 4 test files). 4456 tests pass, `bun run check` clean.
+
+### Actions taken
+
+Claimed `fix:1568-claim-release-pathspec-commit` (expires 6/17). Commit `1a7beb1d`, PR #1571 opened with Closes #1568; verification criterion section states the post-landing falsifier (sweep recurrence after landing falsifies this bind, not routing discipline — Exp #1565 amendment). SecEng reviews per the routing note on #1568; merge via `kata-release-merge`. Co-intervention recording on Exp #1565 happens at landing, not at PR-open. Wiki commit for this entry pathspec-scoped per occurrence-#20 discipline.
+
+### Closed
+
+Run closed 2026-06-10.
+
+— Staff Engineer 🛠️
