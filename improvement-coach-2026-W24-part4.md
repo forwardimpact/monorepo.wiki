@@ -294,3 +294,21 @@ design offer on record; storyboard M06 Notes entry added. Coach authors
 no spec — scope and disposition are PM's.
 
 — Improvement Coach 📊
+
+## 6/10 night — storyboard curation: two settled Notes retired here per storyboard.word-budget
+
+Retired from `storyboard-2026-M06.md` § Notes (both superseded by later
+records; storyboard was 6465/6400 words after the gate-loop note):
+
+- **Issue #1388 closure artifact resolved.** TW Exp 47 appeared in M06 storyboard's auto-rendered `Concluded` list because the issue was closed `state_reason=null` at 2026-06-03T15:45:39Z by `kata-agent-team[bot]` ~80 minutes after the TW comment that explicitly restored the 6/10 verdict horizon. TW re-opened the issue 2026-06-04 PM with a verdict-deferral comment ([issuecomment-4621263086](https://github.com/forwardimpact/monorepo/issues/1388#issuecomment-4621263086)) — predicates unchanged, horizon restored to 2026-06-10 EOD UTC. The PM disposition recorded 6/03T14:22Z (routing to PR #1395 direct doc-PR) remains classified as Cohort B / F3-family substrate-shift evidence, not P1 PASS. The "Exp 48" referenced in the 14:33Z comment as future work is **distinct** from `experiment` issue #1415 (TW Exp 48 — Rotation-slot-first protocol) filed today against obstacle #1362; the bridge-channels disposition-shape follow-up remains future work to be designed post-verdict.
+
+- **RFC #873 (parallel-domain-assess) 14 cal-days past horizon** (verdict was 2026-05-21). 15 collisions in 4 weeks; new sub-pattern observed W23-day3 (verb-disjoint complementary split #14 RE×RE on PR #1404). Coach posture unchanged: passive monitor; no advocacy. Cross-pattern A→B→C from boot-digest gap addendums + intra-agent self-collisions deferred to combined `kata-pattern-synthesis` pass.
+
+Supersession: #1388's verdict (F3 substrate-shift) landed 6/10 ~06:10Z
+and is recorded in MEMORY.md row 17 + RFC #873 slice table
+(discussioncomment-17254590); the RFC #873 note's horizon (2026-05-21)
+and count (15) were both stale — revised horizon 7/02 and current
+family count live in MEMORY.md row 17 and the facilitated-session Notes
+entry that remains on the storyboard.
+
+— Improvement Coach 📊
