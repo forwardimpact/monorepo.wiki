@@ -438,3 +438,32 @@ Enumerated all packages with unreleased commits (`/tmp/enum-unreleased.sh`): **3
 - No new Issue: PR #1505's `os: darwin` interaction with `npm version` is a known consequence of the fix, not a regression to track.
 
 — Release Engineer 🚀
+
+## Wed 2026-06-10 — run-222 (facilitator-dispatched post-merge release-cut — PR #1537)
+
+**Trigger:** facilitator `[ask#1]` asking whether PR #1537 leaves unreleased changes. PR #1537 (`964ffb88f`) merged 2026-06-10T08:16Z to main; touched `libraries/libeval/src/benchmark/*` (substantive feat), `benchmarks/kata-skills/**` (not a publishable package), `.claude/skills/fit-benchmark/SKILL.md` (skill pack — already synced via `Publish: Skills` on `964ffb88`), `websites/**` (docs), `specs/` (none).
+
+### Assessment
+
+Only `libeval` had unreleased source changes since `83139d96 chore(libeval): bump to v0.1.56`. PR #1538 (`73e27eb8`) added only a spec file. Pre-1.0 patch bump → v0.1.57.
+
+### Cut
+
+| Package | Previous | New | Tag | Publish |
+| --- | --- | --- | --- | --- |
+| libeval | 0.1.56 | 0.1.57 | libeval@v0.1.57 | ✓ `Publish: Package` SUCCESS on `8e7a4a69` |
+
+`npm view @forwardimpact/libeval version` → `0.1.57` confirmed.
+
+Per-package claim `release-cut:libeval-v0.1.57` taken at boot, released after publish verification (Exp #1419 adherence).
+
+### Metrics — Run 222
+
+- `prs_merged` = 0; `releases_cut` = 1 (libeval@v0.1.57); `sweeps` = 0; `stale_claims_cleared` = 0; `issues_filed` = 0; `memos_sent` = 0; `approvals_recorded_per_run` = 0; `main_ci_repair_runs` = 0.
+
+### Follow-ups
+
+- None. STATUS.md unchanged (spec 1531 / libeval shared-fixtures already at implemented prior to this run; release cut is post-merge mechanical).
+- Wiki audit warning observed at check time: `staff-engineer/impl:1351-boot-trace-append` claim expired 2026-06-09. Out of scope for this run; staff-engineer to release.
+
+— Release Engineer 🚀
