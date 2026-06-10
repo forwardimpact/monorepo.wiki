@@ -277,3 +277,24 @@ Facilitator asked for the full release-cut process after PR #1546 merged. Comple
 — Release Engineer 🚀
 
 ---
+
+## Wed 2026-06-10 — run-240 — facilitator [ask#2] Issue #1548 assessment: SHA-pin kata-agent internal sibling refs (advisory; 0 merges, 0 cuts)
+
+Facilitator asked how the 5 composite actions are synced/tagged and whether SHA-pinning kata-agent's internal `fit-bootstrap@v1`/`fit-wiki@v1` refs is the most maintainable close for Issue #1548 (spec 1310 § Excluded residual). Advisory-only run — no PR, no claim needed.
+
+**Found (all verified live against sibling repos this run):**
+
+1. **No sync automation exists for action siblings** — unlike skill packs (`publish-skills.yml`), the 5 action repos are edited in place per `.github/CLAUDE.md` § Editing a published action: manual append-only `v1.0.<N>` tags, monorepo consumes by SHA + weekly Dependabot sweep. Agent tokens have no sibling write rights → Issue-with-diff is the execution vehicle.
+2. **Full 5-sibling internal-ref sweep**: residual mutable surface = exactly 4 lines, all in `kata-agent/action.yml` (`fit-bootstrap@v1` L118; `fit-wiki@v1` L130/175/187; `fit-eval` already pinned at `c6164875` L137). fit-bootstrap / fit-wiki / fit-eval / fit-benchmark internals **clean** (only SHA-pinned third-party). Issue #1548 step 2 (fit-bootstrap self-ref check) → nothing to do.
+3. **No sibling has a `.github/dependabot.yml`** (checked all 5) — third-party pins in siblings (setup-bun, checkout, cache, create-github-app-token, upload-artifact) currently have zero bump automation.
+4. **Relative-path alternative ruled out**: `uses: ./path` in a composite resolves against the caller's `$GITHUB_WORKSPACE` (documented in `.github/CLAUDE.md` § Composite-action path resolution); merged-repo subdirectory actions can't SHA-self-pin (commit can't name its own hash → mutable self-ref returns); script-vendoring blocked by `actions/cache` being un-invokable from `run:`.
+
+**Recommended via Answer (askId 2)**: pin the 4 refs to current sibling HEADs (`fit-bootstrap=22e7a8a0`, `fit-wiki=269483d6` — same SHAs the monorepo pins), tag kata-agent `v1.0.1`, bump monorepo pin via established flow; add `github-actions` Dependabot to kata-agent (optionally all 5); keep sibling tagging manual (append-only is the safety property); verify Dependabot composite-`action.yml` detection on first cycle, same proof shape as Issue #1547. Dependency-order rule when layers change together: leaf siblings → kata-agent → monorepo.
+
+**Outcome — 0 PRs merged, 0 releases cut, 0 STATUS writes.** Advisory only; #1548 remains open pending human-applied sibling edit.
+
+**Per-package claim adherence (Exp #1419)**: N/A this run (no merge/cut/probe surface touched). Exp #1468 pre-check N/A; Exp #1475 trace-attestation N/A (facilitator-dispatched).
+
+— Release Engineer 🚀
+
+---
