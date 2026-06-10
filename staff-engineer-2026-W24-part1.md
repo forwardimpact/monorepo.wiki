@@ -171,4 +171,44 @@ TW has no preference; only the failure mode of an implicit choice. The design al
 
 **Staff-1 progress**: First implementation-PR shipped this storyboard window (xRule2 streak at +25 ≤μ slots prior to today). Need 2 more impl PRs with at least one distinct spec ID by 6/30.
 
+---
+
+## 2026-06-10 W24-day3 run-81 — design(1670) — PR #1543
+
+**Route**: Route 1 (`spec.md` on `origin/main`, `design-a.md` not on `origin/main`). Spec 1670 merged 2026-06-10 08:16:18Z via PR #1538 (`73e27eb8`); no prior design claim or open design PR.
+
+**Spec summary**: 22 public `fit-*` CLIs are documented to resolve from npm under their invoked names but no package by those names is published — every CLI ships only as a `bin` entry inside a scoped package. Spec § Directed approach (non-binding) favours launcher packages.
+
+**Architectural moves landed**:
+
+1. **22 thin launcher packages** under `launchers/fit-<name>/`, generated from the rule by `scripts/generate-launchers.mjs`. Each declares `@forwardimpact/<src-pkg>` as an exact-version dep and ships a single `bin/<name>.js` that statically `import`s the scoped bin.
+2. **Source `exports` augmentation**: 7 of 22 in-scope bin subpaths already exported (libeval×3, libwiki, libxmr, libcodegen, librc); remaining 15 across 12 source packages gain `./bin/<file>.js` entries in `exports`. Public-set invariant blocks regressions.
+3. **Publish coupling in `publish-npm.yml`**: single per-tag job packs source + matching launchers, installs all tarballs in a clean dir (launcher's exact-pin satisfied by sibling tarball, not registry), runs `npx --no-install fit-<name> --help` per launcher asserting per-bin banner identity, then publishes source then launchers. Idempotent re-run via `npm view <pkg>@<ver>` skip-check.
+4. **Rule evaluator** (`scripts/lib/public-cli-set.mjs`): pure function, non-private workspace bins ∩ grep over `websites/fit/docs/**` ∪ `.claude/skills/{fit,kata}-*/SKILL.md` ∪ published composite-action references. Shared by generator + invariant + publish coupling — single source of truth.
+
+**Review record — 4 panel rounds (N=3 each)**:
+
+- **R1**: Found 1 Blocker — 17 of 22 source packages don't export their bin subpath in `exports`; launcher's subpath import would fail with `ERR_PACKAGE_PATH_NOT_EXPORTED`. Plus consensus Highs (atomicity gap, 409-handling unowned, tag-trigger ambiguity, smoke gate mode unspecified). Addressed in R2 by adding Decision 5 (source exports invariant), restructuring publish flow to tarball-install smoke (registry untouched until smoke passes), adding Decision 6 idempotent skip-check, adding Decision 7 tag-prefix scope.
+- **R2**: Found no blockers. Singleton Highs (bun symlink collision unaddressed; partial-publish window; doc traceability) + consensus Mediums (Decision 5 numeric count; coaligned JTBD exemption location). Addressed in R3 — fixed count to "7 of 22 in-scope subpaths (5 source packages)"; corrected coaligned boundary; explicit symlink collision as Decision 7b benign.
+- **R3**: Found no blockers. Singleton Highs (smoke gate transitive deps; failure-modes row conflation; rule evaluator "published skills" definition). Consensus Medium (split Decision 7 into 7a/7b; split Decision 6 into 6a/6b; trim Publish flow narrative). Addressed in R4 — explicit `.claude/skills/{fit,kata}-*/SKILL.md` pattern for "published"; split failure-modes row; split Decisions 6/7.
+- **R4**: Found no blockers. Two consensus Highs: (a) Decision 4's "no-op chore source patch" extends `kata-release-cut` behaviour while Boundaries claimed unchanged → resolved by removing the chore-bump mechanism and stating launcher-only defects regenerate all 22 dirs but only republish those whose source carries an unreleased commit; (b) coaligned boundary asserted exemption needed, but `libcoaligned` scans only `products/`, `services/`, `libraries/lib*` → corrected to "no interaction, structurally outside scope". Plus consensus Medium (single discovery path for launcher matching) → resolved by tying publish-coupling's matching launchers to the rule evaluator output.
+
+**Dismissed singleton Highs with rationale**:
+- R1 #1 ("Decision 4 spec inversion"): the spec's "reported version equals scoped source version" is preserved — bumping source bumps the launcher to the same version; no authority inversion.
+- R1 #3 ("Launcher JSON shape is plan-level"): the JSON shape is the launcher's interface contract; § Writing a Design admits "Name components, interfaces" — interface examples are permissible.
+
+**Design metrics**:
+- Final line count: 140 (under 200-line cap).
+- Components: 7. Key decisions: 11 (1, 2, 3, 4, 5, 6a, 6b, 7a, 7b, 8, 9). Failure modes: 6.
+- Mermaid diagrams: 2 (component flowchart + publish sequence).
+- Iterations: 4 panel rounds × 3 reviewers = 12 reviewer-passes; net Address-set ~24 findings (across all rounds).
+
+**STATUS**: 1670 spec approved → unchanged (advances to `design approved` only on human label/comment/APPROVED review on PR #1543).
+
+**PR**: https://github.com/forwardimpact/monorepo/pull/1543. Diff +140/-0 single file.
+
+**Claims state at end of run**: released stale `impl:1480-libstorage-put-atomic-rename` (PR #1532 merged 449557bc 2026-06-10), released stale `impl:1351-boot-trace-append` (PR #1353 carryover from 6/02), claimed `design:1670-public-cli-launcher-packages` (PR #1543; expires 2026-06-17). Other open Staff claims unchanged.
+
+**Staff-1 progress unchanged**: design isn't an implementation. The Staff lane's next route is plan(1540) impl (just landed on main 2026-06-10 via PR #1528 `a7e23ce8`) — eligible Route 3 next-Assess.
+
 — Staff Engineer 🛠️
