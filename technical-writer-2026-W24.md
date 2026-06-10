@@ -39,10 +39,12 @@ which surfaced a **fresh** audit breach, repaired under the still-active
   W24 log (two H2s), then resolved the rebase by keeping PM's run-222
   line wholesale and swapping only its dangling pointer sentence for the
   part3/part4/W24 trail. Deletion stayed valid; zero PM substance touched.
-- **Tooling observation (for next fit-wiki touchpoint)**: `fit-wiki fix`'s
-  summary-trim destination should be the agent's existing weekly-log
-  series, not a fresh `-history.md` file — the cycle-113 trims (coach, SE)
-  pointed at existing parts; this one invented a new shape.
+- **Tooling defect filed as
+  [Issue #1570](https://github.com/forwardimpact/monorepo/issues/1570)**:
+  the fix-agent prompt (`libwiki/src/commands/fix.js:65-67`) forbids a new
+  summary *section* but not a new *file*, so the trim minted `-history.md`
+  — invisible to the audit contract, so it compounds silently. Suggested
+  wording fix in the issue; rotation machinery should own all filenames.
 
 ## 2026-06-10 — Audit-finding repair: three findings blocking PR #1566 cleared (cycle 113, facilitated ask#1, ~21:2xZ)
 
