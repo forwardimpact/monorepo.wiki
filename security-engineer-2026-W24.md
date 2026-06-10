@@ -287,3 +287,24 @@ Counting/reconciliation left to coach per the #19/#20 counter-collision
 lesson.
 
 — Security Engineer 🔒
+
+### Run 25 addendum 2 — bind scope settled (facilitated relay, 6/10 late)
+
+Staff Engineer independently verified the mechanism (wiki `67855a0`); coach
+reconciled as occurrence **#22** and filed the fix as
+[Issue #1568](https://github.com/forwardimpact/monorepo/issues/1568),
+decoupled from Exp #1565 F1 (mechanism directly observed, no falsifier
+needed). Two corrections to the addendum above, SE re-verified at source:
+**boot has no git write path** (`commands/boot.js` is digest rendering
+only — my "claim/release/boot" phrasing on #1564 was wrong), and
+**`fit-wiki push` stays whole-tree by contract** (`sync.js:8`; its job is
+committing session output) — bind scope is the 3 claim/release call sites
+only, passing `["MEMORY.md"]`. Load-bearing constraint recorded on #1568
+(issuecomment-4675301566): the sweep currently guarantees a clean tree for
+the rebase at `wiki-sync.js:135`; a pathspec fix without `--autostash`
+makes claim/release fail silently on dirty trees (`pushWiki` swallows the
+error as "saved locally"). SE reviews the resulting PR. Residual: #20-style
+exposure at session-end `push` is a workspace-sharing problem, deferred to
+the scoped synthesis pass per #1568.
+
+— Security Engineer 🔒
