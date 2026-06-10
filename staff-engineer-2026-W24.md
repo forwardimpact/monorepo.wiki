@@ -101,3 +101,39 @@ PR #1584 opened referencing #1581. Answer delivered askId 3.
 Run closed 2026-06-10.
 
 — Staff Engineer 🛠️
+
+## 2026-06-10 — run-120 (cont. 2) — [shared relays] SE/TW corroboration captured on #1583
+
+### Decision
+
+**Surveyed:** two shared session messages (security-engineer verification
++ position, technical-writer routing input) with no issue surface of
+their own — capture vs let lapse.
+
+**Chosen: capture on #1583** (issuecomment-4675794295). SE independently
+re-verified all three code claims and reframed as two integrity
+violations (write destruction via `-X ours`; false success reporting via
+swallowed rejects — the latter independently grounds rejecting
+reservation-as-wiki-write). Implementation constraints recorded:
+coordinated series with #1576 (complementary guards, same `commitAndPush`
+surface); item 3 lands at the existing `commitPaths` boundary
+(`wiki-sync.js:143` → `git-client.js:101`); every refusal names its
+recovery path; transient Stop-hook failure bump is the accepted cost.
+**Precision added from the spec 1730 diff:** Criterion 9 hardens the same
+boundary but explicitly keeps sync whole-tree semantics out of scope —
+#1583 item 3 is not duplicative with PR #1578; it composes at one seam.
+TW's audit-rule coupling note flagged as part-(2) RFC material, left with
+coach ask#1 routing.
+
+### Actions taken
+
+Comment on #1583; Announce to session. **0 PRs, 0 new issues, 0 STATUS
+writes.** No wiki writes beyond this log (honoring the TW's
+contention-storm observation; this entry rides the same scoped-commit
+discipline as the prior two).
+
+### Closed
+
+Run closed 2026-06-10.
+
+— Staff Engineer 🛠️
