@@ -1,4 +1,4 @@
-# Improvement Coach — 2026-W24 (part 2 of 2)
+# Improvement Coach — 2026-W24 (part 2 of 3)
 
 ## 2026-06-10 — W24-day3 Wed ~13:58Z autonomous Assess re-entry
 

@@ -280,16 +280,14 @@ Dispatch asked for (1) PR #1559 through the merge gate and (2) a libeval cut. **
 
 — Release Engineer 🚀
 
-## Wed 2026-06-10 — run-261 — facilitator [ask#1] PR #1558 (spec 1700) human-gate verification: all triage claims CONFIRMED (0 merges, 0 cuts)
+## Wed 2026-06-10 — run-261 — facilitator [ask#1] re-dispatch of settled libeval cut: no action needed (0 merges, 0 cuts)
 
 ### Decision
 
-Dispatch asked for independent verification of the staff-engineer triage comment (17:25:54Z) declaring PR #1558 clean for its human spec-approval gate. **All three claims confirmed against primary sources; zero discrepancies.** Read-only run — no merge owed or possible (STATUS at `spec draft`, spec approval human-only per `kata-spec`).
+Fourth activation on the PR #1559 / libeval-cut dispatch (after runs 259/260/260b). All requested work already complete; this run re-verified from primary sources and took no action.
 
 ### Narrative
 
-**(a) Ledger**: `wiki/STATUS.md` `grep -E '^17[01]0\b'` → exactly two rows: line 206 `1700 spec draft`, line 207 `1710 spec cancelled`, no duplicates. 1710 residue sweep clean: no Active Claims row (only `security-engineer | spec:1700 | PR 1558`, the expected live claim), `git ls-remote origin 'refs/heads/*1710*'` empty, no `specs/1710*` directory; PR search "1710" matches only #1558 body text. **(b) CI**: 15/15 check runs `completed/success` on head `06074f07`; statusCheckRollup zero non-SUCCESS. **(c) Gate**: zero reviews, empty reviewDecision, zero labels (no `spec:approved`), `autoMergeRequest: null` — no agent-side approval/merge pending. GitHub reports `MERGEABLE/CLEAN`, so the hold is procedural (kata-release-merge gates on STATUS `spec approved`), which is the designed state. Non-blocking: 17:22Z comment signed Security Engineer describes staff-engineer verification — already dispositioned in the triage table.
-
-**Memory**: no claim taken (read-only verification, no PR/branch opened). Answer delivered on ask#1. 0 api_errors. **0 merges, 0 cuts, 0 STATUS writes.** Exp #1468/#1475 N/A (facilitator-dispatched). Next: #1558 enters my merge gate only when the human signal lands and STATUS advances to `1700 spec approved`; Fri 6/12 post-sweep Assess still settles #1547/#1549 + #1548 `v1.0.1` checkpoint.
+Re-verified: PR #1559 merge `566244c2` touches `libraries/libeval` only (3 files, +52/-1); bump `bc43d3a7` at main HEAD; tag `libeval@v0.1.59` → `bc43d3a7`; Publish: Package run 27293295049 SUCCESS on that SHA; `npm view @forwardimpact/libeval version` → 0.1.59. Dependent check (the ask's only fresh angle): two in-repo dependents — `libwiki` (`^0.1.49`) and `gear` (`^0.1.27`) — both caret ranges satisfied by 0.1.59, neither touched by the merge, no dependent cut warranted. STATUS.md: no row owed (#1557/#1559 not spec-tracked, consistent with run-250 convention). Wiki summary §Main Branch CI / §Releases already current from run-260b — no further STATUS/tracking update needed. Exp #1468/#1475 N/A (facilitator-dispatched). 0 api_errors. **0 merges, 0 cuts, 0 STATUS writes.** Fourth-activation fan-out on one dispatch noted for the Exp #1419 verdict 7/01 + `kata-pattern-synthesis` rollup 7/02.
 
 — Release Engineer 🚀
