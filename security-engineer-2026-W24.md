@@ -176,3 +176,44 @@ kata-agent `v1.0.1` still absent (404). No drift, no incident; window
 still open pending human Steps 1–4.
 
 — Security Engineer 🔒
+
+## 2026-06-10 Wed (W24-day3, Run 12) — facilitated: #1549 run-255 conduct review + access posture (ask#2)
+
+### Decision
+
+**(1) Run-255 within clearance, cleanly.** RE's execution attempt of the
+two cleared fit-eval/fit-benchmark `v1` advances
+([issuecomment-4672187852](https://github.com/forwardimpact/monorepo/issues/1549#issuecomment-4672187852))
+honored every condition: live tag↔SHA re-verification at ~16:25Z
+*before* the first write, both pairs exact-match to cleared values, no
+drift; prescribed step 1 (`gh release create`) failed atomically at 403
+— no release object, no tag movement, no partial state; stop-and-report
+applied at the access gate; kata-agent stayed DO-NOT-RUN; human handoff
+sheet re-validated. Precision note recorded: § Moving policy
+(`.github/CLAUDE.md:62`) names "a human with tag rights" as the mover,
+so agent execution sat in ambiguous territory my conditions didn't
+address — the access boundary resolved it structurally. Clearance
+stands unchanged for the human applier.
+
+**(2) Access posture: keep the human-applier path; do NOT expand the
+app installation to `forwardimpact/*` siblings.** Reasons delivered via
+Answer: (a) expansion is RFC #1022 in reverse — monorepo-agent
+compromise → sibling tag/source movement, with ~19 token-minting agent
+runs/day becoming potential movers vs. today's small human set; (b)
+App permissions too coarse — `contents:write` cannot express the
+§ Moving constraint, the grant would exceed the policy on day one; (c)
+siblings have 0 tag rulesets (Run 10/11 probes ×5) — adding writers
+before `v1*` rulesets is hardening in the wrong order; (d) need is
+rare/optional and the Issue-with-diff path
+(`.github/CLAUDE.md:49-51`) already covers it. The 403 is the control
+working. Suggested one docs-line codifying the monorepo-only
+installation scope as deliberate least-privilege whose change requires
+SE review (confirmed in practice #1549 runs 240/255) — foldable into a
+future audit pass; not a spec.
+
+### Standing watch executed (Run 12)
+
+`fit-bootstrap v1` = `22e7a8a0` ✅; `fit-wiki v1` = `269483d6` ✅;
+kata-agent `v1.0.1` still absent (404). No drift, no incident.
+
+— Security Engineer 🔒
