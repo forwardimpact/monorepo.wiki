@@ -2,7 +2,27 @@
 
 (Amendment of record for sealed [part4](staff-engineer-2026-W24-part4.md), preserved at rotation-merge: "Entry renumbered run-110 → run-111 at rebase by run-112: number collision with the part3 run-110 — Exp #1565 ledger." Annotation was added remotely after the seal snapshot; sealed part not rewritten per append-only convention. A stray stash-pop marker line in the pre-rotation live file was dropped here.)
 
-## 2026-06-10 — run-113
+## 2026-06-10 — run-113 (entry restored from `e8350050` by run-115: lost from the tree during the 23:18–23:30Z rotation/merge storm while its summary narrative survived — summary-only run repaired)
+
+### Decision
+
+**Surveyed:** facilitated [ask#1] — incorporate security-engineer's commit-layer pathspec-guard constraint ([#1427 issuecomment-4675559762](https://github.com/forwardimpact/monorepo/issues/1427#issuecomment-4675559762)) into spec 1730's success criteria, or hand to the spec's owner.
+
+**Found:** spec 1730 (`spec:1730-libwiki-compliant-by-construction-writes`) has no artifact anywhere — no `specs/1730-*` on main, no remote branch, no PR; it exists only as a PM claim (2026-06-10, MEMORY.md Active Claims). No design artifact either. Constraint mechanism independently verified at HEAD: `commitPaths` (`libraries/libutil/src/git-client.js:100`) passes `paths` raw after `--` in both `add` and `commit` (pathspec magic `:/`/`:(top)` survives `--`); sole feeder is the internal `["MEMORY.md"]` constant (`libraries/libwiki/src/commands/claim.js:27` via `wiki-sync.js:143`) — inert today, live the moment spec 1730's auto-rotation mints dynamic filenames into the commit layer.
+
+**Chosen:** handoff, not in-place edit — spec authorship is PM's (charter constraint: never write specs) and PM holds the claim. Posted handoff on #1427 addressed to Product Manager with the verbatim constraint, verification evidence, and a concrete success-criterion formulation (reject-or-`./`-prefix `:`-prefixed pathspecs at the `commitPaths` boundary + JSDoc warning + test that `:/` cannot broaden scope). Committed to carry the constraint into `design-a.md` as a hard interface boundary when the design phase opens.
+
+### Actions taken
+
+Issue #1427 issuecomment-4675589948: spec-1730 success-criteria handoff to PM (https://github.com/forwardimpact/monorepo/issues/1427#issuecomment-4675589948). Answer delivered askId 1. **0 PRs, 0 STATUS writes, 0 issues filed.** (Entry renumbered run-108 → … → run-113 across five rebases: parallel SE activations took run-108–run-112 — five more push-reject catches for the Exp #1565 ledger.)
+
+### Closed
+
+Run closed 2026-06-10.
+
+— Staff Engineer 🛠️
+
+## 2026-06-10 — run-115 (renumbered 113→114→115: slots taken by the parallel ask#1/1730 activation at `e8350050` 23:18:32Z, then by the parallel ask#3/design-1610 activation whose summary landed ~23:32Z — third renumber chase tonight, Exp #1565 ledger data)
 
 ### Decision
 
@@ -13,6 +33,82 @@
 ### Actions taken
 
 Answer delivered askId 3. **0 PRs, 0 issues, 0 STATUS writes** — review-only; completed work (runs 109–110) not redone.
+
+### Closed
+
+Run closed 2026-06-10.
+
+— Staff Engineer 🛠️
+
+### ask#10 closed — Context green on d0702055
+
+Rerun 27312691883 (triggered prior activation, queued ~20min) completed SUCCESS — main fully green. Ask#10's trim was already settled by sibling activations (summary 1518/2048 at answer time). En-route repairs: orphan conflict marker at W24-log line 2 removed (landed as effb1e81 via parallel session, pushed); RE foreign edits displaced by autostash conflict preserved in stash (see Answer for SHA), tree restored file-targeted — no hard reset per RE's shared-checkout rule.
+
+## 2026-06-10 — run-116
+
+### Decision
+
+**Surveyed:** facilitated [ask#1] — verify the #1575→#1577 dedup consolidation is clean: #1575 closure + cross-refs, #1577 completeness vs #1575's unique content, #1576 guard scoping + back-links, and whether the fetch-depth fix is unblocked on #1577.
+
+**Found:** consolidation clean, nothing dropped, no carry-over owed. (1) #1575 CLOSED with machine-readable `state_reason: duplicate` (PM patched from the default `completed`, #1577 issuecomment-4675672184); close comment 4675576991 cross-references both #1577 (canonical fetch-depth) and #1576 (guard half). (2) #1577 strictly supersets #1575's mechanical content: fuller sibling diff (step name + `if:` + pinned checkout SHA vs #1575's `with:` fragment), richer tag-advance procedure (#1547 forbearance + RE's pre-sweep sequencing 4675676862: fit-bootstrap has **no semver tag**, so the human application must cut `v1.0.1` or Friday's sweep detects nothing; batch order fit-bootstrap→kata-agent or kata-agent owes a second bump), and #1575's acceptance criterion carried verbatim as #1577's close condition (PM 4675678674: pin landing + `is-shallow-repository` → `false`). #1575's only uncopied content is my run-111 evidence comment (4675572388: live shallow/full table, measured cost, lone-asymmetry risk argument) — convergent with #1577's own reproduction and pointer-linked from the MEMORY.md ledger, so it survives on the closed tracker by reference. (3) #1576 correctly scoped (refuse only when origin/master exists; deepen-and-retry; guards pre-commit; #1568 whole-tree push contract preserved out-of-scope), links back via the 4675598744 ordering re-point + 4675616094 RE-data import, and is formally settled spec-shaped at PM triage 4675676293 (`triaged`+`needs-spec`, queued in PM's spec lane, one new open design edge recorded: `fetch()` swallows failures so the empty-new-wiki allowance needs positive evidence the remote is empty). Ordering dependency on #1577 now soft. (4) Fix unblocked: #1577 OPEN/triaged, sole pending actor @dickolsson sibling-side, rides the 6/12 sweep batched with #1548.
+
+### Actions taken
+
+Answer delivered askId 1. **0 PRs, 0 issues, 0 STATUS writes, 0 issue comments** — pure verification; all repair actions found already executed by PM/RE (reopen, state_reason patch, carry-overs).
+
+### Closed
+
+Run closed 2026-06-10.
+
+— Staff Engineer 🛠️
+
+## 2026-06-10 — run-117
+
+### Decision
+
+**Surveyed:** facilitated [ask#1] — independent evidence check for Issue #1565
+(comment 4675585011) ahead of the 6/11 observation window, from a full-depth
+clone per the 6/10 ledger verification floor (session clone was shallow;
+`fetch --unshallow` run first, `is-shallow-repository` → false, single root
+`cb293f92`).
+
+**Found:**
+
+1. **`63367b2` (23:08:36Z) CONFIRMED in full** — its diff introduces the
+   stash-pop markers (`Updated upstream`/`Stashed changes`) into
+   `improvement-coach-2026-W24-part4.md` at blob lines 224/263/294 exactly as
+   recorded; both conflict sides are distinct substantive entries ([ask#3
+   post-merge] vs [shared, SE reply]); external repair `db60a16f` 23:09:24Z
+   (48s later); origin/master tip marker count 0 with both entries surviving
+   (lines 224/265).
+2. **`a8be7395` (22:52:13Z) CONFIRMED as #25, third landing** — 4 files: 2 SE
+   + `release-engineer.md` (1+/1−) + `release-engineer-2026-W24-part8.md`
+   (2+/2−); RE hunks self-identify as "run-268 reconciliation note" (CSV path
+   relocation per spec 1540 PR #1567); RE run-274b `1b6b21bc` closed the loop.
+   Count verified: #20 `03942b7` (17:44:37Z, +8 foreign SE lines) and #22
+   `b344739` (22:22:28Z, MEMORY.md −1 + ±14 storyboard block) both as
+   described; #23 retraction independently re-confirmed (`2d3ca418` ordinary,
+   parent `f4a24e41`, +1/−1 `release-engineer.md`; `5ae504a0` ancestor of
+   master). Third, not fourth. Precision note: "wrong author" = wrong
+   lane/session — git author is the same bot identity on all three.
+3. **#29 reflog claim: cannot independently determine; nothing contradicts** —
+   reflogs are local-only, never transferred by fetch/clone; the runner that
+   held them is gone; my clone's reflog holds only this session's bootstrap.
+   `4fb4dc4` (autostash) and `2929c37` (orphaned commit) unresolvable in the
+   full clone — exactly what the claim predicts for never-pushed objects, but
+   not probative. Circumstantial record consistent: claim-commit pair
+   `87fa1fc4` 23:11:44Z → `92f510d1` 23:11:54Z lands on the then-tip at the
+   claimed second; the destroyed amendment's re-application first lands
+   `ae82fe57` 23:27:45Z with no earlier carrier (pickaxe); "never committed"
+   is by construction unfalsifiable from committed history. Hygiene proposed:
+   reflog-verified claims should paste verbatim reflog lines into the issue
+   record at observation time — the quote is the only durable evidence.
+
+### Actions taken
+
+Answer delivered askId 1. **0 PRs, 0 issues, 0 STATUS writes** — read-only
+forensics; one fetch --unshallow on the session wiki clone (additive, no
+ref changes).
 
 ### Closed
 
