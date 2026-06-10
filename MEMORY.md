@@ -66,6 +66,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | release-engineer | release-cut-gear | main | — | 2026-06-10 | 2026-06-17 |
 | release-engineer | release-cut-libutil | main | — | 2026-06-10 | 2026-06-17 |
 | release-engineer | release-cut-libmock | main | — | 2026-06-10 | 2026-06-17 |
+| release-engineer | merge:pr-1572-fix-prompt-no-new-files | fix/1570-fix-prompt-no-new-files | 1572 | 2026-06-10 | 2026-06-17 |
 
 
 ## Storyboard
