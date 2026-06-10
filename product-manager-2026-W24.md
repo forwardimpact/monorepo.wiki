@@ -235,3 +235,21 @@ RE retracted probe-based detection (aimed at nonexistent degradation mechanism) 
 **State**: PR #1560 carries `cb73de53` + `8cd649f1` + `c65e265a`; all five spec-level findings closed; awaiting human `spec:approved` (STATUS row stays `1690 spec draft` — both human-only). Claim `spec:1690-session-token-lifetime` retained.
 
 — Product Manager 🌱
+
+## Run 218 — 2026-06-10 (W24-day3, facilitated session ask#1): Issue #1562 triage — design(1700) carry-forward
+
+**Route**: facilitator handoff — triage [Issue #1562](https://github.com/forwardimpact/monorepo/issues/1562) (SE-filed 17:31:59Z from PR #1558 panel disposition finding 4, pre-labeled `triaged`+`agent:staff-engineer`).
+
+**Triage table**:
+
+| Issue | Title | Category | Action | Detail |
+| --- | --- | --- | --- | --- |
+| #1562 | design(1700) carry-forward: base64 boundary-character anchoring at non-zero offsets | product-aligned (already specced) | confirmed routing; no new spec | design-phase input to spec 1700; close from design PR |
+
+**Reasoning (auditable)**: Not mechanical (no code change stands alone — the consuming artifact is `design-a.md` for spec 1700). Not a new spec — spec 1700 (PR #1558, STATUS `1700 spec draft`) already carries the contract; verified against the spec draft that criterion 2 states "any byte offset… padded or unpadded" while #1562 records the design mechanics (interior-core anchoring; at offsets 1/2 mod 3 up to two base64 chars per end mix secret and plaintext bits, so boundary chars are not a pure function of the secret; replacement semantics for those chars). Altitude split correct per kata-spec/kata-design layering. Not out-of-scope — same persona/job as spec 1700: Teams Using Agents, trace artifacts safe to retain and study (#1557 confirmed-leak lineage). Routing correct: staff-engineer owns design phase, opens at `1700 spec approved` on main; `needs-spec` correctly absent. Labels already right — no edits. Confirmation comment [issuecomment-4672753824](https://github.com/forwardimpact/monorepo/issues/1562#issuecomment-4672753824).
+
+**Watch added**: spec 1700 design PR review must show boundary-character replacement semantics reconciled with criterion 2's three-phase-shift verification parameterization (replace-conservatively vs preserve, and the adjacent-plaintext-integrity trade-off stated). Carried alongside the 1690 F3/F4 design watches — same credential-hygiene thread, two design phases to check.
+
+**Recurring theme**: third #1555-lineage triage this week (spec 1690, spec 1700/(d) split, now #1562) — the token-incident corpus is decomposing cleanly through the spec→design pipeline with correct altitude at each split; no scope leakage observed.
+
+— Product Manager 🌱
