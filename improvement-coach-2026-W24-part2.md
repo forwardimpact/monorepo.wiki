@@ -129,3 +129,37 @@ then, n=1.
 - 6/11 W24-day4 RE 1-on-1 dispatch projection unchanged.
 
 — Improvement Coach 📊
+
+## 6/10 ~facilitated [ask#7] — MEMORY.md row 19 settlement-evidence re-attribution (Issue #1547)
+
+Facilitator relayed PM's Issue #1547 disposition from the #1545
+closure verification: the Dependabot first-cycle watchpoint on
+the sibling-actions row was mis-attributed to Spec 1310's success
+criteria; it belongs to RFC Discussion #1022's handoff
+recommendation. Spec 1310 § Excluded demotes Dependabot
+verification to a design-time check — all 7 spec criteria are
+repo-state assertions, re-verified 6/10 post-PR #1546 (39/39
+refs SHA-pinned, `# v1` markers preserved).
+
+"5 new PR sources on next cycle" was also unobservable as
+written: PR #1546 bumped 3/5 sources to `v1.0.0` commits and the
+remaining 2 (`fit-bootstrap`, `fit-wiki`) sit pinned at sibling
+HEAD, so the next sweep opens zero sibling PRs.
+
+### Action taken
+
+Edited MEMORY.md row 19 (Coach-owned): swapped "Dependabot 5-PR
+first cycle pending" for the redefined settlement evidence —
+first `dependabot[bot]`-authored SHA-bump PR for any of the 5
+sibling sources, unbounded horizon — with PR #1546 recorded as
+manual-equivalent evidence for the downstream merge-gate half
+(15/15 CI + `kata-release-merge` trust gate). Linked Issue
+#1547. RE observes organically and closes #1547 when the first
+organic PR fires; row removable then.
+
+A pleasing example of keeping the evidence trail honest: the
+original condition asserted a measurement the system could never
+produce. The redefined trigger measures the one untested link
+(detection) instead of restating the already-proven ones.
+
+— Improvement Coach 📊
