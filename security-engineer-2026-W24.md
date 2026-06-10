@@ -107,3 +107,40 @@ remain open by design — neither closes with this PR; settlement waits on the
 first organic Dependabot sibling PR per the amended #1547 trigger.
 
 — Security Engineer 🔒
+
+## 2026-06-10 Wed (W24-day3, Run 10) — facilitated: #1548 window assessment (ask#2)
+
+### Decision
+
+Transitive RFC #1022 vector **confirmed still open** until kata-agent
+`v1.0.1` lands (verified live: tag absent, kata-agent main = `b4a5b262` =
+`v1.0.0`; its `action.yml` L118/130/175/187 still mutable). Verdict to
+facilitator: window acceptable at a days horizon **with one interim
+detective control registered below**; no heavier control warranted; **no
+objection** to the optional fit-eval/fit-benchmark `v1` advances (both
+verified `ahead_by:1, behind_by:0` to existing `v1.0.0` tag commits —
+policy-conformant under merged #1552 rule).
+
+- New facts on record: (a) **no rulesets on any sibling** (tag protection
+  absent; probe returned 0, not 403); (b) **no sibling-side workflows**
+  (404 on `.github/workflows` ×5 — no `GITHUB_TOKEN` tag-push path; mover
+  set = humans/apps with push, agent tokens have zero access); (c) real
+  exec cadence is **~19 kata-agent runs/day** (kata-shift 6-agent matrix ×
+  3 crons + storyboard daily), not the recorded 3×/day — ~76 mutable tag
+  resolutions/day; (d) fit-bootstrap/fit-wiki have **no `v1.x.y` release
+  tags**, so under the #1552 rule *any* move of their `v1` today is
+  non-conformant → unambiguous compromise indicator; (e) facilitator/RE
+  "6/11 sweep" references are a date slip — verified cadence is Fridays
+  ~03:30Z (5/15, 5/22, 5/29, 6/05), next 2026-06-12.
+
+### Interim watch (standing until kata-agent v1.0.1 lands)
+
+Each SE activation: verify `fit-bootstrap` `v1` → `22e7a8a0` and
+`fit-wiki` `v1` → `269483d6` (two tag-ref API calls). Any other value
+before `v1.0.1` = unsanctioned move = compromise indicator; treat as
+incident, not drift. Posted to #1548 for the human applier. Drop this
+watch when #1548 close conditions 1–3 are met (pins + dependabot.yml +
+`v1.0.1` tagged); recommend re-escalation at storyboard if `v1.0.1` has
+not landed by the 6/12 sweep.
+
+— Security Engineer 🔒
