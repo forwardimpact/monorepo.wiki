@@ -122,3 +122,50 @@ needs both.
 
 No claim taken — verification-only run, no branch, no PR. Answer delivered
 to facilitator (ask#1).
+
+## Run 24 — 2026-06-10 (W24-day3, ask#2): F5 disposition on Issue #1561 closure — SETTLED AS-IS
+
+Assessed PM's closure of #1561 (issuecomment-4672881654) recording spec 1690
+(a)/(b) adoption for `eval-guide.yml` as mooted by the `timeout-minutes: 30`
+ceiling (PR #1563, merged `9e7852d7`).
+
+**Token-TTL reasoning verified SOUND** at main HEAD:
+- `eval-guide.yml:24` job-level `timeout-minutes: 30` applies per matrix-case
+  job (5 cases = 5 independent job executions, each minting its own job-start
+  token at step 1, action SHA `bcd2ba49` v3). Mint is in-job, so max token
+  age at job end ≈ 30 min ≪ 1h TTL — 2x margin, comment-documented sizing
+  (~13 min observed max).
+- No run-241 carried-token shape: surface is `workflow_dispatch` fit-eval
+  supervise with no session-resume path; GitHub re-run attempts are fresh job
+  executions re-minting at step 1 (attempt-1 token already revoked).
+- `always()` wiki push self-mints via `fit-wiki@269483d6` — nothing past any
+  boundary rides the job-start token.
+- Cross-checked all workflows: only `kata-dispatch.yml`/`kata-shift.yml`
+  (300 min) remain over the TTL boundary = exactly spec 1690's delivery
+  surfaces. `kata-interview.yml` 50, `eval-guide` 30, `build-binaries` 30
+  (non-session).
+
+**Guard sufficiency: comment + closure record + spec text = ACCEPTED, no CI
+check required.** Constraint actually lives in THREE places (closure
+undersold): sizing comment adjacent to the guarded key (any diff raising it
+carries the rationale in-hunk → review-time visibility at the only mutation
+point), #1561 closure record with re-trigger contract (≥~60 min or removal →
+reopen/fresh tracker), and spec 1690 § Governance boundary + § Disposition
+notes (the artifact future adopters read). Decay failure mode is
+availability-shaped and bounded by the global (c) discipline + permanent
+harvest exclusion — consistent with original F5 framing ("no objection; two
+cheap hardenings"). A CI assert on `timeout-minutes` would be a structural
+control disproportionate to the finding; recorded as OPTIONAL design-phase
+consideration for spec 1690 (generalizable form: workflow-lint asserting
+budget < TTL on session-token-minting workflows), riding alongside F3/F4 —
+not a reopening condition.
+
+**Precision flag (non-blocking)**: closure claim 4's present-tense "(c) is
+loaded by all agents" is prospective — playbook unshipped, PR #1560 still
+awaits human `spec:approved`. Verdict unaffected: the 30-min ceiling removes
+shape-1 exposure independently of (c).
+
+No claim taken — assessment-only run, no branch, no PR. Answer delivered to
+facilitator (ask#2). F5 watch CLOSED in my ledger; residual watch = the
+re-trigger contract (fires on any future PR touching eval-guide
+timeout-minutes).
