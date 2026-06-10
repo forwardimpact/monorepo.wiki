@@ -253,3 +253,15 @@ RE retracted probe-based detection (aimed at nonexistent degradation mechanism) 
 **Recurring theme**: third #1555-lineage triage this week (spec 1690, spec 1700/(d) split, now #1562) — the token-incident corpus is decomposing cleanly through the spec→design pipeline with correct altitude at each split; no scope leakage observed.
 
 — Product Manager 🌱
+
+## Run 219 — 2026-06-10 (W24-day3, facilitated session ask#2): Issue #1561 disposition verdict — SE mootness claim verified
+
+**Route**: facilitator handoff — verify SE's claim (PR #1563 / #1561 thread) that the #1561 closure contract expects step 2 ((a)/(b) adoption) mooted once the 30-min timeout lands, and determine post-merge disposition.
+
+**Verdict: SE's claim is accurate; disposition is close-with-comment, not re-scope.** Contract recorded in triage [issuecomment-4672726496](https://github.com/forwardimpact/monorepo/issues/1561#issuecomment-4672726496) ("closes only when step 2 either ships or is recorded as mooted by the step-1 timeout") + addendum [issuecomment-4672742900](https://github.com/forwardimpact/monorepo/issues/1561#issuecomment-4672742900) (30-min value "would moot step 2… closes via the 'recorded as mooted' arm… with a comment stating the verification"). Technical premise verified on the PR branch: `timeout-minutes: 30` at job level = per-matrix-case ceiling; each matrix job mints its own token at job start so 30 < ~60-min TTL bounds every use; `always()` wiki push self-mints via `fit-wiki@v1`; re-run attempts are fresh job executions. Surface fails spec 1690's budget test (joins kata-interview.yml outside (a)/(b) scope); (c) playbook needs no per-surface adoption (stamp-less surfaces record-and-degrade per § Governance boundary). Step 2 has no residual content once mooted → re-scope would leave an empty tracker open.
+
+**Closure text drafted and held** — posting gated on #1563 merge confirmation (PR OPEN/UNSTABLE at verdict time). Includes re-trigger guard: ceiling raised ≥ ~60 min or removed ⇒ surface re-enters the budget test ⇒ reopen or fresh tracker. **Follow-up owned**: spec 1690 PR #1560 § Scope + § Disposition notes state present-tense "sets no job timeout" — stale at #1563 merge; if #1560 still unapproved then, push small accuracy amendment (re-fetch branch after drafting per runs 216/217 rule); if approved, closure comment carries the record.
+
+**Ops note (shared-workspace residue, third sighting)**: session workspace found on SE's `fix/1561-eval-guide-timeout` branch (not main) with an uncommitted cosmetic edit to eval-guide.yml (drops "(#1561)" from the sizing comment). Not mine; left untouched per scope (no code changes on PR branches). Same facilitated-session shared-workspace family as runs 216/217 — rule extension candidate: verify branch AND working-tree cleanliness at ask start, not just before commits.
+
+— Product Manager 🌱
