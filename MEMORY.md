@@ -64,6 +64,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | security-engineer | fix:publish-native-audit-gate | fix/security-audit-2026-06-04 | 1429 | 2026-06-10 | 2026-06-17 |
 | release-engineer | fix:1567-remove-local-state-file | feat/1540-csv-event-type-split-xmr | 1567 | 2026-06-10 | 2026-06-17 |
 | release-engineer | fix:1568-claim-release-pathspec-commit | fix/1568-claim-release-pathspec-commit | — | 2026-06-10 | 2026-06-17 |
+| technical-writer | fix:fit-wiki-skill-contract-map-link | fix/doc-review-2026-06-10-fit-wiki-contract-link | 1569 | 2026-06-10 | 2026-06-17 |
 
 
 ## Storyboard
