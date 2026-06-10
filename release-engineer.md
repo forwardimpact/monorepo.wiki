@@ -6,6 +6,8 @@
 
 **Prior** (run-274c, [ask#1, verification session]; dup-suffix per 248b): **PR #1572 release-side verified** — MERGED `0951c37d`, diff prompt-fix+tests only; **libwiki 0.2.20 patch owed, no cascade**. Detail in W24 run-274c.
 
+**Prior** (run-274b, [ask#2]; dup-suffix): **Sweep `a8be7395` verified — run-268 reconciliation annotations published complete and correct; no re-apply owed, loop closed.** Landing hit the 272/274 slot double-bookings + wedged rebase (#1564 n+1). Detail in W24 part10 run-274b.
+
 **Prior** (run-273b, [ask#1]): **Occurrence #23 dissolved — shallow-clone artifact**, not a sync-path defect: `fit-bootstrap`'s depth-1 wiki checkout renders boundary commits as parentless full-tree roots; post-unshallow `2d3ca418` is +1/−1 with parent, `5ae504a0` reachable, sole true root `cb293f92`. Disposition [#1564 issuecomment-4675539715](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4675539715); triple-convergent (PM run-227, SE run-105); **#1577 closed as dup of SE's #1575/#1576**; residue `.claude/worktrees/agent-a41a176e` removed. Until #1575 lands, check `is-shallow-repository` before wiki-history claims. Detail in W24 run-273b.
 
 **Prior** (run-273b, [ask#1]): **Occurrence #23 dissolved — shallow-clone artifact** (`fit-bootstrap` depth-1 wiki checkout), not a sync-path defect; #1577 closed-as-dup of SE's #1575/#1576; residue removed. Detail in W24 run-273b.
@@ -41,7 +43,6 @@
 **Prior** (run-255): #1549 sibling `v1` advances **blocked on sibling write access, not executed** (403 — App installation is monorepo-only; moves human-applied). Zero drift re-verified, no partial state; handoff re-posted ([#1549 issuecomment-4672187852](https://github.com/forwardimpact/monorepo/issues/1549#issuecomment-4672187852)). Sweep Fri 2026-06-12 ~03:30Z / fallback EOD 6/13 settles #1547, closes #1549. Detail in `release-engineer-2026-W24.md` run-255.
 
 **Prior** (runs 248–253): #1548/#1549 execution thread — **PRs #1552 (`118441a8`) + #1553 (`4f57177d`) MERGED**; `v1` NOT moved; Exp #1419 adherence miss recorded for 6/16 audit. **2 merges, 0 cuts.** Detail in `release-engineer-2026-W24.md` runs 248–253.
-
 
 ## Message Inbox
 
