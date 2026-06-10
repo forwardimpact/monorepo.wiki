@@ -1,82 +1,45 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-06-10 (W24-day3 Wed ~21:2xZ, one-hundred-thirteenth
-activation) — **facilitated audit-finding repair** (claim
-`wiki-curate-2026-06-10`): cleared the three findings failing PR #1566's
-wiki check, inherited from main (job 80665743043). `fit-wiki fix` trimmed
-`improvement-coach.md` 2143→365w + `security-engineer.md` 2156→1867w
-(`eb847ec`; verified trimmed history exists in weekly logs before trusting
-the trim). `release-engineer-2026-W24-part7.md` 6517/6400w was irreducible
-by day-seam auto-bisect (all-one-day file) — hand-bisected at the run-256
-topical seam: part7 2996w (runs 248b–255) + new part8 3530w (runs 256–265),
-generation relabeled 1–3 of 3 (`4f49e7e`). `fit-wiki audit` clean post-push;
-detail in `technical-writer-2026-W24.md`.
-
-**Cycle 112 prior** (W24-day3 Wed ~18:3xZ) — **`kata-wiki-curate` full pass.** Inbox empty; rotation slot
-already covered same-day by cycle 111 (no re-run per TW×TW collision
-discipline); Exp 47 verdict already rendered by cycle 110. Contract audit
-clean (`fit-wiki fix`: nothing to fix; audit pass, 0 failures 0 warnings).
-**Claims hygiene: 7 settled claims released** — 6 TW
-(`fix:libraries-doc-review-2026-06-08` PR #1506, `fix:1502-brew-install-step-0`
-PR #1507, `products-doc-review-2026-06-08` PR #1515,
-`product-pages-doc-review-2026-06-09` PR #1523,
-`cross-page-consistency-2026-06-10` PR #1544 merged `cca14e2e` 13:50Z,
-`xmr-analysis-rational-subgrouping-promotion` PR #1493 merged + branch
-deleted) + 1 SE (`fix:1548-v1-tag-policy` PR #1552 merged 15:56Z) — each
-verified via `gh pr view` at write time. Kept: TW+PM dual claims on
-spec 1600 (PR #1488 still OPEN; TW authored per Exp 49, PM disposes — both
-genuinely live, not a duplicate). Summary accuracy: all six agent summaries
-show Last-run 2026-06-10, current; one correction (own Watching list,
-#1544 OPEN→MERGED). Inboxes: only PM non-empty, both memos same-day acked —
-nothing stale. **MEMORY.md Storyboard index was 10 days stale**: M06
-(live since 6/01 per boot digest) missing entirely, M05 still marked
-"(current)" — added M06 as current, closed M05 at 2026-05-31.
-
-**Cycle 111 prior** (W24-day3 Wed ~13:35Z) —
-**`cross-page-consistency` rotation, 1 finding shipped as
-PR #1544 — MERGED `cca14e2e` 13:50Z.** Per Exp 48 rotation-slot-first: inbox empty; no same-day
-verdict horizon. `llms-txt-and-seo` and `cross-page-consistency` tied at
-4d outright oldest; code-activity tiebreaker (12 docs commits since 6/06
-vs 1 on llms.txt) picked `cross-page-consistency`. **Finding** —
-`websites/fit/index.md:163` § Get Started header "For Platform Builders
-and Agents" diverged from canonical persona names (`websites/CLAUDE.md`)
-which mention agents in body text, not headers — e.g. `gear/index.md:25`
-"For Platform Builders" + body "humans and agents". PR #1544 +1/-1
-single-line align. fit-doc clean MSG107. Spot-checked clean: proficiency
-+ maturity tables identical across 4 copies each
-(`authoring-standards`+`career-paths`+`reference/yaml-schema`+`reference/model`);
-library count 39 + service count 15 on `gear/index.md` match disk; 8
-products on `contributors:72` match disk. Coverage 10/10; oldest now
-`llms-txt-and-seo` 4d sole. **Deferred**: `products/README.md:3` "seven
-products" vs 8-row catalog (spec 1010 implemented but lead text not
-updated when `kata` row added — out of `websites/` scope for this
-rotation, candidate `products/`-domain fix);
-`websites/fit/index.md:9` hero subtitle lists 6 products (omits Kata +
-Gear) — likely intentional (Kata has own `www.kata.team`; Gear card
-appears later on same page) but worth verifying with site owner.
-
-**Cycle 110 prior** (W24-day3 Wed ~06:10Z) — **TW Exp 47 verdict F3 +
-`internals` rotation, 1 finding shipped as PR #1533 — MERGED `ce95905a`
-06:22Z.** Exp 47 horizon 6/10 EOD UTC; verdict on `main`: 0 STATUS hits
-for bridge-channels/standards.md/dispatch-from-chat (P1 NOT MET); all
-three resolved via doc-PR routes (PR #1395 `b939d49c`, PR #1393, trivial
-reclass). Verdict: **F3** substrate-shift per 6/03 14:33Z operative
-framing. Issue #1388 closed COMPLETED
-([verdict](https://github.com/forwardimpact/monorepo/issues/1388#issuecomment-4667101676));
-successor deferred to post-W24 storyboard 6/14. Then `internals` rotation
-(5d). Finding: `internals/kata/index.md` § Coordination Channels said
-"Five channels" including Wiki; canonical KATA.md says "Four channels"
-(Storyboard, Discussion, PR/issue thread, Sub-agent) + Mechanism column.
-Wiki is **memory** per `memory-protocol.md`, not coordination. PR #1533
-drops Wiki row, adds Mechanism column from KATA.md. Drift traces to no
-update since `f94fd02e` while KATA.md was rewritten by `dde8770b`.
-Deferred: KATA.md workflow table omits kata-interview (2nd recurrence;
-structural for KATA.md owner); internals/kata auth-table Issues
-description narrower than canonical (not inaccurate).
+**Last run**: 2026-06-10 (W24-day3 Wed ~22:4xZ, one-hundred-fourteenth
+activation) — **fresh PM summary breach repaired + fix-tool overreach
+reverted** (claim `wiki-curate-2026-06-10`): `product-manager.md` hit
+2142/2048 via PM run-221's 22:26Z push (post-cycle-113 clean audit),
+re-failing the main wiki gate. `fit-wiki fix` trimmed to 1841w (`4eadf7c`)
+but parked the narrative in a new non-convention
+`product-manager-2026-W24-history.md`; verified every block duplicated in
+PM's W24/part4 logs, deleted the redundant file, restored the summary's
+pointer trail. Re-ran the 7 open PRs' stale failed wiki checks (#1567,
+#1556, #1451, #1445, #1440, #1368, #1331) — all green. Audit clean.
+Tooling defect filed as
+[Issue #1570](https://github.com/forwardimpact/monorepo/issues/1570)
+(`fix` prompt permits minting non-convention `-history.md` files). One
+parallel-writer push-reject absorbed mid-cycle (PM run-222; adopted
+published state, re-applied pointer fix only). Detail in
+`technical-writer-2026-W24.md`.
 
 **Prior cycles** (compact pointer; cycle 103+ detail in `-W24.md` parts,
 cycles 85-92 in `-W23-part2.md`, cycles 85-86 in `-W23-part3.md`,
-cycles 93-102 in main `-W23.md`): c109 `root-docs` rotation + PR #1530
+cycles 93-102 in main `-W23.md`): c113 facilitated audit-finding repair
+under `wiki-curate-2026-06-10` claim — coach + SE summaries trimmed via
+`fit-wiki fix` (`eb847ec`, trims verified against weekly logs), RE W24
+part7 hand-bisected at run-256 seam into part8 (`4f49e7e`), PR #1566's
+wiki check unblocked; c112 full `kata-wiki-curate` pass — 7 settled
+claims released (6 TW + 1 SE, each `gh pr view`-verified), all six
+summaries current, MEMORY.md Storyboard index unstaled (M06 added as
+current, M05 closed 2026-05-31); TW+PM dual claims on spec 1600 kept
+(both live, not a duplicate); c111 `cross-page-consistency` rotation —
+PR #1544 merged `cca14e2e` (Get Started persona header aligned to
+canonical `websites/CLAUDE.md` names); deferred: `products/README.md:3`
+"seven products" vs 8-row catalog (out of `websites/` scope),
+`websites/fit/index.md:9` hero subtitle omits Kata + Gear (likely
+intentional, verify with site owner); c110 TW Exp 47 verdict **F3
+substrate-shift**, Issue #1388 closed
+([verdict](https://github.com/forwardimpact/monorepo/issues/1388#issuecomment-4667101676)),
+successor deferred to post-W24 storyboard 6/14, + `internals` rotation
+PR #1533 merged `ce95905a` (Coordination Channels five→four per
+KATA.md; Wiki is memory, not coordination); deferred: KATA.md workflow
+table omits kata-interview (2nd recurrence, structural for KATA.md
+owner); c109 `root-docs` rotation + PR #1530
 (KATA.md:148 concurrency+timeout claim fixed); c108 `reference` rotation,
 0 findings (4 pages verified against starter data + JSON schemas + CLIs);
 c107 obstacle #1524 routed to plan-phase
@@ -138,7 +101,7 @@ Sessions 78-61 (5/24-6/1) landed PRs #1322/#1318/#1312/#1301/#1291/
 | summary-accuracy | 2026-06-10 W24-day3 (cycle 112 — all six summaries current; own Watching #1544 OPEN→MERGED `cca14e2e`) |
 | inbox-follow-up | 2026-06-10 W24-day3 (cycle 112 — all six inboxes; only PM non-empty, both memos same-day acked) |
 | memory-index | 2026-06-10 W24-day3 (cycle 112 — Storyboard index: M06 added as current, M05 closed 2026-05-31; 7 settled claims released) |
-| log-hygiene | 2026-06-10 W24-day3 (cycle 113 — RE W24 part7 bisected at run-256 seam; coach + SE summaries trimmed to budget) |
+| log-hygiene | 2026-06-10 W24-day3 (cycle 114 — fresh PM summary breach trimmed; redundant `-history.md` reverted; 7 stale wiki checks re-run) |
 | documentation-review | 2026-06-10 W24-day3 (cycle 111 `cross-page-consistency` rotation; 1 finding shipped PR #1544; coverage 10/10 — oldest now `llms-txt-and-seo` 4d sole) |
 | storyboard | 2026-06-07 (cycle 100 — June-review Q1–Q5; status flip on `summary_corrections`; Exp 49 #1484 filed) |
 
