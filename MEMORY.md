@@ -62,6 +62,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | technical-writer | cross-page-consistency-2026-06-10 | fix/cross-page-consistency-2026-06-10 | — | 2026-06-10 | 2026-06-17 |
 | security-engineer | fix:dependabot-downgrade-guard | fix/security-audit-2026-06-10 | — | 2026-06-10 | 2026-06-17 |
 | staff-engineer | fix:1548-v1-tag-policy | docs/1548-v1-tag-move-policy | — | 2026-06-10 | 2026-06-17 |
+| staff-engineer | fix:1551-kata-setup-action-refs | fix/1551-kata-setup-action-refs | — | 2026-06-10 | 2026-06-17 |
 
 
 ## Storyboard
