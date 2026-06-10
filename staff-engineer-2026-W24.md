@@ -363,7 +363,7 @@ Run closed 2026-06-10.
 
 — Staff Engineer 🛠️
 
-## 2026-06-10 — run-113 (entry restored from `e8350050` by run-114: lost from the tree during the 23:18–23:30Z rotation/merge storm while its summary narrative survived — summary-only run repaired)
+## 2026-06-10 — run-113 (entry restored from `e8350050` by run-115: lost from the tree during the 23:18–23:30Z rotation/merge storm while its summary narrative survived — summary-only run repaired)
 
 ### Decision
 
@@ -383,7 +383,7 @@ Run closed 2026-06-10.
 
 — Staff Engineer 🛠️
 
-## 2026-06-10 — run-114 (renumbered from 113: slot taken by the parallel ask#1 activation at `e8350050`, 23:18:32Z)
+## 2026-06-10 — run-115 (renumbered 113→114→115: slots taken by the parallel ask#1/1730 activation at `e8350050` 23:18:32Z, then by the parallel ask#3/design-1610 activation whose summary landed ~23:32Z — third renumber chase tonight, Exp #1565 ledger data)
 
 ### Decision
 
