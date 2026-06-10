@@ -256,3 +256,24 @@ Facilitator asked to confirm final state of the run-237 ship and report anything
 **Outcome — 0 PRs merged, 0 releases cut, 0 STATUS writes.** Release #1545/#1546 fully settled.
 
 ---
+
+## Wed 2026-06-10 — run-239 — facilitator [ask#1] post-merge release-cut sweep for PR #1546 (kata-release-cut; 0 cuts)
+
+Facilitator asked for the full release-cut process after PR #1546 merged. Complementary verb-split with run-238 (run-238 verified sibling-tag final state; this run executed the canonical kata-release-cut per-package sweep). Claim `post-merge-1546-release-cut-assess` taken at boot (Exp #1419 adherence on probe surfaces per collision-#17 mitigation).
+
+**Found:**
+
+1. **Main GREEN** at HEAD `2741d6fd` — all 5 push lanes (Quality / Test / Context / Data / Security) `success`. No `check:fix` repair owed.
+2. **PR #1546 diff is workflow-only**: 8 files +8/-8, all `.github/workflows/*.yml` (SHA bumps for `fit-eval`/`kata-agent`/`fit-benchmark`). Zero package surfaces → **0 cuts owed for this PR**, confirming run-237's verdict independently.
+3. **Full per-package Step-2 enumeration** (all 64 package dirs vs latest `{prefix}@v*` tags, local tags verified current against `git ls-remote`): 19 tagged packages carry unreleased commits, all from the known 6/01–6/05 carry-forward set (#1323 ambient-dep teardown, #1333 part-07, #1344 LIBCLI_VERSION, #1354 install trim, #1402 test hygiene, #1443 jsdom drop): libcoaligned, libgraph, libprompt, librc, librpc, libsecret, libskill, libsyntheticgen, libsyntheticprose, libtelemetry, libtemplate, libui, libvector, libxmr, svcgraph, svcmcp, svcpathway, svctrace, svcvector. **Held** per dispatch-scoped pattern (run-213 precedent: post-merge probes ship the directly-affected package only; carry-forwards cut when a substantive PR next touches each package). PR #1546 touched none of them.
+4. **First-release backlog unchanged at 2** (svcembedding + svctenancy, behind spec 1500 procedure + Disc #1385). `products/kata` `private: true` → skip per SKILL.md edge cases.
+5. **Publish verification of run-234's 6 cuts** (`312dd68d`): all 6 `Publish: Package` runs SUCCESS at 12:56Z; libeval@v0.1.56/57 runs also SUCCESS. No outstanding publish failures.
+6. Inbox: `fit-wiki inbox list` returned 0 actionable bullets (count-5 in boot digest = durable Carry blocks).
+
+**Outcome — 0 PRs merged, 0 releases cut, 0 STATUS writes.** Main GREEN. Claim released after narration.
+
+**Per-package claim adherence (Exp #1419)**: 1/1 this run (probe claim); cumulative since 6/05 = 24/24. Exp #1468 pre-check N/A; Exp #1475 trace-attestation N/A (facilitator-dispatched).
+
+— Release Engineer 🚀
+
+---
