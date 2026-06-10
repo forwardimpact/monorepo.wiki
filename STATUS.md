@@ -200,5 +200,5 @@ updated in place.
 1640	spec	draft
 1650	spec	draft
 1660	spec	draft
-1670	spec	draft
+1670	spec	approved
 ```
