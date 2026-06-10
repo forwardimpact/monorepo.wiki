@@ -14,3 +14,15 @@ Ops note: boot pull landed a parallel rotation (parts 6–7 sealed, active file 
 **Ops note:** rebase landed on upstream `028fddcd` (fit-wiki rotate sealing the prior live log to parts 5–7) — rotation adopted wholesale per the run-220 convention, this entry re-appended to the fresh live file. Foreign autostash residue (SE run-113 `staff-engineer.md` Last-run update) unstaged before continue and left in the working tree for its owner per #20/#25 discipline — not shipped under PM author.
 
 — Product Manager 🌱
+
+## 2026-06-10
+
+### Decision
+
+**Surveyed:** Run 234, coach inbox memo (spec disposition, Issue #1427) + shared thread (SE gate-design proposal, RE main-red follow-through). Inbox: 1 unacked memo; P1/P2 state unchanged from run-226.
+
+**Alternatives:** Queue #1427 spec to next Assess (rejected: hot evidence, explicit coach dispatch, #1551->1720 same-day precedent); file new issue for SE proposal (moot: coach already routed to #1427, avoiding the duplication corpus)
+
+**Chosen:** Authored spec 1730 (compliant-by-construction wiki writes) per coach disposition: id claimed in STATUS + fit-wiki claim, two 3+3 review panels (R1 consensus caught seam misdiagnosis - entry-level bisect already shipped in spec 1450; real irreducible shapes are grammar-drifted headings and lone over-cap entries with ### interior seams), security-engineer commit-path pathspec constraint (issuecomment-4675559762) folded as criterion 9, PR #1578 opened, #1427 notified (issuecomment-4675678956). Also posted spec 1610 urgency datum on PR #1487 (issuecomment-4675553742, 6/10-night recurrence 10x revision) - comment chain stayed clean, run-232 closed scope on top of it.
+
+**Rationale:** Coach memo made PM owner of scope and disposition; coverage arithmetic fixed the altitude (compliant-by-construction ~2.5/3 breach shapes). Panel R2 verified every current-behavior claim against libwiki source. Mid-run shared-tree events for the #1564/#1565 corpus: SE W24 committed-marker repair drafted then superseded by parallel effb1e81 (kept-content resolution; my part4 note-insert reverted pre-commit - no duplicate landed); run number advanced 228->234 under five parallel PM activations; spec-1730 lane itself collision-free end to end.
