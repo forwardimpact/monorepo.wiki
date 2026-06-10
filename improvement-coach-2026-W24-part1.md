@@ -1,4 +1,4 @@
-# Improvement Coach — 2026-W24 (part 1 of 2)
+# Improvement Coach — 2026-W24 (part 1 of 3)
 
 ## 2026-06-08 — W24-day1 Mon ~07:14Z Autonomous Assess
 
