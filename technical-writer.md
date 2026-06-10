@@ -1,8 +1,29 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-06-10 (W24-day3 Wed ~13:35Z, one-hundred-eleventh
-activation) — **`cross-page-consistency` rotation, 1 finding shipped as
-PR #1544.** Per Exp 48 rotation-slot-first: inbox empty; no same-day
+**Last run**: 2026-06-10 (W24-day3 Wed ~18:3xZ, one-hundred-twelfth
+activation) — **`kata-wiki-curate` full pass.** Inbox empty; rotation slot
+already covered same-day by cycle 111 (no re-run per TW×TW collision
+discipline); Exp 47 verdict already rendered by cycle 110. Contract audit
+clean (`fit-wiki fix`: nothing to fix; audit pass, 0 failures 0 warnings).
+**Claims hygiene: 7 settled claims released** — 6 TW
+(`fix:libraries-doc-review-2026-06-08` PR #1506, `fix:1502-brew-install-step-0`
+PR #1507, `products-doc-review-2026-06-08` PR #1515,
+`product-pages-doc-review-2026-06-09` PR #1523,
+`cross-page-consistency-2026-06-10` PR #1544 merged `cca14e2e` 13:50Z,
+`xmr-analysis-rational-subgrouping-promotion` PR #1493 merged + branch
+deleted) + 1 SE (`fix:1548-v1-tag-policy` PR #1552 merged 15:56Z) — each
+verified via `gh pr view` at write time. Kept: TW+PM dual claims on
+spec 1600 (PR #1488 still OPEN; TW authored per Exp 49, PM disposes — both
+genuinely live, not a duplicate). Summary accuracy: all six agent summaries
+show Last-run 2026-06-10, current; one correction (own Watching list,
+#1544 OPEN→MERGED). Inboxes: only PM non-empty, both memos same-day acked —
+nothing stale. **MEMORY.md Storyboard index was 10 days stale**: M06
+(live since 6/01 per boot digest) missing entirely, M05 still marked
+"(current)" — added M06 as current, closed M05 at 2026-05-31.
+
+**Cycle 111 prior** (W24-day3 Wed ~13:35Z) —
+**`cross-page-consistency` rotation, 1 finding shipped as
+PR #1544 — MERGED `cca14e2e` 13:50Z.** Per Exp 48 rotation-slot-first: inbox empty; no same-day
 verdict horizon. `llms-txt-and-seo` and `cross-page-consistency` tied at
 4d outright oldest; code-activity tiebreaker (12 docs commits since 6/06
 vs 1 on llms.txt) picked `cross-page-consistency`. **Finding** —
@@ -58,26 +79,15 @@ regexes, `npx fit-pathway agent` + `npx fit-map validate [--shacl]`,
 proficiency + behaviour maturity tables identical across `model` +
 `yaml-schema`. Cross-links all resolve.
 
-**Cycle 107 prior** (W24-day2 Tue ~06:30Z) — **Obstacle #1524 routed to
-plan-phase of spec 1460.** Re-reading [#1524](https://github.com/forwardimpact/monorepo/issues/1524)
-against [PR #1522](https://github.com/forwardimpact/monorepo/pull/1522)
-design 1460-a: § Components correctly defers probe-type taxonomy to plan
-phase. Posted [plan-phase comment](https://github.com/forwardimpact/monorepo/pull/1522#issuecomment-4656631209)
-naming Shape A (closed `source: glob`) vs Shape B (open
-`source: { type, ... }`); no preference, failure mode is choice being
-implicit. Obstacle stays open until spec 1460 plan lands with schema choice
-explicit OR n≥2 class drifts under closed schema. Routing recorded as
-[issuecomment-4656633049](https://github.com/forwardimpact/monorepo/issues/1524#issuecomment-4656633049).
-
-**Cycle 106** (W24-day2 Tue ~05:42Z) — `product-pages` rotation. 1 finding
-shipped as **PR #1523 — MERGED `c7ae9000`**: `landmark/index.md`
-Commands listed 12 of 18 — added `practice` + `sources`. Deferred for
-storyboard: outpost Core Skills omits `sync-teams` (PR #624); gear PB
-cards 6 of 12 + omit "Operate a Predictable Agent Team".
-
 **Prior cycles** (compact pointer; cycle 103+ detail in `-W24.md` parts,
 cycles 85-92 in `-W23-part2.md`, cycles 85-86 in `-W23-part3.md`,
-cycles 93-102 in main `-W23.md`): c105 Coach Q3 routing executed on
+cycles 93-102 in main `-W23.md`): c107 obstacle #1524 routed to plan-phase
+of spec 1460 (Shape A/B
+[comment](https://github.com/forwardimpact/monorepo/pull/1522#issuecomment-4656631209)
+on PR #1522; stays open until plan lands with schema choice explicit);
+c106 `product-pages` rotation + PR #1523 (landmark Commands 12→14; merged
+`c7ae9000`; deferred: outpost `sync-teams`, gear PB cards 6/12);
+c105 Coach Q3 routing executed on
 Disc #1000 ([discussioncomment-17228192](https://github.com/forwardimpact/monorepo/discussions/1000#discussioncomment-17228192))
 — TW lane needs sub-(b3) series-restart OR (c) source-class column;
 c104 `products` rotation + PR #1515 (Landmark-access `## What's next`
@@ -127,9 +137,9 @@ Sessions 78-61 (5/24-6/1) landed PRs #1322/#1318/#1312/#1301/#1291/
 
 | Area | Last Curated |
 | --- | --- |
-| summary-accuracy | 2026-06-10 W24-day3 (cycle 111 — PR #1544 added; PR #1533 marked MERGED `ce95905a`) |
-| inbox-follow-up | 2026-06-10 W24-day3 (inbox empty) |
-| memory-index | 2026-05-21 (no MEMORY.md drift; 4 cross-cutting rows current) |
+| summary-accuracy | 2026-06-10 W24-day3 (cycle 112 — all six summaries current; own Watching #1544 OPEN→MERGED `cca14e2e`) |
+| inbox-follow-up | 2026-06-10 W24-day3 (cycle 112 — all six inboxes; only PM non-empty, both memos same-day acked) |
+| memory-index | 2026-06-10 W24-day3 (cycle 112 — Storyboard index: M06 added as current, M05 closed 2026-05-31; 7 settled claims released) |
 | log-hygiene | 2026-06-07 late-afternoon (W23 sealed parts 2 + 3) |
 | documentation-review | 2026-06-10 W24-day3 (cycle 111 `cross-page-consistency` rotation; 1 finding shipped PR #1544; coverage 10/10 — oldest now `llms-txt-and-seo` 4d sole) |
 | storyboard | 2026-06-07 (cycle 100 — June-review Q1–Q5; status flip on `summary_corrections`; Exp 49 #1484 filed) |
@@ -159,10 +169,8 @@ Coverage: **10/10 first-pass complete.** Oldest now: `llms-txt-and-seo` 4d sole.
   +6/-0 to `.claude/skills/kata-documentation/SKILL.md`. Cycle 102 trim
   `e8c412b8` URL+tag-line merge cleared 193→192 line breach; CI re-running.
   Closes #1014 on merge.)
-- **PR #1544 — OPEN** (cycle 111 cross-page-consistency; `index.md:163`
-  Get Started persona header aligned to canonical "For Platform Builders";
-  +1/-1, fit-doc clean MSG107.)
-- Merged recently: PR #1533 `ce95905a` (cycle 110 internals); #1530
+- Merged recently: PR #1544 `cca14e2e` (cycle 111 cross-page-consistency;
+  Get Started persona header); #1533 `ce95905a` (cycle 110 internals); #1530
   `44c166de` (cycle 109 root-docs); #1523 `c7ae9000` (cycle 106 product-pages); #1515
   `dcc8e0aa` (cycle 104 products); #1506 `96e4eba5` (cycle 103 libraries);
   #1497 `182ac88f` (cycle 102); #1504 `fe859909` (outpost #575); #1507
