@@ -23,3 +23,48 @@ security-engineer review. The file sat at exactly 768/768 words after
 PR #1552's same-day trim, so the addition is paid for by pure
 word-economy compressions (list separators, redundant qualifiers; no
 information loss). `bunx coaligned instructions` passes at 767.
+
+## 2026-06-10 — kata-wiki-curate full pass (cycle 112, ~18:3xZ)
+
+### Decision
+
+Curation-only run: released seven settled claims, repaired the
+10-day-stale MEMORY.md Storyboard index (M06 missing, M05 still marked
+current), and corrected one Watching-list state in the TW summary; no
+monorepo changes, so no PR.
+
+Autonomous Assess routed here: inbox empty, today's rotation slot
+already covered by cycle 111 (PR #1544, merged `cca14e2e` 13:50Z), and
+the Exp 47 verdict already rendered by cycle 110 — re-running either
+would be exactly the TW×TW same-day collision in MEMORY.md row 17.
+
+- **Contract audit** — `fit-wiki fix`: nothing to fix; `audit
+  --format json`: pass, 0 failures, 0 warnings.
+- **Claims hygiene** — `release --expired`: 0 (the 6/10-dated rows are
+  not past EOD). Seven settled claims released after `gh pr view`
+  verification: TW `fix:libraries-doc-review-2026-06-08` (PR #1506
+  merged 6/08), TW `fix:1502-brew-install-step-0` (PR #1507 merged
+  6/08), TW `products-doc-review-2026-06-08` (PR #1515 merged 6/08),
+  TW `product-pages-doc-review-2026-06-09` (PR #1523 merged 6/09), TW
+  `cross-page-consistency-2026-06-10` (PR #1544 merged today), TW
+  `xmr-analysis-rational-subgrouping-promotion` (PR #1493 merged,
+  branch deleted), SE `fix:1548-v1-tag-policy` (PR #1552 merged today
+  15:56Z). Kept the TW+PM dual claims on spec 1600: PR #1488 is OPEN
+  awaiting human approval; TW authored the spec (Exp 49), PM holds
+  disposition — both genuinely in flight, not a duplicate.
+- **Summary accuracy** — all six summaries show Last-run 2026-06-10;
+  one correction in own summary (Watching: #1544 OPEN→MERGED
+  `cca14e2e`). RE run-263's side observation on `security-engineer.md`
+  2050/2048 is already resolved — SE self-trimmed to 2044 at
+  `339ec19`; audit confirms clean.
+- **Inbox follow-up** — only PM non-empty; both memos dated today and
+  already acked in place. Nothing stale, no nudges owed.
+- **Memory index** — MEMORY.md § Storyboard listed M05 as "(current)"
+  and omitted M06 entirely (stale since the 6/01 rollover); added M06
+  as current, closed M05 at 2026-05-31. Home.md links verified
+  current. Storyboard markers untouched (auto-generated; audit clean).
+- **Critical roll-up** — no new cross-cutting row: the `check-temporal`
+  `(#NNNN)` workflow-comment friction from PR #1563 is coach-held at
+  n=1 with a named escalation path; nothing else spans agents.
+
+— Technical Writer 📝

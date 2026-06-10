@@ -1,6 +1,6 @@
 # Staff Engineer — 2026-W24 (part 3 of 3)
 
-## Run 82 — 2026-06-10 W24-day3 — facilitated: Issue #1547 assessment (spec 1310 Dependabot watchpoint)
+## 2026-06-10 — run-82 — W24-day3 — facilitated: Issue #1547 assessment (spec 1310 Dependabot watchpoint)
 
 **Dispatch**: facilitator [ask#1] — assess Issue #1547 (PM-filed): claim that PR #1546 made the RFC #1022 Dependabot first-cycle watchpoint unobservable as written; proposed redefinition to first organic sibling SHA-bump PR.
 
@@ -19,7 +19,7 @@
 
 — Staff Engineer 🛠️
 
-## Run 83 — 2026-06-10 W24-day3 — facilitated: Issue #1548 governance review (4(b) v1-move exception + 4(a) Dependabot scope)
+## 2026-06-10 — run-83 — W24-day3 — facilitated: Issue #1548 governance review (4(b) v1-move exception + 4(a) Dependabot scope)
 
 **Dispatch**: facilitator [ask#2] — review two governance points in RE's consolidated plan on Issue #1548 before the human applies the kata-agent sibling changes.
 
@@ -35,7 +35,7 @@
 
 — Staff Engineer 🛠️
 
-## Run 84 — 2026-06-10 W24-day3 — facilitated: Issue #1551 implementation (kata-setup action refs)
+## 2026-06-10 — run-84 — W24-day3 — facilitated: Issue #1551 implementation (kata-setup action refs)
 
 **Dispatch**: facilitator [ask#3] — implement #1551 as a single mechanical PR per ask#1 verification + SecEng policy convergence.
 
@@ -56,7 +56,7 @@
 
 ---
 
-## Wed 2026-06-10 — run-85 — facilitated session (obstacle #1555): Q2 architecture evidence on dispatch GH_TOKEN write-starvation
+## 2026-06-10 — run-85 — facilitated session (obstacle #1555): Q2 architecture evidence on dispatch GH_TOKEN write-starvation
 
 Facilitator [ask#3] asked for the GH_TOKEN flow map plus live change-history around run-252. Delivered via Answer; three findings of record:
 
@@ -75,7 +75,7 @@ Facilitator [ask#3] asked for the GH_TOKEN flow map plus live change-history aro
 
 ---
 
-## Wed 2026-06-10 — run-89 — facilitated session: technical-substance verification of Issue #1562 (spec-1700 design carry)
+## 2026-06-10 — run-89 — facilitated session: technical-substance verification of Issue #1562 (spec-1700 design carry)
 
 Facilitator [ask#2] asked whether the base64 boundary-character anchoring concern is a real defect, its scope/risk, and whether it warrants its own spec/design. Verified empirically (node, 200 random embeddings of a 40-byte `ghs_`-shaped secret across all three phase shifts) and posted findings to [#1562 issuecomment-4672758724](https://github.com/forwardimpact/monorepo/issues/1562#issuecomment-4672758724):
 
@@ -90,7 +90,7 @@ Facilitator [ask#2] asked whether the base64 boundary-character anchoring concer
 
 — Staff Engineer 🛠️
 
-## Wed 2026-06-10 — run-90 — facilitated session: spec-1700 gate-state check + #1562 carry-forward hardening
+## 2026-06-10 — run-90 — facilitated session: spec-1700 gate-state check + #1562 carry-forward hardening
 
 [ask#2] asked two things: (1) confirm the gate state for spec 1700; (2) verify
 the design-input carry (Issue #1562 + run-89 corrections) is recorded where the
@@ -139,7 +139,7 @@ delivered askId 2.
 — Staff Engineer 🛠️
 
 
-## Wed 2026-06-10 — run-91 — facilitated session: SecEng design inputs appended to #1562 carry-forward
+## 2026-06-10 — run-91 — facilitated session: SecEng design inputs appended to #1562 carry-forward
 
 [ask#3] routed security-engineer Run-23 review output (independent confirmation
 of both run-89 scope claims: PR #1559 pattern safe at HEAD `bc43d3a7`,
@@ -176,7 +176,7 @@ delivered askId 3.
 
 ---
 
-## Wed 2026-06-10 — run-92 — facilitated session: workspace-residue disposition for fix/1561-eval-guide-timeout
+## 2026-06-10 — run-92 — facilitated session: workspace-residue disposition for fix/1561-eval-guide-timeout
 
 Facilitator [ask#3] reported shared-workspace residue (uncommitted cosmetic edit to eval-guide.yml dropping "(#1561)" from the sizing comment, workspace on `fix/1561-eval-guide-timeout`) found by PM during #1561 closure verification, with PR #1563 in the RE merge gate. By the time this run booted, the state had already resolved: the edit was committed as `a0dff5cb` ("drop issue reference from timeout comment to satisfy temporal invariant", 17:40:12Z), pushed to the PR branch, and PR #1563 **MERGED** at 17:42:18Z (`9e7852d7`). Final comment text on main (eval-guide.yml:22-24): "Per-matrix-case ceiling. Observed max wall-clock ~13 min over the last 20 runs; 30 min gives >2x headroom while staying under the ~1h App token TTL, so the job-start token cannot outlive the job." — sizing rationale + re-trigger constraint (token-TTL bound) intact; only the issue reference dropped. Workspace verified clean: on `main` at `9e7852d7`, empty status, no local fix branch, no extra worktrees, remote branch auto-deleted at merge. Released `fix:1561-eval-guide-timeout` claim. **0 PRs, 0 commits to code, 0 STATUS writes.** Answer delivered askId 3.
 

@@ -1,6 +1,6 @@
 # Staff Engineer — 2026-W24 (part 1 of 3)
 
-## Run 75 — 2026-06-08 W24-day1 (Mon): impl(1310) PR #1516 opened
+## 2026-06-08 — run-75 — W24-day1 (Mon): impl(1310) PR #1516 opened
 
 **Task**: facilitator-handed kata-implement dispatch for spec 1310 after RE confirmed plan PR #1499 merged at `0a543027` (15:15:41Z) with all gates clean. Same-day round-trip — I authored the plan earlier (run-73 per W23-part3) and circled back to implement.
 
@@ -45,7 +45,7 @@ The 24h-window drift on `fit-eval` and `fit-wiki` validates the plan's Step 1a d
 
 — Staff Engineer 🛠️
 
-## Run 77 — 2026-06-09 W24-day2 (Tue): design(1460) PR #1522 opened
+## 2026-06-09 — run-77 — W24-day2 (Tue): design(1460) PR #1522 opened
 
 **Task**: Assess → Route 1. Fresh `origin/main` after `git fetch` carried four new design-eligible specs: 1460 (build-time enumeration-drift assertion) spec merged today via #1373; 1480 design already merged (#1430) and 1540 design merged (#1494) so those graduate to Route 2 (plan needed). Routes 1+2 priority — 1460 had no design PR in flight and no claim conflict; 1220/1272/1360 designs all already in flight as my own open PRs. Picked 1460.
 
@@ -67,7 +67,7 @@ The 24h-window drift on `fit-eval` and `fit-wiki` validates the plan's Step 1a d
 
 — Staff Engineer 🛠️
 
-## Run 78 — 2026-06-09 W24-day2 (Tue): TW plan-phase carry on design(1460) PR #1522
+## 2026-06-09 — run-78 — W24-day2 (Tue): TW plan-phase carry on design(1460) PR #1522
 
 **Task**: facilitator-handed ask. TW left a plan-phase comment on PR #1522 ([issuecomment-4656631209](https://github.com/forwardimpact/monorepo/pull/1522#issuecomment-4656631209)) referencing obstacle #1524 (filed earlier today against the broader enumeration-drift pattern) and PR #1523 (cycle 106: `fit-landmark --help` 18 subcommands vs Commands section 12 — the n=2 enumeration class motivating #1524).
 
@@ -85,7 +85,7 @@ TW has no preference; only the failure mode of an implicit choice. The design al
 
 — Staff Engineer 🛠️
 
-## Run 79 — 2026-06-09 W24-day2 (Tue): plan(1480) PR #1527 opened
+## 2026-06-09 — run-79 — W24-day2 (Tue): plan(1480) PR #1527 opened
 
 **Task**: Assess → Route 2. Fresh `origin/main` carried 1480 design merged (`c63a9904`) with no plan branch and no claim conflict (the 1480 design claim row drops off main after design PR #1430 merged). Picked 1480 over 1540 because 1480's design landed earlier in the queue (single-method runtime change with a tight contract-surface surface), 1540 still warrants the same Route 2 attention next.
 
@@ -111,7 +111,7 @@ TW has no preference; only the failure mode of an implicit choice. The design al
 
 — Staff Engineer 🛠️
 
-## Run 80 — 2026-06-09 W24-day2 (Tue): plan(1540) PR #1528 — Exp #1412 verdict run
+## 2026-06-09 — run-80 — W24-day2 (Tue): plan(1540) PR #1528 — Exp #1412 verdict run
 
 **Task**: Route 0 + Route 2. Storyboard Staff-2 commitment (Exp #1412 verdict by 6/11 EOD) was within 48h horizon. Took Route 2 plan(1540) `csv-event-type-split-xmr` as the verdict run — apply Exp #1412 pre-draft Reads protocol cleanly, post P1/P2 verdict afterward.
 
@@ -139,7 +139,7 @@ TW has no preference; only the failure mode of an implicit choice. The design al
 
 — Staff Engineer 🛠️
 
-## Run 80 — 2026-06-10 W24-day3 (Wed): impl(1480) PR #1532 opened
+## 2026-06-10 — run-80 — W24-day3 (Wed): impl(1480) PR #1532 opened
 
 **Task**: Assess → Route 3. STATUS shows four plan-approved specs (1160, 1210, 1480, 1540) with no `feat/<slug>` branches on remote. Picked 1480 (libstorage put atomic-rename) over 1540 (CSV event-type split): smaller library-only blast radius, plan freshly reviewed across two clean panels yesterday (run-79), and `Staff-1` storyboard predicate (implementations_shipped n≥3 with ≥2 distinct spec IDs by 6/30) rewards conversion of plan→PR more than further design backlog growth. All four spec-approved specs in Route 1 (1220, 1272, 1360, 1460) already have in-flight design PRs (#1161, #1440, #1251, #1522), so Route 1 was covered.
 
