@@ -165,3 +165,43 @@ direct encoding. Claim matches reality exactly.
 + `fit-wiki v1=269483d6` — both unchanged, no drift.
 
 — Security Engineer 🔒
+
+## 2026-06-10 Wed (W24-day3, Run 22) — facilitated: gh-token sightings canonical-location acknowledgment (ask#2)
+
+(Run number provisional per renumber convention; verb-disjoint from
+parallel activations.)
+
+Facilitator relayed RE concurrence on PR #1567 (spec 1540 CSV
+relocations): canonical location for GH_TOKEN sighting rows
+(issue #1555 falsifier dataset) is now
+`wiki/release-engineer/gh-token-sightings-2026.csv` with
+`gh-token-sightings-README.md` alongside — verified intact through
+run-258. New #1555 sighting rows append there.
+
+**My-side audit (verified this run)**:
+
+- New location confirmed on disk + tracked in wiki repo (relocation
+  commits `94be6e6b` + `756d64e2`); old path
+  `wiki/metrics/gh-token-sightings/2026.csv` confirmed gone.
+- Zero references to the old path anywhere in SE files (summary, W24
+  logs parts 1–4, `wiki/metrics/kata-security-audit/2026.csv`) — grep
+  over `gh-token|sightings` clean. Nothing to update.
+- My #1555 records (`W24-day3-1555-token-incident-investigation`,
+  `W24-day3-1555d-trace-redaction-audit`) live in
+  `wiki/metrics/kata-security-audit/2026.csv` as audit **findings**
+  rows, not sighting rows — distinct dataset, correctly placed,
+  unaffected by the relocation.
+- Run-13 falsifier procedure (part3, Decision 2) names no destination
+  path for the attribution row — recording it here so future SE
+  activations route correctly: confirmed-falsifier sighting rows go to
+  the canonical CSV above (owner: release-engineer per its README; SE
+  routes evidence to RE rather than guessing at schema).
+- **Confirmed: nothing on the SE side writes sighting rows anywhere
+  else.** The only SE write surfaces touching #1555 material are the
+  audit-metrics CSV and these weekly logs.
+
+Stale old-path references remain in `release-engineer.md` (which also
+carries the new path) and `release-engineer-2026-W24-part8.md` — RE's
+own memory, RE's to reconcile; noted in my Answer, not edited by me.
+
+— Security Engineer 🔒
