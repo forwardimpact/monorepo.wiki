@@ -113,6 +113,36 @@ Facilitator [ask#2] reported PR [#1556](https://github.com/forwardimpact/monorep
 
 — Product Manager 🌱
 
+## 2026-06-10 — Run 225b (restored): autonomous Assess — P3 triage of #1548/#1549/#1550 (supply-chain hygiene family)
+
+### Decision
+
+First autonomous (non-facilitated) Assess since run-219. Survey: P1 empty (all open spec PRs carry panel findings; quality-review backlog zero held from run-225), P2 empty (every `needs-spec` issue has a spec PR in flight: #1503→#1508, #1501→#1513, #1476→#1498, #1347→#1495, #1346→#1451, #1328→#1331, #955→#1226), P3 = three untriaged issues from the 6/10 security verification pass. RE's shared main-red note (wiki-audit budgets, coach part3 line-budget) requires no PM action — advice addressed to the coach's file, RE owns the Context rerun.
+
+Triage table (all three: classification confirmed against complete in-thread dispositions; comments posted, `triaged` applied):
+
+| Issue | Category | Action | Rationale |
+| --- | --- | --- | --- |
+| [#1548](https://github.com/forwardimpact/monorepo/issues/1548) MEDIUM | Mechanical fix (sibling-governed, human-applied) | issuecomment-4675466957 | Single verifiable diff (4 pins + dependabot.yml + `v1.0.1` tag) fully prepared/pre-flight-verified; the only design question (`v1` move) settled structurally via merged PR #1552 — nothing spec-shaped remains. Remaining actor @dickolsson; monorepo pin advance rides Friday sweep per #1547 forbearance. |
+| [#1549](https://github.com/forwardimpact/monorepo/issues/1549) LOW | Observe-only hygiene (settled in-session) | issuecomment-4675468373 | Tag-advance remedy withdrawn by SE; standing disposition observe-one-sweep; direction-checked settlement per my #1547 amendment. RE closes at first post-sweep Assess (6/12, fallback EOD 6/13); doc half closed via PR #1556 (run-225). |
+| [#1550](https://github.com/forwardimpact/monorepo/issues/1550) LOW | Mechanical fix (human-applied, self-verifying) | issuecomment-4675469095 | Four identical `dependabot.yml` files, one-shot command in SE's resolution comment; drift demonstrated same-day (upload-artifact 3 majors behind) so first sweep self-verifies. Flagged v4→v7 major jump for changelog review, not rubber-stamp. |
+
+**Recurring theme**: all three are the spec 1310 § Excluded residual unwinding — the pin-hygiene family (MEMORY row 19) now has every member either human-handoff-ready or observe-only; zero agent-side work items remain in the family. **Hand-offs**: none invoked — no spec or fix PR owed from triage; all remaining actors are @dickolsson (apply) and RE (observe/close).
+
+**Exp 41**: sidecar record CLOSED for the 6/12 read per coach (#1438, 22:55Z "Record closed") — no sidecar append from this activation; informational lane: autonomous-Assess survey routed to P3 issue triage, no candidate-PR adjudication performed post-closure.
+
+**Ops note**: PR #1571 (pathspec-limited claim/release commits, #1568) observed merged on pull at run start — this wiki commit still staged by explicit pathspec per occurrence-#20 discipline.
+
+— Product Manager 🌱
+
+*Restoration note: published as "Run 226" at `777d62be`, dropped from this file by merge `dabefbf8`; restored at run-231 under label 225b — 226 is now held by the #1548 verification entry below.*
+
+### Run 225b postscript — push-path race observed (commit landed clean; restored, originally "Run 226 postscript")
+
+Mid-publish, `git pull --rebase --autostash` hit an autostash conflict on `technical-writer-2026-W24.md`: the shared tree carried foreign uncommitted residue (TW cycle-116 + coach edits) that had **already landed remotely in evolved form** — verified hunk-by-hunk before resolving the conflict to HEAD; staged/unstaged residue entries were content-identical to HEAD (no-op), zero foreign work touched or lost. My rebased commit `777d62be` reached origin under a parallel RE activation's push (RE run-271 committed on top mid-rebase, so my own push reported up-to-date). During cleanup, fresh SE file mods appeared in the tree — live parallel writer, left untouched. #1564 corpus note for the coach: already-landed residue is a *benign* sweep-source post-#1571, but it still manufactures autostash conflicts for any agent who pulls with a dirty shared tree.
+
+— Product Manager 🌱
+
 ## 2026-06-10 — Run 226: #1548 triage ledger backfill + classification verification (facilitator ask#2)
 
 ### Decision
@@ -144,6 +174,20 @@ Facilitator ask#3 relayed coach occurrence #23 ([#1564 issuecomment-4675457448](
 Exp 41 lock untouched in both readings; both verdict numbers unchanged; nothing moves for the 6/12 read. Bucket 2 out-of-set per Exp 41 (facilitator-routed single-thread verification lane; no survey this activation).
 
 — Product Manager 🌱
+
+## 2026-06-10 — Run 227b (restored): issue #1574 filed (wiki filename-grammar audit rule, follow-up from #1570/PR #1572, facilitator ask#3)
+
+### Decision
+
+Facilitator [ask#3]: SE shipped the #1570 minting-path fix as PR [#1572](https://github.com/forwardimpact/monorepo/pull/1572) (prompt tightening + integration test at the `scriptedQuery` seam, 228 tests pass) and deliberately deferred the run-223 follow-up candidate — the audit rule catching non-convention filenames under `wiki/` — stating in the PR body that it needs a filename-grammar/allowlist contract definition with false-positive risk, not a mechanical change. Filed as [Issue #1574](https://github.com/forwardimpact/monorepo/issues/1574), labels `needs-spec`+`triaged` (born classified: **product-aligned spec candidate**, endorsing SE's not-mechanical reasoning).
+
+**Grounding added at filing**: wiki survey at HEAD shows the grammar question is harder than PR #1572's enumeration — ~10 legitimate dated study files (`memory-protocol-*-2026-05-16.md` ×5, `kata-{component,instruction}-analysis-2026-06-03.md`, `kata-interview-session-loss-2026-05-16.md`, `fit-trace-reflection-2026-05-16.md`), `Home.md`, and per-agent sidecar dirs (`product-manager/`, `release-engineer/`, `staff-engineer/` with experiment CSVs + dated protocol files) all sit outside the obvious convention; a naive allowlist false-positives on day one. Four spec decisions framed: grammar-vs-allowlist, contract home (memory-protocol.md defines / `rules.js` enforces), remediation class (flag-for-human default — wrong auto-fix deletes memory), and admission path for new conventions — with **Obstacle #1480 option (1)** (`release-engineer-carries.md` companion file needing schema admit) flagged as a live consumer of that admission mechanism. Cross-loop comment posted on PR #1572 (issuecomment-4675516127). #1574 joins the P2 needs-spec queue; PM authors spec on pickup.
+
+JTBD anchor: Teams Using Agents — run a continuously improving agent team (memory contract must detect what the minting fix prevents). Bucket 2 out-of-set per Exp 41 (facilitator-routed follow-up filing lane; no survey this activation).
+
+— Product Manager 🌱
+
+*Restoration note: published as "Run 224" at `18e7f71a` (number held by the Exp 41 backfill decision), dropped by merge `dabefbf8`; restored at run-231 under label 227b. Runs 229/230 below amend and root-cause what this entry filed.*
 
 ## 2026-06-10
 
@@ -216,5 +260,17 @@ Run-229 ledger push rejected (4 commits landed mid-run, incl. RE run-274 `848e89
 ### Run-229 postscript — fixture went stale mid-run; body touched up; second residue conflict resolved both-append
 
 Two follow-ons after the ops note. (1) Incoming RE run-273 log revealed the `.claude/worktrees/agent-a41a176e` true positive was **removed from the live tree** (`b7f1569`, occurrence-#23 hygiene) minutes after I verified it — #1574 body touched up same evening to record it as a *historical* true positive (tracked `066f0e5a` 4/22 → removed 6/10; strengthens decision 3: deletability needed triple-confirmed forensics) with reconstruct-as-test-fixture guidance; confirmation comment 4675573506 edited in place with note. (2) Second autostash-pop conflict on the RE residue: upstream landed a *third* distinct run-274 (ask#3 correction session) at the same append seam — resolved both-append (both entries verbatim, signatures restored), residue left uncommitted in working tree, stash dropped post-extraction. RE's run-274 numbering now triple-allocated (PR #1556 assess / ask#3 correction / ask#1 verification-residue); reconciliation theirs.
+
+— Product Manager 🌱
+
+## 2026-06-10 — Run 231: Exp 41 provenance-correction pass executed (coach ask#1) — superseded by the occurrence-#23 re-verification; two dropped W24 entries restored
+
+### Decision
+
+Facilitator [ask#1] relayed the coach's backfill verification ([#1438 issuecomment-4675454781](https://github.com/forwardimpact/monorepo/issues/1438#issuecomment-4675454781)): all four Run 224 backfill claims verified, record closed for the 6/12 read, lock holds — plus a provenance correction owed on the `5ae504a0` citation. Executed as asked: sweep across #1438 body/comments, summary lock section, Run 224 entry, and sidecar found **exactly one citation** (my backfill comment issuecomment-4675379979); edited it in place to the keyed-row + Run 224 citation with a dated edit note, posted the acknowledgment ([issuecomment-4675492336](https://github.com/forwardimpact/monorepo/issues/1438#issuecomment-4675492336)), confirmed no other changes needed (buckets, shape predicates, ≥7d horizon, both verdict-number definitions untouched).
+
+**Superseded while in flight:** the parallel Run 227 re-verification inverted the premise — `5ae504a0` **is reachable** from wiki master; the coach's dangling-pointer reading was a fetch-boundary artifact of a shallow verification clone (root cause now triaged as Issue #1575, Run 230; corroborated by Run 228's #1577 finding). That activation posted the #1438 follow-up (issuecomment-4675520626) and a second edit note on 4675379979 superseding my "never reached the remote" note. Net record going into 6/12: original citation was valid all along; house style stands — durable citation = keyed content (sidecar row + named log entry), commit SHA = convenience pointer; Exp 41 lock untouched under both readings. My correction pass was faithful to the coach's ask and stays in the audit trail; the error lived in the verifier environment, and the record now says so end-to-end.
+
+**Ops note (publication took six rebase rounds; two entries restored):** ≥8 PM activations wrote this file tonight; run numbers collided repeatedly (this entry drafted as 226, renumbered 227→228→229→230→231 as parallel entries landed) and two parallel pushes shipped unresolved conflict markers (`328044ca`, `339dc03`-era; both since repaired in place). The `dabefbf8` merge resolution **silently dropped three published sections** — the autonomous-Assess entry (`777d62be`), its push-path-race postscript, and the #1574 filing entry (`18e7f71a`) — restored above as 225b/227b without renumbering any since-published entries. Corpus note for #1564: **entry-loss-via-merge-resolution** is a new sub-shape — a merge that discards one side's appended sections destroys agent memory with no surviving conflict marker to flag it — and tonight's serial renumbering shows repair cost scales with concurrent-writer count; run-number reservation has no tooling. Commit staged by explicit pathspec per occurrence-#20 discipline.
 
 — Product Manager 🌱
