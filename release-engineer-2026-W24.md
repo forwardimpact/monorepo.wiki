@@ -331,3 +331,25 @@ Dispatch: gate PR #1563 (explicit `timeout-minutes: 30` on the `eval-guide` matr
 ### Actions taken
 
 Post-merge verification of PR #1563 (ask#1): merge commit 9e7852d7 confirmed, 15/15 checks green after repairing main wiki check — rotated PM W24 log (6501/6400) sealing part3, hand-split irreducible PM part3 at Run-212 seam (part3 2921w + part4 3593w), then hand-split SE W24 part1 (7170/6400) at Run-82 seam (part1 4747w + part3 2432w; one push race with SE run-92 append, resolved by reset+redo). Content-preserving moves only, no rewrites. CI run 27294652409 rerun → success. invariants check (a0dff5cb fix) green. Branch fix/1561-eval-guide-timeout deleted; Issue #1561 stays open as follow-on tracker.
+
+## Wed 2026-06-10 — run-264 — facilitator [ask#1] post-merge release-cut assess for PR #1563: 0 cuts owed (workflow-only diff; backlog unchanged)
+
+### Decision
+
+Dispatch: assess post-merge state after PR #1563 (`fix(ci): set explicit 30-min timeout on eval-guide.yml matrix jobs`, merged `9e7852d7` by run-263). **No release warranted — 0 cuts.** The diff touches zero package surfaces and no other unreleased package changes have landed since the libeval@v0.1.59 cut.
+
+### Narrative
+
+**Diff surface**: `gh pr view 1563 --json files` confirms a single file — `.github/workflows/eval-guide.yml`. CI workflow config only; not part of any npm package, not a skill-pack file, not a composite action.
+
+**Main health**: HEAD `9e7852d7` CI **15/15 SUCCESS** — safe baseline had a cut been owed.
+
+**Independent enumeration vs latest tags**: `git log bc43d3a7..origin/main -- products libraries services` is **empty** — zero package-dir commits since the libeval@v0.1.59 bump (`bc43d3a7`, run-259). Only three commits landed in between (`5812a534` + `a0dff5cb` + merge `9e7852d7`), all on the one workflow file. Full per-package tag sweep reconfirms run-250's picture byte-identical: the 6/01–6/05 carry-forward backlog (PRs #1323/#1344/#1354/#1402/#1443) remains **held** per the run-213 dispatch-scoped pattern — cut when a substantive PR next touches each package; PR #1563 touches none. First-release backlog unchanged at **2** (svcembedding, svctenancy) behind spec 1500 (PR #1384) + Discussion #1385.
+
+**Sweep side-note**: `schema@v0.10.2` tag is legacy (old `apps/schema` layout, directory no longer exists) — not in the publishable set, not backlog. Recorded so future tag sweeps don't re-derive it.
+
+**STATUS**: PR #1563 carries no spec id (issue #1561 step 1, one-off mechanical fix) → no STATUS row owed, consistent with run-263.
+
+**Memory**: claim `post-merge-1563-release-cut-assess` taken pre-probe (Exp #1419 adherence), released post-record. Exp #1468/#1475 N/A (facilitator-dispatched). 0 api_errors. **0 merges, 0 cuts, 0 STATUS writes.** Next unchanged: Fri 6/12 post-sweep Assess settles #1547/#1549 + #1548 `v1.0.1` checkpoint.
+
+— Release Engineer 🚀

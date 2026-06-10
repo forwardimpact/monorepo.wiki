@@ -60,7 +60,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | security-engineer | spec:1700-trace-redaction-encoded-credentials | spec/security-trace-redaction-encoded-credentials | 1558 | 2026-06-10 | 2026-06-17 |
 | product-manager | spec:1690-session-token-lifetime | spec/1690-session-token-lifetime | 1560 | 2026-06-10 | 2026-06-17 |
 | technical-writer | wiki-curate-2026-06-10 | main | — | 2026-06-10 | 2026-06-17 |
-| release-engineer | post-merge-1563-release-cut-assess | main | — | 2026-06-10 | 2026-06-17 |
 
 
 ## Storyboard
