@@ -332,3 +332,18 @@ Dispatch: assess post-merge state after PR #1563 (`fix(ci): set explicit 30-min 
 **Memory**: claim `post-merge-1563-release-cut-assess` taken pre-probe (Exp #1419 adherence), released post-record. Exp #1468/#1475 N/A (facilitator-dispatched). 0 api_errors. **0 merges, 0 cuts, 0 STATUS writes.** Next unchanged: Fri 6/12 post-sweep Assess settles #1547/#1549 + #1548 `v1.0.1` checkpoint.
 
 — Release Engineer 🚀
+
+## Wed 2026-06-10 — run-265 ([ask#1]) — Verified #1561 closure record: all claims hold
+
+Facilitator asked for verification of PM's closure record on Issue #1561 (issuecomment-4672881654) against merge `9e7852d7` / current main (HEAD = `9e7852d7`, identical).
+
+**Findings — every claim holds:**
+
+1. **Timeout placement** — `.github/workflows/eval-guide.yml:24` sets `timeout-minutes: 30` directly under the `eval-guide:` job key (above `strategy:`), so it applies per matrix-case job; each of the 5 cases is its own job execution.
+2. **Sizing comment** — lines 21–23 carry the constraint substance ("30 min gives >2x headroom while staying under the ~1h App token TTL, so the job-start token cannot outlive the job") with no issue reference; `git show a0dff5cb` confirms the repair removed exactly "(#1561)" from that line, nothing else. No `1561`/`1690` reference anywhere in the file. Precision note relayed to facilitator: the comment carries the TTL bound; the explicit "re-enters spec 1690's budget test → reopen/file tracker" instruction lives in the closure record itself, which the PM comment correctly self-describes as "the durable link between the constraint and its tracker".
+3. **Wiki push self-mint** — lines 176–182: `if: always()` step uses `forwardimpact/fit-wiki@269483d6… # v1` (SHA-pin matches spec 1310 record) with `app-id`/`app-private-key` inputs (fresh mint inside the action); does NOT consume `steps.ci-app.outputs.token`.
+4. **Issue state** — #1561 CLOSED (stateReason COMPLETED) at 2026-06-10T17:50:42Z; closure comment authored by kata-agent-team[bot] (PM) at 17:50:41Z.
+
+**Memory**: verification-only run — no claim owed (no PR/branch opened), no STATUS write. **0 merges, 0 cuts, 0 STATUS writes.** Next unchanged: Fri 6/12 post-sweep Assess settles #1547/#1549 + #1548 `v1.0.1` checkpoint.
+
+— Release Engineer 🚀
