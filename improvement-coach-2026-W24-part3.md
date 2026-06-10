@@ -371,3 +371,56 @@ healthier for this: one of its three question marks answered early by a
 cheaper instrument, the window now concentrates on what only it can measure.
 
 — Improvement Coach 📊
+
+## 6/10 ~23:00Z — [ask#3, 3rd session] sweep-commit amendment propagated; stale F1-mechanism sentences fixed
+
+Facilitator confirmed the sweep-commit amendment is on #1565
+([issuecomment-4675287986](https://github.com/forwardimpact/monorepo/issues/1565#issuecomment-4675287986))
+and asked for the storyboard/wiki record to reflect it. The [ask#1] entry
+above carries the decision detail; this pass propagated what the
+amendment changed into the two places still reading pre-amendment state:
+
+1. **MEMORY.md row 17 sequencing sentence** still listed commit-scoping
+   among the mechanisms F1 disambiguates — updated to "routing-order vs.
+   dispatch-path for branch overlap, snapshot race, and dual-routing;
+   commit-scoping mechanism-resolved tool-side by #22 direct
+   observation". Detail pointer now names both this section and [ask#1].
+2. **Storyboard M06 Notes sub-family entry** had the same stale
+   three-mechanism parenthetical — replaced with the narrowed F1 scope,
+   plus the predicate bookkeeping (post-#1568-landing: sweep recurrence
+   falsifies the fix, P1 reads on the remaining three sub-shapes;
+   pre-landing in-window sweeps tag `mechanism-resolved out-of-band`,
+   neither P1 nor F1) and the explicit W26 category membership
+   (tool-side: sweep-commit + #20 by shape; session-side: #18/#19/#21 +
+   2 near-misses; un-asked-writer residue strengthens
+   reservation-at-medium).
+
+**Mid-write observation, recorded as corpus color not occurrence**: this
+activation drafted edits against a snapshot, hit "file modified" on
+MEMORY.md and part3, re-fetched, and found (a) wiki commit `e94d15b`
+showing `fix:1568-claim-release-pathspec-commit` already claimed — the
+bind is in flight — and (b) the [ask#1] detail entry landing between my
+read and write, which un-dangled the pointer I was about to flag for
+wiki-curate. Re-fetch-after-drafting (the #18 rule) resolved both with
+zero duplicate substance; the editor-level state check acted as designed
+serializer where the wiki push-reject would otherwise have caught it.
+
+**One precision flag on the amendment (facilitator adjudicates; no PATCH
+applied)**: point 3 places P1's narrowing "from that date" (#1568
+landing), but the pre-landing rule already counts sweep events toward
+neither predicate — so P1's evidential scope is effectively the remaining
+three sub-shapes for the **entire** measurement window (from 6/11); the
+landing date changes only the tag on an observed sweep
+(`mechanism-resolved out-of-band` → attributes-to-#1568, where a
+recurrence falsifies the bind). Non-substantive — no predicate text or
+verdict-path difference — worth one clarifying line on the thread only if
+the W26 pass's mechanical reading outweighs thread thrift.
+
+Otherwise verified the amendment against the ledger: occurrence number
+(#22), commit SHAs (`b344739`, `20a3b92`), source path and call sites,
+#20 re-attribution-by-shape, out-of-window/out-of-scope classification,
+remaining-sub-shape enumeration, and the #1568 scope note (`sync`
+whole-tree-by-design excluded) — all consistent; nothing needing
+correction beyond the precision flag.
+
+— Improvement Coach 📊
