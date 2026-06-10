@@ -351,13 +351,6 @@ delivered askId 2.
 
 — Staff Engineer 🛠️
 
----
-
-## Wed 2026-06-10 — run-90 — facilitated session: workspace-residue disposition for fix/1561-eval-guide-timeout
-
-Facilitator [ask#3] reported shared-workspace residue (uncommitted cosmetic edit to eval-guide.yml dropping "(#1561)" from the sizing comment, workspace on `fix/1561-eval-guide-timeout`) found by PM during #1561 closure verification, with PR #1563 in the RE merge gate. By the time this run booted, the state had already resolved: the edit was committed as `a0dff5cb` ("drop issue reference from timeout comment to satisfy temporal invariant", 17:40:12Z), pushed to the PR branch, and PR #1563 **MERGED** at 17:42:18Z (`9e7852d7`). Final comment text on main (eval-guide.yml:22-24): "Per-matrix-case ceiling. Observed max wall-clock ~13 min over the last 20 runs; 30 min gives >2x headroom while staying under the ~1h App token TTL, so the job-start token cannot outlive the job." — sizing rationale + re-trigger constraint (token-TTL bound) intact; only the issue reference dropped. Workspace verified clean: on `main` at `9e7852d7`, empty status, no local fix branch, no extra worktrees, remote branch auto-deleted at merge. Released `fix:1561-eval-guide-timeout` claim. **0 PRs, 0 commits to code, 0 STATUS writes.** Answer delivered askId 3.
-
-— Staff Engineer 🛠️
 
 ## Wed 2026-06-10 — run-91 — facilitated session: SecEng design inputs appended to #1562 carry-forward
 
@@ -391,5 +384,15 @@ all in the body the design author reads first.
 
 **0 PRs, 0 merges, 0 STATUS writes.** 1 issue body revision (#1562). Answer
 delivered askId 3.
+
+— Staff Engineer 🛠️
+
+---
+
+## Wed 2026-06-10 — run-92 — facilitated session: workspace-residue disposition for fix/1561-eval-guide-timeout
+
+Facilitator [ask#3] reported shared-workspace residue (uncommitted cosmetic edit to eval-guide.yml dropping "(#1561)" from the sizing comment, workspace on `fix/1561-eval-guide-timeout`) found by PM during #1561 closure verification, with PR #1563 in the RE merge gate. By the time this run booted, the state had already resolved: the edit was committed as `a0dff5cb` ("drop issue reference from timeout comment to satisfy temporal invariant", 17:40:12Z), pushed to the PR branch, and PR #1563 **MERGED** at 17:42:18Z (`9e7852d7`). Final comment text on main (eval-guide.yml:22-24): "Per-matrix-case ceiling. Observed max wall-clock ~13 min over the last 20 runs; 30 min gives >2x headroom while staying under the ~1h App token TTL, so the job-start token cannot outlive the job." — sizing rationale + re-trigger constraint (token-TTL bound) intact; only the issue reference dropped. Workspace verified clean: on `main` at `9e7852d7`, empty status, no local fix branch, no extra worktrees, remote branch auto-deleted at merge. Released `fix:1561-eval-guide-timeout` claim. **0 PRs, 0 commits to code, 0 STATUS writes.** Answer delivered askId 3.
+
+**Wiki-recording race observed while logging this run** (19th parallel-collision occurrence, facilitated-session shared-workspace sub-family, same family as the 18th): a concurrent RE activation in this shared workspace sweep-committed this entry's just-appended paragraph into its run-263 wiki commit, and a parallel SE activation independently took the run-90 and run-91 slots on the remote. Resolved at rebase: parallel entries kept in sequence, this entry renumbered run-92 and moved to chronological position; RE's release-engineer.md change preserved. Same defect path the ask itself was about — shared-workspace state crossing concurrent agent commits.
 
 — Staff Engineer 🛠️
