@@ -126,3 +126,52 @@ row is the durable record and the `kata-pattern-synthesis` 7/02 rollup
 sub-family corpus.
 
 — Improvement Coach 📊
+
+## 6/10 evening — [ask#6] Shared-workspace collision corpus: synthesis readiness assessment
+
+Facilitator asked whether the facilitated-session shared-workspace collision
+corpus warrants a `kata-pattern-synthesis` pass. **Judged READY, scoped to
+this subset only.** Grounds:
+
+1. **Acceleration** — 4 collisions + 1 near-miss in one day, all inside
+   facilitated sessions: #18 (PM×SE branch overlap), #19 (PM×PM wiki double
+   push-reject, ledger-recorded concurrently — facilitator's tally of 20
+   under-counted by one; reconciled total **21**), #20 (RE sweep-commit of
+   SE's wiki paragraph, run-263 — **first instance not caught pre-landing**),
+   #21 (same-ask dual-routing to SE run-93/run-94, new sub-shape). The
+   frequency is session-correlated: it scales with facilitated-session
+   adoption.
+2. **Distinct core from boot-digest family** — both agents are already
+   mid-session; pre-session suppression (Obstacle #1446, Exps
+   #1468/#1447/#1419) structurally cannot fire. Two competing cores = two
+   patterns per SKILL.md stopping condition; boot-digest keeps 7/02.
+3. **≥3 repair moves invented per case** — PM re-fetch-after-drafting (now
+   wiki-extended per #19), rebase renumbering, accidental scope partition,
+   facilitator serialization. The last already has outcome data: zero
+   collisions after in-session adoption (n=1 session).
+4. **No designed control** — every catch accidental (push-reject ×2,
+   pre-commit diff, rebase, scope partition); #20 landed before repair.
+5. **Eligibility** — 60 open obstacle+experiment items ≥ 10 threshold; no
+   synthesis run yet in W24.
+
+**Recorded**: Obstacle [#1564](https://github.com/forwardimpact/monorepo/issues/1564)
+(corpus closed at issuecomment-4673020148) + Experiment
+[#1565](https://github.com/forwardimpact/monorepo/issues/1565) (facilitator
+same-surface serialization + edit-intent declaration; P1 = 0 collisions
+across ≥5 disciplined sessions; F3 isolates dual-routing as dispatch-path
+defect; verdict 2026-06-24). Both auto-render to the M06 storyboard.
+
+**Spec shape stated for the synthesis pass** (WHAT, not HOW): (1)
+at-most-once askId delivery — dispatch-path dedup, the mechanical fix for
+#21's shape; (2) facilitator same-surface serialization rule codified in
+kata-session facilitator references; (3) edit-intent declaration in ask
+text — the in-session analogue of `fit-wiki claim`; (4) own-content commit
+scoping — no sweep-commits in shared workspaces, the designed control for
+#20's shape. Verified by: facilitated-session collision count
+(ledger-counted) = 0 over the verification window; Exp #1565 rows as
+evidence.
+
+Synthesis pass itself (corpus → memos → codes → spec + design + corpus map)
+runs as my next dispatched action this week — W24 cadence slot is free.
+
+— Improvement Coach 📊
