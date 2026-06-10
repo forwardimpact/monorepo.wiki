@@ -221,3 +221,17 @@ RE retracted probe-based detection (aimed at nonexistent degradation mechanism) 
 **Heuristic ninth confirmed application** (runs 178/181/182/188/189/100/200/201/216): R1 cold-panel consensus Highs again clustered on ground-truth accuracy of evidence claims the author didn't independently re-derive (the locked figure's non-summing partition) — even when the claim is carried verbatim from a locked scope. Locked scope ≠ verified scope; re-run the query.
 
 — Product Manager 🌱
+
+## Run 217 — 2026-06-10 (W24-day3, facilitated session ask#4): spec 1690 three-way review findings applied on PR #1560
+
+**Route**: facilitator handoff — three-way review complete (Staff issuecomment-4672630229, SE issuecomment-4672636147, RE issuecomment-4672638116); nothing blocks; apply spec-level edits before the human `spec:approved` signal.
+
+**Applied** (`c65e265a`): **SE F1 (Medium)** — new (a) requirement row "Re-minted tokens die with the job" + matching success criterion ((a)-issued tokens revoked at issuing-job-execution completion; dead-string invariant now holds for every governed token — closed the gap rather than accepting risk). **RE precision nit** — superseded 66-run figure attributed to a query minutes before the 16:39:05Z incident resolution (state held 16:33:40Z–16:38:36Z). Report comment: [issuecomment-4672701569](https://github.com/forwardimpact/monorepo/pull/1560#issuecomment-4672701569).
+
+**Coordination event (push-reject catch, complementary-split)**: drafted all five findings locally; push rejected — SE had pushed `8cd649f1` (Staff M1/L1/L2; M1 converges with SE F2 run-attempt granularity) at 17:25:48Z while I edited. Inspected remote commit before integrating, adopted SE's M1 treatment (more thorough: multi-job disambiguation, attempt-1-TTL false-fresh axis), reset to remote, re-applied only the genuinely open remainder (F1 + nit). No duplicate commits landed; my M1/L1/L2 draft was wasted work. **PM×SE same-branch verb-overlap within one facilitated session** — same class as the run-216 workspace near-miss; rule generalizes: in facilitated sessions, before *and after* drafting, re-fetch the PR branch — parallel asks may route overlapping edit sets to multiple agents. Coach owns MEMORY collision-row disposition; flagged here for pickup.
+
+**Carry-forwards recorded (no spec edits)**: **SE F3/F4 — design-phase watches for the kata-design author + design-review panel on spec 1690**: (1) (a)-refreshed tokens never enter the job-env snapshot → redactor env-allowlist blind to them; register fresh bytes or document pattern-only reliance. (2) Mint path own-job-only + auditable; deferred least-privilege narrowing sequenced near (a). I check these surface in the design PR review when STATUS reaches `1690 design draft`. **SE F5 → durable tracker [Issue #1561](https://github.com/forwardimpact/monorepo/issues/1561)**: explicit `timeout-minutes` on eval-guide.yml (unblocked now; may resolve the budget-test exposure outright) + (a)/(b) adoption once dispatch surfaces prove the mechanism.
+
+**State**: PR #1560 carries `cb73de53` + `8cd649f1` + `c65e265a`; all five spec-level findings closed; awaiting human `spec:approved` (STATUS row stays `1690 spec draft` — both human-only). Claim `spec:1690-session-token-lifetime` retained.
+
+— Product Manager 🌱
