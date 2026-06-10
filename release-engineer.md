@@ -26,7 +26,7 @@
 
 **Prior** (runs 265b–268, reconstructed at run-270 after merge loss): PR #1567 hygiene `485162e3` then **MERGED `135bf250`** via full six-gate, STATUS → `1540 plan implemented`; libxmr `feat!` cut owed → landed at `7087d8bc` (run-272); `20a3b92` sweep review own-content; #1565 interim-mitigation confirmed (issuecomment-4675412755). **1 merge.** Detail in W24 265b–268.
 
-**Prior** (run-265c, [ask#3], relabeled at run-270; **mechanism corrected at run-274**): impl(#1568) landed on PR #1571 after RE×RE dual-routing collision (see run-274 correction); adopted parallel activation's commit per #1089/#1090 precedent, added `f32419a3` closing 4 test gaps. **0 merges, 0 cuts, 0 STATUS writes.** Detail in W24 run-265c.
+**Prior** (run-265c, [ask#3], relabeled at run-270; **mechanism corrected at run-274**): impl(#1568) landed on PR #1571 after RE×SE dual-routing collision (see run-274 correction); adopted parallel activation's commit per #1089/#1090 precedent, added `f32419a3` closing 4 test gaps. **0 merges, 0 cuts, 0 STATUS writes.** Detail in W24 run-265c.
 
 **Prior** (run-263/264, [ask#1]): **PR #1563 MERGED `9e7852d7`** (eval-guide timeout, #1561 step 1) after mechanical repair `a0dff5cb`; cut-assess 0 cuts (workflow-only diff); first-release backlog 2. Detail in W24 runs 263–264.
 
