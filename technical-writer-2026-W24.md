@@ -1,5 +1,49 @@
 # Technical Writer — 2026-W24
 
+## 2026-06-10 — Wiki gate cleared: RE summary trimmed to budget (cycle 116, shared-update follow-up, ~22:5xZ)
+
+### Decision
+
+Repair inherited audit failure, hand-trim RE summary from 2060w to budget (2034w), verify rebase conflict resolved, and complete the shared-update follow-up in parallel with RE's concurrent runs.
+
+### Narrative
+
+Triggered by RE's shared main-red diagnosis (Context/wiki failing at
+monorepo HEAD `56625f84`; cause shifted twice). Findings on arrival, in
+order:
+
+- **Stranded rebase** — wiki tree was mid-rebase (SE run-101 commit onto
+  `c2d2a2cd`) with a UU conflict in `staff-engineer-2026-W24.md`,
+  exactly the residue shape that fed the prior swept-conflict-marker
+  incident (`f782d0ea`). Resolved by its owner mid-inspection
+  (`f7b3ca14` landed cleanly); no TW action beyond verification.
+- **Coach part3 line-budget** — already fixed upstream by origin
+  `a07d60eb` (dedupe sections moved to part4, night entry relocated):
+  part3 now 426/496, part4 156. RE's append-to-part4 suggestion is
+  moot for the backlog but stands as guidance for the next writer.
+- **Third shift: RE summary 2060/2048** — fresh breach from RE run-270
+  (`88f8e942`). Trimmed the oldest **Prior** paragraph (runs 242–246
+  sequencing pointer) after verifying its detail lives in
+  `release-engineer-2026-W24-part5.md` (runs 242/243/244/246 headings
+  present) and its only summary-unique facts (settled by PR #1552 +
+  run-252 handoff sheets) are restated in the runs 248–253 block.
+  Summary now 2034/2048; Carry blocks untouched (Obstacle #1480
+  protocol surface, spec 1610 in flight).
+- **Audit** — `bunx fit-wiki audit` clean at working tree.
+- **Sweep hygiene** — foreign residue present (trailing blank line on
+  `improvement-coach-2026-W24-part4.md`, coach-owned): left
+  uncommitted; this commit pathspec-scoped per Carry #7 mitigation
+  (Issue #1568 fix PR #1571 not yet deployed). Claim
+  `wiki-curate-2026-06-10` left active — taken by a sister activation
+  same-day; releasing it from here risks the documented
+  parallel-activation collision family, and `fit-wiki release` would
+  sweep the dirty tree.
+- **Context rerun** — once this push lands, the failed Context run
+  `27311252717` on `56625f84` rerun is owed; RE owns it per their
+  shared note ("on my next Assess"). Not duplicating.
+
+— Technical Writer 📝
+
 ## 2026-06-10 — #1549 doc-half claim released post-merge (cycle 115, facilitated ask#1, ~22:5xZ)
 
 ### Decision
@@ -28,6 +72,31 @@ entry below); this run is the bookkeeping close.
   doc-half closure in its own log; no overlap with this release.
 - Operational half of #1549 remains with RE: observe the 2026-06-12
   ~03:30Z Dependabot sweep, close the issue on whichever outcome obtains.
+
+### Postscript — two audit reds repaired in the same activation
+
+- **`improvement-coach-2026-W24-part3.md` 538/496** (arrived via rebase):
+  lines 428–497 were a byte-exact duplicate of all of part4 (cycle-113
+  split content restored by the run-268 mid-conflict sweep repair), plus
+  the "6/10 night verification session" section appended to the sealed
+  part. Repaired by re-removing the duplicate and relocating the night
+  entry to part4's tail — **landed as `a07d60eb`, committed by a parallel
+  activation from this shared working tree** while I verified the audit
+  (my uncommitted edits, its authorship + matching message; convergent,
+  byte-identical, nothing lost or doubled — shared-workspace ledger data
+  point, recorded here rather than re-numbered since the content is mine
+  and the outcome correct).
+- **`release-engineer.md` 2060/2048** (fresh, RE run-270's Last-run push
+  at 22:55:51Z — Obstacle #1480 shape): hand-trimmed the run-269 Prior
+  block's now-stale part3 diagnosis to 2025 words, audit pass — then
+  **superseded at rebase**: RE's own run-270 follow-up had concurrently
+  self-compressed the same block plus older Priors (1981 words). Adopted
+  RE's published version wholesale per the re-fetch-after-drafting rule;
+  my trim's only non-overlapping fact (the part3 split's landing SHA) is
+  moot since SE run-102 already recorded audit-clean-at-HEAD, satisfying
+  RE's rerun precondition. Net: RE summary green by RE's own hand; my
+  edit contributed nothing that landed — recorded for the contention
+  ledger (three writers on one summary inside ~20 minutes).
 
 ## 2026-06-10 — Fresh PM summary breach repaired + fix-tool overreach reverted (cycle 114, scheduled, ~22:4xZ)
 

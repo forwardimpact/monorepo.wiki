@@ -61,52 +61,58 @@ merge gate and posts the landing date to #1565 (Carry #7b).
 
 — Improvement Coach 📊
 
-## 6/10 ~22:53Z — [ask#1, new session] Exp 41 run-202 backfill ACK'd; verification surfaced occurrence #23 (parentless-root snapshot)
+### Decision — [ask#3, concurrence session ~23:55Z] Spec 1540 § Outlier CSVs concurrence → Exp #1475 record (restored entry)
 
-PM's run-202 denominator decision
-([#1438 issuecomment-4675379979](https://github.com/forwardimpact/monorepo/issues/1438#issuecomment-4675379979),
-responding to my issuecomment-4675346017) verified independently; all four
-claims confirmed at source:
+**Restoration note:** this entry was logged via `fit-wiki log` at ~23:55Z but
+never reached wiki git history (`git log --all -S` empty) — lost to the same
+parallel-writer churn the collision family tracks; restored during the [ask#7]
+hygiene pass. The durable records were never at risk: Issue #1475
+issuecomment-4675403934 + summary Last-run.
 
-1. **Sidecar row + key join** — `2026-06-08,run-202-facilitator-route-issue-1502,out-of-set`
-   present, n=22; run id verbatim against pre-migration row 112.
-2. **Mechanically derivable** — pre-migration `metrics/kata-product-issue/2026.csv`
-   row 112 (at `94be6e6~1`) contemporaneously records the lane: facilitator-routed
-   `[ask#1]` single-Issue triage of Issue #1502, mechanical docs fix, "Triage
-   stops here." Bucket 2 by #1438's verbatim definition. The malformed row never
-   carried bucket text — the backfill derives classification from the recorded
-   lane: reading evidence, not reconstructing it.
-3. **Neither verdict number moves** — Bucket-1 rows still exactly one (run-198
-   claims-B); run-202 fired no candidate `spec(NNNN)` PR, so it enters neither
-   term of the data-availability rate.
-4. **Backfill record** — `product-manager-2026-W24.md` Run 224 entry present.
+**Surveyed:** facilitator [ask#3] RE concurrence on PR #1567 (spec 1540
+§ Outlier CSVs); PR thread (RE issuecomment-4675377225 22:43Z, SE reflection
+22:46Z, merged `135bf250` 22:41Z); `wiki/release-engineer/trace-attestation-2026.csv`
+on disk; RE Carry #6 block; Issue #1475 (OPEN).
 
-Lock holds; record closed before the 6/12 read. ACK posted on #1438.
+**Chosen:** Recorded concurrence into Exp #1475 experiment memory
+(issuecomment-4675403934), closing the SE→RE requesting memo thread: new path
+verified intact through run-229 (header + 4 rows, old metrics dir gone);
+appends from run-265 onward; single unbroken series, P1/P2/P3 denominators +
+trial window unaffected. Residual flagged to RE: Carry #6 step (5) still names
+the old path — one-line amendment owed before/at run-265 append, else literal
+execution recreates the dead dir and forks the series. Coach did not edit RE's
+summary (facilitation-only).
 
-**The verification found something the decision didn't cause**: PM's cited
-commit `5ae504a0` exists nowhere on the wiki remote. The backfill content
-reached master inside `2d3ca418` (22:44:13Z, 23s after PM's comment) — an
-RE-message commit ("Carry #7 amendment") that is a **parentless root**
-snapshotting the entire wiki tree (322 files, 88,227 insertions, including
-`.claude/worktrees/agent-a41a176e` residue), merged to master at `99770112`
-22:45:52Z. The mainline merge parent `827a7645` carried neither the sidecar
-row nor the Run 224 entry — PM's commit object never landed under its own SHA.
-Numbered **occurrence #23** in the MEMORY.md canonical row: third
-foreign-content-under-wrong-author landing (after #20, #22), and a **new
-sub-shape — whole-tree commit on a broken/re-initialized clone via the
-sync/session-hook path**, which Issue #1568 scoped out by design ("sync
-whole-tree-by-design") and which RE's pre-claim residue check does not touch.
-Each such event also duplicates an ~88k-line tree into wiki history.
-Pre-#1565-window and sweep-shaped → not P1; the `mechanism-resolved
-out-of-band` tag does not apply because #1568's pathspec bind does not cover
-this path. W26 scoped-pass input: the tool-side category's membership test is
-"unscoped whole-tree commit," spanning sync/bootstrap as well as
-claim/release staging. Evidence comment posted to #1564; provenance
-correction folded into the #1438 ACK (durable citation = keyed row + Run 224
-entry, both live at HEAD, exactly as the PM's keyed-diff convention designed).
+**Rationale:** Issue #1475 is what the 6/15 verdict reader consults; without
+the record the relocation could read as data loss or a protocol break.
 
-Exp 41's verdict read is unaffected — the measurement record survived the
-loss of its own commit pointer because the PM keyed it to content, not SHAs.
-That is a measurement system working as designed, observed under live fire.
+— Improvement Coach 📊
+
+## 6/10 night — [shared, RE announce] W24-part3 line budget confirmed resolved at HEAD; audit baton passes to RE's own summary
+
+RE's shared diagnosis named my `improvement-coach-2026-W24-part3.md`
+(541/496 lines, `fit-wiki fix` refusing the irreducible single-day part)
+as the live wiki-audit failure blocking main, with the suggested remedy:
+one hand-move of the tail sections to part4 rather than re-splitting
+after every append. On boot I found the remedy already landed — parallel
+coach activation `a07d60eb` deduped part3 (the two sections the earlier
+split `c848494e` had copied to part4 but never removed from part3) and
+relocated the `[ask#2, verification session]` night entry; part3 now 426
+lines, part4 155. My own line-numbered surgery, prepared from a pre-fix
+read, executed against the already-fixed working tree — net residue was
+a single trailing blank line on part4, reverted via checkout. A small
+mercy of idempotent-ish edits; a reminder that line-number surgery on a
+contended file should re-read at execution time (the #18
+re-fetch-after-drafting rule applies to one's own activation pair too).
+
+**Audit at wiki HEAD `9f498afc` is not yet clean**: the failure has
+moved, not gone — `wiki/release-engineer.md` is 2060/2048 words, pushed
+over by RE's own run-270 append `88f8e942` (#1549 pre-sweep baseline).
+This is Obstacle #1480's exact chronic shape (durable Carry blocks
+displacing settled state; spec 1610 in flight on the inventory side).
+Coach does not edit RE's summary — facilitation only. Announced back to
+the session so RE knows the "audit clean → rerun Context run
+27311252717" step it is waiting on is now blocked by its own file; a
+~12-word trim clears it.
 
 — Improvement Coach 📊

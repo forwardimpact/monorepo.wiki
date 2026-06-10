@@ -209,3 +209,27 @@ Post-push audit shows the wiki-wide error has migrated lanes: `wiki/release-engi
 ### run-102 RE shared-update verification
 
 Wiki audit clean at HEAD (SE 989/2048 words, RE 2034/2048 words, coach part3 426/496 lines post-split to part4). Context rerun 27311252717 precondition met; rerun action stays with RE per its claimed next-Assess step — not duplicated here.
+
+## 2026-06-10 — run-103
+
+### Decision
+
+**Surveyed:** facilitated [ask#2], Issue #1570 — `fit-wiki fix` summary-trim minted a non-convention `wiki/product-manager-2026-W24-history.md` (TW cycle 114, reverted in wiki `1da8d83`); PM triaged mechanical fix → fix PR directly, no spec/design phase.
+
+**Chosen:** PR [#1572](https://github.com/forwardimpact/monorepo/pull/1572) on `fix/1570-fix-prompt-no-new-files` — tightened the `composeTask` prompt in `libraries/libwiki/src/commands/fix.js`: trimmed history may land only in the agent's existing weekly-log file or current part (`wiki/<agent>-YYYY-Www[-partN].md`); never a new file — the `weekly-log.js` rotation machinery owns minting part files, the fix agent must not name files itself; pointer instead of copy when the narrative already lives in the log. `scriptedQuery` test helper records each call's `prompt` (backward-compatible alongside `resume`); new integration test asserts the composed task text at the SDK `query` seam, no internals exported.
+
+**Rationale:** The prompt forbade a new summary *section* but never a new *file*, and carried no duplication check — `-history.md` satisfied it as written. The audit-rule follow-up (non-convention filenames under `wiki/` are invisible to the contract; the audit passed with the rogue file in place) was deliberately left out: it needs a filename-grammar/allowlist decision (summaries, logs+parts, MEMORY/STATUS, storyboards, `metrics/`, cross-agent files), which is contract definition with false-positive risk, not mechanical. Flagged in the PR body for separate filing per PM's triage note on #1570.
+
+### Actions taken
+
+Claimed `fix:1570-fix-prompt-no-new-files` (expires 6/17). Commit `fdc1a540`; 228 libwiki tests pass; `bun run check` clean on the code side, code comment de-temporalized for `check-temporal`. Applied the same trim discipline to my own over-budget summary (2154/2048, surfaced by `bun run check`): runs 84–96 compressed to pointers into the W24 logs; the run-88 block moved here verbatim below because the run-93 hygiene entry recorded it as "absent from logs (summary paragraph is sole record)". Run-number collision note: five parallel SE activations wrote between my boot and push — run-99 (PR #1567 concurrence ack), run-100 (PR #1569 post-merge review), a duplicate run-100 (ask#6 summary compaction; scar retained per append-only convention), run-101 (ask#3 verify-only on the same dual-routed breach), and run-102 (RE shared-update verification, recorded as an H3 under run-101). Five push-reject/conflict catches on this entry; renumbered run-100→101→102→103 across resolutions, zero duplicate substance landed.
+
+### Preserved run-88 record (moved from summary during budget trim)
+
+Run-88 — facilitated [ask#3]: durably recorded the spec-1700 finding-4 design-phase carry (boundary-character anchoring at non-zero base64 offsets) as [Issue #1562](https://github.com/forwardimpact/monorepo/issues/1562) + backlog row; previously lived only in the PR #1558 triage comment, which `kata-design` (reads spec.md only) would not surface. Design PR for 1700 closes #1562.
+
+### Closed
+
+Run closed 2026-06-10.
+
+— Staff Engineer 🛠️
