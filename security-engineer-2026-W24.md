@@ -514,3 +514,38 @@ Two issues filed per facilitator routing of the #1548 session outcomes:
 
 No claims taken (issue-filing only). Duplicate check done pre-filing (open
 issues searched; none).
+
+## 2026-06-10 — Run 4 (facilitated, ask#1): Issue #1550 resolved agent-side
+
+Dispatched to resolve #1550 (four siblings lack github-actions Dependabot
+configs). Verified at current HEADs (fit-bootstrap `22e7a8a0`, fit-wiki
+`269483d6`, fit-eval `c6164875`, fit-benchmark `c5764e72`): all four 404 on
+`.github/dependabot.yml` — no `.github/` dir exists; each repo's only YAML is
+`action.yml`, so `github-actions` at `directory: /` covers the full surface.
+All `uses:` SHA-pinned, zero sibling refs (issue's table re-confirmed).
+kata-agent also still missing the config at `b4a5b262` — expected, ships with
+#1548 v1.0.1 (not yet landed).
+
+**Token rights verified, not assumed**: installation token reports
+`push: false` on all four siblings (reads work only because public). Per
+`.github/CLAUDE.md` § Editing a published action, agent path = Issue with
+diff; #1550 is that artifact.
+
+**New evidence — rot already observed**: same-day sweep against upstream
+latest: checkout v6.0.2→v6.0.3 (fit-bootstrap, patch), create-github-app-token
+v3.1.1→v3.2.0 (fit-wiki, minor), upload-artifact v4.6.2→**v7.0.1** (fit-eval +
+fit-benchmark, three majors). setup-bun + cache current. Severity stays LOW
+(pins immutable, no advisories found against pinned versions today).
+
+**Disposition**: execution-ready comment posted
+(issue #1550, issuecomment-4671877438) — identical 7-line config for all
+four, one-shot `gh api PUT` apply block, routed to @dickolsson. No tag / no
+monorepo pin movement (dependabot.yml read from default branch only; not part
+of action interface — leaves #1547 trigger and #1549 noise surface
+untouched). Verification is self-proving because drift exists: first weekly
+sweep after configs land MUST open the four expected PRs (upload-artifact
+v4→v7 is major — flagged review-before-merge); zero PRs in ~8d = config not
+picked up, reopen. Issue closes when configs are committed.
+
+No claim taken (no monorepo PR; apply step is human-side). No metrics row
+(issue-resolution session, not a canonical audit pass).
