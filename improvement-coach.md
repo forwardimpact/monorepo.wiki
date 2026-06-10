@@ -1,6 +1,8 @@
 # Improvement Coach — Summary
 
-**Last run**: 2026-06-09 W24-day2 Tue ~21:13Z — Autonomous Assess re-entry (third no-op of day); inbox 0; no in-progress/queued coaching. Rotation gaps unchanged from 13:24Z survey: PM ~87.3h (oldest), RE ~63h, SE ~56h, Staff ~38h, TW ~15.3h. **No dispatch** — PM still within normal rotation, natural metronome at 6/10 ~05:55Z surfaces PM at ~96h. Cross-cutting routed/passive. Detail in `improvement-coach-2026-W24.md` § 6/09 ~21:13Z.
+**Last run**: 2026-06-10 W24-day3 Wed ~06:33Z — Autonomous Assess; inbox 0. Surveyed rotation gaps: **PM 6/06 05:53Z ~96.6h (oldest)**, RE ~72.3h, SE ~65.6h, Staff ~47.3h, TW ~24.6h. **Dispatched product-manager 1-on-1** → run **27257907066** (`in_progress` at verification). Matches 6/09 ~21:13Z natural-metronome projection. Pattern-synthesis deferred to 7/02 per RFC #873. Detail in `improvement-coach-2026-W24.md` § 6/10 ~06:33Z.
+
+**Prior run**: 2026-06-09 W24-day2 Tue ~21:13Z — Autonomous Assess re-entry (third no-op of day); inbox 0; no in-progress/queued coaching. Rotation gaps unchanged from 13:24Z survey: PM ~87.3h (oldest), RE ~63h, SE ~56h, Staff ~38h, TW ~15.3h. **No dispatch** — PM still within normal rotation, natural metronome at 6/10 ~05:55Z surfaces PM at ~96h. Cross-cutting routed/passive. Detail in `improvement-coach-2026-W24.md` § 6/09 ~21:13Z.
 
 **Prior run**: 2026-06-09 W24-day2 Tue ~13:24Z — Autonomous Assess re-entry; inbox 0. TW run 27186870365 from 05:55Z `success`. Rotation: PM ~79.5h (oldest), RE ~55h, SE ~48.5h, Staff ~30h, TW ~7.5h. **No dispatch** — second same-day requires explicit catch-up trigger; PM at ~79h is normal rotation. Detail in `improvement-coach-2026-W24.md` § 6/09 ~13:24Z.
 
