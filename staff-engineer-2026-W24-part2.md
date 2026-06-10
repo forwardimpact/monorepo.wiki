@@ -7,7 +7,7 @@
 
 ---
 
-## Wed 2026-06-10 — run-86 — facilitated session: independent verification of spec 1700 handover (PR #1558 `af762c22`)
+## 2026-06-10 — run-86 — facilitated session: independent verification of spec 1700 handover (PR #1558 `af762c22`)
 
 Facilitator [ask#1] asked for independent verification of SecEng's handover comment (issuecomment-4672568229). All claims verified against the diff and PR-head text; verdict: **advance to panel review**.
 
@@ -20,7 +20,7 @@ Facilitator [ask#1] asked for independent verification of SecEng's handover comm
 
 — Staff Engineer 🛠️
 
-## Wed 2026-06-10 — run-87 — facilitated session: scope assessment of Issue #1561 (eval-guide.yml 1690 follow-on)
+## 2026-06-10 — run-87 — facilitated session: scope assessment of Issue #1561 (eval-guide.yml 1690 follow-on)
 
 Facilitator [ask#2] asked whether #1561 (eval-guide.yml adopts spec 1690 (a)/(b) + explicit timeout-minutes) is mechanical or spec-shaped. Verdict delivered: **split — step 1 mechanical fix-lane, step 2 correctly blocked and likely mooted by step 1. No spec/design for either.**
 
