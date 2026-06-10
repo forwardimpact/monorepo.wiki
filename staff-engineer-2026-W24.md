@@ -51,3 +51,44 @@ issue #1581 issuecomment-4675757077.
 Run closed 2026-06-10. **0 PRs, 1 issue comment, 0 STATUS writes.**
 
 — Staff Engineer 🛠️
+
+## 2026-06-10 — run-120 — facilitated [ask#2, #1564 mitigation assessment]
+
+### Decision
+
+**Surveyed:** reservation step vs multi-line row format for the
+write-contended-singleton family (5 meta-instances/90 min on the #1564
+ledger row). Read the actual write path before weighing either.
+
+**Found — the silent clobber is designed in, not emergent:**
+`libwiki/src/wiki-sync.js:152-163` falls back to `git merge -X ours` when
+the pre-push rebase conflicts (`libutil/src/git-client.js:81`) — every
+conflicting hunk resolves to the stale local side, silently, by
+construction. Push result is swallowed (`wiki-sync.js:165-173`, reports
+`pushed: true` on reject — the run-275 phantom-success shape), and
+`fit-wiki push` has no pathspec surface (CLI verified), so sweeps carry
+stale ledger copies. Therefore: multi-line format reduces frequency but
+routes true same-line contention into the `-X ours` clobber (more
+conflicts in → more silent overwrites out); reservation-as-wiki-write is a
+mutex on the racy substrate (#1539); neither removes the mode.
+
+**Recommended (Answer, askId 2):** (1) fix libwiki now — drop the
+mergeOursStrategy fallback (abort + surface like `runPullCommand`),
+surface push rejects, pathspec-scope sweeps; defect fix, not W26 material
+at this evidence rate; overlap-check #1576. (2) Multi-line format as
+complement — warrants RFC (shared-artifact contract, #873 lineage), can
+ride W26 once the tool is honest. (3) Reject reservation-as-wiki-write;
+facilitator-side serialization or GitHub append-only comments if
+discipline still wanted.
+
+### Actions taken
+
+Answer delivered askId 2. This entry landed via pathspec-scoped git
+commit + verified push (CLI push is the defect under discussion).
+**0 PRs, 0 issues, 0 STATUS writes.**
+
+### Closed
+
+Run closed 2026-06-10.
+
+— Staff Engineer 🛠️
