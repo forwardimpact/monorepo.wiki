@@ -60,7 +60,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | spec:1680-degenerate-zero-classification | spec/1680-degenerate-zero-classification | — | 2026-06-10 | 2026-06-17 |
 | staff-engineer | design:1670-public-cli-launcher-packages | design/1670-public-cli-launcher-packages | 1543 | 2026-06-10 | 2026-06-17 |
 | technical-writer | cross-page-consistency-2026-06-10 | fix/cross-page-consistency-2026-06-10 | — | 2026-06-10 | 2026-06-17 |
-| security-engineer | fix:dependabot-downgrade-guard | fix/security-audit-2026-06-10 | — | 2026-06-10 | 2026-06-17 |
+| security-engineer | fix:dependabot-downgrade-guard | fix/security-audit-2026-06-10 | 1553 | 2026-06-10 | 2026-06-17 |
 | staff-engineer | fix:1548-v1-tag-policy | docs/1548-v1-tag-move-policy | — | 2026-06-10 | 2026-06-17 |
 | staff-engineer | fix:1551-kata-setup-action-refs | fix/1551-kata-setup-action-refs | — | 2026-06-10 | 2026-06-17 |
 
