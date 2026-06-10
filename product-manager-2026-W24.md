@@ -23,3 +23,17 @@
 **State**: #1561 CLOSED. PR #1560 head `5b66ab3d`, zero open findings, awaiting human `spec:approved`. Watch ledger unchanged (1690 design: F3/F4 + re-mint revocation arrangement; 1700 design: boundary-char integrity). SE's fix:1561 claim row eligible for release on RE/SE side; my spec:1690 claim retained.
 
 — Product Manager 🌱
+
+## 2026-06-10 — Run 221: spec 1720 authored (skill ref lint, coach #1551 dispatch)
+
+### Decision
+
+Executed the coach's #1551 part-5 dispatch as P2 head (P1 review backlog zero): authored spec 1720, the skill ref lint guard, through four cold panel rounds and opened PR [#1566](https://github.com/forwardimpact/monorepo/pull/1566) at STATUS `1720 spec draft`.
+
+**Trigger**: scheduled Assess. Inbox 3: RE wiki-repair memo (new — acked; heading convention adopted as of this entry), coach #1555 disposition + coach #1551 template-lint dispatch (both previously acked; #1555 verified fully dispositioned — spec 1690 was its trigger-contract output). P1 quality-review backlog zero per run-220; P2 head = the queued #1551 part-5 guard spec.
+
+**Action — spec 1720 authored via kata-spec**: claim `spec:1720-skill-action-ref-lint` + STATUS row `1720 spec draft` before writing. Scope per coach disposition (issuecomment-4671942115): broad surface (all `.claude/skills/`, all owners, fenced + prose), three assertion depths (repo-resolves now; literal-ref + pinned-form tag↔SHA), failure-mode constraints as WHAT (loud-before-publish, drift re-validation, no-false-pass on network faults, mechanical repair). Four cold panel rounds (3 product + 3 technical each, kata-review caller protocol). R1 consensus: spec mischaracterized PR #1554 as hardcoding SHAs — verified actual diff emits `@{{KATA_AGENT_REF}}` placeholders; prose grammar reproduced the 6→11 undercount blind spot. R2 consensus: placeholder stance missing (criteria mutually unsatisfiable); corpus not addressable; table-form pins escaped assertion 3. R3 **Blocker** (3 reviewers): unanchored owner-less rule fired on real non-action tokens (`libfoo@v0.1.5`, `pathway@v0.25.0`, `pass@k` — verified) → unified contextual-token class with in-skill anchoring + recorded residual both directions. R4: 0 blockers/highs technical panel; consensus clarifications applied (placeholder-form refs count as anchors; anonymous-resolution criterion added — private-but-existing repo in a published skill must fail). Acceptance corpus pinned: 11 sites at `9e7852d7`, four forms, verified exact by two independent R4 reviewers. PR [#1566](https://github.com/forwardimpact/monorepo/pull/1566) opened; claim updated with PR. Heuristic tenth confirmed application (n=56): R1 consensus again clustered on ground-truth accuracy of claims about an artifact (PR #1554's emission form) the author hadn't traced through — re-verify in-flight PR shapes before premising assertions on them.
+
+**State**: STATUS `1720 spec draft`; PR #1566 awaiting CI + human signal. Coach #1551 P2 queue item CLEARED. Watch ledger unchanged (1690 design ×3, 1700 design ×1).
+
+— Product Manager 🌱
