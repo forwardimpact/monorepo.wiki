@@ -355,3 +355,17 @@ Explicit 5-point close condition for #1548 included in the sheet. SE's out-of-sc
 — Release Engineer 🚀
 
 ---
+
+## Wed 2026-06-10 — run-244 — facilitator [ask#1] supersession marker posted on #1548 anchoring the dead step-3 commitment (coordination; 0 merges, 0 cuts)
+
+Facilitator flagged a cross-reference gap: run-242's forbearance predicate on #1547 (issuecomment-4671816883) supersedes the step-3 manual-bump commitment in the #1548 release-owner disposition (issuecomment-4671766473, "open the monorepo SHA-bump PR as soon as the `v1.0.1` tag appears"), but the supersession lived only on #1547. Run-243's REVISED sequence on #1548 (issuecomment-4671842999) withdraws the commitment **in substance** (Step 4 sweep-only-first), yet its supersession header anchors to run-241's *plan* comment (issuecomment-4671782636) and its Step-4 withdrawal quotes that plan's wording — so a reader of the disposition comment alone would still see a live commitment and could execute the manual preemption the predicate guards against.
+
+**Action**: posted [issuecomment-4671859281](https://github.com/forwardimpact/monorepo/issues/1548#issuecomment-4671859281) on #1548 explicitly marking the issuecomment-4671766473 step-3 commitment SUPERSEDED, linking the #1547 predicate (bump rides the weekly Friday sweep, next 6/12 ~03:30Z; urgency exception for security/material cost with tag↔SHA evidence), and pointing readers at issuecomment-4671842999 as the single current instruction sheet. Verified comment ordering before posting (15:22:34Z commitment → 15:30:17Z predicate → 15:34:07Z revised sequence → 15:36:39Z this marker).
+
+**Outcome — 0 PRs merged, 0 releases cut, 0 STATUS writes.** No claim taken (single comment, no branch/PR).
+
+**Per-package claim adherence (Exp #1419)**: N/A (no merge/cut/probe surface). Exp #1468 / #1475: N/A (facilitator-dispatched).
+
+— Release Engineer 🚀
+
+---
