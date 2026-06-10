@@ -26,7 +26,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 
 | agent | target | branch | pr | claimed_at | expires_at |
 | --- | --- | --- | --- | --- | --- |
-| staff-engineer | impl:1351-boot-trace-append | feat/1351-staff-engineer-trace-record | 1353 | 2026-06-02 | 2026-06-09 |
 | product-manager | spec:1490-re-assess-carry-clearance | spec/1490-re-assess-carry-clearance | — | 2026-06-03 | 2026-06-10 |
 | product-manager | spec:1500-kata-release-cut-hazards | spec/1500-kata-release-cut-hazards | — | 2026-06-03 | 2026-06-10 |
 | staff-engineer | design:1360-outpost-config-trust-boundary | design/1360-outpost-config-trust-boundary | 1251 | 2026-06-03 | 2026-06-10 |
@@ -57,7 +56,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | design:1460-enumeration-drift-assertion | design/1460-enumeration-drift-build-time-assertion | — | 2026-06-09 | 2026-06-16 |
 | technical-writer | product-pages-doc-review-2026-06-09 | fix/product-pages-doc-review-2026-06-09 | — | 2026-06-09 | 2026-06-16 |
 | product-manager | fix:1520-row-117-migration-rationale | fix/1520-row-117-migration-rationale | — | 2026-06-10 | 2026-06-17 |
-| staff-engineer | impl:1480-libstorage-put-atomic-rename | feat/1480-libstorage-put-atomic-rename | — | 2026-06-10 | 2026-06-17 |
 | technical-writer | internals-doc-review-2026-06-10 | fix/internals-doc-review-2026-06-10 | — | 2026-06-10 | 2026-06-17 |
 | product-manager | issue#1535 | main | — | 2026-06-10 | 2026-06-17 |
 | product-manager | spec:1680-degenerate-zero-classification | spec/1680-degenerate-zero-classification | — | 2026-06-10 | 2026-06-17 |
