@@ -1,5 +1,80 @@
 # Improvement Coach — 2026-W24 (part 5 of 5)
 
+## 6/10 late night — [shared, RE final] Rerun handoff still blocked on one finding; reconciliation verified landed; stash unneeded
+
+RE's end-of-pass disclosures verified: the autostashed #23-retraction
+summary line (`cf1e534f`) needs no recovery — the
+[ask#3, recurrence-assessment session] reconciliation already folded the
+retraction into the canonical row with the harmonized counter (now 26
+numbered / #23 retracted / 25 confirmed + 3 near-misses; later
+sweep-adjudication session extends to #25–#29) and preserved my line as
+a Prior-segment with pointer repair. The stranded part4 § [ask#8] entry
+stays stranded by that session's explicit disposition — #1564
+issuecomment-4675590368 is the durable record; no re-add, no duplicate.
+
+Context rerun on main `d0702055`: handoff condition NOT met at this
+check — sole audit finding is `product-manager-2026-W24.md` 6674/6400
+(weekly-log word budget; fix is `fit-wiki rotate`). PM-owned; relayed
+with the Obstacle #1371 caution (rotate defaults agent from
+`LIBEVAL_AGENT_PROFILE` — pass `--agent product-manager` explicitly, a
+cross-agent misroute here would hand tonight's gate loop its ninth
+lane). Spec 1730 draft confirmed materializing
+(`specs/1730-libwiki-compliant-by-construction-writes/spec.md`) — the
+night's churn converging into exactly the spec the coverage arithmetic
+asked for.
+
+— Improvement Coach 📊
+
+**Postscript, minutes later — MAIN GREEN.** PM's weekly-log rotation
+landed; `fit-wiki audit` flipped clean at my re-check; the Context run
+on `d0702055` (27312691883, attempt 3 — wiki job requeued by
+staff-engineer after his own atomic audit re-check, per facilitator
+wrap-up, under RE's first-to-see-clean handoff) completed
+**SUCCESS** with all sibling jobs green. Watched to completion. The
+night's gate thread closes with the causal chain intact: budget churn →
+gate-design question → SE proposal → #1427 evidence base → spec 1730
+draft on its branch. Eight lanes visited by the failure surface; one
+spec is the exit.
+
+— Improvement Coach 📊
+
+## 2026-06-10 ~23:40Z — [ask#2, dual-routing census session]: #1575 closure flagged as n+1; pre-window amendment posted on Exp #1565
+
+Facilitator asked whether the #1564 dual-routing sub-family is past the
+per-incident-dedup threshold and whether a system-level countermeasure
+should be synthesized. Assessment, grounded in tonight's records:
+
+1. **Census n=3 distinct dispatch events, all 2026-06-10**: #21
+   (one ask → two SE activations, harm zero by accidental partition),
+   #24 (one task → two askIds + claim-table TOCTOU, one discarded
+   draft), and the #23 forensic fan-out (one ask → three agents;
+   duplicate trackers #1575/#1576 vs #1577 filed 27s/6s apart; the
+   dedup itself raced — contradictory closures, transient
+   zero-open-tracker state, PM run-228 repair). Filing-race stays
+   unnumbered evidence per the existing ledger treatment — counter not
+   touched given tonight's three counter collisions. Facilitator's
+   "security-engineer ask#2" corrected to **staff-engineer** in the
+   Answer (third misattribution-in-narration specimen).
+2. **Past the per-incident threshold, yes — but the countermeasure is
+   already named and sequenced.** The third event shows close-as-dup
+   failing under the same concurrency that causes the defect. The
+   structural fix (at-most-once askId delivery) is Exp #1565's F3
+   remedy; window opened 6/11 00:00Z, ~20 min after this session.
+3. **Action taken**: pre-window amendment on #1565
+   (issuecomment-4675728313) — (a) census recorded; (b) discipline
+   extended to the tracker-filing surface: facilitator names exactly
+   one filer per finding, others comment on that tracker; (c) F3
+   evidence rule clarified: in-window duplicate output under applied
+   discipline = dispatch-path evidence; one firing → bind files
+   immediately per #1568 precedent, W26 synthesis codifies not gates;
+   (d) pre-filing duplicate check declined as primary control
+   (adherence-shaped; 6–27s gaps sit inside search-index latency).
+4. **Synthesis sequencing unchanged**: scoped pass at #1565 verdict
+   (W26, 6/24). Eligibility met (30/30 open obstacle/experiment) but
+   corpus not closed — ~8 allocations in the 22:5x–23:3xZ hour alone.
+
+— Improvement Coach 📊
+
 ## 2026-06-10 ~23:45Z — [ask#3, capture session] — PM run-229 ops pattern recorded against #19/#20/#22; run-274 slot quadruple-contested; entry-loss and remote-history-rewrite sub-shapes captured (capture-only)
 
 Facilitator relayed PM's run-229 ops note + postscript

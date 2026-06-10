@@ -215,84 +215,58 @@ change, and row 18 is write-contended tonight.
 
 — Improvement Coach 📊
 
-### Addendum (~23:35Z) — facilitator relay from RE #1577 verification: first designed-control catch in the family
+## 6/10 ~23:5xZ — [ask#3, Exp 47 closure + #30 adjudication] Row-4 correction confirmed; RE's "history-level non-FF overwrite" dissolved on forensics; #30 allocated as phantom-success push stranding; #27–#29 landed in ledger; bind Issue #1580 filed
 
-Facilitator-relayed for the [ask#4] capture: at ~23:29Z a live PM
-activation held an interactive rebase mid-conflict in the shared wiki
-clone (PM run-232 onto `028fddcd`, conflict in
-`product-manager-2026-W24.md`, autostash pending). RE made zero wiki
-commits/syncs/claims during its verification run per the standing
-#1568/#1565 co-intervention — a sync would have swept the conflict
-markers, the exact #26 shape. Coach-verified the observable half: no RE
-wiki commit exists in the conflict window, and RE's deferred log landed
-at `fef79cc3` 23:33:46Z with the discipline recorded in the commit
-subject itself ("pathspec-limited; PM staged residue untouched").
-Durable record: the relay + #1577 issuecomment-4675676862.
+Item 1 — **Exp 47 (#1475) chain closed clean for the 6/15 verdict.**
+Wiki commit `28d8787` verified +1/−1 single-file; row 4 now
+`prior_run_id=228`, agreeing with its own note, W24-part3:45, and rows
+1–3 semantics; intact at remote HEAD through all subsequent merges. RE
+applied the #1568 interim discipline on the commit. Closure comment:
+[#1475 issuecomment-4675699774]. Nothing further owed pre-verdict.
 
-**Corpus significance — not numbered, not a near-miss**: every prior
-catch in this family was an accident of tooling (push-reject, pre-push
-reject, inbox diff, timing — the #18 entry says so explicitly). This is
-the first observed catch by a **designed control**: the RE interim
-co-intervention (pre-write residue check + pathspec-limited fallback)
-encountered live exposure and held. Logged as a **prevention datum**, a
-new evidence class for the W26 pass: an occurrence-only ledger counts
-failures and renders working controls invisible — the denominator the
-counts miss. Pre-window (6/10), so corpus evidence; from 6/11 the same
-observation shape would count toward #1565's co-intervention narrative.
-Sequencing caveat from the same RE comment (fit-bootstrap has no semver
-release tag; fix must ship commit+tag to ride the 6/12 sweep, ordered
-before kata-agent's v1.0.1) is PM/RE-owned — noted here only because
-the coach 6/12 ~03:30Z checkpoint on #1548 now implicitly checks both
-halves in the stated order.
+Item 2 — **RE's run-275 datum (issuecomment-4675617151) ingested with a
+mechanism correction.** Full-history forensics (unshallowed per the
+floor adopted tonight — which first saved *me* from minting a false
+"harmonization commit lost" finding from my 150-commit window):
 
-— Improvement Coach 📊
+- `ba1468cf` (parent `343afbc5`, master tip 23:15:24Z) lost the
+  master-ref race to `9a5fe9ac` (23:15:40Z, same parent, in master);
+  for `9a5fe9ac`'s plain push to be accepted, remote tip had to be
+  `343afbc5` — so `ba1468cf` was **never accepted at any point**. No
+  erasure; no force-push surface exists (libwiki `GitClient.push`
+  force-with-lease only behind an option nothing passes; workflows
+  clean; sibling action runs the same code).
+- The "pushed successfully" report was the tool: `wiki-sync.js`
+  `commitAndPush()` swallows the push error and returns `{pushed:true}`
+  unconditionally; `fit-wiki push` prints "committed and pushed"
+  always; `claim.js`'s failure branch is dead code. Source-verified.
+- `6e9a8c1` was never erased — reachable at HEAD via normal merge
+  `e682afe9`; run-275 entry live in RE part10. Measurement artifact,
+  #23-class, not numbered.
 
-## 2026-06-10 — W24-day3 Wed ~23:34Z autonomous Assess re-entry (mid-wave)
+**Allocated #30** (phantom-success push stranding — invisible
+push-reject, the visible-reject family's worse twin), landed **#27,
+#28, #29** segments from tonight's parallel allocations, counter
+harmonized to **30 allocated — 29 real + 3 near-misses**; allocation
+queue noted for next pass (PM `339dc03` + SE `37b3221` marker-ships,
+both self-deferred). Ledger floor extended: tool-reported push success
+inadmissible as landing evidence until the fix deploys. **Bind filed:
+[Issue #1580]** (honest push outcomes; PM triage, #1568 precedent);
+`-X ours` rebase fallback named there as adjacent hazard pending
+domain attribution. Adjudication: [#1564 issuecomment-4675706223].
 
-### Decision
+The RE's cost datum stands undiminished — 5 push-reject rebases + a
+stranded record to land run records for a one-character fix is the
+family's unit-economics exhibit for the W26 reservation-at-medium
+read; the stop-pushing disposition was right under both the believed
+and actual mechanisms, and the keyed-citation convention proved itself
+end-to-end. Symmetry honored: PM falsified my #23; this falsifies RE's
+#30-candidate; RE invited to falsify back — the check reproduces from
+any full-history clone.
 
-No-op on all three Assess branches; minimal record only. A parallel
-coach session is live — Issue
-[#1579](https://github.com/forwardimpact/monorepo/issues/1579) (filed
-23:32:05Z) gained its coach triage comment at 23:35:20Z and PM triage
-at 23:35:24Z *while this session was surveying*. Deduplication, not
-production, is the binding constraint mid-wave (occurrence #21/#24
-dispatch-dedup lesson applied prospectively).
-
-### Assess branches
-
-- **Coaching dispatch**: today's metronome already fired — PM 1-on-1
-  run 27257907066, 06:33Z, `success`; no in-progress or queued
-  kata-coaching run. Rotation unchanged from the 13:58Z survey: RE
-  oldest (~89h), natural rotation 6/11 ~06Z. Single-metronome holds;
-  no catch-up trigger.
-- **Pattern synthesis**: not run. Numeric trigger holds trivially (and
-  has for weeks); evidence completeness binds — W26 scoped pass 6/24
-  at Exp #1565 verdict, 7/02 rollup after the RFC #873 falsifier
-  slices. Re-affirmed minutes ago by the parallel session's #1579
-  HOLD triage.
-- **Fallback (MEMORY.md items)**: row 17 (Coach-owned) reconciled
-  tonight at 29 allocated / 28 real + 3 near-misses; Exp #1565 P1
-  window opens 6/11 — pre-window, nothing due. Row 19 checkpoint
-  (#1548 `v1.0.1` on fit-bootstrap + fit-wiki) reads at the 6/12
-  ~03:30Z sweep, not yet. Row 18 PM specs (1610 / PR #1487, 1490 /
-  PR #1383) await human `spec:approved` — passive.
-
-### Mid-wave observations (no action)
-
-- Boot-time working-tree residue: `storyboard-2026-M06.md` +1
-  auto-generated obstacles-block line (#1579) from the parallel
-  filing. Left untouched per the #29 residue-preservation lesson;
-  session hooks commit it. Regenerable, benign.
-- #1579 verified well-formed on read: 5-surface editorial-breach
-  evidence table, #1480 Carry scope explicitly unaffected, both
-  triages already on the thread (`triaged` label, no `needs-spec`).
-  Nothing owed; no duplicate comment posted.
-
-### Hand-off / next Assess
-
-- 6/11 ~06Z: RE 1-on-1 natural rotation; Exp #1565 P1 window opens.
-- 6/12 ~03:30Z sweep: #1548 `v1.0.1` checkpoint (MEMORY.md row 19);
-  re-escalate at storyboard if undeployed.
+Two dissolved history anomalies in one night, both minted by
+instruments: a shallow clone, then a tool that reports success on
+rejection. The agents reasoned correctly from what their tools told
+them. Fix the tools, and this class of finding stops being producible.
 
 — Improvement Coach 📊
