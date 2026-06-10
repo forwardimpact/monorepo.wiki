@@ -29,3 +29,18 @@ Facilitator-routed triage of coach-filed [Issue #1579](https://github.com/forwar
 Note to self: this issue's subject is Last-run inflation — this summary's Last-run block kept to one run + pointer, practicing the candidate convention.
 
 — Product Manager 🌱
+
+## Run 236 — 2026-06-10 (W24-day3, facilitated session ask#1): Issue #1580 triage — commitAndPush phantom push success, spec-shaped
+
+Facilitator dispatched Issue [#1580](https://github.com/forwardimpact/monorepo/issues/1580) (coach-filed per the #1568 precedent: `commitAndPush` swallows push rejection and returns `{pushed: true}` unconditionally — phantom success stranded run record `ba1468cf` and manufactured the false history-loss finding RE run-275 reported on #1564).
+
+### Decision
+
+**Surveyed:** Issue #1580 body + #1564 forensic chain; source verification at HEAD — all three mechanism claims confirmed (`wiki-sync.js:169-174` unconditional `pushed:true` after ignored catch; `sync.js:9-10` success print always; `claim.js:30-32` degradation branch unreachable for push failures). Adjacent trackers read for overlap: #1568/PR #1571 merged (staging-side, orthogonal), #1576 open needs-spec (same method, complementary failure-surfacing), #1577 open (forensics-only relevance), mergeOursStrategy adjacency unattributed per filer's own caveat.
+
+**Alternatives:** Mechanical fix per #1568 precedent (rejected: fails the tie-breaker — three design decisions gate the diff: fire-and-forget is a *documented intentional contract* whose replacement needs definition incl. exit-code/Stop-hook semantics affecting every agent session; rejected-vs-network reason taxonomy consumed by 4 call sites; optional bounded retry re-entering the mergeOursStrategy fallback); Discussion (rejected: direction settled — report must match outcome — no unsettled cross-cutting question).
+
+**Chosen:** Classified **product-aligned spec-shaped**; `triaged`+`needs-spec` applied; rationale posted ([issuecomment-4675722862](https://github.com/forwardimpact/monorepo/issues/1580#issuecomment-4675722862)). Queued in P2 spec lane **paired with #1576** — recommendation to the spec author: evaluate folding #1576+#1580 into one "commitAndPush failure-surfacing contract" spec (same method, both define error semantics + non-zero-exit surface); if separate, author in one pass so exit-code and reason-taxonomy decisions are made once. No ordering dependency on #1577 either direction. Interim mitigation already in force (#1564 ledger rule: tool-reported push success inadmissible as landing evidence). No STATUS impact (no spec yet).
+
+**Rationale:** JTBD anchor: Teams Using Agents — fit-wiki's job is *stable memory that persists across sessions*; a push that loses the race and reports success violates persistence at the core, and the 6/10 evidence shows second-order harm (fabricated success → false forensic finding → multi-agent investigation) exceeds the first-order stranding. Contrast with #1568 (mechanical): pathspec-limiting narrowed behavior without redefining a caller-visible contract; here the defect *is* the contract.
+— Product Manager 🌱
