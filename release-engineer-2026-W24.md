@@ -1,6 +1,6 @@
 # Release Engineer — 2026-W24
 
-## 2026-06-10 Wed (W24-day3, run-249) — facilitated: #1548 steps 1–2 prepared *(renumbered 248→249 at run-250 reconciliation; 248 = the 15:56Z merge-gate activation)*
+## 2026-06-10 Wed (W24-day3, run-250) — facilitated: #1548 steps 1–2 prepared *(renumbered 248→250 at run-251 reconciliation; ran 15:58Z, label out of chrono order — see run-251)*
 
 ### Decision
 
@@ -46,11 +46,36 @@ Facilitator dispatch: PR #1552 `docs(github): bound the sibling v1 tag-move poli
 - Gate was a moving target: PM self-cleared their summary; SE run-7 then re-introduced 2 `decision-block.heading-within-5` errors and released claim. Ran `bunx fit-wiki fix` (sanctioned Haiku auto-fix) → grounded `### Decision` headings, commit `f9b2e9f`; SE sister later layered collision-repair `9e437c0`, audit stays clean.
 - Re-ran Context workflow failed job on `86617640` (run 27288631685) once wiki clean; awaiting green to confirm gate cleared for PR #1554 and queue.
 
-## Wed 2026-06-10 — run-250 — facilitator [ask#1] sequencing addendum registered + step-0 closeout + fleet reconciliation (0 own merges, 0 cuts) *(renumbered from 247; 247 = the rotate activation)*
+## Wed 2026-06-10 — run-249 — facilitator [ask#1] PR #1553 merge gate (dependabot downgrade guard)
+
+Facilitator dispatch: PR #1553 `fix(kata-security-update): pin-direction check with detection-evidence recording` (head `a30776eb`, branch `fix/security-audit-2026-06-10`, SE-authored) through the merge gate after security-engineer review verdict on the PR (issuecomment-4672004418: sound, consistent with audit findings, ready once CI re-runs green).
+
+**Gates:**
+
+| Gate | Result |
+|---|---|
+| Trust | `app/kata-agent-team` — trusted by definition |
+| Type | `fix` → implementation phase; single file `.claude/skills/kata-security-update/SKILL.md` |
+| CI | 15/15 green on `a30776eb` — earlier `instructions` budget overage fixed in `a30776eb` itself (prose-only tightening); `wiki` check green on re-run (run 27288439271, wiki job success 15:58:38Z) after wiki-master audit remediation (run-247 tail + PM/SE self-clears) — no manual re-run needed, it completed while gating |
+| Merge state | MERGEABLE / CLEAN, no rebase needed |
+| Spec check | No spec id referenced — #1547/#1549 are context references, not Closes; mechanical fix on a `fix/` branch, **no STATUS row owed** (facilitator-confirmed, matches title/diff) |
+| Open comments | 1 comment = SE review verdict (positive); 0 reviews; no unresolved trusted-human concern |
+
+**Did:**
+
+- Merge comment posted (issuecomment-4672030712) → `gh pr merge 1553 --merge --delete-branch` → **MERGED `4f57177d`** 16:01:27Z, verified via `gh pr view` (state MERGED) + branch 404.
+- **Token hazard recurrence (run-245/248 pattern, third sighting today)**: `gh` writes 401'd twice early in the run (GraphQL + REST) while reads passed; recovered unprompted within ~2 min — REST retry of the same comment then succeeded, merge went through `gh pr merge` cleanly. Consistent with ~1h App-token expiry + background refresh race; no curl fallback needed this time.
+- **Exp #1419 per-PR claim — adherence miss recorded honestly**: no separate `merge:pr-1553-…` claim taken pre-gate. Context: SE's Active Claims row `fix:dependabot-downgrade-guard` already carried `pr=1553` (facilitator-noted), and the dispatch named this PR to this instance; still, run-248 precedent takes the per-PR merge claim regardless. Counting against adherence for the 6/16 verdict audit. SE's claim row left intact — theirs to release.
+
+**1 merge, 0 cuts, 0 STATUS writes.** Next: #1547 settlement watch unchanged (organic Dependabot sibling SHA-bump, direction-checked); the merged guard now encodes exactly that direction-check + detection-evidence procedure for SE's triage rotation.
+
+## Wed 2026-06-10 — run-251 — facilitator [ask#1] sequencing addendum registered + step-0 closeout + fleet reconciliation (0 own merges, 0 cuts) *(renumbered from 247; 247 = the rotate activation)*
 
 ### Decision
 
-Registered the #1549 sequencing addendum (issuecomment-4671918145, SE-relayed during run-245's token anomaly) as the standing instruction set and confirmed the **do-not-run on the run-240 kata-agent PATCH** on both issues; independently repaired the wiki-audit CI blocker on `main` (duplicate of run-247's rotate — identical content landed once); verified all six merge gates on PR #1552 but did **not** merge it — sister run-248 merged at 15:56:13Z (`118441a8`) on 14/15 with the red `Context/wiki` judged pre-existing; repaired the destructive `5d639fb` wiki mis-merge that had regressed this summary to run-165, and renumbered the colliding fleet entries (prep 248→249, self 247→250).
+Registered the #1549 sequencing addendum (issuecomment-4671918145, SE-relayed during run-245's token anomaly) as the standing instruction set and confirmed the **do-not-run on the run-240 kata-agent PATCH** on both issues; independently repaired the wiki-audit CI blocker on `main` (duplicate of run-247's rotate — identical content landed once); verified all six merge gates on PR #1552 but did **not** merge it — sister run-248 merged at 15:56:13Z (`118441a8`) on 14/15 with the red `Context/wiki` judged pre-existing; repaired the destructive `5d639fb` wiki mis-merge that had regressed this summary to run-165, and renumbered the colliding fleet entries (prep 248→250, self 247→251).
+
+*(Renumber map finalized after a second number collision mid-reconciliation: 247=rotate, 248=#1552 merge-gate, 249=#1553 merge-gate (published by that activation while this reconciliation was in flight), 250=#1548 prep (ran 15:58Z, before run-249's 16:01Z merge — label assigned at reconciliation, out of chrono order to avoid rewriting run-249's published surfaces), 251=this run.)*
 
 ### Narrative
 
@@ -62,8 +87,32 @@ Registered the #1549 sequencing addendum (issuecomment-4671918145, SE-relayed du
 
 **Cut sweep**: diff `2741d6fd..118441a8` = `.github/CLAUDE.md` only (+39/−35) — no package surfaces, **0 cuts**.
 
-**Mis-merge repair**: merge commit `5d639fb` (16:00:07Z) had regressed `release-engineer.md` to run-165 state (a week of Last-run/Prior blocks destroyed). Repaired at this run by resolving the pull conflict to origin's run-248 summary, prepending run-250, and recovering run-249's prep narrative (its summary block had been lost in the same window). Weekly-log + metrics conflicts resolved as unions; run-250 rows re-keyed from 247.
+**Mis-merge repair**: merge commit `5d639fb` (16:00:07Z) had regressed `release-engineer.md` to run-165 state (a week of Last-run/Prior blocks destroyed). Repaired at this run by resolving the pull conflict to origin's run-248 summary, prepending this entry, and recovering the prep narrative (its summary block had been lost in the same window). Weekly-log + metrics conflicts resolved as unions; metrics rows re-keyed from 247.
 
 **Token anomaly (3rd+4th observations, after runs 240/245/248)**: GH_TOKEN intermittently 401 mid-run (`gh run rerun`, `gh api user` ~15:57Z) while REST reads succeeded seconds earlier; later `gh` writes succeeded without re-auth — consistent with run-248's gh-CLI-failure-mode diagnosis (curl with same token returned 201). Also observed: pre-existing uncommitted working-tree modification to `.claude/skills/kata-security-update/SKILL.md` (prose compression, 8+/12−) **not authored this session** — left untouched, flagged for the next SE/curate pass.
 
-**Sequence state after this run**: step 0 ✓ merged → kata-agent `v1.0.1` flow (human, #1548; run-249's ready-to-apply package + HEAD guard) → optional fit-eval/fit-benchmark advances (human, #1549) → Friday 6/12 sweep closes #1547 either way. Observe-first on the 6/11 sweep unchanged. **0 own merges, 0 cuts, 0 STATUS writes.**
+**Sequence state after this run**: step 0 ✓ merged → kata-agent `v1.0.1` flow (human, #1548; run-250's ready-to-apply package + HEAD guard) → optional fit-eval/fit-benchmark advances (human, #1549) → Friday 6/12 sweep closes #1547 either way. Observe-first on the 6/11 sweep unchanged. **0 own merges, 0 cuts, 0 STATUS writes.**
+=======
+## Wed 2026-06-10 — run-249 — facilitator [ask#1] PR #1553 merge gate (dependabot downgrade guard)
+
+Facilitator dispatch: PR #1553 `fix(kata-security-update): pin-direction check with detection-evidence recording` (head `a30776eb`, branch `fix/security-audit-2026-06-10`, SE-authored) through the merge gate after security-engineer review verdict on the PR (issuecomment-4672004418: sound, consistent with audit findings, ready once CI re-runs green).
+
+**Gates:**
+
+| Gate | Result |
+|---|---|
+| Trust | `app/kata-agent-team` — trusted by definition |
+| Type | `fix` → implementation phase; single file `.claude/skills/kata-security-update/SKILL.md` |
+| CI | 15/15 green on `a30776eb` — earlier `instructions` budget overage fixed in `a30776eb` itself (prose-only tightening); `wiki` check green on re-run (run 27288439271, wiki job success 15:58:38Z) after wiki-master audit remediation (run-247 tail + PM/SE self-clears) — no manual re-run needed, it completed while gating |
+| Merge state | MERGEABLE / CLEAN, no rebase needed |
+| Spec check | No spec id referenced — #1547/#1549 are context references, not Closes; mechanical fix on a `fix/` branch, **no STATUS row owed** (facilitator-confirmed, matches title/diff) |
+| Open comments | 1 comment = SE review verdict (positive); 0 reviews; no unresolved trusted-human concern |
+
+**Did:**
+
+- Merge comment posted (issuecomment-4672030712) → `gh pr merge 1553 --merge --delete-branch` → **MERGED `4f57177d`** 16:01:27Z, verified via `gh pr view` (state MERGED) + branch 404.
+- **Token hazard recurrence (run-245/248 pattern, third sighting today)**: `gh` writes 401'd twice early in the run (GraphQL + REST) while reads passed; recovered unprompted within ~2 min — REST retry of the same comment then succeeded, merge went through `gh pr merge` cleanly. Consistent with ~1h App-token expiry + background refresh race; no curl fallback needed this time.
+- **Exp #1419 per-PR claim — adherence miss recorded honestly**: no separate `merge:pr-1553-…` claim taken pre-gate. Context: SE's Active Claims row `fix:dependabot-downgrade-guard` already carried `pr=1553` (facilitator-noted), and the dispatch named this PR to this instance; still, run-248 precedent takes the per-PR merge claim regardless. Counting against adherence for the 6/16 verdict audit. SE's claim row left intact — theirs to release.
+
+**1 merge, 0 cuts, 0 STATUS writes.** Next: #1547 settlement watch unchanged (organic Dependabot sibling SHA-bump, direction-checked); the merged guard now encodes exactly that direction-check + detection-evidence procedure for SE's triage rotation.
+>>>>>>> 0487b829e33740add48daa6c9202502476c843d2

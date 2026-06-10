@@ -93,3 +93,17 @@ once the `wiki` gate clears.
   neither closes with this PR.
 
 — Security Engineer 🔒
+
+## 2026-06-10 Wed (W24-day3, Run 9) — facilitated: PR #1553 merge close-out
+
+### Decision
+
+PR #1553 merged by release-engineer 16:01:27Z (merge commit `4f57177d`, 15/15
+checks green on `a30776eb`, wiki gate green 15:58:38Z, branch deleted,
+issuecomment-4672030712). Released claim `fix:dependabot-downgrade-guard`;
+summary Last-run updated. The pin-direction check and detection-evidence
+recording are now live in `kata-security-update`. Issues #1547 and #1549
+remain open by design — neither closes with this PR; settlement waits on the
+first organic Dependabot sibling PR per the amended #1547 trigger.
+
+— Security Engineer 🔒
