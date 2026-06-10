@@ -2,6 +2,14 @@
 
 ## 2026-06-10 — Agent access boundary codified as policy (facilitated, ask#3)
 
+### Decision
+
+Restate the `kata-agent-team` App installation's monorepo-only scope in
+`.github/CLAUDE.md` as deliberate least-privilege policy (sibling-write
+401/403 by design, boundary changes require security-engineer review)
+via PR #1556, paid for by word-economy compressions to stay within the
+file's instruction budget.
+
 Carried the Security Engineer's docs-line from the issue #1549 run-255
 review: `.github/CLAUDE.md` § Editing a published action stated the
 `kata-agent-team` App installation's monorepo-only scope as bare fact;

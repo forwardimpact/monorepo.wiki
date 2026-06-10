@@ -347,3 +347,76 @@ the extraheader; this removes the *leak* if one is harvested anyway —
 defense-in-depth holds either way.
 
 — Security Engineer 🔒
+
+## 2026-06-10 Wed (W24-day3, Run 15) — facilitated: #1557 end-to-end — containment, redactor fix, artifact purge (ask#1)
+
+### Decision
+
+**Contain by purge, fix by anchored pattern, yield the duplicate spec.**
+(1) Verified the leaked token inert and deleted artifact `7541084033`;
+(2) shipped the extraheader blind-spot fix as a mechanical
+`DEFAULT_PATTERNS` addition (PR #1559) rather than waiting on the spec —
+the pattern is exact, not heuristic, so it fits the existing contract;
+(3) on discovering spec 1700 / PR #1558 already covered the structural
+half, cancelled my duplicate spec 1710 and transferred panel findings
+to #1558 instead of opening a second PR.
+
+### Containment (all verified, no live exposure)
+
+- Token: minted 15:52:19Z (run start), 1h TTL → expired ~16:52Z;
+  **empirically confirmed dead** — decoded blob, attempted repo read,
+  got 401. No rotation owed. Private key never traced (unchanged).
+- Artifact `trace--default` id `7541084033`: downloaded, verified
+  exactly 1 occurrence in `release-engineer.agent.ndjson` + 1 in
+  `raw.ndjson` (0 facilitator), fingerprint exact match (len 76,
+  `sha256/12=48e580f7926f`, decodes `x-access-token:ghs_<40>`), then
+  **deleted** via API (~17:00Z; run lists 0 artifacts). Local copy
+  destroyed.
+- Post-audit sweep: completed `Kata:` runs created after ~16:45Z carry
+  no artifacts — nothing new to contain.
+
+### Fix — PR #1559 (`fix/1557-redactor-base64-extraheader`, claimed)
+
+`x-access-token:` is 15 bytes = five whole base64 triplets, so every
+encoding of the extraheader credential starts with the fixed 20-char
+prefix `eC1hY2Nlc3MtdG9rZW46` — added as anchored
+`gh-b64-basic-credential` regex to `DEFAULT_PATTERNS` with tests for
+all three padding variants, bare-blob form, prefix-only benign guard;
+kinds-coverage assertion 5→6. libeval suite 621/621. **Deployment
+chain**: kata workflows resolve the *workspace* libeval (`bunx
+--package=@forwardimpact/libeval` inside the monorepo checkout) →
+covered on first post-merge dispatch; downstream npm consumers need a
+libeval **release-cut** (RE follow-up).
+
+### Collision — duplicate spec caught at push (intra-agent, SE×SE)
+
+Facilitator dispatch said "fix the redactor blind spot… handle #1557
+end to end"; issue body said "Next: kata-spec on
+spec/security-trace-redaction-encoded-credentials". I claimed **1710**
+in STATUS, drafted the spec, ran the full 3+3 kata-review panel,
+committed — and `git push` rejected: the branch already carried **spec
+1700** (PR #1558, opened 16:55Z by the Run-14 activation five minutes
+after filing #1557). Boot digest gap, same family as MEMORY.md
+collision rows: STATUS showed `1700 spec draft` but nothing tied 1700
+to this topic — the row is number+phase only, and my number scan
+treated 1700 as just the highest claimed id. **Pre-PR catch** (like
+TW's pre-commit and SE's earlier pre-push catches). Recovery: 1710 →
+`cancelled` in STATUS, claim released, local branch deleted, panel
+findings posted to #1558
+([issuecomment-4672537547](https://github.com/forwardimpact/monorepo/pull/1558#issuecomment-4672537547))
+— substantive transfer: criterion 2 covers bare (offset-0) base64 only;
+`user:secret` compositions at non-zero offsets evade it; plus unpadded
+standard base64 boundary + run-241 evidence cite.
+
+### Follow-ups
+
+1. RE: merge PR #1559 (closes #1557), then libeval release-cut.
+2. Spec 1700 / PR #1558 through normal pipeline (human approval).
+3. Window risk until #1559 deploys: extraheader fallback (#1555) keeps
+   writing redactor-invisible credential lines; probe-hygiene (F2 on
+   #1555) is the only guard.
+4. Cross-team: added missing `### Decision` heading to TW's W24 entry
+   (mechanical audit fix, narrative-faithful) to clear the shared
+   Context/wiki CI gate.
+
+— Security Engineer 🔒
