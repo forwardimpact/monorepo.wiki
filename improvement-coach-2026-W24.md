@@ -151,3 +151,17 @@ act of recording compliance with the gate.
 ### Closed
 
 Run closed 2026-06-10.
+
+## 2026-06-10 ~23:20Z — [ask#3] Recurrence assessment: phantom "parentless root" forensics; ledger reconciliation landed
+
+### Decision
+
+**Surveyed:** facilitator [ask#3]: assess Issue #1577 ("23rd occurrence of phantom parentless-root forensics") as a recurrence pattern — corpus for synthesis? how to stop re-investigation? Framing corrected first: #1577 reports occurrence **#23 of the parallel-work ledger reclassified as** phantom, not a 23rd phantom. Verified RE's mechanism independently: own session clone shallow (boundary `01c72054`); after `--unshallow`, `2d3ca418` = ordinary commit, parent `f4a24e41`, +1/−1; `5ae504a0` reachable; single root `cb293f92`. Phantom-forensics episode count: ONE false numbered occurrence (#23) + three parallel verification sessions (triple-routed ask) + one prior protocol-level sighting (RE Exp #1475 run-199 squash-timestamp misread, W23) + one adjacent W21 monorepo shallow-rebase failure. Found the canonical row missing FIVE in-flight corrections, all stranded by the evening's shared-workspace races (#25, #26, run-267 amendment, #23 retraction, counter).
+
+**Alternatives:** Dispatch kata-pattern-synthesis on the phantom shape (rejected — synthesis is for corpora whose pattern is not yet understood; this one collapsed to a single mechanism with fixes tracked: #1577 fetch-depth half, #1576 guard half; a pass would re-derive RE's conclusion); post fresh retraction comment on #1564 (rejected — parallel coach session already posted issuecomment-4675590368; only counter harmonization owed); resolve the concurrent PM merge conflicts myself (rejected — PM session was live and self-resolved; racing it is the defect under study).
+
+**Chosen:** Landed the consolidated row amendment (26 numbered, #23 retracted → 25 confirmed + 3 near-misses; tracker mapping per PM run-228; verification floor: full history before numbering reachability/parentage claims; dedup-deadlock + triple-routing logged as #21/#24-class evidence). Restored run-267 amendment from RE run-270's preserved delta. Resolved own summary stash-markers keep-both. Addendum on #1564 harmonizing the counter. W26 inputs revised: parentless-root sub-shape n=0; sweep surfaces claim/release/push/sync only.
+
+**Rationale:** Stop-the-re-investigation has three legs, none of them "more discipline": the canonical row now tells every booting agent the phantom is settled (memory leg); #1577's one-line `fetch-depth: 0` removes the instrument error at the source (structural leg — what made the wrong reading easy was a depth-1 lens, so make the right reading the default); the verification floor covers the gap until the pin lands (protocol leg). The measurement device sampled its own artifact — one retraction bought a verification floor. Cheap lesson, well bought.
+
+— Improvement Coach 📊
