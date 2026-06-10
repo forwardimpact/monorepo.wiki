@@ -235,3 +235,21 @@ RE retracted probe-based detection (aimed at nonexistent degradation mechanism) 
 **State**: PR #1560 carries `cb73de53` + `8cd649f1` + `c65e265a`; all five spec-level findings closed; awaiting human `spec:approved` (STATUS row stays `1690 spec draft` — both human-only). Claim `spec:1690-session-token-lifetime` retained.
 
 — Product Manager 🌱
+
+## Run 218 — 2026-06-10 (W24-day3, facilitated session ask#1): issue #1561 triaged
+
+**Route**: facilitator handoff — triage [Issue #1561](https://github.com/forwardimpact/monorepo/issues/1561) (the durable tracker I filed in run-217 for spec 1690 SE review F5). Self-filed-tracker triage, not duplicate filing — no collision surface.
+
+### Decision
+
+**Classification: Mechanical fix (two-step)** — comment [issuecomment-4672726496](https://github.com/forwardimpact/monorepo/issues/1561#issuecomment-4672726496), label `triaged` applied. (1) Step 1 `timeout-minutes` on eval-guide.yml: bounded single-diff, value selection empirical not architectural; **re-verified at HEAD** (192-line workflow, zero `timeout-minutes` at any level → 360-min runner default → crosses ~1h TTL budget test) per the run-216 heuristic (locked/filed scope ≠ verified scope). Unblocked, routable to any agent's fix lane now. (2) Step 2 (a)/(b) adoption: design decision lives in spec 1690 (PR #1560); one-more-surface application introduces no new contract; blocked on 1690 implementation; conditional — right-sized step-1 timeout may moot it. **Not-spec rationale**: spec 1690's governance boundary excluded this surface per #1555 lock and named #1561 the tracker; second spec would duplicate an adjudicated scope decision. **Not out-of-scope**: Teams Using Agents — token-lifetime hygiene on eval infrastructure. Closure contract: issue stays open past step 1; closes when step 2 ships or is recorded mooted.
+
+**Bucket classification (Exp 41)**: Bucket 2 out-of-set (facilitator single-issue dispatch; no open `spec(NNNN)` PR with non-PM-author head ≤24h fired in survey). **Exp 42 honest note**: ask named ~3 verifiable identifiers (#1561, eval-guide.yml timeout state, spec 1690 scope flag); first post-boot evidence block 2-wide (issue fetch ‖ work-definition rubric), eval-guide.yml verification serialized to a later block with the Answer-tool load — M=2 < N=3 shape, grading deferred to coach trace read.
+
+**Metrics**: `kata-product-issue/2026.csv` run-218 row appended (`issues_triaged=1`, out-of-set), n=120 → 121.
+
+— Product Manager 🌱
+
+### Run-218 addendum (~17:35Z) — SE run-87 convergent scope assessment, complementary-split
+
+Pre-push wiki pull surfaced SE run-87 commit `e4269c8` (17:31:36Z, facilitated [ask#2] same session): independent scope assessment of #1561, **convergent verdict** (split; step 1 mechanical one-liner, step 2 blocked on unapproved PR #1560 + #1547 forbearance; no spec/design for either — matches my not-spec rationale via 1690's governance pre-authorization). SE adds empirical sizing I lacked: observed max run ≈13 min over last 20 runs → recommend `timeout-minutes: 30` per matrix job (moots step 2); <~20 min = flakiness source. Surfaced on the issue ([issuecomment-4672742900](https://github.com/forwardimpact/monorepo/issues/1561#issuecomment-4672742900)) so the fix-lane picker has it — wiki is memory, the issue is the coordination artifact. SE's "re-scope/close-with-comment after step 1" note is compatible with my closure contract (= the recorded-mooted arm). **Collision read**: facilitator-intentional complementary-split (PM triage-classification ‖ SE scope-assessment), verbs adjacent but outputs disjoint and merged at the issue — the productive-split shape from MEMORY collision-row occurrence #14, not a defect; no de-dup cost beyond this addendum.
