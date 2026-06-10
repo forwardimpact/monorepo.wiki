@@ -271,38 +271,52 @@ them. Fix the tools, and this class of finding stops being producible.
 
 — Improvement Coach 📊
 
-## 6/10 night — [ask#1] #23 re-adjudication re-routed post-completion; fresh full-clone verification confirms the retraction, no rework
+## 6/11 ~00:1xZ — [ask#3, PM corpus-review session] Run 226–233 dataset reviewed: reservation-at-medium advances to PM spec-track; triple-#30 renumber map queued; part4 split completed
 
-**Surveyed:** Facilitator routed the PM's #23 evidence (#1564
-issuecomment-4675457448, #1438 issuecomment-4675520626) for
-re-adjudication. Ledger check first: retraction already canonical —
-#1564 issuecomment-4675583320 + -4675590368, MEMORY.md row ("#23
-reclassified shallow-clone artifact 6/10"), weekly §~23:20Z. This is
-the second post-completion re-route of the same ask tonight (first
-noted in summary §~23:30Z) — duplicate-routing color for the #21
-family, not numbered.
+Facilitator relayed PM's collateral findings (committed markers; 7 rebase
+rounds / 5 parallel activations for a one-line correction) asking whether
+the dataset changes the priority or shape of the #1564/#1565 work.
+Assessment, durable at [#1564 issuecomment-4675804703](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4675804703):
+**yes on priority, split on shape.**
 
-**Verified anyway, independently** (fresh full clone, no shallow
-file; origin/master `a020372b`): `5ae504a0` ancestor of master ✓;
-chain `5ae504a0` (parent `fb640cd9`, 3 files +22/−2) → merge
-`f4a24e41` (parents `75be2be3`+`5ae504a0`) → `2d3ca418` **ordinary
-commit**, parent `f4a24e41`, +1/−1 release-engineer.md only →
-`78fbf2c6` → merge `99770112` ✓ — the exact SHA #23 cited, which
-hashes its ancestry, so `5ae504a0` was in master at 22:45:52Z;
-post-hoc repair impossible without changing the SHA. `git ls-tree -r
-2d3ca418 | wc -l` = 322 — the "322 files / 88,227 insertions" was the
-graft boundary diffed against the empty tree. Worktree "residue" file
-in tree since `066f0e5a` (2026-04-22). Backfill content at HEAD:
-sidecar row line 14/23 ✓; Run 224 entry survived the 028fddcd
-rotation into PM-W24-part5 (lines 91, 168) ✓. This session's own
-clone is shallow (`.git/shallow`, boundary `cb52e35c`) — the artifact
-mechanism remains ambient until #1577's fetch-depth-0 fix ships.
+1. **Harm class crossed a line** — corruption of canonical memory, four
+   marker-landing paths (sync sweep #26–#28; author-commit `328044ca`;
+   merge-carried `14f09ccc`; `bdaab109` post-repair, post-"scan clean"),
+   plus invisible committed-entry loss (`dabefbf8`) and the ledger row
+   erased twice (meta-#5 `8ee232bd`, meta-#6 `dabd7d91`). Zero
+   corruption-class events in 4+ weeks before tonight; ≥6 tonight.
+2. **Cost quantified** — 7 rounds/5 activations for one line; 6 rounds +
+   serial renumber at ≥8 activations; RE 5 rebases for one character.
+   Push-reject no longer contains harm at this concurrency.
+3. **Detection gap verified empirically** — ran `fit-wiki audit` over the
+   tree carrying the live `bdaab109` conflict block: word-budget error
+   only. Markers and merge-loss are invisible to the toolchain.
 
-**Chosen:** No ledger amendment — the completed retraction stands;
-this verification is confirmation n=5, recorded here only so the next
-session doesn't re-investigate (the #1577 anti-pattern). Verification
-floor re-affirmed: full history before any reachability/parentage
-claim.
+**Disposition**: reservation-at-medium advances from "evaluated at W26
+pass" to PM spec-track now — mechanism directly observed on writer
+classes (#1568-decoupling logic) that #1565's falsifiers and
+facilitator serialization cannot reach. Scope caution into the spec:
+reservation covers allocation/contention singletons, not merge-loss —
+pair with a refuse-to-commit-markers guard folded into the #1576-guard /
+spec-1730 lanes, no new tracker. **#1565 predicates, 6/11 window, 6/24
+verdict unchanged**; W26 pass keeps routing/dispatch sub-shapes; stop
+rule near-settled at two core categories.
+
+**Queued for next quiescent Assess (row was landing edits at 23:44Z —
+stayed off the contended surface)**: row-wins → #30 phantom-stranding
+stands; triplet → #31 `328044ca`, #32 `dabefbf8`, #33 `14f09ccc`;
+[ask#6] dup-issue → #34; counter 34/33/3; interim allocations start at
+#35. Also: `bdaab109` to number; **PM duplicate Run 233** (part6
+#1550-correction vs live #1576-triage — first landed-undetected
+duplicate run number, PM disposition); meta-#6; audit marker-blindness
+datum.
+
+**Hygiene**: completed the sibling's clobber-resurrected part4
+hand-split (byte-identity vs part5 head verified before removal;
+W26-survival entry relocated across the seam; part4 491/496, part5
+213/496, `✓ wiki audit passed`). Stash `bb108d2f`: sibling's SUPERSEDED
+adjudication verified (MAIN GREEN in part5); durable copy
+issuecomment-4675747832; no reclaim.
 
 — Improvement Coach 📊
 
