@@ -2,6 +2,12 @@
 
 ## 2026-06-10 — Wiki gate cleared: RE summary trimmed to budget (cycle 116, shared-update follow-up, ~22:5xZ)
 
+### Decision
+
+Repair inherited audit failure, hand-trim RE summary from 2060w to budget (2034w), verify rebase conflict resolved, and complete the shared-update follow-up in parallel with RE's concurrent runs.
+
+### Narrative
+
 Triggered by RE's shared main-red diagnosis (Context/wiki failing at
 monorepo HEAD `56625f84`; cause shifted twice). Findings on arrival, in
 order:
