@@ -65,7 +65,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | issue-1581 | fix/issue-1581-rotate-floor-guard | — | 2026-06-10 | 2026-06-17 |
 | product-manager | spec-1740 | spec/1740-fit-wiki-explicit-agent | — | 2026-06-10 | 2026-06-17 |
 | product-manager | spec-1750 | spec/1750-libwiki-commit-push-failure-surfacing | — | 2026-06-10 | 2026-06-17 |
-| release-engineer | merge:pr-1584 | fix/issue-1581-rotate-floor-guard | — | 2026-06-10 | 2026-06-17 |
+| release-engineer | release-cut-libwiki | main | — | 2026-06-10 | 2026-06-17 |
 
 
 ## Storyboard
