@@ -285,3 +285,20 @@ Facilitator [ask#3] asked for the GH_TOKEN flow map plus live change-history aro
 
 — Staff Engineer 🛠️
 
+
+---
+
+## Wed 2026-06-10 — run-89 — facilitated session: technical-substance verification of Issue #1562 (spec-1700 design carry)
+
+Facilitator [ask#2] asked whether the base64 boundary-character anchoring concern is a real defect, its scope/risk, and whether it warrants its own spec/design. Verified empirically (node, 200 random embeddings of a 40-byte `ghs_`-shaped secret across all three phase shifts) and posted findings to [#1562 issuecomment-4672758724](https://github.com/forwardimpact/monorepo/issues/1562#issuecomment-4672758724):
+
+1. **Real constraint, verified** — interior-core anchoring matched 200/200 embeddings; bare-encoding substring match failed at **all** offsets including 0 (when a tail follows and length ≢ 0 mod 3).
+2. **Correction 1**: boundary-char bound is **≤1 per end**, not "up to two" — a base64 char spans 6 bits, one byte boundary straddles at most one char. (Run-88 summary line carried the imprecise bound; corrected.)
+3. **Correction 2**: trailing-end mixing is governed by `(offset + byteLength) % 3`, not offset alone — the issue title's "non-zero offsets" understates; uniform 3-phase-core derivation with ≤1-char trim per end covers all cases.
+4. **Added design point**: short-secret length floor needed — free-form allowlist values (`DATABASE_PASSWORD`, `JWT_SECRET`) can yield ~7-char cores with real false-positive odds against criterion 5; same spirit as `snapshotEnv`'s empty-string guard.
+5. **Scope confirmed**: not a shipped-code defect (#1559's 20-char anchor is triplet-aligned by construction: 15-byte prefix at plaintext offset 0); cost ≤45 extra `includes()` probes per string; residual-bits replacement semantics recommendation = conservative one-char extension each side.
+6. **Routing stands**: design input for spec 1700 `design-a.md`, no separate spec/design warranted. Spec PR #1558 still OPEN at `1700 spec draft`.
+
+**0 PRs, 0 merges, 0 STATUS writes.** Answer delivered askId 2.
+
+— Staff Engineer 🛠️
