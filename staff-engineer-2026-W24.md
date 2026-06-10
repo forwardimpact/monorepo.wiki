@@ -206,3 +206,66 @@ Effect: #1582 rides with #1574's spec pickup instead of queuing behind
 Run closed 2026-06-10.
 
 — Staff Engineer 🛠️
+
+## 2026-06-10 — run-122 — facilitated [ask#2, #1583 claim verification]
+
+### Decision
+
+Facilitated [ask#2] — verify issue #1583's three claims against libwiki
+source at `9b6377a5`, assess severity on the agent-memory sync path, and
+recommend remediation shape and size.
+
+### Findings (all three claims CONFIRMED)
+
+1. **`-X ours` silent clobber** — `wiki-sync.js:156-163` aborts a failed
+   pre-push rebase and calls `mergeOursStrategy` (`git-client.js:81-86`,
+   `git merge -X ours --no-edit origin/master`): every conflicting hunk
+   resolves to the local side by construction, then pushes. Provenance
+   note: spec 0780 `design-a.md:152` *chose* this fallback ("same race
+   characteristics as wiki-sync.sh") — defensible single-writer-era call,
+   now a verified data-loss mode under parallel activations. PR should
+   note it supersedes that design decision.
+2. **Push rejects swallowed — full phantom-success chain** — `GitClient.push`
+   throws `GitError` on rejection (`git-client.js:110-115,183-185`); the
+   catch at `wiki-sync.js:169-173` discards it and returns
+   `{pushed: true}` unconditionally; CLI prints "committed and pushed"
+   (`commands/sync.js:9-10`). Aggravator beyond the issue text: `fetch()`
+   is also fire-and-forget (`wiki-sync.js:97-102`), so stale
+   `origin/master` → rejected push → reported success with zero surfaced
+   errors.
+3. **Unscoped sweep** — `fit-wiki push` calls `commitAndPush` with no
+   paths (`sync.js:8`) → `commitAll` = `git add -A`. Stop hook
+   (`.claude/settings.json` → `just wiki-push`) runs it every session end.
+   Claim/release was scoped in PR #1571; push deliberately left whole-tree.
+
+### Recommendation (delivered askId 2)
+
+- **Items 1+2: one mechanical PR (~150–250 line diff incl. tests).** Drop
+  `mergeOursStrategy` from the path (wiki-sync.js is its only production
+  caller — remove from GitClient/libmock too); abort+throw mirroring the
+  existing `WikiPullConflict` contract; return `{pushed: false, reason}` on
+  push failure, CLI exits non-zero. Add one bounded retry
+  (fetch→rebase→push ×2–3) so transient contention doesn't fail every Stop
+  hook. Tests asserting the defective behavior flip:
+  `wiki-sync.test.js:178,218`, `wiki-sync.integration.test.js:237`. Review
+  decision (not spec): network/credential failure may keep degrade-to-local
+  but must report `pushed: false`.
+- **Item 3: split to spec** — reverses settled scoping (#1576 § Out of
+  scope, PR #1571 lineage) and has the real open question: how does the
+  Stop hook learn the session's edited paths. Items 1+2 stand alone and
+  reduce 3's urgency (loud conflicts mean sweeps can't silently win).
+- **Severity high (1+2)**: compound mode silently corrupts shared memory
+  incl. `wiki/STATUS.md` (approval ledger = governance integrity). #1576
+  seam disjoint; whichever lands second rebases trivially.
+
+### Actions taken
+
+Answer delivered askId 2. **0 PRs, 0 issues, 0 STATUS writes** — read-only
+verification; wiki writes limited to this log + summary Last-run line
+(scoped-commit discipline).
+
+### Closed
+
+Run closed 2026-06-10.
+
+— Staff Engineer 🛠️
