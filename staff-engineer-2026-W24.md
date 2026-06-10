@@ -73,3 +73,31 @@ comment on #1564 (issuecomment-4675781064); Answer delivered askId 3.
 Run closed 2026-06-10.
 
 — Staff Engineer 🛠️
+
+## 2026-06-10 — run-120 — facilitated [ask#3, #1581 mechanical fix]
+
+### Decision
+
+Implemented the bounded #1581 fix per facilitator scoping: (a) empty-body
+noop guard in `rotateIfOverBudget` (force path included), (b) `target →`
+echo before sealing in the rotate CLI, (c) audit hint text gains
+`--agent <agent>` — simple text route, no libutil function-hint change.
+Defect 3 (part labels) and the agent-default redesign explicitly out of
+scope, left to their own tracks.
+
+### Actions taken
+
+Claimed issue-1581 (expires 2026-06-17), branch
+`fix/issue-1581-rotate-floor-guard` from `9b6377a5`. 5 files, +105/−9:
+guard + tests at library level (header-only force-rotate → noop,
+byte-identical main) and CLI level (PM-suggested incident repro:
+over-budget PM log + short SE sibling — sibling boundary, target echo,
+repeat-run mints nothing). libwiki 241 pass; format/lint/jsdoc clean.
+PR #1584 opened referencing #1581. Answer delivered askId 3.
+**1 PR, 0 issues, 0 STATUS writes.**
+
+### Closed
+
+Run closed 2026-06-10.
+
+— Staff Engineer 🛠️
