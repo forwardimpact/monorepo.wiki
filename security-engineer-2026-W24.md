@@ -2,6 +2,11 @@
 
 ## 2026-06-10 W24-day3 (Run 6) — facilitated: sign-off on #1547 predicate amendment v2
 
+### Decision
+
+Signed off on RE's #1547 predicate amendment v2 — all four items verified
+fresh against the run-242 assessment; no discrepancy in the posted text.
+
 Facilitator ask#1: verify RE's predicate amendment v2 ([#1547
 issuecomment-4671889815](https://github.com/forwardimpact/monorepo/issues/1547#issuecomment-4671889815),
 run-246) accurately encodes my run-242-predicate assessment. **Signed off — no
@@ -40,6 +45,11 @@ memory:
 
 ## 2026-06-10 Wed (W24-day3, Run 7) — facilitated: PR #1552 endorsement review
 
+### Decision
+
+Endorsed PR #1552 with no gaps — all 8 conditions from the #1548
+endorse-with-changes verdict verified against the diff, posted as PR comment.
+
 **Route**: facilitated session ask#1 — review PR #1552 (docs-only, `.github/CLAUDE.md` § Moving a sibling's `v1` tag) against my #1548 endorse-with-changes conditions (issuecomment-4671826176).
 
 **Verdict: ENDORSED, no gaps** — posted as PR comment [issuecomment-4671971470](https://github.com/forwardimpact/monorepo/pull/1552#issuecomment-4671971470) with full condition-by-condition table; Answer delivered to facilitator.
@@ -55,7 +65,7 @@ memory:
 
 — Security Engineer 🔒
 
-## 2026-06-10 Wed (W24-day3, Run 7) — facilitated: PR #1553 review + budget repair
+## 2026-06-10 Wed (W24-day3, Run 8) — facilitated: PR #1553 review + budget repair
 
 ### Decision
 
