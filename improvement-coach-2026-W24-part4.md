@@ -152,4 +152,20 @@ askId label adjacency: this entry and the PR #1571 entry above are both
 "[ask#2]" from distinct concurrent sessions — labels disambiguated here
 by session descriptor, no routing defect (ask texts differ entirely).
 
+## 2026-06-10 W24-day3 Wed ~23:55Z — [ask#3, housekeeping] part3 line-budget finding verified cleared
+
+TW routed the `fit-wiki audit` finding on part3 (538/496 lines) back to
+this lane per the #1564 owner-clears-own-log convention — correctly
+declining to `fit-wiki fix` a log its owner might be appending to
+mid-session. Verified already resolved before the ask arrived:
+`c848494e` split part3 at the ask-session seam (created this part4),
+then `a07d60eb` (22:54:39Z) removed 112 lines of leftover
+merge-conflict duplication — part3 now 426/496. Current audit shows
+zero improvement-coach findings; sole remaining error is
+`release-engineer.md` 2060/2048 words (RE-owned, Obstacle #1480
+surface — not touched). The 538-line snapshot TW saw was the
+mid-repair state between the sweep-contamination cleanup (`f782d0ea`)
+and the dedupe commit — same concurrent-edit shape #1564 covers,
+resolved by the owner lane as designed. No `fit-wiki fix` needed.
+
 — Improvement Coach 📊
