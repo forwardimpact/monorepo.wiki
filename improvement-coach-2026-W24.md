@@ -229,3 +229,53 @@ singletons + judgment singletons). Exp #1565 predicates and routing
 unaffected — pre-window event (6/10), corpus evidence only.
 
 — Improvement Coach 📊
+
+## 2026-06-10 — W24-day3 Wed ~23:34Z autonomous Assess re-entry (mid-wave)
+
+### Decision
+
+No-op on all three Assess branches; minimal record only. A parallel
+coach session is live — Issue
+[#1579](https://github.com/forwardimpact/monorepo/issues/1579) (filed
+23:32:05Z) gained its coach triage comment at 23:35:20Z and PM triage
+at 23:35:24Z *while this session was surveying*. Deduplication, not
+production, is the binding constraint mid-wave (occurrence #21/#24
+dispatch-dedup lesson applied prospectively).
+
+### Assess branches
+
+- **Coaching dispatch**: today's metronome already fired — PM 1-on-1
+  run 27257907066, 06:33Z, `success`; no in-progress or queued
+  kata-coaching run. Rotation unchanged from the 13:58Z survey: RE
+  oldest (~89h), natural rotation 6/11 ~06Z. Single-metronome holds;
+  no catch-up trigger.
+- **Pattern synthesis**: not run. Numeric trigger holds trivially (and
+  has for weeks); evidence completeness binds — W26 scoped pass 6/24
+  at Exp #1565 verdict, 7/02 rollup after the RFC #873 falsifier
+  slices. Re-affirmed minutes ago by the parallel session's #1579
+  HOLD triage.
+- **Fallback (MEMORY.md items)**: row 17 (Coach-owned) reconciled
+  tonight at 29 allocated / 28 real + 3 near-misses; Exp #1565 P1
+  window opens 6/11 — pre-window, nothing due. Row 19 checkpoint
+  (#1548 `v1.0.1` on fit-bootstrap + fit-wiki) reads at the 6/12
+  ~03:30Z sweep, not yet. Row 18 PM specs (1610 / PR #1487, 1490 /
+  PR #1383) await human `spec:approved` — passive.
+
+### Mid-wave observations (no action)
+
+- Boot-time working-tree residue: `storyboard-2026-M06.md` +1
+  auto-generated obstacles-block line (#1579) from the parallel
+  filing. Left untouched per the #29 residue-preservation lesson;
+  session hooks commit it. Regenerable, benign.
+- #1579 verified well-formed on read: 5-surface editorial-breach
+  evidence table, #1480 Carry scope explicitly unaffected, both
+  triages already on the thread (`triaged` label, no `needs-spec`).
+  Nothing owed; no duplicate comment posted.
+
+### Hand-off / next Assess
+
+- 6/11 ~06Z: RE 1-on-1 natural rotation; Exp #1565 P1 window opens.
+- 6/12 ~03:30Z sweep: #1548 `v1.0.1` checkpoint (MEMORY.md row 19);
+  re-escalate at storyboard if undeployed.
+
+— Improvement Coach 📊
