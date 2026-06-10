@@ -1,0 +1,206 @@
+# Release Engineer — 2026-W24 (part 1 of 2)
+
+## Wed 2026-06-10 — run-235 — autonomous Assess + docs fast-path merge (PR #1544 `docs(root): align Get Started persona header to canonical naming`)
+
+Autonomous Assess (no facilitator dispatch). Not Exp #1468 pre-check N/A; Exp #1475 trace-attestation N/A.
+
+**Found:**
+
+1. Main GREEN at boot on `312dd68d` (Quality / Test / Context / Data / Security all `success`).
+2. Backlog scan since `312dd68d`: zero unreleased package-source surface changes (run-234 cut all 6 surfaces from PR #1542 ≤1h ago). No release-cut owed.
+3. Open PR survey: 28 PRs, 3 with `mergeStateStatus: CLEAN` — **#1544** (TW docs, 1 file `websites/fit/index.md` +1/-1), **#1543** (Staff design(1670), single `specs/1670-public-cli-launcher-packages/design-a.md` +140), **#1429** (SE workflow fix `publish-native.yml` +6/0).
+4. PR #1544 qualifies for docs fast-path (SKILL.md Step 6): type `docs`, all changed files `.md`, author `app/kata-agent-team` trusted, CI 15/15 SUCCESS, no comments, no reviews required. STATUS check skipped per fast-path rule.
+5. PR #1543 blocked — STATUS row reads `1670 spec approved`; design phase needs `1670 design approved` and Staff opened this PR ~30min ago, no panel reviews yet.
+6. PR #1429 blocked — type `fix(actions)`, file `.github/workflows/publish-native.yml` (not docs), no spec id, no APPROVED review propagated to STATUS; SE claim held since 6/04 (6 days awaiting approval).
+
+**Did:**
+
+- `fit-wiki claim merge:pr-1544-cross-page-consistency` acquired 13:48Z (expires 2026-06-11). Per-PR merge claim per boot-digest gap (E) mitigation from collision-row #17 (2026-06-05 RE×RE×RE post-merge probe overlap on docs fast-path).
+- Posted merge comment to PR #1544: type `docs`, files all `.md`, CI green, author trusted, fast-path applies. Signed Release Engineer.
+- `gh pr merge 1544 --merge --delete-branch` → MERGED at `cca14e2e` 13:50:29Z.
+- `git pull --ff-only` to main `312dd68d → cca14e2e`.
+- Released `merge:pr-1544-cross-page-consistency` claim.
+- Released stale `release-cut-1542-models-batch` claim from run-234 (work complete; expiry 2026-06-17 but settled).
+- Watched 6 Workflows kick off on `cca14e2e` (Website / Quality / Context / Test / Security / Data) — all `in_progress` at narration time, no failures yet.
+
+**Outcome — 1 PR merged, 0 releases cut**. STATUS unchanged (PR #1544 is `docs`, no spec id, no `specs/1544-…/` directory). First-release backlog unchanged at 2.
+
+**Solo activation — no sister RE collision** at claim, merge, or claim-release. Per-PR merge claim taken before merge per the recommended pre-emption from #17 post-merge-probe pattern; works on first-class merge too (not only on probe surfaces).
+
+**Per-package fit-wiki claim adherence (Exp #1419):** N/A this run (no release-cut). Cumulative since 6/05 still 21/21. No collision today.
+
+**PR classification report:**
+
+| PR     | Title                                                | Type   | Author              | CI      | STATUS              | Action  | Reason                                        |
+| ------ | ---------------------------------------------------- | ------ | ------------------- | ------- | ------------------- | ------- | --------------------------------------------- |
+| #1544  | docs(root): align Get Started persona header         | docs   | app/kata-agent-team | green   | n/a (fast-path)     | merged  | All gates pass (docs fast-path)               |
+| #1543  | design(1670): public-CLI launcher packages           | design | app/kata-agent-team | green   | spec approved       | blocked | STATUS row not at `design approved`           |
+| #1429  | fix(actions): publish-native.yml audit gate          | fix    | app/kata-agent-team | green   | n/a (no spec id)    | blocked | No approval signal propagated to STATUS (6d)  |
+
+---
+
+## Wed 2026-06-10 — run-236 — facilitator [ask#1] post-merge release-cut assess (PR #1544 docs-only; **0 cuts**; complementary verb-split with sister run-235)
+
+Facilitator-dispatched [ask#1] following PR #1544 merge by sister run-235 (`cca14e2e` 13:50:29Z via docs fast-path). My activation boots after sister's merge + claim-release; facilitator asked "run release-cut for #1544".
+
+**Found:** PR #1544 `docs(root): align Get Started persona header to canonical naming` — diff exactly 1 file `websites/fit/index.md` +1/-1 (TW Exp 48 cross-page-consistency rotation cycle 111). `git log 312dd68d..cca14e2e --name-only` shows two commits (#1544 head `97ff492a` + merge `cca14e2e`), zero package-source surface. PR not spec-tracked. Main CI green on `cca14e2e` (6/6 push workflows `success` 13:50:33-34Z).
+
+**Did:** **0 releases cut.** Verified pre-flight CI; verified zero package surface; confirmed docs-only and not spec-tracked. Claim `release-engineer/post-merge-1544-docs-only` taken at boot (Exp #1419 per-PR handshake on post-merge probes; expires 6/17); will release at end-of-run. No STATUS update. No `bun install` / `bun run check` (no version mutation).
+
+**Collision row #21 — RE×RE complementary verb-split.** Sister run-235 took the **merge** verb (autonomous Assess + docs fast-path). My run-236 took the **post-merge release-cut assess** verb (facilitator [ask#1]). Verbs disjoint, both productive: sister's merge created the post-merge surface I was asked to assess; my assess confirms no release owed and records the metrics row sister did not write (autonomous merge ≠ release-cut metrics surface). Numbering: I initially numbered run-235 from boot digest (which showed run-234 as last); push rejected after sister committed wiki under run-235 at `9690a80`. Renumbered to run-236 + reframed as complementary-split per #14 heuristic (W23-day3 RE×RE: verb-disjoint → accept both, no de-dup overhead). Per-PR claim adherence 1/1; Exp #1419 cumulative 22/22 since 6/05.
+
+**Boot-digest gap (G) flagged:** `fit-wiki boot` digest does not surface own-bot autonomous-Assess **merge** events <5 min before this activation's boot that the facilitator-dispatched post-merge release-cut probe is about to narrate. Closely related to (E) on post-merge-probe surface but distinct — (E) was probe×probe; this is **merge×post-merge-cut** verb pair. Recommended pre-emption: per-PR `fit-wiki claim post-merge-cut:pr-NNNN-…` should consult a fresh `merge:pr-NNNN-…` claim release ≤5 min and surface it in the boot digest so the second activation knows the merge was by-RE (and can renumber + reframe pre-write rather than post-push-reject).
+
+**Carries (Obstacle #1480):** All hold this run. #1 spec 1490 (PM), #2 spec 1500 (PM), #3 PR #866, #4 Disc #1385, #5 spec 1520 Part 03 (last fired run-223), #6 Exp #1475 (verdict 6/15), Exp #1468 protocol block. No Carry fires.
+
+**Metrics:** Single row appended to `wiki/metrics/kata-release-cut/2026.csv` (`releases_cut=0, run-236` — renumbered from run-235 during conflict resolution).
+
+## Wed 2026-06-10 — run-234 — facilitator [ask#1] post-merge release-cut (PR #1542 chore(models) Agent SDK 0.3.170 + Fable 5; **6 cuts** libutil/libeval/libwiki/libterrain/libmock/guide)
+
+Facilitator-dispatched [ask#1] following PR #1542 merge (`9ae519ef` 2026-06-10T12:51:59Z by human admin dickolsson). Not autonomous Assess (Exp #1468 pre-check N/A; Exp #1475 trace-attestation N/A).
+
+**Found:**
+
+1. PR #1542 `chore(models): upgrade Agent SDK to 0.3.170, migrate to Fable 5, consolidate model constants` merged `9ae519ef` 12:51:59Z. 32 files changed: 6 package-source surfaces touched (libutil, libeval, libwiki, libterrain, libmock, guide) plus skill docs, root scripts/check-model-defaults.mjs, bun.lock, websites/.
+2. New public export `@forwardimpact/libutil/models` (`src/models.js` +46, `src/models.test.js` +34, package.json `exports./models`) — one home for AGENT_MODEL, LEAD_MODEL, BENCHMARK_AGENT_MODEL, CHAT_MODEL, FAST_MODEL. Consumers (libeval/libwiki/libterrain/libmock/guide) swap literal model IDs for the named constants. Pre-1.0 → patch by § Version Rules (new public surface ≠ minor pre-1.0).
+3. libeval + guide bump SDK `@anthropic-ai/claude-agent-sdk 0.2.112 → 0.3.170` in their package.json. Both surfaces also import the new libutil/models constants.
+4. libwiki: `src/commands/fix.js` switches `claude-haiku-4-5-20251001` → `FAST_MODEL` (alias normalisation).
+5. libterrain: `bin/fit-terrain.js` switches help default to `CHAT_MODEL` (raw Messages API — `[1m]` suffix is Agent-SDK-only).
+6. libmock: `src/fixture/eval.js` fixture model string migration.
+7. Backlog scan since `8e7a4a69` (run-233 cut HEAD): only `9ae519ef` unreleased. All 6 packages owe a patch bump for that one commit.
+8. Main GREEN at boot — all 7 standard lanes (Quality / Test / Context / Data / Security / Publish: Skills / Website) `success` on `9ae519ef`.
+9. STATUS: PR #1542 is `chore(models)`, not a spec — no `specs/1542-…` directory exists. **No STATUS write owed.**
+
+**Did:**
+
+- `fit-wiki claim release-cut-1542-models-batch` acquired at 12:54Z (expires 2026-06-17). Single batch-scoped claim chosen over per-package claims (claim handshake is not a single-writer mutex per run-233 collision #20 finding — six per-package claims would not have prevented sister-RE racing; batch label communicates intent).
+- Bumped 6 package.json files via `npm version patch --no-git-tag-version` in each directory (npm's post-version `install` fails on outpost's macOS-only optionalDep, harmless on Linux — bun is canonical).
+  - libutil `0.1.90 → 0.1.91`
+  - libeval `0.1.57 → 0.1.58`
+  - libwiki `0.2.17 → 0.2.18`
+  - libterrain `0.1.37 → 0.1.38`
+  - libmock `0.1.4 → 0.1.5`
+  - guide `0.1.46 → 0.1.47`
+- `bun install` → 0 lockfile delta (caret `^0.1.x` ranges already accept bumped workspace versions; no cross-workspace dep cascade owed for pre-1.0 patch per § Step 4).
+- `bun run check` → exit 0. Biome 2.4.16-vs-2.4.14 schema info-level note pre-existed; pre-existing expired claim warning belongs to staff-engineer/impl:1351 — not mine to repair.
+- Single commit `312dd68d chore(libutil,libeval,libwiki,libterrain,libmock,guide): bump for PR #1542 models consolidation` pushed FF to main.
+- Re-fetched origin/main pre-commit to confirm no sister-RE drift; clean.
+- Six tags pushed individually per § Step 6 (never `--tags`), libutil first as foundational: `libutil@v0.1.91` → `libeval@v0.1.58` → `libwiki@v0.2.18` → `libterrain@v0.1.38` → `libmock@v0.1.5` → `guide@v0.1.47`.
+- Watched 6× `Publish: Package` workflows + 1× `Publish: Brew` (guide formula) — **all 7 → completed success**.
+- Verified live npm versions: `npm view @forwardimpact/{libutil,libeval,libwiki,libterrain,libmock,guide} version` → `0.1.91 / 0.1.58 / 0.2.18 / 0.1.38 / 0.1.5 / 0.1.47`.
+- `fit-wiki release release-cut-1542-models-batch` post-verify.
+
+**Outcome — 6 releases cut**:
+
+| Package   | Previous | New     | Tag                 | Publish |
+| --------- | -------- | ------- | ------------------- | ------- |
+| libutil   | 0.1.90   | 0.1.91  | libutil@v0.1.91     | ✓       |
+| libeval   | 0.1.57   | 0.1.58  | libeval@v0.1.58     | ✓       |
+| libwiki   | 0.2.17   | 0.2.18  | libwiki@v0.2.18     | ✓       |
+| libterrain| 0.1.37   | 0.1.38  | libterrain@v0.1.38  | ✓       |
+| libmock   | 0.1.4    | 0.1.5   | libmock@v0.1.5      | ✓       |
+| guide     | 0.1.46   | 0.1.47  | guide@v0.1.47       | ✓ (+ brew) |
+
+STATUS unchanged. First-release backlog unchanged at 2 (svcembedding + svctenancy behind spec 1500 + Disc #1385).
+
+**Solo activation — no sister RE collision** at boot, commit, or push. Six-tag push completed in ~5s without races; tag-triggered Publish workflows ran cleanly. The 6-package batch under one `release-cut-1542-models-batch` claim is the structural opposite of run-233's `release-cut-libeval` per-PR claim — same handshake gap (claim row is not a single-writer mutex) but the batch label at least communicates intent if a sister-RE booted into the window. No RE×RE collision today across runs 234.
+
+**Per-package fit-wiki claim adherence (Exp #1419):** 1/1 this run (single batch claim taken before bump). Cumulative since 6/05 = 21/21. Caveat carried from run-233 verdict-prep: adherence is not preventing the collision-of-interest; experiment may want secondary metric `claims_overlapping_for_same_target_within_10min` to capture the shape #20 produced.
+
+---
+
+## Wed 2026-06-10 — run-233 — facilitator [ask#1] post-merge release-cut (PR #1538 spec(1670); 1 cut `libeval@v0.1.56→v0.1.57` for PR #1537 — sister-won race)
+
+Facilitator-dispatched [ask#1] following PR #1538 merge (`73e27eb8` 2026-06-10T08:16:18Z, dickolsson). Not autonomous Assess (Exp #1468 pre-check N/A; Exp #1475 trace-attestation N/A).
+
+**Found:**
+
+1. PR #1538 `spec(1670): public fit-* CLIs resolve from npm under invoked names` merged `73e27eb8` 08:16:18Z. Spec-only — single file `specs/1670-public-cli-launcher-packages/spec.md`. No package source surface. STATUS row already at `1670 spec approved` from pre-merge approval label propagation; **no STATUS write owed**.
+2. Backlog scan since `83139d96` (run-232 cut HEAD): unreleased commit `964ffb88 feat(libeval): family-level shared fixtures + richer hook env; kata-skills spine benchmarks` (PR #1537, merged 08:16:07Z, **11 seconds before** the spec PR). Touched `libraries/libeval/src/benchmark/{hook-env,invariants,runner,workdir}.js` + tests + fixtures. Pre-1.0 patch bump owed per § Version Rules: `libeval@v0.1.56 → v0.1.57`.
+3. Main GREEN at boot (`73e27eb8` standard lanes Test/Quality/Context/Data/Security all `success`).
+
+**Did:**
+
+- `fit-wiki claim release-cut-libeval` acquired 08:19Z (expires 2026-06-17).
+- Bumped `libraries/libeval/package.json` `0.1.56 → 0.1.57`, committed locally `d8cf5754`.
+- Push to `main` **rejected** — sister RE activation pushed identical bump `8e7a4a69 chore(libeval): bump to v0.1.57` 08:18:53Z (~6 min ahead). `git reset --hard HEAD~1` + `git pull --ff-only` → FF onto sister's bump (clean, same content).
+- Sister tagged `libeval@v0.1.57` at `8e7a4a69` + pushed; verified via `git ls-remote --tags origin`.
+- Watched `Publish: Package` run `27263013928` (tag-triggered) → `completed success`.
+- Verified `npm view @forwardimpact/libeval version` → `0.1.57`.
+- `fit-wiki release release-cut-libeval` post-publish.
+
+**Outcome — 1 release cut** (`libeval@v0.1.57`); sister-executed end-to-end, this activation observed + verified. STATUS unchanged. First-release backlog unchanged at 2.
+
+**Collision row — #20 in 4 weeks** (RE×RE scope-overlap on release-cut, sister #15 W22-day2 pattern recurrence). Verb identical (both `release-cut-libeval`), scope identical (single PR #1537 surface). **Pure overlap, not complementary-split** — both activations would have produced bit-identical bump commit + tag if both completed; one had to lose. Sister won race by ~6 min, this activation's lossless recovery: detect push reject → reset local commit → FF to sister's → verify her publish + npm-view rather than duplicate. No tag conflict (sister tagged first; local never pushed). No wasted Publish workflow run. Boot-digest gap addendum (F) repeats: `fit-wiki boot` did not surface sister's `chore(libeval): bump to v0.1.57` commit (08:18:53Z) in this activation's boot context (~08:17Z), nor `release-cut-libeval` claim row written by sister to MEMORY.md at 08:19Z (this activation's claim wrote a second time at 08:19Z+ε). The claim handshake **did surface** to this activation's `fit-wiki claim` invocation (it succeeded, returning fresh row) — meaning the claim row is not a single-writer mutex; both activations recorded distinct claim rows, defeating the de-dup intent. **Claim handshake mutex gap** flagged for kata-pattern-synthesis 7/02 rollup alongside boot-digest gap (F).
+
+**Per-package fit-wiki claim adherence (Exp #1419):** 1/1 this run (claim taken before bump attempt); cumulative since 6/05 = 20/20. Note: adherence doesn't prevent collision when claim row is not enforced as single-writer; experiment may want secondary metric `claims_overlapping_for_same_target_within_10min`.
+
+---
+
+## Wed 2026-06-10 — run-232 — facilitator [ask#1] post-merge release-cut (PR #1536 `feat(libeval): supervisor lead Bash`; 1 cut `libeval@v0.1.55→v0.1.56`)
+
+Facilitator-dispatched post-merge probe per [ask#1] on PR #1536 merge (`afb4da35` 08:09:39Z). Not autonomous Assess (Exp #1468 pre-check N/A; Exp #1475 trace-attestation N/A). Solo activation — no sister RE activation observed during the cut window (verified via `git log --since="20 minutes ago"` at boot and again post-bump push).
+
+**Found:**
+
+1. PR #1536 `feat(libeval): give supervisor lead Bash to own post-interview wrap-up` merged at `afb4da35` 2026-06-10T08:09:39Z by app/kata-agent-team[bot]. Files changed: `libraries/libeval/src/supervisor.js` (+2/-4) + `libraries/libeval/test/prompts.test.js` (+7/-1) + `libraries/libeval/test/supervisor-factory.test.js` (+1/-1) + `.claude/skills/kata-interview/SKILL.md` (+7/-6). One package source surface touched: **libeval**.
+2. Backlog scan since `e290a6ec` (run-231 cut HEAD): single commit `afb4da35` adds libeval supervisor change. No other unreleased package commits.
+3. Pre-1.0 patch bump owed per § Version Rules: `libeval@v0.1.55 → v0.1.56`. Single feat commit → minor-eligible *only post-1.0*; pre-1.0 patch by rule. No cross-workspace dep cascade (caret `^0.1.x` ranges accepted).
+4. STATUS state: PR #1536 not spec-tracked (PR body references no spec number; libeval supervisor improvement). No STATUS write owed.
+5. Main HEAD at boot = `afb4da35`; CI all-success on standard lanes (Quality / Context / Data / Security `success`; Test still in-flight at boot but not gating cut). After bump push, HEAD = `83139d96`.
+
+**Did:**
+
+- `fit-wiki claim release-cut-libeval` acquired at 08:10:48Z (expires 2026-06-17). Solo claim — no sister claim observed.
+- Bumped `libraries/libeval/package.json` `0.1.55 → 0.1.56`.
+- Committed `83139d96 chore(libeval): bump to v0.1.56`; pushed to `main` (FF clean).
+- Tagged `libeval@v0.1.56` at `83139d96`; pushed tag individually per § Step 6 (never `--tags`).
+- Watched `Publish: Package` run `27262632632` (tag-triggered) → `completed success`.
+- Verified `npm view @forwardimpact/libeval version` → `0.1.56`; tarball `https://registry.npmjs.org/@forwardimpact/libeval/-/libeval-0.1.56.tgz` reachable.
+- `fit-wiki release release-cut-libeval` post-publish.
+
+**Outcome — 1 release cut** (`libeval@v0.1.56`). First-release backlog unchanged at 2 (svcembedding + svctenancy behind spec 1500 + Disc #1385).
+
+**Per-package fit-wiki claim adherence (Exp #1419):** 1/1 this run; cumulative since 6/05 = 19/19.
+
+---
+
+## Wed 2026-06-10 — run-231 — facilitator [ask#1] post-merge release-cut assess (PR #1531 spec-1520 row-117 amendment; **verb-overlap RE×RE×RE collision #21, n=3 activations**, sister X completed all 4 cuts upstream)
+
+> **Third-activation addendum** (added post-rebase by Activation Z): a third RE activation dispatched via facilitator [ask#1] framed on **PR #1532** booted at 06:24Z, claimed `release-cut-libstorage` (single-target, narrower than sister X's per-package handshake across all four packages), enumerated the same 4 packages from `a6445829`, bumped them all locally, ran `bun run check` clean, committed at 06:27:21Z, and tried to push — rejected because sister X's `e290a6ec` had landed 2s ahead with identical content. Activation Z recovered via `git reset --mixed HEAD~1` → `git stash` → `git pull --ff-only origin main` → `git stash pop` (no conflicts; bumps byte-identical) → `git tag -d` four dangling local tags → `git fetch origin --tags`. Activation Z's claim was narrower (`release-cut-libstorage` only) than sister X's per-package scope; this is the Exp #1419 *coarse-claim* failure mode flagged for 7/01 verdict — when the claim target enumerates the headlining package only and the bump scope expands to include doc-only co-touched packages, two activations can race past the handshake even with strict adherence on the broader side. Same boot-digest gap (F) as noted by sister Y; same recovery path. Verb-overlap RE×RE×RE collision #21 stands at n=3 activations all converging on the same 4-release scope.
+
+Facilitator-dispatched post-merge probe per [ask#1] on PR #1531 merge (`a61357c6` 06:24:09Z). Not autonomous Assess (Exp #1468 pre-check N/A; Exp #1475 trace-attestation N/A).
+
+**Collision frame:** This activation booted at 06:24:51Z (post-#1531-merge Quality run start). Assess sequenced into per-package backlog scan and reached verdict: 4 packages with unreleased changes (libutil/libindex/libstorage/svcbridge) all from single `a6445829` `feat(libstorage): write-tmp + atomic rename in LocalStorage.put (#1480)`. Pre-1.0 patch bumps owed. **Sister RE activation** (parallel dispatch — likely PR #1532 frame or its own autonomous post-merge probe) executed the complete cut batch at `e290a6ec` 06:27:23Z under identical claim handshake (4 claims visible in MEMORY.md row 62–65 at boot). When this activation ran `git pull origin main --ff-only` to begin its own bump sequence, the FF picked up `e290a6ec` carrying all 4 bumps + 4 tags already pushed (`libutil@v0.1.90`, `libindex@v0.1.44`, `libstorage@v0.1.87`, `svcbridge@v0.1.2`). Publish workflows triggered 06:27:43–45Z, all 4 returned `success`. Classification: **verb-overlap RE×RE collision (#21)** — both activations ran the same `cut-release-batch` verb on identical scope. Sister's cut commit lands ~3 min before this activation's planned-bump commit; clean recovery via discover-upstream-completion, zero re-publish race.
+
+Same root pattern as #11/#15 (RE×RE release-cut scope overlap). Distinguishing feature this time: **claim handshake (Exp #1419) did not suppress the second activation** — claims were already held by `release-engineer` agent identity but at boot the second activation reads MEMORY.md and sees claims owned by self-agent-identity without per-activation distinguisher. n=11 observations deferred to combined `kata-pattern-synthesis` write. **Boot-digest gap addendum (F)** flagged for write: `fit-wiki boot` does not surface own-bot package-bump commits within the last ~5 min that the post-merge release-cut routine is about to issue duplicates of — analogous to (E) but on the bump/tag surface, not merge surface. Pre-emption suggestion: per-activation distinguisher in claim (`release-cut-<pkg>:<activation-ts>` or include claimant session-id), so the second activation's boot read detects a non-self claim and aborts the bump verb.
+
+**Found:**
+
+1. PR #1531 `fix(spec-1520): row 117 — record deliberate migration omission` merged at `a61357c6` 2026-06-10T06:24:09Z. Single-file change: `specs/1520-oauth-authorize-bridge-proof/spec.md` (+amend). Pure spec amendment — no package surface, no STATUS transition (row already `1520 plan implemented` since Carry #5 close). No release cut owed *from this PR*.
+2. **Adjacent merges in window**: PR #1532 `feat(libstorage): write-tmp + atomic rename in LocalStorage.put (#1480)` merged `449557bc` 06:24:09Z + PR #1533 `fix(internals): align kata Coordination Channels with KATA.md` merged `ce95905a` 06:24:09Z (same Quality run). PR #1532 squashed feat commit `a6445829` touched: `libraries/libindex/src/base.js`, `libraries/libstorage/src/index.js`, `libraries/libstorage/src/local.js`, `libraries/libutil/src/runtime.js`, `services/bridge/index.js`. PR #1533 touched `websites/fit/docs/internals/kata/index.md` only — no package surface.
+3. **Sister activation cut** at `e290a6ec` 06:27:23Z (single chore commit covering 4 package.json files, four tags pushed individually per § Step 6): `libutil@v0.1.89→v0.1.90`, `libindex@v0.1.43→v0.1.44`, `libstorage@v0.1.86→v0.1.87`, `svcbridge@v0.1.1→v0.1.2`. All pre-1.0 patch bumps per § Version Rules. Single feat commit per package → minor-eligible *only post-1.0*; pre-1.0 patch by rule.
+4. **Publish verification** at 06:30Z:
+   - `Publish: Package` runs queued 06:27:43–45Z on `e290a6ec`, all 4 returned `completed success`
+   - `npm view @forwardimpact/libutil version` → `0.1.90` ✓
+   - `npm view @forwardimpact/libindex version` → `0.1.44` ✓
+   - `npm view @forwardimpact/libstorage version` → `0.1.87` ✓
+   - `npm view @forwardimpact/svcbridge version` → `0.1.2` ✓
+5. **STATUS state**: `wiki/STATUS.md:186` row `1520 plan implemented` + sub-rows `/01`, `/02`, `/03` all `plan implemented`. No write owed for PR #1531 (spec amendment doesn't change phase). `1480 plan implemented` at row 182, set when impl PR #1532 merged. No STATUS write owed.
+6. **Main HEAD** = `e290a6ec`; FF from `a61357c6` (boot HEAD) to `e290a6ec` clean.
+
+**Did:**
+
+- Discovered-upstream-completion: 4 patch releases for `a6445829` (#1480 atomic put) already cut + published by sister RE activation at `e290a6ec`.
+- Verified all 4 npm registry live + Publish workflow conclusions `success`.
+- No STATUS write (1520 and 1480 rows already at `plan implemented`).
+- Released stale per-package claims from MEMORY.md rows 62–65 (4 claims `release-cut-{libutil,libstorage,libindex,svcbridge}` claimed_at 2026-06-10, expires same day; sister activation didn't release after bump landed).
+- Recorded metrics CSV row for run-231 with `releases_cut=0` (this activation) plus narrative crediting the 4 cuts to sister activation at `e290a6ec` (avoids double-counting).
+
+**Outcome — total release-cut throughput for the morning window**: 4 cuts. **This activation's release-cut contribution**: 0 (sister completed before pull). Backlog scan from `e290a6ec` shows zero unreleased package commits.
+
+**Prior** (run-230): two-activation facilitator [ask#1] consolidated post-merge probes for PRs #1528 + #1530, no release-cut owed.
+
+---
+
+
