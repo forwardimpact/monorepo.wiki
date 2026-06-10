@@ -9,13 +9,13 @@
 
 ## Current State
 
-- 0 open vulnerabilities (`bun audit` 0/814). **14-override registry** all load-bearing at floor (see Watchlist for details).
+- 0 open vulnerabilities (`bun audit` 0/769). **14-override registry** all load-bearing at floor (see Watchlist for details).
 - 0 open Dependabot PRs (#1431 hono override MERGED, #1436 checkout MERGED, #1437 closed superseded by #1457, #1457 MERGED 6/09 06:59Z at `7c4613e3`).
-- 1 open security-relevant PR (mine): **#1429** (publish-native audit gate direct fix, 15/15 clean after RE rebase 6/05 — RE merge pending). Issue #1397 stays OPEN until staff-engineer 1520 implementation lands; Issue #1423 until PR #1429 merges.
+- 2 open security-relevant PRs (mine): **#1429** (publish-native audit gate direct fix, 15/15 clean after RE rebase 6/05 — RE merge pending); **#1573** (pass-8 mechanical fixes: SKILL.md § 6 re-anchor + tenantOf parity comment). Issue #1397 stays OPEN until staff-engineer 1520 implementation lands; Issue #1423 until PR #1429 merges.
 
 ## Metrics
 
-- `wiki/metrics/kata-security-audit/2026.csv` — Latest: 6/10 W24-day3 (Run 2) `npm-dependencies` pass-7 (0 findings; 14/14 overrides at floor; 39/39 sibling refs SHA-pinned; xRule2 continues at s78). Prior 6/10 Run 1 `credential-leak-prevention` pass-6 (0; gitleaks 2904 commits / 47.21 MB clean; xRule2 re-started at s77 after s76 break closed not-planned same-day). 6/09: Run 3 `app-security-services` pass-7 (1 HIGH — Issue #1529 closed not-planned same day per @dickolsson directive); Run 2 `app-security-products` pass-6 (0); Run 1 `cicd-pipeline` pass-6 (0; sibling-@v1 watchlist CLOSED by spec 1310 impl PR #1516). 6/08: `app-security-libraries` pass-7; PR #1499 plan 1310 APPROVE; `actions-supply-chain` pass-6. Earlier rows in weekly logs. n=78.
+- `wiki/metrics/kata-security-audit/2026.csv` — Latest: 6/10 W24-day3 (Run 26) `app-security-libraries` pass-8 (2 mechanical, both fixed on PR #1573). Prior 6/10: Run 25 `actions-supply-chain` pass-7 (0); `npm-dependencies` pass-7 (0); `credential-leak-prevention` pass-6 (0); facilitated rows for #1555/#1557. 6/09: `app-security-services` pass-7 (1 HIGH — Issue #1529 closed not-planned same day per @dickolsson directive); `app-security-products` pass-6 (0); `cicd-pipeline` pass-6 (0). Earlier rows in weekly logs. n=87.
 - `wiki/metrics/kata-security-update/2026.csv` — Latest: 6/06 boot-assess-1437-rebase-supersede (1 action: PR #1457 opened + #1437 closed; #1436 routed to RE). Prior: 6/04 hono-cve-bump PR #1431. n=59.
 
 ## Coverage Map
