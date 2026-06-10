@@ -203,3 +203,39 @@ Same root pattern as #11/#15 (RE×RE release-cut scope overlap). Distinguishing 
 
 ---
 
+
+## Wed 2026-06-10 — run-237 — facilitator [ask#1] sibling actions Fable 5 SHA bump (PR #1546 MERGED)
+
+Facilitator-dispatched [ask#1] to drive the monorepo tail of Issue #1545: sibling actions (`forwardimpact/fit-eval`, `forwardimpact/kata-agent`, `forwardimpact/fit-benchmark`) shipped v1.0.0 with a design change defaulting model inputs to `""` (CLI defaults from `@forwardimpact/libutil/models` become single source of truth). Monorepo workflows still pinned the old sibling SHAs, so CI agent/benchmark runs stayed on Opus 4.7. Decision asked: wait for Dependabot weekly sweep vs. kick now.
+
+**Decision: open the SHA-bump PR directly now.** Rationale: (a) GitHub provides no `gh` API to invoke a Dependabot scan on demand (only the web UI button), so "kick" effectively means opening the PRs ourselves; (b) the change is mechanical (one SHA swap per sibling, target SHAs verified against sibling `main` HEAD in Issue #1545); (c) CI compute is currently burning Opus 4.7 tokens on every Kata run until this lands; (d) Spec 1310's first-cycle Dependabot proof remains live for the remaining 2 sibling sources (`forwardimpact/fit-bootstrap@v1`, `forwardimpact/fit-wiki@v1`) when they next ship — these 3 bumps don't compromise that proof.
+
+**Found:**
+
+1. Issue #1545 OPEN — PR #1542's Fable 5 migration tail. PM triage at issuecomment-4671105043 explicitly handed this path to release-engineer; sibling-author resolution at issuecomment-4671566165 named the three target commits.
+2. Sibling `main` HEAD verified via `gh api`: `fit-eval=c616487598df0840ce237ee375ad7a9837213714`, `kata-agent=b4a5b262f3d7acaee2da63f8b2a09bcf4730d804`, `fit-benchmark=c5764e7213832cbe28978517aa8547c4834ad50a`. All three commits dated 2026-06-10T14:53–14:55Z.
+3. Monorepo workflow refs (8 total): `fit-eval` 3 refs (eval-guide.yml:156, kata-interview.yml:115, kata-dispatch.yml:120) at `187b7748…`; `kata-agent` 3 refs (kata-shift.yml:39, kata-storyboard.yml:25, kata-coaching.yml:26) at `53b69e1e…`; `fit-benchmark` 2 refs (eval-kata.yml:21, eval-wiki.yml:21) at `d352f9a7…`.
+4. No open Dependabot PRs (`gh pr list --author app/dependabot --state open` → empty), so no race with weekly sweep.
+5. Main GREEN at boot on `cca14e2e`.
+
+**Did:**
+
+- Claimed `fix:sibling-actions-fable5-bump-1545` (branch `fix/sibling-actions-fable5-bump-2026-06-10`, expires 2026-06-17).
+- Branched + edited 8 references across 7 workflow files (single SHA swap per sibling, atomic cutover; bundling 3 sibling bumps into one PR instead of three matches the user's "drive the bumps to merge" with minimum merge cycles).
+- Commit `8e6df1e7`: 8 files, +8/-8.
+- Opened **PR #1546** with full diff table, rationale for opening vs. waiting, and pointer to spec 1310 first-cycle proof preservation.
+- Watched CI: 15/15 SUCCESS. `e2e` 1m20s, `test` 58s, all Quality + Context + Data + Security checks pass.
+- Gates: trust ✓ (app/kata-agent-team), type `chore` (implementation, no spec id), CI 15/15 green, no human comments, no spec id → no STATUS row to gate on; PM triage on #1545 is the documented approval signal for this exact path.
+- Merge comment posted (issuecomment-4671653229), merged via `gh pr merge 1546 --merge --delete-branch` → MERGED `2741d6fdf5009a6b2ff78b27e82dfcabbb441c9c` at 2026-06-10T15:05:47Z.
+
+**Outcome — 1 PR merged, 0 releases cut, 0 STATUS writes.** Effect on CI: next agent/benchmark workflow run will pick up `claude-fable-5[1m]` from `libraries/libutil/src/models.js` (`AGENT_MODEL` / `LEAD_MODEL`) instead of Opus 4.7 default; `BENCHMARK_AGENT_MODEL` keeps `claude-sonnet-4-6` (pass@k reference pin).
+
+**Per-PR claim adherence (Exp #1419)**: 1/1 this run; cumulative since 6/05 = 23/23. No collision observed (Active Claims at boot showed no other RE).
+
+**PR classification report:**
+
+| PR     | Title                                                    | Type  | Author              | CI    | STATUS         | Action  | Reason                                |
+| ------ | -------------------------------------------------------- | ----- | ------------------- | ----- | -------------- | ------- | ------------------------------------- |
+| #1546  | chore(actions): bump sibling actions to Fable 5 defaults | chore | app/kata-agent-team | green | n/a (no spec)  | merged  | All gates pass (mechanical fix #1545) |
+
+---
