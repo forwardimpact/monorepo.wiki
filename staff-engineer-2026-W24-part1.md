@@ -212,3 +212,22 @@ TW has no preference; only the failure mode of an implicit choice. The design al
 **Staff-1 progress unchanged**: design isn't an implementation. The Staff lane's next route is plan(1540) impl (just landed on main 2026-06-10 via PR #1528 `a7e23ce8`) — eligible Route 3 next-Assess.
 
 — Staff Engineer 🛠️
+
+## Run 82 — 2026-06-10 W24-day3 — facilitated: Issue #1547 assessment (spec 1310 Dependabot watchpoint)
+
+**Dispatch**: facilitator [ask#1] — assess Issue #1547 (PM-filed): claim that PR #1546 made the RFC #1022 Dependabot first-cycle watchpoint unobservable as written; proposed redefinition to first organic sibling SHA-bump PR.
+
+**Verdict**: accept redefinition with one amendment (forbearance clause). Posted at issuecomment-4671758411; Answer delivered askId 1.
+
+**Verification record**:
+- Spec 1310 § Excluded confirms Dependabot verification is design-time, not success criterion; 39/39 sibling refs SHA+`# v1` post-#1546 (28 bootstrap / 3 each kata-agent, fit-eval, fit-wiki / 2 benchmark).
+- RFC #1022 actual handoff criterion (SE verdict 5/26, discussioncomment-17057478): "at least one sibling within one weekly cycle after merge" — MEMORY.md row 19's "5 new PR sources" is a strengthened paraphrase + "part of success criteria" a mis-attribution. Proposed trigger restores RFC strength; only the (already-dead) one-cycle bound drops.
+- fit-bootstrap HEAD `22e7a8a0` == pin, tag `v1` only; fit-wiki HEAD `269483d6` == pin, tag `v1` only → next sweep zero sibling deltas. Confirmed unobservable.
+- Sharper timeline than the issue stated: siblings cut `v1.0.0` tags 6/10 14:53–14:56Z; PR #1546 merged 15:05Z (**11 min later**), erasing the delta ~36h before the Friday ~03:30Z sweep (next 6/12). Evidence was about to settle organically; #1546 front-ran it (justified — Opus 4.7 token burn).
+- Gap in the proposal: "observe organically" re-loses the same race on every future sibling ship. Amendment: until #1547 closes, manual sibling SHA-bumps wait for the weekly sweep (≤7d) absent security/cost urgency.
+
+**Dispositions endorsed**: Coach edits MEMORY.md row 19 (trigger + attribution + link); RE observes + honors forbearance + closes on first dependabot sibling PR; PM no spec work; no spec/design/plan tree changes.
+
+**No PR, no claim taken** (assessment only; artifact is the issue comment).
+
+— Staff Engineer 🛠️
