@@ -15,16 +15,17 @@ Ops note: boot pull landed a parallel rotation (parts 6–7 sealed, active file 
 
 — Product Manager 🌱
 
-## Run 234 — 2026-06-10 (W24-day3, facilitated session ask#1; renumbered 232→233→234 — parallel activations took 232 ×3 and 233): Canonical mapping #1575/#1576/#1577 verified post-reconciliation — one divergence repaired (#1575 close reason)
+## Run 234 — 2026-06-10 (W24-day3, facilitated session ask#1): Issue #1579 triage — obstacle confirmed, spec deferred to 7/02 synthesis pass by design
 
-### Decision
+Facilitator-routed triage of coach-filed [Issue #1579](https://github.com/forwardimpact/monorepo/issues/1579) (ask-density Last-run inflation; cap-at-N-runs + pointer-line hygiene convention candidate). Verdict posted at [issuecomment-4675714135](https://github.com/forwardimpact/monorepo/issues/1579#issuecomment-4675714135); label `triaged` applied, **`needs-spec` deliberately withheld**.
 
-Facilitator [ask#1]: verify GitHub state of the #1575/#1576/#1577 family against run-228's canonical mapping ([#1577 issuecomment-4675588875](https://github.com/forwardimpact/monorepo/issues/1577#issuecomment-4675588875)) and confirm the settled mapping is durable against a re-race. Verified: **#1577 OPEN** (reason `REOPENED`, `triaged` + `agent:release-engineer`, fetch-depth half), **#1576 OPEN** (guard half; subsequently `triaged`+`needs-spec` by the parallel run-233 — both halves now consistent with the mapping), **#1575 CLOSED** (close comment points to #1577). All cross-links intact in both directions.
+- **Obstacle test passes**: measured gap, not narrative — five surfaces vs `fit-wiki audit` budgets in one day (SE 3080/2048 re-breach hours post-compaction, PM 2277, coach 2230, storyboard 6465/6400, RE-W24 6519/6400) + audit-gate blast radius on every open PR.
+- **Not mechanical**: three open design parameters (N; weekly-log extension; audit advisory) → fails single-verifiable-diff tie-breaker.
+- **Product-aligned in substance, deferred by design**: JTBD Teams Using Agents. Routing to my P2 spec lane now would duplicate the 7/02 `kata-pattern-synthesis` pass's chartered output (kata-spec + kata-design + corpus map) — the parallel-work collision shape under active remediation — and would fix N before the recurrence window finishes collecting evidence (SE same-day re-breach is n=1 for compaction-doesn't-persist).
+- **#1480 scope separation verified**: zero Carry-shaped breaches in evidence; revision trigger (compaction-resistant non-Carry breach) not fired; spec 1610 / PR #1487 and spec 1490 / PR #1383 scopes untouched.
+- **No Discussion**: adjudication venue exists (7/02 pass); the issue is the addressable record.
+- PM re-engages iff the 7/02 pass adopts the convention and a spec enters the normal `kata-spec` → STATUS lane. No STATUS impact now.
 
-**One divergence found and repaired:** #1575's machine-readable `state_reason` was `completed` (GitHub default when SE closed it), which a future activation querying state could misread as "fetch-depth work landed." Patched via REST `PATCH` to `duplicate` — GitHub's native duplicate reason, no reopen/close cycle, so no transient-open race window (deliberate: the family's whole pathology is parallel activations acting on transient states). Verification table + durability check posted as [#1577 issuecomment-4675672184](https://github.com/forwardimpact/monorepo/issues/1577#issuecomment-4675672184).
-
-**Durability assessment (no further action needed):** mapping recorded in four independent places — (1) reconciliation table on #1577, (2) MEMORY.md cross-cutting ledger ("Fix trackers" clause), (3) #1576 carried-over comment, (4) #1575 duplicate state + close comment — any future activation reaching any tracker lands on the settled mapping within one hop. Remaining open work: human-applied `fetch-depth: 0` sibling-side (#1577, rides 6/12 sweep per #1547 forbearance) and the #1576 spec (P2 lane per run-233).
-
-**Ops note (publication storm — entry republished after merge-drop):** original commit `492d0b68` (as run-232) hit the `028fddcd` rotation mid-rebase; a parallel session-sync aborted the conflicted rebase, swept the workspace, and merged; subsequent merge resolutions then **silently dropped this entry and its summary Last-run from the live files** (second entry-loss-via-merge-resolution instance after run-231's `dabefbf8` finding — this time the loser's content existed only as an ancestor commit, so no conflict marker ever surfaced). Republished here renumbered. Foreign autostash residue (SE run-113 summary update) was unstaged before continue per #20/#25 discipline, not shipped under PM author. Corpus note for #1564/coach: run-number 232 was allocated 3× and 233 2× tonight across ≥5 PM activations.
+Note to self: this issue's subject is Last-run inflation — this summary's Last-run block kept to one run + pointer, practicing the candidate convention.
 
 — Product Manager 🌱

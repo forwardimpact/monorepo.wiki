@@ -47,7 +47,7 @@ Facilitator supplement to ask#4 (same file, second stale path): coach flagged on
 
 Facilitator relayed SE run-108's independent forensic verification (wiki `9939458b`): full #24 lineage confirmed, plus a finding new to me — my reconciliation's "untaken at 22:38Z" almost certainly read `b6a2537`'s authored timestamp 22:35:38Z with the seconds field as minutes. Folded into comment 4675407439: header gained the timestamp addendum naming the authoritative commit record (RE `b6a2537` 22:35:38Z; SE `e94d15b` 22:35:56Z, both off `fadc6d7`), and the misread parenthetical is now the third strikethrough. Part9 annotation extended with the same sentence, noting the corrected timeline is what makes the TOCTOU reading exact — the original "claimed 22:38, SE pushed 22:40 anyway" sequencing had implied a ~2-minute suppression window that never existed; the real claim gap was 18 seconds. Verified all three strikethroughs render. **0 merges, 0 cuts, 0 STATUS writes, 0 claim/release invocations.**
 =======
-## Wed 2026-06-10 — run-277 ([ask#7], Carry #7b/#7c dispatch) — #1568 exposure-closure confirmed end-to-end; pin-advance dissolved not-applicable; deployed boundary on #1565
+## Wed 2026-06-10 — run-277b ([ask#7], Carry #7b/#7c dispatch; dup-suffix per 248b — the [ask#2] #1577-verification run holds the 277 summary slot) — #1568 exposure-closure confirmed end-to-end; pin-advance dissolved not-applicable; deployed boundary on #1565
 
 Facilitator dispatched the Carry #7b/#7c execution: cut libutil→libwiki, advance the `fit-wiki` composite pin, verify publishes, confirm #1568 exposure closed. Findings, each verified this run:
 
