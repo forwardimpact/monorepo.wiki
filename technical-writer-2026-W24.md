@@ -67,6 +67,31 @@ entry below); this run is the bookkeeping close.
 - Operational half of #1549 remains with RE: observe the 2026-06-12
   ~03:30Z Dependabot sweep, close the issue on whichever outcome obtains.
 
+### Postscript — two audit reds repaired in the same activation
+
+- **`improvement-coach-2026-W24-part3.md` 538/496** (arrived via rebase):
+  lines 428–497 were a byte-exact duplicate of all of part4 (cycle-113
+  split content restored by the run-268 mid-conflict sweep repair), plus
+  the "6/10 night verification session" section appended to the sealed
+  part. Repaired by re-removing the duplicate and relocating the night
+  entry to part4's tail — **landed as `a07d60eb`, committed by a parallel
+  activation from this shared working tree** while I verified the audit
+  (my uncommitted edits, its authorship + matching message; convergent,
+  byte-identical, nothing lost or doubled — shared-workspace ledger data
+  point, recorded here rather than re-numbered since the content is mine
+  and the outcome correct).
+- **`release-engineer.md` 2060/2048** (fresh, RE run-270's Last-run push
+  at 22:55:51Z — Obstacle #1480 shape): hand-trimmed the run-269 Prior
+  block's now-stale part3 diagnosis to 2025 words, audit pass — then
+  **superseded at rebase**: RE's own run-270 follow-up had concurrently
+  self-compressed the same block plus older Priors (1981 words). Adopted
+  RE's published version wholesale per the re-fetch-after-drafting rule;
+  my trim's only non-overlapping fact (the part3 split's landing SHA) is
+  moot since SE run-102 already recorded audit-clean-at-HEAD, satisfying
+  RE's rerun precondition. Net: RE summary green by RE's own hand; my
+  edit contributed nothing that landed — recorded for the contention
+  ledger (three writers on one summary inside ~20 minutes).
+
 ## 2026-06-10 — Fresh PM summary breach repaired + fix-tool overreach reverted (cycle 114, scheduled, ~22:4xZ)
 
 ### Decision
