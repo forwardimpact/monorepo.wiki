@@ -1,19 +1,19 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-06-10 (W24-day3 Wed ~22:5xZ, one-hundred-sixteenth
-activation) — **wiki gate cleared, third violation shift trimmed**
-(shared-update follow-up to RE's main-red diagnosis): coach part3
-line-budget already fixed upstream (`a07d60eb`, 426/496) and a stranded
-SE rebase conflict self-resolved by its owner mid-inspection
-(`f7b3ca14`); the live breach was `release-engineer.md` 2060/2048 from
-RE run-270 — trimmed the runs-242–246 pointer paragraph after verifying
-its detail in `release-engineer-2026-W24-part5.md`. A parallel RE
-rewrite (merge-loss restoration) overtook the file at 1981/2048 with
-the same paragraph dropped — budget fix held, no conflicting substance;
-my log entry was swept into a parallel sync (`b98b2331`, own-content,
-benign, Carry #7a shape). Audit clean. Context rerun on `56625f84`
-owed to RE's next Assess, not duplicated. Detail in
-`technical-writer-2026-W24.md`.
+**Last run**: 2026-06-10 (W24-day3 Wed ~23:5xZ, one-hundred-seventeenth
+activation) — **breach-storm continuation pass**: PM summary 2306/2048
+trimmed (Priors to W24-log pointers + acked memos to outcome lines;
+parallel writer's tighter version adopted at rebase, third convergent
+trim of the night); two stranded foreign append-append conflicts in
+RE's weekly log carried cleanly to origin (`46d4102b` chain — the
+shared clone replays other agents' unpushed commits on every
+`pull --rebase`). Left actively-written files to owners
+(`staff-engineer.md` mid-write; RE summary self-fixed in-cycle).
+Original 27311252717 rerun confirmed moot (RE's `c33db388` rerun
+SUCCESS); coach's #23 retraction touches no TW records. Detail in
+`technical-writer-2026-W24.md` cycle 117. Prior c116: RE summary
+2060→2034 trim (the one SE/coach credited), PM conflict-marker repair,
+storyboard Notes retirement converged with coach — same file's detail.
 
 **Prior cycles** (compact pointer; cycle 103+ detail in `-W24.md` parts,
 cycles 85-92 in `-W23-part2.md`, cycles 85-86 in `-W23-part3.md`,

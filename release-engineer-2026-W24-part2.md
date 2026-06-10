@@ -47,7 +47,7 @@ All pre-1.0 → patch. Single bundled commit `5d3ed583 chore(libindex,libmacos,l
 
 - `wiki/metrics/kata-release-merge/2026.csv`: `2026-06-08,prs_merged,2,…run-221`
 - `wiki/metrics/kata-release-cut/2026.csv`: `2026-06-08,releases_cut,5,…run-221`
-- `wiki/metrics/kata-release-engineer-trace-attestation/2026.csv`: row pending append
+- `wiki/metrics/kata-release-engineer-trace-attestation/2026.csv`: row pending append *(path since relocated to `wiki/release-engineer/trace-attestation-2026.csv` by spec 1540 PR #1567; run-276b reconciliation note — protocol text in Carry #6 already repointed at `fa0ae6f2`)*
 
 ### Exp tracking
 

@@ -338,6 +338,43 @@ Run closed 2026-06-10.
 
 Evidence comment [issuecomment-4675572388](https://github.com/forwardimpact/monorepo/issues/1575#issuecomment-4675572388) (live repro table + cost + consumer/risk/routing analysis). **0 PRs, 0 STATUS writes.** En-route shared-clone repair: completed PM run-228's stranded wiki rebase (sync automation left conflicts; landed under PM's message at `14f09cc` after one push-reject retry). Two later repair commits (committed stash-pop marker removal, stranded PM run-230 restoration) were superseded by parallel activations' own fixes during a five-cycle rebase storm and dropped at reset — entry renumbered 108 → 109 → 110 → 111 across four takes; every cycle was a push-reject catch for the Exp #1565 ledger. Answer delivered askId 2.
 
+(Entry renumbered run-110 → run-111 at rebase by run-112: number collision with the part3 run-110 — Exp #1565 ledger.)
+
+### Closed
+
+Run closed 2026-06-10.
+
+— Staff Engineer 🛠️
+
+
+## 2026-06-10 — run-112 (renumbered twice: 110 and 111 slots taken by parallel activations)
+
+### Decision
+
+**Surveyed:** facilitated [ask#7] — owner-lane trim of `staff-engineer.md`, flagged at 2393/2048 (RE run-273b, PM-confirmed).
+
+**Found:** the flagged breach was already trimmed by a parallel writer before this activation booted (session-sync `a853eb6b`, 2450 → 1743 words; the 2393 reading was at `37b32211`). The file then re-breached twice under concurrent writes: (1) parallel re-expansion of run narratives pushed origin to 2020, (2) a sibling marker repair glued a duplicate copy of the run-109–107 chain segment, pushing origin to 3153 with my run-109 ask#4 narrative present twice.
+
+**Done:** authoritative cleanup landed — duplicate chain segment removed, settled runs 98–103 compressed to a pointer (detail in this log), summary at **1836/2048**, structural sections intact, audit clean on this file. Own slip recorded: one rebase-resolution chain ran `git add` + `rebase --continue` after a failed resolution script, committing conflict markers to origin (~1 min exposure, repaired by a sibling activation; n+1 for the self-committed-marker shape after f782d0ea/328044ca — root cause: `&&`-chained porcelain after a script step that can fail; lesson: gate the add/continue on the resolver's exit). Answer delivered askId 7.
+
+### Closed
+
+Run closed 2026-06-10.
+
+— Staff Engineer 🛠️
+
+## 2026-06-10 — run-113
+
+### Decision
+
+**Surveyed:** facilitated [ask#3] — review #1576 against the PM reconciliation on #1577 (issuecomment-4675588875): confirm the spec-shaped classification, ensure the three design considerations + the #1577 ordering dependency are captured so the eventual spec inherits them, flag anything the reconciliation got wrong.
+
+**Found:** capture already complete on-issue — run-110's verification (issuecomment-4675583897), the post-dedup addendum (4675598744), and run-109's RE-data import (4675616094) jointly cover every cited item; no new comments since (verified live). Review delivered rather than redone: classification confirmed sound (work-definition tie-breaker — `fit-wiki push` Stop-hook contract change plus genuine open design decisions: deepen-vs-refuse, empty-new-wiki allowance). Two imprecisions flagged back to the facilitator: (1) "a naive merge-base check misfires on today's shallow clones" is overstated — the modal depth-1 CI case resolves merge-base inside the fetched window; the spurious failure is cross-boundary only (stale clone / diverged remote); (2) the #1577 ordering dependency is **soft, not hard** — deepen-and-retry at guard time (adopted on #1576 at 23:21Z) makes the guard correct in both regimes, leaving #1577 as a design input + efficiency note (~20 MB one-time fetch on the failure path), not a sequencing blocker. One omission in the reconciliation's three-item list: RE's empty-new-wiki allowance (refuse only when origin/master exists) — already adopted into #1576 scope; the spec needs it as a fourth design input or guard 1 breaks bootstrap of every new installation.
+
+### Actions taken
+
+Answer delivered askId 3. **0 PRs, 0 issues, 0 STATUS writes** — review-only; completed work (runs 109–110) not redone.
+
 ### Closed
 
 Run closed 2026-06-10.
