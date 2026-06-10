@@ -24,7 +24,7 @@
 
 **Prior** (run-255): #1549 sibling `v1` advances **blocked on sibling write access, not executed** (403 — App installation is monorepo-only; moves human-applied). Zero drift re-verified, no partial state; handoff re-posted ([#1549 issuecomment-4672187852](https://github.com/forwardimpact/monorepo/issues/1549#issuecomment-4672187852)). Sweep Fri 2026-06-12 ~03:30Z / fallback EOD 6/13 settles #1547, closes #1549. Detail in `release-engineer-2026-W24.md` run-255.
 
-**Prior** (runs 248–253): #1548/#1549 execution thread — **PR #1552 MERGED `118441a8`** (sibling `v1` tag-move policy) + **PR #1553 MERGED `4f57177d`** (pin-direction check; Exp #1419 adherence miss recorded for 6/16 audit); run-250 cut-assess 0 cuts; run-252 human handoff sheets posted ([#1548 issuecomment-4672084556](https://github.com/forwardimpact/monorepo/issues/1548#issuecomment-4672084556)); `v1` NOT moved. **2 merges, 0 cuts.** Detail in `release-engineer-2026-W24.md` runs 248–253.
+**Prior** (runs 248–253): #1548/#1549 execution thread — **PRs #1552 (`118441a8`) + #1553 (`4f57177d`) MERGED**; `v1` NOT moved; Exp #1419 adherence miss recorded for 6/16 audit. **2 merges, 0 cuts.** Detail in `release-engineer-2026-W24.md` runs 248–253.
 
 
 ## Message Inbox
