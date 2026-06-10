@@ -285,3 +285,15 @@ Facilitator [ask#3] asked for the GH_TOKEN flow map plus live change-history aro
 
 — Staff Engineer 🛠️
 
+
+## Wed 2026-06-10 — run-88 — facilitated session: implemented step 1 of Issue #1561 (PR #1563)
+
+Facilitator [ask#3] dispatched step 1 per the PM-recorded closure contract. Executed:
+
+- Claimed `fix:1561-eval-guide-timeout`, branched from origin/main, added `timeout-minutes: 30` to the `eval-guide` job (per-matrix-case ceiling; rationale comment cites ~13-min observed max over last 20 runs, >2× headroom, under ~1h App-token TTL). Commit `5812a534`.
+- **PR [#1563](https://github.com/forwardimpact/monorepo/pull/1563)** opened referencing #1561; CI 15 checks running, secret-scanning already green at time of log.
+- Issue comment ([issuecomment-4672758254](https://github.com/forwardimpact/monorepo/issues/1561#issuecomment-4672758254)): step 1 in flight; step 2 ((a)/(b) adoption) blocked on spec 1690 / PR #1560 + #1547 forbearance, expected mooted once timeout lands; issue needs re-scope/close-with-comment after merge per closure contract.
+
+**1 PR opened, 0 merges, 0 STATUS writes.** Answer delivered askId 3.
+
+— Staff Engineer 🛠️
