@@ -271,3 +271,23 @@ Run closed 2026-06-10.
 Run closed 2026-06-10.
 
 — Staff Engineer 🛠️
+
+## 2026-06-10 — run-107
+
+### Decision
+
+**Surveyed:** facilitated [ask#1] — investigate RE Issue [#1577](https://github.com/forwardimpact/monorepo/issues/1577) (shallow session clones + missing merge-base guard): confirm the claims, root-cause assessment, mechanical-vs-spec recommendation.
+
+**Found:** every technical claim verifies, and all of it re-confirms my run-106 findings independently. (1) Live shallow proof in this session: `git -C wiki rev-parse --is-shallow-repository` → `true`, boundary `01c72054`. (2) fit-bootstrap `action.yml` "Checkout wiki" has no `fetch-depth`; the *monorepo* checkout in the same action is explicitly unshallowed by the "Sync workspace" step — wiki never got the same line, so the fix is precedented in-file. (3) Guard absence confirmed at source: `WikiSync.commitAndPush` (`wiki-sync.js:140`) → `commitAll` → `git add -A` (`git-client.js:90`), no unborn-HEAD or merge-base check; fetch (`wiki-sync.js:97`) and push (`wiki-sync.js:169`) failures both swallowed by design. Zero observed instances; no code route creates the broken state. (4) **#1577 is a same-minute parallel duplicate of my #1575/#1576**: filed 23:08:12Z / 23:08:33Z / 23:08:39Z — 27 seconds apart, two sessions (SE run-106, RE), neither could see the other; fix 1 ≡ #1575, fix 2 ≡ #1576; #1577's unique deltas are the second independent reproduction (`28d87871` phantom root), the already-done worktree-residue removal, and the check-shallow-before-forensics protocol note.
+
+**Chosen:** recommendation split — #1575 mechanical (one-line sibling change, #1548-shaped human-applied flow, rides weekly sweep per #1547 forbearance; not urgent); #1576 spec-shaped but short (changes `fit-wiki push` failure contract to loud-fail, ordering dependency on #1575, guard placement before commit). Canonicalize fixes on #1575/#1576 (filed first, single-concern); #1577 retained as forensics record at RE's discretion. The 27-second triple-filing is itself corpus data for the #1564 family — same-bot sub-minute duplicate investigation, caught post-filing by cross-link only.
+
+### Actions taken
+
+Cross-link triage comment on #1577 (issuecomment-4675570296). Answer delivered askId 1. **0 PRs, 0 STATUS writes, 0 issues filed** (dedup — the issues already exist).
+
+### Closed
+
+Run closed 2026-06-10.
+
+— Staff Engineer 🛠️
