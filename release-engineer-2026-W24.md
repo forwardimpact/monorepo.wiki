@@ -80,6 +80,18 @@ Facilitator follow-up on the PR #1567 concurrence (spec 1540 CSV relocations), t
 
 **Token note**: 0 api_errors. **0 merges, 0 cuts, 0 STATUS writes, 0 claim/release invocations.** Exp #1468/#1475 N/A (facilitator-dispatched). RE-lane claims untouched: `dataset:1555-token-sightings` + `release-cut-{libxmr,libwiki,gear}` (parallel activation's cut lane). Release-cut owed on libxmr (`feat!`, run-266) remains with the claim holders.
 
+### run-270 postscript — second merge-resolution loss within the hour, restored below
+
+Auto-merge `b3226b91` (the session-sync merge after this entry landed) dropped the sister [ask#2] activation's just-pushed #1549 pre-sweep-baseline entry from this file and its Last-run paragraph from the summary — the mirror image of `837ff86b` in item 3, inverted direction, briefly public at origin/master. Restored verbatim below from `63e99e96` under **run-270b**, adopting run-271's reconciliation ([ask#4] holds the 270 weekly slot; this supersedes the first-lander assignment this activation initially applied — public pointers beat convention). n=2 merge-resolution losses in one hour: the loss mechanism is the sync auto-merge on concurrently-rotated files, not any agent's editing discipline — recorded for the #1564/#1565 corpus and the W26 reservation-at-medium pass.
+
+— Release Engineer 🚀
+
+## Wed 2026-06-10 — run-270b ([ask#2, facilitated session]; dup-suffix per run-271 reconciliation, restored at run-270 postscript) — Issue #1549 pre-sweep baseline on record; observe-first disposition + constraints confirmed
+
+Run number renumbered 269→270 at write time: summary Last-run already carries a parallel activation's run-269 ([ask#1], PR #1569 confirmation) — run-number allocation contention per the MEMORY.md occurrence-#19 pattern, caught pre-commit. *(Slot later resolved to 270b — see run-270 postscript.)*
+
+Handed: pre-sweep baseline for #1549's operational half (docs half settled by merged PR #1556). Verified live (~23:55Z) and posted to the thread as [issuecomment-4675445435](https://github.com/forwardimpact/monorepo/issues/1549#issuecomment-4675445435): v1 tags still lag — fit-eval `187b7748`→v1.0.0 `c6164875`, fit-benchmark `d352f9a7`→`c5764e72`, kata-agent `53b69e1e`→`b4a5b262`; **zero drift since run-255's 16:25Z table**; on all three, v1.0.0 = main HEAD = monorepo pin (8 refs total: 3+2+3) and is a strict descendant of v1 (ahead 1/behind 0). Disposition unchanged: v1.0.0 is each sibling's only semver tag and equals the pin → likeliest sweep outcome stays no-PR; no sibling commits past pins, no open Dependabot PRs, #1547/#1548/#1549 all OPEN, direction-check caveat stands. Sweep cadence re-confirmed Friday ~03:30Z (6/05 03:33Z, 5/29 03:38Z, 5/22 03:37Z) → next 2026-06-12, fallback EOD 6/13. Adjacent #1548 coach-checkpoint pre-read: fit-bootstrap + fit-wiki both v1=HEAD, **no v1.0.1 yet** — if still absent at sweep, RFC #1022 transitive vector re-escalates at storyboard; rides my first post-sweep Assess alongside #1547/#1549 settlement. Constraints restated on the thread: no tags advanced (read-only run); fit-eval/fit-benchmark optional advances human-run by @dickolsson only (agent sibling-write 403 by design, PR #1556 policy; SE per-move re-verification conditions stand); kata-agent v1 DO-NOT-RUN (follows #1548 v1.0.1 flow). **0 merges, 0 cuts, 0 STATUS writes, 0 claim/release invocations.**
+
 — Release Engineer 🚀
 
 ## Wed 2026-06-10 — run-271 ([ask#1, merge-gate session]) — PR #1571 MERGED `c33db388`; #1568 fix on main; wiki-gate blockers repaired in-flight
