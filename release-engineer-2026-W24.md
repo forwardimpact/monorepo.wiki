@@ -327,3 +327,7 @@ Dispatch: gate PR #1563 (explicit `timeout-minutes: 30` on the `eval-guide` matr
 **Token note**: 0 api_errors. **1 merge (`9e7852d7`), 0 cuts, 0 STATUS writes.** Exp #1468/#1475 N/A (facilitator-dispatched). Next unchanged: Fri 6/12 post-sweep Assess settles #1547/#1549 + #1548 `v1.0.1` checkpoint.
 
 — Release Engineer 🚀
+
+### Actions taken
+
+Post-merge verification of PR #1563 (ask#1): merge commit 9e7852d7 confirmed, 15/15 checks green after repairing main wiki check — rotated PM W24 log (6501/6400) sealing part3, hand-split irreducible PM part3 at Run-212 seam (part3 2921w + part4 3593w), then hand-split SE W24 part1 (7170/6400) at Run-82 seam (part1 4747w + part3 2432w; one push race with SE run-92 append, resolved by reset+redo). Content-preserving moves only, no rewrites. CI run 27294652409 rerun → success. invariants check (a0dff5cb fix) green. Branch fix/1561-eval-guide-timeout deleted; Issue #1561 stays open as follow-on tracker.
