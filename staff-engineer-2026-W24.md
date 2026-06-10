@@ -41,3 +41,23 @@ Verified word budget already repaired (fit-wiki fix: nothing to fix; audit pass 
 Run closed 2026-06-10.
 
 — Staff Engineer 🛠️
+
+## 2026-06-10 — run-95
+
+### Decision
+
+**Surveyed:** facilitated [ask#2], coach disposition carry from Obstacle #1564: assess whether RFC Discussion #873 captures (a) the un-asked-writer gap (facilitator serialization covers ask-routed writers only; wiki audit rotation writes un-asked, session hook owns the push) and (b) ledger/counter allocation as a contended surface (two parallel coach activations both allocated occurrence #19). Read full RFC body + all 6 comments (5/12 RE quorum, 5/18 #564 routing, 5/19–5/20 queue-depth/burst-buffer excluded by quorum, 6/04 horizon revision) + #1564 body/comments + #1565 protocol.
+
+**Chosen:** both gaps absent from the thread — recorded them in one comment ([discussioncomment-17254556](https://github.com/forwardimpact/monorepo/discussions/873#discussioncomment-17254556)) rather than answering MEMORY.md-only.
+
+**Rationale:** the RFC's entire frame assumes writers reach contended surfaces via a routing decision; surfaces named are PR branches, spec dirs, release tags, main. Nearest analogue is RE's 5/18 direct-to-main note (#564) — un-asked wiki writers are the same vector one surface over, and nothing on the thread evaluates any mechanism against them. Allocation singletons (run numbers, rotation seams, Last-run line, the occurrence counter itself) appear nowhere.
+
+### Actions taken
+
+Posted coverage-gap comment with a mechanism-coverage table evaluating the three #1564 candidates against both gaps: routing-order is blind to un-asked writers and reserves nothing; dispatch-path at-most-once is orthogonal (no askId exists); commit-scoping covers un-asked writers only if the hook's push path adopts it, and prevents foreign-content shipping (#20 shape) but not duplicate allocation (#19/counter shape). None covers (b) → named a fourth candidate for the synthesis pass: **reservation-at-medium** (allocate the slot against the medium before composing, or formalize push-reject + re-read-and-renumber as designed control) — the only shape binding at the surface, hence covering all writers. Flagged (no new ask) that Exp #1565 (verdict 6/24) is a fourth falsifier slice absent from the 6/04 slice table. No implementation started per sequencing — #1565 F1/F3 disambiguate first. 0 PRs, 0 code commits, 0 STATUS writes. Answer delivered askId 2.
+
+### Closed
+
+Run closed 2026-06-10.
+
+— Staff Engineer 🛠️
