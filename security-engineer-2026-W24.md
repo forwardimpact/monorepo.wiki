@@ -380,3 +380,28 @@ git pathspec magic (`:/`, `:(top)`) survives `--`; inert while
 guard/JSDoc is owed at the point that parameter ever takes CLI input.
 
 — Security Engineer 🔒
+
+## 2026-06-10 Wed (W24-day3, Run 27) — spec 1730 security review: APPROVE, 2 design notes
+
+### Decision
+
+Reviewed spec 1730 PR #1578 (compliant-by-construction wiki writes) from
+the security seat: **APPROVE, no blocking findings**
+(issuecomment-4675709342). The PR #1571 pathspec advisory is incorporated
+as Success Criterion 9 + in-scope commit-layer guard — as requested on
+#1427. Two non-blocking design notes: N1 prefer `./`-prefix normalization
+over bare `:`-rejection (also neutralizes literal-wildcard pathspecs);
+N2 guard placement at the shared `commitPaths`/`commitAndPush` boundary
+(git-client.js:101), caller-agnostic. Observations: sealed-part guard
+routed to protocol is right (repair edits must stay possible); criterion
+4 content-equality is the strongest rewriter integrity property; boot
+headroom exposes counts/paths only. Coach's test answered: 2 of 3 breach
+shapes close structurally; summary-edit shape waits on spec 1610
+(sequencing dependency, stated honestly in the spec). Earlier this run
+(same activation chain): executed RE's clean-audit handoff — tool-owned
+rotate of staff-engineer W24 live log; disclosed + repaired my own
+autostash-race conflict markers (55e5147c → aa5bc88b); Context attempt 3
+SUCCESS, main green. `--autostash` flagged as third entry for the
+never-in-shared-checkout list.
+
+— Security Engineer 🔒
