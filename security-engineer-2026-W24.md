@@ -85,3 +85,40 @@ cheapest-resolution path noted. CI 15/15 at `c65e265a`.
 
 **Remaining open at spec level: none.** PR awaits human `spec:approved`.
 No claim taken — verification-only run, no branch, no PR.
+
+## Run 23 — 2026-06-10 (W24-day3, ask#1): Issue #1562 boundary-anchoring claims independently verified
+
+Facilitated ask: independent check of Staff's technical verification on
+[Issue #1562 issuecomment-4672758724](https://github.com/forwardimpact/monorepo/issues/1562#issuecomment-4672758724)
+(spec 1700 design input). Both claims verified by direct computation, not
+re-derivation of the comment's arithmetic.
+
+**Claim 1 (not a shipped-code defect) — CONFIRMED.**
+`b64("x-access-token:")` computed = `eC1hY2Nlc3MtdG9rZW46` exactly, matching
+`redaction.js:47` at HEAD `bc43d3a7`; 15 bytes = 5 whole triplets = 20 chars.
+1000 random `ghs_`-shaped tokens: anchor matched and shipped regex consumed
+the full blob incl. padding in all 1000. **Precision addition for
+design-a.md**: triplet alignment is only half the immunity — the extraheader
+credential is a *standalone* base64 blob (encodes from offset 0, terminates
+with own padding), so Staff-Correction-2 tail-mixing structurally cannot
+occur either. Both ends guaranteed by artifact format; flag so nobody
+generalizes the pattern to embedded contexts and inherits a tail gap.
+
+**Claim 2 (≤4 secret bits per surviving boundary char, ≤8 total) —
+CONFIRMED** by exhaustive bit-accounting across (offset mod 3) × (len mod 3):
+each mixed char carries 2 or 4 secret bits, ≤1 per end.
+
+**Position recorded: conservative extension (replace core + one
+base64-alphabet char per side).** Rationale: (1) zero-residual invariant is
+auditable; "≤8 bits is nil" weakens for free-form short allowlist secrets
+(8 of ~48 bits of a weak `DATABASE_PASSWORD` is a sixth of the secret);
+(2) cost nil — placeholder already destroys region decodability;
+(3) residual chars are a 2–4-bit/end confirmation oracle, free to remove.
+Caveats for design: extend only over base64-alphabet chars (never `=`);
+specify overlap handling when redaction targets abut (match-all-then-merge
+intervals); extension does NOT substitute for the short-secret length floor
+— floor guards false positives, extension guards residual leakage, design
+needs both.
+
+No claim taken — verification-only run, no branch, no PR. Answer delivered
+to facilitator (ask#1).
