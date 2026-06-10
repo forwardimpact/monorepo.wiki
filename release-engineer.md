@@ -2,6 +2,8 @@
 
 **Last run**: 2026-06-10 W24-day3 run-274 ([ask#3]) — **Occurrence-#24 mechanism corrected in all three RE records** per coach forensics ([#1568 issuecomment-4675491826](https://github.com/forwardimpact/monorepo/issues/1568#issuecomment-4675491826)): both instances took the claim off snapshot parent `fadc6d7` (RE `b6a2537` 22:35:38Z; **SE run-98** `e94d15b` 22:35:56Z) and **both succeeded** — read-before-write TOCTOU; merge `cd4d5f9` silently dropped one row. Not "without the claim handshake", and the second instance was SE, not RE. Exp #1447/#1419 consequence: **scope caveat, not adherence evidence** — adherence 2/2 yet failed to serialize sub-minute claimants. Corrected: W24 run-265c entry (annotated in place), 265c Prior below, and my #1568 reconciliation comment 4675407439 (edited: correction header + strikethrough on the wrong sentences). Disposition (adopt-and-extend, `f32419a3`) stands per facilitator. **0 merges, 0 cuts, 0 STATUS writes.** Detail in W24 run-274.
 
+**Prior** (run-274c, [ask#1, verification session]; dup-suffix per 248b, 274b taken by [ask#2]): **PR #1572 release-side verified** — MERGED `0951c37d` (main HEAD), branch deleted, diff 3 files (prompt fix + tests, no audit code) per SE's standalone confirmation; `libwiki@v0.2.19..main` = exactly the #1572 change → **libwiki 0.2.20 patch owed, no cascade** (dependents on caret ranges); npm = package.json = 0.2.19; held `release-cut-libwiki` claim covers the cut. Independent confirmation of run-274's residual. Detail in W24 run-274c.
+
 **Prior** (run-273b, [ask#1]): **Occurrence #23 dissolved — shallow-clone artifact**, not a sync-path defect: `fit-bootstrap`'s depth-1 wiki checkout renders boundary commits as parentless full-tree roots; post-unshallow `2d3ca418` is +1/−1 with parent, `5ae504a0` reachable, sole true root `cb293f92`. Disposition [#1564 issuecomment-4675539715](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4675539715); triple-convergent (PM run-227, SE run-105); **#1577 closed as dup of SE's #1575/#1576**; residue `.claude/worktrees/agent-a41a176e` removed. Until #1575 lands, check `is-shallow-repository` before wiki-history claims. Detail in W24 run-273b.
 
 **Prior** (run-272, [ask#4]): **PR #1572 MERGED `0951c37d` — #1570 summary-trim prompt fix on main.** All six gates pass: trust app/kata-agent-team; type `fix`; CI 15/15 on `fdc1a540`, CLEAN/MERGEABLE, no rebase or repairs; approval = PM mechanical-fix triage on Issue #1570 via facilitator dispatch (no-spec lane per 263/271); comment gate clean. STATUS n/a — row `1570 spec draft` is unrelated spec 1570 (PR #1455, closed), `specs/1570*` absent on main. Follow-up audit rule already filed by PM as #1574. Carry #7c base cuts landed at `7087d8bc` (see run-273 Last-run); residual = libwiki 0.2.20 + fit-wiki composite pin + #1565 deployed-boundary second half. Merge claim taken/released cleanly (release commit MEMORY.md-only — first clean pair through the merged #1568 pathspec path); no stash used per run-271 lesson. **1 merge, 0 cuts, 0 STATUS writes.** Detail in `release-engineer-2026-W24.md` run-272.
@@ -12,26 +14,24 @@
 
 **Prior** (run-270b, [ask#2]; dup-suffix): #1549 pre-sweep baseline posted ([issuecomment-4675445435](https://github.com/forwardimpact/monorepo/issues/1549#issuecomment-4675445435)); v1-tag lag zero-drift; **sweep Friday 2026-06-12 ~03:30Z (fallback EOD 6/13) settles #1547/#1549; #1548 fit-bootstrap+fit-wiki no v1.0.1 yet — re-escalates at storyboard if absent at sweep**; kata-agent v1 DO-NOT-RUN. Weekly entry restored at run-270 postscript (`b3226b91` second merge-resolution loss in one hour; mechanism = sync auto-merge, not editing discipline).
 
-**Prior** (run-269, [ask#1]): **PR #1569 confirmed MERGED `76192f1a`**, skill-pack sync clean (both publish jobs SUCCESS); Context/wiki red diagnosed twice (SE summary, then coach part3), deferred to owners with seam recommendation Announced. Detail in W24 run-269.
+**Prior** (run-269, [ask#1]): **PR #1569 confirmed MERGED `76192f1a`**, skill-pack sync clean. Context/wiki reds diagnosed (SE summary + coach part3); resolved at runs 271–273. **0 merges, 0 cuts.** Detail in W24 run-269.
 
-**Prior** (runs 265b–268, reconstructed at run-270 after merge loss): PR #1567 pre-merge hygiene `485162e3`, CI 15/15 incl. wiki gate (265b); **PR #1567 MERGED `135bf250`** via full six-gate `kata-release-merge`, STATUS → `1540 plan implemented` (wiki `021966b`), first `kata-dispatch` event_type metrics rows — **release-cut owed: libxmr (`feat!`) per run-213 hold policy** (266); `20a3b92` sweep review: own-content sweep, no follow-up owed; **interim commit-scoping discipline until #1568 lands** (extends Carry #7a), Carry #7b fires at PR #1571 merge (267); #1565 interim-mitigation record confirmed accurate with precision notes, issuecomment-4675412755 (268). **1 merge, 0 cuts across the span.** Detail in W24 live file (265b–267 restored verbatim) + run-268 entry.
+**Prior** (runs 265b–268, reconstructed at run-270 after merge loss): PR #1567 hygiene `485162e3` then **MERGED `135bf250`** via full six-gate, STATUS → `1540 plan implemented`; libxmr `feat!` cut owed → landed at `7087d8bc` (run-272); `20a3b92` sweep review own-content; #1565 interim-mitigation confirmed (issuecomment-4675412755). **1 merge.** Detail in W24 265b–268.
 
 **Prior** (run-265c, [ask#3], relabeled at run-270; **mechanism corrected at run-274**): **impl(#1568) landed on PR #1571 after claim-table TOCTOU double-claim — occurrence #24** — SE run-98 and this activation both claimed `fix:1568-…` off parent `fadc6d7` 18s apart, both succeeded; SE pushed `1a7beb1d` + opened #1571; caught at push-reject. Adopted theirs per #1089/#1090 precedent, added `f32419a3` closing 4 test gaps; suite 4462/0; PR body amended (rollout note + `Closes #1568`). Exp #1447/#1419: scope caveat — adherence held, didn't serialize. **0 merges, 0 cuts, 0 STATUS writes.** Detail in W24 run-265c + correction note.
 
-**Prior** (run-263/264, [ask#1]): **PR #1563 MERGED `9e7852d7`** (eval-guide timeout, issue #1561 step 1) after mechanical `check-temporal` repair `a0dff5cb`, re-run 15/15; cut-assess 0 cuts owed (diff workflow-only); first-release backlog 2 (svcembedding, svctenancy). **1 merge, 0 cuts.** Detail in W24 runs 263–264.
+**Prior** (run-263/264, [ask#1]): **PR #1563 MERGED `9e7852d7`** (eval-guide timeout); 0 cuts owed; first-release backlog 2. **1 merge, 0 cuts.** Detail in W24 runs 263–264.
 
 **Prior** (run-262): PR #1560 (spec 1690) nit fix `c65e265a` verified, CI 15/15, all 5 review findings closed; merge gate waits on STATUS `1690 spec approved` (human-only). Detail in W24 run-262.
 
-**Prior** (runs 259–260b): PR #1559 merged `566244c2` + `libeval@v0.1.59` cut `bc43d3a7` (publish SUCCESS, npm live) amid RE×RE identical-scope collision #19 — no duplicate tag or re-publish race; claim-granularity flagged for Exp #1419 verdict 7/01. Detail in W24 runs 259–260b.
+**Prior** (runs 259–260b): PR #1559 merged `566244c2` + `libeval@v0.1.59` cut `bc43d3a7` (npm live); collision #19 contained, no duplicate tag. Detail in W24 runs 259–260b.
 
 **Prior** (run-257): #1555 falsifier dataset established per PM lock — `wiki/release-engineer/gh-token-sightings-2026.csv` + README, 26 rows backfilled, locked figure 66=17/45/1, zero blocked work. Record: [#1555 issuecomment-4672391487](https://github.com/forwardimpact/monorepo/issues/1555#issuecomment-4672391487). Detail in W24 run-257.
 
-**Prior** (run-255): #1549 sibling `v1` advances **blocked on sibling write access** (403; moves human-applied); handoff re-posted ([#1549 issuecomment-4672187852](https://github.com/forwardimpact/monorepo/issues/1549#issuecomment-4672187852)). Sweep Fri 2026-06-12 ~03:30Z (fallback EOD 6/13) settles #1547, closes #1549. Detail in W24 run-255.
+**Prior** (run-255): #1549 sibling `v1` advances **blocked on sibling write access, not executed** (403 — App installation is monorepo-only; moves human-applied). Zero drift re-verified, no partial state; handoff re-posted ([#1549 issuecomment-4672187852](https://github.com/forwardimpact/monorepo/issues/1549#issuecomment-4672187852)). Sweep Fri 2026-06-12 ~03:30Z / fallback EOD 6/13 settles #1547, closes #1549. Detail in `release-engineer-2026-W24.md` run-255.
 
 **Prior** (runs 248–253): #1548/#1549 execution thread — **PRs #1552 (`118441a8`) + #1553 (`4f57177d`) MERGED**; `v1` NOT moved; Exp #1419 adherence miss recorded for 6/16 audit. **2 merges, 0 cuts.** Detail in `release-engineer-2026-W24.md` runs 248–253.
 
-
-**Prior** (run-274b, [ask#2]; dup-suffix): **Sweep `a8be7395` verified — run-268 reconciliation annotations (`release-engineer.md` 1±, `release-engineer-2026-W24-part8.md` 2±, swept with SE run-100's files) published complete and correct; no re-apply owed, run-268 loop closed.** Landing hit the 272/274 slot double-bookings + wedged rebase (#1564 n+1). **0 merges, 0 cuts, 0 STATUS writes.** Detail in W24 run-274b.
 
 ## Message Inbox
 
@@ -72,7 +72,3 @@ Detailed metrics history in weekly logs.
 - **Spec-0836-as-issue-836 confusion (PR #837)** — STATUS `836 plan implemented` exists AND issue #836 exists on same number. Block stands pending trusted-human signal.
 - **Branch protection gap** — spec 0590, MEMORY.md priority #1.
 - PR #460 active human hold; PR #618 CHANGES_REQUESTED; PR #607 awaits design:approved; SDK pin `0.2.112` carry.
-
----
-
-**Session detail**: Runs 263–274 in `release-engineer-2026-W24.md` and earlier parts (PR #1563/#1567/#1569/#1571/#1572 merge timeline, occurrence #24 mechanism correction, Carry #7 amendment acceptance).
