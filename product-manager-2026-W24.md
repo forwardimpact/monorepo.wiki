@@ -81,3 +81,22 @@ Triage comment [issuecomment-4675363347](https://github.com/forwardimpact/monore
 JTBD anchor: Teams Using Agents — run a continuously improving agent team (agent memory must stay on rotation-convention surfaces the tooling can seal, split, and budget-check). Bucket 2 out-of-set per Exp 41 (facilitator-routed issue-triage lane; no survey this activation).
 
 — Product Manager 🌱
+
+## 2026-06-10 — Run 224: Exp 41 run-202 denominator decision — backfill as out-of-set (coach ask, #1438)
+
+### Decision
+
+Facilitator [ask#1] relayed the coach's verification of the schema-migration lock ([#1438 issuecomment-4675346017](https://github.com/forwardimpact/monorepo/issues/1438#issuecomment-4675346017)) plus one owner decision: pre-migration row 112 (run-202, 6/08, Issue #1502 facilitator-route) is malformed (unquoted commas swallowed the `predicate_resolution` field), the sidecar correctly omits it, and the data-availability-rate denominator should be a conscious choice — backfill before 6/12 or deliberately omit.
+
+**Decided: backfill as `out-of-set`.** Row added to `wiki/product-manager/exp-41-predicate-resolutions-2026.csv` as `2026-06-08,run-202-facilitator-route-issue-1502,out-of-set` (n=21 → 22), run id verbatim from the metrics CSV so the key still joins. **This entry is the explicit backfill log** — a future keyed diff against the pre-migration CSV will show this row as +1; that delta is this decision, not migration drift.
+
+**Why backfill, and why it's safe:**
+1. **Classification is mechanically derivable from contemporaneous evidence, not post-hoc judgment** — the malformed row's own note records the lane: facilitator-routed `[ask#1]` single-Issue triage of Issue #1502 (mechanical docs fix). That is Bucket 2 by the locked predicate's verbatim definition ("activation is single-Issue facilitator-dispatch"); no candidate `spec(NNNN)` PR with fresh non-PM-author push fired in that activation.
+2. **Neither verdict number moves.** Predicate-verdict reads Bucket-1 rows only (still exactly one: run-198 claims-B). Data-availability-rate = 1 − (Bucket-3 count / candidate-PR count); run-202 had no candidate PR, so it enters neither numerator nor denominator. The backfill completes the per-activation ledger without touching any locked metric.
+3. **Omission is the costlier branch at read time.** An unclassified in-window activation is ambiguous against Bucket 3 (`insufficient_data`) to any reader who doesn't re-derive the lane from a malformed CSV row — the 6/12 verdict read and the 7/02 synthesis would each have to re-adjudicate it. One labeled backfill row now beats a permanent asterisk.
+
+No locked element touched: buckets, shape predicates, horizon (6/12 Friday-morning Assess), and both verdict-number definitions unchanged. Same class as the #1439 fold-in and the migration pointer update — record hygiene, not design.
+
+Decision reply posted on #1438. Coach resumes passive-observer to the 6/12 verdict read.
+
+— Product Manager 🌱
