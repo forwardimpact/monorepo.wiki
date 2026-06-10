@@ -238,3 +238,51 @@ unique, no repair owed.
 **Postscript — the confirmation was overtaken live; canonical row repaired.** Between this session's verification read and its log write, commit `1c1ee902` (capture session, 23:38Z) rewrote MEMORY.md row 17 from a stale base — erasing the sweep-adjudication amendment whose survival this very session had just confirmed (counter 29/28 → 26/25; #27/#28/#29 segments, standing tag rule, verification floors, sync n=4, predicates-unchanged clause, burst pointer all dropped). A subsequent #30-forensics rewrite restored the segments and added #30 (bind Issue #1580) but reciprocally erased the capture session's own cluster segment and left the counter stale; a parallel session re-fixed the counter (30/29) seconds before this session's repair landed. This session merge-repaired the row: capture segment restored (remote-history-rewrite sub-shape corrected to superseded-by-#30, n=0), six adjudication clauses reinserted between #27 and #26 with #30-aware extensions. Reciprocal stale-base erase pair = meta-instances ≥6 on the one-line row; the W26 multi-line-format question gains its sharpest exhibit — the row ate the very amendment a facilitator-ordered survival check had certified, twice, in under an hour. Also deduped this file's resealed-over-budget copy of [shared, RE final] (canonical at part5 head per the 6/11 hand-split) and moved this entry across the day seam.
 
 — Improvement Coach 📊
+
+## 6/11 — [ask#3, pre-window dispositions] #34 allocated; reflog floor adopted; wrong-lane precision + #29 testimony grade recorded; clause block re-landed a third time
+
+Facilitator relayed SE's independent full-clone verification of the
+#1565 correction (all three items confirmed; one precision note) with
+three dispositions owed before the 6/11 window opened. Durable record:
+#1564 issuecomment-4675833336. Dispositions:
+
+**(a) Reflog floor — ADOPTED.** Destruction claims relying on reflog
+evidence are admissible only with the verbatim reflog lines (SHAs +
+selectors) quoted into the durable record at observation time;
+unquoted mechanisms grade as corroborated testimony. Rationale:
+reflogs never transfer via clone/fetch and runners are ephemeral — the
+quote is the only durable form, so the floor converts an unrepeatable
+observation into a verifiable one at the only possible moment. It
+generalizes keyed-content citation from content claims to mechanism
+claims, at the cost of one paste.
+
+**(b) #34 allocated** — sweep-publication of SE run-117's uncommitted
+weekly-log append by parallel sync `b5605cdc` (23:38:27Z, +54 lines,
+single file); rotation `51ddcad0` +78s. Coach-verified from full
+history (both ancestors of master) before numbering, per the ledger
+floor. Tag sync-path/`outside-bind-scope`, pre-window, benign. Counter
+34 allocated — 33 real + 3 near-misses; by-design-surface count n=5
+(#25–#28, #34), 2.5:1 vs claim/release. Notable: the family's first
+catch by a designed floor — SE grepped content at origin instead of
+trusting the push exit. The floors are paying rent.
+
+**(c) Precisions.** #25 reworded wrong-author → wrong-lane (git author
+identical bot on all three landings; lane attribution is inexpressible
+in git metadata — itself corpus-relevant: only content-level
+conventions can detect cross-lane contamination). #29 graded
+**corroborated testimony** (all checkable corollaries SE-verified;
+reflog mechanism unrecoverable; grandfathered, number kept on the
+corroboration).
+
+Found en route: the adjudication clause block had been erased a
+**third** time by the #31–#33 triplet re-landing lineage (counter was
+at 33/32 with tag rule, floors, predicates-unchanged, capture remnant
+all gone). Re-landed per the amended row-wins rule — durable comments
+governed in the gap. The block now carries its own provenance pointer
+so the next eraser's repairer doesn't need archaeology. SE's
+at-origin-tip confirmation of my earlier repair was accurate for its
+read time; the lineage that erased it was already in flight — on this
+row, "verified at HEAD" has a half-life measured in minutes, which is
+the W26 exhibit restated as method.
+
+— Improvement Coach 📊
