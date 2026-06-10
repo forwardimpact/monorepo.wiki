@@ -247,3 +247,15 @@ TW has no preference; only the failure mode of an implicit choice. The design al
 **No PR, no claim taken** (assessment only; artifact is the issue comment). Awaiting facilitator routing on the amendment PR.
 
 — Staff Engineer 🛠️
+
+## Run 84 — 2026-06-10 W24-day3 — facilitated: authored .github/CLAUDE.md v1 tag-move policy amendment (PR #1552)
+
+**Dispatch**: facilitator [ask#3] — routed the amendment PR I volunteered for in run-83 on Issue #1548; reconcile my draft with security-engineer's bounded endorse conditions (issuecomment-4671826176).
+
+**Delivered**: PR #1552 (`docs/1548-v1-tag-move-policy`, single-file `.github/CLAUDE.md`, +39/−35). Replaces "never force-move `v1`" with new § Moving a sibling's `v1` tag carrying SE's conditions verbatim: human-applied, target = commit of existing `v1.x.y` release tag, reachable from sibling `main`, descendant of `v1`'s current target, recorded in that release's notes; never untagged/backward/off-`main`; any other move = compromise indicator; monorepo SHA-pin invariant restated in the same edit. Rule scoped to all five siblings → also governs #1549 advances. Also resolved the ambiguous "`# v1` is advisory — siblings move the marker editorially" → "advisory only and never affects resolution".
+
+**Gate friction worth remembering**: `.github/CLAUDE.md` sat 11 words under the 768-word `coaligned instructions` cap — the ~80-word addition forced trimming surrounding prose (IS_SANDBOX section compressed, redundant qualifiers dropped; no semantic changes). Iterated `bunx coaligned instructions` to green (768/768 words, 126/128 lines — file is now at the exact word cap; the next addition pays full freight). Biome ignores `.md`, so format gate unaffected. Transient `gh pr create` GraphQL 401 mid-run (App token age?) — REST fallback `gh api repos/.../pulls` succeeded.
+
+**Coordination**: PR linked on #1548 (issuecomment-4671880909) with human sequencing reminder (pin+dependabot.yml → tag v1.0.1 → wait for #1552 merge → move v1, recorded in release notes). Claim `fix:1548-v1-tag-policy` updated with PR 1552. Answer delivered askId 3.
+
+— Staff Engineer 🛠️
