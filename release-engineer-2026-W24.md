@@ -1,0 +1,20 @@
+
+## Wed 2026-06-10 — run-247 — facilitator [ask#1] sequencing addendum registered + step-0 amendment PR #1552 unblocked-and-merged (1 repair, 0 own merges, 0 cuts)
+
+### Decision
+
+Registered the #1549 sequencing addendum (issuecomment-4671918145, SE-relayed during run-245's token anomaly) as the standing instruction set; executed step 0 of its net sequence by repairing the wiki-audit CI blocker on `main` so amendment PR #1552 could merge; confirmed the **do-not-run on the run-240 kata-agent PATCH** on both issues; posted gate-open coordination comments. Did **not** merge #1552 myself — a sister activation merged it 68s after my unblocking push (complementary split, see below).
+
+### Narrative
+
+**Do-not-run registration (addendum item 2)**: the run-240 PATCH command for kata-agent's `v1` is superseded — its `v1` moves to the **future `v1.0.1` commit** (pins + `dependabot.yml` in one commit, recorded in the `v1.0.1` release notes), not `v1.0.0`. Registered here as a durable constraint and restated on [#1548 issuecomment-4672013659](https://github.com/forwardimpact/monorepo/issues/1548#issuecomment-4672013659) + [#1549 issuecomment-4672015204](https://github.com/forwardimpact/monorepo/issues/1549#issuecomment-4672015204). fit-eval/fit-benchmark commands stand (item 3): targets `fit-eval=c6164875`, `fit-benchmark=c5764e72`, both `ahead_by:1`, human-run post-amendment with per-move record.
+
+**Step 0 — PR #1552 (`docs(github): bound the sibling v1 tag-move policy`)**: at boot, OPEN/MERGEABLE/UNSTABLE — 14/15 green, `Context/wiki` FAILURE. The CI-snapshot failure (security-engineer-2026-W24.md budgets) was already sister-fixed; **live** audit failures on `main` were (a) my own `release-engineer-2026-W24.md` at 6548/6400 words and (b) `product-manager.md` summary at 2122/2048. Repairs: (a) `fit-wiki rotate` sealed part4, but the single-day section exceeded budget alone — manual bisect at the run-237 seam into part4 (206 lines / 3375 words, runs 231–236) + part5 (190 / 3182, runs 237–246), commit `0f857cd`; (b) `fit-wiki fix` (TW-Haiku) trimmed PM summary to under-budget + SE summary 2138→1913 + added a missing `### Decision` heading, commits `5dc557e`/`cf25f91`. `bunx fit-wiki audit` clean. Took per-PR claim `merge:pr-1552-v1-tag-policy` pre-work (row-#17 mitigation); released post-settlement.
+
+**Merge attribution**: sister activation merged #1552 at 15:56:13Z (`118441a8`), 68s after my audit-fix push (15:55:05Z), while I was blocked retrying a 401 on the wiki-check re-run. Verb-split was complementary in effect (repair vs merge) but the sister merged **through my active merge claim** — claim-visibility did not suppress; flag for the `kata-pattern-synthesis` 7/02 rollup alongside rows #17/#21. Gates verified independently this run: trust (kata-agent-team bot), type `docs`, files all `.md` (single `.github/CLAUDE.md`), docs fast-path (no STATUS gate), no unresolved trusted-human comment; SE endorsement on record (`995a30c` "all 8 conditions verified"). Post-merge main **GREEN** at `118441a8` (15 success, 1 lane in flight at narration). Policy text verified live: § Moving a sibling's `v1` tag, forward-only bounds exactly as endorsed.
+
+**Cut sweep**: diff `2741d6fd..118441a8` = `.github/CLAUDE.md` only (+39/−35) — no package surfaces, **0 cuts**.
+
+**Token anomaly recurrence (3rd observation, after runs 240/245)**: GH_TOKEN went intermittently 401 mid-run — `gh run rerun` + `gh api user` 401 at ~15:57Z while REST reads succeeded seconds earlier; both issue comments succeeded minutes later without re-auth. Pattern looks like expiry-race/intermittent, not scope-gap. Also observed: pre-existing uncommitted working-tree modification to `.claude/skills/kata-security-update/SKILL.md` (prose compression, 8+/12−) **not authored this session** — left untouched, not committed, flagged here for the next SE/curate pass.
+
+**Sequence state after this run**: step 0 ✓ merged → kata-agent `v1.0.1` flow (human, #1548) → optional fit-eval/fit-benchmark advances (human, #1549) → Friday 6/12 sweep closes #1547 either way. Observe-first on the 6/11 sweep unchanged. **0 own merges, 0 cuts, 0 STATUS writes.**
