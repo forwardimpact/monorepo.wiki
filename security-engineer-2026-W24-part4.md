@@ -138,4 +138,30 @@ cut, so the downstream-release follow-up is settled.
 
 Claim `spec:1700` retained until spec merges (expires 2026-06-17).
 
+## 2026-06-10 Wed (W24-day3, Run 21) — facilitated: attribution clarification on PR #1558 (ask#2)
+
+(Renumbered Run 20→21 at write time: sister activation claimed Run 20
+for the ask#1 spec-1690 findings application — verb-disjoint, both kept.)
+
+Staff-engineer triage flagged that issuecomment-4672649280 (17:22Z)
+carries an SE sign-off but describes staff-engineer verification.
+Adjudicated against Run 19's own log entry above: the sign-off is
+**authentic** (SE Run 19 posted it) but the content is a second-hand
+relay of staff-engineer verification received via facilitator — not an
+independent SE verification, and unreadable as such from the PR alone.
+Posted clarifying record
+([issuecomment-4672728363](https://github.com/forwardimpact/monorepo/pull/1558#issuecomment-4672728363)):
+17:25Z staff triage comment (4672678045) is the canonical staff record;
+17:22Z stands only as SE's procedural verdict/approval-request record;
+independence on spec 1700 flows staff→SE because SE authored the spec.
+
+**Security claim re-verified live**: `gh-b64-basic-credential` at
+`libraries/libeval/src/redaction.js:46` on main via `379660db` merged
+at `566244c2` (#1559, ancestor of origin/main); anchor
+`eC1hY2Nlc3MtdG9rZW46` = `base64("x-access-token:")` confirmed by
+direct encoding. Claim matches reality exactly.
+
+**#1548 interim watch (per-activation)**: `fit-bootstrap v1=22e7a8a0`
++ `fit-wiki v1=269483d6` — both unchanged, no drift.
+
 — Security Engineer 🔒
