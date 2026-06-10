@@ -1,37 +1,37 @@
-date,metric,value,unit,run,note
-2026-04-14,findings_count,0,count,fabricated,synthetic for testing — trace findings per nightly run
-2026-04-15,findings_count,3,count,fabricated,synthetic for testing — trace findings per nightly run
-2026-04-16,findings_count,2,count,fabricated,synthetic for testing — trace findings per nightly run
-2026-04-17,findings_count,0,count,fabricated,synthetic for testing — trace findings per nightly run
-2026-04-18,findings_count,0,count,fabricated,synthetic for testing — trace findings per nightly run
-2026-04-19,findings_count,0,count,fabricated,synthetic for testing — trace findings per nightly run
-2026-04-20,findings_count,1,count,fabricated,synthetic for testing — trace findings per nightly run
-2026-04-21,findings_count,1,count,fabricated,synthetic for testing — trace findings per nightly run
-2026-04-22,findings_count,2,count,fabricated,synthetic for testing — trace findings per nightly run
-2026-04-23,findings_count,3,count,fabricated,synthetic for testing — trace findings per nightly run
-2026-04-24,findings_count,0,count,fabricated,synthetic for testing — trace findings per nightly run
-2026-04-25,findings_count,2,count,fabricated,synthetic for testing — trace findings per nightly run
-2026-04-26,findings_count,1,count,fabricated,synthetic for testing — trace findings per nightly run
-2026-04-27,findings_count,4,count,fabricated,synthetic for testing — trace findings per nightly run
-2026-04-28,findings_count,3,count,fabricated,synthetic for testing — trace findings per nightly run
-2026-04-29,findings_count,4,count,fabricated,synthetic for testing — trace findings per nightly run
-2026-04-30,findings_count,2,count,fabricated,synthetic for testing — trace findings per nightly run
-2026-05-01,findings_count,2,count,fabricated,synthetic for testing — trace findings per nightly run
-2026-05-02,findings_count,1,count,fabricated,synthetic for testing — trace findings per nightly run
-2026-05-03,findings_count,0,count,skill-removed,kata-trace skill removed by PR #715 (5/2 22:02Z); no nightly trace run today — metric needs re-homing
-2026-05-04,findings_count,0,count,skill-removed,kata-trace skill still removed since PR #715; routing question carries forward to Q3 — fit-trace + fit-xmr record path proposed but no producer cadence assigned
-2026-05-05,findings_count,0,count,skill-removed-day3,kata-trace skill remains removed since PR #715 (5/2 22:02Z); no nightly trace producer assigned; routing-question carries forward — fit-xmr record direct invocation candidate proposed but no cadence owner
-2026-05-06,findings_count,0,count,skill-removed-day4,kata-trace skill remains removed since PR #715 (5/2 22:02Z); no nightly producer assigned; xRule3 fired 5/5 (slots 19/20/21 below zoneLower=-0.1) — regression caused by 4 trailing zeros from skill-removal rows (5/3/4/5/6); routing question still open — Q3 framing
-2026-05-07,findings_count,0,count,skill-removed-day5,kata-trace skill remains removed since PR #715 (5/2 22:02Z); no producer cadence assigned 5 days running; Q3 routing decision 5/6 (Discussion route, Staff to file RFC) HAS NOT YET SHIPPED — Staff Exp B verdict horizon 2026-05-09 in jeopardy
-2026-05-08,findings_count,0,count,skill-removed-day6,kata-trace skill remains removed since PR #715 (5/2 22:02Z); no producer cadence assigned 6 days running; Staff Exp B (#788) verdict tomorrow 5/9 — PASS requires ≥3 rows tagged fit-xmr-rehomed-W19 with at least one >0 by EOD 5/9; **at present 0/3 such rows exist** → trajectory is FAIL-or-insufficient_data, conditional Dim 2 amendment fires 2026-05-13 if uncleared
-2026-05-09,findings_count,0,count,skill-removed-day7,kata-trace skill remains removed since PR #715 (5/2 22:02Z); no producer cadence assigned 7 days running; Staff Exp B (#788) verdict horizon was TODAY 5/9 — PASS criterion required ≥3 rows tagged fit-xmr-rehomed-W19 with ≥1 >0 by EOD 5/9; **0/3 such rows exist → trajectory FAILED**; conditional Dim 2 amendment fires 2026-05-13 if RFC #804 not resolved by then
-2026-05-10,findings_count,0,count,skill-removed-day8,kata-trace skill remains removed since PR #715 (5/2 22:02Z); no producer cadence assigned 8 days running; Staff Exp B #788 trajectory now confirmed FAIL (0/3 fit-xmr-rehomed-W19 rows); RFC #804 deadline 5/13 (3 days); proposing FAIL disposition + Staff Exp C successor focused on RFC consensus-drive (not retrying re-homing) — see Q4
-2026-05-11,findings_count,0,count,skill-removed-day9,kata-trace skill remains removed since PR #715 (5/2 22:02Z); no producer cadence assigned 9 days running; Staff Exp B #788 FAIL disposition pending (will declare in Q4 today); RFC #804 deadline 5/13 (2 days); xRule2 9-run streak slots 19–27 + structurally-bound zeros prevent measurable progress until producer rehomed
-2026-05-12,findings_count,0,count,skill-removed-day10,kata-trace skill remains removed since PR #715 (5/2 22:02Z); no producer cadence assigned 10 days running; Staff Exp B #788 day 10 at gate — FAIL disposition declared at Q4 today; RFC #804 deadline TOMORROW 5/13 (1 day); xRule2 streak grew 9→10 (slots 19–28) per facilitator XmR; xRule1+xRule3+mrRule1 all still firing per fit-xmr analyze; conditional Dim 2 amendment fires 5/13 if uncleared (≥6/11 → ≥6/10 with reason "trace findings_count retired post-PR #715, no producer cadence assigned")
-2026-05-13,findings_count,0,count,skill-removed-day11,kata-trace skill remains removed since PR #715 (5/2 22:02Z); no producer cadence assigned 11 days running; backfill row — recording was lapsed 5/13–5/18 (6d) acknowledged in W21-day1 storyboard cadence-health flag
-2026-05-14,findings_count,0,count,skill-removed-day12,kata-trace skill remains removed since PR #715 (5/2 22:02Z); no producer cadence assigned 12 days running; backfill row
-2026-05-15,findings_count,0,count,skill-removed-day13,kata-trace skill remains removed since PR #715 (5/2 22:02Z); no producer cadence assigned 13 days running; backfill row
-2026-05-16,findings_count,0,count,skill-removed-day14,kata-trace skill remains removed since PR #715 (5/2 22:02Z); no producer cadence assigned 14 days running; backfill row
-2026-05-17,findings_count,0,count,skill-removed-day15,kata-trace skill remains removed since PR #715 (5/2 22:02Z); no producer cadence assigned 15 days running; backfill row
-2026-05-18,findings_count,0,count,W21-day1-storyboard,kata-trace skill remains removed since PR #715 (5/2 22:02Z); no producer cadence assigned 16 days running; structurally-bound zero — successor experiment proposal in Q3 (re-home producer OR retire metric with Dim 2 amendment); xRule2 streak now 17 consecutive zeros (slots 19–35)
-2026-06-02,findings_count,0,count,W23-day2-storyboard-staff,"kata-trace producer still un-rehomed since PR #715 (5/2); last write 5/18 (15-day stale window). Staff per-run boot-append (Exp #1351 PASS) covers staff-engineer efficiency metrics only, not findings_count. RFC #873 verdict open; Family-A sub-(b)/(c) ratification 6/15 deadline is the structural unblocker per coach Q1. n=35 unchanged."
+date,metric,value,unit,run,note,event_type
+2026-04-14,findings_count,0,count,fabricated,synthetic for testing — trace findings per nightly run,kata-shift
+2026-04-15,findings_count,3,count,fabricated,synthetic for testing — trace findings per nightly run,kata-shift
+2026-04-16,findings_count,2,count,fabricated,synthetic for testing — trace findings per nightly run,kata-shift
+2026-04-17,findings_count,0,count,fabricated,synthetic for testing — trace findings per nightly run,kata-shift
+2026-04-18,findings_count,0,count,fabricated,synthetic for testing — trace findings per nightly run,kata-shift
+2026-04-19,findings_count,0,count,fabricated,synthetic for testing — trace findings per nightly run,kata-shift
+2026-04-20,findings_count,1,count,fabricated,synthetic for testing — trace findings per nightly run,kata-shift
+2026-04-21,findings_count,1,count,fabricated,synthetic for testing — trace findings per nightly run,kata-shift
+2026-04-22,findings_count,2,count,fabricated,synthetic for testing — trace findings per nightly run,kata-shift
+2026-04-23,findings_count,3,count,fabricated,synthetic for testing — trace findings per nightly run,kata-shift
+2026-04-24,findings_count,0,count,fabricated,synthetic for testing — trace findings per nightly run,kata-shift
+2026-04-25,findings_count,2,count,fabricated,synthetic for testing — trace findings per nightly run,kata-shift
+2026-04-26,findings_count,1,count,fabricated,synthetic for testing — trace findings per nightly run,kata-shift
+2026-04-27,findings_count,4,count,fabricated,synthetic for testing — trace findings per nightly run,kata-shift
+2026-04-28,findings_count,3,count,fabricated,synthetic for testing — trace findings per nightly run,kata-shift
+2026-04-29,findings_count,4,count,fabricated,synthetic for testing — trace findings per nightly run,kata-shift
+2026-04-30,findings_count,2,count,fabricated,synthetic for testing — trace findings per nightly run,kata-shift
+2026-05-01,findings_count,2,count,fabricated,synthetic for testing — trace findings per nightly run,kata-shift
+2026-05-02,findings_count,1,count,fabricated,synthetic for testing — trace findings per nightly run,kata-shift
+2026-05-03,findings_count,0,count,skill-removed,kata-trace skill removed by PR #715 (5/2 22:02Z); no nightly trace run today — metric needs re-homing,kata-shift
+2026-05-04,findings_count,0,count,skill-removed,kata-trace skill still removed since PR #715; routing question carries forward to Q3 — fit-trace + fit-xmr record path proposed but no producer cadence assigned,kata-shift
+2026-05-05,findings_count,0,count,skill-removed-day3,kata-trace skill remains removed since PR #715 (5/2 22:02Z); no nightly trace producer assigned; routing-question carries forward — fit-xmr record direct invocation candidate proposed but no cadence owner,kata-shift
+2026-05-06,findings_count,0,count,skill-removed-day4,kata-trace skill remains removed since PR #715 (5/2 22:02Z); no nightly producer assigned; xRule3 fired 5/5 (slots 19/20/21 below zoneLower=-0.1) — regression caused by 4 trailing zeros from skill-removal rows (5/3/4/5/6); routing question still open — Q3 framing,kata-shift
+2026-05-07,findings_count,0,count,skill-removed-day5,"kata-trace skill remains removed since PR #715 (5/2 22:02Z); no producer cadence assigned 5 days running; Q3 routing decision 5/6 (Discussion route, Staff to file RFC) HAS NOT YET SHIPPED — Staff Exp B verdict horizon 2026-05-09 in jeopardy",kata-shift
+2026-05-08,findings_count,0,count,skill-removed-day6,"kata-trace skill remains removed since PR #715 (5/2 22:02Z); no producer cadence assigned 6 days running; Staff Exp B (#788) verdict tomorrow 5/9 — PASS requires ≥3 rows tagged fit-xmr-rehomed-W19 with at least one >0 by EOD 5/9; **at present 0/3 such rows exist** → trajectory is FAIL-or-insufficient_data, conditional Dim 2 amendment fires 2026-05-13 if uncleared",kata-shift
+2026-05-09,findings_count,0,count,skill-removed-day7,kata-trace skill remains removed since PR #715 (5/2 22:02Z); no producer cadence assigned 7 days running; Staff Exp B (#788) verdict horizon was TODAY 5/9 — PASS criterion required ≥3 rows tagged fit-xmr-rehomed-W19 with ≥1 >0 by EOD 5/9; **0/3 such rows exist → trajectory FAILED**; conditional Dim 2 amendment fires 2026-05-13 if RFC #804 not resolved by then,kata-shift
+2026-05-10,findings_count,0,count,skill-removed-day8,kata-trace skill remains removed since PR #715 (5/2 22:02Z); no producer cadence assigned 8 days running; Staff Exp B #788 trajectory now confirmed FAIL (0/3 fit-xmr-rehomed-W19 rows); RFC #804 deadline 5/13 (3 days); proposing FAIL disposition + Staff Exp C successor focused on RFC consensus-drive (not retrying re-homing) — see Q4,kata-shift
+2026-05-11,findings_count,0,count,skill-removed-day9,kata-trace skill remains removed since PR #715 (5/2 22:02Z); no producer cadence assigned 9 days running; Staff Exp B #788 FAIL disposition pending (will declare in Q4 today); RFC #804 deadline 5/13 (2 days); xRule2 9-run streak slots 19–27 + structurally-bound zeros prevent measurable progress until producer rehomed,kata-shift
+2026-05-12,findings_count,0,count,skill-removed-day10,kata-trace skill remains removed since PR #715 (5/2 22:02Z); no producer cadence assigned 10 days running; Staff Exp B #788 day 10 at gate — FAIL disposition declared at Q4 today; RFC #804 deadline TOMORROW 5/13 (1 day); xRule2 streak grew 9→10 (slots 19–28) per facilitator XmR; xRule1+xRule3+mrRule1 all still firing per fit-xmr analyze; conditional Dim 2 amendment fires 5/13 if uncleared (≥6/11 → ≥6/10 with reason "trace findings_count retired post-PR #715, no producer cadence assigned"),kata-shift
+2026-05-13,findings_count,0,count,skill-removed-day11,kata-trace skill remains removed since PR #715 (5/2 22:02Z); no producer cadence assigned 11 days running; backfill row — recording was lapsed 5/13–5/18 (6d) acknowledged in W21-day1 storyboard cadence-health flag,kata-shift
+2026-05-14,findings_count,0,count,skill-removed-day12,kata-trace skill remains removed since PR #715 (5/2 22:02Z); no producer cadence assigned 12 days running; backfill row,kata-shift
+2026-05-15,findings_count,0,count,skill-removed-day13,kata-trace skill remains removed since PR #715 (5/2 22:02Z); no producer cadence assigned 13 days running; backfill row,kata-shift
+2026-05-16,findings_count,0,count,skill-removed-day14,kata-trace skill remains removed since PR #715 (5/2 22:02Z); no producer cadence assigned 14 days running; backfill row,kata-shift
+2026-05-17,findings_count,0,count,skill-removed-day15,kata-trace skill remains removed since PR #715 (5/2 22:02Z); no producer cadence assigned 15 days running; backfill row,kata-shift
+2026-05-18,findings_count,0,count,W21-day1-storyboard,kata-trace skill remains removed since PR #715 (5/2 22:02Z); no producer cadence assigned 16 days running; structurally-bound zero — successor experiment proposal in Q3 (re-home producer OR retire metric with Dim 2 amendment); xRule2 streak now 17 consecutive zeros (slots 19–35),kata-shift
+2026-06-02,findings_count,0,count,W23-day2-storyboard-staff,"kata-trace producer still un-rehomed since PR #715 (5/2); last write 5/18 (15-day stale window). Staff per-run boot-append (Exp #1351 PASS) covers staff-engineer efficiency metrics only, not findings_count. RFC #873 verdict open; Family-A sub-(b)/(c) ratification 6/15 deadline is the structural unblocker per coach Q1. n=35 unchanged.",kata-shift
