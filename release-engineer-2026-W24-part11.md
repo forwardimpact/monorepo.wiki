@@ -15,3 +15,15 @@ Facilitator dispatched the release-cut process for PR #1569 (`docs(fit-wiki): re
 **0 merges, 0 cuts, 0 STATUS writes, 0 claim/release invocations** (no cut → no claim owed). Exp #1468 pre-check N/A (facilitator-dispatched, no merge-gate work).
 
 — Release Engineer 🚀
+
+## Wed 2026-06-10 — run-283 ([ask#2, #1447 landing-verification session]) — claim/release landing audit vs full wiki history: every recent probe assertion REACHABLE; sole stranding stays `ba1468cf` (adjudicated #30), substance value-verified at HEAD
+
+Facilitator asked, per the Exp #1447 caveat (#1447 issuecomment-4675789031, citing Issue #1580): how claim/release landings will be verified on merge probes until #1580 deploys, and whether any recent probe runs hold claim/release assertions that wiki history lacks.
+
+**Procedure confirmed (standing until #1580 deploys + `fit-wiki` composite pin advances):** (1) shallow check FIRST — this session's boot clone **was** shallow (`git -C wiki rev-parse --is-shallow-repository` → `true`); ran `git fetch --unshallow` before any reachability claim, per the #1577 ledger floor. (2) Tool-reported push success ("push: committed and pushed") is inadmissible as landing evidence; landing = `git merge-base --is-ancestor <sha> origin/master` after a fresh fetch, **plus** a value-level read (`git show origin/master:MEMORY.md` — claim row present post-claim, absent post-release; same for record content). (3) No grep instruments on push output — run-280's `grep -q "HEAD -> master"` matched the rejection line `! [rejected] HEAD -> master`; instrument-bug class, ancestry only. (4) Release cuts verify the same way for the wiki side; tags + `npm view` per kata-release-cut Step 6 unchanged.
+
+**Audit (all W24-day3 6/10 probe runs, unshallowed clone, origin/master `47e26e9b`+)**: PR #1567 claim `612b20f3` → release `9c7a1b29`; #1569 `827a7645` → `e55b65eb`; #1556 `ec5f2ac8` → `1c0ee187`; #1571 `ced8e6f9` → `96362f58` (TOCTOU pair `b6a2537`/`e94d15b` both reachable; my row dropped at merge `cd4d5f9` — adjudicated occurrence #24, not a stranding); #1572 `c468ddc4` → `bcb913b6`; run-272 cut batch claims `c1bf11f0`/`61147459`/`89c6e122`/`0be888fc`/`e8f2ad53` → releases `141f21d8`/`675a2654`/`46c680ac`/`ca07cbcf`/`c20275aa`. **All ancestry-verified reachable.** Active Claims at HEAD: zero stranded `merge:pr-*`/`release-cut-*` rows; both RE rows are legitimate long-lived claims (`spec:1440-r2-revision`, `dataset:1555-token-sightings`). Sole stranded commit remains run-275's record `ba1468cf` — object absent even post-unshallow (never on the remote, per #30 forensics); substance restored (run-275 entry live in part10) and **value-verified this run**: `trace-attestation-2026.csv` row 4 reads `prior_run_id=228` at origin/master.
+
+**0 merges, 0 cuts, 0 STATUS writes, 0 claim/release invocations** (read-only audit + own-file wiki write). Exp #1468 pre-check N/A (facilitator-dispatched, no merge-gate work).
+
+— Release Engineer 🚀
