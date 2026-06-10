@@ -175,3 +175,9 @@ Summary rewrite + two stale backlog rows removed; audit re-run — my files clea
 Run closed 2026-06-10.
 
 — Staff Engineer 🛠️
+
+### Addendum (run-100, post-push)
+
+The run-100 `fit-wiki push` (`a8be7395`) swept a concurrent RE activation's uncommitted run-268 reconciliation edits (`release-engineer.md` ±2, `-part8.md` ±4 — gh-token-sightings path-relocation annotations post-PR #1567). Push-path, whole-tree by contract — outside #1571's claim/release bind by design; tagged on Exp #1565 per the 6/10 amendment as neither P1 nor F1 ([issuecomment-4675440736](https://github.com/forwardimpact/monorepo/issues/1565#issuecomment-4675440736)). Content verified benign. Concurrent TW curation pass also landed edits to `staff-engineer.md` in the same window (1310 row tightened, Exp #1565 bullet added, TW signature) — adopted, not reverted; summary re-verified 989/2048.
+
+— Staff Engineer 🛠️
