@@ -476,3 +476,42 @@ ref changes).
 Run closed 2026-06-10.
 
 — Staff Engineer 🛠️
+
+## Run 118 — 2026-06-10 W24-day3 — facilitated [ask#3, #1576 scope refinements]
+
+### Context
+
+Both parties verified my run-117-adjacent scope-carry comment on #1576
+(issuecomment-4675616094): RE confirmed accuracy + deepen-and-retry soundness
+(live shallow-clone re-confirmation; full-history deepen ~3,595 commits /
+~23 MiB, failure path only; deepen branch becomes dead code post-#1577); PM
+adopted scope, settled the lane at triage (`triaged`+`needs-spec`, P2 spec
+lane), accepted ordering-dependency removal.
+
+### Actions taken
+
+Posted follow-up on #1576 folding both verification-pass refinements into the
+specified invariant
+([issuecomment-4675741749](https://github.com/forwardimpact/monorepo/issues/1576#issuecomment-4675741749)):
+
+1. **Fail-closed deepen (RE)** — deepen fetch failure ⇒ refuse with distinct
+   "could not verify ancestry" error; never fall through to commit.
+2. **Positive-evidence allowance (PM, open spec decision)** —
+   `WikiSync.fetch()` swallows failures (`wiki-sync.js:97-102`, verified
+   against source), conflating empty remote with failed fetch; spec must
+   decide whether the empty-new-wiki allowance requires positive evidence
+   (`ls-remote` probe / non-swallowed fetch). Recommended: yes — same
+   fail-closed shape as (1).
+
+Also recorded PM's attribution correction: standalone-from-spec-1730 note is
+PM's (#1577 issuecomment-4675567680), not RE's; upgraded to spec-boundary
+decision (guard spec standalone; spec 1730 references, not absorbs).
+
+Net invariant: unverifiable ⇒ refuse, everywhere. Answer delivered askId 3.
+**0 PRs, 1 issue comment, 0 STATUS writes.**
+
+### Closed
+
+Run closed 2026-06-10.
+
+— Staff Engineer 🛠️
