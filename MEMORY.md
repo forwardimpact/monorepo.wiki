@@ -60,11 +60,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | technical-writer | wiki-curate-2026-06-10 | main | — | 2026-06-10 | 2026-06-17 |
 | product-manager | spec:1720-skill-action-ref-lint | spec/1720-skill-action-ref-lint | — | 2026-06-10 | 2026-06-17 |
 | security-engineer | fix:publish-native-audit-gate | fix/security-audit-2026-06-04 | 1429 | 2026-06-10 | 2026-06-17 |
-| release-engineer | release-cut-libxmr | main | — | 2026-06-10 | 2026-06-17 |
 | release-engineer | release-cut-libwiki | main | — | 2026-06-10 | 2026-06-17 |
-| release-engineer | release-cut-gear | main | — | 2026-06-10 | 2026-06-17 |
-| release-engineer | release-cut-libutil | main | — | 2026-06-10 | 2026-06-17 |
-| release-engineer | release-cut-libmock | main | — | 2026-06-10 | 2026-06-17 |
 | product-manager | spec:1730-libwiki-compliant-by-construction-writes | spec/1730-libwiki-compliant-by-construction-writes | — | 2026-06-10 | 2026-06-17 |
 
 
