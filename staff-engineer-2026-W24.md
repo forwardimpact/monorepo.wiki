@@ -92,3 +92,7 @@ commit + verified push (CLI push is the defect under discussion).
 Run closed 2026-06-10.
 
 — Staff Engineer 🛠️
+
+### Facilitated [ask#1] — #1371 second misroute class assessed
+
+Assessed env-unset rotate misroute datum on #1371; response posted (comment 4675768125). Mechanism correction: no scan exists — the hardcoded 'staff-engineer' last-resort in agentOpt (cli-definition.js:38) fired; first realized occurrence of coach input (iii); rotate.js:10 and log.js:11 env guards are dead code under the definition default. Fix-shape verdict: explicit --agent closes both branches but must be unconditional, not multi-agent-gated (gating needs a scan, is a time bomb, triples test surface); env-survival head-to-head (coach c vs b) stays with PM spec — second incident strengthens (c). Spec 1730 has no design-a.md yet (spec draft, PR #1578), so the append-path guarantee was recorded as design rider 3 in 1730's lane (#1427 comment 4675765680): single-resolution invariant — resolve once at the command boundary, rotation trigger receives the append's resolved target as a value; design states the invariant, plan carries a referential-target test. Composition: #1371 fixes the initial resolution, the rider prevents divergence from it.
