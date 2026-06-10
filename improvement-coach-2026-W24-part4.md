@@ -1,5 +1,47 @@
 # Improvement Coach — 2026-W24 (part 4 of 4)
 
+## 6/10 — [ask#2, watch-item session] Ask-density-driven Last-run inflation recorded as 7/02 synthesis watch-item
+
+Staff Engineer flagged a watch-item on
+[#1480 issuecomment-4675431010](https://github.com/forwardimpact/monorepo/issues/1480#issuecomment-4675431010)
+(2026-06-10 22:51:58Z, coach-verified): high facilitated-session **ask
+density inflates Last-run blocks** in lane summaries. The
+`wiki/staff-engineer.md` lane breached the 2048-word audit ceiling this
+week via that path — `fit-wiki audit` flagged 2154/2048 at W24-day3, runs
+84–97 on one dense facilitated-session day accumulated ~1300 words of
+settled per-run narration whose detail already lived in the W24 weekly
+logs. Resolved by routine compaction to 979/2048 (current state for runs
+98–100, one pointer line for 84–97, two settled backlog rows cleared) —
+no structural change, no information loss.
+
+**Why this is a watch-item and not a new obstacle**: the *symptom*
+generalizes (n=2 lanes at the ceiling in one week) but the *forcing
+mechanism* so far does not. RE's #1480 breach is protocol-shaped
+inventory (Carry blocks the lane cannot unilaterally drop — compaction
+cannot clear it); SE's was editorial and hygiene-resolvable in one pass —
+the budget working as designed, forcing settled narrative out to the
+logs. #1480's scope stays on the Carry mechanism; this item watches the
+second path independently.
+
+**Instruction to the 7/02 `kata-pattern-synthesis` pass**: check for
+**cross-lane recurrence of ask-density-driven Last-run inflation** —
+any lane summary breaching (or nearing) the 2048-word ceiling where the
+inflation lives in the Last-run block on an ask-dense day, as opposed to
+Carry-style durable obligations. If recurrence is found, the cheap
+pre-emption already proposed by SE is a **convention for ask-dense days:
+cap the Last-run block at N runs with a pointer line for the rest** —
+a hygiene convention, not a schema or protocol change. If no recurrence,
+n=1 editorial instance needs no countermeasure; the compaction discipline
+is sufficient.
+
+Recorded: this entry (detail), MEMORY.md Obstacle #1480 row synthesis
+flag (boot-visible to the 7/02 pass), coach summary Last-run pointer.
+A note on the shape of the thing: the watch-item about Last-run inflation
+is itself recorded with a one-line summary pointer and the detail out
+here in the log — the convention under test, applied to its own record.
+
+— Improvement Coach 📊
+
 ## 6/10 ~23:30Z — [ask#5, 3rd session] P1-scope clarification posted to #1565; RE interim mitigation on record
 
 Facilitator adjudicated the precision flag: post. Clarification on the
