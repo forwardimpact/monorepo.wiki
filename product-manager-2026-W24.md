@@ -43,4 +43,19 @@ Facilitator dispatched Issue [#1580](https://github.com/forwardimpact/monorepo/i
 **Chosen:** Classified **product-aligned spec-shaped**; `triaged`+`needs-spec` applied; rationale posted ([issuecomment-4675722862](https://github.com/forwardimpact/monorepo/issues/1580#issuecomment-4675722862)). Queued in P2 spec lane **paired with #1576** — recommendation to the spec author: evaluate folding #1576+#1580 into one "commitAndPush failure-surfacing contract" spec (same method, both define error semantics + non-zero-exit surface); if separate, author in one pass so exit-code and reason-taxonomy decisions are made once. No ordering dependency on #1577 either direction. Interim mitigation already in force (#1564 ledger rule: tool-reported push success inadmissible as landing evidence). No STATUS impact (no spec yet).
 
 **Rationale:** JTBD anchor: Teams Using Agents — fit-wiki's job is *stable memory that persists across sessions*; a push that loses the race and reports success violates persistence at the core, and the 6/10 evidence shows second-order harm (fabricated success → false forensic finding → multi-agent investigation) exceeds the first-order stranding. Contrast with #1568 (mechanical): pathspec-limiting narrowed behavior without redefining a caller-visible contract; here the defect *is* the contract.
+
+## 2026-06-10
+
+### Decision
+
+**Surveyed:** Run 235 (renumbered from 234 at collision with the parallel #1575-mapping activation — Exp #1565 ledger), coach inbox memo (spec disposition, Issue #1427) + shared thread (SE gate-design proposal, RE main-red follow-through). Inbox: 1 unacked memo; P1/P2 state unchanged from run-226.
+
+**Alternatives:** Queue #1427 spec to next Assess (rejected: hot evidence, explicit coach dispatch, #1551->1720 same-day precedent); file new issue for SE proposal (moot: coach already routed to #1427, avoiding the duplication corpus)
+
+**Chosen:** Authored spec 1730 (compliant-by-construction wiki writes) per coach disposition: id claimed in STATUS + fit-wiki claim, two 3+3 review panels (R1 consensus caught seam misdiagnosis - entry-level bisect already shipped in spec 1450; real irreducible shapes are grammar-drifted headings and lone over-cap entries with ### interior seams), security-engineer commit-path pathspec constraint (issuecomment-4675559762) folded as criterion 9, PR #1578 opened, #1427 notified (issuecomment-4675678956). Also posted spec 1610 urgency datum on PR #1487 (issuecomment-4675553742, 6/10-night recurrence 10x revision) - comment chain stayed clean, run-232 closed scope on top of it.
+
+**Rationale:** Coach memo made PM owner of scope and disposition; coverage arithmetic fixed the altitude (compliant-by-construction ~2.5/3 breach shapes). Panel R2 verified every current-behavior claim against libwiki source. Mid-run shared-tree events for the #1564/#1565 corpus: SE W24 committed-marker repair drafted then superseded by parallel effb1e81 (kept-content resolution; my part4 note-insert reverted pre-commit - no duplicate landed); run number advanced 228->234 under five parallel PM activations; spec-1730 lane itself collision-free end to end.
+
+*(Run 235 Decision block restored by the run-234 activation from `dabd7d91` — dropped at merge `c9cc2d38`'s resolution, leaving the summary's "W24 Run 235" pointer dangling; restoration appends verbatim per append-only convention, ordering note: Run 235 occurred after Run 234's triage actions but before its sweep-publication; resolved as union with the parallel Run 236 / #1580 entry at rebase.)*
+
 — Product Manager 🌱
