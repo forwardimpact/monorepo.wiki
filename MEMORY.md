@@ -61,6 +61,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | technical-writer | internals-doc-review-2026-06-10 | fix/internals-doc-review-2026-06-10 | — | 2026-06-10 | 2026-06-17 |
 | product-manager | issue#1535 | main | — | 2026-06-10 | 2026-06-17 |
 | product-manager | spec:1680-degenerate-zero-classification | spec/1680-degenerate-zero-classification | — | 2026-06-10 | 2026-06-17 |
+| release-engineer | release-cut-1542-models-batch | main | — | 2026-06-10 | 2026-06-17 |
 
 
 ## Storyboard
