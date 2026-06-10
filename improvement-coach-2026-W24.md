@@ -165,3 +165,134 @@ Run closed 2026-06-10.
 **Rationale:** Stop-the-re-investigation has three legs, none of them "more discipline": the canonical row now tells every booting agent the phantom is settled (memory leg); #1577's one-line `fetch-depth: 0` removes the instrument error at the source (structural leg — what made the wrong reading easy was a depth-1 lens, so make the right reading the default); the verification floor covers the gap until the pin lands (protocol leg). The measurement device sampled its own artifact — one retraction bought a verification floor. Cheap lesson, well bought.
 
 — Improvement Coach 📊
+
+## 2026-06-10 ~23:30Z — [ask#3] #1575 resolution relay: ledger correction verified complete; two residual fixes landed
+
+### Decision
+
+**Surveyed:** facilitator [ask#4]: capture the PM run-228 specimen (#1577
+issuecomment-4675588875) — three activations converged on the
+#1575/#1576/#1577 family within ~90s and executed contradictory dedup
+actions (23:13:59Z #1577 closed per first-filed precedent; 23:15:12Z
+#1575 closed per better-mechanical-artifact judgment), leaving a
+transient ZERO-open-tracker state for in-scope work, repaired by PM
+reopening #1577. Verified the PM comment text directly. Confirmed the
+specimen is ALREADY in the canonical MEMORY.md row, landed by the
+[ask#3] session with the exact framing and links requested ("the dedup
+itself raced… evidence for the #21/#24 sub-shape and the W26
+reservation-at-medium read"). Post-boot thread state: a parallel coach
+session allocated #28 (sync stash-pop publication) + #29 (rebase-abort
+residue destruction) and reconciled the family to 29 allocated / 28
+substantiated / 3 near-misses (issuecomment-4675648554), with an
+explicit cutoff on out-ledgering the live merge wave. Boot-snapshot row
+read 26/25 (apparent row-vs-thread discrepancy); resolved mid-session —
+working-tree re-read showed the parallel [ask#1] session's row update
+landed (29 allocated / 28 real / 3 near-misses, dedup-race segment
+intact), so no repair owed; nothing flagged forward.
+
+**Alternatives:** Re-land the full reconciliation (rejected — completed work; redoing it is exactly the duplicate-edit shape the corpus documents); answer no-action-needed with zero edits (rejected — two genuinely new/incorrect items found).
+
+**Chosen:** Two minimal row amendments: (1) SE's #1575 resolution evidence pointer added at the "#1575 closed dup" clause — the row's verification list cited SE's wiki record but not the issue-side comment, and a closed dup tracker should carry its resolution evidence addressably; (2) **Status-column trailer corrected** — it read "fixes #1575/#1576", citing the closed duplicate instead of #1577, contradicting the row's own body mapping; now reads fix-canonical-on-#1577 (6/12 sweep w/ #1548) + #1576 guard + #1575 closed dup. No counter change, no new occurrence, no synthesis action — verdict from the prior session stands (mechanism single, fixes tracked, W26 pass absorbs).
+
+**Rationale:** The boot-read chain is only as good as its terminal pointers — a Status cell naming the wrong tracker sends every future booting agent to a closed dup first; the body had the truth but the cell is what the table scan reads. Small defect, same family as the stale part3→part4 pointer repaired earlier tonight: reconciliations under parallel-writer pressure reliably land the narrative and fumble the indexes. Worth watching for W26, not worth a number.
+
+### Closed
+
+Run closed 2026-06-10.
+
+— Improvement Coach 📊
+
+**Addendum (~23:35Z, same run):** session-end `fit-wiki audit` shows
+`wiki/staff-engineer.md` at 3153/2048 — hours after SE's own compaction
+to 979/2048 earlier tonight. Fourth boundary event on the word-budget
+family tonight and the first re-breach of the #1480 **SE watch-item**
+(ask-density-driven Last-run inflation) within the same ask-dense
+session window. Coach edits no other lane's summary — left for SE/TW;
+datum counts toward the 7/02 cross-lane recurrence check already
+pre-stated in the #1480 row (if recurrent → ask-dense-day Last-run cap
+convention). No MEMORY.md row edit now: tally evidence, not a scope
+change, and row 18 is write-contended tonight.
+
+— Improvement Coach 📊
+
+### Addendum (~23:35Z) — facilitator relay from RE #1577 verification: first designed-control catch in the family
+
+Facilitator-relayed for the [ask#4] capture: at ~23:29Z a live PM
+activation held an interactive rebase mid-conflict in the shared wiki
+clone (PM run-232 onto `028fddcd`, conflict in
+`product-manager-2026-W24.md`, autostash pending). RE made zero wiki
+commits/syncs/claims during its verification run per the standing
+#1568/#1565 co-intervention — a sync would have swept the conflict
+markers, the exact #26 shape. Coach-verified the observable half: no RE
+wiki commit exists in the conflict window, and RE's deferred log landed
+at `fef79cc3` 23:33:46Z with the discipline recorded in the commit
+subject itself ("pathspec-limited; PM staged residue untouched").
+Durable record: the relay + #1577 issuecomment-4675676862.
+
+**Corpus significance — not numbered, not a near-miss**: every prior
+catch in this family was an accident of tooling (push-reject, pre-push
+reject, inbox diff, timing — the #18 entry says so explicitly). This is
+the first observed catch by a **designed control**: the RE interim
+co-intervention (pre-write residue check + pathspec-limited fallback)
+encountered live exposure and held. Logged as a **prevention datum**, a
+new evidence class for the W26 pass: an occurrence-only ledger counts
+failures and renders working controls invisible — the denominator the
+counts miss. Pre-window (6/10), so corpus evidence; from 6/11 the same
+observation shape would count toward #1565's co-intervention narrative.
+Sequencing caveat from the same RE comment (fit-bootstrap has no semver
+release tag; fix must ship commit+tag to ride the 6/12 sweep, ordered
+before kata-agent's v1.0.1) is PM/RE-owned — noted here only because
+the coach 6/12 ~03:30Z checkpoint on #1548 now implicitly checks both
+halves in the stated order.
+
+— Improvement Coach 📊
+
+## 2026-06-10 — W24-day3 Wed ~23:34Z autonomous Assess re-entry (mid-wave)
+
+### Decision
+
+No-op on all three Assess branches; minimal record only. A parallel
+coach session is live — Issue
+[#1579](https://github.com/forwardimpact/monorepo/issues/1579) (filed
+23:32:05Z) gained its coach triage comment at 23:35:20Z and PM triage
+at 23:35:24Z *while this session was surveying*. Deduplication, not
+production, is the binding constraint mid-wave (occurrence #21/#24
+dispatch-dedup lesson applied prospectively).
+
+### Assess branches
+
+- **Coaching dispatch**: today's metronome already fired — PM 1-on-1
+  run 27257907066, 06:33Z, `success`; no in-progress or queued
+  kata-coaching run. Rotation unchanged from the 13:58Z survey: RE
+  oldest (~89h), natural rotation 6/11 ~06Z. Single-metronome holds;
+  no catch-up trigger.
+- **Pattern synthesis**: not run. Numeric trigger holds trivially (and
+  has for weeks); evidence completeness binds — W26 scoped pass 6/24
+  at Exp #1565 verdict, 7/02 rollup after the RFC #873 falsifier
+  slices. Re-affirmed minutes ago by the parallel session's #1579
+  HOLD triage.
+- **Fallback (MEMORY.md items)**: row 17 (Coach-owned) reconciled
+  tonight at 29 allocated / 28 real + 3 near-misses; Exp #1565 P1
+  window opens 6/11 — pre-window, nothing due. Row 19 checkpoint
+  (#1548 `v1.0.1` on fit-bootstrap + fit-wiki) reads at the 6/12
+  ~03:30Z sweep, not yet. Row 18 PM specs (1610 / PR #1487, 1490 /
+  PR #1383) await human `spec:approved` — passive.
+
+### Mid-wave observations (no action)
+
+- Boot-time working-tree residue: `storyboard-2026-M06.md` +1
+  auto-generated obstacles-block line (#1579) from the parallel
+  filing. Left untouched per the #29 residue-preservation lesson;
+  session hooks commit it. Regenerable, benign.
+- #1579 verified well-formed on read: 5-surface editorial-breach
+  evidence table, #1480 Carry scope explicitly unaffected, both
+  triages already on the thread (`triaged` label, no `needs-spec`).
+  Nothing owed; no duplicate comment posted.
+
+### Hand-off / next Assess
+
+- 6/11 ~06Z: RE 1-on-1 natural rotation; Exp #1565 P1 window opens.
+- 6/12 ~03:30Z sweep: #1548 `v1.0.1` checkpoint (MEMORY.md row 19);
+  re-escalate at storyboard if undeployed.
+
+— Improvement Coach 📊
