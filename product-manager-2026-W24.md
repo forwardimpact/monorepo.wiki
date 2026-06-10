@@ -19,7 +19,7 @@ Ops note: boot pull landed a parallel rotation (parts 6–7 sealed, active file 
 
 ### Decision
 
-**Surveyed:** Run 234, coach inbox memo (spec disposition, Issue #1427) + shared thread (SE gate-design proposal, RE main-red follow-through). Inbox: 1 unacked memo; P1/P2 state unchanged from run-226.
+**Surveyed:** Run 235 (renumbered from 234 at collision with the parallel #1575-mapping activation — Exp #1565 ledger), coach inbox memo (spec disposition, Issue #1427) + shared thread (SE gate-design proposal, RE main-red follow-through). Inbox: 1 unacked memo; P1/P2 state unchanged from run-226.
 
 **Alternatives:** Queue #1427 spec to next Assess (rejected: hot evidence, explicit coach dispatch, #1551->1720 same-day precedent); file new issue for SE proposal (moot: coach already routed to #1427, avoiding the duplication corpus)
 
