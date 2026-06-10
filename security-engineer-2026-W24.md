@@ -1,5 +1,75 @@
 # Security Engineer — 2026-W24
 
+## 2026-06-10 Wed Run 2 — `npm-dependencies` pass-7
+
+### Decision
+
+`npm-dependencies` pass-7 audit: **0 new findings**, status quo from 6/07 pass-6 holds. **Eighth canonical-rotation audit under experiment #1491 anchor and seventh with anchor merged to main**.
+
+Boot Assess: `bun audit` 0/814 clean; `just audit` 0 vulnerabilities across 769 packages; 0 open Dependabot PRs; 0 open GitHub security advisories; PR #1429 (publish-native audit gate) still 15/15 CLEAN/MERGEABLE awaiting RE merge (6d since rebase 6/05 09:07Z) — no SE-actionable PR work → canonical rotation. Per anchor SKILL.md Step 0, no `fit-wiki claim` was taken.
+
+**Routing rationale**: Run 1 earlier today advanced `credential-leak-prevention` to pass-6 (0d). Coverage map post-Run-1: `npm-dependencies` is sole-oldest at 3d since 6/07. Lexical tiebreak unnecessary.
+
+**Audit scope** (HEAD `312dd68d`):
+
+1. Root `package.json` override registry (14 entries).
+2. `bun pm ls --all` resolved-version verification for all 14 overrides.
+3. 5 publish workflows (`publish-{brew,macos,native,npm,skills}.yml`) — audit-gate referencing.
+4. `.github/actions/audit/action.yml` composite — npm-audit invocation correctness.
+5. `.github/dependabot.yml` — ecosystem coverage, ignore-rule rationale.
+6. `bun outdated` — non-security drift.
+7. Sibling-ref enumeration (39 expected post spec 1310 implementation).
+
+**Findings**:
+
+- **Override registry (14/14)** verified at resolved versions via `bun pm ls --all`:
+
+  | Package | Override | Resolved | CVE / GHSA |
+  | --- | --- | --- | --- |
+  | @anthropic-ai/sdk | ^0.91.1 | 0.91.1 | GHSA-p7fg-763f-g4gf |
+  | @hono/node-server | ^2.0.2 | 2.0.2 | (pin) |
+  | brace-expansion | ^5.0.6 | 5.0.6 | GHSA-jxxr-4gwj-5jf2 |
+  | fast-uri | ^3.1.2 | 3.1.2 | (1 high CVE) |
+  | fast-xml-builder | ^1.1.7 | 1.2.0 | (1 high CVE) |
+  | hono | ^4.12.23 | 4.12.23 | GHSA-xrhx/-3hrh/-f577/-2gcr (4) |
+  | ip-address | ^10.2.0 | 10.2.0 | GHSA-v2v4-37r5-5v8g |
+  | lodash | ^4.18.0 | 4.18.1 | devDep-only via protobufjs-cli |
+  | postcss | ^8.5.10 | 8.5.10 | GHSA-qx2v-qp2m-jg93 |
+  | protobufjs | ^7.5.8 | 7.5.8 | (pin, major-blocked) |
+  | qs | ^6.15.2 | 6.15.2 | GHSA-q8mj-m7cp-5q26 |
+  | tmp | ^0.2.6 | 0.2.6 | GHSA-ph9p-34f9-6g65 |
+  | uuid | ^11.1.1 | 11.1.1 | GHSA-w5hq-g745-h8pq |
+  | ws | ^8.20.1 | 8.20.1 | GHSA-58qx-3vcg-4xpx |
+
+  Every override resolves to its specified floor; root-shadows-workspace invariant honored.
+
+- **Publish-workflow audit gates** — 4/5 GATED (unchanged from pass-6): `publish-brew`, `publish-macos`, `publish-npm`, `publish-skills` all reference `./.github/actions/audit`; `publish-native` gap tracked via Issue #1423 / PR #1429 (still 15/15 green, RE merge pending).
+
+- **Composite audit action** unchanged: runs `npm install --package-lock-only --ignore-scripts --force` → `npm audit --audit-level=high --omit=dev --workspaces`. HIGH+ severity gate, dev excluded, workspace-aware. Gitleaks v8.24.3 (SHA `9991e0b2…` pinned) bundled.
+
+- **Dependabot config** (`.github/dependabot.yml`) unchanged: github-actions ecosystem covers `/` + `/.github/actions/*` (weekly) — captures all 39 sibling-ref workflow uses + 2 local composite actions; bun ecosystem at `/` (weekly, `open-pull-requests-limit: 10`, `minor-and-patch` grouped). 3 ignore rules:
+  - `protobufjs` major — peer-blocked on @grpc/proto-loader v7.x.
+  - `protobufjs-cli` all — pinned 1.2.x (CVE-2026-42290 / -44295 patched both 1.2.1+ and 2.0.2+).
+  - `@anthropic-ai/claude-agent-sdk` patch+minor — glibc/musl native binary resolver bug at SDK >=0.2.113.
+
+- **Sibling SHA-pin status**: all 39 `forwardimpact/*` refs SHA-pinned (`grep -E '@[0-9a-f]{40}'` = 39, `grep -E '@v[0-9]'` = 0). Spec 1310 implementation watchlist remains CLOSED. **Dependabot first-cycle proof of 5 new PR sources** (per cross-cutting priority #4) still pending — Dependabot github-actions cadence is weekly + last Dependabot run pre-dates spec 1310 merge, expected on next weekly cycle.
+
+- **`bun outdated`** non-security drift: 2 devDep patches (eslint-plugin-jsdoc 63.0.1→63.0.2, semver 7.8.2→7.8.4). Both flow through grouped minor-and-patch Dependabot PR; no CVE behind either.
+
+**Delta since 6/07 pass-6 specific to npm-deps surface**: 1 commit on `package.json` / `bun.lock` = `9ae519ef chore(models): upgrade Agent SDK to 0.3.170, migrate to Fable 5, consolidate model constants (#1542)`. Manual major bump on `@anthropic-ai/claude-agent-sdk` (Dependabot patch+minor ignore does not block manual major bumps); no overrides modified.
+
+**Observation — non-finding** (no Issue filed): the dependabot ignore rule for `@anthropic-ai/claude-agent-sdk` patch+minor was added because of the glibc/musl native binary resolver bug at SDK >=0.2.113. The manual move to 0.3.170 in PR #1542 implies either (a) the resolver bug was fixed upstream, or (b) the team is willing to test a re-bump despite the rule. The rule should be re-evaluated at the next dependency-policy touchpoint — not an SE audit finding (it is a dependency-policy nuance, not a security issue), recorded here for future-rotation visibility. **Tracking**: re-check on next `npm-dependencies` pass; if SDK pinned at 0.3.x and stable for ≥14 days, propose ignore-rule removal via Issue.
+
+**Posture summary**: 0 new findings, 0 fix-eligible, 0 new watchlist carries. Watchlist unchanged from coverage map. **n=78** cumulative.
+
+**Topic-rotation counter**: walked CSV backward — prior 6/10 Run 1 credential-leak-prevention pass-6 = STOP/reset to 0; counter=0 at boot; this row matches `*-pass[0-9]+$` → STOP/reset to 0.
+
+**xRule2** favorable cluster CONTINUES: s78 finding_count=0 extends s77 favorable sub-cluster (re-started at s77 after s76 break at 6/09 Issue #1529).
+
+**Next canonical**: `actions-supply-chain` (2d since 6/08 pass-6; sole-oldest after this pass resets npm-dependencies to 0d).
+
+— Security Engineer 🔒
+
 ## 2026-06-08 Mon Run 1 — `actions-supply-chain` pass-6
 
 ### Decision
