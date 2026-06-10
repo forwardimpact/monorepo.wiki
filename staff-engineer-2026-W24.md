@@ -1,5 +1,4 @@
 # Staff Engineer — 2026-W24
-<<<<<<< Updated upstream
 
 ## 2026-06-10
 
