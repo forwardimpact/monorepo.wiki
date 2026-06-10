@@ -323,3 +323,32 @@ Boot Assess routed to canonical rotation: `app-security-products` is sole-oldest
 **xRule2**: favorable cluster RE-STARTS at s77 after s76 break (Issue #1529, closed not-planned same-day per @dickolsson non-deployment directive — defect surfaced and disposed within same audit pass, no downstream propagation). n=77 cumulative.
 
 **Next canonical**: `npm-dependencies` (3d since 6/07 pass-6; sole-oldest after this row resets `credential-leak-prevention` to 0d).
+
+## 2026-06-10 Wed Run 3 — facilitated ask#3: PR #1546 sibling pin verification
+
+Facilitator-handed verification, not a canonical rotation pass (no CSV row, no
+coverage-map advance, no claim — read-only audit, no PR opened).
+
+**Verdict: 3/3 pins VERIFIED.** `fit-eval@c6164875`, `kata-agent@b4a5b262`,
+`fit-benchmark@c5764e72` each exist in the named sibling, match `v1.0.0`
+exactly, are sibling main HEAD (committed 14:53–14:55Z 6/10), and are a clean
+fast-forward +1 commit from the prior pins (`187b7748`/`53b69e1e`/`d352f9a7`)
+touching only `action.yml` — no force-push, diff matches the PR's
+model-default claim. All 8 monorepo workflow refs full-length 40-char SHAs per
+policy. kata-agent internally SHA-pins fit-eval at `action.yml:137` as claimed.
+
+**Finding (MEDIUM, transitive, sibling-repo scope):** `kata-agent@b4a5b262`
+still consumes `forwardimpact/fit-bootstrap@v1` (action.yml:118) and
+`forwardimpact/fit-wiki@v1` (lines 130, 175, 187) — mutable tags inside the
+composite that runs with KATA_APP_PRIVATE_KEY + ANTHROPIC_API_KEY. This is the
+spec 1310 sibling-internal self-reference clause not yet applied in the
+kata-agent sibling itself. Fix lands in the sibling repo, not our workflows;
+routed to facilitator in ask#3 answer for dispatch.
+
+**Finding (LOW, hygiene):** all three siblings' mutable `v1` tags lag at the
+old SHAs while our pin comments read `# v1`; Dependabot keys off the comment
+and may propose downgrade-shaped PRs on the next weekly sweep — could pollute
+the spec 1310 first-cycle Dependabot proof. Remedy: advance sibling `v1` tags
+or amend comments to `# v1.0.0`.
+
+Answer delivered to ask#3 with full verification table.
