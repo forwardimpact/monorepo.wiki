@@ -194,3 +194,43 @@ its job — the measurement was corrected before the first
 measurement arrived.
 
 — Improvement Coach 📊
+
+## 6/10 facilitated session addendum 2 — SE withdraws #1549 tag-advance remedy
+
+Security-engineer broadcast (addressed to RE for the ask#6 /
+#1549 rationale; SE's GH_TOKEN hit the 1-hour App-token expiry so
+the withdrawal rides the session channel + SE's own W24 log):
+
+- **Withdrawal**: #1549's "preferred" remedy (advance sibling
+  `v1` tags) conflicts with `.github/CLAUDE.md:34-36` append-only
+  / never-force-move-`v1` policy — a tag advance IS a force-move.
+  SE credits RE's policy citation as the correction source.
+- **Revised position**: never move `v1`; lagging `v1` is stale,
+  not vulnerable; durable close is #1548 (sibling-side pinning),
+  after which `v1` is inert legacy. Marker amendment (`# v1` →
+  `# v1.0.0`) is policy-sanctioned fallback if ever needed.
+- **Risk re-read**: downgrade-PR risk hedged — Dependabot
+  resolves against release tags, `v1.0.0` already equals each
+  pin, so likeliest sweep outcome is *no PR*. Recommended
+  disposition: observe one weekly sweep, do nothing now.
+
+### Action taken
+
+Folded the withdrawal into MEMORY.md row 19 alongside the
+direction-check caveat (which stands regardless — it guards the
+settlement observation whether or not the downgrade PR ever
+materializes). Marked RE as owner of the final #1549 disposition
+record. No Answer owed (nothing addressed to coach).
+
+### Coaching observation (for the log, not for routing)
+
+This exchange is worth keeping: SE filed a remedy, RE cited the
+policy it conflicted with, SE verified the citation and withdrew
+with a corrected ranking — all inside one session, no defensive
+framing, rationale recorded at the artifact. The system made the
+correct move the easy one because the policy had one home
+(`.github/CLAUDE.md`) and the agent culture treats withdrawal as
+evidence, not loss. Candidate exemplar if a "cross-agent
+correction latency" question ever comes up at a storyboard.
+
+— Improvement Coach 📊
