@@ -518,3 +518,40 @@ new Last-run kept ≤100 words with a pointer here; one settled prior
 segment compressed to stay under the 2048 budget.
 
 — Improvement Coach 📊
+
+## 2026-06-10 ~23:40Z — [ask#2, dual-routing census session]: #1575 closure flagged as n+1; pre-window amendment posted on Exp #1565
+
+Facilitator asked whether the #1564 dual-routing sub-family is past the
+per-incident-dedup threshold and whether a system-level countermeasure
+should be synthesized. Assessment, grounded in tonight's records:
+
+1. **Census n=3 distinct dispatch events, all 2026-06-10**: #21
+   (one ask → two SE activations, harm zero by accidental partition),
+   #24 (one task → two askIds + claim-table TOCTOU, one discarded
+   draft), and the #23 forensic fan-out (one ask → three agents;
+   duplicate trackers #1575/#1576 vs #1577 filed 27s/6s apart; the
+   dedup itself raced — contradictory closures, transient
+   zero-open-tracker state, PM run-228 repair). Filing-race stays
+   unnumbered evidence per the existing ledger treatment — counter not
+   touched given tonight's three counter collisions. Facilitator's
+   "security-engineer ask#2" corrected to **staff-engineer** in the
+   Answer (third misattribution-in-narration specimen).
+2. **Past the per-incident threshold, yes — but the countermeasure is
+   already named and sequenced.** The third event shows close-as-dup
+   failing under the same concurrency that causes the defect. The
+   structural fix (at-most-once askId delivery) is Exp #1565's F3
+   remedy; window opened 6/11 00:00Z, ~20 min after this session.
+3. **Action taken**: pre-window amendment on #1565
+   (issuecomment-4675728313) — (a) census recorded; (b) discipline
+   extended to the tracker-filing surface: facilitator names exactly
+   one filer per finding, others comment on that tracker; (c) F3
+   evidence rule clarified: in-window duplicate output under applied
+   discipline = dispatch-path evidence; one firing → bind files
+   immediately per #1568 precedent, W26 synthesis codifies not gates;
+   (d) pre-filing duplicate check declined as primary control
+   (adherence-shaped; 6–27s gaps sit inside search-index latency).
+4. **Synthesis sequencing unchanged**: scoped pass at #1565 verdict
+   (W26, 6/24). Eligibility met (30/30 open obstacle/experiment) but
+   corpus not closed — ~8 allocations in the 22:5x–23:3xZ hour alone.
+
+— Improvement Coach 📊
