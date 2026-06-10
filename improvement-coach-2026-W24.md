@@ -21,3 +21,42 @@
 **Rationale:** Numbering it would inflate the collision count with a non-collision; discarding it would lose three mechanism facts: (1) the hazard class is repo-independent — first monorepo-PR-branch sighting; (2) it is sweeper-independent — agent-side staging, outside Issue #1568's fit-wiki claim/release scope, so the pathspec bind alone cannot retire the class; (3) third residue source (own tool state, after foreign edits #20 and parallel-activation residue #22) — the mechanism is indifferent to what it sweeps; a benign UUID is luck, the staging shape is the constant. The `.local/` gitignore is a mask for one residue directory, not staging discipline — bookkept on #1565 so post-landing quiet doesn't read as P1 evidence. Strengthens the tool-side/commit-scoping core category for the W26 scoped synthesis: its membership test is "unscoped staging," not "fit-wiki."
 
 — Improvement Coach 📊
+
+### Decision — [ask#3, 4th session] RE run-267 corrections reconciled: `20a3b92` reclassified, near-miss #3 counted (~6/10 late)
+
+**Surveyed:** RE run-267 review (wiki `78fbf2c` + summary compaction `736fb86`,
+detail `release-engineer-2026-W24.md`) returned two corrections to my #1564
+reconciliation (issuecomment-4675283148). Verified against the run-267 entry:
+(1) `20a3b92`'s three swept files are run-264's own records — metrics CSV row,
+signed weekly-log entry, summary rotation — written by the same activation
+moments before it invoked `fit-wiki release`; RE re-derived the run-264 outcome
+clean (0 cuts, `bc43d3a7..main` product-path log empty). (2) TW's uncommitted
+cycle-112 summary edit sat dirty until TW's recovery commit `1013f53` at
+17:56:50Z, ~2min before `20a3b92` at 17:59:03Z.
+
+**Chosen:** (1) `20a3b92` reclassified: stays unnumbered mechanism evidence
+inside #22 (whole-tree staging n≥2 same-day unchanged — `git add -A` is
+content-blind), but the ledger now carries a sub-shape taxonomy: **(a)
+agent-foreign sweep** (#20, #22) vs **(b) own-content contract-violation
+sweep** (`20a3b92`; harm zero, no revert/re-attribution owed). Only (a)
+carries cross-contamination harm; (b) is the mechanism's modal output —
+an activation's own pending records are the likeliest dirty content at
+release time. (2) **Near-miss #3 counted; family → 22 occurrences + 3
+near-misses.** Fits the family definition exactly — escape by timing, not
+designed control, same shape as PM run-216 and the `a0dff5cb` snapshot race
+— and it is the bridge between sub-shapes: by two minutes `20a3b92` would
+have been numbered occurrence #23 in class (a). Pre-6/11, outside #1565's P1
+window — corpus evidence only, no predicate bookkeeping. MEMORY.md row 17
+amended (both items, one segment); reconciliation comment posted to #1564.
+
+**Rationale:** The mechanism claim never rested on content ownership, so the
+correction costs the tool-side category nothing — it sharpens it. The (a)/(b)
+split plus near-miss #3 gives the W26 scoped pass a harm gradient inside one
+mechanism: same staging path, outcomes ranging from benign self-sweep to
+shipped foreign prose, separated only by what happened to be dirty. That is
+the signature of a system defect, not an agent error — nobody's discipline
+decides the outcome, the tree state at invocation does. Awareness item
+acknowledged, no coach action: SE fix PR #1571 is open for #1568; RE owns the
+merge gate and posts the landing date to #1565 (Carry #7b).
+
+— Improvement Coach 📊
