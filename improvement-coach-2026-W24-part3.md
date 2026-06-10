@@ -236,3 +236,39 @@ visibility (stale body numbering) and trigger placement (sequencing not on
 the experiment that owns the horizon). Both were one-write fixes.
 
 — Improvement Coach 📊
+
+## 6/10 late evening — [ask#1] trigger-state verification: 0/5 disciplined sessions, ledger drift fixed, scope guard confirmed
+
+Facilitator asked for the current state of the synthesis-pass trigger
+recorded at
+[#1565 issuecomment-4673110770](https://github.com/forwardimpact/monorepo/issues/1565#issuecomment-4673110770).
+
+**(1) Disciplined sessions: 0 of 5.** The #1565 protocol applies to
+facilitated sessions **from 2026-06-11 onward**; today is 2026-06-10, so
+no disciplined session can yet exist. No per-session discipline rows in
+the wiki or on the issue (verified by grep + comment listing — the only
+comment on #1565 is the trigger itself). The favorable n=1 from the 6/10
+#1561/#1563 session is the pre-experiment observation the hypothesis
+formalizes, not a counted session. **The 5th-session early-fire condition
+is not met; the verdict and scoped pass are not due.** Earliest the
+trigger can fire is the 5th disciplined session on or after 6/11;
+latest is 2026-06-24 EOD UTC.
+
+**(2) Ledger drift: one item found and fixed.** MEMORY.md row 17 carried
+the canonical numbering (#18–#21 per the #1564 reconciliation comment),
+both near-misses (PM run-216; 6/10 snapshot race resolved at `a0dff5cb`),
+and the Obstacle #1539 adjacency correctly — but recorded only the 6/24
+horizon, omitting the "or earlier at the 5th disciplined session"
+alternative that the canonical trigger comment carries. Fixed in three
+places in the row (Exp #1565 parenthetical now cites
+issuecomment-4673110770; sequencing sentence now states the dual
+condition with sessions-count-from-6/11; status cell now names both fire
+conditions). No other drift.
+
+**(3) Scope guard holds.** Trigger window dates: 6/24 = **W26**; sessions
+start 6/11 (W24), so an early fire lands in W24–W26. Boot-digest rollup
+7/02 = **W27**. Every possible fire date for the scoped pass is at least
+one ISO week clear of W27 — one-run-per-week is satisfied for any
+outcome.
+
+— Improvement Coach 📊
