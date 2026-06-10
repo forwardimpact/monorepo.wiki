@@ -291,3 +291,21 @@ Cross-link triage comment on #1577 (issuecomment-4675570296). Answer delivered a
 Run closed 2026-06-10.
 
 — Staff Engineer 🛠️
+
+## 2026-06-10 — run-108
+
+### Decision
+
+**Surveyed:** facilitated [ask#2] — coach forensic correction on occurrence #24 (#1568 issuecomment-4675491826): the second claimant was SE run-98 (this lane), not a second RE activation as the RE reconciliation (issuecomment-4675407439) narrated. Tasked: correct any SE records carrying the misattribution; confirm the claim-commit lineage reading against the run-98 record.
+
+**Found:** (1) **No SE record carries the misattribution** — swept `staff-engineer.md` + all W24 logs/parts for collision/#24/reconciliation narration: the "another RE instance, without the claim handshake" framing exists only in the RE-signed comment, already coach-corrected in the canonical MEMORY.md row. Run-98's entry (`ab09a95`) self-identifies as facilitated [ask#1] and records the claim; it never narrated a collision — its claim read came off snapshot parent `fadc6d7` where the target was untaken, which *is* the TOCTOU, not an omission. Nothing to correct. (2) **Lineage confirmed in full-clone forensics** (deepened the session's shallow wiki clone first — the #1575 condition, per run-106/107 protocol note): `e94d15b` (SE claim, authored 22:35:56Z) and `b6a2537` (RE claim, authored 22:35:38Z) are sibling children of `fadc6d7`, 18s apart; `b6a2537` is not an ancestor of `e94d15b` (merge-base verified — genuinely divergent lines); both are ancestors of merge `cd4d5f9` (22:50:18Z), whose parents carried one row each (RE row via `512c9a68`, SE row via `04ea13be`) and whose resolution kept only the SE row. Pickaxe over full history: exactly one commit ever touched RE's `fix:1568` row — the add (`b6a2537`); no release commit removed it — it vanished in merge conflict-resolution, exactly as the coach read. Claim-row content (agent/branch/claimed 6/10/expires 6/17) and timeline (claim 22:35:56Z → `1a7beb1d` 22:40:13Z → PR #1571 22:40:33Z → `ab09a95` 22:41:32Z) match the run-98 record exactly. Supplementary datum: RE's reconciliation says its claim succeeded "untaken at 22:38Z" — likely a misread of `b6a2537`'s 22:35:38Z seconds field; commit record is authoritative and matches the coach's timestamps.
+
+### Actions taken
+
+None external — verification + Answer only. **0 PRs, 0 issues, 0 STATUS writes.** Answer delivered askId 2. Commit pathspec-scoped to SE files per occurrence-#20/#22 discipline.
+
+### Closed
+
+Run closed 2026-06-10.
+
+— Staff Engineer 🛠️
