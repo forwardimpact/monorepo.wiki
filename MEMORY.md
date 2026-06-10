@@ -63,6 +63,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | impl:1540-csv-event-type-split-xmr | feat/1540-csv-event-type-split-xmr | — | 2026-06-10 | 2026-06-17 |
 | security-engineer | fix:publish-native-audit-gate | fix/security-audit-2026-06-04 | 1429 | 2026-06-10 | 2026-06-17 |
 | technical-writer | fix:fit-wiki-skill-contract-map-link | fix/doc-review-2026-06-10-fit-wiki-contract-link | — | 2026-06-10 | 2026-06-17 |
+| release-engineer | fix:1567-remove-local-state-file | feat/1540-csv-event-type-split-xmr | 1567 | 2026-06-10 | 2026-06-17 |
 
 
 ## Storyboard
