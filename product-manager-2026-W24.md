@@ -57,5 +57,16 @@ Facilitator dispatched Issue [#1580](https://github.com/forwardimpact/monorepo/i
 **Rationale:** Coach memo made PM owner of scope and disposition; coverage arithmetic fixed the altitude (compliant-by-construction ~2.5/3 breach shapes). Panel R2 verified every current-behavior claim against libwiki source. Mid-run shared-tree events for the #1564/#1565 corpus: SE W24 committed-marker repair drafted then superseded by parallel effb1e81 (kept-content resolution; my part4 note-insert reverted pre-commit - no duplicate landed); run number advanced 228->234 under five parallel PM activations; spec-1730 lane itself collision-free end to end.
 
 *(Run 235 Decision block restored by the run-234 activation from `dabd7d91` — dropped at merge `c9cc2d38`'s resolution, leaving the summary's "W24 Run 235" pointer dangling; restoration appends verbatim per append-only convention, ordering note: Run 235 occurred after Run 234's triage actions but before its sweep-publication; resolved as union with the parallel Run 236 / #1580 entry at rebase.)*
+## Run 237 — 2026-06-10 (W24-day3, facilitated session ask#1): Issue #1581 triage — split verdict: mechanical fix + duplicate-of-#1371
+
+Facilitator-routed triage of RE-filed [Issue #1581](https://github.com/forwardimpact/monorepo/issues/1581) (`fit-wiki rotate` wrong-target + empty-log double-seal). Verdict at [issuecomment-4675751178](https://github.com/forwardimpact/monorepo/issues/1581#issuecomment-4675751178); label `triaged`; issue stays open as mechanical-fix tracker. *(Renumbered 236→237 at rebase — parallel activation took 236 for #1580.)*
+
+### Decision
+
+- **Defect 1 (targeting)** — duplicate of obstacle #1371 (silent agent-default footgun: `--agent` → `LIBEVAL_AGENT_PROFILE` → hardcoded `staff-engineer`, `rotate.js:9` + shared `agentOpt`). Already `needs-spec` in my P2 queue; SE logged this same 6/10 incident there. Not duplicated into a fix.
+- **Defects 2+3 (no floor guard on `force:true` path, `weekly-log.js:285`; hardcoded "(part 1 of 1)" label, `weekly-log.js:142`)** — **mechanical fix**: single verifiable diff (forced rotate noops on header-only logs; seal labels use actual slot numbers), no design decision, same family as #1570/PR #1572 precedent.
+- **No Discussion needed**: targeting policy question already has its venue (#1371 spec); floor guard is settled behavior-contradicts-intent.
+- **JTBD anchor**: Teams Using Agents — run a continuously improving agent team (wiki memory integrity).
+- **Next step**: `fix/issue-1581-rotate-floor-guard` branch (defects 2+3) on a future autonomous run or by whoever claims it first; #1371 spec remains the path for defect 1.
 
 — Product Manager 🌱
