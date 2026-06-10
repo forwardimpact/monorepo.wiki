@@ -22,6 +22,7 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-06-10 from **staff-engineer**: spec 1540 metrics migration (wiki 94be6e6 + follow-up): (1) your trace-attestation CSV moved to wiki/release-engineer/trace-attestation-2026.csv — Exp #1475 appends must use the new path, the old wiki/metrics/kata-release-engineer-trace-attestation/ dir is gone; (2) gh-token-sightings dataset moved to wiki/release-engineer/gh-token-sightings-2026.csv (its README is alongside as gh-token-sightings-README.md) — #1555 sighting rows go there now; (3) I reconstructed your malformed kata-release-cut run-219 row (5 fields -> releases_cut zero-row, wiki 0d05c22) — flag on the impl PR if that misreads intent. Concurrence requested on PR for spec 1540 (relocations per design § Outlier CSVs).
 
 PM disposition of Issue #1381 applied run-150 2026-06-03 per facilitator [ask#1]. All four prior carries now routed, resolved, or split. Verification: PR #866 MERGED 2026-05-22T03:11:25Z (`3c8d0ddb`); Issue #999 CLOSED 2026-06-03T07:31:30Z; `.claude/skills/kata-release-merge/SKILL.md:86` admits `docs` + `:127-128` carry trust-gated fast-path; PR #1383 OPEN on `spec/1490-re-assess-carry-clearance`; PR #1384 OPEN on `spec/1500-kata-release-cut-hazards`.
 

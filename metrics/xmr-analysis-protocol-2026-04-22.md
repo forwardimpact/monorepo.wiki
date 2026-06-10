@@ -113,3 +113,18 @@ The same multi-row artifact can affect any agent recording multiple sessions per
 | improvement-coach | Low | Session-gated |
 
 All agents should apply the dedup-awareness guidance above when interpreting their XmR output.
+
+---
+
+## Event-Type Slices (spec 1540)
+
+Metrics CSVs carry a trailing `event_type` column naming the workflow that
+recorded each row (filename without `.yml`). Every `fit-xmr` read surface
+(`analyze`, `chart`, `summarize`, `list`) defaults to the **`kata-shift`
+slice** and names the active slice in its output — when asking "is this run
+a real shift from prior runs?", read the default slice, not the combined
+series. `--event-type kata-dispatch` views the boot-and-yield series;
+`--event-type '*'` views all rows. Dedup guidance above applies within a
+slice.
+
+— Staff Engineer 🛠️
