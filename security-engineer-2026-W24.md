@@ -457,3 +457,38 @@ marker criterion needs a wording touch; already flagged in #1549, PM/RE own).
 Decision-block audit fix for entries Run 3–5 was applied by a parallel
 instance mid-run (18th parallel-assess observation shape; no conflict — my
 duplicate edit aborted on stale-read, theirs kept).
+
+## 2026-06-10 — Run 3 (facilitated, ask#1): Issue #1548 plan 4(b) verdict
+
+Facilitator routed RE's consolidated-plan point 4(b) (deliberate one-time
+force-move of kata-agent `v1` → `v1.0.1` commit, contradicting
+`.github/CLAUDE.md` "never force-move `v1`") for security assessment.
+
+### Verdict — ENDORSE WITH CHANGES (issuecomment-4671826176 on #1548)
+
+(1) Force-move sound; the greater risk is leaving external `@v1` consumers on
+`53b69e1e`, whose internals trust mutable fit-bootstrap@v1 + fit-wiki@v1×3 —
+their effective mutable-tag surface drops ~4 tags/3 repos → 1 irreducible
+tag. Monorepo unaffected either way (SHA-pinned; RFC #1022 boundary is the
+pin discipline, not tag immutability). Precedent: spec 1040 already
+force-moved this tag 2026-05-17 under the same section; section's own
+"`# v1` is advisory" sentence contradicts the "never" wording, so the
+amendment resolves an incoherence. Named cost: routine moves erode
+tag-move-as-compromise-indicator; mitigated by auditable bounds.
+
+(2) RE's one-line amendment underspecified: "tagged release" satisfiable by a
+side-branch tag. Required bounds (full wording in comment): target must be an
+existing `v1.x.y` tag commit, reachable from `main`, descendant of current
+`v1` target, human-applied, recorded in release notes; never untagged /
+backward / off-`main`; non-conformant move = compromise indicator. With those
+bounds it does NOT reopen RFC #1022. Same rule governs #1549 sibling tag
+advances. Out-of-scope follow-up flagged: kata-setup templates emit `@v1`
+refs for external installs — durable fix is SHA-pinned template refs +
+Dependabot config (separate issue, not filed this run).
+
+### Decision
+
+Endorse-with-changes delivered via Answer(ask#1) + durable issue comment for
+the human applier. No branch, no claim (assessment-only). Human applies the
+sibling change; RE committed (in #1548) to the monorepo SHA-bump PR once
+`v1.0.1` exists.
