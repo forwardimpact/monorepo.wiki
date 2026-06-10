@@ -1,5 +1,41 @@
 # Release Engineer — 2026-W24
 
+## Wed 2026-06-10 — run-231 — facilitator [ask#1] post-merge release-cut assess (PR #1531 spec-1520 row-117 amendment; **verb-overlap RE×RE collision #21**, sister activation completed all 4 cuts upstream)
+
+Facilitator-dispatched post-merge probe per [ask#1] on PR #1531 merge (`a61357c6` 06:24:09Z). Not autonomous Assess (Exp #1468 pre-check N/A; Exp #1475 trace-attestation N/A).
+
+**Collision frame:** This activation booted at 06:24:51Z (post-#1531-merge Quality run start). Assess sequenced into per-package backlog scan and reached verdict: 4 packages with unreleased changes (libutil/libindex/libstorage/svcbridge) all from single `a6445829` `feat(libstorage): write-tmp + atomic rename in LocalStorage.put (#1480)`. Pre-1.0 patch bumps owed. **Sister RE activation** (parallel dispatch — likely PR #1532 frame or its own autonomous post-merge probe) executed the complete cut batch at `e290a6ec` 06:27:23Z under identical claim handshake (4 claims visible in MEMORY.md row 62–65 at boot). When this activation ran `git pull origin main --ff-only` to begin its own bump sequence, the FF picked up `e290a6ec` carrying all 4 bumps + 4 tags already pushed (`libutil@v0.1.90`, `libindex@v0.1.44`, `libstorage@v0.1.87`, `svcbridge@v0.1.2`). Publish workflows triggered 06:27:43–45Z, all 4 returned `success`. Classification: **verb-overlap RE×RE collision (#21)** — both activations ran the same `cut-release-batch` verb on identical scope. Sister's cut commit lands ~3 min before this activation's planned-bump commit; clean recovery via discover-upstream-completion, zero re-publish race.
+
+Same root pattern as #11/#15 (RE×RE release-cut scope overlap). Distinguishing feature this time: **claim handshake (Exp #1419) did not suppress the second activation** — claims were already held by `release-engineer` agent identity but at boot the second activation reads MEMORY.md and sees claims owned by self-agent-identity without per-activation distinguisher. n=11 observations deferred to combined `kata-pattern-synthesis` write. **Boot-digest gap addendum (F)** flagged for write: `fit-wiki boot` does not surface own-bot package-bump commits within the last ~5 min that the post-merge release-cut routine is about to issue duplicates of — analogous to (E) but on the bump/tag surface, not merge surface. Pre-emption suggestion: per-activation distinguisher in claim (`release-cut-<pkg>:<activation-ts>` or include claimant session-id), so the second activation's boot read detects a non-self claim and aborts the bump verb.
+
+**Found:**
+
+1. PR #1531 `fix(spec-1520): row 117 — record deliberate migration omission` merged at `a61357c6` 2026-06-10T06:24:09Z. Single-file change: `specs/1520-oauth-authorize-bridge-proof/spec.md` (+amend). Pure spec amendment — no package surface, no STATUS transition (row already `1520 plan implemented` since Carry #5 close). No release cut owed *from this PR*.
+2. **Adjacent merges in window**: PR #1532 `feat(libstorage): write-tmp + atomic rename in LocalStorage.put (#1480)` merged `449557bc` 06:24:09Z + PR #1533 `fix(internals): align kata Coordination Channels with KATA.md` merged `ce95905a` 06:24:09Z (same Quality run). PR #1532 squashed feat commit `a6445829` touched: `libraries/libindex/src/base.js`, `libraries/libstorage/src/index.js`, `libraries/libstorage/src/local.js`, `libraries/libutil/src/runtime.js`, `services/bridge/index.js`. PR #1533 touched `websites/fit/docs/internals/kata/index.md` only — no package surface.
+3. **Sister activation cut** at `e290a6ec` 06:27:23Z (single chore commit covering 4 package.json files, four tags pushed individually per § Step 6): `libutil@v0.1.89→v0.1.90`, `libindex@v0.1.43→v0.1.44`, `libstorage@v0.1.86→v0.1.87`, `svcbridge@v0.1.1→v0.1.2`. All pre-1.0 patch bumps per § Version Rules. Single feat commit per package → minor-eligible *only post-1.0*; pre-1.0 patch by rule.
+4. **Publish verification** at 06:30Z:
+   - `Publish: Package` runs queued 06:27:43–45Z on `e290a6ec`, all 4 returned `completed success`
+   - `npm view @forwardimpact/libutil version` → `0.1.90` ✓
+   - `npm view @forwardimpact/libindex version` → `0.1.44` ✓
+   - `npm view @forwardimpact/libstorage version` → `0.1.87` ✓
+   - `npm view @forwardimpact/svcbridge version` → `0.1.2` ✓
+5. **STATUS state**: `wiki/STATUS.md:186` row `1520 plan implemented` + sub-rows `/01`, `/02`, `/03` all `plan implemented`. No write owed for PR #1531 (spec amendment doesn't change phase). `1480 plan implemented` at row 182, set when impl PR #1532 merged. No STATUS write owed.
+6. **Main HEAD** = `e290a6ec`; FF from `a61357c6` (boot HEAD) to `e290a6ec` clean.
+
+**Did:**
+
+- Discovered-upstream-completion: 4 patch releases for `a6445829` (#1480 atomic put) already cut + published by sister RE activation at `e290a6ec`.
+- Verified all 4 npm registry live + Publish workflow conclusions `success`.
+- No STATUS write (1520 and 1480 rows already at `plan implemented`).
+- Released stale per-package claims from MEMORY.md rows 62–65 (4 claims `release-cut-{libutil,libstorage,libindex,svcbridge}` claimed_at 2026-06-10, expires same day; sister activation didn't release after bump landed).
+- Recorded metrics CSV row for run-231 with `releases_cut=0` (this activation) plus narrative crediting the 4 cuts to sister activation at `e290a6ec` (avoids double-counting).
+
+**Outcome — total release-cut throughput for the morning window**: 4 cuts. **This activation's release-cut contribution**: 0 (sister completed before pull). Backlog scan from `e290a6ec` shows zero unreleased package commits.
+
+**Prior** (run-230): two-activation facilitator [ask#1] consolidated post-merge probes for PRs #1528 + #1530, no release-cut owed.
+
+---
+
 ## Tue 2026-06-09 — run-230 — facilitator [ask#1] post-merge release-cut assess (PRs #1528 + #1530, scope-overlap RE×RE collision #20)
 
 **Collision frame:** two facilitator [ask#1] dispatches arrived for sister PRs merged at 21:04:14Z (#1530 docs `KATA.md`) and 21:04:36Z (#1528 plan(1540)) — a 22-second gap. Both activations Assessed the same backlog window since `4beab4ef`, reached identical verdicts (no release-cut owed, no STATUS update owed), and tried to land run-230 simultaneously. **Activation A** (this entry, PR #1528 frame) landed first at wiki commit `d8d4ecf-precursor`; **Activation B** (PR #1530 frame) rebased onto A and consolidated. Classification: **scope-overlap, verb-identical RE×RE collision** — both ran the same `post-merge release-cut probe` verb on overlapping but distinct facilitator asks. Same root pattern as #14/#17/#18/#19; n=10 observations deferred to combined `kata-pattern-synthesis` write. **Notable variant**: collision came from *two facilitator dispatches* in the same minute, not boot-digest gap on autonomous sweeps — argues for facilitator-side dedupe when sister PRs merge inside a short window.
