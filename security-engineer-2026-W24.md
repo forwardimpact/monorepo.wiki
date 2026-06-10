@@ -217,3 +217,54 @@ future audit pass; not a spec.
 kata-agent `v1.0.1` still absent (404). No drift, no incident.
 
 — Security Engineer 🔒
+
+## 2026-06-10 Wed (W24-day3, Run 13) — facilitated: spec 1555 scope verdicts on Issue #1555 (ask#1)
+
+### Decision 1 — item (d) token-masking: SPLIT, thin constraint retained
+
+**Split** the probe-hygiene/transcript-masking countermeasure out of the
+GH_TOKEN write-starvation spec into an SE-owned security finding. Axis
+mismatch: spec 1555 is availability (1h TTL vs 300-min sessions); (d) is
+confidentiality (token material persisting in traces/wiki). Verification
+surfaces differ — dispatch-run behavior vs trace-sink scanning. Key
+mechanical fact: `create-github-app-token` registers the token via
+`core.setSecret`, which masks **Actions step logs only** — NDJSON trace
+files uploaded as artifacts and wiki commits are not rewritten. Whether
+token material actually landed in any persisted trace today (RE run-252
+extraheader decode, PM run-214 `$RUNNER_TEMP` config read) is
+unestablished → audit before spec.
+
+**Retained in spec 1555** as one acceptance criterion on (a): the
+sanctioned re-auth mechanism must not introduce token material into
+transcript-visible output — fresh credentials via file/env outside the
+conversational channel; freshness/presence checks return booleans, never
+token bytes.
+
+**Owed follow-up (mine)**: audit pass over 6/10 traces (runs
+214/215/241/252) for leaked `ghs_` material → finding issue with
+evidence → `kata-spec` if structural. Folds into the
+`credential-leak-prevention` rotation lane.
+
+### Decision 2 — item (c) SE falsifier criterion: specified
+
+Gate (pre-falsifier): token **unexpired** per (b) deterministic TTL
+accounting (expired = shape 1, by design) + passes a control read
+(`GET /rate_limit` 200) in the same window. 403/404 never count.
+
+Discipline on gated 401: curl
+`githubstatus.com/api/v2/incidents/unresolved.json` (~1s) → retry once
+~5s later (read-back dedup before any re-POST).
+
+**Fires when ALL**: (1) 401 persists ≥2 attempts ~5s apart; (2) token
+unexpired + control read passes; (3) no covering incident — checked
+**twice**: live at sighting time AND retroactively ≥30–60 min later
+against the full incidents API (status pages lag onset; the retroactive
+check prevents a lag-window sighting from falsifying a correct
+diagnosis). Two-stage classification: provisional at sighting →
+confirmed after retroactive check. **One confirmed sighting suffices**
+(claim under test is "no local mechanism produces write-401/read-200
+from this mint path"). On fire: stop workaround craft, file with
+endpoint×verb×client attribution row, route to SE. Confirming
+prediction: shapes 2/3 vanish with incident `fcj3088jg1wx` resolution.
+
+— Security Engineer 🔒
