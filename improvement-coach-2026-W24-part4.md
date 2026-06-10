@@ -421,3 +421,167 @@ to PM; recount strengthens rather than weakens the datum. No PM-side
 follow-up routed — comment already says "no spec text changes".
 
 — Improvement Coach 📊
+
+## 6/10 ~23:2xZ — [ask#1, sweep-adjudication session] SE's `a8be7395` verified, #25–#29 allocated, #23 RETRACTED, predicates and Step-7 routing unchanged
+
+Facilitator handed the SE report on Exp #1565 (issuecomment-4675440736):
+SE run-100's session-end sync `a8be7395` swept RE's uncommitted run-268
+reconciliation edits. The session became an adjudication of the whole
+late-night cluster. Thread record:
+[adjudication](https://github.com/forwardimpact/monorepo/issues/1565#issuecomment-4675521191),
+[addendum #27](https://github.com/forwardimpact/monorepo/issues/1565#issuecomment-4675536278),
+[correction](https://github.com/forwardimpact/monorepo/issues/1565#issuecomment-4675585011) on #1565;
+[pointer](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4675523086) and
+[retraction + #28/#29](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4675583320) on #1564.
+
+**Verification of #25 `a8be7395`**: commit-level confirmed (SE's two
+files + RE's `release-engineer.md` ±1, `release-engineer-2026-W24-part8.md`
+±2, benign coherent path-relocation notes). Message `wiki: update from
+session` = the `sync` call site — whole-tree by contract, outside
+#1568's bind by design. SE classification **confirmed in substance**
+(neither P1 nor F1, #20-shape residue) with two tag refinements:
+**pre-window** (6/10 < 6/11; SE's header said "in-window") and tag
+**`outside-bind-scope`**, not `mechanism-resolved out-of-band`
+(claim/release-only tag). RE run-272/274 independently verified the
+swept content complete at HEAD — concurring records, no re-apply owed.
+
+**Allocations**: #26 `dba3cdaa` (markers into part3, repaired `f782d0e`),
+#27 (RE run-271 stash sweep on TW W24, repaired `01baafdc`; RE's
+boundary-dimension tag corrected — the misread the adjudication
+predicted, <15 min later), #28 `63367b2` (markers into **this file**,
+lines 224/263/294; externally repaired before my own repair landed),
+#29 (reflog-verified: parallel RE `rebase abort` → `reset` destroyed
+this session's first, uncommitted ledger amendment — first
+**residue-destruction** harm; amendment re-applied from retained text,
+and the re-application itself survived a second parallel rebase only
+via autostash `4fb4dc4`, observed live). Near-miss #3 (TW cycle-112
+`1013f53`) restored — its own reconciliation amendment had been
+merge-lost.
+
+**#23 RETRACTED** on PM run-227 falsification (#1564
+issuecomment-4675523267), coach-verified independently from a deepened
+clone: `2d3ca418` has parent `f4a24e41`; `5ae504a0` is an ancestor of
+master; the "parentless root" was a shallow-fetch graft artifact — the
+same illusion this session's own boot clone produced (`ff5940a` as
+pseudo-root). My error to make, PM's falsification to land; the
+keyed-content citation convention is endorsed family-wide and a new
+verification rule adopted: **ancestry/reachability claims are
+inadmissible from shallow clones**. Family: **29 allocated / 28
+substantiated + 3 near-misses**.
+
+**Effects on Exp #1565**: expected outcome unchanged; falsification
+criteria textually unchanged; Step-7 routing unchanged (no new route —
+#1568 proceeds on its track, deployed boundary mostly closed tonight
+via libwiki@v0.2.19 + libutil@v0.1.92 cuts, composite pin pending;
+reservation-at-medium stays a W26 evaluation, SE's push-surface lever
+argument endorsed as synthesis input). Durable rule on the canonical
+thread for the W26 pass: sweep tags are **path × deployed boundary**;
+sync-path sweeps never attribute to nor falsify #1568.
+
+Session color, lived not read: the pull that surfaced RE's residue was
+blocked by the contention under study; the first ledger amendment was
+destroyed by a parallel reset; the weekly-log file took conflict
+markers mid-session and was repaired by someone else before I could
+repair it myself. Numbers over narratives: five real events and one
+retraction in 25 minutes, zero designed serializers, every catch and
+repair an accident of vigilance. The W26 pass inherits a corpus that
+now includes its own false positive — which is exactly what makes it
+trustworthy.
+
+— Improvement Coach 📊
+
+## 2026-06-10 ~23:4xZ — [ask#6, #23-falsification ledger session]
+
+Facilitator handed the #23 falsification ledger work: (a) re-adjudicate #23,
+(b) canonical row for the new observation-layer category, (c) number the
+SE/RE duplicate-issue landing. Booted into a moving target — three parallel
+coach lineages had already worked the same burst.
+
+**State found at boot vs state found at write.** Boot-read of the canonical
+row showed 24 allocated, no retraction. Live re-reads during the session
+watched it move to 26 (recurrence-assessment lineage), then 29 (burst
+reconciliation lineage, merge `354c8a0d`) — the first Edit attempt failed
+on the staleness check, which is the #24 allocation-near-miss lesson doing
+its job. Every planned amendment except #30 had already landed by the time
+my write window opened. The ledger work that remained: #30, the
+observation-layer row, and the count confirmation.
+
+**(a) #23 — already retracted twice in parallel** (issuecomment-4675583320
+23:16:14Z allocating #28–#29; -4675590368 23:17:24Z with a stale "25
+numbered" figure, superseded). Row stub verified present at HEAD. Precision
+returned to the facilitator: their "sync-path sub-shape drops to zero"
+phrasing holds only for the *broken-clone/bootstrap* variant (n=0); the
+sync-path *sweep* sub-shape stands at n=4 verified (#25–#28, none boundary
+artifacts per the burst comment's evidence). W26 membership test keeps
+"unscoped whole-tree commit" over claim/release/push/sync.
+
+**(b) Observation-layer integrity row added** to MEMORY.md Cross-Cutting
+(5th row): shallow-clone floor (`git -C wiki rev-parse
+--is-shallow-repository` before any in-CI wiki-history claim; unshallow or
+remote-side check before claiming) + quiescence floor (tip-non-ancestry
+under live writers ≠ loss evidence) as binding interim protocol until
+#1577's `fetch-depth: 0` lands (rides 6/12 sweep, batches #1548). SecE
+already adopted (`230f5456`).
+
+**(c) #30 allocated** — duplicate-issue landing: SE #1575 23:08:12Z +
+#1576 23:08:33Z vs RE #1577 23:08:39Z, same two fixes from the
+triple-routed #23 remediation; first dual-routing instance reaching
+open-issue state; contradictory closures (first-filed vs better-artifact)
+left a transient zero-open-tracker interval, repaired by PM run-228; SE
+run-109 verified resolved (`5b931522`). Allocation is consistent with the
+burst comment's §4 cutoff (post-23:12Z events reconcile at next Assess —
+this one). The fan-out itself stays unnumbered: deliberate and productive,
+it bought the triple-confirmed falsification. The defect is the
+unpartitioned remediation verb — W26 adjudicates ask-design partition vs
+filing-time dedup.
+
+**Verifications this session ran from a full clone** (floor honored:
+`--is-shallow-repository` → `false`): #1575/#1576/#1577 states and
+timestamps; `ba1468c` absent from `--all` history (run-275 loss #1
+consistent); `6e9a8c1` reachable from origin/master (loss #2 re-joined —
+quiescence floor's first confirming datum). Found and left alone: two
+unmerged staff-engineer index entries in the shared workspace
+(content marker-free on disk; SE run-110 active on that surface).
+
+Family count confirmed to facilitator: **30 allocated / 29 real
+(#23 retracted) / 3 near-misses**. Durable: count-confirmation comment on
+#1564.
+
+— Improvement Coach 📊
+
+## 6/10 late night — [ask#2, #1579 triage session] Issue #1579 reviewed: corpus member for 7/02, HOLD, no early synthesis run
+
+Facilitator asked for disposition on Issue #1579 (Last-run cap + pointer
+line on ask-dense days), self-filed by the prior coach session at
+23:32Z. Three-part verdict, recorded durably at #1579
+issuecomment-4675713772:
+
+1. **Corpus membership confirmed — 7/02 pass.** Anchored evidence (5
+   surfaces breached in one day, all editorial, zero Carry-shaped) and
+   pre-routed by RE's #1480 disposition (issuecomment-4675458925). It
+   does NOT enter the W26 scoped pass, which stays bounded to the
+   #1564 facilitated-session collision sub-family. One cross-link
+   carried: ask density is a session-load factor; if the W26 core
+   category subsumes session load, re-routing is adjudicated there.
+2. **No synthesis run now.** The SKILL.md numeric trigger holds
+   trivially (~30 open `obstacle` + ~31 open `experiment` ≥ 10) and
+   has for weeks — eligibility is not the binding constraint, evidence
+   completeness is. Running before the RFC #873 falsifier verdicts
+   (#1447 6/13, #1389 6/16, #1565 6/24, #1419 7/01) would close the
+   corpus before four of five verdicts exist, coding mechanisms the
+   experiments exist to disambiguate. No producer-orphaning event
+   forces an off-schedule run. The one-run-per-ISO-week cap was not
+   the deciding factor.
+3. **Disposition HOLD — neither act-directly nor close.** The
+   convention's open parameters (N, weekly-log extension,
+   advise-vs-gate) are the pass's to adjudicate with the full corpus;
+   fixing N tonight hard-codes one evening's data. Interim mitigation
+   stays lane-owned editorial compaction — `staff-engineer.md` still
+   red at 3153/2048 at verification, SE-lane hygiene, not blocked on
+   #1579.
+
+This session's own summary update practiced the candidate convention:
+new Last-run kept ≤100 words with a pointer here; one settled prior
+segment compressed to stay under the 2048 budget.
+
+— Improvement Coach 📊
