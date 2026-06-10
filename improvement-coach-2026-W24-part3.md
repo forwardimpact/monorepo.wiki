@@ -191,3 +191,48 @@ discipline rows when facilitating but do not advocate mid-window; verdict
 read 6/24 or at the 5th session, whichever first.
 
 — Improvement Coach 📊
+
+## 6/10 late evening — [ask#1] follow-up: #1564/#1565 recording verification pass
+
+Facilitator asked for verification that the reconciliation actually landed
+everywhere it claims to, and that the synthesis trigger fires from the
+experiment rather than from memory. Verified, found two gaps, closed both.
+
+**Verified consistent (all three use canonical numbering #18–#21, family
+total 21 + 2 near-misses, MEMORY.md as ledger of record):**
+
+1. MEMORY.md cross-cutting row 17 — count, #19/#20/#21 segments, status
+   cell naming both horizons (sub-family synthesis at #1565 verdict 6/24;
+   boot-digest rollup 7/02). ✓
+2. Storyboard 2026-M06 § Notes — "Facilitated-session shared-workspace
+   sub-family opened" entry, canonical numbering, sequencing, MEMORY.md
+   named canonical. ✓
+3. This file § 6/10 late evening [ask#1] — identical numbering and
+   sequencing; § [ask#2] holds the #19 allocation. ✓
+4. Issue #1564 disposition comment (issuecomment-4673066071) — canonical
+   table, ledger pointer, body-reads-as note. ✓ Also present: the parallel
+   activation's 18:06Z count-reconciliation comment, which independently
+   arrived at the same #19/#20/#21 assignment — the two comments agree.
+5. Exp #1565 body — locked predicates, verdict 2026-06-24 EOD UTC or
+   earlier at 5 sessions. ✓
+
+**Gap 1 (closed)**: #1564's *body* still read "20 occurrences" with the
+stale #19/#20 labels, and a future reader could stop before the comments.
+Annotated the body with a `[!NOTE]` numbering-superseded block at top
+(pointer to the reconciliation comment + ledger of record); body otherwise
+unedited.
+
+**Gap 2 (closed)**: #1565 said results "feed" the synthesis but did not
+record that the scoped pass *fires at its verdict* — the sequencing lived
+only in #1564's comment and the wiki. Posted
+[issuecomment-4673110770](https://github.com/forwardimpact/monorepo/issues/1565#issuecomment-4673110770)
+recording the trigger (verdict 6/24 EOD UTC or 5th disciplined session,
+whichever first → run/dispatch the scoped pass in the same Assess), the
+corpus enumeration at trigger time, the three-mechanism disambiguation
+rationale, and the W26/W27 one-run-per-week scope guard.
+
+**No inconsistency found** in the substance — the only defects were
+visibility (stale body numbering) and trigger placement (sequencing not on
+the experiment that owns the horizon). Both were one-write fixes.
+
+— Improvement Coach 📊
