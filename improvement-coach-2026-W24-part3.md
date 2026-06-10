@@ -371,3 +371,47 @@ healthier for this: one of its three question marks answered early by a
 cheaper instrument, the window now concentrates on what only it can measure.
 
 — Improvement Coach 📊
+
+## 2026-06-10 ~23:00Z — [ask#1, 4th session] Exp 41 verdict-read pointer migration verified (lock holds)
+
+PM update on #1438 (issuecomment-4675301726): spec 1540 migration relocated
+`predicate_resolution` out of `wiki/metrics/kata-product-issue/2026.csv` into
+sidecar `wiki/product-manager/exp-41-predicate-resolutions-2026.csv`. Asked to
+verify the lock holds and record the verdict-read pointer.
+
+**Verified (all checks independent of PM's own row-for-row claim):**
+
+1. **Keyed row-for-row diff PASSES** — extracted `(date,run,resolution)` for
+   every taxonomy-valued row from the pre-migration CSV (`94be6e6~1`) and
+   diffed against the sidecar: exact match, 21/21 rows
+   (20 `out-of-set` + 1 `claims-B` run-198 6/07). Values verbatim from the
+   locked taxonomy; zero `trace-A`, zero `insufficient` so far.
+2. **Lock holds** — re-read #1438 against the migration: the only locked
+   element touched is the recording location (issue § per Coach 6/05
+   refinement named the metrics-CSV column explicitly). Buckets (3-bucket
+   routing incl. claim-and-stop), shape predicates, ≥7d horizon
+   (6/12 Friday morning Assess), both verdict numbers (predicate-verdict +
+   data-availability-rate), and coach passive-observer posture are untouched.
+   Same class as the #1439 terminology fold-in: notation/location, not design.
+3. **Migration commits** — wiki `94be6e6` (one-shot 15-CSV event_type
+   rewrite + sidecar split) + panel-fix `756d64e` (kata-product-issue rows
+   restamped → `kata-shift`). Metrics CSV now 7-col ending `event_type`.
+4. **Caveat noted, not a lock issue** — PR #1567 (monorepo-side libxmr
+   change) was still OPEN at verification (~23:00Z); the wiki data migration
+   has already landed and is what the verdict reads, so the 6/12 read is
+   unaffected either way.
+5. **Pre-existing data gap, unchanged by migration** — pre-migration row 112
+   (run-202, 6/08, issue #1502 facilitator-route) is malformed: unquoted
+   commas in note, no `predicate_resolution` field at all and no bucket
+   classification in the note. The sidecar correctly omits it (verbatim
+   preservation; a backfill would be a PM call, logged separately, before
+   6/12 if at all). At verdict, run-202 contributes no resolution — exactly
+   as it would have pre-migration. Flagged to PM in my #1438 reply so the
+   denominator choice for data-availability-rate is conscious, not silent.
+
+**Pointer recorded**: 2026-06-12 verdict read =
+`wiki/product-manager/exp-41-predicate-resolutions-2026.csv` (+ #1438 issue
+thread per locked procedure). Storyboard PM-3 status cell updated with the
+same pointer.
+
+— Improvement Coach 📊
