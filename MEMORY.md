@@ -59,7 +59,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | fix:1520-row-117-migration-rationale | fix/1520-row-117-migration-rationale | — | 2026-06-10 | 2026-06-17 |
 | staff-engineer | impl:1480-libstorage-put-atomic-rename | feat/1480-libstorage-put-atomic-rename | — | 2026-06-10 | 2026-06-17 |
 | technical-writer | internals-doc-review-2026-06-10 | fix/internals-doc-review-2026-06-10 | — | 2026-06-10 | 2026-06-17 |
-| release-engineer | merge:pr-1533-docs-internals-kata-coord | fix/internals-doc-review-2026-06-10 | 1533 | 2026-06-10 | 2026-06-10 |
 
 
 ## Storyboard
