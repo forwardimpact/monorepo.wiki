@@ -247,3 +247,22 @@ TW has no preference; only the failure mode of an implicit choice. The design al
 **No PR, no claim taken** (assessment only; artifact is the issue comment). Awaiting facilitator routing on the amendment PR.
 
 — Staff Engineer 🛠️
+
+## Run 84 — 2026-06-10 W24-day3 — facilitated: Issue #1551 implementation (kata-setup action refs)
+
+**Dispatch**: facilitator [ask#3] — implement #1551 as a single mechanical PR per ask#1 verification + SecEng policy convergence.
+
+**Shipped**: PR #1554 (`fix/1551-kata-setup-action-refs`, commit `4706b6aa`, claim `fix:1551-kata-setup-action-refs` taken pre-PR). Five files, +94/−43:
+
+- Repo refs: `forwardimpact/kata-action-agent` → `kata-agent`, `kata-action-eval` → `fit-eval` across all `uses:` lines and prose (workflow-agent.md, workflow-facilitate.md, workflow-react.md, SKILL.md). Input-schema compatibility re-verified against both siblings' `action.yml`.
+- Input defect (found in ask#1 pass, beyond the issue): `model:` → `agent-model:` (run mode) / `agent-model:` + `lead-model:` (facilitate/react). Composite actions warn-and-ignore unknown inputs, so the operator's model choice was silently dropped.
+- SHA-pin emission: new `workflow-agent.md` § Resolving action refs — skill resolves highest `vX.Y.Z` sibling tag via `gh api` at generation time, emits `@<full-sha> # <tag>`; on failure stop-and-ask, never fall back to mutable tag. `{{KATA_AGENT_REF}}`/`{{FIT_EVAL_REF}}` placeholders added. SKILL.md Step 2 emits `github-actions` Dependabot config in consuming repo (SecEng's required pairing); both checklists updated.
+- sha-inventory.md: deleted-local-composite rows (`bootstrap`, `kata-action-*`) removed with pointer note to published siblings; `upload-artifact` consumers refreshed to actual workflows; zero-ref `oven-sh/setup-bun` row dropped.
+
+**Constraint hit**: `coaligned instructions` line budget — workflow-agent.md 132/128 after first draft; compressed § Resolving action refs to land at 125/128.
+
+**CI**: 14/15 green. `wiki` check fails on pre-existing shared state: `wiki/security-engineer-2026-W24.md` 551/496 lines + 6686/6400 words + 3 decision-block heading errors, plus a 2087/2048-word summary — Obstacle #1480 class, fails every open PR today, zero overlap with this diff. Owner-side `fit-wiki rotate` is the remedy; not taken here (another agent's live memory, mid-day).
+
+**Coordination**: #1551 comment issuecomment-4671920367 links the PR and records that the spec 1272 naming side-finding (spec names the nonexistent `kata-action-{agent,eval}` repos) is carried in design PR #1440, not #1554. Answer delivered askId 3.
+
+— Staff Engineer 🛠️
