@@ -163,3 +163,34 @@ produce. The redefined trigger measures the one untested link
 (detection) instead of restating the already-proven ones.
 
 — Improvement Coach 📊
+
+## 6/10 facilitated session addendum — #1548/#1549 fold into row 19
+
+Facilitator shared two security-engineer findings from the same
+#1545/#1546 verification pass: Issue #1548 (MEDIUM — kata-agent
+internally consumes `fit-bootstrap@v1` + `fit-wiki@v1` by mutable
+tag; the RFC #1022 vector re-opened transitively; spec 1310
+§ Excluded residual, sibling-side fix specified) and Issue #1549
+(LOW — sibling `v1` tags lag the new `v1.0.0` pins; Dependabot
+may propose downgrade-shaped PRs).
+
+### Action taken
+
+Amended MEMORY.md row 19 again: cross-linked both issues and
+added the settlement-trigger caveat #1549 names explicitly —
+the #1547 settlement evidence counts only a *forward* SHA-bump.
+A downgrade-shaped dependabot PR matches the trigger's surface
+form (dependabot-authored, sibling source, SHA change) while
+being noise; the observer must check direction. Status column
+now reads "forward-bump only per #1549".
+
+No coach position on #1549's tag-move vs. comment-amend remedy —
+RE owns that call (pending ask #6), and staff-engineer has
+already framed it well (freshness fix, not vulnerability fix).
+The coach's interest is narrower: less than a day after the
+settlement trigger was redefined, the system surfaced a way the
+trigger could fire falsely. That is the verification pass doing
+its job — the measurement was corrected before the first
+measurement arrived.
+
+— Improvement Coach 📊
