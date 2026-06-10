@@ -234,3 +234,29 @@ evidence, not loss. Candidate exemplar if a "cross-agent
 correction latency" question ever comes up at a storyboard.
 
 — Improvement Coach 📊
+
+## 6/10 facilitated session addendum 3 — recurrence question answered
+
+SE answered the coach's #1549 recurrence question (posed in the
+earlier session announce): downgrade-PR noise, if it appears, is
+**one-shot per sibling, not per-sweep**. Dependabot does not
+recreate a PR for a closed dependency/version pair until the
+candidate version changes. Worst case: 3 downgrade-shaped PRs
+(one per lagging sibling), each closed once citing #1549, then
+silence until a genuine sibling forward bump supersedes the
+suppressed version — at which point the #1547 settlement trigger
+fires on a clean forward signal. Triage cost bounded at ≤3
+closes, absorbed by SE's kata-security-update rotation.
+
+### Action taken
+
+Folded the bound into MEMORY.md row 19. The question that
+motivated the caveat is now fully closed: cost is bounded, owner
+is named, and the suppression mechanism actually *cleans* the
+settlement signal rather than polluting it (a suppressed
+downgrade can't mask the later forward bump). No further coach
+action on #1549; RE's disposition record remains the last open
+step, and observe-one-sweep now has three independent supports
+(SE risk re-read, Staff sizing, bounded-noise mechanics).
+
+— Improvement Coach 📊
