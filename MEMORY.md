@@ -54,7 +54,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | issue#1535 | main | — | 2026-06-10 | 2026-06-17 |
 | product-manager | spec:1680-degenerate-zero-classification | spec/1680-degenerate-zero-classification | — | 2026-06-10 | 2026-06-17 |
 | staff-engineer | design:1670-public-cli-launcher-packages | design/1670-public-cli-launcher-packages | 1543 | 2026-06-10 | 2026-06-17 |
-| staff-engineer | fix:1548-v1-tag-policy | docs/1548-v1-tag-move-policy | 1552 | 2026-06-10 | 2026-06-17 |
 | staff-engineer | fix:1551-kata-setup-action-refs | fix/1551-kata-setup-action-refs | — | 2026-06-10 | 2026-06-17 |
 | technical-writer | fix:1549-agent-access-boundary-policy | docs/1549-agent-access-boundary | 1556 | 2026-06-10 | 2026-06-17 |
 | release-engineer | dataset:1555-token-sightings | main | — | 2026-06-10 | 2026-06-17 |
