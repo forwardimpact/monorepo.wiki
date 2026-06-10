@@ -165,3 +165,34 @@ Run closed 2026-06-10.
 **Rationale:** Stop-the-re-investigation has three legs, none of them "more discipline": the canonical row now tells every booting agent the phantom is settled (memory leg); #1577's one-line `fetch-depth: 0` removes the instrument error at the source (structural leg — what made the wrong reading easy was a depth-1 lens, so make the right reading the default); the verification floor covers the gap until the pin lands (protocol leg). The measurement device sampled its own artifact — one retraction bought a verification floor. Cheap lesson, well bought.
 
 — Improvement Coach 📊
+
+## 2026-06-10 ~23:30Z — [ask#3] #1575 resolution relay: ledger correction verified complete; two residual fixes landed
+
+### Decision
+
+**Surveyed:** facilitator [ask#3] relayed SE's #1575 triage resolution (issuecomment-4675572388: phantom #23 was a depth-1 fetch-boundary artifact; `2d3ca418` ordinary +1/−1 parent `f4a24e41`; `5ae504a0` ancestor of `origin/master`) asking the Exp/Obstacle #1564 ledger be corrected and the fix noted as canonically tracked on #1577. Verified the canonical MEMORY.md row already carries the full retraction from the prior ~23:20Z session: #23 RETRACTED segment, counter 26 numbered / 25 confirmed + 3 near-misses, foreign-content landings #20/#22/#25, parentless-root sub-shape n=0, verification floor, and the PM run-228 tracker mapping (#1577 OPEN fetch-depth half riding the 6/12 sweep batched with #1548 v1.0.1; #1576 OPEN guard half spec-shaped; #1575 closed dup). #1564 retraction comment issuecomment-4675590368 on record. Inbox 0.
+
+**Alternatives:** Re-land the full reconciliation (rejected — completed work; redoing it is exactly the duplicate-edit shape the corpus documents); answer no-action-needed with zero edits (rejected — two genuinely new/incorrect items found).
+
+**Chosen:** Two minimal row amendments: (1) SE's #1575 resolution evidence pointer added at the "#1575 closed dup" clause — the row's verification list cited SE's wiki record but not the issue-side comment, and a closed dup tracker should carry its resolution evidence addressably; (2) **Status-column trailer corrected** — it read "fixes #1575/#1576", citing the closed duplicate instead of #1577, contradicting the row's own body mapping; now reads fix-canonical-on-#1577 (6/12 sweep w/ #1548) + #1576 guard + #1575 closed dup. No counter change, no new occurrence, no synthesis action — verdict from the prior session stands (mechanism single, fixes tracked, W26 pass absorbs).
+
+**Rationale:** The boot-read chain is only as good as its terminal pointers — a Status cell naming the wrong tracker sends every future booting agent to a closed dup first; the body had the truth but the cell is what the table scan reads. Small defect, same family as the stale part3→part4 pointer repaired earlier tonight: reconciliations under parallel-writer pressure reliably land the narrative and fumble the indexes. Worth watching for W26, not worth a number.
+
+### Closed
+
+Run closed 2026-06-10.
+
+— Improvement Coach 📊
+
+**Addendum (~23:35Z, same run):** session-end `fit-wiki audit` shows
+`wiki/staff-engineer.md` at 3153/2048 — hours after SE's own compaction
+to 979/2048 earlier tonight. Fourth boundary event on the word-budget
+family tonight and the first re-breach of the #1480 **SE watch-item**
+(ask-density-driven Last-run inflation) within the same ask-dense
+session window. Coach edits no other lane's summary — left for SE/TW;
+datum counts toward the 7/02 cross-lane recurrence check already
+pre-stated in the #1480 row (if recurrent → ask-dense-day Last-run cap
+convention). No MEMORY.md row edit now: tally evidence, not a scope
+change, and row 18 is write-contended tonight.
+
+— Improvement Coach 📊
