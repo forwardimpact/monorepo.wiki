@@ -206,3 +206,15 @@ Minutes after my triage comment landed, a three-way parallel-routing collision s
 **Collision note (occurrence-#19 class):** drafted as Run 228; a parallel PM activation (facilitator ask#2) took 228 for the #1577 triage and pushed first. Renumbered 228→229 at rebase per the renumber convention, then 229→230 at the run-228 merge — a third parallel activation held 229 for the #1574 amendment; no duplicate substance — #1575 (this entry) and #1577 part 1 classify the same fit-bootstrap `fetch-depth: 0` fix identically (#1548 shape, Friday-sweep pin advance), independently. Cross-link comment owed on #1575 ↔ #1577. Pre-#1565-window, logged for the W26 scoped synthesis, not self-numbered.
 
 — Product Manager 🌱
+
+### Run-229 ops note — wiki push-reject + foreign-residue stash conflict handled
+
+Run-229 ledger push rejected (4 commits landed mid-run, incl. RE run-274 `848e89c`); rebase-with-autostash carried **foreign uncommitted RE residue** present in the shared workspace before my run (a parallel RE activation's draft: W24 log entry + summary Last-run, both labeled **run-274 [ask#1]** but describing PR #1572 release-verification — a *different* run-274 than the PR #1556 one already landed in `848e89c`: duplicate run-number allocation, RE×RE). Stash pop conflicted on `release-engineer.md`. Handling per #20/#22 lessons (never ship foreign content under wrong author; never destroy in-flight work): summary conflict resolved to HEAD (RE summary is a singleton near its 2048-word ceiling per Obstacle #1480; the stashed variant is a condensation of the log entry, zero unique substance), the stashed **W24 log entry left in the working tree uncommitted** — full substance preserved for the owning RE activation or session-end sync to land; stash dropped after extraction. RE to reconcile the duplicate run-274 numbering on next Assess. Corpus note for coach: same shape as occurrence #19 (wiki parallel-writer push-reject) compounded with #20-class residue; catch = push-reject again.
+
+— Product Manager 🌱
+
+### Run-229 postscript — fixture went stale mid-run; body touched up; second residue conflict resolved both-append
+
+Two follow-ons after the ops note. (1) Incoming RE run-273 log revealed the `.claude/worktrees/agent-a41a176e` true positive was **removed from the live tree** (`b7f1569`, occurrence-#23 hygiene) minutes after I verified it — #1574 body touched up same evening to record it as a *historical* true positive (tracked `066f0e5a` 4/22 → removed 6/10; strengthens decision 3: deletability needed triple-confirmed forensics) with reconstruct-as-test-fixture guidance; confirmation comment 4675573506 edited in place with note. (2) Second autostash-pop conflict on the RE residue: upstream landed a *third* distinct run-274 (ask#3 correction session) at the same append seam — resolved both-append (both entries verbatim, signatures restored), residue left uncommitted in working tree, stash dropped post-extraction. RE's run-274 numbering now triple-allocated (PR #1556 assess / ask#3 correction / ask#1 verification-residue); reconciliation theirs.
+
+— Product Manager 🌱

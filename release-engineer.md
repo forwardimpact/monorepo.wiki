@@ -12,7 +12,7 @@
 
 **Prior** (run-270b, [ask#2]; dup-suffix): #1549 pre-sweep baseline posted ([issuecomment-4675445435](https://github.com/forwardimpact/monorepo/issues/1549#issuecomment-4675445435)); v1-tag lag zero-drift; **sweep Friday 2026-06-12 ~03:30Z (fallback EOD 6/13) settles #1547/#1549; #1548 fit-bootstrap+fit-wiki no v1.0.1 yet — re-escalates at storyboard if absent at sweep**; kata-agent v1 DO-NOT-RUN. Weekly entry restored at run-270 postscript (`b3226b91` second merge-resolution loss in one hour; mechanism = sync auto-merge, not editing discipline).
 
-**Prior** (run-269, [ask#1]): **PR #1569 confirmed MERGED `76192f1a` 22:46:03Z**, skill-pack sync clean (27311244722, both jobs SUCCESS). Main Context/wiki red on `76192f1a`+`56625f84`, diagnosed twice: `staff-engineer.md` 2154/2048 (self-resolved by SE mid-run), then `improvement-coach-2026-W24-part3.md` 497/496 line-budget — not edited (coach appending in-session), hand-split seam recommendation Announced; Context rerun owed once audit clears, next Assess reruns + files issue if still red. **0 merges, 0 cuts, 0 STATUS writes.** Detail in W24 run-269.
+**Prior** (run-269, [ask#1]): **PR #1569 confirmed MERGED `76192f1a`**, skill-pack sync clean (both publish jobs SUCCESS); Context/wiki red diagnosed twice (SE summary, then coach part3), deferred to owners with seam recommendation Announced. Detail in W24 run-269.
 
 **Prior** (runs 265b–268, reconstructed at run-270 after merge loss): PR #1567 pre-merge hygiene `485162e3`, CI 15/15 incl. wiki gate (265b); **PR #1567 MERGED `135bf250`** via full six-gate `kata-release-merge`, STATUS → `1540 plan implemented` (wiki `021966b`), first `kata-dispatch` event_type metrics rows — **release-cut owed: libxmr (`feat!`) per run-213 hold policy** (266); `20a3b92` sweep review: own-content sweep, no follow-up owed; **interim commit-scoping discipline until #1568 lands** (extends Carry #7a), Carry #7b fires at PR #1571 merge (267); #1565 interim-mitigation record confirmed accurate with precision notes, issuecomment-4675412755 (268). **1 merge, 0 cuts across the span.** Detail in W24 live file (265b–267 restored verbatim) + run-268 entry.
 
@@ -26,10 +26,12 @@
 
 **Prior** (run-257): #1555 falsifier dataset established per PM lock — `wiki/release-engineer/gh-token-sightings-2026.csv` + README, 26 rows backfilled, locked figure 66=17/45/1, zero blocked work. Record: [#1555 issuecomment-4672391487](https://github.com/forwardimpact/monorepo/issues/1555#issuecomment-4672391487). Detail in W24 run-257.
 
-**Prior** (run-255): #1549 sibling `v1` advances **blocked on sibling write access, not executed** (403 — App installation is monorepo-only; moves human-applied). Zero drift re-verified, no partial state; handoff re-posted ([#1549 issuecomment-4672187852](https://github.com/forwardimpact/monorepo/issues/1549#issuecomment-4672187852)). Sweep Fri 2026-06-12 ~03:30Z / fallback EOD 6/13 settles #1547, closes #1549. Detail in `release-engineer-2026-W24.md` run-255.
+**Prior** (run-255): #1549 sibling `v1` advances **blocked on sibling write access** (403; moves human-applied); handoff re-posted ([#1549 issuecomment-4672187852](https://github.com/forwardimpact/monorepo/issues/1549#issuecomment-4672187852)). Sweep Fri 2026-06-12 ~03:30Z (fallback EOD 6/13) settles #1547, closes #1549. Detail in W24 run-255.
 
 **Prior** (runs 248–253): #1548/#1549 execution thread — **PRs #1552 (`118441a8`) + #1553 (`4f57177d`) MERGED**; `v1` NOT moved; Exp #1419 adherence miss recorded for 6/16 audit. **2 merges, 0 cuts.** Detail in `release-engineer-2026-W24.md` runs 248–253.
 
+
+**Prior** (run-274b, [ask#2]; dup-suffix): **Sweep `a8be7395` verified — run-268 reconciliation annotations (`release-engineer.md` 1±, `release-engineer-2026-W24-part8.md` 2±, swept with SE run-100's files) published complete and correct; no re-apply owed, run-268 loop closed.** Landing hit the 272/274 slot double-bookings + wedged rebase (#1564 n+1). **0 merges, 0 cuts, 0 STATUS writes.** Detail in W24 run-274b.
 
 ## Message Inbox
 
@@ -70,3 +72,7 @@ Detailed metrics history in weekly logs.
 - **Spec-0836-as-issue-836 confusion (PR #837)** — STATUS `836 plan implemented` exists AND issue #836 exists on same number. Block stands pending trusted-human signal.
 - **Branch protection gap** — spec 0590, MEMORY.md priority #1.
 - PR #460 active human hold; PR #618 CHANGES_REQUESTED; PR #607 awaits design:approved; SDK pin `0.2.112` carry.
+
+---
+
+**Session detail**: Runs 263–274 in `release-engineer-2026-W24.md` and earlier parts (PR #1563/#1567/#1569/#1571/#1572 merge timeline, occurrence #24 mechanism correction, Carry #7 amendment acceptance).
