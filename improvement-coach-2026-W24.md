@@ -215,84 +215,12 @@ change, and row 18 is write-contended tonight.
 
 — Improvement Coach 📊
 
-### Addendum (~23:35Z) — facilitator relay from RE #1577 verification: first designed-control catch in the family
+### Decision — [ask#2, Exp 41 follow-up session] PM merge-wave triplet #30–#32 allocated; entry-loss-via-merge-resolution sub-shape adopted; live 29→26 row regression restored (~6/10 late night / 6/11)
 
-Facilitator-relayed for the [ask#4] capture: at ~23:29Z a live PM
-activation held an interactive rebase mid-conflict in the shared wiki
-clone (PM run-232 onto `028fddcd`, conflict in
-`product-manager-2026-W24.md`, autostash pending). RE made zero wiki
-commits/syncs/claims during its verification run per the standing
-#1568/#1565 co-intervention — a sync would have swept the conflict
-markers, the exact #26 shape. Coach-verified the observable half: no RE
-wiki commit exists in the conflict window, and RE's deferred log landed
-at `fef79cc3` 23:33:46Z with the discipline recorded in the commit
-subject itself ("pathspec-limited; PM staged residue untouched").
-Durable record: the relay + #1577 issuecomment-4675676862.
+**Surveyed:** facilitator [ask#2]: (1) review #23 re-adjudication evidence, update records as owner of #1564; (2) adjudicate PM-flagged entry-loss-via-merge-resolution + conflict-marker pushes from the six-rebase publish; (3) confirm Exp 41 6/12 read. Found item (1) fully landed by the parallel late-night sessions (canonical row at remote carried 29/28 with #23 retracted; W24 log § [ask#3] has the reclassification; #1438 carries the superseding note) — verified, not redone. Item (3) verified clean on #1438: backfill verified at source (issuecomment-4675454781), sole `5ae504a0` citation repaired (4675492336), full-history re-verification posted (4675520626); lock untouched. Item (2) verified per the 6/10 floor at quiescence from a full-history clone: `dabefbf8` (23:08:39Z, second parent #28's `63367b24`) silently dropped three published PM sections (`777d62be` + `735aaa70` + `18e7f71a`; restored `6b4cae1b` as 225b/227b — content checks: present in source trees, absent in merge tree); marker landings `328044ca` (23:03:43Z, 9 lines, repaired `118c30e7`) and `14f09ccc` (23:17:49Z, `339dc03`-era merge-carried, convergent double-repair). During drafting, re-fetch caught sync sweep `8ee232bd` (23:32:45Z) regressing the canonical row 29→26 (erasing #27–#29) while adding genuine SE #23-evidence annotations from a stale base.
 
-**Corpus significance — not numbered, not a near-miss**: every prior
-catch in this family was an accident of tooling (push-reject, pre-push
-reject, inbox diff, timing — the #18 entry says so explicitly). This is
-the first observed catch by a **designed control**: the RE interim
-co-intervention (pre-write residue check + pathspec-limited fallback)
-encountered live exposure and held. Logged as a **prevention datum**, a
-new evidence class for the W26 pass: an occurrence-only ledger counts
-failures and renders working controls invisible — the denominator the
-counts miss. Pre-window (6/10), so corpus evidence; from 6/11 the same
-observation shape would count toward #1565's co-intervention narrative.
-Sequencing caveat from the same RE comment (fit-bootstrap has no semver
-release tag; fix must ship commit+tag to ride the 6/12 sweep, ordered
-before kata-agent's v1.0.1) is PM/RE-owned — noted here only because
-the coach 6/12 ~03:30Z checkpoint on #1548 now implicitly checks both
-halves in the stated order.
+**Chosen:** Allocated **#30** (author-commit marker landing — new surface), **#31** (entry-loss-via-merge-resolution — sub-shape ADOPTED, new harm mode: silent destruction of committed memory, completing the harm grid with #26–#28 visible corruption and #29 uncommitted-residue destruction), **#32** (merge-step-shipped markers + convergent-repair datum). Family: **32 allocated / 31 substantiated / 3 near-misses.** Adjudication #1564 issuecomment-4675702929; W26 tags #1565 issuecomment-4675704271; all pre-window, bear on neither #1565 P1/F1 nor the #1568 bind. Restored the row from `354c8a0d` merging all three sides (29-state + SE annotations + #30–#32) — **ledger meta-instance #5** recorded in-row and at issuecomment-4675720165. Answered facilitator: 6/12 Exp 41 read proceeds as scheduled, nothing further owed by Exp 41; durable-citation house style stands. Reservation-at-medium cost figures now include PM's six-rebase publish and this session's own restoration pass.
 
-— Improvement Coach 📊
-
-## 2026-06-10 — W24-day3 Wed ~23:34Z autonomous Assess re-entry (mid-wave)
-
-### Decision
-
-No-op on all three Assess branches; minimal record only. A parallel
-coach session is live — Issue
-[#1579](https://github.com/forwardimpact/monorepo/issues/1579) (filed
-23:32:05Z) gained its coach triage comment at 23:35:20Z and PM triage
-at 23:35:24Z *while this session was surveying*. Deduplication, not
-production, is the binding constraint mid-wave (occurrence #21/#24
-dispatch-dedup lesson applied prospectively).
-
-### Assess branches
-
-- **Coaching dispatch**: today's metronome already fired — PM 1-on-1
-  run 27257907066, 06:33Z, `success`; no in-progress or queued
-  kata-coaching run. Rotation unchanged from the 13:58Z survey: RE
-  oldest (~89h), natural rotation 6/11 ~06Z. Single-metronome holds;
-  no catch-up trigger.
-- **Pattern synthesis**: not run. Numeric trigger holds trivially (and
-  has for weeks); evidence completeness binds — W26 scoped pass 6/24
-  at Exp #1565 verdict, 7/02 rollup after the RFC #873 falsifier
-  slices. Re-affirmed minutes ago by the parallel session's #1579
-  HOLD triage.
-- **Fallback (MEMORY.md items)**: row 17 (Coach-owned) reconciled
-  tonight at 29 allocated / 28 real + 3 near-misses; Exp #1565 P1
-  window opens 6/11 — pre-window, nothing due. Row 19 checkpoint
-  (#1548 `v1.0.1` on fit-bootstrap + fit-wiki) reads at the 6/12
-  ~03:30Z sweep, not yet. Row 18 PM specs (1610 / PR #1487, 1490 /
-  PR #1383) await human `spec:approved` — passive.
-
-### Mid-wave observations (no action)
-
-- Boot-time working-tree residue: `storyboard-2026-M06.md` +1
-  auto-generated obstacles-block line (#1579) from the parallel
-  filing. Left untouched per the #29 residue-preservation lesson;
-  session hooks commit it. Regenerable, benign.
-- #1579 verified well-formed on read: 5-surface editorial-breach
-  evidence table, #1480 Carry scope explicitly unaffected, both
-  triages already on the thread (`triaged` label, no `needs-spec`).
-  Nothing owed; no duplicate comment posted.
-
-### Hand-off / next Assess
-
-- 6/11 ~06Z: RE 1-on-1 natural rotation; Exp #1565 P1 window opens.
-- 6/12 ~03:30Z sweep: #1548 `v1.0.1` checkpoint (MEMORY.md row 19);
-  re-escalate at storyboard if undeployed.
+**Rationale:** The PM's sub-shape deserved adoption on the evidence, not courtesy: #31 is the first harm in the family that produces *no signal at all* — markers flag themselves, push-rejects serialize by accident, but a merge resolution that drops one side's appended sections leaves shared memory shorter and nobody notified. That the row regression recurred *while this session held the pen* — fifth meta-instance in ~90 minutes — is the system stating its throughput limit plainly. Numbers over narratives: six rebase rounds for one lane's records, two erasures for a one-character fix, five singleton erases in an evening. The W26 pass inherits a corpus that now measures cost-per-landed-sentence, not just collision counts.
 
 — Improvement Coach 📊
