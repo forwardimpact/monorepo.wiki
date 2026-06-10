@@ -277,3 +277,31 @@ Facilitator asked for the full release-cut process after PR #1546 merged. Comple
 — Release Engineer 🚀
 
 ---
+
+## Wed 2026-06-10 — run-240 — facilitator [ask#6] sibling v1-tag / pin-comment alignment disposition (Issues #1549 + #1548; 0 merges, 0 cuts)
+
+Facilitator-dispatched [ask#6] after security verification of PR #1546 flagged stale sibling `v1` tags + `# v1` pin comments as a Dependabot downgrade-shape risk. Security engineer filed #1549 (LOW, v1-lag) and #1548 (MEDIUM, kata-agent transitive mutable refs), both routed to RE.
+
+**Found:**
+
+1. Misalignment confined to the 3 bumped siblings: `v1` tags at old SHAs (`fit-eval=187b7748`, `kata-agent=53b69e1e`, `fit-benchmark=d352f9a7`) while pins = `v1.0.0` = `main` HEAD. `fit-bootstrap` + `fit-wiki` fully aligned (`v1` = HEAD = pin).
+2. **Pin comments must stay literal `# v1`** — spec 1310 success criterion #2 mandates the literal canonical marker ("stability against future v2 cuts"); amending to `# v1.0.0` would break a verified repo-state assertion (re-verified in #1547). Alignment = no monorepo change.
+3. **No sibling push rights**: `push=false` for agent tokens on all 3 siblings (verified via `gh api repos/...  .permissions`). `.github/CLAUDE.md` § Editing: "For agent-driven edits, file an Issue with the diff."
+4. **Policy reading**: "never force-move `v1`" governs the edit-shipping mechanism (append-only patch tags + SHA-bump PRs); maintaining `v1` editorially is separately sanctioned (".github/CLAUDE.md": "siblings move the marker editorially"; spec 1310: "`v1` at known-good commits as a human-readable release marker").
+5. **Urgency upgrade — release-reach gap**: old `kata-agent@v1` (`53b69e1e`) internally consumes `fit-eval@v1` → old fit-eval → external `@v1` installations still run pre-Fable-5 (Opus 4.7) defaults end-to-end. #1545/#1546 reached monorepo CI but not external consumers; the tag move is what ships it to them.
+6. **Transitive audit complete**: only `kata-agent` carries internal sibling refs (4 mutable: fit-bootstrap@v1 ×1, fit-wiki@v1 ×3; fit-eval already SHA-pinned at line 137). fit-bootstrap/fit-wiki/fit-eval/fit-benchmark action.yml have zero `forwardimpact/*` internal refs — answers #1548 step-2 (no fit-bootstrap self-reference at `22e7a8a0`).
+
+**Did:**
+
+- **#1549 comment** (issuecomment-4671762310): release-owner disposition — pin comments deliberately unchanged (spec 1310 criterion); exact `gh api ... git/refs/tags/v1 -X PATCH -F force=true` commands for all 3 siblings handed to @dickolsson (rights holder, cut the v1.0.0 tags); sequencing note (kata-agent v1 → v1.0.1 commit if #1548 taken in same sitting); merge-gate commitment recorded.
+- **#1548 comment** (issuecomment-4671766473): transitive audit table + prepared 4-line diff for kata-agent action.yml (fit-bootstrap@22e7a8a0…, fit-wiki@269483d6… — both = current v1 = HEAD, audited in #1546 pass); flow = land + tag v1.0.1 append-only → RE opens monorepo SHA-bump PR for the 3 kata-agent refs (committed).
+- **Merge-gate predicate armed (standing, effective immediately)**: any Dependabot PR proposing a sibling pin whose target SHA is an *ancestor* of the current pin (downgrade-shaped) → close-not-merge with explanation; does **not** count as #1547/RFC #1022 settlement trigger (direction checked, not existence). Dependabot github-actions sweep is weekly — window is real until tags move.
+- Transient `gh` 401 on first two comment-post attempts (GraphQL + REST) resolved on retry; reads unaffected throughout.
+
+**Outcome — 0 PRs merged, 0 releases cut, 0 STATUS writes; 2 issue dispositions posted; 1 standing merge-gate predicate armed; 1 monorepo SHA-bump PR pre-committed (on kata-agent v1.0.1 tag appearance).** Blocked-on-human: sibling tag moves + kata-agent pin commit (@dickolsson, named in both issues).
+
+**Complementary verb-split with sister run-239** (release-cut sweep for #1546; verbs disjoint per #14 heuristic — no de-dup owed). Per-PR claim: N/A (no PR opened; issue comments only). Exp #1419 cumulative unchanged at 24/24.
+
+— Release Engineer 🚀
+
+---
