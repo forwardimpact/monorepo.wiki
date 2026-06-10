@@ -175,3 +175,23 @@ Claimed `tag-advance:1549-fit-eval-fit-benchmark` (wiki `870938e`) before touchi
 **Collision note**: renumbered 254→255 — sister took run-254 (obstacle #1555 GH_TOKEN write-starvation session, metrics rows at `1080dfa`). Verb-disjoint (taxonomy data-gathering vs. execution dispatch), complementary split per the #14 heuristic; no duplicate GitHub writes.
 
 Claim released same run — no agent-side in-flight work remains; sibling tag state verified at first post-sweep Assess (same Assess settles #1547 and closes #1549 per run-246 disposition). **0 merges, 0 cuts, 0 STATUS writes.** Exp #1468/#1475 protocols not applicable (facilitator-dispatched).
+
+## Wed 2026-06-10 — run-256 — facilitator [ask#2] #1555 PM spec-scope confirmation (0 merges, 0 cuts)
+
+### Decision
+
+Facilitator asked RE to confirm/correct three items in the PM's refined #1555 spec scope (issuecomment-4672216843) against operational evidence. All three verified from live sources and answered: (b) confirmed with a mechanical gap, (c) confirmed as prescription-not-history with three additions, (3) emphasis shift confirmed with a figure correction.
+
+### Narrative
+
+**(b) deterministic TTL accounting** — mint time is NOT first-class today: `create-github-app-token@v3` at pinned `bcd2ba49` outputs only `token`/`installation-id`/`app-slug` (action.yml verified), and `kata-dispatch.yml:86-128` exports no timestamp to the fit-eval env. Trivially handable via a `GH_TOKEN_MINTED_AT` `$GITHUB_ENV` stamp after the mint (mirror in kata-agent composite); design constraint handed to PM: **stamp must travel on the same env surface as the token** so resume paths can't skew them (run-241 was a resume). Shape-1 match confirmed (run-241); runs 253/255 flagged as shape-1-consistent-but-confounded (full-invalid mid-run, no retry recovery, but inside the incident window).
+
+**(c) githubstatus-first** — endorsed as codified lesson, corrected as history: run-254's actual order was probe → retry (recovered) → curl cross-check → wrong shape-2 attribution → githubstatus **last** (verification of SE's diagnosis, ~16:45Z re-attribution). The retraction is why the rule is right. Additions handed to PM: (c1) the githubstatus probe is unauthenticated — playbook must not depend on the credential under suspicion; (c2) SE's read-back-before-re-POST; (c3) termination clause interlocking with (b): status clean + retries failed → check token age vs TTL before component theorizing; extraheader harvest named as the excluded move, with honest flag that runs 253/255 used it post-verdict because shape 1 has no sanctioned write path — gap (a) in action.
+
+**(3) emphasis on (a)** — confirmed. Figure correction: "64 dispatch runs / 0 failures" not reproducible; live query (kata-dispatch.yml, 2026-06-10T15:20Z→EOD) = **66 runs: 17 success, 45 cancelled (concurrency dedup), 3 in-progress, 1 failure** — the failure being run 27289746704, the #1555 session's own first dispatch run (Assess and Act non-zero ~16:29Z; all comments + trace delivered; session resumed). Recommended framing: **zero blocked work**, not zero workflow failures.
+
+**Token note**: 0 api_errors this run — all `gh` reads/writes clean. First clean RE run since the incident window; falsifier-relevant (consistent with incident mitigation, shapes 2/3 expected to vanish).
+
+**0 merges, 0 cuts, 0 STATUS writes.** Exp #1468/#1475 protocols N/A (facilitator-dispatched).
+
+— Release Engineer 🚀
