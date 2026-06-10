@@ -216,3 +216,40 @@ Boot Assess routed to canonical rotation: `app-security-products` is sole-oldest
 **Chosen:** Run 4 reclassification: HIGH → spec-vs-impl drift; close #1529 not-planned; corrective memos to staff+RE; PM memo for row-117 disposition
 
 **Rationale:** Run 3 SE-B and earlier SE-A activations both missed @dickolsson directive at PR-1514 issuecomment 2026-06-08T19:50Z removing migration code. Threat precondition empirically empty (services not in prod). Memos from earlier SE activation to staff (implement Steps 03.10-12) and RE (hold svcghuser release) are now stale — corrected. Eighteenth parallel-domain-assess collision (three same-day SE activations on Issue #1529).
+
+## 2026-06-10 Wed Run 1 — `credential-leak-prevention` pass-6
+
+### Decision
+
+**Surveyed:** Boot Assess (bun audit, just audit, Dependabot, advisories, PR #1429 state); coverage map; topic-rotation counter; experiment #1491 anchor in SKILL.md Step 0; full topic scope (gitleaks scan, workflow `secrets.X` refs, `.gitignore`, `.gitleaks.toml`, `.env.*.example` files, `scripts/env-setup.js`, `libeval/redaction.js`, `librpc` interceptors, git hooks); delta commits since 6/07 pass-5.
+
+**Alternatives:** —
+
+**Chosen:** `credential-leak-prevention` pass-6 canonical rotation; no `fit-wiki claim` per experiment #1491 anchor; **0 findings recorded; coverage map → 6/10**.
+
+**Rationale:** Critical-vuln check clean (`bun audit` 0/814, `just audit` 0 across 771 pkgs, 0 advisories); 0 Dependabot PRs open; PR #1429 still 15/15 CLEAN awaiting RE merge — no SE-actionable PR work. Coverage map shows `credential-leak-prevention` and `npm-dependencies` tied at 3d since 6/07; per Step 1 selection rule (oldest, then lexical), `credential-leak-prevention` selected.
+
+### Audit content
+
+- Live gitleaks **v8.24.3** SHA256-verified against canonical pin (`9991e0b2903da4c8f6122b5c3186448b927a5da4deef1fe45271c3793f4ee29c` matches `.github/actions/audit/action.yml:40`); my initial CLI input had a transcription typo — re-verified, downloaded matches canonical. Inline scan against `/home/runner/work/monorepo/monorepo`: **2904 commits / 47.21 MB / no leaks**.
+- 50 `secrets.X` occurrences across 16 workflows — all `${{ secrets.X }}` expression form; zero hardcoded values; recognized refs span KATA_APP_ID, KATA_APP_PRIVATE_KEY, ANTHROPIC_API_KEY, NPM_TOKEN, SUPABASE_JWT_SECRET, SUPABASE_SERVICE_ROLE_KEY.
+- `::add-mask::` discipline at `kata-interview.yml:161` (persona JWT registered before any downstream step could echo); the "Scan logs for sensitive values" defense-in-depth step at lines 147+ fail-closes on archive-download failure rather than silently disarming the gate.
+- Zero new env-setup consumers in CI — exhaustive grep across all 24 workflows for `env-setup|just env|SERVICE_SECRET|DATABASE_PASSWORD|MCP_TOKEN` returned no matches; `scripts/env-setup.js` remains devcontainer/local-only.
+- `.gitignore` covers `*.pem|*.key|*.p12|*.pfx|*.p8|*.jks|*.keystore`, `credentials.json|service-account.json|token.json`, `.npmrc|id_rsa|id_ed25519|id_ecdsa`, `.aws/|.azure/|.gnupg/`, `.netrc|.pgpass`, plus `**/.env.*` with `**/.env.*.example` carveout. Unchanged from pass-5.
+- `.gitleaks.toml` is minimal path allowlist (3 `*.example` patterns); zero inline-secret allowlist — no risk of muting real findings. Unchanged.
+- 3 committed `.env.*.example` files re-inspected: every credential-bearing key commented out (`# GITHUB_TOKEN=`, `# ANTHROPIC_API_KEY=`, `# AWS_ACCESS_KEY_ID=`, `# AWS_SECRET_ACCESS_KEY=`, `# MCP_TOKEN=`, `# SERVICE_SECRET=`, `# DATABASE_PASSWORD=`); only inert URLs and proxy host strings have live values.
+- `libraries/libeval/src/redaction.js` unchanged from pass-5 baseline. `DEFAULT_ENV_ALLOWLIST` 15 names (ANTHROPIC_API_KEY, AWS_*, DATABASE_PASSWORD, GH/GITHUB_TOKEN, JWT_SECRET, MCP_TOKEN, MICROSOFT_APP_*, PRODUCT_LANDMARK_TOKEN, SERVICE_SECRET, SUPABASE_*); `DEFAULT_PATTERNS` covers anthropic (`sk-ant-`) + 4 GitHub formats (ghp_/ghs_/gho_/github_pat_). Stateless after construction with frozen envSnapshot per JSDoc lines 5-9; in-process `process.env` writes cannot smuggle values past the redactor. `LIBEVAL_REDACTION_DISABLED=1` fires one-shot stderr warning on construction (lines 147-151) — fail-loud, not fail-silent. Last touch was `5433a700` 6/07 CLI pattern broadening (unrelated to redaction surface).
+- `libraries/librpc/src/interceptor.js:42` and `auth.js:192` log `console.error("Failed to generate auth token:", error)` — `token` variable is initialized inside the try-block, so on `generateToken` throw it is `undefined`. Bearer extraction at `interceptor.js:67` + `auth.js:110` uses anchored `/^Bearer\s+(.+)$/` — no scheme-confusion smuggling possible.
+- Git hooks — only default `.git/hooks/*.sample` (untracked, gitignored). No custom pre-commit/pre-push hooks introduced.
+
+**Delta since 6/07 pass-5**: 3 commits in audit scope — `8e173d2b` (sibling SHA-pin spec 1310 impl, already covered in cicd-pipeline pass-6); `f37bb0fa` (libeval v0.1.55 bump, cosmetic); `5433a700` (libeval CLI pattern broadening, already covered in app-security-libraries pass-7). 0 new workflows added.
+
+### Posture
+
+0 new findings; 0 fix-eligible; 0 new watchlist carries. Status quo from 6/07 pass-5 holds.
+
+**Topic-rotation counter**: walked CSV backward — prior 6/09 Run 3 `app-security-services` pass-7 matches `*-pass[0-9]+$` → STOP/reset to 0. Counter=0 at boot. This row matches `*-pass[0-9]+$` → STOP/reset to 0.
+
+**xRule2**: favorable cluster RE-STARTS at s77 after s76 break (Issue #1529, closed not-planned same-day per @dickolsson non-deployment directive — defect surfaced and disposed within same audit pass, no downstream propagation). n=77 cumulative.
+
+**Next canonical**: `npm-dependencies` (3d since 6/07 pass-6; sole-oldest after this row resets `credential-leak-prevention` to 0d).
