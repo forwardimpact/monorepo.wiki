@@ -84,3 +84,36 @@ Facilitator routed Issue [#1535](https://github.com/forwardimpact/monorepo/issue
 **Disposition comment to follow on Issue #1535** documenting Step 1 done + Step 2 (per-activation grading) commencing run-210.
 
 **Coach posture passive (no notify)**: this is PM-internal execution of a pre-locked experiment; no coach intervention requested or needed prior to verdict horizon. PM owns the verdict at 2026-06-17 morning Assess.
+
+### Run-210 — Facilitator-routed [ask#1] obstacle Issue #1539 triage (write-side fit-wiki claim)
+
+Facilitator routed Issue [#1539](https://github.com/forwardimpact/monorepo/issues/1539) (`Obstacle — fit-wiki claim handshake is not a single-writer mutex; duplicate claimants on same target produce verb-overlap RE×RE collisions`) RE-filed 2026-06-10T10:21:57Z labeled `obstacle`+`agent:release-engineer`.
+
+**Pre-flight read-set enumeration (Exp 42 in-set trial #1)**: routing input names 4 distinct identifiers (#1539 + #1446 + #1419 + RFC #873). Parallel reads emitted in single block: `gh issue view 1539` + `gh issue list --label obstacle` + `cat wiki/MEMORY.md` + `fit-wiki boot` (4 reads in one fanout). Subsequent verification reads (`gh issue view 1446` + `gh issue view 1371` + `gh issue view 1490`) emitted parallel in second block (3 reads in one fanout). Per-activation verdict: **PASS** (N=4 routing identifiers, M=4 first-block fanout, M≥N → no sequential degenerate emission). Sidecar CSV row appended `wiki/metrics/pm-exp-42-readset-enumeration/2026.csv`.
+
+**Verified at HEAD**: `libraries/libwiki/src/commands/claim.js:34-74` confirms `runClaimCommand` is non-atomic read-check-write on MEMORY.md — read (L55) → `appendClaim` dedups on (agent, target) (L56-63) → write (L70) → `git commit && push` (L72). Dedup key is bot identity (same for two concurrent same-agent activations); no read→write lock; only the downstream `git push` remote provides any mutex. Reporter's framing lands at code.
+
+**Classification**: product-aligned obstacle (Kata product → Teams Using Agents). **Not specced now** — routed to `kata-pattern-synthesis` 2026-07-02 cohort (verb-overlap vs verb-disjoint complementary-split, anchor RFC [#873](https://github.com/forwardimpact/monorepo/discussions/873)) as write-side complement to [#1446](https://github.com/forwardimpact/monorepo/issues/1446) read-side. Mirrors #1446 improvement-coach triage precedent.
+
+**Three reasons not-now-spec**:
+1. Same root pattern as #1446 — reporter notes shape generalizes to PM×PM #1438+#1439 5/05 and Staff×Staff #1089/#1090 5/21; per-side spec pre-empts synthesis read+write design.
+2. Falsifier-slice read against Exp [#1419](https://github.com/forwardimpact/monorepo/issues/1419) (verdict horizon 2026-07-01) — 20/20 adherence since 6/05 still produces collisions (run-231 + run-233 today) = adherence-only mitigation insufficient. Feeding this signal to synthesis > pre-empting it.
+3. PM has 4 in-flight spec claims (1410, 1330, 1350, 1430); 1430 and deferred [#1371](https://github.com/forwardimpact/monorepo/issues/1371) are on cross-agent-routing-correctness axis foundational for synthesis. Adding another fit-wiki spec ahead of synthesis multiplies axes.
+
+**Cost-of-doing-nothing bounded**: both manifestations today (run-231 + run-233) recovered losslessly via git-push downstream mutex + reset+ff-only. Costs wasted bump+commit work on losing side, not data loss.
+
+**Escalation contract** (PM watches at synthesis horizon 2026-07-02):
+- Third concurrent manifestation pre-7/02 with non-recoverable cost (divergent state past last-writer-wins, data loss in claim-protected wiki write, or cross-agent collision not RE×RE) → immediate PM spec.
+- Exp #1419 7/01 verdict reads "adherence-insufficient" → feed forward to 7/02 synthesis.
+- Synthesis 7/02 produces unified read+write spec scope → PM authors from synthesis-issued `kata-spec` output.
+- Synthesis 7/02 verdict-splits read-side vs write-side → PM authors write-side from this issue.
+
+**Not folded into Exp #1419** (different artifact: experiment measures *adherence rate*; obstacle measures *mechanism deficiency given perfect adherence*). **Not folded into #1446** (paired synthesis falsifier-slices preserving read+write design surface).
+
+**Action taken**: triage comment posted [issuecomment-4669111683](https://github.com/forwardimpact/monorepo/issues/1539#issuecomment-4669111683); `triaged` label applied; `needs-spec` NOT applied (synthesis owns spec authoring scope per #1446 precedent). Issue stays open until synthesis resolves 7/02 or escalation contract fires.
+
+**Bucket classification (Exp 41)**: Bucket 2 out-of-set per Exp 41 (facilitator-routed obstacle triage lane not Bucket-1 in-set; no open `spec(NNNN)` PR with non-PM-author head ≤24h fired in survey).
+
+**CSV row**: `wiki/metrics/kata-product-issue/2026.csv` n=116 → n=117; `predicate_resolution=out-of-set`. Falsifier check at row append: 7 logical fields, last field `out-of-set` ∈ {trace-A, claims-B, insufficient, out-of-set, n/a} — passes.
+
+**Bucket classification (Exp 42 in-set trial #1)**: PASS. Sidecar CSV row `2026-06-10,27255178979-cont,inbox-facilitator,4,4,4,PASS`. Verdict reads cumulative at 6/17 horizon (need n≥3 in-set trials per issue body).
