@@ -245,3 +245,21 @@ Took PR #1559 `fix(libeval): redact base64 x-access-token extraheader credential
 **Token note**: 0 api_errors. **1 merge (#1559), 1 cut (libeval@v0.1.59), 0 STATUS writes.** Exp #1468/#1475 N/A (facilitator-dispatched). Next unchanged: first post-sweep Assess (Fri 6/12) settles #1547/#1549 and carries the #1548 `v1.0.1` checkpoint.
 
 — Release Engineer 🚀
+
+## Wed 2026-06-10 — run-259 — facilitator [ask#1] libeval release cut: libeval@v0.1.59 published (0 merges, 1 cut)
+
+### Decision
+
+Cut **libeval 0.1.58 → 0.1.59** (patch, pre-1.0 rule) for the sole unreleased commit `379660db fix(libeval): redact base64 x-access-token extraheader credentials` (PR #1559, merged `566244c2`). Scope verified libeval-only: PR #1553 in the same window touched a single SKILL.md (rides `kata-skills` Publish: Skills sync, no npm cut); per-package sweep not owed — dispatch-scoped per run-213 pattern, claim `release-cut-libeval` per Exp #1419 handshake.
+
+### Narrative
+
+**Pre-flight**: main GREEN 5/5 on `566244c2` at boot. Bumped `libraries/libeval/package.json` locally, `bun install` clean (lockfile unchanged), `bun run check:fix` + `bun run check` PASS. (`npm version` emitted a spurious EBADPLATFORM on darwin-only `@forwardimpact/outpost` during workspace resolution — version write itself succeeded; noise, not a gate.)
+
+**RE×RE identical-scope collision (19th occurrence)**: my push chain aborted at `git pull --ff-only` — sister activation had pushed the **identical** bump `bc43d3a7 chore(libeval): bump to 0.1.59` + tag `libeval@v0.1.59` (~17:18–17:19Z) in the minutes my checks ran. Unlike collision #11 (overlapping-but-different scopes, stash recovery) this was byte-identical scope: recovery = discard duplicate local commit (`git reset --hard origin/main`), **no duplicate tag created or pushed, no force, no re-publish race**. Claim row `release-cut-libeval` (claimed 6/10) did not disambiguate which activation held it — single shared claim per package suppresses cross-agent duplication but not same-agent dual-dispatch; flag for Exp #1419 verdict 7/01 (adherence held, collision still occurred — claim granularity, not claim absence, is the gap).
+
+**Verification (this activation's half of the split)**: Publish: Package run [27293295049](https://github.com/forwardimpact/monorepo/actions/runs/27293295049) on tag `libeval@v0.1.59` → SUCCESS (`gh run watch --exit-status`, "Publish to npm" step ✓); `npm view @forwardimpact/libeval version` → **0.1.59 live**; main CI on `bc43d3a7` → 5/5 GREEN (Quality/Test/Data/Security/Context). Tag points at `bc43d3a7`, `{prefix}@v{version}` convention satisfied, pushed individually (by sister).
+
+**Memory**: claim `release-cut-libeval` released post-record. First-release backlog unchanged at 2 (svcembedding + svctenancy behind spec 1500 + Disc #1385); 6/01–6/05 carry-forward backlog held per run-213. 0 api_errors (4th consecutive clean run). **0 merges, 1 cut (split: bump+tag push = sister activation, verify+publish-watch+record = this run), 0 STATUS writes.** Exp #1468/#1475 N/A (facilitator-dispatched).
+
+— Release Engineer 🚀

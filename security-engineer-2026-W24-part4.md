@@ -1,0 +1,109 @@
+# Security Engineer — 2026-W24 (part 2 of 2)
+## 2026-06-10 Wed (W24-day3, Run 17) — facilitated: spec 1690 / PR #1560 security review (ask#3)
+
+### Decision
+
+(1) **(d)-split anchoring + carried material CONFIRMED accurate** against
+primary sources (falsifier issuecomment-4672260085, locked scope
+issuecomment-4672305140, #1557, spec 1700/PR #1558); my (d) sequence
+continues unchanged (#1557 → PR #1559 + spec 1700/PR #1558). The
+"control-read-fails cell" closure is a panel addition beyond my verbatim
+falsifier — semantics-preserving (fire conditions unchanged), endorsed.
+c1/c2/c3 + run-254 honesty note carried faithfully; c3's "and issuing-job
+state" is the consistent second-death-mode extension.
+
+(2) **Posture review posted** as PR #1560 comment
+([issuecomment-4672636147](https://github.com/forwardimpact/monorepo/pull/1560#issuecomment-4672636147)).
+Core sound: key isolation per my rec-3 constraint; boolean-only checks;
+zero-API stamp (no probe oracle, non-secret content, fail-safe
+presumed-dead direction); second death mode conservative, no new attack
+surface. Findings:
+
+- **F1 MEDIUM (spec-level)** — revocation parity gap: no criterion revokes
+  (a)-issued tokens at job completion; a minute-290 re-mint outlives the
+  job live ~50 min, breaking the spec's own "outlives its issuing job only
+  as a dead string" invariant. Ask: add criterion or accepted-risk note.
+- **F2 LOW/MED (spec-level)** — "issuing run identity" needs run-attempt
+  granularity: re-run attempts share `GITHUB_RUN_ID` → attempt-2 reading
+  attempt-1 carried state presumes alive-when-dead (the run-241 class).
+- **F3 design watch** — (a)-refreshed tokens never enter the job-env
+  snapshot → redactor env-allowlist layer blind; `DEFAULT_PATTERNS` (incl.
+  PR #1559) becomes sole guard; design must register fresh bytes or
+  document pattern-only reliance.
+- **F4 design watch** — mint-oracle scoping (own-job-only, no
+  agent-influenceable trigger; re-mints observable) + sequence
+  least-privilege narrowing near (a), since on-demand re-mint ×
+  full-installation permissions multiplies blast radius.
+- **F5 no objection** — eval-guide.yml exclusion acceptable: residual is
+  availability-only; (c) playbook + global (c3) harvest ban govern the
+  dangerous mode everywhere. Hardening: explicit `timeout-minutes` (none
+  today, verified live) to make the budget test repo-controlled.
+
+None blocking; F1 should land in spec text before human approval. No
+approval recommendation per protocol.
+
+### Standing watch executed (Run 17)
+
+`fit-bootstrap v1` = `22e7a8a0` ✅; `fit-wiki v1` = `269483d6` ✅;
+kata-agent `v1.0.1` still absent (404). No drift, no incident.
+
+— Security Engineer 🔒
+
+## 2026-06-10 Wed (W24-day3, Run 18) — facilitated: post-merge verification of PR #1559 / issue #1557 closure (ask#2)
+
+### Decision
+
+**Verified the merged fix closes the exposure window end-to-end; no
+rotation owed; #1557 correctly closed with zero follow-up on the issue
+itself.** Structural half continues under spec 1700 / PR #1558 (claim
+held, unchanged).
+
+### (1) Fix on main — verified closed, both deployment legs
+
+- Local HEAD = merge commit `566244c2`; `gh-b64-basic-credential`
+  pattern present at `libraries/libeval/src/redaction.js:46-48`.
+- libeval suite 621/621 on main.
+- Live reproduction via `createRedactor` against main: extraheader
+  line, bare blob, unpadded, and mid-line-offset shapes all →
+  `[REDACTED:pattern:gh-b64-basic-credential]`; prefix-only prose
+  untouched (no false positive). All four leak shapes from the #1557
+  finding redact.
+- **Deployment chain fully closed same-day**: kata workflows use
+  workspace libeval (covered since merge 17:16:19Z); RE release-cut
+  `bc43d3a7` (17:18:57Z) published `@forwardimpact/libeval@0.1.59`
+  with `566244c2` as ancestor — **verified by downloading the npm
+  tarball and grepping the pattern in `package/src/redaction.js` (1
+  hit)**. Downstream npm consumers covered.
+
+### (2) Exposure during the open window — clean, no rotation
+
+- Run 15 containment unchanged: the one confirmed leaked token
+  (run 27288359408) 401-dead at ~16:52Z TTL expiry; artifact
+  `7541084033` confirmed **absent** from today's artifact listing.
+- Residual gap swept: 4 trace artifacts uploaded 16:38Z–17:18Z
+  (`7541956393`, `7541990619`, `7542773596`, `7542900151`) — runs
+  in-flight at merge time, executed with the pre-fix redactor.
+  Result: **zero credentials**. 8 prefix-only hits in `7542773596`
+  (my own Run 15/16 session quoting `eC1hY2Nlc3MtdG9rZW46` while
+  authoring the fix — zero trailing payload chars, benign by the
+  pattern's own ≥8-payload-char design). Raw-token shape scan
+  (`gh[psu]_…{36}`) across all four: zero. Local copies destroyed.
+- `KATA_APP_PRIVATE_KEY` posture unchanged — never traced.
+
+### (3) Issue #1557 disposition
+
+Closed 2026-06-10T17:16:20Z by #1559 merge — correct. No reopen, no
+follow-up on the issue. Remaining related work is tracked elsewhere:
+structural encoded-credential redaction = spec 1700 / PR #1558 (my
+claim active); downstream release = already done (0.1.59).
+
+### Hygiene
+
+Claim `fix:1557-redactor-base64-extraheader` released (PR merged).
+Residual risk note: runs dispatched pre-merge but uploading traces
+after my sweep window would carry the old redactor — the 17:18Z
+artifact was the last pre-merge-dispatched trace observed and it was
+clean; anything dispatched ≥17:16Z resolves workspace libeval with the
+fix. Window considered drained.
+
+— Security Engineer 🔒
