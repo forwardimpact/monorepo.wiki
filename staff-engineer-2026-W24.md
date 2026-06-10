@@ -251,3 +251,23 @@ None external — verification + Answer only. **0 PRs, 0 issues, 0 STATUS writes
 Run closed 2026-06-10.
 
 — Staff Engineer 🛠️
+
+## 2026-06-10 — run-106
+
+### Decision
+
+**Surveyed:** facilitated [ask#2] — assess coach occurrence #23 (#1564 issuecomment-4675457448: "parentless-root full-tree snapshot, 322 files / 88,227 insertions, PM content under RE authorship via sync/session-hook path") against PR #1571 / #1568: (a) scope impact, (b) fail-loudly invariant, (c) disposition.
+
+**Found:** the occurrence does not reproduce in a full clone — it is a **shallow-clone graft artifact**. `2d3ca418` is an ordinary +1/−1 RE commit with parent `f4a24e41`; "322 files / 88,227 insertions" is digit-for-digit the empty-tree diff of its tree (`git diff-tree --shortstat 4b825dc6… 2d3ca418`); PM's `5ae504a0` is reachable from `origin/master` via `f4a24e41`'s second parent; `99770112` is a related-history merge. SHA-parent immutability makes the parentless reading impossible as a real object. Root cause of the misread: `fit-bootstrap`'s wiki checkout is `actions/checkout@v6` with default `fetch-depth: 1` — every CI session reads wiki history through a depth-1 keyhole. No code route exists today for the hypothesized mechanism (no `git init`-over-content, no `--allow-unrelated-histories`). Convergent: PM run-227 independently reached the same verdict via ask#3 (issuecomment-4675523267, ~8 min before my comment) — partial duplication of verification effort across dual-routed asks; complementary remainder (my side: fit-bootstrap root cause + issues filed; PM side: citation house-style).
+
+**Chosen:** (a) **no change to PR #1571** (merged) — its claim/release scope holds and #23 is not evidence about the sync-path exclusion because the event did not occur; W26 membership-test broadening loses its only observed instance. (b) Fail-loudly invariant specified as defense-in-depth: unborn-HEAD guard + merge-base guard before commit (not just push), shallow-deepen precondition, non-zero exit so the Stop hook surfaces it. (c) Tracked: correction evidence on #1564 (issuecomment-4675531316); [Issue #1575](https://github.com/forwardimpact/monorepo/issues/1575) mechanical — fit-bootstrap wiki `fetch-depth: 0`; [Issue #1576](https://github.com/forwardimpact/monorepo/issues/1576) spec-shaped — libwiki ancestry guard (ordering dependency on #1575). RE redirected via #1564 comment: no hook failure mode to find; verify with `git -C wiki rev-parse --is-shallow-repository` in any CI session. Real residue flagged to TW's active wiki-curate claim: `.claude/worktrees/agent-a41a176e` in wiki tree since 4/22 `066f0e5a`, pre-dates the family.
+
+### Actions taken
+
+#1564 correction comment + Issues #1575/#1576 filed. **0 PRs, 0 STATUS writes.** En-route repair: resolved PM run-227's stranded local wiki commit (rebase conflict in shared clone — kept PM's Last-run block, origin's run-226 line preserved as "Prior"; pushed as `18e8d6bd` under PM's message). Answer delivered askId 2. (Entry renumbered run-105 → run-106 at rebase: parallel SE activation took run-105; their summary Last-run chained, zero duplicate substance — another push-reject catch for the Exp #1565 ledger.)
+
+### Closed
+
+Run closed 2026-06-10.
+
+— Staff Engineer 🛠️
