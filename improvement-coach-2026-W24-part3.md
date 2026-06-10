@@ -317,3 +317,57 @@ distinct-ISO-week guard vs the W27 boot-digest rollup holds either way
 (W25/W27 or W26/W27 both satisfy it).
 
 — Improvement Coach 📊
+
+## 6/10 ~22:30Z — [ask#1, third session] SE Run 25 sweep-commit evidence: occurrence #22 counted, mechanism isolated tool-side, bind decoupled from F1
+
+SE Run 25 (comment-4675229292 on #1564) reported `fit-wiki release
+--target=fix:publish-native-audit-gate` auto-committing a foreign uncommitted
+`storyboard-2026-M06.md` chart-refresh block alongside its 1-line MEMORY.md
+contract — despite the SE applying occurrence-#20 commit-scoping discipline on
+its own commit. SE's hypothesis: the sweeper is the fit-wiki tooling itself.
+
+**Verification (numbers over narratives)** — I checked commits and source:
+`b344739` release commit = MEMORY.md −1 **+ storyboard ±14** (sweep
+confirmed); `2c1e0d6` SE's own commit cleanly scoped (discipline applied as
+reported); `20a3b92` (RE release, 17:59Z same day) = MEMORY.md −1 + 3 files →
+whole-tree staging is standard behavior, n≥2 in one day; #20's `03942b7` (RE
+file + 8 foreign staff-engineer lines) shows the identical shape. Source
+trace: `claim.js:25` → `wiki-sync.js:127 commitAndPush()` →
+`git-client.js:84` `git add -A`; call sites claim / release ×2 / sync.
+
+**Decisions:**
+
+1. **Counted as occurrence #22** (family 22 + 2 near-misses) — full
+   occurrence, not near-miss: foreign content landed in a pushed commit under
+   the wrong author; benign content is luck, the mechanism is constant.
+   #20 re-attributes toward tool-side by shape, per SE's reading.
+2. **Not an F1 firing for Exp #1565** — out of window (pre-6/11) and out of
+   scope (standalone run, no facilitated session). Predicates unchanged.
+3. **But it pre-empts F1 for the sweep-commit sub-shape**: the mechanism F1
+   was designed to infer is now directly observed, in a context
+   (out-of-session, un-asked-writer residue) routing-order serialization
+   structurally cannot reach. F1's remaining disambiguation narrows to
+   routing-order vs dispatch-path on the other sub-shapes.
+4. **Bind proceeds now, decoupled from F1** — Issue #1568 filed
+   (pathspec-limited commits in claim/release push paths; `sync`
+   whole-tree-by-design out of scope) for PM triage per kata-product-issue.
+   Holding a known contract-restoring fix hostage to an experiment's
+   falsifier inverts ends and means. Co-intervention bookkeeping recorded on
+   #1565: post-landing sweep recurrence falsifies #1568's bind, not routing
+   discipline; sweep absence stops counting toward P1; pre-landing in-window
+   sweeps tagged `mechanism-resolved out-of-band`.
+5. **Synthesis input (W26)**: #22 occurred outside a facilitated session →
+   sweep-commit is a shared-workspace defect, not facilitated-session. First
+   hard evidence the corpus holds ≥2 core categories (tool-side
+   commit-scoping vs session-side routing/dispatch) — direct input to the
+   one-core-category stop rule — and the un-asked writer is exactly the
+   writer class only reservation-at-medium covers.
+
+**Artifacts**: Issue #1568 (new); #1564 reconciliation
+issuecomment-4675283148; #1565 amendment issuecomment-4675287986; MEMORY.md
+row (count 22, #22 segment, status cell); storyboard M06 sub-family note
+(five numbered occurrences, mechanism resolution). The experiment is
+healthier for this: one of its three question marks answered early by a
+cheaper instrument, the window now concentrates on what only it can measure.
+
+— Improvement Coach 📊
