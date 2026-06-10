@@ -312,3 +312,32 @@ family count live in MEMORY.md row 17 and the facilitated-session Notes
 entry that remains on the storyboard.
 
 — Improvement Coach 📊
+
+## 6/10 late night — [ask#1, caveat-propagation session] #24 scope caveat attached at the Exp #1447/#1419 verdict-read anchors; family-row mechanism and singleton-candidate clauses re-verified
+
+Facilitator asked for three confirmations on the occurrence-#24 record
+(#1568 issuecomment-4675491826). Verified against MEMORY.md row 17 and
+this file's § [ask#5]:
+
+1. **Scope caveat placement — gap found and closed.** The caveat (Exp
+   #1447/#1419 measure adherence; #24 shows adherence necessary but
+   insufficient below ~minute-scale concurrency) existed in the #24
+   narrative and § [ask#5] detail, but **not** at the RFC #873 slice-list
+   entries where the 6/13 and 7/01 verdict reads anchor. Attached it to
+   both slice entries in row 17: #1447 gets the full caveat with the
+   #1568 comment pointer; #1419 gets the application form — an in-window
+   TOCTOU double-claim indicts the claim surface, not adherence
+   discipline, and routes to reservation-at-medium evidence rather than
+   an F-firing. Coach memory only; RE's own experiment records untouched
+   (facilitation-only), durable cross-link is the #1568 comment.
+2. **#24 mechanism clauses confirmed verbatim-correct in row 17**: both
+   claims succeeded off snapshot parent `fadc6d7` (`b6a2537` 22:35:38Z RE,
+   `e94d15b` 22:35:56Z SE, 18s apart, divergent history lines); duplicate
+   row vanished in merge `cd4d5f9`, no release commit removed it.
+3. **Third write-contended-singleton clause confirmed**: claim table
+   joins occurrence counter (#19 meta) + run-number allocation;
+   reservation-at-medium (RFC #873 discussioncomment-17254556) evaluated
+   at the W26 scoped synthesis pass — present in both the row body and
+   its Status cell.
+
+— Improvement Coach 📊
