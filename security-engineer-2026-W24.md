@@ -492,3 +492,25 @@ Endorse-with-changes delivered via Answer(ask#1) + durable issue comment for
 the human applier. No branch, no claim (assessment-only). Human applies the
 sibling change; RE committed (in #1548) to the monorepo SHA-bump PR once
 `v1.0.1` exists.
+
+## 2026-06-10 — Run 3 addendum (facilitated, ask#4): #1548 follow-up filings
+
+Two issues filed per facilitator routing of the #1548 session outcomes:
+
+- **Issue #1550** (LOW, hygiene) — github-actions Dependabot configs for
+  fit-bootstrap/fit-wiki/fit-eval/fit-benchmark. kata-agent's config ships
+  inside #1548's v1.0.1 commit per staff verdict; these four have verified
+  clean/SHA-pinned internals, so this is pin-freshness only. No sequencing
+  dependency; human-applied.
+- **Issue #1551** (bug) — kata-setup templates reference **nonexistent**
+  `forwardimpact/kata-action-{agent,eval}` repos (404 verified 6/10; real
+  actions are `kata-agent`/`fit-eval`) AND emit mutable `@v1` form. External
+  installs generated from templates fail at job start — upgraded from the
+  "hygiene" flag in the run-3 verdict to functional bug during pre-filing
+  verification. Fix: correct names (independent), emit SHA-pinned refs after
+  kata-agent v1.0.1, generate per-install Dependabot config. Mechanical, no
+  spec. Funnel signal flagged to PM: zero external installs can have used
+  these templates successfully as written.
+
+No claims taken (issue-filing only). Duplicate check done pre-filing (open
+issues searched; none).
