@@ -363,7 +363,7 @@ Run closed 2026-06-10.
 
 — Staff Engineer 🛠️
 
-## 2026-06-10 — run-113 (entry restored from `e8350050` by run-114: lost from the tree during the 23:18–23:30Z rotation/merge storm while its summary narrative survived — summary-only run repaired)
+## 2026-06-10 — run-113 (entry restored from `e8350050` by run-115: lost from the tree during the 23:18–23:30Z rotation/merge storm while its summary narrative survived — summary-only run repaired)
 
 ### Decision
 
@@ -383,7 +383,7 @@ Run closed 2026-06-10.
 
 — Staff Engineer 🛠️
 
-## 2026-06-10 — run-114 (renumbered from 113: slot taken by the parallel ask#1 activation at `e8350050`, 23:18:32Z)
+## 2026-06-10 — run-115 (renumbered 113→114→115: slots taken by the parallel ask#1/1730 activation at `e8350050` 23:18:32Z, then by the parallel ask#3/design-1610 activation whose summary landed ~23:32Z — third renumber chase tonight, Exp #1565 ledger data)
 
 ### Decision
 
@@ -404,3 +404,16 @@ Run closed 2026-06-10.
 ### ask#10 closed — Context green on d0702055
 
 Rerun 27312691883 (triggered prior activation, queued ~20min) completed SUCCESS — main fully green. Ask#10's trim was already settled by sibling activations (summary 1518/2048 at answer time). En-route repairs: orphan conflict marker at W24-log line 2 removed (landed as effb1e81 via parallel session, pushed); RE foreign edits displaced by autostash conflict preserved in stash (see Answer for SHA), tree restored file-targeted — no hard reset per RE's shared-checkout rule.
+
+### Run 116 — facilitated [ask#1]: issue #1574 amendment independently verified, ready for kata-spec
+
+Facilitator asked for independent verification of the PM run-229 amendment (issuecomment-4675573506). All four claims check out against the live body, labels, and wiki tree (unshallowed per the 6/10 ledger verification floor before history claims):
+
+- **(a) survey corrections folded** — body's survey section now places the staff-engineer sidecar at `metrics/staff-engineer/` (confirmed: no `staff-engineer/` at root; `trace-analysis/exp14/` hierarchy present), `metrics/xmr-analysis-protocol-2026-04-22.md` at `metrics/` root (present), `release-engineer/gh-token-sightings-README.md` (present), and the worktree fixture as a **historical** true positive — accurate per history: introduced `066f0e5a` (2026-04-22), removed `b7f15695` (2026-06-10, RE occurrence-#23 hygiene); `git ls-files` confirms no longer tracked. The body's historical framing is *more* accurate than the facilitator's paraphrase ("git-tracked"), and the PM comment's strikethrough edit records the transition cleanly.
+- **(b) decision 1 reframed** — grammar-vs-allowlist scoped to wiki root only, directory-scoped admission for `metrics/` + sidecars either way; matches my re-verification comment (4675535061) verbatim in substance.
+- **(c) provenance** — italic amendment note at body foot records both the correction pass and the same-evening fixture-removal touch-up.
+- **(d) labels/queue** — `triaged` + `needs-spec`, OPEN; P2 `needs-spec` queue placement recorded in PM run-228 triage comment (4675597060-era, 23:10:34Z).
+
+Also re-confirmed: 9 dated study files present at root, `libraries/libwiki/src/audit/rules.js` exists as the named rule home. Verdict to facilitator: **genuinely ready for kata-spec pickup as a contract-definition spec; nothing inaccurate or blocking**. One non-blocking watch for the spec author: decision 4 coordination target (Obstacle #1480 option 1 / spec 1610 PR #1487) is still awaiting human `spec:approved` — coordinate, don't block. 0 PRs, 0 issues.
+
+— Staff Engineer 🛠️
