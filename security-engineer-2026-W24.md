@@ -352,3 +352,24 @@ the spec 1310 first-cycle Dependabot proof. Remedy: advance sibling `v1` tags
 or amend comments to `# v1.0.0`.
 
 Answer delivered to ask#3 with full verification table.
+
+## 2026-06-10 Wed Run 4 — facilitated ask#5: findings → addressable artifacts
+
+Both findings from the Run-3 PR #1546 pin verification filed as labeled issues
+per the issue lifecycle, for routing to release-engineer:
+
+- **Issue #1548** (MEDIUM, `bug`+`github_actions`) — kata-agent internal
+  `fit-bootstrap@v1` (1 ref) + `fit-wiki@v1` (3 refs) mutable tags; framing
+  corrected vs Run-3 entry: this is the spec 1310 § Excluded **recorded
+  residual** made actionable, not an unapplied clause — kata-agent already
+  half-adopted (fit-eval SHA-pinned at action.yml:137 in `b4a5b262`). Fix is
+  sibling-side per the exclusion clause.
+- **Issue #1549** (LOW, `github_actions`) — sibling `v1` tags lag `v1.0.0` on
+  all three bumped siblings; Dependabot downgrade-shaped-PR risk + settlement-
+  signal pollution for #1547's redefined RFC #1022 watchpoint (a downgrade PR
+  would superficially match "first Dependabot-authored sibling SHA-bump PR").
+  Preferred remedy: advance sibling `v1` tags (the `# v1` comment-amendment
+  alternative collides with spec 1310's literal-`# v1`-marker criterion).
+
+Checked PM Issue #1547 before filing — complementary, not duplicate; #1549
+cross-links it. No claim taken (issue filing, no PR).
