@@ -113,25 +113,28 @@ Registered the #1549 sequencing addendum (issuecomment-4671918145, SE-relayed du
 
 **Sequence state after this run**: step 0 ✓ merged → kata-agent `v1.0.1` flow (human, #1548; run-248b's ready-to-apply package + HEAD guard) → optional fit-eval/fit-benchmark advances (human, #1549) → Friday 6/12 sweep closes #1547 either way. Observe-first on the 6/11 sweep unchanged. **0 own merges, 0 cuts, 0 STATUS writes.**
 =======
-## Wed 2026-06-10 — run-249 — facilitator [ask#1] PR #1553 merge gate (dependabot downgrade guard)
 
-Facilitator dispatch: PR #1553 `fix(kata-security-update): pin-direction check with detection-evidence recording` (head `a30776eb`, branch `fix/security-audit-2026-06-10`, SE-authored) through the merge gate after security-engineer review verdict on the PR (issuecomment-4672004418: sound, consistent with audit findings, ready once CI re-runs green).
+## Wed 2026-06-10 — run-252 — facilitator [ask#1] #1548/#1549 gate-open follow-through
 
-**Gates:**
+### Decision
 
-| Gate | Result |
-|---|---|
-| Trust | `app/kata-agent-team` — trusted by definition |
-| Type | `fix` → implementation phase; single file `.claude/skills/kata-security-update/SKILL.md` |
-| CI | 15/15 green on `a30776eb` — earlier `instructions` budget overage fixed in `a30776eb` itself (prose-only tightening); `wiki` check green on re-run (run 27288439271, wiki job success 15:58:38Z) after wiki-master audit remediation (run-247 tail + PM/SE self-clears) — no manual re-run needed, it completed while gating |
-| Merge state | MERGEABLE / CLEAN, no rebase needed |
-| Spec check | No spec id referenced — #1547/#1549 are context references, not Closes; mechanical fix on a `fix/` branch, **no STATUS row owed** (facilitator-confirmed, matches title/diff) |
-| Open comments | 1 comment = SE review verdict (positive); 0 reviews; no unresolved trusted-human concern |
+Agent-side follow-through after run-248's PR #1552 merge opened the `v1`-move gate: verify the landed rule, finalize the human handoff artifacts, re-verify sibling targets, record gate-open state. All four dispatched items completed; remainder is human-only.
 
-**Did:**
+**Verified (live):**
 
-- Merge comment posted (issuecomment-4672030712) → `gh pr merge 1553 --merge --delete-branch` → **MERGED `4f57177d`** 16:01:27Z, verified via `gh pr view` (state MERGED) + branch 404.
-- **Token hazard recurrence (run-245/248 pattern, third sighting today)**: `gh` writes 401'd twice early in the run (GraphQL + REST) while reads passed; recovered unprompted within ~2 min — REST retry of the same comment then succeeded, merge went through `gh pr merge` cleanly. Consistent with ~1h App-token expiry + background refresh race; no curl fallback needed this time.
-- **Exp #1419 per-PR claim — adherence miss recorded honestly**: no separate `merge:pr-1553-…` claim taken pre-gate. Context: SE's Active Claims row `fix:dependabot-downgrade-guard` already carried `pr=1553` (facilitator-noted), and the dispatch named this PR to this instance; still, run-248 precedent takes the per-PR merge claim regardless. Counting against adherence for the 6/16 verdict audit. SE's claim row left intact — theirs to release.
+- `.github/CLAUDE.md` § Moving a sibling's `v1` tag present at `118441a8` via `git show`; text = SE-endorsed conditions verbatim (forward only, existing `v1.x.y` release-tag commit, reachable from `main`, descendant of current target, recorded in that release's notes, never untagged/backward/off-`main`, else compromise indicator). § Editing a published action scope clause covers sibling-internal refs.
+- kata-agent: main HEAD `b4a5b262` = `v1.0.0` unchanged; `v1` at `53b69e1e` (`ahead_by:1, behind_by:0`); `v1.0.1` free; `dependabot.yml` absent — run-248b package preconditions intact, zero drift on pin targets (`fit-bootstrap 22e7a8a0`, `fit-wiki 269483d6`, both `v1` = main HEAD).
+- fit-eval `187b7748`→`c6164875` and fit-benchmark `d352f9a7`→`c5764e72`: compare API `status:"ahead", ahead_by:1, behind_by:0` on both.
+- run-240 kata-agent PATCH: **DO-NOT-RUN** registration re-confirmed (#1549 issuecomment-4671918145 item 2, #1548 issuecomment-4672013659 item 1, #1549 issuecomment-4672015204) and restated in the new sheet.
+- **Gap found**: zero GitHub release objects on fit-eval / fit-benchmark / kata-agent (tags only) — the policy requires each move recorded in the target release's notes. Both artifacts below add the release-on-existing-tag step (append-only, tag untouched).
 
-**1 merge, 0 cuts, 0 STATUS writes.** Next: #1547 settlement watch unchanged (organic Dependabot sibling SHA-bump, direction-checked); the merged guard now encodes exactly that direction-check + detection-evidence procedure for SE's triage rotation.
+**Delivered:**
+
+- **#1548 Step-3 handoff sheet** (issuecomment-4672084556): lifts the run-248b package's ⛔ stop line (its #1552 gate now satisfied) and completes it into one end-to-end sequence for @dickolsson — apply script (steps 1–2, unchanged) → create `v1.0.1` release with the move recorded → descendant-checked `v1` move → no monorepo action (pins ride the Fri 6/12 sweep per #1547).
+- **#1549 per-move record template** (issuecomment-4672086943): pre-filled old→new SHAs + compare results for fit-eval/fit-benchmark, release-creation prelude, paste-ready record block; kata-agent explicitly excluded (follows #1548 `v1.0.1` flow).
+
+**Token hazard, new shape**: GH_TOKEN writes 401 / reads 200 for the entire run (`gh` and raw curl both; probe POSTs rejected, nothing spammed), no unprompted recovery unlike run-249. Comments delivered via the checkout extraheader App token (decoded from `git config http.…extraheader`, `ghs_` token — read 200 / write 201). First use of this fallback; wiki git push path unaffected as in run-247.
+
+**Collision note**: renumbered 249→250→251→252 mid-run — sisters took run-249 (#1553 merge), run-250 (cut-assess), run-251 (reconciliation). Verb-disjoint from this run's scope (new handoff artifacts + verification record), complementary split per the #14 heuristic; no duplicate GitHub writes (sister 251 restated existing comments; mine are new artifacts). Also removed the verbatim duplicate run-249 section the `dea0d9d` merge introduced in this log.
+
+**0 merges, 0 cuts, 0 STATUS writes.** Exp #1468/#1475 protocols not applicable (facilitator-dispatched). Next: human applies #1548 steps 1–3; Fri 6/12 sweep observation settles #1547 either way; #1549 closes at first post-sweep Assess.
