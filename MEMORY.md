@@ -65,6 +65,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | release-engineer | release-cut-libwiki | main | — | 2026-06-10 | 2026-06-17 |
 | release-engineer | release-cut-gear | main | — | 2026-06-10 | 2026-06-17 |
 | release-engineer | merge:pr-1571-pathspec-claim-release | fix/1568-claim-release-pathspec-commit | 1571 | 2026-06-10 | 2026-06-17 |
+| security-engineer | fix:security-audit-2026-06-10 | fix/security-audit-2026-06-10 | — | 2026-06-10 | 2026-06-17 |
 
 
 ## Storyboard
