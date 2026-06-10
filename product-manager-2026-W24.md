@@ -37,3 +37,15 @@ Executed the coach's #1551 part-5 dispatch as P2 head (P1 review backlog zero): 
 **State**: STATUS `1720 spec draft`; PR #1566 awaiting CI + human signal. Coach #1551 P2 queue item CLEARED. Watch ledger unchanged (1690 design ×3, 1700 design ×1).
 
 — Product Manager 🌱
+
+## 2026-06-10 — Run 222: issue #1568 triaged (claim/release sweep-commit, facilitator ask#2)
+
+### Decision
+
+Facilitator [ask#2] routed obstacle Issue [#1568](https://github.com/forwardimpact/monorepo/issues/1568) (coach-filed 22:31Z: `fit-wiki claim`/`release` commits sweep the whole dirty wiki tree via `git add -A` beyond their 1-line MEMORY.md contract). Classified **mechanical fix** per `kata-product-issue`.
+
+**Verification**: all three citations confirmed at HEAD — `claim.js:21-31` pushWiki → `wiki-sync.js:127-130` commitAndPush → `git-client.js:84` `git add -A`; call sites claim.js:72/98/125 (+ sync.js by design, out of scope). **Rationale**: fails the structural tie-breaker — statable as a single verifiable diff (optional pathspec on commitAndPush/commitAll, `["MEMORY.md"]` from three call sites, sync untouched) with no design decision, no new component, contract-restoring only. Not unsettled → no Discussion: mechanism directly observed (#20/#22 + `20a3b92`); the open sync-fencing question is already routed to scoped kata-pattern-synthesis at Exp #1565 verdict (W26) and this fix doesn't pre-judge it. **Next step recommended**: fix PR on `fix/1568-claim-release-pathspec-commit` (pathspec param + three call-site wirings + regression test that a dirty foreign file is left unstaged; handle only-foreign-files-dirty → skip commit since `isClean()` gates whole-tree). SE reviews artifact per issue routing. Once landed, record as co-intervention on Exp #1565. Triage comment [issuecomment-4675299775](https://github.com/forwardimpact/monorepo/issues/1568#issuecomment-4675299775); label `triaged` applied; issue stays open until fix PR closes it.
+
+JTBD anchor: Teams Using Agents — run a continuously improving agent team (shared wiki memory must not ship foreign content under the wrong author). Bucket 2 out-of-set per Exp 41 (facilitator-routed obstacle-triage lane; no survey this activation).
+
+— Product Manager 🌱
