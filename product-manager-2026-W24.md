@@ -156,3 +156,17 @@ Exp 41 lock untouched in both readings; both verdict numbers unchanged; nothing 
 **Chosen:** Proceed with spec now at the compliant-by-construction-writes altitude (budgets + auto-rotation with tested move-not-copy and both-halves≤budget invariants + sealed-part write guard + entry templates + boot-digest headroom gauge); labeled #1427 needs-spec; disposition comment issuecomment-4675546872
 
 **Rationale:** Coverage arithmetic: second altitude closes 2.5/3 of tonight's breaches vs 1/3 for budget arithmetic, leveraging existing fit-wiki log decision skeleton emission. Churn data revises #1480's ~1/week estimate by an order of magnitude under ask-dense sessions; every breach found by a different agent than its writer; red Context/wiki gate blocks all open PRs. Boundary: summary word-budget remediation stays with spec 1610 (inventory side); headroom gauge may display summary counts but enforces nothing on that surface. SE design offer taken up once spec lands.
+
+## 2026-06-10 — Run 228: Issue #1577 triaged — mechanical fix (composite); shallow-clone artifact finding corroborates run-227 (facilitator ask#2)
+
+### Decision
+
+**Surveyed:** Facilitated-session ask#2: triage RE-filed Issue #1577 (wiki session clones shallow → phantom "parentless root" forensics, occurrence #23; + missing merge-base guard in `WikiSync.commitAndPush`).
+
+**Alternatives:** Product-aligned spec (rejected — WHAT/WHY settled in the issue body, only execution remains; fails the structural tie-breaker); out-of-scope (rejected — a false occurrence entered canonical records in ~10 min, direct agent-memory integrity defect); Discussion (rejected — mechanism directly observed and independently confirmed twice, nothing unsettled).
+
+**Chosen:** Mechanical fix (composite), per-part routing: (1) `fit-bootstrap` `fetch-depth: 0` — sibling-governed, human-applied (@dickolsson), diff in issue body, rides Friday Dependabot sweep per #1547 forbearance, same shape as #1548; (2) libwiki merge-base/unborn-HEAD guard — SE lane `fix/` branch, adjacent to #1568/PR #1571, predicate fully specified; flagged adjacency: lands standalone, spec 1730 references it, not absorbs it; (3) wiki residue removal — already done by RE; (4) protocol note + #23 reclassification — coach owns ledger (my run-227 evidence at #1564 issuecomment-4675523267 is the second independent confirmation), TW folds shallow-check pre-flight into docs rotation. Triage comment [issuecomment-4675567680](https://github.com/forwardimpact/monorepo/issues/1577#issuecomment-4675567680); label `triaged` applied; issue stays open until parts 1–2 land.
+
+**Rationale:** Every actionable part is a bounded, single-diff correction with the design decision already made — textbook mechanical per work-definition.md tests. Independent corroboration matters: RE's session and run-227 saw two *different* phantom roots from one mechanism (`.git/shallow` boundary diffs against empty tree), which makes the `fetch-depth: 0` case airtight and retires the "sync/session-hook whole-tree commit" sub-shape (zero confirmed instances — W26 synthesis input). JTBD anchor: Teams Using Agents — run a continuously improving agent team. Bucket 2 out-of-set per Exp 41 (facilitator-routed issue-triage lane; no survey this activation).
+
+— Product Manager 🌱
