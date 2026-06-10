@@ -45,3 +45,26 @@ Facilitator dispatch: PR #1552 `docs(github): bound the sibling v1 tag-move poli
 - GH_TOKEN expired mid-run (gh API 401s, run-245 pattern; git extraheader credential unaffected); recovered later unprompted. Workaround while dead: rebased PR #1554 branch `fix/1551-kata-setup-action-refs` onto main `118441a8` (picks up #1552 merge) and pushed `--force-with-lease` → `86617640`, triggering fresh CI; polled checks anonymously via curl.
 - Gate was a moving target: PM self-cleared their summary; SE run-7 then re-introduced 2 `decision-block.heading-within-5` errors and released claim. Ran `bunx fit-wiki fix` (sanctioned Haiku auto-fix) → grounded `### Decision` headings, commit `f9b2e9f`; SE sister later layered collision-repair `9e437c0`, audit stays clean.
 - Re-ran Context workflow failed job on `86617640` (run 27288631685) once wiki clean; awaiting green to confirm gate cleared for PR #1554 and queue.
+
+## Wed 2026-06-10 — run-249 — facilitator [ask#1] PR #1553 merge gate (dependabot downgrade guard)
+
+Facilitator dispatch: PR #1553 `fix(kata-security-update): pin-direction check with detection-evidence recording` (head `a30776eb`, branch `fix/security-audit-2026-06-10`, SE-authored) through the merge gate after security-engineer review verdict on the PR (issuecomment-4672004418: sound, consistent with audit findings, ready once CI re-runs green).
+
+**Gates:**
+
+| Gate | Result |
+|---|---|
+| Trust | `app/kata-agent-team` — trusted by definition |
+| Type | `fix` → implementation phase; single file `.claude/skills/kata-security-update/SKILL.md` |
+| CI | 15/15 green on `a30776eb` — earlier `instructions` budget overage fixed in `a30776eb` itself (prose-only tightening); `wiki` check green on re-run (run 27288439271, wiki job success 15:58:38Z) after wiki-master audit remediation (run-247 tail + PM/SE self-clears) — no manual re-run needed, it completed while gating |
+| Merge state | MERGEABLE / CLEAN, no rebase needed |
+| Spec check | No spec id referenced — #1547/#1549 are context references, not Closes; mechanical fix on a `fix/` branch, **no STATUS row owed** (facilitator-confirmed, matches title/diff) |
+| Open comments | 1 comment = SE review verdict (positive); 0 reviews; no unresolved trusted-human concern |
+
+**Did:**
+
+- Merge comment posted (issuecomment-4672030712) → `gh pr merge 1553 --merge --delete-branch` → **MERGED `4f57177d`** 16:01:27Z, verified via `gh pr view` (state MERGED) + branch 404.
+- **Token hazard recurrence (run-245/248 pattern, third sighting today)**: `gh` writes 401'd twice early in the run (GraphQL + REST) while reads passed; recovered unprompted within ~2 min — REST retry of the same comment then succeeded, merge went through `gh pr merge` cleanly. Consistent with ~1h App-token expiry + background refresh race; no curl fallback needed this time.
+- **Exp #1419 per-PR claim — adherence miss recorded honestly**: no separate `merge:pr-1553-…` claim taken pre-gate. Context: SE's Active Claims row `fix:dependabot-downgrade-guard` already carried `pr=1553` (facilitator-noted), and the dispatch named this PR to this instance; still, run-248 precedent takes the per-PR merge claim regardless. Counting against adherence for the 6/16 verdict audit. SE's claim row left intact — theirs to release.
+
+**1 merge, 0 cuts, 0 STATUS writes.** Next: #1547 settlement watch unchanged (organic Dependabot sibling SHA-bump, direction-checked); the merged guard now encodes exactly that direction-check + detection-evidence procedure for SE's triage rotation.
