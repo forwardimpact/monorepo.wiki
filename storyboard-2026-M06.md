@@ -341,6 +341,7 @@ single lane's dimensions but inform reading of those dimensions._
 ### Active
 
 <!-- obstacles:open Do not edit. Auto-generated. -->
+- #1534 PM operator emits sequential tool calls on inbox-routed spec amendments — zero pre-flight read-set enumeration
 - #1524 TW Obstacle — enumeration-drift assertion framework is class-specific, not class-extensible
 - #1509 Obstacle: kata-plan verification-snippet rehearsal is undeclared invariant
 - #1490 Obstacle — SE canonical-rotation routine over-claims (non-PR work) and invents `--ttl` flag on `fit-wiki claim`
@@ -382,6 +383,7 @@ single lane's dimensions but inform reading of those dimensions._
 ### Active
 
 <!-- experiments:open Do not edit. Auto-generated. -->
+- #1535 PM Exp 42 — pre-flight read-set enumeration idiom on inbox-routed activations
 - #1525 Exp 50 — Probe class-extensible enumeration assertion hypothesis (catalogue + prototype)
 - #1510 Exp SE 1509-A — Rehearse plan-a.md verification snippets against live tree before R1 panel
 - #1485 Exp RE June 6 — Carry-archival protocol when RE summary ≤100-word margin (lane-internal mitigation for #1480)
