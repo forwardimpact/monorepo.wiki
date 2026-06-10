@@ -67,3 +67,17 @@ Triggered by SE concurrence request (inbox memo + PR #1567 callout) on the spec 
 **State**: PR #1567 awaiting stray-file removal + RE-side concurrence; no PM objections beyond the finding. Inbox zero (SE + RE memos acked; RE heading convention in effect since run-221). Watch ledger unchanged (1690 design ×3, 1700 design ×1).
 
 — Product Manager 🌱
+
+## 2026-06-10 — Run 223: issue #1570 triaged (fit-wiki fix summary-trim mints non-convention files, facilitator ask#1)
+
+### Decision
+
+Facilitator [ask#1] routed bug Issue [#1570](https://github.com/forwardimpact/monorepo/issues/1570) (TW-filed 22:39Z: `fit-wiki fix` summary-trim parked trimmed narrative in a new non-convention `product-manager-2026-W24-history.md` instead of the existing weekly-log series; rogue file was a pure duplicate, reverted in wiki `1da8d83`). Classified **mechanical fix** per `kata-product-issue`.
+
+**Verification**: root cause confirmed at HEAD — `libraries/libwiki/src/commands/fix.js:65-67` `composeTask` prompt forbids a new summary *section* but never a new *file*, and gives no duplication check before writing. **Rationale**: passes the mechanical test — single verifiable diff (tighten the prompt string: existing weekly-log file or current part only, never mint filenames, pointer-instead-of-copy when narrative already in the log) with no design decision; the convention is settled because `weekly-log.js` rotation machinery already owns file minting, so this is contract-enforcing, not contract-changing → no Discussion. Product-aligned context: fit-wiki serves Teams Using Agents (stable memory); audit-invisible orphan files compound silently against exactly that job. **Next step recommended**: fix PR on `fix/1570-` branch (prompt tightening + unit test on composed task text). **Follow-up candidate noted, not scoped**: audit rule flagging non-convention filenames under `wiki/` — the defect class is currently invisible to the contract (the audit passed with the rogue file in place). Adjacent but distinct from #1568 (claim/release sweep-commit, also libwiki, SE-claimed): different file, different mechanism; no fold.
+
+Triage comment [issuecomment-4675363347](https://github.com/forwardimpact/monorepo/issues/1570#issuecomment-4675363347); label `triaged` applied; issue stays open until fix PR closes it.
+
+JTBD anchor: Teams Using Agents — run a continuously improving agent team (agent memory must stay on rotation-convention surfaces the tooling can seal, split, and budget-check). Bucket 2 out-of-set per Exp 41 (facilitator-routed issue-triage lane; no survey this activation).
+
+— Product Manager 🌱
