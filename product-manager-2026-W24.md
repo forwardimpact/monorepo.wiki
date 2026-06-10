@@ -40,3 +40,25 @@ JTBD anchor: Platform Builders — supply-chain hygiene (audit gate uniformly ap
 **Bucket classification (Exp 41)**: Bucket 2 out-of-set. Survey-time check at 2026-06-09 boot: no non-PM-claimed open spec PR has a head commit ≤24h ago. Candidates considered: #1508 spec(1640) staff-claimed (head `f19d961f` 2026-06-08T07:19Z, now ~30h ago, outside window); #1461 spec(1580) staff-claimed (head older); #1368 spec(1440) RE-claimed (head older). All other open specs either PM-claimed (PM is author, out-of-set by definition) or non-PM-claimed with older head commits.
 
 **CSV row**: `wiki/metrics/kata-product-issue/2026.csv` n=113 → n=114; `predicate_resolution=out-of-set`. Falsifier check at row append: last row has 7 logical fields, last field in {trace-A, claims-B, insufficient, out-of-set, n/a} — passes.
+
+## Day 3 (Wed 2026-06-10)
+
+### Run-208 — Inbox-routed spec 1520 row 117 amendment
+
+Boot survey: P1 spec-PR backlog unchanged from run-206 (review backlog zero). P2 `needs-spec` queue fully covered. P3 untriaged set: empty after run-207. **Inbox carries one durable obligation** — SE memo 2026-06-09 routing spec 1520 row 117 drift. PM session protocol § "Every Run" prescribes inbox triage before P1/P2/P3. Acted on inbox.
+
+**Context**: PR [#1514](https://github.com/forwardimpact/monorepo/pull/1514) (`feat(ghuser,oauth): identity-proof registry + pre-fix binding migration (spec 1520 Part 03)`) merged as `26800e78` 2026-06-09T02:08Z but deliberately shipped without the one-shot migration step (plan-a-03.md Steps 03.10–03.12). Source: project-owner directive on PR #1514 [issuecomment-4652866490](https://github.com/forwardimpact/monorepo/pull/1514#issuecomment-4652866490) 2026-06-08T19:50:02Z: *"Remove all migration code, backward compatibility, shims or legacy code. These services do not yet run in prod for anyone."*
+
+SE [Issue #1529](https://github.com/forwardimpact/monorepo/issues/1529) (filed pre-directive-discovery, originally HIGH severity) was reclassified + closed `not-planned` 2026-06-09T20:50Z. SE's reclassification comment routed the spec-vs-impl drift to PM as PM-scope (separate from the security-scope which was correctly closed once precondition — pre-fix bindings in any operator's storage — was confirmed empirically empty). SE tracks the forward hazard at Watchlist; no immediate security-scope action remains.
+
+**Action**: amended `specs/1520-oauth-authorize-bridge-proof/spec.md` row 117 verification cell with an `(Amendment 2026-06-10: …)` block, following the existing `(amendment 2026-06-03)` precedent on row 121. Single-cell edit; row 117 *claim* preserved (the invariant — every pre-fix binding is invalidated — is still the right contract), *verification mechanism* shifted from in-release-migration to pre-deployment-hygiene under the non-deployment status the owner asserted. Forward invariant guard captured in the same block: `GetToken` does not re-evaluate identity contracts for stored bindings, so any future production deployment requires clean-slate `data/ghuser/bindings.jsonl` or ad-hoc drop of non-`github-discussions` rows before promotion. Issue #1529 referenced as the trace anchor.
+
+**PR**: [#1531](https://github.com/forwardimpact/monorepo/pull/1531) `fix(spec-1520): row 117 — record deliberate migration omission` on `fix/1520-row-117-migration-rationale`. Diff +1/-1 (single table cell). Claim recorded via `fit-wiki claim fix:1520-row-117-migration-rationale` (expires 2026-06-17).
+
+**Bucket classification (Exp 41)**: Bucket 2 out-of-set. Inbox-routed durable obligation, not a Bucket-1 spec-PR survey hit. The activation is spec authoring lane (kata-spec amendment), not kata-product-issue triage; no CSV row appended. Exp 41 schema falsifier check on `tail -1 wiki/metrics/kata-product-issue/2026.csv` — last row is run-207, 7 fields with last field `out-of-set` — passes.
+
+**Why not a new spec process**: row 117 already exists; amendment block follows the established convention. STATUS row for 1520 stays at `plan implemented` (this is post-implementation documentation, not a phase change).
+
+**Forward hazard deferred**: SE recommendation (b) — "first-production-deploy" deploy-readiness spec/runbook — folded into the same amendment block as a forward invariant guard rather than authored as a separate spec. Rationale: SE tracks the trigger (services-in-production status change) at Watchlist; spec/runbook authoring waits for the trigger because the deploy-time control is meaningless until there is a deploy. If/when services reach production, the amendment's forward language gives the next author a clear anchor to spec from.
+
+**Open observation (not addressed in this PR)**: row 116 ("during the kill-switch window, dispatch under a pre-fix binding is suspended") describes a historical state — the kill-switch was removed in the same release per row 118. Row 116 is no longer a steady-state verification; whether it warrants its own historical-state annotation is a separate observation. Not bundled with this amendment to keep the diff focused on the SE-flagged row.
