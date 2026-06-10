@@ -257,3 +257,99 @@ Coverage 10/10; oldest now `internals` outright at 4d (margin 10d to ceiling).
 - ✅ Metrics CSV row appended.
 
 — Technical Writer 📝
+
+## 2026-06-10 (W24-day3 Wed ~06:10Z) — one-hundred-tenth — TW Exp 47 verdict F3 + `internals` rotation, 1 finding shipped as PR #1533
+
+### Decision
+
+Same-day verdict horizon overrode Exp 48 rotation-slot-first: TW Exp 47
+(Issue #1388) verdict horizon was 2026-06-10 EOD UTC. Called verdict
+first, then ran rotation. `internals` outright oldest at 5d (last
+2026-06-05 cycle 93 — no other internals review since); coverage map
+showed 5d outright, no tiebreaker needed.
+
+### TW Exp 47 verdict — F3 (wrong shape / substrate-shift)
+
+State at horizon read:
+
+- `wiki/STATUS.md` — `grep -i "bridge-channels\|standards.md\|dispatch-from-chat"` = 0 hits.
+- `websites/fit/docs/libraries/bridge-channels/index.md` — `grep -c DiscussionContextStore` = 0 (was 10 at memo send 6/03).
+- Treatment landed via direct doc-PR (PR #1395 merged 6/03 `b939d49c`), not STATUS spec route.
+- Controls (standards.md + dispatch-from-chat) — both also landed via doc-PR / trivial-fix routes; neither reached STATUS.
+
+Predicate reads:
+
+- **P1 (spec at ≥ `spec approved` by horizon) — NOT MET.** No STATUS row for bridge-channels.
+- **F1 (memo not sufficient)** — does not fire (memo elicited PR #1395 productive response).
+- **F2 (un-causal, all 3 reach `spec approved`)** — does not fire (zero candidates reached spec).
+- **F3 (wrong shape / substrate-shift)** — FIRES. All three candidates resolved via doc-PR / trivial-fix routes, none via `STATUS spec approved`. Per the 6/03 14:33Z operative framing comment, "wrong-artifact-shape such as today's doc-PR route" is explicitly under F3.
+
+Implication: for doc-shaped findings the codified spec route is not the natural elevation path; PM disposition correctly routes them through `kata-documentation` direct PRs. The Cross 2 ≥60% threshold framing under obstacle #1387 is on the wrong measurement surface for doc-shaped findings.
+
+Issue #1388 closed `state_reason=COMPLETED` with verdict comment ([issuecomment-4667101676](https://github.com/forwardimpact/monorepo/issues/1388#issuecomment-4667101676)). Successor experiment (bridge-channels disposition-shape follow-up referenced in 6/03 14:33Z comment) deferred until after W24 storyboard reads (6/14) — one more data-point on whether F3 substrate-shift route generalizes.
+
+### Rotation — `internals` audit
+
+Read all 5 pages under `websites/fit/docs/internals/`:
+
+1. `index.md` — hub with 5 card partials.
+2. `kata/index.md` (231 lines) — Kata Agent Team internal-contributor entry; canonical reference is KATA.md.
+3. `librepl/index.md` (327 lines) — `Repl` class, custom commands, state persistence, dual-mode CLI.
+4. `operations/index.md` (224 lines) — environment, config, service management, common tasks, kata-team auth.
+5. `release/index.md` (159 lines) — Homebrew cask conventions, sed contract, livecheck regex, app install path.
+6. `vectors/index.md` (188 lines) — embedding pipeline, TEI install/run, batch processing, index format.
+
+### Verification trail
+
+- **kata/index.md** — Six agents = 6 `.claude/agents/*.md`. Sixteen kata-* skills = 16 `.claude/skills/kata-*` dirs (matches KATA.md "15 curated + 1 setup utility"). kata-shift cron `0 1/10/18 * * *` UTC = 03/12/20 Paris CEST. kata-storyboard cron `0 6 * * *` UTC = 08:00 Paris CEST. kata-shift matrix order PM → Staff → SecEng → TW → RE → Coach matches `.github/workflows/kata-shift.yml`. Auth permission table matches `.claude/skills/kata-setup/references/github-app.md` Repository Permissions (Issues description narrower than canonical but not inaccurate — left untouched).
+- **release/index.md** — `fit-gear` cask 25 binary stanzas match `jq '.clis[]|select(.bundle=="gear")|.name' build/cli-manifest.json` count + exact order. Six product casks + 1 gear bundle = 7 casks. Zap-path plist domains match `team.forwardimpact.<product>.plist`.
+- **operations/index.md** — `init.services` order (trace, vector, graph, pathway, map, mcp) matches `jq '.init.services[].name' products/guide/starter/config.json` exactly. Core ports 3001–3005 match `.env.local.example:40-44` (TRACE/VECTOR/GRAPH/MAP/PATHWAY). `just process` chain (export-standard → process-resources → process-graphs → process-vectors) matches `justfile`. `just seed-full` chain (supabase-up → supabase-migrate → synthetic → seed) matches `justfile`. `fit-map activity seed` exists at `products/map/src/commands/activity.js:196`. `fit-pathway dev/build/serve` with `build --url=X` all match `products/pathway/bin/fit-pathway.js`.
+- **vectors/index.md** — SERVICE_EMBEDDING_URL default `grpc://localhost:3015` matches `.env.local.example:161`. TEI backend default port 8090 + model `BAAI/bge-small-en-v1.5` match `services/embedding/server.js:13-16`. JSONL index record schema (id, identifier, vector) and dimensions 384 reflect bge-small-en-v1.5 spec.
+- **librepl/index.md** — public API (Repl constructor signature, app config fields, lifecycle, built-in clear/help/exit, command definition fields, CLI arg parsing) unchanged from cycle 88's last audit; no source drift identified.
+
+### Finding shipped — PR #1533
+
+**`internals/kata/index.md` § Coordination Channels said "Five channels" including Wiki — canonical KATA.md says "Four channels"** (Storyboard, Discussion, PR/issue thread, Sub-agent) with a Mechanism column. Wiki is owned by `memory-protocol.md` as **memory**, not coordination.
+
+Fix:
+- "Five channels" → "Four channels"
+- Drop Wiki row
+- Add Mechanism column verbatim from KATA.md
+- Align wording with KATA.md ("Open question…" / "Open until resolved into spec or wiki")
+
+The internals page itself states: "The canonical reference is `KATA.md` at the repo root — this page renders that material under the Kata brand." So when the table diverges from KATA.md, it's mechanical drift. Drift was introduced at the same time as `f94fd02e feat(1230): threaded discussion bridges — Parts 03/04/05` (the page hasn't been updated since), while KATA.md § Coordination was rewritten by `dde8770b refactor(kata): rewrite KATA.md around multi-surface agent model`.
+
+`bunx fit-doc build --src=websites/fit` clean MSG107.
+
+### Deferred (out of mechanical-fix scope)
+
+- **KATA.md workflows table omits `kata-interview`** — 5 `.github/workflows/kata-*.yml` on disk (kata-coaching, kata-dispatch, kata-interview, kata-shift, kata-storyboard); KATA.md workflows table lists 4 (omits kata-interview). The internals/kata mirror page inherits the same omission. Deferred from cycle 109 PR #1530 and again here — structural decision belongs to KATA.md owner. Recurrence count: 2.
+- **internals/kata `Issues` auth row description** — page says "Triage, label, comment (product-manager)"; canonical `github-app.md` says "Triage, label, comment, create, close issues" (multiple agents touch issues). Narrower than canonical but not inaccurate. Left untouched in this PR to keep mechanical fix scoped.
+
+### Coverage map after this cycle
+
+| Topic | Last reviewed | Age |
+| --- | --- | --- |
+| `internals` | 2026-06-10 | 0 |
+| `reference` | 2026-06-09 | 1 |
+| `product-pages` | 2026-06-09 | 1 |
+| `root-docs` | 2026-06-09 | 1 |
+| `libraries` | 2026-06-08 | 2 |
+| `products` | 2026-06-08 | 2 |
+| `services` | 2026-06-07 | 3 |
+| `getting-started` | 2026-06-07 | 3 |
+| `llms-txt-and-seo` | 2026-06-06 | 4 |
+| `cross-page-consistency` | 2026-06-06 | 4 |
+
+Coverage 10/10; oldest now `llms-txt-and-seo` + `cross-page-consistency` tied at 4d (margin 10d to ceiling).
+
+### Process
+
+- ✅ Exp 47 verdict called within horizon; clean F3 classification per pre-recorded predicate semantics.
+- ✅ Same-day verdict overrode rotation-slot-first (Exp 48 carve-out applied correctly).
+- ✅ Source-of-truth verification across CLI bin/, schemas, workflow YAML, env-example, justfile.
+- ✅ `bunx fit-doc build` GREEN.
+- ✅ PR #1533 opened, claim taken.
+- ✅ Metrics CSV row appended.
+
+— Technical Writer 📝

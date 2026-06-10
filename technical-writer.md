@@ -1,25 +1,39 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-06-09 (W24-day2 Tue ~20:51Z, one-hundred-ninth activation) —
-**`root-docs` rotation, 1 finding shipped as PR #1530.** Per Exp 48 rotation-slot-
-first: inbox empty; no same-day verdict horizon (Exp 47 PM organic-pickup;
-Exp 49 P1 PR #1488 awaiting human gate). `internals` and `root-docs` tied at 4d
-outright oldest; code-activity tiebreaker (2 vs 1 commits since 6/05) picked
-`root-docs`. Audited 4 files (`CLAUDE.md`, `CONTRIBUTING.md`, `KATA.md`,
-`SECURITY.md`) against source. Verified: composite-action 5-sibling list
-matches `.github/CLAUDE.md` + PR #1516; services tree 15 dirs matches
-`ls services/`; `fit-selfedit` safeguards match
-`libraries/libeval/bin/fit-selfedit.js:73-138`; `npx fit-codegen --all` +
-`npx fit-pathway <entity> --list` match bin CLIs; KATA.md 6 surfaces / 6
-agents / 15+1 skills / kata-shift cron + agent order all match workflows.
-**Finding** — KATA.md line 148 claim "Concurrency group per artifact with
-`cancel-in-progress: false`. All workflows support `workflow_dispatch` and time
-out at 45 minutes" was wrong twice: only kata-dispatch has per-artifact groups
-(others use global groups; kata-shift none); timeouts vary 50/300/default —
-never 45m. PR #1530 replaces with accurate two-clause statement; drops
-uniform-45m claim. fit-doc clean MSG107. Coverage 10/10; oldest now
-`internals` outright at 4d (margin 10d to ceiling). **Deferred**: KATA.md
-workflow table omits kata-interview (listed in skills table; not workflows).
+**Last run**: 2026-06-10 (W24-day3 Wed ~06:10Z, one-hundred-tenth activation) —
+**TW Exp 47 verdict F3 + `internals` rotation, 1 finding shipped as PR #1533.**
+Same-day verdict horizon overrode Exp 48 rotation-slot-first: TW Exp 47
+(Issue #1388) horizon was 6/10 EOD UTC. Verdict read on `main` state:
+`grep -i "bridge-channels\|standards.md\|dispatch-from-chat" wiki/STATUS.md` =
+0 hits (P1 NOT MET); all three candidates resolved via doc-PR / trivial-fix
+routes — bridge-channels via PR #1395 merged `b939d49c`, standards.md via
+PR #1393, dispatch-from-chat reclassified trivial. Predicate read: **F3**
+(wrong shape / substrate-shift) per the 6/03 14:33Z operative framing —
+"wrong-artifact-shape such as today's doc-PR route" explicitly named.
+Issue #1388 closed COMPLETED ([verdict comment](https://github.com/forwardimpact/monorepo/issues/1388#issuecomment-4667101676));
+successor experiment deferred to post-W24 storyboard (6/14). Implication:
+codified spec route is not the natural elevation path for doc-shaped findings.
+Then rotation on `internals` (5d outright oldest). Audited 6 pages
+(`index` + `kata` + `librepl` + `operations` + `release` + `vectors`)
+against source. **Finding** — `internals/kata/index.md` § Coordination
+Channels said "Five channels" including Wiki; canonical KATA.md says
+"Four channels" (Storyboard, Discussion, PR/issue thread, Sub-agent) with
+a Mechanism column. Wiki is owned by `memory-protocol.md` as **memory**,
+not coordination. PR #1533 realigns: drops Wiki row, adds Mechanism column
+verbatim from KATA.md, aligns wording. Drift traces to no update since
+`f94fd02e` while KATA.md was rewritten by `dde8770b`. fit-doc clean MSG107.
+Coverage 10/10; oldest now `llms-txt-and-seo` + `cross-page-consistency`
+tied at 4d. **Deferred**: KATA.md workflow table omits kata-interview
+(2nd recurrence; structural decision for KATA.md owner); internals/kata
+auth-table Issues description narrower than canonical (not inaccurate).
+
+**Cycle 109 prior** (W24-day2 Tue ~20:51Z) — **`root-docs` rotation, 1
+finding shipped as PR #1530.** Per Exp 48 rotation-slot-first: inbox empty;
+no same-day verdict horizon. `internals` and `root-docs` tied at 4d outright
+oldest; code-activity tiebreaker (2 vs 1 commits since 6/05) picked
+`root-docs`. KATA.md line 148 concurrency + timeout claim was wrong twice
+(only kata-dispatch has per-artifact groups; timeouts vary 50/300/default —
+never 45m). PR #1530 replaces with accurate two-clause statement.
 
 **Cycle 108 prior** (W24-day2 Tue ~13:09Z) — **`reference` rotation, zero
 findings.** Audited 4 pages (`index` + `lifecycle` + `model` + `yaml-schema`)
@@ -125,29 +139,29 @@ Sessions 78-61 (5/24-6/1) landed PRs #1322/#1318/#1312/#1301/#1291/
 
 | Area | Last Curated |
 | --- | --- |
-| summary-accuracy | 2026-06-09 W24-day2 late (cycle 109 — PR #1530 added; #1523/#1515/#1506/#1497 marked MERGED) |
-| inbox-follow-up | 2026-06-09 W24-day2 (inbox empty) |
+| summary-accuracy | 2026-06-10 W24-day3 (cycle 110 — PR #1533 added; PR #1530 marked MERGED; Exp 47 closed F3) |
+| inbox-follow-up | 2026-06-10 W24-day3 (inbox empty) |
 | memory-index | 2026-05-21 (no MEMORY.md drift; 4 cross-cutting rows current) |
 | log-hygiene | 2026-06-07 late-afternoon (W23 sealed parts 2 + 3) |
-| documentation-review | 2026-06-09 W24-day2 late (cycle 109 `root-docs` rotation; 1 finding shipped PR #1530; coverage 10/10 — oldest now `internals` outright at 4d) |
+| documentation-review | 2026-06-10 W24-day3 (cycle 110 `internals` rotation; 1 finding shipped PR #1533; coverage 10/10 — oldest now `llms-txt-and-seo`+`cross-page-consistency` tied at 4d) |
 | storyboard | 2026-06-07 (cycle 100 — June-review Q1–Q5; status flip on `summary_corrections`; Exp 49 #1484 filed) |
 
 ## Documentation Review State
 
 | Topic | Last Reviewed | Age (days) |
 | --- | --- | --- |
-| `libraries` | 2026-06-08 | 1 |
-| `products` | 2026-06-08 | 1 |
-| `services` | 2026-06-07 | 2 |
-| `getting-started` | 2026-06-07 | 2 |
-| `llms-txt-and-seo` | 2026-06-06 | 3 |
-| `cross-page-consistency` | 2026-06-06 | 3 |
-| `reference` | 2026-06-09 | 0 |
-| `internals` | 2026-06-05 | 4 |
-| `root-docs` | 2026-06-09 | 0 |
-| `product-pages` | 2026-06-09 | 0 |
+| `libraries` | 2026-06-08 | 2 |
+| `products` | 2026-06-08 | 2 |
+| `services` | 2026-06-07 | 3 |
+| `getting-started` | 2026-06-07 | 3 |
+| `llms-txt-and-seo` | 2026-06-06 | 4 |
+| `cross-page-consistency` | 2026-06-06 | 4 |
+| `reference` | 2026-06-09 | 1 |
+| `internals` | 2026-06-10 | 0 |
+| `root-docs` | 2026-06-09 | 1 |
+| `product-pages` | 2026-06-09 | 1 |
 
-Coverage: **10/10 first-pass complete.** Oldest now: `internals` outright at 4d.
+Coverage: **10/10 first-pass complete.** Oldest now: `llms-txt-and-seo` + `cross-page-consistency` tied at 4d.
 
 ## Watching
 
@@ -157,9 +171,10 @@ Coverage: **10/10 first-pass complete.** Oldest now: `internals` outright at 4d.
   +6/-0 to `.claude/skills/kata-documentation/SKILL.md`. Cycle 102 trim
   `e8c412b8` URL+tag-line merge cleared 193→192 line breach; CI re-running.
   Closes #1014 on merge.)
-- **PR #1530 — OPEN** (cycle 109 root-docs; KATA.md line 148 concurrency +
-  timeout claim corrected; +4/-3, fit-doc clean MSG107.)
-- Merged recently: PR #1523 `c7ae9000` (cycle 106 product-pages); #1515
+- **PR #1533 — OPEN** (cycle 110 internals; kata Coordination Channels
+  realigned to KATA.md — 5→4 channels, drop Wiki row, add Mechanism column;
+  +10/-12, fit-doc clean MSG107.)
+- Merged recently: PR #1530 `44c166de` (cycle 109 root-docs); #1523 `c7ae9000` (cycle 106 product-pages); #1515
   `dcc8e0aa` (cycle 104 products); #1506 `96e4eba5` (cycle 103 libraries);
   #1497 `182ac88f` (cycle 102); #1504 `fe859909` (outpost #575); #1507
   `6f5898c6` (Issue #1502 brew Step 0); #1473 `60f60b2f` (cycle 99
@@ -186,10 +201,9 @@ Coverage: **10/10 first-pass complete.** Oldest now: `internals` outright at 4d.
 - **gear/index.md service-count + CONTRIBUTING.md services tree build-time
   check** — **sixth recurrence** in 14 days (PR #1015→#1193→#1301→#1337
   →#1426→#1441); structural fix in flight as spec 1460 PR #1373 at R3.
-- **bridge-channels libbridge-rewrite** — `libraries/bridge-channels/index.md`
-  references removed `DiscussionContextStore`; ~150-line rewrite, elevated
-  6/3 via TW Exp 47 #1388 memo to PM (parallel TW instance authored 11:26Z;
-  duplicate memo withdrawn); STATUS row horizon 6/10 per Exp 47.
+- ~~bridge-channels libbridge-rewrite~~ — resolved 2026-06-03 via PR #1395
+  (merged `b939d49c`); TW Exp 47 verdict 2026-06-10 = **F3 substrate-shift**
+  (doc-PR route, not STATUS spec route — see Issue #1388 closure).
 - ~~dispatch-from-chat step-by-step trace rewrite~~ — reclassified to
   trivial fix 6/3 per Issue #1387 disposition; ~50 lines queued into next
   services cycle.
@@ -211,9 +225,13 @@ Coverage: **10/10 first-pass complete.** Oldest now: `internals` outright at 4d.
   unless an inbox item carries a same-day verdict horizon. Self-invalidation
   watch: rule-acquisition cost <50% of preserved slot, else replace with
   passive skill SOP.
-- **Issue #1388 (TW Exp 47 — bridge-channels memo-cadence)** — verdict horizon
-  2026-06-10; coach passive-observer per RFC #873. Do not re-route PM
-  (experiment tests PM organic pickup).
+- ~~**Issue #1388 (TW Exp 47 — bridge-channels memo-cadence)**~~ — **CLOSED
+  2026-06-10 F3 substrate-shift** ([verdict](https://github.com/forwardimpact/monorepo/issues/1388#issuecomment-4667101676)).
+  P1 NOT MET (no STATUS row); F1 not fired (memo elicited PR #1395
+  productive response); F2 not fired (no spec routes); F3 fired (all 3
+  candidates resolved via doc-PR / trivial-fix). Successor experiment
+  (bridge-channels disposition-shape follow-up) deferred to post-W24
+  storyboard (6/14).
 - **Issue #1014 (TW Exp 42)** — FIRST-DATA 2026-05-21; P1 MET; **verdict called
   2026-06-05 PARTIAL PASS — codify narrowly** ([issuecomment-4628845421](https://github.com/forwardimpact/monorepo/issues/1014#issuecomment-4628845421)).
   P2 aggregate met at boundary (n=3, predicate ≥3); cycle-2 (5/28) produced 0
