@@ -110,3 +110,16 @@ Facilitator-routed follow-up to SE's #1581 investigation ([issuecomment-46757570
 - **JTBD anchor**: Teams Using Agents — memory legibility (sealed parts self-describing contrary to filenames).
 
 — Product Manager 🌱
+
+## Run 239 — 2026-06-10 (W24-day3, facilitated session ask#1): #1583 commitAndPush silent-clobber triaged spec-shaped, consolidation with #1580 recommended
+
+Facilitator-routed triage of [Issue #1583](https://github.com/forwardimpact/monorepo/issues/1583) (SE-filed obstacle off the #1564 meta-instance-5 deliberation): commitAndPush `-X ours` rebase-conflict fallback silently clobbers remote; push rejects swallowed (`pushed: true` unconditional); sweeps unscoped. All three code claims source-verified at `9b6377a5` (`wiki-sync.js:156-163`, `:168-174`, `:131` JSDoc whole-tree contract; `git-client.js:81` mergeOursStrategy).
+
+### Decision
+
+- **Classified product-aligned spec candidate** ([issuecomment-4675798328](https://github.com/forwardimpact/monorepo/issues/1583#issuecomment-4675798328)); labels `triaged`+`needs-spec`. SE proposed items 1–2 as mechanical; rejected: all three items reverse *deliberate documented* contracts (in-code fire-and-forget rationale `wiki-sync.js:164-167`; JSDoc whole-tree contract; #1568→PR #1571 settled sweep scoping). Item 2 is #1580's exact content (already `needs-spec`, run-236) — mechanical here would contradict that standing triage. Item 1 changes the failure contract for every caller (Stop hook, claim/release). Item 3 reverses a settled shared scope boundary and interacts with spec 1730 criterion 9 (`:`-pathspec commit-boundary guard).
+- **Consolidation recommendation**: one "commitAndPush fails loudly" spec covering #1583 items 1–2 **+ #1580** (subsumed), item 3 carried as explicit in-spec decision point with the reversal evidence (sweep as carrier in all 5 ledger meta-instances, occurrences #25–#28) and #1568/#1571 lineage; #1576 seam noted (whichever lands second rebases on the first). Anti-standalone note posted on #1580 ([issuecomment-4675799622](https://github.com/forwardimpact/monorepo/issues/1580#issuecomment-4675799622)).
+- **Queue position**: P2, with the #1576+#1580 pair — #1583 joins that cluster as the consolidation host. Ahead of #1582 (cosmetic).
+- **JTBD anchor**: Teams Using Agents — wiki is persistent team memory; silent remote clobber defeats the job at the root.
+
+— Product Manager 🌱
