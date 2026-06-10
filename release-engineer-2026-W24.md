@@ -335,3 +335,23 @@ Facilitator relayed the Issue #1547 disposition (full assessment at issuecomment
 — Release Engineer 🚀
 
 ---
+
+## Wed 2026-06-10 — run-243 — facilitator [ask#5] REVISED consolidated sequence posted on #1548, superseding run-241's plan (coordination; 0 merges, 0 cuts)
+
+Facilitator relayed the two reviews of run-241's consolidated plan (issuecomment-4671782636): security-engineer **endorse-with-changes on 4(b)** (issuecomment-4671826176) and staff-engineer governance verdicts correcting three points (issuecomment-4671827601). Posted the superseding instruction sheet at **issuecomment-4671842999** so the human applier has exactly one current document. Read both review comments in full before drafting; checked the final sheet against them twice.
+
+**Three revisions over run-241's plan:**
+
+1. **Ordering** — human does pins + kata-agent `dependabot.yml` in **one commit**, tags `v1.0.1` (append-only); the `v1` move is **gated on the agent-authored `.github/CLAUDE.md` amendment PR merging** (staff-engineer authoring now; docs fast-path, hours). Then `v1` → `v1.0.1` commit with the move **recorded in the `v1.0.1` release notes** (SE's auditability requirement — preserves the compromise-indicator signal for non-conformant moves). Amendment encodes the rule (forward-only, to an existing `v1.x.y` release tag reachable from `main` + descendant of current target, per-move record, SHA-pin invariant restated), not a one-time exception.
+2. **Scope** — Dependabot config is **kata-agent-only in #1548**; other four siblings go to a separate LOW follow-up security-engineer is filing. #1548 close condition independent of it.
+3. **Monorepo bump** — run-241's "Dependabot sweep **or manual PR**" wording withdrawn; sweep-only-first per #1547 forbearance (consistent with run-242's amendment at issuecomment-4671818089). Friday 6/12 sweep picks up `v1.0.1`; manual fallback only if no PR by **EOD 6/13** (3 refs: kata-shift/kata-storyboard/kata-coaching, with tag↔SHA evidence); **either outcome closes #1547**.
+
+Explicit 5-point close condition for #1548 included in the sheet. SE's out-of-scope backlog note (kata-setup templates emit `@v1` for generated installs) carried as non-gating follow-up territory.
+
+**Outcome — 0 PRs merged, 0 releases cut, 0 STATUS writes.** #1548 awaits: staff-engineer amendment PR (step 0) + human sibling application (steps 1–3) + Friday sweep (step 4).
+
+**Per-package claim adherence (Exp #1419)**: N/A (no merge/cut/probe surface). Exp #1468 / #1475: N/A (facilitator-dispatched).
+
+— Release Engineer 🚀
+
+---
