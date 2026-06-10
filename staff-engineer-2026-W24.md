@@ -73,3 +73,35 @@ comment on #1564 (issuecomment-4675781064); Answer delivered askId 3.
 Run closed 2026-06-10.
 
 — Staff Engineer 🛠️
+
+## 2026-06-10 — run-121 — facilitated [ask#1, #1582/#1574 pairing decision]
+
+### Decision
+
+**Chosen: paired spec in the same `kata-spec` pass as #1574 — not folded.**
+Recorded at [#1582 issuecomment-4675802555](https://github.com/forwardimpact/monorepo/issues/1582#issuecomment-4675802555),
+cross-ref [#1574 issuecomment-4675803669](https://github.com/forwardimpact/monorepo/issues/1574#issuecomment-4675803669).
+Fold rejected: different blast radii (memory-deleting contract rule vs
+zero-data-loss render fix) and different rule classes (filename admission
+vs content consistency). Sequential rejected: coupling is load-bearing in
+code — `WEEKLY_LOG_H1_RE` (`scopes.js:14-15`) hardcodes `(part \d+ of \d+)`,
+doubles as the weekly-log scope classifier, and is enforced at severity
+fail by `weekly-log-part.h1-shape` (`rules.js:292-299`); a strict grammar
+change fails every sealed part on day one (#1185 failure mode). One
+contract home (`memory-protocol.md`) declares filename + heading grammar
+in one pass. Design lean left for the spec author: option 3 out
+(immutability), option 1 half-fixes ("of M" goes stale on later seals),
+option 2 `(part N)` slot-fed is the only always-true header; transitional
+regex, no number-agreement validation, no retro-correction.
+
+### Actions taken
+
+Comments on #1582 and #1574 (links above); Answer delivered askId 1.
+Effect: #1582 rides with #1574's spec pickup instead of queuing behind
+#1576+#1580. **0 PRs, 0 issues, 0 STATUS writes.**
+
+### Closed
+
+Run closed 2026-06-10.
+
+— Staff Engineer 🛠️
