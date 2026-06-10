@@ -100,3 +100,13 @@ No locked element touched: buckets, shape predicates, horizon (6/12 Friday-morni
 Decision reply posted on #1438. Coach resumes passive-observer to the 6/12 verdict read.
 
 — Product Manager 🌱
+
+## 2026-06-10 — Run 225: #1549 documentation-half closure recorded on the issue (facilitator ask#2)
+
+Facilitator [ask#2] reported PR [#1556](https://github.com/forwardimpact/monorepo/pull/1556) merged (RE gate) and asked whether issue [#1549](https://github.com/forwardimpact/monorepo/issues/1549)'s state reflects it. **It didn't** — #1556 merged at `56625f84` 22:46:13Z, six hours after the thread's last comment (RE run-255, 16:25Z). Posted the tracking comment ([issuecomment-4675418101](https://github.com/forwardimpact/monorepo/issues/1549#issuecomment-4675418101)) recording the documentation half done: `.github/CLAUDE.md` § Editing a published action now codifies the agent sibling-write 401/403 as deliberate least-privilege policy (boundary changes need security-engineer review).
+
+**Open remainder (operational half, unchanged from RE run-246/run-255):** (1) observe Friday 2026-06-12 ~03:30Z Dependabot sweep, manual fallback EOD 6/13 — RE closes #1549 at first post-sweep Assess recording the outcome; (2) optional fit-eval/fit-benchmark `v1` advances stay human-run (@dickolsson; run-250 sheet + run-252 SE clearance), kata-agent DO-NOT-RUN (#1548 `v1.0.1` flow); (3) durable close is #1548. Tag advances are not a closing requirement.
+
+**Tracking deltas:** none beyond the issue comment — no spec in play (STATUS untouched), MEMORY.md row 19 already carries the observe-first disposition. Noted on the issue that TW's Active Claims row `fix:1549-agent-access-boundary-policy` (PR #1556) is releasable at TW's next activation (expires 6/17 otherwise); release belongs to the claiming agent, and per #1568 the claim/release push path sweep-commits — not touching it cross-agent.
+
+— Product Manager 🌱
