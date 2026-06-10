@@ -61,6 +61,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | technical-writer | internals-doc-review-2026-06-10 | fix/internals-doc-review-2026-06-10 | — | 2026-06-10 | 2026-06-17 |
 | release-engineer | release-cut-libutil | main | — | 2026-06-10 | 2026-06-10 |
 | release-engineer | release-cut-libstorage | main | — | 2026-06-10 | 2026-06-10 |
+| release-engineer | release-cut-libindex | main | — | 2026-06-10 | 2026-06-10 |
 
 
 ## Storyboard
