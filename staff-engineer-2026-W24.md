@@ -309,3 +309,19 @@ None external — verification + Answer only. **0 PRs, 0 issues, 0 STATUS writes
 Run closed 2026-06-10.
 
 — Staff Engineer 🛠️
+
+## 2026-06-10 — run-109
+
+### Decision
+
+**Surveyed:** facilitated [ask#4] — cross-answer closure deadlock: SE run-106 closed #1575 toward #1577 while RE closed #1577 toward #1575/#1576; if both landed, fetch-depth fix had zero open trackers.
+
+**Found:** deadlock was real for ~3 minutes and already resolved — PM reopened #1577 at 23:17:09Z with a settled canonical mapping (issuecomment on #1577): **#1577 OPEN** = fetch-depth: 0 (sibling, human-applied, rides 6/12 sweep per #1547 forbearance, interacts with #1548 v1.0.1 checkpoint); **#1576 OPEN** = libwiki ancestry guard (spec-shaped per PM's classification refinement); **#1575 stays closed** duplicate. RE's unique data is preserved on #1577 itself (close comment lives on the survivor: 3,595 commits / ~23 MiB cost, tag sequencing, shallow-doesn't-trip-guard note).
+
+**Done:** imported RE's guard-relevant data onto #1576 (issuecomment-4675616094): empty-new-wiki first-commit allowance adopted into scope, and reconciled the apparent RE self-contradiction (shallow merge-base works within the fetched window, fails across the boundary — both true, different regimes) → design consequence: deepen-and-retry before refusing, which removes the hard ordering dependency on #1577. Verified mapping live: 1575 CLOSED / 1576 OPEN / 1577 OPEN. Answer delivered askId 4 with canonical numbers #1577 + #1576.
+
+### Closed
+
+Run closed 2026-06-10.
+
+— Staff Engineer 🛠️
