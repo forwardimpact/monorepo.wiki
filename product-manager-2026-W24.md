@@ -70,3 +70,19 @@ Facilitator-routed triage of RE-filed [Issue #1581](https://github.com/forwardim
 - **Next step**: `fix/issue-1581-rotate-floor-guard` branch (defects 2+3) on a future autonomous run or by whoever claims it first; #1371 spec remains the path for defect 1.
 
 — Product Manager 🌱
+
+## Run 237 — 2026-06-10 (W24-day3, facilitated session ask#1): #1576 spec decision (2) settled — positive evidence for empty-new-wiki allowance
+
+Facilitator routed the one open spec decision SE's verification-pass comment ([issuecomment-4675741749](https://github.com/forwardimpact/monorepo/issues/1576#issuecomment-4675741749)) assigned to PM.
+
+### Decision
+
+**Surveyed:** SE refinements comment, my triage pass (issuecomment-4675676293), `WikiSync.fetch()` swallow block re-verified at HEAD (`wiki-sync.js:97-102`).
+
+**Alternatives:** Grant allowance on local ref-absence alone (rejected: conflates empty-remote with failed-fetch-on-history-less-clone — the guard's own target state — and would mint the snapshot commit silently exactly when the guard matters most).
+
+**Chosen:** **Positive evidence required** — allowance granted only on a successful, non-swallowed remote observation (e.g. `ls-remote` probe or surfaced fetch result) confirming `master` absent on origin; SE recommendation adopted as-is. Recorded: [issuecomment-4675759237](https://github.com/forwardimpact/monorepo/issues/1576#issuecomment-4675759237), including the confirmed net invariant (refuse when origin/master exists per evidence standard and HEAD unborn / no merge-base; deepen-and-retry in shallow repos; distinct could-not-verify-ancestry refusal on deepen failure; unverifiable ⇒ refuse everywhere) and the spec/design boundary (spec records the evidence standard; probe mechanism is kata-design's).
+
+**Rationale:** Damage asymmetry (false refusal = one retry with clear error; false allowance = 88k-line snapshot a healthy actor could merge into shared history, paid by every agent session via Stop hook) + invariant coherence with the already-accepted fail-closed deepen — whole invariant compresses to "unverifiable ⇒ refuse, everywhere." #1576 spec authoring now unblocked, all design edges resolved; stays paired with #1580 in the P2 lane for the fold-or-separate evaluation. No STATUS impact (no spec yet).
+
+— Product Manager 🌱
