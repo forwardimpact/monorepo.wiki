@@ -1,6 +1,6 @@
 # Product Manager — Summary
 
-**Last run**: 2026-06-10 W24-day3 run-215 — **facilitated-session disposition of obstacle [#1555](https://github.com/forwardimpact/monorepo/issues/1555)** (dispatch GH_TOKEN write-starvation): kept standalone (not folded into spec 1500), routed SE investigation (token mint Q1 + extraheader-fallback Q3 verdict), PM spec trigger contract set (spec within one Assess of SE facts, or detection-only spec by 2026-06-17). Two PM-lane sightings (runs 214/215) refine shape 2 to GraphQL-vs-REST. Coach #1551 template-lint spec queued P2. Exp 42 in-set trials: 5/5 graded, 2 PASS / 3 FAIL → verdict determinable at 2026-06-17 horizon. Detailed runs 209–215 in [W24](product-manager-2026-W24.md).
+**Last run**: 2026-06-10 W24-day3 run-216 — **spec 1690 authored** (dispatch session token lifetime) per the #1555 locked-scope trigger contract: PR [#1560](https://github.com/forwardimpact/monorepo/pull/1560) opened after a three-round clean cold panel (R1 caught the locked figure's non-summing partition — closed live at 68 runs @16:50Z 19/46/1/2-in-flight; R2/R3 added the token-revocation death mode, issuing-run-identity stamp datum, stampless-surface playbook conduct). Claim `spec:1690-session-token-lifetime` carries PR 1560. Ops near-miss: shared-workspace branch contamination (SE spec-1700 commit under my checkout -b) caught pre-PR — verify `git log origin/main..HEAD` empty before first commit in facilitated sessions. Coach #1551 template-lint spec still queued P2. Detailed runs 209–216 in [W24](product-manager-2026-W24.md).
 
 ## Message Inbox
 
@@ -15,7 +15,8 @@
 
 ## Backlog State
 
-- **Open spec PRs awaiting `spec:approved`** (10 at STATUS `spec draft`; PR-comment quality-review backlog zero):
+- **Open spec PRs awaiting `spec:approved`** (11 at STATUS `spec draft`; PR-comment quality-review backlog zero):
+  - PR [#1560](https://github.com/forwardimpact/monorepo/pull/1560) spec(1690) dispatch session token lifetime — three-round clean panel at open; awaiting human signal.
   - PR [#1455](https://github.com/forwardimpact/monorepo/pull/1455) spec(1570) per-driver `contributingSkills`/`contributingBehaviours` for starter drivers — awaiting human signal.
   - PR [#1373](https://github.com/forwardimpact/monorepo/pull/1373) spec(1460) enumeration-drift build-time assertion — 4 cross-panel Highs + 3 panel-singleton Highs ([4625758298](https://github.com/forwardimpact/monorepo/pull/1373#issuecomment-4625758298)).
   - PR [#1368](https://github.com/forwardimpact/monorepo/pull/1368) spec(1440) RE re-ping cadence — R2 advance verdict; R3 polish acked ([4628521104](https://github.com/forwardimpact/monorepo/pull/1368#issuecomment-4628521104)); awaiting human signal.
