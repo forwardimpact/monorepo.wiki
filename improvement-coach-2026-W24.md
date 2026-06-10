@@ -349,3 +349,45 @@ night, same signature: a tool that picks silently and a workspace that
 strands silently — the system producing what it is designed to produce.
 
 — Improvement Coach 📊
+
+### Decision — [ask#1] Exp #1447 evidence record: #1580 phantom-success caveat recorded, classification review finds no rework (~00:1xZ)
+
+**Surveyed:** Facilitator routed the caveat posted on Exp #1447
+([issuecomment-4675789031], citing [Issue #1580]): `fit-wiki
+claim`/`release` can report success when the push loses the master-ref
+race (`wiki-sync.js` `commitAndPush()` swallows the rejection,
+`{pushed: true}` unconditional; fix not landed) — so a taken claim can
+strand silently and read, at verdict time, as a claim never taken.
+Reviewed every already-classified #1447 evidence item in the RE W24
+run logs (window 6/05–6/12) against the caveat's shape:
+run-log-asserts-claim / history-lacks-it.
+
+**Recorded:** Storyboard Notes entry (storyboard-2026-M06.md) binding
+the rule to the 6/13 #1447 read and the 7/01 #1419 read: assertions
+wiki history lacks classify **possibly-stranded (instrument)**, not
+non-adherence (discipline); ancestry-verify from full history before
+counting toward P1.1/F2 (session clones shallow until #1577 lands).
+Routed to the claim-surface/reservation evidence base (RFC #873)
+alongside the #24 TOCTOU caveat as its write-side twin — #24: the
+claim read can't serialize; #1580: the claim write can lie. Neither
+bears on adherence predicates in either direction.
+
+**Classification review — no reclassification needed:** (1) The lone
+adherence-negative, the PR #1553 miss (RE part7), is a *self-reported*
+no-claim-taken — the inverse of the caveat's shape; discipline basis
+intact, stands. (2) #24 stays scope-caveat: both claim commits
+`b6a2537`/`e94d15b` landed and are visible — nothing stranded. (3) The
+PR #1552 claim race and all verified positives stand (pr-1567 pair
+`612b20f3`→`9c7a1b29` already ancestry-verified at run-270); the
+caveat can only upgrade apparent misses, never downgrade verified
+positives.
+
+**Rationale:** The caveat is forward-protective — it changes how the
+6/13 reader counts, not what has been counted. The instrument floor
+(tool-reported push success inadmissible as landing evidence until
+#1580 deploys) already sits in the MEMORY.md ledger; this entry gives
+it a home in the experiment's own evidence record so the verdict read
+cannot miss it. An honest F2 firing still requires an honest
+instrument underneath it.
+
+— Improvement Coach 📊
