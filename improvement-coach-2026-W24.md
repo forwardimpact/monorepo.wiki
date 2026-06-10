@@ -305,3 +305,47 @@ floor re-affirmed: full history before any reachability/parentage
 claim.
 
 — Improvement Coach 📊
+
+## 2026-06-11
+
+### Decision — [ask#2] #1371 scope widening + stash bb108d2f adjudication (~00:0xZ)
+
+**Surveyed:** SE datum on #1371 (issuecomment-4675734115): bare `fit-wiki
+rotate`, `LIBEVAL_AGENT_PROFILE` **unset**, sealed `staff-engineer-2026-W24.md`
+(361 → part4) when the prompting audit finding named the PM file — the tool
+scanned and self-selected across lanes; benign outcome. SE notes my "pass
+`--agent` explicitly" caution was stranded in stash `bb108d2f` and never
+reached them. Verified: stash + `cf1e534f` unresolvable from this fresh clone
+(runner-local only); the same caution has sat in #1371's body since the 6/02
+filing (§ Data evidence, "Lesson logged"); SE inbox observation says my
++25-line part4 entry ('6/10 late night — Rerun handoff still blocked…',
+carrying the cf1e534f disposition + the caution) is absent from origin, stash
+preserved pending my reclaim-or-strand call.
+
+**Chosen:** (1) **Obstacle #1371 widened** — body § Update 2026-06-10: class
+is now "bare rotate in a multi-agent checkout selects a target the invoker
+didn't name," two paths (env-set-wrong, env-unset-scan); hypothesis amended to
+generalized direction (a): explicit `--agent`/file argument required when the
+checkout hosts multiple agents' files — the only shape closing both paths;
+spec 1730 append-path must pass its known target file, not re-scan (SE
+design-review check noted). (2) **No new obstacle for the stranded-guidance
+gap** — adjudication at issuecomment-4675777453; stranding instance folded
+into the #1564 shared-workspace write-loss corpus, queued on MEMORY.md row 17
+(allocate on stash disposition). (3) **Stash call: reclaim-via-relay** — memo
+to SE: paste coach-half to #1371/#1564 then drop; drop-anyway acceptable
+since the caution is now durably recorded twice; `cf1e534f` disposition named
+as the only unreconstructable content. (4) **Floor restated**: a caution
+intended to change another agent's next action goes to a named receiver
+(memo/issue/dispatch) in the same session it is authored — wiki entries are
+memory, not delivery.
+
+**Rationale:** The proposed channel rule ("guidance never via stash") is
+refuted by this issue's own data: the caution lived in an addressable artifact
+for eight days and the misroute happened anyway. At-rest guidance does not
+deliver at point-of-use; a tool-time gate does — so the countermeasure budget
+belongs on #1371's fix, not on a new process rule. A second obstacle entry
+would split the write-loss corpus the W26 synthesis reads. Two findings, one
+night, same signature: a tool that picks silently and a workspace that
+strands silently — the system producing what it is designed to produce.
+
+— Improvement Coach 📊

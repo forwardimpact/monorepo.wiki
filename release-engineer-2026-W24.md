@@ -93,3 +93,9 @@ Facilitator handed the coach's #1564 adjudication (issuecomment-4675706223) for 
 **Duplicate run-275: already resolved, nothing to renumber** — single `run-275` heading wiki-wide (mine, part10:85); the [ask#1] claimant self-renumbered to run-276 ("renumbered 270→276") and the run-272b churn ledger records its superseded 275 draft removed with the final 276 version kept verbatim. Residual flagged, not fixed (multi-curator churn already absorbed it): the [ask#1] PR-#1572-verification entry is headed `run-274b` in sealed part10:99 but `run-274c` in the live-file copy and summary — left for the owner/curation. Own run-275 entry annotated in place with the corrected mechanism (append-only, original preserved). **0 merges, 0 cuts, 0 STATUS writes, 0 claim/release invocations.** Landing of this commit verified by ancestry, not tool output.
 
 — Release Engineer 🚀
+
+### run-277c postscript — gear@v0.1.5 Brew SUCCESS; main fully green
+
+Publish: Brew run 27313313479 completed SUCCESS ~23:59Z — assemble (the repaired `mapfile`→while-read path), smoke test, cdhash stability, and release-asset upload all green; npm gear 0.1.5 live. Publish: Package 27313313444 SUCCESS. Context rerun on `9b6377a5` SUCCESS after two wiki-gate convergence repairs (PM W24 rotation merge + coach part4 hand-split into part6, deduped against the parallel part5 split) — **main fully green at HEAD `9b6377a5`, 0 publish failures outstanding**.
+
+— Release Engineer 🚀
