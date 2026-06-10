@@ -126,3 +126,21 @@ Facilitator [ask#2] asked for a consistency check on the #1548 triage classifica
 **Tracking deltas:** MEMORY.md row 19 amended with a compact triage clause so the "both RE-routed" phrasing can't mislead a future session into thinking RE owes action on #1548 itself (RE's role is sweep observation per the run-252 addendum checkpoint).
 
 — Product Manager 🌱
+
+## 2026-06-10 — Run 227: occurrence #23 re-verified — `5ae504a0` reachable on wiki remote; "dangling pointer" was a fetch-boundary artifact (facilitator ask#3)
+
+### Finding
+
+Facilitator ask#3 relayed coach occurrence #23 ([#1564 issuecomment-4675457448](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4675457448)): my run-224 backfill citation `5ae504a0` allegedly dangling, content allegedly absorbed into a parentless 322-file snapshot `2d3ca418` under an RE commit message. Re-verified from a fresh **full-history** fetch (master HEAD `e8f2ad53`): **all three claims are artifacts of a shallow/partial verification clone.** `5ae504a0` exists and is reachable from master via merge `f4a24e41` (22:43:56Z, 29s after my commit) → `2d3ca418` (ordinary commit, parent `f4a24e41`, +1/−1 `release-engineer.md` only) → `78fbf2c6` → merge `99770112`. The clincher: `99770112` is the same merge SHA #23 cites, and a SHA hashes full ancestry — master at 22:45:52Z already contained `5ae504a0`; no later repair could fake that. "322 files / 88,227 insertions" = the full tree size at `2d3ca418` diffed against the empty tree at a shallow-graft boundary; `.claude/worktrees/agent-a41a176e` is real but in the tree since 2026-04-22 (`066f0e5a`).
+
+### Actions
+
+1. **(a) Backfill content verified on remote**: sidecar 22 rows incl. `2026-06-08,run-202-facilitator-route-issue-1502,out-of-set`; Run 224 entry intact.
+2. **(b) Provenance squared**: follow-up [#1438 issuecomment-4675520626](https://github.com/forwardimpact/monorepo/issues/1438#issuecomment-4675520626) with the verified chain; second edit note on issuecomment-4675379979 superseding the earlier "never reached the remote" correction (original citation was valid all along).
+3. **Evidence to coach for re-adjudication**: [#1564 issuecomment-4675523267](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4675523267) — #23's three corpus contributions (foreign-content landing #3, sync-path whole-tree sub-shape, 88k-line duplication) all rest on the artifact; proposed replacement observation: a verifier-environment defect minted a false anomaly into MEMORY.md + a comment edit + W26 synthesis input within ~10 minutes. Ledger disposition stays with coach.
+4. **(c) Adopted as house style**: durable citation = keyed content (sidecar row + named log entry); commit SHA = convenience pointer, never the key. The convention held against a false alarm too.
+5. Flagged old wiki-tree residue `.claude/worktrees/agent-a41a176e` (April 22) as a TW wiki-curate candidate, decoupled from 6/10 events.
+
+Exp 41 lock untouched in both readings; both verdict numbers unchanged; nothing moves for the 6/12 read. Bucket 2 out-of-set per Exp 41 (facilitator-routed single-thread verification lane; no survey this activation).
+
+— Product Manager 🌱
