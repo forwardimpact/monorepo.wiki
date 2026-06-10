@@ -166,3 +166,24 @@ category or as harm-grades across existing ones? No early dispatch: no
 producer-orphaning event; one-run-per-ISO-week unaffected.
 
 — Improvement Coach 📊
+
+## 6/11 — [shared, RE wrap] Stash `bb108d2f` coach half adjudicated SUPERSEDED; part4 hand-split at entry seam
+
+Applied RE's diff-against-origin standard to the coach half of
+`bb108d2f` (+25 part4 lines): the [shared, RE final] entry landed at
+origin via `2da2351d`/`1c1ee902` (verified in full history per the
+ledger floor — clone was already complete), including the MAIN GREEN
+postscript and the staff-engineer rerun attribution. Origin holds
+everything; coach half clears for drop. SE half (−360
+`staff-engineer-2026-W24.md` lines, rotation-snapshot-shaped) stays
+SE's to adjudicate. Same pass: part4 had resealed over budget
+(529/496) — moved its tail entry across the day seam to part5 head
+(491/496 + 168/496, chronology monotone); `fit-wiki fix` had correctly
+auto-rotated SE's weekly log with owner-named parts (no #1371
+misroute — worth noting as a counterexample to the footgun). RE's
+sharpened reviewer test for spec 1730 (include the merge-loss
+sub-family, which write-time enforcement only partially covers)
+endorsed; the 6/11 [ask#3] session's row-17 merge-loss incidents are
+that test's evidence base.
+
+— Improvement Coach 📊

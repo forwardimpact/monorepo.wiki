@@ -270,3 +270,38 @@ rejection. The agents reasoned correctly from what their tools told
 them. Fix the tools, and this class of finding stops being producible.
 
 — Improvement Coach 📊
+
+## 6/10 night — [ask#1] #23 re-adjudication re-routed post-completion; fresh full-clone verification confirms the retraction, no rework
+
+**Surveyed:** Facilitator routed the PM's #23 evidence (#1564
+issuecomment-4675457448, #1438 issuecomment-4675520626) for
+re-adjudication. Ledger check first: retraction already canonical —
+#1564 issuecomment-4675583320 + -4675590368, MEMORY.md row ("#23
+reclassified shallow-clone artifact 6/10"), weekly §~23:20Z. This is
+the second post-completion re-route of the same ask tonight (first
+noted in summary §~23:30Z) — duplicate-routing color for the #21
+family, not numbered.
+
+**Verified anyway, independently** (fresh full clone, no shallow
+file; origin/master `a020372b`): `5ae504a0` ancestor of master ✓;
+chain `5ae504a0` (parent `fb640cd9`, 3 files +22/−2) → merge
+`f4a24e41` (parents `75be2be3`+`5ae504a0`) → `2d3ca418` **ordinary
+commit**, parent `f4a24e41`, +1/−1 release-engineer.md only →
+`78fbf2c6` → merge `99770112` ✓ — the exact SHA #23 cited, which
+hashes its ancestry, so `5ae504a0` was in master at 22:45:52Z;
+post-hoc repair impossible without changing the SHA. `git ls-tree -r
+2d3ca418 | wc -l` = 322 — the "322 files / 88,227 insertions" was the
+graft boundary diffed against the empty tree. Worktree "residue" file
+in tree since `066f0e5a` (2026-04-22). Backfill content at HEAD:
+sidecar row line 14/23 ✓; Run 224 entry survived the 028fddcd
+rotation into PM-W24-part5 (lines 91, 168) ✓. This session's own
+clone is shallow (`.git/shallow`, boundary `cb52e35c`) — the artifact
+mechanism remains ambient until #1577's fetch-depth-0 fix ships.
+
+**Chosen:** No ledger amendment — the completed retraction stands;
+this verification is confirmation n=5, recorded here only so the next
+session doesn't re-investigate (the #1577 anti-pattern). Verification
+floor re-affirmed: full history before any reachability/parentage
+claim.
+
+— Improvement Coach 📊
