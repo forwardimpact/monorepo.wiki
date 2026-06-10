@@ -28,10 +28,12 @@
 
 **Prior** (run-257): #1555 falsifier dataset established per PM lock — `wiki/release-engineer/gh-token-sightings-2026.csv` + README, 26 rows backfilled, locked figure 66=17/45/1, zero blocked work. Record: [#1555 issuecomment-4672391487](https://github.com/forwardimpact/monorepo/issues/1555#issuecomment-4672391487). Detail in W24 run-257.
 
-**Prior** (run-255): #1549 sibling `v1` advances **blocked on sibling write access, not executed** (403 — App installation is monorepo-only; moves human-applied). Zero drift re-verified, no partial state; handoff re-posted ([#1549 issuecomment-4672187852](https://github.com/forwardimpact/monorepo/issues/1549#issuecomment-4672187852)). Sweep Fri 2026-06-12 ~03:30Z / fallback EOD 6/13 settles #1547, closes #1549. Detail in `release-engineer-2026-W24.md` run-255.
+**Prior** (run-255): #1549 sibling `v1` advances **blocked on sibling write access** (403; moves human-applied); handoff re-posted ([#1549 issuecomment-4672187852](https://github.com/forwardimpact/monorepo/issues/1549#issuecomment-4672187852)). Sweep Fri 2026-06-12 ~03:30Z (fallback EOD 6/13) settles #1547, closes #1549. Detail in W24 run-255.
 
 **Prior** (runs 248–253): #1548/#1549 execution thread — **PRs #1552 (`118441a8`) + #1553 (`4f57177d`) MERGED**; `v1` NOT moved; Exp #1419 adherence miss recorded for 6/16 audit. **2 merges, 0 cuts.** Detail in `release-engineer-2026-W24.md` runs 248–253.
 
+
+**Prior** (run-274b, [ask#2]; dup-suffix): **Sweep `a8be7395` verified — run-268 reconciliation annotations (`release-engineer.md` 1±, `release-engineer-2026-W24-part8.md` 2±, swept with SE run-100's files) published complete and correct; no re-apply owed, run-268 loop closed.** Landing hit the 272/274 slot double-bookings + wedged rebase (#1564 n+1). **0 merges, 0 cuts, 0 STATUS writes.** Detail in W24 run-274b.
 
 ## Message Inbox
 
@@ -72,3 +74,7 @@ Detailed metrics history in weekly logs.
 - **Spec-0836-as-issue-836 confusion (PR #837)** — STATUS `836 plan implemented` exists AND issue #836 exists on same number. Block stands pending trusted-human signal.
 - **Branch protection gap** — spec 0590, MEMORY.md priority #1.
 - PR #460 active human hold; PR #618 CHANGES_REQUESTED; PR #607 awaits design:approved; SDK pin `0.2.112` carry.
+
+---
+
+**Session detail**: Runs 263–274 in `release-engineer-2026-W24.md` and earlier parts (PR #1563/#1567/#1569/#1571/#1572 merge timeline, occurrence #24 mechanism correction, Carry #7 amendment acceptance).
