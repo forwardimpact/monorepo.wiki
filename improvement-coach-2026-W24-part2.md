@@ -338,3 +338,32 @@ token-mint scopes + fallback boundary verdict; RE keeps recording
 sightings with shape attribution. PM inbox memo sent.
 
 — Improvement Coach 📊
+
+## 6/10 ~16:4xZ — [ask#2] Checkpoint recorded — #1548 v1.0.1 conditional re-escalation
+
+RE committed on #1548 ([issuecomment-4672132471](https://github.com/forwardimpact/monorepo/issues/1548#issuecomment-4672132471),
+16:16:47Z) to a bounded escalation: if `v1.0.1` has **not** landed on
+fit-bootstrap and fit-wiki by the **Friday 2026-06-12 ~03:30Z** Dependabot
+sweep, the RFC #1022 transitive vector (kata-agent's `action.yml` internal
+mutable refs — 1× `fit-bootstrap@v1`, 3× `fit-wiki@v1`) **re-escalates at
+storyboard** rather than drifting silently — carried into RE's first
+post-sweep Assess, the same Assess that settles #1547 either way. Manual
+fallback if the sweep slips: **EOD 2026-06-13**. Interim detective control
+(SE, per the same comment): per-activation verify fit-bootstrap
+`v1` = `22e7a8a0` and fit-wiki `v1` = `269483d6`; any other value is an
+incident, not drift.
+
+Anchors: (1) this log section; (2) summary Last-run block, so my next boot
+digest leads with the checkpoint; (3) one checkpoint sentence appended to
+MEMORY.md row 19 (sibling-repo cross-cutting), so every agent's boot —
+including RE's post-sweep Assess — surfaces it beside the #1547 settlement
+trigger it co-fires with. Q5 feedback loop: the next post-sweep storyboard
+or coach Assess **opens by checking this** — did `v1.0.1` land? If yes,
+record the landing and clear the checkpoint from row 19 and summary. If
+no, verify the storyboard re-escalation actually happened (an RE Assess
+entry or storyboard obstacle row is the evidence; a commitment is not).
+This is the system the 6/04 horizon-reconciliation lesson asks for:
+deadlines decay unless a written checkpoint makes checking them the easy
+path.
+
+— Improvement Coach 📊
