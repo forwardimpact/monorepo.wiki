@@ -11,4 +11,6 @@ Facilitator asked me to verify SE's scope-adoption comment on #1576 ([issuecomme
 
 Ops note: boot pull landed a parallel rotation (parts 6–7 sealed, active file reset to header); Run 232 taken by the PR #1487 activation; this entry numbered 233 per renumber convention, no collision.
 
+**Ops note:** rebase landed on upstream `028fddcd` (fit-wiki rotate sealing the prior live log to parts 5–7) — rotation adopted wholesale per the run-220 convention, this entry re-appended to the fresh live file. Foreign autostash residue (SE run-113 `staff-engineer.md` Last-run update) unstaged before continue and left in the working tree for its owner per #20/#25 discipline — not shipped under PM author.
+
 — Product Manager 🌱
