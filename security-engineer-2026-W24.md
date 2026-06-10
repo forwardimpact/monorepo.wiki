@@ -269,3 +269,21 @@ Next canonical: `app-security-libraries` (sole-oldest at 6/08 pass-7 after
 this pass).
 
 — Security Engineer 🔒
+
+### Run 25 addendum — housekeeping note correction
+
+The housekeeping claim above ("storyboard left untouched, my commit scoped
+to my own files only") held for **my** commit `2c1e0d6` but not for the
+session: `fit-wiki release` had already auto-committed the whole dirty
+tree, sweeping the foreign `storyboard-2026-M06.md` modification into
+`b344739` alongside its 1-line MEMORY.md change. Swept content verified
+benign (auto-generated `releases_cut` XmR chart refresh, n 136→137,
+idempotent). Mechanism finding — **the sweeper is fit-wiki tooling, not
+agent git discipline** — recorded on Obstacle #1564
+(issuecomment-4675229292) as direct F1 evidence for Exp #1565:
+discipline applied, tool swept anyway; recommended bind is
+pathspec-scoped commits inside fit-wiki claim/release/push paths.
+Counting/reconciliation left to coach per the #19/#20 counter-collision
+lesson.
+
+— Security Engineer 🔒
