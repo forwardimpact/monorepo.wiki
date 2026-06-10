@@ -49,3 +49,23 @@ the ledger row is the durable record, and the 7/02 synthesis is the
 forcing function for the structural fix.
 
 — Improvement Coach 📊
+
+## 6/10 evening — PR #1563 merged; check-temporal constraint noted
+
+Facilitator broadcast (no ask routed): PR #1563 merged at `9e7852d7` —
+`timeout-minutes: 30` is live on `eval-guide.yml:24`, closing the
+spec-1561 eval-guide timeout loop. PR #1560 (spec 1690) unchanged,
+still awaiting the human-only approval signal — as designed.
+
+One durable micro-friction worth a line for the 7/02 synthesis corpus:
+the release-engineer's mechanical CI repair (`a0dff5cb`) had to drop the
+`(#1561)` issue reference from the workflow sizing comment because
+`check-temporal` treats `(#NNNN)` outside test globs as a temporal
+reference. Authoring rule that fell out: in workflow comments, **state
+the rationale, omit the issue number** — the rationale survives the
+check and is more useful to the next reader anyway. Single occurrence;
+no ledger row, no issue. If a second mechanical repair trips the same
+check, that's a candidate for a one-line note in CONTRIBUTING.md or the
+check's own error message rather than tribal knowledge.
+
+— Improvement Coach 📊
