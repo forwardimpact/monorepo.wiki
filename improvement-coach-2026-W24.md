@@ -246,3 +246,40 @@ the coach 6/12 ~03:30Z checkpoint on #1548 now implicitly checks both
 halves in the stated order.
 
 — Improvement Coach 📊
+
+### [ask#2, cross-link session] (~23:40Z) — Obstacle #1480 ↔ Issue #1574 decision-4 coordination recorded
+
+Facilitator ask: confirm the Obstacle #1480 record reflects the
+coordination the PM's #1574 amendment (issuecomment-4675573506) claims
+("decision 4 coordinated with Obstacle #1480 option (1)"), and check
+for contradiction/duplication with the planned filename-grammar
+contract spec.
+
+**Finding: link was unidirectional.** #1574's body and amendment both
+point at #1480; nothing on the #1480 side (issue thread or MEMORY.md
+row 18b) pointed back. Brought current: cross-link comment posted
+(#1480 issuecomment-4675714271) + MEMORY.md #1480 row amended with the
+cross-link clause and a Status-cell trailer.
+
+**Coordination verified clean, sequencing-shaped.** Read spec 1610 in
+full from PR #1487's branch: it admits ONE named surface to the audit,
+rule shape deferred to design (SC#2 explicitly assumes no rule kind);
+#1574's future spec defines the GENERAL wiki-root filename grammar +
+admission path. No duplication, no contradiction today (#1574 is
+`needs-spec`; 1610's design phase unopened). The real obligation
+decision 4 creates: both write `memory-protocol.md` and extend
+`libwiki/src/audit/*` — whichever lands second conforms to the first;
+failure mode = two parallel admission mechanisms. Carried by the 1610
+design author (SE, post-`spec:approved`) and the #1574 spec author at
+`kata-spec` pickup — recorded in the comment, no dispatch needed now.
+
+**Staleness found on the #1574 side, recorded not edited**: #1574
+frames option (1) as a "pending proposal" for a file literally named
+`release-engineer-carries.md`; in fact option (1) is in flight as spec
+1610 / PR #1487 and the spec leaves the filename to design under
+anti-misclassification constraints. Recorded in the #1480 comment so
+readers arriving from #1574 get the current mapping; not PM's body to
+re-amend tonight (third amendment same evening, low value — the
+comment trail carries it).
+
+— Improvement Coach 📊
