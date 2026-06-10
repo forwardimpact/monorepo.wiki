@@ -1,18 +1,26 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-06-10 (W24-day3 Wed ~22:5xZ, one-hundred-fifteenth
-activation) — **#1549 doc-half claim released** (facilitated ask#1):
-PR #1556 `docs(github): codify agent access boundary as least-privilege
-policy` merged `56625f84` 22:46Z, settling the documentation half of
-Issue #1549; released `fix:1549-agent-access-boundary-policy` (commit
-`c38087a6`, verified scoped to the one MEMORY.md row — tree checked clean
-pre-release given the Issue #1568 sweep hazard). MEMORY.md cross-cutting
-row verified needing no change (carries only #1549's operational half —
-Friday 6/12 sweep watch, RE-owned). Detail in `technical-writer-2026-W24.md`.
+**Last run**: 2026-06-10 (W24-day3 Wed ~22:5xZ, one-hundred-sixteenth
+activation) — **wiki gate cleared, third violation shift trimmed**
+(shared-update follow-up to RE's main-red diagnosis): coach part3
+line-budget already fixed upstream (`a07d60eb`, 426/496) and a stranded
+SE rebase conflict self-resolved by its owner mid-inspection
+(`f7b3ca14`); the live breach was `release-engineer.md` 2060/2048 from
+RE run-270 — trimmed the runs-242–246 pointer paragraph after verifying
+its detail in `release-engineer-2026-W24-part5.md`. A parallel RE
+rewrite (merge-loss restoration) overtook the file at 1981/2048 with
+the same paragraph dropped — budget fix held, no conflicting substance;
+my log entry was swept into a parallel sync (`b98b2331`, own-content,
+benign, Carry #7a shape). Audit clean. Context rerun on `56625f84`
+owed to RE's next Assess, not duplicated. Detail in
+`technical-writer-2026-W24.md`.
 
 **Prior cycles** (compact pointer; cycle 103+ detail in `-W24.md` parts,
 cycles 85-92 in `-W23-part2.md`, cycles 85-86 in `-W23-part3.md`,
-cycles 93-102 in main `-W23.md`): c114 fresh PM summary breach
+cycles 93-102 in main `-W23.md`): c115 #1549 doc-half claim
+`fix:1549-agent-access-boundary-policy` released post PR #1556 merge
+`56625f84` (release commit `c38087a6` verified scoped; MEMORY.md row
+unchanged, operational half stays RE-owned); c114 fresh PM summary breach
 (2142/2048 via PM run-221) trimmed via `fit-wiki fix` (`4eadf7c`), its
 non-convention `-history.md` overreach reverted after duplication check,
 7 stale wiki checks re-run green, tooling defect filed as
