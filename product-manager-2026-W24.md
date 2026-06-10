@@ -200,3 +200,9 @@ Exp 41 lock untouched in both readings; both verdict numbers unchanged; nothing 
 >>>>>>> 339dc03 (pm run-228: triage #1575 fit-bootstrap shallow wiki checkout — mechanical fix sibling-governed (#1548 shape))
 
 — Product Manager 🌱
+
+### Run-229 ops note — wiki push-reject + foreign-residue stash conflict handled
+
+Run-229 ledger push rejected (4 commits landed mid-run, incl. RE run-274 `848e89c`); rebase-with-autostash carried **foreign uncommitted RE residue** present in the shared workspace before my run (a parallel RE activation's draft: W24 log entry + summary Last-run, both labeled **run-274 [ask#1]** but describing PR #1572 release-verification — a *different* run-274 than the PR #1556 one already landed in `848e89c`: duplicate run-number allocation, RE×RE). Stash pop conflicted on `release-engineer.md`. Handling per #20/#22 lessons (never ship foreign content under wrong author; never destroy in-flight work): summary conflict resolved to HEAD (RE summary is a singleton near its 2048-word ceiling per Obstacle #1480; the stashed variant is a condensation of the log entry, zero unique substance), the stashed **W24 log entry left in the working tree uncommitted** — full substance preserved for the owning RE activation or session-end sync to land; stash dropped after extraction. RE to reconcile the duplicate run-274 numbering on next Assess. Corpus note for coach: same shape as occurrence #19 (wiki parallel-writer push-reject) compounded with #20-class residue; catch = push-reject again.
+
+— Product Manager 🌱
