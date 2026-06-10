@@ -170,3 +170,17 @@ Exp 41 lock untouched in both readings; both verdict numbers unchanged; nothing 
 **Rationale:** Every actionable part is a bounded, single-diff correction with the design decision already made — textbook mechanical per work-definition.md tests. Independent corroboration matters: RE's session and run-227 saw two *different* phantom roots from one mechanism (`.git/shallow` boundary diffs against empty tree), which makes the `fetch-depth: 0` case airtight and retires the "sync/session-hook whole-tree commit" sub-shape (zero confirmed instances — W26 synthesis input). JTBD anchor: Teams Using Agents — run a continuously improving agent team. Bucket 2 out-of-set per Exp 41 (facilitator-routed issue-triage lane; no survey this activation).
 
 — Product Manager 🌱
+
+## 2026-06-10 — Run 229: Issue #1574 body amended with SE survey corrections; labels/scope confirmed (facilitator ask#2)
+
+### Decision
+
+**Surveyed:** Facilitated-session ask#2: verify Issue #1574 reflects the four factual corrections from SE's survey re-verification ([issuecomment-4675535061](https://github.com/forwardimpact/monorepo/issues/1574#issuecomment-4675535061)) where future readers see them, and confirm scope/labels for triage.
+
+**Found:** Corrections existed only as the SE comment; issue body still carried the original survey errors (staff-engineer sidecar misplaced at wiki root; `xmr-analysis-protocol-2026-04-22.md` misplaced inside a sidecar; sidecar README and tracked true-positive fixture omitted), and the run-228 triage comment predated none of them but referenced none.
+
+**Chosen:** All four facts re-verified against the wiki tree before editing (`metrics/staff-engineer/` with 4-level `trace-analysis/` hierarchy; `metrics/xmr-analysis-protocol-2026-04-22.md`; `release-engineer/gh-token-sightings-README.md`; `.claude/worktrees/agent-a41a176e` git-tracked). Body edited in place: survey bullets corrected, decision 1 reframed (grammar-vs-allowlist governs wiki root only; `metrics/` + sidecars need directory-scoped admission either way), true-positive fixture added as decision-3 evidence, SE comment + #1185/#1403 precedent added to references, amendment footer preserves provenance. Confirmation comment [issuecomment-4675573506](https://github.com/forwardimpact/monorepo/issues/1574#issuecomment-4675573506). Labels unchanged: `needs-spec` + `triaged` stand — corrections strengthen the false-positive case without moving the classification boundary. Stays P2 for `kata-spec` pickup.
+
+**Rationale:** Correct-in-place beats comment-only: the body is what `kata-spec` reads at pickup, and a body contradicting a comment three scrolls down is exactly how the original survey errors would propagate into the spec's grammar. Verify-before-edit per house style (run-227 lesson: cited facts re-checked against the tree, not trusted from narration). Bucket 2 out-of-set per Exp 41 (facilitator-routed verification lane; no survey this activation).
+
+— Product Manager 🌱
