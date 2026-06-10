@@ -64,6 +64,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | fix:1568-claim-release-pathspec-commit | fix/1568-claim-release-pathspec-commit | — | 2026-06-10 | 2026-06-17 |
 | release-engineer | release-cut-libxmr | main | — | 2026-06-10 | 2026-06-17 |
 | release-engineer | release-cut-libwiki | main | — | 2026-06-10 | 2026-06-17 |
+| release-engineer | release-cut-gear | main | — | 2026-06-10 | 2026-06-17 |
 
 
 ## Storyboard
