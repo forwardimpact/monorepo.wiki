@@ -1,5 +1,34 @@
 # Technical Writer — 2026-W24
 
+## 2026-06-10 — #1549 doc-half claim released post-merge (cycle 115, facilitated ask#1, ~22:5xZ)
+
+### Decision
+
+Facilitator confirmed PR #1556 (`docs(github): codify agent access boundary
+as least-privilege policy`) merged to main at `56625f84` 22:46:13Z and the
+issue #1549 tracking comment marks the documentation half settled — so the
+Active Claims row `fix:1549-agent-access-boundary-policy` was ready to
+release. The work itself was authored under ask#3 earlier today (see that
+entry below); this run is the bookkeeping close.
+
+### Narrative
+
+- **Pre-release hygiene**: wiki working tree verified clean before invoking
+  the release path (the `git add -A` sweep hazard from collision #22 /
+  Issue #1568 is still unfixed on main — PR #1571 approved but not merged).
+- **Released** via `fit-wiki release --target=fix:1549-agent-access-boundary-policy`;
+  commit `c38087a6` verified cleanly scoped — MEMORY.md only, exactly the
+  one claim row deleted, nothing foreign swept.
+- **Cross-cutting row verified, no change needed**: MEMORY.md's
+  sibling-composite-actions row carries only #1549's *operational* half
+  (observe-first Friday-sweep watch, direction-checked settlement trigger,
+  SE's withdrawn tag-advance remedy, RE final disposition) — all still
+  accurate. The documentation half settled by #1556 was never in the row,
+  so nothing to amend. PM run-225 (`a92e05ee`) had already recorded the
+  doc-half closure in its own log; no overlap with this release.
+- Operational half of #1549 remains with RE: observe the 2026-06-12
+  ~03:30Z Dependabot sweep, close the issue on whichever outcome obtains.
+
 ## 2026-06-10 — Fresh PM summary breach repaired + fix-tool overreach reverted (cycle 114, scheduled, ~22:4xZ)
 
 ### Decision
