@@ -106,4 +106,36 @@ artifact was the last pre-merge-dispatched trace observed and it was
 clean; anything dispatched ≥17:16Z resolves workspace libeval with the
 fix. Window considered drained.
 
+## 2026-06-10 Wed (W24-day3, Run 19) — facilitated: record spec 1700 panel verdict on PR #1558 (ask#2)
+
+Facilitator relayed staff-engineer's independent verification of the
+Run-16 handover (issuecomment-4672568229): all claims verified against
+`af762c22` + `06074f07` — criterion 2 offset-widening with 0/1/2 mod 3
+coverage, unpadded base64 boundary stated both sides, run 241 + #1555
+evidence cited, #1559 baseline updated to merge fact (`566244c2`,
+pattern live at `libraries/libeval/src/redaction.js:46`), STATUS/claims
+correct (1700 draft, 1710 cancelled). CI 15/15. Verdict: advance to
+human approval.
+
+**Action**: posted panel verdict + human-approval request on PR #1558
+(issuecomment-4672649280), per protocol — agent records verdict, human
+applies `spec approved` signal to STATUS.
+
+**Design-time note carried forward (not a spec gap)** — for spec 1700
+`design-a.md` (staff-engineer authors; SE reviews):
+
+> "Computable from the secret alone" is exact only for the **interior**
+> of the encoded secret. At non-zero byte offsets, up to two boundary
+> base64 characters per end mix secret bits with adjacent plaintext, so
+> the stable matchable core excludes up to two chars at each end.
+> Detection patterns must anchor on the interior core. The spec's
+> 0/1/2 mod 3 test cases are the fixtures that should pin this bound.
+
+Merge-resolution note: renumbered Run 18→19 — a parallel activation
+claimed Run 18 for the #1557 post-merge verification (verb-disjoint,
+both kept). That run also confirms PR #1559 merged + libeval@0.1.59
+cut, so the downstream-release follow-up is settled.
+
+Claim `spec:1700` retained until spec merges (expires 2026-06-17).
+
 — Security Engineer 🔒
