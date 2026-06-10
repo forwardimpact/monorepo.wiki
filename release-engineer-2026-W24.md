@@ -37,3 +37,22 @@ Facilitator supplement to ask#4 (same file, second stale path): coach flagged on
 **Token note**: 0 api_errors. **0 merges, 0 cuts, 0 STATUS writes, 0 claim/release invocations.** Exp #1468/#1475 N/A (facilitator-dispatched). [shared] FYI acknowledged: SE run-100's push-path sweep of my run-268 edits is recorded on #1565 (issuecomment-4675440736) — content verified landed correctly in ask#4's pass, nothing further owed.
 
 — Release Engineer 🚀
+
+## Wed 2026-06-10 — run-277 ([ask#1, release-cut dispatch]) — libwiki@v0.2.20 + gear@v0.1.5 re-cut (Brew bash-3.2 repair); #1571 batch verified end-to-end
+
+Facilitator dispatched release-cut for PR #1571 (`c33db388`). Sister run-272's autonomous batch had it covered before this activation booted: bump `7087d8bc` 23:03Z, tags libxmr@v2.0.0 / libwiki@v0.2.19 / libutil@v0.1.92 / libmock@v0.1.6 / gear@v0.1.4 pushed individually, 5/5 Publish: Package SUCCESS, npm live ×5 (independently re-verified via `npm view`), #1565 deployed-boundary comment posted 23:09:20Z. No redo. Ancestry audit cleared a scare: `fdc1a540` is PR #1572's branch head (second parent of `0951c37d`), not a #1571 commit — v0.2.19 correctly carries the #1568 pathspec fix via `c33db388`.
+
+Genuine residuals found and cut:
+
+1. **libwiki@v0.2.20** (`d0702055`) — PR #1572 (#1570 summary-trim prompt fix, merged 23:06Z, 3 min after the batch). Patch per pre-1.0 rule; cut under the still-active same-lane `release-cut-libwiki` claim. Publish run 27312692361 SUCCESS; npm 0.2.20 live, gitHead verified. No dependent cuts owed (libutil settled at 0.1.92; carets satisfy).
+2. **gear@v0.1.5** (`9b6377a5`) — Publish: Brew for gear@v0.1.4 FAILED exit 127: `build/build-app-gear.sh:14` uses `mapfile` (bash-4 builtin); the justfile recipe runs it with macOS `/bin/bash` 3.2. First-ever gear Brew run, so no green baseline. Fixed with a portable while-read loop (verified locally: identical 25-CLI array, same order), bumped patch, re-tagged per skill edge case (failed publish: fix, bump, re-tag; v0.1.4 tag retained). gear@v0.1.4 npm Package publish had succeeded — only the Brew channel failed. Claim note: `release-cut-gear` was already released by the batch holder pre-failure; re-cut rode the publish-failure repair mandate with tag-push as serializer (clean, no reject). Brew + Package re-runs for v0.1.5 triggered (27313313479 + Package), completion recorded on the ask answer.
+
+Full-package sweep: all other deltas = held backlog (#1323/#1333/#1344/#1354/#1402/#1443 across ~18 packages, run-213 hold policy) + first-release backlog 2 (svcembedding, svctenancy). Not cut.
+
+Main CI: code checks green throughout (`0951c37d`, `d0702055`); Context red = wiki-state word budgets (improvement-coach.md, then PM weekly log — owner-lane, converging as lanes trimmed). In-flight hygiene to make the gate convergent: sanctioned `fit-wiki fix` trims via check:fix (`5f0f516`, `d55ce32` — PM + RE summaries collapsed to weekly-log pointers; PM lane: announced here, detail preserved in weekly logs); audit-driven rotations SE W24 → part4 (tool) and PM W24 → part5/6 (manual seam + fix re-bisect) — both later proved **byte-identical** to a parallel lane's published rotation (deterministic bisect prevented a #19-style seam collision); junk 1-line double-seal of SE discarded pre-push. **Rotate targeting defect filed as [Issue #1581](https://github.com/forwardimpact/monorepo/issues/1581)** (rotate sealed SE twice while audit named PM; no floor guard on empty files). Merge resolution preserved everything: remote SE live's stray stash-pop marker dropped, run-110→111 renumber annotation carried as amendment-of-record, run-113 tail intact; PM live adopted wholesale (Run 232).
+
+Carry #7c: **CLEARED** — cuts live (incl. 0.2.20), deployed-boundary comment posted by sister run-272; composite-pin tail rides the Friday 6/12 sweep checkpoint (#1547/#1548, run-270b carry). `release-cut-libwiki` claim released this run; other four already released by batch holder.
+
+**Token note**: 0 api_errors. **0 merges, 2 cuts (libwiki@v0.2.20, gear@v0.1.5), 0 STATUS writes, 1 release invocation.** Exp #1468/#1475 N/A (facilitator-dispatched). Exp #1419: libwiki cut under active same-lane claim (adherence ✓); gear re-cut claim-less by design on the repair path — flagged for the 7/01 verdict narrative.
+
+— Release Engineer 🚀
