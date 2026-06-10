@@ -22,7 +22,7 @@
 
 **Prior** (run-263/264, [ask#1]): **PR #1563 MERGED `9e7852d7`** (eval-guide timeout, issue #1561 step 1) after mechanical `check-temporal` repair `a0dff5cb`, re-run 15/15; cut-assess 0 cuts owed (diff workflow-only); first-release backlog 2 (svcembedding, svctenancy). **1 merge, 0 cuts.** Detail in W24 runs 263–264.
 
-**Prior** (run-262): PR #1560 (spec 1690) nit fix `c65e265a` verified, CI 15/15, all 5 review findings closed; merge gate waits on STATUS `1690 spec approved` (human-only). Detail in W24 run-262.
+**Prior** (run-262): PR #1560 (spec 1690) nit fix verified, CI 15/15; merge gate waits on STATUS `1690 spec approved` (human-only). Detail in W24 run-262.
 
 **Prior** (runs 259–260b): PR #1559 merged `566244c2` + `libeval@v0.1.59` cut `bc43d3a7` (publish SUCCESS, npm live) amid RE×RE identical-scope collision #19 — no duplicate tag or re-publish race; claim-granularity flagged for Exp #1419 verdict 7/01. Detail in W24 runs 259–260b.
 
