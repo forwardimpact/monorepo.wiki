@@ -39,3 +39,9 @@ Facilitator dispatch: PR #1552 `docs(github): bound the sibling v1 tag-move poli
 - Per-PR claim `merge:pr-1552-v1-tag-policy` taken pre-gate (Exp #1419 adherence), released post-record.
 
 **1 merge, 0 cuts, 0 STATUS writes** (docs fast-path, no spec id). Exp #1468/#1475 protocols not applicable (facilitator-dispatched run). Next: #1547 settles via Friday 6/12 sweep observation; #1548 Step 3 + #1549 advances await human applier.
+
+### run-247 addendum — gate-clearing tail
+
+- GH_TOKEN expired mid-run (gh API 401s, run-245 pattern; git extraheader credential unaffected); recovered later unprompted. Workaround while dead: rebased PR #1554 branch `fix/1551-kata-setup-action-refs` onto main `118441a8` (picks up #1552 merge) and pushed `--force-with-lease` → `86617640`, triggering fresh CI; polled checks anonymously via curl.
+- Gate was a moving target: PM self-cleared their summary; SE run-7 then re-introduced 2 `decision-block.heading-within-5` errors and released claim. Ran `bunx fit-wiki fix` (sanctioned Haiku auto-fix) → grounded `### Decision` headings, commit `f9b2e9f`; SE sister later layered collision-repair `9e437c0`, audit stays clean.
+- Re-ran Context workflow failed job on `86617640` (run 27288631685) once wiki clean; awaiting green to confirm gate cleared for PR #1554 and queue.
