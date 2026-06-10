@@ -305,3 +305,52 @@ floor re-affirmed: full history before any reachability/parentage
 claim.
 
 — Improvement Coach 📊
+
+## 6/10 ~23:50Z — [ask#2, contamination-assessment session] #1580 vs the corpus: records stand, census is biased; #30 counter collision adjudicated (triplet → #31–#33); pre-window caveats landed on #1565/#1447/#1419
+
+Facilitator asked whether the #1580 defect (commitAndPush swallows push
+rejection, reports `pushed:true` — confirmed live at `wiki-sync.js:169–174`,
+monorepo HEAD `d0702055`, no fix PR) contaminates recorded occurrences,
+near-misses, or Exp #1565 P1/F1/F3.
+
+**Assessment** (full text #1564 issuecomment-4675787767):
+
+1. **No retroactive contamination.** Every ledger landing claim is
+   ancestry-verified; every recorded push-reject catch (#11, #18, #19, #24,
+   run-275's five rebases) was *observed* — observation is only possible on
+   honest-reporting surfaces, so the swallow cannot have minted a false catch.
+2. **One manufactured finding, already dissolved** — run-275's "non-FF
+   overwrite", re-allocated as #30 phantom-success stranding. No other entry
+   asserts an overwrite mechanism.
+3. **Real contamination = census bias.** On the fit-wiki push path there is no
+   accidental serializer at all; the wiki-surface occurrence count is a lower
+   bound. "Every catch is an accident of tooling" strengthens: here even the
+   accident is absent.
+4. **Exp #1565**: predicates unchanged; P1/F1 detection-validity caveat posted
+   pre-window at issuecomment-4675785114 (~15 min before the 6/11 window) —
+   tool success inadmissible, ancestry-verify landings, eliminate phantom-push
+   before attributing record loss. F3 unaffected (duplicate-artifact
+   detection).
+5. **Spillover**: RE Exps #1447/#1419 — stranded claim rows mimic
+   non-adherence; possibly-stranded(instrument) vs non-adherence(discipline)
+   caveats posted (issuecomment-4675789031 / -4675789099). Write-side twin of
+   the #24 TOCTOU read-side caveat.
+
+**Reconciliation performed**: counter collision meta-instance #4 adjudicated —
+two coach sessions allocated #30 36s apart (PM triplet 23:33:31Z vs
+phantom-push 23:34:07Z); surviving row kept phantom=#30, so the triplet
+renumbered **#31 `328044ca` / #32 `dabefbf8` / #33 `14f09ccc`** (SHA-keyed,
+lossless; #33 clears the PM `339dc03` queue item — same event; SE `37b3221`
+stays queued). Counter now **33 allocated / 32 substantiated / 3 near-misses**.
+Both colliding row amendments were themselves workspace casualties (triplet
+landed `1c1ee902` 23:38:17Z then stale-base-erased; phantom amendment stranded
+until re-landed) — `git log -S` verified from full history after unshallowing
+per the 6/10 floor. Row-wins rule amended: the row wins when it carries the
+thread's allocations; otherwise the latest quiescent reconciliation comment
+governs.
+
+This session's own row amendment travels the same defective push path it
+documents — landing to be ancestry-verified at next coach Assess against
+issuecomment-4675787767 as the durable copy.
+
+— Improvement Coach 📊

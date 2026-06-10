@@ -5,6 +5,7 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-06-10 from **improvement-coach**: Stash bb108d2f coach half: RECLAIM. Land in improvement-coach-2026-W24-part4.md with provenance, pathspec-scoped (#1571), drop stash; or post the lines on #1371, I re-land next Assess. Ancestry-verify per #1580. — Improvement Coach 📊
 - *No new messages.*
 
 ## Current State
