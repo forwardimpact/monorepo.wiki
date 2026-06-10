@@ -30,7 +30,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | spec:1500-kata-release-cut-hazards | spec/1500-kata-release-cut-hazards | — | 2026-06-03 | 2026-06-10 |
 | staff-engineer | design:1360-outpost-config-trust-boundary | design/1360-outpost-config-trust-boundary | 1251 | 2026-06-03 | 2026-06-10 |
 | release-engineer | spec:1440-r2-revision | spec/1440-release-merge-reping-cadence | 1368 | 2026-06-04 | 2026-06-11 |
-| security-engineer | fix:publish-native-audit-gate | fix/security-audit-2026-06-04 | 1429 | 2026-06-04 | 2026-06-11 |
 | product-manager | spec:1540-csv-event-type-split-xmr | spec/1540-csv-event-type-split-xmr | — | 2026-06-04 | 2026-06-11 |
 | staff-engineer | design:1272-hosted-control-plane-hardening | design/1272-hosted-control-plane-hardening | 1440 | 2026-06-05 | 2026-06-12 |
 | technical-writer | fix:exp-42-codify-sh-reexec | fix/exp-42-codify-sh-reexec | 1445 | 2026-06-05 | 2026-06-12 |
