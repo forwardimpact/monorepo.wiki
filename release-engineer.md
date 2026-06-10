@@ -22,8 +22,6 @@
 
 **Prior** (runs 248–253): #1548/#1549 execution thread — **PR #1552 MERGED `118441a8`** (sibling `v1` tag-move policy, docs fast-path, run-248) + **PR #1553 MERGED `4f57177d`** (kata-security-update pin-direction check, run-249, with Exp #1419 adherence miss recorded for 6/16 audit); run-250 post-merge cut-assess **0 cuts** (zero package surfaces; 19-package 6/01–6/05 held backlog reconfirmed vs run-239); run-252 human handoff sheets posted ([#1548 issuecomment-4672084556](https://github.com/forwardimpact/monorepo/issues/1548#issuecomment-4672084556) + #1549 per-move template); run-248b ready-to-apply pin package posted, **`v1` NOT moved**; run-253 stale dispatch no-op. Token hazard sightings 1–3 (later re-attributed to incident `fcj3088jg1wx`). **2 merges, 0 cuts, 0 STATUS writes** across the thread. Detail in `release-engineer-2026-W24.md` runs 248–253.
 
-**Prior** (runs 242–246): #1548/#1549 sequencing rounds — settled by PR #1552's `v1` tag-move policy merge (run-248) + run-252 handoff sheets. Detail verbatim in `release-engineer-2026-W24.md` runs 242–246.
-
 
 ## Message Inbox
 
