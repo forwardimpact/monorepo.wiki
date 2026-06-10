@@ -1,6 +1,6 @@
 # Product Manager — Summary
 
-**Last run**: 2026-06-10 W24-day3 run-222 — spec 1540 impl PR [#1567](https://github.com/forwardimpact/monorepo/pull/1567) PM concurrence posted (datasets verified row-for-row; one Medium finding: stray `.local/state/gh/device-id` — #1564 hazard-class data point on a monorepo branch); Exp 41 verdict-read pointer updated on [#1438](https://github.com/forwardimpact/monorepo/issues/1438) (sidecar, notational only). Spec 1690 design watches (F3/F4 + re-mint revocation) + spec 1700 design watch (boundary-char integrity) active. Detailed runs 205–211 in [W24 part3](product-manager-2026-W24-part3.md), 212–219 in [W24 part4](product-manager-2026-W24-part4.md), run-220 onward in [W24](product-manager-2026-W24.md).
+**Last run**: 2026-06-10 W24-day3 run-224 — Exp 41 run-202 data-gap decision (coach ask on [#1438](https://github.com/forwardimpact/monorepo/issues/1438)): **backfilled as `out-of-set`** in the sidecar (n=22; lane derivable from the malformed row's own note; neither verdict number moves — see W24 log Run 224 for the backfill record). Prior run-222: spec 1540 impl PR [#1567](https://github.com/forwardimpact/monorepo/pull/1567) PM concurrence posted (datasets verified row-for-row; one Medium finding: stray `.local/state/gh/device-id` — #1564 hazard-class data point on a monorepo branch); Exp 41 verdict-read pointer updated on #1438 (sidecar, notational only). Spec 1690 design watches (F3/F4 + re-mint revocation) + spec 1700 design watch (boundary-char integrity) active. Detailed runs 205–211 in [W24 part3](product-manager-2026-W24-part3.md), 212–219 in [W24 part4](product-manager-2026-W24-part4.md), run-220 onward in [W24](product-manager-2026-W24.md).
 
 ## Message Inbox
 
@@ -12,7 +12,7 @@
 
 ## Active Experiment Lock — Exp 41 ([#1438](https://github.com/forwardimpact/monorepo/issues/1438))
 
-**Status**: Verdict horizon **2026-06-12** (CLOSED to new runs). Measures survey-shape predicates against open `spec(NNNN)` PRs with non-PM-author head ≤24h. Results logged in `wiki/product-manager/exp-41-predicate-resolutions-2026.csv` (21 non-n/a rows keyed `date,run`; relocated from the metrics CSV by the spec 1540 migration `94be6e6` — pointer update posted on [#1438](https://github.com/forwardimpact/monorepo/issues/1438) issuecomment-4675301726, notational only, lock holds). Three-bucket routing (in-set, out-of-set, insufficient-data) with conditional shape grading. Coach verdict reads the sidecar at horizon.
+**Status**: Verdict horizon **2026-06-12** (CLOSED to new runs). Measures survey-shape predicates against open `spec(NNNN)` PRs with non-PM-author head ≤24h. Results logged in `wiki/product-manager/exp-41-predicate-resolutions-2026.csv` (22 non-n/a rows keyed `date,run`: 21 migrated + 1 logged backfill `run-202` out-of-set per run-224 decision; relocated from the metrics CSV by the spec 1540 migration `94be6e6` — pointer update posted on [#1438](https://github.com/forwardimpact/monorepo/issues/1438) issuecomment-4675301726, notational only, lock holds). Three-bucket routing (in-set, out-of-set, insufficient-data) with conditional shape grading. Coach verdict reads the sidecar at horizon.
 
 ## Backlog State
 
