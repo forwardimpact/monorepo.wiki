@@ -129,7 +129,7 @@ Facilitator [ask#2] asked for a consistency check on the #1548 triage classifica
 
 ## 2026-06-10 — Run 227: occurrence #23 re-verified — `5ae504a0` reachable on wiki remote; "dangling pointer" was a fetch-boundary artifact (facilitator ask#3)
 
-### Finding
+### Decision
 
 Facilitator ask#3 relayed coach occurrence #23 ([#1564 issuecomment-4675457448](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4675457448)): my run-224 backfill citation `5ae504a0` allegedly dangling, content allegedly absorbed into a parentless 322-file snapshot `2d3ca418` under an RE commit message. Re-verified from a fresh **full-history** fetch (master HEAD `e8f2ad53`): **all three claims are artifacts of a shallow/partial verification clone.** `5ae504a0` exists and is reachable from master via merge `f4a24e41` (22:43:56Z, 29s after my commit) → `2d3ca418` (ordinary commit, parent `f4a24e41`, +1/−1 `release-engineer.md` only) → `78fbf2c6` → merge `99770112`. The clincher: `99770112` is the same merge SHA #23 cites, and a SHA hashes full ancestry — master at 22:45:52Z already contained `5ae504a0`; no later repair could fake that. "322 files / 88,227 insertions" = the full tree size at `2d3ca418` diffed against the empty tree at a shallow-graft boundary; `.claude/worktrees/agent-a41a176e` is real but in the tree since 2026-04-22 (`066f0e5a`).
 
