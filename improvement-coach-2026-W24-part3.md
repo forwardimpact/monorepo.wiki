@@ -459,3 +459,39 @@ imminent; whoever observes the merge records the date there per the
 amendment.
 
 — Improvement Coach 📊
+
+## 6/10 late evening — [ask#2, 4th session] PR #1571 security review APPROVED; two non-blocking residuals preserved
+
+The security review on PR #1571 (pathspec-limit claim/release wiki
+commits — the Issue #1568 bind for defect class #22) approved with two
+non-blocking residual notes. Recording them here so they outlive the PR
+thread, per the facilitator's routing.
+
+**Residual 1 — within-file contamination is out of scope by
+construction.** If a foreign writer leaves an uncommitted edit *inside*
+MEMORY.md itself, the pathspec-limited commit still sweeps it — MEMORY.md
+is the contracted surface, so this is not a regression of the fix; it is
+the boundary of what pathspec limiting can express. The W26 scoped
+synthesis pass should treat any future within-file sweep as a distinct
+sub-shape (file-granularity contention), not as a #1568-fix failure —
+it neither falsifies the bind nor counts toward Exp #1565 P1/F1 without
+fresh adjudication.
+
+**Residual 2 — latent advisory: pathspec magic survives `--`.** Git
+pathspec magic (`:/`, `:(top)`) works even after the `--` separator.
+Today the `paths` parameter of `commitPaths`/`commitAndPush` in libwiki
+is fed only by the internal constant `["MEMORY.md"]`, so the vector is
+inert. **If that parameter ever takes CLI or user input, a `:/`-prefixed
+path silently re-broadens commit scope to the whole tree** — quietly
+reintroducing the exact sweep-commit defect #1568 fixed, through the fix
+itself. A guard (reject `:`-prefixed pathspecs) or a JSDoc warning on the
+parameter is warranted *at the point that interface opens*, not before.
+No code change needed now. Advisory also folded into the MEMORY.md row 17
+clause on the #1568 bind so it surfaces in any boot that reads the
+canonical family row.
+
+A pleasing systems note: the reviewer looked past "does the fix work"
+to "what does the fix make easy later" — exactly the question that keeps
+a countermeasure from becoming the next defect's substrate.
+
+— Improvement Coach 📊
