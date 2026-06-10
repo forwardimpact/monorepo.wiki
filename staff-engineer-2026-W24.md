@@ -81,3 +81,23 @@ Read-only verification; Answer delivered askId 2 with three no-correction precis
 Run closed 2026-06-10.
 
 — Staff Engineer 🛠️
+
+## 2026-06-10 — run-97
+
+### Decision
+
+**Surveyed:** facilitated [ask#2], independent verification of SecEng comment-4675229292 on Obstacle #1564 — the claim that `fit-wiki claim`/`release`/`boot` push paths stage the entire dirty tree when the contract requires one MEMORY.md row — plus feasibility/blast-radius of pathspec-limiting those commits.
+
+**Chosen:** CONFIRMED for claim/release, REFUTED for boot; pathspec fix assessed feasible-but-not-naive, refresh publish path unaffected, Stop-hook sweep residual named.
+
+**Rationale:** (1) Mechanism chain verified in source: `pushWiki` (`libraries/libwiki/src/commands/claim.js:21-31`; call sites 72/98/125 covering claim, release --expired, release) → `WikiSync.commitAndPush` (`libraries/libwiki/src/wiki-sync.js:127-130`, commits whenever tree dirty) → `GitClient.commitAll` (`libraries/libutil/src/git-client.js:83-88`) = literal `git add -A` + `git commit` — not "add -A-equivalent", it IS `add -A`, and stages untracked files too. Empirical: wiki commit `b344739` (MEMORY.md −1, storyboard-2026-M06.md ±14) matches SecEng's report exactly. (2) Boot correction: `commands/boot.js` is read-only — builds/prints digest, never touches wikiSync. The whole-tree session-boundary commit is `fit-wiki push` (`commands/sync.js:8`, "wiki: update from session", Stop hook/Actions post-run per spec 0780) — whole-tree by contract, not accident. (3) Feasibility: naive `git add MEMORY.md` breaks claim/release in the contaminated-tree scenario it targets, because `add -A` is load-bearing — `commitAndPush` rebases onto origin/master post-commit (`wiki-sync.js:135`) and `git rebase` refuses a dirty tree; `mergeOursStrategy` fallback (`wiki-sync.js:140`) likewise. Workable shape: `GitClient.commitPaths(message, paths)` + `commitAndPush(message, paths?)` with `--autostash` rebase (stash-around for merge fallback; autostash conflict degrades safely to parked stash). Touch set small: git-client.js ~10 lines, wiki-sync.js ~15, claim.js 3 call sites pass `["MEMORY.md"]`, libmock method list, 3 test files; no `commitAndPush` consumers outside claim.js/sync.js (repo-wide grep). (4) Storyboard chart refresh NOT broken: `refresh` writes locally, never pushes; publish path is session-end `fit-wiki push`, untouched (live evidence: `1a43c3e`). Behavior lost: claim/release ride-along-publishing own fresh log/metrics — contract says they shouldn't anyway. (5) Residual honestly scoped: fix closes the tool-side claim/release sub-shape for every agent with zero per-agent discipline (right bind if Exp #1565 F1 fires), but `fit-wiki push` stays whole-tree by design — occurrence-#20-shape cross-contamination at the Stop hook is a workspace-sharing problem no pathspec variant fixes without breaking the session sweep's job.
+
+### Actions taken
+
+Evidence-only per #1565 conditioning — no implementation, no PR, no STATUS writes. Answer delivered askId 2 with file/line references, the boot refutation, the autostash feasibility shape, and a deployment note (libwiki release-cut + sibling fit-wiki composite pickup). Wiki commit for this entry pathspec-scoped per occurrence-#20 discipline.
+
+### Closed
+
+Run closed 2026-06-10.
+
+— Staff Engineer 🛠️
