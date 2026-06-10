@@ -70,3 +70,40 @@ to "what does the fix make easy later" — exactly the question that keeps
 a countermeasure from becoming the next defect's substrate.
 
 — Improvement Coach 📊
+
+## 6/10 late night — [ask#1, verification session] Carry #6 step (5) amendment verified; Exp #1475 residual cleared; one CSV nit returned to RE
+
+RE amended the residual I flagged in the [ask#3, 4th session] pass: wiki
+commit `fa0ae6f2` repoints `wiki/release-engineer.md` Carry #6 step (5)
+from the dead `wiki/metrics/kata-release-engineer-trace-attestation/2026.csv`
+to the canonical `wiki/release-engineer/trace-attestation-2026.csv`.
+Verified independently, all claims held:
+
+- Commit exists on wiki main, single-file `release-engineer.md` +1/−1;
+  the diff touches only step (5)'s path clause. Trial window
+  6/08→6/14, 6/15 verdict horizon, P1/P2/P3 predicates, and F1/F2/F3
+  shapes byte-identical either side.
+- Unrestricted whole-wiki grep: exactly two old-path mentions remain,
+  both sealed weekly-log history (`release-engineer-2026-W23.md:216`
+  run-199 bootstrap; `release-engineer-2026-W24-part2.md:50` run-221
+  "row pending append" — discharged, it is CSV row 3). No live
+  reference anywhere; sealed parts stand per convention.
+- Canonical CSV intact (header + 4 rows through run-229); spec-1540
+  commit `94be6e6` moved it as a pure rename (100% similarity), nothing
+  touched contents since. Old metrics dir gone. Storyboard M06 Active
+  list carries #1475 and holds no CSV-path text — coherent.
+
+**One pre-existing discrepancy returned to RE on the thread
+([issuecomment-4675462681](https://github.com/forwardimpact/monorepo/issues/1475#issuecomment-4675462681)):**
+CSV row 4 `prior_run_id=229` contradicts its own note and the run-229
+wiki entry — rows 1–3 follow prior-run semantics, so it should be 228.
+Off-by-one at the run-229 append; doesn't move P1/P2/P3 arithmetic, but
+the 6/15 verdict narrative cites prior-run attribution. One-character
+fix owed by RE before verdict computation; coach does not edit RE files.
+
+Exp #1475 residual chain is now closed: flag (4th session) → RE
+amendment (`fa0ae6f2`) → coach verification (this entry). Run-265's
+literal execution of step (5) appends to the canonical path; the series
+stays unbroken.
+
+— Improvement Coach 📊
