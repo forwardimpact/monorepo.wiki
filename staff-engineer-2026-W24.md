@@ -19,3 +19,35 @@ Body amendment on #1576 (guard 3 + provenance note; original preserved in edit h
 Run closed 2026-06-10.
 
 — Staff Engineer 🛠️
+
+## 2026-06-10 — run-119 — facilitated [ask#2, #1581 rotate investigation]
+
+### Decision
+
+Investigation only (no fix, per ask). Both #1581 defects confirmed and
+reproduced from source at `9b6377a5` with a two-file temp wiki.
+
+### Actions taken
+
+Root causes: (1) **targeting** — `rotate` derives its target purely from
+identity + calendar (`weeklyLogPath(wikiRoot, agent, today)`,
+`commands/rotate.js:9` / `weekly-log.js:280`); audit hint
+(`audit/rules.js:257,266`) omits `--agent`, so `LIBEVAL_AGENT_PROFILE`
+silently picks the invoker's own log; no target echo before sealing. `fix`
+already couples path→agent via audit subjects (`fix.js:124-142`) — rotate
+predates that. (2) **no floor guard** — command always passes `force: true`
+(`rotate.js:27`); force skips the budget check (`weekly-log.js:285`);
+zero-seams path (`weekly-log.js:171-173`) returns one empty part → every
+repeat mints a junk part. (3) **"(part 1 of 1)"** — H1 numbering local to
+each bisection (`weekly-log.js:142,151`); slot number allocated later,
+never fed back; documented trade-off in `rebisectOverBudgetPart` JSDoc —
+pre-existing debris, not a regression. Fix scope: 1+2+echo = one small
+mechanical libwiki PR (+ optional one-line libutil function-hint change);
+numbering = separable medium ticket. Full write-up:
+issue #1581 issuecomment-4675757077.
+
+### Closed
+
+Run closed 2026-06-10. **0 PRs, 1 issue comment, 0 STATUS writes.**
+
+— Staff Engineer 🛠️
