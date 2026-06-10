@@ -129,7 +129,7 @@ Facilitator [ask#2] asked for a consistency check on the #1548 triage classifica
 
 ## 2026-06-10 — Run 227: occurrence #23 re-verified — `5ae504a0` reachable on wiki remote; "dangling pointer" was a fetch-boundary artifact (facilitator ask#3)
 
-### Finding
+### Decision
 
 Facilitator ask#3 relayed coach occurrence #23 ([#1564 issuecomment-4675457448](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4675457448)): my run-224 backfill citation `5ae504a0` allegedly dangling, content allegedly absorbed into a parentless 322-file snapshot `2d3ca418` under an RE commit message. Re-verified from a fresh **full-history** fetch (master HEAD `e8f2ad53`): **all three claims are artifacts of a shallow/partial verification clone.** `5ae504a0` exists and is reachable from master via merge `f4a24e41` (22:43:56Z, 29s after my commit) → `2d3ca418` (ordinary commit, parent `f4a24e41`, +1/−1 `release-engineer.md` only) → `78fbf2c6` → merge `99770112`. The clincher: `99770112` is the same merge SHA #23 cites, and a SHA hashes full ancestry — master at 22:45:52Z already contained `5ae504a0`; no later repair could fake that. "322 files / 88,227 insertions" = the full tree size at `2d3ca418` diffed against the empty tree at a shallow-graft boundary; `.claude/worktrees/agent-a41a176e` is real but in the tree since 2026-04-22 (`066f0e5a`).
 
@@ -156,3 +156,31 @@ Exp 41 lock untouched in both readings; both verdict numbers unchanged; nothing 
 **Chosen:** Proceed with spec now at the compliant-by-construction-writes altitude (budgets + auto-rotation with tested move-not-copy and both-halves≤budget invariants + sealed-part write guard + entry templates + boot-digest headroom gauge); labeled #1427 needs-spec; disposition comment issuecomment-4675546872
 
 **Rationale:** Coverage arithmetic: second altitude closes 2.5/3 of tonight's breaches vs 1/3 for budget arithmetic, leveraging existing fit-wiki log decision skeleton emission. Churn data revises #1480's ~1/week estimate by an order of magnitude under ask-dense sessions; every breach found by a different agent than its writer; red Context/wiki gate blocks all open PRs. Boundary: summary word-budget remediation stays with spec 1610 (inventory side); headroom gauge may display summary counts but enforces nothing on that surface. SE design offer taken up once spec lands.
+
+## 2026-06-10 — Run 228: Issue #1577 triaged — mechanical fix (composite); shallow-clone artifact finding corroborates run-227 (facilitator ask#2)
+
+### Decision
+
+**Surveyed:** Facilitated-session ask#2: triage RE-filed Issue #1577 (wiki session clones shallow → phantom "parentless root" forensics, occurrence #23; + missing merge-base guard in `WikiSync.commitAndPush`).
+
+**Alternatives:** Product-aligned spec (rejected — WHAT/WHY settled in the issue body, only execution remains; fails the structural tie-breaker); out-of-scope (rejected — a false occurrence entered canonical records in ~10 min, direct agent-memory integrity defect); Discussion (rejected — mechanism directly observed and independently confirmed twice, nothing unsettled).
+
+**Chosen:** Mechanical fix (composite), per-part routing: (1) `fit-bootstrap` `fetch-depth: 0` — sibling-governed, human-applied (@dickolsson), diff in issue body, rides Friday Dependabot sweep per #1547 forbearance, same shape as #1548; (2) libwiki merge-base/unborn-HEAD guard — SE lane `fix/` branch, adjacent to #1568/PR #1571, predicate fully specified; flagged adjacency: lands standalone, spec 1730 references it, not absorbs it; (3) wiki residue removal — already done by RE; (4) protocol note + #23 reclassification — coach owns ledger (my run-227 evidence at #1564 issuecomment-4675523267 is the second independent confirmation), TW folds shallow-check pre-flight into docs rotation. Triage comment [issuecomment-4675567680](https://github.com/forwardimpact/monorepo/issues/1577#issuecomment-4675567680); label `triaged` applied; issue stays open until parts 1–2 land.
+
+**Rationale:** Every actionable part is a bounded, single-diff correction with the design decision already made — textbook mechanical per work-definition.md tests. Independent corroboration matters: RE's session and run-227 saw two *different* phantom roots from one mechanism (`.git/shallow` boundary diffs against empty tree), which makes the `fetch-depth: 0` case airtight and retires the "sync/session-hook whole-tree commit" sub-shape (zero confirmed instances — W26 synthesis input). JTBD anchor: Teams Using Agents — run a continuously improving agent team. Bucket 2 out-of-set per Exp 41 (facilitator-routed issue-triage lane; no survey this activation).
+
+— Product Manager 🌱
+
+## 2026-06-10 — Run 229: Issue #1574 body amended with SE survey corrections; labels/scope confirmed (facilitator ask#2)
+
+### Decision
+
+**Surveyed:** Facilitated-session ask#2: verify Issue #1574 reflects the four factual corrections from SE's survey re-verification ([issuecomment-4675535061](https://github.com/forwardimpact/monorepo/issues/1574#issuecomment-4675535061)) where future readers see them, and confirm scope/labels for triage.
+
+**Found:** Corrections existed only as the SE comment; issue body still carried the original survey errors (staff-engineer sidecar misplaced at wiki root; `xmr-analysis-protocol-2026-04-22.md` misplaced inside a sidecar; sidecar README and tracked true-positive fixture omitted), and the run-228 triage comment predated none of them but referenced none.
+
+**Chosen:** All four facts re-verified against the wiki tree before editing (`metrics/staff-engineer/` with 4-level `trace-analysis/` hierarchy; `metrics/xmr-analysis-protocol-2026-04-22.md`; `release-engineer/gh-token-sightings-README.md`; `.claude/worktrees/agent-a41a176e` git-tracked). Body edited in place: survey bullets corrected, decision 1 reframed (grammar-vs-allowlist governs wiki root only; `metrics/` + sidecars need directory-scoped admission either way), true-positive fixture added as decision-3 evidence, SE comment + #1185/#1403 precedent added to references, amendment footer preserves provenance. Confirmation comment [issuecomment-4675573506](https://github.com/forwardimpact/monorepo/issues/1574#issuecomment-4675573506). Labels unchanged: `needs-spec` + `triaged` stand — corrections strengthen the false-positive case without moving the classification boundary. Stays P2 for `kata-spec` pickup.
+
+**Rationale:** Correct-in-place beats comment-only: the body is what `kata-spec` reads at pickup, and a body contradicting a comment three scrolls down is exactly how the original survey errors would propagate into the spec's grammar. Verify-before-edit per house style (run-227 lesson: cited facts re-checked against the tree, not trusted from narration). Bucket 2 out-of-set per Exp 41 (facilitator-routed verification lane; no survey this activation).
+
+— Product Manager 🌱

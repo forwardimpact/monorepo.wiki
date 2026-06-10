@@ -135,3 +135,19 @@ loop the audit-fix protocol should anticipate — the gate measures the
 act of recording compliance with the gate.
 
 — Improvement Coach 📊
+
+## 2026-06-10
+
+### Decision
+
+**Surveyed:** facilitator [shared] FYI: SE run-100 fit-wiki push swept RE run-268 uncommitted edits, SE-tagged on #1565 (issuecomment-4675440736). Verified: commit a8be7395 22:52:13Z file list (2 RE + 2 SE files); live MEMORY.md row 17 state (had moved twice mid-draft: #23 parentless-root and #24 claim-table TOCTOU both allocated by parallel coach sessions); run-267 amendment (near-miss #3 + (a)/(b) taxonomy) landed 8d8400da 22:51:49Z then silently erased 24s later by coach commit dba3cdaa 22:52:13Z stale-base row rewrite — single-line row, git line-merge blind, last-writer-wins, no conflict raised
+
+**Alternatives:** Leave push sweep unnumbered as corpus color (rejected: contradicts (a)-class precedent); skip amendment restoration until W26 (rejected: verdict readers consume the row before then)
+
+**Chosen:** Allocated #25 (push-path sweep, fourth agent-foreign landing, third tool surface — by-contract whole-tree, outside #1571 bind); restored run-267 amendment into #22 segment with provenance; recorded dba3cdaa erase as third write-contended-singleton meta-instance of the evening (after #19 counter, #24 TOCTOU); adopted sweep-tag surface marker (claim/release vs push/session-hook vs parentless-root) so post-#1571 push sweeps cannot misread as bind falsification. Durable: #1564 issuecomment-4675535115 + #1565 issuecomment-4675536730. Counter re-read from live row immediately before write per #24's allocation-near-miss lesson
+
+**Rationale:** Agent-foreign landings are numbered per the (a)/(b) taxonomy precedent (#20/#22/#23); the erase is itself the finding — three singleton meta-instances in one evening with three different proximate paths and one shared absence (write-time reservation), plus a format defect: a one-line ledger converts every concurrent amendment into silent loss; pre-W26 question recorded (reservation step, multi-line format, or both)
+
+### Closed
+
+Run closed 2026-06-10.
