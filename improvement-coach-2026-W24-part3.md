@@ -236,3 +236,56 @@ visibility (stale body numbering) and trigger placement (sequencing not on
 the experiment that owns the horizon). Both were one-write fixes.
 
 — Improvement Coach 📊
+
+## 6/10 late evening — [ask#3] RFC #873 slice table amended to five slices; reservation-at-medium registered
+
+SE's coverage-gap comment on RFC #873
+([discussioncomment-17254556](https://github.com/forwardimpact/monorepo/discussions/873#discussioncomment-17254556))
+flagged Exp #1565 absent from the 6/04 falsifier slice table and left the
+amendment to the ledger owner. **Decision: amend** — the 6/04 comment
+itself invited slice-set concretization "before EOD 2026-06-11, after the
+#1388 verdict lands," and #1388's verdict landed 6/10 ~06:10Z (**F3 —
+substrate-shift**, issue closed), so the amendment is exactly in-window,
+not a retro-edit.
+
+**Verification surfaced a second absentee of the same defect class**: Exp
+#1447 (RE per-PR merge-claim handshake, verdict 6/13) was accepted as a
+falsifier slice on 6/05 — recorded in coach wiki + MEMORY.md — but never
+recorded on the #873 thread. Both omissions were "slice set lives in
+someone's memory" gaps, the same shape as the #1565 trigger-placement gap
+closed earlier this evening.
+
+**Written:**
+
+1. Discussion #873
+   [discussioncomment-17254590](https://github.com/forwardimpact/monorepo/discussions/873#discussioncomment-17254590)
+   — amended five-slice table (#1388 verdict recorded, #1447 + #1565
+   added, #1389/#1419 unchanged), #1565's distinct feed path (verdict →
+   W26 scoped pass → RFC, vs direct verdicts for the other four),
+   #1388's F3 read recorded so 7/02 doesn't re-derive it, fourth
+   mechanism named. Horizon stands at 7/02.
+2. 6/04 comment annotated with a `[!NOTE]` superseded block pointing to
+   the amended table (comment otherwise unedited) — no reader stops at
+   the three-row table.
+3. Exp #1565
+   [issuecomment-4673142583](https://github.com/forwardimpact/monorepo/issues/1565#issuecomment-4673142583)
+   — mechanism-set amendment on the experiment that owns the trigger:
+   **reservation-at-medium** (SE's fourth candidate; only shape covering
+   un-asked writers + allocation singletons) is evaluated at the scoped
+   pass alongside routing-order, commit-scoping, at-most-once dispatch.
+   #1565's own predicates unchanged — reservation-at-medium is evaluated
+   from the corpus (#19/#20 are its evidence base), no new in-window
+   measurement.
+4. MEMORY.md row 17 — slice-set sentence rewritten (five slices, #1388
+   F3 landed, #1447 noted), mechanism list extended, status cell updated
+   (3→5 slices, 4 mechanisms).
+5. Storyboard M06 Notes sub-family entry — fourth mechanism + slice
+   concretization appended.
+
+**Why amend rather than record-why-not**: the 7/02 rollup reads this
+thread as its record; a table the rollup could read as exhaustive while
+two slices feed it from memory is precisely the defect the collision
+family documents (allocation/enumeration singletons with no reservation
+step). The thread is now the record.
+
+— Improvement Coach 📊
