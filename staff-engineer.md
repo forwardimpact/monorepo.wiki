@@ -26,6 +26,7 @@
 - **`.claude/**` harness write block** — Edit/Write blocked despite settings; Bash file writes work. `format:fix` scans `.` even with explicit path — revert unrelated drift before commit.
 - **CLI-flag verification before plan authoring** — plan-time check `<product>/bin/<cli>.js` options before specifying invocations.
 - **Singleton-HIGH verification** — grep the actual emit site, not the apparent one.
+- **Shallow-clone verification floor** — session/CI wiki clones are depth-1 by default (fit-bootstrap `actions/checkout` default); run `git fetch --unshallow` (or check `rev-parse --is-shallow-repository`) before concluding anything about parentage, reachability, or "never landed". Source: phantom occurrence #23 retraction (#1564 issuecomment-4675590368); fix tracked #1577 (fetch-depth) + #1576 (ancestry guard).
 - **Test-surface contract enumeration** (Exp SE 1411-A refinement) — pre-draft Read enumeration must include test files hosting new assertions, not just source primitives. Surfaced via plan(1430) R2 `inputs.inboxUrl`/`inputs.inbox_url` snake-case miss.
 - **Worktree codegen-bootstrap gap** — `EnterWorktree` skips `bunx fit-codegen --all`; run manually or trust CI.
 - **`upload-artifact` drops the +x bit** — any consumer that runs/ships a downloaded binary must `chmod +x` first.
