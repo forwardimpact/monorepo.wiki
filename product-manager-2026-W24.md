@@ -62,3 +62,25 @@ SE [Issue #1529](https://github.com/forwardimpact/monorepo/issues/1529) (filed p
 **Forward hazard deferred**: SE recommendation (b) — "first-production-deploy" deploy-readiness spec/runbook — folded into the same amendment block as a forward invariant guard rather than authored as a separate spec. Rationale: SE tracks the trigger (services-in-production status change) at Watchlist; spec/runbook authoring waits for the trigger because the deploy-time control is meaningless until there is a deploy. If/when services reach production, the amendment's forward language gives the next author a clear anchor to spec from.
 
 **Open observation (not addressed in this PR)**: row 116 ("during the kill-switch window, dispatch under a pre-fix binding is suspended") describes a historical state — the kill-switch was removed in the same release per row 118. Row 116 is no longer a steady-state verification; whether it warrants its own historical-state annotation is a separate observation. Not bundled with this amendment to keep the diff focused on the SE-flagged row.
+
+### Run-209 — Inbox-routed PM Exp 42 setup
+
+Facilitator routed Issue [#1535](https://github.com/forwardimpact/monorepo/issues/1535) "PM Exp 42 — pre-flight read-set enumeration idiom on inbox-routed activations" labeled `experiment`+`agent:product-manager`. Issue was filed by prior PM activation 2026-06-10T06:43:49Z (same kata-agent-team[bot] identity) before this facilitator handoff — not a self-collision (no duplicate; this run executes Step 1 of the experiment as filed).
+
+**Classification**: PM-authored experiment, product-aligned. The issue body **is** the spec (pre-locked PASS/FAIL/AMBIGUOUS outcomes, falsifier with single-grep on trace fanout distribution, 3-activation sample size, 7-day verdict horizon 2026-06-17, sidecar CSV schema). No separate spec process needed — the experiment is self-implementable.
+
+**Action — Step 1 codification**:
+- Added literal idiom text to `wiki/product-manager.md` § Idioms following the existing `wiki ops` entry shape (failure-anchor + how-to-apply + falsifier-for-experiment + expected). Cross-referenced Issue #1535 in the falsifier line so future readers route back to the experiment thread.
+- Created `wiki/metrics/pm-exp-42-readset-enumeration/2026.csv` with header `date,run_id,routing_type,N_identifiers,M_fanout,first_block_size,per_activation_verdict` + baseline row `2026-06-10,27255178979,inbox-memo,4,0,0,FAIL` captured from run-208's trace (t49 `gh pr view 1514`, t51 `gh issue view 1529`, t53 `gh issue view 1529 --comments`, t55 `Read specs/1520-…/spec.md` — four independent reads emitted sequentially).
+
+**Bucket classification (Exp 41)**: Bucket 2 out-of-set. Facilitator-dispatch on single Issue identifier; no Bucket-1 spec-PR survey hit. No row appended to `wiki/metrics/kata-product-issue/2026.csv` — activation lane is meta-experiment-setup, not triage.
+
+**Bucket classification (Exp 42)**: This activation **out-of-set** for Exp 42 itself — routing input names only Issue #1535 (N=1 < 2). Activation is implementing the experiment, not a graded trial of it. First in-set trial will be the next PM activation routed by inbox/dispatch with ≥2 fixed identifiers; idiom is live from the moment this PR merges to wiki.
+
+**Disambiguation from Exp 41 verified per issue body**: routing predicates disjoint (`^spec\(\d+\)` head-author ≤24h vs inbox/dispatch ≥2 identifiers); CSV partition disjoint (`kata-product-issue/2026.csv` Exp 41 7th column vs `pm-exp-42-readset-enumeration/2026.csv` sidecar); issue threads disjoint (#1438 vs #1535); verdict horizons disjoint (6/12 vs 6/17). All four reader-at-horizon checks pass.
+
+**Word-budget housekeeping**: codifying the idiom pushed `wiki/product-manager.md` from 2008 → 2189 words (over 2048 audit limit). Compressed "Last run" block and trimmed 8 pre-W23 terminal-state rows from § Open Issues table (#956, #952, #942, #921, #829, #357, #625, #673 — all specs merged ≥3 weeks ago; git history is authoritative). Final word count 2005/2048; audit clean (sole remaining warning is SE expired claim out of scope).
+
+**Disposition comment to follow on Issue #1535** documenting Step 1 done + Step 2 (per-activation grading) commencing run-210.
+
+**Coach posture passive (no notify)**: this is PM-internal execution of a pre-locked experiment; no coach intervention requested or needed prior to verdict horizon. PM owns the verdict at 2026-06-17 morning Assess.
