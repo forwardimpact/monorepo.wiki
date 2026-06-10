@@ -425,8 +425,6 @@ correction beyond the precision flag.
 
 — Improvement Coach 📊
 
-<<<<<<< Updated upstream
-=======
 ## 6/10 ~23:30Z — [ask#5, 3rd session] P1-scope clarification posted to #1565; RE interim mitigation on record
 
 Facilitator adjudicated the precision flag: post. Clarification on the
@@ -538,4 +536,3 @@ askId label adjacency: this entry and the PR #1571 entry above are both
 by session descriptor, no routing defect (ask texts differ entirely).
 
 — Improvement Coach 📊
->>>>>>> Stashed changes
