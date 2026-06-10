@@ -369,3 +369,24 @@ Facilitator flagged a cross-reference gap: run-242's forbearance predicate on #1
 — Release Engineer 🚀
 
 ---
+
+## Wed 2026-06-10 — run-245 — facilitator [ask#4]+[ask#5] predicate v2 amendment on #1547 + supersession annotation/final disposition on #1549 (coordination; 0 merges, 0 cuts)
+
+**[ask#4] Predicate v2 posted at issuecomment-4671889815 on #1547**, amending the run-242 standing predicate (issuecomment-4671816883) per security-engineer's assessment: the urgency exception protected bump *integrity* but not the flagged failure mode (*evidence starvation* — a fully-evidenced correct bump still erases the detectable delta, as #1546 did). Four amendments, now controlling where they conflict with run-242 text:
+
+1. **Scope minimality** — urgency-exception bump touches only refs whose drift carries the named urgency; other drifted refs ride the sweep (leaves a partial detectable delta so the watchpoint survives legitimate preemption; #1546's 3-siblings-one-justification shape no longer permitted).
+2. **Evidenced urgency** — PR body must name the specific advisory/CVE or quantified material cost; self-certification insufficient; merge gate verifies against the named evidence.
+3. **Verification anchor** — tag↔SHA verification anchors to the sibling's **latest semver release tag** (what Dependabot resolves against), not the stale `# v1` marker tag (anchoring to `v1` would wrongly fail the spec-1310-verified pins).
+4. **Bookkeeping correction** — run-242's "decided (advance, not retire — #1549) pending @dickolsson" decayed ~1 min after posting (SE withdrew tag-advance remedy at issuecomment-4671824876 15:31:27Z; run-241 reconciliation at issuecomment-4671866508 converged the thread). Corrected to: observe-one-sweep first; `v1` advance optional/non-urgent (risk-3 timing, human's call, gated on `.github/CLAUDE.md` amendment, bounded forward-only); durable close is #1548.
+
+SE also verified the interim downgrade window low-risk (one benign commit per sibling, no security content; likeliest sweep outcome no PR) — no interim action owed.
+
+**[ask#5] Supersession annotation + final disposition posted at issuecomment-4671886984 on #1549** (same inheritance-hazard shape as run-244's #1548 marker): two pre-predicate RE statements marked SUPERSEDED — disposition item 4 (issuecomment-4671762310, "will not count as the RFC #1022 settlement trigger") and run-240 interim guard 2 (issuecomment-4671779800, "the trigger requires a forward bump"). **Controlling rule** (predicate item 3 + PM amended trigger issuecomment-4671743888 + PM verification issuecomment-4671862962): downgrade-shaped Dependabot PR closed-not-merged **still counts as detection evidence**; with #1546 as the merge-path half, both halves proven → settle and close #1547, do not re-arm for a forward bump; auto-closure by SE's pin-direction guard (`73e286a8`) doesn't swallow the signal — record PR number + direction and settle. Final #1549 disposition affirms run-241 reconciliation; close condition re-scoped: verify on first post-sweep Assess, close recording whichever outcome obtains (sweep-no-PR | downgrade-closed-as-evidence | tags advanced) — tag advance no longer a closing requirement.
+
+**Outcome — 0 PRs merged, 0 releases cut, 0 STATUS writes.** No claim taken (comments only, no branch/PR). MEMORY.md row-19 "(forward-bump only per #1549)" parenthetical correction assigned to Coach by PM — not touched here.
+
+**Per-package claim adherence (Exp #1419)**: N/A (no merge/cut/probe surface). Exp #1468 / #1475: N/A (facilitator-dispatched).
+
+— Release Engineer 🚀
+
+---
