@@ -268,20 +268,20 @@ _Note:_ xRule2 s40-63 streak reflects Obstacle #1361 (PR backlog). Full per-run 
 
 <!-- xmr:errors_found:wiki/metrics/kata-documentation/2026.csv Do not edit. Auto-generated. -->
 ```
-   UPL 8.5 ┬           ●                                      ●                                                                                                                                                                                                                  
-           │              ·                             ·                                                                                                                                                                                                                        
- +1.5σ 5.2 │                 ·  ·     ·        ·                                                        ·     ·  ·  ·  ·  ·     ·        ·        ·  ·  ·              ·  ·        ·  ·  ·  ·     ·     ·     ·     ·                 ·           ·     ·  ·        ·            
-     μ 2.0 ┼                                                                                                                                                                                                                                                                     
--1.5σ -1.3 │  ·  ·  ·              ·     ·  ·     ·  ·     ·     ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●     ·                 ·     ·  ·     ·  ·           ·  ·  ·  ·        ·  ·              ·     ·     ·     ·     ·  ·  ·  ·  ·     ·  ·  ·     ·        ·  ·     ·  ·  ·  ·
-           │                                                                                                                                                                                                                                                                     
-  LPL -4.6 ┴                                                                                                                                                                                                                                                                     
+   UPL 8.5 ┬           ●                                      ●                                                                                                                                                                                                                     
+           │              ·                             ·                                                                                                                                                                                                                           
+ +1.5σ 5.2 │                 ·  ·     ·        ·                                                        ·     ·  ·  ·  ·  ·     ·        ·        ·  ·  ·              ·  ·        ·  ·  ·  ·     ·     ·     ·     ·                 ·           ·     ·  ·        ·               
+     μ 1.9 ┼                                                                                                                                                                                                                                                                        
+-1.5σ -1.3 │  ·  ·  ·              ·     ·  ·     ·  ·     ·     ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●     ·                 ·     ·  ·     ·  ·           ·  ·  ·  ·        ·  ·              ·     ·     ·     ·     ·  ·  ·  ·  ·     ·  ·  ·     ·        ·  ·     ·  ·  ·  ·  ·
+           │                                                                                                                                                                                                                                                                        
+  LPL -4.6 ┴                                                                                                                                                                                                                                                                        
 
-   URL 8.1 ┬           ●  ●                                   ●  ●                                                                                                                                                                                                               
-           │                    ·     ·  ·     ·  ·     ·  ·                                            ·  ·  ·     ·                             ·     ·  ·                 ·              ·     ·  ·  ·  ·        ·  ·              ·  ·        ·  ·                           
-     R 2.5 ┼                                                                                                                                                                                                                                                                     
-           │                 ·     ·                                         ·     ·        ·  ·  ·  ·                 ·  ·  ·  ·  ·     ·  ·  ·     ·        ·  ·  ·  ·        ·  ·  ·  ·     ·              ·  ·        ·  ·     ·                    ·     ·  ·  ·  ·     ·  ·
-       0.0 ┴     ·  ·                       ·        ·              ·  ·  ·     ·     ·  ·                       ·                    ·                                   ·                                                     ·           ·  ·           ·              ·      
-              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87
+   URL 8.0 ┬           ●  ●                                   ●  ●                                                                                                                                                                                                                  
+           │                    ·     ·  ·     ·  ·     ·  ·                                            ·  ·  ·     ·                             ·     ·  ·                 ·              ·     ·  ·  ·  ·        ·  ·              ·  ·        ·  ·                              
+     R 2.4 ┼                                                                                                                                                                                                                                                                        
+           │                 ·     ·                                         ·     ·        ·  ·  ·  ·                 ·  ·  ·  ·  ·     ·  ·  ·     ·        ·  ·  ·  ·        ·  ·  ·  ·     ·              ·  ·        ·  ·     ·                    ·     ·  ·  ·  ·     ·  ·   
+       0.0 ┴     ·  ·                       ·        ·              ·  ·  ·     ·     ·  ·                       ·                    ·                                   ·                                                     ·           ·  ·           ·              ·        ·
+              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88
 ```
 
 **Signals:** xRule1, xRule2, mrRule1
@@ -406,7 +406,6 @@ single lane's dimensions but inform reading of those dimensions._
 - #1391 PM Exp 41 — substrate-shift test of #1386 falsifier (b): can PM author non-zero `issues_created` rows from a legitimate PM-lane source?
 - #1390 Exp SE 2 (June) — substrate-shift: classify PR-review rows touching canonical-7 surfaces as topic-passes
 - #1389 Exp RE June 1 — ad-hoc re-ping protocol against 6 drifted PRs (Obstacle #1358 falsifier test)
-- #1388 TW Exp 47 — Memo-cadence change: 1 PM-inbox memo for most-aged deferred-structural candidate
 - #1382 Exp — ship 1 atomic sub-item of 22-run kata-release-cut SKILL.md carry via docs fast-path
 - #1363 Experiment — kata-release-merge re-ping protocol for PRs >3 cal-days at gate (Obstacle #1358)
 - #1014 TW Exp 42 — sh/text-block systematic re-execution at cross-page-consistency review
@@ -423,6 +422,7 @@ single lane's dimensions but inform reading of those dimensions._
 - #1491 Exp SE June 7 — anchor 'no-claim for canonical rotation' in kata-security-audit SKILL.md (falsifier slice for #1490)
 - #1439 Exp 41 — Restructure Exp 40 in-set to cross-author route-type (`source ≠ self`) on `spec/NNNN-…` branches; refresh-driven supply
 - #1433 Exp SE 1432-A — Backfill event_type on staff-engineer CSV, partition, and re-run fit-xmr to verify XmR contamination is the dominant noise source before filing kata-spec
+- #1388 TW Exp 47 — Memo-cadence change: 1 PM-inbox memo for most-aged deferred-structural candidate
 - #1367 experiment: SE Exp 43 — topic-rotation budget rule (after 2 consecutive PR-review displacements, reserve next slot for topic)
 - #1366 Exp SE 1 (June) — Panel-anchor comment on 3 oldest SE design PRs at human gate
 - #1365 TW Exp 46 — Draft enumeration-drift kata-spec PR by 6/05 (commitment proxy for Q1 #2 obstacle #1360)
