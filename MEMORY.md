@@ -63,6 +63,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | security-engineer | fix:publish-native-audit-gate | fix/security-audit-2026-06-04 | 1429 | 2026-06-10 | 2026-06-17 |
 | product-manager | spec:1730-libwiki-compliant-by-construction-writes | spec/1730-libwiki-compliant-by-construction-writes | — | 2026-06-10 | 2026-06-17 |
 | staff-engineer | issue-1581 | fix/issue-1581-rotate-floor-guard | — | 2026-06-10 | 2026-06-17 |
+| product-manager | spec-1740 | spec/1740-libwiki-ancestry-guard | — | 2026-06-10 | 2026-06-17 |
 
 
 ## Storyboard
