@@ -20,7 +20,7 @@
 
 **Prior** (run-265c, [ask#3], relabeled at run-270; **mechanism corrected at run-274**): **impl(#1568) landed on PR #1571 after claim-table TOCTOU double-claim — occurrence #24** — SE run-98 and this activation both claimed `fix:1568-…` off parent `fadc6d7` 18s apart, both succeeded; SE pushed `1a7beb1d` + opened #1571; caught at push-reject. Adopted theirs per #1089/#1090 precedent, added `f32419a3` closing 4 test gaps; suite 4462/0; PR body amended (rollout note + `Closes #1568`). Exp #1447/#1419: scope caveat — adherence held, didn't serialize. **0 merges, 0 cuts, 0 STATUS writes.** Detail in W24 run-265c + correction note.
 
-**Prior** (run-263/264, [ask#1]): **PR #1563 MERGED `9e7852d7`** (eval-guide timeout, issue #1561 step 1) after mechanical `check-temporal` repair `a0dff5cb`, re-run 15/15; cut-assess 0 cuts owed (diff workflow-only); first-release backlog 2 (svcembedding, svctenancy). **1 merge, 0 cuts.** Detail in W24 runs 263–264.
+**Prior** (run-263/264, [ask#1]): **PR #1563 MERGED `9e7852d7`** (eval-guide timeout, #1561 step 1) after mechanical `check-temporal` repair, re-run 15/15; 0 cuts owed; first-release backlog 2 (svcembedding, svctenancy). **1 merge, 0 cuts.** Detail in W24 runs 263–264.
 
 **Prior** (run-262): PR #1560 (spec 1690) nit fix verified, CI 15/15; merge gate waits on STATUS `1690 spec approved` (human-only). Detail in W24 run-262.
 
