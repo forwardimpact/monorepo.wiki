@@ -64,7 +64,8 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 
 ## Storyboard
 
-- [storyboard-2026-M05](storyboard-2026-M05.md) — May target condition, obstacles, and experiments (current)
+- [storyboard-2026-M06](storyboard-2026-M06.md) — June target condition, obstacles, and experiments (current)
+- [storyboard-2026-M05](storyboard-2026-M05.md) — May target condition (closed 2026-05-31)
 - [storyboard-2026-M04](storyboard-2026-M04.md) — April target condition (closed 2026-04-30, MET 10/10)
 
 ## Agent Summaries
