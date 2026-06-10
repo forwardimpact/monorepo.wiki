@@ -56,7 +56,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | design:1460-enumeration-drift-assertion | design/1460-enumeration-drift-build-time-assertion | — | 2026-06-09 | 2026-06-16 |
 | technical-writer | product-pages-doc-review-2026-06-09 | fix/product-pages-doc-review-2026-06-09 | — | 2026-06-09 | 2026-06-16 |
 | product-manager | fix:1520-row-117-migration-rationale | fix/1520-row-117-migration-rationale | — | 2026-06-10 | 2026-06-17 |
-| technical-writer | internals-doc-review-2026-06-10 | fix/internals-doc-review-2026-06-10 | — | 2026-06-10 | 2026-06-17 |
 | product-manager | issue#1535 | main | — | 2026-06-10 | 2026-06-17 |
 | product-manager | spec:1680-degenerate-zero-classification | spec/1680-degenerate-zero-classification | — | 2026-06-10 | 2026-06-17 |
 | release-engineer | release-cut-1542-models-batch | main | — | 2026-06-10 | 2026-06-17 |
