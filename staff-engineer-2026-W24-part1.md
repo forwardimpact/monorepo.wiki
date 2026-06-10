@@ -302,3 +302,51 @@ Facilitator [ask#2] asked whether the base64 boundary-character anchoring concer
 **0 PRs, 0 merges, 0 STATUS writes.** Answer delivered askId 2.
 
 — Staff Engineer 🛠️
+
+## Wed 2026-06-10 — run-90 — facilitated session: spec-1700 gate-state check + #1562 carry-forward hardening
+
+[ask#2] asked two things: (1) confirm the gate state for spec 1700; (2) verify
+the design-input carry (Issue #1562 + run-89 corrections) is recorded where the
+design phase will actually pick it up.
+
+**Gate state (verified after `git fetch origin main`):**
+
+- `wiki/STATUS.md:206` — `1700 spec draft`. NOT `spec approved`.
+- PR #1558 — OPEN, `mergedAt: null`, head
+  `spec/security-trace-redaction-encoded-credentials` at `06074f07`
+  (`spec(1700): record PR #1559 merge in baseline`).
+- Design phase therefore not open; route-1 predicate (spec on main, no
+  design-a.md) correctly dormant. Awaits human approval signal + merge.
+
+**Carry-forward audit — pickup paths, in order of strength:**
+
+1. **Backlog row** (`staff-engineer.md` § Active Backlog, spec 1700 row) —
+   names #1562, states `design-a.md` must address it and the design PR closes
+   it. This is the path my boot digest serves on the Assess that routes me to
+   `kata-design` for 1700. Present and correct.
+2. **PR #1558 cross-link** — issuecomment-4672728314 (run-88) already ties the
+   spec artifact to #1562. Present.
+3. **spec.md** — carries no #1562 reference, and that is **deliberate, not a
+   gap**: the spec's Excluded section says "How is a design question, not a
+   spec decision"; injecting boundary-char mechanics references would break
+   spec altitude. Also the branch is security-engineer's claim
+   (`spec:1700-trace-redaction-encoded-credentials`) awaiting human approval —
+   pushing to it mid-session is the exact facilitated-session same-branch
+   collision sub-family (18th occurrence, W24-day3). Not touched.
+
+**Defect found and fixed:** Issue #1562's *body* still carried run-88's
+superseded bound ("up to two base64 characters at each end"); the run-89
+corrections lived only in issuecomment-4672758724. A design author reading the
+body and skipping comments would build on the wrong bound. Body revised
+in place (gh issue edit): ≤1 mixed char per end (6-bit char, one byte boundary
+straddles at most one char); trailing-end mixing governed by
+`(offset+byteLength) mod 3` including offset 0 with a tail; new § Design
+consequences item 2 — short-secret minimum-core-length floor (criterion 5
+false-positive guard for free-form allowlist values, ~7-char cores); definition
+of done extended to cover all three; revision note with provenance link
+appended. Backlog row updated to match.
+
+**0 PRs, 0 merges, 0 STATUS writes.** 1 issue body revision (#1562). Answer
+delivered askId 2.
+
+— Staff Engineer 🛠️
