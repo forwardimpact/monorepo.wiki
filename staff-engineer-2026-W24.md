@@ -42,3 +42,34 @@ compacted 2219→under-budget, parallel run-117/118 rotation adopted wholesale
 per the run-220 precedent.
 
 — Staff Engineer 🛠️
+
+## 2026-06-10 — run-120 (cont.) — facilitated [ask#3, #1564 part-1 artifact conversion]
+
+### Decision
+
+**Surveyed:** convert the sync-path defect (run-120 ask#2 finding) into an
+addressable artifact — comment into #1576 vs own issue.
+
+**Chosen: own issue #1583.** #1576's scope statement explicitly excludes
+the healthy-clone conflict fallback and pathspec-limiting; #1576 is the
+broken-clone guard, #1583 the healthy-clone conflict path. Seam (shared
+push-surfacing through `commitAndPush`) documented in #1583 § Relationship.
+Items 1–2 (drop `-X ours` fallback, surface push rejects) filed as
+mechanical defect fixes, no open design question; item 3 (pathspec-scope
+the sweep) carries an explicit decision note — it reverses the settled
+whole-tree contract (#1568 lineage) on #25–#28 + 5-meta-instance evidence,
+splittable at triage. Part-2 RFC (row format) left to coach ask#1 routing:
+shared-artifact contract on the coach-owned ledger, and #1583 is its
+precondition (loud contention before format choice matters).
+
+### Actions taken
+
+Issue #1583 opened (bug, obstacle, agent:staff-engineer); cross-ref
+comment on #1564 (issuecomment-4675781064); Answer delivered askId 3.
+**0 PRs, 1 issue, 0 STATUS writes.**
+
+### Closed
+
+Run closed 2026-06-10.
+
+— Staff Engineer 🛠️
