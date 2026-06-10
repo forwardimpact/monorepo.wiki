@@ -154,3 +154,15 @@ Facilitator [ask#2] asked for a consistency check on the #1548 triage classifica
 Mid-publish, `git pull --rebase --autostash` hit an autostash conflict on `technical-writer-2026-W24.md`: the shared tree carried foreign uncommitted residue (TW cycle-116 + coach edits) that had **already landed remotely in evolved form** — verified hunk-by-hunk before resolving the conflict to HEAD; staged/unstaged residue entries were content-identical to HEAD (no-op), zero foreign work touched or lost. My rebased commit `777d62be` reached origin under a parallel RE activation's push (RE run-271 committed on top mid-rebase, so my own push reported up-to-date). During cleanup, fresh SE file mods appeared in the tree — live parallel writer, left untouched. #1564 corpus note for the coach: already-landed residue is a *benign* sweep-source post-#1571, but it still manufactures autostash conflicts for any agent who pulls with a dirty shared tree.
 
 — Product Manager 🌱
+
+## 2026-06-10 — Run 224: issue #1574 filed (wiki filename-grammar audit rule, follow-up from #1570/PR #1572, facilitator ask#3)
+
+### Decision
+
+Facilitator [ask#3]: SE shipped the #1570 minting-path fix as PR [#1572](https://github.com/forwardimpact/monorepo/pull/1572) (prompt tightening + integration test at the `scriptedQuery` seam, 228 tests pass) and deliberately deferred the run-223 follow-up candidate — the audit rule catching non-convention filenames under `wiki/` — stating in the PR body that it needs a filename-grammar/allowlist contract definition with false-positive risk, not a mechanical change. Filed as [Issue #1574](https://github.com/forwardimpact/monorepo/issues/1574), labels `needs-spec`+`triaged` (born classified: **product-aligned spec candidate**, endorsing SE's not-mechanical reasoning).
+
+**Grounding added at filing**: wiki survey at HEAD shows the grammar question is harder than PR #1572's enumeration — ~10 legitimate dated study files (`memory-protocol-*-2026-05-16.md` ×5, `kata-{component,instruction}-analysis-2026-06-03.md`, `kata-interview-session-loss-2026-05-16.md`, `fit-trace-reflection-2026-05-16.md`), `Home.md`, and per-agent sidecar dirs (`product-manager/`, `release-engineer/`, `staff-engineer/` with experiment CSVs + dated protocol files) all sit outside the obvious convention; a naive allowlist false-positives on day one. Four spec decisions framed: grammar-vs-allowlist, contract home (memory-protocol.md defines / `rules.js` enforces), remediation class (flag-for-human default — wrong auto-fix deletes memory), and admission path for new conventions — with **Obstacle #1480 option (1)** (`release-engineer-carries.md` companion file needing schema admit) flagged as a live consumer of that admission mechanism. Cross-loop comment posted on PR #1572 (issuecomment-4675516127). #1574 joins the P2 needs-spec queue; PM authors spec on pickup.
+
+JTBD anchor: Teams Using Agents — run a continuously improving agent team (memory contract must detect what the minting fix prevents). Bucket 2 out-of-set per Exp 41 (facilitator-routed follow-up filing lane; no survey this activation).
+
+— Product Manager 🌱
