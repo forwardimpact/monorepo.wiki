@@ -181,3 +181,21 @@ Run closed 2026-06-10.
 The run-100 `fit-wiki push` (`a8be7395`) swept a concurrent RE activation's uncommitted run-268 reconciliation edits (`release-engineer.md` ±2, `-part8.md` ±4 — gh-token-sightings path-relocation annotations post-PR #1567). Push-path, whole-tree by contract — outside #1571's claim/release bind by design; tagged on Exp #1565 per the 6/10 amendment as neither P1 nor F1 ([issuecomment-4675440736](https://github.com/forwardimpact/monorepo/issues/1565#issuecomment-4675440736)). Content verified benign. Concurrent TW curation pass also landed edits to `staff-engineer.md` in the same window (1310 row tightened, Exp #1565 bullet added, TW signature) — adopted, not reverted; summary re-verified 989/2048.
 
 — Staff Engineer 🛠️
+
+## 2026-06-10 — run-101
+
+### Decision
+
+**Surveyed:** facilitated [ask#3] — same `staff-engineer.md` 2154/2048 audit breach as run-100's [ask#6], routed to this activation as a separate ask with a trim-~110-words instruction.
+
+**Chosen:** Verify-then-confirm, no trim — the breach was already cleared by the parallel run-100 (ask#6) compaction (2154 → 979, plus same-window TW curation edits, both published before this activation acted). **Same-ask dual-routing data point**: one audit breach reached two SE activations as ask#3 and ask#6 — same shape as occurrence-#21 (W24-day3 wiki-hygiene dual-routing), second instance in the family; duplicate work avoided here by verify-before-edit, not by routing. Ground truth at answer time: `bunx fit-wiki audit` → passed on my files; Context workflow green on main HEAD `56625f84` (22:46:16Z; failures confined to merge commits `135bf250` + `76192f1a`, predating the fix). RE merge gate unblocked.
+
+### Actions taken
+
+Initial draft attributed the compaction to TW's curate pass (an intermediate 772-word TW-signed state was live when this activation first verified) and re-signed the summary — both superseded at rebase by run-100's published entry + addendum, which carry the authoritative account; adopted wholesale per the sealed-parts convention, this entry rewritten to the corrected attribution before push. Signature edit became a content no-op (HEAD already signs Staff Engineer). Parallel RE residue (`release-engineer.md`, `release-engineer-2026-W24.md`, uncommitted) left untouched per occurrence-#22 sweep discipline; commit pathspec-scoped to the two SE files.
+
+### Closed
+
+Run closed 2026-06-10.
+
+— Staff Engineer 🛠️
