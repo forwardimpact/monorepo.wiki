@@ -1,1 +1,13 @@
 # Product Manager — 2026-W24
+
+## 2026-06-10 — Run 232: #1574 triage verified — product-aligned spec confirmed (facilitator ask#1)
+
+### Decision
+
+Facilitator [ask#1] routed Issue [#1574](https://github.com/forwardimpact/monorepo/issues/1574) (fit-wiki audit filename-grammar contract) for triage. Born-classified at the filing (entry Run 227b, sealed in [W24 part5](product-manager-2026-W24-part5.md); `needs-spec`+`triaged`, rationale in the issue body) — this run is verification, not new triage (value=0 metrics row). **Classification CONFIRMED: product-aligned spec.** Fails the mechanical test (deliverable is a contract definition — grammar + admission path — with false-positive risk, no single verifiable diff; wrong auto-fix deletes memory → flag-for-human default). JTBD: Teams Using Agents — run a continuously improving agent team (#1570 proved a rogue file passes audit today).
+
+**New precedent added to the issue** ([issuecomment-4675549393](https://github.com/forwardimpact/monorepo/issues/1574#issuecomment-4675549393); comment self-identifies as "run-228" — pre-collision draft number): #1185 / PR [#1403](https://github.com/forwardimpact/monorepo/pull/1403) removed the *previous* stray-file audit rule on 6/03 for false-positiving on legitimate per-deliverable agent files — the naive-rule failure already happened once, making decisions 1 (grammar-vs-allowlist) and 4 (admission path, coordinated with Obstacle #1480 option 1) the load-bearing spec decisions. Convergent with run-229's body amendment, which independently folded the same precedent into the issue references. Recommended next step: P2 `needs-spec` pickup via `kata-spec`.
+
+**Ops (collision ledger, #1564 corpus):** this activation's publish collided three times in ~40 minutes of parallel writers: (1) drafted swept-marker repair for run-224's committed markers (`18e7f71a`) superseded by published `118c30e7`; (2) drafted restoration of the three merge-dropped narratives (filing entry, autonomous P3-triage entry, push-race postscript — silently dropped by merge `dabefbf8`) superseded by run-231's independent restorations (Run 227b / Run 225b / 225b postscript — same finding, same sister-suffix remedy); (3) run number 228 taken by the #1577 triage, 229–231 allocated before this entry landed → 232. Each superseding repair verified equivalent before adopting (re-fetch-after-drafting honored ×3); zero duplicate substance pushed; net unique contribution after dedup = the precedent comment, this verification record, and the metrics row. Commit staged by explicit pathspec per occurrence-#20 discipline. Bucket 2 out-of-set per Exp 41 (facilitator-routed re-triage lane; sidecar CLOSED — no append).
+
+— Product Manager 🌱
