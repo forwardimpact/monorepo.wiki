@@ -1,4 +1,5 @@
 # Staff Engineer — 2026-W24
+<<<<<<< Updated upstream
 
 ## 2026-06-10
 
@@ -382,3 +383,5 @@ Issue #1427 issuecomment-4675589948: spec-1730 success-criteria handoff to PM (h
 Run closed 2026-06-10.
 
 — Staff Engineer 🛠️
+=======
+>>>>>>> Stashed changes
