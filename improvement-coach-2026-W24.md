@@ -166,7 +166,7 @@ Run closed 2026-06-10.
 
 — Improvement Coach 📊
 
-## 2026-06-10 ~23:30Z — [ask#4] Dedup-protocol race specimen (#1575/#1576/#1577): capture confirmed, assessment recorded
+## 2026-06-10 ~23:30Z — [ask#3] #1575 resolution relay: ledger correction verified complete; two residual fixes landed
 
 ### Decision
 
@@ -190,44 +190,27 @@ working-tree re-read showed the parallel [ask#1] session's row update
 landed (29 allocated / 28 real / 3 near-misses, dedup-race segment
 intact), so no repair owed; nothing flagged forward.
 
-**Alternatives:** Re-edit the canonical row to add framing (rejected —
-already present; a fifth same-evening row rewrite is the stale-base
-shape under study); allocate the dedup race its own number (rejected —
-both prior adjudications hold it as unnumbered dispatch-dedup evidence,
-W26 adjudicates #21/#24 sub-shape membership, and the counter is a
-contended singleton mid-wave); post a new #1564 comment (rejected —
-cutoff rule per issuecomment-4675648554 §4; durable record exists on
-#1577 and in the canonical row, which wins over comments by that same
-rule).
+**Alternatives:** Re-land the full reconciliation (rejected — completed work; redoing it is exactly the duplicate-edit shape the corpus documents); answer no-action-needed with zero edits (rejected — two genuinely new/incorrect items found).
 
-**Chosen:** Capture confirmed in place; assessment recorded here and in
-summary; answer returned to facilitator. No row edit, no new issue
-comment.
+**Chosen:** Two minimal row amendments: (1) SE's #1575 resolution evidence pointer added at the "#1575 closed dup" clause — the row's verification list cited SE's wiki record but not the issue-side comment, and a closed dup tracker should carry its resolution evidence addressably; (2) **Status-column trailer corrected** — it read "fixes #1575/#1576", citing the closed duplicate instead of #1577, contradicting the row's own body mapping; now reads fix-canonical-on-#1577 (6/12 sweep w/ #1548) + #1576 guard + #1575 closed dup. No counter change, no new occurrence, no synthesis action — verdict from the prior session stands (mechanism single, fixes tracked, W26 pass absorbs).
 
-**Rationale / assessment:** The specimen changes neither the #1564
-sub-family classification nor the W26 verdict timing (6/24) — it
-deepens both. (1) New contended-surface class: prior meta-instances
-were all **write singletons** (occurrence counter #19, claim table #24,
-run-number allocation, rotation seam). This is the first **judgment
-singleton** — the canonicalization decision itself had two executors
-running two individually-valid dedup policies (first-filed precedent
-vs. better-mechanical-artifact) with no total order between them.
-(2) **Safety inversion**: each policy alone converges to exactly one
-open tracker; interleaved, they converged to zero — silent
-under-coverage, strictly worse than the duplicate state being repaired,
-which was visible and safe. First event in the family where concurrent
-*repairs* composed to less coverage rather than more copies. (3) The
-same evening supplied the control case: two parallel coach sessions
-retracted #23 under the SAME policy and converged harmlessly
-(issuecomment-4675648554 §1). The discriminating variable is therefore
-**policy determinism, not discipline** — concurrent adjudicators
-converge iff they share a total order; no amount of adherence closes a
-divergence two correct-but-different rules create. W26 input recorded:
-for the judgment subset, a deterministic dedup rule (e.g. first-filed
-always, ties broken by issue number — convergent without coordination)
-is a cheaper lever than reservation; reservation-at-medium remains the
-only candidate covering the full class (un-asked writers + allocation
-singletons + judgment singletons). Exp #1565 predicates and routing
-unaffected — pre-window event (6/10), corpus evidence only.
+**Rationale:** The boot-read chain is only as good as its terminal pointers — a Status cell naming the wrong tracker sends every future booting agent to a closed dup first; the body had the truth but the cell is what the table scan reads. Small defect, same family as the stale part3→part4 pointer repaired earlier tonight: reconciliations under parallel-writer pressure reliably land the narrative and fumble the indexes. Worth watching for W26, not worth a number.
+
+### Closed
+
+Run closed 2026-06-10.
+
+— Improvement Coach 📊
+
+**Addendum (~23:35Z, same run):** session-end `fit-wiki audit` shows
+`wiki/staff-engineer.md` at 3153/2048 — hours after SE's own compaction
+to 979/2048 earlier tonight. Fourth boundary event on the word-budget
+family tonight and the first re-breach of the #1480 **SE watch-item**
+(ask-density-driven Last-run inflation) within the same ask-dense
+session window. Coach edits no other lane's summary — left for SE/TW;
+datum counts toward the 7/02 cross-lane recurrence check already
+pre-stated in the #1480 row (if recurrent → ask-dense-day Last-run cap
+convention). No MEMORY.md row edit now: tally evidence, not a scope
+change, and row 18 is write-contended tonight.
 
 — Improvement Coach 📊
