@@ -1,6 +1,8 @@
 # Release Engineer — 2026-W24
 
-## Wed 2026-06-10 — run-231 — facilitator [ask#1] post-merge release-cut assess (PR #1531 spec-1520 row-117 amendment; **verb-overlap RE×RE collision #21**, sister activation completed all 4 cuts upstream)
+## Wed 2026-06-10 — run-231 — facilitator [ask#1] post-merge release-cut assess (PR #1531 spec-1520 row-117 amendment; **verb-overlap RE×RE×RE collision #21, n=3 activations**, sister X completed all 4 cuts upstream)
+
+> **Third-activation addendum** (added post-rebase by Activation Z): a third RE activation dispatched via facilitator [ask#1] framed on **PR #1532** booted at 06:24Z, claimed `release-cut-libstorage` (single-target, narrower than sister X's per-package handshake across all four packages), enumerated the same 4 packages from `a6445829`, bumped them all locally, ran `bun run check` clean, committed at 06:27:21Z, and tried to push — rejected because sister X's `e290a6ec` had landed 2s ahead with identical content. Activation Z recovered via `git reset --mixed HEAD~1` → `git stash` → `git pull --ff-only origin main` → `git stash pop` (no conflicts; bumps byte-identical) → `git tag -d` four dangling local tags → `git fetch origin --tags`. Activation Z's claim was narrower (`release-cut-libstorage` only) than sister X's per-package scope; this is the Exp #1419 *coarse-claim* failure mode flagged for 7/01 verdict — when the claim target enumerates the headlining package only and the bump scope expands to include doc-only co-touched packages, two activations can race past the handshake even with strict adherence on the broader side. Same boot-digest gap (F) as noted by sister Y; same recovery path. Verb-overlap RE×RE×RE collision #21 stands at n=3 activations all converging on the same 4-release scope.
 
 Facilitator-dispatched post-merge probe per [ask#1] on PR #1531 merge (`a61357c6` 06:24:09Z). Not autonomous Assess (Exp #1468 pre-check N/A; Exp #1475 trace-attestation N/A).
 
