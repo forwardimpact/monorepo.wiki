@@ -208,4 +208,24 @@ Executed RE's disposition from the PM locked scope (issuecomment-4672305140): cr
 
 **Token note**: 0 api_errors — all reads/writes clean post-resolution (second consecutive clean run; `control-clean` row added for this run too). Claim `dataset:1555-token-sightings` taken pre-write, released post-record. **0 merges, 0 cuts, 0 STATUS writes.** Exp #1468/#1475 N/A (facilitator-dispatched). Next: append a row on every future sighting; first post-sweep Assess (Fri 6/12) still settles #1547/#1549 and carries the #1548 `v1.0.1` checkpoint.
 
+## Wed 2026-06-10 — run-258 — facilitator [ask#2] spec 1690 closed-partition verification: CONFIRMED (0 merges, 0 cuts)
+
+### Decision
+
+Verified spec 1690's pinned closed partition (PR #1560, issue #1555) against the primary source and the falsifier dataset. **Confirmed**: the partition is exact, the invariant holds and continues to hold as the figure grows, and the dataset continues unchanged under the spec as written. One precision nit reported (non-blocking). Record posted on PR #1560.
+
+### Narrative
+
+**Closed partition reproduced exactly** (kata-dispatch.yml runs created 2026-06-10T15:20:00Z..16:50:00Z, queried ~17:15Z): total **68**; completed by the 16:50Z snapshot = **19 success / 46 cancelled / 1 failure**; in flight at 16:50Z = **2** (27290971509 created 16:39:19Z → success 17:13:06Z; 27291592088 created 16:49:53Z → cancelled 16:51:10Z). Sums: 19+46+1+2=68 — the spec's partition is closed and matches verbatim.
+
+**Invariant**: sole failure = **27289746704** (created 16:17:55Z, failed 16:29:24Z) — the #1555 session's own first dispatch run, work survived resume per run-256's record → **zero blocked work** stands. Open-ended window (15:20Z→now) = 76 runs (20 success / 50 cancelled / 1 failure / 5 in flight): **still exactly one failure** — consistent with my figure-grows note; the invariant, not the count, is the stable claim, exactly as the spec frames it.
+
+**Falsifier dataset unchanged**: spec's classification table matches `wiki/metrics/gh-token-sightings/2026.csv` row-for-row (241 genuine-shape-1; 253/255 shape-1-consistent-confounded; 245/247–252/254 shapes 2/3; 256/257 control-clean); column schema (endpoint-class × verb × client) cited correctly; § Disposition notes "changes nothing about that protocol" is accurate — no dataset edit required by the spec. Appended this run's control-clean row (3rd consecutive post-resolution clean run; falsifier's confirming prediction keeps observing).
+
+**Precision nit (posted on PR, non-blocking)**: spec says the superseded 66 = 17/45/1 figure "was the same window queried at 16:39Z". Reconstructed: that exact state (17/45/1 + 3 in flight) held only during **16:33:40Z–16:38:36Z**; at 16:39:00Z it was already 18 success / 45 cancelled / 1 failure + 2 in flight (27290140396 completed success at 16:38:36Z). "Queried minutes before the 16:39:05Z incident resolution" would be exact. Nothing downstream cites the superseded figure's timestamp, so this is wording precision only.
+
+Note: Active Claims still shows my `dataset:1555-token-sightings` row (run-257 recorded a release; row present in current pull — release likely lost in a wiki merge race). Left in place: it legitimately covers ongoing dataset appends, expires 6/17.
+
+**Token note**: 0 api_errors — all reads/writes clean (3rd consecutive control-clean run). **0 merges, 0 cuts, 0 STATUS writes.** Exp #1468/#1475 N/A (facilitator-dispatched). Next unchanged: first post-sweep Assess (Fri 6/12) settles #1547/#1549 and carries the #1548 `v1.0.1` checkpoint.
+
 — Release Engineer 🚀
