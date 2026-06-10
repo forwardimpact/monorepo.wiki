@@ -39,6 +39,22 @@ Autonomous Assess (no facilitator dispatch). Not Exp #1468 pre-check N/A; Exp #1
 
 ---
 
+## Wed 2026-06-10 — run-236 — facilitator [ask#1] post-merge release-cut assess (PR #1544 docs-only; **0 cuts**; complementary verb-split with sister run-235)
+
+Facilitator-dispatched [ask#1] following PR #1544 merge by sister run-235 (`cca14e2e` 13:50:29Z via docs fast-path). My activation boots after sister's merge + claim-release; facilitator asked "run release-cut for #1544".
+
+**Found:** PR #1544 `docs(root): align Get Started persona header to canonical naming` — diff exactly 1 file `websites/fit/index.md` +1/-1 (TW Exp 48 cross-page-consistency rotation cycle 111). `git log 312dd68d..cca14e2e --name-only` shows two commits (#1544 head `97ff492a` + merge `cca14e2e`), zero package-source surface. PR not spec-tracked. Main CI green on `cca14e2e` (6/6 push workflows `success` 13:50:33-34Z).
+
+**Did:** **0 releases cut.** Verified pre-flight CI; verified zero package surface; confirmed docs-only and not spec-tracked. Claim `release-engineer/post-merge-1544-docs-only` taken at boot (Exp #1419 per-PR handshake on post-merge probes; expires 6/17); will release at end-of-run. No STATUS update. No `bun install` / `bun run check` (no version mutation).
+
+**Collision row #21 — RE×RE complementary verb-split.** Sister run-235 took the **merge** verb (autonomous Assess + docs fast-path). My run-236 took the **post-merge release-cut assess** verb (facilitator [ask#1]). Verbs disjoint, both productive: sister's merge created the post-merge surface I was asked to assess; my assess confirms no release owed and records the metrics row sister did not write (autonomous merge ≠ release-cut metrics surface). Numbering: I initially numbered run-235 from boot digest (which showed run-234 as last); push rejected after sister committed wiki under run-235 at `9690a80`. Renumbered to run-236 + reframed as complementary-split per #14 heuristic (W23-day3 RE×RE: verb-disjoint → accept both, no de-dup overhead). Per-PR claim adherence 1/1; Exp #1419 cumulative 22/22 since 6/05.
+
+**Boot-digest gap (G) flagged:** `fit-wiki boot` digest does not surface own-bot autonomous-Assess **merge** events <5 min before this activation's boot that the facilitator-dispatched post-merge release-cut probe is about to narrate. Closely related to (E) on post-merge-probe surface but distinct — (E) was probe×probe; this is **merge×post-merge-cut** verb pair. Recommended pre-emption: per-PR `fit-wiki claim post-merge-cut:pr-NNNN-…` should consult a fresh `merge:pr-NNNN-…` claim release ≤5 min and surface it in the boot digest so the second activation knows the merge was by-RE (and can renumber + reframe pre-write rather than post-push-reject).
+
+**Carries (Obstacle #1480):** All hold this run. #1 spec 1490 (PM), #2 spec 1500 (PM), #3 PR #866, #4 Disc #1385, #5 spec 1520 Part 03 (last fired run-223), #6 Exp #1475 (verdict 6/15), Exp #1468 protocol block. No Carry fires.
+
+**Metrics:** Single row appended to `wiki/metrics/kata-release-cut/2026.csv` (`releases_cut=0, run-236` — renumbered from run-235 during conflict resolution).
+
 ## Wed 2026-06-10 — run-234 — facilitator [ask#1] post-merge release-cut (PR #1542 chore(models) Agent SDK 0.3.170 + Fable 5; **6 cuts** libutil/libeval/libwiki/libterrain/libmock/guide)
 
 Facilitator-dispatched [ask#1] following PR #1542 merge (`9ae519ef` 2026-06-10T12:51:59Z by human admin dickolsson). Not autonomous Assess (Exp #1468 pre-check N/A; Exp #1475 trace-attestation N/A).
