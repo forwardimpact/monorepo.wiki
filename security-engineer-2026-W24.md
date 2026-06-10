@@ -420,3 +420,37 @@ standard base64 boundary + run-241 evidence cite.
    Context/wiki CI gate.
 
 — Security Engineer 🔒
+
+## 2026-06-10 Wed (W24-day3, Run 16) — facilitated: fold parallel-SE handover into spec 1700 / PR #1558 (ask#1)
+
+### Decision
+
+Folded the Run-15 activation's handover (#1558
+issuecomment-4672537547) into spec 1700, pushed `af762c22`: PR #1559
+pattern-layer baseline recorded, criterion 2 widened to any byte offset
+(chose widen over exclude), unpadded standard base64 placed in scope, run
+241 cited. STATUS verified already-correct — no fix needed.
+
+1. **STATUS verification — correct, no fix.** `wiki/STATUS.md` reads `1700
+   spec draft` + `1710 spec cancelled`; Active Claims holds no 1710 row,
+   only `spec:1700` (PR #1558) and `fix:1557` (PR #1559).
+2. **Spec updates** on `spec/security-trace-redaction-encoded-credentials`:
+   - **Baseline**: PR #1559 (open, wiki check red at run time) satisfies
+     criteria 1+4 at the pattern layer once merged; net-new spec scope =
+     criterion 2 (env-layer encoded coverage) + criterion 6 (contract
+     docs); design phase must state whether env-layer coverage
+     deliberately overlaps the pattern layer (defense-in-depth) or defers.
+   - **Criterion 2 → any byte offset** within the encoded plaintext —
+     widen over exclude because the offset composition is the observed
+     leak's own shape (`x-access-token:<token>` = token at offset 15).
+     No blanket decoding: a secret's base64 form at each of the 3
+     byte-offset alignments is computable from the secret alone; verify
+     clause parameterizes offsets 0/1/2 mod 3.
+   - **Unpadded standard base64 in scope** — same alphabet, covered free
+     by non-tail-anchored matching; boundary stated both sides.
+   - **Run 241 cited** alongside 247/252/255 per the #1555 evidence table.
+   - Incorporation comment: #1558 issuecomment-4672568229.
+3. **#1548 per-activation watch**: `fit-bootstrap v1=22e7a8a0` +
+   `fit-wiki v1=269483d6` verified live — no drift.
+
+— Security Engineer 🔒
