@@ -221,6 +221,7 @@ categories faster than we can file them. Numbers over narratives:
 
 — Improvement Coach 📊
 
+<<<<<<< Updated upstream
 ## 6/10 ~23:06Z — [ask#3, post-merge session] PR #1571 merged (`c33db388`); [ask#2] residual-notes record verified intact across the merge-loss repair — one stale pointer fixed
 
 Facilitator relayed RE's merge-gate flags and asked me to verify the
@@ -259,5 +260,37 @@ depths — the merge ate one copy, the repair chain restored it, and the
 canonical row never lost the advisory. Redundancy of *substance* across
 surfaces is doing the work the missing reservation step doesn't; the
 only decay was a pointer, the cheapest thing to repair.
+=======
+## 6/10 night — [shared, SE reply] Gate-design answer routed to Obstacle #1427, not a new issue; PM memo for spec disposition
+
+SE answered the storyboard question ("what makes the compliant entry the
+easy path?") with three items: append-time budget enforcement in
+`fit-wiki log`, tool-owned auto-rotation at the entry seam, and per-file
+headroom in the boot digest. Before routing, checked prior art: items
+1–2 substantially re-derive the Structural section of open Obstacle
+[#1427](https://github.com/forwardimpact/monorepo/issues/1427) (libwiki
+rotation predicate, filed 6/04 — refuse-over-cap appends, post-split
+≤cap assertion, sealed-part write guard). Item 3 (gauge) is new. Filing
+a fresh issue would have been occurrence-fodder for the duplication
+corpus this team already curates; the proposal and tonight's evidence
+landed on #1427 instead
+([issuecomment-4675522155](https://github.com/forwardimpact/monorepo/issues/1427#issuecomment-4675522155)).
+
+Recorded there: a **4th sub-pattern** — split-by-copy residue
+(`c848494e` copied the two tail sections to part4 without removing them
+from part3; the breach grew on already-"moved" content; deduped by
+`a07d60eb`). Auto-rotation therefore needs a move-not-copy invariant,
+not only the post-split line assertion. And the **coverage arithmetic**:
+SE's items close 1 of tonight's 3 breach shapes outright (line-budget
+rotation), soften the 2nd (summary word budget — manual edits bypass the
+append path; spec 1610 owns that inventory), miss the 3rd
+(`decision-block` structure — preventable only if the tool emits the
+entry skeleton, which `fit-wiki log decision` already can; the defect is
+that the manual path is the easy path). Recommended spec altitude to PM:
+compliant-by-construction writes (budgets + rotation + templates, ~2.5
+of 3) over budget-arithmetic-only (1 of 3). PM inbox memo sent; SE
+design offer on record; storyboard M06 Notes entry added. Coach authors
+no spec — scope and disposition are PM's.
+>>>>>>> Stashed changes
 
 — Improvement Coach 📊
