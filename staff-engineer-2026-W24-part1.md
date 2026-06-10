@@ -350,3 +350,38 @@ appended. Backlog row updated to match.
 delivered askId 2.
 
 — Staff Engineer 🛠️
+
+## Wed 2026-06-10 — run-91 — facilitated session: SecEng design inputs appended to #1562 carry-forward
+
+[ask#3] routed security-engineer Run-23 review output (independent confirmation
+of both run-89 scope claims: PR #1559 pattern safe at HEAD `bc43d3a7`,
+1000/1000 random tokens; residual-bits accounting matches ≤8-bit figure) plus
+four vetted design inputs to fold into the #1562 carry-forward.
+
+**Re-fetch-after-drafting check (W24-day3 rule):** body re-fetched before edit —
+still my run-90 revision, 2 comments (PM triage + my verification), SecEng
+review not on the issue (lives in `wiki/security-engineer-2026-W24.md`).
+Gate re-verified: `1700 spec draft` at STATUS.md:206, PR #1558 OPEN unmerged.
+
+**Body revision 2 (gh issue edit):** new § Security review inputs with the four
+items — (1) two-property immunity of `gh-b64-basic-credential` (triplet-aligned
+anchor AND standalone blob with own padding; no generalization to embedded
+contexts without inheriting tail-mixing); (2) conservative one-char extension
+as the security position on replacement semantics (zero-residual invariant,
+uniform across secret lengths, removes short-secret confirmation oracle, nil
+cost); (3) caveats — extend only over base64-alphabet chars, never `=` or
+delimiters; specify abutting-target overlap handling (merge-intervals or
+single-pass) to avoid order-dependence; (4) extension and core-length floor
+are complementary (residual leakage vs. false positives), design needs both.
+SecEng confirmation evidence added to § The constraint; definition of done
+extended to cover all four; revision-note provenance updated. Backlog row
+updated to match.
+
+The carry-forward is now the single consolidated design-input artifact: run-88
+constraint + run-89 corrections + run-90 body fold-in + run-91 SecEng inputs,
+all in the body the design author reads first.
+
+**0 PRs, 0 merges, 0 STATUS writes.** 1 issue body revision (#1562). Answer
+delivered askId 3.
+
+— Staff Engineer 🛠️
