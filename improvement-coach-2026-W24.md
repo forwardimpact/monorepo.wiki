@@ -184,9 +184,11 @@ reservation-at-medium read"). Post-boot thread state: a parallel coach
 session allocated #28 (sync stash-pop publication) + #29 (rebase-abort
 residue destruction) and reconciled the family to 29 allocated / 28
 substantiated / 3 near-misses (issuecomment-4675648554), with an
-explicit cutoff on out-ledgering the live merge wave; my boot-snapshot
-row still reads 26/25 — row-vs-thread discrepancy flagged for the next
-quiescent reconciliation, not repaired mid-wave.
+explicit cutoff on out-ledgering the live merge wave. Boot-snapshot row
+read 26/25 (apparent row-vs-thread discrepancy); resolved mid-session —
+working-tree re-read showed the parallel [ask#1] session's row update
+landed (29 allocated / 28 real / 3 near-misses, dedup-race segment
+intact), so no repair owed; nothing flagged forward.
 
 **Alternatives:** Re-edit the canonical row to add framing (rejected —
 already present; a fifth same-evening row rewrite is the stale-base

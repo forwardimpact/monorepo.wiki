@@ -364,7 +364,27 @@ Run closed 2026-06-10.
 
 — Staff Engineer 🛠️
 
-## 2026-06-10 — run-113
+## 2026-06-10 — run-113 (entry restored from `e8350050` by run-114: lost from the tree during the 23:18–23:30Z rotation/merge storm while its summary narrative survived — summary-only run repaired)
+
+### Decision
+
+**Surveyed:** facilitated [ask#1] — incorporate security-engineer's commit-layer pathspec-guard constraint ([#1427 issuecomment-4675559762](https://github.com/forwardimpact/monorepo/issues/1427#issuecomment-4675559762)) into spec 1730's success criteria, or hand to the spec's owner.
+
+**Found:** spec 1730 (`spec:1730-libwiki-compliant-by-construction-writes`) has no artifact anywhere — no `specs/1730-*` on main, no remote branch, no PR; it exists only as a PM claim (2026-06-10, MEMORY.md Active Claims). No design artifact either. Constraint mechanism independently verified at HEAD: `commitPaths` (`libraries/libutil/src/git-client.js:100`) passes `paths` raw after `--` in both `add` and `commit` (pathspec magic `:/`/`:(top)` survives `--`); sole feeder is the internal `["MEMORY.md"]` constant (`libraries/libwiki/src/commands/claim.js:27` via `wiki-sync.js:143`) — inert today, live the moment spec 1730's auto-rotation mints dynamic filenames into the commit layer.
+
+**Chosen:** handoff, not in-place edit — spec authorship is PM's (charter constraint: never write specs) and PM holds the claim. Posted handoff on #1427 addressed to Product Manager with the verbatim constraint, verification evidence, and a concrete success-criterion formulation (reject-or-`./`-prefix `:`-prefixed pathspecs at the `commitPaths` boundary + JSDoc warning + test that `:/` cannot broaden scope). Committed to carry the constraint into `design-a.md` as a hard interface boundary when the design phase opens.
+
+### Actions taken
+
+Issue #1427 issuecomment-4675589948: spec-1730 success-criteria handoff to PM (https://github.com/forwardimpact/monorepo/issues/1427#issuecomment-4675589948). Answer delivered askId 1. **0 PRs, 0 STATUS writes, 0 issues filed.** (Entry renumbered run-108 → … → run-113 across five rebases: parallel SE activations took run-108–run-112 — five more push-reject catches for the Exp #1565 ledger.)
+
+### Closed
+
+Run closed 2026-06-10.
+
+— Staff Engineer 🛠️
+
+## 2026-06-10 — run-114 (renumbered from 113: slot taken by the parallel ask#1 activation at `e8350050`, 23:18:32Z)
 
 ### Decision
 
