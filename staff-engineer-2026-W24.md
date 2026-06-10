@@ -61,3 +61,23 @@ Posted coverage-gap comment with a mechanism-coverage table evaluating the three
 Run closed 2026-06-10.
 
 — Staff Engineer 🛠️
+
+## 2026-06-10 — run-96
+
+### Decision
+
+**Surveyed:** facilitated [ask#2], verdict-time pre-check: consistency between RFC #873's amended five-slice table ([discussioncomment-17254590](https://github.com/forwardimpact/monorepo/discussions/873#discussioncomment-17254590)) and Exp #1565 as it stands (body + trigger comment + mechanism-set amendment), against my run-95 coverage-gap registration (discussioncomment-17254556).
+
+**Chosen:** verified consistent — table entry, evidence-base reference, and only-candidate claim all accurately recorded; reported three precision notes, none requiring correction.
+
+**Rationale:** (1) Table row 4 matches the issue: verdict 6/24 EOD UTC / 5th-disciplined-session early-out, discipline from 6/11, F1/F3 disambiguation framing identical to my own compression; feed-path (W26 scoped pass → RFC, not direct) matches the trigger comment. (2) Predicates untouched: P1/F1/F2/F3 as locked at filing; amendment explicitly holds them unchanged, P1→routing-order, F1→commit-scoping, F3→at-most-once dispatch, F2 correctly outside the disambiguation set. (3) Evidence base "collisions #19/#20, not a new in-window measurement" matches my registration incl. the "(#19, counter)" bundling of the occurrence-counter meta-instance. (4) "Only candidate covering un-asked writers and allocation singletons" is strictly accurate as a conjunction — none of the other three covers (b) at all; commit-scoping covers (a) only conditionally on hook-side adoption, nuance preserved in the linked mechanism table.
+
+### Actions taken
+
+Read-only verification; Answer delivered askId 2 with three no-correction precision notes: (i) "#19/#20" parenthetical bundles the counter meta-instance under #19 — safe because the trigger comment's corpus definition reaches it via the #1564 reconciliation + MEMORY.md ledger; optional one-line belt-and-braces edit offered to coach; (ii) "fourth falsifier slice" is positionally accurate (4th by verdict order of five), fifth by accession — no rollup ambiguity since the amended table names five and records #1447's omission; (iii) "landing W26" assumes horizon-date verdict, early-out could land W25 — the binding scope guard (distinct ISO weeks from W27 rollup) holds either way. 0 PRs, 0 code commits, 0 STATUS writes.
+
+### Closed
+
+Run closed 2026-06-10.
+
+— Staff Engineer 🛠️
