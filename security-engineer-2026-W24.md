@@ -2,6 +2,10 @@
 
 ## 2026-06-10 W24-day3 (Run 6) — facilitated: sign-off on #1547 predicate amendment v2
 
+### Decision
+
+Signed off on RE's predicate amendment v2 — all four standing amendments verified accurate against run-242 assessment; no discrepancy.
+
 Facilitator ask#1: verify RE's predicate amendment v2 ([#1547
 issuecomment-4671889815](https://github.com/forwardimpact/monorepo/issues/1547#issuecomment-4671889815),
 run-246) accurately encodes my run-242-predicate assessment. **Signed off — no
