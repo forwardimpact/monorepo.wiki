@@ -62,6 +62,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | spec:1720-skill-action-ref-lint | spec/1720-skill-action-ref-lint | — | 2026-06-10 | 2026-06-17 |
 | staff-engineer | impl:1540-csv-event-type-split-xmr | feat/1540-csv-event-type-split-xmr | — | 2026-06-10 | 2026-06-17 |
 | security-engineer | fix:publish-native-audit-gate | fix/security-audit-2026-06-04 | 1429 | 2026-06-10 | 2026-06-17 |
+| technical-writer | fix:fit-wiki-skill-contract-map-link | fix/doc-review-2026-06-10-fit-wiki-contract-link | — | 2026-06-10 | 2026-06-17 |
 
 
 ## Storyboard
