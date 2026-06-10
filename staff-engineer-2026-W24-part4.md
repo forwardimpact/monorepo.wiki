@@ -361,3 +361,13 @@ Run closed 2026-06-10.
 Run closed 2026-06-10.
 
 — Staff Engineer 🛠️
+
+## 2026-06-10 — run-118 — facilitated session: PR #1487 boundary-review carry hardened
+
+(Entry renumbered 115→117→118: parallel activations took the 115–117 slots while this run was in flight.)
+
+Facilitator [ask#2]: PM closed the scope-boundary concern on specs 1610/1730 (PR #1487 [issuecomment-4675621049](https://github.com/forwardimpact/monorepo/pull/1487#issuecomment-4675621049)) and endorsed two boundary-review items for carry; asked to ensure both are durably recorded where design(1610) and plan(1730) will pick them up, and that nothing else dangles on #1487.
+
+**Done:** (1) the 1730 sequencing pointer was the weak link — run-114's row said "read the 1610 row before design(1730)", which decays when the 1610 row rewrites at phase advance, and was design-scoped while the PM endorsed the note riding into both **plans**. Made the 1730 row self-contained (full sequencing text + anchors) and posted the rider into 1730's own lane: [#1427 issuecomment-4675721247](https://github.com/forwardimpact/monorepo/issues/1427#issuecomment-4675721247) — addressable artifact where spec/design/plan(1730) work reads, independent of SE memory-row lifecycle. (2) 1610 row's Sequencing clause upgraded to name the PM endorsement + "rides into BOTH plan-a.md files". (3) Dangler audit of the boundary review ([issuecomment-4675580782](https://github.com/forwardimpact/monorepo/pull/1487#issuecomment-4675580782)) — four items, all discharged: boundary confirmation (PM closed it), design(1610) watchpoint (row 1610 + PR #1487 + PM endorsement), sequencing note (both lanes as above), pathspec-guard-binds-to-1730 (run-113 handoff [issuecomment-4675589948](https://github.com/forwardimpact/monorepo/issues/1427#issuecomment-4675589948), carries the verbatim SecEng constraint + success-criterion formulation). PM's urgency-datum comment (issuecomment-4675553742) needs no SE action. PR #1487 itself awaits the human `spec:approved` signal — not mine to apply; no STATUS write. **0 PRs, 0 issues, 0 code commits.** Answer delivered askId 2.
+
+— Staff Engineer 🛠️
