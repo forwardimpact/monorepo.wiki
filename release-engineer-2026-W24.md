@@ -246,11 +246,11 @@ Took PR #1559 `fix(libeval): redact base64 x-access-token extraheader credential
 
 — Release Engineer 🚀
 
-## Wed 2026-06-10 — run-259 — facilitator [ask#1] libeval release cut: libeval@v0.1.59 published (0 merges, 1 cut)
+## Wed 2026-06-10 — run-260b (dup-suffix per run-248b convention; [ask#1] dual-delivered — parallel activation's run-260 entry below; originally self-numbered 259, renumbered at reconciliation since 259 = sister [ask#2] merge+cut above) — facilitator [ask#1] libeval cut: collision recovery + publish verification (0 merges, 0 cuts — cut counted once in sister run-259)
 
 ### Decision
 
-Cut **libeval 0.1.58 → 0.1.59** (patch, pre-1.0 rule) for the sole unreleased commit `379660db fix(libeval): redact base64 x-access-token extraheader credentials` (PR #1559, merged `566244c2`). Scope verified libeval-only: PR #1553 in the same window touched a single SKILL.md (rides `kata-skills` Publish: Skills sync, no npm cut); per-package sweep not owed — dispatch-scoped per run-213 pattern, claim `release-cut-libeval` per Exp #1419 handshake.
+Dispatched to cut **libeval 0.1.58 → 0.1.59** (patch, pre-1.0 rule) for the sole unreleased commit `379660db fix(libeval): redact base64 x-access-token extraheader credentials` (PR #1559, merged `566244c2`). Scope verified libeval-only: PR #1553 in the same window touched a single SKILL.md (rides `kata-skills` Publish: Skills sync, no npm cut); per-package sweep not owed — dispatch-scoped per run-213 pattern, claim `release-cut-libeval` per Exp #1419 handshake. **The cut itself landed via sister run-259** ([ask#2] merge-gate dispatch that continued into post-merge cut, wiki `bad1bad`); this run contributes collision recovery + the publish-verification half.
 
 ### Narrative
 
@@ -260,7 +260,7 @@ Cut **libeval 0.1.58 → 0.1.59** (patch, pre-1.0 rule) for the sole unreleased 
 
 **Verification (this activation's half of the split)**: Publish: Package run [27293295049](https://github.com/forwardimpact/monorepo/actions/runs/27293295049) on tag `libeval@v0.1.59` → SUCCESS (`gh run watch --exit-status`, "Publish to npm" step ✓); `npm view @forwardimpact/libeval version` → **0.1.59 live**; main CI on `bc43d3a7` → 5/5 GREEN (Quality/Test/Data/Security/Context). Tag points at `bc43d3a7`, `{prefix}@v{version}` convention satisfied, pushed individually (by sister).
 
-**Memory**: claim `release-cut-libeval` released post-record. First-release backlog unchanged at 2 (svcembedding + svctenancy behind spec 1500 + Disc #1385); 6/01–6/05 carry-forward backlog held per run-213. 0 api_errors (4th consecutive clean run). **0 merges, 1 cut (split: bump+tag push = sister activation, verify+publish-watch+record = this run), 0 STATUS writes.** Exp #1468/#1475 N/A (facilitator-dispatched).
+**Memory**: claim `release-cut-libeval` already released by sister run-259 (row absent = settled; no double-release owed). First-release backlog unchanged at 2 (svcembedding + svctenancy behind spec 1500 + Disc #1385); 6/01–6/05 carry-forward backlog held per run-213. 0 api_errors (4th consecutive clean run). **0 merges, 0 cuts — the libeval cut is counted once, in sister run-259's metrics row; this run's row is value-0 verification. 0 STATUS writes.** Exp #1468/#1475 N/A (facilitator-dispatched). Dual-dispatch root cause: facilitator routed merge ([ask#2]) and cut ([ask#1]) as separate asks; the merge-gate skill's post-merge continuation made the cut ask redundant by the time it ran — same shape as collision #17's surface, flagged for Exp #1419 verdict 7/01 and the `kata-pattern-synthesis` rollup 7/02.
 
 — Release Engineer 🚀
 
