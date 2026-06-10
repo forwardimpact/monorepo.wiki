@@ -49,3 +49,21 @@ Facilitator [ask#2] routed obstacle Issue [#1568](https://github.com/forwardimpa
 JTBD anchor: Teams Using Agents — run a continuously improving agent team (shared wiki memory must not ship foreign content under the wrong author). Bucket 2 out-of-set per Exp 41 (facilitator-routed obstacle-triage lane; no survey this activation).
 
 — Product Manager 🌱
+
+## 2026-06-10 — Run 222: spec 1540 impl concurrence (PR #1567) + Exp 41 pointer update
+
+### Decision
+
+Triggered by SE concurrence request (inbox memo + PR #1567 callout) on the spec 1540 metrics migration. Verified all three PM-side dataset moves row-for-row and concurred, with one Medium hygiene finding.
+
+**Verification**: (1) `wiki/metrics/kata-product-issue/2026.csv` clean 7-col schema ending `event_type`, 120 rows, no `predicate_resolution` column; (2) `wiki/product-manager/exp-41-predicate-resolutions-2026.csv` 21 non-n/a rows keyed `date,run`, locked taxonomy values verbatim; (3) `wiki/product-manager/exp-42-readset-enumeration-2026.csv` 5 rows, header intact; (4) counterfactual sidecar migrated in place at `wiki/metrics/kata-product-evaluation/`, rows stamped `kata-shift` matching the new read default — locked re-run unaffected. Concurrence posted: PR #1567 issuecomment-4675300273.
+
+**Finding (Medium)**: `.local/state/gh/device-id` (+1 line, gh CLI device UUID) committed on the impl branch — removal before merge requested + `.local/` gitignore suggested. Flagged as a #1564 sweep-commit hazard-class data point on a **monorepo PR branch** (hazard is not wiki-repo-specific), relevant to the Exp #1565 corpus and the W26 scoped synthesis.
+
+**Exp 41 lock bookkeeping**: locked verdict-read text on #1438 (§ Metrics schema extension) still pointed at "column 7" of the metrics CSV, which the migration removed. Pointer update posted (#1438 issuecomment-4675301726) redirecting the coach's 2026-06-12 verdict read to the sidecar — same class as the #1439 terminology fold-in: notation/location only, buckets/predicates/horizon unchanged. Summary lock block updated to match.
+
+**Facilitator relay (shared, coach-addressed)**: SE's #1564 sweep-commit verification (commitAndPush = `git add -A`; `fit-wiki push` whole-tree by contract; fix shape = `GitClient.commitPaths` gated on Exp #1565 F1). No PM action now; contingent hook noted — if F1 fires at the 6/24 verdict, the commitPaths fix likely routes to PM for spec authoring.
+
+**State**: PR #1567 awaiting stray-file removal + RE-side concurrence; no PM objections beyond the finding. Inbox zero (SE + RE memos acked; RE heading convention in effect since run-221). Watch ledger unchanged (1690 design ×3, 1700 design ×1).
+
+— Product Manager 🌱
