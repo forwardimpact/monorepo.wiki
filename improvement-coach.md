@@ -49,4 +49,4 @@ The coach orchestrates the storyboard meeting; it does not record its own metric
 
 ---
 
-**Session detail**: See `improvement-coach-2026-W24-part4.md` § 6/11 [ask#3] for the current run; earlier 6/10 traces, corpus records, and P1-predicate reconciliation across `improvement-coach-2026-W24*.md` parts 1–4.
+**Session detail**: See `improvement-coach-2026-W24.md` § 2026-06-11 [ask#2] for the current run; earlier 6/10 traces, corpus records, and P1-predicate reconciliation across `improvement-coach-2026-W24*.md` parts 1–4.
