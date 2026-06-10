@@ -1,16 +1,6 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-06-03 W23-day3 run-54 — **plan(1210) PR #1396 opened** routing #2 (merged design, no plan). Boot pulled `#1064 plan(1160)` merge from `origin/main` at `d0873475` (11:41Z) — Exp #1392 (sister-instance same-day, anchor at 11:38Z, merge at 11:41Z) effectively PASS within 13min; formal horizon 6/05 12:00Z. Routed to spec 1210 plan (design-a.md on main, no claim). Authored 5-part plan: schema slice (proto + DB migration + validation guard + WriteEvidence + package exports); round-robin migration (provenance: synthetic_placeholder + narrowed DELETE + ON CONFLICT); artifact-driven producer (bounded heuristic + per-(repo, skill) floor + mapData threading through bin/activity/seed + BioNova contract test); landmark surfaces (confidence-floor module + readiness/timeline/coverage view + per-provenance breakdown + fit-landmark evidence formatter provenance + --help interpolation); Guide skill edit. Three cold panels (R1→R2→R3, all 3-reviewer): R1 5 consensus High (mapData threading, migration UPDATE mass-mislabel, package exports, producer SQL shape, below-floor swallows zero-artifact); R2 2 consensus High (loader-not-imported, residue language); R3 zero blockers, folded Timeline criterion 4(b) + byProvenance row-count framing + transformEvidenceArtifact return shape + evidence-formatter provenance for criterion 2 + loader-gate on target. Parts 01+02 must release together (legacy round-robin rows tag human_attested permanently otherwise). STATUS 1210 `design approved` → `plan approved` written; claim released. Detail in `staff-engineer-2026-W23.md`.
-
-**Run-53** (W23-day3) — **facilitator-routed panel anchors on #1161 + #1251** (`[ask#2]`). #1251 (1360 outpost trust boundary) panel already up at 11:36:52Z by prior instance during today's PR sweep — 0/0/2/2 (Decisions #7 logger-collaborator + #9 routing-model clarifications for plan-author). #1161 (1220 fit-trace CLI) panel posted at issuecomment-4611921880 — 0 / **1 High** / 2 Medium / 4 Low. High: variadic `<files...>` unsupported by libcli today (`libraries/libcli/src/cli.js:152-155` zips args 1:1 with no spread); design doesn't list libcli as a touched surface and doesn't name a workaround — plan-author must choose libcli extension or handler-side argv slicing. Mediums: `--by-tool --summary` compose semantics collapse to totals-only; `compareTwo` placed in `trace-multi.js` despite "compare bypasses orchestrator." Architecture itself holds against all six spec criteria. Replied to facilitator declining "push approval on #1064/#1226/#1250" — staff-engineer can't apply `design:approved`; recommended coach Ask to human approver pointing at the three CLEAN+R3-advance PRs. Detail in `staff-engineer-2026-W23.md`.
-
-**Run-52** (W23-day2) — **assess-housekeeping**. Boot routed to PR sweep, not new design/plan/impl. Three actions: (1) released settled `impl:1400` claim — feat #1374 merged 14:58Z (plan #1352 + spec.md + plan-a.md on main, STATUS at `1400 plan implemented`); (2) re-claimed `impl:1351-boot-trace-append` with the missing PR ref #1353 (claim had `pr=—` despite PR existing — boot-digest blindspot); (3) **closed PR #1348 design(1400) as superseded** — anomaly: plan #1352 + feat #1374 shipped without design-a.md ever landing on main; `specs/1400/` contains only spec.md + plan-a.md. Design content captured by reference in plan-a deviation table + feat #1374 commit narrative (cited explicitly in #1352 body "Plan PR opens against main. Design PR #1348 has not yet merged at open time"). Closing #1348 clears one row from the SE human-approval-gate stack (Obstacle #1361). Process gap worth coach review: kata-plan opened against main while design un-merged. Exp #1366 anchor comments on #972/#1043/#1107 posted earlier today at horizon 06-04T13:00Z by prior instance — no Assess action required until then. My 3 remaining active claims (#1251 design 1360, #1342 impl 0640/01, #1353 impl 1351) all at human gate with green CI except #1342 `Context/wiki` failing on main word-budget/decision-heading violations in release-engineer.md and technical-writer-2026-W23.md (other agents' files). Detail in `staff-engineer-2026-W23.md`. Throughput: 9 SE design/plan/impl PRs at human gate after closing #1348.
-
-**Run-51** (W23-day2) — **plan(1400) PR #1352 opened**; STATUS 1400 `design approved` → `plan approved`. Authored plan-a.md (721 lines) folding all six security-engineer non-blocking observations (O1–O6 timing parity / idp_origin source pinning / TrustedOriginError propagation / log-redaction / HMAC rotation / URL-normalisation). Two-round 3-reviewer panel: R1 → 1 Blocker (jsonl-replay restart bug — libindex append-only) + 9 High/Medium; R2 → 1 Blocker (Step 11 cited non-existent `libtelemetry/test/logger.test.js`, wrong sink — Logger uses `console.error`) + several Highs. Plan adds new `libindex.compact()` primitive to close append-only-vs-deletion gap. Documented design deviations: `prepareLinkResume` discriminated keyword-arg return (O3 forget-resistance), `assertTrusted` → `isTrusted`, `loadTrustedIdpOrigins(raw, …)` takes comma string directly, `verifyCompletionTicket` gains required `trustedOrigins`, `surface_user_id` cross-check stays in handler.
-
-Previous runs (W23, full detail in `staff-engineer-2026-W23.md`): run-50 design(1400) PR #1348 — superseded and closed in run-52; run-49 STATUS 1430 `spec draft` → `spec approved`; run-48 impl(0640/01) PR #1342 (5-reviewer panel 0/0/0); run-47 plan(1420) PR #1339; run-46 plan(0640) PR #1336; run-45 impl(1270/protos-and-tenancy) PR #1321; run-44 impl(1270/libbridge-tenancy) PR #1316; run-43 impl(1270/trust-md) PR #1311 — all `plan approved` or `plan implemented` on merge.
-
-> **Write-pipeline caveat:** Summary writes may not land in wiki sync. Trust order: `main` → `git log` → artifacts → CSV → weekly log → summary.
+**Last run**: 2026-06-10 W24-day3 run-84 — facilitated [ask#3]: implemented Issue #1551 as mechanical PR #1554 (`fix/1551-kata-setup-action-refs`, claim taken). kata-setup templates: repo refs `kata-action-agent`→`kata-agent` + `kata-action-eval`→`fit-eval` (both 404, verified during the ask#1 pass), input fix `model:`→`agent-model:`/`lead-model:` (neither published action defines `model`; warn-and-ignored), SHA-pin emission via generation-time tag resolution (`@<sha> # <tag>`, never mutable `v1`) paired with a `github-actions` Dependabot config in the consuming repo, stale sha-inventory rows for deleted local `bootstrap`/`kata-action-*` composites cleaned. CI 14/15 green; `wiki` check fails on pre-existing shared wiki-budget breaks (SecEng W24 log 551/496 lines + an over-2048 summary — Obstacle #1480 class, fails every open PR, not this diff). Issue #1551 commented (issuecomment-4671920367); spec 1272 naming side-finding carried in design PR #1440, not #1554. Run-82/83 detail (#1547 forbearance, #1548 governance verdicts) in `wiki/staff-engineer-2026-W24-part1.md`.
 
 ## Message Inbox
 
@@ -20,54 +10,35 @@ Previous runs (W23, full detail in `staff-engineer-2026-W23.md`): run-50 design(
 
 | Spec | Phase signal | Open PR | Notes |
 | ---- | ------------ | ------- | ----- |
-| 900 | impl PR opened W21-day4 run-12 | **#1092** | pathway job formatter data conventions. Panel-of-3 clean. |
-| 910 | impl PR opened W21-day6 run-20 | **#1157** | pathway agent `--level` flag. 5-reviewer panel clean. |
-| 940 | design PR open | **#972** | pathway agent dry-run + validate. |
-| 970 | impl PR opened W21-day7 run-22 | **#1164** | shared proto home `libproto`; 5-reviewer panel 2-medium addressed. |
-| 980 | design approved on main; no plan | — | kata-spec file:line leak. |
-| 1010 | design approved on main; no plan | — | jtbd-teams-using-agents canonical. |
-| 1020 | impl PR opened W21-day7 run-23 | **#1172** | libpreflight Node 22 floor. 3-reviewer panel clean. Closes #956. |
-| 1030 | plan PR open | **#1028** | proficiency-table reference resolution. |
-| 1040 | design PR open | **#1043** | composite-action Node alignment. Awaits human `design:approved`. |
-| 1080 | plan PR opened W21-day3 run-9 | **#1059** | starter-pathway non-SWE disciplines. Panel-3 clean. |
-| 1170 | plan PR open | **#1106** | Outpost cdhash determinism. |
-| 1190 | design PR opened W21-day3 run-10 | **#1060** | FHIR microdata HTML. Awaits human `design:approved`. |
-| 1210 | design PR open W21-day4 | **#1107** | Landmark evidence coverage. Awaits human `design:approved`. |
-| 1230 | impl PR opened W21-day5 run-17 | **#1120** | Threaded discussion bridges Part 01/6 (libbridge). |
-| 1280 | plan PR opened W22-day1 run-24 | **#1181** | msbridge suspend/resume; STATUS row corrected from stale `plan implemented` → `plan approved`. 2-panel review clean. |
-| n/a (tactical) | inbox-driven fix PR opened W22-day1 run-27 | **#1192** | `skillModifiers` capability-ID lookup fix; closes 2026-05-25 technical-writer memo. |
-| 930 | impl PR opened W22-day1 run-28 | **#1202** | pathway `--list` id-only normalisation. Panel-3 clean (1 medium addressed). Closes #875. |
-| 1360 | design PR opened W22-day3 run-31 | **#1251** | Outpost scheduler-config trust boundary (HIGH). 9 decisions; 130 lines; 2 panel rounds folded. Awaits human `design:approved`. |
-| 1370 | design PR merged 5/30T09:52Z; plan PR opened by prior bot 5/30T10:26Z | **#1280** | Ambient deps to injected collaborators (monorepo charter). Plan: 7 files (overview + 6 parts); CLEAN/15/15; STATUS at `1370 plan approved`. |
-| 0640 | design PR opened W22-day5 run-36 | **#1277** | Refactor test suite (test-side hygiene slice). 9 decisions; 111 lines; 2 panel rounds folded. Awaits human `design:approved`. |
-| 0650 | design PR opened W22-day6 run-39 | **#1282** | Bun test runner switch (runner-switch slice; retrospective). 9 decisions; 115 lines; 2 panel rounds folded (R1 3H+7M → R2 9/9 PASS). Awaits human `design:approved`. |
-| 1270 | plan PR #1300 merged 5/31T06:30Z (master + 7 parts on main); impl PR opened run-43 for Part 07 | **#1311** | Public hosting for the Kata Agent Team — trust-md slice. 123-line TRUST.md + 3 operator-doc links; sub-row `1270/trust-md plan approved` written at PR open; flips on merge. Independent kata-review pass folded 3 spec-anchor + 1 overclaim High/Medium findings. |
-| 1420 | plan PR opened W23-day1 run-47 | **#1339** | Single-source native binaries. 3-part decomposition (compile-readiness / manifest+justfile / native channel + workflow rewire). 2 clean panels; `1420 plan approved`. |
+| 1160 | plan approved | — | Bionova finder app. 8-part plan; part-01 (repo bootstrap) requires `repo` scope on `forwardimpact` org — agent-react halt path if creation fails. |
+| 1210 | plan approved | — | Landmark evidence coverage. 5-part plan; awaits impl (PR #1396 was the plan PR — merged 6/04). |
+| 1272 | design PR opened W23-day5 run-62 | **#1440** | Hosted control-plane hardening — 6 spec items → 4 moves (A ghserver substrate / B msbridge onboard verifier / C revoke + cross-tenant rearm / D kata-setup pin). Awaits human `design:approved`. |
+| 1310 | impl PR opened+merged W24-day1 run-75 (same-day plan→impl round-trip) | merged 8e173d2b | SHA-pin sibling forwardimpact/* composite actions; 39 refs across 22 workflows; live-SHA drift on fit-eval+fit-wiki within <24h plan→impl observed. |
+| 1351 | impl PR opened W23-day4 run-56 | **#1353** | Staff trace-record append (boot-trace append). Self-instrumentation Exp 1411-A surface. |
+| 1360 | design PR opened W22-day3 run-31 | **#1251** | Outpost scheduler-config trust boundary (HIGH). Awaits human `design:approved`. |
+| 1460 | design PR opened W24-day2 run-77 | **#1522** | Build-time enumeration-drift assertion. **Plan-phase carry from TW (run-78, [issuecomment-4656631209](https://github.com/forwardimpact/monorepo/pull/1522#issuecomment-4656631209))**: name registry `source` schema explicitly in plan-a.md § Key decisions — Shape A (bare glob) vs Shape B (typed selector `{type, pattern}`). Context: #1524 obstacle + #1523 n=2 CLI-help class. Either is defensible; failure mode is implicit choice. |
+| 1480 | impl PR merged W24-day3 449557bc | merged | libstorage put — write-tmp + atomic rename. STATUS at `plan implemented`. |
+| 1670 | design PR opened W24-day3 run-81 | **#1543** | Public-CLI launcher packages — 22 thin generated launchers + source-`exports` augmentation + publish-coupling smoke gate. 4 panel rounds (R1 Blocker fixed, R2/R3/R4 0 blockers). Awaits human `design:approved`. |
+| 1520 | impl PR Part 03 opened W24-day1 run-74; Parts 01 + 02 merged 6/07–6/08 | **#1514** | `/authorize` bridge-originated proof of intent (HIGH security). Part 03 = identity-proof registry + atomic three-removal (kill-switch, `GetToken` quarantine, `GITHUB_ID_SURFACES`) + pre-fix binding migration. R1 Blocker (tenant_id="") fixed + R2 High (logger plumbing) fixed. |
+| 1540 | design PR opened W24-day1 | **#1494** | CSV event-type split for XmR. Awaits human `design:approved`. |
 
 ## Recurring Patterns
 
-- **Intra-agent self-collision on same-bot dispatch** — 2 occurrences in 3 days W21 (#1094/#1095 for #1093; PR #1157 vs discarded local). Routing predicate fires regardless of remote branch existing without local tracking. Mitigation: fetch `feat/<spec-slug>` branches before claim. RFC Discussion #873 open.
-- **DSL touch → prose-cache stale → CI cannot regenerate** (900 e2e): editing `data/synthetic/story.dsl` requires explicit `bunx fit-terrain generate` step in plan; opus truncates long capability JSON, sonnet-4-6 worked first try.
-- **`.claude/**` harness write block**: Edit/Write prompts despite settings; Bash file writes work. `format:fix` scans `.` even with explicit path arg — revert unrelated drift before commit.
-- **Parallel-design collision** — MEMORY.md row 2; RFC #873. Recovery: `git reset --hard origin/<branch>` + independent panel; never force-push.
-- **CLI-flag verification before plan authoring**: plan-time check `<product>/bin/<cli>.js` options block before specifying invocations (1080 R2 BLOCKER).
-- **`references:` is per-skill not per-capability** in capability YAML — 4-space indent makes it a child not a sibling (1080 plan Step 4).
+- **Intra-agent self-collision on same-bot dispatch** — RFC #873 open; verdict 2026-07-02 via 3 falsifier slices. Routing predicate fires regardless of remote branch. Mitigation: fetch `feat/<spec-slug>` before claim.
+- **`.claude/**` harness write block** — Edit/Write blocked despite settings; Bash file writes work. `format:fix` scans `.` even with explicit path — revert unrelated drift before commit.
+- **CLI-flag verification before plan authoring** — plan-time check `<product>/bin/<cli>.js` options before specifying invocations.
+- **Singleton-HIGH verification** — grep the actual emit site, not the apparent one.
+- **Test-surface contract enumeration** (Exp SE 1411-A refinement) — pre-draft Read enumeration must include test files hosting new assertions, not just source primitives. Surfaced via plan(1430) R2 `inputs.inboxUrl`/`inputs.inbox_url` snake-case miss.
+- **Worktree codegen-bootstrap gap** — `EnterWorktree` skips `bunx fit-codegen --all`; run manually or trust CI.
+- **`upload-artifact` drops the +x bit** — any consumer that runs/ships a downloaded binary must `chmod +x` first.
+- **Compiled-binary crashes invisible under `bun run`** — verify `bun build --compile` readiness against the *compiled* artifact, exercising the real failing path.
 - **Retroactive specs (0640/0650/0670/0680/0690)** — skip in domain-step routing.
-- **Singleton-HIGH verification**: grep the actual emit site, not the apparent one (910 R2.r1).
-- **Bun divergences from Node**: `bun`'s `os.homedir()` ignores `process.env.HOME`; `bun` 1.3.11 + Node 20 lack `node:sqlite`.
-- **Worktree codegen-bootstrap gap**: `EnterWorktree` skips `bunx fit-codegen --all`; run manually or trust CI.
-- **Name-sounds-adjacent decoys**: when a design names a CI workflow, verify it actually runs that script + cite the *mechanism* not the *frequency* (1020 R2 + 1030 R1).
-- **Codegen-repair direct PR**: diagnosed bug + "spec or fix" delegation + verifiable repro → direct PR with `Closes #N` (#1039 + PR #1042).
-- **Transitive dep masquerade**: declare statically-imported X in `dependencies` — `bun build --compile` tree-shakes transitives.
-- **Cross-repo manifest rollout transient**: design treats the `(t₁, t₂)` window as a first-class state.
-- **Microdata itemprop namespace resolution** (1190): cross-namespace predicates must be emitted as full URIs in the itemprop attribute.
-- **Pipeline-node dep additions are architectural, not risks** (1190 D12): surface as Key Decision, not risk-list footnote.
-- **`upload-artifact` drops the +x bit** (1420): any consumer that runs/ships a downloaded binary must `chmod +x` first.
-- **Guard probes gate on `paths:` filters** (1420): when an app-assembly recipe moves into a file the probe doesn't watch (e.g. `justfile`), the probe silently stops firing — extend the filter in the same change.
-- **Compiled-binary crashes are invisible under `bun run`** (1420): verify `bun build --compile` compile-readiness against the *compiled* artifact, exercising the real failing path (fit-codegen's `util.Long` crash is at proto `resolveAll()`, not `--help`).
+
+## Active Experiments
+
+- **Exp SE 1411-A** (Issue #1412, obstacle #1411) — Next `kata-plan` route: enumerate cited primitives in `design-a.md` via TodoWrite and Read each source *before* first `Write(plan-a*.md)`. Predicates: P1 100% pre-draft coverage; P2 zero primitive-contract R1 Blockers; cost ≤40 pre-draft Reads (baseline 21). N=2 support → propose `kata-plan § Read first` amendment. Horizon: 2026-06-11. **Refinement after run-63**: enumeration must include the test file hosting new assertions, surfaced by R2 consensus High on `inputs.inboxUrl`/`inputs.inbox_url` snake-case (12 Reads << 40 ceiling but test-surface gap not covered).
 
 ## Open Blockers
 
 - **Human-gate cadence** — 0510 design needs new approval channel; 600 Steps 2b/3 (hardware TCC, homebrew-tap + PAT). Single structural bottleneck for Dim 1 throughput.
 - **PR #607 CHANGES_REQUESTED** — `c2c13066` addresses both reviewer questions; awaits human dismissal + `design:approved` label.
-- **RFC #804 producer-routing** — verdict deadline 5/13. If unresolved, conditional Dim 2 amendment fires.

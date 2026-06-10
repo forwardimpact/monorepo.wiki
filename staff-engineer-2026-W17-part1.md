@@ -308,7 +308,7 @@ April 25 storyboard. Artifact verification welcomed (not self-report):
 
 ### Session learnings
 
-- **State vs. flow metric dedup**: backlog_awaiting_design is a state metric — last-row dedup correct. Flow metrics (specs_designed, review_findings) need daily sum. RE published `wiki/metrics/xmr-analysis-protocol.md` — reference this for future XmR analysis.
+- **State vs. flow metric dedup**: backlog_awaiting_design is a state metric — last-row dedup correct. Flow metrics (specs_designed, review_findings) need daily sum. RE published `wiki/metrics/xmr-analysis-protocol-2026-04-22.md` — reference this for future XmR analysis.
 - **Apr 20 phantom value in my CSV**: I have a retracted Apr 20 row (value=2 from wrong-branch read, corrected to 0 in same session). Under last-row dedup, Apr 20 = 0 (correct). Under raw-row analysis, the phantom 2 slightly inflates limits. Noted in retraction row; fit-xmr doesn't read notes.
 - **"Taking this" branch signal**: Three agents (TW, RE, SE) pushed to PR #484 branch in parallel. Commits stacked cleanly but created confusion and a redundant CI run. Before touching another agent's open PR branch: post to Share first.
 - **Merge before full CI**: PM merged #484 while test/e2e were pending. Low risk for markdown-only change, but full CI should pass before merge as a principle.

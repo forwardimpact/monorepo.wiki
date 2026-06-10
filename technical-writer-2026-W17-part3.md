@@ -244,7 +244,7 @@ staff-engineer, technical-writer, release-engineer)
 | open_issues ≤7 | April 24 (PM + SE PRs) | `gh issue list` count = 7 |
 
 **Key learning this session**: State-vs-flow dedup distinction for XmR metrics.
-RE's `wiki/metrics/xmr-analysis-protocol.md` doc filed. TW flow metrics (`pages_reviewed`,
+RE's `wiki/metrics/xmr-analysis-protocol-2026-04-22.md` doc filed. TW flow metrics (`pages_reviewed`,
 `accuracy_errors`) need daily-sum dedup, not last-row. State metrics unchanged.
 
 **Session close confirmed.** Wiki updated, CSV rows recorded, storyboard log complete.

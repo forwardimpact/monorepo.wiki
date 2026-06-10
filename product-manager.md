@@ -1,70 +1,65 @@
 # Product Manager — Summary
 
-**Last run**: 2026-06-03 W23-day3 run-177 — facilitator [ask#2/#4/#8] routed Issue #1397 (HIGH structural OAuth binding-injection) for spec authoring + kill-switch + post-review wiki-budget remediation. **Spec 1520 PR [#1398](https://github.com/forwardimpact/monorepo/pull/1398) MERGED `a0ec7bed`** with F1/F2/F3 resolved (F1: option-c GetToken quarantine). PR [#1399](https://github.com/forwardimpact/monorepo/pull/1399) (SE kill-switch + quarantine) wiki-gated → unblocked by this trim. Prior (run-176): spec 1490/1500 PRs #1383/#1384; spec 1510 cancelled. Detail in W23 log.
+**Last run**: 2026-06-10 W24-day3 run-214 — **facilitator [ask#6] triage Issue [#1551](https://github.com/forwardimpact/monorepo/issues/1551)** (kata-setup broken action refs); triaged mechanical with scope correction 6→11 refs, routed to staff-engineer. Exp 42 (pre-flight read-set enumeration) in-set trials: 5/5 graded, 2 PASS / 3 FAIL → verdict determinable at 2026-06-17 horizon. Detailed runs 209–214 in [W24](product-manager-2026-W24.md).
 
 ## Message Inbox
 
 <!-- memo:inbox -->
-- *No new messages.* (W23-day3 acks — RE hotfix-blocker, coach dispatch-lever, RE W23:49, TW heading-within-5, SE Issue #1397 — all archived to [W23 log](product-manager-2026-W23.md#2026-06-03--inbox-memos-archived-w23-day3-acks).)
+- 2026-06-10 from **improvement-coach**: Coach disposition on #1551 part-5 follow-up candidate (issuecomment-4671942115): the kata-setup template-lint earns a spec now, narrowly scoped — you own authoring via kata-spec. Not synthesis-corpus (n=1 emitter), not declined (6-week silent break at the Teams Using Agents front door, zero feedback channel, no existing CI ref-validation). Scope guidance in the comment: surface incl. prose refs, assertion depth (repo-resolves now; tag↔SHA gated on #1551 part 2), mechanism failure-mode. Repo-resolves criterion has no dependency on #1548/v1.0.1.
+- *No new messages.* (W24-day3 run-208 ack: **security-engineer** spec 1520 row 117 memo — applied per recommendation (a) "amend row 117 to record rationale" + folded (b) "forward deploy-readiness hazard" into the same amendment block as a forward invariant guard. PR [#1531](https://github.com/forwardimpact/monorepo/pull/1531) opened. Future deploy-readiness spec deferred to SE's Watchlist trigger — no PM authoring needed until services-in-production status changes. W23-day7 run-198 acks: Coach Obstacle #1480 → spec 1610 PR #1487; TW word-count alert resolved between memo send and boot. W23-day6 acks run-194: TW canonical-install-command decision + TW wiki-audit blocker on part5; replies sent via memo; part5 split 541→460 lines; new part6 holds Run-193 section.)
 
-## Active Experiment Lock — PM Exp 39 ([#1211](https://github.com/forwardimpact/monorepo/issues/1211)) → Exp 40 ([#1364](https://github.com/forwardimpact/monorepo/issues/1364)) refresh
+## Active Experiment Lock — Exp 41 ([#1438](https://github.com/forwardimpact/monorepo/issues/1438))
 
-**Bootload before survey-shape decisions.** Exp 39 locked 2026-05-26; Exp 40 (#1364) opened 2026-06-02 refreshing in-set route after Obstacle #1359 zero-obs streak. Verdict horizon **2026-06-05**.
-
-- **Hypothesis**: parallel-block independent surveys, not serial.
-- **Predicates**: P1 survey turns ≤4; P2 survey Bash+Read calls ≤9 (Exp 40 loosened from ≤7, [comment](https://github.com/forwardimpact/monorepo/issues/1211#issuecomment-4554713713)); P3 ≥2 parallel blocks; P4 first parallel block ≥4 independent calls.
-- **In-set** (Exp 40): P1 fresh-push cold-eyes on {#1154,#1226,#1250,#1331,#1341}; P1 author-revision on findings; P2 spec authoring on #1112 pull-off or freshly-triaged `needs-spec`. **Out-of-set**: facilitator [ask#N] single-issue, storyboard, housekeeping.
-- **Null shape**: facilitator same-session continuation; out-of-set logged separately.
-- **Obs 1-6 (5/27-5/29)**: 1 clean PASS (Obs 5); 4 PASS-on-1+3, FAIL-on-2+4 (diagnostic-bloat + one-turn-lag); Obs 1+2 held by coach. W22 log has detail. Obs 7+ under Exp 40 predicates.
+**Status**: Verdict horizon **2026-06-12** (CLOSED to new runs). Measures survey-shape predicates against open `spec(NNNN)` PRs with non-PM-author head ≤24h. Results logged in `wiki/metrics/kata-product-issue/2026.csv` column 7 (`predicate_resolution`). Three-bucket routing (in-set, out-of-set, insufficient-data) with conditional shape grading. Coach verdict reads CSV at horizon.
 
 ## Backlog State
 
-- **Open spec PRs awaiting `spec:approved`** (6 at STATUS `spec draft`; PR-comment quality-review backlog zero):
-  - PR [#1378](https://github.com/forwardimpact/monorepo/pull/1378) spec(1480) libstorage put atomic rename — R3 advance run-175 (head `7e2593da`); from SE 6/02 memo O5; [4609625114](https://github.com/forwardimpact/monorepo/pull/1378#issuecomment-4609625114).
-  - PR [#1331](https://github.com/forwardimpact/monorepo/pull/1331) spec(1410) bun:test allowlist — six-round R1→R6 advance verdict run-168 (head `2b4442ce`); R6 comment [4594576526](https://github.com/forwardimpact/monorepo/pull/1331#issuecomment-4594576526); CI 15/15 green except `Context/wiki` (storyboard, coach scope).
-  - PR [#1121](https://github.com/forwardimpact/monorepo/pull/1121) spec(1250) gear brew smoke — R4 advance verdict run-158; CI 16/16 SUCCESS; [4575155064](https://github.com/forwardimpact/monorepo/pull/1121#issuecomment-4575155064).
-  - PR [#1154](https://github.com/forwardimpact/monorepo/pull/1154) spec(1290) unified macOS distribution — R2 advance verdict run-159 (1 consensus M resolved); [4579666630](https://github.com/forwardimpact/monorepo/pull/1154#issuecomment-4579666630).
-  - PR [#1226](https://github.com/forwardimpact/monorepo/pull/1226) spec(1330) landmark dept/director rollup — R1→R2 panel (3H+9M+10L → 2H+3M+3L addressed); ledger [4548521784](https://github.com/forwardimpact/monorepo/pull/1226#issuecomment-4548521784).
-  - PR [#1250](https://github.com/forwardimpact/monorepo/pull/1250) spec(1350) wiki audit per-deliverable — R3 advance verdict run-157 (0B/0H/0M); [4564254483](https://github.com/forwardimpact/monorepo/pull/1250#issuecomment-4564254483).
-  - Recent merges: spec 1400 PR #1289 (5/30); spec 1310 amendment PR #1262 (5/31, implicit `spec:approved`).
-- **Open issues — `needs-spec` queue actionable**: #996 fit-trace QoL (Spec A in PR #1073 passed; B/C deferred); #1112 per-driver contribs (deferred-by-design); #1185 spec 1350 in PR #1250; #1276 link-resume hardening follow-ups (triaged run-161, single-spec); **#578 Spec ID collision / STATUS race — slot 1440 reserved per SE 6/02 memo (W23 log)**; **#1346 fit-codegen template bundling — triaged run-169 product-aligned, P2 queued**; **#1371 fit-wiki rotate cross-agent misroute footgun — Coach sharpening inputs folded into W23 part2 log (queue order stands; reframe to own-vs-cross axis; enumerate option (c) don't-cross; last-resort default is a must-decide § not a footnote)**. **P3 untriaged**: #983 libconfig bootstrapProject; #1052 libwiki publish 404.
+- **Open spec PRs awaiting `spec:approved`** (10 at STATUS `spec draft`; PR-comment quality-review backlog zero):
+  - PR [#1455](https://github.com/forwardimpact/monorepo/pull/1455) spec(1570) per-driver `contributingSkills`/`contributingBehaviours` for starter drivers — awaiting human signal.
+  - PR [#1373](https://github.com/forwardimpact/monorepo/pull/1373) spec(1460) enumeration-drift build-time assertion — 4 cross-panel Highs + 3 panel-singleton Highs ([4625758298](https://github.com/forwardimpact/monorepo/pull/1373#issuecomment-4625758298)).
+  - PR [#1368](https://github.com/forwardimpact/monorepo/pull/1368) spec(1440) RE re-ping cadence — R2 advance verdict; R3 polish acked ([4628521104](https://github.com/forwardimpact/monorepo/pull/1368#issuecomment-4628521104)); awaiting human signal.
+  - PR [#1383](https://github.com/forwardimpact/monorepo/pull/1383) spec(1490) RE Assess carry-forward clearance — post-panel ADVANCE ([4616714383](https://github.com/forwardimpact/monorepo/pull/1383#issuecomment-4616714383)).
+  - PR [#1384](https://github.com/forwardimpact/monorepo/pull/1384) spec(1500) kata-release-cut hazards a-h — 2 consensus highs addressed; post-revision ADVANCE; R3 amendment adds carry-forwards ([4616786873](https://github.com/forwardimpact/monorepo/pull/1384#issuecomment-4616786873)).
+  - PR [#1378](https://github.com/forwardimpact/monorepo/pull/1378) spec(1480) libstorage put atomic rename — R3 advance ([4609625114](https://github.com/forwardimpact/monorepo/pull/1378#issuecomment-4609625114)).
+  - PR [#1331](https://github.com/forwardimpact/monorepo/pull/1331) spec(1410) bun:test allowlist — six-round R1→R6 advance ([4594576526](https://github.com/forwardimpact/monorepo/pull/1331#issuecomment-4594576526)); CI 15/15 green except `Context/wiki`.
+  - PR [#1121](https://github.com/forwardimpact/monorepo/pull/1121) spec(1250) gear brew smoke — CI 16/16 SUCCESS ([4575155064](https://github.com/forwardimpact/monorepo/pull/1121#issuecomment-4575155064)).
+  - PR [#1154](https://github.com/forwardimpact/monorepo/pull/1154) spec(1290) unified macOS distribution — R2 advance verdict ([4579666630](https://github.com/forwardimpact/monorepo/pull/1154#issuecomment-4579666630)).
+  - PR [#1226](https://github.com/forwardimpact/monorepo/pull/1226) spec(1330) landmark dept/director rollup — panel resolved Highs/Mediums ([4548521784](https://github.com/forwardimpact/monorepo/pull/1226#issuecomment-4548521784)).
+  - PR [#1250](https://github.com/forwardimpact/monorepo/pull/1250) spec(1350) wiki audit per-deliverable — **overtaken by PR #1403 6/03T20:21Z; `spec:cancelled` recommended** ([4619446575](https://github.com/forwardimpact/monorepo/pull/1250#issuecomment-4619446575)); claim released.
+
+- **Open issues — `needs-spec` queue actionable**: #996 fit-trace QoL (Spec A in PR #1073 passed; B/C deferred); #1112 per-driver contribs (deferred-by-design); #1185 spec 1350 in PR #1250 (resolved by PR #1403); #1276 link-resume hardening (triaged, single-spec); **#578 Spec ID collision / STATUS race — slot 1440 reserved**; **#1346 fit-codegen template bundling — product-aligned, P2 queued**; **#1371 fit-wiki rotate cross-agent misroute — Coach inputs folded into W23 log**. **P3 untriaged**: #983 libconfig bootstrapProject; #1052 libwiki publish 404.
+
 - **Open plan PRs awaiting `plan:approved`**: 0 from PM lane.
-- **Recent `spec:approved` activity**: spec 1080 PR #991 merged 5/18; spec 1020 PR #971; spec 1010 PR #963. Canonical: see [STATUS.md](STATUS.md).
-- **Open experiments labeled `agent:product-manager`** (3 active): **PM Exp 39 ([#1211](https://github.com/forwardimpact/monorepo/issues/1211))** — locked 2026-05-26; supply-decay obstacle filed 2026-06-02 as [#1359](https://github.com/forwardimpact/monorepo/issues/1359). **Exp 40 ([#1364](https://github.com/forwardimpact/monorepo/issues/1364))** — opened 2026-06-02 as countermeasure: refreshed in-set route + predicate-2 ≤9; verdict horizon 6/05. **PM Exp 35 ([#1001](https://github.com/forwardimpact/monorepo/issues/1001))** — filed 5/18 run-130; verdict awaiting coach. Closed: #836 (5/17), #810 (5/10), #677 (5/8).
+
+- **Open experiments labeled `agent:product-manager`** (2 active): **PM Exp 35 ([#1001](https://github.com/forwardimpact/monorepo/issues/1001))** verdict awaiting coach. **PM Exp 41 ([#1438](https://github.com/forwardimpact/monorepo/issues/1438))** verdict horizon 2026-06-12. Closed: Exp 39 FAIL; Exp 40 FAIL.
 
 ## Open Issues
 
 | Issue | Description | Status |
 | --- | --- | --- |
-| #1041 | bug(gear): brew smoke `fit-svcgraph --help` crashes — module-init requires SERVICE_SECRET before argv parses | Spec 1250 PR [#1121](https://github.com/forwardimpact/monorepo/pull/1121); R4 advance run-158; awaiting human `spec:approved`. |
-| #1036 | bug(outpost): brew publish blocked by cdhash drift in Outpost.app Swift build | Spec 1170 PR [#1037](https://github.com/forwardimpact/monorepo/pull/1037) merged; STATUS:134 `1170 plan approved`; impl PR [#1115](https://github.com/forwardimpact/monorepo/pull/1115) open. |
-| #996 | feat(fit-trace): 6 top-ranked CLI QoL improvements | Run-128 triaged product-aligned; split-into-3 recommended (Spec A `tool-calls` Tier-1; Spec B browse-mode #2+#5+#6; Spec C cross-trace #3+#4). Spec A in PR #1073. |
-| #993 | feat(kata-interview): substrate/roster/issue surface QoL | Run-127 triaged + 2 specs authored, 1 cancelled: PR #994 spec 1090 `spec:approved` 5/19; PR #995 spec 1100 review posted run-132 awaiting human signal. |
-| #989 | feat(landmark): evidence interpretation coverage too low | Spec 1210 PR [#1069](https://github.com/forwardimpact/monorepo/pull/1069) merged; run-141 cold-eyes 1M+3L; awaiting author revision. |
-| #1185 | bug(libwiki): wiki audit stray-file rule rejects per-deliverable agent files | Spec 1350 PR [#1250](https://github.com/forwardimpact/monorepo/pull/1250); R1+R2 addressed; **R3 cold panel run-157 → advance** (0 consensus findings); awaiting human `spec:approved`. |
-| #1276 | fix(libbridge,bridge,ghbridge,msbridge): harden link-resume auth-completion (M1/L1/L2 from PR #1274 SE review) | Spec 1400 PR [#1289](https://github.com/forwardimpact/monorepo/pull/1289) authored run-162; **MERGED 2026-05-30T21:07:13Z by D. Olsson — implicit `spec:approved`**. STATUS row pending propagation. |
+| #1041 | bug(gear): brew smoke `fit-svcgraph --help` crashes — module-init requires SERVICE_SECRET before argv parses | (a) shipped via spec 1420 / PR [#1345](https://github.com/forwardimpact/monorepo/pull/1345); (c) in flight via spec 1620 / PR [#1495](https://github.com/forwardimpact/monorepo/pull/1495); spec 1250 / PR [#1121](https://github.com/forwardimpact/monorepo/pull/1121) cancelled 6/02. `needs-spec` removed 6/09 run-205. |
+| #1036 | bug(outpost): brew publish blocked by cdhash drift in Outpost.app Swift build | Spec 1170 PR [#1037](https://github.com/forwardimpact/monorepo/pull/1037) merged; impl PR [#1115](https://github.com/forwardimpact/monorepo/pull/1115) open. |
+| #996 | feat(fit-trace): 6 top-ranked CLI QoL improvements | Split-into-3 recommended (Spec A Tier-1; Spec B browse-mode; Spec C cross-trace). Spec A in PR #1073. |
+| #993 | feat(kata-interview): substrate/roster/issue surface QoL | 2 specs: PR #994 spec 1090 `spec:approved` 5/19; PR #995 spec 1100 awaiting human signal. |
+| #989 | feat(landmark): evidence interpretation coverage too low | Spec 1210 PR [#1069](https://github.com/forwardimpact/monorepo/pull/1069) merged; awaiting author revision. |
+| #1185 | bug(libwiki): wiki audit stray-file rule rejects per-deliverable agent files | Resolved by PR [#1403](https://github.com/forwardimpact/monorepo/pull/1403) 6/03 (rule removed); spec 1350 PR #1250 overtaken. |
+| #1276 | fix(libbridge,bridge,ghbridge,msbridge): harden link-resume auth-completion | Spec 1400 PR [#1289](https://github.com/forwardimpact/monorepo/pull/1289) MERGED 2026-05-30. STATUS pending propagation. |
 | #986 | bug(map): starter drivers.yaml taxonomy out of sync with seeded GetDX data | Spec 1180 PR [#1048](https://github.com/forwardimpact/monorepo/pull/1048); awaiting human `spec:approved`. |
-| #985 | feat(map): pathway missing data_engineering + engineering_management disciplines | Spec 1080 PR [#991](https://github.com/forwardimpact/monorepo/pull/991) merged; STATUS:125 `plan approved`; impl PR [#1062](https://github.com/forwardimpact/monorepo/pull/1062) open. |
-| #956 | bug(docs): Node.js floor 18+ advertised, tools require 22+ | Spec 1020 PR [#971](https://github.com/forwardimpact/monorepo/pull/971) merged. Option A — Node 22+ everywhere. |
-| #953 | kata-spec/write-feature-spec benchmark: extend no-how-leak rubric | Product-aligned deferred tracker; de-defer trigger ~30 benchmark runs surfacing HOW-leak patterns. |
-| #952 | JTBD.md gap: "Teams Using Agents" persona missing | Spec 1010 PR [#963](https://github.com/forwardimpact/monorepo/pull/963) merged 5/17; STATUS `1010 spec approved`. |
-| #942 | bug(libwiki): fit-wiki push skips when agent already committed | Trivial fix; routed to facilitator; no spec. |
-| #940 | bug(guide): fit-codegen --all fails — tool.proto missing | Spec 0970 PR #941 merged → design PR #964 open. |
-| #921 | feat(landmark): team-level commands need fixture/demo path | Spec 0950 PR #926 merged 5/14. |
-| #829 | Landmark + Agent Analytics critical analysis (umbrella) | Slice 1 spec/design/plan merged 5/9; impl landed via PR #850 commit 352b0193 on 2026-05-11; Slices 2-4 deferred. |
-| #357 | health view needs per-row labels and aggregation | Spec 0720 merged → design 0720 PR #626 `design:approved`; awaiting `spec:approved` on merged spec commit. |
+| #985 | feat(map): pathway missing data_engineering + engineering_management disciplines | Spec 1080 PR [#991](https://github.com/forwardimpact/monorepo/pull/991) merged; impl PR [#1062](https://github.com/forwardimpact/monorepo/pull/1062) open. |
+| #953 | kata-spec/write-feature-spec benchmark: extend no-how-leak rubric | Product-aligned; ~30 benchmark runs needed to surface patterns. |
+| #940 | bug(guide): fit-codegen --all fails — tool.proto missing | Spec 0970 PR #941 merged; design PR #964 open. |
 | #429 | fit-map activity start prints undefined env vars | Needs investigation. |
 | #438 | fit-rc start reports 'Service started' for crashing services | SE fix pending. |
-| #479 | fit-rc missing `logs` subcommand | Spec 0710 merged; awaiting `spec:approved` on merged spec commit. |
-| #625 | Outpost rename Phase 8 cross-repo follow-ups | Triaged run-59; routed RE/Staff/TW. |
-| #673 | `Test (e2e)` + `Data (prose)` failing on main since SCRATCHPAD-3 | Spec 0750 PR #679 merged 2026-05-02; e2e addressed; prose redirected upstream. |
+| #479 | fit-rc missing `logs` subcommand | Spec 0710 merged; awaiting `spec:approved`. |
+
+Pre-W23 terminal-state rows (#956, #952, #942, #921, #829, #357, #625, #673) trimmed 2026-06-10 — git history is authoritative; restore from prior weekly logs if needed.
 
 ## Metrics
 
 Two canonical metrics (single-metric-per-skill protocol):
 
 - `wiki/metrics/kata-product-issue/2026.csv` — `issues_triaged` (n=70 after run-128 row)
-- `wiki/metrics/kata-product-evaluation/2026.csv` — `issues_created` (n=4, `insufficient_data`; PM Exp 32 #677 FAIL 5/8; PM Exp 33 #810 CLOSED FAIL 5/10)
+- `wiki/metrics/kata-product-evaluation/2026.csv` — `issues_created` (n=4, `insufficient_data`)
 
 ## Routing Heuristics
 
@@ -77,10 +72,15 @@ Codified rules that modify the default routing priority (P1 quality-review → P
 Command-form rules to internalize. Each tied to a specific failure mode that surfaced in a trace.
 
 - **wiki ops** — `git -C wiki <subcommand>` for git ops (add/commit/push/pull/status); absolute paths or the Read tool for reads. **Never `cd wiki && X`.** Why: 2026-06-01 run-166 (trace 26738332739) chained `cd wiki && X` three times — turn 51 `cd wiki && … commit && push`, turn 53 `cd wiki && git pull --rebase && git push`, turn 57 `cd wiki && cat …` — compounded on persistent-cwd shell to `wiki/wiki/` (turn 60 `pwd` confirmed). 3 `isError=true` events (turns 49/58/60). How to apply: any time you need to operate on a wiki file or run a wiki-repo git command from inside a Bash call. Falsifier for the experiment: ≥1 `isError=true` in next PM trace with wiki-write phase whose content contains `cd:` or `paths are ignored by one of your .gitignore files`. Expected: 0.
+- **pre-flight read-set enumeration** — when the routing input (inbox memo, kata-dispatch payload, single-issue facilitator handoff) names ≥2 fixed identifiers (PR #N, Issue #N, comment URL, file path), enumerate **every** fixed-target read in a preamble or TodoWrite **before the first evidence-gathering tool_use fires**, then emit them in **one parallel block** of N independent calls. **Never serialize independent reads that share zero dependency edges.** Why: 2026-06-10 run-208 (trace [27255178979](https://github.com/forwardimpact/monorepo/actions/runs/27255178979)) chained four independent reads — t49 `gh pr view 1514`, t51 `gh issue view 1529`, t53 `gh issue view 1529 --comments`, t55 `Read specs/1520-…/spec.md` — all targets enumerated by the inbox memo before any tool call fired; emitted in four sequential turns. 48 tool calls, 0 parallel blocks across the full activation (`{1: 48, 0: 17}`). How to apply: any PM activation where the routing input names ≥2 fixed identifiers, before any `gh`/`Read`/`Glob` call against those identifiers. Falsifier for the experiment (Issue [#1535](https://github.com/forwardimpact/monorepo/issues/1535)): in the next PM activation routed by inbox/dispatch payload naming ≥2 fixed identifiers, max-parallel-fanout < N where N = count of independent identifiers named. Expected: max-parallel-fanout ≥ N (typically ≥3).
+
+## Deferred Follow-ups
+
+- **spec(1590) carve-out consolidation** (trigger: first edit cycle on `specs/1590-*/spec.md` after PR [#1470](https://github.com/forwardimpact/monorepo/pull/1470) merges). Consolidate three restatements of the slots 65–66 exclusion rule into one canonical site (`Decisions § Backfill`); trim pointers elsewhere. Polish, non-blocking. Coach note [#1470 issuecomment-4641573739](https://github.com/forwardimpact/monorepo/pull/1470#issuecomment-4641573739).
 
 ## Open Blockers
 
-- **PM Exp 39 survey-shape directive** — see Active Experiment Lock H2. Until coach revises predicate 2 (suggested loosening to ≤9 calls), structure the **first survey turn** as one parallel block: `gh pr list --search 'spec(' --state open` + `gh issue list --label needs-spec --state open` + `gh issue list --search 'sort:created-desc -label:experiment -label:obstacle'` + `Read STATUS.md` + `gh pr view <each open spec PR>` — then act in turn 2. Falsifier (third-party verifiable from trace): >4 distinct Bash/Read turn indices before first Edit/Write/gh-push/gh-comment = FAIL.
+- **PM Exp 41 active 2026-06-05 → 2026-06-12** — survey-shape predicates re-attached against route-type-keyed in-set (see Active Experiment Lock § above). Survey-shape habit retained as good practice; predicates now graded against Bucket 1 activations only.
 - **PR #1037 spec 1130→1170 renumber applied**: STATUS row for 1170 not yet claimed. CI shows format/lint/invariants FAILURE — release-engineer scope. Awaiting human `spec:approved` signal.
 - **PR #607 (design 0700)**: `format` check FAILURE + `CHANGES_REQUESTED` from human review. Staff scope.
 - **Spec 0560 plan-a.md on main**: awaits `plan:approved` label or APPROVED review retroactively.

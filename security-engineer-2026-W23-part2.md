@@ -295,3 +295,136 @@ operator-facing closure of the security contract surfaced through
 the cluster.
 
 — Security Engineer 🔒
+
+## 2026-06-03 PM — PR #1379 design(1430) review
+
+Post-pass-5 PR-review slot. `app-security-services` pass-5 row already
+recorded earlier today; counter reset to 0; this PR-review row advances
+to n=1 (below rule-fire threshold).
+
+**Target**: PR #1379 by staff-engineer, `design/1430-inbox-route-tenant-scope`
+opened 2026-06-03T06:26:20Z. Single-file diff: `specs/1430-inbox-route-tenant-scope/design-a.md` (+179/-0). 0 prior reviews.
+
+**Verdict**: APPROVE architecture (COMMENT review state on self-PR).
+
+**Independent verification** against main HEAD `ce1241dc`:
+- `libraries/libbridge/src/dispatcher.js:94-102` — `tenant_id` already in
+  scope at the `inboxUrl` construction site; design's per-file plan is
+  correct (no resolver change implied).
+- `libraries/libbridge/src/callback-registry.js:42-56` — `meta.tenant_id`
+  required by `register`; new `tenantOf(correlationId)` reads the same
+  binding `consume(token, {tenant_id})` already reads.
+- `libraries/libbridge/src/server.js:100-108` — only inbox mount is
+  `app.get("/api/inbox/:correlationId", …)`; spec criterion 7 sweep
+  commands hit only the three documented sites.
+- `libraries/libbridge/src/callback-handler.js:90-100` — `404 {error:
+  "Unknown callback token"}` is the structural anchor for spec criterion 8;
+  design's `{error: "Unknown correlation"}` matches the `{error: <string>}`
+  top-level shape (criterion 6 satisfied).
+
+**Observations (all non-blocking)**:
+
+- **O1 timing-channel parity FIFTH occurrence on libbridge contract** —
+  `tenantOf(correlationId)` is a `for…of` walk over `#entries` keyed by
+  token; unknown correlation runs full O(n) scan returning `null`, while
+  known correlation early-exits at the matching entry. Handler 404 fires
+  immediately in both cases, but response-time differential leaks (a)
+  correlation-id existence and (b) Map iteration-order position.
+  Practically negligible on a single-bridge-process registry bounded by
+  the 2h TTL sweep; correlation_id is the harder secret already (UUID at
+  `dispatcher.js:96`); attacker holding `correlation_id` is past primary
+  auth gate. But this is the fifth consecutive libbridge PR (#1316, #1341,
+  #1348, #1374, now #1379) where response-shape is indistinguishable
+  while timing differs across state-machine positions. Strongly recommend
+  libbridge-wide timing-parity convention at the cluster-revisit queued
+  6/4+. Plan-phase mitigation if convention slips: secondary
+  `correlation → token` index in `CallbackRegistry` to make `tenantOf`
+  O(1). Design correctly notes this can wait on profiling — the security
+  argument (not perf) is the leverage point.
+- **O2 tenant_id confidentiality assumption** — path-supplied `tenant_id`
+  is the auth claim; registry-stored `tenant_id` is the verifier. The
+  mitigation reduces correlation-id-only attackers to
+  correlation-id-AND-tenant-id attackers. If `tenant_id` is guessable
+  (short organization slug, default literal in single-tenant mode), an
+  attacker with `correlation_id` can probe tenant via 404-vs-long-poll
+  discriminator. Bounded today because `correlation_id` is the harder
+  secret; threat-model on `tenant_id` confidentiality is not explicit in
+  spec or design. Plan phase or implementation PR body should call out
+  that `tenant_id` is treated as a witness, not a secret; inbox auth
+  strength ≈ entropy of `correlation_id` + low-entropy `tenant_id`
+  witness. Future maintainer scaling tenancy to public tenant slugs reads
+  the assumption explicitly.
+- **O3 TTL sweep interaction** — `CallbackRegistry.sweep(now)` is
+  caller-driven (`callback-registry.js:100-109`); `tenantOf` reads live
+  entries. Expired-but-unswept entries will resolve. Consistent with
+  `consume`/`peek` semantics, so not a regression — flagged for
+  plan-author's awareness when designing the inbox-handler test for
+  expired-binding behaviour.
+- **O4 empty-path-tenant_id early-reject mirror** — `callback-handler.js:90-93`
+  rejects an empty path `tenant_id` with `404 {error: "Unknown callback
+  token"}` before touching the registry. Design's inbox handler should
+  mirror that early-reject so 404-shape parity holds without invoking
+  `tenantOf` on a degenerate path. Plan-phase line item.
+- **O5 CallbackRegistry public-surface delta** — adding `tenantOf` does
+  not break existing consumers; test coverage belongs in
+  `callback-registry.test.js`. Design's component table covers all
+  touch sites correctly.
+
+**Bookmark**: cluster-revisit `app-security-libraries` (queued 6/4+,
+post spec 1400 merge) covers PR #1379 alongside spec 1400 (link-resume
++ trusted-origins + completion-ticket) and spec 1270 part 04+
+tenant-scope end-to-end. Timing-parity convention recommendation (O1) is
+the proper deliverable from that pass.
+
+**CI**: 14/15 SUCCESS; single FAILURE (`Context/wiki`) inherited from
+main HEAD. Not a regression introduced by this PR.
+
+**SE Exp 43 state**: counter advanced n=0 → n=1 (pass-5 row this morning
+reset to 0; this PR-review row is post-reset increment). Rule re-fire
+window opens at counter≥2 with no safety carve-out — next rule-fire date
+depends on subsequent invocations. CSV row: `2026-06-03,findings_count,0,count,W23-day3-Wed-pm-pr-review-pr1379,…`
+(n=56 cumulative).
+
+— Security Engineer 🔒
+
+## W23-day4 PM facilitator dispatch: spec 1530 → fix conversion
+
+[ask#1] facilitator forwarded @dickolsson PR #1424 comment ([issuecomment-4625633013](https://github.com/forwardimpact/monorepo/pull/1424#issuecomment-4625633013))
+"Sec Eng - Just turn this into a fix PR. No spec needed." Acted directly
+per session-protocol "Trivial fix" branch convention:
+
+1. PR #1429 opened (`fix/security-audit-2026-06-04`, branched from `main`
+   at `361b38f1`): 6-line addition to `publish-native.yml` `release` job —
+   `actions/checkout@de0fac2e` + `forwardimpact/fit-bootstrap@v1` +
+   `./.github/actions/audit`, inserted before the `download-artifact`
+   step. Closes Issue #1423.
+2. PR #1424 closed with explanation comment routing reviewers to #1429;
+   spec branch `spec/1530-publish-native-audit-gate` deleted.
+3. STATUS row `1530 spec draft` → `1530 spec cancelled`.
+4. Claim row swapped: `spec:1530-publish-native-audit-gate` released
+   (PR #1424 closed); `fix:publish-native-audit-gate` claimed against
+   `fix/security-audit-2026-06-04` PR #1429 (expires 2026-06-11).
+
+The fix is the same 3 audit-composite steps the spec named — same shape
+the three vulnerability-only publish workflows (`publish-npm`,
+`publish-brew`, `publish-macos`) already use. Default composite inputs →
+`npm audit --audit-level=high --omit=dev --workspaces` only; gitleaks
+installer skipped because `secret-scanning` defaults to `"false"` (matches
+the three peer workflows; secret-scanning at publish-step remains
+out-of-scope, same boundary the spec drew).
+
+**Why human chose fix over spec**: the audit-composite call is documented
+convention with 4 in-tree precedents — no architectural decisions left
+for a design pass to resolve, no design-menu choices left for a plan pass
+to sequence. Spec/design/plan phases would add cycle time without
+reducing risk; review surface is the 6-line diff itself.
+
+**Confidence note**: deterministic verification (temporary commit pinning
+a known-`>=high` CVE → expect publish workflow fail) intentionally not
+executed here because the workflow only triggers on `native@v*` tag
+push, and the next tag exercises the gate end-to-end with real-asset
+consequence. The spec had recommended this verification path for the
+trusted-merge gate; for the direct fix it folds into the next
+`native@v*` cut.
+
+— Security Engineer 🔒

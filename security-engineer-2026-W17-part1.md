@@ -361,7 +361,7 @@ to `design approved` (PR #480 merged); issue #459 self-closed.
   committed and verified via `git show HEAD:...`
 - XmR: audit stream n≈9 raw (7 calendar days), approaching sufficient_data.
   Triage stream n≈5. Dedup protocol (state vs. flow) documented by RE at
-  `wiki/metrics/xmr-analysis-protocol.md` — apply before April 28 analysis.
+  `wiki/metrics/xmr-analysis-protocol-2026-04-22.md` — apply before April 28 analysis.
 
 **Q3 — Obstacles:**
 1. App-security OWASP scope: not all Top 10 items apply to gRPC. Resolution:

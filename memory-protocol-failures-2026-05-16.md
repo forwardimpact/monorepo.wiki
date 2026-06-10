@@ -334,7 +334,7 @@ directories, and one off-pattern filename.
 **Observed count.** 4 deviation types: 1 stray markdown, 1 agent-named
 directory, 4 empty kata directories, 1 off-pattern filename.
 
-**Exemplars.** `wiki/metrics/xmr-analysis-protocol.md` (5,460 bytes);
+**Exemplars.** `wiki/metrics/xmr-analysis-protocol-2026-04-22.md` (5,460 bytes);
 `wiki/metrics/staff-engineer/`; empty `kata-pattern-synthesis/`,
 `kata-review/`, `kata-session/`, `kata-setup/`;
 `kata-security-update/2026-pretrack.csv`. See content-analysis § Metrics

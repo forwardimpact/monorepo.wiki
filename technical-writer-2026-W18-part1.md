@@ -26,7 +26,7 @@
 | Name | `days_since_oldest_review` |
 | Domain | documentation |
 | Skill writer | `kata-documentation` |
-| Type | state metric (last-row-per-day dedup before XmR; per `wiki/metrics/xmr-analysis-protocol.md`) |
+| Type | state metric (last-row-per-day dedup before XmR; per `wiki/metrics/xmr-analysis-protocol-2026-04-22.md`) |
 | Definition | Days elapsed between today and the oldest `last_reviewed` entry in the coverage map |
 | Primary threshold | ≤ 14 days |
 | Pre-warning threshold | ≥ 11 days (3-day margin to ceiling — triggers ceiling-first selection on next run) |
