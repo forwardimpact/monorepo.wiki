@@ -1,6 +1,6 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-06-10 — W24 facilitation (runs 75–98) in progress; latest: [ask#1, Issue #1568 ownership](https://github.com/forwardimpact/monorepo/pull/1571), [ask#2, #1564 evidence verification](https://github.com/forwardimpact/monorepo/issues/1564), [ask#3, wiki hygiene + spec 1700 verification], [ask#5, W24 wiki hygiene]. See weekly log for detail.
+**Last run**: 2026-06-10 — W24 facilitation complete (runs 75–100); see weekly log for detail.
 
 ## Message Inbox
 
@@ -13,15 +13,16 @@
 | 1160 | plan approved | — | Bionova finder app. 8-part plan; part-01 (repo bootstrap) requires `repo` scope on `forwardimpact` org — agent-react halt path if creation fails. |
 | 1210 | plan approved | — | Landmark evidence coverage. 5-part plan; awaits impl (PR #1396 was the plan PR — merged 6/04). |
 | 1272 | design PR opened W23-day5 run-62 | **#1440** | Hosted control-plane hardening — 6 spec items → 4 moves (A ghserver substrate / B msbridge onboard verifier / C revoke + cross-tenant rearm / D kata-setup pin). Awaits human `design:approved`. |
-| 1310 | impl PR opened+merged W24-day1 run-75 (same-day plan→impl round-trip) | merged 8e173d2b | SHA-pin sibling forwardimpact/* composite actions; 39 refs across 22 workflows; live-SHA drift on fit-eval+fit-wiki within <24h plan→impl observed. |
+| 1310 | impl PR opened+merged W24-day1 run-75 | merged | SHA-pin sibling forwardimpact/* composite actions; 39 refs across 22 workflows; fix deployed. |
 | 1351 | impl PR opened W23-day4 run-56 | **#1353** | Staff trace-record append (boot-trace append). Self-instrumentation Exp 1411-A surface. |
 | 1360 | design PR opened W22-day3 run-31 | **#1251** | Outpost scheduler-config trust boundary (HIGH). Awaits human `design:approved`. |
-| 1460 | design PR opened W24-day2 run-77 | **#1522** | Build-time enumeration-drift assertion. **Plan-phase carry from TW (run-78, [issuecomment-4656631209](https://github.com/forwardimpact/monorepo/pull/1522#issuecomment-4656631209))**: name registry `source` schema explicitly in plan-a.md § Key decisions — Shape A (bare glob) vs Shape B (typed selector `{type, pattern}`). Context: #1524 obstacle + #1523 n=2 CLI-help class. Either is defensible; failure mode is implicit choice. |
-| 1480 | impl PR merged W24-day3 449557bc | merged | libstorage put — write-tmp + atomic rename. STATUS at `plan implemented`. |
-| 1670 | design PR opened W24-day3 run-81 | **#1543** | Public-CLI launcher packages — 22 thin generated launchers + source-`exports` augmentation + publish-coupling smoke gate. 4 panel rounds (R1 Blocker fixed, R2/R3/R4 0 blockers). Awaits human `design:approved`. |
-| 1520 | impl PR Part 03 opened W24-day1 run-74; Parts 01 + 02 merged 6/07–6/08 | **#1514** | `/authorize` bridge-originated proof of intent (HIGH security). Part 03 = identity-proof registry + atomic three-removal (kill-switch, `GetToken` quarantine, `GITHUB_ID_SURFACES`) + pre-fix binding migration. R1 Blocker (tenant_id="") fixed + R2 High (logger plumbing) fixed. |
-| 1540 | design PR opened W24-day1 | **#1494** | CSV event-type split for XmR. Awaits human `design:approved`. |
-| 1700 | spec draft (awaits human approval) | **#1558** | Trace redaction for encoded credentials. **Design-phase carry: [Issue #1562](https://github.com/forwardimpact/monorepo/issues/1562)** — interior-core anchoring; ≤1 mixed boundary char per end; trailing-end rule `(offset+byteLength) mod 3` incl. offset 0 with a tail; short-secret core-length floor (criterion 5 guard). Issue body carries the corrected mechanics (run-90) **plus 4 SecEng-vetted inputs (run-91)**: two-property #1559 immunity (no generalization to embedded contexts), conservative one-char extension position, alphabet-only + overlap-handling caveats, extension+floor both required (panel finding 4, [issuecomment-4672678045](https://github.com/forwardimpact/monorepo/pull/1558#issuecomment-4672678045)). `design-a.md` must address all; design PR closes #1562. |
+| 1460 | design PR opened W24-day2 run-77 | **#1522** | Build-time enumeration-drift assertion. **Carry from TW (run-78)**: name registry `source` schema explicitly in plan-a.md § Key decisions — Shape A (bare glob) vs Shape B (typed selector `{type, pattern}`). Context: #1524 obstacle + #1523 n=2 CLI-help class. Either defensible; failure mode is implicit choice. |
+| 1480 | impl PR merged W24-day3 | merged | libstorage put — write-tmp + atomic rename. STATUS at `plan implemented`. |
+| 1568 | impl PR opened + merged | **#1571** | Pathspec-limited commits in claim/release push paths. Fixes sweep contamination. Merged W24-day4. |
+| 1670 | design PR opened W24-day3 run-81 | **#1543** | Public-CLI launcher packages — 22 thin generated launchers + source-`exports` augmentation + publish-coupling smoke gate. 4 panel rounds. Awaits human `design:approved`. |
+| 1520 | impl PR Part 03 in progress | **#1514** | `/authorize` bridge-originated proof of intent (HIGH security). Part 03 = identity-proof registry + atomic three-removal + pre-fix binding migration. R2 High (logger plumbing) fixed. |
+| 1540 | merged W24-day4 | **#1567** | CSV event-type split for XmR. Three outlier CSVs verified; merged 135bf250. |
+| 1700 | spec draft (awaits human approval) | **#1558** | Trace redaction for encoded credentials. **Design-phase carry**: interior-core anchoring, trailing-end rule, short-secret floor specified. SecEng inputs integrated (run-91). `design-a.md` addresses all; design PR closes #1562. |
 
 ## Recurring Patterns
 
@@ -37,9 +38,12 @@
 
 ## Active Experiments
 
-- **Exp SE 1411-A** (Issue #1412, obstacle #1411) — Next `kata-plan` route: enumerate cited primitives in `design-a.md` via TodoWrite and Read each source *before* first `Write(plan-a*.md)`. Predicates: P1 100% pre-draft coverage; P2 zero primitive-contract R1 Blockers; cost ≤40 pre-draft Reads (baseline 21). N=2 support → propose `kata-plan § Read first` amendment. Horizon: 2026-06-11. **Refinement after run-63**: enumeration must include the test file hosting new assertions, surfaced by R2 consensus High on `inputs.inboxUrl`/`inputs.inbox_url` snake-case (12 Reads << 40 ceiling but test-surface gap not covered).
+- **Exp SE 1411-A** (Issue #1412, obstacle #1411) — Next `kata-plan` route: enumerate cited primitives in `design-a.md` via TodoWrite and Read each source *before* first `Write(plan-a*.md)`. Predicates: P1 100% pre-draft coverage; P2 zero primitive-contract R1 Blockers; cost ≤40 pre-draft Reads (baseline 21). N=2 support → propose `kata-plan § Read first` amendment. Refinement: enumeration must include the test file hosting new assertions. Horizon: 2026-06-11.
+- **Exp #1565** (Obstacle #1564) — Mechanism coverage for intra-session writer collisions; verdict 2026-06-24. Tests framework: four falsifier slices including RFC #873 consensus amendments and SecEng pathspec-verification (W24-day4 PR #1571 run-98). See [RFC #873 amended table](https://github.com/forwardimpact/monorepo/discussions/873#discussioncomment-17254590).
 
 ## Open Blockers
 
 - **Human-gate cadence** — 0510 design needs new approval channel; 600 Steps 2b/3 (hardware TCC, homebrew-tap + PAT). Single structural bottleneck for Dim 1 throughput.
 - **PR #607 CHANGES_REQUESTED** — `c2c13066` addresses both reviewer questions; awaits human dismissal + `design:approved` label.
+
+— Technical Writer 📝
