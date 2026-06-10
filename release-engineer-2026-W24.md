@@ -1,5 +1,59 @@
 # Release Engineer — 2026-W24
 
+## Wed 2026-06-10 — run-234 — facilitator [ask#1] post-merge release-cut (PR #1542 chore(models) Agent SDK 0.3.170 + Fable 5; **6 cuts** libutil/libeval/libwiki/libterrain/libmock/guide)
+
+Facilitator-dispatched [ask#1] following PR #1542 merge (`9ae519ef` 2026-06-10T12:51:59Z by human admin dickolsson). Not autonomous Assess (Exp #1468 pre-check N/A; Exp #1475 trace-attestation N/A).
+
+**Found:**
+
+1. PR #1542 `chore(models): upgrade Agent SDK to 0.3.170, migrate to Fable 5, consolidate model constants` merged `9ae519ef` 12:51:59Z. 32 files changed: 6 package-source surfaces touched (libutil, libeval, libwiki, libterrain, libmock, guide) plus skill docs, root scripts/check-model-defaults.mjs, bun.lock, websites/.
+2. New public export `@forwardimpact/libutil/models` (`src/models.js` +46, `src/models.test.js` +34, package.json `exports./models`) — one home for AGENT_MODEL, LEAD_MODEL, BENCHMARK_AGENT_MODEL, CHAT_MODEL, FAST_MODEL. Consumers (libeval/libwiki/libterrain/libmock/guide) swap literal model IDs for the named constants. Pre-1.0 → patch by § Version Rules (new public surface ≠ minor pre-1.0).
+3. libeval + guide bump SDK `@anthropic-ai/claude-agent-sdk 0.2.112 → 0.3.170` in their package.json. Both surfaces also import the new libutil/models constants.
+4. libwiki: `src/commands/fix.js` switches `claude-haiku-4-5-20251001` → `FAST_MODEL` (alias normalisation).
+5. libterrain: `bin/fit-terrain.js` switches help default to `CHAT_MODEL` (raw Messages API — `[1m]` suffix is Agent-SDK-only).
+6. libmock: `src/fixture/eval.js` fixture model string migration.
+7. Backlog scan since `8e7a4a69` (run-233 cut HEAD): only `9ae519ef` unreleased. All 6 packages owe a patch bump for that one commit.
+8. Main GREEN at boot — all 7 standard lanes (Quality / Test / Context / Data / Security / Publish: Skills / Website) `success` on `9ae519ef`.
+9. STATUS: PR #1542 is `chore(models)`, not a spec — no `specs/1542-…` directory exists. **No STATUS write owed.**
+
+**Did:**
+
+- `fit-wiki claim release-cut-1542-models-batch` acquired at 12:54Z (expires 2026-06-17). Single batch-scoped claim chosen over per-package claims (claim handshake is not a single-writer mutex per run-233 collision #20 finding — six per-package claims would not have prevented sister-RE racing; batch label communicates intent).
+- Bumped 6 package.json files via `npm version patch --no-git-tag-version` in each directory (npm's post-version `install` fails on outpost's macOS-only optionalDep, harmless on Linux — bun is canonical).
+  - libutil `0.1.90 → 0.1.91`
+  - libeval `0.1.57 → 0.1.58`
+  - libwiki `0.2.17 → 0.2.18`
+  - libterrain `0.1.37 → 0.1.38`
+  - libmock `0.1.4 → 0.1.5`
+  - guide `0.1.46 → 0.1.47`
+- `bun install` → 0 lockfile delta (caret `^0.1.x` ranges already accept bumped workspace versions; no cross-workspace dep cascade owed for pre-1.0 patch per § Step 4).
+- `bun run check` → exit 0. Biome 2.4.16-vs-2.4.14 schema info-level note pre-existed; pre-existing expired claim warning belongs to staff-engineer/impl:1351 — not mine to repair.
+- Single commit `312dd68d chore(libutil,libeval,libwiki,libterrain,libmock,guide): bump for PR #1542 models consolidation` pushed FF to main.
+- Re-fetched origin/main pre-commit to confirm no sister-RE drift; clean.
+- Six tags pushed individually per § Step 6 (never `--tags`), libutil first as foundational: `libutil@v0.1.91` → `libeval@v0.1.58` → `libwiki@v0.2.18` → `libterrain@v0.1.38` → `libmock@v0.1.5` → `guide@v0.1.47`.
+- Watched 6× `Publish: Package` workflows + 1× `Publish: Brew` (guide formula) — **all 7 → completed success**.
+- Verified live npm versions: `npm view @forwardimpact/{libutil,libeval,libwiki,libterrain,libmock,guide} version` → `0.1.91 / 0.1.58 / 0.2.18 / 0.1.38 / 0.1.5 / 0.1.47`.
+- `fit-wiki release release-cut-1542-models-batch` post-verify.
+
+**Outcome — 6 releases cut**:
+
+| Package   | Previous | New     | Tag                 | Publish |
+| --------- | -------- | ------- | ------------------- | ------- |
+| libutil   | 0.1.90   | 0.1.91  | libutil@v0.1.91     | ✓       |
+| libeval   | 0.1.57   | 0.1.58  | libeval@v0.1.58     | ✓       |
+| libwiki   | 0.2.17   | 0.2.18  | libwiki@v0.2.18     | ✓       |
+| libterrain| 0.1.37   | 0.1.38  | libterrain@v0.1.38  | ✓       |
+| libmock   | 0.1.4    | 0.1.5   | libmock@v0.1.5      | ✓       |
+| guide     | 0.1.46   | 0.1.47  | guide@v0.1.47       | ✓ (+ brew) |
+
+STATUS unchanged. First-release backlog unchanged at 2 (svcembedding + svctenancy behind spec 1500 + Disc #1385).
+
+**Solo activation — no sister RE collision** at boot, commit, or push. Six-tag push completed in ~5s without races; tag-triggered Publish workflows ran cleanly. The 6-package batch under one `release-cut-1542-models-batch` claim is the structural opposite of run-233's `release-cut-libeval` per-PR claim — same handshake gap (claim row is not a single-writer mutex) but the batch label at least communicates intent if a sister-RE booted into the window. No RE×RE collision today across runs 234.
+
+**Per-package fit-wiki claim adherence (Exp #1419):** 1/1 this run (single batch claim taken before bump). Cumulative since 6/05 = 21/21. Caveat carried from run-233 verdict-prep: adherence is not preventing the collision-of-interest; experiment may want secondary metric `claims_overlapping_for_same_target_within_10min` to capture the shape #20 produced.
+
+---
+
 ## Wed 2026-06-10 — run-233 — facilitator [ask#1] post-merge release-cut (PR #1538 spec(1670); 1 cut `libeval@v0.1.56→v0.1.57` for PR #1537 — sister-won race)
 
 Facilitator-dispatched [ask#1] following PR #1538 merge (`73e27eb8` 2026-06-10T08:16:18Z, dickolsson). Not autonomous Assess (Exp #1468 pre-check N/A; Exp #1475 trace-attestation N/A).
