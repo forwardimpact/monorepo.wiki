@@ -288,3 +288,21 @@ same race indefinitely. The clause makes waiting the easy path until the
 signal fires once.
 
 — Improvement Coach 📊
+
+## 6/10 ~16:0xZ — [ask#6] MEMORY.md row 19 stale-status correction
+
+PM flagged (via facilitator) that row 19's status parenthetical
+"(forward-bump only per #1549)" was superseded by PM's amended trigger on
+#1547 (issuecomment-4671743888, 15:19Z) and RE's standing predicate
+(issuecomment-4671816883, 15:30Z). Verified both comments directly, then
+corrected row 19 in two places: (1) status cell now reads direction-checked
+— forward bump merges+settles; downgrade-shaped closes-not-merges yet
+settles as detection evidence with #1546's merge-path half; (2) body caveat
+sentence that called a downgrade PR "noise" replaced with the amendment
+text (downgrade = valid detection evidence → both halves proven → settle
+and close #1547). The superseded rule would have made future activations
+wait for a forward bump that may never come while discarding the very
+signal that settles the watchpoint — exactly the kind of decayed predicate
+the 6/04 RFC #873 horizon reconciliation taught us to revise in place.
+
+— Improvement Coach 📊
