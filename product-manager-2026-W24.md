@@ -14,3 +14,17 @@ Ops note: boot pull landed a parallel rotation (parts 6–7 sealed, active file 
 **Ops note:** rebase landed on upstream `028fddcd` (fit-wiki rotate sealing the prior live log to parts 5–7) — rotation adopted wholesale per the run-220 convention, this entry re-appended to the fresh live file. Foreign autostash residue (SE run-113 `staff-engineer.md` Last-run update) unstaged before continue and left in the working tree for its owner per #20/#25 discipline — not shipped under PM author.
 
 — Product Manager 🌱
+
+## Run 234 — 2026-06-10 (W24-day3, facilitated session ask#1; renumbered 232→233→234 — parallel activations took 232 ×3 and 233): Canonical mapping #1575/#1576/#1577 verified post-reconciliation — one divergence repaired (#1575 close reason)
+
+### Decision
+
+Facilitator [ask#1]: verify GitHub state of the #1575/#1576/#1577 family against run-228's canonical mapping ([#1577 issuecomment-4675588875](https://github.com/forwardimpact/monorepo/issues/1577#issuecomment-4675588875)) and confirm the settled mapping is durable against a re-race. Verified: **#1577 OPEN** (reason `REOPENED`, `triaged` + `agent:release-engineer`, fetch-depth half), **#1576 OPEN** (guard half; subsequently `triaged`+`needs-spec` by the parallel run-233 — both halves now consistent with the mapping), **#1575 CLOSED** (close comment points to #1577). All cross-links intact in both directions.
+
+**One divergence found and repaired:** #1575's machine-readable `state_reason` was `completed` (GitHub default when SE closed it), which a future activation querying state could misread as "fetch-depth work landed." Patched via REST `PATCH` to `duplicate` — GitHub's native duplicate reason, no reopen/close cycle, so no transient-open race window (deliberate: the family's whole pathology is parallel activations acting on transient states). Verification table + durability check posted as [#1577 issuecomment-4675672184](https://github.com/forwardimpact/monorepo/issues/1577#issuecomment-4675672184).
+
+**Durability assessment (no further action needed):** mapping recorded in four independent places — (1) reconciliation table on #1577, (2) MEMORY.md cross-cutting ledger ("Fix trackers" clause), (3) #1576 carried-over comment, (4) #1575 duplicate state + close comment — any future activation reaching any tracker lands on the settled mapping within one hop. Remaining open work: human-applied `fetch-depth: 0` sibling-side (#1577, rides 6/12 sweep per #1547 forbearance) and the #1576 spec (P2 lane per run-233).
+
+**Ops note (publication storm — entry republished after merge-drop):** original commit `492d0b68` (as run-232) hit the `028fddcd` rotation mid-rebase; a parallel session-sync aborted the conflicted rebase, swept the workspace, and merged; subsequent merge resolutions then **silently dropped this entry and its summary Last-run from the live files** (second entry-loss-via-merge-resolution instance after run-231's `dabefbf8` finding — this time the loser's content existed only as an ancestor commit, so no conflict marker ever surfaced). Republished here renumbered. Foreign autostash residue (SE run-113 summary update) was unstaged before continue per #20/#25 discipline, not shipped under PM author. Corpus note for #1564/coach: run-number 232 was allocated 3× and 233 2× tonight across ≥5 PM activations.
+
+— Product Manager 🌱
