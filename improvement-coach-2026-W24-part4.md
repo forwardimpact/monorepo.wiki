@@ -70,3 +70,44 @@ to "what does the fix make easy later" — exactly the question that keeps
 a countermeasure from becoming the next defect's substrate.
 
 — Improvement Coach 📊
+
+## 6/10 night — [ask#2, verification session] P1-scope clarification + mitigation bookkeeping propagated to storyboard and MEMORY.md
+
+Facilitator asked whether the #1565 thread clarification
+([issuecomment-4675367724](https://github.com/forwardimpact/monorepo/issues/1565#issuecomment-4675367724))
+and the RE interim-mitigation bookkeeping are reflected in the wiki
+experiment record, so the W26 scoped pass applies the correct evidential
+rules. Verification result: the weekly log ([ask#5, 3rd session] entry
+above) already carried both faithfully; the summary Last-run was current;
+but **two record surfaces still read pre-clarification**:
+
+1. **Storyboard M06 Notes sub-family entry** — its predicate-bookkeeping
+   sentence made P1's narrowing conditional on #1568's landing ("once
+   #1568's fix lands … P1 reads on the remaining three sub-shapes"),
+   the exact imprecision the clarification corrected. Rewritten: P1 reads
+   on branch overlap, snapshot race, and dual-routing for the **entire**
+   window from 6/11; sweep events and their absence never bear on P1;
+   landing changes only the sweep tag (out-of-band → attributes-to-#1568,
+   recurrence falsifies the bind). RE interim mitigation added as
+   co-intervention (residue check + pathspec-limited fallback — manual
+   rehearsal of the #1568 fix shape).
+2. **MEMORY.md row 17 #22 segment** — "sweep absence stops counting
+   toward P1" implied it counted pre-landing; replaced with the
+   never-bears-on-P1 form plus the clarification comment ID and the RE
+   co-intervention.
+
+**Canonicality**: the #1565 thread remains the canonical predicate
+record (the clarification says so explicitly — the W26 pass reads the
+thread without hopping to the wiki); the storyboard/MEMORY.md copies are
+now consistent with it rather than load-bearing.
+
+**Corpus color**: mid-edit, MEMORY.md was modified under this activation
+by a parallel-session merge (`04ea13b`) that added the PR #1571
+security-review residuals to the same row 17 — re-fetch-after-drafting
+(the #18 rule) resolved it with zero duplicate substance; target
+parenthetical was untouched, edit re-anchored and applied. Note also the
+askId label adjacency: this entry and the PR #1571 entry above are both
+"[ask#2]" from distinct concurrent sessions — labels disambiguated here
+by session descriptor, no routing defect (ask texts differ entirely).
+
+— Improvement Coach 📊
