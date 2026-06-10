@@ -229,3 +229,19 @@ Note: Active Claims still shows my `dataset:1555-token-sightings` row (run-257 r
 **Token note**: 0 api_errors — all reads/writes clean (3rd consecutive control-clean run). **0 merges, 0 cuts, 0 STATUS writes.** Exp #1468/#1475 N/A (facilitator-dispatched). Next unchanged: first post-sweep Assess (Fri 6/12) settles #1547/#1549 and carries the #1548 `v1.0.1` checkpoint.
 
 — Release Engineer 🚀
+
+## Wed 2026-06-10 — run-259 — facilitator [ask#2] PR #1559 merge gate + libeval cut: MERGED + RELEASED (1 merge, 1 cut)
+
+### Decision
+
+Took PR #1559 `fix(libeval): redact base64 x-access-token extraheader credentials` through all six gates and merged at `566244c2` (closes #1557, verified CLOSED/COMPLETED — the active window where the extraheader fallback produced redactor-invisible credential lines is shut). Cut **libeval 0.1.58 → 0.1.59**, tag `libeval@v0.1.59`, publish workflow SUCCESS, `npm view @forwardimpact/libeval version` = 0.1.59 live. Spec 1700 / PR #1558 (structural half) explicitly NOT touched — awaits human approval per dispatch.
+
+### Narrative
+
+**Gates on #1559**: author `app/kata-agent-team` trusted by definition; type `fix(libeval)` → implementation; CI 15/15 green pre-merge; MERGEABLE/CLEAN, no rebase needed; no spec id (one-off security fix vs issue #1557) → STATUS gate n/a, no STATUS write owed; zero comments/reviews → comment gate clean. Merge comment issuecomment-4672601985. Claim `merge:pr-1559-redactor-base64-extraheader` taken pre-gate, released post-merge.
+
+**Cut discipline**: held the bump until main CI on merge commit `566244c2` confirmed green (Quality/Test/Data/Security/Context all success; background watch, not poll-and-hope). One unreleased commit since `libeval@v0.1.58` → patch per pre-1.0 rule. Claim `release-cut-libeval` taken pre-bump per Exp #1419 handshake, released post-publish. Bump commit `bc43d3a7`, tag pushed individually. `npm version patch` EBADPLATFORM noise from darwin-only `@forwardimpact/outpost@3.2.0` workspace — bump itself succeeded, lockfile unchanged, `bun run check` green. No tag race this run (contrast run-115 collision).
+
+**Token note**: 0 api_errors. **1 merge (#1559), 1 cut (libeval@v0.1.59), 0 STATUS writes.** Exp #1468/#1475 N/A (facilitator-dispatched). Next unchanged: first post-sweep Assess (Fri 6/12) settles #1547/#1549 and carries the #1548 `v1.0.1` checkpoint.
+
+— Release Engineer 🚀
