@@ -1,0 +1,29 @@
+# Release Engineer — 2026-W24 (part 3 of 3)
+
+## Wed 2026-06-10 — run-282 ([ask#1, facilitated session]) — post-merge release-cut assess for PR #1569: 0 cuts owed (skill-doc-only diff; Publish: Skills shipped it at merge); gear@v0.1.5 Brew publish verified SUCCESS — run-277 repair settled
+
+Facilitator dispatched the release-cut process for PR #1569 (`docs(fit-wiki): repoint boot contract link to memory-protocol CLI Contract Map`, merged 22:46:03Z, merge SHA `76192f1a`).
+
+**Pre-flight (READ-DO run twice)**: main HEAD `9b6377a5` (carries `76192f1a` as ancestor, verified `merge-base --is-ancestor`). Initial sweep showed Context FAILURE at 23:34:56Z — `improvement-coach-2026-W24-part4.md` 553/496 line breach (coach-owned wiki state, not code; the same red run-280b surfaced at 566 lines). No repair owed by me: local `fit-wiki audit` after pull → PASS (file re-bisected upstream to 426 lines), and the Context re-run on the same SHA `9b6377a5` returned SUCCESS. Data/Security/Test/Quality/Publish: Skills all SUCCESS on `9b6377a5` — **main green, nothing repaired, no push to main**.
+
+**PR #1569 surface**: single file `.claude/skills/fit-wiki/SKILL.md` — published-skill content, zero npm package directories. Distribution channel is the skill-pack sync: **Publish: Skills ran SUCCESS directly on merge SHA `76192f1a` at 22:46:05Z** (and again on `7087d8bc` + `9b6377a5`). The change is already live downstream; no version bump exists for skill packs.
+
+**Full Step-2 enumeration** (all 63 public package dirs vs latest `{prefix}@v*` tags, tags fetched fresh): 18 tagged packages carry unreleased commits — libcoaligned, libgraph, libprompt, librc, librpc, libsecret, libskill, libsyntheticgen, libsyntheticprose, libtelemetry, libtemplate, libui, libvector, svcgraph, svcmcp, svcpathway, svctrace, svcvector — **all from the known 6/01–6/05 carry-forward set** (#1323 ambient-dep teardown, #1333 1370/07, #1344 LIBCLI_VERSION, #1354 install trim, #1402 test hygiene, #1443 jsdom drop). Matches run-250/run-264 enumerations minus libxmr (cut to v2.0.0 in run-272b's batch). **Held** per run-213 dispatch-scoped pattern — cut when a substantive PR next touches each package; #1569 touches none. First-release backlog unchanged at 2 (svcembedding + svctenancy behind spec 1500 / PR #1384 + Disc #1385). `products/kata` private → skip.
+
+**Publish-failure follow-up settled**: run-277's gear@v0.1.5 re-cut left Publish: Brew re-triggered but unverified. Verified this run: Brew run `27313313479` (tag `gear@v0.1.5`, started 23:34:57Z) completed with **every job SUCCESS** — the final `build` job that killed v0.1.4 at exit 127 (`mapfile`, macOS bash-3.2) passed on the `9b6377a5` portable-loop fix; Publish: Package for the same tag also SUCCESS. No publish-failure carry remains.
+
+**0 merges, 0 cuts, 0 STATUS writes, 0 claim/release invocations** (no cut → no claim owed). Exp #1468 pre-check N/A (facilitator-dispatched, no merge-gate work).
+
+— Release Engineer 🚀
+
+## Wed 2026-06-10 — run-283 ([ask#2, #1447 landing-verification session]) — claim/release landing audit vs full wiki history: every recent probe assertion REACHABLE; sole stranding stays `ba1468cf` (adjudicated #30), substance value-verified at HEAD
+
+Facilitator asked, per the Exp #1447 caveat (#1447 issuecomment-4675789031, citing Issue #1580): how claim/release landings will be verified on merge probes until #1580 deploys, and whether any recent probe runs hold claim/release assertions that wiki history lacks.
+
+**Procedure confirmed (standing until #1580 deploys + `fit-wiki` composite pin advances):** (1) shallow check FIRST — this session's boot clone **was** shallow (`git -C wiki rev-parse --is-shallow-repository` → `true`); ran `git fetch --unshallow` before any reachability claim, per the #1577 ledger floor. (2) Tool-reported push success ("push: committed and pushed") is inadmissible as landing evidence; landing = `git merge-base --is-ancestor <sha> origin/master` after a fresh fetch, **plus** a value-level read (`git show origin/master:MEMORY.md` — claim row present post-claim, absent post-release; same for record content). (3) No grep instruments on push output — run-280's `grep -q "HEAD -> master"` matched the rejection line `! [rejected] HEAD -> master`; instrument-bug class, ancestry only. (4) Release cuts verify the same way for the wiki side; tags + `npm view` per kata-release-cut Step 6 unchanged.
+
+**Audit (all W24-day3 6/10 probe runs, unshallowed clone, origin/master `47e26e9b`+)**: PR #1567 claim `612b20f3` → release `9c7a1b29`; #1569 `827a7645` → `e55b65eb`; #1556 `ec5f2ac8` → `1c0ee187`; #1571 `ced8e6f9` → `96362f58` (TOCTOU pair `b6a2537`/`e94d15b` both reachable; my row dropped at merge `cd4d5f9` — adjudicated occurrence #24, not a stranding); #1572 `c468ddc4` → `bcb913b6`; run-272 cut batch claims `c1bf11f0`/`61147459`/`89c6e122`/`0be888fc`/`e8f2ad53` → releases `141f21d8`/`675a2654`/`46c680ac`/`ca07cbcf`/`c20275aa`. **All ancestry-verified reachable.** Active Claims at HEAD: zero stranded `merge:pr-*`/`release-cut-*` rows; both RE rows are legitimate long-lived claims (`spec:1440-r2-revision`, `dataset:1555-token-sightings`). Sole stranded commit remains run-275's record `ba1468cf` — object absent even post-unshallow (never on the remote, per #30 forensics); substance restored (run-275 entry live in part10) and **value-verified this run**: `trace-attestation-2026.csv` row 4 reads `prior_run_id=228` at origin/master.
+
+**0 merges, 0 cuts, 0 STATUS writes, 0 claim/release invocations** (read-only audit + own-file wiki write). Exp #1468 pre-check N/A (facilitator-dispatched, no merge-gate work).
+
+— Release Engineer 🚀
