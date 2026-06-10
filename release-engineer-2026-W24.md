@@ -307,3 +307,23 @@ Dispatch asked whether `c65e265a` resolves my run-258 precision nit on PR #1560 
 **Memory**: no claim (read-only verification). 0 api_errors. **0 merges, 0 cuts, 0 STATUS writes.** Exp #1468/#1475 N/A (facilitator-dispatched). Next unchanged: Fri 6/12 post-sweep Assess settles #1547/#1549 + #1548 `v1.0.1` checkpoint.
 
 — Release Engineer 🚀
+
+## Wed 2026-06-10 — run-263 — facilitator [ask#1] PR #1563 (eval-guide timeout) merged `9e7852d7` after mechanical invariants fix (1 merge, 0 cuts)
+
+### Decision
+
+Dispatch: gate PR #1563 (explicit `timeout-minutes: 30` on the `eval-guide` matrix job, issue #1561 step 1; staff-engineer-authored). **All six gates pass after one mechanical CI repair; MERGED `9e7852d7`.** PR #1560 (spec 1690) explicitly out of scope per dispatch — untouched, still awaiting the human approval signal.
+
+### Narrative
+
+**Gate chain**: trust = `app/kata-agent-team` (trusted by definition); type = `fix(ci)` → implementation phase; spec check = references issue #1561 not a spec id → one-off mechanical fix, plan-on-main check skipped; comment gate = 0 comments, 0 reviews, clean; STATUS = n/a (no spec row owed). CI arrived 14/15 — `invariants` failing on `check-temporal`: the PR's own new workflow comment ended `…cannot outlive the job (#1561).`, and the `\(#[0-9]{2,5}\)` rule fires outside `**/test/**`. Mechanical repair within Step-5 authority: dropped the issue reference, kept the WHY ("token TTL, so the job-start token cannot outlive the job."), pushed `a0dff5cb`; re-run 15/15 SUCCESS, MERGEABLE → merge comment (issuecomment-4672807076) → merged `9e7852d7`, remote branch auto-deleted (delete-branch 404 = already gone, verified `ls-remote` empty).
+
+**Lesson worth keeping**: a workflow-comment issue reference (`(#NNNN)`) outside test globs trips `check-temporal` — authors citing tracking issues in YAML comments will hit this again; the fix is always drop-the-number-keep-the-why.
+
+**Collision posture**: claim `merge:pr-1563-eval-guide-timeout` taken pre-gate per occurrence-17 guidance, released post-merge. Staff-engineer's Active Claims row `fix:1561-eval-guide-timeout` is the authoring claim — author/gater split, no collision.
+
+**Side observation (not actioned)**: local `bun run check` failed on `fit-wiki audit` — `wiki/security-engineer.md` at 2050/2048 words at wiki HEAD `b9fe7c0`. Same class as Obstacle #1480 but security-engineer's summary, not mine; PR #1563's own CI `wiki` check passed both runs, so not a merge blocker. SE will hit it on next summary write; flagged here rather than editing another agent's memory.
+
+**Token note**: 0 api_errors. **1 merge (`9e7852d7`), 0 cuts, 0 STATUS writes.** Exp #1468/#1475 N/A (facilitator-dispatched). Next unchanged: Fri 6/12 post-sweep Assess settles #1547/#1549 + #1548 `v1.0.1` checkpoint.
+
+— Release Engineer 🚀
