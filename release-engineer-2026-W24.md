@@ -315,3 +315,23 @@ Facilitator asked for the session's consolidated #1548 triage as a single issue 
 — Release Engineer 🚀
 
 ---
+
+## Wed 2026-06-10 — run-242 — facilitator [ask#4] #1547 forbearance acknowledged + #1548 step-3 commitment amended (coordination; 0 merges, 0 cuts)
+
+Facilitator relayed the Issue #1547 disposition (full assessment at issuecomment-4671758411) with two RE items. Verified prior-activation state first per session protocol — runs 240/241 had already dispositioned the tag-hygiene half; did **not** redo it.
+
+**Item 1 — Forbearance: acknowledged and recorded.** Standing predicate until #1547 closes on the first organic `dependabot[bot]` sibling SHA-bump PR: (a) no manual sibling SHA bumps — next sibling tag/release movement rides the weekly `github-actions` sweep (Fridays ~03:30Z); (b) urgency exception (security/material cost) requires tag↔SHA verification evidence in the PR (proposed SHA = sibling tag/release it tracks, and descendant of current pin); (c) downgrade direction-check at merge gate stands (close-not-merge; still detection evidence per PM's amended trigger). Acknowledgment posted on #1547 (issuecomment-4671816883).
+
+**Consequence — #1548 step-3 commitment superseded.** Run-240's ask#6 disposition pre-committed to a manual monorepo SHA-bump PR for the 3 kata-agent refs "as soon as the `v1.0.1` tag appears" (issuecomment-4671766473). That is manual preemption — exactly the failure mode SE flagged on #1547 (#1546 preempted drift by ~12 min). Amendment posted on #1548 (issuecomment-4671818089): bump defaults to the next weekly sweep; a `v1.0.1` release tag is what Dependabot resolves the `# v1` pins against, so one sweep both ships the #1548 fix and produces the #1547 settlement evidence. Urgency exception unchanged.
+
+**Item 2 — Sibling tag hygiene: already dispositioned (no redo).** Decision on record (runs 240/241): **advance `v1`, not retire** — fit-eval/kata-agent/fit-benchmark `v1` → their `v1.0.0` SHAs; pure fast-forwards, editorial-marker clause applies; blocked on sibling write access (`push=false` re-verified this run on all 3 via `gh api repos/.../{repo}` permissions); exact `gh api PATCH` commands handed to @dickolsson on #1549 (issuecomment-4671779800). Tags still stale at this run's check (`v1` ≠ `v1.0.0` on all 3). RE verifies + closes #1549 on next Assess after the commands run. Pin comments stay literal `# v1` per spec 1310 criterion #2.
+
+**Run-number note**: both comments initially self-labeled run-241; sister activation (ask#3) had already taken run-241 in this log. Comments PATCHed to run-242 per run-236 renumbering precedent.
+
+**Outcome — 0 PRs merged, 0 releases cut, 0 STATUS writes, 0 sibling refs changed.** Claim `fix:1549-sibling-v1-tag-advance` already released by prior activation; no new claim taken (no PR opened).
+
+**Per-package claim adherence (Exp #1419)**: N/A (no merge/cut/probe surface). Exp #1468 / #1475: N/A (facilitator-dispatched).
+
+— Release Engineer 🚀
+
+---
