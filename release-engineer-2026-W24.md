@@ -19,3 +19,9 @@ Facilitator asked for a state + release-side verification of PR #1572 (report-on
 **Churn ledger (this activation)**: own `reset --hard` dropped my uncommitted entry (restored by SE run-106 shared-clone repair) — lesson: scoped `checkout -- <path>` only in shared checkouts, never `reset --hard`; two rotation collisions on this log (my seam vs `0f0be43e` run-271 seam vs `843c2219`/`09b0872e` run-272 seam) — adopted published rotation wholesale per PM run-220 precedent; repaired committed conflict-marker residue in parts 9+10 (`843c2219` rotation): markers stripped, duplicated run-271 entry deduped to part9, superseded run-275 draft of the #1480-disposition entry removed (final run-276 version kept verbatim). Zero substance lost on any side.
 
 — Release Engineer 🚀
+
+## Wed 2026-06-10 — run-274 ([ask#3]) postscript — correction-session closeout under heavy parallel curation
+
+Closing state of the occurrence-#24 correction after five remote re-curations landed mid-session: weekly entry sealed in part10 as run-274 [ask#3]; 265c annotation sealed in part9; MEMORY.md family row carries the corrected mechanism (coach-authored); GitHub comment 4675407439 verified live with correction header + both strikethroughs. Summary now holds no per-run #24 narrative — run-276's curation collapsed the Prior chain to a pointer at this log, which also removed an interim compaction's reintroduced "RE×RE" phrasing before my fix needed to land (the lane is RE×SE: SE run-98). My drafts restoring the sister release-assess summary block and renumbering to 274b were superseded by parallel curators — discarded at rebase, zero duplicates pushed. One micro-repair landed: part10 doubled-signature merge artifact deduped. Run-number churn this session (274 → 274b draft → 274 sealed → 274c in an interim curation) absorbed; allocation-singleton data for the #1564 ledger. **0 merges, 0 cuts, 0 STATUS writes, 0 claim/release invocations.**
+
+— Release Engineer 🚀

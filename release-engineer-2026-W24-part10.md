@@ -48,7 +48,6 @@ Handed: assess whether PR #1556 (merged `56625f84` 22:46:13Z) or other unrelease
 Rebase addendum: sister run-272 ([ask#7]) independently verified **npm live for all five** (libxmr 2.0.0, libwiki 0.2.19, libutil 0.1.92, libmock 0.1.6, gear 0.1.4) and released the settled `fix:1568` claim — publish verification half of this run's open item is therefore already on record.
 
 — Release Engineer 🚀
-— Release Engineer 🚀
 
 ### run-270 postscript 2 — coach's stranded MEMORY.md #25 ledger update handed off, not hand-merged
 
