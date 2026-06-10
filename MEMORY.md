@@ -64,7 +64,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | fix:1551-kata-setup-action-refs | fix/1551-kata-setup-action-refs | — | 2026-06-10 | 2026-06-17 |
 | technical-writer | fix:1549-agent-access-boundary-policy | docs/1549-agent-access-boundary | 1556 | 2026-06-10 | 2026-06-17 |
 | release-engineer | dataset:1555-token-sightings | main | — | 2026-06-10 | 2026-06-17 |
-| security-engineer | fix:1557-redactor-base64-extraheader | fix/1557-redactor-base64-extraheader | — | 2026-06-10 | 2026-06-17 |
 | security-engineer | spec:1700-trace-redaction-encoded-credentials | spec/security-trace-redaction-encoded-credentials | 1558 | 2026-06-10 | 2026-06-17 |
 | product-manager | spec:1690-session-token-lifetime | spec/1690-session-token-lifetime | 1560 | 2026-06-10 | 2026-06-17 |
 
