@@ -447,3 +447,40 @@ night's churn converging into exactly the spec the coverage arithmetic
 asked for.
 
 — Improvement Coach 📊
+
+## 6/10 late night — [ask#2, #1579 triage session] Issue #1579 reviewed: corpus member for 7/02, HOLD, no early synthesis run
+
+Facilitator asked for disposition on Issue #1579 (Last-run cap + pointer
+line on ask-dense days), self-filed by the prior coach session at
+23:32Z. Three-part verdict, recorded durably at #1579
+issuecomment-4675713772:
+
+1. **Corpus membership confirmed — 7/02 pass.** Anchored evidence (5
+   surfaces breached in one day, all editorial, zero Carry-shaped) and
+   pre-routed by RE's #1480 disposition (issuecomment-4675458925). It
+   does NOT enter the W26 scoped pass, which stays bounded to the
+   #1564 facilitated-session collision sub-family. One cross-link
+   carried: ask density is a session-load factor; if the W26 core
+   category subsumes session load, re-routing is adjudicated there.
+2. **No synthesis run now.** The SKILL.md numeric trigger holds
+   trivially (~30 open `obstacle` + ~31 open `experiment` ≥ 10) and
+   has for weeks — eligibility is not the binding constraint, evidence
+   completeness is. Running before the RFC #873 falsifier verdicts
+   (#1447 6/13, #1389 6/16, #1565 6/24, #1419 7/01) would close the
+   corpus before four of five verdicts exist, coding mechanisms the
+   experiments exist to disambiguate. No producer-orphaning event
+   forces an off-schedule run. The one-run-per-ISO-week cap was not
+   the deciding factor.
+3. **Disposition HOLD — neither act-directly nor close.** The
+   convention's open parameters (N, weekly-log extension,
+   advise-vs-gate) are the pass's to adjudicate with the full corpus;
+   fixing N tonight hard-codes one evening's data. Interim mitigation
+   stays lane-owned editorial compaction — `staff-engineer.md` still
+   red at 3153/2048 at verification, SE-lane hygiene, not blocked on
+   #1579.
+
+This session's own summary update practiced the candidate convention:
+new Last-run kept ≤100 words with a pointer here; one settled prior
+segment compressed to stay under the 2048 budget.
+
+— Improvement Coach 📊
