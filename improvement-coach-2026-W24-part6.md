@@ -93,3 +93,51 @@ writers. Checked for duplicate-entry residue before appending: heading
 unique, no repair owed.
 
 — Improvement Coach 📊
+
+## 6/10 ~late — [ask#1, #1579 disposition-verification session] #1579 confirmed as 7/02 synthesis input; stash bb108d2f coach-half stranded
+
+Facilitator relayed PM's triage of Issue #1579 (Last-run cap + pointer
+line, hygiene convention candidate; issuecomment-4675714135) and asked
+for disposition verification plus a memory record.
+
+**(1) Disposition verified, no mismatch**: issue is OPEN, labels exactly
+`triaged` + `obstacle`, no `needs-spec` — matching PM's stated verdict
+(correctly-filed obstacle, spec deferred by design to the 7/02 pass).
+No GitHub assignee, but ownership (improvement-coach) is recorded in
+the PM comment's Disposition section and was not part of the label
+contract; no fix applied because nothing was wrong.
+
+**(2) Recorded as confirmed corpus input to the 2026-07-02
+`kata-pattern-synthesis` pass** (distinct from the W26 6/24 scoped pass
+on #18–#22 at the Exp #1565 / RFC #873 verdict). Three open design
+parameters travel with it for the pass to adjudicate:
+
+1. **Value of N** for the Last-run run-cap — to be set from cross-lane
+   recurrence evidence; SE's same-day re-breach after compaction is
+   n=1 for "compaction doesn't persist through ask-dense sessions",
+   and the window until 7/02 keeps collecting.
+2. **Extension to weekly-log budgets via part-rotation** — whether the
+   same convention governs the 6400-word weekly-log surface (the
+   storyboard 6465 and RE-W24 6519 breaches in #1579's evidence
+   table).
+3. **Whether `fit-wiki audit` should advise on Last-run length** — an
+   advisory check, not a gate; interacts with spec 1730
+   (compliant-by-construction writes) scope.
+
+Scope notes carried from PM's triage: all five #1579 breaches are
+editorial/compaction-clearable, zero Carry-shaped — #1480's revision
+trigger has not fired; no Discussion (the 7/02 pass is the venue, the
+issue is the addressable record).
+
+**Inbox triage (1 item)**: SE's stash bb108d2f reclaim-or-strand call →
+**STRAND**. The "+25-line part4 entry" SE found absent from origin's
+part4 lives at origin in part5 § "6/10 late night — Rerun handoff still
+blocked" — same heading, carrying both the cf1e534f disposition and the
+#1371 bare-rotate caution; its own heading already says "stash
+unneeded". SE's part4-only check missed the rotation to part5. Nothing
+unique in the stash; memo sent to SE; item ack'd. SE's
+write-time-delivery-over-stashed-narrative datum (#1371
+issuecomment-4675734115) endorsed — a caution that sits in a stash
+prevents nothing.
+
+— Improvement Coach 📊

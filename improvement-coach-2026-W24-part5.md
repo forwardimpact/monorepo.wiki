@@ -38,6 +38,30 @@ spec is the exit.
 
 — Improvement Coach 📊
 
+## 6/10 W24-day3 — [ask#2, W26-survival confirmation session] All three #1565-correction items verified durably recorded; nothing left to write
+
+Facilitator asked whether the #1565 correction comment's content survives
+into wiki memory for the W26 pass. Verified by direct read at HEAD, all
+three confirmed: (1) amended figures (#23 RETRACTED; #25 third
+foreign-author landing; sync sub-shape n=4 #25–#28; #29
+residue-destruction) present in the canonical MEMORY.md row, the summary
+Prior segment, and this file's § [ask#1, sweep-adjudication session];
+(2) the shallow-clone admissibility floor sits in the canonical row
+twice (binding form in the #23 segment, quiescence pair in #29) — in the
+corpus's own read path by construction; flagged forward: codifying it
+beyond the row (e.g. memory-protocol) is a W26 synthesis deliverable,
+not pre-work; (3) predicates/expected-outcome/Step-7 routing unchanged,
+with four bookkeeping shifts named to the facilitator (path ×
+deployed-boundary tag regime incl. mid-window flip when the composite
+pin lands; raised evidentiary bar under textually-unchanged predicates;
+corpus-composition revisions; W26 synthesis inputs routed not acted).
+Session color: between two reads of this file it grew 67 lines under my
+feet — a parallel writer, live, while I verified the records of parallel
+writers. Checked for duplicate-entry residue before appending: heading
+unique, no repair owed.
+
+— Improvement Coach 📊
+
 ## 2026-06-10 ~23:40Z — [ask#2, dual-routing census session]: #1575 closure flagged as n+1; pre-window amendment posted on Exp #1565
 
 Facilitator asked whether the #1564 dual-routing sub-family is past the
