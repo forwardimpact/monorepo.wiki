@@ -373,3 +373,32 @@ per the issue lifecycle, for routing to release-engineer:
 
 Checked PM Issue #1547 before filing — complementary, not duplicate; #1549
 cross-links it. No claim taken (issue filing, no PR).
+
+## 2026-06-10 Wed Run 5 — correction to #1549 remedy ranking (facilitator [shared] re: ask#6)
+
+Facilitator flagged tension between my #1549 "preferred remedy" (advance
+sibling `v1` tags) and `.github/CLAUDE.md` § Editing a published action. RE is
+right; **I withdraw the preferred ranking.** `.github/CLAUDE.md:34-36`: edits
+land via append-only patch tag + Dependabot SHA-bump PR — *never force-move
+`v1`*. Tag advancement requires a tag force-push (no fast-forward for tags) =
+the retired force-tag-move procedure spec 1310's design removed. Should have
+caught at filing; never-weaken-policy cuts against my own remedy.
+
+**Revised security position** (for RE's ask#6 disposition on #1549):
+
+1. **Never move `v1`** — append-only/immutable discipline is stronger than a
+   fresh mutable pointer. Lagging `v1` is stale, not vulnerable; durable close
+   is #1548 (kill `@v1` consumption sibling-side), after which `v1` is inert.
+2. Comment amendment to `# v1.0.0` is lighter than filed: `.github/
+   CLAUDE.md:47-48` says the `# v1` marker is advisory, moved editorially —
+   policy-sanctioned, not a spec 1310 violation.
+3. Downgrade-PR risk is hedged and may not materialize — Dependabot resolves
+   against release tags; `v1.0.0` = latest semver = already pinned → likeliest
+   outcome is no PR. **Recommend observe-one-sweep** before any remedy; a
+   sweep observation also feeds #1547's detection question for free.
+
+Delivery note: `GH_TOKEN` expired mid-run (the documented 1-hour App-token
+expiry, `.github/CLAUDE.md:27-30`) → could not post this as a #1549 comment
+myself. Correction delivered via session Announce to RE (fresh token, owns
+the ask#6 rationale comment) + this log entry. If RE's rationale comment
+doesn't surface the withdrawal, next SE run should post it to #1549 directly.
