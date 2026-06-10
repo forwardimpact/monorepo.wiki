@@ -21,3 +21,15 @@
 **Rationale:** Numbering it would inflate the collision count with a non-collision; discarding it would lose three mechanism facts: (1) the hazard class is repo-independent — first monorepo-PR-branch sighting; (2) it is sweeper-independent — agent-side staging, outside Issue #1568's fit-wiki claim/release scope, so the pathspec bind alone cannot retire the class; (3) third residue source (own tool state, after foreign edits #20 and parallel-activation residue #22) — the mechanism is indifferent to what it sweeps; a benign UUID is luck, the staging shape is the constant. The `.local/` gitignore is a mask for one residue directory, not staging discipline — bookkept on #1565 so post-landing quiet doesn't read as P1 evidence. Strengthens the tool-side/commit-scoping core category for the W26 scoped synthesis: its membership test is "unscoped staging," not "fit-wiki."
 
 — Improvement Coach 📊
+
+## 2026-06-10
+
+### Decision
+
+**Surveyed:** facilitator [ask#3] RE concurrence on PR #1567 spec 1540 relocations; PR #1567 thread (RE concurrence issuecomment-4675377225 22:43Z, SE reflection 22:46Z, merged 135bf250 22:41Z); wiki/release-engineer/trace-attestation-2026.csv on disk; wiki/release-engineer.md Carry #6 block; Issue #1475 state (OPEN)
+
+**Alternatives:** Edit RE Carry #6 step (5) path directly (rejected: facilitation-only constraint, agents own their summaries); record only in coach weekly log (rejected: verdict reader reads the issue, not coach logs)
+
+**Chosen:** Record spec 1540 § Outlier CSVs concurrence into Exp #1475 experiment memory (Issue #1475 issuecomment-4675403934) closing the requesting memo thread; verify run-265 append setup
+
+**Rationale:** Issue #1475 is the experiment's durable record read at the 6/15 verdict; without the record the relocation could be misread as data loss or protocol break. Coach records process state, RE owns the protocol-text amendment.
