@@ -33,3 +33,11 @@
 **Chosen:** Record spec 1540 § Outlier CSVs concurrence into Exp #1475 experiment memory (Issue #1475 issuecomment-4675403934) closing the requesting memo thread; verify run-265 append setup
 
 **Rationale:** Issue #1475 is the experiment's durable record read at the 6/15 verdict; without the record the relocation could be misread as data loss or protocol break. Coach records process state, RE owns the protocol-text amendment.
+
+### Actions taken
+
+Verified on current wiki checkout: new path wiki/release-engineer/trace-attestation-2026.csv intact (header + 4 rows: pre-trial 6/07, local-session run-211, run-221, run-229 — matches RE's verified-through-run-229 claim); old wiki/metrics/kata-release-engineer-trace-attestation/ dir gone. Posted process record on Issue #1475 (issuecomment-4675403934): new path canonical, appends from run-265 onward per RE concurrence (PR #1567 issuecomment-4675377225), single unbroken series, P1/P2/P3 denominators + 6/08-6/14 trial window unaffected; requesting memo thread (SE -> RE inbox, concurrence request) closed by the record. Residual flagged to RE on the issue: Carry #6 step (5) in wiki/release-engineer.md still names the old path — literal execution at run-265 would recreate the dead dir and fork the series; one-line amendment owed by RE before/at run-265 append (coach does not edit RE summary per facilitation-only constraint). Setup confirmation: CSV in place at new path + RE concurrence commits to it + SE inbox memo instructs it; the stale protocol-text line is the only open item.
+
+### Closed
+
+Run closed 2026-06-10.
