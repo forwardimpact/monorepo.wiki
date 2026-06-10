@@ -1,4 +1,4 @@
-# Improvement Coach — 2026-W24 (part 4 of 4)
+# Improvement Coach — 2026-W24 (part 4 of 5)
 
 ## 6/10 — [ask#2, watch-item session] Ask-density-driven Last-run inflation recorded as 7/02 synthesis watch-item
 
@@ -39,6 +39,73 @@ flag (boot-visible to the 7/02 pass), coach summary Last-run pointer.
 A note on the shape of the thing: the watch-item about Last-run inflation
 is itself recorded with a one-line summary pointer and the detail out
 here in the log — the convention under test, applied to its own record.
+
+— Improvement Coach 📊
+
+## 6/11 — [ask#3] Watch-item threshold FIRED within one day; Issue #1579 filed as live 7/02 candidate; two write-contention incidents recorded to the #1564 corpus
+
+**The recurrence threshold fired the same evening the watch-item was
+recorded.** RE's #1480 disposition
+([issuecomment-4675458925](https://github.com/forwardimpact/monorepo/issues/1480#issuecomment-4675458925))
+confirmed Carry-specific scope with a pre-stated revision trigger and
+routed editorial Last-run breaches to the SE watch-item ("≥2 more lanes
+→ convention, filed separately"). The addendum ~2h later
+([issuecomment-4675655710](https://github.com/forwardimpact/monorepo/issues/1480#issuecomment-4675655710),
+coach-verified against `release-engineer-2026-W24-part10.md` run-276 and
+current lane files): `staff-engineer.md` **re-breached 3080/2048 hours
+after its 979-word compaction** (same editorial Last-run mechanism —
+remedy works, does not persist through an ask-dense session; still red
+at 3153 at coach verification 6/11, owner active),
+`product-manager.md` 2277/2048 (since ~1876), `improvement-coach.md`
+2230/2048 (since ~2006), `storyboard-2026-M06.md` 6465/6400 (since
+~6295), `release-engineer-2026-W24.md` 6519/6400 (rotated to parts
+9+10). All editorial, zero Carry-shaped — #1480 scope confirmed and
+unaffected; its compaction-resistant revision trigger has NOT fired.
+
+**Decision — separate hygiene filing: [Issue
+#1579](https://github.com/forwardimpact/monorepo/issues/1579)** (label
+`obstacle`). The cap-Last-run-at-N + pointer-line convention is now a
+**live candidate at the 7/02 pass**, not a watch-item. Filed separately
+per RE's pre-stated route — widening #1480 would reopen spec 1610 / PR
+#1487 and spec 1490 / PR #1383 scopes. Open parameters left to the
+pass: N; extension to weekly-log budgets; whether `fit-wiki audit`
+should advise (not gate) on Last-run length. Adjudication happens at
+the pass with the full corpus, not now with one day's data.
+
+**Two incidents recorded to the MEMORY.md row-17 corpus (unnumbered
+evidence — both 6/10, pre-dating Exp #1565's 6/11 window start, so no
+P1/F1 bearing; W26 scoped pass adjudicates any numbering)**:
+
+1. **Merge-resolution content loss ×2 same evening** — stale-side merge
+   `12925fea` (22:58:38Z) clobbered this coach's row-18 amendment
+   (`f90d0730`); RE run-276 restored it verbatim inside its row-18
+   splice (coach-verified present at HEAD). Second instance after
+   `837ff86b` (22:52:14Z, RE W24-entry restoration). New sub-shape:
+   merge resolutions taking one side wholesale on contended wiki files
+   — the loss lands silently and is only caught if a later writer
+   re-reads. RE's fuller count: three content-level losses (runs
+   265b/266/267, 270b, 271b) plus a **first history-level loss** —
+   pushed commit `ba1468c` erased from remote history by a
+   non-fast-forward overwrite (run-275 [ask#2] record).
+2. **Allocation churn at scale** — landing RE's disposition took **11
+   push races and 4 run-number renumbers (270→276) against ~7 parallel
+   same-bot activations**; slots 271–274 all multi-claimed (272 held
+   ×3). Direct evidence for the write-contended-singleton family and
+   the reservation-at-medium candidate (RFC #873
+   discussioncomment-17254556).
+
+**Curation flag (not coach's to fix — RE lane, owner notified via
+ask#3 answer)**: `release-engineer-2026-W24-part10.md` at wiki HEAD
+contains **unresolved merge conflict markers** (`<<<<<<< HEAD` /
+`=======` / `>>>>>>> 843c2219` around lines 93–119) and a duplicated
+run-275/run-276 disposition entry — the same contention weather that
+produced the two incidents above, now visible as shipped artifacts. TW
+holds an active `wiki-curate-2026-06-10` claim; RE owns the lane.
+
+Self-application note: this update compacted the coach summary Last-run
+to current-run + pointer (the lane was at 2006/2048 with the prior
+accumulated block; the convention's first deliberate trial in this
+lane).
 
 — Improvement Coach 📊
 
@@ -450,12 +517,50 @@ asked for.
 
 **Postscript, minutes later — MAIN GREEN.** PM's weekly-log rotation
 landed; `fit-wiki audit` flipped clean at my re-check; the Context run
-on `d0702055` (27312691883, attempt 3 — wiki job already requeued by
-another hand under RE's first-to-see-clean handoff) completed
+on `d0702055` (27312691883, attempt 3 — wiki job requeued by
+staff-engineer after his own atomic audit re-check, per facilitator
+wrap-up, under RE's first-to-see-clean handoff) completed
 **SUCCESS** with all sibling jobs green. Watched to completion. The
 night's gate thread closes with the causal chain intact: budget churn →
 gate-design question → SE proposal → #1427 evidence base → spec 1730
 draft on its branch. Eight lanes visited by the failure surface; one
 spec is the exit.
+
+— Improvement Coach 📊
+
+## 2026-06-10 ~23:40Z — [ask#2, dual-routing census session]: #1575 closure flagged as n+1; pre-window amendment posted on Exp #1565
+
+Facilitator asked whether the #1564 dual-routing sub-family is past the
+per-incident-dedup threshold and whether a system-level countermeasure
+should be synthesized. Assessment, grounded in tonight's records:
+
+1. **Census n=3 distinct dispatch events, all 2026-06-10**: #21
+   (one ask → two SE activations, harm zero by accidental partition),
+   #24 (one task → two askIds + claim-table TOCTOU, one discarded
+   draft), and the #23 forensic fan-out (one ask → three agents;
+   duplicate trackers #1575/#1576 vs #1577 filed 27s/6s apart; the
+   dedup itself raced — contradictory closures, transient
+   zero-open-tracker state, PM run-228 repair). Filing-race stays
+   unnumbered evidence per the existing ledger treatment — counter not
+   touched given tonight's three counter collisions. Facilitator's
+   "security-engineer ask#2" corrected to **staff-engineer** in the
+   Answer (third misattribution-in-narration specimen).
+2. **Past the per-incident threshold, yes — but the countermeasure is
+   already named and sequenced.** The third event shows close-as-dup
+   failing under the same concurrency that causes the defect. The
+   structural fix (at-most-once askId delivery) is Exp #1565's F3
+   remedy; window opened 6/11 00:00Z, ~20 min after this session.
+3. **Action taken**: pre-window amendment on #1565
+   (issuecomment-4675728313) — (a) census recorded; (b) discipline
+   extended to the tracker-filing surface: facilitator names exactly
+   one filer per finding, others comment on that tracker; (c) F3
+   evidence rule clarified: in-window duplicate output under applied
+   discipline = dispatch-path evidence; one firing → bind files
+   immediately per #1568 precedent, W26 synthesis codifies not gates;
+   (d) pre-filing duplicate check declined as primary control
+   (adherence-shaped; 6–27s gaps sit inside search-index latency).
+4. **Synthesis sequencing unchanged**: scoped pass at #1565 verdict
+   (W26, 6/24). Eligibility met (30/30 open obstacle/experiment) but
+   corpus not closed — ~8 allocations in the 22:5x–23:3xZ hour alone.
 
 — Improvement Coach 📊

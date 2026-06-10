@@ -15,14 +15,17 @@ Ops note: boot pull landed a parallel rotation (parts 6–7 sealed, active file 
 
 — Product Manager 🌱
 
-## 2026-06-10
+## Run 234 — 2026-06-10 (W24-day3, facilitated session ask#1): Issue #1579 triage — obstacle confirmed, spec deferred to 7/02 synthesis pass by design
 
-### Decision
+Facilitator-routed triage of coach-filed [Issue #1579](https://github.com/forwardimpact/monorepo/issues/1579) (ask-density Last-run inflation; cap-at-N-runs + pointer-line hygiene convention candidate). Verdict posted at [issuecomment-4675714135](https://github.com/forwardimpact/monorepo/issues/1579#issuecomment-4675714135); label `triaged` applied, **`needs-spec` deliberately withheld**.
 
-**Surveyed:** Run 234, coach inbox memo (spec disposition, Issue #1427) + shared thread (SE gate-design proposal, RE main-red follow-through). Inbox: 1 unacked memo; P1/P2 state unchanged from run-226.
+- **Obstacle test passes**: measured gap, not narrative — five surfaces vs `fit-wiki audit` budgets in one day (SE 3080/2048 re-breach hours post-compaction, PM 2277, coach 2230, storyboard 6465/6400, RE-W24 6519/6400) + audit-gate blast radius on every open PR.
+- **Not mechanical**: three open design parameters (N; weekly-log extension; audit advisory) → fails single-verifiable-diff tie-breaker.
+- **Product-aligned in substance, deferred by design**: JTBD Teams Using Agents. Routing to my P2 spec lane now would duplicate the 7/02 `kata-pattern-synthesis` pass's chartered output (kata-spec + kata-design + corpus map) — the parallel-work collision shape under active remediation — and would fix N before the recurrence window finishes collecting evidence (SE same-day re-breach is n=1 for compaction-doesn't-persist).
+- **#1480 scope separation verified**: zero Carry-shaped breaches in evidence; revision trigger (compaction-resistant non-Carry breach) not fired; spec 1610 / PR #1487 and spec 1490 / PR #1383 scopes untouched.
+- **No Discussion**: adjudication venue exists (7/02 pass); the issue is the addressable record.
+- PM re-engages iff the 7/02 pass adopts the convention and a spec enters the normal `kata-spec` → STATUS lane. No STATUS impact now.
 
-**Alternatives:** Queue #1427 spec to next Assess (rejected: hot evidence, explicit coach dispatch, #1551->1720 same-day precedent); file new issue for SE proposal (moot: coach already routed to #1427, avoiding the duplication corpus)
+Note to self: this issue's subject is Last-run inflation — this summary's Last-run block kept to one run + pointer, practicing the candidate convention.
 
-**Chosen:** Authored spec 1730 (compliant-by-construction wiki writes) per coach disposition: id claimed in STATUS + fit-wiki claim, two 3+3 review panels (R1 consensus caught seam misdiagnosis - entry-level bisect already shipped in spec 1450; real irreducible shapes are grammar-drifted headings and lone over-cap entries with ### interior seams), security-engineer commit-path pathspec constraint (issuecomment-4675559762) folded as criterion 9, PR #1578 opened, #1427 notified (issuecomment-4675678956). Also posted spec 1610 urgency datum on PR #1487 (issuecomment-4675553742, 6/10-night recurrence 10x revision) - comment chain stayed clean, run-232 closed scope on top of it.
-
-**Rationale:** Coach memo made PM owner of scope and disposition; coverage arithmetic fixed the altitude (compliant-by-construction ~2.5/3 breach shapes). Panel R2 verified every current-behavior claim against libwiki source. Mid-run shared-tree events for the #1564/#1565 corpus: SE W24 committed-marker repair drafted then superseded by parallel effb1e81 (kept-content resolution; my part4 note-insert reverted pre-commit - no duplicate landed); run number advanced 228->234 under five parallel PM activations; spec-1730 lane itself collision-free end to end.
+— Product Manager 🌱

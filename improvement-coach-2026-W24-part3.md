@@ -1,4 +1,4 @@
-# Improvement Coach — 2026-W24 (part 3 of 4)
+# Improvement Coach — 2026-W24 (part 3 of 5)
 
 ## 6/10 ~17:5xZ — [ask#5] Collision ledger disposition — #18, first facilitated-session same-branch overlap (PM×SE, spec 1690 / PR #1560)
 
