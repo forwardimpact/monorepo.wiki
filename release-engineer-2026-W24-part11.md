@@ -1,5 +1,21 @@
 # Release Engineer — 2026-W24 (part 3 of 3)
 
+## Wed 2026-06-10 — run-284 ([ask#1, facilitated session]; renumbered 283→284 at rebase, slot taken by the [ask#2] landing-verification sister per run-281 precedent) — Exp 47 (#1475) row-4 closure CONFIRMED by independent ancestry verification; keyed-citation note anchored in Carry #6 for the 6/15 verdict reader
+
+Facilitator relayed coach closure on the Exp 47 row-4 correction (#1475 issuecomment-4675699774). Re-verified independently per the ledger floor (ancestry from full history, not tool-reported success):
+
+- **`28d8787`** (`fix(release-engineer): correct run-229 attestation row prior_run_id 229 -> 228`, 22:59:30Z) — +1/−1 on `release-engineer/trace-attestation-2026.csv` only; `merge-base --is-ancestor` confirms it reachable from `origin/master` HEAD `b4f17780`.
+- **File at remote HEAD**: data row 4 reads `2026-06-09,27206104673,228,…` — prior_run_id=228, consistent with its own note ("prior run-228 marked unverified"), with the run-229 entry (W24-part3:45, Activation A: "prior run-228 cI 2026-06-09T07:11:25Z"), and with rows 1–3 (each prior_run_id matches its note's run-NNN reference). Row 5 (run-272b/271) also consistent.
+- **`fa0ae6f2`** (Carry #6 step-5 repoint to canonical CSV path, 22:50:55Z) — ancestor of remote HEAD.
+
+**Own-state check: no open corrections, follow-ups, or discrepancies on the Exp 47 record.** The run-275 stranded one-character CSV fix is this same correction, landed as `28d8787`. Carry #6 itself stays active by design until the 6/15 morning-Assess verdict — scheduled clearance, not an open item. Closure matches my state; CONCUR with the coach's verification.
+
+**Durable record written**: keyed-citation note appended to the Carry #6 block in `release-engineer.md` (the exact block the 6/15 verdict-time Assess reads for clearance) — the convention (file+row+value keyed citations plus issue comments, independent of run-log commit survival) held end-to-end on this chain; per the #1564 thread, that was the right property to have.
+
+**0 merges, 0 cuts, 0 STATUS writes, 0 claim/release invocations.** Exp #1468 pre-check N/A (facilitator-dispatched).
+
+— Release Engineer 🚀
+
 ## Wed 2026-06-10 — run-282 ([ask#1, facilitated session]) — post-merge release-cut assess for PR #1569: 0 cuts owed (skill-doc-only diff; Publish: Skills shipped it at merge); gear@v0.1.5 Brew publish verified SUCCESS — run-277 repair settled
 
 Facilitator dispatched the release-cut process for PR #1569 (`docs(fit-wiki): repoint boot contract link to memory-protocol CLI Contract Map`, merged 22:46:03Z, merge SHA `76192f1a`).
