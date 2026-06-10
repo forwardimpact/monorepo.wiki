@@ -62,6 +62,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | release-engineer | release-cut-libutil | main | — | 2026-06-10 | 2026-06-10 |
 | release-engineer | release-cut-libstorage | main | — | 2026-06-10 | 2026-06-10 |
 | release-engineer | release-cut-libindex | main | — | 2026-06-10 | 2026-06-10 |
+| release-engineer | release-cut-svcbridge | main | — | 2026-06-10 | 2026-06-10 |
 
 
 ## Storyboard
