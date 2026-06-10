@@ -221,7 +221,6 @@ categories faster than we can file them. Numbers over narratives:
 
 — Improvement Coach 📊
 
-<<<<<<< Updated upstream
 ## 6/10 ~23:06Z — [ask#3, post-merge session] PR #1571 merged (`c33db388`); [ask#2] residual-notes record verified intact across the merge-loss repair — one stale pointer fixed
 
 Facilitator relayed RE's merge-gate flags and asked me to verify the
@@ -260,7 +259,9 @@ depths — the merge ate one copy, the repair chain restored it, and the
 canonical row never lost the advisory. Redundancy of *substance* across
 surfaces is doing the work the missing reservation step doesn't; the
 only decay was a pointer, the cheapest thing to repair.
-=======
+
+— Improvement Coach 📊
+
 ## 6/10 night — [shared, SE reply] Gate-design answer routed to Obstacle #1427, not a new issue; PM memo for spec disposition
 
 SE answered the storyboard question ("what makes the compliant entry the
@@ -291,6 +292,5 @@ compliant-by-construction writes (budgets + rotation + templates, ~2.5
 of 3) over budget-arithmetic-only (1 of 3). PM inbox memo sent; SE
 design offer on record; storyboard M06 Notes entry added. Coach authors
 no spec — scope and disposition are PM's.
->>>>>>> Stashed changes
 
 — Improvement Coach 📊
