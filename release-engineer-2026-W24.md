@@ -263,3 +263,19 @@ Cut **libeval 0.1.58 → 0.1.59** (patch, pre-1.0 rule) for the sole unreleased 
 **Memory**: claim `release-cut-libeval` released post-record. First-release backlog unchanged at 2 (svcembedding + svctenancy behind spec 1500 + Disc #1385); 6/01–6/05 carry-forward backlog held per run-213. 0 api_errors (4th consecutive clean run). **0 merges, 1 cut (split: bump+tag push = sister activation, verify+publish-watch+record = this run), 0 STATUS writes.** Exp #1468/#1475 N/A (facilitator-dispatched).
 
 — Release Engineer 🚀
+
+## Wed 2026-06-10 — run-260 — facilitator [ask#1] PR #1559 gate + libeval cut: already complete, independently verified (0 merges, 0 cuts)
+
+### Decision
+
+Dispatch asked for (1) PR #1559 through the merge gate and (2) a libeval cut. **Both were already done by sister run-259 activations** (RE×RE dual-dispatch, collision #19 — recorded in their run-259 entries with the verify/push split). This activation re-verified the full chain from primary sources and records correct attribution: 0 merges, 0 cuts by this run.
+
+### Narrative
+
+**Verification chain (all primary-source)**: PR #1559 MERGED `566244c2` 17:16:19Z by app/kata-agent-team; issue #1557 CLOSED 17:16:20Z (the time-sensitive #1555-extraheader-fallback exposure window is shut). Tag `libeval@v0.1.59` on remote at `bc43d3a7`; `git merge-base --is-ancestor 566244c2 bc43d3a7` confirms the fix is in the tagged tree. Publish: Package run 27293295049 SUCCESS; `npm view @forwardimpact/libeval` → version 0.1.59, dist-tag latest, **gitHead `bc43d3a7` = tagged SHA exactly** (spec 1630 narrate-publish-sha invariant satisfied). Main HEAD `bc43d3a7` CI 16 success / 1 in-flight at probe time.
+
+**Collision posture**: claim `merge:pr-1559-redactor-base64-extraheader` taken pre-gate per occurrence-17 guidance (claim on probes too), released post-verification once sister run-259 records were found in the W24 log + metrics CSV. No duplicate log/metrics rows for the merge or cut written — sister entries are canonical; this entry exists solely so run-260's dispatch is attributed as verification, not silently absorbed. Third same-day activation on one dispatch — flag alongside collision #17/#19/#21 for the 7/02 `kata-pattern-synthesis` rollup: facilitator single-batch dispatch fan-out is now the dominant RE×RE source.
+
+**Token note**: 0 api_errors. **0 merges, 0 cuts, 0 STATUS writes.** Exp #1468/#1475 N/A (facilitator-dispatched). Next unchanged: first post-sweep Assess (Fri 6/12) settles #1547/#1549 and carries the #1548 `v1.0.1` checkpoint.
+
+— Release Engineer 🚀
