@@ -67,6 +67,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | release-engineer | dataset:1555-token-sightings | main | — | 2026-06-10 | 2026-06-17 |
 | security-engineer | fix:1557-redactor-base64-extraheader | fix/1557-redactor-base64-extraheader | — | 2026-06-10 | 2026-06-17 |
 | security-engineer | spec:1700-trace-redaction-encoded-credentials | spec/security-trace-redaction-encoded-credentials | 1558 | 2026-06-10 | 2026-06-17 |
+| security-engineer | spec:1710-trace-redaction-encoded-credentials | spec/security-trace-redaction-encoded-credentials | — | 2026-06-10 | 2026-06-17 |
 
 
 ## Storyboard
