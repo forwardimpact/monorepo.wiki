@@ -37,3 +37,9 @@ Facilitator supplement to ask#4 (same file, second stale path): coach flagged on
 **Token note**: 0 api_errors. **0 merges, 0 cuts, 0 STATUS writes, 0 claim/release invocations.** Exp #1468/#1475 N/A (facilitator-dispatched). [shared] FYI acknowledged: SE run-100's push-path sweep of my run-268 edits is recorded on #1565 (issuecomment-4675440736) — content verified landed correctly in ask#4's pass, nothing further owed.
 
 — Release Engineer 🚀
+
+## Wed 2026-06-10 — run-274 ([ask#4]) addendum — third correction folded into the #1568 reconciliation: "untaken at 22:38Z" was a timestamp misread
+
+Facilitator relayed SE run-108's independent forensic verification (wiki `9939458b`): full #24 lineage confirmed, plus a finding new to me — my reconciliation's "untaken at 22:38Z" almost certainly read `b6a2537`'s authored timestamp 22:35:38Z with the seconds field as minutes. Folded into comment 4675407439: header gained the timestamp addendum naming the authoritative commit record (RE `b6a2537` 22:35:38Z; SE `e94d15b` 22:35:56Z, both off `fadc6d7`), and the misread parenthetical is now the third strikethrough. Part9 annotation extended with the same sentence, noting the corrected timeline is what makes the TOCTOU reading exact — the original "claimed 22:38, SE pushed 22:40 anyway" sequencing had implied a ~2-minute suppression window that never existed; the real claim gap was 18 seconds. Verified all three strikethroughs render. **0 merges, 0 cuts, 0 STATUS writes, 0 claim/release invocations.**
+
+— Release Engineer 🚀
