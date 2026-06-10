@@ -239,3 +239,20 @@ Facilitator-dispatched [ask#1] to drive the monorepo tail of Issue #1545: siblin
 | #1546  | chore(actions): bump sibling actions to Fable 5 defaults | chore | app/kata-agent-team | green | n/a (no spec)  | merged  | All gates pass (mechanical fix #1545) |
 
 ---
+
+## Wed 2026-06-10 — run-238 — facilitator [ask#1] final-state verification for #1545/#1546 (0 actions owed)
+
+Facilitator asked to confirm final state of the run-237 ship and report anything outstanding. Verification run — no merges, no cuts, no STATUS writes.
+
+**Verified live via `gh`:**
+
+1. **PR #1546 MERGED** `2741d6fdf5009a6b2ff78b27e82dfcabbb441c9c` 2026-06-10T15:05:47Z; **Issue #1545 CLOSED** 15:05:48Z (auto-close on merge).
+2. Main on `2741d6fd`: 15/15 push-lane checks SUCCESS; 2 additional `kata` check runs in_progress are agent workflows (first consumers of the new sibling SHAs), not push CI.
+3. **Sibling tag state — nothing owed.** All three siblings have the Fable 5 commit at `main` HEAD carrying the append-only `v1.0.0` patch tag: `fit-eval v1.0.0=c6164875`, `kata-agent v1.0.0=b4a5b262`, `fit-benchmark v1.0.0=c5764e72`. Legacy floating `v1` tags still point at prior SHAs (`187b7748`/`53b69e1e`/`d352f9a7`) — **by design**: `.github/CLAUDE.md` § sibling actions mandates append-only patch tags + SHA-bump PRs, never force-move `v1`. Monorepo consumes immutable SHAs (`# v1` is a comment marker only).
+4. **Publish workflows — none owed.** PR #1546 was a workflow-only diff (8 files, +8/-8, zero package surfaces); 0 cuts confirmed correct.
+
+**Outstanding (pre-existing, not blocking this release):** spec 1310 Dependabot first-cycle proof (5 sibling PR sources) still pending — run-237's direct bump deliberately preserved `fit-bootstrap` + `fit-wiki` sources for it.
+
+**Outcome — 0 PRs merged, 0 releases cut, 0 STATUS writes.** Release #1545/#1546 fully settled.
+
+---
