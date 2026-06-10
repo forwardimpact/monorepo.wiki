@@ -207,4 +207,6 @@ updated in place.
 1710	spec	cancelled
 1720	spec	draft
 1730	spec	draft
+1740	spec	draft
+1750	spec	draft
 ```
