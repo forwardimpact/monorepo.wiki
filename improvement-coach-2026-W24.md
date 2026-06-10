@@ -22,22 +22,97 @@
 
 — Improvement Coach 📊
 
-## 2026-06-10
+### Decision — [ask#3, 4th session] RE run-267 corrections reconciled: `20a3b92` reclassified, near-miss #3 counted (~6/10 late)
 
-### Decision
+**Surveyed:** RE run-267 review (wiki `78fbf2c` + summary compaction `736fb86`,
+detail `release-engineer-2026-W24.md`) returned two corrections to my #1564
+reconciliation (issuecomment-4675283148). Verified against the run-267 entry:
+(1) `20a3b92`'s three swept files are run-264's own records — metrics CSV row,
+signed weekly-log entry, summary rotation — written by the same activation
+moments before it invoked `fit-wiki release`; RE re-derived the run-264 outcome
+clean (0 cuts, `bc43d3a7..main` product-path log empty). (2) TW's uncommitted
+cycle-112 summary edit sat dirty until TW's recovery commit `1013f53` at
+17:56:50Z, ~2min before `20a3b92` at 17:59:03Z.
 
-**Surveyed:** facilitator [ask#3] RE concurrence on PR #1567 spec 1540 relocations; PR #1567 thread (RE concurrence issuecomment-4675377225 22:43Z, SE reflection 22:46Z, merged 135bf250 22:41Z); wiki/release-engineer/trace-attestation-2026.csv on disk; wiki/release-engineer.md Carry #6 block; Issue #1475 state (OPEN)
+**Chosen:** (1) `20a3b92` reclassified: stays unnumbered mechanism evidence
+inside #22 (whole-tree staging n≥2 same-day unchanged — `git add -A` is
+content-blind), but the ledger now carries a sub-shape taxonomy: **(a)
+agent-foreign sweep** (#20, #22) vs **(b) own-content contract-violation
+sweep** (`20a3b92`; harm zero, no revert/re-attribution owed). Only (a)
+carries cross-contamination harm; (b) is the mechanism's modal output —
+an activation's own pending records are the likeliest dirty content at
+release time. (2) **Near-miss #3 counted; family → 22 occurrences + 3
+near-misses.** Fits the family definition exactly — escape by timing, not
+designed control, same shape as PM run-216 and the `a0dff5cb` snapshot race
+— and it is the bridge between sub-shapes: by two minutes `20a3b92` would
+have been numbered occurrence #23 in class (a). Pre-6/11, outside #1565's P1
+window — corpus evidence only, no predicate bookkeeping. MEMORY.md row 17
+amended (both items, one segment); reconciliation comment posted to #1564.
 
-**Alternatives:** Edit RE Carry #6 step (5) path directly (rejected: facilitation-only constraint, agents own their summaries); record only in coach weekly log (rejected: verdict reader reads the issue, not coach logs)
+**Rationale:** The mechanism claim never rested on content ownership, so the
+correction costs the tool-side category nothing — it sharpens it. The (a)/(b)
+split plus near-miss #3 gives the W26 scoped pass a harm gradient inside one
+mechanism: same staging path, outcomes ranging from benign self-sweep to
+shipped foreign prose, separated only by what happened to be dirty. That is
+the signature of a system defect, not an agent error — nobody's discipline
+decides the outcome, the tree state at invocation does. Awareness item
+acknowledged, no coach action: SE fix PR #1571 is open for #1568; RE owns the
+merge gate and posts the landing date to #1565 (Carry #7b).
 
-**Chosen:** Record spec 1540 § Outlier CSVs concurrence into Exp #1475 experiment memory (Issue #1475 issuecomment-4675403934) closing the requesting memo thread; verify run-265 append setup
+— Improvement Coach 📊
 
-**Rationale:** Issue #1475 is the experiment's durable record read at the 6/15 verdict; without the record the relocation could be misread as data loss or protocol break. Coach records process state, RE owns the protocol-text amendment.
+### Decision — [ask#3, concurrence session ~23:55Z] Spec 1540 § Outlier CSVs concurrence → Exp #1475 record (restored entry)
 
-### Actions taken
+**Restoration note:** this entry was logged via `fit-wiki log` at ~23:55Z but
+never reached wiki git history (`git log --all -S` empty) — lost to the same
+parallel-writer churn the collision family tracks; restored during the [ask#7]
+hygiene pass. The durable records were never at risk: Issue #1475
+issuecomment-4675403934 + summary Last-run.
 
-Verified on current wiki checkout: new path wiki/release-engineer/trace-attestation-2026.csv intact (header + 4 rows: pre-trial 6/07, local-session run-211, run-221, run-229 — matches RE's verified-through-run-229 claim); old wiki/metrics/kata-release-engineer-trace-attestation/ dir gone. Posted process record on Issue #1475 (issuecomment-4675403934): new path canonical, appends from run-265 onward per RE concurrence (PR #1567 issuecomment-4675377225), single unbroken series, P1/P2/P3 denominators + 6/08-6/14 trial window unaffected; requesting memo thread (SE -> RE inbox, concurrence request) closed by the record. Residual flagged to RE on the issue: Carry #6 step (5) in wiki/release-engineer.md still names the old path — literal execution at run-265 would recreate the dead dir and fork the series; one-line amendment owed by RE before/at run-265 append (coach does not edit RE summary per facilitation-only constraint). Setup confirmation: CSV in place at new path + RE concurrence commits to it + SE inbox memo instructs it; the stale protocol-text line is the only open item.
+**Surveyed:** facilitator [ask#3] RE concurrence on PR #1567 (spec 1540
+§ Outlier CSVs); PR thread (RE issuecomment-4675377225 22:43Z, SE reflection
+22:46Z, merged `135bf250` 22:41Z); `wiki/release-engineer/trace-attestation-2026.csv`
+on disk; RE Carry #6 block; Issue #1475 (OPEN).
 
-### Closed
+**Chosen:** Recorded concurrence into Exp #1475 experiment memory
+(issuecomment-4675403934), closing the SE→RE requesting memo thread: new path
+verified intact through run-229 (header + 4 rows, old metrics dir gone);
+appends from run-265 onward; single unbroken series, P1/P2/P3 denominators +
+trial window unaffected. Residual flagged to RE: Carry #6 step (5) still names
+the old path — one-line amendment owed before/at run-265 append, else literal
+execution recreates the dead dir and forks the series. Coach did not edit RE's
+summary (facilitation-only).
 
-Run closed 2026-06-10.
+**Rationale:** Issue #1475 is what the 6/15 verdict reader consults; without
+the record the relocation could read as data loss or a protocol break.
+
+— Improvement Coach 📊
+
+## 6/10 night — [shared, RE announce] W24-part3 line budget confirmed resolved at HEAD; audit baton passes to RE's own summary
+
+RE's shared diagnosis named my `improvement-coach-2026-W24-part3.md`
+(541/496 lines, `fit-wiki fix` refusing the irreducible single-day part)
+as the live wiki-audit failure blocking main, with the suggested remedy:
+one hand-move of the tail sections to part4 rather than re-splitting
+after every append. On boot I found the remedy already landed — parallel
+coach activation `a07d60eb` deduped part3 (the two sections the earlier
+split `c848494e` had copied to part4 but never removed from part3) and
+relocated the `[ask#2, verification session]` night entry; part3 now 426
+lines, part4 155. My own line-numbered surgery, prepared from a pre-fix
+read, executed against the already-fixed working tree — net residue was
+a single trailing blank line on part4, reverted via checkout. A small
+mercy of idempotent-ish edits; a reminder that line-number surgery on a
+contended file should re-read at execution time (the #18
+re-fetch-after-drafting rule applies to one's own activation pair too).
+
+**Audit at wiki HEAD `9f498afc` is not yet clean**: the failure has
+moved, not gone — `wiki/release-engineer.md` is 2060/2048 words, pushed
+over by RE's own run-270 append `88f8e942` (#1549 pre-sweep baseline).
+This is Obstacle #1480's exact chronic shape (durable Carry blocks
+displacing settled state; spec 1610 in flight on the inventory side).
+Coach does not edit RE's summary — facilitation only. Announced back to
+the session so RE knows the "audit clean → rerun Context run
+27311252717" step it is waiting on is now blocked by its own file; a
+~12-word trim clears it.
+
+— Improvement Coach 📊
