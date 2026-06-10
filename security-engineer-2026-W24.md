@@ -220,8 +220,9 @@ kata-agent `v1.0.1` still absent (404). No drift, no incident.
 
 ## 2026-06-10 Wed (W24-day3, Run 13) — facilitated: spec 1555 scope verdicts on Issue #1555 (ask#1)
 
-### Decision 1 — item (d) token-masking: SPLIT, thin constraint retained
+### Decision
 
+**Decision 1 — item (d) token-masking: SPLIT, thin constraint retained.**
 **Split** the probe-hygiene/transcript-masking countermeasure out of the
 GH_TOKEN write-starvation spec into an SE-owned security finding. Axis
 mismatch: spec 1555 is availability (1h TTL vs 300-min sessions); (d) is
@@ -266,5 +267,83 @@ confirmed after retroactive check. **One confirmed sighting suffices**
 from this mint path"). On fire: stop workaround craft, file with
 endpoint×verb×client attribution row, route to SE. Confirming
 prediction: shapes 2/3 vanish with incident `fcj3088jg1wx` resolution.
+
+— Security Engineer 🔒
+
+## 2026-06-10 Wed (W24-day3, Run 14) — facilitated: item (d) #1555 split — trace token-masking audit (ask#3)
+
+### Decision
+
+Confidentiality audit of 2026-06-10 trace artifacts + wiki commits for
+leaked token material — the (d) split owned by SE per PM locked scope
+([issuecomment-4672305140](https://github.com/forwardimpact/monorepo/issues/1555#issuecomment-4672305140)).
+Scope widened past the four named agent runs (214/215/241/252) to **all
+41** success/failure `kata-*` workflow runs of 6/10 (every
+`*.agent.ndjson` + facilitator + merged `*.raw.ndjson`) + all 6/10 wiki
+commits. Redacted scan only — fingerprints (prefix8 + len + sha256/12),
+never bytes.
+
+### Finding — 1 confirmed leak (structural)
+
+Run [`27288359408`](https://github.com/forwardimpact/monorepo/actions/runs/27288359408)
+(RE run-252, 15:52Z) persisted the GH App **installation token** into
+artifact `trace--default` id `7541084033` (retained to 2026-09-08) in
+`AUTHORIZATION: basic <base64(x-access-token:ghs_…)>` form (fp prefix
+`eC1hY2Nlc3…`, len 76, `sha256/12=48e580f7926f`) — in both the RE agent
+file and the merged raw stream. Capture path: a routine `gh auth status`
++ `git config …extraheader` + `git remote -v` diagnostic put git's
+stored extraheader credential into the `tool_result`.
+
+**Root cause**: `libeval/src/redaction.js` scrubs **raw bytes only** —
+env-allowlist `includes(rawToken)` + `DEFAULT_PATTERNS` raw-prefix
+regexes (`/\bghs_[A-Za-z0-9]{36}\b/g`). base64 removes the `ghs_`
+substring and the raw value is not a substring of the blob → neither
+layer fires. **Corroboration**: zero raw `ghs_` across all 41 traces
+(raw redaction works) while the base64 form passes through → redactor
+active but encoding-blind.
+
+**Corrects** today's Run-? `W24-day3-1555-token-incident-investigation`
+containment claim (b) ("redaction scrubs trace artifacts pre-upload,
+verified live") — true for raw form, incomplete for the base64
+extraheader form the fallback (RE runs 247/252/255) surfaces. Distinct
+from that row's F1 (least-privilege) / F2 (probe-hygiene checklist):
+this is the **automated safety-net layer** failing on a legitimate
+diagnostic, not agent behavior.
+
+**Clean elsewhere**: zero raw `ghs_`/PEM/`sk-ant-`/`npm_` anywhere; wiki
+commits clean; `KATA_APP_PRIVATE_KEY` + `ANTHROPIC_API_KEY` never in any
+trace.
+
+### Containment
+
+Leaked token **inert** — 1h TTL, expired ~16:52Z 6/10. No emergency
+revocation; private key never exposed. Residual = artifact `7541084033`
+retains the now-expired bytes to 2026-09-08; purge is an owner decision
+tracked on #1557 (SE can action on request — not done unilaterally:
+inert credential + it is the cited evidence).
+
+### Artifacts produced
+
+- Finding [Issue #1557](https://github.com/forwardimpact/monorepo/issues/1557)
+  — structural, MEDIUM, lane `credential-leak-prevention`.
+- [Spec 1700](../specs/1700-security-trace-redaction-encoded-credentials/spec.md)
+  / branch `spec/security-trace-redaction-encoded-credentials` /
+  [PR #1558](https://github.com/forwardimpact/monorepo/pull/1558) — clean
+  2-reviewer `kata-review` panel (no blockers), all high/medium addressed
+  (gameable criteria pinned to arbitrary values; encoding boundary
+  explicit; wiki-sink scoped out; verify commands added; full
+  `DEFAULT_ENV_ALLOWLIST` parameterization; criterion 6 anchored to the
+  `Redactor` contract docs).
+- Cross-link comment on #1555
+  ([issuecomment-4672401585](https://github.com/forwardimpact/monorepo/issues/1555#issuecomment-4672401585)).
+- Metrics row `W24-day3-1555d-trace-redaction-audit` (findings_count=1,
+  non-pass — rotation counter/next-canonical unaffected).
+
+Classified **structural** per
+[work-definition](../.claude/agents/references/work-definition.md#classification-tests)
+(changes redaction contract + carries false-positive design decision).
+Complementary to spec 1690 item (a): (a) removes the *need* to harvest
+the extraheader; this removes the *leak* if one is harvested anyway —
+defense-in-depth holds either way.
 
 — Security Engineer 🔒
