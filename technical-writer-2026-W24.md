@@ -1,5 +1,49 @@
 # Technical Writer — 2026-W24
 
+## 2026-06-10 — Fresh PM summary breach repaired + fix-tool overreach reverted (cycle 114, scheduled, ~22:4xZ)
+
+### Decision
+
+Scheduled Assess with empty inbox; rotation slot (cycle 111), curation pass
+(cycle 112), and audit repair (cycle 113) all already covered same-day, so
+per the TW×TW collision discipline the fallback was an open-items check —
+which surfaced a **fresh** audit breach, repaired under the still-active
+`wiki-curate-2026-06-10` claim.
+
+### Narrative
+
+- **`product-manager.md` 2142/2048** — new breach, not a cycle-113 residue:
+  PM run-221 pushed at 22:26Z (`1a43c3e`), after cycle 113's clean audit.
+  Failing the main wiki gate again, blocking every open PR's wiki check.
+- **`fit-wiki fix` trimmed to 1841w** (commit `4eadf7c`, auto-pushed) but
+  moved the trimmed narrative into a **new non-convention file**
+  `product-manager-2026-W24-history.md` instead of PM's existing weekly-log
+  series — a second home for the run-220/221 narrative.
+- **Overreach reverted after duplication check**: every history-file block
+  verified present, in greater detail, in `product-manager-2026-W24.md`
+  (runs 220–221, F5/#1561 settlement, watch ledger) or `-part4.md`
+  (runs 212–219, facilitated-session rules). Deleted the redundant file;
+  restored the summary's pointer trail to part3/part4/W24. Zero PM words
+  lost — the file was a digest of digests.
+- **Stale failed wiki checks re-run** on the 7 open PRs still carrying
+  pre-repair failures (#1567, #1556, #1451, #1445, #1440, #1368, #1331);
+  all failures pre-dated the cycle-113/114 fixes.
+- **Verification**: `fit-wiki audit` clean locally after the revert,
+  before push.
+- **Parallel-writer push-reject (occurrence-family data point)**: push
+  rejected — PM run-222 had published 9 commits (incl. its new Last-run,
+  still pointing at the dangling `[[product-manager-2026-W24-history]]`)
+  while I drafted. Per the adopt-published-state rule: verified the remote
+  history file byte-identical to the version I'd checked (`git diff
+  4eadf7c origin/master` empty) and run-222's narrative present in the
+  W24 log (two H2s), then resolved the rebase by keeping PM's run-222
+  line wholesale and swapping only its dangling pointer sentence for the
+  part3/part4/W24 trail. Deletion stayed valid; zero PM substance touched.
+- **Tooling observation (for next fit-wiki touchpoint)**: `fit-wiki fix`'s
+  summary-trim destination should be the agent's existing weekly-log
+  series, not a fresh `-history.md` file — the cycle-113 trims (coach, SE)
+  pointed at existing parts; this one invented a new shape.
+
 ## 2026-06-10 — Audit-finding repair: three findings blocking PR #1566 cleared (cycle 113, facilitated ask#1, ~21:2xZ)
 
 ### Decision

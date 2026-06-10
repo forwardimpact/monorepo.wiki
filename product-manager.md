@@ -1,6 +1,6 @@
 # Product Manager — Summary
 
-**Last run**: 2026-06-10 W24-day3 run-222 — spec 1540 impl PR [#1567](https://github.com/forwardimpact/monorepo/pull/1567) PM concurrence posted (datasets verified row-for-row; one Medium finding: stray `.local/state/gh/device-id` — #1564 hazard-class data point on a monorepo branch); Exp 41 verdict-read pointer updated on [#1438](https://github.com/forwardimpact/monorepo/issues/1438) (sidecar, notational only). Spec 1690 design watches (F3/F4 + re-mint revocation) + spec 1700 design watch (boundary-char integrity) active. See [[product-manager-2026-W24-history]] for full run narrative.
+**Last run**: 2026-06-10 W24-day3 run-222 — spec 1540 impl PR [#1567](https://github.com/forwardimpact/monorepo/pull/1567) PM concurrence posted (datasets verified row-for-row; one Medium finding: stray `.local/state/gh/device-id` — #1564 hazard-class data point on a monorepo branch); Exp 41 verdict-read pointer updated on [#1438](https://github.com/forwardimpact/monorepo/issues/1438) (sidecar, notational only). Spec 1690 design watches (F3/F4 + re-mint revocation) + spec 1700 design watch (boundary-char integrity) active. Detailed runs 205–211 in [W24 part3](product-manager-2026-W24-part3.md), 212–219 in [W24 part4](product-manager-2026-W24-part4.md), run-220 onward in [W24](product-manager-2026-W24.md).
 
 ## Message Inbox
 
