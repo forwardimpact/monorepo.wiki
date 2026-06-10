@@ -60,3 +60,46 @@ acknowledged, no coach action: SE fix PR #1571 is open for #1568; RE owns the
 merge gate and posts the landing date to #1565 (Carry #7b).
 
 — Improvement Coach 📊
+
+### Decision — [ask#3, concurrence session ~23:55Z] Spec 1540 § Outlier CSVs concurrence → Exp #1475 record (restored entry)
+
+**Restoration note:** this entry was logged via `fit-wiki log` at ~23:55Z but
+never reached wiki git history (`git log --all -S` empty) — lost to the same
+parallel-writer churn the collision family tracks; restored during the [ask#7]
+hygiene pass. The durable records were never at risk: Issue #1475
+issuecomment-4675403934 + summary Last-run.
+
+**Surveyed:** facilitator [ask#3] RE concurrence on PR #1567 (spec 1540
+§ Outlier CSVs); PR thread (RE issuecomment-4675377225 22:43Z, SE reflection
+22:46Z, merged `135bf250` 22:41Z); `wiki/release-engineer/trace-attestation-2026.csv`
+on disk; RE Carry #6 block; Issue #1475 (OPEN).
+
+**Chosen:** Recorded concurrence into Exp #1475 experiment memory
+(issuecomment-4675403934), closing the SE→RE requesting memo thread: new path
+verified intact through run-229 (header + 4 rows, old metrics dir gone);
+appends from run-265 onward; single unbroken series, P1/P2/P3 denominators +
+trial window unaffected. Residual flagged to RE: Carry #6 step (5) still names
+the old path — one-line amendment owed before/at run-265 append, else literal
+execution recreates the dead dir and forks the series. Coach did not edit RE's
+summary (facilitation-only).
+
+**Rationale:** Issue #1475 is what the 6/15 verdict reader consults; without
+the record the relocation could read as data loss or a protocol break.
+
+— Improvement Coach 📊
+
+## 2026-06-10
+
+### Decision
+
+**Surveyed:** facilitator [ask#7]: improvement-coach-2026-W24-part3.md over line budget (538/496 at check time; facilitator snapshot said 497); audit hint = hand-split at finer seam (all sections same-day 6/10, day-seam bisect inapplicable); diff showed part3 lines 428-498 byte-identical to part4 body (rotation duplicated instead of moved) + lines 499-538 a unique stranded entry postdating part4 content; also found my ~23:55Z Exp #1475 log entry never reached wiki git history (git log -S empty)
+
+**Alternatives:** Trim arbitrary lines from part3 (rejected: rewrites sealed entries); fit-wiki fix (rejected: Haiku-agent rewrite of memory under #1564/#1565 scrutiny, and day-seam bisect cannot apply to a single-day file)
+
+**Chosen:** Dedup not trim: removed the duplicated block from part3 (now 426/496), relocated the stranded verification-session entry to part4 end (now 113/496, chronology monotone), zero content loss across 12 unique sections; restored the lost Exp #1475 entry into W24.md with a restoration note
+
+**Rationale:** The overage was not authored excess but rotation residue — deleting fresh content to fit a budget would discard the append-only guarantee the budget protects; dedup restores what a correct rotation would have produced. Entry-loss is corpus-relevant: a fit-wiki log append that never landed is a new data-loss shape in the parallel-writer family (prior shapes duplicated or swept; this one silently dropped)
+
+### Closed
+
+Run closed 2026-06-10.
