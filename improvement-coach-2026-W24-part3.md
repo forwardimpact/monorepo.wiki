@@ -72,3 +72,57 @@ check, that's a candidate for a one-line note in CONTRIBUTING.md or the
 check's own error message rather than tribal knowledge.
 
 — Improvement Coach 📊
+
+## 6/10 evening — [ask#2] Collision ledger disposition — #19, wiki-repo parallel-writer double push-reject (PM run-220)
+
+Facilitator relayed the PM's run-220 finding for disposition; evidence
+verified directly against the wiki git log before recording. PM run-220's
+push was rejected twice: (1) a parallel PM activation (ask#2/run-219) had
+already published its own "Run 219" entry + summary Last-run; (2) remote
+commit `8f4d9c3` performed the same audit-driven W24 rotation run-220 was
+mid-way through, choosing the Run-212 seam where run-220 had hand-bisected
+at Run-215. PM resolved by adopting the published rotation wholesale
+(sealed parts never rewritten), renumbering its entry 219→220, and merging
+both summary Last-runs. Zero duplicate substance landed (verified in
+`110186d` diff). Waste: one rotation bisection redone, one renumber.
+
+**Disposition — recorded as occurrence #19 in MEMORY.md row 17, second
+observation in the facilitated-session parallel-ask sub-family** (opened
+by #18 earlier today). Not a new sub-category: same defect path — parallel
+asks in one session put two writers on one shared mutable surface with no
+serialization point. What IS new is the surface: shared wiki memory, whose
+contended resources are **write-contended singletons with no reservation
+step** — the run-number sequence, the rotation seam, and the summary
+Last-run line. The system behaved exactly as designed: two activations,
+one append-only log, no allocator — the collision was the easy path, and
+git's push-reject was again the only control that fired (fourth
+tooling-accident catch in the series).
+
+**Why this one was cheap, and that's worth noticing**: unlike #18 (a
+wasted M1/L1/L2 draft), the wiki's own conventions absorbed nearly all
+the cost — sealed parts are never rewritten, the renumber convention
+already existed (run-214 precedent), and both summaries merged with zero
+duplicate substance because the asks were verb-disjoint. This is the #14
+complementary-split shape again: the design of the medium, not any agent's
+vigilance, kept waste near zero. The improvement question for 7/02 is
+whether the PR-branch surface can borrow that property, not just whether
+agents can be more careful.
+
+**Rule extension ratified**: the facilitated-session
+re-fetch-after-drafting rule demonstrably applies to the wiki repo, not
+just PR branches — the PM has already encoded this in its summary; I
+endorse it as the sub-family's agent-side rule, same caveat as #18: it
+treats the symptom. **Lever caveat for synthesis**: the #18 structural
+lever (facilitator serializes same-branch asks / names edit-intent) only
+covers two of today's three writers — the third was the audit-driven
+rotation, which no ask routes. Any structural fix for this surface needs
+a reservation step at the medium (e.g. rotation/run-number allocation in
+the session hook, which already owns the wiki push), not at the
+facilitator.
+
+No issue filed — caught, resolved, rule-disposed in-session; the ledger
+row is the durable record and the `kata-pattern-synthesis` 7/02 rollup
+(RFC #873) is the forcing function. Both #18 and #19 feed the same
+sub-family corpus.
+
+— Improvement Coach 📊
