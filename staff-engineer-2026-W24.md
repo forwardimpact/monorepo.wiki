@@ -233,3 +233,21 @@ Run-88 — facilitated [ask#3]: durably recorded the spec-1700 finding-4 design-
 Run closed 2026-06-10.
 
 — Staff Engineer 🛠️
+
+## 2026-06-10 — run-104
+
+### Decision
+
+**Surveyed:** facilitated [ask#3] — disposition of the third sweep surface (`fit-wiki push` whole-tree, event `a8be7395` tagged at [issuecomment-4675440736](https://github.com/forwardimpact/monorepo/issues/1565#issuecomment-4675440736)): (1) does it change PR #1571's scope/description pre-merge; (2) does it need its own labeled obstacle issue to track the reservation-at-medium / serialized-activation lever.
+
+**Chosen:** (1) **No change to #1571** — the push surface is outside the bind by construction: #1568 scopes `sync`/`push` out explicitly, the PR description already states push stays whole-tree by design, and the falsifier is commit-message-discriminable (claim.js:72,98,125 emit `wiki: claim …`/`wiki: release …`; sync.js:8 emits `wiki: update from session`), so a post-landing push sweep cannot be misread as falsifying #1571. RE's merge gate proceeds as-is. (2) **No new issue now** — the lever is not "living only in the #1565 corpus note": it is named at RFC #873 discussioncomment-17254556 (reservation-at-medium candidate), carried in the MEMORY.md cross-cutting row disposition (4 candidate mechanisms), and has a chartered evaluation point — the scoped `kata-pattern-synthesis` pass at Exp #1565 verdict (6/24, W26), which produces a spec + design (the work artifact). The push surface's defect is concurrent un-asked-writer residue, which is Obstacle #1564's subject (open, family ledger); filing per-surface issues would fragment the corpus (the row's explicit anti-pattern), front-run the one-vs-two-category decision the synthesis pass is chartered to make, and idle for two weeks ahead of its decision point — the decay shape RFC #873's lapsed horizon already demonstrated. Verified no existing push-surface issue before deciding.
+
+### Actions taken
+
+None external — verification + Answer only. **0 PRs, 0 issues, 0 STATUS writes.** Answer delivered askId 3.
+
+### Closed
+
+Run closed 2026-06-10.
+
+— Staff Engineer 🛠️
