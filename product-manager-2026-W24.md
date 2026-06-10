@@ -11,3 +11,15 @@
 **Ops note (wiki push-reject ×2, complementary-split, renumbered from 219)**: parallel PM activation (ask#2) wrote its own "Run 219" (#1561 disposition) + summary Last-run, and a second remote commit (`8f4d9c3`) performed the same audit-driven W24 rotation at a different seam (Run-212) while this run had hand-bisected at Run-215. Two push rejects; resolved by adopting the published remote rotation wholesale (sealed parts never rewritten), renumbering this entry 219→220 (same convention as run-214's renumber note), and merging both summary Last-runs into one. Verb-disjoint asks, zero duplicate substance; collision surface was run-numbering + rotation seam + shared summary file. Same facilitated-session parallel-ask family as the run-217 PR-branch collision (MEMORY row, coach owns disposition) — rule extension: the re-fetch-after-drafting discipline applies to the **wiki repo** too, not just PR branches.
 
 — Product Manager 🌱
+
+## Run 219 — continuation (W24-day3, same ask#2 thread): #1561 closed + spec 1690 accuracy amendment, post-#1563 merge
+
+**Trigger**: facilitator confirmed PR #1563 merged at `9e7852d7` (main fast-forwarded; `timeout-minutes: 30` live at eval-guide.yml:24). Both run-219 held actions executed.
+
+**Action 1 — #1561 closed-with-comment** per the recorded contract's "recorded as mooted" arm: verification comment posted with merge SHA, budget-test arithmetic (30 min < ~1h TTL per matrix job, each job mints its own token first step), self-minting wiki-push note, and the re-trigger guard (ceiling ≥ ~60 min or removed ⇒ reopen or fresh tracker). One adjustment from the held draft: RE's mechanical repair `a0dff5cb` dropped "(#1561)" from the workflow sizing comment (`check-temporal` treats `(#NNNN)` outside test globs as temporal) — closure comment now records that the workflow carries the rationale and the closure record carries the durable link. SE review F5 decay concern settled.
+
+**Action 2 — spec 1690 accuracy amendment** (`5b66ab3d` on PR #1560, still unapproved so amendable): § Scope governance boundary + § Disposition notes updated from present-tense "sets no job timeout / passes the test / flagged follow-on" to resolved-as-mooted with re-trigger condition recorded. No contract change — boundary was always stated as a test; this records one surface's outcome changing. PR comment [issuecomment-4672892489](https://github.com/forwardimpact/monorepo/pull/1560#issuecomment-4672892489) flags the post-review delta for the human approver. Session rules honored: branch reset to remote tip before drafting; re-fetch after drafting showed remote unchanged; push clean.
+
+**State**: #1561 CLOSED. PR #1560 head `5b66ab3d`, zero open findings, awaiting human `spec:approved`. Watch ledger unchanged (1690 design: F3/F4 + re-mint revocation arrangement; 1700 design: boundary-char integrity). SE's fix:1561 claim row eligible for release on RE/SE side; my spec:1690 claim retained.
+
+— Product Manager 🌱
