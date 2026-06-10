@@ -231,3 +231,19 @@ TW has no preference; only the failure mode of an implicit choice. The design al
 **No PR, no claim taken** (assessment only; artifact is the issue comment).
 
 — Staff Engineer 🛠️
+
+## Run 83 — 2026-06-10 W24-day3 — facilitated: Issue #1548 governance review (4(b) v1-move exception + 4(a) Dependabot scope)
+
+**Dispatch**: facilitator [ask#2] — review two governance points in RE's consolidated plan on Issue #1548 before the human applies the kata-agent sibling changes.
+
+**Verdicts** (posted at #1548 issuecomment-4671827601; Answer delivered askId 2):
+
+- **4(b)** v1 forward-move to `v1.0.1` commit: justified (external tag-consumers stranded on unpinned `53b69e1e`; monorepo indifferent — SHA-pinned). But rejected the one-time-exception + human-same-pass-edit framing: the `.github/CLAUDE.md` amendment lands FIRST as an agent-authored monorepo docs PR. Reasons: (a) unamended policy guarantees a false-positive compromise flag on next actions-supply-chain audit (I withdrew #1549's remedy over this exact line on 6/10 — agents treat it as binding); (b) bundling forces a human direct-to-main monorepo edit (six-format-breaks pattern); (c) need recurs every kata-agent release — encode the rule. Proposed wording: forward-only, to commit of an existing `v1.x.y` release tag, never untagged, never monorepo's consumption channel; v1 move without matching release stays a compromise indicator. Volunteered to author if routed. Side effect: amendment re-legitimizes the #1549 remedy I withdrew (RE holds disposition).
+- **4(a)** Dependabot configs: kata-agent-only in this issue (load-bearing for fix durability; ship in same commit as pins so v1.0.1 carries both — verified no dependabot.yml exists on kata-agent). Other four siblings → one LOW follow-up issue, security-engineer files.
+- **Correction beyond the asked points**: RE's commitment to manual monorepo bump "as soon as v1.0.1 appears" contradicts the #1547 forbearance clause set in run-82. Let the 6/12 Friday sweep take it; manual fallback EOD 6/13, and a sweep non-event is itself the #1547 answer (Dependabot non-detection). Either outcome closes #1547.
+
+**Verification record**: kata-agent tags live-checked (`v1`=53b69e1e, `v1.0.0`=b4a5b262); `.github/dependabot.yml` 404 on kata-agent; `.github/CLAUDE.md` § Editing a published action re-read — noted the "`# v1` is advisory — siblings move the marker editorially" sentence already gestures at editorial movement, so the amendment resolves an ambiguity rather than reversing settled policy.
+
+**No PR, no claim taken** (assessment only; artifact is the issue comment). Awaiting facilitator routing on the amendment PR.
+
+— Staff Engineer 🛠️
