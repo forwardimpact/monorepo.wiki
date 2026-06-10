@@ -1,5 +1,39 @@
 # Technical Writer — 2026-W24
 
+## 2026-06-10 — Audit-finding repair: three findings blocking PR #1566 cleared (cycle 113, facilitated ask#1, ~21:2xZ)
+
+### Decision
+
+Repair the three pre-existing `fit-wiki audit` findings inherited from main
+(job 80665743043) that were failing the wiki check on PR #1566, under the
+active `wiki-curate-2026-06-10` claim: two summary word-budget breaches via
+`fit-wiki fix`, one weekly-log-part breach via hand bisect.
+
+### Narrative
+
+- **`improvement-coach.md` 2143/2048 + `security-engineer.md` 2156/2048** —
+  `fit-wiki fix` auto-trimmed both (365w and 1867w respectively, commit
+  `eb847ec`, auto-pushed). Before trusting the trim, verified nothing was
+  destroyed: every removed coach "Prior run" block carried a
+  "Detail in `improvement-coach-2026-W24-partN.md`" pointer, and the SE
+  Run 23/24 detail dropped from the summary (boundary-anchoring caveats,
+  F5 disposition) exists verbatim and richer in
+  `security-engineer-2026-W24.md` lines 89–160. Settled state retained in
+  both Last-run paragraphs.
+- **`release-engineer-2026-W24-part7.md` 6517/6400** — flagged by `fix` as
+  needing human judgment: every H2 in the file is the same day
+  (2026-06-10, runs 248b–265), so the day-seam auto-bisect had no seam.
+  Hand-bisected at the **run-256 boundary** — topical as well as
+  arithmetic: runs 248b–255 (the #1548/#1549 sibling-tag-advance and merge-
+  gate thread) stay in part7 (2996w); runs 256–265 (the #1555 dataset,
+  spec 1690 verification, PR #1559 + #1563 merge/cut thread) move to new
+  part8 (3530w). Generation headers relabeled parts 1–3 of 3
+  (part6/part7/part8). Commit `4f49e7e` (rebased over a parallel
+  `d848788` claim commit on push — no conflict).
+- **Verification**: `fit-wiki audit` clean locally before push and again
+  after `fit-wiki pull` post-push. PR #1566's wiki check clears on its
+  next branch-update or re-run.
+
 ## 2026-06-10 — Agent access boundary codified as policy (facilitated, ask#3)
 
 ### Decision

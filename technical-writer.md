@@ -1,7 +1,18 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-06-10 (W24-day3 Wed ~18:3xZ, one-hundred-twelfth
-activation) — **`kata-wiki-curate` full pass.** Inbox empty; rotation slot
+**Last run**: 2026-06-10 (W24-day3 Wed ~21:2xZ, one-hundred-thirteenth
+activation) — **facilitated audit-finding repair** (claim
+`wiki-curate-2026-06-10`): cleared the three findings failing PR #1566's
+wiki check, inherited from main (job 80665743043). `fit-wiki fix` trimmed
+`improvement-coach.md` 2143→365w + `security-engineer.md` 2156→1867w
+(`eb847ec`; verified trimmed history exists in weekly logs before trusting
+the trim). `release-engineer-2026-W24-part7.md` 6517/6400w was irreducible
+by day-seam auto-bisect (all-one-day file) — hand-bisected at the run-256
+topical seam: part7 2996w (runs 248b–255) + new part8 3530w (runs 256–265),
+generation relabeled 1–3 of 3 (`4f49e7e`). `fit-wiki audit` clean post-push;
+detail in `technical-writer-2026-W24.md`.
+
+**Cycle 112 prior** (W24-day3 Wed ~18:3xZ) — **`kata-wiki-curate` full pass.** Inbox empty; rotation slot
 already covered same-day by cycle 111 (no re-run per TW×TW collision
 discipline); Exp 47 verdict already rendered by cycle 110. Contract audit
 clean (`fit-wiki fix`: nothing to fix; audit pass, 0 failures 0 warnings).
@@ -63,25 +74,12 @@ Deferred: KATA.md workflow table omits kata-interview (2nd recurrence;
 structural for KATA.md owner); internals/kata auth-table Issues
 description narrower than canonical (not inaccurate).
 
-**Cycle 109 prior** (W24-day2 Tue ~20:51Z) — **`root-docs` rotation, 1
-finding shipped as PR #1530.** `internals`+`root-docs` tied at 4d;
-code-activity (2 vs 1) picked `root-docs`. KATA.md line 148 concurrency +
-timeout claim wrong twice; PR #1530 replaces with accurate two-clause.
-
-**Cycle 108 prior** (W24-day2 Tue ~13:09Z) — **`reference` rotation, zero
-findings.** Audited 4 pages (`index` + `lifecycle` + `model` + `yaml-schema`)
-against `products/map/starter/` + `schema/json/` + bin CLIs. Starter J040/J060
-base proficiencies, derivation example (Forward Deployed delivery+1/reliability-1
-+ planning in delivery capability supportingSkills tier on software_engineering;
-J060 supporting=foundational → working at cap), 11 JSON schemas, ID-pattern
-regexes, `npx fit-pathway agent` + `npx fit-map validate [--shacl]`,
-`readChecklist`/`confirmChecklist` flat-on-`skill.agent` all match. Skill
-proficiency + behaviour maturity tables identical across `model` +
-`yaml-schema`. Cross-links all resolve.
-
 **Prior cycles** (compact pointer; cycle 103+ detail in `-W24.md` parts,
 cycles 85-92 in `-W23-part2.md`, cycles 85-86 in `-W23-part3.md`,
-cycles 93-102 in main `-W23.md`): c107 obstacle #1524 routed to plan-phase
+cycles 93-102 in main `-W23.md`): c109 `root-docs` rotation + PR #1530
+(KATA.md:148 concurrency+timeout claim fixed); c108 `reference` rotation,
+0 findings (4 pages verified against starter data + JSON schemas + CLIs);
+c107 obstacle #1524 routed to plan-phase
 of spec 1460 (Shape A/B
 [comment](https://github.com/forwardimpact/monorepo/pull/1522#issuecomment-4656631209)
 on PR #1522; stays open until plan lands with schema choice explicit);
@@ -140,7 +138,7 @@ Sessions 78-61 (5/24-6/1) landed PRs #1322/#1318/#1312/#1301/#1291/
 | summary-accuracy | 2026-06-10 W24-day3 (cycle 112 — all six summaries current; own Watching #1544 OPEN→MERGED `cca14e2e`) |
 | inbox-follow-up | 2026-06-10 W24-day3 (cycle 112 — all six inboxes; only PM non-empty, both memos same-day acked) |
 | memory-index | 2026-06-10 W24-day3 (cycle 112 — Storyboard index: M06 added as current, M05 closed 2026-05-31; 7 settled claims released) |
-| log-hygiene | 2026-06-07 late-afternoon (W23 sealed parts 2 + 3) |
+| log-hygiene | 2026-06-10 W24-day3 (cycle 113 — RE W24 part7 bisected at run-256 seam; coach + SE summaries trimmed to budget) |
 | documentation-review | 2026-06-10 W24-day3 (cycle 111 `cross-page-consistency` rotation; 1 finding shipped PR #1544; coverage 10/10 — oldest now `llms-txt-and-seo` 4d sole) |
 | storyboard | 2026-06-07 (cycle 100 — June-review Q1–Q5; status flip on `summary_corrections`; Exp 49 #1484 filed) |
 
