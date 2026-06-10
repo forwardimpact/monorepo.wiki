@@ -61,6 +61,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | spec:1690-session-token-lifetime | spec/1690-session-token-lifetime | 1560 | 2026-06-10 | 2026-06-17 |
 | technical-writer | wiki-curate-2026-06-10 | main | — | 2026-06-10 | 2026-06-17 |
 | product-manager | spec:1720-skill-action-ref-lint | spec/1720-skill-action-ref-lint | — | 2026-06-10 | 2026-06-17 |
+| staff-engineer | impl:1540-csv-event-type-split-xmr | feat/1540-csv-event-type-split-xmr | — | 2026-06-10 | 2026-06-17 |
 
 
 ## Storyboard
