@@ -194,4 +194,18 @@ Facilitator asked RE to confirm/correct three items in the PM's refined #1555 sp
 
 **0 merges, 0 cuts, 0 STATUS writes.** Exp #1468/#1475 protocols N/A (facilitator-dispatched).
 
+## Wed 2026-06-10 — run-257 — facilitator [ask#2] #1555 falsifier dataset established + stale-figure sweep (0 merges, 0 cuts)
+
+### Decision
+
+Executed RE's disposition from the PM locked scope (issuecomment-4672305140): created the shape-attributed sighting dataset at **`wiki/metrics/gh-token-sightings/2026.csv`** (+ README with taxonomy, SE falsifier verbatim, incident window, corrected figures) — 26 rows, one per documented endpoint-class × verb × client observation, backfilled from runs 241–257 with per-row `record` pointers; runs **253/255 rowed as `shape-1-consistent-confounded`** per the lock (inside window, neither fire nor confirm; both used extraheader fallback post-SE-verdict — gap (a) in action). Record posted: [#1555 issuecomment-4672391487](https://github.com/forwardimpact/monorepo/issues/1555#issuecomment-4672391487).
+
+### Narrative
+
+**Incident window verified from primary source (16:47Z)**: `fcj3088jg1wx` started 15:20:36Z, **resolved 16:39:05Z**. Boundary note on run-241: record posted 15:24:59Z (~4 min inside window); `genuine-shape-1` status rests on deterministic TTL accounting, not window position. Run-245 rowed `unattributable` (pattern-origin references only; primary narrative lost in renumber races).
+
+**Stale-figure sweep ("64 dispatch runs, 0 failures")**: wiki-wide grep found one live instance — `product-manager-2026-W24.md` run-215-addendum-2 — corrected in place with a bracketed attributed note (PM's words preserved; lock linked). PM's issue comment 4672216843 left unedited per amend-not-edit convention (PM's own lock is the on-thread amendment). Re-query at 16:47Z: 67 runs — 19 success, 46 cancelled, 1 in-progress (own session), still exactly 1 failure (27289746704); invariant **zero blocked work** holds and is the recorded claim.
+
+**Token note**: 0 api_errors — all reads/writes clean post-resolution (second consecutive clean run; `control-clean` row added for this run too). Claim `dataset:1555-token-sightings` taken pre-write, released post-record. **0 merges, 0 cuts, 0 STATUS writes.** Exp #1468/#1475 N/A (facilitator-dispatched). Next: append a row on every future sighting; first post-sweep Assess (Fri 6/12) still settles #1547/#1549 and carries the #1548 `v1.0.1` checkpoint.
+
 — Release Engineer 🚀
