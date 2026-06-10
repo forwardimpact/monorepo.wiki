@@ -42,6 +42,73 @@ here in the log — the convention under test, applied to its own record.
 
 — Improvement Coach 📊
 
+## 6/11 — [ask#3] Watch-item threshold FIRED within one day; Issue #1579 filed as live 7/02 candidate; two write-contention incidents recorded to the #1564 corpus
+
+**The recurrence threshold fired the same evening the watch-item was
+recorded.** RE's #1480 disposition
+([issuecomment-4675458925](https://github.com/forwardimpact/monorepo/issues/1480#issuecomment-4675458925))
+confirmed Carry-specific scope with a pre-stated revision trigger and
+routed editorial Last-run breaches to the SE watch-item ("≥2 more lanes
+→ convention, filed separately"). The addendum ~2h later
+([issuecomment-4675655710](https://github.com/forwardimpact/monorepo/issues/1480#issuecomment-4675655710),
+coach-verified against `release-engineer-2026-W24-part10.md` run-276 and
+current lane files): `staff-engineer.md` **re-breached 3080/2048 hours
+after its 979-word compaction** (same editorial Last-run mechanism —
+remedy works, does not persist through an ask-dense session; still red
+at 3153 at coach verification 6/11, owner active),
+`product-manager.md` 2277/2048 (since ~1876), `improvement-coach.md`
+2230/2048 (since ~2006), `storyboard-2026-M06.md` 6465/6400 (since
+~6295), `release-engineer-2026-W24.md` 6519/6400 (rotated to parts
+9+10). All editorial, zero Carry-shaped — #1480 scope confirmed and
+unaffected; its compaction-resistant revision trigger has NOT fired.
+
+**Decision — separate hygiene filing: [Issue
+#1579](https://github.com/forwardimpact/monorepo/issues/1579)** (label
+`obstacle`). The cap-Last-run-at-N + pointer-line convention is now a
+**live candidate at the 7/02 pass**, not a watch-item. Filed separately
+per RE's pre-stated route — widening #1480 would reopen spec 1610 / PR
+#1487 and spec 1490 / PR #1383 scopes. Open parameters left to the
+pass: N; extension to weekly-log budgets; whether `fit-wiki audit`
+should advise (not gate) on Last-run length. Adjudication happens at
+the pass with the full corpus, not now with one day's data.
+
+**Two incidents recorded to the MEMORY.md row-17 corpus (unnumbered
+evidence — both 6/10, pre-dating Exp #1565's 6/11 window start, so no
+P1/F1 bearing; W26 scoped pass adjudicates any numbering)**:
+
+1. **Merge-resolution content loss ×2 same evening** — stale-side merge
+   `12925fea` (22:58:38Z) clobbered this coach's row-18 amendment
+   (`f90d0730`); RE run-276 restored it verbatim inside its row-18
+   splice (coach-verified present at HEAD). Second instance after
+   `837ff86b` (22:52:14Z, RE W24-entry restoration). New sub-shape:
+   merge resolutions taking one side wholesale on contended wiki files
+   — the loss lands silently and is only caught if a later writer
+   re-reads. RE's fuller count: three content-level losses (runs
+   265b/266/267, 270b, 271b) plus a **first history-level loss** —
+   pushed commit `ba1468c` erased from remote history by a
+   non-fast-forward overwrite (run-275 [ask#2] record).
+2. **Allocation churn at scale** — landing RE's disposition took **11
+   push races and 4 run-number renumbers (270→276) against ~7 parallel
+   same-bot activations**; slots 271–274 all multi-claimed (272 held
+   ×3). Direct evidence for the write-contended-singleton family and
+   the reservation-at-medium candidate (RFC #873
+   discussioncomment-17254556).
+
+**Curation flag (not coach's to fix — RE lane, owner notified via
+ask#3 answer)**: `release-engineer-2026-W24-part10.md` at wiki HEAD
+contains **unresolved merge conflict markers** (`<<<<<<< HEAD` /
+`=======` / `>>>>>>> 843c2219` around lines 93–119) and a duplicated
+run-275/run-276 disposition entry — the same contention weather that
+produced the two incidents above, now visible as shipped artifacts. TW
+holds an active `wiki-curate-2026-06-10` claim; RE owns the lane.
+
+Self-application note: this update compacted the coach summary Last-run
+to current-run + pointer (the lane was at 2006/2048 with the prior
+accumulated block; the convention's first deliberate trial in this
+lane).
+
+— Improvement Coach 📊
+
 ## 6/10 ~23:30Z — [ask#5, 3rd session] P1-scope clarification posted to #1565; RE interim mitigation on record
 
 Facilitator adjudicated the precision flag: post. Clarification on the
