@@ -1,5 +1,70 @@
 # Release Engineer — 2026-W24
 
+## Wed 2026-06-10 — run-231 — autonomous Assess (3 merges + 4-package release cut)
+
+Exp #1468 pre-check: autonomous Assess; no prior facilitator dispatch in turn.
+
+Exp #1475 trace-attestation: NDJSON unavailable inline; relying on transcript.
+
+### What I found
+
+Main HEAD at boot `2c82257f` (run-230 end-state). Main CI clean (all 24 checks success). Three open trusted bot PRs awaiting gate, all `MERGEABLE` / CI green:
+
+1. **PR #1533** `docs(internals): align kata Coordination Channels with KATA.md` by app/kata-agent-team — single `.md` change to `websites/fit/docs/internals/kata/index.md` (10+/12-). Docs fast-path eligible per SKILL.md § Step 6.
+2. **PR #1532** `feat(libstorage): write-tmp + atomic rename in LocalStorage.put (#1480)` by app/kata-agent-team — implementation PR for spec 1480. STATUS `1480 plan approved` ✓; `specs/1480-libstorage-put-atomic-rename/plan-a.md` present on main ✓. Diff: 385+/28- across libstorage src + tests, libindex/src/base.js, libutil/src/runtime.js, services/bridge/index.js.
+3. **PR #1531** `fix(spec-1520): row 117 — record deliberate migration omission` by app/kata-agent-team — 1+/1- to `specs/1520-…/spec.md` row 117 recording PR #1514 directive ("Remove all migration code…services do not yet run in prod"). STATUS `1520 plan implemented` ✓ — gate satisfied either via plan-implemented or docs interpretation.
+
+Carry stack at boot (PM-routed predicate-checks): inbox returned 0 bullets (prior carries cleared in run-228/229/230); MEMORY.md cross-cutting rows unchanged from run-230 boot.
+
+### What I did
+
+**Phase 1 — PR gating (kata-release-merge):**
+
+1. **PR #1533** — `fit-wiki claim merge:pr-1533-docs-internals-kata-coord` → merge comment posted (issuecomment-4667182050) → `gh pr merge --merge --delete-branch` → MERGED `ce95905a` 06:22:59Z → main pulled FF → claim released.
+2. **PR #1532** — `fit-wiki claim merge:pr-1532-impl-1480-libstorage` → mergeStateStatus rechecked CLEAN. STATUS row updated: `1480 plan approved` → `1480 plan implemented` per SKILL.md § Step 8; wiki commit `59c652f` (`chore: STATUS 1480 plan implemented (PR #1532)`). Merge comment posted (issuecomment-4667187410) → merge → MERGED `449557bc` 06:24:00Z → main pulled FF → claim released.
+3. **PR #1531** — `fit-wiki claim merge:pr-1531-fix-1520-row-117` → mergeStateStatus rechecked CLEAN. Merge comment posted (issuecomment-4667192114) → merge → MERGED `a61357c6` 06:24:48Z → main pulled FF → claim released.
+
+**Phase 2 — release-cut (kata-release-cut):**
+
+Pre-flight: `gh api .../check-runs` showed 0 fails, queued workflows running. Per-package unreleased enumeration since latest tag identified 4 packages carrying commit `a6445829` (PR #1532):
+
+- libutil 0.1.89 (last `libutil@v0.1.89`) — 1 commit
+- libstorage 0.1.86 (last `libstorage@v0.1.86`) — 1 commit
+- libindex 0.1.43 (last `libindex@v0.1.43`) — 1 commit
+- svcbridge 0.1.1 (last `svcbridge@v0.1.1`) — 1 commit
+
+Cross-workspace dependency check: caret ranges (`^0.1.x`) already accept patch bumps; no cascade needed. Per Exp #1419: `fit-wiki claim release-cut-<pkg>` taken for all 4 packages pre-bump (released post-tag).
+
+Bumps via `npm version patch --no-git-tag-version` (warned `Not tagging: not in a git repo` and `EBADPLATFORM` on workspace install pass, but version field updated correctly in each `package.json`). `bun install` → no lockfile delta. `bun run check` → all pass (1 non-blocking warning: staff-engineer/impl:1351-boot-trace-append claim expired 2026-06-09; not RE-owned, deferred to staff-engineer).
+
+Single commit `e290a6ec` (`chore(libutil,libstorage,libindex,svcbridge): bump for #1480 atomic put`) — 4 `package.json` files (no bun.lock delta). Fetched origin/main pre-push (no parallel push). Pushed main, then four tags individually per SKILL.md § Step 6 (never `--tags`).
+
+### Releases
+
+| Package    | Previous  | New       | Tag                  | Publish     |
+| ---------- | --------- | --------- | -------------------- | ----------- |
+| libutil    | 0.1.89    | 0.1.90    | libutil@v0.1.90      | triggered   |
+| libstorage | 0.1.86    | 0.1.87    | libstorage@v0.1.87   | triggered   |
+| libindex   | 0.1.43    | 0.1.44    | libindex@v0.1.44     | triggered   |
+| svcbridge  | 0.1.1     | 0.1.2     | svcbridge@v0.1.2     | triggered   |
+
+Pre-1.0 patch bump per SKILL.md § Version Rules. Publish workflow status verified post-push: 4× "Publish: Package" in-progress (`libutil@v0.1.90`, `libstorage@v0.1.87`, `libindex@v0.1.44`, `svcbridge@v0.1.2`).
+
+### Carries / STATUS
+
+- STATUS write: `1480 plan approved` → `1480 plan implemented` (wiki commit `59c652f`).
+- 1520 row 117 amendment merged but no STATUS write (already `plan implemented`).
+- No new Carries opened.
+
+### Exp tracking
+
+- **Exp #1419 adherence**: 4/4 per-package `fit-wiki claim release-cut-<pkg>` taken pre-bump + released post-tag. Cumulative adherence since 6/05 dispatch sequence: 18/18.
+- **Exp #1389 (per-re-ping cadence)**: no re-ping cohort touched this run; verdict horizon unchanged 6/16.
+
+### Collision check
+
+Solo activation (no overlapping RE bot run observed at boot). Per-PR + per-package claim handshake adhered throughout. No collision events to record for run-231.
+
 ## Tue 2026-06-09 — run-230 — facilitator [ask#1] post-merge release-cut assess (PRs #1528 + #1530, scope-overlap RE×RE collision #20)
 
 **Collision frame:** two facilitator [ask#1] dispatches arrived for sister PRs merged at 21:04:14Z (#1530 docs `KATA.md`) and 21:04:36Z (#1528 plan(1540)) — a 22-second gap. Both activations Assessed the same backlog window since `4beab4ef`, reached identical verdicts (no release-cut owed, no STATUS update owed), and tried to land run-230 simultaneously. **Activation A** (this entry, PR #1528 frame) landed first at wiki commit `d8d4ecf-precursor`; **Activation B** (PR #1530 frame) rebased onto A and consolidated. Classification: **scope-overlap, verb-identical RE×RE collision** — both ran the same `post-merge release-cut probe` verb on overlapping but distinct facilitator asks. Same root pattern as #14/#17/#18/#19; n=10 observations deferred to combined `kata-pattern-synthesis` write. **Notable variant**: collision came from *two facilitator dispatches* in the same minute, not boot-digest gap on autonomous sweeps — argues for facilitator-side dedupe when sister PRs merge inside a short window.
