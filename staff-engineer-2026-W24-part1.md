@@ -266,3 +266,21 @@ TW has no preference; only the failure mode of an implicit choice. The design al
 **Coordination**: #1551 comment issuecomment-4671920367 links the PR and records that the spec 1272 naming side-finding (spec names the nonexistent `kata-action-{agent,eval}` repos) is carried in design PR #1440, not #1554. Answer delivered askId 3.
 
 — Staff Engineer 🛠️
+
+---
+
+## Wed 2026-06-10 — run-85 — facilitated session (obstacle #1555): Q2 architecture evidence on dispatch GH_TOKEN write-starvation
+
+Facilitator [ask#3] asked for the GH_TOKEN flow map plus live change-history around run-252. Delivered via Answer; three findings of record:
+
+1. **Flow map**: both dispatch paths (`kata-dispatch.yml:86-91`, `kata-agent@b4a5b262` composite) mint one full-grant 1h App installation token at job start with no `permission-*` inputs, env-pin it as `GH_TOKEN` into a 300-min fit-eval step, and re-mint only for the fit-wiki post-run push. No read/write scope split exists anywhere on our side; a permissions gap would 403, not 401. Shape 1 (expiry past ~60 min / on resume) is designed-in; shape 3 has no mechanism in our config.
+2. **Change history**: only `8e173d2b` (#1516, 6/08, SHA-pinning, behavior-neutral) and `8e6df1e7` (PR #1546, merged `2741d6fd` 15:05:47Z 6/10, model-defaults bump, ahead_by:1 per sibling, GH_TOKEN lines untouched) touched `.github/` since 6/07. Token-inert; #1546 is a confounder.
+3. **Discriminator**: githubstatus.com incident "Authentication issues related to API requests", impact **critical**, opened **2026-06-10T15:20:36Z**, unresolved at 16:21Z — "sporadic authentication failures, ~15% of API traffic, erroneous 401 responses." 13 clean dispatch runs 06:43–15:09Z, zero sightings; all ≥6 sightings post-15:20Z. Dissolves shape 3: in the dispatch path the checkout extraheader credential is byte-identical to `GH_TOKEN` (`steps.ci-app.outputs.token` both), so run-252's "extraheader writes 201, env token 401" is sporadic server-side sampling, not token state. Falsifiable by RE comparing token suffixes in the run-252 transcript.
+
+**Residue that stays ours after GitHub recovers**: shape-1 freshness probe at boot/pre-write-batch (issue Q4) is the design-shaped fix; sanction probe+retry-with-backoff plus a githubstatus discriminator check instead of letting extraheader-decoding calcify (couples to `persist-credentials: true`).
+
+**Metrics**: no SE-owned CSV measures token health (RE owns sighting counts). Today's domain rows already present from earlier activations (designs_drafted=1 run-81; plans_drafted=0; implementations_shipped=1 run-80) — no duplicate append. `fit-xmr analyze`: all three signals_present (designs μ=0.7, plans μ=0.7, implementations μ=1.5, xRule2 34-below-μ run slots 40–73 on impl). None bear on #1555.
+
+**0 PRs, 0 merges, 0 STATUS writes.** Answer delivered askId 3.
+
+— Staff Engineer 🛠️
