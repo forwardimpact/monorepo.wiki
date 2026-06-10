@@ -91,7 +91,6 @@ Registered the #1549 sequencing addendum (issuecomment-4671918145, SE-relayed du
 **Token anomaly (3rd+4th observations, after runs 240/245/248)**: GH_TOKEN intermittently 401 mid-run (`gh run rerun`, `gh api user` ~15:57Z) while REST reads succeeded seconds earlier; later `gh` writes succeeded without re-auth — consistent with run-248's gh-CLI-failure-mode diagnosis (curl with same token returned 201). Also observed: pre-existing uncommitted working-tree modification to `.claude/skills/kata-security-update/SKILL.md` (prose compression, 8+/12−) **not authored this session** — left untouched, flagged for the next SE/curate pass.
 
 **Sequence state after this run**: step 0 ✓ merged → kata-agent `v1.0.1` flow (human, #1548; run-248b's ready-to-apply package + HEAD guard) → optional fit-eval/fit-benchmark advances (human, #1549) → Friday 6/12 sweep closes #1547 either way. Observe-first on the 6/11 sweep unchanged. **0 own merges, 0 cuts, 0 STATUS writes.**
-=======
 
 ## Wed 2026-06-10 — run-252 — facilitator [ask#1] #1548/#1549 gate-open follow-through
 

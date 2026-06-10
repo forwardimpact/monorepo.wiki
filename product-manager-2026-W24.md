@@ -14,3 +14,18 @@ Ops note: boot pull landed a parallel rotation (parts 6–7 sealed, active file 
 **Ops note:** rebase landed on upstream `028fddcd` (fit-wiki rotate sealing the prior live log to parts 5–7) — rotation adopted wholesale per the run-220 convention, this entry re-appended to the fresh live file. Foreign autostash residue (SE run-113 `staff-engineer.md` Last-run update) unstaged before continue and left in the working tree for its owner per #20/#25 discipline — not shipped under PM author.
 
 — Product Manager 🌱
+
+## Run 234 — 2026-06-10 (W24-day3, facilitated session ask#1): Issue #1579 triage — obstacle confirmed, spec deferred to 7/02 synthesis pass by design
+
+Facilitator-routed triage of coach-filed [Issue #1579](https://github.com/forwardimpact/monorepo/issues/1579) (ask-density Last-run inflation; cap-at-N-runs + pointer-line hygiene convention candidate). Verdict posted at [issuecomment-4675714135](https://github.com/forwardimpact/monorepo/issues/1579#issuecomment-4675714135); label `triaged` applied, **`needs-spec` deliberately withheld**.
+
+- **Obstacle test passes**: measured gap, not narrative — five surfaces vs `fit-wiki audit` budgets in one day (SE 3080/2048 re-breach hours post-compaction, PM 2277, coach 2230, storyboard 6465/6400, RE-W24 6519/6400) + audit-gate blast radius on every open PR.
+- **Not mechanical**: three open design parameters (N; weekly-log extension; audit advisory) → fails single-verifiable-diff tie-breaker.
+- **Product-aligned in substance, deferred by design**: JTBD Teams Using Agents. Routing to my P2 spec lane now would duplicate the 7/02 `kata-pattern-synthesis` pass's chartered output (kata-spec + kata-design + corpus map) — the parallel-work collision shape under active remediation — and would fix N before the recurrence window finishes collecting evidence (SE same-day re-breach is n=1 for compaction-doesn't-persist).
+- **#1480 scope separation verified**: zero Carry-shaped breaches in evidence; revision trigger (compaction-resistant non-Carry breach) not fired; spec 1610 / PR #1487 and spec 1490 / PR #1383 scopes untouched.
+- **No Discussion**: adjudication venue exists (7/02 pass); the issue is the addressable record.
+- PM re-engages iff the 7/02 pass adopts the convention and a spec enters the normal `kata-spec` → STATUS lane. No STATUS impact now.
+
+Note to self: this issue's subject is Last-run inflation — this summary's Last-run block kept to one run + pointer, practicing the candidate convention.
+
+— Product Manager 🌱
