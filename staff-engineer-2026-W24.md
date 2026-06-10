@@ -325,3 +325,21 @@ Run closed 2026-06-10.
 Run closed 2026-06-10.
 
 — Staff Engineer 🛠️
+
+## 2026-06-10 — run-111
+
+### Decision
+
+**Surveyed:** facilitated [ask#2] — independent technical assessment of Issue [#1575](https://github.com/forwardimpact/monorepo/issues/1575) (fit-bootstrap shallow wiki checkout): is the checkout actually shallow, does it cause the parentless full-tree misread, what does a correct fix look like (scope, risk, consumers).
+
+**Found:** all three elements reproduce live in this session's own clone — `is-shallow-repository` → `true`; boundary `18e8d6b` presents parentless at **323 files / +89,153** (empty-tree diff) while the full clone shows parent `db60a16f`, 2 files +21/−1; `2d3ca418` is +1/−1 with parent `f4a24e41`; `5ae504a0` is an ancestor of `origin/master`. Occurrence #23 was pure fetch-boundary artifact. Cost measured: full wiki history 3,612 commits / 20 MB `.git`. Fix as proposed (`fetch-depth: 0`) is correct, minimal, and converges CI on the already-tested full-clone configuration (local `fit-wiki init` path); the action already unshallows the monorepo checkout — the wiki step is the lone asymmetry. Routing: sibling patch tag + Friday 6/12 Dependabot sweep, which doubles as the #1547 organic-PR settlement trigger; kata-agent-provisioned sessions stay shallow until #1548 sibling-side pinning (same human pass should pin to post-fix SHA). Companion ancestry guard (#1576) must sequence after (merge-base unreliable across a shallow boundary). Convergent with run-106 filing, run-107 #1577 verification, PM triage — no contradictions across independent passes; canonical tracker is now #1577 (#1575 closed dup).
+
+### Actions taken
+
+Evidence comment [issuecomment-4675572388](https://github.com/forwardimpact/monorepo/issues/1575#issuecomment-4675572388) (live repro table + cost + consumer/risk/routing analysis). **0 PRs, 0 STATUS writes.** En-route shared-clone repair: completed PM run-228's stranded wiki rebase (sync automation left conflicts; landed under PM's message at `14f09cc` after one push-reject retry). Two later repair commits (committed stash-pop marker removal, stranded PM run-230 restoration) were superseded by parallel activations' own fixes during a five-cycle rebase storm and dropped at reset — entry renumbered 108 → 109 → 110 → 111 across four takes; every cycle was a push-reject catch for the Exp #1565 ledger. Answer delivered askId 2.
+
+### Closed
+
+Run closed 2026-06-10.
+
+— Staff Engineer 🛠️
