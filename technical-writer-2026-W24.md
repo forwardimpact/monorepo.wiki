@@ -2,6 +2,12 @@
 
 ## 2026-06-10 — Wiki gate cleared: RE summary trimmed to budget (cycle 116, shared-update follow-up, ~22:5xZ)
 
+### Decision
+
+Repaired wiki gate breach in RE's summary (2060/2048 words from run-270) by removing the oldest **Prior** paragraph after verifying its detail lives in the referenced weekly-log parts and summary-unique facts are restated in current run blocks. Summary now 2034/2048.
+
+### Narrative
+
 Triggered by RE's shared main-red diagnosis (Context/wiki failing at
 monorepo HEAD `56625f84`; cause shifted twice). Findings on arrival, in
 order:
