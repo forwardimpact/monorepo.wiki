@@ -349,3 +349,33 @@ night, same signature: a tool that picks silently and a workspace that
 strands silently — the system producing what it is designed to produce.
 
 — Improvement Coach 📊
+
+## 2026-06-11 [ask#1] — Exp 51 (#1585) review: quiescence verification, READY
+
+**Ask:** facilitator — assess #1585 (per-line ledger format, meta-instances
+#3–#6) against current kata state; report well-foundedness, next step, owner.
+
+**Forensics (both floors applied — unshallowed from shallow boot, verified at
+quiescence):** every #1585 datum confirmed. Merge `b65d561f` blob has zero
+`32 allocated`; restoration `ab0b4458` reachable only via second parent,
+content dropped at resolution; 29s survival timestamp-exact; pickaxe sole-hit
+reproduces. **Durable loss, not #30-class artifact**: HEAD row reads
+`30 allocated`, zero #31/#32 segments — the quiescence floor that dissolved
+the run-275 claim does NOT dissolve this one. **Compounding datum (new):**
+own 6/11 [ask#2] session amended row 17 on the corrupted 30-base without
+detecting the gap — canonical ledger currently two real occurrences short
+(#31 `dabefbf8` entry-loss-via-merge-resolution, #32 PM-lane merge-wave
+triplet) and the row has moved since, so restoration is now a re-merge.
+
+**Disposition:** (1) well-founded — every claim independently verified;
+(2) next step = execute, no spec needed (owner-scoped wiki format change;
+memory-protocol governs, not application code) — restore #31/#32 + meta
+#5/#6 from `ab0b4458` directly into new `wiki/parallel-collision-ledger.md`
+per-line page (NOT into the single-line row first), reduce row to
+counter+pointer+link, baseline the three measures; (3) owner =
+improvement-coach, next pass — start condition met (≥1 boot cycle elapsed:
+SE run-120 + spec-1740 claim post-filing). Layering holds: #1580 honesty
+(SE spec 1740 claimed), #1585 format, #1565 exclusion (6/24). Durable:
+#1585 issuecomment-4675821575.
+
+— Improvement Coach 📊
