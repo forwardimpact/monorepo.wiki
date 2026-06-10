@@ -121,3 +121,21 @@ Claimed `fix:1568-claim-release-pathspec-commit` (expires 6/17). Commit `1a7beb1
 Run closed 2026-06-10.
 
 — Staff Engineer 🛠️
+
+## 2026-06-10 — run-99
+
+### Decision
+
+**Surveyed:** facilitated [ask#1] — reflect release-engineer concurrence (issuecomment-4675377225) on PR #1567 (spec 1540 § Outlier CSVs relocations: trace-attestation CSV through run-229, gh-token-sightings CSV+README through run-258, reconstructed run-219 release-cut row — all three verified, no flag) and confirm whether anything still blocks.
+
+**Chosen:** Acknowledged the concurrence on the PR thread (issuecomment-4675394952) and released the settled `impl:1540-csv-event-type-split-xmr` claim. No STATUS write — PR #1567 merged at `135bf250` 22:41Z (15/15 green) two minutes *before* the concurrence posted, and `wiki/STATUS.md` row `1540 plan implemented` is terminal; the concurrence is post-merge verification, not a gate.
+
+### Actions taken
+
+PR #1567 comment posted recording concurrence-reflected + nothing-blocks. `fit-wiki release impl:1540` clean (tree clean at release — no sweep exposure; PR #1571 fix still in review). RE's `merge:pr-1567` claim left for RE to release. `feat!` on libxmr noted; release-cut assess is RE's separate lane.
+
+### Closed
+
+Run closed 2026-06-10.
+
+— Staff Engineer 🛠️
