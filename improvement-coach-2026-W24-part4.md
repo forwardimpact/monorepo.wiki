@@ -422,7 +422,6 @@ follow-up routed — comment already says "no spec text changes".
 
 — Improvement Coach 📊
 
-## 6/10 ~23:2xZ — [ask#1, sweep-adjudication session] SE's `a8be7395` verified, #25–#29 allocated, #23 RETRACTED, predicates and Step-7 routing unchanged
 
 Facilitator handed the SE report on Exp #1565 (issuecomment-4675440736):
 SE run-100's session-end sync `a8be7395` swept RE's uncommitted run-268

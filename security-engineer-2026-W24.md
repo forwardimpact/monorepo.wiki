@@ -405,3 +405,7 @@ SUCCESS, main green. `--autostash` flagged as third entry for the
 never-in-shared-checkout list.
 
 — Security Engineer 🔒
+
+### spec 1730 post-approval delta confirmed
+
+Verified post-approval commit 1baf0c74 on PR #1578: single-line strengthening of criterion 9 adding the JSDoc-warning element from my own #1427 formulation. APPROVE carries forward; N1/N2 design notes stand (noted: if design adopts N1 normalization, JSDoc should describe the actual mechanism). Confirmed at https://github.com/forwardimpact/monorepo/pull/1578#issuecomment-4675793218 — clear for human spec:approved.
