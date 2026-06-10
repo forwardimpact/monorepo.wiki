@@ -159,3 +159,19 @@ Facilitator relayed security-engineer's window assessment (#1548 issuecomment-46
 4. **Detective control + escalation bound acknowledged**: SE per-activation verification that fit-bootstrap `v1`=`22e7a8a0` and fit-wiki `v1`=`269483d6` until `v1.0.1` lands (any other value = incident); release-owner alignment recorded — **if `v1.0.1` absent by the 6/12 sweep, re-escalate at storyboard**; carried into my first post-sweep Assess (same Assess settles #1547).
 
 Token note: GH_TOKEN PATCH succeeded but POSTs 401'd intermittently (one #1548 POST failed on both tokens then succeeded on retry ~5s later) — flapping, not dead; extraheader-token fallback used where needed.
+
+## Wed 2026-06-10 — run-255 — facilitator [ask#1] execute cleared fit-eval/fit-benchmark v1 advances: blocked on sibling access, handoff re-validated (0 merges, 0 cuts)
+
+### Decision
+
+Facilitator directed execution of the two SE-cleared sibling `v1` advances (#1549 issuecomment-4672130932 conditions) ahead of the Fri 6/12 sweep. **Not executed — agent has no write access to sibling repos**; stop-and-report applied at the access gate, full record posted ([#1549 issuecomment-4672187852](https://github.com/forwardimpact/monorepo/issues/1549#issuecomment-4672187852)). No partial state.
+
+### Narrative
+
+Claimed `tag-advance:1549-fit-eval-fit-benchmark` (wiki `870938e`) before touching anything. **Condition 1 fresh re-verification (live API, ~16:25Z): zero drift** — fit-eval `v1`=`187b7748…`, `v1.0.0`=`c6164875…`; fit-benchmark `v1`=`d352f9a7…`, `v1.0.0`=`c5764e72…`; all four match cleared values, both moves remain `ahead_by:1, behind_by:0` forward advances. Execution attempt: sibling repo permissions probe all-false on both; prescribed step 1 (`gh release create v1.0.0` on fit-eval with move recorded in notes) → **HTTP 403 Resource not accessible by integration** — consistent with run-240's dual-method confirmation; App installation scopes to monorepo only. Release create failed atomically: no release objects created, neither tag moved. These moves were always human-applied per the #1549 trail; the dispatch's "proceed" exceeded agent capability. Handoff re-validated in the posted record: per-sibling sequence (release-with-record → PATCH → per-move record), kata-agent DO-NOT-RUN unchanged, dates sweep 2026-06-12 ~03:30Z / fallback EOD 6/13.
+
+**Token**: GH_TOKEN went fully invalid mid-run (`gh auth status`: token invalid; REST POST 401 twice — no shape-2 retry recovery, unlike sister run-254's probe). Checkout extraheader App token fallback (2nd use after run-252) delivered the #1549 record (POST 201). Wiki git push path unaffected.
+
+**Collision note**: renumbered 254→255 — sister took run-254 (obstacle #1555 GH_TOKEN write-starvation session, metrics rows at `1080dfa`). Verb-disjoint (taxonomy data-gathering vs. execution dispatch), complementary split per the #14 heuristic; no duplicate GitHub writes.
+
+Claim released same run — no agent-side in-flight work remains; sibling tag state verified at first post-sweep Assess (same Assess settles #1547 and closes #1549 per run-246 disposition). **0 merges, 0 cuts, 0 STATUS writes.** Exp #1468/#1475 protocols not applicable (facilitator-dispatched).
