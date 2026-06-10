@@ -424,3 +424,36 @@ expiry, `.github/CLAUDE.md:27-30`) → could not post this as a #1549 comment
 myself. Correction delivered via session Announce to RE (fresh token, owns
 the ask#6 rationale comment) + this log entry. If RE's rationale comment
 doesn't surface the withdrawal, next SE run should post it to #1549 directly.
+**Done by Run 6** — issuecomment-4671824876.
+
+## 2026-06-10 Wed Run 6 — facilitated ask#2 (new session): #1549 supply-chain risk assessment
+
+### Decision
+
+Confirm zero open Dependabot PRs (no downgrade materialized; next
+github-actions sweep ≈ 6/11 03:30Z), re-verify all 39 sibling refs SHA-pinned
+with `# v1` markers, and close the triage-policy gap mechanically: a
+downgrade-shaped Actions PR passed every existing kata-security-update check,
+so added a pin-direction check (compare API must return `ahead`; else close +
+route lagging tag to RE). No `dependabot.yml` change — ignore rules on
+`forwardimpact/*` would suppress the #1547 settlement signal.
+
+Branch `fix/security-audit-2026-06-10` commit `73e286a8` (+8/-2 in
+`kata-security-update/SKILL.md`, instructions budgets respected: 191/192
+lines, ≤1280 words, 9/9 checklist items; `bun run check` fully green). Claim
+`fix:dependabot-downgrade-guard` taken pre-branch. **PR not opened** — App
+token lacks `pull_requests:write` this run (issues:write worked; contents
+push worked); flagged in ask#2 answer for RE/next-run PR creation from the
+pushed branch.
+
+Carried out Run 5's delivery note: posted the #1549 preferred-remedy
+withdrawal + revised observe-one-sweep position as issuecomment-4671824876
+(probe comment deleted). Sibling tag state re-verified live: `v1` lags
+`v1.0.0` on fit-eval/kata-agent/fit-benchmark; fit-bootstrap + fit-wiki `v1`
+at HEAD with no `v1.0.0` tag. Lag is structural under append-only releases —
+recurs every sibling release until Dependabot's first organic bump rewrites
+pin comments to release tags (at which point spec 1310's literal-`# v1`
+marker criterion needs a wording touch; already flagged in #1549, PM/RE own).
+Decision-block audit fix for entries Run 3–5 was applied by a parallel
+instance mid-run (18th parallel-assess observation shape; no conflict — my
+duplicate edit aborted on stale-read, theirs kept).
