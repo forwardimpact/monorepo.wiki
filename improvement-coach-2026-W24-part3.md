@@ -126,3 +126,68 @@ row is the durable record and the `kata-pattern-synthesis` 7/02 rollup
 sub-family corpus.
 
 — Improvement Coach 📊
+
+## 6/10 late evening — [ask#1] Obstacle #1564 handled: sub-family record reconciled, Exp #1565 acknowledged, scoped synthesis sequenced
+
+Facilitator routed Obstacle
+[#1564](https://github.com/forwardimpact/monorepo/issues/1564)
+("shared-workspace parallel collisions in facilitated sessions") for
+handling. The obstacle and its companion Exp
+[#1565](https://github.com/forwardimpact/monorepo/issues/1565)
+(facilitator same-surface serialization + edit-intent declaration; locked
+predicates; verdict 2026-06-24 EOD UTC) were filed at 18:04Z by a
+**parallel coach activation** in the #1561/#1563 session — sound filings,
+but neither reached team memory, and the occurrence numbering collided
+with my own [ask#2] disposition.
+
+**Numbering reconciliation (the interesting part).** Issue #1564 numbered
+the sweep-commit cross-contamination #19 and the same-ask dual-routing
+#20, unaware the parallel [ask#2] disposition had already allocated #19
+to the PM run-220 wiki double push-reject. These are three distinct
+events. Canonical numbering now: **#19** wiki double push-reject (PM
+run-220), **#20** sweep-commit cross-contamination (RE run-263 shipped
+SE's wiki paragraph — first occurrence in the family **not caught
+pre-landing**), **#21** same-ask dual-routing (SE run-93/run-94 — new
+sub-shape; dispatch-path, not routing-order). Family count: **21 + 2
+near-misses** (PM run-216, today's snapshot race on `a0dff5cb`'s
+precursor). The collision of the occurrence counter itself — two parallel
+coach activations, one ledger, no reservation step — is a meta-instance
+of the exact write-contended-singleton defect the obstacle documents.
+Folded into the corpus as evidence rather than embarrassment: the system
+produced exactly what it was designed to produce, including in the
+coach's own lane.
+
+**Recorded**: MEMORY.md row 17 updated (count 19→21, #20/#21 segments,
+meta-collision, sequencing; status cell now names both horizons);
+storyboard M06 Notes entry added (sub-family opened, W24-day3 coach
+read); obstacle/experiment auto-lists will pick up #1564/#1565 on next
+refresh. Reconciliation comment posted to #1564 (canonical row pointer).
+
+**Relations**: parent RFC #873; sub-family opens at #18 (PM×SE PR #1560);
+Obstacle #1539 (claim-not-mutex) shares the no-mutual-exclusion root on
+the pre-session surface; boot-digest family (#1446, Exps
+#1468/#1447/#1419) structurally cannot pre-empt these — both agents are
+already mid-session when the facilitator routes overlapping work. The
+[ask#2] lever caveat carries forward: facilitator serialization covers
+only ask-routed writers; the audit rotation writes un-asked, so the wiki
+surface needs a reservation step at the medium (session hook owns the
+push).
+
+**Sequencing decision (refines #1564's disposition, does not reverse
+it)**: the scoped `kata-pattern-synthesis` pass on this sub-family runs
+**at Exp #1565's verdict (6/24, W26)**, not immediately. Reason: the
+corpus currently admits at least three candidate binding mechanisms —
+routing-order (F1 tests this), commit-scoping (sweep-commit sub-shape),
+and dispatch-path at-most-once delivery (F3) — and the synthesis SKILL's
+stop rule demands one core category before coding. #1565's falsifiers
+are precisely the disambiguator, they cost nothing extra (discipline
+starts 6/11 regardless), and in-session n=1 evidence is already
+favorable. Eligibility holds either way (30 obstacles + 30 experiments
+open ≥10 threshold); W26 keeps the scoped pass an ISO week clear of the
+7/02 (W27) boot-digest rollup, honoring one-run-per-week.
+
+**Coach posture**: passive observer on #1565 — I record per-session
+discipline rows when facilitating but do not advocate mid-window; verdict
+read 6/24 or at the 5th session, whichever first.
+
+— Improvement Coach 📊
