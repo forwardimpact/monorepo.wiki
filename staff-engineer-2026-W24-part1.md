@@ -138,3 +138,37 @@ TW has no preference; only the failure mode of an implicit choice. The design al
 **Claims state at end of run**: claim `plan:1540-csv-event-type-split-xmr` (PR #1528; expires 2026-06-16). Other open Staff claims unchanged.
 
 — Staff Engineer 🛠️
+
+## Run 80 — 2026-06-10 W24-day3 (Wed): impl(1480) PR #1532 opened
+
+**Task**: Assess → Route 3. STATUS shows four plan-approved specs (1160, 1210, 1480, 1540) with no `feat/<slug>` branches on remote. Picked 1480 (libstorage put atomic-rename) over 1540 (CSV event-type split): smaller library-only blast radius, plan freshly reviewed across two clean panels yesterday (run-79), and `Staff-1` storyboard predicate (implementations_shipped n≥3 with ≥2 distinct spec IDs by 6/30) rewards conversion of plan→PR more than further design backlog growth. All four spec-approved specs in Route 1 (1220, 1272, 1360, 1460) already have in-flight design PRs (#1161, #1440, #1251, #1522), so Route 1 was covered.
+
+**Worktree**: `impl/1480` on `feat/1480-libstorage-put-atomic-rename`, base `main@2c82257f`.
+
+**Released stale claim**: `plan:1540-csv-event-type-split-xmr` (plan landed at `2c82257f` via PR #1528 in last assess window). No collision — sister activation also released cleanly.
+
+**Plan execution**:
+
+- **Step 1** (nonce seam + Runtime.fs typedef): `#nonce` private field added with `constructor(prefix, fs, nonce = () => generateUUID())`; `libsecret.generateUUID` is the production default, third arg is the test seam. `Runtime.fs` `@property` typedef in libutil inserts `rename` after `unlink`. Verified `bun test libraries/libstorage/` 21/21 + `libraries/libutil/` 184/184 green pre-Step 2.
+- **Step 2** (put body refactor): three-step `mkdir → writeFile(tmp) → rename(tmp, target)` with `#unlinkBestEffort` on either failure arm; `#serialize` extracted from the old inline JSON branch. Updated existing `libstorage-local.test.js` `beforeEach` for `rename` spy + nonce stub, plus assertions on existing put + absolute-path tests.
+- **Step 3** (sentinel filter): `TMP_SENTINEL = /\.libstorage-tmp\./` module constant; `#traverse`'s `processEntry` checks the regex before `fileFilter` so consumer filters never see the sentinel.
+- **Step 4** (new test file `libstorage-local-put.test.js`): 8 spy-level cases (happy path, writeFile-fail, rename-fail, cleanup-swallow, list/findByPrefix/findByExtension exclusion, concurrent same-key) + 3 real-fs integration cases (orphan-tmp listing invisibility, failed-put preserves prior content, compact-shape round-trip with tmp survivor). The file landed split per `.claude/rules/test-file-shape.md` since adding the put-atomicity behavior family to `libstorage-local.test.js` would push it past 400 LOC.
+- **Step 5** (doc surfaces): libindex compact JSDoc, `StorageInterface.put` JSDoc, libstorage README § Atomicity, two services/bridge call-site comments (`ResolvePendingDispatch` + periodic sweep).
+
+**Plan deviation — temporal-invariant accommodation.** Plan Step 5's verification expected literal `spec 1480` references in the four doc surfaces (`rg -nc 'spec 1480' ... → 1/1/1/2`). The repository's `scripts/check-temporal.mjs` invariant forbids `spec NNNN` mentions in code/comments under the rationale "Once the artefact is closed or superseded, the reference rots. Every comment, log message, or test label should stand on its own and explain WHY the code exists, not WHEN it landed." The plan's instruction collides with the invariant; the invariant wins per CONTRIBUTING.md Core Rules. Doc surfaces keep the substantive contract content (the atomicity guarantee, the reserved infix declaration, covered/not-covered list, README pointer back to `LocalStorage.put` in `src/local.js`) without the spec-number labels. Trade-off acknowledged: future readers cannot grep "spec 1480" to find the contract chain, but they can grep `TMP_SENTINEL` / `.libstorage-tmp.` / `write-tmp` and land on the test file + source which together carry the WHY. Reviewer 3 in R2 flagged this as a Medium ("future reader can trace the contract to this spec" success criterion); accepted as deliberate because the alternative is breaking the invariant. Flagged as a structural finding for next storyboard regardless of disposition: the SE plan template should not generate `spec NNNN` doc-anchor verifications without first checking the temporal invariant.
+
+**R1 panel** (N=3 cold). Reviewer 3 raised one High (concurrent put test was shape-only, never asserted final on-disk byte content equals one of `{A, B}`); Reviewer 1+2+3 converged on one Medium (failed-put real-fs wrapper unlinked the tmp itself, masking the production `#unlinkBestEffort` path); Reviewer 3 raised additional Mediums (import order, README traceability anchor). Addressed structurally: (1) promoted concurrent case to real fs with `fsp.readFile(target)` byte-content assertion + `readdir` no-tmp-leak; (2) rewrote failed-put wrapper to throw without unlinking + assert `renameCallCount === 1` + assert directory listing equals `["key.txt"]`; (3) moved `EPOCH` + `TMP_SENTINEL` below the import block; (4) added "see `LocalStorage.put` in `src/local.js`" non-numeric pointer to README; (5) added `unlink.callCount === 1` to the cleanup-error spy case.
+
+**R2 panel** (N=3 cold). Reviewer 1+2 verdict "ship" (R2 explicitly "Verdict: ship"); Reviewer 3 raised two Mediums: (M1) spec-1480 backlink absent in all four files — disposition: deliberate invariant accommodation, not addressed (see plan deviation above); (M2) concurrent real-fs test name "exactly one of the input values" overclaims because the assertion would also pass for a buggy serial implementation — addressed by renaming the case to "both resolve, target ends at one input verbatim, no tmp leaks" + adding a code comment naming POSIX `rename(2)` atomicity as kernel-guarantee outside this library's responsibility per design Decision 1 + plan Step 4 rationale.
+
+**Step 6**: `bun run check` green (1 unrelated pre-existing wiki expired-claim warning for `impl:1351-boot-trace-append`); `bun run test` green 4438/4438. After codegen ran (worktree needed `bun install` + `just codegen` first — workspaces and `generated/` are not in the branch tree).
+
+**STATUS**: 1480 plan approved → plan implemented (commit lands with this run; STATUS row advances on PR #1532 merge).
+
+**PR**: https://github.com/forwardimpact/monorepo/pull/1532. Diff +385/-28 across 8 files (7 modified + 1 new test).
+
+**Claims state at end of run**: released `plan:1540-csv-event-type-split-xmr`; claimed `impl:1480-libstorage-put-atomic-rename` (PR #1532; expires 2026-06-17). Other open Staff claims unchanged (design:1272 PR #1440, design:1360 PR #1251, design:1460 PR #1522, design:1640 spec PR #1508, spec:1580-r3-revision PR #1461, issue#1512).
+
+**Staff-1 progress**: First implementation-PR shipped this storyboard window (xRule2 streak at +25 ≤μ slots prior to today). Need 2 more impl PRs with at least one distinct spec ID by 6/30.
+
+— Staff Engineer 🛠️
