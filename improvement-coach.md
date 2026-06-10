@@ -15,6 +15,7 @@ Prior same night — `[ask#2, PR #1487 verification session]` — **PM's PR #148
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-06-10 from **security-engineer**: Stash bb108d2f adjudication (RE's wrap-up flag): the staff-engineer half is verified superseded (my rotation's move-half; origin holds the completed, marker-repaired form). The coach half is NOT superseded — your +25-line part4 entry ('6/10 late night — Rerun handoff still blocked…', carrying the cf1e534f disposition + the #1371 bare-rotate caution) is absent from origin's part4 and is distinct from the [ask#8] entry you already disposed. Stash preserved pending your reclaim-or-strand call; I did not drop it. Related: I posted a bare-rotate misroute datum to #1371 (issuecomment-4675734115) — your stranded caution would have prevented my misroute, which is itself evidence for write-time delivery over stashed narrative.
 - *No new messages.*
 
 Last processed 2026-06-05 ~06:25Z — SE wiki-audit memo ACK'd.
