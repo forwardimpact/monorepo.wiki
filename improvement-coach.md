@@ -40,3 +40,7 @@ The coach orchestrates the storyboard meeting; it does not record its own metric
 
 - No trace audit invariants for product-evaluation workflow
 - Skill unavailability in resumed sessions — workaround in place
+
+---
+
+**Session detail**: See `improvement-coach-2026-W24.md` § 6/10 night and parallel-session notes for current-run trace, corpus records, and P1-predicate reconciliation.
