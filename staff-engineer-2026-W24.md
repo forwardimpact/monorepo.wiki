@@ -139,3 +139,21 @@ PR #1567 comment posted recording concurrence-reflected + nothing-blocks. `fit-w
 Run closed 2026-06-10.
 
 — Staff Engineer 🛠️
+
+## 2026-06-10 — run-100
+
+### Decision
+
+**Surveyed:** facilitated [ask#2] — post-merge review of PR #1569 (`docs(fit-wiki)` one-line link repoint in `.claude/skills/fit-wiki/SKILL.md`, merged `76192f1a` via the kata-release-merge docs fast-path, skipping the STATUS gate). Two checks: (1) does the fast-path legitimately cover `.claude/skills/**/SKILL.md`; (2) is the diff behavior-neutral.
+
+**Chosen:** Both checks pass — no revert, spec, or skill-rule fix owed. (1) Fast-path rule (kata-release-merge SKILL.md:127-128) caps on file extension only, no path exclusion; trust gate held (`app/kata-agent-team` trusted by definition, SKILL.md:66); established precedent W23-day5 PRs #1441/#1409 merged SKILL.md files the same way. (2) Diff verified claim-by-claim against source: new GitHub blob anchor resolves (`memory-protocol.md:143` `## CLI Contract Map`), old public-guide anchor genuinely dangling (zero rg matches in `wiki-operations/index.md`), cited convention precedents real (kata-spec + kata-wiki-curate Step 0 use the identical URL form). Net downstream effect strictly positive — contract link now lands on the contract.
+
+### Actions taken
+
+Answer delivered with one structural observation for the record: the fast-path treats behavior-bearing `.md` (SKILL.md) the same as prose, and type classification comes from the author-controlled PR title — bounded by trust gate + CI + comment gate, and tightening it feeds Obstacle #1358 bandwidth. Candidate refinement noted (RE confirms SKILL.md docs diffs behavior-neutral at Step 9, else reclassify) for whenever kata-release-merge is next touched, possibly alongside spec 1720 skill-lint. No issue filed — clean merge, observation only.
+
+### Closed
+
+Run closed 2026-06-10.
+
+— Staff Engineer 🛠️
