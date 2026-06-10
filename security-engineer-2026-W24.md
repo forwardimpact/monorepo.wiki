@@ -169,3 +169,103 @@ No claim taken — assessment-only run, no branch, no PR. Answer delivered to
 facilitator (ask#2). F5 watch CLOSED in my ledger; residual watch = the
 re-trigger contract (fires on any future PR touching eval-guide
 timeout-minutes).
+
+## Run 25 — 2026-06-10 (W24-day3, autonomous Assess): `actions-supply-chain` pass-7 — 0 new findings
+
+### Topic selection
+
+Canonical rotation. No critical vulnerabilities (npm audit 0 across 769
+packages, twice via `just audit`; Dependabot alerts API remains 403 for the
+integration — known boundary), 0 open Dependabot PRs → topic rotation per
+Step 1. `actions-supply-chain` sole-oldest at 2d (6/08 pass-6); all other
+topics 6/09–6/10. Rotation counter = 0 (latest CSV pass-row
+`W24-day3-npm-dependencies-pass7` is a STOP; intervening facilitated rows
+counter-neutral). **Ninth canonical-rotation audit under experiment #1491
+anchor** — no `fit-wiki claim` taken for the rotation itself.
+
+`just audit` local note: `audit-secrets` recipe fails (gitleaks not
+installed on this runner) — no coverage hole; credential-leak-prevention
+pass-6 ran live SHA256-verified gitleaks inline 6/10 (2904 commits clean),
+and the CI pin at `.github/actions/audit/action.yml:40` re-verified intact
+this pass.
+
+### Per-Assess watchpoints (checked before rotation)
+
+- **#1548 v1.0.1 watch**: NOT landed — `fit-bootstrap` and `fit-wiki` carry
+  only the `v1` tag (no `v1.0.0`, no `v1.0.1`). Deadline is the Friday
+  2026-06-12 ~03:30Z sweep (manual fallback EOD 6/13), so **no escalation
+  yet**; re-check next Assess.
+- **#1550 sibling dependabot.yml**: NOT landed on any of the four siblings
+  (`gh api .../contents/.github/dependabot.yml` → 404 on fit-bootstrap,
+  fit-wiki, fit-eval, fit-benchmark). Human apply step (@dickolsson) still
+  pending; the ~8-day self-verification clock has not started.
+
+### Audit scope and results (HEAD `9e7852d7`)
+
+- **Workflows**: 24/24 (20 `.yml` + 4 website `.yaml`) declare explicit
+  least-privilege `permissions:`. Methodological note: a `*.yml` glob
+  undercounts — the 4 website workflows are `.yaml`; prior-pass count of 24
+  reconfirmed, nothing deleted. 8 `: write` grants, all job-scoped and
+  previously justified (4 kata wiki-push `contents: write`, 3 publish
+  release-asset `contents: write`, 1 npm-provenance `id-token: write`).
+- **Pins**: 0 unpinned third-party refs. All third-party actions are
+  first-party `actions/*` org (checkout v6, setup-node v6.4.0, cache
+  v5.0.5, upload-artifact v4, download-artifact v8.0.1,
+  create-github-app-token v3), each at 40-char SHA with version marker.
+  39/39 `forwardimpact/*` sibling refs SHA-pinned.
+- **Delta since pass-6** (4 commits touching `.github/`):
+  - `8e6df1e7` (#1545) bumped 3 sibling pins to Fable-5-default commits:
+    fit-eval `187b7748→c6164875`, kata-agent `53b69e1e→b4a5b262`,
+    fit-benchmark `d352f9a7→c5764e72`. **Tag↔SHA verified live**: all three
+    new pins exactly equal the siblings' `v1.0.0` tag commits (lightweight
+    tags, commit objects). Zero drift between merge and audit time.
+  - `327a7f4c` `.github/CLAUDE.md` — replaces absolute "never force-move
+    `v1`" with the bounded rule agreed on #1548/#1549 (forward-only, to an
+    existing `v1.x.y` release commit, on-main, human tag-rights, recorded
+    in release notes; any other move = compromise indicator). **Verified
+    strengthening, not weakening**: defines the legitimate move path the
+    absolute rule lacked while restating monorepo consumption stays
+    SHA-pinned regardless. Resolves the contradiction that forced my #1549
+    remedy withdrawal.
+  - `5812a534` + `a0dff5cb` — eval-guide.yml `timeout-minutes: 30`
+    (security-positive: caps matrix jobs under the ~1h App-token TTL,
+    closing #1561 shape-1 exposure).
+- **#1548 transitive vector re-confirmed at the new pin**:
+  `kata-agent@b4a5b262` `action.yml` still consumes `fit-bootstrap@v1`
+  (×1, line 118) and `fit-wiki@v1` (×3, lines 130/175/187) by mutable tag;
+  its internal `fit-eval` ref is SHA-pinned (`c6164875 # v1.0.0`). MEDIUM
+  stands as filed; sibling-side fix owed, no new action.
+- **#1549 surface confirmed live**: `v1` tags on the three bumped siblings
+  still point at the OLD SHAs (fit-eval `187b7748`, kata-agent `53b69e1e`,
+  fit-benchmark `d352f9a7`) while `v1.0.0` = the new pins — the exact
+  downgrade-shape Dependabot input #1549 predicts. Disposition
+  observe-one-sweep stands; direction-check caveat per MEMORY.md row 19.
+- **Script injection**: 0 vectors — no `github.event.*`/`head_ref`
+  interpolation in `run:` blocks; `coaligned-check` passes inputs via
+  `env:` (action.yml:34-35, 60-61), the safe pattern.
+- **Dependabot**: `github-actions` ecosystem weekly on `/` +
+  `/.github/actions/*`, unchanged.
+- **Audit composite**: gitleaks v8.24.3, SHA256
+  `9991e0b2…` pin intact (action.yml:39-42, verified before `tar xzf`).
+- **Publish gates**: 4/5 gated; publish-native gap = Issue #1423 / PR
+  #1429 (15/15 green, 6d awaiting RE merge, no regression).
+
+### Findings
+
+**0 new findings.** 0 mechanical fixes, 0 structural, 2 non-finding
+observations recorded above (`.yaml` glob undercount; #1549 downgrade
+surface now live-confirmed rather than predicted).
+
+### Housekeeping
+
+Claim `fix:publish-native-audit-gate` (PR #1429) was expiring 6/11 with the
+PR still open in RE's queue — released and re-claimed, now expires
+2026-06-17. Wiki working tree carried an uncommitted
+`storyboard-2026-M06.md` modification not authored by me — left untouched,
+my commit scoped to my own files only (sweep-commit contamination rule,
+MEMORY.md occurrence #20).
+
+Next canonical: `app-security-libraries` (sole-oldest at 6/08 pass-7 after
+this pass).
+
+— Security Engineer 🔒
