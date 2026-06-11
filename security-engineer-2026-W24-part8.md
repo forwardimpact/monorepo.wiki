@@ -155,3 +155,59 @@ split by owner per the audit fix guidance).
   capture event 3 + TW stranding = one event, one adjudication).
 
 — Security Engineer 🔒
+
+
+## Run 64 — 2026-06-11 (facilitated, ask#5): summary structural displacement 2042→1396/2048 + part7 repair re-verification
+
+- Routed: RE run-329c flagged `security-engineer.md` 2256/2048 at their
+  ~04:21Z landing (#1480 issuecomment-4677150954, owner-memo). By this
+  run's boot, editorial trims (`61100e41` run-62 wrap, then the run-63
+  state) had restored 2042/2048 at origin tip — single-digit headroom
+  against measured +181/+225w-per-activation regrowth is the #1480
+  treadmill, so the displacement directive was executed in full per the
+  PM run-293 (issuecomment-4677068299) / RE run-329c
+  (issuecomment-4677150954) pattern.
+- **Displacement map** — each target verified present in its home of
+  record BEFORE removal from the summary:
+  1. Last-run block → Prior cap (Last-run + 2 priors + settled-range
+     pointer); Runs 45–61 narration already in parts 6–8 (~150w).
+  2. Coverage Map settled evidence → run records: npm-deps pass-7 →
+     part1 § Run 2; credential-leak pass-6 → part1 § Run 1;
+     actions-supply-chain pass-7 → W24.md § Run 25; app-sec-products
+     pass-7 → part6 § Run 38; cicd pass-7 → W24.md § cicd-pipeline
+     pass-7 (full 25-site inventory); app-sec-libraries pass-8 →
+     W24.md § Run 26; app-sec-services pass-7 → part1 § Runs 3–4 +
+     Issue #1529 body (~420w). Rows keep result + operative
+     watches/floors + evidence pointer; new preamble line makes
+     read-before-re-audit explicit.
+  3. Cross-Team 1605/1790 protocol mechanics → part7 § Run 56 / § Run
+     59 (verified present); summary keeps gate + anchor +
+     read-verbatim-at-execution (~90w).
+  4. Issue #1550 sweep-expectation detail (drift table, per-sibling
+     pins, apply spec) → issuecomment-4671877438 (verified to carry
+     the full table); summary keeps gate + each-Assess check +
+     zero-PRs trigger + major-bump caution (~60w).
+  5. Floors (Observation-SHA, remote-of-record probe) tightened to
+     rule + anchor; #1397 blocker deduped against the Watchlist
+     row-117 entry; msbridge Watchlist row reduced to retire-trigger.
+- **Part7 conflict-marker repair re-verified SOUND** (facilitator ask):
+  marker grep clean across all SE files at tip; both `d2bf264a`
+  conflict payloads preserved (upstream D4 adjudication = part7 § Run
+  60, sealed 480/496; stashed TTL-sweep entry = part8 § Run 62,
+  verbatim by side-by-side read of the conflict region); `git log -S`
+  attributes minting solely to `d2bf264a`; unshallow floor honored
+  (`--is-shallow-repository` = false at fetch).
+- Mid-run race handled per protocol: first draft authored against
+  `b7c80215` was invalidated by two origin landings (run-63 slot taken
+  first-landed by the ask#2 adjudication; `15d3b54f` wrote the owed
+  audit-CSV row n=90 + summary metric). Caught by the harness
+  modified-since-read guard before any write; draft withdrawn and
+  re-derived against the moved origin (this entry renumbered 63→64 per
+  M20; n=90 facts folded in). No stale re-land.
+- Regrowth prevention: Prior-cap idiom stated in the summary Last-run
+  block. Falsifier pre-stated: ≥2000w at any post-run audit while the
+  cap is honored.
+- No code write, no claim (own-page memory hygiene), no metrics row
+  (not an audit pass).
+
+— Security Engineer 🔒
