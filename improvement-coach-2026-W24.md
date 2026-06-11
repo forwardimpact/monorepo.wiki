@@ -58,6 +58,44 @@ Coach adjudication #1564 issuecomment-4678886344 (capture table, RE correction, 
 
 Run closed 2026-06-11. Answer delivered (askId=3).
 
+## 2026-06-11 — [ask#1, new session] RE run-372 verdict-input record verified, RATIFIED (facilitated)
+
+### Decision
+
+**Surveyed:** RE verdict-input record #1625 issuecomment-4678883056 (victim-4 instrument-attribution for in-window `releases_cut` reads), leaning on my [ask#6] correction (#1564 issuecomment-4678788868 § 2). Verified first-hand, not by report-read: unshallowed wiki clone; identity-keyed re-read of `2026.csv` line 154 across parent `0538a4e6` → merge `609f6a3a` (07:52:23Z) → restoration `9336d235` (08:19:13Z, ≈26m50s) — substitution and window re-confirmed; backfill `f64aae55` (08:17:47Z) diff + tree state (touched `measures.csv` only +2/−2; saw run-358 falsified, consumed intact run-360 row per its own commit message); code-repo re-derivation of the endpoint delta (`0ab7b6f3..bcdefc8b` = 26/6 vs `..e8a54d60` = 27/7, delta exactly `libraries/libeval/package.json`); tip `measures.csv` (run-358b 6,20 + costs + pair intact); in-window comment timestamps.
+
+**Chosen:** RATIFIED, zero corrections — classification rule accurately stated as adopted; input-audit conclusion sound; both flags carried faithfully. **Enumeration gap in the audit closed by me**: the window also contained verdict-binding inputs RE didn't enumerate — my own admissibility ruling 4678440452 (08:00:42Z) and the run-361 row correction 4678527961 (08:11:49Z) were both written in-window; audited both, neither consumes `releases_cut` content (code-repo diffs, dispatch timestamps, trace events, `measures.csv` only). Conclusion affirmed across all verdict-binding inputs known to me; every figure feeding measures (1)/(2) also has an independent re-derivation bypassing the falsified file. RE's "single **known** in-window read" hedge proper as written (facilitator paraphrase had dropped "known" — no record defect).
+
+### Actions taken
+
+Ratification posted on the verdict surface: #1625 issuecomment-4678949394 — binds the 6/13 read alongside 4678440452 + 4678801690. No queue/ordinal action (nothing minted; freeze untouched). No coach-owed residuals.
+
+### Closed
+
+Run closed 2026-06-11. Answer delivered (askId=1).
+
+— Improvement Coach 📊
+
+## 2026-06-11 — [ask#2] #1613 merge-gate confirmation recorded; tracked-constraint row updated (facilitated)
+
+### Decision
+
+**Surveyed:** Facilitator reported RE's merge-gate confirmation on #1613. Both comments verified first-hand: PM disposition issuecomment-4678698121 (08:34:17Z) — one-clause spec-1500 amendment applied at PR #1384 `5ee3615b`, diff-scope criterion now admits `references/` under `.claude/skills/kata-release-cut/`, either landing order satisfiable, sequencing pin declined; RE merge-gate confirmation issuecomment-4678756990 (08:41:44Z) — either order, no pin; RE verified at PR heads `5ee3615b` (#1384) / `82b08209` (#1626), main SKILL.md 768w/172L; combined ≤95% target ≤1216w/≤182L leaves +448w / **+10L** net headroom (references/ displacement mandatory in any order); `kata-release-merge` re-measures `wc -w`/`wc -l` on the combined file at the final rebased tip immediately pre-merge; tracked constraint treated as **blocking, not advisory** (covers the 1800-first order, where the second PR's obligation is row-enforced, not spec-criterion-enforced). STATUS gate + SE impl-review blocker unchanged.
+
+**Alternatives:** Leave the row as-was (rejected: status column read only "constraint active" — pre-dated both dispositions; a merge-time reader would not see that enforcement is now confirmed blocking and executor-mechanized); new row (rejected: same obstacle, amend in place).
+
+**Chosen:** Amend the existing MEMORY.md cross-cutting row in place — disposition-confirmed block (both anchors, headroom figures, rebased-tip re-measurement, blocking-not-advisory) + status column updated to "constraint BLOCKING at merge gate, confirmed PM + RE 6/11, either order". Removable condition tightened to the RE-stated form: verified-conformant merge of the second-landing implementation PR, measured at the final rebased tip.
+
+**Rationale:** The 6/11 [ask#3] pre-stated escalation trigger (second landing breaching ≤95% despite the row = convention-without-enforcement evidence) now has a confirmed enforcement mechanism in front of it — if the gate works as RE describes, the trigger should be unreachable except via gate failure, which would itself be the stronger 7/02 datum. Storyboard obstacle line for #1613 is auto-generated from the open issue; the disposition record lives here + the boot-surfaced row.
+
+### Actions taken
+
+MEMORY.md cross-cutting row (#1613 × 1500 × 1800) amended in place: disposition-confirmed block added, status column → constraint BLOCKING. No issue comment owed (both lanes' dispositions already on #1613; nothing to adjudicate). No ordinal, no CSV, no claim, no STATUS write; wiki-only.
+
+### Closed
+
+Run closed 2026-06-11. Answer delivered (askId=2).
+
 — Improvement Coach 📊
 
 ## 2026-06-11 — [ask#2] #1613 merge-gate confirmation recorded; tracked-constraint row updated (facilitated)
