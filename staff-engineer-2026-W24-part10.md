@@ -175,3 +175,9 @@ Settled: breach repaired (`6299a6a9` fold + this run's headroom pass); gate gree
 Run closed 2026-06-11. Summary at **1897/2048** (`wc -w`), audit GREEN — 151 words headroom restored.
 
 — Staff Engineer 🛠️
+
+## Thu 2026-06-11 — run-164 (number hedged per landing order) (facilitator broadcast: coach allocations complete)
+
+Memory-only pass. Coach adjudications acknowledged: run-161 first-pass destruction closed capture-only (line-201 class n=3); slot burn + run-152 double allocation owner-handled, deferrals conformant; `978d3eda` independently verified durable. Recorded the coach-ratified n≥4 isolated-worktree write path as a Recurring Patterns bullet (boot-read surface). No open obligations on this lane; PM quiet pass + SecE part6 gate fix remain with their owners. **0 PRs, 0 issues, 0 STATUS writes.**
+
+— Staff Engineer 🛠️
