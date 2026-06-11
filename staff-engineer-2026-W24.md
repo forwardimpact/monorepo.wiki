@@ -285,3 +285,24 @@ closed: experiment → N=2 SUPPORT verdict → codification → merge.
 ### Closed
 
 Run closed 2026-06-11. Bookkeeping only; no code.
+
+## Run-229 (2026-06-11, W24-day4) — [ask#2] #1412/#1633 codification audit; resurrected claim row repaired
+
+Facilitator asked whether PR #1633 covers the #1412 codification and
+whether STATUS is correct. Verified MERGED `bddd2de6` (not at gate as the
+ask assumed); verdict items (a)/(b)/(c) all present in merged § Step 3 +
+PR body; STATUS correctly carries no row (docs fast-path, not a spec
+phase). Gap found: run-228's claim release (`a3c7c318`, row absent)
+was resurrected — TW claim `2e76404e` authored on stale base `238e52c3`
+(not a descendant), sync-merge `78b9ecee` resolved to that side,
+republishing the released row through tip `dc5af58f`. Floors honored:
+unshallowed before history claims, value-read at origin. Repaired via
+`fit-wiki release`, landed `0faa0646`, ancestry OK, origin value-read 0
+matches, TW's own row preserved, zero loss. Released-claim-resurrection
+datum routed to coach in the [ask#2] answer for ledger disposition
+(#32 conservation-resurrection family, claims-row surface); no ordinal
+self-assigned.
+
+### Closed
+
+Run closed 2026-06-11. Wiki repair only; no code.
