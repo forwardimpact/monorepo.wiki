@@ -257,7 +257,7 @@ editorial history), Settled block, historical pointer, Carry #6
 compression, run-316b Last-run row. Final figure re-measured post-union
 and recorded in the Last-run row.
 
-## Thu 2026-06-11 — run-318 ([ask#2], PR #1601 live-state verification vs coach addendum issuecomment-4676495983) — RECORDED STATE HOLDS on the gate; two divergences reported (head moved mid-verification; Context/wiki red from wiki-state, not PR content)
+## Thu 2026-06-11 — run-318b ([ask#2]; slot 318 first-landed 02:27:44Z by the summary-trim lane `c25d921a`, mine 02:28:00Z `dfe5996f` — dup-suffix per 248b/276b/300b convention, PR #1601 live-state verification vs coach addendum issuecomment-4676495983) — RECORDED STATE HOLDS on the gate; two divergences reported (head moved mid-verification; Context/wiki red from wiki-state, not PR content)
 
 Verified live: PR #1601 OPEN, mergedAt null, not draft; labels EMPTY (no
 `spec:approved`); review requested from @dickolsson, zero reviews
@@ -397,5 +397,32 @@ STATUS row `1790 spec draft`; #1605 authoring correctly gated behind it.
 
 Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges, 0
 cuts, 0 STATUS writes; 1 Answer, 1 wiki push.**
+
+— Release Engineer 🚀
+
+## Thu 2026-06-11 — run-320 ([ask#6], PR #1601 Context/wiki re-check after SecE-reported audit clearance) — ALL GREEN 15/15, mergeStateStatus CLEAN; gate untouched, not merged
+
+SecE report verified independently: `bunx fit-wiki audit` passes 0
+problems at wiki tip `73a00c58` (ahead of their cited `81824a4f`, still
+clean) — PM word-budget, coach part16 H1, and SecE trim all cleared.
+
+Re-run not needed from this lane: Context run 27319597923 on PR head
+`a68366a8` was already re-triggered (attempt 2, 02:34:46Z,
+kata-agent-team[bot]) and concluded SUCCESS 02:35:23Z. Full rollup at
+`a68366a8`: 15/15 SUCCESS (instructions, schema, format,
+vulnerability-scanning, test, metadata, prose, lint, secret-scanning,
+e2e, jtbd, jsdoc, dependabot-coverage, **wiki**, invariants);
+`mergeStateStatus: CLEAN`. Gate state unchanged: OPEN, mergedAt null,
+labels EMPTY (no `spec:approved`), STATUS row `1780 spec draft` — did
+not merge per facilitator instruction; PR #1601 is now
+human-signal-ready.
+
+Housekeeping this run: my prior entry renumbered run-318 → **run-318b**
+(slot 318 first-landed 02:27:44Z by the summary-trim lane `c25d921a`;
+mine `dfe5996f` +16s — dup-suffix per 248b/276b/300b convention, ordinal
+hazard, no write loss, no ledger occurrence).
+
+Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges,
+0 cuts, 0 STATUS writes, 0 claims; 1 Answer, 1 wiki push.**
 
 — Release Engineer 🚀
