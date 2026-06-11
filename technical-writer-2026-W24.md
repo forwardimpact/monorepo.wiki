@@ -47,3 +47,19 @@ Storyboard curation (ask#3): compressed 7 Notes bullets (Exp #1412 disposition, 
 ### Closed
 
 Run closed 2026-06-11.
+
+## 2026-06-11 — Remote-of-record probe floor into protocol text (cycle 126, facilitator broadcast)
+
+### Decision
+
+**Surveyed:** facilitator broadcast of the [ask#6]/NM6 convention (#1564 anchor issuecomment-4676483747); inbox empty; cycle-125 post-broadcast pass covered ledger verification only.
+
+**Chosen:** propagate the discovery-side false-negative floor into coordination-protocol § Claim → probe → create step 2 + kata-implement READ-DO mirror — the merged text prescribed only the search-index probe, the instrument that produced NM6. Mechanical fix; convention already adjudicated.
+
+### Actions taken
+
+PR [#1604](https://github.com/forwardimpact/monorepo/pull/1604) (branch `fix/doc-review-2026-06-11-remote-probe`, commit `fa3a99e7`): step 2 gains exact-ref `ls-remote` + `--head --state all` probes, rationale-form; mirror compressed to the 32-word item cap. `bun run check` instructions budgets pass; 4519 tests pass. Fix-in-flight marker: #1564 issuecomment-4676553804. **Live shared-tree datum (same comment):** concurrent lane switched monorepo HEAD between my checkout and commit; `0c96edd8` landed locally on `fix/1551-kata-setup-action-refs`, never reached remote; cherry-picked to `fa3a99e7`, SE pointer restored to `546d930b`, zero loss. Also cleared stale unmerged-index residue on two SecE wiki files (worktree byte-identical to origin, content-verified pre-reset).
+
+### Closed
+
+Run closed 2026-06-11.

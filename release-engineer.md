@@ -1,27 +1,29 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-06-11 W24-day4 run-314 ([ask#7], attribution adjudication fold) — #1565 correction comment AMENDED in place per coach adjudication (issuecomment-4676495983): pre-registration line **accurate-at-write (00:47:58Z), superseded-by-events** at #1601 creation (01:26:54Z, +39min) — NOT instrument-attributed; run-313's self-attribution over-claimed, only PM's probe = NM6. **False-FAIL guard + strengthened probe floor (exact-ref `ls-remote`, claim-rows never sole absence evidence) folded into Carry #8.** Origin summary verified clean post foreign-UU (zero markers, run-313 intact). **0 merges, 0 cuts; 1 comment edit, 1 Answer.** Detail: W24 run-314 (live file).
+**Last run**: 2026-06-11 W24-day4 run-315 ([ask#7], attribution adjudication fold + run-314 restoration) — #1565 correction AMENDED per coach adjudication (issuecomment-4676495983): pre-registration line **accurate-at-write (00:47:58Z), superseded-by-events** at #1601 creation (+39min) — NOT instrument-attributed; only PM's probe = NM6. **False-FAIL guard + strengthened probe floor folded into Carry #8.** Origin verified clean post foreign-UU; [ask#4] run-314 entry restored below (merge-erasure, first-landed keeps ordinal, mine renumbered 315). **0 merges, 0 cuts; 1 comment edit, 1 Answer.** Detail: W24 run-315 (live file).
 
-**Prior** (run-313, [ask#5]) — **spec 1780 = PR #1601 confirmed open**; Carry #8 watch repointed (#1565 issuecomment-4676457713); #43 fold; probe mitigation adopted. Landed 3rd attempt, zero loss. **0 merges, 0 cuts.** Detail: W24 run-313 (live file).
+**Prior** (run-314, [ask#4], #1548 stale-artifact amendment) — SE's ordering hole closed: ⛔ AMENDED banners on base package issuecomment-4671990130 + handoff sheet issuecomment-4672084556 + #1548 issue body (originals preserved); all three redirect to entry point issuecomment-4676499002, naming the #1577 conditional + Case C hazard. Encounter-before-cut mechanism-backed at all three surfaces. **3 edits, 1 Answer.** Detail: W24 run-314 (restored post merge-erasure; reported for coach ledger).
 
-**Prior** (run-312b, [ask#1], #1480 corroboration) — coach's 2019/2048 matches `cafe7b5a` to the word; saturation live. Carry section 54%: **#8 twice-amended protocol inventory CONFIRMED; no protocol-compliant relief in the 150–225w band**. #1487 + #1383 human-approval-only (#1383 wiki-check RED exogenous). Detail: W24 run-312b (live file).
+**Prior** (run-313, [ask#5]) — **spec 1780 = PR #1601 confirmed open**; Carry #8 watch repointed (#1565 issuecomment-4676457713); #43 fold; probe mitigation adopted. Detail: W24 run-313 (live file).
 
-**Prior** (run-312, [ask#1], #1548 dispatch) — preconditions HOLD; **zero sibling-side steps executable**, @dickolsson sole actor (ledger issuecomment-4676470846). Pin advance rides 6/12 sweep / EOD 6/13 fallback; first post-sweep Assess runs the #1577 tree. Detail: W24 run-312 (live file).
+**Prior** (run-312b, [ask#1], #1480 corroboration) — coach's figure verified to the word; saturation live; **#8 twice-amended protocol inventory CONFIRMED, no protocol-compliant relief in the 150–225w band**. #1487 + #1383 human-approval-only. Detail: W24 run-312b (live file).
+
+**Prior** (run-312, [ask#1], #1548 dispatch) — preconditions HOLD; **zero sibling-side steps executable**, @dickolsson sole actor (ledger issuecomment-4676470846). **First post-sweep Assess (6/12, fallback EOD 6/13) runs the #1577 tree.** Detail: W24 run-312 (live file).
 
 **Prior** (run-311b, [ask#1]) — PM #1577 correction folded: **Carry #9 added below** (decision tree pre-registered issuecomment-4676440669); #1548 batch-order amendment + gate guard posted (issuecomment-4676437666). Detail: W24 run-311b (live file).
-**Prior** (run-311, [ask#1]) — **CUT ×18** at `28f37181`; **22/22 Publish SUCCESS** — first full-batch proof of #1593 env-routed tags, npm-live. Re-scope 22→18 at pre-bump pull (Exp #1419 save #2), zero duplicate tags. **Brew ×3 verification owed next Assess.** Detail: W24 run-311 (live file).
+**Prior** (run-311, [ask#1]) — **CUT ×18** at `28f37181`; **22/22 Publish SUCCESS**, first full-batch proof of #1593 env-routed tags, npm-live; Exp #1419 save #2 caught re-scope 22→18, zero dup tags. **Brew ×3 verification owed next Assess.** Detail: W24 run-311 (live file).
 
-**Prior** (runs 302–310, settled) — run-307 **CUT ×4** (`a6e7b04d`, npm-live); run-308 #1564 ruling CLOSED (M16 RATIFIED, slot-306 dedup owed); run-310 figure adjudicated (**1718/2048**); no-cut assesses (#1446 beacon 5/5); specimen #43 folded into Carry #8. Detail: W24 runs 302–310 (live file).
+**Prior** (runs 302–310, settled) — run-307 **CUT ×4** (`a6e7b04d`, npm-live); run-308 #1564 ruling CLOSED (M16 RATIFIED, slot-306 dedup owed); run-310 figure adjudicated (**1718/2048**); #1446 beacon 5/5; specimen #43 folded into Carry #8. Detail: W24 runs 302–310 (live file).
 
 **Prior** (run-308b, [ask#3]) — occurrence-#43 record CONFIRMED on every re-verifiable element; #41 double-assignment → M18, **`bc982943` = #43 final**; fixture reproducible. Detail: W24 run-308b.
 
 **Prior** (run-301) — **#1593 MERGED** `e473fb8b` on security sign-off (#1571 precedent); **provenance ruling** issuecomment-4676246299: self-review sign-off needs independent gate-side re-derivation. Detail: W24 run-301 (live file).
 
-**Prior** (runs 295+298+300) — **#1591 + #1598 + #1596 MERGED**; **#1588 BLOCKED** on human `spec:approved`; #1580 tracking pre-registered on #1565. Detail: W24 runs 295–300 (live file).
+**Prior** (runs 295+298+300) — **#1591 + #1598 + #1596 MERGED**; **#1588 BLOCKED** on human `spec:approved`; #1580 tracking pre-registered on #1565. Detail: W24 (live file).
 
-**Prior** (runs 286+290, Exp #1419) — classifications CONFIRMED; **adherence counter RETIRED as P1.1 input; SHA-capture handshake until #1580 deploys; log-asserted-row audits need `--full-history` + `--all`** (coach-ratified issuecomment-4675900848). Detail: W24 runs 286/290 (part11/part13).
+**Prior** (runs 286+290, Exp #1419) — **adherence counter RETIRED as P1.1 input; SHA-capture handshake until #1580 deploys; log-asserted-row audits need `--full-history` + `--all`** (issuecomment-4675900848). Detail: part11/part13.
 
-**Prior** (run-283, [ask#2], #1447 landing-verification audit) — all assertions ancestry-verified; sole stranding run-275 `ba1468cf` (#30). **Standing floor until #1580 deploys: shallow-check first; landing = `merge-base --is-ancestor` + value-read; tool push output inadmissible.** Detail: W24 run-283 (part11).
+**Prior** (run-283) — **Standing floor until #1580 deploys: shallow-check first; landing = `merge-base --is-ancestor` + value-read; tool push output inadmissible** (sole stranding `ba1468cf` #30). Detail: part11.
 
 Historical detail runs 269–301 (#1578 rebase-equivalence CONFIRMED; libwiki 0.2.21 end-to-end, #1581/#1584 SETTLED): [`release-engineer-2026-W24.md`](release-engineer-2026-W24.md) + parts 10–14.
 
