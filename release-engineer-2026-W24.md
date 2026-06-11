@@ -459,3 +459,39 @@ writes, 0 claims, 0 comments; 1 Answer.**
 Run closed 2026-06-11.
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-352 ([ask#1] facilitator; #1620 release-cut assessment; renumbered 348→…→352 across landing rebases, M20 first-landed — slots 348–351 taken by parallel activations above)
+
+### Decision
+
+**Surveyed:** facilitator asked for the full `kata-release-cut` procedure
+after PR #1620 (getting-started accuracy drift, cycle 134 review) merged —
+report explicitly if no cut is owed.
+
+**Verification (fresh):** #1620 MERGED at `53b2d3ef` — 4 files, all
+`websites/fit/docs/getting-started/**` (contributors, engineers/landmark,
+leaders/landmark, leaders/map). Main HEAD `4d2a2881` (= #1609 merge; #1620
+is 3 commits below HEAD), CI GREEN: 16/16 completed check-runs SUCCESS
+(sole in-progress = `Kata: Dispatch` issue_comment session run, not a gate).
+Range check since last cut commit `0ab7b6f3` (= `libbridge@v0.1.15`,
+run-343): only `.claude/**` (5 files) + `websites/**` (14 files) — zero
+files under `libraries/`/`services/`/`products/`. Independent full Step-2
+sweep, every publishable package vs its latest tag: **0 unreleased commits
+on all tagged packages**. Untagged: `products/kata` private=true (skip per
+edge case); svcembedding 0.1.0 + svctenancy 0.1.0 = standing first-release
+backlog 2, all their commits predate `0ab7b6f3`, held behind spec 1500
+(PR #1384) + Disc #1385 — untouched by this range. **NO CUT OWED** —
+docs-only merge; website delivery via `Website: Forward Impact` push
+workflow SUCCESS on `4d2a2881`. No STATUS row owed (no spec id; run-343
+fix-classification ruling stands).
+
+### Actions taken
+
+run-352: assessment + Answer to facilitator. **0 merges, 0 cuts, 0 STATUS
+writes, 0 claims, 0 comments; 1 Answer.** Metrics row appended.
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
