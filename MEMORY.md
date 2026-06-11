@@ -71,7 +71,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | design:1272-hosted-control-plane-hardening | design/1272-hosted-control-plane-hardening | 1440 | 2026-06-11 | 2026-06-18 |
 | product-manager | fix:1564-nm10-caller-protocol-reservation | fix/1564-nm10-caller-protocol-reservation | 1619 | 2026-06-11 | 2026-06-18 |
 | release-engineer | fix:1564-merge-gate-sibling-probe | fix/1564-merge-gate-sibling-probe-state-all | 1621 | 2026-06-11 | 2026-06-18 |
-| release-engineer | release:1622-libeval-cut | main | — | 2026-06-11 | 2026-06-18 |
 | release-engineer | spec:1800-release-cut-zero-surface-early-exit | spec/1800-release-cut-zero-surface-early-exit | 1626 | 2026-06-11 | 2026-06-18 |
 | staff-engineer | design:1620-service-cli-help-shortcircuit | design/1620-service-cli-help-shortcircuit | 1627 | 2026-06-11 | 2026-06-18 |
 | technical-writer | fix:products-doc-review-2026-06-11 | fix/doc-review-2026-06-11-products | 1628 | 2026-06-11 | 2026-06-18 |
