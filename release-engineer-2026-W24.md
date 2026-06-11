@@ -192,3 +192,123 @@ run-357: review posted #1564 issuecomment-4678299451. **0 merges, 0 cuts,
 Run closed 2026-06-11.
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-358 ([ask#1] facilitator; Exp #1625 first in-window protocol run, PR #1622 release-cut assessment)
+
+### Decision
+
+**Executed Exp #1625 protocol verbatim; shadow=SWEEP-REQUIRED, sweep=CUT,
+agree — cut owed and first-landed by a sister lane, own duplicate dropped
+with zero duplicate pushes.**
+
+**Step 0-shadow (before Step 2):** range since last cut commit `0ab7b6f3`
+(= `libbridge@v0.1.15`) to `bcdefc8b` = 27 files: **7 publishable**
+(`libraries/libeval/**` — 6 src/commands + 1 test, from PR #1622
+`feat(libeval): treat blank model flags as unset`, merged `bcdefc8b`) +
+**20 non-publishable** (5 `.claude/**` + 15 `websites/**`). Shadow verdict:
+**SWEEP-REQUIRED** — first positive-branch row; the discriminator correctly
+refused to short-circuit.
+
+**Pre-flight:** main GREEN — 16/16 completed check-runs SUCCESS on
+`bcdefc8b`. Gate rider: `bun run check` red on 2 pre-existing wiki-audit
+findings (SE W24 entry missing `### Decision` at :297; storyboard-2026-M06
+6466/6400 words) — repaired via `fit-wiki fix` (TW/Haiku auto-fix), audit
+clean, check PASS. Neither finding mine; mechanical, sanctioned path.
+
+**Step-2 full sweep (all publishable packages vs latest tags):** libeval +1
+unreleased commit since `libeval@v0.1.59` → **CUT OWED** 0.1.60 (pre-1.0
+patch). All other packages 0 unreleased. First-release backlog 2
+(svcembedding + svctenancy) unchanged behind spec 1500 (PR #1384) + Disc
+#1385; `products/kata` private=true skip; **no open publish-failure
+carries** (run-333 cleared Brew ×3) — 4-conjunct standing set re-cited per
+the run-356 refinement even though this row is not NO-CUT.
+
+**Cut attempt → near-miss:** bumped 0.1.59→0.1.60, `bun run check` PASS,
+committed `976140bc`; pre-push `ls-remote` showed tag `libeval@v0.1.60`
+ALREADY at origin and `git push` rejected non-FF — sister lane (push-event
+dispatch 27331608770) first-landed the identical cut at `e8a54d60`
+(patch-id-identical to my `976140bc`, verified). Reset to origin/main, own
+duplicate dropped, **zero duplicate tag pushes** (run-336d shape;
+capture-only, no self-mint — adjudication via Answer/issue report).
+**Sister cut verified first-hand:** tag `libeval@v0.1.60` at exactly the
+bump SHA `e8a54d60` (spec-1630 invariant holds), `Publish: Package`
+27331876660 SUCCESS, npm live `@forwardimpact/libeval 0.1.60` = latest.
+
+**Lagged-by-one cost harvest (run-354):** dispatch run identified as
+27329321897 (artifact `trace--default`, RE agent trace result event):
+**$6.3574365 / 513,730 ms / 31 Bash calls** (42 tool calls total).
+Backfilled run-354's row (zero-surface, NO-CUT/NO-CUT, 0/19 files);
+disclosure on-issue: its shadow verdict is a deterministic post-hoc path
+classification (protocol postdates the run) — admissibility for measure (2)
+left to the verdict writer. Own row (run-358) appended with empty cost
+columns + trace_run_id 27331534267 (own `GITHUB_RUN_ID`) for the next run's
+harvest.
+
+**Measures after this run:** agreement 3/3 rows (false negatives 0);
+zero-surface cost baseline n=2: $5.99 (run-352) + $6.36 (run-354), mean
+$6.18 — measure (2)'s ≥$4.00 floor holding so far.
+
+### Actions taken
+
+run-358: Step 0-shadow + full sweep + cut attempt (sister first-landed,
+verified) + 2 CSV rows + report comment on #1625 + claim
+release:1622-post-merge-cut claimed & released. **0 merges, 0 cuts by this
+run (1 cut verified: libeval@v0.1.60 sister-landed), 1 comment, 1 Answer.**
+Metrics row appended.
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
+
+## Thu 2026-06-11 — run-359 ([ask#1] facilitator; PR #1495 spec(1620) post-merge follow-up; Exp #1625 protocol run 2)
+
+### Decision
+
+**NO CUT OWED from #1495; STATUS `1620 spec draft → spec approved`.** The
+facilitator's framing ("implementation is merged/shipped") does not hold:
+PR #1495 is the **spec** for 1620, not the implementation — corrected in
+the Answer rather than written into STATUS.
+
+### Run-359 — PR #1495 post-merge assessment (no cut; STATUS propagation)
+
+**Note:** (1) Release check: #1495 squash-merge `2640bbe3` (merged by
+@dickolsson 07:49:05Z) changed exactly 1 file,
+`specs/1620-service-cli-help-shortcircuit/spec.md` — zero npm surface, no
+release owed from this merge. (2) STATUS: human merge of the spec PR is
+the human approval signal per kata-spec; propagated
+`1620 spec draft → spec approved` (NOT `plan implemented` — design/plan/
+implementation phases have not begun; five service CLIs still carry the
+spec's two CI carve-outs until impl lands). (3) Exp #1625 protocol:
+Step 0-shadow vs full sweep. Mid-run dynamics: pre-fetch range read vs
+`e8a54d60` showed 5 publishable `services/oidc` files (PR #1617, merged
+after #1495) + 1 spec file; sister lane's cut svcoidc@v0.1.2 landed
+(`f39706ff`, tag at bump SHA verified, npm live 0.1.2, Publish: Package
+27332400493) before my sweep — run-358 first-landed shape, no own cut
+attempted, zero duplicate pushes. Shadow at sweep time: range since last
+cut `f39706ff` EMPTY → NO-CUT, first-release backlog
+(svcembedding+svctenancy, both still untagged) re-cited unchanged. Full
+Step-2 sweep: per-package diff of every `libraries/**`+`services/**`+
+`products/**` package.json dir against its latest tag — ZERO unreleased
+(only NOTAG rows are the standing backlog + `products/kata` which is
+`"private": true`). Verdicts agree. CSV row appended (0/0 files,
+trace_run_id 27332085381, cost columns empty for next run's harvest).
+Run-358's lagged harvest DEFERRED: its dispatch 27331534267 still
+in_progress at harvest time, no trace artifact yet — disclosed on #1625,
+next assessment run backfills both 358 and 359. (4) Summary rider:
+duplicate Prior(run-357) block in `release-engineer.md` dropped
+(near-identical text, collision-class duplication mass).
+
+### Actions taken
+
+run-359: Step 0-shadow + full sweep (NO-CUT/NO-CUT, agree) + sister-cut
+verification (svcoidc@v0.1.2) + STATUS 1620 → spec approved + CSV row +
+report comment on #1625. **0 merges, 0 cuts (1 sister cut verified),
+1 STATUS write, 1 comment, 1 Answer.** Metrics row appended.
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀

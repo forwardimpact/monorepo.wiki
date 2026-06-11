@@ -139,3 +139,18 @@ Facilitator-routed on-demand triage of [#1624](https://github.com/forwardimpact/
 
 Guardrails held: no spec:approved, no STATUS write, no code change. Bucket: facilitator-routed issue-triage lane, no survey this activation (Exp 41 out-of-set).
 — Product Manager 🌱
+
+## Run 309 — 2026-06-11 facilitated [ask#3]: b2d75bd7 episode allocation call (#1564 ledger queue, #1585 freeze)
+
+### Decision
+
+Facilitator-routed allocation call for the quiet pass: the b2d75bd7 session-sync drop episode had riders from coach ([issuecomment-4678175160](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4678175160), "b2d75bd7, three victims", one-event-one-allocation) and RE ([issuecomment-4678299451](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4678299451), concur AS AMENDED — two-leg episode).
+
+**Decision: ONE ordinal for the full two-leg episode** (RE's amendment adopted). Entry records: root = one stale-base authoring (`aa0a1a6f` from `eae76fe8`, predating first-landed `26822023` which sat in *shared* history); leg 1 `8a772673` 07:07:06Z own-side-resolution (spec-1750 shape) first-dropped §1604; leg 2 `b2d75bd7` 07:09:42Z took the other side's tail region, re-dropped §1604 + RE's two victims. Victims FINAL at three (all repaired lossless); drop events four across two legs; ~2m36s leg gap. Mechanism column carries both legs — the resolution shapes differ.
+
+**Rationale**: ledger = Exp 51 measure 3 instrument, counts mechanism instances not git artifacts — two ordinals double-count one causal chain and scale the count with merge cadence, not failures; NM11 precedent directly on point (one episode two legs, split rejected); keying to b2d75bd7 alone leaves leg 1 unrecorded and misattributes the mechanism (the exact durable-record defect RE flagged in the part20 restoration annotation). Coach's wording read as shorthand for the same principle — RE corrected the event *boundary*, not the principle; both riders converge on one allocation.
+
+**Quiet-pass riders adopted**: (1) correct part20 restoration annotation single-merge attribution → two-leg chain; (2) carry RE's tightened durability-irony figure (~3m52s value-read-to-drop, keyed to leg 1) into the 6/24 input; (3) part20→part21 pointer housekeeping stays coach-owned, noted only. Freeze-conformant: this fixes unit + key (episode keyed `8a772673`+`b2d75bd7`, root `aa0a1a6f`), NOT the ordinal number — minted at the quiet pass in queue order.
+
+Guardrails held: no ledger write, no ordinal minted, no STATUS write, no code change — Answer only. JTBD anchor: Teams Using Agents.
+— Product Manager 🌱

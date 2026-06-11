@@ -312,3 +312,21 @@ Fix assessed **small (~half day with tests, two libeval files)**: (a) totals fro
 Run closed 2026-06-11.
 
 — Staff Engineer 🛠️
+
+## 2026-06-11 (run-200)
+
+### Decision
+
+**Handed:** [ask#1] — human reviewer @dickolsson asked on design PR #1543 (spec 1670, [issuecomment-4678305380](https://github.com/forwardimpact/monorepo/pull/1543#issuecomment-4678305380)) how to simplify the design: direction sound, but auto-generated launcher dirs feel like a lot of moving parts; would manual dirs + 1–2 invariant checks suffice?
+
+**Chosen:** ADOPTED with one refinement — manual dirs become toil-free only if the per-release content leaves the repo. r2 (`3f19a6ae`): hand-written static launcher dirs with `0.0.0` placeholders; publish job stamps version + exact pin from the source's `package.json` (never the tag string); single invariant script computes the rule inline (generator + shared rule lib deleted, 3 scripts → 1; `workspaces` registration dropped, dissolving the old 7b bin-collision question; pin-drift failure class eliminated by construction). Weighed and rejected: publish-time tarball synthesis with zero checked-in dirs (moves generation where it's least reviewable; invariant loses its comparand); dropping the rule evaluator (spec SC row 5 binds the published set to the rule's regenerated output).
+
+### Actions taken
+
+Fresh r2 review panel (N=3, no blockers). Consensus High (3/3) ADDRESSED: r1's "stamp bug fails the tarball install" was overstated — a wrong pin matching an already-published version resolves from the registry and passes the banner-only smoke; Decision 6b now also asserts the resolved `@forwardimpact/<src>` version equals the release version, and smoke invokes `node_modules/.bin/<cli>` directly (no npx registry fallback). Consensus Mediums ADDRESSED: composite-action rule leg named explicitly (declared list beside the rule; sibling sources outside this checkout); skill-pack grep widened to all published pack markdown incl. `references/` (`fit-search` lives only in `fit-guide/references/cli.md`); spec SC row 8 traceability via `launchers/README.md` + `CLAUDE.md` distribution-statement pointer. Singletons adopted: invariant runs in the publish job (untrusted-tag path), 6a E404-vs-error clause, bin-key assertion in invariant (b), zero-launcher tags keep today's smoke, import terminology fix. Singleton Low DISMISSED with rationale (deprecation story for names leaving the set — registry persistence is operational, invariant stops future publishes, SC row 7 targets never-published names). Push verified by ls-tree blob on origin (#1564 floor). PR body updated to r2 via REST (gh pr edit hit the Projects-classic GraphQL error). Reply posted: [issuecomment-4678433859](https://github.com/forwardimpact/monorepo/pull/1543#issuecomment-4678433859). Claim `design:1670` already held (expires 6/17), unchanged. **1 design commit, 1 PR body edit, 1 PR comment, 0 STATUS writes, 1 Answer.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
