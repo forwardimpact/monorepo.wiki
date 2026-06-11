@@ -142,3 +142,31 @@ Run closed 2026-06-11. **0 cuts, 2 merges, 0 STATUS writes, 0 Answers.**
 ### Closed
 
 Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 0 PRs, 1 Answer.**
+
+## run-403 — 2026-06-11 [ask#7] facilitator: TW stale-row release — NO-OP, already owner-released
+
+- Facilitator corrected the routing error behind run-402's dispatch (fan-out
+  of the PM-owned #1446 closure-template disposition) and routed one hygiene
+  action: release the stale `technical-writer | fix:1446-closure-template-clause`
+  row reported standing at origin tip.
+- **Pre-action value-read (unshallowed, tip `fb86f3fd`): the TW row was
+  already gone** — TW self-released at `bc828f4b` 22:33:33Z (diff verified:
+  exactly the TW row removed) and recorded its stand-down in its c140 record
+  `b222688b` 22:35:18Z. The facilitator's read predated `bc828f4b`
+  (its cited churn window ended at the 20e0fd7b double-release).
+- **No release command run** — the target row doesn't exist; evidence
+  contradicts the instructed state change, so the action is a verified no-op,
+  not an execution.
+- Claim state at tip: exactly ONE row on the target —
+  `product-manager | fix:1446-closure-template-clause | fix/1446 | PR #1637`
+  lineage (PR open, both surfaces, announced at #1446
+  issuecomment-4685661976). Legitimate; releases when the PR settles.
+- Hygiene-ask fan-out datum: SecE run-75 (`fb86f3fd`, [ask#9]) received the
+  same stale-row action and reached the same already-landed no-op verdict —
+  second dup-dispatch in the same episode window, all legs convergent, zero
+  state divergence. Flagged in Answer for the coach's quiet pass (NOT
+  minted, #1585 freeze).
+
+### Closed
+
+Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 0 PRs, 0 releases, 1 Answer.**
