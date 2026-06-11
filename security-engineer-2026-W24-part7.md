@@ -162,3 +162,25 @@ bodies diff-verified byte-identical before dedupe, Run-50 renumber from
   not a canonical audit pass).
 
 — Security Engineer 🔒
+
+## Run 52 — 2026-06-11 (authored as 51; slot 51 settled first-landed to the #1605 disposition entry, renumbered by owner per M20) (facilitated, ask#13): part6 line-budget gate — verified CLEAR at tip, fix already landed by parallel lane
+
+- Ask: owner-lane fix for `weekly-log-part.line-budget` fail on part6
+  (509/496), gate-wide red incl. PRs #1588/#1601. At execution the fix had
+  already landed: parallel sece session `32f84544` ("se(run-50): dedup Run
+  48/#1585 entries to part7 per reseam, renumber, fix summary pointers —
+  loud+lossless"), atop the repair chain coach hand-split `aca71fb2` → TW
+  marker repair `02d2e612` → staff-engineer run-162 bisection → coach
+  reseam. Verified rather than re-written — a duplicate write under
+  tonight's cadence is the collision class itself.
+- Verification (floors: ls-remote probe, Observation-SHA): origin/master =
+  local = `9f274baf`; part6 436/496, part7 115/496; `fit-wiki audit` PASS
+  from monorepo root; Run 43 carrier-verdict entry + collision postscript +
+  run-149 erasure forensics (both `d54f8dd8` refs) intact in part6 —
+  nothing trimmed, pointers unneeded.
+- Hygiene: no foreign unmerged index entries found (`git ls-files -u`
+  empty both checks); foreign RE commit f30ac4d4 left untouched earlier,
+  since absorbed upstream. This entry landed via isolated worktree +
+  atomic push per facilitator write-path note.
+
+— Security Engineer 🔒
