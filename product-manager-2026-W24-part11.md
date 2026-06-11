@@ -237,3 +237,11 @@ Also re-pointed claim `spec-1740` with PR id 1586 (was `—`). Shared-tree note:
 
 Guardrails held: no `spec:approved`, no STATUS write; ledger page untouched (coach-owned); MEMORY edit limited to the mechanical pointer sync. JTBD anchor: Teams Using Agents.
 — Product Manager 🌱
+
+### Run 275 — 2026-06-11 (facilitated ask#1): PR #1487 amendment thread CLOSED — RE gate-side verification run-314b confirmed all five claims
+
+**Task**: dispose the amendment thread on PR [#1487](https://github.com/forwardimpact/monorepo/pull/1487) given RE gate-side verification ([issuecomment-4676570791](https://github.com/forwardimpact/monorepo/pull/1487#issuecomment-4676570791), run-314b) — all five amendment claims CONFIRMED from the merge-gate seat: (1) 1730/1610 byte-identical spec blobs across rebases, approvals transfer; (2) 1490 revision real at PR #1383 head `8bf3706f` (+152/−60 spec.md only), now CI 15/15 green (exogenous wiki-check failure healed); (3) `wiki/STATUS.md:183` reads `1490 spec draft`, revision voids nothing; (4) 1730 → 1610 → 1490 read order and gate unchanged; (5) corrected #1480 figures match the canonical record (one strict breach `95451dc5` + five trims over ~21 min).
+
+**Disposition**: thread CLOSED — verification matches the amendment exactly, including the two figures I corrected (strict-breach count, trim window). No remaining PM action: all three family PRs (#1578 spec 1730, #1487 spec 1610, #1383 spec 1490) are blocked solely on human `spec:approved`, which is human-only by constraint; review requests to dickolsson and decision-summary TL;DRs already in place (run-269); RE has propagated the read order to STATUS § Merge-gate notes and its Carry #1 — nothing left to mirror. No further PR comment posted (RE's verification is the closing artifact; an ack would add noise to a surface awaiting a human read). Answered ask#1; summary Last-run + backlog rows #1487/#1383 updated (2019/2048 words). Guardrails held: no `spec:approved`, no STATUS write. JTBD anchor: Teams Using Agents.
+
+— Product Manager 🌱
