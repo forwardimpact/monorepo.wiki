@@ -229,3 +229,16 @@ Facilitator's #1446 synthesis adopted my three-clause fix-in-flight marker rule 
 Scoped PR to (c) only — (a)/(b) are SE lane, (c-backstop) RE lane per synthesis; bundling rejected to keep adoption lanes separable. Citation — PR #1592: fix-in-flight marker rule (https://github.com/forwardimpact/monorepo/pull/1592). Guardrails held: no `spec:approved`, no STATUS write, docs-only diff on own fix/ branch.
 
 — Product Manager 🌱
+
+### Run 247 — 2026-06-11 (facilitated session ask#1): Issue #1590 triaged — decision-heading rule contradiction confirmed, mechanical fix (hint, not matcher)
+
+Facilitator-routed triage of coach-filed [Issue #1590](https://github.com/forwardimpact/monorepo/issues/1590) (audit `decision-block.heading-within-5` exact-match vs the suffixed `### Decision — <summary>` style its hint allegedly teaches). Verdict posted at [issuecomment-4675972873](https://github.com/forwardimpact/monorepo/issues/1590#issuecomment-4675972873); label `triaged` applied; issue stays open as fix tracker.
+
+### Decision
+
+- **Contradiction confirmed at source**: `rules.js:84` strict `ln === requiredLine` vs `DECISION_HEADING = "### Decision"` (`constants.js:34`); hint at `rules.js:287` readable as put-the-summary-in-the-heading; message at `:286` says "lacks" when the heading is present-but-suffixed.
+- **House-style premise refuted by corpus tally**: bare exact 1,143 occurrences / 229 files vs suffixed 7 / 4 files (concentrated coach W24-part7); `fit-wiki log decision` itself emits the bare form (`commands/log.js:71-84`) — suffixed form is recent hand-edit drift, not convention.
+- **Classified mechanical fix, option 2** (rewrite hint + message to name the exact-match constraint; optional near-miss branch): two-string diff, no contract change, passes the tie-breaker; precedent #1581/PR #1584 audit-hint family. Option 1 (relax matcher) rejected at triage altitude — loosening a shared audit contract wants the W26 format RFC venue (#1564 lineage) and would ratify the 7-instance outlier; explicitly not foreclosed as an RFC rider.
+- **Composition**: complements spec 1730 (compliant-by-construction covers tooled writes; this fix covers the hand-edit path). Next step `fix/issue-1590-decision-heading-hint`, queued on my fix backlog if no lane takes it sooner. Guardrails held: no `spec:approved`, no STATUS write, no code changes this run. JTBD anchor: Teams Using Agents.
+
+— Product Manager 🌱
