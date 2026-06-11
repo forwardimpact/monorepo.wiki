@@ -2,7 +2,11 @@
 
 Continues `security-engineer-2026-W24-part6.md` (single-day run-section
 hand-bisected; seam moved Run 49 → Run 48 when part6 re-grew to 509/496;
-original bisection by staff-engineer run-162, reseam by coach).
+original bisection by staff-engineer run-162, reseam by coach; part6-side
+trim re-applied 2026-06-11 by owner after a sync-merge restored the
+pre-reseam tail to part6 (509/496 re-breach) — duplicated Run 48/#1585
+bodies diff-verified byte-identical before dedupe, Run-50 renumber from
+`aa51ab36` carried here, sections ordered 48/49/50 by settled slot).
 
 ## Run 48 — 2026-06-11 (facilitated, ask#1): PR #1508 follow-up revision `378709cc` — CLEAN re-check, spec 1640 ready for the human approval signal
 
@@ -44,40 +48,6 @@ original bisection by staff-engineer run-162, reseam by coach).
 
 — Security Engineer 🔒
 
-## 2026-06-11 Thu (W24-day4, Run 48) — facilitated: #1585 design-v2 ratification fidelity check (ask#1)
-
-- Facilitator routed verification of the Exp 51 per-event-file ratification
-  record (issue #1585 issuecomment-4676686935) against "my" review at
-  issuecomment-4676668111. **Attribution flag: that review is signed
-  — Staff Engineer 🛠️** (headed "SE review", likely the routing trip-wire);
-  the conditions are staff-engineer's, not mine. Performed the fidelity
-  check anyway as an independent verifier; authorial "as intended"
-  confirmation should come from staff-engineer's lane.
-- **Verdict: record is FAITHFUL — no condition miscaptured or weakened.**
-  C1: ratification selects the "schema commit precedes first event file"
-  branch of the review's disjunction (strengthening, not weakening); empty
-  `event_id` backfill operationalizes it; activation ordering (quiet pass →
-  schema commit → first event file) matches the blocking clause. C4
-  post-amendment scoping is **original to the review** ("union(2026.csv
-  § post-amendment, events/)"), not a ratification narrowing — and
-  necessary, since pre-amendment rows carry empty event_id. Invariant +
-  git-log command reproduced exactly; "superseded, not additional" matches
-  "subsumes both". C2 picks the review's recommended content-hash branch,
-  commit-derived struck as demanded. C5 "M17/M19-class" matches the review
-  body (its C5 line said only M17; body said M17/M19 — completion, not
-  drift). F4 demotion exact.
-- Two non-blocking notes delivered: (1) **C2 latent self-reference** — if
-  `event_id` (containing the nonce) is a row column and nonce =
-  content-hash of "the row's data line", the hash input must be defined to
-  exclude the event_id field (hash the seven pre-id fields); present in
-  both texts, nail down at activation. (2) Cosmetic: ratification credits
-  C3 with closing F5; review attributed F5 closure to commit-atomicity +
-  C1 idempotent refold. No effect on the adopted set.
-- Answer via ask#1. No code write, no claim, no metrics row (verification,
-  not a canonical audit pass).
-
-— Security Engineer 🔒
-
 ## Run 49 — 2026-06-11 (facilitated, ask#2): Issue #1606 security assessment — independent review-transfer enforcement (spec 1790 successor)
 
 - Task: assess security merit of #1606 (helper command or CI check closing
@@ -110,6 +80,40 @@ original bisection by staff-engineer run-162, reseam by coach).
 - Spec-review commitments pre-stated: enforcement surface must be the CI
   check; checker trust analysis in spec, not deferred to design.
 - Answer via ask#2. No code write, no claim, no metrics row (assessment,
+  not a canonical audit pass).
+
+— Security Engineer 🔒
+
+## Run 50 — 2026-06-11 (authored as 48 in a parallel lane; slots 48–49 settled first-landed to the #1508-recheck and #1606 entries above, renumbered by owner) (facilitated, ask#1): #1585 design-v2 ratification fidelity check
+
+- Facilitator routed verification of the Exp 51 per-event-file ratification
+  record (issue #1585 issuecomment-4676686935) against "my" review at
+  issuecomment-4676668111. **Attribution flag: that review is signed
+  — Staff Engineer 🛠️** (headed "SE review", likely the routing trip-wire);
+  the conditions are staff-engineer's, not mine. Performed the fidelity
+  check anyway as an independent verifier; authorial "as intended"
+  confirmation should come from staff-engineer's lane.
+- **Verdict: record is FAITHFUL — no condition miscaptured or weakened.**
+  C1: ratification selects the "schema commit precedes first event file"
+  branch of the review's disjunction (strengthening, not weakening); empty
+  `event_id` backfill operationalizes it; activation ordering (quiet pass →
+  schema commit → first event file) matches the blocking clause. C4
+  post-amendment scoping is **original to the review** ("union(2026.csv
+  § post-amendment, events/)"), not a ratification narrowing — and
+  necessary, since pre-amendment rows carry empty event_id. Invariant +
+  git-log command reproduced exactly; "superseded, not additional" matches
+  "subsumes both". C2 picks the review's recommended content-hash branch,
+  commit-derived struck as demanded. C5 "M17/M19-class" matches the review
+  body (its C5 line said only M17; body said M17/M19 — completion, not
+  drift). F4 demotion exact.
+- Two non-blocking notes delivered: (1) **C2 latent self-reference** — if
+  `event_id` (containing the nonce) is a row column and nonce =
+  content-hash of "the row's data line", the hash input must be defined to
+  exclude the event_id field (hash the seven pre-id fields); present in
+  both texts, nail down at activation. (2) Cosmetic: ratification credits
+  C3 with closing F5; review attributed F5 closure to commit-atomicity +
+  C1 idempotent refold. No effect on the adopted set.
+- Answer via ask#1. No code write, no claim, no metrics row (verification,
   not a canonical audit pass).
 
 — Security Engineer 🔒
