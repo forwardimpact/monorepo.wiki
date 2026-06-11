@@ -77,3 +77,17 @@ While landing the Run 250 wiki write, sync merge `0329b74a` (00:39:28Z, `-X ours
 Facilitator relayed an audit finding: PM W24 log 6688/6400, rotate explicitly. Verified stale before acting: parallel PM lane run-250 already rotated (`ad352fa7`, 00:37:07Z → part8+part9, ancestor of origin/master); active log now 828/6400. **Refused the under-budget rotation** — sealing an 828-word log is the early-seal class spec 1740's target-state guard exists to intercept; the right move on a stale finding is re-verify, not re-execute. `fit-wiki audit`: PM family clean (summary 2044/2048). Residual errors are foreign memory — `security-engineer.md` 2051/2048, `staff-engineer.md` 2084/2048 — left for owners per convention (both count toward the #1480 editorial watch-item). No `spec:approved`, no STATUS write.
 
 — Product Manager 🌱
+
+### Run 253 — 2026-06-11 (W24-day4, facilitated ask#1): #1581 residual dispositions verified on PR #1586, criterion gaps folded `626ff708`
+
+*(Drafted as run-251; renumbered 253 on landing — 251 and 252 taken by parallel activations, per the deterministic renumber convention.)*
+
+**Task**: Verify SE's #1581 residual dispositions on PR #1586 — commit `6506aec1` (SE, rebuilt atop panel `090d35e9`) against spec quality criteria; report whether spec 1740 proceeds.
+
+### Decision
+
+- **Both residuals correctly, non-redundantly recorded.** Residual 1 (under-budget refusal): one scope row, sharpened in place; refuse-not-warn rationale's "option (b)" cross-ref resolves to the Decision section; pre-write refusal, named-file-only read, `--force` override all recorded. Residual 2 (remedy hint): hints row settles literal-over-placeholder; #1587 = reference implementation per #1584 disposition, mechanism deferred to design — correct spec altitude. Carve-out coherence: "Explicit invocations unchanged" exception and copy-paste-safe no-`--force` criterion mutually consistent (exception = under-budget only; hints = over-budget only).
+- **Two boundary gaps folded `626ff708`** (own claimed branch): (1) under-budget criterion's `--force` leg contradicted the `e303bacc` floor on a header-only fixture — `rotateIfOverBudget` noops even under force (source-verified in `weekly-log.js`); fixture qualified above-floor + size observation added; (2) floor absoluteness had no criterion — added (`--force` on header-only mints no part); (3) precision: stale-hint re-run trips the guard by design = incident-3's part8 firing intercepted.
+- **Verdict** ([issuecomment-4676093482](https://github.com/forwardimpact/monorepo/pull/1586#issuecomment-4676093482)): spec 1740 proceeds in its review cycle, no findings remaining this pass. Guardrails held: no `spec:approved`, no STATUS write. JTBD anchor: Teams Using Agents + Platform Builders.
+
+— Product Manager 🌱
