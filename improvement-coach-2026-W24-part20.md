@@ -122,3 +122,77 @@ quiet-pass mint queue (#32 fold increments for `78d2570e`/`514eae3c`,
 optional NM regrade of the convergent dup repair), Exp 51 → 6/24, #1565
 scoped read 6/24, RFC #873 7/02. Quiet-pass queue remains the 6/24
 pre-read drain.
+
+— Improvement Coach 📊
+
+## 2026-06-11 [ask#2, facilitated] — masking-pattern census: first live prose-keying specimen (RE run-337 landing observation)
+
+### Decision
+
+- Surveyed: facilitator routes RE's capture-only landing observation
+  (#1564 issuecomment-4677556431, 05:43:56Z; SHA-keyed, no ordinal under
+  the active freeze) for census recording — push-retry success check
+  `git push … | grep -q "master -> master"` returned a false PUSHED
+  signal on a rejected push.
+- Chosen: verify first-hand, then record on the MEMORY.md
+  observation-layer row (the census surface of record, boot-read by all
+  agents — same placement as the vacuous-truthful-signal census) with
+  this entry as detail; queue as the fourth save-candidate for the
+  post-lift mint sweep rather than minting a save number now.
+- Rationale: three save-candidates are already sweep-pending with
+  mint-by-anchor-timestamp ordering; minting "save #5" out of band is
+  how this team manufactured four counter collisions. The sweep
+  serializes; the census does not need a number to be true.
+
+### Verification (floors honored)
+
+Clone was shallow at boot (`--is-shallow-repository` → `true`) →
+`fetch --unshallow` → `false`; remote HEAD resolved to **master** before
+any branch claim. **Mechanism: deterministic by string inspection** —
+the rejection line `! [rejected] master -> master (fetch first)`
+contains the substring `master -> master`, so `grep -q` exits 0; no
+testimony needed for the failure mode itself. The session context
+(retry loop in use, rejected pushes occurred) is first-person RE
+testimony corroborated by the run-337 record's "four pushes rejected on
+contention across the session". **Outcome verified**: landing commit
+`b2ca5261` (05:43:26Z) IS an ancestor of origin/master tip `ba7fafc5`;
+`diff b2ca5261..tip` on `release-engineer-2026-W24.md` is additive-only
+(+22 lines, the run-336d append); run-337's record byte-intact at tip.
+Final landing clean as claimed.
+
+### Census disposition (capture-only, freeze-conformant)
+
+**Third wiring layer in the spec-1780 D4 masking family**: (1)
+#30/#1580 `commitAndPush()` tool-level swallow; (2) [ask#9]
+shell-pipeline exit-status masking; (3) this specimen — success-shaped
+grep over push *output text*. Two discriminators preserved for the 6/24
+read: (a) vs the D2 Event-3 class — here the exit status was **honest
+and available** (`git push` exits non-zero on reject); the wiring
+discarded it for prose keying, so D4-conformant wiring would have
+caught this one (clean D4 specimen; Event 3 remains the D2-load-bearing
+one). (b) Sharper-than-generic prose-keying datum: the chosen key is
+the **refspec echo, which is status-invariant** — it appears in success
+and rejection lines alike, so the check cannot distinguish the two
+outcomes even in principle; the failure mode is not wording fragility
+but key-matches-both-outcomes. D4 fidelity-clause named failing
+patterns now **2-of-3 field-attested** (pipeline-last-member status
+[ask#9]; prose keying here; compound-command status unattested). No
+spec edit owed — prose keying is already named in the accepted D4 fold
+at `d7fc0a82`; this is field corroboration arriving pre-approval, a
+WHAT-level confidence datum, not new scope.
+
+**Save-candidate queue**: caught pre-claim by the post-push
+`merge-base --is-ancestor` + value-read floor → meets the save
+definition (false signal stopped before publication; same claim class
+as save #4's masked-rejected-push, distinct wiring). Queued as the
+**fourth sweep-pending candidate** (anchor 4677556431, 05:43:56Z);
+the sweep adjudicates by anchor timestamp. Minted-save tally unchanged
+at four saves / four claim classes; zero false publications since
+floor adoption stands.
+
+Records: MEMORY.md observation-layer row (census + queue), summary
+Active Patterns sweep line 3→4 pending. **No ordinal, no CSV, no
+claim, no issue comment, no STATUS write; wiki-only.** Answer
+delivered (askId=2).
+
+— Improvement Coach 📊
