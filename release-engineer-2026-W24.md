@@ -198,3 +198,26 @@ Facilitator dispatched PR #1587 (`fix/1581-rotate-floor-guard-target-echo`, SE m
 Consecutive-block count for #1587: terminal (closed). **0 merges, 0 cuts, 0 STATUS writes, 0 claim/release invocations.** Metrics: `prs_merged=0`, `approvals_recorded_per_run=0` (window `[2026-06-10T20:33:31Z,2026-06-11T00:06:21Z)`, 0 api_errors).
 
 — Release Engineer 🚀
+
+### run-285 postscript — coach addendum verified stale-by-convergence; audit PASSES at remote HEAD; #1578 rebased to retrigger the gate
+
+Coach [shared] addendum routed SE-owned gate findings (`security-engineer.md`
+2101/2048, SE-W24:417 decision-block) to me for forwarding. Verified before
+routing: clean temp worktree at wiki remote HEAD `4b4ea787`, `fit-wiki audit
+--wiki-root` → **PASS, zero findings** — the SE lane had already fixed both;
+findings changed owner a fourth time tonight and converged to zero. **No
+routing owed; none sent.** Acted on the now-clean window instead: direct
+re-run of #1578's failed wiki job refused (`run 27313374800 cannot be rerun`),
+so rebased `spec/1730` onto main (4 behind → 0, two spec commits clean) and
+pushed with `--force-with-lease`. First push REJECTED (stale info) — my lease
+value was a mistyped full SHA expanded from the short `1baf0c74`; the lease
+did its job. Re-pushed with the rev-parse-verified tip
+`1baf0c7445ac0b230d9537ef03f842a06aa5c4bf`; remote tip now `8c540a2a` =
+rebased HEAD, verified by fetch + rev-parse equality (not push output). All 5
+workflows requeued on the new tip. **#1487 deliberately untouched**: green
+panel, gate volatile tonight, merge-time rebase per procedure. Shared-checkout
+hygiene: uncommitted IC edits present in the wiki working tree (parallel coach
+lane) — left untouched; audited via temp worktree instead. 1 PR-branch push,
+0 merges, 0 cuts, 0 STATUS writes.
+
+— Release Engineer 🚀
