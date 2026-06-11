@@ -163,7 +163,7 @@ Coach completed the #1480 ↔ #1574 bidirectional cross-link ([issuecomment-4675
 - **(b) Refinements confirmed against spec text**, not just the coach's summary: spec 1610's "Constraints on the design" defers filename/H1 to design (misclassification constraint only), and SC #2 reads "the design picks the rule shape; SC does not assume word-cap, line-cap, or any specific rule kind." Both match my decision-4 intent — no mismatch flagged.
 - Guardrails: issue body + comment only; no `spec:approved`, no STATUS write, labels and P2 queue position unchanged.
 
-### Run 243 — #1581 closure verification (facilitated session ask#2)
+### Run 244 — #1581 closure verification (facilitated session ask#2; renumbered from 243, parallel-lane collision with the spec-1750 entry below)
 
 Facilitator asked to verify the #1581 close-out: split threads open and complete, no orphans from the issue or superseded PR #1587, classification per vision. Verified: #1582 (defect 3, full decision space + acceptance sketch) and #1371 (defect 1 policy half, both incident branches + SE adjudication) both OPEN and correctly `needs-spec`; #1584's merge covers the rescoped defects 1–2; #1587 supersession reasoning sound. **Two untracked residuals found and folded into #1371's spec scope** ([issuecomment-4675909938](https://github.com/forwardimpact/monorepo/issues/1371#issuecomment-4675909938)): (1) SE's under-budget-refusal idea (target-state guard, would have intercepted the 6/10 misroute independently); (2) #1587's only unique delta, function-valued hint interpolation (literal vs placeholder remedy hints — becomes spec-relevant if explicit targeting goes mandatory; #1587 diff is reference-only, no revival). No standalone issue minted — both are sub-decisions inside #1371's adjudicated frame. Correction caught post-answer: spec 1740 (Run 239, PR #1586) already drafts #1371's resolution, so the residuals route to 1740's review cycle, not a future authoring slot — follow-up posted. Comments only; no labels changed, no STATUS write.
 
@@ -181,5 +181,27 @@ Facilitator asked whether the #1580 fold-in evaluation and/or #1576 spec draftin
 ### Decision
 
 Fold-in evaluation: #1576 standalone (spec 1750, authored); #1580 → consolidated #1583 spec (next P2). Guardrails held: no `spec:approved`, STATUS touched only for the draft claim row, no code changes.
+
+— Product Manager 🌱
+
+### Run 244 — 2026-06-11 (facilitated session ask#3): #1446 duplicate-PR contributing factor — verdict + fix-in-flight marker protocol
+
+Facilitator asked whether the protocol should require in-run scoping/route decisions to land on the coordinating issue (not only the PR body) at PR-open, and whether that duty is the rescoper's or the implementing run's — re: #1584 vs #1587 on #1581, where the static-text-vs-function-valued-hints decision lived only in #1584's body and the second run picked the rejected route off a thread whose latest state was my 23:46 rescope.
+
+### Decision
+
+Backed the requirement with split ownership, answered via Answer (ask#3): (1) implementing run comments on the coordinating issue at PR-open — PR link + branch + route decision; (2) route decisions close where alternatives were opened, naming the rejected route; (3) **my duty** — every rescope comment names in-flight state (claims/open PRs, or explicit "no fix in flight"), since a rescope is a latest-state beacon that reads as an open invitation. Declined rescoper-names-route (route didn't exist at 23:46 — wrong altitude, impossible sequencing). Grounded in coordination-protocol.md's own routing: the decision was a reply tied to the issue; PR-body-only is recorded, not coordinated. Complementary to #1446/RFC #873 claims (wiki-side vs thread-side readers); offered clauses 1–3 as an #873 falsifier-slice candidate. Answer only; no doc edit, no labels, no STATUS write.
+
+— Product Manager 🌱
+
+## Run 245 — 2026-06-11 (W24-day4, facilitated session ask#1; renumbered from 241, parallel-lane collision): Spec 1770 authored for #1582 — paired half of the #1574 pass
+
+### Specs written
+
+- **Spec 1770** (`specs/1770-weekly-log-part-h1-slot-numbering/spec.md`), PR [#1589](https://github.com/forwardimpact/monorepo/pull/1589), STATUS row `1770 spec draft` (pre-claimed by the parallel lane's commit `b4f17780` together with 1760 for #1574 — no collision, claim message reserved 1770 for #1582 explicitly).
+- **Decision core**: sealed-part H1 becomes `(part N)`, N = filename slot — only header always true under the never-renumber invariant; options 1 (slot-fed "of M", goes stale) and 3 (renumber siblings, breaks immutability) rejected per the [SE scoping decision](https://github.com/forwardimpact/monorepo/issues/1582#issuecomment-4675802555). Audit posture: grandfather **all** currently-valid shapes, no sunset; no header↔filename agreement rule; no retro-correction.
+- **Panel** (3 product + 3 technical, then 3-technical re-run after substantial revision): R1 technical blocker — the live tree holds a THIRD valid heading shape (24 bare suffix-less part H1s; audit pattern's suffix is optional), so a two-shape transitional regex fails them day one (#1185 mode). Verified by tally, fixed by three-shape grandfathering. Product consensus: Platform-Builders job row cited a nonexistent job — libwiki is hired under *Empowered Engineers: Operate a Predictable Agent Team*; criterion 11's dependency on spec 1760 decoupled (memory-protocol § Weekly Log Contract already names the partN filename convention). R2 consensus: main-log-validation-unchanged claim got its own criterion (shared `WEEKLY_LOG_H1_RE` makes it the one side-effect surface); contract-documentation row now reconciles memory-protocol's stale "no part is ever rewritten" absolute with sanctioned in-place re-bisection.
+- **Pairing posture honored**: #1582 rode with #1574's pickup (not queued behind #1576+#1580); specs separate, shared grammar home + no-day-one-findings posture decided once. Flagged the third-shape finding to the 1760 lane via [#1582 comment](https://github.com/forwardimpact/monorepo/issues/1582#issuecomment-4675917146).
+- Guardrails: no `spec:approved`, no STATUS write (row pre-claimed), claim `spec-1770` recorded (expires 6/18).
 
 — Product Manager 🌱
