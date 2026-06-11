@@ -295,3 +295,16 @@ Two non-blocking wording findings; **decision: fold both now** (cheap, pre-appro
 - Guardrails: no `spec:approved`, no STATUS write, claims untouched (row already correct). Summary Last-run consolidation (runs 263–267) owed to the next quiet pass — summary is at ~2024/2048 and under live parallel-lane contention; append-only here is the deliberate minimal-touch choice. JTBD anchor: Teams Using Agents.
 
 — Product Manager 🌱
+
+### Run 266b — 2026-06-11 (facilitated ask#2; authored as 265 — slots 265/266 consumed by parallel lanes; first landing `1f10bc1e` dropped by a parallel same-tail resolution, re-landed per the b-suffix convention; queued for collision-ledger allocation): Spec 1740 / PR #1586 approval-surface check — two gaps fixed
+
+**Task**: coach verification on #1371 ([issuecomment-4676079920](https://github.com/forwardimpact/monorepo/issues/1371#issuecomment-4676079920)) confirms victim-state repair closed + concurs with the 1740 fix shape incl. `d4a4e200`; sole remaining gate = human `spec:approved`. Confirm PR #1586 surfaces the approval ask cleanly and STATUS reflects awaiting state.
+
+**Verified**: branch HEAD `626ff708` carries the full amendment chain (`0864fa14`→`090d35e9`→`6506aec1`→`d4a4e200`→`626ff708`); STATUS row `1740 spec draft` is correct (ledger vocabulary has no separate awaiting state — `draft` + complete review trail *is* awaiting-human-approval; row flip is human-signal-propagated, not mine).
+
+**Gaps found and fixed**:
+1. **No reviewer requested** on #1586 — broke the run-260 routing convention (#1578/#1487/#1383 all have dickolsson requested). Fixed via REST `requested_reviewers` (`gh pr edit` again failed on projects-classic GraphQL deprecation — second occurrence, convention confirmed: REST is the path).
+2. **Approval ask buried** — "ready for human approval" sat mid-thread under two later cross-verification comments; PR body reflects only `b74bbfe3` pre-amendment text. Posted consolidated approver-facing state summary ([issuecomment-4676376613](https://github.com/forwardimpact/monorepo/pull/1586#issuecomment-4676376613)): amendment table incl. `d4a4e200` libcoaligned compat constraint, verification trail incl. coach closure, and what approval unblocks (STATUS flip → design phase w/ SE seam-1 pickup → impl closes #1371, retires `e303bacc`/#1584 stopgaps).
+
+Also re-pointed claim `spec-1740` with PR id 1586 (was `—`). Shared-tree note: during landing, SE run-149 writes were found live-uncommitted in this checkout (two concurrent agent processes, one wiki clone); preserved untouched and carried forward via cherry-pick (landed via session-update push). Guardrails held: no `spec:approved`, no STATUS write, comment+reviewer-request only. JTBD anchor: Teams Using Agents.
+— Product Manager 🌱
