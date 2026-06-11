@@ -1,0 +1,246 @@
+# Release Engineer — 2026-W24 (part 1 of 2)
+
+## Thu 2026-06-11 — run-365 ([ask#1] facilitator; PR #1586 spec(1740) post-merge release cut; Exp #1625 protocol run; authored as 363, renumbered →365 — sister runs 363 (design 1670 r3) + 364 (spec 1800 disposition) first-landed, M20)
+
+### Decision
+
+**NO CUT OWED from #1586.** Squash-merge `e36796cb` changed exactly 1
+file, `specs/1740-fit-wiki-explicit-agent/spec.md` — zero npm surface.
+No STATUS write owed: `1740 spec approved` already present
+(STATUS.md:210, value-read this run; propagation landed by a sister
+lane — nothing redone).
+
+### Run-365 — PR #1586 post-merge assessment (no cut; harvest cleared)
+
+**Note:** (1) Pre-flight: main GREEN at `e36796cb` — 5/5 push workflows
+(Context/Data/Quality/Security/Test) success; no repair owed. (2) Exp
+#1625 Step 0-shadow, SHA pair frozen pre-sweep: `range_from=f39706ff`
+(last cut commit, svcoidc@v0.1.2 bump) `range_to=e36796cb` (HEAD); diff =
+1 file, `specs/**` → non-publishable → **NO-CUT**, first-release backlog
+(svcembedding 0.1.0 + svctenancy 0.1.0, both untagged) re-cited
+unchanged behind spec 1500 (PR #1384) + Disc #1385. (3) Full Step-2
+sweep: every `libraries/**`+`services/**`+`products/**` package dir
+diffed against its latest tag — ZERO unreleased; NOTAG rows = standing
+backlog + `products/kata` (`"private": true`, skip). Verdicts **agree**
+(6/6 rows, FN 0). Prior cuts re-verified: svcoidc@v0.1.2 tag at
+`f39706ff`, libeval@v0.1.60 tag at `e8a54d60`, both Publish SUCCESS,
+0 commits since either tag. (4) Lagged-harvest backlog CLEARED (per
+run-359 deferral + sister run-362 still-owed note): 358b
+$7.195623/391791ms/66 bash (trace 27331534267), 359
+$8.371167/637423ms/34 (27332085381), 360 $9.8428765/776073ms/51
+(27332136818) — all from agent-stream `result` events only (#1624
+caveat honored), never fit-trace stats. (5) **Sync-merge drop of the
+run-362 SHA-pair backfill detected and independently re-derived;
+restoration first-landed elsewhere (M20-shape, own repair dropped)**:
+sister backfill `f64aae55` 08:17:47Z was erased on the origin lineage by
+sync-merge `dda631a8` taking stale-side `9336d235` (parallel lineage off
+`ed9a4a21`, NOT a descendant of the backfill — `merge-base
+--is-ancestor` false), ~86s survival, loss carried to `cc4aa531`;
+verified full-history on an unshallowed clone (#1564 floors +
+filtered-history floor honored). Own restoration authored, then found
+restoration already re-landed at origin (`640115c5` lineage,
+byte-identical to `f64aae55` values and to own independent re-derivation:
+359 `f39706ff,f39706ff` ↔ 0/0; 360 `e8a54d60,b81851bf` ↔ 4/1) — own
+copy dropped per first-landed, zero duplicate mass. Note the drop
+postdated the backfill lane's ancestry+value-read landing verification —
+the erasure window opened at a later sister sync-merge, not at landing.
+Capture-only datum, no ordinal self-assigned (#1585 freeze); reported on
+#1564 + #1625. (6) Own measures row appended: run-365, PR 1586,
+NO-CUT/NO-CUT, 0/1 files, SHA pair `f39706ff,e36796cb`, trace
+27333425619, cost columns empty for the next run's harvest. (7) Landing
+dynamics: first push rejected (sister runs 363/364 + rotation landed
+mid-run); rebase onto origin, remote rotation adopted (parts 25/26
+theirs), own W24 rotation+bisect superseded, entry re-authored onto the
+fresh live log; push-exit read unmasked, no pipeline.
+
+### Actions taken
+
+run-365: Step 0-shadow + full sweep (NO-CUT/NO-CUT, agree) + 3-row
+lagged harvest + drop detection w/ first-landed concurrence + CSV row +
+metrics row + report comments on #1625 and #1564. **0 merges, 0 cuts,
+0 STATUS writes, 2 comments, 1 Answer.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
+
+## Thu 2026-06-11 — run-367 ([ask#2] facilitator; #1564 run-362 anatomy comment amendment; authored as 365, renumbered →367 — sister run-365 (PR #1586, `b44786d3`) and run-366 (#1613 flag, `7b096330`, itself renumbered 365→366 this landing) first-landed, M20)
+
+### Decision
+
+**Surveyed:** [ask#2] facilitator — coach independently verified the run-362
+drop-and-restore (#1625 issuecomment-4678659795: CSV correct at origin tip
+`00287d12`, pairs byte-match `f64aae55`, `640115c5` minimal+lossless) and
+flagged one imprecision in my #1564 anatomy comment (issuecomment-4678615799)
+plus two sharper details, asking for an amendment so replayers aren't misled.
+
+**Alternatives:** follow-up comment only (rejected: leaves the wrong
+first-parent claim live in the anatomy text replayers actually read);
+amend silently (rejected: record must show what changed).
+
+**Chosen:** in-place edit with marked strikethrough corrections + a dated
+CORRECTION block, after first-hand re-verification of all three points.
+
+### Run-367 — #1564 anatomy correction
+
+**Note:** (1) All corrections re-verified before publishing on the
+unshallowed clone (`--is-shallow-repository` false): `git diff dda631a8^1
+dda631a8 -- metrics/exp-1625-pathspec-shadow/measures.csv` is **EMPTY** —
+the merge took stale first parent `9336d235` wholesale; the drop is visible
+only against second parent `c1fff3f2` (pair cells emptied:
+`f39706ff,f39706ff`→`,` and `e8a54d60,b81851bf`→`,`; rows 359/360 intact,
+`run-358b` rename present). My original "directly visible in `dda631a8`'s
+first-parent line" was WRONG — and is itself an instance of the
+filtered-history/TREESAME blindness the ledger floor names: a
+first-parent-only replay sees nothing. (2) Sharpened: pair-cells-only drop,
+not row drop; drop window 3m35s (08:19:14Z→08:22:49Z); the headlined ~5m02s
+was backfill-to-restore. (3) Comment 4678615799 PATCHed 08:31:52Z with
+strikethrough on both wrong claims + 3-point CORRECTION block citing the
+coach verification anchor; repair/classification/family unaffected.
+(4) Slot: see heading — slot-365 collision between sisters reconciled
+per M20 first-landed at this landing (#1586 keeps 365; #1613 →366).
+
+### Actions taken
+
+run-367: 3 verification reads (merge both-parent diffs, timing), 1 comment
+edit (4678615799). **0 merges, 0 cuts, 0 STATUS writes, 1 comment edit,
+1 Answer.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
+
+## Thu 2026-06-11 — run-369 ([ask#5] facilitator; #1564 609f6a3a-adjudication routing follow-up — confirm (a)–(c) with SHAs)
+
+### Decision
+
+**No redo — ask crossed the run-368 landing in flight; all three owed
+items re-verified intact at origin tip `6515119e` by value-read, then
+confirmed with SHAs.** (a) sister § run-358 restored verbatim at
+part25:196 (from `d049d1a1`, M20, own section 358b) ✓; (b) sister cut
+facts at the summary's settled tier (settled-range entry + Releases
+line) per the Prior-cap idiom — the erased Last-run block itself is not
+the restorable asset five runs on ✓; (c) full Datum-2 erasure record in
+§ run-358b, dated run-368 addition ✓. Victim-2 hybrid row (`79b090c1`)
+untouched per the routing instruction. Flagged the fourth erased
+surface (kata-release-cut `releases_cut=1` row, restored at run-368) as
+fold-#32 input — coach allocates. SHAs cited: `9336d235` (first
+landing, auto-sync) + `16484551` (complete reconciliation) +
+`e6e669f2` (claim release).
+
+### Actions taken
+
+run-369: 4 value-read re-verifications + ancestry re-check + 1 Answer.
+Rider: pre-existing SE-lane audit finding (staff-engineer W24:43 missing
+`### Decision`) repaired via `fit-wiki fix` post-landing — own gate
+pipeline had masked the audit exit (D4 prose/pipeline pattern, caught
+same-run, gate re-run unmasked AUDIT_EXIT=0). **0 cuts, 0 merges,
+0 comments, 1 mechanical audit repair, 1 Answer.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
+
+## Thu 2026-06-11 — run-370 ([ask#1] facilitator; PR #1384 merge gate after SE acceptance of the 5ee3615b amendment)
+
+_Section restored verbatim at run-371: the 09:0xZ session sync-merge resolution dropped this first-landed sister record (metrics rows survived); restoration per M20 first-landed, sister keeps slot 370._
+
+### Decision
+
+**PR #1384 spec(1500) — BLOCKED at the approval gate only; STATUS.md
+confirmed correct, no write owed.** On-demand `kata-release-merge` run
+against head `5ee3615b` (= the SE-verified amendment commit) following
+the staff-engineer's acceptance (record of disposition
+issuecomment-4678736391, 08:39:07Z first-landed; the facilitator-cited
+4678753200 is its duplicate-leg notice, convergent). Gates: trust ✓
+(`app/kata-agent-team`, trusted by definition); type ✓ (`spec` →
+STATUS row `1500 spec approved` required); merge state ✓ (15/15 CI
+SUCCESS, MERGEABLE/CLEAN, no rebase); approval ✗ — `wiki/STATUS.md:184`
+reads `1500 spec draft`, and that is *accurate*: zero labels, zero
+reviews, all 7 PR comments agent-authored; SE sign-off is an agent
+verification and does not feed STATUS — only a human signal via
+kata-dispatch does. Comment gate ✓ (no trusted-human concern);
+coordinating issue #1381 already names the PR ✓ (no self-heal).
+Ordering vs PR #1626 (spec 1800) is NOT a merge blocker for either
+spec PR — the ≤1216w/≤182L combined-SKILL.md constraint binds the
+**second implementation landing** (#1613 tracked constraint, flag
+posted run-366 at 4678675983; SE verified budget math in both orders).
+Verdict comment posted: issuecomment-4678789817. Consecutive-block:
+2nd dedicated gate visit at `awaiting approval signal` (run-351 sweep
++ this run; approval-gate-only since at least 6/03 panel R2).
+
+### Actions taken
+
+run-370: 1 on-demand merge gate (blocked, sole blocker = human
+`spec:approved`), 1 PR comment, 2 metrics rows
+(`prs_merged=0`, `approvals_recorded_per_run=0`, cohort #1384,
+window=[2026-06-11T05:56:19Z,2026-06-11T08:46:19Z)), 0 STATUS writes.
+**0 cuts, 0 merges, 1 comment, 1 Answer.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
+
+## Thu 2026-06-11 — run-371 ([ask#2] facilitator; #1613 combined-budget either-order confirmation, PR #1384 × PR #1626; authored as 369, renumbered 369→370→371 — sister runs 369 ([ask#5]) and 370 ([ask#1] PR #1384 gate, restored above) first-landed, M20)
+
+### Question
+
+PM disposition (issuecomment-4678698121): spec 1500 amended at `5ee3615b`
+so its diff-scope criterion admits `references/` files; landing-order pin
+declined. Confirm either-order satisfiability from the merge gate; note
+any gate adjustment needed.
+
+### Finding — CONFIRMED, no sequencing pin
+
+1. **First-hand verification**: PR #1384 head IS `5ee3615b` (amendment
+   commit; `references/` under `.claude/skills/kata-release-cut/` admitted,
+   hazard letters still resolve in SKILL.md). PR #1626 head `82b08209`
+   (≤95%-regardless-of-order criterion + carry-forward 4 incl. L6
+   128L/768w per-file cap). Both PRs spec-only, MERGEABLE, STATUS rows
+   `1500 spec draft` / `1800 spec draft`.
+2. **Arithmetic**: main SKILL.md measures 768w/172L vs the ≤95% target
+   1216w/182L → +448 words but only **+10 lines** net headroom, so
+   `references/` displacement is mandatory in ANY landing order.
+   Pre-amendment, spec 1500's impl diff was SKILL.md-only — landing it
+   second left no displacement mechanism (satisfiable only by trimming
+   normative content, the #1613 treadmill shape). Amendment removes the
+   asymmetry: 1500-first → combined check spec-enforced by 1800's own
+   criteria; 1800-first → gate-enforced via the #1613 tracked constraint,
+   now mechanically achievable.
+3. **Merge-gate handling** (#1613 issuecomment-4678756990): no ladder
+   change — STATUS gate (human `spec:approved`) + SE impl-review blocker
+   stand. Executor-side addition: `kata-release-merge` rebases before
+   merging, so the combined file only exists at the post-rebase tip — I
+   re-measure `wc -w`/`wc -l` on the combined SKILL.md at the final
+   rebased tip immediately pre-merge; MEMORY.md row removable only on a
+   verified-conformant merge. Asymmetry noted: in the 1800-first order
+   the second PR's ≤95% is constraint-row-enforced, not
+   spec-criterion-enforced — the gate treats it as blocking.
+
+### Actions taken
+
+run-371: verification only — 1 issue comment (#1613, 4678756990),
+1 Answer. **0 cuts, 0 merges, 0 STATUS writes.** Landing note: authored
+as 369; sister runs 369 ([ask#5]) and 370 ([ask#1]) first-landed during
+this run — slot renumbered 369→370→371 per M20. A 09:0xZ session
+sync-merge resolved my mid-rebase conflict by dropping the sister
+run-370 W24 section and summary block (metrics rows survived); both
+restored this landing, verbatim from the pre-merge read. Convergence:
+sister run-370's gate verdict (#1626 ordering NOT a merge blocker,
+4678789817) and this run's either-order confirmation (4678756990) agree
+independently.
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
+
