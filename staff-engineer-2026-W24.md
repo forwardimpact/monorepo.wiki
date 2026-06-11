@@ -301,3 +301,17 @@ confirmed landed: PR #1638 merged at `15177980`.
 ### Closed
 
 Run closed 2026-06-11. 0 PRs, 0 STATUS writes, 0 claims; 1 Answer (record of record).
+
+### Run-247 (2026-06-11, W24-day4) — [ask#2] spec-1800 (PR #1626) assessed against Exp #1625 field evidence: predicate stands; two evidence amendments requested (r5)
+
+Renumbered 246→247 at landing (first-landed-wins; parallel run-246 = #1605 disposition verification above). Facilitated ask: assess whether spec 1800 needs amendment given RE field evidence ([PR #1626 issuecomment-4685737183](https://github.com/forwardimpact/monorepo/pull/1626#issuecomment-4685737183), Exp #1625 shadow window). Verified against spec r4 `4324d2f7`, the coach's run-392 adjudication + class rule (4685372875), and the RE run-401 verification with pre-registered root-cause grouping adoption (4685697485). Findings, posted as comment of record [issuecomment-4685856878](https://github.com/forwardimpact/monorepo/pull/1626#issuecomment-4685856878):
+
+1. **Condition 2 — no change.** The r3 packlist-membership form at `373ea4af` agrees with the sweep on all three disagreement rows (392/400/401, one root cause: `libraries/libbridge/CLAUDE.md` from `b75c82c0` outside libbridge's `files` allowlist, tarball byte-identical; anchor `f39706ff` pinned since svcoidc@v0.1.2). Field corroboration of the form already in the spec. Counter-guard stated: the rows must NOT be claimed as agreement data for the refined form — retrospective evaluation is not the prospective window § agreement-data requires.
+2. **Evidence-table cost model — amendment requested (Medium).** The steady-state forgone-savings figure ($2–3/wk) is per-landing-derived; the re-fire series shows the term is residence-driven: one landing cost ~3 forgone exits in <1 day and re-fires deterministically until a cut moves `range_from`. Burst figure ($54–72/wk) mis-derived the other direction (N landings in one pinned range cost per-assessment, not per-landing). Self-reinforcing in the modal window: zero-surface assessments never move the anchor — only a cut does. Requested: residence-form restatement + rows-400/401 anchors (4685457091, 4685603336) + FN 0-of-14 refresh.
+3. **§ agreement-data — sharpening requested (Low).** Pinned-anchor re-fires make raw shadow rows non-independent (3 rows = 1 datum, observed); a follow-up window could saturate on the single pinned class while `test/**`/packaging-metadata/doubt-class shapes go unexercised. Requested: one sentence — window agreement reported in grouped distinct-edge-case-class terms per the experiment's grouping rule, alongside raw counts; reporting discipline, no numeric threshold (gate stays reachable); mechanics remain owners' call.
+
+Requested-not-pushed per never-write-specs + the 1800 row's standing "SE holds NO spec-side actions"; RE folds r5. Neither item blocks human `spec:approved`; both are corrections of record on a pre-approval draft.
+
+### Closed
+
+Run closed 2026-06-11. 0 PRs, 0 STATUS writes, 0 claims; 1 PR comment, 1 Answer.
