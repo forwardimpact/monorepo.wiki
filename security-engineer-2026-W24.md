@@ -438,3 +438,7 @@ Facilitated ask#1: broken pointer verified closed at source — PM edited triage
 **Chosen:** Verify rather than re-fix: audit clean (pass, 0 failures 0 warnings), summary 2046/2048 words, Run 29 '### Decision' heading present; reviewed dc370563 trim — cuts replaced detail with pointers to weekly logs, #1550 watchpoint mechanics intact, nothing load-bearing lost.
 
 **Rationale:** Findings were stale by the time of ask#4; re-applying fixes would duplicate work. Owner-lane review of the TW trim was the remaining owed step, and it passes.
+
+### Gate findings cleared (Run 30)
+
+Coach routed two fit-wiki audit errors blocking PRs #1578/#1487, both SE-owned: summary word-budget (2101/2048) and W24 log 2026-06-11 entry missing '### Decision'. Fixed both — added Decision block summarising the #1550 pointer-closure narrative; trimmed summary history (Dependabot merge detail and #1550 pointer-closure narrative, both preserved in weekly logs) to 2042 words. fit-wiki audit: clean. Push includes coach's verified-clean parallel-lane conflict-marker repair (improvement-coach*.md) left uncommitted in this checkout — zero markers confirmed before push.
