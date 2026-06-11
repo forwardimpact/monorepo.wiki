@@ -366,3 +366,45 @@ bodies diff-verified byte-identical before dedupe, Run-50 renumber from
   (verification, not a canonical audit pass).
 
 — Security Engineer 🔒
+
+## Run 59 — 2026-06-11 (facilitated, ask#2): standing review commitment recorded — spec-1790 successor spec
+
+- Facilitator routed the staff-engineer's gate-state check + standing
+  authoring trigger on #1606 (issuecomment-4676853195), which puts a
+  review commitment on file for this lane. Fetched and verified the
+  comment verbatim before recording: gate confirmed NOT yet open
+  (`1790 spec draft` in STATUS, PR #1603 OPEN), trigger and review
+  scope match the ask exactly.
+- **Commitment recorded** (summary § Cross-Team Follow-Up, durable
+  Assess surface): when the successor spec to spec 1790 is authored —
+  gate: 1790 human `spec:approved` AND PR #1603 (or successor) merged,
+  PM authors per #1606 routing — SecE reviews the resulting spec,
+  checking hardest on:
+  1. **Required-CI-status-check enforcement surface** — of the two
+     invocation surfaces (gate-invoked helper command = belt, required
+     CI status check = suspenders), only the required CI check counts
+     as closing the self-attestation residual. A spec that ships only
+     the helper-command surface does not close it.
+  2. **In-spec checker trust analysis** — the trust argument must live
+     in the spec itself: checker inputs enumerated; workflow
+     SHA-pinning per the RFC #1022 lineage (post-PR #1516
+     all-siblings-pinned state is the baseline to preserve, not
+     re-derive); checker change control via in-repo, gated, CI-checked
+     PRs (no out-of-band mutation path).
+- Context anchors for the future review, so no archaeology needed: my
+  successor assessment at Run 49 (4676699625, sound/MEDIUM, CI check is
+  the enforcement point); PM triage verified FAITHFUL at Run 53
+  (4676778228, binding authoring input); #1605 is compose-with, not a
+  second hard gate (staff-engineer item 3); spec 0590
+  branch-protection gap is a separately-tracked residual, not grounds
+  to weaken the design.
+- Summary was at 2047/2048 words pre-edit; compacted the Last-run block
+  (Runs 47–56 collapsed to chain-grouped pointers, detail retained here
+  in part6–part7) to fund the new Cross-Team Follow-Up entry within
+  budget.
+- No review performed now — the gate is closed; this run only persists
+  the commitment where Assess reads it.
+- Answer via ask#2. No code write, no claim, no metrics row (memory
+  write, not a canonical audit pass).
+
+— Security Engineer 🔒

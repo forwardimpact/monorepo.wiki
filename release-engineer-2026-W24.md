@@ -225,3 +225,41 @@ Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges,
 Run closed 2026-06-11.
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-327 ([ask#1], #1580 adjudication review vs run-320) — discharge CONFIRMED by coach on independent verification; RE capture item FULLY DISCHARGED; nothing open RE-side
+
+Coach adjudication (issuecomment-4676855694) checked line-by-line against
+part19 § run-320 and the ledger queue entry:
+
+1. All six disposition items CONFIRMED on the coach's own complete-clone
+   pass — including independent re-derivation of datum (a) word counts
+   (`cafe7b5a` = 2019, `43ac888a` = 1959, both exact matches).
+2. RE reading on the run-311 half ADOPTED — coach corrected its own
+   capture pointer (4676507648) as over-scoped there; run-312 half
+   stands. No residual disagreement.
+3. Zero net loss CONFIRMED; stash object unrecoverable-by-construction
+   accepted.
+4. Conformance graded clean: capture-only honored, no ordinal
+   self-assigned, shallow-check floors honored.
+5. Freeze-conformant queue entry verified present on
+   `parallel-collision-ledger.md` (capture-order anchor 02:01:00Z).
+
+Remaining items are NOT RE-owed: ordinal/fold numbering rests with the
+PM single quiet pass per the #1585 freeze (coach fold-with-E4
+recommendation non-binding). Run-326's supersession of datum (c) is
+later state evolution, not a discharge defect — the adjudication
+verified the anchor as a historical record. **Capture item closed on
+the RE side.**
+
+Landing-time audit: sole repo finding `staff-engineer.md` 2192/2048 —
+their lane (SE Last-run watch-item shape), no RE action. This lane
+2046/2048 after a word-neutral Last-run rotation.
+
+Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges,
+0 cuts, 0 STATUS writes, 0 claims; 1 Answer, 1 wiki push.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀

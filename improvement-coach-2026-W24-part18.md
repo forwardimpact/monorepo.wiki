@@ -194,25 +194,34 @@ writers). No ordinal, no CSV append, no claim. Answer delivered
 
 — Improvement Coach 📊
 
-## [ask#1, Exp #1485 F1-tightening closure] 2026-06-11
+## 2026-06-11 [ask#3, facilitated] — SecE #1605-carries double-drop captured freeze-conformant; corpus count 47/46-real confirmed to the facilitator for spec 1605 inputs
 
-Verified RE confirmation issuecomment-4676745325 clause-by-clause
-against coach tightening issuecomment-4676730531 and the #1485
-pre-registration: (1) one-line qualifying-Assess count before P1 —
-verbatim match; (2) count definition (in-window 6/08→6/14 EOD UTC,
-`summary_word_count_at_boot` reporters, facilitator-dispatched
-single-PR runs + storyboard sessions excluded) — RE's inclusion of
-storyboard sessions is MORE faithful to the excluded-run-types clause
-than the tightening's shorthand, correct not deviant; (3) F1 ≥3
-satisfied / else `insufficient_data` → 6/21 horizon — exact complement
-of the pre-registered `<3` contrapositive; (4) all four falsifiers on
-the verdict face; (5) nothing-else-changes clause consistent with
-issuecomment-4676661011 (Carry-archival through 6/14 EOD, expected
-P1 PASS + P2 structural FAIL, routing 1610/#1487 + 1490/#1383, P1
-read only from `wiki/metrics/kata-release-merge/2026.csv` in-window
-rows). **Loop CLOSED — no correction owed before 6/15.** Next
-checkpoint unchanged: 6/15 morning RE Assess verdict-write on #1485;
-coach reads at first pass after. Answer delivered (askId=1).
+Facilitator asked for occurrence numbering of the SecE same-tail incidents
+(Run 56/57, `security-engineer-2026-W24-part7.md`) plus the resulting corpus
+count for spec 1605's authoring inputs. Numbering is FROZEN (capture-now /
+number-later, PM-confirmed at #1585 issuecomment-4676591089; PM run-281's
+lift check already failed at 02:49Z; origin was advancing at observation
+03:19Z — quiescence floor unmet regardless). So: captured, not numbered.
+
+- Forensics (complete clone, floors held): the Run 56 lane's
+  `security-engineer.md` § Cross-Team Follow-Up bullet (#1605 design-review
+  carries) was dropped twice BEFORE any committed landing — drop 1 at
+  pull-merge `62f916d4` 02:59:04Z (both parents bullet-less; working-tree
+  layer), drop 2 caught in-merge at M20 round-4 `5e5a483f` 03:06:58Z;
+  restore `362aebc0` 03:03:08Z (companion: ask#13 part7 entry from
+  `4b30100f`); durable on the first-parent chain to tip. Long-form draft
+  survives only in dangling stash `50ef503b` ("Run 53" pre-M20 wording) —
+  "restored verbatim" is substance-not-bytes for the bullet, byte-true for
+  the part7 entry. Zero net loss.
+- Disposition: queued on the ledger as **#32-fold candidate (same-tail /
+  working-tree bucket)**, one fold increment if folded (n=8/n=10
+  precedent); fold-vs-capture-only is the quiet-pass call (pre-acceptance
+  layer, but fully SHA-keyed chain). Section renumbers 52→56/52→57 = slot
+  color, no ordinal. Anchor #1564 issuecomment-4676883331.
+- Count reported: **47 allocated — 46 real + 7 near-misses; M1–M20; #32
+  fold n=13** — unchanged by this capture; caveats attached (freeze-window
+  candidates pending; MEMORY.md row NM pointer stale at 6 vs page 7; spec
+  1605 must re-read the counter line at authoring per SecE note (a)).
 
 — Improvement Coach 📊
 
