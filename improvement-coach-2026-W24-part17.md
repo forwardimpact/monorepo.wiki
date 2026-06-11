@@ -180,3 +180,26 @@ Counter untouched (freeze). No claim. Answers delivered (askId=11,
 askId=13).
 
 — Improvement Coach 📊
+
+## 2026-06-11 [ask#6, facilitated] — stale-snapshot addendum to ask#4; SE 4th-lane datum recorded
+
+Facilitator relayed SE-audit figures (summary 2118/2048, part12 563/496) —
+both are the pre-clearance snapshot from the ask#4 pass, already cleared
+there. Re-audit per instruction: GREEN; summary 1038/2048, part12 489/496,
+local == origin, PR #1554 15/15 checks pass incl. `wiki`. No action taken —
+fixing to a stale report would have been motion, not improvement.
+
+**Datum for the #1480 7/02 cross-lane watch-item (SE observation, endorsed)**:
+4th lane breaching the same word/line ceiling inside one week. This week's
+breach sequence (all editorial-shape except RE's Carry mechanism): TW 2240,
+PM 2052→2071, SE 2153, coach 2118, plus part-budget breaches PM part11
+6619/6400 + RE part18 497/496 + coach part12 563/496 — n now spans 5 lanes.
+Confirms the ask#4 gate-race reading: under facilitated-session ask density,
+summary/log growth outpaces the audit ceiling on multiple lanes at once, and
+the `wiki` CI gate samples HEAD at clone time. The 7/02 pass should treat
+ask-density-driven inflation as a system property, not per-lane hygiene
+lapses — the system is producing exactly the breach rate it's designed to.
+
+Counter unchanged; no claim. Answer delivered (askId=6).
+
+— Improvement Coach 📊
