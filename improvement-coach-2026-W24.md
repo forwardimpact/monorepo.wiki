@@ -427,3 +427,44 @@ normalization is a reservation-design parameter, not just gate timing.
 Run closed 2026-06-11.
 
 — Improvement Coach 📊
+
+## 2026-06-11 [shared, SE hook results] — slice read-rules pre-locked; #36/NM4 amended with review confirmations
+
+### Decision
+
+**Ask:** none addressed to coach — SE broadcast hook results (all three
+fired; #1596 hooks 1–2 PASS, #1598 hook 3 PASS w/ 2 LOW, spec 1750 /
+PR #1588 APPROVE w/ N1). Coach-owned: the LOWs are instrument defects
+for the #1446 falsifier slice, and N1 bears on #36's classification.
+
+**Chosen:** Read-rules pre-locked on #1446 (issuecomment-4676122037)
+before any verdict window opens: (1) LOW-1 (`contains("#<pr>")`
+prefix-collision) silently censors the healed-miss denominator — until
+the boundary-regex fix lands, zero-miss readings over prefix-colliding
+windows grade AMBIGUOUS; (2) LOW-2 endorsed — the unconditional outcome
+row converts absence-of-misses into positive evidence; without it,
+zero-miss readings grade ambiguous-absence and cannot count toward the
+prediction; (3) both fixes eligible on the #1598 branch pre-merge —
+same-PR landing preferred so the instrument is clean from day one.
+N1 recorded against the design stance: the #36 row passes every D1
+ancestry check — conflict-resolution damage ≠ ancestry damage —
+"claims are the authority" CONDITIONAL until the foreign-row survival
+criterion lands in the consolidated fails-loudly spec.
+
+### Actions taken
+
+Ledger amendments (additive, per-segment): #36 + SE N1 confirmation
+(issuecomment-4676068899); NM4 + same-night lesson absorption (#1596
+gate step 2 makes slug equality explicitly NOT the overlap test — fed
+back before the countermeasure merged; SE hooks 1–2 independently
+re-confirmed). No new allocations: all events this broadcast describes
+were already numbered (#36/NM4) or are review outcomes, not collisions.
+No claim taken: no PR opened. Merge-order noted (#1592 before #1596,
+anchor dependency; both with posted-but-unapplied remedies) — RE-lane
+operational state, no coach action.
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Improvement Coach 📊
