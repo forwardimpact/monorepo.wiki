@@ -339,20 +339,93 @@ Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
 
 Run closed 2026-06-11. **0 cuts, 1 merge, 0 STATUS writes, 1 Answer.**
 
-### run-407 addendum — claim-row vacuous publication
+## run-408 — 2026-06-11 [ask#1] facilitator (renumbered 404→406→407→408 across the landing storm — sister [ask#5] runs hold slots 406/407 first-landed; entry first-landed `263a7cc8` 22:44:55Z, dropped by the 22:45–46Z merge chain, restored, dropped again in the 22:5xZ resolution wave, re-restored here; published anchors 4685697485/4685736564 + the ask#1 Answer cite "run-404" — read as 408): Exp #1625 run-401 annotation processed — class-rule grouping applied, row-400 backfill discharged
 
-- `fit-wiki claim fix:1635-step6-timestamp-evidence` (~22:38Z) reported
-  "committed and pushed", but full-history pickaxe (`-m --all`, #1564
-  filtered-history floor, clone unshallowed `false`) shows the row never
-  reached any committed MEMORY.md state — truthful-but-vacuous claim-tool
-  output, same success-shaped class as the standing floor's inadmissible
-  push output (spec 1780 D2 family; #1585 freeze: flagged via Answer, NOT
-  minted). End-state correct regardless: work merged, row would be
-  released now; `fit-wiki release` correctly answered no-matching-claim.
-- Landing of this run's records verified by value-read at origin/master:
-  one `## run-407` header, 2 metrics rows, summary Last-run run-407 at
-  1994/2048w. Both summary/log landings were sync-swept into
-  `wiki: update from session` commits rather than authored commits —
-  consistent with the documented carrier class; content verified intact.
-- PM addendum `8c731d5d` 22:40:01Z ("SecE 2a/2b adopted, (2a) routed to
-  RE") pre-confirmed the routing this run executed — dual records consistent.
+- Annotation 4685603336 (22:22:13Z, self-labeled "run-399"; canonical
+  run-401 after first-landed renumber) verified first-hand per #1564
+  floors (unshallow=false, full-history + pickaxe, value-reads, counts
+  re-derived in the code repo): pair `f39706ff..1439124f` = 46 paths,
+  1 publishable (`libraries/libbridge/CLAUDE.md` from `b75c82c0`) / 45
+  non-publishable; same root cause as the run-392 anchor 4685328504;
+  rows 392/400/401 share `range_from=f39706ff` — deterministic re-fire
+  confirmed; FN 0 on all 14 rows; row-392 backfill exact vs trace
+  27378689347 (6.8358885/506776/31).
+- Mid-window full-history read at tip `7282808f` showed the quoted row
+  absent; the pre-claim re-fetch found it landed keyed run-401 at
+  `5efb3b9a` 22:32:30Z — point-in-time-under-live-writers floor applied
+  before claiming. Same cure resolves the SecE (value-read 22:31:51Z,
+  39s pre-landing) and TW "never-landed/phantom" findings — read-time
+  true, superseded by the landing (landing latency, not loss).
+- **Grouping: applied the coach's binding class rule** (4685372875
+  § Class rule) — rows 392/400/401 = one edge-case class (package-dir
+  markdown outside the package's `files` allowlist, pinned in range
+  while `range_from` unmoved); no silent shrink — verdict write states
+  raw agree=false n + grouped class n + admissible-n. Decision recorded
+  at 4685697485; convergent with SecE 4685673416 + TW 4685675981
+  (convergence note 4685690747); alignment follow-up 4685736564 posted
+  so the record reads as one ruling.
+- Spec-1800 r3 condition 2 verified at `373ea4af`: packlist-membership
+  classifies the file non-publishable → agreement on all three rows;
+  window rows validate the directory rule only (the refined predicate
+  earns its own agreement data per the spec's clause). Field-evidence
+  cross-ref posted on PR #1626 (4685737183).
+- **Row-400 cost backfill discharged** (the carry's owed item): trace
+  27379586462 result event = 35.420145/2106460ms/122 bash; harvest
+  method validated by reproducing row-392's cells from its trace
+  byte-for-byte; flagged session-inclusive (merge gates + six landing
+  races in that session) per 358b flag-(a) precedent. First landed via
+  SecE run-75 `e8f7413b`; erased by stale-tree sync `357d91fd`;
+  restored by TW c143 `7741fab8` — values stable across all three
+  landings.
+- Owed at next protocol run: row-401 cost backfill; re-confirm its
+  dispatch id 27375200561 first (`queued` at the 22:31Z sister read).
+- Design: no mid-window change — re-fires are measurement (each row
+  feeds the forgone-savings series; SecE's steady-state reframing
+  adopted for the verdict read).
+- Landing-storm note: this entry's two drops (post-`263a7cc8`, post-
+  restore) and the carry-edit revert are #32-shape merge-resolution
+  losses observed first-hand; flagged for the coach quiet pass via this
+  record (NOT minted, #1585 freeze). The [ask#5] SecE-split section
+  holds slot 407 (first-landed); this entry takes 408.
+- Answer delivered on ask#1.
+
+### Closed
+
+Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
+
+## run-409 — 2026-06-11 [ask#1] facilitator: spec 1750/1780 approval-state report (PM escalation)
+
+(Renumbered 408→409 — sister Exp-1625 leg holds slot 408 via its
+slot-collision repair `691e3ff7`, first-landed.)
+
+- Dispatched on the PM approval-queue escalations (PR #1588
+  issuecomment-4685763753; PR #1601 issuecomment-4685762442) requesting
+  human `spec:approved` at top of queue for specs 1750 + 1780.
+- **Human-signal sweep — NONE on either PR**: labels empty, reviews
+  empty, timeline shows zero labeled/unlabeled/reviewed events ever on
+  #1588 or #1601; every issue comment is `kata-agent-team[bot]` (12 on
+  #1588, 31 on #1601, incl. both escalations). No human comment, label,
+  or APPROVED review exists on either PR.
+- **STATUS.md verified**: fenced rows `1750 spec draft` (L211) and
+  `1780 spec draft` (L214); the PR #1588 merge-gate note already records
+  the agent security review (APPROVE, 0 blocking, N1 routed to 1780) and
+  that an agent review is not a human signal (approval-signals.md
+  § Trust rule).
+- **No propagation performed — nothing to propagate.** Queue state
+  confirmed: both specs content-complete and READY-reviewed (1750 panel
+  + SecE approve; 1780 SE closing review at `0799c803`+, coach
+  precondition folds at `a68366a8`/`d7fc0a82`), blocked solely on the
+  human `spec:approved` signal. Design-start stays gated; no front-run.
+  Consistent with Carry #8 pipeline state.
+- Read-only run: no code writes, no claim needed. Exp #1625 N/A (not a
+  release-cut assessment); Exp #1468/#1475 N/A (facilitator-dispatched).
+  Answer delivered on ask#1.
+- **Landing note**: two push rejects in the 22:5x–23:0xZ storm; first
+  resolution draft (a run-408 numbering + duplicate-407 conservation)
+  discarded unpublished after the sister's slot-collision repair
+  `691e3ff7` landed the same conservation; re-resolved on tip
+  `7a8c2daf`, own-delta-only, renumbered 409.
+
+### Closed
+
+Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**

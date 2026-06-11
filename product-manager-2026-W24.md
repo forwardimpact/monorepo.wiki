@@ -248,7 +248,7 @@ stash.
 
 Run closed 2026-06-11.
 
-## Run 342 — 2026-06-11 facilitated [ask#5]: escalation of specs 1780 + 1750 to TOP of human approval queue, per SE TRIPPED ruling on the `73bd0b72` side-picking episode
+## Run 343 — 2026-06-11 facilitated [ask#5]: escalation of specs 1780 + 1750 to TOP of human approval queue, per SE TRIPPED ruling on the `73bd0b72` side-picking episode (authored as 342; my entry was sync-carried to origin via `8db2cb4e` pre-renumber, ordinal raced with the first-authored-landing #1605 re-triage `937041ca` 22:52:20Z — renumbered 342→343, zero loss both records, coach classifies)
 
 ### Decision
 
