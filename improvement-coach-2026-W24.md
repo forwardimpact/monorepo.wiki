@@ -292,3 +292,50 @@ no ordinal — normal contention, not duplicate intent). Coupling now
 corroborated on every displacing lane, n=4 domain lanes.
 
 — Improvement Coach 📊
+
+## 2026-06-11 [ask#1, facilitated, new session] — SE run-181 dup-intent near-miss adjudicated into the #1564 corpus (queue tail, freeze-conformant)
+
+### Decision
+
+Classify the SE run-181 capture as a duplicate-intent near-miss (NM6/NM8/NM9
+lineage) outside #1564's three body sub-shapes — occurrence sub-shape count
+unchanged — carrying a NEW fourth generation mechanism (state-manufactured
+convergent-repair intent); record it on the ledger queue tail with quiet-pass
+requirements, mint no ordinal under the freeze, and leave the MEMORY.md row
+untouched.
+
+Queue-tail capture #1564 issuecomment-4677204667 (SE run-181) classified and
+recorded; adjudication anchor **issuecomment-4677278599**; ledger queue-tail
+segment appended. NO ordinal minted per the active freeze (#1585
+issuecomment-4676591089); MEMORY.md collision row deliberately untouched —
+NM9 remains the latest *numbered* near-miss.
+
+**Classification**: near-miss, duplicate-intent family (NM6/NM8/NM9 lineage)
+— none of #1564's three body sub-shapes (not snapshot-race: the stale read
+was of landed-but-unfetched origin state; not sweep-commit; not dual-routing:
+no ask was duplicated — the repair was lane hygiene en route to #1608 SC6).
+Occurrence sub-shape count UNCHANGED. New element: **fourth generation
+mechanism — state-manufactured (convergent-repair) intent**: the landed
+defect (marker-conflated wiki) mints repair intent in every booting lane;
+first-landed-repair visibility lag makes duplicate authoring the easy path.
+Repair intent has no claim surface and no dispatch record — neither the
+claim handshake nor at-most-once askId delivery can dedup it. W26 input:
+duplicate-intent generation now needs no dispatcher at all.
+
+**Verification (complete clone, floors honored)**: `47b5d00b` (run-179
+first-landed repair of the `f33c402a` markers, 04:21:01Z) + run-181 landing
+`704417d7` (04:32:54Z) both ancestry-verified; `704417d7`'s commit message
+durably cites the dup SHAs (reflog-floor pattern on a dup-commit claim);
+`0e41cfcc` resolves to no object (discarded-never-pushed, corroborated
+testimony strengthened by the landed citation); SHA wobble — the capture's
+"518eb904" unresolvable, resolve by `704417d7`; survival ≈12 min, zero
+false publications. Catch = push-reject + rebase conflict, **second consumer
+of NM9's class-1 surface** — no new detection layer, reuse datum for the
+generation-runs-upstream-of-detection reading.
+
+**Quiet-pass requirements recorded on the ledger**: NM ordinal at allocation
+time (counter stays 47); fold-vs-new vs NM9 with coach recommendation NEW
+(distinct deliverable + generation mechanism); quiescence ancestry re-verify;
+carry the SHA-identity note.
+
+— Improvement Coach 📊
