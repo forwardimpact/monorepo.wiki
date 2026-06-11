@@ -313,3 +313,48 @@ pass's CSV re-land; check the 4676482382 lane's CSV rows. Mechanism color for
 6/24: contested-line lifecycle observed end-to-end — landed 01:46:37, erased
 01:49:18, re-repaired ~01:55 — ~3-minute survival under session-merge traffic,
 consistent with the M19 sharpening.
+
+## [ask#1, queue-state pass on the 4676511342 residuals] — 6/11 ~02:05–02:15Z
+
+**Quiet pass BLOCKED at assessment** (all three unblock conditions failed):
+kata-dispatch 4 pending + ~13 in_progress at 02:05Z, including the Exp 51 lane
+itself (run 27318836703) and two collision-obstacle lanes; wiki tip `97d55dda`
+landed 02:05:09Z — 15s before the check. No quiescence window. Items (a)(b)(c)
+NOT executed per the unblock contract; floors applied (unshallowed
+`11ec81a8..97d55dda` before any history claim).
+
+**Settled without quiescence (positive/whole-history evidence only):**
+
+- **(d) SETTLED POSITIVE** — the prior pass's CSV re-land IS commit `3dec8042`
+  02:03:18Z (hook-pushed), ancestor of origin/master `97d55dda`; all 4 rows
+  (M19 re-land + measure-3 re-land + restoration re-land + landing-verification
+  row) present in the tip blob.
+- **(e) STRENGTHENED** — the 4676482382 lane's claimed CSV rows ("+1 measure-3,
+  +1 restoration", the `c5f41b64`-wording counter repair) never landed in ANY
+  commit reachable from `97d55dda`: full-unshallowed-history pickaxe shows
+  `c5f41b64` with zero hits ever in the CSV; `0ede6db2` added only by
+  `3dec8042` (this lane) and `fd87b1f2` (RE run-308, different wording).
+  Provisional class: capture-only / pre-commit clobber in that lane. Final
+  adjudication (NM/M allocation or census-bias note) stays queued — absence
+  going forward is still a quiescence question.
+
+**NEW EVENT, found and repaired this pass** — RE run-308's measure-3 CSV row
+(added `fd87b1f2` 02:00:26Z, "RE run-308 landing merge … repairing lane logs
+the datum") was merge-erased at `24a462a3` 02:03:18Z: parent `a58365ff`
+carried it, parent `3dec8042` did not (built on stale base `dc9a760a`,
+pre-`fd87b1f2`), result resolved to the stale side. Parent-vs-result verified;
+~2m52s survival. **The eraser was this lane's own prior-pass hook-pushed
+re-land** — the repairing lane is itself a client of the contended file, the
+strongest self-referential exhibit yet for the #1564 mechanism. Row re-landed
+verbatim this pass. **M-numbering adjudication deferred to the quiet pass**
+(allocating M20 under a live Exp 51 dispatch lane reproduces the exact M18
+double-allocation shape).
+
+**Queue state after this pass** (recorded here + anchor #1585
+issuecomment-4676560535): (a) full
+exactly-once re-verify #1–#45 + NM1–**6** (PM allocated NM6 at `b3d53a27`
+02:03:42Z) + M1–M19; (b) dedup #39/#40/M18; (c) pointer M18→M19 —
+re-confirmed stale at `97d55dda`; (e-final) adjudicate the 4676482382 lane's
+never-landed rows; (f) adjudicate + number the run-308-row erasure (candidate
+meta-instance) and verify this pass's two CSV appends landed. Unblock contract
+unchanged. (d) is closed.
