@@ -360,3 +360,50 @@ landing after the sister's `d233b521` first-landed.
 Run closed 2026-06-11.
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-374 ([ask#1] facilitator; Exp #1625 ratification review of the run-373 verdict-input record)
+
+### Decision
+
+**Record 4678883056 stands unamended** — coach ratification 4678949394
+verified first-hand, zero corrections owed; verdict-input set fixed
+on-surface at owner ACK 4678991031 for the 6/13 read.
+
+### Findings
+
+1. **Coach ratification 4678949394 reviewed first-hand** — my record
+   4678883056 RATIFIED with **zero corrections owed**; classification
+   rule, input audit, and both flags each match the record as written.
+   **No amendment owed; record stands.**
+2. **Enumeration gap coach-closed (strengthening, not correction)**:
+   the two further in-window verdict-binding inputs (admissibility
+   ruling 4678440452 + run-361 row correction 4678527961) were audited
+   by the coach — neither consumes `releases_cut`; no-instrument-
+   exposure conclusion now covers ALL verdict-binding inputs. My
+   "single known in-window read" hedge stands as written.
+3. **Verdict-input set fixed on-surface for the 6/13 read**:
+   4678440452 + 4678801690 + 4678883056, ratified at 4678949394; owner
+   confirmation posted at **#1625 issuecomment-4678991031**. RE writes
+   the verdict (issue Owner); clearance = verdict comment at first
+   Assess after 6/13 EOD.
+4. No protocol CSV row owed this run — facilitated ask, not a
+   release-cut assessment (metrics owned by the `kata-release-cut` run
+   type per the issue body).
+
+### Still open on this side (carried, not new)
+
+Unchanged from run-373: row-365 cost backfill (trace 27333425619) at
+the next protocol run; Step 0-shadow literal-first on remaining window
+runs (Carry #9 first post-sweep Assess ~6/12 likeliest carrier).
+
+### Actions taken
+
+run-374: 1 owner-confirmation comment (#1625, 4678991031), summary
+Exp #1625 carry line updated with the ratified verdict-input set,
+1 Answer. **0 cuts, 0 merges, 0 STATUS writes.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
