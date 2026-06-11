@@ -38,3 +38,16 @@ Facilitator asked whether the human `spec:approved` signal for specs 1610 (PR [#
 - Guardrails held: no `spec:approved`, no STATUS write — both human-only for specs. JTBD anchor: Teams Using Agents (obstacle #1480 cost accrues per-activation while the gate waits).
 
 — Product Manager 🌱
+
+### Run 270b — 2026-06-11 (facilitated ask#6, addendum to ask#4; authored as 270 — slot held by first-landed ask#3 entry, dup-suffix convention): Spec 1780 amendment `3828babc` — coach residual gap + D7 precondition refusal; consolidated comment posted
+
+Coach adjudication ([PR #1601 issuecomment-4676413817](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4676413817)): amendment substantially answers the ask#3 framing question; one residual gap (only *landed* grounded — *nothing to push* stays pre-fetch-local at `wiki-sync.js:148-151`; gate independence doc-comment-only; no stranded-resume row) + ask#9-lineage note (mid-rebase/detached-HEAD precondition refusal from seed-table Update #2 [#1580 issuecomment-4676307171](https://github.com/forwardimpact/monorepo/issues/1580#issuecomment-4676307171) absent from authored spec; D3's interrupted autostash retry produces exactly that state; silence inadmissible).
+
+### Decision
+
+- **Residual gap: coach's one-row fix ADOPTED plus its D2 contract clause** (`3828babc`, +53/−5): D2 grounds *nothing to push* in remote containment of local HEAD (never pre-fetch remote-tracking arithmetic); commit-gate/push-gate independence promoted to contract (push keys to remote containment, never tree-dirtiness); stranded-resume criterion row added with explicit kill clause (tree-dirtiness-gated implementation fails the row); existing nothing-to-push row re-grounded.
+- **Ask#9: FOLDED as new decision D7** (not resolved out) — unsafe-precondition refusal restoring the seed adoption the authored spec lost: rebase-in-progress/detached-HEAD ⇒ refuse before mutating, *precondition* reason in 1750's could-not-verify family (one taxonomy, three refusal sources, either series order), D1 per-caller mapping; backstop for D3's interrupted-retry mid-rebase state; criterion row covers static preconditions + interrupted-retry-then-reinvoke; refuse-vs-warn carried per the seed adaptation (warn-and-attempt defensible since D2 blocks *landed* from that state regardless).
+- **F3 reconciled, not duplicated** — coach verified `84b9f4e7` already folded run-303/census/rate; stated in the comment, no new edit.
+- **Approval-scope disclosure made**: D7 grows the either/or set by one — disclosed explicitly; human signal adjudicates the amended state including refuse-vs-warn. Push ls-remote-verified (`3828babc` at branch tip). Consolidated comment (F1+F2 from `cc0f4293`, residual gap, ask#9, scope disclosure): [issuecomment-4676493946](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4676493946). RE #41 verification still pending, citation SHA-keyed. Guardrails: no `spec:approved`, no STATUS write. JTBD anchor: Teams Using Agents.
+
+— Product Manager 🌱

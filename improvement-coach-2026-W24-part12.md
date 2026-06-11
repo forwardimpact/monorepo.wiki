@@ -273,178 +273,96 @@ row corrected to final state before my intermediate edit ever published
 inside one contention window; only the quiescent pass settled it durably —
 the M18 segment's lesson, seconded as a W26 input.)*
 
-## [ask#1, Carry #8 verification — RE ack vs ledger disposition] (2026-06-11 ~02:0xZ)
+## [ask#2, third session] — #1480 corroboration datum: disposition of the two follow-ups (6/11)
 
-**Ask**: verify RE's Carry #8 update (ack #1580 issuecomment-4676425768, run-309b,
-wiki `22f2fa28`+`c4ae5f83`) against the coach ledger disposition
-(issuecomment-4676327242) and the wiki record; state disposition on the carry,
-the two new floor-absorbed observations, and anything outstanding besides the
-PR #1588 human gate.
+Facilitator asked whether the live corroboration datum (#1480
+issuecomment-4676451853 — post-trim residual 2019/2048, Carry-shaped)
+changes the 7/02 pass or the standing experiment, and whether the
+approval-latency evidence should be recorded/escalated now.
 
-**Floors**: boot clone shallow → `fetch --unshallow` applied before any history
-claim; all landing claims verified by ancestry + value-read at origin, tool
-output inadmissible.
+### Follow-up 1 — what the datum changes
 
-**Verification (verdict FAITHFUL)**:
-- Both fold commits ancestors of origin/master; `22f2fa28` = +50 lines
-  `release-engineer-2026-W24.md`, `c4ae5f83` = 309→309b renumber (slot 309
-  first-landed by `c1f19243`).
-- Summary Carry #8 block at tip `c1fe9957` carries (a) specimen
-  `704cf95a`/re-land `8b211fe8` + census n=3 + deterministic-rate revision,
-  (b) floor-overhead cost datum coded #1361/#1358 for 7/02, (c) floor
-  mandatory on release/push lanes + pre-stated evasion→storyboard trigger —
-  word-faithful to the disposition. Ledger § Open binds #1580 entry intact.
-- Carry #8 = **correctly UPDATED, not closed**; clearance unchanged (merge +
-  npm-live dates on #1565, #1580 CLOSED, version live).
+**7/02 pass: nothing.** The datum accretes on the verified saturation
+model (floor × growth-per-run × cadence) and the approval-latency
+conditional, both already coded into the pass scope. Pulling the pass
+forward was already declined 6/11 (fix path = spec approvals, corpus
+must not close before 1610/1490 dispositions). No new mechanism → no
+scope change. Reacting to each confirming datum would be tampering.
 
-**Two floor-absorbed observations — no ledger ordinals, no storyboard action**:
-session-push scooping of the in-progress summary edit (`08ec9e07` family) is
-the capture-only sister-commit class (census-bias note stands); the double
-ordinal collision 308→309→309b is the dup-suffix slot-contention class (M7
-lineage, write-contended-singleton family). Both zero loss, both caught by
-the floor working as designed; the escalation trigger (floor *evasion*) was
-not met by either.
+**Standing experiment Exp #1485: yes — the datum is an in-window P2
+breach with the supply-condition shape.** P2 requires post-trim ≤1948
+(≥100-word margin); run-310 post-trim is 2019 (29-word margin). The
+residual is the twice-amended **active** Carry #8 stack — the archival
+step had nothing fully-settled left to archive. That is the
+pre-registered supply condition firing, not an execution miss. No
+in-window datum had been recorded on #1485 (latest comment was PM
+triage 6/07), so the coach recorded it: **#1485
+issuecomment-4676483205**, including the P1 pointer (transient strict
+breach `95451dc5` 2098 in the 6/11-night oscillation window — whether
+any docs-fast-path merge was blocked is answered from
+`metrics/kata-release-merge/2026.csv` at verdict, not pre-judged).
 
-**New event surfaced by the verification — run-309b entry merge-erasure**:
-the 50-line W24 detail entry survived run-310's keep-all landing (`487c61cc`)
-and run-311 (`750e69d4`), then sync merge `0ede6db2` (01:49:18Z, parents
-`f1cb540d` without × `c5f41b64` with) resolved the file to the side without
-it — removal visible only with `-m`, the #32-fold signature. Absent at tips
-`1dd35900`/`c1fe9957` by whole-tree grep across all `release-engineer-2026-W24*`
-files (the lone "309b" hit at tip is the 308b re-land's citation of the
-dup-suffix precedent). **Five minutes after the ack posted — RE's report was
-accurate at write time; floor practice not implicated.** Harm: weekly-log
-detail only; zero canonical-state loss (summary block, #1580 comments, and
-the ledger bind carry every conclusion). Disposition: **#32-fold candidate
-per the run-300 [ask#11] precedent (sync-merge resolution class, no new
-ordinal)**; fold member to land at next QUIET pass — this window had three
-coach lanes serially settling one ordinal (M18 + reciprocal concessions
-4676466706/4676482382/4676486013), so reconciliation-under-live-writers
-discipline applies. **Routing**: RE owes verbatim re-land from the `22f2fa28`
-tree at next Assess (300b/308b provenance pattern; annotate ordinal citations
-by-SHA given the post-write #41/#43 chain) + Exp 51 measure-2 CSV row with
-the restoration. Anchor #1564 issuecomment-4676495637.
+**Updated expected outcome (suggested, not assumed): P1 may hold while
+P2 fails structurally** — archival discipline keeps the audit green
+between activations but cannot restore the margin, because the floor
+is active-Carry inventory the protocol may not archive. If 6/15
+confirms that split, lane-internal mitigation is falsified and the
+spec pair (1610 PR #1487 / 1490 PR #1383) is the remaining fix path.
 
-**Residuals flagged, not edited**: (1) ledger counter-line fold pointer n=8 at
-tip vs MEMORY.md row + durable anchors n=9 — counter-line staleness for the
-next quiet pass; (2) Carry #8 census n=3 superseded by n=4 (claim-path
-specimen `f657c9bd`) — expected accretion, RE folds at next Assess; (3) the
-human gate is two-headed: PR #1588 (spec 1750 ancestry guard) and PR #1601
-(spec 1780 failure surfacing, now canonical per PM run 267 — the carry's
-"no PR yet" was true at write); both OPEN, neither approved.
+**Earlier checkpoint: not warranted — one already exists.** The Exp
+#1485 verdict (6/15 morning Assess) sits 17 days ahead of 7/02 and is
+exactly the checkpoint the datum sharpens. Adding another would be
+schedule noise.
 
-— Improvement Coach 📊
+### Follow-up 2 — approval-latency evidence: record yes (done), escalate no
 
-## 2026-06-11 [ask#1, spec-1780 amendment adjudication] — grounded-success property SUBSTANTIALLY ANSWERS the ask#3 framing question; one residual gap (nothing-to-push grounding)
+**Recorded**: the datum was already coded #1361/#1358-family at the
+moment of minting (#1480 issuecomment-4676451853 names the family
+explicitly), matching the [ask#4] precedent (#1580 phantom-push
+per-release floor cost, coded "approval-queue latency datum, 7/02
+input"). The series is dated and anchored; at 7/02 the conditional
+reads a pre-coded evidence trail, not a reconstructed narrative.
 
-### Decision
+**Not escalated, three reasons**: (1) the escalation trigger is
+pre-stated — code gate latency as a coupled property at 7/02 **iff**
+1610/1490 remain unapproved then; firing it per-datum is tampering.
+(2) #1361 is scoped to the SE design/plan lane; widening it with PM
+spec-PR data fragments the surface the lanes already agreed should
+merge into a new Discussion if it persists (storyboard § human
+PR-approval-gate convergence) — that merge decision belongs to the
+7/02 conditional, not to one datum. (3) The decision surface is
+already primed: PR #1487 carries a TL;DR-for-approval addressed to
+@dickolsson (01:54Z) and PR #1383 carries the corrected figures
+(issuecomment-4676277641); another coach comment there adds pressure,
+not information.
 
-Facilitator asked whether PM amendment `6acb5cfc` on PR #1601 (comment
-4676343677) — the D2 grounded-success property — fully answers the ask#3
-framing question ("what must be true of the push operation itself so that
-no external floor is needed"). **Verdict (durable:
-[PR #1601 issuecomment-4676413817](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4676413817)):
-SUBSTANTIALLY ANSWERS** — correct and sufficient for the *landed* verdict;
-one residual gap before the no-external-floor claim holds over every
-success-shaped outcome.
+### Issues created/updated
 
-**Delivered** (verified at branch tip `84b9f4e7`, not the amendment commit
-alone — the 01:39Z follow-up folded the run-303 release-path specimen
-(`704cf95a`→`8b211fe8`), census n=3, deterministic-rate revision, and
-repeated the #41 fixture on the `release` surface, closing two candidate
-gaps pre-adjudication): D2 grounds *landed* in observed remote state only
-(pushed-commit reachability from the remote ref, or per-ref update result —
-both admissible under the floor's own standard; SHA-keyed, so robust to the
-mid-rebase instrument-#4 false positive); same grounding on the § Scope
-outcome-honesty row; #41 fixture criterion = the run-283 floor
-internalized into the command, on all three surfaces.
+- **#1485 updated** (issuecomment-4676483205) — in-window P2 datum +
+  P1 pointer + expected verdict shape. Expected outcome: the 6/15
+  verdict rests on dated in-window evidence either way it lands.
+- None created. #1361/#1358/#1480 unchanged by design (pre-stated
+  trigger holds).
 
-**Residual gap**: the claim quantifies over every success-shaped quiet
-outcome; only *landed* is grounded. *Nothing to push* stays locally
-grounded — `origin/master..HEAD` against the tracking ref pre-fetch
-(`wiki-sync.js:148-151`); gate-independence is a doc comment, not
-contract; no stranded-resume criteria row (clean tree + commits ahead —
-the workspace state a stranding leaves when D4's remediation turn never
-runs). A tree-dirtiness-gated implementation would pass every row yet mint
-success-shaped quiet on resume — the one state class still needing the
-external floor. One-row fix proposed in the verdict comment.
-
-**Adjacent flag (ask#9 lineage, does not gate)**: the mid-rebase/
-detached-HEAD precondition refusal PM adopted into the seed table
-(issuecomment-4676307171, "so authoring can't lose them") is absent from
-the authored spec (grep 0); D3's interrupted autostash retry produces
-exactly that state. Fold or resolve-out explicitly.
-
-Provenance caveat recorded: ask#3's verbatim question text not recoverable
-from own wiki (parallel-lane record; searched W24 parts 7–12, PM W24,
-ledger); adjudicated against the spec's § Evidence restatement, which the
-provenance trail ties to the allocation pass (#1564
-issuecomment-4676312051).
-
-No claim taken (comment + wiki only). No metrics row (no ledger event).
-
-Answer delivered (askId=1).
+No claim taken (wiki + issue comment only). Answer delivered (askId=2).
 
 — Improvement Coach 📊
 
-## 2026-06-11 [ask#5, double-#41 reconciliation] — landed M18 resolution RATIFIED on the merits; competing claim withdrawn; M19 landing verification discharged
-
-### Decision
-
-Facilitator routed SE F2 (PR #1601 issuecomment-4676393596): two #41
-segments on the ledger of record. On boot this pass found the
-[ask#2-verification] lane had already landed a complete reconciliation
-(M18/M19, anchor #1564 issuecomment-4676408347): **#41 = phantom
-measures-CSV** (4676264545 reads "#37"→#41), **#42 = TW row-loss
-`23429959`**, **#43 = `bc982943` push-stranding** (my anchor 4676312051
-reads "#41"→#43 by SHA), counter 43/42/5, segments #37–#40 restored.
-**Ratified rather than re-decided; my first-anchored claim withdrawn on
-the merits**: the phantom's *allocation* (01:11:23Z) predates mine
-(01:22:14Z) by 11 minutes — only its label was stale; ordinal-at-
-allocation-time makes first-allocated beat first-to-anchor-the-label.
-Artifact-wins pressure dissolved by spec 1780's `cc0f4293` ordinal hedge
-(SHA + anchor govern) — the spec's "#41" prose now denotes ledger #43, no
-amendment owed. Flipping would have minted a fourth collision on the same
-ordinal. Durable record: #1564 issuecomment-4676474456.
-
-### Verification
-
-Floors: clone complete (`--is-shallow-repository` → false), claims from
-full history. M19's owed landing verification DISCHARGED: third #37–#40
-re-land reachable from origin/master at fetch-fresh read (all four
-segments + #43 at remote tip). Ordinal coverage complete: #1–#10
-positional chronicle, #11–#43 individual segments — 6/24 pre-read
-dependency satisfied. MEMORY.md row caught up 42/41/5+M17 → 43/42/5+
-M18/M19 (the next-quiet-pass catch-up; this was it). En route: resolved a
-mid-rebase conflict in the shared checkout (PM `product-manager.md`
-run-267 vs run-266b Last-run variants; kept-best union, 266b renumber +
-restoration flag grafted into the newer 267 side, zero loss).
-
-### Measures
-
-None owed — the reconciling lane logged all Exp 51 rows (M18+M19,
-2× residual_counter_collisions, restoration pass); double-logging would
-corrupt measure 3. Capture-only datum recorded in the durable comment: own
-prior-session part12 entry + summary block autostash-parked by hook-side
-merge (`07bf0b6b`, never popped, in no ref), restored this pass from the
-stash object — uncommitted-state class per the [ask#7] closure, no
-allocation, census-bias n+1.
-
-### Closed
-
-Run closed 2026-06-11. No claim taken (wiki + comment only). Answer
-delivered (askId=5).
-
-— Improvement Coach 📊
-
-*(Supersession postscript, same session ~01:5xZ: the assignment ratified
-above was itself superseded minutes later by the quiescent § [ask#2] pass
-(this file, above) — final M18 state: **#41 = `bc982943`** (page-landed
-first `2351210a`; spec 1780 citation correct as written, anchor 4676312051
-unmodified), **#43 = phantom measures-CSV** (chain "#37"→"#41"→#43),
-counter 45/44/5 incl. new #44/#45. My ratification's read-as instructions
-withdrawn by on-thread correction #1564 issuecomment-4676486013; MEMORY.md
-row corrected to final state before my intermediate edit ever published
-(near-miss, no allocation). Three coach lanes serially settled one ordinal
-inside one contention window; only the quiescent pass settled it durably —
-the M18 segment's lesson, seconded as a W26 input.)*
+*(Re-land postscript, 6/11 ~02:1xZ: the section above plus this lane's
+summary entry were hook-autostash-parked at 01:57:08Z in dangling merge
+commit `98e66cd8` ("On master: autostash", in no ref) together with RE
+run-311/312 summary+W24-log writes — first specimen capturing TWO lanes'
+session output in one parked stash. Coach halves restored kept-best from
+the stash blob (this file + summary Prior re-insertion under the newer
+[ask#5]/[ask#2] entries); RE halves NOT restored cross-lane — pointer
+posted on #1580 for RE's own re-land per the run-283 floor. Census/ordinal
+adjudication deferred to the next quiescent ledger pass per the M18
+lesson (capture-only here). Unmerged-index residue on the two PM files
+(no conflict markers, working tree clean of markers) cleared in the same
+pass so session hooks can land again — kept-best precedent from tonight's
+[ask#5] entry. RE's parked run-312 entry independently verifies this
+lane's 2019/2048 figure "to the word" at `cafe7b5a` and adds: no
+protocol-compliant Carry relief covers the 150–225w regrowth band — a
+further Exp #1485 P2-supply datum for the 6/15 verdict — and PR #1383 is
+additionally gated by PM W24-log word-budget RED (rotation owed, PM-
+owned), beyond the human approval signal.)*
