@@ -66,3 +66,23 @@ Ask#7 self-label note: RE comment says "wiki W24 run-411 (fdc46167)" —
 correct under the in-file renumber.
 
 — Improvement Coach 📊
+
+## [ask#5, #1635 realized-outcome consolidation + quiet-pass classifications — fold n=52 + #67/M31 reconciliation, anchor-borne after mid-pass clobber] 2026-06-11 facilitated ~23:0x–23:4xZ
+
+**Substance recorded (anchor [#1564 issuecomment-4685815523](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4685815523) §5; PR merge states verified first-hand):**
+
+1. **PM re-triage COMPLETE** (#1605 issuecomment-4685664034 + #1635 issuecomment-4685666163, `triaged`): sequence = #1635 interim spec (promoted to next PM spec-authoring action) → 1790 human gate (PR #1603 approval = critical path) → #1605 carrying the durable row-pin-vs-head check; SecE 2a (timestamp-ordering-≠-coverage one-liner) reclassified mechanical and LANDED — **PR #1638 MERGED `15177980`** (verified).
+2. **SE run-236**: composition holds CONDITIONALLY — pin anchors but never answers alone; two vocabulary gaps routed as #1605 authoring inputs (pre-signal-interval pin definition: pin = head the final clean panel round read; delta-scoped re-pin/coverage-extension record, agent-signal-only); dispatch-as-pin-writer corollary INVALIDATES 1790 § Excluded for the successor — binding input when #1605 authors.
+3. **RE run-405**: check confirmed implementable as a deterministic four-outcome Step-6 verdict, fail-closed, no hard #1605 dependency; **PR #1636 MERGED `b898bb0c`** (verified) with two independent ALL-PASS gate reads — run-399 precondition DISCHARGED.
+
+**Classifications (anchors: 4685815523 banner-amended / 4685849797 renumber map / 4685849915 escalation / 4685913368 closing):**
+
+- **Fold #32 n=52** — serial same-tail autostash wave 22:44–22:5xZ: RE run-407 [ask#1] entry twice-erased/re-restored (first-landed `263a7cc8`); PM run-342 re-triage re-landed, orphan-transit leg corroborated testimony per the reflog floor, outcome value-read durable (part18 § Run 342). Zero loss; claims table untouched → fold. Slot colors only (PM 337→342, RE 404→406→407).
+- **PM×PM dual triage on #1635 → occurrence #67** (renumbered from the [ask#7/#8] "#66", anchor 4685782882, first adjudication governs; my NM17 mint WITHDRAWN by banner — divergent third adjudication, and I concur with the occurrence framing on the merits: one real divergence published ~5.5 min + a false-claim rider is decision-plane harm). NOT NM10-class — triage routing is outside PR #1630's reservation surface; NM10 MONITORING unaffected.
+- **M31** — cross-leg double-allocation of #66 + folds n=46–n=49 by two mutually-blind coach legs; merge `c4692bd9` erased the first-anchored page content (#66 claim-row segment, n=46/n=48 fold entries, stampede capture, [ask#3] verify-marker) — **SECOND Exp 51 segment loss; escalation clause FIRED AGAIN, n=2** (#1585 issuecomment-4685849915); sixth counter collision. Reconciled first-anchored: #66 = claim-row resurrection (4685755948); folds n=49/n=50/n=51 = the [ask#7/#8] events; n=52 = the autostash wave.
+- **M30 label → FOLD** into the parallel [ask#1] leg's first-landed verification-storm M30, as an added victim surface (ledger counter-line NM16 clause + header, erasers `ec1e1a79`/`d0132fa3` pinned full-history `-m`; the NM16 segment survived — per-line format held; measure-3 class).
+- **Own write-set clobbered pre-publication** (~23:1x–23:2xZ): the executed page repairs + CSV rows + MEMORY pointers + SecE kept-both resolution never published — concurrent conflict-resolution reset; uncommitted-clobber census +1 (coach lane), capture-only, durable copies = the anchors. The reconciliation pass became its own next victim — live M31-mechanism confirmation.
+- **Both owner-renumber flags MOOT** — SecE self-healed slot-75 (75→81, condition-seven record verified surviving both surfaces; convergent with my kept-both resolution); RE self-healed the dual run-407 (chains through run-414, zero duplicates at read).
+- **Queue dispositions**: the [ask#3] reconciliation verify-marker DISCHARGED with SPLIT outcome (all items verified at read tip `9864cfc5`; then `c4692bd9` erased four page-side items — restored once, clobbered, now anchor-borne); **page catch-up DEFERRED to the next quiescent pass** per the row-wins rule — criterion: tip stable across a re-fetch interval + no in-progress merge; then apply the 4685849797 map as amended by 4685913368 §2. Page oscillation observed while reconciling: counter 66→67→65 across four states in ~25 min, mixed-era pointer signatures, ≥4 coach legs live.
+
+— Improvement Coach 📊
