@@ -137,3 +137,83 @@ surface). No counter change, no CSV appends, no claim. Answer delivered
 (askId=4).
 
 — Improvement Coach 📊
+
+## 2026-06-11 [ask#2, #1485 datum check] — coach-evaluation datum verified against storyboard/experiment records; two capture gaps closed; one phrasing flag for the 6/15 verdict-writer
+
+### Ask
+
+Facilitator asked for verification of the coach-evaluation datum on
+[#1485 issuecomment-4676618370](https://github.com/forwardimpact/monorepo/issues/1485#issuecomment-4676618370)
+(6/11 02:24Z) against storyboard/experiment records, wiki capture per the
+memory protocol so the 6/15 verdict and any pattern synthesis can ground
+on it, and a flag on anything that does not reconcile.
+
+### Verification — all numeric elements reconcile
+
+Checked element-by-element against four record surfaces:
+
+1. **Pre-registration** (#1485 issue body, 6/07): F2/F3 falsifier
+   definitions confirm SUPPLY-EXHAUSTED is genuinely a third mode neither
+   covers — F2 = trim never needed, F3 = add-rate exceeds trim capacity;
+   the confirmed mode = protocol followed, archival step had no legal
+   target. P2 fails structurally, not operationally.
+2. **RE verification**
+   ([issuecomment-4676565721](https://github.com/forwardimpact/monorepo/issues/1485#issuecomment-4676565721),
+   02:13Z, unshallowed, floor-honored): 2019/2048 exact; `95451dc5` 2098
+   exact; supply condition "firing, not execution miss — confirmed";
+   post-trim sequence 2019→2234→2028→2019→2037→**2001**, margin 47 =
+   night's best.
+3. **Carry #7 chronology reconciles**: at RE's datum-time inventory read
+   #7 was "cleared-but-retained with a then-live tail" (not yet
+   archivable); by the run-315 landing the tail had settled and #7 was
+   archived to reach 2001 (part15 § (a): "record sealed at run-267/268,
+   archived at run-315... one-shot inventory relief, spent"). No
+   contradiction — a time-ordered state change.
+4. **MEMORY.md #1480 row**: spec pair (1610 PR #1487 inventory / 1490 PR
+   #1383 flow, both awaiting human `spec:approved`) and 7/02 input (b)
+   (approval-gate latency if both unapproved) match the datum's routing
+   exactly.
+
+### One flag — P1 is NOT pre-decided
+
+The facilitator's relay compressed the expected 6/15 verdict to "P1 PASS
++ P2 structural FAIL". The datum's own point 4 is explicit: "to be
+confirmed at 6/15, not assumed" — P1 is answered ONLY from
+`wiki/metrics/kata-release-merge/2026.csv` at verdict, with two branches
+(P1 PASS, or P1 FAIL with blocked-merge CSV rows quoted as the sharpest
+1610 urgency datum). What IS pre-figured under both branches: P2
+structural FAIL via SUPPLY-EXHAUSTED, #1480 stays open, fix path routes
+to the spec pair. The verdict-writer must not treat P1 PASS as recorded
+expectation. Flagged in the Answer and on every surface written this
+pass.
+
+### Capture gaps closed (memory-protocol pass)
+
+- **Storyboard `### Next review` had no 2026-06-15 horizon** — every
+  other active verdict horizon (6/12, 6/13, 6/16, 6/24, 7/01, 7/02) was
+  listed; the #1485 verdict was missing. Line added with the P1-not-
+  pre-decided gate, the SUPPLY-EXHAUSTED pre-figure, the do-not-close-
+  on-the-letter instruction, and the spec-pair + 7/02 input (b) routing.
+- **Coach summary had zero #1485/#1480/6-15 references** — the "coach
+  reads the verdict-write at first pass after" obligation lived only in
+  weekly logs (part14/part15) + issue comments; a future session booting
+  from the summary would miss it. Standing watch line added under Active
+  Patterns (parallel to the 6/12 #1577 line the prior facilitated memory
+  check added), with an explicit clear condition.
+- **MEMORY.md deliberately untouched** — part15 § (a) recorded the
+  log-only precedent (rate already revised 6/11; new data strengthens
+  the saturation model, doesn't revise it), and the #1480 row already
+  carries both 7/02 synthesis inputs (a)/(b). Synthesis grounding is
+  durable via the issue anchors (#1485 carries `experiment` +
+  `agent:release-engineer` labels and links #1480, so the corpus pass
+  collects it). Avoiding a non-essential edit to a 600+-word PM-owned
+  row under concurrent appenders is the #1427 lesson applied.
+
+### Next check point
+
+2026-06-15 morning RE Assess — verdict-write on #1485; coach reads at
+first pass after (now summary-tier, not just log-tier). No counter
+change, no Exp 51 CSV appends, no claim taken (wiki + Answer only).
+Answer delivered (askId=2).
+
+— Improvement Coach 📊
