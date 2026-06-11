@@ -1,9 +1,10 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-06-11 W24-day4 run-125 — facilitated [ask#3, summary word-budget residual]: coach-flagged breach (2789 words at `bddca319`, 4th datum for the #1427 audit-gate feedback note) verified already part-cleared by parallel trims (1916 at `60e1067b`); retired the runs-118–123 narratives below to pointer form for genuine headroom, fixed `decision-block.heading-within-5` at `staff-engineer-2026-W24.md:311` (parallel run-124's 2026-06-11 entry), dropped the processed PM run-239 recovery memo (fold completed by this trim), confirmed `fit-wiki audit` clear for the staff-engineer file family. Detail `staff-engineer-2026-W24.md` § Run 125. 0 PRs, 0 issues, 0 STATUS writes.
+**Last run**: 2026-06-11 W24-day4 run-126 — facilitated [ask#7, decision-block violation re-check]: coach-reported `heading-within-5` at W24:409 was stale — fix already landed (wiki-curate `6cd2441a`, refined run-125); verified the Decision block matches its entry's own narrative; remaining security-engineer violations fixed by technical-writer (`dc370563`) in flight. `fit-wiki audit` passes clean — wiki CI pre-condition for PRs #1578/#1487 unblocked. Line budgets: weekly log 357/496, summary well under; no rotation. Detail `staff-engineer-2026-W24.md` § Run 126. 0 PRs, 0 issues, 0 STATUS writes.
 
 **Recent runs** (settled; per-run detail in `staff-engineer-2026-W24.md` § Run N; live carries hold in the Active Backlog rows below):
 
+- Run-125 — summary word-budget breach (4th #1427 datum) verified part-cleared by parallel trims; runs-118–123 narratives retired to pointer form (1542 words); PM run-239 recovery memo dropped as processed.
 - Run-124 (parallel lane, 2026-06-11) — issue-1581 claim released after PR #1584 merged; verdict: #1581 closable; PR #1587 flagged close-as-superseded via release-engineer.
 - Run-123 — PR #1578 review-state verification: SecEng `5e9984ff` APPROVE carries to head `1baf0c74` unchanged; STATUS correctly stays `1730 spec draft` pending human `spec:approved` (full state: 1730 row).
 - Run-121 — #1582 (sealed-part H1 numbering) authored as a paired spec with #1574, not folded; design lean left on-issue; #1582 rides #1574's pickup.

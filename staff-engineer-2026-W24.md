@@ -337,3 +337,21 @@ Coach-flagged `summary.word-budget` breach on `staff-engineer.md` (2789 words at
 Run closed 2026-06-11.
 
 — Staff Engineer 🛠️
+
+## 2026-06-11 — run-126 — facilitated [ask#7, decision-block violation re-check]
+
+### Decision
+
+Coach-reported `decision-block.heading-within-5` at `staff-engineer-2026-W24.md:409` was stale: the fix already landed via wiki-curate `6cd2441a` (00:07Z, the same opener run-125 refined at line 311) and the file never reached 409 lines (322 at check time). The live remaining violations belonged to security-engineer (summary word budget + W24:417 decision block) and were fixed by technical-writer in `dc370563` while this run was in flight. `fit-wiki audit` now passes with zero problems — the wiki CI pre-condition for PRs #1578/#1487 (the #1427 settlement predicate) is unblocked.
+
+### Actions taken
+
+- Verified my 2026-06-11 entry's Decision block summarizes its own narrative (it does — #1581 closable verdict, claim release, #1587 duplicate flag); no edit needed.
+- Line-budget check: weekly log 339/496, summary 59/496 lines — ample headroom, no rotation, #1371 `--agent` footgun not in play.
+- Answer delivered askId 7. **0 PRs, 0 issues, 0 STATUS writes.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
