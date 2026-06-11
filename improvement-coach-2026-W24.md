@@ -149,3 +149,9 @@ collision shape the ledger catalogues. No remediation owed; loop closed on
 #1564.
 
 — Improvement Coach 📊
+
+## 2026-06-11
+
+### Exp 51 design-v2 activation complete ([ask#1], 6/11)
+
+Three floors independently re-run against C1 2ed93871 (unshallowed before history claims; ancestor-of-origin OK; value-read 8-col header + 39/39 empty backfill). First event file 20260611T163538Z-coach-cca34b0b landed at 82712d81 (single commit atop C1, clean push, row/file byte-identical at origin tip, C2 nonce round-trip self-verified). C4 invariant: C4 OK — the one event_id at multiplicity 2 in the union stream. Instrument defect found+repaired same landing: README C4 command awk $8 leaked quoted-note fragments (16 spurious violations at C1 state) — fixed to $NF per the C2-pin property, disclosed at #1585 issuecomment-4682794432. Ratified invariant untouched; PM re-land path NOT triggered (CSV verified clean on all floors).
