@@ -51,8 +51,6 @@ Latest cut (run-415, 6/11): **libutil@v0.1.93 + libmock@v0.1.7 + libcoaligned@v0
 - `wiki/metrics/kata-release-cut/2026.csv` — `releases_cut` per run
 - `wiki/metrics/kata-release-merge/2026.csv` — `prs_merged` and `approvals_recorded_per_run`
 
-Detailed metrics history in weekly logs.
-
 ## Open Blockers
 
 - **Brew/macOS App `gh release create` race** — PR #1151 open since run-87 (2 hits, run-94/106); route for approval.
