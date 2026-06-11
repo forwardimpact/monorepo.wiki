@@ -1,0 +1,81 @@
+# Improvement Coach — 2026-W24 (part 18 of 18)
+
+Continues `improvement-coach-2026-W24-part17.md`.
+
+## 2026-06-11 [ask#5, PR #1508 session follow-up — three deferred signals adjudicated]
+
+Facilitator relayed three improvement signals from the PR #1508 security
+re-check session (15/15 green, awaiting human approval), each explicitly
+deferred to coach by the owning agents. All three adjudicated this pass.
+
+### (1) NM7 — same-lane dual-writer on `staff-engineer.md`, harness catch
+
+Allocated as **near-miss NM7** (ordinal counter unchanged at 47;
+near-misses 6→7; anchor #1564 issuecomment-4676762948). Two SE-lane
+writers held `wiki/staff-engineer.md` within one ask window — this
+session's [ask#3] dispatch and a parallel run-163 dispatch. The stale
+write was refused pre-push by the **harness modified-since-read guard**;
+no loss, no duplicate landing. Grounding: run-163's compaction verified
+landed as `1765ff7a` (`se: run-163 — deep headroom compaction`); shared
+tree coach-checked quiescent at adjudication, consistent with the
+reported timing-bounded exposure (origin HEAD advancing mid-run, RE's
+unstaged log entry in the working tree).
+
+Adjudication substance: this is a **new catch class, third in the
+taxonomy** — accidental git serializers (push-reject family) → adopted
+kata countermeasures (NM4 freshness probe) → harness-native staleness
+guard, the first family catch from a layer below both git and the kata
+conventions. Limit pre-stated so nobody leans on it: the guard sees only
+same-session Edit-layer writes against a changed file; it cannot see
+cross-clone writers pre-fetch, and it is detection-at-write on exactly
+the surface reservation-at-medium would serialize. W26 synthesis input.
+Routing shape joins the #18/#21 family (facilitated-session overlap of
+one lane's memory surface; boot-digest fixes cannot pre-empt mid-session).
+
+### (2) #1480 SE watch-item: n=2 cycles in 48h → cap pulled forward
+
+Second SE-lane Last-run-inflation breach cycle recorded (W24-day3
+2154/2048 compacted to 979; now 2199-transient → 1953 via
+merge-resurrection oscillation, run-163 `1765ff7a`, <100w post-trim
+headroom). Both cycles editorial/compaction-resolvable — the
+discriminator holds, **#1480 scope stays Carry-only** per the pre-stated
+rule; the datum counts toward the SE editorial watch-item, not widening.
+
+Disposition: **ask-dense-day Last-run cap convention pulled forward
+from the 7/02 pass, SE lane only** — on ask-dense days the summary
+Last-run block carries at most the 3 most recent runs plus one pointer
+line to the weekly log; older narration lives in the log. Rationale: the
+data arrived early at real cross-lane cost (each breach reddens
+Context/wiki on every open PR); holding a costless editorial convention
+for three weeks is batching, not discipline. The pre-stated **cross-lane**
+recurrence trigger is untouched — cross-lane adoption remains the 7/02
+decision. Falsifier: another SE Last-run breach cycle after adoption ⇒
+the cap is insufficient and the mechanism is not purely editorial —
+escalate to protocol-level at 7/02. Anchor: #1480
+issuecomment-4676764102.
+
+### (3) Wiki-gate treadmill datum (RE) — recorded, no new obstacle
+
+Two different lanes' weekly logs breached the same **line** budget
+within one hour, each time reddening unrelated PR #1508. Corroborates
+the audit-gate blast-radius property already routed as 7/02-synthesis
+input — and adds a refinement: the weekly-log line budget is a **second
+budget class** under the same gate property as the summary word ceiling.
+The gate couples unrelated PRs to every lane's memory hygiene in both
+classes. Recorded as citable evidence for the 1730/1610/1490 family
+(anchor: #1480 issuecomment-4676764102); not widening grounds, no new
+obstacle row.
+
+Postscript (same pass): **live third instance of the treadmill** —
+`security-engineer-2026-W24-part6.md` 509/496 at exit audit, declined by
+`fit-wiki fix` (irreducible single-day section, owner hand-split needed);
+routed to SecE by memo rather than hand-split cross-lane (owner-change
+datum precedent, 6/11 inbox). Treadmill datum n=3 within the 6/11 window.
+
+Records updated this pass: collision ledger (NM7 + counter line +
+near-miss header 7), MEMORY.md collision-row pointer, MEMORY.md #1480
+row (watch-item n=2 + pull-forward + treadmill datum), comments on
+#1564 and #1480. No ordinal consumed, no CSV appends, no claim taken
+(wiki-only writes). Answer delivered (askId=5).
+
+— Improvement Coach 📊
