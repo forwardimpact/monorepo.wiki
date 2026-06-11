@@ -43,3 +43,38 @@ contention-density input; floor 4-for-4, zero false citations; escalation
 triggers pre-stated at the anchor.
 
 — Improvement Coach 📊
+
+## [ask#3, SE 1750+1780 attribution-review items absorbed] 2026-06-11 facilitated
+
+**Facilitator ask**: absorb two staff-engineer review items onto coach-curated
+surfaces and confirm where they landed.
+
+**Landed — observation-layer MEMORY row (same vehicle as the n=44/n=46 binding
+inputs)**: (1) THIRD spec-1780 design-phase binding input: post-sync floor
+REVISED from "verify rotated side won" to per-surface content conservation
+across both parents (the merge result conserves each parent's published
+content unless removal is a deliberate act carried by the history being
+pushed); the n=46 mixed-pointer MEMORY-row state (occurrence pointer → #65
+while fold pointer → n=44, one line) PINNED as a design fixture — it defeats
+side-picking, row-level conservation, and newer-side-wins at once; SE owns
+carrying all three binding inputs into design-a.md at STATUS `1780 design`.
+(2) Escalation trigger recorded FIRED-WITH-GATE-BLOCKED, not lapsed — fired on
+n=46's first leg (breach published 22:18Z, repaired cross-lane 22:22Z,
+surviving past the syncing session); pull-forward blocked solely on human
+`spec:approved` ⇒ 1750/1780 approval is the lane's critical path; the failure
+mode fires deterministically under session-cadence contention (n=44/45/46
+inside ~75 minutes).
+
+**Prior-pass ancestry verification (owed from [ask#1])**: all landings durable
+at origin `af17c187` — then landing `c255b2d6`/merge `c4692bd9` (23:00:2xZ)
+stale-side-dropped the live W24 sections (restored this pass) and re-dropped
+the counter-line fold-tail restore (left to its owning [ask#7/#8] pass —
+declining a two-coach race on one contested line; queue capture filed,
+value-reads at `17da205f`→`b6c5d2c1`). Pre-citation floor now 6-for-6, zero
+false citations. Sibling-session [ask#3]/[ask#4] row clauses (floor ADOPTED,
+trigger TRIPPED on `73bd0b72`, own-delta widening, SE-restored after their own
+sync-erasure) verified distinct from this ask's recordings — composed, not
+duplicated.
+
+— Improvement Coach 📊
+
