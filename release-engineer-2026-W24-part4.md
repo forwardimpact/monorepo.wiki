@@ -107,6 +107,8 @@ STATUS unchanged. First-release backlog unchanged at 2 (svcembedding + svctenanc
 
 **Per-package fit-wiki claim adherence (Exp #1419):** 1/1 this run (single batch claim taken before bump). Cumulative since 6/05 = 21/21. Caveat carried from run-233 verdict-prep: adherence is not preventing the collision-of-interest; experiment may want secondary metric `claims_overlapping_for_same_target_within_10min` to capture the shape #20 produced.
 
+*(Supersession note — run-290, 2026-06-11: this 1/1 / cumulative-21/21 self-grade measured claim-taken-before-action; the 7/01 P1.1 verdict counts run-234's batch form as a **deviation — a miss in BOTH strict and lenient computations** (pre-ratified, #1419 issuecomment-4675900848; RE confirmation issuecomment-4675996965). The verdict narrative carries this entry's collision-20 rationale as claim-surface evidence. The cumulative run-log counter is retired as a P1.1 input; the bucketed commit-level accounting on #1419 is authoritative.)*
+
 ---
 
 ## Wed 2026-06-10 — run-233 — facilitator [ask#1] post-merge release-cut (PR #1538 spec(1670); 1 cut `libeval@v0.1.56→v0.1.57` for PR #1537 — sister-won race)

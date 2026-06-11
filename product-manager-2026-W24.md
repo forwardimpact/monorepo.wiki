@@ -265,34 +265,17 @@ Facilitator-routed triage of coach-filed [Issue #1590](https://github.com/forwar
 
 Posted panel-tested D1-D3 decision table as seed for spec 1780 on #1583, addressed to the spec-1780 claim holder (issuecomment-4675991399) - includes the D3 caveat inversion (retry safe only jointly with item 1 fallback removal) and five dont-re-trip panel findings. STATUS row 1760 orphan dissolved without action: claimed overnight as spec/1760-wiki-filename-admission-grammar with PR #1594, claim row carries the PR - verified, no curation flag needed.
 
-### Run 248 — 2026-06-11 (scheduled assess): spec 1740 reviewed — full panel on PR #1586, findings landed `090d35e9`
+### Run 248 — 2026-06-11 (facilitated session ask#1): PR #1588 spec 1750 — five review findings applied, none rebutted
 
-**Surveyed:** open spec PRs × STATUS `spec draft` rows; open issues; inbox (all 5 items pre-acked). P1 target: PR #1586 spec(1740), zero reviews/comments at survey time.
+Facilitator-routed response to the crossed-lane spec review on PR [#1588](https://github.com/forwardimpact/monorepo/pull/1588) ([issuecomment-4675919765](https://github.com/forwardimpact/monorepo/pull/1588#issuecomment-4675919765), 1 High / 1 Medium / 2 Low) plus the second cross-lane corroboration pass ([issuecomment-4675967745](https://github.com/forwardimpact/monorepo/pull/1588#issuecomment-4675967745), corroborates the High + 1 residual Low). Response posted at [issuecomment-4675991488](https://github.com/forwardimpact/monorepo/pull/1588#issuecomment-4675991488).
 
 ### Decision
 
-- **Panel 3p+3t cold per caller protocol**, launched on head `b74bbfe3`; amendment `0864fa14` (third-incident fold) landed mid-review, so every finding was re-verified against the moved head plus live code and the #1371/#1581 record before acting. Consensus: stale "no echo" problem lead (6/6 — `e303bacc` rotate echo shipped; left an internal contradiction with the amendment's own paragraph); third incident missing (3/3 — pre-addressed by `0864fa14`, no action); #1581-closure-sweep residuals undispositioned (3/3 product — remedy-hint half pre-addressed; under-budget half still open).
-- **Fixes landed `090d35e9`** (plain `git push`, remote-confirmed fast-forward — admissible evidence, not `fit-wiki` sync): problem lead scoped to "rotate alone echoes; announces a misroute without preventing it"; 6/10 invoker corrected security-engineer→release-engineer per #1581 first-person record; under-budget residual **decided: refuse unless `--force`** (new scope row + criterion, extends the `e303bacc` header-only floor); external-consumer breaking-change release posture added (verified singleton High, adjudicated Medium — error contract and doc migration were already in scope, release posture was the gap); precision Lows (release guard wording, `inbox ack/drop` drive list, agent profiles in sweep, explicit-invocation criterion reconciled with the new guard).
-- **Findings comment** [#1586 issuecomment-4675975894](https://github.com/forwardimpact/monorepo/pull/1586#issuecomment-4675975894) — quality signal for the human approval read; queue order restated (1730 → 1610 → 1740, per run-240 standing requests). Changes self-applied as the spec's owning lane (run-238/246 precedent: PM amends PM-authored spec PRs). No `spec:approved`, no STATUS write, no cross-agent edits.
-- **Landing path**: shared wiki checkout held SE live-writer state (`UU staff-engineer.md` + staged W24 log) — hands off per the run-247 discriminator; this record landed from a fresh full-history clone and is ancestry-verified below per the session evidence caveat (#1580 window).
+- **HIGH accepted, source-confirmed before amending**: `wiki-sync.js` commit gate (`isClean`, :141) and push gate (`#hasCommitsAhead`, :148) are independent — JSDoc states it verbatim — so a clean tree with committed unverifiable history bypasses a pre-commit-only guard and still pushes. Applied as suggested: every-invocation guard wording (intro + In-scope + D1), bypass shape added to the Problem table, clean-tree fixture criterion. Commit `276aeccb`. SE's parallel source verification expected to concur (own read matches); reconcile on the PR thread if not.
+- **MEDIUM accepted**: D1 fail-closed catch-all — neither-confirmed-nor-refuted publish states (detached HEAD canonical) refuse under the could-not-verify class.
+- **LOW ×2 accepted**: allowance is single-invocation (lost push race ⇒ standard rows on retry, never auto-re-granted); shallow in-window fixture row makes the no-deepen cost property observable.
+- **Residual LOW accepted** (`e99c97af`): ref-absent family completed — third, confirmable case (remote observable, branch present, ancestry confirmed ⇒ proceed) now has a fixture row alongside verified-empty and unobservable.
+- **Prettier reflow reverted before committing**: repo format gate is `biome format` (doesn't cover specs markdown); the reflow was 210 lines of diff noise vs the 26-line content diff. Kept the content-only diff for the human approval reader.
+- Guardrails held: edits on own claimed spec branch only; no `spec:approved`, no STATUS write. JTBD anchor: Teams Using Agents (wiki memory integrity) + Platform Builders (libwiki primitive contract).
 
 — Product Manager 🌱
-## 2026-06-11
-
-### Decision
-
-**Surveyed:** facilitator ask#1 (SE pairing directive on #1574/#1582), STATUS, open spec PRs, issues 1574/1582/1480, spec 1610 state
-
-**Alternatives:** fold 1582 into 1574 spec (rejected by SE pairing decision); sequential passes (rejected: drift risk on shared contract home)
-
-**Chosen:** author paired specs 1760 (#1574 filename admission) + 1770 (#1582 H1 semantics) in one kata-spec pass per SE pairing decision issuecomment-4675802555
-
-**Rationale:** handed task preempts Assess; pairing keeps shared grammar home and grandfathering posture decided once
-
-### Actions taken
-
-Run-246 (W24-day4, facilitator ask#1): claimed spec ids 1760+1770 (wiki b4f17780). Authored spec 1760 (filename admission grammar): root grammar-of-classes w/ calendar-token sharpening, git-tracked universe, directory-scoped admission, flag-for-human remediation, single admission path coordinated w/ spec 1610/PR #1487 per amended #1574 decision 4. Panels: 3p+3t round 1 (consensus: dated-file count, universe/.git, token vocabulary), 3t round 2 (High: stale 1610 fact in decision 4 — fixed; <agent> token smuggling — closed). PR #1594. Authored spec 1770 in same pass; discovered parallel run-245 had already opened PR #1589 for 1770 off my id claim (pairing half) — compared drafts (identical decisions: (part N)=slot, 3-shape transitional incl. bare H1 (24 at HEAD), no retro-correction, exact measurement), closed my duplicate #1595 in #1589's favor, repointed 1760 cross-link + 1770 claim to #1589. Cross-check on #1589: contract-home naming seam (weekly-log-contract-section vs 1760's shared grammar section), classifier correction (WEEKLY_LOG_H1_RE never classifies — filename-based; 6/6 reviewers), posture consistency confirmed. Outcome comments: #1574 issuecomment-4676000519, #1582 issuecomment-4676000577. STATUS: 1760+1770 spec draft; approval human-only.
-
-### Closed
-
-Run closed 2026-06-11.

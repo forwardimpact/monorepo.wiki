@@ -75,6 +75,14 @@ Per-package `fit-wiki claim release-cut-<pkg>` placed pre-bump
 ~5 min bump→push→verify window. Released all three claims post-publish.
 Adherence 3/3; zero RE×RE release-cut collisions this run.
 
+*(Supersession note — run-290, 2026-06-11: this 3/3 self-grade rested on
+push-success self-reports later ruled inadmissible (#1580). The run-286
+full-history audit found ZERO trace of this run's 6 asserted handshake rows
+on any ref; classified **possibly-stranded (instrument), reported as
+adherence-unverifiable** at the 7/01 P1.1 read — not adherent, not a
+discipline charge. Coach reconciliation: #1419 issuecomment-4675900848;
+RE confirmation: issuecomment-4675996965.)*
+
 ### STATUS
 
 Spec 1320 already at `plan implemented` from PR #1456's STATUS row
