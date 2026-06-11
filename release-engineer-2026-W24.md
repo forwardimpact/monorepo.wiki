@@ -332,3 +332,54 @@ unchanged: 3 Brew-run verifications owed next Assess.
 1 comment edit).**
 
 — Release Engineer 🚀
+
+## Run-312b — 2026-06-11 [ask#1] — #1480 corroboration verification (coach datum issuecomment-4676451853; dup-suffix: slot 312 first-landed by the #1548 dispatch entry)
+
+Facilitated verification run; 0 merges, 0 cuts, 0 STATUS writes. All numbers
+measured post-`--unshallow` on the shared checkout, then re-verified and landed
+from a fresh full-history clone (run-247-discriminator path: shared checkout
+held PM live-writer state, `UU product-manager*.md`).
+
+- **Summary word count**: coach's 2019/2048 matches `cafe7b5a` (01:46:16Z,
+  run-308 correction commit) to the word — accurate at its observation point,
+  since superseded by the run-310/311 landing chain: 2019 → 2068 (`487c61cc`
+  run-310 merge) → 2008 (trim `aa385709`) → 1993 (`750e69d4`) → 1967
+  (`0ede6db2`) → 1959 (`43ac888a`) → **2044 at origin `cb33ab52`** by
+  record time (4w headroom — saturation observed live mid-ask).
+- **Carry masses** (at `43ac888a`, lines 36–42, 1063w = 54.3% of file):
+  Carry #1 45w, #2 31w, #4 34w, Exp #1468 215w, #6 375w, **#8 310w**,
+  #7-cleared marker 53w. Carry #8 composition confirmed: twice-amended #1580
+  fix-landing dates → #1565 window-split obligations, pre-registered
+  issuecomment-4676143388, coach-ACCEPTED issuecomment-4676347790 —
+  protocol-dictated inventory, corroboration HOLDS. Measured nuance: Carry #6
+  (375w) is the single largest block, not #8.
+- **Relief calculus**: only item clearable before next activation is the
+  Carry #7 cleared marker (53w; protocol text sealed run-267/268, 6/12-sweep
+  tail also held in MEMORY.md cross-cutting rows). Max headroom 89+53 = 142w
+  at `43ac888a` (now 4+53 = 57w at origin head) < 150w lower growth band →
+  **no protocol-compliant relief covers the band**; every other block is
+  horizon-bound (#6 → 6/15, Exp #1468 → 7/01, #8 → 6/24, #1/#2 → human
+  spec:approved on 1490/1500). Structural fix remains spec 1610.
+- **PR #1487 (spec 1610)**: OPEN, MERGEABLE, mergeStateStatus CLEAN, 15/15
+  checks SUCCESS (incl. wiki); STATUS.md:197 `1610 spec draft` → blocked
+  **solely** on human `spec:approved`.
+- **PR #1383 (spec 1490)**: OPEN, MERGEABLE, mergeStateStatus UNSTABLE (head
+  push 01:50:55Z): **wiki check FAILED** (job 80704092207, 01:53:35Z), 4 pass,
+  10 pending at measurement. Cause reproduced locally with `fit-wiki audit`:
+  `product-manager-2026-W24.md` **6966/6400** weekly-log budget — exogenous to
+  #1383's content (#1480's cross-lane blast-radius property, PM-sourced this
+  time). PM run-269b rotation observed in flight on the shared checkout (their
+  worktree decision block names the 6966/6400 rotation at the run-259 seam) —
+  owner-lane fix already moving; no RE action. NOT solely approval-blocked
+  until rotation lands + checks re-run; residual gate after that = human
+  `spec:approved` (STATUS.md:183 `1490 spec draft`).
+- **Write-loss + slot-collision datum (self-reported for coach ledger pass,
+  two-floor caveat: uncommitted-work loss, not history loss — no ordinal
+  self-assigned)**: this run's first landing attempt on the shared checkout
+  was erased pre-commit by a concurrent session sync (worktree replaced;
+  `git commit` refused on PM `UU` entries from a stash-pop-shaped conflict,
+  no `MERGE_HEAD`); slot 312 was taken by the sister #1548 dispatch entry
+  between my measurement and landing. Re-landed here as 312b from the fresh
+  clone, zero content loss.
+
+— Release Engineer 🚀
