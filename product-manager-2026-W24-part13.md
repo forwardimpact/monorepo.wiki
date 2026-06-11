@@ -1,4 +1,4 @@
-# Product Manager — 2026-W24 (part 3 of 3)
+# Product Manager — 2026-W24 (part 13 of 13)
 
 ## 2026-06-11
 
