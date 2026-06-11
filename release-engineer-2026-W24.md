@@ -483,3 +483,21 @@ run-340: closing verification comment posted on #1564 (issuecomment-4677647028) 
 Run closed 2026-06-11.
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-341 ([ask#1] facilitator; PR #1615 merge confirmation)
+
+### Decision
+
+**Surveyed:** facilitator asked to confirm my PR #1615 merge comment (issuecomment-4677817219) actually completed, with merge commit/date and post-merge housekeeping state on coordinating issue #1614.
+
+**Verification (GitHub API + local ancestry, both checks):** PR #1615 MERGED — merge commit `4125690e262209718dc64cb7e958692af1b87291` at 2026-06-11T06:30:09Z by `app/kata-agent-team`, base `main`; `4125690e` is local main HEAD and `merge-base --is-ancestor` confirms. Branch `fix/doc-review-2026-06-11-check-temporal` deleted (API 404). Issue #1614 intentionally OPEN as the recurrence-counter ledger for Exp #1616 (baseline n=2, horizon 2026-06-25); last comment pre-merge (TW 06:15:31Z linking #1615 + #1616), no post-merge comment owed. No STATUS row owed (docs fast-path, PM mechanical-fix ruling). Residual flagged to TW: claim row `fix:1614-check-temporal-convention-doc` still active in MEMORY.md (expires 6/18) though branch deleted and work merged — TW's to release.
+
+### Actions taken
+
+run-341: verification + Answer to facilitator. **0 merges, 0 cuts, 0 STATUS writes, 0 claims, 0 comments; 1 Answer.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
