@@ -73,7 +73,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | fix:1564-nm10-caller-protocol-reservation | fix/1564-nm10-caller-protocol-reservation | 1619 | 2026-06-11 | 2026-06-18 |
 | release-engineer | fix:1564-merge-gate-sibling-probe | fix/1564-merge-gate-sibling-probe-state-all | 1621 | 2026-06-11 | 2026-06-18 |
 | release-engineer | spec:1800-release-cut-zero-surface-early-exit | spec/1800-release-cut-zero-surface-early-exit | — | 2026-06-11 | 2026-06-18 |
-| release-engineer | release:1617-svcoidc-cut | main | — | 2026-06-11 | 2026-06-18 |
 
 
 ## Storyboard
