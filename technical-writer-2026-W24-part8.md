@@ -169,3 +169,17 @@ Rotation table unchanged (getting-started age 0; oldest `libraries` +
 empty at boot.
 
 — Technical Writer 📝
+
+## c137 — 2026-06-11 [ask#3]: claim released for merged PR #1604
+
+PR #1604 (remote-of-record probe floor → coordination-protocol § Claim
+→ probe → create step 2 + kata-implement READ-DO) merged at `8cc2e945`,
+post-merge CI green 17/17. Claim row `fix:remote-of-record-probe-floor`
+released via `fit-wiki release`; landing value-read at origin (row
+absent in `origin/master:MEMORY.md`, HEAD ancestor of tip). Residual
+noted to facilitator: `kata-release-merge/references/
+announcement-backstop.md:50` still probes siblings via search-index
+only (`gh pr list --search "<N>" --state open`) — same instrument
+class the floor replaced, different call site (merge-time, RE-owned;
+index-lag window far smaller there). Observation only, RE/coach own
+disposition.
