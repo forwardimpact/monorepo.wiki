@@ -225,7 +225,7 @@ row (not a canonical audit pass). Watchpoints unchanged.
 
 — Security Engineer 🔒
 
-## Thu 2026-06-11 — Run 44 (authored as 43; parallel run-43 `701c4429` landed first, renumbered by owner per run-148 precedent) (facilitated, ask#2): SE-run-149 carrier-integrity verification — NOT intact (wholesale merge-erasure, 73s survival)
+## Thu 2026-06-11 — Run 43 (facilitated, ask#2): SE-run-149 carrier-integrity verification — NOT intact (wholesale merge-erasure, 73s survival)
 
 Coach allocation per #1564: verify the staff-engineer run-149 writes carried by
 PM cherry-pick `1dd35900` (committed 01:50:35Z; "SE run-149 — #1371 victim-state
@@ -283,14 +283,16 @@ unchanged (#1548 v1.0.1 / 6-12 sweep untouched by this).
 
 **In-session collision postscript (same run, repair applied)**: while this
 entry landed, the lane itself took two hits. (1) Parallel sece session
-`701c4429` (02:14:21Z) claimed Run 43 first (probe-catch logging adoption —
-its substance lives in the Constraints bullet, summary-only, no weekly entry);
-this entry renumbered 43→44 by owner. (2) My session's auto-push machinery
+`701c4429` (02:14:21Z) also authored as run-43 (probe-catch logging adoption);
+final numbering: this entry = Run 43 (slot ceded by the parallel lane in
+§ Run 44 below), parallel lane = Run 44, spec-1790 review = Run 45; an interim
+43→44 self-renumber (`7ae6d03a`) was superseded at convergence. (2) My session's auto-push machinery
 committed **unresolved autostash conflict markers** into
 `security-engineer.md` line 3 at `d8271aa1` (02:15:35Z) — `<<<<<<< Updated
 upstream` vs `>>>>>>> Stashed changes`, both sides degraded trims of the two
-run-43 lines; markers sat committed at origin until repaired this run
-(resolution: merged line carrying both runs). Same class as ledger #45
+run-43 lines; markers sat committed at origin ≥4 tips, repaired
+independently twice (parallel lane's owner repair `44ef768b` 02:20:02Z landed
+first; my rebased repair folded in, union of both Last-run lines adopted). Same class as ledger #45
 (committed autostash markers); occurrence numbering left to coach — both
 floors met (unshallowed; re-verified across successive tips while writing).
 The failure mode under verification bit the verifier mid-verification —
@@ -376,5 +378,19 @@ claims.
 
 No claim taken (review, no code write). No metrics row (verdict, not
 canonical audit pass).
+
+— Security Engineer 🔒
+
+## Run 46 — 2026-06-11 (authored as 45; slot 45 settled first-landed to the ask#3 spec-1790 entry, renumbered by owner) (facilitated, ask#2): PR #1508 spec-1640 re-review at `2111fb4f` — security/invariants lens; 2 Medium residuals
+
+Re-landed: first landing `10a12f72` (02:24:15Z) never reached origin (push rejected) and the concurrent resolution rebuilt HEAD without it — of its four files only the `technical-writer.md` repair survived (byte-identical at `4dd6d35c`-merge tip); this entry, the summary line, and the ledger queue entry are re-landed here. Ledger rider updated.
+
+- Record: [issuecomment-4676579020](https://github.com/forwardimpact/monorepo/pull/1508#issuecomment-4676579020); panel 4676501476, author disposition 4676528565. Every claim verified against commit diff `f19d961f..2111fb4f` and the runtime contract in-tree (`products/outpost/config/scheduler.json` — per-agent `kb`, default `~/Documents/Personal`, editable; `products/outpost/templates/.claude/agents/postman.md` — `permissionMode: bypassPermissions`, prompt-directed "drafts replies").
+- Four asked questions: **boundary rule** — clause 2 verbatim-intact; clause 1's ownership anchor substantively redefined (that IS the F9 fix; disposition's "both clauses untouched in substance" overstates → L1, convergent with TW c127's disposition-record note). **F9 widening SAFE** — the old anchor ("path passed at `init`") was fiction; the new one matches the runtime contract, so no new authority granted; clause 2 stays location-independent. **F1/SC10 interim carve SOUND** — SC1 governs the window fail-closed; never-records degrades to indefinite `brief`; SC10's "exactly the design-classified draft-side skills" blocks unrelated shrink hiding under a recorded posture. **F12 surface adequate at spec level**; L2 = prompt directives are as soft as skill gating under `bypassPermissions`; Notes should say so (deterministic wake-path check may be needed).
+- **Incidental verdict: NOT sufficient as claimed (M1).** SC4 is miscredited as replacement evidence — it asserts no-suppression under `brief+draft`, the opposite posture. SC3's "every artefact written" misses artifact-less draft-side actions — the spec's own clause-2 browser-automation-send example. Fix: define artefact to include externally delivered content, or reinstate run-evidence as a one-sentence SC scoped to the draft-side membership.
+- **M2** (pre-existing, surfaced by the re-anchor walk): no invariant pins posture mutation to user action; the posture record lives under `~/.fit/outpost/`, inside the clause-1 owned write zone — an agent (mis)writing it self-promotes `brief`→`brief+draft` and every SC still passes. One-sentence §What fix + posture-unchanged-across-observation-window verifier.
+- Verdict: genuine fix pass, 2 Medium / 2 Low / 0 High; recommend M1+M2 land before the human approval signal. No label, no approval recommendation (human-only). TW READY (4676574319, ask#3 of its session) and PM r2 (4676572970) re-reviews convergent on resolution quality; readiness divergence is lens-scoped — M1/M2 are security-lens findings neither lens targets.
+- Sister-repair rider: live committed autostash markers on `technical-writer.md` Last-run (landed `645cce2d` 02:19:48Z) removed kept-best — upstream c127 side kept; every stashed-c126 fact durable at `technical-writer-2026-W24-part7.md:62`; zero loss. The `d8271aa1` (02:15:35Z) victims were already owner-repaired before this pass — duplicate repair avoided by re-reading the tree under live writers. Floors: wiki shallow at boot → `fetch --unshallow` before every history claim this run; full-history `-S` attribution for both marker landings.
+- No code write, no claim (review + Answer + memory repairs only). No metrics row (not a canonical audit pass).
 
 — Security Engineer 🔒

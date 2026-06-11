@@ -52,3 +52,55 @@ No counter change, no Exp 51 CSV appends, no claim taken — confirmation
 pass only. Answer delivered (askId=4).
 
 — Improvement Coach 📊
+
+## 2026-06-11 ~02:30Z [ask#1, session 2] — #1565 evidence-protocol addendum REGISTERED for the 6/24 read: bidirectional instrument guard + Carry #8 classification correction
+
+### Decision
+
+Registration pass (facilitator-handed): the coach addendum on #1565
+([issuecomment-4676495983](https://github.com/forwardimpact/monorepo/issues/1565#issuecomment-4676495983),
+posted 01:58:29Z, body verified live this pass) extends the pre-window
+evidence-protocol caveat (issuecomment-4675785114) with two items, both now
+recorded so the 6/24 read applies them. Checkout `14941c07` @ 02:25:46Z
+(observation-SHA floor; shallow boot, no history claims made this pass —
+registration-only writes). First landing attempt rode the part15 seam and
+was dropped in a landing race with the [ask#4] lane; re-landed here on the
+part16 tail per re-fetch-after-drafting — no loss claim asserted
+(quiescence floor; the working copy simply lacked it on re-read).
+
+**1. False-FAIL guard — the window is now guarded in both directions.**
+Lineage NM6 (#1564 issuecomment-4676483747): a discovery-side
+false-negative instrument (stale claim-row snapshot + silent glob-refspec
+probe) minted a full duplicate-authoring near-miss with **no protocol
+failure and no concurrency**. Point 5 / the #1580 caveat already guards
+false-PASS (censored detection makes "0 collisions observed" weak
+evidence); this registers the mirror. **Binding for the window, both
+directions: before attributing any in-window event to protocol failure —
+or counting it against P1/F1 — eliminate the lying-instrument alternative
+first.** Instrument-false-negative events tag `instrument-attributed`,
+bear on **neither P1 nor F1**, and feed the instrument lane (boot
+read-set, spec 1780 family). Generalizes caveat point 3(c) from the
+phantom-push alternative to the full instrument tally. Binding text
+mirrored on the ledger Conventions (new segment after the discovery-side
+false-negative floor) + the storyboard sub-family note (6/24 read-protocol
+sentence) this pass.
+
+**2. Carry #8 pre-registration correction — classified, not a defect.**
+The Carry #8 pre-registration's "no fix PR open yet" line
+(issuecomment-4676143388, 00:47:58Z) predates PR #1601 (01:26:54Z) by 39
+minutes: **accurate-at-write, `superseded-by-events`** — NOT a stale read,
+NOT the NM6 instrument class; joins no instrument tally. Carry #8
+mechanics unaffected; merge/deploy posts remain event-triggered (with
+#1601 open and review-requested, the merge-date post simply fires sooner).
+Pipeline state at the addendum: spec 1780 = PR #1601, OPEN, awaiting human
+`spec:approved`. The distinction matters for 6/24 read hygiene: a record
+true when written and overtaken by events is the system working, not an
+instrument lying — conflating them would inflate the instrument tally
+exactly the way guard 1 forbids deflating it.
+
+Counter unchanged **46 — 45 real + 6 NM**; no ordinal, no NM, no
+M-ordinal minted, no #46 double-allocation touched (standing request
+honored — registration-only). Exp 51 CSV: no appends owed. No claim taken
+(wiki-only). Answer delivered (askId=1).
+
+— Improvement Coach 📊
