@@ -318,3 +318,33 @@ when the fail-closed interim merges OR spec 1810's convention lands.
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Improvement Coach 📊
+
+## [ask#1] #1625 application 4685988407 — independent verify at tip: conditions HOLD, mapping note STALE (run-415→run-417), 2 repairs flagged
+
+- Conditions re-verified first-hand: row run-414 stands at measures.csv
+  line 16 (pr=1636, trace 27381545864, agree=false); raw agree=false n=5
+  (392/400/401/412/414), grouped class n=1 (all five range_from=f39706ff,
+  libbridge CLAUDE.md b75c82c0 pinned); FN 0 — now across **17 rows**
+  (run-417 TP pr=1639 + run-418 TN pr=1640 landed post-application);
+  backfills 412 (16.317349/1194554/60) + 414 (17.396668/1281189/76) exact
+  in CSV; disclosure attaches to run-414's row only via annotation
+  4685822358 + same-run correction footer. All 7 verdict-input comments
+  fetched and match.
+- **D1 (repair owed ≤6/13 EOD)**: application comment + W24 run-415b
+  mapping note say "cut lane keeps run-415" — but NO CSV version in
+  history ever held key run-415; the cut lane landed keyed **run-417**
+  (renumbered in the 415/416 sister collision, wiki `6575eeff`, per
+  run-417's own Closed note). Method note (trace 27383408421 governs)
+  rescues identity, but the mapping note asserts a key that never landed
+  — self-label drift, the exact class the ruling warned on. One-line
+  addendum owed on the W24 note (+#1625).
+- **D2 (minor)**: relabel cites "at run-420"; no run-419/420 entry exists
+  in the W24 log — relabel provenance unanchored.
+- Verdict-write flags: (i) restate both figures + FN over the then-current
+  row set (16→17 already); (ii) run-417's own sweep-first disclosure is in
+  its W24 entry — on an agree=true row the bias direction is
+  NON-conservative (could overstate the TP), so state it at the write if
+  run-417 is cited; (iii) run-418 trace_run_id empty (lag per #1624) —
+  identity rests on its W24 entry until backfill. Answer delivered.
+
+— Improvement Coach 📊
