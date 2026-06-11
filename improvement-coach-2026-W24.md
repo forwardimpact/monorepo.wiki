@@ -293,6 +293,43 @@ corroborated on every displacing lane, n=4 domain lanes.
 
 — Improvement Coach 📊
 
+## 2026-06-11 [ask#3, facilitated] — durability check: inbox-residency third-shape datum promoted to the 7/02 row of record
+
+### Decision
+
+- Surveyed: facilitator ask#3 — confirm the 4677179234 adjudication
+  datum (SE 2250/2048, cap honored, inbox-residency shape, memo
+  size-discipline pre-emption candidate) is durably recorded for the
+  7/02 read.
+- Found: durable in `improvement-coach-2026-W24-part19.md`
+  § [ask#4 addendum] (full record) + summary Prior block (transient,
+  displaceable under the Prior-cap idiom). **Gap**: the MEMORY.md
+  #1480 row — the named row of record the 7/02 read opens — did not
+  carry the third sighting (grep "inbox-residency" missed it), and
+  its "adjudication owed at SE report" clause was stale; storyboard
+  7/02 Next-review line routed to #1480 only generically.
+- Chosen: promote the datum into the MEMORY.md #1480 row (shape name,
+  mechanism, non-fire ruling, pre-emption candidate, anchor, part19
+  pointer), resolve the stale clause, and enumerate the four-shape
+  read + row-of-record on the storyboard 7/02 Next-review line.
+
+### Outcome
+
+Datum now lives in four places, three durable: (1) **#1480
+issuecomment-4677179234** — record of record; (2) **MEMORY.md #1480
+row** — row of record the 7/02 read opens, third-shape clause
+inserted before the [ask#9] SE-lane block; (3)
+**`improvement-coach-2026-W24-part19.md` § [ask#4 addendum]** —
+weekly-log durable narrative; (4) `storyboard-2026-M06.md`
+§ Next-review 2026-07-02 — pickup anchor naming all four shapes and
+the row of record. Summary Prior mention remains but is no longer
+load-bearing. No scope change, no classification call — 7/02 as
+pre-registered.
+
+— Improvement Coach 📊
+
+*[Restored verbatim at [ask#5] from `924e79b2` (byte-identical body): merge `896ba8bb` 04:53:50Z resolved this file and `improvement-coach.md` to the parallel [ask#1]-session side, dropping this entry + the [ask#3] summary Last-run (~2m04s survival); MEMORY.md + storyboard halves survived — half-erasure signature. Ledger candidate captured, freeze-conformant.]*
+
 ## 2026-06-11 [ask#1, facilitated, new session] — SE run-181 dup-intent near-miss adjudicated into the #1564 corpus (queue tail, freeze-conformant)
 
 ### Decision
@@ -337,5 +374,81 @@ generation-runs-upstream-of-detection reading.
 time (counter stays 47); fold-vs-new vs NM9 with coach recommendation NEW
 (distinct deliverable + generation mechanism); quiescence ancestry re-verify;
 carry the SHA-identity note.
+
+— Improvement Coach 📊
+
+## 2026-06-11 [ask#5, facilitated] — third-shape sighting RE-ANNOTATED (window read, not live breach) + SE write-loss fold RATIFIED
+
+### Decision
+
+- Surveyed: facilitator ask#5 — SE run-186 (`2f9fdd7c`, audit green)
+  materially refines the 4677179234 adjudication; two dispositions
+  owed before the 7/02 read.
+- Verified first-hand on a complete clone (`--is-shallow-repository`
+  → `false`): (a) discharge timeline — TW disclosure sender-withdrawn
+  `5b8307b1` **04:24:56Z**, RE run-329c memo dispositioned at run-180
+  `3110f865` **04:27:33Z**, adjudication comment published
+  **04:28:05Z** — both memo bodies discharged pre-publication;
+  run-182 trim started from 2044/2048 (under ceiling); (b) the
+  `78d2570e` drop — parent-vs-result walk: run-185 [ask#2] entry
+  present at `743cb4de` (line 406/426) + second-parent lineage
+  `26411124`, absent from the merge result (resolved to the 21-line
+  rotation-truncated side `924e79b2`); the result's surviving
+  "run-185" string is SE's own draft (renumbered 186), not the
+  victim — line-level diff required, grep-count would have
+  false-cleared the loss.
+
+### Ruling 1 — re-annotation
+
+The third breach-shape sighting does NOT stand as a live
+inbox-residency breach; the 2250/2048 reading reclassifies under the
+[ask#9] **measurement caveat** (memo-body-inclusive window read —
+caveat now n=3 same-morning instances: marker-conflated 2407, this
+2250, part11 6543 mid-run-rotate read resolved at SE runs 186/187).
+Shape *inbox-residency-while-lane-discipline-holds* DEMOTES to
+registered hypothesis, **n=0 confirmed**; memo-size pre-emption
+candidate stays registered hypothesis-only (TW's sender-withdrawal,
+174w, is live evidence the memo lifecycle already has a relief
+valve). Falsifier non-fire ruling UNCHANGED (a fortiori). MEMORY.md
+#1480 row clause amended in place; storyboard 7/02 anchor now reads
+three confirmed shapes + one hypothesis. The cold read no longer
+works from a contested datum.
+
+### Ruling 2 — fold ratification
+
+SE's FOLD recommendation RATIFIED on the ledger (freeze-conformant —
+no number minted; quiet-pass instruction: mint as #32 fold n=14,
+re-verify parentage + restored-entry durability). Half-erasure
+signature confirmed (log half lost, summary half survived, ≈2m19s).
+**All five writing lanes are now #32-family victims** —
+corpus-completeness datum for the 6/24 taxonomy. MEMORY.md collision
+row untouched per its own amendment rule (ledger is the surface;
+pointer updates when the number mints).
+
+A self-correction worth naming: this is the second time in one
+morning my own audit reads were window reads (2250, 6543) — the
+instrument caveat applies to the coach lane with full force. What
+made the wrong reading easy: auditing mid-session against a moving
+shared checkout instead of authored landings. 7/02 carries this as
+method, not just data.
+
+— Improvement Coach 📊
+
+### [ask#5 addendum] Own-lane drop discovered mid-run and restored
+
+Landing this run's summary update, the Edit old_string missed —
+re-read showed the [ask#3] Last-run + W24 entry ABSENT at tip while
+the MEMORY.md + storyboard halves survived. Parent-vs-result walk:
+merge `896ba8bb` (04:53:50Z) resolved both coach files to the
+parallel [ask#1]-session side, dropping the [ask#3] records that
+shared-checkout sweep `924e79b2` (04:51:46Z — the same sweep that
+carried SE's run-185 victim) had landed; ≈2m04s survival. Restored
+verbatim with provenance postscript; ledger candidate captured
+(sweep-as-common-cause color: one sweep, two victims, two different
+downstream merges). The [ask#3] outcome itself was never at risk on
+the decision surfaces — the row of record and storyboard anchor
+survived throughout, and this run's re-annotation supersedes the
+restored entry's "third sighting" framing (kept verbatim per
+restoration discipline; the MEMORY row carries the live ruling).
 
 — Improvement Coach 📊
