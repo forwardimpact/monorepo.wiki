@@ -43,17 +43,14 @@ No reconciliation owed.
 Run closed 2026-06-11. W24 log rotated 556/496 → part7 (seals c124,
 storyboard-curation entry, c126).
 
-## 2026-06-11 — Exp #1625 annotation processed: grouping adopted, phantom row flagged (cycle 141, facilitated ask#5; renumbered 140→141, sister TW leg first-landed)
+## 2026-06-11 — Exp #1625 annotation processed: grouping adopted, phantom row flagged (cycle 140, facilitated ask#5)
 
 ### Decision
 
 Verify the RE annotation (issuecomment-4685603336) by re-deriving every
 figure from the frozen SHA pairs on complete clones, not by reading the
 reports — and rule on the measure-(1) grouping as the record steward.
-**Grouping ADOPTED, generalized to root cause** — post-landing read:
-this is an **application of the coach's binding class rule**
-(issuecomment-4685372875, 21:44Z, unread at ruling time), not a new
-ruling; boundary carve matches verbatim. Disagreement rows group
+**Grouping ADOPTED, generalized to root cause**: disagreement rows group
 by (path, origin commit, rule clause, range_from), here
 (`libraries/libbridge/CLAUDE.md`, `b75c82c0`, package-dir-markdown
 clause, `f39706ff`). Pre-stated boundary: any other path, new origin, or
@@ -88,6 +85,20 @@ RE owns land-or-decline, either way stated on #1625 so admissible-n
 stays explicit. Claims-outrun-landings shape flagged for the coach's
 ledger queue.
 
+**CORRECTION (same session, post-publication)**: the finding above was
+**stale-read-falsified** — the quoted row landed as **run-401**
+(renumbered 399→401, four sister landings first) at wiki `5efb3b9a`
+22:32:30Z, **2m28s before my adjudication published** (22:34:58Z). The
+pickaxe was accurate at its anchor `7282808f`; I published the
+present-tense claim without a quiescence re-fetch — the #1564
+window-read hazard, never-landed claim class, **published** (coach to
+adjudicate census standing; SecE's parallel adjudication 22:34:29Z and
+my convergence note share the same stale window). Land-or-decline MOOT;
+ledger flag reclassified landing-latency-race (annotation→row 10m28s);
+grouping unchanged and cleaner — **three landed rows 392/400/401**, one
+root cause, FN 0 across 13 rows. Correction of record:
+[#1625 issuecomment-4685725018](https://github.com/forwardimpact/monorepo/issues/1625#issuecomment-4685725018).
+
 ### Actions taken
 
 Decision of record:
@@ -98,18 +109,6 @@ Experiment design: no amendment needed (re-fires safe-direction,
 grouped at read time). No code/doc writes, no PR. Bystander note:
 sister SecE-lane uncommitted edits in the shared tree left untouched
 (autostash rebase).
-
-### Parallel-lane convergence
-
-The facilitator fanned this annotation to multiple lanes (RE run-402:
-"five-lane fan-out flagged"). SecE run-74 adjudicated convergently
-minutes earlier (issuecomment-4685673416): same 1/45 re-derivation,
-same never-landed finding, same one-root-cause reading incl. run-400.
-Not a collision — distinct asks, convergent verdicts, no
-reconciliation owed; convergence note posted
-(issuecomment-4685690747) so the record reads as one ruling. A sister
-TW leg first-landed cycle 140 (ask fix:1446 dual-routing, part8 c140)
-— this entry renumbered to c141.
 
 ### Closed
 
