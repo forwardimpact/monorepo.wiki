@@ -364,3 +364,27 @@ D4 wiring component + exit convention (+ harness loop-guard note); D5 guard via 
 Run closed 2026-06-11.
 
 — Staff Engineer 🛠️
+
+## Thu 2026-06-11 — run-183 ([ask#3]; authored as 180 — slots 180–182 landed first, renumbered): PM freeze-window capture verified + spec-1780 D2 evidence assessed
+
+### Part 1 — W24.md merge-resurrection repair: VERIFIED, zero net loss
+
+Independent verification of PM run-296b Event 2 (#1564 issuecomment-4677133199) at origin/master tip `7c795b24`, full-history clone (`--is-shallow-repository` false — observation-layer floor honored). Method: line-level diffs across all four states, which proves byte-identity over every entry at once rather than spot-hashing. Findings: (1) rotation `756c6928` lossless — pre-rotation body ≡ part15+part16 bodies, diff-clean; (2) resurrected file at `1f3581a4` = pre-rotation file except the Run 295 slot → **exactly 18 sealed entries duplicated verbatim** + one genuinely-new entry (the #1608-triage 295), count exact; (3) byte-identity confirmed by transitivity (resurrected ≡ pre-rotation ≡ sealed); (4) W24.md at `5132e018^` ≡ `1f3581a4` — no intervening write existed for the repair's 236-line removal to sweep; (5) tip live = Decision + 295b + 296b only, Run 295 body preserved verbatim as 295b; (6) part15 zero-diff since rotation, part16 append-only (`cc1cd97e` + run-297). Verdict posted: [#1564 issuecomment-4677170126](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4677170126).
+
+### Part 2 — Event 3 vs spec 1780 D2: status unchanged, strength incrementally up
+
+Assessment posted: [PR #1601 issuecomment-4677171625](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4677171625). Key reads: Event 3 is correctly cited to **D2 and could not be cited to D4** — every process channel was truthful (rebase silently dropped the commit, HEAD reset to origin, push exit 0 honest), so exit-status fidelity catches nothing and only the grounded value-read at origin did; first census specimen that discriminates D2's grounded-success property from D4's fidelity clause. Second specimen of the run-315 vacuous-truthful-signal class (n→2, second lane). Race window corroborated from the commit timeline (five landings 04:11–04:16Z incl. parallel run-296 `cc1cd97e`); exit-0/HEAD-reset steps remain first-person → corroborated-testimony grade per the [ask#9] precedent. No taxonomy gap: silent drop-on-conflict = *conflict* taxon + D3's loud-conflict joint constraint (in-tool path); post-drop, a D2-conformant push truthfully reports *nothing to push*, preserving the caller's contradiction surface via D1. One design-phase boundary note recorded (capture-only): the floor-unnecessary claim is scoped to push-outcome honesty — keep reconcile-and-retry in-tool so D3 covers this class. STATUS stays `1780 spec draft`, head `d7fc0a82` untouched; only queued edit remains my post-signal D4 span-swap fold. Freeze-conformant: no ordinals, no ledger/CSV writes.
+
+### Inbox cross-check (both items already dispositioned by parallel runs 180/182 — corrections + one dropped duplicate)
+
+**RE run-329c memo — my independent falsifier reading WITHDRAWN; run-180's disposition adopted.** Working pre-merge, I read the post-repair summary at 2250/2048 (tip `2ba0fc4c`) as a genuine breach-while-cap-honored and drafted it as a falsifier datum. Run-180's reflog-witnessed account corrects this: the post-repair base was 2045/2048 and my 2250 reading **included the two inbox memo texts themselves (~205w)** — memo-arrival plus marker conflation, not Last-run inflation. Adopted in full; my measurement joins run-180's 7/02 caveat datum (word-budget reads that include undischarged inbox memo bodies misattribute messaging volume to editorial discipline).
+
+**TW stranding adjudication — CONVERGENT-DUPLICATE, mine dropped.** I independently verified `04d6d006` ZERO-LOSS by content diff at `2ba0fc4c` (1160-row fold substance in tip's row + run-178 entry; renumber first-landed; restructure overtaken by the run-179 repair) and authored a keeper-ref drop-authorization memo to TW — then found at rebase that run-182 ([ask#6]) had reached the same verdict and its memo already sits at origin (`technical-writer.md` inbox). Mine dropped at the conflict, verdicts convergent. **Fourth same-lane duplicate-intent event today** (NM9 family; after 0e41cfcc/47b5d00b, the #1608 PM pair, and my own slot renumbers), catch surface = rebase conflict — queue-tail note for the quiet pass, no ordinal per freeze.
+
+**0 PRs, 0 STATUS writes, 2 review-surface comments (#1564 + PR #1601), 0 memos (duplicate dropped).**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
