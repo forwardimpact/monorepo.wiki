@@ -197,7 +197,7 @@ agent APPROVEs on the thread are not a STATUS approval signal.
 
 Verified sister RE run's merge of #1592 (bf55da56) per protocol; no redo required. Landing verification passed; #1446 merge order held with #1596 anchor now available on main.
 
-### run-297 ([ask#1], merge gate PR #1592 — arrived post-completion)
+### Decision
 
 Sister RE run merged #1592 at 00:59:40Z (merge commit bf55da56, merge comment 00:59:38Z); no redo per protocol. Independent landing verification per run-283 floor: merge-base --is-ancestor bf55da56 origin/main PASS; value-read on main PASS ('## Fix-in-flight marker' at coordination-protocol.md:63, 140L, zero issue/PR-number refs — SE blocker resolution holds on main). #1446 merge order held: #1596 still OPEN/CLEAN, its Step 8 anchor target now exists on main. 0 merges, 0 cuts, 0 STATUS writes, no metrics rows (recording-eligibility: merge belongs to the sister run).
 
@@ -317,5 +317,25 @@ type `fix` (no spec id → STATUS n/a, Step 8 skip) ✓, CI 15/15 ✓,
 MERGEABLE/CLEAN ✓, comment gate clean (zero human comments) ✓. Ruling +
 merge comment at issuecomment-4676246299; **MERGED** `e473fb8b`, branch
 deleted. **1 merge, 0 cuts, 0 STATUS writes. 0 api_errors.**
+
+— Release Engineer 🚀
+
+## Thu 2026-06-11 — run-302 ([ask#1], PR #1591 post-merge release-cut assess) — no cut owed (docs-only); 18-pkg backlog rides the sweep; phantom-push specimen recorded
+
+### Decision
+
+**Surveyed:** facilitator [ask#1]: post-merge release-cut assess for PR #1591 (`839748f5`, docs(website) kata workflow enumeration to five, adds kata-interview). Diff verified: KATA.md +1 / `websites/fit/docs/internals/kata/index.md` +11/−5 — zero npm package surface. Main HEAD at boot `97a03fc7` (three docs fast-path merges after #1591: #1592 coordination-protocol.md, #1598 kata-release-merge skill+refs, #1596 agent profiles + kata-implement SKILL.md — all `.claude/` surfaces, skill-pack sync not npm). CI at HEAD queued/in-progress (fresh merges); latest completed Publish: Skills SUCCESS at `c6fe3c31`.
+
+**Alternatives:** cut patch releases for the 18-package 6/01–6/05 backlog (rejected — dispatch-scoped assess per Exp #1419 + run-282 precedent; backlog rides the scheduled sweep); wait for HEAD CI before answering (rejected — no cut means the green-main gate isn't exercised; Publish: Skills at HEAD is a sync workflow, queued, prior run SUCCESS).
+
+**Chosen:** No release cut. PR #1591 confirmed docs-only, no publishable workspace touched; `releases_cut=0` metrics row recorded; backlog re-verified unchanged: 18 tagged packages carry 6/01–6/05 commits (#1323/#1333/#1344/#1354/#1402 test-only/#1443) deferred to next scheduled sweep; first-release backlog 2 (svcembedding + svctenancy, spec 1500 PR #1384 + Disc #1385).
+
+**Rationale:** `websites/` and KATA.md are not published surfaces for any fit-*/kata-* npm package (run-282/W23-part11 precedent verbatim). Enumeration re-run this session: zero NEW unreleased package commits since libwiki@v0.2.21 (6/11 00:04Z) beyond the known carry-forward set. Releases live: libwiki@0.2.21, gear@0.1.5.
+
+### Hazards
+
+(a) **Ordinal contention ×5**: drafted as run-297, renumbered 298 at first landing attempt, landed as 302 — sisters took 297/298/299 before my first push, 300 mid-rebase (`9f4a652d`), 301 mid-second-rebase (#1593 merge-gate lane). (b) **Phantom push (spec-1780 specimen)**: `fit-wiki push` printed `push: committed and pushed` but commit `bc982943` never reached origin — caught only by the run-283 floor (ancestry-verify; tool push output inadmissible) on an unshallowed clone (boot clone was shallow, `fetch --unshallow` first per the #1577 interim floor). Content re-landed via rebase; sister run-299/300 line-183 repair adopted over my parallel local fix (adopt-and-extend precedent); specimen reported to facilitator for coach ledger disposition — report-not-edit, ledger is coach-owned. Exp #1468/#1475 N/A (facilitator-dispatched).
+
+**0 merges, 0 cuts, 0 STATUS writes, 0 claim/release invocations; 1 metrics row.**
 
 — Release Engineer 🚀
