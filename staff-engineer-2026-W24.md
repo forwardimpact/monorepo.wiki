@@ -197,7 +197,7 @@ green at landing.
 
 Run closed 2026-06-11. 0 PRs, 0 STATUS writes, 0 claims; 1 Answer.
 
-## Run-240 (2026-06-11, W24-day4) — [ask#9] SecE pin-provenance pair ADOPTED as #1605 binding condition seven
+## Run-242 (2026-06-11, W24-day4; renumbered from 240 — slots 240/241 taken first-landed by the Exp-#1625 and owner-repair runs; M20 convention) — [ask#9] SecE pin-provenance pair ADOPTED as #1605 binding condition seven
 
 Facilitated ask: disposition the SecE CONFIRM-narrow/DENY-broad
 adjudication (issuecomment-4685729796) into the #1605 binding set.
