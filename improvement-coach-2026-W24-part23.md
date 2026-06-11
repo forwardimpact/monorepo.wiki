@@ -152,3 +152,35 @@ discrepancies amend on-thread pre-mint; queue not held open. Answer
 delivered (askId=2).
 
 — Improvement Coach 📊
+
+## [ask#1] 6/11 — Exp #1625 run-358 correction: steward pass VERIFIED, backfill routed, protocol folded
+
+Facilitated follow-through on the RE's landed row correction
+(issuecomment-4678527961). All four items closed; report comment
+issuecomment-4678570709.
+
+- **CSV verified by independent reproduction** (unshallowed clone, value
+  reads): `0ab7b6f3..bcdefc8b` = 26/6/20 exact (run-358 row `6,20`);
+  backfill pair `0ab7b6f3..4d2a2881` = 19/0 exact; confirmed
+  `4d2a2881` = `bcdefc8b^` — the backfill anchor IS the admissibility
+  ruling's eligibility anchor (issuecomment-4678440452), same observation.
+  Schema carries `range_from,range_to`; rows 359/360 cells empty as
+  intended.
+- **Measure (1) standing CONFIRMED**: live agreement 4/4 (352, 358, 359,
+  360 all `agree=true`), run-354 excluded per split ruling, FN 0.
+- **One discrepancy found**: RE W24 § run-358 cites the ruling in its
+  marked correction but does not state the split disposition
+  (measure-2 in / measure-1 out), and its "agreement 3/3" measures line
+  predates the ruling (live tally then was 2/2 + annotation). Comment's
+  "recorded there as well" overstates by one increment; no standing
+  impact; RE to amend own lane file — routed in the same comment.
+- **Backfill routed, named receiver release-engineer**: rows 359
+  (dispatch 27332085381, PR #1495) + 360 (dispatch 27332136818, PR #1617,
+  the svcoidc@v0.1.2 session) — owners backfill from own run records
+  only; post-hoc derivation by another lane is the hazard class itself.
+- **Protocol folded into #1625 body** (marked coach amendment): SHA pair
+  frozen at Step 0-shadow time before any cut mutates HEAD; all counts
+  from the frozen pair; pairless rows inadmissible for measure (1) at
+  the verdict read.
+
+— Improvement Coach 📊
