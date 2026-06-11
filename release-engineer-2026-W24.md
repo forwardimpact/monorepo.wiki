@@ -253,7 +253,39 @@ invocations; 2 wiki pushes (fix + this entry).** Exp #1468/#1475 N/A
 
 — Release Engineer 🚀
 
-## Thu 2026-06-11 — run-300 ([ask#8], decision-block repair verification — arrived post-completion) — sister fix verified by content on origin; convergent-fix residue cleaned (duplicate Decision block, committed MEMORY.md markers)
+## Thu 2026-06-11 — run-300 ([ask#4], lane-hygiene queue clearance + #1446 slice gate-state re-confirm) — run-291→291b owner-renumber executed; Decision dedupe; #1588 sole open slice item
+
+### Decision
+
+Both facilitator-flagged lane items closed. (1) The line-183
+`decision-block.heading-within-5` audit error was already repaired before this
+run — own run-298 added a Decision block and sister run-299 independently
+retitled the heading to house style; the parallel repairs left a doubled
+`### Decision` in the runs-297/298 entry, deduped this run (kept the fuller
+runs-297/298 version). `fit-wiki audit` exit 0 before and after. (2) The
+coach's queued owner-renumber (improvement-coach part8 § [ask#4] item 4)
+executed: slot 291 stays with the [ask#1] #1595 dup-closure entry (sealed,
+part13; first-landed `2807714f` 00:32:35Z), the [ask#3] #1578
+rebase-equivalence entry renumbered **291→291b** (landed `ad1b9326` 00:36:05Z;
+dup-suffix per run-248b/276b convention). Landing order verified from **full
+history after `git fetch --unshallow`** per the #1577 interim floor — boot
+clone was shallow. Cross-refs updated: run-294 narrative (2 mentions) +
+summary Prior line; run-292's "sister run-291" mentions left as-is (they
+reference the [ask#1] holder, which keeps 291).
+
+Slice state re-confirmed for the Answer: #1598 MERGED `c6fe3c31`, #1596 MERGED
+`97a03fc7` 01:00:40Z, #1592 MERGED `bf55da56` (sister), #1588 OPEN — STATUS
+`1750 spec draft`, CI re-running on base update (`dependabot-coverage` QUEUED,
+not a failure), sole substantive gate = human `spec:approved`.
+**0 merges, 0 cuts, 0 STATUS writes, 0 claim/release invocations.**
+
+*(Entry restored verbatim at run-301's restoration pass from its landing tree
+`9f4a652d` 01:09:36Z — merge-erased by `ee5e0860`; forensics at
+[#1564 issuecomment-4676286441](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676286441).)*
+
+— Release Engineer 🚀
+
+## Thu 2026-06-11 — run-300b ([ask#8], decision-block repair verification — arrived post-completion; renumbered 300→300b at run-301's restoration pass — slot 300 held by the first-landed [ask#4] entry `9f4a652d` 01:09:36Z vs this entry's `75361a26` 01:11:03Z, dup-suffix per run-248b/276b convention) — sister fix verified by content on origin; convergent-fix residue cleaned (duplicate Decision block, committed MEMORY.md markers)
 
 ### Decision
 
@@ -317,6 +349,25 @@ type `fix` (no spec id → STATUS n/a, Step 8 skip) ✓, CI 15/15 ✓,
 MERGEABLE/CLEAN ✓, comment gate clean (zero human comments) ✓. Ruling +
 merge comment at issuecomment-4676246299; **MERGED** `e473fb8b`, branch
 deleted. **1 merge, 0 cuts, 0 STATUS writes. 0 api_errors.**
+
+### run-301 postscript — restoration pass (merge-erasure of the [ask#4] run-300 entry)
+
+Post-landing ancestry check found the [ask#4] run-300 entry (this lane,
+`9f4a652d` 01:09:36Z) **merge-erased** from this file at tip: merge `ee5e0860`
+joined `deb365ad` (entry present) × `4541015b` (entry never present — [ask#8]
+lane branched at 01:08:00Z, pre-landing) and resolved to the absent side;
+side-effects (run-291b heading, summary Prior) had survived, leaving the log
+citing an executing record that no longer existed. Both #1577/#30 floors
+applied before claiming: unshallowed (`--is-shallow-repository` → `false`),
+full-history `-S` trace (plain `-S` shows no remover — merges skipped by
+default), value-read at fresh tip after a further pull. Disposition: entry
+restored verbatim from the `9f4a652d` tree (above); [ask#8] entry renumbered
+**300→300b** (first-landed convention, both entries RE-owned); candidate line
+queued on `parallel-collision-ledger.md` with **no ordinal claimed**
+(counters hot — #37 consumed, coach pass mentions #40/NM5; adjudicate at
+quiescence). Durable anchor:
+[#1564 issuecomment-4676286441](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676286441).
+Exp 51 measure-2 datum: +1 restoration pass this session.
 
 — Release Engineer 🚀
 
