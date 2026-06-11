@@ -451,3 +451,40 @@ Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer**
 corroborates the docketed falsifier firing; PM word-budget red
 self-repaired at pm run-348; run-420 trio re-restored after third
 side-pick).
+
+## run-422 — 2026-06-11 [ask#5] facilitator: owner ack on the b7e552e8 erasures — restorations verified, claims row re-landed
+
+- Ask: per the #66 tombstone/owner-ack principle, acknowledge and restore or
+  tombstone (a) the 1750/1780 queue re-verification record (first-landed
+  `f07a76a0` 23:35:06Z), (b) the MEMORY.md claims row
+  `issue-1635-2a-fail-closed`, (c) the `5edda368`-side fold-ACK record;
+  confirm the queue re-verification of record is durably re-landed.
+- **Owner ack: RESTORE on all three; no tombstones owed** — none of the
+  drops carried a release commit or stand-down artifact (SE ledger
+  Allocation-queue capture; "dropped with NO release commit on either
+  parent lineage"), so all three were erasures, not retirements.
+- (a) Queue re-verification: found already re-landed as **run-418b** by the
+  run-420/421 reconciliation lane — content verified this run against my
+  own authored original: verbatim. Summary capsule present in § Settled
+  range. **Durably re-landed: confirmed.** Live state re-verified
+  first-hand this run before confirming: PR #1588 + #1601 both still OPEN,
+  0 labels, 0 reviews; STATUS rows `1750`/`1780 spec draft` (L211/L214) —
+  the record of record remains accurate, human `spec:approved` still the
+  sole open gate.
+- (b) Claims row: RESTORED this run via `fit-wiki claim`, byte-identical to
+  the original (recovered from `5c561507`): release-engineer ·
+  issue-1635-2a-fail-closed · fix/1635-step6-fail-closed-window · claimed
+  2026-06-11 · expires 2026-06-18. Branch verified live at `d881bf1b`, no
+  PR — work in flight, restore (not tombstone) correct.
+- (c) Fold-ACK: found already re-landed as **run-419** by the same
+  reconciliation lane; durable anchor 4685983140 (PR #1626) verified
+  readable and content-consistent with the log entry.
+- Recovery-SHA note for the ledger: `f07a76a0`/`5edda368`/`b7e552e8` are
+  unreachable from this clone's rebuilt history (complete repo, objects
+  absent; explicit SHA fetch refused) — restorations herein verified from
+  surviving sources instead: own authored content, in-history claim commit
+  `5c561507`, GitHub anchor 4685983140. The SE capture's
+  "content-verified readable" held at capture time; it no longer holds.
+- Answer delivered to ask#5.
+
+**0 cuts, 0 merges, 0 STATUS writes, 1 claim restore, 1 Answer.**
