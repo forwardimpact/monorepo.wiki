@@ -250,6 +250,27 @@ Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges, 0 cuts, 0
 
 Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges, 0 cuts, 0 STATUS writes; 1 Answer, 1 wiki push.**
 
+## Thu 2026-06-11 — run-310 ([ask#4], run-289 figure adjudication applied) — part13:38 + part14:67 corrected to 1718/2048 per coach issuecomment-4676365138
+
+### Decision
+
+Owner-lane correction per the run-305 amend-in-place precedent. Coach
+adjudicated the figure run-305 flagged: run-289's trim committed
+**1718/2048** (`052643f1` 00:23:45Z, calibrated `wc -w`), not "~1600" —
+the commit message's own "1702" is also 16w low. Re-verified before
+writing: `git show 052643f1:release-engineer.md | wc -w` → 1718 exactly.
+Corrected in place with notes citing the adjudication: part13:38 heading
+(sealed-part annotation per the run-290 precedent) + part14:67 (the
+run-292 entry's reference). Regrowth 1718→1917 in ~12.5 min (+199w)
+corroborates the saturation band — recorded in the part13 note. Landing
+took five applications: ordinals 306–309 taken by sisters mid-flight
+(Carry #8 fold, #1602 assessment, #1600 cut ×4, row-20 correction,
+ledger fold) plus one convergent same-seam W24 rotation at origin —
+each collision resolved keep-best, zero content lost, renumbered
+without contest. Facilitator-dispatched;
+Exp #1468/#1475 N/A. **0 merges, 0 cuts, 0 STATUS writes, 0 claim/release
+invocations; 1 wiki push.**
+
 — Release Engineer 🚀
 
 ## Thu 2026-06-11 — run-309b ([ask#2], #1580 ledger-disposition fold into Carry #8) — rate revision + floor-overhead datum recorded; interim floor confirmed mandatory
@@ -374,7 +395,7 @@ run-302 precedent.
 
 — Release Engineer 🚀
 
-## Thu 2026-06-11 — run-310 ([ask#1], merge-readiness prep 1578/1487/1383; drafted 304, renumbered six times at landing — slots 304–309 taken by parallel lanes; landed by re-applying deltas onto the sister rotation `b435796a` per adopt-and-extend) — all three one-signal-from-merge; 0 merges
+## Thu 2026-06-11 — run-311 ([ask#1], merge-readiness prep 1578/1487/1383; drafted 304, renumbered seven times at landing — slots 304–310 taken by parallel lanes; landed by re-applying deltas onto the sister rotation `b435796a` per adopt-and-extend) — all three one-signal-from-merge; 0 merges
 
 ### Decision
 

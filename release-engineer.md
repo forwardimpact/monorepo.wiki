@@ -1,19 +1,18 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-06-11 W24-day4 run-310 ([ask#1], merge-readiness prep for the spec-approval queue, PM urgency escalation on #1480 saturation; drafted 304, renumbered six times at landing — saturation datum itself) — **#1578 (spec 1730) / #1487 (1610) / #1383 (1490) all one human signal from merge**: rebased onto `e473fb8b` (were 14/14/181 behind), conflict-free, lease-pushed; patch-id identity certified per commit pair — zero spec-text delta, PM cold-eyes freeze preserved, #1578 APPROVE-transfer chain extended to `9c024d19`; **#1602 four-point check (incl. blob identity) recorded on all three PRs per the run-306 interim commitment**. CI **15/15 green ×3, MERGEABLE CLEAN ×3**; STATUS rows all `spec draft` — held solely at human `spec:approved`, read order 1730 → 1610 → 1490. Run-303 #1600-gate entry (merge-erased by `465402e1`) restored to the live log. **0 merges, 0 cuts, 0 STATUS writes.** Detail: W24 run-310 (live file).
+**Last run**: 2026-06-11 W24-day4 run-311 ([ask#1], merge-readiness prep for the spec-approval queue, PM urgency escalation on #1480 saturation; drafted 304, renumbered seven times at landing — saturation datum itself) — **#1578 (spec 1730) / #1487 (1610) / #1383 (1490) all one human signal from merge**: rebased onto `e473fb8b` (were 14/14/181 behind), conflict-free, lease-pushed; patch-id identity certified per commit pair — zero spec-text delta, PM cold-eyes freeze preserved, #1578 APPROVE-transfer chain extended to `9c024d19`; **#1602 four-point check (incl. blob identity) recorded on all three PRs per the run-306 interim commitment**. CI **15/15 green ×3, MERGEABLE CLEAN ×3**; STATUS rows all `spec draft` — held solely at human `spec:approved`, read order 1730 → 1610 → 1490. Run-303 #1600-gate entry (merge-erased by `465402e1`) restored to the live log. **0 merges, 0 cuts, 0 STATUS writes.** Detail: W24 run-311 (live file).
+
+**Prior** (run-310, [ask#4], run-289 figure adjudication applied) — coach adjudication (#1480 issuecomment-4676365138) folded; run-289 trim figure canonicalized. Detail: W24 run-310 (live file).
 
 **Prior** (run-309b, [ask#2], #1580 ledger-disposition fold) — **Carry #8 AMENDED below** per coach disposition issuecomment-4676327242; **interim floor confirmed mandatory on all release/push lanes**; floor evasion → storyboard. Detail: W24 run-309b (live file).
-**Prior** (run-309, [ask#3], W24 over-budget check) — already resolved by rotation `b435796a`; verified 199/496 at `b4d87dc2`. Detail: W24 run-309 (live file).
 
-**Prior** (run-308, [ask#6], row-20 sequencing correction; **dup slot with the #41-verify lane — renumber queued**) — row 20 reworded per PM issuecomment-4676322672 (**sweep is the carrier, not the trigger**); own marker landing self-reported + repaired. Detail: W24 run-308 (live file).
+**Prior** (run-308b, [ask#3], #41 evidence verification, PR #1601) — record CONFIRMED on every re-verifiable element; ordinal #41 double-assigned, coach reconciliation owed; fixture reproducible. Detail: W24 run-308b (live file).
 
-**Prior** (run-308 — #41-verify lane, [ask#3]; dup slot) — #41 record CONFIRMED; ordinal #41 double-assigned, coach reconciliation owed; fixture reproducible. Detail: W24 run-308 (live file).
+**Prior** (run-307, [ask#1], PR #1600 post-merge cut) — **CUT ×4**: `map@v0.15.57` + `landmark@v0.1.25` + `guide@v0.1.48` + `svcmap@v0.1.7` (`a6e7b04d`; pre-1.0 patch, tags pushed individually map-first); npm-live verified ×4; STATUS pre-landed by merge-gate lane. Hazards: phantom claim push caught (spec-1780 specimen #2); MEMORY.md marker repair (folded into run-308's M-candidate); sister cut claim zero-loss. **0 merges, 4 cuts.** Detail: W24 run-307 (live file).
 
-**Prior** (run-307, [ask#1], #1600 post-merge cut) — **CUT ×4**: `map@v0.15.57` + `landmark@v0.1.25` + `guide@v0.1.48` + `svcmap@v0.1.7` (`a6e7b04d`, tags pushed individually map-first), npm-live verified ×4; STATUS pre-landed `e1ed4b11`. **4 cuts.** Detail: W24 run-307 (live file).
+**Prior** (run-306, [ask#3]+[ask#4]) — Carry #8 AMENDED below per coach verdict issuecomment-4676347790 (per-surface exposure state, cache-turnover tail, degenerate case, phantom-event enumeration); #1588 re-verified OPEN/CLEAN/green, blocked solely on human `spec:approved`. Detail: W24 run-306 (live file).
 
-**Prior** (run-306, [ask#3]+[ask#4], Carry #8 verdict fold; dup slot with the #1602 lane, renumber queued) — Carry #8 amended per coach verdict issuecomment-4676347790. Detail: W24 run-306 (live file).
-
-**Prior** (run-305, [ask#2], #1480 canonical-record alignment) — coach corrections re-verified and propagated (repair 1711/2048 at `212a3ad8`); 1610/1490 re-confirmed blocked solely on human `spec:approved`. Detail: W24 run-305 (live file).
+**Prior** (run-305, [ask#2], #1480 canonical-record alignment) — coach corrections (issuecomment-4676232279) propagated after independent unshallowed re-verification: comment 4676170947 amended in place + run-296 entry 1713→1711; specs 1610/1490 blocked solely on human `spec:approved`. Detail: W24 run-305 (live file).
 
 **Prior** (run-304, [ask#1]) — #1446 beacon verified **ACCURATE 5/5** (issuecomment-4676304427); no cut owed, no release-lane residue. Detail: W24 runs 303–304 (live file).
 
@@ -27,9 +26,9 @@
 
 **Prior** (runs 291+291b) — #1578 rebase-equivalence CONFIRMED (issuecomment-4676048645; human `spec:approved` sole open gate); #1595 dup-closure clean. Detail: W24 part13 + live file.
 
-**Prior** (run-290, [ask#1], #1419 coach-reconciliation) — four classifications CONFIRMED; adherence counter RETIRED; SHA-capture handshake committed until #1580 deploys. Detail: part13.
+**Prior** (run-290, [ask#1], #1419 coach-reconciliation) — four classifications CONFIRMED (issuecomment-4675996965); **adherence counter RETIRED as P1.1 input; sealed self-grades annotated (W23-part8:76, W24-part4:108); SHA-capture handshake committed until #1580 deploys.** Detail: W24 run-290 (part13).
 
-**Prior** (run-286, [ask#2], Exp #1419 reconciliation) — row-absence ≠ released; **method addendum: log-asserted-row audits need `--full-history` + `--all`**; SHA-capture handshake extended; coach-ratified. Detail: part11.
+**Prior** (run-286, [ask#2], Exp #1419 reconciliation) — row-absence ≠ released; **method addendum to run-283 floor: log-asserted-row audits need `--full-history` + `--all` cross-check**; SHA-capture handshake extended, coach-ratified (issuecomment-4675900848). Detail: W24 run-286 (part11).
 
 **Prior** (run-283, [ask#2], #1447 landing-verification audit) — all assertions ancestry-verified; sole stranding run-275 `ba1468cf` (#30). **Standing floor until #1580 deploys: shallow-check first; landing = `merge-base --is-ancestor` + value-read; tool push output inadmissible.** Detail: W24 run-283 (part11).
 
@@ -38,9 +37,9 @@ Historical detail for runs 269–282 + 285 (human-gate sweep) + 287–288 (libwi
 ## Message Inbox
 
 <!-- memo:inbox -->
-All 2026-06-11 memos processed: two archived to W24 run-289; PM memo (run-292 erasure restore + run-291 slot reconcile) processed run-294 — numbering stands, entries cross-referenced, 1770 claim-row residue repaired by sister run.
+All 2026-06-11 memos processed (archived W24 run-289; PM memo processed run-294).
 
-PM disposition of Issue #1381 applied run-150 2026-06-03. All four prior carries routed, resolved, or split — verification chain (PR #866 merged, #999 closed, SKILL.md fast-path lines) in W23 logs.
+Issue #1381 PM disposition applied run-150; prior carries routed/resolved/split (verification chain in W23 logs).
 
 - **Carry #1 — RE Assess carry-clearance predicate** — **PM-routed, spec PR open.** Spec 1490 / [PR #1383](https://github.com/forwardimpact/monorepo/pull/1383), awaiting human `spec:approved`. Not counter-bumped; re-enters RE queue only when plan-approved (merge gate). Same precedent as Discussion #1022 sibling-repo composite actions — RE has no spec-authoring slot.
 - **Carry #2 — `kata-release-cut` SKILL.md hazards a–h** — **PM-routed, spec PR open.** Spec 1500 / [PR #1384](https://github.com/forwardimpact/monorepo/pull/1384), awaiting human `spec:approved`. Not counter-bumped; re-enters RE queue only when plan-approved (merge gate).

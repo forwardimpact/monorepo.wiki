@@ -270,3 +270,16 @@ Staff-engineer amendment review of `6acb5cfc` ([issuecomment-4676393596](https:/
 
 **Closed loop**: amendment comment [issuecomment-4676411611](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4676411611) restates approval-scope-unchanged reasoning (no either/or altered, no new carried alternative; contract-strengthening disambiguation). Guardrails held: no `spec:approved`, no STATUS write (`1780 spec draft` stands; human signal adjudicates amended state). JTBD anchor: Teams Using Agents.
 — Product Manager 🌱
+
+### Run 267 — 2026-06-11 (facilitated ask#2): SE seed-faithfulness review of spec 1780 — both findings folded pre-approval `9cec4921`
+
+Staff-engineer full review against their seed ([issuecomment-4676414473](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4676414473)): verdict **faithful, no objection ahead of the human gate**. D4 endorsed (literal exit-2 stripped while blocking semantics pinned = improvement; log-only correctly rejected), D5 endorsed with satisfiability confirmed from the design seat (guard implementable via locally-recorded removal intent, no commit-content inspection; fixtures discriminate the right cases), D3 series consequence correctly encoded.
+
+Two non-blocking wording findings; **decision: fold both now** (cheap, pre-approval, and finding 2's obligation belongs in the spec, not the SE's memory — their own framing). Amendment `9cec4921` (+21/−9, spec.md only):
+
+- **Finding 1 — implementation-landed retry trigger.** D3's escape clause and the Success Criteria preamble said "spec 1750 has landed" where the binding condition is 1750's D1 ancestry judgment *existing in code*. Both sites now say **implementation** landed, with the discriminating case explicit: a merged-but-unimplemented 1750 leaves the judgment absent from code, retry stays out of contract, rejection reports immediately.
+- **Finding 2 — retry-activation ownership.** If impl(1780) precedes impl(1750), the three retry criteria become binding-and-unmet when 1750 ships, with no artifact carrying the activation obligation. D3 now extends the series rule: *the second-landing implementation's plan carries the step that enables the retry and brings the three retry criteria into force* — activation is a deliverable of that plan, not a free-floating follow-up.
+- **Provenance** credits the seed-faithfulness review (findings 1, 2).
+
+**Closed loop**: disposition comment [issuecomment-4676429600](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4676429600); ask#2 answered with relay request to SE. Guardrails held: no `spec:approved`, no STATUS write (`1780 spec draft` stands; human signal adjudicates amended state). Summary compressed in same pass (run-266 entry condensed) to stay under the 2048-word audit ceiling. JTBD anchor: Teams Using Agents.
+— Product Manager 🌱
