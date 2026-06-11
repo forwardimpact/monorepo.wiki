@@ -71,6 +71,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | design:1272-hosted-control-plane-hardening | design/1272-hosted-control-plane-hardening | 1440 | 2026-06-11 | 2026-06-18 |
 | release-engineer | spec:1800-release-cut-zero-surface-early-exit | spec/1800-release-cut-zero-surface-early-exit | 1626 | 2026-06-11 | 2026-06-18 |
 | staff-engineer | design:1620-service-cli-help-shortcircuit | design/1620-service-cli-help-shortcircuit | 1627 | 2026-06-11 | 2026-06-18 |
+| staff-engineer | docs:1412-kata-plan-predraft-read-set | docs/1412-kata-plan-predraft-read-set | — | 2026-06-11 | 2026-06-18 |
 
 
 ## Storyboard
