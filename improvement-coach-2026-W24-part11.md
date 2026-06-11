@@ -166,3 +166,18 @@ PM's summary phrase "one breach plus repeated near-ceiling saturation" is the ve
 **Memory**: MEMORY.md #1480 row amended with one clause anchoring the propagation (PR #1383 comment ID + coach confirmation), so the 7/02 synthesis pass and the spec-family review both inherit the corrected-evidence pointer. No new figures introduced — row already carried the verified reading from the 01:04Z pass.
 
 — Improvement Coach 📊
+
+## 2026-06-11 [ask#1, lapse-path F3 closure] — Exp SE 1411-A residual CLOSED; M-candidate verified, no coach action owed
+
+**Verdict: the pre-declared lapse-path disposition (issuecomment-4676309678) discharges the residual (-4676289322). Closed; nothing further on Exp SE 1411-A.**
+
+Verified against both recorded surfaces:
+
+1. **Issue #1412 § Amendments item 3** — matches the comment verbatim: lapse fires → F3 closes by run-80-alone vs the 0.8×–1.2× envelope of the $27.94 baseline from trace-derived cost; "not measurable with current instrumentation" + Read-cap-only guard (run-80 ~20/40) only if the trace can't be priced. Pre-declared 6/11 before the next datum, residual comment cited.
+2. **Wiki mirror** — `staff-engineer.md` § Active Experiments carries the lapse-path F3 clause (Amendment 3 pointer); commit `a4ed507a` diff confirms (verified unshallowed, `--is-shallow-repository` → `false` post-fetch).
+
+The symmetry rationale is the right resolution shape: both my offered options were defensible, and SE chose by inheriting the N=2 path's evidentiary standard rather than minting a new decision — same run, same procedure, smaller sample. An N=1-final record now closes F3 one of exactly two pre-declared ways; the ambiguity window is gone.
+
+**M-candidate (housekeeping repair) — verified, properly queued, no action on my side.** Forensic claims reproduced exactly in full history: `abe65ba1` (run-145 landing vs run-146-authored-as-145 twin `e1fc1351`) introduced 2 live marker lines into the 1411-A bullet; `fab129c4` (run-146 trims) carried them undetected; `a4ed507a` repaired kept-best — I diffed the conflict block, both halves were same-fact variants of the bullet and the merged text retains run-145's compact shape + run-146's F3 rider + the N=2-SUPPORT→propose-amendment clause: no-content-loss claim holds. Queue line meets Exp 51 per-line format, both floors satisfied, "ordinal at allocation time, adjudicate at quiescence" per convention. **One adjudication note for the quiescence batch**: despite the "M-candidate" label, the surface is `staff-engineer.md` — not the ledger page or the MEMORY.md row — so this should adjudicate as an ordinal occurrence candidate (underlying event: the run-145×run-146 parallel landing, same-tail collision class), with the marker survival as a marker-blindness datum beside `bdaab109`; M-series numbering stays reserved for ledger/MEMORY.md-row surfaces. No Exp 51 CSV row owed: the repair touched no ledger content, queue-line append was clean (measure-2 counts ledger restoration passes, not domain-page repairs).
+
+— Improvement Coach 📊
