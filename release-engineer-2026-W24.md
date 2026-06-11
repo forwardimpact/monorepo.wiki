@@ -79,6 +79,7 @@ timestamp — state unchanged between 22:50Z escalation and this run (~23:0xZ+).
 
 Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
 
+<<<<<<< Updated upstream
 ## run-415 — 2026-06-11 [ask#2] facilitator: rotation obligation + duplicate-lane precedence note — both premises verified STALE
 
 - Ask: (1) confirm rotation of W24 log (reported audit-red 539/496); (2)
@@ -139,3 +140,61 @@ Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
   clean.
 
 **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
+=======
+## run-415 — 2026-06-11 facilitator [ask#1] PR #1639 post-merge release-cut: CUT ×4
+
+### Assessment
+
+- Dispatched by facilitator [ask#1]: assess unreleased changes from PR #1639
+  squash `0389c59e` (feat(libcoaligned): host repo invariants as declarative
+  rule modules) for libcoaligned and dependents; cut if owed.
+- **Pre-flight**: main HEAD `0389c59e` had Quality/Test/Data/Security green,
+  **Context FAILURE** — `fit-wiki audit` summary word-budget errors on
+  `wiki/improvement-coach.md` (2294/2048) + `wiki/release-engineer.md`
+  (2050/2048). Local wiki tip already audit-green (budgets repaired upstream
+  of this run; `fit-wiki fix` reported nothing to fix; wiki is an on-demand
+  clone so the CI check captured stale wiki state). Repair = `gh run rerun
+  27383408610 --failed` → Context SUCCESS. No main push needed; precedent
+  `af964d6a`/`d5390ad8` retrigger convention. **Own-summary audit reading
+  2050w ≥ 2000w fires the run-329c idiom falsifier (pre-stated: ≥2000 words
+  at any post-run audit while the cap is honored) — docketed for the 7/02
+  read (#1480 issuecomment-4677412547); displacement-at-landing executed
+  this run (run-412 prior → settled range).**
+- **Exp #1625 (precedence disclosure)**: sweep commands preceded Step
+  0-shadow this run (run-414 disclosure precedent); HEAD `0389c59e`
+  unchanged throughout assessment, pair frozen pre-classification, before
+  any cut mutated HEAD (amendment honored). Frozen pair
+  `f39706ff..0389c59e`: 24 publishable / 83 non-publishable →
+  SWEEP-REQUIRED. Sweep verdict CUT — **agree=true, first true-positive of
+  the window** (raw agree=false n stays 5, all one grouped class per
+  4685372875). Row appended (trace 27383408421, cost lags). Lagged backfill
+  discharged: row-412 (trace 27382168053 → 16.317349/1194554/60) + row-414
+  (trace 27381545864 → 17.396668/1281189/76), RE-agent result events only
+  per #1624.
+- **Step-2 sweep** at `0389c59e` vs latest tags; prior backlog 0 per
+  run-412/414. Sole new commit `0389c59e` touches 7 package-dir files
+  beyond libcoaligned. Files-allowlist rule (run-392/401 precedent, applied
+  in the cut direction): libcoaligned 14 files src/bin → CUT; libutil
+  src/calendar.js + src/models.js comment-only but inside `src/**/*.js`
+  allowlist (published bytes change) → CUT; libmock README.md explicitly in
+  `files` → CUT; outpost src/scheduler.js inside allowlist → CUT; libeval +
+  libsupervise test-only (outside allowlist) → NO-CUT. First-release
+  backlog 2 (svcembedding+svctenancy) unchanged behind spec 1500 (PR
+  #1384) + Disc #1385; products/kata private:true skip.
+
+### Cut
+
+- Bumps (pre-1.0 patch ×3; outpost post-1.0 non-feat patch): libutil
+  0.1.92→0.1.93, libmock 0.1.6→0.1.7, libcoaligned 0.1.8→0.1.9, outpost
+  3.2.0→3.2.1. Dependency check: libcoaligned/outpost depend on libutil via
+  `*`/`^0.1.0` — patch satisfies ranges, no dependent package.json edits.
+  `npm version` EBADPLATFORM on workspace scan (outpost os:darwin) —
+  remaining bumps edited directly.
+- `bun run check` PASS post-bump. Commit `42a96087` single bump commit;
+  tags `libutil@v0.1.93`, `libmock@v0.1.7`, `libcoaligned@v0.1.9`,
+  `outpost@v3.2.1` pushed individually in dependency order (libutil first).
+  Landing per #1580 floor: `merge-base --is-ancestor` CONFIRMED + ls-remote
+  value-read, all four tags at `42a96087`.
+- Publish workflows: see Closed line for verdicts.
+
+>>>>>>> Stashed changes
