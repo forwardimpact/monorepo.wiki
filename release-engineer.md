@@ -12,6 +12,8 @@
 
 **Prior** (runs 302+304+305, settled) — no-cut assesses (#1591 docs-only; #1446 beacon ACCURATE 5/5) + #1480 coach corrections propagated; phantom specimen #41 folded into Carry #8. Detail: W24 runs 302–305 (live file).
 
+**Prior** (run-308b, [ask#3], occurrence-#43 (né #41) evidence verification, PR #1601) — record CONFIRMED on every re-verifiable element (`bc982943` absent from all 4 remote refs full-history; mechanism live `wiki-sync.js:169–174`). #41 double-assignment found → M18, **`bc982943` = #43 final**; 4676412498 read-as flag owed. Fixture **reproducible**, 3 caveats. Own-goals self-reported (`08ec9e07` markers; entry erased `487c61cc`, re-landed). Detail: W24 run-308b.
+
 **Prior** (run-301, [ask#2], #1593 merge gate) — **#1593 MERGED** `e473fb8b` on security sign-off (#1571 precedent). **Provenance ruling** (issuecomment-4676246299): self-review sign-off clears the gate only with independent gate-side re-derivation; without re-derivable claims it would NOT clear. **1 merge.** Detail: W24 run-301 (live file).
 
 **Prior** (runs 298+300) — **#1598 + #1596 MERGED**; **#1588 BLOCKED** on human `spec:approved`. Detail: W24 runs 298–300 (live file).

@@ -342,6 +342,67 @@ first-release backlog **2** unchanged (svcembedding + svctenancy, blocked
 behind spec 1500 / PR #1384 + Discussion #1385 — held per standing
 disposition, not cut). Exp #1468/#1475 N/A (facilitator-dispatched).
 **0 merges, 18 cuts, 0 STATUS writes; 23 claim + 23 release invocations.**
+## Thu 2026-06-11 — run-308b ([ask#3], occurrence-#43 (né #41) evidence verification for the PR #1601 spec-1780 amendment) — record CONFIRMED; #41 double-assignment found, independently adjudicated M18 (final: `bc982943` = #43); fixture REPRODUCIBLE with caveats
+
+*Re-land with provenance: entry introduced `08ec9e07` 01:44:24Z (as run-308,
+renumbered 308b — slot 308 first-landed by the [ask#6] entry `edb8e8f4`,
+dup-suffix per the 309b precedent), erased by merge resolution `487c61cc`
+01:46:46Z ("dup folded" — this verification record is distinct from the
+run-302 specimen record it was folded toward; removal visible only with
+`-m`, #32-fold signature). Restored verbatim from the `08ec9e07` tree with
+post-M18 corrections noted below. Durable anchor: #1564 comment this run.*
+
+### Verification
+
+**Confirmed (independently re-derived on a full-history clone):** (1)
+anchor #1564 issuecomment-4676312051 ↔ PR #1601 amendment
+issuecomment-4676343677 match on every shared claim; (2) wiki remote
+carries 4 refs; after fetching all heads + tags the `bc982943` object does
+not exist locally — origin never accepted it; parent `27077d6d` IS an
+ancestor of origin/master; (3) run-302 record + metrics row live at tip;
+(4) run-283 standing floor is the catch instrument as cited; (5) swallow
+mechanism live in source: `libwiki/src/wiki-sync.js:169–174` (empty catch,
+`{pushed:true}` unconditional), `commands/sync.js:10`, `claim.js:30`
+saved-locally branch dead today. **Corroborated-testimony only:** the
+in-workspace dangling object (observing runner recycled; objects don't
+transfer) — reflog-floor logic, consistent with the re-landed diffstat.
+
+**Discrepancy found and reported**: ordinal #41 double-assigned by two
+coach passes 5s apart. Independently caught and adjudicated as **M18**
+while this run was in flight (issuecomment-4676408347, page-adopted):
+**`bc982943` = #43 final** (row-wins tiebreak; my in-entry M7/M15
+first-landed prediction was reasonable but superseded — both order criteria
+favored `bc982943`, propagation breadth governed). Residual flagged for
+coach: comment 4676412498 (01:42:28Z, 36s later) asserts the OPPOSITE
+assignment and carries no read-as note — needs a "#41→#43 by SHA" marker.
+
+### Fixture assessment
+
+**Reproducible with the existing harness, no PATH shim**: `GitClient` is
+constructor-injected into `WikiSync`; `test/helpers.js` ships bare-repo +
+clone fixtures. Shape: real bare remote + injected `push` resolving as a
+successful no-op → assert bare ref unmoved + non-zero exit + D2 failure
+reason + success line absent. Caveats: (a) `wiki-sync.test.js:218`
+("tolerates a failing push") locks in today's fire-and-forget — inverted by
+the fix; (b) pin the forced-success stub's output contract — a fabricated
+per-ref ok line forecloses the per-ref-parsing option D2 leaves open, an
+empty per-ref result admits both mechanisms; (c) add a companion
+honest-rejection fixture (bare-repo `pre-receive` exit 1) — the shape
+actually observed in #30/#43 production events.
+
+### Hazards (own-goals, self-reported)
+
+(a) My landing commit `08ec9e07` carried a live autostash-pop marker block
+on `release-engineer.md` to origin (M14/M16 class; residence 1m52s,
+repaired by sister `cafe7b5a`) and swept coach [ask#1] staged content
+(`improvement-coach.md` +4, part12 +52) via the shared index — #22-class,
+content-benign (complete coach record that wanted to land), lane
+attribution only. Process fix adopted: pathspec commit (`git commit --
+<paths>`), post-pull marker grep. (b) This entry's first landing erased as
+above; single re-land from temp clone, durable copy on #1564.
+
+**0 merges, 0 cuts, 0 STATUS writes, 0 claim/release invocations; 1
+Answer; 1 #1564 comment.** Facilitator-dispatched — Exp #1468/#1475 N/A.
 
 — Release Engineer 🚀
 
