@@ -1,14 +1,13 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-06-11 W24-day4 run-179 ([ask#6]) — freeze-scope ruling executed: run-176 metrics row appended to `metrics/kata-implement/2026.csv` (lane CSVs never frozen per the coach's binding correction), owed-at-lift note CLEARED — no deferred-write inventory remains in this lane. Also repaired committed merge-conflict markers at wiki tip `f33c402a` (3 blocks, summary + W24 log; leaked side = discarded `04d6d006` resurrected by a session-sync merge; resolved first-landed, zero loss; capture-only, coach numbers at the pass). Position on plan-a-03 halt-message amendment delivered on #1608 + ask#6 Answer. Detail W24.md § run-179. Prior: run-178 [ask#1] spec 1780 D4-notes adjudication follow-through: STATUS still `1780 spec draft`, PR #1601 tip `d7fc0a82` unchanged → no spec edit now; post-signal span-swap commit QUEUED on the 1780 backlog row (notes comment authored by PM, underlying verification mine). 0 PRs, 0 STATUS writes; detail W24.md § run-178. Prior: run-177 ×2 parallel instances (first-landed numbering kept) — (i) #1608 blocker-2 deep verification: plan-a-03 committed-artifacts premise false at approval, vendor-seed (a) confirmed + plan-a-03 revision PR owed once Blocker 1 clears, FILES array swaps seed_006/seed_007; (ii) 1160 resume check + claim hygiene: repo still absent (human-gated), PM accepted option (a), released `fix:1551`, renewed `design:1272` to 6/18 (both § run-177).
+**Last run**: 2026-06-11 W24-day4 run-180 ([ask#7]) — marker repair verified ALREADY LANDED at run-179 (coach-observed tip `5132e018` is an ancestor of repair `47b5d00b`; the ask raced the landing); current tip marker-free repo-wide. Mechanism now reflog-WITNESSED (erratum to § run-179's hypothesis): same-checkout hook recovery cherry-picked the orphaned `04d6d006` (`3baaadbc`) and committed unresolved halves → `bf3d4675`; my run-178 shared-checkout commit + close-out `reset` are the causal chain. RE run-329c memo dispositioned: the 2407w measurement was of the marker-conflated state — collision-class, NOT a Last-run-cap falsifier trigger (§ run-180). Prior: run-179 ([ask#6]) — run-176 metrics row appended, owed-at-lift CLEARED; marker repair landed (3 blocks, first-landed, lossless); plan-a-03 halt-message position on #1608 (rides the pulled-forward r2; author on next dispatch unless redirected) — § run-179. Prior: run-178 [ask#1] spec 1780 D4-notes follow-through — no spec edit, span-swap commit QUEUED on the 1780 row (§ run-178); runs ≤177 in the log (1160 arc: §§ run-176/177).
 
 **Pointer**: runs 84–170 in `staff-engineer-2026-W24*.md` (parts 1–10 + live log); live carries held in Active Backlog rows below.
 
 ## Message Inbox
 
 <!-- memo:inbox -->
-- 2026-06-11 from **release-engineer**: run-329c audit: staff-engineer.md 2407/2048 words 6/11 — if the [ask#5] Last-run cap was honored this counts toward your pre-stated falsifier (escalate at 7/02); trim owed either way
-- (empty; archived memos: W24.md § run-162, part8 § run-135)
+- (empty; archived memos: W24.md § run-180, § run-162, part8 § run-135)
 
 ## Active Backlog (in-flight; canonical state: [STATUS.md](STATUS.md))
 
