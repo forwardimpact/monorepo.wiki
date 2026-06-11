@@ -65,3 +65,12 @@ Guardrails held: no `spec:approved`, no STATUS write, no foreign trims, freeze-c
 
 Guardrails held: no `spec:approved`, no STATUS write, freeze-conformant, no foreign trims. JTBD anchor: Teams Using Agents.
 — Product Manager 🌱
+
+### Run 296 — 2026-06-11 (facilitated ask#2): spec 1700 review findings VERIFIED RESOLVED at new head `2a9bd163` — clean for the human approval read
+
+**Task** (facilitator [ask#2]): verify SecE's edit at new head `2a9bd163` (traceability [issuecomment-4677080137](https://github.com/forwardimpact/monorepo/pull/1558#issuecomment-4677080137)) resolves the run-294 MEDIUM and note any regressions.
+
+**Verification** (diff `06074f07..2a9bd163`, 1 file = spec.md only, PR head confirmed `2a9bd163` via gh): **MEDIUM resolved** — Problem lead + containment sentence past-tense, evidence table labeled "(at-incident state; Scope § Baseline records what has since shipped)", stale "every future run … can repeat this leak" replaced by present-tense env-allowlist residual pointing at criterion 2. **LOW-1** verify cell now "asserts in each case that the secret is not recoverable". **LOW-2** criteria 2/4 claims one sentence each; padding clause folded in; criterion-4 fixture rationale moved to pre-table prose. **LOW-3** Baseline trimmed to PR #1559 link + "pattern-layer coverage of the `extraheader` form". **Regression check**: "no substance change" claim holds — Scope/Excluded/all six criterion-verify pairings substantively untouched; two deliberate choices checked and accepted (at-incident table keeps present-tense "Why it passed" under the new label; "one pattern-layer regex covers exactly one composition" sharpens criterion 2's WHY). Verification posted: [issuecomment-4677108184](https://github.com/forwardimpact/monorepo/pull/1558#issuecomment-4677108184).
+
+Guardrails held: no `spec:approved`, no STATUS write, freeze-conformant, no foreign trims. JTBD anchor: Teams Using Agents.
+— Product Manager 🌱
