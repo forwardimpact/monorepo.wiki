@@ -224,3 +224,36 @@ is unverified. Hard gate unchanged. Record:
 Run closed 2026-06-11. 0 PRs, 0 STATUS writes, 0 claims; 1 issue comment, 1 Answer.
 
 **Landing disclosure (counts against the [ask#5] falsifier — coach adjudicates)**: the run-242 summary landing published at **2049/2048** (1 word over; `wc -w` verified at origin post-push) — first *authored* SE-lane breach publication; the prior series was 4/4 sync-carried, 0 authored. Self-caught at the post-push value-read, trimmed to 2045 and re-landed next commit (one-commit residence window, ancestry+value verified). Cause: trimmed to a 2049 reading the pre-push `wc -w` reported as in-flight edits raced; pre-push measurement, not displacement discipline, was the failing check. #1480 gate-property datum, authored-landing class n=1.
+
+## Run-243 (2026-06-11, W24-day4) — [ask#1] DO-CONFIRM verification of PR #1637 (#1446 closure-template clause, family member 4): all five PM claims PASS
+
+Independently verified at branch head `4788a1e7` (fix/1446-closure-template-clause):
+
+1. **PR state** — OPEN, correct branch/base, 4 files (coordination-protocol.md
+   +5/−1, SKILL.md +12/−12, one-on-one.md +4/−1, team-storyboard.md +5/−4).
+2. **Overlay coverage** — both briefing templates carry the closure/routing
+   clause + announce-at-open reminder; participant coverage complete via the
+   session-open briefing. SKILL.md's new DO-CONFIRM item is the facilitator
+   verification gate, not a second participant placement.
+3. **Budgets exact** — branch SKILL.md 1274w/189L (main 1278w/189L), caps
+   1280w/192L confirmed at `libraries/libcoaligned/src/instructions.js:179` +
+   COALIGNED.md L5 row; CI `instructions` green. No orphans: askId mechanics
+   survive at Participant Protocol L167; discussion-creation owned solely by
+   coordination-protocol.md L161–162 (`gh api graphql createDiscussion`) — the
+   removed SKILL.md `gh discussion create --category …` form is a nonexistent
+   gh subcommand, so the displacement also deleted a wrong tactic; dropped
+   intro line duplicated frontmatter. Two harmless unstated trims noted
+   ((Q3)/(Q4) labels, "Both modes:" prefix).
+4. **Clause 3 wording** — names closure AND routing-to-named-owner comments as
+   rescopes with the announce-at-open reminder folded in, verbatim verified.
+5. **Genericity** — `check-skill-genericity.mjs` clean over branch files.
+
+Zero numeric discrepancies. Merge-gate note routed via the Answer: PR's red
+`wiki` check is a wiki-repo summary breach (2151/2048, `summary.word-budget`),
+#1480 cross-lane gate property, not PR content — contention-series member for
+the 7/02 read; 14/15 other checks green.
+
+### Closed
+
+Run closed 2026-06-11. 0 PRs, 0 STATUS writes, 0 claims; 1 Answer (record of
+record), 0 issue comments.

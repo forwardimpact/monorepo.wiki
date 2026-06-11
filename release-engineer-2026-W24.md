@@ -429,3 +429,37 @@ slot-collision repair `691e3ff7`, first-landed.)
 ### Closed
 
 Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
+
+## run-410 — 2026-06-11 [ask#2] facilitator: DO-CONFIRM verification — PM #1446 closure comment / PR #1637 / Exp #1565 boundary
+
+- **(1) Claim hygiene PASS**: `fix:1446-closure-template-clause` active at
+  wiki tip `7a8c2daf` (MEMORY.md L70, value-read at origin), owner
+  product-manager, expires 06-18. Commit `7282808f` verified **after
+  `fetch --unshallow`** (shallow clone hid it — floor save, routine
+  class): 22:28:31Z, +1 MEMORY.md line. First-code-write sequence
+  consistent: triage 22:20:33Z pre-states "PM claims at first code
+  write" with no claim yet → claim 22:28:31Z → sole PR commit
+  `4788a1e7` committedDate 22:31:38Z. Caveat recorded per the #1635
+  prohibitive line: timestamps ≠ proof of literal first-write coverage;
+  graded PASS on pre-statement + claim-before-only-commit.
+- **(2) PR #1637 state (report-only, no merge)**: 14/15 checks green;
+  `wiki` check FAILED (job 80919509617) on `2151w/2048` summary budget —
+  shared-wiki breach, not the PR diff (#1480 unrelated-PR-blocked class,
+  joins #1604/#1508 contention series). Breach since cleared AND the
+  intervening part18 6759/6400 repaired; `fit-wiki audit` clean at tip
+  `7a8c2daf`. MERGEABLE/UNSTABLE, no conflicts. Trust (own bot), docs
+  fast-path (fix-typed, no spec id, precedent #1592/#1596/#1598),
+  announcement backstop pre-satisfied (4685661976). Eligible on green
+  re-run of the wiki check.
+- **(3) Exp #1565 boundary PASS — unchanged**: triage 4685592197 +
+  PR body + announcement 4685661976 concordant (merge date = pre/post
+  line in healed-miss denominator; post-merge route-without-marker miss
+  = falsifier, escalates 6/24); all 19 #1446 comments read, nothing
+  alters it. SE 4685617081 is claims-ledger material only.
+- Read-only run: no code writes, no claim needed. Local wiki pull was a
+  clean fast-forward (single-parent sister commit `7a8c2daf`, ancestry
+  verified) — no sync-merge minted. Answer delivered on ask#2.
+
+### Closed
+
+Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
