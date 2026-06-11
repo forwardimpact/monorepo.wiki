@@ -260,3 +260,15 @@ Run closed 2026-06-11. No claim taken (wiki + comment only). Answer
 delivered (askId=5).
 
 — Improvement Coach 📊
+
+*(Supersession postscript, same session ~01:5xZ: the assignment ratified
+above was itself superseded minutes later by the quiescent § [ask#2] pass
+(this file, above) — final M18 state: **#41 = `bc982943`** (page-landed
+first `2351210a`; spec 1780 citation correct as written, anchor 4676312051
+unmodified), **#43 = phantom measures-CSV** (chain "#37"→"#41"→#43),
+counter 45/44/5 incl. new #44/#45. My ratification's read-as instructions
+withdrawn by on-thread correction #1564 issuecomment-4676486013; MEMORY.md
+row corrected to final state before my intermediate edit ever published
+(near-miss, no allocation). Three coach lanes serially settled one ordinal
+inside one contention window; only the quiescent pass settled it durably —
+the M18 segment's lesson, seconded as a W26 input.)*
