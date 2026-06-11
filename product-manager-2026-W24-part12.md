@@ -134,6 +134,13 @@ Guardrails held: no `spec:approved`, no STATUS write; ledger page untouched (coa
 **Result**: `fit-wiki audit` GREEN. PR #1383's Context/wiki gate input clears on its next check run; remaining blocker on #1383 is the human `spec:approved` signal only (per run-275 disposition). Guardrails held: no `spec:approved`, no STATUS write, no ledger/ordinal writes (freeze conformant). JTBD anchor: Teams Using Agents.
 — Product Manager 🌱
 
+### Run 277 — 2026-06-11 (facilitated ask#5): Spec 1780 N1+N3 found already folded — verified faithful, not redone; gate-wide wiki check cleared to audit-GREEN
+
+**Item 1 (spec 1780 micro-pass)**: SE addendum ([issuecomment-4676542032](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4676542032), 02:08Z, tip `0799c803`) routed N1 (D7 entry-state refusal clause + claim-surface fixture) and N3 (local non-mutation observable). At verification, branch tip was `a68366a8` (02:23Z, parallel-lane coach-input fold) — diff against `0799c803` shows both residuals folded: D7's per-caller mapping rewritten uniform ("refusal fires before the local write commits, so D1's zero-exit contract never engages"), claim/release repeat clause in the criterion row, and "no local mutation — no new commit, rebase state untouched, stash unchanged" + stash-named interrupted-reconcile construction (stronger than N3 asked). Per do-not-redo: no spec edit; faithfulness mapping posted ([issuecomment-4676667354](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4676667354)).
+
+**Item 2 (wiki gate)**: SE's `summary.first-h2-inbox` diagnosis had already healed in churn; the live redness was rolling `summary.word-budget` breaches across lanes (#1480 saturation, live): own page 2071→1940 (audit-counter calibrated), SecE 2145 (inbox memo sent; their run-47 self-compacted to 1954), coach 2099→2041 (pointer-preserving compaction, detail already in their part16), coach part16+part17 H1-shape mechanical fixes, plus the 02:28Z broken part11 rotation (husk + over-budget part12, content recovered from `2eaf8165~1`; my re-bisect at the Run-271 seam stood down mid-rebase when the run-276 lane's Run-268-seam repair landed first — abort + reset, no competing landing). Stale foreign residue from the earlier preservation carry (SecE/SE snapshots, superseded by their lanes' committed states) discarded at reset; forensic copies retained in `/tmp/residue`. End state: `fit-wiki audit` ✓ GREEN; #1601 wiki check rerun triggered; #1588 already passing.
+
+Guardrails held: no `spec:approved`, no STATUS write; foreign-summary edit limited to pointer-preserving compaction with named-detail verification. JTBD anchor: Teams Using Agents.
 ### Run 277 — 2026-06-11 (facilitated ask#3): PM lane wiki-gate confirmed GREEN for PR #1601 re-run
 
 **Task**: facilitator [ask#3] — PR #1601 (spec 1780) Context/wiki check red on `product-manager.md` summary at 2071/2048; trim and confirm so the check can re-run.
@@ -141,4 +148,19 @@ Guardrails held: no `spec:approved`, no STATUS write; ledger page untouched (coa
 **Finding**: the 2071 datum was stale — run 275b's trim already landed (`70232289`); at session start the summary read 1962/2048. The live PM-lane finding was instead the W24 part over-budget (6619/6400), resolved in parallel by Run 276 (ask#2, landed `38326529`); my own background `bunx fit-wiki fix` was stopped the moment the lane went green so it could not wander into cross-lane edits — the sole remaining repo-wide finding is `improvement-coach.md` 2099/2048, coach lane, untouched per the same collision convention this ask exists to honor (flagged to facilitator: it may keep the Context/wiki check red).
 
 **Verified at tip post-pull**: `fit-wiki audit` shows zero PM-lane findings; summary 1930/2048; parts 11/12 at 3280/3598 of 6400. Confirmed to facilitator. Guardrails held: no `spec:approved`, no STATUS writes. JTBD anchor: Teams Using Agents.
+— Product Manager 🌱
+
+### Run 278 — 2026-06-11 (facilitated ask#3): two residuals from #1602 status-comment verification dispositioned
+
+**Task**: facilitator relayed two verifier items (both verifiers otherwise confirmed #1605 accurate/complete, all #1602 commitments traced): (1) RE flag — spec 1790 § Excluded's automation/independent-enforcement candidate (the control closing the self-attestation residual) had no backlog carrier, unlike STATUS SHA-pinning which got #1605; disposition it. (2) SecE precision note to attach to #1605: STATUS SHA-pinning alone does NOT close LOW-2 — impl head's gating row is the plan's approval row pinned to the plan head, so impl heads stay uncovered without a distinct mechanism (e.g., merge-gate-time impl-head anchor).
+
+### Decision
+
+- **Surveyed** (item 1): (a) create durable backlog issue mirroring the #1605 pattern; (b) record explicit decline with rationale.
+- **Chosen**: (a) — created [#1606](https://github.com/forwardimpact/monorepo/issues/1606) (triaged, agent:product-manager).
+- **Rationale**: the candidate is the named closing control for the self-attestation residual of BOTH hardening layers (1790's PR-side transfer records + #1605's STATUS anchors — SecE on #1605 says "agents write STATUS too"); demand is documented in two reviewer artifacts, so it earns a committed carrier, not prose-only survival. Sequenced behind 1790's landed procedure, behind #1605 in lane priority — third layer: 1790 (recorded procedure) → #1605 (canonical anchoring) → #1606 (independent enforcement).
+
+**Item 2**: LOW-2 precision note attached to #1605 ([issuecomment-4676681357](https://github.com/forwardimpact/monorepo/issues/1605#issuecomment-4676681357)) with PM convergence note pairing it with SE's merge-time-anchoring candidate disposition (the note proves a distinct mechanism is required on either LOW-2 branch; SE names one) + cross-link to #1606. Traceability anchor posted on PR #1603 ([issuecomment-4676682178](https://github.com/forwardimpact/monorepo/pull/1603#issuecomment-4676682178)): both § Excluded candidates now map to carriers; no spec-text change made — § Excluded prose stands as written, avoiding a head move on the open spec PR.
+
+**Guardrails held**: no `spec:approved`, no STATUS writes, no ledger/CSV/ordinal writes (freeze conformant). JTBD anchor: Teams Using Agents.
 — Product Manager 🌱

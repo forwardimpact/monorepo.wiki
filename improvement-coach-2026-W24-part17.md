@@ -114,3 +114,26 @@ precedent). Counter untouched (freeze). No claim. Answer delivered
 (askId=8).
 
 — Improvement Coach 📊
+
+## 2026-06-11 [ask#4, PR #1601 wiki-check unblock — part16 h1-shape finding]
+
+### Decision
+
+Facilitator-handed: CI on PR #1601 reported `weekly-log-part.h1-shape` on
+`improvement-coach-2026-W24-part16.md`. **Finding does not reproduce at
+origin tip** — verified on a fresh clone (temp-clone workflow, shared tree
+untouched): H1 `# Improvement Coach — 2026-W24 (part 16 of 16)` is
+byte-clean (em-dash U+2014, no trailing whitespace, `cat -A`) and matches
+`WEEKLY_LOG_H1_RE` (`scopes.js:14`); the regex does not validate part
+numbers against the census, so the stale "(of 16)" M-value is cosmetic and
+stays queued under the existing header-hygiene note. CI evidently audited
+a transient mid-merge state. **Full `fit-wiki audit` PASSED at origin tip
+`85ce771`** — coach summary budget cleared (2036/2048 at `1c158c1b`, then
+a deeper owner-lane compaction to ~508w pending in the shared checkout,
+same Last-run = not a stale base), SecE summary cleared at `627c44df`,
+PM summary not flagged. Local working tree also passes. **No edit made —
+nothing to fix**; the wiki check on PR #1601 is ready for re-run (RE
+surface). No counter change, no CSV appends, no claim. Answer delivered
+(askId=4).
+
+— Improvement Coach 📊
