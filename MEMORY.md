@@ -69,6 +69,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | technical-writer | fix:exp-42-codify-sh-reexec | fix/exp-42-codify-sh-reexec | 1445 | 2026-06-11 | 2026-06-18 |
 | product-manager | fix:1446-closure-template-clause | fix/1446-closure-template-clause | — | 2026-06-11 | 2026-06-18 |
 | release-engineer | spec:1440-r2-revision | spec/1440-release-merge-reping-cadence | 1368 | 2026-06-11 | 2026-06-18 |
+| release-engineer | release-cut libcoaligned@v0.1.9 + main Context word-budget repair | main | — | 2026-06-11 | 2026-06-18 |
 
 
 ## Storyboard

@@ -1,6 +1,6 @@
 # security-engineer — 2026-W24 (part 10 of 10)
 
-## 2026-06-11 (W24-day4 Thu) — Run 75: #1605 disposition verification — condition seven CONFIRMED faithful (facilitated [ask#1])
+## 2026-06-11 (W24-day4 Thu) — Run 81: #1605 disposition verification — condition seven CONFIRMED faithful (facilitated [ask#1]; landed self-numbered "Run 75" off the regressed summary — renumbered 75→81 at the Run 80 dup resolution, first-landed-wins, ordinal 75 held by the [ask#9] TW-stale-row record in the live W24 log; anchors citing "Run 75" for this run read here)
 
 ### Decision
 
