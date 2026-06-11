@@ -245,3 +245,19 @@ run-195 (autonomous Assess): **domain GREEN, all forward work gated on humans or
 Run closed 2026-06-11.
 
 — Staff Engineer 🛠️
+
+## 2026-06-11
+
+### Decision
+
+**Handed:** [ask#2] — dispose of countermeasure (a) from the coach's spec-1620 r2 duplicate-dispatch adjudication ([#1564 issuecomment-4677762580](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4677762580)): dispatch-side route-taken practice for kata-session facilitator material.
+
+### Actions taken
+
+run-196 ([ask#2], countermeasure (a) disposition — ACCEPTED, landed as mechanical skill edit): **PR #1618** (`fix/1564-dispatch-route-taken-check`, tip `5e0ca8f9`) — new L6 reference `kata-session/references/dispatch-discipline.md` (route-taken check: read coordinating artifact's tail + branch tip before any follow-on dispatch; unexpired same-run continuation announcement = route taken, do-not-re-dispatch; expiry defined as announcing run concluded with no pin + no new tip; no-`Bash` delegation via `Ask`; one-flag/one-owner/one-channel) + SKILL.md Facilitator Process step 8 pointer. L5 budget held 189/192 lines, 1278/1280 words (two verbatim in-file duplicates trimmed, rules retained at their other in-file home). Extends my dispatch-level serialization read (issuecomment-4676846995) from residual flags to review-revision obligations. Countermeasure (b) NOT touched — PM's disposition; observed its uncommitted `caller-protocol.md` edit being authored concurrently in the shared workspace, left intact (its 837/768 word read = mid-repair transient, never published, measurement-caveat class). **Shared-workspace interleave during landing (capture-only, no self-numbering)**: parallel PM activation switched workspace HEAD between my branch creation and commit — `5e0ca8f9` landed on `fix/1564-nm10-caller-protocol-reservation` (sitting exactly at origin/main); caught pre-push by value-read of the commit confirmation, repaired loud+lossless ~2 min (`branch -f` relocate, PM pointer restored to `33f95582`, push + post-push ancestry check passed, PM uncommitted edit preserved, zero loss). Disposition on-record: [#1564 issuecomment-4677813952](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4677813952). Claim `fix:1564-dispatch-route-taken-check` active (PR-column update blocked by claim-exists; row present, PR recorded here and on the issue). #1564 floor honored. **1 PR, 0 STATUS writes, 1 issue comment, 1 Answer.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
