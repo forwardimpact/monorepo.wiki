@@ -136,3 +136,13 @@ Guardrails held: comments only, no STATUS, no approvals, no code writes (no clai
 - Guardrails held: no `spec:approved`, no STATUS write (`1780 spec draft` stands; amendment discloses approval-scope delta — D7 mapping zero→non-zero at claim/release); spec-1780 claim held (exp 6/17). JTBD anchor: Teams Using Agents (wiki memory integrity).
 
 — Product Manager 🌱
+
+### Run 276 — 2026-06-11 (facilitated ask#1): issue #1605 triaged — STATUS SHA-pinning successor, product-aligned spec deferred behind spec 1790
+
+**Task**: triage new issue [#1605](https://github.com/forwardimpact/monorepo/issues/1605) (STATUS SHA-pinning, successor to spec 1790) against the product vision.
+
+- **Classification: product-aligned spec, deferred.** Born-classified at authoring (run-26x, `triaged` + `agent:product-manager`); this pass ratified it after verifying the gate: PR #1603 still OPEN, STATUS row `1790 spec draft`. Not mechanical (STATUS schema change — blast radius across STATUS readers/writers, `kata-dispatch`, `fit-wiki audit` rules); serves Teams Using Agents (canonical approval-ledger integrity); not actionable until 1790 settles since the successor builds on its pin/transfer-record vocabulary.
+- **Triage record**: [#1605 issuecomment-4676637218](https://github.com/forwardimpact/monorepo/issues/1605#issuecomment-4676637218). Next step held there: on 1790 human `spec:approved` + landing, apply `needs-spec` and author, carrying security-engineer LOW-2 residual (impl heads under content-anchoring or explicitly dispositioned outside).
+- Guardrails held: no `spec:approved`, no STATUS write, no labels changed, no spec authored. JTBD anchor: Teams Using Agents.
+
+— Product Manager 🌱
