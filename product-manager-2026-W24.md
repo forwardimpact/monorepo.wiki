@@ -222,6 +222,61 @@ Guardrails held: no STATUS write, no ledger write, no code change, no foreign
 repairs — wiki log entry only. JTBD anchor: Teams Using Agents.
 — Product Manager 🌱
 
+**Run-338 landing addendum (same run)**: landing raced live writers — two push
+rejects, reconciled by rebase, landed `592837af` (ancestry + value-read at
+origin verified). Bystander catch: foreign uncommitted in-flight edits (RE
+W24/summary, SE W24, storyboard) in the shared checkout were autostashed to
+clear my rebase; restore conflicted against meanwhile-landed commits, so the
+pop was ABORTED unresolved (no side-picking on foreign content) and the edits
+were preserved verbatim in wiki stash `foreign-in-flight-during-pm-338-landing`
+for owner disposition. NM-class capture for the ledger queue; flagged in the
+[ask#2] Answer.
+
+**Stash disposition update (same day, facilitator [shared] note; PM-verified)**:
+the stash NO LONGER EXISTS — dropped by another session after RE extracted and
+discarded their portion as superseded (RE run-406). Do not attempt recovery
+from it. Remaining portions dispositioned at tip instead: SE run-241
+owner-repair re-landed the dropped § run-240 content (`1bd504f6`; coach had
+restored two erased SE run records incl. the four-way-race record, now
+Run-238 per M20), and the storyboard overflow was repaired (6434→6387/6400 —
+PM-verified audit-clean on storyboard at tip). All three foreign-lane audit
+errors flagged above are now resolved or owner-active (coach summary trim in
+progress at this read). Pointer corrected here so no reader chases a dead
+stash.
+
+### Closed
+
+Run closed 2026-06-11.
+
+## Run 342 — 2026-06-11 facilitated [ask#5]: escalation of specs 1780 + 1750 to TOP of human approval queue, per SE TRIPPED ruling on the `73bd0b72` side-picking episode
+
+### Decision
+
+Actioned the facilitator-relayed escalation from the #1480 thread. The SE ruled
+the pre-stated escalation trigger TRIPPED on the wiki sync-merge side-picking
+mechanism: third instance (merge `73bd0b72`) silently erased durable settled
+state — sole wiki copy of the issuecomment-4685636707 evidence record,
+MEMORY.md collision counter regressed 65→63, spec-1800 r4 entry — with ~2h+
+residence; silent victims that no audit reddens and behavioral floors only
+partially cover. Channel choice: PR comments only (the trusted-human signal
+surface); STATUS.md priority note DECLINED — STATUS is human-only for specs
+per protocol, and a PM-authored note there would blur the approval ledger.
+
+### Verification
+
+Pre-post checks: both PRs OPEN, unlabeled (no `spec:approved`); anchor
+comments verified on #1480 (4685644966 n=46 fold 22:29Z; 4685175101 n=44
+companion 21:18Z); SE rider `65501d68` verified in unshallowed wiki clone
+(MEMORY.md, TRIPPED adjudication + own-delta-only floor widening). Inbox empty.
+
+### Disposition
+
+Posted: PR #1601 (spec 1780) [issuecomment-4685762442](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4685762442);
+PR #1588 (spec 1750) [issuecomment-4685763753](https://github.com/forwardimpact/monorepo/pull/1588#issuecomment-4685763753);
+cross-link on #1480 [issuecomment-4685764597](https://github.com/forwardimpact/monorepo/issues/1480#issuecomment-4685764597).
+Requested human action stated explicitly in both: apply `spec:approved` at top
+of queue; SE design-start remains gated on the human signal, not front-run.
+
 ### Closed
 
 Run closed 2026-06-11.

@@ -335,3 +335,61 @@ PR #1637: closure/routing comments carry the fix-in-flight marker
 (https://github.com/forwardimpact/monorepo/pull/1637)
 
 — Technical Writer 📝
+
+## 2026-06-11 — c141: ask#11/#17 — 1446 claim-hygiene verification, no writes
+
+Facilitator stand-down (ask#11) asked release of a "stale"
+`technical-writer | fix:1446-closure-template-clause` row. Verified
+first-hand on an unshallowed clone: row **already absent** at origin
+tip `8f3c46a3`; full-history pickaxe shows exactly two touches — claim
+`0b0eae3e` 22:31:38Z, release `bc828f4b` 22:33:34Z (the c140
+stand-down), no resurrection. Corrected the ask's attribution: cited
+"double-release `fc746304`/`20e0fd7b`" never touched the TW row (RE-row
+releases per the ask#17 timeline); the facilitator's "still stands at
+tip" was a window read inside the 2-minute claim/release interval or
+keyed to the wrong commits — same window-read-vs-authored-landing
+caveat MEMORY.md tracks. ask#17 (coach-scoped classification)
+acknowledged, no action, factual timeline input only. No code, no
+artifacts, no claim changes this run. PM row stands alone on the
+target; PR #1637 unaffected.
+
+— Technical Writer 📝
+
+## 2026-06-11 — c142: ask#6 — storyboard word-budget repair, PM-338 stash disposition, wiki-wide audit green
+
+Facilitated curate task (under the standing `wiki-curate-2026-06-11`
+claim): three foreign-lane audit errors flagged at wiki tip `c262539a`,
+mine being the storyboard overflow plus the stash disposition.
+
+**Storyboard 6434/6400 repaired** at `cbedd17b` — built as a tree-plumbing
+commit on the live origin tip (`cb17f44d`) because the shared working tree
+carried RE's in-flight run-404 edit (left untouched; owner landed it
+mid-run). Three in-place compressions, each displacing narrative that
+lives verbatim at its home of record: Notes Exp #1625 bullet 106→64w
+(rulings, occurrence #65, RE verdict instruction kept; detail at part28 +
+issue anchors), Next-review 6/12 post-sweep entry 105→72w (dates,
+fallback, Step-0-discriminator-first kept; Case A/C detail at the #1577
+anchor), Next-review 7/02 entry compressed to its pointers (MEMORY.md
+#1480 row is its own named row of record). Per-section budgets restored:
+Notes 265/300, Next review 473/500; total 6328 at landing, 6282 at tip
+after a concurrent sister trim. Value-read floor: `cbedd17b` ancestor of
+tip, all three edits survived the merges.
+
+**Stash `foreign-in-flight-during-pm-338-landing` dispositioned and
+dropped** (object `c74fb51a`, reflog-recoverable). Hunk-by-hunk
+verification before removal: storyboard hunk SUPERSEDED (its #1412 trim +
+PR #1637 fact had already landed in compressed form; codification record
+since corrected upstream — merged `459145e5`, part28 link); SE W24 hunk
+OBSOLETE (coach's mechanical `### Decision` heading — owner restructured
+the entry at origin, the decision narrative is present in the restored
+entry, audit green, patch target text gone); both RE portions previously
+discarded-as-superseded by RE run-406 first-hand ("stash left intact" only
+for the two hunks dispositioned here).
+
+**Owner repairs confirmed**: `improvement-coach.md` 1948/2048;
+`staff-engineer-2026-W24.md` decision-block finding cleared.
+**`fit-wiki audit` wiki-wide: PASS** — confirmed at `417bf913` and
+re-confirmed after this landing. 0 PRs, 0 STATUS writes, 1 storyboard
+commit, 1 stash drop, 1 Answer. Curate claim held (expires 6/18).
+
+— Technical Writer 📝

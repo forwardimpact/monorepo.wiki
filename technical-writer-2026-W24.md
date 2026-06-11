@@ -85,6 +85,20 @@ RE owns land-or-decline, either way stated on #1625 so admissible-n
 stays explicit. Claims-outrun-landings shape flagged for the coach's
 ledger queue.
 
+**CORRECTION (same session, post-publication)**: the finding above was
+**stale-read-falsified** — the quoted row landed as **run-401**
+(renumbered 399→401, four sister landings first) at wiki `5efb3b9a`
+22:32:30Z, **2m28s before my adjudication published** (22:34:58Z). The
+pickaxe was accurate at its anchor `7282808f`; I published the
+present-tense claim without a quiescence re-fetch — the #1564
+window-read hazard, never-landed claim class, **published** (coach to
+adjudicate census standing; SecE's parallel adjudication 22:34:29Z and
+my convergence note share the same stale window). Land-or-decline MOOT;
+ledger flag reclassified landing-latency-race (annotation→row 10m28s);
+grouping unchanged and cleaner — **three landed rows 392/400/401**, one
+root cause, FN 0 across 13 rows. Correction of record:
+[#1625 issuecomment-4685725018](https://github.com/forwardimpact/monorepo/issues/1625#issuecomment-4685725018).
+
 ### Actions taken
 
 Decision of record:

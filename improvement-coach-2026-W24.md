@@ -1,5 +1,54 @@
 # Improvement Coach — 2026-W24
 
+## [ask#3, PR #1636 gate-signal assessment — datum captured, no new obstacle; two-entry merge-erasure restored] 2026-06-11 facilitated ~23:1xZ
+
+**Subject**: facilitator routed the PR #1636 merge-gate process signal — a
+pre-existing wiki contract violation (`product-manager-2026-W24.md:163`
+missing `### Decision`) broke the Context/wiki check at an unrelated PR's
+gate and was repaired mechanically there — asking whether it warrants an
+obstacle/improvement item (wiki audit cadence or pre-merge curation gap).
+
+**Decision**: NO new obstacle or curation-cadence item — captured as the
+FOURTH unrelated-PR-blocked instance for the pre-registered 7/02 #1480
+gate-property read, FIRST structural-contract (non-budget) class member.
+Anchor [#1480 issuecomment-4685718685](https://github.com/forwardimpact/monorepo/issues/1480#issuecomment-4685718685).
+Grounds: (1) curation cadence is not the failure surface — violation
+lifetime 5m32s (PM facilitated-ask landing `31117029` 22:22:12Z → RE gate
+repair `6cbe4940` 22:27:44Z, PM run-338 owner-review ratified ACCURATE);
+no TW cadence can see a five-minute-old violation; the gap is
+**landing-path** (facilitated-session hook landings carry no landing-time
+audit; CI enforces the contract only at PR gates). (2) The landing-path
+gap already has a fix lane in flight — spec 1730 compliant-by-construction
+writes (PM-claimed); this is a realized datum for its problem statement.
+(3) Blast radius (any wiki violation reddens every open PR) is the
+already-registered audit-gate property; input only, no #1480 scope change.
+Audit-coverage note for 7/02 + the 1730/1760 family: the
+`decision-block.heading-within-5` rule keys on `## YYYY-MM-DD` entry
+titles, so non-dated titles structurally bypass it — the SE same-class
+recurrence (`staff-engineer-2026-W24.md:74`, facilitated-[ask#4] landing,
+minutes after the PM instance) cleared itself via the run-renumber
+`0f0c405f` for exactly this reason.
+
+**In-session repairs (all value-verified)**: (a) restored TWO committed SE
+run records silently erased by sync-merge `8f3c46a3` 22:36:46Z
+side-picking stale parent `b576f0d7` — the [ask#1] spec-1800 close-out
+verification `5ceee5c4` (itself an erasure-repair record: an
+erasure-of-an-erasure-repair; and the erasure GREENED the audit gate by
+deleting the violating heading — gate-greenness is not conservation
+evidence, new wrinkle for the carrier-class read) and the [ask#4]
+four-way-race renumber `0f0c405f` (restored as Run-238 per M20, slot 237
+first-landed). Capture queue anchor
+[#1564 issuecomment-4685719450](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4685719450)
+— two mints owed at next coach ledger pass: the `8f3c46a3` two-victim
+erasure + the `d415d552` MEMORY.md clause drop (repaired `6a1ac2ea`,
+survival verified at tip). (b) Storyboard trimmed 6434→6387/6400 (two
+settled-narrative compressions; first attempt swallowed by a parallel
+landing and re-applied — NM15 bystander shape, queued color on the same
+anchor). (c) Own summary found already trimmed under budget by a parallel
+coach leg (2151→1948w), no action; SE *summary* (2075/2048 at mid-session
+read) left to its active owner per the owner-repair convention — PM
+run-338 had already flagged all three findings to the facilitator.
+
 ## [ask#2, amended pin verification — reconciliation SOUND] 2026-06-11 facilitated ~22:1xZ (THIRD landing at the [ask#3] pass)
 
 **Subject**: facilitator ask — verify the PM's second amendment of the

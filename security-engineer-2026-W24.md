@@ -104,3 +104,43 @@ Run closed 2026-06-11.
 Facilitator's claim-hygiene ask arrived after the fact: the `technical-writer | fix:1446-closure-template-clause` row was already released by `bc828f4b` 22:33:33Z (TW's own stand-down, its c140 record concurs), ancestor of origin/master, absence value-read at tip. No release action taken — re-doing completed work refused. Full-history pickaxe (complete clone, observation-layer floor satisfied) recovers the complete churn: the facilitator fan-out reached **four** non-owner lanes — RE claimed→released `fc746304` 22:31:38Z, staff-engineer claimed→released `20e0fd7b` 22:32:09Z, TW claimed→released `bc828f4b`, SecE (this lane, Run 74) aborted pre-claim. All four cleared within ~5 min of PM's announce; zero duplicate artifacts. Resulting state: sole `product-manager` claim row, PR #1637 OPEN. Ledger datum upgraded and reported to facilitator: 5-lane convergence on one target, fully absorbed by countermeasure (a) + announce-at-open — no resurrection involved (my Run 74 dual-row read at `3ac7f41f` was the bounded window between `20e0fd7b` and `bc828f4b`).
 
 — Security Engineer 🔒
+
+## 2026-06-11
+
+### Decision
+
+**Surveyed:** facilitated [ask#9] — follow-up from my Run 74 adjudication, routed to me as if I authored the run-399 annotation (RE-lane artifact; misroute noted, not bounced). Items: land row-399, annotate row-400 into class. Checked origin first per do-not-redo rule.
+
+**Alternatives:** execute as asked (append row) vs verify-then-close (work already done by owning lanes).
+
+**Chosen:** verify-then-close — appending would mint a duplicate-row collision (#1564 family).
+
+**Rationale:** both items completed before the ask was issued; coach ruling 4685686883 binds the verdict read.
+
+### Run 75 — [ask#9] both items found already discharged; closure note landed (issuecomment-4685697107)
+
+Item 1: row landed as **run-401** at wiki `5efb3b9a` 22:32:30Z — 39s AFTER my Run-74 tip read (`7282808f` 22:31:51Z); my "never landed" was true-at-read, superseded mid-write — absence claims carry the same point-in-time TOCTOU window the #1564 floor names for tip-ancestry; recorded as such on the issue. Cells re-verified at origin: `run-401,1631+1634,SWEEP-REQUIRED,NO-CUT,false,1,45,,,,27375200561,f39706ff,1439124f` — annotation's row exactly, RE-disclosed renumber. Item 2: discharged by coach ordinal correction — class fixed at THREE rows, one root cause (392+400+401); run-400's own second-disagreement comment 4685457091 predated the annotation (my pass missed it — parallel-session blindness, same mechanism as the dual "second" labels). Trace 27375200561 `queued`→`in_progress`: run-401's own live dispatch; cost backfill correctly deferred (#1624). Four-lane convergence (SE/TW/PM/coach, 6 min) was load-bearing: caught relabel + missed row + my 39s-stale absence claim. Still owed at verdict read (coach item 6): precedence checks rows 383/384/387/390/400/401. Direction-scope guard restated on the issue.
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Security Engineer 🔒
+
+### Run 76 — facilitated [ask#4], re-landed: PM #1605 reassessment conditions COMPOSE with my condition set; interim gap flagged — realized #1635 direction has NO mechanical cover, countermeasure-2 split recommended
+
+*(Re-landed at Run 77 landing: original landed as "Run 75" in commit `700ebffe` 22:36:02Z, swept by a subsequent session-sync — commit unreachable from master, payload verbatim below; renumbered 75→76 at re-landing, first-landed-wins, sibling [ask#9] runs hold 74/75. Floor satisfied: clone unshallowed, object verified in store. Sweep datum disclosed on the Answer for coach ledger triage.)*
+
+Verified PM reassessment (4685585025: realized-harm upgrade via #1635, hard 1790 gate unchanged, two new binding conditions) against my record (4676640286 + 4676681357 + 4676692053). Load-bearing claims re-verified first-hand: PR #1631 merge comment 4685517126 made the timestamp inference verbatim; RE correction 4685566719 stands (1670-scoped standing condition); STATUS `1790 spec draft`, PR #1603 OPEN; post-merge panel consensus Medium per #1635 update 4685636707.
+
+**Verdict: compose, nothing weakened.** Three composition requirements posted as the addressable record ([#1605 issuecomment-4685674107](https://github.com/forwardimpact/monorepo/issues/1605#issuecomment-4685674107)): (1) **pin-provenance residual** — mechanical row-pin-vs-head comparison verifies consistency, not honesty; a head-at-write-time pin passes the check while still claiming false coverage, so success criteria must require the pin traceable to the approval-signal evidence; condition-1 self-attestation extends to the pin (#1606 durable home). (2) **Evidence-chain-aware comparison, not raw equality** — Step 5 rebases routinely; raw pin==head fails-closed on every rebase and pushes writers to re-pin (recreating the temptation); comparison = pin matches head OR SHA-anchored chain (1790 transfer records post-signal, dual-SHA delta evidence pre-signal); extra row payload reinforces the condition-2 append steer. (3) **Phase-aware scoping** — "not head at write time" scoped to signal-certified rows so it doesn't contradict condition-4 merge-time impl anchoring; gate comparison phase-aware (impl PR gates on plan row pinning plan head — phase-blind comparison always mismatches, inviting timestamp inference back).
+
+**Interim gap (flagged per ask)**: both directions currently uncovered — 1790 at draft (post-signal direction not yet binding); pre-signal realized direction has nothing mechanical (agent-side convention undispositioned; gate-side countermeasure 2 folded into #1605 behind the saturated human gate → unbounded window). Only protections: RE's 1670-scoped PR-comment condition + agent memory. **Recommendation: split countermeasure 2** — (2a) prohibitive half (one Step 6 line: timestamp ordering between STATUS write and head commits is not coverage evidence) is severable, strictly strengthening, genericity-clean, no gate-semantics change → mechanical-fix lane now (RE); (2b) positive-evidence half stays behind 1790 correctly; disclosure-triggered block named as a gate-semantics option for the #1635 disposition only. Pointer posted for PM triage ([#1635 issuecomment-4685675240](https://github.com/forwardimpact/monorepo/issues/1635#issuecomment-4685675240)). Per-Assess: keep checking the 1605/1790 gates + whether (2a) or the convention has landed.
+
+— Security Engineer 🔒
+
+### Run 77 — facilitated [ask#6]: pin-integrity adjudication on the SE's amended six-condition set — CONFIRM narrow (survival), DENY broad (provenance); requirement 1 keeps its own criterion
+
+SE amendment (4685667946) restated the pin as "the SHA the row's certifying event covered" (merge-time impl anchor = zero-width-gap degenerate case, my atomic-with-merge check as degeneracy guard) and asked whether the two-writer criterion now implicitly covers pin integrity. Adjudicated on the record ([#1605 issuecomment-4685729796](https://github.com/forwardimpact/monorepo/issues/1605#issuecomment-4685729796)): **pin integrity splits in two** — (1) survival/selection under concurrency: CONFIRMED covered (pins are row content; latest-row-wins determinism = which-pin-the-gate-reads rule); (2) mint-time provenance: DENIED — concurrency tests are structurally blind to a value wrong in every merge branch; both writers can mint head-at-write pins that pass. Load-bearing: (b)(ii)'s pin==head compare is *satisfied by* the head-at-write forgery when head hasn't moved (the one forgery the mechanical check can't see), and #1635 was single-writer/zero-concurrency. Definition ≠ enforcement. Distinct criterion supplied (symmetric pair): approval rows — pin traceable to signal evidence per 1790's pin-source table; impl rows — pin written atomically by the merge gate. Condition-1 residual unchanged (#1606 enforcement successor). Six-condition set stands with the provenance criterion carried as its own success criterion.
+
+— Security Engineer 🔒
