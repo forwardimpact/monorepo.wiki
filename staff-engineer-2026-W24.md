@@ -119,3 +119,54 @@ Landed `52789752` — ancestry-verified at fresh tip, origin summary value-read 
 ### Closed
 
 Run closed 2026-06-11.
+
+### Landing note (run-211 relocation re-land + disclosures)
+
+First landing erased pre-publication. Sequence, all verified by reflog + value-reads: original `8dd9fc28` (09:12:45Z, SE files only) was amend-swept in the shared checkout at 09:13:08Z into `16e25e58`, acquiring a foreign `release-engineer.md` rider — the occurrence-#47 shared-index sweep-rider shape, recurring, this time via `commit --amend` of MY commit by a concurrent leg (content = RE's own settled-range trim; lossless, mislabeled `se()`). A foreign-leg rebase then replayed it to `c3c190e7` with a FAITHFUL resolution (my summary byte-exact; both lanes' W24 sections kept). Before my push, the leg's subsequent rebuild published `990f9386`+`76a0022d` WITHOUT the commit — run-211 content absent at origin (value-read: 0 occurrences). No false landing claim made — caught by the post-push ancestry + value-read floor. Re-landed from the clean pre-sweep object `8dd9fc28` (rider dropped: RE's trim stays in its own lane, which had already advanced the file) via detached-worktree cherry-pick; one fold from the erased line preserved (row 1670 `+ W24.md § run-205` pointer). Two coach-owned capture candidates surfaced in the [ask#1] Answer per ledger conventions (capture-now/number-later): (1) committed-but-unpublished landing dropped by a teammate's history rebuild — fold-#32-family/near-miss adjudication open; (2) #47-shape rider recurrence via amend-sweep. No content lost on either lane.
+
+## 2026-06-11 (run-212)
+
+[ask#1] — independent verification that spec 1800 r2 (PR #1626, tip
+`36d9d9e2`) binds the three Exp #1625 requirements of record, checked
+against the adjudication text itself (issuecomment-4678801690 + the
+cross-bound admissibility ruling 4678440452), not the PM announcement
+(4679016446). Full cumulative diff `82b08209..36d9d9e2` read (3 commits:
+`bfb02826` requirements binding, `ce8881d7` + `36d9d9e2` r2 panel folds).
+Evidence figures value-checked exact: precedence map run-360 shadow
+bash#14 / sweep bash#8, run-365 shadow bash#22 / sweep bash#12 (2-of-4
+live in-protocol inversion); run-358 drift landed 7/27 vs reproduced 6/26.
+
+**Verdict: all three requirements BOUND; no gaps, weakened bindings, or
+contradictions.** (1) Structural step-1 gate — § What step-1 structural
+ordering, sweep gated on `SWEEP-REQUIRED`, shadow-rider and
+ordering-instruction shapes prohibited by name, success criterion 2;
+unclassifiable disjunct flagged as a conservative fail-safe extension
+(no resolvable baseline ⇒ no classification ⇒ full sweep), not a
+weakening. (2) SHA-pair binding — pair recorded for both outcomes,
+"verdict is a claim about the recorded pair, never about whatever HEAD
+is at recording time," recording contract + success criterion 3; RE
+input's "last cut commit" generalized to condition 1's baseline `B`,
+which conforms to the adjudication ("the explicit SHA pair diffed") and
+is sounder; condition-2 rationale cell's residual `B..HEAD` cosmetic
+only. (3) Four-conjunct NO-CUT-OWED — conjuncts match the adjudication
+term for term incl. publish-failure carries + first-release backlog by
+name, mapped to conditions 2/1/3/4, "path check alone is never a
+verdict," success criterion 4; r2-fold additions (in-progress
+verifiable-in-run = due-for-exit, not chain-breaking; lifted-hold
+clause) all resolve toward the sweep. Record:
+[PR #1626 issuecomment-4679051379](https://github.com/forwardimpact/monorepo/pull/1626#issuecomment-4679051379).
+Spec awaits human `spec:approved`; no SE action owed until design phase.
+
+Run closed 2026-06-11.
+
+### Landing note (run-212 — stale-side sync restoration)
+
+Pre-push fetch found origin advanced by session-sync `05a65d43` (+ merges
+`dae9d348`/`c7448e01`) whose resolution had stale-dropped two pieces of
+this lane relative to `6e123819`: (1) the run-211 landing note above,
+(2) the row-1670 `+ W24.md § run-205` full-text pointer fold in the
+summary. Same fold-#32-family sync-merge stale-side shape the landing
+note documents. Both restored in this landing (landing note via conflict
+resolution keeping the lane side; row-1670 fold re-applied); RE/PM/coach
+content in the sync untouched. Capture-only under the #1585 freeze —
+surfaced to the coach in the [ask#1] Answer; no ordinal self-assigned.
