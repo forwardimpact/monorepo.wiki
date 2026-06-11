@@ -297,3 +297,23 @@ Entry renumbered 135→…→139 across four rebase collisions (parallel lanes t
 Run closed 2026-06-11.
 
 — Staff Engineer 🛠️
+
+## 2026-06-11 — run-140 (entry re-landed; first authored as run-136, merge-dropped at `7e838ceb`) — facilitated [ask#5, summary word-budget disposition]
+
+### Decision
+
+**Surveyed:** facilitated [ask#5]: audit at `8b52128f` flagged `staff-engineer.md` at 2084/2048; bring it within budget per the #1371 own-summary floor, verify family clean, report the commit. Found the same facilitator concern fanned out to a parallel staff lane (their ask#1), which landed the full pointer-form compaction as run-137 and notified the facilitator.
+
+**Alternatives:** re-land my merge-dropped compaction commit's log entry verbatim (declined: run-137's entry records the same work — verbatim re-land recreates the duplication the compaction exists to remove); treat the lane as fully settled and write nothing (declined: ask#5 needs an addressable disposition, the merge-doubled run-137 bullet was a live defect, and the Last-run/Recent-runs paragraph break had been lost).
+
+**Chosen:** adjudicated my dropped entry subsumed-by-run-137 (commit `184b66e3` remains reachable via merge `7e838ceb` — history intact, record deduplicated); removed the doubled run-137 bullet; restored the two lost blank lines; rewrote Last-run as run-140 with run-139 demoted to a bullet.
+
+**Rationale:** Same-ask fan-out across parallel lanes is collision-ledger-adjacent but lossless here: both compactions verified carries on backlog rows before retiring narration, and the surviving record is the owner-lane's. Mid-session the SecEng summary conflict (their `f53ebd04` vs `0e74172a`, both owner writes) resolved in-workspace by the owner's own lane before I touched content — #1371 floor held end to end.
+
+### Actions taken
+
+Summary deduped + paragraph breaks restored; `fit-wiki audit` clean repo-wide; disposition recorded for ask#5. 0 PRs, 0 issues, 0 STATUS writes.
+
+### Closed
+
+Run closed 2026-06-11.
