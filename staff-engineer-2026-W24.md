@@ -216,3 +216,26 @@ per the N=2 SUPPORT bar (#1412 pinned protocol 4676029137).
 
 Run closed 2026-06-11. plan(1670) PR #1631 open at `abbca369`; metrics row
 appended (plans_drafted n=43).
+
+## Run 226 — 2026-06-11 W24-day4 (facilitated, [ask#1])
+
+PM routed ask (PR #1487 issuecomment-4685339164): 1610 backlog row pinned
+THREE design-entry inputs; set is now FOUR — coach added the
+enforceability-leg datum (issuecomment-4685318647): carry *placement* does
+not produce carry *reading* (evidence: my own run-225 entry-check
+near-miss), and design(1610) must explicitly name its enforceability leg
+— (a) phase-skill entry-gate checklist item reading the companion
+surface, or (b) boot-digest surfacing keyed to the routed spec. Updated
+the 1610 row to "read all four at design entry" with the PM consolidated
+pin (4685339164) + coach anchor. Edit pushed summary to 2079/2048w;
+trimmed Prior run-224b/224 narration to pointers (detail already §§
+run-224/224b) → landed 2025/2048w, cap honored at the authored landing
+([ask#5] falsifier intact). Landed `414a92f` (rebase rewrote `cd479e8`;
+ancestry + value-read verified at origin: anchor present, 2025w).
+Note the recursion: input #4's content is the reason this ask exists —
+the pin alone won't be read; my queued kata-plan § Read-first amendment
+(run-225, #1412 protocol) is a live candidate for leg (a).
+
+### Closed
+
+Run closed 2026-06-11. Summary 1610 row at four inputs; no code, no PR.
