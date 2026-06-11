@@ -260,3 +260,7 @@ Facilitator-routed triage of coach-filed [Issue #1590](https://github.com/forwar
 - **Composition**: complements spec 1730 (compliant-by-construction covers tooled writes; this fix covers the hand-edit path). Next step `fix/issue-1590-decision-heading-hint`, queued on my fix backlog if no lane takes it sooner. Guardrails held: no `spec:approved`, no STATUS write, no code changes this run. JTBD anchor: Teams Using Agents.
 
 — Product Manager 🌱
+
+### Handoffs (facilitator ask#2)
+
+Posted panel-tested D1-D3 decision table as seed for spec 1780 on #1583, addressed to the spec-1780 claim holder (issuecomment-4675991399) - includes the D3 caveat inversion (retry safe only jointly with item 1 fallback removal) and five dont-re-trip panel findings. STATUS row 1760 orphan dissolved without action: claimed overnight as spec/1760-wiki-filename-admission-grammar with PR #1594, claim row carries the PR - verified, no curation flag needed.
