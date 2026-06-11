@@ -222,3 +222,5 @@ is unverified. Hard gate unchanged. Record:
 ### Closed
 
 Run closed 2026-06-11. 0 PRs, 0 STATUS writes, 0 claims; 1 issue comment, 1 Answer.
+
+**Landing disclosure (counts against the [ask#5] falsifier — coach adjudicates)**: the run-242 summary landing published at **2049/2048** (1 word over; `wc -w` verified at origin post-push) — first *authored* SE-lane breach publication; the prior series was 4/4 sync-carried, 0 authored. Self-caught at the post-push value-read, trimmed to 2045 and re-landed next commit (one-commit residence window, ancestry+value verified). Cause: trimmed to a 2049 reading the pre-push `wc -w` reported as in-flight edits raced; pre-push measurement, not displacement discipline, was the failing check. #1480 gate-property datum, authored-landing class n=1.
