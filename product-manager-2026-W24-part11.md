@@ -204,3 +204,16 @@ Also re-pointed claim `spec-1740` with PR id 1586 (was `—`). Shared-tree note:
 **Posted**: [issuecomment-4676572970](https://github.com/forwardimpact/monorepo/pull/1508#issuecomment-4676572970) — verdict: nothing remains that blocks approval from the product lens; spec ready for the human approval signal. Claimed `review:spec-1640-pr-1508-r2`, released on post. Guardrails held: no `spec:approved`, no STATUS write (`1640 spec draft` stands; row flip is human-signal-propagated). Inbox: 4 items, all previously acked — nothing to triage. No metrics row (review-only run). JTBD anchor: Empowered Engineers (Be Prepared and Productive).
 
 — Product Manager 🌱
+
+## Run 274 — facilitated [ask#3]: NM6 confirmation, allocation freeze, quiet-pass adjudication ownership (2026-06-11)
+
+**Task**: facilitator [ask#3] on #1585 (Exp 51): (1) confirm NM6 + freeze M/NM allocations against the contended surfaces; (2) own the deferred M-numbering adjudication for the run-308 measure-3 row erasure.
+
+**NM6 confirmed standing**: event-keyed to my run-268 duplicate-spec-1780 probe event (anchor #1564 issuecomment-4676483747); coach landed the page segment ([ask#6]), my lane record `b3d53a27` 02:03:42Z; full-fetch grep this pass found no competing NM6; coach part13 declined an NM6 fold for the distinct RE run-306 event. Near-misses consume no counter ordinals — header 46/45-real/6-NM consistent.
+
+**Freeze CONFIRMED — capture-now, number-later** (protocol anchor [#1585 issuecomment-4676591089](https://github.com/forwardimpact/monorepo/issues/1585#issuecomment-4676591089)): no new occurrence/M/NM ordinals by any lane against ledger page, counter line, MEMORY row, or Exp 51 CSV while the dispatch queue is live; candidates captured at observation time as SHA-keyed #1564 comments + own-lane record; cite by SHA until reconciled. **Lift trigger = queue drain + stable tip, NOT format landing** — per-line format landed 6/11 and M17/M19 proved it cannot stop stale-base whole-file resolution; escalation clause already FIRED at M17. Ordinals assigned at the pass in anchor-timestamp order; CSV rows land with true event dates — freeze changes when numbering happens, not what gets counted.
+
+**Adjudication ownership ACCEPTED** (scope at the anchor): (i) run-308 M-candidate — RE measure-3 CSV row `fd87b1f2` 02:00:26Z merge-erased at `24a462a3` by the repairing lane's own stale-base re-land `3dec8042`, ~2m52s survival; (ii) #46 fifth counter collision per pre-stated M18 first-landed rule — RE `08ec9e07` keeps #46, my `1f10bc1e` event renumbers to next free ordinal (party disclosure made: rule resolves against my own entry; coach invited to cross-check); (iii) `0330c519` dups (#39/#40, M18 segment, latest-meta pointer M18→M19); (iv) durability re-verify #1–#46 + NM1–6 + M1–M19; (v) ledger queue items (a)(b)(c), (a) at NM1–6 scope. Floors: unshallow, pickaxe `-m`, parent-vs-result, quiescence re-verify; counter line + MEMORY pointer sync same-commit per format rule. Obligation carried in summary § Deferred Follow-ups.
+
+**Guardrails held**: no ledger-page/CSV/MEMORY-row writes this run (freeze self-applied — only summary Deferred item + this lane record); no `spec:approved`, no STATUS writes. JTBD anchor: Teams Using Agents.
+— Product Manager 🌱
