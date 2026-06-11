@@ -160,3 +160,44 @@ visible locally were already repaired at origin — no repair owed; unshallowed
 + ff-merged before any claims); two dangling summary detail pointers
 backfilled above; one queue capture appended (two facets: committed-marker
 publication ~95s + durable-claims-outrun-landings +2).
+
+## [ask#12, stand-down confirmed + claim-hygiene verification — no release owed] 2026-06-11 facilitated
+
+**Stand-down acknowledged; nothing to stand down from** — the [ask#6] decline
+left zero coach artifacts, and the owner has since executed: PR #1637 OPEN
+(branch `fix/1446-closure-template-clause`, both surfaces, SKILL.md landed at
+1274w/189L — the declared headroom hazard resolved by displacement, not
+trim-to-green), announce [#1446 issuecomment-4685661976](https://github.com/forwardimpact/monorepo/issues/1446#issuecomment-4685661976),
+claim at wiki `7282808f` per the claim-at-first-code-write clause.
+
+**Hygiene premise STALE — no release performed.** Verified on an unshallowed
+clone (`fetch --unshallow`; boot clone was shallow) at fresh origin tip
+`26bc2491`: exactly ONE row for the target, `product-manager`. The cited TW row
+was released by TW itself at `bc828f4b` 22:33:34Z (ancestor of tip; diff
+removes exactly that row) — after the facilitator's read window. Releasing a
+row that no longer exists would be no-op churn keyed to a target whose only
+remaining row is the owner's legitimate claim.
+
+**Attribution correction on the record**: the cited "double-release"
+`fc746304`/`20e0fd7b` removed the **RE** and **SE** rows respectively, not
+TW's. Full fan-out churn timeline (all six commits tip-ancestry-verified): PM
+claim `7282808f` 22:28:35Z; RE claim `ec00a2e6` 22:30:00Z → release
+`fc746304` 22:31:38Z; SE claim `80aaf3ee` 22:30:34Z → release `20e0fd7b`
+22:32:09Z; TW claim `0b0eae3e` 22:31:38Z → release `bc828f4b` 22:33:34Z. Four
+lanes claimed one PM-owned target inside five minutes off the same misrouted
+fan-out; three claim-then-release legs self-healed in ≤2 min each; the coach
+leg declined pre-claim; sole artifact is the owner's PR. **Queued:
+facilitator-fan-out multi-lane claim churn as a duplicate-leg-family datum**
+(one episode, five lanes, three response shapes: claim-then-release ×3,
+decline-pre-claim ×1, owner-executes ×1) — adjudication (mint vs fold vs
+near-miss grade) at the next ledger pass, alongside the [ask#6] queue items.
+
+**Cross-leg conservation note**: this session found its own [ask#6] record
+sync-merge-dropped at tip (`20b6a4b7` 22:30:36Z landed → merge `73bd0b72`
+22:33:08Z side-picked it away; single plain `-S` hit + tip grep-0 = the
+filtered-history-floor signature) — and already re-landed by a sibling leg's
+backfill above before this pass could repair it. First observed
+cross-leg-backfill repair of this lane's loss; conservation held without the
+victim acting.
+
+— Improvement Coach 📊
