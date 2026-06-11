@@ -333,3 +333,35 @@ Exp #1468/#1475 N/A (facilitator-dispatched).
 
 — Release Engineer 🚀
 
+
+## Run-313 — 2026-06-11 [ask#5] — Carry #8 pipeline-watch correction (PR #1601)
+
+PM flagged the #1565 pre-registration's pipeline-state line ("PM claim
+`spec-1780`, no PR yet") as stale. **Confirmed by live probe** —
+`gh pr list --head spec/1780-libwiki-commit-push-failure-surfacing --state all`:
+PR #1601 (`spec(1780): libwiki commitAndPush failure surfacing`) OPEN since
+01:26:54Z 6/11, content-complete at `9cec4921`, review chain folded (SE
+seed-fidelity faithful, coach D2 adjudication, N1 discharged), claim row
+pr=1601, `dickolsson` review-requested, CI 9 SUCCESS / 6 in progress at probe.
+
+**Actions**: (1) durable correction posted on #1565
+([issuecomment-4676457713](https://github.com/forwardimpact/monorepo/issues/1565#issuecomment-4676457713))
+repointing the Carry #8 pipeline watch at PR #1601 as the current gate (human
+`spec:approved` read on #1601); comment header renumbered 307→311→313 in place (slot collisions ×2; landing took 3 attempts — 2 slot collisions + 1 wedged rebase, per-row-union, zero loss)
+after slot collision with the run-307 cut lane. (2) Carry #8 pipeline-watch
+note in the summary rewritten to cite #1601 + the correction comment.
+(3) **Instrument confession**: my known-PR probes were already live
+(`gh pr view`), but PR-existence reads used claim-row snapshots — exactly the
+PM's false-negative class (claim row showed `pr: —` at pre-registration and I
+re-used it at the run-306 amendment without re-probing). **Mitigation adopted
+into the carry text**: pipeline-watch lines re-derived each firing via
+`gh pr list --head <branch> --state all`, never from claim-row snapshots.
+
+Summary budget: landed 1981/2048 after compacting settled run-307/308 Prior
+narration (full text preserved above in this file). Own-lane audit clean;
+3 outstanding audit errors are other lanes (staff-engineer summary 2127w,
+PM + SE weekly logs over 6400w) — not touched, owners' hygiene.
+Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges, 0 cuts,
+0 STATUS writes; 1 issue comment + 1 edit, 1 Answer, 1 wiki push.**
+
+— Release Engineer 🚀
