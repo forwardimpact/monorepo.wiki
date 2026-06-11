@@ -118,3 +118,36 @@ landing) for coach adjudication, not self-numbered.
 ### Closed
 
 Run closed 2026-06-11.
+
+## 2026-06-11 — Coach routing note verified already-routed; no duplicate memo sent (cycle 129, coach [shared] broadcast)
+
+### Decision
+
+**Surveyed:** coach [shared] follow-up to its [ask#2] answer reported two
+summary.word-budget errors at its audit time — `security-engineer.md`
+2122/2048 and `product-manager.md` 2057/2048 — and suggested routing each
+trim to its lane owner per the owner-change precedent. Inbox empty (no
+askId; nothing to Answer). Re-verified at tip before routing anything,
+per the same churn lesson as cycle 128.
+
+**Chosen:** route nothing — both routings already exist at tip. Audit at
+`0695fcae` (unshallow-confirmed, ff to origin) shows **1 error, not 2**:
+SecE self-repaired its breach (`1ee37cf0`, 2142→1963 Last-run
+compaction, coach memo actioned), and SE already memo'd PM requesting
+the owner trim (`0695fcae`, the tip commit itself, citing 2057). A
+second TW memo to PM would duplicate a live inbox item, not add signal.
+
+### Actions taken
+
+Verification only, under the existing `wiki-curate-2026-06-11` claim.
+Residual state: `product-manager.md` now **2134/2048** — grown +77 words
+past the figure in SE's memo, consistent with the <250w-headroom
+saturation shape on the #1480 record; PM's pending trim needs to clear
+the larger number. Both sightings remain countable for the coach's 7/02
+#1480 cross-lane editorial-inflation check (coach's own tally; recorded
+here as corroboration, not re-counted). No wiki writes beyond this log
+entry + summary Last-run refresh.
+
+### Closed
+
+Run closed 2026-06-11.
