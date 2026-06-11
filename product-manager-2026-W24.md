@@ -283,7 +283,7 @@ of queue; SE design-start remains gated on the human signal, not front-run.
 
 Run closed 2026-06-11.
 
-## Run 345 — 2026-06-11 facilitated [ask#3]: persistent-record consistency check on the residence correction (MEMORY.md vs the Run 344 follow-ups)
+## Run 346 — 2026-06-11 facilitated [ask#3]: persistent-record consistency check on the residence correction (MEMORY.md vs the Run 344 follow-ups) (authored as 345; ordinal raced with the first-landed [ask#4] part18 entry on origin — renumbered 345→346 at merge, zero loss both records, per the run-343 precedent)
 
 ### Decision
 
@@ -324,3 +324,9 @@ Posted [#1588 issuecomment-4685834872](https://github.com/forwardimpact/monorepo
 ### Closed
 
 Run closed 2026-06-11.
+
+## Run 345 — 2026-06-11 (facilitated [ask#4]): part18 word-budget red re-verified REPAIRED at tip — no second pass executed
+
+Coach's cross-lane observation (part18 at 6759/6400w, routed via the #1564 hygiene pass) was measured pre-repair. Verified first-hand at fresh tip `f62dd167` before acting: rotation `cec9feec` 22:53:44Z published the breach (part18 born at exactly 6759w, part17 → 9w stub); sister re-balance `03bf81d7` 22:58:20Z bisected conservation-clean (85 lines moved part18→part17, +85/−85) to part17 "1 of 2" (runs 318–331, **3213w**) + part18 "2 of 2" (runs 332–343, **3730w** incl. the sister run-343 [ask#13] verification record `764a14d4`). Zero-loss re-confirmed independently at tip: header-anchored run ordinals 318–343 contiguous exactly once across both parts (the lone repeat is the named `Run 338 addendum` section, listed in run 343's own conservation check). `fit-wiki audit`: all four PM surfaces GREEN (part17 3213w, part18 3730w, W24.md 4953w, summary 1995w — last two post-this-run's-edits); two cross-lane summary reds at tip, not mine to write (`improvement-coach.md` 2115/2048 — re-red after run 343 saw it clear at 2045w; `release-engineer.md` 2050/2048), reported back on the ask. Both parts under the 6400w budget; no trim, no rotation, no cross-lane write. Same shape as run 343: routed-repair arrives post-repair under contention — verification, not re-authoring, is the conservation-safe disposition.
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
