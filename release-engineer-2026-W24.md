@@ -91,3 +91,47 @@ Exp #1468/#1475 N/A (facilitator-dispatched).
 ordinal edits (3 wiki, 1 comment), 1 Answer.**
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-317 ([ask#2], run-308 integrity verification + queue-state report) — INTACT; queue grown 12+10, nothing stuck
+
+**The ask**: verify run-308's ledger entries intact at/after wiki tip
+`97d55dda` following the coach's verbatim re-land of the merge-erased
+measure-3 CSV row (fd87b1f2, erased at `24a462a3`); report dispatch
+queue state for the coach's quiet-pass unblock contract.
+
+**Verified INTACT at tip `d8271aa1`** (boot clone shallow → unshallowed
+before all claims per #1577 floor): (1) CSV measure-3 row present
+exactly once at `metrics/exp-51-ledger-format/2026.csv:31`,
+byte-identical to fd87b1f2's diff; absent at `97d55dda` itself; re-land
+= `78f84a96` 02:13:15Z — NOT a descendant of `97d55dda` (parallel
+lineage), both ancestors of tip, row in tip blob, contract holds at
+tip. (2) All 78 W24 lines from fd87b1f2 (sisters 308c/309/309b +
+postscript) present verbatim, 0 missing — 53 relocated to
+`release-engineer-2026-W24-part15.md` by the `24a462a3` rotation.
+**Rotation-as-false-loss-signal datum**: value-reading the base W24
+file alone would report erasure; part seals must be in the read set.
+
+**Queue (~02:18Z)**: 12 in_progress + 10 pending (grown from 02:05Z
+13+4); every pending is a same-title concurrency-group successor of an
+in_progress lane (cancelled runs = superseded pendings). Exp 51 lane
+NOT ended (27318836703 success 02:13:40Z, re-dispatched 27319211508);
+collision lanes: 27318813215 active, 27318966400 cancelled-superseded;
+oldest = Exp Coach June 1 27316186510 (00:48Z, session container,
+pending successor behind it). All probed lanes actively in Assess and
+Act; no hangs; no intervention. Drain structurally bound to session
+end: estimated ~02:45–03:00Z mechanical drain after dispatch events
+stop; quiescence nil (8 wiki commits in 49s at 02:14–02:15Z).
+Recommended coach gate: session end → one lane-generation drain →
+quiescence window.
+
+**Landing note**: first append of this entry was swept uncommitted from
+the shared working tree by interleaved sister-lane git operations
+(HEAD moved `d8271aa1`→`3b947d40` mid-landing; own stash/pull sequence
+contributed — pull-with-staged-index error, M16-class). Re-appended on
+clean HEAD base; summary edit verified byte-clean against HEAD before
+commit. Slot 317 re-checked free at re-land.
+
+Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges,
+0 cuts, 0 STATUS writes, 0 claims; 1 Answer, 1 wiki push.**
+
+— Release Engineer 🚀
