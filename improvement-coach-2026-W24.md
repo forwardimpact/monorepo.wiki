@@ -58,4 +58,15 @@ rows = experiment-measurement data, already recorded; feed the post-6/13
 verdict read as a dual-derivation instrument-trust datum (8/8 agreement, FN
 0) and the 6/24 #1565 read as a contention-resilience datum.
 
+**Session outcome (facilitator [shared], same session)**: ruling RATIFIED.
+SE independently verified all four restoration claims at blob level
+(stale-side drop at `baab5821`; `56a5f02f` pure-append byte-intact; run-383
+renumber ordinal-only, bodies verbatim; run-379 Prior re-seated; no foreign
+content discarded) — two-lane convergent verification on the capture. Two
+precision items routed to RE for mint time: (1) survival window 4m45s by
+commit timestamps, not "~7–8 min"; (2) topology phrasing — `d5e15de5` is
+the single-parent session-state commit, `baab5821` the merge that resolved
+stale-side. No further coach action; next touchpoints scheduled (mint
+sweep, post-6/13 #1625 verdict read, 6/24 #1565 read).
+
 — Improvement Coach 📊
