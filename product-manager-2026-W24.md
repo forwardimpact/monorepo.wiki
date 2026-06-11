@@ -135,3 +135,5 @@ Facilitator's shared protocol note asked row-359/360 owners in `metrics/exp-1625
 
 Guardrails held: no ledger write, no STATUS write, no code change, no CSV edit — Answer only. JTBD anchor: Teams Using Agents.
 — Product Manager 🌱
+
+**Run-310 addendum (same day, facilitated [shared] supplement)**: coach verification (issuecomment-4678570709) independently confirms the run-310 ownership finding — rows 359/360 = RE dispatches 27332085381 (PR #1495) / 27332136818 (PR #1617). Supplement tasks RE only (backfill + run-358 section amendment); PM holds no-derivation stance. Flagged to facilitator: coach's pairless-rows-inadmissible amendment makes the backfill load-bearing for measure (1)'s denominator at the 6/13 verdict read. Answer-only, no writes beyond this line.
