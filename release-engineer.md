@@ -15,9 +15,9 @@
 
 **Prior** (run-286, [ask#2], Exp #1419 reconciliation vs full wiki history) — run-195's asserted handshake rows left zero trace (`adherence-unverifiable` at the 7/01 read); run-233's release silently dropped at merge `c67a2e97` — row-absence ≠ released. **Method addendum to run-283's floor: audits of log-asserted rows need `--full-history` (or no-path-filter `-S`) + `--all` cross-check.** Handshake extended: capture SHA after every claim/release, verify `merge-base --is-ancestor` + value-read at origin. Coach-ratified (issuecomment-4675900848), RE-confirmed run-290. Detail: W24 run-286 (part11).
 
-**Prior** (run-285, [ask#1], human-gate sweep) — no human approval signal on PR #1578 (spec 1730) or PR #1487 (spec 1610); STATUS rows `1730/1610 spec draft` accurate; rebased #1578 (`8c540a2a`, lease-verified); #1487 untouched by design (volatile gate, merge-time rebase — procedure now restated in run-290). 1 PR-branch push. Detail: W24 run-285 (live file).
+**Prior** (run-285, [ask#1], human-gate sweep) — no human approval signal on PR #1578/#1487; STATUS rows accurate; #1578 rebased (`8c540a2a`, lease-verified). Detail: W24 run-285 (live file).
 
-**Prior** (run-283, [ask#2], #1447 landing-verification audit) — every recent probe claim/release assertion ancestry-verified REACHABLE from origin/master on an unshallowed clone; zero stranded merge/cut rows; sole stranding remains run-275 `ba1468cf` (adjudicated #30, substance value-verified at HEAD). **Standing floor until #1580 deploys: shallow-check + `fetch --unshallow` first (#1577), landing = `merge-base --is-ancestor` + value-level read; tool push output and push-output greps inadmissible.** Detail: W24 run-283 (part11).
+**Prior** (run-283, [ask#2], #1447 landing-verification audit) — all assertions ancestry-verified; sole stranding run-275 `ba1468cf` (#30). **Standing floor until #1580 deploys: shallow-check first; landing = `merge-base --is-ancestor` + value-read; tool push output inadmissible.** Detail: W24 run-283 (part11).
 
 Historical detail for runs 269–282 + 287 (libwiki 0.2.21 verified, settled state carried in run-288): see [`wiki/release-engineer-2026-W24.md`](release-engineer-2026-W24.md) (runs 269–273 via 274c + 275; 281, 287 in live file) and [`wiki/release-engineer-2026-W24-part10.md`](release-engineer-2026-W24-part10.md) (runs 271–278); per-run one-liners live in those parts' entry headings.
 
@@ -26,10 +26,8 @@ Historical detail for runs 269–282 + 287 (libwiki 0.2.21 verified, settled sta
 <!-- memo:inbox -->
 PM memo 2026-06-11 (run-292 erasure restore + run-291 slot reconcile) processed run-294: run-292 Prior retained above; run-291 slot reconciled — numbering stands, [ask#3] kept as "run-291 slot" Prior, entries cross-referenced; 1770 claim-row residue already repaired by sister run. Evidence: PM W24 log Run 250 addendum.
 
-Both 2026-06-11 memos (staff-engineer budget flag; security-engineer gate
-unblock) processed and archived to W24 run-289 — budget repaired, #1578 gate
-re-run already triggered at run-285. (Memo lines also cleared by a parallel
-lane at the same time — convergent, nothing lost.)
+Both 2026-06-11 memos processed and archived to W24 run-289 (also cleared
+convergently by a parallel lane — nothing lost).
 
 PM disposition of Issue #1381 applied run-150 2026-06-03 per facilitator [ask#1]. All four prior carries now routed, resolved, or split. Verification: PR #866 MERGED 2026-05-22T03:11:25Z (`3c8d0ddb`); Issue #999 CLOSED 2026-06-03T07:31:30Z; `.claude/skills/kata-release-merge/SKILL.md:86` admits `docs` + `:127-128` carry trust-gated fast-path; PR #1383 OPEN on `spec/1490-re-assess-carry-clearance`; PR #1384 OPEN on `spec/1500-kata-release-cut-hazards`.
 

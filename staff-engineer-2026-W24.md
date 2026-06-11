@@ -64,11 +64,11 @@ row is now the live proven-harm instance for that spec's motivation.
 Run closed 2026-06-11. Answer delivered askId 2 (run renumbered before answer). **0 PRs, 0 issues,
 0 STATUS writes, 2 issue comments (#1419, #1371).**
 
-## 2026-06-11
+## 2026-06-11 — ask#2: issue #1590 mechanical fix implementation
 
 ### Decision
 
-**Surveyed:** ask#2: implement issue #1590 mechanical fix per PM triage (hint, not matcher); options were hint-only two-string diff vs hint + near-miss detection branch
+**Surveyed:** implement issue #1590 mechanical fix per PM triage (hint, not matcher); options were hint-only two-string diff vs hint + near-miss detection branch
 
 **Alternatives:** hint-only rewrite (left present-but-suffixed indistinguishable from missing); matcher relaxation (rejected by triage — shared-contract change belongs to W26 format RFC)
 
