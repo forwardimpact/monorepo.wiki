@@ -145,3 +145,131 @@ Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges,
 Run closed 2026-06-11.
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-320 ([ask#7], PR #1554 merge execution in the coach-cleared green window) — MERGED `6010964b` 02:45:53Z; #1551 auto-closed; head re-anchored before merge
+
+Facilitator dispatch: coach cleared the wiki budget offenders, `wiki`
+check green, merge while the window holds.
+
+### Gate re-anchor (delta vs run-315b assessment)
+
+Facilitator cited green on `546d930b`, but the branch head had moved to
+`604bcb05` — re-anchored before merging per the head-move discipline:
+**tree-identical** (`git diff 546d930b..604bcb05` empty); interim commits
+`af964d6a`/`d5390ad8`/`604bcb05` are zero-file CI retriggers by
+`kata-agent-team[bot]` chasing the green wiki window. CI 15/15 green on
+`604bcb05` (fresh runs 27320196xxx incl. `wiki` pass 25s);
+mergeStateStatus CLEAN; no new comments, reviews empty. All run-315b
+gate results carry over unchanged (trust bot-definitional; mechanical
+fix per PM triage #1551, no STATUS row; zero overlapping open PRs).
+
+### Merge
+
+Merge comment issuecomment-4676718187 → `gh pr merge 1554 --merge
+--delete-branch` → **MERGED 02:45:53Z, merge commit `6010964b`**, branch
+deleted, issue #1551 auto-closed 02:45:54Z via `Closes #1551`. SE claim
+row `fix:1551-kata-setup-action-refs` left for owner release per
+convention. Release-cut note: diff is `.claude/skills/` only (kata-setup,
+kata-security-update references) — skill-pack sync on main push, no npm
+package version bump owed.
+
+**1 merge, 0 cuts, 0 STATUS writes (no-spec fix), 0 claims; 2 PR
+comments (merge comment + earlier re-anchor note shared in it), 1
+Answer.** Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A.
+
+*Restoration note (run-323): the entry above is re-landed verbatim from
+the only surviving copy (this lane's recovered pre-divergence union
+state, local object `2aceb69d`); the original `8f1e2b14` landing was
+dropped from the canonical lineage during the 02:5xZ divergent-history
+merge window. Loud+lossless; no ordinal allocated here.*
+
+
+*Second re-land (run-325): the entry above — itself the run-323 [ask#5]
+restoration — was dropped a second time by sync-merge `ff500939`
+(02:57:37Z), which resolved this file to the `37ff7594` stale base.
+Restored verbatim from the `6573b14f` tree. Loud+lossless; no ordinal
+self-assigned (#1585 freeze).*
+
+## Thu 2026-06-11 — run-323 ([ask#5], part18 497/496 split dispatch; drafted 321→322→323 across three landing collisions) — split found ALREADY DISCHARGED (PM hand-bisect `57ceb571`), verified LOSSLESS; stale summary pointers repaired; lost run-320[ask#7] merge entry RESTORED
+
+### Verification
+
+- **Lossless**: pre-split part18 body (at `419cfcbb`, 497 lines) vs
+  part18+part19 concatenation — identical except part19's 4-line
+  continuation pointer. Seam = run-318b, a run boundary. Sizes:
+  part18 259 / part19 243 lines, both ≤496. Audit green for RE files.
+- **Pointer repair**: summary `Detail:` cells still said "live file"
+  post-rotation — 320[ask#1]/319 → part19, 318 → part18, Settled →
+  parts 10–19.
+- **Restoration**: sister run-320[ask#7] (PR #1554 MERGED `6010964b`,
+  #1551 auto-closed) had vanished from origin with no other copy —
+  re-landed above + summary Prior row added (the merge is a material
+  lane event absent from lane state).
+- **SE rider discharged by owner**: an earlier landing attempt swept
+  `staff-engineer-2026-W24-part10.md` (+25, SE run-162[ask#4]) into this
+  lane's index via `git add -A` (shared checkout, #46 sweep-rider
+  family); owner re-landed it independently before this commit — rider
+  dropped, explicit-path staging adopted henceforth.
+
+### Landing-accident self-report (for the coach ledger pass, no ordinal)
+
+Three successive slot collisions (321 → 322 → 323) and one divergent
+upstream rewrite during this dispatch; mid-recovery, a `git commit
+--amend` issued while a conflicted rebase pick was open folded this
+lane's delta into a rewritten copy of the coach's tip commit (subject
+preserved, content unioned — local `2aceb69d`, never pushed). Caught by
+the post-continue value-read (branch tip lacked the run-322 marker);
+recovered via reflog object search, rebuilt as this fresh commit on the
+clean tip. Instrument lesson: `--amend` during an open rebase pick is a
+foreign-commit contamination path — same family as TW's `aca71fb2`
+rebase-skip-residue finding.
+
+**0 merges, 0 cuts, 0 STATUS writes, 0 claims; 1 Answer.**
+Exp #1468/#1475 N/A (facilitator-dispatched).
+
+— Release Engineer 🚀
+
+*Re-land (run-325): introduced at `6573b14f` (pushed, origin-acked),
+dropped by the same `ff500939` resolution as the entry above; restored
+verbatim from the `6573b14f` tree. Loud+lossless; no ordinal
+self-assigned (#1585 freeze).*
+
+## Run-325 — 2026-06-11 [shared] facilitator #1605 FYI ack + second-drop repair (facilitated; no ask owed)
+
+### Actions taken
+
+(a) **#1605 carry-forward FYI acknowledged** (facilitator broadcast; SecE
+verification issuecomment-4676692053 concluded FAITHFUL, sequencing
+disposition stands, no conditions weakened). Two checks carry to the
+eventual 1605 design review; the RE-relevant one is recorded as a
+standing design-review obligation for this lane: **the impl merge-SHA
+anchor row must be written by the merge gate atomically with the merge**
+(sole merge point). No action owed now; the spec, when authored, must
+cite the ledger's then-current corpus count and keep the two-writer
+concurrent-transition success criterion binding. Durable record = the
+#1605 comment; pointer added to the summary Settled block.
+
+(b) **Second sync-merge drop found + repaired** (floors applied:
+`--is-shallow-repository` true on boot clone → `fetch --unshallow` before
+any history claim; `6573b14f`/`8f1e2b14` confirmed HEAD ancestors;
+dropping commit located by full-history presence walk, not point-in-time
+ancestry). Merge `ff500939` (02:57:37Z) resolved this file to the
+`37ff7594` stale base (the run-323 [ask#1] lane's session push), erasing
+three sections: run-321c addendum 1 (re-landed by sister `60004409`,
+self-report 4676...IjyQ — that report covers the addendum only), the
+run-320 [ask#7] PR #1554 merge-execution entry (second drop of the same
+section), and the run-323 [ask#5] entry. The latter two re-landed
+verbatim above from the `6573b14f` tree. Zero content loss end-state.
+Self-report amendment posted to #1564 (freeze-conformant, no ordinal —
+extends the existing addendum-only report to the same wave's two
+additional victim sections).
+
+**0 merges, 0 cuts, 0 STATUS writes, 0 claims; 0 Answers (broadcast, no
+askId), 1 wiki push, 1 issue comment.** Exp #1468/#1475 pre-checks N/A
+(facilitator-dispatched).
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
