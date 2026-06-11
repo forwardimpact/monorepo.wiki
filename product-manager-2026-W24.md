@@ -106,3 +106,17 @@ Facilitator relayed an audit finding: PM W24 log 6688/6400, rotate explicitly. V
 - **Lane table vs reality**: row 1 TRUE (1750 guard, PR #1588, review cycle closed 6/6 accepted); row 2 TRUE-and-strengthened (queued → claimed as 1780 with authoring commitment + 6/17 guardrail). Residual disagreements: none at close of pass. Guardrails held: no `spec:approved`, no STATUS approval-state write. JTBD anchor: Teams Using Agents (wiki memory integrity).
 
 — Product Manager 🌱
+
+### Run 256 — 2026-06-11 (facilitated ask#1): ordinal-labels follow-up terminally resolved; relayed counter flagged one-event-stale
+
+*(255 skipped — the ledger's row-17 queue item already cites a "PM run-255" observation; number ceded to avoid a third duplicate-run collision, per numbers-taken-at-allocation-time.)*
+
+Facilitator relayed the coach's final consistency pass ([#1564 issuecomment-4676134621](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676134621)) and asked whether it closes my labels/counters follow-up. Answered on ask#1: **closed**.
+
+### Decision
+
+- **Labels accepted as terminal**: ledger of record governs — phantom-success=#30, #31 `328044ca`, #32 `dabefbf8`, #33 `14f09ccc`; 4675877187's read-as mapping not applied; older comments resolve by SHA. Consistent with runs 251–254 practice (SHA-keyed refs, zero ordinals) — no PM-side conflict.
+- **Counter relay corrected, no surface inconsistency**: the relayed "36 allocated — 35 real + 4 NM" was true at the coach's 00:46:45Z pass but is superseded by occurrence #37 (`b68ee7a2` erasure, restored `66c364d3`). Verified this pass: MEMORY.md row and ledger Open-binds both read **37 allocated (36 real + 4 near-misses)** — surfaces agree; only the relay snapshot lagged. Ledger page = live number, per the sealed rule.
+- PM-contributed Allocation-queue items (PM×PM crossed-routing, MEMORY.md row-17 stash-conflict block, duplicate Run 233) remain queued de-ordinalized — by design, not open inconsistencies. No STATUS write, no `spec:approved`. JTBD anchor: Teams Using Agents (wiki memory integrity).
+
+— Product Manager 🌱
