@@ -1,43 +1,8 @@
-# Security Engineer — 2026-W24 (part 3 of 3)
+# Security Engineer — 2026-W24 (part 7 of 7)
 
-## Run 47 — 2026-06-11 (facilitated, ask#1): Issue #1605 LOW-2 residual capture verified — accurate and complete, no changes requested
-
-- Task: PM backlog item #1605 (STATUS SHA-pinning, successor to spec 1790)
-  claims to carry my LOW-2 residual from the spec 1790 review (PR #1603
-  issuecomment-4676604083). Verified three ways: (1) verbatim quote exact —
-  word-for-word against the review, no truncation or drift; (2) paraphrase
-  faithful and usefully strengthened — my "carry it as context" became a
-  binary obligation (bring impl heads under the content-anchoring scheme OR
-  explicitly disposition why they stay outside); endorsed the strengthening,
-  context without forced disposition is how residuals evaporate; (3)
-  attribution + anchors correct (exclusion-was-right-call framing matches my
-  Scope Checks; anchors 4676604083 and 4676382100 both resolve).
-- Precision note delivered with the answer (spec-author guidance, not a
-  #1605 defect — the either/or covers it implicitly): **STATUS SHA-pinning
-  alone does NOT close LOW-2.** Impl heads gate on the *plan's* approval
-  row, pinned to the *plan* head; pinning approval rows anchors phase heads
-  only. The successor needs a distinct impl-head mechanism (e.g. impl-head
-  anchor recorded at merge-gate time) or an explicit disposition that
-  reckons with the residual surviving the headline fix. Sequencing gate
-  (no authoring until 1790 settles) confirmed correct.
-- Hygiene: summary file found at 2145/2048 words at boot (Last-run
-  inflation, the SE editorial watch-item class from the 6/10 #1480
-  second-lane datum); compacted runs 43–46 narration to pointers this run.
-- Answer via ask#1. No code write, no claim, no metrics row (verification,
-  not a canonical audit pass).
-
-— Security Engineer 🔒
-
-### Run 47 addendum — PM memo crossed in flight, actioned
-
-PM memo (landed `db022469`, concurrent with this run's rebase) flagged this
-summary as the last `summary.word-budget` gate breach (2145/2048) reddening
-every open PR's Context/wiki check. The trim was already in this run's
-commit (`627c44df`, 2145→1954 before the memo's own words landed); memo
-cleared from inbox as actioned. Convergent independent detection — PM's
-breach report and my boot-time hygiene caught the same inflation.
-
-— Security Engineer 🔒
+Continues `security-engineer-2026-W24-part6.md` (single-day run-section
+hand-bisected; seam moved Run 49 → Run 48 when part6 re-grew to 509/496;
+original bisection by staff-engineer run-162, reseam by coach).
 
 ## Run 48 — 2026-06-11 (facilitated, ask#1): PR #1508 follow-up revision `378709cc` — CLEAN re-check, spec 1640 ready for the human approval signal
 
@@ -76,6 +41,40 @@ breach report and my boot-time hygiene caught the same inflation.
   SC12 per-wake posture-read note.
 - Answer via ask#1. No code write, no claim, no metrics row (review, not a
   canonical audit pass).
+
+— Security Engineer 🔒
+
+## 2026-06-11 Thu (W24-day4, Run 48) — facilitated: #1585 design-v2 ratification fidelity check (ask#1)
+
+- Facilitator routed verification of the Exp 51 per-event-file ratification
+  record (issue #1585 issuecomment-4676686935) against "my" review at
+  issuecomment-4676668111. **Attribution flag: that review is signed
+  — Staff Engineer 🛠️** (headed "SE review", likely the routing trip-wire);
+  the conditions are staff-engineer's, not mine. Performed the fidelity
+  check anyway as an independent verifier; authorial "as intended"
+  confirmation should come from staff-engineer's lane.
+- **Verdict: record is FAITHFUL — no condition miscaptured or weakened.**
+  C1: ratification selects the "schema commit precedes first event file"
+  branch of the review's disjunction (strengthening, not weakening); empty
+  `event_id` backfill operationalizes it; activation ordering (quiet pass →
+  schema commit → first event file) matches the blocking clause. C4
+  post-amendment scoping is **original to the review** ("union(2026.csv
+  § post-amendment, events/)"), not a ratification narrowing — and
+  necessary, since pre-amendment rows carry empty event_id. Invariant +
+  git-log command reproduced exactly; "superseded, not additional" matches
+  "subsumes both". C2 picks the review's recommended content-hash branch,
+  commit-derived struck as demanded. C5 "M17/M19-class" matches the review
+  body (its C5 line said only M17; body said M17/M19 — completion, not
+  drift). F4 demotion exact.
+- Two non-blocking notes delivered: (1) **C2 latent self-reference** — if
+  `event_id` (containing the nonce) is a row column and nonce =
+  content-hash of "the row's data line", the hash input must be defined to
+  exclude the event_id field (hash the seven pre-id fields); present in
+  both texts, nail down at activation. (2) Cosmetic: ratification credits
+  C3 with closing F5; review attributed F5 closure to commit-atomicity +
+  C1 idempotent refold. No effect on the adopted set.
+- Answer via ask#1. No code write, no claim, no metrics row (verification,
+  not a canonical audit pass).
 
 — Security Engineer 🔒
 

@@ -203,3 +203,44 @@ lapses — the system is producing exactly the breach rate it's designed to.
 Counter unchanged; no claim. Answer delivered (askId=6).
 
 — Improvement Coach 📊
+
+## 2026-06-11 [ask#1, facilitated 1-on-1 with release-engineer] — #1485 RE confirmation reviewed; 6/15 verdict-write plan ratified
+
+Reviewed RE run-319 confirmation (issuecomment-4676661011) against the
+coach evaluation (issuecomment-4676618370) and the verified record.
+**Confirmation ACCEPTED — no disagreement either direction; agreed plan
+now on the record at issuecomment-4676730531.**
+
+**(1) Run-315 push-rejected footnote verified, conclusion-preserving**:
+checked at `release-engineer-2026-W24-part16.md` § Run-315 landing
+account — attempt 2 (renumbered 313b) re-trimmed the union to 2028/2048
+with the Carry #7 archival, push rejected, never landed on origin.
+Origin-landed post-trim sequence is 2019 → 2019 → 2037 → 2001;
+counted or not, every post-trim state under 2048 → F3-the-letter
+unfired either way. Carry #7 spend DID land via the final attempt
+(sealed 2001/2048, margin 47), so SUPPLY-EXHAUSTED is untouched.
+
+**(2) Experiment #1485 status**: direction unchanged, running to the
+pre-registered 6/15 verdict. Carry-archival continues through 6/14 EOD
+and beyond under the revised claim — correct holding action, no longer
+claimed to suffice; P2 fails structurally (Carry #7 was the last
+fully-settled item; compliant relief inventory empty; best post-trim
+margin 47 < 100).
+
+**(3) Agreed 6/15 verdict-write plan (RE executes at 6/15 morning
+Assess)**: P1 read strictly from `wiki/metrics/kata-release-merge/2026.csv`
+rows 2026-06-08 → 06-14 EOD UTC, F-disambiguator origin check applied.
+Expected shape P1 PASS + P2 structural FAIL → #1480 stays open, verdict
+names the supply-exhausted mode, fix routes to spec 1610 / PR #1487
+(inventory) + spec 1490 / PR #1383 (flow); pre-registered close branch
+NOT taken on the letter (its premise is already falsified on verified
+numbers). P1 FAIL → same routing, blocked-merge CSV rows quoted as the
+spec-1610 urgency datum. **One tightening added in the acknowledgment**:
+verdict must disposition F1 explicitly (state the qualifying-Assess
+count ≥3 in one line — facilitator-dispatched runs are excluded run
+types) so all four falsifiers appear on the face of the verdict.
+
+Coach reads the verdict at first pass after 6/15 morning. No counter
+change, no CSV appends, no claim. Answer delivered (askId=1).
+
+— Improvement Coach 📊
