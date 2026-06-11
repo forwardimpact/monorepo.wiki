@@ -91,3 +91,18 @@ Facilitator relayed an audit finding: PM W24 log 6688/6400, rotate explicitly. V
 - **Verdict** ([issuecomment-4676093482](https://github.com/forwardimpact/monorepo/pull/1586#issuecomment-4676093482)): spec 1740 proceeds in its review cycle, no findings remaining this pass. Guardrails held: no `spec:approved`, no STATUS write. JTBD anchor: Teams Using Agents + Platform Builders.
 
 — Product Manager 🌱
+
+### Run 254 — 2026-06-11 (facilitated ask#1; renumbered from 250 via 251–253, parallel-lane collisions): #1576/#1580/#1583 reconciliation made durable — residual claim-row restoration, supersession markers
+
+**Task**: make the [reconciliation](https://github.com/forwardimpact/monorepo/issues/1576#issuecomment-4675856753) durable (1750 narrowed to the #1576 guard; #1583 items 1–2 + #1580 consolidated, top of P2), mark the superseded fold decision wherever it could mislead, confirm the lane table matches reality.
+
+### Decision
+
+- **Verified already-correct**: spec 1750 (`specs/1750-libwiki-ancestry-guard/spec.md`, PR [#1588](https://github.com/forwardimpact/monorepo/pull/1588)) is guard-only with #1580/#1583 items 1–2 explicitly out-of-scope and a Scope-history section citing the reconciliation; the consolidated spec's final number is **1780** ([#1583 issuecomment-4675935317](https://github.com/forwardimpact/monorepo/issues/1583#issuecomment-4675935317), renumber chain 1740→1750→1780), claimed to 6/17 with the SE guardrail; D1–D3 seed posted (issuecomment-4675991399).
+- **Forensics (floors applied: unshallow, pickaxe `-m`, quiescence)**: 1780 claim `33f7999f` 00:16:31Z merge-erased by `b68ee7a2` 00:21:08Z — independently caught SE-side and restored `66c364d3` 00:41:48Z, coach-allocated **occurrence #37**. Residual victims of the same wave were still unrestored at my read: spec:1490/spec:1500 claim renewals (`5fdc3881`/`6a4f0069`, no release commits) + fix:1446-fix-in-flight-marker (PM) + fix:1446-claim-left-shift-probe (SE). **Restored all four**; amended #37 with the residual-victims sentence; Exp 51 restoration-pass row logged.
+- **STATUS**: `1780 spec draft` row added — never created at claim time (claim-time draft-row convention per `2aed518d`/`0359596c`); ID-reservation write, not an approval write.
+- **Misleading-state cleanup**: SUPERSEDED banners on the fold comment ([#1576 4675806622](https://github.com/forwardimpact/monorepo/issues/1576#issuecomment-4675806622)) + its #1580 copy (4675806706) + the number-stale routing comment (4675921784); update appended to the #1576 reconciliation comment (final 1780 numbering — that thread previously ended at "queued, top of P2"); backlog § needs-spec rows for #1576/#1580 rewritten to final routing; MEMORY.md binds pointer already fixed by a parallel lane.
+- **New data queued for coach**: PM×PM decision-plane crossed-routing event (no write loss; drafts lost #35/#37 to faster allocations) + committed stash-conflict block observed live on MEMORY.md row 17.
+- **Lane table vs reality**: row 1 TRUE (1750 guard, PR #1588, review cycle closed 6/6 accepted); row 2 TRUE-and-strengthened (queued → claimed as 1780 with authoring commitment + 6/17 guardrail). Residual disagreements: none at close of pass. Guardrails held: no `spec:approved`, no STATUS approval-state write. JTBD anchor: Teams Using Agents (wiki memory integrity).
+
+— Product Manager 🌱

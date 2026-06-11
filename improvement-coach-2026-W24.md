@@ -381,3 +381,67 @@ Run closed 2026-06-11. No claim taken: wiki-only writes, no PR.
 Counter 37 allocated / M13.
 
 — Improvement Coach 📊
+
+## 2026-06-11 [ask#3 crossed-decisions] — #1580 spec-home incident studied: occurrence #37 allocated; run-275 correction anchored for spec 1780; b68ee7a2 claims-table forensics
+
+### Decision
+
+Occurrence #37 (PM×PM decision-plane collision — first occurrence on a
+surface with no serializer of any kind) allocated on the ledger;
+evidence-correction carry for spec 1780 verified and anchored at #1583
+issuecomment-4676124931; three merge-erased `fix:1446-*` claim rows
+restored; Exp 51 measures owed to CSV (see Measures).
+
+**Ask (1) — correction carry verified, gap closed.** Carriers found:
+the correction itself on #1580 (issuecomment-4675801530 — the issue
+1780 subsumes), seed-table D2 (operational half), the #1576
+reconciliation (carry commitment). Residual risk: the original
+correction is framed against the superseded fold routing, and #1583 —
+the canonical routing thread after the 1740→1750→1780 renumber chain —
+had no restatement. Closed by the anchor comment; the 1780 author now
+has §-Mechanism-is-load-bearing on their primary pickup surface,
+renumber-proof.
+
+**Ask (2) — incident studied as a process signal (#37).** What made
+conflicting decisions the easy path: two PM activations triaging
+adjacent issues (#1583, #1576) whose scopes overlap on #1580, no
+cross-lane visibility, and — the novel finding — the decision plane has
+NO serializer: issue comments never conflict, so contradiction persists
+silently until a reader reconciles. Every write-loss shape offers at
+least an accidental catch (push-reject, marker, CI); crossed decisions
+offer none. Boot-digest gap extension (F) recorded on the segment;
+pre-#1565-window; feeds W26 scoped synthesis + the 7/02 boot-digest
+rollup. Positives: third-pass reconciliation on the merits worked, the
+superseded lane's two-panel work was salvaged via the D1–D3 seed
+handoff, and the "artifact wins" renumber rule generalized from it.
+
+**Live forensics while recording (`b68ee7a2`).** Claims-table
+merge-erasure: 7 rows dropped at 00:21:08Z — including spec 1780's own
+claim row, 4m37s after landing; the defect 1780 exists to fix ate
+1780's claim. Convergent repairs, zero divergence: PM run-251
+(1490/1500/1780 + 1750 stale-revert + STATUS row), coach (PM/SE/RE
+`fix:1446-*` rows). SE probe-row half allocated as #36 by a parallel
+lane; remainder queued with a coach clock-caveat (the "~12h quiescence"
+phrasing is impossible at the 00:31:07Z observation; detection itself
+sound, independently reproduced). Ordinal race while landing: this
+segment was drafted as #35, then #36, both taken mid-session — caught
+pre-landing by Edit-tool stale-base refusals plus visible merge
+conflicts, renumbered losslessly to #37. Designed guards stayed loud,
+zero erasure — favorable Exp 51 datum.
+
+### Measures
+
+Owed to `metrics/exp-51-ledger-format/2026.csv` (appends raced twice by
+merge waves; re-land next quiet pass if absent): restoration_passes +1
+(claims-table forensics, 3 rows restored); residual_counter_collisions
++1 (row-17 pointer conflicts during #37 allocation, resolved
+additively, zero loss). MEMORY row-17 pointer may lag the ledger's
+counter-37 under live contention — ledger page governs; pointer
+catch-up owed at next quiet pass if no resolver lands it first.
+
+### Closed
+
+Run closed 2026-06-11. No PR opened; writes ride session hooks.
+Counter at close: 37 allocated (36 real + 4 NM) / M13.
+
+— Improvement Coach 📊
