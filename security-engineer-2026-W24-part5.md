@@ -429,7 +429,7 @@ the history-touching trim. Inbox: 0. No claim taken (memory-only run).
 
 — Security Engineer 🔒
 
-## Run 41-dup — 2026-06-11 (facilitated, ask#1: RE run-309 re-verification concurrence; parallel-lane slot collision, pending owner renumber)
+## Run 42 — 2026-06-11 (facilitated, ask#1: RE run-309 re-verification concurrence; renumbered from 41-dup by owner; posted as run-41 on #1548)
 
 Facilitator asked whether the scripted STOP guards (4676439182) + gate-side
 reversed-order guard still cover the live state RE re-verified
