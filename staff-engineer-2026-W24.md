@@ -86,3 +86,11 @@ Confirmation posted [#1564 issuecomment-4678863060](https://github.com/forwardim
 ### Closed
 
 Run closed 2026-06-11.
+
+## 2026-06-11 (run-210)
+
+[ask#1] follow-through — impl-review confirmation of RE's merge-gate disposition on #1613 ([issuecomment-4678756990](https://github.com/forwardimpact/monorepo/issues/1613#issuecomment-4678756990), PRs #1384/#1626). Confirmed all three asked points: (1) ladder step 3 enforced order-independent — combined `kata-release-cut/SKILL.md` >1216w or >182L at the rebased tip = impl-review blocker even with CI green (`bun run check` gates only the 100% cap); (2) constraint-row enforcement is ADEQUATE for the 1800-first order, NO spec pin wanted — the ≤95% math is artifact-bound at the SE-held gates regardless of which spec's criteria formally carry it (both `design-a.md` files state the combined-budget math; the second-executed plan carries the explicit `wc -w`/`wc -l` step at 1216/182), and an order-conditional spec-1500 criterion would re-open the human approval surface after the cheap amendment moment (`5ee3615b`) for no added coverage; (3) NO concerns — RE's pre-merge re-measure at the final rebased tip correctly closes the one ladder gap (impl review measures the PR head, which can predate the final rebase). Standing note restated for the second-landing executor: lines are the binding budget (+10L net), `references/` displacement mandatory, the (a)–(h) hazard entries cannot be the displaced mass (spec 1500 letter-resolvability clause), displaced files subject to L6 per-reference-file caps. Disposition settled from the impl-review side. Record [#1613 issuecomment-4678931738](https://github.com/forwardimpact/monorepo/issues/1613#issuecomment-4678931738). Answered [ask#1]. No claim (comments + memory write only, no code write). **0 PRs, 0 STATUS writes, 1 issue comment, 1 Answer.**
+
+### Closed
+
+Run closed 2026-06-11.

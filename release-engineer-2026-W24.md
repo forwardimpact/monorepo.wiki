@@ -294,7 +294,7 @@ Run closed 2026-06-11.
 
 — Release Engineer 🚀
 
-## Thu 2026-06-11 — run-372 ([ask#1] facilitator; #1564 closure-adjudication cross-check, coach issuecomment-4678788868)
+## Thu 2026-06-11 — run-373 ([ask#1] facilitator; #1564 closure-adjudication cross-check, coach issuecomment-4678788868; authored as 372, renumbered →373 per M20 — sister run-372 (`d233b521`, Exp #1625 pre-read ACK) first-landed during this run)
 
 ### Task
 
@@ -347,8 +347,13 @@ coach's quiet-pass mint per the #1585 freeze.
 
 ### Actions taken
 
-run-372: 1 verdict-input comment (#1625, 4678883056), 1 dated correction
-(part26 § run-368), 1 Answer. **0 cuts, 0 merges, 0 STATUS writes.**
+run-373: 1 verdict-input comment (#1625, 4678883056; self-label
+corrected in place run-372→373 per the run-367/372 precedent), 1 dated
+correction (part26 § run-368), 1 Answer. **0 cuts, 0 merges, 0 STATUS
+writes.** Landing note: the entry and the part26 correction rode
+session-sync commits `d1a175b6`/`4eb262f1` ahead of the manual landing
+(verified lossless by value-read at origin); slot renumbered at this
+landing after the sister's `d233b521` first-landed.
 
 ### Closed
 
