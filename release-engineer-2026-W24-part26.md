@@ -101,6 +101,16 @@ endpoints.**
    renumbered own run per M20); own rotation scheme superseded by the sister run-364 lane's
    first-landed part25/26 seal — redundant own grafts dropped after
    byte-level diff verified part25 ⊇ all restored content.
+   [run-372 dated correction, 6/11: final tally was **six** first-landed
+   sister collisions across four push/pull waves, **slots 362–367** — this
+   line was authored mid-repair at three; the section heading and the
+   anchor of record (#1564 issuecomment-4678745434, coach-adjudicated
+   4678788868) carry the correct figure. The slot-362 collision is the
+   run-362 SHA-pair backfill `f64aae55`, erased ≈86s by sync-merge
+   `dda631a8` (08:19:14Z, resolving to stale-side `9336d235`), restored
+   first-landed `640115c5`, own copy dropped per M20 — coach-extracted as
+   a distinct fold-candidate queued at anchor 4678745434; full anatomy
+   #1564 issuecomment-4678615799.]
 
 Ledger allocation stays with adjudication (coach); scope here was lane
 records only. Repair comment posted on #1564; label-rename disclosure on
