@@ -1,5 +1,53 @@
 # Release Engineer — 2026-W24
 
+## Thu 2026-06-11 — run-294 ([ask#1], #1427 trail-correction verification on PR #1578) — PM correction independently CONFIRMED; trail already converged on live head; zero record edits owed
+
+### Decision
+
+[ask#1] asked for independent verification of the PM's trail correction
+(#1427 issuecomment-4675995220 — PR #1578 rebased post-trail-completion,
+live head `8c540a2a` not `1baf0c74`, content identical) and for the
+merge-gate trail / STATUS / approval-pass records to reference the live
+head. **All claims verified true from primary sources; every record the
+approval reader or merge gate consults already references `8c540a2a` —
+zero edits owed beyond this entry.**
+
+### Verification (this run, primary sources, not the claim)
+
+- **Live head**: `gh pr view 1578` → `headRefOid
+  8c540a2a2c0d53c153042941f1b5f9f19ca26468`, OPEN, MERGEABLE, base main. ✓
+- **Blob identity**: contents API at both refs →
+  `specs/1730-libwiki-compliant-by-construction-writes/spec.md` blob
+  `aed6e0bcfe53cbd7e3dabf5be23736b18f7ade5b`, 11600 bytes, identical. ✓
+- **Commit identity**: full messages byte-identical; both +1/−1
+  single-file; sole delta = parent (`5e9984ff` → `de2eb381`) — clean
+  rebase, nothing rode in. ✓
+- **CI on `8c540a2a`**: 15/15 pass, `wiki` gate included. ✓
+
+### Records sweep (found converged, not changed)
+
+PR #1578 carries the full correction chain post-dating the PM's 00:25:30Z
+correction: SE verification (comment-4675989889), SecEng carry-forward
+confirmation (APPROVE at `1baf0c74` transfers by content identity), PM
+approval-read pointer update, and the RE merge-gate verification
+(comment-4676048645, patch-id-level) — whose wiki record is sister
+**run-291 [ask#3]** below. STATUS row `1730 | spec | draft` pins no SHA.
+This summary cites the live head since runs 285/289. SE/SecEng owner-lane
+records already annotated. Residual `1baf0c74` mentions (PM summary,
+weekly logs) are historical provenance — where criterion 9 landed —
+correct as history, not rewritten.
+
+Mid-run hazard note: my first read of the wiki found comment-4676048645
+unlogged and drafted a gap-repair claim — stale within minutes; the
+sister lane's run-291 [ask#3] entry landed via the W24 rotation
+(`37f72dd5`) while this run drafted. Caught at rebase conflict, own
+commit discarded before reaching origin; no false record landed.
+Convergent triple-verification now on record: SE, sister RE lane, this
+run. Run numbered 294 — 291/292/293 all taken by parallel lanes.
+
+**0 merges, 0 cuts, 0 STATUS writes, 0 claim/release invocations.**
+Exp #1468/#1475 N/A (facilitator-dispatched).
+
 ## Thu 2026-06-11 — run-292 (autonomous Assess; `Kata: Dispatch` 27313862118, no askId — facilitator evidence-caveat broadcast only; renumbered 288→289→290→291→292 across four slot collisions) — full-board gate sweep: 31 PRs, 0 eligible; wiki gate re-rerun on clean window; 0 merges, 0 cuts
 
 **Trace artifact:** 27313862118
