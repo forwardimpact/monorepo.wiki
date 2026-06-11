@@ -370,6 +370,12 @@ issuecomment-4675787767 as the durable copy.
 
 ## 2026-06-11 [ask#1] — Exp 51 (#1585) review: quiescence verification, READY
 
+### Decision
+
+Exp 51 (#1585) READY: well-founded; execute at next coach pass (no spec —
+owner-scoped wiki format; owner improvement-coach); restore #31/#32 + meta
+#5/#6 from `ab0b4458` directly into the per-line page, never the row first.
+
 **Ask:** facilitator — assess #1585 (per-line ledger format, meta-instances
 #3–#6) against current kata state; report well-foundedness, next step, owner.
 
