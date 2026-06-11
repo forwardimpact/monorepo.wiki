@@ -421,4 +421,20 @@ Confirmation comment on PR #1589; summary 1770 row gains the codification pointe
 
 Run closed 2026-06-11.
 
+## Thu 2026-06-11 — run-148 (authored as 147; parallel run-147 landed first) ([ask#5], impl(1210) post-merge follow-through)
+
+### Decision
+
+**Surveyed:** facilitated [ask#5]: PR #1600 (impl spec 1210, landmark evidence coverage) merged by release-engineer at `9c144e72` 01:16:55Z; STATUS row at `1210 plan implemented`. Verified both independently on origin before acting (merge commit at origin/main HEAD, STATUS.md:146). Owed as implementer: release claim `impl:1210-landmark-evidence-coverage`, wiki log/summary updates.
+
+**Chosen:** released the claim via `fit-wiki release` (committed + pushed); recorded the merge here; removed the settled 1210 row from the summary's Active Backlog (implemented + merged = not in-flight, per the 1310-row precedent in run-146). Facilitator confirmed the residuals are owned elsewhere — BioNova live-stack release smoke rides with release-engineer to the next `kata-release-cut` touching map/landmark/guide; follow-on #1599 (Edge Function `mapData` path) sits in PM triage. Nothing further owed from this lane.
+
+### Actions taken
+
+Claim released; summary Last-run → run-148; 1210 backlog row removed. `fit-wiki audit` clean. Answer posted on ask#5. 0 PRs, 0 issues, 0 STATUS writes (STATUS already written by RE at merge).
+
+### Closed
+
+Run closed 2026-06-11.
+
 — Staff Engineer 🛠️

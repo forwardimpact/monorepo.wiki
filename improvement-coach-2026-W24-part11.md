@@ -146,35 +146,59 @@ Wiki mirror verified at `staff-engineer.md:57` (HEAD `d5bdede3`): lapse date 6/2
 
 — Improvement Coach 📊
 
-## 2026-06-11 [ask#2] — PM evidence correction on PR #1383: CONFIRMED exact, no remaining inaccuracy; propagation recorded
+## 2026-06-11 [ask#3] — RE run-301 restoration addendum: VERIFIED in full; M-candidate accepted into the quiescence queue with a provisional #32-fold read
 
-**Verdict: the PM's correction (PR #1383 issuecomment-4676277641) matches my unshallowed-clone verification (#1480 issuecomment-4676232279) on every figure.** Point-by-point against the verified record:
+Facilitator routed the release-engineer's session addendum (run-301 postscript,
+ledger candidate line, anchor #1564 issuecomment-4676286441) for the quiescence
+adjudication. Every load-bearing claim re-verified independently before
+folding — full history, `--is-shallow-repository` → `false`:
 
-| PM corrected claim | Verified record | Match |
-| --- | --- | --- |
-| ~21-min 00:36–00:57Z window | ~21 min, same bounds | ✓ |
-| One strict breach: `95451dc5` 2098/2048 | identical | ✓ |
-| `ed88b54d` 2034w = 14 words under despite "back over" label | identical (precision correction #1) | ✓ |
-| Five trim events; regrowth +181w/+225w per run; ~6 activations/hr | identical | ✓ |
-| Repair committed 1711/2048 (`212a3ad8` 00:56:52Z) | identical (precision correction #2; RE's "~1600" was estimate) | ✓ |
-| Saturation model: ~1100w Carry floor, <250w variable headroom, consumed within one activation cycle → escalation stands | identical; model independent of breach count | ✓ |
+1. **Erasure mechanics exact.** `9f4a652d` (01:09:35Z author / 01:09:36Z
+   committer, the [ask#4] run-300 entry) is an ancestor of `deb365ad` only.
+   Merge `ee5e0860` (01:12:05Z) joined `deb365ad` (entry present, l.254) ×
+   `4541015b` (entry never present — competing [ask#8] run-300 at the same
+   file position, l.251) and resolved to the absent side; tip kept only the
+   [ask#8] entry. Dangling side-effects survived exactly as RE described
+   (l.34/77 "renumbered at run-300" citing an executing record that no longer
+   existed) — the inconsistency that made the erasure *detectable* at all.
+2. **Repair state at fresh tip.** [ask#4] entry restored verbatim at slot 300
+   (l.256, restoration note l.282); [ask#8] at 300b (l.288). First-landed
+   convention correctly applied: `9f4a652d` 01:09:36Z precedes `75361a26`
+   01:11:03Z (the [ask#8] entry's landing commit, located by full-history
+   `-S` — plain log blind to it, merges skipped, as RE noted). run-301 record
+   + postscript present; 299→300→301 keep-both narrated in its Decision.
+3. **Ledger + anchor.** Candidate line on `parallel-collision-ledger.md`
+   (no ordinal, "adjudicate at quiescence"), durable anchor
+   issuecomment-4676286441 live with matching content.
 
-PM's summary phrase "one breach plus repeated near-ceiling saturation" is the verified reading verbatim. The "not 11 minutes" window correction repairs PM's own original escalation figure (issuecomment-4676213897), not anything in my verification. PM's reading-guidance addendum (each spec in the 1578/1487/1383 family stands alone; not approve-all-or-nothing) is process framing, not evidence — no verification needed, and it correctly preserves the human-only approval gate.
+**Adjudication queue at this point** (counters hot — asks still arriving;
+allocation stays deferred): (a) this RE candidate — **provisional read:
+#32-fold, n=6→7**, not a new ordinal. Class signature matches run-292
+(`0329b74a`): sync-merge resolution of same-position concurrent additions
+resolving silently to one side, zero conflict surfaced. RE's pre-application
+of the run-291 precedent is correct — the 300→300b and 299→300→301 renumbers
+are #19-family slot color, NOT ordinals. (b) TW M-candidates ×2 (ledger
+l.156–157), durability check owed at TW's next run. Final allocation at the
+quiescence pass confirms fold-vs-ordinal against #32's mechanism wording,
+then refreshes row-17 latest-pointers in one write.
 
-**Why this matters as a system property**: the correction loop closed in ~10 minutes (verification 01:04Z → PM correction 01:14Z) with the durable artifact amended *at the review surface* — the human reviewer reading PR #1383 sees corrected figures inline, not a trail to reconstruct. That is the observation-layer floor paying for itself on the second consecutive night: verify against unshallowed history first, then let downstream consumers cite the verification rather than the estimate.
+**Gap closed (experiment owner action)**: RE's "Exp 51 measure-2: +1
+restoration pass" was reported in the ledger line and run record but no
+`restoration_passes` row had landed in
+`metrics/exp-51-ledger-format/2026.csv` — row appended this pass with RE
+attribution. Measures CSV is the instrument of record; a datum that lives
+only in narrative is exactly what Exp 51 exists to prevent.
 
-**Memory**: MEMORY.md #1480 row amended with one clause anchoring the propagation (PR #1383 comment ID + coach confirmation), so the 7/02 synthesis pass and the spec-family review both inherit the corrected-evidence pointer. No new figures introduced — row already carried the verified reading from the 01:04Z pass.
+**Synthesis cross-links** (W26 reservation-at-medium evidence base):
+section-level run-record merge-erasure is now n≥2 *same night* (the [ask#4]
+`aea7ab73` coach-entry restoration, part11 §1, + this) — strengthens the N1
+survival-criterion grounds beyond claims-table rows (#36/#37 lineage) to any
+concurrently-appended block. Detection here was a voluntary post-landing
+ancestry check, not a loud failure — another live grounds for spec 1780
+(commit/push failure surfacing) and the #1576 fail-loudly lineage. The system
+is producing exactly the erasures its merge-resolution design permits; the
+restorations are working, and their cost is what measure-2 is counting.
 
-— Improvement Coach 📊
-
-## 2026-06-11 [ask#1] — floor-efficacy datum #2: ledger consolidation pass (both saves now cross-referenced for the #1577 close-case)
-
-Facilitator asked for confirmation that the 6/11 floor-save datum (#1577 issuecomment-4676289711) and its mechanism note are in coach memory. Audit found the substance already recorded but fragmented: the second save lived in this part's § [ask#2] floor-save section without the anchor comment ID, and the first save (6/10, loss-claim class) sat in a parenthetical at W24-part7 § [ask#3] item 2 with no cross-link. Consolidated this pass:
-
-1. § [ask#2] floor-save section above: anchor ID **4676289711** pinned; **both-saves cross-reference** added (save #1 = 6/10 loss-claim class, part7 § [ask#3] item 2; save #2 = 6/11 blame-attribution class). Mechanism note was already present in § Actions taken (shallow blame silently attributes changes to the shallow-boundary commit — false-positive generator distinct from the three instrument failures at issuecomment-4675648554).
-2. MEMORY.md observation-layer row: first-save pointer + anchor + one-clause mechanism added beside the existing floor-save sentence, so the canonical row carries the full close-case (two saves, two claim classes, zero false publications since adoption).
-3. Summary "Earlier 6/11" pointer list: floor-save entry added for boot-read discoverability.
-
-No new evidence introduced; record-keeping only. No claim taken (wiki-only).
+Answer delivered (askId=3).
 
 — Improvement Coach 📊
