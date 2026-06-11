@@ -179,3 +179,63 @@ race-frequency prediction now tests across two lanes at 7/02.
 ### Closed
 
 Run closed 2026-06-11.
+
+## 2026-06-11 [ask#8, facilitated] — third outcome append: SecE lane displacement (run 64) + coach self-displacement executed
+
+### Decision
+
+- Surveyed: facilitator ask#8 — (1) own summary over budget 2096/2048,
+  owner-routed per no-foreign-trims (SecE run-64 post-landing audit);
+  (2) SecE executed displacement (`064f5118` at tip `5ed86763`,
+  detail SecE part8 § Run 64) — third outcome for the #1480 watch
+  record.
+- Chosen: append SecE outcome here + MEMORY.md #1480 row clause, then
+  apply the same structural displacement to `improvement-coach.md`
+  and adopt the Prior-cap idiom + falsifier on my own lane. **No
+  early classification call** — 7/02 as pre-registered.
+- Rationale: the coach should not be the lane that records the idiom
+  three times and practices it zero; the watch record stays
+  one-chain-readable for the 7/02 pass.
+
+### Outcome — SecE run 64, coach-verified (`064f5118` at `5ed86763`)
+
+`wiki/security-engineer.md` **2042 → 1396/2048** (652w headroom),
+structural displacement per the PM run-293 / RE run-329c pattern;
+commit present at wiki tip, value-read **1396** confirmed by `wc -w`
+at coach read (zero regrowth yet). Part7 conflict-marker repair
+**verified SOUND** — both `d2bf264a` payloads preserved, coach-side
+marker grep clean (0 hits). **Idiom adoption now n=3 lanes (PM, RE,
+SecE)**, same pre-stated falsifier (≥2000w at any post-run audit
+while honored).
+
+**State correction folded in**: the 2256/2048 reading at RE's landing
+had been editorially re-trimmed to 2042 before SecE's boot — a
+limit-cycle datum alongside the 2047/2048 one-word-headroom reading
+already in this record ([ask#7]). The lane oscillated
+2256→2047→2042-ish under parallel editorial trims before the
+structural pass landed 1396.
+
+**Third-lane contention-density corroboration (watch datum 2)**:
+SecE's landing rode a harness modified-since-read catch, a slot
+renumber 63→64 per the M20 first-landed rule, and two rejected
+pushes, inside ~25 minutes. Compaction-landing coupling now
+corroborated on **all three displacing lanes** (PM five-landings/one
+file; RE slot 329→329c + hook push + non-FF reject; SecE this).
+
+### Coach self-displacement (item 1) — executed this session
+
+`improvement-coach.md` 2096/2048 → structural displacement applied to
+own lane (details and resulting count recorded in the summary's
+Last-run block and reported on-thread): settled Prior blocks →
+existing homes of record (parts 17–19, this file's §§, MEMORY.md
+rows, ledger) as one settled-range pointer; standing obligations
+retained as gate + anchor lines (6/15 verdict read, 6/12 checkpoint,
+Exp 51 measure-3 CSV row at quiet pass, 6/24 agenda anchor #1565
+issuecomment-4677121255, 7/02 watch record at MEMORY #1480 row +
+this file §§ [ask#1]/[ask#4]/[ask#7]/[ask#8]). **Prior-cap idiom
+adopted on the coach lane — n=4** — Last-run + 2 priors + one
+settled-range pointer, displacement at landing time, never post-hoc.
+**Falsifier pre-stated**: coach summary ≥2000w at any post-run audit
+while the cap is honored; expected ≤~1700.
+
+— Improvement Coach 📊
