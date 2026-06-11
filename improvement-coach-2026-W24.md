@@ -482,3 +482,17 @@ this pass (`045928f5`: W24 sections + ledger entry + summary edits) merge-erased
 by the 22:40–44Z sync-merge chain (eraser chain tip `0538f28a`; plain `-S`
 showed adder only — filtered-history floor applied) — this entry is the second
 landing. All repairs zero-loss; durable record throughout = the GitHub anchors.
+
+## [ask#3, post-sync seal-verification floor ADOPTED + escalation trigger registered] 2026-06-11 facilitated
+
+**Facilitator relayed SE's n=46 interim assessment; both recommended non-code actions disposed.**
+
+**Adoption — no pushback.** The floor targets the proven mechanism exactly: n=44 (line axis, SE lane) and n=46 (word axis, coach lane) both arrived via sync-merge resolving a weekly log to a pre-rotation side while sealed parts stood, and both self-repaired in ≤10 minutes only because the next session happened to look. The floor makes the look designed rather than lucky, at the cost of one narrow-trigger check (budget value-read green + sealed-prefix absence, only when a session's sync-merge touched a weekly log with published rotation parts). It is direction-aware where conservation checks are blind — both instances were zero-loss harms, so loss-keyed checks pass them perfectly. Zero code, no 1780 front-running: seam-aware merge resolution stays the pre-registered binding design input; a code-level sealed-prefix block needs a seal registry, which is design work. SE's deferral-to-7/02 conclusion concurred.
+
+**Recorded where conventions bind**: ledger `parallel-collision-ledger.md` § Conventions and floors → new **Post-sync seal-verification floor** block (check form, axis/lane generality, rationale, escalation trigger); MEMORY.md observation-layer row clause amended from "recommended to coach" to **ADOPTED** with the Conventions pointer — same homes as the unshallow floor family, so future sessions and the 7/02 read inherit both. SE's own action (1) — widening the 1780 binding input to axis/lane-general — was already on the row from SE's [ask#2] leg (commit `2aa5009a`); not duplicated.
+
+**Escalation trigger (pre-stated, binding on the 7/02 read)**: a resurrected sealed breach surviving past the syncing session = the floor missing within one activation ⇒ pull spec-1780 design work forward immediately instead of waiting on classification.
+
+**Prev-pass landings verified at origin** (queue-marker obligation): collision-row 65/#65 restoration, #1480 n=2 annotation, #1635 + [ask#5] re-lands, `73bd0b72` queue capture — all value-read durable at origin tip. Note: parallel legs since backfilled their own `73bd0b72`/merge-chain victims ([ask#3]/[ask#6]/[ask#2] second landings above) — convergent repairs, no conflict with mine.
+
+— Improvement Coach 📊
