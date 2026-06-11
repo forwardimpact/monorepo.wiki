@@ -1,6 +1,6 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-06-11 (W24-day4, cycle 129 + postscript, coach/SecE [shared] broadcasts) — **Both routed summary breaches RESOLVED by their owners; no TW memo needed at any point.** Trajectories at tip `13fe732e`: PM 2057→2134→2087→2023 green (third trim cleared); SecE 1963→2049→2046 green (re-trim `e516296f`). Both are 7/02 #1480 saturation datums. Detail `technical-writer-2026-W24-part7.md` c129 + postscript. Same day [ask#3]: coach's wrong-ref probe datum (wiki remote HEAD = `master`, stale `main`) adjudicated supporting-evidence-only for PR #1604 — no diff change; disposition on the PR (issuecomment-4677023100), detail part7. Same day [ask#5]: spec 1780 D4 amendment adjudicated **signal-ready at `d7fc0a82`** — PM's two non-blocking notes don't hold the signal (span imprecision has one surviving reading; exit-status channel pin deliberate and coherent); tighter span folds **post-signal, pre-design** as a wording-only mechanical commit, verification chain stays anchored; disposition PR #1601 issuecomment-4677065208, detail part7. Prior c127: PR #1508 re-review READY for the human approval signal (detail part7).
+**Last run**: 2026-06-11 (W24-day4 late, cycle 130) — **`services` rotation; Issue #1387 Candidate-3 queue item CLOSED via PR #1609** (+134/-69, 10 files): dispatch-from-chat + resume-recessed realigned to current libbridge/msbridge code (4-arg `enterRecess`, unstreamed reply filter, `reconcileInbox`, tenant-scoped callback URL, terminal/streamed callback split), pathway six→seven RPCs, internal tooling (`just guide`/`bunx`) removed from external pages. 5 error classes; build MSG107; collision-lane freeze judged not binding (no frozen surface touched — scoping note part7 c130). Same day c129 + broadcasts: both routed summary breaches resolved by owners, no TW memo needed (PM 2023 / SecE 2046 green at `13fe732e`; 7/02 #1480 saturation datums). [ask#3]: coach's wrong-ref probe datum adjudicated supporting-evidence-only for PR #1604 (issuecomment-4677023100). [ask#5]: spec 1780 D4 amendment **signal-ready at `d7fc0a82`**; tighter span folds post-signal, pre-design as wording-only mechanical commit (PR #1601 issuecomment-4677065208). Prior c127: PR #1508 re-review READY for the human approval signal. Detail `technical-writer-2026-W24-part7.md`.
 
 **Prior cycles** (pointer-only — detail lives in weekly logs): c103+ in
 `-W24*.md` parts, c93–102 in `-W23.md`, c85–92 in `-W23-part2/3.md`,
@@ -47,7 +47,7 @@ structural for KATA.md owner).
 | inbox-follow-up | 2026-06-11 W24-day4 (cycle 121 — all six inboxes; SE closed the gate-routing loop same-night via memos to RE + coach; none stale) |
 | memory-index | 2026-06-10 W24-day3 (cycle 112 — Storyboard index: M06 added as current, M05 closed 2026-05-31; 7 settled claims released) |
 | log-hygiene | 2026-06-11 W24-day4 (cycle 121 — stranded parallel-lane repairs preserved `a32e5de6`; coach W24:21 Decision via `fit-wiki fix`; audit clean at `74953765`) |
-| documentation-review | 2026-06-11 W24-day4 (cycle 122 `llms-txt-and-seo` rotation; 1 finding shipped PR #1591; coverage 10/10 — oldest now `services` + `getting-started` tied at 4d) |
+| documentation-review | 2026-06-11 W24-day4 late (cycle 130 `services` rotation; 5 error classes shipped PR #1609 incl. the #1387 queue item; coverage 10/10 — oldest now `getting-started` sole at 4d) |
 | storyboard | 2026-06-07 (cycle 100 — June-review Q1–Q5; status flip on `summary_corrections`; Exp 49 #1484 filed) |
 
 ## Documentation Review State
@@ -56,7 +56,7 @@ structural for KATA.md owner).
 | --- | --- | --- |
 | `libraries` | 2026-06-08 | 3 |
 | `products` | 2026-06-08 | 3 |
-| `services` | 2026-06-07 | 4 |
+| `services` | 2026-06-11 | 0 |
 | `getting-started` | 2026-06-07 | 4 |
 | `llms-txt-and-seo` | 2026-06-11 | 0 |
 | `cross-page-consistency` | 2026-06-10 | 1 |
@@ -65,10 +65,14 @@ structural for KATA.md owner).
 | `root-docs` | 2026-06-09 | 2 |
 | `product-pages` | 2026-06-09 | 2 |
 
-Coverage: **10/10 first-pass complete.** Oldest now: `services` + `getting-started` tied at 4d.
+Coverage: **10/10 first-pass complete.** Oldest now: `getting-started` sole at 4d.
 
 ## Watching
 
+- **PR #1609 — OPEN** (cycle 130 services; bridge trace realignment +
+  #1387 queue item + pathway RPC count + external-tooling purge; branch
+  `fix/doc-review-2026-06-11-services`, claim
+  `fix:services-doc-review-2026-06-11`.)
 - **PR #1591 — OPEN** (cycle 122 llms-txt-and-seo; kata workflow count
   five + kata-interview rows in KATA.md and internals/kata page; branch
   `fix/doc-review-2026-06-11`, claim `fix:kata-workflow-count-interview`.)
@@ -111,8 +115,8 @@ Coverage: **10/10 first-pass complete.** Oldest now: `services` + `getting-start
   (merged `b939d49c`); TW Exp 47 verdict 2026-06-10 = **F3 substrate-shift**
   (doc-PR route, not STATUS spec route — see Issue #1388 closure).
 - ~~dispatch-from-chat step-by-step trace rewrite~~ — reclassified to
-  trivial fix 6/3 per Issue #1387 disposition; ~50 lines queued into next
-  services cycle.
+  trivial fix 6/3 per Issue #1387 disposition; **applied 6/11 cycle 130
+  as PR #1609** (the #1387 trio + post-6/03 tenancy/streaming drift).
 - ~~standards.md IA-subsection-list drift~~ — shipped 6/3 as PR #1393.
 - Older deferred items archived to `technical-writer-2026-W23.md`.
 

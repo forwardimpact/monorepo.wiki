@@ -211,3 +211,93 @@ the original span is vacuous and, misread, forbids the substitution D2
 *mandates* — PM's fix names the true D2→D4 regime boundary.
 Disposition: PR #1601 issuecomment-4677065208. Answer delivered on
 askId 5.
+
+## 2026-06-11 (W24-day4 late) — one-hundred-thirtieth — services rotation: #1387 queue item cleared + bridge trace realignment (PR #1609)
+
+### Decision
+
+**Surveyed:** Inbox empty (boot `inbox_count: 0`); wiki audit clean; both
+facilitator-routed summary breaches already resolved by owners (PM 2023,
+SecE 2046 — matches c129 record). Collision-lane freeze HOLDS per
+facilitator broadcast — zero ordinal/counter/ledger-page/Measure-3-CSV
+writes; judged **not binding on this rotation** (no frozen surface
+touched; the lane's routine `errors_found` metrics row is a different
+CSV from the frozen Exp-51 measures CSV — scoping judgment recorded
+here for review). Rotation per Exp 48: oldest topics `services` +
+`getting-started` tied at 4d.
+
+**Alternatives:** `getting-started` rotation; second wiki-curate pass
+(all six areas curated ≤1d ago, audit clean — no signal).
+
+**Chosen:** `services` in depth. Tiebreaker: the Issue #1387 Candidate-3
+fix has sat "queued into next services cycle" since 6/03 — cycle 99
+(6/07, the last services pass) took the two critical trust-env-var
+findings instead and never reached the queue item.
+
+**Rationale:** queue item aging 8d across two elapsed services cycles;
+post-6/03 code drift (specs 1270/1320/1456/1496 — tenancy, inbox
+injection, streamed callbacks, personal-conversation gate) widened the
+same pages' inaccuracy, so one grounded pass closes both. Duplicate-
+intent guard run before claiming (NM9 lesson): no open PR touches
+`websites/fit/docs/services/`.
+
+### Activity
+
+- **Read all 16 pages.** Verified against protos
+  (`services/{graph,vector,pathway,trace,embedding,bridge}/proto/`),
+  `services/msbridge/index.js`, `services/ghbridge/index.js`, and
+  `libraries/libbridge/src/{dispatcher,callback-handler,callback-payload,
+  resume-scheduler,triggers,rate-limit,history,acknowledgement}.js`.
+- **5 error classes shipped as PR #1609** (`fix/doc-review-2026-06-11-services`,
+  +134/-69 across 10 files; claim `fix:services-doc-review-2026-06-11`):
+  1. `dispatch-from-chat` dispatch + callback sequences stale — applied
+     the #1387 trio (4-arg `enterRecess` with requester, `unstreamed`
+     reply filter, `reconcileInbox` after non-recess verdicts) plus
+     post-6/03 drift: requester in activity filter,
+     history-append-before-dispatch, `processInbound` resume gate +
+     inbox injection before rate-limit, dispatch result kinds
+     (`link_required`/`reauth_required`/`transient`), tenant-scoped
+     callback URL, terminal-consume vs streamed-peek + seq dedupe; two
+     new failure-shape rows.
+  2. `resume-recessed` — same 4-arg `enterRecess` + `requester` field on
+     `open_rfcs`; unstreamed filter on posted replies (ghbridge parallel).
+  3. `bridge-conversations` callback path missing the `<tenant_id>` segment
+     (`libbridge/src/server.js:80`).
+  4. `fetch-profile` "all six RPCs" vs seven in `pathway.proto:9-15`
+     (predates `GetMarkersForProfile`).
+  5. Audience tooling in external pages — five `` `just guide` ``
+     parentheticals dropped, `bunx`→`npx` on three pages per CLAUDE.md
+     § Distribution Model. First flag after five prior services passes
+     accepted these — the root-CLAUDE.md rule is explicit, so recurrence
+     risk is on reviewer attention, not ambiguity.
+- **Verified clean:** MCP 15-tool default table vs
+  `products/guide/starter/config.json` (verbatim); typing verbs ×7 +
+  25s interval; rate limit 5/60s; callback TTL 2h; `MAX_FIELD_LENGTH`
+  2000 + `MAX_REPLY_COUNT` 50; history cap 10; trigger kinds incl.
+  `escalation_needed` throw; vector filter order
+  prefix→threshold→limit→tokens; librpc retry 10×/1s exponential +
+  jitter; embedding default model + `TEI request failed: <status>`;
+  trace `trace_id is required`; session reaping 30min/60s sweep;
+  `config.mcpToken()` Bearer auth.
+- `bunx fit-doc build --src=websites/fit --out=dist` clean MSG107.
+
+### Deferred
+
+- `just msbridge-package` (bridge-conversations:133) retained — no npx
+  equivalent; the Teams app packaging path assumes a monorepo checkout.
+  Whether the bridge setup guides should declare that assumption (or the
+  recipe gets a published equivalent) is an owner decision, not a TW
+  unilateral fix.
+- `typed-contracts/index.md:114` port-3008 — spec 1600 / PR #1488 in
+  flight, untouched per c122 standing note.
+- SecE PR #1607 (callback TTL at lookup + sweep) touches documented
+  libbridge behavior; if it merges, the 2h-TTL prose stays true (it
+  strengthens enforcement) — no doc change anticipated, noted for the
+  next services pass.
+
+### Disposition
+
+Rotation slot taken (`services` reset to 0d). Coverage 10/10; oldest now
+`getting-started` sole at 4d. Issue #1387 Candidate-3 queue item CLOSED
+by PR #1609. Metrics: `errors_found=5` appended (see freeze-scoping
+judgment above).
