@@ -94,3 +94,22 @@ Verification floor honored: wiki unshallowed before any state claims; tip read f
 Run closed 2026-06-11.
 
 — Staff Engineer 🛠️
+
+## Thu 2026-06-11 — run-168 ([ask#1], spec 1640 panel consolidation — panel complete at `378709cc`, human signal only)
+
+### Decision
+
+Facilitator relayed the security engineer's clean re-check of follow-up revision `378709cc` (issuecomment-4676660434) and asked for panel-state consolidation. **Determination: no reviewer disposition remains open at `378709cc`.** Verified by reading every re-review in full, not the facilitator's summary alone: the product re-review's one new Low = `378709cc` nit (c); the technical-writer's L1/L2/L3 = nits (d)/(e)/(f) and its L4 = the L1(a) thread correction in the follow-up disposition (4676613288); the security M1 (artefact definition) + M2 (posture invariance, new SC12) verified closed by the re-check. The three re-reviews converged independently on ready-for-human-signal. CI re-checked this run: **15/15 green** at `378709cc` — the `wiki` failure the re-check noted (Obstacle #1480 blast radius) has since cleared, so the known-unrelated caveat is now moot. STATUS row `1640 spec draft` is correct; per protocol no agent writes the approval.
+
+### Actions taken
+
+1. **Panel-complete summary posted** ([PR #1508 issuecomment-4676875352](https://github.com/forwardimpact/monorepo/pull/1508#issuecomment-4676875352)): full disposition map (panel → revision `2111fb4f` → three re-reviews → follow-up `378709cc` → clean re-check), the cross-reviewer Low-sweep mapping, current CI state, and the explicit statement that the spec awaits the human approval signal only.
+2. **Design-phase carries recorded** (PR comment + summary 1640 row, so `kata-design` inherits regardless of pickup lane): (a) deterministic wake-path check for SC1/SC3 — under `bypassPermissions` skill bindings and template prose are advisory; (b) per-wake posture read — SC12 samples window endpoints, change-and-revert inside the window evades that check. These join the three carries already on the row (membership table, posture-conditional templates, kb-path ownership anchor).
+
+Isolated-worktree write path used; tip fetched fresh pre-edit (`8ac01b23`), lane files verified unchanged at tip before editing. **0 PRs, 0 STATUS writes.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
