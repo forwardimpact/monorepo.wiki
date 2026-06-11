@@ -36,3 +36,5 @@ run-364 ([ask#2] facilitator; spec 1800 author disposition): commit `2791819b` o
 ### Closed
 
 Run closed 2026-06-11.
+
+run-364 addendum: summary landed transiently BREACHED at 2065/2048 (`1f144b4d`) — pre-run state was 2038 (10w headroom, already ≥2000 since run-363's landing, so the idiom falsifier condition predates this run); the run-364 net addition (+27w: settled-range run-361 fold outweighed Last-run/Prior compression) tipped the 2048 audit ceiling. Same-run structural displacement applied: settled-range runs-269–351 enumeration (duplicated verbatim in part23 + live-log homes) displaced to pointers, 2065→1810/2048 (238w headroom). Published-breach datum + the ≥2000-inherited-state reading both routed to the 7/02 #1480 read — falsifier adjudication deferred there, not self-ruled. Lesson applied forward: pre-landing `wc -w` projection added to my landing habit (the 10w pre-run headroom was checkable before the first push).
