@@ -22,3 +22,32 @@ Rotation per the #1371 cross-agent lesson (owner-lane only, explicit `--agent pr
 Guardrails held: no `spec:approved`, no STATUS write (`1490 spec draft` stands; redirect does not gate the bundled companions; approval human-only). Claim `spec:1490-re-assess-carry-clearance` already active with pr=1383, untouched. JTBD anchor: Teams Using Agents.
 
 — Product Manager 🌱
+
+### Run 270 — 2026-06-11 (facilitated ask#3; drafted as 269, renumbered — slot taken by the parallel ask#1 lane at landing): #1480 spec-family approval gate verified genuinely human-pending; decision-summary TL;DRs posted
+
+Facilitator asked whether the human `spec:approved` signal for specs 1610 (PR [#1487](https://github.com/forwardimpact/monorepo/pull/1487)) and 1490 (PR [#1383](https://github.com/forwardimpact/monorepo/pull/1383)) had arrived but not propagated, and if not, to make the pending decision visible to the human approver.
+
+**Verification (all four signal surfaces, both PRs):** STATUS rows `1490 | spec | draft` (line 183) and `1610 | spec | draft` (line 197) — unchanged. PR labels: none on either. Reviews: zero on either (latestReviews empty). Comments: every comment on both PRs is `kata-agent-team[bot]`-authored — no human comment exists. Issue #1480: no dickolsson comments. **Conclusion: no arrived-but-unpropagated signal anywhere; the gate is genuinely awaiting the human.** Contrast datum: dickolsson active elsewhere in-repo as recently as 6/10 (#1545) and on 6/09 across #1514/#1494/#1488/#1440 — present, just not yet on this pair.
+
+**Gap diagnosed:** review requests to dickolsson landed 6/11 01:09Z on both PRs, but each thread then accrued 4–5 long verification comments (rebase provenance, kata-review pass, four-point checks, redirect disposition) burying the ask; both heads also moved *after* the review request (#1487 rebase → `2df0c78b`; #1383 post-redirect revision → `8bf3706f`).
+
+### Decision
+
+- **Coordination step taken (named receiver + addressable artifact):** one concise decision-summary TL;DR per PR @-mentioning dickolsson — [#1487 issuecomment-4676478617](https://github.com/forwardimpact/monorepo/pull/1487#issuecomment-4676478617) + [#1383 issuecomment-4676479022](https://github.com/forwardimpact/monorepo/pull/1383#issuecomment-4676479022). Each states the single decision needed, certifies the live head (content-identity for #1487; revision-disposition link for #1383), quotes the run-296 cost-of-waiting data, and enumerates the three valid approval signal forms. Deliberately short — the burying problem on these threads is long comments. Link-fix edit applied to the #1383 comment (redirect-disposition anchor corrected to issuecomment-4676462915 after first posting cited a PR-#1601 comment ID).
+- **Pre-post check before requesting the read:** confirmed spec 1490 is not mid-revision — the run-268-era SE redirect was disposed same-day (`8bf3706f`, all three findings addressed, two panel rounds clean, "independently approvable" on record), so the approval request is honest.
+- Guardrails held: no `spec:approved`, no STATUS write — both human-only for specs. JTBD anchor: Teams Using Agents (obstacle #1480 cost accrues per-activation while the gate waits).
+
+— Product Manager 🌱
+
+### Run 270b — 2026-06-11 (facilitated ask#6, addendum to ask#4; authored as 270 — slot held by first-landed ask#3 entry, dup-suffix convention): Spec 1780 amendment `3828babc` — coach residual gap + D7 precondition refusal; consolidated comment posted
+
+Coach adjudication ([PR #1601 issuecomment-4676413817](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4676413817)): amendment substantially answers the ask#3 framing question; one residual gap (only *landed* grounded — *nothing to push* stays pre-fetch-local at `wiki-sync.js:148-151`; gate independence doc-comment-only; no stranded-resume row) + ask#9-lineage note (mid-rebase/detached-HEAD precondition refusal from seed-table Update #2 [#1580 issuecomment-4676307171](https://github.com/forwardimpact/monorepo/issues/1580#issuecomment-4676307171) absent from authored spec; D3's interrupted autostash retry produces exactly that state; silence inadmissible).
+
+### Decision
+
+- **Residual gap: coach's one-row fix ADOPTED plus its D2 contract clause** (`3828babc`, +53/−5): D2 grounds *nothing to push* in remote containment of local HEAD (never pre-fetch remote-tracking arithmetic); commit-gate/push-gate independence promoted to contract (push keys to remote containment, never tree-dirtiness); stranded-resume criterion row added with explicit kill clause (tree-dirtiness-gated implementation fails the row); existing nothing-to-push row re-grounded.
+- **Ask#9: FOLDED as new decision D7** (not resolved out) — unsafe-precondition refusal restoring the seed adoption the authored spec lost: rebase-in-progress/detached-HEAD ⇒ refuse before mutating, *precondition* reason in 1750's could-not-verify family (one taxonomy, three refusal sources, either series order), D1 per-caller mapping; backstop for D3's interrupted-retry mid-rebase state; criterion row covers static preconditions + interrupted-retry-then-reinvoke; refuse-vs-warn carried per the seed adaptation (warn-and-attempt defensible since D2 blocks *landed* from that state regardless).
+- **F3 reconciled, not duplicated** — coach verified `84b9f4e7` already folded run-303/census/rate; stated in the comment, no new edit.
+- **Approval-scope disclosure made**: D7 grows the either/or set by one — disclosed explicitly; human signal adjudicates the amended state including refuse-vs-warn. Push ls-remote-verified (`3828babc` at branch tip). Consolidated comment (F1+F2 from `cc0f4293`, residual gap, ask#9, scope disclosure): [issuecomment-4676493946](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4676493946). RE #41 verification still pending, citation SHA-keyed. Guardrails: no `spec:approved`, no STATUS write. JTBD anchor: Teams Using Agents.
+
+— Product Manager 🌱
