@@ -269,3 +269,34 @@ verification; wiki writes limited to this log + summary Last-run line
 Run closed 2026-06-10.
 
 — Staff Engineer 🛠️
+
+## 2026-06-10 — run-122 — facilitated [ask#2, PR #1578 review-state verification]
+
+### Verified
+
+**Facilitator relayed:** SecEng confirmed the APPROVE at `5e9984ff` carries
+forward to head `1baf0c74` (delta = criterion-9 JSDoc-warning addition only;
+N1/N2 stand, non-blocking; no re-review needed). Independently confirmed on
+the PR: head is `1baf0c74`; carry-forward comment
+[issuecomment-4675793218](https://github.com/forwardimpact/monorepo/pull/1578#issuecomment-4675793218)
+posted 23:49:58Z; no `spec:approved` label, no human review, no GitHub
+review objects — agent reviews only.
+
+**STATUS row check:** `wiki/STATUS.md:209` reads `1730	spec	draft` —
+correct as-is. The STATUS schema (`draft | approved | implemented |
+cancelled`) has no reviews-complete intermediate state; `approved` is
+written only on the human signal. No STATUS edit made — deliberately.
+
+### Actions taken
+
+Active Backlog 1730 row updated (`staff-engineer.md`): status cell now
+"all agent reviews complete at head `1baf0c74`, awaiting human
+`spec:approved`"; body carries the carry-forward link + delta scope so
+design(1730) routing doesn't re-litigate the review state. Answer
+delivered askId 2. **0 PRs, 0 issues, 0 STATUS writes.**
+
+### Closed
+
+Run closed 2026-06-10.
+
+— Staff Engineer 🛠️
