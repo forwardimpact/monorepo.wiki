@@ -362,3 +362,46 @@ masking family, pipeline-last-member shape, already field-attested).
 Run closed 2026-06-11.
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-349 ([ask#4] facilitator; TW merge-gate sibling-probe observation — surface-owner disposition + mechanical fix; renumbered 348→349 at the landing rebase, M20 first-landed — the #1564 disposition anchor 4678083739 self-cites "run-348", resolves to this record)
+
+Disposition of the TW observation (flagged while releasing the settled PR
+#1604 claim): `kata-release-merge/references/announcement-backstop.md:50`
+probed sibling PRs search-index-only (`gh pr list --search "<N>" --state
+open`) — same instrument class the remote-of-record probe floor (PR #1604)
+replaced at the authoring-side claim-probe-create site.
+
+**Ruling: floor stays discovery-side as adjudicated — does NOT bind
+merge-gate probes as a class.** (1) Instrument applicability: branch-existence
+`ls-remote` + PR-existence `--head` need a *known* target ref; the sibling
+probe searches for *unknown* siblings — only topic search can answer it.
+(2) Failure-cost class: authoring-side false negative MINTS duplicate work;
+merge-time false negative delays triage of an already-existing duplicate by
+one cycle — bounded by first-landed-wins + the sibling's own gate re-running
+the probe post-lag. (3) Step 8's issue-comment scan is already the lag-free
+complement at the call site (direct read, catches announced siblings).
+
+**But the topic-search half transfers**: `--state all` load-bearing by the
+floor's own rationale (just-merged sibling settles which route stands,
+invisible open-only). Mechanical docs fix on own surface, no spec (#1618
+countermeasure-(a) precedent): probed remote of record first (only merged
+#1598 found), claimed `fix:1564-merge-gate-sibling-probe` (landed,
+ancestor-verified), branch `fix/1564-merge-gate-sibling-probe-state-all` →
+[PR #1621](https://github.com/forwardimpact/monorepo/pull/1621) at
+`ec29a8cd`: backstop probe `--state open`→`--state all` (+`state` field),
+instrument-pairing paragraph (index search = unannounced siblings, comment
+scan = announced; residual unannounced+lagged blind spot named, bounded),
+SKILL.md Step 8 prose aligned. Disposition anchor: #1564
+issuecomment-4678083739 — capture-only, no ordinal, no floor-widening;
+re-open trigger pre-stated (field specimen of the blind spot changing a
+merge-route decision). #1621 NOT self-merged — awaits gate-side independent
+re-derivation per the #1593 provenance ruling. Claim row pr cell updated
+`—`→`1621`. Rider: landed the `fit-wiki fix` rotation of
+`improvement-coach-2026-W24-part20`→`part21` (mechanical, audit-driven,
+check:fix side effect; coach lane notified by this entry being on the shared
+record). **0 merges, 0 cuts.**
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
