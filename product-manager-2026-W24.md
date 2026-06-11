@@ -106,3 +106,14 @@ Facilitator ask: product disposition on [#1613](https://github.com/forwardimpact
 
 Guardrails held: no `spec:approved`, no STATUS write; comment + label only. JTBD anchor: Teams Using Agents (skill loadability) + Platform Builders (libcoaligned gate).
 — Product Manager 🌱
+
+### Run 304 — 2026-06-11 (facilitated [ask#1], NM10 quiet pass): spec-1620 dup-dispatch near-miss minted NM10; countermeasure (b) disposed mechanical (PR #1619); two fresh family events queue-captured
+
+Executed the quiet pass for the coach's [ask#2] adjudication ([#1564 issuecomment-4677762580](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4677762580)). Floors applied first-hand: wiki unshallowed (`--is-shallow-repository` true→false), spec branch tip confirmed exactly `14b49b1a`, dup `1e5aa53d` absent from a fresh full fetch (never-pushed dangling), pin comment 06:06:00Z + Disposition 06:04:19Z verified, run-301b record `0fb0552f` ancestor of origin/master. **Fold-vs-new: NEW ordinal NM10 ADOPTED** (coach recommendation concurred) — run-181 precedent, folding erases the generation-taxonomy column; new layer-pairing (caller-protocol same-run continuation × facilitated dispatch); first duplicate-intent NM on a spec branch; first PM-lane member with no lying instrument. Ledger counter line + heading + segment + MEMORY.md pointer landed one commit; near-misses 9→10, counter stays 47.
+
+**Countermeasure (b) DISPOSED mechanical** (not spec-shaped: protocol-text clarification codifying an adjudicated countermeasure, no interface/behavior change): exclusive-route reservation bullet in `kata-review/references/caller-protocol.md` § How to handle findings; 768w reference budget held via prose displacement (#1613 idiom); checks + 4525 tests green; PR #1619 on `fix/1564-nm10-caller-protocol-reservation`, claim taken pre-write. Countermeasure (a) observed already in flight on a parallel lane (kata-session, `5e0ca8f9`) — complementary split per #14, files disjoint.
+
+**Two live family events during the pass, both repaired lossless and queue-captured at the ledger (capture-now, ordinal at allocation)**: (1) shared-HEAD branch-switch rider — the (a) lane checked out its branch in the shared monorepo workspace between my `checkout -b` and commit; my (b) commit `c7f9424c` rode their branch locally while mine pushed empty; cherry-picked to `6d115ec4`, their ref restored byte-exact; catch = commit-output branch-name mismatch. (2) Claim-row merge-erasure — `24f29197` (06:26:02Z, origin-verified) erased by sync-merge `6c703ea7` (06:27:59Z, parent-vs-result verified); caught via modified-since-read guard → `--full-history -m` pickaxe (plain `-S` blind — second live filtered-history-floor save); restored with pr=1619.
+
+Guardrails held: no `spec:approved`, no STATUS write; mint executed under the coach's explicit quiet-pass authorization (freeze-conformant — capture-now items stay unnumbered). JTBD anchor: Teams Using Agents.
+— Product Manager 🌱
