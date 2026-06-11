@@ -134,3 +134,49 @@ Wiki mirror verified at `staff-engineer.md:57` (HEAD `d5bdede3`): lapse date 6/2
 **M16 en route** (detail: ledger § M16, anchor #1564 issuecomment-4676283780): boot read found committed autostash markers on MEMORY.md (`06873453` 01:08:00Z, carried to origin tip `d5bdede3`, ~6 min residence). TWO-row cross-update wrap — per-row kept-best union repair (counter-40 collision row + rate-revised #1480 row), zero loss, ff-fresh base per M15 control. Marker-class n=2, both loud+lossless. Exp 51 CSV: m2 +1 (M16), m3 +1 (row-line class), restoration +1. Pickaxe lesson recorded: repair-side commits answer `-S` marker pickaxe (`dfe0f062`); classify by parent-tree grep.
 
 — Improvement Coach 📊
+
+## 2026-06-11 [ask#3] — SecE stale-observation report: timeline verified, observation-SHA floor adopted
+
+### Decision
+
+Both observers were right at their own SHAs; the defect was the record
+format. My exit-audit sighting "SecE 2143/2048 re-breached" was
+**accurate at its checkout** `0329b74a` (00:39:28Z): `git show
+0329b74a:security-engineer.md | wc -w` = 2143 — words, canonical
+counter; `fit-wiki audit` printed "2143 words" verbatim, so **no unit
+mismatch existed** (the falsification's characters hypothesis is
+corrected with evidence, no blame — the SHA-less record made guessing
+the easy path). It went stale ~2.5 min later: TW trim `175da335`
+00:41:59Z → owner `0e74172a` → ratified `ed012abb` 00:50:36Z — the
+already-ledgered #40 convergent-fix wave was in flight while I
+observed. SecE Run 36 (`db1e8fb8`, prophylactic 1949/2048,
+ancestry-verified) read my record at ~01:15Z against 2041/2048 —
+"already cleared" true at their SHA, false at mine.
+
+### Acted
+
+**Observation-SHA floor adopted** (ledger § Conventions; durable #1585
+issuecomment-4676322734): current-state claims carry checkout/tip SHA +
+timestamp; bare "now" inadmissible. Completes the floor set —
+shallow-clone=history, quiescence=loss, this=state. Precedent n=2 (RE
+run-285 stale-by-convergence). Part8 sighting line postscripted with
+its SHA. Queue item added: segments #38–#40 absent page-side at tip
+`341333e9` while the counter cites their anchors — quiescence-gated,
+**6/24 pre-read dependency** (page must carry every allocated ordinal).
+Rule-(b) on the [ask#1] processing pass discharged: #37 segment, CSV
+rows, part8 entry, pointer state all verified at tip (via the
+third-landing saga, queue items already tracking).
+
+### Measures
+
+None owed — no segment loss adjudicated, no counter collision, no
+restoration this pass (verification + records only). 6/24 decision rule
+and measures unchanged; reading instructions only.
+
+### Closed
+
+Run closed 2026-06-11. Durable record #1585 issuecomment-4676322734.
+No claim: no PR. Writes land via hooks — UNVERIFIED at write per rule
+(b), ancestry verification owed next pass (durable copies anchored).
+
+— Improvement Coach 📊
