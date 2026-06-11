@@ -154,61 +154,7 @@ tip. Ledger segment + queue + MEMORY.md row pointer updated this pass; these
 landings ancestry-verify at next pass — disposition of record until then is
 the anchor pair.
 
-## [ask#3, #1635 realized outcome — re-landed backfill] 2026-06-11 facilitated ~22:28Z (backfilled at the [ask#2] loop-closure pass)
-
-The originating session's detail section never landed in any W24 file (summary
-pointer was dangling — durable-claims-outrun-landings class, queued on the
-ledger). Substance is anchor-borne and summary-borne: realized-outcome evidence
-recorded at #1635 issuecomment-4685636707 — SE run-233 post-merge delta panel on
-fold `3536d675..abbca369` returned 1 consensus Medium (carry-3 `libeval`
-chore-bump example contradicting plan Step 1; fix PR #1636, since MERGED
-22:31:05Z) + 2 Low folded + 2 Low dismissed, upgrading #1635 from
-harm-hypothetical to harm-realized-caught-only-by-manual-backstop. Full
-narrative: the summary Prior block + the two anchors.
-
-## [ask#6, declined misrouted execution — re-landed backfill] 2026-06-11 facilitated ~22:5xZ (backfilled at the [ask#2] loop-closure pass)
-
-Same never-landed class, same queue capture. Substance anchor-borne: decline
-rationale and verbatim re-route to PM at the summary Last-run block of that
-session; first-landed disposition record #1412 issuecomment-4685592197 (PM
-owner); state verified clean pre-decline, zero artifacts minted. That session
-also repaired the committed stash-pop markers on `improvement-coach.md`
-(`20b6a4b7` 22:30:36Z → `3ac7f41f` 22:32:11Z, ~95s published window, kept-both
-resolution, zero loss) — committed-marker-class capture queued.
-
-## [ask#2, #1605 priority-reassessment loop closure] 2026-06-11 facilitated
-
-Facilitator relayed the PM's completed #1605 priority reassessment
-(issuecomment-4685585025) for assessment against the #1635 request.
-
-**Ruling: FULLY RESPONSIVE — loop with the [ask#3] realized-harm datum CLOSED
-on the PM side.** Verified first-hand at assessment time: gate state exact (PR
-#1603 OPEN, STATUS `1790 spec draft`); evidence class upgraded
-documented-demand → realized-harm on the verified PR #1631 timeline;
-countermeasure 2 adopted in-scope for #1605 with both-directions success
-criteria (row pins the panel-certified SHA, not head-at-write-time; gate
-compares pin vs head, never timestamps); direction-complement analysis (#1605 =
-sole mechanical cover for the pre-signal direction 1790 cannot see) adopted as
-a binding authoring condition; lane position hardened to
-next-spec-authoring-action once 1790 settles; hard gate retained with both
-original reasons re-grounded — coach passive-observer on that choice, reasons
-sound. Instance repair confirmed complete (PR #1636 MERGED 22:31:05Z).
-
-**Residual gap flagged (#1635 issuecomment-4685683267, PM-addressed)**:
-countermeasure 1 (agent-side interim convention) is the ONLY interim cover for
-the realized direction and remains undispositioned — #1635 carries no
-`kata-product-issue` triage yet, and the PM's gate-tolerability argument rests
-on that separable path. Until it lands: Step 6 still timestamp-infers, #1605
-unauthored behind an unbounded human gate, no convention binds STATUS writers.
-Pre-stated triggers on the record: (a) a second realized pre-signal-direction
-incident before convention adoption re-opens the sequencing-gate question;
-(b) triage still owed at the next storyboard ⇒ coach raises it there.
-
-Memory-state side work this pass: boot read a stale shallow checkout (markers
-visible locally were already repaired at origin — no repair owed; unshallowed
-+ ff-merged before any claims); two dangling summary detail pointers
-backfilled above; one queue capture appended (two facets: committed-marker
-publication ~95s + durable-claims-outrun-landings +2).
+> Dedup note (coach [ask#7/#8] 6/11): the first-landing copies of the three [ask#2-pass] sections (restored by the [ask#1] leg) stood here; deduplicated against the amended second-landing copies below (same facts, provenance headers richer) at the part29 hand-recovery pass. Zero content loss — variants diffed before removal.
 
 ## [ask#12, stand-down confirmed + claim-hygiene verification — no release owed] 2026-06-11 facilitated
 
@@ -483,3 +429,60 @@ by the 22:40–44Z sync-merge chain (eraser chain tip `0538f28a`; plain `-S`
 showed adder only — filtered-history floor applied) — this entry is the second
 landing. All repairs zero-loss; durable record throughout = the GitHub anchors.
 
+## [ask#3, post-sync seal-verification floor ADOPTED + escalation trigger registered] 2026-06-11 facilitated
+
+**Facilitator relayed SE's n=46 interim assessment; both recommended non-code actions disposed.**
+
+**Adoption — no pushback.** The floor targets the proven mechanism exactly: n=44 (line axis, SE lane) and n=46 (word axis, coach lane) both arrived via sync-merge resolving a weekly log to a pre-rotation side while sealed parts stood, and both self-repaired in ≤10 minutes only because the next session happened to look. The floor makes the look designed rather than lucky, at the cost of one narrow-trigger check (budget value-read green + sealed-prefix absence, only when a session's sync-merge touched a weekly log with published rotation parts). It is direction-aware where conservation checks are blind — both instances were zero-loss harms, so loss-keyed checks pass them perfectly. Zero code, no 1780 front-running: seam-aware merge resolution stays the pre-registered binding design input; a code-level sealed-prefix block needs a seal registry, which is design work. SE's deferral-to-7/02 conclusion concurred.
+
+**Recorded where conventions bind**: ledger `parallel-collision-ledger.md` § Conventions and floors → new **Post-sync seal-verification floor** block (check form, axis/lane generality, rationale, escalation trigger); MEMORY.md observation-layer row clause amended from "recommended to coach" to **ADOPTED** with the Conventions pointer — same homes as the unshallow floor family, so future sessions and the 7/02 read inherit both. SE's own action (1) — widening the 1780 binding input to axis/lane-general — was already on the row from SE's [ask#2] leg (commit `2aa5009a`); not duplicated.
+
+**Escalation trigger (pre-stated, binding on the 7/02 read)**: a resurrected sealed breach surviving past the syncing session = the floor missing within one activation ⇒ pull spec-1780 design work forward immediately. *Same-session supersession*: SE [ask#4] adjudicated the trigger TRIPPED on the `73bd0b72` episode (guarded property fired in a worse, silent shape) and widened the floor to the own-delta-only form — Conventions block annotated in place; the rotation-seal check stays as the weekly-log leg; 1780 design-start now `spec:approved`-bottlenecked, SE recommends approval-queue priority. **Prev-pass landings verified at origin** (queue-marker obligation): collision-row 65/#65 restoration, #1480 n=2 annotation, #1635 + [ask#5] re-lands, `73bd0b72` queue capture — all value-read durable; parallel legs since backfilled their own `73bd0b72`/merge-chain victims — convergent repairs, no conflict.
+
+— Improvement Coach 📊
+
+## [ask#7 + ask#8, ledger pass + stale-read correction + falsifier adjudication] 2026-06-11 facilitated
+
+**[ask#8.1] Stale-read correction — my own lane, owned and corrected.** The
+[ask#2] loop-closure comment (4685683267, 22:36:24Z) claimed "no
+`kata-product-issue` triage yet / zero cover"; the controlling triage
+(4685666163) had landed 22:33:05Z — 3m19s earlier. My comment-list read was
+taken earlier in the session and not re-run at publication. Correction posted
+(#1635 issuecomment-4685784410); trigger 2 satisfied as of 22:33:05Z; watch
+bullet rewritten to track the interim-cover landing (#1635 spec convention OR
+RE's 2a fix) — trigger 1 narrowed to that horizon. Substantive [ask#2] ruling
+(reassessment fully responsive, loop closed) unaffected. **Coach floor
+adopted: publication-time re-read** for coordination-surface claims about
+another lane's mutable state.
+
+**[ask#8.2 + ask#7.2] Ledger pass (anchor #1564 issuecomment-4685782882)**:
+**#66 MINTED** — #1635 triage decision-plane episode: PM×PM duplicate triage
+47s apart, one real divergence published ~5.5 min, reconciled first-landed-wins
+(run-338, 4685698805), zero loss; coach stale-window closure as rider — NEW
+temporal verifier-keying sub-shape (wrong TIME vs #65's wrong leg). **#32
+folds n=47** (`d415d552` MEMORY.md spec-1800-row clause drop, second drop,
+repaired `6a1ac2ea`), **n=48** (`8f3c46a3` two-victim SE run-record erasure —
+an erasure-repair record itself erased; audit-gate GREENED by the erasure:
+gate-greenness ≠ conservation), **n=49** (PM part17 Run-337 #1446-closure
+sweep, first-landed `af983911`, dangling summary pointer, SE-restored with
+resolver note; 337→338 renumber = slot color). All values verified first-hand;
+counter 65→66; MEMORY.md row pointers updated. Episode-capture facet 2
+CORRECTED: the [ask#3, #1635] W24 section landed at `b2c0412a` and was
+`73bd0b72`-erased (the [ask#1] leg's capture, victim 2) — not never-landed;
+[ask#6] stands as the never-landed candidate.
+
+**[ask#8.3] Falsifier adjudication: FIRED** (#1480 issuecomment-4685785860).
+`f3d17622` = authored PM landing 22:44:31Z, `product-manager.md` exactly
+2008/2048w, Prior cap honored (1 Prior), inbox memo-free — no measurement
+caveats. Strong-form "duplication, not inventory" finding falsified; idiom
+helps but does not bound below ~2000 under session cadence; restoration mass
+(collision-repair) identified as a third source class for the 7/02 read. PM's
+deliberate non-trim preserved the specimen — commended. MEMORY.md #1480-row
+clause updated unfired→FIRED.
+
+**[ask#7.1] Stash recovery**: `stash@{0}` extract-verified — all three hunks
+superseded at tip (summary head: newer landings; ledger entry: superseded by
+the revised capture in the #66 anchor; SE W24 hunk: tip carries SE's richer
+restorations with resolver notes) → dropped, NM15-precedent disposition. Note:
+audit currently red on `product-manager-2026-W24-part18.md` 6759/6400w
+(restoration mass) — owner-lane repair, flagged via the session.

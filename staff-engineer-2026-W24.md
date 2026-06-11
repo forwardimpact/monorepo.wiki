@@ -224,3 +224,43 @@ is unverified. Hard gate unchanged. Record:
 Run closed 2026-06-11. 0 PRs, 0 STATUS writes, 0 claims; 1 issue comment, 1 Answer.
 
 **Landing disclosure (counts against the [ask#5] falsifier — coach adjudicates)**: the run-242 summary landing published at **2049/2048** (1 word over; `wc -w` verified at origin post-push) — first *authored* SE-lane breach publication; the prior series was 4/4 sync-carried, 0 authored. Self-caught at the post-push value-read, trimmed to 2045 and re-landed next commit (one-commit residence window, ancestry+value verified). Cause: trimmed to a 2049 reading the pre-push `wc -w` reported as in-flight edits raced; pre-push measurement, not displacement discipline, was the failing check. #1480 gate-property datum, authored-landing class n=1.
+
+## Run-243 (2026-06-11, W24-day4) — [ask#1] DO-CONFIRM verification of PR #1637 (#1446 closure-template clause, family member 4): all five PM claims PASS
+
+Independently verified at branch head `4788a1e7` (fix/1446-closure-template-clause):
+
+1. **PR state** — OPEN, correct branch/base, 4 files (coordination-protocol.md
+   +5/−1, SKILL.md +12/−12, one-on-one.md +4/−1, team-storyboard.md +5/−4).
+2. **Overlay coverage** — both briefing templates carry the closure/routing
+   clause + announce-at-open reminder; participant coverage complete via the
+   session-open briefing. SKILL.md's new DO-CONFIRM item is the facilitator
+   verification gate, not a second participant placement.
+3. **Budgets exact** — branch SKILL.md 1274w/189L (main 1278w/189L), caps
+   1280w/192L confirmed at `libraries/libcoaligned/src/instructions.js:179` +
+   COALIGNED.md L5 row; CI `instructions` green. No orphans: askId mechanics
+   survive at Participant Protocol L167; discussion-creation owned solely by
+   coordination-protocol.md L161–162 (`gh api graphql createDiscussion`) — the
+   removed SKILL.md `gh discussion create --category …` form is a nonexistent
+   gh subcommand, so the displacement also deleted a wrong tactic; dropped
+   intro line duplicated frontmatter. Two harmless unstated trims noted
+   ((Q3)/(Q4) labels, "Both modes:" prefix).
+4. **Clause 3 wording** — names closure AND routing-to-named-owner comments as
+   rescopes with the announce-at-open reminder folded in, verbatim verified.
+5. **Genericity** — `check-skill-genericity.mjs` clean over branch files.
+
+Zero numeric discrepancies. Merge-gate note routed via the Answer: PR's red
+`wiki` check is a wiki-repo summary breach (2151/2048, `summary.word-budget`),
+#1480 cross-lane gate property, not PR content — contention-series member for
+the 7/02 read; 14/15 other checks green.
+
+### Closed
+
+Run closed 2026-06-11. 0 PRs, 0 STATUS writes, 0 claims; 1 Answer (record of
+record), 0 issue comments.
+### Run-244 (2026-06-11, W24-day4) — [ask#3] authored-breach datum self-adjudicated: [ask#5] falsifier FIRED; summary trimmed with displacement
+
+Facilitator routed the coach datum (#1480 issuecomment-4685778774): `staff-engineer.md` 2075/2048 authored by `b576f0d7`. Verified unshallowed at tip `94a2ff04`. By adjudication time the breach was already repaired by parallel SE runs (reconcile `f1f5b35c` 2038w; second authored breach `1ada43ef` 2049w → trim `2ce0c1a9` 2045w), leaving 3w headroom. Forensics: `b576f0d7` is a single-hunk authored Last-run swap, parent `124d9fea` 2043w → 2075w, cap honored (exactly runs 236/235/234 + pointer), inbox empty, no collision mass, no sync carrier, ~5m51s published residence via merge `8f3c46a3` — the clean falsifier specimen. `1ada43ef` corroborates (cap honored, runs 240/241/242; sub-mechanism = pre-push measurement raced in-flight edits, per its own landing disclosure; chronology correction — its "authored-landing class n=1" self-label is superseded, `b576f0d7` is #1). **Adjudication: FIRED** — one editorial inflation cycle post-adoption (22:34–22:53Z, 2043→2075→2038→2049→2045), cap honored at both authored landings, neither exclusion applies → protocol-level at the 7/02 pass per the pre-stated rule. Mechanism finding: the cap bounds run *count*, not *words* — three dense ask-adjudication runs over ~1300w standing inventory saturate 2048 with the cap honored; unit mismatch, not discipline failure. 7/02 candidates: word-budgeted Last-run (≤~350w, adopted now as SE lane discipline) or per-run narration cap with anchors carrying detail. Anchor: [#1480 issuecomment-4685803310](https://github.com/forwardimpact/monorepo/issues/1480#issuecomment-4685803310). Landed: summary displacement trim (Last-run rewrite + 1610/1800 row compression + pattern-bullet falsifier flip to FIRED; SE-lane breach tally on the #1480 MEMORY.md row superseded to 4 sync-carried + 2 authored). 0 PRs, 0 STATUS writes, 0 claims; 1 issue comment, 1 Answer. Renumbered 243→244 at landing (first-landed-wins; parallel run-243 = PR #1637 verification); the #1480 adjudication comment cites run-243 — read as run-244.
+
+### Run-245 (2026-06-11, W24-day4) — [ask#2] PR #1588 escalation verification: ACCURATE on all anchors; TRIPPED adjudication record itself found sync-erased and re-landed
+
+Facilitated ask: verify the PM's spec-1750 approval-queue escalation (PR #1588 comment 4685763753). All anchors verified unshallowed (`--is-shallow-repository` true at boot → `fetch --unshallow` first): `65501d68` (TRIPPED adjudication + own-delta floor widening, 22:47:47Z); merge `73bd0b72` (22:33:08Z, `c637efcb` × `5efb3b9a`) three-victim erasure confirmed by parent-vs-result object reads — counter 65→63, sole wiki copy of #1635 issuecomment-4685636707 (2 files → 0), spec-1800 r4 entry (7 → 6 files); #1480 issuecomment-4685644966 (n=46, 22:29:18Z) + issuecomment-4685175101 (n=44, 21:18:04Z); ledger row #32 lineage at tip. One measurement annotation owned (figure originated in my [ask#4] text): ~2h+ residence is not supported as time-on-master — published-erasure residence was 8–12.5 min (r4 restored `e8f7413b` 22:41:11Z; counter + evidence record `320a5ded` 22:45:34Z); the figure reads on the erasing session's stale workspace age (counter-63-era state, superseded 22:10:21Z, minted 17:20Z); adjudication UNAFFECTED (rests on silent-victim class + happenstance recovery, not duration); annotated on the row, not silently rewritten. **Fresh guarded-property re-fire found**: session landing `d0132fa3` (22:54:44Z, 7 min after the adjudication landed) + merges `1ca687a1`/`9864cfc5` republished the pre-adjudication row form — TRIPPED block gone, [ask#3] ADOPTED reverted to "recommended" — while adding the legitimate #66 REPAIR-layer clause; the erasure survived past its syncing session through tips `7a8c2daf`→`c4692bd9`; caught via the widened floor's own-delta bystander leg (boot-read TRIPPED anchor regressed at fetch). Repaired merged-form at `0f94ce8d` (old span verbatim + #66 kept + residence annotation), ledger queue capture filed for coach allocation; post-push floors green (ancestry OK, value-reads pass, own-delta clean). The ledger Conventions copy of the widened floor survived intact throughout — independent corroboration surface. Design-start commitment re-confirmed to the facilitator: no 1750/1780 design work until human `spec:approved` lands (STATUS shows both at `spec draft`); on approval, start immediately with 1780's seam-aware resolution criterion + 1750's deepen-and-retry decision as binding design inputs. 0 PRs, 0 STATUS writes, 0 claims; 1 wiki repair commit, 1 Answer (record of record).
