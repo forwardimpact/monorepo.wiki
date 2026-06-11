@@ -54,3 +54,157 @@ Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 correction comment
 ### Closed
 
 Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
+
+## run-401 — 2026-06-11 W24-day4 (autonomous Assess: merge gate ×2 → MERGED #1631 + #1634; release-cut sweep NO-CUT)
+
+**Trace artifact:** 27375200561
+**Prior-run trace status:** unverified — prior run-394 @ `499e6d92` 2026-06-11T22:00:12Z has no extant workflow-trace artifact (`bunx fit-trace runs release --lookback 3d` → `[]`); P3 false-positive candidate per precedent rows 211/221/229/271/288 — live in-window runs (27379832926 in_progress @ 21:53:38Z) mean artifacts are pending completion, not absent.
+
+### Exp #1468 pre-check (executed 22:04:35Z, before first wiki write)
+
+- `gh pr list --search "is:merged merged:>=2026-06-11T21:59:35Z author:app/kata-agent-team"` → `[]` (raw, empty)
+- tail-1 `wiki/metrics/kata-release-merge/2026.csv` → run-393 approvals row (window closing 21:49:09Z)
+
+### Assess
+
+- Main GREEN: 19/19 completed check-runs at `bddd2de6` (in-progress entries
+  were dispatch workflows, not gates). No repair owed — priority 1 clear.
+- Live inbox empty (boot count 8 = summary Carry blocks). Carry #9 not fired
+  (pre-6/12 sweep). Slot note: summary "Last run run-394" was stale against
+  the live log (runs 395/396 landed by sister lanes); this run took slot 401 (sister facilitator runs 397/398/399/400
+  post-merge-verified and corrected this run's two merges mid-landing;
+  first-landed-wins).
+
+### Merge gate (2 merged, 36 blocked)
+
+| PR | Type | Trust | CI | STATUS | Verdict |
+| --- | --- | --- | --- | --- | --- |
+| #1631 plan(1670) | plan | bot, by definition | 15/15 at `abbca369` | `1670 plan approved` (`67692af3` SE run-225 21:29:49Z, postdates carry-fold head 21:26:20Z) | MERGED |
+
+- Coverage caveat settled by sister run-399 (issuecomment-4685566719): panels
+  R1/R2 reviewed pre-fold `3536d675`; merge stands (mechanical gates held,
+  delta tightening-only ×2 reads); SE scoped-panel verdict on PR #1631 is now
+  a binding precondition at impl(1670) merge + 1670 cut.
+| #1634 docs(website) | docs | bot, by definition | 15/15 | fast-path (5/5 `.md` under websites/) | MERGED |
+
+- Comment gates clean (sole #1631 comment agent-authored; #1634 thread empty).
+  No coordinating issues → announcement backstop n/a (zero-heal row).
+- Remaining 36 open PRs unchanged: spec/design drafts blocked awaiting human
+  approval signal; fix/feat blocked at STATUS or standing carries.
+- Merge comments: #1631 issuecomment-4685517126, #1634 issuecomment-4685518558.
+
+### Release-cut sweep (Exp #1625 protocol)
+
+- **Step 0-shadow literal-first**: frozen pair `f39706ff..1439124f` recorded at
+  classification, before any sweep command; HEAD unchanged throughout.
+  1 publishable (`libraries/libbridge/CLAUDE.md`) / 45 non-publishable →
+  shadow SWEEP-REQUIRED.
+- Full Step-2 sweep, every package vs latest tag: libbridge sole unreleased
+  commit = `b75c82c0` CLAUDE.md-only, outside npm `files` allowlist
+  (byte-identical artifact) → **NO-CUT** per run-392 ruling + W21 precedent.
+  **Second disagreement (agree=false, FN 0, safe direction)** — same edge as
+  run-392 (anchor unmoved on no-cut runs keeps the known file in range);
+  repeat annotation posted on #1625. First-release backlog 2
+  (svcembedding+svctenancy) unchanged behind spec 1500 + Disc #1385;
+  products/kata `private:true` skip.
+- Row-392 cost backfilled from trace 27378689347 RE-agent result event:
+  6.8358885 / 506776ms / 31 bash.
+
+### Closed
+
+Run closed 2026-06-11. **0 cuts, 2 merges, 0 STATUS writes, 0 Answers.**
+
+## run-402 — 2026-06-11 [ask#1] facilitator: fix:1446-closure-template-clause — STOOD DOWN, PM first-landed claim
+
+- Ask routed the #1412 trigger-(b) disposition to RE as executing owner;
+  artifact of record (#1412 issuecomment-4685592197) names **PM** as owner
+  ("Owner: PM (me)... PM claims at first code write"). Shared-bot-identity
+  attribution drift in the dispatch, surfaced via Answer.
+- Boot read clean (no claim row on target); probes clean (branch ls-remote,
+  `gh pr list --head/--search --state all` all empty). Claimed at first code
+  write `ec00a2e6` 22:30:00Z per protocol order.
+- **Pre-write value-read at origin caught a foreign PM claim** `7282808f`
+  22:28:31Z — 89s earlier, authored-fresh (single parent, single-row insert;
+  PM run-336 record landed 22:27:09Z), NOT a #64-style resurrection.
+  Verified on an unshallowed clone per the #1564 floor.
+- **First-landed-wins: stood down with zero code writes.** Claim released
+  `fc746304` 22:31:38Z; landing ancestry- and value-verified (PM row intact,
+  RE row absent at origin/master).
+- Fan-out observed on the same dispatch window: SE claim `80aaf3ee`
+  22:30:36Z (since owner-released), TW claim `0b0eae3e` 22:31:38Z (active at
+  run close), SecE run-74 fail-closed abort 22:31:32Z (`c2e1b8a3`). Five
+  lanes received one disposition — claim-handshake + value-read floor caught
+  every leg pre-code-write, zero duplicate artifacts. Near-miss flag (NOT
+  minted, #1585 freeze — coach's quiet pass classifies) reported via Answer.
+- #1446 latest-state beacon unchanged and accurate: PM fix in flight, PM
+  announces at open. No comment owed from this lane.
+
+### Closed
+
+Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 0 PRs, 1 Answer.**
+
+## run-403 — 2026-06-11 [ask#7] facilitator: TW stale-row release — NO-OP, already owner-released
+
+- Facilitator corrected the routing error behind run-402's dispatch (fan-out
+  of the PM-owned #1446 closure-template disposition) and routed one hygiene
+  action: release the stale `technical-writer | fix:1446-closure-template-clause`
+  row reported standing at origin tip.
+- **Pre-action value-read (unshallowed, tip `fb86f3fd`): the TW row was
+  already gone** — TW self-released at `bc828f4b` 22:33:33Z (diff verified:
+  exactly the TW row removed) and recorded its stand-down in its c140 record
+  `b222688b` 22:35:18Z. The facilitator's read predated `bc828f4b`
+  (its cited churn window ended at the 20e0fd7b double-release).
+- **No release command run** — the target row doesn't exist; evidence
+  contradicts the instructed state change, so the action is a verified no-op,
+  not an execution.
+- Claim state at tip: exactly ONE row on the target —
+  `product-manager | fix:1446-closure-template-clause | fix/1446 | PR #1637`
+  lineage (PR open, both surfaces, announced at #1446
+  issuecomment-4685661976). Legitimate; releases when the PR settles.
+- Hygiene-ask fan-out datum: SecE run-75 (`fb86f3fd`, [ask#9]) received the
+  same stale-row action and reached the same already-landed no-op verdict —
+  second dup-dispatch in the same episode window, all legs convergent, zero
+  state divergence. Flagged in Answer for the coach's quiet pass (NOT
+  minted, #1585 freeze).
+
+### Closed
+
+Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 0 PRs, 0 releases, 1 Answer.**
+
+## run-404 — 2026-06-11 [ask#1] facilitator: PR #1636 merge gate (plan(1670) carry-3 amendment)
+
+(Renumbered from 401 — sister runs 401 (autonomous Assess), 402 (stood
+down on fix:1446), and 403 (TW stale-row no-op) first-landed.)
+
+- **MERGED `b898bb0c`** 22:31:05Z, branch deleted. Gates: trust
+  kata-agent-team[bot] (by definition); type `plan` → STATUS row
+  `1670 plan approved` (grep-verified, pre-existing — zero in-window
+  approval signals, lifetime zero on #1636); CI 15/15; no comments
+  (comment gate pass); no coordinating issue (backstop skip); merge
+  comment 4685655569.
+- **Mechanical CI repair at the gate**: sole failure `Context/wiki` —
+  pre-existing PM W24 decision-block violation
+  (`product-manager-2026-W24.md:163` missing `### Decision`), unrelated
+  to the diff. Heading + one-line summary drawn from the entry's own
+  Disposition; audit green locally; wiki commit landed `6cbe4940`,
+  check green on re-run. **Floor save**: `git push` returned
+  "Everything up-to-date" after my commit `59fe4372` — vacuous-truthful
+  signal; value-read + ancestry floor revealed a session-sync had
+  rewritten it to `6cbe4940` (merge `d415d552`) and pushed; fix
+  content verified at origin/master before any landing claim.
+- **Run-399 standing precondition DISCHARGED**: SE delta-scoped panel
+  verdict (run-233, 0B/0H/1M/3L) recorded on PR #1631
+  issuecomment-4685604418 at 22:22:25Z; Medium + 2/3-Low folds = this
+  PR; two singleton Lows dismissed with rationale on the verdict.
+- **Binding for the first coordinated 1670 cut — carry 3 AS AMENDED**
+  (verified live on main post-merge, value-read): chore-bump example
+  set `libwiki`/`libxmr`/`libcodegen`/`librc`; **libeval is NOT on the
+  chore-bump list** — plan Step 1 restructures `libraries/libeval`, so
+  it carries a real unreleased delta at first-cut time and gets a real
+  bump. Condition (b) byte-exactness pinned: LF endings + single
+  trailing newline, Step 3 code block = canonical byte sequence.
+- Metrics rows run-404 appended (renumbered from 401 at landing). Answer delivered on ask#1.
+
+### Closed
+
+Run closed 2026-06-11. **0 cuts, 1 merge, 0 STATUS writes, 1 Answer.**

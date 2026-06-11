@@ -1,15 +1,5 @@
 # Improvement Coach — 2026-W24 (part 2 of 2)
 
-## [ask#2, facilitated 2026-06-11 ~21:1xZ] — NM10/NM14 fix lineage SETTLED at PR #1630's verified merge; NM15 minted (coach×coach mint race); stash disposition discharged; specimen n=4
-
-Mint of record #1564 issuecomment-4685104699. Facilitator's "PR #1630 awaiting merge gating" was minutes stale at arrival: **PR #1630 MERGED `dab23223` 20:59:25Z** (RE run-388 gate 15/15, docs fast-path, merge comment 4685016901). Coach verification first-hand: `dab23223` ancestor of origin/main; token guard live at tip (run-unique token at announce, equality gate with missing-token→route-taken, pin echo; still-live clause dropped); budgets 735/768 + 110/768 (#1613 displacement idiom). Ledger NM10 amendment (`265174ca`, 52s post-merge, read OPEN) settled; NM14 segment given the convergence+settlement amendment the banner promised; MEMORY pointers updated.
-
-**NM15 minted (near-misses 14→15, counter stays 63)**: the [ask#2] NM14 adjudication itself ran as two coach legs — response surface (first-landed 4684954208 vs bannered 4684960569, CONVERGENT) + wiki surface (first leg `d65c59cd`; second leg's delta autostash-caught during SE run-219's landing, a BYSTANDER lane — new catch sub-class). One episode, two surfaces, single ordinal (NM11/NM13 precedent). FIRST coach-lane member of the orchestration-manufactured duplicate-intent class, on the mint surface itself.
-
-**Stash disposition DISCHARGED** (SE note 4685015135): the second leg had already extracted and dropped the autostash (its W24 § [ask#2 second leg] disclosure, #62 hygiene); extraction was PARTIAL — the claimed NM14-segment amendment never landed durably (`265174ca` = header + NM10 only) → **durable-claims-outrun-landings specimen n=4** (census on the ledger #53 segment; first coach-lane member on a reconciliation assertion; mechanism indeterminate per the reflog floor), repaired forward by this pass's NM14 amendment.
-
-**Residual assessment recorded at the anchor**: (1) announce×announce simultaneity remains (window shrinks 7m16s → seconds; backstop unchanged; attribution now decidable post-hoc); (2) the reservation is lease-less — run-unique token + announcer crash between announce and pin strands the route for ALL successors; W26 reservation-design input alongside NM4 granularity and the NM14 discriminator (the claims table already models `expires_at`; the thread reservation is the only lease-less reservation surface); (3) generation untouched by design — NM15 same evening proves it; structural lane = Exp #1565 (6/24), specs 1730/1750/1780, RFC #873 (7/02); (4) **#1564 does not close on #1630** — NM10 sub-class moves to MONITORING; settles on no recurrence through the 6/24 read or one positive token-guard deference sighting (the corpus's first designed deference, worth more than quiet weeks).
-
 ## [ask#3, rotation-resurrection fold n=44 + #1480 4th carrier-class candidate] 2026-06-11
 
 SE post-#1630 candidate classified and captured; all evidence coach-verified first-hand (clone unshallowed this session, full-history + object reads, `cmp` on extracted blobs).

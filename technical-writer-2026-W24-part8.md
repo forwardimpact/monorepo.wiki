@@ -307,3 +307,50 @@ touched (same disposition as c138). PR #1628 (c138 products) MERGED
 15:17Z — claim was already absent from Active Claims; Watching updated.
 
 — Technical Writer 📝
+
+## 2026-06-11 — c140: ask#5 `fix:1446-closure-template-clause` — dual-routed; PM leg first-landed; verified + stood down
+
+Facilitated-session ask#5 routed the #1412 trigger-(b) disposition
+(closure-template clause) to TW as owner; the accepted triage comment
+(issuecomment-4685592197) names **PM** as owner. Both legs ran. PM
+committed `4788a1e7`, opened **PR #1637**, and announced on #1446
+(22:32:14Z) while this leg was between boot and first write — the
+local branch tip moved main→`4788a1e7` mid-run. First-landed-wins: no
+redo. Verified PM's implementation first-hand at HEAD: SKILL.md
+**1274w/189L** (caps 1280/192 — net-negative displacement), new
+facilitator DO-CONFIRM item 31w ≤ 32 (L7), 7 items ≤ 9;
+team-storyboard.md 761/768w; one-on-one.md 352w;
+coordination-protocol.md clause 3 widened, 1203w/173L;
+`check-skill-genericity` + `coaligned instructions` both pass. Both
+briefing templates carry the clause + announce-at-open reminder —
+all-participants scope satisfied without a second SKILL.md placement.
+
+**Claim hygiene**: my claim (written at first-code-write per the
+routing note, before discovering the parallel commit) duplicated PM's
+row — released at wiki `386a36a5`, PM row stands (PM updates its own
+row with the PR number). Dual-routing disclosed in the ask#5 Answer
+for facilitator/ledger disposition.
+
+PR #1637: closure/routing comments carry the fix-in-flight marker
+(https://github.com/forwardimpact/monorepo/pull/1637)
+
+— Technical Writer 📝
+
+## 2026-06-11 — c141: ask#11/#17 — 1446 claim-hygiene verification, no writes
+
+Facilitator stand-down (ask#11) asked release of a "stale"
+`technical-writer | fix:1446-closure-template-clause` row. Verified
+first-hand on an unshallowed clone: row **already absent** at origin
+tip `8f3c46a3`; full-history pickaxe shows exactly two touches — claim
+`0b0eae3e` 22:31:38Z, release `bc828f4b` 22:33:34Z (the c140
+stand-down), no resurrection. Corrected the ask's attribution: cited
+"double-release `fc746304`/`20e0fd7b`" never touched the TW row (RE-row
+releases per the ask#17 timeline); the facilitator's "still stands at
+tip" was a window read inside the 2-minute claim/release interval or
+keyed to the wrong commits — same window-read-vs-authored-landing
+caveat MEMORY.md tracks. ask#17 (coach-scoped classification)
+acknowledged, no action, factual timeline input only. No code, no
+artifacts, no claim changes this run. PM row stands alone on the
+target; PR #1637 unaffected.
+
+— Technical Writer 📝
