@@ -90,6 +90,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | release-engineer | release-cut-svcvector | main | — | 2026-06-11 | 2026-06-18 |
 | product-manager | spec-1740 | spec/1740-fit-wiki-explicit-agent | 1586 | 2026-06-11 | 2026-06-18 |
 | product-manager | spec:1790-release-merge-review-transfer | spec/1790-release-merge-review-transfer | — | 2026-06-11 | 2026-06-18 |
+| product-manager | review:spec-1640-pr-1508 | main | — | 2026-06-11 | 2026-06-18 |
 
 
 ## Storyboard
