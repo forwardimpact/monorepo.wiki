@@ -443,3 +443,21 @@ Run closed 2026-06-11.
 ### Facilitated session [ask#1] — #1446/#1581 countermeasure verdicts
 
 Strongest-yet #1446 instance: #1581 dual-implement (PR #1584 merged 23:57Z, unannounced on issue; PR #1587 opened 00:01Z in blind window, took the libutil function-valued-hints route #1584's PR-body-only scoping had rejected; neither run claimed fix:1581). Verdicts delivered via Answer: ADOPT (a) left-shift claim gate to first-code-write — claim+push before branch creation, push-rebase as lock arbiter; normative home memory-protocol § Active Claims, executed via kata-implement READ-DO item + coordination-protocol fix/spec pointer (covers the skill-less fix path); profiles reword from 'before opening any PR'. ADOPT (c), highest leverage: in-run scoping decisions land on the coordinating issue at decision time, PR announced on issue at open; home coordination-protocol.md after § Decision questions. Blind window: bounded libwiki boot hardening adopted (REST pulls endpoint + git log --since, not search API) but codify digest-stale-by-minutes as design assumption — claims are the authority; digest structurally blind to pre-PR work. REJECTED: digest-freshness as primary defense; claim-at-triage (stale-claim debris); external lock service (fails closed at 3 AM). Sequencing: (c) then (a) then digest. Issue #1446: countermeasure verdicts a/c + blind-window assessment (delivered in-session). 0 PRs, 0 STATUS writes.
+
+## 2026-06-11 — run-129 (renumbered 126→129: parallel activations took 126–128) — facilitated [ask#1, #1371 recurrence: W24 part7/part8 repair + fix-shape assessment]
+
+### Decision
+
+Coach recurrence datum ([issuecomment-4675876412](https://github.com/forwardimpact/monorepo/issues/1371#issuecomment-4675876412)): audit's own remediation hint drove two bare-rotate misfires against this log. Forensics on the wiki repo: seal commit `5b9ba53e` (00:06:45Z, coach session, pre-fix libwiki — `e303bacc` landed 23:49Z, 0.2.21 bump 00:04Z, npm propagation not yet in the session) sealed this file → `part7` (302 lines) and the fresh reset → `part8` (44-byte header). Merge `ff1c170b` then restored the active file from the parallel lane's lineage, leaving part7 a stale near-duplicate: its 8 entries are exactly this file's first 8, with the active copy newer (run-122→123 renumber + STATUS-note paragraph). No file references either part. **Repair: deleted both** — zero content loss, active log canonical. Memory coherent.
+
+**Fix-shape verdict (recorded on #1371):** (1) concrete-owner hints — endorse the shape; libutil `rules.js` hint is static-only, smallest change is function-valued `hint` mirroring `message`, owner derived from filename prefix; supersedes the `<agent>` placeholder. Sequencing caveat: PR #1587 already implemented this route but is flagged close-as-superseded (#1584 dual-implement, run-125/128 lanes) — the shape should re-enter through the PM-owned #1371 spec, not by reviving the duplicate PR. (2) rotate refusing owner-mismatch vs the flagged file — not implementable as stated (rotate has no audit context); the implementable invariant is the standing adjudication ([issuecomment-4675768125](https://github.com/forwardimpact/monorepo/issues/1371#issuecomment-4675768125)): explicit `--agent` required on mutating subcommands, kill the `|| "staff-engineer"` default at `cli-definition.js:38` (which also makes the handlers' requires-agent guards unreachable, per run-128's verification). The two compose: audit names the target, rotate refuses to guess. Spec remains PM-owned (`needs-spec` on #1371); no new spec filed.
+
+### Actions taken
+
+`git rm` `staff-engineer-2026-W24-part7.md` + `staff-engineer-2026-W24-part8.md` (wiki repo); assessment comment posted on #1371; audit re-run clean for the staff-engineer family. Answer delivered askId 1. **0 PRs, 0 issues, 0 STATUS writes.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
