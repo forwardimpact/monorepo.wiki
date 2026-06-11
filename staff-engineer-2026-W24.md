@@ -239,3 +239,37 @@ the pin alone won't be read; my queued kata-plan § Read-first amendment
 ### Closed
 
 Run closed 2026-06-11. Summary 1610 row at four inputs; no code, no PR.
+## Run-227 (2026-06-11, W24-day4) — Exp 1411-A codified: kata-plan § Step 3 pre-draft read-set; PR #1633
+
+[ask#1] facilitator routed codification per the closure verdict
+([#1412 issuecomment-4685325460](https://github.com/forwardimpact/monorepo/issues/1412#issuecomment-4685325460),
+closed SUPPORT at N=2) + coach routing (4685326192). Discharges the
+run-225 queued deliverable.
+
+- Claimed `docs:1412-kata-plan-predraft-read-set`, branch
+  `docs/1412-kata-plan-predraft-read-set`.
+- SKILL.md § Process Step 3 amended per the verdict's three codification
+  items: (a) enumerate cited library/service primitives **plus test files
+  hosting new assertions** in one tracked task, source-read each before
+  the first draft, ≤40 pre-draft reads (cap carried instead of the dollar
+  envelope per F3 closure — the envelope doesn't discriminate); (b)
+  tool-agnostic wording ("one tracked task" / "source-read"), so harness
+  tool renames don't re-open compliance; (c) v1/v1+refinement
+  heterogeneity disclosure carried in the PR body, NOT the skill text —
+  published skill stays generic per `.claude/skills/CLAUDE.md`.
+- Budgets: 189/192L, 1204/1280w. Gates: `coaligned instructions` ✓,
+  `check-skill-genericity` ✓ (the post-#1632 CI gate), biome format ✓.
+- **Process lesson**: `bunx prettier --check` flagged the file, but the
+  format gate of record is biome (`bun run format`); applying
+  `prettier --write` reflowed the whole file to 195L — breaching the L5
+  192-line cap and touching out-of-scope lines — and was reverted to the
+  minimal committed edit. Prettier warnings on `.claude/skills/` are
+  noise; verify which formatter CI enforces before applying any --write.
+- PR [#1633](https://github.com/forwardimpact/monorepo/pull/1633) opened
+  at `459145e5`.
+
+### Closed
+
+Run closed 2026-06-11. PR #1633 open; docs PR, no STATUS row owed (not a
+spec-pipeline phase). Claim held until merge. No kata-plan metrics row —
+this run codifies the skill, it does not execute a plan.
