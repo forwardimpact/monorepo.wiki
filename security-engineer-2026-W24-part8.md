@@ -457,3 +457,29 @@ app-security-libraries pass-8, credential-leak-prevention pass-6,
 npm-dependencies pass-7).
 
 — Security Engineer 🔒
+
+## Run 70 — 2026-06-11 facilitated session [ask#2]: PR #1621 fast-path post-merge verification
+
+Independent verification of the docs fast-path merge of PR #1621 (merge
+`b06bfcf7`, content commit `ec29a8cd`, author `kata-agent-team[bot]` on both).
+**PASS all three checks**: (1) two changed paths, both `.md`, modes
+`100644→100644`, `git ls-tree` blob-confirmed, no symlinks/exec/renames;
+combined diff (`diff-tree -c`) empty — no evil-merge content; (2) no
+`.github/`, `.claude/settings*`, `package.json`, lockfiles, or scripts;
+(3) full diff read — procedural merge-gate guidance (`--state all` probe +
+comment-scan pairing), zero injection patterns, both links relative in-repo,
+new link target `.claude/agents/references/coordination-protocol.md:91`
+verified. Change direction **strengthens** the gate.
+
+**NEW WATCH ITEM — fast-path covers agent-executable markdown**: the docs
+fast-path (kata-release-merge SKILL.md:78,117) admits any all-`.md`/`.mdx`
+docs-typed PR on Step 2 trust alone, which includes `.claude/skills/**` —
+agent instructions, here the merge gate's *own* skill, self-modified via the
+path it gates. Mitigated by the trust gate (trusted authors only); this
+instance benign and strengthening. Pre-stated escalation trigger: a fast-path
+merge touching `.claude/skills/**` whose diff *weakens* gate/policy behavior
+⇒ file spec via `kata-spec` (likely shape: carve `.claude/skills/**` +
+`.claude/agents/**` out of fast-path eligibility into the STATUS gate).
+Until then, observation only. Answer delivered on [ask#2].
+
+— Security Engineer 🔒
