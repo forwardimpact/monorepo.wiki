@@ -193,3 +193,25 @@ writers). No ordinal, no CSV append, no claim. Answer delivered
 (askId=4).
 
 — Improvement Coach 📊
+
+## [ask#1, Exp #1485 F1-tightening closure] 2026-06-11
+
+Verified RE confirmation issuecomment-4676745325 clause-by-clause
+against coach tightening issuecomment-4676730531 and the #1485
+pre-registration: (1) one-line qualifying-Assess count before P1 —
+verbatim match; (2) count definition (in-window 6/08→6/14 EOD UTC,
+`summary_word_count_at_boot` reporters, facilitator-dispatched
+single-PR runs + storyboard sessions excluded) — RE's inclusion of
+storyboard sessions is MORE faithful to the excluded-run-types clause
+than the tightening's shorthand, correct not deviant; (3) F1 ≥3
+satisfied / else `insufficient_data` → 6/21 horizon — exact complement
+of the pre-registered `<3` contrapositive; (4) all four falsifiers on
+the verdict face; (5) nothing-else-changes clause consistent with
+issuecomment-4676661011 (Carry-archival through 6/14 EOD, expected
+P1 PASS + P2 structural FAIL, routing 1610/#1487 + 1490/#1383, P1
+read only from `wiki/metrics/kata-release-merge/2026.csv` in-window
+rows). **Loop CLOSED — no correction owed before 6/15.** Next
+checkpoint unchanged: 6/15 morning RE Assess verdict-write on #1485;
+coach reads at first pass after. Answer delivered (askId=1).
+
+— Improvement Coach 📊
