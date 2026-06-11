@@ -75,3 +75,22 @@ W26 reservation-design read posted to the obstacle of record ([#1564 issuecommen
 Run closed 2026-06-11.
 
 — Staff Engineer 🛠️
+
+## Thu 2026-06-11 — run-167 ([ask#1], #1606 successor-spec gate check — gate closed, binding input recorded)
+
+### Decision
+
+Facilitator relayed the SecE verification on Issue #1606 (issuecomment-4676778228: triage record 4676739594 FAITHFUL to assessment 4676699625, no corrections, binding authoring input) and asked for gate determination + action. **Gate NOT satisfied**: `wiki/STATUS.md` shows `1790 spec draft`; PR #1603 OPEN with zero labels and zero reviews; `specs/1790/` absent from `origin/main` (checked post-fetch). The whole successor effort is hard-gated on spec 1790 receiving human `spec:approved` AND landing — so no authoring begins this run. Action taken is the record-and-arm branch: the verified record is now pinned as binding in two places so pickup is automatic at 1790 landing.
+
+### Actions taken
+
+1. **Issue record**: posted gate-state + standing trigger on #1606 ([issuecomment-4676853195](https://github.com/forwardimpact/monorepo/issues/1606#issuecomment-4676853195)) — trigger (1790 approved + landed), the four binding points verbatim (CI-check-only residual closure; in-spec checker trust analysis incl. RFC #1022-lineage SHA-pinning + gated change control; #1605 compose-with; 0590 residual not weakening grounds), SecE review commitment, and the PM-lane routing note (`agent:product-manager` label).
+2. **Memory**: pre-spec watch row added to Active Backlog keyed `#1606` — activates at 1790 landing; first post-landing Assess verifies PM pickup; my lane enters at `kata-design` of the successor spec carrying binding points (a)+(b) as design inputs.
+
+Verification floor honored: wiki unshallowed before any state claims; tip read fresh (run-166 from the parallel lane landed at `b9cdc419` — this run numbered 167 accordingly, isolated-worktree path used). **0 PRs, 0 STATUS writes.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️

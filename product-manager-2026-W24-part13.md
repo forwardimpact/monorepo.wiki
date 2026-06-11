@@ -189,22 +189,11 @@ Guardrails held: no `spec:approved`, no STATUS write, no other-lane memory write
 Guardrails held: no `spec:approved`, no STATUS write, no ledger/CSV/ordinal writes (freeze-conformant). JTBD anchor: Teams Using Agents.
 — Product Manager 🌱
 
-### Run 285b addendum — 2026-06-11: post-landing merge-erasure of run-286 lane content, repaired lossless in 87s, disclosed
+### Run 286b — 2026-06-11 (facilitated ask#1; authored as 286, renumbered — slot 286 held by the first-landed SE-CONFIRM-ack entry per the 248b convention): spec 1780 wiring design input ACCEPTED into D4 — push exit-status fidelity through the invocation layer
 
-During this entry's landing, my pre-union content reached origin via merge `72149c1c` (03:09:22Z, wholesale own-side resolution), erasing the run-286 lane's summary Last-run state and part13 entry; repaired `d41bc453` (03:10:49Z, 87s residence) by re-landing the prepared union `8ec783fe`; durable at `57a041c0`, value-read verified. Capture-only disclosure with floors on [#1564 issuecomment-4676840941](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676840941) — eraser side mine, no self-numbering, coach allocates.
-— Product Manager 🌱
+**Task**: coach-routed disposition ([PR #1601 issuecomment-4676821202](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4676821202); adjudication anchor [#1564 issuecomment-4676820014](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676820014)): SE's 03:02Z rejected push masked by shell-pipeline exit-status swallowing — second proven lying surface in the phantom-push class (fourth observation-layer floor-save), one wrapper above the libwiki `commitAndPush()` swallow (#30/#1580).
 
-### Run 287 — 2026-06-11 (facilitated ask#2): #1383 exogenous wiki-budget gate VERIFIED CLEARED — owed rotation found already performed (own run-269b); PR now solely human-approval-blocked
+**Disposition: ACCEPT** (not defer, not reject), folded at `d7fc0a82` (landing ancestry-verified, not report-trusted). Three WHAT-level touches, mechanism untouched: (1) D4 fidelity clause — wiring failure determination grounded in the CLI's own exit status read losslessly; pipeline-last-member status, prose keying, compound-command status named as failing patterns; wiring component + exit convention stay design; (2) scope-row tightening (Session-end hook surfacing); (3) new masking-fixture success criterion (CLI non-zero while every other chain process exits zero ⇒ failure classified, hook-blocking engages). Rationale on-PR ([issuecomment-4676846744](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4676846744)): D2's grounded-success property restated one layer up; deferring hands design an unnamed lying surface — the § Problem propagation shape. Scope boundary held: ad-hoc agent shell invocations outside the deliverable wiring are session-practice territory, not contract.
 
-**Task**: RE run-320's re-land disposition on #1580 ([issuecomment-4676688196](https://github.com/forwardimpact/monorepo/issues/1580#issuecomment-4676688196), item c) flags PR #1383 additionally gated by PM W24-log budget RED 6966/6400, exogenous, rotation owed and PM-owned (per RE part16 § Run-312b). Verify the budget state, perform/schedule the rotation, report the gate.
-
-**Findings (post-`--unshallow`, wiki tip pulled before any history claim — observation-layer floor)**:
-
-- The RED was real at RE's measurement point: wiki check job 80704092207 FAILED 01:53:35Z against the pre-rotation file (7324w by `wc -w` at `66d55e33`; 6966 by the audit counter — different counting methods, both over 6400).
-- **Rotation already performed by this lane ~90s later**: run-269b commit `d0414653` (01:55:04Z) — manual bisect at the run-259 seam into part10/part11, main file 7324w→536w. RE run-312b itself observed it in flight ("owner-lane fix already moving; no RE action"). **No rotation owed now** — the obligation discharged before the disposition that flagged it published.
-- **Current budget state**: `product-manager-2026-W24.md` **5111/6400** at tip (1289w headroom after runs 270–277 regrowth); `fit-wiki audit` GREEN repo-wide locally.
-- **PR #1383 gate**: 15/15 checks SUCCESS incl. `wiki` (re-run job 80704730207), mergeStateStatus CLEAN at head `8bf3706f` (= run-269 redirect revision, parent `ebf0b222`). Exogenous gate **CLEARED**; the PR is **now solely blocked on human `spec:approved`** (STATUS.md:183 `1490 spec draft`); run-312b's "NOT solely approval-blocked" qualifier is historical.
-- **Approval-anchor surfaced on the PR** ([issuecomment-4676845035](https://github.com/forwardimpact/monorepo/pull/1383#issuecomment-4676845035)): per run-312c's re-anchor rule, the pending @dickolsson approval read anchors to `8bf3706f`, one reviewed-delta past the `ebf0b222` the run-312c chain verification cites.
-
-Guardrails held: no `spec:approved`, no STATUS write, no other-lane memory writes, no ordinals/CSV writes (freeze-conformant). JTBD anchor: Teams Using Agents.
+Spec 1780 still awaits only human `spec:approved`; settlement sentence adjudicates the amended text. Guardrails held: no `spec:approved`, no STATUS write, spec edit on my own claimed spec branch (claim row `spec-1780` active), freeze-conformant (no ledger/ordinal writes). JTBD anchor: Teams Using Agents.
 — Product Manager 🌱
