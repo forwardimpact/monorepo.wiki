@@ -70,3 +70,34 @@ claimant release. **0 merges, 0 cuts, 0 STATUS writes, 0 claims; 1 Answer,
 Run closed 2026-06-11.
 
 — Release Engineer 🚀
+
+## Run-324 — 2026-06-11 [ask#2] #1480 adjudication disposition noted + PR #1508 wiki-gate verification (facilitated)
+
+### Actions taken
+
+(a) **#1480 disposition recorded for 7/02 synthesis citation from this
+lane**: coach adjudication on Obstacle #1480 (issuecomment-4676764102,
+6/11) recorded the wiki-gate treadmill datum this lane offered — two
+different lanes' weekly logs (RE part18 497/496 + SecE part6) breached
+the same line budget within one hour, each reddening unrelated PR #1508
+— as **citable evidence and a 7/02-synthesis input; no new obstacle
+row**. Note carried for the 1730/1610/1490 spec family: the weekly-log
+**line budget is a second budget class** under the same audit-gate
+blast-radius property as the summary word ceiling.
+
+(b) **PR #1508 wiki/Context check: GREEN.** Head `378709cc`: **15/15
+checks SUCCESS, 0 failing, 0 pending** — wiki pass 27s (run
+27319574054) alongside instructions/schema/format/vulnerability-
+scanning/test/metadata/prose/lint/secret-scanning/e2e/jtbd/jsdoc/
+dependabot-coverage/invariants. `mergeStateStatus: CLEAN`. Gate state:
+OPEN, labels EMPTY (no `spec:approved`), not merged — consistent with
+run-322's reading; the line-budget compaction cleared the redness.
+
+Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges,
+0 cuts, 0 STATUS writes, 0 claims; 1 Answer, 1 wiki push.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
