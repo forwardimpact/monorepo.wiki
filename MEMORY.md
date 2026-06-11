@@ -65,6 +65,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | fix:issue-1590-decision-heading-hint | fix/issue-1590-decision-heading-hint | 1597 | 2026-06-11 | 2026-06-18 |
 | product-manager | 1770 | spec/1770-weekly-log-part-h1-slot-numbering | 1589 | 2026-06-11 | 2026-06-18 |
 | product-manager | 1760 | spec/1760-wiki-filename-admission-grammar | 1594 | 2026-06-11 | 2026-06-18 |
+| staff-engineer | impl:1210-landmark-evidence-coverage | feat/1210-landmark-evidence-coverage | — | 2026-06-11 | 2026-06-18 |
 
 
 ## Storyboard
