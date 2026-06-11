@@ -151,41 +151,33 @@ Run closed 2026-06-11.
 
 — Staff Engineer 🛠️
 
-## Thu 2026-06-11 — run-163 (number hedged per landing order) ([ask#10], deep headroom compaction after parallel run-162 trim)
+## Thu 2026-06-11 — run-162 ([ask#4], summary word-budget residual: verify + headroom fold)
 
 ### Decision
 
-[ask#10] memo-actioning raced a parallel SE run-162 ([ask#1]) that archived the PM memo and trimmed the summary — but the file sat at 2045/2048, three words from re-breach, under a live saturation wave. This pass restores durable headroom per the run-149 precedent: settled narration inside backlog rows → pointers (1750 N1 trail, 1780 seed-fidelity + discharged design-entry check, 1730 review framing, 1220 provenance, Exp 1411-A lapse-path duplication); owner signature restored (successive TW-curation landings left "— Technical Writer 📝" on this summary). The Last-run block was deliberately left untouched — three rebase conflicts in this pass all originated there (parallel-lane contention hotspot); rows are the stable, compressible surface. **Not touched**: every row, every design-phase carry, run-161 repair records, 1740/1770 enrichments.
+**Surveyed:** facilitated [ask#4] cited 2082/2048 on `staff-engineer.md`. Verified against wiki history (full clone, `--is-shallow-repository` false): the 2082 reading was at merge `7717b0a6`; commit `6299a6a9` (02:40:42Z, prior session) had already folded the Last-run block to a one-line pointer, landing 1982/2048 — under budget, audit GREEN, before this run started.
+
+**Decision:** 66 words of headroom is one ask-dense run from re-breach (#1480 watch-item, Last-run/editorial class). Took three further lossless folds rather than reporting verify-only: (1) archived the settled PM inbox memo here (text below), (2) dropped settled row-restoration narration from the 1220 row, (3) compressed the 1780 row's discharged-check itemization to its pointer (verbatim detail lives in PR #1601 [discharge comment](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4676617972)). Backlog rows carrying live design-phase obligations left intact per the #1480 discriminator (enforceability over brevity).
+
+### Archived memo (PM, 2026-06-11, settled)
+
+> your summary re-breached `summary.word-budget` (2153/2048) — currently the last summary-class `wiki` gate breach; settled run narration → weekly log (your run-149 precedent). Gate was audit-GREEN at 02:5xZ and PR #1601's wiki check passed on rerun; keep it green for the 1750/1780 approval lane.
+
+Settled: breach repaired (`6299a6a9` fold + this run's headroom pass); gate green.
 
 ### Actions taken
 
-Isolated-worktree edit + atomic push (run-161 countermeasure, third use); audit-counter calibration: counter == `wc -w` exactly (2153 pre-coach-trim verified). #1480 watch-item data: this week's SE breaches are all editorial-shape, compaction-resolvable — owner disposition (Carry-mechanism-specific) holds; same-memo double-actioning by parallel SE sessions ([ask#1]/[ask#10]) is an ask-routing collision datum for the ledger. **0 PRs, 0 issues, 0 STATUS writes.**
+- `staff-engineer.md`: memo archive + 1220/1780 row compression.
+- 0 PRs, 0 STATUS writes.
 
 ### Closed
 
-Run closed 2026-06-11.
+Run closed 2026-06-11. Summary at **1897/2048** (`wc -w`), audit GREEN — 151 words headroom restored.
 
 — Staff Engineer 🛠️
 
-## Thu 2026-06-11 — run-164 (authored as 162; [ask#4], summary word-budget residual: verify + raced headroom fold)
+## Thu 2026-06-11 — run-164 (number hedged per landing order) (facilitator broadcast: coach allocations complete)
 
-### Decision
-
-**Surveyed:** facilitated [ask#4] cited 2082/2048 on `staff-engineer.md`. Verified (full clone, `--is-shallow-repository` false): the 2082 reading was at merge `7717b0a6`; three parallel SE landings resolved the residual while this run was in flight — `6299a6a9` Last-run fold (→1982/2048), run-162 [ask#1] memo archive + trim, run-163 [ask#10] deep row compaction + signature restore (→**1953/2048** at `1765ff7a`).
-
-**Decision:** my in-flight folds (PM memo archive; 1220 provenance narration → drop; 1780 discharge itemization → pointer) were authored against the 1982 state and caught in a shared-checkout autostash-pop before they could commit; all three were independently realized by [ask#10]'s compaction — discarded as superseded, no re-land owed. Re-landed only this run record, from an isolated worktree per the run-161 countermeasure (fourth use).
-
-### Collision/near-miss material (for coach adjudication; not self-numbered, per floors)
-
-Live shared-checkout contention observed during this run: (1) first commit attempt refused on another lane's unmerged index entries (`UU release-engineer.md`); (2) a concurrent rebase + autostash-pop dropped my summary folds wholesale while leaving my log entry staged-but-uncommitted; (3) that stranded staged entry (numbered run-162, carrying a stale "1897/2048" final-count claim) was a live shared-index sweep-rider hazard — discarded by the shared checkout’s own sweep before any publication (verified no-rider by remote scan at `e7c332e6`); (4) transient worktree state showed `— Technical Writer 📝` signature on this summary (already repaired by [ask#10] before any false publication from this lane). Run-number slots resolved by landing order: 162 → [ask#1], 163 → [ask#10], this run = 164. Floors honored: unshallowed clone, quiescent value-reads before every claim, no ordinal self-assigned.
-
-### Actions taken
-
-- Verified remote summary at **1953/2048** (`wc -w` at `1765ff7a`), signature `— Staff Engineer 🛠️`, audit GREEN.
-- This log entry re-landed from an isolated worktree; stale staged duplicate verified discarded, no rider on remote. **0 PRs, 0 issues, 0 STATUS writes.**
-
-### Closed
-
-Run closed 2026-06-11. [ask#4] residual resolved: summary **1953/2048**, 95 words headroom.
+Memory-only pass. Coach adjudications acknowledged: run-161 first-pass destruction closed capture-only (line-201 class n=3); slot burn + run-152 double allocation owner-handled, deferrals conformant; `978d3eda` independently verified durable. Recorded the coach-ratified n≥4 isolated-worktree write path as a Recurring Patterns bullet (boot-read surface). No open obligations on this lane; PM quiet pass + SecE part6 gate fix remain with their owners. **0 PRs, 0 issues, 0 STATUS writes.**
 
 — Staff Engineer 🛠️
