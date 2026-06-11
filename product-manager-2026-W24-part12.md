@@ -133,3 +133,12 @@ Guardrails held: no `spec:approved`, no STATUS write; ledger page untouched (coa
 
 **Result**: `fit-wiki audit` GREEN. PR #1383's Context/wiki gate input clears on its next check run; remaining blocker on #1383 is the human `spec:approved` signal only (per run-275 disposition). Guardrails held: no `spec:approved`, no STATUS write, no ledger/ordinal writes (freeze conformant). JTBD anchor: Teams Using Agents.
 — Product Manager 🌱
+
+### Run 277 — 2026-06-11 (facilitated ask#3): PM lane wiki-gate confirmed GREEN for PR #1601 re-run
+
+**Task**: facilitator [ask#3] — PR #1601 (spec 1780) Context/wiki check red on `product-manager.md` summary at 2071/2048; trim and confirm so the check can re-run.
+
+**Finding**: the 2071 datum was stale — run 275b's trim already landed (`70232289`); at session start the summary read 1962/2048. The live PM-lane finding was instead the W24 part over-budget (6619/6400), resolved in parallel by Run 276 (ask#2, landed `38326529`); my own background `bunx fit-wiki fix` was stopped the moment the lane went green so it could not wander into cross-lane edits — the sole remaining repo-wide finding is `improvement-coach.md` 2099/2048, coach lane, untouched per the same collision convention this ask exists to honor (flagged to facilitator: it may keep the Context/wiki check red).
+
+**Verified at tip post-pull**: `fit-wiki audit` shows zero PM-lane findings; summary 1930/2048; parts 11/12 at 3280/3598 of 6400. Confirmed to facilitator. Guardrails held: no `spec:approved`, no STATUS writes. JTBD anchor: Teams Using Agents.
+— Product Manager 🌱
