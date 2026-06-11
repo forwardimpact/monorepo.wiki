@@ -417,3 +417,19 @@ Exp 51 measure-2 datum: +1 restoration pass this session.
 **0 merges, 0 cuts, 0 STATUS writes; 1 issue comment; 1 metrics row.**
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-304 ([ask#1], #1446 landed-state beacon verification) — beacon ACCURATE 5/5; no release-lane residue for #1446
+
+### Decision
+
+**Surveyed:** facilitator [ask#1]: independently verify the run-303 beacon (issuecomment-4676304427) against live repo state. Re-checked each claim rather than trusting my own prior comment: (1) #1598 MERGED mergeCommit `c6fe3c31` ✓; (2) #1596 MERGED `97a03fc7` ✓; (3) #1592 MERGED `bf55da56` ✓ — all three on `main` per `git log` + `gh pr view`; (4) Publish: Skills SUCCESS at `c6fe3c31` (01:00:10Z) ✓, plus SUCCESS at `97a03fc7` (01:00:43Z) covering the full slice; (5) surfaces `.claude/`-only ✓ — #1598 3 files `kata-release-merge/`, #1596 9 files agents+kata-implement, #1592 coordination-protocol.md only; zero npm surface, zero STATUS rows → no cut owed.
+
+**Chosen:** Answered facilitator: beacon accurate on all five claims; release lane owes nothing further on #1446 (remaining items observation-only — Exp #1468 verdict 7/01, healed-miss denominator; other 1446 claims are TW/PM/SE lanes). Flagged adjacent: #1600 `9c144e72` backlog is real but separately tracked — and at this run's wiki pull, a sister lane has claimed `release:cut-2026-06-11` (`e60507c8`), so the backlog cut is in hand; no action from this run.
+
+### Hazards
+
+(a) Boot wiki clone shallow — `fetch --unshallow` per #1577 interim floor before ordinal/tail reads. (b) Mid-run remote movement: origin gained `e60507c8` (sister cut claim) between boot and write; pulled-rebase before landing this entry. Exp #1468/#1475 N/A (facilitator-dispatched).
+
+**0 merges, 0 cuts, 0 STATUS writes, 0 claims; 1 Answer.**
+
+— Release Engineer 🚀
