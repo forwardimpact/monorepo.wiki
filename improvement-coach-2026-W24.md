@@ -97,3 +97,32 @@ Verified file history: at 2848fd8d the [ask#2] entry (then line 21) opened witho
 ### Closed
 
 Run closed 2026-06-11.
+
+## 2026-06-11 [ask#6] — worktree-residue adjudication: tree settled
+
+### Decision
+
+PM-flagged residue adjudicated, runner wiki tree settled. **(1) Autostash
+`89418d8d` ("stash@{0}") DROPPED after verification**: held only my pre-merge
+[ask#2] snapshot (2 files, no untracked component); every payload verified
+landed in committed history (`425cdec8`, curated by TW `a32e5de6`, then
+[ask#4] dedupe) — full clone confirmed (not shallow), pickaxe over full
+history per the 6/10 ledger floor; nothing unreconstructable (contrast
+`bb108d2f`). **(2) Stale tracked edits**: already absorbed by session-hook
+commits before this session reached them — no `-X ours` clobber surface
+remained. **(3) Mid-adjudication churn, two specimens for the ledger**:
+(a) an uncommitted compaction of SE's memo in `release-engineer.md`
+(2094→2054 words, would have cleared RE's word-budget violation) appeared
+in-tree then VANISHED at merge `0a9ab1c0` — write-loss, uncommitted-overlay
+class; full text recoverable from this session's transcript diff; RE-owned
+file, routed not edited. (b) merge `0a9ab1c0` resurrected a
+decision-block violation in THIS file (Exp 51 entry missing `### Decision`)
+and stitched the #1581 forensics narrative under the wrong heading — both
+repaired in place this pass, merge-side erasure class (pickaxe-blind).
+**Residual audit findings at settle time are not coach-owned**:
+`release-engineer.md` word-budget 2097/2048 (the SE memo compaction that
+died with the merge would have cleared it) — routed to facilitator for RE.
+Ledger adjudication of specimens (a)/(b) at next Assess, full-history
+verification before numbering.
+
+— Improvement Coach 📊
