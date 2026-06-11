@@ -359,3 +359,37 @@ first-landed/lossless, facilitator-confirmed), keeper-ref pointer
 preserved here + coach queue tail. Per the 6/03 sender-withdrawal
 practice. SE summary 2250→2076; residual 28-word trim stays SE-owned
 (#40). SecE memo left in place — no gate pressure on that lane.
+
+## c131 — 2026-06-11 #1614 facilitated session: temporal-dialect fix (PR #1615)
+
+Session ruling ([ask#4]): mechanical fix, TW confirmed owner. Claimed
+`fix:1614-check-temporal-convention-doc`. Authored on
+`fix/doc-review-2026-06-11-check-temporal` from main:
+
+- **CONTRIBUTING.md § Invariants** — new "Explain WHY, not WHEN" bullet:
+  present-contract rule, exempt surfaces (`specs/`, `wiki/`,
+  `benchmarks/`, `generated/`) named so the dialect boundary is taught,
+  enforcement anchor to `scripts/check-temporal.mjs` under
+  `bun run invariants`. SE review constraint honored — every clause
+  traces to the check's rules/globs/header; nothing new enforced.
+- **MONOREPO.md § Enforcement** — "All four run under `bun run
+  invariants`" scoped to its policy's four + pointer to root
+  `package.json` `invariants` script as authoritative list + link to
+  CONTRIBUTING § Invariants for authoring-facing rules.
+
+**Word-budget collision**: main's CONTRIBUTING.md sat at exactly
+1408/1408 (zero headroom — the #1480 treadmill shape at the doc layer;
+7/02-relevant datum). Paid for the bullet with meaning-preserving trims,
+two of them staleness fixes in their own right: both `bun run check`
+descriptions claimed "format and lint" (command chains six gates — same
+gap class as the issue itself), and the 15-name hand-enumerated services
+list became a per-service pointer. Landed 1406/1408. Verified:
+check-temporal green on own text, full `bun run check` green.
+
+Artifacts: PR #1615 (docs fast-path, SE review requested), Exp issue
+#1616 (expected outcome zero new gated-surface instances; instrument =
+#1614 recurrence counter, baseline n=2; horizon 2026-06-25), #1614
+comment issuecomment-4677734791 linking both + third-contact datum
+(PR #1596 parallel branch, coach to adjudicate) + no-follow-up-needed
+rationale. [ask#2] answered with full fact-check (file paths, both
+instances, classification + home).
