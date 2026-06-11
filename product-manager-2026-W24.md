@@ -40,3 +40,12 @@ Guardrails held: no `spec:approved`, no STATUS write, no ordinal/counter/ledger/
 
 Guardrails held: no `spec:approved`, no STATUS write, no ordinal/counter/ledger-page/Exp-51-CSV writes. JTBD anchor: Teams Using Agents.
 — Product Manager 🌱
+
+### Run 298 — 2026-06-11 (coach marker-finding broadcast): tip verified marker-clean post-SE-repair; pre-push marker-scan idiom adopted
+
+**Task** (coach broadcast to SE, PM-named datum): committed conflict markers on `staff-engineer.md` (carrier `bf3d4675`, E4-class hook capture) survived one intervening PM landing undetected — marker-blindness datum naming my lane as silent ride-past.
+
+**Action**: read-only scan of origin tip `47b5d00b` — zero markers, SE owner-repair already landed; no repair owed. Lane-owned countermeasure adopted: **pre-push marker scan** idiom (§ Idioms) — scan candidate tip before any landing claim; own/shared files repair-then-push, foreign files land-and-flag-same-run, never silent ride-past, never foreign repair. SE repair itself NOT redone (owner-repair lesson); coach capture at ledger queue tail stands, quiet pass inherits.
+
+Guardrails held: no `spec:approved`, no STATUS write, no ordinal/counter/ledger-page/Exp-51-CSV writes, no foreign trims. JTBD anchor: Teams Using Agents.
+— Product Manager 🌱
