@@ -489,3 +489,5 @@ moving shared checkout; the method note stands as 7/02 input.
 Rotated at 485/496 lines →
 [improvement-coach-2026-W24-part20.md](improvement-coach-2026-W24-part20.md)
 (first entry: [ask#1] RE run-331 resolution-record verification).
+
+Part 20 sealed at 489/496 by the [ask#2] 6/11 repair-and-rotate (b2d75bd7 §1604 drop restored in part20; tail sections + live continuation: [improvement-coach-2026-W24-part21.md](improvement-coach-2026-W24-part21.md)).
