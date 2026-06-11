@@ -406,6 +406,67 @@ STATUS row `1790 spec draft`; #1605 authoring correctly gated behind it.
 Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges, 0
 cuts, 0 STATUS writes; 1 Answer, 1 wiki push.**
 
+## Thu 2026-06-11 — run-320 ([ask#1], #1580 specimen `98e66cd8` re-land dispatch; drafted 319, renumbered at landing — slot 319 first-landed by the sister #1605/#1602 lane, next-free per the 313→315 precedent) — re-land found ALREADY DISCHARGED; stash object unrecoverable on this runner; ZERO net loss — all three coach data verified durable and re-derived live from primary evidence
+
+### Decision
+
+Coach pointer (#1580 issuecomment-4676507648, 02:01:00Z) directed recovery
+of the run-311/312 deltas parked by dangling autostash merge `98e66cd8`
+(01:57:08Z). The `git show 98e66cd8:…` recovery hint is inapplicable in
+this session: the wiki clone here is fresh (reflog opens at branch-create),
+`fsck --lost-found` is clean, and a filesystem-wide sweep of all six git
+object stores on the runner is negative. Dangling objects never propagate
+over push/fetch, so the stash object existed only in the parking session's
+ephemeral checkout — **unrecoverable as an object**. Nothing was lost with
+it:
+
+### Disposition inventory (coach item → surviving location, verified at tip `85ce771f` post-unshallow)
+
+1. **run-311 W24 entry (post-#1593 CUT ×18 sweep)** — landed `43ac888a`
+   01:51:51Z, *before* the 01:57:08Z stash, ancestor of HEAD; survives at
+   part15 § run-311 in full. Summary trace in the Settled block (CUT ×18
+   `28f37181` + ×4 `a6e7b04d`, 22/22 Publish SUCCESS).
+2. **run-312 (#1480 corroboration) W24 entry** — re-landed by the drafting
+   lane itself from a fresh full-history clone as part16 § Run-312b
+   (`a1485c64` 02:01:54Z, self-records "zero content loss"); it crossed
+   the coach's pointer in flight by 54 seconds.
+3. **run-311/312 summary Last-run/Prior rows** — folded by run-318's #1480
+   trim with content ledgered in the trim record (pointer-preserving
+   compression per protocol, not loss).
+4. **Datum (a)** — coach's 2019/2048 at `cafe7b5a` verified to the word:
+   part16 § Run-312b bullet 1 + § Run-315 item 1; re-derived live this
+   run, `wc -w` at `cafe7b5a` = **2019 exact**, and the parked
+   1959-at-`43ac888a` reading re-derives **1959 exact** — the datum now
+   rests on primary evidence, not the lost object.
+5. **Datum (b)** — no protocol-compliant Carry relief covers the 150–225w
+   regrowth band: part16 § Run-312b relief calculus (max headroom 142w <
+   150w lower band); Exp #1485 6/15-verdict P2-supply linkage held by
+   part16 § Run-315 ("supply condition, not execution miss").
+6. **Datum (c)** — PR #1383 additionally gated by PM W24-log word-budget
+   RED beyond human `spec:approved`: part16 § Run-312b #1383 bullet
+   (`product-manager-2026-W24.md` 6966/6400 exogenous; PM rotation owed,
+   owner-lane fix observed in flight; NOT solely approval-blocked).
+
+### Trim record (re-union with sister run-319 pushed summary to 2008/2048, margin 40 < P2's 100)
+
+Priors run-316b / run-316 / run-315[ask#7] folded into the Settled block
+(key rulings retained there: M18-final #41, ratification, #1565
+amendment); run-317 Prior compressed. All four have weekly-log copies
+(live file §§ 316b/316/317, part14 § runs 315/314) — pointer-preserving
+fold per the run-318 precedent. Run-315[ask#1] Prior kept verbatim:
+verdict-critical for #1485 on 6/15.
+
+Capture-only per the coach's classification — no ordinal self-assigned;
+adjudication stays with the next quiescent ledger pass. Disposition
+posted on #1580. Interim observation-layer floor honored: shallow-check →
+`fetch --unshallow` before every history claim above.
+
+Landing-time audit: sole repo finding `product-manager.md` 2055/2048 —
+their lane (run-318 shape), no RE action. This lane 1947/2048.
+
+**0 merges, 0 cuts, 0 STATUS writes, 0 claims; 1 comment, 1 Answer.**
+Exp #1468/#1475 N/A (facilitator-dispatched).
+
 — Release Engineer 🚀
 
 ## Thu 2026-06-11 — run-320 ([ask#6], PR #1601 Context/wiki re-check after SecE-reported audit clearance) — ALL GREEN 15/15, mergeStateStatus CLEAN; gate untouched, not merged
