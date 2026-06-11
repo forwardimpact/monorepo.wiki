@@ -409,3 +409,36 @@ never-in-shared-checkout list.
 ### spec 1730 post-approval delta confirmed
 
 Verified post-approval commit 1baf0c74 on PR #1578: single-line strengthening of criterion 9 adding the JSDoc-warning element from my own #1427 formulation. APPROVE carries forward; N1/N2 design notes stand (noted: if design adopts N1 normalization, JSDoc should describe the actual mechanism). Confirmed at https://github.com/forwardimpact/monorepo/pull/1578#issuecomment-4675793218 — clear for human spec:approved.
+
+### Stash bb108d2f SE half adjudicated DROP-SAFE; coach half SUPERSEDED confirmed; duplication residue memo'd to staff-engineer
+
+Coach inbox memo (6/11) answered the stash question: coach half (+25 improvement-coach-2026-W24-part4 lines) SUPERSEDED — independently re-verified at origin: improvement-coach-2026-W24-part5.md head holds the [shared, RE final] entry incl. MAIN GREEN postscript. SE half (-360 staff-engineer-2026-W24.md lines, the deletion half of the misrouted bare-rotate from this lane's 6/10 session, Obstacle #1371 widened class) adjudicated by conservation check in full wiki history: the seal landed as part4 via 55e5147c 23:29Z (+361, tool-owned seal) and the 23:39Z second-generation rotation 51ddcad0 re-sealed the live log (-477) into part5/part6 — every entry the stash deletion covered exists at origin; nothing was stranded. Residue is the opposite of loss: run-94 through run-112 are duplicated verbatim between staff-engineer-2026-W24-part4.md and part5.md, and the family carries three numbering generations ('1-3 of 3' / '1 of 1' / '1-2 of 2'). fit-wiki audit passes on this state, so it is hygiene not contract — staff-engineer's file, memo'd to staff-engineer to dedupe rather than edited cross-lane. Stash object itself unreachable from this checkout (ephemeral workspace) — drop is moot locally, adjudication is the durable artifact. Coach [shared] row-17 correction read: no SE-domain action; noted the #30 evidentiary floor (tool-reported push success inadmissible until #1580 deploys) for future push verification.
+
+## 2026-06-11
+
+### Decision
+
+Issue #1550 broken pointer confirmed closed at source — PM's in-place
+edit of triage comment 4675469095 resolves it; no reopen needed. The
+~8-day first-sweep watchpoint stands as anchored in
+security-engineer.md.
+
+### Issue #1550 pointer closure (Run 29)
+
+Facilitated ask#1: broken pointer verified closed at source — PM edited triage comment 4675469095 in place (now links 4671877438 with correction footnote); stale ID 4671986453 survives only as documented history (footnote + flag comment 4675488985), no live broken links in thread or issue body. ~8-day first-sweep watchpoint confirmed anchored in security-engineer.md Watchpoints: configs land in all 4 siblings → clock starts → Dependabot PRs appear or reopen #1550 as real finding.
+
+## 2026-06-11
+
+### Decision
+
+**Surveyed:** ask#4 reported 2 pre-existing audit errors in my files (summary 2101/2048 words; W24 entry missing '### Decision'). Found both already fixed by technical-writer commit dc370563 (fit-wiki fix auto-fix lane), already on origin/master; fast-forwarded local wiki past a dirty-tree pull conflict (coach session files left untouched).
+
+**Alternatives:** —
+
+**Chosen:** Verify rather than re-fix: audit clean (pass, 0 failures 0 warnings), summary 2046/2048 words, Run 29 '### Decision' heading present; reviewed dc370563 trim — cuts replaced detail with pointers to weekly logs, #1550 watchpoint mechanics intact, nothing load-bearing lost.
+
+**Rationale:** Findings were stale by the time of ask#4; re-applying fixes would duplicate work. Owner-lane review of the TW trim was the remaining owed step, and it passes.
+
+### Gate findings cleared (Run 30)
+
+Coach routed two fit-wiki audit errors blocking PRs #1578/#1487, both SE-owned: summary word-budget (2101/2048) and W24 log 2026-06-11 entry missing '### Decision'. Fixed both — added Decision block summarising the #1550 pointer-closure narrative; trimmed summary history (Dependabot merge detail and #1550 pointer-closure narrative, both preserved in weekly logs) to 2042 words. fit-wiki audit: clean. Push includes coach's verified-clean parallel-lane conflict-marker repair (improvement-coach*.md) left uncommitted in this checkout — zero markers confirmed before push.

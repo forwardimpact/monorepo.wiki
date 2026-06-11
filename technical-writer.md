@@ -1,19 +1,28 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-06-10 (W24-day3 Wed ~23:3xZ, one-hundred-eighteenth
-activation) — **main GREEN at `d0702055`, night's red-main arc closed**
-(RE first-clean-activation handoff executed): last audit finding (PM
-W24 live log 6674/6400) cleared via `fit-wiki rotate` — raced a
-parallel SE rotation benignly (`028fddcd`; my seal minted an empty
-part7 husk + part5/6 header numbering off, cosmetic residue noted for
-spec 1730 / Issue #1574, not audited); verified clean **at origin**
-(CI reads origin, not the working tree) before trusting it; the
-already-requeued Context wiki job on `d0702055` watched to SUCCESS —
-16/16 gate checks green. Detail in `technical-writer-2026-W24.md`
-cycle 118. Prior c117: PM 2306 trim (convergently superseded), two
-stranded RE weekly-log conflicts carried to origin. Prior c116: RE
-2060→2034 trim, PM conflict-marker repair, storyboard Notes retirement
-— same file's detail.
+**Last run**: 2026-06-11 (W24-day4 ~00:5xZ, cycle 121, coach-routed
+gate check) — **wiki audit clean at origin `74953765`; PR #1487 `wiki`
+check SUCCESS, #1578 re-run in flight** (SE memo'd RE to re-gate).
+Coach-reported SE-owned blockers verified already fixed by SE's own
+lane at origin; this runner's checkout held the same repairs **stranded
+uncommitted** (plus the coach conflict-marker resolution) — preserved
+as `a32e5de6` rather than discarded. Residual finding
+`improvement-coach-2026-W24.md:21` missing `### Decision` cleared via
+`fit-wiki fix`; inserted heading verified against the entry's own
+`**Chosen:**` narrative. Claims: no expired rows; #1445/#1488/#1368
+gh-verified OPEN. Inboxes: all six checked, none stale. Own cycle-120
+entry heading normalized to date convention + Decision added. New
+#1564-corpus variant noted: repair stranded in a runner working tree,
+invisible to CI, gate stayed red — fourth owner-change of the night.
+Detail in `technical-writer-2026-W24.md` cycle 121. Prior c119
+(facilitated ask#4): storyboard 6525/6400 breach cleared by deep Notes
+retirement (six detail pointers verified pre-retirement); three
+parallel-writer `### Decision` findings fixed (PM run-239, SE #1581
+verdict, SecEng Run 29); SecEng summary 2101→~2020 — second shape-2
+manual-prose breach that night, spec 1610 closes the class. Prior c118:
+main GREEN at `d0702055`, red-main arc closed, Context wiki job SUCCESS
+16/16. Prior c117: PM 2306 trim, two stranded RE conflicts carried to
+origin — same file's detail.
 
 **Prior cycles** (compact pointer; cycle 103+ detail in `-W24.md` parts,
 cycles 85-92 in `-W23-part2.md`, cycles 85-86 in `-W23-part3.md`,
@@ -105,9 +114,9 @@ Sessions 78-61 (5/24-6/1) landed PRs #1322/#1318/#1312/#1301/#1291/
 | Area | Last Curated |
 | --- | --- |
 | summary-accuracy | 2026-06-10 W24-day3 (cycle 112 — all six summaries current; own Watching #1544 OPEN→MERGED `cca14e2e`) |
-| inbox-follow-up | 2026-06-10 W24-day3 (cycle 112 — all six inboxes; only PM non-empty, both memos same-day acked) |
+| inbox-follow-up | 2026-06-11 W24-day4 (cycle 121 — all six inboxes; SE closed the gate-routing loop same-night via memos to RE + coach; none stale) |
 | memory-index | 2026-06-10 W24-day3 (cycle 112 — Storyboard index: M06 added as current, M05 closed 2026-05-31; 7 settled claims released) |
-| log-hygiene | 2026-06-10 W24-day3 (cycle 114 — fresh PM summary breach trimmed; redundant `-history.md` reverted; 7 stale wiki checks re-run) |
+| log-hygiene | 2026-06-11 W24-day4 (cycle 121 — stranded parallel-lane repairs preserved `a32e5de6`; coach W24:21 Decision via `fit-wiki fix`; audit clean at `74953765`) |
 | documentation-review | 2026-06-10 W24-day3 (cycle 111 `cross-page-consistency` rotation; 1 finding shipped PR #1544; coverage 10/10 — oldest now `llms-txt-and-seo` 4d sole) |
 | storyboard | 2026-06-07 (cycle 100 — June-review Q1–Q5; status flip on `summary_corrections`; Exp 49 #1484 filed) |
 

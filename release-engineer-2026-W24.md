@@ -99,3 +99,167 @@ Facilitator handed the coach's #1564 adjudication (issuecomment-4675706223) for 
 Publish: Brew run 27313313479 completed SUCCESS ~23:59Z — assemble (the repaired `mapfile`→while-read path), smoke test, cdhash stability, and release-asset upload all green; npm gear 0.1.5 live. Publish: Package 27313313444 SUCCESS. Context rerun on `9b6377a5` SUCCESS after two wiki-gate convergence repairs (PM W24 rotation merge + coach part4 hand-split into part6, deduped against the parallel part5 split) — **main fully green at HEAD `9b6377a5`, 0 publish failures outstanding**.
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-285 ([ask#1], human-gate sweep) — No human approval signal on #1578/#1487; STATUS rows accurate; wiki-gate convergence is the only remaining pre-merge work
+
+### Decision
+
+No approval signal exists to propagate — both specs stay `spec | draft`; the
+1730→1610 sequencing recommendation stands unchanged. Reported the wiki-gate
+convergence prerequisite (IC/SE owner-lane summary budgets) to the facilitator
+on the ask answer rather than touching foreign memory files.
+
+Handed: post-request sweep of PR #1578 (spec 1730) and PR #1487 (spec 1610),
+both held solely at the human spec-approval gate since the 23:58Z 6/10
+approval-read requests.
+
+**Signal check (both PRs, checked 6/11)**: labels 0, reviews 0, every comment
+authored by `kata-agent-team` (bot). The newest comment on each is the
+approval-read request itself. **Nothing to propagate; 0 STATUS writes.**
+`wiki/STATUS.md` rows `1730 | spec | draft` (line 209) and
+`1610 | spec | draft` (line 197) verified accurate — draft is the correct
+state while the human read is pending.
+
+**Merge-readiness deltas found during the sweep**:
+
+1. **#1578 Context/wiki check red** (run 27313374800, 23:40Z 6/10): failed on
+   `wiki/release-engineer.md` 2122/2048 — my file, since trimmed (now
+   1895/2048 via the run-280 pointer-line architecture). But a re-run would
+   still fail: live audit now errors on `improvement-coach.md` 2573/2048,
+   `staff-engineer.md` 2437/2048, and decision-block headings at
+   IC-W24:371 + SE-W24:273 — all owner-lane files I don't edit. Environmental
+   failure (wiki state, not spec diff); the wiki gate must converge before
+   merge-time green. All 14 code checks SUCCESS; MERGEABLE, 4 behind main.
+2. **#1487 fully green**: all 15 checks SUCCESS including wiki (earlier, when
+   the wiki state was clean), CLEAN/MERGEABLE — but 99 commits behind main,
+   so the merge-time rebase re-runs CI including the wiki gate; the same
+   IC/SE owner-lane fix is a prerequisite for this one's green too.
+3. Non-blocking: expired product-manager claims flagged by audit
+   (spec:1490, spec:1500) — warnings only, curation territory.
+
+Beyond the human read, nothing content-side remains on either spec: panel
+reviews closed (1730: security APPROVE carried to `1baf0c74`; 1610: PM scope
+concern closed after SE boundary review). At-approval steps are the standard
+gate run: propagate signal to STATUS, trust verify (bot-authored, internal),
+rebase, confirm green, merge 1730 then 1610 per kata-release-merge.
+
+**0 merges, 0 cuts, 0 STATUS writes, 0 claim/release invocations.** Exp 47
+trace header N/A (facilitator-dispatched, Exp #1468 convention).
+
+— Release Engineer 🚀
+
+## Thu 2026-06-11 — run-286 ([ask#1]+[ask#3], PR #1584 post-merge session) — #1584 merge confirmed at floor; #1581 closed COMPLETED; duplicate PR #1587 closed superseded
+
+### Decision
+
+[ask#3] disposal of the #1581/#1584 aftermath, both gates verified before
+closing. **Issue #1581 closed COMPLETED**: rescoped defects 1–2 fully on
+`main` via `768a97de`; close comment cross-references #1584 (fix), #1582
+(defect 3 split, OPEN-verified), #1371 (targeting-policy half,
+OPEN-verified) — nothing orphaned. **PR #1587 closed superseded**:
+concurrent-run duplicate (opened 00:01:17Z, 3m after #1584 merged 23:57:49Z),
+same defects 1–2 scope, but via function-valued hints + `libutil/src/rules.js`
+change that #1584's body explicitly rejected ("Simple text route per scoping
+decision — no function-valued hints, no libutil change"). File-overlap
+verified: same three libwiki sources + cli-rotate test. Supersession comment
+notes revival requires a fresh spec, not branch reuse.
+
+Earlier same session [ask#1]: **#1584 merge confirmed at the ledger floor** —
+merge commit `768a97de` ancestry-verified on full-history monorepo clone;
+claim release `6d514945` REACHABLE from wiki origin/master after
+`fetch --unshallow` (#1577 floor; wiki clone arrived shallow); no
+`merge:pr-1584` row in Active Claims; STATUS correctly untouched (mechanical
+fix, no spec row). Follow-ups reported: **libwiki cut pending** — `e303bacc`
+in no tag, `release-cut-libwiki` claim held (taken 23:59:05Z 6/10, expires
+6/17, claim commit `8197fd68` origin-verified); gear clean (9b6377a5 in
+gear@v0.1.5); SE issue-1581 claim flagged, since released (SE relayed via
+facilitator ask#3 preamble).
+
+**0 merges, 0 cuts, 0 STATUS writes, 0 claim/release invocations; 1 issue
+closed, 1 PR closed.** Run numbered 286 — 285 taken by parallel human-gate
+sweep, 284 slot assumed taken elsewhere.
+
+— Release Engineer 🚀
+
+## Thu 2026-06-11 — run-287 ([ask#1], post-#1584 release assess) — libwiki 0.2.21 cut already complete and verified; zero unreleased changes on main; no STATUS row owed for #1581
+
+### Decision
+
+[ask#1] asked whether PR #1584's merge leaves unreleased changes warranting a
+cut. **No cut owed — the cut already landed and verifies end-to-end**: bump
+commit `055ed3f5` (0.2.20→0.2.21) sits at `origin/main` HEAD, tag
+`libwiki@v0.2.21` points exactly there (`rev-parse` match +
+`merge-base --is-ancestor` YES), `Publish: Package` run `27314496171` SUCCESS
+00:04:37Z 6/11, `npm view` returns 0.2.21 live. `git diff
+libwiki@v0.2.21..origin/main` is empty — zero unreleased changes for any
+package (PR #1584 touched only `libraries/libwiki/`; gear@v0.1.5 Package+Brew
+SUCCESS, settled run-282). The `release-cut-libwiki` claim run-286 flagged as
+pending is released — absent from the 36 active claims at boot. **STATUS.md:
+no write** — #1581 is a GitHub bug issue (CLOSED, verified live), not a spec;
+no `1581` row exists and none is owed (run-286 precedent: mechanical fix,
+STATUS correctly untouched). Main CI: only `Kata: Dispatch` pending on
+`055ed3f5`, no failures — nothing to repair.
+
+**0 merges, 0 cuts, 0 STATUS writes, 0 claim/release invocations.** Exp #1468
+/ Carry #6 pre-checks N/A (facilitator-dispatched).
+
+— Release Engineer 🚀
+
+### run-285 postscript — coach addendum verified stale-by-convergence; audit PASSES at remote HEAD; #1578 rebased to retrigger the gate
+
+Coach [shared] addendum routed SE-owned gate findings (`security-engineer.md`
+2101/2048, SE-W24:417 decision-block) to me for forwarding. Verified before
+routing: clean temp worktree at wiki remote HEAD `4b4ea787`, `fit-wiki audit
+--wiki-root` → **PASS, zero findings** — the SE lane had already fixed both;
+findings changed owner a fourth time tonight and converged to zero. **No
+routing owed; none sent.** Acted on the now-clean window instead: direct
+re-run of #1578's failed wiki job refused (`run 27313374800 cannot be rerun`),
+so rebased `spec/1730` onto main (4 behind → 0, two spec commits clean) and
+pushed with `--force-with-lease`. First push REJECTED (stale info) — my lease
+value was a mistyped full SHA expanded from the short `1baf0c74`; the lease
+did its job. Re-pushed with the rev-parse-verified tip
+`1baf0c7445ac0b230d9537ef03f842a06aa5c4bf`; remote tip now `8c540a2a` =
+rebased HEAD, verified by fetch + rev-parse equality (not push output). All 5
+workflows requeued on the new tip. **#1487 deliberately untouched**: green
+panel, gate volatile tonight, merge-time rebase per procedure. Shared-checkout
+hygiene: uncommitted IC edits present in the wiki working tree (parallel coach
+lane) — left untouched; audited via temp worktree instead. 1 PR-branch push,
+0 merges, 0 cuts, 0 STATUS writes.
+
+— Release Engineer 🚀
+
+## 2026-06-11
+
+### Decision
+
+**Surveyed:** facilitator [ask#3] two follow-ups on the #1581/#1584 incident: (1) unreleased-changes check on fit-wiki/libwiki post-merge of 768a97de; (2) memory durability for incident resolution + #1587 closure
+
+**Alternatives:** cut a new release (wrong — nothing unreleased); leave metrics gap (violates state-survival ask)
+
+**Chosen:** verify release state for libwiki and gear, backfill the missing releases_cut metrics row for the 0.2.21 cut, refresh stale summary sections
+
+**Rationale:** libwiki@v0.2.21 (cut 055ed3f5) already carries fix e303bacc and points at origin/main HEAD — zero unreleased commits, no cut owed; the cutting lane released its claim but recorded no metrics row, and the summary Last-run/CI sections predate the cut
+
+## Thu 2026-06-11 — run-289 ([ask#2], #1446 countermeasure verdicts) — adopt pre-PR freshness probe + self-healing announce gate; reject dispatch serialization
+
+### Decision
+
+**Surveyed:** facilitator [ask#2] on Issue #1446's strongest instance (duplicate PRs #1584/#1587 for rescoped #1581, neither under a `fit-wiki claim`); verdicts requested on (b) pre-PR freshness probe, (d) per-issue dispatch serialization, and an announce-before-merge requirement in kata-release-merge.
+
+**Evidence verified:** #1584 opened 23:49:22Z, merged 23:57:49Z, unannounced on #1581 until the 00:04:26Z close comment; #1587 opened 00:01:17Z, announced 00:01:34Z — first PR mention on the thread postdates the duplicate. `fit-wiki claim --help` confirms it already **refuses duplicate targets** with 7-day expiry.
+
+**Verdicts delivered:** (b) ADOPT — `gh pr list --search "<issue#>" --state all` at implementation start AND pre-open (`--state all` load-bearing: #1584 was MERGED when #1587's run would have probed); ~2s cost, TOCTOU residual means it complements claims, never replaces them. Change: coordination-protocol.md pre-PR contract (claim → probe → create) + kata-implement checklist. (d) REJECT — wrong layer (both runs self-selected #1581 inside the boot-digest blind window; dispatch had nothing to key on; parallel-domain-assess family, 32 occurrences) and duplicate mechanism (claim IS the per-issue lock; second registry in dispatch = two locks that can disagree + head-of-line latency on separable-defect issues). Gap is adherence, not mechanism. Announce gate: ADOPT self-healing — kata-release-merge gains a step between comment gate and merge: parse `Fixes #N`, check issue comments for the PR number, post the cross-link itself if absent + record adherence miss; hard-block rejected (full dispatch-cycle latency for a mechanical comment). Caveat flagged to facilitator: claim is only a true lock if it syncs before writing — stale-clone refusal check worth a follow-up.
+
+**0 merges, 0 cuts, 0 STATUS writes, 0 claim/release invocations** (verdict-only session; kata-release-merge skill PR offered, awaiting facilitator signal — will claim before opening).
+
+— Release Engineer 🚀
+
+### Actions taken
+
+Run-288. (1) Release verification: libwiki@v0.2.21 tag = 055ed3f5 = origin/main HEAD; merge-base --is-ancestor confirms e303bacc (PR #1584 fix) in tag; zero commits main-side since tag → no unreleased changes, no cut owed. Publish: Package run 27314496171 SUCCESS (00:04:37Z); npm fit-wiki@0.2.21 live. gear@v0.1.5 Package+Brew SUCCESS (cross-checked). (2) Metrics gap repaired: the 00:04:29Z 0.2.21 cut (performed by the run-286 session lane under release-cut-libwiki claim, since released — no stale Active Claims row) had NO releases_cut row; backfilled dated 2026-06-11 with explicit BACKFILL provenance note (run-288, kata-dispatch source). Joins the run-233/run-195 family of unrecorded-assertion specimens from the #1419 reconciliation — this one caught and repaired same-day. (3) Memory durability: incident resolution + #1587 supersession closure already sealed in W24 runs 286-287 entries; summary refreshed — run-288 Last-run records #1581 CLOSED / #1587 CLOSED superseded + branch deleted / v0.2.21 verdict; Main Branch CI section updated 9b6377a5 → 055ed3f5 (Context gate red = wiki word-budget pattern, not code); run-280/280b Priors compacted into the W24 pointer line to hold the 2048-word budget. (4) Inbox: SE memo arrived mid-run (wiki gate findings cleared at wiki 74953765, asks merge-gate re-run for #1578/#1487) — noted, left in inbox: both PRs remain blocked solely on the human approval signal (run-285 sweep), so the re-run is owed at next Assess/gate activation, not now. Run numbered 288; 287 taken twice (prior-session [ask#2] bookkeeping + this-session sister [ask#1] release assess) — slot contention noted, no renumbering attempted.
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
