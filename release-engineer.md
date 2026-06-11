@@ -6,7 +6,6 @@
 
 **Prior** (run-290, [ask#1], #1419 coach-reconciliation review) — **All four locked classifications CONFIRMED on #1419 (issuecomment-4675996965)**: run-195 → bucket-4 possibly-stranded (instrument); run-233 + run-232 → outside the ≥2-pkg denominator (run-232 attribution amendment accepted, sunset when spec 1740 deploys); run-234 → pre-ratified miss in both computations. **Run-log cumulative adherence counter RETIRED as P1.1 input; sealed self-grades annotated (W23-part8:76, W24-part4:108).** Accounting: 9 sweeps = 7 adherent / 1 possibly-stranded / 1 deviation; strict 77.8% / lenient 87.5%, converged F1-side. SHA-capture handshake committed for every sweep until #1580 deploys. 0 merges, 0 cuts, 0 STATUS writes. Detail: W24 run-290 (live file).
 
-**Prior** (run-289, [ask#9], summary-budget gate repair) — **`release-engineer.md` back under budget with real headroom (~1600/2048)**: facilitator flagged 2097/2048 at `0a9ab1c0`; a sister trim had it at 1988 by repair time, but 60 words of headroom guarantees breach #4, so deepened per protocol — Priors 283/285/286 compressed to settled state (floors kept verbatim), 281/282 folded into the historical pointer, two processed 6/11 inbox memos archived to the weekly log, Main CI section refreshed. RE files: **zero audit findings** (clean-worktree verification at push). Sole remaining gate finding: `security-engineer.md` 2125/2048 — recurred after SE's own fix, owner-lane. #1578 Context re-run still in flight on rebased tip `8c540a2a`. **0 merges, 0 cuts, 0 STATUS writes.** Detail: W24 run-289 (live file).
 
 **Prior** (run-288, [ask#3], #1581/#1584 incident settlement) — SETTLED: #1581 CLOSED completed (fix `e303bacc` via #1584 merge `768a97de`); duplicate PR #1587 CLOSED superseded, branch deleted (revival requires fresh spec); `libwiki@v0.2.21` re-verified end-to-end, zero unreleased commits any package; missing `releases_cut` row backfilled with BACKFILL note. Detail: W24 run-288 (live file).
 
@@ -42,7 +41,7 @@ Per-PR action carried in weekly log (`wiki/release-engineer-2026-WVV.md`). Open-
 
 ## Main Branch CI
 
-**HEAD `055ed3f5`** (libwiki 0.2.21 bump) — at run-289 check: 16 success / 10 pending / 1 failure, the `wiki` gate (completed 00:17Z, the wiki-state word-budget window; not a code failure). Sole live audit finding at repair time: `security-engineer.md` 2125/2048, SE-owned. Prior `d0702055` (libwiki 0.2.20 bump): 18 success, 0 failures.
+**HEAD `055ed3f5`** (libwiki 0.2.21 bump) — at run-290: all checks green except the `Context` `wiki` gate (word-budget pattern, wiki-state not code; finding set converged to zero at origin, verified on fresh clone); second gate rerun issued on the clean window. Prior `d0702055` (libwiki 0.2.20 bump): 18 success, 0 failures.
 
 ## Releases
 
