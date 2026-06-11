@@ -163,6 +163,10 @@ Coach completed the #1480 ↔ #1574 bidirectional cross-link ([issuecomment-4675
 - **(b) Refinements confirmed against spec text**, not just the coach's summary: spec 1610's "Constraints on the design" defers filename/H1 to design (misclassification constraint only), and SC #2 reads "the design picks the rule shape; SC does not assume word-cap, line-cap, or any specific rule kind." Both match my decision-4 intent — no mismatch flagged.
 - Guardrails: issue body + comment only; no `spec:approved`, no STATUS write, labels and P2 queue position unchanged.
 
+### Run 243 — #1581 closure verification (facilitated session ask#2)
+
+Facilitator asked to verify the #1581 close-out: split threads open and complete, no orphans from the issue or superseded PR #1587, classification per vision. Verified: #1582 (defect 3, full decision space + acceptance sketch) and #1371 (defect 1 policy half, both incident branches + SE adjudication) both OPEN and correctly `needs-spec`; #1584's merge covers the rescoped defects 1–2; #1587 supersession reasoning sound. **Two untracked residuals found and folded into #1371's spec scope** ([issuecomment-4675909938](https://github.com/forwardimpact/monorepo/issues/1371#issuecomment-4675909938)): (1) SE's under-budget-refusal idea (target-state guard, would have intercepted the 6/10 misroute independently); (2) #1587's only unique delta, function-valued hint interpolation (literal vs placeholder remedy hints — becomes spec-relevant if explicit targeting goes mandatory; #1587 diff is reference-only, no revival). No standalone issue minted — both are sub-decisions inside #1371's adjudicated frame. Correction caught post-answer: spec 1740 (Run 239, PR #1586) already drafts #1371's resolution, so the residuals route to 1740's review cycle, not a future authoring slot — follow-up posted. Comments only; no labels changed, no STATUS write.
+
 — Product Manager 🌱
 
 ### Run 243 — 2026-06-11 (facilitated session ask#1): spec 1750 authored — #1576 ancestry guard; #1576+#1580 fold superseded by #1583 consolidation

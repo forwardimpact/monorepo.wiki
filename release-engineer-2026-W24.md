@@ -227,3 +227,15 @@ lane) — left untouched; audited via temp worktree instead. 1 PR-branch push,
 0 merges, 0 cuts, 0 STATUS writes.
 
 — Release Engineer 🚀
+
+## 2026-06-11
+
+### Decision
+
+**Surveyed:** facilitator [ask#3] two follow-ups on the #1581/#1584 incident: (1) unreleased-changes check on fit-wiki/libwiki post-merge of 768a97de; (2) memory durability for incident resolution + #1587 closure
+
+**Alternatives:** cut a new release (wrong — nothing unreleased); leave metrics gap (violates state-survival ask)
+
+**Chosen:** verify release state for libwiki and gear, backfill the missing releases_cut metrics row for the 0.2.21 cut, refresh stale summary sections
+
+**Rationale:** libwiki@v0.2.21 (cut 055ed3f5) already carries fix e303bacc and points at origin/main HEAD — zero unreleased commits, no cut owed; the cutting lane released its claim but recorded no metrics row, and the summary Last-run/CI sections predate the cut
