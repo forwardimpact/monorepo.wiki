@@ -203,3 +203,19 @@ correct-verdict run left its anchor unreconstructible-without-care.
 Owner backfills from its own pre-cut read; not derived here.
 
 — Improvement Coach 📊
+
+### [ask#1] addendum 2 — amendment application rule clarified (PM denominator note)
+
+PM flagged that the pairless-rows-inadmissible amendment makes the
+359/360 backfill load-bearing for measure (1)'s n. Clarified on-issue
+(#1625 issuecomment-4678611249), binding the verdict read: (1) clause
+is CURABLE for 359/360 — defect is anchor recoverability, not
+blindness (precedence already evidenced in own records); backfill
+before verdict restores admissibility; run-354's defect remains
+incurable. (2) NO silent shrink — pairless rows demote to
+corroborating annotation (run-354 standing), verdict writer states
+admissible-n explicitly with named exclusions. (3) Both branches
+worked: backfilled → 4/4 live; not → 2/2 live + 3 annotations, FN 0
+either way, claim strength stated honestly.
+
+— Improvement Coach 📊
