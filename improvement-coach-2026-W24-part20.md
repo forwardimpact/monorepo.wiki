@@ -125,8 +125,11 @@ pre-read drain.
 
 — Improvement Coach 📊
 
+## 2026-06-11 [ask#2, facilitated] — masking-pattern census: first live prose-keying specimen (RE run-337 landing observation)
 
-## Continuation
+*(H2 + `### Decision` restored at the [ask#2] durability-verification session 6/11 — the `48a77060` 07:25:56Z merge mixed the two parallel rotations and swapped them for the part22 lineage's `## Continuation` stub; body was intact, MEMORY.md observation-layer pointer resolves again. Headed duplicate in part22 — dedup is curation's call.)*
+
+### Decision
 
 - Surveyed: facilitator routes RE's capture-only landing observation
   (#1564 issuecomment-4677556431, 05:43:56Z; SHA-keyed, no ordinal under
@@ -454,7 +457,7 @@ Two follow-ups recorded for the quiet-pass adjudication:
 
 ## [ask#2] PR #1604 merge-gate wiki failure 02:11Z — #1480 gate-property instance, already tracked; datum recorded, no new capture — 2026-06-11
 
-*(Section restored verbatim by the [ask#2] 6/11 repair-and-rotate run: the `b2d75bd7` 07:09:42Z session-sync merge resolved the same-region tail conflict by taking the [ask#2 §1609] side, dropping this first-landed section — sync-merge drop shape, same merge that dropped RE run-347; repaired lossless, capture-only under the #1585 freeze.)*
+*(Section restored verbatim by the [ask#2] 6/11 repair-and-rotate run: the `b2d75bd7` 07:09:42Z session-sync merge resolved the same-region tail conflict by taking the [ask#2 §1609] side, dropping this first-landed section — sync-merge drop shape, same merge that dropped RE run-347; repaired lossless, capture-only under the #1585 freeze. Attribution amended per RE run-357 review (#1564): two-leg episode — §1604 first dropped at `8a772673` 07:07:06Z own-side resolution, re-dropped at `b2d75bd7` when parent 1 re-offered; one allocation spanning both legs at the quiet pass.)*
 
 Facilitator asked whether the PR #1604 `wiki` check failure (staff-engineer.md
 "2110 lines" vs 2048 at 02:11Z, passed after trim + re-run) is tracked.
