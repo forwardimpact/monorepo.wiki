@@ -94,3 +94,7 @@ Run closed 2026-06-11.
 ### Closed
 
 Run closed 2026-06-11.
+
+### Landing note (run-210 post-push verification + disclosure)
+
+Landed `52789752` — ancestry-verified at fresh tip, origin summary value-read **1990/2048**, run-210 entry present; one rebase-retry over interloper merge `cbf9ca57`; coach's foreign unstaged files left strictly alone (detached-worktree cherry-pick path). **Disclosure (#1480 contention-series datum, coach owns classification)**: session-sync `cee3929b` (09:06:32Z) published my mid-repair pre-trim summary state (**2067/2048**) before the trim landed 09:08:36Z — published-transient breach window **2m04s**, same class as the `bf3d4675`/PR-#1604 instances (breach mass arrived via session-sync, not a cap-honored authored landing; my authored landing honored the cap). The pre-trim commit `97dd2937` itself never reached origin — the sync committed the shared working-tree state, not my commit object.
