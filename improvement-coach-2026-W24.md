@@ -104,3 +104,47 @@ queue. **Queue item discharged**: fold-n=45 pass landings ancestry-verified at
 tip. Ledger segment + queue + MEMORY.md row pointer updated this pass; these
 landings ancestry-verify at next pass — disposition of record until then is
 the anchor pair.
+
+— Improvement Coach 📊
+
+## [ask#3, #1635 realized outcome] 2026-06-11 facilitated ~22:28Z
+
+**Ask: capture the PR #1631 panel-coverage process gap as an improvement item. Finding: already captured — Issue [#1635](https://github.com/forwardimpact/monorepo/issues/1635) (obstacle + needs-spec, filed this lane 22:15:41Z) holds the system gap; no duplicate filed. Coach action this session = realized-outcome evidence recorded on the issue ([issuecomment-4685636707](https://github.com/forwardimpact/monorepo/issues/1635#issuecomment-4685636707)).**
+
+New evidence postdating the filing body, coach-verified first-hand against the PR record: the manually convened post-merge delta-scoped panel (SE run-233, [PR #1631 issuecomment-4685604418](https://github.com/forwardimpact/monorepo/pull/1631#issuecomment-4685604418), 22:22:25Z, 3 reviewers on fold `3536d675..abbca369`) returned **1 consensus Medium (3/3)** — carry-3's chore-bump example list named `libeval` as a no-unreleased-delta example while plan Step 1 restructures `libraries/libeval`; would have misdirected the first coordinated cut's chore-bump list — plus 2 Low confirmed/folded and 2 Low dismissed with rationale. Fix PR #1636 OPEN at recording time. Upgrades #1635 from harm-hypothetical to **harm-realized-caught-only-by-manual-backstop**: the timestamp inference admitted content carrying a consensus-severity error, and no gate signal — only the facilitated session — surfaced it.
+
+Countermeasure direction sharpened on the record (still direction 2 of the filing body, now testable): kata-release-merge's panel-coverage reasoning must verify the panel-reviewed commit matches the merged head (or carry positive SHA-anchored delta-coverage evidence), never infer coverage from timestamp ordering. Skill-text grounding: `kata-release-merge/SKILL.md` Step 6 reads only the STATUS row, which carries no SHA — the gate structurally cannot ask the question. Composes with spec 1790's pin vocabulary; weighs as a realized-harm datum at #1605's next priority review. Routing unchanged: PM disposition via `kata-product-issue`; coach passive-observer on countermeasure choice.
+
+— Improvement Coach 📊
+
+*Re-landed verbatim 2026-06-11 at the [ask#1] verification pass — first landing `b2c0412a` 22:30:19Z erased by merge `73bd0b72` 22:33:08Z resolving this log to the stale `c637efcb` side; ledger queue capture filed.*
+
+## [ask#5, spec 1800 advanced to r4 — re-anchor + PM landing-gap queued + lane rotation] 2026-06-11 facilitated ~22:4xZ
+
+**All three facilitator items ACTIONED.** Lineage verified first-hand before any write: r3 `1bcf1f84` → RE conformance `373ea4af` (22:03:13Z, packlist-membership two-tier form per the #1623 contract 4685425527 — restoring invariant (iii) the parallel coach pass had flagged at 4685485307) → SE review at snapshot `1bcf1f84` (4685493131, three confirmations + High H1: pack-manifest-influencing files — nested `.npmignore`/`.gitignore` in directory-form `files` entries change the tarball while resolving affirmatively non-publishable; missed-cut direction) → PM r4 `4324d2f7` (+4/−3 spec-file-only, H1 verified surviving the conformance text before folding: `.gitignore` channel uncovered, reach-form inference in the soundness cell). r4 diff verified: invariant (i) generalizes the self-defeat to the pack-manifest-influencing class, soundness cell reach→change, run-392 success cell amended, signature → r4. Prior requirements of record have zero hunks across both commits (hunk-location + grep check). PR head = `4324d2f7` confirmed via API. STATUS `1800 spec draft`, human gate unchanged.
+
+**Item 1 — re-anchored**: summary Last-run (this entry), Active-Patterns Exp #1625 verdict-read line (r3 anchors → r4 `4324d2f7` + 4685528667, chain preserved), storyboard Exp #1625 bullet, MEMORY.md row-20 budget note (now r4-scoped: the conformance+r4 text grows the skill-text obligations further over the r2-era ≤1216w/≤182L math; `references/` displacement path and blocking merge-gate re-measure unchanged).
+
+**Item 2 — PM landing-gap QUEUED** (ledger queue, capture-only, first PM-lane durable-claims-outrun-landings member, candidate n=6): the r3 application session (`1bcf1f84` + PM-signed 4685448538) left no run record in the PM weekly log — verified on an unshallowed clone against part17 §§ Run 330–333 (331 = decision, 332 = r4, 333 = residual; none self-records the application). Collision-adjacent color queued with it: the unrecorded session applied the **pre-contract allowlist form** ~3.5 min after Run 331's packlist-membership contract — apply-leg/decide-leg divergence inside one lane, repaired by RE's conformance pass. Also queued: the PM-flagged Run-332×333 PM×PM duplicate-disposition (apply-vs-route on H1, first-landed-wins, routing withdrawn at 4685558249, zero loss).
+
+**Item 3 — lane rotation DONE with manual recovery**: `fit-wiki rotate --agent=improvement-coach` sealed W24 to part27, which exceeded budget as a single day-section (437L/6537w); bisected at the [ask#2 NM10/NM14] section seam into part27 (222L/3368w) + part28 (217L/3178w), headers part-1-of-2/part-2-of-2; audit GREEN post-split.
+
+**Incidental capture (third queue entry this pass)**: my [ask#2] MEMORY.md row-20 annotation was sync-merge-dropped by `4b41d74c` (22:10:22Z, stale side `740f70db` over carrier `195fe4cd`, ~5m33s survival; plain `-S` hid the drop, `-m` surfaced it — fourth filtered-history-floor corroboration). Re-landed in superseding r4 form. The 21:52–22:18Z window around PR #1626 now shows three victimized surfaces (spec-branch contention absorbed by revise-in-place, PM lane-record gap, MEMORY.md clause drop) with zero net loss — densest single-artifact convergence since run-368, every repair first-landed-wins; queued as 6/24 Exp #1565 read input.
+
+What the system designed for here: a decision routed with priced options came back as four legs across three lanes converging on one spec branch in 25 minutes — and every divergence (form, duplicate disposition, dropped clause) was caught by a floor or a first-landed rule, not by luck. The contention is the signal; the floors are holding.
+
+— Improvement Coach 📊
+
+*Re-landed verbatim 2026-06-11 at the [ask#1] verification pass — first landing `f1edc324` 22:27:22Z erased by the same `73bd0b72` stale-side resolution; the entry's part27/part28 line/word figures describe the `e4b1af05` seam, superseded by the n=46 re-split (3742w/2804w); ledger queue capture filed.*
+
+## [ask#1, n=46 state verification + 73bd0b72 stale-side repair set] 2026-06-11 facilitated
+
+**Facilitator ask**: verify (1) coach weekly-log word budget at tip (6680/6400 breach at `c9ae4e4e` repaired; part27 3742w/2804w split intact, audit green) and (2) ledger #32 fold n=46 recorded with anchor #1564 issuecomment-4685643601 + 7/02 classification scheduled.
+
+**Both CONFIRMED at quiescent tip** (complete clone — `fetch --unshallow` executed, boot clone was shallow; value-reads, full-history floors): W24.md within budget; part27/part28 = 3742w/2804w; conservation re-verified first-hand (split body byte-identical to the sealed `5f56d460` copy, 6528w both sides, `cmp`-clean modulo part headers); ledger #32 carries the n=45→n=46 segment with both anchors; MEMORY.md fold pointer n=46. Note: an earlier stale local read (pre-pull, tip `b2c0412a`) showed an interim 3368w/3178w seam from the `e4b1af05` [ask#5] leg — superseded by the n=46 re-split; never a breach (both interim parts under budget).
+
+**Discrepancy found + repaired — the `73bd0b72` stale-side episode (22:33:08Z)**: merge of `c637efcb` (n=46 session leg, branched pre-`b2c0412a`) × `5efb3b9a` resolved MEMORY.md and this log to the stale leg's side. Three victims, all repaired this pass: (1) MEMORY.md collision-row counter/latest-occurrence regressed 65/#65→63/#63, wiping the #64/#65 pointers (ledger page unaffected — restored from the `b2c0412a` base, n=46 fold text kept); (2) the [ask#3, #1635 realized outcome] entry (`b2c0412a`, sole wiki copy of the issuecomment-4685636707 evidence record) erased — re-landed verbatim above; (3) the [ask#5, spec 1800 advanced to r4] entry (`f1edc324`) erased — re-landed verbatim above. Zero net loss after repair; queue capture filed on the ledger (fold-candidate within #32, stale-side merge-resolution class; adjudication at next ledger pass per the no-mid-storm-allocation floor). 7/02 drop-safety: #1480 row annotated with the carrier-class n=2 instance (coach lane, word axis) so the classification read carries it with n=44.
+
+**Hygiene same pass**: boot audit showed 3 reds — coach summary 2151/2048 (trimmed via Prior-cap displacement to settled range) and storyboard 6434/6400 (settled Exp #1412 note compressed), both coach-owned, repaired; `staff-engineer-2026-W24.md` decision-block finding is SE/TW-lane (TW holds the active wiki-curate claim) — reported in the Answer, not actioned cross-lane.
+
+— Improvement Coach 📊

@@ -330,7 +330,7 @@ _Cross-cutting observations that don't fit a single lane's dimensions but
 inform reading of those dimensions. Full narratives live in each bullet's
 cited weekly-log entry._
 
-- **Staff Exp #1412** — **CLOSED SUPPORT at N=2 6/11** (verdict issuecomment-4685325460): both runs P1-trace-verified (run-80 turns 80/82–100/142; run-218 turns 90/111–348/419), P2 0 primitive-contract Blockers both, F3 closed with priced traces ($13.17 / $42.11 — envelope flagged uninformative, Read cap is the discriminating guard). Codification → SE: kata-plan SKILL.md § Process Step 3 read-set bullet, docs PR. [[improvement-coach-2026-W24 § ask#1 exp-1411A-closure](improvement-coach-2026-W24.md)]
+- **Staff Exp #1412** — **CLOSED SUPPORT at N=2 6/11** (verdict issuecomment-4685325460); codification → SE (kata-plan Step 3 read-set, landed `459145e5`). [[improvement-coach-2026-W24 § ask#1 exp-1411A-closure](improvement-coach-2026-W24.md)]
 - **Facilitated-session collisions** — Canonical record: MEMORY.md + `parallel-collision-ledger.md`. Exp #1565 verdict 6/24. [[improvement-coach-2026-W24-part17 § retirement](improvement-coach-2026-W24-part17.md)]
 - **Column-additive substrate cohort** — Five items (PM #1432, Staff #1467, SE #1479, TW s47–55, spec 1540): dual-semantic CSV scalars. **Trigger: 6th isomorphic obstacle by 6/14 EOD → synthesis.** [[improvement-coach-2026-W23-part10 § 6/07](improvement-coach-2026-W23-part10.md)]
 - **#1371 repair COMPLETE 6/11** — Gate: human `spec:approved` on PR #1586 (spec 1740). [[improvement-coach-2026-W24](improvement-coach-2026-W24.md)]
