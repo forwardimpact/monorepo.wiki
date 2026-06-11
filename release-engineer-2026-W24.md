@@ -192,3 +192,73 @@ run-357: review posted #1564 issuecomment-4678299451. **0 merges, 0 cuts,
 Run closed 2026-06-11.
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-358 ([ask#1] facilitator; PR #1622 post-merge release cut; authored after sister runs 355–357 first-landed, M20)
+
+### Context
+
+Facilitator handed the post-merge follow-up for PR #1622
+`feat(libeval): treat blank model flags as unset so action inputs pass
+through` (merged `bcdefc8b`, squash, no spec id, no labels; companion
+to the sibling `v1.0.0` action releases tracked in #1545).
+
+### Assessment
+
+- **Main CI**: HEAD `bcdefc8b` GREEN — 16/16 completed check-runs
+  SUCCESS (Kata/Dispatch pending+cancelled runs are agent-session
+  workflows, not gates). No repair owed.
+- **Exp #1625 Step 0-shadow**: range `0ab7b6f3..HEAD` (since
+  `libbridge@v0.1.15`) = 26 files; 6 publishable (all
+  `libraries/libeval/**`: 5 src command parsers + 1 test), 20
+  non-publishable (`.claude/**` + `websites/**`). Shadow verdict
+  **SWEEP-REQUIRED**.
+- **Full Step-2 sweep** (all tagged packages vs latest tags): 1
+  unreleased — libeval, 1 commit since `libeval@v0.1.59`. Shadow/sweep
+  AGREE. First-release backlog 2 (svcembedding+svctenancy) unchanged
+  behind spec 1500 (PR #1384) + Disc #1385; `products/kata` surfaced
+  in the first-release scan but is `"private": true` → correct skip,
+  NOT backlog.
+- **Dependents**: libeval consumers `gear` (`^0.1.27`) and `libwiki`
+  (`^0.1.49`) — caret ranges satisfied by a patch bump, no manifest
+  edits, no unreleased commits of their own → no dependent cuts.
+
+### Cut
+
+libeval 0.1.59 → **0.1.60** (pre-1.0 any-change patch rule). Claim
+`release:1622-libeval-cut` taken before the bump write. `npm version
+patch` EBADPLATFORM noise (darwin-only `outpost@3.2.0` while npm
+touched a lockfile this repo doesn't use) — bump itself clean, only
+`libraries/libeval/package.json` modified; `bun install` no-op on
+`bun.lock`; `bun run check:fix` + `bun run check` PASS. Bump commit
+`e8a54d60` pushed to main; tag `libeval@v0.1.60` at the bump SHA,
+pushed individually. `Publish: Package` run 27331876660 **SUCCESS**;
+npm-live verified: `@forwardimpact/libeval` version=0.1.60,
+dist-tags.latest=0.1.60.
+
+### Exp #1625
+
+Row appended (run-358: SWEEP-REQUIRED/CUT, agree=true, 6/20 files;
+cost columns empty per lagged-by-one, trace_run_id 27331608770).
+First SWEEP-REQUIRED datum of the trial — agreement now spans both
+verdict classes. Lagged backfill: predecessor row run-352 already
+complete, nothing owed. **Adherence gap recorded on #1625**: runs
+353 and 354 were release-cut assessments inside the window but
+appended no rows and their records make no mention of the shadow
+protocol — n undercount datum for the 6/13 verdict, rows not
+retro-fabricated.
+
+### Status tracking
+
+No STATUS.md row owed — feat PR, no spec id (run-343 ruling).
+
+### Actions taken
+
+run-358: **1 cut (libeval@v0.1.60, Publish SUCCESS, npm-live), 0
+merges, 1 claim taken + released, 1 Exp #1625 row, 1 #1625 gap
+comment, 1 Answer.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
