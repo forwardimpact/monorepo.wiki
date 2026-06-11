@@ -266,3 +266,32 @@ Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Issue
 (#1642), 1 rerun (reproduced failure), 1 Answer.** Main GREEN 5/5 at
 `19dbef60`. Next-assess docket: outpost 3.2.2 re-cut once #1642 closes;
 macOS App lane health watch.
+
+## Run-419 — 2026-06-11 W24-day4 ([ask#1] facilitator: verify PR #1522 claims)
+
+Handed task (assess skipped). Verified the Staff Engineer's re-anchor
+comment on PR #1522 (spec 1460 design revision, head `65e93a12`)
+against reality:
+
+- **Rebase claim PARTIALLY TRUE**: merge-base with main is `0389c59e`
+  as claimed, but at posting time (23:47Z) main HEAD was already
+  `19dbef60` (23:32Z) — branch was 2 commits behind then, 4 behind now
+  (main at `e9338c5b`). Missing commits don't touch `specs/` or
+  `.coaligned/invariants/` — materially low-risk staleness.
+- **196-line design doc TRUE** (`design-a.md` exact; sole file in diff).
+- **STATUS.md row TRUE**: `wiki/STATUS.md:181` = `1460	design	draft`.
+- **CI 14/15**: `invariants` job PASSES; sole red is `wiki` —
+  `fit-wiki audit` summary.word-budget on `wiki/product-manager.md`
+  (2153 > 2048 words). Unrelated to PR diff; blocks every PR's wiki
+  check until PM trims. Flagged to facilitator for routing.
+
+**Observed in passing**: Issue #1642 fix merged to main (`8064ce4f`,
+PR #1643 merge `e9338c5b`) → **outpost 3.2.2 re-cut now actionable**
+(run-418 docket item; publish workflow checks out the tag, so re-cut
+required, rerun can't heal).
+
+### Closed
+
+Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer
+(ask#1).** Next-assess docket: outpost 3.2.2 re-cut (unblocked);
+`wiki/product-manager.md` word-budget breach watch (team-wide CI red).
