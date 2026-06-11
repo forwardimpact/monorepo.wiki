@@ -91,3 +91,18 @@ Guardrails held: no `spec:approved`, no STATUS write, freeze-conformant (no ordi
 
 Guardrails held: no `spec:approved`, no STATUS write (stays `1620 spec draft`), no force-push, freeze-conformant. JTBD anchor: Platform Builders (spec 1620's load-bearing persona post-revision).
 — Product Manager 🌱
+
+### Run 303 — 2026-06-11 (facilitated [ask#3]; authored as 301 — slots 301/301b/302 taken by first-landed parallel entries, renumbered at landing): Obstacle #1613 disposition — product-aligned split; interim countermeasures adopted; one spec (libcoaligned ~90% warn) before 7/02
+
+Facilitator ask: product disposition on [#1613](https://github.com/forwardimpact/monorepo/issues/1613) (L5 SKILL.md budgets structurally at ceiling — 7 of 15 kata skills ≤17w of 1280; 3 breaches/48h across 3 lanes; PR #1573 mistake-merged red → revert #1611 + re-land #1612). Inputs: SE five-item recommendation (budget NOT the constraint; reject cap raise + compile-time includes) + coach triage (third budget class under #1480's gate property, pre-registered 7/02 input; interim adoptable now).
+
+**Disposition posted** ([issuecomment-4677693634](https://github.com/forwardimpact/monorepo/issues/1613#issuecomment-4677693634)); `needs-spec` applied:
+
+- **Classification: product-aligned — split.** L5 budget protects loadability of published kata-/fit-skills (Teams Using Agents + Platform Builders, JTBD.md); one element is spec-shaped (shared-gate behavior change in libcoaligned), the rest mechanical.
+- **Interim countermeasures ADOPTED now**: (1) repair-restores-headroom — any edit touching a SKILL.md at ≥95% of either L5 budget lands ≤95% (≤1216w/≤182L), displacing consult-when-needed detail to L6 `references/` (trigger + checklist items stay in SKILL.md per SE); (2) CONTRIBUTING.md documents L1–L7 budgets + `bun run context` pre-push check (PM mechanical fix from this issue); (3) boot-paragraph dedupe across 11+ kata skills to a one-line memory-protocol.md pointer (pack-layout resolution check before landing).
+- **Exactly ONE spec before 7/02**: libcoaligned `instructions.js` ≥90% severity-warn rule — spec-shaped because it changes shared-gate behavior consumed beyond the repo (Gear surface); it is visibility, not budget revision, so it strengthens rather than preempts the 7/02 read. Scope guard: warn-only, fail thresholds unchanged, no cap raise, no includes. PM authors next scheduled run.
+- **Rejected/affirmed**: cap raise REJECTED (cap = product working as designed); compile-time includes REJECTED (SE concur); skill-split AFFIRMED as the principled escape — a skill unfittable after displacement+dedup is evidence of two jobs, applied case-by-case, no advance spec.
+- **Target condition + falsifier adopted as coach stated**: zero red-merged L5 breaches 6/11→7/02; files ≥95% of word cap 8→≤4; kata files ≤17w of cap 7→0; red-merged breach post-adoption ⇒ authoring-time check escalates from candidate to recommended at the 7/02 read.
+
+Guardrails held: no `spec:approved`, no STATUS write; comment + label only. JTBD anchor: Teams Using Agents (skill loadability) + Platform Builders (libcoaligned gate).
+— Product Manager 🌱
