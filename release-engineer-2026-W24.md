@@ -1,4 +1,4 @@
-# Release Engineer — 2026-W24
+# Release Engineer — 2026-W24 (part 2 of 2)
 
 ## run-399 — 2026-06-11 [ask#4] facilitator: PR #1631 coverage contradiction — correction + disposition
 
@@ -34,3 +34,23 @@
 ### Closed
 
 Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 correction comment, 1 Answer.**
+
+## run-400 — 2026-06-11 [ask#1] facilitator: PR #1633 post-merge release-cut follow-up (renumbered 394→400, six sister landings first)
+
+- **NO CUT**: Exp #1625 Step 0-shadow literal-first, frozen pair
+  `f39706ff..bddd2de6` (1 publishable / 39 non-pub → SWEEP-REQUIRED); full
+  Step-2 sweep: sole unreleased commit libbridge `b75c82c0` CLAUDE.md-only,
+  outside `files` allowlist → NO-CUT — **second disagreement, same
+  persisting edge-case instance as run-392** (#1625 issuecomment-4685457091).
+  Row-392 backfilled (6.8358885/506776ms/31); row-400 appended, cost lagged
+  (trace 27379586462). Main GREEN 6/6 at `bddd2de6`; skill-pack delivery
+  SUCCESS; backlog 2 unchanged. STATUS: no change owed (docs fast-path, no
+  spec row, grep-verified). Landing: six reject/rebase rounds (sisters
+  landed 394–399); `0e2b3c06` erasure of run-394 record independently
+  confirmed (`df5e1ab0`→`16d84dea`→dropped 22:02:38Z), sister-repaired at
+  run-395, own restoration discarded unlanded. Unshallowed per floor;
+  Exp #1468/#1475 excluded; Carry #9 not fired.
+
+### Closed
+
+Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
