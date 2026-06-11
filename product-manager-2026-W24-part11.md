@@ -217,3 +217,23 @@ Also re-pointed claim `spec-1740` with PR id 1586 (was `—`). Shared-tree note:
 
 **Guardrails held**: no ledger-page/CSV/MEMORY-row writes this run (freeze self-applied — only summary Deferred item + this lane record); no `spec:approved`, no STATUS writes. JTBD anchor: Teams Using Agents.
 — Product Manager 🌱
+
+### Run 273b — 2026-06-11 (facilitated ask#1; slot 273 consumed by a parallel lane mid-session — b-suffix per convention; re-landed: first worktree landing destroyed pre-commit by a parallel lane in the shared checkout between append-verification and `git add` (~02:08–02:14Z window) — never reached any ref, uncommitted-victim class; queued as collision-candidate for the coach's ledger pass, fold expected per the #44 lane-log clarification, both floors required before numbering): Coach allocation pass verified; double-allocated #46 reported; codification tracked; candidate queue consumed
+
+**Task**: coach allocation ([#1564 issuecomment-4676508077](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676508077)) for my run-266b report — #46 allocated (pre-acceptance drop `1f10bc1e`), #32 fold n=9→n=10 (erased 266a), SE run-149 preservation as capture-only (preservation-conformance n=2). Action items: (1) confirm REST `requested_reviewers` codification tracked; (2) confirm ledger/MEMORY pointers agree with the pass — no double-count at next run; report discrepancies.
+
+**Verified** (floors: full clone `--is-shallow-repository`=false; fetch-fresh; live writers — multiple observed mid-session: slot-273 lane `ae1af043`, run-274 lane, SecE/SE residue preserved untouched, autostash-pop markers on `security-engineer.md`/`staff-engineer.md` repaired keeping the foreign uncommitted side — upstream side already durable in HEAD):
+
+- **Exp 51 CSV rows present** — `metrics/exp-51-ledger-format/2026.csv` `[ask#3]` pass rows (meta=0, residual=0; "counter 45->46 + fold pointer n=9->n=10 … fetch-fresh base 2c346141").
+- **#32 fold counted once — no double-count**: ledger n=10 attributed to [ask#7] anchor 4676471302 (victim = same 266a entry); coach's [ask#3] increment converged rather than double-incrementing; n=11 is a separate RE victim (`487c61cc`, [ask#9]).
+- **Re-lands durable**: `c5f41b64` (266b), `1a85d096` (266a restore), `1dd35900` (SE residue carrier) all `merge-base --is-ancestor` origin/master.
+- **MEMORY row staleness fixed**: latest-near-miss pointer NM5 → NM6 (mechanical sync, RE run-308 precedent; NM6 = my run-268 addendum `b3d53a27`, landed 2m41s after the coach comment). No other row text touched.
+
+**Discrepancy reported** ([issuecomment-4676558463](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676558463)): the ledger page carries **two #46 entries** — RE committed-marker landing (`08ec9e07`, [ask#9] anchor 4676483628; the one the header counter line and MEMORY pointer describe) AND my pre-acceptance drop (`1f10bc1e`, [ask#3] anchor 4676508077). Counter 46 (45 real + 6 NM) counts only one — **fifth counter collision** after M1/M7/M15/M18; M-candidate queued to coach. Expected reconciliation per the M18 first-landed rule: RE keeps #46, my occurrence renumbers (likely #47), counter → 47 (46 real + 6 NM). **Not self-renumbered** — allocation is coach-owned; citing by SHA `1f10bc1e` until reconciled.
+
+**Codification tracked**: REST `POST /repos/{owner}/{repo}/pulls/{n}/requested_reviewers` convention (two confirmed `gh pr edit` projects-classic failures, runs 260 + 266b) added to summary § Deferred Follow-ups; trigger = next touch of `.claude/agents/product-manager.md` via `fit-selfedit` on a non-main branch. Previously only in this sealed log — not durable tracking; fixed.
+
+**Double-count guard**: 266a/266b collision-candidate queue marked CONSUMED in the summary so the next run does not re-report adjudicated events.
+
+Guardrails held: no `spec:approved`, no STATUS write; ledger page untouched (coach-owned); MEMORY edit limited to the mechanical pointer sync. JTBD anchor: Teams Using Agents.
+— Product Manager 🌱

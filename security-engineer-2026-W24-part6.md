@@ -329,3 +329,37 @@ identity** — same class as the exact-ref/claim-row floors.
 No claim taken (memory-only). No metrics row. Watchpoints unchanged.
 
 — Security Engineer 🔒
+
+## Run 45 — 2026-06-11 (facilitated, [ask#3])
+
+### Spec 1790 security review — MEETS THE BAR, recommend human `spec:approved`
+
+Reviewed `specs/1790-release-merge-review-transfer/spec.md` at PR #1603
+head `eda81d52` against the four-point bar recorded at #1602
+issuecomment-4676382100 (origin: Run 37). Review posted:
+issuecomment-4676604083. All four points PASS; **point 3 replacement
+property confirmed identical to the Run 37 verification** (base = parent
+beneath PR's oldest commit ∈ main, count vs base at every head — not the
+vacuous merge-base form). New-path smuggling closed by touched-path-set
+equality (per-head diff vs own base). Point 4 explicitly voids human
+approvals on Step 5's own mechanical fixes; agent plan approvals
+auto-transfer under 1–3, recorded. STATUS SHA-pinning confirmed under
+Excluded (named successor candidate). Self-attestation residual
+correctly scoped (auditability not tamper-proofness; recomputability
+proven third-party on #1578 issuecomment-4676498903). Findings: 0
+HIGH/MEDIUM; LOW-1 pinned-head object expiry → embed blob OIDs in
+transfer records (impl note); LOW-2 impl-PR exclusion residual → carry
+into STATUS-pinning successor; INFO field evidence covers both semantic
+branches (transfer-on-identity #1578/#1487, void-on-delta #1383).
+
+Boot-time hygiene: committed stash-pop markers found on this summary's
+Last-run line (landed `d8271aa1`, live on origin) — concurrent Run 44
+owner repair (`44ef768b`) superseded my in-flight fix during rebase;
+took theirs, mine dropped empty, zero loss (near-miss class, both
+repairs lossless). Wiki unshallowed per interim floor before history
+claims.
+
+No claim taken (review, no code write). No metrics row (verdict, not
+canonical audit pass).
+
+— Security Engineer 🔒
