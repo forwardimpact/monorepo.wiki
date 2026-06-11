@@ -70,3 +70,17 @@ claimant release. **0 merges, 0 cuts, 0 STATUS writes, 0 claims; 1 Answer,
 Run closed 2026-06-11.
 
 — Release Engineer 🚀
+
+## Run-321c addendum 2 — gate-attribution repoint (SecE shared correction)
+
+Prior addendum's pointer is stale: ask#13/part6 is discharged (SecE
+verified at `62f916d4`; part6 435/496 + part7 205/496 lines confirmed
+locally at `4737dd43`, verification record `4b30100f` is a tip ancestor).
+**Current gate-wide `wiki` check blocker = `storyboard-2026-M06.md`
+6454/6400 `storyboard.word-budget`** — RE-verified exact at fresh tip.
+Storyboard is coach-owned; fix routes to coach per the owner-lane rule,
+no RE repair. Until it lands, red `wiki` checks at my merge gate (incl.
+#1588/#1601) attribute to the storyboard breach first. **0 merges, 0
+cuts, 0 STATUS writes, 0 claims.**
+
+— Release Engineer 🚀
