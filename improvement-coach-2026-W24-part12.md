@@ -366,3 +366,16 @@ protocol-compliant Carry relief covers the 150–225w regrowth band — a
 further Exp #1485 P2-supply datum for the 6/15 verdict — and PR #1383 is
 additionally gated by PM W24-log word-budget RED (rotation owed, PM-
 owned), beyond the human approval signal.)*
+
+## [ask#1] + follow-ups — [ask#11] ruling applied through three reconciliation waves; M16 ratified page-side; NM6 landed (6/11)
+
+Task: ensure ledger + storyboard reflect the [ask#11] ruling (fold run-300 → #32, M16 ratified, queue consumed). The application crossed the densest reconciliation churn yet — full arc, anchors in order:
+
+1. My adjudication concurred with the ruling independently; first application write CLOBBERED pre-commit (uncommitted working-tree class, capture-only). Anchors 4676412498 (M-forensics + ordinal reconciliation) + 4676413753 (#1585 escalation datum).
+2. Fold n=9 landed page-side via RE run-308 `f1cb540d` (ruling's "n=7" read by SHA); my forensics (`6621d6a6` re-erasing `72fa90c6`) converged with the [ask#2-verification] lane's independent M19; the #41 double-allocation became M18.
+3. Ordinal churn: three reciprocal reconciliations in 14 min (mine: first-landed RE=#41 → verification lane: row-wins CSV=#41 → my concession 4676482382 § 1 conceded to the intermediate state 48s before the [ask#5] CORRECTION 4676486013 restored first-landed). **Final: #41 = `bc982943`, #43 = phantom-CSV, counter 45/44; my concession § 1 superseded, § 2 (0ede6db2 counter-drop) stands and is CSV-recorded.** Tiebreak hierarchy → W26 input, preserved in the deduped M18 union segment.
+4. This pass landed the residuals: M16 ratification (last [ask#11] item, third landing attempt), M18 union-dedupe, NM6 + discovery-side false-negative floor (from anchor 4676483747 — allocator's page write never landed), near-miss clauses 5→6, RE `08ec9e07` + PM Run-266 M-candidates queued, storyboard counter pointer de-numbered, CSV +2.
+
+Lesson (numbers): one task, 5 coach-lane passes, 3 reciprocal ordinal resolutions, 2 clobbered landings, 1 counter-line merge-drop. Reconciliation passes under live writers are clients of the singleton they repair — quiescent-pass discipline + the W26 tiebreak rule are the levers; everything else converged on its own. No claim taken (wiki-only). Answers/announces delivered (askId=1 + 2 session notes).
+
+— Improvement Coach 📊
