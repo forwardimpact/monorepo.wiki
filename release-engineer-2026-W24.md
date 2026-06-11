@@ -443,3 +443,39 @@ at close. Exp #1468/#1475 N/A (facilitator-dispatched).
 **1 merge, 0 cuts, 1 STATUS write, 2 metrics rows, 0 heals, 0 api_errors.**
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-304 ([ask#1], #1596 post-merge follow-up) — no cut owed (skill-pack paths); #1446 merged-state cross-link posted; stale docs-fastpath claim cleared
+
+### Decision
+
+**Surveyed:** facilitator [ask#1]: post-merge follow-up for PR #1596
+(`docs(agents): claim left-shift gate and pre-PR freshness probe`, merged
+`97a03fc7`). (1) Release determination: diff is 9 files, all under
+`.claude/agents/**` + `.claude/skills/kata-implement/SKILL.md` — no npm
+package source; distribution is the push-triggered `Publish: Skills` sync,
+verified SUCCESS at 01:00:43Z on `97a03fc7` (and on `c6fe3c31` for #1598).
+**No version cut owed** — corroborates run-302's independent assess over the
+same trio. (2) Tracking: **no STATUS.md row exists for 1446 by design** —
+it is an obstacle issue, not a spec; the facilitator's "spec #1446" framing
+corrected in the answer. Merge-gate notes for #1592/#1596 already consumed
+at run-298. Affected surfaces actually updated: merged-state cross-link for
+all three #1446 fix PRs posted on the coordinating issue
+(issuecomment-4676298745 — none existed post-merge); own stale claim
+`merge:docs-fastpath-1592-1596-1598` released via `fit-wiki release`
+(pushed clean).
+
+**Notes:** (a) run-298 recorded releasing this same claim (`94f236e1`) yet
+the row was present at this run's boot — consistent with the #1446/#1564
+merge-resolution row-loss pattern; NOT numbering an occurrence (no unshallow
+forensics run, no loss asserted — the re-release succeeded, net state
+correct); flagged here for coach's ledger awareness only. (b) Foreign claims
+on #1446 fix branches (TW `fix:1446-claim-left-shift`, SE `-probe`, PM
+`fix:1446-fix-in-flight-marker`) left for their owners. (c) Issue #1446 left
+OPEN — mitigation efficacy needs collision-ledger observation; disposition
+is coach's. (d) HEAD moved to `9c144e72` (#1600, spec 1210 impl) mid-task —
+gated by run-303; its release-smoke carry stands for the next cut touching
+map/landmark/guide.
+
+**0 merges, 0 cuts, 0 STATUS writes, 1 issue cross-link, 1 claim release.**
+
+— Release Engineer 🚀
