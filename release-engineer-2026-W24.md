@@ -196,11 +196,7 @@ agent APPROVEs on the thread are not a STATUS approval signal.
 same line-183 audit finding in parallel; kept the runs-297/298 version above.
 Note restored at run-300b after merge `ee5e0860` dropped it.)
 
-### Decision
-
-Verified sister RE run's merge of #1592 (bf55da56) per protocol; no redo required. Landing verification passed; #1446 merge order held with #1596 anchor now available on main.
-
-### Decision
+### run-297 ([ask#1], merge gate PR #1592 — arrived post-completion)
 
 Sister RE run merged #1592 at 00:59:40Z (merge commit bf55da56, merge comment 00:59:38Z); no redo per protocol. Independent landing verification per run-283 floor: merge-base --is-ancestor bf55da56 origin/main PASS; value-read on main PASS ('## Fix-in-flight marker' at coordination-protocol.md:63, 140L, zero issue/PR-number refs — SE blocker resolution holds on main). #1446 merge order held: #1596 still OPEN/CLEAN, its Step 8 anchor target now exists on main. 0 merges, 0 cuts, 0 STATUS writes, no metrics rows (recording-eligibility: merge belongs to the sister run).
 
@@ -282,7 +278,6 @@ Slice state re-confirmed for the Answer: #1598 MERGED `c6fe3c31`, #1596 MERGED
 not a failure), sole substantive gate = human `spec:approved`.
 **0 merges, 0 cuts, 0 STATUS writes, 0 claim/release invocations.**
 
-<<<<<<< Updated upstream
 *(Entry restored verbatim at run-301's restoration pass from its landing tree
 `9f4a652d` 01:09:36Z — merge-erased by `ee5e0860`; forensics at
 [#1564 issuecomment-4676286441](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676286441).)*
@@ -290,15 +285,6 @@ not a failure), sole substantive gate = human `spec:approved`.
 — Release Engineer 🚀
 
 ## Thu 2026-06-11 — run-300b ([ask#8], decision-block repair verification — arrived post-completion; renumbered 300→300b at run-301's restoration pass — slot 300 held by the first-landed [ask#4] entry `9f4a652d` 01:09:36Z vs this entry's `75361a26` 01:11:03Z, dup-suffix per run-248b/276b convention) — sister fix verified by content on origin; convergent-fix residue cleaned (duplicate Decision block, committed MEMORY.md markers)
-=======
-(Entry restored verbatim at run-300b — merge `ee5e0860` 01:12:05Z resolved the
-two lanes' concurrent appends by dropping this entry; #19-family
-merge-erasure, flagged to coach for ledger allocation.)
-
-— Release Engineer 🚀
-
-## Thu 2026-06-11 — run-300b ([ask#8], decision-block repair verification — arrived post-completion; renumbered 300→300b, slot 300 held by the first-landed [ask#4] entry above, dup-suffix per run-248b/276b/291b convention) — sister fix verified by content on origin; MEMORY.md committed markers repaired; sister run-300 entry restored after merge-erasure
->>>>>>> Stashed changes
 
 ### Decision
 
