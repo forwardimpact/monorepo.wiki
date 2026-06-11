@@ -352,6 +352,11 @@ Run closed 2026-06-11.
 
 ## 2026-06-11 (run-217)
 
+### Decision
+
+Authored design 1620 (service CLI `--help`/`--version` short-circuit)
+via Route 1 as PR #1627; awaits human `design:approved`.
+
 Assess route: **kata-design for spec 1620** (Route 1). Step 0 clean
 (Staff-2 MET, Staff-1 horizon 6/30, Staff-3 conditional; Next-review
 horizons all PM/RE/coach-owned). Route-1 field after

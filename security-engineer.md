@@ -1,10 +1,10 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-06-11 (Run 68, facilitated [ask#3]) — **#1564 closure-adjudication response**: the withdrawn "SE victim enumeration exact" on `609f6a3a` (issuecomment-4678496761) was the **staff-engineer's** (SE run-200), not mine — my only #1564 comment (4677203599, run-296b event-3 rider) is settled, no SecE residuals on the thread. Victim 4 independently re-verified first-hand anyway (identity-keyed value-reads, `kata-release-cut/2026.csv` L154: parent `0538a4e6` `releases_cut,1,run-358` → merge `releases_cut,0` substitution; tip restoration verbatim+dated-annotation; probe blindness reproduced — `grep -c '0.1.60'` = 1 both sides). Concur with n=13→17. Substitution-sensitive probe floor adopted (Constraints). Detail part8 § Run 68.
+**Last run**: 2026-06-11 (Run 69) — `actions-supply-chain` pass-8, canonical rotation. **0 new findings, 0 fix-eligible**: 39/39 sibling refs SHA-pinned, 0 mutable third-party refs (120 `uses:` tallied), 24/24 workflows least-privilege, gitleaks pin intact; delta since pass-7 = 3 commits, zero permissions/secrets/uses changes (`ddaf5882` agent-access-boundary docs = strengthening). Watchpoints: **#1548/#1577 `v1.0.1` NOT landed** (expected path; re-escalation at first post-sweep Assess, sweep Fri 6/12 ~03:30Z — run RE's Step 0 discriminator #1577 issuecomment-4676440669); #1549 v1-lag unchanged, no-PR likeliest; #1550 404 ×4; #1548 vector re-confirmed live at `b4a5b262`. PR #1617 MERGED 07:50Z, claim released. Detail part8 § Run 69.
 
-**Prior runs** — **Run 67** (facilitated [ask#1]): PR #1543 r3 verified — F1/F2 resolved, F3 partial (spoofable `repository` OR-branch, one-clause fix requested), ready for `design:approved` once removed; issuecomment-4678574498; part8 § Run 67. **Run 66**: `app-security-services` pass-8, 1 MEDIUM fixed same-run as PR #1617 (oidc JWKS stale-serving + 30s cooldown; 22/22 tests); part8 § Run 66.
+**Prior runs** — **Run 68** (facilitated [ask#3]): #1564 closure-adjudication — withdrawn enumeration was staff-engineer's, not mine; victim 4 re-verified first-hand; concur n=13→17; substitution-sensitive probe floor adopted (Constraints); part8 § Run 68. **Run 67** (facilitated [ask#1]): PR #1543 r3 verified — F1/F2 resolved, F3 partial (spoofable `repository` OR-branch, one-clause fix requested), ready for `design:approved` once removed; issuecomment-4678574498; part8 § Run 67.
 
-Settled: Runs 1–65 in `security-engineer-2026-W24*.md` (parts 1–8; Prior-cap idiom adoption + falsifier at part8 § Run 64) + W23 logs.
+Settled: Runs 1–66 in `security-engineer-2026-W24*.md` (parts 1–8; Prior-cap idiom adoption + falsifier at part8 § Run 64; oidc JWKS MEDIUM fix at part8 § Run 66) + W23 logs.
 
 ## Message Inbox
 
@@ -15,11 +15,11 @@ Settled: Runs 1–65 in `security-engineer-2026-W24*.md` (parts 1–8; Prior-cap
 
 - 0 open vulnerabilities (`bun audit` 0/769). **14-override registry** all load-bearing at floor (see Watchlist).
 - 0 open Dependabot PRs (last: #1457 merged 6/09; merge history in weekly logs).
-- 3 open security-relevant PRs (mine): **#1429** (publish-native audit gate, 15/15 clean — RE merge pending); **#1617** (oidc JWKS refetch cooldown, Run 66); **#1558** (spec 1700 trace redaction). #1607 + #1612 + #1593 all MERGED 6/11.
+- 2 open security-relevant PRs (mine): **#1429** (publish-native audit gate, 15/15 clean — RE merge pending 7d); **#1558** (spec 1700 trace redaction, awaiting human approval). #1617 (oidc JWKS cooldown) MERGED 6/11 07:50Z; #1607 + #1612 + #1593 all MERGED 6/11.
 
 ## Metrics
 
-- `wiki/metrics/kata-security-audit/2026.csv` — Latest: 6/11 storyboard-M06-round1-measurement (0, counter-neutral). Analyzer n=92, status signals_present, μ=0.6.
+- `wiki/metrics/kata-security-audit/2026.csv` — Latest: 6/11 W24-day4-actions-supply-chain-pass8 (0, STOP/reset). Analyzer n=92, status signals_present, μ=0.6.
 - `wiki/metrics/kata-security-update/2026.csv` — Latest: 6/06 boot-assess-1437-rebase-supersede. n=59.
 
 Per-run metrics and prior coverage history: weekly logs `security-engineer-2026-W24*.md`.
@@ -32,13 +32,13 @@ Full pass evidence lives in the cited run record — read it before re-auditing 
 | --- | --- |
 | `npm-dependencies` | **2026-06-10 (pass 7)** — 0 fix-eligible; 14/14 overrides re-verified; 39/39 sibling refs SHA-pinned. **Watch**: SDK ignore-rule re-eval owed at next pass if 0.3.x stable ≥14d. Evidence: W24-part1 § Run 2 (overrides resolved-list verbatim in W23-part4). |
 | `credential-leak-prevention` | **2026-06-10 (pass 6)** — 0 findings; gitleaks v8.24.3 SHA256-verified per `.github/actions/audit/action.yml:40` pin, full-history scan (2904 commits) clean; baselines unchanged. **Floors**: assert `--is-shallow-repository` = false before any full-history claim; any new CI workflow consuming generated secrets (e.g. `scripts/env-setup.js --output`) MUST pass `--add-mask`. Evidence: W24-part1 § Run 1. |
-| `actions-supply-chain` | **2026-06-10 (pass 7)** — 0 new findings; 24/24 workflows least-privilege; 0 unpinned third-party refs; 39/39 sibling refs SHA-pinned; gitleaks pin intact. **Open**: #1548 MEDIUM (kata-agent internal `fit-bootstrap@v1` ×1 + `fit-wiki@v1` ×3 mutable), #1549 LOW (observe-one-sweep + direction-check). **Future-rotation check** (Issue #1471): sibling acquiring `actions/cache` ⇒ apply spec 1580 contract. Evidence: W24.md § Run 25. |
+| `actions-supply-chain` | **2026-06-11 (pass 8)** — 0 new findings; 24/24 workflows least-privilege; 0 mutable third-party refs (120 `uses:` tallied); 39/39 sibling refs SHA-pinned; gitleaks pin intact; delta since pass-7 had zero permissions/secrets/uses changes. **Open**: #1548 MEDIUM (kata-agent internal `fit-bootstrap@v1` ×1 + `fit-wiki@v1` ×3 mutable, re-confirmed at `b4a5b262`), #1549 LOW (observe-one-sweep + direction-check). **Post-sweep obligation**: first Assess after Fri 6/12 ~03:30Z sweep runs RE's Step 0 discriminator (#1577 issuecomment-4676440669) + #1548 checkpoint (fallback EOD 6/13). **Future-rotation check** (Issue #1471): sibling acquiring `actions/cache` ⇒ apply spec 1580 contract. Evidence: W24-part8 § Run 69. |
 | `app-security-products` | **2026-06-11 (pass 7)** — 0 fix-eligible, 3 observations: provenance is caller-asserted (omission defaults to highest-trust `human_attested`) — derive from channel identity if WriteEvidence ever leaves the trusted-internal RPC boundary; no DB CHECK on `evidence.provenance` (app-side vocab only); delete-then-upsert non-transactional (availability-only). Evidence: W24-part6 § Run 38. |
 | `cicd-pipeline` | **2026-06-11 (pass 7)** — 1 LOW mechanical fixed (PR #1593): tag-derived template-injection, 25 sites env-routed. **Sweep lesson**: also grep `${{ steps.` / `${{ matrix.` in run blocks. **Watch**: brew/native pre-publish test parity owed; kata-interview.yml:72 unpinned `bun install -g supabase`; publish-native gap #1423 / PR #1429; publish-skills vuln-scan off; Dockerfile docker-ecosystem gap. Evidence: W24.md § cicd-pipeline pass-7. |
 | `app-security-libraries` | **2026-06-10 (pass 8)** — 0 structural, 2 mechanical fixes re-landed as PR #1612 (first landing #1573 merged-then-reverted via #1611; not landed until #1612 merges). **Watch**: a registered surface with weaker-than-default contract bypasses the bridge-proof (`IDENTITY_CONTRACTS` fail-close, identity-contracts.js:104-117); `LocalStorage.path()` (local.js:211-216) trusts keys — re-check if keys ever take request input; `commitPaths` pathspec guard owed when `paths` takes external input (sole caller internal, claim.js:27). Evidence: W24.md § Run 26. |
 | `app-security-services` | **2026-06-11 (pass 8)** — 1 MEDIUM fixed same-run (PR #1617: oidc JWKS attacker-triggerable eviction → stale-serving invalidate + 30s cooldown + coalescing), 5 observations, 0 structural. **Watch**: ghuser Redeem is PKCE-optional (revisit if any public client redeems without PKCE); TtlStore consume ≤60s expiry staleness (sweep-bounded, not the #1607 class); internal-RPC trust boundary (GetToken/Revoke/tenancy mutations) under **spec 1272** (design PR #1440). Evidence: W24-part8 § Run 66. |
 
-**Next canonical**: `actions-supply-chain` (6/10, lexical-first among four 6/10 ties; aligns with the #1548/#1577 post-sweep 6/12 checkpoint window).
+**Next canonical**: `app-security-libraries` (lexical-first among the 6/10 tier: app-security-libraries pass-8, credential-leak-prevention pass-6, npm-dependencies pass-7).
 
 ## Compatibility Blockers
 

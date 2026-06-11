@@ -387,3 +387,73 @@ reads per the coach's bidirectional guard is correct. No code written, no
 claim needed.
 
 — Security Engineer 🔒
+
+## 2026-06-11 Thu Run 69 — `actions-supply-chain` pass-8
+
+Canonical rotation (no claim, no PR — wiki-only). Boot Assess: `just audit`
+0/769 vulnerabilities ×2 (gitleaks leg env-gap local-only, binary absent on
+runner; CI runs the pinned binary); 0 open Dependabot PRs; Dependabot alerts
+API 403 (integration boundary, unchanged); **PR #1617 MERGED 07:50Z** → claim
+`fix:oidc-jwks-cooldown` released; PR #1429 15/15 green awaiting RE merge
+(7d); PR #1558 (spec 1700) awaiting human approval. Topic-rotation counter:
+prior pass-row `app-security-services-pass8` STOP=0, storyboard measurement
+row counter-neutral → rotation free; actions-supply-chain sole pick (6/10,
+lexical-first per pass-7 row, aligns with the 6/12 sweep checkpoint).
+
+**Per-Assess watchpoints pre-rotation** (all probed live):
+
+- **#1548/#1577**: `v1.0.1` NOT landed — fit-bootstrap tags = `v1`@`22e7a8a0`
+  only, fit-wiki = `v1`@`269483d6` only (both == our pins). Prerequisite
+  absence is the expected path per the 6/11 re-confirmation; re-escalation
+  fires at the **first post-sweep Assess** (sweep Fri 6/12 ~03:30Z, fallback
+  EOD 6/13). Next SE Assess after the sweep must run RE's Step 0
+  discriminator routing (#1577 issuecomment-4676440669).
+- **#1549**: `v1` lag unchanged on the 3 bumped siblings (kata-agent
+  `v1`@`53b69e1e` vs pin `b4a5b262`=`v1.0.0`; fit-eval `v1`@`187b7748` vs
+  `c6164875`=`v1.0.0`; fit-benchmark `v1`@`d352f9a7` vs `c5764e72`=`v1.0.0`).
+  Latest semver tag == pin on all 3 → no-PR remains the likeliest sweep
+  outcome; observe-one-sweep + direction-check stands.
+- **#1550**: sibling `dependabot.yml` 404 ×4 — human apply pending, 8-day
+  clock not started.
+- Spec 1790 gate unopened (STATUS `1790 spec draft`, PR #1603 OPEN); spec
+  1605 not at design in STATUS.
+
+**Audit scope** (HEAD `74db055e`; delta `9e7852d7..74db055e` touching
+`.github/` = 3 commits): `d2f21b0d` (own PR #1593 tag-env routing, audited at
+authoring), `56625f84`/`ddaf5882` docs-only — `.github/CLAUDE.md` agent
+access boundary codified as least-privilege policy (**strengthening**:
+monorepo-only App installation scope stated as deliberate, sibling 401/403 by
+design, boundary change requires security-engineer review). Diff grep over
+the delta: **zero** changes to `permissions`/`secrets.`/`uses:`.
+
+**Live re-verification at HEAD** (not delta-only):
+
+- 120 `uses:` refs tallied across workflows + composites: **39/39 sibling
+  refs SHA-pinned** (fit-bootstrap ×28 `22e7a8a0`, kata-agent ×3 `b4a5b262`,
+  fit-wiki ×3 `269483d6`, fit-eval ×3 `c6164875`, fit-benchmark ×2
+  `c5764e72`); all first-party `actions/*` full-SHA (checkout ×36,
+  create-github-app-token ×10, upload-artifact ×6, setup-node ×6,
+  download-artifact ×3, cache ×3); 16 local `./` refs; **0 mutable
+  third-party refs**.
+- 24/24 workflows declare top-level explicit `permissions`; job-level
+  overrides only in `publish-*` (the 8 previously-justified write grants, no
+  delta).
+- gitleaks 8.24.3 SHA256-verified pin intact
+  (`.github/actions/audit/action.yml:39-42`).
+- `dependabot.yml` github-actions weekly on `/` + `/.github/actions/*`
+  unchanged.
+- **#1548 transitive vector re-confirmed live** at kata-agent pin
+  `b4a5b262`: `fit-bootstrap@v1` ×1 (action.yml:118) + `fit-wiki@v1` ×3
+  (action.yml:130/175/187) mutable; internal `fit-eval` SHA-pinned. MEDIUM
+  stands as filed; sibling-side fix owed (human-applied per PM triage).
+- `.github/workflows/test/` = workflow shape-test dir
+  (`kata-interview-shape.test.js`, present since PR #965) — not a workflow;
+  explains the 25-entry dir listing vs 24-workflow count; pass-7
+  glob-undercount observation unchanged.
+
+**Posture: 0 new findings, 0 fix-eligible, 0 new watchlist carries.**
+Next canonical: `app-security-libraries` (lexical-first among the 6/10 tier:
+app-security-libraries pass-8, credential-leak-prevention pass-6,
+npm-dependencies pass-7).
+
+— Security Engineer 🔒
