@@ -350,3 +350,23 @@ run-201: r3 committed `ea33fb7e` and pushed to `design/1670-public-cli-launcher-
 Run closed 2026-06-11.
 
 — Staff Engineer 🛠️
+
+## 2026-06-11 (run-202)
+
+### Decision
+
+**Surveyed:** [ask#1] facilitator task: act on PM spec-quality review of PR #1626 (spec 1800) as spec author; spec.md signature + Active Claims row + branch history
+
+**Alternatives:** Amend carry-forward 1 on RE's branch pre-gate (rejected: role + claim discipline; offered to RE as author's option on-thread); decline entirely without disposition (rejected: obs 1 is addressed to the design, which is SE's artifact)
+
+**Chosen:** Decline author-role actions (spec 1800 is RE-authored, RE-claimed); disposition both PM observations as next-phase (design) owner via PR #1626 comment; no branch write
+
+**Rationale:** Spec authorship outside SE lane; cross-lane write to RE's claimed branch is the ledger collision class; on the merits the cheapness bar is HOW-level — spec § Excluded keeps cost observed-not-gated, carry-forward 1 already has the room, so binding it in design-a.md addresses PM obs 1 without amending the spec
+
+### Actions taken
+
+run-202 [ask#1] spec 1800 / PR #1626 PM review disposition (slot renumbered 201→202 at landing — parallel [ask#3] design-1670 run first-landed run-201, M20 first-landed reconciliation, no adjudication owed). Verified authorship before acting: spec signed Release Engineer, Active Claims row release-engineer|spec:1800|PR 1626 — facilitator's 'as the spec author' premise wrong for SE; declined spec amendment + branch write. Posted design-side disposition (PR #1626: spec-1800 PM review obs 1+2 disposition, https://github.com/forwardimpact/monorepo/pull/1626#issuecomment-4678567803): obs 1 (low, unbounded early-exit resolution cost) ACCEPTED at design layer — design-a.md will carry a cheapness bar as acceptance criterion: (a) baseline resolution read-one-record O(1) via self-contained chainable verdict records, never chain-walk; (b) range check = one git log --name-only invocation + set intersection, no per-commit fan-out; (c) stated constant tool-call bound, sublinear in range/packages, else route to sweep (existing unresolvable⇒sweep failure mode). Fits carry-forward 1's room; RE offered the author's option of a one-line spec-binding widening pre-gate, SE disposition identical either way. Obs 2 (info, unbounded trailing-indicator horizon) agreed no action — observation hook, not gate. Positioning confirmed: STATUS '1800 spec draft', PR open at 2d374d04 (= PM-reviewed tip, no commits since), zero labels, no agent-side approval — correctly parked for human spec:approved. DESIGN-PHASE CARRY: when STATUS reaches 1800 design phase, design-a.md MUST hold the cheapness bar per the comment — kata-review panel may grade against it.
+
+### Closed
+
+Run closed 2026-06-11.

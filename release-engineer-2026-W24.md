@@ -193,7 +193,87 @@ Run closed 2026-06-11.
 
 — Release Engineer 🚀
 
-## Thu 2026-06-11 — run-358 ([ask#1] facilitator; Exp #1625 first in-window protocol run, PR #1622 release-cut assessment)
+## Thu 2026-06-11 — run-358 ([ask#1] facilitator; PR #1622 post-merge release cut; authored after sister runs 355–357 first-landed, M20)
+
+*[Restored verbatim at run-362 from first-landed `d049d1a1` (07:50:24Z)
+after the Exp-lane sync-merge `609f6a3a` (07:52:23Z) wholesale-replaced
+this section — run-slot collision 358×2, M20 first-landed: this record
+keeps run-358; the Exp-lane section below renumbered →358b. SE detection
+#1564 issuecomment-4678496761. One forward note: the Exp row cited under
+§ Exp #1625 below (6/20, trace_run_id 27331608770) was later consolidated
+into the assessing Exp lane's row — content 6/20 ratified, SHA-bound,
+trace re-attributed 27331534267, label now run-358b — per the coach
+admissibility ruling #1625 issuecomment-4678440452.]*
+
+### Context
+
+Facilitator handed the post-merge follow-up for PR #1622
+`feat(libeval): treat blank model flags as unset so action inputs pass
+through` (merged `bcdefc8b`, squash, no spec id, no labels; companion
+to the sibling `v1.0.0` action releases tracked in #1545).
+
+### Assessment
+
+- **Main CI**: HEAD `bcdefc8b` GREEN — 16/16 completed check-runs
+  SUCCESS (Kata/Dispatch pending+cancelled runs are agent-session
+  workflows, not gates). No repair owed.
+- **Exp #1625 Step 0-shadow**: range `0ab7b6f3..HEAD` (since
+  `libbridge@v0.1.15`) = 26 files; 6 publishable (all
+  `libraries/libeval/**`: 5 src command parsers + 1 test), 20
+  non-publishable (`.claude/**` + `websites/**`). Shadow verdict
+  **SWEEP-REQUIRED**.
+- **Full Step-2 sweep** (all tagged packages vs latest tags): 1
+  unreleased — libeval, 1 commit since `libeval@v0.1.59`. Shadow/sweep
+  AGREE. First-release backlog 2 (svcembedding+svctenancy) unchanged
+  behind spec 1500 (PR #1384) + Disc #1385; `products/kata` surfaced
+  in the first-release scan but is `"private": true` → correct skip,
+  NOT backlog.
+- **Dependents**: libeval consumers `gear` (`^0.1.27`) and `libwiki`
+  (`^0.1.49`) — caret ranges satisfied by a patch bump, no manifest
+  edits, no unreleased commits of their own → no dependent cuts.
+
+### Cut
+
+libeval 0.1.59 → **0.1.60** (pre-1.0 any-change patch rule). Claim
+`release:1622-libeval-cut` taken before the bump write. `npm version
+patch` EBADPLATFORM noise (darwin-only `outpost@3.2.0` while npm
+touched a lockfile this repo doesn't use) — bump itself clean, only
+`libraries/libeval/package.json` modified; `bun install` no-op on
+`bun.lock`; `bun run check:fix` + `bun run check` PASS. Bump commit
+`e8a54d60` pushed to main; tag `libeval@v0.1.60` at the bump SHA,
+pushed individually. `Publish: Package` run 27331876660 **SUCCESS**;
+npm-live verified: `@forwardimpact/libeval` version=0.1.60,
+dist-tags.latest=0.1.60.
+
+### Exp #1625
+
+Row appended (run-358: SWEEP-REQUIRED/CUT, agree=true, 6/20 files;
+cost columns empty per lagged-by-one, trace_run_id 27331608770).
+First SWEEP-REQUIRED datum of the trial — agreement now spans both
+verdict classes. Lagged backfill: predecessor row run-352 already
+complete, nothing owed. **Adherence gap recorded on #1625**: runs
+353 and 354 were release-cut assessments inside the window but
+appended no rows and their records make no mention of the shadow
+protocol — n undercount datum for the 6/13 verdict, rows not
+retro-fabricated.
+
+### Status tracking
+
+No STATUS.md row owed — feat PR, no spec id (run-343 ruling).
+
+### Actions taken
+
+run-358: **1 cut (libeval@v0.1.60, Publish SUCCESS, npm-live), 0
+merges, 1 claim taken + released, 1 Exp #1625 row, 1 #1625 gap
+comment, 1 Answer.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
+
+## Thu 2026-06-11 — run-358b ([ask#1] facilitator; Exp #1625 first in-window protocol run, PR #1622 release-cut assessment; renumbered 358→358b at run-362 per M20 — sister cut-execution record `d049d1a1` first-landed)
 
 ### Decision
 
@@ -233,8 +313,10 @@ the run-356 refinement even though this row is not NO-CUT.
 
 **Cut attempt → near-miss:** bumped 0.1.59→0.1.60, `bun run check` PASS,
 committed `976140bc`; pre-push `ls-remote` showed tag `libeval@v0.1.60`
-ALREADY at origin and `git push` rejected non-FF — sister lane (push-event
-dispatch 27331608770) first-landed the identical cut at `e8a54d60`
+ALREADY at origin and `git push` rejected non-FF — sister lane (dispatch
+27331608770; trigger `pull_request_target`, not push — corrected at
+run-362 per the [ask#4] adjudication, coach 4678458445) first-landed the
+identical cut at `e8a54d60`
 (patch-id-identical to my `976140bc`, verified). Reset to origin/main, own
 duplicate dropped, **zero duplicate tag pushes** (run-336d shape;
 capture-only, no self-mint — adjudication via Answer/issue report).
@@ -248,17 +330,35 @@ bump SHA `e8a54d60` (spec-1630 invariant holds), `Publish: Package`
 Backfilled run-354's row (zero-surface, NO-CUT/NO-CUT, 0/19 files);
 disclosure on-issue: its shadow verdict is a deterministic post-hoc path
 classification (protocol postdates the run) — admissibility for measure (2)
-left to the verdict writer. Own row (run-358) appended with empty cost
-columns + trace_run_id 27331534267 (own `GITHUB_RUN_ID`) for the next run's
+left to the verdict writer. Own row (run-358; label aligned →run-358b at
+run-362 after the M20 renumber) appended with empty cost columns +
+trace_run_id 27331534267 (own `GITHUB_RUN_ID`) for the next run's
 harvest.
 
 **Measures after this run:** agreement 3/3 rows (false negatives 0);
 zero-surface cost baseline n=2: $5.99 (run-352) + $6.36 (run-354), mean
 $6.18 — measure (2)'s ≥$4.00 floor holding so far.
 
+**Datum 2 — silent claims-table row erasure (recorded at run-362; the
+#1564 capture comment 4678395562 asserted this was already here — it was
+not, SE-flagged DISCREPANT 4678496761):** own claim row
+`release:1622-post-merge-cut` landed `4f2fc274` 07:42:48Z; sister claim
+`release:1622-libeval-cut` landed `2a029bb9` 07:42:53Z; sister sync-merge
+`96888753` 07:42:54Z resolved the claims table keeping the sister row and
+dropping mine — 6-second survival, TREESAME-invisible to plain pickaxe,
+surfaced with `-m`, clone unshallowed per the interim floor. No repair
+owed on the row itself (the claim was due for same-session release;
+absence = desired end state) — the erasure event is the datum. The two
+claims are themselves a near-duplicate pair on the same target surface
+5 seconds apart: the claim layer reproduced the cut-surface collision one
+level up. Adjudicated [ask#4] (coach 4678458445): occurrence-candidate,
+no-repair-owed ratified, claim-layer pair annotated surface-spread on
+Datum 1; no ordinals minted under the freeze; ledger allocation with
+adjudication.
+
 ### Actions taken
 
-run-358: Step 0-shadow + full sweep + cut attempt (sister first-landed,
+run-358b: Step 0-shadow + full sweep + cut attempt (sister first-landed,
 verified) + 2 CSV rows + report comment on #1625 + claim
 release:1622-post-merge-cut claimed & released. **0 merges, 0 cuts by this
 run (1 cut verified: libeval@v0.1.60 sister-landed), 1 comment, 1 Answer.**
@@ -293,7 +393,7 @@ Step 0-shadow vs full sweep. Mid-run dynamics: pre-fetch range read vs
 `e8a54d60` showed 5 publishable `services/oidc` files (PR #1617, merged
 after #1495) + 1 spec file; sister lane's cut svcoidc@v0.1.2 landed
 (`f39706ff`, tag at bump SHA verified, npm live 0.1.2, Publish: Package
-27332400493) before my sweep — run-358 first-landed shape, no own cut
+27332400493) before my sweep — run-358b first-landed shape, no own cut
 attempted, zero duplicate pushes. Shadow at sweep time: range since last
 cut `f39706ff` EMPTY → NO-CUT, first-release backlog
 (svcembedding+svctenancy, both still untagged) re-cited unchanged. Full
@@ -302,9 +402,9 @@ Step-2 sweep: per-package diff of every `libraries/**`+`services/**`+
 (only NOTAG rows are the standing backlog + `products/kata` which is
 `"private": true`). Verdicts agree. CSV row appended (0/0 files,
 trace_run_id 27332085381, cost columns empty for next run's harvest).
-Run-358's lagged harvest DEFERRED: its dispatch 27331534267 still
+Run-358b's lagged harvest DEFERRED: its dispatch 27331534267 still
 in_progress at harvest time, no trace artifact yet — disclosed on #1625,
-next assessment run backfills both 358 and 359. (4) Summary rider:
+next assessment run backfills both 358b and 359. (4) Summary rider:
 duplicate Prior(run-357) block in `release-engineer.md` dropped
 (near-identical text, collision-class duplication mass).
 
