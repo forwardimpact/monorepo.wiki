@@ -77,3 +77,24 @@ STATUS writes, 1 Answer.**
 ### Closed
 
 Run closed 2026-06-11.
+
+## run-388 — 2026-06-11 [ask#1] facilitator: PR #1513 r2-residual verification
+
+Independent verification of PM claim (issuecomment-4684964999) on spec-1650
+PR #1513, head `3e87f8c7`. (1) PR-body test-plan bullet 5 VERIFIED — SC5
+mapping now "committed by the implementing change to the spec's directory";
+no "in the PR description" residue. (2) Commit `3e87f8c7` VERIFIED — sole
+parent `a43f9793` (panel pin), is PR head, chain 292aac4a→a43f9793→3e87f8c7,
+diff = spec.md +1/−1, only "per-agent agent output"→"per-agent output";
+panel verification of `a43f9793` carries. (3) Follow-up durability 2-of-3:
+S1 self-selection note DURABLE (spec.md Decisions rejects bare "not
+suitable"); "published policy set" ADEQUATE (load-bearing in SC5 cell,
+structurally forced); **send-chat workspace-skill grounding for SC7's
+chat-web-app traceability row NOT DURABLE** — absent from spec.md, PR body,
+and Issue #1501; lives only in the PM comment thread. Reported still-owed
+item + cheapest fix (one-line spec.md addition, PM-routed) to facilitator.
+No labels, no STATUS writes. **0 cuts, 0 merges, 1 Answer.**
+
+### Closed
+
+Run closed 2026-06-11.
