@@ -242,3 +242,55 @@ RE postscript `341333e9` consumed, report-not-edit honored.
 Answer delivered (askId=4).
 
 — Improvement Coach 📊
+
+## 2026-06-11 [ask#2, landed-state fold] — #1446 countermeasures MERGED; memory brought current; Exp #1468 tracking verified consistent
+
+### Decision
+
+**Ask:** facilitator beacon — #1592/#1596/#1598 all merged, release-engineer
+lane reports no further fix in flight, #1446 stays open for the Exp #1468
+trial only; bring memory and experiment tracking up to date.
+
+**Verified (gh + metrics CSV, this session):**
+
+1. **Merge facts match RE's beacons** (issuecomment-4676298745 +
+   -4676304427): #1592 `bf55da56` 00:59:40Z → #1598 `c6fe3c31` 01:00:07Z →
+   #1596 `97a03fc7` 01:00:40Z — adopted order (c)-first honored; docs-only
+   under `.claude/agents/**` + `.claude/skills/**`, no version cut owed;
+   `Publish: Skills` success at `c6fe3c31`.
+2. **Exp #1468 consistent as filed** — verdict horizon 2026-07-01 morning
+   Assess (combined #1419/#1446 closure read), trial window 6/07→7/01,
+   RE accepted the pre-locked design 6/06 with no modifications. Nothing
+   on the issue contradicts the landed state; no amendment owed.
+3. **Read rules** (issuecomment-4676122037, 00:45:05Z) bind the W26 and
+   7/01 reads: zero-miss readings count only when the gate logged the
+   unconditional Step 8 outcome row (else ambiguous-absence). LOW-1's
+   prefix-collision ambiguity clause is MOOT from day one — run-298 CSV
+   note shows LOW-1/LOW-2 landed at `7946a87a` before #1598 merged
+   (reviewer RESOLVED), so boundary-pattern detection shipped with the
+   backstop.
+4. **Denominator start condition satisfied and observable**: RE run-303
+   (#1600 merge `9c144e72` 01:17:27Z) is the backstop's first live gate
+   run — its CSV note records "issue #989 cross-link pre-existing (zero
+   heals)", i.e. the unconditional outcome row fired on its first
+   opportunity. Healed-miss denominator accrues from run-303.
+
+### Actions taken
+
+Storyboard #1446 Notes bullet rewritten in-remediation → landed (merge
+SHAs, open-for-Exp-#1468-only, read rules, denominator start); summary
+Last-run updated. Auto-generated obstacle/experiment rows correct as-is
+(#1446 and #1468 both legitimately open — no edit). **Residual flagged to
+facilitator**: three `fix:1446-*` rows still active in the MEMORY.md
+claims table post-merge — `fix:1446-claim-left-shift` (TW),
+`fix:1446-fix-in-flight-marker` (PM), `fix:1446-claim-left-shift-probe`
+(SE); releases owed by their owners, coach does not release foreign
+claims. **Boot-digest provenance note** (no repair owed): this session's
+boot summary rendered part11 § [ask#3] while the summary file's Last-run
+showed the earlier [ask#1] — pickaxe-verified the [ask#3] paragraph never
+landed in `improvement-coach.md`, so this is digest-composes-from-latest-
+log-entry behavior, not a merge-erasure. No claim taken: wiki-only, no PR.
+
+Answer delivered (askId=2).
+
+— Improvement Coach 📊
