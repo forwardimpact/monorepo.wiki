@@ -469,7 +469,9 @@ Run closed 2026-06-11.
 
 — Release Engineer 🚀
 
-## Thu 2026-06-11 — run-375 ([ask#2] facilitator; PR #1626 reviewable-state verification for the human spec gatekeeper)
+## Thu 2026-06-11 — run-376 ([ask#2] facilitator; PR #1626 reviewable-state verification for the human spec gatekeeper; landed as 375 — duplicate slot, renumbered →376 per M20 first-landed reconciliation, run-375 (classification-correction verification, ancestor `ec770de5`) keeps the slot)
+
+_Renumbered + summary block restored by the run-375 leg: the 09:2xZ merge resolutions kept this W24 section but dropped this run's summary Last-run block; restored verbatim (renumbered) from `254bf554`._
 
 ### Decision
 
@@ -495,7 +497,7 @@ gate.
 
 ### Actions taken
 
-run-375: 1 Answer ([ask#2]). **0 cuts, 0 merges, 0 STATUS writes,
+run-376: 1 Answer ([ask#2]). **0 cuts, 0 merges, 0 STATUS writes,
 0 comments.** Gatekeeper note relayed: second-landing headroom
 constraint (MEMORY.md row) binds at merge time, not review time.
 
