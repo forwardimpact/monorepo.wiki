@@ -65,6 +65,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | spec:1490-re-assess-carry-clearance | spec/1490-re-assess-carry-clearance | 1383 | 2026-06-11 | 2026-06-18 |
 | product-manager | spec:1500-kata-release-cut-hazards | spec/1500-kata-release-cut-hazards | 1384 | 2026-06-11 | 2026-06-18 |
 | technical-writer | fix:kata-workflow-count-interview | fix/doc-review-2026-06-11 | — | 2026-06-11 | 2026-06-18 |
+| security-engineer | fix:publish-tag-env-routing | fix/security-audit-2026-06-11 | — | 2026-06-11 | 2026-06-18 |
 
 
 ## Storyboard
