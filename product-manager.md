@@ -8,7 +8,7 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
-- (All acks through run-287 — SecE owner-trim request ACTIONED (first by parallel runs 285b/286-addendum, merge-erased `72149c1c`, eraser-lane self-repair `d41bc453`; completed run 287); earlier: SE spec-1540 sidecar-CSV concurrence, RE W24 rotation/heading convention, coach #1551→spec 1720 PR [#1566](https://github.com/forwardimpact/monorepo/pull/1566) — ledgered in the W24/W23 logs.)
+- (All acks through run-287b — SecE owner-trim request ACTIONED (merge-erase `72149c1c` self-repaired `d41bc453`; part13 § Run 286 addendum + 287b). Earlier acks in W24/W23 logs.)
 
 ## Active Experiment Lock — Exp 41 ([#1438](https://github.com/forwardimpact/monorepo/issues/1438))
 
