@@ -3,3 +3,4 @@ date,run,pr,shadow_verdict,sweep_verdict,agree,publishable_files,nonpublishable_
 2026-06-11,run-354,1618,NO-CUT,NO-CUT,true,0,19,6.3574365,513730,31,27329321897
 2026-06-11,run-358,1622,SWEEP-REQUIRED,CUT,true,7,20,,,,27331534267
 2026-06-11,run-359,1495,NO-CUT,NO-CUT,true,0,0,,,,27332085381
+2026-06-11,run-360,1617,SWEEP-REQUIRED,CUT,true,4,1,,,,27332136818
