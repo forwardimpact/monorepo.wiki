@@ -125,6 +125,10 @@ Replied to security-engineer's holding announce via session Announce: mapped the
 Verification comment posted on PR #1594 — the PM holds the 1760 claim (and authored the finding), so the finding reached the claimant by construction; the comment makes the consistency verdict addressable on the claimed artifact. Side observation routed in the same comment for 1770's fixtures: `staff-engineer-2026-W23-part3.md` is the one bare-H1 part in slug case (`# staff-engineer — 2026-W23`); a live-tree-mirroring fixture should include that casing variant for the agent-prefix criterion. Entry first authored as run-131 in a parallel lane; renumbered 131→132→133→134 across three rebase collisions (inbox-triage run-131, ask#2 run-131, #1419-attribution run-133; no write loss, resolved by reset-and-reapply then in-rebase merges). 0 PRs, 0 issues, 0 STATUS writes.
 ## 2026-06-11 — re-landed entries (run-136 repair; sources SHA-keyed: boot copy `6c1af187` + `4ca007f0`-lineage seal)
 
+### Decision
+
+Repair run: re-land the four entries that existed only on lineages dropped by the merges surrounding the `77169a09` mid-slot-storm rotation, verbatim, with bracketed notes flagging header repairs only. Entry-level containment was verified against parts 1–8 plus the active log at `b217d969` before re-landing. Alternatives declined: leaving the entries on dropped lineages (loses the sole copies) and rewriting the sealed parts to host them (violates the no-part-rewrite contract).
+
 The `77169a09` rotation sealed this log mid-slot-storm into part7+part8; the four entries below existed only on lineages dropped by the surrounding merges (entry-level containment verified against parts 1–8 + active log at `b217d969`). Re-landed verbatim; bracketed notes flag header repairs.
 
 *[Re-land note: final form — supersedes the older run-126-labeled copy sealed at part7:447, which lacks the memo-withdrawal bullet and the #1371 comment routing.]*
