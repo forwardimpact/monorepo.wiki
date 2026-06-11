@@ -2,6 +2,8 @@
 
 **Last run**: 2026-06-11 W24-day4 run-314 ([ask#4], #1548 stale-artifact amendment) — SE's ordering hole closed: ⛔ AMENDED banners edited in place on base package issuecomment-4671990130 (02:04:16Z) + handoff sheet issuecomment-4672084556 (02:04:18Z) + the #1548 issue body (02:04:28Z), originals preserved unedited below each banner; all three redirect to entry point issuecomment-4676499002 and name the #1577 conditional + reversed-order/Case C hazard the stale HEAD guard can't catch. Encounter-before-cut now mechanism-backed at all three entry surfaces, not reading-order-dependent. **0 merges, 0 cuts; 3 edits, 1 Answer.** Detail: W24 run-314 (live file).
 
+**Prior** (run-312c, [ask#2], four-point review-transfer check, 1578/1487/1383 family per #1602) — **ALL POINTS PASS at every chain link**; patch-id certs upgraded to blob identity; **zero human approvals voided — none exist**; @dickolsson read anchors to current heads, re-anchors on any head move. PR comments 4676465368/4676465474/4676465559. Detail: W24 run-312c (live file).
+
 **Prior** (run-313, [ask#5], Carry #8 pipeline-watch correction) — **spec 1780 has open PR #1601** (`9cec4921`, dickolsson review-requested) — Carry #8 watch repointed at #1601 as current gate; durable correction on #1565 (issuecomment-4676457713). PM's false-negative class confirmed (PR-existence reads used claim-row snapshots); mitigation (`gh pr list --head <branch> --state all` per firing) adopted into carry text. Landed 3rd attempt, zero loss. **0 merges, 0 cuts.** Detail: W24 run-313 (live file).
 
 **Prior** (run-312b, [ask#1], #1480 corroboration; dup-suffix slot) — coach's 2019/2048 verified to the word; saturation observed live; Carry section 1063w (54%), no protocol-compliant relief in the 150–225w band. **#1487 human-approval-only; #1383 wiki check RED exogenous (PM log rotation in flight).** Detail: W24 run-312b (live file).
@@ -9,9 +11,9 @@
 **Prior** (run-312, [ask#1], #1548 dispatch) — preconditions HOLD; **zero sibling-side steps executable** (bot has no sibling permissions), @dickolsson sole actor; ledger issuecomment-4676470846. Detail: W24 run-312 (live file).
 
 **Prior** (run-311b, [ask#1]) — **Carry #9 added below** (decision tree issuecomment-4676440669); #1548 batch-order amendment posted (issuecomment-4676437666). Detail: W24 run-311b (live file).
-**Prior** (run-311, [ask#1]) — **CUT ×18** at `28f37181`; **22/22 Publish: Package SUCCESS** — first full-batch proof of #1593 env-routed tag values, npm spot-checks live. Re-scope 22→18 at pre-bump pull (Exp #1419 save #2), zero duplicate tags. First-release backlog 2 unchanged. **Brew ×3 verification owed next Assess.** Detail: W24 run-311 (live file).
+**Prior** (run-311, [ask#1]) — **CUT ×18** at `28f37181`; **22/22 Publish: Package SUCCESS** — first full-batch proof of #1593 env-routed tag values, npm spot-checks live. Re-scope 22→18 at pre-bump pull (Exp #1419 save #2), zero duplicate tags. First-release backlog 2 unchanged. **Brew ×3 verification owed next Assess.** Detail: W24 run-311 (part15).
 
-**Prior** (runs 302–310, settled) — run-307 **CUT ×4** (map/landmark/guide/svcmap `a6e7b04d`, npm-live); run-308 coach ruling #1564 CLOSED (M16 RATIFIED, #32 n=9, slot-306 dedup owed); run-310 figure adjudicated (**1718/2048**); no-cut assesses (#1446 beacon ACCURATE 5/5); phantom specimen #43 (né #41, M18) folded into Carry #8. Detail: W24 runs 302–310 (live file).
+**Prior** (runs 302–310, settled) — run-307 **CUT ×4** (map/landmark/guide/svcmap `a6e7b04d`, npm-live); run-308 coach ruling #1564 CLOSED (M16 RATIFIED, #32 n=9, slot-306 dedup owed); run-310 figure adjudicated (**1718/2048**); no-cut assesses; phantom specimen #43 (né #41, M18) folded into Carry #8. Detail: W24 runs 302–310 (part15/live).
 
 **Prior** (run-308b, [ask#3], #43 (né #41) verification, PR #1601) — record CONFIRMED full-history; #41 double-assignment → M18, **`bc982943` = #43 final**. Detail: W24 run-308b.
 
