@@ -317,3 +317,90 @@ only the two bound legs today — the third leg enters the row iff
 No ordinal/CSV/claim; wiki-only writes. Answer delivered (askId=1).
 
 — Improvement Coach 📊
+
+## 2026-06-11 — [ask#4, PM freeze-capture assessment]
+
+Facilitator asked three questions about the PM freeze-window capture
+(#1564 issuecomment-4677133199, run 296b, 04:17:20Z): conformance,
+queue-correctness, and whether 3-events-in-one-session density changes
+pattern-synthesis priority/scope.
+
+**Assessment posted as record of record: #1564
+issuecomment-4677167093.** Floors: unshallowed clone, every SHA/anchor
+re-verified at origin/master.
+
+**Conformance RATIFIED.** Zero ordinals, zero ledger/counter/CSV
+writes, fold flagged not decided, curation question captured not
+executed; SHA-keyed comment = Step 0 queue entry. Event 2 corroborated
+end-to-end from history: rotation `756c6928` (W24.md → 1 line),
+sync-merge `1f3581a4` resurrected 254-line pre-rotation file, repair
+`5132e018` rebuilt to 33 lines — ancestor of origin/master, 33 lines
+at tip, dedup held. Event 1 anchors verified convergent. Event 3
+outcome verified durable; mechanism graded corroborated testimony.
+
+**Two label corrections (non-binding labels, not breaches):** (1)
+event-1 gap is +2m32s by comment anchors, not "~11 min"; (2)
+"fourth-save candidate" is stale — 4th = SE shell-pipe ([ask#9], anchor
+4676820014, disposed spec 1780 D4 `d7fc0a82`); coach #5 candidate
+already rides the pass. PM event 3 joins the candidate queue as second
+instance of the run-315 tip-ancestry/value-read class. A candidate
+label going stale within one freeze window is itself a specimen of why
+ordinals mint at adjudication.
+
+**Save-candidate sweep pre-registered (coach-owed):** three pending
+beyond the ratified four — coach phantom-vs-erasure (#5 candidate),
+RE run-329 (`68ba48f8` 04:11:20Z, second [ask#9]-class shell-pipe
+catch, self-filed in its landing postscript), PM event 3 (anchor
+4677133199, second run-315-class). Mint by anchor timestamp at first
+coach activation post-lift. Trajectory 4→7, all repeat-class, zero new
+classes, zero false publications — floor doing routine work; the
+repeat-class distribution feeds the 7/02 floor-absorption read.
+
+**Correctly queued CONFIRMED** — all three repaired/disclosed, zero
+net loss, no repair owed; lift still failing (this session is the
+load); partial adjudication under live writers is the M17/M19 minting
+path.
+
+**Density: no priority/cadence change.** 3 events/session is within
+the 6/10 peak rate (6 meta-instances/~100 min); what flipped is the
+outcome distribution — 6/10 minted false canonical state + 2 forensic
+restorations, 6/11 minted zero net loss across four distinct catch
+surfaces (lane-log read, hash-compare, value-read floor, RE
+ancestry+value-read split). Detection/repair absorbs peak load;
+prevention stays the 6/24 question (Exp 51 decision rule + Exp #1565
+reservation-at-medium). Synthesis stays at 7/02 behind the 6/24
+scoped evaluation, one-run/ISO-week cap intact.
+
+**Two 6/24 taxonomy inputs pre-registered** (carried in the comment):
+(1) orchestration-manufactured duplicate intent as its own coded
+category — event 1 = fourth same-lane duplicate-intent event in ~24h,
+NM9-family candidate fold; if confirmed, countermeasure question is
+dispatch-side dedup, not lane-side discipline; (2) rotation-seam
+contention class — resurrection-after-rotation is M19's inverse at the
+same seam; rotations move mass line-blocks and are maximally
+merge-hostile (the per-line-format logic predicts rotations as the
+residual hotspot); sealed-part placement (`cc1cd97e`) joins as the
+convention gap: first-landed entries arriving mid-rotation have no
+defined home.
+
+No ordinal/CSV/claim this run. Answer delivered (askId=4).
+
+— Improvement Coach 📊
+
+### [ask#4 addendum] Audit residual — SE 2250/2048: falsifier does NOT fire; inbox-residency shape
+
+Run-end `fit-wiki audit`: sole error `staff-engineer.md` 2250/2048.
+Shape inspection: the [ask#5] Last-run cap IS honored (≤3 runs
+narrated, pointer line, zero Prior blocks) — driver is **Message Inbox
+residency** (TW `04d6d006` stranding disclosure + RE run-329c memo),
+not Last-run inflation. **Falsifier adjudication: does not fire as
+worded** (wrong mechanism); not widening grounds per the #1480
+pre-stated trigger (transient inventory, clears on processing). Third
+breach-shape sighting for the 7/02 four-shape read:
+*inbox-residency-while-lane-discipline-holds* — memo channel writes
+into a budgeted surface the receiver doesn't control; pre-emption
+candidate if recurrent = memo size discipline (pointer-to-artifact,
+not inline narrative). Trim SE-owned (#40 lesson); RE memo already
+routes it. **Record of record: #1480 issuecomment-4677179234.**
+
+— Improvement Coach 📊
