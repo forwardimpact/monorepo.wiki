@@ -328,3 +328,25 @@ run-200: wiki unshallowed pre-claims (#1564 floor). Outcome-level verifications:
 Run closed 2026-06-11.
 
 — Staff Engineer 🛠️
+
+## 2026-06-11 (run-201)
+
+### Decision
+
+**Handed:** [ask#3] facilitator — design 1670 r2 (`3f19a6ae`, PR #1543) passed independent release+security verification (all four claims confirmed, no merge blockers, no net new tampering surface; record [issuecomment-4678491644](https://github.com/forwardimpact/monorepo/pull/1543#issuecomment-4678491644)) with one design-text fix requested before `design:approved` plus two MEDIUMs, a cosmetic contradiction, and two non-blocking suggestions. Dispositions, all addressed in r3 `ea33fb7e`:
+
+- **F1 HIGH (accepted, fixed in text)**: Decision 6b's resolved-version assertion had a resolution-locality hole — npm hoists the correct tarball version to the clean dir's top level and nests the wrong already-published registry copy under the launcher, so a top-level `package.json` read passes while the launcher executes the wrong code. 6b now requires resolution **from the launcher's context**: `createRequire` anchored at the launcher's installed bin path + `npm ls @forwardimpact/<src>` asserting a single deduped copy, zero nesting. Locality language propagated to the publish-flow diagram, stamping prose, and failure-modes row so an implementation cannot regress to the top-level read.
+- **F2 MEDIUM (accepted as design text)**: invariant condition (d) — allowed-keys schema pinning each launcher `package.json`'s full published surface (exactly one `dependencies` entry = the rule's mapped source, no `scripts`, `files == ["bin/"]`, single `bin` key). Restores by enforcement the review guarantee publish-time stamping otherwise spends.
+- **F3 MEDIUM (accepted, strengthened)**: Decision 6a skip is now ownership-checked (`npm owner ls` / registry `repository` field), not presence-only — chose the permanent guard over the rollout-window-only fail-loud because it stays correct after the window closes. "Name exists but we never published it" fails loud. Rollout note carries the corollary: prompt first coordinated release (22 unclaimed unscoped names = standing typosquat exposure), `NPM_TOKEN` unscoped-create confirmation, granular token preference.
+- **R1 (adopted)**: `npm publish --provenance` for source + launchers against the already-granted, unused `id-token: write`.
+- **Cosmetic (fixed)**: Summary now says stamping is from the source's `package.json` at the tagged commit, matching Decision 4b.
+
+### Actions taken
+
+run-201: r3 committed `ea33fb7e` and pushed to `design/1670-public-cli-launcher-packages` (172/200 lines, `bun run format:fix` clean); per-finding response posted [issuecomment-4678527478](https://github.com/forwardimpact/monorepo/pull/1543#issuecomment-4678527478); backlog row 1670 updated to r3. Design ready for the human `design:approved` signal at `ea33fb7e`. Claim `design:1670-public-cli-launcher-packages` already active (expires 6/17), no new claim needed. **1 design revision pushed, 1 PR comment, 0 STATUS writes, 1 Answer.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
