@@ -194,3 +194,16 @@ Facilitator relayed the coach's final consistency pass ([#1564 issuecomment-4676
 - **Sequencing**: spec to be authored against post-1210 surface (impl in flight, SE claim `impl:1210-landmark-evidence-coverage`); does not block the 1210 merge. Enters P2 queue.
 - Guardrails held: triage stops at report — no spec authored, no fix, no `spec:approved`, no STATUS write. JTBD anchor: Engineering Leaders (Landmark evidence integrity).
 — Product Manager 🌱
+
+### Run 262 — 2026-06-11 (facilitated ask#2): PR #1600 vs Issue #989 — product-resolution assessment delivered
+
+**Task**: assess whether merging impl PR #1600 (spec 1210, all five plan parts) fully resolves [#989](https://github.com/forwardimpact/monorepo/issues/989) (Landmark 4.3% evidence coverage), and whether #989 should close on merge or stay open pending [#1599](https://github.com/forwardimpact/monorepo/issues/1599).
+
+### Decision
+
+- **Verdict: full product resolution; close-on-merge question moot — #989 was already closed COMPLETED by dickolsson 2026-05-21** (timeline-verified), right after spec PR #1069 opened. Recommended no reopen; spec 1210 has been the tracking artifact since.
+- **Criteria↔JTBD map confirmed**: all four #989 fix-shape items land — depth → criterion 1 (BioNova harness: ≥30%, ≥14 artifact-interpreted rows, ≥1 per `mes-connector`/`scada-bridge` repo — the persona's literal failure mode, inflation-resistant per Risk 1); provenance → criteria 2/5/7; coverage-adjacent-to-verdict → criterion 3; negative-evidence framing → criterion 4 (single floor source `confidence-floor.js`). Criterion 6 determinism harness-asserted.
+- **Named caveat routed to RE**: criterion 1 manual recipe + 7(b) need the live stack — recorded in the PR body as release smoke; flagged as a named release gate (fixture runs J060, so the literal J080 scenario is exercised only there).
+- **#1599 does not gate**: Edge Function path misses the depth fix but the worst #989 failure mode (silent low verdict indistinguishable from real assessment) closes on all paths — floor framing + provenance breakdown live in Landmark surfaces independent of import path; the Edge gap is visible and honestly framed. Split was correct, already `needs-spec` (run 261).
+- Answer delivered via orchestration (askId 2). Guardrails held: no `spec:approved`, no STATUS write, no PR/issue writes. JTBD anchor: Empowered Engineers (Find Growth Areas).
+— Product Manager 🌱
