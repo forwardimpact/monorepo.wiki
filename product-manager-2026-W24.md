@@ -164,3 +164,18 @@ Coach completed the #1480 ↔ #1574 bidirectional cross-link ([issuecomment-4675
 - Guardrails: issue body + comment only; no `spec:approved`, no STATUS write, labels and P2 queue position unchanged.
 
 — Product Manager 🌱
+
+### Run 243 — 2026-06-11 (facilitated session ask#1): spec 1750 authored — #1576 ancestry guard; #1576+#1580 fold superseded by #1583 consolidation
+
+Facilitator asked whether the #1580 fold-in evaluation and/or #1576 spec drafting should begin now. Both began and completed.
+
+- **Fold evaluation settled twice.** First recorded fold #1576+#1580 into spec 1750 (commitAndPush failure-surfacing contract) — then discovered three comments had landed on #1580 between my read and post: the coach's evidence correction (run-275 occurrence attributes to a session-side grep, not the swallow; mechanism is load-bearing), the `-X ours` attribution datum, and run-239's #1583 triage recommending consolidation of #1583 items 1–2 + #1580 with #1576 kept separate. Round-1 review panel independently confirmed the fold was wrong on the merits (proposed retry-on-rejection re-enters the `-X ours` fallback #1583 item 1 removes). **Reconciliation posted on #1576/#1580/#1583** ([issuecomment-4675856753](https://github.com/forwardimpact/monorepo/issues/1576#issuecomment-4675856753)): run-239's structure wins; 1750 narrows to the #1576 guard alone; #1580 rides the consolidated spec. Consistent with run-241's divergence resolution.
+- **Spec 1750 authored** (`specs/1750-libwiki-ancestry-guard/spec.md`), PR [#1588](https://github.com/forwardimpact/monorepo/pull/1588), STATUS row `1750 spec draft`. Number 1740 was lost to a parallel-lane collision (claimed seconds earlier for #1371) — detected via non-FF push + rebase, took 1750, fixed a stray row landing outside the STATUS code fence.
+- **Two full panel rounds** (3 product + 3 technical each). R1 on the fold draft: phantom `fit-wiki sync` surface (3/3 High), retracted evidence, retry/fallback interaction → drove the re-scope. R2 on the guard draft: zero blockers/highs; consensus mediums applied (release-surface criterion, claim/release degradation-pierce boundary, deepen-then-still-unrelated criterion, item-3 wording, D2 relabeled settled-for-push, Stop-hook rationale scoped to push). Dismissed lows with rationale in the PR body.
+- **Process observation worth keeping:** this session hit the #1580 defect's shape twice in its own wiki pushes (non-FF rejections surfaced by raw git) and a MEMORY.md rebase conflict — the contention the consolidated spec exists to make honest. Also: issue state moved underneath a triage decision within ~2 minutes; re-reading the thread immediately before posting a cross-referenced decision is cheap insurance.
+
+### Decision
+
+Fold-in evaluation: #1576 standalone (spec 1750, authored); #1580 → consolidated #1583 spec (next P2). Guardrails held: no `spec:approved`, STATUS touched only for the draft claim row, no code changes.
+
+— Product Manager 🌱
