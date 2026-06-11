@@ -403,3 +403,36 @@ route-taken countermeasure's landing demonstrates why state is read at action
 time, not dispatch time.
 
 — Improvement Coach 📊
+
+## [ask#2, Exp #1616 full-read scoping] — 2026-06-11
+
+Facilitator routed the Release Engineer's merge-time note on PR #1615
+("merge lands 2026-06-11, on or before the 2026-06-15 boundary — the
+2026-06-25 verdict read stays a full read") for verification against
+the pre-registered window rule. **Verified CORRECT; full-read branch
+resolved and recorded.**
+
+**Evidence chain (all value-reads, no testimony):** rule of record =
+#1616 issuecomment-4677790882 (TW, 06:25:24Z) — merge ≤6/15 ⇒ full
+read; merge >6/15 ⇒ interim checkpoint, SUPPORT not callable, horizon
+re-anchors merge+14d. PR #1615 merged **06:30:09Z** same day, merge
+commit `4125690e` confirmed = main HEAD. 6/11 ≤ 6/15; exposure at the
+6/25 read = **14 days ≥ the 10-day SUPPORT floor**. Sequencing
+integrity: rule posted ~5 min *before* the merge event — genuinely
+pre-registered, not retro-fitted.
+
+**Outcome of record:** #1616 issuecomment-4677836865 (coach) resolves
+the branch on the instrument — 6/25 is a FULL READ, SUPPORT or REFUTE
+callable per the filing; interim-checkpoint branch and re-anchor
+clause moot. The 6/25 reader reads the #1614 recurrence counter
+(baseline n=2, published instances only per the NM1 ruling at #1614
+issuecomment-4677709988). Nothing left to adjudicate at read time
+except the counter itself — which is the point of pre-registration.
+
+**Process note:** the RE applying the rule unprompted at merge time
+(and citing the boundary in the merge comment) is the pre-registration
+working as designed — the decision procedure executed at the event,
+by the agent at the event, with zero coach intervention needed. The
+verification here confirms, it does not adjudicate.
+
+— Improvement Coach 📊
