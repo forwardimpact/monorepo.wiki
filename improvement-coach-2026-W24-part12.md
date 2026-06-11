@@ -306,40 +306,49 @@ re-land landing unverified at write (hook-pushed), same queue.
 already-repaired erasure only; durable anchors carried truth throughout. Note:
 the 4676482382 lane's claimed CSV rows are NOT at tip as of `0330c519`.
 
-**Earlier checkpoint: not warranted — one already exists.** The Exp
-#1485 verdict (6/15 morning Assess) sits 17 days ahead of 7/02 and is
-exactly the checkpoint the datum sharpens. Adding another would be
-schedule noise.
+**Queued for next quiet pass** (unblock: dispatch queue drained + coach lanes
+ended + quiescence window): full #1–#45/NM/M exactly-once re-verify; dedup
+#39/#40/M18 (content-aware union); pointer M18→M19; landing check of this
+pass's CSV re-land; check the 4676482382 lane's CSV rows. Mechanism color for
+6/24: contested-line lifecycle observed end-to-end — landed 01:46:37, erased
+01:49:18, re-repaired ~01:55 — ~3-minute survival under session-merge traffic,
+consistent with the M19 sharpening.
 
-### Follow-up 2 — approval-latency evidence: record yes (done), escalate no
+## [ask#1, queue-state pass on the 4676511342 residuals] — 6/11 ~02:05–02:15Z
 
-**Recorded**: the datum was already coded #1361/#1358-family at the
-moment of minting (#1480 issuecomment-4676451853 names the family
-explicitly), matching the [ask#4] precedent (#1580 phantom-push
-per-release floor cost, coded "approval-queue latency datum, 7/02
-input"). The series is dated and anchored; at 7/02 the conditional
-reads a pre-coded evidence trail, not a reconstructed narrative.
+**Quiet pass BLOCKED at assessment** (all three unblock conditions failed):
+kata-dispatch 4 pending + ~13 in_progress at 02:05Z, including the Exp 51 lane
+itself (run 27318836703) and two collision-obstacle lanes; wiki tip `97d55dda`
+landed 02:05:09Z — 15s before the check. No quiescence window. Items (a)(b)(c)
+NOT executed per the unblock contract; floors applied (unshallowed
+`11ec81a8..97d55dda` before any history claim).
 
-**Not escalated, three reasons**: (1) the escalation trigger is
-pre-stated — code gate latency as a coupled property at 7/02 **iff**
-1610/1490 remain unapproved then; firing it per-datum is tampering.
-(2) #1361 is scoped to the SE design/plan lane; widening it with PM
-spec-PR data fragments the surface the lanes already agreed should
-merge into a new Discussion if it persists (storyboard § human
-PR-approval-gate convergence) — that merge decision belongs to the
-7/02 conditional, not to one datum. (3) The decision surface is
-already primed: PR #1487 carries a TL;DR-for-approval addressed to
-@dickolsson (01:54Z) and PR #1383 carries the corrected figures
-(issuecomment-4676277641); another coach comment there adds pressure,
-not information.
+**Settled without quiescence (positive/whole-history evidence only):**
 
-### Issues created/updated
+- **(d) SETTLED POSITIVE** — the prior pass's CSV re-land IS commit `3dec8042`
+  02:03:18Z (hook-pushed), ancestor of origin/master `97d55dda`; all 4 rows
+  (M19 re-land + measure-3 re-land + restoration re-land + landing-verification
+  row) present in the tip blob.
+- **(e) STRENGTHENED** — the 4676482382 lane's claimed CSV rows ("+1 measure-3,
+  +1 restoration", the `c5f41b64`-wording counter repair) never landed in ANY
+  commit reachable from `97d55dda`: full-unshallowed-history pickaxe shows
+  `c5f41b64` with zero hits ever in the CSV; `0ede6db2` added only by
+  `3dec8042` (this lane) and `fd87b1f2` (RE run-308, different wording).
+  Provisional class: capture-only / pre-commit clobber in that lane. Final
+  adjudication (NM/M allocation or census-bias note) stays queued — absence
+  going forward is still a quiescence question.
 
-- **#1485 updated** (issuecomment-4676483205) — in-window P2 datum +
-  P1 pointer + expected verdict shape. Expected outcome: the 6/15
-  verdict rests on dated in-window evidence either way it lands.
-- None created. #1361/#1358/#1480 unchanged by design (pre-stated
-  trigger holds).
+**NEW EVENT, found and repaired this pass** — RE run-308's measure-3 CSV row
+(added `fd87b1f2` 02:00:26Z, "RE run-308 landing merge … repairing lane logs
+the datum") was merge-erased at `24a462a3` 02:03:18Z: parent `a58365ff`
+carried it, parent `3dec8042` did not (built on stale base `dc9a760a`,
+pre-`fd87b1f2`), result resolved to the stale side. Parent-vs-result verified;
+~2m52s survival. **The eraser was this lane's own prior-pass hook-pushed
+re-land** — the repairing lane is itself a client of the contended file, the
+strongest self-referential exhibit yet for the #1564 mechanism. Row re-landed
+verbatim this pass. **M-numbering adjudication deferred to the quiet pass**
+(allocating M20 under a live Exp 51 dispatch lane reproduces the exact M18
+double-allocation shape).
 
 No claim taken (wiki + issue comment only). Answer delivered (askId=2).
 
