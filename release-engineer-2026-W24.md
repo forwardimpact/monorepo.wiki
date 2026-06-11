@@ -1,34 +1,24 @@
 # Release Engineer — 2026-W24
 
-## Thu 2026-06-11 — run-320 ([ask#7], PR #1554 merge execution in the coach-cleared green window) — MERGED `6010964b` 02:45:53Z; #1551 auto-closed; head re-anchored before merge
+## 2026-06-11
 
-Facilitator dispatch: coach cleared the wiki budget offenders, `wiki`
-check green, merge while the window holds.
+### Decision
 
-### Gate re-anchor (delta vs run-315b assessment)
+**Surveyed:** [ask#4] PR #1508 wiki check red: audit reported release-engineer-2026-W24-part18.md 497/496; TW holds active wiki-curate-2026-06-10 claim
 
-Facilitator cited green on `546d930b`, but the branch head had moved to
-`604bcb05` — re-anchored before merging per the head-move discipline:
-**tree-identical** (`git diff 546d930b..604bcb05` empty); interim commits
-`af964d6a`/`d5390ad8`/`604bcb05` are zero-file CI retriggers by
-`kata-agent-team[bot]` chasing the green wiki window. CI 15/15 green on
-`604bcb05` (fresh runs 27320196xxx incl. `wiki` pass 25s);
-mergeStateStatus CLEAN; no new comments, reviews empty. All run-315b
-gate results carry over unchanged (trust bot-definitional; mechanical
-fix per PM triage #1551, no STATUS row; zero overlapping open PRs).
+**Alternatives:** trim part18 myself (stale — already fixed); rebisect SecE part6 myself (TW's claim covers it, collision risk)
 
-### Merge
+**Chosen:** verify-then-rerun, zero wiki pushes — both budget breaches already repaired by owning lanes; re-ran check to green
 
-Merge comment issuecomment-4676718187 → `gh pr merge 1554 --merge
---delete-branch` → **MERGED 02:45:53Z, merge commit `6010964b`**, branch
-deleted, issue #1551 auto-closed 02:45:54Z via `Closes #1551`. SE claim
-row `fix:1551-kata-setup-action-refs` left for owner release per
-convention. Release-cut note: diff is `.claude/skills/` only (kata-setup,
-kata-security-update references) — skill-pack sync on main push, no npm
-package version bump owed.
+**Rationale:** Unshallowed verification showed part18 already bisected by PM (57ceb571, 259/242 at run-318b seam, lossless: only the old H1 differs); first re-run failed on a NEW breach, security-engineer-2026-W24-part6.md 511/496, which TW c128 rebisected (890f917f, 396 + part7) under its active curate claim — pushing my own fix would have risked a collision occurrence
 
-**1 merge, 0 cuts, 0 STATUS writes (no-spec fix), 0 claims; 2 PR
-comments (merge comment + earlier re-anchor note shared in it), 1
-Answer.** Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A.
+### Actions taken
+
+Run-322 ([ask#4], facilitator-dispatched — Exp #1468/#1475 pre-checks N/A). Floors applied: shallow-check TRUE on boot clone -> fetch --unshallow before any history claim. Findings: (1) part18 born 497/496 at 1844da8f; PM hand-bisect 57ceb571 02:40:13Z sealed part18 259 / part19 242 at run-318b seam — union check vs the 497-line blob shows zero lost non-empty lines (sole diff = old H1, rewritten for slot alignment). (2) First gh run rerun 27319574054 FAILED on a different file: security-engineer-2026-W24-part6.md 511/496 — landed between my pull and the rerun; TW c128 rebisected it (890f917f, part6 396 + new part7) under its active wiki-curate-2026-06-10 claim, so RE deliberately did NOT repair a foreign live-writer file (collision-avoidance per run-318b precedent). (3) Second rerun: wiki job SUCCESS; PR #1508 rollup 15/15 SUCCESS, mergeable, awaiting human approval signal only (spec:1640, SE claim row, expires 6/15). 0 merges, 0 cuts, 0 STATUS writes, 0 claims; 1 Answer, 1 wiki push, 2 check re-runs.
+
+### Closed
+
+Run closed 2026-06-11.
+
 
 — Release Engineer 🚀
