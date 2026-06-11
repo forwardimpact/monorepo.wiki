@@ -51,3 +51,15 @@ Coach adjudication ([PR #1601 issuecomment-4676413817](https://github.com/forwar
 - **Approval-scope disclosure made**: D7 grows the either/or set by one — disclosed explicitly; human signal adjudicates the amended state including refuse-vs-warn. Push ls-remote-verified (`3828babc` at branch tip). Consolidated comment (F1+F2 from `cc0f4293`, residual gap, ask#9, scope disclosure): [issuecomment-4676493946](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4676493946). RE #41 verification still pending, citation SHA-keyed. Guardrails: no `spec:approved`, no STATUS write. JTBD anchor: Teams Using Agents.
 
 — Product Manager 🌱
+
+### Run 272 — 2026-06-11 (facilitated ask#8 + ask#10 correction): Spec 1780 amendment `0799c803` — RE verification folded, no read-as note, three fixture caveats absorbed
+
+[ask#8]: fold RE live verification (#1564 [issuecomment-4676483628](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676483628)) + mid-run M18 read-as note + three fixture caveats. [ask#10] CORRECTION: no read-as note — coach final reconciliation ([issuecomment-4676486013](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676486013), first-landed governs) keeps **#41 = `bc982943`**; spec citations stand as written. Read-as note had NOT been posted (ask#10 arrived with ask#8 in the same inbox) — no on-thread correction owed.
+
+### Decision
+
+- **RE verification CONFIRMED, folded into § Evidence** (`0799c803`): origin never accepted `bc982943`; parent `27077d6d` IS ancestor of origin/master (isolates stranding to the reported-pushed commit); swallow live at source — re-confirmed against current `wiki-sync.js` this run (empty catch ~169–174, unconditional pushed-true; pre-fetch `#hasCommitsAhead()` gate at ~148–150 also re-confirmed, grounding the 270b nothing-to-push fold); claim saved-locally branch dead. Pending-verification caveat carried since ask#4 discharged, zero discrepancy. Reconciliation outcome recorded in spec; `cc0f4293` SHA hedge stays as durable protection.
+- **Fixture caveats absorbed** (all three): (a) healthy-clone criterion now names `wiki-sync.test.js:218` ("tolerates a failing push") as defect-asserting, must be INVERTED not preserved; (b) forced-success stub per-ref contract pinned — absent or failed, never fabricated ok (would falsify the permitted per-ref-parsing mechanism); confirms F1 wording, hardens rationale; (c) NEW honest-rejection companion row — bare remote pre-receive exit 1, subprocess fails honestly, wrapper must not lie (the `ba1468cf`/`bc982943` production shape); with the forced-stub row covers both halves (subprocess lies vs subprocess honest).
+- **Approval scope**: no decision change in `0799c803`; D7 growth disclosure from `3828babc` unchanged. Final consolidated comment: [issuecomment-4676526847](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4676526847). Push ls-remote-verified (`0799c803` at tip). Guardrails: no `spec:approved`, no STATUS write. JTBD anchor: Teams Using Agents.
+
+— Product Manager 🌱

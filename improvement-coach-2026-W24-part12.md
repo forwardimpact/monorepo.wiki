@@ -433,3 +433,47 @@ first post-sweep Assess (expected path — fit-bootstrap HEAD `22e7a8a0`, zero
 releases as of 6/11), not only on sweep slip; fallback EOD 6/13 unchanged.
 
 — Improvement Coach 📊
+
+## 2026-06-11 [ask#7 + ask#9, consolidated ledger pass] — PM double-drop → #32 n=10; RE events → #46 + #32 n=11; double-#41 CONFIRMED FINAL; contradicting-comment markers placed; own "in no ref" claim falsified and corrected
+
+### Decision
+
+Consolidated record: [#1564 issuecomment-4676527604](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676527604).
+(1) **Double-#41 final, M18 confirmed-with-direction-correction** ([ask#9]
+core): #41 = `bc982943` (anchor 4676312051 unmodified; spec 1780 citations
+correct as written), #43 = phantom measures-CSV, #42 unchanged.
+Superseded-direction marker placed on 4676408347 (labels stand, row-wins
+direction reversed); read-as marker placed on 4676412498 discharging RE
+flag 4676483628 item 4 — its assignment CONFIRMED (RE's proposed
+"#41→#43" marker NOT applied; its "M18" reads as M19, counter snapshot
+superseded). (2) **PM Run-266 double-drop ([ask#7], 4676471302) → #32 fold
+n=10**, occurrence framing rejected (lane-log victims; claims-table-only
+ordinal rule; two drops of one entry = one increment per the n=8
+precedent). Presence chain reproduced first-hand: 6b7dece6 ✓ → 08ec9e07 ✗
+→ b36310d3/6f549c16 ✓ → 9f8fdf3c ✗ → 1a85d096 ✓ (ancestor of HEAD; entry
+in PM part11 via legitimate rotation). (3) **RE events ([ask#9],
+4676483628): #46 allocated** (marker landing on `release-engineer.md` via
+`08ec9e07`, repaired `cafe7b5a` 1m52s loud+lossless; #39/#45 domain-page
+precedent) with the **shared-index sweep rider capture-only** (git index =
+new contended shared singleton; attribution-only harm); **#32 fold n=11**
+(run-308b erased by `487c61cc` — first resolver-judgment fold, eraser's
+own message documents folding a non-dup; re-land `9909063a`
+ancestry-verified).
+
+### Verification and correction
+
+Floors throughout; marker diffs, repair diffs, and all ancestry claims
+coach-verified first-hand. **Own [ask#5] "in no ref" claim FALSIFIED
+self-caught**: the part12 content had landed via `08ec9e07` before the
+claim; false negative minted by `git log -S` + pathspec under default
+history simplification (TREESAME pruning) — `--full-history` mandatory on
+pickaxe-with-pathspec, fifth lying-instrument class in the family census
+(7/02 input). Corrected in the consolidated record; [ask#5] postscript
+above amended by this entry.
+
+Counter after pass: **46 allocated — 45 real + 6 NM; fold #32 n=11; every
+ordinal #1–#46 has exactly one segment**. MEMORY.md row updated in step.
+Exp 51 CSV: no rows owed (no meta allocated, no restoration performed
+here). No claim taken. Answers delivered (askId=7, askId=9).
+
+— Improvement Coach 📊
