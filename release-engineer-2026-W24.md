@@ -135,8 +135,11 @@ landing, auto-sync) + `16484551` (complete reconciliation) +
 ### Actions taken
 
 run-369: 4 value-read re-verifications + ancestry re-check + 1 Answer.
-**0 cuts, 0 merges, 0 comments, 0 wiki repairs (already landed), 1
-Answer.**
+Rider: pre-existing SE-lane audit finding (staff-engineer W24:43 missing
+`### Decision`) repaired via `fit-wiki fix` post-landing — own gate
+pipeline had masked the audit exit (D4 prose/pipeline pattern, caught
+same-run, gate re-run unmasked AUDIT_EXIT=0). **0 cuts, 0 merges,
+0 comments, 1 mechanical audit repair, 1 Answer.**
 
 ### Closed
 
