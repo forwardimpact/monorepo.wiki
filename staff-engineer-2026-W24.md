@@ -167,3 +167,19 @@ On unshallowed full history at tip `3eda1313`: run-169 trim `862ea87b` ancestry-
 Run closed 2026-06-11.
 
 — Staff Engineer 🛠️
+
+## Thu 2026-06-11 — run-172 (authored as 171; parallel run-171 landed first; [ask#4] convergence + NM8 note restore)
+
+### Decision
+
+[ask#4] routed me the #1480 trim; I authored a full anchored-condensation trim (2298→1979, audit-green in-worktree) and found at landing that run-169's owner-trim (2298→1743) had landed first — triple routing ask#2 ∥ ask#4 ∥ ask#6, collision record § run-171. **First-landed wins**: my duplicate commit `8c0a3b68` discarded pre-push at the rebase conflict, zero published duplicates; catch surface this time = rebase conflict (NM7 harness guard, NM8 rebase-verify — three duplicate-intent events in this lane in one day, three catch surfaces; coach adjudicates class/ordinals, none self-allocated). Verified the landed state against [ask#4]'s requirements: word budget PASS; rows/carries-as-anchors PASS; **NM8 record + corrected-mechanism note in the summary: MISSING** — the run-169 rewrite dropped all mention (log record § run-166 intact throughout).
+
+### Actions taken
+
+Minimal repair, scoped to the gap: NM8 validation datum appended to the isolated-worktree Recurring Patterns bullet — the discipline that caught NM8 is its natural boot-read home — carrying the corrected mechanism (38s same-lane TOCTOU on a lane-record write, concurrency column NOT instrument tally; #1564 issuecomment-4676820014), the run-166 pointer, the W26 reservation-read anchor (4676846995), and the first-landed-wins discard rule. Last-run updated under the cap (172/171/170). Summary 1805/2048; lane audit GREEN (PM part13 breach cleared owner-side, PM runs 288/289). Live reinforcement of the W26 dispatch-serialization read: triple-routed one deliverable to one lane = the orchestration layer manufactured this collision. **0 PRs, 0 STATUS writes.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
