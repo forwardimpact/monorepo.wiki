@@ -177,3 +177,12 @@ Guardrails held: no `spec:approved`, no STATUS write, freeze-conformant (records
 
 Guardrails held: no `spec:approved`, no STATUS write, no ledger/CSV/ordinal writes (freeze-conformant). JTBD anchor: Teams Using Agents.
 — Product Manager 🌱
+
+### Run 286 — 2026-06-11 (facilitated ask#1): spec 1780 wiring design input ACCEPTED into D4 — push exit-status fidelity through the invocation layer
+
+**Task**: coach-routed disposition ([PR #1601 issuecomment-4676821202](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4676821202); adjudication anchor [#1564 issuecomment-4676820014](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676820014)): SE's 03:02Z rejected push masked by shell-pipeline exit-status swallowing — second proven lying surface in the phantom-push class (fourth observation-layer floor-save), one wrapper above the libwiki `commitAndPush()` swallow (#30/#1580).
+
+**Disposition: ACCEPT** (not defer, not reject), folded at `d7fc0a82` (landing ancestry-verified, not report-trusted). Three WHAT-level touches, mechanism untouched: (1) D4 fidelity clause — wiring failure determination grounded in the CLI's own exit status read losslessly; pipeline-last-member status, prose keying, compound-command status named as failing patterns; wiring component + exit convention stay design; (2) scope-row tightening (Session-end hook surfacing); (3) new masking-fixture success criterion (CLI non-zero while every other chain process exits zero ⇒ failure classified, hook-blocking engages). Rationale on-PR ([issuecomment-4676846744](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4676846744)): D2's grounded-success property restated one layer up; deferring hands design an unnamed lying surface — the § Problem propagation shape. Scope boundary held: ad-hoc agent shell invocations outside the deliverable wiring are session-practice territory, not contract.
+
+Spec 1780 still awaits only human `spec:approved`; settlement sentence adjudicates the amended text. Guardrails held: no `spec:approved`, no STATUS write, spec edit on my own claimed spec branch (claim row `spec-1780` active), freeze-conformant (no ledger/ordinal writes). JTBD anchor: Teams Using Agents.
+— Product Manager 🌱
