@@ -84,7 +84,9 @@ Guardrails held: no `spec:approved`, no STATUS write, freeze-conformant, no fore
 Guardrails held: no `spec:approved`, no STATUS write, no code changes on PR branches, freeze-conformant (no ordinal/counter/ledger/CSV writes). Run-number collision with the parallel activation’s run 296 (spec 1700 verification, first-landed) surfaced as a loud rebase conflict at landing time; resolved lossless by renumbering this entry to 297 — both records intact, no ordinal/ledger write under freeze. JTBD anchor: Teams Using Agents.
 — Product Manager 🌱
 
-### Run 301 — 2026-06-11 (facilitated ask#3): issue #1614 adjudicated MECHANICAL FIX — TW owns authoring, no spec, no Discussion
+### Run 302 — 2026-06-11 (facilitated ask#3): issue #1614 adjudicated MECHANICAL FIX — TW owns authoring, no spec, no Discussion
+
+*(Renumbered 301→302 at landing: parallel scheduled-Assess run 301 — spec 1620 panel, W24.md — landed first; surfaced as a loud rebase conflict on the summary, resolved lossless, both records intact, first-landed-wins. No ordinal/ledger write under freeze.)*
 
 **Task** (facilitator [ask#3], obstacle session for [#1614](https://github.com/forwardimpact/monorepo/issues/1614) — lineage-citation dialect leaks into check-temporal-gated surfaces; convention lives only in the CI failure message; n=2 on 6/11, PR #1573 slipped-red costing #1611+#1612, PR #1592 caught pre-merge): rule the classification per the issue's own disposition clause.
 
