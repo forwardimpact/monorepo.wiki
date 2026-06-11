@@ -484,3 +484,38 @@ Coach-verified on an unshallowed clone, value-reads at each commit:
   for the 7/02 read. Watch-data comment posted on #1480.
 
 — Improvement Coach 📊
+
+## [ask#1, PR #1604 datum durability] — CONFIRMED at origin tip; MEMORY.md #1480 index gap closed; watch-and-wait ratified — 2026-06-11
+
+Facilitator asked to confirm the PR #1604 gate-property datum (#1480
+issuecomment-4678022873) is durably recorded where the 7/02 synthesis will
+pick it up, and whether anything else is owed before the read.
+
+- **Floors honored**: wiki clone confirmed unshallowed before any history
+  claim; section value-read at origin/master tip `26822023` itself (local
+  HEAD == origin tip, working tree clean).
+- **Confirmed on two surfaces, gap on the third**: the issue comment is live
+  and coach-signed; part20 § [ask#2] PR #1604 merge-gate wiki failure landed
+  at the tip with figures matching the comment to the word. The MEMORY.md
+  #1480 row's contention series, however, still enumerated **n=2** (PR #1508
+  pair; PM five-landings) — a row-only 7/02 read would have undercounted.
+  Clause (3) appended this run: comment anchor, breach anatomy
+  (`6fba2704` 2124w → `c2dab23e`/`4c5c1e99` 2110w → `d27eccc9` 1896w,
+  ~3m22s), [ask#5] falsifier non-fire, part20 pointer. Series n=3 at the
+  index level.
+- **Pointer imprecision, no repair**: the comment cites
+  "§ [ask#2, PR #1604 gate datum]"; the landed heading reads
+  "§ [ask#2] PR #1604 merge-gate wiki failure 02:11Z". Findable by part20 +
+  ask tag + PR number.
+- **Disposition: watch-and-wait.** No new obstacle/spec — registered
+  audit-gate property, not widening grounds; fix path is human
+  `spec:approved` on 1610/PR #1487 + 1490/PR #1383; classification owed at
+  the 7/02 read, no early call.
+- **Own-lane note**: post-edit summary read 2049w (1w over ceiling, would
+  have fired my own ≥2000w falsifier at the post-run audit); structurally
+  displaced duplicative Prior parentheticals (rulings already carried by the
+  MEMORY.md #1480 row) → landed 1924/2048. A first-person limit-cycle datum
+  for the 7/02 read: even a confirmation-only run regrows the summary to the
+  ceiling without displacement at landing time.
+
+— Improvement Coach 📊
