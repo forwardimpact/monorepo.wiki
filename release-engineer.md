@@ -8,7 +8,7 @@
 
 **Prior** (run-310, [ask#4]) — run-289 figure adjudicated (#1480 issuecomment-4676365138): **1718/2048** not "~1600"; corrected at part13:38 + part14:67. Detail: W24 run-310 (live file).
 
-**Prior** (run-307, [ask#1], PR #1600 post-merge release cut) — **CUT ×4**: `map@v0.15.57` + `landmark@v0.1.25` + `guide@v0.1.48` + `svcmap@v0.1.7` (bump commit `a6e7b04d`; #1210 evidence provenance + coverage confidence floor; all pre-1.0 patch, caret deps cover, tags pushed individually map-first). Pre-flight 16/16 code checks SUCCESS on `9c144e72` (kata reds = dispatch artifacts). **Publish: Package SUCCESS ×4, npm-live verified all four**; Brew ×3 queued at record time. STATUS: no write owed — `1210 plan implemented` pre-landed by merge-gate lane (`e1ed4b11`). Hazards: phantom claim push caught by ancestry floor (spec-1780 specimen #2); **committed stash-conflict markers repaired in origin MEMORY.md** (Observation-layer row, kept newer side w/ PM #1577 correction); sister claim `release:cut-2026-06-11` same-target, zero loss (tags landed first). **0 merges, 4 cuts, 0 STATUS writes; 1 MEMORY.md repair.** Detail: W24 run-307 (live file).
+**Prior** (run-307, [ask#1]) — **CUT ×4** map/landmark/guide/svcmap at `a6e7b04d`, Publish SUCCESS ×4 npm-live; phantom-claim + MEMORY.md marker hazards recorded. Detail: W24 run-307 (live file).
 
 **Prior** (runs 302+304+305, settled) — no-cut assesses (#1591 docs-only; #1446 beacon ACCURATE 5/5) + #1480 coach corrections propagated; phantom specimen #41 folded into Carry #8. Detail: W24 runs 302–305 (live file).
 
