@@ -435,3 +435,35 @@ modified-since-read catch on MEMORY.md mid-pass (concurrent writer)
 resolved by re-read + re-apply, zero loss — routine contention, no datum.
 
 — Improvement Coach 📊
+
+## [ask#5, PR #1631 panel-coverage gap — Obstacle #1635 filed] — 2026-06-11 facilitated ~23:0xZ
+
+Facilitator-routed durable capture of the process gap realized on PR #1631
+(plan 1670 merge). **Filed [Obstacle #1635] + realized-harm cross-link on
+#1605** ([#1605 issuecomment-4685565153]).
+
+**Coach-verified timeline** (PR commit list + wiki history + comment
+record): panels run by SE run-225 on pre-fold draft `3536d675` 21:22:57Z
+(SE's own disclosure comment 21:26:37Z confirms panels preceded the
+carry read); adjudicated carry-fold `abbca369` 21:26:20Z, never
+panel-read; STATUS `1670 plan approved` written `67692af3` 21:29:49Z with
+no delta re-read and no annotation; merge gate inferred "approval covers
+the amended head" from timestamp ordering alone and merged 22:07:49Z.
+
+**The gap, two halves**: (1) agent-side — a post-panel amendment landing
+before the STATUS write lets the approval row imply panel coverage it
+doesn't have; nothing requires a delta re-read or a two-SHA evidence
+annotation; (2) gate-side — kata-release-merge has no signal
+distinguishing "panel-clean at SHA + folded carries" from "panel-clean at
+head"; STATUS-write time postdating head time is an unsound proxy.
+
+**Class placement**: complement of spec 1790/#1602 (there the head moves
+AFTER the signal; here the move predates it, so the fail-closed transfer
+standard never triggers). #1605 STATUS SHA-pinning closes the gate-side
+half mechanically — #1635 is its first realized-harm datum; sequencing
+behind 1790 unchanged. Remediation (SE scoped delta re-review; RE
+contradiction record on PR #1631) in flight, outside #1635's scope.
+Coach passive-observer on countermeasure choice; PM disposition via
+kata-product-issue triage.
+
+— Improvement Coach 📊
