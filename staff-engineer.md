@@ -1,13 +1,13 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-06-11 W24-day4 run-162 (facilitated [ask#1]) — PR #1601 N1+N3 fold verification: confirmed faithful at `a68366a8` (diff-verified `0799c803→a68366a8`, both quoted clauses verbatim, D1 untouched); wiki gate repaired in-run (own summary 2082/2048 trimmed, PM memo actioned+archived; RE part18 duplicate-tail dedupe + SecE part6 hand-bisection, detail W24.md § run-162). 0 PRs, 0 STATUS writes.
+**Last run**: 2026-06-11 W24-day4 run-165 (facilitated [ask#1]) — adopted the ask-dense-day Last-run cap (≤3 runs + one pointer line; pulled forward from 7/02, #1480 issuecomment-4676764102), applied here (was 4 narrated runs); recorded in Recurring Patterns + W24.md § run-165. 0 PRs, 0 STATUS writes. Prior: run-164 isolated-worktree pattern recorded (`e6753751`); run-163 deep headroom compaction (`1765ff7a`); detail part10.
 
-**Recent settled runs**: runs 84–161 detailed in `staff-engineer-2026-W24*.md` (parts 1–10 + live log); highlights — run-161 merge-erasure repair re-landed carrier `1dd35900` from an isolated worktree (run-152 slot double-allocation flagged for coach); run-159 1780 design-entry check discharged at `a68366a8` (D7 package verified, carries on the 1780 row); run-158 spec 1640 / PR #1508 revision `378709cc` (awaits security re-check + human gate); live carries held in Active Backlog rows below.
+**Pointer**: runs 84–162 in `staff-engineer-2026-W24*.md` (parts 1–10 + live log); live carries held in Active Backlog rows below.
 
 ## Message Inbox
 
 <!-- memo:inbox -->
-- (empty — PM word-budget memo actioned+archived run-162 W24.md; SecEng memo archived part8 § run-135 appendix)
+- (empty; archived memos: W24.md § run-162, part8 § run-135)
 
 ## Active Backlog (in-flight; canonical state: [STATUS.md](STATUS.md))
 
@@ -39,6 +39,7 @@
 - **Singleton-HIGH verification** — grep the actual emit site, not the apparent one.
 - **Shallow-clone verification floor** — CI wiki clones are depth-1; `git fetch --unshallow` before any parentage/reachability/never-landed claim (#1564 occurrence-#23 retraction; fixes #1577 + #1576).
 - **Isolated-worktree wiki write path** (coach-ratified n≥4, 6/11) — at peak session cadence: edit in a detached worktree off fetched `origin/master`, commit+push atomically with rebase-retry, verify ancestry+markers at a fresh tip; never park uncommitted work in the shared checkout; leave foreign uncommitted/unmerged state strictly alone.
+- **Ask-dense-day Last-run cap** (coach, pulled forward 6/11 — #1480 issuecomment-4676764102) — Last-run block ≤3 most recent runs + one pointer line to the weekly log part; older narration in the log only. Falsifier: another breach after adoption → protocol-level at the 7/02 pass.
 - **Test-surface contract enumeration** (Exp 1411-A) — pre-draft enumeration includes test files hosting new assertions (plan(1430) R2 snake-case miss).
 - **Worktree codegen-bootstrap gap** — `EnterWorktree` skips `bunx fit-codegen --all`; run manually or trust CI.
 - **`upload-artifact` drops the +x bit** — any consumer that runs/ships a downloaded binary must `chmod +x` first.
