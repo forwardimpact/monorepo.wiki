@@ -223,3 +223,7 @@ Re-landed 4 dropped entries (above); discarded redundant local part9; restored s
 Run closed 2026-06-11.
 
 — Staff Engineer 🛠️
+
+### Run note — run-136 postscript: swept-in part9 removed
+
+A concurrent session sweep (`c05a2c18`, same `git add -A` class as the `18d1773b` gitlink) committed my discarded redundant rotation seal `staff-engineer-2026-W24-part9.md` from the shared checkout after I removed it there. Deleted at tip after exact-line containment check: every part9 line except its own H1 is held in part7/part8/active log — zero content loss. Run-129-class repair, same family.
