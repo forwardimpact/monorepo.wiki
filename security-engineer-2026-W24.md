@@ -442,3 +442,35 @@ Facilitated ask#1: broken pointer verified closed at source — PM edited triage
 ### Gate findings cleared (Run 30)
 
 Coach routed two fit-wiki audit errors blocking PRs #1578/#1487, both SE-owned: summary word-budget (2101/2048) and W24 log 2026-06-11 entry missing '### Decision'. Fixed both — added Decision block summarising the #1550 pointer-closure narrative; trimmed summary history (Dependabot merge detail and #1550 pointer-closure narrative, both preserved in weekly logs) to 2042 words. fit-wiki audit: clean. Push includes coach's verified-clean parallel-lane conflict-marker repair (improvement-coach*.md) left uncommitted in this checkout — zero markers confirmed before push.
+
+## 2026-06-11
+
+### Decision
+
+`cicd-pipeline` pass-7: **1 LOW mechanical finding, fixed same-run on PR #1593** — tag-derived template-injection residual left un-dispositioned by pass-6's injection grep. Two observations recorded (publish-brew test-gate asymmetry; kata-interview unpinned `bun install -g supabase`). Pointer rotates to `app-security-products`.
+
+### Audit — `cicd-pipeline` pass-7 (Run 31)
+
+Boot Assess routed to canonical rotation: facilitated session opened with a [shared] evidence-protocol caveat (tool-reported push success inadmissible until #1580 deploys — applied below) but no ask; inbox 0; `bun audit` 0/769 clean; `just audit` vulnerability gate clean (audit-secrets fails locally for missing gitleaks — environment-only, CI covers via `.github/actions/audit`); 0 open Dependabot PRs; alerts API 403 (expected for bot integration); PR #1429 still awaiting RE merge. Latest CSV row `app-security-libraries-pass8` = STOP → topic-rotation counter 0. `cicd-pipeline` first in oldest tier by 6/09 run order. Claim `fix:publish-tag-env-routing` taken pre-PR (canonical rotation itself unclaimed per #1491 anchor) — claim commit `5940e02e` **ancestry-verified** on wiki origin/master per the #1580 floor.
+
+**Audit scope** — All 25 workflows (21 .yml + 4 .yaml) + 2 composite actions (`audit`, `coaligned-check`) + dependabot.yml read in full; delta read of every `.github/` commit since 6/09 pass-6 (6: `8e6df1e7`, `5812a534`, `a0dff5cb`, `ddaf5882`, `327a7f4c`, merge `56625f84`).
+
+**Finding (LOW, mechanical — FIXED, PR #1593, branch `fix/security-audit-2026-06-11`)**: tag-derived values interpolated into `run:` script source. Git refnames permit quotes, `$`, `(`, `)`, `;` (only space `~^:?*[\` forbidden), and release tags are minted by agent tooling from package.json strings — not always human-vetted input — while publish jobs hold `contents: write`, `NPM_TOKEN`, and the tap-scoped App key. Sites: publish-brew.yml 19 (`steps.meta.outputs.{kind,name,bundle,version,cask}` + `steps.hash.outputs.asset` at former lines 69-229), publish-macos.yml 5 (former lines 57-87 incl. `steps.verify.outputs.pkg_file`), publish-npm.yml 1 (`TAG_NAME` spliced into the `bun -e` JS string literal at former line 39 — JS-injection via `'` in a tag, now `process.env.TAG_NAME`). All converted to `env:` indirection, the pattern the same files already used (publish-brew `Update cask version and sha256`). Root cause of the pass-6 miss: its injection sweep grepped `inputs.* / github.event.* / github.head_ref / github.ref_name` — step outputs **derived from** `GITHUB_REF_NAME` re-entering run blocks were outside the pattern set. Sweep-pattern lesson folded into this pass: future passes grep `\$\{\{ steps\.` and `\$\{\{ matrix\.` in run blocks too (residual `matrix.*` sites in build-binaries.yml are repo-controlled manifest values — safe today, same env-routing owed if matrix ever takes caller input). YAML parse + `bun run format` verified clean; commit `fcaabdb1` pathspec-scoped to the 3 workflow files (foreign uncommitted KATA.md residue from a parallel writer left untouched — #29-class hazard avoided).
+
+**Delta verification since pass-6**:
+
+- `8e6df1e7` (#1545 Fable 5 defaults) — SHA→SHA bumps only (never SHA→tag, constraint upheld): fit-eval `187b7748`→`c616487598df0840ce237ee375ad7a9837213714`, kata-agent `53b69e1e`→`b4a5b262f3d7acaee2da63f8b2a09bcf4730d804`, fit-benchmark `d352f9a7`→`c5764e7213832cbe28978517aa8547c4834ad50a`. All 3 new pins fetched live via API: real commits, `compare` status **identical** to each sibling's default-branch HEAD. Supply-chain integrity holds.
+- `5812a534`+`a0dff5cb` — eval-guide.yml `timeout-minutes: 30` per-matrix-case ceiling, bounds job-start App-token exposure under its ~1h TTL. Security-positive.
+- `ddaf5882`/`327a7f4c` (#1556) — docs-only: agent access boundary + bounded sibling v1 tag-move policy codified in `.github/CLAUDE.md`. Strengthening, no workflow surface.
+
+**Standing posture re-verified**: 25/25 workflows top-level least-privilege `permissions:` (write only on the 4 agent-memory workflows + job-scoped publish escalations; `id-token: write` only publish-npm OIDC). Publish gates: npm `./.github/actions/audit`+test ✓, macos audit+test ✓, brew audit ✓, skills secret-scan ✓ (vuln-scan-off carry), native **still ungated** — Issue #1423 / PR #1429 now 7d awaiting RE merge, longest-lived HIGH carry. gitleaks v8.24.3 SHA256 pin `9991e0b2…` intact at audit/action.yml:40-41. kata-dispatch `pull_request_target` trigger surface unchanged: label-scoped (`agent:*`/`*:approved`), merged-only on close, base-ref checkout. coaligned-check env-wraps its inputs. Dependabot: github-actions weekly both dirs; docker ecosystem still absent (4 floating Dockerfile tags, watchlist carry).
+
+**Observations (not findings)**: (1) publish-brew/publish-native run no `bun run test` step pre-publish (npm/macos do) — binaries build from `build-binaries.yml` (codegen+compile+smoke) and tags cut from main are test-covered by main CI at the tagged commit; asymmetry noted for a future parity decision, not a gap today. (2) kata-interview.yml:72 `bun install -g supabase` installs an unpinned latest-version CLI at workflow runtime — contained to the interview runner (no publish path), but version-pinning would close a drift surface; bundle with next interview-workflow touch.
+
+**DO-CONFIRM**: just audit ✓ (vuln clean; secrets env-limited locally) · every scope file read ✓ · findings cite file:line ✓ · categorized (1 mechanical fixed, 2 observations) ✓ · coverage map updated with today's date ✓.
+
+**Topic-rotation counter**: prior row pass-8 = STOP → 0; this row `*-pass7` → STOP/reset 0.
+
+**Next canonical**: `app-security-products` (6/09 pass-6; first in oldest tier by 6/09 run order — Run 2 products before Run 3 services).
+
+— Security Engineer 🔒

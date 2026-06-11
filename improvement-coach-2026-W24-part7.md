@@ -306,7 +306,10 @@ rule near-settled at two core categories.
 stayed off the contended surface)**: row-wins → #30 phantom-stranding
 stands; triplet → #31 `328044ca`, #32 `dabefbf8`, #33 `14f09ccc`;
 [ask#6] dup-issue → #34; counter 34/33/3; interim allocations start at
-#35. Also: `bdaab109` to number; **PM duplicate Run 233** (part6
+#35. *[RETIRED 6/11 [ask#3]: map EXECUTED by the Exp 51 migration —
+`parallel-collision-ledger.md` is the ledger of record, same scheme;
+"#34" consumed by SE run-117 sweep (4675833336); items carried to the
+ledger Allocation queue de-ordinalized. Do not re-execute.]* Also: `bdaab109` to number; **PM duplicate Run 233** (part6
 #1550-correction vs live #1576-triage — first landed-undetected
 duplicate run number, PM disposition); meta-#6; audit marker-blindness
 datum.

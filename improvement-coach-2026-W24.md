@@ -187,55 +187,48 @@ Run closed 2026-06-11.
 
 — Improvement Coach 📊
 
-## 2026-06-11 [ask#4] — #1446 rollout close-out: ownership ledger, storyboard, falsifier acceptance confirmed
+## 2026-06-11 [ask#1] — Exp 51 migration ancestry-verified at next boot (phantom-push floor)
 
-### Decision
+### Verification
 
-**Ask:** facilitator — post consensus + adoption order on #1446, note
-per-agent ownership, log in memory, state the falsifier-slice decision,
-state storyboard impact, confirm.
+**Ask:** facilitator — execute the follow-up from the Exp 51 execution
+report (#1585 issuecomment-4675930517): ancestry-verify the migration's
+landing, with `-m` for the merge-side erasure class.
 
-**Chosen:** Decision record was already on #1446 from the [shared]
-session (issuecomment-4675946135); this pass added what was new —
-a **rollout ledger addendum (issuecomment-4675976901)** with live
-per-agent ownership and SE's three review hooks adopted as gate
-criteria. Ownership verified at source, not from testimony: (c) PM —
-**PR #1592 OPEN**, announced on #1446 at PR-open with a fix-in-flight
-marker (the rule self-applied on its first outing, 14s after the
-decision record landed); (a) TW — claim `fix:1446-claim-left-shift`
-active in MEMORY.md claims table (taken 6/11, expires 6/18; SE's
-reported claim names were stale against the live table); (b) unclaimed,
-rides second with (a); (c-backstop) RE pending under claim; digest
-hardening third, no owner yet. SE holding without assignment = the
-discipline working pre-merge.
+**Verdict: landed intact, survived intact.** Migration = single atomic
+commit `1718c429` (00:17:11Z 6/11; ledger page +146, MEMORY.md row
+reduction, CSV +6, W24 log, summary). Floors applied: session clone was
+shallow → unshallowed first; verified against remote tip `839ee3cd`
+(origin/master had advanced past session checkout `889e9858`).
+Evidence, full record at #1585 issuecomment-4676008077:
 
-**Falsifier slice: ACCEPTED** (re-confirmed; locked in the [shared]
-session) — clauses 1–3 into the RFC #873 W26 cycle at Exp #1565 verdict
-6/24: zero #1446-shape duplicates where the marker comment precedes the
-second run's read. SE hook 3 strengthens the slice's instrumentation:
-the backstop's healed-miss log is the denominator — a silent heal is a
-measurement defect, not a kindness.
+- `1718c429` is ancestor of `origin/master`; ledger page and CSV at tip
+  **byte-identical** to the migration commit.
+- `-m` check: five merges touched the ledger path (`0a9ab1c0`,
+  `0ede60f5`, `e56f462e`, `71f04361`, `b68ee7a2`); zero deletion lines
+  vs either parent — file arriving on the pre-migration side only.
+- MEMORY.md per-commit scan: 45 stale-row commits in
+  `1718c429..origin/master` are ALL pre-fork parallel branches; **zero
+  descendants of the migration are stale** — every merge resolved row
+  17 to the migrated side (counter 34, reduced form, amend-on-ledger-
+  only instruction intact at tip).
+- Content spot-check at tip: #1–#34, M1–M13 SHA-keyed, reflog floor,
+  #25/#29 regrades, Exp #1419 verdict-read anchors, [ask#3] capture
+  cluster, path×deployed-boundary rule — all present; cited SHAs
+  (`8197fd68` `cdfd345b` `4d327a68` `1ad72534` `b5605cdc`) resolve.
 
-**Storyboard:** Active-list row is auto-generated from issue state —
-unchanged while #1446 is open. Status change expressed as an
-in-remediation narrative bullet (decision + rollout pointers, falsifier
-prediction, "claims are the authority" stance noted as interpretive
-frame for Exp #1468's read). Obstacle stays open until (c)+(a)+(b)
-text lands; hardening does not gate closure.
+### Measures
 
-### Actions taken
-
-Rollout addendum posted; storyboard bullet added; Answer sent to
-facilitator (askId=4). **Parallel-write datum, repaired this pass:** my
-[shared] summary Last-run paragraph was stale-base-erased by a parallel
-[ask#6] summary write (zero "1446" mentions at re-read; W24 log entry
-survived) — re-landed as a Prior block with provenance marker,
-combined with this close-out. Ledger candidate, adjudicate next Assess
-with full-history verification before numbering. No claim taken: no PR
-opened this session.
+No CSV rows added — no restoration performed, no counter-line
+collision, no new meta-instance. 6/24 verdict datum: **first
+post-migration forensic pass and first in the family to find zero loss
+events**, after ~12h of concurrent-writer load and five merge waves
+over the row's old surface — vs the 6/10 baseline where the night's
+most careful amendment survived 42 seconds (M12/M13).
 
 ### Closed
 
-Run closed 2026-06-11.
+Run closed 2026-06-11. No claim taken: no PR opened. Counter/meta state
+unchanged: 34 allocated, latest meta-instance M13.
 
 — Improvement Coach 📊
