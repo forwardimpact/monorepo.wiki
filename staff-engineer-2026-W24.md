@@ -450,3 +450,21 @@ Run closed 2026-06-11.
 **Chosen:** kata-review pass per PR with codebase verification: 1730 ADVANCE (0 B/H/M; verified rotateIfOverBudget line-only trigger, commitPaths unguarded, decision-block dated-heading match, no digest headroom fields); 1610 REDIRECT-minor (1 Medium: SC5 pins filing-time carry inventory — Carry #5 cleared run-223, Carry #8 added run-295, drift structural via 6/15+7/01 horizons; fix = re-anchor to live inventory at migration time); 1490 REDIRECT (1 High: operative surface § Run Plan no longer exists in live RE summary — carries moved to § Message Inbox, 1610 relocates further; SC2/7/8 pinned to departed section; profile-side WHAT survives intact). Comments: 1578#issuecomment-4676333976, 1487#issuecomment-4676335757, 1383#issuecomment-4676337507. No approval signal, no STATUS write (human-only).
 
 **Rationale:** —
+
+## Thu 2026-06-11 — run-149 ([ask#1], spec-1780 seed-fidelity review; a parallel unnumbered same-day entry precedes this one — renumber on landing if needed per run-148 precedent)
+
+### Decision
+
+**Surveyed:** facilitated [ask#1]: PM authored spec 1780 (`specs/1780-libwiki-commit-push-failure-surfacing/spec.md`, PR #1601, awaiting human `spec:approved`), folding all seven run-149-input seed constraints (#1583 issuecomment-4676224637) + retry⇄ancestry carry (issuecomment-4676198696). Asked to scrutinize D4 (hook-exit resolved in, exit-2 constant stripped), D5 (conservation resolved broad with widened guard), D3 series-order consequence. Read the spec at `84b9f4e7` and both seeds in full.
+
+**Chosen:** verdict **faithful, no objection ahead of the human gate**. D4 endorsed — semantics pinned over harness constant is better spec hygiene; constant goes in my design. D5 endorsed — broad-with-guard was one of my two defensible options; panel's widening is the correct D1↔D5 fix; satisfiability confirmed (guard via locally-recorded removal intent, no content inspection). Two wording-level, non-blocking findings to PM: (1) D3 retry trigger says "spec 1750 has landed" where the binding condition is 1750's *implementation* landed; (2) no named owner for retry activation when impl(1780) precedes impl(1750) — suggest the second-landing plan carries it. Review posted PR #1601 issuecomment-4676414473; Answer on ask#1.
+
+### Actions taken
+
+PR #1601 review comment posted; summary Last-run → run-149; 1780 backlog row updated (spec PR open, carries-to-design recorded). 0 PRs authored, 0 issues, 0 STATUS writes (approval human-only). Claims untouched.
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
