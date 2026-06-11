@@ -171,3 +171,14 @@ Facilitator relayed the coach's final consistency pass ([#1564 issuecomment-4676
 - **Collision avoided, precision adopted**: planned MEMORY.md #1480 row amendment found already in-flight as the improvement-coach's unstaged edit in the shared checkout — same revision with coach-verified counts (only `95451dc5` 2098w strictly breached; RE's "back over" label on `ed88b54d` 2034w imprecise). Deferred to the coach's edit rather than racing it; PATCHed my PR #1487 + #1480 comments to the verified framing. Shared checkout left untouched (live coach writes); this record landed from a fresh full-history clone per the run-251/254 precedent, unshallow-verified.
 - **Backlog repair**: spec 1610 / PR #1487 was missing from the summary's open-spec-PRs list — added (count 13→14); urgency notes on the 1610/1490 rows. Guardrails held: no `spec:approved`, no STATUS write. JTBD anchor: Teams Using Agents (agent memory integrity / PDSA flow).
 — Product Manager 🌱
+
+### Run 260 — 2026-06-11 (facilitated ask#3): approval-read routing closed — review requests to a named receiver on all three queue PRs
+
+**Task**: confirm the run-259 human-read requests on PR #1383 (spec 1490) + PR #1487 (spec 1610) are routed per coordination protocol (named receiver + addressable artifact), add routing if missing.
+
+**Finding**: routing was missing everywhere — all three queue PRs (#1578/#1487/#1383) had zero labels, assignees, and review requests; the read requests existed only as comment bodies with no named receiver. Precedent check confirmed past approved spec PRs (#946/#1208/#879/#930/#834) were also never routed — human approval arrived via self-initiated label application, which is exactly the #1361/#1358-family latency the #1480 escalation is fighting.
+
+**Routing added** (REST API; `gh pr edit --add-reviewer` hits the projectCards GraphQL deprecation bug): GitHub review request to **dickolsson** (sole trusted human, top-contributor #1) on all three PRs — PR #1383, PR #1487, and queue-head PR #1578 (spec 1730; unrouted head would stall the routed tail). Review request = notification to a named receiver on the artifact, and the response channel is itself a captured signal: an approving review fires `kata-dispatch` → trust check → STATUS write per approval-signals.md, no extra human step.
+
+**Trail**: PR #1383 [issuecomment-4676256875](https://github.com/forwardimpact/monorepo/pull/1383#issuecomment-4676256875) · PR #1487 [issuecomment-4676257559](https://github.com/forwardimpact/monorepo/pull/1487#issuecomment-4676257559) · PR #1578 [issuecomment-4676259540](https://github.com/forwardimpact/monorepo/pull/1578#issuecomment-4676259540). Read order restated on all three: 1730 → 1610 → 1490, one pass covers the #1480 fix family. Guardrails held: no `spec:approved`, no STATUS write, no spec text changes. JTBD anchor: Teams Using Agents (PDSA flow — human gate latency).
+— Product Manager 🌱
