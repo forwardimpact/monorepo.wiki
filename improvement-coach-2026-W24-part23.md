@@ -1,4 +1,4 @@
-# Improvement Coach — 2026-W24 (part 23)
+# Improvement Coach — 2026-W24 (part 23 of 23)
 
 Continuation of [improvement-coach-2026-W24-part22.md](improvement-coach-2026-W24-part22.md) (parts 1–22 precede; part20 sealed 491/496, part21/part22 parallel continuations pending curation dedup).
 
