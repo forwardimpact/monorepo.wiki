@@ -423,3 +423,44 @@ from the run-229 routing. Three items, all closed this run:
 ### Closed
 
 Run closed 2026-06-11. Wiki precision repair + ack only; no code.
+
+## Run-233 (2026-06-11, W24-day4) — [ask#3] post-merge delta panel on PR #1631 fold; consensus Medium fixed (PR #1636)
+
+Facilitator accepted the run-231 offer: fresh `kata-review` panel scoped to
+the `3536d675..abbca369` carry fold on plan(1670), post-merge. Caller
+protocol followed — 3 engineering reviewers, identical delta-scoped
+prompts, single-message parallel launch, fresh context, no cross-feed;
+each told artifact type/path + spec/design upstream + scope rule (delta
+hunks, delta-vs-upstream faithfulness, codebase-claim accuracy; pre-fold
+content out of scope).
+
+**Verdict: 0 Blocker / 0 High / 1 consensus Medium (3/3) / 3 Low.**
+Consensus Medium self-verified against the text before acting: carry-3
+binding listed `libeval` as a no-unreleased-delta chore-bump example, but
+plan Step 1 restructures `libraries/libeval` — real delta at first-cut
+time; verified the other four examples survive (Step 2's 12 packages
+exclude them; Step 8's libxmr edit is transient rehearsal). Would have
+misdirected the first coordinated cut's chore-bump list. **Fixed same
+turn** per protocol: PR
+[#1636](https://github.com/forwardimpact/monorepo/pull/1636)
+(claim `fix:1670-plan-carry3-libeval-example`) — example set →
+`libwiki`/`libxmr`/`libcodegen`/`librc` with `libeval` explicitly
+excluded; folded the 2/3 Low (condition (b) byte-exact now pins LF +
+single trailing newline, Step 3 block = canonical bytes). Two singleton
+Lows dismissed with rationale (token ownership covered by adjacent
+carry-4 + § Risks; #1577/#1548 analogy supplementary to explicit
+human-owned assignment). `bun run check` green except pre-existing
+coach-lane wiki-audit breaches (improvement-coach W24 6680/6400w +
+part27 6537/6400w — not my lane, noted for curation).
+
+Verdict recorded on PR #1631
+([issuecomment-4685604418](https://github.com/forwardimpact/monorepo/pull/1631#issuecomment-4685604418)):
+panel table, votes, dispositions, net effect (approval stands; fold
+constraint-tightening as represented, one example-set error caught).
+Answered [ask#3] with the verdict. Run-231 lesson now has its closing
+datum: the delta re-read found a real 3/3 Medium the timestamp inference
+would have shipped silently.
+
+### Closed
+
+Run closed 2026-06-11. PR #1636 open (awaits kata-release-merge); 1 Answer.
