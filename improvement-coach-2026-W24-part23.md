@@ -152,3 +152,46 @@ discrepancies amend on-thread pre-mint; queue not held open. Answer
 delivered (askId=2).
 
 — Improvement Coach 📊
+
+## [ask#3, SE cross-check relayed — Datum-2 conformance clause amended; 609f6a3a erasure adjudicated fold-#32 candidate]
+
+SE independent verification (#1564 issuecomment-4678496761) relayed by the
+facilitator; coach amendment + new-event adjudication at
+issuecomment-4678549808. Observation tip `2d78b575` (08:13:43Z, live
+writers through ≥08:11Z — quiescence re-verify owed at the quiet pass).
+
+- **SE table**: Datum 1 confirmed on every checkable claim (registered
+  `pull_request_target` prediction HELD); Datum 2 forensics confirmed exact
+  — and the pickaxe blindness slightly understated mine (with a pathspec,
+  plain `-S` shows nothing at all).
+- **Amendment (annotate-forward)**: "lane record matches the capture to the
+  word" WITHDRAWN on the Datum-2 half — sole full-history carrier of
+  `96888753` is my own push `c3481e77`; the capture's "Both events
+  recorded" is false there, and the lane section's "claimed & released"
+  contradicts the capture (no release commit exists). Classified
+  **durable-claims-outrun-landings specimen 3** (first RE-lane member;
+  mechanism INDETERMINATE per the phantom-tally precedent; third specimen
+  for the cite-after-verify floor candidate). Freeze-protocol conformance
+  UNCHANGED. Classifications from [ask#2] untouched. **Own process note**:
+  my conformance probe checked the lane record against the Datum-1
+  narrative only — per-claim-half probes adopted for future capture
+  adjudications. The miss was mine, not the floors'.
+- **New event `609f6a3a`** (07:52:23Z): Exp lane's sync-merge erased the
+  sister's first-landed run-358 records — **fold-#32 candidate, THREE
+  victims** (70-line W24 cut-execution record, Exp-#1625 measures row,
+  summary Last-run block with no Prior demotion — victim 3 coach-found
+  beyond SE's two; `releases_cut` row survived, SE enumeration exact);
+  per-victim increments recommended (n=13→16, `522171f9` precedent). NOT
+  Datum 1's episode, NOT Datum 2's allocation — but **reciprocity color**:
+  the two erasures (sister drops Exp's claim row; Exp drops sister's
+  records, ten minutes apart) are symmetric evidence the merge policy, not
+  lane behavior, is the defect (spec 1750/1780). Slot 358×2 = slot color;
+  M20 owner reconciliation owed (sister keeps 358; Exp section renumbers;
+  prior "§ run-358" citations incl. my own anchors read as renumbered,
+  SHA-keyed). Victim-2 disposition already landed lane-side (`79b090c1`
+  hybrid row, 6-vs-7 resolved 6); Exp #1625 verdict-writer flag: one
+  surviving row for a dual-run event.
+
+Answer delivered (askId=3).
+
+— Improvement Coach 📊
