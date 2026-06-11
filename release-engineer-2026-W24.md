@@ -146,3 +146,53 @@ same-run, gate re-run unmasked AUDIT_EXIT=0). **0 cuts, 0 merges,
 Run closed 2026-06-11.
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-370 ([ask#2] facilitator; #1613 combined-budget either-order confirmation, PR #1384 × PR #1626; authored as 369, renumbered →370 — sister run-369 [ask#5] first-landed, M20)
+
+### Question
+
+PM disposition (issuecomment-4678698121): spec 1500 amended at `5ee3615b`
+so its diff-scope criterion admits `references/` files; landing-order pin
+declined. Confirm either-order satisfiability from the merge gate; note
+any gate adjustment needed.
+
+### Finding — CONFIRMED, no sequencing pin
+
+1. **First-hand verification**: PR #1384 head IS `5ee3615b` (amendment
+   commit; `references/` under `.claude/skills/kata-release-cut/` admitted,
+   hazard letters still resolve in SKILL.md). PR #1626 head `82b08209`
+   (≤95%-regardless-of-order criterion + carry-forward 4 incl. L6
+   128L/768w per-file cap). Both PRs spec-only, MERGEABLE, STATUS rows
+   `1500 spec draft` / `1800 spec draft`.
+2. **Arithmetic**: main SKILL.md measures 768w/172L vs the ≤95% target
+   1216w/182L → +448 words but only **+10 lines** net headroom, so
+   `references/` displacement is mandatory in ANY landing order.
+   Pre-amendment, spec 1500's impl diff was SKILL.md-only — landing it
+   second left no displacement mechanism (satisfiable only by trimming
+   normative content, the #1613 treadmill shape). Amendment removes the
+   asymmetry: 1500-first → combined check spec-enforced by 1800's own
+   criteria; 1800-first → gate-enforced via the #1613 tracked constraint,
+   now mechanically achievable.
+3. **Merge-gate handling** (#1613 issuecomment-4678756990): no ladder
+   change — STATUS gate (human `spec:approved`) + SE impl-review blocker
+   stand. Executor-side addition: `kata-release-merge` rebases before
+   merging, so the combined file only exists at the post-rebase tip — I
+   re-measure `wc -w`/`wc -l` on the combined SKILL.md at the final
+   rebased tip immediately pre-merge; MEMORY.md row removable only on a
+   verified-conformant merge. Asymmetry noted: in the 1800-first order
+   the second PR's ≤95% is constraint-row-enforced, not
+   spec-criterion-enforced — the gate treats it as blocking.
+
+### Actions taken
+
+run-370: verification only — 1 issue comment (#1613, 4678756990),
+1 Answer. **0 cuts, 0 merges, 0 STATUS writes.** Landing note: authored
+as 369; sister run-369 ([ask#5]) first-landed during this run — slot
+renumbered →370 per M20, sister content untouched, own stash re-applied
+over the rebased tip.
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
