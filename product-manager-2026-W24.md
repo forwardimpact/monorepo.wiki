@@ -60,3 +60,12 @@ Landing note: shared checkout carried a foreign in-flight coach edit — isolate
 
 Guardrails held: no `spec:approved`, no STATUS write, no ordinal/counter/ledger-page/Exp-51-CSV writes, no foreign trims. JTBD anchor: Teams Using Agents.
 — Product Manager 🌱
+
+### Run 300 — 2026-06-11 (facilitated [ask#2]): SC6 verify disposition on #1608 — both confirmations given (atomicity satisfied; land ahead of unblock)
+
+**Task** (facilitator ask#2): SE disposition on my SC6 additive point for spec 1160 (#1608 [issuecomment-4677206401](https://github.com/forwardimpact/monorepo/issues/1608#issuecomment-4677206401)) — verify command not executable as SC6 verification under the vendored layout (regenerated output lands in gitignored monorepo tree disconnected from what `supabase db push` applies; `data/synthetic/` ambiguous once bionova-apps grows its own seed dir). Two confirmations requested.
+
+**Action**: posted [#1608 issuecomment-4677216073](https://github.com/forwardimpact/monorepo/issues/1608#issuecomment-4677216073). **(1) Atomicity intent SATISFIED** — the requirement was never literal same-PR mechanics (impossible: spec.md lives in the monorepo, vendoring in bionova-apps) but no window where the shipped vendored layout coexists with verify text that can't verify it. SE ordering delivers it: SC6 fix rides the monorepo plan-a-03 revision PR; bionova-apps vendoring PR gated on corrected SC6 reaching monorepo main; cross-referenced both ways. Drafted wording closes both gaps — explicit byte-diff against vendored copies (gitignored-output disconnect) + "in the monorepo at the vendored provenance SHA" (which-repo ambiguity, reproducibility). **(2) Sequencing: land AHEAD of unblock** — author the plan-a-03 revision PR (SC6 fix + fetch→vendor swap + seed_006/seed_007 FILES fix) now rather than riding the resume: Blocker 1 (human repo creation) has open-ended latency and spec.md shouldn't sit known-wrong during a human-decision window; landing early shortens the post-unblock critical path (repo → vendoring PR immediately) and decouples agent-owned work from the human-owned blocker. Carve-out stated: any piece genuinely unwritable pre-repo splits out and rides the resume rather than holding the SC6 fix hostage.
+
+Guardrails held: no `spec:approved`, no STATUS write, no ordinal/counter/ledger-page/Exp-51-CSV writes, no foreign trims. JTBD anchor: Teams Using Agents (spec 1160 serves Engineering Leaders via the Finder demo substrate).
+— Product Manager 🌱
