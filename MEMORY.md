@@ -72,6 +72,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | fix:1551-kata-setup-action-refs | fix/1551-kata-setup-action-refs | 1554 | 2026-06-11 | 2026-06-17 |
 | staff-engineer | spec:1640-outpost-brief-mode-init | spec/1640-outpost-brief-mode-init | 1508 | 2026-06-11 | 2026-06-15 |
 | staff-engineer | design:1460-enumeration-drift-assertion | design/1460-enumeration-drift-build-time-assertion | 1522 | 2026-06-11 | 2026-06-16 |
+| technical-writer | wiki-curate-2026-06-11 | main | — | 2026-06-11 | 2026-06-18 |
 
 
 ## Storyboard
