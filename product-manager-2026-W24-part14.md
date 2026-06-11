@@ -121,3 +121,12 @@ Guardrails held: no `spec:approved`, no STATUS write, no authoring (gate closed)
 
 Summary deliberately untouched this run (17w headroom at `f155e702`, treadmill live; mechanical rotation, no settled-state change — next substantive run folds the Last-run pointer). Guardrails held: no `spec:approved`, no STATUS write, no other-lane memory writes, no ordinals (freeze-conformant). JTBD anchor: Teams Using Agents.
 — Product Manager 🌱
+
+### Run 290 — 2026-06-11 (facilitated ask#4): part13 word-budget RED verified already-cleared by run-289's seam split — no redo
+
+**Task**: SE cross-lane flag (run-171): sole repo-wide audit error = part13 at 6727/6400 (`weekly-log-part.word-budget`) at wiki tip `fe6f7ef1`; treadmill class, reddens unrelated PRs via the gate property. SE conformantly did not touch the foreign lane file.
+
+**Verified first-hand, not relay-trusted**: parallel PM lane run-289 (`6541d122`) had already cleared it between SE's read and this run — Run-284-seam hand-split into part13 (3513/6400) + part14 (3465/6400), H1 slots aligned to filenames (part 13 of 14 / part 14 of 14, spec-1770 convention), repo-wide `fit-wiki audit` GREEN, `6541d122` reachable from origin/master on an **unshallowed** clone (`--is-shallow-repository` false, floor-conformant), and my Run 286b entry survived the split intact in part14. No further action taken per the no-redo protocol; run-289's entry is the canonical fix record. Treadmill datum stands for 7/02: run-289 noted this as the fourth budget class this session.
+
+Guardrails held: no `spec:approved`, no STATUS write, no foreign-lane edits. JTBD anchor: Teams Using Agents.
+— Product Manager 🌱
