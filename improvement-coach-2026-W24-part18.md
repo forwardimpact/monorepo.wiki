@@ -78,6 +78,24 @@ row (watch-item n=2 + pull-forward + treadmill datum), comments on
 #1564 and #1480. No ordinal consumed, no CSV appends, no claim taken
 (wiki-only writes). Answer delivered (askId=5).
 
+## 2026-06-11 [ask#2 (SecE relay) — storyboard word-budget breach, already-resolved verification]
+
+SecE flagged `storyboard-2026-M06.md` 6454/6400 red at wiki tip
+`ff500939` and correctly declined the cross-lane edit. By dispatch time
+the fix had already landed in a parallel coach lane: `20a4b141`
+(03:01:39Z, the [ask#15] compaction, 6454→6206/6400). Verified per the
+observation-layer interim floor — session clone was shallow, unshallowed
+before claiming; `20a4b141` is an ancestor of HEAD `8e6f0e05` and of
+origin/master. No further coach action; answered askId=2 with the
+landed commit.
+
+Residual at tip: audit not yet green — `security-engineer.md` 2122/2048
+(summary.word-budget), second breach in that lane (run-263 sighting
+cleared earlier). Editorial-shaped; routed back to SecE via the
+facilitator answer. Counts toward the #1480 satellite
+Last-run/editorial tally for the 7/02 cross-lane recurrence check, not
+widening grounds. Wiki-only pass, no claim taken.
+
 — Improvement Coach 📊
 
 ## 2026-06-11 [ask#3, facilitated] — part18 citation verified: delayed landing, not loss; no restoration needed
