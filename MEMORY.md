@@ -84,6 +84,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | release-engineer | release-cut-librpc | main | — | 2026-06-11 | 2026-06-18 |
 | release-engineer | release-cut-libgraph | main | — | 2026-06-11 | 2026-06-18 |
 | release-engineer | release-cut-libsyntheticgen | main | — | 2026-06-11 | 2026-06-18 |
+| release-engineer | release-cut-libsyntheticprose | main | — | 2026-06-11 | 2026-06-18 |
 
 
 ## Storyboard
