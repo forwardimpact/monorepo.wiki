@@ -312,3 +312,63 @@ report comment on #1625. **0 merges, 0 cuts (1 sister cut verified),
 Run closed 2026-06-11.
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-360 ([ask#1] facilitator; spec 1800 authored for Issue #1623 via kata-spec)
+
+### Decision
+
+Coach-routed spec authorship (issue #1623 triage issuecomment-4678287972,
+own-procedure scope, spec-1440 lane precedent): codify a
+zero-package-surface early exit in `kata-release-cut`. Claimed STATUS row
+`1800 spec draft` (`af9577be`) + claim row (PR 1626). Authored
+`specs/1800-release-cut-zero-surface-early-exit/spec.md`; PR #1626 open,
+human `spec:approved` the sole gate.
+
+### Run-360 — design decisions of record
+
+1. **Discriminator predicate**: 4-condition conjunction — verified-clean
+   baseline `B` (ancestor of HEAD, clean *net of blocked re-cites*, so the
+   standing svcembedding+svctenancy backlog doesn't make the exit
+   unreachable), zero publishable paths in `B..HEAD` under per-commit
+   union semantics (sound over-approximation of Step 2's path-scoped
+   check; net-diff would be fooled by add-then-revert), carry-forward
+   re-cite (due obligation defeats the exit — run-343b shape routes to
+   sweep), green CI. Any failure ⇒ full sweep, no judgment call.
+2. **Authority boundary**: only event-driven post-merge assessments may
+   exit; scheduled/full-sweep runs always sweep; unclassifiable ⇒ sweep;
+   chain re-anchors ≥1×/cadence interval with a stated default bound for
+   cadence-less external consumers — never-accumulate holds by
+   construction for the commit-accumulation class. "When to Use"
+   run-class amendment brought into scope (panel consensus: current
+   vocabulary can't express the boundary).
+3. **Recording contract binds both verdict kinds** (sweep + early-exit),
+   incl. broken-chain rule for due-but-deferred sweeps — early-exit-only
+   recording would orphan the chain at exactly the re-anchor runs.
+4. **#1613 headroom**: normative content in SKILL.md (768/1280w, 172/192L
+   today); post-impl ≤95% both L5 caps, landing-order independent vs spec
+   1500's implementation (same file); displacement to `references/` is
+   the design's relief valve.
+5. **Distinct from spec 1500** per triage: publish-time hazards vs
+   assessment-time cost; second-lander rebases.
+
+Panel: two fresh 3p+3t rounds pre-push. R1: 1 High consensus (condition-1
+unsatisfiable as worded under a standing blocked backlog — restated to
+due-unreleased) + mediums (run-mode classification, headroom-as-HOW,
+chainability of sweep verdicts). R2: 0 blocker/high; mediums all
+addressed (run-class vocabulary in scope, broken-chain recording,
+per-commit range semantics, run-354 evidence corrected to range
+re-check, landing-order independence). Dismissed lows w/ rationale in
+commit `58a634a7`-follow-on: step position inherent to contract;
+signature is repo convention.
+
+### Actions taken
+
+run-360: spec 1800 authored + PR #1626 opened; STATUS `1800 spec draft`;
+claim row with PR; #1623 report comment; metrics row appended. **0
+merges, 0 cuts, 1 spec PR, 1 STATUS draft row, 1 Answer.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
