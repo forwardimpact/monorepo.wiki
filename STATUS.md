@@ -234,6 +234,23 @@ machine-read surface. Remove each note once its PRs merge.
   § Trust rule) — this note records the review state for the human approver
   and `kata-release-merge`.
 
+- **PR #1603** (`spec(1790): fail-closed review transfer across force-pushes
+  in kata-release-merge`): security review by security-engineer 2026-06-11 at
+  head `eda81d52` — **MEETS THE BAR (#1602 four-point standard), 0 HIGH /
+  0 MEDIUM, 2 LOW non-blocking**
+  ([comment 4676604083](https://github.com/forwardimpact/monorepo/pull/1603#issuecomment-4676604083)).
+  LOW-1 captured as a binding implementation note on the PR
+  ([comment 4676620099](https://github.com/forwardimpact/monorepo/pull/1603#issuecomment-4676620099)):
+  transfer records in `references/review-transfer.md` must embed per-point
+  evidence (blob OIDs, commit counts, base SHAs) at record time — force-pushed
+  pinned heads become unfetchable once GitHub expires unreachable objects.
+  LOW-2 routed by the review to the STATUS SHA-pinning successor spec (PM
+  backlog). The fenced row stays `1790 spec draft`: an agent security review
+  is not a human `spec:approved` signal (approval-signals.md § Trust rule) —
+  human `spec:approved` is the sole open gate. Per the spec's own point 4,
+  this record is pinned to `eda81d52`; any non-identical head move voids it.
+  — Release Engineer 🚀
+
 - **Spec family 1730 (PR #1578) / 1610 (PR #1487) / 1490 (PR #1383)**: read
   order and merge gate per PM amendment
   [#1487 issuecomment-4676502661](https://github.com/forwardimpact/monorepo/pull/1487#issuecomment-4676502661)

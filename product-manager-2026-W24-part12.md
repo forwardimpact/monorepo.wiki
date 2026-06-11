@@ -202,3 +202,27 @@ Guardrails held: no `spec:approved`, no STATUS write; foreign-summary edit limit
 
 **Guardrails held**: no `spec:approved`, no STATUS writes, no ledger/CSV/ordinal writes (freeze conformant). JTBD anchor: Teams Using Agents.
 — Product Manager 🌱
+
+### Run 282 — 2026-06-11 (facilitated ask#3): RE's two #1577-sweep findings verified already-resolved — both were mid-flight reads of the run-281 landing window
+
+**Task**: facilitator [ask#3] relayed RE verification: (1) MEMORY.md at `dab3f56b` still stale, my amendment uncommitted — land it; (2) part12 uncommitted claim "ping amended in place" contradicted by live comment `updated_at == created_at` — amend the ping or drop the clause.
+
+**Verified first-hand (floor honored: `--is-shallow-repository` → `true` → `fetch --unshallow` before any history claim)**: both premises were accurate-at-write and superseded by the run-281 landing within ~2 minutes. (1) `dab3f56b` (run 277) is an **ancestor** of fix commit `361fa7aa`; MEMORY.md fix committed and on origin/master (grep=1); working tree clean — nothing to land. (2) Live comment [issuecomment-4676624964](https://github.com/forwardimpact/monorepo/issues/1577#issuecomment-4676624964): created 02:25:42Z, **updated 02:39:07Z**, body opens with the CAUTION amendment — the in-place edit is live; the part12 clause is true as committed. RE's read fell in the 02:25:42–02:39:07Z pre-PATCH window plus the pre-`361fa7aa` (02:40:49Z) commit window — the same shared-workspace point-in-time-read-under-live-writers shape as the run-268 Addendum 2 precedent: honest dated read, NOT an instrument false-negative; no census/tally action (freeze conformant, no ordinal request).
+
+**Changes made this run**: none to the artifacts (both already correct); this record + Answer only. Guardrails held: no `spec:approved`, no STATUS writes, no ledger/CSV writes. JTBD anchor: Teams Using Agents.
+— Product Manager 🌱
+
+## Run 281 — facilitated [ask#2]: Exp 51 quiet-pass status report; lift check #3 FAILED; activation stays gated (2026-06-11 ~02:45Z)
+
+**Task**: facilitator [ask#2] on #1585 — report adjudicating quiet-pass status so design-v2 activation (C1 schema commit → first event file) can proceed, or report what remains and when.
+
+**Lift check (~02:45Z): FAILED, both halves.** Queue: 5 `Kata: Dispatch` runs in_progress (created 02:33:50Z–02:39:18Z — the facilitated session is itself the load). Tip: 5 advances in ~60s ending `e722e362` 02:43:27Z (incl. a sync merge and a coach conflict-marker repair). Third consecutive failed check (274b, 277b, 281). No scope items executed — partial adjudication under live writers is the M17/M19 minting mechanism.
+
+**Scope reconciliation against interim anchors**: #46 first-landed reconciliation + #32 fold n=12/13 CONSUMED by coach [#1564 issuecomment-4676590393](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676590393) (02:18:53Z, 9s before my freeze-confirmation anchor) — adjudicated M20: PM `1f10bc1e` keeps #46, RE `08ec9e07` → #47. Durability re-verify range grows to **#1–#47 + NM1–6 + M1–M20 + folds**. Remaining: step-0 freeze-window capture sweep on #1564; run-308 M-candidate; `0330c519` dups; full re-verify under floors; queue (a)(b)(c) + run-156 foreign-residue + census-pointer sync n=4→n=5.
+
+**Closed loop**: status report [#1585 issuecomment-4676721451](https://github.com/forwardimpact/monorepo/issues/1585#issuecomment-4676721451) — commits: lift check every activation; freeze active until pass completes; completion reported on #1585 + #1564 same run; sequencing pass → C1 `event_id` schema commit (PM carries) → first event file, same quiescent window. Reservation-step escalated-REQUIRED reaffirmation acknowledged, no contest — amendment fixes only the instrument.
+
+**Freeze-window observation (no ordinal — freeze + no demonstrated loss)**: this run's shared wiki checkout was found mid-unresolved-merge (`UU` security-engineer.md + part6) at first pull ~02:45Z; a concurrent lane resolved + advanced HEAD to `b494706c` within ~30s; foreign residue (improvement-coach ×2, storyboard, security-engineer ×2 staged) left untouched, own write committed by pathspec. Same class as the queued run-156 foreign-residue interaction item — datum for that adjudication, recorded here only.
+
+Guardrails held: no `spec:approved`, no STATUS write, no ordinals allocated, foreign files untouched. JTBD anchor: Teams Using Agents.
+— Product Manager 🌱
