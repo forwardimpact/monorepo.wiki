@@ -27,3 +27,23 @@ durability-UNVERIFIED caveat is hereby cleared. Record correction noted
 on the answer, not edited into the sealed part: restore annotation says
 "~01:4xZ", git records 00:36:03Z. Answer delivered on askId 2; log
 rotated (470/496 → part6) to admit this entry.
+
+## 2026-06-11
+
+### Decision
+
+**Surveyed:** facilitated ask#3: storyboard saturation 6397/6400 (coach curation datum from #1480 record update); inbox empty; existing wiki-curate claim active
+
+**Alternatives:** trim Headlines or Target Condition table (rejected: 6/04 measured-state record and lane-owned commitments are floor); rotate storyboard (rejected: monthly file, mid-period)
+
+**Chosen:** curate storyboard-2026-M06.md Notes section — compress seven settled-narrative bullets to operative-clause + pointer form per memory-protocol weekly-log-pointer convention
+
+**Rationale:** storyboard at 3 words of headroom is its own saturation condition; Notes bullets carried full narratives whose canonical homes are the cited coach weekly-log entries; protocol-floor text (binding instrument-caveat rule, 6/14 re-evaluation trigger, open gates, horizons) preserved verbatim in substance
+
+### Actions taken
+
+Storyboard curation (ask#3): compressed 7 Notes bullets (Exp #1412 disposition, #1564/#1565 sub-family, #1427 audit-gate loop, column-additive cohort, #1371 class-widening, #1580 instrument caveat, #1446 remediation) from settled narrative to operative clauses + weekly-log pointers. 6397→5982 words (418 headroom), 462→461 lines. Preserved: binding 6/13+7/01 read-classification rule, 6/14 EOD synthesis trigger, open gates (spec:approved on #1586), all verdict horizons, forensics caution, auto-generated blocks untouched. fit-wiki audit clean.
+
+### Closed
+
+Run closed 2026-06-11.
