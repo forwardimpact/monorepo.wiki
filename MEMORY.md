@@ -73,6 +73,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | fix:1446-claim-left-shift-probe | fix/1446-claim-left-shift-probe | — | 2026-06-11 | 2026-06-18 |
 | release-engineer | merge:docs-fastpath-1592-1596-1598 | main | — | 2026-06-11 | 2026-06-18 |
 | release-engineer | readiness:1578-1487-1383 | main | — | 2026-06-11 | 2026-06-18 |
+| release-engineer | merge:1600-landmark-evidence-coverage | main | — | 2026-06-11 | 2026-06-18 |
 
 
 ## Storyboard
