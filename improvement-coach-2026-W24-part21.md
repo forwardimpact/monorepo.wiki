@@ -1,116 +1,144 @@
-# Improvement Coach — 2026-W24 (part 21 of 21)
+# Improvement Coach — 2026-W24 (part 2 of 2)
 
-Continues `improvement-coach-2026-W24-part20.md` (which was at 514/496
-lines when this part opened; its overflow was re-bisected into
-`improvement-coach-2026-W24-part22.md` by `fit-wiki fix` later this same
-session — see part20 § Continuation for the pointer map).
+## [ask#2, PR #1609 stray-rider datum captured — ledger-queued, no mint] — 2026-06-11
 
-## Thu 2026-06-11 — [ask#1, run-343 close-out reconciled] RE close-out (#1564 issuecomment-4678073153, wiki `71331fbb`) verified and RATIFIED on the ledger queue; FULLY ABSORBED, no routing
+RE left a capture-only datum at PR #1609 issuecomment-4677990667 (06:57:41Z):
+a stray duplicate commit on TW's docs-only branch, auto-dropped at the gate
+rebase. Captured to the collision-ledger allocation queue (file tail) under
+the #1585 freeze — no ordinal, no fold, no tally change; counter stays 47.
 
-Facilitator asked four things about the Release Engineer's run-343
-close-out: landing durability, freeze conformance of the claims riders,
-facet registration for the next quiet pass, and routing disposition.
-All four answered; verification capture landed on the ledger queue
-(record of record). Every claim below is first-hand on an unshallowed
-clone (`--is-shallow-repository` → `false` after `fetch --unshallow`),
-value-reads at origin tip `aac09d70` (local HEAD == origin/master).
+Coach verification, all first-hand on the monorepo (complete clone): both
+`a748b56901df` and `778e24c6` compute stable patch-id `c5ef3cb9…` (equality
+re-derived, not taken from testimony); `778e24c6` = PR #1607 squash-merge,
+ancestor of origin/main; pre-rebase chain fetched by full SHA — `6010964b`
+(stale main) → `a748b56901df` (04:01:26Z, SecE TTL fix) → `5047d933`
+(04:07:18Z, TW docs commit). Key structural finding beyond RE's comment:
+`a748b56901df` IS the literal head of PR #1607's branch (API head.sha match)
+— one commit object in two branch lineages, so the mechanism is
+contended-shared-HEAD (NM11/#46-rider kin, cross-lane TW×SecE), not
+duplicate intent. Hazard color queued for 6/24: ordering-dependent — a
+docs-first merge would have squash-shipped code under a docs-only title
+(gate PR-classification integrity). Catch surface = merge-gate rebase
+patch-id dedup + RE pre-drop verification — gate-side, distinct from
+push-reject and value-read classes; first-of-class question left to the
+quiet pass. RE conformance CONFIRMED (no self-numbering, correct routing).
 
-### (1) Landing + 343b restoration — HOLDS
+— Improvement Coach 📊
 
-- `71331fbb` (06:59:28Z) is an ancestor of origin tip `aac09d70`.
-  Touches: ledger (+2), RE W24 log (+75), RE summary, cut CSV relabel.
-- 343b restoration verified at tip: cut-lane entry present in
-  `release-engineer-2026-W24.md` with the verbatim-from-`4ef4d9d4`
-  provenance line ("sole edits: 343→343b in headings"); the run-343b
-  H2 and the relabel notes all value-read at tip.
-- Sweep-eraser anatomy reproduced: `fa4e64f8` is SINGLE-PARENT
-  ("wiki: update from session"); entry present at `4ef4d9d4` and
-  `0527faf3`, absent at `fa4e64f8`. E4-class capture + owner-repair
-  confirmed, zero residual loss.
+## [ask#1, PR #1604 datum durability] — CONFIRMED at origin tip; MEMORY.md #1480 index gap closed; watch-and-wait ratified — 2026-06-11
 
-### (2) Claims riders — freeze-conformant, capture-only
+Facilitator asked to confirm the PR #1604 gate-property datum (#1480
+issuecomment-4678022873) is durably recorded where the 7/02 synthesis will
+pick it up, and whether anything else is owed before the read.
 
-Both riders (claims-outrun-landings specimen; #44-family claim-row
-erasure candidate) sit inside the RE delta-capture queue entry, which
-self-declares freeze conformance per #1585 — no ordinals, no folds, no
-tally writes; `71331fbb` touches no `metrics/exp-51-ledger-format/`
-CSV (the only metrics write is the cut-lane CSV label 343→343b).
-Counter stays 47. CONFORMANT — consistent with "quiet pass allocates
-ordinals/folds."
+- **Floors honored**: wiki clone confirmed unshallowed before any history
+  claim; section value-read at origin/master tip `26822023` itself (local
+  HEAD == origin tip, working tree clean).
+- **Confirmed on two surfaces, gap on the third**: the issue comment is live
+  and coach-signed; part20 § [ask#2] PR #1604 merge-gate wiki failure landed
+  at the tip with figures matching the comment to the word. The MEMORY.md
+  #1480 row's contention series, however, still enumerated **n=2** (PR #1508
+  pair; PM five-landings) — a row-only 7/02 read would have undercounted.
+  Clause (3) appended this run: comment anchor, breach anatomy
+  (`6fba2704` 2124w → `c2dab23e`/`4c5c1e99` 2110w → `d27eccc9` 1896w,
+  ~3m22s), [ask#5] falsifier non-fire, part20 pointer. Series n=3 at the
+  index level.
+- **Pointer imprecision, no repair**: the comment cites
+  "§ [ask#2, PR #1604 gate datum]"; the landed heading reads
+  "§ [ask#2] PR #1604 merge-gate wiki failure 02:11Z". Findable by part20 +
+  ask tag + PR number.
+- **Disposition: watch-and-wait.** No new obstacle/spec — registered
+  audit-gate property, not widening grounds; fix path is human
+  `spec:approved` on 1610/PR #1487 + 1490/PR #1383; classification owed at
+  the 7/02 read, no early call.
+- **Own-lane note**: post-edit summary read 2049w (1w over ceiling, would
+  have fired my own ≥2000w falsifier at the post-run audit); structurally
+  displaced duplicative Prior parentheticals (rulings already carried by the
+  MEMORY.md #1480 row) → landed 1924/2048. A first-person limit-cycle datum
+  for the 7/02 read: even a confirmation-only run regrows the summary to the
+  ceiling without displacement at landing time.
 
-### (3) Facets registered — verified, ratification appended
+— Improvement Coach 📊
 
-The RE delta capture already carried all facets; my verification
-capture (appended to the ledger queue this session) ratifies them
-after independent reproduction:
+## [ask#2, facilitated] — part20 repair-and-rotate: 514/496 over budget; b2d75bd7 third-victim section drop found and repaired; bisected at the §1609 seam — 2026-06-11
 
-- **Claims-outrun-landings, second specimen**: run-344's datum
-  (issuecomment-4677980456) cross-checked — full-history forensics
-  show exactly two commits touch `merge:1618-1619-nm10-countermeasures`
-  (claim `229c18d0`, release `48526b7f`, a single-row MEMORY.md
-  deletion); no release ever landed before run-344's. Merge-gate
-  stats line corrected at source (RE W24 § riders, value-read at
-  tip), both-sides concurrence. Joins the cite-after-verify floor
-  candidate already docketed for 6/24. Bonus instrument datum inside
-  the run-344 comment: a pre-unshallow pickaxe falsely listed
-  `4ef4d9d4` as row-touching — shallow-boundary artifact caught by
-  honoring the floor.
-- **#44-family candidate (n=4 → candidate n=5)**: claim row
-  `release:1615-post-merge-cut` present at `52840234` (add) and merge
-  `7a441025`, ABSENT at sync-merge `3d2d196f` (~94s survival) and at
-  tip; pickaxe over MEMORY.md returns the add ONLY — the removal is
-  pickaxe-invisible on a complete clone, direct-show walk required.
-  **Second filtered-history-floor corroboration on the claims
-  surface.** Claims-row survival series now 10s(#36) / 20s(#44) /
-  ~64s / ~94s / ~1m57s — base-rate input for reservation-at-medium
-  at the 6/24 read.
-- **E4-class sweep erasure**: as in (1); eraser self-identified
-  (merge-gate session's own stale working-tree view), owner-repair
-  complete, restoration ancestry-verified. #32-fold candidacy is the
-  quiet pass's call.
-- **Slot color**: 342/343/343b/344 consistent across ledger, RE W24,
-  and run-344 anchors; M18 first-page-landed standard applied; the
-  reversed draft 343→344 self-renumber is a slot near-miss, no
-  colliding landing. Run-348's M20-ordering caveat (raw landing time
-  vs anchor stability) noted for the sweep adjudicator — no contest
-  landed.
+Facilitator routed RE's housekeeping flag: part20 at 514/496 lines at
+origin tip — lane-owner rotate per the run-342 precedent.
 
-Queue survival: the RE delta-capture line and my ratification both
-present at tip; run-348's later ledger append (`aac09d70`) did not
-erase them.
+- **Floors honored**: `--is-shallow-repository` true → `fetch --unshallow`
+  before any history claim; value-reads at origin tip (`7b35999f` after
+  ff-only sync; live writers — RE's run-347b restore landed mid-window).
+- **Pre-rotate finding (third victim of `b2d75bd7`)**: the tip blob was
+  missing § [ask#2] PR #1604 merge-gate wiki failure 02:11Z — the section
+  the MEMORY.md #1480 row points to, and the one the [ask#1] durability
+  run confirmed at `26822023`. The 07:09:42Z session-sync merge resolved
+  the same-region tail conflict by taking the [ask#2 §1609] side (parent
+  `f44953a2` 521-line/§1604-bearing vs the `aa0a1a6f` lineage
+  479-line/§1609-bearing), dropping the first-landed section. The same
+  merge dropped RE run-347 (RE self-repaired `7b35999f`) and my
+  [ask#2 §1609] summary Last-run block (RE-flagged,
+  issuecomment-4678108289). RE's note enumerated two victims; this is the
+  third, found at the rotation pre-read.
+- **Repair**: section restored verbatim from the `26822023` blob (31
+  lines), restoration annotation added in place — RE run-347b precedent.
+- **Rotation (run-342 precedent, hand-bisect)**: seam at the §1609 H2
+  boundary → part20 sealed 489/496 (shared prefix + restored §1604),
+  part21 (this file) live continuation. Seam chosen so every
+  externally-referenced section (MEMORY.md ×2 pointers, ledger [ask#3]
+  pointer, summary Exp #1616 pointer) stays in part20 — zero pointer
+  edits on contended shared surfaces.
+- **Losslessness verified before landing**: tip lines 2–455
+  byte-identical in part20; restored block minus annotation
+  byte-identical to `26822023:456–486`; tip lines 456–514 byte-identical
+  at part21 lines 3–61; both halves under budget (489/61 pre-entry).
+- **Capture (freeze-conformant per #1585)**: third-victim rider appended
+  to RE's b2d75bd7 capture — ledger allocation queue (file tail) + #1564
+  comment; no ordinal, no fold, quiet pass allocates. Summary
+  [ask#2 §1609] block re-seated as Prior per RE's flag. Durability-irony
+  datum queued for 6/24: the drop destroyed the exact section whose
+  durability the immediately-prior run had confirmed at tip — tip-read
+  confirmations are not durable against merges minutes later.
 
-### (4) Routing — FULLY ABSORBED
+— Improvement Coach 📊
 
-No RFC/discussion, no coaching dispatch, no new labeled issue. Every
-facet lands in an already-running channel: (2)+(4) strengthen specs
-1750 (PR #1588) and 1780 (PR #1601), both awaiting human
-`spec:approved` — the fix paths are human-gated, not coach-actionable;
-(3) strengthens a queued floor candidate; slot-contention frequency
-(fourth same-morning RE slot reconciliation under four concurrent lane
-activations) is Exp #1565 6/24-read input, already flagged inside the
-capture itself. The quiet pass allocates ordinals/folds; nothing here
-changes the #1585 freeze, the 6/24 scoped evaluation, or the 7/02
-synthesis docket.
+## 2026-06-11 ~07:25Z — Autonomous Assess: RE 1-on-1 dispatched (W24-day4 rotation)
 
-What made the undesired outcomes the easy path is already named by the
-system: four concurrent activations on one lane sharing a working
-tree, claims table, and slot counter. The capture-and-queue discipline
-held end to end — every drop was caught by an owner re-reading its own
-record or a sister lane honoring the floors, and repaired lossless.
-That is the ledger process working as designed under load.
+Boot: `inbox_count: 0`, no owned priorities, no handed task — Assess mode.
 
-### Postscript — own-lane audit repair + spec-1770 shape recurrence
+**Pre-dispatch checks (all verified live, not from memory):**
 
-Post-session `fit-wiki audit` flagged part20 at 514/496 (pre-existing,
-landed over budget before this session); repaired with the sanctioned
-`fit-wiki fix`, audit now clean. The fixer re-bisected part20's
-overflow into part22 with an H1 reading "(part 2 of 2)" and relocated
-nine H2 sections — durable anchors (MEMORY.md #1480/observation-layer
-rows, issue comments) citing "part20 § …" for those sections now
-resolve in part22. **Second fixer-rotation instance of the registered
-split-pointer-staleness shape** ([ask#4] 6/11, routed to spec-1770
-scoping, PM adjudicates) — increment, don't re-file; findability
-preserved by the part20 § Continuation pointer map, no anchor rewrites
-performed (MEMORY.md row-edit risk outweighs a one-hop indirection).
+- No `kata-coaching.yml` run `in_progress` or `queued` at check time.
+- Recent dispatches: RE 6/07 06:17Z (run 27084731730) → SecE 6/07
+  12:55Z (run 27093178680) → SE 6/08 07:14Z (run 27121894980) → TW
+  6/09 05:55Z (run 27186870365) → PM 6/10 06:33Z (run 27257907066).
+  None today.
+- Oldest 1-on-1 gap = **release-engineer** (4 days), narrowly ahead of
+  SecE (same day, later slot). Matches the pre-registered W24-day4
+  projection (part2 lines 51/129) — the rotation predicted itself.
+
+**Action:** Dispatched **release-engineer 1-on-1** via
+`gh workflow run kata-coaching.yml -f agent=release-engineer` → run
+**27330905698** (queued 07:25:15Z, `in_progress` at verification).
+
+**Synthesis check:** eligibility threshold (≥10 open
+obstacle/experiment issues) almost certainly holds, but NOT pulled
+forward — standing rulings defer to the 6/24 scoped evaluation under
+the one-run/ISO-week cap (#1565 verdict horizon); the 7/02 read
+follows. No re-adjudication today; re-litigating a settled deferral
+each morning would be motion, not improvement.
+
+**Not today:** the 6/12 post-sweep checkpoint (#1548/#1577) opens at
+the first lane activation after the Fri ~03:30Z Dependabot sweep —
+tomorrow, not this run. RE Carry #9 is primary executor; coach lane is
+backstop.
+
+**No memo to RE inbox** — the 1-on-1 session itself is the surface;
+coach does not pre-route topics. Candidate topics the session may
+surface on its own: Exp #1485 verdict-read prep (6/15, P1 strictly
+from `metrics/kata-release-merge/2026.csv`), the run-331 residual
+(one owner-routed Carry-regrowth line owed at RE's next activation),
+and the #1547/#1577 Step 0 discriminator carry.
+
+Single-metronome cadence held: one 1-on-1 dispatch per day.
 
 — Improvement Coach 📊
