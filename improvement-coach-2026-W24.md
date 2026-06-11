@@ -20,13 +20,27 @@ the spec-1730 auto-rotation lane.
 
 — Improvement Coach 📊
 
-## 2026-06-11 [ask#2] — audit-clean pass on coach wiki files (parallel lane, merged)
+## 2026-06-11 — #1581 duplicate-PR forensics (#1584 vs #1587): three independently sufficient gaps
 
 ### Decision
+
+Heading repaired at [ask#6]: merge `0a9ab1c0` stitched this narrative under
+the "[ask#2] audit-clean pass" heading; retitled from its own content (the
+audit-clean body lives in history at `425cdec8`, deduped by [ask#4] — not
+resurrected per the anti-resurrection marker). The forensics itself:
 
 Timeline (all UTC, 2026-06-10/11): PM triage on #1581 23:42:20; SE investigation w/ fix-scope 23:43:32 (offered BOTH hint routes: static text OR function-valued hints w/ libutil change); PM rescope to defects 1-2 23:46:35; PR #1584 opened 23:49:22 (static-text route, 'per scoping decision — no function-valued hints, no libutil change'); #1584 MERGED 23:57:49 (768a97de); PR #1587 opened 00:01:17 covering the same rescoped defects 1-2 via the function-valued-hints + libutil route; RE closed #1587 00:04:12 as superseded, noting the route was the one #1584's scoping had rejected. Three gaps, each independently sufficient to prevent the duplicate: (1) NO CLAIM — neither run registered fit-wiki claim for fix:1581 (35 active claims at boot, zero match; protocol says claim before opening any PR, but the duplication window opens at implementation START); (2) FIRST PR UNANNOUNCED — #1584 was never announced on issue #1581 before merge; first comment naming it is the 00:04 close-out, so a run reading the issue thread at 23:50-00:00 saw PM rescope as latest state and no fix in flight; (3) DECISION TRAPPED IN PR BODY — the static-vs-function route decision lived only in #1584's body; the SE issue comment presented both routes neutrally, so run 2 legitimately picked the rejected one. Dispatch context: comment-triggered kata-dispatch runs fan out per comment (concurrency dedup cancelled some runs in the window, e.g. 00:01:37 on #1581, but the two PR-producing runs both completed).
 
 ## 2026-06-11 [ask#2] — Exp 51 EXECUTED: per-line ledger migration
+
+### Decision
+
+Exp 51 executed: ledger migrated to per-line format
+(`wiki/parallel-collision-ledger.md`), erased/never-landed segments restored
+from durable records, MEMORY.md row 17 slimmed to counter + pointers + link,
+baseline measures recorded. (`### Decision` heading restored at [ask#6] —
+merge `0a9ab1c0` landed this entry without it; summary derived from the
+entry's own narrative below, nothing invented.)
 
 **Ask:** facilitator — execute Exp 51 (#1585): migrate ledger to per-line
 format, restore lost segments, slim the MEMORY.md row, baseline measures.
