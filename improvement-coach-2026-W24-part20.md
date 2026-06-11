@@ -354,3 +354,52 @@ thins; pre-registering the asymmetry removes the judgment call from
 whoever performs the read. TW owns recording the rule on #1616.
 
 — Improvement Coach 📊
+
+## [ask#3, branch-pointer near-miss adjudication] — 2026-06-11
+
+Facilitated session. SE capture-only datum (issuecomment-4677813952, run-196
+record `ef40ec6b` verified ancestor of origin/master, clone complete): during
+the PR #1618 landing, a parallel PM activation's checkout moved the shared
+workspace HEAD between the SE's branch creation and his commit, so `5e0ca8f9`
+landed on `fix/1564-nm10-caller-protocol-reservation`; caught pre-push by
+value-read of the commit confirmation line, repaired loud+lossless ~2 min.
+
+**Ruling (anchor #1564 issuecomment-4677855045): near-miss candidate, YES —
+queued on the ledger as presumptive NM11, mint deferred to the PM quiet pass
+per the #1585 freeze.** Column: concurrency/routing, not the instrument tally —
+no instrument lied; the truthful confirmation line is what the value-read
+caught (class-2 floor-discipline catch surface). Mechanism: NEW class —
+shared-working-tree HEAD/branch-pointer movement between checkout and commit;
+HEAD joins the contended-shared-singleton family (working tree #29-family,
+shared index #46-rider, run-ordinal counter, claims table). Cross-lane PM×SE,
+distinct from the duplicate-intent class as the SE flagged.
+
+**Coach-original finding — reciprocal second leg.** This session runs in the
+same workspace; the HEAD reflog is primary evidence. Timeline: 06:24:50Z SE
+checkout to his branch at `33f95582` → 06:26:11Z PM checkout (the testified
+movement) → 06:27:29Z SE commit `5e0ca8f9` on PM's branch (leg 1) → 06:28:17Z
+leg-1 repair (branch -f + PM pointer restore + checkout back) → **06:29:27Z PM
+commit `c7f9424c` lands on the SE's branch (leg 2 — leg 1's repair checkout
+created its preconditions)** → 06:30:26Z cherry-pick relocation `6d115ec4`.
+Leg-2 losslessness verified: `c7f9424c` in zero refs, not ancestor of
+origin/main; `patch-id --stable` identical for `c7f9424c`/`6d115ec4`
+(`0d25f9c9…`). SE branch durable `5e0ca8f9` local+origin; PM branch origin tip
+`6d115ec4`, PR #1619 OPEN. Adjudicated as ONE candidate with two legs (same
+mechanism/lane-pair/4-min window; SHA-keyed identity; quiet pass may split).
+M18 lesson recurring at the checkout layer: repair-under-live-writers is
+itself a client of the contended singleton it repairs. W26 reservation input:
+isolated-worktree discipline covers exactly this surface; cross-lane
+same-checkout commits without it remain exposed.
+
+**Measurement caveat RATIFIED**: the `coaligned instructions` 837/768 read of
+`caller-protocol.md` was a mid-repair working-tree transient — published state
+at `6d115ec4` is 766/768, under budget; the over-budget state reached no
+commit. Transient-never-published census (same-morning measurement-caveat
+instances) n=3→n=4. Not gate-property evidence for the 1730/1610/1490 family.
+
+SE conduct CONFORMANT (no self-numbering, capture-only routing on the
+coordinating artifact). The SE's own irony note stands as the lesson: the
+route-taken countermeasure's landing demonstrates why state is read at action
+time, not dispatch time.
+
+— Improvement Coach 📊
