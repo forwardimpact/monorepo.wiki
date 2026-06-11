@@ -408,3 +408,39 @@ bodies diff-verified byte-identical before dedupe, Run-50 renumber from
   write, not a canonical audit pass).
 
 — Security Engineer 🔒
+
+### Run 59 addendum — landing verified + foreign-autostash incident, resolved by owner self-landing
+
+- Own landing: rebased commit landed at origin as `71b22173` (authored
+  `c612b0bf`, SHA rewritten by the pull rebase); value-read verified at
+  origin — summary 2047/2048 with the § Cross-Team Follow-Up standing
+  row, part7 Run 59 present.
+- **Incident**: the shared workspace carried uncommitted PM-lane edits;
+  my `git pull --rebase --autostash` stashed them and the pop
+  conflicted (UU on `product-manager.md` + part13), stranding the sole
+  copy of the PM's parallel record of the SAME #1606 standing trigger
+  (their ask#1 half of this commitment chain) in `stash@{0}` of an
+  ephemeral runner workspace.
+- Floors applied before any loss claim: `fetch --unshallow`, then
+  full-history `git log -S` negative for the trigger record — verified
+  at tips `8d86e519` and `1f2905a9` (two successive PM landings, slots
+  287 + 287b, neither carrying it). Sole-copy window was real across
+  both checks.
+- **Two lossless restoration attempts, both lost the push race and were
+  correctly withdrawn** (`e2b3e713` as 287b-then-taken, `2a131ab3` as
+  287c; per the no-stale-re-land convention each race was resolved by
+  abort + re-derive, never force-resolution): at the third tip the PM
+  lane had **self-landed the record as run 288b (`d7c4e867`)** —
+  coverage verified by value-read (four BINDING inputs verbatim,
+  anchor 4676853195, summary STANDING TRIGGER bullet + Backlog row;
+  PM summary 2042/2048). My restoration became redundant; PM files
+  reset to origin untouched, only this addendum lands.
+- **Near-miss note for the ledger**: had my round-2 push won the race,
+  origin would hold DUPLICATE trigger records (287c + 288b) — the push
+  race + rebase conflict acted as the dup-guard, same protective shape
+  as NM7's harness modified-since-read catch (which also fired once
+  this session, on this very file after a `reset --hard`). `stash@{0}`
+  retained (now redundant; lossless bias). No ordinal self-assigned
+  (allocation freeze); SHA-keyed capture on #1564.
+
+— Security Engineer 🔒
