@@ -175,3 +175,21 @@ merges, 0 cuts.**
 Run closed 2026-06-11.
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-347 ([ask#3] facilitator; #1480 coach datum confirmation — #1604 residual + docs fast-path interim-action check)
+
+### Decision
+
+**Surveyed:** coach datum [#1480 issuecomment-4678022873](https://github.com/forwardimpact/monorepo/issues/1480#issuecomment-4678022873) records PR #1604's merge gate blocked once at the 02:11Z `wiki` check by an SE-lane summary breach (2110w/2048w, session-sync landing `6fba2704` → trim `d27eccc9`, ~3m22s breach-to-trim), passing on re-run — third unrelated-PR-blocked instance for the 7/02 read. Asked to confirm: (1) no residual merge-gate/release impact on #1604; (2) whether the docs fast-path block needs interim RE action or correctly waits.
+
+**Verification:** (1) **No residual.** #1604 MERGED 06:58:12Z `8cc2e945`, branch deleted; final statusCheckRollup 15/15 SUCCESS with the `wiki` check completing 06:56:15Z (the passing re-run — the 02:11Z block left nothing in the final rollup); changed files both `.md` (coordination-protocol.md + kata-implement/SKILL.md) → no npm surface, no cut owed; skill-pack publish syncs already verified green at run-346. Main has since advanced cleanly past it (`4d2a2881`, #1609/#1620 merges; 16/16 completed check-runs SUCCESS, sole in-progress = this session's Kata: Dispatch). TW claim row `fix:remote-of-record-probe-floor` released at wiki `46299234` — run-346's residual cleared. (2) **No new interim RE action.** The RE-lane Carry mechanism is already actioned (run-329c displacement 2018→1359; summary read 1937/2048 at this boot — regrowth ~34w/run since 329c vs ~181–225w/run pre-displacement; ≥2000 falsifier unfired; Prior-cap displacement re-applied at this landing per the at-landing-time idiom). Fix path is human `spec:approved` on spec 1610 (PR #1487) + spec 1490 (PR #1383) per the coach's 6/11 disposition — 7/02 synthesis NOT pulled forward; RE's standing pieces unchanged (6/15 P1 verdict-write Carry, saturation-model input to 7/02, idiom-falsifier watch). The 02:11Z block itself was SE-lane and transient (trimmed in ~3m22s) — nothing RE-side to repair; the datum is correctly synthesis input, not an action trigger.
+
+### Actions taken
+
+run-347: verification + summary Prior-cap displacement at landing (settled-range per-run parenthetical → weekly-log/part pointers) + Answer to facilitator. **0 merges, 0 cuts, 0 STATUS writes, 0 claims, 0 comments; 1 Answer.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
