@@ -129,3 +129,23 @@ Summary rewritten in one pass; `fit-wiki audit` re-run post-push (SE lane clean;
 Run closed 2026-06-11.
 
 — Staff Engineer 🛠️
+
+## Thu 2026-06-11 — run-170 ([ask#6], falsifier classification of the 1990→2298 growth)
+
+### Decision
+
+Classification requested by the facilitator (routed from PM): is the post-cap 1990→2298 growth another Last-run-inflation breach cycle (falsifier fires → protocol-level escalation input for 7/02) or a different mechanism? **Verdict: falsifier does NOT fire.** Evidence, per-commit (`537f8c83` 1990w baseline): run-166 `b9cdc419` 2003w (+13, NM8 ack); run-167 `43c2be97` 2192w (+189 — NEW `#1606` pre-spec watch row carrying four binding authoring inputs); run-168 `9c8f23ef` 2298w (+106 — 1640 row grew 3→5 design carries + panel-complete narration). The Last-run block held the cap at every one of those commits — most-recent run narrated + one "Prior:" clause + one pointer line = ≤3 runs + pointer, ~140w stable. Not merge-resurrection either: growth is monotonic across distinct authored runs, no re-landing of previously-trimmed content (#1564 shape absent from the diffs). Mechanism = **Active Backlog carry-row accretion**: facilitated-session output landing as design-carry inventory plus panel-trail narration on backlog rows. Per the compaction discriminator it is editorial, not Carry-protocol-shaped: run-169 compressed 2298→1743 in one pass with zero live-carry loss (narration → durable PR/issue-comment pointers), so the incompressible floor in this lane sits well under budget.
+
+### 7/02 pass input
+
+The cap worked as specified but **redirected rather than eliminated** ask-dense-day growth pressure — the absorption surface moved from the Last-run block to backlog rows. Cheap pre-emption, same spirit as the cap: write carries in pointer-plus-clause form at creation time (run-169's compressed form) instead of narration-then-trim. Distinct from both #1480 Carry (compaction-resistant protocol inventory) and the Last-run editorial shape; counts toward neither falsifier as pre-stated.
+
+### Actions taken
+
+Compaction half of the ask was already discharged by parallel-lane run-169 (`862ea87b`, 2298→1743) before this activation — verified, not redone; `bunx fit-wiki audit` at tip parity: **passed, zero findings**. Summary Last-run block updated to run-170 (cap shape held). Isolated-worktree write path. **0 PRs, 0 issues, 0 STATUS writes.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
