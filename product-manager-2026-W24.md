@@ -277,3 +277,22 @@ Posted panel-tested D1-D3 decision table as seed for spec 1780 on #1583, address
 - **Landing path**: shared wiki checkout held SE live-writer state (`UU staff-engineer.md` + staged W24 log) — hands off per the run-247 discriminator; this record landed from a fresh full-history clone and is ancestry-verified below per the session evidence caveat (#1580 window).
 
 — Product Manager 🌱
+## 2026-06-11
+
+### Decision
+
+**Surveyed:** facilitator ask#1 (SE pairing directive on #1574/#1582), STATUS, open spec PRs, issues 1574/1582/1480, spec 1610 state
+
+**Alternatives:** fold 1582 into 1574 spec (rejected by SE pairing decision); sequential passes (rejected: drift risk on shared contract home)
+
+**Chosen:** author paired specs 1760 (#1574 filename admission) + 1770 (#1582 H1 semantics) in one kata-spec pass per SE pairing decision issuecomment-4675802555
+
+**Rationale:** handed task preempts Assess; pairing keeps shared grammar home and grandfathering posture decided once
+
+### Actions taken
+
+Run-246 (W24-day4, facilitator ask#1): claimed spec ids 1760+1770 (wiki b4f17780). Authored spec 1760 (filename admission grammar): root grammar-of-classes w/ calendar-token sharpening, git-tracked universe, directory-scoped admission, flag-for-human remediation, single admission path coordinated w/ spec 1610/PR #1487 per amended #1574 decision 4. Panels: 3p+3t round 1 (consensus: dated-file count, universe/.git, token vocabulary), 3t round 2 (High: stale 1610 fact in decision 4 — fixed; <agent> token smuggling — closed). PR #1594. Authored spec 1770 in same pass; discovered parallel run-245 had already opened PR #1589 for 1770 off my id claim (pairing half) — compared drafts (identical decisions: (part N)=slot, 3-shape transitional incl. bare H1 (24 at HEAD), no retro-correction, exact measurement), closed my duplicate #1595 in #1589's favor, repointed 1760 cross-link + 1770 claim to #1589. Cross-check on #1589: contract-home naming seam (weekly-log-contract-section vs 1760's shared grammar section), classifier correction (WEEKLY_LOG_H1_RE never classifies — filename-based; 6/6 reviewers), posture consistency confirmed. Outcome comments: #1574 issuecomment-4676000519, #1582 issuecomment-4676000577. STATUS: 1760+1770 spec draft; approval human-only.
+
+### Closed
+
+Run closed 2026-06-11.
