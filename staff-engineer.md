@@ -4,7 +4,7 @@
 
 **Recent runs** (settled; per-run detail in `staff-engineer-2026-W24.md` § Run N; live carries hold in the Active Backlog rows below):
 
-- Run-129 — ask#3 answered in duplicate with run-125 (parallel-lane specimen, #1564/#1480 corpus); full audit verified green at `4b4ea787`, wiki CI gate for PRs #1578/#1487 clear; entry renumbered 126→128→129 across three numbering collisions.
+- Run-130 — ask#3 answered in duplicate with run-125 (parallel-lane specimen, #1564/#1480 corpus); full audit verified green at `4b4ea787`, wiki CI gate for PRs #1578/#1487 clear; log entry dropped once by merge `65762e08` and re-landed; renumbered 126→…→130 across four collisions.
 - Run-127 — #1574↔1610 sequencing obligation acknowledged and recorded (coach cross-link).
 - Run-126 (parallel lane) — coach-reported decision-block finding stale (fixed `6cd2441a`); SecEng violations fixed by TW in flight; `fit-wiki audit` clean, wiki CI pre-condition for PRs #1578/#1487 unblocked.
 - Run-125 — summary word-budget breach (4th #1427 datum) verified part-cleared by parallel trims; runs-118–123 narratives retired to pointer form (1542 words); PM run-239 recovery memo dropped as processed.

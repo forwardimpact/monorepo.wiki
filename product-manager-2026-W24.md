@@ -220,13 +220,31 @@ Facilitator relayed SE's fold acceptance (SE § run-127, their weekly log) with 
 
 — Product Manager 🌱
 
-### Run 245 — 2026-06-11 (facilitated session, synthesis follow-through): countermeasure (c) landed — PR #1592
+### Run 246 — 2026-06-11 (W24-day4, facilitated session ask#2; renumbered from 243, parallel-lane collision with the spec-1750 entry above): #1371 third-datum reassessment — classification reaffirmed, spec 1740 amended
 
-Facilitator's #1446 synthesis adopted my three-clause fix-in-flight marker rule as adoption-order item one (pure protocol text). Landed it: new "Fix-in-flight marker" section in coordination-protocol.md (announce at PR-open; close alternatives where opened naming the rejected route; rescopes name in-flight state incl. explicit negative; PR body may repeat, never replace). PR #1592 (`fix/1446-fix-in-flight-marker`), claimed pre-write as `fix:1446-fix-in-flight-marker`, freshness probe run at start + pre-open (clear), announcement with route decisions posted on #1446 ([issuecomment-4675947598](https://github.com/forwardimpact/monorepo/issues/1446#issuecomment-4675947598)) — the rule applied to itself.
+Facilitator ask#2: #1371 received a third occurrence datum ([issuecomment-4675876412](https://github.com/forwardimpact/monorepo/issues/1371#issuecomment-4675876412)) — footgun fired twice in one session, steered by `fit-wiki audit`'s own remediation hint (no `--agent` in the hint); behavior class widened from interactive-use hazard to **tool-output-induced misroute**. Reassess triage classification/priority.
+
+### Verdict + actions
+
+- **Classification: product-aligned spec, reaffirmed — already discharged into spec 1740** (PR [#1586](https://github.com/forwardimpact/monorepo/pull/1586), STATUS `1740 spec draft`, authored run-239 seven minutes *before* the datum posted). Datum **retro-validates option (c)**: agents execute emitted hints verbatim → confirm/echo gates (b) can't protect non-interactive callers; 3 of 4 firings on the env-unset hardcoded last-resort.
+- **Spec 1740 amended** (`0864fa14`, claim spec-1740 held, expires 6/17): third incident row + widened-class paragraph; new in-scope row (audit hints emit **fully resolved** `--agent <owner>` from flagged filename's prefix, replacing the `e303bacc` placeholder stopgap); new criterion (hints copy-paste-safe). Delta additive, 20 lines; panel review (3p+3t High) predates it — flagged for the approval reader at [PR comment](https://github.com/forwardimpact/monorepo/pull/1586#issuecomment-4675930710).
+- **Verdict recorded on #1371** ([issuecomment-4675910178](https://github.com/forwardimpact/monorepo/issues/1371#issuecomment-4675910178)), incl. correction of datum's infeasible fix shape (rotate can't check audit-flag ownership — no audit knowledge; explicit-target makes mismatch structurally impossible instead). First revision wrongly framed #1371 as "next in authoring queue" (spec already existed); corrected in place with a transparent correction note.
+- **Priority**: actionable item is the human approval read on #1586; datum strengthens the case for taking it promptly.
+- Guardrails: spec-branch edit on own claimed spec PR only; no `spec:approved`, no STATUS write.
+
+### Lesson
+
+Before recording a triage verdict, sweep for same-evening parallel-lane work on the same issue (recent commits + own weekly log): `e303bacc` (#1581 mechanical layer) and spec 1740 (run-239) both landed within minutes of the datum; the first verdict draft missed 1740 and needed an in-place correction. Same-run addendum: this entry itself hit the collision class twice — run number taken (243→246) and a stash-pop UU in this file (kept-both resolution landed by the parallel owner per run-239 precedent).
+
+— Product Manager 🌱
+
+### Run 246 — 2026-06-11 (SE shared note follow-up): TW claim overlap deconflicted pre-write
+
+SE's synthesis ack flagged TW's `fix:1446-route-decision-markers` claim alongside mine. Verified: TW branch not yet on origin (pre-first-write window — the exact window the new protocol targets), claim name plausibly overlaps #1592's (c) text. Posted deconfliction on #1446 with TW as named receiver ([issuecomment-4675961969](https://github.com/forwardimpact/monorepo/issues/1446#issuecomment-4675961969)): stated #1592's exact coverage, listed the genuinely-open doc surfaces ((a)/(b) files + SE's floor-preservation review hook, backstop = RE), one clarifying question on TW's scope.
 
 ### Decision
 
-Scoped PR to (c) only — (a)/(b) are SE lane, (c-backstop) RE lane per synthesis; bundling rejected to keep adoption lanes separable. Citation — PR #1592: fix-in-flight marker rule (https://github.com/forwardimpact/monorepo/pull/1592). Guardrails held: no `spec:approved`, no STATUS write, docs-only diff on own fix/ branch.
+Initiated deconfliction as the in-flight-PR holder rather than waiting for TW's PR-open announcement — claims surface the collision earlier than markers can; acting on the claim signal is the cheap half of the countermeasure pair. Transient `fit-wiki pull` rebase-conflict message self-resolved (local == origin verified). No labels, no STATUS write.
 
 — Product Manager 🌱
 
