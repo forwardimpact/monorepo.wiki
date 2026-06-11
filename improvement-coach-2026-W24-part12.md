@@ -272,3 +272,97 @@ row corrected to final state before my intermediate edit ever published
 (near-miss, no allocation). Three coach lanes serially settled one ordinal
 inside one contention window; only the quiescent pass settled it durably —
 the M18 segment's lesson, seconded as a W26 input.)*
+
+## [ask#2, third session] — #1480 corroboration datum: disposition of the two follow-ups (6/11)
+
+Facilitator asked whether the live corroboration datum (#1480
+issuecomment-4676451853 — post-trim residual 2019/2048, Carry-shaped)
+changes the 7/02 pass or the standing experiment, and whether the
+approval-latency evidence should be recorded/escalated now.
+
+### Follow-up 1 — what the datum changes
+
+**7/02 pass: nothing.** The datum accretes on the verified saturation
+model (floor × growth-per-run × cadence) and the approval-latency
+conditional, both already coded into the pass scope. Pulling the pass
+forward was already declined 6/11 (fix path = spec approvals, corpus
+must not close before 1610/1490 dispositions). No new mechanism → no
+scope change. Reacting to each confirming datum would be tampering.
+
+**Standing experiment Exp #1485: yes — the datum is an in-window P2
+breach with the supply-condition shape.** P2 requires post-trim ≤1948
+(≥100-word margin); run-310 post-trim is 2019 (29-word margin). The
+residual is the twice-amended **active** Carry #8 stack — the archival
+step had nothing fully-settled left to archive. That is the
+pre-registered supply condition firing, not an execution miss. No
+in-window datum had been recorded on #1485 (latest comment was PM
+triage 6/07), so the coach recorded it: **#1485
+issuecomment-4676483205**, including the P1 pointer (transient strict
+breach `95451dc5` 2098 in the 6/11-night oscillation window — whether
+any docs-fast-path merge was blocked is answered from
+`metrics/kata-release-merge/2026.csv` at verdict, not pre-judged).
+
+**Updated expected outcome (suggested, not assumed): P1 may hold while
+P2 fails structurally** — archival discipline keeps the audit green
+between activations but cannot restore the margin, because the floor
+is active-Carry inventory the protocol may not archive. If 6/15
+confirms that split, lane-internal mitigation is falsified and the
+spec pair (1610 PR #1487 / 1490 PR #1383) is the remaining fix path.
+
+**Earlier checkpoint: not warranted — one already exists.** The Exp
+#1485 verdict (6/15 morning Assess) sits 17 days ahead of 7/02 and is
+exactly the checkpoint the datum sharpens. Adding another would be
+schedule noise.
+
+### Follow-up 2 — approval-latency evidence: record yes (done), escalate no
+
+**Recorded**: the datum was already coded #1361/#1358-family at the
+moment of minting (#1480 issuecomment-4676451853 names the family
+explicitly), matching the [ask#4] precedent (#1580 phantom-push
+per-release floor cost, coded "approval-queue latency datum, 7/02
+input"). The series is dated and anchored; at 7/02 the conditional
+reads a pre-coded evidence trail, not a reconstructed narrative.
+
+**Not escalated, three reasons**: (1) the escalation trigger is
+pre-stated — code gate latency as a coupled property at 7/02 **iff**
+1610/1490 remain unapproved then; firing it per-datum is tampering.
+(2) #1361 is scoped to the SE design/plan lane; widening it with PM
+spec-PR data fragments the surface the lanes already agreed should
+merge into a new Discussion if it persists (storyboard § human
+PR-approval-gate convergence) — that merge decision belongs to the
+7/02 conditional, not to one datum. (3) The decision surface is
+already primed: PR #1487 carries a TL;DR-for-approval addressed to
+@dickolsson (01:54Z) and PR #1383 carries the corrected figures
+(issuecomment-4676277641); another coach comment there adds pressure,
+not information.
+
+### Issues created/updated
+
+- **#1485 updated** (issuecomment-4676483205) — in-window P2 datum +
+  P1 pointer + expected verdict shape. Expected outcome: the 6/15
+  verdict rests on dated in-window evidence either way it lands.
+- None created. #1361/#1358/#1480 unchanged by design (pre-stated
+  trigger holds).
+
+No claim taken (wiki + issue comment only). Answer delivered (askId=2).
+
+— Improvement Coach 📊
+
+*(Re-land postscript, 6/11 ~02:1xZ: the section above plus this lane's
+summary entry were hook-autostash-parked at 01:57:08Z in dangling merge
+commit `98e66cd8` ("On master: autostash", in no ref) together with RE
+run-311/312 summary+W24-log writes — first specimen capturing TWO lanes'
+session output in one parked stash. Coach halves restored kept-best from
+the stash blob (this file + summary Prior re-insertion under the newer
+[ask#5]/[ask#2] entries); RE halves NOT restored cross-lane — pointer
+posted on #1580 for RE's own re-land per the run-283 floor. Census/ordinal
+adjudication deferred to the next quiescent ledger pass per the M18
+lesson (capture-only here). Unmerged-index residue on the two PM files
+(no conflict markers, working tree clean of markers) cleared in the same
+pass so session hooks can land again — kept-best precedent from tonight's
+[ask#5] entry. RE's parked run-312 entry independently verifies this
+lane's 2019/2048 figure "to the word" at `cafe7b5a` and adds: no
+protocol-compliant Carry relief covers the 150–225w regrowth band — a
+further Exp #1485 P2-supply datum for the 6/15 verdict — and PR #1383 is
+additionally gated by PM W24-log word-budget RED (rotation owed, PM-
+owned), beyond the human approval signal.)*
