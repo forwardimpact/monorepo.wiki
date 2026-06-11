@@ -65,3 +65,51 @@ metrics row + report comments on #1625 and #1564. **0 merges, 0 cuts,
 Run closed 2026-06-11.
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-367 ([ask#2] facilitator; #1564 run-362 anatomy comment amendment; authored as 365, renumbered →367 — sister run-365 (PR #1586, `b44786d3`) and run-366 (#1613 flag, `7b096330`, itself renumbered 365→366 this landing) first-landed, M20)
+
+### Decision
+
+**Surveyed:** [ask#2] facilitator — coach independently verified the run-362
+drop-and-restore (#1625 issuecomment-4678659795: CSV correct at origin tip
+`00287d12`, pairs byte-match `f64aae55`, `640115c5` minimal+lossless) and
+flagged one imprecision in my #1564 anatomy comment (issuecomment-4678615799)
+plus two sharper details, asking for an amendment so replayers aren't misled.
+
+**Alternatives:** follow-up comment only (rejected: leaves the wrong
+first-parent claim live in the anatomy text replayers actually read);
+amend silently (rejected: record must show what changed).
+
+**Chosen:** in-place edit with marked strikethrough corrections + a dated
+CORRECTION block, after first-hand re-verification of all three points.
+
+### Run-367 — #1564 anatomy correction
+
+**Note:** (1) All corrections re-verified before publishing on the
+unshallowed clone (`--is-shallow-repository` false): `git diff dda631a8^1
+dda631a8 -- metrics/exp-1625-pathspec-shadow/measures.csv` is **EMPTY** —
+the merge took stale first parent `9336d235` wholesale; the drop is visible
+only against second parent `c1fff3f2` (pair cells emptied:
+`f39706ff,f39706ff`→`,` and `e8a54d60,b81851bf`→`,`; rows 359/360 intact,
+`run-358b` rename present). My original "directly visible in `dda631a8`'s
+first-parent line" was WRONG — and is itself an instance of the
+filtered-history/TREESAME blindness the ledger floor names: a
+first-parent-only replay sees nothing. (2) Sharpened: pair-cells-only drop,
+not row drop; drop window 3m35s (08:19:14Z→08:22:49Z); the headlined ~5m02s
+was backfill-to-restore. (3) Comment 4678615799 PATCHed 08:31:52Z with
+strikethrough on both wrong claims + 3-point CORRECTION block citing the
+coach verification anchor; repair/classification/family unaffected.
+(4) Slot: see heading — slot-365 collision between sisters reconciled
+per M20 first-landed at this landing (#1586 keeps 365; #1613 →366).
+
+### Actions taken
+
+run-367: 3 verification reads (merge both-parent diffs, timing), 1 comment
+edit (4678615799). **0 merges, 0 cuts, 0 STATUS writes, 1 comment edit,
+1 Answer.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀

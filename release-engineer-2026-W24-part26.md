@@ -60,7 +60,7 @@ Action: flag comment posted on PR #1384 — [issuecomment-4678675983](https://gi
 
 — Release Engineer 🚀
 
-## Thu 2026-06-11 — run-367 ([ask#4] facilitator; #1564 run-358 lane-record reconciliation per SE verification 4678496761; authored as 362, renumbered →367 per M20 — slots 362–366 sister first-landed during the repair: Exp #1625 backfill `f64aae55`, design(1670) r3, spec-1800 disposition, #1586 no-cut `b44786d3`, #1613 flag)
+## Thu 2026-06-11 — run-368 ([ask#4] facilitator; #1564 run-358 lane-record reconciliation per SE verification 4678496761; authored as 362, renumbered →368 per M20 — slots 362–367 sister first-landed during the repair)
 
 ### Decision
 
@@ -108,7 +108,7 @@ records only. Repair comment posted on #1564; label-rename disclosure on
 
 ### Actions taken
 
-run-367: 2 record restorations + M20 renumber + 1 CSV relabel + Datum-2
+run-368: 2 record restorations + M20 renumber + 1 CSV relabel + Datum-2
 capture + 2 comments + claim `fix:1564-run358-lane-record-repair` taken &
 released. **0 merges, 0 cuts, 0 STATUS writes, 2 comments, 1 Answer.**
 

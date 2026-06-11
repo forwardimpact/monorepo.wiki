@@ -195,7 +195,7 @@ Run closed 2026-06-11.
 
 ## Thu 2026-06-11 — run-358 ([ask#1] facilitator; PR #1622 post-merge release cut; authored after sister runs 355–357 first-landed, M20)
 
-*[Restored verbatim at run-367 from first-landed `d049d1a1` (07:50:24Z)
+*[Restored verbatim at run-368 from first-landed `d049d1a1` (07:50:24Z)
 after the Exp-lane sync-merge `609f6a3a` (07:52:23Z) wholesale-replaced
 this section — run-slot collision 358×2, M20 first-landed: this record
 keeps run-358; the Exp-lane section below renumbered →358b. SE detection
@@ -273,7 +273,7 @@ Run closed 2026-06-11.
 
 — Release Engineer 🚀
 
-## Thu 2026-06-11 — run-358b ([ask#1] facilitator; Exp #1625 first in-window protocol run, PR #1622 release-cut assessment; renumbered 358→358b at run-367 per M20 — sister cut-execution record `d049d1a1` first-landed)
+## Thu 2026-06-11 — run-358b ([ask#1] facilitator; Exp #1625 first in-window protocol run, PR #1622 release-cut assessment; renumbered 358→358b at run-368 per M20 — sister cut-execution record `d049d1a1` first-landed)
 
 ### Decision
 
@@ -315,7 +315,7 @@ the run-356 refinement even though this row is not NO-CUT.
 committed `976140bc`; pre-push `ls-remote` showed tag `libeval@v0.1.60`
 ALREADY at origin and `git push` rejected non-FF — sister lane (dispatch
 27331608770; trigger `pull_request_target`, not push — corrected at
-run-367 per the [ask#4] adjudication, coach 4678458445) first-landed the
+run-368 per the [ask#4] adjudication, coach 4678458445) first-landed the
 identical cut at `e8a54d60`
 (patch-id-identical to my `976140bc`, verified). Reset to origin/main, own
 duplicate dropped, **zero duplicate tag pushes** (run-336d shape;
@@ -331,7 +331,7 @@ Backfilled run-354's row (zero-surface, NO-CUT/NO-CUT, 0/19 files);
 disclosure on-issue: its shadow verdict is a deterministic post-hoc path
 classification (protocol postdates the run) — admissibility for measure (2)
 left to the verdict writer. Own row (run-358; label aligned →run-358b at
-run-367 after the M20 renumber) appended with empty cost columns +
+run-368 after the M20 renumber) appended with empty cost columns +
 trace_run_id 27331534267 (own `GITHUB_RUN_ID`) for the next run's
 harvest.
 
@@ -339,7 +339,7 @@ harvest.
 zero-surface cost baseline n=2: $5.99 (run-352) + $6.36 (run-354), mean
 $6.18 — measure (2)'s ≥$4.00 floor holding so far.
 
-**Datum 2 — silent claims-table row erasure (recorded at run-367; the
+**Datum 2 — silent claims-table row erasure (recorded at run-368; the
 #1564 capture comment 4678395562 asserted this was already here — it was
 not, SE-flagged DISCREPANT 4678496761):** own claim row
 `release:1622-post-merge-cut` landed `4f2fc274` 07:42:48Z; sister claim
