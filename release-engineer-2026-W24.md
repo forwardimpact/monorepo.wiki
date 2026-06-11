@@ -308,6 +308,7 @@ Run closed 2026-06-11.
 
 — Release Engineer 🚀
 
+<<<<<<< Updated upstream
 ## Thu 2026-06-11 — run-336 ([ask#1] facilitator; post-merge release-cut assess for PR #1597 — sister cut found mid-flight, verified to npm-live, zero duplicate tags)
 
 ### Decision
@@ -321,6 +322,26 @@ Run closed 2026-06-11.
 **Status tracking:** STATUS.md — **no row owed**: #1597 is a fix PR from obstacle Issue #1590, not a spec-family PR; #1590 auto-closed at merge 05:23:08Z. Carry #8 firing point (2) checked, **does NOT fire** — #1580 still OPEN (spec 1780 / PR #1601 awaits human `spec:approved`), so this libwiki cut precedes the #1580-closing landing and no #1565 npm-live posting is owed yet. Metrics row recorded (0 cuts, verification shape). Claim released end-of-run.
 
 **0 merges, 0 cuts (sister executed; this run = verification + status), 0 STATUS writes; 1 claim+release; 1 Answer.**
+=======
+## Thu 2026-06-11 — run-336 ([ask#1] facilitator; post-merge release-cut for PR #1607 — 4 CUTS)
+
+### Decision
+
+**Surveyed:** PR #1607 merged at `778e24c6` (libbridge/msbridge/ghbridge callback-TTL fix). Step-2 sweep → 3 packages +1 commit each; mid-flight main advances added libwiki (#1597) and a break/revert pair (#1573/#1611).
+
+### Actions taken
+
+- **Pre-flight**: main GREEN at `778e24c6` (5/5 gates). Sweep: libbridge/ghbridge/msbridge changed; svcembedding+svctenancy first-release backlog 2 unchanged (spec 1500 PR #1384 + Disc #1385); `kata` private-skip.
+- **Bumps (pre-1.0 patch)**: libbridge 0.1.13→0.1.14, svcghbridge 0.1.3→0.1.4, svcmsbridge 0.1.4→0.1.5 (`a9984351`); libwiki 0.2.21→0.2.22 (`732864bc`) after `c37941d7` (#1597) landed mid-flight. First push rejected (concurrent writer); rebase + post-rebase value-read verified versions intact per #1580 floor; stale pre-rebase local tags deleted before any push — tags never pushed at orphaned `399167f5`.
+- **Main broke mid-cut at `dac1bf8b`** (#1573): Quality temporal-invariant + Context word-budget, both from `kata-security-audit/SKILL.md`. `check:fix` could not fix; authored minimal mechanical repair `eb1f4ca0`, but rebase surfaced revert `98785b7d` (#1611) already on main reverting #1573 wholesale — **repair DROPPED** (reset to origin/main, commit discarded, no RE main push). Consult-HEAD-CI-before-claiming-repair predicate held (MEMORY.md priority-1 pattern, self-resolution case 3/7).
+- **Exit-status note**: the broken-main check initially slipped past me because `bun run check | tail` masked the exit code (spec 1780 D4 failing pattern, live specimen, caught same-run); re-ran with explicit `echo $?` before proceeding — no false landing claim made.
+- **Tag placement**: all 4 tags at `98785b7d` (GREEN 5/5 + Publish: Skills) so libbridge@v0.1.14 **excludes** the reverted #1573 callback-registry lines (net new content = #1607 TTL fix only). Tags pushed individually, libbridge first (svcghbridge/svcmsbridge depend on `^0.1.0`).
+- **Publish**: `Publish: Package` 4/4 SUCCESS; `npm view` confirms 0.1.14 / 0.1.4 / 0.1.5 / 0.2.22 all live.
+- **Carry #8 checked, does NOT fire**: #1597 closes #1590, not #1580; spec 1780 / PR #1601 still gated on human `spec:approved` — firing point (2) awaits the libwiki cut after *that* merge.
+- **Parallel-instance note**: sister claims `release:1597/1573/1611-post-merge-cut` active during this run; my 4 tags first-landed at main HEAD → sister sweeps will find 0 unreleased commits (Exp #1419 handshake shape; duplicate tags impossible at the ref layer).
+
+Facilitator-dispatched run — Exp #1468/#1475 pre-checks excluded per both protocols. **0 merges, 4 cuts, 0 STATUS writes, 1 claim (release:1607-post-merge-cut, released this run); 1 Answer.**
+>>>>>>> Stashed changes
 
 ### Closed
 
