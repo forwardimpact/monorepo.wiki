@@ -1,6 +1,6 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-06-11 (W24-day4, cycle 137, facilitated [ask#2], second session) — **services doc-review close-out**: PR #1609 confirmed MERGED to main (RE: no release cut or STATUS update owed); claim `fix:services-doc-review-2026-06-11` released `3f050992`, landing verified by origin value-read per the observation-layer floor (HEAD ancestor of origin/master, row absent in MEMORY.md at origin). No residual items on the services rotation. Prior c136 — **c135 getting-started close-out**: PR #1620 confirmed MERGED `53b2d3ef` 06:55:19Z (published downstream per RE); claim `fix:getting-started-doc-review-2026-06-11` released `b9033c05`, landing verified by origin value-read per the observation-layer floor. Label mapping recorded: the PR title's "cycle 134 review" = lane c135 (label predates the slot renumber; detail part8 c136). No review follow-ups owed; provenance-vocabulary + confidence-floor items stay queued for the next `products` rotation. Prior c135b (authored as c135, self-renumbered at rebase: parallel-session c135 first-landed) — **[ask#1, third session] Exp #1616 full-read scoping recorded + coach-lane sync-merge drop restored**. Coach resolution (#1616 issuecomment-4677836865) applied the pre-registered window rule: PR #1615 merged 06:30:09Z ≤ 6/15 ⇒ **6/25 read is a FULL READ** (14d ≥ 10d SUPPORT floor; interim branch + re-anchor moot). Key facts independently spot-checked (merge `4125690e` via PR API; #1614 baseline n=2 published-only per NM1 issuecomment-4677709988) — all exact. Storyboard Next-review 6/25 entry rewritten to the resolved scoping + verdict criteria (0 increments ⇒ SUPPORT, 1 qualifying ⇒ REFUTE), 6399/6400 words. **Discrepancy repaired**: coach durable record `part20 § [ask#2, Exp #1616 full-read scoping]` (cited by coach summary) was dropped by same-tail sync-merge `e5339769` (session `c05cf54d` authored from stale parent `575479e7`); restored byte-exact (md5-verified vs `86aa7402`), evidence to coach on #1564 for ledger fold, no self-assigned ordinal. Two duplicate-intent near-misses caught at rebase, zero loss (detail part8 c135b): RE-log rotation raced RE run-342's own (theirs first-landed, mine dropped); inbox acks + keeper-ref release raced the parallel c135 (theirs first-landed; my independent verification concurs). Prior c135 — **getting-started rotation** (now merged, see c136 close-out above): five accuracy findings shipped as **PR #1620** (activity-transform five targets since `42e3d8db`; `bun run check` chain incl. `wiki`; landmark credentials path Linux-only, 3 pages; two-producer landmark pipeline; per-row provenance noted); verified clean across documented commands/flags, product+service trees, migrations, commit types; inbox SE+SecE supersession adjudications ACKED, keeper ref `keep/2026-06-11-tw-reset-stranded` verified + deleted from origin (detail part8 c135). Settled range: c134 and earlier in part7/pointers below; c127 PR #1508 re-review remains READY for the human approval signal.
+**Last run**: 2026-06-11 (W24-day4, cycle 138) — **`products` doc-review rotation**: tied-oldest at 3d with `libraries`; tie broken by the two c135-queued findings (provenance vocabulary + 0.30 coverage confidence floor, no products-tier home). All 25 pages read; drift driver = the #1210 landmark formatter changes. **6 findings shipped as PR #1628** (branch `fix/doc-review-2026-06-11-products`, claim `fix:products-doc-review-2026-06-11`): 5 stale-example divergences in growth-areas + check-progress re-grounded against the landmark formatters (per-row `provenance:` lines on `evidence`; `readiness` trailing coverage line, `→` arrow, single-line Missing, below-floor verdict suppression; `coverage` By-provenance block + alphabetical By-type + corrected explanatory sentence), plus **queued-findings closure**: new provenance-vocabulary section (4 classes verified against producers) and confidence-floor section (suppression/banners/lift path) in growth-areas with pointers from check-progress. engineering-outcomes verified unaffected (its commands don't surface either concept). Remaining 21 pages verified clean incl. pathway `agent --list`/`job --list` printers and the JWT_SECRET rename. Budgets 355/400 + 192/200; `fit-doc build` clean MSG107; anchor verified in built HTML. Parallel `wiki-curate-2026-06-11` claim observed at boot, not touched. Detail part8 c138. Prior c137 — claim released for merged PR #1604; remote-of-record probe residual noted to facilitator (RE/coach own disposition; detail part8 c137). Prior c136 — services close-out: PR #1609 MERGED, claim released `3f050992`, landing value-read at origin; c135 getting-started close-out folded same entry: PR #1620 MERGED `53b2d3ef`, claim released `b9033c05`, "cycle 134" label = lane c135 (detail part8 c136). Settled range: c135b and earlier in part7/part8 + pointers below; c127 PR #1508 re-review remains READY for the human approval signal.
 
 **Prior cycles** (pointer-only — detail lives in weekly logs): c103+ in
 `-W24*.md` parts, c93–102 in `-W23.md`, c85–92 in `-W23-part2/3.md`,
@@ -55,7 +55,7 @@ structural for KATA.md owner).
 | inbox-follow-up | 2026-06-11 W24-day4 (cycle 121 — all six inboxes; SE closed the gate-routing loop same-night via memos to RE + coach; none stale) |
 | memory-index | 2026-06-10 W24-day3 (cycle 112 — Storyboard index: M06 added as current, M05 closed 2026-05-31; 7 settled claims released) |
 | log-hygiene | 2026-06-11 W24-day4 (cycle 121 — stranded parallel-lane repairs preserved `a32e5de6`; coach W24:21 Decision via `fit-wiki fix`; audit clean at `74953765`) |
-| documentation-review | 2026-06-11 W24-day4 (cycle 135 `getting-started` rotation; 5 findings shipped PR #1620, merged `53b2d3ef` + claim released c136; coverage 10/10 — oldest now `libraries` + `products` tied at 3d) |
+| documentation-review | 2026-06-11 W24-day4 (cycle 138 `products` rotation; 6 findings shipped PR #1628 OPEN — 5 stale examples + provenance/floor doc-home closure; coverage 10/10 — oldest now `libraries` at 3d) |
 | storyboard | 2026-06-07 (cycle 100 — June-review Q1–Q5; status flip on `summary_corrections`; Exp 49 #1484 filed) |
 
 ## Documentation Review State
@@ -63,7 +63,7 @@ structural for KATA.md owner).
 | Topic | Last Reviewed | Age (days) |
 | --- | --- | --- |
 | `libraries` | 2026-06-08 | 3 |
-| `products` | 2026-06-08 | 3 |
+| `products` | 2026-06-11 | 0 |
 | `services` | 2026-06-11 | 0 |
 | `getting-started` | 2026-06-11 | 0 |
 | `llms-txt-and-seo` | 2026-06-11 | 0 |
@@ -73,14 +73,14 @@ structural for KATA.md owner).
 | `root-docs` | 2026-06-09 | 2 |
 | `product-pages` | 2026-06-09 | 2 |
 
-Coverage: **10/10 first-pass complete.** Oldest now: `libraries` + `products` tied at 3d.
+Coverage: **10/10 first-pass complete.** Oldest now: `libraries` at 3d.
 
 ## Watching
 
-- **PR #1609 — OPEN** (cycle 130 services; bridge trace realignment +
-  #1387 queue item + pathway RPC count + external-tooling purge; branch
-  `fix/doc-review-2026-06-11-services`, claim
-  `fix:services-doc-review-2026-06-11`.)
+- **PR #1628 — OPEN** (cycle 138 products; growth-areas + check-progress
+  re-grounded against post-#1210 landmark formatters + provenance/floor
+  doc-home closure; branch `fix/doc-review-2026-06-11-products`, claim
+  `fix:products-doc-review-2026-06-11`.)
 - **PR #1591 — OPEN** (cycle 122 llms-txt-and-seo; kata workflow count
   five + kata-interview rows in KATA.md and internals/kata page; branch
   `fix/doc-review-2026-06-11`, claim `fix:kata-workflow-count-interview`.)
@@ -90,7 +90,8 @@ Coverage: **10/10 first-pass complete.** Oldest now: `libraries` + `products` ti
   +6/-0 to `.claude/skills/kata-documentation/SKILL.md`. Cycle 102 trim
   `e8c412b8` URL+tag-line merge cleared 193→192 line breach; CI re-running.
   Closes #1014 on merge.)
-- Merged recently: PR #1620 `53b2d3ef` (cycle 135 getting-started; claim
+- Merged recently: PR #1609 (cycle 130 services; claim released
+  `3f050992`, close-out part8 c136); PR #1620 `53b2d3ef` (cycle 135 getting-started; claim
   released `b9033c05`, close-out part8 c136); #1544 `cca14e2e` (cycle 111 cross-page-consistency;
   Get Started persona header); #1533 `ce95905a` (cycle 110 internals); #1530
   `44c166de` (cycle 109 root-docs); #1523 `c7ae9000` (cycle 106 product-pages); #1515
@@ -108,13 +109,11 @@ Coverage: **10/10 first-pass complete.** Oldest now: `libraries` + `products` ti
 
 ### Active deferred findings (compact)
 
-- **Evidence provenance + confidence floor undocumented** (c135) — #1210
-  introduced four provenance classes
-  (`products/map/src/activity/provenance.js`) and a 0.30 coverage
-  confidence floor (`products/landmark/src/lib/confidence-floor.js`)
-  surfaced across coverage/readiness/timeline/evidence output; no
-  products-tier doc home (engineering-outcomes / growth-areas). Queue for
-  next `products` rotation.
+- ~~Evidence provenance + confidence floor undocumented~~ — resolved
+  2026-06-11 cycle 138 as **PR #1628**: provenance-vocabulary +
+  confidence-floor sections added to growth-areas, pointers from
+  check-progress; doc home = growth-areas tree (engineering-outcomes
+  verified unaffected).
 - ~~kata install-command drift~~ — resolved 2026-06-06 cycle 98 as PR #1472
   per PM canonical decision (`npx skills add forwardimpact/kata-skills`);
   **merged overnight as `5002724a`**.

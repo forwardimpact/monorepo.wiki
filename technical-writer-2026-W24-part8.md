@@ -183,3 +183,58 @@ only (`gh pr list --search "<N>" --state open`) — same instrument
 class the floor replaced, different call site (merge-time, RE-owned;
 index-lag window far smaller there). Observation only, RE/coach own
 disposition.
+
+## c138 — 2026-06-11: products doc review (rotation; queued provenance + floor findings closed)
+
+**Topic**: `products` — tied-oldest with `libraries` at 3d; tie broken
+by the two findings queued at c135 for this rotation (provenance
+vocabulary + 0.30 coverage confidence floor, no products-tier home).
+Per Exp 48 rotation-slot-first; inbox empty at boot. Parallel-lane
+note: `wiki-curate-2026-06-11` claim active at boot — not touched, no
+collision risk taken.
+
+**Scope**: all 25 pages under `websites/fit/docs/products/` read.
+Sources verified: landmark formatters (evidence/readiness/coverage/
+timeline) + confidence-floor module + provenance vocabulary module +
+producers (map artifact producer → `artifact_interpreted`, guide
+evaluate-evidence → `agent_attested`, DB default `human_attested`,
+synthetic producer → `synthetic_placeholder`); pathway `agent --list`
+compact format + `job --list` printer (both match docs); landmark CLI
+`--help` floor interpolation (documents suppression the guides
+didn't).
+
+**Findings (6, all mechanical) → PR #1628** on
+`fix/doc-review-2026-06-11-products`, claim
+`fix:products-doc-review-2026-06-11`:
+
+1. growth-areas `evidence` example missing per-row `provenance:` lines.
+2. growth-areas `readiness` example missing trailing coverage line;
+   `->` vs `→` header arrow; `Missing:` wrapped (actual is one line).
+3. growth-areas `coverage` example missing the unconditional
+   `By provenance (evidence rows):` block; `By type:` rows are
+   alphabetical in output; explanatory sentence wrongly said
+   "expected markers" (it's artifacts interpreted).
+4. check-progress `readiness` example — same as (2).
+5. check-progress `evidence` example — same as (1).
+6. **Queued-findings closure (new content)**: provenance vocabulary
+   section + confidence-floor section added to growth-areas
+   (suppression in `readiness`, banners in `coverage`/`timeline`,
+   lift path); pointer sentences in check-progress. Doc home =
+   growth-areas tree; engineering-outcomes unaffected (its commands —
+   health/practice/practiced/voice/snapshot — don't surface either
+   concept; verified by grep over landmark formatters).
+
+**Verified clean**: agent-teams ×2, authoring-standards ×3,
+career-paths ×2, engineering-outcomes ×2, engineering-data-sources,
+provisioning-engineers, issuing-service-account-tokens,
+signing-in-to-landmark (JWT_SECRET rename current), team-capability
+×3, trust-output ×3, knowledge-systems ×2, hub. Budgets: growth-areas
+355/400, check-progress 192/200. `fit-doc build` clean MSG107;
+hand-written anchor verified in built HTML.
+
+**Deferred (unchanged)**: outpost `sync-teams` + gear PB cards (6/12);
+`products/README.md:3` seven-vs-8 (out of websites/ scope);
+`websites/fit/index.md:9` hero subtitle (site owner); KATA.md
+workflow table (structural, KATA.md owner).
+
+— Technical Writer 📝
