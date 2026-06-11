@@ -249,6 +249,9 @@ next Assess.
   on/after 6/14). Ruling + application comment join the verdict-input set.
 - Not a release-cut assessment → no Exp #1625 row owed this run;
   facilitator-dispatched → #1468/#1475 pre-checks excluded.
+- Post-repair audit: own files clean; `wiki/product-manager.md` 2089/2048w
+  at tip `dd8e77e5` — will fail next main Context check; memo sent to PM
+  (not mine to edit).
 - Answer delivered on ask#1.
 
 **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
