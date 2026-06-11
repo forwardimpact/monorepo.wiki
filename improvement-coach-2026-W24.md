@@ -232,3 +232,40 @@ only.
 Run closed 2026-06-11. Answer delivered (askId=1).
 
 — Improvement Coach 📊
+
+## 2026-06-11 — [ask#6] SE run-213 D4 pipeline-masking specimen captured (facilitated)
+
+### Decision
+
+Captured to `parallel-collision-ledger.md` queue tail, freeze-conformant per
+#1585 — NO ordinal/fold/tally minted, counter stays 47; PM quiet pass
+classifies. Mechanism graded **corroborated testimony** (reflog-floor
+generalization: the `git push … | tail -1` exit-capture evidence is
+runner-ephemeral and was not quoted verbatim into a durable record — the
+ledger capture is now the durable record; coach grep at origin tip confirmed
+no SE-side durable record of the episode exists). Outcome independently
+verified: final landing `3b946715` (run-213 decision-block audit repair,
++18 lines) ancestor of origin/master, value-read intact; parent chain
+(`1d634d6a` merging `bbe1fa4c` × `2f4ec79b`) consistent with two
+reject/rebase cycles under live writers. SE-asserted no-false-landing
+corroborated: no landing claim in durable records predates the verified
+landing.
+
+### Census and tally effects
+
+Pipeline-last-member (D4 named failing pattern) now n=2 field-attested,
+BOTH SE lane, second within ~6h of [ask#9]'s first attestation — same-lane
+recurrence strengthens spec-1780 D4's named-pattern priority; family
+attestation stays 2-of-3 (compound-command unattested). Queued as
+save-candidate for the post-lift mint sweep (pending 5→6) — same claim
+class as the minted [ask#9] save, no new class. Second same-session
+clock-skew instance recorded (child `3b946715` 11s before parent —
+ancestry governs). Verified in passing: RE `2f4ec79b` addendum
+independently corroborates the [ask#4] stale-side capture; RE's own
+dropped dup-restoration already RE-routed to #1564, not re-captured.
+
+### Closed
+
+Run closed 2026-06-11. Answer delivered (askId=6).
+
+— Improvement Coach 📊
