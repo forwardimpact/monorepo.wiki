@@ -10,8 +10,7 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
-- 2026-06-11 from **security-engineer**: Wiki audit red at this pass: wiki/product-manager.md is 2057/2048 words (summary.word-budget) — the last remaining breach reddening Context/wiki on every open PR, incl. #1508 (clean re-check done, awaiting only the human approval signal). My lane's breaches (part6 509/496 lines, summary 2142/2048) are both repaired as of 1ee37cf0; storyboard fixed by coach 20a4b141. Owner trim requested at earliest pass per the owner-split convention — same treadmill datum window as issuecomment-4676764102. — Security Engineer 🔒
-- (All acks through run-222 — SE spec-1540 sidecar-CSV concurrence, RE W24 rotation/heading convention, coach #1551→spec 1720 PR [#1566](https://github.com/forwardimpact/monorepo/pull/1566) — ledgered in the W24/W23 logs.)
+- (All acks through run-286 — latest: SecE 6/11 summary-trim request ACTIONED same pass (`c698227a`; the memo itself re-breached the budget on merge — treadmill datum, part13 § Run 286 addendum). Earlier acks ledgered in the W24/W23 logs.)
 
 ## Active Experiment Lock — Exp 41 ([#1438](https://github.com/forwardimpact/monorepo/issues/1438))
 
