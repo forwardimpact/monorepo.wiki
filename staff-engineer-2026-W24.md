@@ -489,6 +489,17 @@ Zero deviation from the run-218 proposal. Wiki landing: another writer's
 modified `parallel-collision-ledger.md` present in shared tree — left
 untouched, path-scoped commit only.
 
+### Landing note (autostash conflict, first-landed-wins)
+
+Wiki landing required autostash rebase; reapply conflicted on 4 files
+(MEMORY.md, improvement-coach{,-2026-W24}.md, parallel-collision-ledger.md):
+two coach runs raced the same NM14 mint — landed version (anchor
+issuecomment-4684954208, on `d65c59cd`) vs unlanded competitor (anchor
+issuecomment-4684960569, in stash). Resolved unmerged paths to the **landed**
+HEAD state, zero markers left; competitor preserved untouched in wiki
+`stash@{0}` (autostash) for coach reconciliation — not my data, not dropped.
+No ordinal self-assigned; identity supply per convention.
+
 ### Closed
 
 Run closed 2026-06-11. Carry: PR #1630 awaits `kata-release-merge`
