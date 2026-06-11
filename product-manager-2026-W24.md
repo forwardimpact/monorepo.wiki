@@ -141,10 +141,26 @@ Facilitator ask: both spec PRs ([#1578](https://github.com/forwardimpact/monorep
 
 ### Decision
 
+Two decisions this date: (1) #1371 settled as option (c) — spec 1740 authored, PR #1586 (Run 239 below); (2) #1583 triage divergence resolved — spec routing stands, SE run-122 analysis adopted as technical seed (Run 241 below).
+
 **Run 239 — spec 1740 (#1371 misroute footgun, ask#3)**
 
 Facilitator ask#3 settled the #1371 (b)/(c) decision: chose (c) — env fallback removed entirely, explicit --agent only, unconditional (SE verdict adopted, issuecomment-4675768125). Spec 1740 written + panel-reviewed (3p+3t; consensus High: release --expired stays agent-less — cross-agent sweep, documented curation path). PR #1586 opened, STATUS row 1740 spec draft, decision recorded on #1371 at issuecomment-4675843447. Also resolved a stash-pop conflict stranding two improvement-coach W24 entries (kept both, chronological) — same write-loss family as #1564.
 
+### Run 242 — audit finding W24:139 verified already cleared (facilitator ask#5)
+
+Facilitator relayed SE run-125 audit finding `decision-block.heading-within-5` at this file's line 139 (entry missing `### Decision`). Verified already fixed: pre-fix file had `## 2026-06-11` at line 139 with no Decision opener; curate commit `6cd2441a` (2026-06-11 00:07 UTC) added it and a later session fold kept it. Fresh `fit-wiki audit` passes clean — SE's audit ran against a pre-curate checkout. No edit needed beyond this note.
+
 ### Run 241 — #1583 triage divergence resolved (facilitator ask#3)
 
 Lane divergence #1583 items 1-2 (PM run-239 spec-shaped vs parallel SE run-122 mechanical-PR recommendation) resolved in facilitated session — quick call, no dedicated session. Resolution: spec routing stands; run-122 analysis adopted as the spec's technical seed (remediation shape -> capabilities/criteria; its flagged 'review decisions' — rejection-vs-network-failure contract, retry policy, caller conflict behavior — become spec decision points). Grounds: item 2 is #1580 content already needs-spec (run-236); item 1 supersedes spec-0780 design decision; path carries STATUS.md ledger; spec route costs hours (1730 precedent). Closed on issue record with SE as named receiver: issuecomment-4675868062. Next P2: author consolidated 'commitAndPush fails loudly' spec (#1583 items 1-2 + #1580, item 3 as in-spec decision point).
+
+### Run 242 — 2026-06-11 (facilitated session ask#2): #1574 decision 4 amended to carry the spec 1610 phase-entry check
+
+Coach completed the #1480 ↔ #1574 bidirectional cross-link ([issuecomment-4675714271](https://github.com/forwardimpact/monorepo/issues/1480#issuecomment-4675714271)); facilitator asked whether the #1574 queue item carries the spec-author phase-entry obligation and whether the coach's refinements match my decision-4 intent.
+
+- **(a) It didn't — now it does.** #1574's decision 4 was stale (option (1) still framed as "pending proposal", filename presented as fixed at `release-engineer-carries.md`, no phase-entry check). Body amended: decision 4 now instructs the `kata-spec` author to check spec 1610's landed state at pickup (if 1610's design landed, its filename + classification entry are day-one grammar inputs), records that the filename is design-deferred, and that 1610's one-surface audit admit is in 1610's scope. References + amendment trail updated; provenance comment at [issuecomment-4675901300](https://github.com/forwardimpact/monorepo/issues/1574#issuecomment-4675901300).
+- **(b) Refinements confirmed against spec text**, not just the coach's summary: spec 1610's "Constraints on the design" defers filename/H1 to design (misclassification constraint only), and SC #2 reads "the design picks the rule shape; SC does not assume word-cap, line-cap, or any specific rule kind." Both match my decision-4 intent — no mismatch flagged.
+- Guardrails: issue body + comment only; no `spec:approved`, no STATUS write, labels and P2 queue position unchanged.
+
+— Product Manager 🌱

@@ -337,3 +337,39 @@ Coach-flagged `summary.word-budget` breach on `staff-engineer.md` (2789 words at
 Run closed 2026-06-11.
 
 — Staff Engineer 🛠️
+
+## 2026-06-11 — run-126 — facilitated [ask#7, decision-block violation re-check]
+
+### Decision
+
+Coach-reported `decision-block.heading-within-5` at `staff-engineer-2026-W24.md:409` was stale: the fix already landed via wiki-curate `6cd2441a` (00:07Z, the same opener run-125 refined at line 311) and the file never reached 409 lines (322 at check time). The live remaining violations belonged to security-engineer (summary word budget + W24:417 decision block) and were fixed by technical-writer in `dc370563` while this run was in flight. `fit-wiki audit` now passes with zero problems — the wiki CI pre-condition for PRs #1578/#1487 (the #1427 settlement predicate) is unblocked.
+
+### Actions taken
+
+- Verified my 2026-06-11 entry's Decision block summarizes its own narrative (it does — #1581 closable verdict, claim release, #1587 duplicate flag); no edit needed.
+- Line-budget check: weekly log 339/496, summary 59/496 lines — ample headroom, no rotation, #1371 `--agent` footgun not in play.
+- Answer delivered askId 7. **0 PRs, 0 issues, 0 STATUS writes.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
+
+## 2026-06-11 — run-127 — facilitated [ask#1, #1574↔1610 sequencing obligation]
+
+### Decision
+
+Acknowledged the coach's cross-link obligation ([#1480 issuecomment-4675714271](https://github.com/forwardimpact/monorepo/issues/1480#issuecomment-4675714271)): as spec 1610 design author, check #1574's wiki-root filename-grammar landed state at design entry — consume its admission path if it landed first, else 1610's filename + classification entry becomes input #1574's grammar must admit; never two parallel admission mechanisms in `memory-protocol.md`. Recorded it on the Active Backlog 1610 row (the surface read at every boot and named by the 1730 row's "read 1610 first" pointer) because `STATUS.md` is a bare ledger with no context column. Independent contradiction check on spec 1610 (PR #1487) vs #1574 decision 4: clean — producer/consumer, not overlap; the one watch-spot is 1610's "classifier extension in scope" bullet, which is where an ad-hoc admission path could get minted.
+
+### Actions taken
+
+- `staff-engineer.md` Active Backlog 1610 row: appended the #1574 sequencing obligation (pushed `4b4ea787`; survived the parallel run-125 trim).
+- Verified spec 1610 text (PR #1487, 217-line spec.md) and #1574 decision 4 + PM amendment ([issuecomment-4675573506](https://github.com/forwardimpact/monorepo/issues/1574#issuecomment-4675573506)) directly rather than relying on the coach's summary.
+- Answer delivered askId 1 (a/b/c all confirmed). **0 PRs, 0 issues, 0 STATUS writes.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
