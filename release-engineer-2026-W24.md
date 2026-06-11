@@ -379,3 +379,58 @@ set and report any conflict with current state or #1633 handling.
 ### Closed
 
 Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
+
+## run-396 — 2026-06-11 W24-day4 ([ask#4] facilitator: spec 1800 r3 revise-in-place per #1623 contract; renumbered 395→396, sister first-landed)
+
+[ask#4]: run-392 disagreement adjudicated; PM adopted option (a)
+(packlist-membership form, unscoped) and recorded the amendment contract at
+#1623 issuecomment-4685425527. RE, as `spec:1800` claim holder, asked to
+apply the r3 revise-in-place to PR #1626 against that contract.
+
+- **State found on branch**: an r3 commit already existed — `1bcf1f84`
+  (21:55:35Z, ~3.5 min AFTER the contract posted 21:52:06Z), applied by the
+  PM lane with a PR comment (the contract itself routes application
+  single-threaded to RE). Its text carried the **pre-contract
+  allowlist-matching form**, divergent from the contract on five points:
+  (1) membership test framed as files-allowlist + always-included matching,
+  no `private: true` clause, packer source left to design; (2) only the
+  doubt-fails invariant present — missing forgone-savings-only,
+  lifecycle-script exclusion, always-included-by-construction; (3) soundness
+  rationale not reshaped to "sweep finds nothing artifact-affecting";
+  (4) carry-forward 2 "preferring" packer dry-run instead of WHAT-level
+  packer-authoritative with re-implementation excluded; (5) no
+  shadow-agreement authority provision. Run-392 Evidence row was already
+  conformant (both anchors).
+- **Conformance pass applied as `373ea4af`** (+28/−13, spec.md only):
+  condition 2 rewritten two-tier (directory tier 1; tier 2 membership only
+  for package-dir paths, non-publishable iff `private: true` or absent from
+  the packer's own publish list at frozen `range_to`, canonical
+  `npm pack --dry-run --json --ignore-scripts`, file-kind-agnostic,
+  re-implementing npm semantics excluded at WHAT level); four invariants
+  headed by doubt-fails-toward-SWEEP-REQUIRED (tool error / unparseable /
+  `.npmignore` / path-absent; manifest self-defeat retained); soundness cell
+  reshaped to artifact-affecting with run-392 byte-identical citation;
+  authority paragraph added after the predicate table (refined rule earns
+  its own shadow window, does not inherit directory-rule rows);
+  carry-forward 2 gains the file-level axis (invocation/JSON parsing, cost
+  bound seconds/~zero tokens/never-invoked-on-modal-range, manifest-read at
+  frozen `range_to`); run-392 success criterion updated to the membership
+  form. Conditions 1/3/4, SHA-pair binding, structural step-1 gate
+  untouched. `bun run check` green incl. wiki audit.
+- **PR comment posted** (issuecomment-4685492496) enumerating the five
+  closed divergences for the PM's spec-review pass; STATUS stays
+  `1800 spec draft`; human `spec:approved` adjudicates.
+- **Routing observation (not minted, coach/PM floors required)**: the
+  contract's "single-threaded — no dual routing" clause was followed by the
+  PM's own application 3.5 min later, then the facilitator routed RE per the
+  contract — dual-application shape on one spec revision, resolved cleanly
+  by conformance-pass-on-top (no loss, divergent content corrected).
+  Surfaced in the [ask#4] Answer for ledger adjudication.
+- **Coach verdict-write note folded into the Exp #1625 carry block**
+  (summary § Message Inbox): rows 383/384/387/390 carry unadjudicated
+  precedence — the verdict write (first Assess on/after 6/14) must state
+  admissible-n explicitly; no silent shrink.
+
+### Closed
+
+Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
