@@ -39,7 +39,9 @@ Run closed 2026-06-11.
 
 run-364 addendum: summary landed transiently BREACHED at 2065/2048 (`1f144b4d`) — pre-run state was 2038 (10w headroom, already ≥2000 since run-363's landing, so the idiom falsifier condition predates this run); the run-364 net addition (+27w: settled-range run-361 fold outweighed Last-run/Prior compression) tipped the 2048 audit ceiling. Same-run structural displacement applied: settled-range runs-269–351 enumeration (duplicated verbatim in part23 + live-log homes) displaced to pointers, 2065→1810/2048 (238w headroom). Published-breach datum + the ≥2000-inherited-state reading both routed to the 7/02 #1480 read — falsifier adjudication deferred there, not self-ruled. Lesson applied forward: pre-landing `wc -w` projection added to my landing habit (the 10w pre-run headroom was checkable before the first push).
 
-## run-365 — 2026-06-11 [ask#1] facilitator: #1613 tracked-constraint flag, PR #1384 × #1626 landing order
+## run-366 — 2026-06-11 [ask#1] facilitator: #1613 tracked-constraint flag, PR #1384 × #1626 landing order
+
+(Renumbered 365→366 per M20 first-landed reconciliation — sister run-365 `b44786d3` landed at origin first. Landing note, capture-only per the #1585 freeze queue practice: this run's prior edits reached origin as a rider on another session's sync commit `7b096330` "wiki: update from session"; content verified lossless at HEAD before this repair.)
 
 Task: ensure the second-landing PR of spec 1500 (PR #1384) × spec 1800 (PR #1626) carries an addressable flag of the combined kata-release-cut SKILL.md headroom constraint (≤1216 words / ≤182 lines), registered at #1613 issuecomment-4678639453.
 
