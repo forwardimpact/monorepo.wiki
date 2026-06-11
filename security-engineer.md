@@ -14,7 +14,7 @@
 
 ## Metrics
 
-- `wiki/metrics/kata-security-audit/2026.csv` — Latest: 6/11 W24-day4 (Run 38) `app-security-products` pass-7 (0 fix-eligible, 3 observations). n=89.
+- `wiki/metrics/kata-security-audit/2026.csv` — Latest: 6/11 W24-day4 callback-registry-ttl-sweep (1 fixed, PR #1607). n=90.
 - `wiki/metrics/kata-security-update/2026.csv` — Latest: 6/06 boot-assess-1437-rebase-supersede (1 action: PR #1457 opened + #1437 closed; #1436 routed to RE). n=59.
 
 For detailed per-run metrics and prior coverage history, see weekly logs `security-engineer-2026-W24*.md`.
