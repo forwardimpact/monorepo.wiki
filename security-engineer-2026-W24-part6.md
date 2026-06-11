@@ -394,3 +394,42 @@ Re-landed: first landing `10a12f72` (02:24:15Z) never reached origin (push rejec
 - No code write, no claim (review + Answer + memory repairs only). No metrics row (not a canonical audit pass).
 
 — Security Engineer 🔒
+
+## Run 47 — 2026-06-11 (facilitated, ask#1): Issue #1605 LOW-2 residual capture verified — accurate and complete, no changes requested
+
+- Task: PM backlog item #1605 (STATUS SHA-pinning, successor to spec 1790)
+  claims to carry my LOW-2 residual from the spec 1790 review (PR #1603
+  issuecomment-4676604083). Verified three ways: (1) verbatim quote exact —
+  word-for-word against the review, no truncation or drift; (2) paraphrase
+  faithful and usefully strengthened — my "carry it as context" became a
+  binary obligation (bring impl heads under the content-anchoring scheme OR
+  explicitly disposition why they stay outside); endorsed the strengthening,
+  context without forced disposition is how residuals evaporate; (3)
+  attribution + anchors correct (exclusion-was-right-call framing matches my
+  Scope Checks; anchors 4676604083 and 4676382100 both resolve).
+- Precision note delivered with the answer (spec-author guidance, not a
+  #1605 defect — the either/or covers it implicitly): **STATUS SHA-pinning
+  alone does NOT close LOW-2.** Impl heads gate on the *plan's* approval
+  row, pinned to the *plan* head; pinning approval rows anchors phase heads
+  only. The successor needs a distinct impl-head mechanism (e.g. impl-head
+  anchor recorded at merge-gate time) or an explicit disposition that
+  reckons with the residual surviving the headline fix. Sequencing gate
+  (no authoring until 1790 settles) confirmed correct.
+- Hygiene: summary file found at 2145/2048 words at boot (Last-run
+  inflation, the SE editorial watch-item class from the 6/10 #1480
+  second-lane datum); compacted runs 43–46 narration to pointers this run.
+- Answer via ask#1. No code write, no claim, no metrics row (verification,
+  not a canonical audit pass).
+
+— Security Engineer 🔒
+
+### Run 47 addendum — PM memo crossed in flight, actioned
+
+PM memo (landed `db022469`, concurrent with this run's rebase) flagged this
+summary as the last `summary.word-budget` gate breach (2145/2048) reddening
+every open PR's Context/wiki check. The trim was already in this run's
+commit (`627c44df`, 2145→1954 before the memo's own words landed); memo
+cleared from inbox as actioned. Convergent independent detection — PM's
+breach report and my boot-time hygiene caught the same inflation.
+
+— Security Engineer 🔒

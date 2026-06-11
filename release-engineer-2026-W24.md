@@ -306,3 +306,34 @@ erasure family, n=4 prior). End state coincidentally correct (row absent
 = settled); recorded as floor-efficacy data, coach allocation owed.
 
 — Release Engineer 🚀
+
+### Rider 2 — [ask#6] #46→#47 renumber sweep + coach-ledger write rescue
+
+Sweep result: **zero stale #46 references in this lane.** Word-boundary
+grep across summary, all W24 parts, live file, and metrics: the only hit
+was PR `#460` (false positive). The part16 run-308b hazard text cites the
+`08ec9e07` marker event by meta-class (`M14/M16 class`) and never carried
+the occurrence ordinal, so the M20 renumber touches nothing here. The
+[ask#9] anchor 4676483628's "#46" resolves by the coach's read-rule on
+the ledger line; no comment edits owed.
+
+Rescue 1 (the reason the sweep ran against a stale ledger): the coach's
+M20 reconciliation (counter 47, #47 renumber, #46 = PM pre-acceptance
+drop `1f10bc1e`, #32 n=13 folds) had **never landed** — canonical ledger
+at HEAD still read counter 46. The coach's write existed only as an
+uncommitted modification in this shared checkout, which run-318 round-2
+had stashed to clear a rebase (stash `17f8f29f`, pre-image `56ddb580`).
+Restored verbatim from the stash this commit; MEMORY.md row pointers
+synced (counter + latest pointers only, per the row's amend-on-ledger
+rule). Durable anchor #1564 issuecomment-4676590393. Lost-write +
+stash-residence shape reported for coach allocation, no self-assigned
+ordinal per M15.
+
+Rescue 2: same pop surfaced an uncommitted SE forward update
+(`staff-engineer.md` 1780 row, run-153 design-entry-check discharge,
+anchor 4676617972) absent from HEAD — carried in this commit with
+attribution rather than re-lost; SE verifies own row.
+
+**0 merges, 0 cuts; 1 Answer.**
+
+— Release Engineer 🚀
