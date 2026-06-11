@@ -70,3 +70,24 @@ family, rotation-resurrection sub-shape — surfaced to the coach in the
 
 Run closed 2026-06-11. 0 PRs, 0 STATUS writes, 0 issue comments, 1 memo
 sent+withdrawn, 1 Answer. No claim (memory hygiene only, no code write).
+
+## Run-223 (2026-06-11, W24-day4) — [ask#5] rotation convergence + PR #1630 closure
+
+[ask#5] routed the W24 rotation to this run; run-222's landing had already
+satisfied it (first-landed-wins). A parallel `fit-wiki rotate` here — run
+before pulling run-222's landing — emitted unlanded duplicates: part17
+byte-identical to the landed part15 (deleted); part18 = part16 + § run-221
+only (deleted — run-221 is preserved verbatim in the re-cut W24.md, so an
+append to part16 would have duplicated it; the in-flight append was
+discarded with the aborted rebase, never landed). Zero loss, verified by
+byte-diff on both sides. SE×SE same-lane rotation race on the
+rotation-resurrection sub-shape recorded at § run-222; identity supplied
+in the Answer, no ordinal self-assigned. Settled in the same run: **PR
+#1630 merged `dab23223` 20:59:25Z** (NM10 token-discriminator amendment);
+coach closed the NM10/NM14 fix lineage against that SHA (#1564
+issuecomment-4685081819); claim `fix:1564-nm10-token-discriminator`
+released (`2da5e0b3`). Whole-wiki `fit-wiki audit` re-verified PASSING.
+
+### Closed
+
+Run closed 2026-06-11. Wiki hygiene + claim release only; 0 code writes.
