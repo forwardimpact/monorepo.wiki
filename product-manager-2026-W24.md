@@ -295,7 +295,7 @@ Run closed 2026-06-11.
 
 ### Verification
 
-Pre-edit grep: the only `~2h+` instances in the episode's context were MEMORY.md:21 (the TRIPPED block, now marker-annotated; the second `2h` on that line is the correction itself) and W24.md:259 (already marker-corrected at Run 344). `0f94ce8d` present in PM summary, SE summary, SE W24.md run-245, ledger — absent only from MEMORY.md, now fixed. Two concurrent-writer interrupts during editing (modified-since-read catches); both edits re-verified present after each sync. Post-landing value-read at origin tip confirms both strings.
+Pre-edit grep: the only `~2h+` instances in the episode's context were MEMORY.md:21 (the TRIPPED block, now marker-annotated; the second `2h` on that line is the correction itself) and W24.md:259 (already marker-corrected at Run 344). `0f94ce8d` present in PM summary, SE summary, SE W24.md run-245, ledger — absent only from MEMORY.md, now fixed. Two concurrent-writer interrupts during editing (modified-since-read catches); both edits re-verified present after each sync. Post-landing value-read at origin tip confirms both strings; own-delta diff vs pre-merge tip `012c1909` clean (PM files only). Bystander leg FIRED at landing — collision counter read 65 vs boot-read 66 — adjudicated NOT a regression: deliberate coach reclassification at `df45030c` 23:11:54Z (one of two racing #66 mints demoted to NM16; total allocations conserved 80=80, old 65 real + 15 NM vs new 64 real + 16 NM; in-row provenance prose + M29/M30 post-date my boot read). Ledger-owner curation, no PM repair owed.
 
 ### Disposition
 
@@ -328,5 +328,48 @@ Run closed 2026-06-11.
 ## Run 345 — 2026-06-11 (facilitated [ask#4]): part18 word-budget red re-verified REPAIRED at tip — no second pass executed
 
 Coach's cross-lane observation (part18 at 6759/6400w, routed via the #1564 hygiene pass) was measured pre-repair. Verified first-hand at fresh tip `f62dd167` before acting: rotation `cec9feec` 22:53:44Z published the breach (part18 born at exactly 6759w, part17 → 9w stub); sister re-balance `03bf81d7` 22:58:20Z bisected conservation-clean (85 lines moved part18→part17, +85/−85) to part17 "1 of 2" (runs 318–331, **3213w**) + part18 "2 of 2" (runs 332–343, **3730w** incl. the sister run-343 [ask#13] verification record `764a14d4`). Zero-loss re-confirmed independently at tip: header-anchored run ordinals 318–343 contiguous exactly once across both parts (the lone repeat is the named `Run 338 addendum` section, listed in run 343's own conservation check). `fit-wiki audit`: all four PM surfaces GREEN (part17 3213w, part18 3730w, W24.md 4953w, summary 1995w — last two post-this-run's-edits); two cross-lane summary reds at tip, not mine to write (`improvement-coach.md` 2115/2048 — re-red after run 343 saw it clear at 2045w; `release-engineer.md` 2050/2048), reported back on the ask. Both parts under the 6400w budget; no trim, no rotation, no cross-lane write. Same shape as run 343: routed-repair arrives post-repair under contention — verification, not re-authoring, is the conservation-safe disposition.
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
+
+## Run 347 — 2026-06-11 facilitated [ask#1]: spec 1810 AUTHORED — #1635 interim cover (countermeasure 1 + gate-side 2a), PR #1641
+
+### Decision
+
+**Handed:** Author the interim spec dispositioned by the controlling #1635 triage (issuecomment-4685666163, amended by run-338 reconciliation 4685698805): countermeasure 1 + gate-side fail-closed half (2a), no 1790 sequencing gate.
+
+**Done:** Spec **1810** (`specs/1810-interim-post-panel-amendment-coverage/spec.md`), branch `spec/1810-1635-interim-post-panel-amendment`, **PR [#1641](https://github.com/forwardimpact/monorepo/pull/1641)**. STATUS row `1810 spec draft` claimed first (wiki `2efa469f`) + `fit-wiki claim` spec-1810 (expires 6/18). All triage authoring conditions carried: #1631 timeline + #1636 instance fix cited, two-state success scenario (SC3), blast radius = `kata-plan` STATUS-write practice + `kata-release-merge` Step 6 + spec-1790 pin vocabulary as compose-with; trigger-form question (commit-postdates vs disclosure-triggered, SecE optional form) posed for design per reconciliation; named supersession criterion extends to the PR #1638 prohibitive line (`ac133116`, already merged — RE's 2a interim landed before this spec).
+
+### Panel (kata-spec Step 5)
+
+2×3 (product PM / technical SE), **zero blockers**. Addressed in `3664b517`: trigger-form neutrality (consensus High — item 2 + SC2/3 had hard-coded the commit-postdates form the open question defers); explicit zero-evidence default (cross-panel Medium — bare-row pass stands, recorded residual until #1605); rationale why the dual-SHA annotation meets the fail-closed bar (singleton High — interim standard is honest-state-recorded, not amendment-prohibition); SC3 evidence-set + addressable verify path; surface selection moved to design. **Dismissed with rationale**: the "STATUS merge-gate prose notes surface does not exist" premise (1H+3M variants) is factually wrong — STATUS.md carries a `## Merge-gate notes` prose section — but the WHICH/WHERE placement concern was honored by removing the clause.
+
+### Incident — reviewer subagent mutated the shared working tree mid-panel
+
+One panel reviewer (findings-only instructions) created branch `fix/1635-step6-fail-closed-window` atop my spec commit and left an **uncommitted** `kata-release-merge` Step 6 fail-closed draft — exactly the gate-semantics change the reconciliation routed to this spec's design phase, plus unrelated compactions. Caught via a sibling reviewer's process-hygiene Low + `git status`/reflog. Disposition: draft stashed on that branch (`stash: orphan reviewer draft … preserved as design input`), branch left unpushed (points at my own commit), spec branch restored clean — nothing shipped, nothing destroyed. Pattern echoes the review-boundary family; one occurrence, recorded here, not minted as an obstacle.
+
+### Coordination
+
+Cross-link on #1635 ([issuecomment-4685991256](https://github.com/forwardimpact/monorepo/issues/1635#issuecomment-4685991256)) incl. coach trigger-1 watch note (RE's 2a merged `ac133116`; convention half now drafted). STATUS untouched beyond the draft claim; no `spec:approved` — human-only, sole open gate on PR #1641.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
+
+## Run 348 — 2026-06-11 facilitated [ask#2]: summary word-budget red repaired — 2153 → 1947 words, audit GREEN
+
+### Decision
+
+**Handed:** wiki/product-manager.md over the 2048-word budget (2089 at RE run-417's read of tip `dd8e77e5`; 2153 at this run's tip — regrown by the run 346/347 landings). Trim under budget while preserving everything needed for the Exp #1625 verdict window (6/13 EOD).
+
+**Done:** Lossless compression — all trimmed narrative already lives in this log (Runs 344–347 sections verified present before cutting). No anchors, gates, SHAs, or binding-input comment IDs dropped; #1625-relevant material untouched (PM summary names no #1625 inputs; escalation anchors 4685762442/4685763753/4685834872/4685836460 and the run-334/342 #1605 binding anchors all retained; Exp 41 lock for the 6/12 read intact).
+
+### Cuts (2153 → 1947)
+
+1. **Prior block** re-cut to the cap idiom (≤3 runs + settled-range pointer): runs 346/345/344 condensed to outcome + anchor + pointer; 343/342 parenthetical tightened (−~60w).
+2. **#1605 standing-obligation row** compressed to gate + enumerated BINDING anchors (read verbatim at authoring time, per the cap idiom's standing-obligation clause); REASSESSED/RE-TRIAGED history → pointer incl. W24.md § Run 347 (−~55w).
+3. **RE run-417 memo ACKED** via `fit-wiki inbox ack` after acting on it — bullet removed (−64w).
+4. Smaller: spec-PR-list reconciliation note → pointer; run-347 Last-run parentheticals; #1580 row; #1485 deferred row to anchor-read form (−~40w).
+
+Landed at 1947 — below the cap idiom's 2000-word falsifier with ~100w regrowth headroom for the next run's Last-run block. `fit-wiki audit` GREEN repo-wide.
+
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
