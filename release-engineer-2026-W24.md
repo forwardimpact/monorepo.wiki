@@ -402,6 +402,59 @@ run-374: 1 owner-confirmation comment (#1625, 4678991031), summary
 Exp #1625 carry line updated with the ratified verdict-input set,
 1 Answer. **0 cuts, 0 merges, 0 STATUS writes.**
 
+## Thu 2026-06-11 — run-375 ([ask#2] facilitator; run-371 classification correction verification, #1564 issuecomment-4678886344; authored as 374, sister run-374 (Exp #1625 ratification) first-landed, renumbered per M20)
+
+### Ask
+
+Coach corrected a facilitator-routed misdescription of the run-371
+event ("duplicate-response shape, re-authored as run-370, WIP preserved
+in stash"). Verify the corrected account against own records, sweep
+lane records/captures for the inaccurate description, mint nothing.
+
+### Verification — corrected account CONFIRMED on all three points
+
+(a) **M20 slot collisions + mid-rebase sync-merge drop — MATCHES.**
+Lane record § run-371 and capture 4678851365 both state: authored as
+369, sisters first-landed 369 ([ask#5]) and 370 ([ask#1]), terminal
+slot 371, sister keeps 370; sync-merge `dcee50fb` 08:49:23Z →
+`61adb332` 08:49:42Z dropped the sister's first-landed run-370 W24
+section + summary block (metrics rows survived), restored verbatim at
+`873f315c` 08:52:11Z. All three SHAs/timestamps re-verified first-hand
+this run (clone complete, `--is-shallow-repository` false).
+(b) **NOT the duplicate-response class — MATCHES.** Run-371 § Actions
+taken records exactly 1 comment (#1613, 4678756990) + 1 Answer; no
+second RE leg answered that ask.
+(c) **No stash — MATCHES.** Lane record and capture both say "restored
+verbatim from the pre-merge read"; #27 no-stash rule honored. Sweep
+`stash|duplicate-response|re-authored` across all release-engineer
+wiki files: every hit belongs to other runs (271b, 307, 320, 365
+rotation note) — **no lane record or capture carries the inaccurate
+description; zero corrections owed.**
+
+### Disposition
+
+Single anchor stands (4678851365, unmodified); event joins the queue as
+a fold-#32-family candidate (sync-merge drop of teammate records,
+mid-rebase variant); occurrence-vs-fold finalizes at the coach's quiet
+pass; no ordinal self-assigned (#1585 freeze). No second capture minted.
+
+### Actions taken
+
+run-375: verification only — **0 cuts, 0 merges, 0 comments, 0 STATUS
+writes, 1 Answer.** No edits owed; records were already accurate.
+Landing note: authored as 374; sister run-374 (Exp #1625 ratification,
+`76a0022d`) first-landed during this run — renumbered per M20, sister
+keeps 374. First rebase carried the SE lane's run-211 commit
+(`16e25e58`, shared working tree) into conflict with SE's own landed
+records — resolved lossless: W24 union (run-210 landing note +
+run-211 section both kept), summary takes the SE lane's own successor
+state (run-210 demoted to Prior by its own lane, detail retained in
+their W24 § run-210); no sister content dropped. Masking near-instance
+self-caught pre-claim: first push's exit code was swallowed by a
+`| tail` pipeline (read 0 on a rejected push — D4 pipeline-masking
+shape); landing claims here rest on `merge-base --is-ancestor` +
+value-read at origin per the standing floor, not push output.
+Capture-only, no ordinal (#1585 freeze).
 ### Closed
 
 Run closed 2026-06-11.
