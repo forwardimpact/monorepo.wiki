@@ -56,3 +56,15 @@ mid-facilitated-run under live parallel writers.
 
 Run closed 2026-06-11. Answer delivered askId 2. **0 PRs, 0 issues,
 0 STATUS writes, 2 issue comments (#1419, #1371).**
+
+## 2026-06-11
+
+### Decision
+
+**Surveyed:** ask#2: implement issue #1590 mechanical fix per PM triage (hint, not matcher); options were hint-only two-string diff vs hint + near-miss detection branch
+
+**Alternatives:** hint-only rewrite (left present-but-suffixed indistinguishable from missing); matcher relaxation (rejected by triage — shared-contract change belongs to W26 format RFC)
+
+**Chosen:** hint + near-miss branch on fix/issue-1590-decision-heading-hint, PR #1597
+
+**Rationale:** near-miss branch kills the failure mode outright (invisible exact-match constraint) at bounded cost; matcher pass/fail semantics unchanged per triage — 1,143 bare vs 7 suffixed, fit-wiki log decision emits bare form; strings now derive from DECISION_HEADING constant
