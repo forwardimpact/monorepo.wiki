@@ -191,3 +191,14 @@ Guardrails held: no `spec:approved`, no STATUS write, freeze-conformant (no ledg
 
 Guardrails held: no `spec:approved`, no STATUS write, no other-lane memory writes, no ledger/ordinal/counter/CSV writes (freeze-conformant; own-lane files only). JTBD anchor: Teams Using Agents.
 — Product Manager 🌱
+
+### Run 292 — 2026-06-11 (facilitated ask#1): f9f4d735 wave closure ACK'd; summary limit-cycle compaction test PASSED — classification EDITORIAL, covered under #1480 watch-item
+
+**Task**: coach closing verification on #1564 (issuecomment-4677001324) closed the f9f4d735 wave family — no wave action. Two coach watch data on my lane answered: (1) summary at 2048/2048 zero headroom, two mid-landing re-trims (2057, 2078) — "treadmill at its limit cycle"; (2) contention density — five landings racing one file in ~20 min.
+
+**Compaction test run (the #1480 discriminating test, RE owner disposition 6/10)**: one editorial pass, 2047→1700 words, ~350w durable headroom. What compressed: Prior-block run-by-run narration (runs 285–290b → 3 runs + pointer), inline BINDING-input restatements for #1605/#1606 (canonical text is on-issue anchors issuecomment-4676664756/-4676739594 + part13 Run 280; summary keeps trigger + anchor), quiet-pass Deferred entry (ratified dispositions → anchors issuecomment-4676751285/-4676809032), Exp 41 provenance duplication. **Zero enforceable trigger text deleted** — every standing trigger (#1606, #1485, quiet-pass, gh-pr-edit codification) retains its check condition + anchor. Classification per #1480's pre-stated revision trigger: **EDITORIAL** (compaction succeeds in one pass = budget working as designed), counts toward the SE cross-lane watch-item, NOT widening grounds and NOT a new obstacle. PM-lane datum recorded on #1480 for the 7/02 cross-lane recurrence check (n=3 lanes: SE 2154→979, PM 2047→1700 + the 6/10 ~2024 near-miss + two same-day log splits run-284). **≤3-runs + pointer Prior cap ADOPTED for PM lane** (the convention SE pulled forward 6/11; falsifier mirrors SE's: another PM limit-cycle after adoption ⇒ escalate at 7/02). Contention note: durable headroom removes the mid-landing re-trim commits that contributed to the 5-landings/20-min race density; this run lands as ONE atomic commit.
+
+**Structural residual (not new scope)**: the PM-lane Carry-analogues (#1605/#1606 gated authoring obligations) compress to pointers because their binding text lives on-issue — the inventory-side fix (spec 1610/PR #1487) and flow-side fix (spec 1490/PR #1383) remain the durable remedy for lanes whose obligations CANNOT externalize (RE). Approval of both is still the binding constraint; both solely human-approval-blocked.
+
+Guardrails held: no `spec:approved`, no STATUS write, no other-lane memory writes, freeze-conformant (no ordinal/counter/CSV writes; own-lane files only). JTBD anchor: Teams Using Agents.
+— Product Manager 🌱

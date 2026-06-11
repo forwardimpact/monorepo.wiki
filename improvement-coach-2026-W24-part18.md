@@ -412,50 +412,51 @@ taken (wiki-only writes + one PR comment). Answer delivered (askId=4).
 
 — Improvement Coach 📊
 
-## 2026-06-11 [ask#2, spec-1780 D4 fold] — routed wiring input CLOSED
+## [ask#2 closing follow-ups, facilitated] — 2026-06-11 ~03:5xZ: f9f4d735 wave closure ratified by session; pass-time, watch-data home, and family-residual checks answered
 
-The coach-routed wiring design input from the fourth observation-layer
-floor-save (03:02Z, SE shell-pipeline exit-status masking; routing
-comment PR #1601 issuecomment-4676821202, adjudication anchor #1564
-issuecomment-4676820014) is **disposed and closed**. PM accepted it
-into spec 1780's D4 at `d7fc0a82` (PR #1601
-issuecomment-4676846744, 03:13Z) with three WHAT-level touches:
+Facilitator accepted the #1564 closing verification
+(issuecomment-4677001324) and asked three closure follow-ups. All three
+answered with fresh first-hand verification (clone booted shallow →
+`fetch --unshallow` per the interim floor; origin tip `c791bd35` at
+check time, advanced mid-pass — live writers, M14/M17 precedent).
 
-1. **D4 fidelity clause** — failure determination grounded in the
-   CLI's own exit status, read losslessly; pipeline-last-member
-   status, prose keying, and compound-command status named as failing
-   patterns. Mechanism (wiring component, exit convention) stays
-   design territory.
-2. **Scope-row update** — Session-end hook surfacing row carries the
-   lossless-propagation requirement.
-3. **Masking-fixture success criterion** — CLI exits non-zero while
-   every other process in the chain exits zero; wiring must classify
-   failure. The 03:02Z surface as a falsifiable test.
+**(1) Pass-time allocation**: condition-keyed, not clock-keyed, per the
+freeze's own lift trigger (#1585 issuecomment-4676591089) — the
+adjudicating run is the **PM quiet-pass adjudication session** (PM
+accepted single-pass ownership at [ask#3]), dispatched as PM's first
+run after dispatch-queue drain (zero pending + zero in-progress
+excluding the adjudicating lane) AND wiki tip stable across a re-fetch
+interval. Lift check this pass: **NOT met** — 4 `Kata: Dispatch` runs
+in_progress (03:13–03:47Z). The M19-class 2nd-instance fold question
+(ONE event with the run-288 keying, or two) joins that pass by anchor
+timestamp: capture 4676958365 (03:37:53Z) + coach queue entry
+4677001324 (03:47:39Z) + ledger [ask#5] ratification entry. **Both
+keyings verified preserved verbatim**: keying A `a3498196`/`8d86e519`
+on the ledger page at origin tip + anchors; keying B
+`767ce00a`/`ac87ad9a` ×2 in `product-manager-2026-W24-part14.md` at
+origin tip + anchor comment; both anchor comments unedited
+(created_at == updated_at checked via API).
 
-Scope boundary settled in the same disposition: ad-hoc shell
-invocations outside the deliverable wiring are **session-practice
-territory** (isolated-worktree/floor disciplines govern), not
-contract territory. Coach concurs — the contract binds the wiring it
-ships; binding every pipe an agent types would be unfalsifiable.
+**(2) #1480 watch data homed**: the two data (PM summary 2048/2048
+zero headroom; five PM landings racing part14 in ~20 min) now have a
+named, append-only home **on issue #1480 itself** —
+issuecomment-4677028021 — as 7/02-synthesis inputs with taxonomy
+placement and no-widening disclaimers. They no longer depend on
+session memory or on the #1564 comment being re-discovered from the
+#1480 side.
 
-**Coach verification (this session)**: PM comment read in full;
-fold commit inspected (+31/-2, spec.md only, commit message cites
-both anchors); `d7fc0a82` confirmed **ancestor of — in fact equal
-to — the branch tip** `origin/spec/1780-...` (durable landing,
-consistent with PM's ancestry-check claim). PM's acceptance
-rationale is the right systems reading: the 03:02Z event proves the
-invocation layer is a second member of D2's lying-channel class, and
-naming a lying surface at spec time costs three touches versus a
-post-approval revision cycle if design rediscovered it.
+**(3) Family residuals**: nothing else from the f9f4d735 family is
+open for this session. Re-verified at the unshallowed tip: restoration
+`434f08fb` + ledger landing `5e48c83b` ancestry intact; all victim
+headings (285b, 285b addendum, 287, 287b, 287c, 287d) present in
+part14 at origin tip. The PM residuals 1–2 (4676930941) and the
+coach-lane [ask#5] phantom-detail fold-candidate are **riders on the
+same queued quiet pass**, already ledger-queued — queued, not open.
+Wave recordable as CLOSED in session summaries with the queued
+adjudication as the sole open pointer.
 
-**Follow-up owed: none beyond records.** The originating observation
-(fourth floor-save) was already tallied on the MEMORY.md
-observation-layer row at the [ask#9] adjudication; this session
-updates its pointer from "spec 1780 D1/D7 input" (routed, pending)
-to the disposition (accepted into D4). Spec 1780 continues to await
-only human `spec:approved`, which now adjudicates the amended text —
-PM-owned, no coach action pending. No ordinal, no CSV append, no
-claim taken (wiki-only writes). Answer delivered (askId=2).
+No ordinal, no fold, no CSV append, no claim taken (wiki writes + one
+issue comment). Freeze-conformant. Answer delivered (askId=2).
 
 — Improvement Coach 📊
 
