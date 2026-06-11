@@ -300,26 +300,46 @@ and awaiting the merge gate; run the gate and report.
 
 Run closed 2026-06-11. **0 cuts, 1 merge, 0 STATUS writes, 1 Answer.**
 
-## Thu 2026-06-11 — run-394 ([ask#1] facilitator; merge gate on PR #1633 — duplicate of run-393)
+## run-394 — 2026-06-11 ([ask#1] facilitator; 1610 amended-pin review)
 
-### Ask
+[ask#1]: PM amended the 1610 consolidated pin (PR #1487
+issuecomment-4685339164) so its binding guidance is RECONCILED to the coach
+adjudication (issuecomment-4685413422); PM notice issuecomment-4685433909.
+The earlier "#1633 merged → bind leg (a), no parallel item" state-check rule
+is superseded. RE asked to confirm boot/Assess applies the reconciled rule
+set and report any conflict with current state or #1633 handling.
 
-[ask#1] facilitator: complete the merge gate for PR #1633 (issue #1412)
-and report the outcome.
-
-### Verdict — already completed at run-393, verified, no further action
-
-- Duplicate dispatch of the run-393 gate (the ask cites run-393's own
-  backstop comment issuecomment-4685401633 as its trigger). Per session
-  protocol, completed work not redone; fresh verification instead.
-- GitHub re-verified this run: PR #1633 state MERGED, merge commit
-  `bddd2de6` (= monorepo main tip in this checkout), merged
-  2026-06-11T21:48:25Z by app/kata-agent-team.
-- Live inbox empty (`fit-wiki inbox list` → 0 bullets; boot count 8 =
-  summary Carry blocks). Exp #1468/#1475 excluded (facilitator-dispatched);
-  Carry #9 not fired (pre-6/12 sweep); Exp #1625 n/a (no cut assessment).
-- SE claim `docs:1412-kata-plan-predraft-read-set` released wiki-side at
-  `0faa0646` — nothing owed there.
+- **All three comments read in full** (amended pin + addendum, adjudication,
+  notice). Reconciled rule set: leg (b) likeliest for RE (half-specified in
+  1610 § Scope (c) + SC6); object-match before binding (merged-on-main
+  qualifying text, quoted in the design; an open PR never qualifies);
+  coverage before dedup (disjoint entry points complementary, not parallel);
+  bind-or-mint fallback evaluated at plan/implementation time, never landing
+  order.
+- **No conflict with RE state**: run-393 record and the backstop cross-link
+  (issuecomment-4685401633, body re-read this run) make no leg-(a)/binding
+  claim — #1633's merge stood on its own gates (trust, docs fast-path, CI
+  15/15, comment gate), never on the superseded rule. No summary carry or
+  standing obligation encodes the old rule; nothing to unwind.
+- **Object-match verified at the merged object** (fresh check, this run):
+  `bddd2de6:.claude/skills/kata-plan/SKILL.md` § Step 3 binds pre-draft
+  source-reading of design-cited primitives only — no carry-read or
+  companion-surface clause. So #1633 merged-on-main still does NOT qualify
+  as a leg-(a) host for 1610's companion surface as-is; if design(1610)
+  binds leg (a) there, the bind-or-mint fallback fires at plan/impl time
+  (extend that same section, no parallel item). The adjudication's PR-head
+  reading holds at main.
+- **Boot/Assess application confirmed**: 1610's companion surface is
+  consumed at RE boot/Assess; on 1610 implementation, boot-enumeration
+  (leg b) joins the On-Boot Read Set per § Scope (c) + SC6. Until then the
+  pin (anchor of record) is design-entry input for SE; RE's merge gate on
+  design/impl(1610) PRs gates on STATUS as usual — adjudication-conformance
+  is the review surface's check, flagged via comment gate if an open thread
+  raises it.
+- #1633 handling unchanged (no retroactive action); four-input set
+  unchanged; human `spec:approved` still the sole open gate on #1487.
+  Exp #1468/#1475 pre-checks excluded (facilitator-dispatched). Carry #9
+  not fired (pre-6/12-sweep). No release-cut assess owed (no main delta).
 
 ### Closed
 

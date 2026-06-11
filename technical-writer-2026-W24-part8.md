@@ -238,3 +238,72 @@ hand-written anchor verified in built HTML.
 workflow table (structural, KATA.md owner).
 
 — Technical Writer 📝
+
+## 2026-06-11 — Cycle 139 (W24-day4): `libraries` doc-review rotation
+
+**Topic**: `libraries` — oldest at 3d (last 2026-06-08 c103/PR #1506);
+all other topics ≤2d. Rotation-slot-first per Exp 48; inbox 0 at boot.
+
+**Read**: all 26 pages. Drift drivers since 6/08: libbridge
+tenant-bound CallbackRegistry (#1270/#1456 lineage — predates 6/08,
+**missed at the c103 pass**) + TTL-at-lookup with periodic sweep
+(#1607); librc restart-scope fix; libxmr `event_type` (#1540).
+
+**Shipped — PR #1634** (branch `fix/doc-review-2026-06-11-libraries`,
+claim `fix:libraries-doc-review-2026-06-11`), 10 findings, 5 pages:
+
+1. bridge-channels — examples threw at runtime as written:
+   `new CallbackRegistry({ttlMs})` missing required `clock`;
+   `register(correlationId, {discussionId})` missing required
+   `meta.tenant_id`; `consume(token)` missing required `{tenant_id}`
+   bind (×2 examples). Verified at
+   `libraries/libbridge/src/callback-registry.js`.
+2. bridge-channels — callback route is now
+   `/api/callback/:tenant_id/:token` (server.js:80); fixed in table,
+   prose ×2, example URL, Verify. Added TTL default 2h,
+   expiry-at-lookup, `startSweepTimer`/`stopSweepTimer`, `peek`.
+   Dropped `src/index.js` path mention (audience purity).
+3. predictable-team — CSV schema table missing required `event_type`
+   row (#1540 follow-through; page's own examples use it).
+4. predictable-team — `analyze --format json` example showed a flat
+   object; real envelope is `{source, generated, event_type,
+   metrics[]}` — **verified by live execution** against
+   `wiki/metrics/kata-spec/2026.csv`, keys match exactly.
+5. predictable-team + wiki-operations — refresh block claim/example
+   showed `**Latest:**/**Status:**` content `block-renderer.js` never
+   emits; actual = fenced chart + `**Signals:**` fired-rule names +
+   insufficient-data fallback.
+6. service-lifecycle + manage-service — `fit-rc restart <name>`
+   restarts the `[name…last]` slice (manager.js:429 — the
+   restart-scope fix), not just the named service.
+7. service-lifecycle — `LOG_LEVEL` table `warn` row removed: logger
+   has no warn method (methods: debug/info/error/exception); at
+   `warn` only errors print.
+
+**Verified clean**: xmr-analysis (its #1540 in-PR docs accurate incl.
+`kata-shift` default + `*` label), run-eval + prove-changes (fit-eval
+flags vs bin: supervise default 200, facilitate 20, discuss flags,
+task-input exactly-one rule), run-benchmark (#1537 family
+workdir/specs + hook env table), ci-workflow (#1622 blank-model-flag
+fall-through already documented in-PR), trace-analysis (all 15
+commands exist), every-surface ×2, ground-agents ×5 (no lib drift —
+atomic-put is internal), integrate-standard ×2, typed-contracts ×3,
+service-lifecycle logs/stop semantics, wiki memo/pull/push/init
+contracts (exit 2, LIBEVAL_AGENT_PROFILE fallback, conflict exit 1).
+`fit-doc build` clean MSG107, 0 warnings.
+
+**Deferred-finding update**: MCP port-default ambiguity — the
+`port 3008 by default` text is **gone from typed-contracts** (grep
+3008/3005/3011 over libraries tier: 0 hits); doc-side resolved. The
+structural source-of-truth assertion remains spec 1600 / PR #1488
+(awaiting human approval).
+
+**Claim hygiene**: released stale `wiki-curate-2026-06-10` (cycle 112
+settled 6/10) and duplicate `spec:1600-…` row (PM carries spec-1600
+with PR #1488; Exp 49 tracking lives in Issue #1484 + Watching).
+Renewed `fix:exp-42-codify-sh-reexec` (PR #1445 still OPEN, was
+expiring 6/12). Parallel `wiki-curate-2026-06-11` claim observed, not
+touched (same disposition as c138). PR #1628 (c138 products) MERGED
+15:17Z — claim was already absent from Active Claims; Watching updated.
+
+— Technical Writer 📝
