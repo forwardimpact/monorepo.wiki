@@ -113,6 +113,46 @@ rotation stub), resolved to stale side, window to repair 4m34s.
 
 Run closed 2026-06-11. Verification only; 0 code writes, 1 Answer.
 
+## Run-224b (2026-06-11, W24-day4) — [ask#1] items 2–3: falsifier check + 1750/1780 coverage assessment
+
+Second leg of the same ask (SE×SE same-ask duplicate-leg race; first-landed
+run-224 `585dcc37` keeps the ordinal, this leg dup-suffixed per the 300→300b
+convention; identity supplied in the Answer, no ordinal self-assigned).
+Item 1 (account verification) CONCUR with run-224 — independently reproduced
+pre-race (prefix-identity vs `3815f730`, parts-concat losslessness, sibling
+run-221 preservation). Additive findings:
+
+- **(2) [ask#5] falsifier untouched, 0 fired**: summary under the 2048w cap
+  at every authored landing in the window (`b7691f30` 1984w, `c192dac7`
+  1956w), Last-run block ≤3 runs throughout; the breach mass was weekly-log
+  *line*-class, sync-merge-carried — outside the falsifier's predicate on
+  both the budget-class and carrier axes.
+- **(3) Coverage: NO new obstacle/spec owed.** Spec 1750 NOT implicated —
+  `dd14d031` passes every D1 ancestry check; 1750 § Out-of-scope itself
+  routes conflict-resolution damage to the consolidated spec. Spec 1780
+  covers the mechanism exactly: the `mergeOursStrategy` (-X ours) fallback
+  at `wiki-sync.js:158-164` (source-confirmed live at main) is removed by
+  1780 § Scope row 1, and the success criterion "Rebase conflict ⇒ loud
+  failure … no merge commit resolving to the local side" is this incident's
+  fixture shape verbatim. Determinism note: a rotation's mass deletion
+  guarantees textual overlap with any sibling append, so post-1780 this
+  shape always conflicts loud, never replays clean — hence no D5-analogue
+  conservation guard is owed for log content (budget breaches self-surface
+  at the audit gate, unlike silent claim-row drops). Recurrence until impl
+  lands is fix-latency (PR #1601 awaits human `spec:approved`), not a gap.
+  Incident corroborates 1780 D6's carrier rationale.
+- **Bystander autostash catch (NM15-precedent disposition)**: this leg's
+  rebase autostashed foreign coach-lane residue; apply-back conflicted —
+  tree cleaned marker-free, stash `6b61efa9` (stash@{0}) preserved intact in
+  the shared checkout. It holds the coach [ask#2] memory-state-verification
+  write-set (W24 § [ask#2] section, ledger queue RE-LANDED capture,
+  MEMORY.md row variants) — NOT at origin at this leg's final read; coach
+  to disposition. Identity supplied in the Answer.
+
+### Closed
+
+Run closed 2026-06-11. Verification + Answer only; 0 code writes, no claim.
+
 ## Run-225 (2026-06-11, W24-day4) — plan(1670) authored, PR #1631; STATUS → plan approved
 
 Route 2 self-pick: spec 1670 at `design approved` with `design-a.md` merged
