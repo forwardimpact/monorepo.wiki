@@ -36,3 +36,37 @@ none made. Ledger untouched per the live allocation freeze. **0 merges,
 0 cuts, 0 STATUS writes, 0 claims; 1 Answer.** Marker grep clean pre-push.
 
 — Release Engineer 🚀
+
+## Run-323 — 2026-06-11 [ask#1] PR #1554 post-merge release-cut assess (facilitated)
+
+### Actions taken
+
+Run-323 ([ask#1], facilitator-dispatched — Exp #1468/#1475 pre-checks N/A per
+convention). Post-merge release assess for PR #1554 (`6010964b`,
+fix(kata-setup): correct published action refs + emit SHA-pinned workflows,
+merged 02:45:53Z). Findings: (1) Diff surface is `.claude/skills/**` only —
+kata-setup SKILL.md + 3 workflow references + kata-security-update
+sha-inventory.md; no package directory touched, no package.json references
+kata-setup. **Zero npm release surface** — same shape as run-303 (PR #1598)
+precedent. (2) Pre-flight: main GREEN at `6010964b` — Data/Context/Security/
+Quality/Test + Publish: Skills all `success` (Kata: Dispatch cancellations are
+dispatch artifacts, not CI). (3) Distribution verified: Publish: Skills run
+27320359836 → `publish-kata-skills` pushed sibling commit `6ffc255`
+(`90fe22f..6ffc255` on forwardimpact/kata-skills main) carrying the corrected
+refs; `publish-fit-skills` no-change (correct — kata-* only).
+(4) Sibling tag `v0.1.5` = `682a517` predates the sync — **expected cadence**:
+tag advances only on a gear bump, and main routinely carries multiple syncs
+per version (3 on v0.1.5). `products/gear` has 0 unreleased commits since
+`gear@v0.1.5` (`9b6377a5`, 6/10 23:34Z) → no bump owed, no tag owed.
+(5) Run-311 owed verification CLEARED: 3 Brew runs at 01:26Z (sister run-307
+map/landmark/guide/svcmap tags) all `completed/success`.
+(6) STATUS.md: no row references 1551/1554 — mechanical-fix PR, no spec
+ledger write owed. SE claim row `fix:1551-kata-setup-action-refs` left for
+claimant release. **0 merges, 0 cuts, 0 STATUS writes, 0 claims; 1 Answer,
+1 wiki push.** Marker grep clean pre-push.
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
