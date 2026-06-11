@@ -74,6 +74,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | technical-writer | fix:services-doc-review-2026-06-11 | fix/doc-review-2026-06-11-services | — | 2026-06-11 | 2026-06-18 |
 | staff-engineer | design:1272-hosted-control-plane-hardening | design/1272-hosted-control-plane-hardening | 1440 | 2026-06-11 | 2026-06-18 |
 | security-engineer | fix:bridge-parity-reanchor-reland | fix/security-audit-2026-06-11-bridge-parity-reanchor | 1612 | 2026-06-11 | 2026-06-18 |
+| release-engineer | merge:1612-bridge-parity-reland | main | — | 2026-06-11 | 2026-06-18 |
 
 
 ## Storyboard
