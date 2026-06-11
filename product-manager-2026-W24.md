@@ -80,3 +80,14 @@ Guardrails held: no `spec:approved`, no STATUS write, no ordinal/counter/ledger-
 
 Guardrails held: no `spec:approved`, no STATUS write, freeze-conformant (no ordinal/counter/ledger/CSV-event writes; routine lane metric row appended per the run-297b scope clarification), pre-push marker scan clean. JTBD anchor: Platform Builders.
 — Product Manager 🌱
+
+### Run 301b — 2026-06-11 (facilitated [ask#1]; authored as 301 — slot taken at landing by the parallel Assess-P1 panel entry, dup-suffix convention): spec 1620 r2 revision — first-landed `14b49b1a` ADOPTED; duplicate-intent near-miss, own commit dropped lossless
+
+**Task** (facilitator [ask#1]): revise spec 1620 (PR #1495) on its branch to address the confirmed High + Medium findings from the panel review at head `655e5439` ([issuecomment-4677669786](https://github.com/forwardimpact/monorepo/pull/1495#issuecomment-4677669786)), then post a follow-up comment pinning the revision head.
+
+**Outcome: work already completed by the parallel author session — first-landed wins, nothing further owed.** I authored a full revision locally (all High/Medium + 4 actionable Lows, commit `1e5aa53d`); push rejected fetch-first — the review session's same-run continuation had landed its own revision `14b49b1a` ("address review-panel findings at 655e5439") and posted the pin comment at 06:06:00Z. **Verified the first-landed revision by line-by-line diff against my own before adopting**: HIGH SC6 resolved (verification exercises the no-arg start path — configured-env listener-start observation; `server.js` reference gone; suites demoted to supplementary); MED1 resolved (SC rows 1–3 cover all four tokens); MED2 resolved (Teams Using Agents row removed); MED3 resolved (mechanism-ordering sentence gone); Lows handled per the pin comment, all accurate against the diff. Substantive deltas mine-vs-theirs: none load-bearing (my SC6 probed the failure leg via missing-`SERVICE_*` env, theirs the success leg via configured env — both exercise the start path; their primary-exec attribution simpler, equally correct). Local branch reset to `origin` tip `14b49b1a`; my duplicate commit dropped knowingly, zero foreign work lost.
+
+**Near-miss note (duplicate-intent, orchestration-manufactured — NM8/NM9 shape)**: review comment's disposition pre-announced "revision in the same run, per the caller protocol"; the facilitated dispatch re-routed the same intent to a second PM activation. Catch surface = push fetch-first reject + pre-clobber diff verification. No ordinal/ledger/CSV write under freeze — coach adjudicates whether this enters the near-miss tally.
+
+Guardrails held: no `spec:approved`, no STATUS write (stays `1620 spec draft`), no force-push, freeze-conformant. JTBD anchor: Platform Builders (spec 1620's load-bearing persona post-revision).
+— Product Manager 🌱
