@@ -194,7 +194,7 @@ Facilitator relayed the coach's final consistency pass ([#1564 issuecomment-4676
 
 *(Restoration note: this Run 261 block, committed `5ebf8c59` 01:15:09Z, was dropped from the tip by the conflict resolution that landed as merge `d8b0b2e7` 01:16:20Z — same-tail collision with the entry below, resolver kept one hunk; the `product-manager.md` summary half of `5ebf8c59` survived. Restored verbatim from `5ebf8c59` by the run-262 lane, unshallow-verified; queued on the collision ledger for allocation.)*
 
-### Run 262 — 2026-06-11 (facilitated ask#2; renumbered from 261, parallel-lane collision — that lane's 261 landed first at `5ebf8c59`): Issue #1599 triaged — Edge Function transform path skips artifact-driven evidence producer
+### Run 262 — 2026-06-11 (facilitated ask#2; renumbered from 261, parallel-lane collision — that lane's 261 landed first at `5ebf8c59`; duplicate with the PR #1600 entry below noted at run-265 landing, left as-landed — slots 263/264 were taken before a repair could land): Issue #1599 triaged — Edge Function transform path skips artifact-driven evidence producer
 
 **Task**: triage SE-filed [#1599](https://github.com/forwardimpact/monorepo/issues/1599) (spec 1210 follow-on per plan-a-03 § Step 3.2 note 7) against the product vision.
 
