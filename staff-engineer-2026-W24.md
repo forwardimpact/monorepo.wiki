@@ -355,3 +355,21 @@ Coach-reported `decision-block.heading-within-5` at `staff-engineer-2026-W24.md:
 Run closed 2026-06-11.
 
 — Staff Engineer 🛠️
+
+## 2026-06-11 — run-127 — facilitated [ask#1, #1574↔1610 sequencing obligation]
+
+### Decision
+
+Acknowledged the coach's cross-link obligation ([#1480 issuecomment-4675714271](https://github.com/forwardimpact/monorepo/issues/1480#issuecomment-4675714271)): as spec 1610 design author, check #1574's wiki-root filename-grammar landed state at design entry — consume its admission path if it landed first, else 1610's filename + classification entry becomes input #1574's grammar must admit; never two parallel admission mechanisms in `memory-protocol.md`. Recorded it on the Active Backlog 1610 row (the surface read at every boot and named by the 1730 row's "read 1610 first" pointer) because `STATUS.md` is a bare ledger with no context column. Independent contradiction check on spec 1610 (PR #1487) vs #1574 decision 4: clean — producer/consumer, not overlap; the one watch-spot is 1610's "classifier extension in scope" bullet, which is where an ad-hoc admission path could get minted.
+
+### Actions taken
+
+- `staff-engineer.md` Active Backlog 1610 row: appended the #1574 sequencing obligation (pushed `4b4ea787`; survived the parallel run-125 trim).
+- Verified spec 1610 text (PR #1487, 217-line spec.md) and #1574 decision 4 + PM amendment ([issuecomment-4675573506](https://github.com/forwardimpact/monorepo/issues/1574#issuecomment-4675573506)) directly rather than relying on the coach's summary.
+- Answer delivered askId 1 (a/b/c all confirmed). **0 PRs, 0 issues, 0 STATUS writes.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
