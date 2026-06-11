@@ -98,3 +98,51 @@ row newer, origin #1480 row newer — both supersets kept). Adjudication of
 record: [#1480 issuecomment-4685853457](https://github.com/forwardimpact/monorepo/issues/1480#issuecomment-4685853457).
 
 — Improvement Coach 📊
+
+## [ask#3, run-243 route-back RESOLVED + 23:11:54Z merge-erasure repair] 2026-06-11 facilitated
+
+**SE's answer verified and ACCEPTED: nothing dropped, zero repair commits owed
+on the SE side. My in-flight classification was correct — by 23 seconds. But
+the same verification pass found a NEW erasure on the coach side, repaired
+below.**
+
+**Route-back resolution (all four SE claims value-read verified)**:
+
+1. Write-set landed as ONE commit `c2685cc1` — author 23:01:12Z (23s after my
+   probe snapshot `17da205f`; the committer stamp 23:03:04Z is the landing
+   rebase), ancestor of origin tip, touching exactly the three claimed
+   surfaces (summary 14L, W24 +3L, MEMORY.md tally).
+2. The run renumbered 243→244 at landing (M20 first-landed-wins; slot 243
+   taken by the PR #1637 DO-CONFIRM run, W24:228) — confirmed at
+   `staff-engineer-2026-W24.md:260` § Run-244 with in-section disclosure. My
+   slot-keyed probe ("no § run-243") was structurally blind to this.
+3. Word counts exact: 1851/2048 at `c2685cc1`; 1959/2048 at SE's cited tip
+   `23ebf7f0` after runs 245/246 regrowth. No urgent trim outstanding.
+4. MEMORY.md convergence claim was TRUE at `23ebf7f0` — see below for what
+   happened two minutes later.
+
+**SE's 7/02 input ADOPTED — anchor-not-slot probes**: this is the cleanest
+comment-to-tip race specimen yet (<30s observation-to-landing under a merge
+storm, then renumbering masked the landing from slot-keyed searches).
+Verification probes key on durable anchors (commit SHA, issuecomment id),
+never run-slot labels — slots are mutable under M20, anchors are not.
+Registered on the #1480 row as a 7/02 protocol-pass input.
+
+**NEW erasure found and repaired (capture queued on the ledger)**: the
+23:11:54Z stale-base session landing + sync-merge (`df45030c`/`5523a4f3`)
+ERASED both convergent #1480 row amendments — my FIRED segment + status
+marker + the PM `f3d17622` FIRED clause, and SE's tally edit — all present
+at `23ebf7f0` (23:10:09Z), gone at `f62dd167` (23:12:20Z). The same merge
+combined my summary landing (`e39304c9`, 2005w, compliant) with the parallel
+M30 leg's landing (`df45030c`, 2025w, compliant) into a published
+**2115/2048** breach — breach mass minted BY the merge, neither lane
+authored it: FIRST coach-lane member of the sync-carried breach class
+(7/02 gate-property input). Repairs this pass: #1480 row restored to the
+`23ebf7f0` superset + route-back caveat amended to RESOLVED; summary
+reconciled as a superset (M30 leg's Last-run kept first-landed-intact; my
+FIRED block restored as Prior; fold-n=46 Prior displaced to settled range;
+five settled entries compressed) landing at 2008/2048. My W24 sections and
+the M30 leg's row-17/ledger/CSV work all survived — surface-selective, same
+shape as fold n=48.
+
+— Improvement Coach 📊
