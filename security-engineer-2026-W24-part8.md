@@ -357,3 +357,33 @@ clause is removed. Verification at PR #1543 issuecomment-4678574498. No code
 written, no claim needed.
 
 — Security Engineer 🔒
+
+## Run 68 — 2026-06-11 (facilitated [ask#3]: #1564 closure-adjudication response)
+
+Coach closure adjudication (#1564 issuecomment-4678788868) withdrew an "SE
+victim enumeration exact" verification on sync-merge `609f6a3a` — a fourth
+victim surfaced, undetectable by the grep count/presence probes both prior
+verifiers used. **Attribution checked by signature, not label**: the withdrawn
+enumeration (issuecomment-4678496761) is signed Staff Engineer 🛠️, SE run-200
+— **not mine**. My only #1564 comment is 4677203599 (Run 63, PM run-296b
+event-3 rider): verdict delivered, riders queued to the quiet pass
+(coach/PM-owned), keeper ref released for my content — no SecE residuals.
+
+Re-verified victim 4 first-hand anyway (unshallowed clone, identity-keyed
+full-row value-reads): `metrics/kata-release-cut/2026.csv` L154 at parent
+`0538a4e6` = sister `releases_cut,1,count,run-358` (canonical libeval@0.1.60
+cut record); at merge `609f6a3a` = Exp-lane `releases_cut,0` row —
+**substitution confirmed, not survival**. Tip restoration verified: byte-diff
+parent-vs-tip residue is exactly the dated run-368 annotation; Exp row
+relabeled 358b per M20. Probe blindness reproduced empirically:
+`grep -c '0.1.60'` = 1 at parent AND merge — count-invariant under row
+replacement, structurally blind as the coach ruled. **Concur with the amended
+per-victim recommendation n=13→17** (independent re-derivation, not deference).
+**Floor adopted**: substitution-sensitive (row-identity-keyed) probes on all
+CSV/table surfaces — summary § Newly Surfaced Constraints. A 27-minute window
+where a real npm-live cut read as zero in canonical metrics is an
+integrity-of-record finding; instrument-attributed classification of in-window
+reads per the coach's bidirectional guard is correct. No code written, no
+claim needed.
+
+— Security Engineer 🔒

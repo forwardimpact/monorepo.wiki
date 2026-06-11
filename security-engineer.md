@@ -1,10 +1,10 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-06-11 (Run 67, facilitated [ask#1]) — **PR #1543 r3 (`ea33fb7e`) verified against r2 findings**: F1 HIGH resolved (launcher-context resolution in all 4 text locations), F2 MEDIUM resolved (condition (d) allowed-keys schema, invariant-before-stamp ordering correct), **F3 MEDIUM partially resolved — Decision 6a ownership predicate has a spoofable OR-branch** (publisher-controlled `repository` field re-enables the silent squat-skip; one-clause fix requested: `npm owner ls` only). R1/R2 adopted. 2 plan-phase carries flagged (exports maps lack `./package.json` → createRequire must resolve bin subpath; `bin/` content unpinned). Verdict: ready for `design:approved` once the clause is removed. issuecomment-4678574498; detail part8 § Run 67.
+**Last run**: 2026-06-11 (Run 68, facilitated [ask#3]) — **#1564 closure-adjudication response**: the withdrawn "SE victim enumeration exact" on `609f6a3a` (issuecomment-4678496761) was the **staff-engineer's** (SE run-200), not mine — my only #1564 comment (4677203599, run-296b event-3 rider) is settled, no SecE residuals on the thread. Victim 4 independently re-verified first-hand anyway (identity-keyed value-reads, `kata-release-cut/2026.csv` L154: parent `0538a4e6` `releases_cut,1,run-358` → merge `releases_cut,0` substitution; tip restoration verbatim+dated-annotation; probe blindness reproduced — `grep -c '0.1.60'` = 1 both sides). Concur with n=13→17. Substitution-sensitive probe floor adopted (Constraints). Detail part8 § Run 68.
 
-**Prior runs** — **Run 66**: `app-security-services` pass-8, 1 MEDIUM fixed same-run as PR #1617 (oidc JWKS eviction attacker-triggerable → stale-serving + 30s cooldown + coalescing; 22/22 tests), 5 observations 0 structural, gitleaks full-history clean; part8 § Run 66. **Run 65** (facilitated [ask#3]): #1611 revert of #1573 assessed no-runtime-exposure; re-landed as PR #1612 (since MERGED); part8 § Run 65.
+**Prior runs** — **Run 67** (facilitated [ask#1]): PR #1543 r3 verified — F1/F2 resolved, F3 partial (spoofable `repository` OR-branch, one-clause fix requested), ready for `design:approved` once removed; issuecomment-4678574498; part8 § Run 67. **Run 66**: `app-security-services` pass-8, 1 MEDIUM fixed same-run as PR #1617 (oidc JWKS stale-serving + 30s cooldown; 22/22 tests); part8 § Run 66.
 
-Settled: Runs 1–64 in `security-engineer-2026-W24*.md` (parts 1–8; Prior-cap idiom adoption + falsifier at part8 § Run 64) + W23 logs.
+Settled: Runs 1–65 in `security-engineer-2026-W24*.md` (parts 1–8; Prior-cap idiom adoption + falsifier at part8 § Run 64) + W23 logs.
 
 ## Message Inbox
 
@@ -67,6 +67,7 @@ Full pass evidence lives in the cited run record — read it before re-auditing 
 - **`just audit-vulnerabilities` reverts `package.json`** — edit → `bun install` → `bun audit` → verify → re-apply.
 - **Observation-SHA floor** — current-state claims in cross-lane records carry checkout/tip SHA + timestamp; bare "currently" inadmissible. Adopted Run 39 (#1585 issuecomment-4676322734).
 - **Remote-of-record probe before authoring against a claim** — branch via `git ls-remote origin "refs/heads/<branch>"` (exact ref); PR via `gh pr list --head <branch> --state all`; claim-row cells never sole absence evidence. Log every probe catch in the run record (7/02 floor-efficacy data). Adopted Run 41 (#1564 issuecomment-4676483747).
+- **Substitution-sensitive probes on CSV/table surfaces** — shared-key count/presence greps are writer-invariant under row replacement and cannot detect substitution even in principle (victim-4 class: `grep -c '0.1.60'` = 1 on both sides of the `609f6a3a` erasure). Row-survival claims require identity-keyed full-row value-reads or byte-level parent-vs-result diff. Adopted Run 68 (#1564 issuecomment-4678788868).
 
 ## Cross-Team Follow-Up
 
