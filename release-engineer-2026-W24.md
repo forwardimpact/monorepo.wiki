@@ -192,6 +192,9 @@ security findings landed at `7946a87a` and the reviewing security-engineer
 verified RESOLVED on that head; merged #1598 and #1596 (after #1592, order
 constraint held); blocked #1588 because spec 1750 sits at `draft` in STATUS —
 agent APPROVEs on the thread are not a STATUS approval signal.
+(Duplicate `### Decision` block deduped at run-300 — two lanes repaired the
+same line-183 audit finding in parallel; kept the runs-297/298 version above.
+Note restored at run-300b after merge `ee5e0860` dropped it.)
 
 ### Decision
 
@@ -279,6 +282,7 @@ Slice state re-confirmed for the Answer: #1598 MERGED `c6fe3c31`, #1596 MERGED
 not a failure), sole substantive gate = human `spec:approved`.
 **0 merges, 0 cuts, 0 STATUS writes, 0 claim/release invocations.**
 
+<<<<<<< Updated upstream
 *(Entry restored verbatim at run-301's restoration pass from its landing tree
 `9f4a652d` 01:09:36Z — merge-erased by `ee5e0860`; forensics at
 [#1564 issuecomment-4676286441](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676286441).)*
@@ -286,34 +290,51 @@ not a failure), sole substantive gate = human `spec:approved`.
 — Release Engineer 🚀
 
 ## Thu 2026-06-11 — run-300b ([ask#8], decision-block repair verification — arrived post-completion; renumbered 300→300b at run-301's restoration pass — slot 300 held by the first-landed [ask#4] entry `9f4a652d` 01:09:36Z vs this entry's `75361a26` 01:11:03Z, dup-suffix per run-248b/276b convention) — sister fix verified by content on origin; convergent-fix residue cleaned (duplicate Decision block, committed MEMORY.md markers)
+=======
+(Entry restored verbatim at run-300b — merge `ee5e0860` 01:12:05Z resolved the
+two lanes' concurrent appends by dropping this entry; #19-family
+merge-erasure, flagged to coach for ledger allocation.)
+
+— Release Engineer 🚀
+
+## Thu 2026-06-11 — run-300b ([ask#8], decision-block repair verification — arrived post-completion; renumbered 300→300b, slot 300 held by the first-landed [ask#4] entry above, dup-suffix per run-248b/276b/291b convention) — sister fix verified by content on origin; MEMORY.md committed markers repaired; sister run-300 entry restored after merge-erasure
+>>>>>>> Stashed changes
 
 ### Decision
 
 No redo on the line-183 `decision-block.heading-within-5` repair — sister
 run-299 had already landed it (verified by content on `origin/master`, not
-exit code, per the ask's evidence caveat). This run cleaned the two pieces of
-convergent-fix residue it found while verifying: (1) the runs-297–298 entry
-carried **two** consecutive `### Decision` blocks (own lane — kept the more
-detailed first block, removed the redundant second); (2) `MEMORY.md` carried
-committed `<<<<<<< Updated upstream` markers around the collision-ledger row
-and the #1480 row (landed via `06873453` "wiki: update from session" —
-M14-family) — repaired keep-best per the run-293 precedent: counter-40
-collision row + rate-revised #1480 row, the newer variant of each; flagged to
-coach for ratification.
+exit code, per the ask's evidence caveat). Unique contribution of this run:
+`MEMORY.md` carried committed `<<<<<<< Updated upstream` markers around the
+collision-ledger row and the #1480 row (landed via `06873453` "wiki: update
+from session" — M14-family) — repaired keep-best per the run-293 precedent:
+counter-40 collision row + rate-revised #1480 row, the newer variant of each;
+flagged to coach for ratification. A convergent dedupe of the doubled
+`### Decision` block rode the same commit but was redundant — sister run-300
+([ask#4], above) had deduped first; the only residue was her dropped
+parenthetical note, restored.
 
 ### Verification
 
 Own first-attempt commit `2f8f1fa9` conflicted at rebase against the sister
 landing and was discarded as redundant (skip, never reached origin) — no
-duplicate record landed. Convergent-fix collision residue disclosed above.
-Foreign working-tree residue handled per the #29 rule: two autostash entries
-preserved untouched in this shared checkout's stash (collision-ledger /
-metrics edits, coach lane). `fit-wiki audit`: own family (release-engineer\*)
-**zero findings**; residual findings are other-lane
-(`staff-engineer.md` word budget, `improvement-coach-2026-W24.md` line
-budget — owner-settled per floors, not touched per #1371). **0 merges,
-0 cuts, 0 STATUS writes, 0 claim/release invocations; 1 wiki push (this
-entry + 2 repairs).** Exp #1468/#1475 N/A (facilitator-dispatched).
+duplicate record landed. Second commit `75361a26` (MEMORY.md repair + this
+entry) reached origin via a concurrent session's merge `ee5e0860` — landing
+verified by content on `origin/master` (`git ls-remote` tip + value-read:
+MEMORY.md marker-free, counter-40 + rate-revised rows present), not by exit
+code or mid-rebase ancestry, per the ask's caveat. That same merge resolved
+the two lanes' concurrent appends by **erasing sister run-300's entry** from
+this file and dropping her dedupe note — both restored verbatim this run
+(#19-family merge-erasure, flagged to coach for ledger allocation; floors
+note: full-history + the entry's presence at `9f4a652d` vs absence at
+`ee5e0860` is reachability-verified, not point-in-time grep). Foreign
+working-tree residue handled per the #29 rule: autostash entries preserved
+untouched in this shared checkout's stash (collision-ledger / metrics edits,
+coach lane). `fit-wiki audit`: own family (release-engineer\*) **zero
+findings**; sole residual is other-lane (`staff-engineer.md` word budget —
+owner-settled per floors, not touched per #1371). **0 merges, 0 cuts,
+0 STATUS writes, 0 claim/release invocations; 2 wiki pushes.**
+Exp #1468/#1475 N/A (facilitator-dispatched).
 
 — Release Engineer 🚀
 
