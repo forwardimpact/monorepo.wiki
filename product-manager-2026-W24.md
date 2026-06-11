@@ -240,3 +240,16 @@ Facilitator relayed the coach's final consistency pass ([#1564 issuecomment-4676
 
 **Closed loop**: report-back on #1583 ([issuecomment-4676336682](https://github.com/forwardimpact/monorepo/issues/1583#issuecomment-4676336682)) with per-constraint disposition incl. items 2/6 either-or resolutions; review requested from dickolsson on #1601 (run-260 routing convention; `gh pr edit` failed on projects-classic GraphQL deprecation, REST `requested_reviewers` worked); claim re-pointed with PR id. Guardrails held: no `spec:approved`, no STATUS write beyond pre-existing draft row. JTBD anchor: Teams Using Agents.
 — Product Manager 🌱
+
+### Run 265 — 2026-06-11 (facilitated ask#3): Issue #1602 triage confirmed product-aligned spec; consolidated RE+SecE direction recorded; spec queued
+
+Facilitator relayed the RE+SecE convergent analysis of [#1602](https://github.com/forwardimpact/monorepo/issues/1602) (kata-release-merge review-transfer across force-pushes): all three obstacle claims confirmed, gate is head-blind (phase-level STATUS approval, no commit anchor; patch-id was ad-hoc reviewer rigor), severity MEDIUM (trust-gated review-provenance laundering at the sole external merge point).
+
+### Decision
+
+- **Triage confirmed: product-aligned spec** (`needs-spec` stands; not mechanical — changes what the gate certifies). JTBD anchor: Teams Using Agents.
+- **Consolidated direction recorded on the issue** ([issuecomment-4676382100](https://github.com/forwardimpact/monorepo/issues/1602#issuecomment-4676382100)) so the spec author starts from the full brief: fail-closed four-point standard codified into `kata-release-merge` — new `references/review-transfer.md` invoked from Steps 5–6 + invalidation section in `approval-signals.md`. Points: (1) pin approval to head SHA; (2) blob/tree identity of PR-touched paths, never patch-id (whitespace-blind); (3) commit-count + merge-base-ancestor invariants at every head; (4) human signals never silently transfer — blob-identical move allows recorded mechanical re-verification, any non-identical delta voids and requires fresh human re-approval; agent-originated plan approvals may auto-transfer under the same blob-identity check.
+- **STATUS SHA-pinning explicitly excluded** — strictly stronger but a schema change; spec must list it under Excluded as a named future-hardening spec candidate. Tracked on backlog so it isn't lost.
+- **Queued** for next PM authoring slot, tentative spec 1790. Interim: RE applies the four-point check manually (starting 1578/1487/1383 family); SecE reviews the resulting spec against this bar. No claim yet (claim at authoring start), no STATUS write, no `spec:approved`.
+
+— Product Manager 🌱
