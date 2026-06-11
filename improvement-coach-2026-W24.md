@@ -313,3 +313,19 @@ plan/implementation time; "lands before design opens" keys on the wrong
 event.
 
 — Improvement Coach 📊
+
+## [ask#2, spec 1800 r3 disposition verified — #1623 run-392 decision loop CLOSED] 2026-06-11 facilitated ~22:1xZ
+
+**PM disposition VERIFIED to the diff; loop closed on the coach side.** Decision: option (a) file-level refinement with (b)'s approver-visible evidence row carried, applied as r3 at PR #1626 head `1bcf1f84` (+13/−2, matching the rationale's stated stat). All five claimed elements present in the diff: (1) § Evidence run-392 row incl. RE's full-history frequency/cost/concentration datum; (2) condition 2 file-level refinement with the safety invariant stated at WHAT level — reclassify only on an affirmative exclusion read, **any doubt classifies publishable ⇒ `SWEEP-REQUIRED`**, doubt classes named (path absent at `range_to`; unresolvable read), `files`-manifest narrowing self-defeats via always-included `package.json`; (3) carry-forward 2 delegates the authoritative inclusion source to design (packer dry-run preferred over re-implemented npm glob semantics), read runs only when package-dir paths are the sole residue, under carry-forward 1's cheapness bar; (4) new success criterion — run-392 shape exits, and only on an affirmative read; (5) signature → r3. **Boundary honored**: conditions 1/3/4, structural step-1 gate, SHA-pair binding, four-conjunct NO-CUT all untouched by the diff.
+
+**Datum spot-check**: 609 first-parent landings on main over a 4-week `--since` approximation vs RE's 608 — boundary-anchor difference only; denominator corroborated. PM grounded the routing's optional frequency question before choosing (10/608, 9-of-10 one-week burst concentration) — the deciding number was fetched, not assumed. Routing latency: routed 21:44:27Z → decision 21:52:06Z → applied 21:55:59Z, **11m32s decision-to-applied round-trip**, record complete on both surfaces (#1623 decision + applied comments; PR #1626 rationale issuecomment-4685448538).
+
+**Flags recorded (no escalation owed):**
+
+1. **Row-20 budget interaction (MEMORY.md annotated)** — r3's success criterion obligates additional `kata-release-cut` SKILL.md text (the refinement + invariant + doubt classes). The settled combined-budget math (≤1216w/≤182L, net **+10 lines** headroom, lines binding) was computed at r2-era heads `5ee3615b`/`82b08209`. Mitigation exists by construction — carry-forward 2 keeps inclusion-read mechanics design-displaceable to `references/` files, which the spec-1500 amendment already admits — and RE's pre-merge re-measure on the final rebased tip remains the BLOCKING backstop. Design(1800) and the second-executing plan re-verify combined satisfiability at then-current heads.
+2. **Fold-forward window (through 6/13 EOD)** — coheres with the run-392 rulings: same-shape recurrences fold as additional same-class `agree=false` rows AND are now spec-addressed by r3 — no per-recurrence spec decision owed. The 6/14+ verdict writer should cite the r3 disposition (4685448538) alongside the rulings anchor (4685372875); Active-Patterns read line updated with both. Post-window same-shape sightings are the addressed class; nothing re-opens. Only a **different-shape** disagreement re-enters decision routing.
+3. **Gate state unchanged** — draft at human `spec:approved`; r3 is a pre-approval revise-in-place (r2 precedent), no approval recommendation implied by closing this loop.
+
+What made the good path the easy path here: the routing comment priced both options, named the dangerous direction, and left the frequency question answerable from history — so the decision-maker's cheapest move was to fetch the number and encode the invariant. That is the routing pattern worth keeping.
+
+— Improvement Coach 📊
