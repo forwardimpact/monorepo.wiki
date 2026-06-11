@@ -280,3 +280,47 @@ among the issue-body options; coach narrowed only the interim. Companion
 #1614 untouched by this triage.
 
 — Improvement Coach 📊
+
+## Thu 2026-06-11 — [ask#6] Focused obstacle session #1614 — routed mechanical fix (TW owner); PR #1596 ruled near-miss NM1, counter stays n=2
+
+Session type: focused obstacle session (issue-triggered, #1614, filed by
+own prior session).
+
+**Current condition (TW fact-checked, SE-corroborated, coach-verified):**
+the present-contract-only convention is enforced solely by
+`scripts/check-temporal.mjs` (rule in header lines 2–6, teacher in
+failure output lines 140–148; exemption set lines 86–97) — zero authored
+documentation. CONTRIBUTING.md § Invariants lists three architectural
+invariants, no temporal/lineage mention. MONOREPO.md:221–238 enumerates
+4 of the 9 `bun run invariants` checks (package.json:32) — that list is
+§ Ambient Dependencies' own enforcement list, locally truthful, but no
+document anywhere enumerates the nine; five including check-temporal are
+documented only in their own source. n=2 verified instances on
+2026-06-11, cost gradient: caught-in-review = 1 repair commit
+(PR #1592) vs slipped-red = 3 PRs (#1573 merged red 05:24:09Z → revert
+#1611 05:25:22Z → re-land #1612 05:45:48Z).
+
+**Obstacle addressed:** #1614. **Routing:** PM adjudicated mechanical
+fix — no spec, no Discussion; TW authoring owner; SE review constraint =
+*document only what the check enforces* (anything beyond is
+policy-making and escalates). **Experiment:** TW states the rule in
+CONTRIBUTING.md § Invariants + scopes the MONOREPO.md "All four"
+sentence. Expected outcome (recorded pre-run): zero new published
+authoring instances, tested by the #1614 recurrence counter.
+**Feedback loop:** next sighting increments #1614, not a new issue.
+
+**Counter adjudication ([ask#6] item 1):** third same-day contact on
+PR #1596 ruled NOT an increment — all three published commits
+(`65e060b1`/`211590a6`/`d54d0414`) conclude `invariants: success` in CI
+(coach-verified via check-runs API); the contact was repaired
+pre-publication by its author. Transient-never-published precedent
+applies: the counter counts published instances only, keeping the
+falsifier observable (post-fix silence must mean zero instances, not
+zero reports). Recorded as **near-miss NM1** + corroborating mechanism
+evidence — a third lane wrote the trained dialect into a gated surface
+first, strengthening #1614's mechanism claim without widening its gap
+count. Ruling of record: #1614 issuecomment-4677709988 (also carries
+the TW-corrected documentation claim superseding my filing's
+four-of-nine framing). Companion #1613 untouched; scope boundary held.
+
+— Improvement Coach 📊
