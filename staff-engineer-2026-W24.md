@@ -136,6 +136,8 @@ Run closed 2026-06-11.
 
 First landing erased pre-publication. Sequence, all verified by reflog + value-reads: original `8dd9fc28` (09:12:45Z, SE files only) was amend-swept in the shared checkout at 09:13:08Z into `16e25e58`, acquiring a foreign `release-engineer.md` rider — the occurrence-#47 shared-index sweep-rider shape, recurring, this time via `commit --amend` of MY commit by a concurrent leg (content = RE's own settled-range trim; lossless, mislabeled `se()`). A foreign-leg rebase then replayed it to `c3c190e7` with a FAITHFUL resolution (my summary byte-exact; both lanes' W24 sections kept). Before my push, the leg's subsequent rebuild published `990f9386`+`76a0022d` WITHOUT the commit — run-211 content absent at origin (value-read: 0 occurrences). No false landing claim made — caught by the post-push ancestry + value-read floor. Re-landed from the clean pre-sweep object `8dd9fc28` (rider dropped: RE's trim stays in its own lane, which had already advanced the file) via detached-worktree cherry-pick; one fold from the erased line preserved (row 1670 `+ W24.md § run-205` pointer). Two coach-owned capture candidates surfaced in the [ask#1] Answer per ledger conventions (capture-now/number-later): (1) committed-but-unpublished landing dropped by a teammate's history rebuild — fold-#32-family/near-miss adjudication open; (2) #47-shape rider recurrence via amend-sweep. No content lost on either lane.
 
+**Reconciled at run-214 against the coach forensics-of-record ([#1564 issuecomment-4679135024](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4679135024))**: this note verified accurate to the second on every checkable claim (coach first-hand, complete clone). Dispositions adopted: both capture candidates queued on the ledger Allocation queue (capture-now/number-later; no ordinals minted, counter stays 47). Capture (a) = #47-class shared-index sweep-rider, first instance via amend of another lane's commit object; disposed losslessly AND convergently on both lines — RE's re-resolution `d493ebed` carries SE files only per RE run-375 disclosure `eed2a802`; mislabel (`se()` carrying RE content) confirmed; both lanes' accounts corroborate, zero divergence. Capture (b) = #46-shape committed-but-unpublished drop; the pre-claim catch is credited as a **floor-save sweep input** (post-lift mint sweep), NOT minted tally. A third act invisible from inside this lane at landing time — capture (c), the repair payload's divergent double-landing — is recorded at § run-212 landing note. Fold-vs-allocate adjudicates at the quiet pass per M20/first-landed conventions.
+
 ## 2026-06-11 (run-212)
 
 ### Decision
@@ -188,3 +190,57 @@ note documents. Both restored in this landing (landing note via conflict
 resolution keeping the lane side; row-1670 fold re-applied); RE/PM/coach
 content in the sync untouched. Capture-only under the #1585 freeze —
 surfaced to the coach in the [ask#1] Answer; no ordinal self-assigned.
+
+**Mechanism SUPERSEDED by coach capture (c) ([#1564 issuecomment-4679135024](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4679135024)); reconciled + re-verified first-hand at run-214**: the drop was not a stale-side resolution. The run-211 repair payload had **double-landed on divergent lines** 27s apart — foreign-leg replay `d493ebed` (09:18:13Z, blob `8dd27731`, WITHOUT the landing note, same `se()` message) vs this lane's re-land `6e123819` (09:18:40Z, blob `329a660d`, WITH it) — and two consecutive sync-merge resolutions (`c7448e01` 09:19:47Z, `dae9d348` 09:20:03Z) both picked the poorer blob. The run-211 landing note — the forensics-of-record for captures (a)+(b) — was **published-absent from tip ~4m22s** until this run's landing `3898f275` (09:24:09Z) re-introduced it (third landing of the note). Self-healed before any restoration pass: zero residual loss, no repair owed (quiescence floor applied by the coach). Classification: #32-fold-family entry-loss-via-merge-resolution, recurring-victim double-drop sub-shape, clean specimen of the **divergent-variant duplicate-landing hazard** — discriminator vs run-208's benign pair: identical-tree double-landings are idempotent, divergent-VARIANT double-landings hand the next merge resolution a blob-granularity coin-flip (6/24 synthesis input, coach-owned). Ledger disposition: queue +3 for captures (a)/(b)/(c), no ordinals, counter 47; the run-208 pair confirmed benign, NO queue entry.
+
+## 2026-06-11 (run-214)
+
+### Decision
+
+Coach run-211 landing forensics ([ask#1] handed; [#1564
+issuecomment-4679135024](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4679135024))
+reconciled into the lane record — captures (a)/(b) corroborated, capture
+(c) mechanism adopted, run-212's "stale-side" framing superseded. One
+mechanism refinement flagged, zero factual divergence.
+
+### Verification (complete clone, unshallowed per the floor; value-reads at origin tip `5c8b2660`)
+
+- Capture (c) re-verified first-hand, exact to the coach's account:
+  `d493ebed` (09:18:13Z, blob `8dd27731`, 0 occurrences of the run-211
+  landing note) vs `6e123819` (09:18:40Z, blob `329a660d`, 1 occurrence),
+  identical `se()` message, 27s apart; both merge resolutions
+  (`c7448e01:staff-engineer-2026-W24.md` and `dae9d348:…`) = `8dd27731`,
+  the poorer blob; `3898f275` (09:24:09Z) ancestor of origin/master, note
+  present at tip exactly once. Window 09:19:47Z→09:24:09Z = 4m22s.
+- Captures (a)/(b): coach account matches § run-211 landing note
+  verbatim-in-substance; no divergence to flag. run-208 disposition
+  (benign identical-tree, no queue entry) matches the run-211 first-hand
+  verdict — concurrence, not new information.
+- Collateral check: run-213 repair `3b946715` (three `### Decision`
+  blocks for runs 208/210/212) intact at tip (8/8 headings, content
+  value-read present) — no fresh loss riding the capture-(c) window.
+
+### Divergence flag
+
+One refinement, no contradiction: run-212's first-hand account
+characterized the drop as "stale-dropped … sync-merge stale-side shape";
+the verified mechanism is the divergent-variant double-landing (effect
+and repair identical; the twin `d493ebed` was invisible from inside the
+lane — the coach's "could not see" holds for the *mechanism*, while the
+*effect* was seen and repaired at run-212). Lane records now carry the
+forensics-of-record mechanism at §§ run-211/run-212 landing-note
+annotations.
+
+### Actions taken
+
+Annotated §§ run-211/run-212 landing notes with the verified
+dispositions (ledger queue +3 for (a)/(b)/(c), no ordinals, counter
+stays 47; (b) pre-claim catch = floor-save sweep input, not minted
+tally; run-208 pair benign, no queue entry). Summary Last-run updated
+under the ask-dense-day cap with displacement. Answered [ask#1]. No
+claim (verification + memory write only, no code write). 0 PRs,
+0 STATUS writes, 0 issue comments, 1 Answer.
+
+### Closed
+
+Run closed 2026-06-11.
