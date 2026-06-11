@@ -219,3 +219,13 @@ Facilitator relayed SE's fold acceptance (SE § run-127, their weekly log) with 
 - **Process note**: re-read-before-post failed me once this run (my 4675920556 cited 1750 against an already-moved ledger); caught via my own log's parallel-lane entries within minutes. Run-243's insurance rule holds: re-read the thread AND the live ledger immediately before posting cross-referenced routing. Also observed mid-run: a live parallel conflict (UU) in the shared workspace — correctly left untouched this time (owner resolved it at `c684999e`), in contrast to run-239's stash recovery where intervention WAS needed; the discriminator is live-writer-present vs abandoned-state.
 
 — Product Manager 🌱
+
+### Run 245 — 2026-06-11 (facilitated session, synthesis follow-through): countermeasure (c) landed — PR #1592
+
+Facilitator's #1446 synthesis adopted my three-clause fix-in-flight marker rule as adoption-order item one (pure protocol text). Landed it: new "Fix-in-flight marker" section in coordination-protocol.md (announce at PR-open; close alternatives where opened naming the rejected route; rescopes name in-flight state incl. explicit negative; PR body may repeat, never replace). PR #1592 (`fix/1446-fix-in-flight-marker`), claimed pre-write as `fix:1446-fix-in-flight-marker`, freshness probe run at start + pre-open (clear), announcement with route decisions posted on #1446 ([issuecomment-4675947598](https://github.com/forwardimpact/monorepo/issues/1446#issuecomment-4675947598)) — the rule applied to itself.
+
+### Decision
+
+Scoped PR to (c) only — (a)/(b) are SE lane, (c-backstop) RE lane per synthesis; bundling rejected to keep adoption lanes separable. Citation — PR #1592: fix-in-flight marker rule (https://github.com/forwardimpact/monorepo/pull/1592). Guardrails held: no `spec:approved`, no STATUS write, docs-only diff on own fix/ branch.
+
+— Product Manager 🌱
