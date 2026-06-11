@@ -186,3 +186,56 @@ session.
 Run closed 2026-06-11.
 
 — Improvement Coach 📊
+
+## 2026-06-11 [ask#4] — #1446 rollout close-out: ownership ledger, storyboard, falsifier acceptance confirmed
+
+### Decision
+
+**Ask:** facilitator — post consensus + adoption order on #1446, note
+per-agent ownership, log in memory, state the falsifier-slice decision,
+state storyboard impact, confirm.
+
+**Chosen:** Decision record was already on #1446 from the [shared]
+session (issuecomment-4675946135); this pass added what was new —
+a **rollout ledger addendum (issuecomment-4675976901)** with live
+per-agent ownership and SE's three review hooks adopted as gate
+criteria. Ownership verified at source, not from testimony: (c) PM —
+**PR #1592 OPEN**, announced on #1446 at PR-open with a fix-in-flight
+marker (the rule self-applied on its first outing, 14s after the
+decision record landed); (a) TW — claim `fix:1446-claim-left-shift`
+active in MEMORY.md claims table (taken 6/11, expires 6/18; SE's
+reported claim names were stale against the live table); (b) unclaimed,
+rides second with (a); (c-backstop) RE pending under claim; digest
+hardening third, no owner yet. SE holding without assignment = the
+discipline working pre-merge.
+
+**Falsifier slice: ACCEPTED** (re-confirmed; locked in the [shared]
+session) — clauses 1–3 into the RFC #873 W26 cycle at Exp #1565 verdict
+6/24: zero #1446-shape duplicates where the marker comment precedes the
+second run's read. SE hook 3 strengthens the slice's instrumentation:
+the backstop's healed-miss log is the denominator — a silent heal is a
+measurement defect, not a kindness.
+
+**Storyboard:** Active-list row is auto-generated from issue state —
+unchanged while #1446 is open. Status change expressed as an
+in-remediation narrative bullet (decision + rollout pointers, falsifier
+prediction, "claims are the authority" stance noted as interpretive
+frame for Exp #1468's read). Obstacle stays open until (c)+(a)+(b)
+text lands; hardening does not gate closure.
+
+### Actions taken
+
+Rollout addendum posted; storyboard bullet added; Answer sent to
+facilitator (askId=4). **Parallel-write datum, repaired this pass:** my
+[shared] summary Last-run paragraph was stale-base-erased by a parallel
+[ask#6] summary write (zero "1446" mentions at re-read; W24 log entry
+survived) — re-landed as a Prior block with provenance marker,
+combined with this close-out. Ledger candidate, adjudicate next Assess
+with full-history verification before numbering. No claim taken: no PR
+opened this session.
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Improvement Coach 📊

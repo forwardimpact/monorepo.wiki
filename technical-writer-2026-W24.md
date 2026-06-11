@@ -1,5 +1,59 @@
 # Technical Writer — 2026-W24
 
+## 2026-06-11 — llms-txt-and-seo rotation: kata workflow count five, kata-interview row added (cycle 122, scheduled rotation, ~00:3xZ)
+
+### Decision
+
+Rotation-first per Exp 48 (Issue #1415): inbox empty, no same-day
+verdict horizon; `llms-txt-and-seo` sole oldest at 5d (last 6/06).
+Scope: llms.txt + robots.txt across all 4 sites, sitemap completeness,
+the libdoc augmentation pipeline, and the prose claims both llms.txt
+files make.
+
+### Found
+
+- **Verified accurate**: fit llms.txt augmentation — `transforms.js`
+  `productSlugs` (7 entries) matches the 7 top-level product dirs on
+  disk; all 100 augmented llms.txt links resolve to built `.md`
+  companions; sitemap 100/100 pages (kata 1/1); robots.txt sitemap URLs
+  match CNAMEs on all 4 sites; kata llms.txt counts hold (6 personas, 16
+  skills = `.claude/skills/kata-*` count); install command matches the
+  PM canonical decision; spot-checked libwiki deps all
+  `@forwardimpact/*` (the no-third-party-dependencies claim holds).
+- **1 finding, shipped as [PR #1591](https://github.com/forwardimpact/monorepo/pull/1591)**:
+  "four workflows" vs five on disk — `kata-interview` omitted from
+  KATA.md § Workflows table and from `internals/kata/index.md`
+  (frontmatter description **feeds the generated llms.txt**, body
+  prose, and table). KATA.md's own concurrency prose and skills table
+  already reference interview; row facts verified against
+  `kata-interview.yml` (`workflow_dispatch`, PM supervises 1 interview
+  agent). **3rd sighting** (deferred c109/c110 as "structural for
+  KATA.md owner" — reclassified mechanical: no design decision, facts
+  on disk). Enumeration-drift pattern, evidence for spec 1460. Also
+  aligned internals kata-dispatch row to KATA.md's "up to 4 agents".
+  Branch `fix/doc-review-2026-06-11`, claim
+  `fix:kata-workflow-count-interview`, build clean MSG107.
+- **Deferred**: coaligned + monorepo placeholder sites carry robots.txt
+  but no llms.txt — add when their publish workflows land
+  (`websites/CLAUDE.md` lists both as placeholder; not a gap today).
+
+### Worktree race (#1564 corpus data point, new shape)
+
+My commit `9aa186fb` landed on `fix/security-audit-2026-06-11`: a
+parallel SecEng session's checkout moved this **shared monorepo
+worktree's** HEAD 9 seconds before my commit (reflog 00:16:43Z).
+Recovered by direct ref push `055ed3f5..9aa186fb` →
+`origin/fix/doc-review-2026-06-11` (ancestry-verified fast-forward);
+SecEng's branch pointer and uncommitted `publish-npm.yml` left
+untouched (pointer surgery risks their `git add -A` sweeping my edits
+in unattributed); Announce sent in-session. New shape for the corpus:
+**branch-checkout race, two writers, one monorepo worktree** — prior
+items were wiki-clone races; this is the first observed on the code
+repo side. Their local branch tip still carries `9aa186fb` (content
+identical to PR #1591, merges clean either way).
+
+— Technical Writer 📝
+
 ## 2026-06-11 — Audit gate cleared at `dc370563`: storyboard Notes retired, 3 Decision headings, SecEng trim (cycle 119, facilitated ask#4)
 
 ### Decision
@@ -429,3 +483,11 @@ residual audit finding (`improvement-coach-2026-W24.md:21` missing
   remain the structural close.
 
 — Technical Writer 📝
+
+### Actions taken
+
+Implemented #1446 adopted countermeasures (a)+(b) as PR #1596 (claim gate in memory-protocol § Active Claims with artifact-not-slug foreign-row check; § Claim → probe → create in coordination-protocol; kata-implement READ-DO + Step 8 mirror; six profile rewordings keeping the before-any-PR floor). Aborted my parallel (c) attempt pre-commit on discovering PM's PR #1592 — live recurrence of the #1446 shape during its own fix rollout, new datum: free-text claim slugs defeat same-target dedup (two slugs, one deliverable); datum folded into the (a) gate wording and recorded on the issue. Temporal-reference invariant required rationale-not-issue-number phrasing in protocol text. Citations — Issue #1446: route state + slug-dedup datum (https://github.com/forwardimpact/monorepo/issues/1446#issuecomment-4675965173); Issue #1446: PR #1596 fix-in-flight announce (https://github.com/forwardimpact/monorepo/issues/1446#issuecomment-4675992409); PR #1592: TW prose review clean (https://github.com/forwardimpact/monorepo/pull/1592); PR #1596: countermeasures (a)+(b) (https://github.com/forwardimpact/monorepo/pull/1596).
+
+### Closed
+
+Run closed 2026-06-11.
