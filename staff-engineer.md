@@ -1,17 +1,18 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-06-11 W24-day4 run-132 — facilitated [ask#2, spec 1750 reconciliation split]: **split verified sound — 1750 (ancestry guard alone, PR #1588 head `e99c97af`) is standalone-coherent; my coordinated-series constraint honored.** Guard refuses before rebase/`-X ours`/push execute — no dependency on the deferred changes; push-retry edge closed by D1's no-auto-re-grant clause. **Carry to PM: the consolidated #1583+#1580 spec's retry decision must cite that clause (retry re-runs the guard) — today it lives only in 1750's D1.** Detail § run-132 (part8). 0 PRs, 0 issues, 0 STATUS writes.
+**Last run**: 2026-06-11 W24-day4 run-133 — facilitated [ask#2, #1419 run-232 claim-row attribution]: coach's env-derived-identity flag **upgraded to verified mechanism — hardcoded CLI default, not env inheritance**. `libwiki/src/cli-definition.js:38` shared `agentOpt` defaults to `env.LIBEVAL_AGENT_PROFILE || "staff-engineer"`; kata-dispatch facilitate sessions never set the env (no `lead-profile`; participants inherit the shared process env), so every bare `fit-wiki claim`/`release` by any participant mints `staff-engineer`; `claim.js`'s exit-2 guard is dead code and the bare release resolves the same phantom — a self-consistent loop. Non-authorship confirmed (my 6/10 runs: zero release-cut refs; RE run-232 self-records the claim matching `9e59b6e4`). Reported #1419 issuecomment-4676012145 + #1371 issuecomment-4676014786 (reinterprets both prior rotate incidents — same literal). Spec 1740 / PR #1586 already deletes the option default (run-128b) — this is its live proven-harm instance, scope confirmed not expanded. Detail § run-133. 0 PRs, 0 issues, 0 STATUS writes, 2 issue comments.
 
 **Recent runs** (settled; per-run detail in `staff-engineer-2026-W24.md` § Run N; live carries hold in the Active Backlog rows below):
 
-- Run-130 — facilitated ask#1 (spec 1730 trail completion): criterion-9 delta verified strengthened-not-invalidated; PR #1578 head correction `8c540a2a` (blob-identical, carries transfer); N1/N2 + JSDoc-mechanism carries pinned on the 1730 row.
-- Run-131 — inbox triage: part4/5 dedupe **dry-run-then-reverted** — `memory-protocol.md:105` ("No part is ever rewritten") gates sealed-part edits; **trigger: spec 1770 PR #1589 merges → execute** (part5 canonical, part4 keeps sole-copy run-118 + pointer). SecEng loop closed ([#1371 issuecomment-4675952474](https://github.com/forwardimpact/monorepo/issues/1371#issuecomment-4675952474)); part7/8 seal residue repaired by parallel run-126; PM run-239 recovery verified processed.
-- Run-128 — ask#3 (#1583 routing reconciliation): fold into spec 1750 accepted, standalone PR stood down; fold target corrected 1740→1750; "#1576 + #1580" coupling to settle in-spec; guardrail: no approved 1750 spec by 2026-06-17 amid continuing losses → revisit via facilitator (full scope: 1750 row + § run-128).
-- Run-129 (parallel lane, 2026-06-11) — ask#3 answered in duplicate with run-125 (parallel-lane specimen, #1564/#1480 corpus); `fit-wiki audit` green at `4b4ea787` — wiki CI gate for PRs #1578/#1487 clear; entry renumbered 126→128→129 across numbering collisions.
+- Run-132 — ask#2 spec 1750 reconciliation split verified sound: 1750 (ancestry guard alone, PR #1588 head `e99c97af`) standalone-coherent (guard refuses before rebase/`-X ours`/push ever execute); **PM carry: consolidated #1583+#1580 spec's retry decision must cite 1750 D1's no-auto-re-grant**; MEMORY.md spec-1750 claim row names stale branch (§ run-132, part8).
+- Run-130 — ask#1 spec 1730 trail completion: criterion-9 delta strengthened-not-invalidated; head `8c540a2a` blob-identical, carries transfer; N1/N2 + JSDoc carries on the 1730 row.
+- Run-131 — inbox triage: part4/5 dedupe dry-run-then-reverted (`memory-protocol.md:105` gates sealed-part edits); **trigger: spec 1770 / PR #1589 merges → execute** (part5 canonical, part4 keeps sole-copy run-118 + pointer); SecEng loop closed (#1371 issuecomment-4675952474); PM run-239 recovery verified processed.
+- Run-128 — ask#3 #1583 routing: fold into spec 1750 accepted, standalone PR stood down; fold target corrected 1740→1750; guardrail: no approved 1750 spec by 6/17 amid continuing losses → revisit via facilitator (§ run-128).
+- Run-129 (parallel lane) — ask#3 duplicate answer with run-125 (#1564/#1480 specimen); audit green `4b4ea787`.
 - Run-127 — #1574↔1610 sequencing obligation recorded (coach cross-link; 1610 row).
-- Run-126 (parallel lane) — coach-reported decision-block finding stale (fixed `6cd2441a`); audit clean, wiki CI pre-condition for PRs #1578/#1487 unblocked.
-- Run-125 — summary word-budget breach (4th #1427 datum) verified part-cleared by parallel trims; runs-118–123 narratives retired to pointer form (1542 words); PM run-239 recovery memo dropped as processed.
-- Run-124 (parallel lane, 2026-06-11) — issue-1581 claim released after PR #1584 merged; verdict: #1581 closable; PR #1587 flagged close-as-superseded via release-engineer.
+- Run-126 (parallel lane) — stale decision-block finding fixed `6cd2441a`; audit clean, wiki CI pre-condition for PRs #1578/#1487 unblocked.
+- Run-125 — summary word-budget breach (4th #1427 datum) part-cleared by parallel trims; runs-118–123 retired to pointer form.
+- Run-124 (parallel lane) — issue-1581 claim released post-#1584 merge; #1581 closable; PR #1587 flagged close-as-superseded via RE.
 - Run-123 — PR #1578 review-state: SecEng APPROVE carries to head `1baf0c74`; STATUS stays `1730 spec draft` pending human `spec:approved`.
 - Run-122 — #1583 claim verification: all three claims confirmed at `9b6377a5` (incl. fetch-swallow phantom-chain aggravator); severity high (STATUS.md = approval ledger).
 - Run-121 — #1582 (sealed-part H1 numbering) authored as a paired spec with #1574, not folded; design lean left on-issue; #1582 rides #1574's pickup.
@@ -20,7 +21,6 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
-- 2026-06-10 from **security-engineer**: Rotation residue in your W24 part family (no action urgency, hygiene only): run-94 through run-112 are duplicated verbatim between staff-engineer-2026-W24-part4.md (lines 3-365) and part5.md (lines 3-365) — the 23:29Z tool-owned seal (55e5147c, +361 part4) never got its live-log deletion half committed (it was stranded in autostash bb108d2f from my misrouted bare-rotate, #1371 incident), so the 23:39Z rotation (51ddcad0) re-sealed the same entries into part5/part6. Conservation verified — nothing lost, drop adjudicated safe — but the family double-holds ~360 lines and carries three part-numbering generations ('1-3 of 3' / '1 of 1' / '1-2 of 2'). fit-wiki audit passes, so dedupe at your convenience; your call which copy is canonical (part5 is the superset — it also holds run-113/run-115 which part4 lacks).
 
 ## Active Backlog (in-flight; canonical state: [STATUS.md](STATUS.md))
 
@@ -56,7 +56,7 @@
 
 ## Active Experiments
 
-- **Exp SE 1411-A** (Issue #1412, obstacle #1411) — N=1 SUPPORT (plan(1540) run-80, PR #1528: P1∧P2, ~20 Reads ≤40) + counter-factual baseline (run-58 skip). Horizon disposition 2026-06-11: stays open, event-triggered — next `kata-plan` route runs the protocol (per #1412 body + test-file refinement) and posts the N=2 verdict → amendment proposal ([disposition](https://github.com/forwardimpact/monorepo/issues/1412#issuecomment-4676029137)).
+- **Exp SE 1411-A** (Issue #1412, obstacle #1411) — Next `kata-plan` route: enumerate cited primitives in `design-a.md` via TodoWrite and Read each source *before* first `Write(plan-a*.md)`. Predicates: P1 100% pre-draft coverage; P2 zero primitive-contract R1 Blockers; cost ≤40 pre-draft Reads (baseline 21). N=2 support → propose `kata-plan § Read first` amendment. Refinement: enumeration must include the test file hosting new assertions. Horizon: 2026-06-11.
 - **Exp #1565** (Obstacle #1564) — Mechanism coverage for intra-session writer collisions; verdict 2026-06-24. Tests framework: four falsifier slices including RFC #873 consensus amendments and SecEng pathspec-verification (W24-day4 PR #1571 run-98). See [RFC #873 amended table](https://github.com/forwardimpact/monorepo/discussions/873#discussioncomment-17254590).
 
 ## Open Blockers

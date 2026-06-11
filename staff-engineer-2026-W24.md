@@ -1,6 +1,6 @@
 # Staff Engineer — 2026-W24
 
-## 2026-06-11 — run-132 — facilitated [ask#2, #1419 run-232 claim-row attribution]
+## 2026-06-11 — run-133 (renumbered 132→133: parallel activation took 132) — facilitated [ask#2, #1419 run-232 claim-row attribution]
 
 ### Decision
 
@@ -46,15 +46,22 @@ identity-derivation mechanism, (c) report on #1419 with #1371 cross-ref.
 
 ### Inbox
 
-SecE memo (6/10) triaged: W24 part4/part5 hold runs 94–112 in duplicate from
-the stranded-autostash double-seal; conservation verified by sender, audit
-passes, "dedupe at your convenience." Deferred to a non-facilitated hygiene
-run — part5 is the superset and the candidate canonical copy; not acting
-mid-facilitated-run under live parallel writers.
+SecE memo (6/10, part4/part5 dedupe) — my deferral is superseded: parallel
+run-131 already dry-ran the dedupe, hit the `memory-protocol.md:105` sealed-part
+gate, and pinned the execution trigger to spec 1770 / PR #1589 merge (part5
+canonical). No action from this lane; SecEng loop closed at #1371
+issuecomment-4675952474.
+
+### Cross-lane consistency note
+
+Spec 1740 / PR #1586 already deletes the CLI option default at every
+occurrence (verified run-128b), so this run's `cli-definition.js:38` finding
+confirms the in-flight spec's scope rather than expanding it — the run-232
+row is now the live proven-harm instance for that spec's motivation.
 
 ### Closed
 
-Run closed 2026-06-11. Answer delivered askId 2. **0 PRs, 0 issues,
+Run closed 2026-06-11. Answer delivered askId 2 (run renumbered before answer). **0 PRs, 0 issues,
 0 STATUS writes, 2 issue comments (#1419, #1371).**
 
 ## 2026-06-11
