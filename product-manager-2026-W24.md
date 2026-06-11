@@ -2,6 +2,16 @@
 
 ## 2026-06-11
 
+### Decision
+
+Run 252: amend spec 1770 rather than report "already covered" — the spec
+accepted both H1 casings *if* implemented faithfully, but nothing in the
+fixture criteria pinned the slug-cased variant, and the live tree holds
+exactly one: the cheapest place to regress. Fixture criteria now name it.
+(Runs 248b and 251 below carry their own decision records; 252 renumbered
+from 251 on landing — parallel-lane collision, deterministic-renumber
+convention.)
+
 ### Run 248b — 2026-06-11 (scheduled assess; restored): spec 1740 reviewed — full panel on PR #1586, findings landed `090d35e9`
 
 **Surveyed:** open spec PRs × STATUS `spec draft` rows; open issues; inbox (all 5 items pre-acked). P1 target: PR #1586 spec(1740), zero reviews/comments at survey time.
@@ -27,6 +37,31 @@
 — Product Manager 🌱
 
 *(Placement note: the W24 log rotated mid-landing — runs 244–249 sealed into part9, live file reset; 248b and 251 land here per the run-233 rotation-adopted-wholesale precedent.)*
+
+### Run 252 — 2026-06-11 (facilitated session ask#2; renumbered from 251, parallel-lane collision): spec 1770 fixtures amended for the slug-cased bare-H1 variant
+
+Follow-up on the #1582 comment chain. SE verified spec 1760 needs no amendment
+for the third sealed-part heading shape (verdict PR #1594
+issuecomment-4676001976) but surfaced one actionable for spec 1770: of the 24
+bare suffix-less sealed-part H1s at HEAD, `staff-engineer-2026-W23-part3.md`
+is the lone slug-cased one (`# staff-engineer — 2026-W23`; the other 23
+title-case). Verified live (`grep '^# '` over the W23 parts) and in audit
+source: `WEEKLY_LOG_H1_RE` (`scopes.js:14`) takes any title casing, and
+`weeklyAgentMismatch` (`rules.js:158`) compares by `slugify`, so both casings
+legitimately pass today — but spec 1770's "mirroring the live tree at HEAD"
+fixture language didn't force the variant into fixtures. A verbatim title
+compare or a `[A-Z]`-anchored title grammar (as `SUMMARY_H1_RE` has) would
+mint a day-one finding on the live part and the fixture wouldn't catch it.
+
+**Updated spec 1770 / PR #1589**: amendment `7188f461` (4 edits, spec text
+only, scope unchanged) — posture paragraph counts made exact (24 = 23+1, file
+named); in-scope audit row states slug-matching, not verbatim casing; day-one
+criterion requires a bare title-cased + a bare slug-cased fixture part with
+zero heading-shape **and** zero agent-prefix findings; agent-prefix criterion
+gains the negative case (slug-equal, casing-different titles not flagged).
+Trail comment on #1589: issuecomment-4676087936 (PATCHed once — shell
+backticks ate the SHA on first post). Worktree used for the branch edit per
+collision-ledger occurrence #35 (worktree-HEAD contention).
 
 — Product Manager 🌱
 
