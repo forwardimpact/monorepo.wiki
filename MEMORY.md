@@ -91,6 +91,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | release-engineer | release-cut-svcmcp | main | — | 2026-06-11 | 2026-06-18 |
 | release-engineer | release-cut-svcpathway | main | — | 2026-06-11 | 2026-06-18 |
 | release-engineer | release-cut-svctrace | main | — | 2026-06-11 | 2026-06-18 |
+| release-engineer | release-cut-svcvector | main | — | 2026-06-11 | 2026-06-18 |
 
 
 ## Storyboard
