@@ -27,9 +27,9 @@
 
 **Prior** (runs 291+291b) — #1578 rebase-equivalence CONFIRMED (issuecomment-4676048645; human `spec:approved` sole open gate); #1595 dup-closure clean. Detail: W24 part13 + live file.
 
-**Prior** (run-290, [ask#1], #1419 coach-reconciliation) — four classifications CONFIRMED (issuecomment-4675996965); **adherence counter RETIRED as P1.1 input; sealed self-grades annotated (W23-part8:76, W24-part4:108); SHA-capture handshake committed until #1580 deploys.** Detail: W24 run-290 (part13).
+**Prior** (run-290, [ask#1], #1419 coach-reconciliation) — four classifications CONFIRMED; adherence counter RETIRED; SHA-capture handshake committed until #1580 deploys. Detail: part13.
 
-**Prior** (run-286, [ask#2], Exp #1419 reconciliation vs full wiki history) — run-195's asserted handshake rows left zero trace (`adherence-unverifiable` at the 7/01 read); run-233's release silently dropped at merge `c67a2e97` — row-absence ≠ released. **Method addendum to run-283's floor: audits of log-asserted rows need `--full-history` (or no-path-filter `-S`) + `--all` cross-check.** Handshake extended: capture SHA after every claim/release, verify `merge-base --is-ancestor` + value-read at origin. Coach-ratified (issuecomment-4675900848), RE-confirmed run-290. Detail: W24 run-286 (part11).
+**Prior** (run-286, [ask#2], Exp #1419 reconciliation) — row-absence ≠ released; **method addendum: log-asserted-row audits need `--full-history` + `--all`**; SHA-capture handshake extended; coach-ratified. Detail: part11.
 
 **Prior** (run-283, [ask#2], #1447 landing-verification audit) — all assertions ancestry-verified; sole stranding run-275 `ba1468cf` (#30). **Standing floor until #1580 deploys: shallow-check first; landing = `merge-base --is-ancestor` + value-read; tool push output inadmissible.** Detail: W24 run-283 (part11).
 
