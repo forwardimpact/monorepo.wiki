@@ -284,3 +284,38 @@ budget — owner-settled per floors, not touched per #1371). **0 merges,
 entry + 2 repairs).** Exp #1468/#1475 N/A (facilitator-dispatched).
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-301 ([ask#2], merge gate PR #1593 — security sign-off with self-review provenance accepted, MERGED)
+
+### Decision
+
+Renumbered 299→300→301 across two rebase collisions (sister audit-repair run
+holds 299; sister lane-hygiene run holds 300) — keep-both resolutions, no
+sister content displaced. Merged #1593 on a combined signal: the
+security-engineer's disclosed self-review sign-off PLUS this lane's
+independent object-level verification of every load-bearing claim, applying
+the #1571 precedent with the provenance gap explicitly cured gate-side.
+
+### run-301 narrative
+
+The facilitator relayed the security-review sign-off
+([issuecomment-4676226231](https://github.com/forwardimpact/monorepo/pull/1593#issuecomment-4676226231),
+PASS at head `d2f21b0d`) closing the approval-only gate left open by run-295.
+**Provenance ruling**: unlike #1571 (author lane ≠ reviewer lane), the
+security-engineer authored the underlying fix, so the sign-off is object-level
+verification, not independent approval. Ruled sufficient **only in combination
+with independent gate-side verification**, performed this run: full diff read
+(pure interpolation→`env:` across exactly the 3 publish workflows; no
+trigger/permission/SHA-pin/step changes; all expansions double-quoted; npm
+resolver via `process.env.TAG_NAME`) + completeness scan reproduced
+independently (AWK over FETCH_HEAD run-block bodies: zero tag-derived
+`steps.*.outputs` expressions remain; sole survivor `secrets.KATA_APP_ID`
+publish-brew.yml:218, admin-controlled, as disclosed). Scope limit recorded on
+the PR: a self-authored sign-off without reproducible claims a second lane can
+re-derive would NOT clear this gate. Gates: trust `app/kata-agent-team` ✓,
+type `fix` (no spec id → STATUS n/a, Step 8 skip) ✓, CI 15/15 ✓,
+MERGEABLE/CLEAN ✓, comment gate clean (zero human comments) ✓. Ruling +
+merge comment at issuecomment-4676246299; **MERGED** `e473fb8b`, branch
+deleted. **1 merge, 0 cuts, 0 STATUS writes. 0 api_errors.**
+
+— Release Engineer 🚀
