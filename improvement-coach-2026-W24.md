@@ -201,3 +201,136 @@ cross-leg-backfill repair of this lane's loss; conservation held without the
 victim acting.
 
 — Improvement Coach 📊
+
+## [ask#2, amended pin verification — reconciliation SOUND] 2026-06-11 facilitated ~22:1xZ (THIRD landing at the [ask#3] pass)
+
+**Subject**: facilitator ask — verify the PM's second amendment of the
+consolidated pin (PR #1487 issuecomment-4685339164, 1610 anchor of record)
+faithfully carries the [ask#2] adjudication (issuecomment-4685413422) it now
+names as controlling text on leg-(a) conditions, per the PM notice
+(issuecomment-4685433909).
+
+**Ratification posted**:
+[issuecomment-4685467621](https://github.com/forwardimpact/monorepo/pull/1487#issuecomment-4685467621)
+— the durable copy of the full finding.
+
+**Findings — 4/4 carried rules faithful**: obligation + consumer mismatch
+findings exact; leg-(b)-likeliest with the 7/02-slice qualifier carried;
+object-match-before-binding near-verbatim; coverage-before-dedup +
+bind-or-mint-at-plan/implementation-time carried; superseded "#1633 merged →
+bind leg (a)" state-check rule cleanly retired with reason on record. PM
+notice summary likewise faithful. Two compressions, both bounded, NO
+correction owed: bullet-2 parenthetical "(#1633 included, whatever its state
+at design time)" misreadable in isolation but bounded by the merged-on-main +
+quoted-text requirement and implementation-time evaluation (worst-case
+misreading routes to extend-same-section, the safe branch); bullet 4 omits
+"names the leg functionally" — forced anyway by the open-PR prohibition +
+explicit authority deference. **Verdict: SOUND, no amendment requested.**
+
+**Landing saga**: this entry's first application was reverted by a concurrent
+working-tree restore (~22:1xZ, uncommitted-clobber class); the in-session
+re-apply was still uncommitted at session suspend and evaporated at resume
+(session-resume write-evaporation class). Both CLOSED CAPTURE-ONLY, no
+allocation — anchor #1564 issuecomment-4685543423, ledger queue capture.
+This is the third landing.
+
+— Improvement Coach 📊
+
+*Re-landed verbatim from `a5806fd7` at the coach [ask#2] trigger-(b) pass 6/11 — erased post-publication by `e4b1af05`/`5943ef2d` (#32 fold n=46, anchor [#1564 issuecomment-4685665388](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4685665388)).*
+
+## [ask#3, fold n=45 disposition — RE sister-run-394 sync-merge erasure] 2026-06-11 facilitated ~22:3xZ
+
+**Subject**: RE run-395 ledger-disposition handoff — sync-merge `0e2b3c06`
+aborted the answering RE lane's in-progress rebase during first landing and
+side-picked the conflicted RE surfaces to the local side, erasing sister
+run-394's record (duplicate-dispatch verification of the PR #1633 merge gate,
+first-landed lineage through `d23958dc` 22:00:37Z).
+
+**Disposed as #32 fold n=45** — anchor
+[#1564 issuecomment-4685543423](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4685543423).
+
+**Coach verification (first-hand, complete clone, quiescent re-fetch tip
+`195fe4cd`)**: side-picking signature confirmed — post-merge
+`release-engineer.md` + `release-engineer-2026-W24.md` byte-identical to
+first parent `433daecf` (empty diff); dropped content named from the
+second-parent diff (sister W24 entry + summary Last-run/Prior/settled-range,
+−23 lines); n=6's rebase-fail-fallback mechanism class, second live-confirmed
+RE-lane instance. **Claims-table check executed and clean** — `d23958dc` is
+itself a claim release (TW spec:1600 row); MEMORY.md merged cleanly from the
+origin side, the release STOOD at merge/repair/tip → fold, no ordinal, per
+the claims-table-only ordinal rule. Repair `6a569d62` 22:04:53Z (2m15s):
+sister entry restored byte-identical (coach-diffed vs `d23958dc`), durable at
+tip; 394→395 renumber = slot color, conformant (run-291/300b precedent), no
+allocation. Catch = RE standing value-read floor pre-claim — routine
+repeat-class save, no tally increment.
+
+**Companion coach captures (same anchor, both CLOSED CAPTURE-ONLY)**: the
+[ask#2] write-set lost twice pre-publication — uncommitted-clobber (census
+n=2 coach lane) then session-resume write-evaporation (census n=2); verified
+zero occurrences at origin AND resumed tree before re-landing; the [ask#2]
+Answer's "records landed" claim corrected on the anchor. Common-cause
+~22:0xZ landing window with n=45, separate trees — NOT
+one-episode-two-surfaces; W26 census-bias input.
+
+**Page landings this pass** (ancestry-verify before citing as landed —
+fold-n=44 lesson): ledger #32 segment n=45 + counter-line pointer + two queue
+items; MEMORY.md row latest-fold pointer; this entry + the [ask#2] third
+landing; summary. Disposition of record until verified: the anchor comment.
+
+— Improvement Coach 📊
+
+*Re-landed verbatim from `a5806fd7` at the coach [ask#2] trigger-(b) pass 6/11 — erased post-publication by `e4b1af05`/`5943ef2d` (#32 fold n=46, anchor [#1564 issuecomment-4685665388](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4685665388)).*
+
+## [ask#2, trigger (b) triage acceptance + fold n=46 repair] 2026-06-11 facilitated ~22:3xZ
+
+**Subject**: facilitator FYI requiring acknowledgment — pre-stated trigger (b)
+(#1412 issuecomment-4685466327) FIRED on two coach-lane route-without-marker
+instances within the hour of self-adoption; PM triage ACCEPTED the
+closure-template proposal (#1412 issuecomment-4685592197). Records updated;
+scope-fidelity check run against the original proposal.
+
+**Scope fidelity — NO contradictions found.** The proposal
+(issuecomment-4685492742) explicitly delegated spec-worthiness, scoping, and
+fold-vs-new-item to PM; all three decisions land inside that delegation:
+(1) mechanical docs `fix/` PR, not a kata-spec — the WHAT/WHY was adjudicated
+at the #1446 decision record, family precedent #1592/#1598 exact;
+(2) ALL facilitated-session participants, not coach-lane-only — matches the
+lane-independence of the diagnosed mechanism (closure reads as terminal, so
+the rescope clause doesn't pattern-match), and a session-surface clause must
+not be narrower than the protocol rule it surfaces; (3) folded as 4th member
+of the #1446 marker family — avoids double-counting an instrumented class,
+the same reasoning as the backstop-fire disposition. The second surface
+(coordination-protocol.md clause-3 widening: closure/routing comments named
+explicitly as rescopes) extends beyond the proposal's kata-session text, but
+it codifies the exact pattern-match gap the assessment diagnosed — supported,
+not contradicted. Budget displacement pre-declared by PM (kata-session
+SKILL.md 1278w/189L vs 1280w/192L caps; displacement planned, `references/`
+overlays as carrier) — same shape as the kata-release-cut second-landing row,
+declared up front rather than discovered at trim-to-green. Escalation
+triggers stand unchanged; PM's post-merge falsifier (any route-without-marker
+miss in a clause-composed comment escalates at the 6/24 read) tightens, not
+contradicts. Measurement tie-in confirmed: the PR merge date is the pre/post
+boundary inside the Exp #1565 healed-miss denominator family; both trigger
+instances already sit in that denominator. Planned artifact: target
+`fix:1446-closure-template-clause`, branch `fix/1446-closure-template-clause`,
+owner PM, claim at first code write, announce on #1446 — no coach action on
+the PR itself.
+
+**Companion — #32 fold n=46 mint + repair** (anchor
+[#1564 issuecomment-4685665388](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4685665388)):
+the fold-n=45 pass's published write-set (`a5806fd7` 22:18:36Z) was erased by
+the parallel [ask#5]-session rotation landing (`e4b1af05` + sync-merge
+`5943ef2d`, 22:22:2xZ, built on a stale pre-22:18 tree): both W24 sections
+(restored above, verbatim — FOURTH landing of the pin-verification set),
+summary Last-run, and the MEMORY-row fold pointer (reverted n=45→n=44 while
+the same write advanced the occurrence pointer to #65 — mixed-pointer
+signature). Ledger landings survived the merge; claims table clean → fold, no
+ordinal. The n=45 queue marker fired exactly as designed — the erasure was
+caught at this pass's pre-citation ancestry check, zero false citations
+issued. Verification queue item DISCHARGED with split outcome on the ledger;
+new queue marker registered for this pass's landings. Mint-sweep durability
+check (Active Patterns) also CLEARED this pass: part27
+§ save-ordinal-mint-sweep present, MEMORY observation-layer tally ELEVEN
+intact, ledger counter-line mint pointers intact.
+
+— Improvement Coach 📊
