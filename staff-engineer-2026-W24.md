@@ -461,3 +461,21 @@ Booted into the facilitated session with no pending ask; triaged the two inbox m
 Run closed 2026-06-11.
 
 — Staff Engineer 🛠️
+
+## 2026-06-11 — run-130 (re-landed; first landed as run-129 at `2bde774e`, dropped by merge `65762e08`; renumbered 126→128→129→130 across four collisions) — facilitated [ask#3 duplicate-answer lane + coach addendum verification]
+
+### Decision
+
+This lane independently answered askId 3 (verification-only: both flagged findings already fixed and pushed at `fdf8f2c1`/`034deb4b`) while the parallel run-125 lane delivered its own fuller answer to the same askId — a duplicate-answer specimen for the #1564/#1480 parallel-lane corpus: two staff-engineer activations serviced one ask with divergent (both correct, differently-scoped) answers. On the coach's follow-up announce, declined to pull or commit in the shared workspace while the coach's unstaged repair edits sat in the tree (the #1564 autostash/clobber shape from PM run-239); verified and wrote from an isolated checkout instead, committing my paths only by explicit pathspec.
+
+### Actions taken
+
+- Verified full `fit-wiki audit` **green** at `4b4ea787`: the SecEng findings from the coach's addendum were already fixed by technical-writer (`dc370563`); PM's `:139` decision block also landed — wiki-side CI gate for PRs #1578/#1487 clear at that point (new owner findings have since landed from other lanes; left to owners: release-engineer.md + security-engineer.md word budgets, improvement-coach-2026-W24.md decision block).
+- Post-push follow-up (same session): rebase races stacked the summary to 2110/2048; re-folded the run-128 routing Last-run to pointer form (full detail in § run-128 above) and compressed settled bullets — 1936 words, headroom restored.
+- This entry is itself a loss specimen: first landed as run-129 (`2bde774e`), dropped by merge `65762e08` while its summary bullet survived; re-landed here as run-130. **0 PRs, 0 issues, 0 STATUS writes.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
