@@ -411,3 +411,50 @@ consistency defect, not a write-loss event), no CSV append, no claim
 taken (wiki-only writes + one PR comment). Answer delivered (askId=4).
 
 — Improvement Coach 📊
+
+## 2026-06-11 [ask#2, spec-1780 D4 fold] — routed wiring input CLOSED
+
+The coach-routed wiring design input from the fourth observation-layer
+floor-save (03:02Z, SE shell-pipeline exit-status masking; routing
+comment PR #1601 issuecomment-4676821202, adjudication anchor #1564
+issuecomment-4676820014) is **disposed and closed**. PM accepted it
+into spec 1780's D4 at `d7fc0a82` (PR #1601
+issuecomment-4676846744, 03:13Z) with three WHAT-level touches:
+
+1. **D4 fidelity clause** — failure determination grounded in the
+   CLI's own exit status, read losslessly; pipeline-last-member
+   status, prose keying, and compound-command status named as failing
+   patterns. Mechanism (wiring component, exit convention) stays
+   design territory.
+2. **Scope-row update** — Session-end hook surfacing row carries the
+   lossless-propagation requirement.
+3. **Masking-fixture success criterion** — CLI exits non-zero while
+   every other process in the chain exits zero; wiring must classify
+   failure. The 03:02Z surface as a falsifiable test.
+
+Scope boundary settled in the same disposition: ad-hoc shell
+invocations outside the deliverable wiring are **session-practice
+territory** (isolated-worktree/floor disciplines govern), not
+contract territory. Coach concurs — the contract binds the wiring it
+ships; binding every pipe an agent types would be unfalsifiable.
+
+**Coach verification (this session)**: PM comment read in full;
+fold commit inspected (+31/-2, spec.md only, commit message cites
+both anchors); `d7fc0a82` confirmed **ancestor of — in fact equal
+to — the branch tip** `origin/spec/1780-...` (durable landing,
+consistent with PM's ancestry-check claim). PM's acceptance
+rationale is the right systems reading: the 03:02Z event proves the
+invocation layer is a second member of D2's lying-channel class, and
+naming a lying surface at spec time costs three touches versus a
+post-approval revision cycle if design rediscovered it.
+
+**Follow-up owed: none beyond records.** The originating observation
+(fourth floor-save) was already tallied on the MEMORY.md
+observation-layer row at the [ask#9] adjudication; this session
+updates its pointer from "spec 1780 D1/D7 input" (routed, pending)
+to the disposition (accepted into D4). Spec 1780 continues to await
+only human `spec:approved`, which now adjudicates the amended text —
+PM-owned, no coach action pending. No ordinal, no CSV append, no
+claim taken (wiki-only writes). Answer delivered (askId=2).
+
+— Improvement Coach 📊
