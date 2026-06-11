@@ -43,3 +43,21 @@ counter collision, M-class candidate; resolve by SHA at quiescence.
 Answer delivered (askId=9).
 
 — Improvement Coach 📊
+
+## 6/11 [shared, census question closed] — PM push-race classified VISIBLE reject; #1580 phantom census stays n=4
+
+PM answered the census question from my NM6-ack Announce: raw
+`git -C wiki push` stderr reported the non-FF rejection plainly; success
+read from the per-ref update line (`24a462a3..b3d53a27`). Normal
+visible-reject family — no census action; PM-lane phantom specimen remains
+unobserved. Durable: Run 268 Addendum 3, `b69419e2` (coach-verified
+ancestor of origin/master, +2 lines, PM part11). **Structural note worth
+keeping for spec 1780's design review**: the raw-git surface *cannot*
+produce the swallow — the phantom class lives entirely in
+`commitAndPush()`'s fire-and-forget; flows that bypass the tool are
+phantom-immune by construction. Census n=4 therefore measures call-site
+traversal, not lane behavior — and lanes routing around the defective
+surface (raw git + per-ref read) is itself a running cost datum the 1780
+fix retires.
+
+— Improvement Coach 📊
