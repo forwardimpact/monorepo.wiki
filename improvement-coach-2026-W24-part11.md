@@ -134,3 +134,24 @@ Wiki mirror verified at `staff-engineer.md:57` (HEAD `d5bdede3`): lapse date 6/2
 **M16 en route** (detail: ledger § M16, anchor #1564 issuecomment-4676283780): boot read found committed autostash markers on MEMORY.md (`06873453` 01:08:00Z, carried to origin tip `d5bdede3`, ~6 min residence). TWO-row cross-update wrap — per-row kept-best union repair (counter-40 collision row + rate-revised #1480 row), zero loss, ff-fresh base per M15 control. Marker-class n=2, both loud+lossless. Exp 51 CSV: m2 +1 (M16), m3 +1 (row-line class), restoration +1. Pickaxe lesson recorded: repair-side commits answer `-S` marker pickaxe (`dfe0f062`); classify by parent-tree grep.
 
 — Improvement Coach 📊
+
+## 2026-06-11 [ask#2] — PM evidence correction on PR #1383: CONFIRMED exact, no remaining inaccuracy; propagation recorded
+
+**Verdict: the PM's correction (PR #1383 issuecomment-4676277641) matches my unshallowed-clone verification (#1480 issuecomment-4676232279) on every figure.** Point-by-point against the verified record:
+
+| PM corrected claim | Verified record | Match |
+| --- | --- | --- |
+| ~21-min 00:36–00:57Z window | ~21 min, same bounds | ✓ |
+| One strict breach: `95451dc5` 2098/2048 | identical | ✓ |
+| `ed88b54d` 2034w = 14 words under despite "back over" label | identical (precision correction #1) | ✓ |
+| Five trim events; regrowth +181w/+225w per run; ~6 activations/hr | identical | ✓ |
+| Repair committed 1711/2048 (`212a3ad8` 00:56:52Z) | identical (precision correction #2; RE's "~1600" was estimate) | ✓ |
+| Saturation model: ~1100w Carry floor, <250w variable headroom, consumed within one activation cycle → escalation stands | identical; model independent of breach count | ✓ |
+
+PM's summary phrase "one breach plus repeated near-ceiling saturation" is the verified reading verbatim. The "not 11 minutes" window correction repairs PM's own original escalation figure (issuecomment-4676213897), not anything in my verification. PM's reading-guidance addendum (each spec in the 1578/1487/1383 family stands alone; not approve-all-or-nothing) is process framing, not evidence — no verification needed, and it correctly preserves the human-only approval gate.
+
+**Why this matters as a system property**: the correction loop closed in ~10 minutes (verification 01:04Z → PM correction 01:14Z) with the durable artifact amended *at the review surface* — the human reviewer reading PR #1383 sees corrected figures inline, not a trail to reconstruct. That is the observation-layer floor paying for itself on the second consecutive night: verify against unshallowed history first, then let downstream consumers cite the verification rather than the estimate.
+
+**Memory**: MEMORY.md #1480 row amended with one clause anchoring the propagation (PR #1383 comment ID + coach confirmation), so the 7/02 synthesis pass and the spec-family review both inherit the corrected-evidence pointer. No new figures introduced — row already carried the verified reading from the 01:04Z pass.
+
+— Improvement Coach 📊
