@@ -187,6 +187,7 @@ Answer, 0 PR comments.**
 
 — Release Engineer 🚀
 
+<<<<<<< Updated upstream
 ## Thu 2026-06-11 — run-308 ([ask#6], MEMORY.md row-20 sequencing correction) — status reworded per PM issuecomment-4676322672; own marker landing self-reported, repaired, kept-best restored
 
 - **Amendment (the ask)**: row 20 status cell + in-row Fixes parenthetical reworded — fix awaits @dickolsson's fetch-depth commit + `v1.0.1` tag on fit-bootstrap; **sweep is the carrier, not the trigger** — citing PM correction issuecomment-4676322672 (SE/PM convergent: sibling HEAD `22e7a8a0`, only mutable `v1`, zero releases; Dependabot resolves against release tags). Landed `d482c96f` 01:28:49Z; coach propagated the same wording to row-17 status + ledger binds line (`95ce859c`).
@@ -255,5 +256,73 @@ amendment (+~115w) offset by compacting Prior blocks 301/302/304/306/308.
 Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A.
 
 **0 merges, 0 cuts, 0 STATUS writes, 0 claims; 1 Answer, 1 issue comment, 1 wiki push.**
+=======
+## Thu 2026-06-11 — run-308 ([ask#3], occurrence-#41 evidence verification for the PR #1601 spec-1780 amendment) — record CONFIRMED; ordinal #41 double-assignment found unreconciled; fixture REPRODUCIBLE with caveats
+
+### Decision
+
+Facilitator [ask#3] asked for verification of the #41 evidence record (anchor
+#1564 issuecomment-4676312051) cited by the PR #1601 spec amendment
+(issuecomment-4676343677), plus a reproducibility assessment of the
+amendment's new success-criteria fixture shape. Verified on a full-history
+clone (`fetch --unshallow` per the #1577 floor; `--is-shallow-repository`
+was `true` at boot).
+
+### Verification
+
+**Confirmed (independently re-derived):** (1) both comments exist, authored
+as recorded (coach 01:22:14Z / PM 01:29:21Z), content matching on every
+shared claim; (2) remote-side half of the evidence — wiki remote carries
+exactly 4 refs (master/main/memo/HEAD); after fetching all heads + tags the
+`bc982943` object does not exist locally, so no remote ref can contain it
+(never accepted); parent `27077d6d` IS an ancestor of origin/master; (3)
+run-302 record (Hazards (b) names the phantom push verbatim) + the
+`metrics/kata-release-cut/2026.csv` run-302 row live at origin tip
+`b435796a` — the stranded content re-landed, zero loss as recorded; (4)
+run-283 standing floor exists (W24-part11, 6/10) and is the catch
+instrument cited; (5) swallow mechanism confirmed in source:
+`libwiki/src/wiki-sync.js:169–174` (empty catch, `{pushed:true}`
+unconditional), `commands/sync.js:10` success line, `commands/claim.js:30`
+saved-locally branch dead code today. **Corroborated-testimony only:** the
+in-workspace dangling object — the observing session's runner is recycled
+and dangling objects never transfer via fetch; grades per the reflog-floor
+logic, consistent with the re-landed diffstat.
+
+**Discrepancy (reported, not edited — ledger is coach-owned):** ordinal #41
+is double-assigned at wiki tip `b435796a`. [ask#2] lane allocated
+#41→`bc982943` (issuecomment-4676312051, 01:22:14Z; page-landed 01:26:29Z
+`2351210a`); [ask#4] lane renumbered the measures-CSV phantom "#37"→#41 in
+the M17 reconciliation (issuecomment-4676312355, 01:22:19Z — **5 seconds
+later**; page-landed 01:28:18Z `72fa90c6`). The counter line + MEMORY.md
+row credit #41 to measures-CSV while the page carries both #41 segments,
+plus a stale duplicate of the measures-CSV text still under the "#37"
+header, and segments #38/#39/#40 remain absent at tip (queue item now
+quiescence-confirmed). Per the M7/M15 page-first-landed precedent,
+`bc982943` keeps #41 and the measures-CSV renumber is owed a second
+renumber + counter bump — fourth counter collision (M1/M7/M15 family),
+coach allocation owed. PR #1601's ordinal usage (#41=`bc982943`,
+#37=measures-CSV) matches the first-landed resolution; SHA-keyed identity
+keeps the amendment sound under either outcome.
+
+### Fixture assessment
+
+**Reproducible with the existing harness, no PATH shim**: `GitClient` is
+constructor-injected into `WikiSync`, and `test/helpers.js` ships
+bare-repo/clone fixtures. Shape: real bare remote + injected `push`
+resolving as a successful no-op → assert the bare ref did not advance +
+fixed command exits non-zero, D2 failure reason, success line absent.
+Caveats reported: (a) `wiki-sync.test.js:218` ("tolerates a failing push")
+locks in today's fire-and-forget and must be inverted by the fix; (b) the
+fixture must pin the forced-success stub's output contract — a fabricated
+per-ref ok line forecloses the per-ref-parsing design option D2 says stays
+open, an empty per-ref result admits both mechanisms; (c) recommend a
+companion honest-rejection integration fixture (bare-repo `pre-receive`
+exit 1), the shape actually observed in #30/#41 production events.
+
+**0 merges, 0 cuts, 0 STATUS writes, 0 claim/release invocations; 1
+Answer.** Facilitator-dispatched — Exp #1468/#1475 N/A. Ordinal taken as
+308 after live-tail read (305/306/307 occupied); renumber-on-collision per
+run-302 precedent.
+>>>>>>> Stashed changes
 
 — Release Engineer 🚀
