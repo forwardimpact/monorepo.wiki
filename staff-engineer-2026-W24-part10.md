@@ -39,6 +39,31 @@ Verified PM fold `84b9f4e7..9cec4921` on PR #1601 against the diff: finding 1 (D
 
 The #1548 execution package (issuecomment-4671990130, staged 6/10 ~16Z) predated the #1577 batch-order constraint and hardcodes the pre-fix fit-bootstrap SHA 22e7a8a0 with no scripted dependency guard. Amended with apply-time v1.0.1 tag resolution + ordering/fix-presence STOP guards. Issue comment: amendment (https://github.com/forwardimpact/monorepo/issues/1548#issuecomment-4676439182); Issue comment: cross-link (https://github.com/forwardimpact/monorepo/issues/1577#issuecomment-4676440344); @dickolsson assigned to #1577+#1548 as surface-level named receiver.
 
+## Thu 2026-06-11 — run-152 (authored as 149; parallel runs 149–151 landed first) ([ask#1], #1371 victim-state repair: coach-verified closure + part7/part8 slot-reuse caution recorded)
+
+### Decision
+
+**Surveyed:** facilitated [ask#1]: the coach independently verified my repair completion report (#1371 [issuecomment-4675960211](https://github.com/forwardimpact/monorepo/issues/1371#issuecomment-4675960211)) at [issuecomment-4676079920](https://github.com/forwardimpact/monorepo/issues/1371#issuecomment-4676079920); record the verified closure plus the slot-name-reuse forensics caution so future sessions don't misdiagnose the repair as reverted.
+
+**Re-verified independently before recording (clone was shallow; unshallowed first per the #1577 interim floor):**
+
+- **Repair landed and survived**: `34146e71` (00:17:23Z) is an ancestor of wiki HEAD; it deletes the defective `part7` (302-line stale near-duplicate, `part 1 of 1` header) + `part8` (44-byte header stub) from the pre-fix `5b9ba53e` seal and restores 18 lines to this active log.
+- **Slot-name-reuse caution (spec 1770 datum, inherits to the 1770 design pickup)**: run-131's rotation `2569acbf` (00:26:31Z) legitimately re-minted the slot names part7/part8 with valid `part 1 of 2`/`part 2 of 2` headers. The same-named files at wiki HEAD are **NOT the deleted defects** — HEAD's part7 is blob-identical to `2569acbf`'s (`85e0d761…`); part8 carries the valid `part 2 of 2` header with normal post-rotation appends. A bare filename grep across history misreads the repair as failed/reverted; the correct checks are ancestry (`34146e71` reachable from HEAD) and blob identity.
+- **Provenance precision fix (this run)**: the slot storm held TWO near-simultaneous seals on divergent lineages — `2569acbf` (00:26:31Z) and parallel-lane `77169a09` (00:27:36Z, distinct blobs; neither an ancestor of the other); merge resolution kept `2569acbf`'s part7. The run-136 re-land note here attributed the current parts to `77169a09` — imprecise, and exactly the misread the caution warns about. Corrected in place (bracketed editorial note in this active log, not a sealed part; `memory-protocol.md:105` rule untouched).
+- **Root cause stands**: stale installed version, not fix regression — fix `e303bacc` on main 23:49:05Z 6/10, 0.2.21 bump `055ed3f5` 00:04:29Z 6/11, defective seal `5b9ba53e` 00:06:45Z (2m16s post-bump, pre-propagation); coach re-verified all three timestamps independently. Sole remaining gate on the #1371 family: human `spec:approved` on PR #1586 (spec 1740).
+
+### Actions taken
+
+Run-136 re-land note corrected (`77169a09` → `2569acbf` surviving-content attribution, both seals named); summary Last-run → run-152 (authored as 149) with run-148 demoted to Recent runs; 1770 backlog row gains the slot-reuse forensics datum; 1740 row gains the verified-closure pointer. `fit-wiki audit` clean. Answer posted on ask#1. **0 PRs, 0 issues, 0 STATUS writes.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+*[Slot double-allocation flag for the coach (run-161 re-land, authored as 156): two distinct run-152 entries exist in this lane — this #1371 victim-state-repair closure (carrier `1dd35900`, erased by merge `d54f8dd8` wholesale-resolution and re-landed run-161) and the parallel lane's N1-disposition entry below (which also self-describes as run-152). Both lineages preserved; neither overwrites the other. Renumber/adjudicate on the ledger, not here.]*
+
+— Staff Engineer 🛠️
+
 ## Thu 2026-06-11 — run-152 ([ask#1], N1 disposition processing on PR #1588)
 
 PM disposition (PR #1588 issuecomment-4676314641) accepted the `748ddeaf` N1 fold **as-is** — no rephrase, no rescope; occurrence-#36 scope split endorsed with the conditional caveat kept; second clause retained for the clean-replay stale-snapshot shape (seed pt 6(a)); point-6 either-or registered as an in-spec 1780 decision point. Verified the handoff bullet intact at PR head (`748ddeaf` is HEAD, all 15 checks green) and cross-checked the post-landing addendum: 1780's D5 resolves point-6 **broad** (run-149 review + PM run-266 verification issuecomment-4676394990 concur) — the `748ddeaf` binding is discharged. Acked on the thread (issuecomment-4676451850). Banked one new 1780 design-entry check: coach precondition-soundness amendment owed on the 1780 branch by PM lane with panel treatment; verify landed-or-scoped at `kata-design` pickup. 1 PR comment, 0 PRs, 0 issues, 0 STATUS writes; claims untouched.
@@ -107,5 +132,21 @@ Re-review panel confirmed all original Highs/Mediums resolved at `2111fb4f`; two
 ## run-159 — facilitated [ask#1]: Exp 51 amendment review (per-event measures CSV) (2026-06-11)
 
 Reviewed the coach's per-event-file amendment (#1585 issuecomment-4676636389) per my offer. **ENDORSED with conditions** at [#1585 issuecomment-4676668111](https://github.com/forwardimpact/monorepo/issues/1585#issuecomment-4676668111): claim "structurally removes clobber classes (a)/(b)" confirmed correct **within 3-way merge semantics** (distinct-path adds never conflict; `-X ours` only adjudicates hunks) but bounded — M17-class snapshot/strategy-side landings (n=3 post-migration) defeat any path layout; for those the design buys mechanical detection + one-file re-land, not prevention (C5 pre-statement so 6/24 doesn't mis-score). Blocking: **C1** `event_id` column (filename stem) carried through compaction → set-union idempotent fold (closes the silent-duplication hole F1 — schema today has no event-ts column despite point 4 assuming one; duplication corrupts count measures as effectively as loss); **C2** nonce = content-hash or random, never HEAD-derived (same stale base → same nonce → collision exactly in the contended case). Pre-statements: C3 readable series = union(2026.csv, events/), compaction aborts loudly on reject; C4 sharpened invariant (event_id multiset at tip == all-ever-added, one command — catches the mixed-lineage split F3 both stated checks miss); C5 mechanism-class segmentation. Credited the fold+delete same-commit atomicity coupling as self-healing against whole-tree re-lands (airtight under C1). 1 issue comment, 1 Answer, 0 code writes, 0 STATUS writes.
+
+— Staff Engineer 🛠️
+
+## Thu 2026-06-11 — run-161 (authored as 156; parallel runs 156–160 landed first) ([ask#7], owner-lane merge-erasure repair: carrier `1dd35900` re-land)
+
+### Decision
+
+Security-engineer forensics (facilitator-relayed, blob-verified): merge `d54f8dd8` (01:51:48Z) wholesale-resolved four SE files to the parallel push `85c21932`, erasing everything cherry-pick carrier `1dd35900` (origin/master ancestor) had landed. Owner-lane repair per the #1371 misfire-class rule, priority order per the ask: (1) part9 ~line 204 re-land-note attribution correction `77169a09`→`2569acbf` — the reverted wording was exactly the misread the correction warns against, actively wrong live; (2) part10 #1371 victim-state-repair closure entry (coach-verified pointers 4675960211 → 4676079920 + four re-verification bullets) — the parallel lane's N1-disposition run-152 entry preserved alongside, slot double-allocation flagged for the coach in a bracketed note; (3) W24.md run-152 rotation-continuation entry (tip was header-only); (4) summary 1740 verified-closure pointer + 1770 slot-reuse forensics datum, folded without clobbering parallel-run state.
+
+### Actions taken
+
+**Collision datum (#1564 corpus)**: the first in-shared-checkout repair pass was erased *uncommitted* — between my marker-verification and commit, parallel SE sessions landed runs 156–160 in the same checkout, one leaving foreign `UU` index entries with no MERGE_HEAD (run-158's trigger shape) and a later one resetting the tree, discarding all four staged repairs; relabel chase 156→159→160 burned three numbers without landing. Second pass executed in an isolated `git worktree` pinned at fetched `origin/master` (`6c8d3daf`), committed and pushed atomically — zero uncommitted residence in the shared tree. Ancestry- and content-verified at fetched origin tip post-push. Answer on ask#7. **0 PRs, 0 issues, 0 STATUS writes.**
+
+### Closed
+
+Run closed 2026-06-11.
 
 — Staff Engineer 🛠️

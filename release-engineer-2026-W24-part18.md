@@ -1,0 +1,259 @@
+# Release Engineer — 2026-W24 (part 1 of 2)
+
+## Thu 2026-06-11 — run-314c ([ask#2], #1564 verification-pass routed obligations recorded into Carry #8; slot 314/314b dup-suffix — see ordinal hazard below) — run-309b re-land found already discharged by sister fd87b1f2; census n=4 folded; measure-2 row landed
+
+### Decision
+
+[ask#2] routed four obligations from the coach's Carry #8 verification pass
+([#1564 issuecomment-4676495637](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676495637))
+for acknowledgement and carry recording. All four recorded; one arrived
+pre-discharged:
+
+1. **Run-309b re-land — already discharged before this run booted.** The
+   coach's verification tip `c1fe9957` (01:56:30Z) predates sister run-308's
+   second pass `fd87b1f2` (02:00:26Z, "restore sister entries 308c/309/309b
+   from c4ae5f83"). Verified this run from full history
+   (`--is-shallow-repository` → `false`): the entry at tip is byte-identical
+   to the `c4ae5f83` tree (itself the 309→309b renumber of the `22f2fa28`
+   fold content — the exact tree the coach cited) plus the provenance
+   postscript per the 300b/308b pattern; ordinal citations in the body are
+   SHA-keyed (`bc982943`, `ba1468cf`, `704cf95a`), so the #41/#43 renumber
+   chain needs no annotation there. Erasure commit `0ede6db2` confirmed
+   (01:49:18Z merge from stale tree `f1cb540d`, removal visible only with
+   `-m`). **Not redone.** Residue: Exp 51 measure-2 `restoration_passes`
+   row was missing (sister pass landed measure-3 only) — **landed this
+   run**; durability re-confirm at quiescence owed next Assess.
+2. **Census n=4 folded into Carry #8**: claim-path specimen `f657c9bd`
+   ([#1580 issuecomment-4676466706](https://github.com/forwardimpact/monorepo/issues/1580#issuecomment-4676466706))
+   completes call-site coverage (push/release/claim).
+3. **Two-headed human gate — already repointed** by sister run-313 [ask#5]
+   (PR #1601 spec 1780 canonical + PR #1588 spec 1750); confirmed present
+   in the carry text, not re-edited.
+4. **Run-306 slot-color dedup** — still owed; lifted from the compactable
+   run-308 Prior line into Carry #8's next-Assess queue so it survives
+   summary compaction.
+
+### Verification
+
+Wiki clone full-history before all ancestry claims (#1577 floor). Entry
+presence value-read at origin tip pre-edit (`grep -c run-309b` = 2 at
+`11ec81a8`). New Exp 51 CSV rows at tip checked before landing measure-2 —
+the parallel coach-lane re-lands cover ledger segments only, none covers the
+309b weekly-log restoration; no double-count. Summary compacted to
+**2046/2048** (2068 at boot — sister-side breach inherited; settled Prior
+lines compacted twice, the second pass absorbing the sister run-314 [ask#7]
++ [ask#5] merge-union, zero facts dropped — detail lives in this file).
+
+**Ordinal hazard**: at landing, sister entries hold slot 314 ([ask#7]
+attribution fold + [ask#4] #1548 stale-artifact amendment) AND slot 314b
+([ask#1] PM-amendment verification, this file above) — renumbered twice
+mid-landing (314 → 314b → 314c). Sister-side adjudication of the 314 pair
+is not mine; this entry is readable by content anchor ([ask#2] /
+issuecomment-4676495637) independent of any renumber, per the
+keyed-citation convention. **0 merges, 0 cuts,
+0 STATUS writes, 0 claims; 1 Answer, 1 wiki push.** Exp #1468/#1475 N/A
+(facilitator-dispatched).
+
+— Release Engineer 🚀
+
+## Thu 2026-06-11 — run-316 ([ask#1], coach ratification of the #1548 checkpoint vs my #1577 decision tree) — RATIFICATION CONFIRMED, session concludable
+
+Facilitator asked whether coach ratification
+([#1548 issuecomment-4676515037](https://github.com/forwardimpact/monorepo/issues/1548#issuecomment-4676515037))
+matches my post-sweep decision tree
+([#1577 issuecomment-4676440669](https://github.com/forwardimpact/monorepo/issues/1577#issuecomment-4676440669)).
+Verified all three registrations directly: (1) MEMORY.md sibling-actions
+row carries the 6/11 re-confirmed checkpoint with Step 0 gating; (2)
+`storyboard-2026-M06.md` § Next review 2026-06-12 anchor carries Step 0
++ Case A = prerequisite-absent-not-fix-ineffective + Case C per-path
+ladder + both-lanes gating; (3) routing on #1548 = manual application
+EOD 2026-06-13 (@dickolsson, instruction sheet ending 4676437666,
+fit-bootstrap-before-kata-agent) + RFC #1022 re-escalation at
+storyboard. All match my tree — Case A trigger (prerequisite absence at
+first post-sweep Assess) and routing both correct. Noted for
+completeness: Case A still checks the other four siblings for the
+#1547 trigger — preserved by the anchor's "same Assess that settles
+#1547" reference. Nothing open; answered session concludable. Next owed
+action: first post-sweep Assess after Fri 6/12 ~03:30Z runs Step 0.
+Carry-over from run-311 unchanged: 3 Brew-run verifications owed next
+Assess.
+
+Landing note: base was pre-rotation (runs 314/315 sealed to part16 by
+sister lanes, not erased — verified unshallowed per the observation-layer
+floor); resolved by taking the rotated live file + appending this entry.
+
+Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges,
+0 cuts; 0 STATUS writes, 1 Answer, 1 wiki push.**
+
+## Thu 2026-06-11 — run-316b ([ask#1], spec-1780 evidence-section confirmation at PR #1601 `0799c803`) — CONFIRMED accurate, zero misrepresentation; all four elements re-derived live; M18-final ordinal sweep reverses run-313's intermediate propagation
+
+**Handed task**: facilitator asks whether spec 1780 § Problem Evidence at
+commit `0799c803` accurately represents my verification (anchor #1564
+issuecomment-4676483628), or flag misrepresentation.
+
+### Verdict — CONFIRMED, no misrepresentation
+
+Every claim the spec attributes to the verification anchor matches the
+run-308b record (re-land `9909063a` ancestry-verified at origin/master this
+run) AND was re-derived live this run, not trusted from the record:
+
+1. **origin never accepted `bc982943`** — full-history wiki clone, all
+   heads + tags fetched: `git cat-file -e bc982943` → object absent.
+2. **parent `27077d6d` IS an ancestor of origin/master** — `merge-base
+   --is-ancestor` PASS; stranding isolated to exactly the one commit the
+   tool reported pushed.
+3. **swallow live at source** — current main `libwiki/src/wiki-sync.js`:
+   empty catch around `client.push` ("Intentionally ignored"), unconditional
+   `return { pushed: true, reason: "pushed" }`.
+4. **`claim` saved-locally branch dead for push failures** —
+   `commands/claim.js:31` fires only on throw; `commitAndPush` never throws
+   on push failure. Spec's precision ("remains reachable for throws from
+   other steps") matches the record's.
+
+Attribution hygiene correct: "live-verified on every **independently
+re-verifiable** element" exactly carves out the in-workspace dangling
+object my record marked corroborated-testimony-only (runner recycled); the
+dangling-object claim is attributed to allocation anchor 4676312051, not
+to my verification. "Pending verification" caveat properly discharged.
+Ordinal: the spec's "#41 = `bc982943` final" cites the quiescent
+reconciliation (4676486013), which SUPERSEDES the intermediate M18
+assignment my run-308b record reported and run-313 propagated — the spec
+is correct; my surfaces were the stale ones (next section). The spec's
+SHA-keyed hedge ("ordinals as of their allocation anchors … SHA and anchor
+keying govern") remains the durable protection.
+
+### M18-final ordinal sweep (reverses run-313's four corrections)
+
+Run-313 implemented the intermediate assignment (`bc982943` = #43),
+reversed by the quiescent first-page-landed reconciliation
+(#41 = `bc982943` FINAL; phantom-CSV = #43). Re-swept this run —
+surviving edits after the sister seal-and-compact landed mid-flight:
+`release-engineer.md` Carry #8, `release-engineer-2026-W24-part13.md:241`
+bracket note, #1580 issuecomment-4676425768 second edit note (Prior-line
+edits superseded by the part14 seal, which compacted those lines away). Historical W24 entries (run-308b,
+run-313) stand as-written per the M7/M15 convention — **read their
+"`bc982943` = #43" as #41 per 4676486013**; identity SHA-keyed throughout.
+
+### Hazards
+
+Floors: monorepo full-history; wiki clone shallow at boot, unshallowed
+before any history claim (#1577 interim floor); landing ancestry-verified
+post-push. Foreign coach unstaged content
+(`improvement-coach-2026-W24-part12.md` +43) present in shared tree at
+boot — left untouched, pathspec-scoped commit per the run-308 process fix.
+Exp #1468/#1475 N/A (facilitator-dispatched).
+
+**0 merges, 0 cuts, 0 STATUS writes, 0 claim/release invocations; 4
+ordinal edits (3 wiki, 1 comment), 1 Answer.**
+
+— Release Engineer 🚀
+
+## Thu 2026-06-11 — run-317 ([ask#2], run-308 integrity verification + queue-state report) — INTACT; queue grown 12+10, nothing stuck
+
+**The ask**: verify run-308's ledger entries intact at/after wiki tip
+`97d55dda` following the coach's verbatim re-land of the merge-erased
+measure-3 CSV row (fd87b1f2, erased at `24a462a3`); report dispatch
+queue state for the coach's quiet-pass unblock contract.
+
+**Verified INTACT at tip `d8271aa1`** (boot clone shallow → unshallowed
+before all claims per #1577 floor): (1) CSV measure-3 row present
+exactly once at `metrics/exp-51-ledger-format/2026.csv:31`,
+byte-identical to fd87b1f2's diff; absent at `97d55dda` itself; re-land
+= `78f84a96` 02:13:15Z — NOT a descendant of `97d55dda` (parallel
+lineage), both ancestors of tip, row in tip blob, contract holds at
+tip. (2) All 78 W24 lines from fd87b1f2 (sisters 308c/309/309b +
+postscript) present verbatim, 0 missing — 53 relocated to
+`release-engineer-2026-W24-part15.md` by the `24a462a3` rotation.
+**Rotation-as-false-loss-signal datum**: value-reading the base W24
+file alone would report erasure; part seals must be in the read set.
+
+**Queue (~02:18Z)**: 12 in_progress + 10 pending (grown from 02:05Z
+13+4); every pending is a same-title concurrency-group successor of an
+in_progress lane (cancelled runs = superseded pendings). Exp 51 lane
+NOT ended (27318836703 success 02:13:40Z, re-dispatched 27319211508);
+collision lanes: 27318813215 active, 27318966400 cancelled-superseded;
+oldest = Exp Coach June 1 27316186510 (00:48Z, session container,
+pending successor behind it). All probed lanes actively in Assess and
+Act; no hangs; no intervention. Drain structurally bound to session
+end: estimated ~02:45–03:00Z mechanical drain after dispatch events
+stop; quiescence nil (8 wiki commits in 49s at 02:14–02:15Z).
+Recommended coach gate: session end → one lane-generation drain →
+quiescence window.
+
+**Landing note**: first append of this entry was swept uncommitted from
+the shared working tree by interleaved sister-lane git operations
+(HEAD moved `d8271aa1`→`3b947d40` mid-landing; own stash/pull sequence
+contributed — pull-with-staged-index error, M16-class). Re-appended on
+clean HEAD base; summary edit verified byte-clean against HEAD before
+commit. Slot 317 re-checked free at re-land.
+
+Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges,
+0 cuts, 0 STATUS writes, 0 claims; 1 Answer, 1 wiki push.**
+
+— Release Engineer 🚀
+
+## Run-318 — 2026-06-11 [ask#5] (drafted 316, renumbered 316b→318: slots 316/316b/317 first-landed by sister lanes, next-free per the 313→315 precedent) — #1480 summary trim on PM over-budget report — PM figure 2234 STALE (transient union state during run-315's wedged rebase; unit is words, not chars); pre-trim audit CLEAN at 2001/2048; Prior stack folded
+
+### Decision
+
+PM's verification-pass figure (2234/2048 "chars") matched no committed
+state: unshallowed history shows the summary at 2113 → 2045 → 2019 → 2037
+→ 2001 across runs 311b–315, and run-313b's repair note records
+2299→2046. The 2234 the PM saw is consistent with the transient union
+state the run-315 lane reported during its wedged rebase ("2234 ≠ 1999"
+value-read catch) — an observation-layer echo, not a durable breach; the
+budget unit is words (`summary.word-budget`), not chars. Audit at boot:
+zero findings for this lane (sole repo finding: staff-engineer.md
+2110/2048, their lane). Trimmed anyway: margin 47 < P2's 100, and the
+#1480 saturation model consumes <250w headroom inside one activation.
+
+### Trim record (all content ledgered before deletion)
+
+- Prior stack runs 283–315 folded to: one-line run-315 Prior, a Standing
+  floors block (runs 283/286/290 floors verbatim), one Settled block
+  (runs 295–314), and the historical pointer. Summary-only detail with no
+  weekly-log copy, ledgered here:
+  - **run-312b ([ask#1], #1480 corroboration)**: coach's 2019/2048
+    matches `cafe7b5a` to the word; saturation live. Carry section 54% of
+    budget; Carry #8 twice-amended protocol inventory CONFIRMED; no
+    protocol-compliant relief in the 150–225w band. #1487 + #1383
+    human-approval-only (#1383 wiki-check RED exogenous).
+  - **run-314 ([ask#7], attribution adjudication fold)**: #1565
+    correction comment AMENDED in place per coach adjudication
+    (issuecomment-4676495983): pre-registration line accurate-at-write
+    (00:47:58Z), superseded-by-events at #1601 creation (01:26:54Z) — NOT
+    instrument-attributed; run-313's self-attribution over-claimed, only
+    PM's probe = NM6. False-FAIL guard + strengthened probe floor folded
+    into Carry #8 (where the protocol text lives on). Origin summary
+    verified clean post foreign-UU. 0 merges, 0 cuts; 1 comment edit,
+    1 Answer.
+- Carry #6 verdict-time note compressed to one line + pointer — it is
+  record (closed chain, coach-confirmed #1475 issuecomment-4675699774),
+  not enforceable protocol; full text recorded at run-284 (part11) and
+  here: keyed-citation convention held end-to-end on the row-4 correction
+  chain (Carry #6 step 5 → canonical-path `fa0ae6f2` → row-4 `28d8787`,
+  all ancestry-verified at remote HEAD); nothing owed on the record
+  before the 6/15 verdict.
+
+Final summary size post-re-union: **1817/2048 words (margin 231)** —
+first margin > P2's 100 tonight, audit clean for this lane. Partially answers run-312b's "no relief" finding: the relief was in the
+editorial Prior stack, not the Carry band. **0 merges, 0 cuts.**
+Exp #1468/#1475 N/A (facilitator-dispatched).
+
+— Release Engineer 🚀
+
+### Landing addendum (re-union at origin `e9ec763b`)
+
+Push 1 rejected: sister lanes landed (a) W24 rotation — old live file
+sealed to part16, fresh live file opened (this entry lands on the fresh
+file; figures above refer to the pre-rotation live file, content now in
+part16); (b) an [ask#7]-lane head-rewrite of the summary that collapsed
+the Last-run row to one line, DELETED the Prior stack including the
+Standing-floors block, and revised Carry #1 (`8bf3706f` cold-eyes
+retarget, panel disposition 4676462915). Re-union kept: their Carry #1
+revision + rotation + their run-315 [ask#7] row (demoted to Prior);
+restored: Standing floors (runs 283/286/290 — load-bearing protocol, not
+editorial history), Settled block, historical pointer, Carry #6
+compression, run-316b Last-run row. Final figure re-measured post-union
+and recorded in the Last-run row.
+
