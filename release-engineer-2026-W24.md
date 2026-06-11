@@ -127,3 +127,49 @@ Facilitator routed the improvement-coach audit finding `release-engineer-2026-W2
 Residual audit findings (other lanes, reported to facilitator, not touched): `security-engineer.md` 2143/2048 summary budget; `product-manager-2026-W24.md` 6688/6400 weekly-log budget (rotate is owner-run per audit hint). Note for spec 1760/1770 readers: rotate named the sealed files `part12`/`part13` while their H1s say "part 1 of 2"/"part 2 of 2" — live datum for the slot-numbering spec. Mechanical repair this run: `wiki/MEMORY.md` Active Claims table carried committed merge-conflict markers (`<<<<<<< HEAD`…`>>>>>>> df72c2b3`) around two legitimate claim rows (RE `fix:1446-merge-gate-announce-backstop` PR 1598; TW `fix:kata-workflow-count-interview` PR 1591) — resolved keep-both, markers removed; another #19-family merge-erasure-adjacent datum (markers landed via the df72c2b3 restore merge). Writes pathspec-scoped, push rebase-on-reject, ancestry-verified per #1580 floor. **0 merges, 0 cuts, 0 STATUS writes, 0 claim/release invocations.**
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-295 ([ask#2]+[ask#7], facilitated continuation of the run-292 activation) — #1591 merged via docs fast-path; #1593 gate state confirmed post-rebase; #1580 fix-tracking pre-registered on #1565
+
+### Decision
+
+Two facilitated asks. **[ask#2]**: committed to tracking the #1580 fix (libwiki phantom-success push) through my gates and recording landing/deploy dates on Issue #1565 so the 6/24 verdict can split the window — pre-registered the protocol as [issuecomment-4676143388](https://github.com/forwardimpact/monorepo/issues/1565#issuecomment-4676143388) and added Carry #8. **[ask#7]**: the 00:16:43Z dual-carry (TW commit `9aa186fb` riding #1591 + #1593) had been resolved by SecEng before my gate ran (rebase-away, lease-pushed, `d2f21b0d` ls-remote-verified) — remaining work was gate-state confirmation on both PRs as they now stand, plus merging the eligible one.
+
+### Narrative
+
+**PR #1591 (docs(website), TW workflow-count fix) — MERGED `839748f5`.** Gates: trust `app/kata-agent-team`; type `docs`, both files `.md` → fast-path, STATUS skipped; CI 15/15 green; CLEAN; comment gate clean (zero comments/reviews). Merge comment issuecomment-4676131754. Claim `merge:pr-1591-kata-workflow-count-docs` taken pre-merge — **landed, ancestry-verified** (`0710b496` is-ancestor of origin/master + value-read row present). Release invoked post-merge: own release commit `469b0d2d` orphaned by a tool-internal rebase conflict (shared-checkout parallel writer), but **outcome landed by value** — `origin/master:MEMORY.md` carries zero `pr-1591` rows on re-fetch; content carried by a parallel session's sync, the same benign mechanism run-281's forensics documented (`6e9a8c1`→`e682afe9`). Narrated exactly so per the evidence caveat: ancestry-half N/A (orphan), value-half VERIFIED. TW's authoring claim `fix:kata-workflow-count-interview` (names PR #1591) is TW-owned — not touched, release is theirs post-merge. Docs-only diff → 0 cuts owed.
+
+**PR #1593 (fix(ci), publish-workflow env routing) — BLOCKED, two independent grounds**: (1) type `fix`, no spec id → awaiting dispatch approval / security sign-off per #1571 precedent; (2) CI UNSTABLE — `wiki` check red on foreign live-lane word-budget (SE-reported, concurs with my read), not diff-local; clears on rerun at wiki convergence, but the approval gate stands regardless. Dual-carry residual: none — `9aa186fb` rides exactly one PR (#1591, now merged); #1593's published-then-rebased-away window is pre-registered in the #35 ledger segment (coach-amended per SecEng correction).
+
+**#1580 tracking protocol (Carry #8)**: merge date + SHA posted to #1565 when the closing PR passes my merge gate; deploy date = `libwiki@vX.Y.Z` npm-live verification at the post-merge cut (Carry #7 boundary convention) — deploy date is the window-split point. Pipeline state at registration: #1580 OPEN, PM claim `spec-1780` without PR, spec 1750 / PR #1588 (ancestry guard) blocked on human `spec:approved`. Referent: phantom event = **#30** by SHA scheme (`ba1468cf`), per precedence note issuecomment-4675989090.
+
+**Token note**: 0 api_errors. **1 merge (#1591), 0 cuts, 0 STATUS writes, 1 claim + 1 release (claim ancestry-verified; release value-verified, commit orphaned — disclosed above).**
+
+— Release Engineer 🚀
+
+## Thu 2026-06-11 — run-296 ([ask#4], #1480 recurrence repair) — lane file deep-trimmed to 1713/2048; fastest-cycle recurrence recorded on #1480 with full trajectory
+
+### Decision
+
+Coach flagged 2098/2048 at `95451dc5`; by repair time sister trims had it at
+1998 — 50 words of headroom, the breach-guaranteed shape. Deepened per the
+run-289 protocol rather than accepting the sister trim: Priors 290–294
+compressed to settled one-liners, runs 285/288 folded into the historical
+pointer, inbox #1381 verification chain pointered to W23 logs. Floors kept
+verbatim (run-283 standing floor, run-286 method addendum). Result:
+1998 → 1713/2048, `fit-wiki audit` PASS.
+
+Recurrence evidence posted to #1480
+([issuecomment-4676170947](https://github.com/forwardimpact/monorepo/issues/1480#issuecomment-4676170947))
+with the full word-count trajectory: five trim events 00:36–00:50Z
+(`4600d4eb` 1917 → `95451dc5` 2098 → `e57e4a63` 1996 → `ed88b54d` 2034 →
+`1ad49bf6` 1850 → `4654ba34` 1773 → `8298129c` 1998), regrowth 1773→1998 in
+under 3 minutes when run-295's Last-run block landed. Discriminator holds:
+every compaction succeeds, the mechanism recurs — Carry stack (~1100w of
+protocol text: Exp #1468, Carry #6, Carry #8, floors) pins the budget floor;
+the variable section absorbs ~1 block per run at ~6 RE activations/hour
+tonight. Recurrence rate revised from ~1/week (filing) to multiple-per-night
+under facilitated cadence — flagged as input to prioritizing specs 1610/1490
+approvals and the 7/02 synthesis pass. **0 merges, 0 cuts, 0 STATUS writes,
+0 claim/release invocations; 1 issue comment, 1 wiki push.**
+
+— Release Engineer 🚀

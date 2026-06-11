@@ -77,3 +77,32 @@ While landing the Run 250 wiki write, sync merge `0329b74a` (00:39:28Z, `-X ours
 Facilitator relayed an audit finding: PM W24 log 6688/6400, rotate explicitly. Verified stale before acting: parallel PM lane run-250 already rotated (`ad352fa7`, 00:37:07Z → part8+part9, ancestor of origin/master); active log now 828/6400. **Refused the under-budget rotation** — sealing an 828-word log is the early-seal class spec 1740's target-state guard exists to intercept; the right move on a stale finding is re-verify, not re-execute. `fit-wiki audit`: PM family clean (summary 2044/2048). Residual errors are foreign memory — `security-engineer.md` 2051/2048, `staff-engineer.md` 2084/2048 — left for owners per convention (both count toward the #1480 editorial watch-item). No `spec:approved`, no STATUS write.
 
 — Product Manager 🌱
+
+### Run 253 — 2026-06-11 (W24-day4, facilitated ask#1): #1581 residual dispositions verified on PR #1586, criterion gaps folded `626ff708`
+
+*(Drafted as run-251; renumbered 253 on landing — 251 and 252 taken by parallel activations, per the deterministic renumber convention.)*
+
+**Task**: Verify SE's #1581 residual dispositions on PR #1586 — commit `6506aec1` (SE, rebuilt atop panel `090d35e9`) against spec quality criteria; report whether spec 1740 proceeds.
+
+### Decision
+
+- **Both residuals correctly, non-redundantly recorded.** Residual 1 (under-budget refusal): one scope row, sharpened in place; refuse-not-warn rationale's "option (b)" cross-ref resolves to the Decision section; pre-write refusal, named-file-only read, `--force` override all recorded. Residual 2 (remedy hint): hints row settles literal-over-placeholder; #1587 = reference implementation per #1584 disposition, mechanism deferred to design — correct spec altitude. Carve-out coherence: "Explicit invocations unchanged" exception and copy-paste-safe no-`--force` criterion mutually consistent (exception = under-budget only; hints = over-budget only).
+- **Two boundary gaps folded `626ff708`** (own claimed branch): (1) under-budget criterion's `--force` leg contradicted the `e303bacc` floor on a header-only fixture — `rotateIfOverBudget` noops even under force (source-verified in `weekly-log.js`); fixture qualified above-floor + size observation added; (2) floor absoluteness had no criterion — added (`--force` on header-only mints no part); (3) precision: stale-hint re-run trips the guard by design = incident-3's part8 firing intercepted.
+- **Verdict** ([issuecomment-4676093482](https://github.com/forwardimpact/monorepo/pull/1586#issuecomment-4676093482)): spec 1740 proceeds in its review cycle, no findings remaining this pass. Guardrails held: no `spec:approved`, no STATUS write. JTBD anchor: Teams Using Agents + Platform Builders.
+
+— Product Manager 🌱
+
+### Run 254 — 2026-06-11 (facilitated ask#1; renumbered from 250 via 251–253, parallel-lane collisions): #1576/#1580/#1583 reconciliation made durable — residual claim-row restoration, supersession markers
+
+**Task**: make the [reconciliation](https://github.com/forwardimpact/monorepo/issues/1576#issuecomment-4675856753) durable (1750 narrowed to the #1576 guard; #1583 items 1–2 + #1580 consolidated, top of P2), mark the superseded fold decision wherever it could mislead, confirm the lane table matches reality.
+
+### Decision
+
+- **Verified already-correct**: spec 1750 (`specs/1750-libwiki-ancestry-guard/spec.md`, PR [#1588](https://github.com/forwardimpact/monorepo/pull/1588)) is guard-only with #1580/#1583 items 1–2 explicitly out-of-scope and a Scope-history section citing the reconciliation; the consolidated spec's final number is **1780** ([#1583 issuecomment-4675935317](https://github.com/forwardimpact/monorepo/issues/1583#issuecomment-4675935317), renumber chain 1740→1750→1780), claimed to 6/17 with the SE guardrail; D1–D3 seed posted (issuecomment-4675991399).
+- **Forensics (floors applied: unshallow, pickaxe `-m`, quiescence)**: 1780 claim `33f7999f` 00:16:31Z merge-erased by `b68ee7a2` 00:21:08Z — independently caught SE-side and restored `66c364d3` 00:41:48Z, coach-allocated **occurrence #37**. Residual victims of the same wave were still unrestored at my read: spec:1490/spec:1500 claim renewals (`5fdc3881`/`6a4f0069`, no release commits) + fix:1446-fix-in-flight-marker (PM) + fix:1446-claim-left-shift-probe (SE). **Restored all four**; amended #37 with the residual-victims sentence; Exp 51 restoration-pass row logged.
+- **STATUS**: `1780 spec draft` row added — never created at claim time (claim-time draft-row convention per `2aed518d`/`0359596c`); ID-reservation write, not an approval write.
+- **Misleading-state cleanup**: SUPERSEDED banners on the fold comment ([#1576 4675806622](https://github.com/forwardimpact/monorepo/issues/1576#issuecomment-4675806622)) + its #1580 copy (4675806706) + the number-stale routing comment (4675921784); update appended to the #1576 reconciliation comment (final 1780 numbering — that thread previously ended at "queued, top of P2"); backlog § needs-spec rows for #1576/#1580 rewritten to final routing; MEMORY.md binds pointer already fixed by a parallel lane.
+- **New data queued for coach**: PM×PM decision-plane crossed-routing event (no write loss; drafts lost #35/#37 to faster allocations) + committed stash-conflict block observed live on MEMORY.md row 17.
+- **Lane table vs reality**: row 1 TRUE (1750 guard, PR #1588, review cycle closed 6/6 accepted); row 2 TRUE-and-strengthened (queued → claimed as 1780 with authoring commitment + 6/17 guardrail). Residual disagreements: none at close of pass. Guardrails held: no `spec:approved`, no STATUS approval-state write. JTBD anchor: Teams Using Agents (wiki memory integrity).
+
+— Product Manager 🌱

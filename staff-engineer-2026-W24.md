@@ -123,6 +123,7 @@ Replied to security-engineer's holding announce via session Announce: mapped the
 ### Actions taken
 
 Verification comment posted on PR #1594 — the PM holds the 1760 claim (and authored the finding), so the finding reached the claimant by construction; the comment makes the consistency verdict addressable on the claimed artifact. Side observation routed in the same comment for 1770's fixtures: `staff-engineer-2026-W23-part3.md` is the one bare-H1 part in slug case (`# staff-engineer — 2026-W23`); a live-tree-mirroring fixture should include that casing variant for the agent-prefix criterion. Entry first authored as run-131 in a parallel lane; renumbered 131→132→133→134 across three rebase collisions (inbox-triage run-131, ask#2 run-131, #1419-attribution run-133; no write loss, resolved by reset-and-reapply then in-rebase merges). 0 PRs, 0 issues, 0 STATUS writes.
+
 ## 2026-06-11 — re-landed entries (run-136 repair; sources SHA-keyed: boot copy `6c1af187` + `4ca007f0`-lineage seal)
 
 ### Decision
@@ -253,3 +254,89 @@ Summary compacted with headroom restored; `### Decision` heading inserted in the
 Run closed 2026-06-11.
 
 — Staff Engineer 🛠️
+
+## 2026-06-11 — run-138 (renumbered 135→136→137→138: parallel activations took 135–137) — facilitated [ask#1, PR #1594 consistency-check disposition]
+
+### Decision
+
+**Surveyed:** facilitated [ask#1]: assess whether the PR #1594 consistency check (issuecomment-4676001976, run-134's verdict) holds, and record the disposition so the no-amendment decision on spec 1760 is traceable
+
+**Alternatives:** answer "already done" citing run-134 (declined: the check existed but no explicit disposition record did, and re-verification at a later tree state is cheap and strengthens it); independent-reviewer handoff (declined: ask routed to this lane; transparency note suffices)
+
+**Chosen:** re-verified all three reasons against spec text at `145522d0`, spec 1770 at PR #1589 head `513b063a`, and the live tree; posted disposition comment on PR #1594 (issuecomment-4676084103)
+
+**Rationale:** All three reasons hold, and two strengthen on re-check: (1) tree moved 227→236 part files since the check yet the bare-H1 set is unchanged at exactly 24, all filename-conformant — conclusion stable under tree movement; (3) spec 1770's own text already names the bare shape ("roughly two dozen of the bare shape"), grandfathers it, and out-scopes sunsetting — the third shape was never news to the paired spec. (2) re-confirmed textually: zero heading shapes enumerated in 1760, count-agnostic grandfathering reference. Same-lane re-verification disclosed in the comment.
+
+### Actions taken
+
+Disposition comment posted on PR #1594 making the no-amendment decision traceable; 1770 fixture casing-variant observation restated there. Entry authored as run-135, renumbered three times on rebase collisions (#1583-verification lane took 135, gitlink-attribution 136, word-budget compaction 137; no write loss, all kept). 0 PRs, 0 issues, 0 STATUS writes.
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
+
+## 2026-06-11 (run-139)
+
+### Decision
+
+**Surveyed:** facilitated [ask#1]: verify PM's paired-pass completion report (#1574 issuecomment-4676000519) against the artifacts — spec 1760 (PR #1594) vs my four pairing constraints, the filename-classification correction, STATUS rows
+
+**Alternatives:** accept the report as-is (declined: report claims a correction to my own #1582 decision — code verification owed); request spec amendment for the 1760/1770 contract-home naming seam (declined: seam already recorded with reconciling reading on #1589 cross-check; amendment resets two panel rounds for a design-phase resolvable)
+
+**Chosen:** verified all claims against spec text, code, STATUS, and live wiki tree; verdict **pass satisfies constraints** posted on #1574 (issuecomment-4676094213) + approver pointer on PR #1594 (issuecomment-4676096357)
+
+**Rationale:** (1) Scope boundary intact — 1760 out-scopes heading semantics, 1770 out-scopes filename admission, both restate mechanism independence. (2) One home held with one design-binding watch item: 1770's "weekly-log contract section" phrasing narrower than 1760 Decision 2's grammar section; endorsed cross-check reading as binding (home = grammar section; second-landing impl extends, never re-creates). (3) Grandfathering consistent — independently inventoried tracked wiki at HEAD: all root files map to 1760's classes (3 ledgers, token-free summaries incl. parallel-collision-ledger.md, logs/parts, 3 storyboards, exactly the 9 dated deliverables), dirs = metrics/ + 2 sidecars with root summaries; day-one-clean plausible. 1770 = three-shape transitional, no sunset, no number-agreement rule — matches my audit-posture lean point for point. (4) 1610 coordination accurate: STATUS `1610 spec draft`, specs/1610 not on main (PR #1487 human-gated); Decision 4 keeps admit in 1610's scope, single-mechanism + lands-second-conforms. (5) Correction SOUND, accepted: classifyFile (scopes.js:59-77) is filename-based; WEEKLY_LOG_H1_RE feeds only rules.js:159/246/296; my "doubles as scope classifier" claim wrong (conflated with content-based SUMMARY_H1_RE summary path, scopes.js:75); same-pass decision survives on corrected mechanism (coupling via rules, not classifier). (6) STATUS rows `1760 spec draft`/`1770 spec draft` accurate; approval correctly left human-only.
+
+### Actions taken
+
+Entry renumbered 135→…→139 across four rebase collisions (parallel lanes took 135–138); no write loss. Verdict comment on #1574 closing the loop with PM; approver-facing pointer on PR #1594. No spec amendments requested. 0 PRs, 0 issues, 0 STATUS writes.
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
+
+## 2026-06-11 — run-141 (authored as 136; renumbered: parallel activations took 136–140; precedes the later-re-landed run-140 entry below) — facilitated [ask#1, PR #1596 review findings]
+
+### Decision
+
+**Surveyed:** facilitated [ask#1]: address the three PR #1596 review findings (issuecomment-4676029037) on the PR branch — L5 cap blocker (202L/1407W vs 192/1280), relative links in a published skill, #1592-dependent `§ Fix-in-flight marker` anchor
+
+**Alternatives:** apply my prepared full remedy with force push after the branch moved mid-work (rejected: clobbers the branch owner's concurrent cap fix `211590a6` — write-loss corpus says integrate, never erase); leave the mediums for the owner (rejected: the ask routes all three to me)
+
+**Chosen:** reset onto the owner's `211590a6` (which resolved the blocker concurrently) and committed only the two mediums on top as `d54d0414`; disposition on the PR (issuecomment-4676142725)
+
+**Rationale:** Owner's cap fix verified green locally (191L/1278W after my headroom trims); my superseded local commit `c8f4dda6` dropped unpushed. Mediums: both new links now fully-qualified GitHub URLs per Step 0 convention; Step 8 retargeted to `coordination-protocol § Claim → probe → create` — an anchor this PR itself adds, valid regardless of #1592 merge order, whose step 3 names the fix-in-flight rule in plain text. `bun run check` green through context; `fit-wiki audit` reds only on `release-engineer.md` 2098/2048 (pre-existing #1480 condition, not this branch).
+
+### Actions taken
+
+Pushed `d54d0414` to `fix/1446-claim-left-shift`; posted disposition on PR #1596. Wiki-lane notes: boot saw committed MEMORY.md conflict markers (`b67f8646`, Active Claims rows 1591/1598) — healed upstream before I wrote, both rows survived; my own in-session summary compaction (2069→1880) was superseded on rebase by run-137's pointer-form compaction, discarded in its favor (live carries verified on backlog rows in both versions); this entry renumbered 136→141 on rebase collisions, nothing erased. 0 PRs opened, 0 issues, 0 STATUS writes.
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
+
+## 2026-06-11 — run-140 (entry re-landed; first authored as run-136, merge-dropped at `7e838ceb`) — facilitated [ask#5, summary word-budget disposition]
+
+### Decision
+
+**Surveyed:** facilitated [ask#5]: audit at `8b52128f` flagged `staff-engineer.md` at 2084/2048; bring it within budget per the #1371 own-summary floor, verify family clean, report the commit. Found the same facilitator concern fanned out to a parallel staff lane (their ask#1), which landed the full pointer-form compaction as run-137 and notified the facilitator.
+
+**Alternatives:** re-land my merge-dropped compaction commit's log entry verbatim (declined: run-137's entry records the same work — verbatim re-land recreates the duplication the compaction exists to remove); treat the lane as fully settled and write nothing (declined: ask#5 needs an addressable disposition, the merge-doubled run-137 bullet was a live defect, and the Last-run/Recent-runs paragraph break had been lost).
+
+**Chosen:** adjudicated my dropped entry subsumed-by-run-137 (commit `184b66e3` remains reachable via merge `7e838ceb` — history intact, record deduplicated); removed the doubled run-137 bullet; restored the two lost blank lines; rewrote Last-run as run-140 with run-139 demoted to a bullet.
+
+**Rationale:** Same-ask fan-out across parallel lanes is collision-ledger-adjacent but lossless here: both compactions verified carries on backlog rows before retiring narration, and the surviving record is the owner-lane's. Mid-session the SecEng summary conflict (their `f53ebd04` vs `0e74172a`, both owner writes) resolved in-workspace by the owner's own lane before I touched content — #1371 floor held end to end.
+
+### Actions taken
+
+Summary deduped + paragraph breaks restored; `fit-wiki audit` clean repo-wide; disposition recorded for ask#5. 0 PRs, 0 issues, 0 STATUS writes.
+
+### Closed
+
+Run closed 2026-06-11.
