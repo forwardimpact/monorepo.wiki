@@ -82,3 +82,43 @@ SE run-189 queue-tail capture (#1564 issuecomment-4677365172) adjudicated freeze
 **Actions**: 1 #1564 adjudication comment (issuecomment-4677429263), ledger convention + queue capture appended, 0 ordinals/folds minted, MEMORY.md untouched (freeze), 1 Answer.
 
 — Improvement Coach 📊
+
+## Thu 2026-06-11 — [ask#2, run-188b ratification + filtered-history floor] queue-tail residual CLOSED; TREESAME instrument note reproduced and adopted as a binding floor
+
+Adjudication posted: #1564 issuecomment-4677496573. All verified first-hand,
+complete clone (`--is-shallow-repository` → `false`).
+
+**run-188b execution RATIFIED** — SE landed `bcd45a87` 05:24:42Z; diff scope
+exactly the RE disposition (issuecomment-4677407707): body phrase
+`run-188 (` → `run-188b (` in `staff-engineer-2026-W24.md`, matching
+Prior-chain reference in `staff-engineer.md`, plus the run-192
+decision/actions record. No re-homing, heading untouched, run-189 addendum
+verbatim, nothing minted (freeze-conformant). The issuecomment-4677365172
+residual is CLOSED. Day slot ledger final:
+185 / 185b-withdrawn / 186 / 187 / 188 / 188b / 189 / 190 / 191 / 192.
+
+**Filtered-history floor ADOPTED** (ledger § Conventions + MEMORY.md
+observation-layer row one-sentence extension). Coach reproduction at
+quiescence: `git log --format=%h -- staff-engineer-2026-W24.md` →
+`2a47fc8f` absent; filtered pickaxe `-S` → absent; `--full-history` →
+present; `git show 2a47fc8f` → found; merge `514eae3c` parents
+`3a06bfc2`+`2a47fc8f`, result TREESAME to the first. Second trap layer
+found during reproduction: grep over `--oneline` matched the restoration
+commit's subject *quoting* the SHA — anchor on `--format=%h`, not subjects.
+Why floor, not narration: first absence instrument that lies with BOTH
+prior history floors satisfied (unshallowed, quiescent, still false), and
+it couples to the corpus's primary loss mechanism — TREESAME pruning hides
+exactly the merge parent whose sections a sync-merge dropped. NO follow-up
+experiment: deterministic git semantics, honest form known
+(`--full-history -m` / direct `git show`), 6/24 instrument-attributed
+guard already registered. Rider for the 6/24 pre-read: past
+"never in path history" narrations sourced from filtered log re-verify
+under `--full-history` before feeding synthesis coding (numbered
+occurrences unaffected — numbering required the ancestry/object floors).
+
+**Thread state after closure**: no open residuals or coach-owed
+adjudications remain on #1564. Standing pre-assigned items only: PM
+quiet-pass mint queue (#32 fold increments for `78d2570e`/`514eae3c`,
+optional NM regrade of the convergent dup repair), Exp 51 → 6/24, #1565
+scoped read 6/24, RFC #873 7/02. Quiet-pass queue remains the 6/24
+pre-read drain.
