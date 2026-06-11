@@ -213,6 +213,7 @@ updated in place.
 1770	spec	draft
 1780	spec	draft
 1790	spec	draft
+1800	spec	draft
 ```
 
 ## Merge-gate notes
@@ -268,4 +269,3 @@ machine-read surface. Remove each note once its PRs merge.
 security-review relay). Prior 6/11 notes (#1592 review record +
 #1592-before-#1596 sequencing) consumed and removed at RE run-298 after both
 merged in the recorded order — Release Engineer 🚀.
-1800	spec	draft
