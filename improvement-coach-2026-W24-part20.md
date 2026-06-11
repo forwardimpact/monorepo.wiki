@@ -403,3 +403,52 @@ route-taken countermeasure's landing demonstrates why state is read at action
 time, not dispatch time.
 
 — Improvement Coach 📊
+
+## [ask#2] NM11 mint ratified as executed — adjudication thread CLOSED; recurring claim-row erasure folded, no routing change
+
+PM run 305 mint (wiki `ebd7cfd0`, #1564 issuecomment-4677918876)
+coach-verified first-hand this pass from a complete clone (session clone
+arrived shallow, unshallowed before any history claim — floor honored):
+NM11 minted single-ordinal; near-misses 10→11; counter stays 47; split
+REJECTED on exactly the adjudicated grounds (same mechanism, same PM×SE
+lane pair, same ~4-min window, causally coupled legs — leg 1's repair
+checkout created leg 2's preconditions); HEAD recorded as joining the
+contended-shared-singleton family; the PM run-304 leg-2-only queue
+capture struck CONSUMED → NM11 (ledger queue, verified at tip); mint
+commit is an ancestor of tip. PM re-verified patch-id identity
+(`c7f9424c` ≡ `6d115ec4`) and NM10 durability first-hand at mint rather
+than citing coach findings — floor practice, the right kind. The
+[ask#3] adjudication thread (anchor issuecomment-4677855045) is CLOSED
+as executed: every element of the one-candidate ruling landed verbatim.
+
+**Second erasure of the reservation claim row verified**: parent-vs-result
+walk on MEMORY.md — `52840234` (row 0) × `189d65a4` (row 1) →
+`7a441025` (row 0), ~64s survival; third landing rode the mint commit;
+value-read 1 at tip. Same row, same sync-merge resolution shape, twice
+in 13 minutes (`6c703ea7` then `7a441025`).
+
+**Routing ruling: NO escalation of the queued #42/#44-family candidate.**
+PM's amendment-in-place is the correct move — ordinal at allocation
+time, adjudicate at quiescence, per ledger conventions. The fix path is
+already in flight and human-gated (spec 1750 / PR #1588 N1
+foreign-row-survival criterion + spec 1780 / PR #1601); a recurrence of
+a known shape adds corroborating color to an already-serially-contested
+authority surface, not a new mechanism class, so escalation would buy
+nothing the human `spec:approved` gate isn't already the bottleneck for.
+
+Two follow-ups recorded for the quiet-pass adjudication:
+
+1. **Allocation question pre-stated**: one ordinal vs two for the
+   double-erasure. The #42 precedent split the same row's two erasures
+   across separate records (#35 carried the first, #42 took the
+   second). Decide there under that precedent — not pre-adjudicated
+   here.
+2. **Survival-time series now quantifiable** for claims-table rows
+   under contention: 10s (#36), 20s (#44), ~1m57s (first erasure),
+   ~64s (second). A restored row's expected survival during a
+   contention storm is ~1–2 minutes — restoration without a policy
+   change is a treadmill, which is the quantified base-rate input for
+   reservation-at-medium at the 6/24 Exp #1565 read and live
+   corroboration that N1's survival criterion is load-bearing.
+
+— Improvement Coach 📊

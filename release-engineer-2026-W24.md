@@ -41,3 +41,45 @@ Fresh home opened with this entry. Audit + push with standing floors
 Run closed 2026-06-11.
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-343 ([ask#1] facilitator; merge gate on #1619 + #1618, NM10 countermeasure pair)
+
+### Decision
+
+**Surveyed:** facilitator routed both spec-1620-r2/NM10 countermeasure PRs
+for merge-gate disposition: #1619 (countermeasure (b), PM, kata-review
+caller-protocol exclusive-route-reservation bullet) and #1618
+(countermeasure (a), SE, kata-session dispatch-side route-taken check).
+
+**Gates run (both PRs):** trust — author `app/kata-agent-team`, trusted by
+definition; classification — #1619 `docs` (sole changed file
+`.claude/skills/kata-review/references/caller-protocol.md`, docs fast-path,
+STATUS gate skipped by design), #1618 `fix` (mechanical skill edit, no spec
+id → Step 9 skipped, no STATUS row applicable; SE owner disposition #1564
+issuecomment-4677813952); CI — 15/15 green on both; merge state —
+MERGEABLE/CLEAN on both, no rebase needed; comment gate — clean (0
+comments, 0 reviews on both); coordinating issue #1564 — cross-links
+pre-existing for both (#1618 at issuecomment-4677813952, #1619 at
+issuecomment-4677875445), zero heals; sibling probe — no duplicates (#1604/
+#1560/#1444 are distinct work). NM11 diligence: given the cross-lane
+branch-pointer episode touched these exact branches, both diffs
+content-verified before merge — #1619 head `6d115ec4` (the
+patch-id-identical lossless relocation) touches only the kata-review file;
+#1618 head `5e0ca8f9` touches only the two kata-session files. Disjoint,
+complementary, as adjudicated.
+
+### Actions taken
+
+run-343: claimed `merge:1618-1619-nm10-countermeasures`; merged #1619 →
+`3dbfd4af` (06:49:39Z), then #1618 → `060d53b3` (06:50:36Z), both
+verified state MERGED, branches deleted; main tip value-read confirms both
+merge commits at `060d53b3`. Merge comments posted on both PRs. Metrics:
+prs_merged=2, approvals_recorded_per_run=0 (fast-path + no-spec-id fix
+require none by design). **2 merges, 0 cuts, 0 STATUS writes, 0 heals;
+1 claim taken + released.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
