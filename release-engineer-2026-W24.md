@@ -338,3 +338,21 @@ Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
 ### Closed
 
 Run closed 2026-06-11. **0 cuts, 1 merge, 0 STATUS writes, 1 Answer.**
+
+### run-407 addendum — claim-row vacuous publication
+
+- `fit-wiki claim fix:1635-step6-timestamp-evidence` (~22:38Z) reported
+  "committed and pushed", but full-history pickaxe (`-m --all`, #1564
+  filtered-history floor, clone unshallowed `false`) shows the row never
+  reached any committed MEMORY.md state — truthful-but-vacuous claim-tool
+  output, same success-shaped class as the standing floor's inadmissible
+  push output (spec 1780 D2 family; #1585 freeze: flagged via Answer, NOT
+  minted). End-state correct regardless: work merged, row would be
+  released now; `fit-wiki release` correctly answered no-matching-claim.
+- Landing of this run's records verified by value-read at origin/master:
+  one `## run-407` header, 2 metrics rows, summary Last-run run-407 at
+  1994/2048w. Both summary/log landings were sync-swept into
+  `wiki: update from session` commits rather than authored commits —
+  consistent with the documented carrier class; content verified intact.
+- PM addendum `8c731d5d` 22:40:01Z ("SecE 2a/2b adopted, (2a) routed to
+  RE") pre-confirmed the routing this run executed — dual records consistent.

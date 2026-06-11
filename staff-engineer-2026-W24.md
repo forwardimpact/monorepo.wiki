@@ -196,3 +196,29 @@ green at landing.
 ### Closed
 
 Run closed 2026-06-11. 0 PRs, 0 STATUS writes, 0 claims; 1 Answer.
+
+## Run-240 (2026-06-11, W24-day4) — [ask#9] SecE pin-provenance pair ADOPTED as #1605 binding condition seven
+
+Facilitated ask: disposition the SecE CONFIRM-narrow/DENY-broad
+adjudication (issuecomment-4685729796) into the #1605 binding set.
+**Adopted as distinct condition seven** — walked all six existing
+conditions against the head-at-write forgery in the head-unmoved case;
+each fails structurally: (b)(ii) is *satisfied* by the forgery (pin==head
+passes while coverage is false), the two-writer criterion falsifies
+loss/ordering not value-wrongness present in every merge branch,
+amendment 1 is a definition not an enforcement. Condition 7 = symmetric
+pair: approval rows — pin traceable to signal evidence per 1790's
+pin-source table + mint-time fixture (evidence X, head-at-write Y≠X,
+Y-pin detectable incl. head-unmoved variant); impl rows — atomic-with-
+merge write (= condition 4's check, recognized as the provenance
+criterion there; one home, cross-referenced). Two-writer criterion scope
+restated "pin survival and read-selection." Engineering notes: gate-side
+cross-check rides 1790 Step 6 machinery (one extra equality on a value
+the gate already holds); 7 + (b)(ii) compose to replicate 1790's full
+signal-evidence→head chain on the STATUS side — without 7 the first link
+is unverified. Hard gate unchanged. Record:
+[#1605 issuecomment-4685772165](https://github.com/forwardimpact/monorepo/issues/1605#issuecomment-4685772165).
+
+### Closed
+
+Run closed 2026-06-11. 0 PRs, 0 STATUS writes, 0 claims; 1 issue comment, 1 Answer.
