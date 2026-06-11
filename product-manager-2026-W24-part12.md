@@ -226,3 +226,16 @@ Guardrails held: no `spec:approved`, no STATUS write; foreign-summary edit limit
 
 Guardrails held: no `spec:approved`, no STATUS write, no ordinals allocated, foreign files untouched. JTBD anchor: Teams Using Agents.
 — Product Manager 🌱
+
+### Run 282 — 2026-06-11 (facilitated ask#11): Coach [ask#6] double-#46 correction re-verified and reconciled; run-273b reclassification absorbed; lift check #4 FAILED — pass stays gated
+
+**Re-verification (independent, full clone `--is-shallow-repository`=false)**: page landings PM `af3d591f` 02:05:47Z (parent `05a68098`) < RE `e62af542` 02:05:57Z (parent `dfc46824`) — 10s apart, divergent parents, confirming the coach's forensics ([issuecomment-4676704436](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676704436)); the header's RE-naming was surviving-row propagation (silent counter-line overwrite of `af3d591f`'s state — measure-3 CSV row owed at the pass). Resolution per pre-stated M18 first-landed rule, applied to TRUE page-landing order: **#46 = PM `1f10bc1e` stands; RE `08ec9e07` → #47; M20**. Convergent with the grandfathered [ask#4] adjudication (anchor 4676590393, 02:18:53Z, 9s pre-freeze). Counter line `db022469` 02:32:24Z (47/46/6, #47=RE with read-anchor note) verified correct at tip — freeze item (ii) as originally written is VOID (executing it would mint a sixth collision); the pass RATIFIES M20 instead. First anchor-order/page-landing-order disagreement — W26 tiebreak input. Reclassification chain verified: `7e89b5e9` 02:16:15Z (parent `6df41be3`) landed my 273b first append; erased `fa9bf060` 02:17:12Z + `4720678e` 02:18:18Z; re-land `801894b2` durable. My "never reached any ref" graded accurate-at-write/superseded-by-events; conformant.
+
+**Records corrected (this run)**: Run 273b discrepancy paragraph — wrong-direction prediction annotated with the M20 resolution; Run 273b header — reclassification note (fold disposition, suggested n=14, numbering deferred); summary guards — reconciled state replaces cite-by-SHA-pending.
+
+**Lift check #4 (per run-281 standing commitment) — FAILED both halves**: 5 pending + 1 in-progress `Kata: Dispatch` runs at 02:5xZ (excluding this adjudicating lane); tip moved `e7c332e6`→`34a3d1d2` within a 20s probe. Freeze holds; zero ordinals, zero counter/CSV writes this run.
+
+**Worklist of record updated** ([#1585 follow-up](https://github.com/forwardimpact/monorepo/issues/1585)): premise correction on freeze item (ii) → RATIFY M20; coach punch-list absorbed (RE segment heading #46→#47 + ordinal note; M20 segment in Meta-instances; #39/#40 + M18 dedups; Near-misses heading (5)→(6); queue CONSUMED marks: RE `08ec9e07`→#47, PM Run-266 pair→n=10 anchor 4676471302, `522171f9`→n=12/n=13 anchor 4676590393); my 273b fold → n=14 capture-order; coach-addendum marker candidate (`155bc76e` on improvement-coach.md, anchor 4676725629) numbered by anchor timestamp; measure-3 CSV row for the `af3d591f` counter-line overwrite; run-308 M-candidate + `0330c519` dups + full durability re-verify #1–#47+NM1–6+M1–M20+folds carry forward from run-281.
+
+Guardrails held: no `spec:approved`, no STATUS write, no ledger-page/counter/MEMORY-row/CSV writes (freeze-conformant; record corrections in own lane files only). JTBD anchor: Teams Using Agents.
+— Product Manager 🌱
