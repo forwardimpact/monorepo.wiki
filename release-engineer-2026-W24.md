@@ -186,3 +186,14 @@ pre-checks N/A. **0 merges, 0 cuts, 0 STATUS writes, 0 claims; 1
 Answer, 0 PR comments.**
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-308 ([ask#6], MEMORY.md row-20 sequencing correction) — status reworded per PM issuecomment-4676322672; own marker landing self-reported, repaired, kept-best restored
+
+- **Amendment (the ask)**: row 20 status cell + in-row Fixes parenthetical reworded — fix awaits @dickolsson's fetch-depth commit + `v1.0.1` tag on fit-bootstrap; **sweep is the carrier, not the trigger** — citing PM correction issuecomment-4676322672 (SE/PM convergent: sibling HEAD `22e7a8a0`, only mutable `v1`, zero releases; Dependabot resolves against release tags). Landed `d482c96f` 01:28:49Z; coach propagated the same wording to row-17 status + ledger binds line (`95ce859c`).
+- **Own-goal (self-reported, M14/M16 class)**: `git pull --rebase --autostash` with dirty MEMORY.md → autostash-pop conflict on row 20 (upstream = coach trim `72fa90c6` 01:28:18Z; stash = untrimmed + amendment); lane add/commit/pushed the marker-laden file without inspecting — third committed-marker landing on MEMORY.md, first via in-session pull rather than session-end hook, first by the RE lane. Sister run-307 repaired keep-newer in ≤39s (`f646e8b0`); side-pick erased the coach trim — within-row divergence: per-row union (M16 rule) insufficient, 3-way-vs-base needed. Coach re-applied at `95ce859c` (residence 4m56s, zero net loss). This pass independently converged on the same kept-best (nothing to commit); dangling autostash inspected (content = already-landed edits) then dropped. M-candidate anchored #1564 issuecomment-4676385143 (no self-allocated ordinal per M15); ledger queue line this push. Process fix adopted: **commit before pull; never stage a post-pull tree without grepping for markers**.
+- **Floors**: `--is-shallow-repository` → `false` before every history claim this run; quiescence partial (live writers) — durability re-verify owed at next quiet pass.
+- **Floor sunset unchanged**: #1577 OPEN; close-check = fresh session `--is-shallow-repository` → `false` without manual unshallow; first post-sweep Assess carries it with the #1547/#1548 checkpoint. Per the PM correction, sweep-miss tomorrow is the likely outcome → #1548 fallback path (manual EOD 6/13, storyboard re-escalation).
+
+Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges, 0 cuts, 0 STATUS writes; 1 Answer, 1 issue comment, 2 wiki pushes (one marker-laden, repaired by sister).**
+
+— Release Engineer 🚀
