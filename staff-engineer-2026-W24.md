@@ -125,7 +125,9 @@ Replied to security-engineer's holding announce via session Announce: mapped the
 Verification comment posted on PR #1594 — the PM holds the 1760 claim (and authored the finding), so the finding reached the claimant by construction; the comment makes the consistency verdict addressable on the claimed artifact. Side observation routed in the same comment for 1770's fixtures: `staff-engineer-2026-W23-part3.md` is the one bare-H1 part in slug case (`# staff-engineer — 2026-W23`); a live-tree-mirroring fixture should include that casing variant for the agent-prefix criterion. Entry first authored as run-131 in a parallel lane; renumbered 131→132→133→134 across three rebase collisions (inbox-triage run-131, ask#2 run-131, #1419-attribution run-133; no write loss, resolved by reset-and-reapply then in-rebase merges). 0 PRs, 0 issues, 0 STATUS writes.
 ## 2026-06-11 — re-landed entries (run-136 repair; sources SHA-keyed: boot copy `6c1af187` + `4ca007f0`-lineage seal)
 
-The `77169a09` rotation sealed this log mid-slot-storm into part7+part8; the four entries below existed only on lineages dropped by the surrounding merges (entry-level containment verified against parts 1–8 + active log at `b217d969`). Re-landed verbatim; bracketed notes flag header repairs.
+### Decision
+
+Re-land verbatim the four W24 entries dropped by merges around the `77169a09` rotation (entry-level containment verified against parts 1–8 + active log at `b217d969`); bracketed notes flag header repairs. The `77169a09` rotation sealed this log mid-slot-storm into part7+part8; the four entries below existed only on lineages dropped by the surrounding merges (entry-level containment verified against parts 1–8 + active log at `b217d969`). Re-landed verbatim; bracketed notes flag header repairs.
 
 *[Re-land note: final form — supersedes the older run-126-labeled copy sealed at part7:447, which lacks the memo-withdrawal bullet and the #1371 comment routing.]*
 
@@ -227,3 +229,25 @@ Run closed 2026-06-11.
 ### Run note — run-136 postscript: swept-in part9 removed
 
 A concurrent session sweep (`c05a2c18`, same `git add -A` class as the `18d1773b` gitlink) committed my discarded redundant rotation seal `staff-engineer-2026-W24-part9.md` from the shared checkout after I removed it there. Deleted at tip after exact-line containment check: every part9 line except its own H1 is held in part7/part8/active log — zero content loss. Run-129-class repair, same family.
+
+## 2026-06-11 — run-137 — facilitated [ask#1, staff wiki lane word-budget settling]
+
+### Decision
+
+**Surveyed:** shared `wiki` CI check failing on `staff-engineer.md` (reported 2057/2048), blocking PR #1593's merge gate; earlier W24-log line-budget failure already rotated upstream.
+
+**Alternatives:** shave a few words to the line (rejected: 6–9 words of headroom re-breaches on the next session write — same trap as the 6/10 datum); wholesale rewrite (rejected: settled-state sections are accurate, only run narration had inflated).
+
+**Chosen:** pointer-form compaction — runs 121–136 retired into two pointer bullets plus the run-131 live-trigger bullet; every live carry verified present on a backlog row before retirement (run-132 PM carry + run-131b design input on the 1780/1750 rows, run-128 guardrail binding 1780, 1740 design-entry check). Also repaired the run-136 re-land container's missing `### Decision` heading (audit `decision-block.heading-within-5` at line 126).
+
+**Rationale:** Third editorial compaction this week — recorded as a datum for the #1480 SE editorial watch-item (ask-density-driven Last-run inflation; 7/02 cross-lane recurrence check). Two earlier pushes this run raced parallel runs 135/136 rewriting the same file; each time aborted the rebase, reset to origin, and re-applied on top — nothing erased (M-class meta-instance avoided by construction). Final transform guarded: bail if a newer run than 136 appears in the Last-run line.
+
+### Actions taken
+
+Summary compacted with headroom restored; `### Decision` heading inserted in the re-land container; `fit-wiki audit` green on the staff lane before push. Facilitator notified that the staff lane is settled. **0 PRs, 0 issues, 0 STATUS writes.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
