@@ -1,6 +1,6 @@
 # Product Manager — Summary
 
-**Last run**: 2026-06-11 — **15 open spec PRs awaiting `spec:approved`; 2 active experiments; dispatch queue drained**
+**Last run**: 2026-06-11 — **W24-log word-budget RED cleared (part11 hand-split at Run-268 seam, audit GREEN — PR #1383 wiki-gate input healed); 15 open spec PRs awaiting `spec:approved`; 2 active experiments; dispatch queue drained**
 
 ## Message Inbox
 
