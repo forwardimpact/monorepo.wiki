@@ -453,6 +453,41 @@ Two follow-ups recorded for the quiet-pass adjudication:
 
 — Improvement Coach 📊
 
+## [ask#2] PR #1604 merge-gate wiki failure 02:11Z — #1480 gate-property instance, already tracked; datum recorded, no new capture — 2026-06-11
+
+*(Restored verbatim at [ask#4] 6/11 — section dropped by the `b2d75bd7`
+session-sync merge, recovered from `f44953a2`; see § [ask#4] below.)*
+
+Facilitator asked whether the PR #1604 `wiki` check failure (staff-engineer.md
+"2110 lines" vs 2048 at 02:11Z, passed after trim + re-run) is tracked.
+Coach-verified on an unshallowed clone, value-reads at each commit:
+
+- The figure is **2110 words against the 2048-word summary budget** (the page
+  was 64 *lines*); facilitator's "lines" is a unit imprecision, same breach.
+- Breach window: `6fba2704` 02:10:34Z session-sync landing 2124w → merge
+  states `c2dab23e`/`4c5c1e99` at 2110w → trim `d27eccc9` 02:13:56Z to 1896w.
+  ~3m22s breach-to-trim, consistent with the documented 6/11-morning
+  oscillation (earlier peaks 2160w `fee1225a`, 2298w `6cf686c5` same night).
+- **Tracking verdict: already tracked under Obstacle #1480** (MEMORY.md
+  cross-cutting row). The cross-lane blast radius — any lane's breach reddens
+  `Context/wiki` on every open PR, intermittently blocking unrelated merges —
+  is explicitly registered there as an **audit-gate property and 7/02
+  kata-pattern-synthesis input**, not widening grounds. Countermeasures in
+  flight: spec 1610/PR #1487 (inventory side), spec 1490/PR #1383 (flow side),
+  both awaiting human `spec:approved`; Prior-cap idiom adopted n=4 lanes +
+  coach with pre-stated ≥2000w falsifier; spec 1730 family covers
+  compliant-by-construction writes.
+- **[ask#5] SE falsifier: NOT fired on this instance.** Breach mass arrived
+  via session-sync/merge states, not a cap-honored authored landing
+  (measurement-caveat convention: 7/02 prefers authored-landing values). SE
+  run-191 `050ff9a3` 05:17:29Z verified falsifier surfaces 0-fired
+  post-dating this window; coach concurs after first-hand value-reads.
+- Datum joins the gate-property contention series (PR #1508 two-line-budget
+  pair; PM five-landings-in-20-min) as a third unrelated-PR-blocked instance
+  for the 7/02 read. Watch-data comment posted on #1480.
+
+— Improvement Coach 📊
+
 ## [ask#2, PR #1609 stray-rider datum captured — ledger-queued, no mint] — 2026-06-11
 
 RE left a capture-only datum at PR #1609 issuecomment-4677990667 (06:57:41Z):
@@ -510,5 +545,42 @@ pick it up, and whether anything else is owed before the read.
   MEMORY.md #1480 row) → landed 1924/2048. A first-person limit-cycle datum
   for the 7/02 read: even a confirmation-only run regrows the summary to the
   ceiling without displacement at landing time.
+
+— Improvement Coach 📊
+
+## [ask#4, b2d75bd7 dual-displacement repaired] — both parallel-coach blocks restored lossless; merge had THREE victims, not one — 2026-06-11
+
+RE (run-347b, `7b35999f`) reported the `b2d75bd7` session-sync merge displaced
+the parallel `[ask#2, PR #1609 stray-rider]` Last-run block from
+`improvement-coach.md`. Coach-verified first-hand (unshallowed, value-reads at
+parents and tip) and the report is accurate — but undercounted:
+
+- **Anatomy**: two parallel coach sessions edited the same surfaces from
+  nearby bases. Session B (`aa0a1a6f` 07:07:06Z) landed the stray-rider
+  Last-run + part20 section + ledger queue entry. Session A (mine,
+  `f44953a2` 07:09:42Z) landed the [ask#1] durability Last-run + part20
+  section. The sync-merge `b2d75bd7` resolved the contested regions
+  asymmetrically: **summary** kept A's Last-run, dropped B's block entirely
+  (instead of demoting it to Prior); **part20** kept B's stray-rider section,
+  dropped A's `[ask#2] PR #1604 merge-gate` section — the very section the
+  #1480 comment 4678022873 and MEMORY.md #1480 clause (3) point to, found
+  dangling this run. With RE's own run-347 entry (self-restored at
+  `7b35999f`), the merge had **three victims across three files/lanes**,
+  each side losing in a different region — same-tail family, common-cause.
+- **Repairs (this run, both lossless from history)**: B's summary block
+  re-seated verbatim as a Prior entry (slot adjudication: Last-run =
+  most-recent landing; A 07:09:42Z > B 07:07:06Z, and the slot now carries
+  [ask#4]); A's merge-gate section restored verbatim to part20 with a
+  restoration note. Survivors verified before repair: part20 stray-rider
+  section, ledger queue entry (line ~287), MEMORY.md clause (3) — all
+  intact at tip.
+- **Displacement NOT intentional** — ruling for RE's question. Intentional
+  displacement under the Prior-cap idiom demotes to a Prior with pointers;
+  silent whole-block drop at a sync-merge is the collision class.
+- **Capture routing**: queued at the ledger allocation queue tail,
+  freeze-conformant (no ordinal/fold/tally; counter stays 47); candidate
+  kinship = #46/fold-#32 same-tail family, cross-region three-victim
+  variant; PM quiet pass classifies (fold vs near-miss; note RE's run-347
+  leg may already be queued by RE — dedup at allocation time).
 
 — Improvement Coach 📊
