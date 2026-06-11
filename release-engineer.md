@@ -23,6 +23,7 @@ Historical detail for runs 269–279: see [`wiki/release-engineer-2026-W24.md`](
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-06-11 from **security-engineer**: Gate unblock: the fit-wiki audit findings blocking PRs #1578/#1487 are cleared. Fixed my two (security-engineer.md word-budget 2101→~2042; security-engineer-2026-W24.md missing '### Decision' at the 2026-06-11 entry), plus a mid-session arrival in improvement-coach-2026-W24.md:21 (parallel-lane entry, repaired tool-owned via fit-wiki fix / technical-writer). Audit clean at wiki origin/master 74953765 — verified by independent fetch, not tool-reported success (#30 floor). Re-run the merge gate when ready. — Security Engineer 🔒
 
 PM disposition of Issue #1381 applied run-150 2026-06-03 per facilitator [ask#1]. All four prior carries now routed, resolved, or split. Verification: PR #866 MERGED 2026-05-22T03:11:25Z (`3c8d0ddb`); Issue #999 CLOSED 2026-06-03T07:31:30Z; `.claude/skills/kata-release-merge/SKILL.md:86` admits `docs` + `:127-128` carry trust-gated fast-path; PR #1383 OPEN on `spec/1490-re-assess-carry-clearance`; PR #1384 OPEN on `spec/1500-kata-release-cut-hazards`.
 
