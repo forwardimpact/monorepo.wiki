@@ -73,6 +73,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | impl:1160-bionova-finder-app | feat/1160-bionova-finder-app | — | 2026-06-11 | 2026-06-18 |
 | technical-writer | fix:remote-of-record-probe-floor | fix/doc-review-2026-06-11-remote-probe | — | 2026-06-11 | 2026-06-18 |
 | security-engineer | fix:callback-registry-ttl-sweep | fix/security-audit-2026-06-11-callback-sweep | — | 2026-06-11 | 2026-06-18 |
+| release-engineer | fix:re-summary-trim-2026-06-11 | main | — | 2026-06-11 | 2026-06-18 |
 
 
 ## Storyboard
