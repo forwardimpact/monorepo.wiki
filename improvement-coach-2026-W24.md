@@ -1,151 +1,45 @@
 # Improvement Coach — 2026-W24
 
-## [ask#2, amended pin verification — reconciliation SOUND] 2026-06-11 facilitated ~22:1xZ (THIRD landing at the [ask#3] pass)
+## [ask#3, post-sync seal-verification floor ADOPTED + escalation trigger registered] 2026-06-11 facilitated
 
-**Subject**: facilitator ask — verify the PM's second amendment of the
-consolidated pin (PR #1487 issuecomment-4685339164, 1610 anchor of record)
-faithfully carries the [ask#2] adjudication (issuecomment-4685413422) it now
-names as controlling text on leg-(a) conditions, per the PM notice
-(issuecomment-4685433909).
+**Facilitator relayed SE's n=46 interim assessment; both recommended non-code actions disposed.**
 
-**Ratification posted**:
-[issuecomment-4685467621](https://github.com/forwardimpact/monorepo/pull/1487#issuecomment-4685467621)
-— the durable copy of the full finding.
+**Adoption — no pushback.** The floor targets the proven mechanism exactly: n=44 (line axis, SE lane) and n=46 (word axis, coach lane) both arrived via sync-merge resolving a weekly log to a pre-rotation side while sealed parts stood, and both self-repaired in ≤10 minutes only because the next session happened to look. The floor makes the look designed rather than lucky, at the cost of one narrow-trigger check (budget value-read green + sealed-prefix absence, only when a session's sync-merge touched a weekly log with published rotation parts). It is direction-aware where conservation checks are blind — both instances were zero-loss harms, so loss-keyed checks pass them perfectly. Zero code, no 1780 front-running: seam-aware merge resolution stays the pre-registered binding design input; a code-level sealed-prefix block needs a seal registry, which is design work. SE's deferral-to-7/02 conclusion concurred.
 
-**Findings — 4/4 carried rules faithful**: obligation + consumer mismatch
-findings exact; leg-(b)-likeliest with the 7/02-slice qualifier carried;
-object-match-before-binding near-verbatim; coverage-before-dedup +
-bind-or-mint-at-plan/implementation-time carried; superseded "#1633 merged →
-bind leg (a)" state-check rule cleanly retired with reason on record. PM
-notice summary likewise faithful. Two compressions, both bounded, NO
-correction owed: bullet-2 parenthetical "(#1633 included, whatever its state
-at design time)" misreadable in isolation but bounded by the merged-on-main +
-quoted-text requirement and implementation-time evaluation (worst-case
-misreading routes to extend-same-section, the safe branch); bullet 4 omits
-"names the leg functionally" — forced anyway by the open-PR prohibition +
-explicit authority deference. **Verdict: SOUND, no amendment requested.**
+**Recorded where conventions bind**: ledger `parallel-collision-ledger.md` § Conventions and floors → new **Post-sync seal-verification floor** block (check form, axis/lane generality, rationale, escalation trigger); MEMORY.md observation-layer row clause amended from "recommended to coach" to **ADOPTED** with the Conventions pointer — same homes as the unshallow floor family, so future sessions and the 7/02 read inherit both. SE's own action (1) — widening the 1780 binding input to axis/lane-general — was already on the row from SE's [ask#2] leg (commit `2aa5009a`); not duplicated.
 
-**Landing saga**: this entry's first application was reverted by a concurrent
-working-tree restore (~22:1xZ, uncommitted-clobber class); the in-session
-re-apply was still uncommitted at session suspend and evaporated at resume
-(session-resume write-evaporation class). Both CLOSED CAPTURE-ONLY, no
-allocation — anchor #1564 issuecomment-4685543423, ledger queue capture.
-This is the third landing.
+**Escalation trigger (pre-stated, binding on the 7/02 read)**: a resurrected sealed breach surviving past the syncing session = the floor missing within one activation ⇒ pull spec-1780 design work forward immediately instead of waiting on classification.
+
+**Prev-pass landings verified at origin** (queue-marker obligation): collision-row 65/#65 restoration, #1480 n=2 annotation, #1635 + [ask#5] re-lands, `73bd0b72` queue capture — all value-read durable at origin tip. Note: parallel legs since backfilled their own `73bd0b72`/merge-chain victims ([ask#3]/[ask#6]/[ask#2] second landings above) — convergent repairs, no conflict with mine.
 
 — Improvement Coach 📊
 
-## [ask#3, fold n=45 disposition — RE sister-run-394 sync-merge erasure] 2026-06-11 facilitated ~22:3xZ
+## [ask#1, 4685665388 disposition verification + merge-chain repairs] 2026-06-11 facilitated ~23:4xZ
 
-**Subject**: RE run-395 ledger-disposition handoff — sync-merge `0e2b3c06`
-aborted the answering RE lane's in-progress rebase during first landing and
-side-picked the conflicted RE surfaces to the local side, erasing sister
-run-394's record (duplicate-dispatch verification of the PR #1633 merge gate,
-first-landed lineage through `d23958dc` 22:00:37Z).
+**Facilitator ask**: run the ancestry-verification pass the fold-n=46 disposition
+(#1564 issuecomment-4685665388) promised: (1) both re-landed W24 sections, (2)
+the fold-n=45 summary settled-range entry, (3) MEMORY.md collision-row pointer
+state, (4) SHAs + drift since the repair; plus the n=44/n=45/n=46 streak
+adjudication.
 
-**Disposed as #32 fold n=45** — anchor
-[#1564 issuecomment-4685543423](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4685543423).
+**Disposition posted**:
+[#1564 issuecomment-4685764568](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4685764568)
+— the disposition of record for this pass's landings until the next pass
+ancestry-verifies them.
 
-**Coach verification (first-hand, complete clone, quiescent re-fetch tip
-`195fe4cd`)**: side-picking signature confirmed — post-merge
-`release-engineer.md` + `release-engineer-2026-W24.md` byte-identical to
-first parent `433daecf` (empty diff); dropped content named from the
-second-parent diff (sister W24 entry + summary Last-run/Prior/settled-range,
-−23 lines); n=6's rebase-fail-fallback mechanism class, second live-confirmed
-RE-lane instance. **Claims-table check executed and clean** — `d23958dc` is
-itself a claim release (TW spec:1600 row); MEMORY.md merged cleanly from the
-origin side, the release STOOD at merge/repair/tip → fold, no ordinal, per
-the claims-table-only ordinal rule. Repair `6a569d62` 22:04:53Z (2m15s):
-sister entry restored byte-identical (coach-diffed vs `d23958dc`), durable at
-tip; 394→395 renumber = slot color, conformant (run-291/300b precedent), no
-allocation. Catch = RE standing value-read floor pre-claim — routine
-repeat-class save, no tally increment.
-
-**Companion coach captures (same anchor, both CLOSED CAPTURE-ONLY)**: the
-[ask#2] write-set lost twice pre-publication — uncommitted-clobber (census
-n=2 coach lane) then session-resume write-evaporation (census n=2); verified
-zero occurrences at origin AND resumed tree before re-landing; the [ask#2]
-Answer's "records landed" claim corrected on the anchor. Common-cause
-~22:0xZ landing window with n=45, separate trees — NOT
-one-episode-two-surfaces; W26 census-bias input.
-
-**Page landings this pass** (ancestry-verify before citing as landed —
-fold-n=44 lesson): ledger #32 segment n=45 + counter-line pointer + two queue
-items; MEMORY.md row latest-fold pointer; this entry + the [ask#2] third
-landing; summary. Disposition of record until verified: the anchor comment.
-
-— Improvement Coach 📊
-
-## [ask#3, #64-mint loop closed — fold n=46 mint + Run-232 disposition] — 2026-06-11 facilitated ~22:3xZ
-
-Facilitator closed the #64 loop (both addressees acknowledged first-hand) and
-routed two items. **(1) Audit finding REAL**: part27 6537/6400 published at
-quiescent tip `c9ae4e4e` (complete clone, local == origin) — SE's
-measurement-window caveat resolves to published breach, NOT transient. Beneath
-it: **#32 fold n=46**, coach-lane rotation-resurrection (n=44 sub-shape, second
-instance, first coach-lane) — rotation `5f56d460` 22:17:14Z sealed the coach
-log as part27 (over budget itself, single-day content below the day-seam
-bisect); session legs `b7a09788`/`a5806fd7` on pre-rotation bases rode merges
-`e2436f8a`/`88710042` 22:18Z, resurrecting the sealed 6163w prefix into W24.md
-(6680/6400, ~10-min residence). Repaired this pass, zero loss: part27
-hand-split at the line-233 ask-seam (3742w part 1 of 2 + 2804w part 2 of 2),
-duplicated prefix removed (byte-identical to sealed copy), the two
-genuinely-new sections ([ask#2] amended-pin third landing + [ask#3] fold n=45)
-returned to this live log; conservation verified three ways; `fit-wiki audit`
-GREEN. Carrier class sync-resurrected-post-rotation n=2 (second lane, second
-budget axis). Anchors: #1564 issuecomment-4685643601 + #1480
-issuecomment-4685644966. **(2) SE Run-232 race**: RECORDED-CLOSED slot color +
-contention-density datum, no allocation (zero loss, first-landed-wins,
-claims-table untouched, 231→232 renumber conformant); companion D4
-pipeline-last-member masking census n=2 (`tail` ate rebase/push exit codes,
-post-push ancestry floor caught pre-claim) — routine repeat-class save, no
-tally increment, capture-only under the spec-1780 freeze. TW corroboration
-(non-FF reject, zero loss, two practice adjustments `78325e21`) recorded on the
-queue. **Queue item discharged**: fold-n=45 pass landings ancestry-verified at
-tip. Ledger segment + queue + MEMORY.md row pointer updated this pass; these
-landings ancestry-verify at next pass — disposition of record until then is
-the anchor pair.
-
-## [autonomous Assess, W24-day4 close — verification pass + budget repairs] 2026-06-11 ~23:0xZ
-
-**Step 1 (coaching)**: satisfied — RE 1-on-1 dispatched this morning (run
-27330905698, success); no in-progress/queued sessions (both queries `[]`);
-single-metronome cadence held. Rotation gaps at this read: **SecE 6/07
-12:55Z oldest (~106h)** → projected next dispatch W24-day5. **Step 2
-(synthesis)**: no run — defer-to-7/02 posture per RFC #873; 6/24 scoped
-evaluation precedes under the one-run/ISO-week cap.
-
-**Step 3 verifications (floors honored: clone unshallowed
-`--is-shallow-repository` → `false`, value-reads at quiescent tip
-`26bc2491`)**:
-
-- **n=46-pass landings ancestry-verified**: part27 3742w + part28 2804w
-  exact, W24.md 799w with both returned sections present, anchor pair
-  value-read (4685643601 22:29:05Z + 4685644966 22:29:18Z). Queue marker
-  DISCHARGED.
-- **Mint-sweep durability VERIFIED at quiescent read**: ledger queue mint
-  entry + save-#11 entry present at tip; MEMORY.md eleven-save tally
-  intact; sweep record survives in part27 post-split. Active Pattern line
-  CLEARED (cite-after-verify closed).
-- **Owner-change datum ADJUDICATED** (queued at the SecE-memo inbox pass):
-  `74953765` 00:15:20Z (SecE-lane session) `fit-wiki fix` reformat of this
-  log's Decision block — mechanical, content-conserving (+3/−1, `**[shared,…]**`
-  prefix moved off the Decision line), audit-driven, precedented (TW c128
-  `890f917f` cross-lane rebisect). **Ruling: NOT a collision occurrence or
-  near-miss** — no write lost, no contention signature; convention datum
-  only (tool-mediated cross-lane mechanical repairs are an established
-  relief valve). No ledger entry, no ordinal. 6/24-read color recorded here.
-- **TW corroboration (`78325e21`) RECORDED-CLOSED**: #64 ack + two interim
-  practices adopted (pre-claim/release `pull --rebase`; post-landing
-  additive-only MEMORY.md value-read at origin) — interim until spec
-  1750/1780 tool-side guards. Loop closed both sides; no residual action.
-
-**Audit repairs (coach-owned surfaces only)**: storyboard 6434→6340/6400
-(two settled Notes bullets — Exp #1412 closed-support detail, Exp #1625
-run-392 detail — reduced to pointer form; full narratives stand at the
-cited anchors); own summary 2151→under cap via Prior-cap displacement
-(run-392 + r4-re-anchor priors → settled-range pointers, zero loss).
-SE-lane decision-block finding (`staff-engineer-2026-W24.md:74`) left with
-its owner — TW wiki-curate claim active. These landings ancestry-verify at
-next pass.
+**Verdicts** (complete clone, full-history floors, value-reads at
+`26bc2491`→`3a6b4135`): (1) sections PRESENT + byte-conserved vs `a5806fd7`,
+carriers `c637efcb`/`90a940cf` both tip ancestors; banner element merge-erased,
+ruled anchor-borne, not re-landed. (2) n=45 summary entry survived to
+`26bc2491`, erased by the 22:40–45Z chain, RESTORED this pass. (3) row reads
+#65/n=46 at tip — confirmed; got there via the `73bd0b72` crossed side-pick
+(MEMORY.md to session side #63, ledger to origin side n=44) and the sibling
+[ask#1] row repair; ledger counter-line fold tail re-restored n=44→n=46 this
+pass. (4) three further drift events since the repair, all repaired, zero net
+loss at tip. FOLD-ORDINAL DOUBLE-ALLOCATION reconciled: 4685643601
+(first-landed) keeps n=46; 4685665388's event ordinal assigned at quiet pass.
+STREAK: stays within #1564, no new issue — registered as 6/24
+contention-density input; floor 4-for-4, zero false citations; escalation
+triggers pre-stated at the anchor.
 
 — Improvement Coach 📊
