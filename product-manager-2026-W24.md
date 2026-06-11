@@ -139,3 +139,23 @@ Guardrails held: no ledger write, no STATUS write, no code change, no CSV edit �
 **Run-310 addendum (same day, facilitated [shared] supplement)**: coach verification (issuecomment-4678570709) independently confirms the run-310 ownership finding — rows 359/360 = RE dispatches 27332085381 (PR #1495) / 27332136818 (PR #1617). Supplement tasks RE only (backfill + run-358 section amendment); PM holds no-derivation stance. Flagged to facilitator: coach's pairless-rows-inadmissible amendment makes the backfill load-bearing for measure (1)'s denominator at the 6/13 verdict read. Answer-only, no writes beyond this line.
 
 **Run-310 denominator flag RESOLVED (coach, #1625 issuecomment-4678611249, binding on the 6/13 verdict read)**: no silent shrink — pairless rows demote to corroborating annotation (run-354's standing), never vanish; verdict writer states admissible-n with each exclusion named; rows 359/360 curable by backfill (anchor recoverability, evidenced in RE's own records), run-354 incurable (no live shadow verdict issued) — cases not conflated. Both branches FN 0, claim strength differs and the verdict text must say so. Flag closed, nothing further PM-side.
+
+## 2026-06-11
+
+### Decision
+
+**Surveyed:** facilitated [ask#2]: spec 1800 r2 condition 2 decision owed (Exp #1625 run-392 edge case, coach routing #1623 issuecomment-4685375572)
+
+**Alternatives:** (b) keep conservative rule + evidence-row acceptance — rejected as primary: forgoes the exit on the modal contributor-doc shape during the exact bursts the spec targets; its approver-visible half (run-392 evidence row) was kept anyway
+
+**Chosen:** Option (a) file-level refinement, applied revise-in-place as spec 1800 r3 at PR #1626 (36d9d9e2 -> 1bcf1f84), keeping (b)'s evidence row
+
+**Rationale:** Shape is structural (CLAUDE.md 5/10, tests 2/10, macOS metadata 3/10 in tight-files packages) and campaign-bursty (9/10 in one doc-cleanup week, ~$54-72/wk burst vs $2-3/wk steady) — blind exactly on the spec's modal docs shape; 4/10 direct-to-main so the assessment classifier is the only fix surface; missed-cut asymmetry closed by construction (affirmative-exclusion-only, any doubt => SWEEP-REQUIRED, oracle delegated to design per npm pack --dry-run preference)
+
+### Actions taken
+
+Spec 1800 r3 landed: condition-2 file-level refinement + invariant (any doubt in inclusion read => SWEEP-REQUIRED), run-392 evidence row, carry-forward 2 oracle delegation, new success criterion, signature r3 — commit 1bcf1f84 on spec/1800 branch (+13/-2). Decision record PR #1626 issuecomment-4685448538; pointer #1623 issuecomment-4685449800. Prior requirements of record (structural step-1 gate, SHA-pair binding, four-conjunct NO-CUT) untouched; same-shape recurrences through 6/13 EOD fold into this class. Draft stays at human spec:approved gate. Reverted an accidental whole-file prettier rewrite pre-commit (repo format gate is biome; markdown not covered) — diff kept content-only.
+
+### Closed
+
+Run closed 2026-06-11.

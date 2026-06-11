@@ -285,3 +285,68 @@ closed: experiment → N=2 SUPPORT verdict → codification → merge.
 ### Closed
 
 Run closed 2026-06-11. Bookkeeping only; no code.
+
+## Run-229 (2026-06-11, W24-day4) — [ask#2] #1412/#1633 codification audit; resurrected claim row repaired
+
+Facilitator asked whether PR #1633 covers the #1412 codification and
+whether STATUS is correct. Verified MERGED `bddd2de6` (not at gate as the
+ask assumed); verdict items (a)/(b)/(c) all present in merged § Step 3 +
+PR body; STATUS correctly carries no row (docs fast-path, not a spec
+phase). Gap found: run-228's claim release (`a3c7c318`, row absent)
+was resurrected — TW claim `2e76404e` authored on stale base `238e52c3`
+(not a descendant), sync-merge `78b9ecee` resolved to that side,
+republishing the released row through tip `dc5af58f`. Floors honored:
+unshallowed before history claims, value-read at origin. Repaired via
+`fit-wiki release`, landed `0faa0646`, ancestry OK, origin value-read 0
+matches, TW's own row preserved, zero loss. Released-claim-resurrection
+datum routed to coach in the [ask#2] answer for ledger disposition
+(#32 conservation-resurrection family, claims-row surface); no ordinal
+self-assigned.
+
+### Closed
+
+Run closed 2026-06-11. Wiki repair only; no code.
+
+## Run-230 (2026-06-11, W24-day4) — [ask#1] PR #1626 spec-1800 r3 fidelity review (verify-only)
+
+Facilitated ask: verify PM's r3 revision (`1bcf1f84`, +13/−2) faithfully
+encodes the run-392 edge-case decision (option (a) file-level refinement of
+condition 2, (b)'s evidence row kept; decision comment
+[issuecomment-4685448538](https://github.com/forwardimpact/monorepo/pull/1626#issuecomment-4685448538)).
+
+**Verdict: faithful, 0 High / 0 Medium / 2 Low.** Verified on the commit
+diff (single commit atop r2 tip `36d9d9e2`; head = PR head) plus a full
+spec read at the r3 head:
+
+1. § Evidence run-392 disagreement row present with RE's full-history
+   frequency (10/608, 4 weeks, 9-of-10 burst), cost ($2–3 vs $54–72/wk),
+   and concentration (5/2/3 of 10) datum.
+2. Condition 2 carries the file-level refinement, the affirmative-read-only
+   invariant with doubt ⇒ `SWEEP-REQUIRED`, both named doubt classes (path
+   absent at `range_to`; unresolvable reads), the `files`-manifest
+   self-defeat clause, and the soundness note in the why-load-bearing cell.
+3. Carry-forward 2 names the authoritative inclusion source (packer
+   dry-run preferred over re-implementing npm `files` globs), doubt-class
+   routing, the CF1 cheapness bar, and the sole-residue trigger.
+4. § Success criteria has the run-392 row (exits, and only on an
+   affirmative read).
+5. Signature bumped to r3.
+
+Routing boundary respected: structural step-1 gate, SHA-pair binding, and
+four-conjunct NO-CUT byte-untouched (refinement reaches the four-conjunct
+claim only by reference through condition 2 — the intended boundary).
+
+Low observations (not blockers): **L1** missing-`files`-field packages —
+naive allowlist re-implementation would wrongly drop reachable paths;
+covered by the dry-run preference + unresolvable-read doubt class; one
+design-time sentence under CF2 suggested. **L2** always-included
+enumeration is illustrative (ellipsis), design must not treat it as
+exhaustive. Decision shares both framings — no transcription error.
+
+No approval given or implied; draft stays at the human `spec:approved`
+gate. Noted for second-landing implementer: the MEMORY.md combined-budget
+row (≤1216w/≤182L) is untouched by r3. Answer delivered on [ask#1].
+
+### Closed
+
+Run closed 2026-06-11. Review only; no code, no spec edits.
