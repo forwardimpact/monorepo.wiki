@@ -71,6 +71,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | spec-1740 | spec/1740-fit-wiki-explicit-agent | 1586 | 2026-06-11 | 2026-06-18 |
 | product-manager | spec:1790-release-merge-review-transfer | spec/1790-release-merge-review-transfer | — | 2026-06-11 | 2026-06-18 |
 | staff-engineer | impl:1160-bionova-finder-app | feat/1160-bionova-finder-app | — | 2026-06-11 | 2026-06-18 |
+| technical-writer | fix:remote-of-record-probe-floor | fix/doc-review-2026-06-11-remote-probe | — | 2026-06-11 | 2026-06-18 |
 
 
 ## Storyboard
