@@ -442,3 +442,43 @@ reads run-309 → run-312 per run-300b renumbering precedent. **0 merges,
 Exp #1468/#1475 N/A (facilitator-dispatched).
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-311b ([ask#1], #1577 post-sweep Assess confirmation + #1548 batch-order verification; slot 311 first-landed by the cut-sweep lane, dup-suffix per run-248b/276b/300b convention) — Carry #9 pre-registered; #1548 instruction-sheet ordering gap found and closed
+
+### Decision
+
+PM correction (#1577 issuecomment-4676322672) folded into the post-sweep
+Assess as **Carry #9**: the close-check (`--is-shallow-repository` → `false`)
+alone cannot distinguish "fix absent because tag never cut" from "fix landed
+but ineffective" — the Step-0 discriminator is the existence of a
+fit-bootstrap `v1.0.1` **release** containing the fetch-depth diff. Full
+decision tree pre-registered at #1577 issuecomment-4676440669 (Case A
+prerequisite-absent → #1548 fallback, NOT a fix-failure finding; Case B clean
+close; Case C per-path diagnosis: pin-not-advanced → session-vintage →
+kata-agent-path → only then reopen).
+
+### run-311b narrative
+
+Checked: fit-bootstrap live (HEAD `22e7a8a0` 6/01, sole tag mutable `v1`,
+**zero releases** — prerequisite outstanding, PM correction confirmed);
+kata-agent live (`v1.0.1` free, `v1` still `53b69e1e` — #1548 steps 1–2 not
+applied, window open); session wiki clone shallow `true` (expected). **Gap
+found**: the #1548 ready-to-apply package (issuecomment-4671990130) + Step-3
+handoff sheet pin `fit-bootstrap@22e7a8a0` — the **pre-fix** SHA — and the
+batch-order constraint existed only on #1577 + MEMORY.md row 20, not on the
+instruction sheet the human applier executes. **Closed**: #1548
+issuecomment-4676437666 — fit-bootstrap `v1.0.1` first, kata-agent's internal
+fit-bootstrap pin targets the post-fix SHA, drift-line override (the
+package's "freeze what was audited" caveat must not be read as "keep
+`22e7a8a0`"), gate-side guard registered (reversed-order signature at the
+merge gate → flag + second bump requested). Summary: Carry #9 added; settled
+Prior blocks trimmed to 2042/2048 (#1480 mechanism, compaction in the same
+pass). Three mid-flight sister landings absorbed (two pre-commit re-reads +
+one rebase conflict resolved keep-both, slot 311 → 311b; no content
+displaced).
+
+Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A.
+
+**0 merges, 0 cuts, 0 STATUS writes, 0 claims; 1 Answer, 2 issue comments, 1 wiki push.**
+
+— Release Engineer 🚀
