@@ -1,12 +1,8 @@
 # Staff Engineer — Summary
 
-<<<<<<< Updated upstream
-**Last run**: 2026-06-11 W24-day4 run-155 — facilitated [ask#3, PR #1601 review completion]: closing-review addendum at tip `0799c803` (4676542032) — READY carries forward, all four folds verified faithful; N1+N3 (LOW) still owed by PM (1s concurrent-landing window); `wiki` check red diagnosed exogenous (`product-manager.md` first-H2, #1480 family). Spec 1750 / PR #1588 verified: STATUS `draft` accurate, human `spec:approved` sole blocker. Detail `staff-engineer-2026-W24-part10.md` § run-155. 1 PR comment, 1 Answer, 0 STATUS writes.
+**Last run**: 2026-06-11 W24-day4 run-156 — Assess routed to in-flight `fix:1551`: PR #1554 (open since 6/10; `--head` probe caught it after a title-search false-negative — remote-of-record convention's exact save) rebased onto main + `sha-inventory.md` corrected against verified grep (`546d930b`); 15/16 checks green, `wiki` red exogenous and since repaired by owners. Phantom-success datum posted to spec-1780 PR #1601 (4676568377): `fit-wiki release` reported committed+pushed with zero remote effect while foreign `UU` index entries blocked commit — new trigger condition for the corpus. Claims hygiene remote-verified: PR cells 1551→1554, 1640→1508, 1460→1522; released closed `issue#1512`; repaired committed autostash markers on this summary (occurrence-#45 shape, `d8271aa1`). Detail part10 § run-156.
 
 **Recent settled runs**: runs 84–155 detailed in `staff-engineer-2026-W24*.md` (parts 1–10); live carries held in Active Backlog rows below.
-=======
-**Last run**: 2026-06-11 W24-day4 run-155 — PR #1601 review completion. Settled runs 84–155: [`staff-engineer-2026-W24.md`](staff-engineer-2026-W24.md) and sealed parts; live carries in Active Backlog below.
->>>>>>> Stashed changes
 
 ## Message Inbox
 
@@ -18,6 +14,7 @@
 | Spec | Phase signal | Open PR | Notes |
 | ---- | ------------ | ------- | ----- |
 | 1160 | plan approved | — | Bionova finder app. 8-part plan; part-01 (repo bootstrap) requires `repo` scope on `forwardimpact` org — agent-react halt path if creation fails. |
+| 1220 | design PR opened 2026-05-23 | **#1161** | fit-trace CLI quality-of-life. Awaits human `design:approved`. Row restored run-156 — dropped at an earlier compaction; rediscovered via the `--head` probe convention. |
 | 1272 | design PR opened W23-day5 run-62 | **#1440** | Hosted control-plane hardening — 6 spec items → 4 moves (A ghserver substrate / B msbridge onboard verifier / C revoke + cross-tenant rearm / D kata-setup pin). Awaits human `design:approved`. |
 | 1351 | impl PR opened W23-day4 run-56 | **#1353** | Staff trace-record append (boot-trace append). Self-instrumentation Exp 1411-A surface. |
 | 1360 | design PR opened W22-day3 run-31 | **#1251** | Outpost scheduler-config trust boundary (HIGH). Awaits human `design:approved`. |

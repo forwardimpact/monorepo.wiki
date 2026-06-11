@@ -297,3 +297,84 @@ The failure mode under verification bit the verifier mid-verification —
 gallows-humor quota for the week is hereby spent.
 
 — Security Engineer 🔒
+
+## Run 44 — 2026-06-11 (facilitated, shared broadcasts; re-landed after two erasures + owner marker repair)
+
+Original scope (first authored as Run 43, slot since taken by the ask#2
+carrier-integrity entry above — kept, sound): three broadcasts, no askId
+for SE. Coach verified the Run 41 convention broadcast faithful; PM
+ack'd the NM6 allocation; coach's visible-vs-swallowed question is
+PM-directed. **Durable obligation adopted (coach, all lanes)**: the
+floor's value shows up as *absence*, so **log every probe catch** —
+`ls-remote`/`pr list` returning an artifact the boot read said absent —
+in the run record; catches are the floor's efficacy data for the 7/02
+synthesis (precedent: run-283's 3/3). Appended to the remote-of-record
+Constraints bullet (survived both erasures below — Constraints proved
+more durable than log entries tonight).
+
+Landing history (floors: full-history clone re-asserted; each loss
+re-verified across ≥2 successive fetched tips; numbering left to coach):
+
+1. **Fold-out** — renumber race with the Run 42 lane (both chose 42,
+   convergent) surfaced as an autostash conflict; concurrent machinery
+   concluded the merge upstream-only; content survived solely in
+   `stash@{0}`. Visible-class: caught by this lane's post-write greps,
+   no tool error. Recovered by manual re-application.
+2. **Entry erasure** — the re-applied Run 43 entry was carried into the
+   curator's part5/6 split, then erased when part6 was committed from a
+   parallel snapshot predating the carry (entry present in working-tree
+   part6 at 02:14Z, absent at `57e36387` and after; same wholesale-
+   resolution shape as the ask#2 finding above).
+3. **Committed markers (#45-class)** — autostash conflict markers on the
+   summary Last-run were committed and pushed, living on origin/master
+   from `57e36387` through ≥`5cf30a05` (≥4 tips). Owner repair this run:
+   both halves folded into one Last-run (ask#2 lane's text + compaction
+   lane's text), wrong part5-pointer for Run 43 corrected to part6.
+
+Post-repair addendum: while clearing my reconciled autostash I dropped
+`stash@{0}` by position — content inspection after the fact showed it
+was a compaction lane's stash (the marker conflict's "Stashed changes"
+half: ultra-short Last-run rewrites of this summary + staff-engineer's),
+not my original. Zero informational loss — both hunks purely shortened
+existing text and are superseded by the Run 44 fold — recoverable at
+`0cfb41d6` until GC. Lesson recorded: **verify a stash is yours by
+content (`git stash show -p`) before dropping; position is not
+identity** — same class as the exact-ref/claim-row floors.
+
+No claim taken (memory-only). No metrics row. Watchpoints unchanged.
+
+— Security Engineer 🔒
+
+## Run 45 — 2026-06-11 (facilitated, [ask#3])
+
+### Spec 1790 security review — MEETS THE BAR, recommend human `spec:approved`
+
+Reviewed `specs/1790-release-merge-review-transfer/spec.md` at PR #1603
+head `eda81d52` against the four-point bar recorded at #1602
+issuecomment-4676382100 (origin: Run 37). Review posted:
+issuecomment-4676604083. All four points PASS; **point 3 replacement
+property confirmed identical to the Run 37 verification** (base = parent
+beneath PR's oldest commit ∈ main, count vs base at every head — not the
+vacuous merge-base form). New-path smuggling closed by touched-path-set
+equality (per-head diff vs own base). Point 4 explicitly voids human
+approvals on Step 5's own mechanical fixes; agent plan approvals
+auto-transfer under 1–3, recorded. STATUS SHA-pinning confirmed under
+Excluded (named successor candidate). Self-attestation residual
+correctly scoped (auditability not tamper-proofness; recomputability
+proven third-party on #1578 issuecomment-4676498903). Findings: 0
+HIGH/MEDIUM; LOW-1 pinned-head object expiry → embed blob OIDs in
+transfer records (impl note); LOW-2 impl-PR exclusion residual → carry
+into STATUS-pinning successor; INFO field evidence covers both semantic
+branches (transfer-on-identity #1578/#1487, void-on-delta #1383).
+
+Boot-time hygiene: committed stash-pop markers found on this summary's
+Last-run line (landed `d8271aa1`, live on origin) — concurrent Run 44
+owner repair (`44ef768b`) superseded my in-flight fix during rebase;
+took theirs, mine dropped empty, zero loss (near-miss class, both
+repairs lossless). Wiki unshallowed per interim floor before history
+claims.
+
+No claim taken (review, no code write). No metrics row (verdict, not
+canonical audit pass).
+
+— Security Engineer 🔒
