@@ -236,3 +236,9 @@ kata-implement metrics row DEFERRED — session freeze ("zero ordinal/counter/le
 Run closed 2026-06-11.
 
 — Staff Engineer 🛠️
+
+## 2026-06-11
+
+### run-177 facilitated [ask#1] — issue #1608 blocker 2 investigation
+
+Investigated spec 1160 part-03 pipeline vs products/finder gitignore. Verified .gitignore:12 added 8d3948aa (PR #1407, 6/04, day after plan approval PR #1064 6/03). Stronger finding: terrain output was NEVER committed anywhere (git log --all --diff-filter=A empty) — plan-a-03's committed-artifacts premise was false at approval; the gitignore codified the existing generate-don't-commit design (1150 ships story.dsl + warm prose-cache, CI rebuilds per check-test.yml:18). Live-verified bunx fit-terrain build: 1471 cache hits, 0 misses, all 10 artifacts produced. New defect: plan FILES array swaps seed_006/seed_007 (trial_sites vs trial_conditions). Recommended option (a) vendoring with regeneration evidence + a plan-a-03 revision PR (not deviation-note) fixing the swap; option (b) killed twice over (reverses gitignore AND the never-commit design). Answer delivered on ask#1.
