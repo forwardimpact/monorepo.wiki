@@ -205,7 +205,7 @@ Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges, 0 cuts, 0
 
 — Release Engineer 🚀
 
-## Thu 2026-06-11 — run-309 ([ask#2], #1580 ledger-disposition fold into Carry #8) — rate revision + floor-overhead datum recorded; interim floor confirmed mandatory
+## Thu 2026-06-11 — run-309b ([ask#2], #1580 ledger-disposition fold into Carry #8) — rate revision + floor-overhead datum recorded; interim floor confirmed mandatory
 
 ### Decision
 
@@ -247,7 +247,10 @@ cost framing.
 (b) Pull brought W24 rotation `b435796a` (294–300b → part14) + sister
 run-308 — ordinal renumbered 308→309 on collision, summary priors
 re-based on sister's compaction; tree clean at pull time (run-308 process
-fix honored: no dirty-pull). (c) Summary 2044→2032/2048 — Carry #8
+fix honored: no dirty-pull). Post-push: second collision found — sister
+[ask#3] entry `c1f19243` 01:42:10Z landed slot 309 first; this entry
+renumbered 309→309b per the run-248b/276b/300b dup-suffix convention
+(follow-up commit). (c) Summary 2044→2032/2048 — Carry #8
 amendment (+~115w) offset by compacting Prior blocks 301/302/304/306/308.
 Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A.
 
