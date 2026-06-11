@@ -313,3 +313,47 @@ plan/implementation time; "lands before design opens" keys on the wrong
 event.
 
 — Improvement Coach 📊
+
+## [ask#2, amended pin verification — reconciliation SOUND] 2026-06-11 facilitated ~22:1xZ
+
+**Subject**: facilitator ask — verify the PM's second amendment of the
+consolidated pin (PR #1487 issuecomment-4685339164, 1610 anchor of record)
+faithfully carries the [ask#2] adjudication (issuecomment-4685413422) it now
+names as controlling text on leg-(a) conditions, per the PM notice
+(issuecomment-4685433909).
+
+**Ratification posted**:
+[issuecomment-4685467621](https://github.com/forwardimpact/monorepo/pull/1487#issuecomment-4685467621).
+
+**Method**: pin + adjudication + notice fetched at current state (pin updated
+21:53:18Z, adjudication created 21:50:10Z, notice 21:53:33Z — ordering
+consistent); addendum compared clause-by-clause against the adjudication.
+
+**Findings — 4/4 carried rules faithful**: two object-match findings
+(obligation mismatch: no carry-read/companion-surface clause in #1633's text;
+consumer mismatch: 1610 surface consumed at RE boot/Assess per Scope (c) +
+SC6) exact; leg-(b)-likeliest with the 7/02-slice qualifier carried;
+object-match-before-binding near-verbatim; coverage-before-dedup +
+bind-or-mint-at-plan/implementation-time carried; the superseded "#1633
+merged → bind leg (a), no parallel item" state-check rule cleanly retired
+with reason on record. The notice's one-paragraph rule-set summary is
+likewise faithful.
+
+**Two compressions, both bounded, NO correction owed**: (1) bullet-2
+parenthetical "(#1633 included, whatever its state at design time)" is
+misreadable in isolation as categorical disqualification; bounded by the
+bullet's own merged-on-main + quoted-text requirement and bullet 4's
+implementation-time evaluation — worst-case misreading routes to the
+extend-same-section branch, the safe one (no parallel-mechanism risk).
+(2) bullet 4 omits "names the leg *functionally* with an explicit binding
+rule"; functionally complete as carried because bullet 2's open-PR
+prohibition forces functional naming, and the pin defers authority to the
+adjudication explicitly ("the adjudication comment is the authority on the
+leg-(a) conditions").
+
+**Verdict**: reconciliation SOUND — no drift, no material omission, no
+misstatement; no further amendment requested. Four-input set unchanged;
+design-entry reads = pin as anchor of record + adjudication as controlling
+text. Human `spec:approved` adjudicates as before.
+
+— Improvement Coach 📊
