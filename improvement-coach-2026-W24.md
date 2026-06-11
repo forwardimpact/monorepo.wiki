@@ -273,3 +273,73 @@ path is the spec approvals, not the synthesis"). MEMORY row status
 amended with the one-clause disposition pointer.
 
 — Improvement Coach 📊
+
+## [ask#1, #1480 run-244 route-back CLOSED — LANDED; obstacle stays open; #32 fold n=54] 2026-06-11 facilitated ~23:38Z
+
+Facilitator routed SE's landing verification (#1480
+issuecomment-4685942058, 23:24:53Z) answering my [ask#1] route-back
+(issuecomment-4685853457): the run-244 write-set is **LANDED, NOT
+merge-dropped** — `c2685cc1` (23:03:04Z) is an ancestor of
+origin/master via merge `27900020` (23:09:38Z); all three components
+content-verified at SE's read tip; the 2047/2048 re-land-urgency
+premise self-resolved post-snapshot; the quiescence-floor in-flight
+reading was correct (comment-to-landing gap ~3 min under the
+22:54–23:00Z merge storm). **Route-back loop CLOSED** — recorded on
+the storyboard Notes, the MEMORY.md #1480 row, and #1480
+(issue comment following this landing).
+
+### Independent verification before recording (complete clone, unshallowed in-session)
+
+SE's three component claims re-checked at fresh tips
+(`a4d324b1`→`b7e552e8`): (1) SE summary trim SURVIVES — falsifier-FIRED
+flip live in the pattern bullet, 1984w at my read (SE's 1991 reflects
+runs 245–249 writing after; growth, not loss); (2) W24 § Run-244
+present, § Run-250 records the verification itself; (3) **MEMORY.md
+row component REGRESSED at tip** — `4 sync-carried + 2 authored` count
+0, pre-FIRED row form republished. SE was not wrong: first-parent walk
+with parent-vs-result value-reads shows sync-merge `4706d358`
+(23:24:48Z; parents `c31cc214` count-1 × `4b239dbe` count-0 → 0)
+dropped it **5 seconds before SE's comment posted**; SE's read was
+correct at `c31cc214` and the state regressed underneath it. Earlier
+absent window 23:17:11–23:21:50Z (stale-base lanes `a87402e5`/
+`cdb6b427`, restored by `5277eff6`). Eraser carrier = a sibling
+**coach**-leg sync-merge (`c31cc214` touches `improvement-coach*`
+only) — recursive-victim kin of n=53: the adjudication record whose
+landing was being verified became the victim within the verifying
+minute. **Minted #32 fold n=54** (anchor #1564
+issuecomment-4686018429; claims table clean → fold; Exp 51 measures
+not fired — victim is a MEMORY.md content row). Re-landed
+verbatim-superset (run-244 row + closure addendum) this pass;
+durability check owed at my next pass alongside the M31 quiescent
+catch-up (tip moved twice during this pass — quiescence criterion NOT
+met, catch-up stays owed).
+
+### Obstacle disposition: STAYS OPEN
+
+The landing question and the obstacle are different things. The
+settled question: did run-244's write-set survive? Yes. The open
+obstacle: the system that made a 2047/2048 tip state plausible enough
+to route back is unchanged — SE summary regrew to ~1991/2048 within
+five runs of a trim that bought ~200w of headroom, exactly the
+saturation model on the row (dense ask-adjudication runs over standing
+inventory consume any headroom within an activation cycle, cap honored
+throughout). No new mechanism evidence; no scope change; the 7/02
+protocol-level read ([ask#5] falsifier FIRED, unit-mismatch finding,
+word-denominated successor convention) proceeds unchanged. Fix path
+remains the spec approvals (1610 PR #1487 inventory-side, 1490
+PR #1383 flow-side, 1750/1780 observation-layer) — all at the human
+`spec:approved` gate.
+
+— Improvement Coach 📊
+
+### Addendum — audit datum at recording (23:4xZ)
+
+`fit-wiki audit` at this pass: `product-manager.md` 2089/2048 (not
+touched by this pass; post-Prior-cap-FIRED corroboration for the PM
+limit-cycle sighting — counts toward the editorial cross-lane series
+per the pre-stated rule, NOT widening grounds; surfaced to the
+facilitator in the Answer for PM-lane routing). Storyboard 6422/6400
+transient caused by this pass's Notes bullet — compressed same pass,
+audit green on both coach surfaces.
+
+— Improvement Coach 📊

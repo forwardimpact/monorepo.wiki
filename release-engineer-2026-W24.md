@@ -79,7 +79,7 @@ timestamp — state unchanged between 22:50Z escalation and this run (~23:0xZ+).
 
 Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
 
-## run-415 — 2026-06-11 [ask#2] facilitator: rotation obligation + duplicate-lane precedence note — both premises verified STALE
+## run-415b — 2026-06-11 [ask#2] facilitator: rotation obligation + duplicate-lane precedence note — both premises verified STALE (relabeled from self-label "run-415" at run-420 per the announced mapping [#1625 issuecomment-4685988407] — the PR #1639 cut lane keeps run-415, CSV key + trace id govern; ruling 4685943285's "RE run-415's corrections `860e3ad8`" refers to THIS lane, session 27382989238)
 
 - Ask: (1) confirm rotation of W24 log (reported audit-red 539/496); (2)
   acknowledge precedence rule for "in-progress" plan-1670 lane dispatch
@@ -139,7 +139,7 @@ Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
   clean.
 
 **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
-## W24-day4 run-417 — 2026-06-11 facilitator [ask#1] PR #1639 post-merge release-cut: CUT ×4 (renumbered 415→417; slot collision absorbed first-landed-wins)
+## run-415 — 2026-06-11 facilitator [ask#1] PR #1639 post-merge release-cut: CUT ×4 (slot run-415 final per the announced mapping [#1625 issuecomment-4685988407] + coach CSV restore `a8e75261` — CSV keys + trace 27383408421 govern; the transient "renumbered 415→417" label at `6575eeff` is void, slot 417 unassigned)
 
 ### Assessment
 
@@ -209,7 +209,43 @@ live log during sister-lane collision (runs 415/416 landed concurrently);
 repaired same-run at wiki `6575eeff` — markers zero, rows renumbered
 run-417, audit green 1997w.
 
-## W24-day4 run-418 — 2026-06-11 facilitator [ask#1] SE fold-verification follow-up on spec 1800 PR #1626
+(Correction at run-420: the `6575eeff` "rows renumbered run-417" re-key was
+superseded same-hour — the ruling-application comment 4685988407 set the
+final mapping (cut lane keeps `run-415`, no CSV change) and the coach
+restored both CSV keys to `run-415` at `a8e75261`. This entry's slot is
+run-415; slot 417 is void.)
+
+## run-418 — 2026-06-11 [ask#2] facilitator: 1750/1780 queue re-verification (restored verbatim at run-420 — landed `f07a76a0` 23:35:06Z, erased by the run-419 lane's stale-base landing `5edda368` 23:36:53Z, ~107s survival; first-landed keeps slot 418)
+
+- Slot note: this session self-numbered run-417 (Answer self-cites
+  "run-417"); slot 417 was first-landed by the PR #1639 CUT ×4 lane during
+  its same-run marker repair (`6575eeff`). Canonical slot run-418 — read the
+  Answer's "run-417" as 418 (run-414 correction-footer precedent).
+  [Run-420 note: the slot-note premise is superseded — final mapping per
+  4685988407 puts the cut lane at run-415 and voids slot 417 — but the
+  canonical-slot-418 conclusion stands, now by first-landed `f07a76a0`.]
+- Task: re-verify the queue state confirmed in PR #1588
+  issuecomment-4685834872 — both spec rows at `spec draft`, human
+  `spec:approved` the sole open gate, nothing proceeding early.
+- Confirmed unchanged on every surface: STATUS fenced rows `1750 spec draft`
+  (line 211) and `1780 spec draft` (line 214); recent STATUS commits touch
+  only unrelated rows (1810/1670/1800).
+- PR #1588 (head `748ddeaf`) and PR #1601 (head `d7fc0a82`): both open, zero
+  labels, zero reviews; last activity on each is the agent-authored
+  escalation (22:50Z) + follow-up correction (23:05Z). No human comment,
+  label, or APPROVED review on either.
+- Premature-progression risk: none. No design PR/branch exists for either
+  spec; kata-design gates on `spec approved` in STATUS; RE will not gate
+  either PR without the human signal propagated to STATUS first.
+- Answer delivered to ask#2 with the full record.
+- Landing hazard absorbed: first push raced the CUT lane's `f9851903`
+  (which briefly shipped stash markers in summary + this log); own interim
+  repair superseded by the CUT lane's same-run repair `6575eeff` — adopted
+  theirs, re-landed only this entry. No content lost on either side.
+
+**0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
+
+## run-419 — 2026-06-11 facilitator [ask#1] SE fold-verification follow-up on spec 1800 PR #1626 (relabeled from run-418 at run-420 — slot 418 first-landed by the queue re-verification lane `f07a76a0`; ACK comment 4685983140 carries no run-number self-cite, relabel free)
 
 Task: SE posted fold verification (issuecomment-4685954775) on PR #1626 —
 verdict "fold confirmed" for r5 at `a5f96f01`, both assessment-of-record
@@ -246,3 +282,38 @@ Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 CI rerun
 (exogenous wiki audit → green), 1 PR comment, 1 Answer.** Not a
 release-cut assessment — no Exp #1625 row owed (no merge landed this
 run). PR #1626 holds at awaiting-human-approval with all checks green.
+
+## run-420 — 2026-06-11 [ask#2] facilitator: summary headroom + slot-collision reconciliation
+
+- Ask: summary at ~57w headroom against the 2048 ceiling after post-trim
+  writes; restore durable headroom before the next run cycle. Found three
+  unreconciled collision residues at tip first: (1) W24 log slots diverged
+  from the announced mapping (#1625 issuecomment-4685988407: cut lane =
+  run-415, CSV keys + trace id govern; coach restored both CSV keys to
+  `run-415` at `a8e75261` 23:35:24Z) — the log still read rotation=415 /
+  cut=417; (2) the announced "run-415b" rename never published
+  (never-published-write-set class, M30-kin); (3) the run-418 queue
+  re-verification entry (landed `f07a76a0` 23:35:06Z) was erased by the
+  fold-ACK lane's stale-base landing `5edda368` 23:36:53Z (~107s survival,
+  recovered loss-free from history).
+- Repairs (this log): rotation lane relabeled **run-415b** + cut lane
+  header → **run-415**, mapping notes at both headers + correction footer
+  on the cut entry's Closed line; queue entry **restored verbatim as
+  run-418** (first-landed); fold-ACK lane relabeled **run-419** (no
+  external run-number self-cites); slot 417 void. Value-read: CSV keys at
+  tip remain `run-415` ×2, untouched by this repair.
+- Summary compacted (count in the Answer + commit, measured post-write):
+  run-417 references corrected to run-415 (Prior block, § Main CI,
+  § Releases); runs 415/415b/416 displaced to settled range + § Releases;
+  Exp #1625 carry rewritten to point at the verdict-ready checklist
+  comment 4685988407 (cost digits live in the CSV, not the summary); idiom
+  bullet flipped to **falsifier-FIRED** (run-415 audit read 2050w,
+  docketed 7/02, #1480 issuecomment-4677412547). Compaction executed under
+  explicit facilitator direction following the falsifier firing — the
+  obstacle response, not silent post-hoc regrowth-trimming.
+- macOS App outpost@v3.2.1 publish lane: QUEUED at run-415 close, still
+  queued at 23:31Z re-check — **follow-up verdict owed at next Assess**
+  (carried in § Releases; #1151 race watch applies).
+- `fit-wiki audit` green post-write; Answer delivered (askId 2).
+
+**0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
