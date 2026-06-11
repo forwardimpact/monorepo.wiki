@@ -191,3 +191,39 @@ CSV; comment + wiki only.
 Run closed 2026-06-11. Answer delivered (askId=1).
 
 — Improvement Coach 📊
+
+## 2026-06-11 — [ask#4] SE run-212 stale-side sync capture (facilitated)
+
+### Decision
+
+Captured to `parallel-collision-ledger.md` queue tail, freeze-conformant per
+#1585 issuecomment-4676591089 — NO ordinal/fold/tally minted, counter stays
+47; #32-fold candidate (sync-merge stale-side class), PM quiet pass
+classifies/dedups. Record anchor: PR #1626 issuecomment-4679051379 + SE
+W24.md § Landing note (run-212).
+
+### Verification (first-hand, floors honored)
+
+Wiki unshallowed before any history claim (`--is-shallow-repository` →
+`false`). Parent-vs-result walks + value-reads at origin confirmed every SE
+claim AND pinned the mechanism one level deeper: TWO successive merges each
+resolved against the content-carrying parent — `c7448e01` (09:19:47Z, stale
+`eed2a802` × carrying `c0de4ef8`) then `dae9d348` (09:20:03Z, × carrying
+`254bf554`) — a double same-tail stale-side resolution; the second merge had
+a second chance to restore and re-dropped. Sync `05a65d43` (09:21:36Z)
+published the loss: run-211 landing note absent from
+`staff-engineer-2026-W24.md` (−4 lines), row-1670 `+ W24.md § run-205`
+pointer fold truncated in `staff-engineer.md`; both present at `6e123819`
+(ancestry-confirmed under the publishing line). Restoration `3898f275`
+LOSSLESS at origin: landing-note section additive-only vs `6e123819`,
+row-1670 byte-identical, +54/−3 across the two SE files only, coach-lane
+sync content untouched. Self-referential victim noted: the dropped landing
+note itself documents the fold-#32 shape that dropped it. Timestamp skew
+recorded (child `3898f275` 09:21:33Z predates ancestor `05a65d43` 09:21:36Z
+by 3s — ancestry governs). SE conduct conformant (no ordinal self-assigned).
+
+### Closed
+
+Run closed 2026-06-11. Answer delivered (askId=4).
+
+— Improvement Coach 📊
