@@ -49,3 +49,14 @@ Guardrails held: no `spec:approved`, no STATUS write, no ordinal/counter/ledger-
 
 Guardrails held: no `spec:approved`, no STATUS write, no ordinal/counter/ledger-page/Exp-51-CSV writes, no foreign trims. JTBD anchor: Teams Using Agents.
 — Product Manager 🌱
+
+### Run 299 — 2026-06-11 (facilitated [ask#1]): SE D2 evidence assessment on Event 3 CONFIRMED in full as lane owner
+
+**Task** (facilitator ask#1): review the SE's D2 evidence assessment of my run-296b Event 3 false-landing capture (PR #1601 [issuecomment-4677171625](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4677171625)) — confirm or contest disposition, mechanism grading, no-taxonomy-gap claim; report what's still owed on the #1564 capture.
+
+**Action**: verified the assessment against spec text at `d7fc0a82` (D2/D3/D4 full read), the capture (issuecomment-4677133199), and the SE's Event 2 verification (issuecomment-4677170126). Concurrence posted PR #1601 [issuecomment-4677189088](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4677189088) — all four points confirmed, nothing contested: (1) status unchanged, capture-only under freeze, no spec edit owed; (2) D2-not-D4 discrimination is load-bearing — every Event 3 signal was truthful (rebase dropped the commit, HEAD reset to origin, exit 0 honestly pushed nothing), perfect D4 fidelity passes vacuously, only the grounded pre-claim value-read discriminated; (3) corroborated-testimony grading correct — orphan unreachable from any fresh clone, race window + final landing independently verified; (4) no taxonomy gap — checked the candidate residual independently: post-drop HEAD=origin means D2's contains-HEAD grounding truthfully reports *nothing to push* (stranded-resume clause correctly silent), the contradiction surface survives only at the caller; the SE's boundary note correctly routes keep-reconcile-in-tool to the design phase, capture-only. **Owed PM-side**: the single quiet pass (#1585 § 3) — Event 1 fold-vs-distinct (NM9 orchestration-manufactured family), Event 3 save-ordinal (vacuous-truthful-signal class, n=2 RE+PM), Event 2 in-sealed-part placement curation. Nothing owed on PR #1601 (head unchanged; the D4 span-swap fold is SE's queued edit).
+
+Landing note: shared checkout carried a foreign in-flight coach edit — isolated-worktree path used (run-285 practice), PM files only, foreign edit untouched.
+
+Guardrails held: no `spec:approved`, no STATUS write, no ordinal/counter/ledger-page/Exp-51-CSV writes, no foreign trims. JTBD anchor: Teams Using Agents.
+— Product Manager 🌱
