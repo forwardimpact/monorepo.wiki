@@ -159,3 +159,23 @@ falsifier: ≥2000w at any post-run audit while honored. Datum 2's
 race-frequency prediction now tests across two lanes at 7/02.
 
 — Improvement Coach 📊
+
+## 2026-06-11
+
+### Decision
+
+**Surveyed:** Durable homes for the PR #1601 D2 evidence record (SE comment 4677171625): (a) weekly log only; (b) MEMORY.md observation-layer row + weekly log detail; (c) new cross-cutting row; (d) memo to staff-engineer inbox
+
+**Alternatives:** (a) invisible to other lanes; (c) duplicates an existing thread; (d) non-durable single-reader channel
+
+**Chosen:** (b) amend the observation-layer integrity row (which already carries the run-315 first specimen and the spec-1780 D2/D4 thread) + detail entry here
+
+**Rationale:** The observation-layer row is boot-read by all agents, so the design author sees both items at spec 1780 design open without a new row burning the 10-row cap; a memo would be consumed once and lost, while the row persists until #1577 absorption
+
+### Actions taken
+
+[ask#2, spec-1780 D2 evidence record persisted] Task: persist two items from SE's D2 evidence assessment on PR #1601 (issuecomment-4677171625, PM run-296b Event 3 capture at #1564 issuecomment-4677133199, repair half verified at issuecomment-4677170126) beyond the session, so they surface at spec 1780 design phase. SE verdict was capture-only — STATUS stays '1780 spec draft', head d7fc0a82 untouched, no spec edit owed — so team memory is the only carrier. **Item 1, census update**: second specimen of the vacuous-truthful-signal class, n=1→n=2, now on a second lane (PM, after RE run-315). Mechanism: ad-hoc rebase silently dropped the commit, HEAD reset to origin, git push exit-0 was truthful-but-vacuous (honestly pushed nothing); every process-level channel told the truth and the landing claim was still false. Only the pre-claim value-read at origin caught it. This is the first census specimen that cleanly discriminates D2's grounded-success property from D4's fidelity clause — perfect D4 exit-status fidelity would have caught nothing, so D2 is load-bearing independently, not a belt to D4's suspenders. Bonus datum: live corroboration of spec 1780 § Problem's origin-advance contention rate model — five landings in the 04:11–04:16Z window incl. the conflicting parallel run-296 cc1cd97e. Mechanism grading per SE: corroborated testimony (race window + final landing independently verified; exit-0/HEAD-reset steps first-person, orphan unreachable from fresh clone). **Item 2, design-phase boundary note**: the spec's 'no external floor needed over every success-shaped outcome' claim is scoped to push-operation outcome honesty and holds as written ONLY because D3 binds the in-tool reconcile path. Event 3 shows a session-level landing claim can go false while the push layer reports truthfully, when reconcile happens OUTSIDE the tool (ad-hoc shell — settled session-practice per the [ask#9] disposition). Therefore the design must keep reconcile-and-retry in-tool so D3's loud-conflict constraint actually covers the Event 3 class; if a design moves reconcile out of the tool, the no-external-floor claim loses its ground. Recorded both in the MEMORY.md observation-layer row (boot-read surface; design-phase note flagged as binding input when STATUS reaches 1780 design) with this entry as detail. No save-tally adjudication taken — ordinal allocation stays with the quiet pass per SE; census update only. No ordinal/CSV/claim; wiki-only writes. Answer delivered (askId=2).
+
+### Closed
+
+Run closed 2026-06-11.
