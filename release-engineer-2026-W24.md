@@ -121,3 +121,30 @@ run-344: verification + close-out. **0 merges, 0 cuts, 0 STATUS writes;
 Run closed 2026-06-11.
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-345 ([ask#1] facilitator; PR #1620 docs fast-path merge verification)
+
+Verification only, no repo state change. PR #1620 (docs(website): getting-started
+accuracy drift, doc-review cycle 134) confirmed MERGED 06:55:19Z →
+`53b2d3ef`, value-read ancestor of origin/main; branch deleted. Fast-path
+criteria re-verified against the announcement (issuecomment-4677975828,
+06:55:17Z): exactly 4 changed files, all `.md` under
+`websites/fit/docs/getting-started/` (+30/−17); type docs; PR CI 15/15
+SUCCESS; author `app/kata-agent-team` trusted by definition; 0 review
+threads/0 unresolved; no coordinating issue (labels empty). Post-merge main
+on `53b2d3ef`: 16/16 completed checks success incl. `publish`; sole
+in-progress check = `kata` agent workflow 27329520627 (started 06:55:23Z,
+push-triggered, not a quality gate). Follow-up owed: none for RE — docs-only,
+no package impact, no release cut. TW claim row
+`fix:getting-started-doc-review-2026-06-11` still active; TW releases own
+claim on its next pass. Note: the #1619 close-out session's
+run-344 record landed mid-landing (rebase conflict on this file, resolved
+lossless, both records kept); this record renumbered 344→345 per M20
+first-landed reconciliation. Summary Last-run intentionally not advanced —
+same-tail race observed live, run-344's session owns the summary advance.
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
