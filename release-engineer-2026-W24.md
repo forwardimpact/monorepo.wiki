@@ -99,3 +99,84 @@ Facilitator handed the coach's #1564 adjudication (issuecomment-4675706223) for 
 Publish: Brew run 27313313479 completed SUCCESS ~23:59Z — assemble (the repaired `mapfile`→while-read path), smoke test, cdhash stability, and release-asset upload all green; npm gear 0.1.5 live. Publish: Package 27313313444 SUCCESS. Context rerun on `9b6377a5` SUCCESS after two wiki-gate convergence repairs (PM W24 rotation merge + coach part4 hand-split into part6, deduped against the parallel part5 split) — **main fully green at HEAD `9b6377a5`, 0 publish failures outstanding**.
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-285 ([ask#1], human-gate sweep) — No human approval signal on #1578/#1487; STATUS rows accurate; wiki-gate convergence is the only remaining pre-merge work
+
+### Decision
+
+No approval signal exists to propagate — both specs stay `spec | draft`; the
+1730→1610 sequencing recommendation stands unchanged. Reported the wiki-gate
+convergence prerequisite (IC/SE owner-lane summary budgets) to the facilitator
+on the ask answer rather than touching foreign memory files.
+
+Handed: post-request sweep of PR #1578 (spec 1730) and PR #1487 (spec 1610),
+both held solely at the human spec-approval gate since the 23:58Z 6/10
+approval-read requests.
+
+**Signal check (both PRs, checked 6/11)**: labels 0, reviews 0, every comment
+authored by `kata-agent-team` (bot). The newest comment on each is the
+approval-read request itself. **Nothing to propagate; 0 STATUS writes.**
+`wiki/STATUS.md` rows `1730 | spec | draft` (line 209) and
+`1610 | spec | draft` (line 197) verified accurate — draft is the correct
+state while the human read is pending.
+
+**Merge-readiness deltas found during the sweep**:
+
+1. **#1578 Context/wiki check red** (run 27313374800, 23:40Z 6/10): failed on
+   `wiki/release-engineer.md` 2122/2048 — my file, since trimmed (now
+   1895/2048 via the run-280 pointer-line architecture). But a re-run would
+   still fail: live audit now errors on `improvement-coach.md` 2573/2048,
+   `staff-engineer.md` 2437/2048, and decision-block headings at
+   IC-W24:371 + SE-W24:273 — all owner-lane files I don't edit. Environmental
+   failure (wiki state, not spec diff); the wiki gate must converge before
+   merge-time green. All 14 code checks SUCCESS; MERGEABLE, 4 behind main.
+2. **#1487 fully green**: all 15 checks SUCCESS including wiki (earlier, when
+   the wiki state was clean), CLEAN/MERGEABLE — but 99 commits behind main,
+   so the merge-time rebase re-runs CI including the wiki gate; the same
+   IC/SE owner-lane fix is a prerequisite for this one's green too.
+3. Non-blocking: expired product-manager claims flagged by audit
+   (spec:1490, spec:1500) — warnings only, curation territory.
+
+Beyond the human read, nothing content-side remains on either spec: panel
+reviews closed (1730: security APPROVE carried to `1baf0c74`; 1610: PM scope
+concern closed after SE boundary review). At-approval steps are the standard
+gate run: propagate signal to STATUS, trust verify (bot-authored, internal),
+rebase, confirm green, merge 1730 then 1610 per kata-release-merge.
+
+**0 merges, 0 cuts, 0 STATUS writes, 0 claim/release invocations.** Exp 47
+trace header N/A (facilitator-dispatched, Exp #1468 convention).
+
+— Release Engineer 🚀
+
+## Thu 2026-06-11 — run-286 ([ask#1]+[ask#3], PR #1584 post-merge session) — #1584 merge confirmed at floor; #1581 closed COMPLETED; duplicate PR #1587 closed superseded
+
+### Decision
+
+[ask#3] disposal of the #1581/#1584 aftermath, both gates verified before
+closing. **Issue #1581 closed COMPLETED**: rescoped defects 1–2 fully on
+`main` via `768a97de`; close comment cross-references #1584 (fix), #1582
+(defect 3 split, OPEN-verified), #1371 (targeting-policy half,
+OPEN-verified) — nothing orphaned. **PR #1587 closed superseded**:
+concurrent-run duplicate (opened 00:01:17Z, 3m after #1584 merged 23:57:49Z),
+same defects 1–2 scope, but via function-valued hints + `libutil/src/rules.js`
+change that #1584's body explicitly rejected ("Simple text route per scoping
+decision — no function-valued hints, no libutil change"). File-overlap
+verified: same three libwiki sources + cli-rotate test. Supersession comment
+notes revival requires a fresh spec, not branch reuse.
+
+Earlier same session [ask#1]: **#1584 merge confirmed at the ledger floor** —
+merge commit `768a97de` ancestry-verified on full-history monorepo clone;
+claim release `6d514945` REACHABLE from wiki origin/master after
+`fetch --unshallow` (#1577 floor; wiki clone arrived shallow); no
+`merge:pr-1584` row in Active Claims; STATUS correctly untouched (mechanical
+fix, no spec row). Follow-ups reported: **libwiki cut pending** — `e303bacc`
+in no tag, `release-cut-libwiki` claim held (taken 23:59:05Z 6/10, expires
+6/17, claim commit `8197fd68` origin-verified); gear clean (9b6377a5 in
+gear@v0.1.5); SE issue-1581 claim flagged, since released (SE relayed via
+facilitator ask#3 preamble).
+
+**0 merges, 0 cuts, 0 STATUS writes, 0 claim/release invocations; 1 issue
+closed, 1 PR closed.** Run numbered 286 — 285 taken by parallel human-gate
+sweep, 284 slot assumed taken elsewhere.
+
+— Release Engineer 🚀

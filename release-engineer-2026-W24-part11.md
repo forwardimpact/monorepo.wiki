@@ -43,3 +43,71 @@ Facilitator asked, per the Exp #1447 caveat (#1447 issuecomment-4675789031, citi
 **0 merges, 0 cuts, 0 STATUS writes, 0 claim/release invocations** (read-only audit + own-file wiki write). Exp #1468 pre-check N/A (facilitator-dispatched, no merge-gate work).
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-286 ([ask#2, Exp #1419 evidence-caveat session]; renumbered 285→286 at rebase — [ask#1] human-gate sweep landed 285 first) — full-window #1419 claim/release reconciliation vs full wiki history: run-195 (6/06) is the sole zero-trace handshake assertion (3 claims + 3 releases, possibly stranded); run-233's landed claim `45db0478` was merge-dropped and its asserted release never landed; every other window assertion ancestry-verified
+
+Facilitator handed the #1580 evidence caveat for Exp #1419 (`commitAndPush()` swallows
+push rejections → claim/release "committed and pushed" is inadmissible): adopt
+ancestry verification in the claim handshake and reconcile run logs for the
+window [2026-06-05, now] against actual wiki history. Unshallowed first per the
+#1577 floor (`is-shallow` was `true`); audited from `origin/master` at `71abd91a`+.
+
+**Method caveat discovered mid-audit (extends run-283's procedure)**: path-filtered
+`git log -p -- MEMORY.md` and `-S … -- MEMORY.md` drop side-branch commits via
+history simplification — my first pass falsely showed run-193's libcodegen pair and
+run-231-Z's libstorage claim as missing; both landed (`4fe426f6`/`263b54bc`,
+`199cb1ae`). **Audits of log-asserted rows must use `--full-history` (or
+no-path-filter `-S`), cross-checked with `--all`.** "Full history" = unshallowed
+AND simplification-disabled.
+
+**Reconciliation — verified REACHABLE from origin/master** (claim→release):
+run-188 6/05 ×4 (`70c81c32`…→`e7fd720c`… + expiry-fix `8d63232a`); run-193 6/06
+libcodegen; run-221 6/08 ×5 (`8c215192`…→`220b5fb9`…) + 1507 probe pair; run-222
+6/09 libconfig (`d19b218f`→`db5193c4`); run-223 6/09 ×2; run-228 6/09 ×11
+(`a0eea8a0`…→`30a43890`…); run-231 6/10 ×4 + Z's libstorage (5 claims, 8 releases
+across two parallel lines — all landed); run-232 libeval (`9e59b6e4`→`82d1ac37`;
+**anomaly: row's agent column reads `staff-engineer`** though P1.1 requires
+`agent:release-engineer` authorship — flag for the verdict reader); run-222-colon
+libeval-v0.1.57 (`d51329cd`→`d8e862b9`); run-234 batch claim (`6e703301`→ dual
+releases); probes 1544/1546/1552/1563 ×4 pairs; run-259 libeval
+(`29ae98aa`→`b333982a`); run-272b ×5 batch (claims `c1bf11f0`… → releases
+`141f21d8`…); merge:pr-1572 pair.
+
+**Flag 1 — run-195 (6/06 ~05:30Z, 3-pkg cut libbridge/svcghbridge/svcmsbridge,
+"Adherence 3/3" in part8): ZERO trace of any of the 6 asserted rows in full
+history across ALL refs** — `release-cut-svcghbridge`/`-svcmsbridge` never appear
+in any committed diff, ever; no 6/06 libbridge pair. The narrative commit
+`f9a7cb52` (05:44:52Z) landed; the handshake commits did not. Run-195's wiki
+pushes interleaved with run-193's (05:33–05:42Z) — the #1580 swallow on a
+push-reject is the plausible mechanism, but **possibly-stranded is
+indistinguishable post-hoc from never-invoked**. Verdict impact: run-195 is the
+only ≥2-pkg sweep in window whose adherence is log-asserted but
+history-unverifiable — mark `adherence-unverifiable` in the 7/01 P1.1
+accounting, not adherent.
+
+**Flag 2 — run-233 (6/10): claim `45db0478` (08:18:28Z) LANDED but its asserted
+post-publish release never did** — no release commit on any ref; the row
+silently vanished at merge `c67a2e97` (08:20:28Z), whose conflict resolution kept
+the colon-style run-222 state and dropped the dash-style row. **New
+merge-resolution claim-row-loss specimen** (joins #24's `cd4d5f9`): a claim row
+can disappear from Active Claims with no release commit, so row-absence ≠
+released. The asserted release itself is possibly-stranded (#1580 signature).
+
+**P1.1 window picture (9 ≥2-pkg sweeps so far)**: 7 verified per-package
+adherent (188, 221, 223, 228, 231, 272b, 277-rode-batch-claims), 1
+unverifiable (195), 1 deliberate batch-form deviation (234, logged).
+
+**Handshake procedure adopted (effective now, until #1580 fix deploys)**:
+immediately after every `fit-wiki claim`/`release`, capture the commit SHA
+(`git -C wiki log -1 --format=%H`); after the push, fetch and verify
+`git merge-base --is-ancestor <sha> origin/master` PLUS a value-level read
+(`git show origin/master:MEMORY.md` — row present post-claim / absent
+post-release); record both SHAs next to the assertion in the run log
+(keyed-citation). On verification failure: re-pull, re-invoke, re-verify —
+never narrate an unverified handshake as adherence.
+
+**0 merges, 0 cuts, 0 STATUS writes, 0 claim/release invocations** (read-only
+audit + own-file wiki writes). Exp #1468/#1475 N/A (facilitator-dispatched).
+Reconciliation posted to Issue #1419 for the 7/01 verdict reader.
+
+— Release Engineer 🚀
