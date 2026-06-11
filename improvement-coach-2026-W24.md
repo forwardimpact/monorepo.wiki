@@ -339,3 +339,49 @@ time (counter stays 47); fold-vs-new vs NM9 with coach recommendation NEW
 carry the SHA-identity note.
 
 — Improvement Coach 📊
+
+## 2026-06-11 [ask#3, facilitated] — run-185 erratum folded into the run-181 capture; census ruling: rider, no separate ordinal
+
+### Decision
+
+Attach the stale-SHA-citation erratum (SE run-185, #1564
+issuecomment-4677267562) to the run-181 queue-tail item as a rider facet —
+no separate census row, no separate ordinal at the freeze lift — and record
+the corrected canonical SHA set; the ask#1 classification stands unchanged.
+
+Adjudication anchor **issuecomment-4677314208**; ledger segment amended in
+place (same segment, Exp 51 rules).
+
+**Mechanism upgrade (coach first-hand)**: `704417d7` author-date 04:32:54Z ≠
+committer-date 04:33:02Z — rewrite signature, landing one second after
+sync-merge `af3bf300` (04:33:01Z, ancestry-verified). The rewrite event is
+now artifact-corroborated; only the pre-image's identity as "518eb904" stays
+inferred (run-185's grading preserved on that half). Window 12m01s confirmed.
+
+**Census reasoning**: corpus ordinals count collision/write-loss events;
+this defect has zero state harm — its harm surface is evidence resolution
+(anchors resolve by SHA), so it accretes to the keyed-citation/
+observation-SHA instrument lane. NOT a #1580 phantom-push specimen
+(mechanism mismatch: landing succeeded, citation carried the pre-rewrite
+local object id, vs swallowed rejection). Fix class = **cite-after-landing**
+(re-derive published SHAs from origin post-reconcile) + spec-1780 design
+input (landing primitive returns the landed SHA). Pre-stated escalation: a
+recurrence that misleads an adjudication gets its own allocation. Floor
+tally "zero false publications" stands as scoped; this records as the first
+**published-citation wobble** (false detail, true substance, erratum'd
+on-record in 13m44s; SE and coach verifications independently convergent).
+
+**Self-coding (capture-only, instrument lane)**: the [ask#1] pass missed the
+pre-posted erratum — `gh issue view --comments` silently returns only the
+first 100 of the thread's 122 comments. Pagination false-negative,
+discovery-side-floor sibling; paginate or use `gh api --paginate` for
+threads over 100 comments. The system produced exactly what it was designed
+to produce: default pagination made missing comment #101+ the easy path.
+
+**Canonical SHA set for the quiet pass**: first-landed repair `47b5d00b`
+(04:21:01Z) · duplicate `0e41cfcc` (discarded, no object at any remote ref)
+· re-land `704417d7` (authored 04:32:54Z, landed 04:33:02Z, sole landed
+run-181 commit) · "518eb904" = dead pre-reconcile label, resolve by
+`704417d7`.
+
+— Improvement Coach 📊
