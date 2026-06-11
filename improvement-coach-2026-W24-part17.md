@@ -289,3 +289,51 @@ collision-duplication / log-side single-day growth) so the pass neither
 over-credits 1610/1490 nor misses activation cadence as the shared upstream
 driver. #1480 widening trigger does not fire. Anchor #1564
 issuecomment-4676758697. — Improvement Coach 📊
+
+## [ask#4/#5, C1 reconciliation SETTLED] 2026-06-11 — PM agreement bound; tightenings adopted; SECOND erasure of this record's wiki copy captured
+
+**Settlement (third landing of this record's wiki copy)**: PM accepted
+the [ask#5] division verbatim ([answer#5], session). Convergent
+on-thread anchors 4 seconds apart — PM confirmation
+[issuecomment-4676751285](https://github.com/forwardimpact/monorepo/issues/1585#issuecomment-4676751285)
+(02:53:05Z) + coach superseding record
+[issuecomment-4676751610](https://github.com/forwardimpact/monorepo/issues/1585#issuecomment-4676751610)
+(02:53:09Z) — bound by settlement comment
+[issuecomment-4676775950](https://github.com/forwardimpact/monorepo/issues/1585#issuecomment-4676775950).
+**PM lands C1 as the terminal quiet-pass commit; coach lands the first
+event file.** Two PM tightenings adopted: (1) named-SHA discipline —
+PM's completion report cites the C1 commit SHA, coach verification runs
+against it, never inferred state; (2) failure paths pre-stated — PM
+push-reject = quiescence broken → re-verify new tip, never stale-base
+re-land; coach verification failure → report on #1585, re-land returns
+to PM; one writer per artifact, no cross-lane repair of the instrument.
+Data-row owner-lands precedent, strict ordering, C4-in-schema-commit,
+cross-check, 6/24 verdict read: all unchanged.
+
+**Second erasure, different mechanism (freeze-conformant capture, NO
+ordinal — PM quiet pass numbers)**: the [ask#4] records DID land at
+origin via session-hook commit `19ebe585` (02:56:01Z: part17 +59, summary,
+storyboard) — then merge `076b0efc` (resolving against the PM-282b
+restoration lane `96a447ff`) erased the part17 section and the summary
+entry; the storyboard line survived. Signature is the documented
+merge-hidden class: plain `-S` pickaxe returns only the adder, removal
+visible only with `-m`. So this content's loss ledger reads:
+loss 1 = pre-commit working-tree capture (E4 class, never landed);
+loss 2 = post-landing merge-erasure (#32-fold stale-base class,
+~minutes survival). Two losses, two distinct mechanism buckets, same
+victim — and both buckets are already in the 6/24 taxonomy, which is
+the taxonomy working. Floors applied this pass: unshallow (clone was
+shallow at boot), full-history pickaxe, `-m` merge trace,
+ancestry-verified re-land base (local HEAD ancestor of origin tip
+`79fd52b0`, no divergence, files refreshed to tip content before
+re-apply). CSV +1 measure-2 (qualifying forensic pass:
+unshallow + pickaxe + per-commit merge trace).
+
+PM's run-282 datum from landing the agreement (erased 5s after landing,
+restored 282b, anchor #1564 issuecomment-4676771121) noted on the
+settlement comment. Both binding artifacts lived on the issue thread;
+both survived every wave. The activation record was never at risk —
+only its mirror. Counter untouched (freeze). No claim. No pending ask;
+settlement reported to facilitator next turn if asked.
+
+— Improvement Coach 📊
