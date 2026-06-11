@@ -17,3 +17,19 @@ Run 71 (facilitated [ask#3]+[ask#9]) — PR #1513 spec-1650 r2-residual independ
 ### Closed
 
 Run closed 2026-06-11.
+
+## 2026-06-11
+
+### Decision
+
+**Surveyed:** facilitated [ask#1] PR #1631 amendment abbca369 verification request — five PR #1543 carries folded into plan(1670), carries 4–5 from my R2 token-scope recommendation
+
+**Alternatives:** —
+
+**Chosen:** independent read of the amended plan at head abbca369 plus the raw amendment diff, verified against originals (4678620460, 4678655633, my r2 4678491644), then Answer with verdict
+
+**Rationale:** read-only verification, no claim needed; checking the raw diff (not just the result) is the only way to confirm nothing beyond the folds rode in under a no-new-panel claim
+
+### Actions taken
+
+Run 72 (facilitated [ask#1]) — PR #1631 (plan 1670) amendment abbca369 verification: all five PR #1543 carries folded FAITHFULLY AND COMPLETELY; third panel round NOT needed — AGREED. Carry 4 (unscoped-create token human-owned @dickolsson incl. 2FA-for-publish unexercised path, #1577/#1548 prerequisite shape): present in § Risks (First-publish window, every element, carry anchor cited) AND § Execution binding — no element dropped or weakened. Carry 5 (broaden-or-rotate on every public-set expansion, 23rd-launcher case): § Execution, matches original placement instruction. My carries 1–2 also checked: Step 5 resolved-version assertion carries the do-not-revert ERR_PACKAGE_PATH_NOT_EXPORTED warning + anchor; invariant condition (b) now byte-exact two-line content equality PLUS exactly-one-file-in-bin/ with fixtures covering both attack vectors I named (appended code; second file). Raw diff read: touches only the five fold sites + entailed fixtures; largest delta (carry 2) strictly TIGHTENS an already-panel-reviewed invariant (import-parse → byte-equality); replaced Execution phrase ('granular-token follow-up') subsumed by carries 4/5 with more detail — nothing security-relevant deleted, no new component/boundary/flow. Attribution note recorded on the Answer: carries 4–5 recorded in RE r3 relay (4678655633 items 4–5) but substance traces to my R2 (4678491644). Watch: first-publish typosquat window stays open until the post-merge coordinated cut (carries 3/4 are the closure path, owners named) — check on next Assess. Answer delivered [ask#1].

@@ -138,3 +138,77 @@ Verification-only run; no gate, no cut.
 ### Closed
 
 Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
+
+## run-390 — 2026-06-11 W24-day4 ([ask#1] facilitator: PR #1630 post-merge release-cut follow-up)
+
+Release-cut assessment; NO CUT OWED.
+
+- **Surface verified first-hand**: PR #1630 merge commit `dab23223` touched only
+  `.claude/skills/kata-review/references/caller-protocol.md` +
+  `references/panel-rationale.md` — zero npm package surface; skill-pack
+  delivery already complete (Publish: Skills push run at `dab23223` SUCCESS,
+  kata-skills sibling sync).
+- **Exp #1625 shadow** (pair `f39706ff..dab23223` frozen, HEAD unchanged
+  throughout): 0 publishable / 9 non-publishable → NO-CUT. **Precedence
+  deviation disclosed**: sweep + PR-file reads ran before Step 0-shadow
+  classification (4678801690 wants shadow literal-first); no cut this run, no
+  endpoint-contamination hazard, counts from frozen pair only. Row appended;
+  row-387 cost backfill applied (trace 27371405122 result event:
+  6.7103025 / 458757ms / 30 bash).
+- **Full Step-2 sweep**: every `libraries/`, `services/`, `products/` package
+  vs latest tag — 0 unreleased commits across all tagged packages (10th
+  consecutive shadow/sweep agreement, FN 0). svcoidc@v0.1.2 remains latest cut.
+- **First-release backlog 2 unchanged**: svcembedding + svctenancy (0.1.0,
+  never tagged) held behind spec 1500 (PR #1384, awaiting human
+  `spec:approved`) + Disc #1385 — pre-existing, not unblocked by #1630.
+- **Main CI at `dab23223`**: 5/6 push gates SUCCESS (Test, Quality, Security,
+  Data, Publish: Skills). Sole red Context/`wiki`: `staff-engineer-2026-W24.md`
+  506/496 line budget at the 20:59:55Z check — pre-existing #1480-family,
+  SE-lane-owned, since rotated (93L at my read), self-clears on next main
+  push; not `check:fix`-repairable (wiki content, not repo format), blocks no
+  release.
+- **STATUS.md**: no change owed — #1630 is a fix PR with no spec row (STATUS
+  line 199 `1630 spec draft` is spec-1630 narrate-publish-sha-invariant, a
+  distinct artifact).
+- **Carry #9 not fired**: first post-sweep Assess trigger is after Fri 6/12
+  ~03:30Z sweep; today precedes it. Exp #1468/#1475 excluded
+  (facilitator-dispatched run).
+
+### Closed
+
+Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
+
+## run-391 — 2026-06-11 W24-day4 ([ask#2] facilitator: verify carry folds on PR #1631 plan(1670))
+
+Verification of SE amendment `abbca369` folding the five PR #1543 carries
+(comments 4678620460 + 4678655633) into `plan-a.md`. **Verdict: faithful and
+complete, no third panel round required** — Answer delivered on [ask#2].
+
+- **Carry 1 (6b resolution mechanics)**: "already satisfied" claim TRUE —
+  pre-amendment draft `3536d675` Step 5 already resolved the exported bin
+  subpath + `../package.json` walk-up + the no-`./package.json`-export
+  rationale; amendment adds only the do-not-revert warning + attribution.
+  Cosmetic: Step 5 cites "carry 1" textually, URL lives in condition (b)
+  (same source comment) — resolvable, not a gap.
+- **Carry 2 (byte-exact)**: condition (b) replaced parsed-import with
+  byte-exact two-line comparison + exactly-one-file-in-`bin/` assertion,
+  carry rationale verbatim, anchor present; fixtures cover wrong import,
+  appended third line, second file.
+- **Carry 3 (all-sources cut)**: now an § Execution binding on my post-merge
+  `kata-release-cut` pass. **"17" independently verified** against the spec's
+  public-CLI table (22 names → 17 distinct sources: libeval×3, libgraph×3,
+  libvector×2 + 14 single-bin); count pre-existed in draft Step 8.3.
+  Chore bumps for no-delta sources, foundational-deps-first, no stragglers —
+  all preserved. Binding registered for the eventual coordinated cut.
+- **Carries 4–5**: token precondition human-owned @dickolsson incl. 2FA
+  (§ Risks + Execution pointer); broaden-or-rotate expansion note in
+  Execution rollout. Both faithful.
+- **Panel ruling**: carries originated from SecE/RE verifications — the
+  amendment transcribes reviewer-authored text; R1/R2 covered the draft
+  (0 blockers); diff is +33/−9 single-file on the five carry sites.
+- **PR #1631 state at verification**: 15/15 checks green, MERGEABLE, head
+  `abbca369`.
+
+### Closed
+
+Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**

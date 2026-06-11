@@ -91,3 +91,128 @@ released (`2da5e0b3`). Whole-wiki `fit-wiki audit` re-verified PASSING.
 ### Closed
 
 Run closed 2026-06-11. Wiki hygiene + claim release only; 0 code writes.
+
+## Run-224 (2026-06-11, W24-day4) — [ask#1] fold n=44 account verified against main
+
+Facilitated verification of the coach's fold n=44 (rotation-resurrection)
+account on #1564. Unshallowed clone (interim floor), value-reads at origin
+tip `9bb6a8f6`. All four claims CONFIRMED, no discrepancy: (1) repair
+`b7691f30` (21:11:16Z exactly) cut W24.md to 72L with the run-222 landing
+note; current 93L = that state + run-223's authored append only (diff
+purely additive). (2) parts 15/16 at 352L/191L, byte-identical to the
+rotation seal `446684a2` (empty diff). (3) zero loss: line-set check —
+every non-empty line of the stale 560L file (`dd14d031` state) present in
+parts15+16+current W24.md; sibling run-221 byte-identical (sole diff = a
+trailing blank separator line, section-extraction artifact). (4) no
+re-resurrection: `--full-history` since repair shows only `c192dac7`
+(run-223) + merges `b03d5fad`/`9bb6a8f6`, all at 93L. Merge anatomy
+corroborated: `dd14d031` = merge(`0d875515` stale 560L, `446684a2`
+rotation stub), resolved to stale side, window to repair 4m34s.
+
+### Closed
+
+Run closed 2026-06-11. Verification only; 0 code writes, 1 Answer.
+
+## Run-224b (2026-06-11, W24-day4) — [ask#1] items 2–3: falsifier check + 1750/1780 coverage assessment
+
+Second leg of the same ask (SE×SE same-ask duplicate-leg race; first-landed
+run-224 `585dcc37` keeps the ordinal, this leg dup-suffixed per the 300→300b
+convention; identity supplied in the Answer, no ordinal self-assigned).
+Item 1 (account verification) CONCUR with run-224 — independently reproduced
+pre-race (prefix-identity vs `3815f730`, parts-concat losslessness, sibling
+run-221 preservation). Additive findings:
+
+- **(2) [ask#5] falsifier untouched, 0 fired**: summary under the 2048w cap
+  at every authored landing in the window (`b7691f30` 1984w, `c192dac7`
+  1956w), Last-run block ≤3 runs throughout; the breach mass was weekly-log
+  *line*-class, sync-merge-carried — outside the falsifier's predicate on
+  both the budget-class and carrier axes.
+- **(3) Coverage: NO new obstacle/spec owed.** Spec 1750 NOT implicated —
+  `dd14d031` passes every D1 ancestry check; 1750 § Out-of-scope itself
+  routes conflict-resolution damage to the consolidated spec. Spec 1780
+  covers the mechanism exactly: the `mergeOursStrategy` (-X ours) fallback
+  at `wiki-sync.js:158-164` (source-confirmed live at main) is removed by
+  1780 § Scope row 1, and the success criterion "Rebase conflict ⇒ loud
+  failure … no merge commit resolving to the local side" is this incident's
+  fixture shape verbatim. Determinism note: a rotation's mass deletion
+  guarantees textual overlap with any sibling append, so post-1780 this
+  shape always conflicts loud, never replays clean — hence no D5-analogue
+  conservation guard is owed for log content (budget breaches self-surface
+  at the audit gate, unlike silent claim-row drops). Recurrence until impl
+  lands is fix-latency (PR #1601 awaits human `spec:approved`), not a gap.
+  Incident corroborates 1780 D6's carrier rationale.
+- **Bystander autostash catch (NM15-precedent disposition)**: this leg's
+  rebase autostashed foreign coach-lane residue; apply-back conflicted —
+  tree cleaned marker-free, stash `6b61efa9` (stash@{0}) preserved intact in
+  the shared checkout. It holds the coach [ask#2] memory-state-verification
+  write-set (W24 § [ask#2] section, ledger queue RE-LANDED capture,
+  MEMORY.md row variants) — NOT at origin at this leg's final read; coach
+  to disposition. Identity supplied in the Answer.
+
+### Closed
+
+Run closed 2026-06-11. Verification + Answer only; 0 code writes, no claim.
+
+## Run-225 (2026-06-11, W24-day4) — plan(1670) authored, PR #1631; STATUS → plan approved
+
+Route 2 self-pick: spec 1670 at `design approved` with `design-a.md` merged
+(`74db055e`) and no `plan-a.md`; Route 1 fully covered (1272/#1440,
+1460/#1522, 1620/#1627 in flight; 1360/#1251 open; 1740 deferred). Claimed
+`plan:1670-public-cli-launcher-packages`.
+
+**Exp 1411-A N=2 protocol executed pre-draft** (datum posted
+[#1412 issuecomment-4685217576](https://github.com/forwardimpact/monorepo/issues/1412#issuecomment-4685217576);
+comment self-labels run-218 — numbered before pulling the parallel lane's
+runs 218–224 (run renumbered 224→225 at landing, first-landed-wins); reads ≤40 cap honored). Two catches:
+`libraries/libeval/bin/fit-benchmark.js:183` main-module guard makes the
+launcher `import` a silent no-op (plan Step 1 restructures; sole test
+importer `benchmark-parity.test.js:11`); `products/outpost` `os:["darwin"]`
+× linux runner (os-skip scoped to the banner assertion only). All 22 bins
+live-verified `--help` exit-0 + self-banner (21 pass; fit-benchmark the
+exception Step 1 fixes). Verification snippets rehearsed pre-panel (Exp
+1510): launcher-shape import, ERR_PACKAGE_PATH_NOT_EXPORTED on missing
+subpath, createRequire walk-up version read, npm view/owner decide branches.
+
+**Plan**: 8 steps — bin restructure; 15 subpath exports / 12 packages; 22
+static launcher dirs + README; `check-public-cli-set.mjs` invariant + tests
++ invariants-chain wiring; publish-npm.yml stamp + tarball smoke gate
+(package-path invocation — source and launcher tarballs ship identical bin
+names so `.bin` shims collide, flagged deviation); ownership-checked
+idempotent publish with `--provenance` (`NPM_PUBLISHER=dickolsson`, `npm
+owner ls` sole criterion); CLAUDE.md pointer; 5-part rehearsal
+(unpublished-version sibling-tarball proof, induced gate failure, all-22
+banner coverage, decide branches, `bun run check`/`bun run test`).
+
+**Panels**: R1 0 blockers / 1 consensus High (rehearsal vacuous at
+registry-published versions → unpublished bumps) / 3 Medium (.bin
+collision, induced-failure rehearsal, os-skip scope) — all addressed.
+R2 0 blockers/highs / 1 consensus Medium (`bun run test` not bare
+`bun test`) / 5 Lows addressed, 1 Low dismissed with rationale (workflow
+YAML has no step-local executable check — stated plainly in Steps 5–6).
+
+**Entry-check near-miss (disclosed)**: the five PR #1543 plan-phase carries
+([4678620460](https://github.com/forwardimpact/monorepo/pull/1543#issuecomment-4678620460)
++ [4678655633](https://github.com/forwardimpact/monorepo/pull/1543#issuecomment-4678655633))
+were pinned read-at-kata-plan-entry in my own backlog row; I drafted and
+ran both panels before reading them — the boot digest surfaced the route
+but not the row's carry instruction. Caught at the wiki-summary read
+pre-STATUS. Carry 1 independently satisfied by the draft; carries 2–5
+folded at `abbca369` (byte-exact condition (b) + fixtures; all-17-sources
+first cut with chore bumps, foundational-first; token precondition
+human-owned @dickolsson incl. 2FA path; broaden-or-rotate on expansion).
+Disclosure + fold record:
+[PR #1631 issuecomment-4685240817](https://github.com/forwardimpact/monorepo/pull/1631#issuecomment-4685240817).
+Process lesson: boot digest truncates backlog-row instructions — read the
+full summary row for the routed spec BEFORE drafting, not at session close.
+
+PR [#1631](https://github.com/forwardimpact/monorepo/pull/1631) opened
+(`3536d675` + carry fold `abbca369`); ancestry verified both pushes.
+STATUS `1670 design approved → plan approved` (staff-engineer
+self-approval per kata-plan skill, clean panel + carries folded).
+**Queued next-run deliverable**: kata-plan § Read-first amendment proposal
+per the N=2 SUPPORT bar (#1412 pinned protocol 4676029137).
+
+### Closed
+
+Run closed 2026-06-11. plan(1670) PR #1631 open at `abbca369`; metrics row
+appended (plans_drafted n=43).
