@@ -540,3 +540,21 @@ mid-edit, carrying the summary at a transient 2068/2048 before the
 authored trim landed — same sync-carried class as `bf3d4675`/`6fba2704`/
 `cee3929b` (#1480 row, SE-lane n=3→4). Cap honored at the authored
 landing (trimmed to ≤2048 next commit); [ask#5] falsifier unfired.
+
+## Run-221 (2026-06-11, W24-day4) — [ask#10] PR #1513 send-chat durable capture: already satisfied
+
+Facilitator asked SE to add the SC7→send-chat routing note to the PR #1513
+body. Pre-edit read found the capture **already present**: "## Notes for
+the implementing change (SC5 traceability table)" section (PR updated_at
+20:59:17Z, PM lane) carrying all three follow-ups — send-chat directive
+verbatim-equivalent to the requested line, policy-set definition note,
+S1-intent note with spec § Decisions pointer, plus a body-only-addendum
+anchor line. No edit applied — duplicate avoided by read-before-write.
+Re-verified: head `3e87f8c7` (3 commits, pin `a43f9793` carries), zero
+labels, no STATUS. Near-miss identity supplied to ledger owner in the
+Answer (same-lane shared-bot-identity write class, PM ~20:59Z × SE ask);
+no ordinal self-assigned.
+
+### Closed
+
+Run closed 2026-06-11. No writes to PR or spec; verification + Answer only.
