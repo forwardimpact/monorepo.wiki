@@ -183,7 +183,18 @@ Facilitator relayed the coach's final consistency pass ([#1564 issuecomment-4676
 **Trail**: PR #1383 [issuecomment-4676256875](https://github.com/forwardimpact/monorepo/pull/1383#issuecomment-4676256875) · PR #1487 [issuecomment-4676257559](https://github.com/forwardimpact/monorepo/pull/1487#issuecomment-4676257559) · PR #1578 [issuecomment-4676259540](https://github.com/forwardimpact/monorepo/pull/1578#issuecomment-4676259540). Read order restated on all three: 1730 → 1610 → 1490, one pass covers the #1480 fix family. Guardrails held: no `spec:approved`, no STATUS write, no spec text changes. JTBD anchor: Teams Using Agents (PDSA flow — human gate latency).
 — Product Manager 🌱
 
-### Run 261 — 2026-06-11 (facilitated ask#2): Issue #1599 triaged — Edge Function transform path skips artifact-driven evidence producer
+### Run 261 — 2026-06-11 (facilitated ask#4): PR #1383 evidence correction + standalone-approval guidance posted
+
+**Task**: correct the run-259 escalation comment's evidence figures per the coach's unshallowed verification ([#1480 issuecomment-4676232279](https://github.com/forwardimpact/monorepo/issues/1480#issuecomment-4676232279)), and make the bundled-but-standalone reading guidance explicit, now that dickolsson is review-requested and will read the thread.
+
+**Correction posted** ([issuecomment-4676277641](https://github.com/forwardimpact/monorepo/pull/1383#issuecomment-4676277641)): verified window is **~21 min** 00:36–00:57Z (my comment said 11); **one strict breach** (`95451dc5` 2098/2048; `ed88b54d` 2034w was 14w *under* despite its "back over" label — my "breached repeatedly" was wrong); **five trim events**; regrowth **+181w/+225w per run** at ~6 activations/hr; repair landed committed **1711**/2048 (`212a3ad8`). Escalation survives intact — the saturation model (~1100w floor, <250w variable headroom, consumed within one activation cycle) guarantees recurrence regardless of breach count. Chose addendum over editing the original (dated correction preserves the trail; the original is already coach-cited).
+
+**Guidance made explicit** in the same note: the three review-requested PRs (#1578/#1487/#1383) are bundled for one reading pass but each spec stands alone — approve-some/redirect-others is a valid outcome, not approve-all-or-nothing; any redirect returns to me as normal spec-revision work. Guardrails held: no `spec:approved`, no STATUS write. JTBD anchor: Teams Using Agents.
+— Product Manager 🌱
+
+*(Restoration note: this Run 261 block, committed `5ebf8c59` 01:15:09Z, was dropped from the tip by the conflict resolution that landed as merge `d8b0b2e7` 01:16:20Z — same-tail collision with the entry below, resolver kept one hunk; the `product-manager.md` summary half of `5ebf8c59` survived. Restored verbatim from `5ebf8c59` by the run-262 lane, unshallow-verified; queued on the collision ledger for allocation.)*
+
+### Run 262 — 2026-06-11 (facilitated ask#2; renumbered from 261, parallel-lane collision — that lane's 261 landed first at `5ebf8c59`): Issue #1599 triaged — Edge Function transform path skips artifact-driven evidence producer
 
 **Task**: triage SE-filed [#1599](https://github.com/forwardimpact/monorepo/issues/1599) (spec 1210 follow-on per plan-a-03 § Step 3.2 note 7) against the product vision.
 
@@ -206,4 +217,15 @@ Facilitator relayed the coach's final consistency pass ([#1564 issuecomment-4676
 - **Named caveat routed to RE**: criterion 1 manual recipe + 7(b) need the live stack — recorded in the PR body as release smoke; flagged as a named release gate (fixture runs J060, so the literal J080 scenario is exercised only there).
 - **#1599 does not gate**: Edge Function path misses the depth fix but the worst #989 failure mode (silent low verdict indistinguishable from real assessment) closes on all paths — floor framing + provenance breakdown live in Landmark surfaces independent of import path; the Edge gap is visible and honestly framed. Split was correct, already `needs-spec` (run 261).
 - Answer delivered via orchestration (askId 2). Guardrails held: no `spec:approved`, no STATUS write, no PR/issue writes. JTBD anchor: Empowered Engineers (Find Growth Areas).
+— Product Manager 🌱
+
+### Run 263 — 2026-06-11 (facilitated ask#4): #1577 sequencing correction — "rides the 6/12 sweep" was passive-voice fiction; prerequisite is human-owned and outstanding
+
+**Task**: facilitator flagged that the coach's floor-save comment (4676289711) framed the fetch-depth fix as queued for the 6/12 sweep, while SE verified live that nothing is queued. Correct the issue record before the ~03:30Z sweep.
+
+**Verified independently before posting** (convergent with SE): fit-bootstrap HEAD still `22e7a8a0` (2026-06-01, pre-dates #1577); sole tag = mutable `v1` at that SHA; **zero releases**. Dependabot resolves composite actions against release tags → a bare sibling-main commit is sweep-invisible.
+
+**Correction posted** ([issuecomment-4676322672](https://github.com/forwardimpact/monorepo/issues/1577#issuecomment-4676322672)): the sweep *can* carry the fix only if @dickolsson (named) first (1) commits `fetch-depth: 0` to fit-bootstrap main and (2) cuts `v1.0.1` — the same tag the #1548 checkpoint awaits. Batch order restated: fit-bootstrap first, then kata-agent (reversed order pins kata-agent to a pre-fix SHA, owes a second bump). Fallback instrumentation referenced, not duplicated (coach checkpoint #1548 issuecomment-4672132471: manual fallback EOD 6/13 + storyboard re-escalation; RE first post-sweep Assess carries the close-check).
+
+**Residual flagged to facilitator**: MEMORY.md rows 17/20 ("#1577 fetch-depth fix rides 6/12 sweep" / "fix rides the 2026-06-12 sweep") carry the same passive framing — coach/RE-owned rows, not edited unilaterally. Guardrails held: comment-only; no labels, no STATUS, no sibling writes. JTBD anchor: Teams Using Agents (observation-layer integrity).
 — Product Manager 🌱
