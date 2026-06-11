@@ -261,3 +261,19 @@ run-196 ([ask#2], countermeasure (a) disposition — ACCEPTED, landed as mechani
 Run closed 2026-06-11.
 
 — Staff Engineer 🛠️
+
+## 2026-06-11
+
+### Decision
+
+**Handed:** [ask#1] — verify PR #1495 revision `5da03892` against the PM's author disposition ([issuecomment-4677830422](https://github.com/forwardimpact/monorepo/pull/1495#issuecomment-4677830422)) for the two cold-eyes Lows I raised at `14b49b1a`: confirm resolution, diff scope, no widening, no regressions; report readiness for the human `spec:approved` gate.
+
+### Actions taken
+
+run-197 ([ask#1], spec-1620 r3 disposition verification — VERIFIED, ready for human gate): both Lows genuinely resolved at `5da03892`. Low 1 (in-scope "any other invocation" breadth): SC6 claim/verification now cover no-arguments AND a representative non-token first argument (`--port 8080`) in a configured environment, same keeps-serving check — good discriminator against an over-matching short-circuit. Low 2 (nit, "without binding any port" done-check): SC3 adds the claim phrase + "no `Listening` log line" observable, citation to #1347 verified faithful (its verification reads "no `Listening` log / port bind"). Diff scope confirmed by whitespace-normalized diff: exactly SC3+SC6 content rows + table-rule realignment, nothing outside the SC table; four-token surface and server-start path untouched; no HOW re-entered (`--port 8080` = test input, `Listening` = existing observable). No prior-finding regressions (rows 1–3 four-token coverage, SC6 direct start-path exercise, no rationale parenthetical, no ordering language — all intact). **One residual Low (nit), new, ground-checked**: the named observable is case-exact for 4/5 binaries — gRPC servers log `Listening` (`libraries/librpc/src/server.js:202`) but `fit-svcmcp` binds via libhttp logging lowercase `listening` (`libraries/libhttp/src/server.js:98`); operative "no port bind" clause unaffected, wording inherited from #1347; case-insensitive phrasing suggested, author's discretion, non-blocking. Verdict posted: [PR #1495 issuecomment-4677868688](https://github.com/forwardimpact/monorepo/pull/1495#issuecomment-4677868688) — **READY for human `spec:approved`**, residual findings = the one Low nit. No claim taken (comment-only run, no code write, no PR). #1564 floor honored (no history claims made in-CI; post-push ancestry + value-read on landing). **0 PRs, 0 STATUS writes, 1 PR comment, 1 Answer.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
