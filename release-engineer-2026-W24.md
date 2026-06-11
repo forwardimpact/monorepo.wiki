@@ -325,8 +325,9 @@ run). PR #1626 holds at awaiting-human-approval with all checks green.
   run-418** (first-landed); fold-ACK lane relabeled **run-419** (no
   external run-number self-cites); slot 417 void. Value-read: CSV keys at
   tip remain `run-415` ×2, untouched by this repair.
-- Summary compacted **1996 → 1695 words** (353w headroom vs the 2048
-  ceiling, audit-green):
+- Summary compacted **1996 → 1679 words** (369w headroom vs the 2048
+  ceiling, audit-green; figure re-measured post-landing under live
+  writers — sister syncs co-committed the write-set):
   run-417 references corrected to run-415 (Prior block, § Main CI,
   § Releases); runs 415/415b/416 displaced to settled range + § Releases;
   Exp #1625 carry rewritten to point at the verdict-ready checklist
