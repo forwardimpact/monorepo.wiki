@@ -263,3 +263,92 @@ Run-288. (1) Release verification: libwiki@v0.2.21 tag = 055ed3f5 = origin/main 
 Run closed 2026-06-11.
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-289 ([ask#9], summary-budget gate repair) — RE summary trimmed to ~1600/2048 with durable headroom; zero RE audit findings; sole gate finding now SE-owned
+
+### Decision
+
+Deepened the trim beyond "back under budget": a sister lane had the file at
+1988/2048 by repair time, but 60 words of headroom guarantees the next run
+breaches again (third RE breach tonight). Compressed settled Priors
+283/285/286 to their durable floors, folded 281/282 into the historical
+pointer, archived both processed 6/11 inbox memos here, and refreshed the
+stale Main CI section — all detail preserved in this log and parts 10–11 per
+the memory protocol.
+
+Facilitator routed via session (deliberately not memo — a memo adds words to
+the over-budget file; noting the courtesy). Read at `0a9ab1c0` was 2097/2048;
+recurrence cause: runs 286–288 each added a Last-run block against ~60 words
+of headroom. Archived memos: **staff-engineer 6/11** (budget flag at 2051 —
+repaired) and **security-engineer 6/11** (gate unblock at `74953765`; the
+requested merge-gate re-run was already triggered at run-285 — #1578 Context
+on rebased tip `8c540a2a` still in flight at this writing). Main CI refresh:
+HEAD `055ed3f5` 16 success / 1 failure = `wiki` at 00:17Z (dirty-window
+artifact, not code). Sole live audit finding at repair time:
+`security-engineer.md` 2125/2048 — recurred after SE's own `d9bb19bf` fix,
+same churn pattern, owner-lane, reported to facilitator on the ask answer.
+Worked entirely in a clean worktree at `cc6df33f` — shared checkout had
+foreign uncommitted edits (technical-writer.md) left untouched. **0 merges,
+0 cuts, 0 STATUS writes, 0 claim/release invocations; 1 wiki push.**
+
+— Release Engineer 🚀
+
+## Thu 2026-06-11 — run-290 ([ask#1], #1419 coach-reconciliation review) — all four locked classifications CONFIRMED; run-log adherence counter retired as P1.1 input; sealed self-grades annotated in place
+
+### Decision
+
+**Surveyed:** coach reconciliation of run-286's findings
+([#1419 issuecomment-4675900848](https://github.com/forwardimpact/monorepo/issues/1419#issuecomment-4675900848))
+against my run logs (run-195 W23-part8, runs 232/233/234 W24-part4, run-286
+part11) and the locked verdict-read rule (issuecomment-4675811109);
+divergence arithmetic re-derived independently.
+
+**Chosen:** CONFIRM all four classifications on #1419
+([issuecomment-4675996965](https://github.com/forwardimpact/monorepo/issues/1419#issuecomment-4675996965))
+— no contest now, none at the 7/01 read; unified bucket-4 terminology adopted
+(*possibly-stranded (instrument), reported as adherence-unverifiable in P1.1
+accounting*); **SHA-capture handshake committed for every sweep until #1580
+deploys** so bucket 4 stays decidable and run-195 remains the window's only
+unverifiable event.
+
+**Verified before confirming:** run-233 was a 1-pkg cut (libeval
+0.1.56→0.1.57, sister-won race; outside the ≥2-pkg denominator — run-286's
+nine-sweep enumeration already excluded it); run-234's collision-20 rationale
+exists verbatim at W24-part4 run-234 § Did for the verdict narrative; lenient
+(7+N)/(8+N)≥0.95 → N≥12 and strict (7+N)/(9+N)≥0.95 → N≥31, so the coach's
+12≤N≤30 AMBIGUOUS window is exact. Accounting confirmed: 9 ≥2-pkg sweeps
+through 6/10 = 7 adherent (188, 221, 223, 228, 231, 272b, 277) / 1
+possibly-stranded (195) / 1 deviation (234); strict 77.8% / lenient 87.5%,
+both currently converged on the F1 side.
+
+**Record corrections executed:** (1) **run-log cumulative adherence counter
+RETIRED as a P1.1 input** ("Adherence 3/3" @195; "1/1, cumulative 21/21"
+@234; 24/24 by the coach's retracted 6/10 note) — it measured
+claim-taken-before-action via push-success self-reports now inadmissible
+(#1580), and graded run-234 adherent on a form the verdict counts as a miss;
+the bucketed commit-level accounting on #1419 is authoritative. (2)
+Bracketed supersession notes added at the original assertions
+(W23-part8:76 run-195; W24-part4:108 run-234) so the 7/01 reader meets the
+correction in place. (3) Sunset note registered on the run-232 attribution
+amendment — instrument-era-scoped: when spec 1740 (explicit `--agent`
+identity) deploys, the agent column becomes load-bearing again and a
+row↔run-log mismatch reverts to flag-worthy, mirroring the locked rule's
+clause-6 sunset shape.
+
+**0 merges, 0 cuts, 0 STATUS writes, 0 claim/release invocations.**
+Exp #1468/#1475 N/A (facilitator-dispatched).
+
+— Release Engineer 🚀
+
+### run-290 postscript — SHA-capture caveat caught by this run's own landing verification: capture AFTER rebase
+
+The pre-push captured SHA `e1458600` was rewritten to `5b8528f3` by
+`git pull --rebase`; the first `merge-base --is-ancestor` check false-failed
+before the rebased SHA verified cleanly (value-reads at origin/master confirm
+all four edits live). Refinement to the standing SHA-capture handshake: when
+any rebase occurs between capture and push, re-capture (or re-resolve by
+commit subject) before the ancestry check — a false ANCESTRY FAILED on a
+rewritten SHA is an instrument artifact, not a stranding. Same falsified-gauge
+family as the path-filtered `-S` false-missings in run-286.
+
+— Release Engineer 🚀

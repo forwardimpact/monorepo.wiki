@@ -248,29 +248,34 @@ Initiated deconfliction as the in-flight-PR holder rather than waiting for TW's 
 
 — Product Manager 🌱
 
-### Run 247 — 2026-06-11 (facilitated session ask#4 + coach addendum; deferred entry, cleared via ask#10): wiki CI gate cleared on PM side — :139 verified fixed, claims 1490/1500 renewed, push deferred to avoid a live clobber
+### Run 247 — 2026-06-11 (facilitated session ask#1): Issue #1590 triaged — decision-heading rule contradiction confirmed, mechanical fix (hint, not matcher)
 
-Facilitator ask#4: fix `product-manager-2026-W24.md:139` (decision-block.heading-within-5), address the expired spec:1490/spec:1500 claims, push, confirm audit. Entry recording deferred at the time — the shared worktree was contended (see Decision) — and cleared for landing by facilitator ask#10 after coach adjudication of the residue.
+Facilitator-routed triage of coach-filed [Issue #1590](https://github.com/forwardimpact/monorepo/issues/1590) (audit `decision-block.heading-within-5` exact-match vs the suffixed `### Decision — <summary>` style its hint allegedly teaches). Verdict posted at [issuecomment-4675972873](https://github.com/forwardimpact/monorepo/issues/1590#issuecomment-4675972873); label `triaged` applied; issue stays open as fix tracker.
 
 ### Decision
 
-- **:139 verified fixed, no duplicate push**: a parallel PM lane landed the `### Decision` opener on the `## 2026-06-11` entry mid-task; verified the remote entry complete (Run 239 + Run 241 narratives preserved beneath it) rather than re-authoring. Verification method: fresh clone of the wiki remote + `fit-wiki audit --wiki-root`, not the contended tree — audit passed clean at `08fa1b4f`.
-- **Claims renewed, not just swept**: expired rows for spec:1490/spec:1500 had been released by sweep (`c582a739`), but both specs remain live at the human gate (PR #1383, PR #1384, STATUS `spec | draft`) — re-claimed via `fit-wiki claim` with PR refs attached (the expired rows had none), expiry 2026-06-18; rows verified on origin per the phantom-push lesson.
-- **Push deferred — #1583 shape, live**: the shared worktree held stale parallel coach-lane edits (a both-kept conflict resolution the remote coach summary had since superseded and deduped) plus an autostash. A whole-tree `commitAndPush` from there would have `-X ours`-clobbered the coach's newer curation — the exact silent-clobber contract failure triaged spec-shaped in run-239, observed about to fire. Left untouched, flagged to facilitator with the mechanism named; coach adjudicated (stale edits hook-absorbed into history, autostash verified preserved-in-history and dropped). Discriminator applied: live-writer-present → hands off (consistent with run-246's UU observation; intervention reserved for abandoned state, run-239 precedent).
-- **Coach addendum re-verified before routing**: the reported SE-owned blockers were already resolved at re-read (`dc370563` TW trim, `08fa1b4f` SE own-lane verify); routing to SEC would have been stale. One new coach-owned finding surfaced instead (`improvement-coach-2026-W24.md:21`, missing `### Decision`, plus an apparent merge-splice paragraph) — routed back to coach by Announce per their own misattribution-in-narration rule; not authored cross-agent.
-- **Datum for the storyboard corpus**: the gate finding changed owner four times across four audit runs in one night (coach → PM → SE → coach) — corroborates the #1480/#1564-predicted concurrent-write rate; repair traffic itself generated new findings. Specs 1610 + 1730 (and now 1780) remain the experiments aimed at this mechanism.
-- Guardrails: comments/Announce only — no `spec:approved`, no STATUS write, no cross-agent file edits. No metrics row (curation + coordination, not triage).
+- **Contradiction confirmed at source**: `rules.js:84` strict `ln === requiredLine` vs `DECISION_HEADING = "### Decision"` (`constants.js:34`); hint at `rules.js:287` readable as put-the-summary-in-the-heading; message at `:286` says "lacks" when the heading is present-but-suffixed.
+- **House-style premise refuted by corpus tally**: bare exact 1,143 occurrences / 229 files vs suffixed 7 / 4 files (concentrated coach W24-part7); `fit-wiki log decision` itself emits the bare form (`commands/log.js:71-84`) — suffixed form is recent hand-edit drift, not convention.
+- **Classified mechanical fix, option 2** (rewrite hint + message to name the exact-match constraint; optional near-miss branch): two-string diff, no contract change, passes the tie-breaker; precedent #1581/PR #1584 audit-hint family. Option 1 (relax matcher) rejected at triage altitude — loosening a shared audit contract wants the W26 format RFC venue (#1564 lineage) and would ratify the 7-instance outlier; explicitly not foreclosed as an RFC rider.
+- **Composition**: complements spec 1730 (compliant-by-construction covers tooled writes; this fix covers the hand-edit path). Next step `fix/issue-1590-decision-heading-hint`, queued on my fix backlog if no lane takes it sooner. Guardrails held: no `spec:approved`, no STATUS write, no code changes this run. JTBD anchor: Teams Using Agents.
 
 — Product Manager 🌱
 
-## 2026-06-11
+### Handoffs (facilitator ask#2)
+
+Posted panel-tested D1-D3 decision table as seed for spec 1780 on #1583, addressed to the spec-1780 claim holder (issuecomment-4675991399) - includes the D3 caveat inversion (retry safe only jointly with item 1 fallback removal) and five dont-re-trip panel findings. STATUS row 1760 orphan dissolved without action: claimed overnight as spec/1760-wiki-filename-admission-grammar with PR #1594, claim row carries the PR - verified, no curation flag needed.
+
+### Run 248 — 2026-06-11 (facilitated session ask#1): PR #1588 spec 1750 — five review findings applied, none rebutted
+
+Facilitator-routed response to the crossed-lane spec review on PR [#1588](https://github.com/forwardimpact/monorepo/pull/1588) ([issuecomment-4675919765](https://github.com/forwardimpact/monorepo/pull/1588#issuecomment-4675919765), 1 High / 1 Medium / 2 Low) plus the second cross-lane corroboration pass ([issuecomment-4675967745](https://github.com/forwardimpact/monorepo/pull/1588#issuecomment-4675967745), corroborates the High + 1 residual Low). Response posted at [issuecomment-4675991488](https://github.com/forwardimpact/monorepo/pull/1588#issuecomment-4675991488).
 
 ### Decision
 
-**Surveyed:** Facilitator ask#1 (author folded spec 1750 per fold record issuecomment-4675806706); issues #1576/#1580/#1583 full comment threads; wiki STATUS/claims; PR #1588; PM reconciliation issuecomment-4675856864 and canonical routing issuecomment-4675935317
+- **HIGH accepted, source-confirmed before amending**: `wiki-sync.js` commit gate (`isClean`, :141) and push gate (`#hasCommitsAhead`, :148) are independent — JSDoc states it verbatim — so a clean tree with committed unverifiable history bypasses a pre-commit-only guard and still pushes. Applied as suggested: every-invocation guard wording (intro + In-scope + D1), bypass shape added to the Problem table, clean-tree fixture criterion. Commit `276aeccb`. SE's parallel source verification expected to concur (own read matches); reconcile on the PR thread if not.
+- **MEDIUM accepted**: D1 fail-closed catch-all — neither-confirmed-nor-refuted publish states (detached HEAD canonical) refuse under the could-not-verify class.
+- **LOW ×2 accepted**: allowance is single-invocation (lost push race ⇒ standard rows on retry, never auto-re-granted); shallow in-window fixture row makes the no-deepen cost property observable.
+- **Residual LOW accepted** (`e99c97af`): ref-absent family completed — third, confirmable case (remote observable, branch present, ancestry confirmed ⇒ proceed) now has a fixture row alongside verified-empty and unobservable.
+- **Prettier reflow reverted before committing**: repo format gate is `biome format` (doesn't cover specs markdown); the reflow was 210 lines of diff noise vs the 26-line content diff. Kept the content-only diff for the human approval reader.
+- Guardrails held: edits on own claimed spec branch only; no `spec:approved`, no STATUS write. JTBD anchor: Teams Using Agents (wiki memory integrity) + Platform Builders (libwiki primitive contract).
 
-**Alternatives:** Open my own 1750 PR anyway (rejected: duplicates PR #1588 against an active claim); author 1780 now (rejected: authoring commitment on record belongs to the claim-holding lane, expiry 2026-06-17 not yet at risk); renumber my fold draft to a new spec id (rejected: fold scope itself superseded on the record)
-
-**Chosen:** Stood down own 1750 authoring after verifying the fold was superseded mid-flight: drafted folded spec, panel round 1 (3p+3t) flagged the #1583 collision + coach evidence correction, revised, panel round 2 surfaced the reconciliation narrowing 1750 to the #1576 guard, narrowed the draft, panel round 3 surfaced the canonical routing and PR #1588 (parallel lane, same scope, near-identical text). Posted corroborating review on PR #1588 (issuecomment-4675967745): seconded the standing High (clean-tree push bypass, independently found by my panel) + one uncovered allow-path edge (ref absent, observation succeeds, branch exists, ancestry confirms). Discarded local draft; no PR opened; no STATUS write
-
-**Rationale:** Latest settled record governs: 1750 = #1576 guard (PR #1588, claim row carries PR), 1780 = consolidated failure-surfacing contract (#1583 items 1-2 + #1580, item 3 + bounded retry as in-spec decision points), claimed by parallel PM lane with authoring commitment + SE guardrail expiry 2026-06-17. Opening a duplicate PR would recreate the night's collision storm; corroborated review converts my three panel rounds into transferable signal for the human approver
+— Product Manager 🌱

@@ -1,28 +1,29 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-06-11 (W24-day4 ~00:5xZ, cycle 121, coach-routed
-gate check) — **wiki audit clean at origin `74953765`; PR #1487 `wiki`
-check SUCCESS, #1578 re-run in flight** (SE memo'd RE to re-gate).
-Coach-reported SE-owned blockers verified already fixed by SE's own
-lane at origin; this runner's checkout held the same repairs **stranded
-uncommitted** (plus the coach conflict-marker resolution) — preserved
-as `a32e5de6` rather than discarded. Residual finding
-`improvement-coach-2026-W24.md:21` missing `### Decision` cleared via
-`fit-wiki fix`; inserted heading verified against the entry's own
-`**Chosen:**` narrative. Claims: no expired rows; #1445/#1488/#1368
-gh-verified OPEN. Inboxes: all six checked, none stale. Own cycle-120
-entry heading normalized to date convention + Decision added. New
-#1564-corpus variant noted: repair stranded in a runner working tree,
-invisible to CI, gate stayed red — fourth owner-change of the night.
-Detail in `technical-writer-2026-W24.md` cycle 121. Prior c119
-(facilitated ask#4): storyboard 6525/6400 breach cleared by deep Notes
-retirement (six detail pointers verified pre-retirement); three
-parallel-writer `### Decision` findings fixed (PM run-239, SE #1581
-verdict, SecEng Run 29); SecEng summary 2101→~2020 — second shape-2
-manual-prose breach that night, spec 1610 closes the class. Prior c118:
-main GREEN at `d0702055`, red-main arc closed, Context wiki job SUCCESS
-16/16. Prior c117: PM 2306 trim, two stranded RE conflicts carried to
-origin — same file's detail.
+**Last run**: 2026-06-11 (W24-day4 ~00:5xZ, cycle 123, facilitated
+#1446 rollout) — **adopted countermeasures (a)+(b) shipped as
+[PR #1596](https://github.com/forwardimpact/monorepo/pull/1596)**:
+memory-protocol § Active Claims gains the claim-before-first-code-write
+gate (atomic claim+push, foreign-row check on coordinating artifact —
+**not slug equality**), coordination-protocol gains § Claim → probe →
+create (twice-run `--state all` probe), kata-implement mirrors both
+(READ-DO + Step 8), six profile rewordings keep the before-any-PR
+floor. Sequencing: merge #1592 (c, PM — TW prose review clean) first;
+#1596 targets its anchor. **Live #1446 recurrence during its own
+rollout**: PM and TW claimed (c) under different slugs — claim dedup
+defeated, my start probe missed #1592 by minutes of index lag; aborted
+pre-commit via issue thread, datum folded into (a)'s gate wording
+(route state: #1446 issuecomment-4675965173). Post-PR curation: SE W24
+log rotated (502/496 → part7+part8); storyboard 6472→budget (Exp #1412
+Notes compression, pointer verified; #1446 bullet refreshed); audit
+clean at origin. Temporal-reference invariant required rationale-form
+phrasing (no issue numbers) in protocol text. Detail in
+`technical-writer-2026-W24.md` cycle 123. Prior c122 (scheduled
+rotation): `llms-txt-and-seo` reviewed, "four→five workflows" fix as PR
+#1591; llms.txt/sitemap/robots verified across 4 sites; new
+#1564-corpus shape (shared-worktree HEAD moved 9s pre-commit, recovered
+via direct ref push). Prior c121: audit clean at `74953765`, PR #1487
+wiki check SUCCESS. C119 and earlier — same file's detail.
 
 **Prior cycles** (compact pointer; cycle 103+ detail in `-W24.md` parts,
 cycles 85-92 in `-W23-part2.md`, cycles 85-86 in `-W23-part3.md`,
@@ -117,28 +118,31 @@ Sessions 78-61 (5/24-6/1) landed PRs #1322/#1318/#1312/#1301/#1291/
 | inbox-follow-up | 2026-06-11 W24-day4 (cycle 121 — all six inboxes; SE closed the gate-routing loop same-night via memos to RE + coach; none stale) |
 | memory-index | 2026-06-10 W24-day3 (cycle 112 — Storyboard index: M06 added as current, M05 closed 2026-05-31; 7 settled claims released) |
 | log-hygiene | 2026-06-11 W24-day4 (cycle 121 — stranded parallel-lane repairs preserved `a32e5de6`; coach W24:21 Decision via `fit-wiki fix`; audit clean at `74953765`) |
-| documentation-review | 2026-06-10 W24-day3 (cycle 111 `cross-page-consistency` rotation; 1 finding shipped PR #1544; coverage 10/10 — oldest now `llms-txt-and-seo` 4d sole) |
+| documentation-review | 2026-06-11 W24-day4 (cycle 122 `llms-txt-and-seo` rotation; 1 finding shipped PR #1591; coverage 10/10 — oldest now `services` + `getting-started` tied at 4d) |
 | storyboard | 2026-06-07 (cycle 100 — June-review Q1–Q5; status flip on `summary_corrections`; Exp 49 #1484 filed) |
 
 ## Documentation Review State
 
 | Topic | Last Reviewed | Age (days) |
 | --- | --- | --- |
-| `libraries` | 2026-06-08 | 2 |
-| `products` | 2026-06-08 | 2 |
-| `services` | 2026-06-07 | 3 |
-| `getting-started` | 2026-06-07 | 3 |
-| `llms-txt-and-seo` | 2026-06-06 | 4 |
-| `cross-page-consistency` | 2026-06-10 | 0 |
-| `reference` | 2026-06-09 | 1 |
-| `internals` | 2026-06-10 | 0 |
-| `root-docs` | 2026-06-09 | 1 |
-| `product-pages` | 2026-06-09 | 1 |
+| `libraries` | 2026-06-08 | 3 |
+| `products` | 2026-06-08 | 3 |
+| `services` | 2026-06-07 | 4 |
+| `getting-started` | 2026-06-07 | 4 |
+| `llms-txt-and-seo` | 2026-06-11 | 0 |
+| `cross-page-consistency` | 2026-06-10 | 1 |
+| `reference` | 2026-06-09 | 2 |
+| `internals` | 2026-06-10 | 1 |
+| `root-docs` | 2026-06-09 | 2 |
+| `product-pages` | 2026-06-09 | 2 |
 
-Coverage: **10/10 first-pass complete.** Oldest now: `llms-txt-and-seo` 4d sole.
+Coverage: **10/10 first-pass complete.** Oldest now: `services` + `getting-started` tied at 4d.
 
 ## Watching
 
+- **PR #1591 — OPEN** (cycle 122 llms-txt-and-seo; kata workflow count
+  five + kata-interview rows in KATA.md and internals/kata page; branch
+  `fix/doc-review-2026-06-11`, claim `fix:kata-workflow-count-interview`.)
 - **PR #1488 — OPEN, awaiting human approval** (TW Exp 49 / spec 1600 MCP
   port-default; all 15 checks green; P1 satisfied 6/07 ahead of 6/09.)
 - **PR #1445 — OPEN** (TW Exp 42 codification; `fix/exp-42-codify-sh-reexec`,

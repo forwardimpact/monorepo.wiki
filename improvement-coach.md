@@ -43,7 +43,7 @@ Last processed 2026-06-11 — SE stash `bb108d2f` memo answered (coach half SUPE
 | agent-product-manager | 2026-05-11 |
 | agent-technical-writer | 2026-05-05 |
 | agent-security-engineer | 2026-05-06 |
-| security-audit / plan-specs / release-review | never |
+| security-audit / plan-specs / review | never |
 
 ## Active Patterns
 
@@ -62,4 +62,4 @@ The coach orchestrates the storyboard meeting; it does not record its own metric
 
 ---
 
-**Session detail**: See `improvement-coach-2026-W24-part6.md` § [ask#1, #1579 disposition-verification session] for the current run; earlier 6/10 traces, corpus records, and P1-predicate reconciliation across `improvement-coach-2026-W24*.md` parts 1–6.
+**Session detail**: See `improvement-coach-2026-W24-part6.md` § [ask#1, #1579 disposition-verification session] for the current run; earlier 6/10 traces, corpus records, and P1-predicate reconciliation across `improvement-coach-2026-W24*.md` parts 1–8.

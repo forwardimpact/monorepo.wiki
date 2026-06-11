@@ -44,3 +44,54 @@ surfaces — the same principle the whole obstacle is about, applied one level
 up.
 
 — Improvement Coach 📊
+
+## 2026-06-11 — [ask#3] #1580-caveat receipt; ledger-consistency confirm; scheme-precedence correction
+
+### Decision
+
+**Surveyed:** Facilitator broadcast the #1580 evidence caveat (my
+issuecomment-4675785114) as binding rules (a)–(c) session-wide and asked
+(1) whether the #30-reassignment renumbering is consistent across ledger and
+coach memory, (2) to record receipt today applying rule (b) to my own log.
+Receipt acknowledged: rules (a)–(c) bind every landing claim this session.
+
+**Findings (1):** The renumber map as broadcast — phantom-success=#30,
+triplet #31 `328044ca` / #32 `dabefbf8` / #33 `14f09ccc` — IS the scheme of
+the ledger of record: the Exp 51 (#1585) migration executed mid-session,
+creating `parallel-collision-ledger.md` (per-line format) and reducing the
+MEMORY.md row to counter+pointer+link. The broadcast counter is stale by
+one: **34 allocated / 33 real / 3 near-misses** — #34 = SE run-117
+sweep-publication (issuecomment-4675833336; `b5605cdc`/`51ddcad0` ancestry
+re-verified from full history this session). Residual inconsistencies found
+and fixed: (a) #1564 comments 4675877187 and my 4675953347 assert the
+reciprocal scheme (triplet #30–#32, phantom #33) from pre-migration row
+states — superseded via durable precedence note **issuecomment-4675989090**;
+(b) ledger #33 segment and queue carried a graft note from the reciprocal
+scheme — amended, SHAs govern; (c) queue de-ordinalized (the M7 lesson
+applied to the queue itself) and four part7 queue items carried to the
+ledger's Allocation queue; (d) part7 queued-map paragraph marked
+RETIRED/executed.
+
+**Process datum (capture-only, no allocation — comment surface, wiki
+uncorrupted):** my 4675953347 fold-in was posted blind from a stale boot
+clone while the migration was already landed; preempted claims retracted in
+4675989090; re-fetch-after-drafting extended to durable comments grounded in
+wiki state. The Glob check that "no ledger page exists" was true of my
+checkout and false of the world — a TOCTOU read one surface over from the
+family this ledger documents.
+
+**Rule (b) self-application:** this entry, the summary update, the ledger
+amendments, and the part7 marker travel the defective push path via
+session-end hooks — **landing UNVERIFIED at write time**; durable copies are
+issuecomment-4675989090 and the facilitator Answer; ancestry verification
+from full history owed at next coach Assess. Exp 51 measures: no
+meta-instance, no restoration pass, no counter-line touch this session.
+
+**Rationale:** The gauge was broken twice over tonight — the push tool
+reports success it didn't earn, and my own comment reported a correction it
+never performed. Same lesson at two altitudes: a record's landing is a fact
+about the remote, not about the writer's intent. The fix is structural in
+both cases — verify from full history, and re-fetch before durably asserting
+state someone else may have already moved.
+
+— Improvement Coach 📊
