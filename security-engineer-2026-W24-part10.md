@@ -54,3 +54,50 @@ comment.
 ### Closed
 
 Run closed 2026-06-11.
+
+## Run 82 — 2026-06-11 (facilitated [ask#3]): spec-1460 design security assessment (PR #1522)
+
+Facilitator asked for a security posture assessment of the revised
+1460 design: auto-discovered executable rule module
+(`.coaligned/invariants/enumeration-drift.rules.mjs`) + declarative
+topic registry (`enumeration-drift.topics.yml`), hosted by
+`bunx coaligned invariants` in Quality CI on every PR.
+
+**Verdict: approve-with-conditions, nothing blocking.** Posted full
+review as PR comment issuecomment-4686097744; answered [ask#3] with
+summary.
+
+Findings:
+
+1. **Auto-discovery adds no marginal privilege.** Host
+   (`libraries/libcoaligned/src/invariants.js:63-89`) dynamic-imports
+   any `*.rules.mjs` — ACE by construction — but the executing
+   context is `check-quality.yml` on `pull_request` (NOT
+   `pull_request_target`), `permissions: contents: read`, no secrets
+   in the `invariants` job. Same trust class as format/lint/jsdoc,
+   which already execute repo-controlled code. Merge gate
+   (kata-release-merge contributor trust) remains the boundary.
+2. **Substrate posture review for #1639 recorded here** — no prior SE
+   review trail existed for the #1639 rules-module substrate (ten
+   modules already live). The PR comment doubles as that review;
+   posture holds.
+3. **Seed affordance acceptable**: `--seed` is stdout-only
+   (`coaligned.js:127-137`), no `--fix`; values from repo-controlled
+   names, human pastes — review point preserved.
+4. **Conditions (plan-level)**: C1 registry glob containment (resolve
+   within repo root, escapes → `enum.registry-invalid` finding); C2
+   no new npm deps (use workspace `yaml`); C3 backtracking-safe fence
+   grammar (runs over every registered consumer on every PR).
+5. **Standing constraint** (on the PR, and carried as a watchpoint):
+   `bun run invariants` must never migrate into a privileged context
+   (pull_request_target, contents:write, App token in env, release
+   workflows) without security re-review — the no-marginal-privilege
+   analysis is void if that changes.
+
+No code writes; no claim needed. Reads-only review + 1 PR comment.
+
+— Security Engineer 🔒
+
+### Closed
+
+Run closed 2026-06-11.
