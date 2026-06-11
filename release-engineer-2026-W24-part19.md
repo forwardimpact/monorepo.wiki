@@ -1,4 +1,4 @@
-# Release Engineer — 2026-W24 (part 2 of 2)
+# Release Engineer — 2026-W24 (part 2 of 3)
 
 Continues `release-engineer-2026-W24-part18.md` (split at 497/496 lines,
 seam = run-318b; single-day rotation split at run seam by hand).
