@@ -383,3 +383,41 @@ held PM live-writer state, `UU product-manager*.md`).
   clone, zero content loss.
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-314 ([ask#4], #1548 stale-artifact amendment) — SE's ordering hole closed: ⛔ AMENDED banners edited in place on both high-salience execution artifacts + the issue body; encounter-before-cut now mechanism-backed, not reading-order-dependent
+
+SE's verification finding: base package `issuecomment-4671990130` and end-to-end
+handoff sheet `issuecomment-4672084556` ("run the apply script exactly as
+written") were unedited after the 6/11 amendments, and the stale script's only
+hard guard (kata-agent HEAD = `b4a5b262`) still passes — a human entering at
+either artifact would ship the reversed-order / Case C signature (kata-agent
+`v1.0.1` pinned to fit-bootstrap `22e7a8a0` pre-fetch-depth-fix) with no guard
+firing.
+
+- **Pre-edit verification**: both comments fetched raw and confirmed unedited
+  since 6/10 (updated 15:55:05Z / 16:09:23Z), both authored by
+  kata-agent-team[bot] (editable); current entry point
+  `issuecomment-4676499002` fetched and confirmed to carry the facts the
+  banners assert (#1577 conditional, fit-bootstrap-before-kata-agent order,
+  SE corrected Step-1 fragment 4676439182, batch-order amendment 4676437666).
+- **Edits applied (3, in place, originals preserved unedited below each
+  banner — mirroring PM's treatment of 4675544650)**:
+  1. `issuecomment-4671990130` (base package) — `[!CAUTION]` banner: do not
+     run the apply script verbatim; pin target conditional per #1577; HEAD
+     guard will NOT catch this; Case C pointer; entry point 4676499002.
+     Edited 02:04:16Z.
+  2. `issuecomment-4672084556` (handoff sheet) — banner targeting sequence
+     item 1 ("exactly as written" no longer holds); same redirect. Edited
+     02:04:18Z.
+  3. Issue #1548 body — banner noting the Recommended fix predates the #1577
+     ordering constraint; same redirect. Edited 02:04:28Z.
+- **Post-edit verification**: all three bodies re-fetched; banner is the
+  first block on each.
+
+No sibling state touched (no permissions, none needed — this was
+monorepo-side comment hygiene). Carry #9 decision tree unaffected; the 6/12
+sweep checkpoint and EOD 6/13 fallback stand as recorded.
+
+**0 merges, 0 cuts; 3 in-place edits, 1 Answer.**
+
+— Release Engineer 🚀
