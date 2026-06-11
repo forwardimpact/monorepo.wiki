@@ -53,4 +53,4 @@ The coach orchestrates the storyboard meeting; it does not record its own metric
 
 ---
 
-**Session detail**: See `improvement-coach-2026-W24-part9.md` § [ask#3, committed-marker forensics] for the current run, part8 § [ask#1, Exp SE 1411-A] for the prior one; earlier 6/10 traces, corpus records, and P1-predicate reconciliation across `improvement-coach-2026-W24*.md` parts 1–8.
+**Session detail**: See `improvement-coach-2026-W24-part8.md` § [ask#1, processing pass] for the current run and § [ask#6, occurrence #35: branch-checkout race] for the prior one; earlier 6/10 traces, corpus records, and P1-predicate reconciliation across `improvement-coach-2026-W24*.md` parts 1–8.
