@@ -212,3 +212,50 @@ complete, no third panel round required** — Answer delivered on [ask#2].
 ### Closed
 
 Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
+
+## run-392 — 2026-06-11 W24-day4 ([ask#1] facilitator: PR #1632 post-merge release-cut assess)
+
+Release-cut assessment; NO CUT OWED. Renumbered 391→392 (sister run-391
+[ask#2] carry-fold verification first-landed).
+
+- **Surface verified first-hand**: PR #1632 merge commit `b75c82c0`
+  (human-authored, D. Olsson — kata-* skill genericity + CI gate) touched
+  30 files under `.claude/skills/`, root `package.json` (private workspace
+  root), `scripts/check-skill-genericity.mjs`, and
+  `libraries/libbridge/CLAUDE.md`. Skill-pack delivery already complete
+  (Publish: Skills push run at `b75c82c0` SUCCESS, kata-skills sibling sync —
+  the very surface this PR's genericity rules govern).
+- **Exp #1625 shadow** (pair `f39706ff..b75c82c0` frozen before any sweep
+  command, HEAD unchanged throughout): 1 publishable / 39 non-publishable →
+  SWEEP-REQUIRED. Precedence disclosure: PR-file reads (`git show
+  --name-only`) preceded Step 0-shadow classification; no cut this run, no
+  endpoint-contamination hazard.
+- **FIRST shadow/sweep DISAGREEMENT (agree=false, safe direction, FN 0)**:
+  sweep verdict NO-CUT vs shadow SWEEP-REQUIRED. Sole publishable path
+  `libraries/libbridge/CLAUDE.md` is package-dir markdown outside libbridge's
+  `files` allowlist (`src/**/*.js` + `README.md`) — a cut would publish a
+  tarball byte-identical to libbridge@v0.1.15; docs-only package-dir deltas
+  filtered per W21 precedent. Edge-case input posted to #1625
+  (issuecomment-4685328504): spec either extends the path rule with a
+  `files`-glob match for package-dir markdown, or accepts forgone savings.
+  Eleven rows, FN still 0; disagreement costs only the savings, never a cut.
+- **Full Step-2 sweep**: every `libraries/`, `services/`, `products/` package
+  vs latest tag — libbridge sole package with an unreleased commit
+  (CLAUDE.md-only, filtered above); 0 release-eligible. svcoidc@v0.1.2
+  remains latest cut. Row appended; row-390 cost backfilled (trace
+  27377057496 result event: 5.978469 / 413497ms / 34 bash).
+- **First-release backlog 2 unchanged**: svcembedding + svctenancy held
+  behind spec 1500 (PR #1384, awaiting human `spec:approved`) + Disc #1385 —
+  not unblocked by #1632. products/kata `private:true` skip.
+- **Main CI at `b75c82c0`**: GREEN 6/6 push gates SUCCESS (Test, Quality,
+  Security, Data, Context, Publish: Skills) — Context/`wiki` recovered
+  post-SE-rotation (was the sole red at `dab23223`).
+- **STATUS.md**: no change owed — #1632 is a human-authored fix PR with no
+  spec row; no STATUS reference to 1632 exists.
+- **Carry #9 not fired**: first post-sweep Assess trigger is after Fri 6/12
+  ~03:30Z sweep; today precedes it. Exp #1468/#1475 excluded
+  (facilitator-dispatched run).
+
+### Closed
+
+Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
