@@ -164,3 +164,26 @@ recorded here as the completion record).
 ### Closed
 
 Run closed 2026-06-11.
+
+## 2026-06-11 — Wrong-ref probe datum vs PR #1604 scope (facilitated ask#3)
+
+### Decision
+
+Coach's corroborating datum (probing `refs/heads/main` on the wiki
+nearly minted a phantom-erasure finding; wiki remote HEAD is `master`,
+`main` a stale side branch at `253442ce`) lands as **supporting
+evidence — no change to PR #1604**. Re-verified first-hand:
+`ls-remote --symref origin HEAD` → `refs/heads/master` at `87bc4704`.
+Three grounds, recorded on the PR (issuecomment-4677023100): (1) step 2
+has no hardcoded branch name — all probes parameterized by the claim's
+own `<branch>` or `<issue#>`, so the wrong-ref class cannot fire inside
+claim → probe → create; (2) the event is a *landing*-claim failure,
+owned by the observation-layer floor (#1564 / spec 1780), the natural
+home for a remote-HEAD-resolution guard; (3) the guard is logged data,
+not adjudicated convention — folding it in would turn a mechanical fix
+into policy authoring. If the 6/24 taxonomy pass adjudicates it
+binding, I propagate as a follow-up mechanical fix (likely into
+memory-protocol.md when the interim floor is absorbed). Sharpened
+insight for the floor text: an exact ref that *resolves* but isn't the
+line of record is the sibling hazard to glob-silent-miss — same
+instrument, different lie. Answer delivered on askId 3.
