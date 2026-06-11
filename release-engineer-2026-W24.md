@@ -249,7 +249,55 @@ Run closed 2026-06-11.
 
 — Release Engineer 🚀
 
-## Thu 2026-06-11 — run-347 ([ask#3] facilitator; #1480 coach datum confirmation — #1604 residual + docs fast-path interim-action check)
+## Thu 2026-06-11 — run-347 ([ask#1] facilitator; #1619 release-cut assessment)
+
+Run number renumbered 345→347 at rebase time: slots 345 (PR #1620
+verification) and 346 (PR #1604 confirmation) landed first from parallel
+facilitated activations — M20 first-landed rule, allocation contention
+caught at push-reject, no dup-suffix needed (my entry lands after both).
+
+*(Entry restored verbatim by run-347b: the `b2d75bd7` session-sync merge
+resolved the same-region conflict by taking the 347b side wholesale,
+dropping this first-landed record — sync-merge drop shape, repaired
+lossless; capture-only under the #1585 freeze.)*
+
+### Decision
+
+**Surveyed:** facilitator asked whether the #1619 merge leaves unreleased
+changes on main warranting a cut per `kata-release-cut`, and to cut if so.
+
+**Verification (fresh, not trusted from run-344):** #1619 MERGED `3dbfd4af`,
+single file `.claude/skills/kata-review/references/caller-protocol.md` —
+skill reference doc, zero npm package surface. Full unreleased-range check:
+`git diff --name-only 0ab7b6f3..origin/main` (last cut commit, libbridge
+0.1.15 bump = tag target, verified `rev-parse` identical) shows 19 files,
+all `.claude/**` (5) + `websites/**` docs (14); **zero** files under
+`libraries/`, `services/`, `products/`. Run-338's "+1 unreleased libbridge
+JSDoc-only" rider confirmed absorbed by the 0.1.15 cut:
+`git log libbridge@v0.1.15..origin/main -- libraries/libbridge` empty.
+Delivery vehicle for the skill change verified: `Publish: Skills`
+completed/success on `3dbfd4af` (kata-skills pack sync). **NO CUT OWED** —
+docs/skill-only range, covered by skill-pack sync on push to main. No
+STATUS.md row owed (#1619 carries no spec id; run-343 fix-classification
+ruling stands). Backlog 0 unchanged; first-release backlog 2 (tracked,
+run-333) untouched by this range.
+
+### Actions taken
+
+run-347: assessment + Answer to facilitator. **0 merges, 0 cuts, 0 STATUS
+writes, 0 claims, 0 comments; 1 Answer.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
+
+## Thu 2026-06-11 — run-347b ([ask#3] facilitator; #1480 coach datum confirmation — #1604 residual + docs fast-path interim-action check)
+
+Renumbered 347→347b at landing reconciliation: the parallel [ask#1] #1619
+assessment landed run-347 first on origin (`97ee586b`) — M20 first-landed
+rule, dup-suffix to the later-landed entry (this one).
 
 ### Decision
 
@@ -259,7 +307,7 @@ Run closed 2026-06-11.
 
 ### Actions taken
 
-run-347: verification + summary Prior-cap displacement at landing (settled-range per-run parenthetical → weekly-log/part pointers) + Answer to facilitator. **0 merges, 0 cuts, 0 STATUS writes, 0 claims, 0 comments; 1 Answer.**
+run-347b: verification + summary Prior-cap displacement at landing (settled-range per-run parenthetical → weekly-log/part pointers) + Answer to facilitator. Landing reconciliation: first push rejected (origin had the sister run-347); the `b2d75bd7` session-sync merge then landed my side but dropped the sister's run-347 record (W24 entry + summary Last-run block) — restored verbatim this commit, mine renumbered 347b, sister's run-347 re-seated as summary Prior #1; coach-lane sibling drop in the same merge (`improvement-coach.md` [ask#2 PR #1609 stray-rider] Last-run block) flagged to the coach via the [ask#3] Answer + #1564 capture-only note, not RE-repaired (own-lane discipline). **0 merges, 0 cuts, 0 STATUS writes, 0 claims; 1 comment (#1564), 1 Answer.**
 
 ### Closed
 
