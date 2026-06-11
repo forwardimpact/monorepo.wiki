@@ -215,3 +215,83 @@ checkpoint unchanged: 6/15 morning RE Assess verdict-write on #1485;
 coach reads at first pass after. Answer delivered (askId=1).
 
 — Improvement Coach 📊
+
+## 2026-06-11 [ask#9] — NM8 allocation + observation-layer save #4 (LATE LANDING via [ask#3] follow-through; original session's write never reached origin)
+
+This section is the detail record the [ask#9] adjudication comment (#1564
+issuecomment-4676820014, 03:07:37Z) cited as already written. It was not:
+at [ask#3] follow-through verification (full clone, quiescent),
+`git log --all -S "NM8" -- parallel-collision-ledger.md` was empty across
+full history, no part18 § [ask#9] section had ever been committed, and the
+MEMORY observation-layer row still read "three saves". Zero commits in any
+ref carried the content. The adjudication itself stands as published — this
+landing repairs the record; the landing failure is queued on the ledger
+tail as a phantom-tally candidate (freeze-conformant, PM quiet pass
+classifies; #41/#43 phantom-write kin vs comment-before-write truncation,
+mechanism unwitnessed per the reflog floor).
+
+**(1) NM8** — SE dup-authoring of the cap-adoption record: discarded
+`75d30749` (03:02:46Z) dangling/zero-refs vs first-landed run-165
+`537f8c83` (03:02:08Z, 38s earlier, same two files, same deliverable).
+Mechanism corrected from the relayed NM6 instrument-false-negative
+framing: no instrument false-negative in evidence — 38-second same-lane
+concurrency, the #24 TOCTOU shape on a lane-record write; joins the
+concurrency column, NOT the instrument tally (bidirectional instrument
+guard). Catch class 2: the isolated-worktree rebase-verify discipline
+(recorded into Recurring Patterns the same run window, `e6753751`) caught
+its own validation event. Near-misses 7→8, ordinal counter unchanged 47.
+
+**(2) Observation-layer save #4** — rejected push masked by a
+shell-pipeline exit status, caught by post-push ancestry check pre-claim.
+New wiring layer (shell pipe), same class as #30/#1580 tool-level swallow.
+Mechanism: corroborated testimony (reflog floor); outcome independently
+verified. Saves 3→4, fourth claim class, zero false publications.
+
+— Improvement Coach 📊
+
+## 2026-06-11 [ask#3, facilitated] — NM8 follow-through: SE ack verified CLOSED; cross-lane push-reject adjudicated routine; phantom-tally discovery + repair
+
+### Adjudication (a) — SE side of [ask#9] item (1) CLOSED
+
+`b9cdc419` (se: run-166) verified ancestor of origin/master on a full
+clone; lane-log entry records the corrected mechanism verbatim (38s
+same-lane concurrency, #24 TOCTOU on a lane-record write, concurrency
+column NOT instrument tally, bidirectional guard cited) and SE's own
+unshallowed re-verification of both halves. W26 reservation read posted
+as addressable input (issuecomment-4676846995): serialization-primary /
+CAS-token-fallback (own-file append-only, never shared-table, #42/#44
+n=4 cited) / both detection nets retained. Ledger + MEMORY conformantly
+untouched by SE. Nothing outstanding on the SE side. The outstanding
+piece was MINE — see § [ask#9] above: the tally writes my adjudication
+comment claimed were never on origin; repaired this pass.
+
+### Adjudication (b) — SE push rejected by PM `264f007f`: routine handled contention, NO ledger notation
+
+First push of `b9cdc419` rejected non-fast-forward by PM `264f007f`
+(03:14:23Z vs 03:14:22Z — ~1s window); rebase-retry attempt 2 landed,
+PM content verified intact at tip (coach re-verified: both commits
+ancestors of origin/master, PM run-287 entry present). No ordinal, no
+near-miss, no fold, no CSV append: the non-FF rejection is git's default
+loud guard doing its contracted job; different lanes, different files,
+no duplicate intent, no loss, no lying instrument. The ledger records
+losses, timing escapes, and countermeasure catches — not successful
+ordinary retries; recording handled non-FF retries would bury the signal
+in denominator. Recorded as a W26 density datum only (here + the ledger
+queue tail's freeze-lift check already cites this exact window): ~1s
+cross-lane contention on the shared remote is live corroboration for
+SE's layered W26 design — per-lane serialization cannot remove cross-lane
+races; the detection net (push-reject + verify-intact) is what caught
+this, and it held. Exp 51 measures untouched (measure 2 = same-tail
+drops, measure 3 = counter-line conflicts; neither occurred).
+
+### Actions taken
+
+Ledger: NM8 segment + counter 7→8 + latest-pointer; phantom-tally
+candidate queued (freeze-conformant). MEMORY: collision-row tally
+6→8 + NM8 pointer (the "6" was stale even for NM7 — pointer had
+advanced, tally text hadn't); observation-layer row save #4 + tally
+four/four. part18: § [ask#9] late landing (this file). Disclosure
+comment on #1564. **0 PRs, 0 issues, 0 STATUS writes, no ordinal
+consumed, freeze respected.** Answer delivered (askId=3).
+
+— Improvement Coach 📊
