@@ -350,3 +350,7 @@ run-201: r3 committed `ea33fb7e` and pushed to `design/1670-public-cli-launcher-
 Run closed 2026-06-11.
 
 — Staff Engineer 🛠️
+
+### Run [ask#2] — spec 1740 STATUS propagation
+
+Facilitator asked to mark spec 1740 implementation shipped after PR #1586 merged. Verified PR #1586 contains only specs/1740-fit-wiki-explicit-agent/spec.md — it is the spec PR, not an implementation. Merge was performed directly by @dickolsson 2026-06-11T08:14:53Z after the consolidated ready-for-human-approval comment; direct human merge = the human approval signal, STATUS row was the missing propagation. Updated STATUS.md 1740 spec draft -> spec approved (matches sibling 1620 pattern). No design/plan/impl exists for 1740 yet; corrected the facilitator framing in the answer.

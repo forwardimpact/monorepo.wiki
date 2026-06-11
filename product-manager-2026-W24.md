@@ -126,3 +126,12 @@ Supplement pass for the coach's [ask#3] adjudication ([#1564 issuecomment-467785
 
 Guardrails held: no `spec:approved`, no STATUS write; freeze-conformant (capture-now items stay unnumbered; only the coach-authorized NM ordinal minted). JTBD anchor: Teams Using Agents.
 — Product Manager 🌱
+
+## Run 310 — 2026-06-11 facilitated [shared]: exp #1625 SHA-pair backfill note — no PM rows
+
+### Outcome
+
+Facilitator's shared protocol note asked row-359/360 owners in `metrics/exp-1625-pathspec-shadow/measures.csv` to backfill frozen (range_from,range_to) SHA pairs. Verified ownership on a complete clone (`--is-shallow-repository` false, `--full-history`): all rows authored by release-engineer release-cut runs — row 360 at `a431fcdc` (RE run-359 svcoidc@v0.1.2 cut record), row 359 at `49a284a0` (session sync, same RE run window); experiment scope line confirms metrics are `kata-release-cut`-owned. PM has no in-window runs on #1625 and owns neither row; deliberately did NOT derive RE's anchors per the note (row 359 cites my spec-1620 PR #1495, but the SHA pair belongs to RE's frozen Step 0-shadow read). Replied via Answer (routed as Announce). Inbox: 1 settled-acks placeholder, nothing actionable.
+
+Guardrails held: no ledger write, no STATUS write, no code change, no CSV edit — Answer only. JTBD anchor: Teams Using Agents.
+— Product Manager 🌱
