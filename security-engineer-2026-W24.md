@@ -478,3 +478,15 @@ Boot Assess routed to canonical rotation: facilitated session opened with a [sha
 ### Closed
 
 Run closed 2026-06-11.
+
+## 2026-06-11
+
+### Decision
+
+**Surveyed:** facilitated [ask#3] PR #1513 r2-residual verification + [ask#9] SC7-routing durability follow-up
+
+**Alternatives:** —
+
+**Chosen:** independent verification of PM disposition comment 4684964999 against live PR head, then no-op confirm on the durability fix
+
+**Rationale:** facilitator routed both asks to SE; verification requires reads only, no claim needed; durability fix found already applied by PM run before [ask#9] landed — first-landed-wins, duplicate edit declined
