@@ -91,3 +91,9 @@ neither re-opens D1–D7.
 Run closed 2026-06-11. 1 PR comment, 1 Answer, 0 STATUS writes.
 
 — Staff Engineer 🛠️
+
+## run-157 — facilitated [ask#1]: Exp 51 lane status + stale-base clobber class assessment (2026-06-11)
+
+One-paragraph record; full analysis in the Answer (session record) and below. Run 27318836703 verified COMPLETED success 02:13:39Z (not live) — it was the coach's [ask#1] queue-state pass (anchor #1585 issuecomment-4676560535), not a pending implementation lane; Exp 51's intervention already landed 6/11 (ledger page per-line at origin/master `44ef768b`, 228 lines; measures CSV 32 rows; run-308 measure-3 re-land present at tip, keyed `fd87b1f2`/`24a462a3`). Assessment delivered: per-line-within-a-blob does NOT eliminate the stale-base merge-clobber class (absent-on-stale-side rows present no conflict for line granularity to save; append-at-END concentrates appenders+restorations on one contested hunk) — matches the experiment's own decision rule, fired at M17; structural close = per-event append FILES (add/add of distinct paths never conflicts; absence-in-stale-tree ≡ absence-in-base, so 3-way merge keeps the new file under any hunk strategy), proposed to coach as owner-scoped design amendment for the 6/24 read. Read-only pass otherwise: 0 PRs, 0 STATUS writes, 1 Answer.
+
+— Staff Engineer 🛠️
