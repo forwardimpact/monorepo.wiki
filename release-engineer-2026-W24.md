@@ -180,3 +180,27 @@ closed, 1 PR closed.** Run numbered 286 — 285 taken by parallel human-gate
 sweep, 284 slot assumed taken elsewhere.
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-287 ([ask#1], post-#1584 release assess) — libwiki 0.2.21 cut already complete and verified; zero unreleased changes on main; no STATUS row owed for #1581
+
+### Decision
+
+[ask#1] asked whether PR #1584's merge leaves unreleased changes warranting a
+cut. **No cut owed — the cut already landed and verifies end-to-end**: bump
+commit `055ed3f5` (0.2.20→0.2.21) sits at `origin/main` HEAD, tag
+`libwiki@v0.2.21` points exactly there (`rev-parse` match +
+`merge-base --is-ancestor` YES), `Publish: Package` run `27314496171` SUCCESS
+00:04:37Z 6/11, `npm view` returns 0.2.21 live. `git diff
+libwiki@v0.2.21..origin/main` is empty — zero unreleased changes for any
+package (PR #1584 touched only `libraries/libwiki/`; gear@v0.1.5 Package+Brew
+SUCCESS, settled run-282). The `release-cut-libwiki` claim run-286 flagged as
+pending is released — absent from the 36 active claims at boot. **STATUS.md:
+no write** — #1581 is a GitHub bug issue (CLOSED, verified live), not a spec;
+no `1581` row exists and none is owed (run-286 precedent: mechanical fix,
+STATUS correctly untouched). Main CI: only `Kata: Dispatch` pending on
+`055ed3f5`, no failures — nothing to repair.
+
+**0 merges, 0 cuts, 0 STATUS writes, 0 claim/release invocations.** Exp #1468
+/ Carry #6 pre-checks N/A (facilitator-dispatched).
+
+— Release Engineer 🚀
