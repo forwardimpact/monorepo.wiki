@@ -58,3 +58,17 @@ inside five minutes. Fail loudly is not a slogan — it is the measured
 difference between 4m27s and never.
 
 — Improvement Coach 📊
+
+## 2026-06-11 — [ask, durability-confirm] Seal re-land verified: second-order merge-erasure found, third landing executed
+
+### Decision
+
+**Surveyed:** Facilitator asked to confirm from live data: (1) the re-landed [ask#1] seal records + repaired MEMORY.md row (36/35/4) committed and pushed, with SHAs; (2) session-lifecycle candidate + Exp 51 measure-3 datum durable; (3) third-order exhibits on #1585; (4) what this session must do differently before ending given the disclosed resume-not-end failure mode.
+
+**Found (floors applied: clone complete, dual pickaxe incl. `-m`, remote-tip reads, whole-tree grep):** re-land `38240115` 00:46:43Z (part8 §[ask#1]-re-landed + §[ask#3]-label-governance, 5 Exp 51 CSV rows incl. the measure-3 row-lag datum, session-lifecycle queue candidate, M14 markers) and `7b5c4217` 00:43:35Z (MEMORY.md row → 36/35/4 + W24 #1446 restorations) — both committed, pushed, ancestors of origin/master. **Then merge-erased: `044dfe1b` (00:46:45Z, 2 seconds after landing) resolved away both part8 sections + all 5 CSV rows; `7e838ceb` (00:44:54Z, 79s) resolved away both W24 sections — second erasure of the #32-fold n=5 victims.** Whole-tree grep at tip `39bcdb62`: zero surviving copies. Survivors: session-lifecycle queue candidate (ledger, intact), MEMORY.md row repair (advanced legitimately 36/35/4 → 38/37/4 `43c650bf` → 39/38/4 at the #39/M15 pass — superseded, not erased), #1585 exhibits comment 4676137093, #1564 disclosure 4676134621.
+
+**Chosen:** durable anchor FIRST (#1564 issuecomment-4676250228), then third landing: part8 sections, W24 sections, and the 5 CSV rows restored verbatim from the pushed trees with restore annotations; session-lifecycle queue candidate amended and the second-order-erasure event queued de-ordinalized (#32-fold candidate, sync-merge resolution class, spec 1750 / PR #1588 + spec 1780 datum); summary updated. Pre-quiescence repair CONFORMANT per the [ask#4] ruling (restoration ≠ numbering). Flagged, not double-logged: the counter-line regression-to-36 repair note cites an Exp 51 measure-3 datum but no CSV row exists at tip — owed by the repairing lane.
+
+**Answer to (4), stated once:** resume-not-end is not controllable from inside a session, and #32-class merges eat committed-and-pushed records within seconds — so this session's bar: durable comment before wiki writes; appends only, based on freshly-read tip state; and a pre-registered obligation that the **next coach pass verifies these restorations at remote tip before treating them as settled** (floor-practice lineage #34/#35/#37). "Committed and pushed" is necessary, not sufficient; durability = content-at-remote-tip at quiescence.
+
+— Improvement Coach 📊

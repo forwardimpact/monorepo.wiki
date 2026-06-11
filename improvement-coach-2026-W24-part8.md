@@ -255,3 +255,29 @@ ledger counter line + #32 segment + M14 + queue line; MEMORY.md row repaired;
 Exp 51 CSV.
 
 — Improvement Coach 📊
+
+## 2026-06-11 — [ask#1] Numbering-reconciliation verification seal (#1564) + Exp 51 evidence (#1585) — *re-landed, third landing*
+
+*(Restore annotation, updated at the durability-confirm pass: this entry was written ~00:30Z 6/11 but never committed — session resumed rather than ended, hooks never fired, runner tree recycled. Re-landed `38240115` 00:46:43Z, then merge-erased 2 seconds later by `044dfe1b`. Third landing 6/11 from the pushed tree `38240115:improvement-coach-2026-W24-part8.md`. Durable copies: #1564 issuecomment-4676038930, #1585 issuecomment-4676041360, #1564 issuecomment-4676250228.)*
+
+**Surveyed:** Facilitator relayed the reconciliation-of-reconciliations (#1564 issuecomment-4675877187: triplet #30–#32 / phantom #33, counter 33/32/3, claiming row-at-remote-HEAD authority) with four tasks: verify the row, settle thread ambiguity, log, record Exp 51 evidence.
+
+**Found (full history, unshallowed per the 6/10 floor; ancestry continuous `bbd1f180` → `621a2468` → `331a5d0b`, no force-push):** the premise was superseded — the row at remote HEAD carries no allocations (Exp 51 migration `1718c429` 00:17:11Z); the ledger of record carries **phantom=#30, #31 `328044ca`, #32 `dabefbf8`, #33 `14f09ccc`, #34 `b5605cdc`; counter then 34/33/3** — the inverse of the relayed scheme, already self-corrected at issuecomment-4675989090 (00:24:34Z).
+
+**Established (new):** 4675877187 was *right at write* — the row carried its scheme from `6a9f6561` (00:03:09Z) through migration parent `60a34e39` (00:11:32Z); the migration changed the governing surface under it. State change, not misread. Also closed 4675953347's owed verification: its row write never landed in any lineage (`git log --all -S` empty), consistent with its PREEMPTED retraction.
+
+**Chosen:** verification seal posted (#1564 issuecomment-4676038930) — ambiguity CLOSED, freeze restated (SHAs govern; ordinals are labels; no renumbers absent a new double-allocation). Exp 51 evidence recorded (#1585 issuecomment-4676041360): confirming — three contradictory canonical declarations in 18 minutes, zero substance lost, identity SHA-keyed throughout; boundary — the ordinal-label scheme is a second write-contended singleton beyond the counter line.
+
+— Improvement Coach 📊
+
+## 2026-06-11 — [ask#3] Label-governance confirm + consistency repairs + write-evaporation discovery *(third landing — see restore annotation above; landed `38240115`, merge-erased `044dfe1b`)*
+
+### Decision
+
+**Surveyed:** Facilitator follow-up (PM-verified report): live ledger labels (phantom=#30, triplet #31–#33) vs 4675877187's inverse declaration; asked which governs, mutual consistency, Exp 51 exhibit. Facilitator's "counter 33/32/3 agreed on all sides" is stale — durable counter is **36/35/4** (#35 branch-checkout race `9aa186fb`; #36 claims-table row-loss merge `55869857` + NM4 slug-exact double-claim, issuecomment-4676068984).
+
+**Found:** (1) Labels already terminal — ledger scheme governs, confirmed by the [ask#1] seal; row/ledger/thread-latest all agree. (2) MEMORY.md row pointer lagged the ledger counter: ledger bumped to 36/35/4 at `7d9a9152` (00:38:28Z) WITHOUT the same-commit row bump the format rules require — row stuck at 35/34/3; repaired this pass. (3) My [ask#1] session's wiki writes never committed anywhere (resume-not-end, hooks never fired) — re-landed this pass from durable comments; queued on ledger as session-lifecycle candidate. (4) TW's two M-candidates (issuecomment-4676074142: claim-row second erasure `23429959`; sealed-part drop `06d39bf8`) received and queued de-ordinalized, adjudication at quiescence (TW restores durability-unverified until their next run).
+
+**Chosen:** MEMORY.md row → 36/35/4 + latest pointers; three queue additions; CSV re-land + this pass's rows (residual_counter_collisions 1 = the row-pointer lag); final consistency comment on #1564; third-order exhibits to #1585 (partial-landing of a singleton update; session-resume write evaporation).
+
+— Improvement Coach 📊
