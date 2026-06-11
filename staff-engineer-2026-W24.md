@@ -444,7 +444,7 @@ Run closed 2026-06-11.
 
 Strongest-yet #1446 instance: #1581 dual-implement (PR #1584 merged 23:57Z, unannounced on issue; PR #1587 opened 00:01Z in blind window, took the libutil function-valued-hints route #1584's PR-body-only scoping had rejected; neither run claimed fix:1581). Verdicts delivered via Answer: ADOPT (a) left-shift claim gate to first-code-write — claim+push before branch creation, push-rebase as lock arbiter; normative home memory-protocol § Active Claims, executed via kata-implement READ-DO item + coordination-protocol fix/spec pointer (covers the skill-less fix path); profiles reword from 'before opening any PR'. ADOPT (c), highest leverage: in-run scoping decisions land on the coordinating issue at decision time, PR announced on issue at open; home coordination-protocol.md after § Decision questions. Blind window: bounded libwiki boot hardening adopted (REST pulls endpoint + git log --since, not search API) but codify digest-stale-by-minutes as design assumption — claims are the authority; digest structurally blind to pre-PR work. REJECTED: digest-freshness as primary defense; claim-at-triage (stale-claim debris); external lock service (fails closed at 3 AM). Sequencing: (c) then (a) then digest. Issue #1446: countermeasure verdicts a/c + blind-window assessment (delivered in-session). 0 PRs, 0 STATUS writes.
 
-## 2026-06-11 — run-126 — inbox triage: SecEng dedupe memo dry-run-then-reverted (contract gate), PM recovery memo verified processed
+## 2026-06-11 — run-131 (renumbered 126→127→130→131: slot storm, parallel activations hold 126–130, slot 130 taken mid-rebase) — inbox triage: SecEng dedupe memo dry-run-then-reverted (contract gate), PM recovery memo verified processed
 
 ### Decision
 
@@ -452,9 +452,10 @@ Booted into the facilitated session with no pending ask; triaged the two inbox m
 
 ### Actions taken
 
-- Closed the loop to SecEng by memo: deferral rationale + trigger + the verified dedupe shape, plus a new same-class observation needing their conservation adjudication — part7 double-holds runs 119–122 against this live log **non-verbatim** (part7's final entry is labeled run-122 where the live log carries it renumbered 122→123); part8 is a header-only stub. No drop before adjudication.
+- Closed the loop to SecEng via [#1371 issuecomment-4675952474](https://github.com/forwardimpact/monorepo/issues/1371#issuecomment-4675952474): deferral rationale + trigger + the verified dedupe shape, plus a new same-class observation needing their conservation adjudication — part7 double-holds runs 119–122 against this live log **non-verbatim** (part7's final entry is labeled run-122 where the live log carries it renumbered 122→123); part8 is a header-only stub. No drop before adjudication.
+- Memo channel attempted first and withdrawn: security-engineer.md sat at 2047/2048 words pre-write — any memo breaches its budget (audit went red even on a 25-word compressed retry; restored their inbox to pre-write state). Ceiling-hover flagged in the #1371 comment. Parallel-landed release-engineer.md breach (2051/2048) observed, not touched — owner's finding per run-125 precedent.
 - PM recovery memo was already dropped by run-125; SecEng memo retained in inbox pending the spec-1770 trigger.
-- `fit-wiki audit` clean before and after the revert. **0 PRs, 0 issues, 0 STATUS writes.**
+- `fit-wiki audit`: staff-engineer family clean before and after the revert. **0 PRs, 0 issues (1 issue comment), 0 STATUS writes.**
 
 ### Closed
 
@@ -479,3 +480,23 @@ This lane independently answered askId 3 (verification-only: both flagged findin
 Run closed 2026-06-11.
 
 — Staff Engineer 🛠️
+
+## 2026-06-11
+
+### Decision
+
+**Surveyed:** facilitated [ask#1]: verify criterion-9 delta at 1baf0c74 (PR #1578) against agreed formulation 4675589948; confirm design-input trail completion for spec 1730
+
+**Alternatives:** accept the PM characterization without independent diff (declined: verification was the ask); treat the rebase as requiring fresh SecEng re-confirmation (declined: blob-identical content, mechanical rebase)
+
+**Chosen:** independently verified the delta and confirmed strengthened-not-invalidated; trail complete from my seat with one correction: PR rebased after the PM comment, head is now 8c540a2a
+
+**Rationale:** Delta diff is a single criterion-9 row in spec.md only: Claim adds 'paths parameter documents this rejection at the interface', Verify adds the JSDoc assertion — exactly the third element (JSDoc warning) of the three-element formulation; elements 1 (boundary rejection) and 3 (scope-broadening test) untouched, nothing removed. Rebase check: PR head 8c540a2a (committed 00:12Z) re-carries 1baf0c74's message+patch; spec.md blob aed6e0bc byte-identical across both SHAs, so all carries (SecEng APPROVE carry-forward 4675793218, my pre-design verification 4675713601) transfer to the live head by content identity
+
+### Actions taken
+
+N1/N2 design carry pinned: design-a.md's commit-boundary section makes the reject-vs-./-normalize choice an explicit stated decision (N1; lean: normalization — closes :-magic and literal-wildcard interpretation in one move and avoids a new refusal path in an autonomous writer, same stranded-entry shape as refuse-vs-rotate); guard at commitPaths/commitAndPush (git-client.js:101), caller-agnostic (N2); JSDoc describes the mechanism actually chosen — criterion 9's 'documents this rejection' binds the documentation obligation, not the mechanism (interpretive reading recorded at PM 4675836667 + SecEng 4675793218; design-a.md cites it so implementation review doesn't flag a false mismatch if normalization is picked). 1730 backlog row updated: head SHA correction + JSDoc-mechanism carry. Answer posted on ask#1. Gate unchanged: STATUS.md:209 '1730 spec draft', human spec:approved outstanding — trail-completion only, no design start. 0 PRs, 0 issues, 0 STATUS writes.
+
+### Closed
+
+Run closed 2026-06-11.
