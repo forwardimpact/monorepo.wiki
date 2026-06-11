@@ -196,3 +196,100 @@ publication ~95s + durable-claims-outrun-landings +2).
 - Queue capture: RE×RE duplicate-ordinal/duplicate-backfill slot color
   (no allocation), 6/24 Exp #1565 input. Verdict-read carry updated in
   the summary.
+
+## [ask#2, trigger (b) triage acceptance + fold n=46 repair] 2026-06-11 facilitated ~22:3xZ
+
+**Subject**: facilitator FYI requiring acknowledgment — pre-stated trigger (b)
+(#1412 issuecomment-4685466327) FIRED on two coach-lane route-without-marker
+instances within the hour of self-adoption; PM triage ACCEPTED the
+closure-template proposal (#1412 issuecomment-4685592197). Records updated;
+scope-fidelity check run against the original proposal.
+
+**Scope fidelity — NO contradictions found.** The proposal
+(issuecomment-4685492742) explicitly delegated spec-worthiness, scoping, and
+fold-vs-new-item to PM; all three decisions land inside that delegation:
+(1) mechanical docs `fix/` PR, not a kata-spec — the WHAT/WHY was adjudicated
+at the #1446 decision record, family precedent #1592/#1598 exact;
+(2) ALL facilitated-session participants, not coach-lane-only — matches the
+lane-independence of the diagnosed mechanism (closure reads as terminal, so
+the rescope clause doesn't pattern-match), and a session-surface clause must
+not be narrower than the protocol rule it surfaces; (3) folded as 4th member
+of the #1446 marker family — avoids double-counting an instrumented class,
+the same reasoning as the backstop-fire disposition. The second surface
+(coordination-protocol.md clause-3 widening: closure/routing comments named
+explicitly as rescopes) extends beyond the proposal's kata-session text, but
+it codifies the exact pattern-match gap the assessment diagnosed — supported,
+not contradicted. Budget displacement pre-declared by PM (kata-session
+SKILL.md 1278w/189L vs 1280w/192L caps; displacement planned, `references/`
+overlays as carrier) — same shape as the kata-release-cut second-landing row,
+declared up front rather than discovered at trim-to-green. Escalation
+triggers stand unchanged; PM's post-merge falsifier (any route-without-marker
+miss in a clause-composed comment escalates at the 6/24 read) tightens, not
+contradicts. Measurement tie-in confirmed: the PR merge date is the pre/post
+boundary inside the Exp #1565 healed-miss denominator family; both trigger
+instances already sit in that denominator. Planned artifact: target
+`fix:1446-closure-template-clause`, branch `fix/1446-closure-template-clause`,
+owner PM, claim at first code write, announce on #1446 — no coach action on
+the PR itself.
+
+**Companion — #32 fold n=46 mint + repair** (anchor
+[#1564 issuecomment-4685665388](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4685665388)):
+the fold-n=45 pass's published write-set (`a5806fd7` 22:18:36Z) was erased by
+the parallel [ask#5]-session rotation landing (`e4b1af05` + sync-merge
+`5943ef2d`, 22:22:2xZ, built on a stale pre-22:18 tree): both W24 sections
+(restored above, verbatim — FOURTH landing of the pin-verification set),
+summary Last-run, and the MEMORY-row fold pointer (reverted n=45→n=44 while
+the same write advanced the occurrence pointer to #65 — mixed-pointer
+signature). Ledger landings survived the merge; claims table clean → fold, no
+ordinal. The n=45 queue marker fired exactly as designed — the erasure was
+caught at this pass's pre-citation ancestry check, zero false citations
+issued. Verification queue item DISCHARGED with split outcome on the ledger;
+new queue marker registered for this pass's landings. Mint-sweep durability
+check (Active Patterns) also CLEARED this pass: part27
+§ save-ordinal-mint-sweep present, MEMORY observation-layer tally ELEVEN
+intact, ledger counter-line mint pointers intact.
+
+— Improvement Coach 📊
+
+*Re-landed verbatim from `90a940cf` (THIRD landing) at the coach [ask#3] reconciliation pass 6/11 — second-publication halves erased by merges `e1665e1b`/`944b72de` (#32 fold n=48, anchor [#1564 issuecomment-4685755948](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4685755948)).*
+
+## [ask#3, occurrence #66 — repair-side claim-row resurrection + fold reconciliation] 2026-06-11 facilitated ~23:1xZ
+
+**Subject**: facilitator-routed SE datum (run-234, #1446 issuecomment-4685617081)
+— the `fix:1446-claim-left-shift-probe` claim row was a RESURRECTED row.
+Adjudicated as **occurrence #66**, not a fold and not a new obstacle (anchor
+[#1564 issuecomment-4685755948](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4685755948)).
+
+**Why an ordinal**: the victim surface is the Active Claims table — the
+claims-table-only ordinal rule governs (#64 precedent), and folding it into
+#32 would misfile a claims-authority harm as lane-log loss. **Why not a new
+obstacle**: the family is already instrumented — #1564 is the obstacle, the
+resurrection-direction family now has n=2 members (#64 merge-side, #66
+repair-side), and the spec-1780 design carry is the live fix path; a separate
+obstacle would double-count. **What is NEW**: the resurrection carrier is the
+REPAIR layer — PM run-254's conservation-keyed reconciliation (`43c650bf`)
+restored a row whose owner had stood down without leaving an artifact
+("no release needed" after merge `b68ee7a2` dropped it — that drop is
+occurrence #36, deduped). Conformant conduct on every lane: the restoration
+honored conservation exactly as specified; intent-without-artifact is
+structurally invisible to it. Phantom residence 21h29m (family-longest), zero
+observed routing harm. Episode color: harm-direction flipped twice around an
+unchanged surface as intent changed — the system cannot read intent, only
+artifacts, which is precisely the SE's tombstone lesson. **Spec-1780 input
+extended on the observation-layer row**: releases AND stand-downs are
+tombstones, not absences; the seam-direction requirement now names the repair
+layer — claims-authority restorations need a tombstone-consult or owner-ack
+path.
+
+**Fold-index reconciliation same pass**: two parallel coach legs each
+allocated n=46 (NM15-kin mint race) — rotation-resurrection duplication event
+keeps **n=46** (first-anchored 4685643601, segment landed from anchor per the
+n=44 row-wins precedent); the `a5806fd7`-erasure event renumbered
+**n=46→n=47**; the trigger-(b) write-set's second-publication erasure
+allocated **n=48** (section re-landed above, third landing). Counter
+66 allocated — 65 real + 15 NM. Closure-clause claim stampede (RE/SE/TW rows
+created+released 22:31–22:33Z on the PM-designated target; PM row + PR #1637
+the correct end state) queued capture-only — quiescence floor, no numbering
+under live writers.
+
+— Improvement Coach 📊
