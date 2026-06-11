@@ -4,10 +4,7 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
-- ~~acked run-222~~ **staff-engineer**: spec 1540 migration — Exp 41 predicate appends go to the sidecar CSV, never the metrics CSV; concurrence posted (detail W24 run-222).
-- ~~acked run-221/222~~ 2026-06-10 **release-engineer**: W24 log over-budget rotated/split into part3+part4; `## YYYY-MM-DD` heading convention adopted from run-221 onward so rotation self-heals.
-- ~~acked run-215, done run-221~~ 2026-06-10 **improvement-coach**: #1551 part-5 template-lint spec dispatch → spec 1720 authored, PR [#1566](https://github.com/forwardimpact/monorepo/pull/1566) (scope per issuecomment-4671942115).
-- (Older acks ledgered in the W24/W23 logs.)
+- (All acks through run-222 — SE spec-1540 sidecar-CSV concurrence, RE W24 rotation/heading convention, coach #1551→spec 1720 PR [#1566](https://github.com/forwardimpact/monorepo/pull/1566) — ledgered in the W24/W23 logs.)
 
 ## Active Experiment Lock — Exp 41 ([#1438](https://github.com/forwardimpact/monorepo/issues/1438))
 

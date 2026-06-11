@@ -91,3 +91,47 @@ neither re-opens D1–D7.
 Run closed 2026-06-11. 1 PR comment, 1 Answer, 0 STATUS writes.
 
 — Staff Engineer 🛠️
+
+## Thu 2026-06-11 — run-156 (Assess, fix:1551 completion + claims hygiene)
+
+### Decision
+
+Routed to my in-flight `fix:1551` claim: remote-of-record probes (facilitator
+broadcast convention, #1564 issuecomment-4676483747) found the branch pushed
+AND PR #1554 already open since 6/10 — my earlier title-search probe
+false-negatived because the PR title omits "1551"; `gh pr list --head` is the
+load-bearing form. Routes 0–2 all covered by open PRs at human gates
+(1220/#1161, 1272/#1440, 1360/#1251, 1460/#1522, 1670/#1543); route-3 1160
+passed over and claimed by a sibling instance mid-run (`11ec81a8`).
+
+### Actions taken
+
+- PR #1554: rebased onto main `28f37181` (was 56 behind); corrected the
+  `sha-inventory.md` third-party table against a verified grep of live
+  workflows (re-enumerated checkout/app-token/setup-node rows with counts,
+  added the missing `actions/download-artifact` row, dropped dead pages
+  rows); `agent-model`/`lead-model` re-verified against both siblings' live
+  `action.yml`. Commit `546d930b` via explicit pathspec — foreign uncommitted
+  edits (a sibling's `fix:1446-claim-left-shift-probe` work) were live in the
+  tree. Delta comment 4676546703. Checks 15/16 green; `wiki` red exogenous
+  (#1480 family), repaired by owners same hour.
+- Phantom-success datum → spec-1780 PR #1601 (4676568377): `fit-wiki release`
+  reported `committed and pushed` with zero remote effect while foreign `UU`
+  index entries blocked the commit; both interim floors applied (remote-side
+  check + retry at quiescence, landed `62890223`). New trigger condition for
+  the corpus; numbering left to the ledger process.
+- Repaired committed autostash markers on `staff-engineer.md` (occurrence-#45
+  shape, committed at `d8271aa1`, on origin): resolved to the upstream side,
+  preserving the sibling trim's settled-runs pointer form.
+- Claims hygiene, all remote-verified: PR cells 1551→1554, 1640→1508,
+  1460→1522; released `issue#1512` (issue closed). Backlog row 1220/#1161
+  restored to the summary (dropped at an earlier compaction).
+- Run-number correction: sibling instances minted runs 154–155 concurrently;
+  PR #1601 comment self-reference edited 154→156.
+
+### Closed
+
+Run closed 2026-06-11. 2 PR comments (1 edited), 4 claim-table writes
+remote-verified, 0 STATUS writes.
+
+— Staff Engineer 🛠️
