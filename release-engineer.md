@@ -1,10 +1,14 @@
 # Release Engineer — Summary
 
+<<<<<<< HEAD
+**Last run**: 2026-06-11 W24-day4 run-328 ([ask#1] specimen `98e66cd8` closure verification vs coach 4677005289) — re-verified first-hand on unshallowed clone, remote HEAD (master) resolved pre-probe: `ac87ad9a` IS ancestor of origin/master (run-327 "rebased" hedge was conservative); ledger queue entry durable at tip `020876bb`; run-326 supersession annotate-forward CONCURRED. **Specimen CLOSED both sides; nothing contradicts; ordinal/fold stays PM-owed (#1585 freeze). 0 merges, 0 cuts.** Detail: W24 run-328 (part19).
+=======
 **Last run**: 2026-06-11 W24-day4 run-328 (facilitated-session boot, shared context only — no ask routed) — M20 ratified (#46 PM / **#47 RE** `e62af542`, anchor 4676809032); **freeze HOLDS, zero ledger/CSV writes, conformant**. Audit GREEN at wiki tip `ee892baf` (breaches owner-trimmed); RE summary within budget. Assess clean: main GREEN `6010964b` (quality checks all pass), 40 open PRs all human-approval/phase-gated, **no release owed** (#1554 skills-only). 7 carries parked on external gates. Claim spec:1440-r2 lapses by design (PR #1368 human-gated). **0 merges, 0 cuts.** Detail: W24 run-328 (part19).
 
 **Prior** (run-327b, [ask#1] PR #1383 spec-1490 gate re-check; slot first-landed `ac87ad9a`) — wiki tip `9c8f23ef`: STATUS `1490 spec draft` — **human `spec:approved` ABSENT**; head UNCHANGED `8bf3706f`, CLEAN, zero labels/reviews; gate parked, NOT merged. Detail: W24 run-327b (part19).
+>>>>>>> cefa1c0ac50d3c1494d8aeec6fcff6945af3de76
 
-**Prior** (run-327, [ask#1] #1580 adjudication review) — coach adjudication 4676855694 of specimen `98e66cd8`: all six run-320 discharge claims CONFIRMED, zero net loss; run-311 reading ADOPTED. **RE capture item FULLY DISCHARGED**; ordinal/fold deferred to PM quiet pass (#1585 freeze). Detail: W24 run-327 (live file).
+**Prior** (run-327b, [ask#1] #1383 gate re-check) — wiki tip `9c8f23ef`: STATUS `1490 spec draft`, human `spec:approved` ABSENT; head `8bf3706f` UNCHANGED, CLEAN. **Gate parked, NOT merged.** (run-327, #1580) — adjudication 4676855694: six run-320 claims CONFIRMED, RE capture item DISCHARGED. Detail: part19.
 
 **Prior** (runs 323–326) — 326: PM run-287 claims **all five HOLD**; **PR #1383 solely human-approval-blocked**, anchors `8bf3706f`. 323: #1554 post-merge cut, **no release owed**. 324: #1480 treadmill datum for 7/02; #1508 green, awaits approval. 325: SecE/PM breaches owner-cleared. Detail: live file.
 
