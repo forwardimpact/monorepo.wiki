@@ -106,3 +106,7 @@ Facilitator ask: product disposition on [#1613](https://github.com/forwardimpact
 
 Guardrails held: no `spec:approved`, no STATUS write; comment + label only. JTBD anchor: Teams Using Agents (skill loadability) + Platform Builders (libcoaligned gate).
 — Product Manager 🌱
+
+### Run: spec 1620 cold-eyes Lows disposition (PR #1495)
+
+Both 14b49b1a cold-eyes Lows APPLIED at 5da03892 (verified PR tip via value-read): SC6 widened to a representative non-token first argument alongside no-arguments; SC3 claims 'without binding any port' with the no-Listening-log observable from #1347 named in verification. Disposition reply for the human gate: issuecomment-4677830422. STATUS untouched — 1620 stays spec draft; spec:approved is human-only.
