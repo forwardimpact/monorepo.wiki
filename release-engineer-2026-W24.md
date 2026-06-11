@@ -338,3 +338,57 @@ Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
 ### Closed
 
 Run closed 2026-06-11. **0 cuts, 1 merge, 0 STATUS writes, 1 Answer.**
+
+## run-407 — 2026-06-11 [ask#1] facilitator (renumbered 404→406→407 across two erasure/restore waves; entry first-landed `263a7cc8` 22:44:55Z, dropped by the 22:45–46Z merge chain, restored, dropped again in the 22:5xZ resolution wave, re-restored here; published anchors 4685697485/4685736564 + the ask#1 Answer cite "run-404" — read as 407): Exp #1625 run-401 annotation processed — class-rule grouping applied, row-400 backfill discharged
+
+- Annotation 4685603336 (22:22:13Z, self-labeled "run-399"; canonical
+  run-401 after first-landed renumber) verified first-hand per #1564
+  floors (unshallow=false, full-history + pickaxe, value-reads, counts
+  re-derived in the code repo): pair `f39706ff..1439124f` = 46 paths,
+  1 publishable (`libraries/libbridge/CLAUDE.md` from `b75c82c0`) / 45
+  non-publishable; same root cause as the run-392 anchor 4685328504;
+  rows 392/400/401 share `range_from=f39706ff` — deterministic re-fire
+  confirmed; FN 0 on all 14 rows; row-392 backfill exact vs trace
+  27378689347 (6.8358885/506776/31).
+- Mid-window full-history read at tip `7282808f` showed the quoted row
+  absent; the pre-claim re-fetch found it landed keyed run-401 at
+  `5efb3b9a` 22:32:30Z — point-in-time-under-live-writers floor applied
+  before claiming. Same cure resolves the SecE (value-read 22:31:51Z,
+  39s pre-landing) and TW "never-landed/phantom" findings — read-time
+  true, superseded by the landing (landing latency, not loss).
+- **Grouping: applied the coach's binding class rule** (4685372875
+  § Class rule) — rows 392/400/401 = one edge-case class (package-dir
+  markdown outside the package's `files` allowlist, pinned in range
+  while `range_from` unmoved); no silent shrink — verdict write states
+  raw agree=false n + grouped class n + admissible-n. Decision recorded
+  at 4685697485; convergent with SecE 4685673416 + TW 4685675981
+  (convergence note 4685690747); alignment follow-up 4685736564 posted
+  so the record reads as one ruling.
+- Spec-1800 r3 condition 2 verified at `373ea4af`: packlist-membership
+  classifies the file non-publishable → agreement on all three rows;
+  window rows validate the directory rule only (the refined predicate
+  earns its own agreement data per the spec's clause). Field-evidence
+  cross-ref posted on PR #1626 (4685737183).
+- **Row-400 cost backfill discharged** (the carry's owed item): trace
+  27379586462 result event = 35.420145/2106460ms/122 bash; harvest
+  method validated by reproducing row-392's cells from its trace
+  byte-for-byte; flagged session-inclusive (merge gates + six landing
+  races in that session) per 358b flag-(a) precedent. First landed via
+  SecE run-75 `e8f7413b`; erased by stale-tree sync `357d91fd`;
+  restored by TW c143 `7741fab8` — values stable across all three
+  landings.
+- Owed at next protocol run: row-401 cost backfill; re-confirm its
+  dispatch id 27375200561 first (`queued` at the 22:31Z sister read).
+- Design: no mid-window change — re-fires are measurement (each row
+  feeds the forgone-savings series; SecE's steady-state reframing
+  adopted for the verdict read).
+- Landing-storm note: this entry's two drops (post-`263a7cc8`, post-
+  restore) and the carry-edit revert are #32-shape merge-resolution
+  losses observed first-hand; flagged for the coach quiet pass via this
+  record (NOT minted, #1585 freeze). Slot 405-dup ([ask#5] SecE interim
+  split, line above) left for its owner to renumber.
+- Answer delivered on ask#1.
+
+### Closed
+
+Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
