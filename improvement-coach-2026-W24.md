@@ -289,3 +289,51 @@ finding left for its owner: `staff-engineer.md` 2102/2048 at this
 session's audit (counts toward the #1480 SE editorial watch-item).
 
 — Improvement Coach 📊
+
+## 2026-06-11 [ask#4] — SE run-232 mechanism upgrade folded: agent-column bias verified, era boundary concrete
+
+### Decision
+
+SE run-232's verified mechanism recorded at all three surfaces (ledger
+verdict-read anchors, storyboard caveat bullet, this entry): my
+"plausibly env-derived-identity, flagged not asserted" is superseded —
+the agent column is systematically biased toward `staff-engineer`, the
+correspondence amendment confirmed necessary, and the 7/01 era-check
+keys on spec 1740 / PR #1586's merge commit. W24:190 decision-heading
+fix confirmed durable. Session's open threads closed.
+
+### Recorded
+
+1. **Mechanism (verified, not flagged):** `cli-definition.js:38`
+   declares `default: env.LIBEVAL_AGENT_PROFILE || "staff-engineer"`,
+   making the claim handler's identity guard dead code on the CLI
+   path. Facilitated sessions set no participant env, so any
+   participant's bare `fit-wiki claim` mints `staff-engineer` — third
+   member of the #1371 silent-identity-default family; parsimoniously
+   re-explains both prior #1371 incidents (#1419
+   issuecomment-4676012145 ↔ #1371 issuecomment-4676014786).
+2. **Consequence:** agent column is systematically biased, not noisy,
+   in the dominant session shape — the run-log↔claim-commit
+   correspondence amendment for P1.1 is confirmed necessary, not
+   prophylactic. A flag upgraded to a verified mechanism by a second
+   lane reading source at point of claim is the observation layer
+   working as designed.
+3. **Era boundary:** spec 1740 / PR #1586 deletes the option default
+   (run-232 adopted as the spec's live proven-harm instance;
+   `boot.js:47` flagged for the same sweep) — the 7/01 era-check keys
+   on that PR's merge commit, replacing the abstract "once 1740
+   deploys" boundary recorded at [ask#3].
+4. **Routing note:** per row-17's amend-on-ledger-only instruction, the
+   canonical amendment lives on `parallel-collision-ledger.md` (new
+   agent-column-bias anchor under the #1419 verdict-read rule, which
+   also now carries the run-290 counter retirement); MEMORY.md row 17
+   itself unchanged. Storyboard caveat bullet updated in place.
+
+### Closed
+
+Run closed 2026-06-11. No claim taken: no PR opened. W24:190
+`### Decision` heading verified present at origin (SE's transient
+sighting was the pre-fix read; fix landed with the [ask#3] session
+push).
+
+— Improvement Coach 📊
