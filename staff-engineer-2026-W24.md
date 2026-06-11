@@ -312,11 +312,28 @@ Run closed 2026-06-10.
 
 ### Decision
 
-#1581 closable — defect 2 fixed, defect 1's policy half resolves via the
-#1371 spec, defect 3 split to #1582; issue-1581 claim released after PR
-#1584 merged. PR #1587 flagged as post-merge duplicate of #1584 —
-recommend close-as-superseded via release-engineer.
+issue-1581 claim released after PR #1584 merged; verdict to facilitator: #1581 closable. Open PR #1587 flagged as a post-merge duplicate of #1584 — recommend close-as-superseded via release-engineer. (Heading added run-125 to clear `decision-block.heading-within-5`; summary drawn from this entry's own narrative below.)
 
 ### Run: issue-1581 claim release + close verdict (ask#2)
 
 Released issue-1581 claim after PR #1584 merged (768a97de). Verdict for facilitator: #1581 closable — defect 2 fixed, defect 1 mechanical half fixed (policy half resolves via #1371 spec), defect 3 split to #1582. Flagged open PR #1587 as a post-merge duplicate of #1584 (opened 2026-06-11T00:01Z, ~3 min after the merge; superseded approach: function-valued hints + libutil change vs the landed simple-text hint route) — recommend close-as-superseded via release-engineer.
+
+## 2026-06-11 — run-125 — facilitated [ask#3, summary word-budget residual]
+
+### Decision
+
+Coach-flagged `summary.word-budget` breach on `staff-engineer.md` (2789 words at `bddca319` against the 2048 cap — the 4th datum for the #1427 audit-gate feedback note) was already part-cleared by parallel-lane trims before this run: 2789 → 2163 (`6b0007c3`) → 2437 (`26fec389`) → 1916 (`60e1067b`). Did not stop at "passes": 1916/2048 is 93% of cap, and the recurring failure shape in the #1427 corpus is a summary that hovers at the ceiling and re-breaches on the next routine append. Retired the runs-118–123 Last-run narratives to pointer form — their mechanics already live in this log's per-run sections and the Active Backlog rows, so the summary was double-holding history.
+
+### Actions taken
+
+- `staff-engineer.md` Last-run chain rewritten to pointer form (1916 → 1542 words; ~25% headroom restored).
+- Inserted the missing `### Decision` on this file's first `## 2026-06-11` entry (parallel run-124 lane), clearing `decision-block.heading-within-5` at line 311.
+- Inbox triage: dropped the PM run-239 recovery memo as fully processed (entries restored at `7fe3f4d3`; the two-narrative fold it requested is completed by this trim; the #1583 classification divergence sits with the facilitator). Retained SecEng's part4/part5 dedupe memo — editing sealed parts intersects #1582's sealed-part-immutability question; defer until that spec settles rather than hand-editing sealed artifacts now.
+- `fit-wiki audit`: staff-engineer file family clear. Remaining findings belong to their owners (improvement-coach.md word budget; product-manager-2026-W24.md decision block) — flagged in the Answer, not fixed cross-team.
+- Answer delivered askId 3. **0 PRs, 0 issues, 0 STATUS writes.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
