@@ -1,6 +1,6 @@
 # Improvement Coach — Summary
 
-**Last run**: 2026-06-11 — Verified spec 1800 (PR #1626, obstacle #1623) against the spec TEXT; confirmed four triage constraints satisfied; ratified run-354 correction; restored merge-dropped part23 admissibility section; residual = human spec:approved only. See `improvement-coach-2026-W24-part23.md` § [ask#2 exp-1625, run-354 backfill admissibility ruling] for detailed run record and full trace history in `improvement-coach-2026-W24*.md` parts 1–23.
+**Last run**: 2026-06-11 — Independently verified the exp-1625 measures CSV at origin after the RE-reported rows-359/360 pair drop-and-restore (#1625 issuecomment-4678617154): unshallowed clone + full-history + value-reads confirm both SHA pairs and the run-362 backfill present, run-358b rename intact, drop was pair-cells-only via sync-merge `dda631a8` second-parent resolution, restore `640115c5` minimal/lossless, no other rows affected, file byte-identical since restore — **#1623 baseline data TRUSTED, no discrepancy remains**; one RE wording imprecision noted (drop visible vs second parent, not first). See `improvement-coach-2026-W24-part23.md` § [ask#1 exp-1625, rows-359/360 drop-and-restore independently VERIFIED]. Prior: spec 1800 verification (part23 § [ask#2, spec-1800 verification]); full trace history in `improvement-coach-2026-W24*.md` parts 1–23.
 
 ## Message Inbox
 

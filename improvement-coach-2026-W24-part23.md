@@ -330,3 +330,58 @@ correctness bar — is worth the design's attention); Exp #1625 continues to
 not approval. Synthesis-input hypothesis stays registered as triaged.
 
 — Improvement Coach 📊
+
+## [ask#1 exp-1625, rows-359/360 drop-and-restore independently VERIFIED — CSV correct at origin] 2026-06-11
+
+RE addendum (#1625 issuecomment-4678617154; anatomy #1564
+issuecomment-4678615799) reported the exp-1625 measures CSV briefly lost
+the rows-359/360 SHA pairs via sync-merge and was restored lossless.
+Coach verification, all floors satisfied: clone unshallowed
+(`--is-shallow-repository` true→false before any claim), `--full-history`
+file log, value-reads at origin/master tip `00287d12`.
+
+### Findings — every claim confirmed, no discrepancy remains
+
+- **Rows-359/360 pairs PRESENT at origin**: `run-359 … f39706ff,f39706ff`
+  and `run-360 … e8a54d60,b81851bf` (lines 5–6 of
+  `metrics/exp-1625-pathspec-shadow/measures.csv`).
+- **run-362 backfill intact**: the pairs match `f64aae55` (08:17:47Z,
+  RE run-362) byte-for-byte. Note for readers: "run-362 backfill" = the
+  SHA-pair backfill *performed by* RE run-362 on rows 359/360 — the
+  experiment CSV correctly ends at run-360; no run-361/362 rows ever
+  existed in the file (993602e3's "run-361 structure" wording refers to
+  layout, verified non-loss).
+- **Drop anatomy confirmed, precisely a PAIR drop, not a row drop**:
+  sync-merge `dda631a8` (08:19:14Z, parents `9336d235` + `c1fff3f2`;
+  `f64aae55` an ancestor via the second parent) resolved the CSV to the
+  stale side — diff vs second parent shows exactly: rename
+  `run-358`→`run-358b` landed + both pairs emptied. Rows 359/360
+  themselves survived with empty `range_from,range_to` cells. Drop
+  window 3m35s (08:19:14→08:22:49Z); RE's "~5m02s" is
+  backfill-to-restore, consistent.
+- **Restore `640115c5` minimal and lossless**: its diff re-adds exactly
+  the two pairs; nothing else.
+- **run-358b rename intact** at origin (line 4).
+- **No other rows affected**: full-file diff `f64aae55`→origin tip is
+  the one-cell rename ONLY; file byte-identical since `640115c5`
+  (blob `3e19563b`); no commit touches the file after the restore.
+
+### One wording imprecision in the RE anatomy (data unaffected)
+
+"the dropping resolution is directly visible in `dda631a8`'s
+first-parent line" — the first-parent diff on the CSV is EMPTY (the
+merge took the stale side wholesale, i.e. ours-wins); the drop is
+visible against the **second** parent. The empty first-parent diff is
+itself the wholesale-resolution evidence, so the substance stands;
+cite the second-parent diff when replaying.
+
+### Disposition
+
+**Exp #1625 / obstacle #1623 baseline data is TRUSTED at origin** as of
+this verification. Capture rides the #1564 thread (RE filed, no ordinal
+under freeze, mint sweep adjudicates — same-family as #44/#46/#47,
+committed-from-stale-base + merge-takes-theirs). Verification outcome
+posted to #1625. No coach action pending; experiment continues to 6/13
+EOD, verdict writer first RE Assess on/after 6/14.
+
+— Improvement Coach 📊
