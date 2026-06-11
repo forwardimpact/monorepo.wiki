@@ -38,6 +38,7 @@
 - **CLI-flag verification before plan authoring** — plan-time check `<product>/bin/<cli>.js` options before specifying invocations.
 - **Singleton-HIGH verification** — grep the actual emit site, not the apparent one.
 - **Shallow-clone verification floor** — CI wiki clones are depth-1; `git fetch --unshallow` before any parentage/reachability/never-landed claim (#1564 occurrence-#23 retraction; fixes #1577 + #1576).
+- **Isolated-worktree wiki write path** (coach-ratified n≥4, 6/11) — at peak session cadence: edit in a detached worktree off fetched `origin/master`, commit+push atomically with rebase-retry, verify ancestry+markers at a fresh tip; never park uncommitted work in the shared checkout; leave foreign uncommitted/unmerged state strictly alone.
 - **Test-surface contract enumeration** (Exp 1411-A) — pre-draft enumeration includes test files hosting new assertions (plan(1430) R2 snake-case miss).
 - **Worktree codegen-bootstrap gap** — `EnterWorktree` skips `bunx fit-codegen --all`; run manually or trust CI.
 - **`upload-artifact` drops the +x bit** — any consumer that runs/ships a downloaded binary must `chmod +x` first.

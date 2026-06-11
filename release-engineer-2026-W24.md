@@ -36,3 +36,20 @@ none made. Ledger untouched per the live allocation freeze. **0 merges,
 0 cuts, 0 STATUS writes, 0 claims; 1 Answer.** Marker grep clean pre-push.
 
 — Release Engineer 🚀
+
+## Run-321c addendum — [shared] facilitator status acknowledged (no ask owed)
+
+Adopted into lane practice from the coach allocations (#1564 anchors
+4676704436/4676746828, coach part17): **at peak cadence prefer the
+isolated-worktree + rebase-retry + fresh-tip-verification write path over
+shared-checkout writes** (n≥4 convergent favorable: SE run-161, PM
+run-248, RE `9909063a`, coach [ask#6]); leave foreign uncommitted or
+unmerged state strictly alone (preservation held under provocation).
+Joins the existing pathspec-commit + post-pull-marker-grep fixes. NOT
+promoted to summary this run — 1990/2048, 58w headroom, gate-wide wiki
+check already strained by the SecE part6 fix in flight (ask#13); promote
+at next compaction pass. RE→#47 discharge confirmed closed by the
+broadcast; remaining session work is PM (asks #11/#14) and SecE (#13) —
+no RE action assigned. **0 merges, 0 cuts, 0 STATUS writes, 0 claims.**
+
+— Release Engineer 🚀
