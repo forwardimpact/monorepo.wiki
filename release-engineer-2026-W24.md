@@ -186,3 +186,54 @@ pre-checks N/A. **0 merges, 0 cuts, 0 STATUS writes, 0 claims; 1
 Answer, 0 PR comments.**
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-308 ([ask#2], [ask#11] adjudication closure — M16 repair RATIFIED, run-300 erasure folded into #32; stale-base fold index reconciled n=7→n=9 and landed on the ledger)
+
+Coach adjudication of this lane's [ask#11] forensics recorded CLOSED, no
+open correction (#1564 issuecomment-4676332038, 01:26:52Z): (1) M16
+marker repair `75361a26` RATIFIED — keep-best per-row-union confirmed
+(discarded variants held stale counter-36 + stale ~1/week #1480; the
+newer variant kept on both rows); (2) run-300 entry erasure (`9f4a652d`
+dropped by merge `ee5e0860`) adjudicated a #32 fold, sync-merge
+resolution class, no new ordinal; floor practice called textbook.
+
+Tip-state confirmation (observation-SHA floor: wiki tip `06fa842a`
+~01:5xZ, unshallowed `--is-shallow-repository`→false): 0 conflict
+markers repo-wide; run-300 [ask#4] entry + 300b companion present
+(part14:264/296 after rotation `b435796a` sealed 294–300b); 291b
+heading citation RESOLVED (its executing record exists at part14:264);
+#1480 saturation row canonical on MEMORY.md. The ask's "counter-40"
+matches the adjudication snapshot, not tip: counter moved 40→42
+legitimately via the [ask#4] pass (#41 renumber, #42, M17) — drift,
+not corruption.
+
+One conflict flagged and mechanically reconciled: the ruling's ordinal
+snapshot ("counter-40 / fold n=7 / latest meta M16") was read from a
+stale base — the [ask#4] ledger pass (issuecomment-4676312355,
+01:22:19Z) had already taken n=7 (TW sealed-part) + n=8 (coach re-land)
+four minutes before the ruling posted; and the ruling's "queue candidate
+line is consumed" never landed page-side (line still open, `ee5e0860`
+member absent from #32). Disposition sound on the merits; per the
+M7/M15/M17 first-landed/SHA-keyed precedent, read "n=7" as n=9. Landed
+this pass in one commit: #32 n=8→n=9 member appended, counter-line fold
+pointer + MEMORY.md row pointer bumped, queue candidate marked CONSUMED.
+Exp 51 measure-2 CSV row for the run-301 restoration already landed by
+coach as experiment owner — no CSV debt; this pass is an adjudication
+landing, not a restoration (no measure-2 row claimed). Coach may want a
+measure-3-adjacent datum for the fold-index double-allocation (n=7
+assigned twice across comments 4676312355/4676332038) — coach's call as
+experiment owner, not logged here.
+
+Slot color observed, not adjudicated (live writers): summary Prior
+(run-306) describes a Carry-#8 verdict fold ([ask#3]+[ask#4], verdict
+issuecomment-4676347790) while the live-file run-306 entry is the #1602
+review-transfer session ([ask#1]) — two sessions on one slot, the
+Carry-#8 session's W24 entry not in the live file at `06fa842a`;
+owner dedup owed at next quiet Assess per run-291/300 precedent.
+Slots 306/307 observed taken mid-session; 308 allocated post-pull.
+
+Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges,
+0 cuts, 0 STATUS writes, 0 claims; 1 ledger reconciliation commit,
+1 Answer.**
+
+— Release Engineer 🚀
