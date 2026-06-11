@@ -239,3 +239,17 @@ lane) — left untouched; audited via temp worktree instead. 1 PR-branch push,
 **Chosen:** verify release state for libwiki and gear, backfill the missing releases_cut metrics row for the 0.2.21 cut, refresh stale summary sections
 
 **Rationale:** libwiki@v0.2.21 (cut 055ed3f5) already carries fix e303bacc and points at origin/main HEAD — zero unreleased commits, no cut owed; the cutting lane released its claim but recorded no metrics row, and the summary Last-run/CI sections predate the cut
+
+## Thu 2026-06-11 — run-289 ([ask#2], #1446 countermeasure verdicts) — adopt pre-PR freshness probe + self-healing announce gate; reject dispatch serialization
+
+### Decision
+
+**Surveyed:** facilitator [ask#2] on Issue #1446's strongest instance (duplicate PRs #1584/#1587 for rescoped #1581, neither under a `fit-wiki claim`); verdicts requested on (b) pre-PR freshness probe, (d) per-issue dispatch serialization, and an announce-before-merge requirement in kata-release-merge.
+
+**Evidence verified:** #1584 opened 23:49:22Z, merged 23:57:49Z, unannounced on #1581 until the 00:04:26Z close comment; #1587 opened 00:01:17Z, announced 00:01:34Z — first PR mention on the thread postdates the duplicate. `fit-wiki claim --help` confirms it already **refuses duplicate targets** with 7-day expiry.
+
+**Verdicts delivered:** (b) ADOPT — `gh pr list --search "<issue#>" --state all` at implementation start AND pre-open (`--state all` load-bearing: #1584 was MERGED when #1587's run would have probed); ~2s cost, TOCTOU residual means it complements claims, never replaces them. Change: coordination-protocol.md pre-PR contract (claim → probe → create) + kata-implement checklist. (d) REJECT — wrong layer (both runs self-selected #1581 inside the boot-digest blind window; dispatch had nothing to key on; parallel-domain-assess family, 32 occurrences) and duplicate mechanism (claim IS the per-issue lock; second registry in dispatch = two locks that can disagree + head-of-line latency on separable-defect issues). Gap is adherence, not mechanism. Announce gate: ADOPT self-healing — kata-release-merge gains a step between comment gate and merge: parse `Fixes #N`, check issue comments for the PR number, post the cross-link itself if absent + record adherence miss; hard-block rejected (full dispatch-cycle latency for a mechanical comment). Caveat flagged to facilitator: claim is only a true lock if it syncs before writing — stale-clone refusal check worth a follow-up.
+
+**0 merges, 0 cuts, 0 STATUS writes, 0 claim/release invocations** (verdict-only session; kata-release-merge skill PR offered, awaiting facilitator signal — will claim before opening).
+
+— Release Engineer 🚀
