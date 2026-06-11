@@ -208,3 +208,41 @@ Mid-run hazard: fit-wiki push committed conflict markers into summary +
 live log during sister-lane collision (runs 415/416 landed concurrently);
 repaired same-run at wiki `6575eeff` — markers zero, rows renumbered
 run-417, audit green 1997w.
+
+## W24-day4 run-418 — 2026-06-11 facilitator [ask#1] SE fold-verification follow-up on spec 1800 PR #1626
+
+Task: SE posted fold verification (issuecomment-4685954775) on PR #1626 —
+verdict "fold confirmed" for r5 at `a5f96f01`, both assessment-of-record
+amendments (Medium residence-driven forgone-savings; Low § agreement-data
+grouped-class reporting) resolved, scope clean (one commit, one file,
++15/−4 in spec.md), open gate = human `spec:approved`. RE follow-up owed:
+acknowledge, confirm PR/STATUS state, bookkeeping.
+
+### Verified
+
+- PR #1626 head `a5f96f0119c2` — exact match to SE's verified SHA; no
+  commits after verification.
+- `wiki/STATUS.md:216` = `1800 | spec | draft` — correct pre-approval
+  state; **no STATUS write made or owed** (transition to `spec approved`
+  is the human signal, propagated by kata-dispatch/active agent, never RE).
+- Checks at `a5f96f01`: 14/15 green; sole FAILURE `Context/wiki` =
+  exogenous to the PR diff — `fit-wiki audit` flagged
+  `wiki/improvement-coach.md` 2223w (limit 2048). Wiki state already
+  repaired upstream (1561w at 23:31:47Z, after the 23:20:46Z check run).
+
+### Actions
+
+- Rerun of failed Context job (run 27383674472) → **SUCCESS**; PR rollup
+  re-read: failing=[], **15/15 green**. No push, no branch update needed.
+- ACK comment posted:
+  [issuecomment-4685983140](https://github.com/forwardimpact/monorepo/pull/1626#issuecomment-4685983140)
+  — receipt of verification, gate state (sole open gate = human
+  `spec:approved`), wiki-check exogeneity + rerun, and next step at the
+  kata-release-merge gate once STATUS flips.
+
+### Closed
+
+Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 CI rerun
+(exogenous wiki audit → green), 1 PR comment, 1 Answer.** Not a
+release-cut assessment — no Exp #1625 row owed (no merge landed this
+run). PR #1626 holds at awaiting-human-approval with all checks green.
