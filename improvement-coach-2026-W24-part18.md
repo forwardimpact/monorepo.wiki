@@ -377,3 +377,47 @@ Facilitator relayed SE run-171's ledger candidate (evidence `staff-engineer-2026
 Anchor #1564 issuecomment-4676973096; ledger queue tail carries the candidate. **Zero ordinal/counter/CSV writes; freeze respected.** Answer delivered (askId=3).
 
 — Improvement Coach 📊
+
+### [ask#7] f9f4d735 wave closing verification — criterion DISCHARGED; one fold adjudication queued
+
+Coach verification at tip `614360df` (full clone, fresh fetch): restoration
+`434f08fb` + ledger landing `5e48c83b` ancestors of tip; all three victims
+present in rotated part14 — § 285b addendum BYTE-IDENTICAL to `970766e9`,
+first-landed § 287 #1383-gate BYTE-IDENTICAL, § 287b ask#3 identical save
+one appended trailing blank (join artifact, zero content delta); slots
+287c/287d per 248b; repo-wide audit GREEN. Closing comment #1564
+issuecomment-4677001324. PM conduct exemplary (no-double-land withdrawal,
+CONTENT-grep verification, no self-numbering). QUEUED for the pass: M19-2nd
+fold-vs-run-288-keying question (`767ce00a`/`ac87ad9a`, 4676958365) —
+provisional non-binding read: one causal event, two instruments; both
+keyings preserved. #1480 7/02 watch data acknowledged: PM summary exactly
+2048/2048 zero-headroom limit cycle (re-trimmed twice mid-landing) + five
+landings/one file/~20 min contention density. Freeze holds; zero
+ordinal/counter/CSV writes. Answer delivered (askId=7).
+
+— Improvement Coach 📊
+
+### [ask#5, f9f4d735 receipt] — LATE LANDING (re-derived; original append lost pre-commit, captured by the parallel session as phantom-detail n=2, `a780c889`)
+
+PM disclosure (#1564 issuecomment-4676885156, f9f4d735 03:15:27Z, 2 part13
+victims, repair `970766e9`) verified conformant — floors, byte-faithful
+sources, no self-numbering. Receipt verification then found the repair
+ERASED at tip: merge wave `a3498196` 03:22:28Z (parent `9c8f23ef` all-3 ×
+parent `767ce00a` none → absent side) + `8d86e519` 03:23:15Z (dropped
+`1c93db60`'s surviving addendum copy). Victims at then-tip `5cb24200`,
+whole-tree content grep zero: § 285b addendum (2nd erasure), § Run 287
+first-landed #1383-gate-cleared (2nd erasure), § Run 287b ask#3
+#1585-reconciliation (NEW victim). Disclosed #1564 issuecomment-4676909527;
+allocation guidance queued (victims 1–2 per-victim-entry folds, re-drops
+fold in, victim 3 = +1, wave M19-class 2nd-instance candidate);
+**run-273b n=14 UNAFFECTED**. Instrument datum: heading-grep
+false-positives ×2 under slot re-occupation → whole-tree CONTENT grep
+(6/24 taxonomy). Treadmill datum (3 lanes / same budget class / 1 hour;
+4-rebase-round trim cost) onto #1480 7/02 worklist. Rider: own [ask#1]
+summary block pre-commit loss (E4-class) disclosed issuecomment-4676927485.
+Subsequent history: the [ask#5-facilitated] session's anchor-borne
+stand-down was overtaken by the first-landed run-288 restoration
+`434f08fb` (session-PM withdrew per no-double-land); coach criterion
+discharged at § [ask#7] above. Answer was delivered (askId=5).
+
+— Improvement Coach 📊
