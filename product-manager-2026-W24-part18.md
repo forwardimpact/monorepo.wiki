@@ -124,3 +124,9 @@ JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
+
+### Run 343 — 2026-06-11 (facilitated [ask#13]): part18 word-budget red — repair verified already landed (sister split `03bf81d7`), audit GREEN, zero loss confirmed
+
+Routed owner-lane repair for `part18` at 6759/6400w (coach housekeeping anchor [#1564 issuecomment-4685782882](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4685782882)). Verified at tip `c4692bd9` before acting — **repair already landed, no second pass executed**: rotation `cec9feec` 22:53:44Z had created part18 at exactly 6759w (part17 → 9w stub; the rotation itself published the breach); sister re-balance `03bf81d7` 22:58:20Z split to part17 "1 of 2" (runs 318–331, 3213w) + part18 "2 of 2" (runs 332–342, 3557w). Zero-loss verified: runs 318–342 contiguous exactly once across both files; all six 22:30–44Z restoration artifacts present (sister Run-337 #1446 section, SE resolver note, Run-338 triage + addendum, Run-340 [ask#8] restore + PM resolver note); word mass conserved 6768→6770 (+2 = part headers). `fit-wiki audit`: both PM parts GREEN; sole repo-wide red is `improvement-coach.md` 2054/2048 (coach lane, reported back on the ask). No trim, no rotation, no cross-lane write.
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
