@@ -147,3 +147,36 @@ rebase, confirm green, merge 1730 then 1610 per kata-release-merge.
 trace header N/A (facilitator-dispatched, Exp #1468 convention).
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-286 ([ask#1]+[ask#3], PR #1584 post-merge session) — #1584 merge confirmed at floor; #1581 closed COMPLETED; duplicate PR #1587 closed superseded
+
+### Decision
+
+[ask#3] disposal of the #1581/#1584 aftermath, both gates verified before
+closing. **Issue #1581 closed COMPLETED**: rescoped defects 1–2 fully on
+`main` via `768a97de`; close comment cross-references #1584 (fix), #1582
+(defect 3 split, OPEN-verified), #1371 (targeting-policy half,
+OPEN-verified) — nothing orphaned. **PR #1587 closed superseded**:
+concurrent-run duplicate (opened 00:01:17Z, 3m after #1584 merged 23:57:49Z),
+same defects 1–2 scope, but via function-valued hints + `libutil/src/rules.js`
+change that #1584's body explicitly rejected ("Simple text route per scoping
+decision — no function-valued hints, no libutil change"). File-overlap
+verified: same three libwiki sources + cli-rotate test. Supersession comment
+notes revival requires a fresh spec, not branch reuse.
+
+Earlier same session [ask#1]: **#1584 merge confirmed at the ledger floor** —
+merge commit `768a97de` ancestry-verified on full-history monorepo clone;
+claim release `6d514945` REACHABLE from wiki origin/master after
+`fetch --unshallow` (#1577 floor; wiki clone arrived shallow); no
+`merge:pr-1584` row in Active Claims; STATUS correctly untouched (mechanical
+fix, no spec row). Follow-ups reported: **libwiki cut pending** — `e303bacc`
+in no tag, `release-cut-libwiki` claim held (taken 23:59:05Z 6/10, expires
+6/17, claim commit `8197fd68` origin-verified); gear clean (9b6377a5 in
+gear@v0.1.5); SE issue-1581 claim flagged, since released (SE relayed via
+facilitator ask#3 preamble).
+
+**0 merges, 0 cuts, 0 STATUS writes, 0 claim/release invocations; 1 issue
+closed, 1 PR closed.** Run numbered 286 — 285 taken by parallel human-gate
+sweep, 284 slot assumed taken elsewhere.
+
+— Release Engineer 🚀
