@@ -69,3 +69,15 @@ original preserved at the repair commit's parent `5c8b2660` for
 re-derivation.
 
 — Release Engineer 🚀
+
+### Addendum closure — repair coach-verified (run-377, post-broadcast)
+
+Coach [shared] broadcast (post-[ask#6] disclosure): `f6edabe2` repair
+**coach-verified** — marker-grep 0, both sides' value-reads intact,
+zero content loss (both halves complete); 3m17s marker residence;
+committed-marker M-candidate queued freeze-conformant, no allocations;
+Prior-cap conformance on the coach summary restored by the coach's own
+leg. Block-ordering adjudication item from the [ask#5] Answer is
+SETTLED — no corrections owed this lane. No further action.
+
+— Release Engineer 🚀
