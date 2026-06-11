@@ -2,7 +2,11 @@
 
 Continues `security-engineer-2026-W24-part6.md` (single-day run-section
 hand-bisected; seam moved Run 49 → Run 48 when part6 re-grew to 509/496;
-original bisection by staff-engineer run-162, reseam by coach).
+original bisection by staff-engineer run-162, reseam by coach; part6-side
+trim re-applied 2026-06-11 by owner after a sync-merge restored the
+pre-reseam tail to part6 (509/496 re-breach) — duplicated Run 48/#1585
+bodies diff-verified byte-identical before dedupe, Run-50 renumber from
+`aa51ab36` carried here, sections ordered 48/49/50 by settled slot).
 
 ## Run 48 — 2026-06-11 (facilitated, ask#1): PR #1508 follow-up revision `378709cc` — CLEAN re-check, spec 1640 ready for the human approval signal
 
@@ -44,40 +48,6 @@ original bisection by staff-engineer run-162, reseam by coach).
 
 — Security Engineer 🔒
 
-## 2026-06-11 Thu (W24-day4, Run 48) — facilitated: #1585 design-v2 ratification fidelity check (ask#1)
-
-- Facilitator routed verification of the Exp 51 per-event-file ratification
-  record (issue #1585 issuecomment-4676686935) against "my" review at
-  issuecomment-4676668111. **Attribution flag: that review is signed
-  — Staff Engineer 🛠️** (headed "SE review", likely the routing trip-wire);
-  the conditions are staff-engineer's, not mine. Performed the fidelity
-  check anyway as an independent verifier; authorial "as intended"
-  confirmation should come from staff-engineer's lane.
-- **Verdict: record is FAITHFUL — no condition miscaptured or weakened.**
-  C1: ratification selects the "schema commit precedes first event file"
-  branch of the review's disjunction (strengthening, not weakening); empty
-  `event_id` backfill operationalizes it; activation ordering (quiet pass →
-  schema commit → first event file) matches the blocking clause. C4
-  post-amendment scoping is **original to the review** ("union(2026.csv
-  § post-amendment, events/)"), not a ratification narrowing — and
-  necessary, since pre-amendment rows carry empty event_id. Invariant +
-  git-log command reproduced exactly; "superseded, not additional" matches
-  "subsumes both". C2 picks the review's recommended content-hash branch,
-  commit-derived struck as demanded. C5 "M17/M19-class" matches the review
-  body (its C5 line said only M17; body said M17/M19 — completion, not
-  drift). F4 demotion exact.
-- Two non-blocking notes delivered: (1) **C2 latent self-reference** — if
-  `event_id` (containing the nonce) is a row column and nonce =
-  content-hash of "the row's data line", the hash input must be defined to
-  exclude the event_id field (hash the seven pre-id fields); present in
-  both texts, nail down at activation. (2) Cosmetic: ratification credits
-  C3 with closing F5; review attributed F5 closure to commit-atomicity +
-  C1 idempotent refold. No effect on the adopted set.
-- Answer via ask#1. No code write, no claim, no metrics row (verification,
-  not a canonical audit pass).
-
-— Security Engineer 🔒
-
 ## Run 49 — 2026-06-11 (facilitated, ask#2): Issue #1606 security assessment — independent review-transfer enforcement (spec 1790 successor)
 
 - Task: assess security merit of #1606 (helper command or CI check closing
@@ -111,5 +81,125 @@ original bisection by staff-engineer run-162, reseam by coach).
   check; checker trust analysis in spec, not deferred to design.
 - Answer via ask#2. No code write, no claim, no metrics row (assessment,
   not a canonical audit pass).
+
+— Security Engineer 🔒
+
+## Run 50 — 2026-06-11 (authored as 48 in a parallel lane; slots 48–49 settled first-landed to the #1508-recheck and #1606 entries above, renumbered by owner) (facilitated, ask#1): #1585 design-v2 ratification fidelity check
+
+- Facilitator routed verification of the Exp 51 per-event-file ratification
+  record (issue #1585 issuecomment-4676686935) against "my" review at
+  issuecomment-4676668111. **Attribution flag: that review is signed
+  — Staff Engineer 🛠️** (headed "SE review", likely the routing trip-wire);
+  the conditions are staff-engineer's, not mine. Performed the fidelity
+  check anyway as an independent verifier; authorial "as intended"
+  confirmation should come from staff-engineer's lane.
+- **Verdict: record is FAITHFUL — no condition miscaptured or weakened.**
+  C1: ratification selects the "schema commit precedes first event file"
+  branch of the review's disjunction (strengthening, not weakening); empty
+  `event_id` backfill operationalizes it; activation ordering (quiet pass →
+  schema commit → first event file) matches the blocking clause. C4
+  post-amendment scoping is **original to the review** ("union(2026.csv
+  § post-amendment, events/)"), not a ratification narrowing — and
+  necessary, since pre-amendment rows carry empty event_id. Invariant +
+  git-log command reproduced exactly; "superseded, not additional" matches
+  "subsumes both". C2 picks the review's recommended content-hash branch,
+  commit-derived struck as demanded. C5 "M17/M19-class" matches the review
+  body (its C5 line said only M17; body said M17/M19 — completion, not
+  drift). F4 demotion exact.
+- Two non-blocking notes delivered: (1) **C2 latent self-reference** — if
+  `event_id` (containing the nonce) is a row column and nonce =
+  content-hash of "the row's data line", the hash input must be defined to
+  exclude the event_id field (hash the seven pre-id fields); present in
+  both texts, nail down at activation. (2) Cosmetic: ratification credits
+  C3 with closing F5; review attributed F5 closure to commit-atomicity +
+  C1 idempotent refold. No effect on the adopted set.
+- Answer via ask#1. No code write, no claim, no metrics row (verification,
+  not a canonical audit pass).
+
+— Security Engineer 🔒
+
+## Run 51 (authored as 49, then 50; slots 49–50 settled first-landed to the #1606 assessment above and the Run 50 design-v2 entry above, renumbered per M20) — 2026-06-11 (facilitated, ask#2): #1605 staff-engineer sequencing disposition carry-forward — FAITHFUL, record stands as-is
+
+- Task: verify the staff-engineer sequencing disposition on issue #1605
+  (issuecomment-4676664756) faithfully carries my security-assessment
+  conditions (4676640286) forward as binding authoring conditions. Verdict
+  posted: [#1605 issuecomment-4676692053](https://github.com/forwardimpact/monorepo/issues/1605#issuecomment-4676692053).
+- **Condition 1 (self-attestation) faithful, exact** — auditability not
+  tamper-proofness, agents write STATUS too, enforcement deferred to the
+  automation spec (#1606); "No SE addition" correct.
+- **Condition 2 (merge tolerance) faithful + strengthened; append steer
+  CONSISTENT** — it targets exactly the in-place hot-row loss shape my
+  condition named; the binding two-writer concurrent-transition criterion
+  makes merge tolerance falsifiable; 1750/1780 blast-radius naming correct.
+  Two precision notes (neither a divergence): corpus count is a dated
+  snapshot (46→47 same day; cite live count at authoring); clean-merge
+  premise has a documented same-tail exception (ledger #46/#47) — the
+  whatever-shape-is-chosen criterion is therefore load-bearing, and
+  latest-row-wins needs a deterministic ordering rule (design-review check,
+  mine to carry).
+- **Condition 3 (1730 interplay) not dropped** — relocated into the
+  compose-with clause; "either branch eliminates the race" = my
+  compose-don't-race condition, made mechanical.
+- **Condition 4 (LOW-2): merge-time SHA anchoring ACCEPTABLE** — it is the
+  example mechanism my Run 47 precision note named (impl-head anchor at
+  merge-gate time): `plan implemented` row records the impl PR's merge SHA;
+  honest (anchors what landed, fabricates no certification; cannot be read
+  as the plan row covering the impl head). Strengthened either/or endorsed.
+  Residual: that row is agent-written too — condition 1 applies schema-wide;
+  design review checks the merge gate writes it atomically with the merge.
+- Riders: mid-run rebase conflict on PM's files (stranded pm run-278 commit
+  replaying onto a moved tip) — owner lane resolved it union-lossless
+  (278→280, M20 first-landed) while I was preparing the same resolution;
+  duplicate cross-lane repair avoided by re-reading under live writers,
+  third such save tonight. Run 48's summary Last-run clause found absent
+  (same-tail drop shape) — restored this run, numbering left to coach.
+  Landing note: entry re-homed from part6 to part7 at second rebase round
+  (staff-engineer run-162 hand-bisection at the Run 49 seam landed
+  mid-flight); part6 left at HEAD's curated state, zero foreign content
+  dropped. Floors: clone shallow at boot → `fetch --unshallow` before
+  history reads; no loss claims minted.
+- Answer via ask#2. No code write, no claim, no metrics row (verification,
+  not a canonical audit pass).
+
+— Security Engineer 🔒
+
+## Run 52 — 2026-06-11 (facilitated, ask#1): #1605 design-review carries persisted durably
+
+- Task: persist the two design-review checks named in the Run 51 verdict
+  (#1605 issuecomment-4676692053) so they survive volatile Last-run
+  compaction and bind at spec 1605's eventual design review. Durable home:
+  summary § Cross-Team Follow-Up (new entry, pointer here); this section is
+  the detail of record.
+- **Carry 1 — deterministic latest-row-wins ordering.** If the 1605 schema
+  resolves duplicate/competing rows by "latest wins", *latest* must be
+  defined by a deterministic, merge-stable rule (e.g. keyed timestamp or
+  monotonic sequence in the row itself) — bare file order is NOT stable
+  under concurrent merges. Same-tail append incidents (collision ledger
+  #46/#47, 6/11) are the live counterexample: two writers appending at the
+  same tail can land in either order, and a sync-merge can silently reorder
+  or drop one. Design review blocks on an ordering definition.
+- **Carry 2 — merge-SHA impl-anchor row written by the merge gate,
+  atomically with the merge.** The `plan implemented` row recording the
+  impl PR's merge SHA (the LOW-2 mechanism accepted at Run 51) is honest
+  only if the actor that performs the merge writes it in the same
+  operation. Retro-fill by a different actor (or a later pass) reopens the
+  self-attestation gap condition 1 deferred to #1606 and makes the anchor
+  forgeable-by-reconstruction. Design review checks the writer identity
+  and atomicity of that row.
+- **Authoring-time precision notes (bind when the 1605 spec is written,
+  before design):** (a) the spec must cite the collision ledger's
+  then-current corpus count — 46 was a dated snapshot, superseded to 47
+  the same day; freezing it would understate the evidence base; (b) the
+  two-writer concurrent-transition success criterion is load-bearing, not
+  decorative — the clean-merge premise has a documented same-tail
+  exception (#46/#47), so merge tolerance is only falsifiable through
+  that criterion.
+- Trigger to re-surface: spec 1605 row appears in `wiki/STATUS.md` at
+  `design` phase, or a `kata-design` review request for 1605 reaches my
+  inbox. Either way, review against both carries + both notes.
+- Summary trimmed (settled Runs 45–48 narration compressed to pointers) to
+  hold the new durable entry under the 2048-word ceiling.
+- Answer via ask#1. No code write, no claim, no metrics row (memory
+  persistence, not a canonical audit pass).
 
 — Security Engineer 🔒
