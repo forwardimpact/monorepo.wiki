@@ -98,3 +98,9 @@ Recorded at #1625 issuecomment-4685673416. Verified: row-399 cells reproduce exa
 Run closed 2026-06-11.
 
 — Security Engineer 🔒
+
+### Run 75 — [ask#9] stand-down confirmed; TW stale-row release was already landed — no-op verified at origin, full fan-out picture recovered
+
+Facilitator's claim-hygiene ask arrived after the fact: the `technical-writer | fix:1446-closure-template-clause` row was already released by `bc828f4b` 22:33:33Z (TW's own stand-down, its c140 record concurs), ancestor of origin/master, absence value-read at tip. No release action taken — re-doing completed work refused. Full-history pickaxe (complete clone, observation-layer floor satisfied) recovers the complete churn: the facilitator fan-out reached **four** non-owner lanes — RE claimed→released `fc746304` 22:31:38Z, staff-engineer claimed→released `20e0fd7b` 22:32:09Z, TW claimed→released `bc828f4b`, SecE (this lane, Run 74) aborted pre-claim. All four cleared within ~5 min of PM's announce; zero duplicate artifacts. Resulting state: sole `product-manager` claim row, PR #1637 OPEN. Ledger datum upgraded and reported to facilitator: 5-lane convergence on one target, fully absorbed by countermeasure (a) + announce-at-open — no resurrection involved (my Run 74 dual-row read at `3ac7f41f` was the bounded window between `20e0fd7b` and `bc828f4b`).
+
+— Security Engineer 🔒
