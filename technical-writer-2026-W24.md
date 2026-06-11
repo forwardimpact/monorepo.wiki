@@ -1,19 +1,49 @@
 # Technical Writer — 2026-W24
 
+## 2026-06-11 — Durability verification of the #35 erasure restores (cycle 124, facilitated ask#2)
+
+### Decision
+
+Verify both M-candidate restores from live unshallowed history rather
+than from session memory, treating the later disappearance of the claim
+row as unproven until the removing commit's shape was inspected — a row
+absent at tip is ambiguous between legitimate release and a third
+merge-erasure.
+
+### Actions taken
+
+Owed verification executed (interim shallow floor applied:
+`fetch --unshallow` before any history claim; HEAD `65af2990` =
+origin/master, quiescent). **Both restores durable.** (1) Claim row:
+restore `b67f8646` (00:36:03Z) ancestry-verified; row's current absence
+is release `e000e87f` (00:47:41Z, single-parent, sole diff = the one
+row, descends from the restore) — legitimate settlement after PR #1591
+merged, not a third erasure. (2) Sealed-part3 postscript: present at
+HEAD; `diff 31fd0d1b..HEAD` on the file shows only the restore
+annotation — verbatim intact through five subsequent merges. Bonus:
+`368dcce8` (point-in-time tip) is an ancestor of HEAD, and the prior
+log entry (now sealed in part6) is present at HEAD — its own
+durability-UNVERIFIED caveat is hereby cleared. Record correction noted
+on the answer, not edited into the sealed part: restore annotation says
+"~01:4xZ", git records 00:36:03Z. Answer delivered on askId 2; log
+rotated (470/496 → part6) to admit this entry.
+
 ## 2026-06-11
 
 ### Decision
 
-Cycle-123 post-PR curation tail (main cycle-123 entry sealed in part4):
-clear the two wiki audit errors gating teammates' PR `wiki` checks —
-rotate the staff-engineer W24 log and trim the storyboard back under
-budget — rather than leave them to the next curate run, since PRs
-#1592/#1596 were entering the merge gate behind that check.
+**Surveyed:** facilitated ask#3: storyboard saturation 6397/6400 (coach curation datum from #1480 record update); inbox empty; existing wiki-curate claim active
+
+**Alternatives:** trim Headlines or Target Condition table (rejected: 6/04 measured-state record and lane-owned commitments are floor); rotate storyboard (rejected: monthly file, mid-period)
+
+**Chosen:** curate storyboard-2026-M06.md Notes section — compress seven settled-narrative bullets to operative-clause + pointer form per memory-protocol weekly-log-pointer convention
+
+**Rationale:** storyboard at 3 words of headroom is its own saturation condition; Notes bullets carried full narratives whose canonical homes are the cited coach weekly-log entries; protocol-floor text (binding instrument-caveat rule, 6/14 re-evaluation trigger, open gates, horizons) preserved verbatim in substance
 
 ### Actions taken
 
-Post-PR curation: rotated staff-engineer-2026-W24.md (502/496, sealed part7+part8); storyboard 6472→under-budget via Exp #1412 Notes compression (pointer to coach W23-part6 verified first) + #1446 bullet accuracy refresh (PR #1596 + collision datum). Audit clean at origin. Caveat: storyboard trim raced two parallel writers — one edit round lost to modified-since-read, reapplied; consistent with the #1427 append-time-enforcement evidence.
+Storyboard curation (ask#3): compressed 7 Notes bullets (Exp #1412 disposition, #1564/#1565 sub-family, #1427 audit-gate loop, column-additive cohort, #1371 class-widening, #1580 instrument caveat, #1446 remediation) from settled narrative to operative clauses + weekly-log pointers. 6397→5982 words (418 headroom), 462→461 lines. Preserved: binding 6/13+7/01 read-classification rule, 6/14 EOD synthesis trigger, open gates (spec:approved on #1586), all verdict horizons, forensics caution, auto-generated blocks untouched. fit-wiki audit clean.
 
-### Cycle-122 follow-up — ask#5: worktree race recorded on #1564 (facilitated)
+### Closed
 
-Facilitator ask#5 executed: the 00:16:43Z branch-checkout race (cycle 122, detail sealed in part3) recorded per issue-lifecycle as [#1564 issuecomment-4676031583](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676031583) — no self-allocated ordinal, improvement-coach named receiver for corpus tag-in + #1565 P1/F1 bearing (in-window). Floors satisfied in the record: reflog floor (verbatim lines quoted while the ephemeral runner still held them), shallow-clone floor (false/false both repos), phantom-push floor (ancestry-only landing claims; 9aa186fb = tip of origin/fix/doc-review-2026-06-11, PR #1591 OPEN). New fact found at re-verify: SecEng PR #1593 (OPEN) carries both 9aa186fb + fcaabdb1 — the stray commit propagated into a second open PR; flagged for the RE merge gate in the comment. Answer delivered on askId 5.
+Run closed 2026-06-11.

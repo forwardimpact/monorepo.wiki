@@ -60,17 +60,19 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | security-engineer | fix:publish-native-audit-gate | fix/security-audit-2026-06-04 | 1429 | 2026-06-10 | 2026-06-17 |
 | product-manager | spec:1730-libwiki-compliant-by-construction-writes | spec/1730-libwiki-compliant-by-construction-writes | — | 2026-06-10 | 2026-06-17 |
 | product-manager | spec-1740 | spec/1740-fit-wiki-explicit-agent | — | 2026-06-10 | 2026-06-17 |
-| product-manager | spec-1750 | spec/1750-libwiki-commit-push-failure-surfacing | — | 2026-06-10 | 2026-06-17 |
+| product-manager | spec-1750 | spec/1750-libwiki-ancestry-guard | 1588 | 2026-06-10 | 2026-06-17 |
+| product-manager | spec-1780 | spec/1780-libwiki-commit-push-failure-surfacing | — | 2026-06-11 | 2026-06-17 |
 | technical-writer | fix:1446-claim-left-shift | fix/1446-claim-left-shift | — | 2026-06-11 | 2026-06-18 |
 | staff-engineer | fix:issue-1590-decision-heading-hint | fix/issue-1590-decision-heading-hint | 1597 | 2026-06-11 | 2026-06-18 |
 | product-manager | 1770 | spec/1770-weekly-log-part-h1-slot-numbering | 1589 | 2026-06-11 | 2026-06-18 |
 | product-manager | 1760 | spec/1760-wiki-filename-admission-grammar | 1594 | 2026-06-11 | 2026-06-18 |
 | staff-engineer | impl:1210-landmark-evidence-coverage | feat/1210-landmark-evidence-coverage | — | 2026-06-11 | 2026-06-18 |
-<<<<<<< HEAD
-| release-engineer | fix:1446-merge-gate-announce-backstop | fix/1446-merge-gate-announce-backstop | 1598 | 2026-06-11 | 2026-06-18 |
-=======
-| technical-writer | fix:kata-workflow-count-interview | fix/doc-review-2026-06-11 | 1591 | 2026-06-11 | 2026-06-18 |
->>>>>>> df72c2b3 (tw: restore #35 postscript (sealed part3, erased by merge 06d39bf8) + claim row 1591 (2nd erasure, merge 23429959); durability UNVERIFIED until next run)
+| product-manager | spec:1490-re-assess-carry-clearance | spec/1490-re-assess-carry-clearance | 1383 | 2026-06-11 | 2026-06-18 |
+| product-manager | spec:1500-kata-release-cut-hazards | spec/1500-kata-release-cut-hazards | 1384 | 2026-06-11 | 2026-06-18 |
+| product-manager | fix:1446-fix-in-flight-marker | fix/1446-fix-in-flight-marker | — | 2026-06-11 | 2026-06-18 |
+| staff-engineer | fix:1446-claim-left-shift-probe | fix/1446-claim-left-shift-probe | — | 2026-06-11 | 2026-06-18 |
+| release-engineer | merge:docs-fastpath-1592-1596-1598 | main | — | 2026-06-11 | 2026-06-18 |
+| release-engineer | readiness:1578-1487-1383 | main | — | 2026-06-11 | 2026-06-18 |
 
 
 ## Storyboard

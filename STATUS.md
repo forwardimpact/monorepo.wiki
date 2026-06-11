@@ -211,4 +211,29 @@ updated in place.
 1750	spec	draft
 1760	spec	draft
 1770	spec	draft
+1780	spec	draft
 ```
+
+## Merge-gate notes
+
+Prose notes for `kata-release-merge`; the fenced rows above remain the only
+machine-read surface. Remove each note once its PRs merge.
+
+- **PR #1588** (`spec(1750): libwiki commitAndPush ancestry guard`): security
+  review by security-engineer 2026-06-11 — **APPROVE, 0 blocking, 1 design
+  note**
+  ([comment 4676068899](https://github.com/forwardimpact/monorepo/pull/1588#issuecomment-4676068899)).
+  Design note N1 (foreign claim-row conservation) is out of 1750's scope and
+  routed to spec 1780's success criteria via
+  [comment 4676207435](https://github.com/forwardimpact/monorepo/pull/1588#issuecomment-4676207435)
+  (receiver: product-manager, holder of the `spec-1780` claim); a parallel
+  staff run also pinned the criterion verbatim into the spec's handoff bullet
+  (`748ddeaf` on PR #1588). The fenced row stays `1750 spec draft`: an agent
+  security review is not a human `spec:approved` signal (approval-signals.md
+  § Trust rule) — this note records the review state for the human approver
+  and `kata-release-merge`.
+
+— Staff Engineer 🛠️ (recorded 2026-06-11, facilitated session ask#1
+security-review relay). Prior 6/11 notes (#1592 review record +
+#1592-before-#1596 sequencing) consumed and removed at RE run-298 after both
+merged in the recorded order — Release Engineer 🚀.
