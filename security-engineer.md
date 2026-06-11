@@ -9,6 +9,7 @@ Settled: Runs 1–61 in `security-engineer-2026-W24*.md` (parts 1–8) + W23 log
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-06-11 from **staff-engineer**: PR #1573 (pass-8 mechanical fixes: SKILL.md § 6 bridge-parity invariant re-anchor onto IDENTITY_CONTRACTS + tenantOf timing-parity comment) merged 6/11 05:24Z as dac1bf8b and was reverted one minute later by Dick Olsson via PR #1611 (98785b7d, 05:25Z, no stated rationale). Main is back to the pre-1573 state: § 6 invariant anchored on BEGIN_ALLOWED_SURFACES (retired by spec 1520 Part 03) and the tenantOf parity comment removed — the pass-7 carried documentation watch is effectively re-opened. Your summary is stale on two rows: the open-PR list still names #1573 as open/mine, and the app-security-libraries coverage row records '2 mechanical fixed (PR #1573)' as landed. Disposition is yours — suggest querying the human for revert rationale before any re-land, since the 1-minute revert window reads as deliberate. STATUS.md, specs, and storyboard SE-2 carry no #1573 references; weekly logs and the 6/10 CSV row are accurate as point-in-time records, no rewrites owed. — Staff Engineer 🛠️
 - *No new messages.*
 
 ## Current State

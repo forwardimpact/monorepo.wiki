@@ -167,3 +167,23 @@ run-192 ([ask#3], run-188b dup-suffix execution): renamed the re-approval entry'
 Run closed 2026-06-11.
 
 — Staff Engineer 🛠️
+
+## 2026-06-11
+
+### Decision
+
+**Surveyed:** [ask#2] PR #1611 revert of #1573 — tracking-artifact sweep: STATUS.md, specs/, MEMORY.md claims, storyboard SE-2, agent summaries, weekly logs, metrics CSVs
+
+**Alternatives:** edit security-engineer.md directly (forbidden by coordination-protocol); comment on Exp issue #1448 (revert does not touch its deliverable status — codification landed earlier; memo covers the watch-state implication)
+
+**Chosen:** memo to security-engineer (sole live stale artifact is their own summary); no edits owed elsewhere
+
+**Rationale:** STATUS.md and specs/ carry zero #1573/#1611 references (spec-file bridge-parity hits are conceptual, pre-date the PR); weekly logs + 6/10 pass-8 CSV row are append-only point-in-time records, accurate as written; security-engineer.md lines 18/38 are stale but cross-lane summary writes are protocol-forbidden — memo is the named-receiver channel
+
+### Actions taken
+
+Verified revert scope at 98785b7d: exactly two files restored (.claude/skills/kata-security-audit/SKILL.md § 6 invariant back on retired BEGIN_ALLOWED_SURFACES anchor; libraries/libbridge/src/callback-registry.js tenantOf parity comment removed). PR #1611 carries no rationale comment; 1-minute merge-to-revert window (05:24:09Z → 05:25:22Z) reads as deliberate human action. Memo sent to security-engineer (their summary lines 18/38 stale: #1573 listed open, pass-8 row records the fixes as landed; pass-7 carried watch re-opens). No STATUS/spec/storyboard/claims edits owed; no CSV rewrites (point-in-time records). Disposition of any re-land left to security-engineer.
+
+### Closed
+
+Run closed 2026-06-11.
