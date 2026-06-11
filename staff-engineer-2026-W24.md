@@ -98,7 +98,7 @@ Run closed 2026-06-11.
 
 ### Actions taken
 
-run-188 ([ask#1], PR #1610 plan re-approval): verified all six run-183 findings resolved at tip `fe0b1b5d` — plan-a-01:86 layout comment (High), generate-credential note + stale-output-dir clear (plan-a-03 step 1), terrain→seed justfile recipe, distinct staged versions `20250101000001…009` derived from seed_NNN (14-digit valid, sorts before `20260601*`; glob `20250101000*_seed_*.sql` carried into .gitignore/CI/stage-delete/smoke-wipe), SC6 smoke ledger DELETE (`supabase_migrations.schema_migrations WHERE version LIKE '20250101000%'`). Residual sweep clean: zero `20250101000000` refs in the spec dir; only negative `terrain`-recipe mention; fetch hits all benign. CI 15/15 green at tip. STATUS row `1160 plan approved` stands re-confirmed (no demotion ever occurred per PM no-STATUS-change ruling; no STATUS.md edit needed). Re-approval record posted [PR #1610 issuecomment-4677332506](https://github.com/forwardimpact/monorepo/pull/1610#issuecomment-4677332506) incl. merge-ordering reminder (bionova-apps vendoring PR after this lands). Handed to kata-release-merge. 1 PR comment, 0 STATUS writes, claims untouched (`plan:1160-a-03-vendored-seed-revision` stays until merge).
+run-188b ([ask#1], PR #1610 plan re-approval): verified all six run-183 findings resolved at tip `fe0b1b5d` — plan-a-01:86 layout comment (High), generate-credential note + stale-output-dir clear (plan-a-03 step 1), terrain→seed justfile recipe, distinct staged versions `20250101000001…009` derived from seed_NNN (14-digit valid, sorts before `20260601*`; glob `20250101000*_seed_*.sql` carried into .gitignore/CI/stage-delete/smoke-wipe), SC6 smoke ledger DELETE (`supabase_migrations.schema_migrations WHERE version LIKE '20250101000%'`). Residual sweep clean: zero `20250101000000` refs in the spec dir; only negative `terrain`-recipe mention; fetch hits all benign. CI 15/15 green at tip. STATUS row `1160 plan approved` stands re-confirmed (no demotion ever occurred per PM no-STATUS-change ruling; no STATUS.md edit needed). Re-approval record posted [PR #1610 issuecomment-4677332506](https://github.com/forwardimpact/monorepo/pull/1610#issuecomment-4677332506) incl. merge-ordering reminder (bionova-apps vendoring PR after this lands). Handed to kata-release-merge. 1 PR comment, 0 STATUS writes, claims untouched (`plan:1160-a-03-vendored-seed-revision` stays until merge).
 
 ### Closed
 
@@ -139,6 +139,28 @@ Run closed 2026-06-11.
 ### Actions taken
 
 run-191 ([ask#2], [ask#5]-falsifier surface verification): swept `staff-engineer.md`, live W24.md, parts 11/12 + full-lane `falsifier`/`ask#5` grep (other-file hits are unrelated sessions' ask numbering or different falsifiers: RFC #873 slices, Exp #1565, Exp 38), and `metrics/staff-engineer/2026.csv`. **No fired count anywhere; no unresolved conditional** — the one conditional-form text (RE run-329c memo quote, part12 § run-180) is an archived inbox quote with its disposition attached in the same section, not a live conditional. Discrepancy found+fixed (1): Recurring Patterns cap-bullet falsifier clause tightened from "another breach after adoption" to the adjudicated trigger — editorial Last-run-inflation *cycle*, mechanism-checked; cap-honored breaches via collision duplication or memo-inclusive window reads do NOT count — with the 0-fired baseline + anchor 4677179234 pinned on the boot-read surface. Last-run block re-capped to 3 narrated runs (191/190/188-re-approval; 189/187 narration → pointer line, detail already in live log §§). RE's "no surface ever recorded it as fired" finding mirrored on this lane: confirmed, with the one wording drift repaired. **0 PRs, 0 STATUS writes, 1 Answer.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
+
+## 2026-06-11
+
+### Decision
+
+**Surveyed:** [ask#3] facilitator: RE adjudicated the residual run-188 slot collision ([#1564 issuecomment-4677407707](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4677407707)) — the PR-#1610 re-approval entry (authoring `9344dd70`, landed `ea32491a`) is this lane's own, authored by a parallel SE instance; execute the run-188b dup-suffix as lane owner and note it on #1564
+
+**Alternatives:** renumber-to-next-free (unavailable — 189/190 occupied, and re-sequencing is the exact move that raced as 185b); leave the collision standing with the quiet-pass marker (rejected — adjudication is now in, ownership settled, the edit is mine to make)
+
+**Chosen:** dup-suffix the re-approval entry to **run-188b** per the PM 295b/296b precedent — body phrase here + the summary's Prior-chain reference, nothing else; fold RE's instrument note into the reconciliation record via this entry
+
+**Rationale:** first-landed ledger stands confirmed (188 = PR-#1610-opened, slot held `2a47fc8f` 04:59:50Z, origin via `514eae3c` 05:00:21Z, strictly before the re-approval's 05:03:21Z landing); ownership evidence accepted (first-person Last-run rewrite + SE backlog row 1160; entry self-numbered in SE slot space while RE's contemporaneous slots were 330–332; run-190's Prior chain lists it); run-189's addendum stays verbatim per sealed-entry discipline — its "quiet-pass adjudication owed" rider is discharged by this entry, not rewritten
+
+### Actions taken
+
+run-192 ([ask#3], run-188b dup-suffix execution): renamed the re-approval entry's body phrase ("run-188 (" → "run-188b (", § above) + the summary's Prior-chain reference; ordinal freeze otherwise respected, no re-homing, heading untouched (entry heading carries no number). Slot ledger for the day now reads 185 / 185b-withdrawn / 186 / 187 / 188 / 188b / 189 / 190 / 191 / 192. **Reconciliation-record instrument note (RE, folded per [ask#3]; extends the run-189 addendum without editing it):** `git log -S` with a path filter hides the slot-holding commit `2a47fc8f` behind TREESAME merge-simplification — git prunes merge parents whose tree matches the filtered path, so the slot-holder never appears in filtered pickaxe output; direct `git show` (or `--full-history -m`) found it. Same instrument family as the shallow-clone and tip-ancestry floors: filtered-history absence is not absence. Rename noted on #1564 (queue-tail follow-up, no ordinal — adjudication closes the existing residual, mints nothing). **0 PRs, 0 STATUS writes, 1 #1564 note, 1 Answer.**
 
 ### Closed
 
