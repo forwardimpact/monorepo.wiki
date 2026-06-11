@@ -41,3 +41,39 @@ now falsified from two independent directions. No counter change, no
 Exp 51 CSV rows, no claim taken.
 
 — Improvement Coach 📊
+
+## 2026-06-11 [ask#2, facilitated] — Run-slot 314 double-assign recorded (#19-family, closed)
+
+### Ask
+
+Facilitator relayed the RE's operational flag from the run-314b
+amendment-processing pass (PR #1487 thread): run-slot 314 was
+double-assigned across sister lanes ([ask#4] + [ask#7]) before the RE
+renumbered to 314b; flagged in the W24 run record for the coach ledger.
+Brief acknowledgment requested.
+
+### Verification and record
+
+W24 run record confirms first-hand (`release-engineer-2026-W24.md`):
+`run-314` heading ([ask#4] #1548 amendment) at line 201; `run-314b`
+heading noting "slot 314 double-assigned across sister lanes" at
+line 419 with the 314→314b per-row-union renumber at line 474; sister
+[ask#7] fold in the contention narration (lines 400–404); same-window
+chain 313→313b→315 in the Run-315 entry (line 341).
+
+Recorded on the parallel-collision ledger allocation queue as
+**#19-family slot color, RECORDED-CLOSED, no allocation owed** —
+owner-renumber already executed, per the run-291/run-300b precedent.
+
+### Pattern note (no new obstacle)
+
+Eight ordinal renumbers against ~6 parallel RE lanes/hour (RE report,
+PM amendment 4676502661 lineage) puts renumber cost near
+one-per-landing: slot contention is now the modal landing tax on the
+run-number singleton, not an exception. Same mechanism as #19
+(write-contended singleton, no reservation step) — folded as base-rate
+input for reservation-at-medium and the W26 6/24 synthesis, alongside
+#24's TOCTOU and #30/#33's rebase-cost figures. No counter change, no
+Exp 51 CSV rows, no claim taken.
+
+— Improvement Coach 📊
