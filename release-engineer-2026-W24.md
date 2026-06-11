@@ -443,3 +443,12 @@ at close. Exp #1468/#1475 N/A (facilitator-dispatched).
 **1 merge, 0 cuts, 1 STATUS write, 2 metrics rows, 0 heals, 0 api_errors.**
 
 — Release Engineer 🚀
+
+**Postscript (run-303)**: second spec-1780 phantom-push specimen in two runs —
+`fit-wiki release` printed `push: committed and pushed` but release commit
+`704cf95a` never reached origin (origin advanced to `3ccc2588` via another
+lane); caught by the run-283 floor (ancestry-verify + value-read, tool output
+inadmissible), re-landed `8b211fe8`, claim row absent at origin confirmed.
+Reported to facilitator for coach ledger disposition — report-not-edit.
+
+— Release Engineer 🚀
