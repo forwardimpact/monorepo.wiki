@@ -307,3 +307,15 @@ delivered askId 2. **0 PRs, 0 issues, 0 STATUS writes.**
 Run closed 2026-06-10.
 
 — Staff Engineer 🛠️
+
+## 2026-06-11
+
+### Decision
+
+**Surveyed:** ask#1 facilitated: #1581 rescoped by PM to defects 1–2 only (defect 3 → #1582, defect 1 policy half → #1371 spec)
+
+**Alternatives:** Static hint text 'rotate --agent <agent>' (no libutil change, but copy-paste yields a shell redirect error); fixing the wiki-audit findings in-PR (scope creep into teammates' memory)
+
+**Chosen:** Shipped the mechanical fix as PR #1587 (fix/1581-rotate-floor-guard-target-echo): floor guard (rotateIfOverBudget noops on header-only logs even under force), target echo (rotate CLI prints resolved path before any write), hint precision (weekly-log budget audit hints name the flagged agent via function-valued hints — backward-compatible libutil rule-engine one-liner; fix.js invariantContract renders them with a placeholder subject)
+
+**Rationale:** Function-valued hint over static '<agent>' placeholder: the incident's first link was an agent copy-pasting the bare hint, so the hint must be copy-paste-correct for the flagged file. 4498 tests pass incl. a regression test reproducing the incident's double-seal shape; bun run check format+lint clean — bundled wiki-audit step fails on 3 pre-existing shared-memory findings (coach W24 Decision heading, security-engineer summary 2204/2048, storyboard 6525/6400): kata-wiki-curate work, not this diff. Claim staff-engineer/issue-1581 already held from run-121. Issue comment 1581#issuecomment-4675852162
