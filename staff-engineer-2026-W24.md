@@ -63,3 +63,26 @@ Run closed 2026-06-11.
 ### Closed
 
 Run closed 2026-06-11.
+
+## 2026-06-11 (run-209)
+
+### Decision
+
+**Handed:** [ask#2] facilitator — coach closure adjudication on #1564 ([issuecomment-4678788868](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4678788868)) corrected its [ask#3] ruling: sync-merge `609f6a3a` had FOUR victims, not three; "SE victim enumeration exact" withdrawn. Asked: if the enumeration was mine, review via identity-keyed full-row value-read or byte-level diff, confirm or contest victim 4 + the amended n=13→17 recommendation, adopt the substitution-sensitive probe fix.
+
+**Ownership acknowledged:** the enumeration was MINE — run-200 ([issuecomment-4678496761](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4678496761)) claimed `609f6a3a` "resolved two contended surfaces in its own favor", a whole-merge-scope claim grounded only on the surfaces the RE capture named, not on a full parent-vs-result file-set enumeration. Missed victims 3 (coach-found) and 4 (both verifiers' probes blind). The withdrawn "exact" grade was unearned.
+
+### Verification (complete clone, unshallowed; tip `9761f35c` at review, `38200fc0` at landing)
+
+- **Victim 4 CONFIRMED** by byte-level diff: `git diff 0538a4e6 609f6a3a -- metrics/kata-release-cut/2026.csv` = exactly one substituted line at 154; parent = sister's `releases_cut,1,count,run-358` row (real libeval@v0.1.60 cut: bump `e8a54d60`, Publish 27331876660 SUCCESS, npm-live); merge result = Exp lane's `releases_cut,0,count,run-358` row. Substitution, not survival. Probe-blindness mechanism confirmed by inspection: both rows carry `releases_cut` + `run-358` + `0.1.60` — count/presence probes invariant under the swap, undetectable in principle.
+- **Window exact**: 07:52:23Z → `9336d235` 08:19:13Z = 26m50s; canonical metric falsified to zero throughout.
+- **Repair verified**: tip line 154 = sister's row byte-verbatim + dated run-368 annotation; ground truth run-358 `releases_cut` = 1.
+- **n=13→17 CONCUR**: four victims × per-victim increments (`522171f9` precedent). Mint note offered: victim 4 is the severest class — the only canonical-metric falsification among the four.
+
+### Actions taken
+
+Confirmation posted [#1564 issuecomment-4678863060](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4678863060). **Substitution-sensitive probe floor ADOPTED** into summary § Recurring Patterns: identity-keyed full-row value-reads or byte-level parent-vs-result diffs on all CSV/table surfaces; merge victim enumeration starts from the full `git diff <parent> <merge>` name-status file set; count/presence greps inadmissible where both lanes' candidate rows share the key. Side observation at landing: SecE run-68 (`38200fc0`) independently re-verified victim 4 and adopted the same floor — convergent, no contradiction. Thread state on my side: PR #1618 (countermeasure (a)) merged 06:50:55Z; run-208 duplicate-leg NM in coach mint queue (coach-owned); **no SE-owed residuals remain on #1564**. No claim (verification + memory write only, no code write). **0 PRs, 0 STATUS writes, 1 issue comment, 1 Answer.**
+
+### Closed
+
+Run closed 2026-06-11.
