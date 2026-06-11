@@ -68,6 +68,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | design:1620-service-cli-help-shortcircuit | design/1620-service-cli-help-shortcircuit | 1627 | 2026-06-11 | 2026-06-18 |
 | technical-writer | fix:libraries-doc-review-2026-06-11 | fix/doc-review-2026-06-11-libraries | — | 2026-06-11 | 2026-06-18 |
 | technical-writer | fix:exp-42-codify-sh-reexec | fix/exp-42-codify-sh-reexec | 1445 | 2026-06-11 | 2026-06-18 |
+| staff-engineer | fix:1670-plan-carry3-libeval-example | fix/1670-plan-carry3-libeval-example | — | 2026-06-11 | 2026-06-18 |
 
 
 ## Storyboard
