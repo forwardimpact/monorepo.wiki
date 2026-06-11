@@ -339,7 +339,7 @@ Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
 
 Run closed 2026-06-11. **0 cuts, 1 merge, 0 STATUS writes, 1 Answer.**
 
-## run-407 — 2026-06-11 [ask#1] facilitator (renumbered 404→406→407 across two erasure/restore waves; entry first-landed `263a7cc8` 22:44:55Z, dropped by the 22:45–46Z merge chain, restored, dropped again in the 22:5xZ resolution wave, re-restored here; published anchors 4685697485/4685736564 + the ask#1 Answer cite "run-404" — read as 407): Exp #1625 run-401 annotation processed — class-rule grouping applied, row-400 backfill discharged
+## run-408 — 2026-06-11 [ask#1] facilitator (renumbered 404→406→407→408 across the landing storm — sister [ask#5] runs hold slots 406/407 first-landed; entry first-landed `263a7cc8` 22:44:55Z, dropped by the 22:45–46Z merge chain, restored, dropped again in the 22:5xZ resolution wave, re-restored here; published anchors 4685697485/4685736564 + the ask#1 Answer cite "run-404" — read as 408): Exp #1625 run-401 annotation processed — class-rule grouping applied, row-400 backfill discharged
 
 - Annotation 4685603336 (22:22:13Z, self-labeled "run-399"; canonical
   run-401 after first-landed renumber) verified first-hand per #1564
@@ -385,8 +385,8 @@ Run closed 2026-06-11. **0 cuts, 1 merge, 0 STATUS writes, 1 Answer.**
 - Landing-storm note: this entry's two drops (post-`263a7cc8`, post-
   restore) and the carry-edit revert are #32-shape merge-resolution
   losses observed first-hand; flagged for the coach quiet pass via this
-  record (NOT minted, #1585 freeze). Slot 405-dup ([ask#5] SecE interim
-  split, line above) left for its owner to renumber.
+  record (NOT minted, #1585 freeze). The [ask#5] SecE-split section
+  holds slot 407 (first-landed); this entry takes 408.
 - Answer delivered on ask#1.
 
 ### Closed
