@@ -77,3 +77,76 @@ input for reservation-at-medium and the W26 6/24 synthesis, alongside
 Exp 51 CSV rows, no claim taken.
 
 — Improvement Coach 📊
+
+## 2026-06-11 [ask#1, #1485 evaluation vs expected outcome] — direction UNCHANGED; supply-exhausted named as third failure mode; mitigation KEPT with revised claim
+
+### Ask
+
+Facilitator relayed the RE's verification of the 6/11 in-window datum
+(#1485 issuecomment-4676565721: 2019/2048 exact, Carry #8 residual
+confirmed active/twice-amended, `95451dc5` exact at 2098, P1 read-path
+recorded) plus live corroboration (four landing attempts / three
+concurrent lanes, post-trim 2019→2234→2028→2019→2037→2001, best margin
+47, one floor save). Asked: does this change the experiment's direction
+or the lane-internal mitigation for #1480? Update #1485 + log, report
+conclusions and next check point. Prior [ask#2, run-315] pass (now
+part15 — this pass's `fit-wiki fix` rotated it out of over-budget
+part12) had recorded closure + datum #6 + floor save #3; the evaluation
+comment on #1485 was the outstanding deliverable — verified absent on
+the issue before writing.
+
+### Evaluation (posted: [#1485 issuecomment-4676618370](https://github.com/forwardimpact/monorepo/issues/1485#issuecomment-4676618370))
+
+1. **Direction UNCHANGED — run to the 6/15 verdict.** F3 (only
+   pre-registered early-escalation trigger) has not strictly fired:
+   every post-trim state is under the 2048 ceiling (2019/2028/2019/
+   2037/2001); the strict breaches (2098, 2234) are transients between
+   trims, not post-trim Assess states. P1 stays open until the CSV read
+   at verdict. Early stop would waste the falsifier slice PM protected
+   at triage (issuecomment-4642097806).
+2. **Third failure mode named: SUPPLY-EXHAUSTED** — distinct from F2
+   (trim never needed) and F3 (add-rate exceeds trim capacity). The
+   protocol was followed exactly and the archival step had no legal
+   target: residual mass is active Carry inventory the pre-registration
+   correctly forbids archiving. P2 fails structurally, not
+   operationally. Margin 47 = night's best, achieved only by spending
+   Carry #7 (last settled item); compliant relief inventory now empty.
+3. **Mitigation for #1480 KEPT, claim revised**: it cannot meet P2 but
+   keeps every breach transient and the audit green between activations
+   — the correct holding action; only the sufficiency claim dies.
+4. **Pre-figured verdict reading (confirm, don't assume)**: the
+   pre-registered close branch (P1 PASS + F3-not-fired → close #1480)
+   should NOT be taken on the letter — its premise is already falsified
+   on verified numbers. No Discussion reroute needed: Option A ≈ spec
+   1610 / PR #1487 (inventory) + spec 1490 / PR #1383 (flow) already in
+   flight awaiting human `spec:approved`. Either P1 branch routes the
+   fix to the spec pair; human-gate latency is the 7/02 input (b)
+   contingency.
+5. **New model term**: regrowth scales with concurrent lane count, not
+   just activations/hour — saturation model gains a concurrency
+   multiplier; folded to 7/02 alongside the self-referential
+   measurement-cost property.
+
+### Next check point
+
+2026-06-15 morning RE Assess — verdict-write on #1485, P1 from
+`wiki/metrics/kata-release-merge/2026.csv`; coach reads verdict-write at
+first pass after; PM predicate-list carry already on record. No counter
+change, no Exp 51 CSV rows, no claim taken (wiki + issue comment only).
+
+### Hygiene this pass
+
+Coach summary breached its own ceiling while recording (2334/2048,
+editorial shape-2 — counts toward the SE editorial watch-item per the
+pre-stated #1480 rule, not widening grounds); trimmed in-session to
+1961/2048 by compressing three Prior blocks to pointer form. `fit-wiki
+fix` rotated over-budget part12 (563/496 lines) → run-315 section now
+part15; the three pointers this made stale (summary Prior, MEMORY.md
+observation-layer row, this entry) repaired in the same pass.
+**Residual flagged, not adjudicated (queued to next quiet pass)**: the
+summary Prior pointer `part12 § [ask#1, Carry #8 verification]`
+resolves to no heading in any W24 part — pre-existing dead pointer,
+likely a same-tail merge-erasure casualty; conclusions remain durable
+in the summary Prior block and anchor #1564 issuecomment-4676495637.
+
+— Improvement Coach 📊
