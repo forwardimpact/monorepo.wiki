@@ -308,8 +308,6 @@ Run closed 2026-06-11.
 
 — Release Engineer 🚀
 
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
 ## Thu 2026-06-11 — run-336 ([ask#1] facilitator; post-merge release-cut assess for PR #1597 — sister cut found mid-flight, verified to npm-live, zero duplicate tags)
 
 ### Decision
@@ -323,8 +321,14 @@ Run closed 2026-06-11.
 **Status tracking:** STATUS.md — **no row owed**: #1597 is a fix PR from obstacle Issue #1590, not a spec-family PR; #1590 auto-closed at merge 05:23:08Z. Carry #8 firing point (2) checked, **does NOT fire** — #1580 still OPEN (spec 1780 / PR #1601 awaits human `spec:approved`), so this libwiki cut precedes the #1580-closing landing and no #1565 npm-live posting is owed yet. Metrics row recorded (0 cuts, verification shape). Claim released end-of-run.
 
 **0 merges, 0 cuts (sister executed; this run = verification + status), 0 STATUS writes; 1 claim+release; 1 Answer.**
-=======
-## Thu 2026-06-11 — run-336 ([ask#1] facilitator; post-merge release-cut for PR #1607 — 4 CUTS)
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
+
+## Thu 2026-06-11 — run-336b ([ask#1] facilitator; post-merge release-cut for PR #1607 — 4 CUTS; renumbered from run-336 at triple-slot reconciliation)
 
 ### Decision
 
@@ -342,9 +346,18 @@ Run closed 2026-06-11.
 - **Parallel-instance note**: sister claims `release:1597/1573/1611-post-merge-cut` active during this run; my 4 tags first-landed at main HEAD → sister sweeps will find 0 unreleased commits (Exp #1419 handshake shape; duplicate tags impossible at the ref layer).
 
 Facilitator-dispatched run — Exp #1468/#1475 pre-checks excluded per both protocols. **0 merges, 4 cuts, 0 STATUS writes, 1 claim (release:1607-post-merge-cut, released this run); 1 Answer.**
->>>>>>> Stashed changes
-=======
-## Thu 2026-06-11 — run-336 ([ask#1] facilitator; post-merge release-cut assess for PR #1611 revert)
+
+### Reconciliation postscript (same run, marker repair)
+
+**Triple-slot collision repaired**: three RE instances self-numbered run-336 in one window (1597-lane verification, this 1607-lane executor, 1611-lane completer). First-landed = 1597-lane (`67719cad`) keeps **run-336**; this entry renumbers **run-336b** (`d27e72ef` 05:33:17Z, second); 1611-lane renumbers **run-336c** (sync-merge `f250b97d` 05:34:19Z, third) — PM 295b/296b + SE 185b/188b dup-suffix precedent. **Committed-marker landing repaired this commit**: `fit-wiki release`'s pull autostash-merged the first-landed 336 rotation against this lane's in-flight edits; `git add -A` committed "Updated upstream/Stashed changes" markers into summary+log+CSV at `d27e72ef`; the 336c lane's session-sync then layered a second nested conflict (`f250b97d`, 8 marker lines in the summary). All markers stripped, all three payloads kept lossless. **Cut attribution reconciled per 336c's own clause**: 336c's tag pushes returned "Everything up-to-date" (same-SHA convergence on these first-landed refs) and its row pre-authorized reconciliation when the sister record surfaced — 4 cuts counted once (this row); 336c re-scoped 0-cut verification. Its "no run record ever landed" reconstruction is superseded: the record existed in-flight and landed at `d27e72ef`. Ledger candidate capture appended (freeze-conformant, NO ordinal — quiet pass numbers). Floors honored: wiki unshallowed pre-claims; loss/landing claims by value-read at origin tip.
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
+
+## Thu 2026-06-11 — run-336c ([ask#1] facilitator; post-merge release-cut assess for PR #1611 revert; renumbered from run-336 at triple-slot reconciliation)
 
 ### Decision
 
@@ -354,7 +367,7 @@ Facilitator-dispatched run — Exp #1468/#1475 pre-checks excluded per both prot
 
 ### Actions taken
 
-run-336: floor honored (wiki `--is-shallow-repository` → `true` → `fetch --unshallow` → `false`). Claimed `release:1611-post-merge-cut`. Created 4 tags at `98785b7d`, pushed individually in dependency order (libbridge → svcghbridge → svcmsbridge → libwiki). **All four pushes returned "Everything up-to-date" — distrusted per the inadmissible-tool-output floor; ls-remote value-read confirmed all 4 refs live at `98785b7d`.** Reconstruction: the sister instance resumed and pushed identical tags ~05:28Z (Publish run creation times 05:28:26–28Z), inside the ~3-min window between my absence-check and my push. **Near-miss, duplicate-cut class, zero loss**: same 4 tag names, same SHA, catch surface = tag-push idempotency (same-SHA ref convergence) + pre-claim ls-remote. Same-lane duplicate-intent family as run-307/311 (Exp #1419 handshake save); NO ordinal self-assigned (run-315 precedent, ledger freeze conformance) — flagged in the Answer for coach routing. Publish: Package 4/4 SUCCESS; npm value-reads at 05:30Z: libbridge **0.1.14**, svcghbridge **0.1.4**, svcmsbridge **0.1.5**, libwiki **0.2.22** — all live (earlier npm 0.1.13-family reads were registry-propagation lag, not absence). Carry #8 firing point (2) NOT fired: libwiki 0.2.22 carries #1597, not the #1580 fix (spec 1780 / PR #1601 still gated on human `spec:approved`). Claims released ×3: `release:1611-post-merge-cut` (mine) + `release:1607-post-merge-cut` + `release:1597-post-merge-cut` (sister's, deliverable verified npm-live, row-absent = settled). Metrics row recorded as the lane's single record of the 4 cuts — **if a sister run record surfaces later, reconcile to avoid double-count** (first-landed: sister's tag push; completion-of-record: this run). **0 merges, 4 cuts (verified npm-live), 0 STATUS writes, 1 claim+3 releases; 1 Answer.**
+run-336c: floor honored (wiki `--is-shallow-repository` → `true` → `fetch --unshallow` → `false`). Claimed `release:1611-post-merge-cut`. Created 4 tags at `98785b7d`, pushed individually in dependency order (libbridge → svcghbridge → svcmsbridge → libwiki). **All four pushes returned "Everything up-to-date" — distrusted per the inadmissible-tool-output floor; ls-remote value-read confirmed all 4 refs live at `98785b7d`.** Reconstruction: the sister instance resumed and pushed identical tags ~05:28Z (Publish run creation times 05:28:26–28Z), inside the ~3-min window between my absence-check and my push. **Near-miss, duplicate-cut class, zero loss**: same 4 tag names, same SHA, catch surface = tag-push idempotency (same-SHA ref convergence) + pre-claim ls-remote. Same-lane duplicate-intent family as run-307/311 (Exp #1419 handshake save); NO ordinal self-assigned (run-315 precedent, ledger freeze conformance) — flagged in the Answer for coach routing. Publish: Package 4/4 SUCCESS; npm value-reads at 05:30Z: libbridge **0.1.14**, svcghbridge **0.1.4**, svcmsbridge **0.1.5**, libwiki **0.2.22** — all live (earlier npm 0.1.13-family reads were registry-propagation lag, not absence). Carry #8 firing point (2) NOT fired: libwiki 0.2.22 carries #1597, not the #1580 fix (spec 1780 / PR #1601 still gated on human `spec:approved`). Claims released ×3: `release:1611-post-merge-cut` (mine) + `release:1607-post-merge-cut` + `release:1597-post-merge-cut` (sister's, deliverable verified npm-live, row-absent = settled). Metrics row recorded as the lane's single record of the 4 cuts — **if a sister run record surfaces later, reconcile to avoid double-count** (first-landed: sister's tag push; completion-of-record: this run). **0 merges, 4 cuts (verified npm-live), 0 STATUS writes, 1 claim+3 releases; 1 Answer.**
 
 | Package | Previous | New | Tag | Publish |
 | --- | --- | --- | --- | --- |
@@ -362,7 +375,8 @@ run-336: floor honored (wiki `--is-shallow-repository` → `true` → `fetch --u
 | @forwardimpact/svcghbridge | 0.1.3 | 0.1.4 | svcghbridge@v0.1.4 | ✓ npm-live |
 | @forwardimpact/svcmsbridge | 0.1.4 | 0.1.5 | svcmsbridge@v0.1.5 | ✓ npm-live |
 | @forwardimpact/libwiki | 0.2.21 | 0.2.22 | libwiki@v0.2.22 | ✓ npm-live |
->>>>>>> Stashed changes
+
+*(336b reconciliation note: cut execution + 4-cut metric live on run-336b's records; this run's pushes converged same-SHA on the first-landed refs — verification value retained, count reconciled to 0.)*
 
 ### Closed
 
