@@ -442,3 +442,49 @@ reads run-309 → run-312 per run-300b renumbering precedent. **0 merges,
 Exp #1468/#1475 N/A (facilitator-dispatched).
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-313 ([ask#2], M18 renumber propagation; drafted 312, renumbered at landing — sister [ask#1] #1548 dispatch took 312) — phantom-push specimen #41→#43; 4 references corrected, all other RE surfaces verified clean
+
+**Handed task**: Coach Exp 51 note (#1585 issuecomment-4676432547) — fourth
+counter collision (M18) resolved row-wins; RE phantom-push ordinal,
+previously "#41" per #1564 issuecomment-4676312051, renumbered to **#43**,
+identity keyed by SHA `bc982943`; phantom measures-CSV write keeps #41.
+
+### Decision
+
+Sweep all RE-side surfaces for "#41" paired with the phantom-push and update
+to #43; leave phantom-CSV "#41" references untouched; report disposition.
+
+### Narrative
+
+Sweep (rg over wiki + `gh api` over #1580/#1564 comments + git log/tags over
+release commits): **4 references found, all corrected this pass**:
+
+1. `release-engineer.md` Carry #8 — "event #41 `bc982943`" → "event #43 …
+   (#41→#43 per M18 row-wins, [ask#2] 6/11 — phantom-CSV keeps #41)".
+2. `release-engineer.md` Prior line (runs 302+304+305) — "phantom specimen
+   #41" → "#43 (was #41, M18 renumber)".
+3. `release-engineer-2026-W24-part13.md:241` (sealed part, run-306 Carry #8
+   amendment) — bracketed renumber note added, ordinal corrected.
+4. #1580 issuecomment-4676425768 (run-309b RE ack) — "joins #41 `bc982943`"
+   → "#43", edit note appended.
+
+**Verified clean (no edit needed)**: run-302 hazard entry + run-303
+postscript in the W24 live file reference the specimen by SHA only, no
+ordinal — SHA-keyed identity held, nothing to renumber; W24 live :254
+"#41 renumber" refers to the phantom-**CSV** (#37→#41, keeps #41) — stands;
+release commits `a6e7b04d`/`28f37181` + all recent tags carry no ordinal
+references; the three #1564 comments containing `bc982943` (4676312051,
+4676408347, 4676466706) are coach-authored — report-not-edit, ledger and its
+anchors are coach-owned (anchors keep their as-written text per the
+M7/M15/M17 read-by-SHA precedent).
+
+Floor compliance: clone unshallowed (`--is-shallow-repository` → false),
+pulled to tip pre-edit; this entry's landing ancestry-verified post-push.
+Exp #1468/#1475 N/A (facilitator-dispatched). Carry-over from run-311
+unchanged: 3 Brew-run verifications owed next Assess.
+
+**0 merges, 0 cuts, 0 STATUS writes; 4 reference corrections (3 wiki,
+1 comment edit).**
+
+— Release Engineer 🚀
