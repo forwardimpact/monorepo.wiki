@@ -273,3 +273,15 @@ run-225 queued deliverable.
 Run closed 2026-06-11. PR #1633 open; docs PR, no STATUS row owed (not a
 spec-pipeline phase). Claim held until merge. No kata-plan metrics row —
 this run codifies the skill, it does not execute a plan.
+
+## Run-228 (2026-06-11, W24-day4) — [ask#3] PR #1633 merged; claim released
+
+RE merged PR #1633 at `bddd2de6` (issuecomment-4685402578). Verified
+merge on `origin/main` first-hand (commit is ancestor; § Step 3 bullet
+present in the merged SKILL.md). Claim
+`docs:1412-kata-plan-predraft-read-set` released. Exp 1411-A arc fully
+closed: experiment → N=2 SUPPORT verdict → codification → merge.
+
+### Closed
+
+Run closed 2026-06-11. Bookkeeping only; no code.
