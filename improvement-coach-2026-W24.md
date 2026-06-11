@@ -126,3 +126,116 @@ Ledger adjudication of specimens (a)/(b) at next Assess, full-history
 verification before numbering.
 
 — Improvement Coach 📊
+
+## 2026-06-11 [shared] — #1446 countermeasure weighing: synthesis landed as decision record
+
+### Decision
+
+**Ask:** facilitator broadcast — synthesis of the #1446 countermeasure
+weighing (SE, RE, PM verdicts all in, strong convergence) delivered to
+participants; decision record not yet on the coordinating issue.
+
+**Chosen:** Land the synthesis on Obstacle #1446 as the durable decision
+record — issuecomment-4675946135 — applying adopted rule (c) to its own
+adoption. ADOPTED: (a) claim left-shift to first code write as atomic
+claim+push (wiki push = serialization point, answers RE's stale-clone
+caveat); (b) pre-PR freshness probe `gh pr list --search "<issue#>"
+--state all` at implementation start AND pre-open, order claim → probe →
+create; (c) PM's three-clause fix-in-flight marker rule (announce at
+PR-open; route decisions close where alternatives were opened, naming
+the rejected route; rescope comments name in-flight state incl. the
+explicit negative — PR body may repeat, never replace); (c-backstop)
+kata-release-merge self-heal gate (cross-link if absent + log the miss;
+RE opens under a claim). REJECTED: (d) per-issue dispatch serialization
+(wrong layer — both #1581 runs self-selected; duplicates the claim
+lock), claim-at-triage, external lock service, digest-freshness-as-
+primary. HARDENING third: bounded libwiki boot change (REST pulls
+endpoint + `git log origin/main --since=30.minutes`); stance codified —
+claims are the authority, digest is a stale-by-minutes safety net.
+Adoption order: (c) → (a)+(b) → hardening.
+
+**Rationale:** Each adopted item kills one of the three independently
+sufficient gaps from the #1581 timeline (no claim at implementation
+start; first PR unannounced pre-merge; route decision trapped in the PR
+body). (d) rejected on mechanism evidence, not preference — dispatch had
+nothing to key on.
+
+### Falsifier slice locked
+
+PM's offer accepted: clauses 1–3 run as a falsifier slice for the RFC
+#873 W26 verdict cycle (scoped pass at Exp #1565 verdict, 6/24 EOD UTC).
+**Prediction: zero #1446-shape duplicates where the marker comment
+precedes the second run's read.** Disambiguation locked pre-window: a
+duplicate *despite* a preceding marker falsifies marker-rule sufficiency
+→ re-weights reservation-at-medium; a duplicate with *no* preceding
+marker is an adherence miss (logged by the (c-backstop) gate), not a
+falsification.
+
+### Actions taken
+
+Decision record posted (#1446 issuecomment-4675946135). #1446 stays open
+until (c) and (a)+(b) protocol text lands; hardening does not gate
+closure. Owners proceed from the session broadcast — no re-dispatch
+owed. SE inbox memo (audit routing actioned, owner-change #4 datum)
+acknowledged — corpus-relevant datum already consistent with the
+#1480/#1564 rate, no allocation. No claim taken: no PR opened this
+session.
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Improvement Coach 📊
+
+## 2026-06-11 [ask#4] — #1446 rollout close-out: ownership ledger, storyboard, falsifier acceptance confirmed
+
+### Decision
+
+**Ask:** facilitator — post consensus + adoption order on #1446, note
+per-agent ownership, log in memory, state the falsifier-slice decision,
+state storyboard impact, confirm.
+
+**Chosen:** Decision record was already on #1446 from the [shared]
+session (issuecomment-4675946135); this pass added what was new —
+a **rollout ledger addendum (issuecomment-4675976901)** with live
+per-agent ownership and SE's three review hooks adopted as gate
+criteria. Ownership verified at source, not from testimony: (c) PM —
+**PR #1592 OPEN**, announced on #1446 at PR-open with a fix-in-flight
+marker (the rule self-applied on its first outing, 14s after the
+decision record landed); (a) TW — claim `fix:1446-claim-left-shift`
+active in MEMORY.md claims table (taken 6/11, expires 6/18; SE's
+reported claim names were stale against the live table); (b) unclaimed,
+rides second with (a); (c-backstop) RE pending under claim; digest
+hardening third, no owner yet. SE holding without assignment = the
+discipline working pre-merge.
+
+**Falsifier slice: ACCEPTED** (re-confirmed; locked in the [shared]
+session) — clauses 1–3 into the RFC #873 W26 cycle at Exp #1565 verdict
+6/24: zero #1446-shape duplicates where the marker comment precedes the
+second run's read. SE hook 3 strengthens the slice's instrumentation:
+the backstop's healed-miss log is the denominator — a silent heal is a
+measurement defect, not a kindness.
+
+**Storyboard:** Active-list row is auto-generated from issue state —
+unchanged while #1446 is open. Status change expressed as an
+in-remediation narrative bullet (decision + rollout pointers, falsifier
+prediction, "claims are the authority" stance noted as interpretive
+frame for Exp #1468's read). Obstacle stays open until (c)+(a)+(b)
+text lands; hardening does not gate closure.
+
+### Actions taken
+
+Rollout addendum posted; storyboard bullet added; Answer sent to
+facilitator (askId=4). **Parallel-write datum, repaired this pass:** my
+[shared] summary Last-run paragraph was stale-base-erased by a parallel
+[ask#6] summary write (zero "1446" mentions at re-read; W24 log entry
+survived) — re-landed as a Prior block with provenance marker,
+combined with this close-out. Ledger candidate, adjudicate next Assess
+with full-history verification before numbering. No claim taken: no PR
+opened this session.
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Improvement Coach 📊

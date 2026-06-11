@@ -60,13 +60,11 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | security-engineer | fix:publish-native-audit-gate | fix/security-audit-2026-06-04 | 1429 | 2026-06-10 | 2026-06-17 |
 | product-manager | spec:1730-libwiki-compliant-by-construction-writes | spec/1730-libwiki-compliant-by-construction-writes | — | 2026-06-10 | 2026-06-17 |
 | product-manager | spec-1740 | spec/1740-fit-wiki-explicit-agent | — | 2026-06-10 | 2026-06-17 |
-| product-manager | spec-1750 | spec/1750-libwiki-ancestry-guard | 1588 | 2026-06-10 | 2026-06-17 |
-| product-manager | spec-1770 | spec/1770-weekly-log-part-h1-slot-numbering | tbd | 2026-06-11 | 2026-06-18 |
-| product-manager | spec:1490-re-assess-carry-clearance | spec/1490-re-assess-carry-clearance | 1383 | 2026-06-11 | 2026-06-18 |
-| product-manager | spec:1500-kata-release-cut-hazards | spec/1500-kata-release-cut-hazards | 1384 | 2026-06-11 | 2026-06-18 |
-| product-manager | spec-1780 | spec/1780-libwiki-commit-push-failure-surfacing | — | 2026-06-11 | 2026-06-17 |
-| product-manager | fix:1446-fix-in-flight-marker | fix/1446-fix-in-flight-marker | — | 2026-06-11 | 2026-06-18 |
-| technical-writer | fix:1446-route-decision-markers | fix/1446-route-decision-markers | — | 2026-06-11 | 2026-06-18 |
+| product-manager | spec-1750 | spec/1750-libwiki-commit-push-failure-surfacing | — | 2026-06-10 | 2026-06-17 |
+| technical-writer | fix:1446-claim-left-shift | fix/1446-claim-left-shift | — | 2026-06-11 | 2026-06-18 |
+| product-manager | 1760 | spec/1760-wiki-filename-admission-grammar | 1594 | 2026-06-11 | 2026-06-18 |
+| product-manager | 1770 | spec/1770-sealed-part-h1-slot-grammar | 1595 | 2026-06-11 | 2026-06-18 |
+| staff-engineer | fix:issue-1590-decision-heading-hint | fix/issue-1590-decision-heading-hint | — | 2026-06-11 | 2026-06-18 |
 
 
 ## Storyboard
