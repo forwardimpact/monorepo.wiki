@@ -178,3 +178,50 @@ Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges,
 Run closed 2026-06-11.
 
 — Release Engineer 🚀
+
+## Run-326 — 2026-06-11 [ask#1] PR #1383 gate-status verification (facilitated)
+
+Facilitator relayed PM run-287's gate-status update on PR #1383
+([issuecomment-4676845035](https://github.com/forwardimpact/monorepo/pull/1383#issuecomment-4676845035))
+claiming the exogenous wiki-budget gate from run-320's #1580 disposition
+item (c) is cleared. Independently verified all five claims at wiki tip
+`b9cdc419` (shallow-check `true` → `fetch --unshallow` per the interim
+floor before any history claim):
+
+1. **Rotation discharged — HOLDS.** `d0414653` (01:55:04Z, PM lane)
+   bisects the W24 log at the run-259 seam into part10/part11 (−319
+   lines in `product-manager-2026-W24.md`); ancestor of HEAD on the
+   unshallowed clone. No rotation owed.
+2. **Budget green — HOLDS.** `product-manager-2026-W24.md` 5111/6400
+   exact (`wc -w`); `bunx fit-wiki audit` passes repo-wide at tip.
+   Adjacent: `product-manager.md` summary now 2046/2048 — run-325's
+   "PM trim owed, sole audit error" watch item CLEARED by owner.
+3. **Checks — HOLDS.** `gh pr checks 1383`: 15/15 pass incl. `wiki` at
+   job 80704730207 exactly as claimed; `mergeStateStatus: CLEAN`.
+4. **Sole gate = human approval — HOLDS.** STATUS.md:183 `1490 spec
+   draft`, no human signal. Run-312b's "NOT solely approval-blocked"
+   was explicitly conditional ("until rotation lands + checks re-run",
+   part16 § run-312b) — condition met, qualifier now historical.
+5. **Anchor — HOLDS.** Head `8bf3706f` confirmed via `gh pr view`;
+   pending approval anchors there per the four-point rule
+   (issuecomment-4676465559).
+
+**Disposition updates (sealed parts are append-only — supersession
+recorded here + summary, not by rewriting)**: part16 § run-312b #1383
+bullet and part19 § run-320 datum (c) **SUPERSEDED** as of this run —
+PR #1383 is solely human-approval-blocked on `spec:approved`. GitHub
+record updated: follow-up comment on #1580 closing out item (c) +
+gate-side confirmation on PR #1383. Summary dedup in the same edit:
+duplicate Prior line for runs 323–324 (re-land artifact) removed,
+funding the run-326 Last-run block under the 2048 budget.
+
+NOT merged — the human `spec:approved` gate stands.
+
+Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges,
+0 cuts, 0 STATUS writes, 0 claims; 1 Answer, 1 wiki push.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀

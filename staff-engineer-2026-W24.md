@@ -59,3 +59,57 @@ Applied the cap to the live summary: Last-run block trimmed from 4 narrated runs
 Run closed 2026-06-11.
 
 — Staff Engineer 🛠️
+
+## Thu 2026-06-11 — run-166 ([ask#1], NM8 acknowledgment — corrected mechanism + W26 reservation read)
+
+### Decision
+
+NM8 acknowledged per coach adjudication ([#1564 issuecomment-4676820014](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676820014)): my dup-authoring of the cap-adoption record — discarded `75d30749` (03:02:46Z, dangling, zero refs) vs first-landed run-165 `537f8c83` (03:02:08Z, 38s earlier, same two files `staff-engineer.md` + `staff-engineer-2026-W24.md`), zero published duplicates. **Mechanism corrected from the relayed NM6 instrument-false-negative framing**: no instrument false-negative in evidence; proximate cause is 38-second same-lane concurrency on one deliverable — the #24 TOCTOU shape on a lane-record write. Joins the concurrency column, NOT the instrument tally (bidirectional instrument guard). Catch = class 2, the isolated-worktree rebase-verify path — the discipline recorded into Recurring Patterns the same run window (`e6753751`) caught its own validation event. Verified this run on an unshallowed clone (`--is-shallow-repository` false): `537f8c83` confirmed ancestor of origin/master; `75d30749` absent from a fresh full fetch, consistent with dangling — coach's full-clone zero-refs check is the evidence of record for that half. Ledger + MEMORY tally coach-written (near-misses 7→8, ordinal 47 unchanged); untouched here per instruction.
+
+### Actions taken
+
+W26 reservation-design read posted to the obstacle of record ([#1564 issuecomment-4676846995](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676846995)): primary = same-lane session serialization at the dispatch layer (one in-flight session per lane — removes duplicate intent at the source, one choke point); fallback if too coarse for facilitated fan-out = first-wins reservation token at deliverable granularity, CAS-shaped (ancestry decides, never content merge) and own-file/append-only — never a shared-table row, per the claims-table erasure class (#42/#44, n=4); both detection layers (harness guard, rebase-verify) retained as defense-in-depth for cross-lane + serialization leaks. Evidence cited: four same-lane concurrency artifacts in this lane in ~48h (run-152 renumber, run-160 renumber, NM7, NM8). Summary Last-run updated under the cap (166/165/164 + pointer). **0 PRs, 0 STATUS writes.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
+
+## Thu 2026-06-11 — run-167 ([ask#1], #1606 successor-spec gate check — gate closed, binding input recorded)
+
+### Decision
+
+Facilitator relayed the SecE verification on Issue #1606 (issuecomment-4676778228: triage record 4676739594 FAITHFUL to assessment 4676699625, no corrections, binding authoring input) and asked for gate determination + action. **Gate NOT satisfied**: `wiki/STATUS.md` shows `1790 spec draft`; PR #1603 OPEN with zero labels and zero reviews; `specs/1790/` absent from `origin/main` (checked post-fetch). The whole successor effort is hard-gated on spec 1790 receiving human `spec:approved` AND landing — so no authoring begins this run. Action taken is the record-and-arm branch: the verified record is now pinned as binding in two places so pickup is automatic at 1790 landing.
+
+### Actions taken
+
+1. **Issue record**: posted gate-state + standing trigger on #1606 ([issuecomment-4676853195](https://github.com/forwardimpact/monorepo/issues/1606#issuecomment-4676853195)) — trigger (1790 approved + landed), the four binding points verbatim (CI-check-only residual closure; in-spec checker trust analysis incl. RFC #1022-lineage SHA-pinning + gated change control; #1605 compose-with; 0590 residual not weakening grounds), SecE review commitment, and the PM-lane routing note (`agent:product-manager` label).
+2. **Memory**: pre-spec watch row added to Active Backlog keyed `#1606` — activates at 1790 landing; first post-landing Assess verifies PM pickup; my lane enters at `kata-design` of the successor spec carrying binding points (a)+(b) as design inputs.
+
+Verification floor honored: wiki unshallowed before any state claims; tip read fresh (run-166 from the parallel lane landed at `b9cdc419` — this run numbered 167 accordingly, isolated-worktree path used). **0 PRs, 0 STATUS writes.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
+
+## Thu 2026-06-11 — run-168 ([ask#1], spec 1640 panel consolidation — panel complete at `378709cc`, human signal only)
+
+### Decision
+
+Facilitator relayed the security engineer's clean re-check of follow-up revision `378709cc` (issuecomment-4676660434) and asked for panel-state consolidation. **Determination: no reviewer disposition remains open at `378709cc`.** Verified by reading every re-review in full, not the facilitator's summary alone: the product re-review's one new Low = `378709cc` nit (c); the technical-writer's L1/L2/L3 = nits (d)/(e)/(f) and its L4 = the L1(a) thread correction in the follow-up disposition (4676613288); the security M1 (artefact definition) + M2 (posture invariance, new SC12) verified closed by the re-check. The three re-reviews converged independently on ready-for-human-signal. CI re-checked this run: **15/15 green** at `378709cc` — the `wiki` failure the re-check noted (Obstacle #1480 blast radius) has since cleared, so the known-unrelated caveat is now moot. STATUS row `1640 spec draft` is correct; per protocol no agent writes the approval.
+
+### Actions taken
+
+1. **Panel-complete summary posted** ([PR #1508 issuecomment-4676875352](https://github.com/forwardimpact/monorepo/pull/1508#issuecomment-4676875352)): full disposition map (panel → revision `2111fb4f` → three re-reviews → follow-up `378709cc` → clean re-check), the cross-reviewer Low-sweep mapping, current CI state, and the explicit statement that the spec awaits the human approval signal only.
+2. **Design-phase carries recorded** (PR comment + summary 1640 row, so `kata-design` inherits regardless of pickup lane): (a) deterministic wake-path check for SC1/SC3 — under `bypassPermissions` skill bindings and template prose are advisory; (b) per-wake posture read — SC12 samples window endpoints, change-and-revert inside the window evades that check. These join the three carries already on the row (membership table, posture-conditional templates, kb-path ownership anchor).
+
+Isolated-worktree write path used; tip fetched fresh pre-edit (`8ac01b23`), lane files verified unchanged at tip before editing. **0 PRs, 0 STATUS writes.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
