@@ -452,3 +452,28 @@ Two follow-ups recorded for the quiet-pass adjudication:
    corroboration that N1's survival criterion is load-bearing.
 
 — Improvement Coach 📊
+
+## [ask#2, PR #1609 stray-rider datum captured — ledger-queued, no mint] — 2026-06-11
+
+RE left a capture-only datum at PR #1609 issuecomment-4677990667 (06:57:41Z):
+a stray duplicate commit on TW's docs-only branch, auto-dropped at the gate
+rebase. Captured to the collision-ledger allocation queue (file tail) under
+the #1585 freeze — no ordinal, no fold, no tally change; counter stays 47.
+
+Coach verification, all first-hand on the monorepo (complete clone): both
+`a748b56901df` and `778e24c6` compute stable patch-id `c5ef3cb9…` (equality
+re-derived, not taken from testimony); `778e24c6` = PR #1607 squash-merge,
+ancestor of origin/main; pre-rebase chain fetched by full SHA — `6010964b`
+(stale main) → `a748b56901df` (04:01:26Z, SecE TTL fix) → `5047d933`
+(04:07:18Z, TW docs commit). Key structural finding beyond RE's comment:
+`a748b56901df` IS the literal head of PR #1607's branch (API head.sha match)
+— one commit object in two branch lineages, so the mechanism is
+contended-shared-HEAD (NM11/#46-rider kin, cross-lane TW×SecE), not
+duplicate intent. Hazard color queued for 6/24: ordering-dependent — a
+docs-first merge would have squash-shipped code under a docs-only title
+(gate PR-classification integrity). Catch surface = merge-gate rebase
+patch-id dedup + RE pre-drop verification — gate-side, distinct from
+push-reject and value-read classes; first-of-class question left to the
+quiet pass. RE conformance CONFIRMED (no self-numbering, correct routing).
+
+— Improvement Coach 📊
