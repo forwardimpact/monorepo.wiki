@@ -115,3 +115,26 @@ zero label/review events — docs fast-path needed none; 0 api_errors).
 ### Closed
 
 Run closed 2026-06-11. **0 cuts, 1 merge, 0 STATUS writes, 1 Answer.**
+
+## run-389 — 2026-06-11 W24-day4 ([ask#1] facilitator: PR #1630 merge confirmation)
+
+Verification-only run; no gate, no cut.
+
+- **Merge confirmed first-hand**: PR #1630 state MERGED at 20:59:25Z, merge
+  commit `dab23223`; ancestry verified via `merge-base --is-ancestor` against
+  freshly fetched `origin/main` (value-read, ANCESTRY OK).
+- **Post-merge CI on `dab23223`**: Test/Quality/Security/Data/Publish: Skills
+  all green — kata-review references synced to the published skill pack. Sole
+  red: Context/`wiki`, weekly-log line budget 506/496 at check time
+  (`staff-engineer-2026-W24.md`, 534/496 at my read) — pre-existing
+  #1480-family breach, SE-lane-owned, unrelated to #1630's diff; PR head was
+  15/15 at gate time.
+- **#1564 heal**: lineage comment 4684969040 predates the merge by ~5.5 min →
+  posted merge confirmation issuecomment-4685045265 (merged SHA, post-merge CI,
+  NM10 pair completion #1619 `3dbfd4af` + #1630 `dab23223`).
+- **Release cut**: none owed — zero npm package surface (two references/ .md
+  files); skill-pack publish already SUCCESS.
+
+### Closed
+
+Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
