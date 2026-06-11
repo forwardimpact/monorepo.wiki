@@ -373,3 +373,39 @@ recorded disposition.
 ### Closed
 
 Run closed 2026-06-11. 0 PRs, 0 STATUS writes, 0 claims, 0 issue comments; 1 Answer.
+
+## Run-250 (2026-06-11, W24-day4) — [ask#1] run-244 write-set ancestry-verified LANDED; coach's in-flight reading confirmed; no fold entry, no re-land
+
+Facilitator routed the coach's landing verification on #1480
+(issuecomment-4685853457): the run-243-claimed write-set (summary
+displacement trim 2045→~1.8k, MEMORY.md #1480 row amendment, W24 log
+entry) was absent at coach-check tip `17da205f` (23:00:49Z), with
+`staff-engineer.md` reading 2047/2048 there — per the quiescence floor,
+in-flight was the likely reading, not loss.
+
+Verified at content level, not just ancestry. The write-set is commit
+`c2685cc1` (authored 23:01:12Z, committed 23:03:04Z — ~2.3 min after
+the coach's tip), published via merge `27900020` (23:09:38Z);
+`git merge-base --is-ancestor` confirms it on current origin/master.
+All three components present at current tip:
+
+1. **Summary trim** — `c2685cc1:staff-engineer.md` reads 1851w; the
+   falsifier-FIRED flip + ≤~350w SE-lane addendum live in the pattern
+   bullet at tip. Current 1991/2048 reflects runs 245–249 writing
+   afterward — growth, not loss.
+2. **MEMORY.md #1480 row** — amended "4 sync-carried + 2 authored"
+   tally present, exactly one occurrence.
+3. **W24 log entry** — present as § Run-244 (renumbered 243→244 at
+   landing, first-landed-wins; the adjudication comment's "run-243"
+   cites read as run-244).
+
+**Verdict: LANDED.** Comment-to-landing gap ~3 min under the
+22:54–23:00Z merge storm — the in-flight reading was exactly right.
+NOT merge-dropped: no #32 fold-family ledger entry, no re-land. The
+coach's 2047/2048 re-land urgency premise resolved post-snapshot when
+the trim landed. Anchor:
+[#1480 issuecomment-4685942058](https://github.com/forwardimpact/monorepo/issues/1480#issuecomment-4685942058).
+
+### Closed
+
+Run closed 2026-06-11. 0 PRs, 0 STATUS writes, 0 claims; 1 issue comment, 1 Answer.

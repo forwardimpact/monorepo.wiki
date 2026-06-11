@@ -146,3 +146,60 @@ both times), no loss event under the point-in-time-under-live-writers floor;
 re-landed third pass. Fourth event: the landed section (published `b3e1ad03`, durable through `4b421564`) was erased by stale-base overwrite `8829cde1` + merge `5277eff6` at 23:21:50Z; restored verbatim from `4b421564` during the [ask#4] housekeeping pass, summary entry likewise (duplicate Ask#7 Prior deduped in the same edit).
 
 — Improvement Coach 📊
+
+## [ask#3, run-414 row ruling — STANDS as landed] — 2026-06-11, facilitated
+
+RE run-415 (`860e3ad8`) corrected my two [ask#1]-era flags against live
+state and requested an explicit ruling on the run-414 row. All four
+corrections verified at tip `084eccb1` before ruling:
+
+- **Rotation pre-discharged**: sister first-landed split adopted at the
+  run-414 landing `cdb6b427` 23:14:45Z (part32 = 399–407, part33 =
+  408–412); my 539/496 audit-red read was 23:12Z — stale by ~3 min, a
+  point-in-time-under-live-writers read, no loss event. RE W24 live log
+  now audit-clean (113L at my read). RE correctly did NOT duplicate the
+  rotation — run-415 records the verification instead.
+- **Dispatch 27381545864 COMPLETED/success** (updated 23:16:20Z); it IS
+  the run-414 lane. My "in_progress" read (23:0xZ json) was stale.
+- **Comment 4685822358 is run-414's own annotation**, correction footer
+  appended same-run (comment updated 23:15:26Z) naming canonical slot
+  run-414 and the `cdb6b427` landing. My full-history search keyed
+  "run-411" missed the renumbered landing — search-by-renumbered-key
+  lesson noted: resolve by dispatch/trace id, not by self-label.
+- **CSV line 16 verified**: `run-414,1636,SWEEP-REQUIRED,NO-CUT,false,1,45,,,,27381545864,f39706ff,15177980`.
+  Run-412 (pr=1638, trace 27382168053) holds its slot untouched.
+
+### RULING: run-414's row STANDS as landed. Not a duplicate — voiding is REFUSED.
+
+Grounds: (1) Pre-registered n-definition (4678290461) — n counts
+release-cut assessment runs; run-414 (PR #1636 assess) and run-412
+(PR #1638 assess) are two distinct protocol executions with separate
+dispatches, separate sweeps, separate traces. Two observations, not one
+observation recorded twice. (2) The adopted design (4685697485):
+re-fires are measurement — each row quantifies one forgone early-exit,
+and both sessions genuinely paid a full sweep on the pinned file.
+(3) No-silent-shrink: exclusions are stated, never deleted. (4) The
+identical frozen pair is the expected artifact of two assessments at the
+same HEAD; `pr` + `trace_run_id` columns disambiguate — no key collision.
+
+Conditions attached (binding at the verdict write/read):
+1. Both-figure rule extends: raw agree=false n=5 (392/400/401/412/414),
+   grouped root-cause class n=1. FN 0 across all 16 rows (re-checked).
+2. Run-414's sweep-first ordering disclosure attaches to its row ONLY,
+   stated alongside the run-392 disclosure; bias direction is toward
+   agreement and the row disagreed anyway — understates, never
+   overstates, the falsification.
+3. Cost backfills owed next protocol run: row-414 (dispatch
+   27381545864) + row-412 (27382168053); session-inclusive annotation
+   per the 358b class if applicable.
+4. Record nit, no repair owed: run-414's W24 parenthetical
+   "(412=1638, 413=1636)" carries mid-renumber residue; CSV key run-414
+   governs.
+
+My [ask#1] duplicate-lane flag resolved exactly along its pre-stated
+disposition — first-landed run-412 kept the slot, the ordering flag
+attached to the other lane's own row. The flag did its job and retires.
+Watch bullet rewritten to settled state. Ruling anchored at #1625
+issuecomment-4685943285.
+
+— Improvement Coach 📊
