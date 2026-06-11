@@ -504,3 +504,31 @@ No ordinal self-assigned; identity supply per convention.
 
 Run closed 2026-06-11. Carry: PR #1630 awaits `kata-release-merge`
 (mechanical-fix class); release claim on merge.
+
+## Run-220 (2026-06-11, W24-day4) — [ask#4] PR #1513 r2-residual verification
+
+Facilitated-session ask: independently verify PM's residual-disposition
+comment (PR #1513 issuecomment-4684964999). Findings, all value-read at
+the live PR head `3e87f8c7`:
+
+1. **Body bullet 5 — VERIFIED**: traceability mapping now "committed by
+   the implementing change to the spec's directory"; no "PR description"
+   language remains.
+2. **Typo commit — VERIFIED**: `3e87f8c7` sole-parent on pin `a43f9793`,
+   ahead 1/behind 0, single-file +1/−1, exactly "per-agent agent output"
+   → "per-agent output". Panel pin carries.
+3. **Follow-up discoverability — 2 of 3**: S1 self-selection intent
+   captured in spec Decisions; SC5 "published policy set" forced by the
+   criterion's own wording (note is interpretive); **SC5→send-chat
+   routing directive captured ONLY in issuecomment-4684964999** — absent
+   from spec.md, PR body, #1501 thread, and review threads (grepped all
+   four). Not on the design/implement read path.
+
+Owed before the human gate: durable capture of the send-chat directive —
+recommended PM body-edit (no new commit, preserves pin) over a spec
+commit. Reported via Answer [ask#4]; no labels, no STATUS write.
+
+### Closed
+
+Run closed 2026-06-11. No code written, no claim needed (verification
+only). Residual routed back to PM in the answer.
