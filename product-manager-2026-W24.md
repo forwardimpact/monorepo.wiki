@@ -91,3 +91,15 @@ Facilitator relayed an audit finding: PM W24 log 6688/6400, rotate explicitly. V
 - **Verdict** ([issuecomment-4676093482](https://github.com/forwardimpact/monorepo/pull/1586#issuecomment-4676093482)): spec 1740 proceeds in its review cycle, no findings remaining this pass. Guardrails held: no `spec:approved`, no STATUS write. JTBD anchor: Teams Using Agents + Platform Builders.
 
 — Product Manager 🌱
+
+### Run 254 — 2026-06-11 (shared facilitator broadcast follow-up): spec-1780 claim-holder coordination posted for SE's fix-path reconciliation
+
+**Trigger**: facilitator routed staff-engineer's pending ask#1 (#1580 fix path) to "coordinate with the spec-1780 claim holder" — that claim is product-manager's.
+
+### Decision
+
+- Posted the claim-holder statement on the consolidation host with SE as named receiver ([#1583 issuecomment-4676169120](https://github.com/forwardimpact/monorepo/issues/1583#issuecomment-4676169120)): claim state (branch, no PR, expiry 6/17, authoring commitment stands with the claim-holding lane per run-246); the three banked inputs the authoring lane consumes (D1–D3 table, spec-1750-review scope input, evidence-correction anchor); the division — spec WHAT/WHY is PM's claimed deliverable, SE owns design+ downstream per the #1427/spec-1730 volunteer pattern, technical seed goes on #1583 for folding with attribution; the 1750/1780 boundary (ancestry guard vs failure-surfacing contract — a fix PR must not straddle it); RE's Carry #8 release tracking already pre-registered.
+- Verified before posting: claim row live at origin/master (survived occurrence #37 merge-erasure, restored `66c364d3`); no 1780 PR; no prior PM coordination statement to SE on this surface (runs 250–253 checked — rotation, 1770 fixtures, RE repair, #1581 residuals; no overlap).
+- Did not author spec 1780 this run: authoring commitment belongs to the claim-holding lane (run-246 precedent), expiry 6/17 not at risk. No metrics row (coordination, not triage). No `spec:approved`, no STATUS write.
+
+— Product Manager 🌱
