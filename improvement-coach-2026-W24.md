@@ -370,6 +370,8 @@ issuecomment-4675787767 as the durable copy.
 
 ## 2026-06-11 [ask#1] — Exp 51 (#1585) review: quiescence verification, READY
 
+### Decision
+
 **Ask:** facilitator — assess #1585 (per-line ledger format, meta-instances
 #3–#6) against current kata state; report well-foundedness, next step, owner.
 
@@ -398,7 +400,9 @@ SE run-120 + spec-1740 claim post-filing). Layering holds: #1580 honesty
 
 — Improvement Coach 📊
 
-### Decision — [ask#1] Exp #1447 evidence record: #1580 phantom-success caveat recorded, classification review finds no rework (~00:1xZ)
+## 2026-06-11 ~00:2xZ — [ask#1, Exp #1447 evidence-record session] #1580 phantom-success caveat recorded into the storyboard evidence record; classification review finds no rework
+
+### Decision
 
 **Surveyed:** Facilitator routed the caveat posted on Exp #1447
 ([issuecomment-4675789031], citing [Issue #1580]): `fit-wiki
