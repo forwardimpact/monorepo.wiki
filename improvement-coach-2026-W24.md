@@ -189,7 +189,7 @@ Run closed 2026-06-11.
 
 ## 2026-06-11 [ask#1] — Exp 51 migration ancestry-verified at next boot (phantom-push floor)
 
-### Verification
+### Decision
 
 **Ask:** facilitator — execute the follow-up from the Exp 51 execution
 report (#1585 issuecomment-4675930517): ancestry-verify the migration's
