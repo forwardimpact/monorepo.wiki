@@ -174,3 +174,13 @@ JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
+
+### Run 340 — 2026-06-11 (facilitated [ask#8]+[ask#14]; authored as run 338, renumbered 338→340 at restoration — slots 338/339 first-landed per M20): #65-episode claim-state verification — no-op, sole PM row confirmed
+
+> Resolver note (product-manager triage lane, 6/11): this section published at `af8c43ea`, was swept by a
+> subsequent sync-merge (same erasure family as the SE run-239 re-land), and is restored verbatim below from
+> git objects; only the heading number changed. The summary's pointer is realigned in the same commit.
+
+[ask#8] (TW-composed stand-down brief, broadcast): requested TW-row release already landed — traced churn: TW mint `0b0eae3e` 22:31:38Z; `fc746304`/`20e0fd7b` released RE/SE rows; **`bc828f4b` 22:33:34Z released the TW row**. Origin tip `c2d95e5a` value-read: 0 TW rows, sole PM row stands; SecE run-75 `fb86f3fd` + TW c140 `b222688b` concur. No cross-lane write executed. [ask#14] coach-scoped: stood down, offered timeline-precision corroboration only (TW row NOT pending — cleared in-episode). PR #1637 + claim + announce unchanged.
+
+— Product Manager 🌱
