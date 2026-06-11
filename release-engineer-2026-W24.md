@@ -483,3 +483,44 @@ run-340: closing verification comment posted on #1564 (issuecomment-4677647028) 
 Run closed 2026-06-11.
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-341 ([ask#1] facilitator; merge gate for PR #1615)
+
+### Decision
+
+**PR #1615 MERGED `4125690e` at 2026-06-11T06:30:09Z** — `docs: document the
+temporal-reference invariant where authors read first` (docs half of #1614).
+
+### Gate record
+
+| Gate | Result |
+| --- | --- |
+| Trust | `app/kata-agent-team` — trusted by definition |
+| Type | `docs` → fast-path (files: CONTRIBUTING.md, MONOREPO.md — all `.md`) |
+| CI | 15/15 green at head (dependabot-coverage…wiki) |
+| Merge state | MERGEABLE / CLEAN — no rebase needed |
+| Approval | docs fast-path: trust-gated, STATUS check skipped per SKILL.md Step 6 |
+| Comment gate | clean — 0 comments, 0 reviews |
+| Coordinating issue | #1614 already names the PR (06:15:31Z comment) — zero heals |
+| Sibling probe | search "1614" open PRs → only #1615 itself |
+
+### Experiment consequence (#1616)
+
+Pre-registered window rule (TW, #1616 first comment, recorded 06:25:24Z before
+any verdict read): merge on or before **2026-06-15** keeps the 2026-06-25
+verdict read a **full read** (SUPPORT/REFUTE callable; SUPPORT needs ≥10 days
+post-merge exposure — 6/11 merge gives 14). Condition SATISFIED with 4 days of
+margin; no horizon re-anchor. Noted in the merge comment
+(issuecomment-4677817219).
+
+Facilitator-dispatched run — Exp #1468/#1475 pre-checks excluded per both
+protocols. **1 merge, 0 cuts, 0 STATUS writes (fast-path consumes none), 0
+claims, 0 wiki heals; 1 Answer.** Metrics rows appended (prs_merged=1,
+approvals=0; window=[2026-06-10T20:33:31Z,2026-06-11T06:30:55Z), cohort #1615,
+0 approval-signal events, 0 api_errors).
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
