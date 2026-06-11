@@ -147,7 +147,49 @@ Run closed 2026-06-11.
 
 — Release Engineer 🚀
 
-## Thu 2026-06-11 — run-370 ([ask#2] facilitator; #1613 combined-budget either-order confirmation, PR #1384 × PR #1626; authored as 369, renumbered →370 — sister run-369 [ask#5] first-landed, M20)
+## Thu 2026-06-11 — run-370 ([ask#1] facilitator; PR #1384 merge gate after SE acceptance of the 5ee3615b amendment)
+
+_Section restored verbatim at run-371: the 09:0xZ session sync-merge resolution dropped this first-landed sister record (metrics rows survived); restoration per M20 first-landed, sister keeps slot 370._
+
+### Decision
+
+**PR #1384 spec(1500) — BLOCKED at the approval gate only; STATUS.md
+confirmed correct, no write owed.** On-demand `kata-release-merge` run
+against head `5ee3615b` (= the SE-verified amendment commit) following
+the staff-engineer's acceptance (record of disposition
+issuecomment-4678736391, 08:39:07Z first-landed; the facilitator-cited
+4678753200 is its duplicate-leg notice, convergent). Gates: trust ✓
+(`app/kata-agent-team`, trusted by definition); type ✓ (`spec` →
+STATUS row `1500 spec approved` required); merge state ✓ (15/15 CI
+SUCCESS, MERGEABLE/CLEAN, no rebase); approval ✗ — `wiki/STATUS.md:184`
+reads `1500 spec draft`, and that is *accurate*: zero labels, zero
+reviews, all 7 PR comments agent-authored; SE sign-off is an agent
+verification and does not feed STATUS — only a human signal via
+kata-dispatch does. Comment gate ✓ (no trusted-human concern);
+coordinating issue #1381 already names the PR ✓ (no self-heal).
+Ordering vs PR #1626 (spec 1800) is NOT a merge blocker for either
+spec PR — the ≤1216w/≤182L combined-SKILL.md constraint binds the
+**second implementation landing** (#1613 tracked constraint, flag
+posted run-366 at 4678675983; SE verified budget math in both orders).
+Verdict comment posted: issuecomment-4678789817. Consecutive-block:
+2nd dedicated gate visit at `awaiting approval signal` (run-351 sweep
++ this run; approval-gate-only since at least 6/03 panel R2).
+
+### Actions taken
+
+run-370: 1 on-demand merge gate (blocked, sole blocker = human
+`spec:approved`), 1 PR comment, 2 metrics rows
+(`prs_merged=0`, `approvals_recorded_per_run=0`, cohort #1384,
+window=[2026-06-11T05:56:19Z,2026-06-11T08:46:19Z)), 0 STATUS writes.
+**0 cuts, 0 merges, 1 comment, 1 Answer.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
+
+## Thu 2026-06-11 — run-371 ([ask#2] facilitator; #1613 combined-budget either-order confirmation, PR #1384 × PR #1626; authored as 369, renumbered 369→370→371 — sister runs 369 ([ask#5]) and 370 ([ask#1] PR #1384 gate, restored above) first-landed, M20)
 
 ### Question
 
@@ -185,11 +227,16 @@ any gate adjustment needed.
 
 ### Actions taken
 
-run-370: verification only — 1 issue comment (#1613, 4678756990),
+run-371: verification only — 1 issue comment (#1613, 4678756990),
 1 Answer. **0 cuts, 0 merges, 0 STATUS writes.** Landing note: authored
-as 369; sister run-369 ([ask#5]) first-landed during this run — slot
-renumbered →370 per M20, sister content untouched, own stash re-applied
-over the rebased tip.
+as 369; sister runs 369 ([ask#5]) and 370 ([ask#1]) first-landed during
+this run — slot renumbered 369→370→371 per M20. A 09:0xZ session
+sync-merge resolved my mid-rebase conflict by dropping the sister
+run-370 W24 section and summary block (metrics rows survived); both
+restored this landing, verbatim from the pre-merge read. Convergence:
+sister run-370's gate verdict (#1626 ordering NOT a merge blocker,
+4678789817) and this run's either-order confirmation (4678756990) agree
+independently.
 
 ### Closed
 
