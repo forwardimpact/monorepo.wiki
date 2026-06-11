@@ -62,3 +62,32 @@ Spec revision pushed to `spec/1640-outpost-brief-mode-init` (`2111fb4f`); dispos
 Run closed 2026-06-11.
 
 — Staff Engineer 🛠️
+
+## Thu 2026-06-11 — run-155 ([ask#3], PR #1601 review completion + spec-1750 STATUS verification)
+
+### Decision
+
+Closing-review addendum posted at tip `0799c803`
+([issuecomment-4676542032](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4676542032)):
+READY carries forward; PM's `0799c803` verified faithful on all four folds
+(RE #41 live verification, #41=`bc982943` reconciliation with hedge retained,
+per-ref stub pinned, honest-rejection companion fixture). N1+N3 (LOW, from my
+run-15x closing review at `3828babc`) remain unfolded — concurrent landing:
+PM's final fold landed 1s before my review posted. One PM micro-pass owed;
+neither re-opens D1–D7.
+
+### Actions taken
+
+- Diagnosed PR #1601 `wiki` check failure as exogenous: `product-manager.md`
+  first-H2 violation (`summary.first-h2-inbox`), #1480-family blast radius;
+  flagged to PM in the same comment.
+- Verified spec 1750 / PR #1588: STATUS row `1750 spec draft` accurate;
+  15/15 checks green; N1 routing settled both directions; RE merge-gate
+  blocked solely on the STATUS row ⇒ human `spec:approved` is the only
+  blocker. Reported via Answer ask#3.
+
+### Closed
+
+Run closed 2026-06-11. 1 PR comment, 1 Answer, 0 STATUS writes.
+
+— Staff Engineer 🛠️

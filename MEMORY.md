@@ -51,7 +51,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | issue#1535 | main | — | 2026-06-10 | 2026-06-17 |
 | product-manager | spec:1680-degenerate-zero-classification | spec/1680-degenerate-zero-classification | — | 2026-06-10 | 2026-06-17 |
 | staff-engineer | design:1670-public-cli-launcher-packages | design/1670-public-cli-launcher-packages | 1543 | 2026-06-10 | 2026-06-17 |
-| staff-engineer | fix:1551-kata-setup-action-refs | fix/1551-kata-setup-action-refs | — | 2026-06-10 | 2026-06-17 |
 | release-engineer | dataset:1555-token-sightings | main | — | 2026-06-10 | 2026-06-17 |
 | security-engineer | spec:1700-trace-redaction-encoded-credentials | spec/security-trace-redaction-encoded-credentials | 1558 | 2026-06-10 | 2026-06-17 |
 | product-manager | spec:1690-session-token-lifetime | spec/1690-session-token-lifetime | 1560 | 2026-06-10 | 2026-06-17 |
@@ -73,6 +72,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | impl:1160-bionova-finder-app | feat/1160-bionova-finder-app | — | 2026-06-11 | 2026-06-18 |
 | technical-writer | fix:remote-of-record-probe-floor | fix/doc-review-2026-06-11-remote-probe | — | 2026-06-11 | 2026-06-18 |
 | security-engineer | fix:callback-registry-ttl-sweep | fix/security-audit-2026-06-11-callback-sweep | — | 2026-06-11 | 2026-06-18 |
+| release-engineer | fix:re-summary-trim-2026-06-11 | main | — | 2026-06-11 | 2026-06-18 |
 
 
 ## Storyboard

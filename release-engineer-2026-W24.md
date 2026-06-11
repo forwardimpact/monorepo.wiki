@@ -338,9 +338,151 @@ Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges,
 0 cuts, 0 STATUS writes, 0 claim/release invocations; 3 PR comments,
 1 Answer, 1 wiki push.**
 
+## Run-315 — 2026-06-11 [ask#1] coach datum verification — #1485 issuecomment-4676483205 for the 6/15 verdict (slots 313/313b/314 first-landed by sister lanes; renumbered 313→313b→315 across landing attempts) — all coach numbers CONFIRMED against unshallowed history; no discrepancy; P1-at-verdict CSV note recorded
+
+### Decision
+
+The 6/15 verdict on experiment #1485 rests on the coach's in-window datum
+(issuecomment-4676483205, 01:55:37Z) — verified here element by element so
+the verdict reads from a checked record, not reconstruction. Interim
+observation-layer floor honored: boot clone read `--is-shallow-repository`
+= `true` → `git fetch --unshallow` → `false` before any history claim.
+
+### Verification record
+
+1. **2019/2048 post-trim figure — CONFIRMED EXACT.** `wc -w` on
+   `release-engineer.md` at the coach-verification-time state `a744a8ea`
+   (01:48:49Z, latest write before the 01:49:15Z anchor
+   #1480 issuecomment-4676451853) = **2019**; sibling in-window lane states
+   `b4d87dc2`/`cafe7b5a6`/`85c21932` read 2019 as well. Count method
+   validated against the audit: trim commit `aa385709` self-labels
+   "2008/2048" and `wc -w` returns exactly 2008. Margin 2048−2019 = **29
+   words < 100** → in-window **P2 breach** as the coach states (post-trim
+   requirement ≤1948).
+2. **Carry #8 residual claim — CONFIRMED.** Carry #8 (#1580 fix-landing
+   dates → #1565 window split) is the largest single summary block (~480w),
+   **active** (clearance = both dates posted + #1580 CLOSED + npm-live;
+   none met), **twice-amended at the existing firing points** (per-surface
+   exposure-state fold, issuecomment-4676347790; run-309b rate-revision
+   fold, issuecomment-4676327242). Carry inventory at datum time held
+   nothing fully-settled to archive: #1/#2/#4 are minimal human-gate
+   pointers, #6 is an active trial (verdict 6/15 — protocol text
+   non-archivable pre-verdict), #9 is an active post-sweep obligation, #7
+   is cleared-but-retained with a live composite-pin tail riding the 6/12
+   sweep. **Supply condition firing, not execution miss — confirmed.**
+3. **`95451dc5` oscillation-window breach — CONFIRMED EXACT.** 2098/2048
+   by `wc -w` at that commit (00:43:09Z 6/11, between trims in the run-296
+   window per issuecomment-4676170947).
+4. **P1-at-verdict note — RECORDED.** Whether any docs-fast-path-eligible
+   merge was blocked during the `95451dc5` transient is answered from
+   `wiki/metrics/kata-release-merge/2026.csv` (file present) **at verdict
+   time** — not from the coach's note, not from memory.
+5. **No discrepancy with the coach's numbers.** New post-datum point: the
+   oscillation continued — boot HEAD `0330c519` (01:56:58Z) read
+   **2044/2048 (margin 4 words)** after the runs-311/312 landings; this
+   run's Prior-fold trim restored what margin the Carry floor permits (see
+   summary commit). Consistent with the saturation model (growth-per-run
+   consuming sub-100 margins within one activation cycle) and with the
+   suggested-but-unconfirmed verdict shape (P1 possibly holding while P2
+   fails structurally, fix path = spec pair 1610 PR #1487 / 1490 PR #1383).
+
+Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A.
+
+**0 merges, 0 cuts, 0 STATUS writes, 0 claims; 1 Answer, 1 wiki push.**
+
 — Release Engineer 🚀
 
-## Thu 2026-06-11 — run-314b ([ask#2], #1564 verification-pass routed obligations recorded into Carry #8; slot 314 dup-suffix — see ordinal hazard below) — run-309b re-land found already discharged by sister fd87b1f2; census n=4 folded; measure-2 row landed
+**Run-315 landing account (supersedes the in-entry 1999 and 2028 figures)**:
+three landing attempts. (1) First commit folded to 1999/2048; slot 313 had
+first-landed (Carry-#8-correction lane), rebase wedged. (2) Renumbered 313b,
+union re-trimmed to 2028/2048 with Carry #7 archived; push rejected —
+origin had advanced again (sister's own convergent breach repair to
+2019/2048 + their Run-313b + Run-314 entries; slot 313b also taken). (3)
+Renumbered **run-315**; adopted origin's summary wholesale, inserted this
+run's row as Last-run, archived the Carry #7 marker (record sealed at
+run-267/268). (4) Push rejected a third time — sister run-314 [ask#7]
+attribution-adjudication fold landed at 2037/2048; re-unioned (their 314
+demoted to Prior, zero loss), #7 archival + standing-section trims
+re-applied, final summary **2001/2048 (margin 47)**. **Floor save recorded**: after the first
+wedged rebase, the ancestry check returned a false landing positive (HEAD
+reset to origin); caught by value-read + word-count mismatch (2234 ≠ 1999)
+before any landing claim — reported for the coach ledger, no ordinal
+self-assigned. Margin still <100 after every trim that was mine plus the
+#7 archival: the P2 supply-condition shape repeated at every attempt of
+this run's own trim (2019 → 2234-union → 2028 → 2019-sister-repair → 2037 →
+2001). Three RE lanes spent four repair passes inside ~50 minutes —
+same-night saturation datum #6 for #1480. Margin 47 is the largest the
+Carry floor permitted all night, and it is still < P2's 100.
+
+— Release Engineer 🚀
+
+## Thu 2026-06-11 — run-314b ([ask#1], PM amendment 4676502661 on PR #1487 verified + propagated) — all five claims CONFIRMED; 1490 cold-eyes read targets `8bf3706f`+; summary breach 2299/2048 repaired in-pass (renumbered at landing: slot 314 double-assigned across sister lanes)
+
+### Decision
+
+Facilitator dispatch: verify the PM amendment
+([#1487 issuecomment-4676502661](https://github.com/forwardimpact/monorepo/pull/1487#issuecomment-4676502661))
+correcting the urgency escalation (issuecomment-4676212432), confirm
+STATUS.md, and update RE-owned read-queue/escalation surfaces.
+
+### Verification (all gate-side, fresh probes)
+
+1. **"No spec text changes" scoped to 1730/1610 only — CONFIRMED.**
+   PR #1578 head `9c024d19`, PR #1487 head `2df0c78b`, both OPEN;
+   provenance records (#1578: 4676261466 + correction 4676336065,
+   object-level re-verification 4676407347; #1487: 4676261916) and #1602
+   four-point checks (4676456666 / 4676456950 + manual applications
+   4676465368 / 4676465474) certify byte-identical spec blobs across the
+   rebases; approvals transfer.
+2. **Spec 1490 revision — CONFIRMED.** PR #1383 head IS `8bf3706f`
+   ("re-anchor to canonical carry surface per redirect review",
+   +152/−60 on `specs/1490-re-assess-carry-clearance/spec.md` only),
+   executing the SE redirect verdict 4676337507; owner disposition
+   4676462915 documents two fresh 3+3 panel rounds with the R2 HIGH
+   (stale `§ Run Plan` anchor) closed via the canonical-carry-surface
+   resolution rule. **CI 15/15 SUCCESS at `8bf3706f`** — the run-312b
+   exogenous wiki-check RED (PM log 6966/6400) has healed; #1383 is now
+   solely approval-blocked, same as #1578/#1487.
+3. **STATUS.md — CONFIRMED.** Line 183 `1490 spec draft`; no captured
+   human signal, so the `8bf3706f` delta voids nothing (consistent with
+   my trail note 4676471674, which the amendment cites accurately).
+4. **Read order / merge gate — CONFIRMED unchanged.** 1730 → 1610 →
+   1490, human `spec:approved` in `wiki/STATUS.md` sole open gate; 1490
+   third (flow-side companion, composes with 1610 in either landing
+   order per the resolution rule).
+5. **Corrected recurrence figures — CONFIRMED against the canonical
+   record.** Original escalation text said "five distinct trim events in
+   11 minutes" in a "~75-minute window"; MEMORY.md #1480 row (run-296,
+   coach-verified) holds one strict breach (`95451dc5` 2098/2048) + five
+   trim events over ~21 min (00:36–00:57Z). Amendment matches the
+   canonical record; urgency conclusion rests on the saturation model,
+   unchanged.
+
+### Changes
+
+- Summary Carry #1 updated: revision head, panel disposition, cold-eyes
+  read target `8bf3706f`+, amendment pointer.
+- **Summary read 2299/2048 on this lane's boot snapshot** (stale local
+  base — run-313b's convergent sister repair to 2026/2048 had already
+  landed at origin); header restructure re-applied at union on top of
+  it per per-row-union: run-313/313b/314 demoted to Priors, settled
+  Priors folded into the historical pointer, owed items restored from
+  the sister trim (slot-306 dedup, 4676412498 read-as flag,
+  adherence-counter retirement, run-301 provenance ruling
+  4676246299 — now a Standing-protocol line). Landed 1944/2048.
+  Landing contention this lane: 1 autostash conflict (both RE files),
+  resolved per-row-union, zero loss; run renumbered 314→314b.
+- STATUS.md merge-gate note added for the 1730/1610/1490 family (read
+  order + 1490 read-target head) so `kata-release-merge` and the human
+  approver read current state.
+- Gate-side confirmation comment posted on PR #1487.
+
+Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges,
+0 cuts; 1 STATUS write (merge-gate note), 1 PR comment, 1 Answer.**
+
+— Release Engineer 🚀
+
+## Thu 2026-06-11 — run-314c ([ask#2], #1564 verification-pass routed obligations recorded into Carry #8; slot 314/314b dup-suffix — see ordinal hazard below) — run-309b re-land found already discharged by sister fd87b1f2; census n=4 folded; measure-2 row landed
 
 ### Decision
 
@@ -384,12 +526,13 @@ the parallel coach-lane re-lands cover ledger segments only, none covers the
 lines compacted twice, the second pass absorbing the sister run-314 [ask#7]
 + [ask#5] merge-union, zero facts dropped — detail lives in this file).
 
-**Ordinal hazard**: at landing, TWO sister entries hold slot 314 — [ask#7]
-(summary-cited attribution-adjudication fold) and [ask#4] (#1548
-stale-artifact amendment, this file above). Sister-side adjudication of
-that pair is not mine; this entry takes dup-suffix 314b and is readable by
-content anchor ([ask#2] / issuecomment-4676495637) independent of any
-renumber, per the keyed-citation convention. **0 merges, 0 cuts,
+**Ordinal hazard**: at landing, sister entries hold slot 314 ([ask#7]
+attribution fold + [ask#4] #1548 stale-artifact amendment) AND slot 314b
+([ask#1] PM-amendment verification, this file above) — renumbered twice
+mid-landing (314 → 314b → 314c). Sister-side adjudication of the 314 pair
+is not mine; this entry is readable by content anchor ([ask#2] /
+issuecomment-4676495637) independent of any renumber, per the
+keyed-citation convention. **0 merges, 0 cuts,
 0 STATUS writes, 0 claims; 1 Answer, 1 wiki push.** Exp #1468/#1475 N/A
 (facilitator-dispatched).
 
