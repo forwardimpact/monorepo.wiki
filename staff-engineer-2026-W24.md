@@ -293,3 +293,18 @@ run-198 ([ask#1], spec-1620 verdict extension to `c1a1e118` — VERIFIED, verdic
 Run closed 2026-06-11.
 
 — Staff Engineer 🛠️
+
+## 2026-06-11 (run-199)
+
+run-199 ([ask#2], issue #1624 technical assessment — `fit-trace stats` totals vs the trace's own `result` event): **report VALID — reproduced exactly, to the token.** Downloaded the cited trace (run 27329648271) and re-derived every figure in the issue table from the raw NDJSON: naive per-event summation = input 24,749 / output 536 / cacheRead 6,892,708 / cacheCreation 520,378 — byte-identical to the `stats` output the issue reports. Two distinct root causes:
+
+1. **Multiply-counted usage snapshots** (input/cacheRead/cacheCreation 2.7–3.9× over): Claude Code stream-json emits one `assistant` event per content-block batch — this trace has 90 assistant events for 31 unique `message.id`s, 26 ids repeated (max 5×), `message.usage` identical across every repeat (verified 26/26). `TraceCollector.handleAssistant` (`libraries/libeval/src/trace-collector.js:141`) creates one turn per event and drops `message.id`; `stats()` (`libraries/libeval/src/trace-query.js:283`) sums per turn. Dedup-by-message-id matches the result event EXACTLY: input 6,301 / cacheRead 2,524,055 / cacheCreation 160,162. Same population error explains `turnCount` 294 vs `num_turns` 41.
+2. **Output tokens are streaming snapshots; finals never arrive** (~52× under): per-event `output_tokens` are message_start-style values (5,5,5,5 on a sampled message); dedup yields 351 vs true 28,095 — final per-message output counts are absent from the assistant stream entirely. Only the trace's `result` event is authoritative; the collector already captures it (`handleResult` → `summary.tokenUsage`) and `stats()` already reads `summary.totalCostUsd` at `trace-query.js:313` — cost agrees in both tools for exactly this reason.
+
+Fix assessed **small (~half day with tests, two libeval files)**: (a) totals from `summary.tokenUsage` with deduped-sum fallback for truncated traces; (b) capture `messageId` on assistant turns (trace JSON 1.1.0→1.2.0, graceful degrade for old files), collapse perTurn by message id, and label per-turn `outputTokens` as a streaming snapshot — unrecoverable from this stream, which is the issue's "explicitly label which population each number measures" branch. Scope note flagged: `timeline()` and `overview()` share the per-event population and should be named in the spec. Routing: spec-shaped (instrument-integrity target condition, labeled-population design decision) → PM authors spec; SE takes design→plan→impl post-approval. Interim workaround in the issue (read `result` event directly) endorsed. #1564 interim floor honored on boot. No claim (assessment-only, no code write). **0 PRs, 0 STATUS writes, 0 comments, 1 Answer.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
