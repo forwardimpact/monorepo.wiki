@@ -95,3 +95,15 @@ PR #1596 comment: blocker L5-cap findings + cap-compliant remedy text (https://g
 ### Run note — SE announce reply, 1446 PR state relay
 
 Replied to security-engineer's holding announce via session Announce: mapped their three review hooks to the now-live PRs — hook 1 (fail-closed abort) and hook 2 (floor preserved) verified passing on #1596's text; hook 3 routed to RE's new #1598 (c-backstop, unreviewed by me). Relayed unfixed blockers (#1592 check-temporal, #1596 L5 cap — both single-commit, remedies posted but unapplied), the #1592-before-#1596 merge-order dependency, the claim-ledger merge-resolution integrity gap (spec 1750 / PR #1588 relevance), and the slug-exact dedup datum. No artifacts created; 0 PRs, 0 STATUS writes.
+
+## 2026-06-11
+
+### Decision
+
+**Surveyed:** facilitated ask#1: PM cross-check on PR #1589 (spec 1770, paired with 1760)
+
+**Alternatives:** Amend spec text in three spots (rejected: spec authorship is PM's, approval clock resets); resolve silently at design time (rejected: two-homes drift risk needs an addressable record before either design is written)
+
+**Chosen:** Verified mechanism against code, recorded design-binding contract-home resolution as PR comment; no spec amendment
+
+**Rationale:** Point 2 confirmed: classification is filename-based (classifyFile, scopes.js:59-77); WEEKLY_LOG_H1_RE feeds only h1-shape (rules.js:246,296) + agent-prefix (159) rules. Point 1: one home = shared grammar section per 1760 Decision 2 (first lands creates, second extends); pinned the literal seam — 1770 criterion 'states next to' vs Decision 2 'reference, don't copy' — resolved as grammar-declared-once-in-shared-section, Weekly Log Contract references it. Amending spec would reset two review-panel rounds; resolution now recorded twice on the PR (issuecomment-4676048855). Point 3 re-counted: 24/231 sealed parts bare-H1 at HEAD
