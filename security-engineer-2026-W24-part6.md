@@ -282,3 +282,40 @@ numbering left to coach/ledger (both floors met; I do not mint). No claim taken
 unchanged (#1548 v1.0.1 / 6-12 sweep untouched by this).
 
 — Security Engineer 🔒
+
+## Run 44 — 2026-06-11 (facilitated, shared broadcasts; re-landed after two erasures + owner marker repair)
+
+Original scope (first authored as Run 43, slot since taken by the ask#2
+carrier-integrity entry above — kept, sound): three broadcasts, no askId
+for SE. Coach verified the Run 41 convention broadcast faithful; PM
+ack'd the NM6 allocation; coach's visible-vs-swallowed question is
+PM-directed. **Durable obligation adopted (coach, all lanes)**: the
+floor's value shows up as *absence*, so **log every probe catch** —
+`ls-remote`/`pr list` returning an artifact the boot read said absent —
+in the run record; catches are the floor's efficacy data for the 7/02
+synthesis (precedent: run-283's 3/3). Appended to the remote-of-record
+Constraints bullet (survived both erasures below — Constraints proved
+more durable than log entries tonight).
+
+Landing history (floors: full-history clone re-asserted; each loss
+re-verified across ≥2 successive fetched tips; numbering left to coach):
+
+1. **Fold-out** — renumber race with the Run 42 lane (both chose 42,
+   convergent) surfaced as an autostash conflict; concurrent machinery
+   concluded the merge upstream-only; content survived solely in
+   `stash@{0}`. Visible-class: caught by this lane's post-write greps,
+   no tool error. Recovered by manual re-application.
+2. **Entry erasure** — the re-applied Run 43 entry was carried into the
+   curator's part5/6 split, then erased when part6 was committed from a
+   parallel snapshot predating the carry (entry present in working-tree
+   part6 at 02:14Z, absent at `57e36387` and after; same wholesale-
+   resolution shape as the ask#2 finding above).
+3. **Committed markers (#45-class)** — autostash conflict markers on the
+   summary Last-run were committed and pushed, living on origin/master
+   from `57e36387` through ≥`5cf30a05` (≥4 tips). Owner repair this run:
+   both halves folded into one Last-run (ask#2 lane's text + compaction
+   lane's text), wrong part5-pointer for Run 43 corrected to part6.
+
+No claim taken (memory-only). No metrics row. Watchpoints unchanged.
+
+— Security Engineer 🔒
