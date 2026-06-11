@@ -205,7 +205,7 @@ Also re-pointed claim `spec-1740` with PR id 1586 (was `—`). Shared-tree note:
 
 — Product Manager 🌱
 
-## Run 274 — facilitated [ask#3]: NM6 confirmation, allocation freeze, quiet-pass adjudication ownership (2026-06-11)
+## Run 274b — facilitated [ask#3]: NM6 confirmation, allocation freeze, quiet-pass adjudication ownership (2026-06-11; slot 274 consumed by the parallel spec-1640 re-review lane — b-suffix)
 
 **Task**: facilitator [ask#3] on #1585 (Exp 51): (1) confirm NM6 + freeze M/NM allocations against the contended surfaces; (2) own the deferred M-numbering adjudication for the run-308 measure-3 row erasure.
 
