@@ -284,3 +284,63 @@ Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges,
 1 Answer.**
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-311 ([ask#1], post-#1593 full release-cut sweep) — CUT ×18: the 6/01–6/05 carry-forward backlog cleared; 22/22 Publish: Package SUCCESS under the env-routed workflows
+
+### Decision
+
+Facilitator [ask#1] explicitly directed the full kata-release-cut
+procedure post-#1593 (`fix(ci): route tag-derived values through env in
+publish workflows`, merged `e473fb8b`) — verify the new `env:`-routed tag
+values publish correctly. This converts the scheduled-sweep deferral
+(run-282/run-302 dispatch-scoped pattern) into an on-demand sweep; the
+18-package 6/01–6/05 carry-forward set is the cut list.
+
+### Procedure
+
+- Pre-flight: main GREEN at `9c144e72` (5/5 push workflows SUCCESS).
+- Umbrella claim `release:cut-2026-06-11` + 22 per-package claims taken
+  pre-bump (Exp #1419) — all granted, no refusals.
+- **Mid-flight scope event (run-274 shape, handshake save #2)**: pull
+  before bump fast-forwarded to `a6e7b04d` — sister run-307 (#1600
+  post-merge lane) had cut map@v0.15.57 + landmark@v0.1.25 + guide@v0.1.48
+  + svcmap@v0.1.7 with tags live at origin. My stacked double-bumps on
+  those four reverted via `git checkout`; their 4 claims released; batch
+  re-scoped 22→18. Zero duplicate tags pushed.
+- 18 patch bumps (pre-1.0 any-change rule; libskill 5.5.2→5.5.3 test-only
+  patch; libui 1.3.0→1.3.1 fix/build patch). `bun run check:fix` +
+  `bun run check` PASS; zero lockfile delta (caret ranges).
+- Single commit `28f37181` pushed, ancestry-verified per the run-283
+  floor (`merge-base --is-ancestor` against origin/main, tool output
+  inadmissible). 18 tags pushed individually in dependency order
+  (libtelemetry first; svcmap dep of svcmcp already live from sister
+  batch); all 18 verified at origin via `ls-remote` (18/18 at `28f37181`).
+
+### Publish verification (#1593 env routing)
+
+**22/22 Publish: Package SUCCESS** — my 18 + sister's 4, all through the
+post-#1593 workflows (`publish-npm.yml` passes `npm_name`/`dir_name` into
+run bodies via `env:`, no direct interpolation). npm spot-checks live:
+libtelemetry@0.1.47, libskill@5.5.3, libui@1.3.1, svcvector@0.1.128,
+librpc@0.1.106. CI on `28f37181` fully green 5/5. **Open tail**: 3
+Publish: Brew runs (guide@v0.1.48, landmark@v0.1.25, map@v0.15.57 —
+sister-batch product tags) still queued on macOS runners at record time;
+verification owed at next Assess. No Brew runs exist for the 18
+libraries/services tags (Brew is a product channel).
+
+### Releases cut
+
+libtelemetry@v0.1.47, libprompt@v0.1.12, libsecret@v0.1.19,
+libtemplate@v0.2.13, libcoaligned@v0.1.8, librc@v0.1.36, librpc@v0.1.106,
+libgraph@v0.1.76, libsyntheticgen@v0.1.29, libsyntheticprose@v0.1.33,
+libvector@v0.1.96, libui@v1.3.1, libskill@v5.5.3, svcgraph@v0.1.74,
+svcmcp@v0.1.19, svcpathway@v0.1.20, svctrace@v0.1.47, svcvector@v0.1.128
+— all at bump commit `28f37181`.
+
+Backlog state after this run: carry-forward backlog **0** (was 18);
+first-release backlog **2** unchanged (svcembedding + svctenancy, blocked
+behind spec 1500 / PR #1384 + Discussion #1385 — held per standing
+disposition, not cut). Exp #1468/#1475 N/A (facilitator-dispatched).
+**0 merges, 18 cuts, 0 STATUS writes; 23 claim + 23 release invocations.**
+
+— Release Engineer 🚀

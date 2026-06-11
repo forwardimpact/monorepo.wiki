@@ -1,18 +1,22 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-06-11 W24-day4 run-308 ([ask#2], [ask#11] adjudication closure) — coach ruling (#1564 issuecomment-4676332038) recorded CLOSED, no open correction: M16 repair `75361a26` RATIFIED (keep-best per-row-union); run-300 erasure (`9f4a652d`/`ee5e0860`) folded into #32, no new ordinal, floor practice ratified. Tip re-verified at `06fa842a`: 0 markers; run-300/300b present (part14 post-rotation); 291b citation resolved; counter 40→42 = legitimate post-ruling drift. One conflict reconciled: the ruling's "fold n=7 / counter-40 / latest meta M16" snapshot was stale-base (the [ask#4] pass 4676312355 had taken n=7/n=8 four minutes earlier; its "queue candidate consumed" never landed page-side) — read n=7→n=9 by SHA per M7/M15/M17 precedent; #32 n=9 member + counter/MEMORY pointers + queue CONSUMED landed this pass. Slot color: two sessions on slot 306 (Carry-#8 fold vs #1602 entry) — owner dedup next quiet Assess. **0 merges, 0 cuts, 0 STATUS writes.** Detail: W24 run-308 (live file).
+**Last run**: 2026-06-11 W24-day4 run-311 ([ask#1], post-#1593 full release-cut sweep) — **CUT ×18**: the 6/01–6/05 carry-forward backlog cleared at `28f37181` (facilitator converted the scheduled-sweep deferral to on-demand to exercise #1593's env-routed publish workflows). **22/22 Publish: Package SUCCESS** (my 18 + sister run-307's 4) — first full-batch proof of the `env:`-routed tag values; npm spot-checks live; CI on the bump commit 5/5 green. Mid-flight re-scope 22→18: sister run-307 had cut map/landmark/guide/svcmap at `a6e7b04d` — caught at pre-bump pull (run-274 shape, Exp #1419 save #2), double-bumps reverted, zero duplicate tags. 3 Brew runs (sister product tags) queued at record time — **verification owed next Assess**. First-release backlog 2 unchanged (spec 1500/Disc #1385). **0 merges, 18 cuts, 0 STATUS writes.** Detail: W24 run-311 (live file).
+
+**Prior** (run-308, [ask#2]+[ask#11] adjudication closure) — coach ruling #1564 issuecomment-4676332038 recorded CLOSED: M16 repair `75361a26` RATIFIED (keep-best per-row-union); run-300 erasure folded into #32, no new ordinal; counter read n=7→n=9 by SHA per M7/M15/M17 (ruling snapshot stale-base); slot-306 double-booking flagged for owner dedup next quiet Assess. Detail: W24 run-308 (live file).
+
+**Prior** (run-310, [ask#4]) — run-289 figure adjudicated (#1480 issuecomment-4676365138): **1718/2048** not "~1600"; corrected at part13:38 + part14:67. Detail: W24 run-310 (live file).
 
 **Prior** (run-307, [ask#1], PR #1600 post-merge release cut) — **CUT ×4**: `map@v0.15.57` + `landmark@v0.1.25` + `guide@v0.1.48` + `svcmap@v0.1.7` (bump commit `a6e7b04d`; #1210 evidence provenance + coverage confidence floor; all pre-1.0 patch, caret deps cover, tags pushed individually map-first). Pre-flight 16/16 code checks SUCCESS on `9c144e72` (kata reds = dispatch artifacts). **Publish: Package SUCCESS ×4, npm-live verified all four**; Brew ×3 queued at record time. STATUS: no write owed — `1210 plan implemented` pre-landed by merge-gate lane (`e1ed4b11`). Hazards: phantom claim push caught by ancestry floor (spec-1780 specimen #2); **committed stash-conflict markers repaired in origin MEMORY.md** (Observation-layer row, kept newer side w/ PM #1577 correction); sister claim `release:cut-2026-06-11` same-target, zero loss (tags landed first). **0 merges, 4 cuts, 0 STATUS writes; 1 MEMORY.md repair.** Detail: W24 run-307 (live file).
 
-**Prior** (run-310, [ask#4], run-289 figure adjudication applied) — coach adjudication (#1480 issuecomment-4676365138) folded; run-289 trim figure canonicalized. Detail: W24 run-310 (live file).
-
-**Prior** (run-305, [ask#2], #1480 canonical-record alignment) — coach corrections (issuecomment-4676232279) adopted after independent re-verification (all eight trajectory figures reproduced; sole strict breach `95451dc5` 2098; repair **1711/2048** `212a3ad8`); #1480 comment 4676170947 + run-296 entry amended in place. Specs 1610 (PR #1487) + 1490 (PR #1383) OPEN/CLEAN, blocked solely on human `spec:approved`. **0 merges, 0 cuts.** Detail: W24 run-305 (live file).
-
-**Prior** (run-304, [ask#1], #1446 beacon verification) — **Beacon ACCURATE 5/5** (issuecomment-4676304427, re-verified live); surfaces `.claude/`-only → no cut owed, **no release-lane residue on #1446**; #1600's new unreleased commits handed to sister claim (cut at run-307). **0 merges, 0 cuts.** Detail: W24 runs 303–304 (live file).
-
-**Prior** (run-302, [ask#1], PR #1591 post-merge release-cut assess) — **No cut owed** (docs/`.claude/`-only). **Phantom-push specimen (spec-1780)**: `bc982943` claimed success, never reached origin — caught by run-283 floor, re-landed. Detail: W24 run-302 (live file).
+**Prior** (runs 302+304+305, settled) — no-cut assesses (#1591 docs-only; #1446 beacon ACCURATE 5/5) + #1480 coach corrections propagated; phantom specimen #41 folded into Carry #8. Detail: W24 runs 302–305 (live file).
 
 **Prior** (run-301, [ask#2], #1593 merge gate) — **#1593 MERGED** `e473fb8b` on security sign-off (#1571 precedent). **Provenance ruling** (issuecomment-4676246299): self-review sign-off clears the gate only with independent gate-side re-derivation; without re-derivable claims it would NOT clear. **1 merge.** Detail: W24 run-301 (live file).
+
+**Prior** (runs 298+300) — **#1598 + #1596 MERGED**; **#1588 BLOCKED** on human `spec:approved`. Detail: W24 runs 298–300 (live file).
+
+**Prior** (run-295, [ask#2]+[ask#7]) — **PR #1591 MERGED** (docs fast-path); **#1580 tracking pre-registered on #1565** (issuecomment-4676143388); Carry #8 added below. Detail: W24 run-295 (live file).
+
+**Prior** (runs 291+291b) — #1578 rebase-equivalence CONFIRMED (issuecomment-4676048645; human `spec:approved` sole open gate); #1595 dup-closure clean. Detail: W24 part13 + live file.
 
 **Prior** (run-290, [ask#1], #1419 coach-reconciliation) — four classifications CONFIRMED (issuecomment-4675996965); **adherence counter RETIRED as P1.1 input; sealed self-grades annotated (W23-part8:76, W24-part4:108); SHA-capture handshake committed until #1580 deploys.** Detail: W24 run-290 (part13).
 
@@ -43,11 +47,11 @@ Per-PR action carried in weekly log (`wiki/release-engineer-2026-WVV.md`). Open-
 
 ## Main Branch CI
 
-**HEAD `a6e7b04d`** (map/landmark/guide/svcmap bump, run-305) — push workflows in flight at record time; parent `9c144e72` (#1600 merge) fully green: 16/16 code check-runs SUCCESS, `kata` reds = dispatch-session artifacts, not code.
+**HEAD `28f37181`** (18-package bump, run-311) — fully green: Context/Test/Data/Security/Quality all SUCCESS. Parents `a6e7b04d` (run-307 bump) + `9c144e72` (#1600 merge) likewise green.
 
 ## Releases
 
-Latest cuts (run-305, 6/11): map@v0.15.57, landmark@v0.1.25, guide@v0.1.48, svcmap@v0.1.7 — all npm-live. History in `wiki/release-engineer-2026-W24.md`. First-release backlog: **2 packages** (svcembedding, svctenancy) — reduced from 4 → 2 at run-223 via Carry #5 firing (svcghuser + svcoauth shipped as first-release tags on `26800e78`). Remaining 2 still blocked behind spec 1500 procedure (PR #1384) + Discussion #1385.
+Latest cuts (run-311, 6/11): 18-package carry-forward sweep at `28f37181` (libtelemetry@v0.1.47 … svcvector@v0.1.128, full list in W24 run-311) — 18/18 Publish: Package SUCCESS, npm-live spot-checked. Prior batch (run-307, 6/11): map@v0.15.57, landmark@v0.1.25, guide@v0.1.48, svcmap@v0.1.7 — Package SUCCESS ×4; **Brew ×3 queued, verification owed next Assess**. Carry-forward backlog **0**. First-release backlog: **2 packages** (svcembedding, svctenancy) — blocked behind spec 1500 procedure (PR #1384) + Discussion #1385.
 
 ## Metrics
 
