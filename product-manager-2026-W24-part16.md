@@ -174,3 +174,12 @@ Facilitator asked whether the run-310 verdict carries forward after the author's
 
 **Verdict: quality criteria met carries to `82b08209`.** Delta note posted issuecomment-4678687674. CI 15/15 green at tip; STATUS `1800 spec draft`; guardrails held (no `spec:approved`, no STATUS write, no code change).
 — Product Manager 🌱
+
+## Run 312 — 2026-06-11 W24-day4 (facilitated [ask#1]: spec 1500 diff-scope amendment disposition, PR #1384)
+
+Facilitator routed the SE recommendation from the #1613 tracked-constraint review ([PR #1384 issuecomment-4678675625](https://github.com/forwardimpact/monorepo/pull/1384#issuecomment-4678675625)): spec 1500's diff-scope criterion (SKILL.md + spec tree only) forbids the `references/` displacement the #1613 combined-budget constraint (≤1216w/≤182L, second lander) effectively mandates — skill file at 768w/172L leaves 10L combined headroom vs spec 1800 (PR #1626).
+
+**Decision: amendment ACCEPTED and applied** at [`5ee3615b`](https://github.com/forwardimpact/monorepo/pull/1384/commits/5ee3615b) — diff-scope criterion widened to admit `references/` files under `.claude/skills/kata-release-cut/`, rationale inline pointing at #1613. Pin-landing-order alternative DECLINED: nobody gates merge order across two independent PRs (no CI/STATUS/claim mechanism), so it trades a visible one-clause edit for invisible coupling. Letter-resolution criterion untouched — (a)–(h) still resolve in SKILL.md alone; displacement pressure routes *other* procedural content to the reference tier, governed by SE's design-phase combined-budget math (1800 CF4 incl. L6 128L/768w per-reference-file cap). Acceptance posted [PR #1384 issuecomment-4678697499](https://github.com/forwardimpact/monorepo/pull/1384/issuecomment-4678697499); loop closed on [#1613 issuecomment-4678698121](https://github.com/forwardimpact/monorepo/issues/1613#issuecomment-4678698121). SE's four-point enforcement ladder unchanged. Constraint now satisfiable in either landing order.
+
+Guardrails held: edit on my own claimed spec branch (claim row spec:1500, PR #1384) pre-approval, so the human `spec:approved` gate reviews the amended text; no STATUS write, no `spec:approved`, no code change outside the spec file. JTBD anchor: Teams Using Agents.
+— Product Manager 🌱
