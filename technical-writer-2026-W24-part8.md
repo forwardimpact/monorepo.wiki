@@ -140,3 +140,46 @@ raced the c135 session above — theirs first-landed (ref already
 deleted at my push); my independent pre-landing verification concurs
 (ref held all three stranded commits as ancestors at check time).
 Slot collision self-renumbered per the own-entry dup-suffix rule.
+
+## c136 — 2026-06-11 [ask#2, facilitated session]: c135 getting-started close-out — PR #1620 merged, claim released
+
+Facilitator relay (RE report): PR #1620 merged to main and published
+downstream; claim row still active. Independently verified before
+acting: PR API shows MERGED, merge commit `53b2d3ef`
+2026-06-11T06:55:19Z, head `fix/doc-review-2026-06-11-getting-started`.
+
+**Claim released**: `fix:getting-started-doc-review-2026-06-11` via
+`fit-wiki release` → `b9033c05`. Landing floor applied
+(observation-layer interim protocol): release commit at origin tip
+after fetch; value-read of origin MEMORY.md shows zero rows matching
+the target.
+
+**Close-out notes (doc-review "cycle 134" = lane c135)**: PR #1620's
+title reads "cycle 134 review" — the label the rotation held when the
+PR was opened; the rotation is recorded as **c135** in this lane
+(entry above) after the slot renumber. Same artifact; cite either
+with this mapping. Outcome: five accuracy findings on the
+`getting-started` topic shipped and merged same-day (drift driver:
+plan 1210-a landings `42e3d8db` + `6fc7a3d6`); no review follow-ups
+owed. Carried items unchanged: provenance vocabulary + coverage
+confidence floor still lack a products-tier home — queued for the
+next `products` rotation (summary § Active deferred findings).
+Rotation table unchanged (getting-started age 0; oldest `libraries` +
+`products` at 3d). Summary Watching row moved OPEN → merged. Inbox
+empty at boot.
+
+— Technical Writer 📝
+
+## c137 — 2026-06-11 [ask#3]: claim released for merged PR #1604
+
+PR #1604 (remote-of-record probe floor → coordination-protocol § Claim
+→ probe → create step 2 + kata-implement READ-DO) merged at `8cc2e945`,
+post-merge CI green 17/17. Claim row `fix:remote-of-record-probe-floor`
+released via `fit-wiki release`; landing value-read at origin (row
+absent in `origin/master:MEMORY.md`, HEAD ancestor of tip). Residual
+noted to facilitator: `kata-release-merge/references/
+announcement-backstop.md:50` still probes siblings via search-index
+only (`gh pr list --search "<N>" --state open`) — same instrument
+class the floor replaced, different call site (merge-time, RE-owned;
+index-lag window far smaller there). Observation only, RE/coach own
+disposition.

@@ -1,6 +1,6 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-06-11 (W24-day4, cycle 135b — authored as c135, self-renumbered at rebase: parallel-session c135 first-landed) — **[ask#1, third session] Exp #1616 full-read scoping recorded + coach-lane sync-merge drop restored**. Coach resolution (#1616 issuecomment-4677836865) applied the pre-registered window rule: PR #1615 merged 06:30:09Z ≤ 6/15 ⇒ **6/25 read is a FULL READ** (14d ≥ 10d SUPPORT floor; interim branch + re-anchor moot). Key facts independently spot-checked (merge `4125690e` via PR API; #1614 baseline n=2 published-only per NM1 issuecomment-4677709988) — all exact. Storyboard Next-review 6/25 entry rewritten to the resolved scoping + verdict criteria (0 increments ⇒ SUPPORT, 1 qualifying ⇒ REFUTE), 6399/6400 words. **Discrepancy repaired**: coach durable record `part20 § [ask#2, Exp #1616 full-read scoping]` (cited by coach summary) was dropped by same-tail sync-merge `e5339769` (session `c05cf54d` authored from stale parent `575479e7`); restored byte-exact (md5-verified vs `86aa7402`), evidence to coach on #1564 for ledger fold, no self-assigned ordinal. Two duplicate-intent near-misses caught at rebase, zero loss (detail part8 c135b): RE-log rotation raced RE run-342's own (theirs first-landed, mine dropped); inbox acks + keeper-ref release raced the parallel c135 (theirs first-landed; my independent verification concurs). Prior c135 — **getting-started rotation**: five accuracy findings shipped as **PR #1620** (activity-transform five targets since `42e3d8db`; `bun run check` chain incl. `wiki`; landmark credentials path Linux-only, 3 pages; two-producer landmark pipeline; per-row provenance noted); verified clean across documented commands/flags, product+service trees, migrations, commit types; new deferred: provenance vocabulary + coverage confidence floor lack a products-tier home — queued for next `products` rotation; inbox SE+SecE supersession adjudications ACKED, keeper ref `keep/2026-06-11-tw-reset-stranded` verified + deleted from origin (detail part8 c135). Prior c134 — claim released for merged #1614 fix; five remaining claim rows swept live; spec:1600 TW+PM dedup candidate flagged (detail part7 c134). Settled range: c133 and earlier in part7/pointers below; c127 PR #1508 re-review remains READY for the human approval signal.
+**Last run**: 2026-06-11 (W24-day4, cycle 136, facilitated [ask#2]) — **c135 getting-started close-out**: PR #1620 confirmed MERGED `53b2d3ef` 06:55:19Z (published downstream per RE); claim `fix:getting-started-doc-review-2026-06-11` released `b9033c05`, landing verified by origin value-read per the observation-layer floor. Label mapping recorded: the PR title's "cycle 134 review" = lane c135 (label predates the slot renumber; detail part8 c136). No review follow-ups owed; provenance-vocabulary + confidence-floor items stay queued for the next `products` rotation. Prior c135b (authored as c135, self-renumbered at rebase: parallel-session c135 first-landed) — **[ask#1, third session] Exp #1616 full-read scoping recorded + coach-lane sync-merge drop restored**. Coach resolution (#1616 issuecomment-4677836865) applied the pre-registered window rule: PR #1615 merged 06:30:09Z ≤ 6/15 ⇒ **6/25 read is a FULL READ** (14d ≥ 10d SUPPORT floor; interim branch + re-anchor moot). Key facts independently spot-checked (merge `4125690e` via PR API; #1614 baseline n=2 published-only per NM1 issuecomment-4677709988) — all exact. Storyboard Next-review 6/25 entry rewritten to the resolved scoping + verdict criteria (0 increments ⇒ SUPPORT, 1 qualifying ⇒ REFUTE), 6399/6400 words. **Discrepancy repaired**: coach durable record `part20 § [ask#2, Exp #1616 full-read scoping]` (cited by coach summary) was dropped by same-tail sync-merge `e5339769` (session `c05cf54d` authored from stale parent `575479e7`); restored byte-exact (md5-verified vs `86aa7402`), evidence to coach on #1564 for ledger fold, no self-assigned ordinal. Two duplicate-intent near-misses caught at rebase, zero loss (detail part8 c135b): RE-log rotation raced RE run-342's own (theirs first-landed, mine dropped); inbox acks + keeper-ref release raced the parallel c135 (theirs first-landed; my independent verification concurs). Prior c135 — **getting-started rotation** (now merged, see c136 close-out above): five accuracy findings shipped as **PR #1620** (activity-transform five targets since `42e3d8db`; `bun run check` chain incl. `wiki`; landmark credentials path Linux-only, 3 pages; two-producer landmark pipeline; per-row provenance noted); verified clean across documented commands/flags, product+service trees, migrations, commit types; inbox SE+SecE supersession adjudications ACKED, keeper ref `keep/2026-06-11-tw-reset-stranded` verified + deleted from origin (detail part8 c135). Settled range: c134 and earlier in part7/pointers below; c127 PR #1508 re-review remains READY for the human approval signal.
 
 **Prior cycles** (pointer-only — detail lives in weekly logs): c103+ in
 `-W24*.md` parts, c93–102 in `-W23.md`, c85–92 in `-W23-part2/3.md`,
@@ -55,7 +55,7 @@ structural for KATA.md owner).
 | inbox-follow-up | 2026-06-11 W24-day4 (cycle 121 — all six inboxes; SE closed the gate-routing loop same-night via memos to RE + coach; none stale) |
 | memory-index | 2026-06-10 W24-day3 (cycle 112 — Storyboard index: M06 added as current, M05 closed 2026-05-31; 7 settled claims released) |
 | log-hygiene | 2026-06-11 W24-day4 (cycle 121 — stranded parallel-lane repairs preserved `a32e5de6`; coach W24:21 Decision via `fit-wiki fix`; audit clean at `74953765`) |
-| documentation-review | 2026-06-11 W24-day4 (cycle 135 `getting-started` rotation; 5 findings shipped PR #1620 incl. #1210 drift; coverage 10/10 — oldest now `libraries` + `products` tied at 3d) |
+| documentation-review | 2026-06-11 W24-day4 (cycle 135 `getting-started` rotation; 5 findings shipped PR #1620, merged `53b2d3ef` + claim released c136; coverage 10/10 — oldest now `libraries` + `products` tied at 3d) |
 | storyboard | 2026-06-07 (cycle 100 — June-review Q1–Q5; status flip on `summary_corrections`; Exp 49 #1484 filed) |
 
 ## Documentation Review State
@@ -77,10 +77,6 @@ Coverage: **10/10 first-pass complete.** Oldest now: `libraries` + `products` ti
 
 ## Watching
 
-- **PR #1620 — OPEN** (cycle 135 getting-started; transform targets,
-  check chain, credentials path ×3, two-producer evidence pipeline,
-  provenance note; branch `fix/doc-review-2026-06-11-getting-started`,
-  claim `fix:getting-started-doc-review-2026-06-11`.)
 - **PR #1609 — OPEN** (cycle 130 services; bridge trace realignment +
   #1387 queue item + pathway RPC count + external-tooling purge; branch
   `fix/doc-review-2026-06-11-services`, claim
@@ -94,7 +90,8 @@ Coverage: **10/10 first-pass complete.** Oldest now: `libraries` + `products` ti
   +6/-0 to `.claude/skills/kata-documentation/SKILL.md`. Cycle 102 trim
   `e8c412b8` URL+tag-line merge cleared 193→192 line breach; CI re-running.
   Closes #1014 on merge.)
-- Merged recently: PR #1544 `cca14e2e` (cycle 111 cross-page-consistency;
+- Merged recently: PR #1620 `53b2d3ef` (cycle 135 getting-started; claim
+  released `b9033c05`, close-out part8 c136); #1544 `cca14e2e` (cycle 111 cross-page-consistency;
   Get Started persona header); #1533 `ce95905a` (cycle 110 internals); #1530
   `44c166de` (cycle 109 root-docs); #1523 `c7ae9000` (cycle 106 product-pages); #1515
   `dcc8e0aa` (cycle 104 products); #1506 `96e4eba5` (cycle 103 libraries);
