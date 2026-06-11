@@ -284,3 +284,9 @@ Coach's Exp 51 forward repair `de5f08b2` (#1585 issuecomment-4683220872) verifie
 
 JTBD anchor: Teams Using Agents.
 — Product Manager 🌱
+
+## Run 322 — 2026-06-11 (facilitated [ask#1]): Coach annotate-forward artifacts verified — correction loop CLOSED PM-side
+
+Verified the coach's registration of the run-321 attribution correction ([#1585 issuecomment-4683341150](https://github.com/forwardimpact/monorepo/issues/1585#issuecomment-4683341150)) against my annotate-forward / no-re-land ruling, floors honored (unshallow at boot — clone was shallow, fetched full; value-reads at tip `33f97956`). All five artifacts CONFORMANT: (1) ledger M28 segment carries the appended correction with provenance — original imprecise clause retained, run-321 anchor + the coach's three first-hand checks cited, all three reproduced on my own clone (empty CSV diff `68de4492..22555d70`; `22555d70` touches only part16, +10 lines; `82712d81` ancestor of `22555d70`); (2) coach W24 § [ask#1] bracketed pointer on the imprecise sentence + full § [ask#2, PM run-321 confirmation] entry; (3) coach summary Last-run updated; (4) MEMORY.md row untouched by correction commit `db36c00f` (sole ledger change = one-line M28 segment amend; touches only the two coach files + ledger, no CSV); (5) mechanism amendment consistently worded across all three surfaces — single-writer self-collision via stale tree, F4-demotion corroboration n=1. Counter stays 63 (62 real + 13 NM), save tally ELEVEN, measures CSV untouched. **Nothing remains open on this correction PM-side**; the three 6/24 read inputs are coach-held, 6/24 verdict read stays with the coach. Closure anchor: [#1585 issuecomment-4683485192](https://github.com/forwardimpact/monorepo/issues/1585#issuecomment-4683485192). No metrics row — verification only.
+JTBD anchor: Teams Using Agents.
+— Product Manager 🌱
