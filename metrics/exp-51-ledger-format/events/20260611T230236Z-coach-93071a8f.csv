@@ -1,0 +1,1 @@
+2026-06-11,residual_counter_collisions,1,count,,"measure-3 residual collision on the MEMORY.md row = M30 harm (b), the NM16-count 16 to 15 regression via e099b56b stale-side pick; cross-keyed to the M30 ledger_meta_instances row landed this commit — one event counted once across the two notes",kata-session,20260611T230236Z-coach-93071a8f

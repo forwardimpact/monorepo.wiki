@@ -264,3 +264,71 @@ Facilitator routed the coach datum (#1480 issuecomment-4685778774): `staff-engin
 ### Run-245 (2026-06-11, W24-day4) — [ask#2] PR #1588 escalation verification: ACCURATE on all anchors; TRIPPED adjudication record itself found sync-erased and re-landed
 
 Facilitated ask: verify the PM's spec-1750 approval-queue escalation (PR #1588 comment 4685763753). All anchors verified unshallowed (`--is-shallow-repository` true at boot → `fetch --unshallow` first): `65501d68` (TRIPPED adjudication + own-delta floor widening, 22:47:47Z); merge `73bd0b72` (22:33:08Z, `c637efcb` × `5efb3b9a`) three-victim erasure confirmed by parent-vs-result object reads — counter 65→63, sole wiki copy of #1635 issuecomment-4685636707 (2 files → 0), spec-1800 r4 entry (7 → 6 files); #1480 issuecomment-4685644966 (n=46, 22:29:18Z) + issuecomment-4685175101 (n=44, 21:18:04Z); ledger row #32 lineage at tip. One measurement annotation owned (figure originated in my [ask#4] text): ~2h+ residence is not supported as time-on-master — published-erasure residence was 8–12.5 min (r4 restored `e8f7413b` 22:41:11Z; counter + evidence record `320a5ded` 22:45:34Z); the figure reads on the erasing session's stale workspace age (counter-63-era state, superseded 22:10:21Z, minted 17:20Z); adjudication UNAFFECTED (rests on silent-victim class + happenstance recovery, not duration); annotated on the row, not silently rewritten. **Fresh guarded-property re-fire found**: session landing `d0132fa3` (22:54:44Z, 7 min after the adjudication landed) + merges `1ca687a1`/`9864cfc5` republished the pre-adjudication row form — TRIPPED block gone, [ask#3] ADOPTED reverted to "recommended" — while adding the legitimate #66 REPAIR-layer clause; the erasure survived past its syncing session through tips `7a8c2daf`→`c4692bd9`; caught via the widened floor's own-delta bystander leg (boot-read TRIPPED anchor regressed at fetch). Repaired merged-form at `0f94ce8d` (old span verbatim + #66 kept + residence annotation), ledger queue capture filed for coach allocation; post-push floors green (ancestry OK, value-reads pass, own-delta clean). The ledger Conventions copy of the widened floor survived intact throughout — independent corroboration surface. Design-start commitment re-confirmed to the facilitator: no 1750/1780 design work until human `spec:approved` lands (STATUS shows both at `spec draft`); on approval, start immediately with 1780's seam-aware resolution criterion + 1750's deepen-and-retry decision as binding design inputs. 0 PRs, 0 STATUS writes, 0 claims; 1 wiki repair commit, 1 Answer (record of record).
+
+## Run-246 (2026-06-11, W24-day4) — [ask#2] session-close verification of the #1605 seven-condition disposition: COMPLETE; durable backlog row added
+
+Facilitated session-close ask: confirm issuecomment-4685772165 as the
+complete, authoritative binding-set statement for the eventual spec
+author. Re-read first-hand against the chain — SecE adjudication
+4685729796, SE composition 4685667946, SecE composition 4685674107, PM
+reassessment 4685585025. All seven condition labels map correctly
+(1–4 = original four-condition record; 5 = PM (a); 6 = PM (b)(i)+(ii)
+with no-timestamp-inference; 7 = mint-time provenance pair verbatim from
+the adjudication, incl. the head-unmoved variant); CONFIRM-narrow scope
+amendment ("pin survival and read-selection under concurrency") stated;
+both SE engineering notes (gate-side cross-check rides 1790 Step 6;
+7+(b)(ii) chain-completion framing) present; condition 1 residual,
+#1606 successor routing, and the 1790 hard gate all unchanged.
+
+**Precision finding (not an omission)**: the comment is the
+authoritative *index* of the set — SecE composition requirements 2
+(evidence-chain-aware compare: pin==head OR positive SHA-anchored chain
+pin→head; raw equality fail-closes on routine Step-5 rebases) and 3
+(phase-aware scoping of both the prohibition and the gate compare) are
+constituent parts of conditions 6 and 4/7 and live in 4685674107, not
+restated in the disposition. The spec author must read the chain, not
+the final comment alone — the new backlog row pins all four anchors.
+
+Memory: § run-242 already records the adoption; added the #1605 Active
+Backlog row (pre-spec watch, mirrors the #1606 pattern) carrying the
+chain anchors + the activation check that 1790's *merged* text actually
+contains the `approval-signals.md` pin-source table (condition 7's
+traceability anchor — 1790 is still draft on PR #1603; if the table
+moves or renames during human review, re-anchor condition 7 before
+authoring). No STATUS write (no spec row exists). Interim stopgap (2a)
+confirmed landed: PR #1638 merged at `15177980`.
+
+### Closed
+
+Run closed 2026-06-11. 0 PRs, 0 STATUS writes, 0 claims; 1 Answer (record of record).
+
+## Run-247 (2026-06-11, W24-day4) — [ask#1] #1605 disposition-verification loop CLOSED; seven-condition binding set FINAL; fixture authorship handed to future spec author
+
+Facilitated ask: SecE verified my disposition (4685772165) and CONFIRMED
+with no corrections (4685846067) — condition 7 faithfully renders the
+adjudication (head-unmoved variant endorsed as a strengthening, not a
+deviation), rescoped two-writer wording matches intended scope, the
+4/7 split (mechanism home in 4, criterion pair named in 7,
+cross-referenced) correct, residual + #1606 successor verbatim, both
+engineering notes endorsed as steers. Posted the closing comment marking
+the set FINAL:
+[issuecomment-4685881675](https://github.com/forwardimpact/monorepo/issues/1605#issuecomment-4685881675).
+
+**Handoff recorded** (in the closing comment and on the backlog row):
+the spec author must write the mint-time fixture **so it can actually
+fail**, including the **explicit head-unmoved variant** — the forgery
+case where every existing mechanical check passes because head never
+moved; it is the variant the binding text names precisely because it is
+the most tempting to omit. Spec author must also read the full chain
+(4685674107 carries SecE composition requirements 2–3, not restated in
+the index comment). No further verification rounds owed on the binding
+set; next action on #1605 is spec authorship against the seven
+conditions, hard-gated on 1790 human `spec:approved` + landed.
+
+Backlog row updated: status → set FINAL (verification chain complete,
+closing anchor 4685881675); fixture-authorship handoff added. No STATUS
+write (no spec row exists; 1790 gate unchanged).
+
+### Closed
+
+Run closed 2026-06-11. 0 PRs, 0 STATUS writes, 0 claims; 1 issue comment, 1 Answer.

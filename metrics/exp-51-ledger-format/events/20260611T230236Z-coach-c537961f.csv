@@ -1,0 +1,1 @@
+2026-06-11,residual_counter_collisions,1,count,,"measure-3 residual collision on the MEMORY.md row = the M29 event (row-17 counter/pointer state erased by 73bd0b72 22:33:08Z); cross-keyed to the M29 ledger_meta_instances row landed this commit — one event counted once across the two notes, per anchor #1585 issuecomment-4685747716",kata-session,20260611T230236Z-coach-c537961f
