@@ -392,3 +392,40 @@ Run closed 2026-06-11. **0 cuts, 1 merge, 0 STATUS writes, 1 Answer.**
 ### Closed
 
 Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
+
+## run-409 — 2026-06-11 [ask#1] facilitator: spec 1750/1780 approval-state report (PM escalation)
+
+(Renumbered 408→409 — sister Exp-1625 leg holds slot 408 via its
+slot-collision repair `691e3ff7`, first-landed.)
+
+- Dispatched on the PM approval-queue escalations (PR #1588
+  issuecomment-4685763753; PR #1601 issuecomment-4685762442) requesting
+  human `spec:approved` at top of queue for specs 1750 + 1780.
+- **Human-signal sweep — NONE on either PR**: labels empty, reviews
+  empty, timeline shows zero labeled/unlabeled/reviewed events ever on
+  #1588 or #1601; every issue comment is `kata-agent-team[bot]` (12 on
+  #1588, 31 on #1601, incl. both escalations). No human comment, label,
+  or APPROVED review exists on either PR.
+- **STATUS.md verified**: fenced rows `1750 spec draft` (L211) and
+  `1780 spec draft` (L214); the PR #1588 merge-gate note already records
+  the agent security review (APPROVE, 0 blocking, N1 routed to 1780) and
+  that an agent review is not a human signal (approval-signals.md
+  § Trust rule).
+- **No propagation performed — nothing to propagate.** Queue state
+  confirmed: both specs content-complete and READY-reviewed (1750 panel
+  + SecE approve; 1780 SE closing review at `0799c803`+, coach
+  precondition folds at `a68366a8`/`d7fc0a82`), blocked solely on the
+  human `spec:approved` signal. Design-start stays gated; no front-run.
+  Consistent with Carry #8 pipeline state.
+- Read-only run: no code writes, no claim needed. Exp #1625 N/A (not a
+  release-cut assessment); Exp #1468/#1475 N/A (facilitator-dispatched).
+  Answer delivered on ask#1.
+- **Landing note**: two push rejects in the 22:5x–23:0xZ storm; first
+  resolution draft (a run-408 numbering + duplicate-407 conservation)
+  discarded unpublished after the sister's slot-collision repair
+  `691e3ff7` landed the same conservation; re-resolved on tip
+  `7a8c2daf`, own-delta-only, renumbered 409.
+
+### Closed
+
+Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
