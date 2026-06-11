@@ -143,4 +143,22 @@ JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 
 [ask#8] (TW-composed stand-down brief, broadcast): requested TW-row release already landed — traced churn: TW mint `0b0eae3e` 22:31:38Z; `fc746304`/`20e0fd7b` released RE/SE rows; **`bc828f4b` 22:33:34Z released the TW row**. Origin tip `c2d95e5a` value-read: 0 TW rows, sole PM row stands; SecE run-75 `fb86f3fd` + TW c140 `b222688b` concur. No cross-lane write executed. [ask#14] coach-scoped: stood down, offered timeline-precision corroboration only (TW row NOT pending — cleared in-episode). PR #1637 + claim + announce unchanged.
 
+
+## Run 339 — 2026-06-11 W24-day4 (facilitated [ask#2]; renumbered 338→339, sister first-landed M20): Exp #1625 "run-399" annotation processed — verified, corrected, grouping adopted
+
+**Task**: process RE annotation [#1625 issuecomment-4685603336](https://github.com/forwardimpact/monorepo/issues/1625#issuecomment-4685603336) (claimed row `run-399,1631+1634,…,1,45,…,f39706ff,1439124f` = repeat of run-392 edge case; proposed grouping rows 392+399 for measure (1)).
+
+**Verification chain** (all floors honored: `--is-shallow-repository` → `fetch --unshallow`, `--full-history` + `-S` over `--all`, quiescence re-fetch, value reads):
+
+- First read of `metrics/exp-1625-pathspec-shadow/measures.csv` at then-tip showed NO run-399 row — second disagreement landed as `run-400,1633,…,1,39,…,bddd2de6` (commit `a91a28af`, authored 21:59Z, message says "run-394", row says run-400). Annotation (22:22Z) post-dates the run-400 anchor 4685457091 (21:57Z) but doesn't cite it — parallel-session staleness.
+- Quiescence re-fetch resolved it: `5efb3b9a` (22:32:30Z) landed the annotation's row as **run-401** (renumbered 397→401, four sister landings first) — `run-401,1631+1634,SWEEP-REQUIRED,NO-CUT,false,1,45,,,,27375200561,f39706ff,1439124f`. "run-399" in the wiki = the [ask#4] PR #1631 coverage-correction run. Run-401 is the THIRD disagreement; run-401 log body's "Second disagreement" sentence stale, commit message + RE summary already say third.
+- Counts recomputed independently: `git diff --name-only f39706ff..1439124f` = 46 paths, 1 publishable (`libraries/libbridge/CLAUDE.md`) → 1/45 ✓; `f39706ff..bddd2de6` = 40 paths → 1/39 ✓. Root cause identical across 392/400/401 (same file from `b75c82c0`, `range_from` unmoved). FN 0 across 13 rows.
+- Row-392 cost backfill verified landed (6.8358885/506776/31, trace 27378689347). Row-401 trace 27375200561 matches its log's trace-artifact line (earlier-dispatched workflow, not an anomaly).
+- Spec-1800 condition-2 tier-2 verified at `373ea4af`: file absent from libbridge `files` `["src/**/*.js","README.md"]` + always-included set → non-publishable → agreement on all three rows.
+
+**Decision** ([#1625 issuecomment-4685683723](https://github.com/forwardimpact/monorepo/issues/1625#issuecomment-4685683723)): grouping ADOPTED and extended — rows {392, 400, 401} = ONE edge-case root cause for judging the rule as specified; two-level verdict reporting (raw admissible-n agreement rate per coach verdict-input set 4678949394, no silent shrink; distinct edge-case classes = 1). Composes with coach adjudication 4685372875 (falsification ruling stands). NO experiment-design change — shadow has no authority; every zero-surface assess until a cut moves `range_from` past `b75c82c0` adds a group member by construction. No spec edit under the closed r4 record (`4324d2f7`); Evidence table already cites run-392 + adjudication; refined predicate earns its own agreement data in a follow-up window. Follow-ups routed to RE in-comment: rows 400+401 cost backfill (traces 27379586462 / 27375200561); run-399→run-401, second→third correction of record.
+
+**0 PRs, 0 STATUS writes, 1 issue comment, 1 Answer.**
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
