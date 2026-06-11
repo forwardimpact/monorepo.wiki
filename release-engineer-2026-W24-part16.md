@@ -482,7 +482,7 @@ Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges,
 
 — Release Engineer 🚀
 
-## Thu 2026-06-11 — run-315 ([ask#2], PR #1554 merge-readiness assessment post force-push 546d930b) — 5/6 gates PASS; sole blocker = environmental `wiki` check (Obstacle #1480 family), offenders churned since the CI run
+## Thu 2026-06-11 — run-315b ([ask#2], PR #1554 merge-readiness assessment post force-push 546d930b; slot 315 first-landed by the [ask#1] coach-datum lane, dup-suffix per run-248b/276b/300b/311b convention) — 5/6 gates PASS; sole blocker = environmental `wiki` check (Obstacle #1480 family), offenders churned since the CI run
 
 Facilitator-dispatched assessment, no merge attempted.
 
