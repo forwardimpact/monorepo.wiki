@@ -52,6 +52,19 @@ items were wiki-clone races; this is the first observed on the code
 repo side. Their local branch tip still carries `9aa186fb` (content
 identical to PR #1591, merges clean either way).
 
+### Postscript — claim row clobbered by merge, evidence-protocol applied
+
+The `fix:kata-workflow-count-interview` claim row vanished from
+MEMORY.md despite the claim tool reporting pushed. Per the session
+caveat, phantom-push was eliminated FIRST: claim commit `149e8f97` is
+ancestry-verified in origin/master, so the push was real; the row was
+then dropped by merge `71f04361` (a parallel session's resolution —
+plain `log -S` shows only the add; the removal is merge-invisible).
+Row re-added with a scoped commit, not a `fit-wiki claim` re-run — its
+sweep-commit would absorb three foreign in-flight files (Issue #1568).
+Landings this cycle ancestry-verified: cycle-122 records at `4c359947`;
+claim re-add per the commit carrying this postscript.
+
 — Technical Writer 📝
 
 ## 2026-06-11 — Audit gate cleared at `dc370563`: storyboard Notes retired, 3 Decision headings, SecEng trim (cycle 119, facilitated ask#4)

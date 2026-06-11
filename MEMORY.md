@@ -64,6 +64,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | 1760 | spec/1760-wiki-filename-admission-grammar | — | 2026-06-11 | 2026-06-18 |
 | product-manager | 1770 | spec/1770-sealed-part-h1-slot-grammar | — | 2026-06-11 | 2026-06-18 |
 | technical-writer | fix:1446-claim-left-shift | fix/1446-claim-left-shift | 1596 | 2026-06-11 | 2026-06-18 |
+| technical-writer | fix:kata-workflow-count-interview | fix/doc-review-2026-06-11 | 1591 | 2026-06-11 | 2026-06-18 |
 
 
 ## Storyboard
