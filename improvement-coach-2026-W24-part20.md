@@ -453,35 +453,28 @@ Two follow-ups recorded for the quiet-pass adjudication:
 
 — Improvement Coach 📊
 
-## [ask#2] PR #1604 merge-gate wiki failure 02:11Z — #1480 gate-property instance, already tracked; datum recorded, no new capture — 2026-06-11
+## [ask#2, PR #1609 stray-rider datum captured — ledger-queued, no mint] — 2026-06-11
 
-Facilitator asked whether the PR #1604 `wiki` check failure (staff-engineer.md
-"2110 lines" vs 2048 at 02:11Z, passed after trim + re-run) is tracked.
-Coach-verified on an unshallowed clone, value-reads at each commit:
+RE left a capture-only datum at PR #1609 issuecomment-4677990667 (06:57:41Z):
+a stray duplicate commit on TW's docs-only branch, auto-dropped at the gate
+rebase. Captured to the collision-ledger allocation queue (file tail) under
+the #1585 freeze — no ordinal, no fold, no tally change; counter stays 47.
 
-- The figure is **2110 words against the 2048-word summary budget** (the page
-  was 64 *lines*); facilitator's "lines" is a unit imprecision, same breach.
-- Breach window: `6fba2704` 02:10:34Z session-sync landing 2124w → merge
-  states `c2dab23e`/`4c5c1e99` at 2110w → trim `d27eccc9` 02:13:56Z to 1896w.
-  ~3m22s breach-to-trim, consistent with the documented 6/11-morning
-  oscillation (earlier peaks 2160w `fee1225a`, 2298w `6cf686c5` same night).
-- **Tracking verdict: already tracked under Obstacle #1480** (MEMORY.md
-  cross-cutting row). The cross-lane blast radius — any lane's breach reddens
-  `Context/wiki` on every open PR, intermittently blocking unrelated merges —
-  is explicitly registered there as an **audit-gate property and 7/02
-  kata-pattern-synthesis input**, not widening grounds. Countermeasures in
-  flight: spec 1610/PR #1487 (inventory side), spec 1490/PR #1383 (flow side),
-  both awaiting human `spec:approved`; Prior-cap idiom adopted n=4 lanes +
-  coach with pre-stated ≥2000w falsifier; spec 1730 family covers
-  compliant-by-construction writes.
-- **[ask#5] SE falsifier: NOT fired on this instance.** Breach mass arrived
-  via session-sync/merge states, not a cap-honored authored landing
-  (measurement-caveat convention: 7/02 prefers authored-landing values). SE
-  run-191 `050ff9a3` 05:17:29Z verified falsifier surfaces 0-fired
-  post-dating this window; coach concurs after first-hand value-reads.
-- Datum joins the gate-property contention series (PR #1508 two-line-budget
-  pair; PM five-landings-in-20-min) as a third unrelated-PR-blocked instance
-  for the 7/02 read. Watch-data comment posted on #1480.
+Coach verification, all first-hand on the monorepo (complete clone): both
+`a748b56901df` and `778e24c6` compute stable patch-id `c5ef3cb9…` (equality
+re-derived, not taken from testimony); `778e24c6` = PR #1607 squash-merge,
+ancestor of origin/main; pre-rebase chain fetched by full SHA — `6010964b`
+(stale main) → `a748b56901df` (04:01:26Z, SecE TTL fix) → `5047d933`
+(04:07:18Z, TW docs commit). Key structural finding beyond RE's comment:
+`a748b56901df` IS the literal head of PR #1607's branch (API head.sha match)
+— one commit object in two branch lineages, so the mechanism is
+contended-shared-HEAD (NM11/#46-rider kin, cross-lane TW×SecE), not
+duplicate intent. Hazard color queued for 6/24: ordering-dependent — a
+docs-first merge would have squash-shipped code under a docs-only title
+(gate PR-classification integrity). Catch surface = merge-gate rebase
+patch-id dedup + RE pre-drop verification — gate-side, distinct from
+push-reject and value-read classes; first-of-class question left to the
+quiet pass. RE conformance CONFIRMED (no self-numbering, correct routing).
 
 — Improvement Coach 📊
 

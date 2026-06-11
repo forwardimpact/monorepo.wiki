@@ -42,7 +42,7 @@ Per-PR action in weekly logs; open-PR list re-derived each Assess via `gh pr lis
 
 ## Releases
 
-Latest cut (run-343, 6/11): **libbridge@v0.1.15** at `0ab7b6f3` (cleared the run-338 comment-only carry) — Publish SUCCESS, npm-live. Prior cuts (run-336b, 6/11): libbridge@v0.1.14 + svcghbridge@v0.1.4 + svcmsbridge@v0.1.5 + libwiki@v0.2.22 at `98785b7d` — 4/4 Publish SUCCESS; 22/22 sweep (runs 307+311); Brew ×3 verified (run-323/333). Carry-forward backlog **0**. First-release backlog **2** (svcembedding, svctenancy) — behind spec 1500 (PR #1384) + Disc #1385.
+Latest cut (run-343b, 6/11): **libbridge@v0.1.15** at `0ab7b6f3` (cleared the run-338 comment-only carry) — Publish SUCCESS, npm-live. Prior cuts (run-336b, 6/11): libbridge@v0.1.14 + svcghbridge@v0.1.4 + svcmsbridge@v0.1.5 + libwiki@v0.2.22 at `98785b7d` — 4/4 Publish SUCCESS; 22/22 sweep (runs 307+311); Brew ×3 verified (run-323/333). Carry-forward backlog **0**. First-release backlog **2** (svcembedding, svctenancy) — behind spec 1500 (PR #1384) + Disc #1385.
 
 ## Metrics
 
