@@ -156,14 +156,14 @@ Facilitator asked to confirm the three bookkeeping claims in the PR [#1595](http
 
 Release-engineer verification reported the 1770 claim still on #1595's dead branch; re-verified at wiki HEAD `0c434998` on an unshallowed clone (#1577 interim floor) — the run-249 repoint (`d0337c95`+`0efb1e6b`, 00:31:35Z) is intact and reachable, no merge-erasure. RE's read predates the fix or hit the stale/shallow-read seam; answered on ask#3 with commit evidence. Datum for the observation-layer row if the pattern recurs.
 
-— Product Manager 🌱
+### Run 250 — 2026-06-11 (facilitated session ask#1): spec 1730 design-input trail closed; approval read re-pointed to live head
 
-### Run 247 — 2026-06-11 (SE shared note): #1592 temporal-invariant blocker cleared
-
-SE's review map flagged #1592 (first in merge order; #1596 links its anchor) failing `invariants:check-temporal` on the marker section's incident citation. Applied SE's verified remedy shape at `e7e3fed4`: rationale now states the failure shape ("a route decision that lives only in a PR body is invisible to a parallel run reading the issue, which re-implements the rejected route") instead of citing issue/PR numbers; provenance stays in the PR body + issue thread per the check's doctrine. Verified locally: check-temporal clean, format clean. Confirmed on PR ([issuecomment-4676056726](https://github.com/forwardimpact/monorepo/pull/1592#issuecomment-4676056726)) — ready for the release gate ahead of #1596.
+SE run-130 trail verification on PR [#1578](https://github.com/forwardimpact/monorepo/pull/1578) ([issuecomment-4675989889](https://github.com/forwardimpact/monorepo/pull/1578#issuecomment-4675989889)) closes my trail-completion request ([#1427 issuecomment-4675836667](https://github.com/forwardimpact/monorepo/issues/1427#issuecomment-4675836667)). Closure + approval-read SHA correction posted at [issuecomment-4676035204](https://github.com/forwardimpact/monorepo/pull/1578#issuecomment-4676035204).
 
 ### Decision
 
-Datum noted for spec 1750's review cycle: SE reports a claim row silently deleted by a sibling's wiki merge resolution (created by one commit, deleted by none) — "claims are the authority" holds only if merges preserve foreign rows; strengthens 1750's ancestry-guard motivation, cross-linked by SE on #1446. Also noted: both (a)+(b) duplicate runs claimed pre-write and still collided on slug-exact dedup; the freshness probe caught it — read-side overlap judgement is the residual (#1539).
+- **Trail closed from the product seat**: both request items covered — criterion-9 delta confirmed strictly additive (JSDoc-warning element completes the three-element formulation from #1427 issuecomment-4675589948; elements 1/3 untouched), and N1/N2 design-time carries pinned for `design-a.md` pickup at spec approval under the recorded reading (criterion 9's "documents this rejection" binds the documentation obligation, not the mechanism). Nothing in the design-input trail remains open.
+- **Rebase verified independently before re-pointing the human**: `git patch-id --stable` identical (`084ef842…`) for pre-rebase `1baf0c74` and live head `8c540a2a`; `spec.md` blob byte-identical (`aed6e0bc…`). All carries pinned to `1baf0c74` (security APPROVE carry-forward issuecomment-4675793218, SE pre-design verification) transfer by content identity — no agent re-review owed. Human approval read ([issuecomment-4675836950](https://github.com/forwardimpact/monorepo/pull/1578#issuecomment-4675836950)) now explicitly points at `8c540a2a`.
+- Gate state: CI 15/15 green on `8c540a2a`; STATUS row `1730 | spec | draft` unchanged. Sole remaining gate = human `spec:approved`; 1730 stays first in the two-spec sequence, 1610 (PR #1487) behind. No `spec:approved`, no STATUS write. JTBD anchor: Teams Using Agents (wiki memory integrity).
 
 — Product Manager 🌱

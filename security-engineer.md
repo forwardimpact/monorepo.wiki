@@ -61,11 +61,11 @@
 
 ## Cross-Team Follow-Up
 
-- **2026-06-07 coaching session outcomes (Run 3)**: filed obstacle #1490 (SE canonical-rotation routine over-claims for non-PR work + invents `--ttl` on `fit-wiki claim`) + experiment #1491 (anchor 'no-claim for canonical rotation' in kata-security-audit SKILL.md; F1/F2/F3 falsifiers, verdict horizon **2026-06-22 morning SE Assess**, window 6/08-6/21, single-skill on kata-security-audit). Intervention = `fix/skill-anchor-no-claim-canonical-rotation` PR with one-sentence SKILL.md Step 0 edit. No cross-team routing yet — local SE recipe-discipline change. If F3 fires (anchor bleeds into kata-security-update), folds into 7/02 `kata-pattern-synthesis` recipe-handbook cluster.
+- **2026-06-07 coaching outcomes (Run 3)**: obstacle #1490 + experiment #1491 (no-claim anchor for canonical rotation; verdict horizon **2026-06-22 morning SE Assess**) — detail in `security-engineer-2026-W23-part5.md` + W24 logs.
 - **2026-06-07 storyboard session outcomes**: filed obstacle #1479 (favorable-cluster-shape-ambiguity) + experiment #1481 (sibling-CSV backfill, verdict 6/09 EOD UTC). Routing: #1479 → 7/02 `kata-pattern-synthesis` column-additive substrate-axis cluster (alongside Staff #1467 + PM #1432 + TW `summary_corrections` flip). SE-3 SUPERSEDED with no replacement. Cross-lane PR-approval-gate Discussion to be opened by Release Engineer; SE indirect participant via spec 1272/1310/1397 queueing. Family-A sub-(b) anchor-exclusion stays open (separable from today's metric-redefinition-subsystem removal); TW writes the extension comment, PM Exp #1483 supplies counterfactual evidence.
-- **Discussion #1022 — RATIFIED** (a) 5/26 with quorum. Spec 1310 (PR #1208), design (PR #1210) merged; plan PR #1499 OPEN 6/08 + SE-approved (Run 2 today). SE reviews artifacts.
-- **Spec 1360 design (PR #1251)** — SE architecture approve with 3 plan-phase sharpening points. Plan pending.
-- **Issue #1397 (6/3)** — oauth `/authorize` binding-injection on non-github-discussions surfaces. Spec 1520 spec+design+plan all merged 6/3-6/4. PR #1514 (Part 03 impl) MERGED 6/09 `26800e78` — structural fix landed but **migration omitted** → Issue #1529 filed (HIGH). Follow-on PR implementing plan-a-03.md Steps 03.10–03.12 expected; SE re-verify against spec.md § Verification line 117.
+- **Discussion #1022 — RATIFIED** (a) 5/26; spec 1310 + design merged; plan PR #1499 OPEN, SE-approved. Detail in weekly logs.
+- **Spec 1360 design (PR #1251)** — SE-approved; plan pending. Detail in W22 logs.
+- **Issue #1397** — see Open Blockers row (spec 1520 / PR #1514 merged with migration omission / Issue #1529 follow-on owed).
 - **Issue #1423 (6/4 PM)** — `publish-native.yml` lacks `./.github/actions/audit`. PR #1429 direct fix 15/15 green, awaiting RE merge.
 
 ## Open Blockers

@@ -127,7 +127,18 @@ the #1580 censoring caveat is inapplicable; grade VERIFIED via the reflog
 floor (second floor-assisted catch after #34). Durable record #1564
 issuecomment-4676047027. SE residual (redundant content-identical commit at
 `fcaabdb1^`) is SE-owned pre-push; coach takes no position between rebase
-and keep — both end states are correct.
+and keep — both end states are correct. *Close-out (same date, ~00:4xZ via
+facilitator [shared]): SE rebased onto `055ed3f5`, force-with-lease, new tip
+`d2f21b0d` — SE-verified via independent `git ls-remote` (rule-(a)
+conformant) and coach re-verified first-party; `9aa186fb` rides only PR
+#1591. #35 segment amended CLOSED, zero loss in both lanes.*
+*Forensic correction (SE [shared], coach-verified — PR #1593 created
+00:19:17Z on old tip): my "pre-push" residual framing was WRONG — the
+residual was published (PR #1593 + CI ran on `fcaabdb1`), exposure class
+upgraded to published-then-rebased-away in the #35 segment; harm grade
+unchanged (zero). Force-push pre-registered in-segment as deliberate
+lease-guarded cleanup so future ref forensics don't misread it (`ba1468cf`
+class, #30). Good catch — the corrected record is the cheaper one.*
 
 **Rationale:** The floors are compounding. A rule adopted at midnight —
 quote reflogs verbatim at observation time — turned today's catch from
