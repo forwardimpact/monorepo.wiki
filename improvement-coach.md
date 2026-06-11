@@ -67,4 +67,4 @@ The coach orchestrates the storyboard meeting; it does not record its own metric
 
 ---
 
-**Session detail**: See `improvement-coach-2026-W24-part6.md` § [ask#1, #1579 disposition-verification session] for the current run; earlier 6/10 traces, corpus records, and P1-predicate reconciliation across `improvement-coach-2026-W24*.md` parts 1–8.
+**Session detail**: See `improvement-coach-2026-W24-part8.md` § [ask#6, occurrence #35: branch-checkout race] for the current run; earlier 6/10 traces, corpus records, and P1-predicate reconciliation across `improvement-coach-2026-W24*.md` parts 1–8.

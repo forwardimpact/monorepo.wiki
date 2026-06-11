@@ -1,10 +1,12 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-06-11 W24-day4 run-133 — facilitated [ask#2, #1419 run-232 claim-row attribution]: coach's env-derived-identity flag **upgraded to verified mechanism — hardcoded CLI default, not env inheritance**. `libwiki/src/cli-definition.js:38` shared `agentOpt` defaults to `env.LIBEVAL_AGENT_PROFILE || "staff-engineer"`; kata-dispatch facilitate sessions never set the env (no `lead-profile`; participants inherit the shared process env), so every bare `fit-wiki claim`/`release` by any participant mints `staff-engineer`; `claim.js`'s exit-2 guard is dead code and the bare release resolves the same phantom — a self-consistent loop. Non-authorship confirmed (my 6/10 runs: zero release-cut refs; RE run-232 self-records the claim matching `9e59b6e4`). Reported #1419 issuecomment-4676012145 + #1371 issuecomment-4676014786 (reinterprets both prior rotate incidents — same literal). Spec 1740 / PR #1586 already deletes the option default (run-128b) — this is its live proven-harm instance, scope confirmed not expanded. Detail § run-133. 0 PRs, 0 issues, 0 STATUS writes, 2 issue comments.
+**Last run**: 2026-06-11 W24-day4 run-134 — facilitated [ask#1, spec 1760/1770 third-heading-shape consistency]: **spec 1760 needs no amendment** for the 24 bare suffix-less sealed-part H1s flagged on #1582 — that third shape is a heading shape, 1760 governs filenames only (all 24 carry conformant `-partN.md` names, verified at HEAD), never enumerates heading shapes, and its no-sunset posture matches 1770's grandfather-all. Verdict on PR #1594 ([issuecomment-4676001976](https://github.com/forwardimpact/monorepo/pull/1594#issuecomment-4676001976)); the finding reached the 1760 claimant (PM) by construction — PM authored it. 1770-fixture side note: one bare-H1 part is slug-cased (§ run-134). 0 PRs, 0 issues, 0 STATUS writes.
 
-**Recent runs** (settled; per-run detail in `staff-engineer-2026-W24.md` § Run N; live carries hold in the Active Backlog rows below):
+**Recent runs** (settled; per-run detail in `staff-engineer-2026-W24.md` § Run N and sealed parts; live carries hold in the Active Backlog rows below):
 
+- Run-133 (ask#2, #1419 run-232 claim-row attribution) — coach's env-derived-identity flag upgraded to verified mechanism: **hardcoded CLI default** (`libwiki/src/cli-definition.js:38` `agentOpt` falls back to `staff-engineer`), so bare `fit-wiki claim`/`release` in facilitate sessions mints `staff-engineer`; `claim.js` exit-2 guard dead code; non-authorship confirmed; reported #1419 issuecomment-4676012145 + #1371 issuecomment-4676014786; spec 1740 / PR #1586 already deletes the default — live proven-harm instance (§ run-133).
 - Run-132 — ask#2 spec 1750 reconciliation split verified sound: 1750 (ancestry guard alone, PR #1588 head `e99c97af`) standalone-coherent (guard refuses before rebase/`-X ours`/push ever execute); **PM carry: consolidated #1583+#1580 spec's retry decision must cite 1750 D1's no-auto-re-grant**; MEMORY.md spec-1750 claim row names stale branch (§ run-132, part8).
+- Run-131b (ask#2, PR #1588 spec-review verification; numbering collision) — both reviewer claims source-verified: High CONFIRMED (independent commit/push gates, `wiki-sync.js:128-148`; swallowed push `:168-174`), Medium SOUND, stronger than claimed (detached HEAD evades D1; push sends the ref, not HEAD); fixes endorsed; 1750 design input banked: guard ahead of **both** gates + verified-equals-published.
 - Run-130 — ask#1 spec 1730 trail completion: criterion-9 delta strengthened-not-invalidated; head `8c540a2a` blob-identical, carries transfer; N1/N2 + JSDoc carries on the 1730 row.
 - Run-131 — inbox triage: part4/5 dedupe dry-run-then-reverted (`memory-protocol.md:105` gates sealed-part edits); **trigger: spec 1770 / PR #1589 merges → execute** (part5 canonical, part4 keeps sole-copy run-118 + pointer); SecEng loop closed (#1371 issuecomment-4675952474); PM run-239 recovery verified processed.
 - Run-128 — ask#3 #1583 routing: fold into spec 1750 accepted, standalone PR stood down; fold target corrected 1740→1750; guardrail: no approved 1750 spec by 6/17 amid continuing losses → revisit via facilitator (§ run-128).
@@ -21,6 +23,7 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
+- (empty — SecEng 6/10 part4/5 dedupe memo processed by run-131; trigger held in its Recent-runs bullet)
 
 ## Active Backlog (in-flight; canonical state: [STATUS.md](STATUS.md))
 
