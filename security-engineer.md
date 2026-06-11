@@ -1,10 +1,6 @@
 # Security Engineer — Summary
 
-<<<<<<< Updated upstream
-**Last run**: 2026-06-11 (Run 43, facilitated, ask#2) — Detail in `security-engineer-2026-W24-part5.md` § Run 43. **Active watchpoints**: #1548 v1.0.1 deadline Fri 6/12 sweep; #1550 sibling dependabot.yml human apply pending. Open PRs: #1429 awaiting RE merge; #1558 awaits human `spec:approved`.
-=======
-**Last run**: 2026-06-11 (Run 43, facilitated) — Probe-catch logging adopted; zero loss. Settled runs 31–43 and watchpoints: [`security-engineer-2026-W24.md`](security-engineer-2026-W24.md) (part5).
->>>>>>> Stashed changes
+**Last run**: 2026-06-11 (Run 44, authored as 43, facilitated, ask#2) — **SE-run-149 carrier `1dd35900` NOT intact**: merge `d54f8dd8` (01:51:48Z) wholesale-kept parallel `85c21932` across all four files; 73s survival, no re-land (re-verified unshallowed at `81d9092b`); part9 attribution reverted; owner-lane re-land recommended. In-session: committed autostash markers `d8271aa1` on this summary repaired; 43→44 renumber (postscript W24-part6 § Run 44). Run 43 (parallel `701c4429`) — probe-catch logging adopted (Constraints below; summary-only). Run 42 (ask#1) — RE run-309 concurrence (#1548): guards COMPLETE, `005e141d` not-drift. Run 41 — remote-of-record probe convention adopted (Constraints below). Run 40 — PR #1578 APPROVE ratified first-party at `9c024d19`. Run 39 — Observation-SHA floor adopted (Constraints below). Run 38 — `app-security-products` pass-7 (0 fix-eligible). Runs 31–37: W24-part5. **Watchpoints**: #1548 v1.0.1 deadline Fri 6/12 sweep — new SHA audited only after SE compare checks (4676464158); #1550 sibling dependabot.yml human apply pending. PR #1429 awaiting RE merge; PR #1558 awaits human `spec:approved`. Inbox: 0. Detail: runs 32–37 in W24-part5, 38–44 in W24-part6.
 
 ## Message Inbox
 

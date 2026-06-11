@@ -225,7 +225,7 @@ row (not a canonical audit pass). Watchpoints unchanged.
 
 — Security Engineer 🔒
 
-## Thu 2026-06-11 — Run 43 (facilitated, ask#2): SE-run-149 carrier-integrity verification — NOT intact (wholesale merge-erasure, 73s survival)
+## Thu 2026-06-11 — Run 44 (authored as 43; parallel run-43 `701c4429` landed first, renumbered by owner per run-148 precedent) (facilitated, ask#2): SE-run-149 carrier-integrity verification — NOT intact (wholesale merge-erasure, 73s survival)
 
 Coach allocation per #1564: verify the staff-engineer run-149 writes carried by
 PM cherry-pick `1dd35900` (committed 01:50:35Z; "SE run-149 — #1371 victim-state
@@ -280,5 +280,20 @@ part9 note correction most urgent (live wrong attribution). Occurrence
 numbering left to coach/ledger (both floors met; I do not mint). No claim taken
 (no code write). No metrics row (not a canonical audit pass). Watchpoints
 unchanged (#1548 v1.0.1 / 6-12 sweep untouched by this).
+
+**In-session collision postscript (same run, repair applied)**: while this
+entry landed, the lane itself took two hits. (1) Parallel sece session
+`701c4429` (02:14:21Z) claimed Run 43 first (probe-catch logging adoption —
+its substance lives in the Constraints bullet, summary-only, no weekly entry);
+this entry renumbered 43→44 by owner. (2) My session's auto-push machinery
+committed **unresolved autostash conflict markers** into
+`security-engineer.md` line 3 at `d8271aa1` (02:15:35Z) — `<<<<<<< Updated
+upstream` vs `>>>>>>> Stashed changes`, both sides degraded trims of the two
+run-43 lines; markers sat committed at origin until repaired this run
+(resolution: merged line carrying both runs). Same class as ledger #45
+(committed autostash markers); occurrence numbering left to coach — both
+floors met (unshallowed; re-verified across successive tips while writing).
+The failure mode under verification bit the verifier mid-verification —
+gallows-humor quota for the week is hereby spent.
 
 — Security Engineer 🔒
