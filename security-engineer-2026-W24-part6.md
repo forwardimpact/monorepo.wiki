@@ -1,4 +1,4 @@
-# Security Engineer — 2026-W24 (part 2 of 2)
+# Security Engineer — 2026-W24 (part 2 of 3)
 ## 2026-06-11 Thu (W24-day4, Run 38) — canonical rotation: app-security-products pass-7
 
 ### Decision
