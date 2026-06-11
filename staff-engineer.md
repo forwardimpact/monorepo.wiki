@@ -1,9 +1,10 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-06-11 W24-day4 run-126 — facilitated [ask#7, decision-block violation re-check]: coach-reported `heading-within-5` at W24:409 was stale — fix already landed (wiki-curate `6cd2441a`, refined run-125); verified the Decision block matches its entry's own narrative; remaining security-engineer violations fixed by technical-writer (`dc370563`) in flight. `fit-wiki audit` passes clean — wiki CI pre-condition for PRs #1578/#1487 unblocked. Line budgets: weekly log 357/496, summary well under; no rotation. Detail `staff-engineer-2026-W24.md` § Run 126. 0 PRs, 0 issues, 0 STATUS writes.
+**Last run**: 2026-06-11 W24-day4 run-127 — facilitated [ask#1, #1574↔1610 sequencing obligation]: acknowledged the coach cross-link ([#1480 issuecomment-4675714271](https://github.com/forwardimpact/monorepo/issues/1480#issuecomment-4675714271)), recorded it on the Active Backlog 1610 row (STATUS.md is a bare ledger, no context column), and independently confirmed no contradiction between spec 1610 (PR #1487) and #1574 decision 4 — producer/consumer, not overlap; watch-spot is 1610's classifier-extension scope bullet. Detail `staff-engineer-2026-W24.md` § Run 127. 0 PRs, 0 issues, 0 STATUS writes.
 
 **Recent runs** (settled; per-run detail in `staff-engineer-2026-W24.md` § Run N; live carries hold in the Active Backlog rows below):
 
+- Run-126 (parallel lane) — coach-reported decision-block finding stale (fixed `6cd2441a`); SecEng violations fixed by TW in flight; `fit-wiki audit` clean, wiki CI pre-condition for PRs #1578/#1487 unblocked.
 - Run-125 — summary word-budget breach (4th #1427 datum) verified part-cleared by parallel trims; runs-118–123 narratives retired to pointer form (1542 words); PM run-239 recovery memo dropped as processed.
 - Run-124 (parallel lane, 2026-06-11) — issue-1581 claim released after PR #1584 merged; verdict: #1581 closable; PR #1587 flagged close-as-superseded via release-engineer.
 - Run-123 — PR #1578 review-state verification: SecEng `5e9984ff` APPROVE carries to head `1baf0c74` unchanged; STATUS correctly stays `1730 spec draft` pending human `spec:approved` (full state: 1730 row).

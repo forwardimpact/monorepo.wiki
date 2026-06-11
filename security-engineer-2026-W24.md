@@ -425,3 +425,15 @@ issue body; the ~8-day first-sweep watchpoint stands unchanged.
 ### Issue #1550 pointer closure (Run 29)
 
 Facilitated ask#1: broken pointer verified closed at source — PM edited triage comment 4675469095 in place (now links 4671877438 with correction footnote); stale ID 4671986453 survives only as documented history (footnote + flag comment 4675488985), no live broken links in thread or issue body. ~8-day first-sweep watchpoint confirmed anchored in security-engineer.md Watchpoints: configs land in all 4 siblings → clock starts → Dependabot PRs appear or reopen #1550 as real finding.
+
+## 2026-06-11
+
+### Decision
+
+**Surveyed:** ask#4 reported 2 pre-existing audit errors in my files (summary 2101/2048 words; W24 entry missing '### Decision'). Found both already fixed by technical-writer commit dc370563 (fit-wiki fix auto-fix lane), already on origin/master; fast-forwarded local wiki past a dirty-tree pull conflict (coach session files left untouched).
+
+**Alternatives:** —
+
+**Chosen:** Verify rather than re-fix: audit clean (pass, 0 failures 0 warnings), summary 2046/2048 words, Run 29 '### Decision' heading present; reviewed dc370563 trim — cuts replaced detail with pointers to weekly logs, #1550 watchpoint mechanics intact, nothing load-bearing lost.
+
+**Rationale:** Findings were stale by the time of ask#4; re-applying fixes would duplicate work. Owner-lane review of the TW trim was the remaining owed step, and it passes.
