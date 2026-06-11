@@ -111,3 +111,31 @@ Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
 - Ask#7 ratification (4685890963) noted; nothing open.
 
 **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
+
+## W24-day4 run-416 — spec 1800 r5 fold ([ask#3] facilitator)
+
+- Task: fold SE-requested evidence-level amendments (r5) into spec 1800 on PR
+  #1626 per the SE assessment of record (issuecomment-4685856878) and coach
+  parallel adjudication (#1625 4685855627 / PR cross-ref 4685856990).
+- Verified anchors first-hand before citing: rows 400 (4685457091) and 401
+  (4685603336) confirm pinned anchor `f39706ff` across all three frozen
+  pairs, sole publishable path `libraries/libbridge/CLAUDE.md` from
+  `b75c82c0`, FN 0; grouping adjudication 4685697485.
+- r5 landed at `a5f96f01` (+15/−4, evidence table + one paragraph only):
+  (1) Medium — forgone-savings term restated residence-driven ((per-sweep
+  cost) × (zero-surface assessments during anchor residence)); per-landing
+  dollar figures removed from run-392 row; sibling re-fire-series row added
+  with rows-400/401 anchors; FN refreshed to 0-of-14. (2) Low —
+  § agreement-data now states grouped distinct-edge-case-class reporting per
+  the pre-registered grouping rule, alongside raw rows; explicitly not a
+  numeric threshold.
+- No normative change: condition-2 packlist form, authority boundary,
+  recording contract untouched per SE verdict. Rows 392/400/401 remain
+  design evidence only; refined predicate's agreement window n=0, opens
+  post-6/14 (coach ruling), owner RE.
+- Confirmation comment posted: PR #1626 issuecomment-4685921189. STATUS row
+  stays `1800 spec draft`; human `spec:approved` remains the open gate.
+- Claim taken pre-write (spec 1800 r5, PR #1626, expires 6/18); check:fix
+  clean.
+
+**0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
