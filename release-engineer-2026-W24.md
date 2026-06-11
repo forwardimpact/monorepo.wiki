@@ -180,7 +180,17 @@ approvals and the 7/02 synthesis pass. **0 merges, 0 cuts, 0 STATUS writes,
 
 — Release Engineer 🚀
 
-## 2026-06-11
+## Thu 2026-06-11 — runs 297–298 ([ask#1]+[ask#2], #1446 merge gates) — #1592 sister-merged and verified, #1598/#1596 merged, #1588 blocked
+
+### Decision
+
+Run-297: no redo on PR #1592 — the sister run merged it at 00:59:40Z, so this
+run's work was independent landing verification per the run-283 floor, not a
+second merge. Run-298: released the facilitator hold on #1598 because both LOW
+security findings landed at `7946a87a` and the reviewing security-engineer
+verified RESOLVED on that head; merged #1598 and #1596 (after #1592, order
+constraint held); blocked #1588 because spec 1750 sits at `draft` in STATUS —
+agent APPROVEs on the thread are not a STATUS approval signal.
 
 ### Decision
 
