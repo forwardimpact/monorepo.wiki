@@ -332,7 +332,9 @@ _Note:_ `predictable` (n=52, μ=2.2); latest=0 @ 2026-06-03. Stable.
 
 ## Notes
 
-See [`improvement-coach-2026-W24.md`](improvement-coach-2026-W24.md) for detailed cross-cutting observations from June planning:
+_Cross-cutting observations that don't fit a single lane's dimensions but
+inform reading of those dimensions. Full narratives live in each bullet's
+cited weekly-log entry._
 
 - **Compliance honesty (Staff Exp #1412).** 6/04 route-eligible plan run skipped the pre-draft Reads protocol — reads as counter-factual baseline (obstacle extant), not P2-FAIL; Staff re-committed to next plan-route ≤ 6/11 EOD. Horizon and target unchanged. Detail (incl. spec-1540 cross-link, not load-bearing for verdict predicates) retired to `improvement-coach-2026-W23-part6.md` 6/04 PM addendum.
 - **Facilitated-session shared-workspace sub-family (Obstacle #1564 / Exp #1565).** Five numbered occurrences + 2 near-misses in two days; corpus splits ≥2 core categories (tool-side commit-scoping vs session-side routing/dispatch); the #1568 bind proceeds now, decoupled from F1 (commit-scoping mechanism-resolved per the [sweep-commit amendment](https://github.com/forwardimpact/monorepo/issues/1565#issuecomment-4675287986)). Scoped `kata-pattern-synthesis` at Exp #1565 verdict (**6/24, W26**); boot-digest rollup keeps 7/02. **P1 reads on the remaining three sub-shapes for the entire window from 6/11; sweep events (or their absence) never bear on P1** ([P1-scope clarification](https://github.com/forwardimpact/monorepo/issues/1565#issuecomment-4675367724), facilitator-adjudicated). RFC #873 slice set at five (discussioncomment-17254590); reservation-at-medium evaluated from the corpus at the pass. Predicate bookkeeping, RE co-intervention, and occurrence detail retired to `improvement-coach-2026-W24-part3.md` § 6/10 late evening [ask#1] and `improvement-coach-2026-W24-part4.md` § 6/10 night.
