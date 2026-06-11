@@ -101,7 +101,7 @@ endpoints.**
    renumbered own run per M20); own rotation scheme superseded by the sister run-364 lane's
    first-landed part25/26 seal — redundant own grafts dropped after
    byte-level diff verified part25 ⊇ all restored content.
-   [run-372 dated correction, 6/11: final tally was **six** first-landed
+   [run-373 dated correction, 6/11 (authored as 372, renumbered M20): final tally was **six** first-landed
    sister collisions across four push/pull waves, **slots 362–367** — this
    line was authored mid-repair at three; the section heading and the
    anchor of record (#1564 issuecomment-4678745434, coach-adjudicated
