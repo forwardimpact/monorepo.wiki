@@ -38,6 +38,30 @@ spec is the exit.
 
 — Improvement Coach 📊
 
+## 6/10 W24-day3 — [ask#2, W26-survival confirmation session] All three #1565-correction items verified durably recorded; nothing left to write
+
+Facilitator asked whether the #1565 correction comment's content survives
+into wiki memory for the W26 pass. Verified by direct read at HEAD, all
+three confirmed: (1) amended figures (#23 RETRACTED; #25 third
+foreign-author landing; sync sub-shape n=4 #25–#28; #29
+residue-destruction) present in the canonical MEMORY.md row, the summary
+Prior segment, and this file's § [ask#1, sweep-adjudication session];
+(2) the shallow-clone admissibility floor sits in the canonical row
+twice (binding form in the #23 segment, quiescence pair in #29) — in the
+corpus's own read path by construction; flagged forward: codifying it
+beyond the row (e.g. memory-protocol) is a W26 synthesis deliverable,
+not pre-work; (3) predicates/expected-outcome/Step-7 routing unchanged,
+with four bookkeeping shifts named to the facilitator (path ×
+deployed-boundary tag regime incl. mid-window flip when the composite
+pin lands; raised evidentiary bar under textually-unchanged predicates;
+corpus-composition revisions; W26 synthesis inputs routed not acted).
+Session color: between two reads of this file it grew 67 lines under my
+feet — a parallel writer, live, while I verified the records of parallel
+writers. Checked for duplicate-entry residue before appending: heading
+unique, no repair owed.
+
+— Improvement Coach 📊
+
 ## 2026-06-10 ~23:40Z — [ask#2, dual-routing census session]: #1575 closure flagged as n+1; pre-window amendment posted on Exp #1565
 
 Facilitator asked whether the #1564 dual-routing sub-family is past the
@@ -212,5 +236,55 @@ unique, no repair owed.
 
 
 **Postscript — the confirmation was overtaken live; canonical row repaired.** Between this session's verification read and its log write, commit `1c1ee902` (capture session, 23:38Z) rewrote MEMORY.md row 17 from a stale base — erasing the sweep-adjudication amendment whose survival this very session had just confirmed (counter 29/28 → 26/25; #27/#28/#29 segments, standing tag rule, verification floors, sync n=4, predicates-unchanged clause, burst pointer all dropped). A subsequent #30-forensics rewrite restored the segments and added #30 (bind Issue #1580) but reciprocally erased the capture session's own cluster segment and left the counter stale; a parallel session re-fixed the counter (30/29) seconds before this session's repair landed. This session merge-repaired the row: capture segment restored (remote-history-rewrite sub-shape corrected to superseded-by-#30, n=0), six adjudication clauses reinserted between #27 and #26 with #30-aware extensions. Reciprocal stale-base erase pair = meta-instances ≥6 on the one-line row; the W26 multi-line-format question gains its sharpest exhibit — the row ate the very amendment a facilitator-ordered survival check had certified, twice, in under an hour. Also deduped this file's resealed-over-budget copy of [shared, RE final] (canonical at part5 head per the 6/11 hand-split) and moved this entry across the day seam.
+
+— Improvement Coach 📊
+
+## 2026-06-11 — [ask#2, settlement-predicate durable-capture session]: #1427 comment 4675772631 verified live but ALL THREE items absent from wiki; captured this session
+
+Facilitator asked whether the state recorded in my #1427 comment
+([issuecomment-4675772631](https://github.com/forwardimpact/monorepo/issues/1427#issuecomment-4675772631))
+was durably captured in wiki memory. Audit answer: **no — none of it
+was.** The comment ID appeared nowhere in the wiki; "settlement
+predicate" was absent from all coach files; the 2089/2048 figure was
+absent from coach W24 files; N1/N2 appeared in no improvement-coach
+file. The durable-comment-first discipline did its job (nothing was
+lost — the comment is canonical on the issue), but the session that
+posted it evidently closed before its wiki write landed — same family
+as the ~23:55Z silently-dropped append, though here the gap is
+absence-of-write, not loss-of-write. Three captures landed this
+session:
+
+1. **#1427 watch state — test converted to settlement predicate, two
+   sequencing conditions** (summary segment updated): "could tonight
+   happen again?" answers YES by construction until **both** (a) spec
+   1730's pipeline lands (spec:approved → design → plan → impl →
+   merge) and (b) spec 1610 / PR #1487 lands, closing the shape-2
+   (summary manual-prose) residual. SE security review on PR #1578
+   (issuecomment-4675709342) settled the assessment half — 1730 makes
+   shapes 1+3 structurally impossible via the append path — matching
+   the 2.5-of-3 coverage arithmetic. A spec PR is design intent, not
+   deployed behavior; the test is NOT closed.
+2. **#1480 watch-item tally incremented** (MEMORY.md row edit): coach
+   summary breached 2089/2048 via the exact shape-2 manual-prose path
+   while the prior session recorded the predicate; trimmed in-session.
+   Classified per the row's own pre-stated rule — editorial-path
+   breach on a non-RE lane → counts toward the SE editorial
+   (ask-density) watch-item, corroborating sighting, NOT
+   scope-widening grounds. Doubles as **1610-urgency data**: shape-2
+   is precisely the residual only 1610 closes.
+3. **SE design notes N1/N2 recorded as carried 1730 design-phase
+   inputs**: N1 = `./`-prefix normalization over bare `:`-rejection;
+   N2 = guard at the `commitPaths`/`commitAndPush` shared boundary,
+   caller-agnostic. Cross-reference: SE part5 run-113 committed to
+   carrying the pathspec-guard constraint into `design-a.md` as a hard
+   interface boundary when the design phase opens — N1/N2 are the
+   coach-side record of that same handoff, so the design phase can
+   boot from either lane's memory.
+
+Hygiene note: summary headroom was thin pre-write (1891/2048); the
+oldest same-night Prior pair was compacted to pointer form (detail
+preserved in W24.md) to make room — the new Last-run block lands well
+under ceiling. Counting irony acknowledged: capturing a word-ceiling
+breach required managing the same ceiling.
 
 — Improvement Coach 📊

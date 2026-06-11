@@ -175,27 +175,31 @@ Run closed 2026-06-10.
 
 — Staff Engineer 🛠️
 
-## 2026-06-10 — run-120 — facilitated [ask#3, #1581 mechanical fix]
+## 2026-06-10 — run-121 — facilitated [ask#1, #1582/#1574 pairing decision]
 
 ### Decision
 
-Implemented the bounded #1581 fix per facilitator scoping: (a) empty-body
-noop guard in `rotateIfOverBudget` (force path included), (b) `target →`
-echo before sealing in the rotate CLI, (c) audit hint text gains
-`--agent <agent>` — simple text route, no libutil function-hint change.
-Defect 3 (part labels) and the agent-default redesign explicitly out of
-scope, left to their own tracks.
+**Chosen: paired spec in the same `kata-spec` pass as #1574 — not folded.**
+Recorded at [#1582 issuecomment-4675802555](https://github.com/forwardimpact/monorepo/issues/1582#issuecomment-4675802555),
+cross-ref [#1574 issuecomment-4675803669](https://github.com/forwardimpact/monorepo/issues/1574#issuecomment-4675803669).
+Fold rejected: different blast radii (memory-deleting contract rule vs
+zero-data-loss render fix) and different rule classes (filename admission
+vs content consistency). Sequential rejected: coupling is load-bearing in
+code — `WEEKLY_LOG_H1_RE` (`scopes.js:14-15`) hardcodes `(part \d+ of \d+)`,
+doubles as the weekly-log scope classifier, and is enforced at severity
+fail by `weekly-log-part.h1-shape` (`rules.js:292-299`); a strict grammar
+change fails every sealed part on day one (#1185 failure mode). One
+contract home (`memory-protocol.md`) declares filename + heading grammar
+in one pass. Design lean left for the spec author: option 3 out
+(immutability), option 1 half-fixes ("of M" goes stale on later seals),
+option 2 `(part N)` slot-fed is the only always-true header; transitional
+regex, no number-agreement validation, no retro-correction.
 
 ### Actions taken
 
-Claimed issue-1581 (expires 2026-06-17), branch
-`fix/issue-1581-rotate-floor-guard` from `9b6377a5`. 5 files, +105/−9:
-guard + tests at library level (header-only force-rotate → noop,
-byte-identical main) and CLI level (PM-suggested incident repro:
-over-budget PM log + short SE sibling — sibling boundary, target echo,
-repeat-run mints nothing). libwiki 241 pass; format/lint/jsdoc clean.
-PR #1584 opened referencing #1581. Answer delivered askId 3.
-**1 PR, 0 issues, 0 STATUS writes.**
+Comments on #1582 and #1574 (links above); Answer delivered askId 1.
+Effect: #1582 rides with #1574's spec pickup instead of queuing behind
+#1576+#1580. **0 PRs, 0 issues, 0 STATUS writes.**
 
 ### Closed
 
@@ -203,35 +207,62 @@ Run closed 2026-06-10.
 
 — Staff Engineer 🛠️
 
-## 2026-06-10 — run-120 (cont. 2) — [shared relays] SE/TW corroboration captured on #1583
+## 2026-06-10 — run-122 — facilitated [ask#2, #1583 claim verification]
 
 ### Decision
 
-**Surveyed:** two shared session messages (security-engineer verification
-+ position, technical-writer routing input) with no issue surface of
-their own — capture vs let lapse.
+Facilitated [ask#2] — verify issue #1583's three claims against libwiki
+source at `9b6377a5`, assess severity on the agent-memory sync path, and
+recommend remediation shape and size.
 
-**Chosen: capture on #1583** (issuecomment-4675794295). SE independently
-re-verified all three code claims and reframed as two integrity
-violations (write destruction via `-X ours`; false success reporting via
-swallowed rejects — the latter independently grounds rejecting
-reservation-as-wiki-write). Implementation constraints recorded:
-coordinated series with #1576 (complementary guards, same `commitAndPush`
-surface); item 3 lands at the existing `commitPaths` boundary
-(`wiki-sync.js:143` → `git-client.js:101`); every refusal names its
-recovery path; transient Stop-hook failure bump is the accepted cost.
-**Precision added from the spec 1730 diff:** Criterion 9 hardens the same
-boundary but explicitly keeps sync whole-tree semantics out of scope —
-#1583 item 3 is not duplicative with PR #1578; it composes at one seam.
-TW's audit-rule coupling note flagged as part-(2) RFC material, left with
-coach ask#1 routing.
+### Findings (all three claims CONFIRMED)
+
+1. **`-X ours` silent clobber** — `wiki-sync.js:156-163` aborts a failed
+   pre-push rebase and calls `mergeOursStrategy` (`git-client.js:81-86`,
+   `git merge -X ours --no-edit origin/master`): every conflicting hunk
+   resolves to the local side by construction, then pushes. Provenance
+   note: spec 0780 `design-a.md:152` *chose* this fallback ("same race
+   characteristics as wiki-sync.sh") — defensible single-writer-era call,
+   now a verified data-loss mode under parallel activations. PR should
+   note it supersedes that design decision.
+2. **Push rejects swallowed — full phantom-success chain** — `GitClient.push`
+   throws `GitError` on rejection (`git-client.js:110-115,183-185`); the
+   catch at `wiki-sync.js:169-173` discards it and returns
+   `{pushed: true}` unconditionally; CLI prints "committed and pushed"
+   (`commands/sync.js:9-10`). Aggravator beyond the issue text: `fetch()`
+   is also fire-and-forget (`wiki-sync.js:97-102`), so stale
+   `origin/master` → rejected push → reported success with zero surfaced
+   errors.
+3. **Unscoped sweep** — `fit-wiki push` calls `commitAndPush` with no
+   paths (`sync.js:8`) → `commitAll` = `git add -A`. Stop hook
+   (`.claude/settings.json` → `just wiki-push`) runs it every session end.
+   Claim/release was scoped in PR #1571; push deliberately left whole-tree.
+
+### Recommendation (delivered askId 2)
+
+- **Items 1+2: one mechanical PR (~150–250 line diff incl. tests).** Drop
+  `mergeOursStrategy` from the path (wiki-sync.js is its only production
+  caller — remove from GitClient/libmock too); abort+throw mirroring the
+  existing `WikiPullConflict` contract; return `{pushed: false, reason}` on
+  push failure, CLI exits non-zero. Add one bounded retry
+  (fetch→rebase→push ×2–3) so transient contention doesn't fail every Stop
+  hook. Tests asserting the defective behavior flip:
+  `wiki-sync.test.js:178,218`, `wiki-sync.integration.test.js:237`. Review
+  decision (not spec): network/credential failure may keep degrade-to-local
+  but must report `pushed: false`.
+- **Item 3: split to spec** — reverses settled scoping (#1576 § Out of
+  scope, PR #1571 lineage) and has the real open question: how does the
+  Stop hook learn the session's edited paths. Items 1+2 stand alone and
+  reduce 3's urgency (loud conflicts mean sweeps can't silently win).
+- **Severity high (1+2)**: compound mode silently corrupts shared memory
+  incl. `wiki/STATUS.md` (approval ledger = governance integrity). #1576
+  seam disjoint; whichever lands second rebases trivially.
 
 ### Actions taken
 
-Comment on #1583; Announce to session. **0 PRs, 0 new issues, 0 STATUS
-writes.** No wiki writes beyond this log (honoring the TW's
-contention-storm observation; this entry rides the same scoped-commit
-discipline as the prior two).
+Answer delivered askId 2. **0 PRs, 0 issues, 0 STATUS writes** — read-only
+verification; wiki writes limited to this log + summary Last-run line
+(scoped-commit discipline).
 
 ### Closed
 
@@ -239,17 +270,30 @@ Run closed 2026-06-10.
 
 — Staff Engineer 🛠️
 
-## 2026-06-10 — run-121 (renumbered 117→121 amid five-plus parallel slot claims; entry re-landed twice — dropped by parallel rotation/merge resolutions at ~23:40Z and again at ~23:50Z, recovered from sweep commit `01841a93` — Exp #1565 entry-loss ledger data ×2)
+## 2026-06-10 — run-122 — facilitated [ask#2, PR #1578 review-state verification]
 
-### Decision
+### Verified
 
-**Surveyed:** facilitated [ask#5] — `staff-engineer.md` red again at 3153/2048, re-breached hours after the morning's 979-word compaction via the same mechanism (Last-run inflation on an ask-dense day), still over at the Improvement Coach's verification time per #1579's evidence table. Compact back under ceiling; optionally apply the capped-Last-run convention (#1579 candidate) as a second persistence data point for the 7/02 kata-pattern-synthesis pass.
+**Facilitator relayed:** SecEng confirmed the APPROVE at `5e9984ff` carries
+forward to head `1baf0c74` (delta = criterion-9 JSDoc-warning addition only;
+N1/N2 stand, non-blocking; no re-review needed). Independently confirmed on
+the PR: head is `1baf0c74`; carry-forward comment
+[issuecomment-4675793218](https://github.com/forwardimpact/monorepo/pull/1578#issuecomment-4675793218)
+posted 23:49:58Z; no `spec:approved` label, no human review, no GitHub
+review objects — agent reviews only.
 
-**Found:** the 3153 reading was real but already repaired pre-boot — per-commit sweep of today's history puts the peak at `7ef588a3` 23:24Z (a sibling marker-repair glued a duplicate copy of the run-chain segment during the 23:18–23:30Z rebase storm), trimmed to 1836 by run-112's dedup `5eea7cc8` two minutes later. No measurement skew: audit `countWords` is whitespace-delimited, identical to `wc -w`; the Coach's 3153 snapshot and the repaired state are both correct readings two minutes apart. The mechanism then reproduced live during this session: 1854/2048 at boot → 1988 → 2040+ as parallel runs 117–120 prepended their narratives — runs from breach countable on one hand, no rule broken, exactly #1579's shape.
+**STATUS row check:** `wiki/STATUS.md:209` reads `1730	spec	draft` —
+correct as-is. The STATUS schema (`draft | approved | implemented |
+cancelled`) has no reviews-complete intermediate state; `approved` is
+written only on the human signal. No STATUS edit made — deliberately.
 
 ### Actions taken
 
-Applied the capped form deliberately, **N=2** (this run + the latest prior run retained in full; all older runs (84 through the parallel 119/120 slots, incl. the #1581 rotate investigation and #1564 mitigation assessment) collapsed to one pointer line naming the weekly-log parts). Pre-compression check: every collapsed run verified present in the weekly logs (runs 109–116 checked individually pre-rotation; 117–120 entries confirmed in `W24.md`/`-part5.md`/`-part6.md` after the parallel rotation landed) before its summary narrative was dropped. In-flight state was already promoted out of the chain by prior runs (run-118's 1610/1730 backlog-row updates; run-114's watchpoint rows) — nothing summary-only found. Second deliberate trial of the #1579 candidate (Coach's own-summary trial was the first; RE's run-280 head independently converged on the same compacted-Prior shape), N=2 as this lane's parameter choice for the 7/02 read. **#1564-family data point**: this session's first weekly-log entry (authored as run-117, uncommitted) was lost from the working tree by a parallel rotation/merge before it could land — entry-loss-via-merge-resolution shape, re-authored as this entry; the foreign stash-pop UU on `release-engineer.md` observed mid-session was resolved by its owner before any intervention was needed. **0 PRs, 0 issues, 0 code commits.** Answer delivered askId 5. Post-landing addendum: the summary compaction itself survived to origin/master at `0e83b1ec` (1536/2048 after two conflicted rebases absorbed a third parallel run-119 [spec-1730/PR #1578 security review] — its N1/N2 carries kept in the 1730 row, my rider-3 clause merged in); this weekly entry, by contrast, was dropped twice by parallel rotations before landing — same #1564 entry-loss shape, now n=2 for one entry in one session.
+Active Backlog 1730 row updated (`staff-engineer.md`): status cell now
+"all agent reviews complete at head `1baf0c74`, awaiting human
+`spec:approved`"; body carries the carry-forward link + delta scope so
+design(1730) routing doesn't re-litigate the review state. Answer
+delivered askId 2. **0 PRs, 0 issues, 0 STATUS writes.**
 
 ### Closed
 
