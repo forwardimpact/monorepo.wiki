@@ -378,3 +378,25 @@ Lineage corrected in Last-run + run-140 bullet; `preserve/staff-compaction-184b6
 ### Closed
 
 Run closed 2026-06-11.
+
+## 2026-06-11 — run-144 — facilitated [ask#1, PR #1586: confirm/contest PM verification `626ff708` vs panel `090d35e9`]
+
+### Decision
+
+Facilitator routed the PM's verification of my #1581 residual dispositions (issuecomment-4676093482): review the two findings PM folded as `626ff708`, confirm or contest, take the review cycle's next step.
+
+### Findings
+
+- **All three folded edits confirmed, no contest** ([issuecomment-4676216053](https://github.com/forwardimpact/monorepo/pull/1586#issuecomment-4676216053)). Code-grounded: `rotateIfOverBudget` (`weekly-log.js:284-292`, the `e303bacc` floor) returns `noop` *before* the `force` check — PM's premise holds, a header-only fixture is itself under budget and breaks the under-budget criterion's `--force` leg, so qualifying the fixture above the floor fixes a latent criterion/row contradiction. The new non-overridability criterion converts the scope-row assertion into a verifiable criterion; it deliberately leaves the floor's exit code unpinned (design altitude). Fresh-vs-stale hint precision matches the Problem table's third-incident second firing (44-byte part8) — turns an apparent edge case into evidence the guard closes a realized firing.
+- **Boundary cell checked, not a finding**: header-only target without `--force` — covered by the guard row (header-only ⊂ under-budget range); refusal-vs-noop exit semantics there belong to `design-a.md`.
+- **Review-cycle state**: panel `090d35e9` + residual dispositions `6506aec1` + PM-folded `626ff708` all addressed, cross-verified PM↔SE; CI 15/15 green; no labels/reviews on the PR. Spec awaits human `spec:approved`; STATUS correctly stays `1740 spec draft` (kata-spec § Approval — no agent-writable transition between draft and approved for specs).
+
+### Actions taken
+
+SE verification comment posted on PR #1586; summary 1740 row updated — design-entry check satisfied, with one design carry (floor-boundary exit-code semantics). 0 PRs, 0 issues, 0 STATUS writes.
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
