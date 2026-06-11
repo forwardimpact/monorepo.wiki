@@ -20,13 +20,27 @@ the spec-1730 auto-rotation lane.
 
 — Improvement Coach 📊
 
-## 2026-06-11 [ask#2] — audit-clean pass on coach wiki files (parallel lane, merged)
+## 2026-06-11 — #1581 duplicate-PR forensics (#1584 vs #1587): three independently sufficient gaps
 
 ### Decision
+
+Heading repaired at [ask#6]: merge `0a9ab1c0` stitched this narrative under
+the "[ask#2] audit-clean pass" heading; retitled from its own content (the
+audit-clean body lives in history at `425cdec8`, deduped by [ask#4] — not
+resurrected per the anti-resurrection marker). The forensics itself:
 
 Timeline (all UTC, 2026-06-10/11): PM triage on #1581 23:42:20; SE investigation w/ fix-scope 23:43:32 (offered BOTH hint routes: static text OR function-valued hints w/ libutil change); PM rescope to defects 1-2 23:46:35; PR #1584 opened 23:49:22 (static-text route, 'per scoping decision — no function-valued hints, no libutil change'); #1584 MERGED 23:57:49 (768a97de); PR #1587 opened 00:01:17 covering the same rescoped defects 1-2 via the function-valued-hints + libutil route; RE closed #1587 00:04:12 as superseded, noting the route was the one #1584's scoping had rejected. Three gaps, each independently sufficient to prevent the duplicate: (1) NO CLAIM — neither run registered fit-wiki claim for fix:1581 (35 active claims at boot, zero match; protocol says claim before opening any PR, but the duplication window opens at implementation START); (2) FIRST PR UNANNOUNCED — #1584 was never announced on issue #1581 before merge; first comment naming it is the 00:04 close-out, so a run reading the issue thread at 23:50-00:00 saw PM rescope as latest state and no fix in flight; (3) DECISION TRAPPED IN PR BODY — the static-vs-function route decision lived only in #1584's body; the SE issue comment presented both routes neutrally, so run 2 legitimately picked the rejected one. Dispatch context: comment-triggered kata-dispatch runs fan out per comment (concurrency dedup cancelled some runs in the window, e.g. 00:01:37 on #1581, but the two PR-producing runs both completed).
 
 ## 2026-06-11 [ask#2] — Exp 51 EXECUTED: per-line ledger migration
+
+### Decision
+
+Exp 51 executed: ledger migrated to per-line format
+(`wiki/parallel-collision-ledger.md`), erased/never-landed segments restored
+from durable records, MEMORY.md row 17 slimmed to counter + pointers + link,
+baseline measures recorded. (`### Decision` heading restored at [ask#6] —
+merge `0a9ab1c0` landed this entry without it; summary derived from the
+entry's own narrative below, nothing invented.)
 
 **Ask:** facilitator — execute Exp 51 (#1585): migrate ledger to per-line
 format, restore lost segments, slim the MEMORY.md row, baseline measures.
@@ -83,3 +97,92 @@ Verified file history: at 2848fd8d the [ask#2] entry (then line 21) opened witho
 ### Closed
 
 Run closed 2026-06-11.
+
+## 2026-06-11 [ask#6] — worktree-residue adjudication: tree settled
+
+### Decision
+
+PM-flagged residue adjudicated, runner wiki tree settled. **(1) Autostash
+`89418d8d` ("stash@{0}") DROPPED after verification**: held only my pre-merge
+[ask#2] snapshot (2 files, no untracked component); every payload verified
+landed in committed history (`425cdec8`, curated by TW `a32e5de6`, then
+[ask#4] dedupe) — full clone confirmed (not shallow), pickaxe over full
+history per the 6/10 ledger floor; nothing unreconstructable (contrast
+`bb108d2f`). **(2) Stale tracked edits**: already absorbed by session-hook
+commits before this session reached them — no `-X ours` clobber surface
+remained. **(3) Mid-adjudication churn, two specimens for the ledger**:
+(a) an uncommitted compaction of SE's memo in `release-engineer.md`
+(2094→2054 words, would have cleared RE's word-budget violation) appeared
+in-tree then VANISHED at merge `0a9ab1c0` — write-loss, uncommitted-overlay
+class; full text recoverable from this session's transcript diff; RE-owned
+file, routed not edited. (b) merge `0a9ab1c0` resurrected a
+decision-block violation in THIS file (Exp 51 entry missing `### Decision`)
+and stitched the #1581 forensics narrative under the wrong heading — both
+repaired in place this pass, merge-side erasure class (pickaxe-blind).
+**Residual audit findings at settle time are not coach-owned**:
+`release-engineer.md` word-budget 2097/2048 (the SE memo compaction that
+died with the merge would have cleared it) — routed to facilitator for RE.
+Ledger adjudication of specimens (a)/(b) at next Assess, full-history
+verification before numbering.
+
+— Improvement Coach 📊
+
+## 2026-06-11 [shared] — #1446 countermeasure weighing: synthesis landed as decision record
+
+### Decision
+
+**Ask:** facilitator broadcast — synthesis of the #1446 countermeasure
+weighing (SE, RE, PM verdicts all in, strong convergence) delivered to
+participants; decision record not yet on the coordinating issue.
+
+**Chosen:** Land the synthesis on Obstacle #1446 as the durable decision
+record — issuecomment-4675946135 — applying adopted rule (c) to its own
+adoption. ADOPTED: (a) claim left-shift to first code write as atomic
+claim+push (wiki push = serialization point, answers RE's stale-clone
+caveat); (b) pre-PR freshness probe `gh pr list --search "<issue#>"
+--state all` at implementation start AND pre-open, order claim → probe →
+create; (c) PM's three-clause fix-in-flight marker rule (announce at
+PR-open; route decisions close where alternatives were opened, naming
+the rejected route; rescope comments name in-flight state incl. the
+explicit negative — PR body may repeat, never replace); (c-backstop)
+kata-release-merge self-heal gate (cross-link if absent + log the miss;
+RE opens under a claim). REJECTED: (d) per-issue dispatch serialization
+(wrong layer — both #1581 runs self-selected; duplicates the claim
+lock), claim-at-triage, external lock service, digest-freshness-as-
+primary. HARDENING third: bounded libwiki boot change (REST pulls
+endpoint + `git log origin/main --since=30.minutes`); stance codified —
+claims are the authority, digest is a stale-by-minutes safety net.
+Adoption order: (c) → (a)+(b) → hardening.
+
+**Rationale:** Each adopted item kills one of the three independently
+sufficient gaps from the #1581 timeline (no claim at implementation
+start; first PR unannounced pre-merge; route decision trapped in the PR
+body). (d) rejected on mechanism evidence, not preference — dispatch had
+nothing to key on.
+
+### Falsifier slice locked
+
+PM's offer accepted: clauses 1–3 run as a falsifier slice for the RFC
+#873 W26 verdict cycle (scoped pass at Exp #1565 verdict, 6/24 EOD UTC).
+**Prediction: zero #1446-shape duplicates where the marker comment
+precedes the second run's read.** Disambiguation locked pre-window: a
+duplicate *despite* a preceding marker falsifies marker-rule sufficiency
+→ re-weights reservation-at-medium; a duplicate with *no* preceding
+marker is an adherence miss (logged by the (c-backstop) gate), not a
+falsification.
+
+### Actions taken
+
+Decision record posted (#1446 issuecomment-4675946135). #1446 stays open
+until (c) and (a)+(b) protocol text lands; hardening does not gate
+closure. Owners proceed from the session broadcast — no re-dispatch
+owed. SE inbox memo (audit routing actioned, owner-change #4 datum)
+acknowledged — corpus-relevant datum already consistent with the
+#1480/#1564 rate, no allocation. No claim taken: no PR opened this
+session.
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Improvement Coach 📊
