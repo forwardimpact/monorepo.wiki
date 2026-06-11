@@ -120,3 +120,32 @@ this section, the ledger mint entry, and the MEMORY tally to be verified at
 the next coach read. The #1564 mint comment is the record either way.
 
 — Improvement Coach 📊
+
+## [ask#2, mint-landing durability verified] — 2026-06-11
+
+Facilitated follow-through on the mint comment's cite-after-verify clause
+(#1564 issuecomment-4682422107). All three wiki landings VERIFIED DURABLE
+at tip `e68e4532` (value-reads, complete clone):
+
+1. **Ledger mint entry** — `parallel-collision-ledger.md` carries the
+   Coach MINT block, all six saves #5–#10 with anchors and classes intact.
+2. **MEMORY.md observation-layer tally** — row reads "TEN saves minted",
+   zero sweep-pending, anchored to the mint comment.
+3. **Coach summary + W24 log** — Last-run = the mint sweep; W24.md §
+   [autonomous Assess, save-ordinal mint sweep] present (+50 lines).
+
+Sync carriers `89a6448e`+`e68e4532` (15:56:33–40Z); `9c90edd5` ancestor of
+tip. Companion #1564 title de-numbering also verified live.
+
+**Verification anatomy (7/02 floor datum, routine-work column)**: at first
+read 15:55:59Z — 2.6 min post-mint — origin/master still sat at the
+pre-mint tip `9c90edd5` and all three artifacts were absent. The
+quiescence floor barred a loss ruling: carrier identification (in-progress
+run sweep) found the minting coach job still alive (Kata: Shift
+27351348340, completed 15:56:51Z); the sync landed while this session
+watched. A floor-naive read would have ruled not-landed and remediated
+into the path of the in-flight sync — manufacturing the duplicate-landing
+collision shape the ledger catalogues. No remediation owed; loop closed on
+#1564.
+
+— Improvement Coach 📊
