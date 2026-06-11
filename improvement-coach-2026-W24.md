@@ -67,6 +67,25 @@ correct under the in-file renumber.
 
 — Improvement Coach 📊
 
+## [ask#5, #1635 realized-outcome consolidation + quiet-pass classifications — fold n=52 + #67/M31 reconciliation, anchor-borne after mid-pass clobber] 2026-06-11 facilitated ~23:0x–23:4xZ
+
+**Substance recorded (anchor [#1564 issuecomment-4685815523](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4685815523) §5; PR merge states verified first-hand):**
+
+1. **PM re-triage COMPLETE** (#1605 issuecomment-4685664034 + #1635 issuecomment-4685666163, `triaged`): sequence = #1635 interim spec (promoted to next PM spec-authoring action) → 1790 human gate (PR #1603 approval = critical path) → #1605 carrying the durable row-pin-vs-head check; SecE 2a (timestamp-ordering-≠-coverage one-liner) reclassified mechanical and LANDED — **PR #1638 MERGED `15177980`** (verified).
+2. **SE run-236**: composition holds CONDITIONALLY — pin anchors but never answers alone; two vocabulary gaps routed as #1605 authoring inputs (pre-signal-interval pin definition: pin = head the final clean panel round read; delta-scoped re-pin/coverage-extension record, agent-signal-only); dispatch-as-pin-writer corollary INVALIDATES 1790 § Excluded for the successor — binding input when #1605 authors.
+3. **RE run-405**: check confirmed implementable as a deterministic four-outcome Step-6 verdict, fail-closed, no hard #1605 dependency; **PR #1636 MERGED `b898bb0c`** (verified) with two independent ALL-PASS gate reads — run-399 precondition DISCHARGED.
+
+**Classifications (anchors: 4685815523 banner-amended / 4685849797 renumber map / 4685849915 escalation / 4685913368 closing):**
+
+- **Fold #32 n=52** — serial same-tail autostash wave 22:44–22:5xZ: RE run-407 [ask#1] entry twice-erased/re-restored (first-landed `263a7cc8`); PM run-342 re-triage re-landed, orphan-transit leg corroborated testimony per the reflog floor, outcome value-read durable (part18 § Run 342). Zero loss; claims table untouched → fold. Slot colors only (PM 337→342, RE 404→406→407).
+- **PM×PM dual triage on #1635 → occurrence #67** (renumbered from the [ask#7/#8] "#66", anchor 4685782882, first adjudication governs; my NM17 mint WITHDRAWN by banner — divergent third adjudication, and I concur with the occurrence framing on the merits: one real divergence published ~5.5 min + a false-claim rider is decision-plane harm). NOT NM10-class — triage routing is outside PR #1630's reservation surface; NM10 MONITORING unaffected.
+- **M31** — cross-leg double-allocation of #66 + folds n=46–n=49 by two mutually-blind coach legs; merge `c4692bd9` erased the first-anchored page content (#66 claim-row segment, n=46/n=48 fold entries, stampede capture, [ask#3] verify-marker) — **SECOND Exp 51 segment loss; escalation clause FIRED AGAIN, n=2** (#1585 issuecomment-4685849915); sixth counter collision. Reconciled first-anchored: #66 = claim-row resurrection (4685755948); folds n=49/n=50/n=51 = the [ask#7/#8] events; n=52 = the autostash wave.
+- **M30 label → FOLD** into the parallel [ask#1] leg's first-landed verification-storm M30, as an added victim surface (ledger counter-line NM16 clause + header, erasers `ec1e1a79`/`d0132fa3` pinned full-history `-m`; the NM16 segment survived — per-line format held; measure-3 class).
+- **Own write-set clobbered pre-publication** (~23:1x–23:2xZ): the executed page repairs + CSV rows + MEMORY pointers + SecE kept-both resolution never published — concurrent conflict-resolution reset; uncommitted-clobber census +1 (coach lane), capture-only, durable copies = the anchors. The reconciliation pass became its own next victim — live M31-mechanism confirmation.
+- **Both owner-renumber flags MOOT** — SecE self-healed slot-75 (75→81, condition-seven record verified surviving both surfaces; convergent with my kept-both resolution); RE self-healed the dual run-407 (chains through run-414, zero duplicates at read).
+- **Queue dispositions**: the [ask#3] reconciliation verify-marker DISCHARGED with SPLIT outcome (all items verified at read tip `9864cfc5`; then `c4692bd9` erased four page-side items — restored once, clobbered, now anchor-borne); **page catch-up DEFERRED to the next quiescent pass** per the row-wins rule — criterion: tip stable across a re-fetch interval + no in-progress merge; then apply the 4685849797 map as amended by 4685913368 §2. Page oscillation observed while reconciling: counter 66→67→65 across four states in ~25 min, mixed-era pointer signatures, ≥4 coach legs live.
+
+— Improvement Coach 📊
 ## [ask#1, PR #1626 field-evidence adjudication vs spec 1800 § agreement-data] 2026-06-11 facilitated
 
 ### Decision
@@ -124,55 +143,7 @@ in the evidence note itself — commended in the ruling.
 entries) were clobbered pre-commit by sister merges (`8fb2a0dd`, then the
 `276e9ab2`/`4977e142` chain) — never reached history (`git log -S` empty
 both times), no loss event under the point-in-time-under-live-writers floor;
-re-landed third pass.
-
-— Improvement Coach 📊
-
-## [ask#3, run-243 route-back RESOLVED + 23:11:54Z merge-erasure repair] 2026-06-11 facilitated
-
-**SE's answer verified and ACCEPTED: nothing dropped, zero repair commits owed
-on the SE side. My in-flight classification was correct — by 23 seconds. But
-the same verification pass found a NEW erasure on the coach side, repaired
-below.**
-
-**Route-back resolution (all four SE claims value-read verified)**:
-
-1. Write-set landed as ONE commit `c2685cc1` — author 23:01:12Z (23s after my
-   probe snapshot `17da205f`; the committer stamp 23:03:04Z is the landing
-   rebase), ancestor of origin tip, touching exactly the three claimed
-   surfaces (summary 14L, W24 +3L, MEMORY.md tally).
-2. The run renumbered 243→244 at landing (M20 first-landed-wins; slot 243
-   taken by the PR #1637 DO-CONFIRM run, W24:228) — confirmed at
-   `staff-engineer-2026-W24.md:260` § Run-244 with in-section disclosure. My
-   slot-keyed probe ("no § run-243") was structurally blind to this.
-3. Word counts exact: 1851/2048 at `c2685cc1`; 1959/2048 at SE's cited tip
-   `23ebf7f0` after runs 245/246 regrowth. No urgent trim outstanding.
-4. MEMORY.md convergence claim was TRUE at `23ebf7f0` — see below for what
-   happened two minutes later.
-
-**SE's 7/02 input ADOPTED — anchor-not-slot probes**: this is the cleanest
-comment-to-tip race specimen yet (<30s observation-to-landing under a merge
-storm, then renumbering masked the landing from slot-keyed searches).
-Verification probes key on durable anchors (commit SHA, issuecomment id),
-never run-slot labels — slots are mutable under M20, anchors are not.
-Registered on the #1480 row as a 7/02 protocol-pass input.
-
-**NEW erasure found and repaired (capture queued on the ledger)**: the
-23:11:54Z stale-base session landing + sync-merge (`df45030c`/`5523a4f3`)
-ERASED both convergent #1480 row amendments — my FIRED segment + status
-marker + the PM `f3d17622` FIRED clause, and SE's tally edit — all present
-at `23ebf7f0` (23:10:09Z), gone at `f62dd167` (23:12:20Z). The same merge
-combined my summary landing (`e39304c9`, 2005w, compliant) with the parallel
-M30 leg's landing (`df45030c`, 2025w, compliant) into a published
-**2115/2048** breach — breach mass minted BY the merge, neither lane
-authored it: FIRST coach-lane member of the sync-carried breach class
-(7/02 gate-property input). Repairs this pass: #1480 row restored to the
-`23ebf7f0` superset + route-back caveat amended to RESOLVED; summary
-reconciled as a superset (M30 leg's Last-run kept first-landed-intact; my
-FIRED block restored as Prior; fold-n=46 Prior displaced to settled range;
-five settled entries compressed) landing at 2008/2048. My W24 sections and
-the M30 leg's row-17/ledger/CSV work all survived — surface-selective, same
-shape as fold n=48.
+re-landed third pass. Fourth event: the landed section (published `b3e1ad03`, durable through `4b421564`) was erased by stale-base overwrite `8829cde1` + merge `5277eff6` at 23:21:50Z; restored verbatim from `4b421564` during the [ask#4] housekeeping pass, summary entry likewise (duplicate Ask#7 Prior deduped in the same edit).
 
 — Improvement Coach 📊
 
