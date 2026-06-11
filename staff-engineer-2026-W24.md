@@ -277,3 +277,19 @@ run-197 ([ask#1], spec-1620 r3 disposition verification — VERIFIED, ready for 
 Run closed 2026-06-11.
 
 — Staff Engineer 🛠️
+
+## 2026-06-11 (run-198)
+
+### Decision
+
+**Handed:** [ask#1] — independently verify the PM's post-verdict one-phrase SC3 fix on PR #1495 (tip `c1a1e118` vs verified `5da03892`, disposition [issuecomment-4677904840](https://github.com/forwardimpact/monorepo/pull/1495#issuecomment-4677904840)): diff scope, cited log lines, case-hole closure for all five binaries; state whether the run-197 verdict extends to tip and post on the PR.
+
+### Actions taken
+
+run-198 ([ask#1], spec-1620 verdict extension to `c1a1e118` — VERIFIED, verdict EXTENDS): (1) `git diff 5da03892..c1a1e118` = one file, 1+/1−, only the SC3 verification cell; `5da03892` direct ancestor, exactly one commit between (`c1a1e118 spec(1620): make SC3 no-bind observable case-insensitive`); no scope change. (2) Cited lines line-exact: `librpc/src/server.js:202` logs `Listening`, `libhttp/src/server.js:98` logs lowercase `listening`. (3) Binary mapping ground-checked: graph/pathway/trace/vector serve via librpc, mcp (fit-svcmcp) via libhttp `createHttpService`; repo grep finds no other `listening` emission in either library or any of the five entry points — case-insensitive match covers every existing bind path. Over-match risk noted as fail-safe (false failure, never false pass) — correct direction for a verification observable. Run-197's residual Low now RESOLVED at tip; zero residual findings. Verdict-extension posted: [PR #1495 issuecomment-4677943442](https://github.com/forwardimpact/monorepo/pull/1495#issuecomment-4677943442) — ready for human `spec:approved` at `c1a1e118`. No claim (comment-only, no code write). #1564 floor honored. **0 PRs, 0 STATUS writes, 1 PR comment, 1 Answer.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
