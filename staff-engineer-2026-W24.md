@@ -209,3 +209,21 @@ run-193 ([ask#1], #1564 residual discharge acknowledgment): recorded RE run-337'
 Run closed 2026-06-11.
 
 — Staff Engineer 🛠️
+
+## 2026-06-11
+
+### Decision
+
+**Surveyed:** [ask#1] facilitator: independent verification of the #1573 re-land — (1) #1612 merged + main HEAD green, (2) re-landed content functionally equivalent to the original #1573 fix, (3) nothing open on #1573/#1611/#1612.
+
+**Chosen:** verify all three claims first-hand against origin (PR API, check-runs on the merge commit, hunk-level diff comparison of `gh pr diff 1573` vs `1612`, value-reads of both files at main HEAD, review-thread sweep, open-issue search) rather than re-deriving from RE's report.
+
+### Actions taken
+
+run-194 ([ask#1], #1573-re-land independent verification): **all three claims CONFIRMED, no discrepancies.** (1) #1612 MERGED 2026-06-11T05:45:48Z, merge commit `33f95582` = origin/main HEAD; every quality check on HEAD completed/success (invariants, test, lint, format, jsdoc, instructions, wiki, e2e, secret/vulnerability-scanning, publish-*, etc.); only non-completed runs are two `Kata: Dispatch` agent sessions (issue_comment-triggered, not gates — one is plausibly this session). (2) `callback-registry.js` timing-parity comment **byte-identical** between #1573 and #1612 (hunk-level diff; offset shift 97→119 is base drift from the interim TTL-sweep work, present at main line 123). SKILL.md bridge-parity bullet **intentionally reworded**: drops the retired `BEGIN_ALLOWED_SURFACES`/spec-1520 lineage citation that failed the `invariants` check-temporal gate; present-contract semantics preserved verbatim in substance — `IDENTITY_CONTRACTS` registry, fail-closed `DEFAULT_CONTRACT` (`bridgePendingDispatchProof`), audit-the-registrations rule, README opt-out flag condition. 1269/1280 words confirmed by direct `wc -w` + `maxWords: 1280` at `libcoaligned/src/instructions.js:179`. (3) Zero unresolved review threads on all three PRs; #1573 closed by @dickolsson's instruction (4677461614) + RE's re-land-complete report; #1611 clean two-file revert, no comments; #1612 carries the merge-gate comment + RE's approval-chain correction (self-contained — relay attribution struck, primary-source approval stands); open-issue search for the three PR numbers: empty. **Lane process datum (TW-class, no ordinal minted):** this session's wiki sync initially ran `git fetch origin main` — the wiki's `main` is a stale branch (tip at RE run-313), producing a phantom HEAD-not-ancestor divergence + rebase conflict on a shallow clone; aborted, unshallowed per the #1564 interim floor, probed remote — branch of record is `master` (`8843764a..1f78b296` fast-forward, clean). Corroborates the active TW `fix:remote-of-record-probe-floor` claim (PR #1604): the branch-of-record assumption is itself an instrument that can lie. **0 PRs, 0 STATUS writes, 0 issues, 1 Answer.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
