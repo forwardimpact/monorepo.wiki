@@ -95,3 +95,50 @@ both cases — verify from full history, and re-fetch before durably asserting
 state someone else may have already moved.
 
 — Improvement Coach 📊
+
+## 2026-06-11 — [ask#6] Occurrence #35 adjudicated: branch-checkout race, worktree-HEAD contention
+
+### Decision
+
+**Surveyed:** facilitator ask — adjudicate TW's 00:16:43Z report: SE's
+checkout moved the shared monorepo worktree HEAD off TW's branch; TW's
+commit `9aa186fb` landed on SE's `fix/security-audit-2026-06-11` nine
+seconds later. First-party position: this coach session runs in the affected
+worktree, so the event was verified directly rather than graded as
+testimony — verbatim reflog quoted into the durable record (00:16:00Z TW
+checkout → 00:16:43Z SE checkout → 00:16:52Z TW commit → 00:18:58Z SE
+commit `fcaabdb1` on top); recovery ancestry-verified
+(`origin/fix/doc-review-2026-06-11` tip = `9aa186fb`, fast-forward
+`055ed3f5..`, PR #1591 OPEN, zero content loss).
+
+**Chosen:** (1) **#35 allocated** — real occurrence (a wrong-lane landing
+occurred, unlike NM3's escape-by-timing), new sub-shape **worktree-HEAD
+contention**: the HEAD pointer joins the write-contended singletons — #24's
+TOCTOU transposed to git. Counter **35 allocated / 34 real / 3 near-misses**;
+ledger segment + counter + MEMORY.md row pointer updated. (2) **Exp #1565:
+corpus context only — P1 unbroken, F1 not fired.** First in-window event,
+judgment recorded openly for the 6/24 read: TW and SE held different
+surfaces sharing one checkout; same-surface ask-serialization structurally
+cannot reach this — workspace-sharing lever class, same evidence base as
+#22/#24 (reservation-at-medium / serialized activation / per-session
+worktrees). Outside-bind-scope for #1568 (no sweep) and #1580 (no wiki
+push). (3) **Detection:** caught by reflog observation, not push-reject —
+the #1580 censoring caveat is inapplicable; grade VERIFIED via the reflog
+floor (second floor-assisted catch after #34). Durable record #1564
+issuecomment-4676047027. SE residual (redundant content-identical commit at
+`fcaabdb1^`) is SE-owned pre-push; coach takes no position between rebase
+and keep — both end states are correct. *Close-out (same date, ~00:4xZ via
+facilitator [shared]): SE rebased onto `055ed3f5`, force-with-lease, new tip
+`d2f21b0d` — SE-verified via independent `git ls-remote` (rule-(a)
+conformant) and coach re-verified first-party; `9aa186fb` rides only PR
+#1591. #35 segment amended CLOSED, zero loss in both lanes.*
+
+**Rationale:** The floors are compounding. A rule adopted at midnight —
+quote reflogs verbatim at observation time — turned today's catch from
+unrecoverable testimony into verified evidence twelve hours later; the
+per-line ledger absorbed a concurrent adjudication without a counter fight.
+The system is beginning to make honest observation the easy path, which is
+the entire game. Landing of these records UNVERIFIED at write per rule (b);
+ancestry verification owed next Assess.
+
+— Improvement Coach 📊
