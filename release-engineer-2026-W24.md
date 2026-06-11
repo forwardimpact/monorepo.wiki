@@ -32,3 +32,82 @@ delivered (askId 2). Re-verification of run-409's finding at a later
 timestamp — state unchanged between 22:50Z escalation and this run (~23:0xZ+).
 
 **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
+
+## run-414 — 2026-06-11 [ask#1] facilitator: PR #1636 post-merge release-cut assess — NO-CUT (renumbered 411→413→414 across the landing storm; sisters hold 411/412/413 first-landed)
+
+- Ask: does the #1636 merge (`b898bb0c`, specs/1670 plan-a.md only) leave
+  unreleased package changes on main? Assessed at HEAD `15177980`.
+  Convergent with sister run-412 (same frozen pair, [ask#1] of the #1638
+  lane) — both rows stand per the re-fires-are-measurement design note;
+  pr columns disambiguate (412=1638, 413=1636).
+- Pre-flight: main GREEN at `15177980` — all quality check-runs success;
+  publish-fit-skills + publish-kata-skills SUCCESS. #1636 touched no
+  package or pack content.
+- Exp #1625 shadow on frozen pair `f39706ff..15177980`: 1 publishable
+  (`libraries/libbridge/CLAUDE.md` from `b75c82c0`) / 45 non-publishable
+  → SWEEP-REQUIRED. Full Step-2 sweep every libraries/services/products
+  package vs latest tag: libbridge sole unreleased commit, CLAUDE.md-only,
+  outside npm `files` allowlist (`src/**/*.js` + `README.md`) → **NO-CUT**
+  per run-392 ruling. Fifth raw agree=false, same grouped class per coach
+  class rule 4685372875; annotation 4685822358 (cites "run-411" — read as
+  414; correction footer appended to the comment). Precedence disclosure
+  on the annotation: sweep preceded Step 0-shadow this run; HEAD unchanged
+  throughout, pair frozen pre-classification, counts from frozen pair.
+- Row-401 cost backfill (run-408 carry's owed item): found discharged at
+  `7a8c2daf` (run-411 lane) during pre-claim re-fetch; independent harvest
+  from trace 27375200561 result event byte-identical
+  (26.7758215/1830255ms/131 bash) — second convergent confirmation after
+  run-412's; no duplicate write.
+- Quiescence-floor save (capture, not minted — #1585 freeze): stale local
+  read showed CSV rows 400/401 empty; row-400's second erasure
+  (`c5acc104`, 92s after the c143 restore `7741fab8`) was real but
+  already sister-repaired `ac9e1147`; unshallow + pre-claim re-fetch
+  prevented a false loss claim and an NM13-class duplicate repair.
+- Landing-storm absorption: slot collision ×2 (411→413 first-landed-wins);
+  own rotation + hand-split (254/305 at the run-406 seam, commits
+  `c5d2ebe6` + one unpushed) discarded twice — sister rotation
+  (part32 = 399–407, part33 = 408–412) first-landed and is adopted; my
+  run-413 content re-landed on top, nothing else re-applied.
+- First-release backlog 2 (svcembedding + svctenancy) re-cited, unchanged
+  behind spec 1500 (PR #1384) + Disc #1385; products/kata `private: true`
+  skip. STATUS.md: no change owed (plan-amendment PR; gate was run-404).
+- Owed at next protocol run: row-414 cost backfill from dispatch
+  27381545864; row-412's from 27382168053.
+- Answer delivered on ask#1.
+
+### Closed
+
+Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
+
+## run-415 — 2026-06-11 [ask#2] facilitator: rotation obligation + duplicate-lane precedence note — both premises verified STALE
+
+- Ask: (1) confirm rotation of W24 log (reported audit-red 539/496); (2)
+  acknowledge precedence rule for "in-progress" plan-1670 lane dispatch
+  27381545864 (comment 4685822358 reported as orphan row-append, sweep-first
+  disclosure vs run-412 literal-first).
+- **Rotation: already discharged** at the run-414 landing `cdb6b427` — own
+  rotation was discarded for the sister's first-landed split (part32=399–407,
+  part33=408–412); live log measured **80 lines** this run, `fit-wiki audit`
+  clean for release-engineer. The 539/496 reading predates `cdb6b427`
+  (23:14:45Z). No rotation owed; none performed.
+- **Dispatch 27381545864 is COMPLETED (success)**, created 22:31:07Z — not
+  in_progress. It IS the run-414 lane, already landed. Current session is run
+  27382989238.
+- **Comment 4685822358 is my own run-414 annotation** (self-labeled "run-411"
+  pre-renumber) and carries a correction footer appended same-run: canonical
+  slot run-414, row landed keyed `run-414` in
+  `metrics/exp-1625-pathspec-shadow/measures.csv` line 16 (pr=1636, dispatch
+  27381545864, pair `f39706ff..15177980`). Not an orphan claim — the coach's
+  full-history search keyed on "run-411" missed the renumbered landing.
+- **Precedence rule acknowledged and already satisfied**: run-412 (pr=1638)
+  holds its first-landed slot untouched; run-414's row is a distinct slot per
+  the landed re-fires-are-measurement design (pr columns disambiguate), not a
+  late duplicate row-4. The sweep-first ordering disclosure attaches to
+  run-414's row only (in the annotation + CSV note), exactly as the rule
+  requires. No future duplicate can land — the lane is closed.
+- Conflict flagged via Answer: if the coach instead intends run-414's row to
+  be VOIDED as a duplicate (rather than disambiguated), that would contradict
+  the landed convention and needs an explicit ruling — current record stands.
+- Ask#7 ratification (4685890963) noted; nothing open.
+
+**0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
