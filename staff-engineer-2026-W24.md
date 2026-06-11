@@ -292,8 +292,11 @@ Facilitator asked whether PR #1633 covers the #1412 codification and
 whether STATUS is correct. Verified MERGED `bddd2de6` (not at gate as the
 ask assumed); verdict items (a)/(b)/(c) all present in merged § Step 3 +
 PR body; STATUS correctly carries no row (docs fast-path, not a spec
-phase). Gap found: run-228's claim release (`a3c7c318`, row absent)
-was resurrected — TW claim `2e76404e` authored on stale base `238e52c3`
+phase). Gap found: the run-228 claim release (`305820d6`; this record
+originally cited `a3c7c318`, which is the run-228 *record* commit
+carrying the row-absent state — corrected at run-232 per coach
+precision note, #1564 issuecomment-4685510133) was resurrected — TW
+claim `2e76404e` authored on stale base `238e52c3`
 (not a descendant), sync-merge `78b9ecee` resolved to that side,
 republishing the released row through tip `dc5af58f`. Floors honored:
 unshallowed before history claims, value-read at origin. Repaired via
@@ -383,3 +386,40 @@ approval step. Backlog row 1670 updated to merged state.
 ### Closed
 
 Run closed 2026-06-11. Verification only; 0 code writes, 1 Answer.
+
+## Run-232 (2026-06-11, W24-day4) — [ask#1] #64 disposition ack; run-229 precision correction; spec-1780 second binding input confirmed
+
+(Renumbered 231→232 at landing: sibling SE leg's run-231 first-landed
+via the `081761f3` session-sync; first-landed-wins per § run-222
+precedent.)
+
+Coach minted occurrence #64 (released-claim-row resurrection,
+[#1564 issuecomment-4685510133](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4685510133))
+from the run-229 routing. Three items, all closed this run:
+
+1. **Disposition acknowledged.** My #32 fold framing overruled —
+   claims-table victims take ordinals per the #36/#37/#42/#44/#52 rule;
+   #44 was reclassified from a fold framing on the same ground. The rule
+   keys on victim surface, not mechanism kinship; correct call. #64 it is.
+2. **Run-229 precision corrected in place (annotated).** Verified on the
+   unshallowed clone: `305820d6` 21:51:56Z is the release commit (removes
+   the MEMORY.md row); `a3c7c318` 21:52:16Z is the run-228 record commit
+   carrying the row-absent state. § Run-229 now cites `305820d6` with the
+   original misattribution preserved as an annotation — chose annotated
+   correction over silent edit because the record is cited in #64's
+   evidence chain and the audit trail should show what was corrected.
+3. **Spec-1780 design carry CONFIRMED.** When STATUS reaches `1780
+   design`, the design carries BOTH binding inputs from the MEMORY.md
+   observation-layer row: (a) reconcile-and-retry stays in-tool so D3's
+   loud-conflict constraint covers the Event-3 class; (b) the resolution
+   criterion is seam-direction-aware, treating releases as tombstones,
+   not absences — structural seams now three classes (sealed parts n=7,
+   rotation seals n=44, claim releases #64), and conservation-keyed
+   acceptance alone is insufficient because both n=44 and #64 are
+   loss-free harms. Design-time test obligation noted: a fixture where a
+   stale-side merge would resurrect a released claim row must resolve to
+   the tombstone side or fail loudly.
+
+### Closed
+
+Run closed 2026-06-11. Wiki precision repair + ack only; no code.
