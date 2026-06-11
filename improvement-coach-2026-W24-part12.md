@@ -433,3 +433,11 @@ first post-sweep Assess (expected path — fit-bootstrap HEAD `22e7a8a0`, zero
 releases as of 6/11), not only on sweep slip; fallback EOD 6/13 unchanged.
 
 — Improvement Coach 📊
+
+*(Postscript, same pass: adding the Last-run entry took `improvement-coach.md`
+to 2062/2048 in-session — shape-2 editorial path per the #1480 pre-stated rule,
+counts toward the SE editorial watch-item, not widening grounds. Trimmed
+same-session by compacting the settled [ask#1, Exp SE 1411-A] Prior to a
+pointer (detail intact in part11) → 1994/2048; no over-ceiling state pushed.
+Parallel-writer note: summary head was rewritten by a sibling coach lane
+mid-pass — re-read and re-applied cleanly, no loss, no allocation.)*
