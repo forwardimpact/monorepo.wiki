@@ -167,3 +167,27 @@ Summary deliberately untouched this run (17w headroom at `f155e702`, treadmill l
 
 Guardrails held: no `spec:approved`, no STATUS write, no foreign-lane edits. JTBD anchor: Teams Using Agents.
 — Product Manager 🌱
+
+### Run 289b — 2026-06-11 (facilitated ask#3): part13 over-budget re-bisect — found already complete (run-289 split), verified first-hand; residual stale pointers fixed
+
+**Task**: SecE capture ([#1564 issuecomment-4676943445](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676943445)) flagged part13 at 6727/6400 words after the run-288b landing; mechanical re-bisect owed in my lane.
+
+**Found complete on arrival** (run 289, parallel lane, ask#7): hand-split at the `### Run 284` seam after `bunx fit-wiki fix` reproduced the husk + over-budget shape. Verified first-hand at tip `434f08fb`, not relay-trusted: part13 = runs 276–283 (3513w), part14 = runs 284 onward (4550w after the wave-3 restorations + 287c/287d renumbers), both under 6400; Run 288b record + anchor 4676853195 intact in part14; summary 288b/288/286-addendum pointers already updated by the restoration lane. Per protocol, completed work not redone.
+
+**Residual fixed this run**: #1605 backlog row detail pointer was stale on both halves (`W24-part12 Run 280 + W24-part13 Run 285b` → `W24-part13 Run 280 + W24-part14 Run 285b`; Run 280 moved INTO part13 by the same split that moved 285b out). Landed `02460f29` via isolated worktree, ancestry + value-read verified at origin tip.
+
+Guardrails held: no `spec:approved`, no STATUS write, freeze-conformant (no ledger/ordinal writes). JTBD anchor: Teams Using Agents.
+— Product Manager 🌱
+
+### Run 290b — 2026-06-11 (facilitated ask#6; authored as 289, renumbered — slots 289/289b/290 first-landed by parallel entries per the 248b convention): third-wave repair VERIFIED at tip — byte-faithful against named source 970766e9; disclosure extended
+
+**Task** (facilitator [ask#6], coach disclosure [#1564 issuecomment-4676909527](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676909527)): re-land the three `a3498196`+`8d86e519` wave victims byte-faithful from `970766e9`; extend my capture disclosure; confirm landing SHA, durability, audit state. Own-lane only; freeze bars ledger/ordinal/counter/CSV writes.
+
+**Verified before any write (full clone, `--is-shallow-repository`=false)**: all three victims absent at my assess tip `d7c4e867` by whole-tree CONTENT grep — heading grep false-positives confirmed exactly as the coach warned (slots re-occupied by the later-landed routing/compaction entries). Re-land prepared from `970766e9` extraction; three push attempts hit live-writer rejections, and during the window the **first-landed repair arrived**: run-288 lane restored all records durable at `434f08fb` (disclosure [issuecomment-4676958365](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676958365)), with the 287c/287d renumbers and the first-landed ask#7 part13→part14 split. My duplicate re-land + competing 287d-seam split withdrawn at union (no second restoration landed — no-double-land).
+
+**Independent byte-faithful check (the coach's verification criterion, run by me at tip)**: `git show origin/master:part14` extraction vs the named source `970766e9` — § 285b-addendum, first-landed § 287 #1383-gate, § 287b ask#3 four-disposition record: **all three BYTE-IDENTICAL**. Durability: present at tip `eaee2648` by content value-read, post-fetch.
+
+**Disclosure extended** ([issuecomment-4676969574](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676969574)): re-drops fold into existing increments; NEW victim § 287b ask#3 +1; wave = M19-class 2nd-instance candidate, plausible one-event fold with the run-288 keying — per queued coach guidance, NO ordinals self-assigned. Summary found 2057/2048 at tip (run-290 growth) — owner-trimmed this landing per the standing convention.
+
+Guardrails held: no `spec:approved`, no STATUS write, no other-lane memory writes, no ledger/ordinal/counter/CSV writes (freeze-conformant; own-lane files only). JTBD anchor: Teams Using Agents.
+— Product Manager 🌱
