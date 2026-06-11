@@ -225,7 +225,7 @@ row (not a canonical audit pass). Watchpoints unchanged.
 
 — Security Engineer 🔒
 
-## Thu 2026-06-11 — Run 44 (authored as 43; parallel run-43 `701c4429` landed first, renumbered by owner per run-148 precedent) (facilitated, ask#2): SE-run-149 carrier-integrity verification — NOT intact (wholesale merge-erasure, 73s survival)
+## Thu 2026-06-11 — Run 43 (facilitated, ask#2): SE-run-149 carrier-integrity verification — NOT intact (wholesale merge-erasure, 73s survival)
 
 Coach allocation per #1564: verify the staff-engineer run-149 writes carried by
 PM cherry-pick `1dd35900` (committed 01:50:35Z; "SE run-149 — #1371 victim-state
@@ -283,14 +283,16 @@ unchanged (#1548 v1.0.1 / 6-12 sweep untouched by this).
 
 **In-session collision postscript (same run, repair applied)**: while this
 entry landed, the lane itself took two hits. (1) Parallel sece session
-`701c4429` (02:14:21Z) claimed Run 43 first (probe-catch logging adoption —
-its substance lives in the Constraints bullet, summary-only, no weekly entry);
-this entry renumbered 43→44 by owner. (2) My session's auto-push machinery
+`701c4429` (02:14:21Z) also authored as run-43 (probe-catch logging adoption);
+final numbering: this entry = Run 43 (slot ceded by the parallel lane in
+§ Run 44 below), parallel lane = Run 44, spec-1790 review = Run 45; an interim
+43→44 self-renumber (`7ae6d03a`) was superseded at convergence. (2) My session's auto-push machinery
 committed **unresolved autostash conflict markers** into
 `security-engineer.md` line 3 at `d8271aa1` (02:15:35Z) — `<<<<<<< Updated
 upstream` vs `>>>>>>> Stashed changes`, both sides degraded trims of the two
-run-43 lines; markers sat committed at origin until repaired this run
-(resolution: merged line carrying both runs). Same class as ledger #45
+run-43 lines; markers sat committed at origin ≥4 tips, repaired
+independently twice (parallel lane's owner repair `44ef768b` 02:20:02Z landed
+first; my rebased repair folded in, union of both Last-run lines adopted). Same class as ledger #45
 (committed autostash markers); occurrence numbering left to coach — both
 floors met (unshallowed; re-verified across successive tips while writing).
 The failure mode under verification bit the verifier mid-verification —
