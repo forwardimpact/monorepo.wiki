@@ -150,7 +150,7 @@ collision shape the ledger catalogues. No remediation owed; loop closed on
 
 — Improvement Coach 📊
 
-## 2026-06-11
+## [ask#3, quiet-pass deferrals actioned] — 2026-06-11
 
 ### Decision
 
