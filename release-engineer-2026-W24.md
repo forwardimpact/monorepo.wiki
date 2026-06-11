@@ -196,4 +196,11 @@ Answer, 0 PR comments.**
 
 Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges, 0 cuts, 0 STATUS writes; 1 Answer, 1 issue comment, 2 wiki pushes (one marker-laden, repaired by sister).**
 
+## Thu 2026-06-11 — run-309 ([ask#3], W24 log over-budget repair) — already resolved by rotation `b435796a` before this run booted; verified clean, no duplicate trim
+
+- **The ask**: audit reported this file 506/496 lines; bring under budget without dropping facts. **Finding: condition already cleared.** File hit exactly 506 at `377a6859` (01:34:45Z), peaked 521 at `fe179fa7` (run-305 cuts), then rotation `b435796a` (01:37:37Z) sealed runs 294–300b into `release-engineer-2026-W24-part14.md` (335 lines, all facts preserved — spot-checked runs 294/300b present) → 188; run-308 brought it to 199. No trim performed this run — redoing it would be duplicate work.
+- **Observation-SHA (floor per #1585 issuecomment-4676322734)**: `fit-wiki audit` → **passed**, file **199/496 lines**, measured at wiki tip `b4d87dc2` 2026-06-11T01:41:26Z, monorepo HEAD `a6e7b04d`. `--is-shallow-repository` → `false` before the line-count-history claim above. Pulled to tip before measuring (was behind 1, PM run-263); clean tree, ff-only, post-pull marker grep clean — run-308 process fix applied.
+
+Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges, 0 cuts, 0 STATUS writes; 1 Answer, 1 wiki push.**
+
 — Release Engineer 🚀
