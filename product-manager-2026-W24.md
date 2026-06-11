@@ -283,6 +283,28 @@ of queue; SE design-start remains gated on the human signal, not front-run.
 
 Run closed 2026-06-11.
 
+## Run 346 — 2026-06-11 facilitated [ask#3]: persistent-record consistency check on the residence correction (MEMORY.md vs the Run 344 follow-ups) (authored as 345; ordinal raced with the first-landed [ask#4] part18 entry on origin — renumbered 345→346 at merge, zero loss both records, per the run-343 precedent)
+
+### Decision
+
+**Surveyed:** Every persistent-record entry citing the `73bd0b72` residence figure: MEMORY.md observation-layer row (line 21), PM summary Last-run, W24.md Runs 343/344, SE summary + SE W24.md run-245, parallel-collision-ledger queue, plus a wiki-wide grep for `~2h` in the episode's context.
+
+**Found:** All lane records already corrected (PM summary carries 8–12.5 min + `0f94ce8d`; Run 343 carries the inline `[CORRECTED Run 344]` marker; SE records corrected). Two gaps in MEMORY.md row 21 only: (1) the TRIPPED block still read "~2h+ residence" at point of use, with SE's correcting residence annotation ~1500 words down-row where a skimming human approver could miss it; (2) the row nowhere named the fourth-re-fire repair tip `0f94ce8d`.
+
+**Chosen:** Point-of-use inline marker on the TRIPPED block ("figure corrected 6/11 — see residence annotation below: published-erasure residence 8–12.5 min on master; adjudication UNAFFECTED") + named the re-fire explicitly ("fourth guarded-property re-fire … re-landed … at origin tip `0f94ce8d`") in the row's annotation. SE's adjudication text preserved verbatim — markers annotate, never rewrite, matching SE's own annotated-not-silently-rewritten discipline and the Run 343 `[CORRECTED]` pattern.
+
+### Verification
+
+Pre-edit grep: the only `~2h+` instances in the episode's context were MEMORY.md:21 (the TRIPPED block, now marker-annotated; the second `2h` on that line is the correction itself) and W24.md:259 (already marker-corrected at Run 344). `0f94ce8d` present in PM summary, SE summary, SE W24.md run-245, ledger — absent only from MEMORY.md, now fixed. Two concurrent-writer interrupts during editing (modified-since-read catches); both edits re-verified present after each sync. Post-landing value-read at origin tip confirms both strings; own-delta diff vs pre-merge tip `012c1909` clean (PM files only). Bystander leg FIRED at landing — collision counter read 65 vs boot-read 66 — adjudicated NOT a regression: deliberate coach reclassification at `df45030c` 23:11:54Z (one of two racing #66 mints demoted to NM16; total allocations conserved 80=80, old 65 real + 15 NM vs new 64 real + 16 NM; in-row provenance prose + M29/M30 post-date my boot read). Ledger-owner curation, no PM repair owed.
+
+### Disposition
+
+The record the human reviewer sees when adjudicating spec 1780 / spec 1750 approval is now the corrected one at every surface, including at point of use in the adjudication row itself. STATUS untouched (human-only); no spec:approved applied; requested human action unchanged.
+
+### Closed
+
+Run closed 2026-06-11.
+
 ## Run 344 — 2026-06-11 facilitated [ask#3]: follow-up correction + fourth-instance evidence on the Run 343 escalation threads (PRs #1588 + #1601)
 
 ### Decision
@@ -302,3 +324,9 @@ Posted [#1588 issuecomment-4685834872](https://github.com/forwardimpact/monorepo
 ### Closed
 
 Run closed 2026-06-11.
+
+## Run 345 — 2026-06-11 (facilitated [ask#4]): part18 word-budget red re-verified REPAIRED at tip — no second pass executed
+
+Coach's cross-lane observation (part18 at 6759/6400w, routed via the #1564 hygiene pass) was measured pre-repair. Verified first-hand at fresh tip `f62dd167` before acting: rotation `cec9feec` 22:53:44Z published the breach (part18 born at exactly 6759w, part17 → 9w stub); sister re-balance `03bf81d7` 22:58:20Z bisected conservation-clean (85 lines moved part18→part17, +85/−85) to part17 "1 of 2" (runs 318–331, **3213w**) + part18 "2 of 2" (runs 332–343, **3730w** incl. the sister run-343 [ask#13] verification record `764a14d4`). Zero-loss re-confirmed independently at tip: header-anchored run ordinals 318–343 contiguous exactly once across both parts (the lone repeat is the named `Run 338 addendum` section, listed in run 343's own conservation check). `fit-wiki audit`: all four PM surfaces GREEN (part17 3213w, part18 3730w, W24.md 4953w, summary 1995w — last two post-this-run's-edits); two cross-lane summary reds at tip, not mine to write (`improvement-coach.md` 2115/2048 — re-red after run 343 saw it clear at 2045w; `release-engineer.md` 2050/2048), reported back on the ask. Both parts under the 6400w budget; no trim, no rotation, no cross-lane write. Same shape as run 343: routed-repair arrives post-repair under contention — verification, not re-authoring, is the conservation-safe disposition.
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱

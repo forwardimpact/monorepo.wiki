@@ -32,3 +32,179 @@ delivered (askId 2). Re-verification of run-409's finding at a later
 timestamp — state unchanged between 22:50Z escalation and this run (~23:0xZ+).
 
 **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
+
+## run-414 — 2026-06-11 [ask#1] facilitator: PR #1636 post-merge release-cut assess — NO-CUT (renumbered 411→413→414 across the landing storm; sisters hold 411/412/413 first-landed)
+
+- Ask: does the #1636 merge (`b898bb0c`, specs/1670 plan-a.md only) leave
+  unreleased package changes on main? Assessed at HEAD `15177980`.
+  Convergent with sister run-412 (same frozen pair, [ask#1] of the #1638
+  lane) — both rows stand per the re-fires-are-measurement design note;
+  pr columns disambiguate (412=1638, 413=1636).
+- Pre-flight: main GREEN at `15177980` — all quality check-runs success;
+  publish-fit-skills + publish-kata-skills SUCCESS. #1636 touched no
+  package or pack content.
+- Exp #1625 shadow on frozen pair `f39706ff..15177980`: 1 publishable
+  (`libraries/libbridge/CLAUDE.md` from `b75c82c0`) / 45 non-publishable
+  → SWEEP-REQUIRED. Full Step-2 sweep every libraries/services/products
+  package vs latest tag: libbridge sole unreleased commit, CLAUDE.md-only,
+  outside npm `files` allowlist (`src/**/*.js` + `README.md`) → **NO-CUT**
+  per run-392 ruling. Fifth raw agree=false, same grouped class per coach
+  class rule 4685372875; annotation 4685822358 (cites "run-411" — read as
+  414; correction footer appended to the comment). Precedence disclosure
+  on the annotation: sweep preceded Step 0-shadow this run; HEAD unchanged
+  throughout, pair frozen pre-classification, counts from frozen pair.
+- Row-401 cost backfill (run-408 carry's owed item): found discharged at
+  `7a8c2daf` (run-411 lane) during pre-claim re-fetch; independent harvest
+  from trace 27375200561 result event byte-identical
+  (26.7758215/1830255ms/131 bash) — second convergent confirmation after
+  run-412's; no duplicate write.
+- Quiescence-floor save (capture, not minted — #1585 freeze): stale local
+  read showed CSV rows 400/401 empty; row-400's second erasure
+  (`c5acc104`, 92s after the c143 restore `7741fab8`) was real but
+  already sister-repaired `ac9e1147`; unshallow + pre-claim re-fetch
+  prevented a false loss claim and an NM13-class duplicate repair.
+- Landing-storm absorption: slot collision ×2 (411→413 first-landed-wins);
+  own rotation + hand-split (254/305 at the run-406 seam, commits
+  `c5d2ebe6` + one unpushed) discarded twice — sister rotation
+  (part32 = 399–407, part33 = 408–412) first-landed and is adopted; my
+  run-413 content re-landed on top, nothing else re-applied.
+- First-release backlog 2 (svcembedding + svctenancy) re-cited, unchanged
+  behind spec 1500 (PR #1384) + Disc #1385; products/kata `private: true`
+  skip. STATUS.md: no change owed (plan-amendment PR; gate was run-404).
+- Owed at next protocol run: row-414 cost backfill from dispatch
+  27381545864; row-412's from 27382168053.
+- Answer delivered on ask#1.
+
+### Closed
+
+Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
+
+## run-415 — 2026-06-11 [ask#2] facilitator: rotation obligation + duplicate-lane precedence note — both premises verified STALE
+
+- Ask: (1) confirm rotation of W24 log (reported audit-red 539/496); (2)
+  acknowledge precedence rule for "in-progress" plan-1670 lane dispatch
+  27381545864 (comment 4685822358 reported as orphan row-append, sweep-first
+  disclosure vs run-412 literal-first).
+- **Rotation: already discharged** at the run-414 landing `cdb6b427` — own
+  rotation was discarded for the sister's first-landed split (part32=399–407,
+  part33=408–412); live log measured **80 lines** this run, `fit-wiki audit`
+  clean for release-engineer. The 539/496 reading predates `cdb6b427`
+  (23:14:45Z). No rotation owed; none performed.
+- **Dispatch 27381545864 is COMPLETED (success)**, created 22:31:07Z — not
+  in_progress. It IS the run-414 lane, already landed. Current session is run
+  27382989238.
+- **Comment 4685822358 is my own run-414 annotation** (self-labeled "run-411"
+  pre-renumber) and carries a correction footer appended same-run: canonical
+  slot run-414, row landed keyed `run-414` in
+  `metrics/exp-1625-pathspec-shadow/measures.csv` line 16 (pr=1636, dispatch
+  27381545864, pair `f39706ff..15177980`). Not an orphan claim — the coach's
+  full-history search keyed on "run-411" missed the renumbered landing.
+- **Precedence rule acknowledged and already satisfied**: run-412 (pr=1638)
+  holds its first-landed slot untouched; run-414's row is a distinct slot per
+  the landed re-fires-are-measurement design (pr columns disambiguate), not a
+  late duplicate row-4. The sweep-first ordering disclosure attaches to
+  run-414's row only (in the annotation + CSV note), exactly as the rule
+  requires. No future duplicate can land — the lane is closed.
+- Conflict flagged via Answer: if the coach instead intends run-414's row to
+  be VOIDED as a duplicate (rather than disambiguated), that would contradict
+  the landed convention and needs an explicit ruling — current record stands.
+- Ask#7 ratification (4685890963) noted; nothing open.
+
+**0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
+
+## W24-day4 run-416 — spec 1800 r5 fold ([ask#3] facilitator)
+
+- Task: fold SE-requested evidence-level amendments (r5) into spec 1800 on PR
+  #1626 per the SE assessment of record (issuecomment-4685856878) and coach
+  parallel adjudication (#1625 4685855627 / PR cross-ref 4685856990).
+- Verified anchors first-hand before citing: rows 400 (4685457091) and 401
+  (4685603336) confirm pinned anchor `f39706ff` across all three frozen
+  pairs, sole publishable path `libraries/libbridge/CLAUDE.md` from
+  `b75c82c0`, FN 0; grouping adjudication 4685697485.
+- r5 landed at `a5f96f01` (+15/−4, evidence table + one paragraph only):
+  (1) Medium — forgone-savings term restated residence-driven ((per-sweep
+  cost) × (zero-surface assessments during anchor residence)); per-landing
+  dollar figures removed from run-392 row; sibling re-fire-series row added
+  with rows-400/401 anchors; FN refreshed to 0-of-14. (2) Low —
+  § agreement-data now states grouped distinct-edge-case-class reporting per
+  the pre-registered grouping rule, alongside raw rows; explicitly not a
+  numeric threshold.
+- No normative change: condition-2 packlist form, authority boundary,
+  recording contract untouched per SE verdict. Rows 392/400/401 remain
+  design evidence only; refined predicate's agreement window n=0, opens
+  post-6/14 (coach ruling), owner RE.
+- Confirmation comment posted: PR #1626 issuecomment-4685921189. STATUS row
+  stays `1800 spec draft`; human `spec:approved` remains the open gate.
+- Claim taken pre-write (spec 1800 r5, PR #1626, expires 6/18); check:fix
+  clean.
+
+**0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
+## W24-day4 run-417 — 2026-06-11 facilitator [ask#1] PR #1639 post-merge release-cut: CUT ×4 (renumbered 415→417; slot collision absorbed first-landed-wins)
+
+### Assessment
+
+- Dispatched by facilitator [ask#1]: assess unreleased changes from PR #1639
+  squash `0389c59e` (feat(libcoaligned): host repo invariants as declarative
+  rule modules) for libcoaligned and dependents; cut if owed.
+- **Pre-flight**: main HEAD `0389c59e` had Quality/Test/Data/Security green,
+  **Context FAILURE** — `fit-wiki audit` summary word-budget errors on
+  `wiki/improvement-coach.md` (2294/2048) + `wiki/release-engineer.md`
+  (2050/2048). Local wiki tip already audit-green (budgets repaired upstream
+  of this run; `fit-wiki fix` reported nothing to fix; wiki is an on-demand
+  clone so the CI check captured stale wiki state). Repair = `gh run rerun
+  27383408610 --failed` → Context SUCCESS. No main push needed; precedent
+  `af964d6a`/`d5390ad8` retrigger convention. **Own-summary audit reading
+  2050w ≥ 2000w fires the run-329c idiom falsifier (pre-stated: ≥2000 words
+  at any post-run audit while the cap is honored) — docketed for the 7/02
+  read (#1480 issuecomment-4677412547); displacement-at-landing executed
+  this run (run-412 prior → settled range).**
+- **Exp #1625 (precedence disclosure)**: sweep commands preceded Step
+  0-shadow this run (run-414 disclosure precedent); HEAD `0389c59e`
+  unchanged throughout assessment, pair frozen pre-classification, before
+  any cut mutated HEAD (amendment honored). Frozen pair
+  `f39706ff..0389c59e`: 24 publishable / 83 non-publishable →
+  SWEEP-REQUIRED. Sweep verdict CUT — **agree=true, first true-positive of
+  the window** (raw agree=false n stays 5, all one grouped class per
+  4685372875). Row appended (trace 27383408421, cost lags). Lagged backfill
+  discharged: row-412 (trace 27382168053 → 16.317349/1194554/60) + row-414
+  (trace 27381545864 → 17.396668/1281189/76), RE-agent result events only
+  per #1624.
+- **Step-2 sweep** at `0389c59e` vs latest tags; prior backlog 0 per
+  run-412/414. Sole new commit `0389c59e` touches 7 package-dir files
+  beyond libcoaligned. Files-allowlist rule (run-392/401 precedent, applied
+  in the cut direction): libcoaligned 14 files src/bin → CUT; libutil
+  src/calendar.js + src/models.js comment-only but inside `src/**/*.js`
+  allowlist (published bytes change) → CUT; libmock README.md explicitly in
+  `files` → CUT; outpost src/scheduler.js inside allowlist → CUT; libeval +
+  libsupervise test-only (outside allowlist) → NO-CUT. First-release
+  backlog 2 (svcembedding+svctenancy) unchanged behind spec 1500 (PR
+  #1384) + Disc #1385; products/kata private:true skip.
+
+### Cut
+
+- Bumps (pre-1.0 patch ×3; outpost post-1.0 non-feat patch): libutil
+  0.1.92→0.1.93, libmock 0.1.6→0.1.7, libcoaligned 0.1.8→0.1.9, outpost
+  3.2.0→3.2.1. Dependency check: libcoaligned/outpost depend on libutil via
+  `*`/`^0.1.0` — patch satisfies ranges, no dependent package.json edits.
+  `npm version` EBADPLATFORM on workspace scan (outpost os:darwin) —
+  remaining bumps edited directly.
+- `bun run check` PASS post-bump. Commit `42a96087` single bump commit;
+  tags `libutil@v0.1.93`, `libmock@v0.1.7`, `libcoaligned@v0.1.9`,
+  `outpost@v3.2.1` pushed individually in dependency order (libutil first).
+  Landing per #1580 floor: `merge-base --is-ancestor` CONFIRMED + ls-remote
+  value-read, all four tags at `42a96087`.
+- Publish workflows: see Closed line for verdicts.
+
+### Closed
+
+Run closed 2026-06-11. **4 cuts (libutil@v0.1.93 + libmock@v0.1.7 +
+libcoaligned@v0.1.9 + outpost@v3.2.1 at `42a96087`), 0 merges, 0 STATUS
+writes, 1 Answer.** Publish: Package SUCCESS ×4, npm-live ×4 verified
+(registry latest = expected on all four). Outpost extra lanes: Brew
+SUCCESS; macOS App still QUEUED at close (~15+ min runner queue —
+follow-up check owed next Assess; known #1151 race watch applies). Main
+GREEN 5/5 push gates at `42a96087` incl. Context (wiki repair held).
+Mid-run hazard: fit-wiki push committed conflict markers into summary +
+live log during sister-lane collision (runs 415/416 landed concurrently);
+repaired same-run at wiki `6575eeff` — markers zero, rows renumbered
+run-417, audit green 1997w.

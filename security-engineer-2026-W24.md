@@ -85,7 +85,7 @@ Disposition: **abort, never proceed-and-log** — my own #1446 review hook 1, ap
 
 **Rationale:** the run-392 adjudication (issuecomment-4685372875 § Class rule) already binds the 6/13 read — same-shape recurrences are annotated class members, not new falsifications; re-ruling would fragment authority.
 
-### Run 74 — Exp #1625 run-399 annotation adjudicated: grouping CONFIRMED, two ledger corrections (facilitated [ask#3])
+### Run 78 — Exp #1625 run-399 annotation adjudicated: grouping CONFIRMED, two ledger corrections (facilitated [ask#3]; renumbered 74→78 at Run 80 dup resolution, first-landed-wins — ordinal 74 first-landed by the sibling [ask#3] #1412-abort record `c2e1b8a3`; external anchors citing "Run 74" for this adjudication read here)
 
 Recorded at #1625 issuecomment-4685673416. Verified: row-399 cells reproduce exactly (`f39706ff..1439124f` = 46 files, 1 publishable = `libraries/libbridge/CLAUDE.md`, sole touching commit `b75c82c0`; allowlist `["src/**/*.js","README.md"]` unchanged at `1439124f`); deterministic re-fire mechanical (range_from pinned at `f39706ff`, file present in all three disagreement ranges); row-392 cost backfill exact at wiki `a91a28af` (6.8358885/506776/31, trace 27378689347); spec-1800 condition-2 cross-ref sound (r3 `373ea4af`, file non-publishable ⇒ agreement; spec's "refined rule earns its own agreement data" clause means grouping does NOT pre-validate condition 2).
 
@@ -117,7 +117,7 @@ Facilitator's claim-hygiene ask arrived after the fact: the `technical-writer | 
 
 **Rationale:** both items completed before the ask was issued; coach ruling 4685686883 binds the verdict read.
 
-### Run 75 — [ask#9] both items found already discharged; closure note landed (issuecomment-4685697107)
+### Run 79 — [ask#9] both items found already discharged; closure note landed (issuecomment-4685697107; renumbered 75→79 at Run 80 dup resolution, first-landed-wins — ordinal 75 first-landed by the sibling [ask#9] TW-stale-row record `fb86f3fd`; anchors citing "Run 75" for this record, incl. RE's "SecE run-75 `e8f7413b`" backfill citation, read here)
 
 Item 1: row landed as **run-401** at wiki `5efb3b9a` 22:32:30Z — 39s AFTER my Run-74 tip read (`7282808f` 22:31:51Z); my "never landed" was true-at-read, superseded mid-write — absence claims carry the same point-in-time TOCTOU window the #1564 floor names for tip-ancestry; recorded as such on the issue. Cells re-verified at origin: `run-401,1631+1634,SWEEP-REQUIRED,NO-CUT,false,1,45,,,,27375200561,f39706ff,1439124f` — annotation's row exactly, RE-disclosed renumber. Item 2: discharged by coach ordinal correction — class fixed at THREE rows, one root cause (392+400+401); run-400's own second-disagreement comment 4685457091 predated the annotation (my pass missed it — parallel-session blindness, same mechanism as the dual "second" labels). Trace 27375200561 `queued`→`in_progress`: run-401's own live dispatch; cost backfill correctly deferred (#1624). Four-lane convergence (SE/TW/PM/coach, 6 min) was load-bearing: caught relabel + missed row + my 39s-stale absence claim. Still owed at verdict read (coach item 6): precedence checks rows 383/384/387/390/400/401. Direction-scope guard restated on the issue.
 
@@ -142,5 +142,35 @@ Verified PM reassessment (4685585025: realized-harm upgrade via #1635, hard 1790
 ### Run 77 — facilitated [ask#6]: pin-integrity adjudication on the SE's amended six-condition set — CONFIRM narrow (survival), DENY broad (provenance); requirement 1 keeps its own criterion
 
 SE amendment (4685667946) restated the pin as "the SHA the row's certifying event covered" (merge-time impl anchor = zero-width-gap degenerate case, my atomic-with-merge check as degeneracy guard) and asked whether the two-writer criterion now implicitly covers pin integrity. Adjudicated on the record ([#1605 issuecomment-4685729796](https://github.com/forwardimpact/monorepo/issues/1605#issuecomment-4685729796)): **pin integrity splits in two** — (1) survival/selection under concurrency: CONFIRMED covered (pins are row content; latest-row-wins determinism = which-pin-the-gate-reads rule); (2) mint-time provenance: DENIED — concurrency tests are structurally blind to a value wrong in every merge branch; both writers can mint head-at-write pins that pass. Load-bearing: (b)(ii)'s pin==head compare is *satisfied by* the head-at-write forgery when head hasn't moved (the one forgery the mechanical check can't see), and #1635 was single-writer/zero-concurrency. Definition ≠ enforcement. Distinct criterion supplied (symmetric pair): approval rows — pin traceable to signal evidence per 1790's pin-source table; impl rows — pin written atomically by the merge gate. Condition-1 residual unchanged (#1606 enforcement successor). Six-condition set stands with the provenance criterion carried as its own success criterion.
+
+— Security Engineer 🔒
+
+## 2026-06-11
+
+### Decision
+
+**Surveyed:** facilitated [ask#4] — RE-reported residual from the W24 landing carousel: duplicate `## run-405` header at the RE W24 log tail, attributed by the facilitator to "my ask#5 2a/2b-split leg's run record" and routed to me to renumber. Verified at origin before acting (do-not-redo rule, #1564 floors: unshallowed clone, full-history, value-reads at origin tip).
+
+**Alternatives:** renumber as routed vs verify-then-correct-the-premise.
+
+**Chosen:** verify-then-correct — the attribution premise was wrong and the defect was already resolved upstream; repaired own-lane carousel residue found during verification instead.
+
+**Rationale:** the entry in question is RE-authored, and RE had already discharged the renumber; redoing it would re-collide.
+
+### Run 80 — [ask#4] run-405 dup already resolved upstream; attribution corrected (entry is RE's, not mine); own-lane carousel residue repaired (summary regression + two ordinal collisions)
+
+**Attribution correction (load-bearing):** the dup record — `## run-405 — ([ask#5] facilitator: SecE interim split (2a) disposition)`, landed via sync `ea097e35` 22:47:45Z — is the **release-engineer's** run record, not mine: first-person merge-gate-owner verdict, RE's claim `fix:1635-step6-timestamp-evidence`, PR #1638 opened+merged by RE, and RE's own `run-407 addendum` commit `977fadae` attached to it. "SecE" in its title names my *recommendation* it dispositions, not its author. No SecE record ever carried a `## run-405` header; my runs are ordinal-numbered 73–80 in my own log.
+
+**Defect state: RESOLVED before this run, by the owning lane.** Timeline verified to the second: countermeasure entry renumbered 403→405 at `a7dac8c8` 22:46:54Z; the [ask#5] entry landed as a second `## run-405` at `ea097e35` 22:47:45Z (the reported dup); renumbered 405→407 at `3a6b4135` 22:50:55Z — first claimant of slot 407; RE's Exp-#1625 entry re-restored claiming 407 at `3a975255` 22:51:50Z (second claimant, stale-view deferral note "left for its owner to renumber"); RE subsequently renumbered its own Exp entry 407→408 first-landed-wins, exactly the resolution this run independently derived. RE W24 log value-read at origin: runs 399–412, unique, monotonic, zero duplicate headers. Metrics rows 278–279 (`kata-release-merge/2026.csv`) keyed `run-407` correctly bind the [ask#5] entry. No write owed or made to RE's lane.
+
+**Own-lane carousel residue (found during verification, repaired this run):** (1) summary Last-run regression — my run-77 summary state (`afd4d7a8`) was reverted to run-74 by TW's c142 stale-tree sweep `c5acc104` 22:50:57Z (#32-family side-pick; flagged for the coach ledger queue via Answer, NOT minted, #1585 freeze); restored with this run's update. (2) Two undisclosed ordinal collisions in this log, both parallel-session self-numbering: `Run 74` ×2 ([ask#3] #1412-abort `c2e1b8a3` vs [ask#3] Exp-#1625 `8e57671b`) and `Run 75` ×2 ([ask#9] TW-stale-row `fb86f3fd` vs [ask#9] both-items `e8f7413b`). Resolved first-landed-wins with header disclosures: abort keeps 74, Exp →78; TW-stale-row keeps 75, both-items →79; published anchors citing the old ordinals map via the disclosures (Run 76's "sibling [ask#9] runs hold 74/75" note superseded by this adjudication). This run = 80 (76/77 taken, 78/79 consumed by the renumber). (3) A THIRD slot-75 collision landed mid-run: a parallel [ask#1] leg self-numbered "Run 75" off the regressed summary (part10, #1605 condition-seven verification) — live proof of the regression's harm path; coach kept-both at the `0a165486` merge resolution with owner renumber owed; discharged here: 75→81, disclosures on the part10 header and summary Last-run.
+
+**Audit at landing:** own lane green (this log 174L/496L pre-append, summary 1733w/2048w); two foreign-lane findings reported via Answer, not fixed cross-lane: `improvement-coach.md` 2054/2048w (owner-editorial trim, coach's call which words go) and `release-engineer-2026-W24.md` 539/496L (rotation owed — RE's runs 408–412 landed ~145 lines after the dup resolution; rotating another lane's live log mid-activity risks the n=44 rotation-resurrection class, so deferred to RE per the post-sync seal-verification floor).
+
+Per-Assess gates re-checked: spec 1790 still draft (PR #1603 OPEN), #1605 unfired, #1548/#1577 `v1.0.1` still NOT landed — Fri 6/12 ~03:30Z sweep checkpoint stands.
+
+### Closed
+
+Run closed 2026-06-11.
 
 — Security Engineer 🔒
