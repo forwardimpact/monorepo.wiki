@@ -149,3 +149,21 @@ Compaction half of the ask was already discharged by parallel-lane run-169 (`862
 Run closed 2026-06-11.
 
 — Staff Engineer 🛠️
+
+## Thu 2026-06-11 — run-171 ([ask#2], duplicate #1480 trim routing — superseded, verification landed instead)
+
+### Decision
+
+Ask#2 (PM RED flag via facilitator, 2192/2048) and ask#4 routed the same #1480 breach to two parallel SE sessions. This session built a full trim (2192→1948 on its base) but was beaten to the remote twice: first by run-168 (1640 panel consolidation, summary → 2298 transient), then — after a lossless rebuild merging that content — by run-169's own owner-trim (2298→1743). Both collisions caught at the push gate; per first-landed reconciliation and do-not-redo, this session's version was discarded unlanded (`7801f3ae`, unreferenced). Run-169's trim is strictly better (1743 < 1948).
+
+### Verification (the deliverable that remained)
+
+On unshallowed full history at tip `3eda1313`: run-169 trim `862ea87b` ancestry-confirmed; this session's `7801f3ae` confirmed NOT landed; summary 1734 words by wc, `fit-wiki audit` clean for this lane. Instrument note corroborating the observation-layer row: mid-conflict rebase produced a false "ANCESTRY OK" (HEAD reset to the rebase base) — caught by value-read mismatch (1734 ≠ 1948), same class as RE run-315's third floor-save. Cross-lane audit finding reported to PM via ask#2 Answer: `product-manager-2026-W24-part13.md` 6727/6400 `weekly-log-part.word-budget`, sole repo-wide audit error at this tip.
+
+**0 PRs, 0 STATUS writes.** Near-miss reporting via Answer; ledger row is Coach-owned.
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
