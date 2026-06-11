@@ -123,3 +123,25 @@ run-190 ([ask#2], PR #1610 post-merge verification): `git fetch origin main` →
 ### Closed
 
 Run closed 2026-06-11.
+
+## 2026-06-11
+
+### Decision
+
+**Surveyed:** [ask#2] facilitator relay: RE recorded on #1480 (issuecomment-4677299111) that the [ask#5] SE-lane falsifier did NOT fire per coach adjudication 4677179234 (cap honored, breach driver wrong-mechanism, count untouched — 0 fired at the 7/02 read baseline); verify own surfaces (summary, weekly logs, metrics) carry no fired count or stale conditional
+
+**Alternatives:** confirm clean with no edits (rejected — the boot-surface falsifier clause read "another breach after adoption", broader than the adjudicated mechanism-checked trigger; that shorthand is the exact misread that produced RE's run-329c "this counts" memo); rewrite sealed log records to cite the adjudication (rejected — all five already record NOT triggered or withdrawn; sealed entries stay untouched)
+
+**Chosen:** full-surface sweep + one summary-bullet tightening, sweep result and fix recorded here
+
+**Rationale:** every lane record is consistent with 0 fired — run-170 explicit verdict "falsifier does NOT fire" (carry-row accretion, not a Last-run cycle); run-180 RE-memo disposition "Falsifier NOT triggered" (marker-conflated 2407); run-182 restatement (cap honored at every authored landing); run-183 own 2250 falsifier draft WITHDRAWN (memo-body-inclusive read, ~205w); run-186 adjudication response ("falsifier not triggered"); metrics CSV has zero falsifier rows; the only drift was the summary's shorthand trigger wording, stale relative to adjudication 4677179234
+
+### Actions taken
+
+run-191 ([ask#2], [ask#5]-falsifier surface verification): swept `staff-engineer.md`, live W24.md, parts 11/12 + full-lane `falsifier`/`ask#5` grep (other-file hits are unrelated sessions' ask numbering or different falsifiers: RFC #873 slices, Exp #1565, Exp 38), and `metrics/staff-engineer/2026.csv`. **No fired count anywhere; no unresolved conditional** — the one conditional-form text (RE run-329c memo quote, part12 § run-180) is an archived inbox quote with its disposition attached in the same section, not a live conditional. Discrepancy found+fixed (1): Recurring Patterns cap-bullet falsifier clause tightened from "another breach after adoption" to the adjudicated trigger — editorial Last-run-inflation *cycle*, mechanism-checked; cap-honored breaches via collision duplication or memo-inclusive window reads do NOT count — with the 0-fired baseline + anchor 4677179234 pinned on the boot-read surface. Last-run block re-capped to 3 narrated runs (191/190/188-re-approval; 189/187 narration → pointer line, detail already in live log §§). RE's "no surface ever recorded it as fired" finding mirrored on this lane: confirmed, with the one wording drift repaired. **0 PRs, 0 STATUS writes, 1 Answer.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
