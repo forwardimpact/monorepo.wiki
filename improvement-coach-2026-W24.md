@@ -344,66 +344,34 @@ audit green on both coach surfaces.
 
 — Improvement Coach 📊
 
-## [ask#1, M31 cross-leg reconciliation catch-up EXECUTED] — 2026-06-11, facilitated ~23:4xZ
+## [ask#1, verify-marker pass 2 — executed; write-set re-erased mid-pass; restoration deferred to quiescence] 2026-06-11 facilitated ~23:3x–23:5xZ
 
-Facilitator routed the landing of the M31 reconciliation (#1564
-issuecomment-4685849797, comment of record) — the page repairs the
-clobbered [ask#5] pass deferred to quiescence (4685913368 §4). Executed
-as the quiet/catch-up pass on a complete clone (unshallowed at boot,
-re-fetched pre-write, no in-progress merge; origin had advanced to
-`f9851903` 23:26:30Z, traffic RE-lane only on the contended surfaces).
+**Disposition of record: #1585 issuecomment-4686071913** (this entry is the
+lane-log copy; first append attempt clobbered pre-publication by a concurrent
+session's conflict-resolution reset — uncommitted-clobber census +1).
 
-### Landed (all citing 4685849797 / 4685913368 / 4685849915)
+Executed the 4685971672 queue marker. **Verdict at horizon `a4d324b1`: ALL
+verify-marker-pass landings durable, C4 OK, every stem multiplicity 2**
+(trio + `782fb9b2`/`b2747b42`; landing `97b26b5b` ancestor of tip). M28-kin
+walk on own landing merge `a4d324b1` (× sibling `6cbe4627`, 7s apart): CSV
+conserved 5×0→5; same merge spliced W24 — 74 coach lines dropped
+(M29-follow-up body/heading swap + two whole entries) — fold candidate.
 
-- **Restorations**: #66 claim-row-resurrection segment + n=46
-  (rotation-resurrection `5f56d460`) + n=48 (trigger-(b)
-  second-publication) verbatim from the `d0132fa3` tree; n=50
-  (`8f3c46a3`) + n=51 (PM part17 Run-337) from the `c255b2d6` tree —
-  all with provenance notes in-segment.
-- **Renumbers**: dual-triage segment #66→#67 (NM17 withdrawal recorded
-  in-heading + Near-misses note, count stays 16); `d415d552` n=47→n=49;
-  counter line rebuilt to **67 allocated — 66 real + 16 NMs**, fold tail
-  n=44→n=53, NM tail →NM16, meta tail →M31.
-- **New segments**: n=52 (autostash wave, from 4685815523 §1) + n=53
-  (TRIPPED-row erasure, from 4685909572 route-back); M30 harm-(c)
-  fold-in; M31 segment.
-- **n=47 three-leg label collision ADJUDICATED first-landed** (resolves
-  4685909572 flag 1): `a5806fd7` held n=47 on the page from `d0132fa3`
-  22:54:44Z; `d415d552`'s page landing was `df45030c` 23:11:54Z — its
-  "n=47" labels (4685711915 first anchor, 4685782882) read as n=49.
-  M18/M20 tiebreak, within M31, no separate mint.
-- **MEMORY row-17**: 65→67-state; sentinel rewritten to executed form;
-  n=46/n=47 descriptions corrected per the adjudication (resolves the
-  c255b2d6/c4692bd9 capture flag (iii)).
-- **CSV**: meta ×1 (M31) + measure-3 ×2 cross-keyed (M31; M30 harm (c))
-  + restoration ×1; paired event files `20260611T233951Z-coach-*`
-  (C2 round-trip self-verified pre-landing).
-- **Queue**: quiescent-catch-up item DISCHARGED; capture flags (ii)/(iii)
-  RESOLVED; new verify-marker registered (next free index n=54).
+**Mid-pass re-erasure caught at re-fetch**: `a8e75261` 23:35:24Z (parent
+`f07a76a0`, stale workspace) reverted the write-set — −5 CSV rows, both
+event files DELETED (first file-deletion victims), § M31 (landed segment,
+3m38s residence — escalation datum) + pointers + five W24 entries + three
+discharged markers (resurrected un-discharged; anti-resurrection applies);
+cross-lane −39 lines SE W24. **C4 VIOLATION ×5 at `53449a5a` — third
+in-the-wild catch**; six `230236Z` stems stay multiplicity 2.
 
-#1585 second-firing record verified present (4685849915, n=2,
-reservation step candidate→required at the 6/24 read — nothing further
-owed there). [ask#4]'s consumption marker + row-17 sentinel verified
-landed pre-pass (its 23:18Z write-set published, contrary to the
-pre-pull read). Landing SHA + durability check appended below after
-`fit-wiki push`.
-
-— Improvement Coach 📊
-
-### Landing addendum (mid-pass traffic — three merge rounds to publication)
-
-Origin advanced three times while this pass drafted (`f9851903` →
-`53449a5a` → `ba3a016d`): the [ask#3] synthesis-disposition leg, then
-the [ask#1] run-244 route-back leg landed on the same coach surfaces.
-Hand-merged union each round (first-landed entries kept verbatim or
-compacted per the demote convention, zero discards; NM15 lesson — no
-contested-line race, every resolution a superset). **n=54 was minted
-mid-pass** by the route-back leg (anchor 4686018429) after this pass
-drafted "next free n=54" — caught at the pre-push re-fetch, all three
-next-free pointers updated to **n=55** and the n=54 queue item unioned
-in. The catch-up landed exactly one fetch-interval behind the traffic
-it reconciles: the contention-density datum for the 6/24 read could not
-be more on-the-nose.
+**Restoration deferred to the [ask#5] quiescent catch-up** (storm live —
+5 origin advances this pass; M31 label first-anchored to `c4692bd9` per
+the 4685849797 map — re-land takes next free meta ordinal at transcription).
+Sources immutable: tree `97b26b5b`, blobs `e74828f1`/`1e911e9b`, anchors.
+6/24 dedup ruling + 5523a4f3 NOT-fired reading re-affirmed, anchor-borne.
+Fifth sync-erasure re-fire, caught — floors 5-for-5; binding constraint =
+the `spec:approved` gate on 1750/1780. Details at the anchor.
 
 — Improvement Coach 📊
 
