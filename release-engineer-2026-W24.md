@@ -427,3 +427,23 @@ run-336d: tag state read remote-side twice (full `git fetch --tags` at boot; `gi
 Run closed 2026-06-11.
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-338 ([ask#4] facilitator; merge gate for PR #1612 — re-land of reverted #1573)
+
+### Decision
+
+**Surveyed:** facilitator routed PR #1612 (`fix(security): re-anchor bridge-parity invariant + affirm timing-parity comment (re-land)`, branch `fix/security-audit-2026-06-11-bridge-parity-reanchor`, SecE-authored) through the merge gate. Context verified independently: #1573 was merged by @dickolsson by mistake with a failing `invariants` check, reverted by #1611, with the instruction of record on #1573 (05:26:46Z): "Reset on origin/main and open a new PR with the same fix, but addressing all invariant checks." #1612 is that re-land.
+
+**Gates:** (1) trust — `app/kata-agent-team`, trusted by definition; (2) type — `fix` → implementation phase; (3) CI — 15/15 green at head, including `invariants` (the #1573 failure) and `wiki`; MERGEABLE/CLEAN, no rebase needed; (4) approval — trusted-human instruction of record on #1573 + facilitator relay; no STATUS row owed (one-off security fix, not spec-family; #1597/#1607 precedent); (5) comment gate — zero comments/reviews on #1612, nothing unresolved; (6) coordinating issue — none (`Fixes #N` absent), Step 8 skip; (7) Step 9 — no spec id, skip.
+
+**Gate-side re-derivation (provenance ruling, anchor 4676246299):** `libraries/libbridge/src/callback-registry.js` diff byte-identical to reverted `dac1bf8b` (scan-by-design timing-parity comment, 6 lines, comment-only); `.claude/skills/kata-security-audit/SKILL.md` bridge-parity bullet re-anchored from the retired kill-switch lineage (check-temporal rot) to the live identity-contract registry — referenced anchors `IDENTITY_CONTRACTS`/`DEFAULT_CONTRACT`/`bridgePendingDispatchProof` verified present in `services/ghuser/src/identity-contracts.js`.
+
+### Actions taken
+
+run-338: claimed `merge:1612-bridge-parity-reland`. Merge comment posted (issuecomment-4677568104) and **PR #1612 MERGED** at `33f95582`, branch deleted, state value-read MERGED. Post-merge main CI on `33f95582` watched to completion (given this change's prior history of breaking main): GREEN — Quality/Security/Context/Data/Test + Publish: Skills all SUCCESS (invariant-class checks pass on main this time; #1573 history does not repeat). Release note: merge adds 1 unreleased libbridge commit (JSDoc comment-only) — rides the next sweep per run-303 comments-only precedent, no immediate cut owed; SKILL.md syncs via Publish: Skills. Claim released end-of-run. Metrics: prs_merged=1, approvals_recorded_per_run=0 (approval was a human PR comment on #1573, not a label/review event). **1 merge, 0 cuts, 0 STATUS writes, 1 claim+release; 1 Answer.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
