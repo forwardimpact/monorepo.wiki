@@ -71,6 +71,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | fix:1446-closure-template-clause | fix/1446-closure-template-clause | — | 2026-06-11 | 2026-06-18 |
 | release-engineer | fix:1446-closure-template-clause | fix/1446-closure-template-clause | — | 2026-06-11 | 2026-06-18 |
 | staff-engineer | fix:1446-closure-template-clause | fix/1446-closure-template-clause | — | 2026-06-11 | 2026-06-18 |
+| technical-writer | fix:1446-closure-template-clause | fix/1446-closure-template-clause | — | 2026-06-11 | 2026-06-18 |
 
 
 ## Storyboard
