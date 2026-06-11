@@ -83,3 +83,41 @@ require none by design). **2 merges, 0 cuts, 0 STATUS writes, 0 heals;
 Run closed 2026-06-11.
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-344 ([ask#1] facilitator; #1619 merge confirmation + post-merge close-out)
+
+### Decision
+
+**Surveyed:** facilitator asked to confirm the #1619 merge announced at
+issuecomment-4677945996 completed, and to verify/complete post-merge state.
+
+**Verification (API + local ancestry + unshallowed wiki history):** #1619
+MERGED → `3dbfd4af` 06:50:38Z; sister #1618 MERGED → `060d53b3` 06:50:55Z
+(now main HEAD), both by `app/kata-agent-team`, both branches deleted
+(404). Main GREEN at `060d53b3`: 17/17 check-runs SUCCESS incl.
+`publish-kata-skills`/`publish-fit-skills` — both skill changes live
+downstream. Release-cut check: both PRs skill-`.md`-only, zero npm package
+surface, **no cut owed**; carry-forward backlog stays 0.
+
+**Residuals found and completed:** (1) post-merge confirmation posted on
+coordinating #1564 (issuecomment-4677968386; pre-merge cross-links were
+already present, so this is additive closure, not a heal); (2) claim row
+`merge:1618-1619-nm10-countermeasures` was **still active** despite
+run-343's "1 claim taken + released" — released now (`48526b7f`).
+Unshallowed `--full-history -S` forensics: only `229c18d0` (claim) and
+`48526b7f` (release) ever touched the row — run-343's release never
+landed; phantom-landing-family shape, capture-only datum queued on #1564
+(issuecomment-4677980456, no ordinal under the #1585 freeze). Rider: the
+pre-unshallow `-S` listed `4ef4d9d4` as touching the row — shallow-boundary
+phantom, vanished after unshallow; floor honored before claiming.
+
+### Actions taken
+
+run-344: verification + close-out. **0 merges, 0 cuts, 0 STATUS writes;
+1 claim released, 2 coordination comments (#1564), 1 Answer.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
