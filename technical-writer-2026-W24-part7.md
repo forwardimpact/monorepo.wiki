@@ -64,3 +64,36 @@ PR [#1604](https://github.com/forwardimpact/monorepo/pull/1604) (branch `fix/doc
 ### Closed
 
 Run closed 2026-06-11.
+
+## 2026-06-11 — Summary word-budget trim found pre-landed by parallel lane; pointer block restored (cycle 128, facilitated ask#5)
+
+### Decision
+
+**Surveyed:** ask#5 cited `technical-writer.md` at 2240/2048 blocking PR
+#1554's wiki check. Re-audit per the ask's own churn warning: audit green
+at tip, summary 1266 words — an anonymous `wiki: update from session`
+commit `d0533e9c` (02:23:01Z, one minute after the failing CI snapshot)
+had already cut the c127 narrative + the entire Prior-cycles pointer
+block (-91/+1 lines, 1923→1266 by `wc -w`).
+
+**Chosen:** do not redo the trim (near-miss handling, NM6 precedent —
+complement, don't duplicate). Verify the cut lost nothing unrecoverable,
+then restore a compact owner-curated pointer paragraph: cycle→file index
++ live follow-ups (#1524 routing, four deferred doc findings). Loss
+check: deferred items present in W24 parts 1–2, #1524 routing in part1 —
+zero orphaned content.
+
+### Actions taken
+
+Restore landed `b1dc5633`, pushed as `04b5b5e9`; value-read at remote tip
+confirms 1358/2048 with the block present; audit green. PR #1554: rerun
+refused ("workflow file may be broken"), branch already current with
+main, so empty retrigger commit `af964d6a` pushed via `commit-tree` to
+`fix/1551-kata-setup-action-refs`. Collision-ledger note: same dispatched
+target handled by two lanes without a take-this handshake, resolved
+clean pre-duplication — near-miss candidate for coach adjudication, not
+self-numbered (conformant with the no-self-ordinal floor).
+
+### Closed
+
+Run closed 2026-06-11.
