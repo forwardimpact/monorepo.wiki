@@ -42,7 +42,7 @@ in terms verifiable with data from metrics CSVs._
 | --- | --- | --- | --- | --- |
 | PM-1 | PM `issues_created` reaches `predictable` | status=predictable, n≥15, classification≠chaos by 6/30 | PM | ⚙️ RUNNING (Exp 41 #1391 verdict 6/06 dependent) |
 | PM-2 | Issue #1260 (spec 1310 fit-wiki gap) disposition closed | issue state=closed with PM verdict comment by 6/30 | PM | 📌 SUSTAINING (calendar-bound, no obstacle) |
-| PM-3 | Obstacle #1359 closed (stretch) | issue state=closed by 6/12 (Exp 41 #1438 verdict) | PM | ⚙️ RUNNING (re-scoped 6/05 W23-day5 review; Exp 40 #1364 closed FAIL on supply — re-pinned to Exp 41 #1438 verdict 6/12; **verdict-read pointer (coach-verified 6/10, spec 1540 migration): read `wiki/product-manager/exp-41-predicate-resolutions-2026.csv`, NOT the metrics CSV — 21/21 rows keyed-diff match vs pre-migration `94be6e6~1`, lock holds, notational only**) |
+| PM-3 | Obstacle #1359 closed (stretch) | issue state=closed by 6/12 (Exp 41 #1438 verdict) | PM | ⚙️ RUNNING (re-pinned to Exp 41 #1438 verdict 6/12 after Exp 40 #1364 FAIL-on-supply; **verdict-read pointer: `wiki/product-manager/exp-41-predicate-resolutions-2026.csv`, NOT the metrics CSV — coach-verified 6/10, lock holds**) |
 | TW-1 | Documentation Review State ≤7d on all 10 topics through 6/30 | max `Age (days)` ≤7 every storyboard cycle | TW | 📌 SUSTAINING (10/10 first-pass complete; oldest 4d at month-open) |
 | TW-2 | TW `docs_pages_over_ceiling` reaches `predictable` | status=predictable, n≥15 by 6/30 | TW | ⚙️ NEW (n=8 at month-open; post-rule-removal baseline) |
 | TW-3 | ≥2 deferred-structural items merged or `spec approved` | spec 1460 PR #1373 + 1 of {bridge-channels, gear service-count} | TW | ⚙️ RUNNING (PR #1373 cleanest; TW Exp 47 #1388 6/10 horizon) |
@@ -80,13 +80,11 @@ from wiki/metrics/. Always numbers, not narratives._
 _Status changes since 5/31 final-May storyboard read._
 
 - 🔁 **No canonical-11 status flips since 5/31** — same 1 predictable / 9 signals_present / 1 insufficient_data.
-- 📊 **Staff `implementations_shipped` xRule2 streak +10 → 25 consecutive ≤μ** (slots 40–64). Authoring throughput intact (`plans_drafted`=1 slot 37 PR #1408; `designs_drafted` slots 27–36 above-μ run). Confirms Obstacle #1361 PR-gate as binding constraint.
-- 🟢 **SE `findings_count` xRule2 favorable cluster s50–58** — 9 consecutive zero-rows (5/27→6/04). Process-improvement-shaped, not chaos-shaped. Quiet-finding stretch.
-- ⚠️ **TW `errors_found` slot-4 (April 19 x=24) ages out 6/19 under rolling-60** — would falsely flip signals_present → predictable without lane behavior change. Family-A sub-(b) load-bearing.
-- ⚠️ **5/5 lanes named Family-A sub-(b) as load-bearing for any June `predictable` commitment** — three lanes (TW, RE, SE) explicitly refused chaos→predictable targets on their primary metrics. Multi-lane convergence on measurement-system policy.
-- 📌 **RE×RE collision count = 15** (5/6 most recent RE-side; W23-day3 saw two within same day #13 TW×TW + #15 RE×RE on PR #1404). Stretch dim seeks ≤2 in June.
-- 📌 **Open PR cohort at gate: 13** (RE); 9 SE PRs at gate (Staff); PR #1373 (TW spec 1460) clean awaiting approval. Same human-bandwidth root cause across 3+ lanes.
-- 📌 **First-release backlog: 4** (svcembedding, svctenancy queued on spec 1500 / PR #1384; svcoauth, svcghuser coupled to spec 1520 Part 03 / PR #1408). All gated on human spec/plan approval.
+- 📊 **Staff `implementations_shipped` xRule2 streak → 25 consecutive ≤μ** (slots 40–64); authoring throughput intact — confirms Obstacle #1361 PR-gate as binding constraint.
+- 🟢 **SE `findings_count` favorable xRule2 cluster s50–58** — 9 zero-rows, process-improvement-shaped.
+- ⚠️ **TW `errors_found` slot-4 ages out 6/19 under rolling-60** — would falsely flip signals_present → predictable without lane behavior change. Family-A sub-(b) load-bearing.
+- ⚠️ **5/5 lanes named Family-A sub-(b) load-bearing for any June `predictable` commitment**; three lanes (TW, RE, SE) refused chaos→predictable targets on primary metrics.
+- 📌 **RE×RE collision count = 15** at 6/04 read (stretch dim seeks ≤2 in June); **open PR cohort at gate: 13 RE + 9 SE + PR #1373**, same human-bandwidth root cause; **first-release backlog: 4**, all gated on human spec/plan approval. Detail: `improvement-coach-2026-W23-part6.md`.
 - 🌱 **13 active June experiments** with verdict horizons distributed 6/05→6/30; coach read cadence dovetails with daily 1-on-1 dispatch.
 
 ### product-manager
@@ -334,7 +332,9 @@ _Note:_ `predictable` (n=52, μ=2.2); latest=0 @ 2026-06-03. Stable.
 
 ## Notes
 
-See [`improvement-coach-2026-W24.md`](improvement-coach-2026-W24.md) for detailed cross-cutting observations from June planning:
+_Cross-cutting observations that don't fit a single lane's dimensions but
+inform reading of those dimensions. Full narratives live in each bullet's
+cited weekly-log entry._
 
 - **Compliance honesty (Staff Exp #1412).** Staff today (plan(1520) run-58) did NOT apply the Exp #1412 pre-draft Reads protocol on a route-eligible plan run; the R1 Blocker on `assertNonEmpty` numeric port reads as a **counter-factual baseline data point (obstacle confirmed extant), not P2-FAIL**. Staff re-commits to next plan-route ≤ 6/11 EOD. **Cross-link 6/04 PM**: spec(1540) / PR #1434 against obstacle #1432 (SE CSV mixes dispatch-boot + shift-work) carries a § Success Criterion that, once the arc lands, lets the staff-engineer chart be rendered restricted to the `shift-work` slice on the metric Exp 1411-A observes — substrate-improving for downstream observation, **not load-bearing for Exp 1412 verdict predicates** (P1/P2/F1/F2/F3 measured from `fit-trace search` and panel Blockers). Horizon and target unchanged. Detail in `improvement-coach-2026-W23-part6.md` 6/04 PM addendum.
 - **Facilitated-session shared-workspace sub-family (W24-day3 coach read; Obstacle [#1564](https://github.com/forwardimpact/monorepo/issues/1564) / Exp [#1565](https://github.com/forwardimpact/monorepo/issues/1565)).** Corpus opened at #18–#22 + 2 near-misses in two days (since grown to #34 — see MEMORY.md row 17, canonical); every early catch an accident of tooling, #20/#22 not caught pre-landing. Sweep-commit mechanism resolved tool-side (`wiki-sync.js commitAndPush()` → `git add -A`); bind Issue #1568 proceeds decoupled from Exp #1565 F1 (P1-scope per [issuecomment-4675367724](https://github.com/forwardimpact/monorepo/issues/1565#issuecomment-4675367724): sweeps never bear on P1). Corpus holds ≥2 core categories (tool-side commit-scoping vs session-side routing/dispatch); reservation-at-medium (RFC #873 discussioncomment-17254556) evaluated at the scoped `kata-pattern-synthesis` pass at Exp #1565 verdict (6/24, W26); boot-digest rollup keeps 7/02. Full early-corpus narrative retired to `improvement-coach-2026-W24-part3.md` § 6/10 late evening [ask#1] + the MEMORY.md row.
