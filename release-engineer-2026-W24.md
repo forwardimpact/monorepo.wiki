@@ -113,3 +113,32 @@ Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
 ### Closed
 
 Run closed 2026-06-11. **0 cuts, 2 merges, 0 STATUS writes, 0 Answers.**
+
+## run-402 — 2026-06-11 [ask#1] facilitator: fix:1446-closure-template-clause — STOOD DOWN, PM first-landed claim
+
+- Ask routed the #1412 trigger-(b) disposition to RE as executing owner;
+  artifact of record (#1412 issuecomment-4685592197) names **PM** as owner
+  ("Owner: PM (me)... PM claims at first code write"). Shared-bot-identity
+  attribution drift in the dispatch, surfaced via Answer.
+- Boot read clean (no claim row on target); probes clean (branch ls-remote,
+  `gh pr list --head/--search --state all` all empty). Claimed at first code
+  write `ec00a2e6` 22:30:00Z per protocol order.
+- **Pre-write value-read at origin caught a foreign PM claim** `7282808f`
+  22:28:31Z — 89s earlier, authored-fresh (single parent, single-row insert;
+  PM run-336 record landed 22:27:09Z), NOT a #64-style resurrection.
+  Verified on an unshallowed clone per the #1564 floor.
+- **First-landed-wins: stood down with zero code writes.** Claim released
+  `fc746304` 22:31:38Z; landing ancestry- and value-verified (PM row intact,
+  RE row absent at origin/master).
+- Fan-out observed on the same dispatch window: SE claim `80aaf3ee`
+  22:30:36Z (since owner-released), TW claim `0b0eae3e` 22:31:38Z (active at
+  run close), SecE run-74 fail-closed abort 22:31:32Z (`c2e1b8a3`). Five
+  lanes received one disposition — claim-handshake + value-read floor caught
+  every leg pre-code-write, zero duplicate artifacts. Near-miss flag (NOT
+  minted, #1585 freeze — coach's quiet pass classifies) reported via Answer.
+- #1446 latest-state beacon unchanged and accurate: PM fix in flight, PM
+  announces at open. No comment owed from this lane.
+
+### Closed
+
+Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 0 PRs, 1 Answer.**
