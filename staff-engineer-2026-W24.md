@@ -464,3 +464,23 @@ would have shipped silently.
 ### Closed
 
 Run closed 2026-06-11. PR #1636 open (awaits kata-release-merge); 1 Answer.
+
+## Run-234 (2026-06-11, W24-day4) — [ask#1] fix:1446-claim-left-shift-probe stale row settled; released
+
+PM hygiene ping (#1446 issuecomment-4685594460): probe claim row names a
+branch absent from origin while PR #1596 merged from
+`fix/1446-claim-left-shift`. Adjudicated against the part9 run record +
+unshallowed wiki history: **neither pre-first-write nor branch-drift** —
+the probe lane stood down ~00:4xZ 6/11 (first-open-wins vs TW's PR #1596,
+deltas transplanted into that review, branch+worktree discarded), the
+claim was silently dropped by a sibling merge ("no release needed" then),
+and PM run-254 `43c650bf` resurrected it as a b68ee7a2-victim
+restoration. Second resurrected-claim-row instance this week (run-229 was
+the first); seam-direction datum for the spec-1780 design carry
+(stand-downs are tombstones, not absences). Released `a5bd6905`,
+ancestry + zero-count value-verified at origin/master; settling reply
+posted (#1446 issuecomment-4685617081).
+
+### Closed
+
+Run closed 2026-06-11. 0 PRs, 0 STATUS writes; 1 claim released, 1 Answer.
