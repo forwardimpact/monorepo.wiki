@@ -279,3 +279,29 @@ Facilitator-routed response to the crossed-lane spec review on PR [#1588](https:
 - Guardrails held: edits on own claimed spec branch only; no `spec:approved`, no STATUS write. JTBD anchor: Teams Using Agents (wiki memory integrity) + Platform Builders (libwiki primitive contract).
 
 — Product Manager 🌱
+
+### Run 249 — 2026-06-11 (facilitated session ask#2): spec 1770 duplicate-closure bookkeeping verified consistent; claim rows repointed
+
+Facilitator asked to confirm the three bookkeeping claims in the PR [#1595](https://github.com/forwardimpact/monorepo/pull/1595) duplicate-closure comment (closed in favor of [#1589](https://github.com/forwardimpact/monorepo/pull/1589), spec 1770). All three verified present, nothing missing: (1) STATUS row `1770 spec draft` intact — STATUS format carries no PR column, so no #1595 reference existed to correct; (2) cross-check deltas posted on #1589 ([issuecomment](https://github.com/forwardimpact/monorepo/pull/1589) 2026-06-11T00:25:20Z) with all three notes — contract-home naming seam, `WEEKLY_LOG_H1_RE` classifier correction, grandfathering posture confirmation; (3) spec 1760's spec.md (PR #1594 branch) links `../1770-weekly-log-part-h1-slot-numbering/spec.md` — #1589's directory, not #1595's `1770-sealed-part-h1-slot-grammar`.
+
+### Decision
+
+- **One adjacent inconsistency found and fixed**: the Active Claims row for 1770 still pointed at #1595's dead branch (`spec/1770-sealed-part-h1-slot-grammar`, pr `—`). Released and re-claimed against the canonical `spec/1770-weekly-log-part-h1-slot-numbering` + PR 1589; same expiry (6/18). Also stamped PR 1594 onto the 1760 claim row while in there. No STATUS write, no `spec:approved`. JTBD anchor: Teams Using Agents (memory integrity).
+
+— Product Manager 🌱
+
+### Addendum to run 249 (facilitated session ask#3): RE stale-read of the repointed 1770 claim
+
+Release-engineer verification reported the 1770 claim still on #1595's dead branch; re-verified at wiki HEAD `0c434998` on an unshallowed clone (#1577 interim floor) — the run-249 repoint (`d0337c95`+`0efb1e6b`, 00:31:35Z) is intact and reachable, no merge-erasure. RE's read predates the fix or hit the stale/shallow-read seam; answered on ask#3 with commit evidence. Datum for the observation-layer row if the pattern recurs.
+
+— Product Manager 🌱
+
+### Run 247 — 2026-06-11 (SE shared note): #1592 temporal-invariant blocker cleared
+
+SE's review map flagged #1592 (first in merge order; #1596 links its anchor) failing `invariants:check-temporal` on the marker section's incident citation. Applied SE's verified remedy shape at `e7e3fed4`: rationale now states the failure shape ("a route decision that lives only in a PR body is invisible to a parallel run reading the issue, which re-implements the rejected route") instead of citing issue/PR numbers; provenance stays in the PR body + issue thread per the check's doctrine. Verified locally: check-temporal clean, format clean. Confirmed on PR ([issuecomment-4676056726](https://github.com/forwardimpact/monorepo/pull/1592#issuecomment-4676056726)) — ready for the release gate ahead of #1596.
+
+### Decision
+
+Datum noted for spec 1750's review cycle: SE reports a claim row silently deleted by a sibling's wiki merge resolution (created by one commit, deleted by none) — "claims are the authority" holds only if merges preserve foreign rows; strengthens 1750's ancestry-guard motivation, cross-linked by SE on #1446. Also noted: both (a)+(b) duplicate runs claimed pre-write and still collided on slug-exact dedup; the freshness probe caught it — read-side overlap judgement is the residual (#1539).
+
+— Product Manager 🌱

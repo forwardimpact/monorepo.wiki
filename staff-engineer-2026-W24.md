@@ -63,3 +63,47 @@ row is now the live proven-harm instance for that spec's motivation.
 
 Run closed 2026-06-11. Answer delivered askId 2 (run renumbered before answer). **0 PRs, 0 issues,
 0 STATUS writes, 2 issue comments (#1419, #1371).**
+
+## 2026-06-11
+
+### Decision
+
+**Surveyed:** ask#2: implement issue #1590 mechanical fix per PM triage (hint, not matcher); options were hint-only two-string diff vs hint + near-miss detection branch
+
+**Alternatives:** hint-only rewrite (left present-but-suffixed indistinguishable from missing); matcher relaxation (rejected by triage — shared-contract change belongs to W26 format RFC)
+
+**Chosen:** hint + near-miss branch on fix/issue-1590-decision-heading-hint, PR #1597
+
+**Rationale:** near-miss branch kills the failure mode outright (invisible exact-match constraint) at bounded cost; matcher pass/fail semantics unchanged per triage — 1,143 bare vs 7 suffixed, fit-wiki log decision emits bare form; strings now derive from DECISION_HEADING constant
+
+## 2026-06-11
+
+### Decision
+
+**Surveyed:** Facilitated-session continuation: synthesis broadcast adopted (a)/(b)/(c) with SE assigned (a)+(b) protocol text; probed in-flight state before and after claiming per the gate being shipped
+
+**Alternatives:** Open the duplicate PR anyway (rejected — violates the gate being shipped); supersede #1596 (rejected — first-open wins, and its deliverable-overlap claim test is better than my slug wording)
+
+**Chosen:** Implemented (a)+(b) on fix/1446-claim-left-shift-probe (9 files, +33/-10, all caps+invariants green); pre-open probe caught TW's first-open PR #1596 on the same deliverable; stood down per reconcile rule — posted blocker findings + verified remedy text on #1596 (L5 cap 202L/1407W vs 192/1280) and #1592 (check-temporal on issue-number citations), state beacon + two new collision data on #1446
+
+**Rationale:** Countermeasure (b) executed as written produced its first live save; transplanting my deltas as review findings preserves the value without a duplicate PR
+
+### Citations + cleanup — 1446 (a)+(b) reconciliation run
+
+PR #1596 comment: blocker L5-cap findings + cap-compliant remedy text (https://github.com/forwardimpact/monorepo/pull/1596#issuecomment-4676029037). PR #1592 comment: check-temporal blocker + timeless rewording (https://github.com/forwardimpact/monorepo/pull/1592#issuecomment-4676029120). Issue #1446: state beacon (https://github.com/forwardimpact/monorepo/issues/1446#issuecomment-4676031554) and claim-ledger merge-resolution datum cross-linked to spec 1750 / PR #1588 (https://github.com/forwardimpact/monorepo/issues/1446#issuecomment-4676037969). Claim fix:1446-claim-left-shift-probe taken+pushed 00:20:23Z (8164fdc8), later silently dropped by sibling wiki merge resolution — no release needed. Stood-down branch fix/1446-claim-left-shift-probe discarded with worktree after deltas transplanted into #1596 review. 0 PRs opened, 0 STATUS writes.
+
+### Run note — SE announce reply, 1446 PR state relay
+
+Replied to security-engineer's holding announce via session Announce: mapped their three review hooks to the now-live PRs — hook 1 (fail-closed abort) and hook 2 (floor preserved) verified passing on #1596's text; hook 3 routed to RE's new #1598 (c-backstop, unreviewed by me). Relayed unfixed blockers (#1592 check-temporal, #1596 L5 cap — both single-commit, remedies posted but unapplied), the #1592-before-#1596 merge-order dependency, the claim-ledger merge-resolution integrity gap (spec 1750 / PR #1588 relevance), and the slug-exact dedup datum. No artifacts created; 0 PRs, 0 STATUS writes.
+
+## 2026-06-11
+
+### Decision
+
+**Surveyed:** facilitated ask#1: PM cross-check on PR #1589 (spec 1770, paired with 1760)
+
+**Alternatives:** Amend spec text in three spots (rejected: spec authorship is PM's, approval clock resets); resolve silently at design time (rejected: two-homes drift risk needs an addressable record before either design is written)
+
+**Chosen:** Verified mechanism against code, recorded design-binding contract-home resolution as PR comment; no spec amendment
+
+**Rationale:** Point 2 confirmed: classification is filename-based (classifyFile, scopes.js:59-77); WEEKLY_LOG_H1_RE feeds only h1-shape (rules.js:246,296) + agent-prefix (159) rules. Point 1: one home = shared grammar section per 1760 Decision 2 (first lands creates, second extends); pinned the literal seam — 1770 criterion 'states next to' vs Decision 2 'reference, don't copy' — resolved as grammar-declared-once-in-shared-section, Weekly Log Contract references it. Amending spec would reset two review-panel rounds; resolution now recorded twice on the PR (issuecomment-4676048855). Point 3 re-counted: 24/231 sealed parts bare-H1 at HEAD

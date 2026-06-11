@@ -62,9 +62,11 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | spec-1740 | spec/1740-fit-wiki-explicit-agent | — | 2026-06-10 | 2026-06-17 |
 | product-manager | spec-1750 | spec/1750-libwiki-commit-push-failure-surfacing | — | 2026-06-10 | 2026-06-17 |
 | technical-writer | fix:1446-claim-left-shift | fix/1446-claim-left-shift | — | 2026-06-11 | 2026-06-18 |
-| product-manager | 1760 | spec/1760-wiki-filename-admission-grammar | 1594 | 2026-06-11 | 2026-06-18 |
-| product-manager | 1770 | spec/1770-sealed-part-h1-slot-grammar | 1595 | 2026-06-11 | 2026-06-18 |
 | staff-engineer | fix:issue-1590-decision-heading-hint | fix/issue-1590-decision-heading-hint | 1597 | 2026-06-11 | 2026-06-18 |
+| product-manager | 1770 | spec/1770-weekly-log-part-h1-slot-numbering | 1589 | 2026-06-11 | 2026-06-18 |
+| product-manager | 1760 | spec/1760-wiki-filename-admission-grammar | 1594 | 2026-06-11 | 2026-06-18 |
+| staff-engineer | impl:1210-landmark-evidence-coverage | feat/1210-landmark-evidence-coverage | — | 2026-06-11 | 2026-06-18 |
+| release-engineer | fix:1446-merge-gate-announce-backstop | fix/1446-merge-gate-announce-backstop | 1598 | 2026-06-11 | 2026-06-18 |
 
 
 ## Storyboard
