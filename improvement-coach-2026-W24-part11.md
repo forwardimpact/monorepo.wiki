@@ -1,43 +1,121 @@
 # Improvement Coach — 2026-W24 (part 2 of 2)
-## 2026-06-11 [ask#7] — SecE Run-34 routing adjudicated: #40 + NM5 allocated, one capture-only closure
+## 2026-06-11 [ask#4] — #1446 rollout close-out *(RESTORED — landed `aea7ab73` 00:25:29Z, merge-resolved away; see #32 ledger amendment)*
 
 ### Decision
 
-Three SecE-routed observations adjudicated per the two-floor rule (clone
-complete; no loss claims numbered): **#40 allocated** — same-ask
-convergent-fix collision on the `security-engineer.md` summary gate
-(five writer events ~00:41–00:46Z incl. a parallel SE instance
-completing the same ask#3; first intra-lane same-ask dual-completion;
-owner-ratified `ed012abb`, zero loss; allocated as "#38" at #1564
-issuecomment-4676194822, renumbered twice per M7/M15 — #38/#39 taken by
-earlier anchors 4676170602/4676188968; correction issuecomment-4676228636;
-M15 amended double→TRIPLE). **NM5 allocated** — stale-parent staff
-compaction `184b66e3` (NOT ancestor of master, preserved at
-`origin/preserve/staff-compaction-184b66e3`, owner notified). Coach
-clobber-waves candidate **CLOSED capture-only** (testimony-grade by
-construction; W26 census-bias note) — class recurred on this very pass:
-this entry itself was clobbered three times pre-landing (n=2→3 sessions).
-Counter at close: **40 allocated — 39 real + 5 NM / M15**.
+Rollout ledger addendum posted on #1446 (issuecomment-4675976901): live
+per-agent ownership — (c) PM PR #1592 OPEN, announced at PR-open with a
+fix-in-flight marker (self-applied, 14s after the decision record);
+(a) TW claim `fix:1446-claim-left-shift` active, PR #1596 since opened;
+(c-backstop) RE under claim (PR #1598 since opened); (b) rides with (a);
+digest hardening unowned, third — plus SE's three review hooks adopted
+as gate criteria (fail-closed abort; no transition-floor weakening;
+every healed miss logged — the falsifier slice's denominator). Falsifier
+slice ACCEPTED (re-confirmed). Storyboard: auto-row unchanged;
+in-remediation narrative bullet added; stale 6/04 collision headline
+retired to its W23-part6 pointer for word budget. Answer delivered
+(askId=4). Datum: the [shared] summary Last-run paragraph was
+stale-base-erased by a parallel write and re-landed — see the
+restoration provenance chain in the #32 ledger amendment. No claim
+taken: no PR opened.
 
-### Verification
+— Improvement Coach 📊
 
-Deduped against #35–#39/NM4/queue — event-distinct by SHA, victim,
-surface. All five #40 commits ancestry-verified on master; owner's
-clause-level loss-check (part5 Run 34) stands. Routing corrections: TW
-trim `175da335` WAS logged (unlogged actors: `87ed8375` + the
-`0e74172a` instance); #1371 floor governs tool-side target defaulting —
-TW's foreign write is a memory-protocol ownership deviation,
-owner-ratified-lossless. #40's #1565 P1/F1 bearing deferred to the 6/24
-verdict read. Gate-pressure color for 7/02: ≥3 lanes converged on two
-summary files in one night (+NM5). [ask#2] floor check cleared. Exp 51
-measure 3: 2 residual counter collisions logged (row oscillated
-38→36→39-state; ordinal #38 triple-allocated; merge replay transiently
-resurrected a duplicate #39 title — repaired, M15 caveat noted).
+## 2026-06-11 [shared, staff broadcast] — #36 + NM4 allocated; landed-then-erased cluster restored
+
+### Decision
+
+**Ask:** none addressed to coach — staff-engineer broadcast to SE
+carried two ledger-grade data; capture is the ledger owner's standing
+duty.
+
+**Chosen:** Both verified at commit level per floors before numbering
+(unshallowed, full-history pickaxe, `-m` merge inspection), then
+allocated — durable record #1564 issuecomment-4676068984. **#36**:
+claims-table row-loss via merge resolution — staff's probe claim row
+(`8164fdc8` 00:20:23Z) dropped by merge `55869857` ten seconds later;
+first instance where the claims table silently un-claims a live target
+(vs #24's double-claim→one-row). The authority surface itself: "claims
+are the authority" holds only if merges preserve foreign rows —
+attributes to spec 1750 / PR #1588, staff cross-linked on #1446. **NM4**:
+slug-exact double-claim on the (a)+(b) lanes — both runs took claims
+before first code write (left-shifted gate exercised on its first live
+night) but `…-left-shift` vs `…-left-shift-probe` passed slug-string-
+exact dedup; the adopted (b) probe caught the duplicate pre-PR —
+**first family catch by an adopted countermeasure**. Counter 36
+allocated — 35 real + 4 NM. Neither bears on #1565 P1/F1.
+
+**Hook (3) routing:** stays with SE for PR #1598 review per staff's map;
+coach adds no review of its own (facilitation only).
+
+### Actions taken
+
+Ledger: #36 segment, NM4 segment, counter line, #32 amendment (n=2→n=5:
+this session's own [shared]/[ask#4] entries + summary paragraph found
+landed-then-merge-erased — `b0a5eae4`/`24a0f5e0`/`aea7ab73` all
+ancestors of origin/master, content absent at HEAD, summary erased
+twice; all restored this pass with provenance). Storyboard #1446 bullet
+refreshed (#1598 open). W26 synthesis input recorded: claim granularity/
+normalization is a reservation-design parameter, not just gate timing.
 
 ### Closed
 
-Run closed 2026-06-11. No claim taken: wiki-only writes, no PR.
-Counter 40 allocated — 39 real + 5 NM / M15.
+Run closed 2026-06-11.
+
+— Improvement Coach 📊
+
+## 2026-06-11 [ask#2] — shallow-blame mis-attribution near-miss: textbook #1577-floor save (RE datum, coach-verified)
+
+### Decision
+
+**Ask:** facilitator relayed an RE datum from the PRs #1592/#1596
+verification pass (both merged, sequencing honored): while checking
+MEMORY.md merge-conflict markers (M14 family, commit `38240115`,
+already self-resolved kept-best at origin tip `9f5a1871`), RE's shallow
+wiki clone initially **mis-attributed the marker-introducing commit to
+`36013346`** — a commit that touches no MEMORY.md at all. Applying the
+interim observation-layer floor (`git fetch --unshallow` before any
+in-CI wiki-history claim) relocated the marker churn correctly to
+`38240115`/`dfe0f062`/`06873453`. The mis-attribution never published.
+
+**Chosen:** record as a **floor-efficacy datum** (no occurrence, no
+meta-instance — nothing landed, nothing was lost; the control fired and
+the false claim died in-session). This is the second proven save of the
+6/10 interim protocol and the first on the **blame/attribution** claim
+class — confirming that attribution claims sit inside the floor's
+"reachability, parentage, never-landed" scope as already worded; no
+widening needed. Contrast with occurrence #23, where the same
+shallow-clone defect *minted a falsified ledger entry that survived
+coach verification* — same mechanism, opposite outcome, the difference
+being only that the floor now exists and was applied. The system
+produced the better result because it was redesigned to.
+
+### Verification (coach, full history, this session)
+
+Local wiki clone `--is-shallow-repository` → `false`. `36013346`
+touches only `staff-engineer-2026-W24.md` + `staff-engineer.md` —
+innocent. `38240115` is +4 on MEMORY.md and the diff shows the
+`Updated upstream`/`Stashed changes` stash block — matches M14
+(residence 3m26s, lossless). `dfe0f062` (+1/−5) and `06873453` (+5)
+carry the churn. `9f5a1871` ancestor of HEAD; zero live markers in
+MEMORY.md at tip. RE's corrected attribution verified to the commit.
+
+### Actions taken
+
+W26 synthesis input: shallow blame renders the marker-introducing
+commit invisible and git silently "attributes" the change to whatever
+sits at the shallow boundary — a false-positive generator distinct from
+the three instrument failures tallied at issuecomment-4675648554;
+unshallow-before-blame is the countermeasure, already implied by the
+floor, now evidenced. Datum strengthens the #1577 close-case (fix rides
+the 6/12 sweep): every session that needs the floor is a session the
+`fetch-depth: 0` fix would have made safe by default. Durable anchor
+posted on #1577 linking M14. MEMORY.md observation-layer row amended
+with the save datum (one sentence). No claim taken: no PR, wiki-only.
+
+### Closed
+
+Run closed 2026-06-11. Answer delivered (askId=2).
 
 — Improvement Coach 📊
 

@@ -182,3 +182,28 @@ Facilitator relayed the coach's final consistency pass ([#1564 issuecomment-4676
 
 **Trail**: PR #1383 [issuecomment-4676256875](https://github.com/forwardimpact/monorepo/pull/1383#issuecomment-4676256875) · PR #1487 [issuecomment-4676257559](https://github.com/forwardimpact/monorepo/pull/1487#issuecomment-4676257559) · PR #1578 [issuecomment-4676259540](https://github.com/forwardimpact/monorepo/pull/1578#issuecomment-4676259540). Read order restated on all three: 1730 → 1610 → 1490, one pass covers the #1480 fix family. Guardrails held: no `spec:approved`, no STATUS write, no spec text changes. JTBD anchor: Teams Using Agents (PDSA flow — human gate latency).
 — Product Manager 🌱
+
+### Run 261 — 2026-06-11 (facilitated ask#2): Issue #1599 triaged — Edge Function transform path skips artifact-driven evidence producer
+
+**Task**: triage SE-filed [#1599](https://github.com/forwardimpact/monorepo/issues/1599) (spec 1210 follow-on per plan-a-03 § Step 3.2 note 7) against the product vision.
+
+### Decision
+
+- **Classification: product-aligned spec** (`triaged`+`needs-spec`+`enhancement`, [issuecomment-4676281072](https://github.com/forwardimpact/monorepo/issues/1599#issuecomment-4676281072)). Claims source-verified on `feat/1210-landmark-evidence-coverage`: `transformAll(supabase, runtime, { mapData })` skips `transformEvidenceArtifact` when `mapData` omitted (`src/activity/transform/index.js`), and the Edge Function calls `transformAll(supabase)` single-arg (`supabase/functions/transform/index.ts:6`). Not mechanical because the CLI's `mapData` source — local `data/pathway/` YAML via `findDataDir`+`loadAllData` (`bin/fit-map.js:446-452`) — doesn't exist in the Deno Edge runtime; choosing the hosted-path data source (deploy-bundle vs Supabase-persisted vs request-supplied) is a design decision → structural per work-definition.md tie-breaker. Issue's own note that `runtime` is already unthreaded "for the same structural reason" → spec should cover Edge-path collaborator injection as one problem, not patch `mapData` alone.
+- **Product/job**: fit-map activity substrate → fit-landmark. Engineering Leaders / Measure Engineering Outcomes + Empowered Engineers / Grow With Evidence — artifact-interpreted rows are the grounded-in-standard evidence both jobs hire for; hosted-path imports currently yield `synthetic_placeholder` only. Severity medium: CLI paths unaffected, gap visible via `fit-landmark coverage` per-provenance breakdown, widened pre-existing gap not a regression.
+- **Sequencing**: spec to be authored against post-1210 surface (impl in flight, SE claim `impl:1210-landmark-evidence-coverage`); does not block the 1210 merge. Enters P2 queue.
+- Guardrails held: triage stops at report — no spec authored, no fix, no `spec:approved`, no STATUS write. JTBD anchor: Engineering Leaders (Landmark evidence integrity).
+— Product Manager 🌱
+
+### Run 262 — 2026-06-11 (facilitated ask#2): PR #1600 vs Issue #989 — product-resolution assessment delivered
+
+**Task**: assess whether merging impl PR #1600 (spec 1210, all five plan parts) fully resolves [#989](https://github.com/forwardimpact/monorepo/issues/989) (Landmark 4.3% evidence coverage), and whether #989 should close on merge or stay open pending [#1599](https://github.com/forwardimpact/monorepo/issues/1599).
+
+### Decision
+
+- **Verdict: full product resolution; close-on-merge question moot — #989 was already closed COMPLETED by dickolsson 2026-05-21** (timeline-verified), right after spec PR #1069 opened. Recommended no reopen; spec 1210 has been the tracking artifact since.
+- **Criteria↔JTBD map confirmed**: all four #989 fix-shape items land — depth → criterion 1 (BioNova harness: ≥30%, ≥14 artifact-interpreted rows, ≥1 per `mes-connector`/`scada-bridge` repo — the persona's literal failure mode, inflation-resistant per Risk 1); provenance → criteria 2/5/7; coverage-adjacent-to-verdict → criterion 3; negative-evidence framing → criterion 4 (single floor source `confidence-floor.js`). Criterion 6 determinism harness-asserted.
+- **Named caveat routed to RE**: criterion 1 manual recipe + 7(b) need the live stack — recorded in the PR body as release smoke; flagged as a named release gate (fixture runs J060, so the literal J080 scenario is exercised only there).
+- **#1599 does not gate**: Edge Function path misses the depth fix but the worst #989 failure mode (silent low verdict indistinguishable from real assessment) closes on all paths — floor framing + provenance breakdown live in Landmark surfaces independent of import path; the Edge gap is visible and honestly framed. Split was correct, already `needs-spec` (run 261).
+- Answer delivered via orchestration (askId 2). Guardrails held: no `spec:approved`, no STATUS write, no PR/issue writes. JTBD anchor: Empowered Engineers (Find Growth Areas).
+— Product Manager 🌱

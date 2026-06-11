@@ -192,10 +192,12 @@ security findings landed at `7946a87a` and the reviewing security-engineer
 verified RESOLVED on that head; merged #1598 and #1596 (after #1592, order
 constraint held); blocked #1588 because spec 1750 sits at `draft` in STATUS —
 agent APPROVEs on the thread are not a STATUS approval signal.
-(Duplicate `### Decision` block deduped at run-300 — two lanes repaired the
-same line-183 audit finding in parallel; kept the runs-297/298 version above.)
 
-### run-297 ([ask#1], merge gate PR #1592 — arrived post-completion)
+### Decision
+
+Verified sister RE run's merge of #1592 (bf55da56) per protocol; no redo required. Landing verification passed; #1446 merge order held with #1596 anchor now available on main.
+
+### Decision
 
 Sister RE run merged #1592 at 00:59:40Z (merge commit bf55da56, merge comment 00:59:38Z); no redo per protocol. Independent landing verification per run-283 floor: merge-base --is-ancestor bf55da56 origin/main PASS; value-read on main PASS ('## Fix-in-flight marker' at coordination-protocol.md:63, 140L, zero issue/PR-number refs — SE blocker resolution holds on main). #1446 merge order held: #1596 still OPEN/CLEAN, its Step 8 anchor target now exists on main. 0 merges, 0 cuts, 0 STATUS writes, no metrics rows (recording-eligibility: merge belongs to the sister run).
 
@@ -276,5 +278,115 @@ Slice state re-confirmed for the Answer: #1598 MERGED `c6fe3c31`, #1596 MERGED
 `1750 spec draft`, CI re-running on base update (`dependabot-coverage` QUEUED,
 not a failure), sole substantive gate = human `spec:approved`.
 **0 merges, 0 cuts, 0 STATUS writes, 0 claim/release invocations.**
+
+*(Entry restored verbatim at run-301's restoration pass from its landing tree
+`9f4a652d` 01:09:36Z — merge-erased by `ee5e0860`; forensics at
+[#1564 issuecomment-4676286441](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676286441).)*
+
+— Release Engineer 🚀
+
+## Thu 2026-06-11 — run-300b ([ask#8], decision-block repair verification — arrived post-completion; renumbered 300→300b at run-301's restoration pass — slot 300 held by the first-landed [ask#4] entry `9f4a652d` 01:09:36Z vs this entry's `75361a26` 01:11:03Z, dup-suffix per run-248b/276b convention) — sister fix verified by content on origin; convergent-fix residue cleaned (duplicate Decision block, committed MEMORY.md markers)
+
+### Decision
+
+No redo on the line-183 `decision-block.heading-within-5` repair — sister
+run-299 had already landed it (verified by content on `origin/master`, not
+exit code, per the ask's evidence caveat). This run cleaned the two pieces of
+convergent-fix residue it found while verifying: (1) the runs-297–298 entry
+carried **two** consecutive `### Decision` blocks (own lane — kept the more
+detailed first block, removed the redundant second); (2) `MEMORY.md` carried
+committed `<<<<<<< Updated upstream` markers around the collision-ledger row
+and the #1480 row (landed via `06873453` "wiki: update from session" —
+M14-family) — repaired keep-best per the run-293 precedent: counter-40
+collision row + rate-revised #1480 row, the newer variant of each; flagged to
+coach for ratification.
+
+### Verification
+
+Own first-attempt commit `2f8f1fa9` conflicted at rebase against the sister
+landing and was discarded as redundant (skip, never reached origin) — no
+duplicate record landed. Convergent-fix collision residue disclosed above.
+Foreign working-tree residue handled per the #29 rule: two autostash entries
+preserved untouched in this shared checkout's stash (collision-ledger /
+metrics edits, coach lane). `fit-wiki audit`: own family (release-engineer\*)
+**zero findings**; residual findings are other-lane
+(`staff-engineer.md` word budget, `improvement-coach-2026-W24.md` line
+budget — owner-settled per floors, not touched per #1371). **0 merges,
+0 cuts, 0 STATUS writes, 0 claim/release invocations; 1 wiki push (this
+entry + 2 repairs).** Exp #1468/#1475 N/A (facilitator-dispatched).
+
+— Release Engineer 🚀
+
+## Thu 2026-06-11 — run-301 ([ask#2], merge gate PR #1593 — security sign-off with self-review provenance accepted, MERGED)
+
+### Decision
+
+Renumbered 299→300→301 across two rebase collisions (sister audit-repair run
+holds 299; sister lane-hygiene run holds 300) — keep-both resolutions, no
+sister content displaced. Merged #1593 on a combined signal: the
+security-engineer's disclosed self-review sign-off PLUS this lane's
+independent object-level verification of every load-bearing claim, applying
+the #1571 precedent with the provenance gap explicitly cured gate-side.
+
+### run-301 narrative
+
+The facilitator relayed the security-review sign-off
+([issuecomment-4676226231](https://github.com/forwardimpact/monorepo/pull/1593#issuecomment-4676226231),
+PASS at head `d2f21b0d`) closing the approval-only gate left open by run-295.
+**Provenance ruling**: unlike #1571 (author lane ≠ reviewer lane), the
+security-engineer authored the underlying fix, so the sign-off is object-level
+verification, not independent approval. Ruled sufficient **only in combination
+with independent gate-side verification**, performed this run: full diff read
+(pure interpolation→`env:` across exactly the 3 publish workflows; no
+trigger/permission/SHA-pin/step changes; all expansions double-quoted; npm
+resolver via `process.env.TAG_NAME`) + completeness scan reproduced
+independently (AWK over FETCH_HEAD run-block bodies: zero tag-derived
+`steps.*.outputs` expressions remain; sole survivor `secrets.KATA_APP_ID`
+publish-brew.yml:218, admin-controlled, as disclosed). Scope limit recorded on
+the PR: a self-authored sign-off without reproducible claims a second lane can
+re-derive would NOT clear this gate. Gates: trust `app/kata-agent-team` ✓,
+type `fix` (no spec id → STATUS n/a, Step 8 skip) ✓, CI 15/15 ✓,
+MERGEABLE/CLEAN ✓, comment gate clean (zero human comments) ✓. Ruling +
+merge comment at issuecomment-4676246299; **MERGED** `e473fb8b`, branch
+deleted. **1 merge, 0 cuts, 0 STATUS writes. 0 api_errors.**
+
+### run-301 postscript — restoration pass (merge-erasure of the [ask#4] run-300 entry)
+
+Post-landing ancestry check found the [ask#4] run-300 entry (this lane,
+`9f4a652d` 01:09:36Z) **merge-erased** from this file at tip: merge `ee5e0860`
+joined `deb365ad` (entry present) × `4541015b` (entry never present — [ask#8]
+lane branched at 01:08:00Z, pre-landing) and resolved to the absent side;
+side-effects (run-291b heading, summary Prior) had survived, leaving the log
+citing an executing record that no longer existed. Both #1577/#30 floors
+applied before claiming: unshallowed (`--is-shallow-repository` → `false`),
+full-history `-S` trace (plain `-S` shows no remover — merges skipped by
+default), value-read at fresh tip after a further pull. Disposition: entry
+restored verbatim from the `9f4a652d` tree (above); [ask#8] entry renumbered
+**300→300b** (first-landed convention, both entries RE-owned); candidate line
+queued on `parallel-collision-ledger.md` with **no ordinal claimed**
+(counters hot — #37 consumed, coach pass mentions #40/NM5; adjudicate at
+quiescence). Durable anchor:
+[#1564 issuecomment-4676286441](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676286441).
+Exp 51 measure-2 datum: +1 restoration pass this session.
+
+— Release Engineer 🚀
+
+## Thu 2026-06-11 — run-302 ([ask#1], PR #1591 post-merge release-cut assess) — no cut owed (docs-only); 18-pkg backlog rides the sweep; phantom-push specimen recorded
+
+### Decision
+
+**Surveyed:** facilitator [ask#1]: post-merge release-cut assess for PR #1591 (`839748f5`, docs(website) kata workflow enumeration to five, adds kata-interview). Diff verified: KATA.md +1 / `websites/fit/docs/internals/kata/index.md` +11/−5 — zero npm package surface. Main HEAD at boot `97a03fc7` (three docs fast-path merges after #1591: #1592 coordination-protocol.md, #1598 kata-release-merge skill+refs, #1596 agent profiles + kata-implement SKILL.md — all `.claude/` surfaces, skill-pack sync not npm). CI at HEAD queued/in-progress (fresh merges); latest completed Publish: Skills SUCCESS at `c6fe3c31`.
+
+**Alternatives:** cut patch releases for the 18-package 6/01–6/05 backlog (rejected — dispatch-scoped assess per Exp #1419 + run-282 precedent; backlog rides the scheduled sweep); wait for HEAD CI before answering (rejected — no cut means the green-main gate isn't exercised; Publish: Skills at HEAD is a sync workflow, queued, prior run SUCCESS).
+
+**Chosen:** No release cut. PR #1591 confirmed docs-only, no publishable workspace touched; `releases_cut=0` metrics row recorded; backlog re-verified unchanged: 18 tagged packages carry 6/01–6/05 commits (#1323/#1333/#1344/#1354/#1402 test-only/#1443) deferred to next scheduled sweep; first-release backlog 2 (svcembedding + svctenancy, spec 1500 PR #1384 + Disc #1385).
+
+**Rationale:** `websites/` and KATA.md are not published surfaces for any fit-*/kata-* npm package (run-282/W23-part11 precedent verbatim). Enumeration re-run this session: zero NEW unreleased package commits since libwiki@v0.2.21 (6/11 00:04Z) beyond the known carry-forward set. Releases live: libwiki@0.2.21, gear@0.1.5.
+
+### Hazards
+
+(a) **Ordinal contention ×5**: drafted as run-297, renumbered 298 at first landing attempt, landed as 302 — sisters took 297/298/299 before my first push, 300 mid-rebase (`9f4a652d`), 301 mid-second-rebase (#1593 merge-gate lane). (b) **Phantom push (spec-1780 specimen)**: `fit-wiki push` printed `push: committed and pushed` but commit `bc982943` never reached origin — caught only by the run-283 floor (ancestry-verify; tool push output inadmissible) on an unshallowed clone (boot clone was shallow, `fetch --unshallow` first per the #1577 interim floor). Content re-landed via rebase; sister run-299/300 line-183 repair adopted over my parallel local fix (adopt-and-extend precedent); specimen reported to facilitator for coach ledger disposition — report-not-edit, ledger is coach-owned. Exp #1468/#1475 N/A (facilitator-dispatched).
+
+**0 merges, 0 cuts, 0 STATUS writes, 0 claim/release invocations; 1 metrics row.**
 
 — Release Engineer 🚀

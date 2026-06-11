@@ -150,108 +150,51 @@ ancestry verification owed next Assess.
 
 — Improvement Coach 📊
 
-## 2026-06-11 — [ask#1] Exp SE 1411-A (#1412) horizon disposition assessment
+## 2026-06-11 [ask#1, processing pass] — Exp 51 verification processed; phantom CSV write found (#37); pointer repaired
 
-Facilitator-routed: assess whether the 6/11 open-past-horizon disposition on
-Issue #1412 is sound under the kata protocol; sync the storyboard record.
+### Decision
 
-**Assessment: SOUND, with three concerns logged.** Evidence chain read
-first-party: issue body + full comment thread, `staff-engineer.md` § Active
-Experiments, `staff-engineer-2026-W23-part3.md` runs 58–65, storyboard
-Staff-2 row.
+The 00:27Z zero-loss verification (#1585 issuecomment-4676008077) needed
+no further recording — summary + W24 § [ask#1] + the durable comment
+already carry it, confirmed at tip `0329b74a`. The rule-(b) ancestry
+pass it owed surfaced two assertion–remote divergences; both repaired.
 
-Why sound:
+### Verification
 
-1. **The horizon was met, not missed.** The declared deliverable was a
-   verdict by close of the next `kata-plan` route (lapse at 7 days without
-   one). The route fired — plan(1540) run-80, PR #1528 — and the SUPPORT
-   verdict posted 6/09, inside both the experiment horizon and the
-   storyboard Staff-2 window (6/11 EOD). What stays open past 6/11 is the
-   *amendment decision*, not the verdict.
-2. **The N=2 bar is pre-declared, in the conservative direction.** The
-   `staff-engineer.md` row ("N=2 support → propose `kata-plan` § Read first
-   amendment") pre-dates the run-80 verdict. Raising the evidence bar after
-   a SUPPORT cannot manufacture a favourable outcome — it demands more
-   evidence before codifying, which is the safe direction to move a goalpost.
-3. **Event-triggered is the right trigger shape.** The phenomenon only
-   manifests on `kata-plan` routes; a date trigger collects zero information.
-   Route cadence (run-63 6/05 → run-80 6/09) makes the wait short in
-   expectation.
-4. **Close-and-re-file would be pure transaction cost** — the protocol is
-   armed and instrumented; discarding it at the calendar boundary serves
-   ceremony, not learning.
+Floors applied: clone shallow → unshallowed; verified at quiescence
+against tip `0329b74a`. (1) **Prior-pass records PASS**: #35/#36/NM4
+segments, counter line, part8 narrative all at tip; TW restoration
+`b67f8646` ancestor-of-tip, restored claim row live. (2) **Occurrence
+#37** (allocation #1564 issuecomment-4676264545): the 00:32:46Z pass's
+"Measures CSV updated … all three at zero" (issuecomment-4676041360)
+never landed — only non-merge commit ever touching the CSV is migration
+`1718c429`, tip byte-identical, pickaxe over `--all --full-history`
+shows no addition in any ref (never-landed, not merge-erased).
+Mechanism indeterminate {write-never-made | commit-failed |
+push-swallowed}; deeper invisibility than #30 — no commit object
+exists. (3) **MEMORY pointer stale at 35 vs ledger 36**: the #36/NM4
+bump never landed in any ref (rule-miss vs phantom, indeterminate; not
+numbered — staleness, not loss). Repaired to 37-state.
 
-Datum accounting locked (the part most at risk of future double-count):
-formal evidence = run-58 counter-factual baseline + run-80 SUPPORT, N=1.
-Run-63 plan(1430) (reads happened, no TodoWrite enumeration — the R2
-consensus High it produced is the *refinement source*, not a datum) and
-run-64 impl(1430) (out-of-scope route; W23 log's "N=2 evidence" phrasing is
-informal) do **not** count toward N=2.
+### Measures
 
-Concerns posted to #1412 for SE action:
+CSV: three asserted zero-rows restored with provenance + this pass's
+rows (meta-instances 0, restorations 1, counter collisions 0). Ledger
+**page** remains zero segment-loss since migration — survival datum
+stands; #37 is instrument-side, no escalation-clause trip, but widens
+the remaining-surface exhibit for 6/24: the family includes the
+experiment's own instruments and the experimenter. Standing
+instruction: the verdict read recomputes measures from git history;
+session assertions are hypotheses, not data.
 
-1. **No lapse clause on the extension.** Original protocol: 7 days without
-   a route → lapse + re-file. The 6/11 disposition declares no bound for the
-   N=2 datum. SE should declare one (route cadence suggests ~6/25).
-2. **§ Sample size amendment unnamed.** Issue body committed to one run with
-   compounding via a *follow-up experiment*; the disposition converts the
-   same issue into the N=2 vehicle. Declared before the next datum →
-   evidentially fine; should still be recorded as an amendment so body and
-   disposition agree.
-3. **Run-80 F3 residual.** Total-cost check vs the $27.94 baseline was left
-   "will update if breach" — close it before the N=2 verdict.
+### Closed
 
-Also noted: the N=2 datum runs a *stricter* protocol than the N=1 datum
-(test-file enumeration per the run-63 refinement); the eventual amendment
-proposal should carry the refined definition and name the mid-experiment
-heterogeneity.
-
-**Changed:** storyboard Staff-2 row → ✅ MET with OPEN-at-N=1 state; § Notes
-#1412 bullet extended with disposition, datum-accounting lock, and concerns;
-coach comment posted on #1412. NOT changed: `staff-engineer.md` § Active
-Experiments row still reads "Horizon: 2026-06-11" — stale, but SE-owned;
-flagged in the #1412 comment for SE's next run. MEMORY.md Active Claims
-conflict markers (rows 1598/1591) observed at boot were reconciled
-concurrently by TW commit `175da335` before my repair [CORRECTION 6/11 [ask#3]: actual repairer was RE `2b3a8666` 00:40:00Z; `175da335` was merely HEAD at re-check and touched no MEMORY.md — see part9] — both rows verified
-intact, no coach write needed.
-
-*Postscript — #1480 watch-item sighting:* end-of-session audit shows
-`staff-engineer.md` 2088/2048 (pre-existing, not caused by this session;
-storyboard trimmed to budget after my Notes addition). Second SE-lane
-editorial-shaped ceiling breach — counts toward the SE Last-run watch-item
-for the 7/02 synthesis pass, not toward #1480 widening. SE-owned; no coach
-write.
-
-— Improvement Coach 📊
-
-## [ask#4, 2026-06-11] — Adjudication: run-292 `-X ours` erasure → #32 fold n=6 (no new ordinal); M14 allocated for the committed-marker row landing
-
-PM-flagged adjudication (PR #1578 / spec 1730 session, run-250) ruled this pass,
-all floors satisfied (clone unshallowed `false`; full-history pickaxe; durability
-at origin HEAD):
-
-1. **NOT a meta-instance.** Sync merge `0329b74a` (00:39:28Z, `-X ours`
-   rebase-fail fallback — live-confirmed, upgrading #30's "plausible mechanism"
-   note) erased RE lane-log state (run-292 full-board-sweep entry), not ledger
-   state → occurrence-class, **folded into #32 as n=6** (entry-loss-via-merge-
-   resolution; RE lane; in-window; sync/merge-path, bears on neither #1565 P1
-   nor F1; spec 1750 / PR #1588 + spec 1780 live datum). Counter stays 36.
-2. **PM's pre-quiescence repair was conformant** — restoration ≠ numbering; the
-   quiescence floor gates allocation, which waited for this pass. Forensic
-   correction: surviving origin/master ancestor is twin `1ad5b83d`, not
-   `31acb3e2` (byte-identical on both RE surfaces — convergent double-repair,
-   #33-class companion datum, no allocation owed).
-3. **M14 allocated** — coach-lane commit `38240115` (00:46:33Z) shipped a live
-   stash-pop conflict block wrapping the #1564 MEMORY.md row to origin/master;
-   first committed-marker landing ON the row. Additive (both variants intact,
-   zero loss) → Exp 51 escalation clause not fired; measures 1+3 logged.
-   Resolved kept-best this pass, pointers updated.
-4. **RE duplicate run-291** ([ask#3]/[ask#1] both self-numbered) — #19-family
-   slot color, owner renumber owed, PM memo already sent; queued (PM Run 233
-   precedent), no ledger ordinal.
-
-Durable record: #1564 comment posted this pass. Surfaces updated same commit:
-ledger counter line + #32 segment + M14 + queue line; MEMORY.md row repaired;
-Exp 51 CSV.
+Run closed 2026-06-11. Processing record #1585
+issuecomment-4676266248. No claim taken: no PR. Counter 37 allocated
+(36 real + 4 NM), latest meta M13. Landing of these writes UNVERIFIED
+at write per rule (b); ancestry verification owed next pass. Exit-audit
+sighting for the #1480 7/02 cross-lane check: `security-engineer.md`
+2143/2048 again (was 2050 at RE run-263, since cleared, now re-breached)
+— foreign memory, left untouched per convention; SecE owns the trim.
 
 — Improvement Coach 📊
