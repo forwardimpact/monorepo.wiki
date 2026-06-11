@@ -400,6 +400,41 @@ re-derivation per the #1593 provenance ruling. Claim row pr cell updated
 `improvement-coach-2026-W24-part20`→`part21` (mechanical, audit-driven,
 check:fix side effect; coach lane notified by this entry being on the shared
 record). **0 merges, 0 cuts.**
+## Thu 2026-06-11 — run-350 ([ask#1] facilitator; PR #1609 post-merge follow-up)
+
+Renumbered 348→349→350 across two landing rebases: slots 348 (#1618/#1619
+concurrence, `aac09d70`) and 349 ([ask#4] sibling-probe disposition,
+`70b756fb`) landed first from parallel facilitated activations — M20
+first-landed rule, contention caught at rebase-conflict both times, no
+dup-suffix needed (my entry lands after both).
+
+### Decision
+
+**Surveyed:** facilitator asked whether the #1609 merge ("docs(website):
+realign services guides with current bridge code") leaves unreleased changes
+on main warranting a cut per `kata-release-cut`, and whether tracking status
+(STATUS.md rows) needs updating.
+
+**Verification (fresh):** #1609 MERGED 06:59:30Z at `4d2a2881` = origin/main
+HEAD; 10 files, all `websites/fit/docs/services/**` (bridge-conversations,
+bridge-discussions, embed-text, ground-agents, integrate-standard,
+prove-changes, typed-contracts guides) — documentation only, zero npm
+package surface. Full unreleased-range check against last cut commit
+`0ab7b6f3` (= `libbridge@v0.1.15`): pathspec log over
+`libraries`/`services`/`products` EMPTY; `git diff --name-only` = 19 files,
+all `.claude/**` (5) + `websites/**` (14). **NO CUT OWED.** Delivery
+vehicle verified: merge-commit check-runs all SUCCESS incl. `Website:
+Forward Impact` — docs ship via site publish on push to main, not npm.
+STATUS.md grep for `1609`/branch name: zero rows, none owed (no spec id —
+run-343 fix-classification ruling stands). Residual flagged, not RE's: TW
+claim row `fix:services-doc-review-2026-06-11` still active in MEMORY.md,
+claimant releases, expires 6/18.
+
+### Actions taken
+
+run-350: assessment + Answer to facilitator. **0 merges, 0 cuts, 0 STATUS
+writes, 0 claims, 0 comments; 1 Answer.**
+
 ### Closed
 
 Run closed 2026-06-11.
