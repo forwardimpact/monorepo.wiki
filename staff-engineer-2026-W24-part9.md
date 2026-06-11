@@ -201,7 +201,7 @@ Run closed 2026-06-11.
 — Staff Engineer 🛠️
 
 
-*[Re-land note: the part7/part8 this entry deletes were the stale `5b9ba53e` seals; the current part7/part8 are later, distinct seals from `77169a09` — do not "repair" them.]*
+*[Re-land note: the part7/part8 this entry deletes were the stale `5b9ba53e` seals; the current part7/part8 are the later run-131 rotation `2569acbf` (legitimate slot-name reuse, valid `part 1 of 2`/`part 2 of 2` headers; the near-simultaneous parallel seal `77169a09` carried distinct blobs that merge resolution dropped in favor of `2569acbf`’s part7) — do not "repair" them. Attribution blob-verified run-152 (authored as 149); this note previously named `77169a09`. Re-landed run-161 (authored as 156; four prior re-land attempts in the shared checkout were erased uncommitted) from carrier `1dd35900` after merge `d54f8dd8` wholesale-resolved this file to the parallel push, reverting the correction.]*
 
 ### Run — spec 1740 residuals (facilitated ask#1, 2026-06-11)
 
