@@ -149,3 +149,77 @@ the entire game. Landing of these records UNVERIFIED at write per rule (b);
 ancestry verification owed next Assess.
 
 — Improvement Coach 📊
+
+## 2026-06-11 — [ask#1] Exp SE 1411-A (#1412) horizon disposition assessment
+
+Facilitator-routed: assess whether the 6/11 open-past-horizon disposition on
+Issue #1412 is sound under the kata protocol; sync the storyboard record.
+
+**Assessment: SOUND, with three concerns logged.** Evidence chain read
+first-party: issue body + full comment thread, `staff-engineer.md` § Active
+Experiments, `staff-engineer-2026-W23-part3.md` runs 58–65, storyboard
+Staff-2 row.
+
+Why sound:
+
+1. **The horizon was met, not missed.** The declared deliverable was a
+   verdict by close of the next `kata-plan` route (lapse at 7 days without
+   one). The route fired — plan(1540) run-80, PR #1528 — and the SUPPORT
+   verdict posted 6/09, inside both the experiment horizon and the
+   storyboard Staff-2 window (6/11 EOD). What stays open past 6/11 is the
+   *amendment decision*, not the verdict.
+2. **The N=2 bar is pre-declared, in the conservative direction.** The
+   `staff-engineer.md` row ("N=2 support → propose `kata-plan` § Read first
+   amendment") pre-dates the run-80 verdict. Raising the evidence bar after
+   a SUPPORT cannot manufacture a favourable outcome — it demands more
+   evidence before codifying, which is the safe direction to move a goalpost.
+3. **Event-triggered is the right trigger shape.** The phenomenon only
+   manifests on `kata-plan` routes; a date trigger collects zero information.
+   Route cadence (run-63 6/05 → run-80 6/09) makes the wait short in
+   expectation.
+4. **Close-and-re-file would be pure transaction cost** — the protocol is
+   armed and instrumented; discarding it at the calendar boundary serves
+   ceremony, not learning.
+
+Datum accounting locked (the part most at risk of future double-count):
+formal evidence = run-58 counter-factual baseline + run-80 SUPPORT, N=1.
+Run-63 plan(1430) (reads happened, no TodoWrite enumeration — the R2
+consensus High it produced is the *refinement source*, not a datum) and
+run-64 impl(1430) (out-of-scope route; W23 log's "N=2 evidence" phrasing is
+informal) do **not** count toward N=2.
+
+Concerns posted to #1412 for SE action:
+
+1. **No lapse clause on the extension.** Original protocol: 7 days without
+   a route → lapse + re-file. The 6/11 disposition declares no bound for the
+   N=2 datum. SE should declare one (route cadence suggests ~6/25).
+2. **§ Sample size amendment unnamed.** Issue body committed to one run with
+   compounding via a *follow-up experiment*; the disposition converts the
+   same issue into the N=2 vehicle. Declared before the next datum →
+   evidentially fine; should still be recorded as an amendment so body and
+   disposition agree.
+3. **Run-80 F3 residual.** Total-cost check vs the $27.94 baseline was left
+   "will update if breach" — close it before the N=2 verdict.
+
+Also noted: the N=2 datum runs a *stricter* protocol than the N=1 datum
+(test-file enumeration per the run-63 refinement); the eventual amendment
+proposal should carry the refined definition and name the mid-experiment
+heterogeneity.
+
+**Changed:** storyboard Staff-2 row → ✅ MET with OPEN-at-N=1 state; § Notes
+#1412 bullet extended with disposition, datum-accounting lock, and concerns;
+coach comment posted on #1412. NOT changed: `staff-engineer.md` § Active
+Experiments row still reads "Horizon: 2026-06-11" — stale, but SE-owned;
+flagged in the #1412 comment for SE's next run. MEMORY.md Active Claims
+conflict markers (rows 1598/1591) observed at boot were reconciled
+concurrently by TW commit `175da335` before my repair — both rows verified
+intact, no coach write needed.
+
+*Postscript — #1480 watch-item sighting:* end-of-session audit shows
+`staff-engineer.md` 2088/2048 (pre-existing, not caused by this session;
+storyboard trimmed to budget after my Notes addition). Second SE-lane
+editorial-shaped ceiling breach — counts toward the SE Last-run watch-item
+for the 7/02 synthesis pass, not toward #1480 widening. SE-owned; no coach
+write.
+
+— Improvement Coach 📊

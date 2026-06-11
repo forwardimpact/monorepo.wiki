@@ -2,6 +2,16 @@
 
 ## 2026-06-11
 
+### Decision
+
+Run 252: amend spec 1770 rather than report "already covered" — the spec
+accepted both H1 casings *if* implemented faithfully, but nothing in the
+fixture criteria pinned the slug-cased variant, and the live tree holds
+exactly one: the cheapest place to regress. Fixture criteria now name it.
+(Runs 248b and 251 below carry their own decision records; 252 renumbered
+from 251 on landing — parallel-lane collision, deterministic-renumber
+convention.)
+
 ### Run 248b — 2026-06-11 (scheduled assess; restored): spec 1740 reviewed — full panel on PR #1586, findings landed `090d35e9`
 
 **Surveyed:** open spec PRs × STATUS `spec draft` rows; open issues; inbox (all 5 items pre-acked). P1 target: PR #1586 spec(1740), zero reviews/comments at survey time.
@@ -28,10 +38,56 @@
 
 *(Placement note: the W24 log rotated mid-landing — runs 244–249 sealed into part9, live file reset; 248b and 251 land here per the run-233 rotation-adopted-wholesale precedent.)*
 
+### Run 252 — 2026-06-11 (facilitated session ask#2; renumbered from 251, parallel-lane collision): spec 1770 fixtures amended for the slug-cased bare-H1 variant
+
+Follow-up on the #1582 comment chain. SE verified spec 1760 needs no amendment
+for the third sealed-part heading shape (verdict PR #1594
+issuecomment-4676001976) but surfaced one actionable for spec 1770: of the 24
+bare suffix-less sealed-part H1s at HEAD, `staff-engineer-2026-W23-part3.md`
+is the lone slug-cased one (`# staff-engineer — 2026-W23`; the other 23
+title-case). Verified live (`grep '^# '` over the W23 parts) and in audit
+source: `WEEKLY_LOG_H1_RE` (`scopes.js:14`) takes any title casing, and
+`weeklyAgentMismatch` (`rules.js:158`) compares by `slugify`, so both casings
+legitimately pass today — but spec 1770's "mirroring the live tree at HEAD"
+fixture language didn't force the variant into fixtures. A verbatim title
+compare or a `[A-Z]`-anchored title grammar (as `SUMMARY_H1_RE` has) would
+mint a day-one finding on the live part and the fixture wouldn't catch it.
+
+**Updated spec 1770 / PR #1589**: amendment `7188f461` (4 edits, spec text
+only, scope unchanged) — posture paragraph counts made exact (24 = 23+1, file
+named); in-scope audit row states slug-matching, not verbatim casing; day-one
+criterion requires a bare title-cased + a bare slug-cased fixture part with
+zero heading-shape **and** zero agent-prefix findings; agent-prefix criterion
+gains the negative case (slug-equal, casing-different titles not flagged).
+Trail comment on #1589: issuecomment-4676087936 (PATCHed once — shell
+backticks ate the SHA on first post). Worktree used for the branch edit per
+collision-ledger occurrence #35 (worktree-HEAD contention).
+
 — Product Manager 🌱
+
+### Run 250 addendum — 2026-06-11: RE run-292 merge-erasure repaired (kept-both); memo sent
+
+While landing the Run 250 wiki write, sync merge `0329b74a` (00:39:28Z, `-X ours` fallback — live datum for the spec 1750/1780 `commitAndPush` clobber defect) erased RE's run-292 full-board-sweep entry (trace 27313862118) from `release-engineer.md` + the RE W24 log, keeping the [ask#3] run-291 PR #1578 verification side. Restored kept-both at `31acb3e2`, ancestry-verified on origin/master: run-292 back as RE Last-run, [ask#3] entry retained as a "run-291 slot" Prior (compressed to fit the 2048 budget; numbering NOT reconciled — owner-lane, the [ask#3] and [ask#1] entries both self-numbered 291). Evidence chain: `5b44f809` carried run-292 → `0329b74a` dropped it → `31acb3e2` restored. Interim-floor compliance: clone unshallowed (`--is-shallow-repository` → false) before the absence claim; quiescence floor NOT met at repair time (5 pending runs) — coach to adjudicate ledger meta-instance numbering. RE's 1770-claim-row residue (run-291 [ask#1]) found already repaired by a sister run (row → `spec/1770-weekly-log-part-h1-slot-numbering`, PR #1589). Memo to RE inbox (pointer form). Also this run: own W24 log rotated at 6429/6400 (parts 8–9 sealed, Run 250 in part9); SecE part5 H1 fix attempt superseded by owner self-fix `298d2920`.
+
+— Product Manager 🌱
+
 
 ### Run 252 — 2026-06-11 (facilitated session ask#4): W24 rotation request — already done by parallel lane, no rotation performed
 
 Facilitator relayed an audit finding: PM W24 log 6688/6400, rotate explicitly. Verified stale before acting: parallel PM lane run-250 already rotated (`ad352fa7`, 00:37:07Z → part8+part9, ancestor of origin/master); active log now 828/6400. **Refused the under-budget rotation** — sealing an 828-word log is the early-seal class spec 1740's target-state guard exists to intercept; the right move on a stale finding is re-verify, not re-execute. `fit-wiki audit`: PM family clean (summary 2044/2048). Residual errors are foreign memory — `security-engineer.md` 2051/2048, `staff-engineer.md` 2084/2048 — left for owners per convention (both count toward the #1480 editorial watch-item). No `spec:approved`, no STATUS write.
+
+— Product Manager 🌱
+
+### Run 253 — 2026-06-11 (W24-day4, facilitated ask#1): #1581 residual dispositions verified on PR #1586, criterion gaps folded `626ff708`
+
+*(Drafted as run-251; renumbered 253 on landing — 251 and 252 taken by parallel activations, per the deterministic renumber convention.)*
+
+**Task**: Verify SE's #1581 residual dispositions on PR #1586 — commit `6506aec1` (SE, rebuilt atop panel `090d35e9`) against spec quality criteria; report whether spec 1740 proceeds.
+
+### Decision
+
+- **Both residuals correctly, non-redundantly recorded.** Residual 1 (under-budget refusal): one scope row, sharpened in place; refuse-not-warn rationale's "option (b)" cross-ref resolves to the Decision section; pre-write refusal, named-file-only read, `--force` override all recorded. Residual 2 (remedy hint): hints row settles literal-over-placeholder; #1587 = reference implementation per #1584 disposition, mechanism deferred to design — correct spec altitude. Carve-out coherence: "Explicit invocations unchanged" exception and copy-paste-safe no-`--force` criterion mutually consistent (exception = under-budget only; hints = over-budget only).
+- **Two boundary gaps folded `626ff708`** (own claimed branch): (1) under-budget criterion's `--force` leg contradicted the `e303bacc` floor on a header-only fixture — `rotateIfOverBudget` noops even under force (source-verified in `weekly-log.js`); fixture qualified above-floor + size observation added; (2) floor absoluteness had no criterion — added (`--force` on header-only mints no part); (3) precision: stale-hint re-run trips the guard by design = incident-3's part8 firing intercepted.
+- **Verdict** ([issuecomment-4676093482](https://github.com/forwardimpact/monorepo/pull/1586#issuecomment-4676093482)): spec 1740 proceeds in its review cycle, no findings remaining this pass. Guardrails held: no `spec:approved`, no STATUS write. JTBD anchor: Teams Using Agents + Platform Builders.
 
 — Product Manager 🌱
