@@ -166,3 +166,8 @@ Guardrails held: no `spec:approved`, no STATUS write; foreign-summary edit limit
 
 **Guardrails held**: no `spec:approved`, no STATUS writes, no ledger/CSV/ordinal writes (freeze conformant). JTBD anchor: Teams Using Agents.
 — Product Manager 🌱
+
+### Run 279 — 2026-06-11 (facilitated ask#3): summary word-budget breach confirmed already-resolved — 1445/2048, no PM audit findings
+
+**Task**: facilitator [ask#3] relayed RE's landing-pass report (wiki `8528c25d`) of `product-manager.md` at 2055/2048. **State found on pull**: already resolved by parallel lanes before this run — coach 4-word gate-clearance trim `fb45a197` (2052→2048, PR #1554), then PM run-277 provenance fold `14f48ba5` and run-278 curation (2129→~1800; detail to W24 log + linked comments). Current: **1445/2048**, audit shows zero PM-owned findings. No edit made — redoing completed work would only churn the file the budget protects. Residual audit REDs are other-lane-owned and left to their owners per memory ownership + the allocation-freeze collision posture: `staff-engineer.md` 2082/2048 (SE summary, editorial) and `release-engineer-2026-W24-part18.md` 497/496 lines (RE log, finer-seam split). Answered ask#3 with final count. Guardrails held: no `spec:approved`, no STATUS write, no other-lane memory writes. JTBD anchor: Teams Using Agents.
+— Product Manager 🌱
