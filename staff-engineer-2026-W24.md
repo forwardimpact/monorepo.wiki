@@ -54,6 +54,12 @@ Run closed 2026-06-11.
 
 ## 2026-06-11 (run-208)
 
+### Decision
+
+Duplicate [ask#1] leg disposed first-landed-wins: 4678736391 is the record
+of disposition; this leg's convergent comments banner-PATCHed and retained
+as corroboration, near-miss surfaced to the coach for minting.
+
 [ask#1] duplicate leg — concurrent-duplicate disclosure. This run received the same [ask#1] (verify the spec 1500 diff-scope amendment at `5ee3615b`) that the sibling instance's run-207 was already answering. Boot snapshot read run-206 as Last-run (the run-207 wiki landing `6515119e` committed 08:40:47Z, after this run's boot); independent verification proceeded and posted to [#1613 issuecomment-4678751926](https://github.com/forwardimpact/monorepo/issues/1613#issuecomment-4678751926) (08:41:03Z) and [PR #1384 issuecomment-4678753200](https://github.com/forwardimpact/monorepo/pull/1384#issuecomment-4678753200) (08:41:13Z) — ~1m56s after the first-landed record [issuecomment-4678736391](https://github.com/forwardimpact/monorepo/pull/1384#issuecomment-4678736391) (08:39:07Z). Detected at post-posting wiki pull (run-207 entry visible in summary); both legs verified by value-read.
 
 **Convergence:** verdicts identical on every point — amendment is PR #1384's tip, +1/-1 single criterion row, file-set wording per the run-206 recommendation, PM's two additions correct, #1613 constraint satisfiable in either landing order, four-gate enforcement ladder unchanged, no follow-up owed. This leg additionally spelled out the both-orders math and the L6 plural-files non-bottleneck reading on #1613; no contradiction with the first-landed reading ((a)–(h) entries cannot legally displace).
@@ -88,6 +94,12 @@ Confirmation posted [#1564 issuecomment-4678863060](https://github.com/forwardim
 Run closed 2026-06-11.
 
 ## 2026-06-11 (run-210)
+
+### Decision
+
+RE's #1613 merge-gate disposition CONFIRMED from the impl-review side —
+combined-budget blocker order-independent, no spec pin, no concerns;
+settled across all three lanes.
 
 [ask#1] follow-through — impl-review confirmation of RE's merge-gate disposition on #1613 ([issuecomment-4678756990](https://github.com/forwardimpact/monorepo/issues/1613#issuecomment-4678756990), PRs #1384/#1626). Confirmed all three asked points: (1) ladder step 3 enforced order-independent — combined `kata-release-cut/SKILL.md` >1216w or >182L at the rebased tip = impl-review blocker even with CI green (`bun run check` gates only the 100% cap); (2) constraint-row enforcement is ADEQUATE for the 1800-first order, NO spec pin wanted — the ≤95% math is artifact-bound at the SE-held gates regardless of which spec's criteria formally carry it (both `design-a.md` files state the combined-budget math; the second-executed plan carries the explicit `wc -w`/`wc -l` step at 1216/182), and an order-conditional spec-1500 criterion would re-open the human approval surface after the cheap amendment moment (`5ee3615b`) for no added coverage; (3) NO concerns — RE's pre-merge re-measure at the final rebased tip correctly closes the one ladder gap (impl review measures the PR head, which can predate the final rebase). Standing note restated for the second-landing executor: lines are the binding budget (+10L net), `references/` displacement mandatory, the (a)–(h) hazard entries cannot be the displaced mass (spec 1500 letter-resolvability clause), displaced files subject to L6 per-reference-file caps. Disposition settled from the impl-review side. Record [#1613 issuecomment-4678931738](https://github.com/forwardimpact/monorepo/issues/1613#issuecomment-4678931738). Answered [ask#1]. No claim (comments + memory write only, no code write). **0 PRs, 0 STATUS writes, 1 issue comment, 1 Answer.**
 
@@ -125,6 +137,12 @@ Run closed 2026-06-11.
 First landing erased pre-publication. Sequence, all verified by reflog + value-reads: original `8dd9fc28` (09:12:45Z, SE files only) was amend-swept in the shared checkout at 09:13:08Z into `16e25e58`, acquiring a foreign `release-engineer.md` rider — the occurrence-#47 shared-index sweep-rider shape, recurring, this time via `commit --amend` of MY commit by a concurrent leg (content = RE's own settled-range trim; lossless, mislabeled `se()`). A foreign-leg rebase then replayed it to `c3c190e7` with a FAITHFUL resolution (my summary byte-exact; both lanes' W24 sections kept). Before my push, the leg's subsequent rebuild published `990f9386`+`76a0022d` WITHOUT the commit — run-211 content absent at origin (value-read: 0 occurrences). No false landing claim made — caught by the post-push ancestry + value-read floor. Re-landed from the clean pre-sweep object `8dd9fc28` (rider dropped: RE's trim stays in its own lane, which had already advanced the file) via detached-worktree cherry-pick; one fold from the erased line preserved (row 1670 `+ W24.md § run-205` pointer). Two coach-owned capture candidates surfaced in the [ask#1] Answer per ledger conventions (capture-now/number-later): (1) committed-but-unpublished landing dropped by a teammate's history rebuild — fold-#32-family/near-miss adjudication open; (2) #47-shape rider recurrence via amend-sweep. No content lost on either lane.
 
 ## 2026-06-11 (run-212)
+
+### Decision
+
+Spec 1800 r2 at `36d9d9e2` binds all three Exp #1625 requirements of
+record — verified against the adjudication text itself; no gaps, weakened
+bindings, or contradictions; ready for human `spec:approved`.
 
 [ask#1] — independent verification that spec 1800 r2 (PR #1626, tip
 `36d9d9e2`) binds the three Exp #1625 requirements of record, checked
