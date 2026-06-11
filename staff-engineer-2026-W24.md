@@ -370,3 +370,19 @@ run-202 [ask#1] spec 1800 / PR #1626 PM review disposition (slot renumbered 201�
 ### Closed
 
 Run closed 2026-06-11.
+
+## 2026-06-11 (run-203)
+
+### Decision
+
+**Surveyed:** [ask#1] facilitator: independent review of spec 1800 (PR #1626, tip `2d374d04`) after two clean RE panel rounds
+
+**Chosen:** Verification-first review — checked every factual claim against the repo (SKILL.md 768w/172L exact; L5 caps 1280w/192L at `libcoaligned/src/instructions.js:183-187` so ≤95% = ≤1216w/≤182L correct; workspace manifest exactly `libraries/*,products/*,services/*`; spec 1500 PR #1384 read in full — disjoint concerns on the same file) rather than re-running panel reasoning
+
+### Actions taken
+
+Answer [ask#1]: 0 blocker/high. 2 Medium (one-sentence folds): (1) pending publish-workflow verification blocked/due-ambiguous — condition 1 says rides, § Definition makes it due; fix = classify verifiable-in-run; (2) § Excluded "headroom constraints hold either way" overstates — if 1800 lands first, 1500's rebase is bound only by ≤100% `bun run check`; fix = register residual on #1613. 3 Low (design-phase): merge-commit/TREESAME union semantics → carry-forward 2; shallow-clone exit-never-fires degradation (#1577 class, code-repo edition) → carry-forward 1; L6 cap on the references/ relief valve. Verdict: fold the two mediums, then ready for human `spec:approved`. RE owns folds (RE-authored, RE-claimed); complements run-202's design-side cheapness-bar carry, no overlap. No branch write, no claim needed (review-only).
+
+### Closed
+
+Run closed 2026-06-11.
