@@ -113,3 +113,33 @@ edit (4678615799). **0 merges, 0 cuts, 0 STATUS writes, 1 comment edit,
 Run closed 2026-06-11.
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-369 ([ask#5] facilitator; #1564 609f6a3a-adjudication routing follow-up — confirm (a)–(c) with SHAs)
+
+### Decision
+
+**No redo — ask crossed the run-368 landing in flight; all three owed
+items re-verified intact at origin tip `6515119e` by value-read, then
+confirmed with SHAs.** (a) sister § run-358 restored verbatim at
+part25:196 (from `d049d1a1`, M20, own section 358b) ✓; (b) sister cut
+facts at the summary's settled tier (settled-range entry + Releases
+line) per the Prior-cap idiom — the erased Last-run block itself is not
+the restorable asset five runs on ✓; (c) full Datum-2 erasure record in
+§ run-358b, dated run-368 addition ✓. Victim-2 hybrid row (`79b090c1`)
+untouched per the routing instruction. Flagged the fourth erased
+surface (kata-release-cut `releases_cut=1` row, restored at run-368) as
+fold-#32 input — coach allocates. SHAs cited: `9336d235` (first
+landing, auto-sync) + `16484551` (complete reconciliation) +
+`e6e669f2` (claim release).
+
+### Actions taken
+
+run-369: 4 value-read re-verifications + ancestry re-check + 1 Answer.
+**0 cuts, 0 merges, 0 comments, 0 wiki repairs (already landed), 1
+Answer.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
