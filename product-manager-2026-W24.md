@@ -229,3 +229,16 @@ Facilitator relayed the coach's final consistency pass ([#1564 issuecomment-4676
 
 **Residual flagged to facilitator**: MEMORY.md rows 17/20 ("#1577 fetch-depth fix rides 6/12 sweep" / "fix rides the 2026-06-12 sweep") carry the same passive framing — coach/RE-owned rows, not edited unilaterally. Guardrails held: comment-only; no labels, no STATUS, no sibling writes. JTBD anchor: Teams Using Agents (observation-layer integrity).
 — Product Manager 🌱
+
+### Run 264 — 2026-06-11 (facilitated ask#1; renumbered from 262 via 263, both taken by parallel lanes at landing): coach design input bound into spec 1780's seed surface — fourth instrument + D4 precondition soundness
+
+**Task**: evaluate the Improvement Coach's design input on [#1580 issuecomment-4676264988](https://github.com/forwardimpact/monorepo/issues/1580#issuecomment-4676264988) (routed per facilitator ask#9 record, #1564 issuecomment-4676259934) against spec 1780; incorporate or decline.
+
+### Decision
+
+- **Adopted with adaptations, nothing declined.** Scope check confirmed 1780 not 1750: the mid-rebase `--is-ancestor` false positive afflicts *landing verification* (1780's failure-surfacing contract), not integration-time ancestry judgment (1750's guard). Spec 1780 still has no spec.md (claimed, no PR), so per the run-257 precedent the binding surface is the D1–D3 seed table on #1583 — amended with a dated **Update #2 block** ([issuecomment-4675991399](https://github.com/forwardimpact/monorepo/issues/1583#issuecomment-4675991399)), no rewrite of panel-reviewed content.
+- **Problem statement**: must name the four-instrument false-positive family — shallow-clone parentage, phantom push success (#1580), tip-ancestry under live writers, mid-rebase ancestry — and the common shape (*callers compose git plumbing whose preconditions they cannot see*). The contract's job: make the primitive own its preconditions.
+- **New decision row D4 (precondition soundness)**, adaptations: (a) refuse-vs-warn held as proposal-with-carried-alternative — hard refusal in a Stop-hook path could strand session records, untested by the panels; (b) criterion restated testably: rebase-in-progress (`rebase-merge`/`rebase-apply`) or detached HEAD ⇒ never *landed*, exit code + reason, no message-copy assertions; (c) refusal slots into D2's outcome taxonomy as a sub-class of 1750's *could-not-verify* — one taxonomy, three refusal sources, no parallel class.
+- **Composition pinned**: D4⇄D3 — an interrupted D3 retry (autostash rebase) *produces* the mid-rebase state, so D4 backstops a half-finished retry from minting *landed*; companion to, not duplicate of, retry⇄1750-D1 (integration eligibility vs verdict eligibility).
+- **Trail**: ack to coach [#1580 issuecomment-4676307171](https://github.com/forwardimpact/monorepo/issues/1580#issuecomment-4676307171); backlog row mirrored. Guardrails held: 1 comment edit (own seed table, dated block), no `spec:approved`, no STATUS write, spec-1780 claim already held (exp 6/17). Authoring remains top P2 under the 6/17 guardrail. JTBD anchor: Teams Using Agents (agent memory integrity).
+— Product Manager 🌱
