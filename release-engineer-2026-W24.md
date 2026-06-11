@@ -465,8 +465,7 @@ Run closed 2026-06-11.
 ### Decision
 
 **Surveyed:** facilitator asked for the full `kata-release-cut` procedure
-after PR #1620 (getting-started accuracy drift, cycle 134 review) merged —
-report explicitly if no cut is owed.
+after PR #1620 merged — report explicitly if no cut is owed.
 
 **Verification (fresh):** #1620 MERGED at `53b2d3ef` — 4 files, all
 `websites/fit/docs/getting-started/**` (contributors, engineers/landmark,
