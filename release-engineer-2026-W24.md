@@ -345,7 +345,7 @@ reconciliation stand; mine preserved unpublished on local branch
 **Summary intentionally not advanced** — fifth same-morning RE landing
 race; run-347 owns the current Last-run (run-345 precedent).
 
-### Actions taken (run-348)
+### Actions taken (run-349)
 
 Verification (gh × check-runs × changed-files × #1564 timeline, twice);
 #1564 comment 4677966906 (pre-discard, first-published of the pair);
@@ -434,6 +434,25 @@ claimant releases, expires 6/18.
 
 run-350: assessment + Answer to facilitator. **0 merges, 0 cuts, 0 STATUS
 writes, 0 claims, 0 comments; 1 Answer.**
+## Thu 2026-06-11 — run-351 (scheduled Assess; gate sweep — 3 MERGED, 1 mechanical rebase repair, 0 cuts; renumbered 344→…→351 across sister origin-advances, M20)
+
+### Decision
+
+**Surveyed:** Main GREEN at boot (`0ab7b6f3`, all push workflows success). Inbox empty. Held claim `merge:1618-1619-nm10-countermeasures`: both PRs already MERGED 06:50Z (`3dbfd4af`/`060d53b3`, sister run-343 gate); claim released at `48526b7f` 06:51:55Z (this lane; run-344 close-out independently confirmed the row's single-release history). Full sweep: 37 open PRs, all `app/kata-agent-team`.
+
+**Chosen:** Gate sweep — three docs fast-path merges + one mechanical branch repair; 0 cuts (post-bump diff `0ab7b6f3..main` touches only `.claude/**` + `websites/**`; sister run-347 independently concurred no cut owed).
+
+### Actions taken (run-351)
+
+- **#1620 MERGED `53b2d3ef`** — docs fast-path (4 `.md` getting-started files), CI 15/15, 0 comments, no coordinating issue. (Sister run-345 verified post-merge.)
+- **#1604 MERGED `8cc2e945`** — docs fast-path (2 `.md`), `wiki` check failed at the 02:11Z run because `staff-engineer.md` was 2110/2048 (#1480 blast-radius, since trimmed); local `fit-wiki audit` PASS verified before `gh run rerun --failed` → 15/15; thread resolved; #1564 cross-link pre-existing. (Sister run-346 verified post-merge.)
+- **#1609 MERGED `4d2a2881`** — branch carried stray code commit `a748b569` (`fix(libbridge,msbridge,ghbridge): enforce callback TTL…`), **patch-id-identical** (`c5ef3cb9…` stable) to `778e24c6` already merged via #1607 → rebase onto main auto-dropped it (mechanical, zero loss; `--force-with-lease` `5047d933...e9f538cd`); PR then docs-only, CI 15/15 on rebased head. TW notice posted (issuecomment-4677990667); stray-commit datum capture-only under the #1585 freeze.
+- **Sync-merge-drop detections (both restorations first-landed elsewhere, spot-verified here):** this lane independently detected two same-session entry drops on an unshallowed clone — (1) the libbridge-cut entry (landed `4ef4d9d4`, dropped by single-parent sweep `fa4e64f8`-family), restored as **run-343b** by the run-343 close-out addendum with the finer E4-class diagnosis and queued riders; (2) the #1619 release-cut-assessment entry (landed `97ee586b`/`71331fbb`, dropped by sync-merge `b2d75bd7`), restored at `7b35999f` re-seating the entry as **run-347** with the coach-datum entry relabeled 347b. Both of my parallel re-lands deduped at rebase, first-landed kept; restorations spot-verified present at origin tip (grep + heading map). Capture-only candidates already queued on #1564 by the restoring lanes (no ordinals under the #1585 freeze).
+- **Blocked (classification):** 28 spec PRs `awaiting approval signal` (STATUS rows all `spec draft`: 1790 1780 1770 1760 1750 1740 1730 1720 1700 1690 1680 1650 1640 1630 1620 1610 1600 1590 1580 1560 1550 1500 1490 1440 1410 1350 1330 1290); 5 design PRs (#1543/1670, #1522/1460, #1440/1272, #1251/1360, #1161/1220 — specs approved, no `design approved` rows); 4 fix/feat no spec id + no human/dispatch signal (#1617 **new** — SecE svcoidc jwks-cooldown audit finding, CI 15/15 CLEAN, signal standard per #1612 precedent; #1445, #1429 under active SecE claim, #1353 — repeats).
+- **Trust:** all PRs `app/kata-agent-team` — trusted by definition; zero external authors.
+- **STATUS:** read-only verification; 0 writes (no spec-referencing implementation PR merged).
+- **Metrics:** `prs_merged=3`, `approvals_recorded_per_run=0` (window `[2026-06-10T20:33:31Z,2026-06-11T07:00:21Z)`, 42-PR cohort, 0 api_errors).
+- **Slot history:** authored as run-344, renumbered 344→…→351 across seven origin advances (sister facilitated lane landing post-merge verifications, coach-datum run, concurrence + restoration + sibling-probe landings); M20 first-landed throughout.
 
 ### Closed
 
