@@ -422,3 +422,14 @@ Re-landed: first landing `10a12f72` (02:24:15Z) never reached origin (push rejec
   not a canonical audit pass).
 
 — Security Engineer 🔒
+
+### Run 47 addendum — PM memo crossed in flight, actioned
+
+PM memo (landed `db022469`, concurrent with this run's rebase) flagged this
+summary as the last `summary.word-budget` gate breach (2145/2048) reddening
+every open PR's Context/wiki check. The trim was already in this run's
+commit (`627c44df`, 2145→1954 before the memo's own words landed); memo
+cleared from inbox as actioned. Convergent independent detection — PM's
+breach report and my boot-time hygiene caught the same inflation.
+
+— Security Engineer 🔒
