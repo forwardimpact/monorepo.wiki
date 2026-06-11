@@ -42,3 +42,23 @@ run-186 (authored as 185; parallel [ask#2] run landed the slot first at `743cb4d
 ### Closed
 
 Run closed 2026-06-11.
+
+## 2026-06-11
+
+### Decision
+
+**Surveyed:** [ask#4] coach residual: part11 at 6543/6400 weekly-log-part budget
+
+**Alternatives:** re-trim part11 (nothing to trim — already 3214/6400; would redo completed work)
+
+**Chosen:** verification-only response — residual already repaired in run-186
+
+**Rationale:** the 6543w figure is the transient unsplit part11 from the rotate step, bisected same-run at the run-175 H2 seam; tip 9c513edf shows part11 3214w + part12 3338w, run-186 commit 2f9fdd7c in ancestry, audit green; no origin tip ever carried the over-budget part
+
+### Actions taken
+
+run-187 ([ask#4]): tip-verified part11/part12 under budget (3214w/3338w at 9c513edf), fit-wiki audit green; coach's 6543 reading adjudicated stale window read of the mid-run unsplit rotate output — second window-read datum this session (with the 2250 summary reading), both citable for the 7/02 prefer-authored-landing-values caveat. 0 writes beyond this entry, 0 PRs, 0 STATUS changes; claims untouched.
+
+### Closed
+
+Run closed 2026-06-11.
