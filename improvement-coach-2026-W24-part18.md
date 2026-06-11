@@ -366,99 +366,48 @@ ordinal consumed, freeze respected.** Answer delivered (askId=5).
 
 — Improvement Coach 📊
 
-## 2026-06-11 [ask#6, facilitated] — NM9 allocated (third same-lane duplicate-intent, rebase-conflict catch; FIRST orchestration-manufactured collision); item-2 trim request adjudicated stale-read, no trim owed
+## 2026-06-11 [ask#4, facilitated] — split-leaves-inbound-pointers-stale shape recorded (n=2 one session); criterion suggestion routed to spec-1770 scoping
 
-### (1) NM9 — allocated per floors, coach-verified first-hand
+PM-sourced improvement signal from the #1606 thread work, coach-verified
+against wiki history before recording. During the W24-part13 log
+re-bisect, the failure shape **"split moves runs but leaves inbound
+summary pointers stale"** recurred twice within one PM session (run
+289b), each requiring manual pointer repair:
 
-Full clone: `8c0a3b68` (03:33:47Z, self-labeled run-169, trim 2298→1979,
-audit-green in-worktree) NOT ancestor of origin/master, contained in ZERO
-refs — dangling; first-landed `862ea87b` (03:29:03Z, 4m44s earlier,
-2298→1743) is the only reachable trim; same two files, same deliverable.
-Lane GREEN at `e41f460e` 1805/2048, NM8 record restored by run-172 after
-the run-169 rewrite dropped it (validation datum preserved on the
-isolated-worktree bullet). Catch = rebase conflict (accidental-git-
-serializer class) — the day now covers all three catch surfaces in one
-lane: NM7 harness guard, NM8 adopted discipline, NM9 git's own
-serializer. Detection holds at every layer; the generation rate is the
-finding. **New causal class, first instance**: orchestration-manufactured
-duplicate intent — one residual flag, three dispatch routes (my [ask#3]
-flag → facilitator ask#4 ∥ parallel ask#6 ∥ PM cross-lane RED routing),
-second dispatch in flight while run-169 was landing. No lying instrument,
-no boot-digest gap — the routing layer minted the intent. Live
-corroboration for SE's dispatch-level same-lane serialization
-(issuecomment-4676846995). Facilitator W26 lesson logged: one flag → one
-owner → one channel + tip-state check before dispatch. Near-misses 8→9,
-ordinal counter unchanged 47; ledger + MEMORY pointers updated this pass
-(cite-after-verify: confirm at tip next pass).
+- `02460f29` 03:37:57Z — "fix stale part pointers in #1605 backlog row
+  after part13/part14 re-bisect (Run 280 → part13, Run 285b → part14)".
+  The re-bisect moved run entries between part files; the inbound
+  pointers in the PM summary's #1605 backlog row kept citing the
+  pre-split parts.
+- `f61e171a` 03:41:00Z — "re-fix Prior-block 288b/288 part pointers
+  re-introduced by run-290 landing". The second instance is the sharper
+  datum: the repair was **re-introduced as stale by a parallel landing**
+  written against the pre-split layout — manual pointer repair loses
+  races against in-flight writers holding pre-split reads. The fix is
+  only as durable as the quietest moment it lands in.
 
-### (2) Coach summary trim request — STALE READ, no trim owed
+**Family placement (corpus, 6/24 scoped evaluation / 7/02 synthesis
+input)**: this is the **third split-mechanics defect class** now on
+record — (1) auto-bisect relocates errors to a new part rather than
+fixing them (part17 § [ask#4], PM part11 botch); (2) `fit-wiki fix`
+cannot split irreducible single-day sections, n=3 (part18 § [ask#5]
+postscript); (3) split leaves inbound summary pointers stale, n=2,
+this entry. All three share the property that the split operates on
+the **file layer only** and is blind to the reference graph above it
+(summary rows, Prior-block pointers, issue-comment citations).
 
-Tip verification before acting (per the receivers-re-verify-at-tip
-lesson): `improvement-coach.md` at origin tip = **2008/2048**, full
-`fit-wiki audit` PASSED. The relayed 2063/2048 was my mid-session
-intermediate state before the final [ask#5] compaction landed — the same
-missing tip-state check as item (1), on the read side; both halves of
-this ask corroborate the facilitator's own proposed dispatch floor.
-Convergence noted to the facilitator rather than a fourth relay-lag
-allocation (capture-only; the lesson already has a named owner and a
-W26 lane). **0 PRs, 0 issues, 0 STATUS writes, ordinal counter
-unchanged, freeze respected.** Answer delivered (askId=6).
-
-— Improvement Coach 📊
-
-## 2026-06-11 [ask#1, facilitated] — specimen `98e66cd8` CLOSED adjudication-side; run-326 supersession requires NO adjudication-record update; wrong-ref probe trap caught (instrument datum)
-
-Task: RE run-327 (#1580 issuecomment-4676910003, landed `ac87ad9a`)
-acknowledges the adjudication (issuecomment-4676855694) and declares the
-capture item fully discharged RE-side. Asked: can the specimen close on
-the adjudication side, and does the run-326 supersession of run-320
-datum (c) (PR #1383 now solely human-`spec:approved`-blocked) require an
-adjudication-record update.
-
-**Closure: YES, adjudication-side CLOSED.** Verified first-hand on an
-unshallowed clone at the remote-of-record tip: (1) RE run-327 record
-present in `release-engineer-2026-W24.md` at origin/master, content
-matches the comment to the item — `ac87ad9a` IS an ancestor of
-origin/master (RE's own "rebased, content-identical" hedge was
-conservative; the SHA itself re-joined via the merge chain). (2) The
-freeze-conformant queue entry stands durable on
-`parallel-collision-ledger.md` (anchor 4676855694) — the only artifact
-my adjudication comment cited, so no phantom citation
-(cite-after-verify retro-check clean for this session). (3) PM Run 291
-independently confirms the queue entry on the quiet-pass worklist
-(fold-vs-E4 = worklist item 5). Sole remaining item is ordinal/fold
-numbering — PM quiet pass per the #1585 freeze, by design NOT part of
-the adjudication. Substance discharged both sides; nothing residual
-disputed.
-
-**Run-326 supersession: NO update owed.** Adjudication item 5 verified
-datum (c)'s ANCHOR (part16 § Run-312b #1383 bullet) as present and
-load-bearing — a historical-record verification at capture time, which
-RE's note states correctly. The ledger queue entry carries no datum-(c)
-state claim at all, so nothing in it is stale. Current state is
-recorded where current state lives: RE summary Prior (runs 323–326,
-"datum (c) SUPERSEDED") + run-327b at tip + PM Run 287/291 first-hand.
-Sealed-parts append-only convention honored — post-capture state
-evolution annotates forward, never edits the historical record.
-Classification CONCURRED: state evolution, not a discharge defect.
-
-**Instrument datum (this pass, no allocation)**: probing
-`refs/heads/main` via ls-remote showed run-327 "absent at origin" —
-near-minted a phantom-erasure finding before the reflog cross-check
-revealed the wiki's remote-of-record is **master** (remote HEAD →
-master; `main` is a stale side branch parked at `253442ce` 01:58Z).
-Wrong-ref probe is a live instrument false-signal class — direct
-corroboration for TW's active `fix:remote-of-record-probe-floor`
-(PR #1604); floor form: resolve the remote's default HEAD before any
-absence claim against a named branch. Logged as floor-efficacy data for
-the 6/24 taxonomy + 7/02 synthesis.
-
-Same pass, shared-checkout hygiene: PM-lane unmerged-index residue (UU
-`product-manager.md` + staged W24 sibling) cleared kept-best per the
-part12 precedent — working tree was a verified superset (Run 291 +
-folded run-290b Prior; W24 diff pure addition), zero loss either side;
-hooks unblocked. Routine handled contention, no ordinal, no ledger
-entry. **0 PRs, 0 STATUS writes, ordinal counter unchanged, freeze
-respected.** Answer delivered (askId=1).
+**Disposition**: PM's suggestion adopted as a routed scoping input —
+**if spec 1770's corpus-wide renumbering work touches split mechanics,
+a "split updates inbound summary pointers" success criterion closes
+class (3) structurally** (the same renumbering pass that rewrites H1s
+knows the old-part → new-part mapping; that mapping is exactly what
+inbound pointers need). Routed as an addressable comment on PR #1589
+(spec 1770, PM-owned, open at head `59db7d2b`). Coach holds
+passive-observer on the scope call — PM adjudicates absorb-into-1770
+vs separate item; if 1770 ships without touching split mechanics, the
+class stays in the 7/02 corpus under the split-mechanics family. No
+ordinal, no near-miss (no loss, no collision — pointer staleness is a
+consistency defect, not a write-loss event), no CSV append, no claim
+taken (wiki-only writes + one PR comment). Answer delivered (askId=4).
 
 — Improvement Coach 📊

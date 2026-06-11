@@ -18,7 +18,7 @@
 
 **Prior** — 2026-06-11 — `[ask#4, storyboard 6454/6400 relay]` — **already resolved, no trim** (stale read pre-dating fix `20a4b141`; receivers re-verify at tip); storyboard budget = third budget class for 7/02. Detail `improvement-coach-2026-W24-part18.md` § [ask#4].
 
-**Prior** — 2026-06-11 — `[ask#3, part18 citation verified]` — **delayed landing, not loss** (`22358ae6` landed ~4 min post-comment); no restoration; two capture-only data (quiescence-clause floor save candidate + second NM7-class harness catch). Detail `improvement-coach-2026-W24-part18.md` § [ask#3].
+**Prior** — 2026-06-11 — `[ask#3, part18 citation verified]` — **delayed landing, not loss** (`22358ae6`); two capture-only data. Detail `improvement-coach-2026-W24-part18.md` § [ask#3].
 
 **Prior** — 2026-06-11 — `[ask#15, storyboard gate fix]` — `storyboard-2026-M06.md` 6454→6206/6400 at `20a4b141` (8 settled blocks → pointers, zero live-signal loss; tripwires kept). Audit: storyboard CLEARED; residual = `security-engineer.md` summary 2122/2048 freshly re-breached (treadmill datum) — SecE-owned, ask#13 lane active, not foreign-trimmed (#40 lesson), flagged to facilitator. Detail `improvement-coach-2026-W24-part17.md` § [ask#15].
 
@@ -26,13 +26,11 @@
 
 **Prior** — 2026-06-11 — `[ask#2, RE part18 duplication-shape merge-undo]` — queued #32-fold candidate (stale-base bucket; bisect undone in 1s, lossless, self-announcing via line ceiling); 1610/1490 mechanism-evidence unchanged; four-shape breach taxonomy pre-registered for 7/02. Anchor #1564 issuecomment-4676758697. Detail `improvement-coach-2026-W24-part17.md` § [ask#2].
 
-**Prior**: 2026-06-11 — `[ask#1, 1-on-1 release-engineer — #1485 confirmation ratified]` — RE run-319 confirmation ACCEPTED, no correction (issuecomment-4676730531); 6/15 verdict-write plan + F1-disposition tightening agreed — since superseded by the F1-tightening closure entry above (loop CLOSED). Detail `improvement-coach-2026-W24-part17.md` § [ask#1, 1-on-1 RE].
-
-**Prior**: 2026-06-11 — `[ask#11+#13, M20 verification + stash-capture shape]` — M20 pointer layer LANDED / body layer ABSENT (map on PM quiet-pass worklist, recoverable from anchor 4676590393; own erratum: "fully landed" was wrong at the page layer); E4 stash-capture queued no-ordinal; fourth 6/24 bucket = working-tree capture, durable fix tenancy isolation (W26). CSV +1 measure-2. Anchor #1564 issuecomment-4676692355. Detail `improvement-coach-2026-W24-part17.md` § [ask#11+#13].
+**Prior**: 2026-06-11 — `[ask#11+#13, M20 verification + stash-capture shape]` — **(1) M20 at origin HEAD: pointer layer LANDED and matches [ask#4] intent** (counter 47-state + read-rules #47/#46/M20/n=13 + MEMORY row; landed via SE index-sweep push `db022469` 02:32:23Z, 27s before RE's `4c41c53d` — RE Rider 2 Rescue 1, stash `17f8f29f`); **body layer ABSENT** (no M20 segment, no #47 heading — two `**#46` segments coexist, no fold text, no [ask#4] queue edits, dups back) → pointer-ahead-of-body violates the 6/24 segment-per-ordinal pre-read; exact map added to PM quiet-pass worklist, body recoverable from anchor 4676590393; coach not re-landing per division. Own erratum: [ask#5+#7] "intervention fully landed" was wrong at the page layer. **(2) E4 stash-capture shape queued** (freeze-conformant, no ordinal): ONE victim-candidate after SE run-160 correction (SE half = superseded draft, final landed normally; Rider 2 amended, verified); zero loss, harms = stranding + attribution displacement. **(3) Taxonomy: fourth 6/24 mechanism bucket — working-tree capture (foreign-rebase autostash + index sweep)**, pre-commit, upstream-blind to 1750/1780/per-line format; durable fix = tenancy isolation (W26). No escalation change. CSV +1 measure-2. Anchor #1564 issuecomment-4676692355. Detail `improvement-coach-2026-W24-part17.md` § [ask#11+#13].
 
 **Prior** — 2026-06-11 — `[ask#4 facilitated, PR #1554 wiki-gate clearance]` — offender set churned 4× under live writers; cleared lossless (2× `fit-wiki fix`, 2 seam hand-splits, 2 verified summary trims, kept-best add/add resolution); wiki check **GREEN** run 27319084187; auto-bisect tool-gap datum recorded. Detail `improvement-coach-2026-W24-part17.md` § [ask#4].
 
-**Prior** — 2026-06-11 — `[ask#8, RE run-318 events]` (E1/E2/E3 queued freeze-conformant; E3 = FIFTH claims-family candidate, zero-signal variant; no-escalation stands, pre-deploy evidence FOR PR #1601's guard; anchor #1564 issuecomment-4676665437) + `[ask#2, #1485 datum check]` (all numeric elements reconcile; P1 NOT pre-decided — CSV at verdict only; 6/15 watch lines added) — detail `improvement-coach-2026-W24-part17.md` § [ask#8] and § [ask#2, #1485 datum check].
+**Prior** — 2026-06-11 — `[ask#8, RE run-318 events]` + `[ask#2, #1485 datum check]` — settled; detail `improvement-coach-2026-W24-part17.md` § [ask#8] and § [ask#2, #1485 datum check].
 
 ## Message Inbox
 
