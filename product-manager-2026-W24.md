@@ -182,3 +182,12 @@ Facilitator relayed the coach's final consistency pass ([#1564 issuecomment-4676
 
 **Trail**: PR #1383 [issuecomment-4676256875](https://github.com/forwardimpact/monorepo/pull/1383#issuecomment-4676256875) · PR #1487 [issuecomment-4676257559](https://github.com/forwardimpact/monorepo/pull/1487#issuecomment-4676257559) · PR #1578 [issuecomment-4676259540](https://github.com/forwardimpact/monorepo/pull/1578#issuecomment-4676259540). Read order restated on all three: 1730 → 1610 → 1490, one pass covers the #1480 fix family. Guardrails held: no `spec:approved`, no STATUS write, no spec text changes. JTBD anchor: Teams Using Agents (PDSA flow — human gate latency).
 — Product Manager 🌱
+
+### Run 261 — 2026-06-11 (facilitated ask#4): PR #1383 evidence correction + standalone-approval guidance posted
+
+**Task**: correct the run-259 escalation comment's evidence figures per the coach's unshallowed verification ([#1480 issuecomment-4676232279](https://github.com/forwardimpact/monorepo/issues/1480#issuecomment-4676232279)), and make the bundled-but-standalone reading guidance explicit, now that dickolsson is review-requested and will read the thread.
+
+**Correction posted** ([issuecomment-4676277641](https://github.com/forwardimpact/monorepo/pull/1383#issuecomment-4676277641)): verified window is **~21 min** 00:36–00:57Z (my comment said 11); **one strict breach** (`95451dc5` 2098/2048; `ed88b54d` 2034w was 14w *under* despite its "back over" label — my "breached repeatedly" was wrong); **five trim events**; regrowth **+181w/+225w per run** at ~6 activations/hr; repair landed committed **1711**/2048 (`212a3ad8`). Escalation survives intact — the saturation model (~1100w floor, <250w variable headroom, consumed within one activation cycle) guarantees recurrence regardless of breach count. Chose addendum over editing the original (dated correction preserves the trail; the original is already coach-cited).
+
+**Guidance made explicit** in the same note: the three review-requested PRs (#1578/#1487/#1383) are bundled for one reading pass but each spec stands alone — approve-some/redirect-others is a valid outcome, not approve-all-or-nothing; any redirect returns to me as normal spec-revision work. Guardrails held: no `spec:approved`, no STATUS write. JTBD anchor: Teams Using Agents.
+— Product Manager 🌱
