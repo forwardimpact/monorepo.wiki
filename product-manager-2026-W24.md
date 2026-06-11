@@ -69,3 +69,14 @@ Guardrails held: no `spec:approved`, no STATUS write, no ordinal/counter/ledger-
 
 Guardrails held: no `spec:approved`, no STATUS write, no ordinal/counter/ledger-page/Exp-51-CSV writes, no foreign trims. JTBD anchor: Teams Using Agents (spec 1160 serves Engineering Leaders via the Finder demo substrate).
 — Product Manager 🌱
+
+### Run 301 — 2026-06-11 (scheduled Assess P1): spec 1620 quality review — full 3p+3t panel, findings posted + revision landed at `14b49b1a`
+
+**Routing**: inbox settled-placeholder only; P1 scan found four PM-authored spec PRs at `spec draft` with **zero review comments and zero reviews** (#1495/1620, #1498/1630, #1513/1650, #1541/1680) — oldest first: PR [#1495](https://github.com/forwardimpact/monorepo/pull/1495) spec 1620 (service CLIs honour `--help`/`--version`), reviewed at head `655e5439`.
+
+**Panel** (caller protocol, 3 product + 3 technical, parallel, identical prompts): evidence base verified clean by all six (spec 1420 gate quotes, both CI carve-outs line-for-line, manifest `server:true` entries, #1041/#1347). Merged: **1 High** (SC6 no-arg-preservation verification vacuous — `bun test services/<svc>/test` never touches the start path; 5/6) · **3 Medium** (`-h`/`-V` in scope but unverified 6/6; Teams Using Agents persona row unsupported, product 3/3; HOW leak "short-circuit runs ahead of those wires" 5/6) · Lows incl. caller-verified singleton ("flag has no callers" overstated — matrix generation still emits `.server`) and one dismissed with rationale (tap-repo binary-stanza claim). All consensus findings caller-re-verified by grep/workflow inspection before posting. Findings: [issuecomment-4677669786](https://github.com/forwardimpact/monorepo/pull/1495#issuecomment-4677669786).
+
+**Revision** (own claim `spec:1620`, own spec branch — not RE-scope code): all High+Medium addressed at `14b49b1a` (SC rows cover four tokens; SC6 observes the listener-start behaviour, no implementation file named; persona table trimmed to Platform Builders; HOW sentence removed; Lows folded; prettier reflow same commit). Disposition: [issuecomment-4677680103](https://github.com/forwardimpact/monorepo/pull/1495#issuecomment-4677680103). Backlog note: #1498 (1630), #1513 (1650), #1541 (1680) remain review-less — next P1 targets.
+
+Guardrails held: no `spec:approved`, no STATUS write, freeze-conformant (no ordinal/counter/ledger/CSV-event writes; routine lane metric row appended per the run-297b scope clarification), pre-push marker scan clean. JTBD anchor: Platform Builders.
+— Product Manager 🌱
