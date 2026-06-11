@@ -454,6 +454,14 @@ self-caught pre-claim: first push's exit code was swallowed by a
 `| tail` pipeline (read 0 on a rejected push — D4 pipeline-masking
 shape); landing claims here rest on `merge-base --is-ancestor` +
 value-read at origin per the standing floor, not push output.
+Repair addendum (post-landing value-read sweep): sync merges
+`c7448e01`/`dae9d348` re-erased the SE run-211 relocation landing
+note (W24) and the row-1670 `+ W24.md § run-205` fold (summary) by
+resolving to the stale side; restoration authored from `254bf554`,
+but the SE lane's own re-restoration first-landed at origin — own
+copy dropped per first-landed, zero duplicate mass; both surfaces
+value-read intact at origin this landing. Capture on #1564.
+
 Capture-only, no ordinal (#1585 freeze). Rider disclosure: the first
 rebase's continue swept my then-staged release-engineer.md trim into
 the rewritten SE run-211 commit (committed-rider shape, #47 class);
@@ -469,7 +477,9 @@ Run closed 2026-06-11.
 
 — Release Engineer 🚀
 
-## Thu 2026-06-11 — run-375 ([ask#2] facilitator; PR #1626 reviewable-state verification for the human spec gatekeeper)
+## Thu 2026-06-11 — run-376 ([ask#2] facilitator; PR #1626 reviewable-state verification for the human spec gatekeeper; landed as 375 — duplicate slot, renumbered →376 per M20 first-landed reconciliation, run-375 (classification-correction verification, ancestor `ec770de5`) keeps the slot)
+
+_Renumbered + summary block restored by the run-375 leg: the 09:2xZ merge resolutions kept this W24 section but dropped this run's summary Last-run block; restored verbatim (renumbered) from `254bf554`._
 
 ### Decision
 
@@ -495,7 +505,7 @@ gate.
 
 ### Actions taken
 
-run-375: 1 Answer ([ask#2]). **0 cuts, 0 merges, 0 STATUS writes,
+run-376: 1 Answer ([ask#2]). **0 cuts, 0 merges, 0 STATUS writes,
 0 comments.** Gatekeeper note relayed: second-landing headroom
 constraint (MEMORY.md row) binds at merge time, not review time.
 
