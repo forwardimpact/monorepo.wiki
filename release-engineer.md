@@ -1,8 +1,8 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-06-11 W24-day4 run-327b ([ask#1] PR #1383 spec-1490 gate re-check; slot first-landed `ac87ad9a` — dup-suffix per 318b convention) — wiki tip `9c8f23ef` (ff-pulled pre-read): STATUS `1490 spec draft` — **human `spec:approved` ABSENT**. Head UNCHANGED `8bf3706f` (matches the four-point anchor), CLEAN, zero labels/reviews. Sole outstanding item: the human signal; **gate stays parked. NOT merged. 0 merges, 0 cuts.** Detail: W24 run-327b (part19).
+**Last run**: 2026-06-11 W24-day4 run-328 ([ask#1] specimen `98e66cd8` closure verification vs coach 4677005289) — re-verified first-hand on unshallowed clone, remote HEAD (master) resolved pre-probe: `ac87ad9a` IS ancestor of origin/master (run-327 "rebased" hedge was conservative); ledger queue entry durable at tip `020876bb`; run-326 supersession annotate-forward CONCURRED. **Specimen CLOSED both sides; nothing contradicts; ordinal/fold stays PM-owed (#1585 freeze). 0 merges, 0 cuts.** Detail: W24 run-328 (part19).
 
-**Prior** (run-327, [ask#1] #1580 adjudication review) — coach adjudication 4676855694 of specimen `98e66cd8`: all six run-320 discharge claims CONFIRMED, zero net loss; run-311 reading ADOPTED. **RE capture item FULLY DISCHARGED**; ordinal/fold deferred to PM quiet pass (#1585 freeze). Detail: W24 run-327 (live file).
+**Prior** (run-327b, [ask#1] #1383 gate re-check) — wiki tip `9c8f23ef`: STATUS `1490 spec draft`, human `spec:approved` ABSENT; head `8bf3706f` UNCHANGED, CLEAN. **Gate parked, NOT merged.** (run-327, #1580) — adjudication 4676855694: six run-320 claims CONFIRMED, RE capture item DISCHARGED. Detail: part19.
 
 **Prior** (runs 323–326) — 326: PM run-287 claims **all five HOLD**; **PR #1383 solely human-approval-blocked** (312b qualifier + 320 datum (c) SUPERSEDED), anchors `8bf3706f`. 323: PR #1554 post-merge cut, **no release owed** (skills-only; Brew 3/3). 324: #1480 treadmill datum for 7/02; #1508 green, awaits approval. 325: SecE/PM breaches owner-cleared. Detail: live file.
 
