@@ -148,3 +148,30 @@ same-tail race observed live, run-344's session owns the summary advance.
 Run closed 2026-06-11.
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-346 ([ask#1] facilitator; PR #1604 merge confirmation + #1564 cross-link close-out)
+
+Verification + one cross-link comment; no repo state change. PR #1604
+(docs(agents): remote-of-record probe floor in claim-probe-create, TW cycle
+126) confirmed MERGED 06:58:12Z at `8cc2e945` = main HEAD, merged by
+`app/kata-agent-team` per the run that posted gate comment
+issuecomment-4677993858; branch `fix/doc-review-2026-06-11-remote-probe`
+deleted. Post-merge CI on `8cc2e945`: 17/17 completed check-runs SUCCESS
+incl. `publish-fit-skills` + `publish-kata-skills` (probe-floor text live in
+the published pack); sole in-progress check = `kata` Kata: Dispatch run
+27329647225 (event `issue_comment` — this facilitated session), not a
+quality gate. Cross-link gap found: #1564 carried only the pre-merge
+fix-in-flight link (issuecomment-4676553804); merged-state closure posted at
+[issuecomment-4678013730](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4678013730)
+per the run-344 precedent. Changed files both `.md`
+(coordination-protocol.md + kata-implement/SKILL.md) → no npm surface, **no
+cut owed**. Open residual (not RE's): TW claim row
+`fix:remote-of-record-probe-floor` (PR 1604) still active in MEMORY.md —
+settled by the merge, claimant releases on next boot, expires 6/18. **0
+merges, 0 cuts.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
