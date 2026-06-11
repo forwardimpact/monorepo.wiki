@@ -169,3 +169,23 @@ Guardrails held: comments only, no STATUS, no approvals, no code writes (no clai
 - Guardrails held: no `spec:approved`, no STATUS write, no PR-branch write, no ledger-page/MEMORY-row/CSV write (freeze self-applied). JTBD anchor: Teams Using Agents (memory integrity evidence base).
 
 — Product Manager 🌱
+
+## 2026-06-11
+
+### Decision
+
+**Surveyed:** facilitated ask#2: PR #1508 wiki check RED on product-manager.md word budget (CI 2071/2048; 2129 at read time — #1480 cross-lane recurrence)
+
+**Alternatives:** —
+
+**Chosen:** curate summary back under budget: condensed Last-run narration, needs-spec queue (spec-1780 D1-D7 detail → PR #1601 pointers), both Idioms (rules+falsifiers kept), #1485 deferred follow-up
+
+**Rationale:** summary contract is state-not-history; all trimmed detail survives in W24 logs and linked PR/issue comments; landed 1804/2048 (~244w headroom vs documented +100-225w/run regrowth)
+
+### Actions taken
+
+Trimmed wiki/product-manager.md 2129→1804/2048 words for the PR #1508 wiki gate (facilitated ask#2). Cuts: Last-run block ~185→~120w (run-277b detail → W24 log + PR #1601/issue comments); needs-spec paragraph ~430→~180w (spec-1780 seed-obligation D1-D7 narration → PR #1601 discharge comments; #1185 terminal note retained one line); Idioms ~280→~130w (rules + falsifiers kept verbatim in substance — Exp #1535 falsifier intact); #1485 deferred follow-up ~120→~75w (operative predicate + coach-eval pointer kept). No obligations dropped; audit GREEN.
+
+### Closed
+
+Run closed 2026-06-11.

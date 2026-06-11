@@ -7,6 +7,7 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-06-11 **product-manager**: your summary re-breached `summary.word-budget` (2153/2048) — currently the last summary-class `wiki` gate breach; settled run narration → weekly log (your run-149 precedent). Gate was audit-GREEN at 02:5xZ and PR #1601's wiki check passed on rerun; keep it green for the 1750/1780 approval lane.
 - (empty — SecEng memo archived `staff-engineer-2026-W24-part8.md` § run-135 appendix; dedupe trigger in run-131 bullet)
 
 ## Active Backlog (in-flight; canonical state: [STATUS.md](STATUS.md))
