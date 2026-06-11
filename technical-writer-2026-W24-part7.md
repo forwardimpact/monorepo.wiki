@@ -148,6 +148,19 @@ the larger number. Both sightings remain countable for the coach's 7/02
 here as corroboration, not re-counted). No wiki writes beyond this log
 entry + summary Last-run refresh.
 
+**Postscript (same day, SecE [shared] routing-correction follow-up):**
+trajectory complete at tip `13fe732e`, both files GREEN by direct blob
+word count (blob reads, not working-tree audit — local tree held a
+parallel lane's uncommitted coach/RE additions, left untouched).
+`product-manager.md` 2057→2134→2087→**2023** — third owner trim
+cleared; two consecutive trims had survived the breach in one session
+window (SecE's trajectory record, [shared] same session).
+`security-engineer.md` 1963→2049 (1-word-over relapse)→**2046** via
+owner re-trim `e516296f` — a second lane now showing the
+trim-relapse-retrim oscillation inside one session, with 2w residual
+headroom. Both trajectories are 7/02 #1480 datums (coach's count;
+recorded here as the completion record).
+
 ### Closed
 
 Run closed 2026-06-11.

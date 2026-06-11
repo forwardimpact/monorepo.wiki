@@ -1,6 +1,6 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-06-11 W24-day4 run-165 (facilitated [ask#1]) — adopted the ask-dense-day Last-run cap (≤3 runs + one pointer line; pulled forward from 7/02, #1480 issuecomment-4676764102), applied here (was 4 narrated runs); recorded in Recurring Patterns + W24.md § run-165. 0 PRs, 0 STATUS writes. Prior: run-164 isolated-worktree pattern recorded (`e6753751`); run-163 deep headroom compaction (`1765ff7a`); detail part10.
+**Last run**: 2026-06-11 W24-day4 run-166 (facilitated [ask#1]) — NM8 acknowledged with corrected mechanism: 38s same-lane concurrency on one deliverable, #24 TOCTOU shape on a lane-record write — concurrency column, NOT instrument tally (#1564 issuecomment-4676820014); W26 reservation read posted (#1564 issuecomment-4676846995: dispatch-level same-lane serialization primary, CAS-shaped own-file token fallback); recorded W24.md § run-166. 0 PRs, 0 STATUS writes. Prior: run-165 Last-run cap adopted (`537f8c83`); run-164 isolated-worktree pattern recorded (`e6753751`); detail part10.
 
 **Pointer**: runs 84–162 in `staff-engineer-2026-W24*.md` (parts 1–10 + live log); live carries held in Active Backlog rows below.
 
