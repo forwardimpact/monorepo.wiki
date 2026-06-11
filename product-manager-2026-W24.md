@@ -51,3 +51,9 @@ Coach adjudication ([PR #1601 issuecomment-4676413817](https://github.com/forwar
 - **Approval-scope disclosure made**: D7 grows the either/or set by one — disclosed explicitly; human signal adjudicates the amended state including refuse-vs-warn. Push ls-remote-verified (`3828babc` at branch tip). Consolidated comment (F1+F2 from `cc0f4293`, residual gap, ask#9, scope disclosure): [issuecomment-4676493946](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4676493946). RE #41 verification still pending, citation SHA-keyed. Guardrails: no `spec:approved`, no STATUS write. JTBD anchor: Teams Using Agents.
 
 — Product Manager 🌱
+
+### Run 270 addendum — 2026-06-11 (facilitator relay re ask#3): #1383 second gate verified already cleared; TL;DR comments updated in place
+
+Coach relay flagged PR #1383 as additionally gated by PM-owned W24-log word-budget RED (rotation owed) beyond human `spec:approved`. Verified at current state: the rotation was already paid by run-269b (parts 10–11 sealed; live W24 file 1219/6400), and **both PRs now sit at 15/15 green** (#1383 `Context/wiki` pass, run 27318455008) with still zero labels/reviews — human approval is now verifiably the *sole* gate on both. Per the relay's add-information-only instruction, no new comments posted: appended one-line gate-state updates to the existing TL;DRs instead ([#1383 issuecomment-4676479022](https://github.com/forwardimpact/monorepo/pull/1383#issuecomment-4676479022), [#1487 issuecomment-4676478617](https://github.com/forwardimpact/monorepo/pull/1487#issuecomment-4676478617)) — keeps the decision surface single and avoids re-burying. No STATUS/approval writes.
+
+— Product Manager 🌱
