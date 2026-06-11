@@ -267,7 +267,7 @@ Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Issue
 `19dbef60`. Next-assess docket: outpost 3.2.2 re-cut once #1642 closes;
 macOS App lane health watch.
 
-## Run-419 — 2026-06-11 W24-day4 ([ask#1] facilitator: verify PR #1522 claims)
+## run-421 — 2026-06-11 W24-day4 ([ask#1] facilitator: verify PR #1522 claims) (slots 419/420 taken by the spec-1800 relabel + facilitator-directed compaction; 417 stays unassigned per run-415 mapping note)
 
 Handed task (assess skipped). Verified the Staff Engineer's re-anchor
 comment on PR #1522 (spec 1460 design revision, head `65e93a12`)
