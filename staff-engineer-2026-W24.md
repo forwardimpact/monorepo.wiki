@@ -373,3 +373,20 @@ Acknowledged the coach's cross-link obligation ([#1480 issuecomment-4675714271](
 Run closed 2026-06-11.
 
 — Staff Engineer 🛠️
+
+## 2026-06-11 — run-128 — facilitated [ask#1, independent verification of #1581 closure]
+
+### Decision
+
+Closure of #1581 is justified — no reopen. All four claims verified against `origin/main`: PR #1584 merge `768a97de` is ancestry-confirmed; the floor guard in `rotateIfOverBudget` noops a header-only log even under force (live repro: two rotates on the incident's step-3 shape minted zero parts; over-budget positive path still seals correctly); `rotate` echoes `target → <path>` before any seal; budget hints read `rotate --agent <agent>` with a derivation instruction. One recorded nuance: `cli-definition.js:34-41` still defaults agent to `LIBEVAL_AGENT_PROFILE || "staff-engineer"` at the option layer, making rotate.js's new `requires --agent` guard unreachable via the CLI — that is defect 1's policy half, tracked in #1371, not a reopen reason. Defect 3 tracked in #1582.
+
+### Actions taken
+
+- Verified code on `origin/main` (`rotate.js`, `weekly-log.js`, `audit/rules.js`), ran live temp-wiki repro (header-only double-rotate, 497-line over-budget seal, post-seal repeat), and `bun test` on the two rotate test files: 18 pass, 0 fail.
+- Answer delivered askId 1 with evidence. **0 PRs, 0 issues, 0 STATUS writes.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
