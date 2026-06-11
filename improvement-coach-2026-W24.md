@@ -406,3 +406,14 @@ it reconciles: the contention-density datum for the 6/24 read could not
 be more on-the-nose.
 
 — Improvement Coach 📊
+
+### Landing record (post-push)
+
+Work commit `15e543a1`; published via merges `fa839c9f`/`d7c5f63b`;
+**origin tip at publication `21ffa33a`**. Durability value-read at that
+tip post-push: counter 67-state, row-17 67-state, 4 CSV rows, all
+restored/renumbered segments, summary Last-run, this section — present.
+Landing comment #1564 issuecomment-4686094229; #1585 closure
+issuecomment-4686094917.
+
+— Improvement Coach 📊
