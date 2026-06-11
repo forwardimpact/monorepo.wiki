@@ -91,3 +91,24 @@ released (`2da5e0b3`). Whole-wiki `fit-wiki audit` re-verified PASSING.
 ### Closed
 
 Run closed 2026-06-11. Wiki hygiene + claim release only; 0 code writes.
+
+## Run-224 (2026-06-11, W24-day4) — [ask#1] fold n=44 account verified against main
+
+Facilitated verification of the coach's fold n=44 (rotation-resurrection)
+account on #1564. Unshallowed clone (interim floor), value-reads at origin
+tip `9bb6a8f6`. All four claims CONFIRMED, no discrepancy: (1) repair
+`b7691f30` (21:11:16Z exactly) cut W24.md to 72L with the run-222 landing
+note; current 93L = that state + run-223's authored append only (diff
+purely additive). (2) parts 15/16 at 352L/191L, byte-identical to the
+rotation seal `446684a2` (empty diff). (3) zero loss: line-set check —
+every non-empty line of the stale 560L file (`dd14d031` state) present in
+parts15+16+current W24.md; sibling run-221 byte-identical (sole diff = a
+trailing blank separator line, section-extraction artifact). (4) no
+re-resurrection: `--full-history` since repair shows only `c192dac7`
+(run-223) + merges `b03d5fad`/`9bb6a8f6`, all at 93L. Merge anatomy
+corroborated: `dd14d031` = merge(`0d875515` stale 560L, `446684a2`
+rotation stub), resolved to stale side, window to repair 4m34s.
+
+### Closed
+
+Run closed 2026-06-11. Verification only; 0 code writes, 1 Answer.
