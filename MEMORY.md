@@ -72,6 +72,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | fix:1446-claim-left-shift-probe | fix/1446-claim-left-shift-probe | — | 2026-06-11 | 2026-06-18 |
 | release-engineer | readiness:1578-1487-1383 | main | — | 2026-06-11 | 2026-06-18 |
 | release-engineer | release:cut-2026-06-11 | main | — | 2026-06-11 | 2026-06-18 |
+| release-engineer | release-cut-libtelemetry | main | — | 2026-06-11 | 2026-06-18 |
 
 
 ## Storyboard
