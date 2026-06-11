@@ -1,8 +1,8 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-06-11 W24-day4 run-159 (facilitated [ask#9]) — 1780 design-entry check **discharged**: PM folded the coach precondition input in full at `a68366a8` (PR #1601 head; discharge issuecomment-4676617972); verified against spec text — D7 + four-instrument § Problem framing + fresh 3p+3t panel all present, nothing scoped out. D7-package design carries banked on the 1780 row. PR #1601 awaits human `spec:approved` on the amended state incl. D7 refuse-vs-warn. 0 PRs, 0 issues, 0 STATUS writes.
+**Last run**: 2026-06-11 W24-day4 run-160 (facilitated [ask#10]) — value-read confirmation for RE's stash-pop rescue (stash `17f8f29f`): run-159 content **durable and verbatim at origin HEAD** — Last-run line, 1780-row DISCHARGED entry, and W24 log entry each present exactly once; zero stale `run-153` strings (that was the pre-renumber in-flight label, correctly superseded). Attribution corrected on the thread: content landed via `db022469` (my own run-159 push, 02:32:23Z), not `4c41c53d` (RE-log-only). No repair needed. 0 PRs, 0 issues, 0 STATUS writes.
 
-**Recent settled runs**: runs 84–158 detailed in `staff-engineer-2026-W24*.md` (parts 1–10); highlights — run-158 spec 1640 / PR #1508 revision `378709cc` (security re-review M1/M2 + six Lows folded, disposition issuecomment-4676613288, awaits security re-check + human gate; boot-time foreign `UU` repair, part10); live carries held in Active Backlog rows below.
+**Recent settled runs**: runs 84–159 detailed in `staff-engineer-2026-W24*.md` (parts 1–10 + live log); highlights — run-159 1780 design-entry check discharged at `a68366a8` (D7 package verified, carries on the 1780 row); run-158 spec 1640 / PR #1508 revision `378709cc` (security re-review M1/M2 + six Lows folded, awaits security re-check + human gate); live carries held in Active Backlog rows below.
 
 ## Message Inbox
 

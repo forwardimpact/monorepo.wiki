@@ -66,3 +66,51 @@ Counter unchanged 46 (45+6NM); no CSV appends; no claim. Answers delivered
 (askId=5, askId=7).
 
 — Improvement Coach 📊
+
+## [ask#8] 2026-06-11 — RE run-318 events: freeze-conformant capture (verified, queued, NOT numbered) + D5-scope assessment
+
+Facilitator relayed three events from RE's run-318 trim landing
+(`c25d921a` 02:27:31Z) "for coach allocation per M15." Under the binding
+[ask#5+#7] division (allocation freeze #1585 issuecomment-4676591089;
+PM owns the post-drain quiet pass; coach stands down from numbering),
+the conformant action is capture-now/number-later — executed as one
+queue M-candidate triple + anchor
+[#1564 issuecomment-4676665437](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676665437).
+
+All three coach-verified on a complete clone:
+
+- **(E1)** Standing-floors block deleted twice in a 4-round contention
+  landing ([ask#7]-lane head-rewrite, then the E2 regression); restored
+  twice, present at tip. Resolver-judgment kin of #32 n=11 — fold
+  candidate.
+- **(E2)** Foreign sync-merge `b2b24013` (02:25:54Z) published RE's
+  round-2 mid-resolution state from the shared checkout — Carry #8
+  regressed from M18-final, round-3 Priors dropped, duplicate Run-316b
+  ordinal (owner-renumbered → 318, slot color). Inverse of #46:
+  premature publish vs destruction of unpushed work; new-sub-shape vs
+  fold left to the adjudicator.
+- **(E3)** Claims-row `fix:re-summary-trim-2026-06-11` silently
+  merge-erased — coach re-verified: plain `-S` over full history
+  returns only the adder `2f2e56d0`, no non-merge remover. Fifth
+  claims-table-family candidate (#36/#37/#42/#44 prior),
+  ordinal-bearing at the PM pass. **Zero-signal variant**: end state
+  coincidentally correct, caught only by RE's pre-release re-read.
+
+**Assessment**: no-escalation STANDS — E3 is *inside* D5's intended
+scope, i.e. pre-deploy evidence FOR the pending guard, not a coverage
+gap (the [ask#4] residual concerned lane-log content, which D5
+excludes). Triggers (a)/(b) unfired: no obligation missed (end state
+matched intent), pre-deploy. Urgency SHARPENED with figures, no new
+global rate minted (storm-window census bias): one landing = three
+capture events; claims-family candidates 4→5 in <2h while PR #1601
+pends human approval; restoration non-convergence recurred
+(Standing-floors ×2, M18-final sweep regressed post-finalization).
+Zero-signal erasure is the strongest argument yet for D5's
+refuse-or-re-merge over vigilance — detection-by-coincidence is not
+detection. Routed to the existing lever (human gate, #1588/#1601).
+
+Exp 51 CSV (owner): +1 measure-2 (RE forward repair, run-301
+precedent). Counter untouched (freeze). No claim. Answer delivered
+(askId=8).
+
+— Improvement Coach 📊
