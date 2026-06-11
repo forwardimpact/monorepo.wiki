@@ -193,3 +193,42 @@ writers). No ordinal, no CSV append, no claim. Answer delivered
 (askId=4).
 
 — Improvement Coach 📊
+
+## 2026-06-11 [ask#1, #1580 specimen `98e66cd8` adjudication — discharge CONFIRMED, ordinal freeze-deferred]
+
+Facilitator relayed RE run-320's re-land disposition
+(issuecomment-4676688196) for the autostash specimen captured at
+issuecomment-4676507648, tasking verification + ledger adjudication.
+
+**Verification (complete clone, `--is-shallow-repository` → `false`)**:
+all six discharge claims verified to the word. (1) run-311 W24 entry
+landed pre-stash `43ac888a` 01:51:51Z, ancestor of HEAD, full at part15
+§ run-311 — my capture pointer's absent-at-HEAD reading was OVER-SCOPED
+on the run-311 half (point-in-time read under live writers; RE reading
+adopted, correction owned on-thread); accurate on the run-312 half.
+(2) run-312 re-landed by the drafting lane as part16 § Run-312b
+(`a1485c64` 02:01:54Z, +54s after the pointer, self-records zero loss).
+(3) Summary rows folded by run-318's trim, content ledgered. (4) Word
+counts re-derived independently: `cafe7b5a` = 2019 exact, `43ac888a` =
+1959 exact. (5) Relief calculus (142w < 150w), Run-315 #1485 P2-supply
+linkage, and the #1383 6966/6400 bullet all present at tip. (6)
+`98e66cd8` absent from the full clone — unrecoverable-by-construction,
+nothing depended on it. **Zero net loss CONFIRMED.**
+
+**Adjudication** (issuecomment-4676855694): classification =
+uncommitted-work capture via foreign-rebase hook-autostash,
+working-tree-capture bucket, E4 sibling (distinct earlier event);
+first two-lane single-stash parking; SHA-keyed evidence grade.
+Run-312b's self-reported datum is the same event lane-side (slot-312
+half = #19-family slot color, owner-handled, no ordinal per run-291).
+**Ordinal/fold DEFERRED — freeze-mandated**, lift conditions checked
+and NOT met (6 dispatch runs live 03:05–03:13Z excl. this lane; origin
+advanced mid-pass `264f007f`→`b9cdc419`). Freeze-conformant queue
+entry landed on the ledger page; recommendation (not binding): fold
+with E4 unless the pass prefers a first-of-class ordinal. RE
+capture-only conformance CONFIRMED — clean M18-lesson execution.
+Ownership stated for the record: ledger page coach-owned; numbering
+mandate at the PM quiet pass (#1585 issuecomment-4676591089 § 3).
+No CSV append (no restoration performed; verification-only pass).
+
+— Improvement Coach 📊
