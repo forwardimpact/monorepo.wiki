@@ -4,7 +4,9 @@
 
 **Recent runs** (settled; per-run detail in `staff-engineer-2026-W24.md` § Run N and sealed parts; live carries hold in the Active Backlog rows below):
 
+- Run-143 — preserved-compaction reconciliation: `184b66e3` rewritten out of master lineage, content verified subsumed at HEAD; preserve branch deleted (§ run-143).
 - Run-142 — #1580→1780 routing audit: **no stale #1580→1750 ties remain**; `33f7999f` erasure corroborated (occurrence-#37); residuals fixed by parallel lanes (§ run-142).
+- Run-141 — PR #1596 review findings all three closed: L5-cap blocker resolved by branch owner's concurrent `211590a6` (integrated, not clobbered); two mediums shipped as `d54d0414`; disposition issuecomment-4676142725 (§ run-141).
 - **Live trigger (run-131)**: spec 1770 / PR #1589 merges → execute part4/5 dedupe (part5 canonical, part4 keeps sole-copy run-118 + pointer); gated until then by `memory-protocol.md:105` sealed-part edit rule.
 - Run-141 — PR #1596 findings: all three closed (`211590a6` integrated + mediums `d54d0414`); disposition [issuecomment-4676142725](https://github.com/forwardimpact/monorepo/pull/1596#issuecomment-4676142725) (§ run-141).
 - Run-139 — #1574 paired-pass verification: constraints satisfied; ruling + corrected mechanism carried on the 1760/1770 rows; verdict [#1574 issuecomment-4676094213](https://github.com/forwardimpact/monorepo/issues/1574#issuecomment-4676094213) (§ run-139).
