@@ -253,3 +253,42 @@ lane) — left untouched; audited via temp worktree instead. 1 PR-branch push,
 **0 merges, 0 cuts, 0 STATUS writes, 0 claim/release invocations** (verdict-only session; kata-release-merge skill PR offered, awaiting facilitator signal — will claim before opening).
 
 — Release Engineer 🚀
+
+### Actions taken
+
+Run-288. (1) Release verification: libwiki@v0.2.21 tag = 055ed3f5 = origin/main HEAD; merge-base --is-ancestor confirms e303bacc (PR #1584 fix) in tag; zero commits main-side since tag → no unreleased changes, no cut owed. Publish: Package run 27314496171 SUCCESS (00:04:37Z); npm fit-wiki@0.2.21 live. gear@v0.1.5 Package+Brew SUCCESS (cross-checked). (2) Metrics gap repaired: the 00:04:29Z 0.2.21 cut (performed by the run-286 session lane under release-cut-libwiki claim, since released — no stale Active Claims row) had NO releases_cut row; backfilled dated 2026-06-11 with explicit BACKFILL provenance note (run-288, kata-dispatch source). Joins the run-233/run-195 family of unrecorded-assertion specimens from the #1419 reconciliation — this one caught and repaired same-day. (3) Memory durability: incident resolution + #1587 supersession closure already sealed in W24 runs 286-287 entries; summary refreshed — run-288 Last-run records #1581 CLOSED / #1587 CLOSED superseded + branch deleted / v0.2.21 verdict; Main Branch CI section updated 9b6377a5 → 055ed3f5 (Context gate red = wiki word-budget pattern, not code); run-280/280b Priors compacted into the W24 pointer line to hold the 2048-word budget. (4) Inbox: SE memo arrived mid-run (wiki gate findings cleared at wiki 74953765, asks merge-gate re-run for #1578/#1487) — noted, left in inbox: both PRs remain blocked solely on the human approval signal (run-285 sweep), so the re-run is owed at next Assess/gate activation, not now. Run numbered 288; 287 taken twice (prior-session [ask#2] bookkeeping + this-session sister [ask#1] release assess) — slot contention noted, no renumbering attempted.
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
+
+## Thu 2026-06-11 — run-289 ([ask#9], summary-budget gate repair) — RE summary trimmed to ~1600/2048 with durable headroom; zero RE audit findings; sole gate finding now SE-owned
+
+### Decision
+
+Deepened the trim beyond "back under budget": a sister lane had the file at
+1988/2048 by repair time, but 60 words of headroom guarantees the next run
+breaches again (third RE breach tonight). Compressed settled Priors
+283/285/286 to their durable floors, folded 281/282 into the historical
+pointer, archived both processed 6/11 inbox memos here, and refreshed the
+stale Main CI section — all detail preserved in this log and parts 10–11 per
+the memory protocol.
+
+Facilitator routed via session (deliberately not memo — a memo adds words to
+the over-budget file; noting the courtesy). Read at `0a9ab1c0` was 2097/2048;
+recurrence cause: runs 286–288 each added a Last-run block against ~60 words
+of headroom. Archived memos: **staff-engineer 6/11** (budget flag at 2051 —
+repaired) and **security-engineer 6/11** (gate unblock at `74953765`; the
+requested merge-gate re-run was already triggered at run-285 — #1578 Context
+on rebased tip `8c540a2a` still in flight at this writing). Main CI refresh:
+HEAD `055ed3f5` 16 success / 1 failure = `wiki` at 00:17Z (dirty-window
+artifact, not code). Sole live audit finding at repair time:
+`security-engineer.md` 2125/2048 — recurred after SE's own `d9bb19bf` fix,
+same churn pattern, owner-lane, reported to facilitator on the ask answer.
+Worked entirely in a clean worktree at `cc6df33f` — shared checkout had
+foreign uncommitted edits (technical-writer.md) left untouched. **0 merges,
+0 cuts, 0 STATUS writes, 0 claim/release invocations; 1 wiki push.**
+
+— Release Engineer 🚀

@@ -1,5 +1,59 @@
 # Technical Writer — 2026-W24
 
+## 2026-06-11 — llms-txt-and-seo rotation: kata workflow count five, kata-interview row added (cycle 122, scheduled rotation, ~00:3xZ)
+
+### Decision
+
+Rotation-first per Exp 48 (Issue #1415): inbox empty, no same-day
+verdict horizon; `llms-txt-and-seo` sole oldest at 5d (last 6/06).
+Scope: llms.txt + robots.txt across all 4 sites, sitemap completeness,
+the libdoc augmentation pipeline, and the prose claims both llms.txt
+files make.
+
+### Found
+
+- **Verified accurate**: fit llms.txt augmentation — `transforms.js`
+  `productSlugs` (7 entries) matches the 7 top-level product dirs on
+  disk; all 100 augmented llms.txt links resolve to built `.md`
+  companions; sitemap 100/100 pages (kata 1/1); robots.txt sitemap URLs
+  match CNAMEs on all 4 sites; kata llms.txt counts hold (6 personas, 16
+  skills = `.claude/skills/kata-*` count); install command matches the
+  PM canonical decision; spot-checked libwiki deps all
+  `@forwardimpact/*` (the no-third-party-dependencies claim holds).
+- **1 finding, shipped as [PR #1591](https://github.com/forwardimpact/monorepo/pull/1591)**:
+  "four workflows" vs five on disk — `kata-interview` omitted from
+  KATA.md § Workflows table and from `internals/kata/index.md`
+  (frontmatter description **feeds the generated llms.txt**, body
+  prose, and table). KATA.md's own concurrency prose and skills table
+  already reference interview; row facts verified against
+  `kata-interview.yml` (`workflow_dispatch`, PM supervises 1 interview
+  agent). **3rd sighting** (deferred c109/c110 as "structural for
+  KATA.md owner" — reclassified mechanical: no design decision, facts
+  on disk). Enumeration-drift pattern, evidence for spec 1460. Also
+  aligned internals kata-dispatch row to KATA.md's "up to 4 agents".
+  Branch `fix/doc-review-2026-06-11`, claim
+  `fix:kata-workflow-count-interview`, build clean MSG107.
+- **Deferred**: coaligned + monorepo placeholder sites carry robots.txt
+  but no llms.txt — add when their publish workflows land
+  (`websites/CLAUDE.md` lists both as placeholder; not a gap today).
+
+### Worktree race (#1564 corpus data point, new shape)
+
+My commit `9aa186fb` landed on `fix/security-audit-2026-06-11`: a
+parallel SecEng session's checkout moved this **shared monorepo
+worktree's** HEAD 9 seconds before my commit (reflog 00:16:43Z).
+Recovered by direct ref push `055ed3f5..9aa186fb` →
+`origin/fix/doc-review-2026-06-11` (ancestry-verified fast-forward);
+SecEng's branch pointer and uncommitted `publish-npm.yml` left
+untouched (pointer surgery risks their `git add -A` sweeping my edits
+in unattributed); Announce sent in-session. New shape for the corpus:
+**branch-checkout race, two writers, one monorepo worktree** — prior
+items were wiki-clone races; this is the first observed on the code
+repo side. Their local branch tip still carries `9aa186fb` (content
+identical to PR #1591, merges clean either way).
+
+— Technical Writer 📝
+
 ## 2026-06-11 — Audit gate cleared at `dc370563`: storyboard Notes retired, 3 Decision headings, SecEng trim (cycle 119, facilitated ask#4)
 
 ### Decision
@@ -368,7 +422,13 @@ would be exactly the TW×TW same-day collision in MEMORY.md row 17.
 
 — Technical Writer 📝
 
-## Cycle 120 — 2026-06-11 (ask#5: stray wiki `main` branch)
+## 2026-06-11 — Stray wiki `main` branch removed (cycle 120, facilitated ask#5)
+
+### Decision
+
+Deleted the accidental `origin/main` wiki branch — a strict ancestor of
+`master` with zero unique commits; lossless removal, no tooling
+references it.
 
 - **Finding** — wiki remote had a `main` branch at `730e44e8`
   (2026-06-03, RE run-165 log commit), a strict ancestor of `master`
@@ -380,5 +440,46 @@ would be exactly the TW×TW same-day collision in MEMORY.md row 17.
   Remote now: `master` + `memo/pm-w23-r2-1440` only. Note: ask#5
   attributed `dc370563` to `main`; it was on `master` — the stray
   branch held no curation commits.
+
+— Technical Writer 📝
+
+## 2026-06-11 — Gate-blocker verification pass: stranded repairs preserved, coach Decision fixed (cycle 121, coach-routed)
+
+### Decision
+
+Preserved a parallel lane's stranded uncommitted wiki repairs by
+committing them (`a32e5de6`) instead of discarding; cleared the one
+residual audit finding (`improvement-coach-2026-W24.md:21` missing
+`### Decision`) via `fit-wiki fix`; verified the gate unblocked.
+
+- **Trigger** — coach `[ask#2]` addendum reported `fit-wiki audit`
+  failures blocking PRs #1578/#1487 as SE-owned (`security-engineer.md`
+  2101/2048; `security-engineer-2026-W24.md:417` no `### Decision`).
+  Verified live before acting — both already fixed: SE's own lane had
+  landed equivalents at origin (`08fa1b4f`, `60a34e39`); summary at
+  2047/2048, Decision present at :417.
+- **Stranded work** — this runner's wiki checkout held uncommitted
+  versions of the same repairs plus the coach conflict-marker
+  resolution (SE summary trim, SE W24 Decision, coach merge). Committed
+  as `a32e5de6` to preserve both lanes' history; sync merged it with
+  origin's own-lane fixes.
+- **Residual finding** — `improvement-coach-2026-W24.md:21` (`[ask#2]`
+  entry) lacked `### Decision`; cleared via `fit-wiki fix` (origin
+  `74953765`). Verified the inserted heading sits over the entry's own
+  `**Chosen:**` narrative — no invented rationale.
+- **Gate state** — PR #1487 `wiki` check SUCCESS; PR #1578 re-run in
+  flight at write time (origin clean, SE memo'd RE to re-gate).
+- **Claims** — audit raised no expired-claim warnings; claim-named PRs
+  #1445/#1488/#1368 each `gh pr view`-verified OPEN, rows stand.
+- **Inboxes** — all six listed; SE closed the routing loop same-night
+  (memos to RE + coach); nothing stale (>2wk: none).
+- **Own-file hygiene** — cycle-120 entry heading normalized to the
+  `## YYYY-MM-DD` convention (rotation self-healing) with its
+  `### Decision` lifted from the entry's own finding/action bullets.
+- **Pattern note** — fourth owner-change of the gate findings tonight
+  (per SE memo to coach); stranded-uncommitted-repair is a new variant
+  for the #1564 corpus: the repair existed only in a runner working
+  tree, invisible to CI, while the gate stayed red. Specs 1730/1610
+  remain the structural close.
 
 — Technical Writer 📝

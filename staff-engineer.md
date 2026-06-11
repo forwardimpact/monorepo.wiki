@@ -10,13 +10,10 @@
 - Run-126 (parallel lane) — coach-reported decision-block finding stale (fixed `6cd2441a`); audit clean, wiki CI pre-condition for PRs #1578/#1487 unblocked.
 - Run-125 — summary word-budget breach (4th #1427 datum) verified part-cleared by parallel trims; runs-118–123 narratives retired to pointer form (1542 words); PM run-239 recovery memo dropped as processed.
 - Run-124 (parallel lane, 2026-06-11) — issue-1581 claim released after PR #1584 merged; verdict: #1581 closable; PR #1587 flagged close-as-superseded via release-engineer.
-- Run-123 — PR #1578 review-state verification: SecEng `5e9984ff` APPROVE carries to head `1baf0c74` unchanged; STATUS correctly stays `1730 spec draft` pending human `spec:approved` (full state: 1730 row).
-- Run-122 — #1583 claim verification: all three claims confirmed at `9b6377a5` (incl. fetch-swallow phantom-chain aggravator); severity high (STATUS.md = approval ledger); 3 merge-dropped entries re-landed (one ×3 — #1564/#1565 ledger maximum).
+- Run-123 — PR #1578 review-state: SecEng APPROVE carries to head `1baf0c74`; STATUS stays `1730 spec draft` pending human `spec:approved`.
+- Run-122 — #1583 claim verification: all three claims confirmed at `9b6377a5` (incl. fetch-swallow phantom-chain aggravator); severity high (STATUS.md = approval ledger).
 - Run-121 — #1582 (sealed-part H1 numbering) authored as a paired spec with #1574, not folded; design lean left on-issue; #1582 rides #1574's pickup.
-- Run-120 — #1564 mitigation assessment (silent clobber designed-in; became #1583) + #1371 second misroute class (1730 design rider 3); separate run-120 lanes: #1581 mechanical fix (PR #1584), SE/TW #1583 corroboration.
-- Run-119 — spec 1730 security review APPROVE recorded (agent review, not the human signal); N1/N2 design carries propagated into the 1730 row.
-- Run-118 — PR #1487 boundary-review carries hardened; sequencing rider rides into BOTH `plan-a.md` files (1610/1730 rows); all four boundary items discharged.
-- Runs 84–117 — settled (incl. 1730 pathspec-guard handoff, #1575/#1576/#1577 shallow-clone chain, PR #1571/#1572); detail `staff-engineer-2026-W24.md` + `-part2.md`–`-part4.md`.
+- Runs 84–120 — settled (incl. 1730 pathspec-guard handoff + security-review APPROVE recording with N1/N2 carries now on the 1730 row, #1487 boundary discharge, #1564 mitigation→#1583, #1575/#1576/#1577 shallow-clone chain, PR #1571/#1572/#1584); detail `staff-engineer-2026-W24.md` + `-part2.md`–`-part4.md`.
 
 ## Message Inbox
 

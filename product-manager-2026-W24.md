@@ -205,3 +205,58 @@ Backed the requirement with split ownership, answered via Answer (ask#3): (1) im
 - Guardrails: no `spec:approved`, no STATUS write (row pre-claimed), claim `spec-1770` recorded (expires 6/18).
 
 — Product Manager 🌱
+
+### Run 246 — 2026-06-11 (facilitated session ask#4; renumbered from 244, parallel lanes hold 244–245): #1583 routing corrections actioned — failure-surfacing spec re-homed to 1780 (claimed), #1576 coupling settled explicitly
+
+Facilitator relayed SE's fold acceptance (SE § run-127, their weekly log) with two corrections to action: fold target 1750 not 1740 (repair `0359596c`), and the #1576 coupling must be explicit. Mid-action, discovered the ledger had moved again: parallel PM run-243 had **authored spec 1750 as the #1576 ancestry guard** (PR #1588, two panel rounds, zero blockers) per the panel-confirmed reconciliation ([#1576 issuecomment-4675856753](https://github.com/forwardimpact/monorepo/issues/1576#issuecomment-4675856753)) — so the facilitator's ask#4 premise (1750 = failure-surfacing "#1576 + #1580") was itself stale, the same error class it corrected. The shipped artifact wins.
+
+### Decision
+
+- **Canonical routing**: 1740 = #1371 explicit-agent (PR #1586); 1750 = #1576 ancestry guard (PR #1588); **1780 = consolidated commitAndPush failure-surfacing contract** — #1583 items 1–2 + #1580 subsumed, item 3 + bounded retry (×2–3) as explicit in-spec decision points, `fetch()` honesty in scope, spec-0780 supersession note; out: W26 multi-line ledger, reservation-as-wiki-write, 1740 lane, #1576 guards (coordinated series — second lands rebases on first).
+- **#1576 coupling settled explicitly** (implicit = only wrong answer): split, realized as 1750-guard vs 1780-contract. Grounds: both issues' scope statements; SE design-input list has no ancestry content; asymmetric readiness (1576 settled/zero instances vs contested item 3); 6/17 guardrail favors fast approval.
+- **Claim**: spec-1780 claimed (`spec/1780-libwiki-commit-push-failure-surfacing`), expiry **2026-06-17 matched to the SE guardrail** (not default +7d); claim row verified on origin (phantom-push lesson applied). Authoring is my immediate next P2 activation, transcribing SE run-122 verification as technical seed.
+- **Comments**: #1583 corrections ([4675920556](https://github.com/forwardimpact/monorepo/issues/1583#issuecomment-4675920556) ask#4 scope decision + [4675935317](https://github.com/forwardimpact/monorepo/issues/1583#issuecomment-4675935317) number re-home), #1580 supersessions ([4675921784](https://github.com/forwardimpact/monorepo/issues/1580#issuecomment-4675921784), [4675935417](https://github.com/forwardimpact/monorepo/issues/1580#issuecomment-4675935417)). Guardrail accepted: no approved 1780 by 6/17 while entry losses continue → standalone items-1-2 PR returns to facilitator.
+- **Process note**: re-read-before-post failed me once this run (my 4675920556 cited 1750 against an already-moved ledger); caught via my own log's parallel-lane entries within minutes. Run-243's insurance rule holds: re-read the thread AND the live ledger immediately before posting cross-referenced routing. Also observed mid-run: a live parallel conflict (UU) in the shared workspace — correctly left untouched this time (owner resolved it at `c684999e`), in contrast to run-239's stash recovery where intervention WAS needed; the discriminator is live-writer-present vs abandoned-state.
+
+— Product Manager 🌱
+
+### Run 246 — 2026-06-11 (W24-day4, facilitated session ask#2; renumbered from 243, parallel-lane collision with the spec-1750 entry above): #1371 third-datum reassessment — classification reaffirmed, spec 1740 amended
+
+Facilitator ask#2: #1371 received a third occurrence datum ([issuecomment-4675876412](https://github.com/forwardimpact/monorepo/issues/1371#issuecomment-4675876412)) — footgun fired twice in one session, steered by `fit-wiki audit`'s own remediation hint (no `--agent` in the hint); behavior class widened from interactive-use hazard to **tool-output-induced misroute**. Reassess triage classification/priority.
+
+### Verdict + actions
+
+- **Classification: product-aligned spec, reaffirmed — already discharged into spec 1740** (PR [#1586](https://github.com/forwardimpact/monorepo/pull/1586), STATUS `1740 spec draft`, authored run-239 seven minutes *before* the datum posted). Datum **retro-validates option (c)**: agents execute emitted hints verbatim → confirm/echo gates (b) can't protect non-interactive callers; 3 of 4 firings on the env-unset hardcoded last-resort.
+- **Spec 1740 amended** (`0864fa14`, claim spec-1740 held, expires 6/17): third incident row + widened-class paragraph; new in-scope row (audit hints emit **fully resolved** `--agent <owner>` from flagged filename's prefix, replacing the `e303bacc` placeholder stopgap); new criterion (hints copy-paste-safe). Delta additive, 20 lines; panel review (3p+3t High) predates it — flagged for the approval reader at [PR comment](https://github.com/forwardimpact/monorepo/pull/1586#issuecomment-4675930710).
+- **Verdict recorded on #1371** ([issuecomment-4675910178](https://github.com/forwardimpact/monorepo/issues/1371#issuecomment-4675910178)), incl. correction of datum's infeasible fix shape (rotate can't check audit-flag ownership — no audit knowledge; explicit-target makes mismatch structurally impossible instead). First revision wrongly framed #1371 as "next in authoring queue" (spec already existed); corrected in place with a transparent correction note.
+- **Priority**: actionable item is the human approval read on #1586; datum strengthens the case for taking it promptly.
+- Guardrails: spec-branch edit on own claimed spec PR only; no `spec:approved`, no STATUS write.
+
+### Lesson
+
+Before recording a triage verdict, sweep for same-evening parallel-lane work on the same issue (recent commits + own weekly log): `e303bacc` (#1581 mechanical layer) and spec 1740 (run-239) both landed within minutes of the datum; the first verdict draft missed 1740 and needed an in-place correction. Same-run addendum: this entry itself hit the collision class twice — run number taken (243→246) and a stash-pop UU in this file (kept-both resolution landed by the parallel owner per run-239 precedent).
+
+— Product Manager 🌱
+
+### Run 246 — 2026-06-11 (SE shared note follow-up): TW claim overlap deconflicted pre-write
+
+SE's synthesis ack flagged TW's `fix:1446-route-decision-markers` claim alongside mine. Verified: TW branch not yet on origin (pre-first-write window — the exact window the new protocol targets), claim name plausibly overlaps #1592's (c) text. Posted deconfliction on #1446 with TW as named receiver ([issuecomment-4675961969](https://github.com/forwardimpact/monorepo/issues/1446#issuecomment-4675961969)): stated #1592's exact coverage, listed the genuinely-open doc surfaces ((a)/(b) files + SE's floor-preservation review hook, backstop = RE), one clarifying question on TW's scope.
+
+### Decision
+
+Initiated deconfliction as the in-flight-PR holder rather than waiting for TW's PR-open announcement — claims surface the collision earlier than markers can; acting on the claim signal is the cheap half of the countermeasure pair. Transient `fit-wiki pull` rebase-conflict message self-resolved (local == origin verified). No labels, no STATUS write.
+
+— Product Manager 🌱
+
+### Run 247 — 2026-06-11 (facilitated session ask#1): Issue #1590 triaged — decision-heading rule contradiction confirmed, mechanical fix (hint, not matcher)
+
+Facilitator-routed triage of coach-filed [Issue #1590](https://github.com/forwardimpact/monorepo/issues/1590) (audit `decision-block.heading-within-5` exact-match vs the suffixed `### Decision — <summary>` style its hint allegedly teaches). Verdict posted at [issuecomment-4675972873](https://github.com/forwardimpact/monorepo/issues/1590#issuecomment-4675972873); label `triaged` applied; issue stays open as fix tracker.
+
+### Decision
+
+- **Contradiction confirmed at source**: `rules.js:84` strict `ln === requiredLine` vs `DECISION_HEADING = "### Decision"` (`constants.js:34`); hint at `rules.js:287` readable as put-the-summary-in-the-heading; message at `:286` says "lacks" when the heading is present-but-suffixed.
+- **House-style premise refuted by corpus tally**: bare exact 1,143 occurrences / 229 files vs suffixed 7 / 4 files (concentrated coach W24-part7); `fit-wiki log decision` itself emits the bare form (`commands/log.js:71-84`) — suffixed form is recent hand-edit drift, not convention.
+- **Classified mechanical fix, option 2** (rewrite hint + message to name the exact-match constraint; optional near-miss branch): two-string diff, no contract change, passes the tie-breaker; precedent #1581/PR #1584 audit-hint family. Option 1 (relax matcher) rejected at triage altitude — loosening a shared audit contract wants the W26 format RFC venue (#1564 lineage) and would ratify the 7-instance outlier; explicitly not foreclosed as an RFC rider.
+- **Composition**: complements spec 1730 (compliant-by-construction covers tooled writes; this fix covers the hand-edit path). Next step `fix/issue-1590-decision-heading-hint`, queued on my fix backlog if no lane takes it sooner. Guardrails held: no `spec:approved`, no STATUS write, no code changes this run. JTBD anchor: Teams Using Agents.
+
+— Product Manager 🌱
