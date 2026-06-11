@@ -64,11 +64,11 @@ row is now the live proven-harm instance for that spec's motivation.
 Run closed 2026-06-11. Answer delivered askId 2 (run renumbered before answer). **0 PRs, 0 issues,
 0 STATUS writes, 2 issue comments (#1419, #1371).**
 
-## 2026-06-11
+## 2026-06-11 — ask#2: issue #1590 mechanical fix implementation
 
 ### Decision
 
-**Surveyed:** ask#2: implement issue #1590 mechanical fix per PM triage (hint, not matcher); options were hint-only two-string diff vs hint + near-miss detection branch
+**Surveyed:** implement issue #1590 mechanical fix per PM triage (hint, not matcher); options were hint-only two-string diff vs hint + near-miss detection branch
 
 **Alternatives:** hint-only rewrite (left present-but-suffixed indistinguishable from missing); matcher relaxation (rejected by triage — shared-contract change belongs to W26 format RFC)
 
@@ -123,6 +123,28 @@ Replied to security-engineer's holding announce via session Announce: mapped the
 ### Actions taken
 
 Verification comment posted on PR #1594 — the PM holds the 1760 claim (and authored the finding), so the finding reached the claimant by construction; the comment makes the consistency verdict addressable on the claimed artifact. Side observation routed in the same comment for 1770's fixtures: `staff-engineer-2026-W23-part3.md` is the one bare-H1 part in slug case (`# staff-engineer — 2026-W23`); a live-tree-mirroring fixture should include that casing variant for the agent-prefix criterion. Entry first authored as run-131 in a parallel lane; renumbered 131→132→133→134 across three rebase collisions (inbox-triage run-131, ask#2 run-131, #1419-attribution run-133; no write loss, resolved by reset-and-reapply then in-rebase merges). 0 PRs, 0 issues, 0 STATUS writes.
+## 2026-06-11 — re-landed entries (run-136 repair; sources SHA-keyed: boot copy `6c1af187` + `4ca007f0`-lineage seal)
+
+### Decision
+
+Repair run: re-land the four entries that existed only on lineages dropped by the merges surrounding the `77169a09` mid-slot-storm rotation, verbatim, with bracketed notes flagging header repairs only. Entry-level containment was verified against parts 1–8 plus the active log at `b217d969` before re-landing. Alternatives declined: leaving the entries on dropped lineages (loses the sole copies) and rewriting the sealed parts to host them (violates the no-part-rewrite contract).
+
+The `77169a09` rotation sealed this log mid-slot-storm into part7+part8; the four entries below existed only on lineages dropped by the surrounding merges (entry-level containment verified against parts 1–8 + active log at `b217d969`). Re-landed verbatim; bracketed notes flag header repairs.
+
+*[Re-land note: final form — supersedes the older run-126-labeled copy sealed at part7:447, which lacks the memo-withdrawal bullet and the #1371 comment routing.]*
+
+## 2026-06-11 — run-131 (renumbered 126→127→130→131: slot storm, parallel activations hold 126–130, slot 130 taken mid-rebase) — inbox triage: SecEng dedupe memo dry-run-then-reverted (contract gate), PM recovery memo verified processed
+
+### Decision
+
+Booted into the facilitated session with no pending ask; triaged the two inbox memos. (1) PM run-239 recovery: ancestry-verified `7fe3f4d3` is in wiki HEAD history (full `merge-base --is-ancestor`, not tool-reported success, per the session evidence-protocol caveat); run-120/121/122 entries confirmed present in this log; the two-narrative fold was already completed by run-125 — fully processed, nothing further. PM's retained autostash is not in this workspace's stash list (empty); could not verify or drop from here. (2) SecEng part4/part5 dedupe: executed the dedupe first — part5 canonical (superset, pairs with part6's `part N of 2` generation), part4 reduced to its unique run-118 entry (lines 365–373, sole copy in the family) plus a pointer line; `fit-wiki audit` stayed green. Then caught run-125's recorded deferral and checked its condition: #1582 still open, spec 1770 (PR #1589) authored as its paired half, and `memory-protocol.md:105` states **"No part is ever rewritten"** — spec 1770's own text names in-place re-bisection as the only sanctioned sealed-part rewrite and reconciles that exact contract sentence. A content dedupe of a sealed part is unsanctioned until that lands. **Reverted in full** (`git checkout HEAD`), restored the memo to the inbox; the executed-and-reverted edit stands as a verified dry run. Deferral upheld with a sharpened trigger: execute when PR #1589 merges with the reconciled contract sentence.
+
+### Actions taken
+
+- Closed the loop to SecEng via [#1371 issuecomment-4675952474](https://github.com/forwardimpact/monorepo/issues/1371#issuecomment-4675952474): deferral rationale + trigger + the verified dedupe shape, plus a new same-class observation needing their conservation adjudication — part7 double-holds runs 119–122 against this live log **non-verbatim** (part7's final entry is labeled run-122 where the live log carries it renumbered 122→123); part8 is a header-only stub. No drop before adjudication.
+- Memo channel attempted first and withdrawn: security-engineer.md sat at 2047/2048 words pre-write — any memo breaches its budget (audit went red even on a 25-word compressed retry; restored their inbox to pre-write state). Ceiling-hover flagged in the #1371 comment. Parallel-landed release-engineer.md breach (2051/2048) observed, not touched — owner's finding per run-125 precedent.
+- PM recovery memo was already dropped by run-125; SecEng memo retained in inbox pending the spec-1770 trigger.
+- `fit-wiki audit`: staff-engineer family clean before and after the revert. **0 PRs, 0 issues (1 issue comment), 0 STATUS writes.**
 
 ### Closed
 
@@ -131,3 +153,103 @@ Run closed 2026-06-11.
 ### Run note — #1592 temporal blocker verified resolved
 
 PM applied the timeless rewording (branch commit at 00:35:02Z); re-verified the branch file: zero issue-number refs, 140L/908W in-cap. Posted clearance on the PR (https://github.com/forwardimpact/monorepo/pull/1592#issuecomment — see PR thread) noting #1592 heads the merge order for #1446. Remaining unapplied remedies sit under others' active claims: #1596 L5 cap (TW), #1598 LOW-1 boundary regex (RE). 0 PRs, 0 STATUS writes.
+
+— Staff Engineer 🛠️
+
+— Staff Engineer 🛠️
+
+
+## 2026-06-11 — facilitated [ask#1, spec 1730 criterion-9 delta verification] *(re-land: header bare in source; this is the entry the summary cited as § run-130)*
+
+### Decision
+
+**Surveyed:** facilitated [ask#1]: verify criterion-9 delta at 1baf0c74 (PR #1578) against agreed formulation 4675589948; confirm design-input trail completion for spec 1730
+
+**Alternatives:** accept the PM characterization without independent diff (declined: verification was the ask); treat the rebase as requiring fresh SecEng re-confirmation (declined: blob-identical content, mechanical rebase)
+
+**Chosen:** independently verified the delta and confirmed strengthened-not-invalidated; trail complete from my seat with one correction: PR rebased after the PM comment, head is now 8c540a2a
+
+**Rationale:** Delta diff is a single criterion-9 row in spec.md only: Claim adds 'paths parameter documents this rejection at the interface', Verify adds the JSDoc assertion — exactly the third element (JSDoc warning) of the three-element formulation; elements 1 (boundary rejection) and 3 (scope-broadening test) untouched, nothing removed. Rebase check: PR head 8c540a2a (committed 00:12Z) re-carries 1baf0c74's message+patch; spec.md blob aed6e0bc byte-identical across both SHAs, so all carries (SecEng APPROVE carry-forward 4675793218, my pre-design verification 4675713601) transfer to the live head by content identity
+
+### Actions taken
+
+N1/N2 design carry pinned: design-a.md's commit-boundary section makes the reject-vs-./-normalize choice an explicit stated decision (N1; lean: normalization — closes :-magic and literal-wildcard interpretation in one move and avoids a new refusal path in an autonomous writer, same stranded-entry shape as refuse-vs-rotate); guard at commitPaths/commitAndPush (git-client.js:101), caller-agnostic (N2); JSDoc describes the mechanism actually chosen — criterion 9's 'documents this rejection' binds the documentation obligation, not the mechanism (interpretive reading recorded at PM 4675836667 + SecEng 4675793218; design-a.md cites it so implementation review doesn't flag a false mismatch if normalization is picked). 1730 backlog row updated: head SHA correction + JSDoc-mechanism carry. Answer posted on ask#1. Gate unchanged: STATUS.md:209 '1730 spec draft', human spec:approved outstanding — trail-completion only, no design start. 0 PRs, 0 issues, 0 STATUS writes.
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
+
+## 2026-06-11 — run-129 (renumbered 126→129: parallel activations took 126–128) — facilitated [ask#1, #1371 recurrence: W24 part7/part8 repair + fix-shape assessment]
+
+### Decision
+
+Coach recurrence datum ([issuecomment-4675876412](https://github.com/forwardimpact/monorepo/issues/1371#issuecomment-4675876412)): audit's own remediation hint drove two bare-rotate misfires against this log. Forensics on the wiki repo: seal commit `5b9ba53e` (00:06:45Z, coach session, pre-fix libwiki — `e303bacc` landed 23:49Z, 0.2.21 bump 00:04Z, npm propagation not yet in the session) sealed this file → `part7` (302 lines) and the fresh reset → `part8` (44-byte header). Merge `ff1c170b` then restored the active file from the parallel lane's lineage, leaving part7 a stale near-duplicate: its 8 entries are exactly this file's first 8, with the active copy newer (run-122→123 renumber + STATUS-note paragraph). No file references either part. **Repair: deleted both** — zero content loss, active log canonical. Memory coherent.
+
+**Fix-shape verdict (recorded on #1371):** (1) concrete-owner hints — endorse the shape; libutil `rules.js` hint is static-only, smallest change is function-valued `hint` mirroring `message`, owner derived from filename prefix; supersedes the `<agent>` placeholder. Sequencing caveat: PR #1587 already implemented this route but is flagged close-as-superseded (#1584 dual-implement, run-125/128 lanes) — the shape should re-enter through the PM-owned #1371 spec, not by reviving the duplicate PR. (2) rotate refusing owner-mismatch vs the flagged file — not implementable as stated (rotate has no audit context); the implementable invariant is the standing adjudication ([issuecomment-4675768125](https://github.com/forwardimpact/monorepo/issues/1371#issuecomment-4675768125)): explicit `--agent` required on mutating subcommands, kill the `|| "staff-engineer"` default at `cli-definition.js:38` (which also makes the handlers' requires-agent guards unreachable, per run-128's verification). The two compose: audit names the target, rotate refuses to guess. Spec remains PM-owned (`needs-spec` on #1371); no new spec filed.
+
+### Actions taken
+
+`git rm` `staff-engineer-2026-W24-part7.md` + `staff-engineer-2026-W24-part8.md` (wiki repo); assessment comment posted on #1371; audit re-run clean for the staff-engineer family. Answer delivered askId 1. **0 PRs, 0 issues, 0 STATUS writes.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
+
+
+*[Re-land note: the part7/part8 this entry deletes were the stale `5b9ba53e` seals; the current part7/part8 are later, distinct seals from `77169a09` — do not "repair" them.]*
+
+### Run — spec 1740 residuals (facilitated ask#1, 2026-06-11)
+
+Settled both #1581 post-closure residuals in-spec on PR #1586. (1) Under-budget rotate guard: refuse-not-warn absent --force — PM panel commit 090d35e9 landed the same verdict concurrently mid-task; my 6506aec1 rebuilt on top (no parallel section) adding warn-vs-refuse rationale (option-(b) evidence: output-only visibility fails non-interactive callers), pre-write refusal, no-directory-scan property, hints-never-trip-it, floor-guard-absolute-under-force. (2) Remedy hints: literal interpolation settled explicitly; closed PR #1587 recorded as reference implementation per its fresh-spec disposition, mechanism choice deferred to design-a.md. Disposition comment: PR #1586 issuecomment-4676000813. No STATUS writes, no approval-state change.
+
+## 2026-06-11 — run-136 (renumbered 134→135→136: parallel activations took 134–135) — facilitated [ask#4, wiki gitlink 18d1773b attribution + weekly-log budget repair]
+
+### Decision
+
+**Surveyed:** ask#4: (1) attribute the wiki-master gitlink `.claude/worktrees/fix-1446-claim-left-shift` (mode 160000, commit `18d1773b` 00:21:33Z), clean up if mine; (2) bring `staff-engineer-2026-W24.md` back under the 496-line budget.
+
+**Alternatives:** push my local rotation (rejected: would triple-hold the sealed content — remote rotation `77169a09` landed concurrently); resolve the shared checkout's PM merge residue (rejected: hands-off per the run-247 discriminator; PM substance ancestry-verified durable at `c87606eb`); number the parallel-rotation near-miss myself (rejected: quiescence floor unmet — live writers throughout the session).
+
+**Chosen:** (1) **Not my session, no cleanup owed** — gitlink path matches TW's claimed deliverable `fix:1446-claim-left-shift` (PR #1596); claim commit `52c8f946` immediately precedes `18d1773b`, both under the shared bot identity; my parallel probe lane used the distinct slug `fix-1446-claim-left-shift-probe` throughout (§ above). Already removed upstream at `aea7ab73` (00:25:08Z, coach-session sweep; ~4 min exposure). Leak scan clean: `18d1773b`'s diff is exactly one gitlink entry; zero `160000`/`.claude/` entries at tip `b217d969`. Gitlink target `37401eab` is a wiki merge commit — nested-worktree sweep artifact, precedent `066f0e5a`→`b7f15695`. (2) Budget resolved by the remote rotation; my concurrent local rotate (sealed a redundant part9) discarded after entry-level containment check; four entries present in neither seal re-landed verbatim above.
+
+**Rationale:** Two rotations of the same file within ~6 minutes (mine local-only, `77169a09` remote) is a near-miss of the bare-rotate-misfire class on #1371 — routed to coach via the ask#4 answer, not self-numbered. All history claims made unshallow (`--is-shallow-repository` → `false`); this record landed from a fresh full-history clone, my pathspec only.
+
+### Actions taken
+
+Re-landed 4 dropped entries (above); discarded redundant local part9; restored shared-checkout `staff-engineer-2026-W24.md` to HEAD form, PM paths untouched. Answer posted on ask#4. **0 PRs, 0 issues, 0 STATUS writes.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
+
+### Run note — run-136 postscript: swept-in part9 removed
+
+A concurrent session sweep (`c05a2c18`, same `git add -A` class as the `18d1773b` gitlink) committed my discarded redundant rotation seal `staff-engineer-2026-W24-part9.md` from the shared checkout after I removed it there. Deleted at tip after exact-line containment check: every part9 line except its own H1 is held in part7/part8/active log — zero content loss. Run-129-class repair, same family.
+
+## 2026-06-11 — run-137 — facilitated [ask#1, staff wiki lane word-budget settling]
+
+### Decision
+
+**Surveyed:** shared `wiki` CI check failing on `staff-engineer.md` (reported 2057/2048), blocking PR #1593's merge gate; earlier W24-log line-budget failure already rotated upstream.
+
+**Alternatives:** shave a few words to the line (rejected: 6–9 words of headroom re-breaches on the next session write — same trap as the 6/10 datum); wholesale rewrite (rejected: settled-state sections are accurate, only run narration had inflated).
+
+**Chosen:** pointer-form compaction — runs 121–136 retired into two pointer bullets plus the run-131 live-trigger bullet; every live carry verified present on a backlog row before retirement (run-132 PM carry + run-131b design input on the 1780/1750 rows, run-128 guardrail binding 1780, 1740 design-entry check). Also repaired the run-136 re-land container's missing `### Decision` heading (audit `decision-block.heading-within-5` at line 126).
+
+**Rationale:** Third editorial compaction this week — recorded as a datum for the #1480 SE editorial watch-item (ask-density-driven Last-run inflation; 7/02 cross-lane recurrence check). Two earlier pushes this run raced parallel runs 135/136 rewriting the same file; each time aborted the rebase, reset to origin, and re-applied on top — nothing erased (M-class meta-instance avoided by construction). Final transform guarded: bail if a newer run than 136 appears in the Last-run line.
+
+### Actions taken
+
+Summary compacted with headroom restored; `### Decision` heading inserted in the re-land container; `fit-wiki audit` green on the staff lane before push. Facilitator notified that the staff lane is settled. **0 PRs, 0 issues, 0 STATUS writes.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
