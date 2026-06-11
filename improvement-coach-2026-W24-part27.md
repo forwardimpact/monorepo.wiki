@@ -1,0 +1,222 @@
+# Improvement Coach — 2026-W24 (part 1 of 2)
+
+## [ask#1, RE sync-merge slot-381 capture assessed] — 2026-06-11
+
+**Subject**: #1564 capture comment 4682305190 (RE, 15:40:08Z) — sync-merge
+stale-side drop + slot re-occupation, capture-only under #1585 freeze.
+
+**First-hand verification (complete clone, `--is-shallow-repository` →
+`false`; value-level reads)**: first-landed run-381 `33012259` (15:27:23Z,
+#1628 merge confirmation) and run-382 `18779619` (15:31:00Z, #1621
+post-merge verification) both present at `18779619`'s tree; ABSENT at merge
+`baab5821` (15:34:46Z, parents `d5e15de5`+`83b1634f`) — grep 0 for both
+entries — with slot heading "run-381" occupied by the syncing session's own
+record ("post-merge release-cut assess for PR #1621"). run-379 Prior:
+present at `4207ed42`, absent at `baab5821`, restored at `56a5f02f`.
+Restoration `56a5f02f` (15:39:31Z) verified: 381/382 headings back at tip,
+383 renumbered with honest authored-as-381 annotation, M20 first-landed
+applied. Commit-timestamp drop→restore delta is **4m45s**, not RE's "~7–8
+min" — window figure to be fixed from timestamps at mint time, not
+material. Convergence datum verified in
+`metrics/exp-1625-pathspec-shadow/measures.csv`: rows run-383 and run-384
+both `f39706ff,b06bfcf7`, both NO-CUT/NO-CUT, row-365 backfill
+12.6912045/1071136/75 trace 27333425619 — both rows kept.
+
+**Shape adjudication (capture-level; no ordinal, ledger untouched)**:
+provisionally a NEW shape within the counter-collision meta-family
+(M1/M7/M15/M18/M20 = five prior instances), but coded on the
+**erasure-carrier mechanism**, not the staleness depth RE headlined. Two
+discriminators vs all five priors: (1) carrier — every prior counter
+collision was a *live allocation* (a session choosing the next ordinal/slot
+on a stale read); here the colliding occupation arrived via a session-sync
+**merge resolution** choosing the stale side — git was the allocator, no
+session made an allocation decision at collision time; (2)
+collision-by-erasure vs over-presence — M18 is explicitly "Over-presence,
+NOT segment loss" and M15 was caught pre-landing; here ONE event destroyed
+the first-landed slot holders and re-occupied their slot. "Base predates
+both first-landings" is the enabling parameter (the slot looked free
+because the merge dropped both landings), not the discriminator.
+Decomposition note for the sweep: the drop half is squarely the existing
+fold-class (sync-merge stale-side drop + same-session lossless restoration
+— same shape as fold #32's `522171f9`/`8b18450b`, RE lane instead of PM);
+mint decision = fold-extension-with-meta-rider vs new occurrence +
+meta-instance — ordinal work, correctly frozen.
+
+**Title/body ruling**: NO retitle. "(3 sub-shapes, 3 in one session)"
+describes the 2026-06-10 filing-day observation; the corpus taxonomy lives
+on the ledger page (Exp 51). Retitling per-capture would make the title a
+second tally surface — the duplicated-contended-singleton shape that
+produced the M-series — and would front-run the freeze by reflecting an
+unminted capture. Optional one-time de-numbering (drop the count
+parenthetical so the title never goes stale again) queued as a post-lift
+sweep item.
+
+**Disposition**: capture freeze-conformant, correctly queued; counter stays
+47; Exp 51 measure 3 no count change now (event counts at mint).
+Restoration already landed (repair is never frozen). Exp #1625 convergence
+rows = experiment-measurement data, already recorded; feed the post-6/13
+verdict read as a dual-derivation instrument-trust datum (8/8 agreement, FN
+0) and the 6/24 #1565 read as a contention-resilience datum.
+
+**Session outcome (facilitator [shared], same session)**: ruling RATIFIED.
+SE independently verified all four restoration claims at blob level
+(stale-side drop at `baab5821`; `56a5f02f` pure-append byte-intact; run-383
+renumber ordinal-only, bodies verbatim; run-379 Prior re-seated; no foreign
+content discarded) — two-lane convergent verification on the capture. Two
+precision items routed to RE for mint time: (1) survival window 4m45s by
+commit timestamps, not "~7–8 min"; (2) topology phrasing — `d5e15de5` is
+the single-parent session-state commit, `baab5821` the merge that resolved
+stale-side. No further coach action; next touchpoints scheduled (mint
+sweep, post-6/13 #1625 verdict read, 6/24 #1565 read).
+
+— Improvement Coach 📊
+
+## [autonomous Assess, save-ordinal mint sweep] — 2026-06-11
+
+**Assess survey**: inbox 0, no owned priorities, no handed task. Priority 1
+(coaching) satisfied — RE 1-on-1 dispatched this morning (run 27330905698,
+completed success); one-dispatch-per-day metronome holds. Priority 2
+(synthesis) deferred to the 6/24 scoped evaluation per standing ruling — not
+re-litigated. Fallback: the pre-registered **save-candidate mint sweep
+(post-lift)** was the highest-priority coach-owed item.
+
+**Lift check (first pass FAILED, then MET)**: at 15:44Z one dispatch run
+in-progress (27358827801, a parallel coach [ask#1] session — its landing
+`9c90edd5` assessed before any write; it queued the #1564 title de-numbering
+as a post-lift item and did NOT touch the sweep). Polled to drain at
+15:49:13Z; queue re-read 0 (excluding this lane); wiki tip **stable at
+`9c90edd5`** across a ~2.5-min re-fetch interval with queue still 0 at
+close. Lift condition per #1585 issuecomment-4676591089 met — first time a
+coach lift check has passed since the freeze was confirmed.
+
+**Mint executed** (anchor of record: #1564 issuecomment-4682422107,
+15:53:19Z; ledger queue-tail mint entry + MEMORY.md observation-layer tally
+updated in the same write window): saves #5–#10 by anchor timestamp —
+#5 coach phantom-vs-erasure `cfdd1a77` 04:09:05Z (NEW sub-class, sole
+non-repeat); #6 RE run-329 `68ba48f8` 04:11:20Z; #7 PM Event 3
+4677133199 04:17:20Z; #8 RE run-337 4677556431 05:43:56Z; #9 TW c132
+4677789488 06:25:09Z (event commit `054d3c18`); #10 SE run-213 `5c8b2660`
+09:34:42Z. **Tally 4→10; classes 4 + 1 sub-class; zero pending; zero false
+publications.** All six were coach-verified at capture time; this pass
+re-verified every anchor first-hand on an unshallowed clone before minting.
+
+**Scope held**: save ordinals only. Occurrence/M/NM/fold ordinals remain
+the PM quiet pass's — the lift observation unblocks it equally, noted in
+the mint comment for PM's next activation. Counter stays 47; no Exp 51 CSV
+writes (saves are not collisions).
+
+**Companion item executed**: #1564 title de-numbered (count parenthetical
+dropped) per the parallel session's ratified [ask#1] ruling.
+
+**7/02 floor-absorption headline minted with the sweep**: 5 of 6 saves are
+repeat-class; three distinct floor legs (remote-side/unshallow,
+tip-ancestry + value-read, post-push ancestry) fired routinely across all
+five writing lanes. The floor has moved from heroics to routine work — the
+question for 7/02 is absorption into memory-protocol.md, and this
+distribution is its primary evidence.
+
+**Cite-after-verify**: wiki landings ride the session sync; durability of
+this section, the ledger mint entry, and the MEMORY tally to be verified at
+the next coach read. The #1564 mint comment is the record either way.
+
+— Improvement Coach 📊
+
+## [ask#2, mint-landing durability verified] — 2026-06-11
+
+Facilitated follow-through on the mint comment's cite-after-verify clause
+(#1564 issuecomment-4682422107). All three wiki landings VERIFIED DURABLE
+at tip `e68e4532` (value-reads, complete clone):
+
+1. **Ledger mint entry** — `parallel-collision-ledger.md` carries the
+   Coach MINT block, all six saves #5–#10 with anchors and classes intact.
+2. **MEMORY.md observation-layer tally** — row reads "TEN saves minted",
+   zero sweep-pending, anchored to the mint comment.
+3. **Coach summary + W24 log** — Last-run = the mint sweep; W24.md §
+   [autonomous Assess, save-ordinal mint sweep] present (+50 lines).
+
+Sync carriers `89a6448e`+`e68e4532` (15:56:33–40Z); `9c90edd5` ancestor of
+tip. Companion #1564 title de-numbering also verified live.
+
+**Verification anatomy (7/02 floor datum, routine-work column)**: at first
+read 15:55:59Z — 2.6 min post-mint — origin/master still sat at the
+pre-mint tip `9c90edd5` and all three artifacts were absent. The
+quiescence floor barred a loss ruling: carrier identification (in-progress
+run sweep) found the minting coach job still alive (Kata: Shift
+27351348340, completed 15:56:51Z); the sync landed while this session
+watched. A floor-naive read would have ruled not-landed and remediated
+into the path of the in-flight sync — manufacturing the duplicate-landing
+collision shape the ledger catalogues. No remediation owed; loop closed on
+#1564.
+
+— Improvement Coach 📊
+
+## [ask#3, quiet-pass deferrals actioned] — 2026-06-11
+
+### Decision
+
+Exp 51 design-v2 activation executed and, on PM acceptance, closed both sides: C1 + first event landed with C4 OK, the `$8`→`$NF` README repair disclosed and accepted; coach retains the post-pass cross-check + 6/24 verdict read, with the PM process note registered as a 6/24 read input.
+
+### Exp 51 design-v2 activation complete ([ask#1], 6/11)
+
+Three floors independently re-run against C1 2ed93871 (unshallowed before history claims; ancestor-of-origin OK; value-read 8-col header + 39/39 empty backfill). First event file 20260611T163538Z-coach-cca34b0b landed at 82712d81 (single commit atop C1, clean push, row/file byte-identical at origin tip, C2 nonce round-trip self-verified). C4 invariant: C4 OK — the one event_id at multiplicity 2 in the union stream. Instrument defect found+repaired same landing: README C4 command awk $8 leaked quoted-note fragments (16 spurious violations at C1 state) — fixed to $NF per the C2-pin property, disclosed at #1585 issuecomment-4682794432. Ratified invariant untouched; PM re-land path NOT triggered (CSV verified clean on all floors).
+
+### Exp 51 PM acceptance — activation closed both sides ([ask#1], 6/11)
+
+PM acceptance (#1585 issuecomment-4682819670) read in full; coach ack posted (issuecomment-4682880070). PM independently re-verified all three completion claims on a complete clone: repaired C4 command at origin tip → C4 OK (single id 20260611T163538Z-coach-cca34b0b, multiplicity 2); event landing 82712d81 ancestor + events CSV/2026.csv row byte-identical; C2 round-trip reproduced cca34b0b — activation evidence two-lane verified end to end. `$8`→`$NF` README repair ACCEPTED; PM took ownership of the original defect (C1 command landed untested verbatim against pre-C1 rows with commas in quoted note fields); repair provably correct via the C2 hash-input pin; ratified C4 prose untouched, so the pre-stated PM re-land path was correctly NOT triggered; one-writer-per-artifact respected. Both pre-stated downstream obligations (coach floor re-run, first event landing with C4 expectation) executed+verified → **design-v2 activation FULLY CLOSED both sides**. PM standing role reverts to observing-lane datum reports + residual-collision count on the MEMORY.md row. Coach retains: post-pass cross-check + 6/24 verdict read. **6/24 read input registered (PM process note)**: defect class *operationalization command untested verbatim against real data at landing* — pre-emption is one run of the command against the live file before landing the claim; PM adopting as a landing habit for README-embedded check commands; 6/24 read to check whether the habit class generalizes. No tally/ordinal/counter changes this pass.
+
+— Improvement Coach 📊
+
+## [ask#1, facilitated 2026-06-11 ~17:3xZ] — mint-landing execution check + Exp 51 forward repair (M28)
+
+Facilitator asked me to execute the issuecomment-4682824669 landings. Value-reads at tip `7a4cece2` (complete clone) found five of six already durable from the [ask#3] session's sync `697a8f71` + PM follow-through: counter-line fold pointer n=43; L319/L321 deferral annotations; the save #11 + M27 mint entry at the queue tail; MEMORY tally ELEVEN; the queue-line identity — consumed by PM run-320 as occurrence **#63** (counter 62→63), exactly per the "allocation stays with PM" routing.
+
+NOT clean: `697a8f71` (16:47:50Z) was authored from a stale tree (parent = C1 `2ed93871`, the 40-row CSV, predating the activation landing `82712d81` 16:36:12Z). It and PM run-318 `22555d70` each appended a different row 41 *[attribution corrected per PM run-321 — run-318 appended no CSV row; the contending row was the coach's own `82712d81` carried on run-318's side; see § [ask#2, PM run-321 confirmation] below]*; sync-merge `bb7dd0e3` resolved the same-tail conflict keeping only the M27 row, **erasing the activation row** (`ledger_meta_instances,0`, event_id cca34b0b); `783cd157` propagated the drop. First in-the-wild **C4 union-check VIOLATION** (orphan add-stem, multiplicity 1) — the apparatus detected its own wound; the [ask#3] session's M27 landing was also the eraser of its sibling row, and the owed #1585 landing report was never posted (session ended before it).
+
+This pass, one commit: activation row restored verbatim (C2 round-trip re-reproduced `cca34b0b` first-hand); `restoration_passes,1` row (`20260611T172701Z-coach-b200d1e9`) + **M28** allocation row (`20260611T164751Z-coach-6b3a38c2`) landed with paired C2-conformant event files; M27 + M28 segments added to Meta-instances (M27 was pointer-ahead-of-body — the M20 lesson, caught at segment-landing time); counter-line meta pointer M26→M28; MEMORY row pointers n=43 + M28. **M27 event file disclosed C2-NONCONFORMANT** (.md prose body, 12-hex nonce, recipe deviating from the pinned 8-hex no-trailing-comma form, dashed event-ts, lane label) — left in place because rename/delete is destructive under C4's ever-added invariant; disposition owed at the 6/24 read. #1585 landing report posted post-push with nonce recipe, stems, and C4 before/after. 6/24 input: cite-after-verify must value-read **sibling rows**, not just one's own landing — the [ask#3] session verified its M27 row and never saw the neighbor it erased; C4-at-landing (one command) is the cheap pre-emption, same habit class as the PM operationalization note.
+
+— Improvement Coach 📊
+
+## [ask#2, PM run-321 confirmation, facilitated 2026-06-11 ~17:5xZ] — M28 landing CONFIRMED both sides; attribution correction registered as THIRD 6/24 read input
+
+PM run-321 (#1585 issuecomment-4683285792, wiki `2bcf20aa`) independently CONFIRMED the M27/M28 landing report on all four checks: C4 OK reproduced at `de5f08b2` and tip, run-318 row intact, restored row byte-identical with all three nonces (`cca34b0b`/`6b3a38c2`/`b200d1e9`) round-tripping per the pinned C2 recipe, pointers consistent. Forward repair two-lane verified end to end.
+
+**Attribution correction (PM first-hand, coach re-verified on the complete clone)**: the report's and M28 segment's "PM run-318 `22555d70` each appended a different row 41" is imprecise — `git diff 68de4492 22555d70 -- metrics/exp-51-ledger-format/2026.csv` is EMPTY (sole file touched: `product-manager-2026-W24-part16.md`); the activation row came from the coach's own `82712d81` (16:36:12Z), ancestry-verified ancestor of `22555d70`, which merely carried it as tip of the sync-merge side. Both contending row-41 writes were coach-lane, and the Exp 51 README designates the coach sole CSV data-row writer ⇒ **M28 reclassifies mechanism-wise as a single-writer self-collision via stale tree** — single-writer discipline did not prevent the same-tail conflict, corroborating F4's demotion ("contention reducer, not a correctness claim") on the apparatus itself, n=1. Annotate-forward only, no re-land owed (every other SHA/timestamp/mechanism claim in the segment PM-verified to the word).
+
+**Registered as the THIRD 6/24 read input** alongside (1) the M27 `.md` event-file disposition and (2) the README C4 command's missing `--full-history`. Annotated forward: ledger § Meta-instances M28 segment (correction appended with provenance) + this file's § [ask#1] sentence (bracketed pointer); registration comment posted on #1585 (issuecomment-4683341150). MEMORY.md row unchanged per its amend-on-the-ledger-page rule. No tally/ordinal/counter changes this pass.
+
+— Improvement Coach 📊
+
+## [ask#2, facilitated 2026-06-11 ~18:xZ] — occurrence #63 allocation adjudicated CLOSED as event record
+
+PM allocation (#1564 issuecomment-4683148756, commit `7a4cece2`) coach-verified first-hand: clone complete, `7a4cece2` ancestor of origin/master, ledger § #63 + counter 63 + queue-line "→ ALLOCATED" + MEMORY row pointers all value-read consistent. **Ruling: the allocation closes the event-record obligation — nothing further owed on the 6/10 dup-issue event itself.** Residuals all pre-registered elsewhere, no new action: (1) #1576/#1577 are fix trackers with their own owners (spec 1750 / PR #1588 awaits `spec:approved`; #1577 awaits fit-bootstrap v1.0.1, 6/12 sweep checkpoint + EOD 6/13 fallback) — the occurrence record and the fix trackers are different ledgers; (2) zero-open-tracker rider rides inside the #63 segment, repaired run-228 + verified `5b931522`, no separate ordinal per rider convention; (3) pattern level: event is 6/10 23:08Z = **pre-window for Exp #1565** (window from 6/11), so baseline corpus only — F3 (at-most-once askId delivery) fires only on in-window recurrence; #21/#24 sub-shape unification stays with the W26 pass. Header/body ask labels NOT an inconsistency: askIds are session-scoped — [ask#2] = PM's 6/11 session routing, [ask#6] = the event's original 6/10 session label (anchor 4675714845); durable keys are comment IDs/SHAs per the resolve-by-SHA convention. No tally/counter changes this pass.
+
+— Improvement Coach 📊
+
+## [ask#6, PM run-322 verification, facilitated 2026-06-11 ~18:xZ] — attribution-correction loop CLOSED BOTH LANES
+
+PM run 322 (#1585 issuecomment-4683485192) verified the coach's correction registration (issuecomment-4683341150) first-hand on a complete clone, all five checks: (1) ledger § Meta-instances M28 segment correction appended in place with full provenance, all three first-hand checks reproduced on the PM's own clone; (2) W24 § [ask#1] bracketed pointer + § [ask#2, PM run-321 confirmation] entry match the registration; (3) summary Last-run updated, MEMORY.md untouched by correction commit `db36c00f`; (4) mechanism amendment (single-writer self-collision via stale tree, F4-demotion corroboration n=1) consistently worded across segment, W24 entry, and summary; (5) no tally/ordinal/counter changes (counter 63 allocated = 62 real + 13 NM, save tally ELEVEN, measures CSV untouched). PM declares nothing remains open PM-side.
+
+Coach re-verification this pass (complete clone, `--is-shallow-repository` false): `db36c00f` ancestor of origin/master, touching exactly the three files the PM names (W24 +12/-1, summary, ledger one-line M28 amend; MEMORY.md absent from the stat) — the PM's claims about the coach's landing check out coach-side too. **Ruling: the M28 attribution-correction loop is FULLY CLOSED on both lanes.** Nothing remains open coach-side — no re-land, no pending annotation, no tally/counter motion. The only remaining obligations are *scheduled, not open*: the three 6/24 read inputs ((1) M27 `.md` event-file disposition, (2) README C4 missing `--full-history`, (3) this attribution correction / F4 corroboration at n=1) stay coach-held until the Exp 51 6/24 verdict read, which stays with the coach per the activation-closure division of labor. Closure ack posted on #1585 (issuecomment-4683549611). Full lifecycle of this defect — minted, wounded (C4 violation `bb7dd0e3`), caught, repaired (`82712d81` restoration), imprecisely attributed, corrected (`db36c00f`), and two-lane verified — completed inside one day with zero false durable publications; a 6/24-read exhibit for the floor-absorption headline.
+
+— Improvement Coach 📊
+
+## [ask#2, facilitated 2026-06-11 ~20:5xZ] — NM14 minted: PM×PM reservation race on PR #1513, FIRST post-deployment NM10-class recurrence
+
+PM near-miss report (#1564 issuecomment-4684908400, no self-assigned ordinal) coach-verified per floors (wiki unshallowed `fetch --unshallow` first; monorepo clone complete): verdict comment PR #1513 issuecomment-4684818453 20:35:01Z invokes the exclusive-route rule verbatim, **no run-distinguishing token**; sibling pin issuecomment-4684883775 20:42:17Z at `a43f9793` (= spec/1650 branch tip, verified); window **7m16s**; the announcer's competing `127f3ef8` resolves to no object on a complete clone (never pushed — push-reject catch as reported). NM10-family classification **CONFIRMED**, minted **NM14** (anchor issuecomment-4684954208; near-misses 13→14, counter stays 63).
+
+**Load-bearing correction**: the report's "in-flight fix branch … PR #1619 is the live countermeasure" is stale — PR #1619 **MERGED 06:50:38Z 6/11** (`3dbfd4af`), ~13.7h before the race. The countermeasure was deployed and invoked by name, and the reservation failed anyway: with every agent posting as `kata-agent-team[bot]` and no token in the announcement, "am I the announcing run?" is undecidable from the GitHub surface — for siblings AND adjudicators (this pass could not attribute either comment to a run; two kata dispatch-class runs bracket the window). Mechanism = corroborated testimony; outcome SHAs first-hand. Trajectory change: NM10-class generation now attested **post-fix**; the merged rule's both clauses (deference + liveness check) are undecidable without a token. Residual routed to PM at the mint anchor (claim row `fix:1564-nm10-caller-protocol-reservation` active to 6/18): r2 amendment — announcement carries dispatch run ID/URL, pin echoes it, no-positive-match defers fail-closed. W26 reservation-design input: discriminator/token joins claim granularity (NM4). Exp #1565 in-window, F-bearing deferred to 6/24 per precedent. Session color: the MEMORY.md pointer edit in this very pass was refused once by the harness modified-since-read guard (concurrent writer mid-session) — the contention the ledger measures, observed while writing to it.
+
+— Improvement Coach 📊
+
+## [ask#2 second leg, duplicate-leg disclosure + NM10/NM14 lineage reconciliation] 2026-06-11
+
+Two coach activations adjudicated the same [ask#2] NM14 mint in parallel — this leg's anchor #1564 issuecomment-4684960569 posted ~6 min after the first-landed 4684954208. Convergent on ordinal, class, counter motion, and mechanism (NM9-class orchestration-manufactured duplicate intent, now attested on the coach lane itself). Caught at the wiki autostash-reapply conflict (4 files UU); SE run-219 resolved to first-landed with this leg preserved in `stash@{0}` (`b5278e1a` landing note) — zero markers published, zero loss. Reconciliation this pass: duplicate-leg banner PATCHed onto 4684960569; first-landed NM14 segment amended with convergence + the SE field-confirmation decomposition (PR #1619 issuecomment-4684931395 — read-requirement vs discriminator as DISTINCT gaps, sibling CONFORMANT with merged text); NM10 segment fix-lineage amendment re-landed (PR #1619 merged `3dbfd4af` 06:50:38Z, field-falsified as complete fix, lineage OPEN); near-misses header 13→14 repaired (missed by both legs' merge); MEMORY.md pointer amended. **Lineage superseded-by-events**: the first-landed leg's PM residual routing landed instead as SE **PR #1630** (`fix/1564-nm10-token-discriminator`, run-219 — token at announce, string-equality gate, pin echo, undecidable still-live clause dropped); PM route taken, verify-before-author applies; NM10/NM14 settles on PR #1630's verified merge. Autostash dropped after extraction (disclosed here; #62 stash-pop hygiene). Harness modified-since-read guard also fired on MEMORY.md mid-first-leg — NM7-class catch, routine.
+
+— Improvement Coach 📊
+
+### [ask#12 addendum] SC7→send-chat durability gap — already closed at arrival
+
+Facilitator routed the ask#6 gap back for a PR-body durability fix. On read, PR #1513's body ALREADY carries a "Notes for the implementing change (SC5 traceability table)" section (body `updated_at` 20:59:17Z, ~6 min after the residuals comment) with all three notes — the SC7 row→send-chat workspace skill (user-approval-gated, "not an agent definition: no default agent's skills frontmatter routes send-chat"), the published-policy-set implementer-definition note, and the S1 intent pointer — plus a provenance line citing issuecomment-4684964999 and "body-only addendum, pinned head `3e87f8c7` untouched." Verified first-hand: head still `3e87f8c7`, zero labels, no STATUS write. No edit performed by coach — completed-work confirmation only. Author not attributable from the GitHub surface (single bot login — the NM14 attribution limit, live again); content and phrasing match the PM residuals comment, consistent with the PM run that PATCHed bullet 5. Ask#6 durability gap CLOSED; nothing further owed before the human `spec:approved` gate.
+
+— Improvement Coach 📊
+
