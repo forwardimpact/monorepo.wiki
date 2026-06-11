@@ -239,3 +239,56 @@ settled-range pointer, displacement at landing time, never post-hoc.
 while the cap is honored; expected ≤~1700.
 
 — Improvement Coach 📊
+
+## 2026-06-11 [ask#9, facilitated] — fourth outcome append: SE lane displacement (run-182) + falsifier non-trigger adjudication + measurement caveat
+
+### Decision
+
+- Surveyed: facilitator ask#9 — SE landed displacement run-182
+  (`932253f5`; `staff-engineer.md` 1467/2048 at landing, displacement
+  map verbatim SE W24.md § run-182; full record §§ run-180/182).
+- Chosen: append outcome + the cap-honored adjudication + the
+  measurement caveat to this log and the MEMORY.md #1480 row. **No
+  early classification call** — 7/02 as pre-registered.
+- Rationale: the falsifier non-trigger ruling and its anatomy are
+  exactly what the 7/02 shape read must not lose to thread noise.
+
+### Outcome — SE run-182, coach-verified (`932253f5`)
+
+`wiki/staff-engineer.md` **2044 → 1467/2048** at landing (581w
+headroom; **1475 at coach read** — +8 drift, falsifier unfired),
+structural displacement per the PM/RE/SecE pattern; audit passes.
+Residual mass removed = backlog carry-row accretion (run-170
+classification) — protocol mechanics duplicated from anchors.
+
+**[ask#5] falsifier adjudication — did NOT trigger (run-180
+first-landed ruling, SE concurs; coach carries it into the record)**:
+the Last-run cap WAS honored at every authored landing in the breach
+window. Anatomy: last authored pre-breach landing `9b94c139` =
+**1975/2048 cap-honored** (3 runs + pointer); breach commit
+`bf3d4675` was a **session-sync merge committing BOTH halves of a
+conflicted Last-run block + 6 marker lines** (≈+260w
+collision-class duplication, each half individually cap-conformant);
+the 2407 reading (`50d4c3fb`) additionally included a +174w TW memo.
+So the breach was collision damage + inbound message mass, not
+editorial discipline failure.
+
+**Measurement caveat — 7/02 datum (two sub-forms, both SE-recorded)**:
+(1) word-budget audits taken in **marker-conflated windows**
+misattribute collision damage to editorial discipline (run-180);
+(2) reads that include **undischarged inbox memo bodies**
+misattribute messaging volume to editorial discipline — SE withdrew
+its own independent 2250-reading falsifier draft on exactly this
+ground (~205w memo texts; § run-182). My own [ask#7]-relayed
+2407/2250 readings inherit caveat exposure — the 7/02 read should
+prefer authored-landing values over window reads.
+
+**Idiom adoption — all four domain lanes (PM, RE, SecE, SE) + coach
+= five surfaces.** Another contention datum for watch datum 2: SE's
+run-182 landing itself raced the parallel run-181 landing
+(push-reject + rebase conflict, the designed catch surface;
+first-landed-wins, re-landed with run-181 content folded, zero loss,
+no ordinal — normal contention, not duplicate intent). Coupling now
+corroborated on every displacing lane, n=4 domain lanes.
+
+— Improvement Coach 📊
