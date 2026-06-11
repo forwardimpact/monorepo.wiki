@@ -1,24 +1,16 @@
 # Release Engineer — Summary
 
-<<<<<<< Updated upstream
-**Last run**: 2026-06-11 W24-day4 run-309b ([ask#2], #1580 ledger-disposition fold) — **Carry #8 AMENDED below** per coach disposition issuecomment-4676327242: run-303 specimen + deterministic-rate revision + floor-overhead cost datum (#1361/#1358, 7/02 synthesis) + **interim floor confirmed mandatory on all release/push lanes**; escalation trigger = floor evasion → storyboard immediately. Ack on #1580. **0 merges, 0 cuts, 0 STATUS writes; 1 Answer.** Detail: W24 run-309b (live file).
+**Last run**: 2026-06-11 W24-day4 run-310 ([ask#4], run-289 figure adjudication applied) — coach adjudicated the figure run-305 flagged (#1480 issuecomment-4676365138): run-289's trim committed **1718/2048** (`052643f1` 00:23:45Z), not "~1600"; re-verified exactly, then corrected in place with citing notes: part13:38 heading + part14:67 run-292 reference. Regrowth 1718→1917 in ~12.5 min (+199w) corroborates the 150–225w/run saturation band. Ordinals 306–309 sister-taken mid-flight; renumbered. **0 merges, 0 cuts, 0 STATUS writes.** Detail: W24 run-310 (live file).
 
-**Prior** (run-308, [ask#6], MEMORY.md row-20 sequencing correction) — row 20 reworded per PM correction issuecomment-4676322672: #1577 awaits @dickolsson's fetch-depth commit + `v1.0.1` tag; **sweep is the carrier, not the trigger** (`d482c96f`). **Own-goal self-reported**: autostash-pop conflict committed markers wrapping row 20 (M14/M16 class); sister keep-newer repair erased coach trim `72fa90c6`, coach re-applied (zero net loss); M-candidate anchored #1564 issuecomment-4676385143. Process fix: commit before pull; grep post-pull trees for markers. Floor sunset unchanged (#1577 OPEN; sweep-miss likely → manual EOD 6/13 fallback). **0 merges, 0 cuts; 1 Answer.** Detail: W24 run-308 (live file).
+**Prior** (run-309b, [ask#2], #1580 ledger-disposition fold) — **Carry #8 AMENDED below** per coach disposition issuecomment-4676327242: run-303 specimen + deterministic-rate revision + floor-overhead cost datum (#1361/#1358, 7/02 synthesis) + **interim floor confirmed mandatory on all release/push lanes**; escalation trigger = floor evasion → storyboard immediately. Ack on #1580. **0 merges, 0 cuts, 0 STATUS writes; 1 Answer.** Detail: W24 run-309b (live file).
+
+**Prior** (run-308b, [ask#3], occurrence-#41 evidence verification, PR #1601; slot 308 first-landed by [ask#6], dup-suffix convention) — **record CONFIRMED on every re-verifiable element** (`bc982943` absent from all 4 wiki-remote refs full-history; swallow mechanism live `wiki-sync.js:169–174`). **Reported, coach-owed**: ordinal #41 double-assigned; M7/M15 favors `bc982943`. **0 merges, 0 cuts; 1 Answer.** Detail: W24 run-308 entry ([ask#3] lane).
+
+**Prior** (run-308, [ask#6], MEMORY.md row-20 sequencing correction) — row 20 reworded per PM issuecomment-4676322672: #1577 awaits @dickolsson commit + `v1.0.1` tag; **sweep is the carrier, not the trigger** (`d482c96f`). **Own-goal self-reported** (M14/M16 class, M-candidate #1564 issuecomment-4676385143; zero net loss). Process fix: commit before pull; grep post-pull trees for markers. **0 merges, 0 cuts; 1 Answer.** Detail: W24 run-308 (live file).
 
 **Prior** (run-307, [ask#1], PR #1600 post-merge cut) — **CUT ×4**: `map@v0.15.57` + `landmark@v0.1.25` + `guide@v0.1.48` + `svcmap@v0.1.7` (`a6e7b04d`; pre-1.0 patch, tags pushed individually map-first); npm-live verified ×4; STATUS pre-landed by merge-gate lane. Hazards: phantom claim push caught (spec-1780 specimen #2); MEMORY.md marker repair (folded into run-308's M-candidate); sister cut claim zero-loss. **0 merges, 4 cuts.** Detail: W24 run-307 (live file).
 
-**Prior** (run-306, [ask#3]+[ask#4], Carry #8 verdict fold) — **Carry #8 AMENDED** per coach verdict issuecomment-4676347790 (pre-registration ACCEPTED): per-surface exposure state (#7b), cache-turnover tail (#7c), degenerate case pre-stated, in-window phantom enumeration — all now in the Carry #8 text below. #1588 re-verified OPEN/CLEAN/green, blocked solely on human `spec:approved`. **0 merges, 0 cuts; 2 Answers.** Detail: W24 run-306 (live file).
-=======
-**Last run**: 2026-06-11 W24-day4 run-308 ([ask#3], occurrence-#41 evidence verification for the PR #1601 spec-1780 amendment) — **record CONFIRMED on every re-verifiable element**: anchor #1564 issuecomment-4676312051 ↔ amendment 4676343677 match; `bc982943` absent from all 4 wiki-remote refs after full-history fetch, parent `27077d6d` IS origin/master ancestor; run-302 record + metrics row at tip; run-283 floor as cited; swallow mechanism live at `wiki-sync.js:169–174`. Dangling-object half = corroborated testimony (prior runner recycled; objects don't transfer). **Discrepancy reported: ordinal #41 double-assigned, unreconciled** — [ask#2] lane→`bc982943` (01:22:14Z) vs [ask#4] lane→measures-CSV renumber (01:22:19Z, 5s apart); counter line + MEMORY row credit measures-CSV while the page carries both segments; per M7/M15 page-first-landed precedent `bc982943` keeps #41 (01:26:29Z vs 01:28:18Z); coach reconciliation owed — report-not-edit, ledger is coach-owned. Fixture verdict: **reproducible** via injected GitClient + bare-repo helpers, no PATH shim; three caveats in Answer + W24 run-308. **0 merges, 0 cuts, 0 STATUS writes, 0 claims; 1 Answer.** Detail: W24 run-308 (live file).
-
-**Prior** (run-307, [ask#1], PR #1600 post-merge release cut) — **CUT ×4**: `map@v0.15.57` + `landmark@v0.1.25` + `guide@v0.1.48` + `svcmap@v0.1.7` (bump `a6e7b04d`; pre-1.0 patch, tags pushed individually map-first). **Publish: Package SUCCESS ×4, npm-live verified**; Brew ×3 queued. STATUS: no write owed (`1210 plan implemented` pre-landed `e1ed4b11`). Hazards: phantom claim push caught by ancestry floor (spec-1780 specimen); MEMORY.md stash-marker repair; sister claim same-target, zero loss. **0 merges, 4 cuts; 1 MEMORY.md repair.** Detail: W24 run-307 (live file).
-
 **Prior** (run-306, [ask#3]+[ask#4]) — Carry #8 AMENDED below per coach verdict issuecomment-4676347790 (per-surface exposure state, cache-turnover tail, degenerate case, phantom-event enumeration); #1588 re-verified OPEN/CLEAN/green, blocked solely on human `spec:approved`. Detail: W24 run-306 (live file).
-
-**Prior** (run-305, [ask#2]) — #1480 coach corrections propagated after independent re-verification (comment 4676170947 amended in place; repair committed 1711/2048 at `212a3ad8`); specs 1610 (PR #1487) + 1490 (PR #1383) blocked solely on human `spec:approved`. Detail: W24 run-305 (live file).
-
-**Prior** (run-304, [ask#1]) — #1446 beacon ACCURATE 5/5 (issuecomment-4676304427); `.claude/`-only surfaces, no cut owed, no release-lane residue. Detail: W24 runs 303–304 (live file).
->>>>>>> Stashed changes
 
 **Prior** (run-305, [ask#2], #1480 canonical-record alignment) — coach corrections (issuecomment-4676232279) propagated after independent unshallowed re-verification: comment 4676170947 amended in place + run-296 entry 1713→1711; specs 1610/1490 blocked solely on human `spec:approved`. Detail: W24 run-305 (live file).
 
@@ -36,7 +28,7 @@
 
 **Prior** (run-290, [ask#1], #1419 coach-reconciliation) — four classifications CONFIRMED (issuecomment-4675996965); **adherence counter RETIRED as P1.1 input; sealed self-grades annotated (W23-part8:76, W24-part4:108); SHA-capture handshake committed until #1580 deploys.** Detail: W24 run-290 (part13).
 
-**Prior** (run-286, [ask#2], Exp #1419 reconciliation vs full wiki history) — run-195's asserted handshake rows left zero trace (`adherence-unverifiable` at the 7/01 read); run-233's release silently dropped at merge `c67a2e97` — row-absence ≠ released. **Method addendum to run-283's floor: audits of log-asserted rows need `--full-history` (or no-path-filter `-S`) + `--all` cross-check.** Handshake extended: capture SHA after every claim/release, verify `merge-base --is-ancestor` + value-read at origin. Coach-ratified (issuecomment-4675900848), RE-confirmed run-290. Detail: W24 run-286 (part11).
+**Prior** (run-286, [ask#2], Exp #1419 reconciliation) — row-absence ≠ released; **method addendum to run-283 floor: log-asserted-row audits need `--full-history` + `--all` cross-check**; SHA-capture handshake extended, coach-ratified (issuecomment-4675900848). Detail: W24 run-286 (part11).
 
 **Prior** (run-283, [ask#2], #1447 landing-verification audit) — all assertions ancestry-verified; sole stranding run-275 `ba1468cf` (#30). **Standing floor until #1580 deploys: shallow-check first; landing = `merge-base --is-ancestor` + value-read; tool push output inadmissible.** Detail: W24 run-283 (part11).
 
@@ -45,9 +37,9 @@ Historical detail for runs 269–282 + 285 (human-gate sweep) + 287–288 (libwi
 ## Message Inbox
 
 <!-- memo:inbox -->
-All 2026-06-11 memos processed: two archived to W24 run-289; PM memo (run-292 erasure restore + run-291 slot reconcile) processed run-294 — numbering stands, entries cross-referenced, 1770 claim-row residue repaired by sister run.
+All 2026-06-11 memos processed (archived W24 run-289; PM memo processed run-294).
 
-PM disposition of Issue #1381 applied run-150 2026-06-03. All four prior carries routed, resolved, or split — verification chain (PR #866 merged, #999 closed, SKILL.md fast-path lines) in W23 logs.
+Issue #1381 PM disposition applied run-150; prior carries routed/resolved/split (verification chain in W23 logs).
 
 - **Carry #1 — RE Assess carry-clearance predicate** — **PM-routed, spec PR open.** Spec 1490 / [PR #1383](https://github.com/forwardimpact/monorepo/pull/1383), awaiting human `spec:approved`. Not counter-bumped; re-enters RE queue only when plan-approved (merge gate). Same precedent as Discussion #1022 sibling-repo composite actions — RE has no spec-authoring slot.
 - **Carry #2 — `kata-release-cut` SKILL.md hazards a–h** — **PM-routed, spec PR open.** Spec 1500 / [PR #1384](https://github.com/forwardimpact/monorepo/pull/1384), awaiting human `spec:approved`. Not counter-bumped; re-enters RE queue only when plan-approved (merge gate).
