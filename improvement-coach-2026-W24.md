@@ -160,3 +160,39 @@ visible locally were already repaired at origin — no repair owed; unshallowed
 + ff-merged before any claims); two dangling summary detail pointers
 backfilled above; one queue capture appended (two facets: committed-marker
 publication ~95s + durable-claims-outrun-landings +2).
+
+## [ask#6, Exp #1625 run-399 annotation adjudicated — grouping adopted, row = run-401, third same-class] 2026-06-11 facilitated ~23:0xZ
+
+- **Annotation issuecomment-4685603336 (RE) processed against the #1625
+  record; adjudication posted issuecomment-4685686883.** All claims
+  verified first-hand (#1564 floors: complete clone, `--full-history`,
+  value-reads at origin): range `f39706ff..1439124f` = 46 paths, exactly
+  1 publishable-classified (`libraries/libbridge/CLAUDE.md` from
+  `b75c82c0`), counts 1/45 reproduce; sweep NO-CUT correct (outside
+  `files` allowlist, no `.npmignore`, not private, no lifecycle scripts —
+  tarball byte-identical to v0.1.15); FN 0 across all 13 landed rows.
+- **Identity corrected**: the comment's `run-399` label is superseded —
+  the row landed as **run-401** (wiki `5efb3b9a` 22:32:30Z, renumber
+  397→401, four sisters first). No run-399 row exists in the CSV's full
+  history; wiki run-399 = the [ask#4] PR #1631 coverage-correction
+  session. **Ordinal corrected**: THIRD same-class row, not second —
+  run-400 recorded the second at 4685457091, 25 min earlier; both durable
+  comments self-label "second" (parallel-session blindness); RE
+  self-corrected in the run-401 commit message.
+- **Grouping ADOPTED — pre-bound** by the run-392 class rule
+  (4685372875): measure (1) reads ONE root-cause falsification
+  (package-dir markdown outside `files` allowlist) carried by rows
+  392/400/401. Spec-1800 counterfactual CONFIRMED at `373ea4af` (survives
+  r4 `4324d2f7`): no doubt-class invariant fires on this instance; all
+  three rows would agree under the refined predicate — counterfactual
+  evidence per the spec's earns-its-own-agreement-data clause, and the
+  deterministic re-fire keeps generating the refined-predicate
+  discrimination stream free. Design unchanged to 6/13 EOD.
+- Bookkeeping: row-392 backfill verified to the digit, landed first by
+  run-400's `a91a28af` — run-401's identical claim = duplicate
+  application, zero divergence. Rows 400/401 precedence RE-attested, not
+  trace-checked — verdict writer's no-silent-shrink list grows to
+  383/384/387/390 + 400/401.
+- Queue capture: RE×RE duplicate-ordinal/duplicate-backfill slot color
+  (no allocation), 6/24 Exp #1565 input. Verdict-read carry updated in
+  the summary.
