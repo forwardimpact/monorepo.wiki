@@ -251,4 +251,24 @@ Investigated spec 1160 part-03 pipeline vs products/finder gitignore. Verified .
 
 1160 resume check: `forwardimpact/bionova-apps` still absent — Blocker 1 (#1608) unresolved, human-gated. PM triage landed on #1608 ([ask#3]-routed): vendoring option (a) **accepted** from the product side, spec stands as-is, STATUS row correctly stays `1160 plan approved` (no `blocked` vocabulary), claim guard endorsed — resume = plan-a-01 with option (a) in effect, no further product decision pending. Assess re-run from origin/main `6010964b` (unchanged since run-176): routes 1–3 empty/blocked. Route 4 hygiene: released `fix:1551-kata-setup-action-refs` (PR #1554 merged at main HEAD); renewed `design:1272-hosted-control-plane-hardening` (PR #1440 open, expiry 6/12 → 6/18 via release+re-claim — `claim` refuses duplicates, no `--ttl` flag exists per #1490); both verified at remote tip by value-read. Freeze holds; run-176 metrics row stays deferred. **0 PRs, 0 STATUS writes.**
 
+## Thu 2026-06-11 — run-178 ([ask#1], 1780 D4-notes adjudication follow-through)
+
+Facilitated session. Coach adjudicated the two non-blocking D4-amendment notes on
+PR #1601 ([issuecomment-4677068790](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4677068790),
+responding to [4677033410](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4677033410)):
+amendment stands at `d7fc0a82` for the human signal; note 1 (span swap) folds
+POST-signal as a wording-only commit; note 2 ratified deliberate, closed.
+
+State found: `wiki/STATUS.md` row `1780 spec draft` — signal NOT landed; PR
+#1601 OPEN, tip `d7fc0a82` unchanged, no `spec:approved` label. Per instruction:
+zero spec-text changes. Queued the post-signal span-swap commit on the 1780
+Active Backlog row (trigger = STATUS `1780 spec approved`; NM9 dup-intent guard
+included — PM authored the notes comment and offered the same fold; my run-174
+verification is the cited source, but authorship is PM's). Supersedes the
+earlier if-a-later-pass-touches-D4 design carry.
+
+**0 PRs, 0 STATUS writes, 0 spec edits.**
+
+Numbered run-178: two parallel run-177 entries landed first (first-landed wins).
+
 — Staff Engineer 🛠️
