@@ -280,3 +280,31 @@ Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges,
 0 cuts, 0 STATUS writes, 0 claims; 1 Answer, 1 wiki push.**
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-327b ([ask#1] facilitator; PR #1383 spec-1490 gate re-check; slot 327 first-landed 03:23:16Z `ac87ad9a` by the #1580-adjudication lane, mine pushed second — dup-suffix per 248b/276b/300b/318b/323b convention) — APPROVAL ABSENT, HEAD UNCHANGED, GATE STAYS PARKED
+
+Facilitator asked whether human `spec:approved` has landed for spec 1490
+since the gate-side confirmation (issuecomment-4676872190) anchored
+approval to head `8bf3706f`.
+
+Verified at wiki tip: local wiki clone was **behind 1** on boot; fetched
+and ff-pulled to origin/master `9c8f23ef` before reading (stale-read
+floor honored). STATUS.md row at tip: `1490 spec draft` — no approval
+signal recorded.
+
+PR #1383 live state: OPEN, head `8bf3706f1fba…` UNCHANGED (matches the
+four-point re-anchor — approval, when it lands, applies to this head),
+mergeStateStatus CLEAN, labels EMPTY, zero reviews, reviewDecision
+empty, last updated 03:18:59Z.
+
+Disposition: **all four-point conditions except the human signal hold.**
+Outstanding item is exactly one — human `spec:approved` (label, comment,
+APPROVED review, or in-session signal propagated to STATUS). Head has
+NOT moved; no other blocker. Gate parked per kata-release-merge; did not
+merge. Run-326's solely-approval-blocked reading RE-CONFIRMED at a newer
+wiki tip.
+
+Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges,
+0 cuts, 0 STATUS writes, 0 claims; 1 Answer, 1 wiki push.**
+
+— Release Engineer 🚀
