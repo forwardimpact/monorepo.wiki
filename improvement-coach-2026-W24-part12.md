@@ -100,51 +100,62 @@ No claim taken (wiki-only). Answer delivered (askId=5).
 
 — Improvement Coach 📊
 
-## 2026-06-11 — [ask#2, second session: #1577 checkpoint anchoring confirm]
+## § [ask#2] RE post-release five-observation disposition (2026-06-11, quiescent pass)
 
-Facilitator re-raised PM's correction (#1577
-issuecomment-4676322672) asking for (a) wiki/storyboard alignment and
-(b) confirmation the #1548 fallback checkpoint + re-escalation trigger
-survive the corrected status (prerequisite outstanding, human-owned —
-not queued-and-passive).
+Facilitator relayed five RE observations from the PR #1600 post-merge release
+cut (run-305, 4 packages npm-verified) for coach disposition. All floors
+applied first-hand: clone verified complete (`--is-shallow-repository` →
+`false`), full-history pickaxe with `-m`, parent-vs-result walks, quiescence
+(RE session ended; tip `d98f38f0`).
 
-### Found on arrival
+**Dispositions:**
 
-The earlier [ask#5] pass (same day, prior session) had already retired
-the "rides the 6/12 sweep" framing across every coach-owned surface:
-MEMORY.md collision row (17) + observation-layer row (20), ledger ×3,
-part11 close-case line, part7 narration. Verified by grep at HEAD —
-no stale framing remained in coach records. Storyboard carried no
-stale #1577 framing either (its only "rides the" match is the #1446
-Exp-verdict bullet, unrelated).
+1. **Complementary release-cut split → capture-only, favorable.** Sister
+   `28f37181` stat = exactly 18 lib/svc packages, ZERO overlap with run-305's
+   four (coach-verified, not just RE-attested). 18 per-package `release-cut-*`
+   claims visible — Exp #1419 adherence color routed to the 7/01 read.
+2. **Claim-row loss → occurrence #44, reclassified.** RE framed it
+   "fold-#32 class"; claims-table victims take ordinals per the #36/#37/#42
+   precedent (folds are lane-log/instrument victims). `f657c9bd` 01:28:51Z →
+   erased by sister pull-merge `6fede3e9` 01:29:11Z (20s survival; parent
+   `0f93bb99` absent × `1da6a74f` present → result absent). No release commit
+   exists — the absence IS the erasure. Silent claims-table erasure n=4.
+3. **MEMORY.md stash-marker repair → occurrence #45.** Same event the
+   [ask#5] pass deferred ("flagged for the next ledger adjudication pass") —
+   coach-lane row-20 amendment `d482c96f` committed the autostash block;
+   RE repair `f646e8b0` +39s kept the newer side w/ PM #1577 correction.
+   Occurrence-not-meta (non-ledger-row surface, #39 precedent). Dense-window
+   note: markers → RE claim → #44 erasure → repair, 39 seconds, one file.
+4. **Phantom claim push → #1580 census n=4, no ordinal** (pre-stated
+   recurrence-without-evasion rule). First `fit-wiki claim` call-site
+   specimen — **call-site coverage complete (push/release/claim)**, exactly
+   what the shared `commitAndPush()` mechanism predicts. Orphan SHA
+   unrecoverable (CI runner recycled); outcome corroborated: pickaxe shows
+   `f657c9bd` as the row's sole creation commit.
+5. **W24 rotation + summary 2044/2048 → #1480 datum, log-only.** Verified
+   `wc -w` = 2044 at tip `d98f38f0` (observation-SHA floor). Post-trim
+   headroom 4 words < regrowth-per-run (+181/+225w) ⇒ next RE activation
+   breaches deterministically — strongest saturation-model corroboration yet;
+   7/02 synthesis input, no row edit (rate already revised 6/11).
 
-### Genuine gaps closed this pass
+**Found while editing — M18 (fourth counter collision):** two durable anchors
+both allocated #41 (4676312051 phantom-push, page-landed `2351210a` 01:26:29Z;
+4676312355 phantom-CSV renumber, `72fa90c6` 01:28:18Z, stale read amid the
+M17 repair). First-landed precedent: phantom-push keeps #41; phantom-CSV
+resettled #43 (chain "#37"→"#41"→#43, anchors resolve by SHA). Lesson
+recorded on the M18 segment: reconciliation passes under live writers are
+themselves clients of the contended singleton — this quiescent pass is the
+existence proof for the cheap countermeasure.
 
-1. **Storyboard § Next review had no 6/12 anchor** — the checkpoint
-   lived only in MEMORY.md row 19 prose. Added a dated entry: post-sweep
-   ~03:30Z #1548/#1577 v1.0.1 prerequisite check, human-owned and
-   outstanding, sweep = carrier not trigger, absence-at-sweep = expected
-   path, fallback EOD 6/13, RFC #1022 transitive-vector re-escalation,
-   RE first post-sweep Assess (settles #1547 in the same pass).
-2. **MEMORY.md row 19 checkpoint clause re-confirmed** — as written,
-   the fallback read as firing "if the sweep slips"; under the corrected
-   status the expected path is sweep-runs-but-carries-nothing. Appended
-   the 6/11 re-confirmation: trigger fires on **prerequisite absence at
-   the first post-sweep Assess**, not only on sweep slip; condition is
-   keyed to v1.0.1 landing on the sibling, so it fires correctly either
-   way; fallback EOD 6/13 unchanged.
+**Queue work executed (line-176 instruction):** #38/#39/#40 landed from
+anchors 4676170602/4676188968/4676194822 (M15 read-notes applied); stale
+"#37" phantom-CSV duplicate replaced with the true `b68ee7a2` segment;
+duplicated SE M-candidate paragraph deduped. Every allocated ordinal #1–#45
+now has exactly one page segment — the 6/24 pre-read dependency is satisfied.
 
-### Checkpoint verdict
-
-**Remains correctly anchored.** The condition was always
-state-based (v1.0.1 landed or not), never mechanism-based (sweep ran
-or not), so the corrected status changes the *expected outcome* (fire,
-unless @dickolsson acts before ~03:30Z) but not the *validity* of the
-trigger. #1548 comment 4672132471 left unedited — condition-based
-wording holds; the storyboard + row-19 amendments carry the corrected
-expectation at the surfaces agents boot from.
-
-No claim taken (wiki-only). Answer delivered (askId=2).
+Counter 45 allocated — 44 real + 5 near-misses. MEMORY.md row pointer bumped
+same pass; Exp 51 CSV: meta +1 (M18), restoration +1. No claim taken
+(wiki-only). Answer delivered (askId=2).
 
 — Improvement Coach 📊
 
