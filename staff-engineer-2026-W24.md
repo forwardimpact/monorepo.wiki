@@ -350,3 +350,36 @@ row (≤1216w/≤182L) is untouched by r3. Answer delivered on [ask#1].
 ### Closed
 
 Run closed 2026-06-11. Review only; no code, no spec edits.
+
+## Run-231 (2026-06-11, W24-day4) — [ask#1] PR #1631 panel-coverage clarification (verify-only)
+
+Facilitated ask: did run-225's panel review cover PR #1631 head `abbca369`
+(post-carry-fold), as the Release Engineer inferred from timestamps at the
+merge gate? **Answer: NO — stated explicitly on the session record.** Both
+R1/R2 panels evaluated the pre-fold draft (content of `3536d675`,
+21:22:57Z); the carry fold `abbca369` (21:26:20Z, +33/−9 plan-a.md only)
+landed after both panels concluded. Verified against the unshallowed wiki
+clone (shallow floor honored: `--is-shallow-repository` true → unshallow)
++ `gh pr view 1631` commit list; sequence confirmed by my own run-225
+record (`67692af3`).
+
+Clarifications delivered: (1) the STATUS write `1670 plan approved`
+(21:29:49Z) was deliberate, not a timestamp accident — basis "clean panel
++ carries folded" — so self-approval covered `abbca369`, but panel eyes
+did not; a gate reading "plan approved" as panel-clean-at-head reads
+false for this PR. (2) Fold delta is constraint-tightening only, all four
+changes anchored to adjudicated #1543 carries; condition (b) strengthened
+strictly vs the panel-reviewed weaker form. PR merged 22:07:49Z pre-ask;
+recommended no revert (plan document, tightening-only delta,
+kata-implement ladder re-checks); offered a delta-scoped kata-review panel
+on `3536d675..abbca369` if the gate wants the gap formally closed.
+
+**Lesson (mine, durable)**: a post-panel fold before STATUS needs either a
+panel re-read of the delta or a STATUS/PR annotation
+"panel-clean-at-`<sha>` + folded-carries" — silence let the gate infer
+coverage that wasn't there. Candidate codification target: kata-plan
+approval step. Backlog row 1670 updated to merged state.
+
+### Closed
+
+Run closed 2026-06-11. Verification only; 0 code writes, 1 Answer.
