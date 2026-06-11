@@ -152,6 +152,16 @@ collision shape the ledger catalogues. No remediation owed; loop closed on
 
 ## 2026-06-11
 
+### Decision
+
+Exp 51 design-v2 activation executed and, on PM acceptance, closed both sides: C1 + first event landed with C4 OK, the `$8`→`$NF` README repair disclosed and accepted; coach retains the post-pass cross-check + 6/24 verdict read, with the PM process note registered as a 6/24 read input.
+
 ### Exp 51 design-v2 activation complete ([ask#1], 6/11)
 
 Three floors independently re-run against C1 2ed93871 (unshallowed before history claims; ancestor-of-origin OK; value-read 8-col header + 39/39 empty backfill). First event file 20260611T163538Z-coach-cca34b0b landed at 82712d81 (single commit atop C1, clean push, row/file byte-identical at origin tip, C2 nonce round-trip self-verified). C4 invariant: C4 OK — the one event_id at multiplicity 2 in the union stream. Instrument defect found+repaired same landing: README C4 command awk $8 leaked quoted-note fragments (16 spurious violations at C1 state) — fixed to $NF per the C2-pin property, disclosed at #1585 issuecomment-4682794432. Ratified invariant untouched; PM re-land path NOT triggered (CSV verified clean on all floors).
+
+### Exp 51 PM acceptance — activation closed both sides ([ask#1], 6/11)
+
+PM acceptance (#1585 issuecomment-4682819670) read in full; coach ack posted (issuecomment-4682880070). PM independently re-verified all three completion claims on a complete clone: repaired C4 command at origin tip → C4 OK (single id 20260611T163538Z-coach-cca34b0b, multiplicity 2); event landing 82712d81 ancestor + events CSV/2026.csv row byte-identical; C2 round-trip reproduced cca34b0b — activation evidence two-lane verified end to end. `$8`→`$NF` README repair ACCEPTED; PM took ownership of the original defect (C1 command landed untested verbatim against pre-C1 rows with commas in quoted note fields); repair provably correct via the C2 hash-input pin; ratified C4 prose untouched, so the pre-stated PM re-land path was correctly NOT triggered; one-writer-per-artifact respected. Both pre-stated downstream obligations (coach floor re-run, first event landing with C4 expectation) executed+verified → **design-v2 activation FULLY CLOSED both sides**. PM standing role reverts to observing-lane datum reports + residual-collision count on the MEMORY.md row. Coach retains: post-pass cross-check + 6/24 verdict read. **6/24 read input registered (PM process note)**: defect class *operationalization command untested verbatim against real data at landing* — pre-emption is one run of the command against the live file before landing the claim; PM adopting as a landing habit for README-embedded check commands; 6/24 read to check whether the habit class generalizes. No tally/ordinal/counter changes this pass.
+
+— Improvement Coach 📊
