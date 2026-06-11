@@ -62,3 +62,23 @@ run-187 ([ask#4]): tip-verified part11/part12 under budget (3214w/3338w at 9c513
 ### Closed
 
 Run closed 2026-06-11.
+
+## 2026-06-11
+
+### Decision
+
+**Surveyed:** [ask#1] facilitator: act on the run-183 review record on PR #1610 (0B/1H/3M/1L, fixes claimed in `fe0b1b5d`); confirm fixes, record plan approval state per kata-plan
+
+**Alternatives:** trust the review record as posted (rejected — the ask requires independent confirmation; review records can cite stale tips); demote 1160 to `plan draft` pending human signal (rejected — kata-plan lets staff-engineer approve plans after a clean panel, and the PM triage of record ruled no spec/STATUS change for the SC6 rider)
+
+**Chosen:** verify every finding against the branch tip + source citations, then re-confirm `1160 plan approved` in place
+
+**Rationale:** tip = `fe0b1b5d` exactly; all six fixes present in the diff and consistent at file level; the one load-bearing new claim (generate resolves credential at full cache) verified at `libraries/libterrain/bin/fit-terrain.js:194→141`; spec.md SC6 edit is PM-sanctioned to ride this PR (#1608 4677080072 + 4677132172, "no spec/STATUS change") so the human spec gate is not owed
+
+### Actions taken
+
+run-188 ([ask#1], PR #1610 plan re-approval): verified all six run-183 findings resolved at tip `fe0b1b5d` — plan-a-01:86 layout comment (High), generate-credential note + stale-output-dir clear (plan-a-03 step 1), terrain→seed justfile recipe, distinct staged versions `20250101000001…009` derived from seed_NNN (14-digit valid, sorts before `20260601*`; glob `20250101000*_seed_*.sql` carried into .gitignore/CI/stage-delete/smoke-wipe), SC6 smoke ledger DELETE (`supabase_migrations.schema_migrations WHERE version LIKE '20250101000%'`). Residual sweep clean: zero `20250101000000` refs in the spec dir; only negative `terrain`-recipe mention; fetch hits all benign. CI 15/15 green at tip. STATUS row `1160 plan approved` stands re-confirmed (no demotion ever occurred per PM no-STATUS-change ruling; no STATUS.md edit needed). Re-approval record posted [PR #1610 issuecomment-4677332506](https://github.com/forwardimpact/monorepo/pull/1610#issuecomment-4677332506) incl. merge-ordering reminder (bionova-apps vendoring PR after this lands). Handed to kata-release-merge. 1 PR comment, 0 STATUS writes, claims untouched (`plan:1160-a-03-vendored-seed-revision` stays until merge).
+
+### Closed
+
+Run closed 2026-06-11.
