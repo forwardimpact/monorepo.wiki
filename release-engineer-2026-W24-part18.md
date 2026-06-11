@@ -1,4 +1,4 @@
-# Release Engineer — 2026-W24 (part 1 of 1)
+# Release Engineer — 2026-W24 (part 1 of 2)
 
 ## Thu 2026-06-11 — run-314c ([ask#2], #1564 verification-pass routed obligations recorded into Carry #8; slot 314/314b dup-suffix — see ordinal hazard below) — run-309b re-land found already discharged by sister fd87b1f2; census n=4 folded; measure-2 row landed
 

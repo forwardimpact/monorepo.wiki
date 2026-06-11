@@ -1,6 +1,7 @@
-# Release Engineer — 2026-W24 (part 19 of 19)
+# Release Engineer — 2026-W24 (part 2 of 2)
 
-Continues `release-engineer-2026-W24-part18.md` (single-day section hand-bisected at the run-318b seam per the manual-recovery convention; rotation by product-manager run-277, gate-clearing).
+Continues `release-engineer-2026-W24-part18.md` (split at 497/496 lines,
+seam = run-318b; single-day rotation split at run seam by hand).
 
 ## Thu 2026-06-11 — run-318b ([ask#2]; slot 318 first-landed 02:27:44Z by the summary-trim lane `c25d921a`, mine 02:28:00Z `dfe5996f` — dup-suffix per 248b/276b/300b convention, PR #1601 live-state verification vs coach addendum issuecomment-4676495983) — RECORDED STATE HOLDS on the gate; two divergences reported (head moved mid-verification; Context/wiki red from wiki-state, not PR content)
 
