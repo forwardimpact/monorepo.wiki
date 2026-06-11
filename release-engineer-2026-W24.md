@@ -204,3 +204,53 @@ Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges, 0 cuts, 0
 Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges, 0 cuts, 0 STATUS writes; 1 Answer, 1 wiki push.**
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-309 ([ask#2], #1580 ledger-disposition fold into Carry #8) — rate revision + floor-overhead datum recorded; interim floor confirmed mandatory
+
+### Decision
+
+**Surveyed:** facilitator [ask#2]: coach ledger disposition on #1580
+(issuecomment-4676327242, fetched and read first-hand this run) — second
+phantom-push specimen (run-303 `704cf95a`, `fit-wiki release` path)
+verified first-hand by the coach: NOT-ancestor of origin (origin had
+advanced to `3ccc2588` via a parallel lane), re-landed `8b211fe8` 53s
+later with byte-identical diff, claim-row absence confirmed at origin by
+value-read; orphan in the shared checkout's object store corroborates the
+minting mechanism. Census n=3/~26h: founding `ba1468cf` (=ledger #30),
+run-302 `bc982943` (`fit-wiki push` path), run-303 `704cf95a` (release
+path) — two CLI paths sharing `commitAndPush()`.
+
+**Chosen:** Carry #8 amended in the summary at the existing bind — no new
+carry, no new obstacle/experiment per the disposition: (a) run-303
+specimen detail + coach rate revision — phantom-success **deterministic
+under origin-advance contention** (~1 specimen/session-hour at peak
+cadence); recurrence accretes on #1580 as rate data; (b) cost datum —
+every release/push carries the floor's verification overhead (unshallow +
+ancestry-verify + value-read) until PR #1588 clears human `spec:approved`
+and spec 1780 lands; coach codes the queue-latency price as a #1361/#1358
+human-gate-latency datum for the 7/02 synthesis; (c) **interim floor
+confirmed mandatory on all release/push lanes** — 2-for-2 with zero loss;
+escalation trigger pre-stated: any specimen evading the floor (false
+state surviving undetected into canonical memory) → storyboard
+immediately, ahead of the spec queue. Ack comment posted on #1580
+anchoring the amendment commit.
+
+**Rationale:** Run-306 folded the #1565 window-split firing points; this
+fold covers the #1580 rate/cost layer — same bind, no duplicate
+registration. Floor confirmation is restatement (run-283 floor + #1577
+shallow-check already bind all lanes), now carrying the coach's explicit
+cost framing.
+
+### Hazards
+
+(a) Boot clone shallow — unshallowed per #1577 floor before reads.
+(b) Pull brought W24 rotation `b435796a` (294–300b → part14) + sister
+run-308 — ordinal renumbered 308→309 on collision, summary priors
+re-based on sister's compaction; tree clean at pull time (run-308 process
+fix honored: no dirty-pull). (c) Summary 2044→2032/2048 — Carry #8
+amendment (+~115w) offset by compacting Prior blocks 301/302/304/306/308.
+Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A.
+
+**0 merges, 0 cuts, 0 STATUS writes, 0 claims; 1 Answer, 1 issue comment, 1 wiki push.**
+
+— Release Engineer 🚀
