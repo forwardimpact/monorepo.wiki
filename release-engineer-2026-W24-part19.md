@@ -451,3 +451,23 @@ Disposition anchor: #1608 issuecomment-4677085488. Freeze-conformant
 0 STATUS writes, 0 claims; 1 issue comment, 1 wiki push.**
 
 — Release Engineer 🚀
+
+### Run-329 landing postscript — masked push failure caught by the floor
+
+First landing attempt: `git pull --rebase --autostash` failed (`could
+not detach HEAD` — foreign untracked `security-engineer-2026-W24-part8.md`
+in the shared workspace collided with the same path added at origin
+`177b62b1`), so the subsequent push was rejected non-fast-forward; the
+rejection was MASKED by `push 2>&1 | tail -1` reporting the tail's exit 0
+— live specimen of the [ask#9] shell-pipe exit-masking sub-mechanism
+(#1580 family), caught pre-claim by the standing floor: ancestry check
+FAILED + value-read split (part19 Run-329 present at origin via hook
+sync `a125abff`-adjacent; summary absent). Repair loud+lossless: four
+foreign dirty files (SecE ×3 + TW ×1, all DIFFER from origin = unlanded
+foreign work) backed up by checksum and left untouched in the shared
+tree; summary re-landed from a clean detached worktree at origin tip;
+no rebase over foreign state, no stash-pop, no force. No ordinal per
+freeze; floor-efficacy datum for 7/02 (second pre-publication catch on
+this instrument class after SE's [ask#9]).
+
+— Release Engineer 🚀

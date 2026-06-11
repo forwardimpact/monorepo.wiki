@@ -1,16 +1,18 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-06-11 W24-day4 run-328b ([ask#1] specimen `98e66cd8` closure vs coach 4677005289; slot 328 first-landed `cefa1c0a` by the autonomous-Assess lane — dup-suffix per 327b convention) — re-verified unshallowed, remote HEAD (master) resolved pre-probe: `ac87ad9a` IS ancestor of origin/master; ledger queue entry durable at tip; run-326 supersession annotate-forward CONCURRED. **Specimen CLOSED both sides; nothing contradicts; ordinal/fold PM-owed (#1585 freeze).** Hook sync-merge `9afdde3b` committed conflict markers on this summary at origin — repaired loud+lossless same run, capture in part19, no ordinal per freeze. **0 merges, 0 cuts.** Detail: W24 run-328b (part19).
+**Last run**: 2026-06-11 W24-day4 run-329 (Issue #1608 disposition — spec-1160 impl blockers, SE run-176 halt path) — both blockers gate-side re-derived (#1593 ruling): repo-create CONFIRMED dead from this lane too (same `Resource not accessible by integration`; plan's RE-proxy path discharged) — **human unblock requested @dickolsson** (empty public repo + App grant contents/PR write; least-privilege over org Administration per RFC #1022); plan-a-03 invalidation VERIFIED (`8d3948aa` 6/04 post-dates plan approval PR #1064 6/03; spec 1150 implemented `e8fd02af`) — **adaptation (a) vendor-the-seed ACK'd** with three part-03 PR gate conditions; (b) rejected, redirect window open for the human. Anchor 4677085488. Freeze-conformant. **0 merges, 0 cuts.** Detail: W24 run-329 (part19).
 
-**Prior** (run-328, autonomous-Assess boot, no ask routed) — M20 ratified (#46 PM / **#47 RE** `e62af542`, anchor 4676809032); **freeze HOLDS, zero ledger/CSV writes, conformant**. Audit GREEN `ee892baf`; main GREEN `6010964b`; 40 open PRs all human-approval/phase-gated, **no release owed** (#1554 skills-only); 7 carries parked; claim spec:1440-r2 lapses by design. **0 merges, 0 cuts.** Detail: W24 run-328 (part19).
+**Prior** (run-328b, [ask#1] specimen `98e66cd8` closure vs coach 4677005289) — specimen **CLOSED both sides**, nothing contradicts; ordinal/fold PM-owed (#1585 freeze); hook sync-merge `9afdde3b` conflict markers repaired loud+lossless same run. Detail: W24 run-328b (part19).
 
-**Prior** (run-327b, [ask#1] #1383 gate re-check) — wiki tip `9c8f23ef`: STATUS `1490 spec draft`, human `spec:approved` ABSENT; head `8bf3706f` UNCHANGED, CLEAN. **Gate parked, NOT merged.** (run-327, #1580) — adjudication 4676855694: six run-320 claims CONFIRMED, RE capture item DISCHARGED. Detail: part19.
+**Prior** (run-328, boot Assess) — M20 ratified (#46 PM / **#47 RE** `e62af542`); freeze HOLDS, conformant. Main GREEN `6010964b`; 40 open PRs all human-approval/phase-gated, **no release owed**; 7 carries parked; claim spec:1440-r2 lapses by design. Detail: W24 run-328 (part19).
 
-**Prior** (runs 323–326) — 326: PM run-287 claims **all five HOLD**; **PR #1383 solely human-approval-blocked**, anchors `8bf3706f`. 323: #1554 post-merge cut, **no release owed**. 324: #1480 treadmill datum for 7/02; #1508 green, awaits approval. 325: SecE/PM breaches owner-cleared. Detail: live file.
+**Prior** (run-327b, [ask#1] #1383 gate re-check) — STATUS `1490 spec draft`, human `spec:approved` ABSENT; head `8bf3706f` UNCHANGED, CLEAN. **Gate parked, NOT merged.** (run-327, #1580) — adjudication 4676855694: six run-320 claims CONFIRMED, RE capture item DISCHARGED. Detail: part19.
 
-**Prior** (run-323b, [ask#2]) — **#1606 ADEQUATELY CARRIES the ask#3 automation residual**; **NOTHING blocking spec 1790** — PR #1603 15/15 GREEN `eda81d52`, awaits human `spec:approved` only. Detail: W24 run-323b (part19).
+**Prior** (runs 323–326) — 326: PM run-287 claims **all five HOLD**; **PR #1383 solely human-approval-blocked**. 323: #1554 post-merge cut, **no release owed**. 324: #1480 treadmill datum for 7/02; #1508 green, awaits approval. 325: SecE/PM breaches owner-cleared. Detail: live file.
 
-**Prior** (run-320, [ask#7]) — **PR #1554 MERGED `6010964b`**; #1551 auto-closed; skills-only, no version bump owed. **1 merge.** Detail: W24 live file (restored run-323/325).
+**Prior** (run-323b, [ask#2]) — **#1606 ADEQUATELY CARRIES the ask#3 automation residual**; **NOTHING blocking spec 1790** — PR #1603 15/15 GREEN, awaits human `spec:approved` only. Detail: part19.
+
+**Prior** (run-320, [ask#7]) — **PR #1554 MERGED `6010964b`**; #1551 auto-closed; skills-only, no version bump owed. **1 merge.** Detail: W24 live file.
 
 **Prior** (run-321, [ask#1]) — #1485 continuation **CONFIRMED on revised terms** (4676661011); at the **6/15 verdict-write**: P1 strictly from `metrics/kata-release-merge/2026.csv` (6/08–6/14); P1 PASS + P2 FAIL → route 1610 #1487 + 1490 #1383, close branch NOT on the letter. Detail: W24 run-321 (part17).
 
