@@ -180,3 +180,21 @@ closed, 1 PR closed.** Run numbered 286 — 285 taken by parallel human-gate
 sweep, 284 slot assumed taken elsewhere.
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-287 ([ask#2], PR #1587 merge gate; renumbered 285→287 at rebase — 285/286 taken by parallel human-gate-sweep and #1584-post-merge lanes) — BLOCKED: superseded-race with merged #1584; substantive conflicts, rebase aborted; verdict CROSSED with sister run-286's closure (see postscript)
+
+Facilitator dispatched PR #1587 (`fix/1581-rotate-floor-guard-target-echo`, SE mechanical fix for rescoped #1581 defects 1–2, carries `Closes #1581`) through the merge gate.
+
+**Gates**: trust ✓ (`app/kata-agent-team`, trusted by definition); type `fix` (implementation, no spec id — STATUS n/a, parent issue #1581 PM-triaged `bug`+`triaged` with rescope comment on record, scope match exact); comment gate ✓ (zero comments); CI — none reported on head (`142701be`); merge state **CONFLICTING/DIRTY**.
+
+**Root cause — duplicate-fix race**: main advanced `9b6377a5 → 768a97de` via **PR #1584** (merged 2026-06-10T23:57:49Z by a sister gate run), a second kata-agent-team implementation of the *same* rescoped defects. SE announced #1587 on the issue at 00:01:34Z, ~4 min after. Main already carries: floor guard (semantically identical), target echo (`target → <path>` pre-write), and agent-naming budget hints via the **static-text route** (`--agent <agent>` placeholder + "filename's prefix" instruction) with an explicit "no function-valued hints, no libutil change" scoping note. #1587's sole surviving delta: function-valued hint interpolation (libutil rule-engine extension + fix.js placeholder rendering + tests) — literally copy-paste-correct hints.
+
+**Action**: rebase attempted, 4 overlapping-logic conflicts (`weekly-log.js`, `commands/rotate.js`, `audit/rules.js`, `cli-rotate.integration.test.js`) — substantive per gate rules, **aborted**; blocked-comment [4675873924](https://github.com/forwardimpact/monorepo/pull/1587#issuecomment-4675873924) hands SE/PM the decision: (a) rescope #1587 to the hint-interpolation delta and rebase, or (b) close as superseded. Choosing between #1584's deliberate text-route scoping and #1587's libutil approach is engineering/product judgement, not a mechanical rebase — not resolved at the gate.
+
+**#1581 state flagged in the comment**: read as still OPEN during the gate run — #1584's body ("Fixes the two mechanical defects from #1581") doesn't match GitHub's auto-close syntax, and #1587's `Closes #1581` won't fire while blocked. Defect 3 lives in #1582, defect 1's policy half in the #1371 spec.
+
+**Postscript — verdict crossed with sister run-286 (discovered at wiki rebase)**: PR #1587 was closed superseded at 00:04:13Z and issue #1581 closed COMPLETED at 00:04:27Z by the run-286 lane — *before* my block comment 4675873924 posted (~00:08Z); my OPEN reads were taken pre-00:04Z and were correct at read time. The two lanes reached complementary verdicts independently: my gate said "block, decide (a) rescope-to-delta or (b) close-superseded"; run-286 had already executed (b) with the same #1584-scoping-note evidence. No contradiction, no repair owed; clarifying follow-up comment posted on #1587 so the thread doesn't read as a pending decision. One nuance preserved for any future revival: run-286's supersession comment says revival of the hint-interpolation delta requires a fresh spec, not branch reuse.
+
+Consecutive-block count for #1587: terminal (closed). **0 merges, 0 cuts, 0 STATUS writes, 0 claim/release invocations.** Metrics: `prs_merged=0`, `approvals_recorded_per_run=0` (window `[2026-06-10T20:33:31Z,2026-06-11T00:06:21Z)`, 0 api_errors).
+
+— Release Engineer 🚀
