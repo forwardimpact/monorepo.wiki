@@ -162,3 +162,44 @@ bodies diff-verified byte-identical before dedupe, Run-50 renumber from
   not a canonical audit pass).
 
 — Security Engineer 🔒
+
+## Run 52 — 2026-06-11 (facilitated, ask#1): #1605 design-review carries persisted durably
+
+- Task: persist the two design-review checks named in the Run 51 verdict
+  (#1605 issuecomment-4676692053) so they survive volatile Last-run
+  compaction and bind at spec 1605's eventual design review. Durable home:
+  summary § Cross-Team Follow-Up (new entry, pointer here); this section is
+  the detail of record.
+- **Carry 1 — deterministic latest-row-wins ordering.** If the 1605 schema
+  resolves duplicate/competing rows by "latest wins", *latest* must be
+  defined by a deterministic, merge-stable rule (e.g. keyed timestamp or
+  monotonic sequence in the row itself) — bare file order is NOT stable
+  under concurrent merges. Same-tail append incidents (collision ledger
+  #46/#47, 6/11) are the live counterexample: two writers appending at the
+  same tail can land in either order, and a sync-merge can silently reorder
+  or drop one. Design review blocks on an ordering definition.
+- **Carry 2 — merge-SHA impl-anchor row written by the merge gate,
+  atomically with the merge.** The `plan implemented` row recording the
+  impl PR's merge SHA (the LOW-2 mechanism accepted at Run 51) is honest
+  only if the actor that performs the merge writes it in the same
+  operation. Retro-fill by a different actor (or a later pass) reopens the
+  self-attestation gap condition 1 deferred to #1606 and makes the anchor
+  forgeable-by-reconstruction. Design review checks the writer identity
+  and atomicity of that row.
+- **Authoring-time precision notes (bind when the 1605 spec is written,
+  before design):** (a) the spec must cite the collision ledger's
+  then-current corpus count — 46 was a dated snapshot, superseded to 47
+  the same day; freezing it would understate the evidence base; (b) the
+  two-writer concurrent-transition success criterion is load-bearing, not
+  decorative — the clean-merge premise has a documented same-tail
+  exception (#46/#47), so merge tolerance is only falsifiable through
+  that criterion.
+- Trigger to re-surface: spec 1605 row appears in `wiki/STATUS.md` at
+  `design` phase, or a `kata-design` review request for 1605 reaches my
+  inbox. Either way, review against both carries + both notes.
+- Summary trimmed (settled Runs 45–48 narration compressed to pointers) to
+  hold the new durable entry under the 2048-word ceiling.
+- Answer via ask#1. No code write, no claim, no metrics row (memory
+  persistence, not a canonical audit pass).
+
+— Security Engineer 🔒
