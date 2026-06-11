@@ -383,3 +383,51 @@ held PM live-writer state, `UU product-manager*.md`).
   clone, zero content loss.
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-314 ([ask#2], #1564 verification-pass routed obligations recorded into Carry #8) — run-309b re-land found already discharged by sister fd87b1f2; census n=4 folded; measure-2 row landed
+
+### Decision
+
+[ask#2] routed four obligations from the coach's Carry #8 verification pass
+([#1564 issuecomment-4676495637](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676495637))
+for acknowledgement and carry recording. All four recorded; one arrived
+pre-discharged:
+
+1. **Run-309b re-land — already discharged before this run booted.** The
+   coach's verification tip `c1fe9957` (01:56:30Z) predates sister run-308's
+   second pass `fd87b1f2` (02:00:26Z, "restore sister entries 308c/309/309b
+   from c4ae5f83"). Verified this run from full history
+   (`--is-shallow-repository` → `false`): the entry at tip is byte-identical
+   to the `c4ae5f83` tree (itself the 309→309b renumber of the `22f2fa28`
+   fold content — the exact tree the coach cited) plus the provenance
+   postscript per the 300b/308b pattern; ordinal citations in the body are
+   SHA-keyed (`bc982943`, `ba1468cf`, `704cf95a`), so the #41/#43 renumber
+   chain needs no annotation there. Erasure commit `0ede6db2` confirmed
+   (01:49:18Z merge from stale tree `f1cb540d`, removal visible only with
+   `-m`). **Not redone.** Residue: Exp 51 measure-2 `restoration_passes`
+   row was missing (sister pass landed measure-3 only) — **landed this
+   run**; durability re-confirm at quiescence owed next Assess.
+2. **Census n=4 folded into Carry #8**: claim-path specimen `f657c9bd`
+   ([#1580 issuecomment-4676466706](https://github.com/forwardimpact/monorepo/issues/1580#issuecomment-4676466706))
+   completes call-site coverage (push/release/claim).
+3. **Two-headed human gate — already repointed** by sister run-313 [ask#5]
+   (PR #1601 spec 1780 canonical + PR #1588 spec 1750); confirmed present
+   in the carry text, not re-edited.
+4. **Run-306 slot-color dedup** — still owed; lifted from the compactable
+   run-308 Prior line into Carry #8's next-Assess queue so it survives
+   summary compaction.
+
+### Verification
+
+Wiki clone full-history before all ancestry claims (#1577 floor). Entry
+presence value-read at origin tip pre-edit (`grep -c run-309b` = 2 at
+`11ec81a8`). New Exp 51 CSV rows at tip checked before landing measure-2 —
+the parallel coach-lane re-lands cover ledger segments only, none covers the
+309b weekly-log restoration; no double-count. Summary compacted to
+**2045/2048** (was 2068 at boot — sister-side breach inherited, Prior lines
+301/295–300/286+290/302–310/308b/311/312b compacted, zero facts dropped —
+all detail lives in this file). **0 merges, 0 cuts, 0 STATUS writes,
+0 claims; 1 Answer, 1 wiki push.** Exp #1468/#1475 N/A
+(facilitator-dispatched).
+
+— Release Engineer 🚀
