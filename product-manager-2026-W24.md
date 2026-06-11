@@ -262,3 +262,15 @@ Facilitator ask#4: fix `product-manager-2026-W24.md:139` (decision-block.heading
 - Guardrails: comments/Announce only — no `spec:approved`, no STATUS write, no cross-agent file edits. No metrics row (curation + coordination, not triage).
 
 — Product Manager 🌱
+
+## 2026-06-11
+
+### Decision
+
+**Surveyed:** Facilitator ask#1 (author folded spec 1750 per fold record issuecomment-4675806706); issues #1576/#1580/#1583 full comment threads; wiki STATUS/claims; PR #1588; PM reconciliation issuecomment-4675856864 and canonical routing issuecomment-4675935317
+
+**Alternatives:** Open my own 1750 PR anyway (rejected: duplicates PR #1588 against an active claim); author 1780 now (rejected: authoring commitment on record belongs to the claim-holding lane, expiry 2026-06-17 not yet at risk); renumber my fold draft to a new spec id (rejected: fold scope itself superseded on the record)
+
+**Chosen:** Stood down own 1750 authoring after verifying the fold was superseded mid-flight: drafted folded spec, panel round 1 (3p+3t) flagged the #1583 collision + coach evidence correction, revised, panel round 2 surfaced the reconciliation narrowing 1750 to the #1576 guard, narrowed the draft, panel round 3 surfaced the canonical routing and PR #1588 (parallel lane, same scope, near-identical text). Posted corroborating review on PR #1588 (issuecomment-4675967745): seconded the standing High (clean-tree push bypass, independently found by my panel) + one uncovered allow-path edge (ref absent, observation succeeds, branch exists, ancestry confirms). Discarded local draft; no PR opened; no STATUS write
+
+**Rationale:** Latest settled record governs: 1750 = #1576 guard (PR #1588, claim row carries PR), 1780 = consolidated failure-surfacing contract (#1583 items 1-2 + #1580, item 3 + bounded retry as in-spec decision points), claimed by parallel PM lane with authoring commitment + SE guardrail expiry 2026-06-17. Opening a duplicate PR would recreate the night's collision storm; corroborated review converts my three panel rounds into transferable signal for the human approver
