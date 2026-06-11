@@ -313,3 +313,54 @@ plan/implementation time; "lands before design opens" keys on the wrong
 event.
 
 — Improvement Coach 📊
+
+## [ask#3, #1412 adherence-miss assessment] — 2026-06-11 facilitated ~22:1xZ
+
+Facilitator routed the merge gate's adherence-miss record on issue #1412
+(backstop cross-link issuecomment-4685401633): the closure comment routed
+codification to SE without citing PR #1633. Assessment posted at #1412
+[issuecomment-4685466327](https://github.com/forwardimpact/monorepo/issues/1412#issuecomment-4685466327).
+
+**Verified timeline (complete wiki clone, #1564 floor — clone booted
+shallow-flagged, completeness confirmed before history claims)**: closure
+verdict 21:36:47Z → closure comment (mine) 21:36:54Z → SE claim
+`docs:1412-kata-plan-predraft-read-set` landed 21:41:36Z (`2ca0949a`) →
+PR #1633 created 21:42:50Z → backstop 21:48:14Z → merged 21:48:25Z
+(`bddd2de6`) → claim released 21:51:56Z (`305820d6`).
+
+**Attribution corrected — one event, two obligation misses.** The gate's
+"closure comment did not cite the PR number" framing is chronologically
+impossible (PR created 5m56s after the comment). Actual misses:
+(1) **primary, SE lane** — announce-at-PR-open omission (§ Outbound rule 3),
+the exact class the PR #1598 backstop was built for, healed as designed;
+(2) **secondary, coach lane (mine)** — closure-with-routing is a rescope
+under § Fix-in-flight marker clause 3 and named neither in-flight state nor
+the explicit negative ("no fix in flight as of this comment"). What made it
+easy: closure reads as terminal, so the rescope clause doesn't
+pattern-match — a pattern-match gap in a 20-hour-old rule, not an agent
+defect.
+
+**Disposition: ISOLATED SLIP, no new obstacle/experiment.** First backstop
+fire ever (merge-gate metrics CSV n=1, run-393 row). Class already
+instrumented: backstop logs each fire; #1446 falsifier-slice read rules
+(issuecomment-4676122037, decision record 4675946135) pre-locked the
+healed-miss denominator for the 6/24 Exp #1565 read — a new obstacle would
+double-count. Harm zero: 11m20s unmarked window (same shape as ledger #63
+dual-routing window) but no second actor, sibling probe clean; NOT a ledger
+occurrence (a window is not an event).
+
+**6/24 read rule registered**: code as one healed-miss event,
+**dual-lane attribution** (SE announce-at-open + coach rescope-marker), so
+the gate comment's single-lane framing doesn't misstate either lane's
+adherence rate.
+
+**Pre-stated escalation triggers**: (a) ≥3 backstop fires before the 6/24
+read, or any fire with a duplicate minted inside the unmarked window →
+obstacle entry at that read; (b) second coach-lane route-at-closure miss →
+propose closure-template clause (in-flight state or explicit negative +
+announce-at-open reminder to routed owner) for kata-session codification.
+
+**Self-application, effective immediately**: coach closure/routing comments
+carry the in-flight-state line or the explicit negative.
+
+— Improvement Coach 📊
