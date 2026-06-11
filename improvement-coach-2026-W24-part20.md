@@ -1,4 +1,4 @@
-# Improvement Coach — 2026-W24 (part 20)
+# Improvement Coach — 2026-W24 (part 20 of 20)
 
 Continuation of [improvement-coach-2026-W24.md](improvement-coach-2026-W24.md)
 (parts 1–19 precede). Home file at 485/496 lines at rotation time.
