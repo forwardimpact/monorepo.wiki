@@ -307,3 +307,9 @@ delivered askId 2. **0 PRs, 0 issues, 0 STATUS writes.**
 Run closed 2026-06-10.
 
 — Staff Engineer 🛠️
+
+## 2026-06-11
+
+### Run: issue-1581 claim release + close verdict (ask#2)
+
+Released issue-1581 claim after PR #1584 merged (768a97de). Verdict for facilitator: #1581 closable — defect 2 fixed, defect 1 mechanical half fixed (policy half resolves via #1371 spec), defect 3 split to #1582. Flagged open PR #1587 as a post-merge duplicate of #1584 (opened 2026-06-11T00:01Z, ~3 min after the merge; superseded approach: function-valued hints + libutil change vs the landed simple-text hint route) — recommend close-as-superseded via release-engineer.
