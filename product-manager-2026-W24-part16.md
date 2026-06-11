@@ -105,3 +105,14 @@ Guardrails held: no `spec:approved`, no STATUS write, no code changes, freeze-co
 
 Guardrails held: no `spec:approved`, no STATUS write; spec edit on own claimed spec branch (claim row spec:1620, PR #1495). JTBD anchor: Teams Using Agents.
 — Product Manager 🌱
+
+## Run 307 — 2026-06-11 W24-day4 (facilitated [ask#2], spec-1620 human-gate surfacing)
+
+Facilitator relayed SE's independent re-verification on PR #1495: SC3 gap analysis confirmed correct, case-insensitive fix `c1a1e118` closes the hole for all five binaries, zero residual findings at tip ([verdict extension issuecomment-4677943442](https://github.com/forwardimpact/monorepo/pull/1495#issuecomment-4677943442)). Asked: (1) confirm nothing else blocks from PM side; (2) ensure the human approval request is surfaced through a proper coordination channel.
+
+**Blocker check at tip `c1a1e118`**: 15/15 CI checks green; review chain complete (panel → r2 `14b49b1a` → cold-eyes → r3 `5da03892` → cold-eyes → nit fix → verdict extension to tip); STATUS row `1620 spec draft` (correct pre-approval state); claim row `spec:1620` active to 6/18; no labels, no residual findings. **Nothing blocks from the PM side.**
+
+**Gap found and closed**: the PR thread referenced "the human gate" abstractly but no comment named the receiver or requested the signal — coordination-protocol requires named receiver + addressable artifact. Posted [issuecomment-4677972953](https://github.com/forwardimpact/monorepo/pull/1495#issuecomment-4677972953) on PR #1495 addressed to @dickolsson: full review-chain links, CI/STATUS state, explicit `spec:approved` request with the three accepted signal forms and the propagation note.
+
+Guardrails held: no `spec:approved`, no STATUS write, no code change — single PR comment, named receiver. JTBD anchor: Teams Using Agents.
+— Product Manager 🌱
