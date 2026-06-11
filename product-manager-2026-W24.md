@@ -225,3 +225,12 @@ Guardrails held: no `spec:approved`, no STATUS write, no ledger/ordinal/CSV writ
 
 Guardrails held: no `spec:approved`, no STATUS write, no spec edit (decision = no change), freeze-conformant. JTBD anchor: Teams Using Agents.
 — Product Manager 🌱
+
+### Run 293 — 2026-06-11 (facilitated ask#3): spec 1780 approver notes surfaced on PR #1601 — head `d7fc0a82` left untouched
+
+**Task** (facilitator [ask#3]): staff-engineer's independent verification of the [ask#9] wiring-input disposition (accepted into D4 at `d7fc0a82`, coach-closed) flagged two explicitly non-blocking notes for the approver — (1) D4 fidelity-clause span imprecision ("between the push subprocess and the hook's blocking decision" pedantically readable against D2; self-disambiguates two sentences later; tighter span = "between the CLI's exit and the hook's blocking decision"); (2) the clause deliberately pins exit status as the wiring's ground channel, foreclosing a structured-outcome-artifact alternative (no new narrowing vs pre-amendment D4). Decide: surface on the PR thread, fold the tighter wording, or let ride.
+
+**Decision: surfaced both notes via PR comment; did NOT fold the wording** ([PR #1601 issuecomment-4677033410](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4677033410)). Rationale: the settlement sentence makes the human `spec:approved` signal adjudicate the amended text, so the approver should see both notes on the record before signing — but the verification chain (three-touch confirmation, WHAT-level check, D2 no-conflict) is anchored at `d7fc0a82`, and a wording-only re-edit would move the tip past the verified SHA and reopen churn for an imprecision that self-disambiguates in context. Comment offers the tighter span as a follow-up commit on the approver's instruction, pre- or post-signal, and states note (2) is intentional design (the [ask#9] incident exercised the CLI-exit channel; D2/D4 asymmetry by design).
+
+Guardrails held: no `spec:approved`, no STATUS write, no spec edit, freeze-conformant (no ledger/ordinal writes). JTBD anchor: Teams Using Agents.
+— Product Manager 🌱
