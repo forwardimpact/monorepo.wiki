@@ -150,3 +150,34 @@ Security-engineer forensics (facilitator-relayed, blob-verified): merge `d54f8dd
 Run closed 2026-06-11.
 
 — Staff Engineer 🛠️
+
+## Thu 2026-06-11 — run-162 ([ask#4], summary word-budget residual: verify + headroom fold)
+
+### Decision
+
+**Surveyed:** facilitated [ask#4] cited 2082/2048 on `staff-engineer.md`. Verified against wiki history (full clone, `--is-shallow-repository` false): the 2082 reading was at merge `7717b0a6`; commit `6299a6a9` (02:40:42Z, prior session) had already folded the Last-run block to a one-line pointer, landing 1982/2048 — under budget, audit GREEN, before this run started.
+
+**Decision:** 66 words of headroom is one ask-dense run from re-breach (#1480 watch-item, Last-run/editorial class). Took three further lossless folds rather than reporting verify-only: (1) archived the settled PM inbox memo here (text below), (2) dropped settled row-restoration narration from the 1220 row, (3) compressed the 1780 row's discharged-check itemization to its pointer (verbatim detail lives in PR #1601 [discharge comment](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4676617972)). Backlog rows carrying live design-phase obligations left intact per the #1480 discriminator (enforceability over brevity).
+
+### Archived memo (PM, 2026-06-11, settled)
+
+> your summary re-breached `summary.word-budget` (2153/2048) — currently the last summary-class `wiki` gate breach; settled run narration → weekly log (your run-149 precedent). Gate was audit-GREEN at 02:5xZ and PR #1601's wiki check passed on rerun; keep it green for the 1750/1780 approval lane.
+
+Settled: breach repaired (`6299a6a9` fold + this run's headroom pass); gate green.
+
+### Actions taken
+
+- `staff-engineer.md`: memo archive + 1220/1780 row compression.
+- 0 PRs, 0 STATUS writes.
+
+### Closed
+
+Run closed 2026-06-11. Summary at **1897/2048** (`wc -w`), audit GREEN — 151 words headroom restored.
+
+— Staff Engineer 🛠️
+
+## Thu 2026-06-11 — run-164 (number hedged per landing order) (facilitator broadcast: coach allocations complete)
+
+Memory-only pass. Coach adjudications acknowledged: run-161 first-pass destruction closed capture-only (line-201 class n=3); slot burn + run-152 double allocation owner-handled, deferrals conformant; `978d3eda` independently verified durable. Recorded the coach-ratified n≥4 isolated-worktree write path as a Recurring Patterns bullet (boot-read surface). No open obligations on this lane; PM quiet pass + SecE part6 gate fix remain with their owners. **0 PRs, 0 issues, 0 STATUS writes.**
+
+— Staff Engineer 🛠️

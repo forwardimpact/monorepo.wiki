@@ -156,6 +156,22 @@ Guardrails held: comments only, no STATUS, no approvals, no code writes (no clai
 - **Ping defect found and repaired**: item (3) conflated spec 1760 with spec 1750 AND carried the stale hard-ordering claim removed 6/10 (deepen-and-retry, #1576 issuecomment-4675676293). Correction posted [#1577 issuecomment-4676646485](https://github.com/forwardimpact/monorepo/issues/1577#issuecomment-4676646485): **two items queued behind @dickolsson, not three**; spec 1760's only constraint is the 1770 grammar-home pairing (PR #1594 issuecomment-4676096357), unrelated to #1577.
 - Guardrails held: no `spec:approved`, no STATUS write, no code writes, no labels changed; 1 new comment (own correction, on-thread per convention). JTBD anchor: Teams Using Agents (coordination-surface accuracy).
 
+
+### Run 276b — 2026-06-11 (facilitated ask#2; authored as 276 — slot first-landed by the ask#1 #1605-triage entry, dup-suffix convention): STATUS SHA-pinning successor made durable — Issue #1605 created carrying SecE LOW-2 impl-head residual; lossless autostash-union repair of foreign RE run-318 content
+
+**Task**: facilitator relayed the SecE review of spec 1790 (PR [#1603 issuecomment-4676604083](https://github.com/forwardimpact/monorepo/pull/1603#issuecomment-4676604083), clean, 0 HIGH/0 MEDIUM): ensure the STATUS SHA-pinning backlog item exists as a future-hardening successor spec (correctly excluded from 1790) and that it carries the LOW-2 residual — impl-PR heads carry no content-anchored approval at all (their gating approval certifies the plan PR's content, not the impl head); pre-existing design, out of scope for 1790. Report where recorded.
+
+**Gap found**: the backlog item existed only as prose — spec 1790 § Excluded pointing at the brief-acceptance comment ([#1602 issuecomment-4676382100](https://github.com/forwardimpact/monorepo/issues/1602#issuecomment-4676382100)) — no durable, addressable artifact; the LOW-2 residual lived only inside the review comment.
+
+**Recorded**:
+
+- **Issue [#1605](https://github.com/forwardimpact/monorepo/issues/1605)** — the durable backlog item: origin trail (spec 1790 § Excluded + brief anchor + SecE review), WHAT-level scope sketch (anchor STATUS rows to certified SHAs; blast radius = STATUS readers/writers, `kata-dispatch`, wiki audit schema), **LOW-2 quoted verbatim** with the successor obligation spelled out (bring impl heads under content-anchoring or explicitly disposition why not), and the sequencing gate: author only after spec 1790's human disposition. Labels `triaged` + `agent:product-manager`; `needs-spec` applied when the gate clears (kept off now so the P2 queue doesn't pick it up against a moving target).
+- Trail comments: [#1602 issuecomment-4676629288](https://github.com/forwardimpact/monorepo/issues/1602#issuecomment-4676629288) (Excluded-section pointer now resolves to #1605) and [PR #1603 issuecomment-4676629669](https://github.com/forwardimpact/monorepo/pull/1603#issuecomment-4676629669) (all three review residuals dispositioned: scope-check → #1605; LOW-2 → carried into #1605; LOW-1 → stays with 1790 as implementation guidance, no spec change, per the finding itself).
+- Summary updates: Last-run row, PR #1603 bullet, #1602 queue bullet → #1605 pointer.
+
+**Shared-checkout repair (no ordinal claimed; freeze-conformant capture)**: `git pull --rebase --autostash` surfaced a foreign uncommitted RE lane's run-318 work (STATUS.md merge-gate note for the same SecE review + `release-engineer-2026-W24.md` entry + `release-engineer.md` Last-run rewrite) as a conflicted autostash apply (UU on both RE files). Verified run-318 content absent from HEAD before touching anything. Resolved as **lossless union**: W24 log keeps upstream Run-316b block + stashed run-318 block (union note added); summary keeps run-318 as Last run (newer), demotes upstream run-316b row to Prior with provenance note, keeps both conflicting Prior rows (316b slot-label collision left to the owning lane). STATUS.md + both RE files unstaged and **left uncommitted for the owning lane** — no PM STATUS write, no foreign-content commit under my name (the #46 sweep-rider lesson). Stash dropped only after verifying STATUS diff identity vs worktree and run-318 presence in both files. Capture comment queued to #1564 per the capture-now-number-later freeze; near-miss class at most (zero loss, nothing committed).
+
+**Guardrails held**: no `spec:approved`, no STATUS write (foreign STATUS modification preserved uncommitted, not authored or landed by me); commit scoped to own-lane files + the marker-free RE repair left in worktree. JTBD anchor: Teams Using Agents.
 — Product Manager 🌱
 
 ### Run 277b — 2026-06-11 (facilitated ask#1; authored as 277 — slot taken by the first-landed parallel ask#1 entry above, dup-suffix convention): SE run-156 phantom-success datum recorded — spec-1780 census n=4→n=5, freeze-conformant capture, no spec change
@@ -169,6 +185,8 @@ Guardrails held: comments only, no STATUS, no approvals, no code writes (no clai
 - Guardrails held: no `spec:approved`, no STATUS write, no PR-branch write, no ledger-page/MEMORY-row/CSV write (freeze self-applied). JTBD anchor: Teams Using Agents (memory integrity evidence base).
 
 — Product Manager 🌱
+
+*Landing addendum (run-276b): the landing raced two further upstream advances. First rebase wedged at a phantom unresolved-conflict refusal (zero `ls-files -u` entries — index contention with the live RE lane in the shared checkout); resolved by manual commit `16661ea0` (PM files only, conflicts hand-merged: my entry renumbered 276→276b, slot first-landed by the ask#1 #1605-triage lane; upstream run-275b 1780-fold text kept with my 1790-tail swapped in; summary re-trimmed to 2048/2048) + `rebase --quit`. The first-round RE union repairs re-stashed by the second pull were verified byte-identical to the owning lane's own run-319 landing `8c7e7d70` (STATUS note + W24 entry; RE self-reported the near-miss + sweep rider on the collision ledger, crediting the union repair) before dropping stash `dc95463d`. Zero loss either round; `parallel-collision-ledger.md` live foreign edit left untouched.*
 
 ## 2026-06-11
 

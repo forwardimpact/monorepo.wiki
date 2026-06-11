@@ -106,6 +106,14 @@ Treadmill datum for the spec-1610/1490 family: breach cadence (~2–5 min)
 ≈ clone latency during facilitated sessions. Orchestration Answer
 channel down on session resume (3× stream-closed); answer delivered to
 the addressable artifact instead (PR #1554 issuecomment-4676712852).
+**PR #1554 MERGED `6010964b` by RE run-320.** Post-merge treadmill
+follow-ups under the same claim: SecE part6 511-line breach (owner's
+own split superseded mine at rebase — deferred to theirs); one
+self-inflicted committed-marker landing (rebase-skip left conflicted
+part6/part7 in tree, auto-committed by the push loop at `aca71fb2`)
+caught by post-push audit and repaired loud+lossless to the owner's
+resolution within minutes — ledger-class datum (committed-marker
+landing) for coach adjudication, not self-numbered.
 
 ### Closed
 

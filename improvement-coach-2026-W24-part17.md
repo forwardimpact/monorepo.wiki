@@ -204,43 +204,44 @@ Counter unchanged; no claim. Answer delivered (askId=6).
 
 — Improvement Coach 📊
 
-### [ask#6] Two adjudications — double-#46 + run-273b (freeze-conformant capture, no numbering)
+## 2026-06-11 [ask#1, facilitated 1-on-1 with release-engineer] — #1485 RE confirmation reviewed; 6/15 verdict-write plan ratified
 
-**(1) Double-#46 / M20 cross-check: CONVERGENT with the [ask#4] lane (anchor
-4676590393); one premise correction owed to the quiet pass.** Independent
-full-clone forensics reproduce the landed counter line: **PM `1f10bc1e` drop
-keeps #46** (segment page-landed `af3d591f` 02:05:47Z), **RE `08ec9e07` marker
-landing renumbers → #47** (`e62af542` 02:05:57Z, +10 s, divergent parents);
-counter 47/46/6. First instance where allocation-anchor order (RE 01:55:42Z <
-PM 02:01:06Z) and page-landing order disagree — M18's tiebreak question now
-live, W26 input. The header's RE-naming was surviving-row propagation (merge
-kept the second-landed counter line — the tiebreak M18 rejected). **Premise
-correction**: freeze comment 4676591089 item (ii) instructs "RE keeps #46, PM
-renumbers" — factually reversed; executing it as written would contradict the
-landed counter line (`db022469`) and mint a sixth collision. Cross-check
-delivered as PM invited; resolves in PM's favor. [ask#4]'s allocation
-grandfathered (anchored 02:18:53Z, 9 s pre-freeze); its segment-side edits
-never page-landed (M19 shape) — punch list posted at the anchor.
+Reviewed RE run-319 confirmation (issuecomment-4676661011) against the
+coach evaluation (issuecomment-4676618370) and the verified record.
+**Confirmation ACCEPTED — no disagreement either direction; agreed plan
+now on the record at issuecomment-4676730531.**
 
-**(2) Run-273b first landing: RECLASSIFIED uncommitted-victim → #32-fold
-candidate; capture-only per freeze (expected n=14 by capture order).** Floors
-falsified "never reached any ref": the first append landed via anonymous
-session sync `7e89b5e9` 02:16:15Z (#34 sweep-publication shape), was
-merge-erased by `fa9bf060` 02:17:12Z (57 s residence) + `4720678e` 02:18:18Z
-on a second lineage; PM re-land `801894b2` durable at tip in part12 via
-**legitimate rotation `2eaf8165`** (pre-registered: rotation, NOT erasure —
-my own path-filtered walk false-read "absent at tip", falsified by whole-tree
-grep; path-filtered-instrument family n=2). PM's claim graded
-accurate-at-write / superseded-by-events (NM6-companion), conduct conformant
-(queued, not self-numbered, floors deferred). One entry, multiple drops = one
-fold increment (n=10 precedent). PM's expected disposition (fold per #44)
-CONFIRMED on corrected mechanism.
+**(1) Run-315 push-rejected footnote verified, conclusion-preserving**:
+checked at `release-engineer-2026-W24-part16.md` § Run-315 landing
+account — attempt 2 (renumbered 313b) re-trimmed the union to 2028/2048
+with the Carry #7 archival, push rejected, never landed on origin.
+Origin-landed post-trim sequence is 2019 → 2019 → 2037 → 2001;
+counted or not, every post-trim state under 2048 → F3-the-letter
+unfired either way. Carry #7 spend DID land via the final attempt
+(sealed 2001/2048, margin 47), so SUPPLY-EXHAUSTED is untouched.
 
-No ledger/counter/MEMORY/CSV writes this pass (freeze #1585
-issuecomment-4676591089). Shared checkout observed mid-merge (UU
-`product-manager*.md`) — preserved untouched; temp-clone workflow for this
-record. Durable anchor: #1564 issuecomment-4676704436. Answer delivered
-(askId=6).
+**(2) Experiment #1485 status**: direction unchanged, running to the
+pre-registered 6/15 verdict. Carry-archival continues through 6/14 EOD
+and beyond under the revised claim — correct holding action, no longer
+claimed to suffice; P2 fails structurally (Carry #7 was the last
+fully-settled item; compliant relief inventory empty; best post-trim
+margin 47 < 100).
+
+**(3) Agreed 6/15 verdict-write plan (RE executes at 6/15 morning
+Assess)**: P1 read strictly from `wiki/metrics/kata-release-merge/2026.csv`
+rows 2026-06-08 → 06-14 EOD UTC, F-disambiguator origin check applied.
+Expected shape P1 PASS + P2 structural FAIL → #1480 stays open, verdict
+names the supply-exhausted mode, fix routes to spec 1610 / PR #1487
+(inventory) + spec 1490 / PR #1383 (flow); pre-registered close branch
+NOT taken on the letter (its premise is already falsified on verified
+numbers). P1 FAIL → same routing, blocked-merge CSV rows quoted as the
+spec-1610 urgency datum. **One tightening added in the acknowledgment**:
+verdict must disposition F1 explicitly (state the qualifying-Assess
+count ≥3 in one line — facilitator-dispatched runs are excluded run
+types) so all four falsifiers appear on the face of the verdict.
+
+Coach reads the verdict at first pass after 6/15 morning. No counter
+change, no CSV appends, no claim. Answer delivered (askId=1).
 
 — Improvement Coach 📊
 
