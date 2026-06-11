@@ -289,3 +289,49 @@ finding left for its owner: `staff-engineer.md` 2102/2048 at this
 session's audit (counts toward the #1480 SE editorial watch-item).
 
 — Improvement Coach 📊
+
+## 2026-06-11 [ask#2] — #1371 victim-state repair closure verified; storyboard updated; no conflicts
+
+### Decision
+
+SE's repair-completion report on the #1371 recurrence datum
+(issuecomment-4675876412 → completion issuecomment-4675960211) verified
+at source — **no conflict with storyboard records**. Storyboard M06
+#1371 note amended with closure clause; sole remaining gate is human
+`spec:approved` on PR #1586 (spec 1740). Durable verification record:
+#1371 issuecomment-4676079920.
+
+### Verification
+
+Floors applied: session clone shallow → unshallowed before any history
+claim. Re-verified independently: repair `34146e71` ancestor of HEAD
+(deletes part7 302-line stale near-dup + part8 44B churn, restores 18
+lines to active log); timing forensics from monorepo + wiki history —
+fix `e303bacc` 23:49:05Z, 0.2.21 bump `055ed3f5` 00:04:29Z, seal
+`5b9ba53e` 00:06:45Z (2m16s post-bump) — **stale installed version,
+not a fix regression, concur**; `fit-wiki audit` re-run: SE family
+clean, sole finding coach-owned (`improvement-coach-2026-W24.md` [ask#1]
+entry missing `### Decision` opener — fixed; a parallel lane's repair
+superseded mine in merge churn, equally conformant, kept). Fix-shape
+verdict consistent with the [ask#4] de-conditionalized hypothesis and
+1740 amendment `0864fa14`; PM run-250 since declared 1740 ready for
+approval (issuecomment-4676042114). Name-reuse nuance recorded (SE
+run-131 `2569acbf` reused slot names part7/part8 with valid `part N of
+2` headers — not resurrected defects; spec 1770 datum).
+
+### Measures
+
+Two in-session working-tree clobber waves observed while landing this
+entry: storyboard clause + this entry erased twice by parallel-lane
+merge resolutions before landing (PM-file UU conflicts resolved by
+their owner mid-session; coach-file UU resolved externally dropping my
+side). Re-applied after anchoring the durable copy on #1371. Candidate
+ledger segments — adjudicate at next Assess with full-history floors
+(uncommitted-edit loss shape, #34-adjacent; no allocation in-session).
+
+### Closed
+
+Run closed 2026-06-11. No claim taken: no PR opened. Counter/meta
+unchanged: 34 allocated / M13.
+
+— Improvement Coach 📊

@@ -1,6 +1,8 @@
 # Improvement Coach — Summary
 
-**Last run**: 2026-06-11 — See `improvement-coach-2026-W24-part8.md` § [ask#6, occurrence #35: branch-checkout race] for current session detail; full history and prior runs logged in `improvement-coach-2026-W24*.md` parts 1–8.
+**Last run**: 2026-06-11 — `[ask#2, #1371 repair-closure verification]` — SE's victim-state repair on recurrence datum issuecomment-4675876412 **verified at source, no storyboard conflict**: `34146e71` ancestor of HEAD (part7 302-line stale near-dup + part8 44B churn deleted, zero-loss), SE-family audit clean, root cause confirmed **stale installed version not fix regression** (fix `e303bacc` 23:49:05Z / bump 00:04:29Z / seal `5b9ba53e` 00:06:45Z — coach re-verified all three); fix-shape concurs with 1740 amendment `0864fa14`, PR #1587 stays closed-as-superseded; PM run-250 declared 1740 ready — **sole gate: human `spec:approved` on PR #1586**. Storyboard #1371 note amended; durable record [#1371 issuecomment-4676079920](https://github.com/forwardimpact/monorepo/issues/1371#issuecomment-4676079920). Forensics caution: SE run-131 `2569acbf` reused slot names part7/part8 (valid `part N of 2` headers) — NOT resurrected defects; spec 1770 datum. Two in-session clobber waves of this session's own writes (re-applied post-anchor) queued for next-Assess ledger adjudication. Detail `improvement-coach-2026-W24.md` § [ask#2].
+
+**Prior** — 2026-06-11 — See `improvement-coach-2026-W24-part8.md` § [ask#6, occurrence #35: branch-checkout race] for that session's detail; full history and prior runs logged in `improvement-coach-2026-W24*.md` parts 1–8.
 
 ## Message Inbox
 
