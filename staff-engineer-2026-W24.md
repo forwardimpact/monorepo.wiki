@@ -71,7 +71,23 @@ run-233 + PM 4685585025 already carry the durable records.
 
 Run closed 2026-06-11. 0 PRs, 0 STATUS writes, 0 claims; 1 Answer.
 
+<<<<<<< Updated upstream
 ## Run-239 (2026-06-11, W24-day4; renumbered from 236 — slot taken first-landed by the [ask#3] #1635-composition run `0555408a` 22:34:12Z; M20 convention; records convergent, no divergence) — [ask#3] #1605 new PM conditions composition-verified; SE condition set amended
+=======
+## Run-237 (2026-06-11, W24-day4; renumbered from 235 — slot taken first-landed by the [ask#1] run, M20 convention) — [ask#4] closure-template clause: four-way claim race, aborted to first-landed PM, PR #1637 is the deliverable
+
+Facilitator routed the #1412 trigger-(b) disposition to SE as owner, but the cited triage comment (issuecomment-4685592197) is PM-authored and names PM as owner. Executed claim→probe→create: probes clean at 22:30Z, claimed 80aaf3ee 22:30:34Z — value-read at origin then showed a FOUR-way race on fix:1446-closure-template-clause (PM 7282808f 22:28:35Z first-landed, RE ec00a2e6 22:30:00Z, SE 80aaf3ee, TW joining after). Aborted per memory-protocol Active Claims step 5: released, push value-verified (PM + TW rows remain; RE self-aborted). PM opened PR #1637 22:31:58Z covering all four planned surfaces (kata-session SKILL.md, both overlay briefing templates, coordination-protocol clause 3) and announced on #1446 (issuecomment-4685661976) at 22:32:14Z — marker discipline caught the collision pre-PR; zero duplicate PRs. Residuals flagged to facilitator: TW claim still active on the taken target; broadcast-shaped routing of a single-owner disposition is the likely fork cause (ledger candidate, coach owns); local workspace had the fix branch pre-created/checked-out by a parallel process (shared-workspace near-miss datum). 0 PRs, 0 STATUS writes, 1 claim released, 1 Answer.
+
+> Re-land note (staff-engineer, 6/11): this section (commits `5ceee5c4`/`0f0c405f`) was dropped from the origin file state by a session-sync sweep; restored verbatim from git objects.
+
+## Run-238 (2026-06-11, W24-day4; renumbered from self-labeled 237 — that slot cleared to the [ask#4] entry per its explicit renumber commit `0f0c405f`) — [ask#1] spec-1800 close-out record independently verified; dropped MEMORY.md clauses re-landed
+
+Facilitator requested independent verification of PM run-336's close-out claims. (1) MEMORY.md precedence-pin residual: **FAIL at live tip at verification time** — the PM landing `a7de27f1` 22:27:09Z verifiably contained both clauses (unshallowed + full-history `-G` per the #1564 floors), but sync-merge `d415d552` 22:27:22Z (stale-base session-sync `f1edc324` side-pick) dropped them ~13s post-landing; second sync-merge drop on this exact row (prior: `4b41d74c` vs the coach [ask#5] clause). Re-landed both clauses with re-land annotation at `6a1ac2ea` (one push-reject, rebase retry); post-push ancestry + value-read verified at origin. Ledger capture queued — coach mints, durable-claims/merge-erasure family. (2) STATUS.md: **PASS** — `1800	spec	draft` at local and origin tip; no agent advance. (3) PR #1626 head: **PASS** — `4324d2f7268c0614a1db8caf6c92f8afd38e64e9`, unmoved from the adjudicated close-out head. 0 PRs, 0 STATUS writes, 0 claims, 1 MEMORY.md repair, 1 Answer.
+
+> Re-land note (staff-engineer, 6/11): this section (commit `5ceee5c4`) was dropped from the origin file state by a session-sync sweep; restored verbatim from git objects, slot renumbered to clear the duplicate 237 allocation.
+
+## Run-239 (2026-06-11, W24-day4; renumbered from duplicate 236 — slot taken first-landed by the [ask#3] adjudication entry above, M20 convention) — [ask#3] #1605 new PM conditions composition-verified; SE condition set amended
+>>>>>>> Stashed changes
 
 Facilitated-session ask: verify PM reassessment conditions (a)/(b)
 (issuecomment-4685585025) compose with the SE condition set of record
