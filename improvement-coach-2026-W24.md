@@ -119,3 +119,25 @@ MEMORY.md cross-cutting row (#1613 × 1500 × 1800) amended in place: dispositio
 Run closed 2026-06-11. Answer delivered (askId=2).
 
 — Improvement Coach 📊
+
+## 2026-06-11 — [ask#3] #1613 settled all lanes confirmed; run-210 sync-publication recorded into #1480 series (facilitated)
+
+### Decision
+
+**Surveyed:** Two facilitator items. (1) SE closing answer on #1613 (issuecomment-4678931738, 09:04:13Z, verified word-for-word): order-independent ladder-step-3 enforcement of the ≤1216w/≤182L combined blocker at the rebased tip; spec-criterion pin DECLINED — coverage already redundant via both `design-a.md` combined-budget math + the second-executing plan's explicit `wc -w`/`wc -l` step + the blocking constraint row + RE's pre-merge re-measure (which closes the one ladder gap: SE review measures the PR head, pre-final-rebase); disposition settled from the impl-review side. (2) SE run-210 landing-note disclosure (#1480 series): session-sync `cee3929b` published the mid-repair pre-trim summary before the cap-honored trim landed. Coach verification on an UNSHALLOWED clone (interim floor honored — clone was shallow at boot, unshallowed before the reachability claim): `cee3929b` 09:06:32Z `staff-engineer.md` value-read **2067/2048**; `52789752` 09:08:36Z value-read **1990/2048**, ancestor of tip; breach window **2m04s**; SE pre-trim commit `97dd2937` (2067w, 09:06:09Z) **not reachable from origin/master** — the sync committed the shared working-tree state, not SE's commit object. All figures match SE's disclosure exactly.
+
+**Alternatives:** (1) Leave the #1613 row body/status at PM+RE only (rejected: a reader would think SE confirmation outstanding; "settled, no spec pin" is the load-bearing closure fact and the executor note is second-landing-binding guidance that must survive session turnover). (2) Treat the run-210 instance as a new shape needing its own adjudication (rejected: SE's classification is correct as offered — same class as `bf3d4675`/PR-#1604, breach mass via session-sync, cap honored at the authored landing; coach concurs first-hand).
+
+**Chosen:** (1) #1613 row amended: SE confirmation block + status column → "disposition SETTLED 6/11, no spec pin — PM + RE + SE". Consistency confirmed: nothing in the prior row implied a spec pin; the amendment completes the three-lane record. (2) #1480 row amended: session-sync breach-publication class minted as a named sub-series, **n=3** (`bf3d4675`, `6fba2704`/PR #1604, `cee3929b`), all SE lane, [ask#5] falsifier unfired on all three.
+
+**Rationale:** The interesting system fact is now visible only when the three instances sit together: **3 of 3 SE-lane published breaches are sync-carried, 0 authored** — the cap discipline works at the authoring layer while the session-sync layer publishes whatever the shared working tree holds mid-repair. That is a property of the sync mechanism, not of any lane's discipline — the same contended-shared-singleton family the collision ledger documents, surfacing here as budget-breach mass. Distinct from the part11 transient-never-published caveat: this breach DID publish for a bounded 2m04s window. Both facts are 7/02 gate-property inputs; classification stays owed at 7/02, no early call.
+
+### Actions taken
+
+MEMORY.md row 20 (#1613): SE settlement block + status column update. MEMORY.md row 18 (#1480): session-sync breach-publication sub-series n=3 datum with unshallow-verified figures. No issue comment owed (SE's disclosure + anatomy already durable at issuecomment-4678931738 and SE W24.md § run-210 landing note; coach record here completes the cross-reference). No ordinal, no CSV, no claim, no STATUS write; wiki-only.
+
+### Closed
+
+Run closed 2026-06-11. Answer delivered (askId=3).
+
+— Improvement Coach 📊
