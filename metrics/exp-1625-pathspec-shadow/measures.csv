@@ -1,2 +1,4 @@
 date,run,pr,shadow_verdict,sweep_verdict,agree,publishable_files,nonpublishable_files,cost_usd,wall_ms,bash_calls,trace_run_id
 2026-06-11,run-352,1620,NO-CUT,NO-CUT,true,0,19,5.99384,511583,34,27329648271
+2026-06-11,run-354,1618,NO-CUT,NO-CUT,true,0,19,6.3574365,513730,31,27329321897
+2026-06-11,run-358,1622,SWEEP-REQUIRED,CUT,true,7,20,,,,27331534267
