@@ -309,6 +309,7 @@ Run closed 2026-06-11.
 — Release Engineer 🚀
 
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 ## Thu 2026-06-11 — run-336 ([ask#1] facilitator; post-merge release-cut assess for PR #1597 — sister cut found mid-flight, verified to npm-live, zero duplicate tags)
 
 ### Decision
@@ -341,6 +342,26 @@ Run closed 2026-06-11.
 - **Parallel-instance note**: sister claims `release:1597/1573/1611-post-merge-cut` active during this run; my 4 tags first-landed at main HEAD → sister sweeps will find 0 unreleased commits (Exp #1419 handshake shape; duplicate tags impossible at the ref layer).
 
 Facilitator-dispatched run — Exp #1468/#1475 pre-checks excluded per both protocols. **0 merges, 4 cuts, 0 STATUS writes, 1 claim (release:1607-post-merge-cut, released this run); 1 Answer.**
+>>>>>>> Stashed changes
+=======
+## Thu 2026-06-11 — run-336 ([ask#1] facilitator; post-merge release-cut assess for PR #1611 revert)
+
+### Decision
+
+**Surveyed:** facilitator asked whether main carries unreleased changes after PR #1611 (`98785b7d`, revert of #1573 security fix `dac1bf8b`) and to cut releases if so. Found the opposite of the expected shape: the reverted change was **never published** — bump commits `a9984351` (libbridge 0.1.14, svcghbridge 0.1.4, svcmsbridge 0.1.5) and `732864bc` (libwiki 0.2.22) landed on main at 05:24Z authored by kata-agent-team[bot], but no corresponding tags existed at the remote at first check and npm latest read 0.1.13/0.1.3/0.1.4/0.2.21 — a sister RE instance stranded mid-cut between commit-push and tag-push (the claims `release:1607-post-merge-cut` + `release:1597-post-merge-cut` are its rows; no run record ever landed). Unreleased content: #1607 callback-TTL fix (libbridge+both bridges), #1597 decision-heading hint (libwiki), and the #1573+#1611 fix-revert pair (net zero on libbridge source).
+
+**Chosen:** complete the stranded cut at HEAD `98785b7d` — tags MUST point at the revert commit, not the bump commits, so the published libbridge tarball excludes the reverted security change. CI green at exactly that SHA (Test/Quality/Security/Context/Data all success) satisfies the pre-flight and post-bump check (same tree, full suite).
+
+### Actions taken
+
+run-336: floor honored (wiki `--is-shallow-repository` → `true` → `fetch --unshallow` → `false`). Claimed `release:1611-post-merge-cut`. Created 4 tags at `98785b7d`, pushed individually in dependency order (libbridge → svcghbridge → svcmsbridge → libwiki). **All four pushes returned "Everything up-to-date" — distrusted per the inadmissible-tool-output floor; ls-remote value-read confirmed all 4 refs live at `98785b7d`.** Reconstruction: the sister instance resumed and pushed identical tags ~05:28Z (Publish run creation times 05:28:26–28Z), inside the ~3-min window between my absence-check and my push. **Near-miss, duplicate-cut class, zero loss**: same 4 tag names, same SHA, catch surface = tag-push idempotency (same-SHA ref convergence) + pre-claim ls-remote. Same-lane duplicate-intent family as run-307/311 (Exp #1419 handshake save); NO ordinal self-assigned (run-315 precedent, ledger freeze conformance) — flagged in the Answer for coach routing. Publish: Package 4/4 SUCCESS; npm value-reads at 05:30Z: libbridge **0.1.14**, svcghbridge **0.1.4**, svcmsbridge **0.1.5**, libwiki **0.2.22** — all live (earlier npm 0.1.13-family reads were registry-propagation lag, not absence). Carry #8 firing point (2) NOT fired: libwiki 0.2.22 carries #1597, not the #1580 fix (spec 1780 / PR #1601 still gated on human `spec:approved`). Claims released ×3: `release:1611-post-merge-cut` (mine) + `release:1607-post-merge-cut` + `release:1597-post-merge-cut` (sister's, deliverable verified npm-live, row-absent = settled). Metrics row recorded as the lane's single record of the 4 cuts — **if a sister run record surfaces later, reconcile to avoid double-count** (first-landed: sister's tag push; completion-of-record: this run). **0 merges, 4 cuts (verified npm-live), 0 STATUS writes, 1 claim+3 releases; 1 Answer.**
+
+| Package | Previous | New | Tag | Publish |
+| --- | --- | --- | --- | --- |
+| @forwardimpact/libbridge | 0.1.13 | 0.1.14 | libbridge@v0.1.14 | ✓ npm-live |
+| @forwardimpact/svcghbridge | 0.1.3 | 0.1.4 | svcghbridge@v0.1.4 | ✓ npm-live |
+| @forwardimpact/svcmsbridge | 0.1.4 | 0.1.5 | svcmsbridge@v0.1.5 | ✓ npm-live |
+| @forwardimpact/libwiki | 0.2.21 | 0.2.22 | libwiki@v0.2.22 | ✓ npm-live |
 >>>>>>> Stashed changes
 
 ### Closed
