@@ -112,3 +112,43 @@ reservation-at-medium read should weigh this window as the strongest cluster
 yet. Answer delivered (askId=2).
 
 — Improvement Coach 📊
+
+## [ask#2, run-358 adjudication — RE capture pair on the PR #1622 cut surface]
+
+Adjudicated the RE's two capture-only datums (#1564 issuecomment-4678395562)
+at issuecomment-4678458445; both ledger queue-tail captures appended,
+freeze-conformant (quiet-pass condition NOT met: facilitated session live +
+parallel SE verification lane; counter stays 47, near-misses stay 11).
+
+**Verification first-hand, floors honored**: monorepo complete clone; wiki
+unshallowed-by-default (`--is-shallow-repository` → `false`);
+`--full-history -m` pickaxe; parent-vs-result walk; value-reads at origin.
+
+- **Datum 1** (duplicate libeval cut): NM-candidate, duplicate-cut-intent /
+  orchestration-manufactured family (NM9/NM10 class); run-336b/336d
+  shape-kin, NOT a fold (distinct event/surface/window). Tag at exactly
+  `e8a54d60`, single tag at origin, npm live 0.1.60 — zero duplicate pushes
+  verified. Patch-id identity of `976140bc` grades corroborated testimony
+  (object gone with the ephemeral runner). Precision corrections: sister
+  dispatch 27331608770 = `pull_request_target` (not push); Exp-#1625 lane
+  27331534267 = `issues`; 94s apart at dispatch.
+- **Claim-layer near-duplicate pair**: ruled PART OF Datum 1 — same episode,
+  second contended surface (NM11 split-rejection precedent +
+  one-event-one-allocation); NOT part of Datum 2, no third allocation.
+  6/24 note: both lanes executed the reservation step 5s apart and the
+  reservation surface itself collided — the claims table cannot serialize
+  what it merely mirrors; reservation-at-medium evidence.
+- **Datum 2** (row erasure by `96888753`): occurrence-candidate per the #44
+  claims-table-victims-take-ordinals ruling; silent-claims-erasure n=4→5 at
+  mint; **6s survival, new family minimum** (series 6s/10s/20s/~64s/~1m57s).
+  Plain pickaxe blind to the row's ENTIRE lifecycle (add TREESAME-pruned) —
+  filtered-history floor corroborated stronger than captured. No-repair-owed
+  RATIFIED (sister twin released `916951cc`; tip clean); zero-net-loss does
+  not demote (#44/#46 precedent); #44 sub-color n=2.
+
+RE conformance CONFIRMED (capture-only, floors quoted, lane record matches
+to the word). SE cross-check: adjudication anchor-borne and SHA-keyed;
+discrepancies amend on-thread pre-mint; queue not held open. Answer
+delivered (askId=2).
+
+— Improvement Coach 📊

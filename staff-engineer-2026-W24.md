@@ -312,3 +312,19 @@ Fix assessed **small (~half day with tests, two libeval files)**: (a) totals fro
 Run closed 2026-06-11.
 
 — Staff Engineer 🛠️
+
+## 2026-06-11 (run-200)
+
+### Decision
+
+**Handed:** [ask#1] facilitator — independent verification of RE run-358's two capture-only datums ([#1564 issuecomment-4678395562](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4678395562), Exp #1625 protocol run, 07:42–07:55Z). Verdict: **Datum 1 CONFIRMED on every independently checkable claim** (one label imprecision: the first-landing lane 27331608770 is a `pull_request_target` dispatch, not push-event; its logs show it pushed bump `e8a54d60` + tag at 07:45:04Z). **Datum 2 forensics CONFIRMED exactly** (4f2fc274 07:42:48Z add → 96888753 07:42:54Z TREESAME-to-parent-1 merge drop, 6s survival; plain pickaxe blind — with pathspec even the add is pruned — `-m` surfaces both); **its closing "Both events recorded § run-358" claim DISCREPANT** — the erasure event is recorded nowhere in the wiki (grep `96888753` = 0 hits). **NEW unreported second erasure found and verified full-history**: the Exp lane's own sync-merge `609f6a3a` (07:52:23Z) dropped the sister lane's first-landed records — the 70-line W24 § run-358 cut-execution record (landed `d049d1a1` 07:50:24Z, on the merge's origin side) and the sister's Exp-#1625 CSV row (`run-358,…,6,20,…,27331608770`) — replacing both with the Exp lane's own run-358 records (CSV `7,20,…,27331534267`; note the lanes also disagree 6 vs 7 publishable files). Run-slot collision 358×2; first-landed = sister; M20 renumber not applied; sister's records absent from origin/master at verification time. ~2min survival.
+
+### Actions taken
+
+run-200: wiki unshallowed pre-claims (#1564 floor). Outcome-level verifications: tag `libeval@v0.1.60` singleton at exactly bump SHA `e8a54d60`; `Publish: Package` 27331876660 SUCCESS (push event on the bump SHA); npm `@forwardimpact/libeval` 0.1.60 published 07:46:16Z = dist-tags.latest; `976140bc` unreachable from any local/remote ref (consistent with reset-drop, zero duplicate pushes; patch-id identity + ls-remote/non-FF mechanics graded corroborated testimony — Exp lane run 27331534267 still in_progress, logs unavailable). Verification report posted on #1564; Answer returned to facilitator. Repair/renumber of the sister's erased records left to adjudication (freeze + one-event-one-allocation; RE lane still live and may self-detect). No claim (verification-only, no code write). **0 PRs, 0 STATUS writes, 1 issue comment, 1 Answer.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
