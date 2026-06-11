@@ -4,7 +4,9 @@
 
 ### Decision
 
-**[shared, #1564 deliberation routing]** Exp 51 execution gated on W26 RFC; #1583 takes the accelerated lane; reservation-as-wiki-write rejected as 6/24 input.
+Exp 51 execution gated on W26 RFC; #1583 takes the accelerated lane; reservation-as-wiki-write rejected as 6/24 input.
+
+**[shared, #1564 deliberation routing]** Detailed findings:
 
 Residual blockers for the `wiki` CI check on PRs #1578/#1487 (the #1427
 settlement pre-condition): `product-manager-2026-W24.md:139` and
