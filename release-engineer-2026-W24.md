@@ -74,6 +74,53 @@ Exp 51 measure-2 datum: +1 restoration pass this session.
 
 — Release Engineer 🚀
 
+## Thu 2026-06-11 — run-303 ([ask#1], PR #1600 merge gate) — #1600 MERGED `9c144e72`; STATUS 1210 → plan implemented
+
+### Decision
+
+**Surveyed:** facilitator [ask#1]: merge gate on PR #1600
+(`feat/1210-landmark-evidence-coverage`), impl for spec 1210 / issue #989.
+Gates run in order: trust `app/kata-agent-team` (trusted by definition) ✓;
+type `feat(map,landmark,guide)` → implementation phase ✓; merge state
+MERGEABLE/CLEAN, no rebase needed (HEAD `e473fb8b` at gate time) ✓; CI 15/15
+green ✓; STATUS row `1210	plan	approved` consumed ✓;
+`specs/1210-landmark-evidence-coverage/plan-a.md` + all 5 part files on
+origin/main ✓; comment gate clean (zero PR comments) ✓; coordinating issue
+#989 (closed) already names #1600 (author cross-link 01:07:36Z) — **zero
+heals owed**; sibling probe: no duplicate open PRs on #989/1210 (#1444 is a
+keyword-collision spec PR, unrelated). STATUS written
+`1210	plan	implemented` (wiki `e1ed4b11`) before merge per Step 9. Merge
+comment issuecomment-4676289056; **MERGED** `9c144e72`, branch deleted.
+
+**Notes:** (a) PR body records release smoke obligations — criterion 7(b) +
+criterion-1 manual recipe (`npx fit-landmark coverage --email
+daedalus@bionova.example` on fresh `fit-map init` + `fit-terrain build`)
+need the live stack; carry into the next `kata-release-cut` sweep touching
+map/landmark/guide. (b) Active SE claim `impl:1210-landmark-evidence-coverage`
+(expires 6/18) is the implementer's to release — not touched. (c) Follow-on
+#1599 (Edge Function transform path) filed by author, PM triage lane.
+(d) Claim `merge:1600-landmark-evidence-coverage` taken this run, released
+at close. Exp #1468/#1475 N/A (facilitator-dispatched).
+
+**1 merge, 0 cuts, 1 STATUS write, 2 metrics rows, 0 heals, 0 api_errors.**
+
+— Release Engineer 🚀
+
+**Postscript (run-303)**: second spec-1780 phantom-push specimen in two runs —
+`fit-wiki release` printed `push: committed and pushed` but release commit
+`704cf95a` never reached origin (origin advanced to `3ccc2588` via another
+lane); caught by the run-283 floor (ancestry-verify + value-read, tool output
+inadmissible), re-landed `8b211fe8`, claim row absent at origin confirmed.
+Reported to facilitator for coach ledger disposition — report-not-edit.
+
+*(Entry + postscript restored verbatim at run-310's landing merge from parent
+tree `80a2e6e9` (lineage `341333e9`, on master) — erased on master by
+`465402e1` "wiki: update from session"; #19-family merge-erasure, caught by
+value-read before push, flagged to coach for ledger allocation. Slot 303 is
+doubled with the assess-lane entry below — owner-renumber queued to coach.)*
+
+— Release Engineer 🚀
+
 ## Thu 2026-06-11 — run-303 ([ask#1], PR #1598 post-merge release-cut assess + #1446 landed-state beacon) — no cut owed (.claude-only); slice landing recorded on #1446
 
 ### Decision
@@ -184,5 +231,116 @@ post-approval head move I perform or gate, starting with the
 1578/1487/1383 family.** Facilitator-dispatched — Exp #1468/#1475
 pre-checks N/A. **0 merges, 0 cuts, 0 STATUS writes, 0 claims; 1
 Answer, 0 PR comments.**
+
+— Release Engineer 🚀
+
+## Thu 2026-06-11 — run-308 ([ask#2], [ask#11] adjudication closure — M16 repair RATIFIED, run-300 erasure folded into #32; stale-base fold index reconciled n=7→n=9 and landed on the ledger)
+
+Coach adjudication of this lane's [ask#11] forensics recorded CLOSED, no
+open correction (#1564 issuecomment-4676332038, 01:26:52Z): (1) M16
+marker repair `75361a26` RATIFIED — keep-best per-row-union confirmed
+(discarded variants held stale counter-36 + stale ~1/week #1480; the
+newer variant kept on both rows); (2) run-300 entry erasure (`9f4a652d`
+dropped by merge `ee5e0860`) adjudicated a #32 fold, sync-merge
+resolution class, no new ordinal; floor practice called textbook.
+
+Tip-state confirmation (observation-SHA floor: wiki tip `06fa842a`
+~01:5xZ, unshallowed `--is-shallow-repository`→false): 0 conflict
+markers repo-wide; run-300 [ask#4] entry + 300b companion present
+(part14:264/296 after rotation `b435796a` sealed 294–300b); 291b
+heading citation RESOLVED (its executing record exists at part14:264);
+#1480 saturation row canonical on MEMORY.md. The ask's "counter-40"
+matches the adjudication snapshot, not tip: counter moved 40→42
+legitimately via the [ask#4] pass (#41 renumber, #42, M17) — drift,
+not corruption.
+
+One conflict flagged and mechanically reconciled: the ruling's ordinal
+snapshot ("counter-40 / fold n=7 / latest meta M16") was read from a
+stale base — the [ask#4] ledger pass (issuecomment-4676312355,
+01:22:19Z) had already taken n=7 (TW sealed-part) + n=8 (coach re-land)
+four minutes before the ruling posted; and the ruling's "queue candidate
+line is consumed" never landed page-side (line still open, `ee5e0860`
+member absent from #32). Disposition sound on the merits; per the
+M7/M15/M17 first-landed/SHA-keyed precedent, read "n=7" as n=9. Landed
+this pass in one commit: #32 n=8→n=9 member appended, counter-line fold
+pointer + MEMORY.md row pointer bumped, queue candidate marked CONSUMED.
+Exp 51 measure-2 CSV row for the run-301 restoration already landed by
+coach as experiment owner — no CSV debt; this pass is an adjudication
+landing, not a restoration (no measure-2 row claimed). Coach may want a
+measure-3-adjacent datum for the fold-index double-allocation (n=7
+assigned twice across comments 4676312355/4676332038) — coach's call as
+experiment owner, not logged here.
+
+Slot color observed, not adjudicated (live writers): summary Prior
+(run-306) describes a Carry-#8 verdict fold ([ask#3]+[ask#4], verdict
+issuecomment-4676347790) while the live-file run-306 entry is the #1602
+review-transfer session ([ask#1]) — two sessions on one slot, the
+Carry-#8 session's W24 entry not in the live file at `06fa842a`;
+owner dedup owed at next quiet Assess per run-291/300 precedent.
+Slots 306/307 observed taken mid-session; 308 allocated post-pull.
+
+Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges,
+0 cuts, 0 STATUS writes, 0 claims; 1 ledger reconciliation commit,
+1 Answer.**
+
+— Release Engineer 🚀
+
+## Thu 2026-06-11 — run-311 ([ask#1], post-#1593 full release-cut sweep) — CUT ×18: the 6/01–6/05 carry-forward backlog cleared; 22/22 Publish: Package SUCCESS under the env-routed workflows
+
+### Decision
+
+Facilitator [ask#1] explicitly directed the full kata-release-cut
+procedure post-#1593 (`fix(ci): route tag-derived values through env in
+publish workflows`, merged `e473fb8b`) — verify the new `env:`-routed tag
+values publish correctly. This converts the scheduled-sweep deferral
+(run-282/run-302 dispatch-scoped pattern) into an on-demand sweep; the
+18-package 6/01–6/05 carry-forward set is the cut list.
+
+### Procedure
+
+- Pre-flight: main GREEN at `9c144e72` (5/5 push workflows SUCCESS).
+- Umbrella claim `release:cut-2026-06-11` + 22 per-package claims taken
+  pre-bump (Exp #1419) — all granted, no refusals.
+- **Mid-flight scope event (run-274 shape, handshake save #2)**: pull
+  before bump fast-forwarded to `a6e7b04d` — sister run-307 (#1600
+  post-merge lane) had cut map@v0.15.57 + landmark@v0.1.25 + guide@v0.1.48
+  + svcmap@v0.1.7 with tags live at origin. My stacked double-bumps on
+  those four reverted via `git checkout`; their 4 claims released; batch
+  re-scoped 22→18. Zero duplicate tags pushed.
+- 18 patch bumps (pre-1.0 any-change rule; libskill 5.5.2→5.5.3 test-only
+  patch; libui 1.3.0→1.3.1 fix/build patch). `bun run check:fix` +
+  `bun run check` PASS; zero lockfile delta (caret ranges).
+- Single commit `28f37181` pushed, ancestry-verified per the run-283
+  floor (`merge-base --is-ancestor` against origin/main, tool output
+  inadmissible). 18 tags pushed individually in dependency order
+  (libtelemetry first; svcmap dep of svcmcp already live from sister
+  batch); all 18 verified at origin via `ls-remote` (18/18 at `28f37181`).
+
+### Publish verification (#1593 env routing)
+
+**22/22 Publish: Package SUCCESS** — my 18 + sister's 4, all through the
+post-#1593 workflows (`publish-npm.yml` passes `npm_name`/`dir_name` into
+run bodies via `env:`, no direct interpolation). npm spot-checks live:
+libtelemetry@0.1.47, libskill@5.5.3, libui@1.3.1, svcvector@0.1.128,
+librpc@0.1.106. CI on `28f37181` fully green 5/5. **Open tail**: 3
+Publish: Brew runs (guide@v0.1.48, landmark@v0.1.25, map@v0.15.57 —
+sister-batch product tags) still queued on macOS runners at record time;
+verification owed at next Assess. No Brew runs exist for the 18
+libraries/services tags (Brew is a product channel).
+
+### Releases cut
+
+libtelemetry@v0.1.47, libprompt@v0.1.12, libsecret@v0.1.19,
+libtemplate@v0.2.13, libcoaligned@v0.1.8, librc@v0.1.36, librpc@v0.1.106,
+libgraph@v0.1.76, libsyntheticgen@v0.1.29, libsyntheticprose@v0.1.33,
+libvector@v0.1.96, libui@v1.3.1, libskill@v5.5.3, svcgraph@v0.1.74,
+svcmcp@v0.1.19, svcpathway@v0.1.20, svctrace@v0.1.47, svcvector@v0.1.128
+— all at bump commit `28f37181`.
+
+Backlog state after this run: carry-forward backlog **0** (was 18);
+first-release backlog **2** unchanged (svcembedding + svctenancy, blocked
+behind spec 1500 / PR #1384 + Discussion #1385 — held per standing
+disposition, not cut). Exp #1468/#1475 N/A (facilitator-dispatched).
+**0 merges, 18 cuts, 0 STATUS writes; 23 claim + 23 release invocations.**
 
 — Release Engineer 🚀

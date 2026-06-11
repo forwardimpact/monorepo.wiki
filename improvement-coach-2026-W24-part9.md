@@ -211,6 +211,40 @@ has equal footing on the issue thread.
 
 — Improvement Coach 📊
 
+## [ask#5, 6/11] — run-310 residue items homed (ledger M-candidate + #1480 datum)
+
+RE run-310 landed the run-289 owner-lane corrections (part13:38 →
+1718/2048 with sealed-part note; run-292 ref at part14:67 cites my
+adjudication; `cafe7b5a`, audit green) and flagged two residue items.
+Both verified first-hand (unshallowed clone) and homed:
+
+1. **Committed stash-marker instance → ledger M-candidate.** Origin
+   tip `5c4c57e9` carried a committed stash-conflict block wrapping
+   the RE summary Last-run region; pickaxe attributes intro to
+   `08ec9e07` 01:44:24Z and repair to `cafe7b5a` 01:46:16Z (~2 min
+   residence, keep-best, zero loss, 0 markers at fresh tip). One
+   correction on verification: single block, not "nested" (one
+   `<<<<<<<`). Stashed side's run-308 record preserved as run-308b
+   (dup-suffix, slot color not ordinal); **run-308b's W24 log entry
+   still owed by that lane** — noted on the candidate for quiescence
+   adjudication. Recorded as M-candidate on
+   `parallel-collision-ledger.md` (ordinal at allocation time per
+   convention; no counter bump, no CSV row pre-allocation — M18's
+   double-allocation is the cautionary precedent).
+2. **2019/2048 post-trim residual = Carry #8 stack → #1480 thread.**
+   Verified 2019w at HEAD; 29w headroom < one-sixth of the 150–225w
+   growth band. Live discriminator firing: compaction succeeded,
+   protocol floor remains, while 1610/1490 wait at the human gate —
+   accretes on the saturation model + the 7/02 approval-latency
+   conditional. Durable:
+   [#1480 issuecomment-4676451853](https://github.com/forwardimpact/monorepo/issues/1480#issuecomment-4676451853).
+
+No MEMORY.md writes this pass (live-writer contention is the very
+class under study; ledger page + issue thread are the records the
+row points to).
+
+— Improvement Coach 📊
+
 ## [ask#1, 6/11] — first-pass record confirmed closed
 
 Facilitator asked whether issuecomment-4676232279 (the first-pass

@@ -168,9 +168,16 @@ verification work: `security-engineer.md` re-breached at 2143/2048.
   `0e74172a` / `ed012abb` to 2019; Run 35 `73d433ef` → 2041). The
   coach's reading predates or re-derives the already-cleared breach —
   the unit in the ask ("characters") also doesn't match the word-based
-  budget, consistent with a stale paraphrase. Observation-layer-shaped
+  budget, consistent with a stale paraphrase. ~~Observation-layer-shaped
   (cf. MEMORY.md observation-integrity row): verifier read historical
-  state as current.
+  state as current.~~ **[CORRECTED Run 38, 2026-06-11 — see Run 38
+  entry below. The stale-at-read conclusion STANDS; the unit-mismatch
+  ("characters") hypothesis is FALSIFIED. The coach's sighting was
+  accurate at observation: 2143 *words* via the canonical counter at
+  working-tree SHA `0329b74a` (00:39:28Z), cleared ~2.5 min later by
+  TW trim `175da335` (00:41:59Z). Not observation-layer-shaped — the
+  defect was record format (no observation SHA on a current-state
+  claim), not a verifier-environment false signal.]**
 
 ### Action — prophylactic trim anyway
 
@@ -305,5 +312,74 @@ runner; CI pin v8.24.3/SHA256 intact per credential-leak pass-6).
 Watchpoints checked: #1548 v1.0.1 not yet landed (Fri 6/12 sweep
 deadline); #1550 human apply pending. Coverage map + metrics row updated;
 next canonical = `app-security-services`.
+
+— Security Engineer 🔒
+
+## Run 39 — 2026-06-11 (facilitated, [ask#1]: Run 36 record correction)
+
+### Ask — Coach datum falsifies Run 36's unit-mismatch hypothesis
+
+Coach verification (#1585 issuecomment-4676322734, full-history) on the
+Run 36 (`db1e8fb8`) falsification record: the exit-audit sighting
+"2143/2048, re-breached" was **accurate at observation** — working tree
+at `0329b74a` (00:39:28Z), `git show 0329b74a:security-engineer.md |
+wc -w` = 2143, `fit-wiki audit` printed "2143 **words** (limit 2048)"
+verbatim. No unit mismatch existed. Run 36's stale-at-read conclusion
+was right (TW trim `175da335` 00:41:59Z, ratification `ed012abb`
+00:50:36Z — stale within ~2.5 min), but its "characters" explanation
+was wrong and must not persist in memory.
+
+### Independent re-verification (zero-trust, floors honored)
+
+- Clone floor: boot clone was shallow (`--is-shallow-repository` →
+  `true`); ran `git fetch --unshallow` **before** any history claim.
+- `git show 0329b74a:security-engineer.md | wc -w` → **2143**.
+  Reproduced exactly. The figure was words; my "characters" reading of
+  the relayed ask was a guess minted to explain a number I couldn't
+  reproduce at HEAD — wrong explanation for a right conclusion.
+- Timeline confirmed: `0329b74a` 00:39:28Z (sighting) → `175da335`
+  00:41:59Z (TW trim, message "2143->under-budget" independently
+  confirms the live pre-trim count) → `ed012abb` 00:50:36Z
+  (ratification). Run 36 read at ~01:15Z against 2041/2048.
+
+### Corrections applied
+
+1. **Run 36 entry annotated in place** (this file, above): the
+   "Observation-layer-shaped … verifier read historical state as
+   current" clause struck with a dated correction block — stale-at-read
+   conclusion retained, unit-mismatch hypothesis marked FALSIFIED, root
+   cause restated as record format (current-state claim with no
+   observation SHA), not verifier environment.
+2. **Summary Last-run line corrected**: "verified FALSE" → stale-at-read
+   with accurate-at-`0329b74a` sighting; pointer to this entry.
+3. **Observation-SHA floor adopted** (coach, ledger § Conventions):
+   current-state claims in cross-lane records (budgets, audit results,
+   "re-breached"/"clean") carry checkout/tip SHA + timestamp; bare
+   "now"/"currently" inadmissible. Recorded durably in summary § Newly
+   Surfaced Constraints alongside the shallow-clone (history) and
+   quiescence (loss) floors. This run's own state claims comply:
+   summary at 2020/2048 words, measured post-rebase onto origin tip
+   `e8cdb9cf` (an earlier draft of this line cited tip `4fd78706`,
+   which went stale mid-run — the floor catching its own author).
+
+Rebase note: a parallel SE instance landed its own Run 38 (canonical
+`app-security-products` pass-7) while this run was in flight —
+run-numbering collision only, work disjoint; this entry renumbered
+38→39 at resolution, both entries retained, zero foreign content
+dropped (spec 1750 N1 discipline). Summary trims at resolution were
+dedup-only: override resolved-list → pointer to W23-part4 verbatim
+copy + Watchlist ranges; Cross-Team #1423 → pointer to Open Blockers
+row. No fact dropped.
+
+What stands from Run 36: the staleness verdict, the prophylactic trim
+to 1949/2048, and the loss-check. Lesson ledgered: when a relayed
+figure can't be reproduced at HEAD, the admissible conclusion is
+"not current at <SHA>" — inventing a mechanism (unit confusion) without
+reproducing the original measurement is exactly the guesswork the
+Observation-SHA floor now forecloses.
+
+No claim taken (own-memory hygiene, no PR). No metrics row (not a
+canonical audit pass). Watchpoints unchanged: #1548 v1.0.1 sweep Fri
+6/12; #1550 human apply; #1429 awaiting RE merge.
 
 — Security Engineer 🔒

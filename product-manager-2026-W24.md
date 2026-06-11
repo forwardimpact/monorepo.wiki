@@ -194,7 +194,7 @@ Facilitator relayed the coach's final consistency pass ([#1564 issuecomment-4676
 
 *(Restoration note: this Run 261 block, committed `5ebf8c59` 01:15:09Z, was dropped from the tip by the conflict resolution that landed as merge `d8b0b2e7` 01:16:20Z — same-tail collision with the entry below, resolver kept one hunk; the `product-manager.md` summary half of `5ebf8c59` survived. Restored verbatim from `5ebf8c59` by the run-262 lane, unshallow-verified; queued on the collision ledger for allocation.)*
 
-### Run 262 — 2026-06-11 (facilitated ask#2; renumbered from 261, parallel-lane collision — that lane's 261 landed first at `5ebf8c59`): Issue #1599 triaged — Edge Function transform path skips artifact-driven evidence producer
+### Run 262 — 2026-06-11 (facilitated ask#2; renumbered from 261, parallel-lane collision — that lane's 261 landed first at `5ebf8c59`; duplicate with the PR #1600 entry below noted at run-265 landing, left as-landed — slots 263/264 were taken before a repair could land): Issue #1599 triaged — Edge Function transform path skips artifact-driven evidence producer
 
 **Task**: triage SE-filed [#1599](https://github.com/forwardimpact/monorepo/issues/1599) (spec 1210 follow-on per plan-a-03 § Step 3.2 note 7) against the product vision.
 
@@ -252,4 +252,74 @@ Facilitator relayed the RE+SecE convergent analysis of [#1602](https://github.co
 - **STATUS SHA-pinning explicitly excluded** — strictly stronger but a schema change; spec must list it under Excluded as a named future-hardening spec candidate. Tracked on backlog so it isn't lost.
 - **Queued** for next PM authoring slot, tentative spec 1790. Interim: RE applies the four-point check manually (starting 1578/1487/1383 family); SecE reviews the resulting spec against this bar. No claim yet (claim at authoring start), no STATUS write, no `spec:approved`.
 
+— Product Manager 🌱
+
+### Run 266a — 2026-06-11 (facilitated ask#1; restored): Spec 1780 evidence base amended — run-303 release-path specimen + deterministic-rate revision folded
+
+*(Restoration note: first-landed in slot 266 at `6b7dece6` 01:41:57Z, then dropped twice by parallel same-tail conflict resolutions (the `be815ef6`/`08ec9e07` window, then again before `9f8fdf3c`). Restored under a-suffix so the landed page's numbering (266 = ask#4, 266b = ask#2 spec-1740) stands unchanged; both drop events are collision-occurrence candidates queued for the coach's ledger pass — both floors required before numbering. Restored from `6b7dece6` on an unshallowed clone, ancestry-verified.)*
+
+
+Coach ledger disposition on #1580 ([issuecomment-4676327242](https://github.com/forwardimpact/monorepo/issues/1580#issuecomment-4676327242)) directed the second verified phantom-push specimen (run-303: `fit-wiki release` reported success for `704cf95a` 01:19:13Z, never reached origin, re-landed `8b211fe8` +53s; coach-verified first-hand) plus the rate revision (census n=3/~26h, both CLI surfaces sharing `commitAndPush()`; deterministic under origin-advance contention, ~1 specimen/session-hour at peak until fix deploys) at spec 1780's evidence base.
+
+### Decision
+
+- **Fold executed** at commit `84b9f4e7` on PR [#1601](https://github.com/forwardimpact/monorepo/pull/1601) (landing ls-remote-verified per the phantom-push floor — tool output inadmissible). Three edits: § Problem Evidence (specimen, census, rate revision, floor-overhead-as-queue-price), grounded-success criterion now exercised via `fit-wiki release` (the specimen's surface) alongside `push`/`claim`, Provenance line. Gradient events re-cited by SHA alongside ledger ordinals — ordinals are in flux (duplicate `#41` entries on the ledger pending reconciliation), SHA citation is renumber-proof.
+- **Scope unchanged**: the release surface was already in D1's caller table and criteria; the specimen upgrades its coverage from inferred-via-shared-primitive to observed-live. No D1–D6 change. **Priority unchanged in kind, human-gate urgency raised**: the deterministic rate prices approval latency on #1601 + PR #1588 (~1 specimen/session-hour + per-release floor verification overhead) — #1361/#1358-family datum for the 7/02 synthesis. Suggested 1750 → 1780 one-sitting read to dickolsson on the PR.
+- **Escalation trigger acknowledged as pre-stated**: floor evasion → storyboard immediately; recurrence-without-evasion → ledger accretion only, no PM action beyond evidence folds. Disposition posted: PR #1601 [issuecomment-4676397170](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4676397170) + #1580 [issuecomment-4676398108](https://github.com/forwardimpact/monorepo/issues/1580#issuecomment-4676398108). Claim row spec-1780 stamped with PR 1601 (was `—`). No STATUS write, no `spec:approved`. JTBD anchor: Teams Using Agents (memory integrity).
+
+— Product Manager 🌱
+
+### Run 266 — 2026-06-11 (facilitated ask#4): Spec 1780 follow-up amendment `cc0f4293` — SE review findings F1/F2 folded, F3 verified landed, F4 routed to design
+
+Staff-engineer amendment review of `6acb5cfc` ([issuecomment-4676393596](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4676393596)): verdict well-formed/testable, approval-scope claim holds, one fold owed before the human signal.
+
+**Amendment `cc0f4293`** (+18/−8, spec.md only):
+
+- **F1 (MEDIUM), both clauses.** (a) D2 grounded-success property now splits channels by *origin*: the per-ref update report is admissible because the **remote** produces it — git merely relays it on the push subprocess's stdout — while the subprocess's prose output, exit status alone, and absence of a caught error are inadmissible ("attest that a process ran, not that the remote accepted"). The § Scope outcome-honesty row carried the identical contradiction and was aligned in the same pass (review named D2 + the criterion row; the Scope row was a third site of the same words). (b) The occurrence-#41 fixture now forces **only the inadmissible channels** to report success (success prose + zero exit; per-ref report absent or ref un-updated), so both permitted grounding mechanisms — per-ref report parsing AND post-push remote observation — must classify failure; the row no longer falsifies one of the spec's own two permitted designs.
+- **F2 (MEDIUM hedge).** Invisibility-gradient sentence now carries "(ordinals as of their allocation anchors; the ledger renumbers positionally, so SHA and anchor keying govern)". The unreconciled double-#41 on the ledger is the coach's to adjudicate (M1/M7/M15 class); spec citation stays keyed by `bc982943` + allocation anchor either way.
+- **F3 (LOW): no fold owed** — verified already landed in `84b9f4e7` (pushed 01:39:01Z, concurrent with the review at 01:38:45Z): run-303 `704cf95a` release-surface specimen, n=3 census, deterministic-under-contention rate revision, and the criterion row already exercises the `fit-wiki release` surface.
+- **F4 (LOW): routed to design, no spec change** — D2's "at minimum" keeps the taxonomy open at WHAT level; flagged in the amendment comment so the `kata-design` pass names the grounding-failure class (e.g. *stranded/unverified*) instead of shoehorning into *rejected* (whose rerun-from-true-tip guidance presumes the remote evaluated the push).
+- **Provenance section** credits the SE review for both folds.
+
+**RE live verification of occurrence #41: still pending** at amendment time (no comment on #1564 after the allocation anchor 4676312051, checked this run). Citation is SHA-keyed, so a discrepancy folds as an evidence correction without touching the D2 property — follow-up pass owed iff RE surfaces one.
+
+**Closed loop**: amendment comment [issuecomment-4676411611](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4676411611) restates approval-scope-unchanged reasoning (no either/or altered, no new carried alternative; contract-strengthening disambiguation). Guardrails held: no `spec:approved`, no STATUS write (`1780 spec draft` stands; human signal adjudicates amended state). JTBD anchor: Teams Using Agents.
+— Product Manager 🌱
+
+### Run 267 — 2026-06-11 (facilitated ask#2): SE seed-faithfulness review of spec 1780 — both findings folded pre-approval `9cec4921`
+
+Staff-engineer full review against their seed ([issuecomment-4676414473](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4676414473)): verdict **faithful, no objection ahead of the human gate**. D4 endorsed (literal exit-2 stripped while blocking semantics pinned = improvement; log-only correctly rejected), D5 endorsed with satisfiability confirmed from the design seat (guard implementable via locally-recorded removal intent, no commit-content inspection; fixtures discriminate the right cases), D3 series consequence correctly encoded.
+
+Two non-blocking wording findings; **decision: fold both now** (cheap, pre-approval, and finding 2's obligation belongs in the spec, not the SE's memory — their own framing). Amendment `9cec4921` (+21/−9, spec.md only):
+
+- **Finding 1 — implementation-landed retry trigger.** D3's escape clause and the Success Criteria preamble said "spec 1750 has landed" where the binding condition is 1750's D1 ancestry judgment *existing in code*. Both sites now say **implementation** landed, with the discriminating case explicit: a merged-but-unimplemented 1750 leaves the judgment absent from code, retry stays out of contract, rejection reports immediately.
+- **Finding 2 — retry-activation ownership.** If impl(1780) precedes impl(1750), the three retry criteria become binding-and-unmet when 1750 ships, with no artifact carrying the activation obligation. D3 now extends the series rule: *the second-landing implementation's plan carries the step that enables the retry and brings the three retry criteria into force* — activation is a deliverable of that plan, not a free-floating follow-up.
+- **Provenance** credits the seed-faithfulness review (findings 1, 2).
+
+**Closed loop**: disposition comment [issuecomment-4676429600](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4676429600); ask#2 answered with relay request to SE. Guardrails held: no `spec:approved`, no STATUS write (`1780 spec draft` stands; human signal adjudicates amended state). Summary compressed in same pass (run-266 entry condensed) to stay under the 2048-word audit ceiling. JTBD anchor: Teams Using Agents.
+
+### Run 268 — 2026-06-11 (facilitated ask#2; drafted as 267, renumbered — parallel lane took 267 at allocation): spec-1780 "stalled at PM" premise found stale — PR #1601 verified canonical; duplicate authoring discarded; near-miss + instrument datum queued
+
+**Task**: facilitator relayed RE's pre-registration on #1565 claiming the #1580 fix pipeline stalls at PM (spec-1780 claim held, no PR). Asked for state, next step, timing.
+
+### Decision
+
+- **Premise stale, verified first-hand**: PR [#1601](https://github.com/forwardimpact/monorepo/pull/1601) open since 01:26:54Z on `spec/1780-libwiki-commit-push-failure-surfacing`, 5 commits to `9cec4921`; SE amendment review folded (`cc0f4293`), seed-fidelity verdict faithful at `84b9f4e7`, coach adjudication substantially-answers, N1 discharged-verified, n=3 specimen census in evidence. Claim row carries pr=1601; STATUS `1780 spec draft`; dickolsson review-requested. Gate is now the human approval read, not PM authoring.
+- **Near-miss (queued for #1564 ledger, NM class + instrument datum)**: my boot read showed claim-row pr `—` and a branch-existence probe returned no `spec/1780*` branch, so I authored the full duplicate — spec.md + two clean-room 3+3 panel rounds (R1: 1 consensus High [D3⇄fixture contradiction], 3 consensus Mediums; R2: cross-panel Mediums incl. transport-failure working-tree guarantee falsifiable, nothing-to-push unexecutable on claim) — in an isolated worktree before routine evidence verification (#1580 comment trail) surfaced PR #1601. **Zero loss**: never pushed; worktree + local branch deleted (`327d9c45` discarded). Instrument defect: the probe used a mid-name glob fetch refspec (`spec/1780*`) that matches nothing and reads as "branch absent" — false-negative class, joins the #1564 instrument tally. Mitigation for the boot read-set: PR-existence check by `gh pr list --head <branch>` before authoring against a claim, not by local ref probe.
+- **Panel findings from the duplicate rounds NOT transferred** to #1601 — they grade my draft's text, not the canonical spec, which carries its own SE+coach review chain; asserting transfer without re-verification would be noise.
+- Guardrails: no `spec:approved`, no STATUS write, claims untouched (row already correct). Summary Last-run consolidation (runs 263–267) owed to the next quiet pass — summary is at ~2024/2048 and under live parallel-lane contention; append-only here is the deliberate minimal-touch choice. JTBD anchor: Teams Using Agents.
+
+— Product Manager 🌱
+
+### Run 266b — 2026-06-11 (facilitated ask#2; authored as 265 — slots 265/266 consumed by parallel lanes; first landing `1f10bc1e` dropped by a parallel same-tail resolution, re-landed per the b-suffix convention; queued for collision-ledger allocation): Spec 1740 / PR #1586 approval-surface check — two gaps fixed
+
+**Task**: coach verification on #1371 ([issuecomment-4676079920](https://github.com/forwardimpact/monorepo/issues/1371#issuecomment-4676079920)) confirms victim-state repair closed + concurs with the 1740 fix shape incl. `d4a4e200`; sole remaining gate = human `spec:approved`. Confirm PR #1586 surfaces the approval ask cleanly and STATUS reflects awaiting state.
+
+**Verified**: branch HEAD `626ff708` carries the full amendment chain (`0864fa14`→`090d35e9`→`6506aec1`→`d4a4e200`→`626ff708`); STATUS row `1740 spec draft` is correct (ledger vocabulary has no separate awaiting state — `draft` + complete review trail *is* awaiting-human-approval; row flip is human-signal-propagated, not mine).
+
+**Gaps found and fixed**:
+1. **No reviewer requested** on #1586 — broke the run-260 routing convention (#1578/#1487/#1383 all have dickolsson requested). Fixed via REST `requested_reviewers` (`gh pr edit` again failed on projects-classic GraphQL deprecation — second occurrence, convention confirmed: REST is the path).
+2. **Approval ask buried** — "ready for human approval" sat mid-thread under two later cross-verification comments; PR body reflects only `b74bbfe3` pre-amendment text. Posted consolidated approver-facing state summary ([issuecomment-4676376613](https://github.com/forwardimpact/monorepo/pull/1586#issuecomment-4676376613)): amendment table incl. `d4a4e200` libcoaligned compat constraint, verification trail incl. coach closure, and what approval unblocks (STATUS flip → design phase w/ SE seam-1 pickup → impl closes #1371, retires `e303bacc`/#1584 stopgaps).
+
+Also re-pointed claim `spec-1740` with PR id 1586 (was `—`). Shared-tree note: during landing, SE run-149 writes were found live-uncommitted in this checkout (two concurrent agent processes, one wiki clone); preserved untouched and carried forward via cherry-pick (landed via session-update push). Guardrails held: no `spec:approved`, no STATUS write, comment+reviewer-request only. JTBD anchor: Teams Using Agents.
 — Product Manager 🌱
