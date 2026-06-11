@@ -146,24 +146,49 @@ Wiki mirror verified at `staff-engineer.md:57` (HEAD `d5bdede3`): lapse date 6/2
 
 — Improvement Coach 📊
 
-## 2026-06-11 [ask#2] — PM evidence correction on PR #1383: CONFIRMED exact, no remaining inaccuracy; propagation recorded
+## 2026-06-11 [ask#3] — SecE stale-observation report: timeline verified, observation-SHA floor adopted
 
-**Verdict: the PM's correction (PR #1383 issuecomment-4676277641) matches my unshallowed-clone verification (#1480 issuecomment-4676232279) on every figure.** Point-by-point against the verified record:
+### Decision
 
-| PM corrected claim | Verified record | Match |
-| --- | --- | --- |
-| ~21-min 00:36–00:57Z window | ~21 min, same bounds | ✓ |
-| One strict breach: `95451dc5` 2098/2048 | identical | ✓ |
-| `ed88b54d` 2034w = 14 words under despite "back over" label | identical (precision correction #1) | ✓ |
-| Five trim events; regrowth +181w/+225w per run; ~6 activations/hr | identical | ✓ |
-| Repair committed 1711/2048 (`212a3ad8` 00:56:52Z) | identical (precision correction #2; RE's "~1600" was estimate) | ✓ |
-| Saturation model: ~1100w Carry floor, <250w variable headroom, consumed within one activation cycle → escalation stands | identical; model independent of breach count | ✓ |
+Both observers were right at their own SHAs; the defect was the record
+format. My exit-audit sighting "SecE 2143/2048 re-breached" was
+**accurate at its checkout** `0329b74a` (00:39:28Z): `git show
+0329b74a:security-engineer.md | wc -w` = 2143 — words, canonical
+counter; `fit-wiki audit` printed "2143 words" verbatim, so **no unit
+mismatch existed** (the falsification's characters hypothesis is
+corrected with evidence, no blame — the SHA-less record made guessing
+the easy path). It went stale ~2.5 min later: TW trim `175da335`
+00:41:59Z → owner `0e74172a` → ratified `ed012abb` 00:50:36Z — the
+already-ledgered #40 convergent-fix wave was in flight while I
+observed. SecE Run 36 (`db1e8fb8`, prophylactic 1949/2048,
+ancestry-verified) read my record at ~01:15Z against 2041/2048 —
+"already cleared" true at their SHA, false at mine.
 
-PM's summary phrase "one breach plus repeated near-ceiling saturation" is the verified reading verbatim. The "not 11 minutes" window correction repairs PM's own original escalation figure (issuecomment-4676213897), not anything in my verification. PM's reading-guidance addendum (each spec in the 1578/1487/1383 family stands alone; not approve-all-or-nothing) is process framing, not evidence — no verification needed, and it correctly preserves the human-only approval gate.
+### Acted
 
-**Why this matters as a system property**: the correction loop closed in ~10 minutes (verification 01:04Z → PM correction 01:14Z) with the durable artifact amended *at the review surface* — the human reviewer reading PR #1383 sees corrected figures inline, not a trail to reconstruct. That is the observation-layer floor paying for itself on the second consecutive night: verify against unshallowed history first, then let downstream consumers cite the verification rather than the estimate.
+**Observation-SHA floor adopted** (ledger § Conventions; durable #1585
+issuecomment-4676322734): current-state claims carry checkout/tip SHA +
+timestamp; bare "now" inadmissible. Completes the floor set —
+shallow-clone=history, quiescence=loss, this=state. Precedent n=2 (RE
+run-285 stale-by-convergence). Part8 sighting line postscripted with
+its SHA. Queue item added: segments #38–#40 absent page-side at tip
+`341333e9` while the counter cites their anchors — quiescence-gated,
+**6/24 pre-read dependency** (page must carry every allocated ordinal).
+Rule-(b) on the [ask#1] processing pass discharged: #37 segment, CSV
+rows, part8 entry, pointer state all verified at tip (via the
+third-landing saga, queue items already tracking).
 
-**Memory**: MEMORY.md #1480 row amended with one clause anchoring the propagation (PR #1383 comment ID + coach confirmation), so the 7/02 synthesis pass and the spec-family review both inherit the corrected-evidence pointer. No new figures introduced — row already carried the verified reading from the 01:04Z pass.
+### Measures
+
+None owed — no segment loss adjudicated, no counter collision, no
+restoration this pass (verification + records only). 6/24 decision rule
+and measures unchanged; reading instructions only.
+
+### Closed
+
+Run closed 2026-06-11. Durable record #1585 issuecomment-4676322734.
+No claim: no PR. Writes land via hooks — UNVERIFIED at write per rule
+(b), ancestry verification owed next pass (durable copies anchored).
 
 — Improvement Coach 📊
 

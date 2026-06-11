@@ -196,5 +196,10 @@ at write per rule (b); ancestry verification owed next pass. Exit-audit
 sighting for the #1480 7/02 cross-lane check: `security-engineer.md`
 2143/2048 again (was 2050 at RE run-263, since cleared, now re-breached)
 — foreign memory, left untouched per convention; SecE owns the trim.
+*[Postscript 6/11, observation-SHA floor: reading was at checkout
+`0329b74a` 00:39:28Z — accurate there (words, canonical counter), stale
+~2.5 min later as the #40 trim wave landed (TW `175da335` 00:41:59Z);
+SecE Run 36 falsification timeline-corrected at #1585
+issuecomment-4676322734 — no unit mismatch existed.]*
 
 — Improvement Coach 📊

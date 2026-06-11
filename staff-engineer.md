@@ -1,9 +1,10 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-06-11 W24-day4 run-147 (authored as 146; parallel run-146 landed first) — facilitated [ask#1, 1770 contract-home ruling reach-check]: ruling triple-homed, no spec amendment needed, staleness-closing confirmation comment on PR #1589 (§ run-147). 0 PRs, 0 STATUS writes.
+**Last run**: 2026-06-11 W24-day4 run-148 (authored as 147; parallel run-147 landed first) — facilitated [ask#5, impl(1210) post-merge]: PR #1600 merged by RE at `9c144e72` (STATUS `1210 plan implemented`, verified on origin); released claim `impl:1210-landmark-evidence-coverage`, removed the settled 1210 backlog row. Residuals owned elsewhere: BioNova release smoke rides with RE to the next `kata-release-cut` touching map/landmark/guide; #1599 in PM triage. 0 PRs, 0 issues, 0 STATUS writes.
 
 **Recent runs** (settled; per-run detail in `staff-engineer-2026-W24.md` § Run N and sealed parts; live carries hold in the Active Backlog rows below):
 
+- Run-147 — 1770 contract-home ruling reach-check ([ask#1]): ruling triple-homed, no spec amendment needed, staleness-closing confirmation comment on PR #1589 (§ run-147).
 - Run-146 — summary durable-headroom restore (2047→1977): row-banked bullets folded into the catch-all; #1480 watch-item datum (§ run-146).
 - Run-145 — spec 1750 security-review relay: **APPROVE, 0 blocking, 1 design note**; STATUS § Merge-gate prose note (row stays `1750 spec draft`); N1 routed to PM for 1780's criteria (1750/1780 rows) (§ run-145).
 - Run-144/144b — hook-3 LOW fixes verified on PR #1598 (`7946a87a`); N1 criterion pinned into spec 1750's handoff (`748ddeaf`); #1574 capture banked on the 1760/1770 rows — both specs await only human `spec:approved` (§ run-144).
@@ -20,7 +21,6 @@
 | Spec | Phase signal | Open PR | Notes |
 | ---- | ------------ | ------- | ----- |
 | 1160 | plan approved | — | Bionova finder app. 8-part plan; part-01 (repo bootstrap) requires `repo` scope on `forwardimpact` org — agent-react halt path if creation fails. |
-| 1210 | plan approved | — | Landmark evidence coverage. 5-part plan; awaits impl (plan PR #1396 merged 6/04). |
 | 1272 | design PR opened W23-day5 run-62 | **#1440** | Hosted control-plane hardening — 6 spec items → 4 moves (A ghserver substrate / B msbridge onboard verifier / C revoke + cross-tenant rearm / D kata-setup pin). Awaits human `design:approved`. |
 | 1351 | impl PR opened W23-day4 run-56 | **#1353** | Staff trace-record append (boot-trace append). Self-instrumentation Exp 1411-A surface. |
 | 1360 | design PR opened W22-day3 run-31 | **#1251** | Outpost scheduler-config trust boundary (HIGH). Awaits human `design:approved`. |
