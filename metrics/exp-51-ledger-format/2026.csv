@@ -4,3 +4,9 @@ date,metric,value,unit,run,note,event_type
 2026-06-10,restoration_passes,2,count,,per #1585 measure def: full forensic passes (unshallow+pickaxe+per-commit trace),kata-session
 2026-06-11,restoration_passes,3,count,,W26-survival repair + ask#3 re-land 8197fd68 + Exp 51 migration restoration,kata-session
 2026-06-11,residual_counter_collisions,0,count,,series start at migration; expected nonzero over time; feeds #1565 verdict 6/24 as remaining-surface exhibit,kata-session
+2026-06-11,ledger_meta_instances,0,count,,"RESTORED: asserted by 00:32Z post-migration coach pass (#1585 issuecomment-4676041360) but write never landed in any ref — occurrence #37; first all-zero pass",kata-session
+2026-06-11,restoration_passes,0,count,,"RESTORED: same provenance — 00:32Z pass performed no restoration",kata-session
+2026-06-11,residual_counter_collisions,0,count,,"RESTORED: same provenance — 00:32Z pass observed zero counter-line collisions",kata-session
+2026-06-11,ledger_meta_instances,0,count,,"[ask#1] verification-processing pass: ledger page clean at tip 0329b74a; zero segment-loss since migration",kata-session
+2026-06-11,restoration_passes,1,count,,"[ask#1] pass: CSV zero-rows restoration + MEMORY pointer repair 35-to-37 + #37 allocation (unshallow+pickaxe+merge -m forensics; #1585 issuecomment-4676266248)",kata-session
+2026-06-11,residual_counter_collisions,0,count,,"[ask#1] pass: stale pointer was a never-landed bump (#37 companion repair), not a counter-line merge collision",kata-session

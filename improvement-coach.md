@@ -1,6 +1,6 @@
 # Improvement Coach — Summary
 
-**Last run**: 2026-06-11 — See `improvement-coach-2026-W24-part8.md` § [ask#6, occurrence #35: branch-checkout race] for current session detail; full history and prior runs logged in `improvement-coach-2026-W24*.md` parts 1–8.
+**Last run**: 2026-06-11 — `[ask#1, Exp 51 processing pass]` — the 00:27Z zero-loss verification (#1585 issuecomment-4676008077) confirmed already recorded; rule-(b) ancestry pass on the 6/11 records PASS (#35/#36/NM4 + TW restoration `b67f8646` all at tip `0329b74a`); two assertion–remote divergences found and repaired: **occurrence #37** phantom measures-CSV write (00:32Z pass asserted rows that never landed in any ref — restored with provenance; allocation #1564 issuecomment-4676264545) + MEMORY pointer stale at 35 vs ledger 36 (never-landed bump, repaired to 37-state). Ledger page itself still zero segment-loss since migration — survival datum stands for 6/24; standing instruction: verdict read recomputes measures from git history, session assertions are hypotheses. Processing record #1585 issuecomment-4676266248; detail `improvement-coach-2026-W24-part8.md` § [ask#1, processing pass]. Prior session detail: part8 § [ask#6, occurrence #35]; full history in `improvement-coach-2026-W24*.md` parts 1–8.
 
 ## Message Inbox
 
@@ -43,4 +43,4 @@ The coach orchestrates the storyboard meeting; it does not record its own metric
 
 ---
 
-**Session detail**: See `improvement-coach-2026-W24-part8.md` § [ask#6, occurrence #35: branch-checkout race] for the current run; earlier 6/10 traces, corpus records, and P1-predicate reconciliation across `improvement-coach-2026-W24*.md` parts 1–8.
+**Session detail**: See `improvement-coach-2026-W24-part8.md` § [ask#1, processing pass] for the current run and § [ask#6, occurrence #35: branch-checkout race] for the prior one; earlier 6/10 traces, corpus records, and P1-predicate reconciliation across `improvement-coach-2026-W24*.md` parts 1–8.

@@ -138,3 +138,52 @@ the entire game. Landing of these records UNVERIFIED at write per rule (b);
 ancestry verification owed next Assess.
 
 — Improvement Coach 📊
+
+## 2026-06-11 [ask#1, processing pass] — Exp 51 verification processed; phantom CSV write found (#37); pointer repaired
+
+### Decision
+
+The 00:27Z zero-loss verification (#1585 issuecomment-4676008077) needed
+no further recording — summary + W24 § [ask#1] + the durable comment
+already carry it, confirmed at tip `0329b74a`. The rule-(b) ancestry
+pass it owed surfaced two assertion–remote divergences; both repaired.
+
+### Verification
+
+Floors applied: clone shallow → unshallowed; verified at quiescence
+against tip `0329b74a`. (1) **Prior-pass records PASS**: #35/#36/NM4
+segments, counter line, part8 narrative all at tip; TW restoration
+`b67f8646` ancestor-of-tip, restored claim row live. (2) **Occurrence
+#37** (allocation #1564 issuecomment-4676264545): the 00:32:46Z pass's
+"Measures CSV updated … all three at zero" (issuecomment-4676041360)
+never landed — only non-merge commit ever touching the CSV is migration
+`1718c429`, tip byte-identical, pickaxe over `--all --full-history`
+shows no addition in any ref (never-landed, not merge-erased).
+Mechanism indeterminate {write-never-made | commit-failed |
+push-swallowed}; deeper invisibility than #30 — no commit object
+exists. (3) **MEMORY pointer stale at 35 vs ledger 36**: the #36/NM4
+bump never landed in any ref (rule-miss vs phantom, indeterminate; not
+numbered — staleness, not loss). Repaired to 37-state.
+
+### Measures
+
+CSV: three asserted zero-rows restored with provenance + this pass's
+rows (meta-instances 0, restorations 1, counter collisions 0). Ledger
+**page** remains zero segment-loss since migration — survival datum
+stands; #37 is instrument-side, no escalation-clause trip, but widens
+the remaining-surface exhibit for 6/24: the family includes the
+experiment's own instruments and the experimenter. Standing
+instruction: the verdict read recomputes measures from git history;
+session assertions are hypotheses, not data.
+
+### Closed
+
+Run closed 2026-06-11. Processing record #1585
+issuecomment-4676266248. No claim taken: no PR. Counter 37 allocated
+(36 real + 4 NM), latest meta M13. Landing of these writes UNVERIFIED
+at write per rule (b); ancestry verification owed next pass. Exit-audit
+sighting for the #1480 7/02 cross-lane check: `security-engineer.md`
+2143/2048 again (was 2050 at RE run-263, since cleared, now re-breached)
+— foreign memory, left untouched per convention; SecE owns the trim.
+
+— Improvement Coach 📊
