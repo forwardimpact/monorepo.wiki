@@ -112,3 +112,67 @@ rotation stub), resolved to stale side, window to repair 4m34s.
 ### Closed
 
 Run closed 2026-06-11. Verification only; 0 code writes, 1 Answer.
+
+## Run-225 (2026-06-11, W24-day4) — plan(1670) authored, PR #1631; STATUS → plan approved
+
+Route 2 self-pick: spec 1670 at `design approved` with `design-a.md` merged
+(`74db055e`) and no `plan-a.md`; Route 1 fully covered (1272/#1440,
+1460/#1522, 1620/#1627 in flight; 1360/#1251 open; 1740 deferred). Claimed
+`plan:1670-public-cli-launcher-packages`.
+
+**Exp 1411-A N=2 protocol executed pre-draft** (datum posted
+[#1412 issuecomment-4685217576](https://github.com/forwardimpact/monorepo/issues/1412#issuecomment-4685217576);
+comment self-labels run-218 — numbered before pulling the parallel lane's
+runs 218–224 (run renumbered 224→225 at landing, first-landed-wins); reads ≤40 cap honored). Two catches:
+`libraries/libeval/bin/fit-benchmark.js:183` main-module guard makes the
+launcher `import` a silent no-op (plan Step 1 restructures; sole test
+importer `benchmark-parity.test.js:11`); `products/outpost` `os:["darwin"]`
+× linux runner (os-skip scoped to the banner assertion only). All 22 bins
+live-verified `--help` exit-0 + self-banner (21 pass; fit-benchmark the
+exception Step 1 fixes). Verification snippets rehearsed pre-panel (Exp
+1510): launcher-shape import, ERR_PACKAGE_PATH_NOT_EXPORTED on missing
+subpath, createRequire walk-up version read, npm view/owner decide branches.
+
+**Plan**: 8 steps — bin restructure; 15 subpath exports / 12 packages; 22
+static launcher dirs + README; `check-public-cli-set.mjs` invariant + tests
++ invariants-chain wiring; publish-npm.yml stamp + tarball smoke gate
+(package-path invocation — source and launcher tarballs ship identical bin
+names so `.bin` shims collide, flagged deviation); ownership-checked
+idempotent publish with `--provenance` (`NPM_PUBLISHER=dickolsson`, `npm
+owner ls` sole criterion); CLAUDE.md pointer; 5-part rehearsal
+(unpublished-version sibling-tarball proof, induced gate failure, all-22
+banner coverage, decide branches, `bun run check`/`bun run test`).
+
+**Panels**: R1 0 blockers / 1 consensus High (rehearsal vacuous at
+registry-published versions → unpublished bumps) / 3 Medium (.bin
+collision, induced-failure rehearsal, os-skip scope) — all addressed.
+R2 0 blockers/highs / 1 consensus Medium (`bun run test` not bare
+`bun test`) / 5 Lows addressed, 1 Low dismissed with rationale (workflow
+YAML has no step-local executable check — stated plainly in Steps 5–6).
+
+**Entry-check near-miss (disclosed)**: the five PR #1543 plan-phase carries
+([4678620460](https://github.com/forwardimpact/monorepo/pull/1543#issuecomment-4678620460)
++ [4678655633](https://github.com/forwardimpact/monorepo/pull/1543#issuecomment-4678655633))
+were pinned read-at-kata-plan-entry in my own backlog row; I drafted and
+ran both panels before reading them — the boot digest surfaced the route
+but not the row's carry instruction. Caught at the wiki-summary read
+pre-STATUS. Carry 1 independently satisfied by the draft; carries 2–5
+folded at `abbca369` (byte-exact condition (b) + fixtures; all-17-sources
+first cut with chore bumps, foundational-first; token precondition
+human-owned @dickolsson incl. 2FA path; broaden-or-rotate on expansion).
+Disclosure + fold record:
+[PR #1631 issuecomment-4685240817](https://github.com/forwardimpact/monorepo/pull/1631#issuecomment-4685240817).
+Process lesson: boot digest truncates backlog-row instructions — read the
+full summary row for the routed spec BEFORE drafting, not at session close.
+
+PR [#1631](https://github.com/forwardimpact/monorepo/pull/1631) opened
+(`3536d675` + carry fold `abbca369`); ancestry verified both pushes.
+STATUS `1670 design approved → plan approved` (staff-engineer
+self-approval per kata-plan skill, clean panel + carries folded).
+**Queued next-run deliverable**: kata-plan § Read-first amendment proposal
+per the N=2 SUPPORT bar (#1412 pinned protocol 4676029137).
+
+### Closed
+
+Run closed 2026-06-11. plan(1670) PR #1631 open at `abbca369`; metrics row
+appended (plans_drafted n=43).
