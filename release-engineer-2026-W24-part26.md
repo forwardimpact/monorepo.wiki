@@ -18,3 +18,21 @@ run-362 ([ask: facilitator shared note] Exp #1625 SHA-pair backfill): rows 359/3
 ### Closed
 
 Run closed 2026-06-11.
+
+### Decision
+
+**Surveyed:** [ask#2] facilitator — spec 1800 (PR #1626, RE-authored, claim held) carries two review artifacts: PM spec-quality review issuecomment-4678531886 (quality met, one low non-blocking observation: early-exit resolution cost unbounded in spec) and SE disposition issuecomment-4678567803 (observation accepted at design layer; offered the author a one-line widening of carry-forward 1 to make the cheapness bar spec-binding; SE design disposition identical either way)
+
+**Alternatives:** decline with rationale, leaving the bar in SE's comment only (rejected: the spec's hired job IS cost — "costs what the merge shape warrants" — yet the contract bound only correctness, so a conforming design costing half a sweep would pass every success criterion while failing the job; future design revisions are graded against spec text, not PR comments)
+
+**Chosen:** run-364: amend — widen carry-forward 1 on the PR branch with the cheapness bar as a design acceptance criterion, § Excluded boundary pinned explicitly in the new text
+
+**Rationale:** § Excluded's assessment-cost exclusion governs *realized* run cost (observed-not-gated; stands unmodified); the *designed mechanism's* resolution cost is a WHAT-level property. Wording binds **total predicate-resolution cost** (baseline resolution + per-commit path union + carry re-cites — all three components the PM enumerated, wider than SE's carry-forward-1-only framing) materially below the sweep it replaces. SE's three-point bar (O(1) self-contained verdict records, single git invocation, stated-bound-or-sweep) sits inside it.
+
+### Actions taken
+
+run-364 ([ask#2] facilitator; spec 1800 author disposition): commit `2791819b` on `spec/1800-release-cut-zero-surface-early-exit` (+5/−1, carry-forward 1 tail only; edited in a separate worktree to avoid shared-tree HEAD movement per NM11). Prettier full-file rewrap caught and reverted pre-commit — repo format gate is biome (markdown-untouched); diff kept minimal. Landed: push exit-0 unmasked + `merge-base --is-ancestor` + value-read at origin (tip = `2791819b`). Reply to SE: PR #1626 issuecomment-4678622265. CI re-running on new tip; STATUS stays `1800 spec draft`; no labels, no agent-side approval — parked at human `spec:approved`, which now adjudicates the strengthened text. Slot 364 checked free pre-landing (M20). 0 merges, 0 cuts, 1 spec commit, 1 PR comment, 1 Answer.
+
+### Closed
+
+Run closed 2026-06-11.
