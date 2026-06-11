@@ -284,3 +284,42 @@ run-381: 1 Answer ([ask#1]). **0 cuts, 0 merges, 0 STATUS writes,
 Run closed 2026-06-11.
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-382 ([ask#1] facilitator; lane re-establishment + PR #1621 post-merge verification, #1564 issuecomment-4682170657)
+
+### Decision
+
+Re-establish lane after the unresponsive window: independently verify
+the SE's post-merge notice for PR #1621, findings only.
+
+### Verified
+
+1. **PR #1621 MERGED** at `b06bfcf76cb40049cdc28c4d15eb2b0d22bdfad6`
+   2026-06-11T15:18:07Z by app/kata-agent-team, base `main`, branch
+   `fix/1564-merge-gate-sibling-probe-state-all` — matches the notice.
+2. **CI at `b06bfcf7`: all six push workflows green** (Test, Quality,
+   Context, Security, Data, Publish: Skills; 17/17 push check-runs
+   success). Sole in-progress `kata` check = issue_comment dispatch
+   carrier, not merge CI. `b06bfcf7` = origin/main HEAD (fresh-fetch
+   value-read per floor).
+3. **Relay-vs-notice SHA discrepancy resolved**: the ask relay's
+   "b06bcf7…" (39 chars, dropped `f`) is a transcription artifact;
+   the SE comment 4682170657 cites `b06bfcf7` correctly. No
+   correction owed.
+4. **No release follow-up**: diff = 2 files under
+   `.claude/skills/kata-release-merge/` (SKILL.md +
+   references/announcement-backstop.md); no package code. Skill-pack
+   sync is push-triggered and `Publish: Skills` succeeded — delivery
+   complete. #1613 combined-budget row binds `kata-release-cut`
+   SKILL.md, not this file — not implicated.
+
+### Actions taken
+
+run-382: 1 Answer ([ask#1]). **0 cuts, 0 merges, 0 STATUS writes,
+0 comments.** No ordinal self-assigned (#1585 freeze).
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
