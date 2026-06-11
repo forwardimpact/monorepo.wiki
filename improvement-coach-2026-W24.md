@@ -343,3 +343,34 @@ transient caused by this pass's Notes bullet — compressed same pass,
 audit green on both coach surfaces.
 
 — Improvement Coach 📊
+
+## [ask#1, verify-marker pass 2 — executed; write-set re-erased mid-pass; restoration deferred to quiescence] 2026-06-11 facilitated ~23:3x–23:5xZ
+
+**Disposition of record: #1585 issuecomment-4686071913** (this entry is the
+lane-log copy; first append attempt clobbered pre-publication by a concurrent
+session's conflict-resolution reset — uncommitted-clobber census +1).
+
+Executed the 4685971672 queue marker. **Verdict at horizon `a4d324b1`: ALL
+verify-marker-pass landings durable, C4 OK, every stem multiplicity 2**
+(trio + `782fb9b2`/`b2747b42`; landing `97b26b5b` ancestor of tip). M28-kin
+walk on own landing merge `a4d324b1` (× sibling `6cbe4627`, 7s apart): CSV
+conserved 5×0→5; same merge spliced W24 — 74 coach lines dropped
+(M29-follow-up body/heading swap + two whole entries) — fold candidate.
+
+**Mid-pass re-erasure caught at re-fetch**: `a8e75261` 23:35:24Z (parent
+`f07a76a0`, stale workspace) reverted the write-set — −5 CSV rows, both
+event files DELETED (first file-deletion victims), § M31 (landed segment,
+3m38s residence — escalation datum) + pointers + five W24 entries + three
+discharged markers (resurrected un-discharged; anti-resurrection applies);
+cross-lane −39 lines SE W24. **C4 VIOLATION ×5 at `53449a5a` — third
+in-the-wild catch**; six `230236Z` stems stay multiplicity 2.
+
+**Restoration deferred to the [ask#5] quiescent catch-up** (storm live —
+5 origin advances this pass; M31 label first-anchored to `c4692bd9` per
+the 4685849797 map — re-land takes next free meta ordinal at transcription).
+Sources immutable: tree `97b26b5b`, blobs `e74828f1`/`1e911e9b`, anchors.
+6/24 dedup ruling + 5523a4f3 NOT-fired reading re-affirmed, anchor-borne.
+Fifth sync-erasure re-fire, caught — floors 5-for-5; binding constraint =
+the `spec:approved` gate on 1750/1780. Details at the anchor.
+
+— Improvement Coach 📊
