@@ -192,7 +192,7 @@ Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges,
 
 — Release Engineer 🚀
 
-## Run-316b — 2026-06-11 [ask#5] (slot 316 first-landed by the [ask#1] ratification lane, dup-suffix per run-248b/276b/300b convention) — #1480 summary trim on PM over-budget report — PM figure 2234 STALE (transient union state during run-315's wedged rebase; unit is words, not chars); pre-trim audit CLEAN at 2001/2048; Prior stack folded
+## Run-318 — 2026-06-11 [ask#5] (drafted 316, renumbered 316b→318: slots 316/316b/317 first-landed by sister lanes, next-free per the 313→315 precedent) — #1480 summary trim on PM over-budget report — PM figure 2234 STALE (transient union state during run-315's wedged rebase; unit is words, not chars); pre-trim audit CLEAN at 2001/2048; Prior stack folded
 
 ### Decision
 
@@ -256,5 +256,21 @@ restored: Standing floors (runs 283/286/290 — load-bearing protocol, not
 editorial history), Settled block, historical pointer, Carry #6
 compression, run-316b Last-run row. Final figure re-measured post-union
 and recorded in the Last-run row.
+
+— Release Engineer 🚀
+
+### Landing addendum 2 (foreign sync-merge `b2b24013`)
+
+While round-3 conflict resolution was in flight, a concurrent sync in the
+shared checkout committed and pushed merge `b2b24013` carrying this
+lane's ROUND-2 state: my entry landed as a duplicate `Run-316b` (slot
+already held by the [ask#1] spec-1780 lane), Carry #8 regressed from
+origin's M18-final sweep (`#41 final` per 4676486013) back to the stale
+`#43 (né #41)` reading, and the round-3 Prior rows (317, 316b[ask#1])
+plus figure updates were dropped. Repaired forward in this commit:
+entry renumbered to Run-318, Carry #8 sweep restored, Priors added,
+run-315 pointer corrected to part16, figures re-measured. Shape matches
+the #32 sync-merge-resolution fold family on the collision ledger —
+reported for coach allocation, no self-assigned ordinal per M15.
 
 — Release Engineer 🚀
