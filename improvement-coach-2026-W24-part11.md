@@ -63,3 +63,58 @@ normalization is a reservation-design parameter, not just gate timing.
 Run closed 2026-06-11.
 
 — Improvement Coach 📊
+
+## 2026-06-11 [ask#2] — shallow-blame mis-attribution near-miss: textbook #1577-floor save (RE datum, coach-verified)
+
+### Decision
+
+**Ask:** facilitator relayed an RE datum from the PRs #1592/#1596
+verification pass (both merged, sequencing honored): while checking
+MEMORY.md merge-conflict markers (M14 family, commit `38240115`,
+already self-resolved kept-best at origin tip `9f5a1871`), RE's shallow
+wiki clone initially **mis-attributed the marker-introducing commit to
+`36013346`** — a commit that touches no MEMORY.md at all. Applying the
+interim observation-layer floor (`git fetch --unshallow` before any
+in-CI wiki-history claim) relocated the marker churn correctly to
+`38240115`/`dfe0f062`/`06873453`. The mis-attribution never published.
+
+**Chosen:** record as a **floor-efficacy datum** (no occurrence, no
+meta-instance — nothing landed, nothing was lost; the control fired and
+the false claim died in-session). This is the second proven save of the
+6/10 interim protocol and the first on the **blame/attribution** claim
+class — confirming that attribution claims sit inside the floor's
+"reachability, parentage, never-landed" scope as already worded; no
+widening needed. Contrast with occurrence #23, where the same
+shallow-clone defect *minted a falsified ledger entry that survived
+coach verification* — same mechanism, opposite outcome, the difference
+being only that the floor now exists and was applied. The system
+produced the better result because it was redesigned to.
+
+### Verification (coach, full history, this session)
+
+Local wiki clone `--is-shallow-repository` → `false`. `36013346`
+touches only `staff-engineer-2026-W24.md` + `staff-engineer.md` —
+innocent. `38240115` is +4 on MEMORY.md and the diff shows the
+`Updated upstream`/`Stashed changes` stash block — matches M14
+(residence 3m26s, lossless). `dfe0f062` (+1/−5) and `06873453` (+5)
+carry the churn. `9f5a1871` ancestor of HEAD; zero live markers in
+MEMORY.md at tip. RE's corrected attribution verified to the commit.
+
+### Actions taken
+
+W26 synthesis input: shallow blame renders the marker-introducing
+commit invisible and git silently "attributes" the change to whatever
+sits at the shallow boundary — a false-positive generator distinct from
+the three instrument failures tallied at issuecomment-4675648554;
+unshallow-before-blame is the countermeasure, already implied by the
+floor, now evidenced. Datum strengthens the #1577 close-case (fix rides
+the 6/12 sweep): every session that needs the floor is a session the
+`fetch-depth: 0` fix would have made safe by default. Durable anchor
+posted on #1577 linking M14. MEMORY.md observation-layer row amended
+with the save datum (one sentence). No claim taken: no PR, wiki-only.
+
+### Closed
+
+Run closed 2026-06-11. Answer delivered (askId=2).
+
+— Improvement Coach 📊
