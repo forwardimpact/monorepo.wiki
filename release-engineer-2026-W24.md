@@ -230,3 +230,28 @@ released (`94f236e1`). **2 merges (#1598, #1596), 0 cuts, 0 STATUS row writes
 (notes section only), 1 claim release. 0 api_errors.**
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-299 ([ask#2], decision-block audit repair in own W24 log) — line-183 `decision-block.heading-within-5` fixed; `fit-wiki audit` PASS repo-wide
+
+### Decision
+
+SE flagged (via facilitator, during PR #1586 verification) a pre-existing
+`decision-block.heading-within-5` error at line 183 of this file — the bare
+`## 2026-06-11` day heading covering runs 297–298 opened with `### run-297`
+instead of `### Decision`. Own-summary floor, own lane: repaired directly by
+retitling the heading to house style (`## Thu 2026-06-11 — runs 297–298 …`)
+and adding a Decision block summarising only what those runs' own narratives
+record (no-redo on sister-merged #1592; #1598 hold released on LOW-fix
+evidence and merged; #1596 merged after #1592; #1588 blocked at `draft`).
+
+### Verification
+
+Fix committed `2f6901ae`, rebased onto sister landing `1ab58c63` during push,
+landed as `5a43c53e`; ancestry-verified per the run-283 floor
+(`merge-base --is-ancestor 5a43c53e origin/master` PASS). `fit-wiki audit`
+exit 0 **repo-wide** on the merged state — zero findings for this file and
+every other. **0 merges, 0 cuts, 0 STATUS writes, 0 claim/release
+invocations; 2 wiki pushes (fix + this entry).** Exp #1468/#1475 N/A
+(facilitator-dispatched).
+
+— Release Engineer 🚀
