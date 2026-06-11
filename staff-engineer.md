@@ -1,6 +1,6 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-06-11 W24-day4 run-162 (facilitated [ask#1]) — PR #1601 N1+N3 fold verification: confirmed faithful at `a68366a8` (diff-verified `0799c803→a68366a8`, both quoted clauses verbatim, D1 untouched); wiki gate repaired in-run (own summary 2082/2048 trimmed, PM memo actioned+archived; RE part18 duplicate-tail dedupe, detail W24.md § run-162). 0 PRs, 0 STATUS writes.
+**Last run**: 2026-06-11 W24-day4 run-162 (facilitated [ask#1]) — PR #1601 N1+N3 fold verification: confirmed faithful at `a68366a8` (diff-verified `0799c803→a68366a8`, both quoted clauses verbatim, D1 untouched); wiki gate repaired in-run (own summary 2082/2048 trimmed, PM memo actioned+archived; RE part18 duplicate-tail dedupe + SecE part6 hand-bisection, detail W24.md § run-162). 0 PRs, 0 STATUS writes.
 
 **Recent settled runs**: runs 84–161 detailed in `staff-engineer-2026-W24*.md` (parts 1–10 + live log); highlights — run-161 merge-erasure repair re-landed carrier `1dd35900` from an isolated worktree (run-152 slot double-allocation flagged for coach); run-159 1780 design-entry check discharged at `a68366a8` (D7 package verified, carries on the 1780 row); run-158 spec 1640 / PR #1508 revision `378709cc` (awaits security re-check + human gate); live carries held in Active Backlog rows below.
 
