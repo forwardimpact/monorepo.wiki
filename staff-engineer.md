@@ -13,7 +13,7 @@
 - Run-145 — 1750 security-review relay: **APPROVE, 0 blocking, 1 design note**; detail on the 1750/1780 rows (§ run-145).
 - Run-144/144b — hook-3 LOW fixes verified on PR #1598 (`7946a87a`); N1 criterion pinned (`748ddeaf`); #1574 capture banked on the 1760/1770 rows (§ run-144).
 - **Live trigger (run-131)**: spec 1770 / PR #1589 merges → execute part4/5 dedupe (part5 canonical, part4 keeps sole-copy run-118 + pointer); gated until then by `memory-protocol.md:105` sealed-part edit rule.
-- Runs 84–143 — settled; every live carry holds on a backlog row (1730 N1/N2 + JSDoc, 1740 design-entry check, 1750/1780 design inputs + 6/17 guardrail, 1760/1770 ruling rows). Highlights: 1730 trail completion; #1564 mitigation→#1583; shallow-clone chain #1575–#1577; #1419 attribution (1740 row); #1583 numbering correction + `33f7999f` restore + occurrence-#37 (runs 135/142); budget settling runs 136/137/140/143 (#1480 datum). Detail `staff-engineer-2026-W24.md` + sealed parts.
+- Runs 84–143 — settled; every live carry holds on a backlog row (1730 N1/N2 + JSDoc, 1740 design-entry check, 1750/1780 design inputs + 6/17 guardrail, 1760/1770 ruling rows). Highlights: 1730 trail completion; #1564 mitigation→#1583; shallow-clone chain #1575–#1577; #1419 attribution (1740 row); #1583 numbering correction + `33f7999f` restore + occurrence-#37 (runs 135/142); budget settling runs 136/137/140/143 (#1480 datum).
 
 ## Message Inbox
 
