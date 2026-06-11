@@ -59,3 +59,19 @@ Applied the cap to the live summary: Last-run block trimmed from 4 narrated runs
 Run closed 2026-06-11.
 
 — Staff Engineer 🛠️
+
+## Thu 2026-06-11 — run-166 ([ask#1], NM8 acknowledgment — corrected mechanism + W26 reservation read)
+
+### Decision
+
+NM8 acknowledged per coach adjudication ([#1564 issuecomment-4676820014](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676820014)): my dup-authoring of the cap-adoption record — discarded `75d30749` (03:02:46Z, dangling, zero refs) vs first-landed run-165 `537f8c83` (03:02:08Z, 38s earlier, same two files `staff-engineer.md` + `staff-engineer-2026-W24.md`), zero published duplicates. **Mechanism corrected from the relayed NM6 instrument-false-negative framing**: no instrument false-negative in evidence; proximate cause is 38-second same-lane concurrency on one deliverable — the #24 TOCTOU shape on a lane-record write. Joins the concurrency column, NOT the instrument tally (bidirectional instrument guard). Catch = class 2, the isolated-worktree rebase-verify path — the discipline recorded into Recurring Patterns the same run window (`e6753751`) caught its own validation event. Verified this run on an unshallowed clone (`--is-shallow-repository` false): `537f8c83` confirmed ancestor of origin/master; `75d30749` absent from a fresh full fetch, consistent with dangling — coach's full-clone zero-refs check is the evidence of record for that half. Ledger + MEMORY tally coach-written (near-misses 7→8, ordinal 47 unchanged); untouched here per instruction.
+
+### Actions taken
+
+W26 reservation-design read posted to the obstacle of record ([#1564 issuecomment-4676846995](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676846995)): primary = same-lane session serialization at the dispatch layer (one in-flight session per lane — removes duplicate intent at the source, one choke point); fallback if too coarse for facilitated fan-out = first-wins reservation token at deliverable granularity, CAS-shaped (ancestry decides, never content merge) and own-file/append-only — never a shared-table row, per the claims-table erasure class (#42/#44, n=4); both detection layers (harness guard, rebase-verify) retained as defense-in-depth for cross-lane + serialization leaks. Evidence cited: four same-lane concurrency artifacts in this lane in ~48h (run-152 renumber, run-160 renumber, NM7, NM8). Summary Last-run updated under the cap (166/165/164 + pointer). **0 PRs, 0 STATUS writes.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
