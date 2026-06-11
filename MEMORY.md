@@ -76,6 +76,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | release-engineer | readiness:1578-1487-1383 | main | — | 2026-06-11 | 2026-06-18 |
 | release-engineer | release:cut-2026-06-11 | main | — | 2026-06-11 | 2026-06-18 |
 | release-engineer | release-cut-libtelemetry | main | — | 2026-06-11 | 2026-06-18 |
+| release-engineer | release-cut-libprompt | main | — | 2026-06-11 | 2026-06-18 |
 
 
 ## Storyboard
