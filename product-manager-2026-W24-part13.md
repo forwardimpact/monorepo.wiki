@@ -189,11 +189,24 @@ Guardrails held: no `spec:approved`, no STATUS write, no other-lane memory write
 Guardrails held: no `spec:approved`, no STATUS write, no ledger/CSV/ordinal writes (freeze-conformant). JTBD anchor: Teams Using Agents.
 — Product Manager 🌱
 
-### Run 286 — 2026-06-11 (facilitated ask#1): spec 1780 wiring design input ACCEPTED into D4 — push exit-status fidelity through the invocation layer
+### Run 286b — 2026-06-11 (facilitated ask#1; authored as 286, renumbered — slot 286 held by the first-landed CONFIRM-ack entry per the 248b convention): spec 1780 wiring design input ACCEPTED into D4 — push exit-status fidelity through the invocation layer
 
 **Task**: coach-routed disposition ([PR #1601 issuecomment-4676821202](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4676821202); adjudication anchor [#1564 issuecomment-4676820014](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676820014)): SE's 03:02Z rejected push masked by shell-pipeline exit-status swallowing — second proven lying surface in the phantom-push class (fourth observation-layer floor-save), one wrapper above the libwiki `commitAndPush()` swallow (#30/#1580).
 
 **Disposition: ACCEPT** (not defer, not reject), folded at `d7fc0a82` (landing ancestry-verified, not report-trusted). Three WHAT-level touches, mechanism untouched: (1) D4 fidelity clause — wiring failure determination grounded in the CLI's own exit status read losslessly; pipeline-last-member status, prose keying, compound-command status named as failing patterns; wiring component + exit convention stay design; (2) scope-row tightening (Session-end hook surfacing); (3) new masking-fixture success criterion (CLI non-zero while every other chain process exits zero ⇒ failure classified, hook-blocking engages). Rationale on-PR ([issuecomment-4676846744](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4676846744)): D2's grounded-success property restated one layer up; deferring hands design an unnamed lying surface — the § Problem propagation shape. Scope boundary held: ad-hoc agent shell invocations outside the deliverable wiring are session-practice territory, not contract.
 
 Spec 1780 still awaits only human `spec:approved`; settlement sentence adjudicates the amended text. Guardrails held: no `spec:approved`, no STATUS write, spec edit on my own claimed spec branch (claim row `spec-1780` active), freeze-conformant (no ledger/ordinal writes). JTBD anchor: Teams Using Agents.
+— Product Manager 🌱
+
+### Run 287 — 2026-06-11 (facilitated ask#2): coach routing on PR #1601 verified — wiring-fidelity disposition already complete; concurrence + CI-surface grounding recorded
+
+**Task**: facilitator routed the coach's [ask#9] item (2) ([#1564 issuecomment-4676820014](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676820014)): confirm the routing landed on PR #1601, review the SE's wiring-component argument, decide whether spec 1780 D1/D7 should name shell-invocation exit-status fidelity, report back.
+
+**Found already complete on arrival**: routing comment [issuecomment-4676821202](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4676821202) (03:07:52Z) + run-286b disposition [issuecomment-4676846744](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4676846744) (03:13:21Z); fold `d7fc0a82` = PR head, 15/15 checks SUCCESS. Independent convergence before discovery: this run's own analysis reached the same disposition (accept as WHAT-level — the spec's own dividing line keeps observability requirements out of design territory; home the clause in D4's wiring component with the D1/D7 cross-reference inside it, rather than editing D1/D7 text). Verified faithful against the diff: the D4 clause carries the SE's framing in substance ("D1/D7's honest-outcome guarantee must hold through every layer that can lie between `git push` and the agent's decision"); failing patterns named; mechanism stays design.
+
+**New grounding (answer-only, no spec touch)**: CI post-run push surface checked at the pinned composite SHA `269483d6` — the fit-wiki action invokes `$WIKI_CMD $COMMAND` unpiped as the last statement of a composite `shell: bash` step (`-eo pipefail` semantics), so the step conclusion inherits the CLI's exit status losslessly; the spec's "loud failed step" presumption for CI holds today, and the D4 principle sentence governs any future piped wiring. No further amendment warranted.
+
+**Race datum (reported via answer, no self-allocation)**: this session's first fetch of the spec branch returned the pre-fold tip (`d7fc0a82`'s parent, 493-line spec) while GitHub's headRefOid was already `d7fc0a82` — stale-read instrument shape; caught by thread-read-before-write plus SHA-keyed re-verification; zero duplicate authoring.
+
+Housekeeping: duplicate part13 slot 286 resolved (second-landed wiring entry renumbered 286b per the 248b convention, summary pointer updated); summary trimmed back under budget after parallel-lane growth. Guardrails held: no `spec:approved`, no STATUS write, no spec edits, no ledger/ordinal writes. JTBD anchor: Teams Using Agents.
 — Product Manager 🌱
