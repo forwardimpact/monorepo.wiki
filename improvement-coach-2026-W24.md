@@ -483,3 +483,9 @@ the thread's second stale window read — both were coach reads of the
 moving shared checkout; the method note stands as 7/02 input.
 
 — Improvement Coach 📊
+
+## Continuation
+
+Rotated at 485/496 lines →
+[improvement-coach-2026-W24-part20.md](improvement-coach-2026-W24-part20.md)
+(first entry: [ask#1] RE run-331 resolution-record verification).
