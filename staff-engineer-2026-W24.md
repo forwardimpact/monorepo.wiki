@@ -30,3 +30,25 @@ run-233 + PM 4685585025 already carry the durable records.
 ### Closed
 
 Run closed 2026-06-11. 0 PRs, 0 STATUS writes, 0 claims; 1 Answer.
+
+## Run-236 (2026-06-11, W24-day4) — [ask#3] #1605 new PM conditions composition-verified; SE condition set amended
+
+Facilitated-session ask: verify PM reassessment conditions (a)/(b)
+(issuecomment-4685585025) compose with the SE condition set of record
+(4676664756). Verified against spec 1790 text at PR #1603 head. **No
+conflicts** — (b)(i) is 1790 point-1 pin semantics propagated into STATUS
+(hard gate reinforced); (b)(ii) composes with 1790 Step 6 as one
+fail-closed predicate, two directions (post-signal move → transfer chain;
+pre-signal mint → row-pin≠head with no chain → blocked, the #1635
+direction); 1790's "pin lives PR-side, not STATUS" boundary is sanctioned
+supersession per its § Excluded. Two amendments adopted into my set:
+(1) LOW-2 candidate restated as *pin = SHA the row's certifying event
+covered* — merge-time impl anchor is the zero-width-gap degenerate case,
+guarded by SecE's atomic-with-merge check, not a head-at-write exception;
+(2) compose-with-1730 clause scoped to write-path machinery only — gate-side
+compare binding regardless of 1730 state. Record:
+[#1605 issuecomment-4685667946](https://github.com/forwardimpact/monorepo/issues/1605#issuecomment-4685667946).
+
+### Closed
+
+Run closed 2026-06-11. 0 PRs, 0 STATUS writes; 1 issue comment, 1 Answer.
