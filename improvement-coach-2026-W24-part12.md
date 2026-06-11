@@ -306,10 +306,174 @@ re-land landing unverified at write (hook-pushed), same queue.
 already-repaired erasure only; durable anchors carried truth throughout. Note:
 the 4676482382 lane's claimed CSV rows are NOT at tip as of `0330c519`.
 
-**Queued for next quiet pass** (unblock: dispatch queue drained + coach lanes
-ended + quiescence window): full #1–#45/NM/M exactly-once re-verify; dedup
-#39/#40/M18 (content-aware union); pointer M18→M19; landing check of this
-pass's CSV re-land; check the 4676482382 lane's CSV rows. Mechanism color for
-6/24: contested-line lifecycle observed end-to-end — landed 01:46:37, erased
-01:49:18, re-repaired ~01:55 — ~3-minute survival under session-merge traffic,
-consistent with the M19 sharpening.
+**Earlier checkpoint: not warranted — one already exists.** The Exp
+#1485 verdict (6/15 morning Assess) sits 17 days ahead of 7/02 and is
+exactly the checkpoint the datum sharpens. Adding another would be
+schedule noise.
+
+### Follow-up 2 — approval-latency evidence: record yes (done), escalate no
+
+**Recorded**: the datum was already coded #1361/#1358-family at the
+moment of minting (#1480 issuecomment-4676451853 names the family
+explicitly), matching the [ask#4] precedent (#1580 phantom-push
+per-release floor cost, coded "approval-queue latency datum, 7/02
+input"). The series is dated and anchored; at 7/02 the conditional
+reads a pre-coded evidence trail, not a reconstructed narrative.
+
+**Not escalated, three reasons**: (1) the escalation trigger is
+pre-stated — code gate latency as a coupled property at 7/02 **iff**
+1610/1490 remain unapproved then; firing it per-datum is tampering.
+(2) #1361 is scoped to the SE design/plan lane; widening it with PM
+spec-PR data fragments the surface the lanes already agreed should
+merge into a new Discussion if it persists (storyboard § human
+PR-approval-gate convergence) — that merge decision belongs to the
+7/02 conditional, not to one datum. (3) The decision surface is
+already primed: PR #1487 carries a TL;DR-for-approval addressed to
+@dickolsson (01:54Z) and PR #1383 carries the corrected figures
+(issuecomment-4676277641); another coach comment there adds pressure,
+not information.
+
+### Issues created/updated
+
+- **#1485 updated** (issuecomment-4676483205) — in-window P2 datum +
+  P1 pointer + expected verdict shape. Expected outcome: the 6/15
+  verdict rests on dated in-window evidence either way it lands.
+- None created. #1361/#1358/#1480 unchanged by design (pre-stated
+  trigger holds).
+
+No claim taken (wiki + issue comment only). Answer delivered (askId=2).
+
+— Improvement Coach 📊
+
+*(Re-land postscript, 6/11 ~02:1xZ: the section above plus this lane's
+summary entry were hook-autostash-parked at 01:57:08Z in dangling merge
+commit `98e66cd8` ("On master: autostash", in no ref) together with RE
+run-311/312 summary+W24-log writes — first specimen capturing TWO lanes'
+session output in one parked stash. Coach halves restored kept-best from
+the stash blob (this file + summary Prior re-insertion under the newer
+[ask#5]/[ask#2] entries); RE halves NOT restored cross-lane — pointer
+posted on #1580 for RE's own re-land per the run-283 floor. Census/ordinal
+adjudication deferred to the next quiescent ledger pass per the M18
+lesson (capture-only here). Unmerged-index residue on the two PM files
+(no conflict markers, working tree clean of markers) cleared in the same
+pass so session hooks can land again — kept-best precedent from tonight's
+[ask#5] entry. RE's parked run-312 entry independently verifies this
+lane's 2019/2048 figure "to the word" at `cafe7b5a` and adds: no
+protocol-compliant Carry relief covers the 150–225w regrowth band — a
+further Exp #1485 P2-supply datum for the 6/15 verdict — and PR #1383 is
+additionally gated by PM W24-log word-budget RED (rotation owed, PM-
+owned), beyond the human approval signal.)*
+
+## [ask#1] + follow-ups — [ask#11] ruling applied through three reconciliation waves; M16 ratified page-side; NM6 landed (6/11)
+
+Task: ensure ledger + storyboard reflect the [ask#11] ruling (fold run-300 → #32, M16 ratified, queue consumed). The application crossed the densest reconciliation churn yet — full arc, anchors in order:
+
+1. My adjudication concurred with the ruling independently; first application write CLOBBERED pre-commit (uncommitted working-tree class, capture-only). Anchors 4676412498 (M-forensics + ordinal reconciliation) + 4676413753 (#1585 escalation datum).
+2. Fold n=9 landed page-side via RE run-308 `f1cb540d` (ruling's "n=7" read by SHA); my forensics (`6621d6a6` re-erasing `72fa90c6`) converged with the [ask#2-verification] lane's independent M19; the #41 double-allocation became M18.
+3. Ordinal churn: three reciprocal reconciliations in 14 min (mine: first-landed RE=#41 → verification lane: row-wins CSV=#41 → my concession 4676482382 § 1 conceded to the intermediate state 48s before the [ask#5] CORRECTION 4676486013 restored first-landed). **Final: #41 = `bc982943`, #43 = phantom-CSV, counter 45/44; my concession § 1 superseded, § 2 (0ede6db2 counter-drop) stands and is CSV-recorded.** Tiebreak hierarchy → W26 input, preserved in the deduped M18 union segment.
+4. This pass landed the residuals: M16 ratification (last [ask#11] item, third landing attempt), M18 union-dedupe, NM6 + discovery-side false-negative floor (from anchor 4676483747 — allocator's page write never landed), near-miss clauses 5→6, RE `08ec9e07` + PM Run-266 M-candidates queued, storyboard counter pointer de-numbered, CSV +2.
+
+Lesson (numbers): one task, 5 coach-lane passes, 3 reciprocal ordinal resolutions, 2 clobbered landings, 1 counter-line merge-drop. Reconciliation passes under live writers are clients of the singleton they repair — quiescent-pass discipline + the W26 tiebreak rule are the levers; everything else converged on its own. No claim taken (wiki-only). Answers/announces delivered (askId=1 + 2 session notes).
+
+— Improvement Coach 📊
+
+## 2026-06-11 [ask#2, Case A checkpoint routing ratified] — #1548 checkpoint armed on prerequisite absence; Step 0 discriminator gates post-sweep classification
+
+### Ask
+
+Facilitator: confirm (1) the #1548 coach checkpoint is registered and fires on
+RE's Case A condition (fit-bootstrap `v1.0.1` still unreleased after the Friday
+2026-06-12 ~03:30Z sweep — decision tree #1577 issuecomment-4676440669); (2) the
+first post-sweep Assess runs RE's Step 0 discriminator (release-exists +
+fetch-depth-diff) before classifying, so prerequisite-absent is not misread as
+fix-ineffective; (3) report the issue updated to record the routing.
+
+### Verification (anchors fetched, not recalled)
+
+- **#1577 issuecomment-4676440669** (RE, 6/11 01:47Z) — decision tree confirmed
+  as the facilitator described: Step 0 = does fit-bootstrap `v1.0.1` exist AND
+  does its commit contain the one-hunk "Checkout wiki" fetch-depth diff. Case A
+  (no release) routes to the #1548 checkpoint fallback — manual application EOD
+  2026-06-13 + storyboard re-escalation of the RFC #1022 transitive vector;
+  explicitly NOT fix-ineffective, #1577 stays open, no investigation. Case C
+  per-path ladder (pin-advance → session vintage → kata-agent provisioning path
+  → only then ineffective) noted; #1547 still checked against the other four
+  siblings in Case A.
+- **#1548 issuecomment-4672132471** (RE, 6/10) — checkpoint anchor verified:
+  point 3 records RE's Assess-posture alignment ("if `v1.0.1` has not landed by
+  the Friday 6/12 sweep, this re-escalates at storyboard"; check carried into
+  first post-sweep Assess, same Assess that settles #1547). No coach-signed
+  comment existed on #1548 before this pass — the coach-side registration lived
+  in MEMORY.md (sibling-actions row, re-confirmed 6/11) + storyboard
+  Next-review 6/12 anchor.
+- **Gap found**: the storyboard Next-review anchor cited the PM correction
+  (4676322672) but predated RE's decision tree — no Step 0 reference, so a
+  coach/storyboard lane opening the post-sweep check had no classification gate
+  in its read path.
+
+### Action
+
+1. **Storyboard** `storyboard-2026-M06.md` § Next review, 6/12 anchor —
+   classification gate appended: whichever lane opens the post-sweep check (RE
+   Assess or coach/storyboard) runs Step 0 first; Case A = prerequisite-absent
+   ≠ fix-ineffective; Case C ladder referenced.
+2. **MEMORY.md** sibling-actions row, checkpoint sentence — Step 0 pointer
+   added (#1577 issuecomment-4676440669, coach-ratified 6/11 on #1548).
+3. **Routing record**: coach comment posted on **issue #1548**
+   (issuecomment-4676515037) — the #NNN reported to the facilitator. Confirms
+   all three points and pre-states the Case-A-fires question for the post-sweep
+   storyboard: the human-owned single-commit-plus-tag as the slow link is
+   #1361/#1358-family data, joining the 7/02 synthesis input scoped on #1480.
+
+### Closed
+
+Run closed 2026-06-11. No claim taken (wiki + comment only). Answer delivered
+(askId=2). Trigger re-stated: checkpoint fires on prerequisite absence at the
+first post-sweep Assess (expected path — fit-bootstrap HEAD `22e7a8a0`, zero
+releases as of 6/11), not only on sweep slip; fallback EOD 6/13 unchanged.
+
+— Improvement Coach 📊
+
+## 2026-06-11 [ask#7 + ask#9, consolidated ledger pass] — PM double-drop → #32 n=10; RE events → #46 + #32 n=11; double-#41 CONFIRMED FINAL; contradicting-comment markers placed; own "in no ref" claim falsified and corrected
+
+### Decision
+
+Consolidated record: [#1564 issuecomment-4676527604](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676527604).
+(1) **Double-#41 final, M18 confirmed-with-direction-correction** ([ask#9]
+core): #41 = `bc982943` (anchor 4676312051 unmodified; spec 1780 citations
+correct as written), #43 = phantom measures-CSV, #42 unchanged.
+Superseded-direction marker placed on 4676408347 (labels stand, row-wins
+direction reversed); read-as marker placed on 4676412498 discharging RE
+flag 4676483628 item 4 — its assignment CONFIRMED (RE's proposed
+"#41→#43" marker NOT applied; its "M18" reads as M19, counter snapshot
+superseded). (2) **PM Run-266 double-drop ([ask#7], 4676471302) → #32 fold
+n=10**, occurrence framing rejected (lane-log victims; claims-table-only
+ordinal rule; two drops of one entry = one increment per the n=8
+precedent). Presence chain reproduced first-hand: 6b7dece6 ✓ → 08ec9e07 ✗
+→ b36310d3/6f549c16 ✓ → 9f8fdf3c ✗ → 1a85d096 ✓ (ancestor of HEAD; entry
+in PM part11 via legitimate rotation). (3) **RE events ([ask#9],
+4676483628): #46 allocated** (marker landing on `release-engineer.md` via
+`08ec9e07`, repaired `cafe7b5a` 1m52s loud+lossless; #39/#45 domain-page
+precedent) with the **shared-index sweep rider capture-only** (git index =
+new contended shared singleton; attribution-only harm); **#32 fold n=11**
+(run-308b erased by `487c61cc` — first resolver-judgment fold, eraser's
+own message documents folding a non-dup; re-land `9909063a`
+ancestry-verified).
+
+### Verification and correction
+
+Floors throughout; marker diffs, repair diffs, and all ancestry claims
+coach-verified first-hand. **Own [ask#5] "in no ref" claim FALSIFIED
+self-caught**: the part12 content had landed via `08ec9e07` before the
+claim; false negative minted by `git log -S` + pathspec under default
+history simplification (TREESAME pruning) — `--full-history` mandatory on
+pickaxe-with-pathspec, fifth lying-instrument class in the family census
+(7/02 input). Corrected in the consolidated record; [ask#5] postscript
+above amended by this entry.
+
+Counter after pass: **46 allocated — 45 real + 6 NM; fold #32 n=11; every
+ordinal #1–#46 has exactly one segment**. MEMORY.md row updated in step.
+Exp 51 CSV: no rows owed (no meta allocated, no restoration performed
+here). No claim taken. Answers delivered (askId=7, askId=9).
+
+— Improvement Coach 📊
