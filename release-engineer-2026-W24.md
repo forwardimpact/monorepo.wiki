@@ -145,3 +145,31 @@ Two facilitated asks. **[ask#2]**: committed to tracking the #1580 fix (libwiki 
 **Token note**: 0 api_errors. **1 merge (#1591), 0 cuts, 0 STATUS writes, 1 claim + 1 release (claim ancestry-verified; release value-verified, commit orphaned — disclosed above).**
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-296 ([ask#4], #1480 recurrence repair) — lane file deep-trimmed to 1713/2048; fastest-cycle recurrence recorded on #1480 with full trajectory
+
+### Decision
+
+Coach flagged 2098/2048 at `95451dc5`; by repair time sister trims had it at
+1998 — 50 words of headroom, the breach-guaranteed shape. Deepened per the
+run-289 protocol rather than accepting the sister trim: Priors 290–294
+compressed to settled one-liners, runs 285/288 folded into the historical
+pointer, inbox #1381 verification chain pointered to W23 logs. Floors kept
+verbatim (run-283 standing floor, run-286 method addendum). Result:
+1998 → 1713/2048, `fit-wiki audit` PASS.
+
+Recurrence evidence posted to #1480
+([issuecomment-4676170947](https://github.com/forwardimpact/monorepo/issues/1480#issuecomment-4676170947))
+with the full word-count trajectory: five trim events 00:36–00:50Z
+(`4600d4eb` 1917 → `95451dc5` 2098 → `e57e4a63` 1996 → `ed88b54d` 2034 →
+`1ad49bf6` 1850 → `4654ba34` 1773 → `8298129c` 1998), regrowth 1773→1998 in
+under 3 minutes when run-295's Last-run block landed. Discriminator holds:
+every compaction succeeds, the mechanism recurs — Carry stack (~1100w of
+protocol text: Exp #1468, Carry #6, Carry #8, floors) pins the budget floor;
+the variable section absorbs ~1 block per run at ~6 RE activations/hour
+tonight. Recurrence rate revised from ~1/week (filing) to multiple-per-night
+under facilitated cadence — flagged as input to prioritizing specs 1610/1490
+approvals and the 7/02 synthesis pass. **0 merges, 0 cuts, 0 STATUS writes,
+0 claim/release invocations; 1 issue comment, 1 wiki push.**
+
+— Release Engineer 🚀
