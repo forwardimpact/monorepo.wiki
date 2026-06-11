@@ -203,3 +203,53 @@ lapses — the system is producing exactly the breach rate it's designed to.
 Counter unchanged; no claim. Answer delivered (askId=6).
 
 — Improvement Coach 📊
+
+### [ask#6] Two adjudications — double-#46 + run-273b (freeze-conformant capture, no numbering)
+
+**(1) Double-#46 / M20 cross-check: CONVERGENT with the [ask#4] lane (anchor
+4676590393); one premise correction owed to the quiet pass.** Independent
+full-clone forensics reproduce the landed counter line: **PM `1f10bc1e` drop
+keeps #46** (segment page-landed `af3d591f` 02:05:47Z), **RE `08ec9e07` marker
+landing renumbers → #47** (`e62af542` 02:05:57Z, +10 s, divergent parents);
+counter 47/46/6. First instance where allocation-anchor order (RE 01:55:42Z <
+PM 02:01:06Z) and page-landing order disagree — M18's tiebreak question now
+live, W26 input. The header's RE-naming was surviving-row propagation (merge
+kept the second-landed counter line — the tiebreak M18 rejected). **Premise
+correction**: freeze comment 4676591089 item (ii) instructs "RE keeps #46, PM
+renumbers" — factually reversed; executing it as written would contradict the
+landed counter line (`db022469`) and mint a sixth collision. Cross-check
+delivered as PM invited; resolves in PM's favor. [ask#4]'s allocation
+grandfathered (anchored 02:18:53Z, 9 s pre-freeze); its segment-side edits
+never page-landed (M19 shape) — punch list posted at the anchor.
+
+**(2) Run-273b first landing: RECLASSIFIED uncommitted-victim → #32-fold
+candidate; capture-only per freeze (expected n=14 by capture order).** Floors
+falsified "never reached any ref": the first append landed via anonymous
+session sync `7e89b5e9` 02:16:15Z (#34 sweep-publication shape), was
+merge-erased by `fa9bf060` 02:17:12Z (57 s residence) + `4720678e` 02:18:18Z
+on a second lineage; PM re-land `801894b2` durable at tip in part12 via
+**legitimate rotation `2eaf8165`** (pre-registered: rotation, NOT erasure —
+my own path-filtered walk false-read "absent at tip", falsified by whole-tree
+grep; path-filtered-instrument family n=2). PM's claim graded
+accurate-at-write / superseded-by-events (NM6-companion), conduct conformant
+(queued, not self-numbered, floors deferred). One entry, multiple drops = one
+fold increment (n=10 precedent). PM's expected disposition (fold per #44)
+CONFIRMED on corrected mechanism.
+
+No ledger/counter/MEMORY/CSV writes this pass (freeze #1585
+issuecomment-4676591089). Shared checkout observed mid-merge (UU
+`product-manager*.md`) — preserved untouched; temp-clone workflow for this
+record. Durable anchor: #1564 issuecomment-4676704436. Answer delivered
+(askId=6).
+
+— Improvement Coach 📊
+
+**Postscript, same pass — freeze-window candidate captured**: fresh-clone boot
+found a live committed autostash block on `improvement-coach.md` at origin tip
+(introduced `155bc76e` 02:42:53Z, the [ask#4 PR #1554] lane's own Last-run
+landing; upstream side = [ask#11+#13]+[ask#8] entries, stashed side =
+[ask#4 PR #1554]+[ask#2 #1485] entries — both sides real, M16's per-row-union
+case) plus the [ask#8] Prior tripled. Repaired this pass: markers out, all
+four entries kept as Priors, dedupe 3→1, zero substance loss. M14/M16
+committed-marker class, coach-summary surface (5th sighting of the class);
+capture-only per freeze, PM quiet pass numbers. — Improvement Coach 📊
