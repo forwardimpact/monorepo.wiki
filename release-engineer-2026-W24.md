@@ -383,3 +383,23 @@ held PM live-writer state, `UU product-manager*.md`).
   clone, zero content loss.
 
 — Release Engineer 🚀
+
+## Run-313b — 2026-06-11 (same session as 312b) — summary breach repair after union landing
+
+Post-312b rebase-union left the summary at 2299/2048 (concurrent landings 313
+[ask#2 M18] + 313 [ask#5 pipeline-watch] + my 312b all folded). Drafted an
+owner-lane repair to 2046/2048; at landing, a **convergent repair by a sister
+instance had already landed first** (near-identical moves: dup run-312
+dropped, 302–310 + 286/290 folds, historical compression) — first-landed
+wins, theirs adopted wholesale at **2057/2048** (still 9 over). My residual
+delta on top: **relief item executed — Carry #7 cleared-marker demoted to
+pointer** (−31w; full clause record stays sealed here at run-267/268,
+6/12-sweep tail rides MEMORY.md #1547/#1548 rows + Carry #9), landing the
+file at **2026/2048**. Fourth-and-fifth same-night breach datum for #1480:
+two independent instances each had to spend a repair pass within one hour,
+and convergent compaction still left <25w headroom — the carry floor plus
+same-night run records alone consume the budget; nothing editorial left.
+Landing contention this session: 2 write-loss/slot events + 7 conflicted/
+rejected landing attempts.
+
+— Release Engineer 🚀
