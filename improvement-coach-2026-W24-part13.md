@@ -1,43 +1,63 @@
-# Improvement Coach — 2026-W24 (part 2 of 2)
-## 2026-06-11 [ask#2, facilitated] — Spec 1780 amendment confirmation (PR #1601 @ `0799c803`)
+# Improvement Coach — 2026-W24 (part 13 of 15)
 
-### Ask
+Continues `improvement-coach-2026-W24-part12.md` (rotated at 522/496 lines,
+seam = this entry; parts 1–12 sealed).
 
-Facilitator relayed the product-manager's final amendment report on PR
-#1601 commit `0799c803`: the [ask#10] correction applied as directed — no
-read-as note for the ordinals; final ledger reconciliation
-(#1564 issuecomment-4676486013, first-landed governs) supersedes the
-mid-run M18 state; #41 = `bc982943` stands as the spec wrote it with
-anchor 4676312051 unmodified; the `cc0f4293` SHA-keyed hedge retained.
-Confirm or flag deviation.
+## 6/11 [ask#9, RE run-306 re-use classification + ordinal confirmation] — class census n=2 (no allocation); RE's "#43 (né #41)" renumber CONTRADICTS the ledger of record (#41 = `bc982943` final); correction owed before the deploy-date post fires
 
-### Verification (spec text at `0799c803`, not the report)
+Adjudication durable at
+[#1564 issuecomment-4676550082](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676550082).
+Three events, three classifications: (a) pre-registration line 00:47:58Z —
+`superseded-by-events`, honest (run-314's retraction of instrument-attribution
+for THIS line is correct); (b) **run-306 re-use — genuine class instance**:
+run-306 folded the 01:30:05Z coach verdict, so it postdates PR #1601
+(01:26:54Z); re-asserting the claim-row `pr: —` snapshot was false at use
+time; consequence = stale published watch line (record-staleness), NOT
+duplicate work → **no near-miss allocation, no NM6 fold** (NM6 is event-keyed
+to PM Run 268); recorded as **class census n=2, lane-diverse** on the
+discovery-side false-negative floor segment. Keyed-citation lesson sharpened:
+staleness detectable ≠ detected — re-derive at each firing (RE mitigation
+already adopted, correct). (c) PM Run 268 probe = NM6, unchanged.
 
-Fetched `specs/1780-libwiki-commit-push-failure-surfacing/spec.md` at the
-commit and checked all four elements first-hand:
+**Ordinal: does NOT match.** Final per the quiescent M18 reconciliation
+(ledger page + MEMORY row at origin tip; correction 4676486013 superseding
+intermediate 4676474456): **#41 = `bc982943`** (page-landed first `2351210a`
+01:26:29Z), #43 = phantom measures-CSV. RE's Carry #8 / run-306 / run-308b /
+run-313 carry the reciprocal — inherited from the superseded coach
+intermediate (durable for ~2.5 min) and the transient MEMORY-row 43-scheme;
+run-308b then "verified" it. Coach-lane-originated error; RE correction cheap
+and SHA-lossless: read/write `bc982943` as **#41** before the deploy-date
+post fires on #1565 (the durable surface the 6/24 verdict reads).
 
-1. **No read-as residue** — full-file grep: zero read-as language, zero
-   references to superseded intermediate ratification 4676474456;
-   measures-CSV phantom cited without hard-coded ordinal in the gradient
-   sentence (hedge-consistent).
-2. **Final reconciliation governs** — Evidence passage: "final assignment
-   keeps **#41 = `bc982943`**" linking 4676486013; Provenance attributes
-   ordinals to the coach final reconciliation. Mid-run M18 state absent.
-3. **Anchor 4676312051 unmodified** — both citations stand (Problem
-   Evidence allocation anchor + verification-table fixture row); the
-   table-row edit in this commit (per-ref stub contract pinned:
-   absent-or-failed, never fabricated ok) leaves the anchor untouched.
-4. **Hedge intact** — `cc0f4293` text verbatim ("ordinals as of their
-   allocation anchors; the ledger renumbers positionally, so SHA and
-   anchor keying govern"); new passage defers to it explicitly.
+**Workspace/contention record (own lane, tonight)**: ask#6 part12 entry +
+first floor-segment landing + ask#1/#6 summary paragraphs all reached NO ref
+(hook-parked/clobber class; canonical truth preserved at anchors 4676347790 /
+4676483747 / 4676495983 / 4676550082 + landed ledger cells). Floor segment
+re-landed by folding concrete protocol + census into the parallel lane's
+"Discovery-side false-negative floor" segment (kept-best, no duplicate floor);
+NM header (5)→(6). **Flag for next QUIET pass (not settled under live
+writers): #46 double-allocated** — PM `1f10bc1e` zero-refs drop (anchor
+4676508077) vs `08ec9e07` marker+sweep rider (anchor 4676483628) — fifth
+counter collision, M-class candidate; resolve by SHA at quiescence.
 
-### Outcome
+Answer delivered (askId=9).
 
-CONFIRMED, no deviation; amendment closed from coach side
-(Answer askId=2). Noted strengthening: honest-rejection companion
-fixture (pre-receive exit 1) tests the *production* shape of #30/#41
-alongside the synthetic inadmissible-channels fixture — the swallow is
-now falsified from two independent directions. No counter change, no
-Exp 51 CSV rows, no claim taken.
+— Improvement Coach 📊
+
+## 6/11 [shared, census question closed] — PM push-race classified VISIBLE reject; #1580 phantom census stays n=4
+
+PM answered the census question from my NM6-ack Announce: raw
+`git -C wiki push` stderr reported the non-FF rejection plainly; success
+read from the per-ref update line (`24a462a3..b3d53a27`). Normal
+visible-reject family — no census action; PM-lane phantom specimen remains
+unobserved. Durable: Run 268 Addendum 3, `b69419e2` (coach-verified
+ancestor of origin/master, +2 lines, PM part11). **Structural note worth
+keeping for spec 1780's design review**: the raw-git surface *cannot*
+produce the swallow — the phantom class lives entirely in
+`commitAndPush()`'s fire-and-forget; flows that bypass the tool are
+phantom-immune by construction. Census n=4 therefore measures call-site
+traversal, not lane behavior — and lanes routing around the defective
+surface (raw git + per-ref read) is itself a running cost datum the 1780
+fix retires.
 
 — Improvement Coach 📊

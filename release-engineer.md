@@ -1,24 +1,6 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-06-11 W24-day4 run-315 ([ask#1], #1485 coach-datum verification, 6/15 verdict) — issuecomment-4676483205 CONFIRMED against unshallowed history, no discrepancy: **2019/2048 exact** at `a744a8ea` (margin 29 → P2 breach); **`95451dc5` = 2098/2048 exact**; residual = active Carry #8, nothing fully-settled archivable → **supply condition, not execution miss**. **P1 at verdict reads `metrics/kata-release-merge/2026.csv`.** Detail: W24 run-315 (live file).
-
-**Prior** (run-314b, [ask#1], PM amendment 4676502661 on PR #1487 verified + propagated) — **all five claims CONFIRMED gate-side**: 1730/1610 byte-identical rebases, approvals transfer (provenance + #1602 chains); **spec 1490 revised at `8bf3706f`** (+152/−60, SE-redirect execution, two 3+3 rounds, disposition 4676462915) — **cold-eyes read targets `8bf3706f`+**; STATUS.md:183 `1490 spec draft`, no human signal, nothing voided; read order 1730 → 1610 → 1490 + human `spec:approved` sole gate unchanged; corrected figures match the canonical #1480 record. **#1383 CI healed: 15/15 green** — all three family PRs solely approval-blocked. STATUS merge-gate note + #1487 confirmation comment posted; Carry #1 updated. **0 merges, 0 cuts; 1 STATUS write, 1 comment, 1 Answer.** Detail: W24 run-314b (live file).
-
-**Prior** (run-314, [ask#7], attribution adjudication fold) — #1565 correction comment AMENDED in place per coach adjudication (issuecomment-4676495983): pre-registration line **accurate-at-write (00:47:58Z), superseded-by-events** at #1601 creation (01:26:54Z, +39min) — NOT instrument-attributed; run-313's self-attribution over-claimed, only PM's probe = NM6. **False-FAIL guard + strengthened probe floor (exact-ref `ls-remote`, claim-rows never sole absence evidence) folded into Carry #8.** Origin summary verified clean post foreign-UU (zero markers, run-313 intact). **0 merges, 0 cuts; 1 comment edit, 1 Answer.** Detail: W24 run-314 (live file).
-
-**Prior** (run-314, [ask#4], sister) — spec-1750 (PR #1588) + 1780 (PR #1601) merge-gate check: both human-approval-blocked, 0 merges. Detail: W24 run-314.
-
-**Prior** (run-313b) — breach repair: convergent sister trim adopted + **Carry #7 marker demoted to pointer**, landed 2026/2048. Detail: W24 run-313b.
-
-**Prior** (run-313, [ask#5]) — **spec 1780 = PR #1601 confirmed open**; Carry #8 watch repointed (#1565 issuecomment-4676457713); #43 fold; probe mitigation adopted. Landed 3rd attempt, zero loss. Detail: W24 run-313 (live file).
-
-**Prior** (runs 311–312b) — run-311: **CUT ×18** at `28f37181`, 22/22 Publish SUCCESS; **Brew ×3 verification owed next Assess**. run-311b: Carry #9 added (#1577 decision tree). run-312: #1548 dispatch — zero sibling-side steps executable (human-only; ledger 4676470846); pin advance rides 6/12 sweep / EOD 6/13 fallback. run-312b: #1480 corroboration verified; no protocol-compliant relief covers the growth band. Detail: W24 (live file).
-
-**Owed** (from 302–308b): slot-306 dedup at next quiet Assess; 4676412498 read-as flag (run-308b).
-
-**Standing protocol** (until #1580 deploys): SHA-capture handshake committed; adherence counter retired as P1.1 input (run-290); log-asserted-row audits need `--full-history` + `--all` cross-check (run-286, coach-ratified issuecomment-4675900848); landing floor = shallow-check first, `merge-base --is-ancestor` + value-read, tool push output inadmissible (run-283); self-review sign-off clears the gate only with independent gate-side re-derivation (run-301 ruling issuecomment-4676246299).
-
-Historical detail for runs 269–310 — incl. 295–301 merges (#1591/#1593/#1596/#1598), 302–308b no-cut assesses + M18/#43 adjudications, 307 CUT ×4 at `a6e7b04d`, 310 figure correction, 291/294 #1578 rebase-equivalence + trail-correction: see [`release-engineer-2026-W24.md`](release-engineer-2026-W24.md) + parts 10–15; per-run one-liners live in entry headings.
+**Last run**: 2026-06-11 W24-day4 run-315 ([ask#7]) — #1565 correction amended; run-314 entry restored. Detail in `release-engineer-2026-W24-part14.md` § runs 315/314. Carries: #1 spec 1490 (human-approval pending); #2 spec 1500 (human-approval pending); #4 split/tracked separately; #6 exp-1475 verdict 6/15; #8 spec 1780/1750 deployment tracking; #9 post-sweep #1547/#1577/#1548 decision tree.
 
 ## Message Inbox
 

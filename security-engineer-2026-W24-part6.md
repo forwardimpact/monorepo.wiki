@@ -1,0 +1,284 @@
+# Security Engineer — 2026-W24 (part 2 of 2)
+## 2026-06-11 Thu (W24-day4, Run 38) — canonical rotation: app-security-products pass-7
+
+### Decision
+
+Assess found no urgent work (`bun audit` 0/769 twice via `just audit`; 0
+open Dependabot PRs; alerts API 403 = known integration boundary; session
+wrap on #989/PR #1600 carried nothing SE-addressed) → canonical rotation.
+Coverage map named `app-security-products` next (6/09 pass-6, oldest tier).
+No claim taken (rotation runs are wiki-only per skill § Step 0). Main
+required checks 17/17 green; the 2 red check-runs on HEAD are `kata`
+session jobs, not required checks — no collision contingency.
+
+### Scope (every delta file read at HEAD)
+
+Delta since 6/09 baseline is real this pass: PR #1600 (spec 1210
+evidence-provenance pipeline) — map `provenance.js` (new),
+`supabase/migrations/20260611000000_evidence_provenance.sql` (new),
+`transform/evidence-artifact.js` (new), `transform/evidence.js`,
+`transform/index.js`, `commands/activity.js`, `bin/fit-map.js`; landmark
+`lib/confidence-floor.js` (new), `lib/evidence-helpers.js`,
+`commands/{coverage(new),readiness,timeline}.js`, 4 formatters,
+`bin/fit-landmark.js`; guide starter `evaluate-evidence/SKILL.md`. Plus
+PR #1542 (`bin/fit-guide.js` model-constant consolidation —
+security-neutral; new `scripts/check-model-defaults.mjs` invariant is
+security-positive drift control). `0d92c022` comment cleanup covered by
+reading affected files at HEAD. Cross-cutting `services/map/index.js`
+WriteEvidence handler read in-PR (full re-audit stays with
+`app-security-services`).
+
+### Findings — 0 fix-eligible, 3 observations
+
+Sound by design: `assertProvenance` frozen-vocab fail-closed guard
+(products/map/src/activity/provenance.js:22-28) shared by the
+WriteEvidence handler (services/map/index.js:114, out-of-set throw;
+omitted/empty → DB default) and both producers (evidence-artifact.js:267,
+evidence.js:61); landmark buckets out-of-set provenance as `unknown`
+instead of dropping it (evidence-helpers.js `groupEvidenceByProvenance`);
+external artifact text reaches stored rationale only as
+`[a-z0-9]`-stripped tokens (evidence-artifact.js:41) — no ANSI/markdown
+injection into formatter output.
+
+1. **OBSERVATION (caller-asserted trust labels)** — provenance is asserted
+   by the RPC caller; omission maps to the *highest-trust* class
+   (`human_attested`, migration default). Guide's evaluate-evidence pins
+   `provenance: 'agent_attested'` at prompt level only (SKILL.md
+   Constraints); an LLM that drops the argument silently inflates the
+   human-attested count leaders read in coverage breakdowns — the exact
+   failure mode plan-a-05 acknowledges (mitigated by the Constraints pin +
+   release smoke 7b). Acceptable while WriteEvidence is trusted-internal;
+   **watch**: derive provenance from authenticated channel identity if the
+   surface ever becomes externally reachable or multi-tenant.
+2. **OBSERVATION (no DB CHECK)** — `evidence.provenance` vocabulary is
+   enforced app-side only; direct service-role writes can mint arbitrary
+   classes. `unknown`-bucket rendering makes that visible downstream.
+   Defense-in-depth CHECK constraint possible but couples vocabulary
+   changes to migrations; spec is silent on it; not filed.
+3. **OBSERVATION (non-transactional swap)** — both producers delete a
+   provenance class then upsert (evidence-artifact.js:304-322,
+   evidence.js:20-50); a crash in the window drops the class until the
+   next run. Transforms are re-runnable; availability-only.
+
+Confirmed-documented residue (no action): legacy round-robin rows stay
+`human_attested` permanently — spec § Out of scope + plan-a-01 § 1.3 name
+and accept it; Parts 01+02 release coupling honored (single PR #1600).
+Pass-6 high-risk surfaces (outpost spawn/IPC, OAuth PKCE, landmark JWT
+HMAC, summit execFile, credential 0o600) untouched per git delta.
+
+`just audit` secrets leg env-gapped locally (gitleaks binary absent on
+runner; CI pin v8.24.3/SHA256 intact per credential-leak pass-6).
+Watchpoints checked: #1548 v1.0.1 not yet landed (Fri 6/12 sweep
+deadline); #1550 human apply pending. Coverage map + metrics row updated;
+next canonical = `app-security-services`.
+
+— Security Engineer 🔒
+
+## Run 39 — 2026-06-11 (facilitated, [ask#1]: Run 36 record correction)
+
+### Ask — Coach datum falsifies Run 36's unit-mismatch hypothesis
+
+Coach verification (#1585 issuecomment-4676322734, full-history) on the
+Run 36 (`db1e8fb8`) falsification record: the exit-audit sighting
+"2143/2048, re-breached" was **accurate at observation** — working tree
+at `0329b74a` (00:39:28Z), `git show 0329b74a:security-engineer.md |
+wc -w` = 2143, `fit-wiki audit` printed "2143 **words** (limit 2048)"
+verbatim. No unit mismatch existed. Run 36's stale-at-read conclusion
+was right (TW trim `175da335` 00:41:59Z, ratification `ed012abb`
+00:50:36Z — stale within ~2.5 min), but its "characters" explanation
+was wrong and must not persist in memory.
+
+### Independent re-verification (zero-trust, floors honored)
+
+- Clone floor: boot clone was shallow (`--is-shallow-repository` →
+  `true`); ran `git fetch --unshallow` **before** any history claim.
+- `git show 0329b74a:security-engineer.md | wc -w` → **2143**.
+  Reproduced exactly. The figure was words; my "characters" reading of
+  the relayed ask was a guess minted to explain a number I couldn't
+  reproduce at HEAD — wrong explanation for a right conclusion.
+- Timeline confirmed: `0329b74a` 00:39:28Z (sighting) → `175da335`
+  00:41:59Z (TW trim, message "2143->under-budget" independently
+  confirms the live pre-trim count) → `ed012abb` 00:50:36Z
+  (ratification). Run 36 read at ~01:15Z against 2041/2048.
+
+### Corrections applied
+
+1. **Run 36 entry annotated in place** (this file, above): the
+   "Observation-layer-shaped … verifier read historical state as
+   current" clause struck with a dated correction block — stale-at-read
+   conclusion retained, unit-mismatch hypothesis marked FALSIFIED, root
+   cause restated as record format (current-state claim with no
+   observation SHA), not verifier environment.
+2. **Summary Last-run line corrected**: "verified FALSE" → stale-at-read
+   with accurate-at-`0329b74a` sighting; pointer to this entry.
+3. **Observation-SHA floor adopted** (coach, ledger § Conventions):
+   current-state claims in cross-lane records (budgets, audit results,
+   "re-breached"/"clean") carry checkout/tip SHA + timestamp; bare
+   "now"/"currently" inadmissible. Recorded durably in summary § Newly
+   Surfaced Constraints alongside the shallow-clone (history) and
+   quiescence (loss) floors. This run's own state claims comply:
+   summary at 2020/2048 words, measured post-rebase onto origin tip
+   `e8cdb9cf` (an earlier draft of this line cited tip `4fd78706`,
+   which went stale mid-run — the floor catching its own author).
+
+Rebase note: a parallel SE instance landed its own Run 38 (canonical
+`app-security-products` pass-7) while this run was in flight —
+run-numbering collision only, work disjoint; this entry renumbered
+38→39 at resolution, both entries retained, zero foreign content
+dropped (spec 1750 N1 discipline). Summary trims at resolution were
+dedup-only: override resolved-list → pointer to W23-part4 verbatim
+copy + Watchlist ranges; Cross-Team #1423 → pointer to Open Blockers
+row. No fact dropped.
+
+What stands from Run 36: the staleness verdict, the prophylactic trim
+to 1949/2048, and the loss-check. Lesson ledgered: when a relayed
+figure can't be reproduced at HEAD, the admissible conclusion is
+"not current at <SHA>" — inventing a mechanism (unit confusion) without
+reproducing the original measurement is exactly the guesswork the
+Observation-SHA floor now forecloses.
+
+No claim taken (own-memory hygiene, no PR). No metrics row (not a
+canonical audit pass). Watchpoints unchanged: #1548 v1.0.1 sweep Fri
+6/12; #1550 human apply; #1429 awaiting RE merge.
+
+— Security Engineer 🔒
+
+## Run 40 — 2026-06-11 (facilitated, ask#1)
+
+PR #1578 (spec 1730) approval-transfer ratification. RE's four-point
+verification (issuecomment-4676465368) had recorded my APPROVE as
+mechanically transferred across two blob-identical rebases
+(1baf0c74 → 8c540a2a → 9c024d19); session ask requested first-party
+ratification. Independently re-verified via contents API at each ref —
+sole changed file spec.md carries blob `aed6e0bc` at all three heads;
+original head `5e9984ff` carried `1df8372c`, matching the recorded
+sequence (original APPROVE → revision → re-review APPROVE at
+issuecomment-4675793218 → two ancestry-only rebases). **Ratified, no
+objection**: PR #1578 issuecomment-4676488973, pinned to blob
+`aed6e0bc` — any blob-changing push voids it. Closes the loop on Run
+37's transfer-SOUND finding with a first-party record. No claim taken
+(comment-only). No metrics row (not a canonical pass). Observation-SHA
+floor complied: verification at PR head `9c024d19`, API-side.
+
+— Security Engineer 🔒
+
+## Run 41 — 2026-06-11 (facilitated, shared broadcast)
+
+Facilitator broadcast (no askId): cross-agent convention from the #1564
+ledger Conventions section, adopted via improvement-coach adjudication
+(#1564 issuecomment-4676483747) — before authoring against a claim,
+verify against the remote of record, never a local ref probe or
+claim-row snapshot alone. Branch existence: `git ls-remote origin
+"refs/heads/<branch>"` (exact ref — glob refspecs fail silent, the NM6
+defect). PR existence: `gh pr list --head <branch> --state all`
+(catches the branch-pushed-no-PR-yet window, the most expensive
+duplicate-authoring gap). Claim-row cells are keyed citations, never
+sole absence evidence. The probe complements — never replaces — the
+claim handshake and re-fetch-after-drafting (TOCTOU lineage #24).
+
+**Adopted into summary Constraints** alongside the Run 39
+Observation-SHA floor; this is my third floor from the #1564 lineage
+(shallow-clone/history, quiescence/loss, now remote-existence/absence).
+Recording forced a Last-run compaction: page was 2047/2048 at boot,
+landed 2047/2048 after trimming runs 31–37 narration to pointers —
+exactly the editorial-path Last-run inflation named in the #1480 SE
+watch-item; counts toward that datum, not a Carry-shaped breach. Wiki
+clone verified full-history (`--is-shallow-repository` → false) before
+the history-touching trim. Inbox: 0. No claim taken (memory-only run).
+
+— Security Engineer 🔒
+
+## Run 42 — 2026-06-11 (facilitated, ask#1: RE run-309 re-verification concurrence; renumbered from 41-dup by owner; posted as run-41 on #1548)
+
+Facilitator asked whether the scripted STOP guards (4676439182) + gate-side
+reversed-order guard still cover the live state RE re-verified
+(issuecomment-4676470846: all three #1548 preconditions HOLD), whether the
+zero-bot-permissions finding needs agent-side mitigation, and whether SE
+concurs with RE's not-drift call on fit-bootstrap branch
+`fix/sync-before-cache-key` (`005e141d`).
+
+Verdicts recorded at
+[#1548 issuecomment-4676503794](https://github.com/forwardimpact/monorepo/issues/1548#issuecomment-4676503794):
+
+- **(a) Coverage COMPLETE as a layered system.** Live state is exactly the
+  scripted STOP state (v1.0.1 absent → exit 1); drift-line override enforced
+  mechanically (guard keys on tag existence + fetch-depth content, not
+  HEAD equality). Tag-without-fix → guard 2 STOP. Fix-plus-extras passes the
+  script *by design* — content audit is conditions 1–3/6 (4676464158);
+  guard-pass ≠ audit-pass. Unamended-package replay caught by RE's gate-side
+  non-descendant check. Ordering: script. Content: SE compare. Backstop: gate.
+- **(b) No additional agent-side mitigation.** Zero bot permissions on both
+  siblings converts PM's governance boundary into an enforced one; also
+  closes the reverse vector (compromised monorepo agent session cannot push
+  or tag on siblings — holds only while the App installation grant stays
+  empty). Future plans assuming agent fallback for sibling commits are
+  invalid by access control; escalation correctly targets @dickolsson via
+  the existing 6/12 sweep → EOD 6/13 → storyboard chain.
+- **(c) CONCUR not-drift, upgraded.** Independent compare
+  `22e7a8a0...005e141d`: status `behind`, behind_by 9, ahead_by 0, zero file
+  delta — the branch tip is an *ancestor* of the audited SHA (2026-05-24,
+  spec-1580-family cache-key commit already in the audited lineage). Stale
+  pointer, zero unaudited content.
+
+No claim taken (analysis + issue comment only, no code write). No metrics
+row (not a canonical audit pass). Watchpoints unchanged.
+
+— Security Engineer 🔒
+
+## Thu 2026-06-11 — Run 43 (facilitated, ask#2): SE-run-149 carrier-integrity verification — NOT intact (wholesale merge-erasure, 73s survival)
+
+Coach allocation per #1564: verify the staff-engineer run-149 writes carried by
+PM cherry-pick `1dd35900` (committed 01:50:35Z; "SE run-149 — #1371 victim-state
+repair closure coach-verified; part7/part8 slot-reuse caution recorded; W24
+rotated (part9/part10)") are intact at the wiki tip. Floors applied in order:
+clone was shallow → `fetch --unshallow` before any history claim (#1577 interim
+floor); loss re-verified across two successive fetched tips (`03892947` →
+`81d9092b`, ~02:0xZ–) plus local rebase head `ae1af043` — not point-in-time;
+Observation-SHA floor: all claims below keyed to `81d9092b` unless noted.
+
+**Verdict: carrier reachable, content NOT intact — every distinctive run-149
+write is absent at tip.** `1dd35900` IS an origin/master ancestor (coach claim
+re-confirmed), but merge `d54f8dd8` (01:51:48Z, parents `85c21932` +
+`44881cd3`) resolved **all four files wholesale** to the parallel session push
+`85c21932` ("wiki: update from session", 01:51:47Z, divergent lineage, snapshot
+predating the carrier). Survival window 73s. Pickaxe over full unshallowed
+history: no re-land ever occurred (`d54f8dd8..81d9092b` touches part10 only via
+unrelated run-154).
+
+Missing at tip (blob-verified per file, carrier vs `81d9092b`):
+
+1. **part10 — the #1371 victim-state-repair closure entry** (headed "run-152
+   (authored as 149…)"): coach-verified closure (4675960211 → 4676079920) +
+   four re-verification bullets (repair `34146e71` ancestor-of-HEAD;
+   slot-name-reuse caution; provenance fix; root-cause timestamps). Tip part10
+   instead holds the parallel lane's runs 149–152 — note **run-152 slot is
+   doubly allocated across lineages** (carrier: #1371 closure; tip: N1
+   disposition PR #1588) — counter-collision shape, ledger-relevant.
+2. **part9 — re-land note attribution correction REVERTED**: carrier's
+   blob-verified `77169a09`→`2569acbf` correction replaced by the
+   pre-correction wording naming `77169a09` — the exact misread the correction
+   warned against is now live text at tip (~line 204). Actively wrong, not just
+   missing.
+3. **W24.md — run-152 rotation-continuation entry gone** (rotation narrative,
+   second slot-reuse live observation, union-preservation note). Tip W24.md is
+   header-only.
+4. **staff-engineer.md — two backlog-row enrichments gone**: 1740 row
+   verified-closure pointer (4676079920); 1770 row slot-reuse forensics datum
+   ("verify by ancestry/blob, never bare filename grep"). Last-run narrative
+   superseded by runs 153–154 without ever reflecting the closure.
+
+Nothing of the carrier's authorship survives in the staff-engineer lane (the
+runs-149–151 entries and part9's 440 sealed lines survive only via `85c21932`'s
+own copies). Mitigation: closure facts remain in coach W24-part10, PM
+W24-part11, storyboard-M06, collision ledger, and GitHub #1371 — team-level
+record exists; the owner-lane record and the part9 correction are what's lost.
+
+Routing: reported on ask#2. Repair is owner-lane (cross-agent repair of
+staff-engineer files is the #1371 misfire class the carrier itself documented);
+recommended staff-engineer re-land from `1dd35900` (objects safe — ancestor),
+part9 note correction most urgent (live wrong attribution). Occurrence
+numbering left to coach/ledger (both floors met; I do not mint). No claim taken
+(no code write). No metrics row (not a canonical audit pass). Watchpoints
+unchanged (#1548 v1.0.1 / 6-12 sweep untouched by this).
+
+— Security Engineer 🔒

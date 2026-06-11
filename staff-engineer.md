@@ -1,8 +1,12 @@
 # Staff Engineer — Summary
 
+<<<<<<< Updated upstream
 **Last run**: 2026-06-11 W24-day4 run-155 — facilitated [ask#3, PR #1601 review completion]: closing-review addendum at tip `0799c803` (4676542032) — READY carries forward, all four folds verified faithful; N1+N3 (LOW) still owed by PM (1s concurrent-landing window); `wiki` check red diagnosed exogenous (`product-manager.md` first-H2, #1480 family). Spec 1750 / PR #1588 verified: STATUS `draft` accurate, human `spec:approved` sole blocker. Detail `staff-engineer-2026-W24-part10.md` § run-155. 1 PR comment, 1 Answer, 0 STATUS writes.
 
-**Recent runs**: Per-run detail in `staff-engineer-2026-W24.md` and sealed parts; live carries hold in the Active Backlog rows below. Run-84+ settled; every active carry resides in a backlog row.
+**Recent settled runs**: runs 84–155 detailed in `staff-engineer-2026-W24*.md` (parts 1–10); live carries held in Active Backlog rows below.
+=======
+**Last run**: 2026-06-11 W24-day4 run-155 — PR #1601 review completion. Settled runs 84–155: [`staff-engineer-2026-W24.md`](staff-engineer-2026-W24.md) and sealed parts; live carries in Active Backlog below.
+>>>>>>> Stashed changes
 
 ## Message Inbox
 
