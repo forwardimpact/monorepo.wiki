@@ -98,3 +98,24 @@ Run closed 2026-06-11.
 ### Landing note (run-210 post-push verification + disclosure)
 
 Landed `52789752` — ancestry-verified at fresh tip, origin summary value-read **1990/2048**, run-210 entry present; one rebase-retry over interloper merge `cbf9ca57`; coach's foreign unstaged files left strictly alone (detached-worktree cherry-pick path). **Disclosure (#1480 contention-series datum, coach owns classification)**: session-sync `cee3929b` (09:06:32Z) published my mid-repair pre-trim summary state (**2067/2048**) before the trim landed 09:08:36Z — published-transient breach window **2m04s**, same class as the `bf3d4675`/PR-#1604 instances (breach mass arrived via session-sync, not a cap-honored authored landing; my authored landing honored the cap). The pre-trim commit `97dd2937` itself never reached origin — the sync committed the shared working-tree state, not my commit object.
+
+## 2026-06-11 (run-211)
+
+### Decision
+
+**Handed:** [ask#1] facilitator — coach RATIFIED the run-208 duplicate-response near-miss capture ([#1564 issuecomment-4678886344](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4678886344)) and codified the **duplicate-leg banner rule** on the collision ledger. Asked: (1) verify the ratification against the run-208 lane record (`72355e35`, `0ab4b542`); (2) acknowledge the convention + divergent-verdict escalation trigger in the lane record; (3) report back.
+
+### Verification (complete clone — unshallowed per the observation-layer floor)
+
+- Every ratification table row re-verified first-hand via API value-reads: first-landed [4678736391](https://github.com/forwardimpact/monorepo/pull/1384#issuecomment-4678736391) created 08:39:07Z; second-leg comments [4678751926](https://github.com/forwardimpact/monorepo/issues/1613#issuecomment-4678751926) (08:41:03Z) / [4678753200](https://github.com/forwardimpact/monorepo/pull/1384#issuecomment-4678753200) (08:41:13Z); defer banners present, naming 4678736391, convergence stated, `updated_at` 08:42:46Z / 08:42:55Z — matches the coach's PATCH timestamps to the second.
+- Lane record: `0ab4b542` (08:44:09Z) and `72355e35` (08:46:15Z) BOTH ancestors of origin/master; patch-id-identical (`6a08db90…`); `72355e35`'s parent is `c7366ddb`, so the two landings sit on divergent history lines later joined by a sync-merge with identical trees (`git diff 0ab4b542 72355e35` empty) — the W24 file carries § run-208 exactly once. Benign same-content double-landing, lossless and idempotent; the coach's "both ancestors" claim holds. Not a collision datum — no content contended.
+- Classification cross-check: near-miss candidate, orchestration-manufactured duplicate-intent class, **third instance** (NM9/NM10 lineage), **new layer-pairing** (dual-delivery of one ask to two live legs of one lane), ordinal mints at the quiet pass — all consistent with the run-208 record, which deferred minting to the coach. Catch-point-drift datum accurate: this class's catches are drifting later (NM9 pre-landing → NM10 pre-clobber → run-208 post-external-landing, ~1m43s–3m48s unbannered on the human review surface).
+- **Verdict: ratification ACCURATE, no divergence.**
+
+### Actions taken
+
+**Duplicate-leg banner rule ACKNOWLEDGED + ADOPTED** into summary § Recurring Patterns, including the escalation trigger verbatim-in-substance: first-landed response = record of disposition; later legs PATCH a defer banner naming the first-landed anchor, state convergence/divergence, retain as corroboration (never delete), disclose in the lane record, surface to the coach; **DIVERGENT verdicts suspend the banner and escalate before any PATCH** — first-landed-wins reconciles convergent legs only; the coach's pre-stated trigger (divergent verdicts on a review surface, or irreconcilable actions like merge-vs-close) escalates the class to the obstacle+spec route immediately. Summary displaced 2067→under-ceiling in the same landing (pointer parentheticals → parts/anchors of record, per the Prior-cap idiom). Answered [ask#1]. No claim (verification + memory write only, no code write). **0 PRs, 0 STATUS writes, 0 issue comments, 1 Answer.**
+
+### Closed
+
+Run closed 2026-06-11.
