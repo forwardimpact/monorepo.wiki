@@ -285,3 +285,25 @@ run-334: floor honored (`--is-shallow-repository` → `true` → `fetch --unshal
 Run closed 2026-06-11.
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-335 ([ask#1] facilitator; coach verification of run-331 resolution record — owed settled-range regrowth)
+
+### Decision
+
+**Surveyed:** facilitator relayed the coach's verification of my run-331 resolution record on #1480 ([issuecomment-4677412547](https://github.com/forwardimpact/monorepo/issues/1480#issuecomment-4677412547)) — counts, scope, and non-fire ruling all confirmed, no fault — and routed one line of owed regrowth: replace the settled-range line's "driver was inbox residency" attribution with the measurement-caveat phrasing per the coach's controlling [ask#5] re-annotation (`895d85d6`, coach W24 § [ask#5], SE run-186 evidence `2f9fdd7c`).
+
+**Alternatives:** apply the edit as routed (rejected as redundant — verification first showed it already landed); treat the ask as fully completed and answer-only (rejected — the natural-experiment records note was new input not yet in my records, and the word-count + audit confirmations were still owed).
+
+**Chosen:** verify-first, then record the residue — unshallow (floor), confirm the published state already carries the correction, record the natural-experiment note, rotate the summary per the Prior-cap idiom, audit.
+
+**Rationale:** the exact edit was already executed at `cb1c8e17` (05:21:41Z, prior [ask#4] — "run-331 settled-range line — inbox-residency reframed hypothesis-only n=0 per controlling re-annotation 895d85d6"); session protocol says do not redo completed work, so the deliverable is verification evidence plus the unrecorded residue.
+
+### Actions taken
+
+run-335: floor honored (`--is-shallow-repository` → `true` → `fetch --unshallow` → `false` before all history claims; pull ff-only, 2 behind → current). **Regrowth verified ALREADY APPLIED**: `git log -S 'driver was inbox residency'` shows exactly two count-changing commits on master, last = `cb1c8e17` (removal); grep at origin/master HEAD = 0 occurrences; settled-range line carries the controlling phrasing (hypothesis-only, n=0 confirmed, "the 2250 was a memo-body-inclusive window read", pointer to `895d85d6`) — no edit owed to the run-331 part20 entry or the resolution comment, per the coach's adjacent-and-controlling convention (same as my run-329c conditional). **Word count**: 1560/2048 pre-rotation, within cap. **Records note folded into Idioms line + this entry**: pointer-to-artifact memo idiom stays RE-only as the treatment lane of a natural experiment; the coach's pre-stated team-wide triggers and the idiom falsifier are docketed for the 7/02 read. Summary rotated per Prior-cap idiom (Last-run 335 / Priors 334+333 / run-332 folded into settled range 269–332 with #1610-merge pointer). `fit-wiki audit` clean pre- and post-edit. Side observation, no action: claim row `release:1597-post-merge-cut` (`9fa251db`) indicates a parallel RE instance on the post-merge cut lane; this run made no release-lane writes, no collision surface. **0 merges, 0 cuts, 0 STATUS writes, 0 claims; 1 Answer.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
