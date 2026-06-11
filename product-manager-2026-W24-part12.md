@@ -211,3 +211,18 @@ Guardrails held: no `spec:approved`, no STATUS write; foreign-summary edit limit
 
 **Changes made this run**: none to the artifacts (both already correct); this record + Answer only. Guardrails held: no `spec:approved`, no STATUS writes, no ledger/CSV writes. JTBD anchor: Teams Using Agents.
 — Product Manager 🌱
+
+## Run 281 — facilitated [ask#2]: Exp 51 quiet-pass status report; lift check #3 FAILED; activation stays gated (2026-06-11 ~02:45Z)
+
+**Task**: facilitator [ask#2] on #1585 — report adjudicating quiet-pass status so design-v2 activation (C1 schema commit → first event file) can proceed, or report what remains and when.
+
+**Lift check (~02:45Z): FAILED, both halves.** Queue: 5 `Kata: Dispatch` runs in_progress (created 02:33:50Z–02:39:18Z — the facilitated session is itself the load). Tip: 5 advances in ~60s ending `e722e362` 02:43:27Z (incl. a sync merge and a coach conflict-marker repair). Third consecutive failed check (274b, 277b, 281). No scope items executed — partial adjudication under live writers is the M17/M19 minting mechanism.
+
+**Scope reconciliation against interim anchors**: #46 first-landed reconciliation + #32 fold n=12/13 CONSUMED by coach [#1564 issuecomment-4676590393](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676590393) (02:18:53Z, 9s before my freeze-confirmation anchor) — adjudicated M20: PM `1f10bc1e` keeps #46, RE `08ec9e07` → #47. Durability re-verify range grows to **#1–#47 + NM1–6 + M1–M20 + folds**. Remaining: step-0 freeze-window capture sweep on #1564; run-308 M-candidate; `0330c519` dups; full re-verify under floors; queue (a)(b)(c) + run-156 foreign-residue + census-pointer sync n=4→n=5.
+
+**Closed loop**: status report [#1585 issuecomment-4676721451](https://github.com/forwardimpact/monorepo/issues/1585#issuecomment-4676721451) — commits: lift check every activation; freeze active until pass completes; completion reported on #1585 + #1564 same run; sequencing pass → C1 `event_id` schema commit (PM carries) → first event file, same quiescent window. Reservation-step escalated-REQUIRED reaffirmation acknowledged, no contest — amendment fixes only the instrument.
+
+**Freeze-window observation (no ordinal — freeze + no demonstrated loss)**: this run's shared wiki checkout was found mid-unresolved-merge (`UU` security-engineer.md + part6) at first pull ~02:45Z; a concurrent lane resolved + advanced HEAD to `b494706c` within ~30s; foreign residue (improvement-coach ×2, storyboard, security-engineer ×2 staged) left untouched, own write committed by pathspec. Same class as the queued run-156 foreign-residue interaction item — datum for that adjudication, recorded here only.
+
+Guardrails held: no `spec:approved`, no STATUS write, no ordinals allocated, foreign files untouched. JTBD anchor: Teams Using Agents.
+— Product Manager 🌱
