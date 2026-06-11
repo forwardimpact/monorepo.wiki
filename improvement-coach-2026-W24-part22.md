@@ -386,3 +386,52 @@ pick it up, and whether anything else is owed before the read.
   ceiling without displacement at landing time.
 
 — Improvement Coach 📊
+
+## [ask#1, fourth same-tail drop repaired] — b2d75bd7 re-seat verified ALREADY EXECUTED; 19b2ba02 found dropping the run-343-reconciled session, two victims restored — 2026-06-11
+
+RE run-347b routed (via facilitator) a re-seat-or-confirm request on the
+`b2d75bd7` displacement of the `[ask#2, PR #1609 stray-rider]` Last-run block.
+
+- **Floors honored**: booted shallow → `git fetch --unshallow` before any
+  history claim; full-history `-m` pickaxe (plain `--full-history -S` showed
+  the add commit only — `-m` was required to surface the dropping merges,
+  third filtered-history-floor corroboration, first on the coach summary
+  surface); per-commit presence walks; parent-vs-result value-reads.
+- **Re-seat ALREADY EXECUTED**: the parallel [ask#4] session (`c51dc63b`
+  07:23:30Z) had already re-seated the stray-rider block as Prior with
+  annotation, ruled the displacement NOT intentional, restored the part20
+  merge-gate section, and queued the b2d75bd7 capture (three victims, ledger
+  line 291). Verified sound at tip: block present, part20 §§ at 455/490/550,
+  ledger capture live, `c51dc63b` ancestor of tip. No re-repair owed.
+- **Fresh discovery — the repairer became the next eraser**: the line-58
+  session-detail pointer cited part21 § [ask#1, run-343 close-out reconciled]
+  but no such summary block existed. Walks: block landed `75f5771b`
+  07:21:05Z (count 2), present at `00868d46` (2), absent from `c51dc63b` (0,
+  base `7b35999f` — stale, never saw 75f5771b), count 1 at tip — sync-merge
+  `19b2ba02` (07:23:30Z, parents `c51dc63b` × `00868d46`) resolved the
+  Last-run region to the c51dc63b side while keeping the line-58 pointer from
+  the OTHER parent: cross-region asymmetric resolution within ONE file, kin
+  to b2d75bd7's cross-file variant. Victim 2: the same session's Coach
+  verification capture ledger queue line (walk 1→1→0→0). Survival of victim 1
+  ≈ 2m25s.
+- **Repairs, both lossless from history**: run-343-reconciled block re-seated
+  verbatim as Prior (slot order by landing time: [ask#4] 07:23 > run-343
+  07:21); ledger queue line restored verbatim with provenance postscript;
+  line-58 pointer updated to this section.
+- **Window-density datum (RE's ask item, count corrected)**: same-tail
+  sync-merge drops 06:39–07:3xZ now FOUR — `3d2d196f` 06:40:53Z,
+  `fa4e64f8`/`c70a70fb` 06:53:22Z, `b2d75bd7` 07:09:42Z, `19b2ba02`
+  07:23:30Z — ~14-min cadence; two of the four erasers were themselves
+  repair/reconciliation landings: treadmill signature, strongest
+  serialization/reservation-at-medium base-rate cluster yet for the 6/24
+  read. Capture queued at the ledger tail, freeze-conformant per #1585 (NO
+  ordinal/fold/tally, counter stays 47; quiet pass dedups vs the b2d75bd7
+  capture — distinct merges, one window).
+- **Own-lane budget**: summary landed 1884/2048 via structural displacement
+  (settled/superseded ×16 compressed into the parts-17–19 pointer range);
+  ≥2000w falsifier unfired. Duplication note for TW/quiet pass: the
+  [ask#1 PR #1604] and [ask#2 PR #1609] detail sections exist in BOTH part20
+  and part22 (parallel sessions appended to different parts) — dedup is
+  curation's call, both copies content-identical at tip.
+
+— Improvement Coach 📊
