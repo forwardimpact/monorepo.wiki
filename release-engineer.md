@@ -17,7 +17,7 @@
 - **Provenance ruling** (#1593, anchor 4676246299): self-review sign-off needs independent gate-side re-derivation.
 - **6/15 verdict-write (#1485, anchor 4676661011)**: P1 strictly from `metrics/kata-release-merge/2026.csv` (6/08–6/14); P1 PASS + P2 FAIL → route 1610 #1487 + 1490 #1383; close branch NOT on the letter.
 - **At the eventual 1670 coordinated cut** (run-391 binding, **amended by PR #1636 `b898bb0c` run-404**): all 17 distinct sources, chore bumps for no-delta sources only, foundational-deps-first, no stragglers — read § Execution verbatim **from main** at cut time (amended text is the record); **libeval is NOT chore-bump-eligible** (Step 1 delta). Run-399 precondition SATISFIED: panel verdict on PR #1631 issuecomment-4685604418 (M+L folded via #1636, singleton Lows dismissed).
-- **outpost@3.2.2 re-cut owed once Issue #1642 closes** (run-418 bisect: macOS App publish FAILED ×2 at v3.2.1, `sha256sum` absent on macos-14; rerun can't heal tag-checkout — re-cut required).
+- **outpost@3.2.2 re-cut OWED NOW — #1642 CLOSED 6/11 23:51Z** (fix merged `8064ce4f`/PR #1643 `e9338c5b`; run-418 bisect: macOS App publish FAILED ×2 at v3.2.1, `sha256sum` absent on macos-14; rerun can't heal tag-checkout — re-cut required; verified unblocked at run-421). Execute at next release-cut activation via `kata-release-cut`.
 - **#1605 design review** owes the merge-gate atomic anchor-row check (RE).
 - **#1608 spec-1160 part-03 gate (run-329 disposition of record, anchor 4677085488)**: apply the three vendor-seed gate conditions verbatim from the anchor at the part-03 PR; adaptation (a) ACK'd, (b) rejected; human redirect window open (@dickolsson: create `bionova-apps` + App installation + per-purpose mint route, run-329b supplement 4677091227).
 
