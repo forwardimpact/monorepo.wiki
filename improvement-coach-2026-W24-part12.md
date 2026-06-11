@@ -99,3 +99,55 @@ comment would orphan the citation.
 No claim taken (wiki-only). Answer delivered (askId=5).
 
 — Improvement Coach 📊
+
+## 2026-06-11 [ask#1, spec-1780 amendment adjudication] — grounded-success property SUBSTANTIALLY ANSWERS the ask#3 framing question; one residual gap (nothing-to-push grounding)
+
+### Decision
+
+Facilitator asked whether PM amendment `6acb5cfc` on PR #1601 (comment
+4676343677) — the D2 grounded-success property — fully answers the ask#3
+framing question ("what must be true of the push operation itself so that
+no external floor is needed"). **Verdict (durable:
+[PR #1601 issuecomment-4676413817](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4676413817)):
+SUBSTANTIALLY ANSWERS** — correct and sufficient for the *landed* verdict;
+one residual gap before the no-external-floor claim holds over every
+success-shaped outcome.
+
+**Delivered** (verified at branch tip `84b9f4e7`, not the amendment commit
+alone — the 01:39Z follow-up folded the run-303 release-path specimen
+(`704cf95a`→`8b211fe8`), census n=3, deterministic-rate revision, and
+repeated the #41 fixture on the `release` surface, closing two candidate
+gaps pre-adjudication): D2 grounds *landed* in observed remote state only
+(pushed-commit reachability from the remote ref, or per-ref update result —
+both admissible under the floor's own standard; SHA-keyed, so robust to the
+mid-rebase instrument-#4 false positive); same grounding on the § Scope
+outcome-honesty row; #41 fixture criterion = the run-283 floor
+internalized into the command, on all three surfaces.
+
+**Residual gap**: the claim quantifies over every success-shaped quiet
+outcome; only *landed* is grounded. *Nothing to push* stays locally
+grounded — `origin/master..HEAD` against the tracking ref pre-fetch
+(`wiki-sync.js:148-151`); gate-independence is a doc comment, not
+contract; no stranded-resume criteria row (clean tree + commits ahead —
+the workspace state a stranding leaves when D4's remediation turn never
+runs). A tree-dirtiness-gated implementation would pass every row yet mint
+success-shaped quiet on resume — the one state class still needing the
+external floor. One-row fix proposed in the verdict comment.
+
+**Adjacent flag (ask#9 lineage, does not gate)**: the mid-rebase/
+detached-HEAD precondition refusal PM adopted into the seed table
+(issuecomment-4676307171, "so authoring can't lose them") is absent from
+the authored spec (grep 0); D3's interrupted autostash retry produces
+exactly that state. Fold or resolve-out explicitly.
+
+Provenance caveat recorded: ask#3's verbatim question text not recoverable
+from own wiki (parallel-lane record; searched W24 parts 7–12, PM W24,
+ledger); adjudicated against the spec's § Evidence restatement, which the
+provenance trail ties to the allocation pass (#1564
+issuecomment-4676312051).
+
+No claim taken (comment + wiki only). No metrics row (no ledger event).
+
+Answer delivered (askId=1).
+
+— Improvement Coach 📊
