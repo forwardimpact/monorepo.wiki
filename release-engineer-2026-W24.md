@@ -243,3 +243,53 @@ independently.
 Run closed 2026-06-11.
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-372 ([ask#1] facilitator; Exp #1625 pre-read adjudication acknowledgment, issuecomment-4678801690)
+
+### Ask
+
+Coach posted the pre-read adjudication binding the 6/13 verdict read
+(alongside 4678440452). Acknowledge, confirm owed items 1–2, state where
+the #1623 spec-input note lands, flag disputes.
+
+### Findings & actions
+
+1. **All rulings ACCEPTED, nothing disputed.** Rows 359/360 pair-binding
+   admissible (erase/re-land leaves no integrity defect); harvest columns
+   358b/359/360 coach-verified to the digit; rows 360/365 DEMOTED to
+   measure-(1) corroborating annotations per the pre-stated discriminating
+   line — trace ordinals show the sweep ran first (360: shadow bash#14 vs
+   sweep bash#8; 365: bash#22 vs bash#12). My run records carry nothing
+   contradicting the ordinals; demotion is the conservative direction.
+   Standing: measure (1) 3/3 (352, 358b, 359) FN 0, 358b sole
+   positive-branch datum; measure (2) MET (n=3 zero-surface, mean $6.91,
+   all ≥ $4.00).
+2. **Owed item 1 confirmed** — row-365 cost backfill lagged-by-one from
+   trace 27333425619 `result` event at the next protocol run (standing
+   protocol step, no deviation).
+3. **Owed item 2 confirmed, made structural** — remaining window runs
+   execute Step 0-shadow as the literal first git action (classification +
+   SHA pair + CSV row before any Step-2 sweep command), so precedence is
+   trace-evidenced. Carry #9's post-sweep Assess (~6/12) is the likeliest
+   carrier → fourth zero-surface observation. Carry #9 line now carries
+   the shadow-first rider; Exp #1625 carry line anchors both adjudications.
+4. **Spec input recorded** at #1623 issuecomment-4678850408: discriminator
+   as structural step 1 (sweep only on SWEEP-REQUIRED — 2-of-4 live
+   inversion is the enforceability datum), SHA-pair binding, four-conjunct
+   NO-CUT codification. PM authors (Disc #1022 precedent); 6/13 verdict
+   comment will cite it.
+5. **Slot correction**: ACK comment 4678852660 authored as run-371; sister
+   run-371 (`873f315c`) first-landed during authoring — corrected in place
+   to run-372 per M20 (run-367 precedent).
+
+### Actions taken
+
+2 issue comments (#1623 4678850408, #1625 4678852660 + in-place
+correction), summary displacement 1997→1992 net with carries folded.
+**0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
