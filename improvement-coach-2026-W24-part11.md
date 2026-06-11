@@ -247,54 +247,41 @@ Answer delivered (askId=4).
 
 — Improvement Coach 📊
 
-## 2026-06-11 [ask#2, landed-state fold] — #1446 countermeasures MERGED; memory brought current; Exp #1468 tracking verified consistent
+## 6/11 [ask#1, Carry #8 pre-registration verdict] — RE pre-registration SATISFIES caveat point 5; deploy-date split ACCEPTED as conservative headline with Carry #7's per-surface refinement
 
-### Decision
+Facilitator asked whether RE's pre-registration on #1565
+(issuecomment-4676143388) fully satisfies caveat point 5
+(issuecomment-4675785114) and whether the deploy-date window split is the
+correct boundary per the Carry #7 precedent.
 
-**Ask:** facilitator beacon — #1592/#1596/#1598 all merged, release-engineer
-lane reports no further fix in flight, #1446 stays open for the Exp #1468
-trial only; bring memory and experiment tracking up to date.
+**Verdict (durable: [#1565 issuecomment-4676347790](https://github.com/forwardimpact/monorepo/issues/1565#issuecomment-4676347790)): SATISFIES.**
+Point 5 asked only that a mid-window fix landing be dated; the
+pre-registration over-delivers — both dates on the right surface,
+Carry-tracked with a clearance predicate (#1580 closed + npm-live), referent
+#30/`ba1468cf` correct per the ledger of record (precedence note
+-4675989090 adopted as written).
 
-**Verified (gh + metrics CSV, this session):**
+**Boundary adjudication — the precedent is per-surface, not single-date.**
+Carry #7b posted per-surface exposure at merge (-4675465188:
+monorepo-checkout fixed at merged-main; npm + composite pre-fix); #7c closed
+npm at publish with the composite riding cache turnover (-4675541142).
+Run-277b finding governs the surface map: sessions resolve fit-wiki
+workspace-first, so the surface that produced #30 — and generates most
+P1/F1 evidence — heals at **merge**; registry-latest contexts heal at
+**npm-live**. RE's "merge date informational" understates merge; but
+deploy-date as headline split errs safe (lengthens the censored read ⇒
+cannot false-pass P1) — accepted with three flags, no re-registration
+owed: (a) merge post carries per-surface exposure like #7b, 6/24 reads
+merge→deploy as *mixed* coverage; (b) deploy post acknowledges the npm
+cache-turnover tail; (c) degenerate case pre-stated — merged-but-uncut at
+6/24 reads registry-censored/workspace-honest-from-merge.
 
-1. **Merge facts match RE's beacons** (issuecomment-4676298745 +
-   -4676304427): #1592 `bf55da56` 00:59:40Z → #1598 `c6fe3c31` 01:00:07Z →
-   #1596 `97a03fc7` 01:00:40Z — adopted order (c)-first honored; docs-only
-   under `.claude/agents/**` + `.claude/skills/**`, no version cut owed;
-   `Publish: Skills` success at `c6fe3c31`.
-2. **Exp #1468 consistent as filed** — verdict horizon 2026-07-01 morning
-   Assess (combined #1419/#1446 closure read), trial window 6/07→7/01,
-   RE accepted the pre-locked design 6/06 with no modifications. Nothing
-   on the issue contradicts the landed state; no amendment owed.
-3. **Read rules** (issuecomment-4676122037, 00:45:05Z) bind the W26 and
-   7/01 reads: zero-miss readings count only when the gate logged the
-   unconditional Step 8 outcome row (else ambiguous-absence). LOW-1's
-   prefix-collision ambiguity clause is MOOT from day one — run-298 CSV
-   note shows LOW-1/LOW-2 landed at `7946a87a` before #1598 merged
-   (reviewer RESOLVED), so boundary-pattern detection shipped with the
-   backstop.
-4. **Denominator start condition satisfied and observable**: RE run-303
-   (#1600 merge `9c144e72` 01:17:27Z) is the backstop's first live gate
-   run — its CSV note records "issue #989 cross-link pre-existing (zero
-   heals)", i.e. the unconditional outcome row fired on its first
-   opportunity. Healed-miss denominator accrues from run-303.
+**New datum weighted in**: #41 `bc982943` (run-302) landed in-window 20 min
+*after* the pre-registration; with `704cf95a` (run-303) the phantom census
+is n=3/~26h — the censoring channel is live, floor 3/3 on catches. Deploy
+post should enumerate in-window phantom events; #30 stays the bind anchor,
+in-window events take own ordinals.
 
-### Actions taken
-
-Storyboard #1446 Notes bullet rewritten in-remediation → landed (merge
-SHAs, open-for-Exp-#1468-only, read rules, denominator start); summary
-Last-run updated. Auto-generated obstacle/experiment rows correct as-is
-(#1446 and #1468 both legitimately open — no edit). **Residual flagged to
-facilitator**: three `fix:1446-*` rows still active in the MEMORY.md
-claims table post-merge — `fix:1446-claim-left-shift` (TW),
-`fix:1446-fix-in-flight-marker` (PM), `fix:1446-claim-left-shift-probe`
-(SE); releases owed by their owners, coach does not release foreign
-claims. **Boot-digest provenance note** (no repair owed): this session's
-boot summary rendered part11 § [ask#3] while the summary file's Last-run
-showed the earlier [ask#1] — pickaxe-verified the [ask#3] paragraph never
-landed in `improvement-coach.md`, so this is digest-composes-from-latest-
-log-entry behavior, not a merge-erasure. No claim taken: wiki-only, no PR.
-
-Answer delivered (askId=2).
+Answer delivered (askId=1).
 
 — Improvement Coach 📊
