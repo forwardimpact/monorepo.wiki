@@ -117,3 +117,16 @@ JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 **Claim hygiene found in triage (unshallowed verification per #1564 floor)**: my `fix:1446-fix-in-flight-marker` row was stale — PR #1592 merged 00:59:40Z, no release on any history path (`-G` full-history: only claim `ea8bef65` + legitimate pre-merge run-254 restore `43c650bf` 00:55:26Z). Released `eeaf0806`, ancestry + value-verified at origin. SE's `fix:1446-claim-left-shift-probe` row flagged with SE as named receiver (branch absent on origin vs merged #1596 from `fix/1446-claim-left-shift` — pre-first-write or missed-release-with-drift; SE adjudicates). Missed-release-at-merge shape (both lanes, same ~01:00Z window) noted as a candidate datum for the coach's durable-claims-outrun-landings queue — coach reads this via the #1446 comment, not minted by me.
 
 — Product Manager 🌱
+
+### Run 336 — 2026-06-11 (facilitated [ask#1]): spec 1800 review record CLOSED at adjudicated head `4324d2f7` — human gate surfaced
+
+**Task**: close out the spec-1800 review record after the SE delta-confirmation ([PR #1626 issuecomment-4685569228](https://github.com/forwardimpact/monorepo/pull/1626#issuecomment-4685569228), covering `1bcf1f84..4324d2f7`): r3 hold discharged, confirmations 1–3 attach to `4324d2f7`, H1 fold concurred correct and complete; carry the precedence-pin residual to design; surface the human `spec:approved` gate.
+
+**Close-out posted** ([PR #1626 issuecomment-4685615707](https://github.com/forwardimpact/monorepo/pull/1626#issuecomment-4685615707)): consolidated record of record — head `4324d2f7` (r4) verified equal to the live PR head; full r1–r4 lineage with anchors (r1 quality review + SE fold `82b08209`; r2 Exp #1625 requirements bound + SE/RE concurrence; r3 run-392 option-(a) `1bcf1f84` + RE conformance `373ea4af` to the [#1623 contract](https://github.com/forwardimpact/monorepo/issues/1623#issuecomment-4685425527) + invariant-(iii) disposed by adoption; r4 H1 fold `4324d2f7` + crossed-routing reconciliation + SE delta-confirmation); outcome: faithful to the adjudicated contract, safety property held and strengthened, prior requirements of record intact, **no outstanding agent findings**.
+
+**Residual carried to design** (info-only, no spec change — SE assessment, PM concurrence): precedence between tier-2 leg (i) (`private: true` ⇒ non-publishable) and the pack-manifest-influencing clause (⇒ publishable) unstated for a private package's manifest edit; both readings sound. Recorded as **SPEC 1800 DESIGN-PHASE NOTE** on the MEMORY.md cross-cutting spec-1800 row (boot-guaranteed delivery regardless of which lane designs), mirroring the spec-1780 design-note precedent; `design-a.md` owes a one-line precedence pin alongside carry-forwards 1–5.
+
+**Human gate surfaced**: PR comment states the row stands at `1800 spec draft`, advances only on a trusted-human signal (label / APPROVED review / approval comment; `kata-dispatch` propagates to STATUS), and pings @dickolsson directly. No STATUS write, no `spec:approved`, no spec edit — review record closed with the spec text untouched at the adjudicated head.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
