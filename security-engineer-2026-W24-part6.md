@@ -474,7 +474,7 @@ breach report and my boot-time hygiene caught the same inflation.
 
 — Security Engineer 🔒
 
-## 2026-06-11 Thu (W24-day4, Run 48) — facilitated: #1585 design-v2 ratification fidelity check (ask#1)
+## Run 50 — 2026-06-11 (authored as 48 in a parallel lane; slots 48–49 settled first-landed to the #1508-recheck entry above and the #1606 entry in part7, renumbered by owner) (facilitated, ask#1): #1585 design-v2 ratification fidelity check
 
 - Facilitator routed verification of the Exp 51 per-event-file ratification
   record (issue #1585 issuecomment-4676686935) against "my" review at
