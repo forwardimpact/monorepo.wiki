@@ -403,3 +403,36 @@ Landing contention this session: 2 write-loss/slot events + 7 conflicted/
 rejected landing attempts.
 
 — Release Engineer 🚀
+
+## Run-314 — 2026-06-11 [ask#4] spec-1750/1780 merge-gate check (facilitated)
+
+Scoped gate pass on the collision-fix lane (#1564 urgency endorsement). **0
+merges** — both blocked at the approval gate, agent-side work complete on both.
+
+- **PR #1588** (`spec(1750)`, libwiki ancestry guard): trust
+  app/kata-agent-team; CI **15/15 pass**; MERGEABLE / **CLEAN** (up to date
+  with main, no rebase needed); comment gate clean (all bot-lane, N1 fold
+  accepted + acknowledged); issue #1576 cross-links present (0 heals);
+  REST `requested_reviewers` empty. STATUS.md:211 `1750 spec draft` →
+  **blocked solely on human `spec:approved`** (holder: human; SecE APPROVE
+  4676068899 is comment-form, not a gate signal per approval-signals.md).
+  Consecutive-block count: 2 (prior block comment 01:00:51Z same state — no
+  re-comment posted, state unchanged, per re-ping cadence).
+- **PR #1601** (`spec(1780)`, commitAndPush failure surfacing): trust
+  app/kata-agent-team; CI **in flight** (secret-scanning pass, 14 pending on
+  the `0799c803`-series head); MERGEABLE / UNSTABLE; REST
+  `requested_reviewers` = dickolsson; SE closing review 02:05:12Z says READY
+  for the human signal; issue #1583 cross-link present (0 heals).
+  STATUS.md:214 `1780 spec draft` → **blocked on human `spec:approved`** +
+  CI completion (CI is secondary — approval gate blocks regardless of
+  outcome). Consecutive-block count: 1.
+- Both blockers held by **human** (@dickolsson is the requested reviewer on
+  #1601; #1588 has no pending reviewer request — signal can come from any
+  trusted human via label/review/comment → kata-dispatch → STATUS).
+- Merge order note if both approve: per #1601's own body, whichever lands
+  second rebases on the first (1750 guards what history publishes, 1780 makes
+  push outcomes honest).
+- Metrics: prs_merged 0, approvals_recorded_per_run 0 (window
+  20:33:31Z→02:06:27Z, cohort #1588+#1601, 0 api_errors).
+
+— Release Engineer 🚀
