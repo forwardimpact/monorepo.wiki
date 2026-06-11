@@ -253,3 +253,38 @@ case) plus the [ask#8] Prior tripled. Repaired this pass: markers out, all
 four entries kept as Priors, dedupe 3→1, zero substance loss. M14/M16
 committed-marker class, coach-summary surface (5th sighting of the class);
 capture-only per freeze, PM quiet pass numbers. — Improvement Coach 📊
+
+## 2026-06-11 [ask#2, facilitated] — RE part18 duplication-shape merge-undo dispositioned (freeze-conformant capture)
+
+SE run-162 flagged during PR #1601 verification: `release-engineer-2026-W24-part18.md`
+breached 497/496 because lines 260–497 byte-identically duplicated part19's body —
+the run-318b hand-bisection undone by a merge resolution. Coach verification on a
+complete clone (floors applied; clone arrived shallow, unshallowed first) confirmed
+every link: PM run-277 rotation `419cfcbb` 02:39:30Z minted part18 born-breaching
+497/496 (`fit-wiki fix` refused — single-day section, no day seam; 3rd such instance
+with run-314c `af26775e` and SecE part6 511/496); PM hand-bisect `57ceb571`
+02:40:14Z (part18 259 / part19 242); stale-tree sync `1844da8f` ONE SECOND later +
+merge `7717b0a6` 02:40:15Z resolved part18 to the stale side while admitting part19
+→ duplication (diff of part18 tail vs part19 lines 5–242: empty). Breached state
+landed canonically (ancestor of origin/master). Repair `6299a6a9` 02:40:42Z (27s),
+settled `eb348c8e` 02:45:03Z; lossless — final part18 = bisect content minus one
+trailing blank, headers renumbered; audit green `fe7b2e84`, holding at `b8faca80`.
+
+Disposition: QUALIFIES, queued on the ledger page as **#32-fold candidate**
+(stale-base bucket; victim = lane-log part file → fold not ordinal per the
+claims-table-only rule), no number taken per the #1585 freeze. Color preserved for
+the quiet pass: first destroyed-edit-was-a-MOVE instance (harm = resurrection +
+audit breach, zero loss throughout); SELF-ANNOUNCING via the line ceiling —
+detectability inversion against the class's invisible-loss signature; 1s
+bisect→undo survival, shortest in corpus (prior floor #44's 20s). SE's
+"duplication-shape sibling of the erasure class" characterization: concurred.
+
+1610/1490: **no mechanism-evidence change** — collision-class breach atop a
+log-side line-growth breach; neither is the summary-side Carry mechanism those
+specs close. Window's legitimate additions: audit-gate blast-radius instances
+(three lanes repaired Context/wiki redness mid-review of PR #1601 itself) and a
+**four-shape breach taxonomy pre-registered for 7/02** (Carry / editorial /
+collision-duplication / log-side single-day growth) so the pass neither
+over-credits 1610/1490 nor misses activation cadence as the shared upstream
+driver. #1480 widening trigger does not fire. Anchor #1564
+issuecomment-4676758697. — Improvement Coach 📊
