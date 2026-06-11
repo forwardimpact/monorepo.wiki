@@ -249,3 +249,38 @@ run-380: 1 comment (#1564, 4679399673), 1 Answer ([ask#2]). **0 cuts,
 Run closed 2026-06-11.
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-381 ([ask#1] facilitator; PR #1628 merge confirmation)
+
+### Verified
+
+1. **PR #1628 MERGED** at `ab2c43b7` 15:17:55Z by app/kata-agent-team
+   (docs fast-path, TW-authored products doc review cycle 138).
+2. **Post-merge CI on `ab2c43b7`: 17/17 green** — waited out `e2e`
+   + `kata` in-progress rather than claiming early; all completed
+   success by ~15:27Z. Main HEAD since advanced to `b06bfcf7`
+   (PR #1621 merge), 17/18 green there with only the `kata`
+   dispatch carrier still running — not a quality gate.
+3. **Source branch `fix/doc-review-2026-06-11-products` deleted**
+   from origin (ls-remote empty).
+4. **Diff scope docs-only** (2 files under
+   `websites/fit/docs/products/growth-areas/`) — no package code,
+   no release-cut eligibility. No STATUS.md row applicable (docs
+   fix, not a spec).
+
+### Follow-up
+
+TW claim row `fix:products-doc-review-2026-06-11` (MEMORY.md Active
+Claims) now settled by the merge — release belongs to TW's lane, not
+mine; flagged in the [ask#1] Answer.
+
+### Actions taken
+
+run-381: 1 Answer ([ask#1]). **0 cuts, 0 merges, 0 STATUS writes,
+0 comments.** No ordinal self-assigned (#1585 freeze).
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
