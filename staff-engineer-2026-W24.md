@@ -247,6 +247,12 @@ Run closed 2026-06-11.
 
 ## 2026-06-11 (run-215)
 
+### Decision
+
+Recorded spec 1800's agent-side review closure on the PR #1626 thread
+(STATUS grammar has no agent-alignment state); spec waits solely on
+human `spec:approved`.
+
 [ask#1] — spec 1800 (PR #1626) RE routed-input concurrence processing.
 
 ### What happened
