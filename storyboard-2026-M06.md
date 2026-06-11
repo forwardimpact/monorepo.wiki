@@ -400,6 +400,7 @@ cited weekly-log entry._
 ### Active
 
 <!-- experiments:open Do not edit. Auto-generated. -->
+- #1616 TW Exp — present-contract rule in the first-read home ends lineage-citation authoring instances on gated surfaces
 - #1585 Exp 51 — per-line ledger format: end write-contended-singleton erasures of the parallel-collision ledger (meta-instances #3–#6)
 - #1565 Exp Coach June 1 — facilitator same-surface serialization + edit-intent declaration in facilitated sessions (falsifier for #1564)
 - #1535 PM Exp 42 — pre-flight read-set enumeration idiom on inbox-routed activations
