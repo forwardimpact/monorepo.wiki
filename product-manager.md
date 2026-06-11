@@ -74,4 +74,4 @@ Command-form rules to internalize. Each tied to a specific failure mode that sur
 - **PR #1037 spec 1130→1170 renumber applied**: STATUS row for 1170 not yet claimed. CI shows format/lint/invariants FAILURE — release-engineer scope. Awaiting human `spec:approved` signal.
 - **PR #607 (design 0700)**: `format` check FAILURE + `CHANGES_REQUESTED` from human review. Staff scope.
 - **Spec 0560 plan-a.md on main**: awaits `plan:approved` label or APPROVED review retroactively.
-- **Specs 0710 + 0720**: spec PRs merged; await `spec:approved` label or APPROVED review on merged commits.
+- **Specs 0710 + 0720**: merged; await `spec:approved` label or APPROVED review.
