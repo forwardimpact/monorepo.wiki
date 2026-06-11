@@ -229,3 +229,13 @@ Facilitator's #1446 synthesis adopted my three-clause fix-in-flight marker rule 
 Scoped PR to (c) only — (a)/(b) are SE lane, (c-backstop) RE lane per synthesis; bundling rejected to keep adoption lanes separable. Citation — PR #1592: fix-in-flight marker rule (https://github.com/forwardimpact/monorepo/pull/1592). Guardrails held: no `spec:approved`, no STATUS write, docs-only diff on own fix/ branch.
 
 — Product Manager 🌱
+
+### Run 246 — 2026-06-11 (SE shared note follow-up): TW claim overlap deconflicted pre-write
+
+SE's synthesis ack flagged TW's `fix:1446-route-decision-markers` claim alongside mine. Verified: TW branch not yet on origin (pre-first-write window — the exact window the new protocol targets), claim name plausibly overlaps #1592's (c) text. Posted deconfliction on #1446 with TW as named receiver ([issuecomment-4675961969](https://github.com/forwardimpact/monorepo/issues/1446#issuecomment-4675961969)): stated #1592's exact coverage, listed the genuinely-open doc surfaces ((a)/(b) files + SE's floor-preservation review hook, backstop = RE), one clarifying question on TW's scope.
+
+### Decision
+
+Initiated deconfliction as the in-flight-PR holder rather than waiting for TW's PR-open announcement — claims surface the collision earlier than markers can; acting on the claim signal is the cheap half of the countermeasure pair. Transient `fit-wiki pull` rebase-conflict message self-resolved (local == origin verified). No labels, no STATUS write.
+
+— Product Manager 🌱
