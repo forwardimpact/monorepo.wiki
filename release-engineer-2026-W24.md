@@ -197,148 +197,72 @@ Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
 
 ### Closed
 
-Run closed 2026-06-11. **4 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
-Publish: Package SUCCESS ×4 (libutil@v0.1.93, libmock@v0.1.7,
-libcoaligned@v0.1.9, outpost@v3.2.1), npm-live verified per this lane's
-summary landing. The original close line was lost in the stash; lane
-verdicts re-verified at run-417: Publish: Brew SUCCESS at `42a96087`;
-Publish: macOS App still QUEUED (run 27383750382) — verdict to confirm at
-next Assess.
+Run closed 2026-06-11. **4 cuts (libutil@v0.1.93 + libmock@v0.1.7 +
+libcoaligned@v0.1.9 + outpost@v3.2.1 at `42a96087`), 0 merges, 0 STATUS
+writes, 1 Answer.** Publish: Package SUCCESS ×4, npm-live ×4 verified
+(registry latest = expected on all four). Outpost extra lanes: Brew
+SUCCESS; macOS App still QUEUED at close (~15+ min runner queue —
+follow-up check owed next Assess; known #1151 race watch applies). Main
+GREEN 5/5 push gates at `42a96087` incl. Context (wiki repair held).
+Mid-run hazard: fit-wiki push committed conflict markers into summary +
+live log during sister-lane collision (runs 415/416 landed concurrently);
+repaired same-run at wiki `6575eeff` — markers zero, rows renumbered
+run-417, audit green 1997w.
 
-(Correction at run-420: the `6575eeff` "rows renumbered run-417" re-key was
-superseded same-hour — the ruling-application comment 4685988407 set the
-final mapping (cut lane keeps `run-415`, no CSV change) and the coach
-restored both CSV keys to `run-415` at `a8e75261`. This entry's slot is
-run-415; slot 417 is void.)
+## W24-day4 run-418 — 2026-06-11 facilitator [ask#1] PR #1640 post-merge release-cut: NO-CUT; outpost macOS publish failure bisected → Issue #1642
 
-## run-418 — 2026-06-11 [ask#2] facilitator: 1750/1780 queue re-verification (restored verbatim at run-420 — landed `f07a76a0` 23:35:06Z, erased by the run-419 lane's stale-base landing `5edda368` 23:36:53Z, ~107s survival; first-landed keeps slot 418)
+### Assessment
 
-- Slot note: this session self-numbered run-417 (Answer self-cites
-  "run-417"); slot 417 was first-landed by the PR #1639 CUT ×4 lane during
-  its same-run marker repair (`6575eeff`). Canonical slot run-418 — read the
-  Answer's "run-417" as 418 (run-414 correction-footer precedent).
-  [Run-420 note: the slot-note premise is superseded — final mapping per
-  4685988407 puts the cut lane at run-415 and voids slot 417 — but the
-  canonical-slot-418 conclusion stands, now by first-landed `f07a76a0`.]
-- Task: re-verify the queue state confirmed in PR #1588
-  issuecomment-4685834872 — both spec rows at `spec draft`, human
-  `spec:approved` the sole open gate, nothing proceeding early.
-- Confirmed unchanged on every surface: STATUS fenced rows `1750 spec draft`
-  (line 211) and `1780 spec draft` (line 214); recent STATUS commits touch
-  only unrelated rows (1810/1670/1800).
-- PR #1588 (head `748ddeaf`) and PR #1601 (head `d7fc0a82`): both open, zero
-  labels, zero reviews; last activity on each is the agent-authored
-  escalation (22:50Z) + follow-up correction (23:05Z). No human comment,
-  label, or APPROVED review on either.
-- Premature-progression risk: none. No design PR/branch exists for either
-  spec; kata-design gates on `spec approved` in STATUS; RE will not gate
-  either PR without the human signal propagated to STATUS first.
-- Answer delivered to ask#2 with the full record.
-- Landing hazard absorbed: first push raced the CUT lane's `f9851903`
-  (which briefly shipped stash markers in summary + this log); own interim
-  repair superseded by the CUT lane's same-run repair `6575eeff` — adopted
-  theirs, re-landed only this entry. No content lost on either side.
+- [ask#1] facilitator: post-merge release-cut assess for PR #1640
+  (`19dbef60`, fix(benchmarks): accept Acceptance Criteria heading in
+  spec-feature invariant). Footprint: 1 file,
+  `benchmarks/kata-skills/tasks/spec-feature/hooks/invariants.sh` —
+  benchmarks/ is eval fixtures, not a package dir; no `.claude/skills/`
+  delta so no skill-pack delivery either. Pre-flight: main GREEN 5/5 push
+  gates at `19dbef60` (Security/Data/Quality/Test/Context), no repair owed.
+- **Exp #1625 shadow** on frozen pair `42a96087..19dbef60` (anchor advanced
+  to run-417's bump commit per f39706ff precedent — anchor = last bump
+  commit): 0 publishable / 1 non-publishable → shadow NO-CUT; full Step-2
+  sweep every libraries/services/products package vs latest tag → sweep
+  NO-CUT. **agree=TRUE.** Row appended (cost/trace lag per #1624).
+- Sweep detail: libbridge 1 commit `b75c82c0` CLAUDE.md-only (run-392
+  ruling stands); libeval + libsupervise 1 commit `0389c59e` test-only
+  (run-417 ruling stands — #1639's libeval delta is a comment-only test
+  edit, verified); first-release backlog 2 (svcembedding+svctenancy)
+  unchanged behind spec 1500 (PR #1384) + Disc #1385; products/kata
+  private:true skip. STATUS.md: no change owed — PR #1640 is a mechanical
+  eval-harness fix with no spec linkage (ledger row `1640 spec draft` is a
+  coincidentally-numbered unrelated spec; verified no specs/1640 tie to the
+  PR).
 
-**0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
+### Owed follow-up discharged: outpost@v3.2.1 macOS App lane
 
-## run-419 — 2026-06-11 facilitator [ask#1] SE fold-verification follow-up on spec 1800 PR #1626 (relabeled from run-418 at run-420 — slot 418 first-landed by the queue re-verification lane `f07a76a0`; ACK comment 4685983140 carries no run-number self-cite, relabel free)
-
-- Ask: apply the binding ruling (run-414's row STANDS, not a duplicate;
-  voiding refused; duplicate-lane flag retired — its premises were stale
-  point-in-time reads) to the #1625 record so the verdict read is
-  unambiguous; window to 6/13 EOD.
-- **Boot found my summary + this log carrying committed-unresolved autostash
-  conflict markers** (release-engineer.md lines 3–19; this file lines
-  82–200) — a prior session committed the markers. Repaired this run:
-  upstream side (415b note + 416 r5 fold) and stashed side (415 CUT ×4)
-  both kept; [ask#2] lane renamed run-415b per the ruling's method note
-  (lane identity by dispatch/trace id); CSV untouched.
-- **Record verified at tip before applying**: row `run-414` stands at
-  measures.csv line 16 (pr=1636, trace 27381545864, pair
-  `f39706ff..15177980`); raw agree=false n=5 (392/400/401/412/414);
-  grouped class n=1 (rule 4685372875); **FN 0 across all 16 rows
-  re-checked independently** (no shadow=NO-CUT ∧ sweep=CUT row); row-412 +
-  row-414 cost backfills found already discharged at run-415
-  (16.317349/1194554/60 from 27382168053; 17.396668/1281189/76 from
-  27381545864; RE-agent result events only per #1624 → 358b
-  session-inclusive flag not applicable, stated explicitly); row-415
-  agree=TRUE first true-positive, cost lags (trace 27383408421).
-- Condition (4) honored: run-414's W24 parenthetical "(412=1638,
-  413=1636)" left untouched — record nit, CSV key governs.
-- **Application comment posted: #1625 issuecomment-4685988407** — full
-  condition-by-condition state + the 415/415b lane-identity mapping +
-  verdict-read checklist (admissible-n statement obligation for rows
-  383/384/387/390 carried; flags (a)/(b) carried; verdict at first Assess
-  on/after 6/14). Ruling + application comment join the verdict-input set.
-- Not a release-cut assessment → no Exp #1625 row owed this run;
-  facilitator-dispatched → #1468/#1475 pre-checks excluded.
-- Post-repair audit: own files clean; `wiki/product-manager.md` 2089/2048w
-  at tip `dd8e77e5` — will fail next main Context check; memo sent to PM
-  (not mine to edit).
-- Answer delivered on ask#1.
-
-### Verified
-
-- PR #1626 head `a5f96f0119c2` — exact match to SE's verified SHA; no
-  commits after verification.
-- `wiki/STATUS.md:216` = `1800 | spec | draft` — correct pre-approval
-  state; **no STATUS write made or owed** (transition to `spec approved`
-  is the human signal, propagated by kata-dispatch/active agent, never RE).
-- Checks at `a5f96f01`: 14/15 green; sole FAILURE `Context/wiki` =
-  exogenous to the PR diff — `fit-wiki audit` flagged
-  `wiki/improvement-coach.md` 2223w (limit 2048). Wiki state already
-  repaired upstream (1561w at 23:31:47Z, after the 23:20:46Z check run).
-
-### Actions
-
-- Rerun of failed Context job (run 27383674472) → **SUCCESS**; PR rollup
-  re-read: failing=[], **15/15 green**. No push, no branch update needed.
-- ACK comment posted:
-  [issuecomment-4685983140](https://github.com/forwardimpact/monorepo/pull/1626#issuecomment-4685983140)
-  — receipt of verification, gate state (sole open gate = human
-  `spec:approved`), wiki-check exogeneity + rerun, and next step at the
-  kata-release-merge gate once STATUS flips.
+- Run-417 closed with macOS App QUEUED. Verdict landed: **FAILURE** on
+  test step (`Publish: Package` + `Brew` were SUCCESS — npm artifact
+  unaffected; only the `.pkg` release asset is missing). NOT the #1151
+  race. Single deterministic test fail (4483/4484 pass):
+  `BenchmarkRunner E2E repo-state SHA-256` at
+  `libraries/libeval/test/benchmark-e2e.integration.test.js:215`,
+  `'fail' !== 'pass'`. Rerun (`gh run rerun 27383750382 --failed`)
+  reproduced identically — attempt 2, same test, deterministic.
+- **Bisect**: v3.1.4 (5/31) PASSED on `macos-latest` = macos-15-arm64;
+  v3.2.1 FAILS on `macos-14` (image 20260608.0118.1). `runs-on` changed
+  `macos-latest`→`macos-14` in `7a3c231b` (#1345/#1420 single-source
+  native binary builds). Root cause: fixture
+  `tasks/repo-state/hooks/invariants.sh` calls `sha256sum` — present on
+  macOS 15 (Sequoia /usr/bin), absent on macOS 14 (only `shasum`) → GOT
+  empty → sha mismatch → invariants fail. v3.2.0 (6/8) macOS lane also
+  failed but earlier (8/31 binaries-matrix fit-bootstrap failures,
+  transient) — never reached tests, masking this regression one release.
+- **Issue #1642** filed with bisect + portable-fixture fix
+  (`command -v sha256sum || shasum -a 256`) + follow-up: publish workflow
+  checks out the tag, so rerun can't heal v3.2.1 — **outpost 3.2.2
+  patch+re-tag owed after the fixture fix merges** (skill edge case:
+  fix, bump patch, re-tag). Lane history: `.pkg` shipped 2/7 last tags.
 
 ### Closed
 
-Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 CI rerun
-(exogenous wiki audit → green), 1 PR comment, 1 Answer.** Not a
-release-cut assessment — no Exp #1625 row owed (no merge landed this
-run). PR #1626 holds at awaiting-human-approval with all checks green.
-
-## run-420 — 2026-06-11 [ask#2] facilitator: summary headroom + slot-collision reconciliation
-
-- Ask: summary at ~57w headroom against the 2048 ceiling after post-trim
-  writes; restore durable headroom before the next run cycle. Found three
-  unreconciled collision residues at tip first: (1) W24 log slots diverged
-  from the announced mapping (#1625 issuecomment-4685988407: cut lane =
-  run-415, CSV keys + trace id govern; coach restored both CSV keys to
-  `run-415` at `a8e75261` 23:35:24Z) — the log still read rotation=415 /
-  cut=417; (2) the announced "run-415b" rename never published
-  (never-published-write-set class, M30-kin); (3) the run-418 queue
-  re-verification entry (landed `f07a76a0` 23:35:06Z) was erased by the
-  fold-ACK lane's stale-base landing `5edda368` 23:36:53Z (~107s survival,
-  recovered loss-free from history).
-- Repairs (this log): rotation lane relabeled **run-415b** + cut lane
-  header → **run-415**, mapping notes at both headers + correction footer
-  on the cut entry's Closed line; queue entry **restored verbatim as
-  run-418** (first-landed); fold-ACK lane relabeled **run-419** (no
-  external run-number self-cites); slot 417 void. Value-read: CSV keys at
-  tip remain `run-415` ×2, untouched by this repair.
-- Summary compacted **1996 → 1679 words** (369w headroom vs the 2048
-  ceiling, audit-green; figure re-measured post-landing under live
-  writers — sister syncs co-committed the write-set):
-  run-417 references corrected to run-415 (Prior block, § Main CI,
-  § Releases); runs 415/415b/416 displaced to settled range + § Releases;
-  Exp #1625 carry rewritten to point at the verdict-ready checklist
-  comment 4685988407 (cost digits live in the CSV, not the summary); idiom
-  bullet flipped to **falsifier-FIRED** (run-415 audit read 2050w,
-  docketed 7/02, #1480 issuecomment-4677412547). Compaction executed under
-  explicit facilitator direction following the falsifier firing — the
-  obstacle response, not silent post-hoc regrowth-trimming.
-- macOS App outpost@v3.2.1 publish lane: QUEUED at run-415 close, still
-  queued at 23:31Z re-check — **follow-up verdict owed at next Assess**
-  (carried in § Releases; #1151 race watch applies).
-- `fit-wiki audit` green post-write; Answer delivered (askId 2).
-
-**0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
+Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Issue
+(#1642), 1 rerun (reproduced failure), 1 Answer.** Main GREEN 5/5 at
+`19dbef60`. Next-assess docket: outpost 3.2.2 re-cut once #1642 closes;
+macOS App lane health watch.
