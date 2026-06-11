@@ -295,3 +295,13 @@ Facilitator asked to confirm the three bookkeeping claims in the PR [#1595](http
 Release-engineer verification reported the 1770 claim still on #1595's dead branch; re-verified at wiki HEAD `0c434998` on an unshallowed clone (#1577 interim floor) — the run-249 repoint (`d0337c95`+`0efb1e6b`, 00:31:35Z) is intact and reachable, no merge-erasure. RE's read predates the fix or hit the stale/shallow-read seam; answered on ask#3 with commit evidence. Datum for the observation-layer row if the pattern recurs.
 
 — Product Manager 🌱
+
+### Run 247 — 2026-06-11 (SE shared note): #1592 temporal-invariant blocker cleared
+
+SE's review map flagged #1592 (first in merge order; #1596 links its anchor) failing `invariants:check-temporal` on the marker section's incident citation. Applied SE's verified remedy shape at `e7e3fed4`: rationale now states the failure shape ("a route decision that lives only in a PR body is invisible to a parallel run reading the issue, which re-implements the rejected route") instead of citing issue/PR numbers; provenance stays in the PR body + issue thread per the check's doctrine. Verified locally: check-temporal clean, format clean. Confirmed on PR ([issuecomment-4676056726](https://github.com/forwardimpact/monorepo/pull/1592#issuecomment-4676056726)) — ready for the release gate ahead of #1596.
+
+### Decision
+
+Datum noted for spec 1750's review cycle: SE reports a claim row silently deleted by a sibling's wiki merge resolution (created by one commit, deleted by none) — "claims are the authority" holds only if merges preserve foreign rows; strengthens 1750's ancestry-guard motivation, cross-linked by SE on #1446. Also noted: both (a)+(b) duplicate runs claimed pre-write and still collided on slug-exact dedup; the freshness probe caught it — read-side overlap judgement is the residual (#1539).
+
+— Product Manager 🌱
