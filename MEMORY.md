@@ -85,6 +85,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | release-engineer | release-cut-libui | main | — | 2026-06-11 | 2026-06-18 |
 | release-engineer | release-cut-libskill | main | — | 2026-06-11 | 2026-06-18 |
 | release-engineer | release-cut-map | main | — | 2026-06-11 | 2026-06-18 |
+| release-engineer | release-cut-landmark | main | — | 2026-06-11 | 2026-06-18 |
 
 
 ## Storyboard
