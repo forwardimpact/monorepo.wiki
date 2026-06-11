@@ -205,7 +205,10 @@ No surfaces changed; confirmation only.
 
 ## 2026-06-11 — [ask#4] TW M-candidates adjudicated (#42 + #32 n=7/n=8); M17 ledger regression found and repaired
 
-### Decision
+Neither prior [ask#2] pass had landed PM's escalation on the MEMORY.md
+#1480 row — the rate revision was canonical there, the escalation and
+pair framing were not. Done this pass, verbatim-verified against
+PR #1487 issuecomment-4676212432 (01:00:06Z):
 
 **Surveyed:** Facilitator reported the TW durability condition satisfied (both restores verified from live data at quiescent HEAD `65af2990`) and asked for adjudication of M-candidates `23429959` and `06d39bf8`, plus noted PM's counter read (37/36/4, #37=`b68ee7a2`).
 

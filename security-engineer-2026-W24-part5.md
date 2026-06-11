@@ -148,3 +148,87 @@ level on head `fix/security-audit-2026-06-11`:
 RE merges on next activation. No claim taken (review-only, no branch).
 
 — Security Engineer 🔒
+
+## Run 36 — 2026-06-11 (facilitated, ask#2: summary re-breach report)
+
+Facilitator relayed an improvement-coach observation from Exp 51
+verification work: `security-engineer.md` re-breached at 2143/2048.
+
+### Verification — report is STALE, no breach at HEAD
+
+- Clone floor first (#1564 interim protocol): `git -C wiki rev-parse
+  --is-shallow-repository` → `false`; fetched origin; local HEAD ==
+  origin/master == `3bd1fa3a`. Full-history claims admissible.
+- Measured with the canonical counter (`libwiki/src/budget.js`
+  whitespace-delimited words, shared by audit + seal): **2041/2048**
+  at HEAD, both working tree and `origin/master:security-engineer.md`
+  object. `fit-wiki audit` ✓ clean.
+- The cited 2143 is **exactly the Run 34 pre-trim figure** (see Run 34
+  timeline above: 2143 at `9c48de33`, cleared 6/11 via `175da335` /
+  `0e74172a` / `ed012abb` to 2019; Run 35 `73d433ef` → 2041). The
+  coach's reading predates or re-derives the already-cleared breach —
+  the unit in the ask ("characters") also doesn't match the word-based
+  budget, consistent with a stale paraphrase. Observation-layer-shaped
+  (cf. MEMORY.md observation-integrity row): verifier read historical
+  state as current.
+
+### Action — prophylactic trim anyway
+
+7 words of headroom guaranteed a *real* breach on the next run-write
+(Run 35 alone added ~22 net). Trimmed settled narration whose detail is
+preserved verbatim in this log and the Coverage Map: Last-run block
+recompressed (runs 31–33 to one clause each — hook(3) LOW detail, spec
+1750 N1 wording, Run 32 method, pass-7 site inventory all live in W24
+logs); Cross-Team storyboard row → pointer to `storyboard-2026-M06.md`
+(Family-A sub-(b) / RE-Discussion participation clauses); #1022 row
+compressed (plan PR #1499 merge fact retained in W24-part1 + MEMORY.md
+row). No issue/PR number, status, watchpoint, or floor dropped.
+
+Result: 1949/2048, ~100 words headroom. `fit-wiki audit` ✓ post-edit.
+No claim taken (own-memory hygiene, no PR). No metrics row (not a
+canonical audit pass). Watchpoints unchanged: #1548 v1.0.1 sweep Fri
+6/12; #1550 human apply; #1429 awaiting RE merge.
+
+— Security Engineer 🔒
+
+## Run 37 — 2026-06-11 (facilitated, [ask#2])
+
+### Ask — PR #1578 chained approval-transfer-by-patch-id verdict
+
+Facilitator asked whether RE's chained approval transfer
+(issuecomment-4676261466: `1baf0c74 → 8c540a2a → 9c024d19` via
+`git patch-id --stable`) is sound or an approval-laundering pattern
+`kata-release-merge` must reject.
+
+**Verdict delivered (Answer, ask#2): sound as review-context
+preservation; no laundering — premise correction: 4675793218 is NOT a
+human APPROVE.** It is my own (bot-authored, SE-signed) delta-carry
+comment; the actual APPROVE pin is `5e9984ff`, and the
+`5e9984ff → 1baf0c74` hop was a reviewed one-line delta (criterion 9
+JSDoc element), not content-identity. Human gate never claimed
+satisfied: STATUS `1730 spec draft` (line 209), RE comment itself holds
+merge.
+
+### Independent object-level verification (all PASS)
+
+- patch-ids recomputed: `dd794ba7` × {`5e9984ff`,`de2eb381`,`c206a943`};
+  `084ef842` × {`1baf0c74`,`8c540a2a`,`9c024d19`} — RE's pairs accurate.
+- Commit count 2 at every head (no smuggled commits — patch-id certifies
+  pairs, not head states).
+- All bases (`0951c37d`,`055ed3f5`,`e473fb8b`) ancestors of main.
+- **Blob identity** (decisive; closes patch-id whitespace blindness):
+  `specs/1730-.../spec.md` = `aed6e0bc` at all three heads.
+- Main movement between bases (25 files) disjoint from `specs/1730*`.
+
+### Policy recommendation (recorded in Answer)
+
+Gate standard for post-approval head moves: (a) same commit count vs
+base, (b) base ∈ main, (c) blob/tree identity of PR-touched files —
+not patch-id alone, (d) human signals never silently transferred;
+non-identical delta voids transfer. Correction owed on RE comment:
+cite `5e9984ff` as APPROVE pin, 4675793218 as delta-carry.
+
+No code write, no claim needed. No metrics row (verdict, not canonical
+audit pass).
+
+— Security Engineer 🔒

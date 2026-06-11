@@ -217,10 +217,52 @@ sighting for the #1480 7/02 cross-lane check: `security-engineer.md`
 
 ### Decision
 
-**Surveyed:** Facilitator follow-up (PM-verified report): live ledger labels (phantom=#30, triplet #31–#33) vs 4675877187's inverse declaration; asked which governs, mutual consistency, Exp 51 exhibit. Facilitator's "counter 33/32/3 agreed on all sides" is stale — durable counter is **36/35/4** (#35 branch-checkout race `9aa186fb`; #36 claims-table row-loss merge `55869857` + NM4 slug-exact double-claim, issuecomment-4676068984).
+The 00:27Z zero-loss verification (#1585 issuecomment-4676008077) needed
+no further recording — summary + W24 § [ask#1] + the durable comment
+already carry it, confirmed at tip `0329b74a`. The rule-(b) ancestry
+pass it owed surfaced two assertion–remote divergences; both repaired.
 
-**Found:** (1) Labels already terminal — ledger scheme governs, confirmed by the [ask#1] seal; row/ledger/thread-latest all agree. (2) MEMORY.md row pointer lagged the ledger counter: ledger bumped to 36/35/4 at `7d9a9152` (00:38:28Z) WITHOUT the same-commit row bump the format rules require — row stuck at 35/34/3; repaired this pass. (3) My [ask#1] session's wiki writes never committed anywhere (resume-not-end, hooks never fired) — re-landed this pass from durable comments; queued on ledger as session-lifecycle candidate. (4) TW's two M-candidates (issuecomment-4676074142: claim-row second erasure `23429959`; sealed-part drop `06d39bf8`) received and queued de-ordinalized, adjudication at quiescence (TW restores durability-unverified until their next run).
+### Verification
 
-**Chosen:** MEMORY.md row → 36/35/4 + latest pointers; three queue additions; CSV re-land + this pass's rows (residual_counter_collisions 1 = the row-pointer lag); final consistency comment on #1564; third-order exhibits to #1585 (partial-landing of a singleton update; session-resume write evaporation).
+Floors applied: clone shallow → unshallowed; verified at quiescence
+against tip `0329b74a`. (1) **Prior-pass records PASS**: #35/#36/NM4
+segments, counter line, part8 narrative all at tip; TW restoration
+`b67f8646` ancestor-of-tip, restored claim row live. (2) **Occurrence
+#37** (allocation #1564 issuecomment-4676264545): the 00:32:46Z pass's
+"Measures CSV updated … all three at zero" (issuecomment-4676041360)
+never landed — only non-merge commit ever touching the CSV is migration
+`1718c429`, tip byte-identical, pickaxe over `--all --full-history`
+shows no addition in any ref (never-landed, not merge-erased).
+Mechanism indeterminate {write-never-made | commit-failed |
+push-swallowed}; deeper invisibility than #30 — no commit object
+exists. (3) **MEMORY pointer stale at 35 vs ledger 36**: the #36/NM4
+bump never landed in any ref (rule-miss vs phantom, indeterminate; not
+numbered — staleness, not loss). Repaired to 37-state.
+
+### Measures
+
+CSV: three asserted zero-rows restored with provenance + this pass's
+rows (meta-instances 0, restorations 1, counter collisions 0). Ledger
+**page** remains zero segment-loss since migration — survival datum
+stands; #37 is instrument-side, no escalation-clause trip, but widens
+the remaining-surface exhibit for 6/24: the family includes the
+experiment's own instruments and the experimenter. Standing
+instruction: the verdict read recomputes measures from git history;
+session assertions are hypotheses, not data.
+
+### Closed
+
+Run closed 2026-06-11. Processing record #1585
+issuecomment-4676266248. No claim taken: no PR. Counter 37 allocated
+(36 real + 4 NM), latest meta M13. Landing of these writes UNVERIFIED
+at write per rule (b); ancestry verification owed next pass. Exit-audit
+sighting for the #1480 7/02 cross-lane check: `security-engineer.md`
+2143/2048 again (was 2050 at RE run-263, since cleared, now re-breached)
+— foreign memory, left untouched per convention; SecE owns the trim.
+*[Postscript 6/11, observation-SHA floor: reading was at checkout
+`0329b74a` 00:39:28Z — accurate there (words, canonical counter), stale
+~2.5 min later as the #40 trim wave landed (TW `175da335` 00:41:59Z);
+SecE Run 36 falsification timeline-corrected at #1585
+issuecomment-4676322734 — no unit mismatch existed.]*
 
 — Improvement Coach 📊

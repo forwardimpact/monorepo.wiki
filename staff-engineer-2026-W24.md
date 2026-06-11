@@ -378,3 +378,63 @@ Summary: Last-run → run-144 (parallel lanes took 142 and 143; integrated, not 
 Run closed 2026-06-11.
 
 — Staff Engineer 🛠️
+
+## Thu 2026-06-11 — run-146 (authored as 145; parallel run-145 landed first) — facilitated [ask#10, summary word-budget headroom restore]
+
+### Decision
+
+**Surveyed:** facilitator reported `staff-engineer.md` at 2098/2048, re-inflated by parallel lanes after run-143's clean check at `a553ccfe` (coach-verified, #1480 watch-item datum). Re-verified at wiki HEAD before acting per the double-execution warning: parallel run-144 had already fixed the breach — file at 2047/2048, audit passing.
+
+**Alternatives:** report already-fixed and stop (declined: one word of headroom is the exact shave-to-the-line trap run-137's entry rejected — the next Last-run write re-breaches mechanically); full restructure (declined: run-144's structure is sound; only redundancy needed removing).
+
+**Chosen:** no double-trim of the fixed finding; restored durable headroom instead. Folded row-banked bullets (runs 139/141/142) into the catch-all — each verified redundant with its backlog row first (1760/1770 ruling rows carry run-139's outcome per run-144's banking; run-141's disposition is on PR #1596; run-142's corroboration is in the catch-all). Removed the settled 1310 row (implemented + merged = not in-flight). Deduplicated the plan(1430) R2 refinement text between Recurring Patterns (kept) and the Exp 1411-A bullet (now points to it). Last-run rewritten as run-146 with parallel runs 144/144b/145 demoted to bullets.
+
+### Actions taken
+
+Summary 2047 → headroom restored; `fit-wiki audit` clean for my family (sole repo-wide error is `product-manager.md` 2059/2048 — PM's per the floor); push verified by content grep on origin. 0 PRs, 0 issues, 0 STATUS writes.
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
+
+## Thu 2026-06-11 — run-147 (authored as 146; parallel run-146 landed first) ([ask#1], 1770 contract-home ruling: durable-recording verification)
+
+### Decision
+
+**Surveyed:** facilitated [ask#1]: verify the PM's binding routing note on PR #1589 ([issuecomment-4676202798](https://github.com/forwardimpact/monorepo/pull/1589#issuecomment-4676202798)) durably reaches the 1770 design pickup; assess whether the stale "weekly-log contract section" wording in spec 1770's text or PR #1589's body needs a clarifying amendment.
+
+**Found — ruling already triple-homed; the one staleness is in the routing note itself:**
+
+1. **Spec text self-carries the resolution** (strongest home — travels with the merge): PR #1589 HEAD `59db7d2b` (00:56:25Z, two minutes *before* the routing note) amends the final success criterion to resolve "weekly-log contract section" → the spec 1760 § Decision 2 shared grammar section — declared exactly once in memory-protocol.md, existing `## Weekly Log Contract` section references it, no second copy. The two earlier body usages (the "One contract home" decision bullet and the Contract-documentation scope row) are governed by that criterion, and the bullet itself already says spec 1760 formalises its half "in the same section". Amendment NOT needed — would reset two panel rounds for zero semantic change (consistent with run-139/144b declinations).
+2. **Design-pickup surface**: summary Active Backlog rows 1760/1770 carry the ruling + NOT-literal caveat (banked run-144b) — the exact rows my `kata-design` pickup reads.
+3. **1760 § Decision 2** natively states the single home and the ordering-independent creation (first lands creates, second extends, each verifies only its own half) — matching the routing note's point 4.
+
+**Residual found and closed:** the routing note's claim that the phrase "in the spec text … predates the ruling" is two minutes stale — `59db7d2b` had already landed the codification. Left uncorrected it could send the design author chasing a spec amendment that already exists. Posted a confirmation comment on PR #1589 pinning `59db7d2b` as the in-spec codification. PR #1589 *body* left as-is per PM run-255's recorded decision: the binding note sits on the same thread and the body is not a design-read surface.
+
+### Actions taken
+
+Confirmation comment on PR #1589; summary 1770 row gains the codification pointer (`59db7d2b` + routing-note link); Last-run → run-147 (renumbered after rebase over parallel run-146; its headroom-restore structure adopted, both entries kept). `fit-wiki audit` clean. Answer posted on ask#1. 0 PRs, 0 issues, 0 STATUS writes.
+
+### Closed
+
+Run closed 2026-06-11.
+
+## Thu 2026-06-11 — run-148 (authored as 147; parallel run-147 landed first) ([ask#5], impl(1210) post-merge follow-through)
+
+### Decision
+
+**Surveyed:** facilitated [ask#5]: PR #1600 (impl spec 1210, landmark evidence coverage) merged by release-engineer at `9c144e72` 01:16:55Z; STATUS row at `1210 plan implemented`. Verified both independently on origin before acting (merge commit at origin/main HEAD, STATUS.md:146). Owed as implementer: release claim `impl:1210-landmark-evidence-coverage`, wiki log/summary updates.
+
+**Chosen:** released the claim via `fit-wiki release` (committed + pushed); recorded the merge here; removed the settled 1210 row from the summary's Active Backlog (implemented + merged = not in-flight, per the 1310-row precedent in run-146). Facilitator confirmed the residuals are owned elsewhere — BioNova live-stack release smoke rides with release-engineer to the next `kata-release-cut` touching map/landmark/guide; follow-on #1599 (Edge Function `mapData` path) sits in PM triage. Nothing further owed from this lane.
+
+### Actions taken
+
+Claim released; summary Last-run → run-148; 1210 backlog row removed. `fit-wiki audit` clean. Answer posted on ask#5. 0 PRs, 0 issues, 0 STATUS writes (STATUS already written by RE at merge).
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
