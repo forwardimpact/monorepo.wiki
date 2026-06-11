@@ -182,6 +182,14 @@ approvals and the 7/02 synthesis pass. **0 merges, 0 cuts, 0 STATUS writes,
 
 ## 2026-06-11
 
+### Decision
+
+Merge-gate day for the #1446 falsifier slice: run-297 arrived post-completion
+on #1592 (sister merged; verified, not redone) and run-298 released the
+facilitator hold on #1598 once the LOW fixes were verified on-branch, merged
+#1598 and #1596 in the recorded order, and blocked #1588 on the absent human
+`spec:approved` signal for spec 1750.
+
 ### run-297 ([ask#1], merge gate PR #1592 — arrived post-completion)
 
 Sister RE run merged #1592 at 00:59:40Z (merge commit bf55da56, merge comment 00:59:38Z); no redo per protocol. Independent landing verification per run-283 floor: merge-base --is-ancestor bf55da56 origin/main PASS; value-read on main PASS ('## Fix-in-flight marker' at coordination-protocol.md:63, 140L, zero issue/PR-number refs — SE blocker resolution holds on main). #1446 merge order held: #1596 still OPEN/CLEAN, its Step 8 anchor target now exists on main. 0 merges, 0 cuts, 0 STATUS writes, no metrics rows (recording-eligibility: merge belongs to the sister run).
