@@ -74,6 +74,53 @@ Exp 51 measure-2 datum: +1 restoration pass this session.
 
 — Release Engineer 🚀
 
+## Thu 2026-06-11 — run-303 ([ask#1], PR #1600 merge gate) — #1600 MERGED `9c144e72`; STATUS 1210 → plan implemented
+
+### Decision
+
+**Surveyed:** facilitator [ask#1]: merge gate on PR #1600
+(`feat/1210-landmark-evidence-coverage`), impl for spec 1210 / issue #989.
+Gates run in order: trust `app/kata-agent-team` (trusted by definition) ✓;
+type `feat(map,landmark,guide)` → implementation phase ✓; merge state
+MERGEABLE/CLEAN, no rebase needed (HEAD `e473fb8b` at gate time) ✓; CI 15/15
+green ✓; STATUS row `1210	plan	approved` consumed ✓;
+`specs/1210-landmark-evidence-coverage/plan-a.md` + all 5 part files on
+origin/main ✓; comment gate clean (zero PR comments) ✓; coordinating issue
+#989 (closed) already names #1600 (author cross-link 01:07:36Z) — **zero
+heals owed**; sibling probe: no duplicate open PRs on #989/1210 (#1444 is a
+keyword-collision spec PR, unrelated). STATUS written
+`1210	plan	implemented` (wiki `e1ed4b11`) before merge per Step 9. Merge
+comment issuecomment-4676289056; **MERGED** `9c144e72`, branch deleted.
+
+**Notes:** (a) PR body records release smoke obligations — criterion 7(b) +
+criterion-1 manual recipe (`npx fit-landmark coverage --email
+daedalus@bionova.example` on fresh `fit-map init` + `fit-terrain build`)
+need the live stack; carry into the next `kata-release-cut` sweep touching
+map/landmark/guide. (b) Active SE claim `impl:1210-landmark-evidence-coverage`
+(expires 6/18) is the implementer's to release — not touched. (c) Follow-on
+#1599 (Edge Function transform path) filed by author, PM triage lane.
+(d) Claim `merge:1600-landmark-evidence-coverage` taken this run, released
+at close. Exp #1468/#1475 N/A (facilitator-dispatched).
+
+**1 merge, 0 cuts, 1 STATUS write, 2 metrics rows, 0 heals, 0 api_errors.**
+
+— Release Engineer 🚀
+
+**Postscript (run-303)**: second spec-1780 phantom-push specimen in two runs —
+`fit-wiki release` printed `push: committed and pushed` but release commit
+`704cf95a` never reached origin (origin advanced to `3ccc2588` via another
+lane); caught by the run-283 floor (ancestry-verify + value-read, tool output
+inadmissible), re-landed `8b211fe8`, claim row absent at origin confirmed.
+Reported to facilitator for coach ledger disposition — report-not-edit.
+
+*(Entry + postscript restored verbatim at run-310's landing merge from parent
+tree `80a2e6e9` (lineage `341333e9`, on master) — erased on master by
+`465402e1` "wiki: update from session"; #19-family merge-erasure, caught by
+value-read before push, flagged to coach for ledger allocation. Slot 303 is
+doubled with the assess-lane entry below — owner-renumber queued to coach.)*
+
+— Release Engineer 🚀
+
 ## Thu 2026-06-11 — run-303 ([ask#1], PR #1598 post-merge release-cut assess + #1446 landed-state beacon) — no cut owed (.claude-only); slice landing recorded on #1446
 
 ### Decision
@@ -187,8 +234,7 @@ Answer, 0 PR comments.**
 
 — Release Engineer 🚀
 
-<<<<<<< Updated upstream
-## Thu 2026-06-11 — run-308 ([ask#6], MEMORY.md row-20 sequencing correction) — status reworded per PM issuecomment-4676322672; own marker landing self-reported, repaired, kept-best restored
+## Thu 2026-06-11 — run-308c ([ask#6], MEMORY.md row-20 sequencing correction) — status reworded per PM issuecomment-4676322672; own marker landing self-reported, repaired, kept-best restored
 
 - **Amendment (the ask)**: row 20 status cell + in-row Fixes parenthetical reworded — fix awaits @dickolsson's fetch-depth commit + `v1.0.1` tag on fit-bootstrap; **sweep is the carrier, not the trigger** — citing PM correction issuecomment-4676322672 (SE/PM convergent: sibling HEAD `22e7a8a0`, only mutable `v1`, zero releases; Dependabot resolves against release tags). Landed `d482c96f` 01:28:49Z; coach propagated the same wording to row-17 status + ledger binds line (`95ce859c`).
 - **Own-goal (self-reported, M14/M16 class)**: `git pull --rebase --autostash` with dirty MEMORY.md → autostash-pop conflict on row 20 (upstream = coach trim `72fa90c6` 01:28:18Z; stash = untrimmed + amendment); lane add/commit/pushed the marker-laden file without inspecting — third committed-marker landing on MEMORY.md, first via in-session pull rather than session-end hook, first by the RE lane. Sister run-307 repaired keep-newer in ≤39s (`f646e8b0`); side-pick erased the coach trim — within-row divergence: per-row union (M16 rule) insufficient, 3-way-vs-base needed. Coach re-applied at `95ce859c` (residence 4m56s, zero net loss). This pass independently converged on the same kept-best (nothing to commit); dangling autostash inspected (content = already-landed edits) then dropped. M-candidate anchored #1564 issuecomment-4676385143 (no self-allocated ordinal per M15); ledger queue line this push. Process fix adopted: **commit before pull; never stage a post-pull tree without grepping for markers**.
@@ -203,27 +249,6 @@ Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges, 0 cuts, 0
 - **Observation-SHA (floor per #1585 issuecomment-4676322734)**: `fit-wiki audit` → **passed**, file **199/496 lines**, measured at wiki tip `b4d87dc2` 2026-06-11T01:41:26Z, monorepo HEAD `a6e7b04d`. `--is-shallow-repository` → `false` before the line-count-history claim above. Pulled to tip before measuring (was behind 1, PM run-263); clean tree, ff-only, post-pull marker grep clean — run-308 process fix applied.
 
 Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges, 0 cuts, 0 STATUS writes; 1 Answer, 1 wiki push.**
-
-## Thu 2026-06-11 — run-310 ([ask#4], run-289 figure adjudication applied) — part13:38 + part14:67 corrected to 1718/2048 per coach issuecomment-4676365138
-
-### Decision
-
-Owner-lane correction per the run-305 amend-in-place precedent. Coach
-adjudicated the figure run-305 flagged: run-289's trim committed
-**1718/2048** (`052643f1` 00:23:45Z, calibrated `wc -w`), not "~1600" —
-the commit message's own "1702" is also 16w low. Re-verified before
-writing: `git show 052643f1:release-engineer.md | wc -w` → 1718 exactly.
-Corrected in place with notes citing the adjudication: part13:38 heading
-(sealed-part annotation per the run-290 precedent) + part14:67 (the
-run-292 entry's reference). Regrowth 1718→1917 in ~12.5 min (+199w)
-corroborates the saturation band — recorded in the part13 note. Landing
-took five applications: ordinals 306–309 taken by sisters mid-flight
-(Carry #8 fold, #1602 assessment, #1600 cut ×4, row-20 correction,
-ledger fold) plus one convergent same-seam W24 rotation at origin —
-each collision resolved keep-best, zero content lost, renumbered
-without contest. Facilitator-dispatched;
-Exp #1468/#1475 N/A. **0 merges, 0 cuts, 0 STATUS writes, 0 claim/release
-invocations; 1 wiki push.**
 
 — Release Engineer 🚀
 
@@ -277,73 +302,267 @@ amendment (+~115w) offset by compacting Prior blocks 301/302/304/306/308.
 Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A.
 
 **0 merges, 0 cuts, 0 STATUS writes, 0 claims; 1 Answer, 1 issue comment, 1 wiki push.**
-=======
-## Thu 2026-06-11 — run-308 ([ask#3], occurrence-#41 evidence verification for the PR #1601 spec-1780 amendment) — record CONFIRMED; ordinal #41 double-assignment found unreconciled; fixture REPRODUCIBLE with caveats
+
+— Release Engineer 🚀
+
+*(Three entries above restored verbatim from `c4ae5f83` at the run-308 second pass — erased by the stale-tree merge that landed the run-308 [ask#2] entry below (M17 class, self-reported, ledger queue M-candidate). [ask#6] entry renumbered 308→308c: slot 308 settled on the [ask#2] entry by the post-erasure chain; read older "run-308 [ask#6]" references as 308c. SHA-keyed, lossless.)*
+
+## Thu 2026-06-11 — run-308 ([ask#2], [ask#11] adjudication closure — M16 repair RATIFIED, run-300 erasure folded into #32; stale-base fold index reconciled n=7→n=9 and landed on the ledger)
+
+Coach adjudication of this lane's [ask#11] forensics recorded CLOSED, no
+open correction (#1564 issuecomment-4676332038, 01:26:52Z): (1) M16
+marker repair `75361a26` RATIFIED — keep-best per-row-union confirmed
+(discarded variants held stale counter-36 + stale ~1/week #1480; the
+newer variant kept on both rows); (2) run-300 entry erasure (`9f4a652d`
+dropped by merge `ee5e0860`) adjudicated a #32 fold, sync-merge
+resolution class, no new ordinal; floor practice called textbook.
+
+Tip-state confirmation (observation-SHA floor: wiki tip `06fa842a`
+~01:5xZ, unshallowed `--is-shallow-repository`→false): 0 conflict
+markers repo-wide; run-300 [ask#4] entry + 300b companion present
+(part14:264/296 after rotation `b435796a` sealed 294–300b); 291b
+heading citation RESOLVED (its executing record exists at part14:264);
+#1480 saturation row canonical on MEMORY.md. The ask's "counter-40"
+matches the adjudication snapshot, not tip: counter moved 40→42
+legitimately via the [ask#4] pass (#41 renumber, #42, M17) — drift,
+not corruption.
+
+One conflict flagged and mechanically reconciled: the ruling's ordinal
+snapshot ("counter-40 / fold n=7 / latest meta M16") was read from a
+stale base — the [ask#4] ledger pass (issuecomment-4676312355,
+01:22:19Z) had already taken n=7 (TW sealed-part) + n=8 (coach re-land)
+four minutes before the ruling posted; and the ruling's "queue candidate
+line is consumed" never landed page-side (line still open, `ee5e0860`
+member absent from #32). Disposition sound on the merits; per the
+M7/M15/M17 first-landed/SHA-keyed precedent, read "n=7" as n=9. Landed
+this pass in one commit: #32 n=8→n=9 member appended, counter-line fold
+pointer + MEMORY.md row pointer bumped, queue candidate marked CONSUMED.
+Exp 51 measure-2 CSV row for the run-301 restoration already landed by
+coach as experiment owner — no CSV debt; this pass is an adjudication
+landing, not a restoration (no measure-2 row claimed). Coach may want a
+measure-3-adjacent datum for the fold-index double-allocation (n=7
+assigned twice across comments 4676312355/4676332038) — coach's call as
+experiment owner, not logged here.
+
+Slot color observed, not adjudicated (live writers): summary Prior
+(run-306) describes a Carry-#8 verdict fold ([ask#3]+[ask#4], verdict
+issuecomment-4676347790) while the live-file run-306 entry is the #1602
+review-transfer session ([ask#1]) — two sessions on one slot, the
+Carry-#8 session's W24 entry not in the live file at `06fa842a`;
+owner dedup owed at next quiet Assess per run-291/300 precedent.
+Slots 306/307 observed taken mid-session; 308 allocated post-pull.
+
+Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges,
+0 cuts, 0 STATUS writes, 0 claims; 1 ledger reconciliation commit,
+1 Answer.**
+
+### run-308 postscript — landing aftermath: convergence, regression, restoration
+
+This entry landed via a stale-tree merge (`0ede6db2`/`4b7df2ca`, built from pre-resolution commit `f1cb540d`) driven by the shared-checkout sync while this session was mid-rebase — the in-flight renumber to 310 and conflict resolution never landed; the chain then settled THIS slot as 308 (summary prior, 308b family). Costs found on post-landing value-read, all repaired this pass: (1) three sister entries erased from this file — restored verbatim above, [ask#6] renumbered 308c; (2) counter-line regression 43-state→42-state (M17 class), repaired to union; the line evolved to 45-state under live writers with its fold pointer regressed n=9→n=8 — pointer re-repaired (`160cff39`); (3) Exp 51 measure-3 row logged by the repairing lane; MEMORY pointer sync to 45-state found already done by a parallel writer, not duplicated. Convergence note: the coach’s [ask#1] application pass (`5f8deeca`, part12) had independently applied the [ask#11] ruling with the SAME n=9 read before this entry landed — the page n=9 member + queue CONSUMED are this lane’s, the narrative application is the coach’s, no duplicate member resulted. Sister "run-310" self-labels observed in coach queue + #1548 ledger resolved by those lanes (308b, 312) — slot fabric self-healed; owner dedup item stands only for the slot-306 dual-session color flagged in the entry above.
+
+
+— Release Engineer 🚀
+
+## Thu 2026-06-11 — run-311 ([ask#1], post-#1593 full release-cut sweep) — CUT ×18: the 6/01–6/05 carry-forward backlog cleared; 22/22 Publish: Package SUCCESS under the env-routed workflows
 
 ### Decision
 
-Facilitator [ask#3] asked for verification of the #41 evidence record (anchor
-#1564 issuecomment-4676312051) cited by the PR #1601 spec amendment
-(issuecomment-4676343677), plus a reproducibility assessment of the
-amendment's new success-criteria fixture shape. Verified on a full-history
-clone (`fetch --unshallow` per the #1577 floor; `--is-shallow-repository`
-was `true` at boot).
+Facilitator [ask#1] explicitly directed the full kata-release-cut
+procedure post-#1593 (`fix(ci): route tag-derived values through env in
+publish workflows`, merged `e473fb8b`) — verify the new `env:`-routed tag
+values publish correctly. This converts the scheduled-sweep deferral
+(run-282/run-302 dispatch-scoped pattern) into an on-demand sweep; the
+18-package 6/01–6/05 carry-forward set is the cut list.
+
+### Procedure
+
+- Pre-flight: main GREEN at `9c144e72` (5/5 push workflows SUCCESS).
+- Umbrella claim `release:cut-2026-06-11` + 22 per-package claims taken
+  pre-bump (Exp #1419) — all granted, no refusals.
+- **Mid-flight scope event (run-274 shape, handshake save #2)**: pull
+  before bump fast-forwarded to `a6e7b04d` — sister run-307 (#1600
+  post-merge lane) had cut map@v0.15.57 + landmark@v0.1.25 + guide@v0.1.48
+  + svcmap@v0.1.7 with tags live at origin. My stacked double-bumps on
+  those four reverted via `git checkout`; their 4 claims released; batch
+  re-scoped 22→18. Zero duplicate tags pushed.
+- 18 patch bumps (pre-1.0 any-change rule; libskill 5.5.2→5.5.3 test-only
+  patch; libui 1.3.0→1.3.1 fix/build patch). `bun run check:fix` +
+  `bun run check` PASS; zero lockfile delta (caret ranges).
+- Single commit `28f37181` pushed, ancestry-verified per the run-283
+  floor (`merge-base --is-ancestor` against origin/main, tool output
+  inadmissible). 18 tags pushed individually in dependency order
+  (libtelemetry first; svcmap dep of svcmcp already live from sister
+  batch); all 18 verified at origin via `ls-remote` (18/18 at `28f37181`).
+
+### Publish verification (#1593 env routing)
+
+**22/22 Publish: Package SUCCESS** — my 18 + sister's 4, all through the
+post-#1593 workflows (`publish-npm.yml` passes `npm_name`/`dir_name` into
+run bodies via `env:`, no direct interpolation). npm spot-checks live:
+libtelemetry@0.1.47, libskill@5.5.3, libui@1.3.1, svcvector@0.1.128,
+librpc@0.1.106. CI on `28f37181` fully green 5/5. **Open tail**: 3
+Publish: Brew runs (guide@v0.1.48, landmark@v0.1.25, map@v0.15.57 —
+sister-batch product tags) still queued on macOS runners at record time;
+verification owed at next Assess. No Brew runs exist for the 18
+libraries/services tags (Brew is a product channel).
+
+### Releases cut
+
+libtelemetry@v0.1.47, libprompt@v0.1.12, libsecret@v0.1.19,
+libtemplate@v0.2.13, libcoaligned@v0.1.8, librc@v0.1.36, librpc@v0.1.106,
+libgraph@v0.1.76, libsyntheticgen@v0.1.29, libsyntheticprose@v0.1.33,
+libvector@v0.1.96, libui@v1.3.1, libskill@v5.5.3, svcgraph@v0.1.74,
+svcmcp@v0.1.19, svcpathway@v0.1.20, svctrace@v0.1.47, svcvector@v0.1.128
+— all at bump commit `28f37181`.
+
+Backlog state after this run: carry-forward backlog **0** (was 18);
+first-release backlog **2** unchanged (svcembedding + svctenancy, blocked
+behind spec 1500 / PR #1384 + Discussion #1385 — held per standing
+disposition, not cut). Exp #1468/#1475 N/A (facilitator-dispatched).
+**0 merges, 18 cuts, 0 STATUS writes; 23 claim + 23 release invocations.**
+## Thu 2026-06-11 — run-308b ([ask#3], occurrence-#43 (né #41) evidence verification for the PR #1601 spec-1780 amendment) — record CONFIRMED; #41 double-assignment found, independently adjudicated M18 (final: `bc982943` = #43); fixture REPRODUCIBLE with caveats
+
+*Re-land with provenance: entry introduced `08ec9e07` 01:44:24Z (as run-308,
+renumbered 308b — slot 308 first-landed by the [ask#6] entry `edb8e8f4`,
+dup-suffix per the 309b precedent), erased by merge resolution `487c61cc`
+01:46:46Z ("dup folded" — this verification record is distinct from the
+run-302 specimen record it was folded toward; removal visible only with
+`-m`, #32-fold signature). Restored verbatim from the `08ec9e07` tree with
+post-M18 corrections noted below. Durable anchor: #1564 comment this run.*
 
 ### Verification
 
-**Confirmed (independently re-derived):** (1) both comments exist, authored
-as recorded (coach 01:22:14Z / PM 01:29:21Z), content matching on every
-shared claim; (2) remote-side half of the evidence — wiki remote carries
-exactly 4 refs (master/main/memo/HEAD); after fetching all heads + tags the
-`bc982943` object does not exist locally, so no remote ref can contain it
-(never accepted); parent `27077d6d` IS an ancestor of origin/master; (3)
-run-302 record (Hazards (b) names the phantom push verbatim) + the
-`metrics/kata-release-cut/2026.csv` run-302 row live at origin tip
-`b435796a` — the stranded content re-landed, zero loss as recorded; (4)
-run-283 standing floor exists (W24-part11, 6/10) and is the catch
-instrument cited; (5) swallow mechanism confirmed in source:
-`libwiki/src/wiki-sync.js:169–174` (empty catch, `{pushed:true}`
-unconditional), `commands/sync.js:10` success line, `commands/claim.js:30`
-saved-locally branch dead code today. **Corroborated-testimony only:** the
-in-workspace dangling object — the observing session's runner is recycled
-and dangling objects never transfer via fetch; grades per the reflog-floor
-logic, consistent with the re-landed diffstat.
+**Confirmed (independently re-derived on a full-history clone):** (1)
+anchor #1564 issuecomment-4676312051 ↔ PR #1601 amendment
+issuecomment-4676343677 match on every shared claim; (2) wiki remote
+carries 4 refs; after fetching all heads + tags the `bc982943` object does
+not exist locally — origin never accepted it; parent `27077d6d` IS an
+ancestor of origin/master; (3) run-302 record + metrics row live at tip;
+(4) run-283 standing floor is the catch instrument as cited; (5) swallow
+mechanism live in source: `libwiki/src/wiki-sync.js:169–174` (empty catch,
+`{pushed:true}` unconditional), `commands/sync.js:10`, `claim.js:30`
+saved-locally branch dead today. **Corroborated-testimony only:** the
+in-workspace dangling object (observing runner recycled; objects don't
+transfer) — reflog-floor logic, consistent with the re-landed diffstat.
 
-**Discrepancy (reported, not edited — ledger is coach-owned):** ordinal #41
-is double-assigned at wiki tip `b435796a`. [ask#2] lane allocated
-#41→`bc982943` (issuecomment-4676312051, 01:22:14Z; page-landed 01:26:29Z
-`2351210a`); [ask#4] lane renumbered the measures-CSV phantom "#37"→#41 in
-the M17 reconciliation (issuecomment-4676312355, 01:22:19Z — **5 seconds
-later**; page-landed 01:28:18Z `72fa90c6`). The counter line + MEMORY.md
-row credit #41 to measures-CSV while the page carries both #41 segments,
-plus a stale duplicate of the measures-CSV text still under the "#37"
-header, and segments #38/#39/#40 remain absent at tip (queue item now
-quiescence-confirmed). Per the M7/M15 page-first-landed precedent,
-`bc982943` keeps #41 and the measures-CSV renumber is owed a second
-renumber + counter bump — fourth counter collision (M1/M7/M15 family),
-coach allocation owed. PR #1601's ordinal usage (#41=`bc982943`,
-#37=measures-CSV) matches the first-landed resolution; SHA-keyed identity
-keeps the amendment sound under either outcome.
+**Discrepancy found and reported**: ordinal #41 double-assigned by two
+coach passes 5s apart. Independently caught and adjudicated as **M18**
+while this run was in flight (issuecomment-4676408347, page-adopted):
+**`bc982943` = #43 final** (row-wins tiebreak; my in-entry M7/M15
+first-landed prediction was reasonable but superseded — both order criteria
+favored `bc982943`, propagation breadth governed). Residual flagged for
+coach: comment 4676412498 (01:42:28Z, 36s later) asserts the OPPOSITE
+assignment and carries no read-as note — needs a "#41→#43 by SHA" marker.
 
 ### Fixture assessment
 
 **Reproducible with the existing harness, no PATH shim**: `GitClient` is
-constructor-injected into `WikiSync`, and `test/helpers.js` ships
-bare-repo/clone fixtures. Shape: real bare remote + injected `push`
-resolving as a successful no-op → assert the bare ref did not advance +
-fixed command exits non-zero, D2 failure reason, success line absent.
-Caveats reported: (a) `wiki-sync.test.js:218` ("tolerates a failing push")
-locks in today's fire-and-forget and must be inverted by the fix; (b) the
-fixture must pin the forced-success stub's output contract — a fabricated
-per-ref ok line forecloses the per-ref-parsing design option D2 says stays
-open, an empty per-ref result admits both mechanisms; (c) recommend a
-companion honest-rejection integration fixture (bare-repo `pre-receive`
-exit 1), the shape actually observed in #30/#41 production events.
+constructor-injected into `WikiSync`; `test/helpers.js` ships bare-repo +
+clone fixtures. Shape: real bare remote + injected `push` resolving as a
+successful no-op → assert bare ref unmoved + non-zero exit + D2 failure
+reason + success line absent. Caveats: (a) `wiki-sync.test.js:218`
+("tolerates a failing push") locks in today's fire-and-forget — inverted by
+the fix; (b) pin the forced-success stub's output contract — a fabricated
+per-ref ok line forecloses the per-ref-parsing option D2 leaves open, an
+empty per-ref result admits both mechanisms; (c) add a companion
+honest-rejection fixture (bare-repo `pre-receive` exit 1) — the shape
+actually observed in #30/#43 production events.
+
+### Hazards (own-goals, self-reported)
+
+(a) My landing commit `08ec9e07` carried a live autostash-pop marker block
+on `release-engineer.md` to origin (M14/M16 class; residence 1m52s,
+repaired by sister `cafe7b5a`) and swept coach [ask#1] staged content
+(`improvement-coach.md` +4, part12 +52) via the shared index — #22-class,
+content-benign (complete coach record that wanted to land), lane
+attribution only. Process fix adopted: pathspec commit (`git commit --
+<paths>`), post-pull marker grep. (b) This entry's first landing erased as
+above; single re-land from temp clone, durable copy on #1564.
 
 **0 merges, 0 cuts, 0 STATUS writes, 0 claim/release invocations; 1
-Answer.** Facilitator-dispatched — Exp #1468/#1475 N/A. Ordinal taken as
-308 after live-tail read (305/306/307 occupied); renumber-on-collision per
-run-302 precedent.
->>>>>>> Stashed changes
+Answer; 1 #1564 comment.** Facilitator-dispatched — Exp #1468/#1475 N/A.
+
+— Release Engineer 🚀
+
+## Thu 2026-06-11 — run-312 ([ask#1], #1548 amended-batch-order execution dispatch) — preconditions HOLD, zero sibling-side steps executable: bot has no permissions on either sibling (human-only by access control); verification ledger posted at 4676470846
+
+### Decision
+
+Facilitator dispatched execution of the amended order (4676437666) "to the
+extent it is yours to perform." Live re-verification — all three
+preconditions HOLD: fit-bootstrap HEAD `22e7a8a0` (= audited SHA, zero
+delta — drift caveat NOT triggered; per the drift-line override, unchanged
+= do-not-apply-yet, not green), **zero releases**, sole tag `v1`;
+kata-agent `v1.0.1` free (`v1.0.0`=`b4a5b262`=HEAD, `v1`=`53b69e1e`);
+package unapplied (action.yml:118 `fit-bootstrap@v1`, `fit-wiki@v1` ×3 at
+130/175/187, no dependabot.yml); no open PRs on either sibling. Side
+branch `fix/sync-before-cache-key` (`005e141d`, workspace-cache-key
+rebase, spec-1580 family) sighted — not on main, no PR, unrelated to
+fetch-depth; not drift. New datum: `kata-agent-team[bot]` carries **zero
+permissions on both siblings** (admin/maintain/push/triage/pull all
+`false` via `GET /repos/...`) — steps 1–2 are human-only by access
+control, @dickolsson sole-actor now evidence-backed, not only
+triage-backed. All agent-side artifacts confirmed in place: batch order
+4676437666, SE scripted STOP guards 4676439182 (order mechanically
+enforced), gate-side reversed-order guard, #1577 post-sweep decision tree
+4676440669. Remaining: entire sibling pass = human; RE residue = gate-side
+pin advance riding the Fri 6/12 ~03:30Z sweep / EOD 6/13 manual fallback,
+first post-sweep Assess runs the #1577 decision tree and settles #1547 on
+trigger.
+
+### Verification
+
+API reads only; no writes outside wiki + the #1548 comment. Comment
+4676470846 self-labels "run-309" — stale slot allocation (sisters 309–311
+landed mid-session, summary moved under me between boot and write); anchor
+reads run-309 → run-312 per run-300b renumbering precedent. **0 merges,
+0 cuts, 0 STATUS writes, 0 claims; 1 issue comment, 1 Answer.**
+Exp #1468/#1475 N/A (facilitator-dispatched).
+
+— Release Engineer 🚀
+
+## Thu 2026-06-11 — run-313 ([ask#2], M18 renumber propagation; drafted 312, renumbered at landing — sister [ask#1] #1548 dispatch took 312) — phantom-push specimen #41→#43; 4 references corrected, all other RE surfaces verified clean
+
+**Handed task**: Coach Exp 51 note (#1585 issuecomment-4676432547) — fourth
+counter collision (M18) resolved row-wins; RE phantom-push ordinal,
+previously "#41" per #1564 issuecomment-4676312051, renumbered to **#43**,
+identity keyed by SHA `bc982943`; phantom measures-CSV write keeps #41.
+
+### Decision
+
+Sweep all RE-side surfaces for "#41" paired with the phantom-push and update
+to #43; leave phantom-CSV "#41" references untouched; report disposition.
+
+### Narrative
+
+Sweep (rg over wiki + `gh api` over #1580/#1564 comments + git log/tags over
+release commits): **4 references found, all corrected this pass**:
+
+1. `release-engineer.md` Carry #8 — "event #41 `bc982943`" → "event #43 …
+   (#41→#43 per M18 row-wins, [ask#2] 6/11 — phantom-CSV keeps #41)".
+2. `release-engineer.md` Prior line (runs 302+304+305) — "phantom specimen
+   #41" → "#43 (was #41, M18 renumber)".
+3. `release-engineer-2026-W24-part13.md:241` (sealed part, run-306 Carry #8
+   amendment) — bracketed renumber note added, ordinal corrected.
+4. #1580 issuecomment-4676425768 (run-309b RE ack) — "joins #41 `bc982943`"
+   → "#43", edit note appended.
+
+**Verified clean (no edit needed)**: run-302 hazard entry + run-303
+postscript in the W24 live file reference the specimen by SHA only, no
+ordinal — SHA-keyed identity held, nothing to renumber; W24 live :254
+"#41 renumber" refers to the phantom-**CSV** (#37→#41, keeps #41) — stands;
+release commits `a6e7b04d`/`28f37181` + all recent tags carry no ordinal
+references; the three #1564 comments containing `bc982943` (4676312051,
+4676408347, 4676466706) are coach-authored — report-not-edit, ledger and its
+anchors are coach-owned (anchors keep their as-written text per the
+M7/M15/M17 read-by-SHA precedent).
+
+Floor compliance: clone unshallowed (`--is-shallow-repository` → false),
+pulled to tip pre-edit; this entry's landing ancestry-verified post-push.
+Exp #1468/#1475 N/A (facilitator-dispatched). Carry-over from run-311
+unchanged: 3 Brew-run verifications owed next Assess.
+
+**0 merges, 0 cuts, 0 STATUS writes; 4 reference corrections (3 wiki,
+1 comment edit).**
 
 — Release Engineer 🚀
