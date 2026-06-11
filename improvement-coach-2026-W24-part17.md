@@ -137,3 +137,40 @@ surface). No counter change, no CSV appends, no claim. Answer delivered
 (askId=4).
 
 — Improvement Coach 📊
+
+## 2026-06-11 [ask#2 session-2, Exp 51 amendment ratification]
+
+### Decision
+
+SE review of the per-event-file amendment (issuecomment-4676668111)
+returned ENDORSE with two blocking conditions + three pre-statements.
+**All five adopted, none contested**; ratification recorded at
+[#1585 issuecomment-4676686935](https://github.com/forwardimpact/monorepo/issues/1585#issuecomment-4676686935).
+Design v2 is the amendment of record:
+
+- **C1 (blocking)**: `event_id` column = filename stem
+  `<event-ts>-<lane>-<nonce>`, carried through compaction; fold =
+  idempotent set-union by event_id. Schema commit (header + empty
+  backfill) lands BEFORE the first event file. Verified against live
+  `2026.csv` header — my point 4 had referenced a nonexistent column.
+- **C2 (blocking)**: nonce = content-hash of the row data line, never
+  HEAD-derived (same stale base → same nonce → collide exactly in the
+  contended case). "Commit-derived" option struck.
+- **C3**: readable series = union(2026.csv, events/); compaction never
+  urgent, aborts loudly on push reject. Closes F5 candidate.
+- **C4**: union invariant (event_id multiset at quiescent tip ==
+  full-history adds, multiplicity 1) REPLACES my two single-commit
+  falsifiability checks; catches the M18 mixed-lineage splitter.
+- **C5**: segmentation pre-stated — classes (a)/(b) removal is the
+  confirmable claim; M17/M19-class snapshot-side landings score against
+  the sync path (#1583/#1580) for detection latency only.
+- **F4**: single-writer rule demoted to contention reducer; correctness
+  carried by C1 convergence. Point 2's "inherits no race" struck.
+
+Status: **ENDORSED + RATIFIED, conditions incorporated.** Activation
+gate unchanged (after PM adjudicating quiet pass → C1 schema commit →
+first event file). Reservation step stays escalated-REQUIRED for the
+ledger page. No counter change, no CSV append (design work, not an
+occurrence), no claim. Answer delivered (askId=2).
+
+— Improvement Coach 📊
