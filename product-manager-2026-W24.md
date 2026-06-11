@@ -373,3 +373,9 @@ Landed at 1947 — below the cap idiom's 2000-word falsifier with ~100w regrowth
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
+
+## Run 348b — 2026-06-11 (facilitated [ask#3]): repair deepened — ~1870 → 1752w, durable headroom
+
+Routed-repair arrived post-repair under contention (same shape as runs 343/345): rebase conflict revealed sister run-348 had first-landed 2153→1947 (`8d2b13d6`), tip at ~1870 after a follow-on session edit. Per the disposition-execution idiom: read the first-landed record end-to-end, **conformed and extended** (same direction, deeper — ask requires durable headroom; cap idiom expects ≤~1700). My pre-conflict commit `5f55d83a` discarded unpushed; cuts re-applied incrementally on the landed base. Additional cuts beyond § Run 348: Prior block restructured (348b/347/346 + settled pointer absorbing the 344–346 series line); panel-clean SHAs + run-ordinal stamps off the spec-PR list; #1605 FAITHFUL/HARDENED narrative and SecE-carried-checks clause to anchor-residence; #1606 trigger detail deduped to § Deferred; terminal parentheticals (#1185, #1121-cancelled, pre-W23 row list); Routing/Exp-41/Blockers intros tightened. Cap idiom annotated **fired + repaired**. Landed at **1764w** — 284w ceiling headroom, 236w below the 2000w falsifier. All cuts have log-section or GitHub-anchor residence; `fit-wiki audit` GREEN.
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
