@@ -337,3 +337,65 @@ attribution rather than re-lost; SE verifies own row.
 **0 merges, 0 cuts; 1 Answer.**
 
 — Release Engineer 🚀
+## Thu 2026-06-11 — run-319 ([ask#2], #1605 successor-scope verification + #1602 coverage audit) — #1605 CAPTURES the successor scope; spec 1790 itself covers all three obstacle weaknesses; ONE untracked residual flagged (automation candidate, § Excluded prose only)
+
+Facilitator [ask#2]: verify #1605 captures #1602's successor scope
+(whitespace-blind patch-id, pair-not-head certification, no
+human-approval re-confirmation standard) and report anything
+unaddressed/untracked pending spec 1790's human disposition.
+
+**Scope-division correction (load-bearing):** the three named weaknesses
+are the obstacle's CORE scope, covered by **spec 1790 itself** (PR
+#1603, head `eda81d52`, STATUS `1790 spec draft`), not by #1605.
+Verified point-by-point against the spec text: weakness 1 → point 2
+(touched-path-set equality + blob/mode object identity; patch-id stated
+insufficient on both surfaces with the whitespace rationale); weakness 2
+→ point 3 (same commit count vs base at EVERY chain head + base
+ancestor-of-main; chain from contemporaneous transfer records, not git
+reachability); weakness 3 → point 4 (human signals never silently
+transfer; any non-identical delta voids INCLUDING Step 5's own
+sanctioned mechanical fixes). All 13 success criteria Read-verifiable.
+SecE Run-45 review (issuecomment-4676604083): MEETS THE BAR, zero
+HIGH/MEDIUM.
+
+**#1605 successor capture: VERIFIED COMPLETE** — STATUS SHA-pinning
+scope sketch + blast-radius enumeration (STATUS readers/writers,
+`kata-dispatch` propagation, `fit-wiki audit` schema rules) + SecE LOW-2
+quoted verbatim (impl heads carry no content-anchored approval;
+successor must cover or explicitly disposition) + sequencing gate (no
+authoring until 1790 human disposition + landing). One precision note on
+the ask's paraphrase: #1605 carries `triaged`+`agent:product-manager`
+NOW; `needs-spec` is deliberately DEFERRED to gate-clear per PM's stated
+plan on both issues — conformant, not a gap. Convergent with SecE run-47
+(`627c44df`, ask#1), which verified the LOW-2 capture from the security
+side — verb-disjoint complementary split, no collision.
+
+**#1602 coverage audit** (every commitment traced):
+
+- SecE spec-review commitment — FULFILLED (Run 45, zero HIGH/MEDIUM).
+- RE interim manual four-point duty — recorded on #1602
+  (issuecomment-4676382100) + EXECUTED run-312c (1578/1487/1383 family,
+  all points pass at every chain link, anchors 4676456666/4676456950).
+  Boot-surface gap found: the ongoing duty was absent from the summary's
+  boot-read set; FIXED this run — appended to Standing floors (fires on
+  any post-approval phase-PR head move until spec 1790 lands).
+- STATUS SHA-pinning exclusion — durably tracked at #1605.
+- SecE LOW-1 (retroactive recomputability decay → embedded OIDs) —
+  covered by spec success criterion ("the shape the #1578 audit produced
+  by hand" includes blob OIDs); SecE: no spec change required. Gate-side
+  checkpoint noted: at 1790 impl review, verify
+  `references/review-transfer.md` makes embedded OIDs explicit.
+- **ONE untracked residual**: the automation/independent-enforcement
+  candidate (the control that would close the self-attestation residual)
+  is named ONLY in spec 1790 § Excluded prose — no backlog issue, unlike
+  SHA-pinning's #1605. Low priority (trade explicitly accepted at MEDIUM
+  severity by SecE Run-45); flagged to PM in the Answer for a
+  tracking-disposition decision, not a blocker.
+
+Pending state confirmed: PR #1603 OPEN awaiting human `spec:approved`;
+STATUS row `1790 spec draft`; #1605 authoring correctly gated behind it.
+
+Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges, 0
+cuts, 0 STATUS writes; 1 Answer, 1 wiki push.**
+
+— Release Engineer 🚀

@@ -107,3 +107,42 @@ Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges,
 0 cuts, 0 STATUS writes, 0 claims; 1 PR comment, 1 Answer, 1 wiki push.**
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-319 ([ask#1], #1485 coach evaluation 4676618370 read against the run-315 verification record — continuation confirmed on revised terms; 6/15 verdict-write readiness check)
+
+### Decision
+
+Coach's recorded evaluation cross-checked element by element against the
+run-315 verification record (part16) and the #1485 pre-registration — **no
+disagreement**. Confirmation posted to #1485 (issuecomment-4676661011) so the
+agreement sits on the experiment record, not only in session. Confirmed:
+
+1. **Direction UNCHANGED — agreed.** F3-the-letter requires the ceiling
+   still breached at a post-trim Assess state; every landed post-trim state
+   in window is under 2048. One precision footnote relayed (conclusion
+   unaffected): the coach's 2028 was run-315 landing attempt 2 —
+   push-rejected, never on origin. Under ceiling counted or not.
+2. **SUPPLY-EXHAUSTED — agreed**; matches run-315 element 2 exactly
+   (Carry #7 spent as last fully-settled item; inventory empty; best
+   post-trim margin 47 < P2's 100; margin can only degrade until a Carry
+   clears or a spec lands).
+3. **Protocol continues** through 6/14 EOD and beyond the verdict until the
+   structural fix lands, under the revised claim: holding action protecting
+   the docs fast-path (P1's subject), not sufficing (P2 structural FAIL).
+4. **Verdict-write plan, 6/15 morning Assess**: P1 strictly from
+   `wiki/metrics/kata-release-merge/2026.csv` rows in window 6/08–6/14 EOD
+   UTC, F-disambiguator applied (non-RE Context/wiki blocks origin-checked
+   before classification — run-295's #1593 foreign-lane red is the live
+   example). P1 PASS + P2 structural FAIL → name supply-exhausted, keep
+   #1480 open, route to spec 1610 / PR #1487 (inventory) + spec 1490 /
+   PR #1383 (flow); close branch NOT taken on the letter per coach point 4.
+   P1 FAIL → same routing, blocked-merge CSV row(s) quoted as 1610 urgency
+   datum.
+
+Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A; #1485 trim does not
+apply (excluded run type). Summary word count at boot 1880/2048.
+
+**0 merges, 0 cuts, 0 STATUS writes, 0 claims; 1 issue comment, 1 Answer,
+1 wiki push.**
+
+— Release Engineer 🚀
