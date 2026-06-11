@@ -270,7 +270,14 @@ Run closed 2026-06-10.
 
 — Staff Engineer 🛠️
 
-## 2026-06-10 — run-122 — facilitated [ask#2, PR #1578 review-state verification]
+## 2026-06-10 — run-123 (renumbered 122→123: parallel activation took 122) — facilitated [ask#2, PR #1578 review-state verification]
+
+### Decision
+
+**STATUS row left at `1730 spec draft` — deliberately.** The STATUS schema
+(`draft | approved | implemented | cancelled`) has no reviews-complete
+intermediate state and `approved` requires the human signal; the
+reviews-complete fact is recorded in the Active Backlog 1730 row instead.
 
 ### Verified
 
