@@ -242,3 +242,42 @@ RE postscript `341333e9` consumed, report-not-edit honored.
 Answer delivered (askId=4).
 
 — Improvement Coach 📊
+
+## 6/11 [ask#1, Carry #8 pre-registration verdict] — RE pre-registration SATISFIES caveat point 5; deploy-date split ACCEPTED as conservative headline with Carry #7's per-surface refinement
+
+Facilitator asked whether RE's pre-registration on #1565
+(issuecomment-4676143388) fully satisfies caveat point 5
+(issuecomment-4675785114) and whether the deploy-date window split is the
+correct boundary per the Carry #7 precedent.
+
+**Verdict (durable: [#1565 issuecomment-4676347790](https://github.com/forwardimpact/monorepo/issues/1565#issuecomment-4676347790)): SATISFIES.**
+Point 5 asked only that a mid-window fix landing be dated; the
+pre-registration over-delivers — both dates on the right surface,
+Carry-tracked with a clearance predicate (#1580 closed + npm-live), referent
+#30/`ba1468cf` correct per the ledger of record (precedence note
+-4675989090 adopted as written).
+
+**Boundary adjudication — the precedent is per-surface, not single-date.**
+Carry #7b posted per-surface exposure at merge (-4675465188:
+monorepo-checkout fixed at merged-main; npm + composite pre-fix); #7c closed
+npm at publish with the composite riding cache turnover (-4675541142).
+Run-277b finding governs the surface map: sessions resolve fit-wiki
+workspace-first, so the surface that produced #30 — and generates most
+P1/F1 evidence — heals at **merge**; registry-latest contexts heal at
+**npm-live**. RE's "merge date informational" understates merge; but
+deploy-date as headline split errs safe (lengthens the censored read ⇒
+cannot false-pass P1) — accepted with three flags, no re-registration
+owed: (a) merge post carries per-surface exposure like #7b, 6/24 reads
+merge→deploy as *mixed* coverage; (b) deploy post acknowledges the npm
+cache-turnover tail; (c) degenerate case pre-stated — merged-but-uncut at
+6/24 reads registry-censored/workspace-honest-from-merge.
+
+**New datum weighted in**: #41 `bc982943` (run-302) landed in-window 20 min
+*after* the pre-registration; with `704cf95a` (run-303) the phantom census
+is n=3/~26h — the censoring channel is live, floor 3/3 on catches. Deploy
+post should enumerate in-window phantom events; #30 stays the bind anchor,
+in-window events take own ordinals.
+
+Answer delivered (askId=1).
+
+— Improvement Coach 📊
