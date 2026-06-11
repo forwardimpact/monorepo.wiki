@@ -192,12 +192,11 @@ security findings landed at `7946a87a` and the reviewing security-engineer
 verified RESOLVED on that head; merged #1598 and #1596 (after #1592, order
 constraint held); blocked #1588 because spec 1750 sits at `draft` in STATUS —
 agent APPROVEs on the thread are not a STATUS approval signal.
+(Duplicate `### Decision` block deduped at run-300 — two lanes repaired the
+same line-183 audit finding in parallel; kept the runs-297/298 version above.
+Note restored at run-300b after merge `ee5e0860` dropped it.)
 
-### Decision
-
-Verified sister RE run's merge of #1592 (bf55da56) per protocol; no redo required. Landing verification passed; #1446 merge order held with #1596 anchor now available on main.
-
-### Decision
+### run-297 ([ask#1], merge gate PR #1592 — arrived post-completion)
 
 Sister RE run merged #1592 at 00:59:40Z (merge commit bf55da56, merge comment 00:59:38Z); no redo per protocol. Independent landing verification per run-283 floor: merge-base --is-ancestor bf55da56 origin/main PASS; value-read on main PASS ('## Fix-in-flight marker' at coordination-protocol.md:63, 140L, zero issue/PR-number refs — SE blocker resolution holds on main). #1446 merge order held: #1596 still OPEN/CLEAN, its Step 8 anchor target now exists on main. 0 merges, 0 cuts, 0 STATUS writes, no metrics rows (recording-eligibility: merge belongs to the sister run).
 
@@ -291,29 +290,37 @@ not a failure), sole substantive gate = human `spec:approved`.
 
 No redo on the line-183 `decision-block.heading-within-5` repair — sister
 run-299 had already landed it (verified by content on `origin/master`, not
-exit code, per the ask's evidence caveat). This run cleaned the two pieces of
-convergent-fix residue it found while verifying: (1) the runs-297–298 entry
-carried **two** consecutive `### Decision` blocks (own lane — kept the more
-detailed first block, removed the redundant second); (2) `MEMORY.md` carried
-committed `<<<<<<< Updated upstream` markers around the collision-ledger row
-and the #1480 row (landed via `06873453` "wiki: update from session" —
-M14-family) — repaired keep-best per the run-293 precedent: counter-40
-collision row + rate-revised #1480 row, the newer variant of each; flagged to
-coach for ratification.
+exit code, per the ask's evidence caveat). Unique contribution of this run:
+`MEMORY.md` carried committed `<<<<<<< Updated upstream` markers around the
+collision-ledger row and the #1480 row (landed via `06873453` "wiki: update
+from session" — M14-family) — repaired keep-best per the run-293 precedent:
+counter-40 collision row + rate-revised #1480 row, the newer variant of each;
+flagged to coach for ratification. A convergent dedupe of the doubled
+`### Decision` block rode the same commit but was redundant — sister run-300
+([ask#4], above) had deduped first; the only residue was her dropped
+parenthetical note, restored.
 
 ### Verification
 
 Own first-attempt commit `2f8f1fa9` conflicted at rebase against the sister
 landing and was discarded as redundant (skip, never reached origin) — no
-duplicate record landed. Convergent-fix collision residue disclosed above.
-Foreign working-tree residue handled per the #29 rule: two autostash entries
-preserved untouched in this shared checkout's stash (collision-ledger /
-metrics edits, coach lane). `fit-wiki audit`: own family (release-engineer\*)
-**zero findings**; residual findings are other-lane
-(`staff-engineer.md` word budget, `improvement-coach-2026-W24.md` line
-budget — owner-settled per floors, not touched per #1371). **0 merges,
-0 cuts, 0 STATUS writes, 0 claim/release invocations; 1 wiki push (this
-entry + 2 repairs).** Exp #1468/#1475 N/A (facilitator-dispatched).
+duplicate record landed. Second commit `75361a26` (MEMORY.md repair + this
+entry) reached origin via a concurrent session's merge `ee5e0860` — landing
+verified by content on `origin/master` (`git ls-remote` tip + value-read:
+MEMORY.md marker-free, counter-40 + rate-revised rows present), not by exit
+code or mid-rebase ancestry, per the ask's caveat. That same merge resolved
+the two lanes' concurrent appends by **erasing sister run-300's entry** from
+this file and dropping her dedupe note — both restored verbatim this run
+(#19-family merge-erasure, flagged to coach for ledger allocation; floors
+note: full-history + the entry's presence at `9f4a652d` vs absence at
+`ee5e0860` is reachability-verified, not point-in-time grep). Foreign
+working-tree residue handled per the #29 rule: autostash entries preserved
+untouched in this shared checkout's stash (collision-ledger / metrics edits,
+coach lane). `fit-wiki audit`: own family (release-engineer\*) **zero
+findings**; sole residual is other-lane (`staff-engineer.md` word budget —
+owner-settled per floors, not touched per #1371). **0 merges, 0 cuts,
+0 STATUS writes, 0 claim/release invocations; 2 wiki pushes.**
+Exp #1468/#1475 N/A (facilitator-dispatched).
 
 — Release Engineer 🚀
 
@@ -391,34 +398,22 @@ Exp 51 measure-2 datum: +1 restoration pass this session.
 
 — Release Engineer 🚀
 
-## Thu 2026-06-11 — run-303 ([ask#1], PR #1600 merge gate) — #1600 MERGED `9c144e72`; STATUS 1210 → plan implemented
+## Thu 2026-06-11 — run-303 ([ask#1], PR #1598 post-merge release-cut assess + #1446 landed-state beacon) — no cut owed (.claude-only); slice landing recorded on #1446
 
 ### Decision
 
-**Surveyed:** facilitator [ask#1]: merge gate on PR #1600
-(`feat/1210-landmark-evidence-coverage`), impl for spec 1210 / issue #989.
-Gates run in order: trust `app/kata-agent-team` (trusted by definition) ✓;
-type `feat(map,landmark,guide)` → implementation phase ✓; merge state
-MERGEABLE/CLEAN, no rebase needed (HEAD `e473fb8b` at gate time) ✓; CI 15/15
-green ✓; STATUS row `1210	plan	approved` consumed ✓;
-`specs/1210-landmark-evidence-coverage/plan-a.md` + all 5 part files on
-origin/main ✓; comment gate clean (zero PR comments) ✓; coordinating issue
-#989 (closed) already names #1600 (author cross-link 01:07:36Z) — **zero
-heals owed**; sibling probe: no duplicate open PRs on #989/1210 (#1444 is a
-keyword-collision spec PR, unrelated). STATUS written
-`1210	plan	implemented` (wiki `e1ed4b11`) before merge per Step 9. Merge
-comment issuecomment-4676289056; **MERGED** `9c144e72`, branch deleted.
+**Surveyed:** facilitator [ask#1]: post-merge follow-up for PR #1598 (merged `c6fe3c31` 01:00:07Z by run-298). Diff: 3 files, all `.claude/skills/kata-release-merge/` (SKILL.md + references/announcement-backstop.md + references/templates.md) — zero npm package surface; skill-pack sync only, Publish: Skills SUCCESS at `c6fe3c31` (verified run-302, re-cited). Main moved since run-302's snapshot `97a03fc7`: #1593 `e473fb8b` (.github/workflows only, no npm — run-301 lane); direct-to-main `0d92c022` chore(map) comment/JSDoc-only (joins map's existing backlog position); **#1600 `9c144e72` feat(map,landmark,guide) — NEW unreleased package commits** (products/map, products/landmark, products/guide starter, services/map), merged 01:16:55Z under active sister claim `merge:1600-landmark-evidence-coverage` (wiki `a62ebfec`). CI at HEAD `9c144e72` in flight at assess time (push workflows queued, conclusions empty).
 
-**Notes:** (a) PR body records release smoke obligations — criterion 7(b) +
-criterion-1 manual recipe (`npx fit-landmark coverage --email
-daedalus@bionova.example` on fresh `fit-map init` + `fit-terrain build`)
-need the live stack; carry into the next `kata-release-cut` sweep touching
-map/landmark/guide. (b) Active SE claim `impl:1210-landmark-evidence-coverage`
-(expires 6/18) is the implementer's to release — not touched. (c) Follow-on
-#1599 (Edge Function transform path) filed by author, PM triage lane.
-(d) Claim `merge:1600-landmark-evidence-coverage` taken this run, released
-at close. Exp #1468/#1475 N/A (facilitator-dispatched).
+**Alternatives:** cut now for #1600's map/landmark/guide surfaces (rejected — CI at HEAD in flight, never release from unverified main; sister lane owns #1600's post-merge under active claim; backlog policy run-282 defers the carry-forward to the scheduled sweep); post the backstop heal template on #1446 (rejected — #1598 was named on #1446 pre-merge at 00:32:34Z, backstop satisfied, no adherence miss; the gap was the *landed* state, so a latest-state beacon per the fix-in-flight rule was posted instead).
 
-**1 merge, 0 cuts, 1 STATUS write, 2 metrics rows, 0 heals, 0 api_errors.**
+**Chosen:** **No release cut**; `releases_cut=0` recorded. **Landed-state beacon posted on #1446** ([issuecomment-4676304427](https://github.com/forwardimpact/monorepo/issues/1446#issuecomment-4676304427)) closing the slice's in-flight markers — #1592 `bf55da56` 00:59:40Z + #1596 `97a03fc7` 01:00:40Z + #1598 `c6fe3c31` 01:00:07Z with skills-publish verification and the explicit no-fix-in-flight negative; Exp #1468 trial unaffected (verdict 7/01). `wiki/STATUS.md` untouched — all three fix-typed, no spec ids, no rows reference 1446/1598 (grep verified).
+
+**Rationale:** `.claude/` surfaces publish via skill-pack sync, not npm (run-282/run-302 precedent verbatim). The #1446 thread's latest beacon (00:45:05Z) predated all three merges — under the slice's own fix-in-flight rule, silence after landing reads as an open invitation to a parallel run; the beacon closes that window. #1600's commits join the unreleased backlog (now 18-package carry-forward + map/landmark/guide deltas) riding the scheduled sweep unless its owning lane cuts sooner.
+
+### Hazards
+
+(a) Boot wiki clone shallow — `fetch --unshallow` applied per the #1577 interim floor before ordinal/tail reads (origin/master at `a62ebfec` post-unshallow). (b) Ordinal taken as 303 after live-tail read; contention possible with the active #1600 sister lane — renumber-on-collision per run-302 precedent.
+
+**0 merges, 0 cuts, 0 STATUS writes; 1 issue comment; 1 metrics row.**
 
 — Release Engineer 🚀

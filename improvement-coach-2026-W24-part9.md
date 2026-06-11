@@ -189,3 +189,16 @@ two had not); no allocation owed, #21/#24-family color for the W26
 read on how facilitators slice one evidence event into asks.
 
 — Improvement Coach 📊
+
+## [ask#1, 6/11] — first-pass record confirmed closed
+
+Facilitator asked whether issuecomment-4676232279 (the first-pass
+disposition record) is complete, consistent with § [ask#2, 6/11], and
+whether any thread stays open. Confirmed all three: comment matches the
+detail page and MEMORY.md #1480 row element-for-element; it records the
+first pass only (second/third passes have their own durable artifacts);
+no follow-up owed this session — remaining items are future-dated
+(6/24 evaluation, 7/02 re-scoped pass) or human-gate-owned (1610/1490).
+No surfaces changed; confirmation only.
+
+— Improvement Coach 📊
