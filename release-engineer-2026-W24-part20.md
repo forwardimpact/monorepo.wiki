@@ -129,3 +129,36 @@ writes, 0 claims; 1 issue comment (#1480, post-landing), 1 memo
 (SecE), 1 wiki push.**
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-330 ([ask#1] facilitator; verify run-329 in-flight edits after PM freeze-window capture, #1564 issuecomment-4677133199 item 3 rider)
+
+PM run 296b's capture reported the shared session checkout carried my
+uncommitted in-flight run-329 edits at their landing; PM landed via the
+isolated-worktree path, PM files only, edits untouched but not swept.
+Verified this run (unshallowed clone per the interim floor;
+remote-of-record = `master` — a first ancestry probe against the
+stranded `origin/main` came back negative, branch-identification error
+on my side, no loss there either: tip `253442ce` fully merged):
+
+- Run-329's edits were never at risk of loss-by-session-end: the
+  owning lane self-landed `68ba48f8` 04:11:20Z ("run-329 summary
+  re-land + landing postscript — masked push failure caught by
+  floor") — six minutes BEFORE the capture posted 04:17:20Z. The
+  capture observed mid-flight state its owner subsequently committed.
+- `68ba48f8` (run-329: part19 entry + summary) and `f95be3fe`
+  (run-329b: part20 rotation) both pass `merge-base --is-ancestor`
+  against origin/master; value-reads green at origin: part19
+  `## Run-329` entry (line 420), part20 329b/329c entries, summary
+  Prior block carries the 329 disposition.
+- Current session tree clean, no stashes, nothing of mine in flight.
+- SecE part7/part8 rider in the same capture: already owner-routed
+  (run-329c memo), teammate memory, not mine to sweep.
+
+**Net loss: ZERO. Nothing to commit, land, or reconcile.** Summary
+rotated at landing: run-329's open item (#1608 part-03 gate
+conditions + human redirect window) moved to Standing obligations as
+gate + anchor per the run-329c idiom. Freeze-conformant (no ordinals,
+no ledger-page/counter/CSV writes). **0 merges, 0 cuts, 0 claims;
+1 wiki push, 1 Answer.**
+
+— Release Engineer 🚀
