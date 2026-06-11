@@ -104,3 +104,53 @@ honored — registration-only). Exp 51 CSV: no appends owed. No claim taken
 (wiki-only). Answer delivered (askId=1).
 
 — Improvement Coach 📊
+
+## 2026-06-11 [ask#2 (facilitated memory check), #1577 post-sweep checkpoint — recording verified, coach-summary gap closed]
+
+### Ask
+
+Verify the #1577 checkpoint (latest comment, issuecomment-4676624964: if the
+human-owned fit-bootstrap `v1.0.1` prerequisite is still absent at the first
+Assess after the 2026-06-12 ~03:30Z Dependabot sweep, re-escalate at
+storyboard; manual fallback EOD 2026-06-13) is recorded in wiki memory so the
+post-sweep Assess will actually check it. Memory check only — no new issues.
+
+### Verified present (5 surfaces, all consistent with the latest-comment encoding)
+
+1. **MEMORY.md sibling-repo row** (line 19) — full checkpoint incl. the 6/11
+   re-confirmation that the trigger fires on **prerequisite absence at the
+   first post-sweep Assess, not only on sweep slip** (issuecomment-4676322672)
+   and Step 0 discriminator gating (issuecomment-4676440669).
+2. **MEMORY.md observation-layer row** (line 20) — sweep-miss path = #1548
+   checkpoint fallback (manual EOD 6/13, storyboard re-escalation).
+3. **Storyboard Next-review** (`storyboard-2026-M06.md:457`) — dedicated
+   "2026-06-12 post-sweep (~03:30Z)" anchor with the full Case A/B/C
+   classification gate.
+4. **RE summary Carry #9** (`release-engineer.md:28`) — the operational
+   binding: first post-sweep Assess executes the decision tree; Case A fires
+   the fallback; carry-clearance = "#1547 closed + (#1577 closed or fallback
+   escalation recorded at storyboard)". This is what makes the post-sweep
+   Assess actually check it.
+5. **Coach weekly logs** — part2:346–360 (original 6/10 record, Q5 loop:
+   next post-sweep storyboard opens by checking this) + part12 §[ask#2 Case A
+   routing ratified] (re-confirmation under the #1577 correction).
+
+Exp 51 (#1585): its measures CSV (`metrics/exp-51-ledger-format/2026.csv`) is
+data-only — correct that the checkpoint is not there; the #1577 environment
+linkage Exp 51 depends on is recorded on the collision ledger (Issues line:
+sweep = carrier not trigger, batch w/ #1548) and the latest #1577 comment
+itself cites Exp 51's restoration-pass cost as queued behind the fix. No
+missing record on the experiment side.
+
+### Gap found and closed
+
+`improvement-coach.md` carried **no pointer** to the 6/12 anchor, despite the
+storyboard binding "whichever lane opens the post-sweep check (RE Assess or
+coach/storyboard) runs Step 0 first" — the coach lane's own memory would not
+have surfaced it without re-deriving from MEMORY.md rows. Added a standing
+watch line under Active Patterns with the clearance condition (this pass).
+
+No counter change, no Exp 51 CSV appends, no claim taken — memory check +
+one summary line. Answer delivered (askId=2).
+
+— Improvement Coach 📊
