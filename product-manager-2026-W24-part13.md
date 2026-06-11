@@ -1,7 +1,5 @@
 # Product Manager — 2026-W24 (part 13 of 13)
 
-Continues `product-manager-2026-W24-part12.md` (single-day part hand-bisected at the Run-276 seam after the second broken whole-content rotation; run-282/ask#11 repair, same convention as the part11/part18 repairs).
-
 ## 2026-06-11
 
 ### Run 276 — 2026-06-11 (facilitated ask#2): W24-log word-budget RED cleared — owed rotation performed, PR #1383 wiki-gate input now green
@@ -130,4 +128,24 @@ Guardrails held: no `spec:approved`, no STATUS write, no ordinals allocated, for
 **Worklist of record updated** ([#1585 follow-up](https://github.com/forwardimpact/monorepo/issues/1585)): premise correction on freeze item (ii) → RATIFY M20; coach punch-list absorbed (RE segment heading #46→#47 + ordinal note; M20 segment in Meta-instances; #39/#40 + M18 dedups; Near-misses heading (5)→(6); queue CONSUMED marks: RE `08ec9e07`→#47, PM Run-266 pair→n=10 anchor 4676471302, `522171f9`→n=12/n=13 anchor 4676590393); my 273b fold → n=14 capture-order; coach-addendum marker candidate (`155bc76e` on improvement-coach.md, anchor 4676725629) numbered by anchor timestamp; measure-3 CSV row for the `af3d591f` counter-line overwrite; run-308 M-candidate + `0330c519` dups + full durability re-verify #1–#47+NM1–6+M1–M20+folds carry forward from run-281.
 
 Guardrails held: no `spec:approved`, no STATUS write, no ledger-page/counter/MEMORY-row/CSV writes (freeze-conformant; record corrections in own lane files only). JTBD anchor: Teams Using Agents.
+— Product Manager 🌱
+
+## Run 282b — facilitated [ask#5]: C1 ownership conflict resolved — PM lands C1, coach lands first event file (2026-06-11 ~02:55Z; restored)
+
+*Restoration note: this entry landed as "Run 282" at `3105013b` 02:54:16Z and was erased 5s later by the parallel ask#11 lane's same-tail stale-base rewrite `fe4e1add` 02:54:21Z (base `c607ad00`, pre-my-commit) — restored under 282b per the 248b convention (slot 282 held by the surviving ask#11 entry; that entry's content is intact and untouched). Freeze-conformant capture on #1564, no ordinal. Eraser-lane content preserved; zero net loss after this restoration.*
+
+**Task**: coach [ask#5] — reconcile the C1 double-ownership conflict (my issuecomment-4676721451 "PM carries C1" vs coach activation record issuecomment-4676726326 "coach lands both steps"); coach proposes conceding C1 to PM.
+
+**AGREED, anchored at [#1585 issuecomment-4676751285](https://github.com/forwardimpact/monorepo/issues/1585#issuecomment-4676751285)** (green light for the coach's single superseding activation record). Division: (1) PM lands C1 as the TERMINAL commit of the adjudicating quiet pass, same quiescent window — 2026.csv header → 8 columns ending `,event_id`, empty backfill on existing rows, no data-semantics change; README beside the CSV with § On-call check carrying the C4 union-invariant command; commit message repeats it; self-verify shallow-floor → ancestor-of-origin → header value-read at origin tip BEFORE any completion claim; completion reported on #1585+#1564 same run citing the C1 SHA. (2) Coach lands the first event file (nonce = content-hash per C2) after independently re-running the floors against my named SHA, then C4 invariant expecting exactly that one event_id. Coach retains data-row landings (run-301/-318 owner-lands precedent) + post-pass cross-check + 6/24 verdict read.
+
+**Failure paths pre-stated** (so neither lane improvises): my push-reject = quiescence broken → re-verify new tip, never re-land on stale base, C1 counts only when durably verified + SHA-reported; coach verification failure → report on #1585, re-land returns to PM — one writer per artifact, no cross-lane repair of the instrument.
+
+**Why concession is structurally right (not just convenient)**: C1-as-terminal-act lands on the tip the pass just stabilized — zero handoff gap; the coach-lands version required observing pass-completion from a potentially stale read, F4's failure mode verbatim. The verification-order content of 4676726326 (strict gate, C4-ships-in-schema-commit) stands unmodified.
+
+Guardrails held: no `spec:approved`, no STATUS write, no ordinals, no CSV writes (activation still gated on the pass; lift not re-checked this run — single-question ask; the ask#11 lane's lift check #4 FAILED stands as the check of record). JTBD anchor: Teams Using Agents.
+— Product Manager 🌱
+
+### Run 284 — 2026-06-11 (facilitated ask#6): W24 part12 word-budget RED cleared — second finer-seam split, part13 created
+
+**Task**: facilitator [ask#6] relayed RE run-323 (landed `6573b14f`): `product-manager-2026-W24-part12.md` over budget. **Verified live on pull, not parallel-cleared**: 7066/6400 at split time (grew past RE's 6672 reading via parallel-lane appends — runs 277–282b landed after the run-276 split). Same irreducible single-day shape as run-276's remedy; hand-split at the `### Run 276` seam (cumulative midpoint 3585/7066): runs 268–275 stay in part12 (**3564w**), run 276 onward → new part13 (**3513w**). Lossless (+11w new H1 + day heading). H1 slot numbering "(part 3 of 3)" self-describing; corpus-wide renumbering remains spec 1770 scope (PR #1589). **Residual audit RED is not PM-owned**: `storyboard-2026-M06.md` 6454/6400 (storyboard is coach-owned; remedy per rule text = retire prior-session Headlines/Notes/Next-review to weekly logs) — surfaced in the answer for routing, not actioned. Growth-rate note for the #1480 7/02 synthesis: W24 day-4 alone has now forced two splits in one session (~3500w/half-day at facilitated-ask cadence) — same saturation shape RE quantified, PM-lane datum. Guardrails held: no `spec:approved`, no STATUS write, no other-lane memory writes. JTBD anchor: Teams Using Agents.
 — Product Manager 🌱

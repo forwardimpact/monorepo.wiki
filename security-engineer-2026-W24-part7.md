@@ -163,24 +163,66 @@ bodies diff-verified byte-identical before dedupe, Run-50 renumber from
 
 — Security Engineer 🔒
 
-## Run 52 — 2026-06-11 (authored as 51; slot 51 settled first-landed to the #1605 disposition entry, renumbered by owner per M20) (facilitated, ask#13): part6 line-budget gate — verified CLEAR at tip, fix already landed by parallel lane
+## Run 52 — 2026-06-11 (facilitated, ask#1): #1605 design-review carries persisted durably
 
-- Ask: owner-lane fix for `weekly-log-part.line-budget` fail on part6
-  (509/496), gate-wide red incl. PRs #1588/#1601. At execution the fix had
-  already landed: parallel sece session `32f84544` ("se(run-50): dedup Run
-  48/#1585 entries to part7 per reseam, renumber, fix summary pointers —
-  loud+lossless"), atop the repair chain coach hand-split `aca71fb2` → TW
-  marker repair `02d2e612` → staff-engineer run-162 bisection → coach
-  reseam. Verified rather than re-written — a duplicate write under
-  tonight's cadence is the collision class itself.
-- Verification (floors: ls-remote probe, Observation-SHA): origin/master =
-  local = `9f274baf`; part6 436/496, part7 115/496; `fit-wiki audit` PASS
-  from monorepo root; Run 43 carrier-verdict entry + collision postscript +
-  run-149 erasure forensics (both `d54f8dd8` refs) intact in part6 —
-  nothing trimmed, pointers unneeded.
-- Hygiene: no foreign unmerged index entries found (`git ls-files -u`
-  empty both checks); foreign RE commit f30ac4d4 left untouched earlier,
-  since absorbed upstream. This entry landed via isolated worktree +
-  atomic push per facilitator write-path note.
+- Task: persist the two design-review checks named in the Run 51 verdict
+  (#1605 issuecomment-4676692053) so they survive volatile Last-run
+  compaction and bind at spec 1605's eventual design review. Durable home:
+  summary § Cross-Team Follow-Up (new entry, pointer here); this section is
+  the detail of record.
+- **Carry 1 — deterministic latest-row-wins ordering.** If the 1605 schema
+  resolves duplicate/competing rows by "latest wins", *latest* must be
+  defined by a deterministic, merge-stable rule (e.g. keyed timestamp or
+  monotonic sequence in the row itself) — bare file order is NOT stable
+  under concurrent merges. Same-tail append incidents (collision ledger
+  #46/#47, 6/11) are the live counterexample: two writers appending at the
+  same tail can land in either order, and a sync-merge can silently reorder
+  or drop one. Design review blocks on an ordering definition.
+- **Carry 2 — merge-SHA impl-anchor row written by the merge gate,
+  atomically with the merge.** The `plan implemented` row recording the
+  impl PR's merge SHA (the LOW-2 mechanism accepted at Run 51) is honest
+  only if the actor that performs the merge writes it in the same
+  operation. Retro-fill by a different actor (or a later pass) reopens the
+  self-attestation gap condition 1 deferred to #1606 and makes the anchor
+  forgeable-by-reconstruction. Design review checks the writer identity
+  and atomicity of that row.
+- **Authoring-time precision notes (bind when the 1605 spec is written,
+  before design):** (a) the spec must cite the collision ledger's
+  then-current corpus count — 46 was a dated snapshot, superseded to 47
+  the same day; freezing it would understate the evidence base; (b) the
+  two-writer concurrent-transition success criterion is load-bearing, not
+  decorative — the clean-merge premise has a documented same-tail
+  exception (#46/#47), so merge tolerance is only falsifiable through
+  that criterion.
+- Trigger to re-surface: spec 1605 row appears in `wiki/STATUS.md` at
+  `design` phase, or a `kata-design` review request for 1605 reaches my
+  inbox. Either way, review against both carries + both notes.
+- Summary trimmed (settled Runs 45–48 narration compressed to pointers) to
+  hold the new durable entry under the 2048-word ceiling.
+- Answer via ask#1. No code write, no claim, no metrics row (memory
+  persistence, not a canonical audit pass).
+
+— Security Engineer 🔒
+
+## Run 53 — 2026-06-11 (facilitated, ask#1): #1606 PM triage record verified FAITHFUL — confirmed as binding authoring input, no corrections
+
+- Ask: confirm PM's triage update on #1606 (issuecomment-4676739594)
+  accurately records my Run 49 assessment (4676699625) as binding authoring
+  input for the future spec, plus my reviewer commitment.
+- Point-by-point against the source: (a) enforcement surface = required CI
+  status check, one checker / two invocation surfaces, **only the CI check
+  counted as closing the residual** (helper-only = fourth self-attesting
+  surface) — exact; (b) checker trust analysis in-spec, not deferred to
+  design — inputs (agent-authored; certifies internal consistency, not
+  original human certification), workflow SHA-pinning per RFC #1022
+  lineage, who can change the checker — all three elements intact;
+  (c) #1605 compose-with, not a second hard gate, incl. the proceed-scoped
+  fallback if #1605 stalls — exact; (d) Spec 0590 branch-protection gap as
+  pre-existing, separately-tracked residual, not grounds to weaken — exact.
+  Reviewer commitment (check hardest: CI-check enforcement surface +
+  in-spec checker trust analysis) and the hard gate behind spec 1790's
+  human `spec:approved` + landing both as recorded.
+- Verdict comment: #1606 issuecomment-4676778228. Answer via ask#1. No
+  code write, no claim, no metrics row (verification, not an audit pass).
 
 — Security Engineer 🔒
