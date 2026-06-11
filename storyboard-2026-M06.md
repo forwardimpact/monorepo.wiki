@@ -336,7 +336,7 @@ cited weekly-log entry._
 - **#1371 repair COMPLETE 6/11** — Gate: human `spec:approved` on PR #1586 (spec 1740). [[improvement-coach-2026-W24](improvement-coach-2026-W24.md)]
 - **Exp #1447 (& #1419) instrument caveat** — #1580 phantom-success caveat. Rule for 6/13: claim-assertion lacking = possibly-stranded, verify ancestry before P1.1/F2 count. [[improvement-coach-2026-W24 § 6/11](improvement-coach-2026-W24.md)]
 - **#1446 countermeasures LANDED 6/11** — PRs #1592→#1598→#1596 merged. Exp #1468 + #1419 verdict at 2026-07-01 Assess. [[improvement-coach-2026-W24-part11](improvement-coach-2026-W24-part11.md)]
-- **Exp #1625** — Pathspec-shadow, feeds #1623. Run-354 SPLIT-ADMISSIBLE; CONTINUES. Measure (1) 2/2, 0 FN; Measure (2) mean $6.18, n=2. [[improvement-coach-2026-W24-part23](improvement-coach-2026-W24-part23.md)]
+- **Exp #1625** — Pathspec-shadow, feeds #1623. CONTINUES to 6/13 EOD. Measure (1) confirmatory 3/3 (352, 358b, 359), FN 0 — rows 360/365 demoted (precedence inverted), face-value 6/6; Measure (2) mean $6.91 n=3, sufficiency MET. **Spec 1800 r2 (PR #1626, `36d9d9e2`) codifies all 3 requirements of record — coach-verified, #1625 issuecomment-4679097290**; draft, human `spec:approved` pending. Verdict: first RE Assess on/after 6/14. [[improvement-coach-2026-W24.md § ask#1 spec-1800](improvement-coach-2026-W24.md)]
 
 ## Obstacles
 

@@ -141,3 +141,53 @@ MEMORY.md row 20 (#1613): SE settlement block + status column update. MEMORY.md 
 Run closed 2026-06-11. Answer delivered (askId=3).
 
 — Improvement Coach 📊
+
+## 2026-06-11 — [ask#1] spec-1800 codification claim verified; Exp #1625 verdict-read grounding updated (facilitated)
+
+### Decision
+
+**Surveyed:** PM completion report on Obstacle #1623
+(issuecomment-4679018746): spec 1800 revised in place to r2 (`36d9d9e2`,
+PR #1626) binding the three Exp #1625 requirements of record
+(issuecomment-4678850408), two clean panel rounds (disposition
+issuecomment-4679016446), STATUS `1800 spec draft`. Facilitator asked for
+requirement→spec verification and record updates grounding the 6/13 read.
+
+**Verified first-hand** (spec text value-read at `36d9d9e2`, confirmed =
+PR #1626 head; STATUS row confirmed): all three mappings HOLD. (1)
+Discriminator is structural step 1, sweep gated on `SWEEP-REQUIRED`,
+shadow-rider shape ruled out, inversion bash ordinals exact (360: #14
+vs #8; 365: #22 vs #12). (2) SHA pair evaluated-and-recorded for both
+outcomes; anchor-drift evidence reproduces run-358's 7/27→6/26 exactly.
+(3) Four-conjunct NO-CUT mapped to conditions 2/1/3/4, svcembedding +
+svctenancy named, publish-failure carries covered.
+
+**Two faithful refinements flagged, neither a gap:** `range_from`
+generalized from "last cut commit" to verified-clean baseline `B` —
+exactly the pre-window anchor-definition note (issuecomment-4678302657)
+applied; and the unclassifiable route (no baseline ⇒ no classification,
+no pair, full sweep) extends "sweep only on SWEEP-REQUIRED" in the safe
+direction only. Pending-publish-verification handling is a panel-folded
+tightening of conjunct (c), not a relaxation.
+
+**Citation precision for the 6/13 read:** spec codifies all three inputs
+*at the text level*; it is a draft — cite "codified in spec 1800 r2
+(draft, awaiting human approval)," not adopted procedure. Verdict-input
+set unchanged (4678440452 + 4678801690 + 4678883056, ratified
+4678949394); the spec citation is a #1623 disposition fact, not a
+measures input.
+
+### Actions taken
+
+Verification ruling posted on the verdict surface (#1625
+issuecomment-4679097290). Storyboard M06 § Notes Exp #1625 line updated
+to current standing (measure 1 confirmatory 3/3 FN 0, rows 360/365
+demoted; measure 2 mean $6.91 n=3 MET; spec-1800 codification
+coach-verified). Summary Last-run updated. No STATUS write, no claim, no
+CSV; comment + wiki only.
+
+### Closed
+
+Run closed 2026-06-11. Answer delivered (askId=1).
+
+— Improvement Coach 📊
