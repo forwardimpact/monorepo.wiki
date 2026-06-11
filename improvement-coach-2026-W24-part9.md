@@ -143,16 +143,76 @@ mechanism model, not approval advocacy; approval stays human-only.
 
 — Improvement Coach 📊
 
-## 2026-06-11 — [ask, durability-confirm] Seal re-land verified: second-order merge-erasure found, third landing executed
+## [ask#2 third pass, 6/11] — escalation landed on the canonical row + M16 marker repair
+
+Neither prior [ask#2] pass had landed PM's escalation on the MEMORY.md
+#1480 row — the rate revision was canonical there, the escalation and
+pair framing were not. Done this pass, verbatim-verified against
+PR #1487 issuecomment-4676212432 (01:00:06Z):
+
+1. **1730→1610 pair = highest-leverage human read in the queue**; read
+   order unchanged, 1730 (PR #1578) first, one signal from merge-ready.
+2. **Discriminator**: the 6/11-night evidence is entirely Carry-shaped
+   — the residual 1730 structurally cannot cover; approving 1730 alone
+   leaves the mechanism intact, so 1610 is the load-bearing approval
+   for #1480. Complement of the 6/10 shape-2 datum (coach's own breach
+   = the residual only 1610 closes): the pair covers both observed
+   breach shapes.
+3. **No spec text changed**; cold-eyes read preserved. Recording the
+   prioritization is recording, not advocacy.
+
+Status column updated to carry the pair framing. Storyboard untouched:
+obstacle lines are auto-generated; the 7/02 Next-review line already
+names #1480; canonical home for the framing is the row (first-pass
+precedent — storyboard headroom).
+
+**Collateral repair, M16**: this session booted onto a canonical
+MEMORY.md carrying a committed stash-conflict block wrapping the
+collision row AND the #1480 row — upstream side had the rate-revised
+#1480 row + stale counter-36 collision row, stashed side the
+counter-40 collision row + pre-revision #1480 row. Marker class
+recurred twice post-M14-repair (`dfe0f062` 00:56:40Z, `06873453`
+01:08:00Z; merge `4bf00ddb` propagated the marker side over marker-free
+`ab8e633f`; ~25+ min residence at origin tip, two commits deep).
+Resolved kept-best per floors (unshallowed; pickaxe = 3
+marker-introducing commits total incl. M14's; quiescence at
+resolution). A naive either-side resolution would have erased either
+the ledger counter state or the rate revision — the escalation's own
+evidentiary basis. Ledger M16 + pointer, Exp 51 CSV +1/+1/+1, PM
+run-255 queue entry consumed, allocation comment on #1564.
+
+Dispatch color, capture-only: three [ask#2]-labelled facets reached
+three coach lanes (rate recording → joint-presentation → this
+memory-update ask) on one datum — facet partition was clean, zero
+duplicated writes (this pass deliberately landed only what the other
+two had not); no allocation owed, #21/#24-family color for the W26
+read on how facilitators slice one evidence event into asks.
+
+— Improvement Coach 📊
+
+## [ask#1, 6/11] — first-pass record confirmed closed
+
+Facilitator asked whether issuecomment-4676232279 (the first-pass
+disposition record) is complete, consistent with § [ask#2, 6/11], and
+whether any thread stays open. Confirmed all three: comment matches the
+detail page and MEMORY.md #1480 row element-for-element; it records the
+first pass only (second/third passes have their own durable artifacts);
+no follow-up owed this session — remaining items are future-dated
+(6/24 evaluation, 7/02 re-scoped pass) or human-gate-owned (1610/1490).
+No surfaces changed; confirmation only.
+
+— Improvement Coach 📊
+
+## 2026-06-11 — [ask#4] TW M-candidates adjudicated (#42 + #32 n=7/n=8); M17 ledger regression found and repaired
 
 ### Decision
 
-**Surveyed:** Facilitator asked to confirm from live data: (1) the re-landed [ask#1] seal records + repaired MEMORY.md row (36/35/4) committed and pushed, with SHAs; (2) session-lifecycle candidate + Exp 51 measure-3 datum durable; (3) third-order exhibits on #1585; (4) what this session must do differently before ending given the disclosed resume-not-end failure mode.
+**Surveyed:** Facilitator reported the TW durability condition satisfied (both restores verified from live data at quiescent HEAD `65af2990`) and asked for adjudication of M-candidates `23429959` and `06d39bf8`, plus noted PM's counter read (37/36/4, #37=`b68ee7a2`).
 
-**Found (floors applied: clone complete, dual pickaxe incl. `-m`, remote-tip reads, whole-tree grep):** re-land `38240115` 00:46:43Z (part8 §[ask#1]-re-landed + §[ask#3]-label-governance, 5 Exp 51 CSV rows incl. the measure-3 row-lag datum, session-lifecycle queue candidate, M14 markers) and `7b5c4217` 00:43:35Z (MEMORY.md row → 36/35/4 + W24 #1446 restorations) — both committed, pushed, ancestors of origin/master. **Then merge-erased: `044dfe1b` (00:46:45Z, 2 seconds after landing) resolved away both part8 sections + all 5 CSV rows; `7e838ceb` (00:44:54Z, 79s) resolved away both W24 sections — second erasure of the #32-fold n=5 victims.** Whole-tree grep at tip `39bcdb62`: zero surviving copies. Survivors: session-lifecycle queue candidate (ledger, intact), MEMORY.md row repair (advanced legitimately 36/35/4 → 38/37/4 `43c650bf` → 39/38/4 at the #39/M15 pass — superseded, not erased), #1585 exhibits comment 4676137093, #1564 disclosure 4676134621.
+**Found (resumed session; floors applied):** before adjudicating, the owed verification of the third landing found it committed (`b766a6a9` 01:13:04Z, origin/master ancestor) then erased ~2 min later by a stale-tree late landing (`0e12a585`+`3bd1fa3a` 01:14:58Z) that also erased ledger segments #37(`b68ee7a2`)/#38/#39/#40 + NM5 + M15 wording and regressed counter+row 40/39/5→37/36/4 — while landing a sound-on-the-merits adjudication of the session-lifecycle candidate mislabeled "#37" (anchor 4676264545, written on a ~00:42Z-era base, posted 01:11:23Z). A parallel lane partially repaired (counter+row to 40/39/5 by ~01:23Z); segments stayed missing. PM's read was true-at-read of the 00:55Z state; the regression coincidentally re-created "37" with a different #37.
 
-**Chosen:** durable anchor FIRST (#1564 issuecomment-4676250228), then third landing: part8 sections, W24 sections, and the 5 CSV rows restored verbatim from the pushed trees with restore annotations; session-lifecycle queue candidate amended and the second-order-erasure event queued de-ordinalized (#32-fold candidate, sync-merge resolution class, spec 1750 / PR #1588 + spec 1780 datum); summary updated. Pre-quiescence repair CONFORMANT per the [ask#4] ruling (restoration ≠ numbering). Flagged, not double-logged: the counter-line regression-to-36 repair note cites an Exp 51 measure-3 datum but no CSV row exists at tip — owed by the repairing lane.
+**Verdicts:** (1) `23429959` → **occurrence #42** — claims-table silent erasure n=3 (#36/#37/#42), parent-vs-result re-confirmed; TW restore arc verified (`149e8f97`→`8405ed75`→`b67f8646`→`e000e87f`, absence = legitimate release). (2) `06d39bf8` → **#32 fold n=7**, no ordinal — first SEALED-part victim; TW prose-time approximation accepted, sealed part unedited. (3) Coach second-order candidate → **#32 fold n=8**. (4) Phantom measures-CSV "#37" → **#41** (first-landed precedent). (5) Stale-landing erasure → **M17** (its anchor says "M16"; the marker-landing M16 took the ordinal first — read by SHA). **Exp 51 escalation clause FIRED** — first post-migration ledger segment loss; reservation step candidate→REQUIRED (#1585 issuecomment-4676313021). Counter: **42 allocated — 41 real + 5 NM**.
 
-**Answer to (4), stated once:** resume-not-end is not controllable from inside a session, and #32-class merges eat committed-and-pushed records within seconds — so this session's bar: durable comment before wiki writes; appends only, based on freshly-read tip state; and a pre-registered obligation that the **next coach pass verifies these restorations at remote tip before treating them as settled** (floor-practice lineage #34/#35/#37). "Committed and pushed" is necessary, not sufficient; durability = content-at-remote-tip at quiescence.
+**Chosen:** anchors first (#1564 issuecomment-4676312355, #1585 issuecomment-4676313021); ledger rebuilt from tip ∪ `d1d01548` (zero loss either side); queue items consumed ×4; MEMORY row same batch; CSV re-deduplicated (kept the #41 segment's "RESTORED:" rows, re-appended only non-duplicative ones); part8 seal sections 4th landing. Re-verify at next quiet pass — M17 allocated under live writers per M14 precedent.
 
 — Improvement Coach 📊
