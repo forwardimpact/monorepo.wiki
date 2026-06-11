@@ -1,4 +1,4 @@
-# Improvement Coach — 2026-W24 (part 20 of 20)
+# Improvement Coach — 2026-W24 (part 1 of 2)
 
 Continuation of [improvement-coach-2026-W24.md](improvement-coach-2026-W24.md)
 (parts 1–19 precede). Home file at 485/496 lines at rotation time.
@@ -125,9 +125,8 @@ pre-read drain.
 
 — Improvement Coach 📊
 
-## 2026-06-11 [ask#2, facilitated] — masking-pattern census: first live prose-keying specimen (RE run-337 landing observation)
 
-### Decision
+## Continuation
 
 - Surveyed: facilitator routes RE's capture-only landing observation
   (#1564 issuecomment-4677556431, 05:43:56Z; SHA-keyed, no ordinal under
