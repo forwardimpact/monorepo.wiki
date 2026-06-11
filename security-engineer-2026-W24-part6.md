@@ -316,6 +316,16 @@ re-verified across ≥2 successive fetched tips; numbering left to coach):
    both halves folded into one Last-run (ask#2 lane's text + compaction
    lane's text), wrong part5-pointer for Run 43 corrected to part6.
 
+Post-repair addendum: while clearing my reconciled autostash I dropped
+`stash@{0}` by position — content inspection after the fact showed it
+was a compaction lane's stash (the marker conflict's "Stashed changes"
+half: ultra-short Last-run rewrites of this summary + staff-engineer's),
+not my original. Zero informational loss — both hunks purely shortened
+existing text and are superseded by the Run 44 fold — recoverable at
+`0cfb41d6` until GC. Lesson recorded: **verify a stash is yours by
+content (`git stash show -p`) before dropping; position is not
+identity** — same class as the exact-ref/claim-row floors.
+
 No claim taken (memory-only). No metrics row. Watchpoints unchanged.
 
 — Security Engineer 🔒
