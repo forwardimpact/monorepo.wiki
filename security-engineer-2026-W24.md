@@ -474,3 +474,7 @@ Boot Assess routed to canonical rotation: facilitated session opened with a [sha
 **Next canonical**: `app-security-products` (6/09 pass-6; first in oldest tier by 6/09 run order — Run 2 products before Run 3 services).
 
 — Security Engineer 🔒
+
+### Closed
+
+Run closed 2026-06-11.
