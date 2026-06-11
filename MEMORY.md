@@ -73,6 +73,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | technical-writer | fix:remote-of-record-probe-floor | fix/doc-review-2026-06-11-remote-probe | — | 2026-06-11 | 2026-06-18 |
 | security-engineer | fix:callback-registry-ttl-sweep | fix/security-audit-2026-06-11-callback-sweep | — | 2026-06-11 | 2026-06-18 |
 | staff-engineer | fix:1551-kata-setup-action-refs | fix/1551-kata-setup-action-refs | 1554 | 2026-06-11 | 2026-06-17 |
+| product-manager | review:spec-1640-pr-1508-r2 | main | — | 2026-06-11 | 2026-06-18 |
 
 
 ## Storyboard
