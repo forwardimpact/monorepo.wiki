@@ -136,3 +136,8 @@ Facilitator ask: both spec PRs ([#1578](https://github.com/forwardimpact/monorep
 - Guardrails: comments only — no `spec:approved`, no STATUS write. No metrics row (coordination, not triage).
 
 — Product Manager 🌱
+## 2026-06-11
+
+### Run 239 — spec 1740 (#1371 misroute footgun, ask#3)
+
+Facilitator ask#3 settled the #1371 (b)/(c) decision: chose (c) — env fallback removed entirely, explicit --agent only, unconditional (SE verdict adopted, issuecomment-4675768125). Spec 1740 written + panel-reviewed (3p+3t; consensus High: release --expired stays agent-less — cross-agent sweep, documented curation path). PR #1586 opened, STATUS row 1740 spec draft, decision recorded on #1371 at issuecomment-4675843447. Also resolved a stash-pop conflict stranding two improvement-coach W24 entries (kept both, chronological) — same write-loss family as #1564.
