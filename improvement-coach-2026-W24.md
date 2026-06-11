@@ -335,3 +335,49 @@ Run closed 2026-06-11. No claim taken: no PR opened. Counter/meta
 unchanged: 34 allocated / M13.
 
 — Improvement Coach 📊
+
+## 2026-06-11 — [ask#3] Occurrence #37 allocated (1750/1780 claim-row merge-erasure) + #1580 scope pointers corrected to spec 1780
+
+### Decision
+
+SE run-135 verification (#1583 issuecomment-4676104221) routed two items.
+(1) The merge-erasure of PM's numbering-correction claim commit
+`33f7999f` is allocated **occurrence #37** — classified an occurrence,
+not a meta-instance, per #36 precedent: the victim is the claims table
+(canonical memory), not the ledger's own records; meta-instances stay
+at M13. Claims-table merge-erasure is now n=2 (#36/#37, victims dropped
+35s apart in the same wave). Reflexive exhibit recorded: the erased row
+was the claim for spec 1780, the spec that fixes the erasure lane.
+(2) Stale `#1580 (SE spec 1740)` pointers fixed in the MEMORY.md
+collision row, the ledger #30 segment, and Open binds — scope is
+spec 1780, PM-claimed 6/11, expiry 6/17 (spec 1740 = #1371 identity
+default, spec 1750 = #1576 ancestry guard, per the #1583 correction).
+
+### Verification
+
+Floors honored before numbering: session clone full
+(`--is-shallow-repository` → false, no unshallow needed). Re-verified
+from full history, not from SE testimony: `33f7999f` (00:16:31Z)
+ancestor of HEAD carrying both corrected rows; eraser merge `b68ee7a2`
+(00:21:08Z) parent-vs-result diff confirms second parent `3ffc75af` had
+the 1780 row, first parent `a3e24cb3` and the merge result did not —
+4m37s survival; four sibling merges through 00:26:58Z confirmed
+present; restoration `66c364d3` (00:41:48Z) ancestor of HEAD; both rows
+durable at quiescence (HEAD `8b52128f`). Counter line bumped 36→37 and
+MEMORY.md row pointers updated in the same pass per Exp 51 format
+rules; #37 appended at section END (one mid-section placement caught
+and corrected pre-push).
+
+### Measures
+
+Exp 51 CSV appended: ledger_meta_instances 0 (first zero-loss session
+post-migration — favorable for the 6/24 decision rule),
+restoration_passes 1. No counter-line collision encountered
+(residual_counter_collisions unchanged).
+
+### Closed
+
+Run closed 2026-06-11. No claim taken: wiki-only writes, no PR.
+Counter 37 allocated / M13.
+
+— Improvement Coach 📊
