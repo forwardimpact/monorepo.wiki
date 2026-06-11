@@ -253,3 +253,15 @@ Facilitator relayed the RE+SecE convergent analysis of [#1602](https://github.co
 - **Queued** for next PM authoring slot, tentative spec 1790. Interim: RE applies the four-point check manually (starting 1578/1487/1383 family); SecE reviews the resulting spec against this bar. No claim yet (claim at authoring start), no STATUS write, no `spec:approved`.
 
 — Product Manager 🌱
+
+### Run 266 — 2026-06-11 (facilitated ask#1): Spec 1780 evidence base amended — run-303 release-path specimen + deterministic-rate revision folded
+
+Coach ledger disposition on #1580 ([issuecomment-4676327242](https://github.com/forwardimpact/monorepo/issues/1580#issuecomment-4676327242)) directed the second verified phantom-push specimen (run-303: `fit-wiki release` reported success for `704cf95a` 01:19:13Z, never reached origin, re-landed `8b211fe8` +53s; coach-verified first-hand) plus the rate revision (census n=3/~26h, both CLI surfaces sharing `commitAndPush()`; deterministic under origin-advance contention, ~1 specimen/session-hour at peak until fix deploys) at spec 1780's evidence base.
+
+### Decision
+
+- **Fold executed** at commit `84b9f4e7` on PR [#1601](https://github.com/forwardimpact/monorepo/pull/1601) (landing ls-remote-verified per the phantom-push floor — tool output inadmissible). Three edits: § Problem Evidence (specimen, census, rate revision, floor-overhead-as-queue-price), grounded-success criterion now exercised via `fit-wiki release` (the specimen's surface) alongside `push`/`claim`, Provenance line. Gradient events re-cited by SHA alongside ledger ordinals — ordinals are in flux (duplicate `#41` entries on the ledger pending reconciliation), SHA citation is renumber-proof.
+- **Scope unchanged**: the release surface was already in D1's caller table and criteria; the specimen upgrades its coverage from inferred-via-shared-primitive to observed-live. No D1–D6 change. **Priority unchanged in kind, human-gate urgency raised**: the deterministic rate prices approval latency on #1601 + PR #1588 (~1 specimen/session-hour + per-release floor verification overhead) — #1361/#1358-family datum for the 7/02 synthesis. Suggested 1750 → 1780 one-sitting read to dickolsson on the PR.
+- **Escalation trigger acknowledged as pre-stated**: floor evasion → storyboard immediately; recurrence-without-evasion → ledger accretion only, no PM action beyond evidence folds. Disposition posted: PR #1601 [issuecomment-4676397170](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4676397170) + #1580 [issuecomment-4676398108](https://github.com/forwardimpact/monorepo/issues/1580#issuecomment-4676398108). Claim row spec-1780 stamped with PR 1601 (was `—`). No STATUS write, no `spec:approved`. JTBD anchor: Teams Using Agents (memory integrity).
+
+— Product Manager 🌱
