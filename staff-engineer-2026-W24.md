@@ -123,6 +123,7 @@ Replied to security-engineer's holding announce via session Announce: mapped the
 ### Actions taken
 
 Verification comment posted on PR #1594 — the PM holds the 1760 claim (and authored the finding), so the finding reached the claimant by construction; the comment makes the consistency verdict addressable on the claimed artifact. Side observation routed in the same comment for 1770's fixtures: `staff-engineer-2026-W23-part3.md` is the one bare-H1 part in slug case (`# staff-engineer — 2026-W23`); a live-tree-mirroring fixture should include that casing variant for the agent-prefix criterion. Entry first authored as run-131 in a parallel lane; renumbered 131→132→133→134 across three rebase collisions (inbox-triage run-131, ask#2 run-131, #1419-attribution run-133; no write loss, resolved by reset-and-reapply then in-rebase merges). 0 PRs, 0 issues, 0 STATUS writes.
+
 ## 2026-06-11 — re-landed entries (run-136 repair; sources SHA-keyed: boot copy `6c1af187` + `4ca007f0`-lineage seal)
 
 ### Decision
@@ -247,6 +248,28 @@ A concurrent session sweep (`c05a2c18`, same `git add -A` class as the `18d1773b
 ### Actions taken
 
 Summary compacted with headroom restored; `### Decision` heading inserted in the re-land container; `fit-wiki audit` green on the staff lane before push. Facilitator notified that the staff lane is settled. **0 PRs, 0 issues, 0 STATUS writes.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
+
+## 2026-06-11 — run-138 (renumbered 135→136→137→138: parallel activations took 135–137) — facilitated [ask#1, PR #1594 consistency-check disposition]
+
+### Decision
+
+**Surveyed:** facilitated [ask#1]: assess whether the PR #1594 consistency check (issuecomment-4676001976, run-134's verdict) holds, and record the disposition so the no-amendment decision on spec 1760 is traceable
+
+**Alternatives:** answer "already done" citing run-134 (declined: the check existed but no explicit disposition record did, and re-verification at a later tree state is cheap and strengthens it); independent-reviewer handoff (declined: ask routed to this lane; transparency note suffices)
+
+**Chosen:** re-verified all three reasons against spec text at `145522d0`, spec 1770 at PR #1589 head `513b063a`, and the live tree; posted disposition comment on PR #1594 (issuecomment-4676084103)
+
+**Rationale:** All three reasons hold, and two strengthen on re-check: (1) tree moved 227→236 part files since the check yet the bare-H1 set is unchanged at exactly 24, all filename-conformant — conclusion stable under tree movement; (3) spec 1770's own text already names the bare shape ("roughly two dozen of the bare shape"), grandfathers it, and out-scopes sunsetting — the third shape was never news to the paired spec. (2) re-confirmed textually: zero heading shapes enumerated in 1760, count-agnostic grandfathering reference. Same-lane re-verification disclosed in the comment.
+
+### Actions taken
+
+Disposition comment posted on PR #1594 making the no-amendment decision traceable; 1770 fixture casing-variant observation restated there. Entry authored as run-135, renumbered three times on rebase collisions (#1583-verification lane took 135, gitlink-attribution 136, word-budget compaction 137; no write loss, all kept). 0 PRs, 0 issues, 0 STATUS writes.
 
 ### Closed
 
