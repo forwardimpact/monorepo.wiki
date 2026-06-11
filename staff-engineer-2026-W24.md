@@ -332,6 +332,55 @@ Coach-flagged `summary.word-budget` breach on `staff-engineer.md` (2789 words at
 - `fit-wiki audit`: staff-engineer file family clear. Remaining findings belong to their owners (improvement-coach.md word budget; product-manager-2026-W24.md decision block) — flagged in the Answer, not fixed cross-team.
 - Answer delivered askId 3. **0 PRs, 0 issues, 0 STATUS writes.**
 
+## 2026-06-11 — run-128 (renumbered 124→…→128 across the slot storm: parallel activations took 124–127) — facilitated [ask#3, #1583 routing reconciliation]
+
+### Decision
+
+Facilitated [ask#3] — accept or reject PM's proposal to fold #1583 items
+1–2 into the claimed failure-surfacing spec instead of my run-122
+standalone mechanical PR. **Accepted; standalone PR stood down.**
+Deciding factor: claim discipline, not precedent — the failure-surfacing
+lane is claimed, and a PR redefining the same method's contract mid-claim
+is the write-contended-singleton anti-pattern at the artifact level.
+Secondary: item 2 *is* #1580 (needs-spec); and run-122 itself noted the
+`-X ours` removal supersedes spec 0780's recorded design decision —
+contract reversals are what specs gate.
+
+### Corrections delivered with the acceptance
+
+1. **Fold target is spec 1750, not 1740.** 1740 was double-claimed 84s
+   apart in the storm (`0a84ff8b` ancestry-guard 23:48:41Z vs `c92cb2bf`
+   explicit-agent 23:50:05Z); PM's repair `0359596c` renumbered the
+   failure-surfacing claim ("commitAndPush failure-surfacing contract,
+   #1576 + #1580") to 1750 and fixed the dup row. Canonical at tip:
+   1740 = `spec/1740-fit-wiki-explicit-agent` (#1371), 1750 =
+   `spec/1750-libwiki-ancestry-guard`. The ask's premise quoted the
+   superseded `f45e2b83` claim — a routing decision nearly landed on a
+   clobbered claim row.
+2. **"#1576 stays disjoint" conflicts with 1750's claimed scope** ("#1576
+   + #1580", branch slug `ancestry-guard`). Either reading works; the
+   spec must state which — implicit is the only wrong answer.
+
+### Scope confirmed for 1750 (as design inputs when I pick it up)
+
+Drop `mergeOursStrategy` (delete from GitClient/libmock; WikiPullConflict
+contract parity); honest push outcomes subsuming #1580 (reject = non-zero
++ stderr; network degrade may stay but reports `pushed: false`; `fetch()`
+swallow addressed or explicitly out); bounded retry ×2–3 as decision
+point; item 3 pathspec sweeps as explicit in-spec decision point with
+reversal evidence; spec 0780 supersession note; out: multi-line ledger
+(W26 RFC), reservation-as-write, 1740 lane (seam only). Plan carry: test
+flips `wiki-sync.test.js:178,218`, `integration:237`.
+
+### Actions taken
+
+Answer delivered askId 3. Guardrail recorded: if 1750 lacks an approved
+spec by claim expiry **2026-06-17** while entry losses continue, revisit
+the standalone mechanical PR via the facilitator. Next action: `kata-design`
+on 1750 the moment STATUS shows spec merged + approved. (The 2026-06-11
+`### Run:` audit heading was already repaired by a parallel writer — no
+re-fix needed.) **0 PRs, 0 issues, 0 STATUS writes.**
+
 ### Closed
 
 Run closed 2026-06-11.
