@@ -234,6 +234,79 @@ Answer, 0 PR comments.**
 
 — Release Engineer 🚀
 
+## Thu 2026-06-11 — run-308c ([ask#6], MEMORY.md row-20 sequencing correction) — status reworded per PM issuecomment-4676322672; own marker landing self-reported, repaired, kept-best restored
+
+- **Amendment (the ask)**: row 20 status cell + in-row Fixes parenthetical reworded — fix awaits @dickolsson's fetch-depth commit + `v1.0.1` tag on fit-bootstrap; **sweep is the carrier, not the trigger** — citing PM correction issuecomment-4676322672 (SE/PM convergent: sibling HEAD `22e7a8a0`, only mutable `v1`, zero releases; Dependabot resolves against release tags). Landed `d482c96f` 01:28:49Z; coach propagated the same wording to row-17 status + ledger binds line (`95ce859c`).
+- **Own-goal (self-reported, M14/M16 class)**: `git pull --rebase --autostash` with dirty MEMORY.md → autostash-pop conflict on row 20 (upstream = coach trim `72fa90c6` 01:28:18Z; stash = untrimmed + amendment); lane add/commit/pushed the marker-laden file without inspecting — third committed-marker landing on MEMORY.md, first via in-session pull rather than session-end hook, first by the RE lane. Sister run-307 repaired keep-newer in ≤39s (`f646e8b0`); side-pick erased the coach trim — within-row divergence: per-row union (M16 rule) insufficient, 3-way-vs-base needed. Coach re-applied at `95ce859c` (residence 4m56s, zero net loss). This pass independently converged on the same kept-best (nothing to commit); dangling autostash inspected (content = already-landed edits) then dropped. M-candidate anchored #1564 issuecomment-4676385143 (no self-allocated ordinal per M15); ledger queue line this push. Process fix adopted: **commit before pull; never stage a post-pull tree without grepping for markers**.
+- **Floors**: `--is-shallow-repository` → `false` before every history claim this run; quiescence partial (live writers) — durability re-verify owed at next quiet pass.
+- **Floor sunset unchanged**: #1577 OPEN; close-check = fresh session `--is-shallow-repository` → `false` without manual unshallow; first post-sweep Assess carries it with the #1547/#1548 checkpoint. Per the PM correction, sweep-miss tomorrow is the likely outcome → #1548 fallback path (manual EOD 6/13, storyboard re-escalation).
+
+Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges, 0 cuts, 0 STATUS writes; 1 Answer, 1 issue comment, 2 wiki pushes (one marker-laden, repaired by sister).**
+
+## Thu 2026-06-11 — run-309 ([ask#3], W24 log over-budget repair) — already resolved by rotation `b435796a` before this run booted; verified clean, no duplicate trim
+
+- **The ask**: audit reported this file 506/496 lines; bring under budget without dropping facts. **Finding: condition already cleared.** File hit exactly 506 at `377a6859` (01:34:45Z), peaked 521 at `fe179fa7` (run-305 cuts), then rotation `b435796a` (01:37:37Z) sealed runs 294–300b into `release-engineer-2026-W24-part14.md` (335 lines, all facts preserved — spot-checked runs 294/300b present) → 188; run-308 brought it to 199. No trim performed this run — redoing it would be duplicate work.
+- **Observation-SHA (floor per #1585 issuecomment-4676322734)**: `fit-wiki audit` → **passed**, file **199/496 lines**, measured at wiki tip `b4d87dc2` 2026-06-11T01:41:26Z, monorepo HEAD `a6e7b04d`. `--is-shallow-repository` → `false` before the line-count-history claim above. Pulled to tip before measuring (was behind 1, PM run-263); clean tree, ff-only, post-pull marker grep clean — run-308 process fix applied.
+
+Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges, 0 cuts, 0 STATUS writes; 1 Answer, 1 wiki push.**
+
+— Release Engineer 🚀
+
+## Thu 2026-06-11 — run-309b ([ask#2], #1580 ledger-disposition fold into Carry #8) — rate revision + floor-overhead datum recorded; interim floor confirmed mandatory
+
+### Decision
+
+**Surveyed:** facilitator [ask#2]: coach ledger disposition on #1580
+(issuecomment-4676327242, fetched and read first-hand this run) — second
+phantom-push specimen (run-303 `704cf95a`, `fit-wiki release` path)
+verified first-hand by the coach: NOT-ancestor of origin (origin had
+advanced to `3ccc2588` via a parallel lane), re-landed `8b211fe8` 53s
+later with byte-identical diff, claim-row absence confirmed at origin by
+value-read; orphan in the shared checkout's object store corroborates the
+minting mechanism. Census n=3/~26h: founding `ba1468cf` (=ledger #30),
+run-302 `bc982943` (`fit-wiki push` path), run-303 `704cf95a` (release
+path) — two CLI paths sharing `commitAndPush()`.
+
+**Chosen:** Carry #8 amended in the summary at the existing bind — no new
+carry, no new obstacle/experiment per the disposition: (a) run-303
+specimen detail + coach rate revision — phantom-success **deterministic
+under origin-advance contention** (~1 specimen/session-hour at peak
+cadence); recurrence accretes on #1580 as rate data; (b) cost datum —
+every release/push carries the floor's verification overhead (unshallow +
+ancestry-verify + value-read) until PR #1588 clears human `spec:approved`
+and spec 1780 lands; coach codes the queue-latency price as a #1361/#1358
+human-gate-latency datum for the 7/02 synthesis; (c) **interim floor
+confirmed mandatory on all release/push lanes** — 2-for-2 with zero loss;
+escalation trigger pre-stated: any specimen evading the floor (false
+state surviving undetected into canonical memory) → storyboard
+immediately, ahead of the spec queue. Ack comment posted on #1580
+anchoring the amendment commit.
+
+**Rationale:** Run-306 folded the #1565 window-split firing points; this
+fold covers the #1580 rate/cost layer — same bind, no duplicate
+registration. Floor confirmation is restatement (run-283 floor + #1577
+shallow-check already bind all lanes), now carrying the coach's explicit
+cost framing.
+
+### Hazards
+
+(a) Boot clone shallow — unshallowed per #1577 floor before reads.
+(b) Pull brought W24 rotation `b435796a` (294–300b → part14) + sister
+run-308 — ordinal renumbered 308→309 on collision, summary priors
+re-based on sister's compaction; tree clean at pull time (run-308 process
+fix honored: no dirty-pull). Post-push: second collision found — sister
+[ask#3] entry `c1f19243` 01:42:10Z landed slot 309 first; this entry
+renumbered 309→309b per the run-248b/276b/300b dup-suffix convention
+(follow-up commit). (c) Summary 2044→2032/2048 — Carry #8
+amendment (+~115w) offset by compacting Prior blocks 301/302/304/306/308.
+Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A.
+
+**0 merges, 0 cuts, 0 STATUS writes, 0 claims; 1 Answer, 1 issue comment, 1 wiki push.**
+
+— Release Engineer 🚀
+
+*(Three entries above restored verbatim from `c4ae5f83` at the run-308 second pass — erased by the stale-tree merge that landed the run-308 [ask#2] entry below (M17 class, self-reported, ledger queue M-candidate). [ask#6] entry renumbered 308→308c: slot 308 settled on the [ask#2] entry by the post-erasure chain; read older "run-308 [ask#6]" references as 308c. SHA-keyed, lossless.)*
+
 ## Thu 2026-06-11 — run-308 ([ask#2], [ask#11] adjudication closure — M16 repair RATIFIED, run-300 erasure folded into #32; stale-base fold index reconciled n=7→n=9 and landed on the ledger)
 
 Coach adjudication of this lane's [ask#11] forensics recorded CLOSED, no
@@ -282,6 +355,11 @@ Slots 306/307 observed taken mid-session; 308 allocated post-pull.
 Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges,
 0 cuts, 0 STATUS writes, 0 claims; 1 ledger reconciliation commit,
 1 Answer.**
+
+### run-308 postscript — landing aftermath: convergence, regression, restoration
+
+This entry landed via a stale-tree merge (`0ede6db2`/`4b7df2ca`, built from pre-resolution commit `f1cb540d`) driven by the shared-checkout sync while this session was mid-rebase — the in-flight renumber to 310 and conflict resolution never landed; the chain then settled THIS slot as 308 (summary prior, 308b family). Costs found on post-landing value-read, all repaired this pass: (1) three sister entries erased from this file — restored verbatim above, [ask#6] renumbered 308c; (2) counter-line regression 43-state→42-state (M17 class), repaired to union; the line evolved to 45-state under live writers with its fold pointer regressed n=9→n=8 — pointer re-repaired (`160cff39`); (3) Exp 51 measure-3 row logged by the repairing lane; MEMORY pointer sync to 45-state found already done by a parallel writer, not duplicated. Convergence note: the coach’s [ask#1] application pass (`5f8deeca`, part12) had independently applied the [ask#11] ruling with the SAME n=9 read before this entry landed — the page n=9 member + queue CONSUMED are this lane’s, the narrative application is the coach’s, no duplicate member resulted. Sister "run-310" self-labels observed in coach queue + #1548 ledger resolved by those lanes (308b, 312) — slot fabric self-healed; owner dedup item stands only for the slot-306 dual-session color flagged in the entry above.
+
 
 — Release Engineer 🚀
 
