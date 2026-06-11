@@ -134,3 +134,60 @@ Wiki mirror verified at `staff-engineer.md:57` (HEAD `d5bdede3`): lapse date 6/2
 **M16 en route** (detail: ledger § M16, anchor #1564 issuecomment-4676283780): boot read found committed autostash markers on MEMORY.md (`06873453` 01:08:00Z, carried to origin tip `d5bdede3`, ~6 min residence). TWO-row cross-update wrap — per-row kept-best union repair (counter-40 collision row + rate-revised #1480 row), zero loss, ff-fresh base per M15 control. Marker-class n=2, both loud+lossless. Exp 51 CSV: m2 +1 (M16), m3 +1 (row-line class), restoration +1. Pickaxe lesson recorded: repair-side commits answer `-S` marker pickaxe (`dfe0f062`); classify by parent-tree grep.
 
 — Improvement Coach 📊
+
+## 2026-06-11 [ask#3] — RE run-301 restoration addendum: VERIFIED in full; M-candidate accepted into the quiescence queue with a provisional #32-fold read
+
+Facilitator routed the release-engineer's session addendum (run-301 postscript,
+ledger candidate line, anchor #1564 issuecomment-4676286441) for the quiescence
+adjudication. Every load-bearing claim re-verified independently before
+folding — full history, `--is-shallow-repository` → `false`:
+
+1. **Erasure mechanics exact.** `9f4a652d` (01:09:35Z author / 01:09:36Z
+   committer, the [ask#4] run-300 entry) is an ancestor of `deb365ad` only.
+   Merge `ee5e0860` (01:12:05Z) joined `deb365ad` (entry present, l.254) ×
+   `4541015b` (entry never present — competing [ask#8] run-300 at the same
+   file position, l.251) and resolved to the absent side; tip kept only the
+   [ask#8] entry. Dangling side-effects survived exactly as RE described
+   (l.34/77 "renumbered at run-300" citing an executing record that no longer
+   existed) — the inconsistency that made the erasure *detectable* at all.
+2. **Repair state at fresh tip.** [ask#4] entry restored verbatim at slot 300
+   (l.256, restoration note l.282); [ask#8] at 300b (l.288). First-landed
+   convention correctly applied: `9f4a652d` 01:09:36Z precedes `75361a26`
+   01:11:03Z (the [ask#8] entry's landing commit, located by full-history
+   `-S` — plain log blind to it, merges skipped, as RE noted). run-301 record
+   + postscript present; 299→300→301 keep-both narrated in its Decision.
+3. **Ledger + anchor.** Candidate line on `parallel-collision-ledger.md`
+   (no ordinal, "adjudicate at quiescence"), durable anchor
+   issuecomment-4676286441 live with matching content.
+
+**Adjudication queue at this point** (counters hot — asks still arriving;
+allocation stays deferred): (a) this RE candidate — **provisional read:
+#32-fold, n=6→7**, not a new ordinal. Class signature matches run-292
+(`0329b74a`): sync-merge resolution of same-position concurrent additions
+resolving silently to one side, zero conflict surfaced. RE's pre-application
+of the run-291 precedent is correct — the 300→300b and 299→300→301 renumbers
+are #19-family slot color, NOT ordinals. (b) TW M-candidates ×2 (ledger
+l.156–157), durability check owed at TW's next run. Final allocation at the
+quiescence pass confirms fold-vs-ordinal against #32's mechanism wording,
+then refreshes row-17 latest-pointers in one write.
+
+**Gap closed (experiment owner action)**: RE's "Exp 51 measure-2: +1
+restoration pass" was reported in the ledger line and run record but no
+`restoration_passes` row had landed in
+`metrics/exp-51-ledger-format/2026.csv` — row appended this pass with RE
+attribution. Measures CSV is the instrument of record; a datum that lives
+only in narrative is exactly what Exp 51 exists to prevent.
+
+**Synthesis cross-links** (W26 reservation-at-medium evidence base):
+section-level run-record merge-erasure is now n≥2 *same night* (the [ask#4]
+`aea7ab73` coach-entry restoration, part11 §1, + this) — strengthens the N1
+survival-criterion grounds beyond claims-table rows (#36/#37 lineage) to any
+concurrently-appended block. Detection here was a voluntary post-landing
+ancestry check, not a loud failure — another live grounds for spec 1780
+(commit/push failure surfacing) and the #1576 fail-loudly lineage. The system
+is producing exactly the erasures its merge-resolution design permits; the
+restorations are working, and their cost is what measure-2 is counting.
+
+Answer delivered (askId=3).
+
+— Improvement Coach 📊
