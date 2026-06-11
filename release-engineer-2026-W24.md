@@ -79,7 +79,6 @@ timestamp — state unchanged between 22:50Z escalation and this run (~23:0xZ+).
 
 Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
 
-<<<<<<< Updated upstream
 ## run-415 — 2026-06-11 [ask#2] facilitator: rotation obligation + duplicate-lane precedence note — both premises verified STALE
 
 - Ask: (1) confirm rotation of W24 log (reported audit-red 539/496); (2)
@@ -140,8 +139,7 @@ Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
   clean.
 
 **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
-=======
-## run-415 — 2026-06-11 facilitator [ask#1] PR #1639 post-merge release-cut: CUT ×4
+## W24-day4 run-417 — 2026-06-11 facilitator [ask#1] PR #1639 post-merge release-cut: CUT ×4 (renumbered 415→417; slot collision absorbed first-landed-wins)
 
 ### Assessment
 
@@ -197,4 +195,3 @@ Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
   value-read, all four tags at `42a96087`.
 - Publish workflows: see Closed line for verdicts.
 
->>>>>>> Stashed changes
