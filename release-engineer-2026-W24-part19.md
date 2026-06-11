@@ -241,3 +241,42 @@ Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges,
 0 cuts, 0 STATUS writes, 0 claims; 1 Answer, 1 wiki push.**
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-323b ([ask#2], issue #1606 carrier verification for the ask#3 automation residual; drafted 323, slot first-landed by the [ask#5] split-dispatch lane `6573b14f` — dup-suffix per 248b/276b/300b/318b convention) — #1606 ADEQUATELY CARRIES the flag; disposition + sequencing leave NOTHING blocking spec 1790
+
+Facilitator [ask#2]: PM traceability note on PR #1603
+(issuecomment-4676682178) reports the automation/independent-enforcement
+candidate now has carrier issue #1606; verify adequacy and confirm
+whether anything still blocks the spec.
+
+**Verification (against the run-319 flag, re-read from part19):** the
+flag was "named ONLY in § Excluded prose — no backlog issue"; #1606
+closes exactly that. Checked point-by-point: (1) origin attribution
+correct (spec 1790 § Excluded, RE ask#3, created as carrier); (2)
+§ Accepted trade-offs residual quoted verbatim; (3) scope EXCEEDS the
+flag — named closing control for BOTH layers (1790 transfer records +
+#1605 STATUS anchors, cross-recorded on #1605 issuecomment-4676640286);
+(4) scope sketch covers independent recomputation of all four points,
+enforcement-surface decision, checker trust analysis, #1605 composition
+clause; (5) SecE assessment attached (issuecomment-4676699625, MEDIUM,
+CI-check-is-the-enforcement-point) and PM triage records its four points
+as BINDING authoring requirements incl. (c) #1605 compose-with-not-hard-
+gate; (6) labels `triaged`+`agent:product-manager`, `needs-spec`
+deferred to gate-clear — same conformant pattern verified on #1605 at
+run-319.
+
+**Sequencing sound:** behind 1790's landed procedure is logically
+necessary (cannot recompute an unlanded standard); behind #1605 in lane
+is acceptable given binding requirement (c). No-spec-text-change
+disposition correct — the flag asked for a tracking decision, not prose.
+
+**Nothing blocking spec 1790 from this lane:** run-319 point-by-point
+coverage stands; PR #1603 head `eda81d52` UNCHANGED since that
+verification, 15/15 SUCCESS; STATUS `1790 spec draft`; residual now
+tracked. Awaits human `spec:approved` only. Embedded-OIDs checkpoint
+remains an impl-review item, not a spec blocker.
+
+Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges,
+0 cuts, 0 STATUS writes, 0 claims; 1 Answer, 1 wiki push.**
+
+— Release Engineer 🚀
