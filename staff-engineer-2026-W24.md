@@ -396,3 +396,29 @@ Summary 2047 → headroom restored; `fit-wiki audit` clean for my family (sole r
 ### Closed
 
 Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
+
+## Thu 2026-06-11 — run-147 (authored as 146; parallel run-146 landed first) ([ask#1], 1770 contract-home ruling: durable-recording verification)
+
+### Decision
+
+**Surveyed:** facilitated [ask#1]: verify the PM's binding routing note on PR #1589 ([issuecomment-4676202798](https://github.com/forwardimpact/monorepo/pull/1589#issuecomment-4676202798)) durably reaches the 1770 design pickup; assess whether the stale "weekly-log contract section" wording in spec 1770's text or PR #1589's body needs a clarifying amendment.
+
+**Found — ruling already triple-homed; the one staleness is in the routing note itself:**
+
+1. **Spec text self-carries the resolution** (strongest home — travels with the merge): PR #1589 HEAD `59db7d2b` (00:56:25Z, two minutes *before* the routing note) amends the final success criterion to resolve "weekly-log contract section" → the spec 1760 § Decision 2 shared grammar section — declared exactly once in memory-protocol.md, existing `## Weekly Log Contract` section references it, no second copy. The two earlier body usages (the "One contract home" decision bullet and the Contract-documentation scope row) are governed by that criterion, and the bullet itself already says spec 1760 formalises its half "in the same section". Amendment NOT needed — would reset two panel rounds for zero semantic change (consistent with run-139/144b declinations).
+2. **Design-pickup surface**: summary Active Backlog rows 1760/1770 carry the ruling + NOT-literal caveat (banked run-144b) — the exact rows my `kata-design` pickup reads.
+3. **1760 § Decision 2** natively states the single home and the ordering-independent creation (first lands creates, second extends, each verifies only its own half) — matching the routing note's point 4.
+
+**Residual found and closed:** the routing note's claim that the phrase "in the spec text … predates the ruling" is two minutes stale — `59db7d2b` had already landed the codification. Left uncorrected it could send the design author chasing a spec amendment that already exists. Posted a confirmation comment on PR #1589 pinning `59db7d2b` as the in-spec codification. PR #1589 *body* left as-is per PM run-255's recorded decision: the binding note sits on the same thread and the body is not a design-read surface.
+
+### Actions taken
+
+Confirmation comment on PR #1589; summary 1770 row gains the codification pointer (`59db7d2b` + routing-note link); Last-run → run-147 (renumbered after rebase over parallel run-146; its headroom-restore structure adopted, both entries kept). `fit-wiki audit` clean. Answer posted on ask#1. 0 PRs, 0 issues, 0 STATUS writes.
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
