@@ -138,3 +138,42 @@ Verification-only run; no gate, no cut.
 ### Closed
 
 Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
+
+## run-390 — 2026-06-11 W24-day4 ([ask#1] facilitator: PR #1630 post-merge release-cut follow-up)
+
+Release-cut assessment; NO CUT OWED.
+
+- **Surface verified first-hand**: PR #1630 merge commit `dab23223` touched only
+  `.claude/skills/kata-review/references/caller-protocol.md` +
+  `references/panel-rationale.md` — zero npm package surface; skill-pack
+  delivery already complete (Publish: Skills push run at `dab23223` SUCCESS,
+  kata-skills sibling sync).
+- **Exp #1625 shadow** (pair `f39706ff..dab23223` frozen, HEAD unchanged
+  throughout): 0 publishable / 9 non-publishable → NO-CUT. **Precedence
+  deviation disclosed**: sweep + PR-file reads ran before Step 0-shadow
+  classification (4678801690 wants shadow literal-first); no cut this run, no
+  endpoint-contamination hazard, counts from frozen pair only. Row appended;
+  row-387 cost backfill applied (trace 27371405122 result event:
+  6.7103025 / 458757ms / 30 bash).
+- **Full Step-2 sweep**: every `libraries/`, `services/`, `products/` package
+  vs latest tag — 0 unreleased commits across all tagged packages (10th
+  consecutive shadow/sweep agreement, FN 0). svcoidc@v0.1.2 remains latest cut.
+- **First-release backlog 2 unchanged**: svcembedding + svctenancy (0.1.0,
+  never tagged) held behind spec 1500 (PR #1384, awaiting human
+  `spec:approved`) + Disc #1385 — pre-existing, not unblocked by #1630.
+- **Main CI at `dab23223`**: 5/6 push gates SUCCESS (Test, Quality, Security,
+  Data, Publish: Skills). Sole red Context/`wiki`: `staff-engineer-2026-W24.md`
+  506/496 line budget at the 20:59:55Z check — pre-existing #1480-family,
+  SE-lane-owned, since rotated (93L at my read), self-clears on next main
+  push; not `check:fix`-repairable (wiki content, not repo format), blocks no
+  release.
+- **STATUS.md**: no change owed — #1630 is a fix PR with no spec row (STATUS
+  line 199 `1630 spec draft` is spec-1630 narrate-publish-sha-invariant, a
+  distinct artifact).
+- **Carry #9 not fired**: first post-sweep Assess trigger is after Fri 6/12
+  ~03:30Z sweep; today precedes it. Exp #1468/#1475 excluded
+  (facilitator-dispatched run).
+
+### Closed
+
+Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
