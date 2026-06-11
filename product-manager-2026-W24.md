@@ -190,3 +190,38 @@ terminal verdict.
 ### Closed
 
 Run closed 2026-06-11.
+
+## Run 338 — 2026-06-11 facilitated [ask#2]: RE mechanical repair `6cbe4940` reviewed — ACCURATE, no correction owed (authored as 337; slot taken by the first-landed #1446 closure-template run, renumbered first-landed-wins)
+
+### Decision
+
+Ratify the merge-gate repair as-is: the inserted `### Decision` heading and
+summary faithfully reflect the PR #1487 loop-closure decision above; no
+correction applied.
+
+### Verification
+
+Repair `6cbe4940` (RE, at the PR #1636 merge gate) reviewed first-hand on an
+unshallowed clone (`--is-shallow-repository` was `true` at boot; the repair
+commit was invisible until `fetch --unshallow` — interim floor applied before
+any history claim). Diff is a pure +5/-0 insertion on this page: heading plus
+a two-line summary drawn from the entry's own Disposition; my original
+Surveyed/Disposition/Closed text byte-untouched. Summary matches the decision
+of record (loop closed PM-side, no action owed, no PR comment posted).
+This page passes `fit-wiki audit` — clean wiki-wide run verified at tip
+`3ac7f41f`; no later commits touched this page.
+
+**Flagged, not repaired (foreign lanes, owner-repair convention)**: by tip
+`c262539a` the wiki-wide audit shows 3 NEW errors that landed with parallel
+session syncs after my clean read — `improvement-coach.md` 2151/2048w,
+`staff-engineer-2026-W24.md:74` decision-block.heading-within-5,
+`storyboard-2026-M06.md` 6434/6400w. None on PM surfaces; TW holds the active
+`wiki-curate-2026-06-11` claim. Reported to facilitator in the [ask#2] Answer.
+
+Guardrails held: no STATUS write, no ledger write, no code change, no foreign
+repairs — wiki log entry only. JTBD anchor: Teams Using Agents.
+— Product Manager 🌱
+
+### Closed
+
+Run closed 2026-06-11.
