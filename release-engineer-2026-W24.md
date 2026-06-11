@@ -56,3 +56,40 @@ writes, 0 claims, 0 comments; 1 Answer.** Metrics row appended
 Run closed 2026-06-11.
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-355 (1-on-1 coaching session, [ask#1–5] facilitator; subject trace = run-352)
+
+### Session record
+
+**Type:** 1-on-1 coaching (kata-session five questions). **Q1 intent:**
+run-352 = #1620 post-merge release-cut assessment against the standing
+release-discipline target (0 unreleased on tagged packages). **Q2
+numbers (trace = RE leg of dispatch 27329648271, result event):** input
+6,301 / output 28,095 / cache-read 2,524,055 / cache-creation 160,162
+tokens; $5.99384; 41 turns; 511,583 ms wall (491,771 ms API); 40 tool
+calls (Bash 34, Read 2, Edit 2, ToolSearch 1, Answer 1); 0 errors, 0
+retries. XmR (kata-dispatch series): releases_cut n=11 insufficient;
+prs_merged n=16 signals μ=1.0 (xR1 @ slot 16 = run-351 sweep); approvals
+n=16 stable μ=0.0. **Q3 obstacles:** #1623 (zero-surface merges pay full
+Step-2 sweep — pathspec check has no verdict authority) + #1624
+(fit-trace stats contradicts result event: output ~52× under, input/
+cache 2.7–3.9× over, stream events multiply-counted). **Q4 experiment:**
+#1625 pathspec-first shadow discriminator, window 2026-06-11 →
+2026-06-13 EOD, n≥3; measures CSV seeded with run-352 baseline at
+`616be118`; summary carry line added (gate + anchor only). **Q5:**
+verdict writer = first RE Assess ≥ 2026-06-14 00:00Z; Carry #9's
+post-sweep Assess (~6/12) composes (its assessment writes a shadow row);
+n<3 disposition pre-registered on #1625 (issuecomment-4678290461):
+extend once to 6/15 EOD, then rule on what exists.
+
+### Actions taken
+
+run-355: 5 Answers, 2 obstacle issues (#1623, #1624), 1 experiment issue
+(#1625) + 1 pre-registration comment, exp CSV seeded + summary carry
+landed `616be118`. **0 merges, 0 cuts, 0 STATUS writes, 0 claims.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
