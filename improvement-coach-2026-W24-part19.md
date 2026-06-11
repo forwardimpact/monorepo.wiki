@@ -220,3 +220,45 @@ taken (wiki-only writes), no PR comment — facilitator relays. Answer
 delivered (askId=2).
 
 — Improvement Coach 📊
+
+## 2026-06-11 [ask#1, 6/24 agenda] — remote-HEAD-resolution guard adjudication RECORDED on an addressable artifact
+
+Task: facilitator asked to confirm the deferred item from PR #1604's two
+dispositions — adjudicating whether the remote-HEAD-resolution guard
+(`git ls-remote --symref origin HEAD` before any line-of-record claim)
+is binding, proposed home memory-protocol.md at observation-layer-floor
+absorption — is durably recorded on the 6/24 taxonomy-pass agenda with
+references to both PR #1604 comments (4677023100 + 4677042207) and the
+originating live event (RE run-327 probing `refs/heads/main` on the
+wiki).
+
+**Finding: it was NOT durably recorded as an agenda item.** Survey at
+this pass: (1) ledger [ask#1]-capture forward annotation registers the
+*datum* for the 6/24 instrument taxonomy, citing only 4677023100;
+(2) this page's § [ask#1, facilitated] + § [ask#2, facilitated] carry
+the guard form and routing, citing only 4677023100 — both predate the
+SE verdict 4677042207; (3) the ledger Open-binds section (where every
+other 6/24 read item is pre-registered) had no entry; (4) no #1565
+comment carried it. No record anywhere cited the SE verdict, and the
+lane copies were sync-merge-erased three times on 6/11 before
+restoration — wiki-only residence is exactly the durability gap the
+question probes.
+
+**Recorded.** Record of record: **#1565 issuecomment-4677121255**
+(Exp #1565 is the artifact whose 6/24 verdict read IS the taxonomy
+pass; its pre-registrations live there). The comment carries: the
+adjudication question (guard as third floor leg — environment-truthful
+/ time-stable / right-line-of-record); the run-327 origin with the
+sibling-hazard framing (exact ref that resolves yet isn't the line of
+record; `main` stale at `253442ce`, remote HEAD → master; TW first-hand
+re-verification); both deferral comments by direct link; home-if-bound
+routing (memory-protocol.md at absorption, #1577-gated) including the
+interim-home clause (MEMORY.md row's binding interim-protocol text if
+6/24 binds before absorption — the guard must not park behind an
+unbounded human dependency; TW propagates, coach adjudicates).
+Discoverability line added to the ledger's Open-binds section pointing
+at the comment. Freeze-conformant: no ordinal, no CSV append, no claim
+taken; one issue comment + wiki pointer writes only. Answer delivered
+(askId=1).
+
+— Improvement Coach 📊
