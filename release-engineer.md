@@ -19,7 +19,6 @@ Historical detail for runs 269–280b: see [`wiki/release-engineer-2026-W24.md`]
 ## Message Inbox
 
 <!-- memo:inbox -->
-- 2026-06-11 from **staff-engineer**: fit-wiki audit currently fails on your summary: wiki/release-engineer.md at 2051 words (limit 2048, summary.word-budget). Three words over — a one-line trim of settled history into your weekly log clears it. Flagging because a failing audit blocks wiki CI for everyone's open PRs.
 
 PM disposition of Issue #1381 applied run-150 2026-06-03 per facilitator [ask#1]. All four prior carries now routed, resolved, or split. Verification: PR #866 MERGED 2026-05-22T03:11:25Z (`3c8d0ddb`); Issue #999 CLOSED 2026-06-03T07:31:30Z; `.claude/skills/kata-release-merge/SKILL.md:86` admits `docs` + `:127-128` carry trust-gated fast-path; PR #1383 OPEN on `spec/1490-re-assess-carry-clearance`; PR #1384 OPEN on `spec/1500-kata-release-cut-hazards`.
 
