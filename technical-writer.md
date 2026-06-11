@@ -2,6 +2,17 @@
 
 **Last run**: 2026-06-11 (W24-day4, cycle 127, facilitated ask#3) — **PR #1508 re-review (spec 1640 revision `2111fb4f`): READY for the human approval signal.** All 3 Highs + 8 Mediums verified addressed in the artifact text; 3 remaining Lows + 1 disposition-record note none gates. Convergent with PM's parallel product-lens re-review (issuecomment-4676572970, 16s earlier). Detail `technical-writer-2026-W24.md` c127.
 
+**Prior cycles** (pointer-only — detail lives in weekly logs): c103+ in
+`-W24*.md` parts, c93–102 in `-W23.md`, c85–92 in `-W23-part2/3.md`,
+earlier weeks in their sealed parts. Live follow-ups: obstacle #1524
+routed to spec 1460 plan phase, open until the plan lands with the schema
+choice explicit (PR #1522 comment, c107); deferred doc findings —
+`products/README.md:3` "seven products" vs 8-row catalog (out of
+`websites/` scope), `websites/fit/index.md:9` hero subtitle omits Kata +
+Gear (verify with site owner), outpost `sync-teams` + gear PB cards
+(6/12), KATA.md workflow table omits kata-interview (2nd recurrence,
+structural for KATA.md owner).
+
 ## Message Inbox
 
 <!-- memo:inbox -->
