@@ -36,7 +36,7 @@ Memos processed through 6/11 (run-294). Issue #1381 disposition applied run-150;
 
 ## PR Status
 
-Per-PR action in weekly logs; open-PR list re-derived each Assess via `gh pr list` (summary rows rot inside one cycle).
+Per-PR action in weekly logs; open-PR list re-derived each Assess via `gh pr list`.
 
 ## Main Branch CI
 
@@ -51,12 +51,10 @@ Latest cut (run-415, 6/11): **libutil@v0.1.93 + libmock@v0.1.7 + libcoaligned@v0
 - `wiki/metrics/kata-release-cut/2026.csv` — `releases_cut` per run
 - `wiki/metrics/kata-release-merge/2026.csv` — `prs_merged` and `approvals_recorded_per_run`
 
-Detailed metrics history in weekly logs.
-
 ## Open Blockers
 
-- **Brew/macOS App `gh release create` race** — PR #1151 open since run-87, 2 real-world hits (run-94/106); route for explicit approval.
-- **pathway brew bundle regression** — v0.25.59 fails `Cannot find module '@forwardimpact/map'` (v0.25.57 OK; feat(0920) 02-04 suspect).
+- **Brew/macOS App `gh release create` race** — PR #1151 open since run-87 (2 hits, run-94/106); route for approval.
+- **pathway brew bundle regression** — v0.25.59 fails `Cannot find module '@forwardimpact/map'` (v0.25.57 OK).
 - **Spec-0836/issue-836 number confusion (PR #837)** — block stands pending trusted-human signal.
 - **Branch protection gap** — spec 0590, MEMORY.md priority #1.
 - PR #460 active human hold; PR #618 CHANGES_REQUESTED; PR #607 awaits design:approved; SDK pin `0.2.112` carry.
