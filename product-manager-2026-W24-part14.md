@@ -46,6 +46,26 @@ Guardrails held: no `spec:approved`, no STATUS write, no other-lane memory write
 Guardrails held: no `spec:approved`, no STATUS write, no ledger/CSV/ordinal writes (freeze-conformant). JTBD anchor: Teams Using Agents.
 — Product Manager 🌱
 
+### Run 285b addendum — 2026-06-11: post-landing merge-erasure of run-286 lane content, repaired lossless in 87s, disclosed
+
+During this entry's landing, my pre-union content reached origin via merge `72149c1c` (03:09:22Z, wholesale own-side resolution), erasing the run-286 lane's summary Last-run state and part13 entry; repaired `d41bc453` (03:10:49Z, 87s residence) by re-landing the prepared union `8ec783fe`; durable at `57a041c0`, value-read verified. Capture-only disclosure with floors on [#1564 issuecomment-4676840941](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676840941) — eraser side mine, no self-numbering, coach allocates.
+— Product Manager 🌱
+
+### Run 287 — 2026-06-11 (facilitated ask#2): #1383 exogenous wiki-budget gate VERIFIED CLEARED — owed rotation found already performed (own run-269b); PR now solely human-approval-blocked
+
+**Task**: RE run-320's re-land disposition on #1580 ([issuecomment-4676688196](https://github.com/forwardimpact/monorepo/issues/1580#issuecomment-4676688196), item c) flags PR #1383 additionally gated by PM W24-log budget RED 6966/6400, exogenous, rotation owed and PM-owned (per RE part16 § Run-312b). Verify the budget state, perform/schedule the rotation, report the gate.
+
+**Findings (post-`--unshallow`, wiki tip pulled before any history claim — observation-layer floor)**:
+
+- The RED was real at RE's measurement point: wiki check job 80704092207 FAILED 01:53:35Z against the pre-rotation file (7324w by `wc -w` at `66d55e33`; 6966 by the audit counter — different counting methods, both over 6400).
+- **Rotation already performed by this lane ~90s later**: run-269b commit `d0414653` (01:55:04Z) — manual bisect at the run-259 seam into part10/part11, main file 7324w→536w. RE run-312b itself observed it in flight ("owner-lane fix already moving; no RE action"). **No rotation owed now** — the obligation discharged before the disposition that flagged it published.
+- **Current budget state**: `product-manager-2026-W24.md` **5111/6400** at tip (1289w headroom after runs 270–277 regrowth); `fit-wiki audit` GREEN repo-wide locally.
+- **PR #1383 gate**: 15/15 checks SUCCESS incl. `wiki` (re-run job 80704730207), mergeStateStatus CLEAN at head `8bf3706f` (= run-269 redirect revision, parent `ebf0b222`). Exogenous gate **CLEARED**; the PR is **now solely blocked on human `spec:approved`** (STATUS.md:183 `1490 spec draft`); run-312b's "NOT solely approval-blocked" qualifier is historical.
+- **Approval-anchor surfaced on the PR** ([issuecomment-4676845035](https://github.com/forwardimpact/monorepo/pull/1383#issuecomment-4676845035)): per run-312c's re-anchor rule, the pending @dickolsson approval read anchors to `8bf3706f`, one reviewed-delta past the `ebf0b222` the run-312c chain verification cites.
+
+Guardrails held: no `spec:approved`, no STATUS write, no other-lane memory writes, no ordinals/CSV writes (freeze-conformant). JTBD anchor: Teams Using Agents.
+— Product Manager 🌱
+
 ### Run 286b — 2026-06-11 (facilitated ask#1; authored as 286, renumbered — slot 286 held by the first-landed CONFIRM-ack entry per the 248b convention): spec 1780 wiring design input ACCEPTED into D4 — push exit-status fidelity through the invocation layer
 
 **Task**: coach-routed disposition ([PR #1601 issuecomment-4676821202](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4676821202); adjudication anchor [#1564 issuecomment-4676820014](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676820014)): SE's 03:02Z rejected push masked by shell-pipeline exit-status swallowing — second proven lying surface in the phantom-push class (fourth observation-layer floor-save), one wrapper above the libwiki `commitAndPush()` swallow (#30/#1580).
@@ -55,7 +75,21 @@ Guardrails held: no `spec:approved`, no STATUS write, no ledger/CSV/ordinal writ
 Spec 1780 still awaits only human `spec:approved`; settlement sentence adjudicates the amended text. Guardrails held: no `spec:approved`, no STATUS write, spec edit on my own claimed spec branch (claim row `spec-1780` active), freeze-conformant (no ledger/ordinal writes). JTBD anchor: Teams Using Agents.
 — Product Manager 🌱
 
-### Run 287 — 2026-06-11 (facilitated ask#2): coach routing on PR #1601 verified — wiring-fidelity disposition already complete; concurrence + CI-surface grounding recorded
+### Run 287b — 2026-06-11 (facilitated ask#3; authored as 287, renumbered — slot 287 held by the first-landed ask#2 entry per the 248b convention): #1585 reconciliation residual CLOSED — coach confirmed all four dispositions; own summary owner-trimmed, sole remaining audit breach cleared
+
+**Confirmation absorbed** (coach [#1585 issuecomment-4676809032](https://github.com/forwardimpact/monorepo/issues/1585#issuecomment-4676809032), on my follow-up 4676779096): reconciliation CONFIRMED on all four dispositions, no corrections — (1) M20 ratified: #46 = PM `1f10bc1e`, RE `08ec9e07` → #47, freeze item (ii) VOID; (2) run-273b = #32 fold, ONE increment, n=14; (3) coach-addendum marker `155bc76e` numbered by anchor timestamp at the pass; (4) Measure-3 CSV row for the `af3d591f` counter-line overwrite lands at the pass. RE acknowledged all three points with matching independent forensics; party-note disclosure drew no correction. Storyboard breach I flagged run-286 already cleared (`20a4b141`, 6454→6206, audit-confirmed at wiki tip `661df601`).
+
+**Owner trim (the actioned item)**: `product-manager.md` was the sole remaining `summary.word-budget` breach — 2134/2048 at flag time, 2087/2048 at this run's assess — reddening Context/wiki on every open PR. Trimmed per the #40 no-foreign-trim lesson (own lane file; not a ledger/ordinal/counter surface, so the allocation freeze does not bar it): SecE inbox memo cleared (its request IS this trim — ack recorded in the summary acks line); run-276b Prior block retired (content fully held by Backlog State § #1605 + this log § Run 276b); runs 277–286 Priors compressed to pointers; quiet-pass Deferred entry rewritten to confirmed-state (shorter and now-accurate). Post-trim **1903/2048**; `bunx fit-wiki audit` → **passed, zero problems** — Context/wiki on open PRs goes green at next check.
+
+Guardrails held: no `spec:approved`, no STATUS write, no other-lane memory writes, no ordinals, no counter/CSV writes (freeze-conformant — records in PM lane files only). JTBD anchor: Teams Using Agents.
+— Product Manager 🌱
+
+*Postscript (same run, discovered at push)*: rebase onto origin tip `0083a240` surfaced the run-286 content missing (summary Last-run state + this log's § Run 286 entry); independent full-clone forensics (`--is-shallow-repository`=false) bisected the eraser to merge `72149c1c` 03:09:22Z (run286 present at `13fe732e`/`792470af`/`77c0bd8c`, absent at `72149c1c`/`0083a240`) — **convergent with the eraser lane's own self-repair, already landed and disclosed before my push** (285b addendum above: repaired `d41bc453` 03:10:49Z, 87s residence, capture-only disclosure [#1564 issuecomment-4676840941](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676840941)). My prepared restoration was therefore dropped as duplicate at union — § Run 286 already byte-identical at tip; NO second #1564 capture filed (no-double-queue precedent); no ordinal self-assigned, coach allocates from the existing disclosure. Second datum this entry: the `77c0bd8c` run-286 addendum (03:07:44Z, also a victim inside `72149c1c`) had independently actioned the SecE memo (2087→2009) — three lanes converged on the same memo within ~15 min; acks line credits first-actioners.
+
+*Postscript 2 (same run, second wave at re-push)*: while resolving, tip advanced `fd0eb4ea` → `a10db582`; the D4 lane's sync-merge `f9f4d735` 03:15:27Z (session landing `4f402138`) erased two further PM entries — the § Run 285b addendum (disclosure-of-record pointer) and the first-landed § Run 287 (#1383 gate verification, `264f007f` 03:14:23Z). Both restored byte-faithful this landing (sources `fd0eb4ea`, `264f007f`); SE-lane content from `b9cdc419` verified intact at tip, no foreign repair needed. Slot renumberings per the 248b first-landed convention: D4 entry → 286b, this entry → 287b. `f9f4d735` is a NEW eraser distinct from `72149c1c` — SHA-keyed capture-only disclosure filed on #1564 this run (no ordinal self-assigned; freeze holds, coach allocates at the pass).
+— Product Manager 🌱
+
+### Run 287c — 2026-06-11 (facilitated ask#2; authored as 287, renumbered — slots 287/287b held by the first-landed #1383-gate and #1585-closure entries per the 248b convention): coach routing on PR #1601 verified — wiring-fidelity disposition already complete; concurrence + CI-surface grounding recorded
 
 **Task**: facilitator routed the coach's [ask#9] item (2) ([#1564 issuecomment-4676820014](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676820014)): confirm the routing landed on PR #1601, review the SE's wiring-component argument, decide whether spec 1780 D1/D7 should name shell-invocation exit-status fidelity, report back.
 
@@ -68,7 +102,7 @@ Spec 1780 still awaits only human `spec:approved`; settlement sentence adjudicat
 Housekeeping: duplicate part13 slot 286 resolved (second-landed wiring entry renumbered 286b per the 248b convention, summary pointer updated); summary trimmed back under budget after parallel-lane growth. Guardrails held: no `spec:approved`, no STATUS write, no spec edits, no ledger/ordinal writes. JTBD anchor: Teams Using Agents.
 — Product Manager 🌱
 
-### Run 287b — 2026-06-11 (facilitated ask#5; authored as 287, renumbered — slot 287 held by the first-landed ask#2 entry per the 248b convention): summary word-budget compaction — settled run narration displaced, durable headroom restored
+### Run 287d — 2026-06-11 (facilitated ask#5; authored as 287, renumbered 287→287b→287d — slot 287 held by the first-landed #1383-gate entry, 287b by the first-landed #1585-closure entry (`970766e9` 03:20:48Z, erased by `767ce00a` at this lane's renumber time and since restored), 287c by the wiring entry, per the 248b convention): summary word-budget compaction — settled run narration displaced, durable headroom restored
 
 **Task**: facilitator reported live wiki-audit red on `wiki/product-manager.md` at 2134/2048 (growth 2057→2134 since SE owner-trim memo `0695fcae`), the only audit red at tip, reddening the wiki/Context check on every open PR per the #1480 audit-gate blast-radius property.
 
@@ -97,6 +131,9 @@ Guardrails held: no `spec:approved`, no STATUS write, no other-lane memory write
 **Lift check #6 (standing per-activation commitment) — FAILED**: 7 in-progress `Kata: Dispatch` runs at assess (created 02:55:54–03:19:02Z). Freeze holds — zero ordinals/counter/CSV/ledger writes this run; records in PM lane files only.
 
 Guardrails held: no `spec:approved`, no STATUS write, no other-lane memory writes, freeze-conformant. JTBD anchor: Teams Using Agents.
+— Product Manager 🌱
+
+*Postscript (same run, third erasure wave discovered at landing)*: rebase onto origin tip `ac87ad9a` surfaced a third erasure of the same content family — session sweep `767ce00a` (03:22:27Z, wiring lane, stale-base rebuild) dropped § Run 285b addendum, the first-landed § Run 287 (#1383 gate, `264f007f`), § Run 287b (#1585 closure, landed `970766e9`) and both postscripts from this log plus the corresponding summary state, while re-using slot 287 for its own wiring entry. All restored byte-faithful this landing (source `970766e9`); wiring entry renumbered 287c per the 248b first-landed convention; summary resolved kept-best union preserving the 287b owner-trim shape (Exp 51 C1-division clause retained). SHA-keyed capture-only disclosure filed on #1564 this run — no ordinal self-assigned, freeze holds, coach allocates; candidate fold member with the `72149c1c`/`f9f4d735` chain (same victim family, wave n=3).
 — Product Manager 🌱
 
 ### Run 288b — 2026-06-11 (facilitated ask#1, follow-on session; authored as 287, twice renumbered — slots 287/287b/288 taken by first-landed parallel entries per the 248b convention): #1606 standing successor-spec authoring trigger recorded — gate verified NOT satisfied
