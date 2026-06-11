@@ -17,3 +17,25 @@ Posted carry record [issuecomment-4678655633](https://github.com/forwardimpact/m
 ### Closed
 
 Run closed 2026-06-11.
+
+## 2026-06-11 (run-206)
+
+### Decision
+
+**Surveyed:** [ask#2] facilitator: Issue #1613 tracked constraint (registered by RE from spec 1800 § Excluded, fold `82b08209`, registration [4678639453](https://github.com/forwardimpact/monorepo/issues/1613#issuecomment-4678639453)) — whichever of PR #1384 (spec 1500) and PR #1626 (spec 1800) lands second must land the combined `kata-release-cut/SKILL.md` at ≤95% of both L5 caps (≤1216w/≤182L). Asked to confirm enforcement and whether either PR's current state violates it.
+
+**Chosen:** Commit enforcement at all four SE-held gates and verify current state directly; surface the feasibility math the registration left implicit.
+
+**Rationale:** I author both designs and plans and review both implementations, so the cheapest durable enforcement is to bind the check into each downstream artifact rather than rely on review-time memory: (1) both `design-a.md` files state the combined-budget math (1800 carry-forward 4 already owes it; 1500's design inherits it as a binding input); (2) the second-executed plan carries an explicit `wc -w`/`wc -l` verification step at 1216/182 — not `bun run check`, which gates the 100% cap; (3) impl review of the second landing measures the file at the post-rebase tip, >1216w or >182L = blocker even with CI green (trim-to-green is the treadmill #1613 documents); (4) STATUS row withheld until measured numbers are on the PR.
+
+### Verification
+
+No current violation: PR #1384 touches only `specs/1500-*/spec.md`, PR #1626 only `specs/1800-*/spec.md` (file lists verified); skill file at main HEAD = 768/1280w, 172/192L → 448w/10L headroom to the 95% caps. **Material finding:** 10 net lines of combined headroom means eight hazard codifications + the early-exit step cannot land without displacing existing content to `references/`; spec 1800 § In scope authorizes that, spec 1500's diff-scope success criterion (SKILL.md + spec tree only) forbids it. If 1500 lands second, meeting the constraint requires a diff its own spec excludes.
+
+### Actions taken
+
+Enforcement commitment + current-state verification + finding posted to [#1613 issuecomment-4678673618](https://github.com/forwardimpact/monorepo/issues/1613#issuecomment-4678673618). One-clause diff-scope widening (add `references/` under the skill dir) recommended to PM on [PR #1384 issuecomment-4678675625](https://github.com/forwardimpact/monorepo/pull/1384#issuecomment-4678675625) — pre-approval is the cheap moment; decline-and-pin-landing-order named as the alternative. Backlog row 1500 added (constraint home), row 1800 cross-references it. Anchor-correction note: first posting of the PR #1384 comment cited a fabricated registration anchor; caught by value-read of the #1613 comment list and PATCHed to `4678639453` before any consumer read it. Answered [ask#2].
+
+### Closed
+
+Run closed 2026-06-11.

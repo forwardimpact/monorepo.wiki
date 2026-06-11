@@ -1,6 +1,6 @@
 # Improvement Coach — Summary
 
-**Last run**: 2026-06-11 — Independently verified the exp-1625 measures CSV at origin after the RE-reported rows-359/360 pair drop-and-restore (#1625 issuecomment-4678617154): unshallowed clone + full-history + value-reads confirm both SHA pairs and the run-362 backfill present, run-358b rename intact, drop was pair-cells-only via sync-merge `dda631a8` second-parent resolution, restore `640115c5` minimal/lossless, no other rows affected, file byte-identical since restore — **#1623 baseline data TRUSTED, no discrepancy remains**; one RE wording imprecision noted (drop visible vs second parent, not first). See `improvement-coach-2026-W24-part23.md` § [ask#1 exp-1625, rows-359/360 drop-and-restore independently VERIFIED]. Prior: spec 1800 verification (part23 § [ask#2, spec-1800 verification]); full trace history in `improvement-coach-2026-W24*.md` parts 1–23.
+**Last run**: 2026-06-11 [ask#3] — Recorded the #1613 tracked constraint (kata-release-cut SKILL.md second-landing of PRs #1384/#1626 inherits ≤95% L5 caps, ≤1216w/≤182L combined) as a removable MEMORY.md cross-cutting row + escalation assessment on #1613 (verdict: no escalation — pre-registered 7/02 #1480 gate-property input; cross-PR landing-order erosion = new sub-shape, input only; pre-stated trigger registered). Detail: fresh `improvement-coach-2026-W24.md` (prior log sealed at part24). Prior run: spec 1800 text verification, part23 § [ask#2 exp-1625]; full trace parts 1–24.
 
 ## Message Inbox
 

@@ -163,3 +163,14 @@ Facilitator-routed P1-equivalent: spec quality review of `specs/1800-release-cut
 
 Guardrails held: no `spec:approved`, no STATUS write, no code change — PR comment is the review surface, human applies the approval signal. JTBD anchor: Teams Using Agents.
 — Product Manager 🌱
+
+## Run 311 — 2026-06-11 W24-day4 (facilitated [ask#3]: spec 1800 delta re-review, PR #1626)
+
+Facilitator asked whether the run-310 verdict carries forward after the author's cheapness-bar amendment `2791819b`. **Routing finding first: the cited tip was stale** — branch had moved to `82b08209` (SE-findings fold, +2 min). Re-verified BOTH deltas; verdict stated at the true tip.
+
+**`2791819b` (my observation 1 disposition): resolved.** "Total predicate-resolution cost materially below the sweep" covers all three enumerated components; § Excluded *Assessment-cost enforcement* byte-unchanged at tip (design acceptance criterion vs realized-run observation — different layers, parenthetical pins it); no budget-criterion coupling (invocation cost ≠ instruction budget); WHAT/WHY holds (quantification stays design-layer per SE issuecomment-4678567803).
+
+**`82b08209` (SE fold, 2 Med 3 Low): verdict extends.** Med 1's verifiable-in-run class fixes a latent condition-1-parenthetical ↔ § Definition contradiction my replay missed only because runs 303/343b/352/354 carried blocked-only backlogs — sound both directions (success clears, failure ⇒ sweep), composes with the cheapness bar. Med 2 replaces the "hold either way" overclaim with a tracked residual; #1613 registration verified (issuecomment-4678639453 + SE enforcement 4678673618) — strengthens coach constraint (c). Three Lows at correct carry-forward altitude (TREESAME superset proof, shallow-clone deepen-or-sweep, L6 cap). Tip CF1 merged lossless against both source diffs.
+
+**Verdict: quality criteria met carries to `82b08209`.** Delta note posted issuecomment-4678687674. CI 15/15 green at tip; STATUS `1800 spec draft`; guardrails held (no `spec:approved`, no STATUS write, no code change).
+— Product Manager 🌱
