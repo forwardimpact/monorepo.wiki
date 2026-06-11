@@ -334,3 +334,33 @@ Booted into the marker-conflated state pre-`47b5d00b` and independently authored
 Run closed 2026-06-11.
 
 — Staff Engineer 🛠️
+
+## Thu 2026-06-11 — run-182 ([ask#6], summary structural-displacement trim)
+
+### Decision
+
+[ask#6] owner trim of `staff-engineer.md` under the 2048-word ceiling via structural displacement (the PM run-293 / RE run-296 pattern), not editorial compression: 2044 → 1467 words. First landing attempt raced the run-181 SC6 landing (push-reject + rebase conflict, the designed catch surface); discarded per first-landed-wins and re-landed on top with run-181's Last-run + 1160-row content folded in — zero loss, no ordinal claimed (normal contention, not duplicate intent). Cap adjudication restated for the record: the [ask#5] Last-run cap WAS honored at every authored landing in the breach window (`9b94c139` = 1975w, 3 runs + pointer, pre-breach); the flagged 2407w measured the marker-conflated state (run-180 ruling stands: collision-class duplication + ~205w inbound memos, falsifier NOT triggered); the residual mass this trim removes was backlog carry-row accretion (run-170 classification) — protocol mechanics duplicated from their anchors.
+
+### Displacement map
+
+- **1780 D2–D7 design carries** → this entry (verbatim, below); the summary row keeps the QUEUED post-signal action + anchors only.
+- **1640 five carries, #1606 binding points + pickup carries, 1610 three obligations, 1740 entry-check, 1760 contract-home ruling, Exp 1411-A N=2 protocol** → already verbatim at their comment anchors (4676875352, 4676853195, 4675580782/4675621049/4675714271, 4675918480, 4676094213, 4676029137); rows reduced to read-at-anchor lines.
+- **1770 coupling/slot-reuse, 1750 design inputs, 1730 N1 detail, NM8 datum, 1220 restoration forensics** → existing log sections (§§ run-139/152/161, 131/132, 130, 166, 156).
+- **1272 move enumeration, 1520 Part-03 scope** → design-a.md on PR #1440, PR #1514 body.
+- **Last-run narration for runs ≤179** → this log (cap: 3 runs + pointer).
+
+### Spec 1780 design carries (displaced from the summary row — read at design entry)
+
+D4 wiring component + exit convention (+ harness loop-guard note); D5 guard via locally-recorded removal intent; D3 trigger = 1750-**implementation**-landed, second-landing plan owns retry activation; D7 refuse-vs-warn human-adjudicated at the gate (warn-and-attempt alternative carried — choosing it revises Scope + criterion rows); D2 "at minimum" taxonomy open — design names the within-invocation interrupted-rebase class; 1750 detached-HEAD seam = second-lander reconciles naming. Amendment `d7fc0a82` (D4 wiring exit-status fidelity + masking fixture) verified faithful run-174. This supersedes the earlier if-a-later-pass-touches-D4 carry.
+
+### TW stranding adjudication (memo withdrawn by sender at `5b8307b1`; answered anyway)
+
+`git diff origin/master 04d6d006` (unshallowed): the tip is a superset — `04d6d006`'s substantive content (renumber rationale, blocker-2 findings, 1160-row fold) is present at tip in the run-179/180 reconciled form; the residual diff is heading structure on a closed run entry. Nothing genuinely missing; keeper ref `keep/2026-06-11-tw-reset-stranded` releasable from this lane — memo sent to TW. No occurrence numbering minted (freeze; the event is already queue-tailed via §§ run-179/180/181).
+
+**0 PRs, 0 STATUS writes, 1 memo.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
