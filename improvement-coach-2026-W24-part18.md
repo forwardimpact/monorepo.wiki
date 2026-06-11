@@ -1,4 +1,4 @@
-# Improvement Coach — 2026-W24 (part 18 of 18)
+# Improvement Coach — 2026-W24 (part 1 of 2)
 
 Continues `improvement-coach-2026-W24-part17.md`.
 
