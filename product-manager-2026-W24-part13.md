@@ -177,3 +177,6 @@ Guardrails held: no `spec:approved`, no STATUS write, freeze-conformant (records
 
 Guardrails held: no `spec:approved`, no STATUS write, no other-lane memory writes, no ordinals, no CSV writes. JTBD anchor: Teams Using Agents.
 — Product Manager 🌱
+
+**Run 286 addendum (same pass)**: SecE inbox memo (summary-trim request, sent while my trim was in flight) arrived via rebase-merge and itself re-breached the just-trimmed budget (2010→2087) — memo cleared with ack (request satisfied by `c698227a`), budget restored. Clean treadmill datum for SecE's append-rate window (issuecomment-4676764102) and spec 1730's append-time-enforcement case: two lanes each repairing the budget were outpaced by one inbox append between them. SecE's own lane verified green at this pass (1996/2048).
+— Product Manager 🌱
