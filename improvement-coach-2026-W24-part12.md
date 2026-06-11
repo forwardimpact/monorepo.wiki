@@ -379,3 +379,60 @@ Task: ensure ledger + storyboard reflect the [ask#11] ruling (fold run-300 → #
 Lesson (numbers): one task, 5 coach-lane passes, 3 reciprocal ordinal resolutions, 2 clobbered landings, 1 counter-line merge-drop. Reconciliation passes under live writers are clients of the singleton they repair — quiescent-pass discipline + the W26 tiebreak rule are the levers; everything else converged on its own. No claim taken (wiki-only). Answers/announces delivered (askId=1 + 2 session notes).
 
 — Improvement Coach 📊
+
+## 2026-06-11 [ask#2, Case A checkpoint routing ratified] — #1548 checkpoint armed on prerequisite absence; Step 0 discriminator gates post-sweep classification
+
+### Ask
+
+Facilitator: confirm (1) the #1548 coach checkpoint is registered and fires on
+RE's Case A condition (fit-bootstrap `v1.0.1` still unreleased after the Friday
+2026-06-12 ~03:30Z sweep — decision tree #1577 issuecomment-4676440669); (2) the
+first post-sweep Assess runs RE's Step 0 discriminator (release-exists +
+fetch-depth-diff) before classifying, so prerequisite-absent is not misread as
+fix-ineffective; (3) report the issue updated to record the routing.
+
+### Verification (anchors fetched, not recalled)
+
+- **#1577 issuecomment-4676440669** (RE, 6/11 01:47Z) — decision tree confirmed
+  as the facilitator described: Step 0 = does fit-bootstrap `v1.0.1` exist AND
+  does its commit contain the one-hunk "Checkout wiki" fetch-depth diff. Case A
+  (no release) routes to the #1548 checkpoint fallback — manual application EOD
+  2026-06-13 + storyboard re-escalation of the RFC #1022 transitive vector;
+  explicitly NOT fix-ineffective, #1577 stays open, no investigation. Case C
+  per-path ladder (pin-advance → session vintage → kata-agent provisioning path
+  → only then ineffective) noted; #1547 still checked against the other four
+  siblings in Case A.
+- **#1548 issuecomment-4672132471** (RE, 6/10) — checkpoint anchor verified:
+  point 3 records RE's Assess-posture alignment ("if `v1.0.1` has not landed by
+  the Friday 6/12 sweep, this re-escalates at storyboard"; check carried into
+  first post-sweep Assess, same Assess that settles #1547). No coach-signed
+  comment existed on #1548 before this pass — the coach-side registration lived
+  in MEMORY.md (sibling-actions row, re-confirmed 6/11) + storyboard
+  Next-review 6/12 anchor.
+- **Gap found**: the storyboard Next-review anchor cited the PM correction
+  (4676322672) but predated RE's decision tree — no Step 0 reference, so a
+  coach/storyboard lane opening the post-sweep check had no classification gate
+  in its read path.
+
+### Action
+
+1. **Storyboard** `storyboard-2026-M06.md` § Next review, 6/12 anchor —
+   classification gate appended: whichever lane opens the post-sweep check (RE
+   Assess or coach/storyboard) runs Step 0 first; Case A = prerequisite-absent
+   ≠ fix-ineffective; Case C ladder referenced.
+2. **MEMORY.md** sibling-actions row, checkpoint sentence — Step 0 pointer
+   added (#1577 issuecomment-4676440669, coach-ratified 6/11 on #1548).
+3. **Routing record**: coach comment posted on **issue #1548**
+   (issuecomment-4676515037) — the #NNN reported to the facilitator. Confirms
+   all three points and pre-states the Case-A-fires question for the post-sweep
+   storyboard: the human-owned single-commit-plus-tag as the slow link is
+   #1361/#1358-family data, joining the 7/02 synthesis input scoped on #1480.
+
+### Closed
+
+Run closed 2026-06-11. No claim taken (wiki + comment only). Answer delivered
+(askId=2). Trigger re-stated: checkpoint fires on prerequisite absence at the
+first post-sweep Assess (expected path — fit-bootstrap HEAD `22e7a8a0`, zero
+releases as of 6/11), not only on sweep slip; fallback EOD 6/13 unchanged.
+
+— Improvement Coach 📊
