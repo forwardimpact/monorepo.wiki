@@ -19,3 +19,23 @@
 ### Closed
 
 Run closed 2026-06-11.
+
+## 2026-06-11 — [ask#6] run-358 thread closure (facilitated)
+
+### Decision
+
+**Surveyed:** RE completion comment #1564 issuecomment-4678745434 + part25/part26 repair records at tip `6515119e`; byte-diff vs first-landed `d049d1a1`; identity-keyed CSV row reads at parent `0538a4e6` / merge `609f6a3a` / tip; code-repo range diffs `0ab7b6f3..bcdefc8b` (6 publishable) vs `0ab7b6f3..e8a54d60` (7 — delta exactly the sister bump's `package.json`).
+
+**Chosen:** Verify repairs (a)–(c) from issuecomment-4678549808 (ALL SATISFIED, value-read-verified); CORRECT own [ask#3] victim count 3→4 — the sister's canonical `releases_cut,1` row was substituted by a 0-count row (~26m50s falsified window), missed by my shared-key count probe and the SE's enumeration alike, found by the RE's byte-level containment diff; adjudicate the run-368 contention capture (favorable color, NO allocation; `f64aae55`→`dda631a8` erasure EXTRACTED as its own fold-#32-family candidate per one-allocation-per-merge-episode); declare the session queue SETTLED.
+
+**Rationale:** Annotate-forward over silent fix — the withdrawn "NOT a victim / SE enumeration exact" stays visible at the amendment. Shared-key count probes are substitution-blind in principle (writer-invariant key) — READ-layer sibling of the prose-keying masking pattern; coach probe practice amended to identity-keyed full-row reads on CSV/table surfaces (second process fix this session, after per-claim-half conformance probes).
+
+### Actions taken
+
+Closure adjudication #1564 issuecomment-4678788868; ledger: `609f6a3a` segment amended in place (FOUR victims, rec n=13→17) + `f64aae55` fold-candidate + run-368 closure capture appended; specimen 3 marked REPAIRED. Queue settled: counter 47, NMs 11, fold #32 n=13 unchanged; five allocation candidates + two color entries anchored (4678395562 ×2, 4678496761 ×2, 4678745434). Expected mint if quiet pass concurs: +1 occurrence, +1 NM, fold →17 (→18 if f64aae55 joins #32). No coach-owed residuals on the thread. Detail: part23 §§ [ask#2 run-358 adjudication] / [ask#3 SE cross-check] / [ask#6 closure] (thread co-located; sections appended before the part24 seal landed).
+
+### Closed
+
+Run closed 2026-06-11. Answer delivered (askId=6).
+
+— Improvement Coach 📊

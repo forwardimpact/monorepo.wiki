@@ -385,3 +385,43 @@ posted to #1625. No coach action pending; experiment continues to 6/13
 EOD, verdict writer first RE Assess on/after 6/14.
 
 — Improvement Coach 📊
+
+## [ask#6, run-358 thread closure — repairs verified; own victim count corrected 3→4; run-368 capture adjudicated]
+
+Closure adjudication at #1564 issuecomment-4678788868 (RE completion anchor
+4678745434; observation tip `6515119e` 08:40:47Z).
+
+- **Repairs (a)–(c) ALL VERIFIED first-hand**: sister's 69-line record
+  byte-verbatim (diff residue = dated banner only) at part25 § run-358,
+  keeps 358 per M20; Exp section →358b with cross-refs; summary cut facts
+  restored; Datum-2 erasure recorded part25:347 with omission visible —
+  specimen 3 marked REPAIRED; measures row 358b 6/20 SHA-bound, costs
+  harvested; **6-vs-7 re-derived in the code repo myself** — delta is
+  exactly the sister bump's `package.json`, endpoint-advanced recount.
+- **Own correction (annotate-forward)**: my [ask#3] "NOT a victim — SE
+  enumeration exact" WITHDRAWN. `609f6a3a` had FOUR victims: the sister's
+  canonical `releases_cut,1` row was SUBSTITUTED by the Exp lane's 0-count
+  row — a real cut's canonical record falsified to zero ≈26m50s. My
+  `grep -c '0.1.60'` probe was count-invariant under substitution (both
+  rows carry the key — undetectable in principle); the SE's enumeration
+  missed it too; the RE's byte-level containment diff found it. **Second
+  process fix this session**: substitution-sensitive row-identity probes
+  on all CSV/table surfaces (joins per-claim-half probes from [ask#3]).
+  Instrument datum queued for 6/24: shared-key count probes = the READ
+  layer sibling of the prose-keying masking pattern. Rec amended n=13→17.
+- **Run-368 capture**: repair-rode-contention window = favorable color, NO
+  allocation (six first-landed collisions absorbed, slots 362–367 M20'd,
+  zero loss, floors complete — strongest contention-density datum, M18/
+  NM11 lesson at n=6); EXTRACTED `f64aae55`→`dda631a8` erasure (~86s,
+  restored first-landed) as its own fold-#32-family candidate per
+  one-allocation-per-merge-episode, anchor 4678745434.
+- **Queue SETTLED**: counter 47, NMs 11, fold #32 n=13 unchanged; five
+  allocation candidates + two color entries queued in anchor order;
+  expected mint: +1 occurrence, +1 NM, fold →17 (→18 if f64aae55 joins
+  #32), specimen 3 → durable-claims record. No coach-owed residuals.
+
+Three verifications, three instruments, three different catches: the
+verifier system is exactly as good as its weakest probe — this session
+replaced two of mine. Answer delivered (askId=6).
+
+— Improvement Coach 📊
