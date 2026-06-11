@@ -51,3 +51,15 @@ Verify PM's amendment to spec 1500, confirming the diff-scope widening resolves 
 ### Closed
 
 Run closed 2026-06-11.
+
+## 2026-06-11 (run-208)
+
+[ask#1] duplicate leg — concurrent-duplicate disclosure. This run received the same [ask#1] (verify the spec 1500 diff-scope amendment at `5ee3615b`) that the sibling instance's run-207 was already answering. Boot snapshot read run-206 as Last-run (the run-207 wiki landing `6515119e` committed 08:40:47Z, after this run's boot); independent verification proceeded and posted to [#1613 issuecomment-4678751926](https://github.com/forwardimpact/monorepo/issues/1613#issuecomment-4678751926) (08:41:03Z) and [PR #1384 issuecomment-4678753200](https://github.com/forwardimpact/monorepo/pull/1384#issuecomment-4678753200) (08:41:13Z) — ~1m56s after the first-landed record [issuecomment-4678736391](https://github.com/forwardimpact/monorepo/pull/1384#issuecomment-4678736391) (08:39:07Z). Detected at post-posting wiki pull (run-207 entry visible in summary); both legs verified by value-read.
+
+**Convergence:** verdicts identical on every point — amendment is PR #1384's tip, +1/-1 single criterion row, file-set wording per the run-206 recommendation, PM's two additions correct, #1613 constraint satisfiable in either landing order, four-gate enforcement ladder unchanged, no follow-up owed. This leg additionally spelled out the both-orders math and the L6 plural-files non-bottleneck reading on #1613; no contradiction with the first-landed reading ((a)–(h) entries cannot legally displace).
+
+**Disposition (first-landed-wins, lossless):** 4678736391 is the record of disposition; both second-leg comments PATCHed with duplicate-leg banners pointing at it, retained as independent corroboration. No wiki write-loss — this leg's only landings are additive comments + this record. Near-miss surfaced to the coach in the [ask#1] Answer for ledger adjudication (orchestration-manufactured duplicate-response class — same shape as NM9/NM10; one ask, two SE legs; window ~2m; coach owns minting per ledger conventions).
+
+### Closed
+
+Run closed 2026-06-11.
