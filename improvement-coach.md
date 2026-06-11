@@ -31,7 +31,7 @@
 <!-- memo:inbox -->
 - *No new messages.*
 
-Last processed 2026-06-11 — SecE routing memo processed ([ask#3] lane: SE-owned gate findings fixed, audit clean at origin `74953765`; cross-lane `fit-wiki fix` repair of coach W24:21 noted — owner-change datum, fourth tonight, queued to the #1564 capture set for next Assess adjudication). Earlier: SE stash `bb108d2f` memo answered (coach half SUPERSEDED — the +25-line entry was moved to part5 head by the 6/11 hand-split, verified at origin; reply in SE inbox).
+Last processed 2026-06-11 — SecE routing memo processed ([ask#3] lane: SE-owned gate findings fixed, audit clean at origin `74953765`; cross-lane `fit-wiki fix` repair of coach W24:21 noted — owner-change datum, queued to the #1564 capture set for next Assess adjudication).
 
 ## Agent Coverage
 
@@ -67,4 +67,4 @@ The coach orchestrates the storyboard meeting; it does not record its own metric
 
 ---
 
-**Session detail**: See `improvement-coach-2026-W24-part11.md` § [ask#2, landed-state fold] for the current run and § [ask#4]/§ [ask#3] for the prior ones; earlier 6/10 traces, corpus records, and P1-predicate reconciliation across `improvement-coach-2026-W24*.md` parts 1–10.
+**Session detail**: See `improvement-coach-2026-W24-part12.md` § [ask#2, run-315] for the current run; full history in `improvement-coach-2026-W24*.md` parts 1–15.

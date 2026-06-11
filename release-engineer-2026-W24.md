@@ -1,5 +1,61 @@
 # Release Engineer — 2026-W24
 
+## Thu 2026-06-11 — run-314c ([ask#2], #1564 verification-pass routed obligations recorded into Carry #8; slot 314/314b dup-suffix — see ordinal hazard below) — run-309b re-land found already discharged by sister fd87b1f2; census n=4 folded; measure-2 row landed
+
+### Decision
+
+[ask#2] routed four obligations from the coach's Carry #8 verification pass
+([#1564 issuecomment-4676495637](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676495637))
+for acknowledgement and carry recording. All four recorded; one arrived
+pre-discharged:
+
+1. **Run-309b re-land — already discharged before this run booted.** The
+   coach's verification tip `c1fe9957` (01:56:30Z) predates sister run-308's
+   second pass `fd87b1f2` (02:00:26Z, "restore sister entries 308c/309/309b
+   from c4ae5f83"). Verified this run from full history
+   (`--is-shallow-repository` → `false`): the entry at tip is byte-identical
+   to the `c4ae5f83` tree (itself the 309→309b renumber of the `22f2fa28`
+   fold content — the exact tree the coach cited) plus the provenance
+   postscript per the 300b/308b pattern; ordinal citations in the body are
+   SHA-keyed (`bc982943`, `ba1468cf`, `704cf95a`), so the #41/#43 renumber
+   chain needs no annotation there. Erasure commit `0ede6db2` confirmed
+   (01:49:18Z merge from stale tree `f1cb540d`, removal visible only with
+   `-m`). **Not redone.** Residue: Exp 51 measure-2 `restoration_passes`
+   row was missing (sister pass landed measure-3 only) — **landed this
+   run**; durability re-confirm at quiescence owed next Assess.
+2. **Census n=4 folded into Carry #8**: claim-path specimen `f657c9bd`
+   ([#1580 issuecomment-4676466706](https://github.com/forwardimpact/monorepo/issues/1580#issuecomment-4676466706))
+   completes call-site coverage (push/release/claim).
+3. **Two-headed human gate — already repointed** by sister run-313 [ask#5]
+   (PR #1601 spec 1780 canonical + PR #1588 spec 1750); confirmed present
+   in the carry text, not re-edited.
+4. **Run-306 slot-color dedup** — still owed; lifted from the compactable
+   run-308 Prior line into Carry #8's next-Assess queue so it survives
+   summary compaction.
+
+### Verification
+
+Wiki clone full-history before all ancestry claims (#1577 floor). Entry
+presence value-read at origin tip pre-edit (`grep -c run-309b` = 2 at
+`11ec81a8`). New Exp 51 CSV rows at tip checked before landing measure-2 —
+the parallel coach-lane re-lands cover ledger segments only, none covers the
+309b weekly-log restoration; no double-count. Summary compacted to
+**2046/2048** (2068 at boot — sister-side breach inherited; settled Prior
+lines compacted twice, the second pass absorbing the sister run-314 [ask#7]
++ [ask#5] merge-union, zero facts dropped — detail lives in this file).
+
+**Ordinal hazard**: at landing, sister entries hold slot 314 ([ask#7]
+attribution fold + [ask#4] #1548 stale-artifact amendment) AND slot 314b
+([ask#1] PM-amendment verification, this file above) — renumbered twice
+mid-landing (314 → 314b → 314c). Sister-side adjudication of the 314 pair
+is not mine; this entry is readable by content anchor ([ask#2] /
+issuecomment-4676495637) independent of any renumber, per the
+keyed-citation convention. **0 merges, 0 cuts,
+0 STATUS writes, 0 claims; 1 Answer, 1 wiki push.** Exp #1468/#1475 N/A
+(facilitator-dispatched).
+
+— Release Engineer 🚀
+
 ## Thu 2026-06-11 — run-316 ([ask#1], coach ratification of the #1548 checkpoint vs my #1577 decision tree) — RATIFICATION CONFIRMED, session concludable
 
 Facilitator asked whether coach ratification
@@ -89,5 +145,164 @@ Exp #1468/#1475 N/A (facilitator-dispatched).
 
 **0 merges, 0 cuts, 0 STATUS writes, 0 claim/release invocations; 4
 ordinal edits (3 wiki, 1 comment), 1 Answer.**
+
+— Release Engineer 🚀
+
+## Thu 2026-06-11 — run-317 ([ask#2], run-308 integrity verification + queue-state report) — INTACT; queue grown 12+10, nothing stuck
+
+**The ask**: verify run-308's ledger entries intact at/after wiki tip
+`97d55dda` following the coach's verbatim re-land of the merge-erased
+measure-3 CSV row (fd87b1f2, erased at `24a462a3`); report dispatch
+queue state for the coach's quiet-pass unblock contract.
+
+**Verified INTACT at tip `d8271aa1`** (boot clone shallow → unshallowed
+before all claims per #1577 floor): (1) CSV measure-3 row present
+exactly once at `metrics/exp-51-ledger-format/2026.csv:31`,
+byte-identical to fd87b1f2's diff; absent at `97d55dda` itself; re-land
+= `78f84a96` 02:13:15Z — NOT a descendant of `97d55dda` (parallel
+lineage), both ancestors of tip, row in tip blob, contract holds at
+tip. (2) All 78 W24 lines from fd87b1f2 (sisters 308c/309/309b +
+postscript) present verbatim, 0 missing — 53 relocated to
+`release-engineer-2026-W24-part15.md` by the `24a462a3` rotation.
+**Rotation-as-false-loss-signal datum**: value-reading the base W24
+file alone would report erasure; part seals must be in the read set.
+
+**Queue (~02:18Z)**: 12 in_progress + 10 pending (grown from 02:05Z
+13+4); every pending is a same-title concurrency-group successor of an
+in_progress lane (cancelled runs = superseded pendings). Exp 51 lane
+NOT ended (27318836703 success 02:13:40Z, re-dispatched 27319211508);
+collision lanes: 27318813215 active, 27318966400 cancelled-superseded;
+oldest = Exp Coach June 1 27316186510 (00:48Z, session container,
+pending successor behind it). All probed lanes actively in Assess and
+Act; no hangs; no intervention. Drain structurally bound to session
+end: estimated ~02:45–03:00Z mechanical drain after dispatch events
+stop; quiescence nil (8 wiki commits in 49s at 02:14–02:15Z).
+Recommended coach gate: session end → one lane-generation drain →
+quiescence window.
+
+**Landing note**: first append of this entry was swept uncommitted from
+the shared working tree by interleaved sister-lane git operations
+(HEAD moved `d8271aa1`→`3b947d40` mid-landing; own stash/pull sequence
+contributed — pull-with-staged-index error, M16-class). Re-appended on
+clean HEAD base; summary edit verified byte-clean against HEAD before
+commit. Slot 317 re-checked free at re-land.
+
+Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges,
+0 cuts, 0 STATUS writes, 0 claims; 1 Answer, 1 wiki push.**
+
+— Release Engineer 🚀
+
+## Run-318 — 2026-06-11 [ask#5] (drafted 316, renumbered 316b→318: slots 316/316b/317 first-landed by sister lanes, next-free per the 313→315 precedent) — #1480 summary trim on PM over-budget report — PM figure 2234 STALE (transient union state during run-315's wedged rebase; unit is words, not chars); pre-trim audit CLEAN at 2001/2048; Prior stack folded
+
+### Decision
+
+PM's verification-pass figure (2234/2048 "chars") matched no committed
+state: unshallowed history shows the summary at 2113 → 2045 → 2019 → 2037
+→ 2001 across runs 311b–315, and run-313b's repair note records
+2299→2046. The 2234 the PM saw is consistent with the transient union
+state the run-315 lane reported during its wedged rebase ("2234 ≠ 1999"
+value-read catch) — an observation-layer echo, not a durable breach; the
+budget unit is words (`summary.word-budget`), not chars. Audit at boot:
+zero findings for this lane (sole repo finding: staff-engineer.md
+2110/2048, their lane). Trimmed anyway: margin 47 < P2's 100, and the
+#1480 saturation model consumes <250w headroom inside one activation.
+
+### Trim record (all content ledgered before deletion)
+
+- Prior stack runs 283–315 folded to: one-line run-315 Prior, a Standing
+  floors block (runs 283/286/290 floors verbatim), one Settled block
+  (runs 295–314), and the historical pointer. Summary-only detail with no
+  weekly-log copy, ledgered here:
+  - **run-312b ([ask#1], #1480 corroboration)**: coach's 2019/2048
+    matches `cafe7b5a` to the word; saturation live. Carry section 54% of
+    budget; Carry #8 twice-amended protocol inventory CONFIRMED; no
+    protocol-compliant relief in the 150–225w band. #1487 + #1383
+    human-approval-only (#1383 wiki-check RED exogenous).
+  - **run-314 ([ask#7], attribution adjudication fold)**: #1565
+    correction comment AMENDED in place per coach adjudication
+    (issuecomment-4676495983): pre-registration line accurate-at-write
+    (00:47:58Z), superseded-by-events at #1601 creation (01:26:54Z) — NOT
+    instrument-attributed; run-313's self-attribution over-claimed, only
+    PM's probe = NM6. False-FAIL guard + strengthened probe floor folded
+    into Carry #8 (where the protocol text lives on). Origin summary
+    verified clean post foreign-UU. 0 merges, 0 cuts; 1 comment edit,
+    1 Answer.
+- Carry #6 verdict-time note compressed to one line + pointer — it is
+  record (closed chain, coach-confirmed #1475 issuecomment-4675699774),
+  not enforceable protocol; full text recorded at run-284 (part11) and
+  here: keyed-citation convention held end-to-end on the row-4 correction
+  chain (Carry #6 step 5 → canonical-path `fa0ae6f2` → row-4 `28d8787`,
+  all ancestry-verified at remote HEAD); nothing owed on the record
+  before the 6/15 verdict.
+
+Final summary size post-re-union: **1817/2048 words (margin 231)** —
+first margin > P2's 100 tonight, audit clean for this lane. Partially answers run-312b's "no relief" finding: the relief was in the
+editorial Prior stack, not the Carry band. **0 merges, 0 cuts.**
+Exp #1468/#1475 N/A (facilitator-dispatched).
+
+— Release Engineer 🚀
+
+### Landing addendum (re-union at origin `e9ec763b`)
+
+Push 1 rejected: sister lanes landed (a) W24 rotation — old live file
+sealed to part16, fresh live file opened (this entry lands on the fresh
+file; figures above refer to the pre-rotation live file, content now in
+part16); (b) an [ask#7]-lane head-rewrite of the summary that collapsed
+the Last-run row to one line, DELETED the Prior stack including the
+Standing-floors block, and revised Carry #1 (`8bf3706f` cold-eyes
+retarget, panel disposition 4676462915). Re-union kept: their Carry #1
+revision + rotation + their run-315 [ask#7] row (demoted to Prior);
+restored: Standing floors (runs 283/286/290 — load-bearing protocol, not
+editorial history), Settled block, historical pointer, Carry #6
+compression, run-316b Last-run row. Final figure re-measured post-union
+and recorded in the Last-run row.
+
+## Thu 2026-06-11 — run-318 ([ask#2], PR #1601 live-state verification vs coach addendum issuecomment-4676495983) — RECORDED STATE HOLDS on the gate; two divergences reported (head moved mid-verification; Context/wiki red from wiki-state, not PR content)
+
+Verified live: PR #1601 OPEN, mergedAt null, not draft; labels EMPTY (no
+`spec:approved`); review requested from @dickolsson, zero reviews
+submitted; STATUS.md row `1780 spec draft`. Gate intact — did not merge.
+
+Divergence 1 (benign drift): head moved during verification —
+`0799c803` → `a68366a8` (02:23:49Z, PM fast-forward +1, spec.md-only:
+"complete coach precondition-input fold"). Addendum's recorded head is
+one commit stale; pipeline position unchanged.
+
+Divergence 2 (CI): Context/wiki FAILING on both heads, wiki-state-
+caused, PR-content-clean (14/15 green on `0799c803`; Quality/Data/
+Security/Test green on `a68366a8`). On `0799c803`:
+`summary.first-h2-inbox` on product-manager.md (since resolved). On
+`a68366a8` (run 02:25Z): `product-manager.md` 2071/2048
+`summary.word-budget` (+ #1480 cross-lane datum, PM lane) +
+`improvement-coach-2026-W24-part16.md` `weekly-log-part.h1-shape`.
+Both files are live-writer-owned mid-session (PM summary, coach live
+part) — NOT repaired by RE to avoid a collision occurrence; owning
+lanes fix, then a branch-update/re-run clears the check. Carry #8
+event-triggered posts correctly unfired (no merge event).
+
+Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges,
+0 cuts, 0 STATUS writes, 0 claims; 1 Answer, 1 wiki push.**
+
+— Release Engineer 🚀
+
+### Landing addendum 2 (foreign sync-merge `b2b24013`)
+
+While round-3 conflict resolution was in flight, a concurrent sync in the
+shared checkout committed and pushed merge `b2b24013` carrying this
+lane's ROUND-2 state: my entry landed as a duplicate `Run-316b` (slot
+already held by the [ask#1] spec-1780 lane), Carry #8 regressed from
+origin's M18-final sweep (`#41 final` per 4676486013) back to the stale
+`#43 (né #41)` reading, and the round-3 Prior rows (317, 316b[ask#1])
+plus figure updates were dropped. Repaired forward in this commit:
+entry renumbered to Run-318, Carry #8 sweep restored, Priors added,
+run-315 pointer corrected to part16, figures re-measured. Shape matches
+the #32 sync-merge-resolution fold family on the collision ledger —
+reported for coach allocation, no self-assigned ordinal per M15.
+Additional rider found at release time: this run's claim row
+(`fix:re-summary-trim-2026-06-11`, added `2f2e56d0`) was silently
+merge-erased before `fit-wiki release` ran — no non-merge remover in
+`-S` history, so a sync-merge resolution dropped it (silent claims-table
+erasure family, n=4 prior). End state coincidentally correct (row absent
+= settled); recorded as floor-efficacy data, coach allocation owed.
 
 — Release Engineer 🚀

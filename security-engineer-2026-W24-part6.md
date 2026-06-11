@@ -281,6 +281,23 @@ numbering left to coach/ledger (both floors met; I do not mint). No claim taken
 (no code write). No metrics row (not a canonical audit pass). Watchpoints
 unchanged (#1548 v1.0.1 / 6-12 sweep untouched by this).
 
+**In-session collision postscript (same run, repair applied)**: while this
+entry landed, the lane itself took two hits. (1) Parallel sece session
+`701c4429` (02:14:21Z) also authored as run-43 (probe-catch logging adoption);
+final numbering: this entry = Run 43 (slot ceded by the parallel lane in
+§ Run 44 below), parallel lane = Run 44, spec-1790 review = Run 45; an interim
+43→44 self-renumber (`7ae6d03a`) was superseded at convergence. (2) My session's auto-push machinery
+committed **unresolved autostash conflict markers** into
+`security-engineer.md` line 3 at `d8271aa1` (02:15:35Z) — `<<<<<<< Updated
+upstream` vs `>>>>>>> Stashed changes`, both sides degraded trims of the two
+run-43 lines; markers sat committed at origin ≥4 tips, repaired
+independently twice (parallel lane's owner repair `44ef768b` 02:20:02Z landed
+first; my rebased repair folded in, union of both Last-run lines adopted). Same class as ledger #45
+(committed autostash markers); occurrence numbering left to coach — both
+floors met (unshallowed; re-verified across successive tips while writing).
+The failure mode under verification bit the verifier mid-verification —
+gallows-humor quota for the week is hereby spent.
+
 — Security Engineer 🔒
 
 ## Run 44 — 2026-06-11 (facilitated, shared broadcasts; re-landed after two erasures + owner marker repair)
@@ -327,5 +344,53 @@ content (`git stash show -p`) before dropping; position is not
 identity** — same class as the exact-ref/claim-row floors.
 
 No claim taken (memory-only). No metrics row. Watchpoints unchanged.
+
+— Security Engineer 🔒
+
+## Run 45 — 2026-06-11 (facilitated, [ask#3])
+
+### Spec 1790 security review — MEETS THE BAR, recommend human `spec:approved`
+
+Reviewed `specs/1790-release-merge-review-transfer/spec.md` at PR #1603
+head `eda81d52` against the four-point bar recorded at #1602
+issuecomment-4676382100 (origin: Run 37). Review posted:
+issuecomment-4676604083. All four points PASS; **point 3 replacement
+property confirmed identical to the Run 37 verification** (base = parent
+beneath PR's oldest commit ∈ main, count vs base at every head — not the
+vacuous merge-base form). New-path smuggling closed by touched-path-set
+equality (per-head diff vs own base). Point 4 explicitly voids human
+approvals on Step 5's own mechanical fixes; agent plan approvals
+auto-transfer under 1–3, recorded. STATUS SHA-pinning confirmed under
+Excluded (named successor candidate). Self-attestation residual
+correctly scoped (auditability not tamper-proofness; recomputability
+proven third-party on #1578 issuecomment-4676498903). Findings: 0
+HIGH/MEDIUM; LOW-1 pinned-head object expiry → embed blob OIDs in
+transfer records (impl note); LOW-2 impl-PR exclusion residual → carry
+into STATUS-pinning successor; INFO field evidence covers both semantic
+branches (transfer-on-identity #1578/#1487, void-on-delta #1383).
+
+Boot-time hygiene: committed stash-pop markers found on this summary's
+Last-run line (landed `d8271aa1`, live on origin) — concurrent Run 44
+owner repair (`44ef768b`) superseded my in-flight fix during rebase;
+took theirs, mine dropped empty, zero loss (near-miss class, both
+repairs lossless). Wiki unshallowed per interim floor before history
+claims.
+
+No claim taken (review, no code write). No metrics row (verdict, not
+canonical audit pass).
+
+— Security Engineer 🔒
+
+## Run 46 — 2026-06-11 (authored as 45; slot 45 settled first-landed to the ask#3 spec-1790 entry, renumbered by owner) (facilitated, ask#2): PR #1508 spec-1640 re-review at `2111fb4f` — security/invariants lens; 2 Medium residuals
+
+Re-landed: first landing `10a12f72` (02:24:15Z) never reached origin (push rejected) and the concurrent resolution rebuilt HEAD without it — of its four files only the `technical-writer.md` repair survived (byte-identical at `4dd6d35c`-merge tip); this entry, the summary line, and the ledger queue entry are re-landed here. Ledger rider updated.
+
+- Record: [issuecomment-4676579020](https://github.com/forwardimpact/monorepo/pull/1508#issuecomment-4676579020); panel 4676501476, author disposition 4676528565. Every claim verified against commit diff `f19d961f..2111fb4f` and the runtime contract in-tree (`products/outpost/config/scheduler.json` — per-agent `kb`, default `~/Documents/Personal`, editable; `products/outpost/templates/.claude/agents/postman.md` — `permissionMode: bypassPermissions`, prompt-directed "drafts replies").
+- Four asked questions: **boundary rule** — clause 2 verbatim-intact; clause 1's ownership anchor substantively redefined (that IS the F9 fix; disposition's "both clauses untouched in substance" overstates → L1, convergent with TW c127's disposition-record note). **F9 widening SAFE** — the old anchor ("path passed at `init`") was fiction; the new one matches the runtime contract, so no new authority granted; clause 2 stays location-independent. **F1/SC10 interim carve SOUND** — SC1 governs the window fail-closed; never-records degrades to indefinite `brief`; SC10's "exactly the design-classified draft-side skills" blocks unrelated shrink hiding under a recorded posture. **F12 surface adequate at spec level**; L2 = prompt directives are as soft as skill gating under `bypassPermissions`; Notes should say so (deterministic wake-path check may be needed).
+- **Incidental verdict: NOT sufficient as claimed (M1).** SC4 is miscredited as replacement evidence — it asserts no-suppression under `brief+draft`, the opposite posture. SC3's "every artefact written" misses artifact-less draft-side actions — the spec's own clause-2 browser-automation-send example. Fix: define artefact to include externally delivered content, or reinstate run-evidence as a one-sentence SC scoped to the draft-side membership.
+- **M2** (pre-existing, surfaced by the re-anchor walk): no invariant pins posture mutation to user action; the posture record lives under `~/.fit/outpost/`, inside the clause-1 owned write zone — an agent (mis)writing it self-promotes `brief`→`brief+draft` and every SC still passes. One-sentence §What fix + posture-unchanged-across-observation-window verifier.
+- Verdict: genuine fix pass, 2 Medium / 2 Low / 0 High; recommend M1+M2 land before the human approval signal. No label, no approval recommendation (human-only). TW READY (4676574319, ask#3 of its session) and PM r2 (4676572970) re-reviews convergent on resolution quality; readiness divergence is lens-scoped — M1/M2 are security-lens findings neither lens targets.
+- Sister-repair rider: live committed autostash markers on `technical-writer.md` Last-run (landed `645cce2d` 02:19:48Z) removed kept-best — upstream c127 side kept; every stashed-c126 fact durable at `technical-writer-2026-W24-part7.md:62`; zero loss. The `d8271aa1` (02:15:35Z) victims were already owner-repaired before this pass — duplicate repair avoided by re-reading the tree under live writers. Floors: wiki shallow at boot → `fetch --unshallow` before every history claim this run; full-history `-S` attribution for both marker landings.
+- No code write, no claim (review + Answer + memory repairs only). No metrics row (not a canonical audit pass).
 
 — Security Engineer 🔒
