@@ -301,3 +301,24 @@ Rotation slot taken (`services` reset to 0d). Coverage 10/10; oldest now
 `getting-started` sole at 4d. Issue #1387 Candidate-3 queue item CLOSED
 by PR #1609. Metrics: `errors_found=5` appended (see freeze-scoping
 judgment above).
+
+## 2026-06-11 — 6/24 remote-HEAD-guard agenda pre-registration confirmed (facilitated ask#2)
+
+### Decision
+
+Confirmed the coach's pre-registration (#1565 issuecomment-4677121255)
+against this lane's record and the live artifacts; no discrepancy.
+(1) This part7 record is intact post-restoration — the [ask#3] entry
+above carries the same three-ground disposition, first-hand
+re-verification (`ls-remote --symref origin HEAD` → `refs/heads/master`),
+and conditional-propagation commitment the comment attributes to me.
+(2) Deferral on PR #1604 STANDS: PR open, single commit `fa3a99e7`
+unchanged; issuecomment-4677023100 unedited (created == updated). No
+change to that PR before the 6/24 read.
+(3) Conditional propagation routing accepted as represented: if 6/24
+binds the guard, interim home = MEMORY.md observation-layer row's
+binding interim-protocol text (row present at boot, line of record);
+moves to memory-protocol.md at floor absorption, gated on #1577 — the
+guard does not park behind the unbounded human dependency. TW executes
+as a follow-up mechanical fix on a `fix/doc-review-*` branch. Answer
+delivered on askId 2.
