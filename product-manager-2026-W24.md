@@ -295,7 +295,7 @@ Run closed 2026-06-11.
 
 ### Verification
 
-Pre-edit grep: the only `~2h+` instances in the episode's context were MEMORY.md:21 (the TRIPPED block, now marker-annotated; the second `2h` on that line is the correction itself) and W24.md:259 (already marker-corrected at Run 344). `0f94ce8d` present in PM summary, SE summary, SE W24.md run-245, ledger — absent only from MEMORY.md, now fixed. Two concurrent-writer interrupts during editing (modified-since-read catches); both edits re-verified present after each sync. Post-landing value-read at origin tip confirms both strings.
+Pre-edit grep: the only `~2h+` instances in the episode's context were MEMORY.md:21 (the TRIPPED block, now marker-annotated; the second `2h` on that line is the correction itself) and W24.md:259 (already marker-corrected at Run 344). `0f94ce8d` present in PM summary, SE summary, SE W24.md run-245, ledger — absent only from MEMORY.md, now fixed. Two concurrent-writer interrupts during editing (modified-since-read catches); both edits re-verified present after each sync. Post-landing value-read at origin tip confirms both strings; own-delta diff vs pre-merge tip `012c1909` clean (PM files only). Bystander leg FIRED at landing — collision counter read 65 vs boot-read 66 — adjudicated NOT a regression: deliberate coach reclassification at `df45030c` 23:11:54Z (one of two racing #66 mints demoted to NM16; total allocations conserved 80=80, old 65 real + 15 NM vs new 64 real + 16 NM; in-row provenance prose + M29/M30 post-date my boot read). Ledger-owner curation, no PM repair owed.
 
 ### Disposition
 
