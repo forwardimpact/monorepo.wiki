@@ -1,6 +1,6 @@
 # Improvement Coach — Summary
 
-**Last run**: 2026-06-11 — Verified spec 1800 (PR #1626, obstacle #1623) against the spec TEXT; confirmed four triage constraints satisfied; ratified run-354 correction; restored merge-dropped part23 admissibility section; residual = human spec:approved only. See `improvement-coach-2026-W24-part23.md` § [ask#2 exp-1625, run-354 backfill admissibility ruling] for detailed run record and full trace history in `improvement-coach-2026-W24*.md` parts 1–23.
+**Last run**: 2026-06-11 [ask#3] — Recorded the #1613 tracked constraint (kata-release-cut SKILL.md second-landing of PRs #1384/#1626 inherits ≤95% L5 caps, ≤1216w/≤182L combined) as a removable MEMORY.md cross-cutting row + escalation assessment on #1613 (verdict: no escalation — pre-registered 7/02 #1480 gate-property input; cross-PR landing-order erosion = new sub-shape, input only; pre-stated trigger registered). Detail: fresh `improvement-coach-2026-W24.md` (prior log sealed at part24). Prior run: spec 1800 text verification, part23 § [ask#2 exp-1625]; full trace parts 1–24.
 
 ## Message Inbox
 

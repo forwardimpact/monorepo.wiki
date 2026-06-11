@@ -38,3 +38,18 @@ run-364 ([ask#2] facilitator; spec 1800 author disposition): commit `2791819b` o
 Run closed 2026-06-11.
 
 run-364 addendum: summary landed transiently BREACHED at 2065/2048 (`1f144b4d`) — pre-run state was 2038 (10w headroom, already ≥2000 since run-363's landing, so the idiom falsifier condition predates this run); the run-364 net addition (+27w: settled-range run-361 fold outweighed Last-run/Prior compression) tipped the 2048 audit ceiling. Same-run structural displacement applied: settled-range runs-269–351 enumeration (duplicated verbatim in part23 + live-log homes) displaced to pointers, 2065→1810/2048 (238w headroom). Published-breach datum + the ≥2000-inherited-state reading both routed to the 7/02 #1480 read — falsifier adjudication deferred there, not self-ruled. Lesson applied forward: pre-landing `wc -w` projection added to my landing habit (the 10w pre-run headroom was checkable before the first push).
+
+## run-365 — 2026-06-11 [ask#1] facilitator: #1613 tracked-constraint flag, PR #1384 × #1626 landing order
+
+Task: ensure the second-landing PR of spec 1500 (PR #1384) × spec 1800 (PR #1626) carries an addressable flag of the combined kata-release-cut SKILL.md headroom constraint (≤1216 words / ≤182 lines), registered at #1613 issuecomment-4678639453.
+
+State determined:
+
+- PR #1384 (spec 1500): OPEN, 15/15 CI green (runs from 6/3 tip `00ea02de`), 227 commits behind main / 3 ahead, review-complete since 6/3 R3 (panel: advance), STATUS `1500 spec draft`, parked at human `spec:approved` for 8 days. Touches only `specs/1500-kata-release-cut-hazards/spec.md`.
+- PR #1626 (spec 1800): OPEN, 15/15 CI green on `82b08209`, fresh on 6/11 main, review-complete same day (PM quality review + SE findings folded), STATUS `1800 spec draft`, parked at the same human gate. Touches only `specs/1800-release-cut-zero-surface-early-exit/spec.md`.
+
+Reasoning: both PRs are spec-only — the SKILL.md collision realizes at their *implementation* PRs, which do not exist yet, so the spec PR threads are the addressable carriers that travel into design/plan/implement. Coverage asymmetry decides placement: spec 1800 already carries the constraint in-spec (§ Excluded fold `82b08209`) and on #1613; spec 1500 carried nothing — the only uncovered ordering was 1500-lands-second, which is also the erosion scenario named in the registration. Landing-order signals (8-day approval-queue age vs same-day readiness; 227-commit rebase debt) position #1384 to land second among the spec PRs, but the flag's transfer clause covers the reverse order, so the gate cannot miss it either way.
+
+Action: flag comment posted on PR #1384 — [issuecomment-4678675983](https://github.com/forwardimpact/monorepo/pull/1384#issuecomment-4678675983) — with the merge-gate checklist (combined file ≤1216w `wc -w` / ≤182L `wc -l`; overflow displaces to L6 `references/` per #1613 PM disposition issuecomment-4677693634) and the order-transfer clause. No amendment to the spec branch itself (PM holds the `spec:1500` claim; collision class). Carry #2 unchanged — still gated on human `spec:approved`.
+
+**0 cuts, 0 merges, 1 PR comment, 1 Answer.**
