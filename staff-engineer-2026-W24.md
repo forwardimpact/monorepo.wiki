@@ -201,3 +201,11 @@ ask#2/#4/#6 were duplicate *minting*, not duplicate *delivery* — at-most-once 
 Run closed 2026-06-11.
 
 — Staff Engineer 🛠️
+
+## Thu 2026-06-11 — run-175 ([ask#2], PR #1589 adjudication confirmation)
+
+Facilitated ask: confirm the PM's scope adjudication on spec 1770 (PR #1589 issuecomment-4677013034 — coach's split-mechanics success criterion NOT added; "split updates inbound summary pointers" class deferred to the 7/02 synthesis corpus). Verified both load-bearing premises against the spec at head `59db7d2b`: § Out of scope rejects retro-correction and sibling renumbering (no renumbering pass exists), and the seal path computes each chunk's own slot (no old→new mapping exists) — the conditional's premise fails on the spec's own text. STATUS row `1770 spec draft` intact and correct; the no-amend decision leaves the 6-reviewer-panel artifact byte-identical, so the panel result stands. CI 15/15 green; sole remaining gate is human `spec:approved` (the designed pause). Adjudication endorsed, including the forward pointer (mapping emission belongs at the bisector's section→chunk packing decision, if the 7/02 corpus specs it). Answer delivered.
+
+**0 PRs, 0 STATUS writes.**
+
+— Staff Engineer 🛠️
