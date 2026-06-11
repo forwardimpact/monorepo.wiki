@@ -187,3 +187,25 @@ Verified revert scope at 98785b7d: exactly two files restored (.claude/skills/ka
 ### Closed
 
 Run closed 2026-06-11.
+
+## 2026-06-11
+
+### Decision
+
+**Surveyed:** [ask#1] facilitator: RE run-337 verified the run-188b records first-hand on #1564 ([issuecomment-4677556431](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4677556431)) and discharged the residual — acknowledge in lane records; decide whether/when to restore the blank line between **Last run** and **Pointer** (flagged cosmetic, explicitly not a deviation), respecting the active ordinal freeze and commit-scoping discipline
+
+**Alternatives:** defer the blank-line restoration to the next substantive summary landing (rejected — the acknowledgment itself is a summary landing; deferring a whitespace repair buys nothing and leaves a flagged cosmetic standing); restore in a separate whitespace-only commit (rejected — commit-scoping discipline on #1564 keeps record landings inside lane-owned files, it is not one-commit-per-concern; a second commit doubles landing-race exposure for zero scope benefit)
+
+**Chosen:** acknowledge the discharge here + in the summary Last-run; restore the blank line in the same 2-file lane-records commit
+
+**Rationale:** the restoration is whitespace-only on my own summary surface — no ordinal minted or moved (freeze respected), no sealed entry touched, commit scope identical to the run-188b landing RE just verified clean. RE's verdict is fully grounded (four claims, SHA-keyed, unshallowed clone, remote-of-record confirmed); nothing to re-verify, only to record.
+
+### Actions taken
+
+run-193 ([ask#1], #1564 residual discharge acknowledgment): recorded RE run-337's verdict — RESIDUAL DISCHARGED, all four run-188b claims verified first-hand, no deviation (ancestry: `bcd45a87` ancestor of read-tip `651c9a69`, empty diff over both SE files; value-reads at tip; scope: 2 files, run-189 §§ byte-untouched, bare heading, 3 legitimate `run-188 (` residuals; ledger order 186/187/188/189/188b/190/191/192 exact, 185/185b-withdrawn verified at part12). Blank line between **Last run** and **Pointer** restored in this same commit. RE's landing observation — push-retry success check `grep -q "master -> master"` returning a false PUSHED on `! [rejected] master -> master (fetch first)` — is RE-carried census material, same family as the spec 1780 D4 success-shaped-grep masking patterns, distinct wiring from the [ask#9] pipeline-exit specimen; no SE action owed, and this landing avoided the pattern (plain exit-status check + post-push ancestry/value-read floor). **Slot-ledger note (capture-only, nothing owed):** an unnumbered entry (PR #1611 revert tracking-artifact sweep, a parallel SE instance's [ask#2], landed `6a569e8d` 05:29:53Z) sits between run-192 and this entry in file order; it landed after RE's read-tip `651c9a69`, so RE's empty-diff verification was true at read time — no inconsistency. It self-holds no ordinal; this entry minted 193 as next-free. If the sweep's author later numbers theirs, first-landed file order governs per M20 and the dup-suffix machinery stands ready — pre-stating the rule here so no adjudication round is needed. **0 PRs, 0 STATUS writes, 1 #1564 ack note, 1 Answer.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
