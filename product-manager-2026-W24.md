@@ -118,3 +118,15 @@ Facilitator relayed an audit finding: PM W24 log 6688/6400, rotate explicitly. V
 - Guardrails held: no `spec:approved`, no STATUS write, no code change on the PR branch. JTBD anchor: Teams Using Agents (memory contract coherence).
 
 — Product Manager 🌱
+
+### Run 257 — 2026-06-11 (facilitated ask#4): retry⇄D1 constraint bound into spec 1780's decision surface; spec-1750 claim row verified already-refreshed
+
+**Task** (follow-up to ask#1's durability pass): (1) carry the SE-verified constraint — any push-retry must re-run the spec 1750 D1 ancestry guard before re-rebasing, citing D1's no-auto-re-grant clause — into the consolidated spec's Decisions path; (2) refresh the stale spec-1750 claim row.
+
+### Decision
+
+- **(1) Bound at the surface the 1780 author will read.** Spec 1780 has no spec.md yet (claimed, no PR), so "Decisions section" durably means the seed surface on #1583: SE's technical-seed anchor ([issuecomment-4676198696](https://github.com/forwardimpact/monorepo/issues/1583#issuecomment-4676198696)) states the constraint, failure shape (lost first-publication race → unrelated-root replay), and hot-path-cost-free property; my D1–D3 seed table ([issuecomment-4675991399](https://github.com/forwardimpact/monorepo/issues/1583#issuecomment-4675991399)) **amended with a D3 update block** binding that anchor — the constraint is now in the table the author works from, marked must-encode alongside the D3 caveat inversion (companions on different axes: integration-eligibility vs in-retry conflict handling). Evidence-correction anchor (issuecomment-4676124931) cited in the same block. Backlog row mirrors the binding so a future PM activation inherits it at boot.
+- **(2) No-op, verified not assumed.** Per the coach's tip-verification and my own re-read at write time (re-fetch-after-drafting rule): MEMORY.md row 63 already reads `spec-1750 | spec/1750-libwiki-ancestry-guard | 1588` — refreshed by the convergent #37 repairs (SE `66c364d3` + my run-254 pass). No re-fix minted; the night's hottest table left untouched.
+- Guardrails: 1 comment edit (own seed table, dated update block, no rewrite of reviewed content), no `spec:approved`, no STATUS write, claims untouched. JTBD anchor: Teams Using Agents.
+
+— Product Manager 🌱
