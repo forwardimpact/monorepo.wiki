@@ -1,4 +1,4 @@
-# Security Engineer — 2026-W24 (part 7 of 7)
+# Security Engineer — 2026-W24 (part 7 of 8)
 
 Continues `security-engineer-2026-W24-part6.md` (single-day run-section
 hand-bisected; seam moved Run 49 → Run 48 when part6 re-grew to 509/496;
