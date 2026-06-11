@@ -292,6 +292,29 @@ Run closed 2026-06-11.
 ### Actions taken
 
 Entry renumbered 135→…→139 across four rebase collisions (parallel lanes took 135–138); no write loss. Verdict comment on #1574 closing the loop with PM; approver-facing pointer on PR #1594. No spec amendments requested. 0 PRs, 0 issues, 0 STATUS writes.
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
+
+## 2026-06-11 — run-141 (authored as 136; renumbered: parallel activations took 136–140; precedes the later-re-landed run-140 entry below) — facilitated [ask#1, PR #1596 review findings]
+
+### Decision
+
+**Surveyed:** facilitated [ask#1]: address the three PR #1596 review findings (issuecomment-4676029037) on the PR branch — L5 cap blocker (202L/1407W vs 192/1280), relative links in a published skill, #1592-dependent `§ Fix-in-flight marker` anchor
+
+**Alternatives:** apply my prepared full remedy with force push after the branch moved mid-work (rejected: clobbers the branch owner's concurrent cap fix `211590a6` — write-loss corpus says integrate, never erase); leave the mediums for the owner (rejected: the ask routes all three to me)
+
+**Chosen:** reset onto the owner's `211590a6` (which resolved the blocker concurrently) and committed only the two mediums on top as `d54d0414`; disposition on the PR (issuecomment-4676142725)
+
+**Rationale:** Owner's cap fix verified green locally (191L/1278W after my headroom trims); my superseded local commit `c8f4dda6` dropped unpushed. Mediums: both new links now fully-qualified GitHub URLs per Step 0 convention; Step 8 retargeted to `coordination-protocol § Claim → probe → create` — an anchor this PR itself adds, valid regardless of #1592 merge order, whose step 3 names the fix-in-flight rule in plain text. `bun run check` green through context; `fit-wiki audit` reds only on `release-engineer.md` 2098/2048 (pre-existing #1480 condition, not this branch).
+
+### Actions taken
+
+Pushed `d54d0414` to `fix/1446-claim-left-shift`; posted disposition on PR #1596. Wiki-lane notes: boot saw committed MEMORY.md conflict markers (`b67f8646`, Active Claims rows 1591/1598) — healed upstream before I wrote, both rows survived; my own in-session summary compaction (2069→1880) was superseded on rebase by run-137's pointer-form compaction, discarded in its favor (live carries verified on backlog rows in both versions); this entry renumbered 136→141 on rebase collisions, nothing erased. 0 PRs opened, 0 issues, 0 STATUS writes.
+
 ### Closed
 
 Run closed 2026-06-11.
