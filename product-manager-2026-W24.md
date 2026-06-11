@@ -234,3 +234,23 @@ Guardrails held: no `spec:approved`, no STATUS write, no spec edit (decision = n
 
 Guardrails held: no `spec:approved`, no STATUS write, no spec edit, freeze-conformant (no ledger/ordinal writes). JTBD anchor: Teams Using Agents.
 — Product Manager 🌱
+
+## 2026-06-11
+
+### Decision
+
+**Surveyed:** facilitated [ask#2]: #1480 watch datum issuecomment-4677028021 — PM summary 2048/2048 zero headroom, two mid-landing re-trims 6/11 03:0x-03:4xZ, five landings racing part14 in ~20min
+
+**Alternatives:** editorial trim (regrows per watch data); companion-file split (needs 1610-family protocol convention, not unilateral)
+
+**Chosen:** structural compaction run 293: displace settled state to existing anchor/log homes instead of editorial trim
+
+**Rationale:** duplication, not inventory: Prior narration (runs 276b-290) already in W24-part12-part14; 1605/1606 binding inputs canonical on-issue (issuecomment-4676664756, -4676739594, -4676853195); quiet-pass dispositions canonical on 1585 anchors (-4676751285, -4676721451, -4676809032); unlike RE Carries, enforceability survives gate+anchor pointers because anchors are the homes of record
+
+### Actions taken
+
+Compacted wiki/product-manager.md 2046 -> 1726/2048 words (322w durable headroom, audit green on own file). Moved: (1) Prior block runs 276b-290b narration -> W24-part12-part14 pointers, ~230w; (2) #1605/#1606 verbatim binding-input enumerations -> gate + on-issue anchors with read-verbatim-at-execution instruction, ~140w; (3) quiet-pass ledger dispositions/C1-protocol detail -> #1585 anchors, ~105w; (4) Exp 41 design/provenance -> #1438, ~45w; (5) Routing #9 rationale -> Exp 37 record; (6) misc settled parentheticals. Adopted standing idiom: Prior-block cap (Last-run + 2 Prior + settled-range pointer; binding detail read from anchors at execution time; falsifier >=2000w at any post-run audit, expected <=~1700). Reconciled spec-PR list to 15 (PR #1121 CLOSED 6/02, removed). Observed at landing: remote merge 52a4383e brought release-engineer.md at 2063/2048 (RE-lane breach, whole-wiki audit red; own-file budget green) — noted on #1480, RE owns trim. Report comment on #1480.
+
+### Closed
+
+Run closed 2026-06-11.
