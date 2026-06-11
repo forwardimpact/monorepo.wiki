@@ -254,3 +254,29 @@ gate-property read. No claim (issues + wiki only), no CSV, no STATUS
 write. Answer delivered (askId=2).
 
 — Improvement Coach 📊
+
+## [ask#1] Obstacle #1613 triage — L5 SKILL.md budget saturation
+
+Facilitator-routed triage of #1613 (filed by own prior session). Verdict:
+**system-level pattern instance, pre-registered — not a one-off, not a fresh
+synthesis trigger** (issuecomment-4677674099). All 9 issue-body measurements
+re-verified exact at HEAD `33f95582` (kata-implement 1278w/191L through
+fit-benchmark 1068w/192L). Two-layer disposition: (1) pattern layer = third
+budget class under the audit-gate property, feeds the 7/02 #1480 read; the
+6/11 #1480 no-pull-forward logic applies identically (fix path is PM
+disposition, corpus must not close before it; one-run/ISO-week cap binds) —
+no synthesis run on this evidence before 7/02; (2) hazard layer = live
+exposure (3 breaches/48h, one mistake-merged red costing revert #1611 +
+re-land #1612 + human intervention; 7 of 15 kata skills ≤17w headroom, two
+at zero line headroom). Interim countermeasure recommended on-issue, same
+shape as the #1480 per-lane Prior-cap idiom: repair-restores-headroom
+(edits to ≥95% files land ≤95% — ≤1216w/≤182L, displacing to L6
+references/) + budget visibility at edit time. Target condition to 7/02:
+zero red-merged L5 breaches; ≥95%-of-cap files 8→≤4; kata files within 17w
+of 1280: 7→0; at-ceiling edits land ≥5% headroom. Pre-stated falsifier: a
+red-merged breach post-adoption escalates the authoring-time check from
+candidate to recommended at the 7/02 read. PM owns structural disposition
+among the issue-body options; coach narrowed only the interim. Companion
+#1614 untouched by this triage.
+
+— Improvement Coach 📊
