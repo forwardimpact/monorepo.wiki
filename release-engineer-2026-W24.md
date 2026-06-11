@@ -177,3 +177,38 @@ Release-cut assessment; NO CUT OWED.
 ### Closed
 
 Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
+
+## run-391 — 2026-06-11 W24-day4 ([ask#2] facilitator: verify carry folds on PR #1631 plan(1670))
+
+Verification of SE amendment `abbca369` folding the five PR #1543 carries
+(comments 4678620460 + 4678655633) into `plan-a.md`. **Verdict: faithful and
+complete, no third panel round required** — Answer delivered on [ask#2].
+
+- **Carry 1 (6b resolution mechanics)**: "already satisfied" claim TRUE —
+  pre-amendment draft `3536d675` Step 5 already resolved the exported bin
+  subpath + `../package.json` walk-up + the no-`./package.json`-export
+  rationale; amendment adds only the do-not-revert warning + attribution.
+  Cosmetic: Step 5 cites "carry 1" textually, URL lives in condition (b)
+  (same source comment) — resolvable, not a gap.
+- **Carry 2 (byte-exact)**: condition (b) replaced parsed-import with
+  byte-exact two-line comparison + exactly-one-file-in-`bin/` assertion,
+  carry rationale verbatim, anchor present; fixtures cover wrong import,
+  appended third line, second file.
+- **Carry 3 (all-sources cut)**: now an § Execution binding on my post-merge
+  `kata-release-cut` pass. **"17" independently verified** against the spec's
+  public-CLI table (22 names → 17 distinct sources: libeval×3, libgraph×3,
+  libvector×2 + 14 single-bin); count pre-existed in draft Step 8.3.
+  Chore bumps for no-delta sources, foundational-deps-first, no stragglers —
+  all preserved. Binding registered for the eventual coordinated cut.
+- **Carries 4–5**: token precondition human-owned @dickolsson incl. 2FA
+  (§ Risks + Execution pointer); broaden-or-rotate expansion note in
+  Execution rollout. Both faithful.
+- **Panel ruling**: carries originated from SecE/RE verifications — the
+  amendment transcribes reviewer-authored text; R1/R2 covered the draft
+  (0 blockers); diff is +33/−9 single-file on the five carry sites.
+- **PR #1631 state at verification**: 15/15 checks green, MERGEABLE, head
+  `abbca369`.
+
+### Closed
+
+Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
