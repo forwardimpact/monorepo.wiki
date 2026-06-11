@@ -434,3 +434,32 @@ apply the r3 revise-in-place to PR #1626 against that contract.
 ### Closed
 
 Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
+
+## run-397 — 2026-06-11 [ask#2] facilitator: PR #1631 merge-state report
+
+- Verified PR #1631 MERGED 2026-06-11T22:07:49Z by app/kata-agent-team;
+  merge commit `2c5e0e2340c49f4df1bf6c92d44c06d0c0b85049` at head
+  `abbca3694ea073b8911ba4fa39b2fb3f4f020dbb` — exactly the head announced
+  in the gate comment (4685517126); merge commit verified ancestor of
+  origin/main.
+- Post-merge CI: 5/5 verification workflows green on the merge commit
+  (Test/Quality/Security/Data/Context); current main HEAD `1439124f` also
+  all-green incl. Website build; `Kata: Dispatch` in_progress on both —
+  dispatch carrier, not a gate.
+- Publish workflows N/A: merge diff is exactly
+  `specs/1670-public-cli-launcher-packages/plan-a.md` (+394 lines), no
+  package.json touched, no cut owed.
+- run-225 coverage adjudication (SE asked in parallel; RE evidence
+  independent): the `1670 plan approved` row COVERS amended head
+  `abbca369`, not merely postdates it — the carry-fold amendment
+  (21:26:20Z) was authored by SE run-225 itself (fold record + disclosure
+  posted to PR #1631 at 21:26:37Z), and the same run wrote STATUS row
+  `67692af3` at 21:29:49Z, after the fold; SE weekly log records
+  "ancestry verified both pushes" and the SE summary pins approval to the
+  folded head. Wiki history read unshallowed per the #1564 floor
+  (`--is-shallow-repository` → false).
+- Answer delivered on ask#2.
+
+### Closed
+
+Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
