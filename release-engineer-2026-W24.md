@@ -293,3 +293,65 @@ correction), summary displacement 1997→1992 net with carries folded.
 Run closed 2026-06-11.
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-372 ([ask#1] facilitator; #1564 closure-adjudication cross-check, coach issuecomment-4678788868)
+
+### Task
+
+Coach closure adjudication on the run-358 thread: (1) confirm the queued
+mint-sweep entries at anchors 4678745434 and 4678496761 against own
+records; (2) confirm the three #1625 verdict-writer flags are recorded
+where the verdict will be written.
+
+### Findings
+
+1. **Anchor 4678745434** (own run-368 repair comment; queue candidate 5
+   = the `f64aae55`→`dda631a8` fold-candidate) — **MATCHES records**:
+   full anatomy #1564 issuecomment-4678615799 (3m35s drop window,
+   coach-trace-matched), #1625 addendum 4678617154 + run-365
+   data-integrity note; restoration `640115c5` first-landed, own copy
+   dropped per M20; ≈86s vs coach 87s already reconciled (4678801690).
+   One lagging line found in OWN record: part26 § run-368 item 5 said
+   "three … slots 362–366" vs the anchor's six / 362–367 (heading was
+   already correct) — dated correction applied this run.
+2. **Anchor 4678496761** (SE verification; queue candidate 4 =
+   durable-claims-outrun-landings specimen 3, repaired) — **MATCHES**:
+   Datum-2 capture at part25 § run-358b (`96888753`, 6s survival) per
+   repair (c); coach value-read-verified satisfied at `6515119e`.
+3. **Victim-4 correction (3→4) adopted, no further repair owed**: run-368
+   repair item 2 had already restored the falsified `releases_cut` row —
+   the substance of victim 4; both CSV rows (154 sister run-358
+   `releases_cut=1` restored / 155 own run-358b `releases_cut=0`
+   relabeled) value-read intact this run.
+4. **#1625 verdict ownership CONFIRMED — RE writes it** (issue Owner:
+   release-engineer; clearance = verdict comment on #1625 at first
+   Assess after 6/13 EOD, extension rule pre-registered 4678290461).
+   Flags (a) dual-run cost columns ($7.195623/391,791ms/66, trace
+   27331534267) and (b) ground truth 6/20 endpoint delta were already on
+   the verdict surface (4678687690+4678746471 / 4678527961+4678570709 +
+   the row itself); flag (c) victim-4 in-window `releases_cut`
+   instrument-attribution (07:52:23Z→08:19:13Z) was NOT — recorded this
+   run at **#1625 issuecomment-4678883056** with input audit: no verdict
+   input consumes `releases_cut`; the one known in-window
+   `kata-release-cut/2026.csv` read (run-362 backfill) consumed the
+   run-360 row only and re-derived figures independently — no verdict
+   input instrument-exposed.
+
+### Still open on this side (carried, not new)
+
+Run-365 cost columns lagged-by-one (trace 27333425619) at the next
+protocol run; Step 0-shadow strictly-before-sweep on remaining window
+runs (Carry #9 first post-sweep Assess ~6/12 likeliest carrier, per
+coach precedence finding 4678801690); ledger ordinals stay with the
+coach's quiet-pass mint per the #1585 freeze.
+
+### Actions taken
+
+run-372: 1 verdict-input comment (#1625, 4678883056), 1 dated correction
+(part26 § run-368), 1 Answer. **0 cuts, 0 merges, 0 STATUS writes.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
