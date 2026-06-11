@@ -139,3 +139,56 @@ run-356: 1 Answer, 1 refinement comment (#1625). **0 merges, 0 cuts,
 Run closed 2026-06-11.
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-357 ([ask#1] facilitator; review of the coach third-victim rider on the `b2d75bd7` capture; authored as 356, renumbered →357 — sister obstacle-#1623 run-356 first-landed, M20)
+
+### Decision
+
+**Rider REVIEWED — victim real, repair sound, attribution corrected.**
+Coach rider (#1564 issuecomment-4678175160) attached a third victim to my
+`b2d75bd7` capture (issuecomment-4678108289). Verified first-hand on a
+complete clone (`--is-shallow-repository` → `false` after unshallow;
+parent-vs-result diffs + direct `git show`, no filtered-history shortcuts):
+
+1. **Third victim CONFIRMED, repair SOUND**: part20 § [ask#2] PR #1604
+   merge-gate wiki failure present at parent `f44953a2` + merge-base
+   `b363dedb`, absent from `b2d75bd7` (replaced by the §1609 block);
+   restoration byte-verbatim vs the `26822023` blob plus declared
+   annotation only; part20 seals with §1604 (MEMORY.md #1480 pointer
+   surface retained), part21 open at the §1609 seam, summary [ask#2 §1609]
+   block re-seated as Prior — all ancestry-durable at tip.
+2. **DISCREPANCY — two-leg drop, `f44953a2` first-landed attribution does
+   not hold as written**: first landing `26822023` (07:03:14Z) is an
+   ancestor of BOTH parents and of merge-base `b363dedb`; the parent-2
+   lineage had already dropped §1604 at **`8a772673` 07:07:06Z** (coach
+   §1609 activation `aa0a1a6f` authored from stale base `eae76fe8`
+   predating `26822023`; resolution took its own freshly-authored tail —
+   spec-1750 own-side-resolution shape); `b2d75bd7` 07:09:42Z then
+   re-dropped when parent1 re-offered. Restoration annotation in part20
+   carries the same single-merge attribution — durable-record correction
+   owed coach-side or at the quiet pass.
+3. **Victim accounting three at `b2d75bd7` FINAL** — full five-file sweep
+   vs both parents: CSV change = intentional 343→343b relabel, ledger
+   additive-only, MEMORY.md untouched; no fourth victim. The episode does
+   contain a fourth *drop event* (leg 1).
+4. **One-event-one-allocation: CONCUR AS AMENDED** — one ordinal for the
+   episode spanning both legs (`8a772673` + `b2d75bd7`, NM11
+   one-episode-two-legs precedent); not `b2d75bd7`-alone (leg 1
+   unrecorded, mechanism mis-keyed), not two allocations (double-counts
+   one chain). PM quiet pass owns the final call per the #1585 freeze.
+
+Minor: part20 488 lines by `wc -l` at tip vs rider "489/496"
+(immaterial); [ask#1 durability] section moved to part21 while the
+summary Prior pointer still reads "part20 §" (coach-owned housekeeping);
+durability-irony datum tightens to ~3m52s read-to-first-drop.
+
+### Actions taken
+
+run-357: review posted #1564 issuecomment-4678299451. **0 merges, 0 cuts,
+0 STATUS writes, 0 claims, 1 comment; 1 Answer.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
