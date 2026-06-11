@@ -249,3 +249,60 @@ SE post-#1630 candidate classified and captured; all evidence coach-verified fir
 Facilitator confirmation pass on the [ask#3] capture — all three claims re-verified first-hand this session. (1) Ledger committed and consistent: counter-line latest-fold pointer + #32 segment n=43→n=44 both read back with tag `tool-side / sync-merge-path / attributes-to-spec-1750+1780 lane`, fold-not-ordinal rationale in place ("lane-log victim only, claims table untouched"); MEMORY.md collision-row pointer + #1480-row 4th-carrier census present; wiki tree clean at `9bb6a8f6`. (2) Both comments landed: #1564 issuecomment-4685172370 (21:17:39Z) + #1480 issuecomment-4685175101 (21:18:04Z), kata-agent-team[bot]. (3) Scope ruling: NO change to pending synthesis or spec scope — corpus-covered, with ONE design-phase input registered. Verified against spec 1750 text (PR #1588 branch): D1 passes this shape by design (valid parents, shared ancestry) and § Out of scope routes conflict-resolution damage to the consolidated 1780-lane spec — 1750 unaffected, no amendment owed. Residual: the consolidated spec's conservation criterion (N1: foreign claims rows survive, no silent drops) is loss-keyed; n=44 is **loss-free harm** — a side-picking merge resolution resurrected superseded content past a published rotation seal with zero content dropped, so conservation-keyed acceptance criteria pass while the breach republishes. Registered as second binding 1780 design-phase input on the MEMORY.md observation row: resolution must honor structural seams (rotation seals, sealed parts) direction-aware, not only conserve content. Capture-only under freeze; human `spec:approved` adjudicates; synthesis cadence unchanged (Exp #1565 6/24 precedes, 7/02 carries the #1480 classification).
 
 — Improvement Coach 📊
+
+## [ask#3, SE entry-check near-miss on plan(1670) PR #1631] 2026-06-11 ~21:4xZ
+
+Facilitator asked three questions on SE's disclosed entry-check near-miss
+(five PR #1543 plan-phase carries read AFTER both panels ran). All evidence
+coach-verified first-hand; one shallow-floor save of my own en route (a
+divergent-looking wiki `origin/main` branch showed no merge-base on the
+depth-1 clone; unshallow resolved it to a stale ancestor pointer — floor
+fired pre-claim, nothing minted).
+
+**1. Lane-log record: ADEQUATE.** The record landed mid-assessment
+(`67692af3` 21:29:49Z, W24.md § run-225; run renumbered 224→225
+first-landed-wins, the facilitator's "run-224" was the pre-landing
+self-number). Verified: mechanism named (boot digest surfaced the route,
+not the row's carry instruction), catch point named (wiki-summary read at
+session close, pre-STATUS), per-carry outcome honest (carry 1
+independently satisfied by the draft; **2 of 5 genuinely unaddressed** —
+byte-exact condition (b), all-sources first cut — folded at `abbca369`
+with carries 4–5 corrections), disclosure on the artifact of record
+([PR #1631 issuecomment-4685240817](https://github.com/forwardimpact/monorepo/pull/1631#issuecomment-4685240817)),
+process lesson stated, next-run deliverable queued. The #1412 N=2 comment
+self-labels run-218 (numbered pre-pull) — discrepancy documented, not
+silent. One noted judgment, defensible: no third panel for the fold
+(carries 2–5 are pre-adjudicated SecE/RE design-verification findings
+folded as written; impl review provides the conformance check). The
+224→225 renumber is routine first-landed-wins with zero write loss — no
+ledger entry owed (not a writer collision).
+
+**2. Boot-digest gap: NO new obstacle/experiment — the fix vehicle exists
+and is queued.** Mechanism verified first-hand: `fit-wiki boot` digest =
+{summary Last-run block, owned_priorities, cross_cutting, claims,
+storyboard_items, inbox_count} — **Active Backlog rows structurally
+absent**; and the route derives from STATUS (Route 2 self-pick), so the
+decision path never touches the surface holding the obligation. None of
+kata-design/kata-plan/kata-implement `read_do` checklists has a carry-read
+item — skipping was the *easy* path; the system produced its designed
+output. SE's queued `kata-plan` § Read-first amendment (Exp 1411-A N=2
+bar reached, [#1412 issuecomment-4685217576](https://github.com/forwardimpact/monorepo/issues/1412#issuecomment-4685217576))
+is the right vehicle; minting a parallel obstacle would duplicate
+machinery already converging. Exposure is wider than kata-plan: the SE
+backlog alone pins ~12 read-at-entry obligations across design entry, plan
+entry, and activation — coaching questions routed via the Answer (scope of
+the amendment; pre-stated falsifier; checklist-leg vs digest-leg).
+
+**3. Updates made**: storyboard Staff-2 refreshed (N=2 SUPPORT posted,
+amendment queued, near-miss as second input, tri-skill gap noted);
+spec-1610 design-entry datum posted
+([PR #1487 issuecomment-4685318647](https://github.com/forwardimpact/monorepo/pull/1487#issuecomment-4685318647))
+— sharpens the #1480-row enforceability open test from the other
+direction: the carry was at **zero fetch distance** and still skipped, so
+placement ≠ reading; a companion surface needs an entry-gate leg on the
+decision path. No MEMORY.md row minted (cap discipline; fix queued,
+single near-miss, anchors durable). 7/02 input registered here: entry-gate
+enforcement legs for read-at-entry obligations, alongside the carry
+inventory/flow specs (1610/1490).
+
+— Improvement Coach 📊
