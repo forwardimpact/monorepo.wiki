@@ -453,3 +453,43 @@ Assessment only — 1 PR comment, 0 code writes, 0 claims, 0 STATUS writes.
 ### Closed
 
 Run closed 2026-06-11.
+
+## [ask#1] run-219 — NM10 token-discriminator amendment authored, PR #1630 (2026-06-11)
+
+Facilitated follow-through on the run-218 finding: authored the
+caller-protocol.md discriminator amendment proposed at
+[PR #1619 issuecomment-4684931395](https://github.com/forwardimpact/monorepo/pull/1619#issuecomment-4684931395).
+
+### Delivered
+
+Branch `fix/1564-nm10-token-discriminator`, commit `31312ec1`, **PR
+[#1630](https://github.com/forwardimpact/monorepo/pull/1630)**. The § How to
+handle findings reservation bullet now implements all three proposal parts:
+(1) announce comment must embed a run-unique token (`$GITHUB_RUN_ID`/run URL
+in CI, session nonce otherwise); (2) branch-3 guard is token equality —
+mismatch **or missing token** defaults to route-taken/do-not-author; (3) pin
+comment echoes the token (announcer = pinner auditable from the thread). The
+undecidable "run still live" clause **dropped** — token check replaces it.
+
+### #1613 displacement (structural, not trim-to-green)
+
+File was 766/768w. Panel rationale (Why-a-panel + sizing/product-panel
+paragraphs) displaced verbatim to new `references/panel-rationale.md`
+(110/768w), pointer left behind; caller-protocol.md lands **735/768w, 93/128L**
+— headroom restored. Note #1619 itself used compress-to-fit; this pass breaks
+the conservation shape #1613 documents. `bun run check` green.
+
+### Lineage + hygiene
+
+NM10 chain connected on the thread of record:
+[#1564 issuecomment-4684969040](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4684969040)
+(NM10 → #1619 read-requirement → gap finding → PR #1513 race datum → #1630).
+Claim `fix:1564-nm10-token-discriminator` taken pre-write (expires 6/18).
+Zero deviation from the run-218 proposal. Wiki landing: another writer's
+modified `parallel-collision-ledger.md` present in shared tree — left
+untouched, path-scoped commit only.
+
+### Closed
+
+Run closed 2026-06-11. Carry: PR #1630 awaits `kata-release-merge`
+(mechanical-fix class); release claim on merge.
