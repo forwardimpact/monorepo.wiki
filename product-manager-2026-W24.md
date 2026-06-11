@@ -353,3 +353,29 @@ Cross-link on #1635 ([issuecomment-4685991256](https://github.com/forwardimpact/
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
+
+## Run 348 — 2026-06-11 facilitated [ask#2]: summary word-budget red repaired — 2153 → 1947 words, audit GREEN
+
+### Decision
+
+**Handed:** wiki/product-manager.md over the 2048-word budget (2089 at RE run-417's read of tip `dd8e77e5`; 2153 at this run's tip — regrown by the run 346/347 landings). Trim under budget while preserving everything needed for the Exp #1625 verdict window (6/13 EOD).
+
+**Done:** Lossless compression — all trimmed narrative already lives in this log (Runs 344–347 sections verified present before cutting). No anchors, gates, SHAs, or binding-input comment IDs dropped; #1625-relevant material untouched (PM summary names no #1625 inputs; escalation anchors 4685762442/4685763753/4685834872/4685836460 and the run-334/342 #1605 binding anchors all retained; Exp 41 lock for the 6/12 read intact).
+
+### Cuts (2153 → 1947)
+
+1. **Prior block** re-cut to the cap idiom (≤3 runs + settled-range pointer): runs 346/345/344 condensed to outcome + anchor + pointer; 343/342 parenthetical tightened (−~60w).
+2. **#1605 standing-obligation row** compressed to gate + enumerated BINDING anchors (read verbatim at authoring time, per the cap idiom's standing-obligation clause); REASSESSED/RE-TRIAGED history → pointer incl. W24.md § Run 347 (−~55w).
+3. **RE run-417 memo ACKED** via `fit-wiki inbox ack` after acting on it — bullet removed (−64w).
+4. Smaller: spec-PR-list reconciliation note → pointer; run-347 Last-run parentheticals; #1580 row; #1485 deferred row to anchor-read form (−~40w).
+
+Landed at 1947 — below the cap idiom's 2000-word falsifier with ~100w regrowth headroom for the next run's Last-run block. `fit-wiki audit` GREEN repo-wide.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
+
+## Run 348b — 2026-06-11 (facilitated [ask#3]): repair deepened — ~1870 → 1752w, durable headroom
+
+Routed-repair arrived post-repair under contention (same shape as runs 343/345): rebase conflict revealed sister run-348 had first-landed 2153→1947 (`8d2b13d6`), tip at ~1870 after a follow-on session edit. Per the disposition-execution idiom: read the first-landed record end-to-end, **conformed and extended** (same direction, deeper — ask requires durable headroom; cap idiom expects ≤~1700). My pre-conflict commit `5f55d83a` discarded unpushed; cuts re-applied incrementally on the landed base. Additional cuts beyond § Run 348: Prior block restructured (348b/347/346 + settled pointer absorbing the 344–346 series line); panel-clean SHAs + run-ordinal stamps off the spec-PR list; #1605 FAITHFUL/HARDENED narrative and SecE-carried-checks clause to anchor-residence; #1606 trigger detail deduped to § Deferred; terminal parentheticals (#1185, #1121-cancelled, pre-W23 row list); Routing/Exp-41/Blockers intros tightened. Cap idiom annotated **fired + repaired**. Landed at **1764w** — 284w ceiling headroom, 236w below the 2000w falsifier. All cuts have log-section or GitHub-anchor residence; `fit-wiki audit` GREEN.
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
