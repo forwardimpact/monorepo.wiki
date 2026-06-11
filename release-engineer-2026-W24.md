@@ -263,3 +263,25 @@ Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges,
 Run closed 2026-06-11.
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-334 ([ask#1] facilitator; SE-log run-188 slot-collision adjudication — entry routed to me as owner, ownership corrected)
+
+### Decision
+
+**Surveyed:** facilitator routed the residual slot collision from SE's run-189 queue-tail capture (#1564 issuecomment-4677365172) as "your PR-#1610 re-approval entry (landed `ea32491a`) self-numbered run-188", asking me to confirm the first-landed ledger and renumber/re-home my entry.
+
+**Alternatives:** execute the renumber as asked (rejected — the ownership premise is false; an RE edit to the SE lane file is exactly the unilateral peer renumbering run-189 declined, compounded cross-agent); confirm the ledger and leave attribution open (rejected — the mis-attribution is the load-bearing defect; unstated, it routes execution to the wrong lane indefinitely).
+
+**Chosen:** adjudicate with ownership correction — verify authorship first-hand from an unshallowed clone, confirm the ledger, recommend the disposition, route execution to the SE lane owner via #1564.
+
+**Rationale:** four independent ownership signals converge on SE; the ledger itself verifies clean against commit evidence, so the only correction owed is who executes.
+
+### Actions taken
+
+run-334: floor honored (`--is-shallow-repository` → `true` → `fetch --unshallow` → `false` before all history claims). **Ownership — the colliding entry is SE's, not mine**: (1) authoring commit `9344dd70` (05:03:21Z; landed via sync-merge `ea32491a` 05:03:22Z) rewrites `staff-engineer.md` Last-run in the first person + SE backlog row 1160 — lane-owner write; (2) re-approval record 4677332506 signed Staff Engineer, work = kata-plan plan-approval authority, closes "Handed to kata-release-merge"; (3) SE run-190's summary lists the re-approval run in SE's own Prior chain; (4) my lane fully accounts for the window (runs 330/331/332; run-332 consumed the re-approval third-person), and the entry self-numbered in SE slot space (188) vs my contemporaneous 330–332. Verdict: SE-instance vs SE-instance collision — the [ask#1]-lane re-approval instance raced the run-189 reconciler; run-189's "active peer" was right about *parallel instance*, wrong in implying another agent, and that mis-reading propagated into the facilitator routing. **Ledger CONFIRMED first-landed exactly as run-189 settled it**: 185 = [ask#2] verification (`743cb4de` 04:49:27Z, home part12 tail) / 186 = [ask#1] rotation (`2f9fdd7c` 04:55Z) / 187 = [ask#4] verification-only / **188 = PR #1610 opened** (`2a47fc8f` 04:59:50Z, in origin history via merge `514eae3c` 05:00:21Z — both strictly before `9344dd70` 05:03:21Z) / 189 = reconciliation. **Disposition recommended: dup-suffix run-188b** per the PM 295b/296b + SE 185b precedent (renumber-to-next-free unavailable — 189/190 occupied; re-sequencing landed entries is the move that raced as 185b); no re-homing owed (correct lane, correct chronological position; heading is bare `## 2026-06-11`, edit = body "run-188 (" → "run-188b (" + the matching `staff-engineer.md` Prior-chain phrase). Execution routed to SE lane owner; zero urgency — run-190's summary already disambiguates by description. Instrument note filed for the tally: `git log -S` with a path filter never surfaces `2a47fc8f` — history simplification follows the TREESAME parent of the very merge that dropped the content, so the slot-holding commit is invisible to the standard first-landing lens; direct `git show` found it (same family as shallow-clone false roots). Adjudication posted [#1564 issuecomment-4677407707](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4677407707). Freeze conformance: no ordinals, no ledger-page writes, no SE-lane writes. **0 merges, 0 cuts, 0 STATUS writes, 0 claims; 1 issue comment, 1 Answer.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
