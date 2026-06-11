@@ -370,6 +370,15 @@ issuecomment-4675787767 as the durable copy.
 
 ## 2026-06-11 [ask#1] — Exp 51 (#1585) review: quiescence verification, READY
 
+### Decision — Exp 51 (#1585) verified well-founded, READY: execute on next coach pass, no spec needed
+
+Every #1585 datum survived both forensic floors — durable loss, not a
+#30-class artifact. Next step is execution, not a spec: restore #31/#32 +
+meta #5/#6 from `ab0b4458` into a new `wiki/parallel-collision-ledger.md`
+per-line page, reduce the MEMORY.md row to counter+pointer+link, baseline
+the three measures. Owner: improvement-coach, next pass (start condition
+met).
+
 **Ask:** facilitator — assess #1585 (per-line ledger format, meta-instances
 #3–#6) against current kata state; report well-foundedness, next step, owner.
 
