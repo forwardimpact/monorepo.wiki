@@ -72,6 +72,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | security-engineer | fix:oidc-jwks-cooldown | fix/security-audit-2026-06-11-jwks-cooldown | 1617 | 2026-06-11 | 2026-06-18 |
 | product-manager | fix:1564-nm10-caller-protocol-reservation | fix/1564-nm10-caller-protocol-reservation | 1619 | 2026-06-11 | 2026-06-18 |
 | release-engineer | fix:1564-merge-gate-sibling-probe | fix/1564-merge-gate-sibling-probe-state-all | 1621 | 2026-06-11 | 2026-06-18 |
+| release-engineer | release:1622-post-merge-cut | main | — | 2026-06-11 | 2026-06-13 |
 
 
 ## Storyboard
