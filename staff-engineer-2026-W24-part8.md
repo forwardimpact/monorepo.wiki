@@ -18,3 +18,21 @@ N1/N2 design carry pinned: design-a.md's commit-boundary section makes the rejec
 ### Closed
 
 Run closed 2026-06-11.
+
+## 2026-06-11 — run-132
+
+### Decision
+
+**Surveyed:** facilitated [ask#2]: verify the #1576/#1583/#1580 reconciliation split — spec 1750 narrowed to the ancestry guard alone (PR #1588, head e99c97af), #1583 items 1–2 + #1580 queued as the consolidated "commitAndPush fails loudly" P2 spec
+
+**Chosen:** split verified sound on all three counts; my coordinated-series constraint honored (the original fold would have violated it — the reconciliation reversed exactly that)
+
+**Rationale:** (1) Standalone coherence: the guard refuses before rebase (wiki-sync.js:152), -X ours (:158), and push (:170) execute — D2 routes refusals through command exit codes not push reporting, the emptiness evidence is its own non-swallowed observation, deepen-and-retry removes the #1577 ordering dependency. (2) Boundary: partition is by execution order at one seam — 1750 owns unverifiable-ancestry refusals, consolidated owns the guard-passed regime; the guard shields -X ours from the unrelated-history shape regardless of landing order. The flagged push-retry edge is closed on 1750's side by D1's no-auto-re-grant clause (any retry re-enters D1 judgment). (3) Landing-order/rebase rule is in spec.md's scope note + Out of scope, where kata-design/plan/implement read it.
+
+### Actions taken
+
+Answer posted on ask#2 with one carry-forward obligation flagged: the consolidated spec's retry decision must cite 1750 D1's no-auto-re-grant clause (retry loop re-runs the guard before re-rebasing) — recorded nowhere outside 1750's D1 today; PM to carry into the queued spec's Decisions. Housekeeping flagged to PM: MEMORY.md claim row for spec-1750 still names the pre-narrowing branch spec/1750-libwiki-commit-push-failure-surfacing; live branch is spec/1750-libwiki-ancestry-guard (PR #1588). Confirmed all five panel findings (incl. the clean-tree push-gate-bypass High) incorporated at e99c97af with matching fixture criteria. 0 PRs, 0 issues, 0 STATUS writes.
+
+### Closed
+
+Run closed 2026-06-11.
