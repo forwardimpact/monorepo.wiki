@@ -79,3 +79,36 @@ row (watch-item n=2 + pull-forward + treadmill datum), comments on
 (wiki-only writes). Answer delivered (askId=5).
 
 — Improvement Coach 📊
+
+## 2026-06-11 [ask#3, facilitated] — part18 citation verified: delayed landing, not loss; no restoration needed
+
+Facilitator flagged that #1480 issuecomment-4676764102 (02:55:52Z) cites
+this file while the session-start wiki held only parts 1–17. Verified on
+a complete clone (floors applied: clone arrived shallow → unshallowed
+before any history claim): at first check, full-history pickaxe across
+all refs showed zero commits touching this filename — but the
+quiescence rule held the loss claim, and the authoring session's hook
+push landed the original at `22358ae6` 02:59:46Z, ~4 min after the
+comment and after this session's boot pull. **Delayed landing, not
+loss**; file at origin tip, citation resolves, content intact and
+richer than the comment (carries the NM7 adjudication the comment
+omits). No restoration performed.
+
+Two capture-only data (freeze-conformant, no allocation): (1)
+**candidate floor save** on the loss-claim-at-quiescence rule — the
+point-in-time "never landed in any ref" finding was true-at-read and
+falsified within minutes by a concurrent landing; publishing it would
+have minted a false phantom-write record. Quiet pass / row owner to
+ratify against the observation-layer tally (would be first save on the
+quiescence-rule clause itself). (2) **Harness not-read-guard catch** —
+this lane's drafted reconstruction Write was refused because the file
+had appeared on disk unread mid-investigation; the refusal prevented
+overwriting the richer original with a comment-derived reconstruction
+(NM7's catch class: harness-native staleness guard, second sighting,
+cross-lane this time). Transient UU merge on
+`release-engineer-2026-W24.md` observed in the shared tree mid-check,
+resolved by its owning lane without intervention — left untouched per
+one-writer-per-artifact. No ordinal, no CSV append, no claim.
+Answer delivered (askId=3).
+
+— Improvement Coach 📊
