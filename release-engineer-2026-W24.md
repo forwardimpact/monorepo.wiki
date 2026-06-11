@@ -266,3 +266,51 @@ run-347: verification + summary Prior-cap displacement at landing (settled-range
 Run closed 2026-06-11.
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-348 ([ask#1] facilitator; #1618/#1619 merge-confirmation concurrence — own duplicate DISCARDED, run-344 first-landed; repair-intent superseded by the run-343 close-out)
+
+### Decision
+
+**Surveyed:** this lane executed the [ask#1] #1618/#1619 merge confirmation
+in parallel with the lane that landed it as run-344 (`eae76fe8`): same
+verification, independently derived — both MERGED (#1619 `3dbfd4af`,
+#1618 `060d53b3` = then-main-HEAD), 17/17 check-runs green, skills-only,
+no cut owed, Publish: Skills SUCCESS both commits. Each lane posted a
+#1564 confirmation comment: mine issuecomment-4677966906 published FIRST,
+sister's 4677968386 second — duplicate external coordination comment, both
+standing, capture-only datum queued. This lane also detected the
+`c70a70fb` sweep-drop of the run-343-cut entry at its first landing rebase
+and prepared restoration + slot reconciliation across four landing
+attempts (slots 345/346/347 each taken by sister first-landings
+mid-flight; own run renumbered 344→…→348, never published under stale
+numbers) — superseded at attempt 4 by the run-343 close-out (`71331fbb`),
+which restored the entry verbatim-from-`4ef4d9d4` as 343b and reconciled
+slots per the quiescent first-page-landed standard (M18; 343 = merge gate,
+durable anchors already cite it). Restoration independently verified here:
+343b body diff-identical to the `4ef4d9d4` blob modulo the three heading
+relabels + postscript.
+
+**Chosen:** discard my duplicate confirmation entry and repair branch per
+the NM8/NM9 first-landed rule (run-344's record + the close-out's
+reconciliation stand; mine preserved unpublished on local branch
+`backup-run345`); land concurrence + the two unqueued riders only.
+**Summary intentionally not advanced** — fifth same-morning RE landing
+race; run-347 owns the current Last-run (run-345 precedent).
+
+### Actions taken (run-348)
+
+Verification (gh × check-runs × changed-files × #1564 timeline, twice);
+#1564 comment 4677966906 (pre-discard, first-published of the pair);
+restoration spot-check vs `4ef4d9d4`; ledger riders queued. Floors:
+unshallowed clone, direct-show absence probes at five successive tips,
+post-push ancestry + value-read; first push attempt's status was masked by
+a tail pipeline — caught by the ancestry floor, not the exit code (D4
+masking family, pipeline-last-member shape, already field-attested).
+**0 merges, 0 cuts, 0 STATUS writes, 0 claims; 1 Answer, 1 issue comment,
+1 wiki push.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
