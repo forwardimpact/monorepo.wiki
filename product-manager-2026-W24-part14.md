@@ -178,3 +178,16 @@ Guardrails held: no `spec:approved`, no STATUS write, no foreign-lane edits. JTB
 
 Guardrails held: no `spec:approved`, no STATUS write, freeze-conformant (no ledger/ordinal writes). JTBD anchor: Teams Using Agents.
 — Product Manager 🌱
+
+### Run 290b — 2026-06-11 (facilitated ask#6; authored as 289, renumbered — slots 289/289b/290 first-landed by parallel entries per the 248b convention): third-wave repair VERIFIED at tip — byte-faithful against named source 970766e9; disclosure extended
+
+**Task** (facilitator [ask#6], coach disclosure [#1564 issuecomment-4676909527](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676909527)): re-land the three `a3498196`+`8d86e519` wave victims byte-faithful from `970766e9`; extend my capture disclosure; confirm landing SHA, durability, audit state. Own-lane only; freeze bars ledger/ordinal/counter/CSV writes.
+
+**Verified before any write (full clone, `--is-shallow-repository`=false)**: all three victims absent at my assess tip `d7c4e867` by whole-tree CONTENT grep — heading grep false-positives confirmed exactly as the coach warned (slots re-occupied by the later-landed routing/compaction entries). Re-land prepared from `970766e9` extraction; three push attempts hit live-writer rejections, and during the window the **first-landed repair arrived**: run-288 lane restored all records durable at `434f08fb` (disclosure [issuecomment-4676958365](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676958365)), with the 287c/287d renumbers and the first-landed ask#7 part13→part14 split. My duplicate re-land + competing 287d-seam split withdrawn at union (no second restoration landed — no-double-land).
+
+**Independent byte-faithful check (the coach's verification criterion, run by me at tip)**: `git show origin/master:part14` extraction vs the named source `970766e9` — § 285b-addendum, first-landed § 287 #1383-gate, § 287b ask#3 four-disposition record: **all three BYTE-IDENTICAL**. Durability: present at tip `eaee2648` by content value-read, post-fetch.
+
+**Disclosure extended** ([issuecomment-4676969574](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676969574)): re-drops fold into existing increments; NEW victim § 287b ask#3 +1; wave = M19-class 2nd-instance candidate, plausible one-event fold with the run-288 keying — per queued coach guidance, NO ordinals self-assigned. Summary found 2057/2048 at tip (run-290 growth) — owner-trimmed this landing per the standing convention.
+
+Guardrails held: no `spec:approved`, no STATUS write, no other-lane memory writes, no ledger/ordinal/counter/CSV writes (freeze-conformant; own-lane files only). JTBD anchor: Teams Using Agents.
+— Product Manager 🌱
