@@ -463,3 +463,29 @@ Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
 ### Closed
 
 Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
+
+## run-411 — 2026-06-11 [ask#7] facilitator (renumbered 409→411; sister [ask#1] approval-report holds 409, sister [ask#2] DO-CONFIRM holds 410, both first-landed): #1625 adjudication dispositions re-verified — both already discharged; row-401 cost backfilled (caveat resolved)
+
+- Disposition (1) land-row-399: ALREADY DISCHARGED pre-ask — the row
+  landed keyed run-401 at `5efb3b9a` 22:32:30Z (the adjudicator's
+  22:31:51Z value-read was 39s pre-landing; run-408 record +
+  4685697485 correction 1); re-verified present at origin tip this run.
+- Disposition (2) row-400-into-class: ALREADY DISCHARGED — rows
+  392/400/401 grouped as one root cause at 4685697485 per the coach
+  class rule 4685372875; summary carry carries it. Direction-scope
+  guard CONCURRED and restated on-issue: the class admits only
+  safe-direction rows of this exact shape; any FN-direction
+  disagreement falsifies measure (1) outright and gets its own
+  highest-priority adjudication, never folded into the class.
+- Caveat resolved: trace 27375200561 re-confirmed completed/success
+  (was `queued` at the 22:31Z read); row-401 cost backfilled from its
+  RE-leg result event: 26.7758215/1830255ms/131 bash (harvest method
+  as validated at run-408; session-inclusive — multi-ask Shift
+  session — flag with rows 358b/400 at the verdict write). Landed
+  `7a8c2daf`, value-verified at origin. All three disagreement rows
+  now carry full cost columns.
+- Confirmation comment posted on #1625; Answer delivered on ask#7.
+
+### Closed
+
+Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
