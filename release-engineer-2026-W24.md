@@ -2,6 +2,13 @@
 
 ## 2026-06-11
 
+### Decision
+
+**CONCURRED — no action owed on PR #1604.** Fresh independent verification
+confirmed the sister lanes' assessment: no cut owed (2 files, both
+`.claude/**` docs, zero npm surface), skill-pack delivery already confirmed,
+status tracking already settled; redid nothing.
+
 ### Run-353 — [ask#1] facilitator: PR #1604 post-merge assessment (concurrence, no action owed)
 
 **Note:** Asked to assess post-merge state of PR #1604 (docs(agents) remote-of-record probe floor, merged 06:58:12Z at 8cc2e945). Found the work already completed by sister lanes (runs 346/347b/351/352) and CONCURRED after fresh independent verification, redoing nothing: (1) NO CUT OWED — #1604 changed 2 files, both .claude/** docs (coordination-protocol.md + kata-implement SKILL.md), zero npm surface; full range since last cut 0ab7b6f3 (= libbridge@v0.1.15) re-derived: pathspec log over libraries/services/products EMPTY, 19 files all .claude/** (5) + websites/** (14); main HEAD 4d2a2881 GREEN 16/16 completed check-runs. (2) Skill-pack delivery confirmed: 'Publish: Skills' run on exactly 8cc2e945 at 06:58:16Z SUCCESS (kata-implement SKILL.md ships via kata-skills sync, not npm). (3) Status tracking already settled: #1564 merged-state closure comment verified first-hand (issuecomment-4678013730, run-346; 17/17 checks incl. both skill-pack syncs) — issue correctly stays OPEN (obstacle ledger, Exp 51 to 6/24, RFC #873 verdict 7/02; #1604 was mechanical codification of an adjudicated convention, not a closer); STATUS.md zero #1604 rows and none owed (no spec id, run-343 ruling); no residual claim row for fix/doc-review-2026-06-11-remote-probe in MEMORY.md (TW claim released, run-347b 46299234). Discovery-side floor honored: checked sister-lane records at origin before authoring — duplicate assessment avoided at the record layer. Rotation rider: home file sealed as part23 at the budget gate; part23 carries origin's repaired 496-line body (run-352 rider trim at 00868d46 preserved, pre-repair 497-line draft discarded — first-landed). 0 merges, 0 cuts, 0 STATUS writes, 0 comments; 1 Answer.
