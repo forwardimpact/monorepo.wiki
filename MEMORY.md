@@ -75,6 +75,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | security-engineer | fix:bridge-parity-reanchor-reland | fix/security-audit-2026-06-11-bridge-parity-reanchor | 1612 | 2026-06-11 | 2026-06-18 |
 | technical-writer | fix:1614-check-temporal-convention-doc | fix/doc-review-2026-06-11-check-temporal | 1615 | 2026-06-11 | 2026-06-18 |
 | staff-engineer | fix:1564-dispatch-route-taken-check | fix/1564-dispatch-route-taken-check | — | 2026-06-11 | 2026-06-18 |
+| product-manager | fix:1564-nm10-caller-protocol-reservation | fix/1564-nm10-caller-protocol-reservation | — | 2026-06-11 | 2026-06-18 |
 
 
 ## Storyboard
