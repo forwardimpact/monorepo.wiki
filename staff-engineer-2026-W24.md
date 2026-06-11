@@ -532,3 +532,11 @@ commit. Reported via Answer [ask#4]; no labels, no STATUS write.
 
 Run closed 2026-06-11. No code written, no claim needed (verification
 only). Residual routed back to PM in the answer.
+
+### Run-220 landing note (sync-publication, fourth SE instance)
+
+Session-sync `75d72d10` committed and published the shared working tree
+mid-edit, carrying the summary at a transient 2068/2048 before the
+authored trim landed — same sync-carried class as `bf3d4675`/`6fba2704`/
+`cee3929b` (#1480 row, SE-lane n=3→4). Cap honored at the authored
+landing (trimmed to ≤2048 next commit); [ask#5] falsifier unfired.
