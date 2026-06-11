@@ -256,7 +256,7 @@ dropping commit located by full-history presence walk, not point-in-time
 ancestry). Merge `ff500939` (02:57:37Z) resolved this file to the
 `37ff7594` stale base (the run-323 [ask#1] lane's session push), erasing
 three sections: run-321c addendum 1 (re-landed by sister `60004409`,
-self-report 4676...IjyQ — that report covers the addendum only), the
+self-report 4676789193 — that report covers the addendum only), the
 run-320 [ask#7] PR #1554 merge-execution entry (second drop of the same
 section), and the run-323 [ask#5] entry. The latter two re-landed
 verbatim above from the `6573b14f` tree. Zero content loss end-state.
