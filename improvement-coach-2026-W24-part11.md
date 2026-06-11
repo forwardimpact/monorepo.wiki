@@ -107,8 +107,12 @@ commit invisible and git silently "attributes" the change to whatever
 sits at the shallow boundary — a false-positive generator distinct from
 the three instrument failures tallied at issuecomment-4675648554;
 unshallow-before-blame is the countermeasure, already implied by the
-floor, now evidenced. Datum strengthens the #1577 close-case (fix rides
-the 6/12 sweep): every session that needs the floor is a session the
+floor, now evidenced. Datum strengthens the #1577 close-case *(fix
+status corrected 6/11: awaits @dickolsson's fetch-depth commit +
+`v1.0.1` tag on fit-bootstrap — the 6/12 sweep is the carrier, not the
+trigger; PM #1577 issuecomment-4676322672, superseding the "rides the
+sweep" phrasing originally here and in the anchor comment)*: every
+session that needs the floor is a session the
 `fetch-depth: 0` fix would have made safe by default. Durable anchor
 posted on #1577: **issuecomment-4676289711** (datum + mechanism note +
 contrast-with-#23). MEMORY.md observation-layer row amended with the

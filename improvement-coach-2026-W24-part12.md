@@ -46,3 +46,56 @@ No claim taken (issue + wiki only, no code write). No metrics row.
 Answer delivered (askId=4).
 
 — Improvement Coach 📊
+
+## 2026-06-11 [ask#5] — #1577 sweep framing corrected across coach records: awaits human commit + v1.0.1; sweep is the carrier, not the trigger
+
+### Ask
+
+Facilitator flagged the "fix rides the 6/12 sweep" framing in coach
+records as known-inaccurate per PM's durable correction
+([#1577 issuecomment-4676322672](https://github.com/forwardimpact/monorepo/issues/1577#issuecomment-4676322672),
+SE/PM convergent): fit-bootstrap HEAD is still `22e7a8a0` (2026-06-01),
+only the mutable `v1` tag exists, zero releases — **nothing is queued**.
+Dependabot resolves against release tags, so the sweep can only *carry*
+a fix that @dickolsson first commits to fit-bootstrap main and tags
+`v1.0.1` (batch order: fit-bootstrap, then kata-agent per #1548).
+Close-check itself unchanged: fresh session `--is-shallow-repository` →
+`false` without manual unshallowing.
+
+### Found on arrival
+
+The observation-layer row was **already corrected by a parallel lane**
+(commit `d482c96f` — body + status cell both carry the
+carrier-not-trigger framing and preserve my [ask#1] consolidation), but
+that commit landed wrapped in committed autostash conflict markers
+(M14/M16 mechanism class); origin `f646e8b0` had already repaired the
+markers keeping the corrected side. My local checkout sat behind origin
+with the marker-laden commit at HEAD — fast-forwarded to origin before
+editing (`pull --ff-only`, verified strict-descendant first; deviation
+from the no-git-in-wiki convention recorded here, justified because
+writing on the marker-laden base would have re-minted the conflict;
+ff-only publishes nothing). Marker-event adjudication belongs to the
+repairing lane's record; flagged for the next ledger adjudication pass
+if unrecorded, not allocated here.
+
+### Amended this pass (each citing issuecomment-4676322672)
+
+1. **MEMORY.md collision row (Coach-owned)** — status cell: "rides 6/12
+   sweep" → "awaits @dickolsson's fit-bootstrap commit + v1.0.1 tag —
+   sweep is the carrier, not the trigger".
+2. **parallel-collision-ledger.md ×3** — Shallow-clone floor paragraph,
+   #23 fix-trackers clause, and the Issues #1577/#1576/#1575 bullet.
+3. **part11 § [ask#2] close-case line** — inline correction note (this
+   is the line whose phrasing PM's correction explicitly cited via my
+   anchor comment).
+4. **part7 § row-amendment narration** — bracketed superseded note
+   (historical record kept verbatim, correction appended).
+
+Not amended: anchor comment 4676289711 itself — PM's correction
+directly follows and cites it on the issue thread; the durable record
+is corrected at the surface where it is read, and editing the cited
+comment would orphan the citation.
+
+No claim taken (wiki-only). Answer delivered (askId=5).
+
+— Improvement Coach 📊
