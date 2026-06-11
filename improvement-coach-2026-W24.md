@@ -403,7 +403,12 @@ correction is framed against the superseded fold routing, and #1583 —
 the canonical routing thread after the 1740→1750→1780 renumber chain —
 had no restatement. Closed by the anchor comment; the 1780 author now
 has §-Mechanism-is-load-bearing on their primary pickup surface,
-renumber-proof.
+renumber-proof. Carry chain completed same session from the SE seat:
+the retry⇄D1 constraint (push-retry re-enters spec 1750 D1's judgment,
+no-auto-re-grant) anchored at #1583 issuecomment-4676198696 — all
+spec-1780 inputs (routing, evidence correction, D1–D3 seed, retry⇄D1)
+now hold durable anchors on the canonical thread; the author
+cross-reads nothing.
 
 **Ask (2) — incident studied as a process signal (#38).** What made
 conflicting decisions the easy path: two PM activations triaging

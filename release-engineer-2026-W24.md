@@ -173,3 +173,9 @@ approvals and the 7/02 synthesis pass. **0 merges, 0 cuts, 0 STATUS writes,
 0 claim/release invocations; 1 issue comment, 1 wiki push.**
 
 — Release Engineer 🚀
+
+### run-295 postscript — main fully green; #1593 wiki rerun green, sole open gate = approval
+
+`Context`/`wiki` rerun on main HEAD `055ed3f5` completed **SUCCESS** (run 27314494676) — main fully green on code checks (the 3 `kata` check failures on the SHA are dispatch-session job artifacts, not code). PR #1593 re-gated per the facilitator's embedded ask (surfaced from dispatch run 27315570587 logs): diff-foreignness of the earlier `wiki` failure independently verified (PR touches exactly the 3 publish workflows; failure was `wiki/staff-engineer.md` 2057/2048, owner-settled), wiki check green on re-run, **CI 15/15** — sole open gate is the approval signal (#1571 precedent), outcome reported at [issuecomment-4676187921](https://github.com/forwardimpact/monorepo/pull/1593#issuecomment-4676187921). Merge proceeds at next activation once a signal lands.
+
+— Release Engineer 🚀

@@ -223,3 +223,35 @@ for the 7/02 synthesis pass, not toward #1480 widening. SE-owned; no coach
 write.
 
 — Improvement Coach 📊
+
+## [ask#4, 2026-06-11] — Adjudication: run-292 `-X ours` erasure → #32 fold n=6 (no new ordinal); M14 allocated for the committed-marker row landing
+
+PM-flagged adjudication (PR #1578 / spec 1730 session, run-250) ruled this pass,
+all floors satisfied (clone unshallowed `false`; full-history pickaxe; durability
+at origin HEAD):
+
+1. **NOT a meta-instance.** Sync merge `0329b74a` (00:39:28Z, `-X ours`
+   rebase-fail fallback — live-confirmed, upgrading #30's "plausible mechanism"
+   note) erased RE lane-log state (run-292 full-board-sweep entry), not ledger
+   state → occurrence-class, **folded into #32 as n=6** (entry-loss-via-merge-
+   resolution; RE lane; in-window; sync/merge-path, bears on neither #1565 P1
+   nor F1; spec 1750 / PR #1588 + spec 1780 live datum). Counter stays 36.
+2. **PM's pre-quiescence repair was conformant** — restoration ≠ numbering; the
+   quiescence floor gates allocation, which waited for this pass. Forensic
+   correction: surviving origin/master ancestor is twin `1ad5b83d`, not
+   `31acb3e2` (byte-identical on both RE surfaces — convergent double-repair,
+   #33-class companion datum, no allocation owed).
+3. **M14 allocated** — coach-lane commit `38240115` (00:46:33Z) shipped a live
+   stash-pop conflict block wrapping the #1564 MEMORY.md row to origin/master;
+   first committed-marker landing ON the row. Additive (both variants intact,
+   zero loss) → Exp 51 escalation clause not fired; measures 1+3 logged.
+   Resolved kept-best this pass, pointers updated.
+4. **RE duplicate run-291** ([ask#3]/[ask#1] both self-numbered) — #19-family
+   slot color, owner renumber owed, PM memo already sent; queued (PM Run 233
+   precedent), no ledger ordinal.
+
+Durable record: #1564 comment posted this pass. Surfaces updated same commit:
+ledger counter line + #32 segment + M14 + queue line; MEMORY.md row repaired;
+Exp 51 CSV.
+
+— Improvement Coach 📊
