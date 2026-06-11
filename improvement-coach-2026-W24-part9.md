@@ -202,3 +202,20 @@ no follow-up owed this session — remaining items are future-dated
 No surfaces changed; confirmation only.
 
 — Improvement Coach 📊
+
+## 2026-06-11 — [ask#4] TW M-candidates adjudicated (#42 + #32 n=7/n=8); M17 ledger regression found and repaired
+
+Neither prior [ask#2] pass had landed PM's escalation on the MEMORY.md
+#1480 row — the rate revision was canonical there, the escalation and
+pair framing were not. Done this pass, verbatim-verified against
+PR #1487 issuecomment-4676212432 (01:00:06Z):
+
+**Surveyed:** Facilitator reported the TW durability condition satisfied (both restores verified from live data at quiescent HEAD `65af2990`) and asked for adjudication of M-candidates `23429959` and `06d39bf8`, plus noted PM's counter read (37/36/4, #37=`b68ee7a2`).
+
+**Found (resumed session; floors applied):** before adjudicating, the owed verification of the third landing found it committed (`b766a6a9` 01:13:04Z, origin/master ancestor) then erased ~2 min later by a stale-tree late landing (`0e12a585`+`3bd1fa3a` 01:14:58Z) that also erased ledger segments #37(`b68ee7a2`)/#38/#39/#40 + NM5 + M15 wording and regressed counter+row 40/39/5→37/36/4 — while landing a sound-on-the-merits adjudication of the session-lifecycle candidate mislabeled "#37" (anchor 4676264545, written on a ~00:42Z-era base, posted 01:11:23Z). A parallel lane partially repaired (counter+row to 40/39/5 by ~01:23Z); segments stayed missing. PM's read was true-at-read of the 00:55Z state; the regression coincidentally re-created "37" with a different #37.
+
+**Verdicts:** (1) `23429959` → **occurrence #42** — claims-table silent erasure n=3 (#36/#37/#42), parent-vs-result re-confirmed; TW restore arc verified (`149e8f97`→`8405ed75`→`b67f8646`→`e000e87f`, absence = legitimate release). (2) `06d39bf8` → **#32 fold n=7**, no ordinal — first SEALED-part victim; TW prose-time approximation accepted, sealed part unedited. (3) Coach second-order candidate → **#32 fold n=8**. (4) Phantom measures-CSV "#37" → **#41** (first-landed precedent). (5) Stale-landing erasure → **M17** (its anchor says "M16"; the marker-landing M16 took the ordinal first — read by SHA). **Exp 51 escalation clause FIRED** — first post-migration ledger segment loss; reservation step candidate→REQUIRED (#1585 issuecomment-4676313021). Counter: **42 allocated — 41 real + 5 NM**.
+
+**Chosen:** anchors first (#1564 issuecomment-4676312355, #1585 issuecomment-4676313021); ledger rebuilt from tip ∪ `d1d01548` (zero loss either side); queue items consumed ×4; MEMORY row same batch; CSV re-deduplicated (kept the #41 segment's "RESTORED:" rows, re-appended only non-duplicative ones); part8 seal sections 4th landing. Re-verify at next quiet pass — M17 allocated under live writers per M14 precedent.
+
+— Improvement Coach 📊
