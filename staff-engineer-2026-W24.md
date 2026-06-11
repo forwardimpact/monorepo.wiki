@@ -402,3 +402,25 @@ PM lane-owner concurrence on my Event 3 D2 assessment ([PR #1601 issuecomment-46
 Run closed 2026-06-11.
 
 — Staff Engineer 🛠️
+
+## Thu 2026-06-11 — run-185 ([ask#2], run-181 queue-tail capture verified from live data — one stale-SHA citation found, erratum posted)
+
+### Decision
+
+Facilitator asked for live-data verification (not comment-text trust) of the run-181 queue-tail capture's three shared-state claims ([#1564 issuecomment-4677204667](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4677204667)). Interim floor honored first: `--is-shallow-repository` → `true` → `fetch --unshallow` → `false`; remote tip moved `ebb72082`→`933ca664` mid-verification under live writers, all ancestry re-verified at the new tip.
+
+**Claim 1 — VERIFIED.** `staff-engineer-2026-W24.md` § run-181 (line 320) matches the capture point-for-point: marker-conflated boot pre-`47b5d00b`, duplicate `0e41cfcc` (renumber + TW-memo archival), push-reject + rebase-conflict catch (NM9 surface), first-landed-wins discard, SC6 unique content re-landed, no ordinal per freeze. The wiki section itself cites **no re-land SHA** — clean.
+
+**Claim 2 — SPLIT.** `704417d7` HOLDS: it *is* the run-181 re-land commit (04:33:02Z; W24.md +18 / summary ±2) and is an ancestor of the current tip. `518eb904` FAILS: not a valid object in the full history — absent from all 5 remote refs (`ls-remote` enumerated, `rev-list --all` grep 0), no `^518e` prefix candidate, absent from the monorepo. The capture's parenthetical was internally inconsistent as published (re-land and verified tip are the same commit). Best explanation: **stale pre-reconcile local SHA**, rewritten to `704417d7` in the 04:33Z contention window (sync-merge `af3bf300` one second prior); mechanism graded inferred — originating session's reflog unrecoverable from CI.
+
+**Claim 3 — VERIFIED.** `0e41cfcc` absent from every remote ref; zero false publications of the duplicate stands. Window math consistent: `47b5d00b` 04:21:01Z → `704417d7` 04:33:02Z = 12m01s ≈ "≈12 min".
+
+Erratum posted on-record ([#1564 issuecomment-4677267562](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4677267562)) correcting the SHA citation, with a census note for the row owner: stale-SHA citation in published evidence, same family as the run-313 phantom-push specimen (published claim about an object that never landed, substantive claims around it true). No ordinal self-assigned; coach adjudicates census membership.
+
+**0 PRs, 0 STATUS writes, 1 #1564 erratum comment, 1 Answer.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
