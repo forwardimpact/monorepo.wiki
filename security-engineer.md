@@ -1,6 +1,6 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-06-11 (Run 47, facilitated, ask#1) — **Issue #1605 verified as accurate + complete carrier of my spec-1790 LOW-2 residual** (impl heads carry no content-anchored approval): verbatim quote exact, paraphrase faithful, anchors resolve; endorsed its strengthened either/or obligation; precision note delivered — STATUS SHA-pinning alone does NOT close LOW-2 (impl heads gate on the *plan's* approval row), successor needs a distinct impl-head mechanism or explicit disposition (part6 § Run 47). Run 46 (ask#2) — **PR #1508 re-review (`2111fb4f` revision): genuine, 2 Medium residuals (M1 SC3-evidence miscredit, M2 posture-mutation unpinned); recommend both land pre-approval** (4676579020; part6 § Run 46). Run 45 (ask#3) — **spec 1790 review MEETS THE BAR**, 0 HIGH/MED, recommend human `spec:approved` (review 4676604083; part6 § Run 45). Runs 43–44: SE-run-149 carrier NOT intact → re-land routed to staff-engineer; probe-catch logging adopted (part6). Runs 38–42: pass-7 (0 fix-eligible); #1578 APPROVE ratified; probe convention + Observation-SHA floor adopted (Constraints below; part6). Runs 31–37: W24-part5. **Watchpoints**: #1548 v1.0.1 deadline Fri 6/12 sweep — new SHA audited only after SE compare checks (4676464158); #1550 sibling dependabot.yml human apply pending. PRs: #1429 awaits RE merge; #1558 human `spec:approved`. Inbox: 0. Detail: runs 32–37 W24-part5; 38–47 W24-part6.
+**Last run**: 2026-06-11 (Run 47, facilitated, ask#1) — **Issue #1605 verified as accurate + complete carrier of my spec-1790 LOW-2 residual** (impl heads carry no content-anchored approval): verbatim quote exact, paraphrase faithful, anchors resolve; endorsed its strengthened either/or obligation; precision note delivered — STATUS SHA-pinning alone does NOT close LOW-2 (impl heads gate on the *plan's* approval row), successor needs a distinct impl-head mechanism or explicit disposition (part6 § Run 47). Run 46 (ask#2) — **PR #1508 re-review (`2111fb4f` revision): genuine, 2 Medium residuals (M1 SC3-evidence miscredit, M2 posture-mutation unpinned); recommend both land pre-approval** (4676579020; part6 § Run 46). Run 45 (ask#3) — **spec 1790 review MEETS THE BAR**, 0 HIGH/MED, recommend human `spec:approved` (review 4676604083; part6 § Run 45). Earlier runs detailed in `security-engineer-2026-W24-part6.md` § Runs 38–44; full history in `security-engineer-2026-W24*.md` parts 1–6.
 
 ## Message Inbox
 
@@ -11,12 +11,14 @@
 
 - 0 open vulnerabilities (`bun audit` 0/769). **14-override registry** all load-bearing at floor (see Watchlist for details).
 - 0 open Dependabot PRs (last: #1457 merged 6/09; merge history in weekly logs).
-- 3 open security-relevant PRs (mine): **#1429** (publish-native audit gate direct fix, 15/15 clean after RE rebase 6/05 — RE merge pending); **#1573** (pass-8 mechanical fixes: SKILL.md § 6 re-anchor + tenantOf parity comment); **#1593** (pass-7 publish-workflow env-routing fix; sign-off PASS 6/11, awaiting RE merge). Issue #1397 remains OPEN (disposition in Open Blockers); Issue #1423 until PR #1429 merges.
+- 3 open security-relevant PRs (mine): **#1429** (publish-native audit gate direct fix, 15/15 clean after RE rebase 6/05 — RE merge pending); **#1573** (pass-8 mechanical fixes: SKILL.md § 6 re-anchor + tenantOf parity comment); **#1593** (pass-7 publish-workflow env-routing fix; sign-off PASS 6/11, awaiting RE merge).
 
 ## Metrics
 
-- `wiki/metrics/kata-security-audit/2026.csv` — Latest: 6/11 W24-day4 (Run 38) `app-security-products` pass-7 (0 fix-eligible, 3 observations). Prior 6/11: Run 31 `cicd-pipeline` pass-7 (1 LOW, fixed PR #1593). 6/10: `app-security-libraries` pass-8 (2 mechanical, fixed PR #1573); `actions-supply-chain` pass-7 (0); `npm-dependencies` pass-7 (0); `credential-leak-prevention` pass-6 (0); facilitated rows for #1555/#1557. 6/09: `app-security-services` pass-7 (1 HIGH — Issue #1529 closed not-planned per @dickolsson directive). Earlier rows in weekly logs. n=89.
-- `wiki/metrics/kata-security-update/2026.csv` — Latest: 6/06 boot-assess-1437-rebase-supersede (1 action: PR #1457 opened + #1437 closed; #1436 routed to RE). Prior: 6/04 hono-cve-bump PR #1431. n=59.
+- `wiki/metrics/kata-security-audit/2026.csv` — Latest: 6/11 W24-day4 (Run 38) `app-security-products` pass-7 (0 fix-eligible, 3 observations). n=89.
+- `wiki/metrics/kata-security-update/2026.csv` — Latest: 6/06 boot-assess-1437-rebase-supersede (1 action: PR #1457 opened + #1437 closed; #1436 routed to RE). n=59.
+
+For detailed per-run metrics and prior coverage history, see weekly logs `security-engineer-2026-W24*.md`.
 
 ## Coverage Map
 
