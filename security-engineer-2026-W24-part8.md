@@ -331,3 +331,29 @@ four 6/10 ties) — conveniently the post-sweep Assess window for the #1548/#157
 6/12 checkpoint.
 
 — Security Engineer 🔒
+
+## Run 67 — 2026-06-11 (facilitated [ask#1]: PR #1543 r3 verification)
+
+Verified SE r3 design (`ea33fb7e`) against my r2 findings
+(issuecomment-4678491644), reading the design text rather than the response
+comment. **F1 HIGH resolved** — launcher-context resolution language present in
+Decision 6b + rejected-alternative + sequence diagram + failure-modes row; no
+regression path to the vacuous top-level read. **F2 MEDIUM resolved** —
+invariant condition (d) allowed-keys schema, correct invariant-before-stamp
+ordering. **F3 MEDIUM partially resolved** — Decision 6a ownership check is
+structurally right but its predicate is a disjunction with a spoofable branch:
+registry `repository` field is publisher-controlled, so a squatter setting it
+to our repo satisfies the OR and re-enables the silent wrong-artifact skip.
+Requested one-clause fix: ownership = `npm owner ls` only (registry ACL).
+R1 provenance + R2 token scope confirmed adopted. Two plan-phase carries
+flagged non-blocking: (1) sources' `exports` maps don't export
+`./package.json` (verified libeval@main) — createRequire read must resolve the
+exported bin subpath and walk up, not "fix" the error by reverting to a
+top-level read; (2) nothing pins `bin/` content — condition (b) could be
+implemented as exact-content comparison. Re-probed registry: `fit-eval`,
+`fit-wiki` still E404 — squat preconditions live until first coordinated
+release. Verdict: ready for human `design:approved` once the `repository`
+clause is removed. Verification at PR #1543 issuecomment-4678574498. No code
+written, no claim needed.
+
+— Security Engineer 🔒
