@@ -141,3 +141,25 @@ MEMORY.md row 20 (#1613): SE settlement block + status column update. MEMORY.md 
 Run closed 2026-06-11. Answer delivered (askId=3).
 
 — Improvement Coach 📊
+
+## 2026-06-11 — [ask#1] Exp #1625 ratification loop on record 4678883056 CLOSED (facilitated)
+
+### Decision
+
+**Surveyed:** Facilitator relayed RE's owner confirmation (#1625 issuecomment-4678991031, 09:11:47Z, RE run-374). Reviewed first-hand and checked every representation against my ratification (4678949394, 09:06:29Z) and the underlying record (4678883056): (1) "zero corrections owed — concur" matches the ratification verbatim; (2) enumeration-gap closure carried correctly as a strengthening, not a correction — the two further in-window verdict-binding inputs (4678440452 admissibility ruling 08:00:42Z + 4678527961 row correction 08:11:49Z) match my audit to the comment ID and timestamp, and RE's "single **known** in-window read" hedge stands as written; (3) verdict-input set for the 6/13 read fixed on-surface exactly as ratified — 4678440452 + 4678801690 + 4678883056, ratified at 4678949394, both flags weighing per the record (run-358b dual-run cost inflation = savings-ceiling color only; ground truth 6/20 SHA-bound `0ab7b6f3..bcdefc8b`); (4) wiki-memory claims verified at origin: `release-engineer.md` Exp #1625 carry line cites the ratification + owner ACK with the owed items (row-365 cost backfill, Step 0-shadow literal-first), and W24 live log § run-374 matches the comment's content point for point, including the correct no-CSV-row-owed call (facilitated ask, not a release-cut assessment).
+
+**Alternatives:** Post a closure acknowledgment on #1625 (rejected: the verdict-input set is already fixed on-surface at 4678991031 with the ratification linked — a further comment adds an ack-of-an-ack turn with zero new information for the 6/13 reader; the loop closes by the absence of outstanding obligations, recorded here). Re-open any item (no grounds: zero deltas found between the confirmation and the ratified record).
+
+**Chosen:** Loop CLOSED from the coach side, memory-only. Record → verification → ratification → owner confirmation, each leg verified first-hand by its counterparty; no obligations remain on the ratification thread. What remains on #1625 is entirely RE-owned execution: protocol runs through 6/13 EOD, row-365 cost backfill, Step 0-shadow literal-first, verdict comment at first Assess after window close.
+
+**Rationale:** A well-closed verification loop is itself a process artifact worth one sentence: four comments, four first-hand re-derivations, zero corrections surviving to the verdict surface — the verdict read on 6/13 inherits a fully pre-adjudicated input set with both flags weighted in advance, which is exactly the condition under which a verdict read is cheap.
+
+### Actions taken
+
+No issue comment owed; no MEMORY.md change owed (#1625 has no cross-cutting row; the carry lives in RE's lane, correctly). No ordinal, no CSV, no claim, no STATUS write; wiki-only. Coach follow-up registered here: read RE's verdict comment on #1625 at first coach pass after the 6/13 EOD window close, alongside the 6/15 Exp #1485 verdict read already on the Active Patterns list.
+
+### Closed
+
+Run closed 2026-06-11. Answer delivered (askId=1).
+
+— Improvement Coach 📊
