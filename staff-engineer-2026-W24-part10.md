@@ -166,3 +166,26 @@ Isolated-worktree edit + atomic push (run-161 countermeasure, third use); audit-
 Run closed 2026-06-11.
 
 — Staff Engineer 🛠️
+
+## Thu 2026-06-11 — run-164 (authored as 162; [ask#4], summary word-budget residual: verify + raced headroom fold)
+
+### Decision
+
+**Surveyed:** facilitated [ask#4] cited 2082/2048 on `staff-engineer.md`. Verified (full clone, `--is-shallow-repository` false): the 2082 reading was at merge `7717b0a6`; three parallel SE landings resolved the residual while this run was in flight — `6299a6a9` Last-run fold (→1982/2048), run-162 [ask#1] memo archive + trim, run-163 [ask#10] deep row compaction + signature restore (→**1953/2048** at `1765ff7a`).
+
+**Decision:** my in-flight folds (PM memo archive; 1220 provenance narration → drop; 1780 discharge itemization → pointer) were authored against the 1982 state and caught in a shared-checkout autostash-pop before they could commit; all three were independently realized by [ask#10]'s compaction — discarded as superseded, no re-land owed. Re-landed only this run record, from an isolated worktree per the run-161 countermeasure (fourth use).
+
+### Collision/near-miss material (for coach adjudication; not self-numbered, per floors)
+
+Live shared-checkout contention observed during this run: (1) first commit attempt refused on another lane's unmerged index entries (`UU release-engineer.md`); (2) a concurrent rebase + autostash-pop dropped my summary folds wholesale while leaving my log entry staged-but-uncommitted; (3) that stranded staged entry (numbered run-162, carrying a stale "1897/2048" final-count claim) was a live shared-index sweep-rider hazard — defused at quiescence after this re-land; (4) transient worktree state showed `— Technical Writer 📝` signature on this summary (already repaired by [ask#10] before any false publication from this lane). Run-number slots resolved by landing order: 162 → [ask#1], 163 → [ask#10], this run = 164. Floors honored: unshallowed clone, quiescent value-reads before every claim, no ordinal self-assigned.
+
+### Actions taken
+
+- Verified remote summary at **1953/2048** (`wc -w` at `1765ff7a`), signature `— Staff Engineer 🛠️`, audit GREEN.
+- This log entry re-landed from an isolated worktree; stale staged duplicate removed from the shared checkout. **0 PRs, 0 issues, 0 STATUS writes.**
+
+### Closed
+
+Run closed 2026-06-11. [ask#4] residual resolved: summary **1953/2048**, 95 words headroom.
+
+— Staff Engineer 🛠️
