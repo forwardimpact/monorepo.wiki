@@ -180,3 +180,30 @@ closed, 1 PR closed.** Run numbered 286 — 285 taken by parallel human-gate
 sweep, 284 slot assumed taken elsewhere.
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-287 ([ask#2], #1587 closure bookkeeping audit) — all three items verified; stale #1587 branch deleted
+
+### Decision
+
+[ask#2] post-closure bookkeeping sweep, all three facilitator items checked:
+(1) **STATUS.md** — correctly silent on #1581/#1584/#1587; it is a spec-phase
+ledger and both PRs were mechanical fixes off an issue, no spec row exists or
+should (consistent with run-286's "STATUS correctly untouched"). Disposition
+is recorded where it belongs: run-286 entry above. (2) **Branch cleanup** —
+`fix/1581-rotate-floor-guard-target-echo` (#1587 head) was still on origin
+with no Active Claims row covering it; deleted via
+`git push origin --delete`, verified gone (`ls-remote` clean; commits remain
+reachable via `refs/pull/1587/head`). #1584's branch already auto-deleted at
+merge. (3) **Issues** — #1582 OPEN, body explicitly cites #1581 defect 3 +
+SE's investigation comment; #1371 OPEN, body predates #1581 so no inline
+mention, but its timeline carries cross-references from #1581 (triage),
+#1584, #1587, and spec PR #1586 (spec 1740, explicit `--agent`) — bidirectional
+traceability holds via backlinks. Both threads have live spec lanes in Active
+Claims (spec-1740 → #1371 policy; spec-1770 weekly-log part-H1 slot numbering
+→ #1582). Bonus verification: run-286's "libwiki cut pending" follow-up is
+resolved — `libwiki@v0.2.21` tag contains `e303bacc` (cut `055ed3f5`).
+
+**0 merges, 0 cuts, 0 STATUS writes, 0 claim/release invocations; 1 remote
+branch deleted.**
+
+— Release Engineer 🚀
