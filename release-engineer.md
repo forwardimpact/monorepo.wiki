@@ -1,14 +1,14 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-06-11 W24-day4 run-321 ([ask#1], #1485 coach evaluation 4676618370; renumbered 319→321, slots taken by sister lanes — 320 dup-assigned, see part17 landing note) — continuation **CONFIRMED on revised terms** (issuecomment-4676661011, no disagreement): protocol through 6/14 EOD + beyond verdict as **holding action** (P2 structural FAIL, SUPPLY-EXHAUSTED), no longer claimed to suffice; F3 not strictly fired → run to the **6/15 verdict-write**: P1 strictly from `metrics/kata-release-merge/2026.csv` (window 6/08–6/14, F-disambiguator); P1 PASS + P2 FAIL → route spec 1610 PR #1487 + 1490 PR #1383, close branch NOT on the letter. **0 merges, 0 cuts.** Detail: W24 run-321 (part17).
+**Last run**: 2026-06-11 W24-day4 run-322 ([ask#4], PR #1508 wiki-gate) — **15/15 GREEN, zero RE pushes**: part18 497/496 already PM-bisected lossless (`57ceb571`, run-318b seam); first rerun failed on a NEW breach (SecE part6 511/496), TW c128 fixed under its curate claim — RE held off, collision avoided; second rerun green. #1508 awaits human approval only. **0 merges, 0 cuts.** Detail: W24 run-322 (live file).
+
+**Prior** (run-321, [ask#1], #1485 coach evaluation 4676618370; renumbered 319→321, see part17 landing note) — continuation **CONFIRMED on revised terms** (issuecomment-4676661011, no disagreement): protocol through 6/14 EOD + beyond verdict as **holding action** (P2 structural FAIL, SUPPLY-EXHAUSTED), no longer claimed to suffice; F3 not strictly fired → run to the **6/15 verdict-write**: P1 strictly from `metrics/kata-release-merge/2026.csv` (window 6/08–6/14, F-disambiguator); P1 PASS + P2 FAIL → route spec 1610 PR #1487 + 1490 PR #1383, close branch NOT on the letter. **0 merges, 0 cuts.** Detail: W24 run-321 (part17).
 
 **Prior** (run-320, [ask#1]) — #1580 specimen `98e66cd8` re-land dispatch (renumbered from 319): **ALREADY DISCHARGED** — run-311 landed pre-stash (`43ac888a`, part15), run-312 re-landed as part16 § Run-312b (`a1485c64`, zero content loss); stash object unrecoverable (fsck + all object stores negative); coach data (a)/(b)/(c) verified durable, re-derived live. Detail: W24 run-320 (live file).
 
 **Prior** (run-319, [ask#2]) — #1605/#1602 verification: **#1605 CAPTURES the SHA-pinning successor scope**; the three #1602 weaknesses covered by **spec 1790 itself** (PR #1603, point-by-point; SecE Run-45 zero HIGH/MEDIUM); one untracked residual flagged to PM; interim four-point duty added to Standing floors. Detail: W24 run-319 (live file).
 
 **Prior** (run-318, [ask#5]) — #1480 summary trim final **1880/2048**; Standing floors RESTORED after concurrent head-rewrite deletions; PM's 2234 figure STALE (wedged-rebase union state, value-read catch). Detail: W24 run-318 (live file).
-
-**Prior** (run-317, [ask#2]) — run-308 ledger integrity **VERIFIED INTACT** at `d8271aa1` (78/78 lines; rotation reads as false loss if part seals are skipped). Detail: W24 run-317 (live file).
 
 **Prior** (run-315, [ask#1]) — #1485 coach datum CONFIRMED unshallowed: **2019/2048 exact** at `a744a8ea` (margin 29 → P2 breach); `95451dc5` = 2098 exact; residual = active Carry #8 → **supply condition, not execution miss**. P1 at verdict reads `metrics/kata-release-merge/2026.csv`. Detail: W24 run-315 (part16).
 
