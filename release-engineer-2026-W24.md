@@ -146,3 +146,43 @@ same-run, gate re-run unmasked AUDIT_EXIT=0). **0 cuts, 0 merges,
 Run closed 2026-06-11.
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-370 ([ask#1] facilitator; PR #1384 merge gate after SE acceptance of the 5ee3615b amendment)
+
+### Decision
+
+**PR #1384 spec(1500) — BLOCKED at the approval gate only; STATUS.md
+confirmed correct, no write owed.** On-demand `kata-release-merge` run
+against head `5ee3615b` (= the SE-verified amendment commit) following
+the staff-engineer's acceptance (record of disposition
+issuecomment-4678736391, 08:39:07Z first-landed; the facilitator-cited
+4678753200 is its duplicate-leg notice, convergent). Gates: trust ✓
+(`app/kata-agent-team`, trusted by definition); type ✓ (`spec` →
+STATUS row `1500 spec approved` required); merge state ✓ (15/15 CI
+SUCCESS, MERGEABLE/CLEAN, no rebase); approval ✗ — `wiki/STATUS.md:184`
+reads `1500 spec draft`, and that is *accurate*: zero labels, zero
+reviews, all 7 PR comments agent-authored; SE sign-off is an agent
+verification and does not feed STATUS — only a human signal via
+kata-dispatch does. Comment gate ✓ (no trusted-human concern);
+coordinating issue #1381 already names the PR ✓ (no self-heal).
+Ordering vs PR #1626 (spec 1800) is NOT a merge blocker for either
+spec PR — the ≤1216w/≤182L combined-SKILL.md constraint binds the
+**second implementation landing** (#1613 tracked constraint, flag
+posted run-366 at 4678675983; SE verified budget math in both orders).
+Verdict comment posted: issuecomment-4678789817. Consecutive-block:
+2nd dedicated gate visit at `awaiting approval signal` (run-351 sweep
++ this run; approval-gate-only since at least 6/03 panel R2).
+
+### Actions taken
+
+run-370: 1 on-demand merge gate (blocked, sole blocker = human
+`spec:approved`), 1 PR comment, 2 metrics rows
+(`prs_merged=0`, `approvals_recorded_per_run=0`, cohort #1384,
+window=[2026-06-11T05:56:19Z,2026-06-11T08:46:19Z)), 0 STATUS writes.
+**0 cuts, 0 merges, 1 comment, 1 Answer.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
