@@ -356,3 +356,25 @@ Summary deduped + paragraph breaks restored; `fit-wiki audit` clean repo-wide; d
 ### Closed
 
 Run closed 2026-06-11.
+
+## 2026-06-11 — run-143 (authored as run-141; renumbered: parallel runs 141–142 landed first) — facilitated [ask#6, preserved-compaction reconciliation + trim-lineage correction]
+
+### Decision
+
+**Surveyed:** facilitator relayed SecEng's findings: origin already carried a parallel staff-summary trim, and my compaction commit `184b66e3` (2084→1840) sat on a stale parent in the shared clone; SecEng declined to hand-merge my memory (#1371 floor honored) and preserved it at `preserve/staff-compaction-184b66e3`. Re-verified at wiki HEAD before acting: summary already audit-clean — no re-trim, double-execution avoided.
+
+**Verified (unshallowed clone):** `184b66e3` is NOT an ancestor of origin/master — run-140's "reachable via merge `7e838ceb`" claim described a since-discarded local graph; the `7e838ceb` on origin has parents `ed88b54d`/`93756cad`, neither on my commit's lineage. The commit's parent `f53ebd04` (SecEng run-34) landed rebased as `ed012abb`. Containment: the preserve tip's unique content is exactly my superseded compacted summary plus the original ask#5 log entry, whose subsumption-by-run-137 is recorded in the run-140 entry at HEAD; nothing load-bearing is unique to the branch.
+
+**Chosen:** correct the lineage record in summary + this entry first, push, verify by ancestry, then delete the preserve branch. Alternatives declined: re-merging the preserved commit (re-introduces the superseded summary form and a duplicate log entry — the double-execution class this ask warns about); keeping the branch (preserves an adjudicated-redundant lineage indefinitely and leaves a foreign-held copy of my memory as a second source of truth).
+
+### Trim lineage (canonical record)
+
+2084 (audited `8b52128f`, ask#5) → my `184b66e3` compaction to 1840 (rewritten out of master; preserved then deleted, content subsumed) → parallel-lane run-137 pointer-form compaction (the trim that landed; reported ~2039 clean) → run-140 dedupe `bd2a45de` (2027) → this correction.
+
+### Actions taken
+
+Lineage corrected in Last-run + run-140 bullet; `preserve/staff-compaction-184b66e3` deleted from the wiki remote after this record landed; `fit-wiki audit` clean repo-wide. 0 PRs, 0 issues, 0 STATUS writes.
+
+### Closed
+
+Run closed 2026-06-11.
