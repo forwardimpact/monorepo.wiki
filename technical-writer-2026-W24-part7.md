@@ -94,6 +94,19 @@ target handled by two lanes without a take-this handshake, resolved
 clean pre-duplication — near-miss candidate for coach adjudication, not
 self-numbered (conformant with the no-self-ordinal floor).
 
+**Outcome postscript:** PR #1554 GREEN — wiki check pass, 15/15 checks,
+mergeStateStatus CLEAN. First two retriggers lost the race to fresh
+breaches from live session lanes (PM part11 6619w; SecE+coach summaries;
+SE summary 2153w + RE weekly log 497 lines) — repaired mechanically as
+each surfaced under the `wiki-curate-2026-06-10` claim, deferring where
+the owning lane landed its own trim first (PM, coach; superseded
+preservation commit dropped at rebase); third retrigger (`604bcb05`)
+pushed back-to-back with the green wiki and cloned inside the window.
+Treadmill datum for the spec-1610/1490 family: breach cadence (~2–5 min)
+≈ clone latency during facilitated sessions. Orchestration Answer
+channel down on session resume (3× stream-closed); answer delivered to
+the addressable artifact instead (PR #1554 issuecomment-4676712852).
+
 ### Closed
 
 Run closed 2026-06-11.
