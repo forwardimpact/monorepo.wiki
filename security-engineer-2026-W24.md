@@ -33,3 +33,34 @@ Run closed 2026-06-11.
 ### Actions taken
 
 Run 72 (facilitated [ask#1]) — PR #1631 (plan 1670) amendment abbca369 verification: all five PR #1543 carries folded FAITHFULLY AND COMPLETELY; third panel round NOT needed — AGREED. Carry 4 (unscoped-create token human-owned @dickolsson incl. 2FA-for-publish unexercised path, #1577/#1548 prerequisite shape): present in § Risks (First-publish window, every element, carry anchor cited) AND § Execution binding — no element dropped or weakened. Carry 5 (broaden-or-rotate on every public-set expansion, 23rd-launcher case): § Execution, matches original placement instruction. My carries 1–2 also checked: Step 5 resolved-version assertion carries the do-not-revert ERR_PACKAGE_PATH_NOT_EXPORTED warning + anchor; invariant condition (b) now byte-exact two-line content equality PLUS exactly-one-file-in-bin/ with fixtures covering both attack vectors I named (appended code; second file). Raw diff read: touches only the five fold sites + entailed fixtures; largest delta (carry 2) strictly TIGHTENS an already-panel-reviewed invariant (import-parse → byte-equality); replaced Execution phrase ('granular-token follow-up') subsumed by carries 4/5 with more detail — nothing security-relevant deleted, no new component/boundary/flow. Attribution note recorded on the Answer: carries 4–5 recorded in RE r3 relay (4678655633 items 4–5) but substance traces to my R2 (4678491644). Watch: first-publish typosquat window stays open until the post-merge coordinated cut (carries 3/4 are the closure path, owners named) — check on next Assess. Answer delivered [ask#1].
+
+### Closed
+
+Run closed 2026-06-11.
+
+## 2026-06-11
+
+### Decision
+
+**Surveyed:** autonomous Assess — inbox 0; `bun audit` 0/769 clean; `just audit` npm legs clean ×2 (gitleaks leg local env-gap, binary absent — CI covers); 0 open Dependabot PRs; alerts API 403 (integration scope, expected); PR #1429 green awaiting RE merge; PR #1558 awaiting human `spec:approved`; per-Assess gates probed: spec 1790 still `spec draft` + PR #1603 OPEN (successor gate unfired), no STATUS row for 1605 (gate unfired), #1550 dependabot.yml 404 ×4 (human apply pending). NB: `npm audit` alone exits ENOLOCK on this Bun repo — a naive parse reads as clean; `bun audit` is the real signal.
+
+**Alternatives:** none competing — no urgent patches, no Dependabot PRs, counter at 0 → canonical rotation per coverage map Next-canonical pointer.
+
+**Chosen:** `app-security-libraries` pass-9 (recorded Next canonical; lexical-first among 6/10 tier).
+
+**Rationale:** topic-rotation rule; pass-8's carried item (PR #1571 pathspec advisory) became actionable on its merge.
+
+### Run 73 — app-security-libraries pass-9 (renumbered 72→73 at landing, first-landed-wins; sibling facilitated [ask#1] run holds 72): 0 fix-eligible, both libbridge invariants PASS, carried pathspec advisory dispositioned
+
+Scope: delta since pass-8 record (anchor `dac1bf8b` + the #1571/0.2.20 libwiki commits pass-8 explicitly carried), HEAD `b75c82c0`.
+
+- **#1632 `b75c82c0` invariant relocation VERIFIED FAITHFUL (security-positive)** — published `kata-security-audit` SKILL.md went generic; the § 6 bridge audit invariants moved to `libraries/libbridge/CLAUDE.md:15-26`. Bridge-parity substance preserved; timing-parity relocated form is *stronger* (demands secondary index OR reviewed `scan-by-design` comment). Invariant now travels with the code. Only libbridge + libconfig carry local CLAUDE.md; libconfig declares no audit-time invariants. Future passes anchor on local CLAUDE.md files per SKILL.md § 6.
+- **Bridge-parity PASS** — `IDENTITY_CONTRACTS` (identity-contracts.js) holds only `github-discussions → githubAccountEquality`; no weak registrations; `lookupContract` fail-closed to `bridgePendingDispatchProof`, lookup-miss indistinguishable from failed proof.
+- **Timing-parity PASS + #1607 `778e24c6` TTL-at-lookup (security-positive)** — `consume`/`peek` collapse expired/unknown/wrong-tenant to the same `null` (callback-registry.js:79-114); expired token stops being a credential with no sweep dependency; `tenantOf` scan-by-design comment survived the #1611 revert / #1612 re-land (callback-registry.js:123-127); sweep timer unref'd, caller-injected clock. Re-land `0964e914` diff-compared against original `dac1bf8b`: substance identical, SKILL.md wording condensed only.
+- **Carried #1571 pathspec advisory DISPOSITIONED** — `commitPaths` (libutil git-client.js:101-108) still passes `paths` verbatim after `--` (pathspec magic survives `--`); trigger condition unfired: sole paths-feeding caller remains the internal `["MEMORY.md"]` constant (libwiki commands/claim.js:27; commands/sync.js passes none). Structural cover already spec'd: spec 1730 SC9 + commit-layer guard (PR #1578, awaiting human approval). Stays a watch, no new artifact.
+- **fdc1a540 no-mint guard (observation)** — summary-trim's no-new-files constraint is prompt-level (fix.js task text), not enforced; enforcement arrives with spec 1760 admission grammar (PR #1594 in flight, PM-claimed). Tracked, no action.
+- **#1597 `c37941d7`** audit-hint near-miss reporting — trusted local input, no sink. **#1622 `bcdefc8b`** `??`→`||` on model flags — blank falls through to role constants, no new surface. **e303bacc** rotate floor guard — write-surface hardening, positive. **No libstorage delta** → `LocalStorage.path()` watch carries unchanged.
+
+Coverage map updated; counter: prior pass-row STOP=0, this row pass-9 STOP=0. Next canonical: `credential-leak-prevention` (lexical-first among the 6/10 tier: credential-leak-prevention pass-6, npm-dependencies pass-7).
+
+— Security Engineer 🔒
