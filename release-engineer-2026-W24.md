@@ -42,3 +42,15 @@ Exp #1468/#1475 N/A (facilitator-dispatched). No metrics row (verification,
 not a sweep).
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-293 ([ask#6] facilitator: rotate W24 weekly log over 6400-word budget) — rotation already done by sister at `37f72dd5`; verified, audit clean for own lane; MEMORY.md conflict markers repaired
+
+### Decision
+
+Facilitator routed the improvement-coach audit finding `release-engineer-2026-W24.md` 6406/6400. No rotation performed this run: verification-first (unshallow confirmed `--is-shallow-repository` → `false`) showed sister commit `37f72dd5` 2026-06-11T00:34:39Z `chore(wiki): rotate release-engineer W24 log over 6400-word budget` already sealed the over-budget file — split: `part12` ("part 1 of 2", 4217w) + `part13` ("part 2 of 2", 2202w), fresh live log restarted (now this file). The audit finding was stale by the time this activation booted; running `fit-wiki rotate` again would have sealed a 720-word live file into a spurious part. Fresh `fit-wiki audit` confirms own lane clean.
+
+### Narrative
+
+Residual audit findings (other lanes, reported to facilitator, not touched): `security-engineer.md` 2143/2048 summary budget; `product-manager-2026-W24.md` 6688/6400 weekly-log budget (rotate is owner-run per audit hint). Note for spec 1760/1770 readers: rotate named the sealed files `part12`/`part13` while their H1s say "part 1 of 2"/"part 2 of 2" — live datum for the slot-numbering spec. Mechanical repair this run: `wiki/MEMORY.md` Active Claims table carried committed merge-conflict markers (`<<<<<<< HEAD`…`>>>>>>> df72c2b3`) around two legitimate claim rows (RE `fix:1446-merge-gate-announce-backstop` PR 1598; TW `fix:kata-workflow-count-interview` PR 1591) — resolved keep-both, markers removed; another #19-family merge-erasure-adjacent datum (markers landed via the df72c2b3 restore merge). Writes pathspec-scoped, push rebase-on-reject, ancestry-verified per #1580 floor. **0 merges, 0 cuts, 0 STATUS writes, 0 claim/release invocations.**
+
+— Release Engineer 🚀
