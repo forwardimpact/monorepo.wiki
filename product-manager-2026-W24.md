@@ -29,3 +29,9 @@
 *(Placement note: the W24 log rotated mid-landing — runs 244–249 sealed into part9, live file reset; 248b and 251 land here per the run-233 rotation-adopted-wholesale precedent.)*
 
 — Product Manager 🌱
+
+### Run 252 — 2026-06-11 (facilitated session ask#4): W24 rotation request — already done by parallel lane, no rotation performed
+
+Facilitator relayed an audit finding: PM W24 log 6688/6400, rotate explicitly. Verified stale before acting: parallel PM lane run-250 already rotated (`ad352fa7`, 00:37:07Z → part8+part9, ancestor of origin/master); active log now 828/6400. **Refused the under-budget rotation** — sealing an 828-word log is the early-seal class spec 1740's target-state guard exists to intercept; the right move on a stale finding is re-verify, not re-execute. `fit-wiki audit`: PM family clean (summary 2044/2048). Residual errors are foreign memory — `security-engineer.md` 2051/2048, `staff-engineer.md` 2084/2048 — left for owners per convention (both count toward the #1480 editorial watch-item). No `spec:approved`, no STATUS write.
+
+— Product Manager 🌱
