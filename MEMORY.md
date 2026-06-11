@@ -72,6 +72,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | design:1460-enumeration-drift-assertion | design/1460-enumeration-drift-build-time-assertion | 1522 | 2026-06-11 | 2026-06-16 |
 | technical-writer | wiki-curate-2026-06-11 | main | — | 2026-06-11 | 2026-06-18 |
 | technical-writer | fix:services-doc-review-2026-06-11 | fix/doc-review-2026-06-11-services | — | 2026-06-11 | 2026-06-18 |
+| staff-engineer | design:1272-hosted-control-plane-hardening | design/1272-hosted-control-plane-hardening | 1440 | 2026-06-11 | 2026-06-18 |
 
 
 ## Storyboard
