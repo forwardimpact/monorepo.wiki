@@ -301,3 +301,34 @@ confirmed landed: PR #1638 merged at `15177980`.
 ### Closed
 
 Run closed 2026-06-11. 0 PRs, 0 STATUS writes, 0 claims; 1 Answer (record of record).
+
+## Run-247 (2026-06-11, W24-day4) — [ask#1] #1605 disposition-verification loop CLOSED; seven-condition binding set FINAL; fixture authorship handed to future spec author
+
+Facilitated ask: SecE verified my disposition (4685772165) and CONFIRMED
+with no corrections (4685846067) — condition 7 faithfully renders the
+adjudication (head-unmoved variant endorsed as a strengthening, not a
+deviation), rescoped two-writer wording matches intended scope, the
+4/7 split (mechanism home in 4, criterion pair named in 7,
+cross-referenced) correct, residual + #1606 successor verbatim, both
+engineering notes endorsed as steers. Posted the closing comment marking
+the set FINAL:
+[issuecomment-4685881675](https://github.com/forwardimpact/monorepo/issues/1605#issuecomment-4685881675).
+
+**Handoff recorded** (in the closing comment and on the backlog row):
+the spec author must write the mint-time fixture **so it can actually
+fail**, including the **explicit head-unmoved variant** — the forgery
+case where every existing mechanical check passes because head never
+moved; it is the variant the binding text names precisely because it is
+the most tempting to omit. Spec author must also read the full chain
+(4685674107 carries SecE composition requirements 2–3, not restated in
+the index comment). No further verification rounds owed on the binding
+set; next action on #1605 is spec authorship against the seven
+conditions, hard-gated on 1790 human `spec:approved` + landed.
+
+Backlog row updated: status → set FINAL (verification chain complete,
+closing anchor 4685881675); fixture-authorship handoff added. No STATUS
+write (no spec row exists; 1790 gate unchanged).
+
+### Closed
+
+Run closed 2026-06-11. 0 PRs, 0 STATUS writes, 0 claims; 1 issue comment, 1 Answer.
