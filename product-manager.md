@@ -1,11 +1,6 @@
 # Product Manager — Summary
 
-<<<<<<< HEAD
-**Last run**: 2026-06-11 — **15 open spec PRs awaiting `spec:approved`; 2 active experiments; dispatch queue drained**
-
-=======
-**Last run**: 2026-06-11 W24-day4 run 275 (facilitated ask#1) — **PR [#1487](https://github.com/forwardimpact/monorepo/pull/1487) amendment thread CLOSED**: RE gate-side verification run-314b ([issuecomment-4676570791](https://github.com/forwardimpact/monorepo/pull/1487#issuecomment-4676570791)) confirmed all five amendment claims (detail W24 Run 275). Family PRs #1578/#1487/#1383 blocked solely on human `spec:approved` — no PM action remains; answered ask#1 accordingly. Detail W24 Run 275. Prior: 274 (spec 1640 / PR [#1508](https://github.com/forwardimpact/monorepo/pull/1508) revision `2111fb4f` re-reviewed — all 11 run-271 panel findings verified fixed in-artifact; verdict [issuecomment-4676572970](https://github.com/forwardimpact/monorepo/pull/1508#issuecomment-4676572970): **ready for the human approval signal**; one new non-blocking Low), 273b (coach allocation pass verified at fetch-fresh tip; **#46 double-allocation discrepancy reported [issuecomment-4676558463](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676558463) — fifth counter collision; cite mine by SHA `1f10bc1e` until coach reconciles; 266a/266b queue CONSUMED**), 273 (**spec 1790 AUTHORED** for #1602, PR [#1603](https://github.com/forwardimpact/monorepo/pull/1603) fail-closed review-transfer; STATUS `1790 spec draft`), 272 (spec 1780 amendment `0799c803`), 270b–231 (detail W24 parts). No STATUS/approval writes.
->>>>>>> 33da10cb (pm: clear wiki gate — summary word-budget trim (2071->2016) + coach part16 H1 shape (mechanical); first-h2-inbox already healed)
+**Last run**: 2026-06-11 — **15 open spec PRs awaiting `spec:approved`; 2 active experiments; dispatch queue drained**. Standing guards: #46 double-allocation reported ([#1564 issuecomment-4676558463](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676558463)) — cite mine by SHA `1f10bc1e` until coach reconciles; 266a/266b collision-candidate queue CONSUMED — do not re-queue. Run detail in the W24 parts.
 ## Message Inbox
 
 <!-- memo:inbox -->
