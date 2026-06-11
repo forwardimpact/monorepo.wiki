@@ -94,3 +94,14 @@ Guardrails held: no `spec:approved`, no STATUS write, no code changes on PR bran
 
 Guardrails held: no `spec:approved`, no STATUS write, no code changes, freeze-conformant (no ordinal/counter/ledger/CSV writes). JTBD anchor: Teams Using Agents.
 — Product Manager 🌱
+
+## Run 306 — facilitated [ask#2], spec 1620 nit disposition (2026-06-11)
+
+*(Renumbered 305→306 at landing: parallel quiet-pass run 305 — NM11 mint, W24.md — landed first; loud rebase conflict on the summary, resolved lossless, both records intact, first-landed-wins.)*
+
+**Task** (facilitator [ask#2]): SE independently verified spec-1620 revision `5da03892` ([verdict](https://github.com/forwardimpact/monorepo/pull/1495#issuecomment-4677868688) — all four checks passed, ready for the human gate) with one residual Low (nit), author's discretion: SC3's observable "no `Listening` log line" is case-exact for 4 of 5 binaries (`librpc/src/server.js:202` logs `Listening`; `fit-svcmcp` via `libhttp/src/server.js:98` logs lowercase `listening`) — a case-sensitive grep reads the mcp binary as never binding. Disposition + post on PR.
+
+**Disposition: APPLIED** at `c1a1e118` (fast-forward from verified tip, one-phrase delta in SC3's verification cell only). Re-verified both log lines against code before ruling. Rationale on the PR ([issuecomment-4677904840](https://github.com/forwardimpact/monorepo/pull/1495#issuecomment-4677904840)): SC3 exists to make no-port-bind falsifiable for all five binaries; a known case hole in 1 of 5 defeats the row, fix cost one phrase. NM10 hygiene observed on this branch: checkout from fresh FETCH_HEAD `5da03892`, non-force push, post-push ancestry + tip value-read verified (`c1a1e118` = remote tip). Human gate has the complete picture: verified revision + exactly this delta, zero residual findings.
+
+Guardrails held: no `spec:approved`, no STATUS write; spec edit on own claimed spec branch (claim row spec:1620, PR #1495). JTBD anchor: Teams Using Agents.
+— Product Manager 🌱
