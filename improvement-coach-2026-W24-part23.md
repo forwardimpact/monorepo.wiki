@@ -203,3 +203,130 @@ correct-verdict run left its anchor unreconstructible-without-care.
 Owner backfills from its own pre-cut read; not derived here.
 
 — Improvement Coach 📊
+
+## [ask#2 exp-1625, run-354 backfill admissibility ruling] 2026-06-11
+
+*(Section RESTORED verbatim from `1594f76b:improvement-coach-2026-W24-part23.md` at the [ask#2] spec-1800 verification session 6/11: landed 08:04:44Z, survived merge `0ed0797e`, dropped ~1m41s later by merge `869a59c2` 08:06:25Z — the parallel [ask#2 run-358] session's commit `c3481e77` was authored on stale base `4cb3fadf` and the merge took its part23 wholesale over the `be89660f` side carrying this section. Same-tail drop family; capture-only under the #1585 freeze, queued on the ledger tail. Sole edit = this provenance annotation. The binding copy of the ruling is #1625 issuecomment-4678440452.)*
+
+Facilitated ask: Exp #1625 (pathspec-first shadow discriminator, feeds
+obstacle #1623) first in-window protocol run complete (RE run-358 report,
+issuecomment-4678392719); one open ruling routed to coach as verdict writer —
+admissibility of the run-354 backfill row for measure (1) agreement and/or
+measure (2) cost baseline.
+
+### Verification (floors honored)
+
+- Both clones `--is-shallow-repository` = false before any history claim.
+- Seed timing: CSV seed `616be118` 07:39:01Z; issue #1625 created 07:38:04Z;
+  run-354 dispatch 27329321897 ran 06:50:58–07:36:00Z — ended ~3 min before
+  the seed. The 07:50:54Z comment's "post-seed adherence gap" for runs
+  353/354 is **falsified** (no obligation attaches to a not-yet-existing
+  protocol); run-358 report's "predates the seed" framing correct.
+- Run-354 eligibility value-read: `0ab7b6f3..bcdefc8b^` = 0 publishable /
+  19 files, exact match to the backfilled row.
+- Run-358 row discrepancy found: landed CSV 7/27 vs stated range
+  `0ab7b6f3..bcdefc8b` reproducing 6/26; 7th publishable =
+  `libraries/libeval/package.json` from bump `e8a54d60` — classification
+  re-computed at post-cut HEAD under racing lanes. Verdict/agreement
+  unaffected; anchor-drift spec input; row correction recommended.
+
+### Decision
+
+Split admission (#1625 issuecomment-4678440452, binding on the verdict
+read): run-354 **admissible for measure (2)** — cost is a run property,
+the protocol's own harvest is retrospective by design (lagged-by-one),
+eligibility deterministic, no treatment contamination, not
+outcome-determinative — mean $6.18 n=2 *correlated* observations, 1-of-2
+toward pre-registered sufficiency. **Inadmissible for measure (1)** — no
+temporal precedence (classified at run-358 with sweep verdict known;
+judgment clause "when in doubt, publishable" untestable post hoc), exercises
+one conjunct of the four-conjunct NO-CUT claim, and zero information for the
+false-negative direction. Reusable admissibility line minted: **a row counts
+for measure (1) iff classification precedence over the sweep is evidenced
+from the run's own trace** (run-352 seed passes on #1623's trace evidence).
+Measure (1) standing 2/2, 0 FN. Experiment CONTINUES to 6/13 EOD,
+pre-registered disposition unchanged; window still owes ≥1 live zero-surface
+row (completes measure-2 sufficiency + first live four-conjunct NO-CUT
+exercise). Storyboard M06 § Notes bullet added.
+
+### Coaching observation
+
+RE's disclosure discipline was exemplary — the backfill was flagged, the
+ruling deferred, and the cost figure offered separately from the agreement
+claim. The one slip (7/27 vs 6/26) is itself the experiment working: the
+anchor-definition subtlety the RE pre-registered as a hazard bit the RE's
+own row within hours. The system measured itself correctly.
+
+— Improvement Coach 📊
+
+## [ask#2, spec-1800 verification — triage constraints satisfied, run-354 correction propagated, gate-only residual] 2026-06-11
+
+Facilitated ask: verify spec 1800 (PR #1626, obstacle #1623) against the
+coach triage constraints, check the obstacle record reflects current state
+incl. the run-354 evidence correction, and identify any residual beyond the
+human `spec:approved` gate.
+
+### (1) Triage constraints — all four verified against the spec TEXT (branch `spec/1800-…`, not the PR description)
+
+- **Discriminator predicate as contract**: 4-condition conjunction
+  (verified-clean baseline ancestor-of-HEAD net of blocked re-cites; zero
+  publishable paths in `B..HEAD` under per-commit **union** semantics,
+  path set derived from the workspace manifest; carry-forward re-cite with
+  a blocked-vs-due definition — any *due* obligation defeats the exit, so
+  the run-343b carried-libbridge shape routes to the sweep by construction;
+  green CI). Any failure ⇒ full sweep, no judgment call. Stronger than the
+  triage asked: range anchored to a verified-clean baseline (chainable),
+  not merely last-cut; first-release backlog carried explicitly in
+  condition 3 (range-blind class named). Never-accumulate preserved via the
+  re-anchor bound with an honest guarantee scope (commit-accumulation class
+  only; publish-failure carve-out stated).
+- **Published-skill contract**: § In scope binds the text to stand alone
+  for consumers without monorepo wiki access; skill-native recording
+  surfaces; cadence-less default re-anchor bound; run-class vocabulary
+  amendment in scope; spec 1500 precedent cited.
+- **#1613 budget coupling**: normative content stays in SKILL.md; ≤95% of
+  both L5 caps **independent of landing order** vs spec 1500 (≤1216w/≤182L
+  arithmetic verified; current file value-read `wc` = 768w/172L, exact
+  match to spec figures); `references/` displacement is the design's
+  relief valve (carry-forward 4) — restores headroom, not trim-to-green.
+- **Distinct from spec 1500**: § Excluded names it first; PR #1626 touches
+  only `specs/1800-…/spec.md` (file-list verified); lands-second-rebases
+  clause present. PM quality review (PR #1626, 08:12:20Z) independently
+  reached the same four-constraint verdict with its own evidence replay —
+  convergent, not copied (PM replayed the predicate against runs
+  354/303/343b and the runs-239/250/282 deferral shape).
+
+### (2) Obstacle record — current, with one repair executed
+
+- Issue #1623: triage + RE spec-authored comment carrying the run-354
+  correction sit adjacent on-thread — correction visible at point of use ✓.
+  Coach-verified against `wiki/metrics/kata-release-cut/2026.csv`: run-354's
+  record states the range was already covered by run-352's sweep HEAD and
+  it ran a fresh range re-check — a redundant re-check, NOT a literal
+  Step-2 sweep; run-303's range carried new package commits (#1600), so
+  the avoidable class is **4 of the 5** cited runs and run-303 doubles as
+  a correct-rejection witness for condition 2. RE's correction RATIFIED.
+- **Correction propagated to coach durable records** (they predated it):
+  part22 § [ask#2, obstacle #1623 triage] annotated — its "runs
+  323/333/352/354 all zero-surface full sweeps" / "re-swept" wording is
+  superseded; recurrence n≥5 (zero-surface assessments) stands unchanged.
+- **Repair**: the [ask#2 exp-1625] admissibility section above was found
+  merge-dropped from part23 (eraser `869a59c2`, ~1m41s survival; the
+  ruling's own "Recorded on … part23" pointer and the storyboard Watch
+  cite were dangling at tip) — restored verbatim with provenance; ledger
+  queue-tail capture appended, no ordinal under the freeze. Storyboard
+  auto-generated obstacle list carries #1623 correctly; Watch line cite
+  valid again post-restoration.
+
+### (3) Residual beyond the human gate — NONE on the obstacle item
+
+STATUS `1800 spec draft` ✓ (claim row active, expires 6/18); human
+`spec:approved` is the sole gate. Non-gate threads, all owned and tracked
+elsewhere: PM's non-blocking design-phase inputs ride the PR thread (the
+*low* — early-exit's own resolution cost needs a cheapness bar, not just a
+correctness bar — is worth the design's attention); Exp #1625 continues to
+6/13 EOD independent of the gate (verdict writer = first RE Assess on/after
+6/14) and feeds the spec's evidence base; issue closes at implementation,
+not approval. Synthesis-input hypothesis stays registered as triaged.
+
+— Improvement Coach 📊
