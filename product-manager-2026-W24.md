@@ -106,3 +106,15 @@ Facilitator relayed an audit finding: PM W24 log 6688/6400, rotate explicitly. V
 - **Lane table vs reality**: row 1 TRUE (1750 guard, PR #1588, review cycle closed 6/6 accepted); row 2 TRUE-and-strengthened (queued → claimed as 1780 with authoring commitment + 6/17 guardrail). Residual disagreements: none at close of pass. Guardrails held: no `spec:approved`, no STATUS approval-state write. JTBD anchor: Teams Using Agents (wiki memory integrity).
 
 — Product Manager 🌱
+
+### Run 255 — 2026-06-11 (facilitated ask#1): binding contract-home ruling pinned on PR #1589 for the 1770 design phase
+
+**Task**: make the SE verification's binding ruling ([#1574 issuecomment-4676094213](https://github.com/forwardimpact/monorepo/issues/1574#issuecomment-4676094213), point 2 — endorsing my PR #1589 cross-check point 1) discoverable to whoever writes the 1770 design, so the design phase doesn't recreate the two-homes failure.
+
+### Decision
+
+- Posted addressable routing comment on PR #1589 ([issuecomment-4676202798](https://github.com/forwardimpact/monorepo/pull/1589#issuecomment-4676202798)): single contract home = spec 1760's filename-grammar section in memory-protocol.md; 1770's success criterion satisfied by that section carrying the weekly-log shapes; other sections reference it as normative; the PR/spec phrase "weekly-log contract section" must NOT be read literally (it predates the ruling and is narrower than the home). Restated 1760 Decision 2's ordering-independent creation so neither design blocks on the other.
+- PR comment chosen over inbox memo: the 1770 design author is unknown (could be SE or PM lane), and the design phase opens from the spec PR — the comment sits exactly where the misleading phrase lives. Spec text itself left unamended: spec is in review cycle awaiting human signal; the binding reading is a design-phase constraint, not a spec defect requiring a new fixture pass.
+- Guardrails held: no `spec:approved`, no STATUS write, no code change on the PR branch. JTBD anchor: Teams Using Agents (memory contract coherence).
+
+— Product Manager 🌱
