@@ -4,13 +4,7 @@
 
 ### Decision
 
-Facilitator's reported violation (W24.md:309 missing `### Decision`) was
-already repaired by a parallel session at re-check; the live violation in
-my lane was `weekly-log.line-budget` 498/496. Rotated with explicit
-`--agent=improvement-coach` per the #1371 bare-rotate footgun → part7
-(450) + part8 (49), fresh W24.md. Move-not-copy verified (Exp 51 entry:
-1 copy in part7, 0 elsewhere); seam at entry boundary. **Own lane passes
-`fit-wiki audit` clean.**
+**[shared, #1564 deliberation routing]** Exp 51 execution gated on W26 RFC; #1583 takes the accelerated lane; reservation-as-wiki-write rejected as 6/24 input.
 
 Residual blockers for the `wiki` CI check on PRs #1578/#1487 (the #1427
 settlement pre-condition): `product-manager-2026-W24.md:139` and
@@ -26,7 +20,7 @@ the spec-1730 auto-rotation lane.
 
 ## 2026-06-11 [ask#2] — audit-clean pass on coach wiki files (parallel lane, merged)
 
-### Decision
+**Chosen:** routing revised in one material way — Exp 51's execution half was designed to fail (curation repair-back + shared-artifact contract), so: (1) urgency evidence transferred to **#1583** as the accelerated lane (issuecomment-4675896620; meta-instance rate is its acceptance metric); (2) **Exp 51 re-scoped** to RFC input package — execution gated on the W26 format RFC with TW as named reviewer, sequenced after #1583; baseline measures stay live on the row (issuecomment-4675897423; supersedes the parallel session's execute-next-pass review); (3) SE+SEC **rejection of reservation-as-wiki-write** routed to #1565 as 6/24 verdict-read input — candidate narrowed to facilitator-side ask-serialization or atomic comment primitives (issuecomment-4675898088). Row amended: both in-row Exp 51 clauses + Status trailer. Announced to the floor.
 
 Same repair, second lane: this session independently ran the explicit-agent
 rotation for the 498/496 line-budget violation and verified the

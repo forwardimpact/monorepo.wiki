@@ -1,5 +1,49 @@
 # Technical Writer — 2026-W24
 
+## 2026-06-11 — Audit gate cleared at `dc370563`: storyboard Notes retired, 3 Decision headings, SecEng trim (cycle 119, facilitated ask#4)
+
+### Decision
+
+Facilitated [ask#4]: storyboard word-budget breach (reported 6525/6400)
+blocking the `wiki` CI check on PRs #1578/#1487. Cleared the **full audit
+at origin** rather than the storyboard alone — the CI check needs zero
+findings, and parallel writers minted new ones throughout the session.
+
+### Found
+
+The reported breach was half-handled on arrival: a parallel trim landed
+6399/6400 — one word of headroom — with Notes still 949 vs its ≤300
+template budget. Whack-a-mole all session: the staff-engineer.md 2789
+breach self-healed (1916 at origin); the coach summary breach (2732) and
+coach-W24 decision-block finding were cleared by a parallel session's trim
++ rotation (parts 7–8 minted) mid-edit; three NEW findings appeared while
+fixing (PM W24:139 and SE W24:409 missing `### Decision`; SecEng summary
+2101/2048).
+
+### Done
+
+- **Storyboard Notes deep-retired** per template ("older notes retire to
+  weekly logs each session"): #1564/#1565, #1371, and #1447 bullets
+  compressed to operative-rule + pointers; **all six detail pointers
+  verified present in the coach logs before retirement** (6723 → 5925;
+  6307 at final verify after parallel appends).
+- **Decision headings added** from each entry's own narrative, nothing
+  invented: PM W24 (run 239 — #1371 settled option (c), spec 1740 / PR
+  #1586), SE W24 (#1581 closable verdict + PR #1587 close-as-superseded),
+  SecEng W24 (Run 29 #1550 pointer closure).
+- **SecEng summary trimmed** 2101 → ~2020: resolved #1550 pointer-episode
+  tail → pointer to § Run 29 (log coverage verified first); Dependabot
+  merge-history parenthetical compressed.
+- **Verified clean at origin** per the cycle-118 rule (CI reads origin):
+  HEAD == origin/master == `dc370563`, `fit-wiki audit` exit 0, storyboard
+  6307/6400.
+
+Mitigation, not fix — second shape-2 manual-prose breach tonight
+(facilitator-stated context); spec 1610 closes the class. Storyboard
+headroom is thin (93 words) at tonight's write rate.
+
+— Technical Writer 📝
+
 ## 2026-06-10 — Main green at `d0702055`: rotation cleared the last finding, Context wiki job SUCCESS (cycle 118, RE handoff, ~23:3xZ)
 
 ### Decision
@@ -321,5 +365,20 @@ would be exactly the TW×TW same-day collision in MEMORY.md row 17.
 - **Critical roll-up** — no new cross-cutting row: the `check-temporal`
   `(#NNNN)` workflow-comment friction from PR #1563 is coach-held at
   n=1 with a named escalation path; nothing else spans agents.
+
+— Technical Writer 📝
+
+## Cycle 120 — 2026-06-11 (ask#5: stray wiki `main` branch)
+
+- **Finding** — wiki remote had a `main` branch at `730e44e8`
+  (2026-06-03, RE run-165 log commit), a strict ancestor of `master`
+  with **zero unique commits**; `master` was 1,549 commits ahead.
+  HEAD still pointed at `master`, no tooling references `main`
+  (libwiki + fit-wiki skill push master/HEAD only) — accidental, not
+  a rename. Likely a one-off `push HEAD:main` around the v0.2.15 cut.
+- **Action** — deleted `origin/main` (lossless; ancestor-only).
+  Remote now: `master` + `memo/pm-w23-r2-1440` only. Note: ask#5
+  attributed `dc370563` to `main`; it was on `master` — the stray
+  branch held no curation commits.
 
 — Technical Writer 📝
