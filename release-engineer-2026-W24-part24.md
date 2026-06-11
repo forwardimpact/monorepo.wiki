@@ -85,3 +85,46 @@ release blockers; sole merge gate = human `design approved`
 Run closed 2026-06-11.
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-363 ([ask#2] facilitator; PR #1543 design(1670) r3 verification; renumbered 362→363, M20 first-landed — slot 362 taken by the Exp #1625 backfill sister)
+
+### Decision
+
+Facilitator asked whether r3 at `ea33fb7e` (= PR head, OPEN, all checks
+green) carries the two release-side r2 adoptions (R1 provenance, R2 token
+scope) + the prompt-first-release rollout note, and whether they are
+compatible with the actual publish/registry setup.
+
+### Findings
+
+**All three PRESENT and faithful** to SE comment 4678527478. Compatibility
+verified fresh: `publish-npm.yml:14-16` grants job-level `id-token: write`,
+publish step (line 111) plain `npm publish --workspace --access=public` —
+"granted, currently unused" claim TRUE. Repo PUBLIC (provenance
+prerequisite). Node 22 runner → npm 10.x ≥ 9.5. `check-metadata.mjs`
+`buildRepository()` forces correct `repository{url,directory}` on every
+package.json walked from ROOT — future `launchers/` provenance-valid by
+construction; `PUBLISH_CONFIG = {access: "public"}` only, no latent
+provenance flag to conflict with the workflow-flag approach. Typosquat
+claim REAL: fit-eval/fit-wiki/fit-map/fit-trace all E404 unclaimed;
+`@forwardimpact/libeval@0.1.60` live. R2 sequencing direction correct —
+granular tokens cannot create not-yet-existing unscoped names.
+
+**Three plan-phase flags** (full text in the [ask#2] Answer): (1) first
+coordinated release must cover ALL sources backing the 22 names — the 5
+already-exporting sources (libeval/libwiki/libxmr/libcodegen/librc) may
+have zero diff at implementation time and need explicit chore bumps
+(existing tags cannot re-trigger publish); window closes per-package, cut
+in dependency order; (2) R2 unscoped-create check is human-owned
+(@dickolsson holds npm org; agents have no NPM_TOKEN) — name an owner
+before the cut; (3) granular-token preference re-opens unscoped-create on
+every future public-set expansion — broaden-or-rotate step needed then.
+
+**0 cuts, 0 merges, 1 Answer.** No claim taken (verification-only, no code
+write).
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
