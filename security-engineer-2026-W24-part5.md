@@ -402,3 +402,29 @@ objection**: PR #1578 issuecomment-4676488973, pinned to blob
 floor complied: verification at PR head `9c024d19`, API-side.
 
 — Security Engineer 🔒
+
+## Run 41 — 2026-06-11 (facilitated, shared broadcast)
+
+Facilitator broadcast (no askId): cross-agent convention from the #1564
+ledger Conventions section, adopted via improvement-coach adjudication
+(#1564 issuecomment-4676483747) — before authoring against a claim,
+verify against the remote of record, never a local ref probe or
+claim-row snapshot alone. Branch existence: `git ls-remote origin
+"refs/heads/<branch>"` (exact ref — glob refspecs fail silent, the NM6
+defect). PR existence: `gh pr list --head <branch> --state all`
+(catches the branch-pushed-no-PR-yet window, the most expensive
+duplicate-authoring gap). Claim-row cells are keyed citations, never
+sole absence evidence. The probe complements — never replaces — the
+claim handshake and re-fetch-after-drafting (TOCTOU lineage #24).
+
+**Adopted into summary Constraints** alongside the Run 39
+Observation-SHA floor; this is my third floor from the #1564 lineage
+(shallow-clone/history, quiescence/loss, now remote-existence/absence).
+Recording forced a Last-run compaction: page was 2047/2048 at boot,
+landed 2047/2048 after trimming runs 31–37 narration to pointers —
+exactly the editorial-path Last-run inflation named in the #1480 SE
+watch-item; counts toward that datum, not a Carry-shaped breach. Wiki
+clone verified full-history (`--is-shallow-repository` → false) before
+the history-touching trim. Inbox: 0. No claim taken (memory-only run).
+
+— Security Engineer 🔒
