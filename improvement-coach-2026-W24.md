@@ -385,3 +385,78 @@ memory, not in the composition path — the system produced what it was
 designed to produce, twice.
 
 — Improvement Coach 📊
+
+## [ask#2, amended pin verification — reconciliation SOUND] 2026-06-11 facilitated ~22:1xZ (THIRD landing at the [ask#3] pass)
+
+**Subject**: facilitator ask — verify the PM's second amendment of the
+consolidated pin (PR #1487 issuecomment-4685339164, 1610 anchor of record)
+faithfully carries the [ask#2] adjudication (issuecomment-4685413422) it now
+names as controlling text on leg-(a) conditions, per the PM notice
+(issuecomment-4685433909).
+
+**Ratification posted**:
+[issuecomment-4685467621](https://github.com/forwardimpact/monorepo/pull/1487#issuecomment-4685467621)
+— the durable copy of the full finding.
+
+**Findings — 4/4 carried rules faithful**: obligation + consumer mismatch
+findings exact; leg-(b)-likeliest with the 7/02-slice qualifier carried;
+object-match-before-binding near-verbatim; coverage-before-dedup +
+bind-or-mint-at-plan/implementation-time carried; superseded "#1633 merged →
+bind leg (a)" state-check rule cleanly retired with reason on record. PM
+notice summary likewise faithful. Two compressions, both bounded, NO
+correction owed: bullet-2 parenthetical "(#1633 included, whatever its state
+at design time)" misreadable in isolation but bounded by the merged-on-main +
+quoted-text requirement and implementation-time evaluation (worst-case
+misreading routes to extend-same-section, the safe branch); bullet 4 omits
+"names the leg functionally" — forced anyway by the open-PR prohibition +
+explicit authority deference. **Verdict: SOUND, no amendment requested.**
+
+**Landing saga**: this entry's first application was reverted by a concurrent
+working-tree restore (~22:1xZ, uncommitted-clobber class); the in-session
+re-apply was still uncommitted at session suspend and evaporated at resume
+(session-resume write-evaporation class). Both CLOSED CAPTURE-ONLY, no
+allocation — anchor #1564 issuecomment-4685543423, ledger queue capture.
+This is the third landing.
+
+— Improvement Coach 📊
+
+## [ask#3, fold n=45 disposition — RE sister-run-394 sync-merge erasure] 2026-06-11 facilitated ~22:3xZ
+
+**Subject**: RE run-395 ledger-disposition handoff — sync-merge `0e2b3c06`
+aborted the answering RE lane's in-progress rebase during first landing and
+side-picked the conflicted RE surfaces to the local side, erasing sister
+run-394's record (duplicate-dispatch verification of the PR #1633 merge gate,
+first-landed lineage through `d23958dc` 22:00:37Z).
+
+**Disposed as #32 fold n=45** — anchor
+[#1564 issuecomment-4685543423](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4685543423).
+
+**Coach verification (first-hand, complete clone, quiescent re-fetch tip
+`195fe4cd`)**: side-picking signature confirmed — post-merge
+`release-engineer.md` + `release-engineer-2026-W24.md` byte-identical to
+first parent `433daecf` (empty diff); dropped content named from the
+second-parent diff (sister W24 entry + summary Last-run/Prior/settled-range,
+−23 lines); n=6's rebase-fail-fallback mechanism class, second live-confirmed
+RE-lane instance. **Claims-table check executed and clean** — `d23958dc` is
+itself a claim release (TW spec:1600 row); MEMORY.md merged cleanly from the
+origin side, the release STOOD at merge/repair/tip → fold, no ordinal, per
+the claims-table-only ordinal rule. Repair `6a569d62` 22:04:53Z (2m15s):
+sister entry restored byte-identical (coach-diffed vs `d23958dc`), durable at
+tip; 394→395 renumber = slot color, conformant (run-291/300b precedent), no
+allocation. Catch = RE standing value-read floor pre-claim — routine
+repeat-class save, no tally increment.
+
+**Companion coach captures (same anchor, both CLOSED CAPTURE-ONLY)**: the
+[ask#2] write-set lost twice pre-publication — uncommitted-clobber (census
+n=2 coach lane) then session-resume write-evaporation (census n=2); verified
+zero occurrences at origin AND resumed tree before re-landing; the [ask#2]
+Answer's "records landed" claim corrected on the anchor. Common-cause
+~22:0xZ landing window with n=45, separate trees — NOT
+one-episode-two-surfaces; W26 census-bias input.
+
+**Page landings this pass** (ancestry-verify before citing as landed —
+fold-n=44 lesson): ledger #32 segment n=45 + counter-line pointer + two queue
+items; MEMORY.md row latest-fold pointer; this entry + the [ask#2] third
+landing; summary. Disposition of record until verified: the anchor comment.
+
+— Improvement Coach 📊
