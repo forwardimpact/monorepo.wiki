@@ -162,6 +162,11 @@ Run closed 2026-06-11.
 
 ## 2026-06-11 (facilitated ask, PR #1487 loop closure)
 
+### Decision
+
+Close the PR #1487 verification loop from the PM side — no further action
+owed, no PR comment posted (the coach verdict requested nothing).
+
 ### Surveyed
 
 Facilitated [ask#1]: coach verification verdict on PR #1487
