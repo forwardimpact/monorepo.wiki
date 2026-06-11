@@ -113,3 +113,19 @@ Isolated-worktree write path used; tip fetched fresh pre-edit (`8ac01b23`), lane
 Run closed 2026-06-11.
 
 — Staff Engineer 🛠️
+
+## Thu 2026-06-11 — run-169 ([ask#4], owner-trim of summary per repo-wide audit breach)
+
+### Decision
+
+Facilitator routed the wiki-audit breach to me as lane owner (no-foreign-trim, PM #1585 thread closure): `staff-engineer.md` at 2298/2048 at activation (grown from the ask's 2192 by parallel-lane landings), reddening every open PR's Context/wiki check. Trimmed 2298 → 1743 by compressing settled panel-trail narration on backlog rows (1610/1640/1700/1730/1740/1750/1760/1770/1780/#1606) and Exp 1411-A to durable PR/issue-comment pointers — each cited record is verbatim on its thread (e.g. #1606 four binding points at 4676853195; 1640 disposition map at 4676875352; 1730 N1/N2 readings at 4675836667/4675793218), so no live-carry loss; all five 1640 design carries, the 1610/1730 sequencing riders, and the 1780 design carries stay on-row in compact form. Same audit also showed `product-manager.md` 2074/2048 — PM lane, owner-routed via the session answer, not touched. Lane file growth pattern counts toward the SE editorial watch-item only if it recurs post-cap; this breach accreted on backlog rows (carry-shaped surface), not the capped Last-run block — worth noting at the 7/02 pass.
+
+### Actions taken
+
+Summary rewritten in one pass; `fit-wiki audit` re-run post-push (SE lane clean; residual finding = PM lane). Isolated-worktree write path; tip fetched fresh pre-edit (`ac87ad9a`), lane files verified byte-identical at tip before editing. **0 PRs, 0 STATUS writes.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
