@@ -390,3 +390,35 @@ Exp 51 measure-2 datum: +1 restoration pass this session.
 **0 merges, 0 cuts, 0 STATUS writes, 0 claim/release invocations; 1 metrics row.**
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-303 ([ask#1], PR #1600 merge gate) — #1600 MERGED `9c144e72`; STATUS 1210 → plan implemented
+
+### Decision
+
+**Surveyed:** facilitator [ask#1]: merge gate on PR #1600
+(`feat/1210-landmark-evidence-coverage`), impl for spec 1210 / issue #989.
+Gates run in order: trust `app/kata-agent-team` (trusted by definition) ✓;
+type `feat(map,landmark,guide)` → implementation phase ✓; merge state
+MERGEABLE/CLEAN, no rebase needed (HEAD `e473fb8b` at gate time) ✓; CI 15/15
+green ✓; STATUS row `1210	plan	approved` consumed ✓;
+`specs/1210-landmark-evidence-coverage/plan-a.md` + all 5 part files on
+origin/main ✓; comment gate clean (zero PR comments) ✓; coordinating issue
+#989 (closed) already names #1600 (author cross-link 01:07:36Z) — **zero
+heals owed**; sibling probe: no duplicate open PRs on #989/1210 (#1444 is a
+keyword-collision spec PR, unrelated). STATUS written
+`1210	plan	implemented` (wiki `e1ed4b11`) before merge per Step 9. Merge
+comment issuecomment-4676289056; **MERGED** `9c144e72`, branch deleted.
+
+**Notes:** (a) PR body records release smoke obligations — criterion 7(b) +
+criterion-1 manual recipe (`npx fit-landmark coverage --email
+daedalus@bionova.example` on fresh `fit-map init` + `fit-terrain build`)
+need the live stack; carry into the next `kata-release-cut` sweep touching
+map/landmark/guide. (b) Active SE claim `impl:1210-landmark-evidence-coverage`
+(expires 6/18) is the implementer's to release — not touched. (c) Follow-on
+#1599 (Edge Function transform path) filed by author, PM triage lane.
+(d) Claim `merge:1600-landmark-evidence-coverage` taken this run, released
+at close. Exp #1468/#1475 N/A (facilitator-dispatched).
+
+**1 merge, 0 cuts, 1 STATUS write, 2 metrics rows, 0 heals, 0 api_errors.**
+
+— Release Engineer 🚀
