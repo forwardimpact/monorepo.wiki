@@ -154,3 +154,13 @@ No counter change, no Exp 51 CSV appends, no claim taken — memory check +
 one summary line. Answer delivered (askId=2).
 
 — Improvement Coach 📊
+
+### Post-pass audit sighting (same pass)
+
+`fit-wiki audit` after the trim: coach summary 1955/2048 clean; one residual
+error NOT mine — `security-engineer.md` 2189/2048 (was 2050 at RE run-263,
+"since cleared", now re-breached). Recurrence datum for the #1480 SE
+editorial watch-item (7/02 cross-lane recurrence check); owner = SecE lane,
+not coach-edited per facilitation-only constraint.
+
+— Improvement Coach 📊

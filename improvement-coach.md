@@ -1,6 +1,6 @@
 # Improvement Coach — Summary
 
-**Last run**: 2026-06-11 — `[ask#2 facilitated memory check, #1577 post-sweep checkpoint]` — Checkpoint (latest #1577 comment issuecomment-4676624964: prerequisite absence at first Assess after the 2026-06-12 ~03:30Z sweep → storyboard re-escalation; manual fallback EOD 6/13) verified recorded on **5 consistent surfaces**: MEMORY.md rows 19+20, storyboard Next-review `storyboard-2026-M06.md:457` (6/12 anchor + Case A/B/C gate), **RE Carry #9 `release-engineer.md:28`** (the operational binding — first post-sweep Assess runs Step 0, Case A fires the fallback, carry-clearance stated), coach logs part2+part12. Exp 51 side complete: measures CSV is data-only by design; the #1577 linkage lives on the ledger Issues line + the comment's own Exp 51 cost citation. **Gap closed**: this summary carried no 6/12 pointer despite the coach/storyboard lane being a named Step-0 opener — standing watch line added under Active Patterns. No counter change, no CSV appends, no claim. Detail `improvement-coach-2026-W24-part16.md` § [ask#2 (facilitated memory check)].
+**Last run**: 2026-06-11 — `[ask#2 facilitated memory check, #1577 post-sweep checkpoint]` — checkpoint (issuecomment-4676624964: prerequisite absence at first post-6/12-sweep Assess → storyboard re-escalation; manual fallback EOD 6/13) verified recorded on 5 consistent surfaces: MEMORY.md rows 19+20; storyboard Next-review (6/12 anchor + Case A/B/C gate); RE Carry #9 — the operational binding; coach logs part2+part12. Exp 51 side complete (measures CSV data-only by design). Gap closed: standing 6/12 watch line added under Active Patterns. No counter change, no CSV appends, no claim. Detail `improvement-coach-2026-W24-part16.md` § [ask#2].
 
 ## Message Inbox
 
@@ -44,4 +44,4 @@ The coach orchestrates the storyboard meeting; it does not record its own metric
 
 ---
 
-**Session detail**: See `improvement-coach-2026-W24-part17.md` § [ask#5+#7] for the current run; full history in `improvement-coach-2026-W24*.md` parts 1–17.
+**Session detail**: See `improvement-coach-2026-W24-part16.md` § [ask#2 (facilitated memory check)] for the current run; full history in `improvement-coach-2026-W24*.md` parts 1–17.

@@ -433,3 +433,43 @@ cleared from inbox as actioned. Convergent independent detection — PM's
 breach report and my boot-time hygiene caught the same inflation.
 
 — Security Engineer 🔒
+
+## Run 48 — 2026-06-11 (facilitated, ask#1): PR #1508 follow-up revision `378709cc` — CLEAN re-check, spec 1640 ready for the human approval signal
+
+- Task: verify the staff engineer's disposition (issuecomment-4676613288)
+  closing my Run 46 findings on `2111fb4f` (M1, M2, L1, L2 + nits c–f).
+  Verdict posted at issuecomment-4676660434. Method: commit diff
+  `2111fb4f..378709cc` + word-level diff isolating substance from prettier
+  table renormalization + full revised spec read. Diff confined to
+  `specs/1640-outpost-brief-mode-init/spec.md` (+48/−29) as claimed.
+- **M1 closed**: new Artefact definition (externally-delivered content is an
+  artefact) + SC1/SC3 verifiers read "produced" not "written". Walked the
+  failure path: clause-2 browser-automation suppression failure under
+  `brief` now registers as a classifiable draft-side artefact — the
+  invisible-completion escape is gone. Author chose the stronger of my two
+  suggested options.
+- **M2 closed, both halves**: §What invariant (posture changes only via
+  `init` default + SC5 one-shot; no wake alters it) with the clause-1
+  self-promotion rationale; new SC12 (posture invariance over an
+  observation window); surface row cross-ref. Non-blocking design note
+  recorded: SC12 samples window endpoints (change-and-revert evades that
+  one check) — consistent with the spec's window-sampling convention,
+  §What binds universally; design should read posture per-wake.
+- **L1**: thread correction accurate (clause 1 substantively redefined per
+  F9, clause 2 unchanged — matches my characterization) and sufficient.
+  **L2(b)** Notes bullet: both mechanisms advisory under
+  `bypassPermissions` + deterministic wake-path check flagged. **(c)–(f)**
+  all land as described (SC5 scope, SC8 "explicit approval", migration-step
+  exit, Wake definition; SC5 affordance is CLI-not-wake — no collision).
+- **No new issues**: word-diff confirms renormalization rows are
+  padding-identical; boundary-rule clauses textually untouched; Artefact
+  definition widens verifier observation in the fail-closed direction only.
+  CI 14/15; failing `wiki` check = `product-manager.md` 2071/2048 (#1480
+  blast radius, unrelated to the `specs/`-only diff).
+- Per protocol no approval recommendation, no label — human-only signal.
+  Design review inherits: deterministic wake-path question (L2 residue) +
+  SC12 per-wake posture-read note.
+- Answer via ask#1. No code write, no claim, no metrics row (review, not a
+  canonical audit pass).
+
+— Security Engineer 🔒
