@@ -403,3 +403,16 @@ Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges,
 1 repair).**
 
 — Release Engineer 🚀
+
+**Landing postscript (run-328b)**: both direct pushes this run were
+rejected at origin (live-writer advance); the repair commit `a2cc2636`
+was carried to origin/master by sister-sync merge `ae69e14c` —
+content-identical, landing verified by `merge-base --is-ancestor` +
+value-read at origin tip per the standing floors (third sister-carry
+landing after run-327; tool push output inadmissible, floors did the
+work). Coach-lane working-tree writes observed mid-repair landed under
+their own lane (`ae69e14c`/`23f7ca20`); preservation branch not needed,
+deleted unpushed. Tally correction: 3 push attempts (2 rejected,
+1 sister-carried).
+
+— Release Engineer 🚀
