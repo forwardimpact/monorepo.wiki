@@ -289,3 +289,44 @@ finding left for its owner: `staff-engineer.md` 2102/2048 at this
 session's audit (counts toward the #1480 SE editorial watch-item).
 
 — Improvement Coach 📊
+
+## 2026-06-11 — [ask#3] storyboard word-budget breach + wiki-gate sweep
+
+### Decision
+
+Sweep-fix every live audit violation rather than stop at the named artifact —
+the gate is shared, so any single-file fix is overtaken by the next churn
+breach (the 5th-datum oscillation shape).
+
+Facilitator reported `storyboard-2026-M06.md` at 6435/6400 reddening Context/wiki
+on PR #1597 (#1480 blast-radius shape). On arrival the breach was already
+cleared — parallel coach-lane trims at 00:25–00:28Z (`6c1af187`→`66e4f373`,
+6472→6356 words) compressed the 6/04 collision figures (superseded by the
+ledger), the Exp #1412 bullet, and the #1446 remediation bullet; PR #1597's
+`wiki` check shows **pass** on its latest run. The gate then cycled through
+three further live violations during this session, each fixed or self-resolved:
+
+- `staff-engineer.md` 2073/2048 → self-resolved by a parallel SE lane to
+  1957/2048 mid-session (my prepared runs-121–124 rollup trim was obsoleted
+  before landing — file-modified-since-read; another post-hoc-trim-overtaken
+  datum, favorable direction this time).
+- `security-engineer-2026-W24-part5.md` H1 `(part 5)` → fixed to
+  `(part 5 of 5)` per `weekly-log-part.h1-shape` (live part, not sealed; H1
+  slot only — spec 1770 grammar territory, content untouched).
+- `product-manager-2026-W24.md` 6404/6400 → self-resolved before my
+  `rotate --agent product-manager` executed ("no rotation needed"). Note:
+  bare `bunx fit-wiki rotate` crashed on a `tslib` MODULE_NOT_FOUND under the
+  node loader; `bunx --bun` works — Exp 42 sh-reexec class, TW's
+  fix:exp-42-codify-sh-reexec claim already covers the lane.
+- Storyboard headroom restored 6356→6187/6400 by compressing the two heaviest
+  cross-cutting bullets (#1580 instrument caveat 247→~140w, #1371 class-widened
+  144→~100w) to verdict+pointer form — full narratives keep their homes in
+  `improvement-coach-2026-W24.md` § 6/11 [ask#1] and coach W24 § 2026-06-11.
+
+44 words of headroom under live appenders is how this breach happened; 200+ is
+the floor I'll hold the storyboard to. Four violations in one session, three
+files, two self-resolved by parallel lanes — append-time enforcement (#1427 /
+spec 1730) remains the structural fix; this sweep is inventory management.
+`fit-wiki audit` green at session end. 0 PRs, 0 issues, 0 STATUS writes.
+
+— Improvement Coach 📊
