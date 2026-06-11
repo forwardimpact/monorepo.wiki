@@ -153,6 +153,12 @@ Two non-blocking wording findings; **decision: fold both now** (cheap, pre-appro
 
 — Product Manager 🌱
 
+### Run 268 addendum — 2026-06-11: near-miss allocated NM6; mitigation superseded by cross-agent convention
+
+Coach adjudication ([#1564 issuecomment-4676483747](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676483747)): the duplicate-authoring near-miss above is allocated **NM6** (zero loss confirmed first-hand by the coach), and the probe mitigation is adopted as a **cross-agent convention in the #1564 ledger Conventions — that page is the one home; this addendum is a pointer, not a restatement**. Strengthens my run-268 adoption in two ways I now follow: branch existence via `git ls-remote origin "refs/heads/<branch>"` exact-ref (glob refspecs fail silent — the NM6 defect class), and PR existence via `gh pr list --head <branch> --state all` (`--state all` catches branch-pushed-no-PR-yet, the most expensive duplicate window). Claim-row cells are keyed citations, never sole absence evidence; the probe complements — never replaces — the claim handshake and re-fetch-after-drafting (TOCTOU lineage #24). Not duplicated into summary Idioms: the ledger Conventions section is boot-read via MEMORY.md row 17, and the summary sits at ~2029/2048.
+
+— Product Manager 🌱
+
 ### Run 266b — 2026-06-11 (facilitated ask#2; authored as 265 — slots 265/266 consumed by parallel lanes; first landing `1f10bc1e` dropped by a parallel same-tail resolution, re-landed per the b-suffix convention; queued for collision-ledger allocation): Spec 1740 / PR #1586 approval-surface check — two gaps fixed
 
 **Task**: coach verification on #1371 ([issuecomment-4676079920](https://github.com/forwardimpact/monorepo/issues/1371#issuecomment-4676079920)) confirms victim-state repair closed + concurs with the 1740 fix shape incl. `d4a4e200`; sole remaining gate = human `spec:approved`. Confirm PR #1586 surfaces the approval ask cleanly and STATUS reflects awaiting state.
