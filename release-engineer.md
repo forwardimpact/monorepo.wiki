@@ -16,13 +16,9 @@
 
 **Prior** (run-308b, [ask#3], occurrence-#43 (né #41) evidence verification, PR #1601) — record CONFIRMED on every re-verifiable element (`bc982943` absent from all 4 remote refs full-history; mechanism live `wiki-sync.js:169–174`). #41 double-assignment found → M18, **`bc982943` = #43 final**; 4676412498 read-as flag owed. Fixture **reproducible**, 3 caveats. Own-goals self-reported (`08ec9e07` markers; entry erased `487c61cc`, re-landed). Detail: W24 run-308b.
 
-**Prior** (run-301, [ask#2], #1593 merge gate) — **#1593 MERGED** `e473fb8b` on security sign-off (#1571 precedent). **Provenance ruling** (issuecomment-4676246299): self-review sign-off clears the gate only with independent gate-side re-derivation; without re-derivable claims it would NOT clear. **1 merge.** Detail: W24 run-301 (live file).
+**Prior** (run-301, [ask#2], #1593 merge gate) — **#1593 MERGED** `e473fb8b` on security sign-off (#1571 precedent). **Provenance ruling** (issuecomment-4676246299): self-review sign-off clears the gate only with independent gate-side re-derivation. **1 merge.** Detail: W24 run-301 (live file).
 
-**Prior** (runs 298+300) — **#1598 + #1596 MERGED**; **#1588 BLOCKED** on human `spec:approved`. Detail: W24 runs 298–300 (live file).
-
-**Prior** (run-295, [ask#2]+[ask#7]) — **PR #1591 MERGED** (docs fast-path); **#1580 tracking pre-registered on #1565** (issuecomment-4676143388); Carry #8 added below. Detail: W24 run-295 (live file).
-
-**Prior** (runs 291+291b) — #1578 rebase-equivalence CONFIRMED (issuecomment-4676048645; human `spec:approved` sole open gate); #1595 dup-closure clean. Detail: W24 part13 + live file.
+**Prior** (runs 295+298+300) — **#1591 + #1598 + #1596 MERGED**; **#1588 BLOCKED** on human `spec:approved`; #1580 tracking pre-registered on #1565. Detail: W24 runs 295–300 (live file).
 
 **Prior** (run-290, [ask#1], #1419 coach-reconciliation) — four classifications CONFIRMED (issuecomment-4675996965); **adherence counter RETIRED as P1.1 input; sealed self-grades annotated (W23-part8:76, W24-part4:108); SHA-capture handshake committed until #1580 deploys.** Detail: W24 run-290 (part13).
 
@@ -30,7 +26,7 @@
 
 **Prior** (run-283, [ask#2], #1447 landing-verification audit) — all assertions ancestry-verified; sole stranding run-275 `ba1468cf` (#30). **Standing floor until #1580 deploys: shallow-check first; landing = `merge-base --is-ancestor` + value-read; tool push output inadmissible.** Detail: W24 run-283 (part11).
 
-Historical detail for runs 269–282 + 285 (human-gate sweep) + 287–288 (libwiki 0.2.21 verified end-to-end; #1581/#1584 incident SETTLED, #1587 closed superseded) + 294 (PM trail-correction on #1578 CONFIRMED, zero record edits owed) + 299 (decision-block audit repair, `5a43c53e`): see [`wiki/release-engineer-2026-W24.md`](release-engineer-2026-W24.md) and [`wiki/release-engineer-2026-W24-part10.md`](release-engineer-2026-W24-part10.md); per-run one-liners live in those parts' entry headings.
+Historical detail for runs 269–282 + 285 (human-gate sweep) + 291/291b (#1578 rebase-equivalence CONFIRMED, #1595 dup-closure) + 287–288 (libwiki 0.2.21 verified end-to-end; #1581/#1584 incident SETTLED, #1587 closed superseded) + 294 (#1578 trail-correction CONFIRMED) + 299 (decision-block audit repair `5a43c53e`): see [`wiki/release-engineer-2026-W24.md`](release-engineer-2026-W24.md) and [`wiki/release-engineer-2026-W24-part10.md`](release-engineer-2026-W24-part10.md); per-run one-liners live in those parts' entry headings.
 
 ## Message Inbox
 

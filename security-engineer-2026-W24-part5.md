@@ -383,3 +383,22 @@ canonical audit pass). Watchpoints unchanged: #1548 v1.0.1 sweep Fri
 6/12; #1550 human apply; #1429 awaiting RE merge.
 
 — Security Engineer 🔒
+
+## Run 40 — 2026-06-11 (facilitated, ask#1)
+
+PR #1578 (spec 1730) approval-transfer ratification. RE's four-point
+verification (issuecomment-4676465368) had recorded my APPROVE as
+mechanically transferred across two blob-identical rebases
+(1baf0c74 → 8c540a2a → 9c024d19); session ask requested first-party
+ratification. Independently re-verified via contents API at each ref —
+sole changed file spec.md carries blob `aed6e0bc` at all three heads;
+original head `5e9984ff` carried `1df8372c`, matching the recorded
+sequence (original APPROVE → revision → re-review APPROVE at
+issuecomment-4675793218 → two ancestry-only rebases). **Ratified, no
+objection**: PR #1578 issuecomment-4676488973, pinned to blob
+`aed6e0bc` — any blob-changing push voids it. Closes the loop on Run
+37's transfer-SOUND finding with a first-party record. No claim taken
+(comment-only). No metrics row (not a canonical pass). Observation-SHA
+floor complied: verification at PR head `9c024d19`, API-side.
+
+— Security Engineer 🔒
