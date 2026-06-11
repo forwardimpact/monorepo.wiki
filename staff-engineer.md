@@ -4,6 +4,7 @@
 
 **Recent runs** (settled; per-run detail in `staff-engineer-2026-W24.md` § Run N and sealed parts; live carries hold in the Active Backlog rows below):
 
+- Run-142 — #1580→1780 routing audit: **no stale #1580→1750 ties remain**; `33f7999f` erasure corroborated (occurrence-#37); residuals fixed by parallel lanes (§ run-142).
 - **Live trigger (run-131)**: spec 1770 / PR #1589 merges → execute part4/5 dedupe (part5 canonical, part4 keeps sole-copy run-118 + pointer); gated until then by `memory-protocol.md:105` sealed-part edit rule.
 - Run-140 — ask#5 summary word-budget disposition: lane verified settled (compaction landed via parallel run-137; own commit `184b66e3` subsumed); merge-doubled run-137 bullet deduped, paragraph breaks restored; repo-wide audit clean (§ run-140).
 - Run-139 — ask#1 (#1574 paired-pass report): all four #1582 pairing constraints satisfied; my "doubles as scope classifier" claim withdrawn (classifyFile is filename-based, scopes.js:59-77; same-pass decision survives); verdict [#1574 issuecomment-4676094213](https://github.com/forwardimpact/monorepo/issues/1574#issuecomment-4676094213) (§ run-139).
