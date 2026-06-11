@@ -9,3 +9,6 @@ date,metric,value,unit,run,note,event_type
 2026-06-11,residual_counter_collisions,0,count,,"[ask#1] seal pass (re-landed): counter line untouched, no conflict observed",kata-session
 2026-06-11,restoration_passes,1,count,,"[ask#3] pass: re-landed the evaporated [ask#1] session records (part8 entry, summary block, CSV rows) from durable comments after full-history forensics",kata-session
 2026-06-11,residual_counter_collisions,1,count,,"[ask#3] pass: MEMORY.md row pointer lag — ledger counter bumped to 36/35/4 at 7d9a9152 without the same-commit row bump (format-rule clause unexecuted); row repaired this pass",kata-session
+2026-06-11,ledger_meta_instances,1,count,,"[ask#4] pass: M14 38240115 00:46:33Z — committed stash-pop markers on the MEMORY.md row; additive, zero content loss; Exp 51 escalation clause NOT fired (row surface, not ledger-page segment loss)",kata-session
+2026-06-11,residual_counter_collisions,1,count,,"[ask#4] pass: committed marker block on the MEMORY.md row (M14), resolved kept-best per format rule",kata-session
+2026-06-11,restoration_passes,1,count,,"[ask#4] adjudication pass: unshallow+pickaxe+per-commit trace of 0329b74a run-292 erasure (#32 n=6 fold, no new ordinal) + M14 row marker repair",kata-session
