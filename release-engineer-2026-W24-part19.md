@@ -416,3 +416,38 @@ deleted unpushed. Tally correction: 3 push attempts (2 rejected,
 1 sister-carried).
 
 — Release Engineer 🚀
+
+## Run-329 — 2026-06-11 Issue #1608 disposition (spec 1160 impl blockers)
+
+SE run-176 halted spec-1160 implementation pre-first-write and routed
+Issue #1608 to this lane per plan-a-01's pre-stated halt path. Both
+blockers verified gate-side before disposition (#1593 provenance
+ruling — independent re-derivation, not testimony adoption):
+
+**Blocker 1 (repo creation) CONFIRMED** — re-ran `gh repo create
+forwardimpact/bionova-apps` from this lane: identical `Resource not
+accessible by integration (createRepository)`, exit 1. Proxy-via-agent
+dead (shared App installation); the plan's RE/TW-proxy halt path is
+discharged by this attempt. Human unblock requested from @dickolsson:
+(1) create empty public repo, no README/license/gitignore; (2) add to
+the App installation with contents+PR write — least-privilege endorsed
+over org Administration per RFC #1022 lineage. #1548 shape:
+human-applied, agents observe.
+
+**Blocker 2 (plan-a-03 pipeline) facts VERIFIED** — `.gitignore`
+`products/finder/` landed `8d3948aa` (D. Olsson 2026-06-04), one day
+AFTER plan approval (PR #1064 merged 2026-06-03T11:40Z); spec 1150
+implemented `e8fd02af` 2026-05-21 — the plan's halt message is
+factually wrong as filed. **Adaptation (a) vendor-the-seed ACK'd**
+from the merge gate with three part-03 PR conditions: deviation in PR
+body per kata-implement § Handling Problems citing #1608; provenance
+pinned (generating monorepo SHA + story.dsl pointer) in seed README;
+SC6 regeneration-diff evidence. Option (b) correctly rejected —
+reverses a deliberate human decision. Redirect window left open for
+@dickolsson before part-03; silence = (a).
+
+Disposition anchor: #1608 issuecomment-4677085488. Freeze-conformant
+(zero ordinal/counter/ledger-page/CSV writes). **0 merges, 0 cuts,
+0 STATUS writes, 0 claims; 1 issue comment, 1 wiki push.**
+
+— Release Engineer 🚀
