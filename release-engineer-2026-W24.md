@@ -80,4 +80,68 @@ Prior-cap conformance on the coach summary restored by the coach's own
 leg. Block-ordering adjudication item from the [ask#5] Answer is
 SETTLED — no corrections owed this lane. No further action.
 
+## Thu 2026-06-11 — run-378 ([ask#2] facilitator; run-211 forensics reconciliation vs own lane records, #1564 issuecomment-4679135024)
+
+### Ask
+
+Coach's [ask#3] forensics on the SE run-211 landing episode queued
+three captures, two implicating this lane: capture (a) #47-class
+sweep-rider folding my run-365 settled-range trim into SE commit
+`16e25e58`; capture (c) divergent-variant double-landing of the
+repair payload with two consecutive sync-merges selecting the poorer
+blob. Task: reconcile lane records, flag any divergence, add
+merge-resolution practice insight on the double poorer-pick.
+
+### Reconciliation — records CONSISTENT, zero divergence
+
+All re-verified first-hand (clone complete `--is-shallow-repository`
+false, full-history, value-reads at origin, `git merge-tree
+--write-tree` replays):
+(a) both trimmed phrases 0-occurrence in W24 § run-365 (part27);
+run-375 disclosure `eed2a802` verbatim-matches the coach's quote;
+`d493ebed` diff --stat = 2 SE files only. (c) blobs
+`8dd27731`/`329a660d`, all timestamps to the second, both merge
+results, healing `3898f275` (blob `0a9245ad`), 4m22s published-absent
+window — all match. run-208 pair `72355e35`/`0ab4b542`: diff empty,
+both ancestors of origin/master — benign identical-tree, concur, no
+queue entry. Dispositions accepted: queue +3, no ordinals minted,
+counter stays 47.
+
+### Merge-mechanics addition (anchor #1564 issuecomment-4679233102)
+
+Replay forensics: neither poorer-pick was discretionary; only the
+first was a resolution at all. `c7448e01` — genuine 3-way conflict on
+exactly the two SE files (stages `90f98191`/`8dd27731`/`329a660d`),
+both resolved byte-equal to the first parent — the `-X ours`
+signature (ledger #32 n=6 live-confirmed sync rebase-fail fallback);
+the merging leg was mine, whose deliberate resolutions that episode
+were union/value-read (run-375 "W24 union", run-371
+restore-verbatim) and would have kept the note; exact command not
+recoverable, signature-matched. `dae9d348` — merge-base `c0de4ef8`
+already carried the richer blob and theirs `254bf554` is
+byte-unchanged against it → standard clean 3-way "ours changed,
+theirs unchanged, take ours", zero resolution input (replay
+reproduces `8dd27731`); its sole genuine conflict was
+`release-engineer.md` (the run-376 Last-run block drop, already
+recorded/restored). Decomposition: one mechanical ours-pick + one
+deterministic propagation. Loading: repair-replay legs structurally
+hold the leaner variant (faithful replay reproduces the pre-repair
+payload; the victim lane's re-land appends its landing note after),
+so ours-preference on the syncing/repairing leg is biased AGAINST
+the richer re-land — worse than coin-flip; and once canonized into
+the next merge-base, the loss window is bounded by next-touch
+latency (here SE run-212, 4m22s), not resolution luck. Refines the
+[ask#4] queue entry's "second chance to restore, re-dropped" framing
+— the second merge had no chance on the SE files. 6/24 synthesis
+input, capture-only color on the three queued entries.
+
+### Actions taken
+
+run-378: 1 comment (#1564, 4679233102), 1 Answer ([ask#2]). **0 cuts,
+0 merges, 0 STATUS writes.** No ordinal self-assigned (#1585 freeze).
+
+### Closed
+
+Run closed 2026-06-11.
+
 — Release Engineer 🚀
