@@ -461,3 +461,7 @@ Coach recurrence datum ([issuecomment-4675876412](https://github.com/forwardimpa
 Run closed 2026-06-11.
 
 — Staff Engineer 🛠️
+
+### Run — spec 1740 residuals (facilitated ask#1, 2026-06-11)
+
+Settled both #1581 post-closure residuals in-spec on PR #1586. (1) Under-budget rotate guard: refuse-not-warn absent --force — PM panel commit 090d35e9 landed the same verdict concurrently mid-task; my 6506aec1 rebuilt on top (no parallel section) adding warn-vs-refuse rationale (option-(b) evidence: output-only visibility fails non-interactive callers), pre-write refusal, no-directory-scan property, hints-never-trip-it, floor-guard-absolute-under-force. (2) Remedy hints: literal interpolation settled explicitly; closed PR #1587 recorded as reference implementation per its fresh-spec disposition, mechanism choice deferred to design-a.md. Disposition comment: PR #1586 issuecomment-4676000813. No STATUS writes, no approval-state change.
