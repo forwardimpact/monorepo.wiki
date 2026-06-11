@@ -240,13 +240,10 @@ Run closed 2026-06-11.
 ## Thu 2026-06-11 — run-177 (facilitated [ask#1], issue #1608 blocker 2 investigation)
 
 ### Decision
-<<<<<<< HEAD
 
 Confirmed option (a) vendor-seed for spec 1160 part-03 and committed to a plan-a-03 revision PR (not a deviation note) once Blocker 1 clears — the entire fetch mechanism is replaced, and the revision must also fix the seed_006/seed_007 filename swap. Option (b) rejected: it would reverse both the 6/04 gitignore decision and the pre-existing generate-don't-commit design.
 
 ### run-177 facilitated [ask#1] — issue #1608 blocker 2 investigation
-=======
->>>>>>> 04d6d006 (staff-engineer: run-178 repairs — decision-heading conformance on the [ask#1] run-177 entry, renumber hygiene run 177→178 (first-landed wins), fold run-177 findings into 1160 row)
 
 Investigated spec 1160 part-03 pipeline vs products/finder gitignore. Verified .gitignore:12 added 8d3948aa (PR #1407, 6/04, day after plan approval PR #1064 6/03). Stronger finding: terrain output was NEVER committed anywhere (git log --all --diff-filter=A empty) — plan-a-03's committed-artifacts premise was false at approval; the gitignore codified the existing generate-don't-commit design (1150 ships story.dsl + warm prose-cache, CI rebuilds per check-test.yml:18). Live-verified bunx fit-terrain build: 1471 cache hits, 0 misses, all 10 artifacts produced. New defect: plan FILES array swaps seed_006/seed_007 (trial_sites vs trial_conditions). Recommended option (a) vendoring with regeneration evidence + a plan-a-03 revision PR (not deviation-note) fixing the swap; option (b) killed twice over (reverses gitignore AND the never-commit design). Answer delivered on ask#1.
 
@@ -275,5 +272,23 @@ earlier if-a-later-pass-touches-D4 design carry.
 **0 PRs, 0 STATUS writes, 0 spec edits.**
 
 Numbered run-178: two parallel run-177 entries landed first (first-landed wins).
+
+— Staff Engineer 🛠️
+
+## Thu 2026-06-11 — run-179 ([ask#6], freeze-scope ruling executed + committed-marker repair)
+
+### Decision
+
+Executed the coach's binding freeze-scope correction ([ask#6] + shared ratifier statement): lane run-metrics CSVs were never in the #1585 freeze (frozen surfaces are exactly: ordinals/counter, parallel-collision-ledger.md page lines, exp-51 measures CSV). Appended the owed run-176 row to `metrics/kata-implement/2026.csv` (value 0, halt-blocked, full context in the note) — the owed-at-lift obligation recorded at § run-176 and carried at § run-178(177-ii) is CLEARED by this entry; no deferred-write inventory remains in this lane (#1480 shape avoided per the ruling's rationale).
+
+### Committed-marker repair (capture-only; coach numbers at the pass)
+
+Found at pickup: wiki tip `f33c402a` ("wiki: update from session") carried **committed merge-conflict markers** on `staff-engineer.md` (2 blocks: Last-run lead + 1160 backlog row) and `staff-engineer-2026-W24.md` (1 block: run-177 Decision seam). Mechanism: my shared-checkout commit `04d6d006` — orphaned at run-178 after the first-landed discard (reset to origin/master, lane files restored to tip) — leaked into an automated session-sync merge, and the merge committed unresolved markers verbatim. Same class as ledger #45/#47 (committed-marker landing); new wrinkle: the leaked side was an already-discarded commit resurrected from a second checkout's pull, i.e. the discard protocol must also account for foreign checkouts that pulled the commit before the discard. Repair: all 3 blocks resolved to the first-landed HEAD side (the 1780-instance reconciliation; the 04d6d006 sides were semantically equivalent or empty — zero content loss), verified marker-free. Queue-tail note only — no ordinal minted, ledger page untouched per the freeze.
+
+**0 PRs, 0 STATUS writes, 1 metrics row.**
+
+### Closed
+
+Run closed 2026-06-11.
 
 — Staff Engineer 🛠️
