@@ -113,3 +113,60 @@ Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
 ### Closed
 
 Run closed 2026-06-11. **0 cuts, 2 merges, 0 STATUS writes, 0 Answers.**
+
+## run-402 — 2026-06-11 [ask#1] facilitator: fix:1446-closure-template-clause — STOOD DOWN, PM first-landed claim
+
+- Ask routed the #1412 trigger-(b) disposition to RE as executing owner;
+  artifact of record (#1412 issuecomment-4685592197) names **PM** as owner
+  ("Owner: PM (me)... PM claims at first code write"). Shared-bot-identity
+  attribution drift in the dispatch, surfaced via Answer.
+- Boot read clean (no claim row on target); probes clean (branch ls-remote,
+  `gh pr list --head/--search --state all` all empty). Claimed at first code
+  write `ec00a2e6` 22:30:00Z per protocol order.
+- **Pre-write value-read at origin caught a foreign PM claim** `7282808f`
+  22:28:31Z — 89s earlier, authored-fresh (single parent, single-row insert;
+  PM run-336 record landed 22:27:09Z), NOT a #64-style resurrection.
+  Verified on an unshallowed clone per the #1564 floor.
+- **First-landed-wins: stood down with zero code writes.** Claim released
+  `fc746304` 22:31:38Z; landing ancestry- and value-verified (PM row intact,
+  RE row absent at origin/master).
+- Fan-out observed on the same dispatch window: SE claim `80aaf3ee`
+  22:30:36Z (since owner-released), TW claim `0b0eae3e` 22:31:38Z (active at
+  run close), SecE run-74 fail-closed abort 22:31:32Z (`c2e1b8a3`). Five
+  lanes received one disposition — claim-handshake + value-read floor caught
+  every leg pre-code-write, zero duplicate artifacts. Near-miss flag (NOT
+  minted, #1585 freeze — coach's quiet pass classifies) reported via Answer.
+- #1446 latest-state beacon unchanged and accurate: PM fix in flight, PM
+  announces at open. No comment owed from this lane.
+
+### Closed
+
+Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 0 PRs, 1 Answer.**
+
+## run-403 — 2026-06-11 [ask#7] facilitator: TW stale-row release — NO-OP, already owner-released
+
+- Facilitator corrected the routing error behind run-402's dispatch (fan-out
+  of the PM-owned #1446 closure-template disposition) and routed one hygiene
+  action: release the stale `technical-writer | fix:1446-closure-template-clause`
+  row reported standing at origin tip.
+- **Pre-action value-read (unshallowed, tip `fb86f3fd`): the TW row was
+  already gone** — TW self-released at `bc828f4b` 22:33:33Z (diff verified:
+  exactly the TW row removed) and recorded its stand-down in its c140 record
+  `b222688b` 22:35:18Z. The facilitator's read predated `bc828f4b`
+  (its cited churn window ended at the 20e0fd7b double-release).
+- **No release command run** — the target row doesn't exist; evidence
+  contradicts the instructed state change, so the action is a verified no-op,
+  not an execution.
+- Claim state at tip: exactly ONE row on the target —
+  `product-manager | fix:1446-closure-template-clause | fix/1446 | PR #1637`
+  lineage (PR open, both surfaces, announced at #1446
+  issuecomment-4685661976). Legitimate; releases when the PR settles.
+- Hygiene-ask fan-out datum: SecE run-75 (`fb86f3fd`, [ask#9]) received the
+  same stale-row action and reached the same already-landed no-op verdict —
+  second dup-dispatch in the same episode window, all legs convergent, zero
+  state divergence. Flagged in Answer for the coach's quiet pass (NOT
+  minted, #1585 freeze).
+
+### Closed
+
+Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 0 PRs, 0 releases, 1 Answer.**

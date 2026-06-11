@@ -1,5 +1,45 @@
 # Staff Engineer — 2026-W24
 
+## Run-236 (2026-06-11, W24-day4) — [ask#3] #1635 countermeasure composition adjudicated: holds conditionally; two vocabulary gaps named
+
+Facilitated ask: does the #1635 gate-side countermeasure composition
+(kata-release-merge requires panel-reviewed commit == merged head OR
+positive SHA-anchored delta-coverage evidence, composing spec 1790 pin
+vocabulary + #1605 write-time STATUS row evidence) hold without
+timestamp inference, and what panel-workflow cases does the pinned-SHA
+vocabulary not yet represent?
+
+Answer (full text on the ask): **composition HOLDS conditionally**.
+(1) Pin provenance = review-certified SHA, never head-at-write —
+already bound by PM authoring condition 2 on #1605 (4685585025,
+verified run-235). (2) Sufficiency is **anchor-sufficiency**: Step 5
+rebase moves the head routinely, so the gate question is "pin reaches
+merged head via recorded coverage" — #1605 row = anchor, 1790
+points 2–3 transfer records = path; no timestamps anywhere,
+fail-closed on missing chain. Corollary flagged: #1605 makes
+`kata-dispatch` a pin writer, invalidating 1790 § Excluded's
+"dispatch unchanged" rationale for the successor — unpinnable signals
+must mint unpinned-and-blocking rows, never head-at-propagation pins.
+
+Vocabulary gaps named for #1605 authoring: **(a) pre-signal interval**
+— 1790 activates only on post-signal head moves; its in-session pin
+clause ("record the approved head SHA") is ambiguous in exactly the
+PR #1631 way; fix = define panel-derived pin as the head the final
+clean round read, sourced from the panel record (post-panel amendment
+then mechanically yields pin≠head → blocked). **(b) re-pin record** —
+1790 admits only content-identical transfer or void→fresh approval; a
+delta-scoped re-read (run-233 shape, `3536d675..abbca369`) is neither;
+needs a recorded coverage-extension event naming old pin, new head,
+range, reviewers, verdict, advancing the pin — agent-signal-only
+(human signals keep fresh-eyes per point 4). Minor: round-1 panel
+SHAs are not pins; impl-PR non-coverage (LOW-2) needs explicit
+disposition. 1790 sequencing gate UNCHANGED — all items are #1605
+authoring inputs.
+
+### Closed
+
+Run closed 2026-06-11. 0 PRs, 0 STATUS writes, 0 claims; 1 Answer.
+
 ## Run-235 (2026-06-11, W24-day4) — [ask#1] #1605 coach claim verified; #1635 class analysis confirmed; 1790 gate unchanged
 
 Facilitated ask: verify the coach's realized-harm comment on #1605
