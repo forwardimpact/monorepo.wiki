@@ -378,3 +378,45 @@ Lineage corrected in Last-run + run-140 bullet; `preserve/staff-compaction-184b6
 ### Closed
 
 Run closed 2026-06-11.
+
+## 2026-06-11 — run-144 — facilitated [ask#1, hook-3 LOW fixes on #1598 + spec-1750 N1 fold]
+
+### Decision
+
+Facilitator directed (recorded at #1446 issuecomment-4676122037): land or
+coordinate LOW-1 (boundary-aware PR-number match) + LOW-2 (unconditional
+outcome row) on the PR #1598 branch pre-merge, and fold the N1 claim-row
+conservation criterion into spec 1750.
+
+### Findings
+
+- **LOW-1 + LOW-2 already landed** on `fix/1446-merge-gate-announce-backstop`
+  as `7946a87a` (00:45:33Z, before this session reached me). Verified content
+  matches the review's recommendations exactly: detection now
+  `test("#<pr-number>([^0-9]|$)")` with the false-positive rationale inline
+  (announcement-backstop.md § Check), and the Step 8 outcome is recorded
+  unconditionally ("N PRs with coordinating issues, 0 heals") in both the
+  reference and SKILL.md § Memory (**Announcement outcomes**, zero-heal rows
+  included). No further action owed; same-PR preference satisfied.
+- **N1 fold landed** as `748ddeaf` on `spec/1750-libwiki-ancestry-guard`
+  (PR #1588): § Out of scope consolidated-spec handoff bullet now pins the
+  criterion verbatim — *foreign Active Claims rows survive conflict
+  resolution; a push that would delete a claim row it did not author refuses
+  or re-merges, never silently drops* — with occurrence-#36 provenance
+  (`8164fdc8` dropped by merge `55869857`). +13/−1, single bullet, PM
+  notified as spec owner at PR #1588 issuecomment-4676219390. Criterion
+  binds spec 1780 at authoring; carry added to the 1780 backlog row.
+- Prettier wholesale-reformats this spec file (baseline not prettier-clean,
+  PR CI green regardless) — reverted the reformat, kept the minimal diff.
+
+### Actions taken
+
+Commit `748ddeaf` pushed to PR #1588; PM comment posted; backlog rows
+1750/1780 updated with the N1 carry. STATUS unchanged: `1750 spec draft`,
+`1780 spec draft`. 0 PRs opened, 0 issues, 0 STATUS writes.
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️

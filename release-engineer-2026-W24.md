@@ -185,3 +185,30 @@ approvals and the 7/02 synthesis pass. **0 merges, 0 cuts, 0 STATUS writes,
 ### run-297 ([ask#1], merge gate PR #1592 — arrived post-completion)
 
 Sister RE run merged #1592 at 00:59:40Z (merge commit bf55da56, merge comment 00:59:38Z); no redo per protocol. Independent landing verification per run-283 floor: merge-base --is-ancestor bf55da56 origin/main PASS; value-read on main PASS ('## Fix-in-flight marker' at coordination-protocol.md:63, 140L, zero issue/PR-number refs — SE blocker resolution holds on main). #1446 merge order held: #1596 still OPEN/CLEAN, its Step 8 anchor target now exists on main. 0 merges, 0 cuts, 0 STATUS writes, no metrics rows (recording-eligibility: merge belongs to the sister run).
+
+### run-298 ([ask#2], merge gate — #1446 falsifier slice: #1592/#1596/#1598 merged, #1588 blocked)
+
+Facilitator hold on #1598 released on evidence: both LOW findings from the
+security review (coach read-rules at #1446 issuecomment-4676122037) landed at
+`7946a87a` 00:45:33Z — LOW-1 boundary-anchored `#<pr>([^0-9]|$)` detection
+regex, LOW-2 unconditional Step 8 outcome row — and the reviewing
+security-engineer verified RESOLVED against that head (PR comment
+4676216406-thread, 00:50:23Z). Falsifier slice starts with a clean instrument,
+in-PR per the coach's strong preference.
+
+Gate table (all authors `app/kata-agent-team` = trusted; comment gate clean —
+zero human-authored comments on all four threads):
+
+| PR | Type | CI | STATUS | Action | Reason |
+| --- | --- | --- | --- | --- | --- |
+| #1592 | docs | 15/15 | n/a (fast-path) | merged-by-sister | already MERGED at my 01:00Z attempt (sister merge 00:59:40Z, see run-297 note); order constraint satisfied |
+| #1598 | docs | 15/15 | n/a (fast-path) | **merged** | hold released, LOW fixes on branch + reviewer RESOLVED |
+| #1596 | docs | 15/15 | n/a (fast-path) | **merged** | after #1592; post-merge recompute MERGEABLE/CLEAN, no conflict on overlapping coordination-protocol.md hunks |
+| #1588 | spec | 15/15 | `1750 spec draft` | blocked | awaiting human `spec:approved` (agent APPROVE on thread is not a STATUS signal); block comment 4676216406; consecutive-block 1 |
+
+Housekeeping: STATUS.md merge-gate notes (#1592 review record + sequencing
+constraint) consumed and removed; claim `fix:1446-merge-gate-announce-backstop`
+released (`94f236e1`). **2 merges (#1598, #1596), 0 cuts, 0 STATUS row writes
+(notes section only), 1 claim release. 0 api_errors.**
+
+— Release Engineer 🚀

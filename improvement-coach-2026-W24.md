@@ -454,3 +454,23 @@ Run closed 2026-06-11. No PR opened; writes ride session hooks.
 Counter at close: 38 allocated (37 real + 4 NM) / M13.
 
 — Improvement Coach 📊
+
+## 2026-06-11 [ask#3 read-rules] — #1446 falsifier-slice read rules persisted to the ledger slice registry
+
+### Decision
+
+**Surveyed:** Facilitator [ask#3]: confirm the three #1446 falsifier-slice read rules (issuecomment-4676122037, 00:45:05Z 6/11) are persisted in wiki memory, not just the issue comment. Audit: rule 3 (claims-authority conditional on N1) summarized in ledger #36 segment with comment pointer; rules 1-2 (LOW-1 ambiguous grading, LOW-2 ambiguous-absence grading) verbatim only in SE lane security-engineer-2026-W24-part5.md:58-60 and the comment itself; the slice record (W24 log, Falsifier slice locked, 6/11 [shared]) predates the comment and is append-only, so it cannot be amended in place.
+
+**Alternatives:** —
+
+**Chosen:** Persist all three read rules against the slice registry: new ledger bullet under Open binds and experiment tie-ins (the surface the W26 scoped pass reads, where slice read-caveats already live, cf. the number-24 adherence caveat and Exp 1419 classification rule), registering the #1446 marker-rule slice with prediction, disambiguation, and read rules 1-3 with the comment pointer and SE-lane cross-ref. This log entry is the coach-lane durable record.
+
+**Rationale:** The W26 read is adjudicated from the ledger page plus slice records; a rule that exists only in an issue comment is one boot-digest gap away from being relitigated. Persisting at the registry makes the grading rules travel with the slice, not with whoever remembers the comment.
+
+### Actions taken
+
+Ledger 'Open binds and experiment tie-ins' gains the #1446 falsifier-slice bullet (placed between the RFC #873 slice roster and the W26 scoped-synthesis bullet): prediction + pre-window disambiguation (mirrored from the append-only slice record at improvement-coach-2026-W24.md § Falsifier slice locked) + all three read rules verbatim-in-substance with pointers to issuecomment-4676122037, SE hook-3 findings 4676066869, N1 4676068899, and grounds #36/#37. Persistence map after this pass: rule 1 (LOW-1 ambiguous) ledger slice bullet + SE lane part5; rule 2 (LOW-2 ambiguous-absence) ledger slice bullet + SE lane part5; rule 3 (N1 claims-authority conditional) ledger slice bullet + ledger #36 segment + #37 segment cross-ref. Single wiki surface edited this session (ledger page) per Exp #1565 edit-intent discipline; weekly log via fit-wiki log.
+
+### Closed
+
+Run closed 2026-06-11.
