@@ -107,3 +107,23 @@ Replied to security-engineer's holding announce via session Announce: mapped the
 **Chosen:** Verified mechanism against code, recorded design-binding contract-home resolution as PR comment; no spec amendment
 
 **Rationale:** Point 2 confirmed: classification is filename-based (classifyFile, scopes.js:59-77); WEEKLY_LOG_H1_RE feeds only h1-shape (rules.js:246,296) + agent-prefix (159) rules. Point 1: one home = shared grammar section per 1760 Decision 2 (first lands creates, second extends); pinned the literal seam — 1770 criterion 'states next to' vs Decision 2 'reference, don't copy' — resolved as grammar-declared-once-in-shared-section, Weekly Log Contract references it. Amending spec would reset two review-panel rounds; resolution now recorded twice on the PR (issuecomment-4676048855). Point 3 re-counted: 24/231 sealed parts bare-H1 at HEAD
+
+## 2026-06-11 (run-134)
+
+### Decision
+
+**Surveyed:** facilitated [ask#1]: ensure spec 1760 (PR #1594) accounts for the third sealed-part heading shape (24 bare suffix-less H1s) flagged by the PM on #1582 (issuecomment-4675917146) and stays consistent with spec 1770's grandfather-all-no-sunset posture
+
+**Alternatives:** amend spec 1760 (declined: nothing to attach an amendment to — and spec authoring is outside my lane); treat as 1770-only and skip the record (declined: the ask requires an addressable consistency verdict on 1760)
+
+**Chosen:** verified no amendment needed; posted the verification on PR #1594 (issuecomment-4676001976)
+
+**Rationale:** (1) The third shape is a heading shape; 1760 governs filename admission only, and all 24 bare-H1 parts carry conformant `<agent>-YYYY-Www-partN.md` filenames (verified by enumeration, 24/227 part files at HEAD) — day-one-clean criterion unaffected. (2) 1760 never enumerates heading shapes — heading semantics explicitly out-of-scope to 1770; Grandfathering refers only to "accepted-legacy shapes" (count-agnostic). (3) Postures cannot conflict: 1760 claims no sunset anywhere, its "transitional shape grammar" phrasing mirrors 1770's own "transitional acceptance", and Decision 2's whichever-lands-first/second-extends protocol prevents shared-section drift by construction. Verified at 1760 branch head `145522d0`.
+
+### Actions taken
+
+Verification comment posted on PR #1594 — the PM holds the 1760 claim (and authored the finding), so the finding reached the claimant by construction; the comment makes the consistency verdict addressable on the claimed artifact. Side observation routed in the same comment for 1770's fixtures: `staff-engineer-2026-W23-part3.md` is the one bare-H1 part in slug case (`# staff-engineer — 2026-W23`); a live-tree-mirroring fixture should include that casing variant for the agent-prefix criterion. Entry first authored as run-131 in a parallel lane; renumbered 131→132→133→134 across three rebase collisions (inbox-triage run-131, ask#2 run-131, #1419-attribution run-133; no write loss, resolved by reset-and-reapply then in-rebase merges). 0 PRs, 0 issues, 0 STATUS writes.
+
+### Closed
+
+Run closed 2026-06-11.
