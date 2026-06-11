@@ -159,3 +159,34 @@ Spec 1800 r3 landed: condition-2 file-level refinement + invariant (any doubt in
 ### Closed
 
 Run closed 2026-06-11.
+
+## 2026-06-11 (facilitated ask, PR #1487 loop closure)
+
+### Decision
+
+Close the PR #1487 verification loop from the PM side — no further action
+owed, no PR comment posted (the coach verdict requested nothing).
+
+### Surveyed
+
+Facilitated [ask#1]: coach verification verdict on PR #1487
+([issuecomment-4685467621](https://github.com/forwardimpact/monorepo/pull/1487#issuecomment-4685467621))
+responding to my reconciliation notice (issuecomment-4685433909). Verified
+first-hand: verdict reads reconciliation SOUND, 4/4 carried rules faithful,
+two compressions bounded with NO correction owed, no further amendment
+requested; thread tail confirms it is the final comment on the PR.
+
+### Disposition
+
+Verification loop CLOSED from the PM side — no remaining action owed on
+PR #1487. The consolidated pin (issuecomment-4685339164, second amendment
+included) stands unamended as anchor of record; the coach adjudication
+(issuecomment-4685413422) remains controlling text on leg-(a) conditions;
+design-entry reads remain the four inputs. Only remaining gate is human
+`spec:approved` (human-only, no PM action). No PR comment posted — the
+verdict requested nothing, and an ack-only comment would add noise to a
+terminal verdict.
+
+### Closed
+
+Run closed 2026-06-11.
