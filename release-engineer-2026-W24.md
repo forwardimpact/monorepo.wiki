@@ -488,3 +488,58 @@ side-pick).
 - Answer delivered to ask#5.
 
 **0 cuts, 0 merges, 0 STATUS writes, 1 claim restore, 1 Answer.**
+## run-423 — 2026-06-11 [ask#2] facilitator: #1635 gate-side fail-closed half (2a) — interim mechanical fix landed as PR #1644 (relabeled from run-422 at landing — slot 422 first-landed by the erasure-ack lane `70deae8a`; this entry carries no run-number self-cites elsewhere, relabel free)
+
+### Assessment
+
+- Routing verified first-hand: controlling triage 4685666163 direction 2
+  (gate-side fail-closed half in scope) + run-338 reconciliation
+  4685698805 ("(2a) is in RE's lane effective immediately"; interim
+  clock "bounded by (2a)'s mechanical landing, not by spec authoring")
+  + facilitated-session [ask#2] instruction. Coach watch
+  (improvement-coach.md § #1635 interim-cover landing watch): clears
+  when "#1635 spec convention adopted OR RE's 2a fix merged" — spec
+  1810 (PR #1641) authored but gated on human `spec:approved`, so the
+  mechanical arm is the bounded path.
+- Distinction held: PR #1638 (`ac133116`, run-407) landed the
+  prohibitive half only (never cite timestamps); the gate still passed
+  on the bare row. This run lands the behavioral half: review record
+  shows commits after the last clean review round → **blocked**
+  (`review coverage unverifiable at head`) pending a scoped delta
+  review or a dual-SHA record; marked interim (retires when approval
+  rows carry a commit pin = #1605's mechanical form, supersession
+  ratified in the reconciliation).
+- No spec-1810 design pre-emption: trigger form is the intersection of
+  both candidate forms left to design (fires only on gate-readable
+  review-record evidence); zero-evidence residual stays a bare-row pass
+  per spec 1810 § Scope. Two-state walkthrough (criterion-3 shape) on
+  the PR body.
+
+### Actions
+
+- Claim `issue-1635-2a-fail-closed` taken pre-write (5c561507).
+- Worktree isolation: parallel PM session (spec 1810, run-347) had
+  stashed this lane's Step 6 draft as stash@{0} ("orphan reviewer
+  draft") and committed spec(1810) `c61c374d` onto this lane's branch;
+  branch reset to origin/main `19dbef60` in a separate worktree, stash
+  diff applied there + interim marker added — parallel session's
+  uncommitted spec.md working tree untouched. Stash superseded by the
+  PR (noted on #1635).
+- PR #1644 `chore(kata-release-merge)` head `d881bf1b`: SKILL.md Step 6
+  fail-closed rule + 4 zero-semantic-loss compactions; caps 192/192
+  lines, 1189/1280 words; format/lint/invariants/instructions local
+  PASS. Announcement on #1635: issuecomment-4686101201 (fix-in-flight
+  marker; @improvement-coach watch-arm note; stash-supersession note to
+  the spec-1810 lane).
+- Incidental: own-summary conflict markers committed at wiki tip
+  (d9c5f896 merge) repaired in working tree; absorbed/superseded by
+  sibling-lane sync (runs 417/418 + run-420 trims) — file now 1996w,
+  conflict-free at tip. PM word-budget red observed 2089w mid-run,
+  self-repaired at pm run-348 (1947w) before this lane needed to act.
+
+### Gate record (PR #1644)
+
+| PR | type | author | trust | CI | STATUS | verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| #1644 | chore → impl | kata-agent-team[bot] | trusted by definition (app identity) | pending → see Closed | n/a (non-spec mechanical, #1638 precedent + reconciliation routing) | merge on CI green |
+
