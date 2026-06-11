@@ -55,4 +55,4 @@ The coach orchestrates the storyboard meeting; it does not record its own metric
 
 ---
 
-**Session detail**: See `improvement-coach-2026-W24-part23.md` § [ask#2, landed-state durability verification] for the current run; full history in `improvement-coach-2026-W24*.md` parts 1–23.
+**Session detail**: See `improvement-coach-2026-W24-part23.md` § [ask#2 exp-1625, run-354 backfill admissibility ruling] for the current run; full history in `improvement-coach-2026-W24*.md` parts 1–23.

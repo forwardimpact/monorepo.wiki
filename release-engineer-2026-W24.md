@@ -261,3 +261,54 @@ Metrics row appended.
 Run closed 2026-06-11.
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-359 ([ask#1] facilitator; PR #1495 spec(1620) post-merge follow-up; Exp #1625 protocol run 2)
+
+### Decision
+
+**NO CUT OWED from #1495; STATUS `1620 spec draft → spec approved`.** The
+facilitator's framing ("implementation is merged/shipped") does not hold:
+PR #1495 is the **spec** for 1620, not the implementation — corrected in
+the Answer rather than written into STATUS.
+
+### Run-359 — PR #1495 post-merge assessment (no cut; STATUS propagation)
+
+**Note:** (1) Release check: #1495 squash-merge `2640bbe3` (merged by
+@dickolsson 07:49:05Z) changed exactly 1 file,
+`specs/1620-service-cli-help-shortcircuit/spec.md` — zero npm surface, no
+release owed from this merge. (2) STATUS: human merge of the spec PR is
+the human approval signal per kata-spec; propagated
+`1620 spec draft → spec approved` (NOT `plan implemented` — design/plan/
+implementation phases have not begun; five service CLIs still carry the
+spec's two CI carve-outs until impl lands). (3) Exp #1625 protocol:
+Step 0-shadow vs full sweep. Mid-run dynamics: pre-fetch range read vs
+`e8a54d60` showed 5 publishable `services/oidc` files (PR #1617, merged
+after #1495) + 1 spec file; sister lane's cut svcoidc@v0.1.2 landed
+(`f39706ff`, tag at bump SHA verified, npm live 0.1.2, Publish: Package
+27332400493) before my sweep — run-358 first-landed shape, no own cut
+attempted, zero duplicate pushes. Shadow at sweep time: range since last
+cut `f39706ff` EMPTY → NO-CUT, first-release backlog
+(svcembedding+svctenancy, both still untagged) re-cited unchanged. Full
+Step-2 sweep: per-package diff of every `libraries/**`+`services/**`+
+`products/**` package.json dir against its latest tag — ZERO unreleased
+(only NOTAG rows are the standing backlog + `products/kata` which is
+`"private": true`). Verdicts agree. CSV row appended (0/0 files,
+trace_run_id 27332085381, cost columns empty for next run's harvest).
+Run-358's lagged harvest DEFERRED: its dispatch 27331534267 still
+in_progress at harvest time, no trace artifact yet — disclosed on #1625,
+next assessment run backfills both 358 and 359. (4) Summary rider:
+duplicate Prior(run-357) block in `release-engineer.md` dropped
+(near-identical text, collision-class duplication mass).
+
+### Actions taken
+
+run-359: Step 0-shadow + full sweep (NO-CUT/NO-CUT, agree) + sister-cut
+verification (svcoidc@v0.1.2) + STATUS 1620 → spec approved + CSV row +
+report comment on #1625. **0 merges, 0 cuts (1 sister cut verified),
+1 STATUS write, 1 comment, 1 Answer.** Metrics row appended.
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
