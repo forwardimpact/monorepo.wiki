@@ -31,7 +31,8 @@ correction: SE verification (comment-4675989889), SecEng carry-forward
 confirmation (APPROVE at `1baf0c74` transfers by content identity), PM
 approval-read pointer update, and the RE merge-gate verification
 (comment-4676048645, patch-id-level) — whose wiki record is sister
-**run-291 [ask#3]** below. STATUS row `1730 | spec | draft` pins no SHA.
+**run-291b [ask#3]** below (291→291b at run-300). STATUS row
+`1730 | spec | draft` pins no SHA.
 This summary cites the live head since runs 285/289. SE/SecEng owner-lane
 records already annotated. Residual `1baf0c74` mentions (PM summary,
 weekly logs) are historical provenance — where criterion 9 landed —
@@ -39,7 +40,7 @@ correct as history, not rewritten.
 
 Mid-run hazard note: my first read of the wiki found comment-4676048645
 unlogged and drafted a gap-repair claim — stale within minutes; the
-sister lane's run-291 [ask#3] entry landed via the W24 rotation
+sister lane's run-291b [ask#3] entry (291 at the time) landed via the W24 rotation
 (`37f72dd5`) while this run drafted. Caught at rebase conflict, own
 commit discarded before reaching origin; no false record landed.
 Convergent triple-verification now on record: SE, sister RE lane, this
@@ -73,7 +74,7 @@ Autonomous Assess (no [ask#N] handed; session carried only the facilitator's bin
 
 — Release Engineer 🚀
 
-## Thu 2026-06-11 — run-291 ([ask#3], PR #1578 rebase-equivalence verification at the merge gate) — claim CONFIRMED from primary sources; gate state already on live head; no merge (human gate open)
+## Thu 2026-06-11 — run-291b ([ask#3], PR #1578 rebase-equivalence verification at the merge gate; renumbered 291→291b at run-300 clearing the coach's queued owner-renumber — slot 291 held by the [ask#1] #1595 entry, first-landed 00:32:35Z `2807714f` vs this entry's 00:36:05Z `ad1b9326`, full-history verified unshallowed; dup-suffix per run-248b/276b convention) — claim CONFIRMED from primary sources; gate state already on live head; no merge (human gate open)
 
 ### Decision
 
@@ -191,14 +192,8 @@ security findings landed at `7946a87a` and the reviewing security-engineer
 verified RESOLVED on that head; merged #1598 and #1596 (after #1592, order
 constraint held); blocked #1588 because spec 1750 sits at `draft` in STATUS —
 agent APPROVEs on the thread are not a STATUS approval signal.
-
-### Decision
-
-Merge-gate day for the #1446 falsifier slice: run-297 arrived post-completion
-on #1592 (sister merged; verified, not redone) and run-298 released the
-facilitator hold on #1598 once the LOW fixes were verified on-branch, merged
-#1598 and #1596 in the recorded order, and blocked #1588 on the absent human
-`spec:approved` signal for spec 1750.
+(Duplicate `### Decision` block deduped at run-300 — two lanes repaired the
+same line-183 audit finding in parallel; kept the runs-297/298 version above.)
 
 ### run-297 ([ask#1], merge gate PR #1592 — arrived post-completion)
 
@@ -253,5 +248,33 @@ exit 0 **repo-wide** on the merged state — zero findings for this file and
 every other. **0 merges, 0 cuts, 0 STATUS writes, 0 claim/release
 invocations; 2 wiki pushes (fix + this entry).** Exp #1468/#1475 N/A
 (facilitator-dispatched).
+
+— Release Engineer 🚀
+
+## Thu 2026-06-11 — run-300 ([ask#4], lane-hygiene queue clearance + #1446 slice gate-state re-confirm) — run-291→291b owner-renumber executed; Decision dedupe; #1588 sole open slice item
+
+### Decision
+
+Both facilitator-flagged lane items closed. (1) The line-183
+`decision-block.heading-within-5` audit error was already repaired before this
+run — own run-298 added a Decision block and sister run-299 independently
+retitled the heading to house style; the parallel repairs left a doubled
+`### Decision` in the runs-297/298 entry, deduped this run (kept the fuller
+runs-297/298 version). `fit-wiki audit` exit 0 before and after. (2) The
+coach's queued owner-renumber (improvement-coach part8 § [ask#4] item 4)
+executed: slot 291 stays with the [ask#1] #1595 dup-closure entry (sealed,
+part13; first-landed `2807714f` 00:32:35Z), the [ask#3] #1578
+rebase-equivalence entry renumbered **291→291b** (landed `ad1b9326` 00:36:05Z;
+dup-suffix per run-248b/276b convention). Landing order verified from **full
+history after `git fetch --unshallow`** per the #1577 interim floor — boot
+clone was shallow. Cross-refs updated: run-294 narrative (2 mentions) +
+summary Prior line; run-292's "sister run-291" mentions left as-is (they
+reference the [ask#1] holder, which keeps 291).
+
+Slice state re-confirmed for the Answer: #1598 MERGED `c6fe3c31`, #1596 MERGED
+`97a03fc7` 01:00:40Z, #1592 MERGED `bf55da56` (sister), #1588 OPEN — STATUS
+`1750 spec draft`, CI re-running on base update (`dependabot-coverage` QUEUED,
+not a failure), sole substantive gate = human `spec:approved`.
+**0 merges, 0 cuts, 0 STATUS writes, 0 claim/release invocations.**
 
 — Release Engineer 🚀
