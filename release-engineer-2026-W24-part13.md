@@ -238,8 +238,9 @@ obligation folded into the summary's Carry #8 at its existing firing points:
 - **(c) degenerate case pre-stated**: merged but no cut npm-live by 6/24 →
   registry reads censored through verdict; workspace reads honest from merge.
 - **Enumeration obligation**: deploy-date post enumerates in-window phantom
-  events — shape recurred post-pre-registration: event #43 `bc982943`
-  [was #41; M18 row-wins renumber, ask#2 6/11 — phantom-CSV keeps #41]
+  events — shape recurred post-pre-registration: event #41 `bc982943`
+  [M18 FINAL per quiescent reconciliation 4676486013, run-316 6/11 —
+  intermediate #43 renumber reversed; phantom-CSV = #43]
   01:08:54Z 6/11 (run-302, push path) + `704cf95a` (run-303, release path);
   census n=3 in ~26h through one shared `commitAndPush()`. In-window events
   take their own ordinals; #30 (`ba1468cf`) remains the bind's anchor.

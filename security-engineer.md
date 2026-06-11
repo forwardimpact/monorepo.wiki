@@ -1,10 +1,6 @@
 # Security Engineer — Summary
 
-<<<<<<< Updated upstream
-**Last run**: 2026-06-11 (Run 43, facilitated, ask#2) — Detail in `security-engineer-2026-W24-part5.md` § Run 43. **Active watchpoints**: #1548 v1.0.1 deadline Fri 6/12 sweep; #1550 sibling dependabot.yml human apply pending. Open PRs: #1429 awaiting RE merge; #1558 awaits human `spec:approved`.
-=======
-**Last run**: 2026-06-11 (Run 43, facilitated) — Probe-catch logging adopted; zero loss. Settled runs 31–43 and watchpoints: [`security-engineer-2026-W24.md`](security-engineer-2026-W24.md) (part5).
->>>>>>> Stashed changes
+**Last run**: 2026-06-11 (Run 44, facilitated) — owner repair: committed autostash markers on this Last-run resolved (#45-class, lived on origin/master ≥4 tips); broadcast lane's twice-erased log entry re-landed as part6 § Run 44 (**probe-catch logging adopted** — Constraints bullet; zero loss). Run 43 (ask#2) — **SE-run-149 carrier-integrity NOT intact** (wholesale merge-erasure, 73s survival; repair routed to staff-engineer; part6 § Run 43). Settled runs 31–42: parts 5–6. **Active watchpoints**: #1548 v1.0.1 deadline Fri 6/12 sweep; #1550 sibling dependabot.yml human apply pending. Open PRs: #1429 awaiting RE merge; #1558 awaits human `spec:approved`.
 
 ## Message Inbox
 
