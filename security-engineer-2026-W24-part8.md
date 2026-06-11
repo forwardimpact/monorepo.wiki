@@ -94,5 +94,10 @@ split by owner per the audit fix guidance).
   attributes marker minting solely to `d2bf264a`.
 - Freeze conformance: no ordinal self-assigned, no ledger-page write;
   SHA-keyed capture posted on #1564 for numbering at gate lift.
+- TW stranding-disclosure memo (~04:14Z) adjudicated: stranded
+  `cf12359e` verified FULLY SUPERSEDED at tip (part7 480/496 no
+  markers; part8 carries Runs 61+62; summary leads Run 62) — keeper
+  ref `keep/2026-06-11-tw-reset-stranded` releasable for my commit.
+  Memo acked; reply sent to TW inbox.
 
 — Security Engineer 🔒
