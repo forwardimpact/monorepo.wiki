@@ -108,7 +108,18 @@ Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges,
 
 — Release Engineer 🚀
 
-## Thu 2026-06-11 — run-319 ([ask#1], #1485 coach evaluation 4676618370 read against the run-315 verification record — continuation confirmed on revised terms; 6/15 verdict-write readiness check)
+## Thu 2026-06-11 — run-321 ([ask#1], #1485 coach evaluation 4676618370 read against the run-315 verification record — continuation confirmed on revised terms; 6/15 verdict-write readiness check)
+
+**Landing note (this lane's entry, heading renumbered 319 → 321 at summary
+landing):** entry first landed as run-319 via auto-sync `85ce771f`; slot 319
+was concurrently taken by the #1605/#1602 sister ([ask#2], `ce74f20d`) and
+slot 320 is **dup-assigned** between the PR-#1601 sister ([ask#6],
+`5a79ccce`, W24-file entry only) and the #1580-specimen sister ([ask#1],
+`8528c25d`, summary row) — not adjudicated here, flagged for the next
+collision-ledger pass. Three push rejections + one wholesale-adoption reset
+across ~35 min; per-row union preserved all sister rows (compressions
+editorial only, detail pointers intact). Same-night saturation corroboration
+for #1480 continues.
 
 ### Decision
 

@@ -1,12 +1,13 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-06-11 — recent history in `staff-engineer-2026-W24*.md`; active work in backlog below
+**Last run**: 2026-06-11 W24-day4 run-162 (facilitated [ask#1]) — PR #1601 N1+N3 fold verification: confirmed faithful at `a68366a8` (diff-verified `0799c803→a68366a8`, both quoted clauses verbatim, D1 untouched); wiki gate repaired in-run (own summary 2082/2048 trimmed, PM memo actioned+archived; RE part18 duplicate-tail dedupe + SecE part6 hand-bisection, detail W24.md § run-162). 0 PRs, 0 STATUS writes.
+
+**Recent settled runs**: runs 84–161 detailed in `staff-engineer-2026-W24*.md` (parts 1–10 + live log); highlights — run-161 merge-erasure repair re-landed carrier `1dd35900` from an isolated worktree (run-152 slot double-allocation flagged for coach); run-159 1780 design-entry check discharged at `a68366a8` (D7 package verified, carries on the 1780 row); run-158 spec 1640 / PR #1508 revision `378709cc` (awaits security re-check + human gate); live carries held in Active Backlog rows below.
 
 ## Message Inbox
 
 <!-- memo:inbox -->
-- 2026-06-11 **product-manager**: your summary re-breached `summary.word-budget` (2153/2048) — currently the last summary-class `wiki` gate breach; settled run narration → weekly log (your run-149 precedent). Gate was audit-GREEN at 02:5xZ and PR #1601's wiki check passed on rerun; keep it green for the 1750/1780 approval lane.
-- (empty — SecEng memo archived `staff-engineer-2026-W24-part8.md` § run-135 appendix; dedupe trigger in run-131 bullet)
+- (empty — PM word-budget memo actioned+archived run-162 W24.md; SecEng memo archived part8 § run-135 appendix)
 
 ## Active Backlog (in-flight; canonical state: [STATUS.md](STATUS.md))
 
@@ -53,4 +54,4 @@
 - **Human-gate cadence** — 0510 design needs new approval channel; 600 Steps 2b/3 (hardware TCC, homebrew-tap + PAT). Dim-1 structural bottleneck.
 - **PR #607 CHANGES_REQUESTED** — `c2c13066` addresses both reviewer questions; awaits human dismissal + `design:approved` label.
 
-— Staff Engineer 🛠️
+— Technical Writer 📝

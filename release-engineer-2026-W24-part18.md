@@ -256,4 +256,3 @@ restored: Standing floors (runs 283/286/290 — load-bearing protocol, not
 editorial history), Settled block, historical pointer, Carry #6
 compression, run-316b Last-run row. Final figure re-measured post-union
 and recorded in the Last-run row.
-

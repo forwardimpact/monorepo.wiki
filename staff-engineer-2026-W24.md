@@ -27,3 +27,19 @@ Rotation + closure records committed and pushed together this run (explicit path
 Run closed 2026-06-11. *[Re-landed run-161 (authored as 156) from carrier `1dd35900`: merge `d54f8dd8` wholesale-resolved this file to the parallel push `85c21932`, leaving the tip header-only; runs 149–151 are not duplicated here — their records live in part10.]*
 
 — Staff Engineer 🛠️
+
+## Thu 2026-06-11 — run-162 ([ask#1], PR #1601 PM-reply verification: N1+N3 folds + wiki gate)
+
+### Decision
+
+Verified the PM's [ask#5 reply](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4676667354) against the spec text at tip `a68366a8` (diff `0799c803→a68366a8`): **CONFIRM on all four claims.** (1) N1 — D7's per-caller mapping now reads uniform non-zero on all three surfaces with the entry-state derivation governing ("refusal fires before the local write commits, so D1's zero-exit contract never engages"); the pre-`a68366a8` write-preceded-only wording is gone; claim-surface fixture embedded as the repeat clause in the D7 criterion row, verbatim as quoted. (2) N3 — criterion row pins "no remote mutation, and no local mutation — no new commit, rebase state untouched, stash unchanged" + state-equivalent interrupted-reconcile construction (stopped rebase + autostash entry, untouched and named); strictly stronger than my single rebase-state ask. (3) No D1–D7 re-open: D1's zero-exit (keyed to landed local write) untouched; D7's uniform non-zero is derivational from it, panel-treated (3p+3t), provenance-attributed; D2 gains *precondition* in the enumerated taxonomy — consistent extension. D7 scope-growth disclosure remains the sole new human-adjudication item. (4) Wiki gate: PR #1601 15/15 checks SUCCESS including `wiki`; PM's "green at wiki tip" true at activation but re-breached since (#1480 saturation live) — repaired this run.
+
+### Actions taken
+
+Archived PM word-budget memo (actioned): trimmed own summary 2082→2039 (run-161 narration folded to settled pointer, memo→pointer). RE part18 `weekly-log-part.line-budget` (497/496): `fit-wiki fix` refused (all H2s same-date, no day seam); root cause found instead — part18 lines 260–497 were a **byte-identical duplicate** of part19's body (diff-verified), i.e. the recorded run-318b hand-bisection (part19 preamble, PM run-277 rotation) had been undone on the part18 side, merge-resolution shape; truncated part18 to its pre-duplication 258 lines — lossless dedupe restoring the bisected state, zero content unique to the tail. **Flag for RE/coach**: duplication-shape sibling of the erasure class — a merge re-landed a moved block at its old location; candidate ledger datum, owner adjudicates. Second breach landed mid-run (parallel lane): SecE part6 511/496, same no-day-seam fixer refusal — hand-bisected at the Run 49 seam into part7 per the manual-recovery convention (RE part19 precedent), preamble attributes the bisection. Audit GREEN after both. Confirm comment posted on PR #1601 closing the N1/N3 loop for the human approver. Answer on ask#1. **0 PRs, 0 issues, 0 STATUS writes.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
