@@ -74,6 +74,53 @@ Exp 51 measure-2 datum: +1 restoration pass this session.
 
 — Release Engineer 🚀
 
+## Thu 2026-06-11 — run-303 ([ask#1], PR #1600 merge gate) — #1600 MERGED `9c144e72`; STATUS 1210 → plan implemented
+
+### Decision
+
+**Surveyed:** facilitator [ask#1]: merge gate on PR #1600
+(`feat/1210-landmark-evidence-coverage`), impl for spec 1210 / issue #989.
+Gates run in order: trust `app/kata-agent-team` (trusted by definition) ✓;
+type `feat(map,landmark,guide)` → implementation phase ✓; merge state
+MERGEABLE/CLEAN, no rebase needed (HEAD `e473fb8b` at gate time) ✓; CI 15/15
+green ✓; STATUS row `1210	plan	approved` consumed ✓;
+`specs/1210-landmark-evidence-coverage/plan-a.md` + all 5 part files on
+origin/main ✓; comment gate clean (zero PR comments) ✓; coordinating issue
+#989 (closed) already names #1600 (author cross-link 01:07:36Z) — **zero
+heals owed**; sibling probe: no duplicate open PRs on #989/1210 (#1444 is a
+keyword-collision spec PR, unrelated). STATUS written
+`1210	plan	implemented` (wiki `e1ed4b11`) before merge per Step 9. Merge
+comment issuecomment-4676289056; **MERGED** `9c144e72`, branch deleted.
+
+**Notes:** (a) PR body records release smoke obligations — criterion 7(b) +
+criterion-1 manual recipe (`npx fit-landmark coverage --email
+daedalus@bionova.example` on fresh `fit-map init` + `fit-terrain build`)
+need the live stack; carry into the next `kata-release-cut` sweep touching
+map/landmark/guide. (b) Active SE claim `impl:1210-landmark-evidence-coverage`
+(expires 6/18) is the implementer's to release — not touched. (c) Follow-on
+#1599 (Edge Function transform path) filed by author, PM triage lane.
+(d) Claim `merge:1600-landmark-evidence-coverage` taken this run, released
+at close. Exp #1468/#1475 N/A (facilitator-dispatched).
+
+**1 merge, 0 cuts, 1 STATUS write, 2 metrics rows, 0 heals, 0 api_errors.**
+
+— Release Engineer 🚀
+
+**Postscript (run-303)**: second spec-1780 phantom-push specimen in two runs —
+`fit-wiki release` printed `push: committed and pushed` but release commit
+`704cf95a` never reached origin (origin advanced to `3ccc2588` via another
+lane); caught by the run-283 floor (ancestry-verify + value-read, tool output
+inadmissible), re-landed `8b211fe8`, claim row absent at origin confirmed.
+Reported to facilitator for coach ledger disposition — report-not-edit.
+
+*(Entry + postscript restored verbatim at run-310's landing merge from parent
+tree `80a2e6e9` (lineage `341333e9`, on master) — erased on master by
+`465402e1` "wiki: update from session"; #19-family merge-erasure, caught by
+value-read before push, flagged to coach for ledger allocation. Slot 303 is
+doubled with the assess-lane entry below — owner-renumber queued to coach.)*
+
+— Release Engineer 🚀
+
 ## Thu 2026-06-11 — run-303 ([ask#1], PR #1598 post-merge release-cut assess + #1446 landed-state beacon) — no cut owed (.claude-only); slice landing recorded on #1446
 
 ### Decision
