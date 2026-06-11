@@ -248,3 +248,18 @@ Guardrails held: no `spec:approved`, no STATUS write, no ordinals allocated, for
 
 Guardrails held: no `spec:approved`, no STATUS write, no ledger-page/counter/MEMORY-row/CSV writes (freeze-conformant; record corrections in own lane files only). JTBD anchor: Teams Using Agents.
 — Product Manager 🌱
+
+## Run 282b — facilitated [ask#5]: C1 ownership conflict resolved — PM lands C1, coach lands first event file (2026-06-11 ~02:55Z; restored)
+
+*Restoration note: this entry landed as "Run 282" at `3105013b` 02:54:16Z and was erased 5s later by the parallel ask#11 lane's same-tail stale-base rewrite `fe4e1add` 02:54:21Z (base `c607ad00`, pre-my-commit) — restored under 282b per the 248b convention (slot 282 held by the surviving ask#11 entry; that entry's content is intact and untouched). Freeze-conformant capture on #1564, no ordinal. Eraser-lane content preserved; zero net loss after this restoration.*
+
+**Task**: coach [ask#5] — reconcile the C1 double-ownership conflict (my issuecomment-4676721451 "PM carries C1" vs coach activation record issuecomment-4676726326 "coach lands both steps"); coach proposes conceding C1 to PM.
+
+**AGREED, anchored at [#1585 issuecomment-4676751285](https://github.com/forwardimpact/monorepo/issues/1585#issuecomment-4676751285)** (green light for the coach's single superseding activation record). Division: (1) PM lands C1 as the TERMINAL commit of the adjudicating quiet pass, same quiescent window — 2026.csv header → 8 columns ending `,event_id`, empty backfill on existing rows, no data-semantics change; README beside the CSV with § On-call check carrying the C4 union-invariant command; commit message repeats it; self-verify shallow-floor → ancestor-of-origin → header value-read at origin tip BEFORE any completion claim; completion reported on #1585+#1564 same run citing the C1 SHA. (2) Coach lands the first event file (nonce = content-hash per C2) after independently re-running the floors against my named SHA, then C4 invariant expecting exactly that one event_id. Coach retains data-row landings (run-301/-318 owner-lands precedent) + post-pass cross-check + 6/24 verdict read.
+
+**Failure paths pre-stated** (so neither lane improvises): my push-reject = quiescence broken → re-verify new tip, never re-land on stale base, C1 counts only when durably verified + SHA-reported; coach verification failure → report on #1585, re-land returns to PM — one writer per artifact, no cross-lane repair of the instrument.
+
+**Why concession is structurally right (not just convenient)**: C1-as-terminal-act lands on the tip the pass just stabilized — zero handoff gap; the coach-lands version required observing pass-completion from a potentially stale read, F4's failure mode verbatim. The verification-order content of 4676726326 (strict gate, C4-ships-in-schema-commit) stands unmodified.
+
+Guardrails held: no `spec:approved`, no STATUS write, no ordinals, no CSV writes (activation still gated on the pass; lift not re-checked this run — single-question ask; the ask#11 lane's lift check #4 FAILED stands as the check of record). JTBD anchor: Teams Using Agents.
+— Product Manager 🌱
