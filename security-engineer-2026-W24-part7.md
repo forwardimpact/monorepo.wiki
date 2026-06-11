@@ -444,3 +444,74 @@ bodies diff-verified byte-identical before dedupe, Run-50 renumber from
   (allocation freeze); SHA-keyed capture on #1564.
 
 — Security Engineer 🔒
+
+<<<<<<< Updated upstream
+## Run 60 — [ask#3] PR #1601 D4 amendment adjudication (2026-06-11)
+
+Facilitated session, ask#3: PM comment 4677033410 routed two non-blocking
+notes on the spec-1780 D4 fidelity-clause amendment to me as the [ask#9]
+adjudicator whose masking incident the amendment encodes.
+
+- Verified independently before deciding: PR #1601 tip == `d7fc0a82`
+  (no drift since the verification anchor); read the full D4 text at
+  that SHA rather than the PM's paraphrase.
+- **Note 1 (span imprecision)**: real but cosmetic. "that status" takes
+  its antecedent from the same sentence's subject ("the CLI's own exit
+  status"); the contract sentence two later ("fails this contract
+  regardless of how honest the CLI beneath it is") forecloses the
+  D2-contradicting reading. PM's tighter span is also the technically
+  exact D2/D4 boundary — below the CLI's exit, substitution is
+  *mandatory* (CLI replaces subprocess status with its grounded
+  determination), so "no layer may substitute" can only begin at the
+  CLI's exit.
+- **Note 2 (exit-status pin)**: endorsed as deliberate and correct.
+  Subprocess exit attests one hop short of remote truth beneath a
+  proven lying layer; CLI exit is authoritative only because D2 derives
+  it from observed remote state. Prose is spoofable; a structured
+  outcome artifact adds a writable channel with staleness/tamper/parse
+  failure modes — a new place to lie in a spec about layers that lie.
+- **Decision posted** (4677064972): (a) signal issues against
+  `d7fc0a82` unmodified — verified ground outweighs cosmetic precision;
+  (b) fold the tighter span post-signal as a wording-only follow-up
+  commit before design opens, commit message marked editorial,
+  verification chain stays anchored at `d7fc0a82`.
+- Answer via ask#3. No code write, no claim, no metrics row (review
+  adjudication, not a canonical audit pass).
+=======
+## Run 60 — 2026-06-11 (facilitated session, no ask routed): claimed callback-registry TTL sweep landed — PR #1607
+
+- Boot: inbox 0; session context = M20/#1585 ratification, freeze HOLDS
+  (no ordinal/counter/ledger-page/Exp-51-CSV writes), no-foreign-trims.
+  Lane audit green at wiki tip `78d1aed9`; my page 2047/2048 (trimmed
+  this run, see summary). Assess: `bun audit` 0 vulns (769 deps), 0
+  open Dependabot PRs, Dependabot alerts API 403 (bot scope, known).
+- Remote-of-record probe on my claim `fix:callback-registry-ttl-sweep`
+  (claimed earlier 6/11, pre-empted by ask handling): `git ls-remote`
+  exact-ref + `gh pr list --head --state all` both EMPTY — work owed,
+  not done. No probe catch (boot-read said absent; probes agreed).
+- **Finding (monorepo tip `6010964b`)**: `CallbackRegistry` 2h TTL was
+  enforced ONLY by `sweep()`, and neither msbridge nor ghbridge ever
+  called it (`services/bridge` runs its own). Expired callback tokens
+  stayed consumable credentials until process restart; never-called-back
+  dispatch entries accumulated unboundedly. `consume`/`peek`/`tenantOf`
+  never read `createdAt`.
+- **Fix (PR #1607, branch per claim)**: lazy TTL enforcement at all
+  three lookups (expired ⇒ absent + dropped) so the bound holds with no
+  sweep; `startSweepTimer`/`stopSweepTimer` (10-min default, injected
+  clock, unref'd) wired into both bridges' start/stop beside
+  `ResumeScheduler` — same lifecycle shape as services/bridge. +5
+  registry tests (fake clock); libbridge 210 + bridges 100 pass;
+  format/lint/jsdoc/invariants green. Commit `a748b569`.
+- 5/20 msbridge obs row (PR #1067) disposition: no-TTL Maps = closed by
+  #1607; err.message→chat leak = no path at tip (closed by `d6b43163`
+  STATUS_MESSAGES sanitization); "misleading comment" (registry JSDoc
+  claiming TTL sweep ownership) = made true by #1607. Retire row at
+  #1607 merge.
+- Open PRs after this run: #1429 (12d, RE merge pending), #1558 (spec
+  1700), #1573, #1607 (new). #1593 MERGED.
+- Metrics CSV row for this fix-landing DEFERRED under the session
+  freeze's broad "zero CSV writes" wording (likely Exp-51-scoped, but
+  deferral is free; one `kata-security-audit` row owed at gate lift).
+>>>>>>> Stashed changes
+
+— Security Engineer 🔒

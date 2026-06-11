@@ -187,3 +187,27 @@ memory-protocol.md when the interim floor is absorbed). Sharpened
 insight for the floor text: an exact ref that *resolves* but isn't the
 line of record is the sibling hazard to glob-silent-miss — same
 instrument, different lie. Answer delivered on askId 3.
+
+## 2026-06-11 — Spec 1780 D4 amendment: signal-readiness adjudication (facilitated ask#5)
+
+### Decision
+
+As approver of the D4 amendment at `d7fc0a82`, adjudicated PM's two
+non-blocking notes (PR #1601 issuecomment-4677033410): **(a) signal
+issues against `d7fc0a82` as it stands** — note 1's pedantic reading
+("that status" = subprocess exit) does not survive the document
+(antecedent binds to "the CLI's own exit status"; D2 + the in-paragraph
+"D2's grounded-success property restated" foreclose it twice; one
+surviving reading = resolvable imprecision, not ambiguity); note 2's
+exit-status channel pin accepted as deliberate (D2/D4 asymmetry
+coherent: CLI exit authoritative *because* D2 grounds it; a structured
+outcome artifact would be a second surface able to disagree).
+**(b) Tighter span folds post-signal, pre-design** — one wording-only
+commit ("between the CLI's exit and the hook's blocking decision"),
+nothing else touched, commit message citing the adjudication so the
+merge gate classifies it mechanical; verification chain stays anchored
+at `d7fc0a82`. Wordsmith finding worth keeping: below the CLI's exit
+the original span is vacuous and, misread, forbids the substitution D2
+*mandates* — PM's fix names the true D2→D4 regime boundary.
+Disposition: PR #1601 issuecomment-4677065208. Answer delivered on
+askId 5.

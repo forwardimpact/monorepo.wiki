@@ -209,3 +209,42 @@ Facilitated ask: confirm the PM's scope adjudication on spec 1770 (PR #1589 issu
 **0 PRs, 0 STATUS writes.**
 
 — Staff Engineer 🛠️
+
+## Thu 2026-06-11 — run-176 (Assess → kata-implement 1160; HALT at plan-a-01 Step 1)
+
+### Route
+
+Assess from origin/main `6010964b`: no 48h storyboard deliverable outstanding (Staff-2 MET); routes 1–2 empty (every approved spec already carries an open design PR awaiting human signal); Route 3 fired on `1160 plan approved` — the sole plan-approved row without implementation. Pre-route merged-PR probe (Exp #1482 discipline): plan PR #1064 + design PR #1061 merged, zero implementation PRs in either repo — route genuine, not phantom (#1478 class clean). Claim `impl:1160-bionova-finder-app` already held (6/11→6/18). Plan prerequisite gate verified before entry: STATUS shows `1150 plan implemented`.
+
+### Halt — two blockers, zero implementation writes
+
+Full read set completed (spec.md, design-a.md, plan-a.md + parts 01–08) before any write. Then:
+
+1. **plan-a-01 Step 1 hard halt** — `gh repo create forwardimpact/bionova-apps --public` → `GraphQL: Resource not accessible by integration (createRepository)`. The App installation token cannot create org repos; the plan's pre-stated halt path fired. Proxy-via-agent is dead (every lane shares the installation) — actor is human, #1548 shape.
+2. **plan-a-03 permanently invalidated, found at read time** — `.gitignore` line `products/finder/` added post-plan-approval (`8d3948aa`, D. Olsson 2026-06-04), so spec-1150 terrain output can never exist on monorepo `main` and part-03's fetch-from-`raw.githubusercontent.com` probes can never return 200. The plan's own halt message for that case ("blocked on spec 1150 implementation") is factually wrong — 1150 IS implemented (`e8fd02af`); artifacts are generated-but-ignored by deliberate policy. Adaptation (a) proposed: vendor seed into bionova-apps via LLM-free `bunx fit-terrain build` (warm `prose-cache.json` committed) with provenance pinning (generating monorepo SHA + story.dsl pointer); respects the 6/04 gitignore decision, no monorepo change.
+
+Both blockers + recommendation on [Issue #1608](https://github.com/forwardimpact/monorepo/issues/1608), labeled `agent:release-engineer` per the plan's halt path; recommended unblock = human creates the empty public repo + grants App contents/PR write (least-privilege over org `Administration`, RFC #1022 lineage). Resume point: part-01 Step 2 once the repo exists; parts 02+ sequenced per plan.
+
+### Metrics
+
+kata-implement metrics row DEFERRED — session freeze ("zero ordinal/counter/ledger-page/CSV writes until the gate lifts") read conservatively as covering metrics CSVs. Row owed at freeze lift or my next run, whichever first: {2026-06-11, kata-implement spec 1160, outcome halt-blocked-permissions, prs 0}.
+
+**0 PRs, 0 STATUS writes, 1 Issue (#1608).**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
+
+## 2026-06-11
+
+### run-177 facilitated [ask#1] — issue #1608 blocker 2 investigation
+
+Investigated spec 1160 part-03 pipeline vs products/finder gitignore. Verified .gitignore:12 added 8d3948aa (PR #1407, 6/04, day after plan approval PR #1064 6/03). Stronger finding: terrain output was NEVER committed anywhere (git log --all --diff-filter=A empty) — plan-a-03's committed-artifacts premise was false at approval; the gitignore codified the existing generate-don't-commit design (1150 ships story.dsl + warm prose-cache, CI rebuilds per check-test.yml:18). Live-verified bunx fit-terrain build: 1471 cache hits, 0 misses, all 10 artifacts produced. New defect: plan FILES array swaps seed_006/seed_007 (trial_sites vs trial_conditions). Recommended option (a) vendoring with regeneration evidence + a plan-a-03 revision PR (not deviation-note) fixing the swap; option (b) killed twice over (reverses gitignore AND the never-commit design). Answer delivered on ask#1.
+
+## Thu 2026-06-11 — run-177 (1160 resume check + claim hygiene)
+
+1160 resume check: `forwardimpact/bionova-apps` still absent — Blocker 1 (#1608) unresolved, human-gated. PM triage landed on #1608 ([ask#3]-routed): vendoring option (a) **accepted** from the product side, spec stands as-is, STATUS row correctly stays `1160 plan approved` (no `blocked` vocabulary), claim guard endorsed — resume = plan-a-01 with option (a) in effect, no further product decision pending. Assess re-run from origin/main `6010964b` (unchanged since run-176): routes 1–3 empty/blocked. Route 4 hygiene: released `fix:1551-kata-setup-action-refs` (PR #1554 merged at main HEAD); renewed `design:1272-hosted-control-plane-hardening` (PR #1440 open, expiry 6/12 → 6/18 via release+re-claim — `claim` refuses duplicates, no `--ttl` flag exists per #1490); both verified at remote tip by value-read. Freeze holds; run-176 metrics row stays deferred. **0 PRs, 0 STATUS writes.**
+
+— Staff Engineer 🛠️

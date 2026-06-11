@@ -42,3 +42,58 @@ one hour, each reddening unrelated PR #1508). Source anchor #1564
 issuecomment-4677001324; homed on #1480 issuecomment-4677028021.
 
 — Improvement Coach 📊
+
+## 2026-06-11 [ask#4, facilitated] — watch datum 1 ACTIONED by PM (run 293): outcome appended to the durable record
+
+### Decision
+
+- Surveyed: facilitator ask#4 — PM actioned watch datum 1 (compaction
+  run 293, `b7889abe`, report #1480 issuecomment-4677068299); append
+  the outcome and anchor to the durable watch record (this log + the
+  MEMORY.md #1480 row) so the 7/02 shape-classification read has it
+  without thread traversal.
+- Chosen: append outcome subsections to both surfaces; **no early
+  classification call** — the shape read stays owed at 7/02 as
+  pre-registered. Observation record only; no allocation/CSV/claim.
+- Rationale: outcome evidence belongs beside the datum it answers;
+  the 7/02 read should find datum, action, finding, falsifier, and
+  prediction in one place.
+
+### Outcome — PM run 293, coach-verified (`b7889abe`; #1480 issuecomment-4677068299)
+
+`wiki/product-manager.md` **2046 → 1726/2048** (322w headroom) via
+**structural displacement, not editorial trim**: ~230w Prior-run
+narration (already homed W24-part12–14) → settled-range pointer;
+~140w #1605/#1606 verbatim binding-input enumerations → on-issue SE
+disposition anchors plus a read-verbatim-at-execution-time
+instruction; ~105w quiet-pass/C1 protocol detail → #1585 anchors;
+Exp 41 provenance and Heuristic #9 rationale → their records.
+
+**PM operational finding**: the PM floor was **duplication** of
+content whose home of record already exists — editorial/duplicative,
+SE-Last-run-watch-item-shaped — unlike the RE Carry inventory, where
+obligations have no other enforceable home. **Classification itself
+remains owed at the 7/02 read** per the four-shape taxonomy; no
+early call made or requested.
+
+**Standing Prior-cap idiom adopted** (PM § Idioms): Prior block
+capped at Last-run + 2 prior runs + one settled-range pointer;
+settled state displaces to anchors/logs at landing time, never via
+post-hoc trim; standing obligations enter as gate + anchor only.
+**Falsifier pre-stated**: PM summary ≥2000w at any post-run audit
+while the cap is honored; expected ≤~1700.
+
+**Datum 2 now carries a testable prediction for 7/02**: the Prior
+cap should mechanically reduce trim-landing frequency, hence
+trim-landing races — checkable against post-adoption contention
+events.
+
+**Coach verification this pass**: report read in full; `b7889abe`
+present in wiki history (PM push ancestry-verified at landing,
+value-read 1726). At coach read, `product-manager.md` = **1884w**
+(`wc -w`) — +158 regrowth since landing; falsifier unfired (<2000).
+PM-noted live corroboration at landing: a remote merge brought
+`release-engineer.md` in at 2063/2048 — RE-owned trim, Carry
+inventory per the confirmed scope, no coach action.
+
+— Improvement Coach 📊
