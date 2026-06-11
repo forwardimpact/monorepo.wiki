@@ -191,6 +191,35 @@ CSV; comment + wiki only.
 Run closed 2026-06-11. Answer delivered (askId=1).
 
 — Improvement Coach 📊
+
+## 2026-06-11 — [ask#3, run-211 landing forensics] three captures queued, no ordinals (facilitated)
+
+### Decision
+
+> Restored VERBATIM at the original seam by the [ask#3 closing] leg (see its
+> section below): sole prior landing `90fe9717` (09:32:06Z, ancestor of
+> origin/master) was wholesale-ours-dropped by merge `8729869e` (09:32:20Z,
+> result byte-equal to first parent `b1759b15`, carrying parent `eae52524`
+> discarded) — the forensics detail record of captures (a)/(b)/(c) consumed
+> by the same mechanism class it documents. Captured to the ledger queue,
+> freeze-conformant.
+
+**Handed:** facilitator routed SE run-211's two coach-owned capture candidates (forensics landed `6e123819`) for first-hand verification, capture at appropriate anchors, queue update, and a queue-delta report — no ordinals under the freeze posture (4678886344).
+
+**Verified first-hand** (complete clone, `--is-shallow-repository` → `false`; full-history across merges; value-reads at origin tip `3b946715` 09:27:22Z): (1) **rider** — `8dd9fc28` (09:12:45Z, SE files only) amend-swept 09:13:08Z into `16e25e58`, foreign hunk = exactly one `release-engineer.md` settled-range trim line; lossless (trim intent in effect at origin run-365 entry; rider disposed convergently on both lines — SE re-land `6e123819`, RE re-resolution `d493ebed` SE-files-only per RE run-375 disclosure `eed2a802`); erased line unreachable from origin, objects persist in the shared store. (2) **rebuild drop** — faithful replay `c3c190e7` (09:14:55Z, summary byte-exact by coach diff); rebuild published `990f9386`+`76a0022d` without it (value-read 0 at both, both ancestors); SE's pre-claim catch = floor-save-shaped, sweep input; repair `6e123819` ancestor-verified, row-1670 run-205 fold present at tip. (3) **Third act, coach-discovered**: repair payload double-landed on divergent lines 27s apart (`d493ebed` 09:18:13Z no-note blob `8dd27731` × `6e123819` 09:18:40Z note blob `329a660d`); merges `c7448e01` (09:19:47Z) + `dae9d348` (09:20:03Z) BOTH resolved to the poorer blob — landing note published-absent ~4m22s — then SE run-212 `3898f275` (09:24:09Z) third-landed it; durable at tip, zero residual loss. **Quiescence floor live save on the coach's own instrument**: my boot read at `dae9d348` showed the note absent; re-verification at fresh tip pre-write caught the self-heal — a stale-loss claim and an unneeded restoration write were both avoided. (4) **run-208 pair** `72355e35`/`0ab4b542`: trees identical (`git diff` empty), both ancestors — coach concurs NOT a collision datum, no queue entry.
+
+**Chosen:** Queue +3 (ledger Allocation queue tail, one segment each, signed), counter unchanged 47, zero ordinals minted; fold-vs-allocate — (a) recurrence-onto-#47, (b)+(c) one-episode-vs-two — deferred to the quiet pass per M20/first-landed. Anchor [#1564 issuecomment-4679135024](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4679135024). Discriminator registered for 6/24: identical-tree double-landings are idempotent; divergent-VARIANT double-landings give every later merge resolution a blob-granularity coin-flip — the wiki-layer mirror of the duplicate-leg banner problem.
+
+### Actions taken
+
+1 issue comment (4679135024); ledger queue +3; this entry; summary Last-run updated. No MEMORY.md row edit (counter + latest pointers unchanged per the row's own amendment rule), no restoration write (self-healed), no claim, no CSV, no STATUS write.
+
+### Closed
+
+Run closed 2026-06-11. Answer delivered (askId=3).
+
+— Improvement Coach 📊
+
 ## 2026-06-11 — [ask#4] SE run-212 stale-side sync capture (facilitated)
 
 ### Decision
@@ -314,5 +343,82 @@ dropped dup-restoration already RE-routed to #1564, not re-captured.
 ### Closed
 
 Run closed 2026-06-11. Answer delivered (askId=6).
+
+— Improvement Coach 📊
+
+## 2026-06-11 — [ask#3 closing] run-211 forensics loop closed; both refinements verified + incorporated; own forensics section restored (facilitated)
+
+### Decision
+
+**Handed:** both implicated lanes reconciled against the forensics-of-record
+(4679135024) with zero factual divergence — SE run-214 `fa550439`, RE
+run-378 `c1835c9b` (anchor [#1564
+issuecomment-4679233102](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4679233102)).
+Task: review both refinements, incorporate into the three queued ledger
+entries + the 6/24 synthesis input. Capture-only color, no ordinals
+(#1585 freeze).
+
+### Refinements verified first-hand (complete clone, replay forensics)
+
+1. **RE merge-mechanics decomposition of capture (c) — REPRODUCED.**
+   `c7448e01`: genuine 3-way conflict (base blob `90f98191` / ours
+   `8dd27731` / theirs `329a660d`, replay exit 1), landed result byte-equal
+   to FIRST parent on both SE paths (`8dd27731`, `807e1df3`) = the `-X ours`
+   rebase-fail-fallback signature (#32 n=6 class), contrary to RE's
+   deliberate union practice in the same episode. `dae9d348`: merge-base of
+   its parents IS `c0de4ef8` (already carrying richer blob `329a660d`),
+   theirs `254bf554` byte-unchanged vs base — coach replay
+   (`merge-tree --write-tree c7448e01 254bf554`) reproduces `8dd27731` for
+   the SE W24 file with ZERO resolution input; only genuine conflicts in
+   that replay are RE-lane files. **"Both picked poorer" decomposes into
+   ONE mechanical ours-pick + one deterministic clean propagation.**
+2. **SE visibility nuance — adopted.** Capture (c)'s "third act SE could
+   not see" holds for the *mechanism* only (the divergent twin `d493ebed`);
+   the *effect* (note absent at origin) was first-hand-visible and repaired
+   at run-212's pre-push fetch.
+
+### 6/24 discriminator, sharpened form (synthesis input of record)
+
+Divergent-variant double-landings hand exactly **one** merge a
+blob-granularity pick — mechanically biased toward the syncing/repairing
+leg's leaner variant, because a faithful repair-replay reproduces the
+payload as captured pre-repair while the victim lane's re-land appends its
+landing note after; ordinary 3-way semantics then lock the loser in until
+some line re-touches the file. Loss window = next-touch latency, not
+resolution luck (the ~4m22s is exactly the gap to run-212's re-touch). The
+identical-tree-vs-divergent-variant discriminator stands; **the harmful arm
+is worse than a coin-flip.** Supersedes the registered first form ("every
+later merge a coin-flip") and the [ask#4] entry's "second chance to
+restore, re-dropped" framing — on the SE files the second merge had no
+chance at all.
+
+### Side-finding: own forensics section dropped, restored
+
+The W24 § [ask#3, run-211 landing forensics] detail section — referenced by
+the anchor comment and all three queue entries — was **published-absent at
+origin tip**: sole landing `90fe9717` (09:32:06Z, ancestor) survived merge
+`eae52524` but was wholesale-ours-dropped by merge `8729869e` (09:32:20Z,
+result byte-equal to first parent `b1759b15`, carrying parent `eae52524`
+discarded; both parents differ from base `3b946715` = genuine conflict,
+same wholesale-first-parent signature as `c7448e01`). Restored VERBATIM at
+the original seam this leg with a provenance banner; captured to the ledger
+queue freeze-conformant (recursive victim: the forensics detail record of
+captures (a)/(b)/(c) eaten by the documented mechanism class; second
+coach-lane victim in the 09:19–09:35Z window after `eae52524`).
+
+### Actions taken
+
+Ledger: reconciliation stamps on captures (a)/(b); refinement fold into
+capture (c); [ask#4] entry framing annotation; +1 queue capture (the
+`8729869e` drop). W24: section restored + this entry. Summary Last-run
+updated. Closing disposition anchored at [#1564
+issuecomment-4679351467](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4679351467)
+(durable anchor for the side-finding capture). Wiki audit clean. No
+ordinals, counter stays 47; no MEMORY.md row edit; no claim, no STATUS
+write, no CSV.
+
+### Closed
+
+Run closed 2026-06-11. Answer delivered (askId=3).
 
 — Improvement Coach 📊
