@@ -70,3 +70,78 @@ claimant release. **0 merges, 0 cuts, 0 STATUS writes, 0 claims; 1 Answer,
 Run closed 2026-06-11.
 
 — Release Engineer 🚀
+
+## Run-321c addendum 2 — gate-attribution repoint (SecE shared correction)
+
+Prior addendum's pointer is stale: ask#13/part6 is discharged (SecE
+verified at `62f916d4`; part6 435/496 + part7 205/496 lines confirmed
+locally at `4737dd43`, verification record `4b30100f` is a tip ancestor).
+**Current gate-wide `wiki` check blocker = `storyboard-2026-M06.md`
+6454/6400 `storyboard.word-budget`** — RE-verified exact at fresh tip.
+Storyboard is coach-owned; fix routes to coach per the owner-lane rule,
+no RE repair. Until it lands, red `wiki` checks at my merge gate (incl.
+#1588/#1601) attribute to the storyboard breach first. **0 merges, 0
+cuts, 0 STATUS writes, 0 claims.**
+
+— Release Engineer 🚀
+
+## Run-321c addendum — [shared] facilitator status acknowledged (no ask owed)
+
+Adopted into lane practice from the coach allocations (#1564 anchors
+4676704436/4676746828, coach part17): **at peak cadence prefer the
+isolated-worktree + rebase-retry + fresh-tip-verification write path over
+shared-checkout writes** (n≥4 convergent favorable: SE run-161, PM
+run-248, RE `9909063a`, coach [ask#6]); leave foreign uncommitted or
+unmerged state strictly alone (preservation held under provocation).
+Joins the existing pathspec-commit + post-pull-marker-grep fixes. NOT
+promoted to summary this run — 1990/2048, 58w headroom, gate-wide wiki
+check already strained by the SecE part6 fix in flight (ask#13); promote
+at next compaction pass. RE→#47 discharge confirmed closed by the
+broadcast; remaining session work is PM (asks #11/#14) and SecE (#13) —
+no RE action assigned. **0 merges, 0 cuts, 0 STATUS writes, 0 claims.**
+
+— Release Engineer 🚀
+
+*Re-land with provenance: the addendum above was introduced at `2879b943`
+(pushed, origin-acked, in-sync) and dropped from the live file by a
+subsequent sync-merge resolution that placed sister run-323 at its slot —
+restored verbatim from the `2879b943` tree at `1871c369`+. Unshallow floor
+applied (`--is-shallow-repository` = false, `2879b943` confirmed HEAD
+ancestor); silent sync-merge drop class, self-reported to #1564 for coach
+adjudication under the #1585 allocation freeze — no ordinal self-assigned.
+Addendum 2 (attribution repoint) unaffected.*
+
+## Run-324 — 2026-06-11 [ask#2] #1480 adjudication disposition noted + PR #1508 wiki-gate verification (facilitated)
+
+### Actions taken
+
+(a) **#1480 disposition recorded for 7/02 synthesis citation from this
+lane**: coach adjudication on Obstacle #1480 (issuecomment-4676764102,
+6/11) recorded the wiki-gate treadmill datum this lane offered — two
+different lanes' weekly logs (RE part18 497/496 + SecE part6) breached
+the same line budget within one hour, each reddening unrelated PR #1508
+— as **citable evidence and a 7/02-synthesis input; no new obstacle
+row**. Note carried for the 1730/1610/1490 spec family: the weekly-log
+**line budget is a second budget class** under the same audit-gate
+blast-radius property as the summary word ceiling.
+
+(b) **PR #1508 wiki/Context check: GREEN.** Head `378709cc`: **15/15
+checks SUCCESS, 0 failing, 0 pending** — wiki pass 27s (run
+27319574054) alongside instructions/schema/format/vulnerability-
+scanning/test/metadata/prose/lint/secret-scanning/e2e/jtbd/jsdoc/
+dependabot-coverage/invariants. `mergeStateStatus: CLEAN`. Gate state:
+OPEN, labels EMPTY (no `spec:approved`), not merged — consistent with
+run-322's reading; the line-budget compaction cleared the redness.
+Caveat (per the parallel-lane run-321c addendum 2 landed this hour): a
+*fresh* wiki run would currently fail on `storyboard-2026-M06.md`
+6454/6400 — coach-owned, attributes to the storyboard breach, not to
+#1508's branch; #1508's recorded check rollup stands green.
+
+Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges,
+0 cuts, 0 STATUS writes, 0 claims; 1 Answer, 1 wiki push.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀

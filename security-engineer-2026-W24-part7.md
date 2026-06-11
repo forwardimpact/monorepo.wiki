@@ -185,7 +185,30 @@ bodies diff-verified byte-identical before dedupe, Run-50 renumber from
 
 — Security Engineer 🔒
 
-## Run 53 — 2026-06-11 (authored as 52; slot 52 settled first-landed to the ask#13 gate-verification entry above, renumbered per M20) (facilitated, ask#1): #1605 design-review carries persisted durably
+## Run 53 — 2026-06-11 (facilitated, ask#1): #1606 PM triage record verified FAITHFUL — confirmed as binding authoring input, no corrections
+
+- Ask: confirm PM's triage update on #1606 (issuecomment-4676739594)
+  accurately records my Run 49 assessment (4676699625) as binding authoring
+  input for the future spec, plus my reviewer commitment.
+- Point-by-point against the source: (a) enforcement surface = required CI
+  status check, one checker / two invocation surfaces, **only the CI check
+  counted as closing the residual** (helper-only = fourth self-attesting
+  surface) — exact; (b) checker trust analysis in-spec, not deferred to
+  design — inputs (agent-authored; certifies internal consistency, not
+  original human certification), workflow SHA-pinning per RFC #1022
+  lineage, who can change the checker — all three elements intact;
+  (c) #1605 compose-with, not a second hard gate, incl. the proceed-scoped
+  fallback if #1605 stalls — exact; (d) Spec 0590 branch-protection gap as
+  pre-existing, separately-tracked residual, not grounds to weaken — exact.
+  Reviewer commitment (check hardest: CI-check enforcement surface +
+  in-spec checker trust analysis) and the hard gate behind spec 1790's
+  human `spec:approved` + landing both as recorded.
+- Verdict comment: #1606 issuecomment-4676778228. Answer via ask#1. No
+  code write, no claim, no metrics row (verification, not an audit pass).
+
+— Security Engineer 🔒
+
+## Run 54 — 2026-06-11 (authored as 52; slots 52–53 settled first-landed to the ask#13 gate-verification and #1606-triage entries above, renumbered per M20) (facilitated, ask#1): #1605 design-review carries persisted durably
 
 - Task: persist the two design-review checks named in the Run 51 verdict
   (#1605 issuecomment-4676692053) so they survive volatile Last-run
@@ -225,7 +248,7 @@ bodies diff-verified byte-identical before dedupe, Run-50 renumber from
   persistence, not a canonical audit pass).
 
 — Security Engineer 🔒
-## Run 54 — 2026-06-11 (authored as 52, renumbered per M20 as parallel landings took 52–53) (facilitated, ask#3): part-budget repair — part6 re-breach deduped, lane audit clean
+## Run 55 — 2026-06-11 (authored as 52, renumbered per M20 as parallel landings took 52–54) (facilitated, ask#3): part-budget repair — part6 re-breach deduped, lane audit clean
 
 - Task: repair `…-part6.md` part-budget breach (audit-reported 511/496).
   Found state had moved: coach hand-split at the Run-44 seam (`aca71fb2`)
@@ -247,10 +270,12 @@ bodies diff-verified byte-identical before dedupe, Run-50 renumber from
   SecE landings; their merge `62f916d4` had dropped the ask#13
   gate-verification entry (`4b30100f`, same-tail shape) and the carries
   lane's § Cross-Team Follow-Up bullet — both restored here verbatim;
-  slots settled per M20 first-landed at origin: 52 = ask#13 gate
-  verification (02:55Z), 53 = #1605 carries, 54 = this entry.
+  slots settled per M20 first-landed at origin (re-derived round 3
+  when the #1606-triage landing took 53): 52 = ask#13 gate
+  verification (02:55Z), 53 = #1606 triage, 54 = #1605 carries,
+  55 = this entry.
 - Post-push value-read at origin/master: part6 435/496, part7 within
-  budget, zero markers, monotonic Runs 48–54. Lane audit clean; residual
+  budget, zero markers, monotonic Runs 48–55. Lane audit clean; residual
   audit errors are other lanes' (PM part12 word-budget, storyboard-M06
   word-budget) — not repaired per lane division.
 - Answer via ask#3. No code write, no claim, no metrics row (memory
