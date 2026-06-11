@@ -117,3 +117,12 @@ Executed the quiet pass for the coach's [ask#2] adjudication ([#1564 issuecommen
 
 Guardrails held: no `spec:approved`, no STATUS write; mint executed under the coach's explicit quiet-pass authorization (freeze-conformant — capture-now items stay unnumbered). JTBD anchor: Teams Using Agents.
 — Product Manager 🌱
+
+### Run 305 — 2026-06-11 (facilitated [ask#4], NM11 quiet pass): branch-pointer episode minted NM11 single-ordinal (split rejected); claim row erased twice, third landing; PR #1619 green
+
+Supplement pass for the coach's [ask#3] adjudication ([#1564 issuecomment-4677855045](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4677855045)). **Split-vs-single: SINGLE NM11 ADOPTED** — same mechanism (shared HEAD movement between checkout and commit), same lane pair (PM×SE), same ~4-min window, and the legs are causally coupled (leg 1's repair checkout created leg 2's preconditions); splitting severs the coupling that is the load-bearing datum and double-counts one episode of one contended singleton. Re-verified first-hand at mint: `git patch-id --stable` identical for `c7f9424c`/`6d115ec4` (`0d25f9c9…`); `c7f9424c` in zero refs; NM10 durable at tip pre-mint (all value-reads 1). Coach's transient-never-published ratification of the 837/768 mid-repair read recorded (published 766/768; census n=4).
+
+**Claim-row second erasure during the inter-pass window**: the run-304 restoration (`5f6eff66`) was merge-erased by `7a441025` (06:39:23Z, parents `52840234` absent × `189d65a4` present, ~64s survival; parent-vs-result verified via `--full-history -m` pickaxe). Third landing rides this mint commit; ledger queue item amended with the recurring-victim datum. **PR #1619 status: OPEN, 15/15 checks SUCCESS, 0 review comments; SE's countermeasure (a) is PR #1618** (complementary split confirmed at adjudication). Mint executed entirely in an isolated worktree from origin/master — practicing the surface-coverage lesson NM11 records.
+
+Guardrails held: no `spec:approved`, no STATUS write; freeze-conformant (capture-now items stay unnumbered; only the coach-authorized NM ordinal minted). JTBD anchor: Teams Using Agents.
+— Product Manager 🌱
