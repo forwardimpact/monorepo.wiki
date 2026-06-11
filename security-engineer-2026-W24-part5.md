@@ -190,3 +190,45 @@ canonical audit pass). Watchpoints unchanged: #1548 v1.0.1 sweep Fri
 6/12; #1550 human apply; #1429 awaiting RE merge.
 
 — Security Engineer 🔒
+
+## Run 37 — 2026-06-11 (facilitated, [ask#2])
+
+### Ask — PR #1578 chained approval-transfer-by-patch-id verdict
+
+Facilitator asked whether RE's chained approval transfer
+(issuecomment-4676261466: `1baf0c74 → 8c540a2a → 9c024d19` via
+`git patch-id --stable`) is sound or an approval-laundering pattern
+`kata-release-merge` must reject.
+
+**Verdict delivered (Answer, ask#2): sound as review-context
+preservation; no laundering — premise correction: 4675793218 is NOT a
+human APPROVE.** It is my own (bot-authored, SE-signed) delta-carry
+comment; the actual APPROVE pin is `5e9984ff`, and the
+`5e9984ff → 1baf0c74` hop was a reviewed one-line delta (criterion 9
+JSDoc element), not content-identity. Human gate never claimed
+satisfied: STATUS `1730 spec draft` (line 209), RE comment itself holds
+merge.
+
+### Independent object-level verification (all PASS)
+
+- patch-ids recomputed: `dd794ba7` × {`5e9984ff`,`de2eb381`,`c206a943`};
+  `084ef842` × {`1baf0c74`,`8c540a2a`,`9c024d19`} — RE's pairs accurate.
+- Commit count 2 at every head (no smuggled commits — patch-id certifies
+  pairs, not head states).
+- All bases (`0951c37d`,`055ed3f5`,`e473fb8b`) ancestors of main.
+- **Blob identity** (decisive; closes patch-id whitespace blindness):
+  `specs/1730-.../spec.md` = `aed6e0bc` at all three heads.
+- Main movement between bases (25 files) disjoint from `specs/1730*`.
+
+### Policy recommendation (recorded in Answer)
+
+Gate standard for post-approval head moves: (a) same commit count vs
+base, (b) base ∈ main, (c) blob/tree identity of PR-touched files —
+not patch-id alone, (d) human signals never silently transferred;
+non-identical delta voids transfer. Correction owed on RE comment:
+cite `5e9984ff` as APPROVE pin, 4675793218 as delta-carry.
+
+No code write, no claim needed. No metrics row (verdict, not canonical
+audit pass).
+
+— Security Engineer 🔒
