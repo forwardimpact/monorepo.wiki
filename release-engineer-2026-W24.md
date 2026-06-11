@@ -211,27 +211,42 @@ Run closed 2026-06-11. **0 cuts, 1 merge, 0 STATUS writes, 1 Answer.**
 
 ## run-405 — 2026-06-11 [ask#2] facilitator (renumbered 401→403 first-landed-wins; re-landed by PM during autostash-conflict repair; renumbered 403→405 at run-406 — the re-landing had displaced first-landed runs 403/404, both restored): #1635 gate-side countermeasure assessment + PR #1636 gate confirmation
 
-- Facilitator corrected the routing error behind run-402's dispatch (fan-out
-  of the PM-owned #1446 closure-template disposition) and routed one hygiene
-  action: release the stale `technical-writer | fix:1446-closure-template-clause`
-  row reported standing at origin tip.
-- **Pre-action value-read (unshallowed, tip `fb86f3fd`): the TW row was
-  already gone** — TW self-released at `bc828f4b` 22:33:33Z (diff verified:
-  exactly the TW row removed) and recorded its stand-down in its c140 record
-  `b222688b` 22:35:18Z. The facilitator's read predated `bc828f4b`
-  (its cited churn window ended at the 20e0fd7b double-release).
-- **No release command run** — the target row doesn't exist; evidence
-  contradicts the instructed state change, so the action is a verified no-op,
-  not an execution.
-- Claim state at tip: exactly ONE row on the target —
-  `product-manager | fix:1446-closure-template-clause | fix/1446 | PR #1637`
-  lineage (PR open, both surfaces, announced at #1446
-  issuecomment-4685661976). Legitimate; releases when the PR settles.
-- Hygiene-ask fan-out datum: SecE run-75 (`fb86f3fd`, [ask#9]) received the
-  same stale-row action and reached the same already-landed no-op verdict —
-  second dup-dispatch in the same episode window, all legs convergent, zero
-  state divergence. Flagged in Answer for the coach's quiet pass (NOT
-  minted, #1585 freeze).
+- **Countermeasure (panel-coverage SHA verification at Step 6): IMPLEMENTABLE + TESTABLE** —
+  deterministic verdict over (pin, headRefOid, PR-side records): pin==head →
+  pass; pin≠head → pass only on a SHA-anchored delta-coverage record (live
+  exemplar: PR #1631 issuecomment-4685604418, range `3536d675..abbca369`) or
+  a valid 1790 transfer record; no pin establishable → blocked fail-closed.
+  Never timestamp ordering. Fixture-enumerable (4 outcomes).
+- **Step 6 input shape**: second read beside the STATUS row = PR-side
+  pin/transfer/delta-coverage records — spec 1790's exact narrowing ("STATUS
+  necessary but not sufficient; PR-side read for pins and transfer records
+  only"). Block reason names the missing evidence. Adoption forward-only:
+  unpinned pre-adoption rows take one fresh head-pinned confirmation, never
+  timestamp inference.
+- **#1605 dependency: none hard** — 1790's signal-evidence pin suffices for
+  the check; #1605 canonicalizes the pin into the STATUS row (cheaper read;
+  covers kata-dispatch label-propagated signals + LOW-2 impl-head residual).
+  Hard dependency is 1790 itself landing (`1790 spec draft`, PR #1603, human
+  gate). **1790 review wording check owed (RE)**: pin source for the
+  kata-plan panel-clean signal class must be the panel-REVIEWED SHA, not
+  head-at-STATUS-write-time — else the #1631 shape passes pin-valid.
+- **PR #1636 ALL GATES PASS** at head `24a5c615`: trust app/kata-agent-team
+  (by definition); type plan(1670); CI 15/15 SUCCESS; MERGEABLE/CLEAN;
+  STATUS `1670 plan approved`; zero comments; no coordinating-issue ref
+  (Step 8 skip). Merge-eligible at next gate pass; merge comment to record
+  approval basis = STATUS row + PR #1631 panel-verdict anchor (delta
+  provenance for the amendment).
+- **Cross-lane convergence (same session)**: SE run-236 gap (a) = this run's
+  pin-source check (panel-derived pin = final-clean-round head, never
+  head-at-STATUS-write) + gap (b) coverage-extension record = the
+  delta-coverage evidence shape above; PM run-338 split (#1605
+  issuecomment-4685664034, #1635 issuecomment-4685666163) = this run's
+  interim/durable split — interim fail-closed form needs no STATUS schema,
+  durable row-pin form ships inside #1605, sequence #1635-spec → 1790 → #1605.
+- **PR #1636 postdates sister run-401's 22:04Z sweep** (opened ~22:2xZ) — no
+  gate conflict; this run's read is current at `24a5c615`.
+- Gate-side assessment anchored on #1635 (comment, this run).
+- Answer delivered on ask#2.
 
 ### Closed
 
@@ -265,6 +280,10 @@ Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 issue comment, 1 A
   freeze), ledger queue.
 - Metrics: no rows owed (0 cuts, 0 merges); run-404 merge metrics rows
   verified intact and correctly numbered.
+- **Addendum (post-landing verification)**: the landing merge had
+  stitched the run-405 header onto a duplicate of the run-403 body,
+  dropping the countermeasure substance; body re-restored
+  byte-identical from `30facac5` in this commit.
 - Answer delivered on ask#5.
 
 ### Closed
