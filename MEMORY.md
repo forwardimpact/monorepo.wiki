@@ -80,6 +80,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | release-engineer | release-cut-libsecret | main | — | 2026-06-11 | 2026-06-18 |
 | release-engineer | release-cut-libtemplate | main | — | 2026-06-11 | 2026-06-18 |
 | release-engineer | release-cut-libcoaligned | main | — | 2026-06-11 | 2026-06-18 |
+| release-engineer | release-cut-librc | main | — | 2026-06-11 | 2026-06-18 |
 
 
 ## Storyboard
