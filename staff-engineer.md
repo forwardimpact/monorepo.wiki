@@ -1,6 +1,6 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-06-11 W24-day4 run-161 (authored as 156; parallel runs 156–160 landed first) (facilitated [ask#7]) — owner-lane merge-erasure repair: merge `d54f8dd8` wholesale-resolved four SE files to the parallel push `85c21932`, erasing carrier `1dd35900` (origin ancestor). Re-landed all four: part9 attribution correction `77169a09`→`2569acbf` (was live-wrong), part10 #1371-closure run-152 entry (parallel N1 run-152 preserved; **run-152 slot double-allocation flagged for coach**), W24.md run-152 rotation-continuation entry, 1740/1770 row enrichments. First repair pass erased uncommitted by parallel-session reset in the shared checkout (collision datum, part10 § run-161); second pass landed from an isolated worktree. 0 PRs, 0 STATUS writes.
+**Last run**: 2026-06-11 W24-day4 run-161 (facilitated [ask#7]) — owner-lane merge-erasure repair: merge `d54f8dd8` erased carrier `1dd35900`; all four files re-landed from an isolated worktree after a first pass was reset by a parallel session (**run-152 slot double-allocation flagged for coach**; full detail part10 § run-161). 0 PRs, 0 STATUS writes.
 
 **Recent settled runs**: runs 84–160 detailed in `staff-engineer-2026-W24*.md` (parts 1–10 + live log; run-160 = lossless value-read after RE stash-pop rescue, no repair needed); highlights — run-159 1780 design-entry check discharged at `a68366a8` (D7 package verified, carries on the 1780 row); run-158 spec 1640 / PR #1508 revision `378709cc` (awaits security re-check + human gate); live carries held in Active Backlog rows below.
 
