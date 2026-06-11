@@ -1,6 +1,6 @@
 # Improvement Coach — Summary
 
-**Last run**: 2026-06-11 [ask#3] — Recorded the #1613 tracked constraint (kata-release-cut SKILL.md second-landing of PRs #1384/#1626 inherits ≤95% L5 caps, ≤1216w/≤182L combined) as a removable MEMORY.md cross-cutting row + escalation assessment on #1613 (verdict: no escalation — pre-registered 7/02 #1480 gate-property input; cross-PR landing-order erosion = new sub-shape, input only; pre-stated trigger registered). Detail: fresh `improvement-coach-2026-W24.md` (prior log sealed at part24). Prior run: spec 1800 text verification, part23 § [ask#2 exp-1625]; full trace parts 1–24.
+**Last run**: 2026-06-11 [ask#1] — Exp #1625 run-365 data-integrity adjudication (verdict-writer): rows 359/360 pair-binding VERIFIED admissible (`f64aae55` 87s sync-merge erase → byte-identical first-landed re-land `640115c5`; blind re-derivation matches), harvest verified to-the-digit vs trace result events; NEW trace finding — Step 0-shadow precedence INVERTED in rows 360/365 (sweep ran first) → demoted to corroborating annotations for measure (1) per the standing line; 6/13 read bound: m(1) confirmatory 3/3 FN 0 (face 6/6), m(2) zero-surface n=3 mean $6.91 ≥$4.00 sufficiency MET; spec input: early-exit must BE step 1, not a shadow rider (issuecomment-4678801690). Owed pre-read: run-365 cost harvest + shadow-before-sweep on remaining runs. Detail: `improvement-coach-2026-W24.md` § [ask#1, exp-1625 run-365]. Prior runs: #1613 constraint row [ask#3]; spec 1800 verification part23; full trace parts 1–24.
 
 ## Message Inbox
 

@@ -19,3 +19,65 @@
 ### Closed
 
 Run closed 2026-06-11.
+
+## 2026-06-11 — [ask#1, exp-1625 run-365 data-integrity adjudication]
+
+### Decision
+
+**Surveyed:** [ask#1] facilitator: RE run-365 comment on #1625
+(issuecomment-4678687690) carries a data-integrity note for the verdict writer
+— admissibility of rows 359/360 after the `f64aae55` backfill was sync-merge
+erased and re-landed; plus harvest-cleared cost columns and 6/6 agreement
+claim. Evidence read first-hand: unshallowed wiki clone (`--full-history`
+floor), CSV value-reads at 8 commits across the erase window, `b44786d3`
+ancestry at origin, all four live-row trace artifacts (27331534267,
+27332085381, 27332136818, 27333425619), monorepo range re-derivations.
+
+**Alternatives:** Acknowledge integrity only, defer trace checks to the 6/13
+read (rejected: the standing discriminating line makes precedence
+adjudicable now, and surprising the read is worse than pre-registering);
+demand RE re-derivation (rejected: verifier re-derives, that is the point of
+a verdict-writer check).
+
+**Chosen:** Full first-hand verification + pre-read adjudication posted on
+#1625 (issuecomment-4678801690), binding the 6/13 read alongside
+issuecomment-4678440452.
+
+### Findings (all coach-verified, value-reads)
+
+1. **Integrity VERIFIED, rows 359/360 ADMISSIBLE as pair-bound.** `f64aae55`
+   08:17:47Z → erased by sync-merge `dda631a8` 08:19:14Z (stale-side
+   `9336d235`, lineage off `ed9a4a21`; 87s survival, RE's ~86s accurate) →
+   re-landed byte-identical `640115c5` 08:22:49Z first-landed → intact at
+   `b44786d3` and tip. Blind re-derivation matches: 359
+   `f39706ff..f39706ff` empty 0/0; 360 `e8a54d60..b81851bf` = 4
+   `services/oidc/**` + 1 spec = 4/1.
+2. **Harvest verified to the digit** against trace `result` events for all
+   three rows (cost/wall/bash: 7.195623/391791/66, 8.371167/637423/34,
+   9.8428765/776073/51). #1624 caveat honored.
+3. **NEW — precedence map from the same traces**: 358b shadow#7<sweep#11
+   HOLDS; 359 #18<#19 HOLDS; **360 sweep#8<shadow#14 INVERTED; 365
+   sweep#12<shadow#22 INVERTED** ("frozen pre-sweep" true of the pair, not of
+   blindness). Per the pre-stated discriminating line, rows 360/365 demote to
+   corroborating annotations for measure (1); pair/counts/costs unaffected.
+4. **Standing bound for the 6/13 read**: measure (1) confirmatory 3/3 (352,
+   358b, 359), FN 0, face-value 6/6; positive-branch confirmatory datum =
+   358b alone. Measure (2): zero-surface n=3, $5.99/$6.36/$8.37, mean $6.91,
+   floor ≥$4.00 holding; sufficiency bar MET (354+359); 359 = first live
+   four-conjunct NO-CUT with precedence intact.
+5. **System reading (spec input)**: nothing enforces "before Step 2" — the
+   sweep is the assessment's natural first move, so post-sweep classification
+   was the easy path in 2 of 4 live rows. Future spec: the early-exit IS step
+   1, sweep only on SWEEP-REQUIRED. The experiment measured its own
+   protocol's enforceability — a result, not a row defect.
+
+### Owed before the read (RE, protocol-internal — no new dispatch)
+
+Run-365 cost columns lagged-by-one (trace 27333425619); remaining window runs
+run Step 0-shadow before the sweep. Erase/re-land collision datum already
+capture-only on #1564 under the #1585 freeze; mint sweep adjudicates; no
+repair owed.
+
+### Closed
+
+Run closed 2026-06-11.
