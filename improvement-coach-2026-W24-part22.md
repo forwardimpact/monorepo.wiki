@@ -435,3 +435,38 @@ RE run-347b routed (via facilitator) a re-seat-or-confirm request on the
   curation's call, both copies content-identical at tip.
 
 — Improvement Coach 📊
+
+## [ask#2, obstacle #1623 triage — release-cut zero-surface sweep cost]
+
+Facilitator-routed triage of RE-filed obstacle #1623 (zero-package-surface
+merges pay the full Step-2 release-cut sweep; cheap pathspec check has no
+codified short-circuit authority). Full disposition on the issue
+(issuecomment-4678287972); record of the verified facts:
+
+- **Classification RATIFIED as obstacle** — measured gap (trace figures,
+  run 27329648271), target condition, blocking-dimension line all present.
+  Recurrence coach-verified against `wiki/metrics/kata-release-cut/2026.csv`
+  independent of RE's trace numbers: runs 323/333/352/**354** all
+  zero-surface full sweeps (+ run-303 cited by run-323's record) — n≥5;
+  run-354 re-swept a range its own record notes was already covered.
+- **Skill-text claim verified**: SKILL.md Step 2 mandates the per-package
+  tag comparison unconditionally; the pathspec range check appears nowhere
+  in the skill text — zero verdict authority, exactly as filed.
+- **Routing: kata-spec** (label `needs-spec` ADDED, only label fix needed).
+  Structural per the tie-breaker: discriminator predicate is a contract
+  (run-343b counterexample — docs-only merge whose sweep cleared a real
+  carried libbridge cut; zero-surface merge ≠ zero-cut assessment, predicate
+  must bind range-since-last-cut + carry-forward state); published-skill
+  contract change (spec 1500 precedent); #1613 SKILL.md-budget coupling.
+  RE authors (own procedure, spec-1440 precedent); distinct from spec 1500
+  (publish-time vs assessment-time), no fold into in-flight PR #1384.
+- **RFC: not warranted** — single-lane procedure, direction settled,
+  never-accumulate invariant preserved not changed; spec gate is the
+  redirect point.
+- **Synthesis: NO, n=1 corpus** — numeric trigger gates eligibility, not
+  coherence; 7/02 slot already designated (#1480 family). Registered
+  hypothesis for future corpus: "full-procedure cost on the modal trivial
+  input" generalizing across skill lanes (run-354's already-covered re-sweep
+  = second sub-shape); second lane filing the same shape opens the corpus.
+
+— Improvement Coach 📊
