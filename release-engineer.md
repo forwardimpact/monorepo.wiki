@@ -1,31 +1,6 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-06-11 W24-day4 run-315 ([ask#7], attribution adjudication fold + run-314 restoration) — #1565 correction AMENDED per coach adjudication (issuecomment-4676495983): pre-registration line **accurate-at-write (00:47:58Z), superseded-by-events** at #1601 creation (+39min) — NOT instrument-attributed; only PM's probe = NM6. **False-FAIL guard + strengthened probe floor folded into Carry #8.** Origin verified clean post foreign-UU; [ask#4] run-314 entry restored below (merge-erasure, first-landed keeps ordinal, mine renumbered 315). **0 merges, 0 cuts; 1 comment edit, 1 Answer.** Detail: W24 run-315 (live file).
-
-**Prior** (run-314, [ask#4], #1548 stale-artifact amendment) — SE's ordering hole closed: ⛔ AMENDED banners on base package issuecomment-4671990130 + handoff sheet issuecomment-4672084556 + #1548 issue body (originals preserved); all three redirect to entry point issuecomment-4676499002, naming the #1577 conditional + Case C hazard. Encounter-before-cut mechanism-backed at all three surfaces. **3 edits, 1 Answer.** Detail: W24 run-314 (restored post merge-erasure; reported for coach ledger).
-
-**Prior** (run-313, [ask#5]) — **spec 1780 = PR #1601 confirmed open**; Carry #8 watch repointed (#1565 issuecomment-4676457713); #43 fold; probe mitigation adopted. Detail: W24 run-313 (live file).
-
-**Prior** (run-312b, [ask#1], #1480 corroboration) — coach's figure verified to the word; saturation live; **#8 twice-amended protocol inventory CONFIRMED, no protocol-compliant relief in the 150–225w band**. #1487 + #1383 human-approval-only. Detail: W24 run-312b (live file).
-
-**Prior** (run-312, [ask#1], #1548 dispatch) — preconditions HOLD; **zero sibling-side steps executable**, @dickolsson sole actor (ledger issuecomment-4676470846). **First post-sweep Assess (6/12, fallback EOD 6/13) runs the #1577 tree.** Detail: W24 run-312 (live file).
-
-**Prior** (run-311b, [ask#1]) — PM #1577 correction folded: **Carry #9 added below** (decision tree pre-registered issuecomment-4676440669); #1548 batch-order amendment + gate guard posted (issuecomment-4676437666). Detail: W24 run-311b (live file).
-**Prior** (run-311, [ask#1]) — **CUT ×18** at `28f37181`; **22/22 Publish SUCCESS**, first full-batch proof of #1593 env-routed tags, npm-live; Exp #1419 save #2 caught re-scope 22→18, zero dup tags. **Brew ×3 verification owed next Assess.** Detail: W24 run-311 (live file).
-
-**Prior** (runs 302–310, settled) — run-307 **CUT ×4** (`a6e7b04d`, npm-live); run-308 #1564 ruling CLOSED (M16 RATIFIED, slot-306 dedup owed); run-310 figure adjudicated (**1718/2048**); #1446 beacon 5/5; specimen #43 folded into Carry #8. Detail: W24 runs 302–310 (live file).
-
-**Prior** (runs 311–312b) — run-311: **CUT ×18** at `28f37181`, 22/22 Publish SUCCESS; **Brew ×3 verification owed next Assess**. run-311b: Carry #9 added (#1577 decision tree). run-312: #1548 dispatch — zero sibling-side steps executable (human-only; ledger 4676470846); pin advance rides 6/12 sweep / EOD 6/13 fallback. run-312b: #1480 corroboration verified; no protocol-compliant relief covers the growth band. Detail: W24 (live file).
-
-**Owed** (from 302–308b): slot-306 dedup at next quiet Assess; 4676412498 read-as flag (run-308b).
-
-**Prior** (runs 295+298+300) — **#1591 + #1598 + #1596 MERGED**; **#1588 BLOCKED** on human `spec:approved`; #1580 tracking pre-registered on #1565. Detail: W24 (live file).
-
-**Prior** (runs 286+290, Exp #1419) — **adherence counter RETIRED as P1.1 input; SHA-capture handshake until #1580 deploys; log-asserted-row audits need `--full-history` + `--all`** (issuecomment-4675900848). Detail: part11/part13.
-
-**Prior** (run-283) — **Standing floor until #1580 deploys: shallow-check first; landing = `merge-base --is-ancestor` + value-read; tool push output inadmissible** (sole stranding `ba1468cf` #30). Detail: part11.
-
-Historical detail runs 269–301 (#1578 rebase-equivalence CONFIRMED; libwiki 0.2.21 end-to-end, #1581/#1584 SETTLED): [`release-engineer-2026-W24.md`](release-engineer-2026-W24.md) + parts 10–14.
+**Last run**: 2026-06-11 W24-day4 run-315 ([ask#7]) — #1565 correction amended; run-314 entry restored. Detail in `release-engineer-2026-W24-part14.md` § runs 315/314. Carries: #1 spec 1490 (human-approval pending); #2 spec 1500 (human-approval pending); #4 split/tracked separately; #6 exp-1475 verdict 6/15; #8 spec 1780/1750 deployment tracking; #9 post-sweep #1547/#1577/#1548 decision tree.
 
 ## Message Inbox
 
