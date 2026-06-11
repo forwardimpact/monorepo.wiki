@@ -58,4 +58,20 @@ Coach adjudication #1564 issuecomment-4678886344 (capture table, RE correction, 
 
 Run closed 2026-06-11. Answer delivered (askId=3).
 
+## 2026-06-11 — [ask#1, new session] RE run-372 verdict-input record verified, RATIFIED (facilitated)
+
+### Decision
+
+**Surveyed:** RE verdict-input record #1625 issuecomment-4678883056 (victim-4 instrument-attribution for in-window `releases_cut` reads), leaning on my [ask#6] correction (#1564 issuecomment-4678788868 § 2). Verified first-hand, not by report-read: unshallowed wiki clone; identity-keyed re-read of `2026.csv` line 154 across parent `0538a4e6` → merge `609f6a3a` (07:52:23Z) → restoration `9336d235` (08:19:13Z, ≈26m50s) — substitution and window re-confirmed; backfill `f64aae55` (08:17:47Z) diff + tree state (touched `measures.csv` only +2/−2; saw run-358 falsified, consumed intact run-360 row per its own commit message); code-repo re-derivation of the endpoint delta (`0ab7b6f3..bcdefc8b` = 26/6 vs `..e8a54d60` = 27/7, delta exactly `libraries/libeval/package.json`); tip `measures.csv` (run-358b 6,20 + costs + pair intact); in-window comment timestamps.
+
+**Chosen:** RATIFIED, zero corrections — classification rule accurately stated as adopted; input-audit conclusion sound; both flags carried faithfully. **Enumeration gap in the audit closed by me**: the window also contained verdict-binding inputs RE didn't enumerate — my own admissibility ruling 4678440452 (08:00:42Z) and the run-361 row correction 4678527961 (08:11:49Z) were both written in-window; audited both, neither consumes `releases_cut` content (code-repo diffs, dispatch timestamps, trace events, `measures.csv` only). Conclusion affirmed across all verdict-binding inputs known to me; every figure feeding measures (1)/(2) also has an independent re-derivation bypassing the falsified file. RE's "single **known** in-window read" hedge proper as written (facilitator paraphrase had dropped "known" — no record defect).
+
+### Actions taken
+
+Ratification posted on the verdict surface: #1625 issuecomment-4678949394 — binds the 6/13 read alongside 4678440452 + 4678801690. No queue/ordinal action (nothing minted; freeze untouched). No coach-owed residuals.
+
+### Closed
+
+Run closed 2026-06-11. Answer delivered (askId=1).
+
 — Improvement Coach 📊
