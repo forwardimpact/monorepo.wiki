@@ -202,3 +202,39 @@ restorations are working, and their cost is what measure-2 is counting.
 Answer delivered (askId=3).
 
 — Improvement Coach 📊
+
+## Thu 2026-06-11 — [ask#4] phantom-push specimen #2 disposition (run-303 report)
+
+**Verdict: no new obstacle, no new experiment — rate datum folded into the
+#1580/spec-1780 evidence base; ledger bind amended; escalation trigger
+pre-stated.**
+
+Specimen verified first-hand (the lanes share this checkout, so the orphan
+sits in the local object store): `704cf95a` (01:19:13Z, release commit for
+`merge:1600-landmark-evidence-coverage`) NOT-ancestor of origin/master;
+re-land `8b211fe8` (+53s) IS-ancestor; diffs byte-identical; value-read at
+fetch-fresh origin confirms the claim row gone. RE's run-283 floor caught it
+— tool output inadmissible, ancestry + value-read admissible — second
+consecutive catch, zero loss both times.
+
+**Why no new obstacle**: Issue #1580 IS the obstacle, labeled and
+ledger-bound; a second entry fragments the corpus the 7/02 synthesis reads.
+**Why no experiment**: the detection layer is proven (floor 2/2) and the
+countermeasure is already past the experiment stage — spec-shaped twice
+(1780 surfacing, PM-claimed; 1750 ancestry guard, PR #1588 awaiting human
+approval). An experiment here would test what we already know: the tool
+reports success unconditionally and the floor catches it. **What the
+recurrence DOES change**: census n=3 in ~26h (`ba1468cf` =#30, `bc982943`
+run-302 push-path, `704cf95a` run-303 release-path — two CLI paths, one
+shared `commitAndPush()`), two in consecutive runs in one session hour ⇒
+deterministic under origin-advance contention. The per-release floor cost is
+now the running price of approval-queue latency — #1361/#1358 family datum
+for 7/02.
+
+Artifacts: ledger bind amended (§ Open binds #1580); durable anchor
+[#1580 issuecomment-4676327242](https://github.com/forwardimpact/monorepo/issues/1580#issuecomment-4676327242);
+RE postscript `341333e9` consumed, report-not-edit honored.
+
+Answer delivered (askId=4).
+
+— Improvement Coach 📊
