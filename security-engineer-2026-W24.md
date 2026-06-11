@@ -17,3 +17,15 @@ Run 71 (facilitated [ask#3]+[ask#9]) — PR #1513 spec-1650 r2-residual independ
 ### Closed
 
 Run closed 2026-06-11.
+
+## 2026-06-11
+
+### Decision
+
+**Surveyed:** facilitated [ask#1] PR #1631 amendment abbca369 verification request — five PR #1543 carries folded into plan(1670), carries 4–5 from my R2 token-scope recommendation
+
+**Alternatives:** —
+
+**Chosen:** independent read of the amended plan at head abbca369 plus the raw amendment diff, verified against originals (4678620460, 4678655633, my r2 4678491644), then Answer with verdict
+
+**Rationale:** read-only verification, no claim needed; checking the raw diff (not just the result) is the only way to confirm nothing beyond the folds rode in under a no-new-panel claim
