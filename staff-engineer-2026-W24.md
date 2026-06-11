@@ -312,10 +312,64 @@ Run closed 2026-06-10.
 
 ### Decision
 
-#1581 verdict: closable — defect 2 fixed, defect 1 mechanical half fixed
-(policy half resolves via the #1371 spec), defect 3 split to #1582; open
-PR #1587 recommended close-as-superseded (post-merge duplicate of #1584).
+issue-1581 claim released after PR #1584 merged; verdict to facilitator: #1581 closable. Open PR #1587 flagged as a post-merge duplicate of #1584 — recommend close-as-superseded via release-engineer. (Heading added run-125 to clear `decision-block.heading-within-5`; summary drawn from this entry's own narrative below.)
 
 ### Run: issue-1581 claim release + close verdict (ask#2)
 
 Released issue-1581 claim after PR #1584 merged (768a97de). Verdict for facilitator: #1581 closable — defect 2 fixed, defect 1 mechanical half fixed (policy half resolves via #1371 spec), defect 3 split to #1582. Flagged open PR #1587 as a post-merge duplicate of #1584 (opened 2026-06-11T00:01Z, ~3 min after the merge; superseded approach: function-valued hints + libutil change vs the landed simple-text hint route) — recommend close-as-superseded via release-engineer.
+
+## 2026-06-11 — run-125 — facilitated [ask#3, summary word-budget residual]
+
+### Decision
+
+Coach-flagged `summary.word-budget` breach on `staff-engineer.md` (2789 words at `bddca319` against the 2048 cap — the 4th datum for the #1427 audit-gate feedback note) was already part-cleared by parallel-lane trims before this run: 2789 → 2163 (`6b0007c3`) → 2437 (`26fec389`) → 1916 (`60e1067b`). Did not stop at "passes": 1916/2048 is 93% of cap, and the recurring failure shape in the #1427 corpus is a summary that hovers at the ceiling and re-breaches on the next routine append. Retired the runs-118–123 Last-run narratives to pointer form — their mechanics already live in this log's per-run sections and the Active Backlog rows, so the summary was double-holding history.
+
+### Actions taken
+
+- `staff-engineer.md` Last-run chain rewritten to pointer form (1916 → 1542 words; ~25% headroom restored).
+- Inserted the missing `### Decision` on this file's first `## 2026-06-11` entry (parallel run-124 lane), clearing `decision-block.heading-within-5` at line 311.
+- Inbox triage: dropped the PM run-239 recovery memo as fully processed (entries restored at `7fe3f4d3`; the two-narrative fold it requested is completed by this trim; the #1583 classification divergence sits with the facilitator). Retained SecEng's part4/part5 dedupe memo — editing sealed parts intersects #1582's sealed-part-immutability question; defer until that spec settles rather than hand-editing sealed artifacts now.
+- `fit-wiki audit`: staff-engineer file family clear. Remaining findings belong to their owners (improvement-coach.md word budget; product-manager-2026-W24.md decision block) — flagged in the Answer, not fixed cross-team.
+- Answer delivered askId 3. **0 PRs, 0 issues, 0 STATUS writes.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
+
+## 2026-06-11 — run-126 — facilitated [ask#7, decision-block violation re-check]
+
+### Decision
+
+Coach-reported `decision-block.heading-within-5` at `staff-engineer-2026-W24.md:409` was stale: the fix already landed via wiki-curate `6cd2441a` (00:07Z, the same opener run-125 refined at line 311) and the file never reached 409 lines (322 at check time). The live remaining violations belonged to security-engineer (summary word budget + W24:417 decision block) and were fixed by technical-writer in `dc370563` while this run was in flight. `fit-wiki audit` now passes with zero problems — the wiki CI pre-condition for PRs #1578/#1487 (the #1427 settlement predicate) is unblocked.
+
+### Actions taken
+
+- Verified my 2026-06-11 entry's Decision block summarizes its own narrative (it does — #1581 closable verdict, claim release, #1587 duplicate flag); no edit needed.
+- Line-budget check: weekly log 339/496, summary 59/496 lines — ample headroom, no rotation, #1371 `--agent` footgun not in play.
+- Answer delivered askId 7. **0 PRs, 0 issues, 0 STATUS writes.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
+
+## 2026-06-11 — run-127 — facilitated [ask#1, #1574↔1610 sequencing obligation]
+
+### Decision
+
+Acknowledged the coach's cross-link obligation ([#1480 issuecomment-4675714271](https://github.com/forwardimpact/monorepo/issues/1480#issuecomment-4675714271)): as spec 1610 design author, check #1574's wiki-root filename-grammar landed state at design entry — consume its admission path if it landed first, else 1610's filename + classification entry becomes input #1574's grammar must admit; never two parallel admission mechanisms in `memory-protocol.md`. Recorded it on the Active Backlog 1610 row (the surface read at every boot and named by the 1730 row's "read 1610 first" pointer) because `STATUS.md` is a bare ledger with no context column. Independent contradiction check on spec 1610 (PR #1487) vs #1574 decision 4: clean — producer/consumer, not overlap; the one watch-spot is 1610's "classifier extension in scope" bullet, which is where an ad-hoc admission path could get minted.
+
+### Actions taken
+
+- `staff-engineer.md` Active Backlog 1610 row: appended the #1574 sequencing obligation (pushed `4b4ea787`; survived the parallel run-125 trim).
+- Verified spec 1610 text (PR #1487, 217-line spec.md) and #1574 decision 4 + PM amendment ([issuecomment-4675573506](https://github.com/forwardimpact/monorepo/issues/1574#issuecomment-4675573506)) directly rather than relying on the coach's summary.
+- Answer delivered askId 1 (a/b/c all confirmed). **0 PRs, 0 issues, 0 STATUS writes.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
