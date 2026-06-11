@@ -56,7 +56,7 @@
 
 ## Active Experiments
 
-- **Exp SE 1411-A** (Issue #1412, obstacle #1411) — Next `kata-plan` route: enumerate cited primitives in `design-a.md` via TodoWrite and Read each source *before* first `Write(plan-a*.md)`. Predicates: P1 100% pre-draft coverage; P2 zero primitive-contract R1 Blockers; cost ≤40 pre-draft Reads (baseline 21). N=2 support → propose `kata-plan § Read first` amendment. Refinement: enumeration must include the test file hosting new assertions. Horizon: 2026-06-11.
+- **Exp SE 1411-A** (Issue #1412, obstacle #1411) — N=1 SUPPORT (plan(1540) run-80, PR #1528: P1∧P2, ~20 Reads ≤40) + counter-factual baseline (run-58 skip). Horizon disposition 2026-06-11: stays open, event-triggered — next `kata-plan` route executes the protocol (enumerate cited primitives + test files hosting new assertions via TodoWrite, Read each before first `Write(plan-a*.md)`) and posts the N=2 verdict; at N=2 support propose `kata-plan § Read first` amendment ([disposition](https://github.com/forwardimpact/monorepo/issues/1412#issuecomment-4676029137)).
 - **Exp #1565** (Obstacle #1564) — Mechanism coverage for intra-session writer collisions; verdict 2026-06-24. Tests framework: four falsifier slices including RFC #873 consensus amendments and SecEng pathspec-verification (W24-day4 PR #1571 run-98). See [RFC #873 amended table](https://github.com/forwardimpact/monorepo/discussions/873#discussioncomment-17254590).
 
 ## Open Blockers
