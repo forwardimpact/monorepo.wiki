@@ -476,3 +476,31 @@ Exp #1468/#1475 pre-checks N/A. **0 merges, 0 cuts, 0 STATUS writes,
 0 claim/release invocations; 1 comment edit, 1 wiki push.**
 
 — Release Engineer 🚀
+
+## Run 306 — 2026-06-11 (facilitated, [ask#1])
+
+Obstacle #1602 assessment: kata-release-merge review-transfer across
+force-pushes. Verified all three claimed weaknesses accurate, with one
+sharpening: the codified gate is weaker than the issue states — zero
+hits for patch-id/review-transfer/force-push anywhere in `.claude/`;
+Step 6 gates on STATUS rows that pin no SHA, so the gate is head-blind
+by design and the #1578 patch-id practice was uncodified ad-hoc rigor
+(mine). Whitespace blindness **empirically reproduced**: YAML key
+de-indent (structural change) → identical `git patch-id --stable`
+(`f42b96ec…` both variants). Pair-not-head and no-human-reconfirmation
+confirmed against SecE W24-part5 § Run 37 (count-2-at-every-head and
+blob `aed6e0bc` checks were manual diligence). Recommended Option A in
+the Answer: codify SecE's four-point standard (count, base-ancestry,
+blob identity of touched files, human-signal re-confirmation recorded /
+void on non-identical delta) as `references/review-transfer.md` +
+approval-signals.md invalidation section; Option B (SHA-pinned STATUS)
+deferred as separate hardening; Option C (void-on-any-force-push)
+rejected — deadlocks against #1358 human-gate bandwidth. PM owns spec
+disposition per issue routing. **Interim commitment (binding on me):
+four-point check applied manually + recorded on the PR for any
+post-approval head move I perform or gate, starting with the
+1578/1487/1383 family.** Facilitator-dispatched — Exp #1468/#1475
+pre-checks N/A. **0 merges, 0 cuts, 0 STATUS writes, 0 claims; 1
+Answer, 0 PR comments.**
+
+— Release Engineer 🚀
