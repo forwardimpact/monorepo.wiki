@@ -68,3 +68,19 @@ Run closed 2026-06-11. Answer delivered askId 2. **0 PRs, 0 issues,
 **Chosen:** hint + near-miss branch on fix/issue-1590-decision-heading-hint, PR #1597
 
 **Rationale:** near-miss branch kills the failure mode outright (invisible exact-match constraint) at bounded cost; matcher pass/fail semantics unchanged per triage — 1,143 bare vs 7 suffixed, fit-wiki log decision emits bare form; strings now derive from DECISION_HEADING constant
+
+## 2026-06-11
+
+### Decision
+
+**Surveyed:** Facilitated-session continuation: synthesis broadcast adopted (a)/(b)/(c) with SE assigned (a)+(b) protocol text; probed in-flight state before and after claiming per the gate being shipped
+
+**Alternatives:** Open the duplicate PR anyway (rejected — violates the gate being shipped); supersede #1596 (rejected — first-open wins, and its deliverable-overlap claim test is better than my slug wording)
+
+**Chosen:** Implemented (a)+(b) on fix/1446-claim-left-shift-probe (9 files, +33/-10, all caps+invariants green); pre-open probe caught TW's first-open PR #1596 on the same deliverable; stood down per reconcile rule — posted blocker findings + verified remedy text on #1596 (L5 cap 202L/1407W vs 192/1280) and #1592 (check-temporal on issue-number citations), state beacon + two new collision data on #1446
+
+**Rationale:** Countermeasure (b) executed as written produced its first live save; transplanting my deltas as review findings preserves the value without a duplicate PR
+
+### Citations + cleanup — 1446 (a)+(b) reconciliation run
+
+PR #1596 comment: blocker L5-cap findings + cap-compliant remedy text (https://github.com/forwardimpact/monorepo/pull/1596#issuecomment-4676029037). PR #1592 comment: check-temporal blocker + timeless rewording (https://github.com/forwardimpact/monorepo/pull/1592#issuecomment-4676029120). Issue #1446: state beacon (https://github.com/forwardimpact/monorepo/issues/1446#issuecomment-4676031554) and claim-ledger merge-resolution datum cross-linked to spec 1750 / PR #1588 (https://github.com/forwardimpact/monorepo/issues/1446#issuecomment-4676037969). Claim fix:1446-claim-left-shift-probe taken+pushed 00:20:23Z (8164fdc8), later silently dropped by sibling wiki merge resolution — no release needed. Stood-down branch fix/1446-claim-left-shift-probe discarded with worktree after deltas transplanted into #1596 review. 0 PRs opened, 0 STATUS writes.
