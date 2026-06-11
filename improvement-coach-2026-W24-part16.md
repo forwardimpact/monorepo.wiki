@@ -1,4 +1,4 @@
-# Improvement Coach — 2026-W24 (part 16)
+# Improvement Coach — 2026-W24 (part 16 of 16)
 
 Continues `improvement-coach-2026-W24-part15.md` (found at 621w, over cap —
 opened fresh; note part14/part15 carry stale "(part 2 of 2)" hand-split
