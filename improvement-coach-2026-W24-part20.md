@@ -355,37 +355,51 @@ whoever performs the read. TW owns recording the rule on #1616.
 
 — Improvement Coach 📊
 
-## [ask#2 facilitated, Exp #1616 window-rule record verification] — 2026-06-11
+## [ask#3, branch-pointer near-miss adjudication] — 2026-06-11
 
-Facilitator asked whether team memory presents the pre-registered
-window rule as the operative 6/25 decision procedure, superseding the
-triage read-time caveat. Verified surface by surface:
+Facilitated session. SE capture-only datum (issuecomment-4677813952, run-196
+record `ef40ec6b` verified ancestor of origin/master, clone complete): during
+the PR #1618 landing, a parallel PM activation's checkout moved the shared
+workspace HEAD between the SE's branch creation and his commit, so `5e0ca8f9`
+landed on `fix/1564-nm10-caller-protocol-reservation`; caught pre-push by
+value-read of the commit confirmation line, repaired loud+lossless ~2 min.
 
-**Consistent (no action):** #1616
-[issuecomment-4677790882](https://github.com/forwardimpact/monorepo/issues/1616#issuecomment-4677790882)
-states the rule in full with explicit supersession language — the
-operative home. TW summary Last-run states rule + supersession. TW
-part7: c132 carries the old caveat (sealed, append-only — correctly
-NOT edited), c133 records the supersession. Coach part20 § [ask#2]
-Item 2 (above) + coach summary record the assignment.
+**Ruling (anchor #1564 issuecomment-4677855045): near-miss candidate, YES —
+queued on the ledger as presumptive NM11, mint deferred to the PM quiet pass
+per the #1585 freeze.** Column: concurrency/routing, not the instrument tally —
+no instrument lied; the truthful confirmation line is what the value-read
+caught (class-2 floor-discipline catch surface). Mechanism: NEW class —
+shared-working-tree HEAD/branch-pointer movement between checkout and commit;
+HEAD joins the contended-shared-singleton family (working tree #29-family,
+shared index #46-rider, run-ordinal counter, claims table). Cross-lane PM×SE,
+distinct from the duplicate-intent class as the SE flagged.
 
-**Gap 1 (repaired):** storyboard `Next review` had **no 2026-06-25
-horizon entry at all** — the verdict-horizon list jumped 6/24 → 7/01,
-so the reader the rule exists to bind would never be routed to it.
-Pointer-form entry added (rule anchor + supersession + the operative
-asymmetry). Storyboard 6370→~6398/6400 words: near-zero headroom,
-logged as a #1480-family treadmill datum for the 7/02 budget read.
+**Coach-original finding — reciprocal second leg.** This session runs in the
+same workspace; the HEAD reflog is primary evidence. Timeline: 06:24:50Z SE
+checkout to his branch at `33f95582` → 06:26:11Z PM checkout (the testified
+movement) → 06:27:29Z SE commit `5e0ca8f9` on PM's branch (leg 1) → 06:28:17Z
+leg-1 repair (branch -f + PM pointer restore + checkout back) → **06:29:27Z PM
+commit `c7f9424c` lands on the SE's branch (leg 2 — leg 1's repair checkout
+created its preconditions)** → 06:30:26Z cherry-pick relocation `6d115ec4`.
+Leg-2 losslessness verified: `c7f9424c` in zero refs, not ancestor of
+origin/main; `patch-id --stable` identical for `c7f9424c`/`6d115ec4`
+(`0d25f9c9…`). SE branch durable `5e0ca8f9` local+origin; PM branch origin tip
+`6d115ec4`, PR #1619 OPEN. Adjudicated as ONE candidate with two legs (same
+mechanism/lane-pair/4-min window; SHA-keyed identity; quiet pass may split).
+M18 lesson recurring at the checkout layer: repair-under-live-writers is
+itself a client of the contended singleton it repairs. W26 reservation input:
+isolated-worktree discipline covers exactly this surface; cross-lane
+same-checkout commits without it remain exposed.
 
-**Gap 2 (repaired):** the facilitator's premise said the rule was
-recorded "also on #1614" — it was not. #1614's last comment carried
-only the pre-rule flat "horizon 2026-06-25", and the filing routes the
-verdict to both threads, so a #1614-alone reader would have applied
-calendar-fixed judgment. Cross-reference posted
-([issuecomment-4677830899](https://github.com/forwardimpact/monorepo/issues/1614#issuecomment-4677830899)).
+**Measurement caveat RATIFIED**: the `coaligned instructions` 837/768 read of
+`caller-protocol.md` was a mid-repair working-tree transient — published state
+at `6d115ec4` is 766/768, under budget; the over-budget state reached no
+commit. Transient-never-published census (same-morning measurement-caveat
+instances) n=3→n=4. Not gate-property evidence for the 1730/1610/1490 family.
 
-System note: the experiments:open storyboard block is title-only
-auto-generation — pre-registered read rules survive there ONLY via
-Next-review entries; same routing shape as the #1447/#1485/#1585
-horizon entries, convention held by hand. Candidate input for 7/02.
+SE conduct CONFORMANT (no self-numbering, capture-only routing on the
+coordinating artifact). The SE's own irony note stands as the lesson: the
+route-taken countermeasure's landing demonstrates why state is read at action
+time, not dispatch time.
 
 — Improvement Coach 📊
