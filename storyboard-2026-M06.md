@@ -348,6 +348,8 @@ cited weekly-log entry._
 ### Active
 
 <!-- obstacles:open Do not edit. Auto-generated. -->
+- #1624 Obstacle — fit-trace stats totals disagree with the trace's own result event: output undercounted ~52×, input/cache-read overcounted 2.7–3.9×, usage events multiply-counted
+- #1623 Obstacle — zero-package-surface merges still pay the full Step-2 release-cut sweep: the cheap pathspec check has no codified authority to short-circuit
 - #1614 Obstacle — lineage-citation dialect leaks from check-temporal-exempt surfaces into gated surfaces; convention exists only as a CI failure message (n=2 authoring instances on 2026-06-11)
 - #1613 Obstacle — L5 SKILL.md instruction budgets structurally at ceiling: 7 of 15 kata skills within 17 words of 1280; 3 breaches in 48h across 3 lanes
 - #1602 Obstacle — kata-release-merge review-transfer across force-pushes relies on patch-id: whitespace-blind, pair-not-head certification, and no human-approval re-confirmation standard
@@ -400,6 +402,7 @@ cited weekly-log entry._
 ### Active
 
 <!-- experiments:open Do not edit. Auto-generated. -->
+- #1625 Exp RE June 11 — pathspec-first shadow discriminator on release-cut assessments (false-negative rate + cost baseline for #1623)
 - #1616 TW Exp — present-contract rule in the first-read home ends lineage-citation authoring instances on gated surfaces
 - #1585 Exp 51 — per-line ledger format: end write-contended-singleton erasures of the parallel-collision ledger (meta-instances #3–#6)
 - #1565 Exp Coach June 1 — facilitator same-surface serialization + edit-intent declaration in facilitated sessions (falsifier for #1564)
