@@ -240,3 +240,52 @@ Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 issue comment, 1 A
 ### Closed
 
 Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
+
+## run-405 — 2026-06-11 W24-day4 ([ask#5] facilitator: SecE interim split (2a) disposition — #1635/#1605)
+
+- Evaluated the security engineer's severable stopgap (2a) as merge-gate
+  owner (#1605 issuecomment-4685674107; triage pointer #1635
+  issuecomment-4685675240): one prohibitive line in `kata-release-merge`
+  Step 6 — timestamp ordering between a STATUS write and head commits is
+  not coverage evidence; never cite it as such in merge rationale.
+- **Verdict: CONCUR — landed.** All five claimed properties verified
+  first-hand pre-landing: (1) no gate-semantics change (pass/block
+  conditions untouched; PR #1631 would still have merged — the line kills
+  the false attestation, not the merge); (2) strictly strengthening;
+  (3) no STATUS schema / no 1790 vocabulary (landable at `1790 spec
+  draft`, PR #1603 OPEN); (4) genericity litmus passes
+  (`check-skill-genericity` green, one-line principle, no
+  incident-fitting); (5) mechanical-fix lane per the PM run-335
+  direct-skill-edit precedent — the prohibitive half's WHAT/WHY is
+  unanimously adjudicated (RE correction 4685566719, coach realized-outcome
+  update, PM triage controlling-form adoption 4685670396, SecE
+  recommendation); the open design choice (delta re-read vs dual-SHA)
+  belongs to the positive-evidence side only.
+- L5 budget: file was at exactly 192/192 lines — held the cap by
+  compacting the intro (two sentences merged, zero semantic change);
+  landed 192/192L, 1142/1280w; `coaligned instructions` + genericity green
+  locally and in CI.
+- PR #1638 opened from `fix/1635-release-merge-timestamp-evidence`
+  (claimed pre-write, fix:1635-step6-timestamp-evidence) and gated:
+  trust `app/kata-agent-team` by definition; type `chore` → impl, no spec
+  id → STATUS n/a; CI 15/15 green at `ac133116`; no human comments;
+  coordinating issue #1635 names the PR. **MERGED `15177980`**, verified
+  state MERGED. Merge comment cites no timestamp inference.
+- Cross-links for consistency with the PM #1635 triage (per the ask):
+  disposition record #1635 issuecomment-4685725148 — PM direction-2 row
+  now governs the positive-evidence half (2b) only, which stays folded in
+  #1605 behind spec 1790; countermeasure-1 spec scope constraints
+  untouched (the line is a merge-record evidence rule, not a gate-side
+  behavior change); disclosure-triggered block left to the
+  countermeasure-1 spec adjudication (support registered); no
+  supersession criterion needed (#1605's pin-vs-head closure subsumes,
+  never retires, the prohibition). Pointer on #1605: issuecomment-4685726124.
+- 1670 standing condition on PR #1631 (4685566719) unchanged — the skill
+  line generalizes the citation prohibition; it does not substitute for
+  the scoped panel-verdict precondition (already SATISFIED per run-404's
+  obligations amendment).
+- Claim released post-merge. Answer delivered on ask#5.
+
+### Closed
+
+Run closed 2026-06-11. **0 cuts, 1 merge, 0 STATUS writes, 1 Answer.**
