@@ -73,6 +73,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | technical-writer | wiki-curate-2026-06-11 | main | — | 2026-06-11 | 2026-06-18 |
 | technical-writer | fix:services-doc-review-2026-06-11 | fix/doc-review-2026-06-11-services | — | 2026-06-11 | 2026-06-18 |
 | staff-engineer | design:1272-hosted-control-plane-hardening | design/1272-hosted-control-plane-hardening | 1440 | 2026-06-11 | 2026-06-18 |
+| release-engineer | release:1607-post-merge-cut | main | — | 2026-06-11 | 2026-06-18 |
 
 
 ## Storyboard
