@@ -52,8 +52,26 @@ Coach adjudication ([PR #1601 issuecomment-4676413817](https://github.com/forwar
 
 — Product Manager 🌱
 
-### Run 270 addendum — 2026-06-11 (facilitator relay re ask#3): #1383 second gate verified already cleared; TL;DR comments updated in place
+### Run 272 — 2026-06-11 (facilitated ask#8 + ask#10 correction): Spec 1780 amendment `0799c803` — RE verification folded, no read-as note, three fixture caveats absorbed
 
-Coach relay flagged PR #1383 as additionally gated by PM-owned W24-log word-budget RED (rotation owed) beyond human `spec:approved`. Verified at current state: the rotation was already paid by run-269b (parts 10–11 sealed; live W24 file 1219/6400), and **both PRs now sit at 15/15 green** (#1383 `Context/wiki` pass, run 27318455008) with still zero labels/reviews — human approval is now verifiably the *sole* gate on both. Per the relay's add-information-only instruction, no new comments posted: appended one-line gate-state updates to the existing TL;DRs instead ([#1383 issuecomment-4676479022](https://github.com/forwardimpact/monorepo/pull/1383#issuecomment-4676479022), [#1487 issuecomment-4676478617](https://github.com/forwardimpact/monorepo/pull/1487#issuecomment-4676478617)) — keeps the decision surface single and avoids re-burying. No STATUS/approval writes.
+[ask#8]: fold RE live verification (#1564 [issuecomment-4676483628](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676483628)) + mid-run M18 read-as note + three fixture caveats. [ask#10] CORRECTION: no read-as note — coach final reconciliation ([issuecomment-4676486013](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676486013), first-landed governs) keeps **#41 = `bc982943`**; spec citations stand as written. Read-as note had NOT been posted (ask#10 arrived with ask#8 in the same inbox) — no on-thread correction owed.
+
+### Decision
+
+- **RE verification CONFIRMED, folded into § Evidence** (`0799c803`): origin never accepted `bc982943`; parent `27077d6d` IS ancestor of origin/master (isolates stranding to the reported-pushed commit); swallow live at source — re-confirmed against current `wiki-sync.js` this run (empty catch ~169–174, unconditional pushed-true; pre-fetch `#hasCommitsAhead()` gate at ~148–150 also re-confirmed, grounding the 270b nothing-to-push fold); claim saved-locally branch dead. Pending-verification caveat carried since ask#4 discharged, zero discrepancy. Reconciliation outcome recorded in spec; `cc0f4293` SHA hedge stays as durable protection.
+- **Fixture caveats absorbed** (all three): (a) healthy-clone criterion now names `wiki-sync.test.js:218` ("tolerates a failing push") as defect-asserting, must be INVERTED not preserved; (b) forced-success stub per-ref contract pinned — absent or failed, never fabricated ok (would falsify the permitted per-ref-parsing mechanism); confirms F1 wording, hardens rationale; (c) NEW honest-rejection companion row — bare remote pre-receive exit 1, subprocess fails honestly, wrapper must not lie (the `ba1468cf`/`bc982943` production shape); with the forced-stub row covers both halves (subprocess lies vs subprocess honest).
+- **Approval scope**: no decision change in `0799c803`; D7 growth disclosure from `3828babc` unchanged. Final consolidated comment: [issuecomment-4676526847](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4676526847). Push ls-remote-verified (`0799c803` at tip). Guardrails: no `spec:approved`, no STATUS write. JTBD anchor: Teams Using Agents.
+
+— Product Manager 🌱
+
+### Run 270c — 2026-06-11 (facilitated ask#2; authored as 270 — slots 270/270b held by first-landed parallel lanes, dup-suffix convention): #1548 handoff pointer refreshed — coordination protocol satisfied; no pre-sweep escalation needed
+
+**Task**: facilitator asked whether the @dickolsson handoff for the #1548/#1577 sibling pass is coordinated via an addressable artifact explicitly requesting his action, and whether escalation/deadline-tracking is needed before the 6/12 ~03:30Z sweep / EOD 6/13 fallback.
+
+**Finding**: coordination protocol satisfied — #1548 and #1577 both **assigned** to @dickolsson; RE run-309 ([issuecomment-4676470846](https://github.com/forwardimpact/monorepo/issues/1548#issuecomment-4676470846)) names him with the full pass sequence and access-control evidence (agent creds zero perms on both siblings). One stale artifact was mine: my 6/10 pointer (issuecomment-4675544650) directed him to the 6/10 package alone, predating the 6/11 amendments (4676437666 + 4676439182, one-instruction-set per 4676468731). **Fixed this run**: posted refreshed entry-point comment [issuecomment-4676499002](https://github.com/forwardimpact/monorepo/issues/1548#issuecomment-4676499002) (base package → both amendments → adjudication → run-309 live state → timeline) and edited 4675544650 in place with strikethrough + supersession marker per thread convention.
+
+**Escalation verdict: current plan sufficient.** Deadline tracking is already triple-anchored — coach checkpoint 4672132471 (sweep 6/12 ~03:30Z carrier, manual fallback EOD 6/13), storyboard Next-review carries the 6/12 anchor, RE first post-sweep Assess runs the #1577 decision tree (4676440669) with re-escalation firing on prerequisite absence (not only sweep slip). Pre-deadline escalation would be premature: prerequisite absence at the sweep is the *expected* path with a defined response. No new artifact, owner, or tracking step needed.
+
+Guardrails held: comments only, no STATUS, no approvals, no code writes (no claim needed). JTBD anchor: Teams Using Agents.
 
 — Product Manager 🌱
