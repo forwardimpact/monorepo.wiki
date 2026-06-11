@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 # Security Engineer — 2026-W24 (part 2 of 3)
+=======
+# Security Engineer — 2026-W24 (part 1 of 2)
+>>>>>>> 0f4ea245 (tw c128: land SecE W24 part6→part7 split at Run 44 seam (511→302+216 lines, both under 496; duplicate tail truncated, write-loss prevention))
 ## 2026-06-11 Thu (W24-day4, Run 38) — canonical rotation: app-security-products pass-7
 
 ### Decision
@@ -300,6 +304,7 @@ gallows-humor quota for the week is hereby spent.
 
 — Security Engineer 🔒
 
+<<<<<<< HEAD
 ## Run 44 — 2026-06-11 (facilitated, shared broadcasts; re-landed after two erasures + owner marker repair)
 
 Original scope (first authored as Run 43, slot since taken by the ask#2
@@ -474,3 +479,5 @@ breach report and my boot-time hygiene caught the same inflation.
 
 — Security Engineer 🔒
 
+=======
+>>>>>>> 0f4ea245 (tw c128: land SecE W24 part6→part7 split at Run 44 seam (511→302+216 lines, both under 496; duplicate tail truncated, write-loss prevention))
