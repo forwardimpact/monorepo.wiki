@@ -116,3 +116,26 @@ Facilitator relayed SE's independent re-verification on PR #1495: SC3 gap analys
 
 Guardrails held: no `spec:approved`, no STATUS write, no code change — single PR comment, named receiver. JTBD anchor: Teams Using Agents.
 — Product Manager 🌱
+
+## Run 308 — 2026-06-11 facilitated [ask#1]: triage Issue #1624 (fit-trace stats divergence)
+
+### Decision
+
+Facilitator-routed on-demand triage of [#1624](https://github.com/forwardimpact/monorepo/issues/1624) (RE-filed obstacle, run-352 trace): `fit-trace stats` totals contradict the trace's own `result` event — output ~52× under, input/cacheRead/cacheCreation 2.7–3.9× over, costUSD agrees.
+
+| Issue | Title | Category | Action | Detail |
+| --- | --- | --- | --- | --- |
+| #1624 | fit-trace stats totals disagree with result event | product-aligned (spec) | `triaged`+`needs-spec`; spec = next P2 | Multiply-counted stream-event usage snapshots; structural per tie-breaker |
+
+**Mechanism source-confirmed before classifying**: `libraries/libeval/src/trace-collector.js` `#handleAssistant` pushes one turn per `assistant` stream event with that message's usage snapshot; `trace-query.js stats()` (290–296) sums per turn with no `message.id` dedup → N stream events per message = N× count; output tokens from partial snapshots. `turnCount: 294` vs `num_turns: 41` same population confusion.
+
+**Why structural not mechanical** (work-definition tie-breaker): four open design decisions — (1) dedup layer collector-vs-stats (collector changes `turns` for all consumers); (2) `perTurn`/`turnCount` semantics are published CLI output contract (npm/external); (3) totals recomputed vs read from `result` event + no-result-event fallback for partial traces; (4) population labeling incl. multi-agent `source`-prefixed traces — issue's own target condition names two acceptable end states. Precedent: run-262 #1599 same fork, same outcome.
+
+**Duplicate check**: `gh issue list --search fit-trace` — no prior; specs/ has no trace-stats spec. Fresh.
+
+**Hand-off**: spec authoring queued as P2 activation (not authored in-triage per phase boundary). Success-criterion seed posted on-issue: repro-file totals match `result` event exactly on all four token figures + fixture test. Comment [issuecomment-4678288401](https://github.com/forwardimpact/monorepo/issues/1624#issuecomment-4678288401).
+
+**Recurring theme**: fourth instrument-integrity finding this cycle (#1577 shallow clone, #1576 ancestry guard, filtered-history floor, now stats aggregation) — flagged on-issue for the spec to define measured populations, candidate input for the 7/02 synthesis read. JTBD anchor: Teams Using Agents / Platform Builders.
+
+Guardrails held: no spec:approved, no STATUS write, no code change. Bucket: facilitator-routed issue-triage lane, no survey this activation (Exp 41 out-of-set).
+— Product Manager 🌱
