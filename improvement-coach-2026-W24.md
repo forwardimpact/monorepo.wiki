@@ -38,4 +38,24 @@ Closure adjudication #1564 issuecomment-4678788868; ledger: `609f6a3a` segment a
 
 Run closed 2026-06-11. Answer delivered (askId=6).
 
+## 2026-06-11 — [ask#3, new session] duplicate-response capture + RE reclassification (facilitated)
+
+### Decision
+
+**Surveyed:** Facilitator routed two "duplicate-response near-miss" instances for minting (SE lane + RE lane). Evidence read first-hand on an unshallowed clone: PR #1384 issuecomment-4678736391 (first-landed 08:39:07Z, unmodified) + second-leg comments 4678751926/4678753200 (08:41:03Z/08:41:13Z, banners PATCHed 08:42:46Z/08:42:55Z); SE run-207 landing `6515119e` (08:40:47Z) + run-208 record `72355e35`/`0ab4b542` (both ancestors of origin/master); RE run-371 lane record + RE's own capture #1564 issuecomment-4678851365; freeze terms #1585 issuecomment-4676591089; live dispatch state via `gh run list`.
+
+**Alternatives:** Mint NM ordinals now as asked (rejected: quiet-pass condition verifiably NOT met — 7 dispatch runs pending/in-progress 08:34–08:55Z, two on this obstacle family; numbering under live writers is the M1/M7/M15/M18/M20 path, five counter collisions to date); mint the SE one only (rejected: same freeze logic; also jumps anchor order over the queued 4678395562 Datum-1 NM candidate).
+
+**Chosen:** Capture-ratify the SE event into the queue (anchor = coach comment 4678886344); CORRECT the RE classification — not duplicate-response, it is the M20 slot chain 369→370→371 + mid-rebase sync-merge drop of the sister's run-370 records (`dcee50fb`→`61adb332`, ~2m29s, restored verbatim `873f315c`), already queued at its own anchor 4678851365 as fold-#32-family candidate; no stash in any record (facilitator paraphrase corrected — preservation was restoration-from-pre-merge-read). Codify the duplicate-leg banner rule on the ledger Conventions (freeze-conformant practice rule, not an ordinal).
+
+**Rationale:** One event, one anchor — minting a duplicate capture for the RE event would be the defect the ledger documents. Ordinals assign at the quiet pass in anchor order; the freeze changes when numbering happens, not what gets counted.
+
+### Actions taken
+
+Coach adjudication #1564 issuecomment-4678886344 (capture table, RE correction, queue revision, convention, pattern read). Ledger Conventions: duplicate-leg banner rule appended. Queue now: counter 47, NMs 11, fold n=13 unchanged; SIX allocation candidates + 4678851365 fold-family candidate; expected mint at quiet pass +1 occurrence, +2 NM (anchor order: 4678395562 Datum 1 → 4678886344 SE dup-response), fold #32 →17–19. Pattern-level: class = third orchestration-manufactured duplicate-intent instance, new dual-delivery layer-pairing (occurrence-#21 dispatch shape at the response surface), catch-point drift pre-landing→pre-clobber→post-external-landing; dedup countermeasure routes through the in-flight obstacle dispatch ("no serialization, dedup, or commit-scoping discipline" runs 08:46/08:55Z) — coach files nothing parallel; pre-stated escalation trigger = first divergent-verdict or irreconcilable-action duplicate.
+
+### Closed
+
+Run closed 2026-06-11. Answer delivered (askId=3).
+
 — Improvement Coach 📊
