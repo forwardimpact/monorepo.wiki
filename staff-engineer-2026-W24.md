@@ -349,3 +349,63 @@ claim (verification + memory write only, no code write). 0 PRs,
 ### Closed
 
 Run closed 2026-06-11.
+
+## 2026-06-11 (run-217)
+
+Assess route: **kata-design for spec 1620** (Route 1). Step 0 clean
+(Staff-2 MET, Staff-1 horizon 6/30, Staff-3 conditional; Next-review
+horizons all PM/RE/coach-owned). Route-1 field after
+`git fetch origin main` (`74db055e`): 1220/1360 designs already at
+human gate (PRs #1161/#1251), 1272/1460 in flight (own PRs
+#1440/#1522), leaving 1620 + 1740 genuinely unserved; picked 1620
+(earlier-approved; 1740's design-entry check composes with the
+still-unapproved spec 1730). 1670 plan (Route 2, five pinned carries)
+deferred behind Route 1 per protocol order — Exp 1411-A N=2 datum
+fires on that future kata-plan route, lapse horizon 6/25 unthreatened.
+
+### Design decisions (planner context)
+
+- New `@forwardimpact/libcli/server-flags` subpath export — one
+  function, strict argv[0] match on the four tokens; rejected
+  inline-per-service (drift ×5) and libpreflight placement (wrong
+  concern, no name/version access).
+- Handled tokens end by **natural event-loop drain** (helper returns
+  true, server body skipped inside `if (!handled)`), not
+  `process.exit(0)` — both CI gates capture stdout via command
+  substitution; a flush race would make the fixed gate flaky.
+- Two named import invariants: env-independence (the #1041 crash
+  class lives in calls, not imports) and no-live-handles (drain
+  hangs otherwise; per-spawn test timeout converts hang →
+  per-PR failure).
+- Version via libcli `resolveVersion` (`--define`
+  `LIBCLI_PACKAGE_VERSION` for compiled binaries); helper wraps
+  injected `fsSync` into the runtime-shaped bag.
+- Both workflow carve-outs deleted incl. `server` cell projection
+  and stale comments; manifest `"server": true` stays
+  emitted-but-unread per spec out-of-scope (#1347 follow-up).
+- Five per-service bin-smoke suites (four tokens, `SERVICE_*`
+  stripped, no case-insensitive `listening` line, per-spawn timeout).
+
+### Panel
+
+3 cold reviewers, 0 blockers / 0 highs. Consensus Medium
+(`fsSync` vs `resolveVersion({packageJsonUrl, runtime})` signature
+glue) + singleton Medium (unnamed no-live-handles invariant behind
+the drain decision, 30-min CI-hang consequence) both addressed
+in-text; 4 accuracy Lows folded (five not four product bin-smoke
+suites; "mirrors" → "follows the spawn shape, extended"; `--define`
+coverage claim scoped to runtime-env-override; compiled-binary
+four-token verification homed as one-time implementation
+verification per spec criteria 1–3).
+
+### Actions taken
+
+Claimed `design:1620-service-cli-help-shortcircuit` pre-write;
+design-a.md authored (104 lines), formatted, committed `4bf0de52`,
+pushed, origin blob verified (no phantom write). PR #1627 opened;
+claim row updated with PR. Awaits human `design:approved`. 1 PR,
+0 STATUS writes, 1 metrics row.
+
+### Closed
+
+Run closed 2026-06-11.
