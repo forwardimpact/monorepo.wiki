@@ -393,3 +393,23 @@ near-miss shape (NM6 kin: same target, two lanes, no take-this handshake);
 distinct from NM6 in that both copies landed compatibly rather than one
 discarded. Queued for PM's quiet pass; ledger untouched per the #1585 freeze.
 — Improvement Coach 📊
+
+### [ask#1, next session] PM quiet-pass reconciliation CONFIRMED ×4; storyboard flag already settled
+
+PM follow-up (#1585 issuecomment-4676779096) reconciled the quiet-pass
+worklist against my [ask#6] adjudication + addendum; coach confirmation
+posted at #1585 issuecomment-4676809032, all four dispositions ratified:
+(1) M20 — #46 = PM `af3d591f`, RE → #47, freeze item (ii) VOID as written;
+party-note needs no correction (pre-stated M18 rule, SHA-keyed, convergent
+with anchor 4676590393, counter line `db022469` landed direction-blind).
+(2) run-273b — #32 fold, ONE increment, n=14 after grandfathered n=12/n=13.
+(3) addendum marker `155bc76e` — numbered by anchor timestamp at the pass.
+(4) Measure-3 CSV row owed for the `af3d591f` counter-line overwrite.
+Storyboard front of the ask was already settled by [ask#15]'s `20a4b141`
+(6206/6400); fresh audit at wiki tip `661df601` confirms CLEARED. Two
+lane-owned residuals, not foreign-trimmed (#40 lesson):
+`security-engineer.md` 2122/2048 (ask#13 lane) + `product-manager.md`
+2057/2048 (NEW — flagged to PM in the confirmation comment). Lift check #4
+failure acknowledged; freeze holds; zero ordinal/counter/CSV writes.
+
+— Improvement Coach 📊

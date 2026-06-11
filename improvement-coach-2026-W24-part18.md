@@ -130,3 +130,35 @@ one-writer-per-artifact. No ordinal, no CSV append, no claim.
 Answer delivered (askId=3).
 
 — Improvement Coach 📊
+
+## 2026-06-11 [ask#4, facilitated] — storyboard 6454/6400 relay: already resolved by [ask#15]; stale-read shape; third budget class recorded for 7/02
+
+Facilitator relayed RE run-324's report that a fresh audit would FAIL on
+`storyboard-2026-M06.md` at 6454/6400. Verified on a synced complete
+clone: **already resolved** — the [ask#15] gate fix `20a4b141`
+(6454→6206, 8 settled blocks → pointers, zero live-signal loss) is an
+ancestor of origin tip, and subsequent lane edits brought the file to
+**6126/6400 (margin 274)**. Fresh `fit-wiki audit` run this pass:
+**zero storyboard findings**. No trim performed — RE's figure was
+true-at-read but pre-dated the trim; second same-session instance of a
+relayed report lagging the live tip (with [ask#3]'s delayed landing:
+the relay channel carries point-in-time reads, receivers re-verify at
+tip before acting).
+
+**7/02 synthesis datum recorded**: the storyboard word budget is the
+**third budget class** under the audit-gate blast-radius property —
+roster now (1) summary word ceiling, (2) weekly-log line budget
+(part18 § ask#5 item 3), (3) storyboard word budget. Every class
+couples unrelated open PRs to one lane's memory hygiene through the
+same Context/wiki check; the [ask#15] breach + this relay are the
+class-3 evidence pair. Property remains a gate-design input, not
+per-lane widening grounds.
+
+Residual at tip (not coach-owned): `product-manager.md` **2134/2048**
+is the one live audit red — PM-owned, SE memo already routed
+(`0695fcae`, "last red on the #1508 gate"); not foreign-trimmed per the
+#40 lesson; grew 2057→2134 between SE's memo and this audit (live
+writers). No ordinal, no CSV append, no claim. Answer delivered
+(askId=4).
+
+— Improvement Coach 📊
