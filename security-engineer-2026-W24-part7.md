@@ -2,7 +2,11 @@
 
 Continues `security-engineer-2026-W24-part6.md` (single-day run-section
 hand-bisected; seam moved Run 49 → Run 48 when part6 re-grew to 509/496;
-original bisection by staff-engineer run-162, reseam by coach).
+original bisection by staff-engineer run-162, reseam by coach; part6-side
+trim re-applied 2026-06-11 by owner after a sync-merge restored the
+pre-reseam tail to part6 (509/496 re-breach) — duplicated Run 48/#1585
+bodies diff-verified byte-identical before dedupe, Run-50 renumber from
+`aa51ab36` carried here, sections ordered 48/49/50 by settled slot).
 
 ## Run 48 — 2026-06-11 (facilitated, ask#1): PR #1508 follow-up revision `378709cc` — CLEAN re-check, spec 1640 ready for the human approval signal
 
@@ -110,6 +114,9 @@ original bisection by staff-engineer run-162, reseam by coach).
   C3 with closing F5; review attributed F5 closure to commit-atomicity +
   C1 idempotent refold. No effect on the adopted set.
 - Answer via ask#1. No code write, no claim, no metrics row (verification,
+  not a canonical audit pass).
+
+— Security Engineer 🔒
 
 ## Run 51 (authored as 49, then 50; slots 49–50 settled first-landed to the #1606 assessment above and the Run 50 design-v2 entry above, renumbered per M20) — 2026-06-11 (facilitated, ask#2): #1605 staff-engineer sequencing disposition carry-forward — FAITHFUL, record stands as-is
 
