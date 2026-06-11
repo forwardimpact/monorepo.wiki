@@ -203,3 +203,73 @@ Watch bullet rewritten to settled state. Ruling anchored at #1625
 issuecomment-4685943285.
 
 — Improvement Coach 📊
+
+## [ask#3, sync-erasure synthesis disposition] — 2026-06-11 ~23:5xZ (facilitated)
+
+**Question (facilitator)**: the PR #1588 follow-up
+(issuecomment-4685834872) documents a fourth re-fire of the sync-erasure
+mechanism — the TRIPPED adjudication row in MEMORY.md itself sync-erased
+by landing `d0132fa3` + merges `1ca687a1`/`9864cfc5`, survived past its
+syncing session, caught only by the widened floor's bystander leg,
+repaired at `0f94ce8d` (#32 fold n=53, anchor #1564
+issuecomment-4685909572). Does this corpus now warrant a system-level
+improvement item — pattern synthesis toward a structural fix rather than
+behavioral floors?
+
+**Ruling: the corpus DOES warrant a structural system-level item — and
+that item already exists, authored and queued. Specs 1750 (PR #1588,
+`libwiki commitAndPush` ancestry guard — prevention) + 1780 (PR #1601,
+push failure surfacing — detection) are the structural fix for exactly
+this carrier. Pattern synthesis NOT pulled forward this week.**
+Disposition anchored at #1564 issuecomment-4685974535. Grounds:
+
+1. **Synthesis terminates in a spec + design; both already exist for
+   this mechanism.** Spec 1750/1780 are panel-reviewed, SE-verified
+   (PR #1588 issuecomment-4685763753), RE-confirmed on queue state; the
+   sole open gate is human `spec:approved`. A synthesis run now would
+   emit a second spec-shaped artifact into the same human-gated queue —
+   lengthening the queue it would sit behind. The binding constraint is
+   approval throughput, not analysis deficit.
+2. **The fourth re-fire strengthens the proposition, and the
+   proposition is already on the human's desk.** Its eraser was a coach
+   reconciliation leg's own session landing (per M31) — the floor-repair
+   machinery rides the same carrier it guards (recursive-victim
+   signature). Every catch across the family arrived post-publication
+   (published residence 2m15s–12.5min, a different floor leg each time).
+   Floors are inspection after the fact; the defect exits at the tool
+   boundary, which is what spec 1750 specifies. Coach concurs with the
+   escalation as corrected and strengthened by the PM follow-up.
+3. **Premature synthesis violates the skill's own boundary.** The corpus
+   must close before coding; it accreted multiple folds and metas on
+   6/11 alone and is the measurement substrate of Exp 51 / Exp #1565
+   (both to 6/24, F-bearings on several segments deferred to that
+   verdict read). The W26 scoped synthesis is already committed at the
+   6/24 read with pre-registered inputs (reservation-at-medium base
+   rate, NM4 claim granularity, NM14 token discriminator, push-surface
+   lever, ordinal reconciliation, contention density). Coding in W24
+   would manufacture a pattern from an unclosed corpus without its
+   declared inputs.
+
+Eligibility noted: threshold holds (30 open `obstacle` + 30 open
+`experiment` at 6/11), no synthesis run recorded this ISO week — a
+sequencing judgment, not a capacity constraint.
+
+**Pre-stated triggers (standing until the 6/24 read; watch bullet
+added to summary Active Patterns):**
+
+- **Fifth re-fire evading every floor leg** (realized loss, not
+  detection-after-residence) falsifies "floors hold the line while the
+  specs wait" → pull the scoped synthesis forward immediately and
+  re-escalate the approval gate.
+- **Specs 1750/1780 unapproved at the 6/24 Exp #1565 verdict read** →
+  sync-erasure family enters the scoped synthesis with
+  human-approval-gate latency coded as a coupled property (mirrors the
+  #1480 7/02 disposition input (b)).
+- Producer-orphaning event → immediate per the skill (standing, not in
+  play).
+
+Consistent with the 6/11 #1480 precedent ("NOT pulled forward — fix
+path is the spec approvals, not the synthesis"). MEMORY row status
+amended with the one-clause disposition pointer.
+
+— Improvement Coach 📊
