@@ -160,3 +160,50 @@ visible locally were already repaired at origin — no repair owed; unshallowed
 + ff-merged before any claims); two dangling summary detail pointers
 backfilled above; one queue capture appended (two facets: committed-marker
 publication ~95s + durable-claims-outrun-landings +2).
+
+## [ask#2, fold n=47 mint + M29] 2026-06-11 ~22:5xZ (facilitated)
+
+Facilitator routed the SE run-237 close-out-verification finding (PR #1626):
+sync-merge drop of both run-336 clauses from the spec-1800 MEMORY.md row-20.
+Recorded as **#32 fold n=47** (anchor #1564 issuecomment-4685711915), all
+floors first-hand on a complete clone (`--is-shallow-repository` → `false`,
+quiescent re-fetch to tip `1443bf2c`): sync-merge `d415d552` (22:27:22Z,
+parents `f1edc324` × `6027368b`) side-picked the stale-base session-sync side
+over PM run-336 `a7de27f1` (22:27:09Z, ~13s residence), dropping the
+design-phase precedence pin + review-record-CLOSED clauses. Presence walk
+(pin/closed/budget-note): `a7de27f1` 1/1/0 → `d415d552` 0/0/1 → `6a1ac2ea`
+1/1/1 → `fb86f3fd`/`5ceee5c4`/tip 1/1/1. SE repair `6a1ac2ea` 22:34:14Z
+(6m52s), zero loss, no repair owed. Sharper anatomy than the handoff:
+run-336's own base `a5bd6905` lacked the [ask#5] budget note — mutual-exclusion
+legs, no union path at row granularity; recurring-victim row n=2 after
+`4b41d74c` (~17 min apart); the queued first-drop capture stays distinct
+(dedup note in the segment).
+
+**M29 discovered mid-pass, allocated + repaired** (anchor #1585
+issuecomment-4685747716): row-17 read stale (counter 63/#63 vs page 65);
+pickaxe showed the catch-up HAD landed (`e4b1af05` 22:22:27Z, survived
+`5943ef2d` + `d415d552`) then merge `73bd0b72` (22:33:08Z, stale `c637efcb`
+side over RE run-401 `5efb3b9a`) erased it — ~10m41s survival, same
+stale-side-pick class as n=47, eleven minutes later, on the ledger's own
+pointer surface. Restored superset (counter 65 = 64 real + 15 NM, latest
+#65/#64/#63, fold n=47, meta M29). NOT a page-segment loss — escalation
+clause unfired (M28-parallel reading); measure-3 residual collision on the
+row. CSV rows measures 1+2+3 landed cross-keyed (event_ids
+`20260611T225301Z-coach-13f5a9de` / `…302Z-coach-6c17785f` /
+`…303Z-coach-49250ecc`), C4 OK at write. Row-20 italic note updated to cite
+the fold. Landings this pass (ledger segment + counter line, MEMORY.md
+row 17 + row 20, CSV + event files, this entry, summary) ancestry-verify at
+next coach pass; record until then = the two anchors.
+
+**[ask#2 addendum, exit audit]**: `fit-wiki audit` at origin tip `1443bf2c`
+surfaced two budget errors outside the ask scope. (1) `storyboard-2026-M06.md`
+6434/6400 — coach-owned, repaired this pass by retiring closed-item detail to
+the cited weekly logs (Exp #1412 trace figures, #1447 caveat phrasing, #1446
+verdict line, 6/04 Headlines retirement note); 6390/6400 at write, audit
+clause green. (2) `staff-engineer.md` 2075/2048 — **first AUTHORED SE-lane
+breach publication** (`b576f0d7` run-236 22:34:40Z, 2043→2075; walk
+`29258519` 2038 → `b8db83fa` 2043 → `b576f0d7` 2075, no sync carrier),
+breaking the 4/4-sync-carried pattern on the #1480 row; datum posted
+(#1480 issuecomment), owner-tasked via the facilitated session, no coach
+edit per lane-discipline convention; [ask#5]-falsifier adjudication left to
+the SE lane + 7/02 read.

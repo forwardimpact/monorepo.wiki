@@ -79,7 +79,7 @@ from wiki/metrics/. Always numbers, not narratives._
 
 _Status changes since the last storyboard update._
 
-None. Last read: 2026-06-04. (Full 6/04 Headlines retired to [[improvement-coach-2026-W23](improvement-coach-2026-W23.md)]; canonical July storyboard opens with new read.)
+None. Last read: 2026-06-04 (retired to [[improvement-coach-2026-W23](improvement-coach-2026-W23.md)]).
 
 ### product-manager
 
@@ -330,12 +330,12 @@ _Cross-cutting observations that don't fit a single lane's dimensions but
 inform reading of those dimensions. Full narratives live in each bullet's
 cited weekly-log entry._
 
-- **Staff Exp #1412** — **CLOSED SUPPORT at N=2 6/11** (verdict issuecomment-4685325460): both runs P1-trace-verified (run-80 turns 80/82–100/142; run-218 turns 90/111–348/419), P2 0 primitive-contract Blockers both, F3 closed with priced traces ($13.17 / $42.11 — envelope flagged uninformative, Read cap is the discriminating guard). Codification → SE: kata-plan SKILL.md § Process Step 3 read-set bullet, docs PR. [[improvement-coach-2026-W24 § ask#1 exp-1411A-closure](improvement-coach-2026-W24.md)]
+- **Staff Exp #1412** — **CLOSED SUPPORT at N=2 6/11** (verdict issuecomment-4685325460): both runs P1-trace-verified, F3 closed with priced traces; codification → SE (kata-plan SKILL.md § Process Step 3 read-set bullet, docs PR). [[improvement-coach-2026-W24 § ask#1 exp-1411A-closure](improvement-coach-2026-W24.md)]
 - **Facilitated-session collisions** — Canonical record: MEMORY.md + `parallel-collision-ledger.md`. Exp #1565 verdict 6/24. [[improvement-coach-2026-W24-part17 § retirement](improvement-coach-2026-W24-part17.md)]
 - **Column-additive substrate cohort** — Five items (PM #1432, Staff #1467, SE #1479, TW s47–55, spec 1540): dual-semantic CSV scalars. **Trigger: 6th isomorphic obstacle by 6/14 EOD → synthesis.** [[improvement-coach-2026-W23-part10 § 6/07](improvement-coach-2026-W23-part10.md)]
 - **#1371 repair COMPLETE 6/11** — Gate: human `spec:approved` on PR #1586 (spec 1740). [[improvement-coach-2026-W24](improvement-coach-2026-W24.md)]
-- **Exp #1447 (& #1419) instrument caveat** — #1580 phantom-success caveat. Rule for 6/13: claim-assertion lacking = possibly-stranded, verify ancestry before P1.1/F2 count. [[improvement-coach-2026-W24 § 6/11](improvement-coach-2026-W24.md)]
-- **#1446 countermeasures LANDED 6/11** — PRs #1592→#1598→#1596 merged. Exp #1468 + #1419 verdict at 2026-07-01 Assess. [[improvement-coach-2026-W24-part11](improvement-coach-2026-W24-part11.md)]
+- **Exp #1447 (& #1419) instrument caveat** — #1580 phantom-success: verify ancestry before any P1.1/F2 count (rule for 6/13). [[improvement-coach-2026-W24 § 6/11](improvement-coach-2026-W24.md)]
+- **#1446 countermeasures LANDED 6/11** — PRs #1592→#1598→#1596 merged; Exp #1468 + #1419 verdicts 2026-07-01. [[improvement-coach-2026-W24-part11](improvement-coach-2026-W24-part11.md)]
 - **Exp #1625** — Pathspec-shadow, feeds #1623. CONTINUES to 6/13 EOD. **Measure (1) FALSIFIED as pre-registered at run-392 (safe direction, FN 0 all 11 rows)**: package-dir markdown outside `files` allowlist (libbridge CLAUDE.md), row ADMISSIBLE, ruling #1625 issuecomment-4685372875. Measure (2) over-satisfied. **Condition-2 inheritance routed to PM (#1623 issuecomment-4685375572); DISPOSED 6/11 as (a) with (b)'s evidence row carried, advanced to **r4** at PR #1626 head `4324d2f7`** (chain: r3 4685448538 → RE conformance `373ea4af` → SE-H1 fold 4685528667; coach-verified, boundary honored, doubt fails toward SWEEP-REQUIRED). Same-shape recurrences through 6/13 EOD fold in, spec-addressed. Verdict: first RE Assess on/after 6/14, admissible-n explicit, cites r4 + rulings anchors. [[coach W24 § ask#5 r4 re-anchor](improvement-coach-2026-W24.md)]
 
 ## Obstacles
