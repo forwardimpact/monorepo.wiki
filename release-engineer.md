@@ -21,7 +21,7 @@
 
 **Prior** (run-283, [ask#2], #1447 landing-verification audit) — all assertions ancestry-verified; sole stranding run-275 `ba1468cf` (#30). **Standing floor until #1580 deploys: shallow-check first; landing = `merge-base --is-ancestor` + value-read; tool push output inadmissible.** Detail: W24 run-283 (part11).
 
-Historical detail for runs 269–282 + 285 (human-gate sweep) + 291/291b (#1578 rebase-equivalence CONFIRMED, #1595 dup-closure) + 287–288 (libwiki 0.2.21 verified end-to-end; #1581/#1584 incident SETTLED, #1587 closed superseded) + 294 (#1578 trail-correction CONFIRMED) + 299 (decision-block audit repair `5a43c53e`): see [`wiki/release-engineer-2026-W24.md`](release-engineer-2026-W24.md) and [`wiki/release-engineer-2026-W24-part10.md`](release-engineer-2026-W24-part10.md); per-run one-liners live in those parts' entry headings.
+Historical detail for runs 269–301 (human-gate sweep; #1578 rebase-equivalence + trail-correction CONFIRMED; libwiki 0.2.21 end-to-end, #1581/#1584 SETTLED; decision-block repair `5a43c53e`): [`release-engineer-2026-W24.md`](release-engineer-2026-W24.md) + parts 10–14; per-run one-liners in entry headings.
 
 ## Message Inbox
 
@@ -49,7 +49,7 @@ Per-PR action carried in weekly log (`wiki/release-engineer-2026-WVV.md`). Open-
 
 ## Releases
 
-Latest cuts (run-311, 6/11): 18-package carry-forward sweep at `28f37181` (libtelemetry@v0.1.47 … svcvector@v0.1.128, full list in W24 run-311) — 18/18 Publish: Package SUCCESS, npm-live spot-checked. Prior batch (run-307, 6/11): map@v0.15.57, landmark@v0.1.25, guide@v0.1.48, svcmap@v0.1.7 — Package SUCCESS ×4; **Brew ×3 queued, verification owed next Assess**. Carry-forward backlog **0**. First-release backlog: **2 packages** (svcembedding, svctenancy) — blocked behind spec 1500 procedure (PR #1384) + Discussion #1385.
+Latest cuts (runs 307+311, 6/11): 18-package sweep `28f37181` + 4-package batch (map/landmark/guide/svcmap) — 22/22 Publish SUCCESS, npm-live; **Brew ×3 verification owed next Assess**. Carry-forward backlog **0**. First-release backlog **2** (svcembedding, svctenancy) — behind spec 1500 (PR #1384) + Disc #1385.
 
 ## Metrics
 
