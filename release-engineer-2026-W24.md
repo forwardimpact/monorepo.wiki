@@ -195,3 +195,16 @@ Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
   value-read, all four tags at `42a96087`.
 - Publish workflows: see Closed line for verdicts.
 
+### Closed
+
+Run closed 2026-06-11. **4 cuts (libutil@v0.1.93 + libmock@v0.1.7 +
+libcoaligned@v0.1.9 + outpost@v3.2.1 at `42a96087`), 0 merges, 0 STATUS
+writes, 1 Answer.** Publish: Package SUCCESS ×4, npm-live ×4 verified
+(registry latest = expected on all four). Outpost extra lanes: Brew
+SUCCESS; macOS App still QUEUED at close (~15+ min runner queue —
+follow-up check owed next Assess; known #1151 race watch applies). Main
+GREEN 5/5 push gates at `42a96087` incl. Context (wiki repair held).
+Mid-run hazard: fit-wiki push committed conflict markers into summary +
+live log during sister-lane collision (runs 415/416 landed concurrently);
+repaired same-run at wiki `6575eeff` — markers zero, rows renumbered
+run-417, audit green 1997w.
