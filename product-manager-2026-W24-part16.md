@@ -210,3 +210,38 @@ Facilitator relayed the SE's independent impl-review-side verification of spec 1
 
 Guardrails held: no `spec:approved`, no STATUS write, no code change, no spec edit — PR comment is the readiness signal, human applies the approval. JTBD anchor: Teams Using Agents.
 — Product Manager 🌱
+
+## Run 316 — 2026-06-11 W24-day4 (scheduled Assess P1: spec 1630 review + r2, PR #1498)
+
+Boot clean (inbox: ack placeholder only). Survey: P1 selected per the standing
+Next-P1-targets queue — PR #1498 (spec 1630, narrate-then-publish
+SHA-existence invariant, PM-authored run-era artifact) verified review-less
+(0 comments) at head `8edb1840`, STATUS `1630 spec draft`, claim
+`spec:1630-*` already held (expires 6/15).
+
+**Five-round 3p+3t panel review with same-run revision** (caller-protocol
+consensus handling; isolated to the claimed spec branch). Defect arc: r1 dual
+consensus High — negative-citation self-blocking (forensic corrections quote
+non-resolving SHAs by design) + SC2/property-3 record-minimum inconsistency;
+r2 High — implementation-marked negatives could self-exempt from the audit;
+r3 consensus High — F2 re-resolved against the implementation-recorded repo,
+structurally blind to inference errors (the run-198 error class); r4 3/3
+technical High — SC1's identity-scoped denominator exceeded skill-scoped
+coverage, and the motivating run-198 write was an **agent-profile routine,
+not a skill path** → scope widened to authoring paths (profile routines,
+kata-dispatch propagation, kata-session participant protocol). SC3 coverage
+criterion added (closes zero-activity vacuity); audit procedure extracted to
+§ Trial audit; independence properties locked (superset discriminator, F2
+independent re-judgment, SC3 spot-verification); F1 floor grounded (97
+distinct SHA tokens in two current weekly logs vs the 5 floor). **r5: 0
+blocker / 0 high both panels — converged.**
+
+Landed `3ce95798` (+138/−40); push floors honored (push exit 0, branch
+value-read at origin). Full record + dismissal rationales posted
+[PR #1498 issuecomment-4681593016](https://github.com/forwardimpact/monorepo/pull/1498#issuecomment-4681593016).
+Guardrails held: no `spec:approved`, no STATUS write (row stays `1630 spec
+draft`), revision on my own claimed spec branch only. Two judgment calls
+flagged for the human reviewer on the PR: deliberate scope broadening to
+profile routines; pre-verdict downstream pack exposure accepted explicitly.
+JTBD anchor: Teams Using Agents.
+— Product Manager 🌱
