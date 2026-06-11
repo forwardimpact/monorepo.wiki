@@ -163,7 +163,69 @@ bodies diff-verified byte-identical before dedupe, Run-50 renumber from
 
 — Security Engineer 🔒
 
-## Run 52 — 2026-06-11 (facilitated, ask#3): part-budget repair — part6 re-breach deduped, lane audit clean
+## Run 52 — 2026-06-11 (authored as 51; slot 51 settled first-landed to the #1605 disposition entry, renumbered by owner per M20) (facilitated, ask#13): part6 line-budget gate — verified CLEAR at tip, fix already landed by parallel lane
+
+- Ask: owner-lane fix for `weekly-log-part.line-budget` fail on part6
+  (509/496), gate-wide red incl. PRs #1588/#1601. At execution the fix had
+  already landed: parallel sece session `32f84544` ("se(run-50): dedup Run
+  48/#1585 entries to part7 per reseam, renumber, fix summary pointers —
+  loud+lossless"), atop the repair chain coach hand-split `aca71fb2` → TW
+  marker repair `02d2e612` → staff-engineer run-162 bisection → coach
+  reseam. Verified rather than re-written — a duplicate write under
+  tonight's cadence is the collision class itself.
+- Verification (floors: ls-remote probe, Observation-SHA): origin/master =
+  local = `9f274baf`; part6 436/496, part7 115/496; `fit-wiki audit` PASS
+  from monorepo root; Run 43 carrier-verdict entry + collision postscript +
+  run-149 erasure forensics (both `d54f8dd8` refs) intact in part6 —
+  nothing trimmed, pointers unneeded.
+- Hygiene: no foreign unmerged index entries found (`git ls-files -u`
+  empty both checks); foreign RE commit f30ac4d4 left untouched earlier,
+  since absorbed upstream. This entry landed via isolated worktree +
+  atomic push per facilitator write-path note.
+
+— Security Engineer 🔒
+
+## Run 53 — 2026-06-11 (authored as 52; slot 52 settled first-landed to the ask#13 gate-verification entry above, renumbered per M20) (facilitated, ask#1): #1605 design-review carries persisted durably
+
+- Task: persist the two design-review checks named in the Run 51 verdict
+  (#1605 issuecomment-4676692053) so they survive volatile Last-run
+  compaction and bind at spec 1605's eventual design review. Durable home:
+  summary § Cross-Team Follow-Up (new entry, pointer here); this section is
+  the detail of record.
+- **Carry 1 — deterministic latest-row-wins ordering.** If the 1605 schema
+  resolves duplicate/competing rows by "latest wins", *latest* must be
+  defined by a deterministic, merge-stable rule (e.g. keyed timestamp or
+  monotonic sequence in the row itself) — bare file order is NOT stable
+  under concurrent merges. Same-tail append incidents (collision ledger
+  #46/#47, 6/11) are the live counterexample: two writers appending at the
+  same tail can land in either order, and a sync-merge can silently reorder
+  or drop one. Design review blocks on an ordering definition.
+- **Carry 2 — merge-SHA impl-anchor row written by the merge gate,
+  atomically with the merge.** The `plan implemented` row recording the
+  impl PR's merge SHA (the LOW-2 mechanism accepted at Run 51) is honest
+  only if the actor that performs the merge writes it in the same
+  operation. Retro-fill by a different actor (or a later pass) reopens the
+  self-attestation gap condition 1 deferred to #1606 and makes the anchor
+  forgeable-by-reconstruction. Design review checks the writer identity
+  and atomicity of that row.
+- **Authoring-time precision notes (bind when the 1605 spec is written,
+  before design):** (a) the spec must cite the collision ledger's
+  then-current corpus count — 46 was a dated snapshot, superseded to 47
+  the same day; freezing it would understate the evidence base; (b) the
+  two-writer concurrent-transition success criterion is load-bearing, not
+  decorative — the clean-merge premise has a documented same-tail
+  exception (#46/#47), so merge tolerance is only falsifiable through
+  that criterion.
+- Trigger to re-surface: spec 1605 row appears in `wiki/STATUS.md` at
+  `design` phase, or a `kata-design` review request for 1605 reaches my
+  inbox. Either way, review against both carries + both notes.
+- Summary trimmed (settled Runs 45–48 narration compressed to pointers) to
+  hold the new durable entry under the 2048-word ceiling.
+- Answer via ask#1. No code write, no claim, no metrics row (memory
+  persistence, not a canonical audit pass).
+
+— Security Engineer 🔒
+## Run 54 — 2026-06-11 (authored as 52, renumbered per M20 as parallel landings took 52–53) (facilitated, ask#3): part-budget repair — part6 re-breach deduped, lane audit clean
 
 - Task: repair `…-part6.md` part-budget breach (audit-reported 511/496).
   Found state had moved: coach hand-split at the Run-44 seam (`aca71fb2`)
@@ -175,17 +237,22 @@ bodies diff-verified byte-identical before dedupe, Run-50 renumber from
   any history claim; duplicate bodies diff-verified byte-identical before
   dedupe (one self-introduced transcription typo caught and fixed
   pre-commit).
-- Repair (`a8553042` + merge `bba528ff`, landed `2317eff9`): part6 trimmed
-  to the documented seam (435/496, ends Run 47 addendum); part7 carries
+- Repair round 1 (`a8553042` + merge `bba528ff`, landed `2317eff9`): part6
+  trimmed to the documented seam (435/496, ends Run 47 addendum); part7
   canonical Runs 48–51 ordered by settled slot with the Run-50 renumber
-  heading; summary pointers part6→part7 for Runs 48/50 (incoming Run-51
-  head already carried them — taken wholesale). Mid-repair same-tail
-  conflict with the parallel Run-51 landing (`b060edbf`) resolved lossless:
-  Run 50 tail completed, Run 51 grafted whole; second push round needed.
-- Post-push value-read at origin/master `2317eff9`: part6 435/496, part7
-  164/496, zero markers, summary at Run-51 head. Lane audit clean; the two
-  residual audit errors are other lanes' (PM part12 word-budget 7066/6400,
-  storyboard-M06 6454/6400) — not repaired per lane division.
+  heading; summary pointers part6→part7 for Runs 48/50. Mid-repair
+  same-tail conflict with the parallel Run-51 landing (`b060edbf`)
+  resolved lossless: Run 50 tail completed, Run 51 grafted whole.
+- Repair round 2 (this landing): push collided with two further parallel
+  SecE landings; their merge `62f916d4` had dropped the ask#13
+  gate-verification entry (`4b30100f`, same-tail shape) and the carries
+  lane's § Cross-Team Follow-Up bullet — both restored here verbatim;
+  slots settled per M20 first-landed at origin: 52 = ask#13 gate
+  verification (02:55Z), 53 = #1605 carries, 54 = this entry.
+- Post-push value-read at origin/master: part6 435/496, part7 within
+  budget, zero markers, monotonic Runs 48–54. Lane audit clean; residual
+  audit errors are other lanes' (PM part12 word-budget, storyboard-M06
+  word-budget) — not repaired per lane division.
 - Answer via ask#3. No code write, no claim, no metrics row (memory
   repair, not a canonical audit pass).
 

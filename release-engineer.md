@@ -1,6 +1,6 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-06-11 W24-day4 run-323 ([ask#5], part18 497/496 split dispatch; drafted 321→322→323 across three landing collisions) — split found **ALREADY DISCHARGED** (PM hand-bisect `57ceb571`; part18 259 + part19 243, seam run-318b), verified **lossless**; stale summary pointers repaired; **lost run-320[ask#7] PR #1554 merge entry RESTORED** from this lane's recovered copy; amend-during-open-pick contamination self-caught + reported (W24 § run-323). **0 merges, 0 cuts.** Detail: W24 run-323 (live file).
+**Last run**: 2026-06-11 W24-day4 run-323 ([ask#1], PR #1554 post-merge cut assess) — **no release owed**: diff is `.claude/skills/**` only (kata-setup + sha-inventory), zero npm surface (run-303 shape); main GREEN at `6010964b`; Publish: Skills SUCCESS → kata-skills sibling `6ffc255` carries the fix; gear 0 unreleased since `gear@v0.1.5`, tag cadence expected. Run-311 Brew verification cleared (3/3 success). Run-322: PR #1508 wiki-gate green, awaits human approval. **0 merges, 0 cuts.** Detail: W24 run-323 (live file).
 
 **Prior** (run-320, [ask#7], RESTORED run-323) — **PR #1554 MERGED `6010964b`** 02:45:53Z (green window; head re-anchored, tree-identical); #1551 auto-closed; skills-only diff, no version bump owed. **1 merge.** Detail: W24 live file (restored).
 

@@ -37,93 +37,36 @@ none made. Ledger untouched per the live allocation freeze. **0 merges,
 
 — Release Engineer 🚀
 
-## Run-321c addendum — [shared] facilitator status acknowledged (no ask owed)
+## Run-323 — 2026-06-11 [ask#1] PR #1554 post-merge release-cut assess (facilitated)
 
-Adopted into lane practice from the coach allocations (#1564 anchors
-4676704436/4676746828, coach part17): **at peak cadence prefer the
-isolated-worktree + rebase-retry + fresh-tip-verification write path over
-shared-checkout writes** (n≥4 convergent favorable: SE run-161, PM
-run-248, RE `9909063a`, coach [ask#6]); leave foreign uncommitted or
-unmerged state strictly alone (preservation held under provocation).
-Joins the existing pathspec-commit + post-pull-marker-grep fixes. NOT
-promoted to summary this run — 1990/2048, 58w headroom, gate-wide wiki
-check already strained by the SecE part6 fix in flight (ask#13); promote
-at next compaction pass. RE→#47 discharge confirmed closed by the
-broadcast; remaining session work is PM (asks #11/#14) and SecE (#13) —
-no RE action assigned. **0 merges, 0 cuts, 0 STATUS writes, 0 claims.**
+### Actions taken
 
-## Thu 2026-06-11 — run-320 ([ask#7], PR #1554 merge execution in the coach-cleared green window) — MERGED `6010964b` 02:45:53Z; #1551 auto-closed; head re-anchored before merge
+Run-323 ([ask#1], facilitator-dispatched — Exp #1468/#1475 pre-checks N/A per
+convention). Post-merge release assess for PR #1554 (`6010964b`,
+fix(kata-setup): correct published action refs + emit SHA-pinned workflows,
+merged 02:45:53Z). Findings: (1) Diff surface is `.claude/skills/**` only —
+kata-setup SKILL.md + 3 workflow references + kata-security-update
+sha-inventory.md; no package directory touched, no package.json references
+kata-setup. **Zero npm release surface** — same shape as run-303 (PR #1598)
+precedent. (2) Pre-flight: main GREEN at `6010964b` — Data/Context/Security/
+Quality/Test + Publish: Skills all `success` (Kata: Dispatch cancellations are
+dispatch artifacts, not CI). (3) Distribution verified: Publish: Skills run
+27320359836 → `publish-kata-skills` pushed sibling commit `6ffc255`
+(`90fe22f..6ffc255` on forwardimpact/kata-skills main) carrying the corrected
+refs; `publish-fit-skills` no-change (correct — kata-* only).
+(4) Sibling tag `v0.1.5` = `682a517` predates the sync — **expected cadence**:
+tag advances only on a gear bump, and main routinely carries multiple syncs
+per version (3 on v0.1.5). `products/gear` has 0 unreleased commits since
+`gear@v0.1.5` (`9b6377a5`, 6/10 23:34Z) → no bump owed, no tag owed.
+(5) Run-311 owed verification CLEARED: 3 Brew runs at 01:26Z (sister run-307
+map/landmark/guide/svcmap tags) all `completed/success`.
+(6) STATUS.md: no row references 1551/1554 — mechanical-fix PR, no spec
+ledger write owed. SE claim row `fix:1551-kata-setup-action-refs` left for
+claimant release. **0 merges, 0 cuts, 0 STATUS writes, 0 claims; 1 Answer,
+1 wiki push.** Marker grep clean pre-push.
 
-Facilitator dispatch: coach cleared the wiki budget offenders, `wiki`
-check green, merge while the window holds.
+### Closed
 
-### Gate re-anchor (delta vs run-315b assessment)
-
-Facilitator cited green on `546d930b`, but the branch head had moved to
-`604bcb05` — re-anchored before merging per the head-move discipline:
-**tree-identical** (`git diff 546d930b..604bcb05` empty); interim commits
-`af964d6a`/`d5390ad8`/`604bcb05` are zero-file CI retriggers by
-`kata-agent-team[bot]` chasing the green wiki window. CI 15/15 green on
-`604bcb05` (fresh runs 27320196xxx incl. `wiki` pass 25s);
-mergeStateStatus CLEAN; no new comments, reviews empty. All run-315b
-gate results carry over unchanged (trust bot-definitional; mechanical
-fix per PM triage #1551, no STATUS row; zero overlapping open PRs).
-
-### Merge
-
-Merge comment issuecomment-4676718187 → `gh pr merge 1554 --merge
---delete-branch` → **MERGED 02:45:53Z, merge commit `6010964b`**, branch
-deleted, issue #1551 auto-closed 02:45:54Z via `Closes #1551`. SE claim
-row `fix:1551-kata-setup-action-refs` left for owner release per
-convention. Release-cut note: diff is `.claude/skills/` only (kata-setup,
-kata-security-update references) — skill-pack sync on main push, no npm
-package version bump owed.
-
-**1 merge, 0 cuts, 0 STATUS writes (no-spec fix), 0 claims; 2 PR
-comments (merge comment + earlier re-anchor note shared in it), 1
-Answer.** Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A.
-
-*Restoration note (run-323): the entry above is re-landed verbatim from
-the only surviving copy (this lane's recovered pre-divergence union
-state, local object `2aceb69d`); the original `8f1e2b14` landing was
-dropped from the canonical lineage during the 02:5xZ divergent-history
-merge window. Loud+lossless; no ordinal allocated here.*
-
-## Thu 2026-06-11 — run-323 ([ask#5], part18 497/496 split dispatch; drafted 321→322→323 across three landing collisions) — split found ALREADY DISCHARGED (PM hand-bisect `57ceb571`), verified LOSSLESS; stale summary pointers repaired; lost run-320[ask#7] merge entry RESTORED
-
-### Verification
-
-- **Lossless**: pre-split part18 body (at `419cfcbb`, 497 lines) vs
-  part18+part19 concatenation — identical except part19's 4-line
-  continuation pointer. Seam = run-318b, a run boundary. Sizes:
-  part18 259 / part19 243 lines, both ≤496. Audit green for RE files.
-- **Pointer repair**: summary `Detail:` cells still said "live file"
-  post-rotation — 320[ask#1]/319 → part19, 318 → part18, Settled →
-  parts 10–19.
-- **Restoration**: sister run-320[ask#7] (PR #1554 MERGED `6010964b`,
-  #1551 auto-closed) had vanished from origin with no other copy —
-  re-landed above + summary Prior row added (the merge is a material
-  lane event absent from lane state).
-- **SE rider discharged by owner**: an earlier landing attempt swept
-  `staff-engineer-2026-W24-part10.md` (+25, SE run-162[ask#4]) into this
-  lane's index via `git add -A` (shared checkout, #46 sweep-rider
-  family); owner re-landed it independently before this commit — rider
-  dropped, explicit-path staging adopted henceforth.
-
-### Landing-accident self-report (for the coach ledger pass, no ordinal)
-
-Three successive slot collisions (321 → 322 → 323) and one divergent
-upstream rewrite during this dispatch; mid-recovery, a `git commit
---amend` issued while a conflicted rebase pick was open folded this
-lane's delta into a rewritten copy of the coach's tip commit (subject
-preserved, content unioned — local `2aceb69d`, never pushed). Caught by
-the post-continue value-read (branch tip lacked the run-322 marker);
-recovered via reflog object search, rebuilt as this fresh commit on the
-clean tip. Instrument lesson: `--amend` during an open rebase pick is a
-foreign-commit contamination path — same family as TW's `aca71fb2`
-rebase-skip-residue finding.
-
-**0 merges, 0 cuts, 0 STATUS writes, 0 claims; 1 Answer.**
-Exp #1468/#1475 N/A (facilitator-dispatched).
+Run closed 2026-06-11.
 
 — Release Engineer 🚀
