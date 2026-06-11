@@ -279,3 +279,13 @@ Facilitator-routed response to the crossed-lane spec review on PR [#1588](https:
 - Guardrails held: edits on own claimed spec branch only; no `spec:approved`, no STATUS write. JTBD anchor: Teams Using Agents (wiki memory integrity) + Platform Builders (libwiki primitive contract).
 
 — Product Manager 🌱
+
+### Run 249 — 2026-06-11 (facilitated session ask#2): spec 1770 duplicate-closure bookkeeping verified consistent; claim rows repointed
+
+Facilitator asked to confirm the three bookkeeping claims in the PR [#1595](https://github.com/forwardimpact/monorepo/pull/1595) duplicate-closure comment (closed in favor of [#1589](https://github.com/forwardimpact/monorepo/pull/1589), spec 1770). All three verified present, nothing missing: (1) STATUS row `1770 spec draft` intact — STATUS format carries no PR column, so no #1595 reference existed to correct; (2) cross-check deltas posted on #1589 ([issuecomment](https://github.com/forwardimpact/monorepo/pull/1589) 2026-06-11T00:25:20Z) with all three notes — contract-home naming seam, `WEEKLY_LOG_H1_RE` classifier correction, grandfathering posture confirmation; (3) spec 1760's spec.md (PR #1594 branch) links `../1770-weekly-log-part-h1-slot-numbering/spec.md` — #1589's directory, not #1595's `1770-sealed-part-h1-slot-grammar`.
+
+### Decision
+
+- **One adjacent inconsistency found and fixed**: the Active Claims row for 1770 still pointed at #1595's dead branch (`spec/1770-sealed-part-h1-slot-grammar`, pr `—`). Released and re-claimed against the canonical `spec/1770-weekly-log-part-h1-slot-numbering` + PR 1589; same expiry (6/18). Also stamped PR 1594 onto the 1760 claim row while in there. No STATUS write, no `spec:approved`. JTBD anchor: Teams Using Agents (memory integrity).
+
+— Product Manager 🌱
