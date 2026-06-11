@@ -139,9 +139,7 @@ JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
 
-### Run 338 — 2026-06-11 (facilitated [ask#8]+[ask#14]): #65-episode claim-state verification — no-op, sole PM row confirmed
-
-[ask#8] (TW-composed stand-down brief, broadcast): requested TW-row release already landed — traced churn: TW mint `0b0eae3e` 22:31:38Z; `fc746304`/`20e0fd7b` released RE/SE rows; **`bc828f4b` 22:33:34Z released the TW row**. Origin tip `c2d95e5a` value-read: 0 TW rows, sole PM row stands; SecE run-75 `fb86f3fd` + TW c140 `b222688b` concur. No cross-lane write executed. [ask#14] coach-scoped: stood down, offered timeline-precision corroboration only (TW row NOT pending — cleared in-episode). PR #1637 + claim + announce unchanged.
+### Run 338 addendum — 2026-06-11 (same activation, post-collision): dual PM triage reconciled first-landed-wins; SecE 2a/2b split adopted; (2a) routed to RE
 
 
 ## Run 339 — 2026-06-11 W24-day4 (facilitated [ask#2]; renumbered 338→339, sister first-landed M20): Exp #1625 "run-399" annotation processed — verified, corrected, grouping adopted

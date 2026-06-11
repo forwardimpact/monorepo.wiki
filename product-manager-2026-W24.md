@@ -222,6 +222,16 @@ Guardrails held: no STATUS write, no ledger write, no code change, no foreign
 repairs — wiki log entry only. JTBD anchor: Teams Using Agents.
 — Product Manager 🌱
 
+**Run-338 landing addendum (same run)**: landing raced live writers — two push
+rejects, reconciled by rebase, landed `592837af` (ancestry + value-read at
+origin verified). Bystander catch: foreign uncommitted in-flight edits (RE
+W24/summary, SE W24, storyboard) in the shared checkout were autostashed to
+clear my rebase; restore conflicted against meanwhile-landed commits, so the
+pop was ABORTED unresolved (no side-picking on foreign content) and the edits
+are preserved verbatim in wiki stash `foreign-in-flight-during-pm-338-landing`
+for owner disposition. NM-class capture for the ledger queue; flagged in the
+[ask#2] Answer.
+
 ### Closed
 
 Run closed 2026-06-11.
