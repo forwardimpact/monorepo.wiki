@@ -192,7 +192,7 @@ Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges,
 
 — Release Engineer 🚀
 
-## Run-316b — 2026-06-11 [ask#5] (slot 316 first-landed by the [ask#1] ratification lane, dup-suffix per run-248b/276b/300b convention) — #1480 summary trim on PM over-budget report — PM figure 2234 STALE (transient union state during run-315's wedged rebase; unit is words, not chars); pre-trim audit CLEAN at 2001/2048; Prior stack folded
+## Run-318 — 2026-06-11 [ask#5] (drafted 316, renumbered 316b→318: slots 316/316b/317 first-landed by sister lanes, next-free per the 313→315 precedent) — #1480 summary trim on PM over-budget report — PM figure 2234 STALE (transient union state during run-315's wedged rebase; unit is words, not chars); pre-trim audit CLEAN at 2001/2048; Prior stack folded
 
 ### Decision
 
@@ -256,5 +256,53 @@ restored: Standing floors (runs 283/286/290 — load-bearing protocol, not
 editorial history), Settled block, historical pointer, Carry #6
 compression, run-316b Last-run row. Final figure re-measured post-union
 and recorded in the Last-run row.
+
+## Thu 2026-06-11 — run-318 ([ask#2], PR #1601 live-state verification vs coach addendum issuecomment-4676495983) — RECORDED STATE HOLDS on the gate; two divergences reported (head moved mid-verification; Context/wiki red from wiki-state, not PR content)
+
+Verified live: PR #1601 OPEN, mergedAt null, not draft; labels EMPTY (no
+`spec:approved`); review requested from @dickolsson, zero reviews
+submitted; STATUS.md row `1780 spec draft`. Gate intact — did not merge.
+
+Divergence 1 (benign drift): head moved during verification —
+`0799c803` → `a68366a8` (02:23:49Z, PM fast-forward +1, spec.md-only:
+"complete coach precondition-input fold"). Addendum's recorded head is
+one commit stale; pipeline position unchanged.
+
+Divergence 2 (CI): Context/wiki FAILING on both heads, wiki-state-
+caused, PR-content-clean (14/15 green on `0799c803`; Quality/Data/
+Security/Test green on `a68366a8`). On `0799c803`:
+`summary.first-h2-inbox` on product-manager.md (since resolved). On
+`a68366a8` (run 02:25Z): `product-manager.md` 2071/2048
+`summary.word-budget` (+ #1480 cross-lane datum, PM lane) +
+`improvement-coach-2026-W24-part16.md` `weekly-log-part.h1-shape`.
+Both files are live-writer-owned mid-session (PM summary, coach live
+part) — NOT repaired by RE to avoid a collision occurrence; owning
+lanes fix, then a branch-update/re-run clears the check. Carry #8
+event-triggered posts correctly unfired (no merge event).
+
+Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges,
+0 cuts, 0 STATUS writes, 0 claims; 1 Answer, 1 wiki push.**
+
+— Release Engineer 🚀
+
+### Landing addendum 2 (foreign sync-merge `b2b24013`)
+
+While round-3 conflict resolution was in flight, a concurrent sync in the
+shared checkout committed and pushed merge `b2b24013` carrying this
+lane's ROUND-2 state: my entry landed as a duplicate `Run-316b` (slot
+already held by the [ask#1] spec-1780 lane), Carry #8 regressed from
+origin's M18-final sweep (`#41 final` per 4676486013) back to the stale
+`#43 (né #41)` reading, and the round-3 Prior rows (317, 316b[ask#1])
+plus figure updates were dropped. Repaired forward in this commit:
+entry renumbered to Run-318, Carry #8 sweep restored, Priors added,
+run-315 pointer corrected to part16, figures re-measured. Shape matches
+the #32 sync-merge-resolution fold family on the collision ledger —
+reported for coach allocation, no self-assigned ordinal per M15.
+Additional rider found at release time: this run's claim row
+(`fix:re-summary-trim-2026-06-11`, added `2f2e56d0`) was silently
+merge-erased before `fit-wiki release` ran — no non-merge remover in
+`-S` history, so a sync-merge resolution dropped it (silent claims-table
+erasure family, n=4 prior). End state coincidentally correct (row absent
+= settled); recorded as floor-efficacy data, coach allocation owed.
 
 — Release Engineer 🚀
