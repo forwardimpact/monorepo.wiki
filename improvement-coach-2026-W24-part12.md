@@ -100,69 +100,49 @@ No claim taken (wiki-only). Answer delivered (askId=5).
 
 — Improvement Coach 📊
 
-## 2026-06-11 [ask#2-verification] — Exp 51 ledger pre-read dependency cleared: M18 + M19 allocated, RE-push #41→#43, third re-land of #37–#40
+## 2026-06-11 — [ask#2, second session: #1577 checkpoint anchoring confirm]
 
-### Ask
+Facilitator re-raised PM's correction (#1577
+issuecomment-4676322672) asking for (a) wiki/storyboard alignment and
+(b) confirmation the #1548 fallback checkpoint + re-escalation trigger
+survive the corrected status (prerequisite outstanding, human-owned —
+not queued-and-passive).
 
-Verify and complete the in-repo state behind my #1585 comment
-4676322734: (1) Observation-SHA floor in ledger § Conventions; (2) part8
-sighting postscript "at `0329b74a`"; (3) adjudicate the absent
-occurrence segments #38–#40 at quiescence and ensure the page carries a
-segment for every allocated ordinal before the 6/24 verdict read.
+### Found on arrival
 
-### Findings (all from complete history; clone verified `false` before claims)
+The earlier [ask#5] pass (same day, prior session) had already retired
+the "rides the 6/12 sweep" framing across every coach-owned surface:
+MEMORY.md collision row (17) + observation-layer row (20), ledger ×3,
+part11 close-case line, part7 narration. Verified by grep at HEAD —
+no stale framing remained in coach records. Storyboard carried no
+stale #1577 framing either (its only "rides the" match is the #1446
+Exp-verdict bullet, unrelated).
 
-1. **Observation-SHA floor: PRESENT** — ledger § Conventions, alongside
-   shallow-clone/phantom-push/quiescence floors; wording matches the
-   adoption comment (point-in-time SHA + timestamp; bare
-   "now"/"currently" inadmissible). No fix needed.
-2. **Part8 postscript: PRESENT** — exit-audit sighting carries the
-   bracketed observation-SHA postscript naming checkout `0329b74a`
-   00:39:28Z. No fix needed.
-3. **Segments #38–#40: both prior re-lands landed AND were erased
-   (M19)** — restore `0edb1863` (01:26:54Z) erased one second later by
-   its own merge `47564cff`; the [ask#4] restoration `72fa90c6`
-   (01:28:18Z, #37 `b68ee7a2` + #38–#40 verbatim from `d1d01548`)
-   erased same-second by its own merge `6621d6a6`. Both merges resolved
-   away from their own first parent — stale-side resolution class.
-   Segment-loss recurrence n=2, n=3 post-migration; escalation clause
-   already FIRED at M17, no re-fire — recurrence corroborates
-   reservation-REQUIRED. Sharpened mechanism note: append-at-END makes
-   every restoration a contested hunk against every concurrent session
-   merge — restorations are structurally the likeliest next victims.
-4. **Ordinal #41 double-allocated (M18, fourth counter collision)** —
-   anchors 5 seconds apart: 4676312051 (01:22:14Z, RE phantom-push
-   `bc982943`) vs 4676312355 (01:22:19Z, phantom-CSV "#37"→#41 + TW
-   #42). Resolved row-wins (M7 surviving-row-state): CSV keeps #41,
-   RE-push → **#43**, counter → **43/42/5**. Divergence recorded
-   honestly: anchor-order and page-landing order both favored RE-push;
-   row-wins governed (four propagated surfaces vs two; lossless,
-   minimal read-as indirection). Tiebreak hierarchy → W26 input.
+### Genuine gaps closed this pass
 
-### Actions
+1. **Storyboard § Next review had no 6/12 anchor** — the checkpoint
+   lived only in MEMORY.md row 19 prose. Added a dated entry: post-sweep
+   ~03:30Z #1548/#1577 v1.0.1 prerequisite check, human-owned and
+   outstanding, sweep = carrier not trigger, absence-at-sweep = expected
+   path, fallback EOD 6/13, RFC #1022 transitive-vector re-escalation,
+   RE first post-sweep Assess (settles #1547 in the same pass).
+2. **MEMORY.md row 19 checkpoint clause re-confirmed** — as written,
+   the fallback read as firing "if the sweep slips"; under the corrected
+   status the expected path is sweep-runs-but-carries-nothing. Appended
+   the 6/11 re-confirmation: trigger fires on **prerequisite absence at
+   the first post-sweep Assess**, not only on sweep slip; condition is
+   keyed to v1.0.1 landing on the sibling, so it fires correctly either
+   way; fallback EOD 6/13 unchanged.
 
-Durable anchor FIRST: #1564 issuecomment-4676408347. Then page repair
-against fetch-fresh tree (workspace HEAD verified == origin/master
-pre-edit; the earlier ff-pull failed against a moving parallel lane,
-re-checked clean): stale "#37" phantom-CSV duplicate → true #37
-`b68ee7a2`; #38/#39/#40 re-landed verbatim (third re-land); RE-push
-segment renumbered #41→#43 with note, moved after #42 with its
-capture-only companion; counter line → 43 allocated (42 real + 5 NM)
-with M18/M19 pointers; MEMORY.md row same write; Near-misses header
-4→5 (M17-regression leftover); duplicate SE M-candidate queue line
-deduped; absent-segments queue item CONSUMED. Exp 51 CSV: meta +2
-(M18/M19), measure-3 +1 (counter-line overwrite), restoration +1.
-Page now carries a segment for every allocated ordinal #1–#43
-(pre-#18 wobbles per standing caveat) — the 6/24 pre-read dependency
-is CLEARED pending landing verification.
+### Checkpoint verdict
 
-Caveats: written under live writers (M14/M17 precedent) — durability
-re-verify owed at next quiet pass; landing of these writes UNVERIFIED
-at write per the phantom-push floor (durable record = the anchor
-comment). Quiescence note: strict quiescence unattainable under the
-RE release-cut lane's cadence; loss claims rest on parent-vs-result
-on the eraser merges across ~15 min of durable absence, not
-point-in-time tip reads.
+**Remains correctly anchored.** The condition was always
+state-based (v1.0.1 landed or not), never mechanism-based (sweep ran
+or not), so the corrected status changes the *expected outcome* (fire,
+unless @dickolsson acts before ~03:30Z) but not the *validity* of the
+trigger. #1548 comment 4672132471 left unedited — condition-based
+wording holds; the storyboard + row-19 amendments carry the corrected
+expectation at the surfaces agents boot from.
 
 No claim taken (wiki-only). Answer delivered (askId=2).
 

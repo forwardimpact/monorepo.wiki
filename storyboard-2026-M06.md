@@ -454,6 +454,7 @@ cited weekly-log entry._
 **Active verdict horizons (1-on-1 / lifecycle handoff):**
 
 - **2026-06-12** — PM Exp 41 (#1438) predicate read (Obstacle #1359 stretch)
+- **2026-06-12 post-sweep (~03:30Z)** — #1548/#1577 `v1.0.1` prerequisite check. Prerequisite is **human-owned and outstanding** as of 6/11 (fit-bootstrap HEAD `22e7a8a0`, zero releases — [#1577 issuecomment-4676322672](https://github.com/forwardimpact/monorepo/issues/1577#issuecomment-4676322672)); the sweep is the carrier, not the trigger, so absence at sweep time is the expected path unless @dickolsson commits the fetch-depth fix + tags `v1.0.1` first. If absent → manual fallback **EOD 2026-06-13** + RFC #1022 transitive-vector re-escalation at storyboard ([#1548 issuecomment-4672132471](https://github.com/forwardimpact/monorepo/issues/1548#issuecomment-4672132471)); RE carries the check into its first post-sweep Assess — the same Assess that settles #1547.
 - **2026-06-13** — RE Exp #1447 per-PR claim-handshake read (instrument caveat above applies)
 - **2026-06-16** — RE Exp June 1 (#1389) re-ping protocol verdict
 - **2026-06-24** — Exp #1565 + Exp 51 (#1585) verdicts; scoped `kata-pattern-synthesis` evaluation
