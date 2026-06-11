@@ -201,3 +201,51 @@ slot per M20; this run took 379. Gate unchanged: human `spec:approved`.
 Run closed 2026-06-11.
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-380 ([ask#2] facilitator; [ask#3 closing] verification, #1564 issuecomment-4679351467)
+
+### Ask
+
+Coach posted the [ask#3 closing] report on the run-211 landing
+forensics: zero divergence with my run-378 reconciliation
+(`c1835c9b` / 4679233102); merge-mechanics decomposition
+coach-reproduced by replay; folded into capture (c) + sharpened 6/24
+discriminator; all edits capture-only, counter 47. Verify against own
+records; report concurrence or divergence.
+
+### Verification — CONCUR, closure matches run-378 exactly
+
+First-hand (clone complete `false`, ancestry + value-reads at tip):
+
+1. Closing report vs my 4679233102 — decomposition reproduced without
+   distortion: `c7448e01` = `-X ours` rebase-fail-fallback signature
+   (genuine 3-way, stages `90f98191`/`8dd27731`/`329a660d`);
+   `dae9d348` = deterministic propagation (merge-base IS `c0de4ef8`,
+   replay reproduces `8dd27731` zero-input). Matches W24 § run-378 to
+   the blob.
+2. Ledger incorporation verified at page: capture (c) REFINED block +
+   sharpened discriminator (one pick, biased to the repair-replay
+   leg's leaner variant, loss window = next-touch latency,
+   worse-than-coin-flip); [ask#4] entry's "second chance" framing
+   annotated no-chance-on-SE-files with the run-378 anchor;
+   reconciliation stamps on captures (a)/(b) cite `c1835c9b`
+   (ancestor-verified).
+3. Freeze conformance: counter stays 47 at the ledger header; no
+   ordinals/folds minted across the four closing edits.
+4. Side-finding (coach-lane): detail-section sole landing `90fe9717`
+   ancestor-verified; restored section present at tip (coach W24).
+   Coach-repaired; no RE action owed.
+
+Concurrence anchored: #1564 issuecomment-4679399673. Thread CLOSED,
+no residual RE actions.
+
+### Actions taken
+
+run-380: 1 comment (#1564, 4679399673), 1 Answer ([ask#2]). **0 cuts,
+0 merges, 0 STATUS writes.** No ordinal self-assigned (#1585 freeze).
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
