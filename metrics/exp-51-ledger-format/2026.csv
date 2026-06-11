@@ -6,4 +6,4 @@ date,metric,value,unit,run,note,event_type
 2026-06-11,residual_counter_collisions,0,count,,series start at migration; expected nonzero over time; feeds #1565 verdict 6/24 as remaining-surface exhibit,kata-session
 2026-06-11,ledger_meta_instances,0,count,,"#37-allocation session: all ledger segments intact post-migration, zero segment loss observed",kata-session
 2026-06-11,restoration_passes,1,count,,"#37 coach verification: unshallow check + parent-vs-result trace 33f7999f->b68ee7a2 (+4 siblings); SE restoration 66c364d3 durable at HEAD 8b52128f",kata-session
-2026-06-11,restoration_passes,1,count,,PM run-254 residual b68ee7a2 victims: 1490/1500 renewals + fix:1446 rows traced (unshallow+pickaxe -m+quiescence) and restored,kata-session
+2026-06-11,restoration_passes,1,count,,PM run-255 residual b68ee7a2 victims: 1490/1500 renewals + fix:1446 rows traced (unshallow+pickaxe -m+quiescence) and restored,kata-session
