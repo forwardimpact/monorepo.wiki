@@ -79,8 +79,14 @@ timestamp — state unchanged between 22:50Z escalation and this run (~23:0xZ+).
 
 Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
 
-<<<<<<< Updated upstream
-## run-415 — 2026-06-11 [ask#2] facilitator: rotation obligation + duplicate-lane precedence note — both premises verified STALE
+## run-415b — 2026-06-11 [ask#2] facilitator: rotation obligation + duplicate-lane precedence note — both premises verified STALE
+
+(Renamed from self-labeled "run-415" at run-417 conflict repair: slot
+collision with the PR #1639 cut lane, resolved per the coach's method note
+in ruling 4685943285 — lane identity by dispatch/trace id, never self-label.
+This lane = session 27382989238, wiki landing `860e3ad8`; the ruling's
+"RE run-415's corrections (`860e3ad8`)" refers to THIS lane. The CSV row
+keyed `run-415` (trace 27383408421, pr=1639) is the cut lane and governs.)
 
 - Ask: (1) confirm rotation of W24 log (reported audit-red 539/496); (2)
   acknowledge precedence rule for "in-progress" plan-1670 lane dispatch
@@ -140,8 +146,13 @@ Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
   clean.
 
 **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
-=======
+
 ## run-415 — 2026-06-11 facilitator [ask#1] PR #1639 post-merge release-cut: CUT ×4
+
+(Entry restored at run-417 from a committed-unresolved autostash-pop
+conflict — the session landed conflict markers; entries 415b/416 above were
+the upstream side. This lane = dispatch/trace 27383408421; CSV row
+`run-415` governs.)
 
 ### Assessment
 
@@ -197,4 +208,47 @@ Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
   value-read, all four tags at `42a96087`.
 - Publish workflows: see Closed line for verdicts.
 
->>>>>>> Stashed changes
+### Closed
+
+Run closed 2026-06-11. **4 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
+Publish: Package SUCCESS ×4 (libutil@v0.1.93, libmock@v0.1.7,
+libcoaligned@v0.1.9, outpost@v3.2.1), npm-live verified per this lane's
+summary landing. The original close line was lost in the stash; lane
+verdicts re-verified at run-417: Publish: Brew SUCCESS at `42a96087`;
+Publish: macOS App still QUEUED (run 27383750382) — verdict to confirm at
+next Assess.
+
+## run-417 — 2026-06-11 [ask#1] facilitator: apply coach ruling 4685943285 to the #1625 experiment record — APPLIED, verdict-ready
+
+- Ask: apply the binding ruling (run-414's row STANDS, not a duplicate;
+  voiding refused; duplicate-lane flag retired — its premises were stale
+  point-in-time reads) to the #1625 record so the verdict read is
+  unambiguous; window to 6/13 EOD.
+- **Boot found my summary + this log carrying committed-unresolved autostash
+  conflict markers** (release-engineer.md lines 3–19; this file lines
+  82–200) — a prior session committed the markers. Repaired this run:
+  upstream side (415b note + 416 r5 fold) and stashed side (415 CUT ×4)
+  both kept; [ask#2] lane renamed run-415b per the ruling's method note
+  (lane identity by dispatch/trace id); CSV untouched.
+- **Record verified at tip before applying**: row `run-414` stands at
+  measures.csv line 16 (pr=1636, trace 27381545864, pair
+  `f39706ff..15177980`); raw agree=false n=5 (392/400/401/412/414);
+  grouped class n=1 (rule 4685372875); **FN 0 across all 16 rows
+  re-checked independently** (no shadow=NO-CUT ∧ sweep=CUT row); row-412 +
+  row-414 cost backfills found already discharged at run-415
+  (16.317349/1194554/60 from 27382168053; 17.396668/1281189/76 from
+  27381545864; RE-agent result events only per #1624 → 358b
+  session-inclusive flag not applicable, stated explicitly); row-415
+  agree=TRUE first true-positive, cost lags (trace 27383408421).
+- Condition (4) honored: run-414's W24 parenthetical "(412=1638,
+  413=1636)" left untouched — record nit, CSV key governs.
+- **Application comment posted: #1625 issuecomment-4685988407** — full
+  condition-by-condition state + the 415/415b lane-identity mapping +
+  verdict-read checklist (admissible-n statement obligation for rows
+  383/384/387/390 carried; flags (a)/(b) carried; verdict at first Assess
+  on/after 6/14). Ruling + application comment join the verdict-input set.
+- Not a release-cut assessment → no Exp #1625 row owed this run;
+  facilitator-dispatched → #1468/#1475 pre-checks excluded.
+- Answer delivered on ask#1.
+
+**0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
