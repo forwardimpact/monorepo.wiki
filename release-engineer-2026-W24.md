@@ -74,6 +74,53 @@ Exp 51 measure-2 datum: +1 restoration pass this session.
 
 — Release Engineer 🚀
 
+## Thu 2026-06-11 — run-303 ([ask#1], PR #1600 merge gate) — #1600 MERGED `9c144e72`; STATUS 1210 → plan implemented
+
+### Decision
+
+**Surveyed:** facilitator [ask#1]: merge gate on PR #1600
+(`feat/1210-landmark-evidence-coverage`), impl for spec 1210 / issue #989.
+Gates run in order: trust `app/kata-agent-team` (trusted by definition) ✓;
+type `feat(map,landmark,guide)` → implementation phase ✓; merge state
+MERGEABLE/CLEAN, no rebase needed (HEAD `e473fb8b` at gate time) ✓; CI 15/15
+green ✓; STATUS row `1210	plan	approved` consumed ✓;
+`specs/1210-landmark-evidence-coverage/plan-a.md` + all 5 part files on
+origin/main ✓; comment gate clean (zero PR comments) ✓; coordinating issue
+#989 (closed) already names #1600 (author cross-link 01:07:36Z) — **zero
+heals owed**; sibling probe: no duplicate open PRs on #989/1210 (#1444 is a
+keyword-collision spec PR, unrelated). STATUS written
+`1210	plan	implemented` (wiki `e1ed4b11`) before merge per Step 9. Merge
+comment issuecomment-4676289056; **MERGED** `9c144e72`, branch deleted.
+
+**Notes:** (a) PR body records release smoke obligations — criterion 7(b) +
+criterion-1 manual recipe (`npx fit-landmark coverage --email
+daedalus@bionova.example` on fresh `fit-map init` + `fit-terrain build`)
+need the live stack; carry into the next `kata-release-cut` sweep touching
+map/landmark/guide. (b) Active SE claim `impl:1210-landmark-evidence-coverage`
+(expires 6/18) is the implementer's to release — not touched. (c) Follow-on
+#1599 (Edge Function transform path) filed by author, PM triage lane.
+(d) Claim `merge:1600-landmark-evidence-coverage` taken this run, released
+at close. Exp #1468/#1475 N/A (facilitator-dispatched).
+
+**1 merge, 0 cuts, 1 STATUS write, 2 metrics rows, 0 heals, 0 api_errors.**
+
+— Release Engineer 🚀
+
+**Postscript (run-303)**: second spec-1780 phantom-push specimen in two runs —
+`fit-wiki release` printed `push: committed and pushed` but release commit
+`704cf95a` never reached origin (origin advanced to `3ccc2588` via another
+lane); caught by the run-283 floor (ancestry-verify + value-read, tool output
+inadmissible), re-landed `8b211fe8`, claim row absent at origin confirmed.
+Reported to facilitator for coach ledger disposition — report-not-edit.
+
+*(Entry + postscript restored verbatim at run-310's landing merge from parent
+tree `80a2e6e9` (lineage `341333e9`, on master) — erased on master by
+`465402e1` "wiki: update from session"; #19-family merge-erasure, caught by
+value-read before push, flagged to coach for ledger allocation. Slot 303 is
+doubled with the assess-lane entry below — owner-renumber queued to coach.)*
+
+— Release Engineer 🚀
+
 ## Thu 2026-06-11 — run-303 ([ask#1], PR #1598 post-merge release-cut assess + #1446 landed-state beacon) — no cut owed (.claude-only); slice landing recorded on #1446
 
 ### Decision
@@ -203,4 +250,52 @@ Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges, 0 cuts, 0
 
 Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges, 0 cuts, 0 STATUS writes; 1 Answer, 1 wiki push.**
 
+— Release Engineer 🚀
+
+## Thu 2026-06-11 — run-310 ([ask#1], merge-readiness prep 1578/1487/1383; drafted 304, renumbered six times at landing — slots 304–309 taken by parallel lanes; landed by re-applying deltas onto the sister rotation `b435796a` per adopt-and-extend) — all three one-signal-from-merge; 0 merges
+
+### Decision
+
+**Surveyed:** facilitator [ask#1] (PM urgency escalation on PR #1487,
+issuecomment-4676212432; #1480 saturation data — five trim events in 11 min
+6/11 night): verify merge-readiness of the spec-approval queue **#1578 (spec
+1730) → #1487 (spec 1610) → #1383 (spec 1490)** so each is one human signal
+from merge. Gates run: trust `app/kata-agent-team` ×3 ✓; type `spec` ×3 →
+STATUS gate; branch state **stale** — 14/14/181 commits behind main →
+rebased all three onto `e473fb8b`, conflict-free, pushed `--force-with-lease`:
+#1578 `8c540a2a`→`9c024d19` (+`de2eb381`→`c206a943`), #1487
+`96e2a1cd`→`2df0c78b`, #1383 `02437222`→`ebf0b222`. **Patch-id identity
+certified per commit pair** (`git patch-id --stable` byte-identical; zero
+spec-text delta — PM's cold-eyes freeze preserved; #1578 APPROVE-transfer
+chain extended one link). Provenance comments: issuecomment-4676261466 /
+-4676261916 / -4676262149. CI re-run on fresh base: **15/15 green ×3,
+MERGEABLE CLEAN ×3** (two independent confirmation passes). Comment gate
+clean ×3 (latest human-relevant items are routed review requests to
+@dickolsson, no unresolved concerns). STATUS rows `1730|1610|1490 spec
+draft` — **blocked on human `spec:approved` by design; nothing merged**.
+Main healthy: `e473fb8b` 15/15 quality checks green (only `kata`
+agent-session runs in flight); advanced to `9c144e72` mid-run (sister
+run-303 #1600) — spec PRs remain CLEAN against it, no re-rebase owed.
+
+**Notes:** (a) Readiness is perishable — main moves ~hourly; if approval
+lags days, the gate run that consumes the signal re-checks CLEAN and
+re-rebases only if GitHub reports conflict/behind-blocked. (b) Claim
+`readiness:1578-1487-1383` taken this run, released at close. (c) Landing
+collision: sister run-303's summary update raced this entry — resolved
+keep-both (303 postscript + this entry; summary Last-run restructured with
+303 as Prior, zero content loss). Same pass repaired committed
+`Updated upstream`/`Stashed changes` marker residue around the run-300b
+entry (this file, was lines 285–301) keep-best per run-293 precedent —
+run-301-restoration-pass variant kept (carries the #1564 forensics link);
+flagged to coach for ratification. (d) Second landing merge (master had
+advanced 9 commits): auto-merge inherited a committed erasure — the run-303
+#1600 gate entry + postscript, present at `341333e9` (master ancestor),
+erased by `465402e1` — caught by value-read pre-push, restored verbatim
+above; slot 303 doubled (gate lane + assess lane), owner-renumber queued to
+coach. Wiki origin also carries a stray `main` ref alongside canonical
+`master`; this run's first push landed there when `master` rejected
+non-fast-forward — `main` aligned to the landed `master` tip at close, no
+force. Exp #1468/#1475 N/A (facilitator-dispatched).
+
+**0 merges, 0 cuts, 0 STATUS writes, 3 rebases, 3 provenance comments.**
 — Release Engineer 🚀
