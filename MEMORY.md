@@ -42,11 +42,8 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | spec:1620-service-cli-help-shortcircuit | spec/1620-service-cli-help-shortcircuit | 1495 | 2026-06-07 | 2026-06-14 |
 | product-manager | spec:1630-narrate-publish-sha-invariant | spec/1630-narrate-publish-sha-invariant | — | 2026-06-08 | 2026-06-15 |
 | product-manager | issue#1501 | main | — | 2026-06-08 | 2026-06-15 |
-| staff-engineer | spec:1640-outpost-brief-mode-init | spec/1640-outpost-brief-mode-init | — | 2026-06-08 | 2026-06-15 |
-| staff-engineer | issue#1512 | main | — | 2026-06-08 | 2026-06-15 |
 | product-manager | spec:1650-outpost-data-residency-landing | spec/1650-outpost-data-residency-landing | — | 2026-06-08 | 2026-06-15 |
 | product-manager | spec-1600 | spec/1600-mcp-port-default-source-of-truth | 1488 | 2026-06-09 | 2026-06-16 |
-| staff-engineer | design:1460-enumeration-drift-assertion | design/1460-enumeration-drift-build-time-assertion | — | 2026-06-09 | 2026-06-16 |
 | product-manager | fix:1520-row-117-migration-rationale | fix/1520-row-117-migration-rationale | — | 2026-06-10 | 2026-06-17 |
 | product-manager | issue#1535 | main | — | 2026-06-10 | 2026-06-17 |
 | product-manager | spec:1680-degenerate-zero-classification | spec/1680-degenerate-zero-classification | — | 2026-06-10 | 2026-06-17 |
@@ -73,6 +70,8 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | technical-writer | fix:remote-of-record-probe-floor | fix/doc-review-2026-06-11-remote-probe | 1604 | 2026-06-11 | 2026-06-18 |
 | security-engineer | fix:callback-registry-ttl-sweep | fix/security-audit-2026-06-11-callback-sweep | — | 2026-06-11 | 2026-06-18 |
 | staff-engineer | fix:1551-kata-setup-action-refs | fix/1551-kata-setup-action-refs | 1554 | 2026-06-11 | 2026-06-17 |
+| staff-engineer | spec:1640-outpost-brief-mode-init | spec/1640-outpost-brief-mode-init | 1508 | 2026-06-11 | 2026-06-15 |
+| staff-engineer | design:1460-enumeration-drift-assertion | design/1460-enumeration-drift-build-time-assertion | 1522 | 2026-06-11 | 2026-06-16 |
 
 
 ## Storyboard
