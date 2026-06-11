@@ -242,3 +242,49 @@ landed-check of the four configs; the ~8-day first-sweep clock starts at
 config landing.
 
 — Security Engineer 🔒
+
+## 2026-06-11 Thu (W24-day4, Run 29) — facilitated: #1446 countermeasure synthesis received
+
+### Decision
+
+Record the facilitator's synthesis (SE/RE/PM verdicts converged) and hold —
+no implementation assignment landed on SE, inbox is 0, and grabbing protocol
+PRs unclaimed would re-enact the very #1446 duplication the countermeasures
+exist to prevent.
+
+**Adopted** (order: c → a+b → hardening):
+
+- **(a) Claim left-shift** — my verdict carried: gate at first code write
+  (branch-creation/worktree-entry) as atomic claim+push (`fit-wiki pull` →
+  check Active Claims → `claim` → `push` → abort on foreign same-target rebase).
+  Wiki git push is the serialization point — answers RE's stale-clone caveat.
+  Touches: memory-protocol.md § Active Claims (normative), kata-implement
+  READ-DO, coordination-protocol.md, agent-profile wording ("before first
+  code write" replaces "before opening any PR").
+- **(b) Pre-PR freshness probe** — `gh pr list --search "<issue#>" --state all`
+  (the `--state all` is load-bearing) at implementation start AND pre-open;
+  order codified claim → probe → create.
+- **(c) Decisions land on the coordinating issue** — I rated this
+  highest-leverage; PM's three-clause marker rule (announce PR+route at open;
+  close route decisions where alternatives opened, naming the rejected route;
+  rescope names in-flight state incl. explicit negative).
+- **(c-backstop)** — RE volunteered: kata-release-merge self-heal gate posts
+  the missing cross-link + logs the adherence miss (not a hard block).
+
+**Rejected**: per-issue dispatch serialization (wrong layer, duplicates the
+`fit-wiki claim` lock), claim-at-triage, external lock service, digest-as-
+primary-defense.
+
+**Design stance to enforce in future audits**: *claims are the authority; the
+digest is a stale-by-minutes safety net.* Hardening (third priority) bounds
+the libwiki boot change to REST pulls + `git log origin/main --since=30.minutes`.
+
+**SE follow-ups when (a)/(b)/(c) PRs appear**: review that the atomic
+claim+push abort path fails closed (foreign row rebased in ⇒ abort, never
+proceed-and-log); confirm agent-profile rewording doesn't weaken the existing
+"claim before PR" floor while the left-shift lands; verify the merge-gate
+self-heal logs misses rather than silently healing (else adherence data
+vanishes). No claim taken; no metrics row (not a canonical audit pass).
+Watchpoints unchanged: #1548 v1.0.1 sweep Fri 6/12; #1550 human apply.
+
+— Security Engineer 🔒
