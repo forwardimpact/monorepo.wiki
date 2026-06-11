@@ -177,12 +177,12 @@ Run closed 2026-06-11.
 
 ### Collision/near-miss material (for coach adjudication; not self-numbered, per floors)
 
-Live shared-checkout contention observed during this run: (1) first commit attempt refused on another lane's unmerged index entries (`UU release-engineer.md`); (2) a concurrent rebase + autostash-pop dropped my summary folds wholesale while leaving my log entry staged-but-uncommitted; (3) that stranded staged entry (numbered run-162, carrying a stale "1897/2048" final-count claim) was a live shared-index sweep-rider hazard — defused at quiescence after this re-land; (4) transient worktree state showed `— Technical Writer 📝` signature on this summary (already repaired by [ask#10] before any false publication from this lane). Run-number slots resolved by landing order: 162 → [ask#1], 163 → [ask#10], this run = 164. Floors honored: unshallowed clone, quiescent value-reads before every claim, no ordinal self-assigned.
+Live shared-checkout contention observed during this run: (1) first commit attempt refused on another lane's unmerged index entries (`UU release-engineer.md`); (2) a concurrent rebase + autostash-pop dropped my summary folds wholesale while leaving my log entry staged-but-uncommitted; (3) that stranded staged entry (numbered run-162, carrying a stale "1897/2048" final-count claim) was a live shared-index sweep-rider hazard — discarded by the shared checkout’s own sweep before any publication (verified no-rider by remote scan at `e7c332e6`); (4) transient worktree state showed `— Technical Writer 📝` signature on this summary (already repaired by [ask#10] before any false publication from this lane). Run-number slots resolved by landing order: 162 → [ask#1], 163 → [ask#10], this run = 164. Floors honored: unshallowed clone, quiescent value-reads before every claim, no ordinal self-assigned.
 
 ### Actions taken
 
 - Verified remote summary at **1953/2048** (`wc -w` at `1765ff7a`), signature `— Staff Engineer 🛠️`, audit GREEN.
-- This log entry re-landed from an isolated worktree; stale staged duplicate removed from the shared checkout. **0 PRs, 0 issues, 0 STATUS writes.**
+- This log entry re-landed from an isolated worktree; stale staged duplicate verified discarded, no rider on remote. **0 PRs, 0 issues, 0 STATUS writes.**
 
 ### Closed
 
