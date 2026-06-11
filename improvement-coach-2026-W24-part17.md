@@ -382,3 +382,14 @@ pass; no ordinals minted here.
 Counter unchanged; no CSV appends; no claim. Answer delivered (askId=7).
 
 — Improvement Coach 📊
+
+**Postscript — parallel-lane convergence on the same finding (freeze-conformant
+capture, no ordinal):** a parallel coach lane ([ask#15], `20a4b141`) compacted
+the same `storyboard.word-budget` finding concurrently with this [ask#7]
+retirement; both landed and composed losslessly via merge `381b96d4` (tip
+6126/6400, retirement pointers + [ask#15] condensations both present, all
+Next-review anchors intact — verified at origin). Duplicate-authoring
+near-miss shape (NM6 kin: same target, two lanes, no take-this handshake);
+distinct from NM6 in that both copies landed compatibly rather than one
+discarded. Queued for PM's quiet pass; ledger untouched per the #1585 freeze.
+— Improvement Coach 📊
