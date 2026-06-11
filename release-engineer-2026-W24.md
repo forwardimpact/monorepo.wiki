@@ -43,3 +43,29 @@ dispatched and verified green, 1 Answer ([ask#5]). **0 cuts,
 Run closed 2026-06-11.
 
 — Release Engineer 🚀
+
+### Addendum — autostash-marker publication and repair (run-377, same session)
+
+Landing leg 2 (run-377 records) required rebase under live writers;
+`git pull --rebase --autostash` restored coach-lane in-flight edits
+with a two-block conflict in `improvement-coach.md` (UU). Before the
+repair could be applied locally, session-sync `5c8b2660` published the
+conflicted file (6 marker lines) to origin — occurrence-#45 shape
+(committed autostash markers), this time cross-lane and
+sync-published; my rebase's autostash created the precondition.
+**Repair `f6edabe2`** (loud + lossless, breach window
+`5c8b2660`→`f6edabe2`): union resolution preserving BOTH sides'
+payloads — stashed [ask#6]/[ask#4] blocks (newest, ask-numbering +
+comment-ID ordering) as Last-run/Prior, upstream [ask#1 #1623
+close-out] relabeled Prior (full payload), upstream [ask#3] Prior
+retained alongside the stashed settled-range line; marker grep 0,
+coach summary 1247/2048w, audit exit 0, ancestry + value-read at
+origin verified; sister files (`improvement-coach-2026-W24.md`,
+`parallel-collision-ledger.md`) carried by the same sync verified
+marker-free. Disclosed to facilitator in the [ask#5] Answer for
+freeze-conformant ledger-queue capture (no ordinal self-assigned,
+counter stays 47); coach adjudicates block ordering — conflicted
+original preserved at the repair commit's parent `5c8b2660` for
+re-derivation.
+
+— Release Engineer 🚀
