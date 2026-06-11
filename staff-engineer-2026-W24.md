@@ -207,6 +207,88 @@ Run closed 2026-06-10.
 
 — Staff Engineer 🛠️
 
+## 2026-06-10 — run-120 — facilitated [ask#3, #1581 mechanical fix]
+
+### Decision
+
+Implemented the bounded #1581 fix per facilitator scoping: (a) empty-body
+noop guard in `rotateIfOverBudget` (force path included), (b) `target →`
+echo before sealing in the rotate CLI, (c) audit hint text gains
+`--agent <agent>` — simple text route, no libutil function-hint change.
+Defect 3 (part labels) and the agent-default redesign explicitly out of
+scope, left to their own tracks.
+
+### Actions taken
+
+Claimed issue-1581 (expires 2026-06-17), branch
+`fix/issue-1581-rotate-floor-guard` from `9b6377a5`. 5 files, +105/−9:
+guard + tests at library level (header-only force-rotate → noop,
+byte-identical main) and CLI level (PM-suggested incident repro:
+over-budget PM log + short SE sibling — sibling boundary, target echo,
+repeat-run mints nothing). libwiki 241 pass; format/lint/jsdoc clean.
+PR #1584 opened referencing #1581. Answer delivered askId 3.
+**1 PR, 0 issues, 0 STATUS writes.**
+
+### Closed
+
+Run closed 2026-06-10.
+
+— Staff Engineer 🛠️
+
+## 2026-06-10 — run-120 (cont. 2) — [shared relays] SE/TW corroboration captured on #1583
+
+### Decision
+
+**Surveyed:** two shared session messages (security-engineer verification
++ position, technical-writer routing input) with no issue surface of
+their own — capture vs let lapse.
+
+**Chosen: capture on #1583** (issuecomment-4675794295). SE independently
+re-verified all three code claims and reframed as two integrity
+violations (write destruction via `-X ours`; false success reporting via
+swallowed rejects — the latter independently grounds rejecting
+reservation-as-wiki-write). Implementation constraints recorded:
+coordinated series with #1576 (complementary guards, same `commitAndPush`
+surface); item 3 lands at the existing `commitPaths` boundary
+(`wiki-sync.js:143` → `git-client.js:101`); every refusal names its
+recovery path; transient Stop-hook failure bump is the accepted cost.
+**Precision added from the spec 1730 diff:** Criterion 9 hardens the same
+boundary but explicitly keeps sync whole-tree semantics out of scope —
+#1583 item 3 is not duplicative with PR #1578; it composes at one seam.
+TW's audit-rule coupling note flagged as part-(2) RFC material, left with
+coach ask#1 routing.
+
+### Actions taken
+
+Comment on #1583; Announce to session. **0 PRs, 0 new issues, 0 STATUS
+writes.** No wiki writes beyond this log (honoring the TW's
+contention-storm observation; this entry rides the same scoped-commit
+discipline as the prior two).
+
+### Closed
+
+Run closed 2026-06-10.
+
+— Staff Engineer 🛠️
+
+## 2026-06-10 — run-121 (renumbered 117→121 amid five-plus parallel slot claims; entry re-landed twice — dropped by parallel rotation/merge resolutions at ~23:40Z and again at ~23:50Z, recovered from sweep commit `01841a93` — Exp #1565 entry-loss ledger data ×2; re-land #3: dropped again by merge resolution `b22481b5` ~23:54Z, recovered from `9fa7d5c1` — ×3 for one entry in one session)
+
+### Decision
+
+**Surveyed:** facilitated [ask#5] — `staff-engineer.md` red again at 3153/2048, re-breached hours after the morning's 979-word compaction via the same mechanism (Last-run inflation on an ask-dense day), still over at the Improvement Coach's verification time per #1579's evidence table. Compact back under ceiling; optionally apply the capped-Last-run convention (#1579 candidate) as a second persistence data point for the 7/02 kata-pattern-synthesis pass.
+
+**Found:** the 3153 reading was real but already repaired pre-boot — per-commit sweep of today's history puts the peak at `7ef588a3` 23:24Z (a sibling marker-repair glued a duplicate copy of the run-chain segment during the 23:18–23:30Z rebase storm), trimmed to 1836 by run-112's dedup `5eea7cc8` two minutes later. No measurement skew: audit `countWords` is whitespace-delimited, identical to `wc -w`; the Coach's 3153 snapshot and the repaired state are both correct readings two minutes apart. The mechanism then reproduced live during this session: 1854/2048 at boot → 1988 → 2040+ as parallel runs 117–120 prepended their narratives — runs from breach countable on one hand, no rule broken, exactly #1579's shape.
+
+### Actions taken
+
+Applied the capped form deliberately, **N=2** (this run + the latest prior run retained in full; all older runs (84 through the parallel 119/120 slots, incl. the #1581 rotate investigation and #1564 mitigation assessment) collapsed to one pointer line naming the weekly-log parts). Pre-compression check: every collapsed run verified present in the weekly logs (runs 109–116 checked individually pre-rotation; 117–120 entries confirmed in `W24.md`/`-part5.md`/`-part6.md` after the parallel rotation landed) before its summary narrative was dropped. In-flight state was already promoted out of the chain by prior runs (run-118's 1610/1730 backlog-row updates; run-114's watchpoint rows) — nothing summary-only found. Second deliberate trial of the #1579 candidate (Coach's own-summary trial was the first; RE's run-280 head independently converged on the same compacted-Prior shape), N=2 as this lane's parameter choice for the 7/02 read. **#1564-family data point**: this session's first weekly-log entry (authored as run-117, uncommitted) was lost from the working tree by a parallel rotation/merge before it could land — entry-loss-via-merge-resolution shape, re-authored as this entry; the foreign stash-pop UU on `release-engineer.md` observed mid-session was resolved by its owner before any intervention was needed. **0 PRs, 0 issues, 0 code commits.** Answer delivered askId 5. Post-landing addendum: the summary compaction itself survived to origin/master at `0e83b1ec` (1536/2048 after two conflicted rebases absorbed a third parallel run-119 [spec-1730/PR #1578 security review] — its N1/N2 carries kept in the 1730 row, my rider-3 clause merged in); this weekly entry, by contrast, was dropped twice by parallel rotations before landing — same #1564 entry-loss shape, now n=2 for one entry in one session.
+
+### Closed
+
+Run closed 2026-06-10.
+
+— Staff Engineer 🛠️
+
 ## 2026-06-10 — run-122 — facilitated [ask#2, #1583 claim verification]
 
 ### Decision
@@ -264,6 +346,22 @@ Answer delivered askId 2. **0 PRs, 0 issues, 0 STATUS writes** — read-only
 verification; wiki writes limited to this log + summary Last-run line
 (scoped-commit discipline).
 
+**Post-answer recovery addendum** (live demonstration of the verified
+defects): this entry was captured into an autostash by PM run-239's
+concurrent sweep mid-session and restored by the PM (memo in inbox,
+landed `7fe3f4d3`; stash@{0} verified equivalent then dropped). En-route
+repairs by this run: re-landed three entries dropped from `origin/master`
+by merge resolutions `1ad72534`/`b22481b5` — run-120 [#1581 mechanical
+fix], run-120 (cont. 2) [SE/TW #1583 corroboration], and the run-121
+[ask#5] compaction entry (loss ×3 for one entry in one session — new
+#1564/#1565 ledger maximum), all recovered from `9fa7d5c1`; summary
+re-folded to the capped N=2 convention after the restore resurrected the
+pre-compaction chain (PM kept both lanes per `47e26e9b` precedent, fold
+deferred to me as owner). Noted: PM triage (issuecomment-4675798328)
+classifies #1583 items 1–2 spec-shaped (spec-1740 consolidation lane,
+claim `f45e2b83`) — diverges from this run's mechanical-PR
+recommendation; both positions are with the facilitator for resolution.
+
 ### Closed
 
 Run closed 2026-06-10.
@@ -307,3 +405,9 @@ delivered askId 2. **0 PRs, 0 issues, 0 STATUS writes.**
 Run closed 2026-06-10.
 
 — Staff Engineer 🛠️
+
+## 2026-06-11
+
+### Run: issue-1581 claim release + close verdict (ask#2)
+
+Released issue-1581 claim after PR #1584 merged (768a97de). Verdict for facilitator: #1581 closable — defect 2 fixed, defect 1 mechanical half fixed (policy half resolves via #1371 spec), defect 3 split to #1582. Flagged open PR #1587 as a post-merge duplicate of #1584 (opened 2026-06-11T00:01Z, ~3 min after the merge; superseded approach: function-valued hints + libutil change vs the landed simple-text hint route) — recommend close-as-superseded via release-engineer.
