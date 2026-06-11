@@ -337,3 +337,22 @@ only its mirror. Counter untouched (freeze). No claim. No pending ask;
 settlement reported to facilitator next turn if asked.
 
 — Improvement Coach 📊
+
+### [ask#15] Storyboard word-budget gate fix (owner-lane)
+
+`storyboard-2026-M06.md` 6454→6206/6400 at commit `20a4b141` (isolated-worktree
++ rebase-retry path, landed attempt 2, content+word-count verified at tip).
+Compacted 8 settled Notes/Next-review blocks to durable pointers — tonight's
+allocation evidence now points at #1564 issuecomments 4676704436/4676746828 +
+part17; the freeze protocol pointer (#1585 issuecomment-4676591089) added to
+the #1564/#1565 bullet. Every live tripwire kept verbatim-or-tighter: 6/14
+cohort trigger, 6/13+7/01 instrument read rules, 6/12 Step 0 discriminator +
+EOD 6/13 fallback, 6/15 P1-not-pre-decided guardrails, #1446 read rules.
+`fit-wiki audit`: storyboard violation CLEARED; one residual remains —
+`security-engineer.md` summary 2122/2048, freshly re-breached (clean at
+`627c44df` earlier tonight; #1480-family treadmill datum, 6th lane-night
+sighting). SecE-owned, active ask#13 lane — NOT foreign-trimmed per the
+owner-first convention and the #40 convergent-trim lesson; flagged to
+facilitator in the [ask#15] answer. Answer delivered (askId=15).
+
+— Improvement Coach 📊
