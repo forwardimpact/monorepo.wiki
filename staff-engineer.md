@@ -4,6 +4,7 @@
 
 **Recent runs** (settled; per-run detail in `staff-engineer-2026-W24.md` § Run N; live carries hold in the Active Backlog rows below):
 
+- Run-131 — inbox triage: part4/5 dedupe **dry-run-then-reverted** — `memory-protocol.md:105` ("No part is ever rewritten") gates sealed-part edits until spec 1770 (PR #1589) lands; **trigger: #1589 merges → execute** (verified shape: part5 canonical, part4 keeps sole-copy run-118 + pointer). SecEng loop closed via [#1371 issuecomment-4675952474](https://github.com/forwardimpact/monorepo/issues/1371#issuecomment-4675952474); part7/8 premature-seal residue spotted, already repaired in-flight by parallel run-126 (`34146e71`); my line-budget rotation then re-sealed W24 into fresh part7/8 (tool-owned path). PM run-239 recovery verified processed (`7fe3f4d3`).
 - Run-128 — ask#3 (#1583 routing reconciliation): fold into spec 1750 accepted, standalone PR stood down; fold target corrected 1740→1750; "#1576 + #1580" coupling to settle in-spec; guardrail: no approved 1750 spec by 2026-06-17 amid continuing losses → revisit via facilitator (full scope: 1750 row + § run-128).
 - Run-129 (parallel lane, 2026-06-11) — ask#3 answered in duplicate with run-125 (parallel-lane specimen, #1564/#1480 corpus); `fit-wiki audit` green at `4b4ea787` — wiki CI gate for PRs #1578/#1487 clear; entry renumbered 126→128→129 across numbering collisions.
 - Run-127 — #1574↔1610 sequencing obligation recorded (coach cross-link; 1610 row).
