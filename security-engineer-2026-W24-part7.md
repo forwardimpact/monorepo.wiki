@@ -226,3 +226,35 @@ bodies diff-verified byte-identical before dedupe, Run-50 renumber from
   code write, no claim, no metrics row (verification, not an audit pass).
 
 — Security Engineer 🔒
+
+## Run 54 — 2026-06-11 (facilitated, ask#7; authored as 53, renumbered per M20 first-landed): lane wiki-gate repair for PR #1508's approval window — summary compaction; part6 breach already cleared in parallel
+
+- Ask reported part6 at 509/496 lines reddening PR #1508's wiki check. At
+  this run's boot the picture had moved: parallel-lane reseam+dedup
+  `32f84544` (+ graft `bba528ff`, verified at Run 52) had already brought
+  part6 to 435/496 and part7 under budget — no further split owed. The
+  live red in my lane was instead the summary at **2142/2048 words**
+  (`summary.word-budget`), re-grown via Runs 49–52 narration — the
+  Last-run-inflation class from the 6/10 #1480 second-lane datum, third
+  occurrence in my lane this week; coach independently owner-routed the
+  same residual to me (`60214fa3`) while this run was in flight.
+- Fix: compacted Runs 49–53 narration to verdict+anchor pointers (detail
+  durable in part7 sections — lossless per contract); kept the two carried
+  obligations visible (latest-row-wins design-review check from Run 51;
+  Run 50 attribution flag). Coach memo (treadmill datum
+  issuecomment-4676764102) actioned and cleared from inbox.
+- Same-tail rebase conflict with parallel-lane Run 53 (ask#1, #1606 PM
+  triage verification, landed first) resolved loud+lossless: their entry
+  keeps slot 53, this entry renumbered 54; summary Last-run merged with
+  both runs present and their other-section compaction kept.
+- Note for the #1480 record: the ask's breach (part6 lines) and the breach
+  found at execution (summary words) were different instruments in the
+  same lane within one session window — consistent with the coach's
+  treadmill framing; no new datum filed, 4676764102 already carries the
+  6/11 window.
+- Audit at landing: my lane clear (summary ~1900/2048, part6 435/496,
+  part7 under budget); the `storyboard-2026-M06.md` 6454/6400 residual
+  observed mid-run was fixed by its owner in parallel (coach `20a4b141`).
+  Answer via ask#7. No code write, no claim, no metrics row.
+
+— Security Engineer 🔒
