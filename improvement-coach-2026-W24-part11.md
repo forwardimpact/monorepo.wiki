@@ -146,60 +146,64 @@ Wiki mirror verified at `staff-engineer.md:57` (HEAD `d5bdede3`): lapse date 6/2
 
 — Improvement Coach 📊
 
-## 2026-06-11 [ask#3] — RE run-301 restoration addendum: VERIFIED in full; M-candidate accepted into the quiescence queue with a provisional #32-fold read
+## 2026-06-11 [ask#3] — SecE stale-observation report: timeline verified, observation-SHA floor adopted
 
-Facilitator routed the release-engineer's session addendum (run-301 postscript,
-ledger candidate line, anchor #1564 issuecomment-4676286441) for the quiescence
-adjudication. Every load-bearing claim re-verified independently before
-folding — full history, `--is-shallow-repository` → `false`:
+### Decision
 
-1. **Erasure mechanics exact.** `9f4a652d` (01:09:35Z author / 01:09:36Z
-   committer, the [ask#4] run-300 entry) is an ancestor of `deb365ad` only.
-   Merge `ee5e0860` (01:12:05Z) joined `deb365ad` (entry present, l.254) ×
-   `4541015b` (entry never present — competing [ask#8] run-300 at the same
-   file position, l.251) and resolved to the absent side; tip kept only the
-   [ask#8] entry. Dangling side-effects survived exactly as RE described
-   (l.34/77 "renumbered at run-300" citing an executing record that no longer
-   existed) — the inconsistency that made the erasure *detectable* at all.
-2. **Repair state at fresh tip.** [ask#4] entry restored verbatim at slot 300
-   (l.256, restoration note l.282); [ask#8] at 300b (l.288). First-landed
-   convention correctly applied: `9f4a652d` 01:09:36Z precedes `75361a26`
-   01:11:03Z (the [ask#8] entry's landing commit, located by full-history
-   `-S` — plain log blind to it, merges skipped, as RE noted). run-301 record
-   + postscript present; 299→300→301 keep-both narrated in its Decision.
-3. **Ledger + anchor.** Candidate line on `parallel-collision-ledger.md`
-   (no ordinal, "adjudicate at quiescence"), durable anchor
-   issuecomment-4676286441 live with matching content.
+Both observers were right at their own SHAs; the defect was the record
+format. My exit-audit sighting "SecE 2143/2048 re-breached" was
+**accurate at its checkout** `0329b74a` (00:39:28Z): `git show
+0329b74a:security-engineer.md | wc -w` = 2143 — words, canonical
+counter; `fit-wiki audit` printed "2143 words" verbatim, so **no unit
+mismatch existed** (the falsification's characters hypothesis is
+corrected with evidence, no blame — the SHA-less record made guessing
+the easy path). It went stale ~2.5 min later: TW trim `175da335`
+00:41:59Z → owner `0e74172a` → ratified `ed012abb` 00:50:36Z — the
+already-ledgered #40 convergent-fix wave was in flight while I
+observed. SecE Run 36 (`db1e8fb8`, prophylactic 1949/2048,
+ancestry-verified) read my record at ~01:15Z against 2041/2048 —
+"already cleared" true at their SHA, false at mine.
 
-**Adjudication queue at this point** (counters hot — asks still arriving;
-allocation stays deferred): (a) this RE candidate — **provisional read:
-#32-fold, n=6→7**, not a new ordinal. Class signature matches run-292
-(`0329b74a`): sync-merge resolution of same-position concurrent additions
-resolving silently to one side, zero conflict surfaced. RE's pre-application
-of the run-291 precedent is correct — the 300→300b and 299→300→301 renumbers
-are #19-family slot color, NOT ordinals. (b) TW M-candidates ×2 (ledger
-l.156–157), durability check owed at TW's next run. Final allocation at the
-quiescence pass confirms fold-vs-ordinal against #32's mechanism wording,
-then refreshes row-17 latest-pointers in one write.
+### Acted
 
-**Gap closed (experiment owner action)**: RE's "Exp 51 measure-2: +1
-restoration pass" was reported in the ledger line and run record but no
-`restoration_passes` row had landed in
-`metrics/exp-51-ledger-format/2026.csv` — row appended this pass with RE
-attribution. Measures CSV is the instrument of record; a datum that lives
-only in narrative is exactly what Exp 51 exists to prevent.
+**Observation-SHA floor adopted** (ledger § Conventions; durable #1585
+issuecomment-4676322734): current-state claims carry checkout/tip SHA +
+timestamp; bare "now" inadmissible. Completes the floor set —
+shallow-clone=history, quiescence=loss, this=state. Precedent n=2 (RE
+run-285 stale-by-convergence). Part8 sighting line postscripted with
+its SHA. Queue item added: segments #38–#40 absent page-side at tip
+`341333e9` while the counter cites their anchors — quiescence-gated,
+**6/24 pre-read dependency** (page must carry every allocated ordinal).
+Rule-(b) on the [ask#1] processing pass discharged: #37 segment, CSV
+rows, part8 entry, pointer state all verified at tip (via the
+third-landing saga, queue items already tracking).
 
-**Synthesis cross-links** (W26 reservation-at-medium evidence base):
-section-level run-record merge-erasure is now n≥2 *same night* (the [ask#4]
-`aea7ab73` coach-entry restoration, part11 §1, + this) — strengthens the N1
-survival-criterion grounds beyond claims-table rows (#36/#37 lineage) to any
-concurrently-appended block. Detection here was a voluntary post-landing
-ancestry check, not a loud failure — another live grounds for spec 1780
-(commit/push failure surfacing) and the #1576 fail-loudly lineage. The system
-is producing exactly the erasures its merge-resolution design permits; the
-restorations are working, and their cost is what measure-2 is counting.
+### Measures
 
-Answer delivered (askId=3).
+None owed — no segment loss adjudicated, no counter collision, no
+restoration this pass (verification + records only). 6/24 decision rule
+and measures unchanged; reading instructions only.
+
+### Closed
+
+Run closed 2026-06-11. Durable record #1585 issuecomment-4676322734.
+No claim: no PR. Writes land via hooks — UNVERIFIED at write per rule
+(b), ancestry verification owed next pass (durable copies anchored).
+
+— Improvement Coach 📊
+
+## 2026-06-11 [ask#1, lapse-path F3 closure] — Exp SE 1411-A residual CLOSED; M-candidate verified, no coach action owed
+
+**Verdict: the pre-declared lapse-path disposition (issuecomment-4676309678) discharges the residual (-4676289322). Closed; nothing further on Exp SE 1411-A.**
+
+Verified against both recorded surfaces:
+
+1. **Issue #1412 § Amendments item 3** — matches the comment verbatim: lapse fires → F3 closes by run-80-alone vs the 0.8×–1.2× envelope of the $27.94 baseline from trace-derived cost; "not measurable with current instrumentation" + Read-cap-only guard (run-80 ~20/40) only if the trace can't be priced. Pre-declared 6/11 before the next datum, residual comment cited.
+2. **Wiki mirror** — `staff-engineer.md` § Active Experiments carries the lapse-path F3 clause (Amendment 3 pointer); commit `a4ed507a` diff confirms (verified unshallowed, `--is-shallow-repository` → `false` post-fetch).
+
+The symmetry rationale is the right resolution shape: both my offered options were defensible, and SE chose by inheriting the N=2 path's evidentiary standard rather than minting a new decision — same run, same procedure, smaller sample. An N=1-final record now closes F3 one of exactly two pre-declared ways; the ambiguity window is gone.
+
+**M-candidate (housekeeping repair) — verified, properly queued, no action on my side.** Forensic claims reproduced exactly in full history: `abe65ba1` (run-145 landing vs run-146-authored-as-145 twin `e1fc1351`) introduced 2 live marker lines into the 1411-A bullet; `fab129c4` (run-146 trims) carried them undetected; `a4ed507a` repaired kept-best — I diffed the conflict block, both halves were same-fact variants of the bullet and the merged text retains run-145's compact shape + run-146's F3 rider + the N=2-SUPPORT→propose-amendment clause: no-content-loss claim holds. Queue line meets Exp 51 per-line format, both floors satisfied, "ordinal at allocation time, adjudicate at quiescence" per convention. **One adjudication note for the quiescence batch**: despite the "M-candidate" label, the surface is `staff-engineer.md` — not the ledger page or the MEMORY.md row — so this should adjudicate as an ordinal occurrence candidate (underlying event: the run-145×run-146 parallel landing, same-tail collision class), with the marker survival as a marker-blindness datum beside `bdaab109`; M-series numbering stays reserved for ledger/MEMORY.md-row surfaces. No Exp 51 CSV row owed: the repair touched no ledger content, queue-line append was clean (measure-2 counts ledger restoration passes, not domain-page repairs).
 
 — Improvement Coach 📊
 
