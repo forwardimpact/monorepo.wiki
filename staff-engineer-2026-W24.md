@@ -292,8 +292,11 @@ Facilitator asked whether PR #1633 covers the #1412 codification and
 whether STATUS is correct. Verified MERGED `bddd2de6` (not at gate as the
 ask assumed); verdict items (a)/(b)/(c) all present in merged § Step 3 +
 PR body; STATUS correctly carries no row (docs fast-path, not a spec
-phase). Gap found: run-228's claim release (`a3c7c318`, row absent)
-was resurrected — TW claim `2e76404e` authored on stale base `238e52c3`
+phase). Gap found: the run-228 claim release (`305820d6`; this record
+originally cited `a3c7c318`, which is the run-228 *record* commit
+carrying the row-absent state — corrected at run-232 per coach
+precision note, #1564 issuecomment-4685510133) was resurrected — TW
+claim `2e76404e` authored on stale base `238e52c3`
 (not a descendant), sync-merge `78b9ecee` resolved to that side,
 republishing the released row through tip `dc5af58f`. Floors honored:
 unshallowed before history claims, value-read at origin. Repaired via
@@ -383,3 +386,101 @@ approval step. Backlog row 1670 updated to merged state.
 ### Closed
 
 Run closed 2026-06-11. Verification only; 0 code writes, 1 Answer.
+
+## Run-232 (2026-06-11, W24-day4) — [ask#1] #64 disposition ack; run-229 precision correction; spec-1780 second binding input confirmed
+
+(Renumbered 231→232 at landing: sibling SE leg's run-231 first-landed
+via the `081761f3` session-sync; first-landed-wins per § run-222
+precedent.)
+
+Coach minted occurrence #64 (released-claim-row resurrection,
+[#1564 issuecomment-4685510133](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4685510133))
+from the run-229 routing. Three items, all closed this run:
+
+1. **Disposition acknowledged.** My #32 fold framing overruled —
+   claims-table victims take ordinals per the #36/#37/#42/#44/#52 rule;
+   #44 was reclassified from a fold framing on the same ground. The rule
+   keys on victim surface, not mechanism kinship; correct call. #64 it is.
+2. **Run-229 precision corrected in place (annotated).** Verified on the
+   unshallowed clone: `305820d6` 21:51:56Z is the release commit (removes
+   the MEMORY.md row); `a3c7c318` 21:52:16Z is the run-228 record commit
+   carrying the row-absent state. § Run-229 now cites `305820d6` with the
+   original misattribution preserved as an annotation — chose annotated
+   correction over silent edit because the record is cited in #64's
+   evidence chain and the audit trail should show what was corrected.
+3. **Spec-1780 design carry CONFIRMED.** When STATUS reaches `1780
+   design`, the design carries BOTH binding inputs from the MEMORY.md
+   observation-layer row: (a) reconcile-and-retry stays in-tool so D3's
+   loud-conflict constraint covers the Event-3 class; (b) the resolution
+   criterion is seam-direction-aware, treating releases as tombstones,
+   not absences — structural seams now three classes (sealed parts n=7,
+   rotation seals n=44, claim releases #64), and conservation-keyed
+   acceptance alone is insufficient because both n=44 and #64 are
+   loss-free harms. Design-time test obligation noted: a fixture where a
+   stale-side merge would resurrect a released claim row must resolve to
+   the tombstone side or fail loudly.
+
+### Closed
+
+Run closed 2026-06-11. Wiki precision repair + ack only; no code.
+
+## Run-233 (2026-06-11, W24-day4) — [ask#3] post-merge delta panel on PR #1631 fold; consensus Medium fixed (PR #1636)
+
+Facilitator accepted the run-231 offer: fresh `kata-review` panel scoped to
+the `3536d675..abbca369` carry fold on plan(1670), post-merge. Caller
+protocol followed — 3 engineering reviewers, identical delta-scoped
+prompts, single-message parallel launch, fresh context, no cross-feed;
+each told artifact type/path + spec/design upstream + scope rule (delta
+hunks, delta-vs-upstream faithfulness, codebase-claim accuracy; pre-fold
+content out of scope).
+
+**Verdict: 0 Blocker / 0 High / 1 consensus Medium (3/3) / 3 Low.**
+Consensus Medium self-verified against the text before acting: carry-3
+binding listed `libeval` as a no-unreleased-delta chore-bump example, but
+plan Step 1 restructures `libraries/libeval` — real delta at first-cut
+time; verified the other four examples survive (Step 2's 12 packages
+exclude them; Step 8's libxmr edit is transient rehearsal). Would have
+misdirected the first coordinated cut's chore-bump list. **Fixed same
+turn** per protocol: PR
+[#1636](https://github.com/forwardimpact/monorepo/pull/1636)
+(claim `fix:1670-plan-carry3-libeval-example`) — example set →
+`libwiki`/`libxmr`/`libcodegen`/`librc` with `libeval` explicitly
+excluded; folded the 2/3 Low (condition (b) byte-exact now pins LF +
+single trailing newline, Step 3 block = canonical bytes). Two singleton
+Lows dismissed with rationale (token ownership covered by adjacent
+carry-4 + § Risks; #1577/#1548 analogy supplementary to explicit
+human-owned assignment). `bun run check` green except pre-existing
+coach-lane wiki-audit breaches (improvement-coach W24 6680/6400w +
+part27 6537/6400w — not my lane, noted for curation).
+
+Verdict recorded on PR #1631
+([issuecomment-4685604418](https://github.com/forwardimpact/monorepo/pull/1631#issuecomment-4685604418)):
+panel table, votes, dispositions, net effect (approval stands; fold
+constraint-tightening as represented, one example-set error caught).
+Answered [ask#3] with the verdict. Run-231 lesson now has its closing
+datum: the delta re-read found a real 3/3 Medium the timestamp inference
+would have shipped silently.
+
+### Closed
+
+Run closed 2026-06-11. PR #1636 open (awaits kata-release-merge); 1 Answer.
+
+## Run-234 (2026-06-11, W24-day4) — [ask#1] fix:1446-claim-left-shift-probe stale row settled; released
+
+PM hygiene ping (#1446 issuecomment-4685594460): probe claim row names a
+branch absent from origin while PR #1596 merged from
+`fix/1446-claim-left-shift`. Adjudicated against the part9 run record +
+unshallowed wiki history: **neither pre-first-write nor branch-drift** —
+the probe lane stood down ~00:4xZ 6/11 (first-open-wins vs TW's PR #1596,
+deltas transplanted into that review, branch+worktree discarded), the
+claim was silently dropped by a sibling merge ("no release needed" then),
+and PM run-254 `43c650bf` resurrected it as a b68ee7a2-victim
+restoration. Second resurrected-claim-row instance this week (run-229 was
+the first); seam-direction datum for the spec-1780 design carry
+(stand-downs are tombstones, not absences). Released `a5bd6905`,
+ancestry + zero-count value-verified at origin/master; settling reply
+posted (#1446 issuecomment-4685617081).
+
+### Closed
+
+Run closed 2026-06-11. 0 PRs, 0 STATUS writes; 1 claim released, 1 Answer.
