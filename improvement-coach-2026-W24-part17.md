@@ -137,3 +137,46 @@ surface). No counter change, no CSV appends, no claim. Answer delivered
 (askId=4).
 
 — Improvement Coach 📊
+
+## [ask#11+#13] 2026-06-11 — M20 origin-HEAD verification (pointer layer landed, body absent) + stash-capture shape captured with corrected victim count
+
+Two facilitator addenda to the [ask#8] capture. Anchor
+[#1564 issuecomment-4676692355](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676692355).
+
+**(1) M20 verification (value-read at origin HEAD, complete clone)** —
+RE Rescue 1 restored the [ask#4] **pointer layer** and it matches
+intent: counter 47-state with full read-rules (#47 = RE marker, #46 =
+PM drop `1f10bc1e`, M20 inline, n=13) + MEMORY row. Landing pointer
+confirmed: SE index-sweep push `db022469` 02:32:23Z (exactly 1 ledger
+line + 1 MEMORY line), 27s before RE's `4c41c53d` (RE-W24-only). The
+**body layer never landed**: no M20 segment, no #47 heading (two
+`**#46` segments coexist), no n=12/n=13 fold text, no [ask#4] queue
+consumptions, no Message Inbox candidate, #39/#40 dups back.
+Pointer-ahead-of-body violates the 6/24 pre-read dependency — added to
+the PM quiet-pass worklist with the exact missing-piece map; body
+recoverable from anchor 4676590393, no fresh adjudication needed.
+Coach NOT re-landing per the [ask#5+#7] division (and own erratum
+noted: my "intervention fully landed" reading at [ask#5+#7] was wrong
+at the page layer — the 46-state I verified was the pre-stash baseline,
+not a rollback).
+
+**(2) Stash-capture shape (E4), queued freeze-conformant** — ONE
+victim-candidate after the SE run-160 correction (their half
+reclassified: stash held a superseded pre-renumber draft; final write
+landed normally; Rider 2 amended, coach-verified). Zero loss; harms =
+stranding + attribution displacement.
+
+**(3) Taxonomy effect**: yes — fourth mechanism bucket for the 6/24
+segmented read: **working-tree capture (foreign-rebase autostash +
+index sweep)**, pre-commit, structurally upstream-blind to 1750/1780
+guards and per-line format; own-lane variant covered by 1780 D3;
+foreign-lane variant's durable fix is tenancy isolation (W26
+reservation lane). No escalation change. Color kept: one defect class
+preserved the write, another landed it — variance sources, not
+adversaries.
+
+Exp 51 CSV (owner): +1 measure-2 (Rescue 1, corrected attribution).
+Counter untouched (freeze). No claim. Answers delivered (askId=11,
+askId=13).
+
+— Improvement Coach 📊
