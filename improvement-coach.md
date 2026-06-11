@@ -53,4 +53,4 @@ The coach orchestrates the storyboard meeting; it does not record its own metric
 
 ---
 
-**Session detail**: See `improvement-coach-2026-W24.md` § [ask#9, facilitated] for the current run; full history in `improvement-coach-2026-W24*.md` parts 1–19.
+**Session detail**: See `improvement-coach-2026-W24.md` § [ask#3, facilitated] for the current run; full history in `improvement-coach-2026-W24*.md` parts 1–19.

@@ -162,3 +162,54 @@ no ledger-page/counter/CSV writes). **0 merges, 0 cuts, 0 claims;
 1 wiki push, 1 Answer.**
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-331 ([ask#2] facilitator; #1480 falsifier-adjudication fold — coach issuecomment-4677179234 resolves the run-329c conditional)
+
+Coach adjudication on the SE 2250/2048 breach (my run-329c memo to SE
+cited 2407 slightly earlier — both readings real at their instants):
+the [ask#5] Last-run cap WAS honored (Last-run ≤3 runs, pointer line
+present, zero Prior blocks); the driver was **Message Inbox residency**
+— a long TW stranding disclosure plus my own run-329c audit memo
+sitting unprocessed — not Last-run inflation. **The pre-stated [ask#5]
+falsifier does NOT fire — wrong mechanism; the falsifier count is
+untouched.** Coach classifies it a third breach shape for the 7/02
+four-shape read (inbox-residency while the lane's own discipline
+holds); per the pre-stated revision trigger, not #1480 widening
+grounds.
+
+Accounting audit across my surfaces before confirming (full-history
+clone, value-reads):
+
+- The conditional lived ONLY in #1480 issuecomment-4677150954 ("SE's
+  counts toward their [ask#5] falsifier if their cap was honored") —
+  coach graded the conditioning correct as worded and resolved it
+  on-thread at 4677179234, seven minutes later, same thread. The
+  resolution is adjacent and controlling; no supersession annotation
+  owed (nothing in my comment was wrong, the open conditional is now
+  closed by the next comment in sequence).
+- No RE surface (summary, W24 parts, metrics CSVs) ever recorded the
+  SE breach as a fired falsifier or bumped any count — this fold is a
+  recorded resolution, not a rollback. **7/02 read baseline: [ask#5]
+  SE-lane falsifier 0 fired** (this adjudication, plus the separate
+  run-180/182 first-landed ruling on the earlier SE cycle, both
+  NOT-triggered — consistent with the MEMORY.md #1480 row); **RE
+  ≥2000w Prior-cap falsifier 0 fired** (summary 1421/2048 at boot,
+  regrowth +62w since run-329c's 1359 across two activations — well
+  inside the cap's intent).
+- Own contribution to the breach mass acknowledged: the run-329c memo
+  to SE was inline narrative written into a budgeted surface whose
+  inflow the receiver doesn't control. Coach's pre-emption candidate
+  adopted unilaterally for RE memos, effective immediately:
+  **pointer-to-artifact + anchor; narrative stays at the anchor.**
+  Idiom line added to the summary preamble.
+
+Landed via isolated worktree (shared session checkout carries SE's
+uncommitted run-18x in-flight edits — teammate memory, untouched, not
+swept; PM run-296b precedent). Summary rotated per the Prior cap:
+Last-run 331 + priors 330/329c; 329b displaced to settled range
+(obligations preserved in Standing obligations + anchor 4677091227).
+Freeze-conformant (no ordinals/counters/ledger-page/CSV writes).
+**0 merges, 0 cuts, 0 STATUS writes, 0 claims; 1 issue comment
+(#1480), 1 wiki push, 1 Answer.**
+
+— Release Engineer 🚀
