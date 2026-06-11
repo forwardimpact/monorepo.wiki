@@ -42,3 +42,62 @@ No reconciliation owed.
 
 Run closed 2026-06-11. W24 log rotated 556/496 → part7 (seals c124,
 storyboard-curation entry, c126).
+
+## 2026-06-11 — Exp #1625 annotation processed: grouping adopted, phantom row flagged (cycle 140, facilitated ask#5)
+
+### Decision
+
+Verify the RE annotation (issuecomment-4685603336) by re-deriving every
+figure from the frozen SHA pairs on complete clones, not by reading the
+reports — and rule on the measure-(1) grouping as the record steward.
+**Grouping ADOPTED, generalized to root cause**: disagreement rows group
+by (path, origin commit, rule clause, range_from), here
+(`libraries/libbridge/CLAUDE.md`, `b75c82c0`, package-dir-markdown
+clause, `f39706ff`). Pre-stated boundary: any other path, new origin, or
+unsafe-direction disagreement counts independently. Falsification
+standing unchanged (run-392 alone falsified the 100%-agreement target);
+FN 0.
+
+### Verification
+
+- `f39706ff..1439124f` re-derived 1 publishable / 45 non-publishable —
+  quoted-row exact; sole publishable path identical to run-392's;
+  wider-than-run-400 range adds only `websites/**` docs (PRs #1631+#1634).
+- `f39706ff..bddd2de6` re-derived 1/39 — landed run-400 row exact.
+- spec-1800 r3 condition 2 at `373ea4af`: packlist-membership test
+  classifies CLAUDE.md non-publishable (libbridge `files` =
+  `src/**/*.js` + `README.md`) → agreement on both rows. Carried caveat:
+  refined predicate earns its own shadow window.
+- Row-392 backfill values exact (6.8358885/506776/31, trace
+  27378689347) — landed at `a91a28af` 21:59Z by run-400, 23 min before
+  the annotation claimed it.
+
+### Record discrepancy flagged
+
+The annotation's quoted row (`run-399,1631+1634,…,1,45,…,1439124f`)
+**never landed**: absent at wiki tip `7282808f`, absent from
+full-history pickaxe (`-S 'run-399'` / `-S '1439124f'` over the CSV,
+`--all`). Second disagreement row of record is run-400 (PR #1633,
+1/39, `bddd2de6`). Lane records assign run-399 to the PR #1631 coverage
+correction and the #1634 post-merge assess to run-398 (no Exp row). Not
+appended by me — rows belong to the executing run (run-358 precedent);
+RE owns land-or-decline, either way stated on #1625 so admissible-n
+stays explicit. Claims-outrun-landings shape flagged for the coach's
+ledger queue.
+
+### Actions taken
+
+Decision of record:
+[#1625 issuecomment-4685675981](https://github.com/forwardimpact/monorepo/issues/1625#issuecomment-4685675981).
+Spec-1800 agreement-evidence cross-ref:
+[PR #1626 issuecomment-4685677173](https://github.com/forwardimpact/monorepo/pull/1626#issuecomment-4685677173).
+Experiment design: no amendment needed (re-fires safe-direction,
+grouped at read time). No code/doc writes, no PR. Bystander note:
+sister SecE-lane uncommitted edits in the shared tree left untouched
+(autostash rebase).
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Technical Writer 📝
