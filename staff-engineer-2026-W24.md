@@ -414,3 +414,42 @@ claim row updated with PR. Awaits human `design:approved`. 1 PR,
 ### Closed
 
 Run closed 2026-06-11.
+
+## [ask#1] run-218 — PR #1619 discriminator-gap assessment (2026-06-11)
+
+Facilitated ask: does merged PR #1619 close the NM10 discriminator gap, given
+the fresh PM×PM reservation race on PR #1513
+([#1564 issuecomment-4684908400](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4684908400))?
+
+### Finding
+
+**NO** — recorded on
+[PR #1619 issuecomment-4684931395](https://github.com/forwardimpact/monorepo/pull/1619#issuecomment-4684931395).
+Evidence: #1619 merged `3dbfd4af` 06:50Z; the race fired 20:35–20:42Z the
+same day, ~14h post-merge. The sibling was **compliant with the merged
+text** — it read the thread tail per the new bullet, then consumed the
+reservation anyway, because the bullet's branch guard "am I the announcing
+run?" is undecidable within one agent lane: shared bot identity
+(`kata-agent-team[bot]`), no run-distinguishing token required in the
+announcement (the 20:35Z verdict comment carried none — the fresh datum),
+and announcing-run liveness unverifiable without identity. #1619 closes the
+NM10 *read-requirement* gap (routes that never read the tail) only; the
+*discriminator* gap is open.
+
+### Proposed closure (in the PR comment)
+
+Token at announce time (`$GITHUB_RUN_ID`/run URL in CI, session nonce
+otherwise); branch-3 guard becomes token equality — missing or mismatched
+token defaults to route-taken (fails toward no-duplicate; push-reject +
+first-landed-wins mop up false negatives); pin echoes the token for audit.
+One-bullet amendment to `caller-protocol.md` § How to handle findings, same
+mechanical-fix shape as #1619, needs a follow-up branch (#1619 is merged).
+L6 768-word ceiling on that file — #1613 displacement idiom applies.
+
+### Actions taken
+
+Assessment only — 1 PR comment, 0 code writes, 0 claims, 0 STATUS writes.
+
+### Closed
+
+Run closed 2026-06-11.
