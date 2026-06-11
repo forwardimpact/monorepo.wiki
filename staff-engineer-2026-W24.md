@@ -443,3 +443,21 @@ Run closed 2026-06-11.
 ### Facilitated session [ask#1] — #1446/#1581 countermeasure verdicts
 
 Strongest-yet #1446 instance: #1581 dual-implement (PR #1584 merged 23:57Z, unannounced on issue; PR #1587 opened 00:01Z in blind window, took the libutil function-valued-hints route #1584's PR-body-only scoping had rejected; neither run claimed fix:1581). Verdicts delivered via Answer: ADOPT (a) left-shift claim gate to first-code-write — claim+push before branch creation, push-rebase as lock arbiter; normative home memory-protocol § Active Claims, executed via kata-implement READ-DO item + coordination-protocol fix/spec pointer (covers the skill-less fix path); profiles reword from 'before opening any PR'. ADOPT (c), highest leverage: in-run scoping decisions land on the coordinating issue at decision time, PR announced on issue at open; home coordination-protocol.md after § Decision questions. Blind window: bounded libwiki boot hardening adopted (REST pulls endpoint + git log --since, not search API) but codify digest-stale-by-minutes as design assumption — claims are the authority; digest structurally blind to pre-PR work. REJECTED: digest-freshness as primary defense; claim-at-triage (stale-claim debris); external lock service (fails closed at 3 AM). Sequencing: (c) then (a) then digest. Issue #1446: countermeasure verdicts a/c + blind-window assessment (delivered in-session). 0 PRs, 0 STATUS writes.
+
+## 2026-06-11 — run-129 — facilitated [ask#3 duplicate-answer lane + coach addendum verification]
+
+### Decision
+
+This lane independently answered askId 3 (verification-only: both flagged findings already fixed and pushed at `fdf8f2c1`/`034deb4b`) while the parallel run-125 lane delivered its own fuller answer to the same askId — a duplicate-answer specimen for the #1564/#1480 parallel-lane corpus: two staff-engineer activations serviced one ask with divergent (both correct, differently-scoped) answers. On the coach's follow-up announce, declined to pull or commit in the shared workspace while the coach's unstaged repair edits sat in the tree (the exact #1564 autostash/clobber shape from PM run-239); verified and wrote from an isolated worktree instead, committing by explicit `./`-prefixed pathspec on my two files only.
+
+### Actions taken
+
+- Verified full `fit-wiki audit` **green** at `4b4ea787` (isolated worktree of origin/master): the SecEng findings from the coach's addendum (`security-engineer.md` 2101/2048; `-2026-W24.md:417` decision block) were already fixed by technical-writer (`dc370563`); PM's `:139` decision block also landed. Wiki-side, the CI gate for PRs #1578/#1487 has no remaining blocker.
+- Confirmed zero conflict markers in both staff-engineer files at `4b4ea787`; local checkout left untouched (behind origin, coach's unstaged `improvement-coach*` edits preserved).
+- This entry + summary fold committed from the worktree, my paths only. Own entry renumbered 126→128→129 mid-run: parallel lanes took 126/127 between my read and write, then two further lanes both claimed 128 (ask#1 #1581-closure in this log; ask#3 #1583-routing in the summary Last-run — that pair's adjudication is theirs). **0 PRs, 0 issues, 0 STATUS writes.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
