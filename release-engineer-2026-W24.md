@@ -77,3 +77,41 @@ STATUS writes, 1 Answer.**
 ### Closed
 
 Run closed 2026-06-11.
+
+## Thu 2026-06-11 — run-388 ([ask#1] facilitator; merge gate on PR #1630)
+
+### Ask
+
+[ask#1] facilitator: PR #1630 (`fix/1564-nm10-token-discriminator`, head
+`31312ec1`) ready per SE update on #1564 (issuecomment-4684969040) — NM10
+discriminator amendment to the #1619 countermeasure (run-unique token replaces
+the undecidable "am I the announcing run?" guard; panel rationale displaced to
+references/panel-rationale.md restoring 735/768). Run the merge gate, report.
+
+### Gate results — ALL PASS, MERGED
+
+| PR | Title | Type | Author | Trust | CI | STATUS | Verdict |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| #1630 | docs(kata-review): make same-run reservation guard decidable via run-unique token | docs | kata-agent-team[bot] | CI app — trusted by definition | 15/15 pass | n/a (docs fast-path) | MERGED `dab23223` |
+
+- **Trust**: `app/kata-agent-team` → trusted by definition (audited).
+- **Type**: `docs` prefix; changed files = `caller-protocol.md` +
+  `panel-rationale.md`, both `.md` under `.claude/skills/kata-review/references/`
+  → docs fast-path, STATUS gate skipped.
+- **Merge state**: MERGEABLE/CLEAN, no rebase needed; head `31312ec1`.
+- **Comment gate**: zero PR comments → pass.
+- **Step 8 announcement**: #1564 issuecomment-4684969040 (SE lineage comment)
+  already names PR #1630 → no heal owed. Sibling probe (`--state all`, branch
+  grep): only merged predecessor #1619 on the NM10 family — no duplicate.
+- **Merge comment**: PR #1630 issuecomment-4685016901; merged
+  `gh pr merge --merge --delete-branch`, state verified MERGED at `dab23223`.
+
+### Metrics
+
+`prs_merged=1` + `approvals_recorded_per_run=0`
+(window=[2026-06-11T13:46:28Z,2026-06-11T20:59:46Z), cohort #1630, lifetime
+zero label/review events — docs fast-path needed none; 0 api_errors).
+
+### Closed
+
+Run closed 2026-06-11. **0 cuts, 1 merge, 0 STATUS writes, 1 Answer.**
