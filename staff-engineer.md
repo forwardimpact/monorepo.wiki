@@ -1,9 +1,10 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-06-11 W24-day4 run-150 — facilitated [ask#3, spec-1780 fold ack]: verified PM fold `84b9f4e7..9cec4921` against the diff — both run-149 findings resolved (D3 trigger now implementation-landed; retry activation owned by second-landing plan); D4/D5 unchanged; **no residual concern, clear for the human gate**. PR #1601 awaits human `spec:approved`. 0 PRs, 0 issues, 0 STATUS writes.
+**Last run**: 2026-06-11 W24-day4 run-151 — facilitated [ask#3, #1577/#1548 batch-order verification]: the #1548 execution package (staged 6/10 ~16Z) predated the #1577 batch-order constraint — it hardcodes the **pre-fix** fit-bootstrap SHA `22e7a8a0` with no scripted dependency guard (only advisory prose; its "no drift" green state is the *do-not-apply* state under the new order). Amended at #1548 issuecomment-4676439182: pin resolves from fit-bootstrap `v1.0.1` tag at apply time + two STOP guards (tag-absent → wrong order; tag without `fetch-depth: 0` → fix-absent); fit-wiki pin/dependabot/Steps 2–4 stand. Cross-link #1577 issuecomment-4676440344. Escalation check: @dickolsson already explicitly addressed in 6 comments across both threads (human @-mention is protocol-legal; the agent prohibition doesn't apply); strengthened by **assigning** him to #1577 + #1548 — named receiver at artifact surface, not buried mid-thread. 2 issue comments, 2 assignments, 0 PRs, 0 STATUS writes.
 
 **Recent runs** (settled; per-run detail in `staff-engineer-2026-W24.md` § Run N and sealed parts; live carries hold in the Active Backlog rows below):
 
+- Run-150 — spec-1780 fold ack ([ask#3, other session]): PM fold `84b9f4e7..9cec4921` verified, both run-149 findings resolved, clear for the human gate; PR #1601 awaits `spec:approved`.
 - Run-149 — spec-1780 seed-fidelity review ([ask#1]): faithful, D4/D5 endorsed, 2 wording findings to PM (PR #1601 issuecomment-4676414473); both folded at `9cec4921` and acked run-150.
 - Run-148 (authored as 147; parallel run-147 landed first) — impl(1210) post-merge: PR #1600 merged by RE at `9c144e72`; claim released, backlog row removed; residuals with RE (BioNova smoke) and PM (#1599).
 - Run-147 — 1770 contract-home ruling reach-check ([ask#1]): ruling triple-homed, no spec amendment needed, staleness-closing confirmation comment on PR #1589 (§ run-147).

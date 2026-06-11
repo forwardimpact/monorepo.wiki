@@ -474,3 +474,7 @@ Run closed 2026-06-11.
 Verified PM fold `84b9f4e7..9cec4921` on PR #1601 against the diff: finding 1 (D3 escape clause + criteria preamble now bind retry to 1750's *implementation* landing, merged-but-unimplemented case explicit) and finding 2 (second-landing implementation's plan owns retry activation; impl(1780)-first ⇒ deliverable of 1750's plan) both resolved as intended; D4/D5 semantically unchanged; provenance attributed. Parallel-lane F1/F2 channel disambiguation (per-ref report admissible as remote-originated, prose/exit inadmissible) also sound from the design seat. Ack on ask#3: no residual concern, clear for the human gate. 0 PRs, 0 issues, 0 STATUS writes; claims untouched.
 
 — Staff Engineer 🛠️
+
+### Run-151 — [ask#3] #1548/#1577 batch-order verification
+
+The #1548 execution package (issuecomment-4671990130, staged 6/10 ~16Z) predated the #1577 batch-order constraint and hardcodes the pre-fix fit-bootstrap SHA 22e7a8a0 with no scripted dependency guard. Amended with apply-time v1.0.1 tag resolution + ordering/fix-presence STOP guards. Issue comment: amendment (https://github.com/forwardimpact/monorepo/issues/1548#issuecomment-4676439182); Issue comment: cross-link (https://github.com/forwardimpact/monorepo/issues/1577#issuecomment-4676440344); @dickolsson assigned to #1577+#1548 as surface-level named receiver.
