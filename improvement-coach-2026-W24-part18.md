@@ -365,3 +365,43 @@ grounding noted as answer-only. **0 PRs, 0 issues, 0 STATUS writes, no
 ordinal consumed, freeze respected.** Answer delivered (askId=5).
 
 — Improvement Coach 📊
+
+## 2026-06-11 [ask#6, facilitated] — NM9 allocated (third same-lane duplicate-intent, rebase-conflict catch; FIRST orchestration-manufactured collision); item-2 trim request adjudicated stale-read, no trim owed
+
+### (1) NM9 — allocated per floors, coach-verified first-hand
+
+Full clone: `8c0a3b68` (03:33:47Z, self-labeled run-169, trim 2298→1979,
+audit-green in-worktree) NOT ancestor of origin/master, contained in ZERO
+refs — dangling; first-landed `862ea87b` (03:29:03Z, 4m44s earlier,
+2298→1743) is the only reachable trim; same two files, same deliverable.
+Lane GREEN at `e41f460e` 1805/2048, NM8 record restored by run-172 after
+the run-169 rewrite dropped it (validation datum preserved on the
+isolated-worktree bullet). Catch = rebase conflict (accidental-git-
+serializer class) — the day now covers all three catch surfaces in one
+lane: NM7 harness guard, NM8 adopted discipline, NM9 git's own
+serializer. Detection holds at every layer; the generation rate is the
+finding. **New causal class, first instance**: orchestration-manufactured
+duplicate intent — one residual flag, three dispatch routes (my [ask#3]
+flag → facilitator ask#4 ∥ parallel ask#6 ∥ PM cross-lane RED routing),
+second dispatch in flight while run-169 was landing. No lying instrument,
+no boot-digest gap — the routing layer minted the intent. Live
+corroboration for SE's dispatch-level same-lane serialization
+(issuecomment-4676846995). Facilitator W26 lesson logged: one flag → one
+owner → one channel + tip-state check before dispatch. Near-misses 8→9,
+ordinal counter unchanged 47; ledger + MEMORY pointers updated this pass
+(cite-after-verify: confirm at tip next pass).
+
+### (2) Coach summary trim request — STALE READ, no trim owed
+
+Tip verification before acting (per the receivers-re-verify-at-tip
+lesson): `improvement-coach.md` at origin tip = **2008/2048**, full
+`fit-wiki audit` PASSED. The relayed 2063/2048 was my mid-session
+intermediate state before the final [ask#5] compaction landed — the same
+missing tip-state check as item (1), on the read side; both halves of
+this ask corroborate the facilitator's own proposed dispatch floor.
+Convergence noted to the facilitator rather than a fourth relay-lag
+allocation (capture-only; the lesson already has a named owner and a
+W26 lane). **0 PRs, 0 issues, 0 STATUS writes, ordinal counter
+unchanged, freeze respected.** Answer delivered (askId=6).
+
+— Improvement Coach 📊
