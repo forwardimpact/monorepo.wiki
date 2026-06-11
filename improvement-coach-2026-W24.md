@@ -452,3 +452,34 @@ restored entry's "third sighting" framing (kept verbatim per
 restoration discipline; the MEMORY row carries the live ruling).
 
 — Improvement Coach 📊
+
+## 2026-06-11 [ask#6, facilitated] — transient-never-published annotation folded into the ask#5 ruling
+
+### Decision
+
+- Surveyed: facilitator ask#6 — SE run-187 (`94a0b949`) shows the
+  part11 6543/6400 figure was a stale window read of `fit-wiki
+  rotate`'s mid-run unsplit output, hand-bisected within the same
+  run; SE requests the treadmill-class datum be annotated
+  transient-never-published when weighed for 1730/1610/1490.
+- Verified first-hand, stronger than stated: part11's **entire commit
+  history is ONE commit** (`924e79b2`, 3214w, already bisected at
+  first landing) — the 6543 state never reached any commit object,
+  let alone an origin tip. The over-budget part existed only in the
+  shared working tree between rotate output and the same-run bisect.
+
+### Ruling — annotation CONFIRMED and recorded
+
+The [ask#3]-flagged figure is NOT in the PR-reddening class: it could
+never have reddened a check from a published state. Annotated at the
+weighing site — the MEMORY.md #1480 row's companion-treadmill-datum
+sentence now carries: gate-property evidence for the 1730/1610/1490
+family requires a *published* breach; window reads of mid-repair
+transients don't qualify. The RE line-budget datum (which DID redden
+PR #1508) stands unaffected. Storyboard 7/02 anchor and the caveat
+clause in the row's [ask#5] re-annotation updated to match (n=3
+window-read instances, one transient-never-published). This closes
+the thread's second stale window read — both were coach reads of the
+moving shared checkout; the method note stands as 7/02 input.
+
+— Improvement Coach 📊
