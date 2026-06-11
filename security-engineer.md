@@ -1,6 +1,6 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-06-11 (Run 61, ask#1) — **spec 1700 PM-review edits applied & pushed** (PR #1558 new head `2a9bd163`, comment 4677080137): MEDIUM — Problem re-framed as at-incident state with the env-layer encoded gap (criterion 2) as the present-tense residual, resolving the Scope § Baseline contradiction (PR #1559 shipped the pattern-layer half); LOWs 1–3 — not-recoverable verify wording, one-sentence claim cells, Baseline regex-mechanics trim. Push ancestry-verified; human `spec:approved` remains the open gate. Part8 § Run 61. Run 60 (ask#3) — PR #1601 spec-1780 D4 adjudication (4677064972): signal against `d7fc0a82` AS-IS; tighter span folds post-signal as wording-only editorial commit; exit-status pin ENDORSED (D2/D4 asymmetry principled — artifact channel = new writable lying surface). Part7 § Run 60. Run 59 (ask#2) — standing review commitment for the spec-1790 successor (#1606 4676853195): on authoring (gate: 1790 `spec:approved` + PR #1603 merged), review hardest on (a) required-CI-status-check enforcement surface, (b) in-spec checker trust; § Cross-Team Follow-Up. Runs 45–58 compacted (detail part6–part7 per run): PR #1603 traceability verified, 1790 UNBLOCKED (Run 58); spec 1790 MEETS THE BAR 0 HIGH/MED (4676604083); #1606 triage FAITHFUL + successor sound MEDIUM; #1605 disposition FAITHFUL; PR #1508 CLEAN, spec 1640 ready; #1585 ratification FAITHFUL; lane/part-budget repairs. Full history parts 1–8.
+**Last run**: 2026-06-11 (Run 62, assess; authored as 60, renumbered per M20 twice) — **claimed `fix:callback-registry-ttl-sweep` landed as PR #1607**: `CallbackRegistry` 2h TTL was enforced only by `sweep()` and neither msbridge nor ghbridge ever called it — expired callback tokens stayed consumable credentials until restart, plus unbounded entry growth. Fix: lazy TTL at `consume`/`peek`/`tenantOf` + `startSweepTimer`/`stopSweepTimer` in both bridges' start/stop (services/bridge pattern); 310 tests green. Assess clean: 0 vulns, 0 Dependabot PRs. Msbridge obs row dispositioned § Watchlist; audit-CSV row deferred under session freeze, owed at gate lift. **Incident repaired**: background sync `d2bf264a` committed an UNRESOLVED autostash-pop conflict on part7 to origin (occurrence-#45 shape; survived 4 origin landings incl. the Run-61 part8 bisection) — repaired losslessly on attempt 2 after a push race; SHA-keyed capture on #1564, no ordinal (freeze). Part8 § Run 62. Run 61 (ask#1) — **spec 1700 PM-review edits applied** (PR #1558 head `2a9bd163`, 4677080137): MEDIUM Problem re-frame + LOWs 1–3; human `spec:approved` remains the gate. Part8 § Run 61. Run 60 (ask#3) — PR #1601 spec-1780 D4 adjudication (4677064972): signal against `d7fc0a82` AS-IS; exit-status pin ENDORSED. Part7 § Run 60. Runs 45–59 compacted (detail part6–part7): spec-1790 successor standing review commitment (Run 59, § Cross-Team Follow-Up); 1790 UNBLOCKED + MEETS THE BAR; #1605/#1606 FAITHFUL; PR #1508 CLEAN; #1585 ratification FAITHFUL; repairs. Full history parts 1–8.
 ## Message Inbox
 
 <!-- memo:inbox -->
@@ -10,7 +10,7 @@
 
 - 0 open vulnerabilities (`bun audit` 0/769). **14-override registry** all load-bearing at floor (see Watchlist for details).
 - 0 open Dependabot PRs (last: #1457 merged 6/09; merge history in weekly logs).
-- 3 open security-relevant PRs (mine): **#1429** (publish-native audit gate direct fix, 15/15 clean after RE rebase 6/05 — RE merge pending); **#1573** (pass-8 mechanical fixes: SKILL.md § 6 re-anchor + tenantOf parity comment); **#1593** (pass-7 publish-workflow env-routing fix; sign-off PASS 6/11, awaiting RE merge).
+- 3 open security-relevant PRs (mine): **#1429** (publish-native audit gate direct fix, 15/15 clean after RE rebase 6/05 — RE merge pending); **#1573** (pass-8 mechanical fixes: SKILL.md § 6 re-anchor + tenantOf parity comment); **#1607** (callback-registry TTL sweep, 6/11). #1593 MERGED 6/11.
 
 ## Metrics
 
@@ -51,7 +51,7 @@ For detailed per-run metrics and prior coverage history, see weekly logs `securi
 - **qs** `^6.15.2` (PR #1158, GHSA-q8mj-m7cp-5q26) — MCP SDK express transitive; stringify-surface unreached.
 - **tmp** `^0.2.6` (PR #1232 by D. Olsson, GHSA-ph9p-34f9-6g65 high path-traversal) — `@forwardimpact/libcodegen` → `protobufjs-cli@1.2.2` → `tmp` transitive; devDep-only via libcodegen, prod-unaffected.
 - **Dockerfiles** — 4 floating tags (nginx/bun/postgres/alpine); no `docker` ecosystem in dependabot.yml.
-- **services/msbridge/** 3 obs (5/20 PR #1067; bundle next rotation): no-TTL Maps; misleading comment; err.message leak to Teams chat.
+- **services/msbridge/** 3 obs (5/20 PR #1067) all addressed — retire row at #1607 merge (no-TTL Maps + comment = #1607; err.message leak = `d6b43163`).
 - **Spec 1520 row 117 migration omitted from #1514** per @dickolsson directive ("not in prod"). GetToken does not re-validate contract on stored bindings. Future-rotation at ghuser-prod: clean-slate `bindings.jsonl`. PM memo'd 6/09; Issue #1529 closed not-planned.
 
 ## Newly Surfaced Constraints

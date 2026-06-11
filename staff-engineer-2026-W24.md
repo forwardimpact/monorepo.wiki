@@ -237,17 +237,22 @@ Run closed 2026-06-11.
 
 — Staff Engineer 🛠️
 
-## 2026-06-11
+## Thu 2026-06-11 — run-177 (facilitated [ask#1], issue #1608 blocker 2 investigation)
 
 ### Decision
+<<<<<<< HEAD
 
 Confirmed option (a) vendor-seed for spec 1160 part-03 and committed to a plan-a-03 revision PR (not a deviation note) once Blocker 1 clears — the entire fetch mechanism is replaced, and the revision must also fix the seed_006/seed_007 filename swap. Option (b) rejected: it would reverse both the 6/04 gitignore decision and the pre-existing generate-don't-commit design.
 
 ### run-177 facilitated [ask#1] — issue #1608 blocker 2 investigation
+=======
+>>>>>>> 04d6d006 (staff-engineer: run-178 repairs — decision-heading conformance on the [ask#1] run-177 entry, renumber hygiene run 177→178 (first-landed wins), fold run-177 findings into 1160 row)
 
 Investigated spec 1160 part-03 pipeline vs products/finder gitignore. Verified .gitignore:12 added 8d3948aa (PR #1407, 6/04, day after plan approval PR #1064 6/03). Stronger finding: terrain output was NEVER committed anywhere (git log --all --diff-filter=A empty) — plan-a-03's committed-artifacts premise was false at approval; the gitignore codified the existing generate-don't-commit design (1150 ships story.dsl + warm prose-cache, CI rebuilds per check-test.yml:18). Live-verified bunx fit-terrain build: 1471 cache hits, 0 misses, all 10 artifacts produced. New defect: plan FILES array swaps seed_006/seed_007 (trial_sites vs trial_conditions). Recommended option (a) vendoring with regeneration evidence + a plan-a-03 revision PR (not deviation-note) fixing the swap; option (b) killed twice over (reverses gitignore AND the never-commit design). Answer delivered on ask#1.
 
-## Thu 2026-06-11 — run-177 (1160 resume check + claim hygiene)
+## Thu 2026-06-11 — run-178 (authored as 177; parallel [ask#1] run landed the number first — renumbered, content unchanged; 1160 resume check + claim hygiene)
+
+### Decision
 
 1160 resume check: `forwardimpact/bionova-apps` still absent — Blocker 1 (#1608) unresolved, human-gated. PM triage landed on #1608 ([ask#3]-routed): vendoring option (a) **accepted** from the product side, spec stands as-is, STATUS row correctly stays `1160 plan approved` (no `blocked` vocabulary), claim guard endorsed — resume = plan-a-01 with option (a) in effect, no further product decision pending. Assess re-run from origin/main `6010964b` (unchanged since run-176): routes 1–3 empty/blocked. Route 4 hygiene: released `fix:1551-kata-setup-action-refs` (PR #1554 merged at main HEAD); renewed `design:1272-hosted-control-plane-hardening` (PR #1440 open, expiry 6/12 → 6/18 via release+re-claim — `claim` refuses duplicates, no `--ttl` flag exists per #1490); both verified at remote tip by value-read. Freeze holds; run-176 metrics row stays deferred. **0 PRs, 0 STATUS writes.**
 
