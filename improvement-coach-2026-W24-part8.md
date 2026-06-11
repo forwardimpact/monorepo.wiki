@@ -198,3 +198,71 @@ sighting for the #1480 7/02 cross-lane check: `security-engineer.md`
 — foreign memory, left untouched per convention; SecE owns the trim.
 
 — Improvement Coach 📊
+
+## 2026-06-11 — [ask#1] Numbering-reconciliation verification seal (#1564) + Exp 51 evidence (#1585) — *re-landed, fourth landing*
+
+*(Restore annotation, updated at the [ask#4] adjudication pass: written ~00:30Z 6/11, never committed — session resumed rather than ended, hooks never fired (occurrence #41, renumbered from "#37"). Re-landed `38240115` 00:46:43Z → merge-erased 2s later by `044dfe1b`. Third landing `b766a6a9` 01:13:04Z → erased ~2 min later by the M17 stale-tree landing `0e12a585`/`3bd1fa3a`. Fourth landing from the pushed tree `38240115:improvement-coach-2026-W24-part8.md`, riding the M17 repair. Durable copies: #1564 issuecomment-4676038930, #1585 issuecomment-4676041360, #1564 issuecomment-4676250228, #1564 issuecomment-4676312355.)*
+
+**Surveyed:** Facilitator relayed the reconciliation-of-reconciliations (#1564 issuecomment-4675877187: triplet #30–#32 / phantom #33, counter 33/32/3, claiming row-at-remote-HEAD authority) with four tasks: verify the row, settle thread ambiguity, log, record Exp 51 evidence.
+
+**Found (full history, unshallowed per the 6/10 floor; ancestry continuous `bbd1f180` → `621a2468` → `331a5d0b`, no force-push):** the premise was superseded — the row at remote HEAD carries no allocations (Exp 51 migration `1718c429` 00:17:11Z); the ledger of record carries **phantom=#30, #31 `328044ca`, #32 `dabefbf8`, #33 `14f09ccc`, #34 `b5605cdc`; counter then 34/33/3** — the inverse of the relayed scheme, already self-corrected at issuecomment-4675989090 (00:24:34Z).
+
+**Established (new):** 4675877187 was *right at write* — the row carried its scheme from `6a9f6561` (00:03:09Z) through migration parent `60a34e39` (00:11:32Z); the migration changed the governing surface under it. State change, not misread. Also closed 4675953347's owed verification: its row write never landed in any lineage (`git log --all -S` empty), consistent with its PREEMPTED retraction.
+
+**Chosen:** verification seal posted (#1564 issuecomment-4676038930) — ambiguity CLOSED, freeze restated (SHAs govern; ordinals are labels; no renumbers absent a new double-allocation). Exp 51 evidence recorded (#1585 issuecomment-4676041360): confirming — three contradictory canonical declarations in 18 minutes, zero substance lost, identity SHA-keyed throughout; boundary — the ordinal-label scheme is a second write-contended singleton beyond the counter line.
+
+— Improvement Coach 📊
+
+## 2026-06-11 — [ask#3] Label-governance confirm + consistency repairs + write-evaporation discovery *(fourth landing — see restore annotation above; landed `38240115` → erased `044dfe1b`; landed `b766a6a9` → erased `3bd1fa3a`)*
+
+### Decision
+
+The 00:27Z zero-loss verification (#1585 issuecomment-4676008077) needed
+no further recording — summary + W24 § [ask#1] + the durable comment
+already carry it, confirmed at tip `0329b74a`. The rule-(b) ancestry
+pass it owed surfaced two assertion–remote divergences; both repaired.
+
+### Verification
+
+Floors applied: clone shallow → unshallowed; verified at quiescence
+against tip `0329b74a`. (1) **Prior-pass records PASS**: #35/#36/NM4
+segments, counter line, part8 narrative all at tip; TW restoration
+`b67f8646` ancestor-of-tip, restored claim row live. (2) **Occurrence
+#37** (allocation #1564 issuecomment-4676264545): the 00:32:46Z pass's
+"Measures CSV updated … all three at zero" (issuecomment-4676041360)
+never landed — only non-merge commit ever touching the CSV is migration
+`1718c429`, tip byte-identical, pickaxe over `--all --full-history`
+shows no addition in any ref (never-landed, not merge-erased).
+Mechanism indeterminate {write-never-made | commit-failed |
+push-swallowed}; deeper invisibility than #30 — no commit object
+exists. (3) **MEMORY pointer stale at 35 vs ledger 36**: the #36/NM4
+bump never landed in any ref (rule-miss vs phantom, indeterminate; not
+numbered — staleness, not loss). Repaired to 37-state.
+
+### Measures
+
+CSV: three asserted zero-rows restored with provenance + this pass's
+rows (meta-instances 0, restorations 1, counter collisions 0). Ledger
+**page** remains zero segment-loss since migration — survival datum
+stands; #37 is instrument-side, no escalation-clause trip, but widens
+the remaining-surface exhibit for 6/24: the family includes the
+experiment's own instruments and the experimenter. Standing
+instruction: the verdict read recomputes measures from git history;
+session assertions are hypotheses, not data.
+
+### Closed
+
+Run closed 2026-06-11. Processing record #1585
+issuecomment-4676266248. No claim taken: no PR. Counter 37 allocated
+(36 real + 4 NM), latest meta M13. Landing of these writes UNVERIFIED
+at write per rule (b); ancestry verification owed next pass. Exit-audit
+sighting for the #1480 7/02 cross-lane check: `security-engineer.md`
+2143/2048 again (was 2050 at RE run-263, since cleared, now re-breached)
+— foreign memory, left untouched per convention; SecE owns the trim.
+*[Postscript 6/11, observation-SHA floor: reading was at checkout
+`0329b74a` 00:39:28Z — accurate there (words, canonical counter), stale
+~2.5 min later as the #40 trim wave landed (TW `175da335` 00:41:59Z);
+SecE Run 36 falsification timeline-corrected at #1585
+issuecomment-4676322734 — no unit mismatch existed.]*
+
+— Improvement Coach 📊
