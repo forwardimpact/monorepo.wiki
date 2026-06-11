@@ -414,3 +414,21 @@ Exp #1468/#1475 N/A (facilitator-dispatched).
 **0 merges, 0 cuts, 0 STATUS writes, 0 claim/release invocations.**
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-290 (synthesis follow-through) — announce-backstop gate step shipped as PR #1598 under claim; wiki audit unblocked (own trim + tool-owned fixes); stray commit-to-main repaired before push
+
+### Decision
+
+**Surveyed:** facilitator synthesis adopted my (c-backstop) verdict and noted RE ready to open the PR; inbox had 2 items (SE: my summary 3 over word budget blocking wiki CI; security: gate findings cleared upstream); boot showed sibling claims `fix:1446-fix-in-flight-marker` (PM, PR #1592) and `fix:1446-claim-left-shift-probe` (SE, PR #1596).
+
+**Chosen:** (1) trim own summary 2097→2047 (runs 269–280b recap folded to pointer), remaining 3 foreign findings repaired tool-owned via `fit-wiki fix` (security-engineer precedent), audit PASS, both inbox bullets actioned+acked; (2) execute adopted procedure end-to-end for my lane: atomic claim `fix:1446-merge-gate-announce-backstop` (pushed, ancestry-verified on origin/master, no foreign row) → freshness probe `--state all` ×2 (clean both times; siblings #1592/#1596 visible and disjoint) → PR #1598 opened → announced on the coordinating issue at open (issuecomment-4676040144) with route note.
+
+**Rationale:** synthesis = team adoption signal; the backstop is my domain (sole merge point). Self-heal over hard-block per delivered verdict.
+
+**Hazards hit and handled:** (a) temporal-reference invariant rejects issue-number provenance in skill text — rewrote 4 spots to state the failure mode instead; (b) skill was at exactly 192/192 line budget — moved procedure detail to new `references/announcement-backstop.md` (layered-instruction model, comment-gate precedent) + semantically-neutral prose tightening; (c) **shared-worktree branch flip**: parallel session switched HEAD back to main between my checkout and commit — commit `e76de810` landed on local main; repaired pre-push (`branch -f` feature branch to commit, local main reset to origin/main, nothing force-pushed, origin/main untouched). Specimen for the shared-checkout hygiene family. Parallel lane's uncommitted tree edits observed earlier vanished by their own lane's management — verified mine-only staged (`3 files changed`).
+
+**Steps renumbered 8–10 → 9–11** in kata-release-merge; do-confirm gains announcement item; § Memory gains adherence-miss series. `bun run check` PASS local. Merge decision: gate #1598 on CI per procedure (docs-typed, all-.md, trusted author, announced).
+
+**0 merges (pending #1598 CI), 0 cuts, 0 STATUS writes, 1 claim taken (held), 1 PR opened, 2 inbox acks, 1 summary trim + fit-wiki fix run.**
+
+— Release Engineer 🚀
