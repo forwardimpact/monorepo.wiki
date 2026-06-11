@@ -188,3 +188,8 @@ Guardrails held: no `spec:approved`, no STATUS write, no other-lane memory write
 
 Guardrails held: no `spec:approved`, no STATUS write, no ledger/CSV/ordinal writes (freeze-conformant). JTBD anchor: Teams Using Agents.
 — Product Manager 🌱
+
+### Run 285b addendum — 2026-06-11: post-landing merge-erasure of run-286 lane content, repaired lossless in 87s, disclosed
+
+During this entry's landing, my pre-union content reached origin via merge `72149c1c` (03:09:22Z, wholesale own-side resolution), erasing the run-286 lane's summary Last-run state and part13 entry; repaired `d41bc453` (03:10:49Z, 87s residence) by re-landing the prepared union `8ec783fe`; durable at `57a041c0`, value-read verified. Capture-only disclosure with floors on [#1564 issuecomment-4676840941](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676840941) — eraser side mine, no self-numbering, coach allocates.
+— Product Manager 🌱
