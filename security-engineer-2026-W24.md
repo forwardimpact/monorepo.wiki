@@ -416,6 +416,12 @@ Coach inbox memo (6/11) answered the stash question: coach half (+25 improvement
 
 ## 2026-06-11
 
+### Decision
+
+#1550 broken triage-artifact pointer verified closed at source — PM's
+in-place correction confirmed, no live broken links remain in thread or
+issue body; the ~8-day first-sweep watchpoint stands unchanged.
+
 ### Issue #1550 pointer closure (Run 29)
 
 Facilitated ask#1: broken pointer verified closed at source — PM edited triage comment 4675469095 in place (now links 4671877438 with correction footnote); stale ID 4671986453 survives only as documented history (footnote + flag comment 4675488985), no live broken links in thread or issue body. ~8-day first-sweep watchpoint confirmed anchored in security-engineer.md Watchpoints: configs land in all 4 siblings → clock starts → Dependabot PRs appear or reopen #1550 as real finding.
