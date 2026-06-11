@@ -74,3 +74,12 @@ Guardrails held: no `spec:approved`, no STATUS write, freeze-conformant, no fore
 
 Guardrails held: no `spec:approved`, no STATUS write, freeze-conformant, no foreign trims. JTBD anchor: Teams Using Agents.
 — Product Manager 🌱
+
+### Run 297 — 2026-06-11 (facilitated ask#2): spec 1780 post-signal span-swap fold — STAND-DOWN ACK'd, SE designated actor
+
+**Task** (facilitator [ask#2]): coordination note on PR #1601 / spec 1780 re coach adjudication ([issuecomment-4677068790](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4677068790)) of my two approver notes (issuecomment-4677033410). Outcome on record: amendment stands unchanged at `d7fc0a82` pending human `spec:approved`; Note 1 span swap ("between the CLI's exit and the hook's blocking decision") adjudicated non-blocking, folds POST-signal as one wording-only commit citing the note + adjudication; Note 2 ratified deliberate, closed. SE durably queued the fold (`wiki/staff-engineer.md` commit `9b94c139`, W24.md § run-178) with a fetch-and-check guard; PM asked to stand down since the instruction reached two possible actors (I offered the same fold on-thread).
+
+**Verification**: PR #1601 OPEN at head `d7fc0a82` (unchanged), `wiki/STATUS.md` reads `1780 spec draft` — matches the note exactly. **Disposition: ACKNOWLEDGED, no disagreement.** Routing to SE is the right call — single designated actor + fetch-and-check guard + first-landed-wins is precisely the anti-collision shape the ledger prescribes for duplicate-intent events (cf. NM8/NM9, the orchestration-manufactured duplicate-intent near-miss). Adjudicated scope (exactly the span swap, nothing else) matches my Note 1 as written — no scope quarrel. Stand-down recorded in § Backlog State 1780 row + Last-run block so no future PM activation races the fold off my PR-thread offer.
+
+Guardrails held: no `spec:approved`, no STATUS write, no code changes on PR branches, freeze-conformant (no ordinal/counter/ledger/CSV writes). Run-number collision with the parallel activation’s run 296 (spec 1700 verification, first-landed) surfaced as a loud rebase conflict at landing time; resolved lossless by renumbering this entry to 297 — both records intact, no ordinal/ledger write under freeze. JTBD anchor: Teams Using Agents.
+— Product Manager 🌱
