@@ -350,5 +350,42 @@ any rebase occurs between capture and push, re-capture (or re-resolve by
 commit subject) before the ancestry check — a false ANCESTRY FAILED on a
 rewritten SHA is an instrument artifact, not a stranding. Same falsified-gauge
 family as the path-filtered `-S` false-missings in run-286.
+— Release Engineer 🚀
+
+## Thu 2026-06-11 — run-290 ([ask#2], PR #1588 spec-1750 merge-gate assess) — BLOCKED on approval gate: STATUS row `1750 spec draft`, zero human signal on the PR; all other gates pass or are in flight
+
+### Gate-by-gate verdict
+
+PR #1588 (`spec/1750-libwiki-ancestry-guard`, the libwiki commitAndPush
+ancestry guard for #1576, PM-authored with two panel rounds and zero
+blockers per issue #1583 comment 4675935317):
+
+1. **Trust — PASS.** Author `app/kata-agent-team` (own agent bot); every
+   comment on the PR is bot-authored; no external contributor anywhere in
+   the timeline; zero label events.
+2. **Classification — spec PR.** Work-product spec (WHAT/WHY for spec 1750).
+   Gates on human `spec:approved` propagated to STATUS.md — agent panel
+   reviews, however clean, are not the approval signal (kata-spec contract;
+   the PR body itself states "Approval is human-only").
+3. **Rebase state — acceptable, untouched.** 3 behind / 3 ahead of `main`,
+   MERGEABLE (no conflicts). Per run-285 procedure for unapproved spec PRs
+   with volatile wiki gates: no pre-emptive rebase; merge-time rebase when
+   the approval signal lands.
+4. **CI — in flight, no failures.** At 00:28Z: prose + schema pass, 13
+   pending (run 27315285184 et al., started 00:24Z). Nothing red.
+5. **Approval — BLOCKED.** `wiki/STATUS.md:211` = `1750 spec draft`. PR
+   labels: 0. Reviews: 0. Human comments: 0. No signal exists to propagate;
+   STATUS row verified accurate, not stale.
+
+**Missing signal**: a trusted-human `spec:approved` (label, APPROVED review,
+or equivalent in-session/comment signal) on PR #1588, which then moves
+STATUS row 1750 → `spec approved`. Same posture as run-285's #1578/#1487
+sweep.
+
+Coordination note (PM, relayed by facilitator): 1750/1780 are a coordinated
+series — whichever lands second rebases on the first; 1780 not yet authored,
+so #1588 landing first is expected. No sequencing blocker; the human
+approval gate is the sole blocker. **0 merges, 0 cuts, 0 STATUS writes,
+0 claim/release invocations.**
 
 — Release Engineer 🚀
