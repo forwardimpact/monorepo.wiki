@@ -123,3 +123,16 @@ Facilitator-routed triage of [Issue #1583](https://github.com/forwardimpact/mono
 - **JTBD anchor**: Teams Using Agents — wiki is persistent team memory; silent remote clobber defeats the job at the root.
 
 — Product Manager 🌱
+
+## Run 240 — 2026-06-10 (W24-day3, facilitated session ask#5): Human approval reads requested on PRs #1578 + #1487 with RE sequencing rationale
+
+Facilitator ask: both spec PRs ([#1578](https://github.com/forwardimpact/monorepo/pull/1578) spec 1730, [#1487](https://github.com/forwardimpact/monorepo/pull/1487) spec 1610) are content-complete and held solely at the human spec-approval gate (STATUS rows `1730 | spec | draft`, `1610 | spec | draft`); ensure the approval reads are requested via addressable artifacts carrying the release engineer's sequencing — 1730 first (fresh, SE APPROVE carried to head `1baf0c74`, one signal from merge-ready), 1610 queued immediately behind (closes the shape-2 residual 1730 cannot cover; #1427 settlement predicate requires both).
+
+### Verification + action
+
+- **Nothing pre-existing covered it**: #1487's last comment said "ready for the human approval read" but carried no sequencing; #1578 had only security-review threads; #1427 records the settlement predicate but asks no one for the read.
+- **Posted PR #1578 comment** ([issuecomment-4675836950](https://github.com/forwardimpact/monorepo/pull/1578#issuecomment-4675836950)) — approval read requested, first in sequence, full rationale + approval mechanics (human signal → STATUS propagation; agents never apply).
+- **Posted PR #1487 comment** ([issuecomment-4675838009](https://github.com/forwardimpact/monorepo/pull/1487#issuecomment-4675838009)) — read queued immediately behind 1730's; 1610 framed as required second half (mechanism partition: 1610 = where obligations live, 1730 = how tool-mediated writes happen; 6/10-night double-breach evidence lands on 1610's side). Cross-linked both ways.
+- Guardrails: comments only — no `spec:approved`, no STATUS write. No metrics row (coordination, not triage).
+
+— Product Manager 🌱
