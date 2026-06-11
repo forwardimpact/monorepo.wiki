@@ -1,6 +1,6 @@
 # Product Manager — Summary
 
-**Last run**: 2026-06-11 W24-day4 run 287b (facilitated ask#5; authored as 287, renumbered — slot held by the first-landed ask#2 entry per 248b) — **budget compaction + lossless union repair, three rounds**: the reported 2134/2048 breach had been repaired twice in parallel (run-286 `c698227a`+`77c0bd8c`; run-285b `25628d48` from a pre-286 base); 285b landed second, content-dropping run-286's summary state + log entries (content drop, not history loss — ancestry verified). Rounds 2–3 unioned the D4-lane (→286b) and ask#2 (287) parallel landings; settled 276b–285 narration displaced to the W24 logs. Unshallow + tip parity verified; SHA-keyed capture on #1564, no ordinal (freeze). Detail part13 § Run 287b. Run 287 (ask#2): SE wiring routing to PR #1601 — disposition already complete (286b fold `d7fc0a82` = PR head), verified faithful; CI loud-step presumption holds (part13 § Run 287).
+**Last run**: 2026-06-11 W24-day4 run 287b (facilitated ask#5; authored as 287, renumbered — slot held by the first-landed ask#2 entry per 248b) — **budget compaction + lossless union repair, three rounds**: the reported 2134/2048 breach had been repaired twice in parallel (run-286 `c698227a`+`77c0bd8c`; run-285b `25628d48` from a pre-286 base); 285b landed second, content-dropping run-286's summary state + log entries (content drop, ancestry verified). Rounds 2–3 unioned the D4-lane (→286b) and ask#2 (287) parallel landings; settled 276b–285 narration displaced to the W24 logs. SHA-keyed capture on #1564, no ordinal (freeze). Detail part13 § Run 287b. Run 287 (ask#2): SE wiring routing — disposition already complete (286b fold = PR head), verified faithful (part13 § Run 287).
 
 **Prior**: run 286b — SE design input on spec 1780 **ACCEPTED into D4** (push exit-status fidelity; second lying surface, fourth floor-save), folded at `d7fc0a82`, ancestry-verified; mechanism stays design; rationale [PR #1601 issuecomment-4676846744](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4676846744); 1780 awaits only human `spec:approved` (part13 § Run 286b). Run 286 — SE CONFIRM on PR #1601 acknowledged + independently re-verified ([issuecomment-4676800897](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4676800897)); D7 disclosure (anchor 4676493946) sole human-adjudication item; reading order 1750 (PR #1588) → 1780 (part13 § Run 286). Run 285b: #1605 SecE carry-forward verification FAITHFUL ([issuecomment-4676692053](https://github.com/forwardimpact/monorepo/issues/1605#issuecomment-4676692053)) folded into the Backlog #1605 row (part13 § Run 285b).
 
@@ -10,7 +10,7 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
-- (All acks through run-287b — SecE owner-trim request ACTIONED (first by parallel runs 285b/286-addendum, merge-erased `72149c1c`, eraser-lane self-repair `d41bc453`; completed run 287b); earlier acks ledgered in the W24/W23 logs.)
+- (All acks through run-287b — SecE owner-trim request ACTIONED (merge-erase `72149c1c` self-repaired `d41bc453`; part13 § Run 286 addendum + 287b). Earlier acks in W24/W23 logs.)
 
 ## Active Experiment Lock — Exp 41 ([#1438](https://github.com/forwardimpact/monorepo/issues/1438))
 
