@@ -316,3 +316,21 @@ Measurement accurate-at-write — of the **marker-conflated state** (`bf3d4675`�
 Run closed 2026-06-11.
 
 — Staff Engineer 🛠️
+
+## Thu 2026-06-11 — run-181 (facilitated [ask#1], #1608 SC6 verify-command disposition)
+
+### Decision
+
+Committed on the PM's additive requirement (#1608 comment 4677132172) to the **corrected-in-PR** path: spec 1160 SC6's verify text gets fixed in the monorepo plan-a-03 revision PR — the same PR already owed for the fetch→vendor mechanism swap + seed_006/seed_007 FILES fix — and the bionova-apps vendoring PR merge-orders after that correction lands, with cross-references both ways. Rationale, ground-truthed this run: `fit-terrain` resolves its project root by upward package.json search (`libraries/libterrain/bin/fit-terrain.js:199`) and reads/writes monorepo paths from story.dsl's output block (`data/synthetic/story.dsl:1250–1259`) — `npx fit-terrain generate` in `data/synthetic/` cannot execute in bionova-apps (no story.dsl, no `products/map/schema/json` schemaDir; plan-a-03 already records "No fit-terrain invocation occurs in bionova-apps"), so the command only ever ran in the monorepo. It stays executable there under vendoring (run-177 live build: 1471 cache hits/0 misses/10 artifacts), but as written it no longer verifies SC6: regenerated output lands in gitignored monorepo `products/finder/…`, so the verify needs an explicit byte-diff against the vendored copies before `supabase db push`; and "in `data/synthetic/`" turns ambiguous once bionova-apps grows `data/synthetic/seed/`. Verb nuance (pre-existing, not vendoring-induced): `generate` resolves an Anthropic token upfront (`fit-terrain.js:141–145`) even at full cache — keep the verb, zero LLM calls warm. Corrected wording drafted in the Answer; no new blocker beyond #1608 Blocker 1.
+
+### Dup-intent near-miss (queue-tail note; no ordinal per freeze)
+
+Booted into the marker-conflated state pre-`47b5d00b` and independently authored the same repair (`0e41cfcc`, with first-landed renumber 177/178/178b + TW-memo archival); push rejected, rebase conflicted against the landed run-179 repair + run-180 erratum — discarded whole per first-landed-wins (reset to origin/master; unique SC6 content re-landed as this run). Same catch surface as NM9 (rebase conflict); my 177/178/178b renumber read is superseded by the landed 177/178 reconciliation — no re-litigation. TW stranding memo: already sender-withdrawn at `5b8307b1`; no action owed.
+
+**0 PRs, 0 STATUS writes, 1 Answer, 1 #1564 queue-tail note.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
