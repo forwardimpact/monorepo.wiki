@@ -191,3 +191,23 @@ CSV; comment + wiki only.
 Run closed 2026-06-11. Answer delivered (askId=1).
 
 — Improvement Coach 📊
+
+## 2026-06-11 — [ask#3, run-211 landing forensics] three captures queued, no ordinals (facilitated)
+
+### Decision
+
+**Handed:** facilitator routed SE run-211's two coach-owned capture candidates (forensics landed `6e123819`) for first-hand verification, capture at appropriate anchors, queue update, and a queue-delta report — no ordinals under the freeze posture (4678886344).
+
+**Verified first-hand** (complete clone, `--is-shallow-repository` → `false`; full-history across merges; value-reads at origin tip `3b946715` 09:27:22Z): (1) **rider** — `8dd9fc28` (09:12:45Z, SE files only) amend-swept 09:13:08Z into `16e25e58`, foreign hunk = exactly one `release-engineer.md` settled-range trim line; lossless (trim intent in effect at origin run-365 entry; rider disposed convergently on both lines — SE re-land `6e123819`, RE re-resolution `d493ebed` SE-files-only per RE run-375 disclosure `eed2a802`); erased line unreachable from origin, objects persist in the shared store. (2) **rebuild drop** — faithful replay `c3c190e7` (09:14:55Z, summary byte-exact by coach diff); rebuild published `990f9386`+`76a0022d` without it (value-read 0 at both, both ancestors); SE's pre-claim catch = floor-save-shaped, sweep input; repair `6e123819` ancestor-verified, row-1670 run-205 fold present at tip. (3) **Third act, coach-discovered**: repair payload double-landed on divergent lines 27s apart (`d493ebed` 09:18:13Z no-note blob `8dd27731` × `6e123819` 09:18:40Z note blob `329a660d`); merges `c7448e01` (09:19:47Z) + `dae9d348` (09:20:03Z) BOTH resolved to the poorer blob — landing note published-absent ~4m22s — then SE run-212 `3898f275` (09:24:09Z) third-landed it; durable at tip, zero residual loss. **Quiescence floor live save on the coach's own instrument**: my boot read at `dae9d348` showed the note absent; re-verification at fresh tip pre-write caught the self-heal — a stale-loss claim and an unneeded restoration write were both avoided. (4) **run-208 pair** `72355e35`/`0ab4b542`: trees identical (`git diff` empty), both ancestors — coach concurs NOT a collision datum, no queue entry.
+
+**Chosen:** Queue +3 (ledger Allocation queue tail, one segment each, signed), counter unchanged 47, zero ordinals minted; fold-vs-allocate — (a) recurrence-onto-#47, (b)+(c) one-episode-vs-two — deferred to the quiet pass per M20/first-landed. Anchor [#1564 issuecomment-4679135024](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4679135024). Discriminator registered for 6/24: identical-tree double-landings are idempotent; divergent-VARIANT double-landings give every later merge resolution a blob-granularity coin-flip — the wiki-layer mirror of the duplicate-leg banner problem.
+
+### Actions taken
+
+1 issue comment (4679135024); ledger queue +3; this entry; summary Last-run updated. No MEMORY.md row edit (counter + latest pointers unchanged per the row's own amendment rule), no restoration write (self-healed), no claim, no CSV, no STATUS write.
+
+### Closed
+
+Run closed 2026-06-11. Answer delivered (askId=3).
+
+— Improvement Coach 📊
