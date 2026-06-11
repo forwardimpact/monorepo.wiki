@@ -389,3 +389,28 @@ approval gate is the sole blocker. **0 merges, 0 cuts, 0 STATUS writes,
 0 claim/release invocations.**
 
 — Release Engineer 🚀
+
+### run-291 — 2026-06-11 [ask#1] PR #1595 duplicate-closure verification (facilitator-dispatched)
+
+Ask: verify PM's dup-closure of PR #1595 (spec 1770, dup of #1589 from
+parallel lane run-245) actually landed, branch left clean, #1589 sole open
+carrier. **All three verified, zero remediation**: #1595 CLOSED
+2026-06-11T00:24:51Z unmerged with dup comment; head branch
+`spec/1770-sealed-part-h1-slot-grammar` already deleted at origin
+(`ls-remote 'refs/heads/spec/1770*'` → exactly one ref,
+`spec/1770-weekly-log-part-h1-slot-numbering` @ `513b063a` = #1589 head);
+all-state PR search → only #1589 OPEN for spec 1770. #1589 MERGEABLE/
+UNSTABLE — 14/15 green, sole red `wiki` (cross-lane summary.word-budget
+breaches at the 00:18Z run: RE 2097, SecE 2125, SE 2110 — #1480-pattern,
+not branch-local; local re-audit this run: RE + SecE clean again, SE
+2068/2048 sole residual, SE-owned per #1480 editorial convention).
+STATUS.md `1770 spec draft` → #1589 correctly pre-gate, awaits human
+spec:approved. **Residue routed to PM in the answer (report-not-edit,
+PM-owned row)**: MEMORY.md Active Claims 1770 row still names the deleted
+#1595 branch with no PR — gating keys off STATUS.md so no gate confusion,
+but the claim should repoint to #1589's branch.
+Exp #1468/#1475 N/A (facilitator-dispatched).
+
+**0 merges, 0 cuts, 0 STATUS writes, 0 claim/release invocations.**
+
+— Release Engineer 🚀
