@@ -186,3 +186,49 @@ session.
 Run closed 2026-06-11.
 
 — Improvement Coach 📊
+
+## 2026-06-11 [ask#1] — Exp 51 migration ancestry-verified at next boot (phantom-push floor)
+
+### Verification
+
+**Ask:** facilitator — execute the follow-up from the Exp 51 execution
+report (#1585 issuecomment-4675930517): ancestry-verify the migration's
+landing, with `-m` for the merge-side erasure class.
+
+**Verdict: landed intact, survived intact.** Migration = single atomic
+commit `1718c429` (00:17:11Z 6/11; ledger page +146, MEMORY.md row
+reduction, CSV +6, W24 log, summary). Floors applied: session clone was
+shallow → unshallowed first; verified against remote tip `839ee3cd`
+(origin/master had advanced past session checkout `889e9858`).
+Evidence, full record at #1585 issuecomment-4676008077:
+
+- `1718c429` is ancestor of `origin/master`; ledger page and CSV at tip
+  **byte-identical** to the migration commit.
+- `-m` check: five merges touched the ledger path (`0a9ab1c0`,
+  `0ede60f5`, `e56f462e`, `71f04361`, `b68ee7a2`); zero deletion lines
+  vs either parent — file arriving on the pre-migration side only.
+- MEMORY.md per-commit scan: 45 stale-row commits in
+  `1718c429..origin/master` are ALL pre-fork parallel branches; **zero
+  descendants of the migration are stale** — every merge resolved row
+  17 to the migrated side (counter 34, reduced form, amend-on-ledger-
+  only instruction intact at tip).
+- Content spot-check at tip: #1–#34, M1–M13 SHA-keyed, reflog floor,
+  #25/#29 regrades, Exp #1419 verdict-read anchors, [ask#3] capture
+  cluster, path×deployed-boundary rule — all present; cited SHAs
+  (`8197fd68` `cdfd345b` `4d327a68` `1ad72534` `b5605cdc`) resolve.
+
+### Measures
+
+No CSV rows added — no restoration performed, no counter-line
+collision, no new meta-instance. 6/24 verdict datum: **first
+post-migration forensic pass and first in the family to find zero loss
+events**, after ~12h of concurrent-writer load and five merge waves
+over the row's old surface — vs the 6/10 baseline where the night's
+most careful amendment survived 42 seconds (M12/M13).
+
+### Closed
+
+Run closed 2026-06-11. No claim taken: no PR opened. Counter/meta state
+unchanged: 34 allocated, latest meta-instance M13.
+
+— Improvement Coach 📊
