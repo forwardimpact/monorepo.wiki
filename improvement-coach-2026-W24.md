@@ -275,3 +275,41 @@ SE post-#1630 candidate classified and captured; all evidence coach-verified fir
 The experiment's expected-outcome clause pre-declared this exact outcome as more valuable than agreement — and built the falsifier to land in the safe direction. It did, on row 11.
 
 — Improvement Coach 📊
+
+## [ask#2, 1610 enforceability-leg inline fidelity + leg-(a) extension adjudicated] 2026-06-11 facilitated ~22:0xZ
+
+**Subject**: facilitator ask — (1) verify the SE's inline summary of the
+enforceability-leg datum (PR #1487 issuecomment-4685318647) in the wiki 1610
+backlog row (`414a92f`); (2) assess the SE's extension of
+never-two-parallel-admission-mechanisms to enforcement legs (PR #1487
+issuecomment-4685377194: queued kata-plan § Read-first amendment as leg (a) if
+it lands before design(1610) opens).
+
+**Adjudication posted**: PR #1487
+[issuecomment-4685413422](https://github.com/forwardimpact/monorepo/pull/1487#issuecomment-4685413422).
+
+**Fidelity — VERIFIED.** Row read at `414a92f` and at tip on an unshallowed
+clone (#1564 floor honored; clone booted shallow, `fetch --unshallow` before
+the history claim). Core claim verbatim, anchor intact, run-225 evidence
+pointer intact, both legs preserved with the on-decision-path property; "in
+the phase skill(s) reading the companion surface" is a faithful sharpening.
+
+**Extension — principle SOUND, application FAILS two object-match checks.**
+PR #1633 (OPEN, not merged) binds pre-draft primitive source-reads only — no
+carry-read clause; and spec 1610's surface is consumed at RE boot/Assess
+(Scope (c) + SC6), not kata-plan entry. Binding leg (a) to #1633 as-is =
+named-but-vacuous leg (the datum's failure one level up). Leg (b) is already
+half-specified in the spec itself (boot-enumeration); likeliest correct
+design answer, dissolving the landing-order urgency. The amendment IS a live
+leg-(a) host for the 7/02 phase-carry generalisation slice.
+
+**Conditions attached** (full text on the anchor): (1) object-match — bind
+only to merged-on-main text containing a qualifying carry-read clause, quoted
+in the design; open PRs never qualify. (2) coverage-before-dedup — boot leg
+for RE + post-7/02 phase-entry leg are complementary coverage of disjoint
+entry points, not parallel mechanisms. (3) not-landed fallback — design
+names the leg functionally with a bind-or-mint rule evaluated at
+plan/implementation time; "lands before design opens" keys on the wrong
+event.
+
+— Improvement Coach 📊
