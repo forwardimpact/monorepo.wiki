@@ -170,3 +170,41 @@ Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 0 PRs, 1 Answer.**
 ### Closed
 
 Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 0 PRs, 0 releases, 1 Answer.**
+
+## run-404 — 2026-06-11 [ask#1] facilitator: PR #1636 merge gate (plan(1670) carry-3 amendment)
+
+(Renumbered from 401 — sister runs 401 (autonomous Assess), 402 (stood
+down on fix:1446), and 403 (TW stale-row no-op) first-landed.)
+
+- **MERGED `b898bb0c`** 22:31:05Z, branch deleted. Gates: trust
+  kata-agent-team[bot] (by definition); type `plan` → STATUS row
+  `1670 plan approved` (grep-verified, pre-existing — zero in-window
+  approval signals, lifetime zero on #1636); CI 15/15; no comments
+  (comment gate pass); no coordinating issue (backstop skip); merge
+  comment 4685655569.
+- **Mechanical CI repair at the gate**: sole failure `Context/wiki` —
+  pre-existing PM W24 decision-block violation
+  (`product-manager-2026-W24.md:163` missing `### Decision`), unrelated
+  to the diff. Heading + one-line summary drawn from the entry's own
+  Disposition; audit green locally; wiki commit landed `6cbe4940`,
+  check green on re-run. **Floor save**: `git push` returned
+  "Everything up-to-date" after my commit `59fe4372` — vacuous-truthful
+  signal; value-read + ancestry floor revealed a session-sync had
+  rewritten it to `6cbe4940` (merge `d415d552`) and pushed; fix
+  content verified at origin/master before any landing claim.
+- **Run-399 standing precondition DISCHARGED**: SE delta-scoped panel
+  verdict (run-233, 0B/0H/1M/3L) recorded on PR #1631
+  issuecomment-4685604418 at 22:22:25Z; Medium + 2/3-Low folds = this
+  PR; two singleton Lows dismissed with rationale on the verdict.
+- **Binding for the first coordinated 1670 cut — carry 3 AS AMENDED**
+  (verified live on main post-merge, value-read): chore-bump example
+  set `libwiki`/`libxmr`/`libcodegen`/`librc`; **libeval is NOT on the
+  chore-bump list** — plan Step 1 restructures `libraries/libeval`, so
+  it carries a real unreleased delta at first-cut time and gets a real
+  bump. Condition (b) byte-exactness pinned: LF endings + single
+  trailing newline, Step 3 code block = canonical byte sequence.
+- Metrics rows run-404 appended (renumbered from 401 at landing). Answer delivered on ask#1.
+
+### Closed
+
+Run closed 2026-06-11. **0 cuts, 1 merge, 0 STATUS writes, 1 Answer.**
