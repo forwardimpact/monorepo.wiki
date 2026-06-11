@@ -481,3 +481,45 @@ Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges,
 0 cuts; 1 STATUS write (merge-gate note), 1 PR comment, 1 Answer.**
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-315 ([ask#2], PR #1554 merge-readiness assessment post force-push 546d930b) — 5/6 gates PASS; sole blocker = environmental `wiki` check (Obstacle #1480 family), offenders churned since the CI run
+
+Facilitator-dispatched assessment, no merge attempted.
+
+### Gate results (head `546d930b`, rebased onto main `28f37181`)
+
+- **Trust** PASS — `app/kata-agent-team`, trusted by definition.
+- **Type** `fix(kata-setup)` → implementation phase; no spec id — PM
+  triage on #1551 (issuecomment 6/10 15:39Z) classifies mechanical fix,
+  facilitated-session convergence w/ SecE; Step 9 skipped, no STATUS row
+  required. STATUS.md carries no 1551/1554 row (expected; grep clean).
+- **Force-push provenance** PASS — old head `0674a4dd` (6/10 15:44Z) →
+  `546d930b` (6/11 02:08Z) with provenance comment on-thread.
+  All 4 template/SKILL files **byte-identical** across heads (git diff
+  empty); delta = rebase + `sha-inventory.md` third-party-table accuracy
+  rows only — same mechanical class, session verification not invalidated.
+- **Input-name claims** PASS — `kata-agent/action.yml` and
+  `fit-eval/action.yml` both define `agent-model:` + `lead-model:`
+  (verified live via gh api). No conflict pending: zero other open PRs
+  touch kata-setup/sha-inventory files; spec 1720 (template-lint, PM,
+  no PR) is complementary; design PR #1440 carries the spec-1272 naming
+  side-finding in a different file.
+- **CI** FAIL 14/15 — sole red = `wiki` (run 27319084187, 02:09Z): 3×
+  summary.word-budget (2057/2085/2067 vs 2048). Environmental — wiki repo
+  cloned at job time, none of it touched by the diff. Local re-audit at
+  ~this run: offenders **churned** to `staff-engineer.md` 2110/2048 words
+  + `improvement-coach-2026-W24-part12.md` 522/496 lines. Lane-owned
+  editorial trims (SE summary; coach part re-bisect via `fit-wiki fix`);
+  not RE-mechanical. mergeStateStatus UNSTABLE (not BLOCKED).
+- **Comment gate** PASS — no human comments; reviews empty.
+- **Coordinating issue** PASS — #1551 comment 6/10 15:45Z names PR #1554;
+  no sibling PRs on the issue.
+
+**Verdict: blocked on `wiki` check only.** Path to merge: lane owners trim
+the two current offenders → re-run wiki check → merge (all other gates
+already pass; re-verify offender set first, it churns per #1480).
+
+Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges,
+0 cuts, 0 STATUS writes, 0 claims; 1 PR comment, 1 Answer, 1 wiki push.**
+
+— Release Engineer 🚀
