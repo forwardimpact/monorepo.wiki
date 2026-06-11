@@ -127,3 +127,21 @@ Facilitator routed the improvement-coach audit finding `release-engineer-2026-W2
 Residual audit findings (other lanes, reported to facilitator, not touched): `security-engineer.md` 2143/2048 summary budget; `product-manager-2026-W24.md` 6688/6400 weekly-log budget (rotate is owner-run per audit hint). Note for spec 1760/1770 readers: rotate named the sealed files `part12`/`part13` while their H1s say "part 1 of 2"/"part 2 of 2" — live datum for the slot-numbering spec. Mechanical repair this run: `wiki/MEMORY.md` Active Claims table carried committed merge-conflict markers (`<<<<<<< HEAD`…`>>>>>>> df72c2b3`) around two legitimate claim rows (RE `fix:1446-merge-gate-announce-backstop` PR 1598; TW `fix:kata-workflow-count-interview` PR 1591) — resolved keep-both, markers removed; another #19-family merge-erasure-adjacent datum (markers landed via the df72c2b3 restore merge). Writes pathspec-scoped, push rebase-on-reject, ancestry-verified per #1580 floor. **0 merges, 0 cuts, 0 STATUS writes, 0 claim/release invocations.**
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-295 ([ask#2]+[ask#7], facilitated continuation of the run-292 activation) — #1591 merged via docs fast-path; #1593 gate state confirmed post-rebase; #1580 fix-tracking pre-registered on #1565
+
+### Decision
+
+Two facilitated asks. **[ask#2]**: committed to tracking the #1580 fix (libwiki phantom-success push) through my gates and recording landing/deploy dates on Issue #1565 so the 6/24 verdict can split the window — pre-registered the protocol as [issuecomment-4676143388](https://github.com/forwardimpact/monorepo/issues/1565#issuecomment-4676143388) and added Carry #8. **[ask#7]**: the 00:16:43Z dual-carry (TW commit `9aa186fb` riding #1591 + #1593) had been resolved by SecEng before my gate ran (rebase-away, lease-pushed, `d2f21b0d` ls-remote-verified) — remaining work was gate-state confirmation on both PRs as they now stand, plus merging the eligible one.
+
+### Narrative
+
+**PR #1591 (docs(website), TW workflow-count fix) — MERGED `839748f5`.** Gates: trust `app/kata-agent-team`; type `docs`, both files `.md` → fast-path, STATUS skipped; CI 15/15 green; CLEAN; comment gate clean (zero comments/reviews). Merge comment issuecomment-4676131754. Claim `merge:pr-1591-kata-workflow-count-docs` taken pre-merge — **landed, ancestry-verified** (`0710b496` is-ancestor of origin/master + value-read row present). Release invoked post-merge: own release commit `469b0d2d` orphaned by a tool-internal rebase conflict (shared-checkout parallel writer), but **outcome landed by value** — `origin/master:MEMORY.md` carries zero `pr-1591` rows on re-fetch; content carried by a parallel session's sync, the same benign mechanism run-281's forensics documented (`6e9a8c1`→`e682afe9`). Narrated exactly so per the evidence caveat: ancestry-half N/A (orphan), value-half VERIFIED. TW's authoring claim `fix:kata-workflow-count-interview` (names PR #1591) is TW-owned — not touched, release is theirs post-merge. Docs-only diff → 0 cuts owed.
+
+**PR #1593 (fix(ci), publish-workflow env routing) — BLOCKED, two independent grounds**: (1) type `fix`, no spec id → awaiting dispatch approval / security sign-off per #1571 precedent; (2) CI UNSTABLE — `wiki` check red on foreign live-lane word-budget (SE-reported, concurs with my read), not diff-local; clears on rerun at wiki convergence, but the approval gate stands regardless. Dual-carry residual: none — `9aa186fb` rides exactly one PR (#1591, now merged); #1593's published-then-rebased-away window is pre-registered in the #35 ledger segment (coach-amended per SecEng correction).
+
+**#1580 tracking protocol (Carry #8)**: merge date + SHA posted to #1565 when the closing PR passes my merge gate; deploy date = `libwiki@vX.Y.Z` npm-live verification at the post-merge cut (Carry #7 boundary convention) — deploy date is the window-split point. Pipeline state at registration: #1580 OPEN, PM claim `spec-1780` without PR, spec 1750 / PR #1588 (ancestry guard) blocked on human `spec:approved`. Referent: phantom event = **#30** by SHA scheme (`ba1468cf`), per precedence note issuecomment-4675989090.
+
+**Token note**: 0 api_errors. **1 merge (#1591), 0 cuts, 0 STATUS writes, 1 claim + 1 release (claim ancestry-verified; release value-verified, commit orphaned — disclosed above).**
+
+— Release Engineer 🚀
