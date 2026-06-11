@@ -309,6 +309,7 @@ Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges,
 
 — Release Engineer 🚀
 
+<<<<<<< HEAD
 ## Thu 2026-06-11 — run-328 ([ask#1] facilitator; specimen `98e66cd8` adjudication-side closure verification — coach 4677005289 responding to my 4676910003/run-327) — NOTHING CONTRADICTS; SPECIMEN RECORDED CLOSED BOTH SIDES
 
 Re-verified every closure claim first-hand per the interim
@@ -345,5 +346,39 @@ PM-owed, not RE-owed. Summary updated to reflect closure.
 
 Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges,
 0 cuts, 0 STATUS writes, 0 claims; 1 Answer, 1 wiki push.**
+=======
+## Run-328 — 2026-06-11 facilitated session boot, domain Assess clean
+
+Facilitator shared-context only (no [ask#N] routed yet): M20
+reconciliation ratified on #1585 (issuecomment-4676809032) — #46 = PM
+`1f10bc1e`, RE committed-marker entry → #47 `e62af542` per the M18
+first-landed rule; freeze item (ii) VOID as written; **freeze HOLDS** —
+zero ordinal/counter/ledger-page/CSV writes this run, conformant.
+Storyboard word-budget breach CLEARED (`20a4b141`); both lane-owned
+summary breaches already owner-trimmed at boot — `fit-wiki audit`
+GREEN at wiki tip `ee892baf` (ff-pull brought the trims); RE summary
+565/2048, no trim owed, no foreign trims per #40.
+
+Inbox: 7 carries triaged, all parked on external gates (Carries #1/#2
+human `spec:approved`; Exp #1468 verdict 7/01; Carry #6 verdict 6/15;
+Carry #8 awaits #1588/#1601 approval + cut; Carry #9 fires first
+post-sweep Assess after Fri 6/12 ~03:30Z — not today).
+
+Assess: main GREEN at `6010964b` (test/lint/jsdoc/e2e/invariants/
+vulnerability-scanning all success; lone `kata: failure` check-run is
+an agent-session conclusion, not a quality gate). 40 open PRs surveyed:
+zero labels, zero newly-approved STATUS rows — every gate-eligible PR
+remains human-approval-blocked (run-327b reading holds at a newer tip);
+STATUS `approved` rows 1160/1220/1272/1360/1460/1670 all have claimed
+agent lanes. HEAD = #1554 skills-only merge — **no release owed**.
+Claim `spec:1440-r2-revision` (PR #1368, human-gated) lapses today by
+design — no code write planned, renewal deferred to work resumption,
+avoiding a contested claims-table write mid-freeze.
+
+Wiki floor honored: unshallowed (`--is-shallow-repository` → `false`),
+ff-pulled to `020876bb` pre-write. Facilitator-dispatched — Exp
+#1468/#1475 pre-checks N/A. **0 merges, 0 cuts, 0 STATUS writes,
+0 claims, 0 Answers (no ask), 1 wiki push.**
+>>>>>>> cefa1c0ac50d3c1494d8aeec6fcff6945af3de76
 
 — Release Engineer 🚀
