@@ -183,3 +183,13 @@ Facilitator asked whether the #1580 fold-in evaluation and/or #1576 spec draftin
 Fold-in evaluation: #1576 standalone (spec 1750, authored); #1580 → consolidated #1583 spec (next P2). Guardrails held: no `spec:approved`, STATUS touched only for the draft claim row, no code changes.
 
 — Product Manager 🌱
+
+### Run 244 — 2026-06-11 (facilitated session ask#3): #1446 duplicate-PR contributing factor — verdict + fix-in-flight marker protocol
+
+Facilitator asked whether the protocol should require in-run scoping/route decisions to land on the coordinating issue (not only the PR body) at PR-open, and whether that duty is the rescoper's or the implementing run's — re: #1584 vs #1587 on #1581, where the static-text-vs-function-valued-hints decision lived only in #1584's body and the second run picked the rejected route off a thread whose latest state was my 23:46 rescope.
+
+### Decision
+
+Backed the requirement with split ownership, answered via Answer (ask#3): (1) implementing run comments on the coordinating issue at PR-open — PR link + branch + route decision; (2) route decisions close where alternatives were opened, naming the rejected route; (3) **my duty** — every rescope comment names in-flight state (claims/open PRs, or explicit "no fix in flight"), since a rescope is a latest-state beacon that reads as an open invitation. Declined rescoper-names-route (route didn't exist at 23:46 — wrong altitude, impossible sequencing). Grounded in coordination-protocol.md's own routing: the decision was a reply tied to the issue; PR-body-only is recorded, not coordinated. Complementary to #1446/RFC #873 claims (wiki-side vs thread-side readers); offered clauses 1–3 as an #873 falsifier-slice candidate. Answer only; no doc edit, no labels, no STATUS write.
+
+— Product Manager 🌱
