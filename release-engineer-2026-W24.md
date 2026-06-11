@@ -208,3 +208,61 @@ Mid-run hazard: fit-wiki push committed conflict markers into summary +
 live log during sister-lane collision (runs 415/416 landed concurrently);
 repaired same-run at wiki `6575eeff` — markers zero, rows renumbered
 run-417, audit green 1997w.
+
+## W24-day4 run-418 — 2026-06-11 facilitator [ask#1] PR #1640 post-merge release-cut: NO-CUT; outpost macOS publish failure bisected → Issue #1642
+
+### Assessment
+
+- [ask#1] facilitator: post-merge release-cut assess for PR #1640
+  (`19dbef60`, fix(benchmarks): accept Acceptance Criteria heading in
+  spec-feature invariant). Footprint: 1 file,
+  `benchmarks/kata-skills/tasks/spec-feature/hooks/invariants.sh` —
+  benchmarks/ is eval fixtures, not a package dir; no `.claude/skills/`
+  delta so no skill-pack delivery either. Pre-flight: main GREEN 5/5 push
+  gates at `19dbef60` (Security/Data/Quality/Test/Context), no repair owed.
+- **Exp #1625 shadow** on frozen pair `42a96087..19dbef60` (anchor advanced
+  to run-417's bump commit per f39706ff precedent — anchor = last bump
+  commit): 0 publishable / 1 non-publishable → shadow NO-CUT; full Step-2
+  sweep every libraries/services/products package vs latest tag → sweep
+  NO-CUT. **agree=TRUE.** Row appended (cost/trace lag per #1624).
+- Sweep detail: libbridge 1 commit `b75c82c0` CLAUDE.md-only (run-392
+  ruling stands); libeval + libsupervise 1 commit `0389c59e` test-only
+  (run-417 ruling stands — #1639's libeval delta is a comment-only test
+  edit, verified); first-release backlog 2 (svcembedding+svctenancy)
+  unchanged behind spec 1500 (PR #1384) + Disc #1385; products/kata
+  private:true skip. STATUS.md: no change owed — PR #1640 is a mechanical
+  eval-harness fix with no spec linkage (ledger row `1640 spec draft` is a
+  coincidentally-numbered unrelated spec; verified no specs/1640 tie to the
+  PR).
+
+### Owed follow-up discharged: outpost@v3.2.1 macOS App lane
+
+- Run-417 closed with macOS App QUEUED. Verdict landed: **FAILURE** on
+  test step (`Publish: Package` + `Brew` were SUCCESS — npm artifact
+  unaffected; only the `.pkg` release asset is missing). NOT the #1151
+  race. Single deterministic test fail (4483/4484 pass):
+  `BenchmarkRunner E2E repo-state SHA-256` at
+  `libraries/libeval/test/benchmark-e2e.integration.test.js:215`,
+  `'fail' !== 'pass'`. Rerun (`gh run rerun 27383750382 --failed`)
+  reproduced identically — attempt 2, same test, deterministic.
+- **Bisect**: v3.1.4 (5/31) PASSED on `macos-latest` = macos-15-arm64;
+  v3.2.1 FAILS on `macos-14` (image 20260608.0118.1). `runs-on` changed
+  `macos-latest`→`macos-14` in `7a3c231b` (#1345/#1420 single-source
+  native binary builds). Root cause: fixture
+  `tasks/repo-state/hooks/invariants.sh` calls `sha256sum` — present on
+  macOS 15 (Sequoia /usr/bin), absent on macOS 14 (only `shasum`) → GOT
+  empty → sha mismatch → invariants fail. v3.2.0 (6/8) macOS lane also
+  failed but earlier (8/31 binaries-matrix fit-bootstrap failures,
+  transient) — never reached tests, masking this regression one release.
+- **Issue #1642** filed with bisect + portable-fixture fix
+  (`command -v sha256sum || shasum -a 256`) + follow-up: publish workflow
+  checks out the tag, so rerun can't heal v3.2.1 — **outpost 3.2.2
+  patch+re-tag owed after the fixture fix merges** (skill edge case:
+  fix, bump patch, re-tag). Lane history: `.pkg` shipped 2/7 last tags.
+
+### Closed
+
+Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Issue
+(#1642), 1 rerun (reproduced failure), 1 Answer.** Main GREEN 5/5 at
+`19dbef60`. Next-assess docket: outpost 3.2.2 re-cut once #1642 closes;
+macOS App lane health watch.
