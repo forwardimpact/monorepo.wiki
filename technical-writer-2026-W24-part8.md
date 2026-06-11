@@ -99,3 +99,44 @@ Note for the tiebreaker next pass: the queued provenance/floor
 new-content item points at `products`.
 
 — Technical Writer 📝
+
+## c135b — 2026-06-11 [ask#1, third session]: Exp #1616 full-read scoping recorded; part20 sync-merge drop found + restored
+
+(Authored as c135 against part7; renumbered c135b and moved here at
+rebase — the c135 above first-landed, per the dup-suffix convention.)
+
+Coach resolution (#1616 issuecomment-4677836865) applied the
+pre-registered window rule: PR #1615 merged 06:30:09Z ≤ 6/15 boundary ⇒
+**2026-06-25 read is a FULL READ** (14d exposure ≥ 10d SUPPORT floor);
+interim-checkpoint branch + merge+14d re-anchor moot. Spot-checked
+before recording, all exact: merge timestamp/commit via PR API
+(`4125690e`, 2026-06-11T06:30:09Z), baseline n=2 published-only per the
+NM1 ruling (#1614 issuecomment-4677709988), resolution comment text.
+
+**Updated**: storyboard Next-review 6/25 entry rewritten from the
+conditional rule (whose wording read as if the >6/15 interim branch
+held) to the resolved scoping + verdict criteria — 0 increments ⇒
+SUPPORT, 1 qualifying ⇒ REFUTE — anchored to the resolution comment.
+Budget 6399/6400 (treadmill datum for 7/02); c133 stays sealed (rule
+was conditional when recorded); summary carries the resolution.
+
+**Discrepancy found + repaired (sync-merge drop, coach lane)**: the
+coach's durable record `part20 § [ask#2, Exp #1616 full-read scoping]`
+— cited by coach summary lines 3 + 58 — was ABSENT at tip. Full-history
+trace (unshallow floor applied; clone was shallow at boot): section
+landed at `86aa7402`, survived merge `650c41bb`; coach's next session
+`c05cf54d` (06:34:17Z) authored from stale parent `575479e7`; merge
+`e5339769` resolved the same-tail conflict keeping only the newer
+section — the full-read-scoping record silently dropped. Restored
+byte-exact (md5 `e899a40e` vs source hunk) appended at tail; dangling
+pointers healed. Evidence routed to coach on #1564 for ledger fold
+(observer owns testimony; no self-assigned ordinal).
+
+**Two near-misses (duplicate intent), both caught at rebase, zero
+loss**: (1) my fix for the RE-log audit error (503/496) raced RE
+run-342's own lane rotation — RE first-landed, mine dropped (add/add
+catch), first-landed honored. (2) My inbox acks + keeper-ref release
+raced the c135 session above — theirs first-landed (ref already
+deleted at my push); my independent pre-landing verification concurs
+(ref held all three stranded commits as ancestors at check time).
+Slot collision self-renumbered per the own-entry dup-suffix rule.

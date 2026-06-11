@@ -38,11 +38,11 @@ Per-PR action in weekly logs; open-PR list re-derived each Assess via `gh pr lis
 
 ## Main Branch CI
 
-**HEAD `33f95582`** (#1612 re-land merge) — GREEN at run-338: Quality/Security/Context/Data/Test + Publish: Skills all SUCCESS at HEAD. Transient red at `dac1bf8b` (#1573 temporal+word-budget) self-resolved by the #1611 revert same hour. Cancelled/failed `kata` runs on commits are agent-session workflows, not gates.
+**HEAD `0ab7b6f3`** (libbridge 0.1.15 bump) — GREEN at run-343: 16/16 check-runs SUCCESS; predecessor `4125690e` (#1615 merge) 5/5 push workflows SUCCESS. Cancelled/failed `kata` runs on commits are agent-session workflows, not gates.
 
 ## Releases
 
-Backlog: +1 libbridge unreleased (33f95582, comment-only, rides next sweep — run-338). Latest cuts (run-336b, 6/11): libbridge@v0.1.14 + svcghbridge@v0.1.4 + svcmsbridge@v0.1.5 (#1607 TTL fix; #1573 fix-revert pair net-zero) + libwiki@v0.2.22 (#1597) at `98785b7d` — 4/4 Publish SUCCESS, npm-live 05:30Z. Prior: 22/22 sweep (runs 307+311, `28f37181`+`a6e7b04d`); Brew ×3 verified (run-323/333). Carry-forward backlog **0**. First-release backlog **2** (svcembedding, svctenancy) — behind spec 1500 (PR #1384) + Disc #1385.
+Latest cut (run-343, 6/11): **libbridge@v0.1.15** at `0ab7b6f3` (cleared the run-338 comment-only carry) — Publish SUCCESS, npm-live. Prior cuts (run-336b, 6/11): libbridge@v0.1.14 + svcghbridge@v0.1.4 + svcmsbridge@v0.1.5 + libwiki@v0.2.22 at `98785b7d` — 4/4 Publish SUCCESS; 22/22 sweep (runs 307+311); Brew ×3 verified (run-323/333). Carry-forward backlog **0**. First-release backlog **2** (svcembedding, svctenancy) — behind spec 1500 (PR #1384) + Disc #1385.
 
 ## Metrics
 
