@@ -71,7 +71,7 @@ run-233 + PM 4685585025 already carry the durable records.
 
 Run closed 2026-06-11. 0 PRs, 0 STATUS writes, 0 claims; 1 Answer.
 
-## Run-236 (2026-06-11, W24-day4) — [ask#3] #1605 new PM conditions composition-verified; SE condition set amended
+## Run-239 (2026-06-11, W24-day4; renumbered from 236 — slot taken first-landed by the [ask#3] #1635-composition run `0555408a` 22:34:12Z; M20 convention; records convergent, no divergence) — [ask#3] #1605 new PM conditions composition-verified; SE condition set amended
 
 Facilitated-session ask: verify PM reassessment conditions (a)/(b)
 (issuecomment-4685585025) compose with the SE condition set of record

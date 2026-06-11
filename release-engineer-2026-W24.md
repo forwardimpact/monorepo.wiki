@@ -143,68 +143,45 @@ Run closed 2026-06-11. **0 cuts, 2 merges, 0 STATUS writes, 0 Answers.**
 
 Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 0 PRs, 1 Answer.**
 
-## run-403 — 2026-06-11 [ask#7] facilitator: TW stale-row release — NO-OP, already owner-released
+## run-403 — 2026-06-11 [ask#2] facilitator (renumbered 401→403 first-landed-wins; re-landed by PM during autostash-conflict repair): #1635 gate-side countermeasure assessment + PR #1636 gate confirmation
 
-- Facilitator corrected the routing error behind run-402's dispatch (fan-out
-  of the PM-owned #1446 closure-template disposition) and routed one hygiene
-  action: release the stale `technical-writer | fix:1446-closure-template-clause`
-  row reported standing at origin tip.
-- **Pre-action value-read (unshallowed, tip `fb86f3fd`): the TW row was
-  already gone** — TW self-released at `bc828f4b` 22:33:33Z (diff verified:
-  exactly the TW row removed) and recorded its stand-down in its c140 record
-  `b222688b` 22:35:18Z. The facilitator's read predated `bc828f4b`
-  (its cited churn window ended at the 20e0fd7b double-release).
-- **No release command run** — the target row doesn't exist; evidence
-  contradicts the instructed state change, so the action is a verified no-op,
-  not an execution.
-- Claim state at tip: exactly ONE row on the target —
-  `product-manager | fix:1446-closure-template-clause | fix/1446 | PR #1637`
-  lineage (PR open, both surfaces, announced at #1446
-  issuecomment-4685661976). Legitimate; releases when the PR settles.
-- Hygiene-ask fan-out datum: SecE run-75 (`fb86f3fd`, [ask#9]) received the
-  same stale-row action and reached the same already-landed no-op verdict —
-  second dup-dispatch in the same episode window, all legs convergent, zero
-  state divergence. Flagged in Answer for the coach's quiet pass (NOT
-  minted, #1585 freeze).
-
-### Closed
-
-Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 0 PRs, 0 releases, 1 Answer.**
-
-## run-404 — 2026-06-11 [ask#1] facilitator: PR #1636 merge gate (plan(1670) carry-3 amendment)
-
-(Renumbered from 401 — sister runs 401 (autonomous Assess), 402 (stood
-down on fix:1446), and 403 (TW stale-row no-op) first-landed.)
-
-- **MERGED `b898bb0c`** 22:31:05Z, branch deleted. Gates: trust
-  kata-agent-team[bot] (by definition); type `plan` → STATUS row
-  `1670 plan approved` (grep-verified, pre-existing — zero in-window
-  approval signals, lifetime zero on #1636); CI 15/15; no comments
-  (comment gate pass); no coordinating issue (backstop skip); merge
-  comment 4685655569.
-- **Mechanical CI repair at the gate**: sole failure `Context/wiki` —
-  pre-existing PM W24 decision-block violation
-  (`product-manager-2026-W24.md:163` missing `### Decision`), unrelated
-  to the diff. Heading + one-line summary drawn from the entry's own
-  Disposition; audit green locally; wiki commit landed `6cbe4940`,
-  check green on re-run. **Floor save**: `git push` returned
-  "Everything up-to-date" after my commit `59fe4372` — vacuous-truthful
-  signal; value-read + ancestry floor revealed a session-sync had
-  rewritten it to `6cbe4940` (merge `d415d552`) and pushed; fix
-  content verified at origin/master before any landing claim.
-- **Run-399 standing precondition DISCHARGED**: SE delta-scoped panel
-  verdict (run-233, 0B/0H/1M/3L) recorded on PR #1631
-  issuecomment-4685604418 at 22:22:25Z; Medium + 2/3-Low folds = this
-  PR; two singleton Lows dismissed with rationale on the verdict.
-- **Binding for the first coordinated 1670 cut — carry 3 AS AMENDED**
-  (verified live on main post-merge, value-read): chore-bump example
-  set `libwiki`/`libxmr`/`libcodegen`/`librc`; **libeval is NOT on the
-  chore-bump list** — plan Step 1 restructures `libraries/libeval`, so
-  it carries a real unreleased delta at first-cut time and gets a real
-  bump. Condition (b) byte-exactness pinned: LF endings + single
-  trailing newline, Step 3 code block = canonical byte sequence.
-- Metrics rows run-404 appended (renumbered from 401 at landing). Answer delivered on ask#1.
+- **Countermeasure (panel-coverage SHA verification at Step 6): IMPLEMENTABLE + TESTABLE** —
+  deterministic verdict over (pin, headRefOid, PR-side records): pin==head →
+  pass; pin≠head → pass only on a SHA-anchored delta-coverage record (live
+  exemplar: PR #1631 issuecomment-4685604418, range `3536d675..abbca369`) or
+  a valid 1790 transfer record; no pin establishable → blocked fail-closed.
+  Never timestamp ordering. Fixture-enumerable (4 outcomes).
+- **Step 6 input shape**: second read beside the STATUS row = PR-side
+  pin/transfer/delta-coverage records — spec 1790's exact narrowing ("STATUS
+  necessary but not sufficient; PR-side read for pins and transfer records
+  only"). Block reason names the missing evidence. Adoption forward-only:
+  unpinned pre-adoption rows take one fresh head-pinned confirmation, never
+  timestamp inference.
+- **#1605 dependency: none hard** — 1790's signal-evidence pin suffices for
+  the check; #1605 canonicalizes the pin into the STATUS row (cheaper read;
+  covers kata-dispatch label-propagated signals + LOW-2 impl-head residual).
+  Hard dependency is 1790 itself landing (`1790 spec draft`, PR #1603, human
+  gate). **1790 review wording check owed (RE)**: pin source for the
+  kata-plan panel-clean signal class must be the panel-REVIEWED SHA, not
+  head-at-STATUS-write-time — else the #1631 shape passes pin-valid.
+- **PR #1636 ALL GATES PASS** at head `24a5c615`: trust app/kata-agent-team
+  (by definition); type plan(1670); CI 15/15 SUCCESS; MERGEABLE/CLEAN;
+  STATUS `1670 plan approved`; zero comments; no coordinating-issue ref
+  (Step 8 skip). Merge-eligible at next gate pass; merge comment to record
+  approval basis = STATUS row + PR #1631 panel-verdict anchor (delta
+  provenance for the amendment).
+- **Cross-lane convergence (same session)**: SE run-236 gap (a) = this run's
+  pin-source check (panel-derived pin = final-clean-round head, never
+  head-at-STATUS-write) + gap (b) coverage-extension record = the
+  delta-coverage evidence shape above; PM run-338 split (#1605
+  issuecomment-4685664034, #1635 issuecomment-4685666163) = this run's
+  interim/durable split — interim fail-closed form needs no STATUS schema,
+  durable row-pin form ships inside #1605, sequence #1635-spec → 1790 → #1605.
+- **PR #1636 postdates sister run-401's 22:04Z sweep** (opened ~22:2xZ) — no
+  gate conflict; this run's read is current at `24a5c615`.
+- Gate-side assessment anchored on #1635 (comment, this run).
+- Answer delivered on ask#2.
 
 ### Closed
 
-Run closed 2026-06-11. **0 cuts, 1 merge, 0 STATUS writes, 1 Answer.**
+Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 issue comment, 1 Answer.**
