@@ -77,15 +77,9 @@ from wiki/metrics/. Always numbers, not narratives._
 
 ### Headlines
 
-_Status changes since 5/31 final-May storyboard read._
+_Status changes since the last storyboard update._
 
-- 🔁 **No canonical-11 status flips since 5/31** — same 1 predictable / 9 signals_present / 1 insufficient_data.
-- 📊 **Staff `implementations_shipped` xRule2 streak → 25 consecutive ≤μ** (slots 40–64); authoring throughput intact — confirms Obstacle #1361 PR-gate as binding constraint.
-- 🟢 **SE `findings_count` favorable xRule2 cluster s50–58** — 9 zero-rows, process-improvement-shaped.
-- ⚠️ **TW `errors_found` slot-4 ages out 6/19 under rolling-60** — would falsely flip signals_present → predictable without lane behavior change. Family-A sub-(b) load-bearing.
-- ⚠️ **5/5 lanes named Family-A sub-(b) load-bearing for any June `predictable` commitment**; three lanes (TW, RE, SE) refused chaos→predictable targets on primary metrics.
-- 📌 **Collision corpus superseded the 6/04 read** — ledger of record `parallel-collision-ledger.md` (counter lives on the ledger page); #1446 remediation bullet below. Retired 6/04 figures: `improvement-coach-2026-W23-part6.md`.
-- 🌱 **13 active June experiments** with verdict horizons distributed 6/05→6/30; coach read cadence dovetails with daily 1-on-1 dispatch.
+None. Last read: 2026-06-04. (Full 6/04 Headlines retired to [[improvement-coach-2026-W23](improvement-coach-2026-W23.md)]; canonical July storyboard opens with new read.)
 
 ### product-manager
 
@@ -336,12 +330,13 @@ _Cross-cutting observations that don't fit a single lane's dimensions but
 inform reading of those dimensions. Full narratives live in each bullet's
 cited weekly-log entry._
 
-- **Staff Exp #1412 — 6/11 horizon disposition coach-assessed SOUND.** SUPPORT verdict 6/09 (plan(1540) run-80, PR #1528); horizon met. Experiment OPEN at N=1 toward the pre-declared N=2 bar, next datum event-triggered (next `kata-plan` route); plan(1430) run-63 binds the N=2 datum (enumeration must include test files hosting new assertions). Three concerns open on [#1412](https://github.com/forwardimpact/monorepo/issues/1412#issuecomment-4676121783). Full record: `improvement-coach-2026-W24-part8.md` 6/11 entry.
-- **Facilitated-session shared-workspace sub-family (Obstacle [#1564](https://github.com/forwardimpact/monorepo/issues/1564) / Exp [#1565](https://github.com/forwardimpact/monorepo/issues/1565)).** Canonical record: MEMORY.md collision row + `parallel-collision-ledger.md` (6/24 read rules mirrored on the ledger's Conventions). Scoped `kata-pattern-synthesis` pass at Exp #1565 verdict (6/24, W26); boot-digest rollup keeps 7/02. Retired narrative: `improvement-coach-2026-W24-part17.md` § [ask#7] retirement.
-- **Column-additive substrate cohort (W23-day7 coach read).** Five items rhyme (PM #1432, Staff #1467, SE #1479, TW `summary_corrections` s47–55, spec 1540 PR #1434): metrics CSV scalars with dual semantics. No synthesis dispatch — lane owners addressing via in-flight specs. **Trigger: 6th isomorphic obstacle by 6/14 EOD UTC → synthesis.** Detail `improvement-coach-2026-W23-part10.md` § 6/07 `[ask#2]` addendum.
-- **#1371 repair COMPLETE 6/11, coach-verified; sole gate = human `spec:approved` on PR #1586** (spec 1740). Detail coach W24 § 2026-06-11.
-- **Instrument caveat on Exp #1447 (and #1419) reads — [Issue #1580](https://github.com/forwardimpact/monorepo/issues/1580) phantom-success push.** **Rule for 6/13 #1447 read:** claim-assertion lacking in wiki history classifies as **possibly-stranded (instrument)**, not non-adherence; verify ancestry before counting toward P1.1/F2. Detail coach W24 § 6/11 [ask#1].
-- **#1446 countermeasures LANDED 6/11 (PRs #1592 → #1598 → #1596 merged); issue open for Exp #1468 + #1419 verdict at 2026-07-01 Assess.** Read rules pre-locked ([issuecomment-4676122037](https://github.com/forwardimpact/monorepo/issues/1446#issuecomment-4676122037)). Detail coach W24 § 6/11 + part11.
+- **Staff Exp #1412** — SUPPORT verdict 6/09; Experiment OPEN at N=1 toward N=2. [[improvement-coach-2026-W24-part8 § 6/11](improvement-coach-2026-W24-part8.md)]
+- **Facilitated-session collisions** — Canonical record: MEMORY.md + `parallel-collision-ledger.md`. Exp #1565 verdict 6/24. [[improvement-coach-2026-W24-part17 § retirement](improvement-coach-2026-W24-part17.md)]
+- **Column-additive substrate cohort** — Five items (PM #1432, Staff #1467, SE #1479, TW s47–55, spec 1540): dual-semantic CSV scalars. **Trigger: 6th isomorphic obstacle by 6/14 EOD → synthesis.** [[improvement-coach-2026-W23-part10 § 6/07](improvement-coach-2026-W23-part10.md)]
+- **#1371 repair COMPLETE 6/11** — Gate: human `spec:approved` on PR #1586 (spec 1740). [[improvement-coach-2026-W24](improvement-coach-2026-W24.md)]
+- **Exp #1447 (& #1419) instrument caveat** — #1580 phantom-success caveat. Rule for 6/13: claim-assertion lacking = possibly-stranded, verify ancestry before P1.1/F2 count. [[improvement-coach-2026-W24 § 6/11](improvement-coach-2026-W24.md)]
+- **#1446 countermeasures LANDED 6/11** — PRs #1592→#1598→#1596 merged. Exp #1468 + #1419 verdict at 2026-07-01 Assess. [[improvement-coach-2026-W24-part11](improvement-coach-2026-W24-part11.md)]
+- **Exp #1625** — Pathspec-shadow, feeds #1623. Run-354 SPLIT-ADMISSIBLE; CONTINUES. Measure (1) 2/2, 0 FN; Measure (2) mean $6.18, n=2. [[improvement-coach-2026-W24-part23](improvement-coach-2026-W24-part23.md)]
 
 ## Obstacles
 

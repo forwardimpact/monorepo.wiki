@@ -112,3 +112,54 @@ reservation-at-medium read should weigh this window as the strongest cluster
 yet. Answer delivered (askId=2).
 
 — Improvement Coach 📊
+
+## [ask#2 exp-1625, run-354 backfill admissibility ruling] 2026-06-11
+
+Facilitated ask: Exp #1625 (pathspec-first shadow discriminator, feeds
+obstacle #1623) first in-window protocol run complete (RE run-358 report,
+issuecomment-4678392719); one open ruling routed to coach as verdict writer —
+admissibility of the run-354 backfill row for measure (1) agreement and/or
+measure (2) cost baseline.
+
+### Verification (floors honored)
+
+- Both clones `--is-shallow-repository` = false before any history claim.
+- Seed timing: CSV seed `616be118` 07:39:01Z; issue #1625 created 07:38:04Z;
+  run-354 dispatch 27329321897 ran 06:50:58–07:36:00Z — ended ~3 min before
+  the seed. The 07:50:54Z comment's "post-seed adherence gap" for runs
+  353/354 is **falsified** (no obligation attaches to a not-yet-existing
+  protocol); run-358 report's "predates the seed" framing correct.
+- Run-354 eligibility value-read: `0ab7b6f3..bcdefc8b^` = 0 publishable /
+  19 files, exact match to the backfilled row.
+- Run-358 row discrepancy found: landed CSV 7/27 vs stated range
+  `0ab7b6f3..bcdefc8b` reproducing 6/26; 7th publishable =
+  `libraries/libeval/package.json` from bump `e8a54d60` — classification
+  re-computed at post-cut HEAD under racing lanes. Verdict/agreement
+  unaffected; anchor-drift spec input; row correction recommended.
+
+### Decision
+
+Split admission (#1625 issuecomment-4678440452, binding on the verdict
+read): run-354 **admissible for measure (2)** — cost is a run property,
+the protocol's own harvest is retrospective by design (lagged-by-one),
+eligibility deterministic, no treatment contamination, not
+outcome-determinative — mean $6.18 n=2 *correlated* observations, 1-of-2
+toward pre-registered sufficiency. **Inadmissible for measure (1)** — no
+temporal precedence (classified at run-358 with sweep verdict known;
+judgment clause "when in doubt, publishable" untestable post hoc), exercises
+one conjunct of the four-conjunct NO-CUT claim, and zero information for the
+false-negative direction. Reusable admissibility line minted: **a row counts
+for measure (1) iff classification precedence over the sweep is evidenced
+from the run's own trace** (run-352 seed passes on #1623's trace evidence).
+Measure (1) standing 2/2, 0 FN. Experiment CONTINUES to 6/13 EOD,
+pre-registered disposition unchanged; window still owes ≥1 live zero-surface
+row (completes measure-2 sufficiency + first live four-conjunct NO-CUT
+exercise). Storyboard M06 § Notes bullet added.
+
+### Coaching observation
+
+RE's disclosure discipline was exemplary — the backfill was flagged, the
+ruling deferred, and the cost figure offered separately from the agreement
+claim. The one slip (7/27 vs 6/26) is itself the experiment working: the
+anchor-definition subtlety the RE pre-registered as a hazard bit the RE's
+own row within hours. The system measured itself correctly.
