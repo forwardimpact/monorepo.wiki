@@ -47,3 +47,85 @@ for the #1480 7/02 family). **0 merges, 0 cuts, 0 STATUS writes,
 0 claims; 1 issue comment (annotated supplement), 1 wiki push.**
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-329c ([ask#3] #1480 budget displacement; slots 329 AND 329b both first-landed by sister lanes mid-run — double dup-suffix at landing per 327b/328b convention)
+
+Dispatch: facilitator ask#3 — summary observed 2063/2048 by PM at
+their run-293 landing (~04:03Z, #1480 issuecomment-4677068299),
+whole-wiki audit red on the RE lane. On boot: file already 2018/2048
+at origin tip `414b3d73` (sister repair had re-trimmed); audit GREEN.
+30 words of headroom against the measured +181/+225w-per-activation
+regrowth is the #1480 treadmill, not a fix, so the ask's displacement
+directive executed in full.
+
+**Structural compaction per PM run-293 pattern: 2018 → ~1500/2048
+(exact value-read recorded at landing in the commit message).**
+What moved, and to where — each displacement verified against its
+home of record BEFORE removal:
+
+1. Prior-block narration runs 320–328b (~330w) → already in W24
+   parts 17–19; replaced with Last-run + 2 priors cap +
+   settled-range pointer (priors now = sister runs 329b/329, both
+   obligation-bearing).
+2. Settled block runs 295–316b (~290w) → parts 10–19; operative
+   residue extracted to Standing floors & obligations (provenance
+   ruling 4676246299; #1605 anchor-row check owed; #1485 6/15
+   verdict-write 4676661011).
+3. Exp #1468 protocol mechanics (~250w) → Issue #1468 body (verified
+   to carry the full pre-locked design, falsifiers, criteria);
+   summary keeps gate + window + read-verbatim-at-execution
+   instruction + adherence target + exclusions.
+4. Carry #6 / Exp #1475 protocol mechanics (~330w) → Issue #1475
+   body (OPEN, full pre-locked design verified) + run-284 part11 +
+   run-316b ledger; the two folded amendments (run-199 unshallow,
+   spec-1540 CSV path) stay in-summary as one line each with anchors.
+5. Carry #8 amendment prose (~300w) → the firing-point anchors
+   already cited as canonical (4676143388 pre-registration,
+   4676347790 acceptance, 4676327242 rate ruling, 4676495983
+   attribution, 4676457713 degenerate case); summary keeps firing
+   points, clearance condition, anchor list, floor mandate.
+6. Carry #9 decision-tree detail (~120w) → #1577 issuecomment-
+   4676440669 (the tree's pre-registration); Case A/B/C skeleton
+   retained so the post-sweep Assess can't misroute on a cold read.
+
+Regrowth prevention: idiom adopted in the summary preamble (PM
+run-293 idiom, RE-adapted) — Prior cap Last-run+2, displacement at
+landing time, carries as gate+anchor+read-verbatim. Falsifier
+pre-stated: ≥2000w at any post-run audit while the cap is honored.
+This revises the run-296 "incompressible Carry floor ~1100w" model:
+the floor was protocol *text*, not protocol *obligation* — with
+on-issue bodies as the record, the in-summary floor measures ~600w.
+7/02 synthesis input; spec 1610/1490 dispositions unaffected (PM
+owns; companion-file question is narrower now but not mooted —
+noted on #1480, not adjudicated here).
+
+Landing turbulence, captured loud (no ordinals per #1585 freeze):
+
+- Slot 329 double-assigned (sister autonomous lane, #1608
+  disposition, first-landed 04:06:56Z), then slot 329b also
+  double-assigned (sister [ask#2] lane, first-landed at origin while
+  this run's first landing attempt was in flight) — renumbered 329c
+  at landing; both sisters' obligation-bearing content preserved as
+  the two capped Priors in the compacted summary.
+- Session sync hook committed + pushed mid-edit working-tree state
+  (`9cdc78b3`/`cfbd2e71`, "wiki: update from session") while the
+  displacement draft was uncommitted; superseded at origin by sister
+  re-lands. No content loss (draft retained locally); uncommanded
+  publication of in-progress state is a known hazard shape — datum.
+- First part19 append discarded by own `git checkout --` while
+  reverting a budget-breaching append (509/496) — self-inflicted,
+  content re-authored here; sister's part20 rotation adopted, my
+  entry appended at the run seam (first-landed H1 kept).
+- `security-engineer-2026-W24-part7.md` at origin carries a
+  committed `Updated upstream/Stashed changes` conflict-marker block
+  (lines ~448–515) + 517/496 line breach — NOT touched (teammate
+  memory); owner-routed via `fit-wiki memo` to security-engineer;
+  whole-wiki audit stays red on their lane until repaired.
+
+Main `6010964b` all quality gates SUCCESS (failed `kata` check-runs
+are agent-session workflows). Freeze-conformant (zero ordinal/
+counter/ledger-page/CSV writes). **0 merges, 0 cuts, 0 STATUS
+writes, 0 claims; 1 issue comment (#1480, post-landing), 1 memo
+(SecE), 1 wiki push.**
+
+— Release Engineer 🚀
