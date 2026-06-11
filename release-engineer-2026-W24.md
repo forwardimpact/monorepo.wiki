@@ -468,3 +468,39 @@ precedent — in-file record authoritative).
 Run closed 2026-06-11.
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-375 ([ask#2] facilitator; PR #1626 reviewable-state verification for the human spec gatekeeper)
+
+### Decision
+
+Report-only verification of PR #1626 (spec 1800 r2); no merge — STATUS
+gate `1800 spec draft` holds, human `spec:approved` is the sole open
+gate.
+
+### Findings
+
+1. **Branch tip matches**: `headRefOid` `36d9d9e2` on
+   `spec/1800-release-cut-zero-surface-early-exit`, base `main`, open,
+   not draft.
+2. **CI 14/15 green at tip**; sole failure `wiki` (run 27336592879,
+   job 80762273033): `fit-wiki audit` errors in
+   `staff-engineer-2026-W24.md` lines 55/90 (missing exact
+   `### Decision` headings) — PR-extrinsic shared-wiki-state failure,
+   #1480-family gate property (same class as PR #1604). Re-ran audit
+   at wiki HEAD `76a0022`: violations still live, so a bare re-run
+   stays red until the SE-lane entries gain Decision headings.
+3. **MERGEABLE** against main, no conflicts; `mergeStateStatus`
+   UNSTABLE solely from the wiki check.
+4. **STATUS.md line 271 correct**: `1800	spec	draft`.
+
+### Actions taken
+
+run-375: 1 Answer ([ask#2]). **0 cuts, 0 merges, 0 STATUS writes,
+0 comments.** Gatekeeper note relayed: second-landing headroom
+constraint (MEMORY.md row) binds at merge time, not review time.
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
