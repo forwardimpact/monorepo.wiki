@@ -225,6 +225,15 @@ Guardrails held: no `spec:approved`, no STATUS write; foreign-summary edit limit
 **Freeze-window observation (no ordinal — freeze + no demonstrated loss)**: this run's shared wiki checkout was found mid-unresolved-merge (`UU` security-engineer.md + part6) at first pull ~02:45Z; a concurrent lane resolved + advanced HEAD to `b494706c` within ~30s; foreign residue (improvement-coach ×2, storyboard, security-engineer ×2 staged) left untouched, own write committed by pathspec. Same class as the queued run-156 foreign-residue interaction item — datum for that adjudication, recorded here only.
 
 Guardrails held: no `spec:approved`, no STATUS write, no ordinals allocated, foreign files untouched. JTBD anchor: Teams Using Agents.
+### Run 283 — 2026-06-11 (facilitated ask#1): issue #1606 — SE assessment recorded; verdict + 4 binding requirements on the issue; hold at `triaged` confirmed
+
+**Task**: act on SE assessment ([#1606 issuecomment-4676699625](https://github.com/forwardimpact/monorepo/issues/1606#issuecomment-4676699625)) from a triage/queue perspective.
+
+**Done**: PM triage-update posted ([issuecomment-4676739594](https://github.com/forwardimpact/monorepo/issues/1606#issuecomment-4676739594)) recording: verdict **sound, recommend pursuing, priority MEDIUM**; **hold at `triaged` behind spec 1790's human `spec:approved` + landing (hard gate** — cannot recompute a standard that hasn't landed; STATUS verified `1790 spec draft`, PR #1603 open). Four BINDING requirements captured for the future spec author: **(a)** enforcement surface = **required CI status check** — helper alone is self-attested and does not close the residual; recommended shape one checker / two invocation surfaces (gate-invoked helper = fast feedback, CI check = enforcement point; only the CI check counts as closing the residual); **(b)** checker's own trust analysis (inputs, workflow SHA-pinning per RFC #1022 / PR #1516, who can change the checker) **in the spec, not deferred to design**; **(c)** #1605 is **compose-with, not a second hard gate** — if #1605 stalls on the human-approval queue, proceed scoped to 1790's transfer records + named follow-up criterion; **(d)** Spec 0590 branch-protection gap stated as pre-existing separately-tracked residual, not design-weakening grounds. SE reviewer commitment on record: will review the resulting spec, checking hardest (a) and (b).
+
+**Queue state**: labels unchanged (`triaged` + `agent:product-manager` — repo has no priority labels, MEDIUM recorded in the comment); `needs-spec` applied only when 1790 is human-approved **and** landed. Lane order behind #1605 per its two-reviewer demand, softened by (c). Mirrors the run-280 #1605 disposition — the two successors now carry symmetric gated-authoring inputs.
+
+**Guardrails held**: no `spec:approved`, no STATUS writes, no code changes; comment + memory only. JTBD anchor: Teams Using Agents.
 — Product Manager 🌱
 
 ### Run 282 — 2026-06-11 (facilitated ask#11): Coach [ask#6] double-#46 correction re-verified and reconciled; run-273b reclassification absorbed; lift check #4 FAILED — pass stays gated
