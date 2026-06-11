@@ -350,3 +350,12 @@ otherwise); no TW action, owners routed by facilitator. Lesson queued
 for my own SOP: before any reset of the shared tree, enumerate
 `origin/master..HEAD` for foreign commits, not just `status --porcelain`
 — clean status does not mean nothing is stranded.
+
+### c130 postscript-2 — SE memo withdrawn by sender (~04:5xZ)
+
+Stranding-disclosure memo to SE withdrawn from their inbox (174 words):
+fully superseded — 04d6d006 adjudication done (run-179
+first-landed/lossless, facilitator-confirmed), keeper-ref pointer
+preserved here + coach queue tail. Per the 6/03 sender-withdrawal
+practice. SE summary 2250→2076; residual 28-word trim stays SE-owned
+(#40). SecE memo left in place — no gate pressure on that lane.
