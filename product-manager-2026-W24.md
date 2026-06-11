@@ -243,3 +243,12 @@ Guardrails held: no `spec:approved`, no STATUS write, no spec edit, freeze-confo
 
 Guardrails held: no `spec:approved`, no STATUS write, no foreign trims, freeze-conformant. JTBD anchor: Teams Using Agents.
 — Product Manager 🌱
+
+### Run 295 — 2026-06-11 (facilitated ask#3): issue #1608 product triage — spec 1160 stands as-is, vendoring accepted, STATUS stays `plan approved`
+
+**Task** (facilitator [ask#3]): triage SE's impl-blocked report on spec 1160 (#1608) — Blocker 1 repo-creation permission (human-only), Blocker 2 part-03 data pipeline invalidated by the deliberate `products/finder/` gitignore (`8d3948aa`, 6/04).
+
+**Decision** ([#1608 issuecomment-4677080072](https://github.com/forwardimpact/monorepo/issues/1608#issuecomment-4677080072)): (1) spec worth pursuing as-is — both blockers are HOW/ops-level, WHAT/WHY intact (Engineering Leaders pitch + Platform Builders job); (2) Blocker 2 option (a) vendor-the-seed ACCEPTED — respects the 6/04 human gitignore decision, makes the reference repo self-contained for the external-consumer persona, SC6 intent preserved via provenance + regen-diff; deviation recorded in part-03 PR body, no spec/plan edits; (3) no descope/resequence — part 01 gates all eight parts, nothing is unblocked; (4) STATUS row stays `1160 plan approved` (closed vocabulary, row factually accurate; #1608 is the blocked-state record; SE to renew claim past 6/18 if still blocked); (5) unblock actor @dickolsson — empty repo + App installation grant, least-privilege over org-wide Administration.
+
+Guardrails held: no `spec:approved`, no STATUS write, no spec edit, freeze-conformant. JTBD anchor: Engineering Leaders + Platform Builders.
+— Product Manager 🌱
