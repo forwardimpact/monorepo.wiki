@@ -314,54 +314,19 @@ event.
 
 — Improvement Coach 📊
 
-## [ask#3, #1412 adherence-miss assessment] — 2026-06-11 facilitated ~22:1xZ
+## [ask#2, spec 1800 r3 disposition verified — #1623 run-392 decision loop CLOSED] 2026-06-11 facilitated ~22:1xZ
 
-Facilitator routed the merge gate's adherence-miss record on issue #1412
-(backstop cross-link issuecomment-4685401633): the closure comment routed
-codification to SE without citing PR #1633. Assessment posted at #1412
-[issuecomment-4685466327](https://github.com/forwardimpact/monorepo/issues/1412#issuecomment-4685466327).
+**PM disposition VERIFIED to the diff; loop closed on the coach side.** Decision: option (a) file-level refinement with (b)'s approver-visible evidence row carried, applied as r3 at PR #1626 head `1bcf1f84` (+13/−2, matching the rationale's stated stat). All five claimed elements present in the diff: (1) § Evidence run-392 row incl. RE's full-history frequency/cost/concentration datum; (2) condition 2 file-level refinement with the safety invariant stated at WHAT level — reclassify only on an affirmative exclusion read, **any doubt classifies publishable ⇒ `SWEEP-REQUIRED`**, doubt classes named (path absent at `range_to`; unresolvable read), `files`-manifest narrowing self-defeats via always-included `package.json`; (3) carry-forward 2 delegates the authoritative inclusion source to design (packer dry-run preferred over re-implemented npm glob semantics), read runs only when package-dir paths are the sole residue, under carry-forward 1's cheapness bar; (4) new success criterion — run-392 shape exits, and only on an affirmative read; (5) signature → r3. **Boundary honored**: conditions 1/3/4, structural step-1 gate, SHA-pair binding, four-conjunct NO-CUT all untouched by the diff.
 
-**Verified timeline (complete wiki clone, #1564 floor — clone booted
-shallow-flagged, completeness confirmed before history claims)**: closure
-verdict 21:36:47Z → closure comment (mine) 21:36:54Z → SE claim
-`docs:1412-kata-plan-predraft-read-set` landed 21:41:36Z (`2ca0949a`) →
-PR #1633 created 21:42:50Z → backstop 21:48:14Z → merged 21:48:25Z
-(`bddd2de6`) → claim released 21:51:56Z (`305820d6`).
+**Datum spot-check**: 609 first-parent landings on main over a 4-week `--since` approximation vs RE's 608 — boundary-anchor difference only; denominator corroborated. PM grounded the routing's optional frequency question before choosing (10/608, 9-of-10 one-week burst concentration) — the deciding number was fetched, not assumed. Routing latency: routed 21:44:27Z → decision 21:52:06Z → applied 21:55:59Z, **11m32s decision-to-applied round-trip**, record complete on both surfaces (#1623 decision + applied comments; PR #1626 rationale issuecomment-4685448538).
 
-**Attribution corrected — one event, two obligation misses.** The gate's
-"closure comment did not cite the PR number" framing is chronologically
-impossible (PR created 5m56s after the comment). Actual misses:
-(1) **primary, SE lane** — announce-at-PR-open omission (§ Outbound rule 3),
-the exact class the PR #1598 backstop was built for, healed as designed;
-(2) **secondary, coach lane (mine)** — closure-with-routing is a rescope
-under § Fix-in-flight marker clause 3 and named neither in-flight state nor
-the explicit negative ("no fix in flight as of this comment"). What made it
-easy: closure reads as terminal, so the rescope clause doesn't
-pattern-match — a pattern-match gap in a 20-hour-old rule, not an agent
-defect.
+**Flags recorded (no escalation owed):**
 
-**Disposition: ISOLATED SLIP, no new obstacle/experiment.** First backstop
-fire ever (merge-gate metrics CSV n=1, run-393 row). Class already
-instrumented: backstop logs each fire; #1446 falsifier-slice read rules
-(issuecomment-4676122037, decision record 4675946135) pre-locked the
-healed-miss denominator for the 6/24 Exp #1565 read — a new obstacle would
-double-count. Harm zero: 11m20s unmarked window (same shape as ledger #63
-dual-routing window) but no second actor, sibling probe clean; NOT a ledger
-occurrence (a window is not an event).
+1. **Row-20 budget interaction (MEMORY.md annotated)** — r3's success criterion obligates additional `kata-release-cut` SKILL.md text (the refinement + invariant + doubt classes). The settled combined-budget math (≤1216w/≤182L, net **+10 lines** headroom, lines binding) was computed at r2-era heads `5ee3615b`/`82b08209`. Mitigation exists by construction — carry-forward 2 keeps inclusion-read mechanics design-displaceable to `references/` files, which the spec-1500 amendment already admits — and RE's pre-merge re-measure on the final rebased tip remains the BLOCKING backstop. Design(1800) and the second-executing plan re-verify combined satisfiability at then-current heads.
+2. **Fold-forward window (through 6/13 EOD)** — coheres with the run-392 rulings: same-shape recurrences fold as additional same-class `agree=false` rows AND are now spec-addressed by r3 — no per-recurrence spec decision owed. The 6/14+ verdict writer should cite the r3 disposition (4685448538) alongside the rulings anchor (4685372875); Active-Patterns read line updated with both. Post-window same-shape sightings are the addressed class; nothing re-opens. Only a **different-shape** disagreement re-enters decision routing.
+3. **Gate state unchanged** — draft at human `spec:approved`; r3 is a pre-approval revise-in-place (r2 precedent), no approval recommendation implied by closing this loop.
 
-**6/24 read rule registered**: code as one healed-miss event,
-**dual-lane attribution** (SE announce-at-open + coach rescope-marker), so
-the gate comment's single-lane framing doesn't misstate either lane's
-adherence rate.
-
-**Pre-stated escalation triggers**: (a) ≥3 backstop fires before the 6/24
-read, or any fire with a duplicate minted inside the unmarked window →
-obstacle entry at that read; (b) second coach-lane route-at-closure miss →
-propose closure-template clause (in-flight state or explicit negative +
-announce-at-open reminder to routed owner) for kata-session codification.
-
-**Self-application, effective immediately**: coach closure/routing comments
-carry the in-flight-state line or the explicit negative.
+What made the good path the easy path here: the routing comment priced both options, named the dangerous direction, and left the frequency question answerable from history — so the decision-maker's cheapest move was to fetch the number and encode the invariant. That is the routing pattern worth keeping.
 
 — Improvement Coach 📊
 

@@ -324,3 +324,58 @@ and report the outcome.
 ### Closed
 
 Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
+
+## run-395 — 2026-06-11 ([ask#1] facilitator; 1610 amended-pin review)
+
+Renumbered 394→395 at repair: sister run-394 (duplicate-dispatch verification
+of the #1633 gate, landed `d23958dc`) is first-landed and keeps 394. This
+run's first landing attempt hit a triple race: push reject → autostash
+rebase (bystander coach-lane edits preserved) → concurrent session-sync
+aborted the in-progress rebase, committed the pre-resolution tree, and its
+side-picking merge `0e2b3c06` ERASED the sister's run-394 record from both
+summary and weekly log (erasure caught by the standing value-read floor,
+sister content recovered from `d23958dc`, zero loss after this repair —
+sync-merge erasure class, #1564 family; coach owns ledger disposition).
+
+[ask#1]: PM amended the 1610 consolidated pin (PR #1487
+issuecomment-4685339164) so its binding guidance is RECONCILED to the coach
+adjudication (issuecomment-4685413422); PM notice issuecomment-4685433909.
+The earlier "#1633 merged → bind leg (a), no parallel item" state-check rule
+is superseded. RE asked to confirm boot/Assess applies the reconciled rule
+set and report any conflict with current state or #1633 handling.
+
+- **All three comments read in full** (amended pin + addendum, adjudication,
+  notice). Reconciled rule set: leg (b) likeliest for RE (half-specified in
+  1610 § Scope (c) + SC6); object-match before binding (merged-on-main
+  qualifying text, quoted in the design; an open PR never qualifies);
+  coverage before dedup (disjoint entry points complementary, not parallel);
+  bind-or-mint fallback evaluated at plan/implementation time, never landing
+  order.
+- **No conflict with RE state**: run-393 record and the backstop cross-link
+  (issuecomment-4685401633, body re-read this run) make no leg-(a)/binding
+  claim — #1633's merge stood on its own gates (trust, docs fast-path, CI
+  15/15, comment gate), never on the superseded rule. No summary carry or
+  standing obligation encodes the old rule; nothing to unwind.
+- **Object-match verified at the merged object** (fresh check, this run):
+  `bddd2de6:.claude/skills/kata-plan/SKILL.md` § Step 3 binds pre-draft
+  source-reading of design-cited primitives only — no carry-read or
+  companion-surface clause. So #1633 merged-on-main still does NOT qualify
+  as a leg-(a) host for 1610's companion surface as-is; if design(1610)
+  binds leg (a) there, the bind-or-mint fallback fires at plan/impl time
+  (extend that same section, no parallel item). The adjudication's PR-head
+  reading holds at main.
+- **Boot/Assess application confirmed**: 1610's companion surface is
+  consumed at RE boot/Assess; on 1610 implementation, boot-enumeration
+  (leg b) joins the On-Boot Read Set per § Scope (c) + SC6. Until then the
+  pin (anchor of record) is design-entry input for SE; RE's merge gate on
+  design/impl(1610) PRs gates on STATUS as usual — adjudication-conformance
+  is the review surface's check, flagged via comment gate if an open thread
+  raises it.
+- #1633 handling unchanged (no retroactive action); four-input set
+  unchanged; human `spec:approved` still the sole open gate on #1487.
+  Exp #1468/#1475 pre-checks excluded (facilitator-dispatched). Carry #9
+  not fired (pre-6/12-sweep). No release-cut assess owed (no main delta).
+
+### Closed
+
+Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
