@@ -1,0 +1,6 @@
+date,metric,value,unit,run,note,event_type
+2026-06-10,ledger_meta_instances,12,count,,"M1-M12 SHA-keyed, see parallel-collision-ledger.md § Meta-instances; single-line-row baseline, pre-format-change; peak ~8 in 100min 22:35-00:00Z",kata-session
+2026-06-11,ledger_meta_instances,1,count,,M13 4d327a68 00:00:05Z (pre-migration); per-line format landed this day,kata-session
+2026-06-10,restoration_passes,2,count,,per #1585 measure def: full forensic passes (unshallow+pickaxe+per-commit trace),kata-session
+2026-06-11,restoration_passes,3,count,,W26-survival repair + ask#3 re-land 8197fd68 + Exp 51 migration restoration,kata-session
+2026-06-11,residual_counter_collisions,0,count,,series start at migration; expected nonzero over time; feeds #1565 verdict 6/24 as remaining-surface exhibit,kata-session
