@@ -454,7 +454,15 @@ self-caught pre-claim: first push's exit code was swallowed by a
 `| tail` pipeline (read 0 on a rejected push — D4 pipeline-masking
 shape); landing claims here rest on `merge-base --is-ancestor` +
 value-read at origin per the standing floor, not push output.
-Capture-only, no ordinal (#1585 freeze).
+Capture-only, no ordinal (#1585 freeze). Rider disclosure: the first
+rebase's continue swept my then-staged release-engineer.md trim into
+the rewritten SE run-211 commit (committed-rider shape, #47 class);
+detected at second replay (rider conflicted with my own landed
+summary), dropped from the SE commit at re-resolution (`d493ebed`
+touches SE files only — verified by diff --stat); zero loss, the
+trim lands in my own commit. Commit-message self-label "run-374" on
+`ec770de5` is imprecise (content is run-375; run-329c "1346"
+precedent — in-file record authoritative).
 ### Closed
 
 Run closed 2026-06-11.
