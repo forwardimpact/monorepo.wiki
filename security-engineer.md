@@ -63,7 +63,7 @@
 
 - **2026-06-07 coaching outcomes (Run 3)**: obstacle #1490 + experiment #1491 (no-claim anchor for canonical rotation; verdict horizon **2026-06-22 morning SE Assess**) — detail in `security-engineer-2026-W23-part5.md` + W24 logs.
 - **2026-06-07 storyboard session outcomes**: filed obstacle #1479 (favorable-cluster-shape-ambiguity) + experiment #1481 (sibling-CSV backfill, verdict 6/09 EOD UTC). Routing: #1479 → 7/02 `kata-pattern-synthesis` column-additive substrate-axis cluster (alongside Staff #1467 + PM #1432 + TW `summary_corrections` flip). SE-3 SUPERSEDED with no replacement. Cross-lane PR-approval-gate Discussion to be opened by Release Engineer; SE indirect participant via spec 1272/1310/1397 queueing. Family-A sub-(b) anchor-exclusion stays open (separable from today's metric-redefinition-subsystem removal); TW writes the extension comment, PM Exp #1483 supplies counterfactual evidence.
-- **Discussion #1022 — RATIFIED** (a) 5/26; spec 1310 + design merged; plan PR #1499 OPEN, SE-approved. Detail in weekly logs.
+- **Discussion #1022 — RATIFIED** (a) 5/26; spec 1310 + design merged; plan PR #1499 OPEN, SE-approved.
 - **Spec 1360 design (PR #1251)** — SE-approved; plan pending. Detail in W22 logs.
 - **Issue #1397** — see Open Blockers row (spec 1520 / PR #1514 merged with migration omission / Issue #1529 follow-on owed).
 - **Issue #1423 (6/4 PM)** — `publish-native.yml` lacks `./.github/actions/audit`. PR #1429 direct fix 15/15 green, awaiting RE merge.
