@@ -195,7 +195,7 @@ updated in place.
 1580	spec	draft
 1600	spec	draft
 1610	spec	draft
-1620	spec	draft
+1620	spec	approved
 1630	spec	draft
 1640	spec	draft
 1650	spec	draft
