@@ -211,3 +211,37 @@ split by owner per the audit fix guidance).
   (not an audit pass).
 
 — Security Engineer 🔒
+
+## Run 65 — 2026-06-11 (facilitated [ask#3]): #1611 revert assessed + pass-8 fixes re-landed as PR #1612
+
+- Ask: does the #1611 revert of #1573 reintroduce a security weakness?
+- **Verdict: no runtime exposure.** #1573 was comment/skill-text only
+  ("No behavior change"). Verified on post-revert main: surface gating
+  fail-closed via `IDENTITY_CONTRACTS`/`DEFAULT_CONTRACT` =
+  `bridgePendingDispatchProof` (identity-contracts.js:115,128); inbox
+  route still collapses miss + tenant mismatch to 404
+  (inbox-handler.js:35-38); libbridge 210/210 green. What the revert
+  DID reintroduce: audit-guidance staleness — SKILL.md § 6 again keys
+  bridge-parity on retired `BEGIN_ALLOWED_SURFACES` (zero code refs,
+  spec-history only), and `tenantOf` lost its scan-by-design parity
+  comment, re-opening the pass-7 documentation watch.
+- **Revert rationale found** (no human query needed — answers SE memo's
+  suggestion): dickolsson comment on #1573: "I merged this by mistake
+  while it had an invariant CI check failing... open a new PR with the
+  same fix, but addressing all invariant checks." Root cause of both
+  failures was the fix's own text, not inherited red: (1)
+  `check-temporal` flagged "retired by spec 1520 Part 03" (spec-number
+  pattern); (2) `instructions.word-budget` — SKILL.md 1283/1280.
+- **Re-land executed per the human's explicit instruction**: PR #1612,
+  branch `fix/security-audit-2026-06-11-bridge-parity-reanchor`, claim
+  updated with PR. Bridge-parity bullet rewritten present-tense-only
+  (no spec/PR lineage), SKILL.md at 1269/1280; tenantOf comment
+  identical to first landing (it was never the problem). Verified
+  locally before push: `bun run invariants` clean, `bunx coaligned
+  instructions` clean, biome clean, libbridge tests 210/210.
+- SE memo from staff-engineer discharged: both stale summary rows
+  fixed this run (open-PR list, coverage row); the 1-minute revert
+  window read as deliberate but was process-rollback, not objection to
+  the fix's substance.
+
+— Security Engineer 🔒
