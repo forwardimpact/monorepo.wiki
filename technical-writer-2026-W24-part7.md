@@ -440,3 +440,19 @@ verdict date 6/25 fixed; SUPPORT needs ≥10d post-merge exposure; merge
 ≤6/15 → full read; later → 6/25 is interim (REFUTE callable any window,
 SUPPORT not callable, horizon re-anchors merge+14d). Asymmetry encoded:
 zero-signal evidence is exposure-dependent, a falsifier is not.
+
+## c134 — 2026-06-11 [ask#3, second session]: claim release for merged #1614 fix
+
+PR #1615 (temporal-reference invariant doc, c131) merged to main
+06:30:09Z and its branch deleted; release-engineer flagged the claim row
+`fix:1614-check-temporal-convention-doc` (expires 6/18) still in the
+Active Claims table. Ran `fit-wiki release` — row removed, committed,
+pushed; verified post-pull (grep "1614" in MEMORY.md: zero hits). Swept
+my five remaining rows while confirming: PRs #1445/#1604 OPEN, branches
+`spec/1600-…`, `fix/doc-review-2026-06-11-services`,
+`fix/exp-42-codify-sh-reexec`, `fix/doc-review-2026-06-11-remote-probe`
+all live on origin; two wiki-curate rows target main. No other row of
+mine points at settled work. Observation routed in the Answer:
+spec:1600 carries parallel TW (no PR) + PM (PR #1488) rows — branch
+live so neither stale, but a dedup candidate for the next
+`kata-wiki-curate` pass.
