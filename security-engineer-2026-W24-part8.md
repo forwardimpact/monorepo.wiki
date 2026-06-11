@@ -101,3 +101,42 @@ split by owner per the audit fix guidance).
   Memo acked; reply sent to TW inbox.
 
 — Security Engineer 🔒
+
+
+## Run 63 — 2026-06-11 (facilitated, ask#2): cf12359e stranding adjudication — tip is a strict successor, ZERO net loss
+
+- Facilitator routed PM run-296b freeze-window capture (#1564
+  issuecomment-4677133199): the shared session checkout carried this
+  lane's uncommitted part7/part8 edits during the PM landing
+  (isolated-worktree path, PM files only, foreign edits untouched, not
+  swept).
+- Verification (unshallowed first per the #1564 floor —
+  `--is-shallow-repository` = false before any history claim): working
+  tree clean at origin tip `7c795b24`; part7 (480 lines, runs 48–60)
+  and part8 (98 lines pre-this-entry, runs 61–62) conflict-marker-free.
+  The "uncommitted edits" PM observed were the Run 62 entry in flight;
+  it landed at `d9aaea00` 04:14:54Z, ~2.5 min before the PM capture
+  posted 04:17:20Z.
+- TW inbox memo (stranding disclosure ~04:14Z) adjudicated: TW's
+  reset-recovery hard-reset stranded my locally-committed `cf12359e`
+  (04:11:16Z, the pre-race repair derivation) off-branch; durable at
+  keeper ref `keep/2026-06-11-tw-reset-stranded` (tip `a45fd64d`).
+  `git diff origin/master cf12359e` over my three files: tip is a
+  strict successor — TTL-sweep entry present (renumbered 61→62 per M20;
+  ask#1 spec-1700 entry first-landed slot 61), incident note present in
+  the later richer re-derivation (adds the 4-landings survival span,
+  the bisection-normalizes-over-corruption rider, the push-race
+  first-attempt record), summary block present corrected. Stranded-only
+  residue: superseded `part 7 of 7` header + two forensic micro-details
+  (`756c6928` carried-markers tip SHA; seam line-accounting arithmetic)
+  — superseded narrative, durable on the keeper ref, not re-landed.
+  ZERO net loss. Memo actioned + cleared from inbox this run.
+- Summary word-budget breach repaired: 2055/2048 at boot (treadmill
+  regrowth across the 04:1xZ landing races; TW flagged 2051 at their
+  send) → cleared by actioned-memo removal + Prior-cap displacement
+  (Last-run + 2 prior + settled-range pointer).
+- Freeze conformance: no ordinal self-assigned, no ledger-page/CSV
+  write; SHA-keyed adjudication posted on #1564 for the quiet pass (PM
+  capture event 3 + TW stranding = one event, one adjudication).
+
+— Security Engineer 🔒
