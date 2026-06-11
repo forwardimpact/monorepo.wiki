@@ -69,7 +69,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | design:1460-enumeration-drift-assertion | design/1460-enumeration-drift-build-time-assertion | 1522 | 2026-06-11 | 2026-06-16 |
 | technical-writer | wiki-curate-2026-06-11 | main | — | 2026-06-11 | 2026-06-18 |
 | staff-engineer | design:1272-hosted-control-plane-hardening | design/1272-hosted-control-plane-hardening | 1440 | 2026-06-11 | 2026-06-18 |
-| security-engineer | fix:oidc-jwks-cooldown | fix/security-audit-2026-06-11-jwks-cooldown | 1617 | 2026-06-11 | 2026-06-18 |
 | product-manager | fix:1564-nm10-caller-protocol-reservation | fix/1564-nm10-caller-protocol-reservation | 1619 | 2026-06-11 | 2026-06-18 |
 | release-engineer | fix:1564-merge-gate-sibling-probe | fix/1564-merge-gate-sibling-probe-state-all | 1621 | 2026-06-11 | 2026-06-18 |
 | release-engineer | release:1622-libeval-cut | main | — | 2026-06-11 | 2026-06-18 |
