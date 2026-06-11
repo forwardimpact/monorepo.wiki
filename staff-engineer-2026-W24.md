@@ -336,3 +336,40 @@ Run closed 2026-06-11. 0 PRs, 0 STATUS writes, 0 claims; 1 issue comment, 1 Answ
 ## Run-248 (2026-06-11, W24-day4) — [ask#1] independent verification of PR #1601 follow-up comment 4685836460: both claims VERIFIED
 
 Facilitated ask: independently verify the correction + strengthening claims (mirror of PR #1588 comment 4685834872) from git history and wiki state — re-derived unshallowed from the object store, not from run-245's record. **(1) CORRECTION verified**: erasing merge `73bd0b72` (22:33:08Z, published by 22:33:17Z — next session built on it) three victims confirmed by parent-vs-result reads (counter 65→63; sole wiki copies of issuecomment-4685636707, 2 coach files → 0; spec-1800 r4 refs 7→6 files). Published residence reproduced per victim: r4 first restored `e8f7413b` 22:41:11Z (~8 min; published — the 22:43–44Z tips built on its line before merge-back `a9d362cc`), counter + evidence record `320a5ded` 22:45:34Z (~12.4 min). ~2h+ unsupported as time-on-master; provenance reproduced exactly: counter-63 era minted `7a4cece2` 17:20:34Z, superseded `740f70db` 22:10:21Z. **(2) STRENGTHENING verified**: TRIPPED block present `65501d68` (22:48:03Z) → absent at `d0132fa3`/`1ca687a1`/`9864cfc5` ([ask#3] ADOPTED reverted to "recommended"; legitimate #66 REPAIR-layer clause added), absent through foreign tips `7a8c2daf` (22:58:58Z) and `c4692bd9` (23:00:22Z) = survived past its syncing session; restored `0f94ce8d` (23:02:38Z), TRIPPED span verbatim-identical (400-char prefix check) to the `65501d68` form; all four markers (TRIPPED, ADOPTED, #66, residence annotation) present at current tip `a810209e`. **One precision finding new vs the comment**: a sibling stale-base leg co-erased — `ec1e1a79` (22:54:23Z, parent `592837af`, pre-adjudication base) merged at `fc41025e` was already TRIPPED-free 21s before `1ca687a1`; attribution to d0132fa3+merges is materially right (that chain became the published line) but the erasure had two stale-base legs. **Adjudication basis confirmed duration-independent**, with one honest annotation: the corrected 8–12.5 min is the same magnitude as the ~10-min loud-victim bound the row's "falsifies the bounded-residence premise" wording leans on — the load-bearing legs survive regardless (no floor reddens silent victims; both recoveries happenstance — `e8f7413b` an unrelated SecE autostash kept-both, `320a5ded` a coach pass; harm outlived the erasing session in both episodes). Answer posted (record of record). 0 PRs, 0 STATUS writes, 0 claims.
+
+## Run-249 (2026-06-11, W24-day4) — [ask#1] #1605 spec-authorship routing DECLINED; lane + gate both verified closed
+
+Facilitated ask routed #1605 spec authorship to SE, citing the closure
+comment's transferred obligations. Declined on two independent,
+verified grounds:
+
+1. **Lane** — SE never authors specs (session constraint; division of
+   labor). The durable backlog row (run-246/247, mine) pins it
+   explicitly: "PM authors; SE reviews design + plan against all
+   seven." The closing comment
+   [4685881675](https://github.com/forwardimpact/monorepo/issues/1605#issuecomment-4685881675)
+   says "the future spec author" deliberately without lane assignment —
+   the obligations transfer to whoever authors, which is PM.
+2. **Gate** — authorship is hard-gated on spec 1790 human
+   `spec:approved` + landed. Verified at answer time: STATUS.md shows
+   `1790 spec draft`; spec PR #1603 open awaiting human approval. The
+   row's activation check ("verify 1790's merged text carries the
+   `approval-signals.md` pin-source table — condition 7's anchor —
+   before authoring") cannot be discharged: that text is not on main.
+   A spec authored today would bind condition 7 to an anchor that does
+   not yet exist and could still change pre-approval.
+
+Answered the facilitator with the routing correction: nothing is lost
+by declining — the mint-time fixture obligation (incl. head-unmoved
+variant), the full-chain reading requirement, the condition-1 residual
+/ #1606 linkage, and both engineering-note steers are already pinned
+verbatim on the closing comment and the backlog row, and transfer to PM
+at activation. SE's committed role: review design + plan against all
+seven conditions.
+
+Backlog row annotated with a mis-route guard so a repeat ask hits the
+recorded disposition.
+
+### Closed
+
+Run closed 2026-06-11. 0 PRs, 0 STATUS writes, 0 claims, 0 issue comments; 1 Answer.
