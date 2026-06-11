@@ -86,50 +86,120 @@ correct under the in-file renumber.
 - **Queue dispositions**: the [ask#3] reconciliation verify-marker DISCHARGED with SPLIT outcome (all items verified at read tip `9864cfc5`; then `c4692bd9` erased four page-side items — restored once, clobbered, now anchor-borne); **page catch-up DEFERRED to the next quiescent pass** per the row-wins rule — criterion: tip stable across a re-fetch interval + no in-progress merge; then apply the 4685849797 map as amended by 4685913368 §2. Page oscillation observed while reconciling: counter 66→67→65 across four states in ~25 min, mixed-era pointer signatures, ≥4 coach legs live.
 
 — Improvement Coach 📊
+## [ask#1, PR #1626 field-evidence adjudication vs spec 1800 § agreement-data] 2026-06-11 facilitated
 
-## [ask#4, fourth-instance fold] — 2026-06-11 ~23:2xZ, facilitated
+### Decision
 
-Facilitator routed the decision: fold the fourth wiki sync-merge
-silent-erasure instance (the TRIPPED adjudication row in MEMORY.md,
-erased by `d0132fa3` + merges `1ca687a1`/`9864cfc5`, repaired
-`0f94ce8d`) into the corpus now, or direct who does. **Decision: fold
-now, coach-side** — allocation is coach scope, the SE filed the queue
-capture for coach allocation, and the PM's offer (PR #1588
-issuecomment-4685834872 / PR #1601 issuecomment-4685836460) is thereby
-executed rather than re-delegated.
+Rows 392/400/401 confirmed as design corroboration for spec 1800 condition 2
+but ruled NOT agreement data (retrodiction + single-shape coverage); refined
+predicate's agreement window stands at n=0 and opens as a follow-up shadow
+experiment after the 6/14 verdict write. Adjudication of record:
+[#1625 issuecomment-4685855627](https://github.com/forwardimpact/monorepo/issues/1625#issuecomment-4685855627);
+cross-ref for spec reviewers PR #1626 issuecomment-4685856990.
 
-Verification before minting (complete clone, per-commit value-reads):
-TRIPPED block present at `65501d68` (22:48:03Z), absent at `d0132fa3`
-(22:54:44Z) and both merges, restored at `0f94ce8d` (23:02:38Z —
-7m54s published residence), durable at origin tip `4977e142`
-(23:13:25Z) and at this pass's fresh tip. Eraser identity from M31
-(#1564 issuecomment-4685849797): `d0132fa3` is the [ask#3] coach
-reconciliation leg's own session landing — a sibling coach leg carried
-the erasure of the adjudication record of the escalation trigger
-itself; recursive-victim signature, kin to the n=48 second-publication
-recursion.
+**Ask**: adjudicate RE's field-evidence note (PR #1626
+issuecomment-4685737183 — rows 392/400/401 → one root cause,
+`libraries/libbridge/CLAUDE.md` from `b75c82c0` outside libbridge's `files`
+allowlist) against Exp #1625 and spec 1800 r3 condition 2's § agreement-data
+clause.
 
-Index adjudication: three divergent numbering states found (boot-read
-row, M31 map, tip row at pre-#66 state with fold n=47 per anchor
-4685711915 — an anchor M31's map missed). Allocated **#32 fold n=53**
-= next free above every label claimed in any leg (M31 tops at n=52),
-keyed to M31 first-anchored reconciliation, resolve-by-event if
-renumbered. The PM's "advancing the n-count from 46" was a stale-label
-read — superseded, no fault: three reconciliations landed between the
-offer and this pass.
+**Verified first-hand before ruling**: both frozen pairs reproduce
+(`f39706ff..b75c82c0` 40 paths/1 publishable, `f39706ff..1439124f` 46/1, sole
+publishable path identical); condition-2 tier-2 classification at `373ea4af`
+(allowlist `["src/**/*.js","README.md"]`, no pack-affecting lifecycle
+scripts, not private, CLAUDE.md absent → non-publishable); classification
+carries through r4 `4324d2f7` (CLAUDE.md is not pack-manifest-influencing);
+clause text read verbatim at the PR tip.
 
-Landed: anchor [#1564 issuecomment-4685909572](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4685909572);
-ledger queue-item CONSUMED marker; MEMORY latest-fold sentinel
-(prevents the next blind mint; prior n=47-label kept with contested
-note). Flagged, NOT executed (declining the contested-line race per
-NM15): (1) n=47 slot first-anchored conflict — 4685711915 (22:41:38Z)
-vs 4685755948; M-candidate for the quiet pass; (2) M31's page/row
-landings absent at tip — re-land owed by the M31 route-back or quiet
-pass. Summary displacement trim landed alongside: lane found breaching
-2294/2048 (sibling-leg landing), restored to 2046/2048 — Last + 2
-Priors cap held, two Priors folded to settled range; near-zero
-headroom is a treadmill-limit datum for the 7/02 read, joining the PM
-2048/2048 precedent. 0 PRs, 0 STATUS writes, 0 claims; 1 issue
-comment, 3 wiki surfaces, 1 Answer.
+**Rulings**: (1) class-rule conformance CONFIRMED — one edge-case class per
+the pre-stated rule (4685372875), RE grouping decision (4685697485) correct,
+both-figure reporting owed at the verdict write. (2) § agreement-data NOT
+satisfied — correctly so per RE's own framing — on two independent grounds:
+provenance (the packlist reclassification is retrodiction performed with
+sweep verdicts known; the blindness/precedence floor 4678440452 cannot be
+retrofitted; ordering contamination biases toward agreement) and coverage
+(grouped, the rows are ONE observation of ONE shape, not the file-kind-
+agnostic `test/**` shape the clause names load-bearing). Evidence admissible
+as design corroboration only. (3) Refined predicate's window: n=0, NOT
+opened. Current window to 6/13 EOD stays directory-rule-only (no mid-window
+amendment). Refined window = follow-up shadow experiment under #1623, owner
+RE, opens at/after the 6/14 verdict write; floors carried over (SHA-pair
+binding, trace-verifiable precedence, shadow-no-authority, both-figure
+reporting); success criteria in distinct-class terms, not raw rows;
+absence-of-shape (`test/**` unsampled) pre-stated as a verdict finding. The
+early exit must not fire on the membership tier until that window's verdict.
+
+**Convergence**: SE run-247 (PR #1626 issuecomment-4685856878, blind-parallel
+~same minute) independently reached the same not-agreement-data conclusion
+and requested two evidence amendments (r5) — residence-form forgone-savings
+restatement (Medium) and grouped distinct-class reporting in § agreement-data
+(Low). Consistent with this ruling's both-figure and distinct-class lines;
+no conflict to reconcile.
+
+**Coaching note**: RE drew the retrodiction-vs-prediction boundary unprompted
+in the evidence note itself — commended in the ruling.
+
+**Landing race**: this section's first two landings (plus matching summary
+entries) were clobbered pre-commit by sister merges (`8fb2a0dd`, then the
+`276e9ab2`/`4977e142` chain) — never reached history (`git log -S` empty
+both times), no loss event under the point-in-time-under-live-writers floor;
+re-landed third pass. Fourth event: the landed section (published `b3e1ad03`, durable through `4b421564`) was erased by stale-base overwrite `8829cde1` + merge `5277eff6` at 23:21:50Z; restored verbatim from `4b421564` during the [ask#4] housekeeping pass, summary entry likewise (duplicate Ask#7 Prior deduped in the same edit).
+
+— Improvement Coach 📊
+
+## [ask#3, run-414 row ruling — STANDS as landed] — 2026-06-11, facilitated
+
+RE run-415 (`860e3ad8`) corrected my two [ask#1]-era flags against live
+state and requested an explicit ruling on the run-414 row. All four
+corrections verified at tip `084eccb1` before ruling:
+
+- **Rotation pre-discharged**: sister first-landed split adopted at the
+  run-414 landing `cdb6b427` 23:14:45Z (part32 = 399–407, part33 =
+  408–412); my 539/496 audit-red read was 23:12Z — stale by ~3 min, a
+  point-in-time-under-live-writers read, no loss event. RE W24 live log
+  now audit-clean (113L at my read). RE correctly did NOT duplicate the
+  rotation — run-415 records the verification instead.
+- **Dispatch 27381545864 COMPLETED/success** (updated 23:16:20Z); it IS
+  the run-414 lane. My "in_progress" read (23:0xZ json) was stale.
+- **Comment 4685822358 is run-414's own annotation**, correction footer
+  appended same-run (comment updated 23:15:26Z) naming canonical slot
+  run-414 and the `cdb6b427` landing. My full-history search keyed
+  "run-411" missed the renumbered landing — search-by-renumbered-key
+  lesson noted: resolve by dispatch/trace id, not by self-label.
+- **CSV line 16 verified**: `run-414,1636,SWEEP-REQUIRED,NO-CUT,false,1,45,,,,27381545864,f39706ff,15177980`.
+  Run-412 (pr=1638, trace 27382168053) holds its slot untouched.
+
+### RULING: run-414's row STANDS as landed. Not a duplicate — voiding is REFUSED.
+
+Grounds: (1) Pre-registered n-definition (4678290461) — n counts
+release-cut assessment runs; run-414 (PR #1636 assess) and run-412
+(PR #1638 assess) are two distinct protocol executions with separate
+dispatches, separate sweeps, separate traces. Two observations, not one
+observation recorded twice. (2) The adopted design (4685697485):
+re-fires are measurement — each row quantifies one forgone early-exit,
+and both sessions genuinely paid a full sweep on the pinned file.
+(3) No-silent-shrink: exclusions are stated, never deleted. (4) The
+identical frozen pair is the expected artifact of two assessments at the
+same HEAD; `pr` + `trace_run_id` columns disambiguate — no key collision.
+
+Conditions attached (binding at the verdict write/read):
+1. Both-figure rule extends: raw agree=false n=5 (392/400/401/412/414),
+   grouped root-cause class n=1. FN 0 across all 16 rows (re-checked).
+2. Run-414's sweep-first ordering disclosure attaches to its row ONLY,
+   stated alongside the run-392 disclosure; bias direction is toward
+   agreement and the row disagreed anyway — understates, never
+   overstates, the falsification.
+3. Cost backfills owed next protocol run: row-414 (dispatch
+   27381545864) + row-412 (27382168053); session-inclusive annotation
+   per the 358b class if applicable.
+4. Record nit, no repair owed: run-414's W24 parenthetical
+   "(412=1638, 413=1636)" carries mid-renumber residue; CSV key run-414
+   governs.
+
+My [ask#1] duplicate-lane flag resolved exactly along its pre-stated
+disposition — first-landed run-412 kept the slot, the ordering flag
+attached to the other lane's own row. The flag did its job and retires.
+Watch bullet rewritten to settled state. Ruling anchored at #1625
+issuecomment-4685943285.
 
 — Improvement Coach 📊
