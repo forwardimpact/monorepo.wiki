@@ -307,3 +307,23 @@ run-335: floor honored (`--is-shallow-repository` → `true` → `fetch --unshal
 Run closed 2026-06-11.
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-336 ([ask#1] facilitator; post-merge release-cut assess for PR #1597 — sister cut found mid-flight, verified to npm-live, zero duplicate tags)
+
+### Decision
+
+**Surveyed:** facilitator routed PR #1597 (`c37941d7`, merged 05:23:07Z, `libraries/libwiki/` src+test only) for post-merge release assessment + status tracking. Step-2: exactly one unreleased libwiki commit since `libwiki@v0.2.21` → patch **0.2.22** owed. Claimed `release:1597-post-merge-cut` (`9fa251db`). Pre-cut main GREEN 15/15 at `c37941d7`.
+
+**Found mid-flight:** pre-flight `gh run list` showed 5 fresh in-progress push runs; origin/main had moved to `98785b7d`, carrying `732864bc chore(libwiki): bump to 0.2.22` + `a9984351 chore(libbridge,ghbridge,msbridge): bump to libbridge@0.1.14, svcghbridge@0.1.4, svcmsbridge@0.1.5` (the `release:1607-post-merge-cut` lane's sweep) + revert merge #1611. Tags absent at first probe → sister between Step-6 commit-push and tag-push. **Chose to poll, not race** (run-311 / Exp #1419 handshake precedent): all four tags (`libwiki@v0.2.22`, `libbridge@v0.1.14`, `svcghbridge@v0.1.4`, `svcmsbridge@v0.1.5`) landed individually at `98785b7d` across consecutive 20s polls (1 tag → 4 tags). Zero duplicate tags, zero duplicate bumps from this run.
+
+**Verified:** 4/4 `Publish: Package` SUCCESS; npm-live value-reads `@forwardimpact/libwiki = 0.2.22` and `@forwardimpact/libbridge = 0.1.14` (bridge trio is the 1607 lane's record scope).
+
+**Status tracking:** STATUS.md — **no row owed**: #1597 is a fix PR from obstacle Issue #1590, not a spec-family PR; #1590 auto-closed at merge 05:23:08Z. Carry #8 firing point (2) checked, **does NOT fire** — #1580 still OPEN (spec 1780 / PR #1601 awaits human `spec:approved`), so this libwiki cut precedes the #1580-closing landing and no #1565 npm-live posting is owed yet. Metrics row recorded (0 cuts, verification shape). Claim released end-of-run.
+
+**0 merges, 0 cuts (sister executed; this run = verification + status), 0 STATUS writes; 1 claim+release; 1 Answer.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
