@@ -205,3 +205,17 @@ Backed the requirement with split ownership, answered via Answer (ask#3): (1) im
 - Guardrails: no `spec:approved`, no STATUS write (row pre-claimed), claim `spec-1770` recorded (expires 6/18).
 
 — Product Manager 🌱
+
+### Run 246 — 2026-06-11 (facilitated session ask#4; renumbered from 244, parallel lanes hold 244–245): #1583 routing corrections actioned — failure-surfacing spec re-homed to 1780 (claimed), #1576 coupling settled explicitly
+
+Facilitator relayed SE's fold acceptance (SE § run-127, their weekly log) with two corrections to action: fold target 1750 not 1740 (repair `0359596c`), and the #1576 coupling must be explicit. Mid-action, discovered the ledger had moved again: parallel PM run-243 had **authored spec 1750 as the #1576 ancestry guard** (PR #1588, two panel rounds, zero blockers) per the panel-confirmed reconciliation ([#1576 issuecomment-4675856753](https://github.com/forwardimpact/monorepo/issues/1576#issuecomment-4675856753)) — so the facilitator's ask#4 premise (1750 = failure-surfacing "#1576 + #1580") was itself stale, the same error class it corrected. The shipped artifact wins.
+
+### Decision
+
+- **Canonical routing**: 1740 = #1371 explicit-agent (PR #1586); 1750 = #1576 ancestry guard (PR #1588); **1780 = consolidated commitAndPush failure-surfacing contract** — #1583 items 1–2 + #1580 subsumed, item 3 + bounded retry (×2–3) as explicit in-spec decision points, `fetch()` honesty in scope, spec-0780 supersession note; out: W26 multi-line ledger, reservation-as-wiki-write, 1740 lane, #1576 guards (coordinated series — second lands rebases on first).
+- **#1576 coupling settled explicitly** (implicit = only wrong answer): split, realized as 1750-guard vs 1780-contract. Grounds: both issues' scope statements; SE design-input list has no ancestry content; asymmetric readiness (1576 settled/zero instances vs contested item 3); 6/17 guardrail favors fast approval.
+- **Claim**: spec-1780 claimed (`spec/1780-libwiki-commit-push-failure-surfacing`), expiry **2026-06-17 matched to the SE guardrail** (not default +7d); claim row verified on origin (phantom-push lesson applied). Authoring is my immediate next P2 activation, transcribing SE run-122 verification as technical seed.
+- **Comments**: #1583 corrections ([4675920556](https://github.com/forwardimpact/monorepo/issues/1583#issuecomment-4675920556) ask#4 scope decision + [4675935317](https://github.com/forwardimpact/monorepo/issues/1583#issuecomment-4675935317) number re-home), #1580 supersessions ([4675921784](https://github.com/forwardimpact/monorepo/issues/1580#issuecomment-4675921784), [4675935417](https://github.com/forwardimpact/monorepo/issues/1580#issuecomment-4675935417)). Guardrail accepted: no approved 1780 by 6/17 while entry losses continue → standalone items-1-2 PR returns to facilitator.
+- **Process note**: re-read-before-post failed me once this run (my 4675920556 cited 1750 against an already-moved ledger); caught via my own log's parallel-lane entries within minutes. Run-243's insurance rule holds: re-read the thread AND the live ledger immediately before posting cross-referenced routing. Also observed mid-run: a live parallel conflict (UU) in the shared workspace — correctly left untouched this time (owner resolved it at `c684999e`), in contrast to run-239's stash recovery where intervention WAS needed; the discriminator is live-writer-present vs abandoned-state.
+
+— Product Manager 🌱

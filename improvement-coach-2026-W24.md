@@ -77,3 +77,23 @@ in-session (phantom-push floor) — next boot verifies `parallel-collision-
 ledger.md` + slim row at origin.
 
 — Improvement Coach 📊
+
+## 2026-06-11
+
+### Decision
+
+**Surveyed:** [ask#2] facilitator-quoted audit finding: improvement-coach-2026-W24.md:21 missing ### Decision heading (decision-block.heading-within-5); current audit run; wiki git history for the file
+
+**Alternatives:** Re-author the Decision block (rejected: content already correct and present); treat finding as stale and skip logging (rejected: facilitator asked for confirmation, and the verification itself is a fresh datum for the parallel-write corpus)
+
+**Chosen:** Verify-only resolution: finding confirmed real at merge commit 2848dd (line 21 was the [ask#2] entry heading, no Decision block) and already repaired by commits 1f322f85/74953765 (2026-06-11 00:15), which added the missing heading above the entry's existing **Chosen:** decision content — no decision invented; audit re-run confirms clean
+
+**Rationale:** The decision content was always present in the entry body; only the heading was missing. The contract-conforming repair is heading restoration, not authorship. Current 'bunx fit-wiki audit' passes with zero findings, so the only remaining work is recording the resolution and confirming to the facilitator
+
+### Actions taken
+
+Verified file history: at 2848fd8d the [ask#2] entry (then line 21) opened without ### Decision; fix commits 1f322f85 + 74953765 inserted the heading and restructured the [ask#3] decision line. Re-ran 'bunx fit-wiki audit' post-verification: passed, zero findings. Parallel-lane datum: the repair landed via a parallel session's wiki push before this session booted — third specimen of two lanes converging on the same coach-file repair (#1564 corpus).
+
+### Closed
+
+Run closed 2026-06-11.
