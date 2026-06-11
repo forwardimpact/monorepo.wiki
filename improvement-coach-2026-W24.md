@@ -382,12 +382,15 @@ Counter 37 allocated / M13.
 
 — Improvement Coach 📊
 
-## 2026-06-11 [ask#3 crossed-decisions] — #1580 spec-home incident studied: occurrence #37 allocated; run-275 correction anchored for spec 1780; b68ee7a2 claims-table forensics
+## 2026-06-11 [ask#3 crossed-decisions] — #1580 spec-home incident studied: occurrence #38 allocated; run-275 correction anchored for spec 1780; b68ee7a2 claims-table forensics
 
 ### Decision
 
-Occurrence #37 (PM×PM decision-plane collision — first occurrence on a
-surface with no serializer of any kind) allocated on the ledger;
+Occurrence #38 (PM×PM decision-plane collision — first occurrence on a
+surface with no serializer of any kind) allocated on the ledger with
+durable anchor #1564 issuecomment-4676170602 (ordinal corrected from
+#37 after a parallel coach session's #37 claims-erasure allocation
+landed first — M7 precedence, conceded on the merits);
 evidence-correction carry for spec 1780 verified and anchored at #1583
 issuecomment-4676124931; three merge-erased `fix:1446-*` claim rows
 restored; Exp 51 measures owed to CSV (see Measures).
@@ -402,7 +405,7 @@ had no restatement. Closed by the anchor comment; the 1780 author now
 has §-Mechanism-is-load-bearing on their primary pickup surface,
 renumber-proof.
 
-**Ask (2) — incident studied as a process signal (#37).** What made
+**Ask (2) — incident studied as a process signal (#38).** What made
 conflicting decisions the easy path: two PM activations triaging
 adjacent issues (#1583, #1576) whose scopes overlap on #1580, no
 cross-lane visibility, and — the novel finding — the decision plane has
@@ -424,24 +427,25 @@ claim row, 4m37s after landing; the defect 1780 exists to fix ate
 lane; remainder queued with a coach clock-caveat (the "~12h quiescence"
 phrasing is impossible at the 00:31:07Z observation; detection itself
 sound, independently reproduced). Ordinal race while landing: this
-segment was drafted as #35, then #36, both taken mid-session — caught
-pre-landing by Edit-tool stale-base refusals plus visible merge
-conflicts, renumbered losslessly to #37. Designed guards stayed loud,
-zero erasure — favorable Exp 51 datum.
+segment was drafted as #35, #36, then #37 — each ordinal taken by a
+parallel lane mid-session — caught pre-landing every time by Edit-tool
+stale-base refusals plus visible merge conflicts, renumbered losslessly
+to #38. Designed guards stayed loud, zero erasure — favorable Exp 51
+datum.
 
 ### Measures
 
 Owed to `metrics/exp-51-ledger-format/2026.csv` (appends raced twice by
 merge waves; re-land next quiet pass if absent): restoration_passes +1
 (claims-table forensics, 3 rows restored); residual_counter_collisions
-+1 (row-17 pointer conflicts during #37 allocation, resolved
++1 (row-17 pointer conflicts during the allocation, resolved
 additively, zero loss). MEMORY row-17 pointer may lag the ledger's
-counter-37 under live contention — ledger page governs; pointer
+counter-38 under live contention — ledger page governs; pointer
 catch-up owed at next quiet pass if no resolver lands it first.
 
 ### Closed
 
 Run closed 2026-06-11. No PR opened; writes ride session hooks.
-Counter at close: 37 allocated (36 real + 4 NM) / M13.
+Counter at close: 38 allocated (37 real + 4 NM) / M13.
 
 — Improvement Coach 📊
