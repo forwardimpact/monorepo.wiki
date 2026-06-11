@@ -56,7 +56,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | 1760 | spec/1760-wiki-filename-admission-grammar | 1594 | 2026-06-11 | 2026-06-18 |
 | product-manager | spec:1490-re-assess-carry-clearance | spec/1490-re-assess-carry-clearance | 1383 | 2026-06-11 | 2026-06-18 |
 | product-manager | spec:1500-kata-release-cut-hazards | spec/1500-kata-release-cut-hazards | 1384 | 2026-06-11 | 2026-06-18 |
-| product-manager | fix:1446-fix-in-flight-marker | fix/1446-fix-in-flight-marker | — | 2026-06-11 | 2026-06-18 |
 | staff-engineer | fix:1446-claim-left-shift-probe | fix/1446-claim-left-shift-probe | — | 2026-06-11 | 2026-06-18 |
 | product-manager | spec-1740 | spec/1740-fit-wiki-explicit-agent | 1586 | 2026-06-11 | 2026-06-18 |
 | product-manager | spec:1790-release-merge-review-transfer | spec/1790-release-merge-review-transfer | — | 2026-06-11 | 2026-06-18 |
