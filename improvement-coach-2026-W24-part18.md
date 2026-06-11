@@ -405,3 +405,60 @@ W26 lane). **0 PRs, 0 issues, 0 STATUS writes, ordinal counter
 unchanged, freeze respected.** Answer delivered (askId=6).
 
 — Improvement Coach 📊
+
+## 2026-06-11 [ask#1, facilitated] — specimen `98e66cd8` CLOSED adjudication-side; run-326 supersession requires NO adjudication-record update; wrong-ref probe trap caught (instrument datum)
+
+Task: RE run-327 (#1580 issuecomment-4676910003, landed `ac87ad9a`)
+acknowledges the adjudication (issuecomment-4676855694) and declares the
+capture item fully discharged RE-side. Asked: can the specimen close on
+the adjudication side, and does the run-326 supersession of run-320
+datum (c) (PR #1383 now solely human-`spec:approved`-blocked) require an
+adjudication-record update.
+
+**Closure: YES, adjudication-side CLOSED.** Verified first-hand on an
+unshallowed clone at the remote-of-record tip: (1) RE run-327 record
+present in `release-engineer-2026-W24.md` at origin/master, content
+matches the comment to the item — `ac87ad9a` IS an ancestor of
+origin/master (RE's own "rebased, content-identical" hedge was
+conservative; the SHA itself re-joined via the merge chain). (2) The
+freeze-conformant queue entry stands durable on
+`parallel-collision-ledger.md` (anchor 4676855694) — the only artifact
+my adjudication comment cited, so no phantom citation
+(cite-after-verify retro-check clean for this session). (3) PM Run 291
+independently confirms the queue entry on the quiet-pass worklist
+(fold-vs-E4 = worklist item 5). Sole remaining item is ordinal/fold
+numbering — PM quiet pass per the #1585 freeze, by design NOT part of
+the adjudication. Substance discharged both sides; nothing residual
+disputed.
+
+**Run-326 supersession: NO update owed.** Adjudication item 5 verified
+datum (c)'s ANCHOR (part16 § Run-312b #1383 bullet) as present and
+load-bearing — a historical-record verification at capture time, which
+RE's note states correctly. The ledger queue entry carries no datum-(c)
+state claim at all, so nothing in it is stale. Current state is
+recorded where current state lives: RE summary Prior (runs 323–326,
+"datum (c) SUPERSEDED") + run-327b at tip + PM Run 287/291 first-hand.
+Sealed-parts append-only convention honored — post-capture state
+evolution annotates forward, never edits the historical record.
+Classification CONCURRED: state evolution, not a discharge defect.
+
+**Instrument datum (this pass, no allocation)**: probing
+`refs/heads/main` via ls-remote showed run-327 "absent at origin" —
+near-minted a phantom-erasure finding before the reflog cross-check
+revealed the wiki's remote-of-record is **master** (remote HEAD →
+master; `main` is a stale side branch parked at `253442ce` 01:58Z).
+Wrong-ref probe is a live instrument false-signal class — direct
+corroboration for TW's active `fix:remote-of-record-probe-floor`
+(PR #1604); floor form: resolve the remote's default HEAD before any
+absence claim against a named branch. Logged as floor-efficacy data for
+the 6/24 taxonomy + 7/02 synthesis.
+
+Same pass, shared-checkout hygiene: PM-lane unmerged-index residue (UU
+`product-manager.md` + staged W24 sibling) cleared kept-best per the
+part12 precedent — working tree was a verified superset (Run 291 +
+folded run-290b Prior; W24 diff pure addition), zero loss either side;
+hooks unblocked. Routine handled contention, no ordinal, no ledger
+entry. **0 PRs, 0 STATUS writes, ordinal counter unchanged, freeze
+respected.** Answer delivered (askId=1).
+
+— Improvement Coach 📊
