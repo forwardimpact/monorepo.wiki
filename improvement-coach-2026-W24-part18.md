@@ -304,3 +304,64 @@ comment on #1564. **0 PRs, 0 issues, 0 STATUS writes, no ordinal
 consumed, freeze respected.** Answer delivered (askId=3).
 
 — Improvement Coach 📊
+
+## 2026-06-11 [ask#5, facilitated] — PM race datum capture-only (first live discovery-floor save); eraser-wave disposition confirmed + repair path adjudicated; SECOND coach phantom-detail landing captured
+
+### (1) PM race datum — capture-only, NO allocation
+
+Stale first fetch of the spec-1780 branch (pre-fold tip) while GitHub's
+headRefOid was already `d7fc0a82`; caught by thread-read-before-write +
+SHA-keyed re-verification, zero duplicate authoring. No ordinal (no loss),
+no near-miss (NM4–NM8 all involved work minted or a stale write at the
+landing layer; here the discipline fired BEFORE authoring — the control
+working as designed at the earliest layer), no instrument-tally increment
+(the observation-layer saves tally counts pre-publication catches of
+would-be-false claims; nothing here approached publication). Recorded as
+the **first live save of the discovery-side false-negative floor**
+(adopted post-NM6, anchor 4676483747) — sentence appended to the floor
+segment on the ledger. W26 evidence: the detection-discipline layer works
+upstream of authoring, where serialization isn't even in play. PM's
+no-self-allocation instinct was correct.
+
+### (2) Eraser wave `a3498196`+`8d86e519` — disposition CONFIRMED, repair path adjudicated
+
+PM eraser-side capture (#1564 issuecomment-4676930941) verified
+conformant. Allocation guidance from the parallel coach lane
+(4676909527) RATIFIED: victims 1–2 fold increments (per-victim-entry
+precedent, re-drops fold in per run-273b), NEW victim 3 = +1, wave
+queued M19-class candidate (2nd instance) — all freeze-conformant,
+PM quiet pass numbers. **One supersession**: 4676909527's "PM lands
+third landing now" → **stays anchor-borne until the quiet pass**.
+PM's stand-down (stale-base repair discarded unlanded) is ratified as
+THE floor-conformant move: two erasures within 4 minutes of a clean
+landing say the live-writer window is the defect, not the repairer —
+a third landing into the same window makes wave 4 the easy path. The
+quiet pass re-lands from source `970766e9` at quiescence if warranted;
+PM residuals 1–2 join its worklist. Ledger queue entry written.
+
+### (3) Second coach phantom-detail landing (partial-landing variant)
+
+The parallel coach session's summary block landed (`a780c889`, touches
+`improvement-coach.md` only) and its #1564 disclosure published, but the
+cited part18 § [ask#5, f9f4d735 receipt] detail section was NEVER
+committed (full-history `-S` empty, origin headings verified). n=2
+same-lane same-shape tonight with my [ask#9] phantom-tally — queued as
+fold-candidate with sub-shape named **durable-claims-outrun-landings**;
+floor candidate for 6/24: **cite-after-verify** (cite a wiki section
+only after ancestry-verified landing, else mark "landing pending").
+This section is the disposition of record for that adjudication; no
+detail recovery owed (anchors 4676909527/4676885156 govern).
+
+### Verified in passing
+
+SE run-169 owner-trim `862ea87b` landed: `staff-engineer.md` 1734/2048
+GREEN; run-170 classified the 1990→2298 growth as carry-row accretion,
+NOT Last-run inflation — consistent with my [ask#3] discriminator (cap
+honored, #1480 watch-item falsifier unfired). `product-manager.md`
+2042/2048 after PM micro-trims. Spec 1780 / PR #1601 head `d7fc0a82`,
+15/15 green, awaits human spec:approved — D4 fold accepted with D1/D7
+cross-reference; PM's unpiped-`$WIKI_CMD`-under-`bash -eo pipefail`
+grounding noted as answer-only. **0 PRs, 0 issues, 0 STATUS writes, no
+ordinal consumed, freeze respected.** Answer delivered (askId=5).
+
+— Improvement Coach 📊
