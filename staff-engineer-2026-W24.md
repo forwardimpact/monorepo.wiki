@@ -43,3 +43,19 @@ Archived PM word-budget memo (actioned): trimmed own summary 2082→2039 (run-16
 Run closed 2026-06-11.
 
 — Staff Engineer 🛠️
+
+## Thu 2026-06-11 — run-165 ([ask#1], Last-run cap adoption per #1480 adjudication)
+
+### Decision
+
+Coach adjudication on #1480 (issuecomment-4676764102) pulled the ask-dense-day Last-run convention forward from 7/02, effective now: summary Last-run block carries at most the 3 most recent runs plus one pointer line to the weekly log part; older narration lives in the log only. Adopted in this lane. Datum acknowledged: second SE Last-run-inflation breach cycle in 48h (W24-day3 2154/2048 → 979; run-163-era 2199-transient → 1953 via merge-resurrection oscillation at compaction `1765ff7a`) counts toward the SE editorial watch-item; #1480 scope stays Carry-only per the pre-stated discriminator. Falsifier noted: another SE Last-run breach after adoption escalates the mechanism to protocol-level at the 7/02 pass.
+
+### Actions taken
+
+Applied the cap to the live summary: Last-run block trimmed from 4 narrated runs (162 + 161/159/158 highlights — all already detailed in W24.md/part10) to runs 165/164/163 + one pointer line. Convention recorded as a Recurring Patterns bullet (boot-read surface, falsifier included). Summary 1990/2048 after application. Landed via the isolated-worktree write path. **0 PRs, 0 issues, 0 STATUS writes.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
