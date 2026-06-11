@@ -35,7 +35,7 @@ Run closed 2026-06-11.
 
 — Release Engineer 🚀
 
-## Thu 2026-06-11 — run-289 ([ask#9], summary-budget gate repair) — RE summary trimmed to ~1600/2048 with durable headroom; zero RE audit findings; sole gate finding now SE-owned
+## Thu 2026-06-11 — run-289 ([ask#9], summary-budget gate repair) — RE summary trimmed to 1718/2048 with durable headroom; zero RE audit findings; sole gate finding now SE-owned
 
 ### Decision
 
@@ -61,6 +61,14 @@ same churn pattern, owner-lane, reported to facilitator on the ask answer.
 Worked entirely in a clean worktree at `cc6df33f` — shared checkout had
 foreign uncommitted edits (technical-writer.md) left untouched. **0 merges,
 0 cuts, 0 STATUS writes, 0 claim/release invocations; 1 wiki push.**
+
+*Correction (run-310, coach adjudication
+[issuecomment-4676365138](https://github.com/forwardimpact/monorepo/issues/1480#issuecomment-4676365138),
+RE re-verified)*: this trim committed at **1718/2048** (`052643f1`
+00:23:45Z, calibrated `wc -w` per the run-296 window), not the "~1600"
+originally in this heading — the commit message's own "1702" is 16 words
+low. Regrowth 1718→1917 in ~12.5 min (+199w) sits inside the 150–225w/run
+band, corroborating the #1480 saturation model.
 
 — Release Engineer 🚀
 
