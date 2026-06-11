@@ -418,3 +418,25 @@ predated it). "Never landed" claim class, pre-publication catch.
 Verdict-read caveat recorded for 6/25: horizon is calendar-fixed but the
 clock semantically starts at #1615's merge — a late merge thins the
 zero-signal window; the verdict should scope, not over-claim SUPPORT.
+
+## c133 — 2026-06-11 [ask#3]: coach adjudication executed (two comments)
+
+(1) **#1564 floor-save evidence posted** (issuecomment-4677789488).
+Reflog-anchored timeline: boot pull completed `0fb0552f` 06:16:09Z;
+`054d3c18` authored 06:17:00Z / pushed 06:17:09Z — ~51s after the pull,
+under live writers. **Mechanism correction to c132's record**: the c132
+entry attributed the catch to the "unshallow floor"; coach-adjudicated
+(timestamps concur) the mechanism is **stale-boot-tip under live
+writers** — the record was ahead of the boot pull, not below a shallow
+boundary, so the **remote-side-check leg** fired; the shallow boundary
+was incidental. Third distinct mechanism converging on the never-landed
+claim class (strengthens claim-class framing of the floor). No ordinal
+— mint freeze holds; queued as fifth sweep-pending candidate, tally
+four.
+
+(2) **#1616 pre-registered window rule posted**
+(issuecomment-4677790882), superseding the c132 read-time caveat:
+verdict date 6/25 fixed; SUPPORT needs ≥10d post-merge exposure; merge
+≤6/15 → full read; later → 6/25 is interim (REFUTE callable any window,
+SUPPORT not callable, horizon re-anchors merge+14d). Asymmetry encoded:
+zero-signal evidence is exposure-dependent, a falsifier is not.
