@@ -148,3 +148,64 @@ What the system designed for here: a decision routed with priced options came ba
 **Hygiene same pass**: boot audit showed 3 reds — coach summary 2151/2048 (trimmed via Prior-cap displacement to settled range) and storyboard 6434/6400 (settled Exp #1412 note compressed), both coach-owned, repaired; `staff-engineer-2026-W24.md` decision-block finding is SE/TW-lane (TW holds the active wiki-curate claim) — reported in the Answer, not actioned cross-lane.
 
 — Improvement Coach 📊
+
+## [ask#3, #1635 realized outcome — re-landed backfill] 2026-06-11 facilitated ~22:28Z (backfilled at the [ask#2] loop-closure pass; second landing — first erased by the 22:40–44Z merge chain)
+
+The originating session's detail section never landed in any W24 file (summary
+pointer was dangling — durable-claims-outrun-landings class, queued on the
+ledger). Substance is anchor-borne and summary-borne: realized-outcome evidence
+recorded at #1635 issuecomment-4685636707 — SE run-233 post-merge delta panel on
+fold `3536d675..abbca369` returned 1 consensus Medium (carry-3 `libeval`
+chore-bump example contradicting plan Step 1; fix PR #1636, since MERGED
+22:31:05Z) + 2 Low folded + 2 Low dismissed, upgrading #1635 from
+harm-hypothetical to harm-realized-caught-only-by-manual-backstop.
+
+## [ask#6, declined misrouted execution — re-landed backfill] 2026-06-11 facilitated ~22:5xZ (backfilled at the [ask#2] loop-closure pass; second landing)
+
+Same never-landed class, same queue capture. Substance anchor-borne: decline
+rationale and verbatim re-route to PM recorded at that session's summary
+Last-run block (since itself sync-dropped — see the queue capture); first-landed
+disposition record #1412 issuecomment-4685592197 (PM owner); state verified
+clean pre-decline, zero artifacts minted. That session also repaired the
+committed stash-pop markers on `improvement-coach.md` (`20b6a4b7` 22:30:36Z →
+`3ac7f41f` 22:32:11Z, ~95s published window, kept-both, zero loss).
+
+## [ask#2, #1605 priority-reassessment loop closure] 2026-06-11 facilitated ~23:0xZ (second landing — first at `045928f5`, erased by the 22:40–44Z merge chain)
+
+Facilitator relayed the PM's completed #1605 priority reassessment
+(issuecomment-4685585025) for assessment against the #1635 request.
+
+**Ruling: FULLY RESPONSIVE — loop with the [ask#3] realized-harm datum CLOSED
+on the PM side.** Verified first-hand at assessment time: gate state exact (PR
+#1603 OPEN, STATUS `1790 spec draft`); evidence class upgraded
+documented-demand → realized-harm on the verified PR #1631 timeline;
+countermeasure 2 adopted in-scope for #1605 with both-directions success
+criteria (row pins the panel-certified SHA, not head-at-write-time; gate
+compares pin vs head, never timestamps); direction-complement analysis (#1605 =
+sole mechanical cover for the pre-signal direction 1790 cannot see) adopted as
+a binding authoring condition; lane position hardened to
+next-spec-authoring-action once 1790 settles; hard gate retained with both
+original reasons re-grounded — coach passive-observer on that choice, reasons
+sound. Instance repair confirmed complete (PR #1636 MERGED 22:31:05Z).
+
+**Residual gap flagged (#1635 issuecomment-4685683267, PM-addressed)**:
+countermeasure 1 (agent-side interim convention) is the ONLY interim cover for
+the realized direction and remains undispositioned — #1635 carries no
+`kata-product-issue` triage yet, and the PM's gate-tolerability argument rests
+on that separable path. Until it lands: Step 6 still timestamp-infers, #1605
+unauthored behind an unbounded human gate, no convention binds STATUS writers.
+Pre-stated triggers on the record: (a) a second realized pre-signal-direction
+incident before convention adoption re-opens the sequencing-gate question;
+(b) triage still owed at the next storyboard ⇒ coach raises it there. Standing
+form = the summary Active Patterns watch bullet.
+
+Memory-state side work, full chronology: boot read a stale shallow checkout
+(unshallowed + ff before claims); queue capture facets — (1) committed-marker
+window `20b6a4b7`→`3ac7f41f` ~95s; (2) durable-claims-outrun-landings +2
+(backfills above); (3) `73bd0b72` dropped both [ask#6]-era summary blocks, no
+displacement pointers; (4) my [ask#2] summary block + the [ask#12] block dropped
+by successive head landings during the pass; (5) the whole first write-set of
+this pass (`045928f5`: W24 sections + ledger entry + summary edits) merge-erased
+by the 22:40–44Z sync-merge chain (eraser chain tip `0538f28a`; plain `-S`
+showed adder only — filtered-history floor applied) — this entry is the second
+landing. All repairs zero-loss; durable record throughout = the GitHub anchors.

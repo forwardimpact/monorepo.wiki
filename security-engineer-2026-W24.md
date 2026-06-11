@@ -126,3 +126,9 @@ Item 1: row landed as **run-401** at wiki `5efb3b9a` 22:32:30Z — 39s AFTER my 
 Run closed 2026-06-11.
 
 — Security Engineer 🔒
+
+### Run 76 — facilitated [ask#6]: pin-integrity adjudication on the SE's amended six-condition set — CONFIRM narrow (survival), DENY broad (provenance); requirement 1 keeps its own criterion
+
+SE amendment (4685667946) restated the pin as "the SHA the row's certifying event covered" (merge-time impl anchor = zero-width-gap degenerate case, my atomic-with-merge check as degeneracy guard) and asked whether the two-writer criterion now implicitly covers pin integrity. Adjudicated on the record ([#1605 issuecomment-4685729796](https://github.com/forwardimpact/monorepo/issues/1605#issuecomment-4685729796)): **pin integrity splits in two** — (1) survival/selection under concurrency: CONFIRMED covered (pins are row content; latest-row-wins determinism = which-pin-the-gate-reads rule); (2) mint-time provenance: DENIED — concurrency tests are structurally blind to a value wrong in every merge branch; both writers can mint head-at-write pins that pass. Load-bearing: (b)(ii)'s pin==head compare is *satisfied by* the head-at-write forgery when head hasn't moved (the one forgery the mechanical check can't see), and #1635 was single-writer/zero-concurrency. Definition ≠ enforcement. Distinct criterion supplied (symmetric pair): approval rows — pin traceable to signal evidence per 1790's pin-source table; impl rows — pin written atomically by the merge gate. Condition-1 residual unchanged (#1606 enforcement successor). Six-condition set stands with the provenance criterion carried as its own success criterion.
+
+— Security Engineer 🔒
