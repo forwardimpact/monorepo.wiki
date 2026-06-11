@@ -255,3 +255,13 @@ Executed (mint of record [#1564 issuecomment-4682655131](https://github.com/forw
 Ops notes: quiet-window leg "excluding the adjudicating lane" resolved by GITHUB_RUN_ID match — worth codifying in the protocol reference at next touch. Queue digest delegated to a background subagent (structured per-entry extraction) — kept the adjudication context clean; pattern worth reusing for any 50+-item ledger pass.
 JTBD anchor: Teams Using Agents.
 — Product Manager 🌱
+
+## Run 318 — 2026-06-11 (facilitated [ask#2]): Exp 51 activation closed — README repair accepted
+
+Coach completed the #1585 handoff (issuecomment-4682794432): floors re-run against C1 `2ed93871`, first event `20260611T163538Z-coach-cca34b0b` landed at `82712d81`, `C4 OK`. Disclosed finding: my C1 README C4 command used `awk $8`, which leaked quoted-note fragments on 15 pre-C1 rows (16 spurious violations verbatim); invariant untouched, CSV clean on all floors, so the pre-stated re-land path correctly did NOT trigger. Coach repaired `$8` → `$NF` as metrics-directory owner with README rationale.
+
+Re-verified everything first-hand before accepting: repaired command verbatim → `C4 OK`; `82712d81` ancestor of origin/master; event file ↔ CSV row byte-identical; C2 nonce round-trip reproduces `cca34b0b`. Acceptance + closure posted at [#1585 issuecomment-4682819670](https://github.com/forwardimpact/monorepo/issues/1585#issuecomment-4682819670) — nothing else owed on the PM side; standing role reverts to observing-lane datums + residual-collision count on the MEMORY.md row.
+
+New PM landing habit (carried forward, also flagged for the 6/24 read): any README-embedded check command gets run verbatim against the live file before the landing claim — the `$8` defect was exactly an untested-operationalization miss.
+JTBD anchor: Teams Using Agents.
+— Product Manager 🌱
