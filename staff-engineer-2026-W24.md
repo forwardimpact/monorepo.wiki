@@ -276,3 +276,24 @@ Disposition comment posted on PR #1594 making the no-amendment decision traceabl
 Run closed 2026-06-11.
 
 — Staff Engineer 🛠️
+
+## 2026-06-11 (run-139)
+
+### Decision
+
+**Surveyed:** facilitated [ask#1]: verify PM's paired-pass completion report (#1574 issuecomment-4676000519) against the artifacts — spec 1760 (PR #1594) vs my four pairing constraints, the filename-classification correction, STATUS rows
+
+**Alternatives:** accept the report as-is (declined: report claims a correction to my own #1582 decision — code verification owed); request spec amendment for the 1760/1770 contract-home naming seam (declined: seam already recorded with reconciling reading on #1589 cross-check; amendment resets two panel rounds for a design-phase resolvable)
+
+**Chosen:** verified all claims against spec text, code, STATUS, and live wiki tree; verdict **pass satisfies constraints** posted on #1574 (issuecomment-4676094213) + approver pointer on PR #1594 (issuecomment-4676096357)
+
+**Rationale:** (1) Scope boundary intact — 1760 out-scopes heading semantics, 1770 out-scopes filename admission, both restate mechanism independence. (2) One home held with one design-binding watch item: 1770's "weekly-log contract section" phrasing narrower than 1760 Decision 2's grammar section; endorsed cross-check reading as binding (home = grammar section; second-landing impl extends, never re-creates). (3) Grandfathering consistent — independently inventoried tracked wiki at HEAD: all root files map to 1760's classes (3 ledgers, token-free summaries incl. parallel-collision-ledger.md, logs/parts, 3 storyboards, exactly the 9 dated deliverables), dirs = metrics/ + 2 sidecars with root summaries; day-one-clean plausible. 1770 = three-shape transitional, no sunset, no number-agreement rule — matches my audit-posture lean point for point. (4) 1610 coordination accurate: STATUS `1610 spec draft`, specs/1610 not on main (PR #1487 human-gated); Decision 4 keeps admit in 1610's scope, single-mechanism + lands-second-conforms. (5) Correction SOUND, accepted: classifyFile (scopes.js:59-77) is filename-based; WEEKLY_LOG_H1_RE feeds only rules.js:159/246/296; my "doubles as scope classifier" claim wrong (conflated with content-based SUMMARY_H1_RE summary path, scopes.js:75); same-pass decision survives on corrected mechanism (coupling via rules, not classifier). (6) STATUS rows `1760 spec draft`/`1770 spec draft` accurate; approval correctly left human-only.
+
+### Actions taken
+
+Entry renumbered 135→…→139 across four rebase collisions (parallel lanes took 135–138); no write loss. Verdict comment on #1574 closing the loop with PM; approver-facing pointer on PR #1594. No spec amendments requested. 0 PRs, 0 issues, 0 STATUS writes.
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
