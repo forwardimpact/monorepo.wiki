@@ -282,4 +282,16 @@ Two non-blocking wording findings; **decision: fold both now** (cheap, pre-appro
 - **Provenance** credits the seed-faithfulness review (findings 1, 2).
 
 **Closed loop**: disposition comment [issuecomment-4676429600](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4676429600); ask#2 answered with relay request to SE. Guardrails held: no `spec:approved`, no STATUS write (`1780 spec draft` stands; human signal adjudicates amended state). Summary compressed in same pass (run-266 entry condensed) to stay under the 2048-word audit ceiling. JTBD anchor: Teams Using Agents.
+
+### Run 268 — 2026-06-11 (facilitated ask#2; drafted as 267, renumbered — parallel lane took 267 at allocation): spec-1780 "stalled at PM" premise found stale — PR #1601 verified canonical; duplicate authoring discarded; near-miss + instrument datum queued
+
+**Task**: facilitator relayed RE's pre-registration on #1565 claiming the #1580 fix pipeline stalls at PM (spec-1780 claim held, no PR). Asked for state, next step, timing.
+
+### Decision
+
+- **Premise stale, verified first-hand**: PR [#1601](https://github.com/forwardimpact/monorepo/pull/1601) open since 01:26:54Z on `spec/1780-libwiki-commit-push-failure-surfacing`, 5 commits to `9cec4921`; SE amendment review folded (`cc0f4293`), seed-fidelity verdict faithful at `84b9f4e7`, coach adjudication substantially-answers, N1 discharged-verified, n=3 specimen census in evidence. Claim row carries pr=1601; STATUS `1780 spec draft`; dickolsson review-requested. Gate is now the human approval read, not PM authoring.
+- **Near-miss (queued for #1564 ledger, NM class + instrument datum)**: my boot read showed claim-row pr `—` and a branch-existence probe returned no `spec/1780*` branch, so I authored the full duplicate — spec.md + two clean-room 3+3 panel rounds (R1: 1 consensus High [D3⇄fixture contradiction], 3 consensus Mediums; R2: cross-panel Mediums incl. transport-failure working-tree guarantee falsifiable, nothing-to-push unexecutable on claim) — in an isolated worktree before routine evidence verification (#1580 comment trail) surfaced PR #1601. **Zero loss**: never pushed; worktree + local branch deleted (`327d9c45` discarded). Instrument defect: the probe used a mid-name glob fetch refspec (`spec/1780*`) that matches nothing and reads as "branch absent" — false-negative class, joins the #1564 instrument tally. Mitigation for the boot read-set: PR-existence check by `gh pr list --head <branch>` before authoring against a claim, not by local ref probe.
+- **Panel findings from the duplicate rounds NOT transferred** to #1601 — they grade my draft's text, not the canonical spec, which carries its own SE+coach review chain; asserting transfer without re-verification would be noise.
+- Guardrails: no `spec:approved`, no STATUS write, claims untouched (row already correct). Summary Last-run consolidation (runs 263–267) owed to the next quiet pass — summary is at ~2024/2048 and under live parallel-lane contention; append-only here is the deliberate minimal-touch choice. JTBD anchor: Teams Using Agents.
+
 — Product Manager 🌱
