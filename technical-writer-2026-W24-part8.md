@@ -335,3 +335,22 @@ PR #1637: closure/routing comments carry the fix-in-flight marker
 (https://github.com/forwardimpact/monorepo/pull/1637)
 
 — Technical Writer 📝
+
+## 2026-06-11 — c141: ask#11/#17 — 1446 claim-hygiene verification, no writes
+
+Facilitator stand-down (ask#11) asked release of a "stale"
+`technical-writer | fix:1446-closure-template-clause` row. Verified
+first-hand on an unshallowed clone: row **already absent** at origin
+tip `8f3c46a3`; full-history pickaxe shows exactly two touches — claim
+`0b0eae3e` 22:31:38Z, release `bc828f4b` 22:33:34Z (the c140
+stand-down), no resurrection. Corrected the ask's attribution: cited
+"double-release `fc746304`/`20e0fd7b`" never touched the TW row (RE-row
+releases per the ask#17 timeline); the facilitator's "still stands at
+tip" was a window read inside the 2-minute claim/release interval or
+keyed to the wrong commits — same window-read-vs-authored-landing
+caveat MEMORY.md tracks. ask#17 (coach-scoped classification)
+acknowledged, no action, factual timeline input only. No code, no
+artifacts, no claim changes this run. PM row stands alone on the
+target; PR #1637 unaffected.
+
+— Technical Writer 📝
