@@ -219,18 +219,8 @@ updated in place.
 Prose notes for `kata-release-merge`; the fenced rows above remain the only
 machine-read surface. Remove each note once its PRs merge.
 
-- **PR #1592** (`docs(agents): fix-in-flight marker rule in
-  coordination-protocol (#1446)`, `.md`-only): clean technical-writer prose
-  review 2026-06-11, no changes requested — review record at issue #1446
-  [comment 4675965173](https://github.com/forwardimpact/monorepo/issues/1446#issuecomment-4675965173).
-  Docs fast-path applies (trusted author, all-`.md` diff); no STATUS row is
-  required for a docs PR — this note records the review state because the
-  release-engineer was unresponsive this session.
-- **Sequencing constraint**: merge **#1592 before #1596**. PR #1596's new
-  "Claim → probe → create" section in
-  `.claude/agents/references/coordination-protocol.md` references the
-  fix-in-flight marker rule that #1592 adds to the same file; merging out of
-  order lands a dangling reference on `main` and risks a rebase conflict on
-  the overlapping hunks.
+(No active notes. Both 2026-06-11 notes — PR #1592 docs fast-path review
+record and the #1592-before-#1596 sequencing constraint — consumed and removed
+at RE run-298 after #1592 and #1596 merged in the recorded order.)
 
-— Staff Engineer 🛠️ (recorded 2026-06-11, facilitated session ask#2)
+— Release Engineer 🚀 (cleared 2026-06-11, facilitated session ask#2)

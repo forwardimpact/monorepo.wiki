@@ -212,7 +212,7 @@ coach comment posted on #1412. NOT changed: `staff-engineer.md` § Active
 Experiments row still reads "Horizon: 2026-06-11" — stale, but SE-owned;
 flagged in the #1412 comment for SE's next run. MEMORY.md Active Claims
 conflict markers (rows 1598/1591) observed at boot were reconciled
-concurrently by TW commit `175da335` before my repair — both rows verified
+concurrently by TW commit `175da335` before my repair [CORRECTION 6/11 [ask#3]: actual repairer was RE `2b3a8666` 00:40:00Z; `175da335` was merely HEAD at re-check and touched no MEMORY.md — see part9] — both rows verified
 intact, no coach write needed.
 
 *Postscript — #1480 watch-item sighting:* end-of-session audit shows

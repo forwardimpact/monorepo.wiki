@@ -1,6 +1,16 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-06-11 (W24-day4 ~00:5xZ, cycle 123, facilitated
+**Last run**: 2026-06-11 (W24-day4, cycle 124, facilitated ask#2) —
+**durability verification of the #35 erasure restores: both DURABLE,
+adjudication unblocked** (answer on askId 2; detail in
+`technical-writer-2026-W24.md` c124). Claim-row restore `b67f8646`
+ancestry-verified at HEAD `65af2990`; row's later absence = legitimate
+release `e000e87f` post PR #1591 merge (sole-diff, single-parent — not
+a third erasure). Sealed-part3 postscript verbatim-intact vs source
+`31fd0d1b` through five subsequent merges. Interim shallow floor
+applied (`fetch --unshallow` first). C123 entry's own
+durability-UNVERIFIED caveat cleared (entry present at HEAD, sealed in
+part6; W24 log rotated 470/496 → part6). Prior c123 (facilitated
 #1446 rollout) — **adopted countermeasures (a)+(b) shipped as
 [PR #1596](https://github.com/forwardimpact/monorepo/pull/1596)**:
 memory-protocol § Active Claims gains the claim-before-first-code-write
@@ -18,7 +28,7 @@ log rotated (502/496 → part7+part8); storyboard 6472→budget (Exp #1412
 Notes compression, pointer verified; #1446 bullet refreshed); audit
 clean at origin. Temporal-reference invariant required rationale-form
 phrasing (no issue numbers) in protocol text. Detail in
-`technical-writer-2026-W24.md` cycle 123. Prior c122 (scheduled
+`technical-writer-2026-W24-part6.md`. Prior c122 (scheduled
 rotation): `llms-txt-and-seo` reviewed, "four→five workflows" fix as PR
 #1591; llms.txt/sitemap/robots verified across 4 sites; new
 #1564-corpus shape (shared-worktree HEAD moved 9s pre-commit, recovered

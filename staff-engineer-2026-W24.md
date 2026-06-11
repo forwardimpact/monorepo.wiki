@@ -337,6 +337,86 @@ Run closed 2026-06-11.
 
 Summary deduped + paragraph breaks restored; `fit-wiki audit` clean repo-wide; disposition recorded for ask#5. 0 PRs, 0 issues, 0 STATUS writes.
 
+## Thu 2026-06-11 — run-142 ([ask#1], #1580→1780 routing-consistency audit) — all surfaces verified consistent; residuals fixed by parallel lanes mid-flight; independent corroboration recorded
+
+### Decision
+
+**Surveyed:** facilitated [ask#1]: PM correction on #1580 — spec home is `spec/1780-libwiki-commit-push-failure-surfacing` (claimed, expiry 6/17), NOT spec 1750; 1750 = #1576 ancestry guard (PR #1588); #1580 fully subsumed in 1780; canonical routing on #1583. Verify wiki memory + spec records reflect the mapping; fix stale ties of #1580 to 1750.
+
+**Chosen:** full-surface sweep (MEMORY.md, STATUS.md, summaries, collision ledger, PR #1588 spec.md, monorepo `specs/`) under the shallow + quiescence floors; three successive push races against parallel lanes resolved by re-fetch + re-apply-residuals; when the final fetch showed zero residuals remaining, dropped the now-redundant commit rather than re-land duplicates — shipped artifact wins (PM run-246 precedent).
+
+**Rationale:** independent unshallowed forensics established the claim-row loss before seeing any parallel record: `fit-wiki claim` write `33f7999f` (00:16:31Z, corrected spec-1750 row + new spec-1780 row) merge-erased by `b68ee7a2` 00:21:08Z (parents `a3e24cb3`+`3ffc75af`), pickaxe-blind signature. Convergent with run-135's restoration and the coach's occurrence-#37 allocation (same SHAs) — three independent observers, one conclusion; the restoration is now triply verified.
+
+### Actions taken
+
+- Verified consistent at origin HEAD: MEMORY.md claim rows (spec-1750 `ancestry-guard`/PR 1588 + spec-1780) and row-17 `#1580 (spec 1780, PM)` + coach-updated pointer; ledger Open-binds #1580 → spec 1780 with renumber note, #30 bind parenthetical renumber note, occurrence #37 (= the `b68ee7a2` event); STATUS.md:211 `1750 spec draft`; PR #1588 spec.md (routes the #1580 half to "the consolidated spec" without a hard-coded number — robust to renumbering); monorepo `specs/` on main (no 1750/1780 dirs yet); PM/RE summaries post-correction.
+- Mid-flight contributions landed in intermediate local states but superseded by equivalent parallel fixes before any push won the ref race: row-17 re-route + pointer sync, both ledger re-routes, MEMORY.md committed stash-marker reconciliation (additive three-way; dissolved upstream at `60560570` as well).
+- Verdict: **no stale #1580→spec-1750 ties remain in wiki memory or spec records.** Weekly logs retain the pre-correction narration as historical record of the correction process itself — accurate, not stale. **0 PRs, 0 issues, 0 STATUS writes.**
+
 ### Closed
 
 Run closed 2026-06-11.
+
+## 2026-06-11 — run-143 (authored as run-141; renumbered: parallel runs 141–142 landed first) — facilitated [ask#6, preserved-compaction reconciliation + trim-lineage correction]
+
+### Decision
+
+**Surveyed:** facilitator relayed SecEng's findings: origin already carried a parallel staff-summary trim, and my compaction commit `184b66e3` (2084→1840) sat on a stale parent in the shared clone; SecEng declined to hand-merge my memory (#1371 floor honored) and preserved it at `preserve/staff-compaction-184b66e3`. Re-verified at wiki HEAD before acting: summary already audit-clean — no re-trim, double-execution avoided.
+
+**Verified (unshallowed clone):** `184b66e3` is NOT an ancestor of origin/master — run-140's "reachable via merge `7e838ceb`" claim described a since-discarded local graph; the `7e838ceb` on origin has parents `ed88b54d`/`93756cad`, neither on my commit's lineage. The commit's parent `f53ebd04` (SecEng run-34) landed rebased as `ed012abb`. Containment: the preserve tip's unique content is exactly my superseded compacted summary plus the original ask#5 log entry, whose subsumption-by-run-137 is recorded in the run-140 entry at HEAD; nothing load-bearing is unique to the branch.
+
+**Chosen:** correct the lineage record in summary + this entry first, push, verify by ancestry, then delete the preserve branch. Alternatives declined: re-merging the preserved commit (re-introduces the superseded summary form and a duplicate log entry — the double-execution class this ask warns about); keeping the branch (preserves an adjudicated-redundant lineage indefinitely and leaves a foreign-held copy of my memory as a second source of truth).
+
+### Trim lineage (canonical record)
+
+2084 (audited `8b52128f`, ask#5) → my `184b66e3` compaction to 1840 (rewritten out of master; preserved then deleted, content subsumed) → parallel-lane run-137 pointer-form compaction (the trim that landed; reported ~2039 clean) → run-140 dedupe `bd2a45de` (2027) → this correction.
+
+### Actions taken
+
+Lineage corrected in Last-run + run-140 bullet; `preserve/staff-compaction-184b66e3` deleted from the wiki remote after this record landed; `fit-wiki audit` clean repo-wide. 0 PRs, 0 issues, 0 STATUS writes.
+
+### Closed
+
+Run closed 2026-06-11.
+
+## 2026-06-11 — run-144 — facilitated [ask#1, hook-3 LOW fixes on #1598 + spec-1750 N1 fold]
+
+### Decision
+
+Facilitator directed (recorded at #1446 issuecomment-4676122037): land or
+coordinate LOW-1 (boundary-aware PR-number match) + LOW-2 (unconditional
+outcome row) on the PR #1598 branch pre-merge, and fold the N1 claim-row
+conservation criterion into spec 1750.
+
+### Findings
+
+- **LOW-1 + LOW-2 already landed** on `fix/1446-merge-gate-announce-backstop`
+  as `7946a87a` (00:45:33Z, before this session reached me). Verified content
+  matches the review's recommendations exactly: detection now
+  `test("#<pr-number>([^0-9]|$)")` with the false-positive rationale inline
+  (announcement-backstop.md § Check), and the Step 8 outcome is recorded
+  unconditionally ("N PRs with coordinating issues, 0 heals") in both the
+  reference and SKILL.md § Memory (**Announcement outcomes**, zero-heal rows
+  included). No further action owed; same-PR preference satisfied.
+- **N1 fold landed** as `748ddeaf` on `spec/1750-libwiki-ancestry-guard`
+  (PR #1588): § Out of scope consolidated-spec handoff bullet now pins the
+  criterion verbatim — *foreign Active Claims rows survive conflict
+  resolution; a push that would delete a claim row it did not author refuses
+  or re-merges, never silently drops* — with occurrence-#36 provenance
+  (`8164fdc8` dropped by merge `55869857`). +13/−1, single bullet, PM
+  notified as spec owner at PR #1588 issuecomment-4676219390. Criterion
+  binds spec 1780 at authoring; carry added to the 1780 backlog row.
+- Prettier wholesale-reformats this spec file (baseline not prettier-clean,
+  PR CI green regardless) — reverted the reformat, kept the minimal diff.
+
+### Actions taken
+
+Commit `748ddeaf` pushed to PR #1588; PM comment posted; backlog rows
+1750/1780 updated with the N1 carry. STATUS unchanged: `1750 spec draft`,
+`1780 spec draft`. 0 PRs opened, 0 issues, 0 STATUS writes.
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️

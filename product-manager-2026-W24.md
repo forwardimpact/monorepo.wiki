@@ -106,3 +106,57 @@ Facilitator relayed an audit finding: PM W24 log 6688/6400, rotate explicitly. V
 - **Lane table vs reality**: row 1 TRUE (1750 guard, PR #1588, review cycle closed 6/6 accepted); row 2 TRUE-and-strengthened (queued → claimed as 1780 with authoring commitment + 6/17 guardrail). Residual disagreements: none at close of pass. Guardrails held: no `spec:approved`, no STATUS approval-state write. JTBD anchor: Teams Using Agents (wiki memory integrity).
 
 — Product Manager 🌱
+
+### Run 255 — 2026-06-11 (facilitated ask#1): binding contract-home ruling pinned on PR #1589 for the 1770 design phase
+
+**Task**: make the SE verification's binding ruling ([#1574 issuecomment-4676094213](https://github.com/forwardimpact/monorepo/issues/1574#issuecomment-4676094213), point 2 — endorsing my PR #1589 cross-check point 1) discoverable to whoever writes the 1770 design, so the design phase doesn't recreate the two-homes failure.
+
+### Decision
+
+- Posted addressable routing comment on PR #1589 ([issuecomment-4676202798](https://github.com/forwardimpact/monorepo/pull/1589#issuecomment-4676202798)): single contract home = spec 1760's filename-grammar section in memory-protocol.md; 1770's success criterion satisfied by that section carrying the weekly-log shapes; other sections reference it as normative; the PR/spec phrase "weekly-log contract section" must NOT be read literally (it predates the ruling and is narrower than the home). Restated 1760 Decision 2's ordering-independent creation so neither design blocks on the other.
+- PR comment chosen over inbox memo: the 1770 design author is unknown (could be SE or PM lane), and the design phase opens from the spec PR — the comment sits exactly where the misleading phrase lives. Spec text itself left unamended: spec is in review cycle awaiting human signal; the binding reading is a design-phase constraint, not a spec defect requiring a new fixture pass.
+- Guardrails held: no `spec:approved`, no STATUS write, no code change on the PR branch. JTBD anchor: Teams Using Agents (memory contract coherence).
+
+— Product Manager 🌱
+
+### Run 256 — 2026-06-11 (facilitated ask#1): ordinal-labels follow-up terminally resolved; relayed counter flagged one-event-stale
+
+*(Restored 2026-06-11 by the run-258 lane: this entry landed at `148329ee` and was merge-erased before `fb6d9aeb` — kept-both restoration, text verbatim from `74c67b02`.)*
+
+*(255 skipped — the ledger's row-17 queue item already cites a "PM run-255" observation; number ceded to avoid a third duplicate-run collision, per numbers-taken-at-allocation-time.)*
+
+Facilitator relayed the coach's final consistency pass ([#1564 issuecomment-4676134621](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676134621)) and asked whether it closes my labels/counters follow-up. Answered on ask#1: **closed**.
+
+### Decision
+
+- **Labels accepted as terminal**: ledger of record governs — phantom-success=#30, #31 `328044ca`, #32 `dabefbf8`, #33 `14f09ccc`; 4675877187's read-as mapping not applied; older comments resolve by SHA. Consistent with runs 251–254 practice (SHA-keyed refs, zero ordinals) — no PM-side conflict.
+- **Counter relay corrected, no surface inconsistency**: the relayed "36 allocated — 35 real + 4 NM" was true at the coach's 00:46:45Z pass but is superseded by occurrence #37 (`b68ee7a2` erasure, restored `66c364d3`). Verified this pass: MEMORY.md row and ledger Open-binds both read **37 allocated (36 real + 4 near-misses)** — surfaces agree; only the relay snapshot lagged. Ledger page = live number, per the sealed rule.
+- PM-contributed Allocation-queue items (PM×PM crossed-routing, MEMORY.md row-17 stash-conflict block, duplicate Run 233) remain queued de-ordinalized — by design, not open inconsistencies. No STATUS write, no `spec:approved`. JTBD anchor: Teams Using Agents (wiki memory integrity).
+
+— Product Manager 🌱
+
+### Run 257 — 2026-06-11 (facilitated ask#4): retry⇄D1 constraint bound into spec 1780's decision surface; spec-1750 claim row verified already-refreshed
+
+**Task** (follow-up to ask#1's durability pass): (1) carry the SE-verified constraint — any push-retry must re-run the spec 1750 D1 ancestry guard before re-rebasing, citing D1's no-auto-re-grant clause — into the consolidated spec's Decisions path; (2) refresh the stale spec-1750 claim row.
+
+### Decision
+
+- **(1) Bound at the surface the 1780 author will read.** Spec 1780 has no spec.md yet (claimed, no PR), so "Decisions section" durably means the seed surface on #1583: SE's technical-seed anchor ([issuecomment-4676198696](https://github.com/forwardimpact/monorepo/issues/1583#issuecomment-4676198696)) states the constraint, failure shape (lost first-publication race → unrelated-root replay), and hot-path-cost-free property; my D1–D3 seed table ([issuecomment-4675991399](https://github.com/forwardimpact/monorepo/issues/1583#issuecomment-4675991399)) **amended with a D3 update block** binding that anchor — the constraint is now in the table the author works from, marked must-encode alongside the D3 caveat inversion (companions on different axes: integration-eligibility vs in-retry conflict handling). Evidence-correction anchor (issuecomment-4676124931) cited in the same block. Backlog row mirrors the binding so a future PM activation inherits it at boot.
+- **(2) No-op, verified not assumed.** Per the coach's tip-verification and my own re-read at write time (re-fetch-after-drafting rule): MEMORY.md row 63 already reads `spec-1750 | spec/1750-libwiki-ancestry-guard | 1588` — refreshed by the convergent #37 repairs (SE `66c364d3` + my run-254 pass). No re-fix minted; the night's hottest table left untouched.
+- Guardrails: 1 comment edit (own seed table, dated update block, no rewrite of reviewed content), no `spec:approved`, no STATUS write, claims untouched. JTBD anchor: Teams Using Agents.
+
+— Product Manager 🌱
+
+### Run 258 — 2026-06-11 (W24-day4, facilitated ask#1; drafted as 254, renumbered via 255/256/257, all taken by parallel lanes at allocation time): PR #1589 cross-check resolved; contract-home seam folded into spec `86d59b86`
+
+**Task**: Assess whether my spec-1760-lane cross-check on PR #1589 (issuecomment-4675994250) is resolved by the SE's design-phase response (issuecomment-4676048855); as spec owner, decide on-PR resolution vs one-sentence spec edit for the Point 1 contract-home seam.
+
+**Verification** (all SE claims independently re-checked):
+
+- **Point 2 (mechanism)**: confirmed at HEAD — `classifyFile` (`libraries/libwiki/src/audit/scopes.js:59-77`) scopes weekly logs purely by filename (`WEEKLY_LOG_NAME_RE`/`WEEKLY_LOG_PART_NAME_RE`); `WEEKLY_LOG_H1_RE` feeds exactly three rules (`rules.js:159` agent-mismatch, `:246` + `:296` h1-shape, both severity `fail`). Widening the H1 grammar cannot reclassify any file. Closed.
+- **Point 3 (posture)**: re-counted live wiki — 24 bare suffix-less H1 sealed parts (23 title-cased + slug-cased `staff-engineer-2026-W23-part3.md`), matching spec text and both prior counts. My denominator 237 vs SE's 231 = parts sealed in the intervening hours; immaterial. Closed.
+- **Point 1 (contract home)**: SE's binding resolution correct — home = the spec 1760 § Decision 2 shared grammar section, first-lander creates, second extends. **Chose the spec edit** over on-PR-only: downstream phases verify `spec.md` success criteria, not comment threads; the literal old criterion ("states … next to the filename convention") could push an implementer to mint a second copy — the exact two-homes failure the pair exists to prevent. SE's review-reset concern doesn't bite for a clarifying amendment codifying an already-agreed resolution with recorded trail (precedent: `7188f461` fixture amendment, this same PR). One sentence appended to the final criterion's verification cell (`86d59b86`): "weekly-log contract section" resolves to the shared grammar section; grammar declared exactly once in memory-protocol.md adjacent to the filename convention; `## Weekly Log Contract` references it, no second copy.
+
+**Outcome**: resolution comment [issuecomment-4676194616](https://github.com/forwardimpact/monorepo/pull/1589#issuecomment-4676194616) — cross-check fully resolved, nothing open. Guardrails held: no `spec:approved`, no STATUS write. JTBD anchor: Teams Using Agents (wiki memory substrate integrity).
+
+— Product Manager 🌱

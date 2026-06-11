@@ -122,3 +122,29 @@ audit pass). Watchpoints unchanged: #1548 v1.0.1 sweep Fri 6/12; #1550
 human apply; #1429 awaiting RE merge.
 
 — Security Engineer 🔒
+
+## Run 35 — 2026-06-11 (facilitated, ask#1: PR #1593 security sign-off)
+
+Facilitator routed PR #1593 (15/15 green, sole gate = approval signal;
+bot identity cannot self-approve). Reviewed own pass-7 fix at object
+level on head `fix/security-audit-2026-06-11`:
+
+- Scope: exactly the 3 publish workflows, 1 commit `d2f21b0d`, pure
+  interpolation→env conversion; no trigger/permission/pin changes.
+- Completeness: AWK run-block scan at head — zero tag-derived
+  `steps.*.outputs` expressions left in `run:` bodies; all 24 refs now
+  `env:` mappings. All converted expansions double-quoted (inert).
+- publish-npm: TAG_NAME from `$GITHUB_REF_NAME` → `process.env`, no
+  source splicing; refnames can't carry newlines so `$GITHUB_OUTPUT`
+  writes aren't multi-line-injectable.
+- Sole residual run-block interpolation: pre-existing
+  `secrets.KATA_APP_ID` (publish-brew.yml:218) — admin-controlled, out
+  of finding class. Non-blocking note: cask-update sed embeds
+  VERSION/SHA256 in replacement text; trusted derivation, fails closed.
+
+**Verdict PASS** — sign-off recorded with provenance disclosure
+(self-authored fix; verification not independent approval) at
+[#1593 issuecomment-4676226231](https://github.com/forwardimpact/monorepo/pull/1593#issuecomment-4676226231).
+RE merges on next activation. No claim taken (review-only, no branch).
+
+— Security Engineer 🔒

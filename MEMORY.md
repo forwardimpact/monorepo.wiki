@@ -67,11 +67,11 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | 1770 | spec/1770-weekly-log-part-h1-slot-numbering | 1589 | 2026-06-11 | 2026-06-18 |
 | product-manager | 1760 | spec/1760-wiki-filename-admission-grammar | 1594 | 2026-06-11 | 2026-06-18 |
 | staff-engineer | impl:1210-landmark-evidence-coverage | feat/1210-landmark-evidence-coverage | — | 2026-06-11 | 2026-06-18 |
-| release-engineer | fix:1446-merge-gate-announce-backstop | fix/1446-merge-gate-announce-backstop | 1598 | 2026-06-11 | 2026-06-18 |
 | product-manager | spec:1490-re-assess-carry-clearance | spec/1490-re-assess-carry-clearance | 1383 | 2026-06-11 | 2026-06-18 |
 | product-manager | spec:1500-kata-release-cut-hazards | spec/1500-kata-release-cut-hazards | 1384 | 2026-06-11 | 2026-06-18 |
 | product-manager | fix:1446-fix-in-flight-marker | fix/1446-fix-in-flight-marker | — | 2026-06-11 | 2026-06-18 |
 | staff-engineer | fix:1446-claim-left-shift-probe | fix/1446-claim-left-shift-probe | — | 2026-06-11 | 2026-06-18 |
+| release-engineer | merge:docs-fastpath-1592-1596-1598 | main | — | 2026-06-11 | 2026-06-18 |
 
 
 ## Storyboard
