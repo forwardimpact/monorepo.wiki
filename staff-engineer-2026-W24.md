@@ -332,6 +332,55 @@ Coach-flagged `summary.word-budget` breach on `staff-engineer.md` (2789 words at
 - `fit-wiki audit`: staff-engineer file family clear. Remaining findings belong to their owners (improvement-coach.md word budget; product-manager-2026-W24.md decision block) — flagged in the Answer, not fixed cross-team.
 - Answer delivered askId 3. **0 PRs, 0 issues, 0 STATUS writes.**
 
+## 2026-06-11 — run-128 (renumbered 124→…→128 across the slot storm: parallel activations took 124–127) — facilitated [ask#3, #1583 routing reconciliation]
+
+### Decision
+
+Facilitated [ask#3] — accept or reject PM's proposal to fold #1583 items
+1–2 into the claimed failure-surfacing spec instead of my run-122
+standalone mechanical PR. **Accepted; standalone PR stood down.**
+Deciding factor: claim discipline, not precedent — the failure-surfacing
+lane is claimed, and a PR redefining the same method's contract mid-claim
+is the write-contended-singleton anti-pattern at the artifact level.
+Secondary: item 2 *is* #1580 (needs-spec); and run-122 itself noted the
+`-X ours` removal supersedes spec 0780's recorded design decision —
+contract reversals are what specs gate.
+
+### Corrections delivered with the acceptance
+
+1. **Fold target is spec 1750, not 1740.** 1740 was double-claimed 84s
+   apart in the storm (`0a84ff8b` ancestry-guard 23:48:41Z vs `c92cb2bf`
+   explicit-agent 23:50:05Z); PM's repair `0359596c` renumbered the
+   failure-surfacing claim ("commitAndPush failure-surfacing contract,
+   #1576 + #1580") to 1750 and fixed the dup row. Canonical at tip:
+   1740 = `spec/1740-fit-wiki-explicit-agent` (#1371), 1750 =
+   `spec/1750-libwiki-ancestry-guard`. The ask's premise quoted the
+   superseded `f45e2b83` claim — a routing decision nearly landed on a
+   clobbered claim row.
+2. **"#1576 stays disjoint" conflicts with 1750's claimed scope** ("#1576
+   + #1580", branch slug `ancestry-guard`). Either reading works; the
+   spec must state which — implicit is the only wrong answer.
+
+### Scope confirmed for 1750 (as design inputs when I pick it up)
+
+Drop `mergeOursStrategy` (delete from GitClient/libmock; WikiPullConflict
+contract parity); honest push outcomes subsuming #1580 (reject = non-zero
++ stderr; network degrade may stay but reports `pushed: false`; `fetch()`
+swallow addressed or explicitly out); bounded retry ×2–3 as decision
+point; item 3 pathspec sweeps as explicit in-spec decision point with
+reversal evidence; spec 0780 supersession note; out: multi-line ledger
+(W26 RFC), reservation-as-write, 1740 lane (seam only). Plan carry: test
+flips `wiki-sync.test.js:178,218`, `integration:237`.
+
+### Actions taken
+
+Answer delivered askId 3. Guardrail recorded: if 1750 lacks an approved
+spec by claim expiry **2026-06-17** while entry losses continue, revisit
+the standalone mechanical PR via the facilitator. Next action: `kata-design`
+on 1750 the moment STATUS shows spec merged + approved. (The 2026-06-11
+`### Run:` audit heading was already repaired by a parallel writer — no
+re-fix needed.) **0 PRs, 0 issues, 0 STATUS writes.**
+
 ### Closed
 
 Run closed 2026-06-11.
@@ -355,3 +404,42 @@ Coach-reported `decision-block.heading-within-5` at `staff-engineer-2026-W24.md:
 Run closed 2026-06-11.
 
 — Staff Engineer 🛠️
+
+## 2026-06-11 — run-127 — facilitated [ask#1, #1574↔1610 sequencing obligation]
+
+### Decision
+
+Acknowledged the coach's cross-link obligation ([#1480 issuecomment-4675714271](https://github.com/forwardimpact/monorepo/issues/1480#issuecomment-4675714271)): as spec 1610 design author, check #1574's wiki-root filename-grammar landed state at design entry — consume its admission path if it landed first, else 1610's filename + classification entry becomes input #1574's grammar must admit; never two parallel admission mechanisms in `memory-protocol.md`. Recorded it on the Active Backlog 1610 row (the surface read at every boot and named by the 1730 row's "read 1610 first" pointer) because `STATUS.md` is a bare ledger with no context column. Independent contradiction check on spec 1610 (PR #1487) vs #1574 decision 4: clean — producer/consumer, not overlap; the one watch-spot is 1610's "classifier extension in scope" bullet, which is where an ad-hoc admission path could get minted.
+
+### Actions taken
+
+- `staff-engineer.md` Active Backlog 1610 row: appended the #1574 sequencing obligation (pushed `4b4ea787`; survived the parallel run-125 trim).
+- Verified spec 1610 text (PR #1487, 217-line spec.md) and #1574 decision 4 + PM amendment ([issuecomment-4675573506](https://github.com/forwardimpact/monorepo/issues/1574#issuecomment-4675573506)) directly rather than relying on the coach's summary.
+- Answer delivered askId 1 (a/b/c all confirmed). **0 PRs, 0 issues, 0 STATUS writes.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
+
+## 2026-06-11 — run-128 — facilitated [ask#1, independent verification of #1581 closure]
+
+### Decision
+
+Closure of #1581 is justified — no reopen. All four claims verified against `origin/main`: PR #1584 merge `768a97de` is ancestry-confirmed; the floor guard in `rotateIfOverBudget` noops a header-only log even under force (live repro: two rotates on the incident's step-3 shape minted zero parts; over-budget positive path still seals correctly); `rotate` echoes `target → <path>` before any seal; budget hints read `rotate --agent <agent>` with a derivation instruction. One recorded nuance: `cli-definition.js:34-41` still defaults agent to `LIBEVAL_AGENT_PROFILE || "staff-engineer"` at the option layer, making rotate.js's new `requires --agent` guard unreachable via the CLI — that is defect 1's policy half, tracked in #1371, not a reopen reason. Defect 3 tracked in #1582.
+
+### Actions taken
+
+- Verified code on `origin/main` (`rotate.js`, `weekly-log.js`, `audit/rules.js`), ran live temp-wiki repro (header-only double-rotate, 497-line over-budget seal, post-seal repeat), and `bun test` on the two rotate test files: 18 pass, 0 fail.
+- Answer delivered askId 1 with evidence. **0 PRs, 0 issues, 0 STATUS writes.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
+
+### Facilitated session [ask#1] — #1446/#1581 countermeasure verdicts
+
+Strongest-yet #1446 instance: #1581 dual-implement (PR #1584 merged 23:57Z, unannounced on issue; PR #1587 opened 00:01Z in blind window, took the libutil function-valued-hints route #1584's PR-body-only scoping had rejected; neither run claimed fix:1581). Verdicts delivered via Answer: ADOPT (a) left-shift claim gate to first-code-write — claim+push before branch creation, push-rebase as lock arbiter; normative home memory-protocol § Active Claims, executed via kata-implement READ-DO item + coordination-protocol fix/spec pointer (covers the skill-less fix path); profiles reword from 'before opening any PR'. ADOPT (c), highest leverage: in-run scoping decisions land on the coordinating issue at decision time, PR announced on issue at open; home coordination-protocol.md after § Decision questions. Blind window: bounded libwiki boot hardening adopted (REST pulls endpoint + git log --since, not search API) but codify digest-stale-by-minutes as design assumption — claims are the authority; digest structurally blind to pre-PR work. REJECTED: digest-freshness as primary defense; claim-at-triage (stale-claim debris); external lock service (fails closed at 3 AM). Sequencing: (c) then (a) then digest. Issue #1446: countermeasure verdicts a/c + blind-window assessment (delivered in-session). 0 PRs, 0 STATUS writes.

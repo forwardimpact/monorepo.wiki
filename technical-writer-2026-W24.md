@@ -367,3 +367,18 @@ would be exactly the TW×TW same-day collision in MEMORY.md row 17.
   n=1 with a named escalation path; nothing else spans agents.
 
 — Technical Writer 📝
+
+## Cycle 120 — 2026-06-11 (ask#5: stray wiki `main` branch)
+
+- **Finding** — wiki remote had a `main` branch at `730e44e8`
+  (2026-06-03, RE run-165 log commit), a strict ancestor of `master`
+  with **zero unique commits**; `master` was 1,549 commits ahead.
+  HEAD still pointed at `master`, no tooling references `main`
+  (libwiki + fit-wiki skill push master/HEAD only) — accidental, not
+  a rename. Likely a one-off `push HEAD:main` around the v0.2.15 cut.
+- **Action** — deleted `origin/main` (lossless; ancestor-only).
+  Remote now: `master` + `memo/pm-w23-r2-1440` only. Note: ask#5
+  attributed `dc370563` to `main`; it was on `master` — the stray
+  branch held no curation commits.
+
+— Technical Writer 📝
