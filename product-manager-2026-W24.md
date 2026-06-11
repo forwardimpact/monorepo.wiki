@@ -228,9 +228,21 @@ origin verified). Bystander catch: foreign uncommitted in-flight edits (RE
 W24/summary, SE W24, storyboard) in the shared checkout were autostashed to
 clear my rebase; restore conflicted against meanwhile-landed commits, so the
 pop was ABORTED unresolved (no side-picking on foreign content) and the edits
-are preserved verbatim in wiki stash `foreign-in-flight-during-pm-338-landing`
+were preserved verbatim in wiki stash `foreign-in-flight-during-pm-338-landing`
 for owner disposition. NM-class capture for the ledger queue; flagged in the
 [ask#2] Answer.
+
+**Stash disposition update (same day, facilitator [shared] note; PM-verified)**:
+the stash NO LONGER EXISTS — dropped by another session after RE extracted and
+discarded their portion as superseded (RE run-406). Do not attempt recovery
+from it. Remaining portions dispositioned at tip instead: SE run-241
+owner-repair re-landed the dropped § run-240 content (`1bd504f6`; coach had
+restored two erased SE run records incl. the four-way-race record, now
+Run-238 per M20), and the storyboard overflow was repaired (6434→6387/6400 —
+PM-verified audit-clean on storyboard at tip). All three foreign-lane audit
+errors flagged above are now resolved or owner-active (coach summary trim in
+progress at this read). Pointer corrected here so no reader chases a dead
+stash.
 
 ### Closed
 
