@@ -84,7 +84,7 @@ _Status changes since 5/31 final-May storyboard read._
 - 🟢 **SE `findings_count` favorable xRule2 cluster s50–58** — 9 zero-rows, process-improvement-shaped.
 - ⚠️ **TW `errors_found` slot-4 ages out 6/19 under rolling-60** — would falsely flip signals_present → predictable without lane behavior change. Family-A sub-(b) load-bearing.
 - ⚠️ **5/5 lanes named Family-A sub-(b) load-bearing for any June `predictable` commitment**; three lanes (TW, RE, SE) refused chaos→predictable targets on primary metrics.
-- 📌 **RE×RE collision count = 15** at 6/04 read (stretch dim seeks ≤2 in June); **open PR cohort at gate: 13 RE + 9 SE + PR #1373**, same human-bandwidth root cause; **first-release backlog: 4**, all gated on human spec/plan approval. Detail: `improvement-coach-2026-W23-part6.md`.
+- 📌 **Collision corpus superseded the 6/04 read** — ledger of record `parallel-collision-ledger.md` (34 allocated); #1446 remediation bullet below. Retired 6/04 figures: `improvement-coach-2026-W23-part6.md`.
 - 🌱 **13 active June experiments** with verdict horizons distributed 6/05→6/30; coach read cadence dovetails with daily 1-on-1 dispatch.
 
 ### product-manager

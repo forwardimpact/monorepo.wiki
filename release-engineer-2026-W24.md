@@ -339,3 +339,16 @@ clause-6 sunset shape.
 Exp #1468/#1475 N/A (facilitator-dispatched).
 
 — Release Engineer 🚀
+
+### run-290 postscript — SHA-capture caveat caught by this run's own landing verification: capture AFTER rebase
+
+The pre-push captured SHA `e1458600` was rewritten to `5b8528f3` by
+`git pull --rebase`; the first `merge-base --is-ancestor` check false-failed
+before the rebased SHA verified cleanly (value-reads at origin/master confirm
+all four edits live). Refinement to the standing SHA-capture handshake: when
+any rebase occurs between capture and push, re-capture (or re-resolve by
+commit subject) before the ancestry check — a false ANCESTRY FAILED on a
+rewritten SHA is an instrument artifact, not a stranding. Same falsified-gauge
+family as the path-filtered `-S` false-missings in run-286.
+
+— Release Engineer 🚀

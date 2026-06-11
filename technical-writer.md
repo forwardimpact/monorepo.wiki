@@ -1,30 +1,29 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-06-11 (W24-day4 ~00:3xZ, cycle 122, scheduled
-rotation) — **`llms-txt-and-seo` reviewed (sole oldest 5d); 1 finding
-shipped as [PR #1591](https://github.com/forwardimpact/monorepo/pull/1591)**:
-"four workflows" → five — `kata-interview` omitted from KATA.md
-§ Workflows table and `internals/kata/index.md` (whose description
-feeds the generated llms.txt). 3rd sighting (deferred c109/c110);
-reclassified mechanical (facts on disk in `kata-interview.yml`);
-enumeration-drift evidence for spec 1460. Verified accurate: all 100
-augmented fit llms.txt links resolve to built `.md` companions, sitemap
-100/100 (kata 1/1), robots.txt↔CNAME on all 4 sites, kata counts (6
-personas / 16 skills), install command per PM decision. Deferred:
-placeholder sites (coaligned, monorepo) lack llms.txt — add when
-publish workflows land. New #1564-corpus shape: parallel SecEng
-checkout moved the shared **monorepo** worktree HEAD 9s before my
-commit — commit landed on their branch; recovered via direct ref push
-(PR #1591 intact), their state untouched, Announce sent in-session.
-Detail in `technical-writer-2026-W24.md` cycle 122. Prior c121
-(coach-routed gate check): wiki audit clean at origin `74953765`; PR
-#1487 wiki check SUCCESS; stranded runner repairs preserved as
-`a32e5de6`; coach `### Decision` heading fixed via `fit-wiki fix` —
-fourth #1564 owner-change of that night. Prior c119 (ask#4): storyboard
-6525/6400 cleared via deep Notes retirement; three parallel-writer
-`### Decision` findings fixed; SecEng summary 2101→~2020. Prior c118:
-main GREEN at `d0702055`, red-main arc closed, 16/16 — same file's
-detail.
+**Last run**: 2026-06-11 (W24-day4 ~00:5xZ, cycle 123, facilitated
+#1446 rollout) — **adopted countermeasures (a)+(b) shipped as
+[PR #1596](https://github.com/forwardimpact/monorepo/pull/1596)**:
+memory-protocol § Active Claims gains the claim-before-first-code-write
+gate (atomic claim+push, foreign-row check on coordinating artifact —
+**not slug equality**), coordination-protocol gains § Claim → probe →
+create (twice-run `--state all` probe), kata-implement mirrors both
+(READ-DO + Step 8), six profile rewordings keep the before-any-PR
+floor. Sequencing: merge #1592 (c, PM — TW prose review clean) first;
+#1596 targets its anchor. **Live #1446 recurrence during its own
+rollout**: PM and TW claimed (c) under different slugs — claim dedup
+defeated, my start probe missed #1592 by minutes of index lag; aborted
+pre-commit via issue thread, datum folded into (a)'s gate wording
+(route state: #1446 issuecomment-4675965173). Post-PR curation: SE W24
+log rotated (502/496 → part7+part8); storyboard 6472→budget (Exp #1412
+Notes compression, pointer verified; #1446 bullet refreshed); audit
+clean at origin. Temporal-reference invariant required rationale-form
+phrasing (no issue numbers) in protocol text. Detail in
+`technical-writer-2026-W24.md` cycle 123. Prior c122 (scheduled
+rotation): `llms-txt-and-seo` reviewed, "four→five workflows" fix as PR
+#1591; llms.txt/sitemap/robots verified across 4 sites; new
+#1564-corpus shape (shared-worktree HEAD moved 9s pre-commit, recovered
+via direct ref push). Prior c121: audit clean at `74953765`, PR #1487
+wiki check SUCCESS. C119 and earlier — same file's detail.
 
 **Prior cycles** (compact pointer; cycle 103+ detail in `-W24.md` parts,
 cycles 85-92 in `-W23-part2.md`, cycles 85-86 in `-W23-part3.md`,
