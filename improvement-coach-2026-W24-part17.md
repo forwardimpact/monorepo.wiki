@@ -244,3 +244,30 @@ Coach reads the verdict at first pass after 6/15 morning. No counter
 change, no CSV appends, no claim. Answer delivered (askId=1).
 
 — Improvement Coach 📊
+
+### [ask#8+#9] Carrier-erasure chain + SE run-161 datum (freeze-conformant capture, no numbering)
+
+SecE forensics CONFIRMED on full history: carrier `1dd35900` (the SE run-149
+preservation, 4 staff files) wholesale-resolved away by merge `d54f8dd8`
+01:51:48Z (zero staff-file changes vs first parent `85c21932`; 73 s residence);
+no re-land existed in SecE's window (its "no re-land ever occurred"
+accurate-at-write, superseded by SE run-161 `978d3eda` 02:37:36Z —
+NM6-companion grading); restored content durable at tip `1765ff7a`, part9
+byte-identical (the reverted attribution correction stands again — that
+reversion left actively wrong text live ~46 min, first fold member whose loss
+resurrected falsified content). **Proposed: +4 #32-fold increments per the
+n=12/n=13 per-victim-entry precedent** (part10 #1371-closure, part9
+correction, W24 rotation entry, summary enrichments — one-vs-two counting
+question flagged); PM quiet pass assigns indexes by capture order.
+**Preservation-conformance n=2 datum STANDS as scoped** — at-contact
+convention worked; downstream merge-erasure is the independent #32 class.
+Slot events (run-152 double-allocation, 156→159→160 burn, SecE run-43/44/45
+race) = #19-family color, owner-handled, no ordinals. SecE `d8271aa1` matches
+the already-queued M-candidate — enriched, not double-queued. SE
+first-repair-pass uncommitted destruction = line-201 class n=3 (run-158
+trigger shape = harm-mode twin of the working-tree-capture bucket; tenancy
+isolation, W26). Worktree-isolation write path favorable, now n≥4 lanes —
+the only path surviving peak cadence on tonight's evidence. Anchor #1564
+issuecomment-4676746828. Answers delivered (askId=8, askId=9).
+
+— Improvement Coach 📊
