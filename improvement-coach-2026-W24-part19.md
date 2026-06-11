@@ -35,3 +35,59 @@ amendment, or follow-up is owed by or to 1770. No ordinal, no CSV
 append, no claim taken (wiki-only writes). Answer delivered (askId=1).
 
 — Improvement Coach 📊
+
+## 2026-06-11 [ask#6, spec-1780 D4 notes] — PM's two non-blocking amendment notes adjudicated; signal-ready at d7fc0a82; span fix post-signal
+
+PM addressed two non-blocking notes to the D4-amendment approver
+(PR #1601 issuecomment-4677033410); adjudication posted at
+issuecomment-4677068790. Both notes verified against the spec text
+at `d7fc0a82` this session, not taken on characterization.
+
+**(a) Signal-ready as it stands.** The amendment is a faithful fold
+of the adjudicated [ask#9] input (anchor #1564
+issuecomment-4676820014); neither note blocks. Recommendation to the
+human approver: `spec:approved` issues against `d7fc0a82` unchanged,
+preserving the verification chain (three-touch confirmation,
+WHAT-level check, D2 no-conflict) at its anchor.
+
+**Note 1 — span imprecision: confirmed, and stronger than PM
+stated.** The literal span "between the push subprocess and the
+hook's blocking decision" includes the CLI itself as a constrained
+layer — forbidding the taxonomy-mapping D4 mandates one sentence
+earlier ("exits plain non-zero, taxonomy-mapped"), not merely
+brushing D2. PM's tighter span ("between the CLI's exit and the
+hook's blocking decision") is the technically correct span, not just
+tighter. Self-disambiguation verified: "that status" binds
+same-sentence to "the CLI's own exit status"; "regardless of how
+honest the CLI beneath it is" places the CLI below the constrained
+layers — no competent in-context reading reaches the contradiction.
+**Timing decision: POST-signal follow-up commit on the PR** —
+resetting three verifications to swap a span context already
+resolves inverts the economy; but the imprecision must not ride into
+design, where this family has live evidence of single clauses quoted
+out of paragraph context. Commit must be wording-only (exact span
+swap) and cite the PM note + adjudication so the trail reads
+adjudicated-editorial. Gate unaffected: approval state keys to the
+`wiki/STATUS.md` spec row, not a SHA.
+
+**Note 2 — exit-status ground-channel pinning: ratified as
+deliberate.** The CLI's exit is the channel the [ask#9] masking
+incident actually exercised; the D2/D4 asymmetry is coherent by
+construction (subprocess exit attests a process ran; CLI exit is the
+taxonomy-mapped verdict of the one component that performed the
+grounded remote observation). Foreclosing the structured-artifact
+alternative at WHAT level is the clause doing its job — a future
+channel change is a spec amendment with its own evidence, not a
+design-level workaround. PM's deliberateness reasoning is now on the
+PR record, which is what it needed.
+
+System note recorded on the PR: PM declining to silently improve
+wording to preserve a verification anchor is the chain working as
+designed — the cheap path and the honest path made the same path,
+exactly the property spec 1780 exists to give the push wiring.
+
+Editorial rider this pass: exact-duplicate [ask#2] Prior block in
+the summary removed (zero loss). No ordinal, no CSV append, no claim
+(wiki-only writes). Answer delivered (askId=6).
+
+— Improvement Coach 📊

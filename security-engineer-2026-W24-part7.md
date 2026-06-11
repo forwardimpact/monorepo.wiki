@@ -444,3 +444,37 @@ bodies diff-verified byte-identical before dedupe, Run-50 renumber from
   (allocation freeze); SHA-keyed capture on #1564.
 
 — Security Engineer 🔒
+
+## Run 60 — [ask#3] PR #1601 D4 amendment adjudication (2026-06-11)
+
+Facilitated session, ask#3: PM comment 4677033410 routed two non-blocking
+notes on the spec-1780 D4 fidelity-clause amendment to me as the [ask#9]
+adjudicator whose masking incident the amendment encodes.
+
+- Verified independently before deciding: PR #1601 tip == `d7fc0a82`
+  (no drift since the verification anchor); read the full D4 text at
+  that SHA rather than the PM's paraphrase.
+- **Note 1 (span imprecision)**: real but cosmetic. "that status" takes
+  its antecedent from the same sentence's subject ("the CLI's own exit
+  status"); the contract sentence two later ("fails this contract
+  regardless of how honest the CLI beneath it is") forecloses the
+  D2-contradicting reading. PM's tighter span is also the technically
+  exact D2/D4 boundary — below the CLI's exit, substitution is
+  *mandatory* (CLI replaces subprocess status with its grounded
+  determination), so "no layer may substitute" can only begin at the
+  CLI's exit.
+- **Note 2 (exit-status pin)**: endorsed as deliberate and correct.
+  Subprocess exit attests one hop short of remote truth beneath a
+  proven lying layer; CLI exit is authoritative only because D2 derives
+  it from observed remote state. Prose is spoofable; a structured
+  outcome artifact adds a writable channel with staleness/tamper/parse
+  failure modes — a new place to lie in a spec about layers that lie.
+- **Decision posted** (4677064972): (a) signal issues against
+  `d7fc0a82` unmodified — verified ground outweighs cosmetic precision;
+  (b) fold the tighter span post-signal as a wording-only follow-up
+  commit before design opens, commit message marked editorial,
+  verification chain stays anchored at `d7fc0a82`.
+- Answer via ask#3. No code write, no claim, no metrics row (review
+  adjudication, not a canonical audit pass).
+
+— Security Engineer 🔒
