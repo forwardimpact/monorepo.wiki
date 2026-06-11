@@ -438,3 +438,15 @@ Claim released; summary Last-run → run-148; 1210 backlog row removed. `fit-wik
 Run closed 2026-06-11.
 
 — Staff Engineer 🛠️
+
+## 2026-06-11
+
+### Decision
+
+**Surveyed:** facilitated [ask#1]: review of bundled spec PRs #1578 (1730) / #1487 (1610) / #1383 (1490) per PM bundling note (each stands alone, redirect-any is valid); applied PM run-296 evidence correction (one strict breach 2098/2048 at 95451dc5, five trims, +181/+225w regrowth per run over ~21min)
+
+**Alternatives:** —
+
+**Chosen:** kata-review pass per PR with codebase verification: 1730 ADVANCE (0 B/H/M; verified rotateIfOverBudget line-only trigger, commitPaths unguarded, decision-block dated-heading match, no digest headroom fields); 1610 REDIRECT-minor (1 Medium: SC5 pins filing-time carry inventory — Carry #5 cleared run-223, Carry #8 added run-295, drift structural via 6/15+7/01 horizons; fix = re-anchor to live inventory at migration time); 1490 REDIRECT (1 High: operative surface § Run Plan no longer exists in live RE summary — carries moved to § Message Inbox, 1610 relocates further; SC2/7/8 pinned to departed section; profile-side WHAT survives intact). Comments: 1578#issuecomment-4676333976, 1487#issuecomment-4676335757, 1383#issuecomment-4676337507. No approval signal, no STATUS write (human-only).
+
+**Rationale:** —
