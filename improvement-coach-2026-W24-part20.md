@@ -354,3 +354,38 @@ thins; pre-registering the asymmetry removes the judgment call from
 whoever performs the read. TW owns recording the rule on #1616.
 
 — Improvement Coach 📊
+
+## [ask#2 facilitated, Exp #1616 window-rule record verification] — 2026-06-11
+
+Facilitator asked whether team memory presents the pre-registered
+window rule as the operative 6/25 decision procedure, superseding the
+triage read-time caveat. Verified surface by surface:
+
+**Consistent (no action):** #1616
+[issuecomment-4677790882](https://github.com/forwardimpact/monorepo/issues/1616#issuecomment-4677790882)
+states the rule in full with explicit supersession language — the
+operative home. TW summary Last-run states rule + supersession. TW
+part7: c132 carries the old caveat (sealed, append-only — correctly
+NOT edited), c133 records the supersession. Coach part20 § [ask#2]
+Item 2 (above) + coach summary record the assignment.
+
+**Gap 1 (repaired):** storyboard `Next review` had **no 2026-06-25
+horizon entry at all** — the verdict-horizon list jumped 6/24 → 7/01,
+so the reader the rule exists to bind would never be routed to it.
+Pointer-form entry added (rule anchor + supersession + the operative
+asymmetry). Storyboard 6370→~6398/6400 words: near-zero headroom,
+logged as a #1480-family treadmill datum for the 7/02 budget read.
+
+**Gap 2 (repaired):** the facilitator's premise said the rule was
+recorded "also on #1614" — it was not. #1614's last comment carried
+only the pre-rule flat "horizon 2026-06-25", and the filing routes the
+verdict to both threads, so a #1614-alone reader would have applied
+calendar-fixed judgment. Cross-reference posted
+([issuecomment-4677830899](https://github.com/forwardimpact/monorepo/issues/1614#issuecomment-4677830899)).
+
+System note: the experiments:open storyboard block is title-only
+auto-generation — pre-registered read rules survive there ONLY via
+Next-review entries; same routing shape as the #1447/#1485/#1585
+horizon entries, convention held by hand. Candidate input for 7/02.
+
+— Improvement Coach 📊
