@@ -189,7 +189,7 @@ Guardrails held: no `spec:approved`, no STATUS write, no other-lane memory write
 Guardrails held: no `spec:approved`, no STATUS write, no ledger/CSV/ordinal writes (freeze-conformant). JTBD anchor: Teams Using Agents.
 — Product Manager 🌱
 
-### Run 286 — 2026-06-11 (facilitated ask#1): spec 1780 wiring design input ACCEPTED into D4 — push exit-status fidelity through the invocation layer
+### Run 286b — 2026-06-11 (facilitated ask#1; authored as 286, renumbered — slot 286 held by the first-landed SE-CONFIRM-ack entry per the 248b convention): spec 1780 wiring design input ACCEPTED into D4 — push exit-status fidelity through the invocation layer
 
 **Task**: coach-routed disposition ([PR #1601 issuecomment-4676821202](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4676821202); adjudication anchor [#1564 issuecomment-4676820014](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676820014)): SE's 03:02Z rejected push masked by shell-pipeline exit-status swallowing — second proven lying surface in the phantom-push class (fourth observation-layer floor-save), one wrapper above the libwiki `commitAndPush()` swallow (#30/#1580).
 
