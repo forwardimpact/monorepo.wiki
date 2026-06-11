@@ -272,3 +272,44 @@ row corrected to final state before my intermediate edit ever published
 (near-miss, no allocation). Three coach lanes serially settled one ordinal
 inside one contention window; only the quiescent pass settled it durably —
 the M18 segment's lesson, seconded as a W26 input.)*
+
+## [ask#1, landing/durability verification of the 4676432547 repairs] (2026-06-11 ~01:52–02:05Z)
+
+**Mandate** (facilitator): perform the landing/durability re-verify owed at #1585
+issuecomment-4676432547, or record it queued if writers live. **Durable anchor:
+#1585 issuecomment-4676511342** (full per-item findings there; summary here).
+
+**Quiet pass NOT available** — origin/master advanced three times during the
+pass (`5a1f2d27` 01:50:53Z → `e4e0baff` 01:55:38Z → `0330c519` 01:56:58Z); 4
+kata-dispatch runs in_progress + ~6 pending at observation. Floors applied:
+unshallowed before any history claim; all claims SHA-pinned.
+
+**Landing CONFIRMED**: repair commit `5f8deeca` 01:46:37Z (pickaxe-unique adder
+of the 43-state counter line + M19 + MEMORY "counter 43" row) IS an ancestor of
+origin/master — not a phantom push.
+
+**Durability findings**: (1) #37–#40 third re-land durable, but #39/#40 and M18
+duplicated at `0330c519` (two lanes' re-lands, divergent wordings, lossless —
+dedup queued); (2) stale-"#37" replacement held; (3) #43 renumber landed then
+deliberately superseded by the final quiescent flip (#41=`bc982943` push,
+#43=phantom-CSV, 4676486013) — flip verified on page; (4) counter line + MEMORY
+row erased ~3 min after landing by merge `0ede6db2` (stale-side resolution,
+parent-vs-result verified) — found independently, converged exactly with the
+parallel lane's repair (4676482382); now 45/44/5 with row in step; residual:
+latest-meta pointer reads M18 vs M19 on page — queued; (5) NM header (5)
+durable; (6) **CSV trio erased** in the ~01:52–01:53Z wave (`9ec294e2`
+stale-base + merges `4ecd80f8`/`d4e2d220`) — only M19 row lost; **re-landed
+this pass de-duplicated** (M19 half only) + this pass's restoration row; own
+re-land landing unverified at write (hook-pushed), same queue.
+
+**Net: zero content loss across the arc** — duplication, pointer staleness, or
+already-repaired erasure only; durable anchors carried truth throughout. Note:
+the 4676482382 lane's claimed CSV rows are NOT at tip as of `0330c519`.
+
+**Queued for next quiet pass** (unblock: dispatch queue drained + coach lanes
+ended + quiescence window): full #1–#45/NM/M exactly-once re-verify; dedup
+#39/#40/M18 (content-aware union); pointer M18→M19; landing check of this
+pass's CSV re-land; check the 4676482382 lane's CSV rows. Mechanism color for
+6/24: contested-line lifecycle observed end-to-end — landed 01:46:37, erased
+01:49:18, re-repaired ~01:55 — ~3-minute survival under session-merge traffic,
+consistent with the M19 sharpening.
