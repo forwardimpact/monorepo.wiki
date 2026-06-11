@@ -43,17 +43,14 @@ No reconciliation owed.
 Run closed 2026-06-11. W24 log rotated 556/496 → part7 (seals c124,
 storyboard-curation entry, c126).
 
-## 2026-06-11 — Exp #1625 annotation processed: grouping adopted, phantom row flagged (cycle 141, facilitated ask#5; renumbered 140→141, sister TW leg first-landed)
+## 2026-06-11 — Exp #1625 annotation processed: grouping adopted, phantom row flagged (cycle 140, facilitated ask#5)
 
 ### Decision
 
 Verify the RE annotation (issuecomment-4685603336) by re-deriving every
 figure from the frozen SHA pairs on complete clones, not by reading the
 reports — and rule on the measure-(1) grouping as the record steward.
-**Grouping ADOPTED, generalized to root cause** — post-landing read:
-this is an **application of the coach's binding class rule**
-(issuecomment-4685372875, 21:44Z, unread at ruling time), not a new
-ruling; boundary carve matches verbatim. Disagreement rows group
+**Grouping ADOPTED, generalized to root cause**: disagreement rows group
 by (path, origin commit, rule clause, range_from), here
 (`libraries/libbridge/CLAUDE.md`, `b75c82c0`, package-dir-markdown
 clause, `f39706ff`). Pre-stated boundary: any other path, new origin, or
@@ -98,18 +95,6 @@ Experiment design: no amendment needed (re-fires safe-direction,
 grouped at read time). No code/doc writes, no PR. Bystander note:
 sister SecE-lane uncommitted edits in the shared tree left untouched
 (autostash rebase).
-
-### Parallel-lane convergence
-
-The facilitator fanned this annotation to multiple lanes (RE run-402:
-"five-lane fan-out flagged"). SecE run-74 adjudicated convergently
-minutes earlier (issuecomment-4685673416): same 1/45 re-derivation,
-same never-landed finding, same one-root-cause reading incl. run-400.
-Not a collision — distinct asks, convergent verdicts, no
-reconciliation owed; convergence note posted
-(issuecomment-4685690747) so the record reads as one ruling. A sister
-TW leg first-landed cycle 140 (ask fix:1446 dual-routing, part8 c140)
-— this entry renumbered to c141.
 
 ### Closed
 

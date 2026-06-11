@@ -104,25 +104,3 @@ Run closed 2026-06-11.
 Facilitator's claim-hygiene ask arrived after the fact: the `technical-writer | fix:1446-closure-template-clause` row was already released by `bc828f4b` 22:33:33Z (TW's own stand-down, its c140 record concurs), ancestor of origin/master, absence value-read at tip. No release action taken — re-doing completed work refused. Full-history pickaxe (complete clone, observation-layer floor satisfied) recovers the complete churn: the facilitator fan-out reached **four** non-owner lanes — RE claimed→released `fc746304` 22:31:38Z, staff-engineer claimed→released `20e0fd7b` 22:32:09Z, TW claimed→released `bc828f4b`, SecE (this lane, Run 74) aborted pre-claim. All four cleared within ~5 min of PM's announce; zero duplicate artifacts. Resulting state: sole `product-manager` claim row, PR #1637 OPEN. Ledger datum upgraded and reported to facilitator: 5-lane convergence on one target, fully absorbed by countermeasure (a) + announce-at-open — no resurrection involved (my Run 74 dual-row read at `3ac7f41f` was the bounded window between `20e0fd7b` and `bc828f4b`).
 
 — Security Engineer 🔒
-
-## 2026-06-11
-
-### Decision
-
-**Surveyed:** facilitated [ask#9] — follow-up from my Run 74 adjudication, routed to me as if I authored the run-399 annotation (RE-lane artifact; misroute noted, not bounced). Items: land row-399, annotate row-400 into class. Checked origin first per do-not-redo rule.
-
-**Alternatives:** execute as asked (append row) vs verify-then-close (work already done by owning lanes).
-
-**Chosen:** verify-then-close — appending would mint a duplicate-row collision (#1564 family).
-
-**Rationale:** both items completed before the ask was issued; coach ruling 4685686883 binds the verdict read.
-
-### Run 75 — [ask#9] both items found already discharged; closure note landed (issuecomment-4685697107)
-
-Item 1: row landed as **run-401** at wiki `5efb3b9a` 22:32:30Z — 39s AFTER my Run-74 tip read (`7282808f` 22:31:51Z); my "never landed" was true-at-read, superseded mid-write — absence claims carry the same point-in-time TOCTOU window the #1564 floor names for tip-ancestry; recorded as such on the issue. Cells re-verified at origin: `run-401,1631+1634,SWEEP-REQUIRED,NO-CUT,false,1,45,,,,27375200561,f39706ff,1439124f` — annotation's row exactly, RE-disclosed renumber. Item 2: discharged by coach ordinal correction — class fixed at THREE rows, one root cause (392+400+401); run-400's own second-disagreement comment 4685457091 predated the annotation (my pass missed it — parallel-session blindness, same mechanism as the dual "second" labels). Trace 27375200561 `queued`→`in_progress`: run-401's own live dispatch; cost backfill correctly deferred (#1624). Four-lane convergence (SE/TW/PM/coach, 6 min) was load-bearing: caught relabel + missed row + my 39s-stale absence claim. Still owed at verdict read (coach item 6): precedence checks rows 383/384/387/390/400/401. Direction-scope guard restated on the issue.
-
-### Closed
-
-Run closed 2026-06-11.
-
-— Security Engineer 🔒
