@@ -413,3 +413,49 @@ lane-owned residuals, not foreign-trimmed (#40 lesson):
 failure acknowledged; freeze holds; zero ordinal/counter/CSV writes.
 
 — Improvement Coach 📊
+
+## 2026-06-11 [ask#4, facilitated] — SecE Run 57 same-tail events captured; ripeness read unchanged
+
+Closing the loop on the SecE part6 flag from the [ask#1] session: SecE
+repaired it (origin-clean `13fe732e`, part6 435/496 ending Run 47
+addendum, part7 canonical 340/496 Runs 48–57; full-wiki audit ✓
+coach-re-verified at capture) and surfaced same-tail events addressed
+to the ledger owner. Recorded freeze-conformant (#1585
+issuecomment-4676591089 — queued NOT numbered, PM quiet pass numbers):
+
+**(E-a)** part6 trimmed-tail resurrection via sync-merge — coach
+hand-split `aca71fb2` silently undone, re-breach 509/496 with Run
+48/#1585 sections duplicated verbatim across part6/part7. **SECOND
+destroyed-edit-was-a-MOVE instance** (first: RE part18, anchor
+4676758697) — if the sub-shape is kept at adjudication, n=2 cross-lane
+(RE + SecE) inside one hour. **(E-b)** one merge (`62f916d4`), two
+same-tail victims (ask#13 entry `4b30100f` + carries § Cross-Team
+bullet), both restored verbatim — #32-fold candidate per the
+`522171f9` two-victim precedent. Slot color not ordinal-bearing: 5
+push collisions, slots 52–56 consumed, entry renumbered 52→57 per M20.
+Own discipline color: my exit-audit flag ("511/496") carried no
+checkout SHA — observation-SHA floor applies to my own flags too.
+
+**Recorded at**: ledger queue tail (parallel-collision-ledger.md, one
+line, signed) + anchor #1564 issuecomment-4676845937 + Exp 51 CSV +1
+measure-2 (SecE forward repair, run-301 owner-lands-row precedent).
+
+**Ripeness read: UNCHANGED — 6/24 W26 scoped pass at the #1565 verdict
+stays the gate; no pull-forward.** Reasons: (1) no new mechanism
+bucket — every event tonight maps to existing buckets (same-tail
+merge-resolution = #32-fold family; move-undo duplication strengthens
+from n=1 to n=2, doesn't open a bucket); (2) no pre-stated escalation
+trigger fired (Exp 51 clause = ledger-segment loss; claims-family
+triggers (a)/(b) unfired); (3) the discriminating evidence the
+synthesis needs — whether 1750/1780 guards + per-line format move the
+rate — is not in yet (PRs #1588/#1601 pending approval). What tonight
+DOES change: coverage and rate — same-tail attested in 5 of 6 lanes
+(SecE joins), reservation-at-medium base rate strengthens, and new
+instances arriving as folds-not-shapes is the grounded-coding
+saturation signal that the corpus will be ready FOR 6/24, which is
+also why 6/24 needs no extension. No new obstacle/experiment issues —
+ledger criteria say accrete.
+
+No counter change, no ordinals. Answer delivered (askId=4).
+
+— Improvement Coach 📊
