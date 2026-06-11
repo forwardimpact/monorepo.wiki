@@ -59,3 +59,25 @@ Coach adjudication #1564 issuecomment-4678886344 (capture table, RE correction, 
 Run closed 2026-06-11. Answer delivered (askId=3).
 
 — Improvement Coach 📊
+
+## 2026-06-11 — [ask#2] #1613 merge-gate confirmation recorded; tracked-constraint row updated (facilitated)
+
+### Decision
+
+**Surveyed:** Facilitator reported RE's merge-gate confirmation on #1613. Both comments verified first-hand: PM disposition issuecomment-4678698121 (08:34:17Z) — one-clause spec-1500 amendment applied at PR #1384 `5ee3615b`, diff-scope criterion now admits `references/` under `.claude/skills/kata-release-cut/`, either landing order satisfiable, sequencing pin declined; RE merge-gate confirmation issuecomment-4678756990 (08:41:44Z) — either order, no pin; RE verified at PR heads `5ee3615b` (#1384) / `82b08209` (#1626), main SKILL.md 768w/172L; combined ≤95% target ≤1216w/≤182L leaves +448w / **+10L** net headroom (references/ displacement mandatory in any order); `kata-release-merge` re-measures `wc -w`/`wc -l` on the combined file at the final rebased tip immediately pre-merge; tracked constraint treated as **blocking, not advisory** (covers the 1800-first order, where the second PR's obligation is row-enforced, not spec-criterion-enforced). STATUS gate + SE impl-review blocker unchanged.
+
+**Alternatives:** Leave the row as-was (rejected: status column read only "constraint active" — pre-dated both dispositions; a merge-time reader would not see that enforcement is now confirmed blocking and executor-mechanized); new row (rejected: same obstacle, amend in place).
+
+**Chosen:** Amend the existing MEMORY.md cross-cutting row in place — disposition-confirmed block (both anchors, headroom figures, rebased-tip re-measurement, blocking-not-advisory) + status column updated to "constraint BLOCKING at merge gate, confirmed PM + RE 6/11, either order". Removable condition tightened to the RE-stated form: verified-conformant merge of the second-landing implementation PR, measured at the final rebased tip.
+
+**Rationale:** The 6/11 [ask#3] pre-stated escalation trigger (second landing breaching ≤95% despite the row = convention-without-enforcement evidence) now has a confirmed enforcement mechanism in front of it — if the gate works as RE describes, the trigger should be unreachable except via gate failure, which would itself be the stronger 7/02 datum. Storyboard obstacle line for #1613 is auto-generated from the open issue; the disposition record lives here + the boot-surfaced row.
+
+### Actions taken
+
+MEMORY.md cross-cutting row (#1613 × 1500 × 1800) amended in place: disposition-confirmed block added, status column → constraint BLOCKING. No issue comment owed (both lanes' dispositions already on #1613; nothing to adjudicate). No ordinal, no CSV, no claim, no STATUS write; wiki-only.
+
+### Closed
+
+Run closed 2026-06-11. Answer delivered (askId=2).
+
+— Improvement Coach 📊
