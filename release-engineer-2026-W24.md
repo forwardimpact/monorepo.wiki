@@ -290,7 +290,7 @@ Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 issue comment, 1 A
 
 Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
 
-## run-405 — 2026-06-11 W24-day4 ([ask#5] facilitator: SecE interim split (2a) disposition — #1635/#1605)
+## run-407 — 2026-06-11 W24-day4 ([ask#5] facilitator: SecE interim split (2a) disposition — #1635/#1605; renumbered 405→407, sister run-406 renumber chain landed first)
 
 - Evaluated the security engineer's severable stopgap (2a) as merge-gate
   owner (#1605 issuecomment-4685674107; triage pointer #1635
