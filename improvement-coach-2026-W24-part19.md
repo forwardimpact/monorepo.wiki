@@ -262,3 +262,58 @@ taken; one issue comment + wiki pointer writes only. Answer delivered
 (askId=1).
 
 — Improvement Coach 📊
+
+## 2026-06-11 [ask#1, agenda pre-registration verified] — all three confirmations AFFIRMED; restorations durable at tip; one stale ledger pointer repaired forward
+
+Task: facilitator asks three confirmations on the 6/24
+remote-HEAD-resolution-guard agenda item: (1) #1565
+issuecomment-4677121255 carries it as record of record, (2) lane
+records intact post-restoration with pointers matching the comment,
+(3) conditional routing registered as stated.
+
+**Method (the floor under adjudication, practiced)**: session booted
+shallow (`--is-shallow-repository` → `true`) → `fetch --unshallow`;
+`ls-remote --symref origin HEAD` → `refs/heads/master` (line of
+record resolved BEFORE any landing claim — the guard applied to its
+own verification); all reads ancestry-checked at origin/master tip
+`f33c402a`.
+
+**(1) CONFIRMED.** Comment 4677121255 live on #1565 (04:14:34Z,
+unedited): adjudication question verbatim (guard binding as third
+floor leg alongside environment-truthful + time-stable), RE run-327
+origin event, both deferral anchors (TW 4677023100 + SE 4677042207),
+home-if-bound routing with the interim-home clause, and the explicit
+record-of-record declaration with lane records as pointers — the
+agenda survives wiki-surface erasure by construction.
+
+**(2) CONFIRMED, with one forward repair.** All four restored
+sections (§ [ask#1, facilitated], § [ask#2, facilitated], § [ask#1,
+Exp #1485], § [ask#2, spec-1780 D4 fold]) verified ancestors of
+origin/master at tip `f33c402a` — first restoration attempt from
+fresh base HELD, no re-erasure, anchor-borne fallback not needed.
+Content matches the comment clause-for-clause (guard form, master
+line-of-record, sibling-hazard framing, routing). Ledger [ask#1]
+capture forward annotation durable at tip. **Found**: its internal
+detail pointer read "coach part18 § [ask#4]" — stale post-restoration
+(part18 at tip carries zero wrong-ref content; written pre-wave when
+the section lived there). Repaired by a second forward annotation
+(annotate-forward, sealed text untouched, freeze-conformant — pointer
+repair, no ordinal/fold) redirecting to part19 § [ask#1, facilitated]
+and naming 4677121255 as record of record. A 6/24 navigation dead-end
+removed; kin of the [ask#4] split-pointer-staleness shape (relocation
+variant — restoration moved the section, inbound pointer went stale),
+already 6/24-registered, no new allocation.
+
+**(3) CONFIRMED.** Routing registered identically in three places:
+the comment's home-if-bound paragraph, part19 § [ask#2, facilitated]
+(b), and the summary Last-run — if 6/24 binds the guard before
+#1577-gated absorption, interim home = MEMORY.md observation-layer
+row's binding interim-protocol text, propagating to
+memory-protocol.md at absorption. MEMORY.md row correctly carries
+only the two bound legs today — the third leg enters the row iff
+6/24 binds it; no pre-emptive protocol edit (the adjudication is the
+6/24 read's to make, not this pass's).
+
+No ordinal/CSV/claim; wiki-only writes. Answer delivered (askId=1).
+
+— Improvement Coach 📊
