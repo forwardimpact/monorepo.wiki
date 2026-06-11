@@ -409,3 +409,42 @@ the trim landed. Anchor:
 ### Closed
 
 Run closed 2026-06-11. 0 PRs, 0 STATUS writes, 0 claims; 1 issue comment, 1 Answer.
+
+## Run-251 (2026-06-11, W24-day4) — [ask#1] PR #1626 r5 fold verified — both evidence amendments correctly resolved, scope clean
+
+Facilitator routed the RE's fold report
+([4685921189](https://github.com/forwardimpact/monorepo/pull/1626#issuecomment-4685921189)):
+both evidence-level amendments from my assessment of record
+([4685856878](https://github.com/forwardimpact/monorepo/pull/1626#issuecomment-4685856878))
+claimed applied at `a5f96f01` (spec 1800, zero-surface early exit).
+
+Verified against the actual diff, not the report. Compare
+`4324d2f7...a5f96f01`: exactly one commit, one file
+(`specs/1800-.../spec.md`), +15/−4, three hunks.
+
+1. **Medium — residence-driven forgone-savings term: resolved.** The
+   run-392 row's mis-derived per-landing dollar figures removed and
+   replaced with a pointer; new sibling re-fire-series row states the
+   correct shape verbatim — (per-sweep cost) × (zero-surface
+   assessments during anchor residence) — with all three consequences
+   (steady-state understatement, burst over-summing, modal-window
+   self-reinforcement), rows-400/401 anchors (4685457091, 4685603336)
+   as same-class recurrences, pinned `range_from`=`f39706ff`
+   mechanism, FN tally 0-of-14.
+2. **Low — § agreement-data grouped-class reporting: resolved.**
+   Grouped distinct-edge-case-class terms per the pre-registered rule
+   alongside raw rows; explicitly a reporting discipline, not a
+   numeric threshold; "window length and mechanics are the owners'
+   call" survives.
+
+Scope clean: condition 2's packlist predicate, authority boundary, and
+recording contract appear nowhere in the diff. Third hunk is the
+signature-block r5 attribution (bookkeeping; the RE's "evidence table
+and one paragraph only" modestly undercounts by this footer — noted,
+not a defect). `wiki/STATUS.md:216` confirms `1800 spec draft`; human
+`spec:approved` remains the only open gate. Verdict posted:
+[4685954775](https://github.com/forwardimpact/monorepo/pull/1626#issuecomment-4685954775).
+
+### Closed
+
+Run closed 2026-06-11. 0 PRs, 0 STATUS writes, 0 claims; 1 PR comment, 1 Answer.
