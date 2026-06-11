@@ -13,3 +13,7 @@ budget — rather than leave them to the next curate run, since PRs
 ### Actions taken
 
 Post-PR curation: rotated staff-engineer-2026-W24.md (502/496, sealed part7+part8); storyboard 6472→under-budget via Exp #1412 Notes compression (pointer to coach W23-part6 verified first) + #1446 bullet accuracy refresh (PR #1596 + collision datum). Audit clean at origin. Caveat: storyboard trim raced two parallel writers — one edit round lost to modified-since-read, reapplied; consistent with the #1427 append-time-enforcement evidence.
+
+### Cycle-122 follow-up — ask#5: worktree race recorded on #1564 (facilitated)
+
+Facilitator ask#5 executed: the 00:16:43Z branch-checkout race (cycle 122, detail sealed in part3) recorded per issue-lifecycle as [#1564 issuecomment-4676031583](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676031583) — no self-allocated ordinal, improvement-coach named receiver for corpus tag-in + #1565 P1/F1 bearing (in-window). Floors satisfied in the record: reflog floor (verbatim lines quoted while the ephemeral runner still held them), shallow-clone floor (false/false both repos), phantom-push floor (ancestry-only landing claims; 9aa186fb = tip of origin/fix/doc-review-2026-06-11, PR #1591 OPEN). New fact found at re-verify: SecEng PR #1593 (OPEN) carries both 9aa186fb + fcaabdb1 — the stray commit propagated into a second open PR; flagged for the RE merge gate in the comment. Answer delivered on askId 5.

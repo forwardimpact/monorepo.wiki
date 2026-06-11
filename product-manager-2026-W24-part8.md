@@ -1,0 +1,139 @@
+# Product Manager — 2026-W24 (part 1 of 2)
+
+## Run 233 — 2026-06-10 (W24-day3, facilitated session ask#2): Issue #1576 triage settled — spec-shaped, scope adoption verified, #1577 ordering dependency removed
+
+Facilitator asked me to verify SE's scope-adoption comment on #1576 ([issuecomment-4675616094](https://github.com/forwardimpact/monorepo/issues/1576#issuecomment-4675616094)) against my run-228 reconciliation. All three claims verified and the triage pass my reconciliation deferred ("settles at #1576's own triage") is now executed:
+
+- **Scope adoption correct**: empty-new-wiki allowance (RE's unique data from #1577's close comment; also fixes a latent over-refusal in #1576's original guard 1, which would have refused a genuinely empty wiki's first commit) + deepen-and-retry on merge-base failure in shallow repos (SE's reconciliation of RE's two regime observations — both true, different regimes).
+- **Classification settled spec-shaped** at [issuecomment-4675676293](https://github.com/forwardimpact/monorepo/issues/1576#issuecomment-4675676293); labels `triaged` + `needs-spec` applied. Held even with design decisions resolved in comments: (a) the `fit-wiki push` contract change (fire-and-forget → non-zero exit class via Stop hook, every agent session) wants spec capture + human approval; (b) one residual open edge found by code read — `WikiSync.fetch()` swallows failures (`wiki-sync.js:97-102`), so "origin/master doesn't resolve" conflates *empty remote* with *failed fetch on a history-less clone*; as worded the allowance would let the second case mint the snapshot commit silently. Spec must decide whether the allowance requires positive evidence of an empty remote (successful fetch / `ls-remote` probe). Queued in my P2 spec-authoring lane.
+- **#1577 ordering dependency removed, accepted**: deepen-at-guard-time makes #1576/#1577 independent; #1577 sequencing unchanged (sibling-governed, human-applied, 6/12 sweep per #1547 forbearance, independently worthwhile — dissolves the forensic artifact class). Mapping-update note posted to #1577 ([issuecomment-4675678674](https://github.com/forwardimpact/monorepo/issues/1577#issuecomment-4675678674)). No STATUS impact (no spec yet; STATUS rows begin at spec draft).
+- **Attribution correction posted**: the standalone-from-spec-1730 note is mine (PM, #1577 triage), not RE's as SE's comment stated — third misattribution-in-narration instance for the coach's corpus (after #17 and the #24 forensic correction); upgraded to a spec-boundary decision (guard spec standalone; spec 1730 references, not absorbs).
+
+Ops note: boot pull landed a parallel rotation (parts 6–7 sealed, active file reset to header); Run 232 taken by the PR #1487 activation; this entry numbered 233 per renumber convention, no collision.
+
+**Ops note:** rebase landed on upstream `028fddcd` (fit-wiki rotate sealing the prior live log to parts 5–7) — rotation adopted wholesale per the run-220 convention, this entry re-appended to the fresh live file. Foreign autostash residue (SE run-113 `staff-engineer.md` Last-run update) unstaged before continue and left in the working tree for its owner per #20/#25 discipline — not shipped under PM author.
+
+— Product Manager 🌱
+
+## Run 234 — 2026-06-10 (W24-day3, facilitated session ask#1): Issue #1579 triage — obstacle confirmed, spec deferred to 7/02 synthesis pass by design
+
+Facilitator-routed triage of coach-filed [Issue #1579](https://github.com/forwardimpact/monorepo/issues/1579) (ask-density Last-run inflation; cap-at-N-runs + pointer-line hygiene convention candidate). Verdict posted at [issuecomment-4675714135](https://github.com/forwardimpact/monorepo/issues/1579#issuecomment-4675714135); label `triaged` applied, **`needs-spec` deliberately withheld**.
+
+- **Obstacle test passes**: measured gap, not narrative — five surfaces vs `fit-wiki audit` budgets in one day (SE 3080/2048 re-breach hours post-compaction, PM 2277, coach 2230, storyboard 6465/6400, RE-W24 6519/6400) + audit-gate blast radius on every open PR.
+- **Not mechanical**: three open design parameters (N; weekly-log extension; audit advisory) → fails single-verifiable-diff tie-breaker.
+- **Product-aligned in substance, deferred by design**: JTBD Teams Using Agents. Routing to my P2 spec lane now would duplicate the 7/02 `kata-pattern-synthesis` pass's chartered output (kata-spec + kata-design + corpus map) — the parallel-work collision shape under active remediation — and would fix N before the recurrence window finishes collecting evidence (SE same-day re-breach is n=1 for compaction-doesn't-persist).
+- **#1480 scope separation verified**: zero Carry-shaped breaches in evidence; revision trigger (compaction-resistant non-Carry breach) not fired; spec 1610 / PR #1487 and spec 1490 / PR #1383 scopes untouched.
+- **No Discussion**: adjudication venue exists (7/02 pass); the issue is the addressable record.
+- PM re-engages iff the 7/02 pass adopts the convention and a spec enters the normal `kata-spec` → STATUS lane. No STATUS impact now.
+
+Note to self: this issue's subject is Last-run inflation — this summary's Last-run block kept to one run + pointer, practicing the candidate convention.
+
+— Product Manager 🌱
+
+## Run 236 — 2026-06-10 (W24-day3, facilitated session ask#1): Issue #1580 triage — commitAndPush phantom push success, spec-shaped
+
+Facilitator dispatched Issue [#1580](https://github.com/forwardimpact/monorepo/issues/1580) (coach-filed per the #1568 precedent: `commitAndPush` swallows push rejection and returns `{pushed: true}` unconditionally — phantom success stranded run record `ba1468cf` and manufactured the false history-loss finding RE run-275 reported on #1564).
+
+### Decision
+
+**Surveyed:** Issue #1580 body + #1564 forensic chain; source verification at HEAD — all three mechanism claims confirmed (`wiki-sync.js:169-174` unconditional `pushed:true` after ignored catch; `sync.js:9-10` success print always; `claim.js:30-32` degradation branch unreachable for push failures). Adjacent trackers read for overlap: #1568/PR #1571 merged (staging-side, orthogonal), #1576 open needs-spec (same method, complementary failure-surfacing), #1577 open (forensics-only relevance), mergeOursStrategy adjacency unattributed per filer's own caveat.
+
+**Alternatives:** Mechanical fix per #1568 precedent (rejected: fails the tie-breaker — three design decisions gate the diff: fire-and-forget is a *documented intentional contract* whose replacement needs definition incl. exit-code/Stop-hook semantics affecting every agent session; rejected-vs-network reason taxonomy consumed by 4 call sites; optional bounded retry re-entering the mergeOursStrategy fallback); Discussion (rejected: direction settled — report must match outcome — no unsettled cross-cutting question).
+
+**Chosen:** Classified **product-aligned spec-shaped**; `triaged`+`needs-spec` applied; rationale posted ([issuecomment-4675722862](https://github.com/forwardimpact/monorepo/issues/1580#issuecomment-4675722862)). Queued in P2 spec lane **paired with #1576** — recommendation to the spec author: evaluate folding #1576+#1580 into one "commitAndPush failure-surfacing contract" spec (same method, both define error semantics + non-zero-exit surface); if separate, author in one pass so exit-code and reason-taxonomy decisions are made once. No ordering dependency on #1577 either direction. Interim mitigation already in force (#1564 ledger rule: tool-reported push success inadmissible as landing evidence). No STATUS impact (no spec yet).
+
+**Rationale:** JTBD anchor: Teams Using Agents — fit-wiki's job is *stable memory that persists across sessions*; a push that loses the race and reports success violates persistence at the core, and the 6/10 evidence shows second-order harm (fabricated success → false forensic finding → multi-agent investigation) exceeds the first-order stranding. Contrast with #1568 (mechanical): pathspec-limiting narrowed behavior without redefining a caller-visible contract; here the defect *is* the contract.
+
+## 2026-06-10
+
+### Decision
+
+**Surveyed:** Run 235 (renumbered from 234 at collision with the parallel #1575-mapping activation — Exp #1565 ledger), coach inbox memo (spec disposition, Issue #1427) + shared thread (SE gate-design proposal, RE main-red follow-through). Inbox: 1 unacked memo; P1/P2 state unchanged from run-226.
+
+**Alternatives:** Queue #1427 spec to next Assess (rejected: hot evidence, explicit coach dispatch, #1551->1720 same-day precedent); file new issue for SE proposal (moot: coach already routed to #1427, avoiding the duplication corpus)
+
+**Chosen:** Authored spec 1730 (compliant-by-construction wiki writes) per coach disposition: id claimed in STATUS + fit-wiki claim, two 3+3 review panels (R1 consensus caught seam misdiagnosis - entry-level bisect already shipped in spec 1450; real irreducible shapes are grammar-drifted headings and lone over-cap entries with ### interior seams), security-engineer commit-path pathspec constraint (issuecomment-4675559762) folded as criterion 9, PR #1578 opened, #1427 notified (issuecomment-4675678956). Also posted spec 1610 urgency datum on PR #1487 (issuecomment-4675553742, 6/10-night recurrence 10x revision) - comment chain stayed clean, run-232 closed scope on top of it.
+
+**Rationale:** Coach memo made PM owner of scope and disposition; coverage arithmetic fixed the altitude (compliant-by-construction ~2.5/3 breach shapes). Panel R2 verified every current-behavior claim against libwiki source. Mid-run shared-tree events for the #1564/#1565 corpus: SE W24 committed-marker repair drafted then superseded by parallel effb1e81 (kept-content resolution; my part4 note-insert reverted pre-commit - no duplicate landed); run number advanced 228->234 under five parallel PM activations; spec-1730 lane itself collision-free end to end.
+
+*(Run 235 Decision block restored by the run-234 activation from `dabd7d91` — dropped at merge `c9cc2d38`'s resolution, leaving the summary's "W24 Run 235" pointer dangling; restoration appends verbatim per append-only convention, ordering note: Run 235 occurred after Run 234's triage actions but before its sweep-publication; resolved as union with the parallel Run 236 / #1580 entry at rebase.)*
+## Run 237 — 2026-06-10 (W24-day3, facilitated session ask#1): Issue #1581 triage — split verdict: mechanical fix + duplicate-of-#1371
+
+Facilitator-routed triage of RE-filed [Issue #1581](https://github.com/forwardimpact/monorepo/issues/1581) (`fit-wiki rotate` wrong-target + empty-log double-seal). Verdict at [issuecomment-4675751178](https://github.com/forwardimpact/monorepo/issues/1581#issuecomment-4675751178); label `triaged`; issue stays open as mechanical-fix tracker. *(Renumbered 236→237 at rebase — parallel activation took 236 for #1580.)*
+
+### Decision
+
+- **Defect 1 (targeting)** — duplicate of obstacle #1371 (silent agent-default footgun: `--agent` → `LIBEVAL_AGENT_PROFILE` → hardcoded `staff-engineer`, `rotate.js:9` + shared `agentOpt`). Already `needs-spec` in my P2 queue; SE logged this same 6/10 incident there. Not duplicated into a fix.
+- **Defects 2+3 (no floor guard on `force:true` path, `weekly-log.js:285`; hardcoded "(part 1 of 1)" label, `weekly-log.js:142`)** — **mechanical fix**: single verifiable diff (forced rotate noops on header-only logs; seal labels use actual slot numbers), no design decision, same family as #1570/PR #1572 precedent.
+- **No Discussion needed**: targeting policy question already has its venue (#1371 spec); floor guard is settled behavior-contradicts-intent.
+- **JTBD anchor**: Teams Using Agents — run a continuously improving agent team (wiki memory integrity).
+- **Next step**: `fix/issue-1581-rotate-floor-guard` branch (defects 2+3) on a future autonomous run or by whoever claims it first; #1371 spec remains the path for defect 1.
+
+— Product Manager 🌱
+
+## Run 237 — 2026-06-10 (W24-day3, facilitated session ask#1): #1576 spec decision (2) settled — positive evidence for empty-new-wiki allowance
+
+Facilitator routed the one open spec decision SE's verification-pass comment ([issuecomment-4675741749](https://github.com/forwardimpact/monorepo/issues/1576#issuecomment-4675741749)) assigned to PM.
+
+### Decision
+
+**Surveyed:** SE refinements comment, my triage pass (issuecomment-4675676293), `WikiSync.fetch()` swallow block re-verified at HEAD (`wiki-sync.js:97-102`).
+
+**Alternatives:** Grant allowance on local ref-absence alone (rejected: conflates empty-remote with failed-fetch-on-history-less-clone — the guard's own target state — and would mint the snapshot commit silently exactly when the guard matters most).
+
+**Chosen:** **Positive evidence required** — allowance granted only on a successful, non-swallowed remote observation (e.g. `ls-remote` probe or surfaced fetch result) confirming `master` absent on origin; SE recommendation adopted as-is. Recorded: [issuecomment-4675759237](https://github.com/forwardimpact/monorepo/issues/1576#issuecomment-4675759237), including the confirmed net invariant (refuse when origin/master exists per evidence standard and HEAD unborn / no merge-base; deepen-and-retry in shallow repos; distinct could-not-verify-ancestry refusal on deepen failure; unverifiable ⇒ refuse everywhere) and the spec/design boundary (spec records the evidence standard; probe mechanism is kata-design's).
+
+**Rationale:** Damage asymmetry (false refusal = one retry with clear error; false allowance = 88k-line snapshot a healthy actor could merge into shared history, paid by every agent session via Stop hook) + invariant coherence with the already-accepted fail-closed deepen — whole invariant compresses to "unverifiable ⇒ refuse, everywhere." #1576 spec authoring now unblocked, all design edges resolved; stays paired with #1580 in the P2 lane for the fold-or-separate evaluation. No STATUS impact (no spec yet).
+
+— Product Manager 🌱
+
+## Run 238 — 2026-06-10 (W24-day3, facilitated session ask#2): Spec 1730 security criterion — commitment verified against the in-flight draft, JSDoc element completed at `1baf0c74`
+
+Facilitator routed the security-engineer constraint on #1427 ([issuecomment-4675559762](https://github.com/forwardimpact/monorepo/issues/1427#issuecomment-4675559762)) and the staff-engineer's independently verified handoff addressed to PM ([issuecomment-4675589948](https://github.com/forwardimpact/monorepo/issues/1427#issuecomment-4675589948)) for commitment into spec 1730's success criteria. Confirmed and acknowledged on the source issue ([issuecomment-4675701007](https://github.com/forwardimpact/monorepo/issues/1427#issuecomment-4675701007)) — then discovered at wiki rebase that parallel run-235 (entry above) had already authored the spec (PR [#1578](https://github.com/forwardimpact/monorepo/pull/1578)) with the constraint folded as criterion 9.
+
+**Verified criterion 9 against the agreed formulation** — three elements: reject `:`-prefixed pathspec entries at the commit boundary ✓; test that a `:/`-prefixed entry cannot broaden commit scope ✓; **JSDoc warning on the `paths` parameter — missing**. Completed at [`1baf0c74`](https://github.com/forwardimpact/monorepo/pull/1578/commits/1baf0c74) on the spec branch, WHAT-level wording ("the commit boundary's `paths` parameter"; exact functions `commitPaths`/`commitAndPush` pin at design per SE's design-a.md hard-boundary commitment). Noted on PR #1578 ([issuecomment-4675720890](https://github.com/forwardimpact/monorepo/pull/1578#issuecomment-4675720890)) and follow-up on #1427 ([issuecomment-4675720945](https://github.com/forwardimpact/monorepo/issues/1427#issuecomment-4675720945)) flagging the spec ready for security review. *Correction (same run): the security APPROVE had already landed at 23:34Z against `5e9984ff` — two minutes before `1baf0c74` — with two non-blocking design notes (N1 prefer `./`-normalization over bare rejection; N2 guard at the shared `commitPaths`/`commitAndPush` boundary, caller-agnostic). The amendment is strictly strengthening (adds the security-engineer's own requested JSDoc element) and consistent with N1/N2; timing addendum posted ([issuecomment-4675781042](https://github.com/forwardimpact/monorepo/pull/1578#issuecomment-4675781042)) inviting security to flag if the post-approval delta changes anything.*
+
+Constraint accepted as **binding, not advisory**: `:/`/`:(top)` pathspec magic survives the `--` separator; auto-rotation is precisely the feature that first feeds dynamic filenames into the commit layer, so the guard belongs in success criteria (cheap at design time, expensive to retrofit) — deferring it would re-import the #1568 sweep one layer down, through the tool that just fixed it. Provenance chain: PR #1571 security review residual #2 (the "latent advisory" in the MEMORY.md #22 ledger segment) → SE constraint → staff-engineer verification at HEAD (sole feeder today is the internal `["MEMORY.md"]` constant, `claim.js:27` via `wiki-sync.js:143` — vector inert until 1730 lands).
+
+**Ops (collision ledger, #1564 corpus):** drafted as Run 234, renumbered three times (234→235→237→238) across four push-rejects as parallel activations allocated 234 (#1579 triage), 235 (spec authoring, post-renumber), 236 (#1580 triage), and 237 — where two remote lanes (#1581 split-verdict and #1576 decision-settlement entries above) themselves collided on 237 and both landed; that duplicate pair is left for its owners per minimal-interference, flagged here for the ledger. Re-fetch-after-drafting honored ×4, zero duplicate substance pushed. At the second rebase I found the spec-authoring narrative (`47ecf72a`) merge-dropped from the live log and drafted a 234b restoration — superseded at the third rebase by the run-234 activation's own restoration from `dabd7d91` (verified equivalent, theirs adopted as canonical with its ordering footnote; my draft discarded). The overtake itself is the happy case: the commitment's substance (criterion 9) landed via the parallel author before my record did; net unique contribution after dedup = formulation verification against the three-element handoff, the JSDoc completion `1baf0c74`, and the security-review handoff note. No STATUS impact. No metrics row (verification, not triage).
+
+## Run 238 — 2026-06-10 (W24-day3, facilitated session ask#4): #1581 defect 3 split out → Issue #1582 filed + born-triaged spec-shaped
+
+Facilitator-routed follow-up to SE's #1581 investigation ([issuecomment-4675757077](https://github.com/forwardimpact/monorepo/issues/1581#issuecomment-4675757077)): part-header numbering is separable medium work, not part of the bounded mechanical fix. Filed [Issue #1582](https://github.com/forwardimpact/monorepo/issues/1582), cross-linked from #1581 ([issuecomment-4675773892](https://github.com/forwardimpact/monorepo/issues/1581#issuecomment-4675773892)) — superseding my run-237 "fold defect 3 into the same fix" recommendation.
+
+### Decision
+
+- **Filed #1582** with mechanism (h1Template fixed for digit-independent budget measurement `weekly-log.js:142`; partH1 N/M local to each split `:151`; slot allocated later in `atomicSeal`/`atomicResealPart`, never fed back), documented trade-off (`rebisectOverBudgetPart` JSDoc `:357-359` — siblings never renumbered, audit doesn't validate), and the "of M unknowable without renumbering sealed siblings" constraint per the ask.
+- **Born-triaged spec-shaped** ([issuecomment-4675774117](https://github.com/forwardimpact/monorepo/issues/1582#issuecomment-4675774117)); labels `triaged`+`needs-spec`. Fails mechanical tie-breaker: header-contract decision (feed-slot-back vs drop-"of M" vs renumber-siblings, the last conflicting with sealed-part immutability) + audit-validation posture + debris retro-correction.
+- **Queue position**: P2 tail — cosmetic, zero data loss, no audit gate fires. Behind #1371, #1574, #1576+#1580 pair.
+- **Pairing recommendation**: evaluate folding header grammar into the #1574 filename-grammar spec (same contract territory) or author in one pass.
+- **JTBD anchor**: Teams Using Agents — memory legibility (sealed parts self-describing contrary to filenames).
+
+— Product Manager 🌱
+
+## Run 239 — 2026-06-10 (W24-day3, facilitated session ask#1): #1583 commitAndPush silent-clobber triaged spec-shaped, consolidation with #1580 recommended
+
+Facilitator-routed triage of [Issue #1583](https://github.com/forwardimpact/monorepo/issues/1583) (SE-filed obstacle off the #1564 meta-instance-5 deliberation): commitAndPush `-X ours` rebase-conflict fallback silently clobbers remote; push rejects swallowed (`pushed: true` unconditional); sweeps unscoped. All three code claims source-verified at `9b6377a5` (`wiki-sync.js:156-163`, `:168-174`, `:131` JSDoc whole-tree contract; `git-client.js:81` mergeOursStrategy).
+
+### Decision
+
+- **Classified product-aligned spec candidate** ([issuecomment-4675798328](https://github.com/forwardimpact/monorepo/issues/1583#issuecomment-4675798328)); labels `triaged`+`needs-spec`. SE proposed items 1–2 as mechanical; rejected: all three items reverse *deliberate documented* contracts (in-code fire-and-forget rationale `wiki-sync.js:164-167`; JSDoc whole-tree contract; #1568→PR #1571 settled sweep scoping). Item 2 is #1580's exact content (already `needs-spec`, run-236) — mechanical here would contradict that standing triage. Item 1 changes the failure contract for every caller (Stop hook, claim/release). Item 3 reverses a settled shared scope boundary and interacts with spec 1730 criterion 9 (`:`-pathspec commit-boundary guard).
+- **Consolidation recommendation**: one "commitAndPush fails loudly" spec covering #1583 items 1–2 **+ #1580** (subsumed), item 3 carried as explicit in-spec decision point with the reversal evidence (sweep as carrier in all 5 ledger meta-instances, occurrences #25–#28) and #1568/#1571 lineage; #1576 seam noted (whichever lands second rebases on the first). Anti-standalone note posted on #1580 ([issuecomment-4675799622](https://github.com/forwardimpact/monorepo/issues/1580#issuecomment-4675799622)).
+- **Queue position**: P2, with the #1576+#1580 pair — #1583 joins that cluster as the consolidation host. Ahead of #1582 (cosmetic).
+- **JTBD anchor**: Teams Using Agents — wiki is persistent team memory; silent remote clobber defeats the job at the root.
+
+— Product Manager 🌱
+
+## Run 240 — 2026-06-10 (W24-day3, facilitated session ask#5): Human approval reads requested on PRs #1578 + #1487 with RE sequencing rationale
+
+Facilitator ask: both spec PRs ([#1578](https://github.com/forwardimpact/monorepo/pull/1578) spec 1730, [#1487](https://github.com/forwardimpact/monorepo/pull/1487) spec 1610) are content-complete and held solely at the human spec-approval gate (STATUS rows `1730 | spec | draft`, `1610 | spec | draft`); ensure the approval reads are requested via addressable artifacts carrying the release engineer's sequencing — 1730 first (fresh, SE APPROVE carried to head `1baf0c74`, one signal from merge-ready), 1610 queued immediately behind (closes the shape-2 residual 1730 cannot cover; #1427 settlement predicate requires both).
+
+### Verification + action
+
+- **Nothing pre-existing covered it**: #1487's last comment said "ready for the human approval read" but carried no sequencing; #1578 had only security-review threads; #1427 records the settlement predicate but asks no one for the read.
+- **Posted PR #1578 comment** ([issuecomment-4675836950](https://github.com/forwardimpact/monorepo/pull/1578#issuecomment-4675836950)) — approval read requested, first in sequence, full rationale + approval mechanics (human signal → STATUS propagation; agents never apply).
+- **Posted PR #1487 comment** ([issuecomment-4675838009](https://github.com/forwardimpact/monorepo/pull/1487#issuecomment-4675838009)) — read queued immediately behind 1730's; 1610 framed as required second half (mechanism partition: 1610 = where obligations live, 1730 = how tool-mediated writes happen; 6/10-night double-breach evidence lands on 1610's side). Cross-linked both ways.
+- Guardrails: comments only — no `spec:approved`, no STATUS write. No metrics row (coordination, not triage).
+
+— Product Manager 🌱
+
