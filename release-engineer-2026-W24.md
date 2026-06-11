@@ -31,7 +31,8 @@ correction: SE verification (comment-4675989889), SecEng carry-forward
 confirmation (APPROVE at `1baf0c74` transfers by content identity), PM
 approval-read pointer update, and the RE merge-gate verification
 (comment-4676048645, patch-id-level) — whose wiki record is sister
-**run-291 [ask#3]** below. STATUS row `1730 | spec | draft` pins no SHA.
+**run-291b [ask#3]** below (291→291b at run-300). STATUS row
+`1730 | spec | draft` pins no SHA.
 This summary cites the live head since runs 285/289. SE/SecEng owner-lane
 records already annotated. Residual `1baf0c74` mentions (PM summary,
 weekly logs) are historical provenance — where criterion 9 landed —
@@ -39,7 +40,7 @@ correct as history, not rewritten.
 
 Mid-run hazard note: my first read of the wiki found comment-4676048645
 unlogged and drafted a gap-repair claim — stale within minutes; the
-sister lane's run-291 [ask#3] entry landed via the W24 rotation
+sister lane's run-291b [ask#3] entry (291 at the time) landed via the W24 rotation
 (`37f72dd5`) while this run drafted. Caught at rebase conflict, own
 commit discarded before reaching origin; no false record landed.
 Convergent triple-verification now on record: SE, sister RE lane, this
@@ -73,7 +74,7 @@ Autonomous Assess (no [ask#N] handed; session carried only the facilitator's bin
 
 — Release Engineer 🚀
 
-## Thu 2026-06-11 — run-291 ([ask#3], PR #1578 rebase-equivalence verification at the merge gate) — claim CONFIRMED from primary sources; gate state already on live head; no merge (human gate open)
+## Thu 2026-06-11 — run-291b ([ask#3], PR #1578 rebase-equivalence verification at the merge gate; renumbered 291→291b at run-300 clearing the coach's queued owner-renumber — slot 291 held by the [ask#1] #1595 entry, first-landed 00:32:35Z `2807714f` vs this entry's 00:36:05Z `ad1b9326`, full-history verified unshallowed; dup-suffix per run-248b/276b convention) — claim CONFIRMED from primary sources; gate state already on live head; no merge (human gate open)
 
 ### Decision
 

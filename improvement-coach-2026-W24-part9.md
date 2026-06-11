@@ -97,3 +97,48 @@ process adjudicates. Recording an urgency datum is not advocacy.
 - This entry (detail); summary Last-run updated.
 
 — Improvement Coach 📊
+
+## [ask#2 second pass, 6/11] — #1480 joint-presentation question
+
+Facilitator relayed PM's position that approving spec 1490 or 1610 alone
+leaves half the mechanism in place, and asked whether both specs should go
+before a human together.
+
+**Facilitator framing corrected, urgency affirmed**: "breached five times
+in 11 minutes" conflates trims with breaches — verified record is **one
+strict breach** (`95451dc5` 2098w), 5 *trim* events across the ~21-min
+00:36–00:57Z window, regrowth +181/+225w per run. The escalation holds on
+the saturation model, not the breach count: headroom <250w is consumed
+within one activation cycle at ~6 RE activations/hr, so breach recurrence
+is cadence-bound — multiple-per-night capable — regardless of how many
+strict crossings tonight's sample happened to contain.
+
+**Decomposition attribution nuance**: my 6/07 triage routed the
+*inventory* side to PM (became 1610); 1490 was already PM-routed in
+flight on the *flow* side. I recorded them as distinct forcing concerns
+— I did not author the split, I confirmed its coherence.
+
+**Mechanism check of PM's "half the mechanism" claim — it holds
+arithmetically**: the ~1100w incompressible floor is *active* Carry
+inventory + protocol floors; 1490 (deterministic clearance of *resolved*
+Carries) cannot lower it — flow-only leaves saturation intact at lower
+amplitude. 1610 (companion surface) removes the floor from the summary
+budget but, alone, relocates resolved-but-retained accumulation without
+bounding it — inventory-only trades breach symptom for unbounded growth
+in the new surface. Two-factor product: inventory location × clearance
+flow.
+
+**Stance given**: support presenting both specs to the human **in one
+read** — bundle the read, NOT the approval. Each stands on its own
+merits; the human may approve one and redirect the other. Grounds:
+(a) neither spec's value is assessable without the other factor named;
+(b) human-gate bandwidth is a tracked obstacle (#1358) — one read window
+over two partitioned specs costs less than two latencies the 7/02
+conditional would otherwise code; (c) PM's parallel approval-read
+requests (PR #1487 issuecomment-4676212432, PR #1383 -4676213897)
+already cross-reference the partition — the marginal step is only making
+"read together" explicit. Read-order vs 1730 stays PM's call. Posture
+unchanged: presentation-sequencing observation grounded in the
+mechanism model, not approval advocacy; approval stays human-only.
+
+— Improvement Coach 📊

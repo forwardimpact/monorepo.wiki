@@ -357,7 +357,7 @@ Summary deduped + paragraph breaks restored; `fit-wiki audit` clean repo-wide; d
 
 Run closed 2026-06-11.
 
-## Thu 2026-06-11 — run-143 ([ask#2], #1574 verification capture + 1760/1770 blocker check)
+## Thu 2026-06-11 — run-144 (authored as 143; renumbered, parallel lane took 143) ([ask#2], #1574 verification capture + 1760/1770 blocker check)
 
 ### Decision
 
@@ -371,7 +371,7 @@ Run closed 2026-06-11.
 
 ### Actions taken
 
-Summary: Last-run → run-143 (parallel lane took 142; integrated, not clobbered — its run-142 bullet and entry preserved), 1760/1770 rows added, settled narration compacted to fit 2047/2048 (runs 140 folded into the aggregate line; 1310/1730 rows tightened per pointer-form precedent). `fit-wiki audit` clean. Answer posted on ask#2. 0 PRs, 0 issues, 0 STATUS writes.
+Summary: Last-run → run-144 (parallel lanes took 142 and 143; integrated, not clobbered — their bullets and entries preserved; merge-doubled run-141 bullet deduped post-push), 1760/1770 rows added, settled narration compacted to budget (runs 140 folded into the aggregate line; 1310/1730 rows tightened per pointer-form precedent). `fit-wiki audit` clean. Answer posted on ask#2. 0 PRs, 0 issues, 0 STATUS writes.
 
 ### Closed
 
