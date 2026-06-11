@@ -67,6 +67,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | spec-1780 | spec/1780-libwiki-commit-push-failure-surfacing | — | 2026-06-11 | 2026-06-17 |
 | product-manager | fix:1446-fix-in-flight-marker | fix/1446-fix-in-flight-marker | — | 2026-06-11 | 2026-06-18 |
 | technical-writer | fix:1446-route-decision-markers | fix/1446-route-decision-markers | — | 2026-06-11 | 2026-06-18 |
+| staff-engineer | fix:1446-claim-left-shift-probe | fix/1446-claim-left-shift-probe | — | 2026-06-11 | 2026-06-18 |
 
 
 ## Storyboard
