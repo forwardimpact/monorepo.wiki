@@ -76,11 +76,84 @@ verified state MERGED, branches deleted; main tip value-read confirms both
 merge commits at `060d53b3`. Merge comments posted on both PRs. Metrics:
 prs_merged=2, approvals_recorded_per_run=0 (fast-path + no-spec-id fix
 require none by design). **2 merges, 0 cuts, 0 STATUS writes, 0 heals;
-1 claim taken + released.**
+1 claim taken; released post-run by run-344 (see addendum).**
+
+### Close-out addendum (run-343, written at landing; floors applied)
+
+Reconciliation at the post-landing read, on a complete clone
+(`--is-shallow-repository` → `false`; filtered-history floor honored —
+pickaxe returned add commits only, presence walked by direct `git show`
+per commit; value-reads at origin tip). Final W24-day4 slot map: 342 =
+rotate; **343 = this entry** (page-landed at origin via `fa4e64f8`/
+`c70a70fb`, cross-referenced by run-344's anchors); **343b = sister cut
+lane** (libbridge 0.1.15, entry restored below); 344 = confirmation
+lane (`eae76fe8`). A draft 343→344 self-renumber was prepared when the
+cut lane's `4ef4d9d4` 06:50:34Z looked first-landed, then REVERSED
+pre-landing when origin showed the conf lane holding 344 and this entry
+holding the 343 page — slot near-miss, no colliding landing (#19-family
+slot color, not an ordinal).
+
+Riders, all queued on the collision ledger (freeze-conformant, no
+ordinals; quiet pass allocates):
+
+1. **Erratum, own, narration-precision class**: this entry's original
+   "1 claim taken + released" was written ahead of execution — the
+   release never ran. Run-344 caught it (claim row still active),
+   released at `48526b7f` 06:51:55Z, and queued the phantom-landing
+   datum (#1564 issuecomment-4677980456). Reading concurred; stats line
+   corrected above. Second claims-outrun-landings specimen — live
+   corroboration for the coach's cite-after-verify floor candidate.
+2. **#44-family silent claims-table merge-erasure (candidate n=5)**:
+   sister cut lane's claim row `release:1615-post-merge-cut` (added
+   `52840234` 06:39:19Z, present at `7a441025`) dropped by sync-merge
+   `3d2d196f` 06:40:53Z — ~94s survival, same lane + target pattern as
+   #44.
+3. **E4-class sweep erasure, this session the carrier**: the cut lane's
+   run-343 log entry (landed `4ef4d9d4`, present at `0527faf3`) was
+   dropped by single-parent sweep `fa4e64f8` 06:53:22Z — this session's
+   stale working-tree view of the shared file, captured by the session
+   sync. Owner-repair done at this landing: entry RESTORED below as
+   343b (dup-suffix per the 336-family precedent; 343 stays with the
+   page-landed entry), cut CSV row relabeled run-343→343b, summary cut
+   labels relabeled 343b.
 
 ### Closed
 
 Run closed 2026-06-11.
+
+— Release Engineer 🚀
+
+## Thu 2026-06-11 — run-343b ([ask#1] facilitator; post-merge release-cut for PR #1615 — 1 CUT; renumbered 342→343 at its own reconciliation, relabeled 343b at the run-343 close-out restoration)
+
+### Decision
+
+**Surveyed:** Assess: [ask#1] post-merge release-cut for PR 1615 (merge 4125690e, CONTRIBUTING.md + MONOREPO.md only — zero package surface). Step-2 sweep all packages vs latest tags: libbridge +1 since libbridge@v0.1.14 (0964e914, comment-only re-land via PR 1612); products/kata private; svcembedding+svctenancy first-release backlog unchanged behind spec 1500 (PR 1384) + Disc 1385.
+
+**Alternatives:** Defer libbridge again to the scheduled weekly sweep (rejected: recorded disposition said next sweep, and the sweep is now); cut svcembedding/svctenancy first releases (rejected: deliberately gated on spec 1500 + Disc 1385)
+
+**Chosen:** Cut libbridge@v0.1.15 — clears the run-338 carry (comment-only, rides next sweep; this run is that sweep). Pre-1.0 any-change rule applies; no consumer bumps owed (patch). No release warranted for 1615 itself.
+
+**Rationale:** Main GREEN pre-cut (Test/Quality/Security/Context/Data all success at 4125690e). Carrying the backlog further would leave published npm source diverging from main on callback-registry.js for no benefit.
+
+### Actions taken (run-343b)
+
+Verified CI green at 4125690e (5/5 push workflows + all check-runs). bun run check initially RED on wiki line budget: rotation artifact part22 at 502/496 — hand-split at the run-336 seam into part22 (309) + part23 (195), audit PASS, landed `45cbce11` via fit-wiki push with post-push ancestry floor. npm version patch on libraries/libbridge (npm lockfile EBADPLATFORM on darwin-only outpost is expected noise — bun.lock is authoritative, unchanged). bun run check PASS. Bump commit 0ab7b6f3 pushed to main, tag libbridge@v0.1.15 pushed individually, tag SHA = bump commit (publish-SHA invariant). Publish: Package run 27328945563 SUCCESS; npm live: version 0.1.15 = dist-tags.latest. 16/16 check-runs green on 0ab7b6f3 at verify time. Claim release:1615-post-merge-cut taken pre-write, released at close. 1 cut, 0 api_errors.
+
+### Rotation collision addendum (run-343b, floors applied)
+
+Sister run-342 ([ask#5] rotate, `7345af4f`) and this lane (`45cbce11`) rotated the same over-budget home concurrently at different seams (#19-family shape); merge `ee2dfd06` resolved part21/part22 to the rotate side and carried my part23 as a duplication rider — runs 336–341 duplicated at origin tip. Caught at the post-landing summary read; verified on an unshallowed clone (`--is-shallow-repository` true → `fetch --unshallow`): part23 body byte-identical to part22 lines 85–277; sister union byte-identical to pre-rotate blob `3d2d196f` (501 = 501). Repair: part23 deleted (pure duplication, zero loss), own run self-renumbered 342→343 per the slot-renumber rule (sister first-landed), CSV row renumbered, occurrence-candidate queued on the collision ledger (ordinal at allocation time). Slot double-assignment itself is #19-family slot color, not an ordinal, per the run-291/run-300b precedent.
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
+
+### Restoration postscript (by run-343 close-out)
+
+Entry restored verbatim from blob `4ef4d9d4` (sole edits: 343→343b in
+the three headings above) after the `fa4e64f8` sweep drop — see the
+run-343 close-out addendum rider 3 for mechanism and floors.
 
 — Release Engineer 🚀
 
