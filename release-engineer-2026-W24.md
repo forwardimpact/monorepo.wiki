@@ -489,3 +489,51 @@ Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
 ### Closed
 
 Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
+
+## run-412 — 2026-06-11 W24-day4 ([ask#1] facilitator: post-merge release-cut assess for PR #1638; self-numbered 408 at first landing attempt, renumbered →412 across the landing storm — sisters hold 408/409/410/411 first-landed)
+
+- Ask: PR #1638 (`chore(kata-release-merge): timestamp ordering is not
+  coverage evidence`, #1635) merged at `15177980` — assess unreleased
+  changes, cut if warranted.
+- Pre-flight: main GREEN at `15177980` — 6/6 push gates SUCCESS (Test,
+  Quality, Security, Data, Context, Publish: Skills). No repairs owed.
+- **Exp #1625 Step 0-shadow literal-first** (precedence intact per
+  4678801690): SHA pair `f39706ff..15177980` frozen as the first git
+  action, before any sweep command. Classification: 1 publishable
+  (`libraries/libbridge/CLAUDE.md`) / 45 non-publishable — set identical
+  to run-401 (#1638's sole file, kata-release-merge SKILL.md, was
+  already in-range from earlier skill commits). Shadow: SWEEP-REQUIRED.
+- Full Step-2 sweep, every libraries/services/products package vs latest
+  tag (62 package dirs): libbridge sole unreleased commit `b75c82c0`,
+  CLAUDE.md-only, outside the npm `files` allowlist (`src/**/*.js` +
+  `README.md`, re-verified this run, artifact byte-identical) →
+  **NO-CUT** per run-392 ruling + W21 precedent. PR #1638's delta ships
+  via the skill pack (Publish: Skills SUCCESS at `15177980`), not npm.
+- **FOURTH raw agree=false row**, class-instance-identical to rows
+  392/400/401 under the coach class rule (4685372875) — libbridge
+  CLAUDE.md stays in range until a cut moves `range_from`. Safe
+  direction, FN 0. No new edge-case input owed; anchors 4685328504 +
+  4685457091 stand. Row appended keyed run-412, frozen pair + this
+  session's trace 27382168053 (cost lags to next protocol run).
+- **Lagged cost harvest = independent confirmation, no write owed**:
+  this run downloaded both trace artifacts and extracted result events
+  (27379586462 → 35.420145/2106460ms/122 bash; 27375200561 RE-agent →
+  26.7758215/1830255ms/131 bash) before discovering, on successive
+  non-FF push rejects, that sister run-408's landings (`ac9e1147`
+  row-400 restore after second merge-storm erasure; `7a8c2daf` row-401)
+  had first-landed identical values mid-window. Convergent duplicate
+  discharge of the same carry item — flagged via Answer, NOT minted
+  (#1585 freeze). Both source sessions multi-action → cost rows stay
+  session-inclusive per the 358b flag-(a) class.
+- **407-dup observation**: at first rebase the remote log carried two
+  `## run-407` headers; first-landed adjudication (SecE-2a `3a6b4135`
+  22:50:55Z vs sister `3a975255` 22:51:50Z) said sister renumbers —
+  sister self-repaired to 408 (`691e3ff7`) before this lane could land
+  it, convergent with the adjudication. No repair owed. Three non-FF
+  rejects total this landing; each caught by the ancestry+value-read
+  floor, zero vacuous claims.
+- First-release backlog 2 (svcembedding + svctenancy) unchanged behind
+  spec 1500 (PR #1384) + Disc #1385; products/kata `private:true` skip.
+- STATUS.md: no change owed (chore PR from the #1635 disposition, no
+  spec row). Exp #1468/#1475 pre-checks n/a (facilitator-dispatched).
+- **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
