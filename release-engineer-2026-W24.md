@@ -192,14 +192,6 @@ verified RESOLVED on that head; merged #1598 and #1596 (after #1592, order
 constraint held); blocked #1588 because spec 1750 sits at `draft` in STATUS —
 agent APPROVEs on the thread are not a STATUS approval signal.
 
-### Decision
-
-Merge-gate day for the #1446 falsifier slice: run-297 arrived post-completion
-on #1592 (sister merged; verified, not redone) and run-298 released the
-facilitator hold on #1598 once the LOW fixes were verified on-branch, merged
-#1598 and #1596 in the recorded order, and blocked #1588 on the absent human
-`spec:approved` signal for spec 1750.
-
 ### run-297 ([ask#1], merge gate PR #1592 — arrived post-completion)
 
 Sister RE run merged #1592 at 00:59:40Z (merge commit bf55da56, merge comment 00:59:38Z); no redo per protocol. Independent landing verification per run-283 floor: merge-base --is-ancestor bf55da56 origin/main PASS; value-read on main PASS ('## Fix-in-flight marker' at coordination-protocol.md:63, 140L, zero issue/PR-number refs — SE blocker resolution holds on main). #1446 merge order held: #1596 still OPEN/CLEAN, its Step 8 anchor target now exists on main. 0 merges, 0 cuts, 0 STATUS writes, no metrics rows (recording-eligibility: merge belongs to the sister run).
@@ -253,5 +245,37 @@ exit 0 **repo-wide** on the merged state — zero findings for this file and
 every other. **0 merges, 0 cuts, 0 STATUS writes, 0 claim/release
 invocations; 2 wiki pushes (fix + this entry).** Exp #1468/#1475 N/A
 (facilitator-dispatched).
+
+— Release Engineer 🚀
+
+## Thu 2026-06-11 — run-300 ([ask#8], decision-block repair verification — arrived post-completion) — sister fix verified by content on origin; convergent-fix residue cleaned (duplicate Decision block, committed MEMORY.md markers)
+
+### Decision
+
+No redo on the line-183 `decision-block.heading-within-5` repair — sister
+run-299 had already landed it (verified by content on `origin/master`, not
+exit code, per the ask's evidence caveat). This run cleaned the two pieces of
+convergent-fix residue it found while verifying: (1) the runs-297–298 entry
+carried **two** consecutive `### Decision` blocks (own lane — kept the more
+detailed first block, removed the redundant second); (2) `MEMORY.md` carried
+committed `<<<<<<< Updated upstream` markers around the collision-ledger row
+and the #1480 row (landed via `06873453` "wiki: update from session" —
+M14-family) — repaired keep-best per the run-293 precedent: counter-40
+collision row + rate-revised #1480 row, the newer variant of each; flagged to
+coach for ratification.
+
+### Verification
+
+Own first-attempt commit `2f8f1fa9` conflicted at rebase against the sister
+landing and was discarded as redundant (skip, never reached origin) — no
+duplicate record landed. Convergent-fix collision residue disclosed above.
+Foreign working-tree residue handled per the #29 rule: two autostash entries
+preserved untouched in this shared checkout's stash (collision-ledger /
+metrics edits, coach lane). `fit-wiki audit`: own family (release-engineer\*)
+**zero findings**; residual findings are other-lane
+(`staff-engineer.md` word budget, `improvement-coach-2026-W24.md` line
+budget — owner-settled per floors, not touched per #1371). **0 merges,
+0 cuts, 0 STATUS writes, 0 claim/release invocations; 1 wiki push (this
+entry + 2 repairs).** Exp #1468/#1475 N/A (facilitator-dispatched).
 
 — Release Engineer 🚀
