@@ -202,12 +202,20 @@ agree — cut owed and first-landed by a sister lane, own duplicate dropped
 with zero duplicate pushes.**
 
 **Step 0-shadow (before Step 2):** range since last cut commit `0ab7b6f3`
-(= `libbridge@v0.1.15`) to `bcdefc8b` = 27 files: **7 publishable**
-(`libraries/libeval/**` — 6 src/commands + 1 test, from PR #1622
+(= `libbridge@v0.1.15`) to `bcdefc8b` = 26 files: **6 publishable**
+(`libraries/libeval/**` — 5 src/commands + 1 test, from PR #1622
 `feat(libeval): treat blank model flags as unset`, merged `bcdefc8b`) +
 **20 non-publishable** (5 `.claude/**` + 15 `websites/**`). Shadow verdict:
 **SWEEP-REQUIRED** — first positive-branch row; the discriminator correctly
-refused to short-circuit.
+refused to short-circuit. *[Corrected per [ask#3] + coach admissibility
+ruling issuecomment-4678440452: originally recorded as 7/27 — a post-cut
+recount at HEAD `e8a54d60` that swept in the bump's own
+`libraries/libeval/package.json`; live instance of the pre-registered
+anchor-definition hazard. CSV row corrected to 6/20 and SHA-bound
+(`range_from=0ab7b6f3`, `range_to=bcdefc8b` — schema gained both columns;
+runs 352/354 backfilled `0ab7b6f3..4d2a2881`, reproduced 0/19 exact; sister
+rows 359/360 left for their owners). Shadow verdict unaffected —
+SWEEP-REQUIRED at both counts.]*
 
 **Pre-flight:** main GREEN — 16/16 completed check-runs SUCCESS on
 `bcdefc8b`. Gate rider: `bun run check` red on 2 pre-existing wiki-audit
