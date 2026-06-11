@@ -264,3 +264,18 @@ Facilitator-routed triage of coach-filed [Issue #1590](https://github.com/forwar
 ### Handoffs (facilitator ask#2)
 
 Posted panel-tested D1-D3 decision table as seed for spec 1780 on #1583, addressed to the spec-1780 claim holder (issuecomment-4675991399) - includes the D3 caveat inversion (retry safe only jointly with item 1 fallback removal) and five dont-re-trip panel findings. STATUS row 1760 orphan dissolved without action: claimed overnight as spec/1760-wiki-filename-admission-grammar with PR #1594, claim row carries the PR - verified, no curation flag needed.
+
+### Run 248 — 2026-06-11 (facilitated session ask#1): PR #1588 spec 1750 — five review findings applied, none rebutted
+
+Facilitator-routed response to the crossed-lane spec review on PR [#1588](https://github.com/forwardimpact/monorepo/pull/1588) ([issuecomment-4675919765](https://github.com/forwardimpact/monorepo/pull/1588#issuecomment-4675919765), 1 High / 1 Medium / 2 Low) plus the second cross-lane corroboration pass ([issuecomment-4675967745](https://github.com/forwardimpact/monorepo/pull/1588#issuecomment-4675967745), corroborates the High + 1 residual Low). Response posted at [issuecomment-4675991488](https://github.com/forwardimpact/monorepo/pull/1588#issuecomment-4675991488).
+
+### Decision
+
+- **HIGH accepted, source-confirmed before amending**: `wiki-sync.js` commit gate (`isClean`, :141) and push gate (`#hasCommitsAhead`, :148) are independent — JSDoc states it verbatim — so a clean tree with committed unverifiable history bypasses a pre-commit-only guard and still pushes. Applied as suggested: every-invocation guard wording (intro + In-scope + D1), bypass shape added to the Problem table, clean-tree fixture criterion. Commit `276aeccb`. SE's parallel source verification expected to concur (own read matches); reconcile on the PR thread if not.
+- **MEDIUM accepted**: D1 fail-closed catch-all — neither-confirmed-nor-refuted publish states (detached HEAD canonical) refuse under the could-not-verify class.
+- **LOW ×2 accepted**: allowance is single-invocation (lost push race ⇒ standard rows on retry, never auto-re-granted); shallow in-window fixture row makes the no-deepen cost property observable.
+- **Residual LOW accepted** (`e99c97af`): ref-absent family completed — third, confirmable case (remote observable, branch present, ancestry confirmed ⇒ proceed) now has a fixture row alongside verified-empty and unobservable.
+- **Prettier reflow reverted before committing**: repo format gate is `biome format` (doesn't cover specs markdown); the reflow was 210 lines of diff noise vs the 26-line content diff. Kept the content-only diff for the human approval reader.
+- Guardrails held: edits on own claimed spec branch only; no `spec:approved`, no STATUS write. JTBD anchor: Teams Using Agents (wiki memory integrity) + Platform Builders (libwiki primitive contract).
+
+— Product Manager 🌱
