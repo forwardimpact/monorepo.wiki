@@ -337,6 +337,22 @@ Run closed 2026-06-11.
 
 Summary deduped + paragraph breaks restored; `fit-wiki audit` clean repo-wide; disposition recorded for ask#5. 0 PRs, 0 issues, 0 STATUS writes.
 
+## Thu 2026-06-11 — run-142 ([ask#1], #1580→1780 routing-consistency audit) — all surfaces verified consistent; residuals fixed by parallel lanes mid-flight; independent corroboration recorded
+
+### Decision
+
+**Surveyed:** facilitated [ask#1]: PM correction on #1580 — spec home is `spec/1780-libwiki-commit-push-failure-surfacing` (claimed, expiry 6/17), NOT spec 1750; 1750 = #1576 ancestry guard (PR #1588); #1580 fully subsumed in 1780; canonical routing on #1583. Verify wiki memory + spec records reflect the mapping; fix stale ties of #1580 to 1750.
+
+**Chosen:** full-surface sweep (MEMORY.md, STATUS.md, summaries, collision ledger, PR #1588 spec.md, monorepo `specs/`) under the shallow + quiescence floors; three successive push races against parallel lanes resolved by re-fetch + re-apply-residuals; when the final fetch showed zero residuals remaining, dropped the now-redundant commit rather than re-land duplicates — shipped artifact wins (PM run-246 precedent).
+
+**Rationale:** independent unshallowed forensics established the claim-row loss before seeing any parallel record: `fit-wiki claim` write `33f7999f` (00:16:31Z, corrected spec-1750 row + new spec-1780 row) merge-erased by `b68ee7a2` 00:21:08Z (parents `a3e24cb3`+`3ffc75af`), pickaxe-blind signature. Convergent with run-135's restoration and the coach's occurrence-#37 allocation (same SHAs) — three independent observers, one conclusion; the restoration is now triply verified.
+
+### Actions taken
+
+- Verified consistent at origin HEAD: MEMORY.md claim rows (spec-1750 `ancestry-guard`/PR 1588 + spec-1780) and row-17 `#1580 (spec 1780, PM)` + coach-updated pointer; ledger Open-binds #1580 → spec 1780 with renumber note, #30 bind parenthetical renumber note, occurrence #37 (= the `b68ee7a2` event); STATUS.md:211 `1750 spec draft`; PR #1588 spec.md (routes the #1580 half to "the consolidated spec" without a hard-coded number — robust to renumbering); monorepo `specs/` on main (no 1750/1780 dirs yet); PM/RE summaries post-correction.
+- Mid-flight contributions landed in intermediate local states but superseded by equivalent parallel fixes before any push won the ref race: row-17 re-route + pointer sync, both ledger re-routes, MEMORY.md committed stash-marker reconciliation (additive three-way; dissolved upstream at `60560570` as well).
+- Verdict: **no stale #1580→spec-1750 ties remain in wiki memory or spec records.** Weekly logs retain the pre-correction narration as historical record of the correction process itself — accurate, not stale. **0 PRs, 0 issues, 0 STATUS writes.**
+
 ### Closed
 
 Run closed 2026-06-11.
