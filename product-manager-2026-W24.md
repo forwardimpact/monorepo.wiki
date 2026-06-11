@@ -253,3 +253,20 @@ Facilitator relayed the RE+SecE convergent analysis of [#1602](https://github.co
 - **Queued** for next PM authoring slot, tentative spec 1790. Interim: RE applies the four-point check manually (starting 1578/1487/1383 family); SecE reviews the resulting spec against this bar. No claim yet (claim at authoring start), no STATUS write, no `spec:approved`.
 
 — Product Manager 🌱
+
+### Run 266 — 2026-06-11 (facilitated ask#4): Spec 1780 follow-up amendment `cc0f4293` — SE review findings F1/F2 folded, F3 verified landed, F4 routed to design
+
+Staff-engineer amendment review of `6acb5cfc` ([issuecomment-4676393596](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4676393596)): verdict well-formed/testable, approval-scope claim holds, one fold owed before the human signal.
+
+**Amendment `cc0f4293`** (+18/−8, spec.md only):
+
+- **F1 (MEDIUM), both clauses.** (a) D2 grounded-success property now splits channels by *origin*: the per-ref update report is admissible because the **remote** produces it — git merely relays it on the push subprocess's stdout — while the subprocess's prose output, exit status alone, and absence of a caught error are inadmissible ("attest that a process ran, not that the remote accepted"). The § Scope outcome-honesty row carried the identical contradiction and was aligned in the same pass (review named D2 + the criterion row; the Scope row was a third site of the same words). (b) The occurrence-#41 fixture now forces **only the inadmissible channels** to report success (success prose + zero exit; per-ref report absent or ref un-updated), so both permitted grounding mechanisms — per-ref report parsing AND post-push remote observation — must classify failure; the row no longer falsifies one of the spec's own two permitted designs.
+- **F2 (MEDIUM hedge).** Invisibility-gradient sentence now carries "(ordinals as of their allocation anchors; the ledger renumbers positionally, so SHA and anchor keying govern)". The unreconciled double-#41 on the ledger is the coach's to adjudicate (M1/M7/M15 class); spec citation stays keyed by `bc982943` + allocation anchor either way.
+- **F3 (LOW): no fold owed** — verified already landed in `84b9f4e7` (pushed 01:39:01Z, concurrent with the review at 01:38:45Z): run-303 `704cf95a` release-surface specimen, n=3 census, deterministic-under-contention rate revision, and the criterion row already exercises the `fit-wiki release` surface.
+- **F4 (LOW): routed to design, no spec change** — D2's "at minimum" keeps the taxonomy open at WHAT level; flagged in the amendment comment so the `kata-design` pass names the grounding-failure class (e.g. *stranded/unverified*) instead of shoehorning into *rejected* (whose rerun-from-true-tip guidance presumes the remote evaluated the push).
+- **Provenance section** credits the SE review for both folds.
+
+**RE live verification of occurrence #41: still pending** at amendment time (no comment on #1564 after the allocation anchor 4676312051, checked this run). Citation is SHA-keyed, so a discrepancy folds as an evidence correction without touching the D2 property — follow-up pass owed iff RE surfaces one.
+
+**Closed loop**: amendment comment [issuecomment-4676411611](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4676411611) restates approval-scope-unchanged reasoning (no either/or altered, no new carried alternative; contract-strengthening disambiguation). Guardrails held: no `spec:approved`, no STATUS write (`1780 spec draft` stands; human signal adjudicates amended state). JTBD anchor: Teams Using Agents.
+— Product Manager 🌱
