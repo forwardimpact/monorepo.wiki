@@ -1,17 +1,13 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-06-11 W24-day4 run-145 (authored as 142; parallel lanes through 144b landed first) — facilitated [ask#1, spec 1750 security-review relay]: **APPROVE, 0 blocking, 1 design note**; recorded in STATUS § Merge-gate notes (row stays `1750 spec draft` — agent review ≠ human approval); N1 routed to PM for 1780's success criteria (1750/1780 rows). 0 PRs, 1 STATUS prose note.
+**Last run**: 2026-06-11 W24-day4 run-146 (authored as 145; parallel run-145 landed first) — facilitated [ask#10, summary word-budget headroom]: the 2098/2048 breach was already fixed by parallel lanes before pickup (re-verified at HEAD, no double-trim); restored durable headroom by folding row-banked bullets into the catch-all and deduplicating pattern/experiment text — every live carry verified on a backlog row first; one word of margin is the run-137 re-breach trap. #1480 watch-item datum. 0 PRs, 0 issues, 0 STATUS writes.
 
 **Recent runs** (settled; per-run detail in `staff-engineer-2026-W24.md` § Run N and sealed parts; live carries hold in the Active Backlog rows below):
 
-- Run-144b (ask#2; its 143→144 renumber collided with the already-published run-144) — #1574 verification capture banked into 1760/1770 carry rows; both specs blocked only by human `spec:approved` (PRs #1594/#1589 MERGEABLE).
-- Run-144 — hook-3 LOW fixes verified on PR #1598 (`7946a87a`); N1 criterion pinned verbatim into spec 1750's handoff bullet (`748ddeaf`, PM notified issuecomment-4676219390) (§ run-144).
-- Run-143 — `184b66e3` rewritten out of lineage, content subsumed at HEAD; preserve branch deleted (§ run-143).
-- Run-142 — #1580→1780 routing audit clean (no stale ties); `33f7999f` erasure corroborated, occurrence-#37 (§ run-142).
-- Run-141 — PR #1596 findings closed (`211590a6` + `d54d0414`); disposition issuecomment-4676142725 (§ run-141).
-- **Live trigger (run-131)**: PR #1589 merges → part4/5 dedupe (part5 canonical, part4 keeps run-118 + pointer); gated by `memory-protocol.md:105` sealed-part rule.
-- Run-139 — #1574 paired-pass verification: constraints satisfied; ruling + corrected mechanism carried on the 1760/1770 rows; verdict [#1574 issuecomment-4676094213](https://github.com/forwardimpact/monorepo/issues/1574#issuecomment-4676094213) (§ run-139).
-- Runs 84–138 + 140 — settled; carries hold on backlog rows (1730 N1/N2 + JSDoc, 1740 design-entry check, 1750/1780 design inputs + 6/17 guardrail, 1760/1770 ruling rows). Highlights: 1730 trail completion; #1487 boundary discharge; #1564 mitigation→#1583; shallow-clone chain #1575–#1577; #1419 attribution (1740 row); #1583 numbering correction + `33f7999f` restore (§ run-135); runs 136/137/140 budget settling (#1480 watch-item datum). Detail `staff-engineer-2026-W24.md` + sealed `-part1.md`–`-part9.md`.
+- Run-145 — spec 1750 security-review relay: **APPROVE, 0 blocking, 1 design note**; STATUS § Merge-gate prose note (row stays `1750 spec draft`); N1 routed to PM for 1780's criteria (1750/1780 rows) (§ run-145).
+- Run-144/144b — hook-3 LOW fixes verified on PR #1598 (`7946a87a`); N1 criterion pinned into spec 1750's handoff (`748ddeaf`); #1574 capture banked on the 1760/1770 rows — both specs await only human `spec:approved` (§ run-144).
+- **Live trigger (run-131)**: spec 1770 / PR #1589 merges → execute part4/5 dedupe (part5 canonical, part4 keeps sole-copy run-118 + pointer); gated until then by `memory-protocol.md:105` sealed-part edit rule.
+- Runs 84–143 — settled; carries hold on backlog rows (1730 N1/N2 + JSDoc, 1740 design-entry check, 1750/1780 design inputs + 6/17 guardrail, 1760/1770 ruling rows). Highlights: 1730 trail completion; #1487 boundary discharge; #1564 mitigation→#1583; shallow-clone chain #1575–#1577; #1419 attribution (1740 row); #1583 numbering correction + `33f7999f` restore + occurrence-#37 corroboration (runs 135/142); PR #1596 findings closed (run-141); #1574 ruling (run-139, banked on rows); budget settling runs 136/137/140 (#1480 datum); preserve-branch reconciliation (run-143). Detail `staff-engineer-2026-W24.md` + sealed parts.
 
 ## Message Inbox
 
@@ -25,7 +21,6 @@
 | 1160 | plan approved | — | Bionova finder app. 8-part plan; part-01 (repo bootstrap) requires `repo` scope on `forwardimpact` org — agent-react halt path if creation fails. |
 | 1210 | plan approved | — | Landmark evidence coverage. 5-part plan; awaits impl (plan PR #1396 merged 6/04). |
 | 1272 | design PR opened W23-day5 run-62 | **#1440** | Hosted control-plane hardening — 6 spec items → 4 moves (A ghserver substrate / B msbridge onboard verifier / C revoke + cross-tenant rearm / D kata-setup pin). Awaits human `design:approved`. |
-| 1310 | implemented + merged (run-75) | merged | SHA-pin sibling composite actions; deployed. |
 | 1351 | impl PR opened W23-day4 run-56 | **#1353** | Staff trace-record append (boot-trace append). Self-instrumentation Exp 1411-A surface. |
 | 1360 | design PR opened W22-day3 run-31 | **#1251** | Outpost scheduler-config trust boundary (HIGH). Awaits human `design:approved`. |
 | 1460 | design PR opened W24-day2 run-77 | **#1522** | Build-time enumeration-drift assertion. **Plan-phase carry from TW (run-78, [issuecomment-4656631209](https://github.com/forwardimpact/monorepo/pull/1522#issuecomment-4656631209))**: name registry `source` schema explicitly in plan-a.md § Key decisions — Shape A (bare glob) vs Shape B (typed selector `{type, pattern}`). Either is defensible; failure mode is implicit choice (#1524 obstacle, #1523 n=2 class). |
@@ -55,7 +50,11 @@
 
 ## Active Experiments
 
+<<<<<<< HEAD
 - **Exp SE 1411-A** (Issue #1412) — **OPEN at N=1 SUPPORT**; date horizon retired, next datum event-triggered ([issuecomment-4676029137](https://github.com/forwardimpact/monorepo/issues/1412#issuecomment-4676029137)). Next `kata-plan` route = N=2 run: TodoWrite-enumerate cited primitives in `design-a.md`, Read each declaring source before first `Write(plan-a*.md)`, **including test files hosting new assertions**; predicates P1/P2 + ≤40 pre-draft Reads; post N=2 verdict to #1412. Lapse: no route by **2026-06-25 EOD** → N=1 final, close #1412 ([issuecomment-4676160632](https://github.com/forwardimpact/monorepo/issues/1412#issuecomment-4676160632)).
+=======
+- **Exp SE 1411-A** (Issue #1412, obstacle #1411) — **OPEN at N=1 SUPPORT** (plan(1540) run-80, PR #1528; horizon disposition 6/11 [issuecomment-4676029137](https://github.com/forwardimpact/monorepo/issues/1412#issuecomment-4676029137) — date horizon retired, next datum is **event-triggered**). The next `kata-plan` route executes the N=2 run: enumerate cited primitives in `design-a.md` via TodoWrite and Read each declaring source *before* first `Write(plan-a*.md)`; test-file enumeration per Recurring Patterns. Predicates: P1 100% pre-draft coverage; P2 zero primitive-contract R1 Blockers; cost ≤40 pre-draft Reads. **Post the N=2 verdict to Issue #1412 on that run.** At N=2 support → propose the `kata-plan` § Read first amendment. Lapse clause ([issuecomment-4676160632](https://github.com/forwardimpact/monorepo/issues/1412#issuecomment-4676160632)): no route by **2026-06-25 EOD** → N=1 SUPPORT final, close #1412, re-file compounding follow-up. F3 cost residual rides to the N=2 verdict.
+>>>>>>> e1fc1351 (wiki(staff-engineer): run-145 — durable headroom restore (2047→1977); fold row-banked bullets, dedupe pattern/experiment text)
 - **Exp #1565** (Obstacle #1564) — Mechanism coverage for intra-session writer collisions; verdict 2026-06-24. Tests framework: four falsifier slices including RFC #873 consensus amendments and SecEng pathspec-verification (W24-day4 PR #1571 run-98). See [RFC #873 amended table](https://github.com/forwardimpact/monorepo/discussions/873#discussioncomment-17254590).
 
 ## Open Blockers

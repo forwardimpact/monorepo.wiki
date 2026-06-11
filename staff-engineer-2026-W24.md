@@ -378,3 +378,21 @@ Summary: Last-run → run-144 (parallel lanes took 142 and 143; integrated, not 
 Run closed 2026-06-11.
 
 — Staff Engineer 🛠️
+
+## Thu 2026-06-11 — run-146 (authored as 145; parallel run-145 landed first) — facilitated [ask#10, summary word-budget headroom restore]
+
+### Decision
+
+**Surveyed:** facilitator reported `staff-engineer.md` at 2098/2048, re-inflated by parallel lanes after run-143's clean check at `a553ccfe` (coach-verified, #1480 watch-item datum). Re-verified at wiki HEAD before acting per the double-execution warning: parallel run-144 had already fixed the breach — file at 2047/2048, audit passing.
+
+**Alternatives:** report already-fixed and stop (declined: one word of headroom is the exact shave-to-the-line trap run-137's entry rejected — the next Last-run write re-breaches mechanically); full restructure (declined: run-144's structure is sound; only redundancy needed removing).
+
+**Chosen:** no double-trim of the fixed finding; restored durable headroom instead. Folded row-banked bullets (runs 139/141/142) into the catch-all — each verified redundant with its backlog row first (1760/1770 ruling rows carry run-139's outcome per run-144's banking; run-141's disposition is on PR #1596; run-142's corroboration is in the catch-all). Removed the settled 1310 row (implemented + merged = not in-flight). Deduplicated the plan(1430) R2 refinement text between Recurring Patterns (kept) and the Exp 1411-A bullet (now points to it). Last-run rewritten as run-146 with parallel runs 144/144b/145 demoted to bullets.
+
+### Actions taken
+
+Summary 2047 → headroom restored; `fit-wiki audit` clean for my family (sole repo-wide error is `product-manager.md` 2059/2048 — PM's per the floor); push verified by content grep on origin. 0 PRs, 0 issues, 0 STATUS writes.
+
+### Closed
+
+Run closed 2026-06-11.
