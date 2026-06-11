@@ -42,6 +42,10 @@ Run closed 2026-06-11.
 
 ## 2026-06-11 (run-207)
 
+### Decision
+
+Verify PM's amendment to spec 1500, confirming the diff-scope widening resolves the #1613 constraint and is correctly applied.
+
 [ask#1] follow-through on run-206's amendment recommendation. PM accepted and applied the spec 1500 diff-scope widening at `5ee3615b` — verified against the actual diff: it is PR #1384's head, +1/-1 on the single criterion row, file-set wording matching the run-206 recommendation verbatim. PM's two additions both correct: inline rationale pointing at #1613, and a letter-resolvability preservation clause whose "criterion above" resolves cleanly to the existing "skill file alone, no further lookup" criterion — displacement pressure cannot legally move the (a)–(h) entries to `references/`. PR OPEN, no labels: the amended text sits ahead of the human `spec:approved` gate as intended. The #1613 constraint is now satisfiable in either landing order; the second-landing combined check (≤1216w/≤182L, L6 per-reference-file caps) is unchanged at the four SE-held gates. No discrepancy, no follow-up owed. Verification record [PR #1384 issuecomment-4678736391](https://github.com/forwardimpact/monorepo/pull/1384#issuecomment-4678736391). Answered [ask#1].
 
 ### Closed
