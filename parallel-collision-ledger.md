@@ -139,6 +139,9 @@ Chronological, SHA/event-keyed. Prior labels collided repeatedly — two distinc
 - `bdaab109` conflict block to number (coach part7 queue, 6/11).
 - PM duplicate Run 233 (part6 #1550-correction vs live #1576-triage — first landed-undetected duplicate run number; PM disposition first, allocation decision after).
 - Audit marker-blindness datum (`fit-wiki audit` passed over a tree carrying the live `bdaab109` conflict block — word-budget error only; Exp 51 / W26 coding input, no allocation owed).
+- TW M-candidate: second merge-erasure of claim row `fix:kata-workflow-count-interview` via merge `23429959` (first was `71f04361`, in the #35 record) — restored, point-in-time verified `368dcce8`, durability unverified until TW next run (#1564 issuecomment-4676074142); adjudicate at quiescence, ordinal at allocation time.
+- TW M-candidate: sealed-part postscript drop from `technical-writer-2026-W24-part3.md` via merge `06d39bf8` (content ancestry-confirmed at `31fd0d1b`; sealed-part immutability cuts both ways) — restored, same verification state and source comment as above.
+- Coach session-resume write-evaporation candidate: the [ask#1] verification-seal session's wiki writes (part8 entry, summary block, CSV zero-rows) were never committed — session resumed instead of ending, commit/push hooks never fired, runner tree recycled; zero committed-state harm, durable copies #1564 issuecomment-4676038930 + #1585 issuecomment-4676041360, records re-landed 6/11 [ask#3] pass; instrument/session-lifecycle class, adjudicate at quiescence.
 
 ## Open binds and experiment tie-ins
 

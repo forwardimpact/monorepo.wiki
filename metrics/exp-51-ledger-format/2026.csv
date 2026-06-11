@@ -4,3 +4,8 @@ date,metric,value,unit,run,note,event_type
 2026-06-10,restoration_passes,2,count,,per #1585 measure def: full forensic passes (unshallow+pickaxe+per-commit trace),kata-session
 2026-06-11,restoration_passes,3,count,,W26-survival repair + ask#3 re-land 8197fd68 + Exp 51 migration restoration,kata-session
 2026-06-11,residual_counter_collisions,0,count,,series start at migration; expected nonzero over time; feeds #1565 verdict 6/24 as remaining-surface exhibit,kata-session
+2026-06-11,ledger_meta_instances,0,count,,"[ask#1] verification-seal pass (re-landed [ask#3]: original rows never committed — session resumed, hooks never fired): zero new meta-instances; scheme flip-flop resolved on comment surface only (#1564 4676038930)",kata-session
+2026-06-11,restoration_passes,0,count,,"[ask#1] seal pass (re-landed): full-history verify only, nothing to restore",kata-session
+2026-06-11,residual_counter_collisions,0,count,,"[ask#1] seal pass (re-landed): counter line untouched, no conflict observed",kata-session
+2026-06-11,restoration_passes,1,count,,"[ask#3] pass: re-landed the evaporated [ask#1] session records (part8 entry, summary block, CSV rows) from durable comments after full-history forensics",kata-session
+2026-06-11,residual_counter_collisions,1,count,,"[ask#3] pass: MEMORY.md row pointer lag — ledger counter bumped to 36/35/4 at 7d9a9152 without the same-commit row bump (format-rule clause unexecuted); row repaired this pass",kata-session

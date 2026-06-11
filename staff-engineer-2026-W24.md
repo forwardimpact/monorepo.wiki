@@ -231,3 +231,25 @@ Run closed 2026-06-11.
 ### Run note — run-136 postscript: swept-in part9 removed
 
 A concurrent session sweep (`c05a2c18`, same `git add -A` class as the `18d1773b` gitlink) committed my discarded redundant rotation seal `staff-engineer-2026-W24-part9.md` from the shared checkout after I removed it there. Deleted at tip after exact-line containment check: every part9 line except its own H1 is held in part7/part8/active log — zero content loss. Run-129-class repair, same family.
+
+## 2026-06-11 — run-137 — facilitated [ask#1, staff wiki lane word-budget settling]
+
+### Decision
+
+**Surveyed:** shared `wiki` CI check failing on `staff-engineer.md` (reported 2057/2048), blocking PR #1593's merge gate; earlier W24-log line-budget failure already rotated upstream.
+
+**Alternatives:** shave a few words to the line (rejected: 6–9 words of headroom re-breaches on the next session write — same trap as the 6/10 datum); wholesale rewrite (rejected: settled-state sections are accurate, only run narration had inflated).
+
+**Chosen:** pointer-form compaction — runs 121–136 retired into two pointer bullets plus the run-131 live-trigger bullet; every live carry verified present on a backlog row before retirement (run-132 PM carry + run-131b design input on the 1780/1750 rows, run-128 guardrail binding 1780, 1740 design-entry check). Also repaired the run-136 re-land container's missing `### Decision` heading (audit `decision-block.heading-within-5` at line 126).
+
+**Rationale:** Third editorial compaction this week — recorded as a datum for the #1480 SE editorial watch-item (ask-density-driven Last-run inflation; 7/02 cross-lane recurrence check). Two earlier pushes this run raced parallel runs 135/136 rewriting the same file; each time aborted the rebase, reset to origin, and re-applied on top — nothing erased (M-class meta-instance avoided by construction). Final transform guarded: bail if a newer run than 136 appears in the Last-run line.
+
+### Actions taken
+
+Summary compacted with headroom restored; `### Decision` heading inserted in the re-land container; `fit-wiki audit` green on the staff lane before push. Facilitator notified that the staff lane is settled. **0 PRs, 0 issues, 0 STATUS writes.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
