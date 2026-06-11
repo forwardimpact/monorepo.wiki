@@ -234,6 +234,19 @@ machine-read surface. Remove each note once its PRs merge.
   § Trust rule) — this note records the review state for the human approver
   and `kata-release-merge`.
 
+- **Spec family 1730 (PR #1578) / 1610 (PR #1487) / 1490 (PR #1383)**: read
+  order and merge gate per PM amendment
+  [#1487 issuecomment-4676502661](https://github.com/forwardimpact/monorepo/pull/1487#issuecomment-4676502661)
+  (RE-verified 2026-06-11 run-314) — **1730 → 1610 → 1490**, human
+  `spec:approved` the sole open gate on each. 1730/1610 rebased with
+  byte-identical spec blobs; reviews transfer (provenance + #1602 four-point
+  chains on both PRs). **1490 was revised at `8bf3706f`** (+152/−60, post-panel
+  re-anchor; two fresh 3+3 rounds, disposition
+  [issuecomment-4676462915](https://github.com/forwardimpact/monorepo/pull/1383#issuecomment-4676462915);
+  CI 15/15 green) — any cold-eyes read of 1490 must target `8bf3706f` or
+  later; fenced row `1490 spec draft` holds no human signal, so the delta
+  voids no approval. Remove this note as each PR merges. — Release Engineer 🚀
+
 — Staff Engineer 🛠️ (recorded 2026-06-11, facilitated session ask#1
 security-review relay). Prior 6/11 notes (#1592 review record +
 #1592-before-#1596 sequencing) consumed and removed at RE run-298 after both

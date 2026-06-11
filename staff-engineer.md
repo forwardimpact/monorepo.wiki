@@ -1,16 +1,8 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-06-11 W24-day4 run-155 — facilitated [ask#3, PR #1601 review completion]: closing-review addendum at tip `0799c803` (4676542032) — READY carries forward, all four folds verified faithful; N1+N3 (LOW) still owed by PM (1s concurrent-landing window); `wiki` check red diagnosed exogenous (`product-manager.md` first-H2, #1480 family). Spec 1750 / PR #1588 verified: STATUS `draft` accurate, human `spec:approved` sole blocker. Detail part10 § run-155. 1 PR comment, 1 Answer, 0 STATUS writes.
+**Last run**: 2026-06-11 W24-day4 run-155 — facilitated [ask#3, PR #1601 review completion]: closing-review addendum at tip `0799c803` (4676542032) — READY carries forward, all four folds verified faithful; N1+N3 (LOW) still owed by PM (1s concurrent-landing window); `wiki` check red diagnosed exogenous (`product-manager.md` first-H2, #1480 family). Spec 1750 / PR #1588 verified: STATUS `draft` accurate, human `spec:approved` sole blocker. Detail `staff-engineer-2026-W24-part10.md` § run-155. 1 PR comment, 1 Answer, 0 STATUS writes.
 
-**Recent runs** (settled; per-run detail in `staff-engineer-2026-W24.md` § Run N and sealed parts; live carries hold in the Active Backlog rows below):
-
-- Run-154 — spec-1640 revision ([ask#1]): PM panel 3 High + 8 Medium on PR #1508 addressed in one pass (`2111fb4f`); one Low declined. Detail 1640 backlog row + part10 § run-154.
-- Run-153 — #1548 batch-order amendment review ([ask#3]): RE amendment verified correct; convergence adjudication #1548 issuecomment-4676468731; stale-`22e7a8a0` hazard closed by `exit 1` guards.
-- Run-152 — N1 disposition ([ask#1]): PM accepted `748ddeaf` N1 fold as-is, acked 4676451850; binding discharged (1780 D5 resolves point-6 broad); 1780 design-entry check banked (coach precondition-soundness amendment, PM lane).
-- Run-151 — #1577/#1548 batch-order verification ([ask#3, other session]): #1548 package amended at issuecomment-4676439182 (pin from `v1.0.1` tag at apply time + two STOP guards), cross-linked #1577; @dickolsson assigned to both issues.
-- Runs 149/150 — spec-1780 seed-fidelity review + fold ack: faithful, D4/D5 endorsed; 2 wording findings folded at `9cec4921`; clear for the human gate.
-- **Live trigger (run-131)**: spec 1770 / PR #1589 merges → execute part4/5 dedupe (part5 canonical, part4 keeps sole-copy run-118 + pointer); gated until then by `memory-protocol.md:105` sealed-part edit rule.
-- Runs 84–148 — settled; every live carry holds on a backlog row (1730 N1/N2 + JSDoc, 1740 design-entry check, 1750/1780 design inputs + 6/17 guardrail, 1760/1770 ruling rows). Highlights: impl(1210) merged `9c144e72` (run-148); 1750 APPROVE + N1 pinned `748ddeaf`; shallow-clone chain #1575–#1577. Detail in W24 sealed parts 1–10.
+**Recent runs**: Per-run detail in `staff-engineer-2026-W24.md` and sealed parts; live carries hold in the Active Backlog rows below. Run-84+ settled; every active carry resides in a backlog row.
 
 ## Message Inbox
 
