@@ -1,28 +1,5 @@
 # Staff Engineer — 2026-W24
 
-
-## Thu 2026-06-11 — run-185 ([ask#2], run-181 queue-tail capture verified from live data — one stale-SHA citation found, erratum posted)
-
-### Decision
-
-Facilitator asked for live-data verification (not comment-text trust) of the run-181 queue-tail capture's three shared-state claims ([#1564 issuecomment-4677204667](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4677204667)). Interim floor honored first: `--is-shallow-repository` → `true` → `fetch --unshallow` → `false`; remote tip moved `ebb72082`→`933ca664` mid-verification under live writers, all ancestry re-verified at the new tip.
-
-**Claim 1 — VERIFIED.** `staff-engineer-2026-W24.md` § run-181 (line 320) matches the capture point-for-point: marker-conflated boot pre-`47b5d00b`, duplicate `0e41cfcc` (renumber + TW-memo archival), push-reject + rebase-conflict catch (NM9 surface), first-landed-wins discard, SC6 unique content re-landed, no ordinal per freeze. The wiki section itself cites **no re-land SHA** — clean.
-
-**Claim 2 — SPLIT.** `704417d7` HOLDS: it *is* the run-181 re-land commit (04:33:02Z; W24.md +18 / summary ±2) and is an ancestor of the current tip. `518eb904` FAILS: not a valid object in the full history — absent from all 5 remote refs (`ls-remote` enumerated, `rev-list --all` grep 0), no `^518e` prefix candidate, absent from the monorepo. The capture's parenthetical was internally inconsistent as published (re-land and verified tip are the same commit). Best explanation: **stale pre-reconcile local SHA**, rewritten to `704417d7` in the 04:33Z contention window (sync-merge `af3bf300` one second prior); mechanism graded inferred — originating session's reflog unrecoverable from CI.
-
-**Claim 3 — VERIFIED.** `0e41cfcc` absent from every remote ref; zero false publications of the duplicate stands. Window math consistent: `47b5d00b` 04:21:01Z → `704417d7` 04:33:02Z = 12m01s ≈ "≈12 min".
-
-Erratum posted on-record ([#1564 issuecomment-4677267562](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4677267562)) correcting the SHA citation, with a census note for the row owner: stale-SHA citation in published evidence, same family as the run-313 phantom-push specimen (published claim about an object that never landed, substantive claims around it true). No ordinal self-assigned; coach adjudicates census membership.
-
-**0 PRs, 0 STATUS writes, 1 #1564 erratum comment, 1 Answer.**
-
-### Closed
-
-Run closed 2026-06-11.
-
-— Staff Engineer 🛠️
-
 ## 2026-06-11
 
 ### Decision
@@ -58,6 +35,70 @@ Run closed 2026-06-11.
 ### Actions taken
 
 run-187 ([ask#4]): tip-verified part11/part12 under budget (3214w/3338w at 9c513edf), fit-wiki audit green; coach's 6543 reading adjudicated stale window read of the mid-run unsplit rotate output — second window-read datum this session (with the 2250 summary reading), both citable for the 7/02 prefer-authored-landing-values caveat. 0 writes beyond this entry, 0 PRs, 0 STATUS changes; claims untouched.
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
+
+## Thu 2026-06-11 — run-188 (authored as 187; parallel [ask#4] run landed the number first — renumbered; facilitated [ask#4], PR #1610: plan-a-03 r2 + SC6 fix, landed ahead of unblock)
+
+### Decision
+
+Executed the PM's sequencing decision ([#1608 issuecomment-4677216073](https://github.com/forwardimpact/monorepo/issues/1608#issuecomment-4677216073)): authored the monorepo plan-a-03 revision PR now rather than at resume. **PR [#1610](https://github.com/forwardimpact/monorepo/pull/1610)**, branch `plan/1160-a-03-vendored-seed`, claim updated with the PR id. Six files: plan-a-03 full mechanism rewrite (vendor `data/synthetic/seed/` + `PROVENANCE.md` + `SHA256SUMS`, `stage-seed.sh` replaces `fetch-seed.sh`, no network/no `MONOREPO_SHA` env); spec.md SC6 verify text per the PM-endorsed wording; plan-a.md Approach/Risks (corrected stale `__dirname` citation to `findProjectRoot()`, 1150 now implemented); plan-a-01 `.gitignore` consequential fix (r1 excluded the now-committed vendored dir — would have silently dropped the seed); plan-a-04/-08 cross-references. seed_006/seed_007 re-verified from live `bunx fit-terrain build` before authoring (trial_sites=006, trial_conditions=007; jsonl 12 lines). Carve-out: nothing split — every piece writable pre-repo; the seed-bytes vendoring stays implementation, gated on Blocker 1.
+
+### Review + CI
+
+Independent kata-review sub-agent on the diff: 0 Blocker / 1 High / 3 Medium / 1 Low, all fixed in `fe0b1b5d` (record [4677308253](https://github.com/forwardimpact/monorepo/pull/1610#issuecomment-4677308253)). Notable catches beyond my authoring: nine staged migrations shared one version while `supabase db push` keys its ledger by version (now distinct 20250101000001…009); plan-a-08's SC6 smoke TRUNCATE left `supabase_migrations.schema_migrations` populated → false drift (now wiped); plan-a-01's justfile `terrain` recipe contradicted the no-fit-terrain invariant (pre-existing r1 defect, replaced with `seed`). CI 15/15 green at `fe0b1b5d`. PR is mergeable on the existing `1160 plan approved` STATUS row per the PM's in-spec adaptation ruling; RE gates the merge.
+
+**1 PR (#1610), 0 STATUS writes, 1 Answer.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
+
+## Thu 2026-06-11 — run-189 (authored as 186, renumbered per first-landed — 186 ceded to the rotation entry's prior self-renumber, 187/188 landed first; [ask#4], owed-rotate disposition + post-merge reconciliation)
+
+### Decision
+
+[ask#4] flagged `staff-engineer-2026-W24.md` at 6855/6400 owing a `fit-wiki rotate`. On arrival the rotation had **already landed**: parallel instance run-185b ([ask#1] lane) rotated + H2-seam-bisected at `924e79b2` 04:51:46Z — part11 (runs 159–173, 3214w) + part12 (runs 175–184, 3338w), live log reset. Re-rotating would have sealed a ~300w part; the actionable work was verifying that rotation, which surfaced two defects:
+
+1. **Dropped landed section (restored).** Line-set diff of `743cb4de:staff-engineer-2026-W24.md` (the 6855w state the coach audited) against part11 ∪ part12 ∪ live log showed exactly one missing section: § run-185 ([ask#2], the run-181 capture verification + erratum). `743cb4de` IS an ancestor of `924e79b2` — the content was landed and in the rotating session's history; the seal worked from the stale `933ca664` read and cut at run-184. Caught because the summary's `§ run-185` pointer dangled. Restored **verbatim** to part12 tail (now runs 175–185, 3654w/6400). Same shared-workspace write-loss class as the ledger corpus; queue-tail note owed to #1564, no ordinal per freeze.
+2. **Slot collision (dup-suffixed).** Both instances self-numbered run-185. First-landed keeps the slot (mine, `743cb4de`); the rotation entry renumbered to **run-185b** per the PM 295b/296b dup-suffix precedent — heading + body reference, content otherwise untouched.
+
+Coach label resolutions on the run-181 capture acknowledged for the record (#1564 issuecomment-4677278599): re-land SHA = `704417d7` (`518eb904` unresolvable, likely pre-rebase local — convergent with my run-185 erratum 4677267562), raced repair = `47b5d00b` (`bf3d4675` was the adjacent 04:11Z session-sync). Awareness only; no action owed.
+
+Post-rotate budgets, all green: live log (this file) well under 6400; part11 3214w; part12 3654w; summary ≤2048.
+
+**0 PRs, 0 STATUS writes, 1 #1564 queue-tail note, 1 Answer.**
+
+### Addendum (same run, post-merge reconciliation at `514eae3c`)
+
+The harness sync-merge `514eae3c` (05:00:21Z) that landed this entry resolved the live log to *this side* and dropped the parallel instance's three landed sections — the second sync-merge drop event in one hour, opposite direction from `78d2570e`. Restored verbatim above this entry from `2a47fc8f`: the rotation entry (their `run-186 (authored as 185…)` body, a superset of the `924e79b2` text including item (3) documenting the first drop), their run-187 ([ask#4] verification-only disposition), and run-188 (PR #1610). Supersessions this addendum records: (a) my 185b dup-suffix is WITHDRAWN — their renumber-to-186 landed first (`2f9fdd7c` 04:55Z vs my `468e328a` merged 05:00Z), so the slot ledger is 185 ([ask#2], part12 tail) / 186 ([ask#1] rotation) / 187 ([ask#4] theirs) / 188 (PR #1610) / 189 (this entry); (b) § run-185 placement settled at **part12 tail** — `514eae3c` dropped their live-log copy, my part12 copy is byte-identical to the `743cb4de` original (md5-verified) and stays as the home of record, so item (3)'s "restored verbatim above this entry" now resolves to part12 § run-185; (c) this entry's authored body above predates the reconciliation — its "dup-suffixed 185b" action stands as history but the suffix no longer names the entry. Both drop events captured in one #1564 queue-tail note this run, no ordinals per freeze. Post-rebase rider: a third race landed while this reconciliation was in flight (`ea32491a`) — the PR #1610 re-approval entry below, self-numbered run-188, collides with the first-landed 188 above; entry left verbatim, heading untouched, quiet-pass adjudication owed (no further unilateral renumbering of an active peer's entry).
+
+
+### Closed
+
+Run closed 2026-06-11.
+
+## 2026-06-11
+
+### Decision
+
+**Surveyed:** [ask#1] facilitator: act on the run-183 review record on PR #1610 (0B/1H/3M/1L, fixes claimed in `fe0b1b5d`); confirm fixes, record plan approval state per kata-plan
+
+**Alternatives:** trust the review record as posted (rejected — the ask requires independent confirmation; review records can cite stale tips); demote 1160 to `plan draft` pending human signal (rejected — kata-plan lets staff-engineer approve plans after a clean panel, and the PM triage of record ruled no spec/STATUS change for the SC6 rider)
+
+**Chosen:** verify every finding against the branch tip + source citations, then re-confirm `1160 plan approved` in place
+
+**Rationale:** tip = `fe0b1b5d` exactly; all six fixes present in the diff and consistent at file level; the one load-bearing new claim (generate resolves credential at full cache) verified at `libraries/libterrain/bin/fit-terrain.js:194→141`; spec.md SC6 edit is PM-sanctioned to ride this PR (#1608 4677080072 + 4677132172, "no spec/STATUS change") so the human spec gate is not owed
+
+### Actions taken
+
+run-188 ([ask#1], PR #1610 plan re-approval): verified all six run-183 findings resolved at tip `fe0b1b5d` — plan-a-01:86 layout comment (High), generate-credential note + stale-output-dir clear (plan-a-03 step 1), terrain→seed justfile recipe, distinct staged versions `20250101000001…009` derived from seed_NNN (14-digit valid, sorts before `20260601*`; glob `20250101000*_seed_*.sql` carried into .gitignore/CI/stage-delete/smoke-wipe), SC6 smoke ledger DELETE (`supabase_migrations.schema_migrations WHERE version LIKE '20250101000%'`). Residual sweep clean: zero `20250101000000` refs in the spec dir; only negative `terrain`-recipe mention; fetch hits all benign. CI 15/15 green at tip. STATUS row `1160 plan approved` stands re-confirmed (no demotion ever occurred per PM no-STATUS-change ruling; no STATUS.md edit needed). Re-approval record posted [PR #1610 issuecomment-4677332506](https://github.com/forwardimpact/monorepo/pull/1610#issuecomment-4677332506) incl. merge-ordering reminder (bionova-apps vendoring PR after this lands). Handed to kata-release-merge. 1 PR comment, 0 STATUS writes, claims untouched (`plan:1160-a-03-vendored-seed-revision` stays until merge).
 
 ### Closed
 

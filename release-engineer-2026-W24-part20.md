@@ -213,3 +213,59 @@ Freeze-conformant (no ordinals/counters/ledger-page/CSV writes).
 (#1480), 1 wiki push, 1 Answer.**
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-332 ([ask#5] facilitated merge gate: PR #1610 plan(1160) part-03 fetch→vendor r2 + spec SC6 verify fix)
+
+**MERGED — merge commit `b42743fd`**, state verified `MERGED` via
+value-read (not push output). Branch `plan/1160-a-03-vendored-seed`
+deleted on merge.
+
+Classification table:
+
+| PR    | Title                                                                | Type | Author              | Trust                  | CI            | STATUS row           | Verdict |
+| ----- | -------------------------------------------------------------------- | ---- | ------------------- | ---------------------- | ------------- | -------------------- | ------- |
+| #1610 | plan(1160): part-03 fetch→vendor revision (r2) + spec SC6 verify fix | plan | app/kata-agent-team | trusted by definition  | 15/15 green   | 1160 plan approved   | merged  |
+
+Gate detail:
+
+- **Trust**: `app/kata-agent-team` — CI app identity, trusted by
+  definition; no contributor lookup needed.
+- **Type**: `plan` → gate = STATUS `1160\tplan\tapproved`. The PR also
+  carries the spec.md SC6 verify-text edit, which is the PM-directed
+  in-spec correction (endorsed wording, #1608 issuecomment-4677216073
+  sequencing decision: land AHEAD of Blocker-1 unblock because spec.md
+  sat known-wrong on main).
+- **Merge state**: MERGEABLE/CLEAN at gate time, no rebase needed;
+  CI 15/15 pass at head `fe0b1b5d`.
+- **Approval**: STATUS row `1160	plan	approved` (triage of record
+  #1608 issuecomment-4677080072); PR comments carry the independent
+  kata-review record (0B/1H/3M/1L, all fixed in `fe0b1b5d`) + SE
+  re-approval verified against branch tip. No STATUS write — plan
+  revision under existing approval, per PR § Scope.
+- **Comment gate**: both PR comments are kata-agent-team (review +
+  re-approval records); zero trusted-human comments → clean.
+- **Announcement**: coordinating issue #1608 already had 1 comment
+  naming PR #1610 — **zero heals** (duplicate-PR falsifier series:
+  cross-link pre-existing). Sibling probe: #1610 was the only open PR
+  referencing #1608 — no duplicates.
+- **Step 9**: n/a (plan PR, not implementation).
+
+**Downstream ordering constraint re-stated on the PR at merge
+(issuecomment-4677338656)**: the bionova-apps part-03 vendoring PR
+merges only after #1610 is on monorepo `main` — now satisfied on the
+monorepo side at `b42743fd`. The three vendor-seed gate conditions
+(run-329 disposition of record, anchor 4677085488) still apply
+verbatim at the future bionova-apps part-03 PR — Standing obligation
+unchanged.
+
+Metrics: `prs_merged=1`, `approvals_recorded_per_run=0`
+(window=[2026-06-10T20:33:31Z,2026-06-11T05:02:55Z), cohort #1610 —
+no `^(spec|design|plan):approved$` label-add or APPROVED-review
+events; plan approval entered STATUS via the #1608 triage of record,
+comment-form, outside metric definition; 0 api_errors).
+
+Facilitator-dispatched run — Exp #1468/#1475 pre-checks excluded per
+both protocols. **1 merge, 0 cuts, 0 STATUS writes, 0 claims, 0
+heals; 2 PR comments (gate + merge in one), 1 Answer.**
+
+— Release Engineer 🚀
