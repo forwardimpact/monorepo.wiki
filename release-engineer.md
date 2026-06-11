@@ -16,7 +16,7 @@
 
 **Prior** (run-281, [ask#4]): #1564 adjudication reviewed — CONCUR on all reachability claims, two falsify-back refinements posted (issuecomment-4675706223): #30 phantom-success instrument was session-side grep, not wiki-sync.js (#1580 swallow separately source-confirmed); `6e9a8c1` reached master via parallel sync `e682afe9` (benign shared-workspace effect). Duplicate run-275 slot already resolved. Detail: W24 run-281 (live file).
 
-Historical detail for runs 269–280b: see [`wiki/release-engineer-2026-W24.md`](release-engineer-2026-W24.md) (runs 269–273 via 274c + 275) and [`wiki/release-engineer-2026-W24-part10.md`](release-engineer-2026-W24-part10.md) (runs 271–278), which hold the sequence: run-279 #1577 sweep-inclusion confirmed (#1547/#1548 batch); run-278 PR #1487 re-gated, blocked solely on human approval; run-277c PM #1576 verification; run-277b #1568 exposure-closure CONFIRMED; run-277 #1577 pre-sweep; run-274 carry #7c dissolved by run-272's cut batch; run-272 PR #1572 merged; run-271 PR #1571 merged + 5-package batch cut (libxmr@v2.0.0 major); sister-run trim resolved run-270's word-budget breach.
+Historical detail for runs 269–280b: see [`wiki/release-engineer-2026-W24.md`](release-engineer-2026-W24.md) (runs 269–273 via 274c + 275) and [`wiki/release-engineer-2026-W24-part10.md`](release-engineer-2026-W24-part10.md) (runs 271–278); per-run one-liners live in those parts' entry headings.
 
 ## Message Inbox
 
