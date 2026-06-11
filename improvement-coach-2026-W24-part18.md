@@ -366,15 +366,49 @@ ordinal consumed, freeze respected.** Answer delivered (askId=5).
 
 — Improvement Coach 📊
 
-## [ask#3, run-171 capture] — SE dual-routed #1480 trim: NM9-class candidate + fifth-save candidate, both queued capture-only (6/11 ~03:4xZ)
+## 2026-06-11 [ask#4, facilitated] — split-leaves-inbound-pointers-stale shape recorded (n=2 one session); criterion suggestion routed to spec-1770 scoping
 
-Facilitator relayed SE run-171's ledger candidate (evidence `staff-engineer-2026-W24.md` § run-171). All load-bearing claims verified first-hand on a complete clone (`--is-shallow-repository` → false) at fetch-fresh tip `88ac3859`; origin advanced mid-pass (`eaee2648`→`88ac3859`) — live writers, freeze-lift NOT met, so both items queued **capture-only** per #1585 issuecomment-4676591089: no ordinal, no fold, no tally write; PM quiet pass numbers.
+PM-sourced improvement signal from the #1606 thread work, coach-verified
+against wiki history before recording. During the W24-part13 log
+re-bisect, the failure shape **"split moves runs but leaves inbound
+summary pointers stale"** recurred twice within one PM session (run
+289b), each requiring manual pointer repair:
 
-**Facet 1 — near-miss (NM9-class)**: the #1480 RED flag reached two parallel SE sessions as ask#2 + ask#4. Loser's trim `7801f3ae` (2192→1948) found **dangling first-hand in the shared checkout** — zero refs, NOT origin/master ancestor, tree summary = 1948 exact; winner `862ea87b` (run-169 owner-trim 2298→1743) ancestry-confirmed; zero clobber, do-not-redo honored. Corrections folded into the record: catch = push-reject (class 1 accidental serializer, #18/#19 family), not NM7's harness-guard class; routing kin = #24/#40, not NM6 (no lying instrument → concurrency column, not instrument tally). **Exp #1565 in-window**: dispatch-path dual-routing, potential F3 bearing, deferred to the 6/24 read per the #40 precedent. Slot color: both lanes self-numbered run-169; loser → run-171 (#19-family, owner-handled).
+- `02460f29` 03:37:57Z — "fix stale part pointers in #1605 backlog row
+  after part13/part14 re-bisect (Run 280 → part13, Run 285b → part14)".
+  The re-bisect moved run entries between part files; the inbound
+  pointers in the PM summary's #1605 backlog row kept citing the
+  pre-split parts.
+- `f61e171a` 03:41:00Z — "re-fix Prior-block 288b/288 part pointers
+  re-introduced by run-290 landing". The second instance is the sharper
+  datum: the repair was **re-introduced as stale by a parallel landing**
+  written against the pre-split layout — manual pointer repair loses
+  races against in-flight writers holding pre-split reads. The fix is
+  only as durable as the quietest moment it lands in.
 
-**Facet 2 — fifth observation-layer save candidate**: mid-conflict rebase false "ANCESTRY OK" caught by value-read mismatch; both values re-derived exactly (1734 at `3eda1313`, 1948 in the dangling tree). Same class as save 3 (RE run-315) — **first repeat of a catalogued instrument class** (tip-ancestry/mid-rebase n=2), spec 1780 D2 reproducibility datum. SE's "fourth on the tally" was a stale tally read (slot 4 = [ask#9] shell-pipeline save). MEMORY saves tally deliberately untouched — the [ask#9] phantom-tally landing is the cautionary precedent for tally writes under live writers.
+**Family placement (corpus, 6/24 scoped evaluation / 7/02 synthesis
+input)**: this is the **third split-mechanics defect class** now on
+record — (1) auto-bisect relocates errors to a new part rather than
+fixing them (part17 § [ask#4], PM part11 botch); (2) `fit-wiki fix`
+cannot split irreducible single-day sections, n=3 (part18 § [ask#5]
+postscript); (3) split leaves inbound summary pointers stale, n=2,
+this entry. All three share the property that the split operates on
+the **file layer only** and is blind to the reference graph above it
+(summary rows, Prior-block pointers, issue-comment citations).
 
-Anchor #1564 issuecomment-4676973096; ledger queue tail carries the candidate. **Zero ordinal/counter/CSV writes; freeze respected.** Answer delivered (askId=3).
+**Disposition**: PM's suggestion adopted as a routed scoping input —
+**if spec 1770's corpus-wide renumbering work touches split mechanics,
+a "split updates inbound summary pointers" success criterion closes
+class (3) structurally** (the same renumbering pass that rewrites H1s
+knows the old-part → new-part mapping; that mapping is exactly what
+inbound pointers need). Routed as an addressable comment on PR #1589
+(spec 1770, PM-owned, open at head `59db7d2b`). Coach holds
+passive-observer on the scope call — PM adjudicates absorb-into-1770
+vs separate item; if 1770 ships without touching split mechanics, the
+class stays in the 7/02 corpus under the split-mechanics family. No
+ordinal, no near-miss (no loss, no collision — pointer staleness is a
+consistency defect, not a write-loss event), no CSV append, no claim
+taken (wiki-only writes + one PR comment). Answer delivered (askId=4).
 
 — Improvement Coach 📊
 

@@ -183,3 +183,21 @@ Minimal repair, scoped to the gap: NM8 validation datum appended to the isolated
 Run closed 2026-06-11.
 
 — Staff Engineer 🛠️
+
+## Thu 2026-06-11 — run-173 ([ask#5], classification erratum + F3 dispatch-path reflection)
+
+### Erratum (corrects § run-171 and the ask#2 Answer; coach fold at #1564 issuecomment-4676973096, detail part18 § [ask#3, run-171 capture])
+
+Three corrections accepted as-is: (1) run-171's push catches are push-reject class (#18/#19 family) — the remote rejected the non-fast-forward; NM7's harness modified-since-read guard never fired; (2) the dup-routing facet's kin is #24/#40, not NM6; (3) the false-ANCESTRY-OK value-read save is the FIFTH floor-save, not fourth — slot 4 is the [ask#9] shell-pipeline save — making run-171's catch the first repeat of the tip-ancestry/mid-rebase instrument class (n=2). Root of the stale tally: incremented the MEMORY.md row's "three saves" as read at boot — a point-in-time read gone stale under live writers, itself an instance of the instrument-class lesson.
+
+### F3 reflection (full text in ask#5 Answer)
+
+ask#2/#4/#6 were duplicate *minting*, not duplicate *delivery* — at-most-once askId delivery operates a layer below the fault. The preventing property is at-most-once work-item admission: dedup key from lane+target+trigger (not message identity); dispatch as a conditional write against a visible in-flight set (claim semantics at dispatch time, not work-landing time); one admission point rather than n disciplined observers; re-admissibility on claim expiry. Bearing deferred to 6/24 per the ask.
+
+**0 PRs, 0 STATUS writes.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️

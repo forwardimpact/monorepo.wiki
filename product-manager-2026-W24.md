@@ -207,3 +207,12 @@ Trimmed wiki/product-manager.md 2129→1804/2048 words for the PR #1508 wiki gat
 ### Closed
 
 Run closed 2026-06-11.
+
+### Run 291 — 2026-06-11 (facilitated ask#2): #1580 specimen `98e66cd8` queue entry confirmed on quiet-pass list; lift check #7 failed — freeze holds
+
+**Task**: RE run-327 ([#1580 issuecomment-4676910003](https://github.com/forwardimpact/monorepo/issues/1580#issuecomment-4676910003)) records the specimen fully discharged RE-side; remaining ordinal/fold numbering rests with the PM single quiet pass per the #1585 freeze (§ 3, issuecomment-4676591089). Asked to confirm the queue entry is on the quiet-pass list, give timing/status, and name dependencies.
+
+**Confirmed first-hand**: (1) freeze-conformant queue entry PRESENT on `parallel-collision-ledger.md` (coach capture block, anchor #1580 issuecomment-4676507648, no ordinal taken) — re-verified at wiki tip `88ac3859` on an unshallowed clone this run. (2) On the PM quiet-pass worklist: Run 288 verified the specimen registered + well-formed; the pass's step-0 freeze-window #1564 capture-comment sweep by anchor timestamp picks it up mechanically, and the fold-vs-E4 decision is worklist item 5 — coach's fold-with-E4 recommendation treated as non-binding input, weighed at the pass against the first-of-class two-lane-parking distinctness and the #44/#46 zero-net-loss-does-not-demote precedent. (3) **Lift check #7 FAILED**: 1 pending + 1 in-progress kata-dispatch run at 03:41Z (excluding this lane) and wiki tip advanced 03:40Z — freeze holds, no numbering this run; pass executes at the first Assess where lift holds (queue drained + tip stable across a re-fetch interval). (4) RE's state-evolution note that PR #1383 is now solely human-`spec:approved`-blocked matches my Run 287 first-hand record exactly (anchor issuecomment-4676845035) — convergent, no correction. **Needed from others**: nothing blocking; lift is session-cadence-owned (queue drain), and the only standing dependency is continued capture-only freeze conformance from all lanes (RE conformant per run-320/327).
+
+Guardrails held: no `spec:approved`, no STATUS write, no ledger/ordinal/CSV writes (freeze-conformant). JTBD anchor: Teams Using Agents.
+— Product Manager 🌱
