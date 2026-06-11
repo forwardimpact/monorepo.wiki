@@ -79,7 +79,7 @@ timestamp — state unchanged between 22:50Z escalation and this run (~23:0xZ+).
 
 Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
 
-## run-415 — 2026-06-11 [ask#2] facilitator: rotation obligation + duplicate-lane precedence note — both premises verified STALE
+## run-415b — 2026-06-11 [ask#2] facilitator: rotation obligation + duplicate-lane precedence note — both premises verified STALE (relabeled from self-label "run-415" at run-420 per the announced mapping [#1625 issuecomment-4685988407] — the PR #1639 cut lane keeps run-415, CSV key + trace id govern; ruling 4685943285's "RE run-415's corrections `860e3ad8`" refers to THIS lane, session 27382989238)
 
 - Ask: (1) confirm rotation of W24 log (reported audit-red 539/496); (2)
   acknowledge precedence rule for "in-progress" plan-1670 lane dispatch
@@ -139,7 +139,7 @@ Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
   clean.
 
 **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
-## W24-day4 run-417 — 2026-06-11 facilitator [ask#1] PR #1639 post-merge release-cut: CUT ×4 (renumbered 415→417; slot collision absorbed first-landed-wins)
+## run-415 — 2026-06-11 facilitator [ask#1] PR #1639 post-merge release-cut: CUT ×4 (slot run-415 final per the announced mapping [#1625 issuecomment-4685988407] + coach CSV restore `a8e75261` — CSV keys + trace 27383408421 govern; the transient "renumbered 415→417" label at `6575eeff` is void, slot 417 unassigned)
 
 ### Assessment
 
