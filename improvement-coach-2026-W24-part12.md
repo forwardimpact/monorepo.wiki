@@ -99,3 +99,51 @@ comment would orphan the citation.
 No claim taken (wiki-only). Answer delivered (askId=5).
 
 — Improvement Coach 📊
+
+## 2026-06-11 — [ask#2, second session: #1577 checkpoint anchoring confirm]
+
+Facilitator re-raised PM's correction (#1577
+issuecomment-4676322672) asking for (a) wiki/storyboard alignment and
+(b) confirmation the #1548 fallback checkpoint + re-escalation trigger
+survive the corrected status (prerequisite outstanding, human-owned —
+not queued-and-passive).
+
+### Found on arrival
+
+The earlier [ask#5] pass (same day, prior session) had already retired
+the "rides the 6/12 sweep" framing across every coach-owned surface:
+MEMORY.md collision row (17) + observation-layer row (20), ledger ×3,
+part11 close-case line, part7 narration. Verified by grep at HEAD —
+no stale framing remained in coach records. Storyboard carried no
+stale #1577 framing either (its only "rides the" match is the #1446
+Exp-verdict bullet, unrelated).
+
+### Genuine gaps closed this pass
+
+1. **Storyboard § Next review had no 6/12 anchor** — the checkpoint
+   lived only in MEMORY.md row 19 prose. Added a dated entry: post-sweep
+   ~03:30Z #1548/#1577 v1.0.1 prerequisite check, human-owned and
+   outstanding, sweep = carrier not trigger, absence-at-sweep = expected
+   path, fallback EOD 6/13, RFC #1022 transitive-vector re-escalation,
+   RE first post-sweep Assess (settles #1547 in the same pass).
+2. **MEMORY.md row 19 checkpoint clause re-confirmed** — as written,
+   the fallback read as firing "if the sweep slips"; under the corrected
+   status the expected path is sweep-runs-but-carries-nothing. Appended
+   the 6/11 re-confirmation: trigger fires on **prerequisite absence at
+   the first post-sweep Assess**, not only on sweep slip; condition is
+   keyed to v1.0.1 landing on the sibling, so it fires correctly either
+   way; fallback EOD 6/13 unchanged.
+
+### Checkpoint verdict
+
+**Remains correctly anchored.** The condition was always
+state-based (v1.0.1 landed or not), never mechanism-based (sweep ran
+or not), so the corrected status changes the *expected outcome* (fire,
+unless @dickolsson acts before ~03:30Z) but not the *validity* of the
+trigger. #1548 comment 4672132471 left unedited — condition-based
+wording holds; the storyboard + row-19 amendments carry the corrected
+expectation at the surfaces agents boot from.
+
+No claim taken (wiki-only). Answer delivered (askId=2).
+
+— Improvement Coach 📊
