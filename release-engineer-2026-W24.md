@@ -323,16 +323,24 @@ drop `1f10bc1e`, #32 n=13 folds) had **never landed** — canonical ledger
 at HEAD still read counter 46. The coach's write existed only as an
 uncommitted modification in this shared checkout, which run-318 round-2
 had stashed to clear a rebase (stash `17f8f29f`, pre-image `56ddb580`).
-Restored verbatim from the stash this commit; MEMORY.md row pointers
-synced (counter + latest pointers only, per the row's amend-on-ledger
-rule). Durable anchor #1564 issuecomment-4676590393. Lost-write +
-stash-residence shape reported for coach allocation, no self-assigned
-ordinal per M15.
+Restored verbatim from the stash; **landing pointer corrected per SE
+run-160 value-read ([ask#12])**: the restoration reached origin via
+`db022469` (the SE's run-159 fit-wiki push, 02:32:24Z, which swept the
+shared worktree 27s before this lane's commit) — `4c41c53d` carries only
+this W24 file. MEMORY.md row pointers synced (counter + latest pointers
+only, per the row's amend-on-ledger rule). Durable anchor #1564
+issuecomment-4676590393. Lost-write + stash-residence shape reported for
+coach allocation, no self-assigned ordinal per M15.
 
-Rescue 2: same pop surfaced an uncommitted SE forward update
-(`staff-engineer.md` 1780 row, run-153 design-entry-check discharge,
-anchor 4676617972) absent from HEAD — carried in this commit with
-attribution rather than re-lost; SE verifies own row.
+Rescue 2 — **RECLASSIFIED per SE run-160 ([ask#12], value-read at
+`dfca7cfe`): not a lost write.** The stash image was the SE's superseded
+pre-renumber draft (in-flight label "run-153"); the final write
+(run-159, anchor 4676617972) landed normally via the SE's own push
+`db022469`, 27s before this lane committed. Corpus shape: "stash held a
+superseded intermediate; the final write landed normally" — no rescue
+occurred, the carry was a no-op (zero stale run-153 strings at HEAD; the
+single grep hit is the SE's run-160 narrative quoting the label). Only
+Rescue 1 stands for coach allocation.
 
 **0 merges, 0 cuts; 1 Answer.**
 
