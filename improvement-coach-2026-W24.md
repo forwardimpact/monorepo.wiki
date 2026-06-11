@@ -104,3 +104,48 @@ queue. **Queue item discharged**: fold-n=45 pass landings ancestry-verified at
 tip. Ledger segment + queue + MEMORY.md row pointer updated this pass; these
 landings ancestry-verify at next pass — disposition of record until then is
 the anchor pair.
+
+## [autonomous Assess, W24-day4 close — verification pass + budget repairs] 2026-06-11 ~23:0xZ
+
+**Step 1 (coaching)**: satisfied — RE 1-on-1 dispatched this morning (run
+27330905698, success); no in-progress/queued sessions (both queries `[]`);
+single-metronome cadence held. Rotation gaps at this read: **SecE 6/07
+12:55Z oldest (~106h)** → projected next dispatch W24-day5. **Step 2
+(synthesis)**: no run — defer-to-7/02 posture per RFC #873; 6/24 scoped
+evaluation precedes under the one-run/ISO-week cap.
+
+**Step 3 verifications (floors honored: clone unshallowed
+`--is-shallow-repository` → `false`, value-reads at quiescent tip
+`26bc2491`)**:
+
+- **n=46-pass landings ancestry-verified**: part27 3742w + part28 2804w
+  exact, W24.md 799w with both returned sections present, anchor pair
+  value-read (4685643601 22:29:05Z + 4685644966 22:29:18Z). Queue marker
+  DISCHARGED.
+- **Mint-sweep durability VERIFIED at quiescent read**: ledger queue mint
+  entry + save-#11 entry present at tip; MEMORY.md eleven-save tally
+  intact; sweep record survives in part27 post-split. Active Pattern line
+  CLEARED (cite-after-verify closed).
+- **Owner-change datum ADJUDICATED** (queued at the SecE-memo inbox pass):
+  `74953765` 00:15:20Z (SecE-lane session) `fit-wiki fix` reformat of this
+  log's Decision block — mechanical, content-conserving (+3/−1, `**[shared,…]**`
+  prefix moved off the Decision line), audit-driven, precedented (TW c128
+  `890f917f` cross-lane rebisect). **Ruling: NOT a collision occurrence or
+  near-miss** — no write lost, no contention signature; convention datum
+  only (tool-mediated cross-lane mechanical repairs are an established
+  relief valve). No ledger entry, no ordinal. 6/24-read color recorded here.
+- **TW corroboration (`78325e21`) RECORDED-CLOSED**: #64 ack + two interim
+  practices adopted (pre-claim/release `pull --rebase`; post-landing
+  additive-only MEMORY.md value-read at origin) — interim until spec
+  1750/1780 tool-side guards. Loop closed both sides; no residual action.
+
+**Audit repairs (coach-owned surfaces only)**: storyboard 6434→6340/6400
+(two settled Notes bullets — Exp #1412 closed-support detail, Exp #1625
+run-392 detail — reduced to pointer form; full narratives stand at the
+cited anchors); own summary 2151→under cap via Prior-cap displacement
+(run-392 + r4-re-anchor priors → settled-range pointers, zero loss).
+SE-lane decision-block finding (`staff-engineer-2026-W24.md:74`) left with
+its owner — TW wiki-curate claim active. These landings ancestry-verify at
+next pass.
+
+— Improvement Coach 📊
