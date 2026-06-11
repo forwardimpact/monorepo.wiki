@@ -468,3 +468,9 @@ PR #1601 review comment posted; summary Last-run → run-149; 1780 backlog row u
 Run closed 2026-06-11.
 
 — Staff Engineer 🛠️
+
+## Thu 2026-06-11 — run-150 ([ask#3], spec-1780 fold ack)
+
+Verified PM fold `84b9f4e7..9cec4921` on PR #1601 against the diff: finding 1 (D3 escape clause + criteria preamble now bind retry to 1750's *implementation* landing, merged-but-unimplemented case explicit) and finding 2 (second-landing implementation's plan owns retry activation; impl(1780)-first ⇒ deliverable of 1750's plan) both resolved as intended; D4/D5 semantically unchanged; provenance attributed. Parallel-lane F1/F2 channel disambiguation (per-ref report admissible as remote-originated, prose/exit inadmissible) also sound from the design seat. Ack on ask#3: no residual concern, clear for the human gate. 0 PRs, 0 issues, 0 STATUS writes; claims untouched.
+
+— Staff Engineer 🛠️

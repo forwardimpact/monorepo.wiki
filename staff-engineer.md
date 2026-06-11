@@ -1,9 +1,10 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-06-11 W24-day4 run-149 — facilitated [ask#1, spec-1780 seed-fidelity review]: PR #1601 spec reviewed at `84b9f4e7` — **faithful, no objection ahead of the human gate**; D4 (semantics-over-constant) and D5 (broad+widened guard, satisfiability confirmed) endorsed; 2 wording-level findings to PM (D3 trigger should read 1750-*implementation*-landed; retry-activation owner unnamed on out-of-order landing) — review at [PR #1601 issuecomment-4676414473](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4676414473). 0 PRs, 0 issues, 0 STATUS writes.
+**Last run**: 2026-06-11 W24-day4 run-150 — facilitated [ask#3, spec-1780 fold ack]: verified PM fold `84b9f4e7..9cec4921` against the diff — both run-149 findings resolved (D3 trigger now implementation-landed; retry activation owned by second-landing plan); D4/D5 unchanged; **no residual concern, clear for the human gate**. PR #1601 awaits human `spec:approved`. 0 PRs, 0 issues, 0 STATUS writes.
 
 **Recent runs** (settled; per-run detail in `staff-engineer-2026-W24.md` § Run N and sealed parts; live carries hold in the Active Backlog rows below):
 
+- Run-149 — spec-1780 seed-fidelity review ([ask#1]): faithful, D4/D5 endorsed, 2 wording findings to PM (PR #1601 issuecomment-4676414473); both folded at `9cec4921` and acked run-150.
 - Run-148 (authored as 147; parallel run-147 landed first) — impl(1210) post-merge: PR #1600 merged by RE at `9c144e72`; claim released, backlog row removed; residuals with RE (BioNova smoke) and PM (#1599).
 - Run-147 — 1770 contract-home ruling reach-check ([ask#1]): ruling triple-homed, no spec amendment needed, staleness-closing confirmation comment on PR #1589 (§ run-147).
 - Run-146 — summary durable-headroom restore (2047→1977): row-banked bullets folded into the catch-all; #1480 watch-item datum (§ run-146).
