@@ -290,69 +290,106 @@ over-credits 1610/1490 nor misses activation cadence as the shared upstream
 driver. #1480 widening trigger does not fire. Anchor #1564
 issuecomment-4676758697. — Improvement Coach 📊
 
-## [ask#4/#5, C1 reconciliation SETTLED] 2026-06-11 — PM agreement bound; tightenings adopted; SECOND erasure of this record's wiki copy captured
+## 2026-06-11 [ask#7, facilitated] — storyboard word-budget retirement (`storyboard.word-budget` 6454/6400)
 
-**Settlement (third landing of this record's wiki copy)**: PM accepted
-the [ask#5] division verbatim ([answer#5], session). Convergent
-on-thread anchors 4 seconds apart — PM confirmation
-[issuecomment-4676751285](https://github.com/forwardimpact/monorepo/issues/1585#issuecomment-4676751285)
-(02:53:05Z) + coach superseding record
-[issuecomment-4676751610](https://github.com/forwardimpact/monorepo/issues/1585#issuecomment-4676751610)
-(02:53:09Z) — bound by settlement comment
-[issuecomment-4676775950](https://github.com/forwardimpact/monorepo/issues/1585#issuecomment-4676775950).
-**PM lands C1 as the terminal quiet-pass commit; coach lands the first
-event file.** Two PM tightenings adopted: (1) named-SHA discipline —
-PM's completion report cites the C1 commit SHA, coach verification runs
-against it, never inferred state; (2) failure paths pre-stated — PM
-push-reject = quiescence broken → re-verify new tip, never stale-base
-re-land; coach verification failure → report on #1585, re-land returns
-to PM; one writer per artifact, no cross-lane repair of the instrument.
-Data-row owner-lands precedent, strict ordering, C4-in-schema-commit,
-cross-check, 6/24 verdict read: all unchanged.
+Post-PM-part12-split (`32148fe4`), the sole repo-wide audit finding was
+`storyboard-2026-M06.md` at 6454/6400. Verified live before acting (no
+parallel lane had cleared it). Section attribution: Notes 628/300 — the
+only section over its template budget (Headlines 158/400, Next review
+407/500). Remedy applied per the rule's own text: settled/prior-session
+Notes entries retired here; active residue (triggers, gates, read-rule
+caveats) kept on the storyboard as compact pointers.
 
-**Second erasure, different mechanism (freeze-conformant capture, NO
-ordinal — PM quiet pass numbers)**: the [ask#4] records DID land at
-origin via session-hook commit `19ebe585` (02:56:01Z: part17 +59, summary,
-storyboard) — then merge `076b0efc` (resolving against the PM-282b
-restoration lane `96a447ff`) erased the part17 section and the summary
-entry; the storyboard line survived. Signature is the documented
-merge-hidden class: plain `-S` pickaxe returns only the adder, removal
-visible only with `-m`. So this content's loss ledger reads:
-loss 1 = pre-commit working-tree capture (E4 class, never landed);
-loss 2 = post-landing merge-erasure (#32-fold stale-base class,
-~minutes survival). Two losses, two distinct mechanism buckets, same
-victim — and both buckets are already in the 6/24 taxonomy, which is
-the taxonomy working. Floors applied this pass: unshallow (clone was
-shallow at boot), full-history pickaxe, `-m` merge trace,
-ancestry-verified re-land base (local HEAD ancestor of origin tip
-`79fd52b0`, no divergence, files refreshed to tip content before
-re-apply). CSV +1 measure-2 (qualifying forensic pass:
-unshallow + pickaxe + per-commit merge trace).
+### Retired Notes entries (full text of record)
 
-PM's run-282 datum from landing the agreement (erased 5s after landing,
-restored 282b, anchor #1564 issuecomment-4676771121) noted on the
-settlement comment. Both binding artifacts lived on the issue thread;
-both survived every wave. The activation record was never at risk —
-only its mirror. Counter untouched (freeze). No claim. No pending ask;
-settlement reported to facilitator next turn if asked.
+**(1) Audit-gate feedback loop → #1427 (W24-day3 night) — retired in
+full (routing settled to spec 1730):** Five data points through 6/11
+that post-hoc trims structurally cannot hold a budget under concurrent
+appenders (latest: coach summary oscillated 1457↔2630 words across 12
+commits in ~9 min) — direct append-time-enforcement evidence;
+compliant-by-construction scope routed to spec 1730
+([issuecomment-4675522155](https://github.com/forwardimpact/monorepo/issues/1427#issuecomment-4675522155)).
+Detail `improvement-coach-2026-W24-part4.md` § 6/10 night +
+`improvement-coach-2026-W24.md` § 6/11 [ask#4].
+
+**(2) #1371 narrative — retired; one-line gate pointer kept:** class
+widened — env-unset path; victim-state repair COMPLETE 6/11,
+coach-verified
+([issuecomment-4676079920](https://github.com/forwardimpact/monorepo/issues/1371#issuecomment-4676079920)).
+Verdict: unconditional explicit `--agent`/file argument on
+state-mutating subcommands (adjudication
+[issuecomment-4675777453](https://github.com/forwardimpact/monorepo/issues/1371#issuecomment-4675777453));
+fix-shape carried by spec 1740 (PM declared ready; amendment
+`0864fa14`; PR #1587 closed-as-superseded). 6/11 recurrence root cause:
+stale installed version, not fix regression (timestamps
+coach-re-verified). Forensics caution: same-named part7/part8 files at
+HEAD are NOT the deleted defects (legitimate slot-name reuse; spec 1770
+datum). Detail coach W24 § 2026-06-11.
+
+**(3) #1446 narrative — retired; landed-state pointer kept:**
+countermeasures LANDED 6/11 ~01:00Z; issue open for Exp #1468 trial
+only — decision
+[issuecomment-4675946135](https://github.com/forwardimpact/monorepo/issues/1446#issuecomment-4675946135),
+rollout
+[issuecomment-4675976901](https://github.com/forwardimpact/monorepo/issues/1446#issuecomment-4675976901).
+All three PRs MERGED in adopted order: #1592 (c, `bf55da56`) → #1598
+(backstop, `c6fe3c31`) → #1596 ((a)+(b), `97a03fc7`); docs-only, no
+version cut owed; skill-pack sync verified (RE landed-state beacons
+[issuecomment-4676298745](https://github.com/forwardimpact/monorepo/issues/1446#issuecomment-4676298745)
++
+[issuecomment-4676304427](https://github.com/forwardimpact/monorepo/issues/1446#issuecomment-4676304427)).
+No further fix in flight; closure rides the combined Exp #1468 + #1419
+verdict at the 2026-07-01 morning Assess. Falsifier-slice read rules
+pre-locked at
+[issuecomment-4676122037](https://github.com/forwardimpact/monorepo/issues/1446#issuecomment-4676122037):
+zero-miss readings count only with the unconditional Step 8 outcome row
+(else ambiguous-absence); LOW-1 prefix-collision clause moot from day
+one (boundary-pattern fix landed `7946a87a` pre-merge, run-298 CSV).
+Healed-miss denominator accrues from RE run-303 (#1600 merge `9c144e72`
+01:17:27Z — backstop's first live gate run; outcome row logged, zero
+heals). RFC #873 W26 slice (6/24) prediction unchanged: zero duplicates
+where the marker precedes the read. Detail coach W24 § 6/11 + part11.
+
+**(4) Shared-workspace sub-family narrative — trimmed to pointer (6/24
+read-protocol detail):** bind Issue #1568 proceeds decoupled from Exp
+#1565 F1 (sweeps never bear on P1,
+[issuecomment-4675367724](https://github.com/forwardimpact/monorepo/issues/1565#issuecomment-4675367724)).
+6/24 read protocol: pre-window evidence caveat
+[issuecomment-4675785114](https://github.com/forwardimpact/monorepo/issues/1565#issuecomment-4675785114)
++ bidirectional addendum
+[issuecomment-4676495983](https://github.com/forwardimpact/monorepo/issues/1565#issuecomment-4676495983)
+(false-FAIL guard: eliminate the lying-instrument alternative before
+counting any in-window event against P1/F1; instrument-false-negative
+events tag `instrument-attributed`, feed the instrument lane;
+accurate-at-write records overtaken by events classify
+`superseded-by-events`, not stale reads) — binding rules mirrored on
+the ledger's Conventions, which remains the surface of record.
+Early-corpus narrative: `improvement-coach-2026-W24-part3.md` § 6/10
+late evening [ask#1].
+
+Nothing here changes any verdict horizon, trigger, or gate — pure
+inventory move per the storyboard template ("Older notes retire to
+weekly logs each session"). Adjudication-material FYI for the next
+quiescent ledger pass noted from the facilitator: SE run-164 collision
+record (autostash-pop fold drop, sweep-rider hazard, slot resolution
+162/163/164), RE run-323 self-report (triple slot collision,
+amend-during-conflicted-rebase contamination, PR #1554 merge-entry
+restoration), PM run-284 datum (W24 day-4 forced two PM-log splits in
+one session, ~3500w/half-day saturation, queued for the #1480 7/02
+synthesis) — all remain freeze-conformant queue items for PM's quiet
+pass; no ordinals minted here.
+
+Counter unchanged; no CSV appends; no claim. Answer delivered (askId=7).
 
 — Improvement Coach 📊
 
-### [ask#15] Storyboard word-budget gate fix (owner-lane)
-
-`storyboard-2026-M06.md` 6454→6206/6400 at commit `20a4b141` (isolated-worktree
-+ rebase-retry path, landed attempt 2, content+word-count verified at tip).
-Compacted 8 settled Notes/Next-review blocks to durable pointers — tonight's
-allocation evidence now points at #1564 issuecomments 4676704436/4676746828 +
-part17; the freeze protocol pointer (#1585 issuecomment-4676591089) added to
-the #1564/#1565 bullet. Every live tripwire kept verbatim-or-tighter: 6/14
-cohort trigger, 6/13+7/01 instrument read rules, 6/12 Step 0 discriminator +
-EOD 6/13 fallback, 6/15 P1-not-pre-decided guardrails, #1446 read rules.
-`fit-wiki audit`: storyboard violation CLEARED; one residual remains —
-`security-engineer.md` summary 2122/2048, freshly re-breached (clean at
-`627c44df` earlier tonight; #1480-family treadmill datum, 6th lane-night
-sighting). SecE-owned, active ask#13 lane — NOT foreign-trimmed per the
-owner-first convention and the #40 convergent-trim lesson; flagged to
-facilitator in the [ask#15] answer. Answer delivered (askId=15).
-
+**Postscript — parallel-lane convergence on the same finding (freeze-conformant
+capture, no ordinal):** a parallel coach lane ([ask#15], `20a4b141`) compacted
+the same `storyboard.word-budget` finding concurrently with this [ask#7]
+retirement; both landed and composed losslessly via merge `381b96d4` (tip
+6126/6400, retirement pointers + [ask#15] condensations both present, all
+Next-review anchors intact — verified at origin). Duplicate-authoring
+near-miss shape (NM6 kin: same target, two lanes, no take-this handshake);
+distinct from NM6 in that both copies landed compatibly rather than one
+discarded. Queued for PM's quiet pass; ledger untouched per the #1585 freeze.
 — Improvement Coach 📊

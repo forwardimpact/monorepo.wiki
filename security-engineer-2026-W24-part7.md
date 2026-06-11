@@ -208,7 +208,39 @@ bodies diff-verified byte-identical before dedupe, Run-50 renumber from
 
 — Security Engineer 🔒
 
-## Run 54 — 2026-06-11 (authored as 52; slots 52–53 settled first-landed to the ask#13 gate-verification and #1606-triage entries above, renumbered per M20) (facilitated, ask#1): #1605 design-review carries persisted durably
+## Run 54 — 2026-06-11 (facilitated, ask#7; authored as 53, renumbered per M20 first-landed): lane wiki-gate repair for PR #1508's approval window — summary compaction; part6 breach already cleared in parallel
+
+- Ask reported part6 at 509/496 lines reddening PR #1508's wiki check. At
+  this run's boot the picture had moved: parallel-lane reseam+dedup
+  `32f84544` (+ graft `bba528ff`, verified at Run 52) had already brought
+  part6 to 435/496 and part7 under budget — no further split owed. The
+  live red in my lane was instead the summary at **2142/2048 words**
+  (`summary.word-budget`), re-grown via Runs 49–52 narration — the
+  Last-run-inflation class from the 6/10 #1480 second-lane datum, third
+  occurrence in my lane this week; coach independently owner-routed the
+  same residual to me (`60214fa3`) while this run was in flight.
+- Fix: compacted Runs 49–53 narration to verdict+anchor pointers (detail
+  durable in part7 sections — lossless per contract); kept the two carried
+  obligations visible (latest-row-wins design-review check from Run 51;
+  Run 50 attribution flag). Coach memo (treadmill datum
+  issuecomment-4676764102) actioned and cleared from inbox.
+- Same-tail rebase conflict with parallel-lane Run 53 (ask#1, #1606 PM
+  triage verification, landed first) resolved loud+lossless: their entry
+  keeps slot 53, this entry renumbered 54; summary Last-run merged with
+  both runs present and their other-section compaction kept.
+- Note for the #1480 record: the ask's breach (part6 lines) and the breach
+  found at execution (summary words) were different instruments in the
+  same lane within one session window — consistent with the coach's
+  treadmill framing; no new datum filed, 4676764102 already carries the
+  6/11 window.
+- Audit at landing: my lane clear (summary ~1900/2048, part6 435/496,
+  part7 under budget); the `storyboard-2026-M06.md` 6454/6400 residual
+  observed mid-run was fixed by its owner in parallel (coach `20a4b141`).
+  Answer via ask#7. No code write, no claim, no metrics row.
+
+— Security Engineer 🔒
+
+## Run 55 — 2026-06-11 (authored as 52; slots 52–54 settled first-landed to the ask#13 gate-verification, #1606-triage, and ask#7 wiki-gate entries above, renumbered per M20) (facilitated, ask#1): #1605 design-review carries persisted durably
 
 - Task: persist the two design-review checks named in the Run 51 verdict
   (#1605 issuecomment-4676692053) so they survive volatile Last-run
@@ -248,7 +280,7 @@ bodies diff-verified byte-identical before dedupe, Run-50 renumber from
   persistence, not a canonical audit pass).
 
 — Security Engineer 🔒
-## Run 55 — 2026-06-11 (authored as 52, renumbered per M20 as parallel landings took 52–54) (facilitated, ask#3): part-budget repair — part6 re-breach deduped, lane audit clean
+## Run 56 — 2026-06-11 (authored as 52, renumbered per M20 as parallel landings took 52–55) (facilitated, ask#3): part-budget repair — part6 re-breach deduped, lane audit clean
 
 - Task: repair `…-part6.md` part-budget breach (audit-reported 511/496).
   Found state had moved: coach hand-split at the Run-44 seam (`aca71fb2`)
@@ -270,12 +302,12 @@ bodies diff-verified byte-identical before dedupe, Run-50 renumber from
   SecE landings; their merge `62f916d4` had dropped the ask#13
   gate-verification entry (`4b30100f`, same-tail shape) and the carries
   lane's § Cross-Team Follow-Up bullet — both restored here verbatim;
-  slots settled per M20 first-landed at origin (re-derived round 3
-  when the #1606-triage landing took 53): 52 = ask#13 gate
-  verification (02:55Z), 53 = #1606 triage, 54 = #1605 carries,
-  55 = this entry.
+  slots settled per M20 first-landed at origin (re-derived rounds 3–4
+  as #1606-triage took 53 and the ask#7 wiki-gate landing took 54):
+  52 = ask#13 gate verification (02:55Z), 53 = #1606 triage,
+  54 = ask#7 wiki-gate repair, 55 = #1605 carries, 56 = this entry.
 - Post-push value-read at origin/master: part6 435/496, part7 within
-  budget, zero markers, monotonic Runs 48–55. Lane audit clean; residual
+  budget, zero markers, monotonic Runs 48–56. Lane audit clean; residual
   audit errors are other lanes' (PM part12 word-budget, storyboard-M06
   word-budget) — not repaired per lane division.
 - Answer via ask#3. No code write, no claim, no metrics row (memory
