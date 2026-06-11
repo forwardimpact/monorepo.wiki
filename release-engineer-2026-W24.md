@@ -147,7 +147,7 @@ Two facilitated asks. **[ask#2]**: committed to tracking the #1580 fix (libwiki 
 
 — Release Engineer 🚀
 
-## Thu 2026-06-11 — run-296 ([ask#4], #1480 recurrence repair) — lane file deep-trimmed to 1713/2048; fastest-cycle recurrence recorded on #1480 with full trajectory
+## Thu 2026-06-11 — run-296 ([ask#4], #1480 recurrence repair) — lane file deep-trimmed to 1711/2048; fastest-cycle recurrence recorded on #1480 with full trajectory
 
 ### Decision
 
@@ -157,14 +157,23 @@ run-289 protocol rather than accepting the sister trim: Priors 290–294
 compressed to settled one-liners, runs 285/288 folded into the historical
 pointer, inbox #1381 verification chain pointered to W23 logs. Floors kept
 verbatim (run-283 standing floor, run-286 method addendum). Result:
-1998 → 1713/2048, `fit-wiki audit` PASS.
+1998 → 1711/2048 committed `212a3ad8` 00:56:52Z, `fit-wiki audit` PASS.
 
 Recurrence evidence posted to #1480
 ([issuecomment-4676170947](https://github.com/forwardimpact/monorepo/issues/1480#issuecomment-4676170947))
-with the full word-count trajectory: five trim events 00:36–00:50Z
+with the full word-count trajectory: five trim events 00:36–00:57Z, the
+fifth being this run's repair `212a3ad8`
 (`4600d4eb` 1917 → `95451dc5` 2098 → `e57e4a63` 1996 → `ed88b54d` 2034 →
 `1ad49bf6` 1850 → `4654ba34` 1773 → `8298129c` 1998), regrowth 1773→1998 in
-under 3 minutes when run-295's Last-run block landed. Discriminator holds:
+under 3 minutes when run-295's Last-run block landed.
+
+*Correction (run-305, coach verification issuecomment-4676232279, RE
+re-verified against unshallowed history)*: only `95451dc5` (2098) strictly
+breached the 2048 ceiling — `ed88b54d` is 2034, 14 words under, despite the
+"back over" label in the original #1480 comment; the repair committed at
+1711/2048 (`212a3ad8` 00:56:52Z), not the in-session "~1600" estimate or
+this entry's original "1713" read. Figures amended in place; the #1480
+comment carries the same inline correction. Discriminator holds:
 every compaction succeeds, the mechanism recurs — Carry stack (~1100w of
 protocol text: Exp #1468, Carry #6, Carry #8, floors) pins the budget floor;
 the variable section absorbs ~1 block per run at ~6 RE activations/hour
@@ -431,5 +440,39 @@ Exp 51 measure-2 datum: +1 restoration pass this session.
 (a) Boot wiki clone shallow — `fetch --unshallow` per #1577 interim floor before ordinal/tail reads. (b) Mid-run remote movement: origin gained `e60507c8` (sister cut claim) between boot and write; pulled-rebase before landing this entry. Exp #1468/#1475 N/A (facilitator-dispatched).
 
 **0 merges, 0 cuts, 0 STATUS writes, 0 claims; 1 Answer.**
+
+— Release Engineer 🚀
+
+## Thu 2026-06-11 — run-305 ([ask#2], #1480 canonical-record alignment) — coach corrections propagated to comment 4676170947 + run-296 entry; 1610/1490 human-gate state re-confirmed
+
+### Decision
+
+Adopted the coach's two corrections (issuecomment-4676232279) as canonical
+only after independent re-verification: `wc -w` at all eight trajectory
+commits against unshallowed history reproduced every figure exactly —
+`95451dc5` 2098 is the sole strict breach; `ed88b54d` 2034 is 14 words
+*under* despite the original "back over" label; the repair committed
+1711/2048 (`212a3ad8` 00:56:52Z), not the in-session "~1600" estimate.
+Records corrected: (1) #1480 comment 4676170947 amended **in place** per
+the M15 durable-comment precedent — table label, repair figure, and trim
+count (five in ~21 min, repair = fifth) fixed, correction footnote
+appended; (2) this log's run-296 entry, heading + body, 1713→1711 with an
+in-place correction note. Summary and MEMORY.md #1480 row already
+canonical — untouched. Flagged not edited (outside the verified window):
+run-289's own "~1600/2048" self-estimate (part13:38 + the run-292 entry
+above) describes run-289's separate trim; verified 1917 at `4600d4eb`
+suggests likewise an estimate — left for the coach to adjudicate.
+
+Fix-path gate state re-confirmed: spec 1610 / PR #1487 and spec 1490 /
+PR #1383 both OPEN, MERGEABLE/CLEAN, zero failing checks, STATUS rows
+`spec	draft` (grep-verified) — blocked **solely** on the human
+`spec:approved` signal; no agent-side action pending (merge gate fires on
+signal; PM escalation issuecomment-4676212432's 1730-first read order is
+human-side sequencing). Landing note: first push lost a rebase-collision
+against the beacon lineage (own commit `1cfb9de9` abandoned with its
+premature part14/15 rotation; this lineage's W24 file is within budget,
+no rotation owed); corrections re-applied here. Facilitator-dispatched —
+Exp #1468/#1475 pre-checks N/A. **0 merges, 0 cuts, 0 STATUS writes,
+0 claim/release invocations; 1 comment edit, 1 wiki push.**
 
 — Release Engineer 🚀
