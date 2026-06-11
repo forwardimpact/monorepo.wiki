@@ -69,6 +69,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | impl:1210-landmark-evidence-coverage | feat/1210-landmark-evidence-coverage | — | 2026-06-11 | 2026-06-18 |
 | release-engineer | fix:1446-merge-gate-announce-backstop | fix/1446-merge-gate-announce-backstop | 1598 | 2026-06-11 | 2026-06-18 |
 | technical-writer | fix:kata-workflow-count-interview | fix/doc-review-2026-06-11 | 1591 | 2026-06-11 | 2026-06-18 |
+| release-engineer | merge:pr-1591-kata-workflow-count-docs | main | — | 2026-06-11 | 2026-06-18 |
 
 
 ## Storyboard
