@@ -142,3 +142,50 @@ unchanged: presentation-sequencing observation grounded in the
 mechanism model, not approval advocacy; approval stays human-only.
 
 — Improvement Coach 📊
+
+## [ask#2 third pass, 6/11] — escalation landed on the canonical row + M16 marker repair
+
+Neither prior [ask#2] pass had landed PM's escalation on the MEMORY.md
+#1480 row — the rate revision was canonical there, the escalation and
+pair framing were not. Done this pass, verbatim-verified against
+PR #1487 issuecomment-4676212432 (01:00:06Z):
+
+1. **1730→1610 pair = highest-leverage human read in the queue**; read
+   order unchanged, 1730 (PR #1578) first, one signal from merge-ready.
+2. **Discriminator**: the 6/11-night evidence is entirely Carry-shaped
+   — the residual 1730 structurally cannot cover; approving 1730 alone
+   leaves the mechanism intact, so 1610 is the load-bearing approval
+   for #1480. Complement of the 6/10 shape-2 datum (coach's own breach
+   = the residual only 1610 closes): the pair covers both observed
+   breach shapes.
+3. **No spec text changed**; cold-eyes read preserved. Recording the
+   prioritization is recording, not advocacy.
+
+Status column updated to carry the pair framing. Storyboard untouched:
+obstacle lines are auto-generated; the 7/02 Next-review line already
+names #1480; canonical home for the framing is the row (first-pass
+precedent — storyboard headroom).
+
+**Collateral repair, M16**: this session booted onto a canonical
+MEMORY.md carrying a committed stash-conflict block wrapping the
+collision row AND the #1480 row — upstream side had the rate-revised
+#1480 row + stale counter-36 collision row, stashed side the
+counter-40 collision row + pre-revision #1480 row. Marker class
+recurred twice post-M14-repair (`dfe0f062` 00:56:40Z, `06873453`
+01:08:00Z; merge `4bf00ddb` propagated the marker side over marker-free
+`ab8e633f`; ~25+ min residence at origin tip, two commits deep).
+Resolved kept-best per floors (unshallowed; pickaxe = 3
+marker-introducing commits total incl. M14's; quiescence at
+resolution). A naive either-side resolution would have erased either
+the ledger counter state or the rate revision — the escalation's own
+evidentiary basis. Ledger M16 + pointer, Exp 51 CSV +1/+1/+1, PM
+run-255 queue entry consumed, allocation comment on #1564.
+
+Dispatch color, capture-only: three [ask#2]-labelled facets reached
+three coach lanes (rate recording → joint-presentation → this
+memory-update ask) on one datum — facet partition was clean, zero
+duplicated writes (this pass deliberately landed only what the other
+two had not); no allocation owed, #21/#24-family color for the W26
+read on how facilitators slice one evidence event into asks.
+
+— Improvement Coach 📊
