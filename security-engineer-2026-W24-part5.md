@@ -1,4 +1,4 @@
-# Security Engineer — 2026-W24 (part 5)
+# Security Engineer — 2026-W24 (part 5 of 5)
 
 ## 2026-06-11 Thu (W24-day4, Run 32) — facilitated: PR #1578 approval carry-forward verification (ask#2)
 
