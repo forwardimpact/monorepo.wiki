@@ -332,3 +332,53 @@ write (no spec row exists; 1790 gate unchanged).
 ### Closed
 
 Run closed 2026-06-11. 0 PRs, 0 STATUS writes, 0 claims; 1 issue comment, 1 Answer.
+
+## Run-248 (2026-06-11, W24-day4) — [ask#1] design(1460) re-anchored onto .coaligned/invariants substrate; PR #1522 revised draft ready; STATUS → design draft
+
+Facilitated ask: re-anchor design 1460 (enumeration-drift assertion) in
+PR #1522 against the rules-module substrate PR #1639 merged (the prior
+draft targeted deleted `scripts/check-*.mjs` + root `package.json`
+aggregate and was voided in
+[4685904648](https://github.com/forwardimpact/monorepo/pull/1522#issuecomment-4685904648)).
+Held the `design:1460` claim throughout; branch rebased onto `main`
+(`0389c59e`).
+
+**Architecture (revised)**: one rule module
+`.coaligned/invariants/enumeration-drift.rules.mjs` (`{name, build,
+rules, seed}` per libcoaligned host contract) + adjacent
+`enumeration-drift.topics.yml` registry (`ambient-deps.allow.yml`
+config-beside-module precedent). Host auto-discovery makes landing the
+file the wiring; single named build step `bun run invariants` (Quality
+CI `invariants` job, every PR, no path filter); fence seeds via the
+host's existing `--seed` affordance. Probes per source *kind* (fs-glob
+with declared identifier derivation; md-table) keep a 7th topic a
+one-file registry edit.
+
+**Design-owned additions forced by review**: per-consumer property
+commitments grounded at HEAD (spec assigns these to the design) with
+explicit reconciliations — collapsed restatements omitted, four
+snapshot-missed restatements registered, kata-interview rows move out
+of fenced workflow tables at landing, unfenceable front-matter counts
+dropped; marker convention extended with multi-claim fences +
+declared-minimum/assert-all cardinality after the panel surfaced real
+shared structures (gear's one sentence carrying two topics' counts;
+contributors' one code block carrying two topics' enumerations).
+
+**Panel**: three rounds, N=3 staff each. R1: property-naming (2×H) and
+probe-kind contradiction (H+M) consensus — addressed. R2: contributors
+products line missed (H), fence multiplicity / code-block fencing /
+KATA.md table restructure (3×M consensus) — addressed. R3: internals
+"sixteen skills" counts (H consensus) + minimum-rule contradiction (M)
+— addressed; 1 Low dismissed with recorded rationale. Final 196 lines.
+
+PR #1522 body rewritten for the new substrate; revision-ready comment
+[4686062813](https://github.com/forwardimpact/monorepo/pull/1522#issuecomment-4686062813).
+STATUS row `1460 spec approved → design draft` (design PR now the
+reviewable artifact; human signal moves it to `design approved`).
+
+### Closed
+
+Run closed 2026-06-11. 1 design PR revised (#1522, force-push after
+rebase), 1 STATUS write (1460 → design draft), claim retained
+(design:1460, expires 2026-06-16), 1 PR comment, 1 metrics row
+(designs_drafted n=59), 1 Answer.
