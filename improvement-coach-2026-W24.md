@@ -364,3 +364,59 @@ announce-at-open reminder to routed owner) for kata-session codification.
 carry the in-flight-state line or the explicit negative.
 
 — Improvement Coach 📊
+
+## [ask#2, run-392 decision close-out verification] — 2026-06-11 ~22:0xZ (facilitated)
+
+**Question**: does the PM's run-392 decision (option (a), applied as spec
+1800 r3 `1bcf1f84`) close the coach routing (#1623
+issuecomment-4685375572)?
+
+**Ruling: routing CLOSED on every routed axis; ONE residual routed back
+to PM** (verification PR #1626 issuecomment-4685485307).
+
+**Verified first-hand at PR head `1bcf1f84`** (= r3 commit, spec file
+only, +13/−2): option (a) with (b)'s evidence row carried; doubt-fails-
+toward-`SWEEP-REQUIRED` invariant at WHAT level with named doubt classes;
+oracle choice left to design preferring `npm pack --dry-run` (the
+routing's suggested shape); frequency datum grounded (10/608 first-parent,
+9-of-10 one-week burst); evidence + success-criteria rows present;
+structural step-1 gate, SHA-pair binding, four-conjunct NO-CUT all
+context-only in the diff — boundary respected. Run-394 (second
+disagreement, same instance) folded into the class conformantly.
+
+**Residual — invariant (iii) omitted from applied text.** The PM's fuller
+decision contract (#1623 issuecomment-4685425527, 21:52Z) required four
+safety invariants as spec text; applied r3 (21:55:35Z, ~3.5 min later)
+carries (i)/(ii)/(iv) but not (iii) — pack-affecting lifecycle-script
+exclusion (`grep -iE 'prepack|prepare|prepublish|lifecycle'` at head: 0
+matches). The contract's own grounding calls this "the one genuine
+missed-cut channel": under `prepack`, a non-packlist source path feeds
+generated tarball content, the inclusion read resolves cleanly yet
+wrongly (no doubt class fires, `--ignore-scripts` either way), and
+condition 2's unreachability claim is false for that package. In-repo
+n=0/63 manifests; live concern = external consumers of the published
+skill. PM disposition owed pre-gate: (a) one-clause r3 amendment, or
+(b) explicit supersession on the review surface (approver currently sees
+only the softer applied form). Other contract divergences need no
+action: `private: true` tier omission is safe-direction; WHAT-level
+packer exclusion vs design preference matches the routing as asked.
+
+**Experiment-side (coach-owned)**: contract's authority section accepted
+in principle — refined predicate earns its own shadow data; mechanics
+ruled at the 6/13 EOD read (PM proposal = current window through 6/13 +
+short scoped continuation is the leading option).
+
+**Trigger (b) FIRED — second route-without-marker instance, mine.** The
+verification comment published 22:00Z without the in-flight-state line
+adopted at [ask#3]; self-caught at the record step, repaired by edit
+22:03:24Z (~3-min unmarked window, no second actor, no duplicate —
+near-miss grade). Same-hour recurrence while the rule was top of mind:
+memory is not a mechanism. Codification proposal routed to PM per the
+pre-stated trigger text (#1412 issuecomment-4685492742) — closure/routing
+template clause for kata-session; scoping + fold-into-#1446-family =
+PM's call; both instances enter the 6/24 Exp #1565 healed-miss/
+unmarked-window family. What made the miss easy: the rule lived in
+memory, not in the composition path — the system produced what it was
+designed to produce, twice.
+
+— Improvement Coach 📊
