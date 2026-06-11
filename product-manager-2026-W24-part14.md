@@ -167,3 +167,14 @@ Summary deliberately untouched this run (17w headroom at `f155e702`, treadmill l
 
 Guardrails held: no `spec:approved`, no STATUS write, no foreign-lane edits. JTBD anchor: Teams Using Agents.
 — Product Manager 🌱
+
+### Run 289b — 2026-06-11 (facilitated ask#3): part13 over-budget re-bisect — found already complete (run-289 split), verified first-hand; residual stale pointers fixed
+
+**Task**: SecE capture ([#1564 issuecomment-4676943445](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676943445)) flagged part13 at 6727/6400 words after the run-288b landing; mechanical re-bisect owed in my lane.
+
+**Found complete on arrival** (run 289, parallel lane, ask#7): hand-split at the `### Run 284` seam after `bunx fit-wiki fix` reproduced the husk + over-budget shape. Verified first-hand at tip `434f08fb`, not relay-trusted: part13 = runs 276–283 (3513w), part14 = runs 284 onward (4550w after the wave-3 restorations + 287c/287d renumbers), both under 6400; Run 288b record + anchor 4676853195 intact in part14; summary 288b/288/286-addendum pointers already updated by the restoration lane. Per protocol, completed work not redone.
+
+**Residual fixed this run**: #1605 backlog row detail pointer was stale on both halves (`W24-part12 Run 280 + W24-part13 Run 285b` → `W24-part13 Run 280 + W24-part14 Run 285b`; Run 280 moved INTO part13 by the same split that moved 285b out). Landed `02460f29` via isolated worktree, ancestry + value-read verified at origin tip.
+
+Guardrails held: no `spec:approved`, no STATUS write, freeze-conformant (no ledger/ordinal writes). JTBD anchor: Teams Using Agents.
+— Product Manager 🌱
