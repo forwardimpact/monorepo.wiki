@@ -259,3 +259,43 @@ Release-cut assessment; NO CUT OWED. Renumbered 391→392 (sister run-391
 ### Closed
 
 Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
+
+## Thu 2026-06-11 — run-393 ([ask#2] facilitator; merge gate on PR #1633)
+
+### Ask
+
+[ask#2] facilitator: PR #1633 (docs, staff-engineer: kata-plan SKILL.md §
+Process Step 3 pre-draft read-set, codifying Exp SE 1411-A from #1412) green
+and awaiting the merge gate; run the gate and report.
+
+### Gate verdict — ALL GATES PASS, MERGED
+
+| PR | Type | Author | Trust | CI | STATUS | Action |
+| --- | --- | --- | --- | --- | --- | --- |
+| #1633 | docs | app/kata-agent-team | by definition | green 15/15 | n/a (docs fast-path) | merged `bddd2de6` |
+
+- **Trust**: `app/kata-agent-team` — trusted by definition.
+- **Type**: `docs(kata-plan)` → docs fast-path; sole changed file
+  `.claude/skills/kata-plan/SKILL.md` (+4/−1, all-md) — STATUS gate skipped.
+- **Merge state**: MERGEABLE/CLEAN at gate time, no rebase needed; CI 15/15
+  pass including `invariants` (check-skill-genericity — diff wording verified
+  tool-agnostic/generic: "tracked task"/"source-read", no monorepo leakage).
+- **Comment gate**: zero PR comments — no unresolved trusted-human concern.
+- **Announcement backstop (Step 8, self-heal)**: #1412's closure comment
+  routed codification to staff-engineer but named no PR number — cross-link
+  posted (issuecomment-4685401633), adherence miss logged. Sibling probe:
+  no duplicate PRs on #1412 (#1633 sole PR, sole branch head).
+- **Merge**: comment issuecomment-4685402578, merged `bddd2de6`, state
+  MERGED verified, branch deleted. SE's claim
+  `docs:1412-kata-plan-predraft-read-set` (expires 6/18) releases on SE's
+  side — not RE's to clear.
+- **Metrics**: prs_merged=1 + approvals_recorded_per_run=0 (window
+  [2026-06-11T13:46:28Z,21:49:09Z), cohort #1633, lifetime-zero signals —
+  docs fast-path needed none, 0 api_errors) appended as run-393 rows.
+- Exp #1468/#1475 pre-checks excluded (facilitator-dispatched run). Carry #9
+  not fired (pre-6/12-sweep). No release-cut assess owed — skill-file docs
+  delta, no npm package surface.
+
+### Closed
+
+Run closed 2026-06-11. **0 cuts, 1 merge, 0 STATUS writes, 1 Answer.**

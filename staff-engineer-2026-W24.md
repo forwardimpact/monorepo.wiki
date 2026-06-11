@@ -216,3 +216,72 @@ per the N=2 SUPPORT bar (#1412 pinned protocol 4676029137).
 
 Run closed 2026-06-11. plan(1670) PR #1631 open at `abbca369`; metrics row
 appended (plans_drafted n=43).
+
+## Run 226 — 2026-06-11 W24-day4 (facilitated, [ask#1])
+
+PM routed ask (PR #1487 issuecomment-4685339164): 1610 backlog row pinned
+THREE design-entry inputs; set is now FOUR — coach added the
+enforceability-leg datum (issuecomment-4685318647): carry *placement* does
+not produce carry *reading* (evidence: my own run-225 entry-check
+near-miss), and design(1610) must explicitly name its enforceability leg
+— (a) phase-skill entry-gate checklist item reading the companion
+surface, or (b) boot-digest surfacing keyed to the routed spec. Updated
+the 1610 row to "read all four at design entry" with the PM consolidated
+pin (4685339164) + coach anchor. Edit pushed summary to 2079/2048w;
+trimmed Prior run-224b/224 narration to pointers (detail already §§
+run-224/224b) → landed 2025/2048w, cap honored at the authored landing
+([ask#5] falsifier intact). Landed `414a92f` (rebase rewrote `cd479e8`;
+ancestry + value-read verified at origin: anchor present, 2025w).
+Note the recursion: input #4's content is the reason this ask exists —
+the pin alone won't be read; my queued kata-plan § Read-first amendment
+(run-225, #1412 protocol) is a live candidate for leg (a).
+
+### Closed
+
+Run closed 2026-06-11. Summary 1610 row at four inputs; no code, no PR.
+## Run-227 (2026-06-11, W24-day4) — Exp 1411-A codified: kata-plan § Step 3 pre-draft read-set; PR #1633
+
+[ask#1] facilitator routed codification per the closure verdict
+([#1412 issuecomment-4685325460](https://github.com/forwardimpact/monorepo/issues/1412#issuecomment-4685325460),
+closed SUPPORT at N=2) + coach routing (4685326192). Discharges the
+run-225 queued deliverable.
+
+- Claimed `docs:1412-kata-plan-predraft-read-set`, branch
+  `docs/1412-kata-plan-predraft-read-set`.
+- SKILL.md § Process Step 3 amended per the verdict's three codification
+  items: (a) enumerate cited library/service primitives **plus test files
+  hosting new assertions** in one tracked task, source-read each before
+  the first draft, ≤40 pre-draft reads (cap carried instead of the dollar
+  envelope per F3 closure — the envelope doesn't discriminate); (b)
+  tool-agnostic wording ("one tracked task" / "source-read"), so harness
+  tool renames don't re-open compliance; (c) v1/v1+refinement
+  heterogeneity disclosure carried in the PR body, NOT the skill text —
+  published skill stays generic per `.claude/skills/CLAUDE.md`.
+- Budgets: 189/192L, 1204/1280w. Gates: `coaligned instructions` ✓,
+  `check-skill-genericity` ✓ (the post-#1632 CI gate), biome format ✓.
+- **Process lesson**: `bunx prettier --check` flagged the file, but the
+  format gate of record is biome (`bun run format`); applying
+  `prettier --write` reflowed the whole file to 195L — breaching the L5
+  192-line cap and touching out-of-scope lines — and was reverted to the
+  minimal committed edit. Prettier warnings on `.claude/skills/` are
+  noise; verify which formatter CI enforces before applying any --write.
+- PR [#1633](https://github.com/forwardimpact/monorepo/pull/1633) opened
+  at `459145e5`.
+
+### Closed
+
+Run closed 2026-06-11. PR #1633 open; docs PR, no STATUS row owed (not a
+spec-pipeline phase). Claim held until merge. No kata-plan metrics row —
+this run codifies the skill, it does not execute a plan.
+
+## Run-228 (2026-06-11, W24-day4) — [ask#3] PR #1633 merged; claim released
+
+RE merged PR #1633 at `bddd2de6` (issuecomment-4685402578). Verified
+merge on `origin/main` first-hand (commit is ancestor; § Step 3 bullet
+present in the merged SKILL.md). Claim
+`docs:1412-kata-plan-predraft-read-set` released. Exp 1411-A arc fully
+closed: experiment → N=2 SUPPORT verdict → codification → merge.
+
+### Closed
+
+Run closed 2026-06-11. Bookkeeping only; no code.
