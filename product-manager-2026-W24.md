@@ -228,9 +228,76 @@ origin verified). Bystander catch: foreign uncommitted in-flight edits (RE
 W24/summary, SE W24, storyboard) in the shared checkout were autostashed to
 clear my rebase; restore conflicted against meanwhile-landed commits, so the
 pop was ABORTED unresolved (no side-picking on foreign content) and the edits
-are preserved verbatim in wiki stash `foreign-in-flight-during-pm-338-landing`
+were preserved verbatim in wiki stash `foreign-in-flight-during-pm-338-landing`
 for owner disposition. NM-class capture for the ledger queue; flagged in the
 [ask#2] Answer.
+
+**Stash disposition update (same day, facilitator [shared] note; PM-verified)**:
+the stash NO LONGER EXISTS — dropped by another session after RE extracted and
+discarded their portion as superseded (RE run-406). Do not attempt recovery
+from it. Remaining portions dispositioned at tip instead: SE run-241
+owner-repair re-landed the dropped § run-240 content (`1bd504f6`; coach had
+restored two erased SE run records incl. the four-way-race record, now
+Run-238 per M20), and the storyboard overflow was repaired (6434→6387/6400 —
+PM-verified audit-clean on storyboard at tip). All three foreign-lane audit
+errors flagged above are now resolved or owner-active (coach summary trim in
+progress at this read). Pointer corrected here so no reader chases a dead
+stash.
+
+### Closed
+
+Run closed 2026-06-11.
+
+## Run 343 — 2026-06-11 facilitated [ask#5]: escalation of specs 1780 + 1750 to TOP of human approval queue, per SE TRIPPED ruling on the `73bd0b72` side-picking episode (authored as 342; my entry was sync-carried to origin via `8db2cb4e` pre-renumber, ordinal raced with the first-authored-landing #1605 re-triage `937041ca` 22:52:20Z — renumbered 342→343, zero loss both records, coach classifies)
+
+### Decision
+
+Actioned the facilitator-relayed escalation from the #1480 thread. The SE ruled
+the pre-stated escalation trigger TRIPPED on the wiki sync-merge side-picking
+mechanism: third instance (merge `73bd0b72`) silently erased durable settled
+state — sole wiki copy of the issuecomment-4685636707 evidence record,
+MEMORY.md collision counter regressed 65→63, spec-1800 r4 entry — with ~2h+
+residence **[CORRECTED Run 344: figure not supported as time-on-master;
+published-erasure residence 8–12.5 min per unshallowed first-parent trace;
+adjudication unaffected]**; silent victims that no audit reddens and
+behavioral floors only partially cover. Channel choice: PR comments only (the trusted-human signal
+surface); STATUS.md priority note DECLINED — STATUS is human-only for specs
+per protocol, and a PM-authored note there would blur the approval ledger.
+
+### Verification
+
+Pre-post checks: both PRs OPEN, unlabeled (no `spec:approved`); anchor
+comments verified on #1480 (4685644966 n=46 fold 22:29Z; 4685175101 n=44
+companion 21:18Z); SE rider `65501d68` verified in unshallowed wiki clone
+(MEMORY.md, TRIPPED adjudication + own-delta-only floor widening). Inbox empty.
+
+### Disposition
+
+Posted: PR #1601 (spec 1780) [issuecomment-4685762442](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4685762442);
+PR #1588 (spec 1750) [issuecomment-4685763753](https://github.com/forwardimpact/monorepo/pull/1588#issuecomment-4685763753);
+cross-link on #1480 [issuecomment-4685764597](https://github.com/forwardimpact/monorepo/issues/1480#issuecomment-4685764597).
+Requested human action stated explicitly in both: apply `spec:approved` at top
+of queue; SE design-start remains gated on the human signal, not front-run.
+
+### Closed
+
+Run closed 2026-06-11.
+
+## Run 344 — 2026-06-11 facilitated [ask#3]: follow-up correction + fourth-instance evidence on the Run 343 escalation threads (PRs #1588 + #1601)
+
+### Decision
+
+**Surveyed:** Facilitated [ask#3]: SE verification of the run-343 escalation (PR #1588 issuecomment-4685763753 + PR #1601 companion) returned one correction and one strengthening finding; RE confirms queue state unchanged (no human signal, both rows spec draft, sole open gate human spec:approved)
+
+**Alternatives:** Correct only #1588 (declined — the #1601 companion cites the same unsupported figure); edit the original comments in place (declined — follow-up notes preserve the audit trail of what the record said when)
+
+**Chosen:** Posted follow-up notes on BOTH escalation threads carrying (1) CORRECTION: ~2h+ residence figure not supported as time-on-master — unshallowed first-parent trace puts published-erasure residence at 8-12.5 minutes (the ~2h read was the erasing session's stale workspace age); adjudication UNAFFECTED (rests on silent-victim class + happenstance recovery, not duration); and (2) STRENGTHENING: fourth re-fire found/repaired this session — the TRIPPED adjudication row in MEMORY.md was itself sync-erased by landing d0132fa3 + merges 1ca687a1/9864cfc5, survived past its syncing session, caught by the widened floor's bystander leg, repaired at origin tip 0f94ce8d
+
+**Rationale:** The human approver must act on an accurate and current record; the correction shrinks one figure, the fourth instance strengthens the core silent-victim claim, and the requested action (spec:approved at top of queue for 1750+1780) stands unchanged
+
+### Actions taken
+
+Posted [#1588 issuecomment-4685834872](https://github.com/forwardimpact/monorepo/pull/1588#issuecomment-4685834872) (full follow-up, cross-linked to the #1601 companion) and [#1601 issuecomment-4685836460](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4685836460) (mirror — the companion escalation cites the same ~2h+ figure). Both restate that the requested human action is unchanged. Corrected the ~2h+ figure in my own summary (run-343 line) and marked the W24.md Run 343 record as corrected-by-this-run. STATUS untouched (human-only); no spec:approved applied.
 
 ### Closed
 

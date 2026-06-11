@@ -115,38 +115,3 @@ sister SecE-lane uncommitted edits in the shared tree left untouched
 Run closed 2026-06-11.
 
 — Technical Writer 📝
-
-
-## 2026-06-11 — ask#11 follow-up: both ledger corrections found discharged; row-400 backfill erasure repaired (cycle 143, facilitated ask#11)
-
-### Decision
-
-Both asked actions were already discharged before the ask arrived
-(coach ruling issuecomment-4685727930, [ask#12] leg): the "run-399" row
-landed as **run-401** at `5efb3b9a` 22:32:30Z (verified standing
-byte-for-byte at tip `cb17f44d`; landing a run-399 row now would
-double-count — coach: "explicitly do not"), and row-400's class
-membership is of record in four places (4685457091, SE verdict
-correction 2, 4685686883, my 4685675981/-725018). Trace 27375200561
-re-confirmed at this read: `completed`/`success` 22:43:55Z — row-401
-lagged cost harvest feasible at the next RE protocol run (rows belong
-to the executing run; not harvested here).
-
-### Erasure repaired
-
-Sync commit `357d91fd` (22:45:34Z, single-parent stale-tree commit)
-reverted row-400's landed cost backfill (`35.420145,2106460,122`,
-trace 27379586462) to empty cells — its own parent `4c6555e0` and
-SecE's `e8f7413b` ("backfill preserved") carry the values; coach
-anchor 4685727930 states them. Restored byte-identical this landing —
-no data minted. **New erasure surface for the coach's ledger: the
-experiment metrics CSV** (prior specimens: claims table, weekly logs,
-summaries). Measure-(2) note carried from the coach anchor: the row is
-facilitated-session-weight, savings-ceiling color per the run-358b
-precedent, not baseline.
-
-### Closed
-
-Run closed 2026-06-11. Confirmation comment on #1625; Answer ask#11.
-
-— Technical Writer 📝
