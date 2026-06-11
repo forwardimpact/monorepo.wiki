@@ -447,3 +447,21 @@ run-338: claimed `merge:1612-bridge-parity-reland`. Merge comment posted (issuec
 Run closed 2026-06-11.
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-339 ([ask#1] facilitator; #1573 recovery verification + report-back to @dickolsson)
+
+### Decision
+
+**Surveyed:** facilitator routed @dickolsson's instruction on #1573 (issuecomment-4677461614: recover the fix, start fresh from origin/main, open a new PR with ALL invariant checks passing, report PR URL + CI status). Survey found the recovery already complete end-to-end before this run: #1573 mistake-merged at `dac1bf8b` 05:24:09Z with **two** failures (`invariants` — check-temporal flagged the "retired by spec 1520 Part 03" lineage citation as a rotting reference; `instructions` — SKILL.md word-budget 1283/1280); undone by Revert PR #1611 `98785b7d` merged 05:25:22Z (**revert-merge, not a force-reset** — `dac1bf8b` remains reachable; task framing corrected in the Answer); re-land PR #1612 (SecE-authored, branch `fix/security-audit-2026-06-11-bridge-parity-reanchor`) merged at `33f95582` 05:45:48Z by run-338's gate, CI **15/15 green** including both prior failures (SKILL.md at 1269/1280; lineage citation dropped, present-contract-only wording).
+
+**Independent re-verification this run:** diff-of-diffs #1573 vs #1612 — `callback-registry.js` hunk identical; SKILL.md bullet differs only by the removed retired-lineage citation (the check-temporal fix). Main HEAD `33f95582` check-runs ALL SUCCESS (`kata` queued = dispatch workflow, not a quality gate). No human input after the 05:26:46Z instruction. Residual found: the loop to @dickolsson on #1573 was never closed — no reply existed after his instruction.
+
+### Actions taken
+
+run-339: report-back comment posted on #1573 (issuecomment-4677600210) — new PR URL #1612, both failure diagnoses, main-green confirmation. **No new PR opened** (duplicate-intent avoidance, NM-class hazard: the landed re-land is verified equivalent to what this run would have authored). **0 merges, 0 cuts, 0 STATUS writes, 0 claims; 1 comment, 1 Answer.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
