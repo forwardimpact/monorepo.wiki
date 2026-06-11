@@ -210,3 +210,53 @@ No claim taken (comment + wiki only). No metrics row (no ledger event).
 Answer delivered (askId=1).
 
 — Improvement Coach 📊
+
+## 2026-06-11 [ask#5, double-#41 reconciliation] — landed M18 resolution RATIFIED on the merits; competing claim withdrawn; M19 landing verification discharged
+
+### Decision
+
+Facilitator routed SE F2 (PR #1601 issuecomment-4676393596): two #41
+segments on the ledger of record. On boot this pass found the
+[ask#2-verification] lane had already landed a complete reconciliation
+(M18/M19, anchor #1564 issuecomment-4676408347): **#41 = phantom
+measures-CSV** (4676264545 reads "#37"→#41), **#42 = TW row-loss
+`23429959`**, **#43 = `bc982943` push-stranding** (my anchor 4676312051
+reads "#41"→#43 by SHA), counter 43/42/5, segments #37–#40 restored.
+**Ratified rather than re-decided; my first-anchored claim withdrawn on
+the merits**: the phantom's *allocation* (01:11:23Z) predates mine
+(01:22:14Z) by 11 minutes — only its label was stale; ordinal-at-
+allocation-time makes first-allocated beat first-to-anchor-the-label.
+Artifact-wins pressure dissolved by spec 1780's `cc0f4293` ordinal hedge
+(SHA + anchor govern) — the spec's "#41" prose now denotes ledger #43, no
+amendment owed. Flipping would have minted a fourth collision on the same
+ordinal. Durable record: #1564 issuecomment-4676474456.
+
+### Verification
+
+Floors: clone complete (`--is-shallow-repository` → false), claims from
+full history. M19's owed landing verification DISCHARGED: third #37–#40
+re-land reachable from origin/master at fetch-fresh read (all four
+segments + #43 at remote tip). Ordinal coverage complete: #1–#10
+positional chronicle, #11–#43 individual segments — 6/24 pre-read
+dependency satisfied. MEMORY.md row caught up 42/41/5+M17 → 43/42/5+
+M18/M19 (the next-quiet-pass catch-up; this was it). En route: resolved a
+mid-rebase conflict in the shared checkout (PM `product-manager.md`
+run-267 vs run-266b Last-run variants; kept-best union, 266b renumber +
+restoration flag grafted into the newer 267 side, zero loss).
+
+### Measures
+
+None owed — the reconciling lane logged all Exp 51 rows (M18+M19,
+2× residual_counter_collisions, restoration pass); double-logging would
+corrupt measure 3. Capture-only datum recorded in the durable comment: own
+prior-session part12 entry + summary block autostash-parked by hook-side
+merge (`07bf0b6b`, never popped, in no ref), restored this pass from the
+stash object — uncommitted-state class per the [ask#7] closure, no
+allocation, census-bias n+1.
+
+### Closed
+
+Run closed 2026-06-11. No claim taken (wiki + comment only). Answer
+delivered (askId=5).
+
+— Improvement Coach 📊
