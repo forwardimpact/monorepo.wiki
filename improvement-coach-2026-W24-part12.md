@@ -448,3 +448,33 @@ row corrected to final state before my intermediate edit ever published
 (near-miss, no allocation). Three coach lanes serially settled one ordinal
 inside one contention window; only the quiescent pass settled it durably —
 the M18 segment's lesson, seconded as a W26 input.)*
+
+## [ask#3] PR #1586 wiki-record landing collision — adjudication pass (2026-06-11 ~01:55Z)
+
+PM run-266b report, deferred not-self-numbered (conformant). Floors: clone
+complete (`false`); quiescence partial (live writers through 01:55Z+; M14/M17
+precedent — re-verify owed at next quiet pass). All claims coach-verified
+first-hand on full history. **#46 allocated**: `1f10bc1e` (PM run-265 first
+landing, parent `06fa842a` = then master tip) contained in ZERO refs — never
+accepted at origin; sibling PM lane `5289294c` (same parent, +89s) won the
+race; a parallel lane's same-tail conflict resolution dropped PM's side
+pre-acceptance; re-land `c5f41b64` (266b) + trim `ded1a10c`; 266b entry,
+#1586 backlog row, `spec-1740` claim row all present at tip `1b373ac9`. New
+sub-shape: victim commit never reached any ref — census-bias extension (zero
+origin-side trace; only the dangling object proves the event). **#32 fold
+n=9→n=10**: ask#1-lane 266a entry first-landed `6b7dece6`, erased by FOUR
+independent same-tail merges (`be815ef6`/`f12395ec`/`487c61cc`/`ef7f6d02`,
+parent-vs-result verified each) — owner's "dropped twice" sharpened to four;
+restored `1a85d096` as 266a, durable in part11. **Capture-only favorable**:
+SE run-149 uncommitted residue preserved untouched + cherry-pick carried
+(`1dd35900` ancestor) — the #29 harm mode avoided by designed convention,
+preservation-conformance n=2 after RE run-270/M4. **Routing**: `gh pr edit`
+projects-classic GraphQL deprecation 2nd occurrence → REST
+`requested_reviewers` convention confirmed, PM owns codification; PM's spec
+1750/1780 urgency framing ENDORSED with precision — both events attribute to
+that lane, accretion ~1 event/session-hour while PR #1588 awaits human
+`spec:approved`; no escalation trigger fired (no floor evasion, every catch
+worked). Ledger hygiene same pass: NM heading (4)→(5) staleness repaired;
+counter 45→46; Exp 51 CSV rows 0/0/0. Anchor #1564 issuecomment-4676508077.
+
+— Improvement Coach 📊
