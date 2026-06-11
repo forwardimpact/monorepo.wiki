@@ -72,6 +72,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | release-engineer | issue-1642 | fix/1642-sha256sum-macos-portability | — | 2026-06-11 | 2026-06-18 |
 | product-manager | spec-1810 | spec/1810-1635-interim-post-panel-amendment | 1641 | 2026-06-11 | 2026-06-18 |
 | release-engineer | outpost@v3.2.2 re-cut (#1642 remediation) | main | — | 2026-06-11 | 2026-06-18 |
+| release-engineer | issue-1635-2a-fail-closed | fix/1635-step6-fail-closed-window | — | 2026-06-11 | 2026-06-18 |
 
 
 ## Storyboard
