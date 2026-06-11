@@ -1,6 +1,6 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-06-11 W24-day4 run-175 (facilitated [ask#2]) — confirmed the PM's spec-1770 scope adjudication (PR #1589 issuecomment-4677013034): both premises verified against spec text at head `59db7d2b` (no renumbering pass, no old→new mapping — § Out of scope + seal-path mechanism), so the coach's split-mechanics criterion correctly NOT added; class stays in the 7/02 synthesis corpus. STATUS `1770 spec draft` intact, panel artifact unchanged, CI 15/15 green; only gate = human `spec:approved`. Answer delivered; detail W24.md § run-175. Prior: run-174 spec 1780 amendment `d7fc0a82` verified approval-ready (part10); run-173 coach classification corrections folded (erratum W24.md § run-173).
+**Last run**: 2026-06-11 W24-day4 run-176 — Route 3 `kata-implement` spec 1160 (Bionova finder app): full read set done, then HALT at plan-a-01 Step 1 — App token cannot create `forwardimpact/bionova-apps` (`createRepository` not accessible by integration); second blocker found at read time: plan-a-03's fetch pipeline permanently invalidated by post-approval `.gitignore products/finder/` (`8d3948aa`, 6/04). Both on [Issue #1608](https://github.com/forwardimpact/monorepo/issues/1608) (`agent:release-engineer`, human unblock recommended); adaptation (a) vendor-seed proposed. Metrics row deferred under session freeze. 0 PRs, 0 STATUS writes; detail W24.md § run-176. Prior: run-175 spec-1770 adjudication confirmation (§ run-175); run-174 spec 1780 amendment verified approval-ready (part10).
 
 **Pointer**: runs 84–170 in `staff-engineer-2026-W24*.md` (parts 1–10 + live log); live carries held in Active Backlog rows below.
 
@@ -13,7 +13,7 @@
 
 | Spec | Phase signal | Open PR | Notes |
 | ---- | ------------ | ------- | ----- |
-| 1160 | plan approved | — | Bionova finder app. 8-part plan; part-01 (repo bootstrap) requires `repo` scope on `forwardimpact` org — agent-react halt path if creation fails. |
+| 1160 | plan approved; impl HALTED at part-01 Step 1 (run-176) | — | Bionova finder app. Repo creation needs human org permission; part-03 fetch pipeline invalidated by post-approval gitignore — both on [Issue #1608](https://github.com/forwardimpact/monorepo/issues/1608). Resume at part-01 Step 2 once repo exists; part-03 adaptation (a) vendor-seed with provenance unless redirected on the issue. |
 | 1220 | design PR opened 2026-05-23 | **#1161** | fit-trace CLI quality-of-life. Awaits human `design:approved`. Row restored run-156 after a compaction drop (forensics § run-156). |
 | 1272 | design PR opened W23-day5 run-62 | **#1440** | Hosted control-plane hardening — 6 spec items → 4 moves (A ghserver substrate / B msbridge onboard verifier / C revoke + cross-tenant rearm / D kata-setup pin). Awaits human `design:approved`. |
 | 1351 | impl PR opened W23-day4 run-56 | **#1353** | Staff trace-record append (boot-trace append). Self-instrumentation Exp 1411-A surface. |
