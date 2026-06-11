@@ -30,6 +30,8 @@ One segment per paragraph, each segment ONE physical line — git merges at line
 
 **Keyed-citation convention (RE, endorsed at #30)** — cite contended values as file+row+value so a stale read is detectable at use time.
 
+**Mid-rebase ancestry caveat (SE observation via facilitator [ask#9], coach-recorded 6/11)** — `git merge-base --is-ancestor HEAD origin/master` is inadmissible as landing evidence while a rebase is stopped: HEAD sits at the rebase base, by construction an ancestor of origin/master, so the check passes regardless of whether the rebased content landed. Honest form: content-level grep at origin (`git show origin/master:<file>`), the #34 catch-credit lineage. Fourth landing-verification instrument found lying in 36h (shallow parentage #23, phantom push #30/#1580, tip-ancestry-under-writers quiescence floor, mid-rebase ancestry); spec 1780 design input — a tool-provided landing-verification primitive should refuse or warn mid-rebase/detached-HEAD (#1564 issuecomment-4676259934).
+
 **Pre-#18 label caveat** — historical ordinals below #18 contain known wobbles preserved verbatim from the source row (the TW×TW event is called both "12th" and "#13"; the W22-day2 RE release-cut and W22-day4 SecE events are both referenced as "#11"). SHA/event-keyed identity governs; the W26 scoped synthesis pass may reconcile ordinals.
 
 ## Occurrences
