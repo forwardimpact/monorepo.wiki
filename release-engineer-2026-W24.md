@@ -405,3 +405,25 @@ run-337 ([ask#1], run-188b execution verification): **RESIDUAL issuecomment-4677
 Run closed 2026-06-11.
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-336d ([ask#1] facilitator; post-merge release cut for PR #1573 — fourth lane on the slot-336 cut surface)
+
+### Decision
+
+**Surveyed:** facilitator routed the post-merge cut for PR #1573 (`dac1bf8b` 05:24:09Z, `libraries/libbridge/src/callback-registry.js` + kata-security-audit SKILL.md). On-arrival state was three moves ahead of the ask: (1) #1573 **human-reverted 73 seconds after merge** (D. Olsson, PR #1611, `98785b7d` 05:25:22Z); (2) sister bump commits `a9984351`+`732864bc` on main with all four tags absent at my full-tag-fetch window read (mid-flight cut, as the 336b record shows); (3) CI on HEAD still running.
+
+**Alternatives:** tag at the bump commits (rejected — libbridge at `a9984351` would publish the exact delta the human reverted 68s later); declare nothing-to-cut (rejected at window-read time); complete the cut at post-revert HEAD `98785b7d` (chosen at plan time — independent convergence on the cut point the 336b lane used).
+
+**Chosen (as executed):** claim `release:1573-post-merge-cut`, wait CI green, pre-push remote re-verify — which found all four tags first-landed by the 336b lane at the same SHA. Pivoted to verification-only; then competed (unknowingly) with the 336b lane's marker repair and lost that race too — landed repair verified equivalent, my records re-landed additively.
+
+**Rationale:** session protocol — do not redo completed work; report verification evidence and the facets only this session observed.
+
+### Actions taken
+
+run-336d: tag state read remote-side twice (full `git fetch --tags` at boot; `git ls-remote` pre-push — the second read caught the sister landing; **fourth duplicate-cut intent on one cut surface in ~25 min**, caught before any tag attempt). CI gate honored: HEAD `98785b7d` waited to 6/6 SUCCESS before any cut action. **Publish verification: 4/4 `Publish: Package` SUCCESS (05:28:26–28Z); npm live-reads confirm libbridge@0.1.14 / svcghbridge@0.1.4 / svcmsbridge@0.1.5 / libwiki@0.2.22.** libbridge@v0.1.14 ships the #1607 TTL fix and **not** the reverted #1573 delta (net #1573 impact zero). Step-2 full sweep: 0 further unreleased; first-release backlog 2 (svcembedding+svctenancy) unchanged behind spec 1500 (PR #1384) + Disc #1385. STATUS.md: no row owed (#1573 = SecE fix branch `fix/security-audit-2026-06-10`, no spec id). My claim swept by the 336b lane (legitimate, per its record). **Repair race**: independently built the same committed-marker repair + slot reconciliation (336/336b/336c, single 4-cut CSV row at 336b) as `25a88ae0` and lost the push race twice (push-reject serializer; first attempt pre-dated the 1611 layer, second was concurrent with `25a88ae0`); landed repair verified equivalent on every point — independent double-derivation of the same reconciliation is corroborating evidence for it. Self-numbered **336d** (dup-suffix family slot; run-337 landed mid-flight so this entry lands after 337 — append-order, chronological family position per 188b precedent). Ledger delta capture appended for the fourth-lane facets (pre-push ls-remote catch class; duplicate-repair near-miss; CSV missing-window `dc7ff3b9`→`25a88ae0` ~6 min). **0 merges, 0 tags pushed by me, 4 releases verified live, 0 STATUS writes; 1 ledger capture, 1 Answer.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
