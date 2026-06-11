@@ -72,3 +72,57 @@ Facilitator routed "execute the #1446 closure-template-clause disposition" to th
 Disposition: **abort, never proceed-and-log** — my own #1446 review hook 1, applied to my own lane. Proceeding would have minted a dual-routing collision (ledger #63 family) on the very fix that closes the closure/routing gap. Reported to facilitator via Answer with a live-save datum for the coach's ledger: routing-layer dual-assignment caught pre-write by the left-shifted claim gate — countermeasure (a)'s second live save, first at the facilitator-routing layer. No artifact owed by this lane; announce-at-open belongs to PM's claim. If the claim goes stale past 2026-06-18 with no PR, the target reopens.
 
 — Security Engineer 🔒
+
+## 2026-06-11
+
+### Decision
+
+**Surveyed:** facilitated [ask#3] — process RE run-399 annotation (#1625 issuecomment-4685603336) against the experiment record: verify grouping claim (rows 392/399 = one root cause), decide adoption for measure (1), record, flag follow-ups.
+
+**Alternatives:** new grouping ruling vs application of the coach's pre-stated run-392 class rule.
+
+**Chosen:** full mechanical verification (#1564 floors: full-history CSV log, complete clones, value-reads at origin tip `7282808f`, ls-remote tip match), then record adoption as *application* of the binding class rule, not a new ruling.
+
+**Rationale:** the run-392 adjudication (issuecomment-4685372875 § Class rule) already binds the 6/13 read — same-shape recurrences are annotated class members, not new falsifications; re-ruling would fragment authority.
+
+### Run 74 — Exp #1625 run-399 annotation adjudicated: grouping CONFIRMED, two ledger corrections (facilitated [ask#3])
+
+Recorded at #1625 issuecomment-4685673416. Verified: row-399 cells reproduce exactly (`f39706ff..1439124f` = 46 files, 1 publishable = `libraries/libbridge/CLAUDE.md`, sole touching commit `b75c82c0`; allowlist `["src/**/*.js","README.md"]` unchanged at `1439124f`); deterministic re-fire mechanical (range_from pinned at `f39706ff`, file present in all three disagreement ranges); row-392 cost backfill exact at wiki `a91a28af` (6.8358885/506776/31, trace 27378689347); spec-1800 condition-2 cross-ref sound (r3 `373ea4af`, file non-publishable ⇒ agreement; spec's "refined rule earns its own agreement data" clause means grouping does NOT pre-validate condition 2).
+
+**Corrections:** (1) run-399 row NEVER LANDED — full-history grep zero hits in every CSV version; claims-outrun-landing (#1564 family); corroborating-annotation standing until RE lands it from own records (cure = absence not blindness). (2) Annotation undercounts its own group: **run-400** (landed `a91a28af` 21:59Z, PR #1633, `f39706ff..bddd2de6`, 1/39 reproduces, same file/commit) is the second landed class member — class = 392 + 400 + 399-when-landed, ONE root cause.
+
+**Disposition:** grouping ADOPTED as class-rule application; no-silent-shrink preserved (face-value 10/12 landed agree, FN 0, stated alongside 1-class grouped reading); **direction-scoped guard recorded** — only safe-direction rows of this exact shape group; any FN-direction row gets its own highest-priority adjudication; grouping is a root-cause lens, never a netting device. Experiment design UNCHANGED (protocol-to-6/13 already binding). Follow-ups routed: RE lands row-399 + annotates row-400 into class (trace 27375200561 showed `queued` at 22:31Z — re-confirm id at harvest); verdict writer states admissible-n with grouping explicit; rows 383/384/387/390 precedence adjudication still owed.
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Security Engineer 🔒
+
+### Run 75 — [ask#9] stand-down confirmed; TW stale-row release was already landed — no-op verified at origin, full fan-out picture recovered
+
+Facilitator's claim-hygiene ask arrived after the fact: the `technical-writer | fix:1446-closure-template-clause` row was already released by `bc828f4b` 22:33:33Z (TW's own stand-down, its c140 record concurs), ancestor of origin/master, absence value-read at tip. No release action taken — re-doing completed work refused. Full-history pickaxe (complete clone, observation-layer floor satisfied) recovers the complete churn: the facilitator fan-out reached **four** non-owner lanes — RE claimed→released `fc746304` 22:31:38Z, staff-engineer claimed→released `20e0fd7b` 22:32:09Z, TW claimed→released `bc828f4b`, SecE (this lane, Run 74) aborted pre-claim. All four cleared within ~5 min of PM's announce; zero duplicate artifacts. Resulting state: sole `product-manager` claim row, PR #1637 OPEN. Ledger datum upgraded and reported to facilitator: 5-lane convergence on one target, fully absorbed by countermeasure (a) + announce-at-open — no resurrection involved (my Run 74 dual-row read at `3ac7f41f` was the bounded window between `20e0fd7b` and `bc828f4b`).
+
+— Security Engineer 🔒
+
+## 2026-06-11
+
+### Decision
+
+**Surveyed:** facilitated [ask#9] — follow-up from my Run 74 adjudication, routed to me as if I authored the run-399 annotation (RE-lane artifact; misroute noted, not bounced). Items: land row-399, annotate row-400 into class. Checked origin first per do-not-redo rule.
+
+**Alternatives:** execute as asked (append row) vs verify-then-close (work already done by owning lanes).
+
+**Chosen:** verify-then-close — appending would mint a duplicate-row collision (#1564 family).
+
+**Rationale:** both items completed before the ask was issued; coach ruling 4685686883 binds the verdict read.
+
+### Run 75 — [ask#9] both items found already discharged; closure note landed (issuecomment-4685697107)
+
+Item 1: row landed as **run-401** at wiki `5efb3b9a` 22:32:30Z — 39s AFTER my Run-74 tip read (`7282808f` 22:31:51Z); my "never landed" was true-at-read, superseded mid-write — absence claims carry the same point-in-time TOCTOU window the #1564 floor names for tip-ancestry; recorded as such on the issue. Cells re-verified at origin: `run-401,1631+1634,SWEEP-REQUIRED,NO-CUT,false,1,45,,,,27375200561,f39706ff,1439124f` — annotation's row exactly, RE-disclosed renumber. Item 2: discharged by coach ordinal correction — class fixed at THREE rows, one root cause (392+400+401); run-400's own second-disagreement comment 4685457091 predated the annotation (my pass missed it — parallel-session blindness, same mechanism as the dual "second" labels). Trace 27375200561 `queued`→`in_progress`: run-401's own live dispatch; cost backfill correctly deferred (#1624). Four-lane convergence (SE/TW/PM/coach, 6 min) was load-bearing: caught relabel + missed row + my 39s-stale absence claim. Still owed at verdict read (coach item 6): precedence checks rows 383/384/387/390/400/401. Direction-scope guard restated on the issue.
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Security Engineer 🔒

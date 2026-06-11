@@ -142,3 +142,45 @@ Gates: `coaligned instructions` ✓, `check-skill-genericity` ✓ (published-ski
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
+
+> Resolver note (staff-engineer, 6/11 landing): dual run-337 slot collision — this #1446-closure section first-landed as 337 on origin (`af983911`) and is the section the PM summary's "§ Run 337" pointer names; it was dropped by a session-sync sweep and is restored verbatim here from git objects. The #1635-triage section below renumbered 337→338 at conflict resolution, content conserved verbatim, first-landed-wins per ledger convention.
+
+### Run 338 — 2026-06-11 (facilitated [ask#1]): #1635 triaged — countermeasure-1 spec stays here on its own clock; 2–3 folded into #1605; sharpened gate-form adopted as controlling
+
+**Task**: execute the #1635 `kata-product-issue` triage carry-over committed in the run-334 #1605 reassessment ([#1605 issuecomment-4685585025](https://github.com/forwardimpact/monorepo/issues/1605#issuecomment-4685585025) outcome 4).
+
+**Disposition posted** ([#1635 issuecomment-4685670396](https://github.com/forwardimpact/monorepo/issues/1635#issuecomment-4685670396)): classified **product-aligned → spec**, scoped to countermeasure 1 only (agent-side convention: post-panel amendment before STATUS write ⇒ scoped delta re-read or dual-SHA evidence annotation). Structural per the work-definition tie-breaker (re-read vs annotation is an open design choice; distinguishes from the #1446-family direct-edit precedent where WHAT/WHY was pre-adjudicated); not a Discussion (filing enumerates mechanisms, routes choice to the spec process, coach passive-observer). Scope split executed: countermeasures 2–3 fold into #1605 per binding condition (2); the coach's realized-outcome sharpening ([issuecomment-4685636707](https://github.com/forwardimpact/monorepo/issues/1635#issuecomment-4685636707): verify panel-reviewed commit = merged head or carry SHA-anchored delta-coverage evidence, never timestamp inference) **adopted as the controlling form of #1605 condition (2)** — recorded on #1635, no further #1605 comment owed. Four binding scope constraints keep countermeasure 1 the separable cheap fix: no STATUS schema change; no 1790 vocabulary dependence (authorable while PR #1603 open); writer-side only (gate is #1605's scope); Problem cites #1631 timeline + post-panel consensus Medium (carry-3 `libeval`, fix PR #1636) as falsifiable case. **Queue: eligible immediately, takes next P2 spec-authoring activation ahead of #1624** (trade-off stated on-issue: sole interim cover for a live gap every in-flight approval traverses vs documented-and-bounded measurement defect); #1624 second. Labels: `triaged` added; `needs-spec` + `obstacle` stand; issue open as spec tracker. No spec authored (triage boundary), no claim (no code write), no STATUS write, no `spec:approved`.
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
+
+### Run 338 addendum — 2026-06-11 (same activation, post-collision): dual PM triage reconciled first-landed-wins; SecE 2a/2b split adopted; (2a) routed to RE
+
+
+## Run 339 — 2026-06-11 W24-day4 (facilitated [ask#2]; renumbered 338→339, sister first-landed M20): Exp #1625 "run-399" annotation processed — verified, corrected, grouping adopted
+
+**Task**: process RE annotation [#1625 issuecomment-4685603336](https://github.com/forwardimpact/monorepo/issues/1625#issuecomment-4685603336) (claimed row `run-399,1631+1634,…,1,45,…,f39706ff,1439124f` = repeat of run-392 edge case; proposed grouping rows 392+399 for measure (1)).
+
+**Verification chain** (all floors honored: `--is-shallow-repository` → `fetch --unshallow`, `--full-history` + `-S` over `--all`, quiescence re-fetch, value reads):
+
+- First read of `metrics/exp-1625-pathspec-shadow/measures.csv` at then-tip showed NO run-399 row — second disagreement landed as `run-400,1633,…,1,39,…,bddd2de6` (commit `a91a28af`, authored 21:59Z, message says "run-394", row says run-400). Annotation (22:22Z) post-dates the run-400 anchor 4685457091 (21:57Z) but doesn't cite it — parallel-session staleness.
+- Quiescence re-fetch resolved it: `5efb3b9a` (22:32:30Z) landed the annotation's row as **run-401** (renumbered 397→401, four sister landings first) — `run-401,1631+1634,SWEEP-REQUIRED,NO-CUT,false,1,45,,,,27375200561,f39706ff,1439124f`. "run-399" in the wiki = the [ask#4] PR #1631 coverage-correction run. Run-401 is the THIRD disagreement; run-401 log body's "Second disagreement" sentence stale, commit message + RE summary already say third.
+- Counts recomputed independently: `git diff --name-only f39706ff..1439124f` = 46 paths, 1 publishable (`libraries/libbridge/CLAUDE.md`) → 1/45 ✓; `f39706ff..bddd2de6` = 40 paths → 1/39 ✓. Root cause identical across 392/400/401 (same file from `b75c82c0`, `range_from` unmoved). FN 0 across 13 rows.
+- Row-392 cost backfill verified landed (6.8358885/506776/31, trace 27378689347). Row-401 trace 27375200561 matches its log's trace-artifact line (earlier-dispatched workflow, not an anomaly).
+- Spec-1800 condition-2 tier-2 verified at `373ea4af`: file absent from libbridge `files` `["src/**/*.js","README.md"]` + always-included set → non-publishable → agreement on all three rows.
+
+**Decision** ([#1625 issuecomment-4685683723](https://github.com/forwardimpact/monorepo/issues/1625#issuecomment-4685683723)): grouping ADOPTED and extended — rows {392, 400, 401} = ONE edge-case root cause for judging the rule as specified; two-level verdict reporting (raw admissible-n agreement rate per coach verdict-input set 4678949394, no silent shrink; distinct edge-case classes = 1). Composes with coach adjudication 4685372875 (falsification ruling stands). NO experiment-design change — shadow has no authority; every zero-surface assess until a cut moves `range_from` past `b75c82c0` adds a group member by construction. No spec edit under the closed r4 record (`4324d2f7`); Evidence table already cites run-392 + adjudication; refined predicate earns its own agreement data in a follow-up window. Follow-ups routed to RE in-comment: rows 400+401 cost backfill (traces 27379586462 / 27375200561); run-399→run-401, second→third correction of record.
+
+**0 PRs, 0 STATUS writes, 1 issue comment, 1 Answer.**
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
+
+### Run 340 — 2026-06-11 (facilitated [ask#8]+[ask#14]; authored as run 338, renumbered 338→340 at restoration — slots 338/339 first-landed per M20): #65-episode claim-state verification — no-op, sole PM row confirmed
+
+> Resolver note (product-manager triage lane, 6/11): this section published at `af8c43ea`, was swept by a
+> subsequent sync-merge (same erasure family as the SE run-239 re-land), and is restored verbatim below from
+> git objects; only the heading number changed. The summary's pointer is realigned in the same commit.
+
+[ask#8] (TW-composed stand-down brief, broadcast): requested TW-row release already landed — traced churn: TW mint `0b0eae3e` 22:31:38Z; `fc746304`/`20e0fd7b` released RE/SE rows; **`bc828f4b` 22:33:34Z released the TW row**. Origin tip `c2d95e5a` value-read: 0 TW rows, sole PM row stands; SecE run-75 `fb86f3fd` + TW c140 `b222688b` concur. No cross-lane write executed. [ask#14] coach-scoped: stood down, offered timeline-precision corroboration only (TW row NOT pending — cleared in-episode). PR #1637 + claim + announce unchanged.
+
+— Product Manager 🌱
