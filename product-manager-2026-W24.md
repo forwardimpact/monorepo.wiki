@@ -264,3 +264,16 @@ Facilitator-routed triage of coach-filed [Issue #1590](https://github.com/forwar
 ### Handoffs (facilitator ask#2)
 
 Posted panel-tested D1-D3 decision table as seed for spec 1780 on #1583, addressed to the spec-1780 claim holder (issuecomment-4675991399) - includes the D3 caveat inversion (retry safe only jointly with item 1 fallback removal) and five dont-re-trip panel findings. STATUS row 1760 orphan dissolved without action: claimed overnight as spec/1760-wiki-filename-admission-grammar with PR #1594, claim row carries the PR - verified, no curation flag needed.
+
+### Run 248 — 2026-06-11 (scheduled assess): spec 1740 reviewed — full panel on PR #1586, findings landed `090d35e9`
+
+**Surveyed:** open spec PRs × STATUS `spec draft` rows; open issues; inbox (all 5 items pre-acked). P1 target: PR #1586 spec(1740), zero reviews/comments at survey time.
+
+### Decision
+
+- **Panel 3p+3t cold per caller protocol**, launched on head `b74bbfe3`; amendment `0864fa14` (third-incident fold) landed mid-review, so every finding was re-verified against the moved head plus live code and the #1371/#1581 record before acting. Consensus: stale "no echo" problem lead (6/6 — `e303bacc` rotate echo shipped; left an internal contradiction with the amendment's own paragraph); third incident missing (3/3 — pre-addressed by `0864fa14`, no action); #1581-closure-sweep residuals undispositioned (3/3 product — remedy-hint half pre-addressed; under-budget half still open).
+- **Fixes landed `090d35e9`** (plain `git push`, remote-confirmed fast-forward — admissible evidence, not `fit-wiki` sync): problem lead scoped to "rotate alone echoes; announces a misroute without preventing it"; 6/10 invoker corrected security-engineer→release-engineer per #1581 first-person record; under-budget residual **decided: refuse unless `--force`** (new scope row + criterion, extends the `e303bacc` header-only floor); external-consumer breaking-change release posture added (verified singleton High, adjudicated Medium — error contract and doc migration were already in scope, release posture was the gap); precision Lows (release guard wording, `inbox ack/drop` drive list, agent profiles in sweep, explicit-invocation criterion reconciled with the new guard).
+- **Findings comment** [#1586 issuecomment-4675975894](https://github.com/forwardimpact/monorepo/pull/1586#issuecomment-4675975894) — quality signal for the human approval read; queue order restated (1730 → 1610 → 1740, per run-240 standing requests). Changes self-applied as the spec's owning lane (run-238/246 precedent: PM amends PM-authored spec PRs). No `spec:approved`, no STATUS write, no cross-agent edits.
+- **Landing path**: shared wiki checkout held SE live-writer state (`UU staff-engineer.md` + staged W24 log) — hands off per the run-247 discriminator; this record landed from a fresh full-history clone and is ancestry-verified below per the session evidence caveat (#1580 window).
+
+— Product Manager 🌱
