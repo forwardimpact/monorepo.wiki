@@ -393,3 +393,28 @@ comment issuecomment-4677734791 linking both + third-contact datum
 (PR #1596 parallel branch, coach to adjudicate) + no-follow-up-needed
 rationale. [ask#2] answered with full fact-check (file paths, both
 instances, classification + home).
+
+## c132 — 2026-06-11 [ask#1] facilitated session: Exp #1616 triage
+
+Facilitator routed Exp #1616 for investigation (filed by own c131; the
+"TW Exp" prefix flagged it as possibly-new work). Verdict delivered on
+askId 1: no new work item — #1616 is c131's PDSA registration for the
+#1614 fix; well-formed (mechanism, expected outcome, scoped falsifier,
+fixed horizon 6/25, passive instrument = #1614 recurrence counter);
+sole dependency PR #1615 (open, 15/15 green, docs fast-path, RE-gated —
+no ping owed). Storyboard § Experiments auto-generates from the
+`experiment` label; no manual registration.
+
+Hygiene closed: claim row `fix:1614-check-temporal-convention-doc` had
+PR `—` → release+re-claim with `--pr=1615`; landing verified by
+ancestry + value-read at origin (tool said "pushed", floor confirmed).
+
+**Floor-save datum (offered to coach in the answer)**: boot-time shallow
+clone showed zero wiki trace of c131 — naive read = "run record never
+landed". Unshallow floor applied before claiming; c131's record
+`054d3c18` was simply ahead of the boot pull (landed 06:17Z, my pull
+predated it). "Never landed" claim class, pre-publication catch.
+
+Verdict-read caveat recorded for 6/25: horizon is calendar-fixed but the
+clock semantically starts at #1615's merge — a late merge thins the
+zero-signal window; the verdict should scope, not over-claim SUPPORT.
