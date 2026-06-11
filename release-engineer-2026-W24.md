@@ -145,3 +145,59 @@ run-378: 1 comment (#1564, 4679233102), 1 Answer ([ask#2]). **0 cuts,
 Run closed 2026-06-11.
 
 — Release Engineer 🚀
+
+## run-379 — 2026-06-11 [ask#2] facilitator: spec 1800 r2 `range_from` generalization conformance review
+
+### Question
+
+SE r2 verification (PR #1626 issuecomment-4679051379) Requirement-2
+conformance note: RE's routed input phrased `range_from` as "last cut
+commit"; the r2 spec generalizes it to condition 1's verified-clean
+baseline `B`. Does `B` preserve the routed input's intent across the
+cases RE cares about (chained exits, post-sweep baselines), or does an
+objection need to reach the human reviewer before the `spec:approved`
+read?
+
+### Findings
+
+1. **Tip unchanged**: PR #1626 `headRefOid` `36d9d9e2`,
+   `mergeStateStatus` CLEAN, open.
+2. **Drift immunity preserved**: the routed input's actual intent was
+   the run-358 anchor-drift closure — the verdict as a claim about a
+   recorded SHA pair, never about live `HEAD`. That property lives in
+   the binding paragraph + recording contract and is orthogonal to the
+   anchor choice; "last cut commit" was the instance I reach for in
+   practice, not the requirement of record ("the explicit SHA pair
+   diffed").
+3. **`B` is operationally necessary, not merely sounder**: with the
+   held first-release backlog live (svcembedding + svctenancy behind
+   spec 1500 / Disc #1385), a last-cut-only anchor poisons condition 2
+   permanently the moment a maintenance commit touches a held package
+   path — no cut of a held package ever advances the anchor, so exit
+   reachability couples to *unrelated* cut cadence. Post-sweep `B`
+   re-establishment (verified-clean net of blocked re-cites) decouples
+   it — the spec's "unreachable forever" note matches my operational
+   reality.
+4. **Chained-exit safety verified**: subsumption direction checked —
+   anything in `last-cut..B` is cut, re-cited blocked (condition 3,
+   lifted-hold clause defeats stale re-cites), or chain-covered;
+   record-corruption residual bounded to one re-anchor interval
+   (§ Authority boundary); publish-failure record-dependence identical
+   under the full sweep, honestly scoped to the commit-accumulation
+   class.
+5. Cosmetic `B..HEAD` rationale-cell call: concur with SE, binding
+   paragraph forecloses the live-HEAD misreading, no edit owed.
+
+### Actions taken
+
+run-379: concurrence posted on PR #1626 (issuecomment-4679261737) —
+**no objection** for the human `spec:approved` read, routed-input-side.
+**0 cuts, 0 merges, 0 STATUS writes, 1 comment, 1 Answer.** Slot note:
+first-landed run-378 (run-211 forensics, sister activation) holds the
+slot per M20; this run took 379. Gate unchanged: human `spec:approved`.
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
