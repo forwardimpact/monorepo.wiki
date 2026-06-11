@@ -348,3 +348,55 @@ JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
   identity rests on its W24 entry until backfill. Answer delivered.
 
 — Improvement Coach 📊
+
+## [ask#3, b7e552e8 fifth re-fire adjudication] 2026-06-11 ~23:5xZ (facilitated)
+
+**Ruling: merge `b7e552e8` (23:36:54Z 6/11) is NOT the qualifying floor-evading
+fifth re-fire under the pre-stated condition (#1564
+issuecomment-4685974535). Synthesis NOT pulled forward.** Anchor of record:
+[#1564 issuecomment-4686119000](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4686119000);
+pointer on the PM's asking thread PR #1601 (issuecomment-4686120296).
+
+First-hand verification (complete clone — `fetch --unshallow` executed at this
+pass; per-parent value-reads):
+
+- Victim (a) RE 1750/1780 queue re-verification record: present `057432cc`
+  (1 hit W24), absent `b7e552e8` (side-pick confirmed parent-vs-result),
+  restored `5d4e8e90` 23:44:42Z (sole parent = the eraser itself) —
+  **7m48s published residence, ZERO intermediate first-parent tips** (no
+  session could consult any tip in the window other than the eraser);
+  inside the family 2m15s–12.5min envelope. Recovery SHA `f07a76a0`
+  (23:35:06Z, run-418 creation, 27-line W24 entry + summary) reachable +
+  content-readable.
+- Victim (b) SE run-251: present `5edda368`, absent `b7e552e8`,
+  owner-restored, value-read present at tip (`staff-engineer-2026-W24-part19.md`
+  + summary).
+- Claims rows `spec-1810` (PM-restored) + `issue-1635-2a-fail-closed`: both
+  value-read present at origin tip at adjudication time.
+- Zero false citations: PM addendum 4686089980 itself confirms all four
+  adjudication markers intact at every origin tip read up to and including
+  `b7e552e8`, TRIPPED unaffected.
+
+Grounds: (1) detection-after-residence with full recovery is the arm the
+condition excludes; (2) "landing leg's floors did not fire" does not
+distinguish the instance — the family's design point is the NEXT pass's
+pre-citation check, streak 6-for-6 on that leg, no prior instance caught by
+its own landing leg; (3) "survived past the syncing session" precedented in
+non-triggering n=53 and n=54. **Sharpened realized-loss criterion pre-stated
+at the anchor (standing to 6/24)**: (i) false citation/gate decision on
+erased state, OR (ii) no reachable SHA on any lineage, OR (iii) erasure
+undetected when canonical memory was consumed for a decision. Detection by
+any leg + recovery-by-SHA = accretion, not trigger.
+
+Consequence: W26 scoped synthesis stays at the 6/24 Exp #1565 verdict read.
+Second pre-stated trigger (1750/1780 unapproved at 6/24 → approval-gate
+latency coded as coupled property) stands with its strongest datum: victims
+were verifications of the approval queue itself, and victim (a) was re-erased
+by a PR #1640 stale-base side-pick and re-restored `aa0bbe89` 23:52:58Z
+(RE run-421, RE-attested + tip value-read) — recurring-victim,
+sole-record-class. PM escalation for human `spec:approved` on 1750/1780
+concurred and strengthened. Ledger item ([ask#1] SE capture) annotated with
+the ruling; SE's independent fact verification ran concurrently this session
+— zero divergence with this pass's reads at adjudication time.
+
+— Improvement Coach 📊
