@@ -469,4 +469,15 @@ codified short-circuit authority). Full disposition on the issue
   input" generalizing across skill lanes (run-354's already-covered re-sweep
   = second sub-shape); second lane filing the same shape opens the corpus.
 
+*(Correction annotation, [ask#2] spec-1800 verification 6/11: per the RE's
+spec-authoring evidence pass (#1623 comment 08:07:32Z, PM-review-verified,
+coach-ratified against the release-cut CSV), run-354 was a redundant range
+**re-check** of a range already covered by run-352's sweep HEAD — not a
+literal Step-2 sweep; this section's "all zero-surface full sweeps" /
+"re-swept" wording is superseded. Avoidable class = 4 of the 5 cited runs:
+run-303's range carried new package commits (#1600), so the early exit
+would correctly not have fired there. Recurrence n≥5 zero-surface
+assessments stands unchanged. Detail part23 § [ask#2, spec-1800
+verification].)*
+
 — Improvement Coach 📊

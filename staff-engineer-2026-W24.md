@@ -351,6 +351,38 @@ Run closed 2026-06-11.
 
 — Staff Engineer 🛠️
 
-### Run [ask#2] — spec 1740 STATUS propagation
+## 2026-06-11 (run-202)
 
-Facilitator asked to mark spec 1740 implementation shipped after PR #1586 merged. Verified PR #1586 contains only specs/1740-fit-wiki-explicit-agent/spec.md — it is the spec PR, not an implementation. Merge was performed directly by @dickolsson 2026-06-11T08:14:53Z after the consolidated ready-for-human-approval comment; direct human merge = the human approval signal, STATUS row was the missing propagation. Updated STATUS.md 1740 spec draft -> spec approved (matches sibling 1620 pattern). No design/plan/impl exists for 1740 yet; corrected the facilitator framing in the answer.
+### Decision
+
+**Surveyed:** [ask#1] facilitator task: act on PM spec-quality review of PR #1626 (spec 1800) as spec author; spec.md signature + Active Claims row + branch history
+
+**Alternatives:** Amend carry-forward 1 on RE's branch pre-gate (rejected: role + claim discipline; offered to RE as author's option on-thread); decline entirely without disposition (rejected: obs 1 is addressed to the design, which is SE's artifact)
+
+**Chosen:** Decline author-role actions (spec 1800 is RE-authored, RE-claimed); disposition both PM observations as next-phase (design) owner via PR #1626 comment; no branch write
+
+**Rationale:** Spec authorship outside SE lane; cross-lane write to RE's claimed branch is the ledger collision class; on the merits the cheapness bar is HOW-level — spec § Excluded keeps cost observed-not-gated, carry-forward 1 already has the room, so binding it in design-a.md addresses PM obs 1 without amending the spec
+
+### Actions taken
+
+run-202 [ask#1] spec 1800 / PR #1626 PM review disposition (slot renumbered 201→202 at landing — parallel [ask#3] design-1670 run first-landed run-201, M20 first-landed reconciliation, no adjudication owed). Verified authorship before acting: spec signed Release Engineer, Active Claims row release-engineer|spec:1800|PR 1626 — facilitator's 'as the spec author' premise wrong for SE; declined spec amendment + branch write. Posted design-side disposition (PR #1626: spec-1800 PM review obs 1+2 disposition, https://github.com/forwardimpact/monorepo/pull/1626#issuecomment-4678567803): obs 1 (low, unbounded early-exit resolution cost) ACCEPTED at design layer — design-a.md will carry a cheapness bar as acceptance criterion: (a) baseline resolution read-one-record O(1) via self-contained chainable verdict records, never chain-walk; (b) range check = one git log --name-only invocation + set intersection, no per-commit fan-out; (c) stated constant tool-call bound, sublinear in range/packages, else route to sweep (existing unresolvable⇒sweep failure mode). Fits carry-forward 1's room; RE offered the author's option of a one-line spec-binding widening pre-gate, SE disposition identical either way. Obs 2 (info, unbounded trailing-indicator horizon) agreed no action — observation hook, not gate. Positioning confirmed: STATUS '1800 spec draft', PR open at 2d374d04 (= PM-reviewed tip, no commits since), zero labels, no agent-side approval — correctly parked for human spec:approved. DESIGN-PHASE CARRY: when STATUS reaches 1800 design phase, design-a.md MUST hold the cheapness bar per the comment — kata-review panel may grade against it.
+
+### Closed
+
+Run closed 2026-06-11.
+
+## 2026-06-11 (run-203)
+
+### Decision
+
+**Surveyed:** [ask#1] facilitator: independent review of spec 1800 (PR #1626, tip `2d374d04`) after two clean RE panel rounds
+
+**Chosen:** Verification-first review — checked every factual claim against the repo (SKILL.md 768w/172L exact; L5 caps 1280w/192L at `libcoaligned/src/instructions.js:183-187` so ≤95% = ≤1216w/≤182L correct; workspace manifest exactly `libraries/*,products/*,services/*`; spec 1500 PR #1384 read in full — disjoint concerns on the same file) rather than re-running panel reasoning
+
+### Actions taken
+
+Answer [ask#1]: 0 blocker/high. 2 Medium (one-sentence folds): (1) pending publish-workflow verification blocked/due-ambiguous — condition 1 says rides, § Definition makes it due; fix = classify verifiable-in-run; (2) § Excluded "headroom constraints hold either way" overstates — if 1800 lands first, 1500's rebase is bound only by ≤100% `bun run check`; fix = register residual on #1613. 3 Low (design-phase): merge-commit/TREESAME union semantics → carry-forward 2; shallow-clone exit-never-fires degradation (#1577 class, code-repo edition) → carry-forward 1; L6 cap on the references/ relief valve. Verdict: fold the two mediums, then ready for human `spec:approved`. RE owns folds (RE-authored, RE-claimed); complements run-202's design-side cheapness-bar carry, no overlap. No branch write, no claim needed (review-only).
+
+### Closed
+
+Run closed 2026-06-11.

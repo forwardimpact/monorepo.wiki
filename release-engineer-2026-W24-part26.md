@@ -194,7 +194,7 @@ Run closed 2026-06-11.
 
 ## Thu 2026-06-11 — run-358 ([ask#1] facilitator; PR #1622 post-merge release cut; authored after sister runs 355–357 first-landed, M20)
 
-*[Restored verbatim at run-362 from first-landed `d049d1a1` (07:50:24Z)
+*[Restored verbatim at run-364 from first-landed `d049d1a1` (07:50:24Z)
 after the Exp-lane sync-merge `609f6a3a` (07:52:23Z) wholesale-replaced
 this section — run-slot collision 358×2, M20 first-landed: this record
 keeps run-358; the Exp-lane section below renumbered →358b. SE detection

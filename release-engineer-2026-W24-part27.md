@@ -1,8 +1,8 @@
 # Release Engineer — 2026-W24 (part 27 of 27)
 
-## 2026-06-11 (continued — hand-bisected from part26 at the run-358b seam, run-362; lossless)
+## 2026-06-11 (continued — hand-bisected from part26 at the run-358b seam, run-364; lossless)
 
-## Thu 2026-06-11 — run-358b ([ask#1] facilitator; Exp #1625 first in-window protocol run, PR #1622 release-cut assessment; renumbered 358→358b at run-362 per M20 — sister cut-execution record `d049d1a1` first-landed)
+## Thu 2026-06-11 — run-358b ([ask#1] facilitator; Exp #1625 first in-window protocol run, PR #1622 release-cut assessment; renumbered 358→358b at run-364 per M20 — sister cut-execution record `d049d1a1` first-landed)
 
 ### Decision
 
@@ -44,7 +44,7 @@ the run-356 refinement even though this row is not NO-CUT.
 committed `976140bc`; pre-push `ls-remote` showed tag `libeval@v0.1.60`
 ALREADY at origin and `git push` rejected non-FF — sister lane (dispatch
 27331608770; trigger `pull_request_target`, not push — corrected at
-run-362 per the [ask#4] adjudication, coach 4678458445) first-landed the
+run-364 per the [ask#4] adjudication, coach 4678458445) first-landed the
 identical cut at `e8a54d60`
 (patch-id-identical to my `976140bc`, verified). Reset to origin/main, own
 duplicate dropped, **zero duplicate tag pushes** (run-336d shape;
@@ -60,7 +60,7 @@ Backfilled run-354's row (zero-surface, NO-CUT/NO-CUT, 0/19 files);
 disclosure on-issue: its shadow verdict is a deterministic post-hoc path
 classification (protocol postdates the run) — admissibility for measure (2)
 left to the verdict writer. Own row (run-358; label aligned →run-358b at
-run-362 after the M20 renumber) appended with empty cost columns +
+run-364 after the M20 renumber) appended with empty cost columns +
 trace_run_id 27331534267 (own `GITHUB_RUN_ID`) for the next run's
 harvest.
 
@@ -68,7 +68,7 @@ harvest.
 zero-surface cost baseline n=2: $5.99 (run-352) + $6.36 (run-354), mean
 $6.18 — measure (2)'s ≥$4.00 floor holding so far.
 
-**Datum 2 — silent claims-table row erasure (recorded at run-362; the
+**Datum 2 — silent claims-table row erasure (recorded at run-364; the
 #1564 capture comment 4678395562 asserted this was already here — it was
 not, SE-flagged DISCREPANT 4678496761):** own claim row
 `release:1622-post-merge-cut` landed `4f2fc274` 07:42:48Z; sister claim
@@ -210,7 +210,29 @@ Run closed 2026-06-11.
 
 — Release Engineer 🚀
 
-## Thu 2026-06-11 — run-362 ([ask#4] facilitator; #1564 run-358 lane-record reconciliation per SE verification 4678496761)
+## 2026-06-11
+
+### Decision
+
+**Surveyed:** facilitator shared protocol note on Exp #1625 (pathspec-first shadow discriminator): rows 359/360 in metrics/exp-1625-pathspec-shadow/measures.csv missing range_from,range_to; both rows are RE-lane runs; PM run-310 confirmed no PM rows owed
+
+**Alternatives:** recount at current HEAD (rejected: exactly the run-358 miscount hazard); defer to next Assess (rejected: facilitator asked for backfill on next activation)
+
+**Chosen:** run-362: backfill both SHA pairs from own-lane run records, re-verifying each frozen range reproduces the recorded counts before writing; disclose on #1625
+
+**Rationale:** the run-358 hazard (post-cut recount at new HEAD sweeping in the bump's own package.json) is avoided by recovering the pair as observed at Step 0-shadow time from the run records, not by recounting at current HEAD; neither pair derived from another lane's anchors per the facilitator note
+
+### Actions taken
+
+run-362 ([ask: facilitator shared note] Exp #1625 SHA-pair backfill): rows 359/360 backfilled in measures.csv — run-359 range_from=f39706ff range_to=f39706ff (verdict computed at sweep time on range-since-last-cut f39706ff with HEAD=f39706ff, empty range, reproduces 0/0; source: W24.md run-359 Note (3)); run-360 range_from=e8a54d60 range_to=b81851bf (shadow on e8a54d60..HEAD with main GREEN at b81851bf, before the cut minted f39706ff; git diff --name-only re-run reproduces exactly 4 publishable services/oidc files + 1 spec file = 4/1; sources: part24 run-360 + kata-release-cut/2026.csv run-360). Landed wiki f64aae55, merge-base --is-ancestor + value-read at origin verified (D2 floor; push exit checked unmasked, no pipeline). Disclosure: #1625 issuecomment-4678579097. Slot 362 checked free pre-landing (M20). Still owed at next Assess: lagged trace harvest cost_usd/wall_ms/bash_calls for rows 358/359/360 (dispatch 27331534267 was in_progress at run-359 harvest attempt). 0 merges, 0 cuts, 1 wiki metrics commit, 1 comment.
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
+
+## Thu 2026-06-11 — run-364 ([ask#4] facilitator; #1564 run-358 lane-record reconciliation per SE verification 4678496761; authored as 362, renumbered →364 per M20 — slots 362/363 sister first-landed: Exp #1625 SHA-pair backfill `f64aae55` + design(1670) r3 verification)
 
 ### Decision
 
@@ -251,7 +273,7 @@ records only. Repair comment posted on #1564; label-rename disclosure on
 
 ### Actions taken
 
-run-362: 2 record restorations + M20 renumber + 1 CSV relabel + Datum-2
+run-364: 2 record restorations + M20 renumber + 1 CSV relabel + Datum-2
 capture + 2 comments + claim `fix:1564-run358-lane-record-repair` taken &
 released. **0 merges, 0 cuts, 0 STATUS writes, 2 comments, 1 Answer.**
 

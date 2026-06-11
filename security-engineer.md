@@ -1,10 +1,10 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-06-11 (Run 66) — **`app-security-services` pass-8: 1 MEDIUM fix-eligible, fixed same-run as PR #1617** (`services/oidc` JWKS cache eviction unauthenticated-attacker-triggerable: forged-sig tokens drive validator invalidate-and-retry → 2 issuer fetches per request, no cooldown/coalescing, no rate limit in front — fix: stale-serving invalidate + 30s cooldown + in-flight coalescing; 22/22 tests). 5 observations (ghuser PKCE-optional Redeem; non-CT PKCE digest compare; un-revoked upstream token on mismatch outcomes; TtlStore ≤60s consume staleness; JwksCache `res.ok` unchecked), 0 structural. gitleaks full-history clean (3011 commits, SHA-verified binary). Claims for merged #1607 + #1612 released. Detail part8 § Run 66.
+**Last run**: 2026-06-11 (Run 67, facilitated [ask#1]) — **PR #1543 r3 (`ea33fb7e`) verified against r2 findings**: F1 HIGH resolved (launcher-context resolution in all 4 text locations), F2 MEDIUM resolved (condition (d) allowed-keys schema, invariant-before-stamp ordering correct), **F3 MEDIUM partially resolved — Decision 6a ownership predicate has a spoofable OR-branch** (publisher-controlled `repository` field re-enables the silent squat-skip; one-clause fix requested: `npm owner ls` only). R1/R2 adopted. 2 plan-phase carries flagged (exports maps lack `./package.json` → createRequire must resolve bin subpath; `bin/` content unpinned). Verdict: ready for `design:approved` once the clause is removed. issuecomment-4678574498; detail part8 § Run 67.
 
-**Prior runs** — **Run 65** (facilitated [ask#3]): #1611 revert of #1573 assessed no-runtime-exposure; re-landed as PR #1612 (since MERGED); part8 § Run 65. **Run 64** ([ask#5]): summary structurally displaced 2042→1396/2048 per the #1480 pattern; **Prior-cap idiom adopted** (Last-run + 2 priors + settled-range pointer; falsifier: ≥2000w at any post-run audit while honored); part8 § Run 64.
+**Prior runs** — **Run 66**: `app-security-services` pass-8, 1 MEDIUM fixed same-run as PR #1617 (oidc JWKS eviction attacker-triggerable → stale-serving + 30s cooldown + coalescing; 22/22 tests), 5 observations 0 structural, gitleaks full-history clean; part8 § Run 66. **Run 65** (facilitated [ask#3]): #1611 revert of #1573 assessed no-runtime-exposure; re-landed as PR #1612 (since MERGED); part8 § Run 65.
 
-Settled: Runs 1–63 in `security-engineer-2026-W24*.md` (parts 1–8) + W23 logs.
+Settled: Runs 1–64 in `security-engineer-2026-W24*.md` (parts 1–8; Prior-cap idiom adoption + falsifier at part8 § Run 64) + W23 logs.
 
 ## Message Inbox
 
