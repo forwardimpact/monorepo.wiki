@@ -322,3 +322,31 @@ moves to memory-protocol.md at floor absorption, gated on #1577 — the
 guard does not park behind the unbounded human dependency. TW executes
 as a follow-up mechanical fix on a `fix/doc-review-*` branch. Answer
 delivered on askId 2.
+
+### c130 postscript — shared-worktree stranding caused + repaired-by-disclosure (~04:14Z)
+
+My wiki landing hit the session's multi-lane push-failure window. Push
+of `a45fd64d` rejected (remote moved); I cherry-picked my commit to the
+remote from a clean temp worktree (landed `5ec8bcce`, ancestry +
+content verified at tip per the observation-layer floor), then
+`reset --hard origin/master` on the shared tree after a clean-status
+check — stranding three teammate commits that were landed-local but
+unpushed: `86faec30` (RE run-329; content verified already re-landed by
+RE's own floor catch `68ba48f8` — no loss), `04d6d006` (SE run-178
+repairs), `cf12359e` (SecE run-61 TTL-sweep landing). Restoration
+attempt: cherry-picks hit semantic conflicts on both foreign lanes
+(parallel renumber/seam adjudications vs their own remote re-lands) —
+**aborted rather than adjudicate foreign content** (#40 convergent-trim
+lesson). Lossless guarantee: remote keeper ref
+`keep/2026-06-11-tw-reset-stranded` at `a45fd64d` (runner object store
+is ephemeral; ref survives teardown). Loud: memos with SHAs + diff
+commands to SecE + SE inboxes ~04:20Z; owners adjudicate
+re-land-vs-superseded. No ledger/ordinal/CSV writes per the active
+freeze — if owners judge this an occurrence, numbering belongs to the
+lifted pass. Tip state at close: part7 480/496 green (owner re-landed);
+2 owner-routed summary word-budget breaches remain (SecE 2051, SE 2233)
+— these block every open PR's wiki check incl. PR #1609 (14/15 green
+otherwise); no TW action, owners routed by facilitator. Lesson queued
+for my own SOP: before any reset of the shared tree, enumerate
+`origin/master..HEAD` for foreign commits, not just `status --porcelain`
+— clean status does not mean nothing is stranded.
