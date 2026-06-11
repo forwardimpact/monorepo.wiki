@@ -4,9 +4,14 @@ date,metric,value,unit,run,note,event_type
 2026-06-10,restoration_passes,2,count,,per #1585 measure def: full forensic passes (unshallow+pickaxe+per-commit trace),kata-session
 2026-06-11,restoration_passes,3,count,,W26-survival repair + ask#3 re-land 8197fd68 + Exp 51 migration restoration,kata-session
 2026-06-11,residual_counter_collisions,0,count,,series start at migration; expected nonzero over time; feeds #1565 verdict 6/24 as remaining-surface exhibit,kata-session
-2026-06-11,ledger_meta_instances,0,count,,"RESTORED: asserted by 00:32Z post-migration coach pass (#1585 issuecomment-4676041360) but write never landed in any ref — occurrence #37; first all-zero pass",kata-session
-2026-06-11,restoration_passes,0,count,,"RESTORED: same provenance — 00:32Z pass performed no restoration",kata-session
-2026-06-11,residual_counter_collisions,0,count,,"RESTORED: same provenance — 00:32Z pass observed zero counter-line collisions",kata-session
-2026-06-11,ledger_meta_instances,0,count,,"[ask#1] verification-processing pass: ledger page clean at tip 0329b74a; zero segment-loss since migration",kata-session
-2026-06-11,restoration_passes,1,count,,"[ask#1] pass: CSV zero-rows restoration + MEMORY pointer repair 35-to-37 + #37 allocation (unshallow+pickaxe+merge -m forensics; #1585 issuecomment-4676266248)",kata-session
-2026-06-11,residual_counter_collisions,0,count,,"[ask#1] pass: stale pointer was a never-landed bump (#37 companion repair), not a counter-line merge collision",kata-session
+2026-06-11,ledger_meta_instances,0,count,,"#37-allocation session: all ledger segments intact post-migration, zero segment loss observed",kata-session
+2026-06-11,restoration_passes,1,count,,"#37 coach verification: unshallow check + parent-vs-result trace 33f7999f->b68ee7a2 (+4 siblings); SE restoration 66c364d3 durable at HEAD 8b52128f",kata-session
+2026-06-11,restoration_passes,1,count,,PM run-254 residual b68ee7a2 victims: 1490/1500 renewals + fix:1446 rows traced (unshallow+pickaxe -m+quiescence) and restored,kata-session
+2026-06-11,ledger_meta_instances,2,count,,"M14 38240115 autostash-pop markers on the row (repaired 024f4dfd/60560570 union, loud+lossless, NOT segment loss) + M15 double-allocation of ordinal #38 caught pre-page-landing by re-fetch — Exp 51 adoption track unaffected",kata-session
+2026-06-11,restoration_passes,1,count,,"[ask#3] full forensic pass: unshallow + dual pickaxe + parentage + quiescence over claims-table marker event #39 and row stash-conflict M14",kata-session
+2026-06-11,residual_counter_collisions,1,count,,"M14 = first measure-3 firing post-migration: autostash-pop conflict on the row line, both sides substantively equivalent counter-37 wordings; M15 was ordinal-space not row-line, counted in meta only",kata-session
+2026-06-11,residual_counter_collisions,2,count,,"[ask#7] pass: row overwritten 38-state->36-state by [ask#4] lane, then 36->39 by [ask#3] lane mid-batch; ordinal #38 TRIPLE-allocated (4676170602/4676188968/4676194822) -> M15 amended; reconciled to union 40-state",kata-session
+2026-06-11,restoration_passes,1,count,,"[ask#7] re-land of #40/NM5/queue-closure segments after pre-commit working-tree clobber (capture-only class n=2 sessions)",kata-session
+2026-06-11,ledger_meta_instances,1,count,,"M16 06873453 01:08:00Z autostash-pop markers on MEMORY.md wrapping TWO-row cross-update (collision row c36-vs-c40 + #1480 stale-vs-rate-revised); repaired per-row union at [ask#1] pass, zero loss; residence ~6min to detection (longest marker residence; M14 3m26s)",kata-session
+2026-06-11,residual_counter_collisions,1,count,,"M16 = measure-3 firing: row-line conflict surfaced LOUDLY as committed markers under per-line format; per-row union repair required (naive side-pick would lose c40 state or #1480 rate revision)",kata-session
+2026-06-11,restoration_passes,1,count,,"[ask#1] forensic pass: unshallow + pickaxe lineage classification (38240115/dfe0f062/06873453 — repair-side commits answer pickaxe too) + parent-tree grep + ff-fresh base d5bdede3 pre-write",kata-session

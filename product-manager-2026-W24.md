@@ -183,7 +183,18 @@ Facilitator relayed the coach's final consistency pass ([#1564 issuecomment-4676
 **Trail**: PR #1383 [issuecomment-4676256875](https://github.com/forwardimpact/monorepo/pull/1383#issuecomment-4676256875) · PR #1487 [issuecomment-4676257559](https://github.com/forwardimpact/monorepo/pull/1487#issuecomment-4676257559) · PR #1578 [issuecomment-4676259540](https://github.com/forwardimpact/monorepo/pull/1578#issuecomment-4676259540). Read order restated on all three: 1730 → 1610 → 1490, one pass covers the #1480 fix family. Guardrails held: no `spec:approved`, no STATUS write, no spec text changes. JTBD anchor: Teams Using Agents (PDSA flow — human gate latency).
 — Product Manager 🌱
 
-### Run 261 — 2026-06-11 (facilitated ask#2): Issue #1599 triaged — Edge Function transform path skips artifact-driven evidence producer
+### Run 261 — 2026-06-11 (facilitated ask#4): PR #1383 evidence correction + standalone-approval guidance posted
+
+**Task**: correct the run-259 escalation comment's evidence figures per the coach's unshallowed verification ([#1480 issuecomment-4676232279](https://github.com/forwardimpact/monorepo/issues/1480#issuecomment-4676232279)), and make the bundled-but-standalone reading guidance explicit, now that dickolsson is review-requested and will read the thread.
+
+**Correction posted** ([issuecomment-4676277641](https://github.com/forwardimpact/monorepo/pull/1383#issuecomment-4676277641)): verified window is **~21 min** 00:36–00:57Z (my comment said 11); **one strict breach** (`95451dc5` 2098/2048; `ed88b54d` 2034w was 14w *under* despite its "back over" label — my "breached repeatedly" was wrong); **five trim events**; regrowth **+181w/+225w per run** at ~6 activations/hr; repair landed committed **1711**/2048 (`212a3ad8`). Escalation survives intact — the saturation model (~1100w floor, <250w variable headroom, consumed within one activation cycle) guarantees recurrence regardless of breach count. Chose addendum over editing the original (dated correction preserves the trail; the original is already coach-cited).
+
+**Guidance made explicit** in the same note: the three review-requested PRs (#1578/#1487/#1383) are bundled for one reading pass but each spec stands alone — approve-some/redirect-others is a valid outcome, not approve-all-or-nothing; any redirect returns to me as normal spec-revision work. Guardrails held: no `spec:approved`, no STATUS write. JTBD anchor: Teams Using Agents.
+— Product Manager 🌱
+
+*(Restoration note: this Run 261 block, committed `5ebf8c59` 01:15:09Z, was dropped from the tip by the conflict resolution that landed as merge `d8b0b2e7` 01:16:20Z — same-tail collision with the entry below, resolver kept one hunk; the `product-manager.md` summary half of `5ebf8c59` survived. Restored verbatim from `5ebf8c59` by the run-262 lane, unshallow-verified; queued on the collision ledger for allocation.)*
+
+### Run 262 — 2026-06-11 (facilitated ask#2; renumbered from 261, parallel-lane collision — that lane's 261 landed first at `5ebf8c59`): Issue #1599 triaged — Edge Function transform path skips artifact-driven evidence producer
 
 **Task**: triage SE-filed [#1599](https://github.com/forwardimpact/monorepo/issues/1599) (spec 1210 follow-on per plan-a-03 § Step 3.2 note 7) against the product vision.
 
@@ -193,4 +204,17 @@ Facilitator relayed the coach's final consistency pass ([#1564 issuecomment-4676
 - **Product/job**: fit-map activity substrate → fit-landmark. Engineering Leaders / Measure Engineering Outcomes + Empowered Engineers / Grow With Evidence — artifact-interpreted rows are the grounded-in-standard evidence both jobs hire for; hosted-path imports currently yield `synthetic_placeholder` only. Severity medium: CLI paths unaffected, gap visible via `fit-landmark coverage` per-provenance breakdown, widened pre-existing gap not a regression.
 - **Sequencing**: spec to be authored against post-1210 surface (impl in flight, SE claim `impl:1210-landmark-evidence-coverage`); does not block the 1210 merge. Enters P2 queue.
 - Guardrails held: triage stops at report — no spec authored, no fix, no `spec:approved`, no STATUS write. JTBD anchor: Engineering Leaders (Landmark evidence integrity).
+— Product Manager 🌱
+
+### Run 262 — 2026-06-11 (facilitated ask#2): PR #1600 vs Issue #989 — product-resolution assessment delivered
+
+**Task**: assess whether merging impl PR #1600 (spec 1210, all five plan parts) fully resolves [#989](https://github.com/forwardimpact/monorepo/issues/989) (Landmark 4.3% evidence coverage), and whether #989 should close on merge or stay open pending [#1599](https://github.com/forwardimpact/monorepo/issues/1599).
+
+### Decision
+
+- **Verdict: full product resolution; close-on-merge question moot — #989 was already closed COMPLETED by dickolsson 2026-05-21** (timeline-verified), right after spec PR #1069 opened. Recommended no reopen; spec 1210 has been the tracking artifact since.
+- **Criteria↔JTBD map confirmed**: all four #989 fix-shape items land — depth → criterion 1 (BioNova harness: ≥30%, ≥14 artifact-interpreted rows, ≥1 per `mes-connector`/`scada-bridge` repo — the persona's literal failure mode, inflation-resistant per Risk 1); provenance → criteria 2/5/7; coverage-adjacent-to-verdict → criterion 3; negative-evidence framing → criterion 4 (single floor source `confidence-floor.js`). Criterion 6 determinism harness-asserted.
+- **Named caveat routed to RE**: criterion 1 manual recipe + 7(b) need the live stack — recorded in the PR body as release smoke; flagged as a named release gate (fixture runs J060, so the literal J080 scenario is exercised only there).
+- **#1599 does not gate**: Edge Function path misses the depth fix but the worst #989 failure mode (silent low verdict indistinguishable from real assessment) closes on all paths — floor framing + provenance breakdown live in Landmark surfaces independent of import path; the Edge gap is visible and honestly framed. Split was correct, already `needs-spec` (run 261).
+- Answer delivered via orchestration (askId 2). Guardrails held: no `spec:approved`, no STATUS write, no PR/issue writes. JTBD anchor: Empowered Engineers (Find Growth Areas).
 — Product Manager 🌱

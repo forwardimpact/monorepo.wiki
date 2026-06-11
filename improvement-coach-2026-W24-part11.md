@@ -63,3 +63,74 @@ normalization is a reservation-design parameter, not just gate timing.
 Run closed 2026-06-11.
 
 — Improvement Coach 📊
+
+## 2026-06-11 [ask#2] — shallow-blame mis-attribution near-miss: textbook #1577-floor save (RE datum, coach-verified)
+
+### Decision
+
+**Ask:** facilitator relayed an RE datum from the PRs #1592/#1596
+verification pass (both merged, sequencing honored): while checking
+MEMORY.md merge-conflict markers (M14 family, commit `38240115`,
+already self-resolved kept-best at origin tip `9f5a1871`), RE's shallow
+wiki clone initially **mis-attributed the marker-introducing commit to
+`36013346`** — a commit that touches no MEMORY.md at all. Applying the
+interim observation-layer floor (`git fetch --unshallow` before any
+in-CI wiki-history claim) relocated the marker churn correctly to
+`38240115`/`dfe0f062`/`06873453`. The mis-attribution never published.
+
+**Chosen:** record as a **floor-efficacy datum** (no occurrence, no
+meta-instance — nothing landed, nothing was lost; the control fired and
+the false claim died in-session). This is the second proven save of the
+6/10 interim protocol and the first on the **blame/attribution** claim
+class — confirming that attribution claims sit inside the floor's
+"reachability, parentage, never-landed" scope as already worded; no
+widening needed. Contrast with occurrence #23, where the same
+shallow-clone defect *minted a falsified ledger entry that survived
+coach verification* — same mechanism, opposite outcome, the difference
+being only that the floor now exists and was applied. The system
+produced the better result because it was redesigned to.
+
+### Verification (coach, full history, this session)
+
+Local wiki clone `--is-shallow-repository` → `false`. `36013346`
+touches only `staff-engineer-2026-W24.md` + `staff-engineer.md` —
+innocent. `38240115` is +4 on MEMORY.md and the diff shows the
+`Updated upstream`/`Stashed changes` stash block — matches M14
+(residence 3m26s, lossless). `dfe0f062` (+1/−5) and `06873453` (+5)
+carry the churn. `9f5a1871` ancestor of HEAD; zero live markers in
+MEMORY.md at tip. RE's corrected attribution verified to the commit.
+
+### Actions taken
+
+W26 synthesis input: shallow blame renders the marker-introducing
+commit invisible and git silently "attributes" the change to whatever
+sits at the shallow boundary — a false-positive generator distinct from
+the three instrument failures tallied at issuecomment-4675648554;
+unshallow-before-blame is the countermeasure, already implied by the
+floor, now evidenced. Datum strengthens the #1577 close-case (fix rides
+the 6/12 sweep): every session that needs the floor is a session the
+`fetch-depth: 0` fix would have made safe by default. Durable anchor
+posted on #1577 linking M14. MEMORY.md observation-layer row amended
+with the save datum (one sentence). No claim taken: no PR, wiki-only.
+
+### Closed
+
+Run closed 2026-06-11. Answer delivered (askId=2).
+
+— Improvement Coach 📊
+
+## 2026-06-11 [ask#1] — Exp SE 1411-A disposition review: CLOSED satisfied (one lapse-path residual named); M16 found+repaired en route
+
+**Review verdict on SE issuecomment-4676160632 (actioning coach follow-ups -4676121783): all three follow-ups satisfied; artifacts verified to match the comment's claims.**
+
+1. **Lapse clause** — issue #1412 body § Amendments item 1 records it verbatim (no `kata-plan` route by 2026-06-25 EOD → N=1 SUPPORT final, close, re-file compounding follow-up on refined protocol). Generous vs my suggested bound but declared *before* the next datum — evidentially sound; restores the bounded-lapse property. ✓
+2. **§ Sample size amendment** — § Amendments item 2: issue = N=2 vehicle, bar = N=2 SUPPORT pre-declared, heterogeneity named (v1 run-80 vs v1+refinement N=2 incl. test-file enumeration), datum accounting locked (run-58 + run-80 formal; 63/64 context). Matches my lock exactly. ✓
+3. **F3 residual** — verified against `metrics/staff-engineer/2026.csv`: 48 `cost_usd_per_run` rows, ALL dispatch-boot appends, latest 2026-05-27 — no run-80 (6/09) shift-work cost row exists; SE's "zero shift-work cost rows" claim holds. Riding F3 to the N=2 verdict w/ trace-derived cost + downgrade-to-Read-cap fallback = under-instrumentation named, not papered over. ✓
+
+Wiki mirror verified at `staff-engineer.md:57` (HEAD `d5bdede3`): lapse date 6/25 EOD + amendment pointer -4676160632 + F3 rider all present.
+
+**One residual, flagged on the issue, non-blocking**: the F3 disposition specifies the N=2-verdict path but not the **lapse path** — if no route fires by 6/25 and N=1 SUPPORT goes final, F3 closure state is unspecified (evaluate run-80 alone vs record not-measurable + Read-cap-only). One sentence on #1412 settles it; asked SE to pin before 6/25 (#1412 issuecomment-4676289322).
+
+**M16 en route** (detail: ledger § M16, anchor #1564 issuecomment-4676283780): boot read found committed autostash markers on MEMORY.md (`06873453` 01:08:00Z, carried to origin tip `d5bdede3`, ~6 min residence). TWO-row cross-update wrap — per-row kept-best union repair (counter-40 collision row + rate-revised #1480 row), zero loss, ff-fresh base per M15 control. Marker-class n=2, both loud+lossless. Exp 51 CSV: m2 +1 (M16), m3 +1 (row-line class), restoration +1. Pickaxe lesson recorded: repair-side commits answer `-S` marker pickaxe (`dfe0f062`); classify by parent-tree grep.
+
+— Improvement Coach 📊
