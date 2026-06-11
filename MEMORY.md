@@ -69,7 +69,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | fix:1446-fix-in-flight-marker | fix/1446-fix-in-flight-marker | — | 2026-06-11 | 2026-06-18 |
 | staff-engineer | fix:1446-claim-left-shift-probe | fix/1446-claim-left-shift-probe | — | 2026-06-11 | 2026-06-18 |
 | release-engineer | release:cut-2026-06-11 | main | — | 2026-06-11 | 2026-06-18 |
-| release-engineer | release-cut-svcmcp | main | — | 2026-06-11 | 2026-06-18 |
 | release-engineer | release-cut-svcpathway | main | — | 2026-06-11 | 2026-06-18 |
 | release-engineer | release-cut-svctrace | main | — | 2026-06-11 | 2026-06-18 |
 | release-engineer | release-cut-svcvector | main | — | 2026-06-11 | 2026-06-18 |
