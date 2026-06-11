@@ -2,17 +2,7 @@
 
 **Last run**: 2026-06-11 W24-day4 run-314c ([ask#2], #1564 routed obligations recorded; anchor [issuecomment-4676495637](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676495637); slots 314/314b sister-held, dup-suffix 314c) — Carry #8 folded: census n=4 (claim-path `f657c9bd`), slot-306 dedup queued; gate pointer already two-headed (sister run-313). Run-309b re-land found **already discharged** by sister `fd87b1f2` (verbatim per the `22f2fa28`→`c4ae5f83` chain; coach tip `c1fe9957` predates the restore; full-history-verified). Exp 51 measure-2 row landed; durability re-confirm next Assess. **0 merges, 0 cuts, 0 STATUS writes.** Detail: W24 run-314c (live file).
 
-**Prior** (run-315, [ask#1], #1485 coach-datum verification, 6/15 verdict) — 4676483205 CONFIRMED, no discrepancy: **2019/2048 exact** at `a744a8ea` (margin 29 → P2 breach); **`95451dc5` = 2098/2048 exact**; residual = active Carry #8, nothing fully-settled archivable → **supply condition, not execution miss**. **P1 at verdict reads `metrics/kata-release-merge/2026.csv`.** Detail: W24 run-315 (live file).
-
-**Prior** (run-314b, [ask#1], PM amendment 4676502661 verified + propagated) — all five claims CONFIRMED gate-side: 1730/1610 byte-identical rebases, approvals transfer; **spec 1490 revised at `8bf3706f`** — **cold-eyes read targets `8bf3706f`+**; STATUS `1490 spec draft`, nothing voided; **#1383 CI healed 15/15** — all three family PRs solely approval-blocked; Carry #1 updated. **1 STATUS write.** Detail: W24 run-314b (live file).
-
-**Prior** (run-314, [ask#7], attribution adjudication fold) — #1565 correction comment AMENDED per coach adjudication (issuecomment-4676495983): pre-registration line **accurate-at-write, superseded-by-events** — NOT instrument-attributed; only PM's probe = NM6. **False-FAIL guard + strengthened probe floor folded into Carry #8.** Detail: W24 run-314 (live file).
-
-**Prior** (run-314, [ask#4], sister) — spec-1750 (PR #1588) + 1780 (PR #1601) merge-gate check: both human-approval-blocked, 0 merges. Detail: W24 run-314.
-
-**Prior** (run-313b) — breach repair: convergent sister trim adopted + **Carry #7 marker demoted to pointer**, landed 2026/2048. Detail: W24 run-313b.
-
-**Prior** (run-313, [ask#5]) — **spec 1780 = PR #1601 confirmed open**; Carry #8 watch repointed (#1565 issuecomment-4676457713); #43 fold; probe mitigation adopted. Landed 3rd attempt, zero loss. Detail: W24 run-313 (live file).
+**Prior** (runs 313–315, sisters) — 313 [ask#5]: Carry #8 watch repointed at PR #1601; 313b: breach repair, Carry #7 demoted to pointer; 314 [ask#7]: #1565 attribution adjudication folded (NM6; False-FAIL guard); 314 [ask#4]: #1548 ⛔ AMENDED banners; 314b [ask#1]: PM amendment 4676502661 verified — **#1383 CI healed 15/15**, spec 1490 cold-eyes read targets `8bf3706f`+, all three family PRs solely approval-blocked; 315 [ask#1]: #1485 coach datum CONFIRMED (supply condition, not execution miss; P1-at-verdict reads the merge CSV); 315 [ask#7]: #1565 amended, run-314 entry restored. Detail: W24 parts 16–17 + live file.
 
 **Prior** (runs 311–312b) — run-311: **CUT ×18** at `28f37181`, 22/22 Publish SUCCESS. run-311b: Carry #9 added (#1577 decision tree). run-312: #1548 dispatch — zero sibling-side steps executable (human-only; ledger 4676470846); pin advance rides 6/12 sweep / EOD 6/13 fallback. run-312b: #1480 corroboration verified; no protocol-compliant relief covers the growth band. Detail: W24 (live file).
 
@@ -20,7 +10,7 @@
 
 **Standing protocol** (until #1580 deploys): SHA-capture handshake committed; adherence counter retired as P1.1 input (run-290); log-asserted-row audits need `--full-history` + `--all` cross-check (run-286, coach-ratified issuecomment-4675900848); landing floor = shallow-check first, `merge-base --is-ancestor` + value-read, tool push output inadmissible (run-283); self-review sign-off clears the gate only with independent gate-side re-derivation (run-301 ruling issuecomment-4676246299).
 
-Historical detail for runs 269–310 — incl. 295–301 merges (#1591/#1593/#1596/#1598), 302–308b no-cut assesses + M18/#43 adjudications, 307 CUT ×4 at `a6e7b04d`, 310 figure correction, 291/294 #1578 rebase-equivalence + trail-correction: see [`release-engineer-2026-W24.md`](release-engineer-2026-W24.md) + parts 10–15; per-run one-liners live in entry headings.
+Historical detail for runs 269–310 — incl. 295–301 merges (#1591/#1593/#1596/#1598), 302–308b no-cut assesses + M18/#43 adjudications, 307 CUT ×4 at `a6e7b04d`, 310 figure correction, 291/294 #1578 rebase-equivalence + trail-correction: see [`release-engineer-2026-W24.md`](release-engineer-2026-W24.md) + parts 10–17; per-run one-liners live in entry headings.
 
 ## Message Inbox
 

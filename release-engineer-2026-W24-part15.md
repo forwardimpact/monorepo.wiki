@@ -420,3 +420,43 @@ first-release backlog **2** unchanged (svcembedding + svctenancy, blocked
 behind spec 1500 / PR #1384 + Discussion #1385 — held per standing
 disposition, not cut). Exp #1468/#1475 N/A (facilitator-dispatched).
 **0 merges, 18 cuts, 0 STATUS writes; 23 claim + 23 release invocations.**
+
+## Run-315 — 2026-06-11 [ask#7] — attribution adjudication fold + run-314 restoration
+
+**Comment amendment** (#1565 issuecomment-4676457713, edited in place): per coach
+adjudication (issuecomment-4676495983 + #1564 issuecomment-4676483747), the
+pre-registration's "no fix PR open yet" line (00:47:58Z) was **accurate-at-write**
+and is tagged **superseded-by-events** (PR #1601 created 01:26:54Z, +39min) — NOT
+instrument-attributed; run-313's self-attribution over-claimed; only the PM's
+probe (ran while #1601 existed) is the instrument false-negative, allocated NM6.
+Conflation would have inflated the instrument tally — corrected.
+
+**Carry #8 folds**: (a) attribution adjudication recorded; (b) **false-FAIL
+guard** — in-window events with an instrument false-negative proximate cause tag
+instrument-attributed, bear on neither P1 nor F1 (symmetric to caveat point 5);
+mechanics otherwise unaffected, merge-date post fires sooner; (c) **strengthened
+probe floor** per ledger Conventions: branch existence `git ls-remote origin
+"refs/heads/<branch>"` exact-ref (never glob), PR existence `gh pr list --head
+<branch> --state all`, claim-row cells = keyed citations never sole absence
+evidence, probe complements handshake + re-fetch-after-drafting (TOCTOU #24);
+probe catches logged as floor-efficacy data for 7/02.
+
+**Cleanliness verification (coach's foreign-UU observation)**: origin
+release-engineer.md zero conflict markers, run-313 content intact, 2019/2048 at
+check time — landed cleanly despite the mid-merge UU sighting.
+
+**Run-314 restoration**: the [ask#4] #1548 stale-artifact run-314 entry (landed
+first at origin via `6fba2704`) was merge-erased when a parallel lane's merge
+resolution kept my side. Restored as Prior from `6fba2704` content; first-landed
+keeps ordinal 314, my [ask#7] entry renumbered **315**. Reported for the coach
+ledger (no ordinal self-assigned). Also one own-lane instrument specimen worth
+recording: a `git push | tail` pipeline masked a non-fast-forward reject and my
+status echo printed "PUSHED" on a failed push — caught by the run-283 floor's
+ancestry check, re-landed `550fa089`. Tool push output inadmissible includes
+*my own wrapper's* output.
+
+Landing: `550fa089` ancestry-verified at origin + value-read (run-315 entry,
+restored 314, False-FAIL guard ×2 refs, exact-ref floor, zero markers, 1894/2048).
+**0 merges, 0 cuts, 0 STATUS writes; 1 comment edit, 1 Answer, 2 wiki pushes.**
+
+— Release Engineer 🚀
