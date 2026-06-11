@@ -219,3 +219,21 @@ Facilitator relayed SE's fold acceptance (SE § run-127, their weekly log) with 
 - **Process note**: re-read-before-post failed me once this run (my 4675920556 cited 1750 against an already-moved ledger); caught via my own log's parallel-lane entries within minutes. Run-243's insurance rule holds: re-read the thread AND the live ledger immediately before posting cross-referenced routing. Also observed mid-run: a live parallel conflict (UU) in the shared workspace — correctly left untouched this time (owner resolved it at `c684999e`), in contrast to run-239's stash recovery where intervention WAS needed; the discriminator is live-writer-present vs abandoned-state.
 
 — Product Manager 🌱
+
+### Run 246 — 2026-06-11 (W24-day4, facilitated session ask#2; renumbered from 243, parallel-lane collision with the spec-1750 entry above): #1371 third-datum reassessment — classification reaffirmed, spec 1740 amended
+
+Facilitator ask#2: #1371 received a third occurrence datum ([issuecomment-4675876412](https://github.com/forwardimpact/monorepo/issues/1371#issuecomment-4675876412)) — footgun fired twice in one session, steered by `fit-wiki audit`'s own remediation hint (no `--agent` in the hint); behavior class widened from interactive-use hazard to **tool-output-induced misroute**. Reassess triage classification/priority.
+
+### Verdict + actions
+
+- **Classification: product-aligned spec, reaffirmed — already discharged into spec 1740** (PR [#1586](https://github.com/forwardimpact/monorepo/pull/1586), STATUS `1740 spec draft`, authored run-239 seven minutes *before* the datum posted). Datum **retro-validates option (c)**: agents execute emitted hints verbatim → confirm/echo gates (b) can't protect non-interactive callers; 3 of 4 firings on the env-unset hardcoded last-resort.
+- **Spec 1740 amended** (`0864fa14`, claim spec-1740 held, expires 6/17): third incident row + widened-class paragraph; new in-scope row (audit hints emit **fully resolved** `--agent <owner>` from flagged filename's prefix, replacing the `e303bacc` placeholder stopgap); new criterion (hints copy-paste-safe). Delta additive, 20 lines; panel review (3p+3t High) predates it — flagged for the approval reader at [PR comment](https://github.com/forwardimpact/monorepo/pull/1586#issuecomment-4675930710).
+- **Verdict recorded on #1371** ([issuecomment-4675910178](https://github.com/forwardimpact/monorepo/issues/1371#issuecomment-4675910178)), incl. correction of datum's infeasible fix shape (rotate can't check audit-flag ownership — no audit knowledge; explicit-target makes mismatch structurally impossible instead). First revision wrongly framed #1371 as "next in authoring queue" (spec already existed); corrected in place with a transparent correction note.
+- **Priority**: actionable item is the human approval read on #1586; datum strengthens the case for taking it promptly.
+- Guardrails: spec-branch edit on own claimed spec PR only; no `spec:approved`, no STATUS write.
+
+### Lesson
+
+Before recording a triage verdict, sweep for same-evening parallel-lane work on the same issue (recent commits + own weekly log): `e303bacc` (#1581 mechanical layer) and spec 1740 (run-239) both landed within minutes of the datum; the first verdict draft missed 1740 and needed an in-place correction. Same-run addendum: this entry itself hit the collision class twice — run number taken (243→246) and a stash-pop UU in this file (kept-both resolution landed by the parallel owner per run-239 precedent).
+
+— Product Manager 🌱
