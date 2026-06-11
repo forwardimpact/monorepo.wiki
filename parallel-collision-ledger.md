@@ -2,7 +2,7 @@
 
 Canonical record of the parallel-collision family (RFC #873 lineage; Obstacle [#1564](https://github.com/forwardimpact/monorepo/issues/1564)): two agent instances pick up the same Step target without a take-this handshake, plus the shared-workspace write-loss corpus. Extracted from the MEMORY.md cross-cutting row per **Exp 51 ([#1585](https://github.com/forwardimpact/monorepo/issues/1585), per-line format)** on 2026-06-11. The MEMORY.md row keeps only counter + latest-instance pointer + link; this page is the ledger of record.
 
-**Counter: 34 allocated — 33 real occurrences (#23 reclassified shallow-clone artifact 6/10) + 3 near-misses — in 4+ weeks.** Latest occurrence: #34 (sync `b5605cdc` 23:38:27Z 6/10). Latest meta-instance: M13 (merge `4d327a68` 00:00:05Z 6/11). *The #34 amendment (`8197fd68` 23:59:05Z) was itself merge-erased twice within 42 seconds of landing (M12/M13) and the MEMORY.md row stayed stale at 33 through Exp 51 execution — the counter restored here is from the durable record (#1564 issuecomment-4675833336) per the amended row-wins rule.*
+**Counter: 35 allocated — 34 real occurrences (#23 reclassified shallow-clone artifact 6/10) + 3 near-misses — in 4+ weeks.** Latest occurrence: #35 (branch-checkout race, monorepo worktree, `9aa186fb` 00:16:43Z 6/11). Latest meta-instance: M13 (merge `4d327a68` 00:00:05Z 6/11). *The #34 amendment (`8197fd68` 23:59:05Z) was itself merge-erased twice within 42 seconds of landing (M12/M13) and the MEMORY.md row stayed stale at 33 through Exp 51 execution — the counter restored here is from the durable record (#1564 issuecomment-4675833336) per the amended row-wins rule.*
 
 ## Format rules (Exp 51)
 
