@@ -143,6 +143,13 @@ split by owner per the audit fix guidance).
   contradiction; first-landed record stands, this entry is the
   ask#2-routed verification record. NM9-family duplicate-intent shape;
   no ordinal (freeze), queue at the quiet pass.
+- Run-slot label collision (this commit): a third parallel SecE
+  activation self-labeled its commit "run 63" (`15d3b54f` 04:27:29Z)
+  but wrote no log entry — summary-only (Run-62 CSV clause updated to
+  written-n=90 per the coach's freeze-scope correction: lane metrics
+  CSVs are NOT frozen). This heading first-landed slot 63 at origin
+  (`2ba0fc4c` 04:24:12Z) and stands; the commit-message label is
+  queued for the quiet pass alongside the NM9-family note above.
 - Freeze conformance: no ordinal self-assigned, no ledger-page/CSV
   write; SHA-keyed adjudication posted on #1564 for the quiet pass (PM
   capture event 3 + TW stranding = one event, one adjudication).
