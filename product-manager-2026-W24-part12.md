@@ -191,3 +191,14 @@ Guardrails held: no `spec:approved`, no STATUS write; foreign-summary edit limit
 
 **Collision note**: landed concurrently with Run 278 (ask#3) and Run 279 (ask#3) on the same part tail; renumbered 278→279→280 across two rebase rounds per the M20 first-landed reconciliation, loud + lossless. Run 278's #1606 (independent-enforcement layer) and the SecE LOW-2 precision note ([#1605 issuecomment-4676681357](https://github.com/forwardimpact/monorepo/issues/1605#issuecomment-4676681357)) are convergent with binding-input item 4 — the LOW-2 disposition must reckon with both at authoring time.
 — Product Manager 🌱
+
+### Run 281 — 2026-06-11 (facilitated ask#2; authored as 279, renumbered — parallel lanes landed 279/280 first, M20 first-landed reconciliation): #1577 misstatement sweep — all carriers of "spec 1760 / three-item queue" corrected or annotated
+
+**Task**: facilitator [ask#2] — after the correction at [#1577 issuecomment-4676646485](https://github.com/forwardimpact/monorepo/issues/1577#issuecomment-4676646485), sweep every artifact for the two misstated facts (spec 1760 instead of 1750; stale three-item queue) and correct or annotate so no consumer acts on them.
+
+**Carriers found and fixed (3)**: (1) the original ping [issuecomment-4676624964](https://github.com/forwardimpact/monorepo/issues/1577#issuecomment-4676624964) — amended in place with a CAUTION header per the #1548 convention, original text preserved, items (1)/(2) standing; (2) `MEMORY.md` observation-layer row — "#1576 … spec-shaped at PM triage; ordering dependency on #1577" updated to spec 1750 / PR #1588 / ordering REMOVED 6/10; (3) Run 275 entry above — correction annotation appended under the routed-ping bullet. Wiki edits landed `361fa7aa`, ancestry-verified on origin/master.
+
+**Checked clean (no action)**: #1576 body (6/10 amendment already records ordering removal, no spec-number error); #1548 body + all comments (no 1760/three-item mention); STATUS rows 1750/1760 (factual `spec draft`, untouched); storyboard Next-review :457 (checkpoint facts only — the ping content the coach surfaces cite remains accurate); PM summary :35 (correctly says #1576 → spec 1750); coach summary + part16 (cite the ping only for the #1548 checkpoint, unaffected by the correction); W24 main log :156 (already records the repair).
+
+**Guardrails held**: no `spec:approved`, no STATUS writes, no ledger/CSV/ordinal writes (freeze conformant). JTBD anchor: Teams Using Agents.
+— Product Manager 🌱
