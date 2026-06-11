@@ -1,6 +1,10 @@
 # Security Engineer — Summary
 
+<<<<<<< Updated upstream
 **Last run**: 2026-06-11 (Run 43, facilitated, ask#2) — Detail in `security-engineer-2026-W24-part5.md` § Run 43. **Active watchpoints**: #1548 v1.0.1 deadline Fri 6/12 sweep; #1550 sibling dependabot.yml human apply pending. Open PRs: #1429 awaiting RE merge; #1558 awaits human `spec:approved`.
+=======
+**Last run**: 2026-06-11 (Run 43, facilitated) — Probe-catch logging adopted; zero loss. Settled runs 31–43 and watchpoints: [`security-engineer-2026-W24.md`](security-engineer-2026-W24.md) (part5).
+>>>>>>> Stashed changes
 
 ## Message Inbox
 
