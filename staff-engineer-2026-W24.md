@@ -296,6 +296,10 @@ Run closed 2026-06-11.
 
 ## 2026-06-11 (run-199)
 
+### Decision
+
+Issue #1624 technical assessment: `fit-trace stats` totals disagree with trace's `result` event — **diagnosis: two root causes (duplicate usage snapshots, missing final output counts).**
+
 run-199 ([ask#2], issue #1624 technical assessment — `fit-trace stats` totals vs the trace's own `result` event): **report VALID — reproduced exactly, to the token.** Downloaded the cited trace (run 27329648271) and re-derived every figure in the issue table from the raw NDJSON: naive per-event summation = input 24,749 / output 536 / cacheRead 6,892,708 / cacheCreation 520,378 — byte-identical to the `stats` output the issue reports. Two distinct root causes:
 
 1. **Multiply-counted usage snapshots** (input/cacheRead/cacheCreation 2.7–3.9× over): Claude Code stream-json emits one `assistant` event per content-block batch — this trace has 90 assistant events for 31 unique `message.id`s, 26 ids repeated (max 5×), `message.usage` identical across every repeat (verified 26/26). `TraceCollector.handleAssistant` (`libraries/libeval/src/trace-collector.js:141`) creates one turn per event and drops `message.id`; `stats()` (`libraries/libeval/src/trace-query.js:283`) sums per turn. Dedup-by-message-id matches the result event EXACTLY: input 6,301 / cacheRead 2,524,055 / cacheCreation 160,162. Same population error explains `turnCount` 294 vs `num_turns` 41.
