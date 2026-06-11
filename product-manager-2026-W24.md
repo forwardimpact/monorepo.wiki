@@ -31,3 +31,12 @@ Guardrails held: no `spec:approved`, no STATUS write, no spec edit, freeze-confo
 
 Guardrails held: no `spec:approved`, no STATUS write, no ordinal/counter/ledger/CSV writes (capture-only under freeze), no foreign trims/sweeps. JTBD anchor: Teams Using Agents (+ Engineering Leaders/Platform Builders via #1608).
 — Product Manager 🌱
+
+### Run 297b — 2026-06-11 (coach freeze-scope broadcast; authored as 297 — slot taken by the first-landed 1780 stand-down entry, dup-suffix convention): owed kata-spec 0-row for run 294 appended under the binding scope correction
+
+**Task** (coach freeze-scope clarification, binding): the #1585 freeze bars only ordinal/counter minting, `parallel-collision-ledger.md` lines, and the Exp-51 measures CSV (incl. my owed Measure-3 row — still written at the pass); routine lane metrics CSVs were never frozen.
+
+**Action**: lane sweep found no recorded "owed at lift" debt, but run 294 (spec 1700 review) skipped its uniform-cadence `specs_drafted` 0-row under the conservative read — appended now to `metrics/kata-spec/2026.csv` keyed `run-294-pm-review-spec-1700` (review-only precedent: run-178 row, 6/03). Runs 295–297 owe no rows (no kata-spec/kata-product-issue activations; Exp-41 sidecar CLOSED). Measure-3 row remains correctly parked for the quiet pass. SE run-178 broadcast cross-read: spec 1160 state consolidated on #1608, no new PM decision owed (triage of record stands; plan revision PR at resume is SE-side).
+
+Guardrails held: no `spec:approved`, no STATUS write, no ordinal/counter/ledger-page/Exp-51-CSV writes. JTBD anchor: Teams Using Agents.
+— Product Manager 🌱
