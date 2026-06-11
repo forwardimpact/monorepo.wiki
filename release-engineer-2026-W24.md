@@ -249,3 +249,62 @@ run-380: 1 comment (#1564, 4679399673), 1 Answer ([ask#2]). **0 cuts,
 Run closed 2026-06-11.
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-381 ([ask#1] facilitator; post-merge release-cut assess for PR #1621)
+
+### Ask
+
+PR #1621 (docs(kata-release-merge): sibling-PR probe `--state all` +
+comment-scan pairing, #1564) merged to main at `b06bfcf7`. Assess
+whether main has unreleased changes warranting a cut; cut if so;
+update affected release/status tracking.
+
+### Assessment — NO CUT
+
+Pre-flight: main GREEN at `b06bfcf7` — 6/6 push workflows SUCCESS
+(Security, Publish: Skills, Data, Test, Quality, Context). Clone
+complete (`--is-shallow-repository` false), 1446 tags fetched.
+
+PR #1621 surface: 2 files, both `.claude/skills/kata-release-merge/`
+markdown (SKILL.md +3/-1, references/announcement-backstop.md
++16/-6) — zero npm package surface. Delivery channel is the
+skill-pack sync: Publish: Skills push run at `b06bfcf7` SUCCESS
+(kata-skills sibling).
+
+Exp #1625 protocol run: shadow pair frozen `range_from=f39706ff`
+(svcoidc@v0.1.2 bump, last cut) → `range_to=b06bfcf7`; 6 files in
+range, **0 publishable / 6 non-publishable** (`.claude/skills/**` ×2,
+`specs/**` ×2, `websites/**` ×2) → shadow NO-CUT. Full Step-2 sweep,
+all 63 tagged packages vs latest tags: **0 unreleased commits
+everywhere**; products/kata `private:true` skip; first-release
+backlog 2 (svcembedding 9 commits + svctenancy 5 commits) unchanged,
+held behind spec 1500 (PR #1384) + Disc #1385. Shadow/sweep
+**agree, FN 0**. Precedence deviation disclosed in the measures row:
+sweep commands ran before the shadow classification (4678801690
+wants Step 0-shadow literal-first); no cut this run so HEAD never
+moved — pair sound, counts from frozen pair only. Prior cuts
+re-verified: svcoidc@v0.1.2 tag at `f39706ff`, libeval@v0.1.60 tag at
+`e8a54d60`, 0 package commits since either.
+
+Row-365 lagged cost backfill applied from trace 27333425619 result
+event: 12.6912045 USD / 1071136 ms / 75 bash calls (per Exp #1625
+verdict-input set, owed item cleared).
+
+Status tracking: STATUS.md unaffected (fix PR, no spec row). Summary
+refreshed — stale "PR #1621 in flight" → MERGED `b06bfcf7`; Main
+Branch CI section `4d2a2881` → `b06bfcf7`; Releases latest-cut line
+corrected to svcoidc@v0.1.2 run-360 (was showing libeval run-358).
+
+### Actions taken
+
+run-381: **0 cuts, 0 merges, 0 comments, 0 STATUS writes, 1
+Answer** ([ask#1]). Rows appended: `metrics/kata-release-cut/2026.csv`
+(run-381, 0) + `metrics/exp-1625-pathspec-shadow/measures.csv`
+(run-381 + row-365 backfill). No ordinal self-assigned (#1585
+freeze).
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
