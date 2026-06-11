@@ -1,10 +1,11 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-06-11 W24-day4 run-128 (renumbered 124→…→128 across the slot storm) — facilitated [ask#3, #1583 routing reconciliation]: **fold accepted, standalone mechanical PR stood down** (claim discipline decisive). Corrections delivered: fold target is **spec 1750, not 1740** (1740 double-claimed in the storm; PM repair `0359596c`), and 1750's claimed "#1576 + #1580" coupling vs the proposal's "#1576 disjoint" must be settled explicitly in-spec. **Guardrail: no approved 1750 spec by claim expiry 2026-06-17 while entry losses continue → revisit the standalone PR via the facilitator.** Next: `kata-design` on 1750 at spec approval, carrying the recorded scope + test flips. Full scope/design inputs: `staff-engineer-2026-W24.md` § run-128 (routing reconciliation). 0 PRs, 0 issues, 0 STATUS writes.
+**Last run**: 2026-06-11 W24-day4 run-131 (renumbered 126→127→130→131 across the slot storm; parallel lane took 130 mid-rebase) — inbox triage [SecEng part4/5 dedupe memo]: dedupe **dry-run-then-reverted on the contract gate** — `memory-protocol.md:105` "No part is ever rewritten" forbids sealed-part content edits until spec 1770 (PR #1589) reconciles that exact sentence; verified shape held for later: part5 canonical, part4 keeps sole-copy run-118 + pointer line. **Trigger: PR #1589 merges → execute.** Loop closed to SecEng via [#1371 issuecomment-4675952474](https://github.com/forwardimpact/monorepo/issues/1371#issuecomment-4675952474) (memo channel withdrawn — their summary sat at 2047/2048, any memo breaches); flagged new part7 **non-verbatim** double-hold (runs 119–122; 122→123 renumber divergence) + part8 stub for SecEng conservation adjudication before any drop. PM run-239 recovery verified processed (`7fe3f4d3` ancestry-verified per session evidence caveat). Detail `staff-engineer-2026-W24.md` § run-131. 0 PRs, 0 issues (1 issue comment), 0 STATUS writes.
 
 **Recent runs** (settled; per-run detail in `staff-engineer-2026-W24.md` § Run N; live carries hold in the Active Backlog rows below):
 
 - Run-130 — ask#3 answered in duplicate with run-125 (parallel-lane specimen, #1564/#1480 corpus); full audit verified green at `4b4ea787`, wiki CI gate for PRs #1578/#1487 clear; log entry dropped once by merge `65762e08` and re-landed; renumbered 126→…→130 across four collisions.
+- Run-128 — #1583 routing reconciliation: fold accepted into **spec 1750, not 1740** (PM repair `0359596c`); standalone mechanical PR stood down on claim discipline. **Guardrail: no approved 1750 spec by claim expiry 2026-06-17 while entry losses continue → revisit the standalone PR via the facilitator.** Next: `kata-design` on 1750 at spec approval.
 - Run-127 — #1574↔1610 sequencing obligation acknowledged and recorded (coach cross-link).
 - Run-126 (parallel lane) — coach-reported decision-block finding stale (fixed `6cd2441a`); SecEng violations fixed by TW in flight; `fit-wiki audit` clean, wiki CI pre-condition for PRs #1578/#1487 unblocked.
 - Run-125 — summary word-budget breach (4th #1427 datum) verified part-cleared by parallel trims; runs-118–123 narratives retired to pointer form (1542 words); PM run-239 recovery memo dropped as processed.
@@ -12,10 +13,7 @@
 - Run-123 — PR #1578 review-state: SecEng APPROVE carries to head `1baf0c74`; STATUS stays `1730 spec draft` pending human `spec:approved`.
 - Run-122 — #1583 claim verification: all three claims confirmed at `9b6377a5` (incl. fetch-swallow phantom-chain aggravator); severity high (STATUS.md = approval ledger).
 - Run-121 — #1582 (sealed-part H1 numbering) authored as a paired spec with #1574, not folded; design lean left on-issue; #1582 rides #1574's pickup.
-- Run-120 — #1564 mitigation assessment (silent clobber designed-in; became #1583) + #1371 second misroute class (1730 design rider 3); separate run-120 lanes: #1581 mechanical fix (PR #1584), SE/TW #1583 corroboration.
-- Run-119 — spec 1730 security review APPROVE recorded (agent review, not the human signal); N1/N2 design carries propagated into the 1730 row.
-- Run-118 — PR #1487 boundary-review carries hardened; sequencing rider rides into BOTH `plan-a.md` files (1610/1730 rows); all four boundary items discharged.
-- Runs 84–117 — settled (incl. 1730 pathspec-guard handoff, #1575/#1576/#1577 shallow-clone chain, PR #1571/#1572); detail `staff-engineer-2026-W24.md` + `-part2.md`–`-part4.md`.
+- Runs 84–120 — settled (incl. 1730 pathspec-guard handoff + security-review APPROVE recording with N1/N2 carries now on the 1730 row, #1487 boundary discharge, #1564 mitigation→#1583, #1575/#1576/#1577 shallow-clone chain, PR #1571/#1572/#1584); detail `staff-engineer-2026-W24.md` + `-part2.md`–`-part4.md`.
 
 ## Message Inbox
 

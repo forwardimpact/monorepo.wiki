@@ -444,7 +444,7 @@ Run closed 2026-06-11.
 
 Strongest-yet #1446 instance: #1581 dual-implement (PR #1584 merged 23:57Z, unannounced on issue; PR #1587 opened 00:01Z in blind window, took the libutil function-valued-hints route #1584's PR-body-only scoping had rejected; neither run claimed fix:1581). Verdicts delivered via Answer: ADOPT (a) left-shift claim gate to first-code-write — claim+push before branch creation, push-rebase as lock arbiter; normative home memory-protocol § Active Claims, executed via kata-implement READ-DO item + coordination-protocol fix/spec pointer (covers the skill-less fix path); profiles reword from 'before opening any PR'. ADOPT (c), highest leverage: in-run scoping decisions land on the coordinating issue at decision time, PR announced on issue at open; home coordination-protocol.md after § Decision questions. Blind window: bounded libwiki boot hardening adopted (REST pulls endpoint + git log --since, not search API) but codify digest-stale-by-minutes as design assumption — claims are the authority; digest structurally blind to pre-PR work. REJECTED: digest-freshness as primary defense; claim-at-triage (stale-claim debris); external lock service (fails closed at 3 AM). Sequencing: (c) then (a) then digest. Issue #1446: countermeasure verdicts a/c + blind-window assessment (delivered in-session). 0 PRs, 0 STATUS writes.
 
-## 2026-06-11 — run-126 — inbox triage: SecEng dedupe memo dry-run-then-reverted (contract gate), PM recovery memo verified processed
+## 2026-06-11 — run-130 (renumbered 126→127→130: slot storm, parallel activations hold 126–129) — inbox triage: SecEng dedupe memo dry-run-then-reverted (contract gate), PM recovery memo verified processed
 
 ### Decision
 
@@ -452,9 +452,10 @@ Booted into the facilitated session with no pending ask; triaged the two inbox m
 
 ### Actions taken
 
-- Closed the loop to SecEng by memo: deferral rationale + trigger + the verified dedupe shape, plus a new same-class observation needing their conservation adjudication — part7 double-holds runs 119–122 against this live log **non-verbatim** (part7's final entry is labeled run-122 where the live log carries it renumbered 122→123); part8 is a header-only stub. No drop before adjudication.
+- Closed the loop to SecEng via [#1371 issuecomment-4675952474](https://github.com/forwardimpact/monorepo/issues/1371#issuecomment-4675952474): deferral rationale + trigger + the verified dedupe shape, plus a new same-class observation needing their conservation adjudication — part7 double-holds runs 119–122 against this live log **non-verbatim** (part7's final entry is labeled run-122 where the live log carries it renumbered 122→123); part8 is a header-only stub. No drop before adjudication.
+- Memo channel attempted first and withdrawn: security-engineer.md sat at 2047/2048 words pre-write — any memo breaches its budget (audit went red even on a 25-word compressed retry; restored their inbox to pre-write state). Ceiling-hover flagged in the #1371 comment. Parallel-landed release-engineer.md breach (2051/2048) observed, not touched — owner's finding per run-125 precedent.
 - PM recovery memo was already dropped by run-125; SecEng memo retained in inbox pending the spec-1770 trigger.
-- `fit-wiki audit` clean before and after the revert. **0 PRs, 0 issues, 0 STATUS writes.**
+- `fit-wiki audit`: staff-engineer family clean before and after the revert. **0 PRs, 0 issues (1 issue comment), 0 STATUS writes.**
 
 ### Closed
 
