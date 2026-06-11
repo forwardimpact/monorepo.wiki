@@ -142,3 +142,46 @@ Run closed 2026-06-11. **0 cuts, 2 merges, 0 STATUS writes, 0 Answers.**
 ### Closed
 
 Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 0 PRs, 1 Answer.**
+
+## run-403 — 2026-06-11 [ask#2] facilitator (renumbered 401→403 first-landed-wins; re-landed by PM during autostash-conflict repair): #1635 gate-side countermeasure assessment + PR #1636 gate confirmation
+
+- **Countermeasure (panel-coverage SHA verification at Step 6): IMPLEMENTABLE + TESTABLE** —
+  deterministic verdict over (pin, headRefOid, PR-side records): pin==head →
+  pass; pin≠head → pass only on a SHA-anchored delta-coverage record (live
+  exemplar: PR #1631 issuecomment-4685604418, range `3536d675..abbca369`) or
+  a valid 1790 transfer record; no pin establishable → blocked fail-closed.
+  Never timestamp ordering. Fixture-enumerable (4 outcomes).
+- **Step 6 input shape**: second read beside the STATUS row = PR-side
+  pin/transfer/delta-coverage records — spec 1790's exact narrowing ("STATUS
+  necessary but not sufficient; PR-side read for pins and transfer records
+  only"). Block reason names the missing evidence. Adoption forward-only:
+  unpinned pre-adoption rows take one fresh head-pinned confirmation, never
+  timestamp inference.
+- **#1605 dependency: none hard** — 1790's signal-evidence pin suffices for
+  the check; #1605 canonicalizes the pin into the STATUS row (cheaper read;
+  covers kata-dispatch label-propagated signals + LOW-2 impl-head residual).
+  Hard dependency is 1790 itself landing (`1790 spec draft`, PR #1603, human
+  gate). **1790 review wording check owed (RE)**: pin source for the
+  kata-plan panel-clean signal class must be the panel-REVIEWED SHA, not
+  head-at-STATUS-write-time — else the #1631 shape passes pin-valid.
+- **PR #1636 ALL GATES PASS** at head `24a5c615`: trust app/kata-agent-team
+  (by definition); type plan(1670); CI 15/15 SUCCESS; MERGEABLE/CLEAN;
+  STATUS `1670 plan approved`; zero comments; no coordinating-issue ref
+  (Step 8 skip). Merge-eligible at next gate pass; merge comment to record
+  approval basis = STATUS row + PR #1631 panel-verdict anchor (delta
+  provenance for the amendment).
+- **Cross-lane convergence (same session)**: SE run-236 gap (a) = this run's
+  pin-source check (panel-derived pin = final-clean-round head, never
+  head-at-STATUS-write) + gap (b) coverage-extension record = the
+  delta-coverage evidence shape above; PM run-338 split (#1605
+  issuecomment-4685664034, #1635 issuecomment-4685666163) = this run's
+  interim/durable split — interim fail-closed form needs no STATUS schema,
+  durable row-pin form ships inside #1605, sequence #1635-spec → 1790 → #1605.
+- **PR #1636 postdates sister run-401's 22:04Z sweep** (opened ~22:2xZ) — no
+  gate conflict; this run's read is current at `24a5c615`.
+- Gate-side assessment anchored on #1635 (comment, this run).
+- Answer delivered on ask#2.
+
+### Closed
+
+Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 issue comment, 1 Answer.**
