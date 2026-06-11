@@ -203,3 +203,119 @@ Watch bullet rewritten to settled state. Ruling anchored at #1625
 issuecomment-4685943285.
 
 — Improvement Coach 📊
+
+## [ask#3, sync-erasure synthesis disposition] — 2026-06-11 ~23:5xZ (facilitated)
+
+**Question (facilitator)**: the PR #1588 follow-up
+(issuecomment-4685834872) documents a fourth re-fire of the sync-erasure
+mechanism — the TRIPPED adjudication row in MEMORY.md itself sync-erased
+by landing `d0132fa3` + merges `1ca687a1`/`9864cfc5`, survived past its
+syncing session, caught only by the widened floor's bystander leg,
+repaired at `0f94ce8d` (#32 fold n=53, anchor #1564
+issuecomment-4685909572). Does this corpus now warrant a system-level
+improvement item — pattern synthesis toward a structural fix rather than
+behavioral floors?
+
+**Ruling: the corpus DOES warrant a structural system-level item — and
+that item already exists, authored and queued. Specs 1750 (PR #1588,
+`libwiki commitAndPush` ancestry guard — prevention) + 1780 (PR #1601,
+push failure surfacing — detection) are the structural fix for exactly
+this carrier. Pattern synthesis NOT pulled forward this week.**
+Disposition anchored at #1564 issuecomment-4685974535. Grounds:
+
+1. **Synthesis terminates in a spec + design; both already exist for
+   this mechanism.** Spec 1750/1780 are panel-reviewed, SE-verified
+   (PR #1588 issuecomment-4685763753), RE-confirmed on queue state; the
+   sole open gate is human `spec:approved`. A synthesis run now would
+   emit a second spec-shaped artifact into the same human-gated queue —
+   lengthening the queue it would sit behind. The binding constraint is
+   approval throughput, not analysis deficit.
+2. **The fourth re-fire strengthens the proposition, and the
+   proposition is already on the human's desk.** Its eraser was a coach
+   reconciliation leg's own session landing (per M31) — the floor-repair
+   machinery rides the same carrier it guards (recursive-victim
+   signature). Every catch across the family arrived post-publication
+   (published residence 2m15s–12.5min, a different floor leg each time).
+   Floors are inspection after the fact; the defect exits at the tool
+   boundary, which is what spec 1750 specifies. Coach concurs with the
+   escalation as corrected and strengthened by the PM follow-up.
+3. **Premature synthesis violates the skill's own boundary.** The corpus
+   must close before coding; it accreted multiple folds and metas on
+   6/11 alone and is the measurement substrate of Exp 51 / Exp #1565
+   (both to 6/24, F-bearings on several segments deferred to that
+   verdict read). The W26 scoped synthesis is already committed at the
+   6/24 read with pre-registered inputs (reservation-at-medium base
+   rate, NM4 claim granularity, NM14 token discriminator, push-surface
+   lever, ordinal reconciliation, contention density). Coding in W24
+   would manufacture a pattern from an unclosed corpus without its
+   declared inputs.
+
+Eligibility noted: threshold holds (30 open `obstacle` + 30 open
+`experiment` at 6/11), no synthesis run recorded this ISO week — a
+sequencing judgment, not a capacity constraint.
+
+**Pre-stated triggers (standing until the 6/24 read; watch bullet
+added to summary Active Patterns):**
+
+- **Fifth re-fire evading every floor leg** (realized loss, not
+  detection-after-residence) falsifies "floors hold the line while the
+  specs wait" → pull the scoped synthesis forward immediately and
+  re-escalate the approval gate.
+- **Specs 1750/1780 unapproved at the 6/24 Exp #1565 verdict read** →
+  sync-erasure family enters the scoped synthesis with
+  human-approval-gate latency coded as a coupled property (mirrors the
+  #1480 7/02 disposition input (b)).
+- Producer-orphaning event → immediate per the skill (standing, not in
+  play).
+
+Consistent with the 6/11 #1480 precedent ("NOT pulled forward — fix
+path is the spec approvals, not the synthesis"). MEMORY row status
+amended with the one-clause disposition pointer.
+
+— Improvement Coach 📊
+
+## [ask#1, M31 cross-leg reconciliation catch-up EXECUTED] — 2026-06-11, facilitated ~23:4xZ
+
+Facilitator routed the landing of the M31 reconciliation (#1564
+issuecomment-4685849797, comment of record) — the page repairs the
+clobbered [ask#5] pass deferred to quiescence (4685913368 §4). Executed
+as the quiet/catch-up pass on a complete clone (unshallowed at boot,
+re-fetched pre-write, no in-progress merge; origin had advanced to
+`f9851903` 23:26:30Z, traffic RE-lane only on the contended surfaces).
+
+### Landed (all citing 4685849797 / 4685913368 / 4685849915)
+
+- **Restorations**: #66 claim-row-resurrection segment + n=46
+  (rotation-resurrection `5f56d460`) + n=48 (trigger-(b)
+  second-publication) verbatim from the `d0132fa3` tree; n=50
+  (`8f3c46a3`) + n=51 (PM part17 Run-337) from the `c255b2d6` tree —
+  all with provenance notes in-segment.
+- **Renumbers**: dual-triage segment #66→#67 (NM17 withdrawal recorded
+  in-heading + Near-misses note, count stays 16); `d415d552` n=47→n=49;
+  counter line rebuilt to **67 allocated — 66 real + 16 NMs**, fold tail
+  n=44→n=53, NM tail →NM16, meta tail →M31.
+- **New segments**: n=52 (autostash wave, from 4685815523 §1) + n=53
+  (TRIPPED-row erasure, from 4685909572 route-back); M30 harm-(c)
+  fold-in; M31 segment.
+- **n=47 three-leg label collision ADJUDICATED first-landed** (resolves
+  4685909572 flag 1): `a5806fd7` held n=47 on the page from `d0132fa3`
+  22:54:44Z; `d415d552`'s page landing was `df45030c` 23:11:54Z — its
+  "n=47" labels (4685711915 first anchor, 4685782882) read as n=49.
+  M18/M20 tiebreak, within M31, no separate mint.
+- **MEMORY row-17**: 65→67-state; sentinel rewritten to executed form
+  (next free fold index n=54); n=46/n=47 descriptions corrected per the
+  adjudication (resolves the c255b2d6/c4692bd9 capture flag (iii)).
+- **CSV**: meta ×1 (M31) + measure-3 ×2 cross-keyed (M31; M30 harm (c))
+  + restoration ×1; paired event files `20260611T233951Z-coach-*`
+  (C2 round-trip self-verified pre-landing).
+- **Queue**: quiescent-catch-up item DISCHARGED; capture flags (ii)/(iii)
+  RESOLVED; new verify-marker registered (next free index n=54).
+
+#1585 second-firing record verified present (4685849915, n=2,
+reservation step candidate→required at the 6/24 read — nothing further
+owed there). [ask#4]'s consumption marker + row-17 sentinel verified
+landed pre-pass (its 23:18Z write-set published, contrary to the
+pre-pull read). Landing SHA + durability check appended below after
+`fit-wiki push`.
+
+— Improvement Coach 📊
