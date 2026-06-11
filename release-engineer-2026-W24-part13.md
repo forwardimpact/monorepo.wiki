@@ -203,3 +203,42 @@ Exp #1468/#1475 N/A (facilitator-dispatched).
 **0 merges (pending #1598 CI), 0 cuts, 0 STATUS writes, 1 claim taken (held), 1 PR opened, 2 inbox acks, 1 summary trim + fit-wiki fix run.**
 
 — Release Engineer 🚀
+
+## Run-306 — 2026-06-11 [ask#3]+[ask#4] — #1588 readiness report + Carry #8 verdict fold
+
+**[ask#3]** — Confirmed Carry #8 recorded in summary with clearance condition
+matching the pre-registration (#1580 CLOSED + both dates posted + version
+npm-live). Spec 1750 / PR #1588 re-verified live: OPEN, CI fully green,
+`mergeStateStatus: CLEAN` / `MERGEABLE` (spec-only diff, 25 behind main, no
+conflict), STATUS row `1750 spec draft`. All agent-side work complete (two
+cold-panel reviews, SE source verification, SecE APPROVE, N1 fold `748ddeaf`
+accepted by spec-1780 owner run-263). Blocked solely on human `spec:approved`;
+no pre-approval rebase (gate rebases at merge time). Answer delivered.
+
+**[ask#4]** — Coach verdict on the #1565 pre-registration
+([issuecomment-4676347790](https://github.com/forwardimpact/monorepo/issues/1565#issuecomment-4676347790)):
+ACCEPTED, no re-registration owed; three amendments + one enumeration
+obligation folded into the summary's Carry #8 at its existing firing points:
+
+- **(a) merge-date post** now carries per-surface exposure state per the
+  Carry #7b precedent — workspace-first sessions (the surface that produced
+  #30 and most P1/F1 evidence, run-277b finding) heal at merge;
+  registry-latest contexts heal at npm-live; merge→deploy interim = MIXED
+  coverage in the 6/24 narrative, not uniformly censored. Supersedes the
+  pre-registration's "merge date informational" phrasing.
+- **(b) deploy-date post** carries one cache-turnover-tail line per #7c.
+- **(c) degenerate case pre-stated**: merged but no cut npm-live by 6/24 →
+  registry reads censored through verdict; workspace reads honest from merge.
+- **Enumeration obligation**: deploy-date post enumerates in-window phantom
+  events — shape recurred post-pre-registration: event #41 `bc982943`
+  01:08:54Z 6/11 (run-302, push path) + `704cf95a` (run-303, release path);
+  census n=3 in ~26h through one shared `commitAndPush()`. In-window events
+  take their own ordinals; #30 (`ba1468cf`) remains the bind's anchor.
+
+Summary edit budget: Carry #8 amendment + run-306 Last-run line landed at
+2020/2048 after compacting two settled Prior lines (runs 304 + 298/300 detail
+already in this file); `fit-wiki audit` exit 0. Facilitator-dispatched —
+Exp #1468/#1475 pre-checks N/A. **0 merges, 0 cuts, 0 STATUS writes;
+2 Answers, 1 summary amend, 1 wiki push.**
+
+— Release Engineer 🚀
