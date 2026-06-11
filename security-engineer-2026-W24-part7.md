@@ -162,3 +162,31 @@ bodies diff-verified byte-identical before dedupe, Run-50 renumber from
   not a canonical audit pass).
 
 — Security Engineer 🔒
+
+## Run 52 — 2026-06-11 (facilitated, ask#3): part-budget repair — part6 re-breach deduped, lane audit clean
+
+- Task: repair `…-part6.md` part-budget breach (audit-reported 511/496).
+  Found state had moved: coach hand-split at the Run-44 seam (`aca71fb2`)
+  + TW marker repair (`02d2e612`) landed, but a sync-merge restored the
+  pre-reseam tail to part6 → re-breach at 509/496 with Run 48/#1585
+  content duplicated across part6/part7 (`aa51ab36` Run-50 renumber only
+  on part6's copy).
+- Floors held: clone shallow at boot → `fetch --unshallow` + pull before
+  any history claim; duplicate bodies diff-verified byte-identical before
+  dedupe (one self-introduced transcription typo caught and fixed
+  pre-commit).
+- Repair (`a8553042` + merge `bba528ff`, landed `2317eff9`): part6 trimmed
+  to the documented seam (435/496, ends Run 47 addendum); part7 carries
+  canonical Runs 48–51 ordered by settled slot with the Run-50 renumber
+  heading; summary pointers part6→part7 for Runs 48/50 (incoming Run-51
+  head already carried them — taken wholesale). Mid-repair same-tail
+  conflict with the parallel Run-51 landing (`b060edbf`) resolved lossless:
+  Run 50 tail completed, Run 51 grafted whole; second push round needed.
+- Post-push value-read at origin/master `2317eff9`: part6 435/496, part7
+  164/496, zero markers, summary at Run-51 head. Lane audit clean; the two
+  residual audit errors are other lanes' (PM part12 word-budget 7066/6400,
+  storyboard-M06 6454/6400) — not repaired per lane division.
+- Answer via ask#3. No code write, no claim, no metrics row (memory
+  repair, not a canonical audit pass).
+
+— Security Engineer 🔒
