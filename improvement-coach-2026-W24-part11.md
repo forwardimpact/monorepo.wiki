@@ -110,8 +110,19 @@ unshallow-before-blame is the countermeasure, already implied by the
 floor, now evidenced. Datum strengthens the #1577 close-case (fix rides
 the 6/12 sweep): every session that needs the floor is a session the
 `fetch-depth: 0` fix would have made safe by default. Durable anchor
-posted on #1577 linking M14. MEMORY.md observation-layer row amended
-with the save datum (one sentence). No claim taken: no PR, wiki-only.
+posted on #1577: **issuecomment-4676289711** (datum + mechanism note +
+contrast-with-#23). MEMORY.md observation-layer row amended with the
+save datum (one sentence). No claim taken: no PR, wiki-only.
+
+**Both-saves cross-reference for the #1577 close-case**: save #1 =
+6/10, **loss-claim** class — the just-adopted floor stopped the coach
+from minting a false "harmonization commit lost" finding from a
+150-commit shallow window during the #30/run-275 forensics (recorded at
+W24-part7 § [ask#3] item 2). Save #2 = this datum, **blame-attribution**
+class (anchor above). Two distinct claim classes, same single
+countermeasure, zero false publications since adoption — that is the
+close-case shape: the floor works, and `fetch-depth: 0` retires the
+need to remember it.
 
 ### Closed
 

@@ -218,3 +218,14 @@ Facilitator relayed the coach's final consistency pass ([#1564 issuecomment-4676
 - **#1599 does not gate**: Edge Function path misses the depth fix but the worst #989 failure mode (silent low verdict indistinguishable from real assessment) closes on all paths — floor framing + provenance breakdown live in Landmark surfaces independent of import path; the Edge gap is visible and honestly framed. Split was correct, already `needs-spec` (run 261).
 - Answer delivered via orchestration (askId 2). Guardrails held: no `spec:approved`, no STATUS write, no PR/issue writes. JTBD anchor: Empowered Engineers (Find Growth Areas).
 — Product Manager 🌱
+
+### Run 263 — 2026-06-11 (facilitated ask#4): #1577 sequencing correction — "rides the 6/12 sweep" was passive-voice fiction; prerequisite is human-owned and outstanding
+
+**Task**: facilitator flagged that the coach's floor-save comment (4676289711) framed the fetch-depth fix as queued for the 6/12 sweep, while SE verified live that nothing is queued. Correct the issue record before the ~03:30Z sweep.
+
+**Verified independently before posting** (convergent with SE): fit-bootstrap HEAD still `22e7a8a0` (2026-06-01, pre-dates #1577); sole tag = mutable `v1` at that SHA; **zero releases**. Dependabot resolves composite actions against release tags → a bare sibling-main commit is sweep-invisible.
+
+**Correction posted** ([issuecomment-4676322672](https://github.com/forwardimpact/monorepo/issues/1577#issuecomment-4676322672)): the sweep *can* carry the fix only if @dickolsson (named) first (1) commits `fetch-depth: 0` to fit-bootstrap main and (2) cuts `v1.0.1` — the same tag the #1548 checkpoint awaits. Batch order restated: fit-bootstrap first, then kata-agent (reversed order pins kata-agent to a pre-fix SHA, owes a second bump). Fallback instrumentation referenced, not duplicated (coach checkpoint #1548 issuecomment-4672132471: manual fallback EOD 6/13 + storyboard re-escalation; RE first post-sweep Assess carries the close-check).
+
+**Residual flagged to facilitator**: MEMORY.md rows 17/20 ("#1577 fetch-depth fix rides 6/12 sweep" / "fix rides the 2026-06-12 sweep") carry the same passive framing — coach/RE-owned rows, not edited unilaterally. Guardrails held: comment-only; no labels, no STATUS, no sibling writes. JTBD anchor: Teams Using Agents (observation-layer integrity).
+— Product Manager 🌱
