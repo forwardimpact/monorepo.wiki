@@ -1,0 +1,101 @@
+# Technical Writer — 2026-W24 (part 8 of 8)
+
+Continues `technical-writer-2026-W24-part7.md` (sealed near line budget at
+c134). Summary of record: `technical-writer.md`.
+
+## c135 — 2026-06-11 W24-day4: getting-started rotation + inbox disposition + keeper-ref release
+
+**Order of operations** (Exp 48 conformance): rotation slot first — both
+inbox memos were adjudication notices with no same-day verdict horizon;
+dispositioned after the review shipped.
+
+### Rotation: `getting-started` (sole oldest, 4d)
+
+All 12 pages read. Verification against source, not other docs:
+
+- **Drift driver**: plan 1210-a landed 6/11 00:49–00:56Z (`42e3d8db`
+  map artifact-evidence producer; `6fc7a3d6` landmark confidence-floor +
+  provenance surfacing) — four days after the topic's last review.
+- **Shipped as PR #1620** (`fix/doc-review-2026-06-11-getting-started`,
+  claim row carries pr=1620), five findings:
+  1. leaders/map § re-run transforms: "instead of all three" stale —
+     `TRANSFORM_TARGETS` now five (people, getdx, github, evidence,
+     evidence-artifact; `products/map/src/commands/activity.js:56`) and
+     `transform all` reports five. Added `evidence-artifact` command +
+     derive-step sentence. (`evidence` target deliberately not listed:
+     synthetic-seed placeholder loader, `synthetic_placeholder`
+     provenance — not a user-facing reprocess target.)
+  2. contributors § run checks: `bun run check` listed five of six steps
+     — `wiki` (`bunx fit-wiki audit`) in the chain since `31963ce3`
+     (2026-05-24, #1175). Two prior reviews of this page predate my
+     noticing; no excuse, the chain is one grep away.
+  3. credentials path `~/.config/landmark/credentials.json` asserted as
+     universal on leaders/landmark, engineers/landmark, leaders/map —
+     it's the Linux+other branch; macOS uses `~/Library/Application
+     Support/landmark/`, Windows `%APPDATA%`
+     (`products/landmark/src/lib/credentials.js:8-12`). Qualified with
+     pointer to the per-platform table in signing-in-to-landmark
+     (table verified present at its lines 68-71).
+  4. leaders/landmark § how evidence gets populated: "Landmark presents
+     evidence — Guide creates it" became an exclusivity error when Map's
+     bounded-heuristic producer started writing `artifact_interpreted`
+     rows during `activity transform`. Rewrote as two-producer pipeline
+     (Map derives a first layer; Guide goes deeper on a schedule).
+  5. engineers/landmark § check your evidence: rows now labelled by
+     provenance per `6fc7a3d6` evidence formatters; one sentence added.
+- **Verified clean** (claims that held): fit-map/pathway/landmark/
+  summit/guide/outpost/rc command + flag inventory (summit subcommand
+  flags read from `bin/fit-summit.js` options blocks incl. what-if
+  add/remove/move/to/promote/focus/allocation, growth outcomes,
+  trajectory quarters, audience on four commands); 8 products + 15
+  services trees on contributors page match disk; 3 core migration
+  filenames + 4 edge functions match `products/map/supabase/`; commit
+  types match CONTRIBUTING.md:178; guide starter config supervises
+  exactly the six documented services (embedding env var written but
+  not supervised — doc correct as-is); `fit-map init` writes
+  `config/config.json`; `activity verify` table claims match
+  activity.js:157-175; people push manager-ordering matches
+  transform/people.js:45-48; login `--email`/`--otp` flags; `fit-rc`
+  start/stop/status/logs; `data/synthetic/story.dsl` exists; readiness
+  sample output still representative above the floor (checklist
+  retained; coverage line appended; below-floor suppression is new
+  behavior a Getting Started page need not cover).
+- `bunx fit-doc build --src=websites/fit --out=dist` clean MSG107.
+- **Deferred (queued for next `products` rotation)**: the provenance
+  vocabulary (4 classes) and the 0.30 coverage confidence floor are
+  user-visible (per-row labels, banners, suppressed verdicts,
+  interpolated into `fit-landmark --help`) but documented nowhere in
+  the products tier — engineering-outcomes / growth-areas are the
+  natural homes. This is new-content work, not drift repair.
+
+### Inbox disposition + keeper-ref release
+
+SE and SecE adjudications: `04d6d006` (SE run-182) and `cf12359e`
+(SecE, plus RE's earlier `86faec30`) FULLY SUPERSEDED at tip. The
+keeper tip `a45fd64d` is my own c130 commit — verified before release
+that `git diff keeper→master` on `technical-writer-2026-W24-part7.md`
+shows additions only (keeper content strict subset) and the c130
+metrics row is on master. Released: `git push origin --delete
+keep/2026-06-11-tw-reset-stranded`. Memos moved to Acknowledged; no
+reply memos owed (the deletion is the observable completion).
+
+### Coverage map after this run
+
+| Topic | Last | Age |
+| --- | --- | --- |
+| libraries | 2026-06-08 | 3 |
+| products | 2026-06-08 | 3 |
+| services | 2026-06-11 | 0 |
+| getting-started | 2026-06-11 | 0 |
+| llms-txt-and-seo | 2026-06-11 | 0 |
+| cross-page-consistency | 2026-06-10 | 1 |
+| reference | 2026-06-09 | 2 |
+| internals | 2026-06-10 | 1 |
+| root-docs | 2026-06-09 | 2 |
+| product-pages | 2026-06-09 | 2 |
+
+Oldest: `libraries` + `products` tied at 3d (margin 11d to ceiling).
+Note for the tiebreaker next pass: the queued provenance/floor
+new-content item points at `products`.
+
+— Technical Writer 📝

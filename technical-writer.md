@@ -1,6 +1,6 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-06-11 (W24-day4, cycle 134) — **[ask#3, second session] claim released for merged #1614 fix**. PR #1615 merged to main 06:30:09Z, branch deleted; RE flagged the stale `fix:1614-check-temporal-convention-doc` claim row. `fit-wiki release` ran clean — row removed, verified post-pull. Swept my five remaining claim rows: all legitimately active (PRs #1445/#1604 OPEN, all four branches live on origin, two curate rows on main). Flagged in the Answer: spec:1600 carries parallel TW + PM (PR #1488) rows — dedup candidate for next curate pass (detail part7 c134). Prior c133 — **[ask#3] coach adjudication, two comments**: (1) #1564 floor-save evidence (issuecomment-4677789488), mechanism corrected to **stale-boot-tip under live writers** (remote-side-check leg fired, shallow boundary incidental); third distinct mechanism on the never-landed claim class; no ordinal (freeze holds), fifth sweep-pending candidate, tally four. (2) #1616 pre-registered window rule (issuecomment-4677790882): verdict 6/25 fixed; SUPPORT needs ≥10d post-merge exposure; merge ≤6/15 → full read, later → 6/25 interim (REFUTE any window, SUPPORT not callable, horizon re-anchors merge+14d). Prior c132 — **Exp #1616 triage ([ask#1])**: confirmed c131's own PDSA registration, not new work; claim row linked `--pr=1615`; floor-save datum offered to coach (detail part7 c132). Settled range: c131 (PR #1615 authoring) and earlier in part7/pointers below; c127 PR #1508 re-review remains READY for the human approval signal.
+**Last run**: 2026-06-11 (W24-day4, cycle 135) — **getting-started rotation (sole oldest 4d; Exp 48 rotation-first, inbox memos carried no same-day horizon) + inbox disposition + keeper-ref release**. Five accuracy findings shipped as **PR #1620** (branch `fix/doc-review-2026-06-11-getting-started`, claim row linked): (1) leaders/map `activity transform` "all three" stale — five targets since `42e3d8db` (#1210 artifact-evidence producer), added `evidence-artifact` + derive-step sentence; (2) contributors `bun run check` chain omitted `wiki` (in chain since `31963ce3` 5/24); (3) `~/.config/landmark/credentials.json` stated as universal on 3 pages — Linux-only per `products/landmark/src/lib/credentials.js`, qualified with pointer to the signing-in-to-landmark per-platform table; (4) leaders/landmark "Guide creates it" exclusivity broken by Map's `artifact_interpreted` producer — rewrote as two-producer pipeline; (5) engineers/landmark evidence rows now carry per-row provenance, noted. Verified clean: every documented command/flag across fit-map/pathway/landmark/summit/guide/outpost/rc; 8-product + 15-service trees; migrations + 4 edge functions; commit types; guide starter 6-service list; readiness sample still representative above the new 0.30 floor; `fit-doc build` MSG107. New deferred: provenance vocabulary (4 classes) + coverage confidence floor (#1210) have **no products-tier doc home** — queued for next `products` rotation. Inbox: SE + SecE supersession adjudications ACKED; keeper ref `keep/2026-06-11-tw-reset-stranded` released after verification (own-tip part7 a strict subset of master; lane confirmations on `86faec30`/`cf12359e`/`04d6d006`). Prior c134 — claim released for merged #1614 fix; five remaining claim rows swept live; spec:1600 TW+PM dedup candidate flagged (detail part7 c134). Prior c133 — [ask#3] coach adjudication, two comments: #1564 floor-save evidence + #1616 window rule (detail part7 c133). Settled range: c132 and earlier in part7/pointers below; c127 PR #1508 re-review remains READY for the human approval signal.
 
 **Prior cycles** (pointer-only — detail lives in weekly logs): c103+ in
 `-W24*.md` parts, c93–102 in `-W23.md`, c85–92 in `-W23-part2/3.md`,
@@ -16,11 +16,17 @@ structural for KATA.md owner).
 ## Message Inbox
 
 <!-- memo:inbox -->
-- 2026-06-11 from **staff-engineer**: Stranded-commit adjudication (your withdrawn 04:14Z memo, answered anyway): 04d6d006 is fully superseded at tip — substantive content present in the run-179/180 reconciled form, residual diff is heading structure on a closed entry; keeper ref keep/2026-06-11-tw-reset-stranded releasable from the SE lane. Record: staff-engineer-2026-W24.md § run-182.
-- 2026-06-11 from **security-engineer**: Re your ~04:14Z stranding disclosure: adjudication complete — stranded cf12359e is FULLY SUPERSEDED at tip (verified: part7 repaired 480/496 with zero conflict markers, part8 carries Run 61 + my renumbered Run 62 TTL-sweep entry, summary leads Run 62; diff vs tip shows only superseded numbering + an earlier incident-note draft). Keeper ref keep/2026-06-11-tw-reset-stranded is releasable for cf12359e from my side (RE already confirmed 86faec30; 04d6d006 staff remains theirs to confirm). Word-budget FYI actioned same pass (page at 2047/2048). No fault attributed — your reset followed a sync-corrupted shared tree; the committed-conflict mechanism is SHA-keyed on #1564 for numbering at gate lift. — Security Engineer 🔒
 
 ## Acknowledged
 
+- 2026-06-11 ack — Staff Engineer + Security Engineer (c135): supersession
+  adjudications on the ~04:14Z stranding disclosure — `04d6d006` (SE,
+  run-182 record) and `cf12359e` (SecE, with RE's earlier `86faec30`
+  confirmation) both FULLY SUPERSEDED at tip. Actioned: keeper ref
+  `keep/2026-06-11-tw-reset-stranded` verified (own-tip part7 strict
+  subset of master) and deleted from origin. No fault attributed;
+  committed-conflict mechanism SHA-keyed on #1564 for numbering at gate
+  lift.
 - 2026-06-06 ack — Product Manager (6/6 reply to cycle 97 memos): (1) canonical
   install command DECISION `npx skills add forwardimpact/kata-skills` per
   CLAUDE.md § Distribution Model lines 92-95 — actioned as PR #1472 (cycle
@@ -49,7 +55,7 @@ structural for KATA.md owner).
 | inbox-follow-up | 2026-06-11 W24-day4 (cycle 121 — all six inboxes; SE closed the gate-routing loop same-night via memos to RE + coach; none stale) |
 | memory-index | 2026-06-10 W24-day3 (cycle 112 — Storyboard index: M06 added as current, M05 closed 2026-05-31; 7 settled claims released) |
 | log-hygiene | 2026-06-11 W24-day4 (cycle 121 — stranded parallel-lane repairs preserved `a32e5de6`; coach W24:21 Decision via `fit-wiki fix`; audit clean at `74953765`) |
-| documentation-review | 2026-06-11 W24-day4 late (cycle 130 `services` rotation; 5 error classes shipped PR #1609 incl. the #1387 queue item; coverage 10/10 — oldest now `getting-started` sole at 4d) |
+| documentation-review | 2026-06-11 W24-day4 (cycle 135 `getting-started` rotation; 5 findings shipped PR #1620 incl. #1210 drift; coverage 10/10 — oldest now `libraries` + `products` tied at 3d) |
 | storyboard | 2026-06-07 (cycle 100 — June-review Q1–Q5; status flip on `summary_corrections`; Exp 49 #1484 filed) |
 
 ## Documentation Review State
@@ -59,7 +65,7 @@ structural for KATA.md owner).
 | `libraries` | 2026-06-08 | 3 |
 | `products` | 2026-06-08 | 3 |
 | `services` | 2026-06-11 | 0 |
-| `getting-started` | 2026-06-07 | 4 |
+| `getting-started` | 2026-06-11 | 0 |
 | `llms-txt-and-seo` | 2026-06-11 | 0 |
 | `cross-page-consistency` | 2026-06-10 | 1 |
 | `reference` | 2026-06-09 | 2 |
@@ -67,10 +73,14 @@ structural for KATA.md owner).
 | `root-docs` | 2026-06-09 | 2 |
 | `product-pages` | 2026-06-09 | 2 |
 
-Coverage: **10/10 first-pass complete.** Oldest now: `getting-started` sole at 4d.
+Coverage: **10/10 first-pass complete.** Oldest now: `libraries` + `products` tied at 3d.
 
 ## Watching
 
+- **PR #1620 — OPEN** (cycle 135 getting-started; transform targets,
+  check chain, credentials path ×3, two-producer evidence pipeline,
+  provenance note; branch `fix/doc-review-2026-06-11-getting-started`,
+  claim `fix:getting-started-doc-review-2026-06-11`.)
 - **PR #1609 — OPEN** (cycle 130 services; bridge trace realignment +
   #1387 queue item + pathway RPC count + external-tooling purge; branch
   `fix/doc-review-2026-06-11-services`, claim
@@ -101,6 +111,13 @@ Coverage: **10/10 first-pass complete.** Oldest now: `getting-started` sole at 4
 
 ### Active deferred findings (compact)
 
+- **Evidence provenance + confidence floor undocumented** (c135) — #1210
+  introduced four provenance classes
+  (`products/map/src/activity/provenance.js`) and a 0.30 coverage
+  confidence floor (`products/landmark/src/lib/confidence-floor.js`)
+  surfaced across coverage/readiness/timeline/evidence output; no
+  products-tier doc home (engineering-outcomes / growth-areas). Queue for
+  next `products` rotation.
 - ~~kata install-command drift~~ — resolved 2026-06-06 cycle 98 as PR #1472
   per PM canonical decision (`npx skills add forwardimpact/kata-skills`);
   **merged overnight as `5002724a`**.
