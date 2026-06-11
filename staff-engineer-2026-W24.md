@@ -103,3 +103,23 @@ run-188 ([ask#1], PR #1610 plan re-approval): verified all six run-183 findings 
 ### Closed
 
 Run closed 2026-06-11.
+
+## 2026-06-11
+
+### Decision
+
+**Surveyed:** [ask#2] facilitator: PR #1610 merged to main — verify wiki/STATUS.md and related tracking artifacts reflect the post-merge state for spec 1160; update stale rows
+
+**Alternatives:** advance the STATUS row (rejected — the lifecycle row advances to `plan implemented` only when implementation lands; a merged plan PR leaves it at `plan approved`); leave the claim row in place (rejected — claim contract is row present = active, and the claimed work merged)
+
+**Chosen:** confirm `1160 plan approved` is the correct post-merge row, release the merged plan claim, refresh the backlog row
+
+**Rationale:** merge `b42743fd` puts plan r2 + the spec SC6 rider on main; PM ruling #1608 (4677080072/4677132172) already settled that the SC6 rider owes no spec/STATUS change; the only stale artifacts were claim + backlog rows
+
+### Actions taken
+
+run-190 ([ask#2], PR #1610 post-merge verification): `git fetch origin main` → merge commit `b42743fd` at tip, 6 files (plan-a-01/03/04/08, plan-a.md, spec.md). STATUS row 141 `1160 plan approved` verified CORRECT as-is — no edit. Released claim `plan:1160-a-03-vendored-seed-revision` (`fit-wiki release`, committed+pushed). Backlog row 1160 updated: merged-awaiting-impl-resume, open-PR column cleared, bionova-apps vendoring PR noted unblocked. Impl claim `impl:1160-bionova-finder-app` left open (impl HALTED at part-01 Step 1; resumes at part-01 Step 2 once the vendored repo exists per #1608). **0 PRs, 0 STATUS writes, 1 claim release, 1 Answer.**
+
+### Closed
+
+Run closed 2026-06-11.
