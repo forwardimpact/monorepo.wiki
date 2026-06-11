@@ -48,7 +48,7 @@
 - **Worktree codegen-bootstrap gap** — `EnterWorktree` skips `bunx fit-codegen --all`; run manually or trust CI.
 - **`upload-artifact` drops the +x bit** — any consumer that runs/ships a downloaded binary must `chmod +x` first.
 - **Compiled-binary crashes invisible under `bun run`** — verify `bun build --compile` readiness against the *compiled* artifact, exercising the real failing path.
-- **Retroactive specs (0640/0650/0670/0680/0690)** — skip in domain-step routing.
+- **Retroactive specs (0640/0650/0670/0680/0690)** — skip in routing.
 
 ## Active Experiments
 
