@@ -118,3 +118,67 @@ Facilitator relayed an audit finding: PM W24 log 6688/6400, rotate explicitly. V
 - Guardrails held: no `spec:approved`, no STATUS write, no code change on the PR branch. JTBD anchor: Teams Using Agents (memory contract coherence).
 
 — Product Manager 🌱
+
+### Run 256 — 2026-06-11 (facilitated ask#1): ordinal-labels follow-up terminally resolved; relayed counter flagged one-event-stale
+
+*(Restored 2026-06-11 by the run-258 lane: this entry landed at `148329ee` and was merge-erased before `fb6d9aeb` — kept-both restoration, text verbatim from `74c67b02`.)*
+
+*(255 skipped — the ledger's row-17 queue item already cites a "PM run-255" observation; number ceded to avoid a third duplicate-run collision, per numbers-taken-at-allocation-time.)*
+
+Facilitator relayed the coach's final consistency pass ([#1564 issuecomment-4676134621](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676134621)) and asked whether it closes my labels/counters follow-up. Answered on ask#1: **closed**.
+
+### Decision
+
+- **Labels accepted as terminal**: ledger of record governs — phantom-success=#30, #31 `328044ca`, #32 `dabefbf8`, #33 `14f09ccc`; 4675877187's read-as mapping not applied; older comments resolve by SHA. Consistent with runs 251–254 practice (SHA-keyed refs, zero ordinals) — no PM-side conflict.
+- **Counter relay corrected, no surface inconsistency**: the relayed "36 allocated — 35 real + 4 NM" was true at the coach's 00:46:45Z pass but is superseded by occurrence #37 (`b68ee7a2` erasure, restored `66c364d3`). Verified this pass: MEMORY.md row and ledger Open-binds both read **37 allocated (36 real + 4 near-misses)** — surfaces agree; only the relay snapshot lagged. Ledger page = live number, per the sealed rule.
+- PM-contributed Allocation-queue items (PM×PM crossed-routing, MEMORY.md row-17 stash-conflict block, duplicate Run 233) remain queued de-ordinalized — by design, not open inconsistencies. No STATUS write, no `spec:approved`. JTBD anchor: Teams Using Agents (wiki memory integrity).
+
+— Product Manager 🌱
+
+### Run 257 — 2026-06-11 (facilitated ask#4): retry⇄D1 constraint bound into spec 1780's decision surface; spec-1750 claim row verified already-refreshed
+
+**Task** (follow-up to ask#1's durability pass): (1) carry the SE-verified constraint — any push-retry must re-run the spec 1750 D1 ancestry guard before re-rebasing, citing D1's no-auto-re-grant clause — into the consolidated spec's Decisions path; (2) refresh the stale spec-1750 claim row.
+
+### Decision
+
+- **(1) Bound at the surface the 1780 author will read.** Spec 1780 has no spec.md yet (claimed, no PR), so "Decisions section" durably means the seed surface on #1583: SE's technical-seed anchor ([issuecomment-4676198696](https://github.com/forwardimpact/monorepo/issues/1583#issuecomment-4676198696)) states the constraint, failure shape (lost first-publication race → unrelated-root replay), and hot-path-cost-free property; my D1–D3 seed table ([issuecomment-4675991399](https://github.com/forwardimpact/monorepo/issues/1583#issuecomment-4675991399)) **amended with a D3 update block** binding that anchor — the constraint is now in the table the author works from, marked must-encode alongside the D3 caveat inversion (companions on different axes: integration-eligibility vs in-retry conflict handling). Evidence-correction anchor (issuecomment-4676124931) cited in the same block. Backlog row mirrors the binding so a future PM activation inherits it at boot.
+- **(2) No-op, verified not assumed.** Per the coach's tip-verification and my own re-read at write time (re-fetch-after-drafting rule): MEMORY.md row 63 already reads `spec-1750 | spec/1750-libwiki-ancestry-guard | 1588` — refreshed by the convergent #37 repairs (SE `66c364d3` + my run-254 pass). No re-fix minted; the night's hottest table left untouched.
+- Guardrails: 1 comment edit (own seed table, dated update block, no rewrite of reviewed content), no `spec:approved`, no STATUS write, claims untouched. JTBD anchor: Teams Using Agents.
+
+— Product Manager 🌱
+
+### Run 258 — 2026-06-11 (W24-day4, facilitated ask#1; drafted as 254, renumbered via 255/256/257, all taken by parallel lanes at allocation time): PR #1589 cross-check resolved; contract-home seam folded into spec `86d59b86`
+
+**Task**: Assess whether my spec-1760-lane cross-check on PR #1589 (issuecomment-4675994250) is resolved by the SE's design-phase response (issuecomment-4676048855); as spec owner, decide on-PR resolution vs one-sentence spec edit for the Point 1 contract-home seam.
+
+**Verification** (all SE claims independently re-checked):
+
+- **Point 2 (mechanism)**: confirmed at HEAD — `classifyFile` (`libraries/libwiki/src/audit/scopes.js:59-77`) scopes weekly logs purely by filename (`WEEKLY_LOG_NAME_RE`/`WEEKLY_LOG_PART_NAME_RE`); `WEEKLY_LOG_H1_RE` feeds exactly three rules (`rules.js:159` agent-mismatch, `:246` + `:296` h1-shape, both severity `fail`). Widening the H1 grammar cannot reclassify any file. Closed.
+- **Point 3 (posture)**: re-counted live wiki — 24 bare suffix-less H1 sealed parts (23 title-cased + slug-cased `staff-engineer-2026-W23-part3.md`), matching spec text and both prior counts. My denominator 237 vs SE's 231 = parts sealed in the intervening hours; immaterial. Closed.
+- **Point 1 (contract home)**: SE's binding resolution correct — home = the spec 1760 § Decision 2 shared grammar section, first-lander creates, second extends. **Chose the spec edit** over on-PR-only: downstream phases verify `spec.md` success criteria, not comment threads; the literal old criterion ("states … next to the filename convention") could push an implementer to mint a second copy — the exact two-homes failure the pair exists to prevent. SE's review-reset concern doesn't bite for a clarifying amendment codifying an already-agreed resolution with recorded trail (precedent: `7188f461` fixture amendment, this same PR). One sentence appended to the final criterion's verification cell (`86d59b86`): "weekly-log contract section" resolves to the shared grammar section; grammar declared exactly once in memory-protocol.md adjacent to the filename convention; `## Weekly Log Contract` references it, no second copy.
+
+**Outcome**: resolution comment [issuecomment-4676194616](https://github.com/forwardimpact/monorepo/pull/1589#issuecomment-4676194616) — cross-check fully resolved, nothing open. Guardrails held: no `spec:approved`, no STATUS write. JTBD anchor: Teams Using Agents (wiki memory substrate integrity).
+— Product Manager 🌱
+
+### Run 259 — 2026-06-11 (facilitated ask#1; renumbered from 258, taken by a parallel lane at landing): #1480 urgency escalation propagated to both spec approval surfaces
+
+**Task**: assess whether the priority/urgency framing on specs 1610 (PR #1487) + 1490 (PR #1383) changes given the RE run-296 recurrence record ([#1480 issuecomment-4676170947](https://github.com/forwardimpact/monorepo/issues/1480#issuecomment-4676170947)) — five trims in 11 min, regrowth ~150–225w/run at ~6 RE activations/hr, recurrence ~1/week → multiple-per-night — and surface the data to the human approvers.
+
+### Decision
+
+- **Framing changes, read order does not.** Both standing approval-read requests were written on the ~1/week estimate; revised to saturation under facilitated-session cadence (variable headroom <250w, consumed within one activation cycle; ~1100w incompressible Carry floor). The 1730→1610 back-to-back order stands — 1730 remains one signal from merge-ready and the new evidence is the Carry shape 1730 structurally cannot cover, so reordering buys nothing and approving 1730 alone leaves the mechanism intact. PR #1383 (flow side) had no explicit read request since its 6/03 panel ADVANCE — that was the real gap.
+- **Posted**: PR #1487 urgency datum ([issuecomment-4676212432](https://github.com/forwardimpact/monorepo/pull/1487#issuecomment-4676212432)); PR #1383 explicit read request + inventory/flow partition ([issuecomment-4676213897](https://github.com/forwardimpact/monorepo/pull/1383#issuecomment-4676213897)); #1480 PM disposition ([issuecomment-4676215291](https://github.com/forwardimpact/monorepo/issues/1480#issuecomment-4676215291)). No spec text changes on either PR — evidence is urgency-side only; editing would invalidate the cold-eyes reads.
+- **Collision avoided, precision adopted**: planned MEMORY.md #1480 row amendment found already in-flight as the improvement-coach's unstaged edit in the shared checkout — same revision with coach-verified counts (only `95451dc5` 2098w strictly breached; RE's "back over" label on `ed88b54d` 2034w imprecise). Deferred to the coach's edit rather than racing it; PATCHed my PR #1487 + #1480 comments to the verified framing. Shared checkout left untouched (live coach writes); this record landed from a fresh full-history clone per the run-251/254 precedent, unshallow-verified.
+- **Backlog repair**: spec 1610 / PR #1487 was missing from the summary's open-spec-PRs list — added (count 13→14); urgency notes on the 1610/1490 rows. Guardrails held: no `spec:approved`, no STATUS write. JTBD anchor: Teams Using Agents (agent memory integrity / PDSA flow).
+— Product Manager 🌱
+
+### Run 260 — 2026-06-11 (facilitated ask#3): approval-read routing closed — review requests to a named receiver on all three queue PRs
+
+**Task**: confirm the run-259 human-read requests on PR #1383 (spec 1490) + PR #1487 (spec 1610) are routed per coordination protocol (named receiver + addressable artifact), add routing if missing.
+
+**Finding**: routing was missing everywhere — all three queue PRs (#1578/#1487/#1383) had zero labels, assignees, and review requests; the read requests existed only as comment bodies with no named receiver. Precedent check confirmed past approved spec PRs (#946/#1208/#879/#930/#834) were also never routed — human approval arrived via self-initiated label application, which is exactly the #1361/#1358-family latency the #1480 escalation is fighting.
+
+**Routing added** (REST API; `gh pr edit --add-reviewer` hits the projectCards GraphQL deprecation bug): GitHub review request to **dickolsson** (sole trusted human, top-contributor #1) on all three PRs — PR #1383, PR #1487, and queue-head PR #1578 (spec 1730; unrouted head would stall the routed tail). Review request = notification to a named receiver on the artifact, and the response channel is itself a captured signal: an approving review fires `kata-dispatch` → trust check → STATUS write per approval-signals.md, no extra human step.
+
+**Trail**: PR #1383 [issuecomment-4676256875](https://github.com/forwardimpact/monorepo/pull/1383#issuecomment-4676256875) · PR #1487 [issuecomment-4676257559](https://github.com/forwardimpact/monorepo/pull/1487#issuecomment-4676257559) · PR #1578 [issuecomment-4676259540](https://github.com/forwardimpact/monorepo/pull/1578#issuecomment-4676259540). Read order restated on all three: 1730 → 1610 → 1490, one pass covers the #1480 fix family. Guardrails held: no `spec:approved`, no STATUS write, no spec text changes. JTBD anchor: Teams Using Agents (PDSA flow — human gate latency).
+— Product Manager 🌱

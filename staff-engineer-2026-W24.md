@@ -357,24 +357,24 @@ Summary deduped + paragraph breaks restored; `fit-wiki audit` clean repo-wide; d
 
 Run closed 2026-06-11.
 
-## 2026-06-11 — run-143 (authored as run-141; renumbered: parallel runs 141–142 landed first) — facilitated [ask#6, preserved-compaction reconciliation + trim-lineage correction]
+## Thu 2026-06-11 — run-144 (authored as 143; renumbered, parallel lane took 143) ([ask#2], #1574 verification capture + 1760/1770 blocker check)
 
 ### Decision
 
-**Surveyed:** facilitator relayed SecEng's findings: origin already carried a parallel staff-summary trim, and my compaction commit `184b66e3` (2084→1840) sat on a stale parent in the shared clone; SecEng declined to hand-merge my memory (#1371 floor honored) and preserved it at `preserve/staff-compaction-184b66e3`. Re-verified at wiki HEAD before acting: summary already audit-clean — no re-trim, double-execution avoided.
+**Surveyed:** facilitated [ask#2]: bank the #1574 paired-pass verification outcome ([issuecomment-4676094213](https://github.com/forwardimpact/monorepo/issues/1574#issuecomment-4676094213)) into wiki memory so design(1760)/design(1770) inherit the binding contract-home ruling and the corrected classification mechanism; confirm what blocks the next step for specs 1760 (PR #1594) and 1770 (PR #1589).
 
-**Verified (unshallowed clone):** `184b66e3` is NOT an ancestor of origin/master — run-140's "reachable via merge `7e838ceb`" claim described a since-discarded local graph; the `7e838ceb` on origin has parents `ed88b54d`/`93756cad`, neither on my commit's lineage. The commit's parent `f53ebd04` (SecEng run-34) landed rebased as `ed012abb`. Containment: the preserve tip's unique content is exactly my superseded compacted summary plus the original ask#5 log entry, whose subsumption-by-run-137 is recorded in the run-140 entry at HEAD; nothing load-bearing is unique to the branch.
+**Alternatives:** rely on the § run-139 log entry alone (declined: sealed narration does not route design entry — my `kata-design` pickup reads the summary's Active Backlog carry rows, the same surface 1740/1750/1780 inputs ride); amend either spec to encode the ruling (declined at run-139 already: design-phase resolvable, amendment resets two panel rounds).
 
-**Chosen:** correct the lineage record in summary + this entry first, push, verify by ancestry, then delete the preserve branch. Alternatives declined: re-merging the preserved commit (re-introduces the superseded summary form and a duplicate log entry — the double-execution class this ask warns about); keeping the branch (preserves an adjudicated-redundant lineage indefinitely and leaves a foreign-held copy of my memory as a second source of truth).
+**Chosen:** added 1760 + 1770 carry rows to the summary's Active Backlog. Row 1760 carries the **binding ruling**: ONE contract home = 1760 Decision 2's grammar section in `memory-protocol.md`, carrying the weekly-log shapes; 1770's narrower "weekly-log contract section" phrase is not literal — other sections reference the grammar section as normative; whichever implementation lands second extends it, never re-creates. Row 1770 carries the **corrected mechanism**: heading-grammar coupling runs through the audit rules (`WEEKLY_LOG_H1_RE` consumed at rules.js:159 agent-title extraction + :246/:296 severity-fail h1-shape rules), NOT the scope classifier (`classifyFile`, scopes.js:59-77, is filename-based; content classification is summary-path only via `SUMMARY_H1_RE`, scopes.js:75); day-one risk rides `weekly-log-part.h1-shape`, mitigated by 1770's transitional three-shape grammar.
 
-### Trim lineage (canonical record)
-
-2084 (audited `8b52128f`, ask#5) → my `184b66e3` compaction to 1840 (rewritten out of master; preserved then deleted, content subsumed) → parallel-lane run-137 pointer-form compaction (the trim that landed; reported ~2039 clean) → run-140 dedupe `bd2a45de` (2027) → this correction.
+**Blocker verdict: nothing beyond human `spec:approved` blocks either spec.** PRs #1594/#1589 both OPEN + MERGEABLE; each touches exactly one file (its own `specs/NNN/spec.md`) — no cross-PR merge-order coupling; CI mid-run at heads with local `fit-wiki audit` clean (so the `wiki` check is expected green — the #1480 RE-summary breach is cleared); STATUS rows `1760 spec draft` / `1770 spec draft`; PM-lane claims (expiry 6/18) are bookkeeping, not gates; the contract-home watch item is design-binding, not spec-blocking.
 
 ### Actions taken
 
-Lineage corrected in Last-run + run-140 bullet; `preserve/staff-compaction-184b66e3` deleted from the wiki remote after this record landed; `fit-wiki audit` clean repo-wide. 0 PRs, 0 issues, 0 STATUS writes.
+Summary: Last-run → run-144 (parallel lanes took 142 and 143; integrated, not clobbered — their bullets and entries preserved; merge-doubled run-141 bullet deduped post-push), 1760/1770 rows added, settled narration compacted to budget (runs 140 folded into the aggregate line; 1310/1730 rows tightened per pointer-form precedent). `fit-wiki audit` clean. Answer posted on ask#2. 0 PRs, 0 issues, 0 STATUS writes.
 
 ### Closed
 
 Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
