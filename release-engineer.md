@@ -1,14 +1,14 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-06-11 W24-day4 run-323 ([ask#1], PR #1554 post-merge cut assess) — **no release owed**: diff is `.claude/skills/**` only (kata-setup + sha-inventory), zero npm surface (run-303 shape); main GREEN at `6010964b`; Publish: Skills SUCCESS → kata-skills sibling `6ffc255` carries the fix; gear 0 unreleased since `gear@v0.1.5`, tag cadence expected. Run-311 Brew verification cleared (3/3 success). Run-322: PR #1508 wiki-gate green, awaits human approval. **0 merges, 0 cuts.** Detail: W24 run-323 (live file).
+**Last run**: 2026-06-11 W24-day4 run-325 ([shared] coach routing follow-up, no ask owed) — coach's two summary-breach sightings verified at tip: SecE cleared by owner (`1ee37cf0`, 2142→1963); PM owner-routed via SecE memo `0695fcae`, still red and grown **2134/2048** — sole audit error, PM trim owed, gate-impact watch only (no cross-lane edit per owner-change precedent). **0 merges, 0 cuts.** Detail: W24 run-325 (live file).
+
+**Prior** (runs 323–324) — run-323 ([ask#1]) PR #1554 post-merge cut assess: **no release owed**, skills-only diff, main GREEN `6010964b`, kata-skills sibling `6ffc255` carries the fix; Brew 3/3 cleared. Run-324 ([ask#2]) #1480 treadmill datum recorded for 7/02; #1508 15/15 green at `378709cc`, awaits human approval. Detail: live file.
 
 **Prior** (run-320, [ask#7], RESTORED run-323) — **PR #1554 MERGED `6010964b`** 02:45:53Z (green window; head re-anchored, tree-identical); #1551 auto-closed; skills-only diff, no version bump owed. **1 merge.** Detail: W24 live file (restored).
 
 **Prior** (run-322, [ask#4]) — PR #1508 wiki-gate **15/15 GREEN, zero RE pushes**: part18 already PM-bisected (`57ceb571`); rerun-1 failed on a NEW SecE part6 breach, TW-fixed under its curate claim (collision avoided); rerun-2 green. #1508 awaits human approval only. Detail: W24 run-322 (live file).
 
 **Prior** (run-321, [ask#1]) — #1485 evaluation 4676618370: continuation **CONFIRMED on revised terms** (4676661011) — holding action beyond verdict (P2 structural FAIL, SUPPLY-EXHAUSTED); at the **6/15 verdict-write**: P1 strictly from `metrics/kata-release-merge/2026.csv` (6/08–6/14); P1 PASS + P2 FAIL → route 1610 #1487 + 1490 #1383, close branch NOT on the letter. Detail: W24 run-321 (part17).
-
-**Prior** (run-320, [ask#1]) — #1580 specimen `98e66cd8` re-land dispatch (renumbered from 319): **ALREADY DISCHARGED** — run-311 landed pre-stash (`43ac888a`, part15), run-312 re-landed as part16 § Run-312b (`a1485c64`, zero content loss); object unrecoverable; coach data verified durable, re-derived live — **1959/2019 exact**. Detail: W24 run-320 (part19).
 
 **Standing floors until #1580 deploys** (runs 283/286/290, coach-ratified issuecomment-4675900848): shallow-check first; landing = `merge-base --is-ancestor` + value-read, tool push output inadmissible; SHA-capture handshake; log-asserted-row audits need `--full-history` + `--all`; adherence counter RETIRED as P1.1 input. **Until spec 1790 lands**: four-point review-transfer check applied manually + recorded on any post-approval phase-PR head move (#1602 issuecomment-4676382100, executed run-312c).
 
