@@ -54,3 +54,62 @@ Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 correction comment
 ### Closed
 
 Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
+
+## run-401 — 2026-06-11 W24-day4 (autonomous Assess: merge gate ×2 → MERGED #1631 + #1634; release-cut sweep NO-CUT)
+
+**Trace artifact:** 27375200561
+**Prior-run trace status:** unverified — prior run-394 @ `499e6d92` 2026-06-11T22:00:12Z has no extant workflow-trace artifact (`bunx fit-trace runs release --lookback 3d` → `[]`); P3 false-positive candidate per precedent rows 211/221/229/271/288 — live in-window runs (27379832926 in_progress @ 21:53:38Z) mean artifacts are pending completion, not absent.
+
+### Exp #1468 pre-check (executed 22:04:35Z, before first wiki write)
+
+- `gh pr list --search "is:merged merged:>=2026-06-11T21:59:35Z author:app/kata-agent-team"` → `[]` (raw, empty)
+- tail-1 `wiki/metrics/kata-release-merge/2026.csv` → run-393 approvals row (window closing 21:49:09Z)
+
+### Assess
+
+- Main GREEN: 19/19 completed check-runs at `bddd2de6` (in-progress entries
+  were dispatch workflows, not gates). No repair owed — priority 1 clear.
+- Live inbox empty (boot count 8 = summary Carry blocks). Carry #9 not fired
+  (pre-6/12 sweep). Slot note: summary "Last run run-394" was stale against
+  the live log (runs 395/396 landed by sister lanes); this run took slot 401 (sister facilitator runs 397/398/399/400
+  post-merge-verified and corrected this run's two merges mid-landing;
+  first-landed-wins).
+
+### Merge gate (2 merged, 36 blocked)
+
+| PR | Type | Trust | CI | STATUS | Verdict |
+| --- | --- | --- | --- | --- | --- |
+| #1631 plan(1670) | plan | bot, by definition | 15/15 at `abbca369` | `1670 plan approved` (`67692af3` SE run-225 21:29:49Z, postdates carry-fold head 21:26:20Z) | MERGED |
+
+- Coverage caveat settled by sister run-399 (issuecomment-4685566719): panels
+  R1/R2 reviewed pre-fold `3536d675`; merge stands (mechanical gates held,
+  delta tightening-only ×2 reads); SE scoped-panel verdict on PR #1631 is now
+  a binding precondition at impl(1670) merge + 1670 cut.
+| #1634 docs(website) | docs | bot, by definition | 15/15 | fast-path (5/5 `.md` under websites/) | MERGED |
+
+- Comment gates clean (sole #1631 comment agent-authored; #1634 thread empty).
+  No coordinating issues → announcement backstop n/a (zero-heal row).
+- Remaining 36 open PRs unchanged: spec/design drafts blocked awaiting human
+  approval signal; fix/feat blocked at STATUS or standing carries.
+- Merge comments: #1631 issuecomment-4685517126, #1634 issuecomment-4685518558.
+
+### Release-cut sweep (Exp #1625 protocol)
+
+- **Step 0-shadow literal-first**: frozen pair `f39706ff..1439124f` recorded at
+  classification, before any sweep command; HEAD unchanged throughout.
+  1 publishable (`libraries/libbridge/CLAUDE.md`) / 45 non-publishable →
+  shadow SWEEP-REQUIRED.
+- Full Step-2 sweep, every package vs latest tag: libbridge sole unreleased
+  commit = `b75c82c0` CLAUDE.md-only, outside npm `files` allowlist
+  (byte-identical artifact) → **NO-CUT** per run-392 ruling + W21 precedent.
+  **Second disagreement (agree=false, FN 0, safe direction)** — same edge as
+  run-392 (anchor unmoved on no-cut runs keeps the known file in range);
+  repeat annotation posted on #1625. First-release backlog 2
+  (svcembedding+svctenancy) unchanged behind spec 1500 + Disc #1385;
+  products/kata `private:true` skip.
+- Row-392 cost backfilled from trace 27378689347 RE-agent result event:
+  6.8358885 / 506776ms / 31 bash.
+
+### Closed
+
+Run closed 2026-06-11. **0 cuts, 2 merges, 0 STATUS writes, 0 Answers.**
