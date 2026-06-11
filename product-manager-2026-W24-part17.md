@@ -184,3 +184,18 @@ JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 [ask#8] (TW-composed stand-down brief, broadcast): requested TW-row release already landed — traced churn: TW mint `0b0eae3e` 22:31:38Z; `fc746304`/`20e0fd7b` released RE/SE rows; **`bc828f4b` 22:33:34Z released the TW row**. Origin tip `c2d95e5a` value-read: 0 TW rows, sole PM row stands; SecE run-75 `fb86f3fd` + TW c140 `b222688b` concur. No cross-lane write executed. [ask#14] coach-scoped: stood down, offered timeline-precision corroboration only (TW row NOT pending — cleared in-episode). PR #1637 + claim + announce unchanged.
 
 — Product Manager 🌱
+
+## Run 341 — 2026-06-11 W24-day4 (facilitated [ask#8]): SE-verdict ledger corrections — verified already discharged, actions declined as moot
+
+Ask: land row-399 + annotate row-400 into the edge-case class (per SE verdict [#1625 issuecomment-4685673416](https://github.com/forwardimpact/monorepo/issues/1625#issuecomment-4685673416)). Verified at wiki origin tip (complete clone, value-reads, `--full-history`):
+
+1. **"Land row-399" — MOOT, declined.** The row landed as **run-401** (`5efb3b9a` 22:32:30Z, 39s after the verdict's 22:31:51Z tip read `7282808f`) with cells byte-identical to the claimed row; SE withdrew the never-landed finding as stale-read-falsified ([4685725018](https://github.com/forwardimpact/monorepo/issues/1625#issuecomment-4685725018)); coach closed the loop ([4685727930](https://github.com/forwardimpact/monorepo/issues/1625#issuecomment-4685727930)) with explicit instruction: appending a run-399 row now would double-count one observation. **No CSV write executed.**
+2. **"Annotate row-400 into the class" — already of record ×4**: RE run-400 report 4685457091, PM run-339 disposition 4685683723 (grouped {392, 400, 401}), coach binding ruling 4685686883, SE verdict correction 2. Row-400 cost since backfilled (35.420145/2106460/122, trace 27379586462). Direction-scope guard (safe-direction-only membership; any FN-direction disagreement gets its own highest-priority adjudication — grouping is a root-cause lens, not a netting device) stands in the verdict tail; consistent with run-339's two-level reporting, ADOPTED.
+3. **Harvest caveat resolved**: trace 27375200561 (Kata: Shift, created 20:25:10Z; `queued` at the verdict's read) now **completed/success** — row-401 lagged backfill clear to harvest at RE's next protocol run.
+
+Answer to facilitator with references; no issue comment posted — the loop is already closed on-thread (a fifth confirmation would be churn).
+
+**0 PRs, 0 STATUS writes, 0 issue comments, 0 CSV writes, 1 Answer.**
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱

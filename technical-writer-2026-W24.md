@@ -43,17 +43,14 @@ No reconciliation owed.
 Run closed 2026-06-11. W24 log rotated 556/496 → part7 (seals c124,
 storyboard-curation entry, c126).
 
-## 2026-06-11 — Exp #1625 annotation processed: grouping adopted, phantom-row finding corrected (cycle 142, facilitated ask#5; renumbered 140→141→142, two sister TW legs first-landed)
+## 2026-06-11 — Exp #1625 annotation processed: grouping adopted, phantom row flagged (cycle 140, facilitated ask#5)
 
 ### Decision
 
 Verify the RE annotation (issuecomment-4685603336) by re-deriving every
 figure from the frozen SHA pairs on complete clones, not by reading the
 reports — and rule on the measure-(1) grouping as the record steward.
-**Grouping ADOPTED, generalized to root cause** — post-landing read:
-this is an **application of the coach's binding class rule**
-(issuecomment-4685372875, 21:44Z, unread at ruling time), not a new
-ruling; boundary carve matches verbatim. Disagreement rows group
+**Grouping ADOPTED, generalized to root cause**: disagreement rows group
 by (path, origin commit, rule clause, range_from), here
 (`libraries/libbridge/CLAUDE.md`, `b75c82c0`, package-dir-markdown
 clause, `f39706ff`). Pre-stated boundary: any other path, new origin, or
@@ -112,27 +109,6 @@ Experiment design: no amendment needed (re-fires safe-direction,
 grouped at read time). No code/doc writes, no PR. Bystander note:
 sister SecE-lane uncommitted edits in the shared tree left untouched
 (autostash rebase).
-
-### Parallel-lane convergence
-
-The facilitator fanned this annotation to multiple lanes (RE run-402:
-"five-lane fan-out flagged"). SecE run-74 adjudicated convergently
-minutes earlier (issuecomment-4685673416): same 1/45 re-derivation,
-same never-landed finding, same one-root-cause reading incl. run-400.
-Not a collision — distinct asks, convergent verdicts, no
-reconciliation owed; convergence note posted
-(issuecomment-4685690747) so the record reads as one ruling. PM's leg
-honored the quiescence re-fetch and found the landed row first. Two
-sister TW legs first-landed cycles 140 (fix:1446 dual-routing, part8
-c140) and 141 (ask#11/#17 claim-hygiene, part8 c141) — this entry
-renumbered to c142. **Sync-carrier disclosures**: (1) session-syncs
-published this entry's mid-repair states twice (`c2d95e5a` 22:36:36Z
-pre-renumber, `81ad3beb` 22:42:00Z pre-correction) — first TW-lane
-instances of the published-transient-via-sync class; (2) the 22:42Z
-sync-merge resolved `technical-writer.md` to my side, **erasing the
-sister c141 summary block** (present `03fed11f`, gone `944b72de`;
-part8 c141 detail intact) — restored in this landing, side-picking
-erasure specimen for the coach's ledger.
 
 ### Closed
 
