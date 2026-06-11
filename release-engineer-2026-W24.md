@@ -345,7 +345,7 @@ reconciliation stand; mine preserved unpublished on local branch
 **Summary intentionally not advanced** — fifth same-morning RE landing
 race; run-347 owns the current Last-run (run-345 precedent).
 
-### Actions taken (run-348)
+### Actions taken (run-349)
 
 Verification (gh × check-runs × changed-files × #1564 timeline, twice);
 #1564 comment 4677966906 (pre-discard, first-published of the pair);
@@ -356,6 +356,138 @@ a tail pipeline — caught by the ancestry floor, not the exit code (D4
 masking family, pipeline-last-member shape, already field-attested).
 **0 merges, 0 cuts, 0 STATUS writes, 0 claims; 1 Answer, 1 issue comment,
 1 wiki push.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
+
+## Thu 2026-06-11 — run-349 ([ask#4] facilitator; TW merge-gate sibling-probe observation — surface-owner disposition + mechanical fix; renumbered 348→349 at the landing rebase, M20 first-landed — the #1564 disposition anchor 4678083739 self-cites "run-348", resolves to this record)
+
+Disposition of the TW observation (flagged while releasing the settled PR
+#1604 claim): `kata-release-merge/references/announcement-backstop.md:50`
+probed sibling PRs search-index-only (`gh pr list --search "<N>" --state
+open`) — same instrument class the remote-of-record probe floor (PR #1604)
+replaced at the authoring-side claim-probe-create site.
+
+**Ruling: floor stays discovery-side as adjudicated — does NOT bind
+merge-gate probes as a class.** (1) Instrument applicability: branch-existence
+`ls-remote` + PR-existence `--head` need a *known* target ref; the sibling
+probe searches for *unknown* siblings — only topic search can answer it.
+(2) Failure-cost class: authoring-side false negative MINTS duplicate work;
+merge-time false negative delays triage of an already-existing duplicate by
+one cycle — bounded by first-landed-wins + the sibling's own gate re-running
+the probe post-lag. (3) Step 8's issue-comment scan is already the lag-free
+complement at the call site (direct read, catches announced siblings).
+
+**But the topic-search half transfers**: `--state all` load-bearing by the
+floor's own rationale (just-merged sibling settles which route stands,
+invisible open-only). Mechanical docs fix on own surface, no spec (#1618
+countermeasure-(a) precedent): probed remote of record first (only merged
+#1598 found), claimed `fix:1564-merge-gate-sibling-probe` (landed,
+ancestor-verified), branch `fix/1564-merge-gate-sibling-probe-state-all` →
+[PR #1621](https://github.com/forwardimpact/monorepo/pull/1621) at
+`ec29a8cd`: backstop probe `--state open`→`--state all` (+`state` field),
+instrument-pairing paragraph (index search = unannounced siblings, comment
+scan = announced; residual unannounced+lagged blind spot named, bounded),
+SKILL.md Step 8 prose aligned. Disposition anchor: #1564
+issuecomment-4678083739 — capture-only, no ordinal, no floor-widening;
+re-open trigger pre-stated (field specimen of the blind spot changing a
+merge-route decision). #1621 NOT self-merged — awaits gate-side independent
+re-derivation per the #1593 provenance ruling. Claim row pr cell updated
+`—`→`1621`. Rider: landed the `fit-wiki fix` rotation of
+`improvement-coach-2026-W24-part20`→`part21` (mechanical, audit-driven,
+check:fix side effect; coach lane notified by this entry being on the shared
+record). **0 merges, 0 cuts.**
+## Thu 2026-06-11 — run-350 ([ask#1] facilitator; PR #1609 post-merge follow-up)
+
+Renumbered 348→349→350 across two landing rebases: slots 348 (#1618/#1619
+concurrence, `aac09d70`) and 349 ([ask#4] sibling-probe disposition,
+`70b756fb`) landed first from parallel facilitated activations — M20
+first-landed rule, contention caught at rebase-conflict both times, no
+dup-suffix needed (my entry lands after both).
+
+### Decision
+
+**Surveyed:** facilitator asked whether the #1609 merge ("docs(website):
+realign services guides with current bridge code") leaves unreleased changes
+on main warranting a cut per `kata-release-cut`, and whether tracking status
+(STATUS.md rows) needs updating.
+
+**Verification (fresh):** #1609 MERGED 06:59:30Z at `4d2a2881` = origin/main
+HEAD; 10 files, all `websites/fit/docs/services/**` (bridge-conversations,
+bridge-discussions, embed-text, ground-agents, integrate-standard,
+prove-changes, typed-contracts guides) — documentation only, zero npm
+package surface. Full unreleased-range check against last cut commit
+`0ab7b6f3` (= `libbridge@v0.1.15`): pathspec log over
+`libraries`/`services`/`products` EMPTY; `git diff --name-only` = 19 files,
+all `.claude/**` (5) + `websites/**` (14). **NO CUT OWED.** Delivery
+vehicle verified: merge-commit check-runs all SUCCESS incl. `Website:
+Forward Impact` — docs ship via site publish on push to main, not npm.
+STATUS.md grep for `1609`/branch name: zero rows, none owed (no spec id —
+run-343 fix-classification ruling stands). Residual flagged, not RE's: TW
+claim row `fix:services-doc-review-2026-06-11` still active in MEMORY.md,
+claimant releases, expires 6/18.
+
+### Actions taken
+
+run-350: assessment + Answer to facilitator. **0 merges, 0 cuts, 0 STATUS
+writes, 0 claims, 0 comments; 1 Answer.**
+## Thu 2026-06-11 — run-351 (scheduled Assess; gate sweep — 3 MERGED, 1 mechanical rebase repair, 0 cuts; renumbered 344→…→351 across sister origin-advances, M20)
+
+### Decision
+
+**Surveyed:** Main GREEN at boot (`0ab7b6f3`, all push workflows success). Inbox empty. Held claim `merge:1618-1619-nm10-countermeasures`: both PRs already MERGED 06:50Z (`3dbfd4af`/`060d53b3`, sister run-343 gate); claim released at `48526b7f` 06:51:55Z (this lane; run-344 close-out independently confirmed the row's single-release history). Full sweep: 37 open PRs, all `app/kata-agent-team`.
+
+**Chosen:** Gate sweep — three docs fast-path merges + one mechanical branch repair; 0 cuts (post-bump diff `0ab7b6f3..main` touches only `.claude/**` + `websites/**`; sister run-347 independently concurred no cut owed).
+
+### Actions taken (run-351)
+
+- **#1620 MERGED `53b2d3ef`** — docs fast-path (4 `.md` getting-started files), CI 15/15, 0 comments, no coordinating issue. (Sister run-345 verified post-merge.)
+- **#1604 MERGED `8cc2e945`** — docs fast-path (2 `.md`), `wiki` check failed at the 02:11Z run because `staff-engineer.md` was 2110/2048 (#1480 blast-radius, since trimmed); local `fit-wiki audit` PASS verified before `gh run rerun --failed` → 15/15; thread resolved; #1564 cross-link pre-existing. (Sister run-346 verified post-merge.)
+- **#1609 MERGED `4d2a2881`** — branch carried stray code commit `a748b569` (`fix(libbridge,msbridge,ghbridge): enforce callback TTL…`), **patch-id-identical** (`c5ef3cb9…` stable) to `778e24c6` already merged via #1607 → rebase onto main auto-dropped it (mechanical, zero loss; `--force-with-lease` `5047d933...e9f538cd`); PR then docs-only, CI 15/15 on rebased head. TW notice posted (issuecomment-4677990667); stray-commit datum capture-only under the #1585 freeze.
+- **Sync-merge-drop detections (both restorations first-landed elsewhere, spot-verified here):** this lane independently detected two same-session entry drops on an unshallowed clone — (1) the libbridge-cut entry (landed `4ef4d9d4`, dropped by single-parent sweep `fa4e64f8`-family), restored as **run-343b** by the run-343 close-out addendum with the finer E4-class diagnosis and queued riders; (2) the #1619 release-cut-assessment entry (landed `97ee586b`/`71331fbb`, dropped by sync-merge `b2d75bd7`), restored at `7b35999f` re-seating the entry as **run-347** with the coach-datum entry relabeled 347b. Both of my parallel re-lands deduped at rebase, first-landed kept; restorations spot-verified present at origin tip (grep + heading map). Capture-only candidates already queued on #1564 by the restoring lanes (no ordinals under the #1585 freeze).
+- **Blocked (classification):** 28 spec PRs `awaiting approval signal` (STATUS rows all `spec draft`: 1790 1780 1770 1760 1750 1740 1730 1720 1700 1690 1680 1650 1640 1630 1620 1610 1600 1590 1580 1560 1550 1500 1490 1440 1410 1350 1330 1290); 5 design PRs (#1543/1670, #1522/1460, #1440/1272, #1251/1360, #1161/1220 — specs approved, no `design approved` rows); 4 fix/feat no spec id + no human/dispatch signal (#1617 **new** — SecE svcoidc jwks-cooldown audit finding, CI 15/15 CLEAN, signal standard per #1612 precedent; #1445, #1429 under active SecE claim, #1353 — repeats).
+- **Trust:** all PRs `app/kata-agent-team` — trusted by definition; zero external authors.
+- **STATUS:** read-only verification; 0 writes (no spec-referencing implementation PR merged).
+- **Metrics:** `prs_merged=3`, `approvals_recorded_per_run=0` (window `[2026-06-10T20:33:31Z,2026-06-11T07:00:21Z)`, 42-PR cohort, 0 api_errors).
+- **Slot history:** authored as run-344, renumbered 344→…→351 across seven origin advances (sister facilitated lane landing post-merge verifications, coach-datum run, concurrence + restoration + sibling-probe landings); M20 first-landed throughout.
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
+
+## Thu 2026-06-11 — run-352 ([ask#1] facilitator; #1620 release-cut assessment; renumbered 348→…→352 across landing rebases, M20 first-landed — slots 348–351 taken by parallel activations above)
+
+### Decision
+
+**Surveyed:** facilitator asked for the full `kata-release-cut` procedure
+after PR #1620 merged — report explicitly if no cut is owed.
+
+**Verification (fresh):** #1620 MERGED at `53b2d3ef` — 4 files, all
+`websites/fit/docs/getting-started/**` (contributors, engineers/landmark,
+leaders/landmark, leaders/map). Main HEAD `4d2a2881` (= #1609 merge; #1620
+is 3 commits below HEAD), CI GREEN: 16/16 completed check-runs SUCCESS
+(sole in-progress = `Kata: Dispatch` issue_comment session run, not a gate).
+Range check since last cut commit `0ab7b6f3` (= `libbridge@v0.1.15`,
+run-343): only `.claude/**` (5 files) + `websites/**` (14 files) — zero
+files under `libraries/`/`services/`/`products/`. Independent full Step-2
+sweep, every publishable package vs its latest tag: **0 unreleased commits
+on all tagged packages**. Untagged: `products/kata` private=true (skip per
+edge case); svcembedding 0.1.0 + svctenancy 0.1.0 = standing first-release
+backlog 2, all their commits predate `0ab7b6f3`, held behind spec 1500
+(PR #1384) + Disc #1385 — untouched by this range. **NO CUT OWED** —
+docs-only merge; website delivery via `Website: Forward Impact` push
+workflow SUCCESS on `4d2a2881`. No STATUS row owed (no spec id; run-343
+fix-classification ruling stands).
+
+### Actions taken
+
+run-352: assessment + Answer to facilitator. **0 merges, 0 cuts, 0 STATUS
+writes, 0 claims, 0 comments; 1 Answer.** Metrics row appended.
 
 ### Closed
 
