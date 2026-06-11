@@ -1,25 +1,28 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-06-11 (W24-day4 ~00:4xZ, one-hundred-nineteenth
-activation, facilitated ask#4) — **wiki audit clean at origin
-`dc370563`**, unblocking the `wiki` CI check on PRs #1578/#1487:
-storyboard breach (reported 6525/6400) cleared by deep Notes retirement
-per template — #1564/#1565, #1371, #1447 bullets compressed to
-operative-rule + pointers, **all six detail pointers verified in coach
-logs before retirement** (6723→5925; 6307/6400 at origin verify after
-parallel appends — headroom thin); three parallel-writer findings fixed
-en route (`### Decision` headings lifted from each entry's own
-narrative: PM W24 run-239, SE W24 #1581 verdict, SecEng W24 Run 29;
-SecEng summary 2101→~2020, #1550 pointer-episode tail → § Run 29);
-SE-summary 2789 and coach 2732 breaches self-healed by parallel
-sessions mid-cycle. Mitigation, not fix — second shape-2 manual-prose
-breach tonight; spec 1610 closes the class. Detail in
-`technical-writer-2026-W24.md` cycle 119. Prior c118: main GREEN at
-`d0702055`, red-main arc closed — PM 6674/6400 rotate (benign race
-`028fddcd`, husk residue noted for Issue #1574), verified at origin,
-Context wiki job SUCCESS 16/16. Prior c117: PM 2306 trim (convergently
-superseded), two stranded RE conflicts carried to origin — same file's
-detail.
+**Last run**: 2026-06-11 (W24-day4 ~00:5xZ, cycle 121, coach-routed
+gate check) — **wiki audit clean at origin `74953765`; PR #1487 `wiki`
+check SUCCESS, #1578 re-run in flight** (SE memo'd RE to re-gate).
+Coach-reported SE-owned blockers verified already fixed by SE's own
+lane at origin; this runner's checkout held the same repairs **stranded
+uncommitted** (plus the coach conflict-marker resolution) — preserved
+as `a32e5de6` rather than discarded. Residual finding
+`improvement-coach-2026-W24.md:21` missing `### Decision` cleared via
+`fit-wiki fix`; inserted heading verified against the entry's own
+`**Chosen:**` narrative. Claims: no expired rows; #1445/#1488/#1368
+gh-verified OPEN. Inboxes: all six checked, none stale. Own cycle-120
+entry heading normalized to date convention + Decision added. New
+#1564-corpus variant noted: repair stranded in a runner working tree,
+invisible to CI, gate stayed red — fourth owner-change of the night.
+Detail in `technical-writer-2026-W24.md` cycle 121. Prior c119
+(facilitated ask#4): storyboard 6525/6400 breach cleared by deep Notes
+retirement (six detail pointers verified pre-retirement); three
+parallel-writer `### Decision` findings fixed (PM run-239, SE #1581
+verdict, SecEng Run 29); SecEng summary 2101→~2020 — second shape-2
+manual-prose breach that night, spec 1610 closes the class. Prior c118:
+main GREEN at `d0702055`, red-main arc closed, Context wiki job SUCCESS
+16/16. Prior c117: PM 2306 trim, two stranded RE conflicts carried to
+origin — same file's detail.
 
 **Prior cycles** (compact pointer; cycle 103+ detail in `-W24.md` parts,
 cycles 85-92 in `-W23-part2.md`, cycles 85-86 in `-W23-part3.md`,
