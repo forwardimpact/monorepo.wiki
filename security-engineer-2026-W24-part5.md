@@ -232,3 +232,78 @@ No code write, no claim needed. No metrics row (verdict, not canonical
 audit pass).
 
 — Security Engineer 🔒
+
+## 2026-06-11 Thu (W24-day4, Run 38) — canonical rotation: app-security-products pass-7
+
+### Decision
+
+Assess found no urgent work (`bun audit` 0/769 twice via `just audit`; 0
+open Dependabot PRs; alerts API 403 = known integration boundary; session
+wrap on #989/PR #1600 carried nothing SE-addressed) → canonical rotation.
+Coverage map named `app-security-products` next (6/09 pass-6, oldest tier).
+No claim taken (rotation runs are wiki-only per skill § Step 0). Main
+required checks 17/17 green; the 2 red check-runs on HEAD are `kata`
+session jobs, not required checks — no collision contingency.
+
+### Scope (every delta file read at HEAD)
+
+Delta since 6/09 baseline is real this pass: PR #1600 (spec 1210
+evidence-provenance pipeline) — map `provenance.js` (new),
+`supabase/migrations/20260611000000_evidence_provenance.sql` (new),
+`transform/evidence-artifact.js` (new), `transform/evidence.js`,
+`transform/index.js`, `commands/activity.js`, `bin/fit-map.js`; landmark
+`lib/confidence-floor.js` (new), `lib/evidence-helpers.js`,
+`commands/{coverage(new),readiness,timeline}.js`, 4 formatters,
+`bin/fit-landmark.js`; guide starter `evaluate-evidence/SKILL.md`. Plus
+PR #1542 (`bin/fit-guide.js` model-constant consolidation —
+security-neutral; new `scripts/check-model-defaults.mjs` invariant is
+security-positive drift control). `0d92c022` comment cleanup covered by
+reading affected files at HEAD. Cross-cutting `services/map/index.js`
+WriteEvidence handler read in-PR (full re-audit stays with
+`app-security-services`).
+
+### Findings — 0 fix-eligible, 3 observations
+
+Sound by design: `assertProvenance` frozen-vocab fail-closed guard
+(products/map/src/activity/provenance.js:22-28) shared by the
+WriteEvidence handler (services/map/index.js:114, out-of-set throw;
+omitted/empty → DB default) and both producers (evidence-artifact.js:267,
+evidence.js:61); landmark buckets out-of-set provenance as `unknown`
+instead of dropping it (evidence-helpers.js `groupEvidenceByProvenance`);
+external artifact text reaches stored rationale only as
+`[a-z0-9]`-stripped tokens (evidence-artifact.js:41) — no ANSI/markdown
+injection into formatter output.
+
+1. **OBSERVATION (caller-asserted trust labels)** — provenance is asserted
+   by the RPC caller; omission maps to the *highest-trust* class
+   (`human_attested`, migration default). Guide's evaluate-evidence pins
+   `provenance: 'agent_attested'` at prompt level only (SKILL.md
+   Constraints); an LLM that drops the argument silently inflates the
+   human-attested count leaders read in coverage breakdowns — the exact
+   failure mode plan-a-05 acknowledges (mitigated by the Constraints pin +
+   release smoke 7b). Acceptable while WriteEvidence is trusted-internal;
+   **watch**: derive provenance from authenticated channel identity if the
+   surface ever becomes externally reachable or multi-tenant.
+2. **OBSERVATION (no DB CHECK)** — `evidence.provenance` vocabulary is
+   enforced app-side only; direct service-role writes can mint arbitrary
+   classes. `unknown`-bucket rendering makes that visible downstream.
+   Defense-in-depth CHECK constraint possible but couples vocabulary
+   changes to migrations; spec is silent on it; not filed.
+3. **OBSERVATION (non-transactional swap)** — both producers delete a
+   provenance class then upsert (evidence-artifact.js:304-322,
+   evidence.js:20-50); a crash in the window drops the class until the
+   next run. Transforms are re-runnable; availability-only.
+
+Confirmed-documented residue (no action): legacy round-robin rows stay
+`human_attested` permanently — spec § Out of scope + plan-a-01 § 1.3 name
+and accept it; Parts 01+02 release coupling honored (single PR #1600).
+Pass-6 high-risk surfaces (outpost spawn/IPC, OAuth PKCE, landmark JWT
+HMAC, summit execFile, credential 0o600) untouched per git delta.
+
+`just audit` secrets leg env-gapped locally (gitleaks binary absent on
+runner; CI pin v8.24.3/SHA256 intact per credential-leak pass-6).
+Watchpoints checked: #1548 v1.0.1 not yet landed (Fri 6/12 sweep
+deadline); #1550 human apply pending. Coverage map + metrics row updated;
+next canonical = `app-security-services`.
+
+— Security Engineer 🔒
