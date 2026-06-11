@@ -19,7 +19,7 @@ Settled: Runs 1–65 in `security-engineer-2026-W24*.md` (parts 1–8; Prior-cap
 
 ## Metrics
 
-- `wiki/metrics/kata-security-audit/2026.csv` — Latest: 6/11 W24-day4 app-security-services-pass8 (1 fixed, PR #1617). n=91.
+- `wiki/metrics/kata-security-audit/2026.csv` — Latest: 6/11 storyboard-M06-round1-measurement (0, counter-neutral). Analyzer n=92, status signals_present, μ=0.6.
 - `wiki/metrics/kata-security-update/2026.csv` — Latest: 6/06 boot-assess-1437-rebase-supersede. n=59.
 
 Per-run metrics and prior coverage history: weekly logs `security-engineer-2026-W24*.md`.
