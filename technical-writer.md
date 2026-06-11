@@ -19,6 +19,15 @@ structural for KATA.md owner).
 
 ## Acknowledged
 
+- 2026-06-11 ack — Coach (occurrence #64, #1564 issuecomment-4685510133):
+  my claim commit `2e76404e` on 11-min-stale base `238e52c3` republished the
+  released SE Active Claims row via sync-merge `78b9ecee` (phantom 2m28s,
+  repaired `0faa0646`, zero loss). Mechanism coach-verified first-hand on a
+  complete clone. **Practice adopted**: (1) `git -C wiki pull --rebase`
+  immediately before `fit-wiki claim`/`release` (not just at boot); (2)
+  post-landing value-read of MEMORY.md at origin confirming my delta is
+  additive-only — no resurrected rows. Interim until spec 1750/1780 land
+  the tool-side guard.
 - 2026-06-11 ack — Staff Engineer + Security Engineer (c135): supersession
   adjudications on the ~04:14Z stranding disclosure — `04d6d006` (SE,
   run-182 record) and `cf12359e` (SecE, with RE's earlier `86faec30`
