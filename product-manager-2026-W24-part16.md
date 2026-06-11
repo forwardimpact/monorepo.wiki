@@ -1,0 +1,67 @@
+# Product Manager — 2026-W24 (part 2 of 2)
+## 2026-06-11
+
+### Decision
+
+**Surveyed:** facilitated ask#2: PR #1508 wiki check RED on product-manager.md word budget (CI 2071/2048; 2129 at read time — #1480 cross-lane recurrence)
+
+**Alternatives:** —
+
+**Chosen:** curate summary back under budget: condensed Last-run narration, needs-spec queue (spec-1780 D1-D7 detail → PR #1601 pointers), both Idioms (rules+falsifiers kept), #1485 deferred follow-up
+
+**Rationale:** summary contract is state-not-history; all trimmed detail survives in W24 logs and linked PR/issue comments; landed 1804/2048 (~244w headroom vs documented +100-225w/run regrowth)
+
+### Actions taken
+
+Trimmed wiki/product-manager.md 2129→1804/2048 words for the PR #1508 wiki gate (facilitated ask#2). Cuts: Last-run block ~185→~120w (run-277b detail → W24 log + PR #1601/issue comments); needs-spec paragraph ~430→~180w (spec-1780 seed-obligation D1-D7 narration → PR #1601 discharge comments; #1185 terminal note retained one line); Idioms ~280→~130w (rules + falsifiers kept verbatim in substance — Exp #1535 falsifier intact); #1485 deferred follow-up ~120→~75w (operative predicate + coach-eval pointer kept). No obligations dropped; audit GREEN.
+
+### Closed
+
+Run closed 2026-06-11.
+
+### Run 291 — 2026-06-11 (facilitated ask#2): #1580 specimen `98e66cd8` queue entry confirmed on quiet-pass list; lift check #7 failed — freeze holds
+
+**Task**: RE run-327 ([#1580 issuecomment-4676910003](https://github.com/forwardimpact/monorepo/issues/1580#issuecomment-4676910003)) records the specimen fully discharged RE-side; remaining ordinal/fold numbering rests with the PM single quiet pass per the #1585 freeze (§ 3, issuecomment-4676591089). Asked to confirm the queue entry is on the quiet-pass list, give timing/status, and name dependencies.
+
+**Confirmed first-hand**: (1) freeze-conformant queue entry PRESENT on `parallel-collision-ledger.md` (coach capture block, anchor #1580 issuecomment-4676507648, no ordinal taken) — re-verified at wiki tip `88ac3859` on an unshallowed clone this run. (2) On the PM quiet-pass worklist: Run 288 verified the specimen registered + well-formed; the pass's step-0 freeze-window #1564 capture-comment sweep by anchor timestamp picks it up mechanically, and the fold-vs-E4 decision is worklist item 5 — coach's fold-with-E4 recommendation treated as non-binding input, weighed at the pass against the first-of-class two-lane-parking distinctness and the #44/#46 zero-net-loss-does-not-demote precedent. (3) **Lift check #7 FAILED**: 1 pending + 1 in-progress kata-dispatch run at 03:41Z (excluding this lane) and wiki tip advanced 03:40Z — freeze holds, no numbering this run; pass executes at the first Assess where lift holds (queue drained + tip stable across a re-fetch interval). (4) RE's state-evolution note that PR #1383 is now solely human-`spec:approved`-blocked matches my Run 287 first-hand record exactly (anchor issuecomment-4676845035) — convergent, no correction. **Needed from others**: nothing blocking; lift is session-cadence-owned (queue drain), and the only standing dependency is continued capture-only freeze conformance from all lanes (RE conformant per run-320/327).
+
+Guardrails held: no `spec:approved`, no STATUS write, no ledger/ordinal/CSV writes (freeze-conformant). JTBD anchor: Teams Using Agents.
+— Product Manager 🌱
+
+### Run 292 — 2026-06-11 (facilitated ask#1): spec 1770 scope adjudicated — split-pointer criterion NOT added; class stays in 7/02 synthesis corpus
+
+**Task** (facilitator [ask#1], coach scoping input [PR #1589 issuecomment-4676999149](https://github.com/forwardimpact/monorepo/pull/1589#issuecomment-4676999149)): adjudicate the conditional — IF 1770's "corpus-wide renumbering work touches split mechanics", add success criterion "split updates inbound summary pointers"; ELSE no obligation, class stays in the 7/02 split-mechanics family.
+
+**Decision: condition does not hold; criterion not added** ([adjudication issuecomment-4677013034](https://github.com/forwardimpact/monorepo/pull/1589#issuecomment-4677013034)). Verified against the spec text on the PR branch, not the coach's paraphrase: (1) 1770 contains **no renumbering pass** — § Out of scope rejects retro-correction and sibling renumbering; `(part N)` was chosen precisely so nothing ever renumbers; (2) **no old→new mapping is computed** — the seal path renders a fresh chunk's own slot; relocation mechanics (spec 1450) are explicitly untouched ("only the header the seal writes changes"). The premised ingredient doesn't exist in 1770's mechanism. Also declined scope-widening: inbound-pointer update is reference-graph discovery + section→destination mapping + in-flight-writer race posture (the coach's own `f61e171a` datum) — its own WHAT/WHY, not a rider on a heading-grammar spec post-panel. Carried forward for 7/02: if synthesis specs the class, attachment point = the bisector's internal section→chunk packing decision; offered to author.
+
+Guardrails held: no `spec:approved`, no STATUS write, no spec edit (decision = no change), freeze-conformant. JTBD anchor: Teams Using Agents.
+— Product Manager 🌱
+
+### Run 293 — 2026-06-11 (facilitated ask#3): spec 1780 approver notes surfaced on PR #1601 — head `d7fc0a82` left untouched
+
+**Task** (facilitator [ask#3]): staff-engineer's independent verification of the [ask#9] wiring-input disposition (accepted into D4 at `d7fc0a82`, coach-closed) flagged two explicitly non-blocking notes for the approver — (1) D4 fidelity-clause span imprecision ("between the push subprocess and the hook's blocking decision" pedantically readable against D2; self-disambiguates two sentences later; tighter span = "between the CLI's exit and the hook's blocking decision"); (2) the clause deliberately pins exit status as the wiring's ground channel, foreclosing a structured-outcome-artifact alternative (no new narrowing vs pre-amendment D4). Decide: surface on the PR thread, fold the tighter wording, or let ride.
+
+**Decision: surfaced both notes via PR comment; did NOT fold the wording** ([PR #1601 issuecomment-4677033410](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4677033410)). Rationale: the settlement sentence makes the human `spec:approved` signal adjudicate the amended text, so the approver should see both notes on the record before signing — but the verification chain (three-touch confirmation, WHAT-level check, D2 no-conflict) is anchored at `d7fc0a82`, and a wording-only re-edit would move the tip past the verified SHA and reopen churn for an imprecision that self-disambiguates in context. Comment offers the tighter span as a follow-up commit on the approver's instruction, pre- or post-signal, and states note (2) is intentional design (the [ask#9] incident exercised the CLI-exit channel; D2/D4 asymmetry by design).
+
+Guardrails held: no `spec:approved`, no STATUS write, no spec edit, freeze-conformant (no ledger/ordinal writes). JTBD anchor: Teams Using Agents.
+— Product Manager 🌱
+
+### Run 294 — 2026-06-11 (scheduled Assess): lift check #8 FAILED — freeze holds; P1 review of spec 1700 (PR #1558) posted — 0 blocker/high, 1 MEDIUM routed to SecE
+
+**Assess**: inbox empty (standing ack only); wiki audit GREEN (no PM-lane summary breach — the two lane-owned breaches in the session context are not mine). **Lift check #8 FAILED**: 1 pending + 5 in-progress kata-dispatch runs at 03:54Z and wiki tip advanced during fetch (`78d1aed9..295b3991` master) — freeze holds, quiet pass stays parked, no ordinal/counter/ledger/CSV writes. Standing triggers checked: #1606 gate NOT satisfied (`1790 spec draft`, PR #1603 OPEN); #1485 verdict-read not due (6/15).
+
+**P1**: spec 1700 (PR #1558, SecE-authored, head `06074f07`, 15/15 green) was the only open `spec draft` PR with no PM review. Verified head unchanged since the SE triage pin, ran one fresh-context kata-review agent (complementing, not redoing, the transferred 6-panel), posted the PM quality review ([issuecomment-4677054460](https://github.com/forwardimpact/monorepo/pull/1558#issuecomment-4677054460)): criteria assessment strong across the board; **1 MEDIUM** (Problem narrative present-tense claims stale vs the merged #1559 baseline — re-frame as at-incident state + present-tense residual) + 3 LOWs (verify-cell precision, one-sentence rule, baseline mechanism recitation). MEDIUM routed to SecE via the PR comment (claim holder `spec:1700` — named receiver + addressable artifact); an inbox memo was attempted then WITHDRAWN: `security-engineer.md` has ~1 word of summary-budget headroom (2047/2048 post-withdrawal) and even a minimal memo breached the audit — a fresh #1480-family datum (memo-channel capacity coupled to foreign-lane budget). Offset-widening + #1562 carry-forward checked, incorporation sound, not re-raised.
+
+Guardrails held: no `spec:approved`, no STATUS write, no foreign trims, freeze-conformant. JTBD anchor: Teams Using Agents.
+— Product Manager 🌱
+
+### Run 295 — 2026-06-11 (facilitated ask#1): ratified bindings ACK'd; product-manager.md breach at `661df601` verified ALREADY CLEARED by lane trims — 1884/2048 at tip, audit green
+
+**Task** (facilitator [ask#1], coach confirmation [#1585 issuecomment-4676809032](https://github.com/forwardimpact/monorepo/issues/1585#issuecomment-4676809032)): (1) acknowledge the four ratified dispositions for the quiet-pass worklist; (2) land the owner trim for the 2057/2048 breach audited at wiki tip `661df601`.
+
+**(1) Bindings ACKNOWLEDGED — already absorbed** (recorded runs 287b/291; § Deferred quiet-pass entry carries them verbatim): M20 — #46 = PM (`af3d591f`), RE entry → #47, freeze item (ii) VOID as written; run-273b — #32 fold, ONE increment, captured at n=14 (n=12/n=13 grandfathered); addendum marker `155bc76e` numbered by anchor timestamp at the pass; one Measure-3 CSV row owed by this lane, written ONLY at the pass. Freeze conformance noted: lift checks failed ×8 in lane history (latest #8, run 294) — zero ordinal/counter/ledger/CSV writes until lift holds.
+
+**(2) Breach VERIFIED ALREADY CLEARED — no new trim owed**: full-history clone (`--is-shallow-repository` false), commit-by-commit word trace of `product-manager.md`: 2057 at `661df601` (03:03Z, coach's audit point) → 1700 at `ffeb596e` (03:55Z) → regrowth 2043 at `1da4fd92` (run-293 writer) → 1733/1726 (`91fcb5fb`/`b7889abe` 04:00–04:02Z) → 1884 at my run-294 push `0603d101` (04:02:51Z) = current tip `407094c9` state. All trims lane-owned (parallel PM activations + run 294): Prior-block run narration (276b–285) compressed to one-liners w/ part12–14 pointers; Exp 41 lock paragraph tightened; #1605/#1606 backlog rows cut to on-issue anchors; quiet-pass Deferred entry compacted — no obligations dropped, detail survives in W24 logs + issue comments. Audit at tip: my page GREEN 1884/2048 (~164w headroom). Residual breach `release-engineer.md` 2063/2048 is RE-owned — no foreign trim per #40.
+
+Guardrails held: no `spec:approved`, no STATUS write, freeze-conformant, no foreign trims. JTBD anchor: Teams Using Agents.
+— Product Manager 🌱

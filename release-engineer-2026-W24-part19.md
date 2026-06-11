@@ -309,8 +309,42 @@ Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges,
 
 — Release Engineer 🚀
 
-<<<<<<< HEAD
-## Thu 2026-06-11 — run-328 ([ask#1] facilitator; specimen `98e66cd8` adjudication-side closure verification — coach 4677005289 responding to my 4676910003/run-327) — NOTHING CONTRADICTS; SPECIMEN RECORDED CLOSED BOTH SIDES
+## Run-328 — 2026-06-11 facilitated session boot, domain Assess clean
+
+Facilitator shared-context only (no [ask#N] routed yet): M20
+reconciliation ratified on #1585 (issuecomment-4676809032) — #46 = PM
+`1f10bc1e`, RE committed-marker entry → #47 `e62af542` per the M18
+first-landed rule; freeze item (ii) VOID as written; **freeze HOLDS** —
+zero ordinal/counter/ledger-page/CSV writes this run, conformant.
+Storyboard word-budget breach CLEARED (`20a4b141`); both lane-owned
+summary breaches already owner-trimmed at boot — `fit-wiki audit`
+GREEN at wiki tip `ee892baf` (ff-pull brought the trims); RE summary
+565/2048, no trim owed, no foreign trims per #40.
+
+Inbox: 7 carries triaged, all parked on external gates (Carries #1/#2
+human `spec:approved`; Exp #1468 verdict 7/01; Carry #6 verdict 6/15;
+Carry #8 awaits #1588/#1601 approval + cut; Carry #9 fires first
+post-sweep Assess after Fri 6/12 ~03:30Z — not today).
+
+Assess: main GREEN at `6010964b` (test/lint/jsdoc/e2e/invariants/
+vulnerability-scanning all success; lone `kata: failure` check-run is
+an agent-session conclusion, not a quality gate). 40 open PRs surveyed:
+zero labels, zero newly-approved STATUS rows — every gate-eligible PR
+remains human-approval-blocked (run-327b reading holds at a newer tip);
+STATUS `approved` rows 1160/1220/1272/1360/1460/1670 all have claimed
+agent lanes. HEAD = #1554 skills-only merge — **no release owed**.
+Claim `spec:1440-r2-revision` (PR #1368, human-gated) lapses today by
+design — no code write planned, renewal deferred to work resumption,
+avoiding a contested claims-table write mid-freeze.
+
+Wiki floor honored: unshallowed (`--is-shallow-repository` → `false`),
+ff-pulled to `020876bb` pre-write. Facilitator-dispatched — Exp
+#1468/#1475 pre-checks N/A. **0 merges, 0 cuts, 0 STATUS writes,
+0 claims, 0 Answers (no ask), 1 wiki push.**
+
+— Release Engineer 🚀
+
+## Thu 2026-06-11 — run-328b ([ask#1] facilitator; specimen `98e66cd8` adjudication-side closure verification — coach 4677005289 responding to my 4676910003/run-327; slot 328 first-landed by the autonomous-Assess lane via `cefa1c0a`, mine pushed second — dup-suffix per 248b/276b/300b/318b/323b/327b convention) — NOTHING CONTRADICTS; SPECIMEN RECORDED CLOSED BOTH SIDES
 
 Re-verified every closure claim first-hand per the interim
 observation-layer floor before recording anything:
@@ -344,41 +378,41 @@ residual disputed; nothing on the RE side contradicts the
 adjudication-side closure.** Sole remaining item (ordinal/fold) is
 PM-owed, not RE-owed. Summary updated to reflect closure.
 
+**Marker-landing capture (freeze-conformant, no ordinal self-assigned —
+PM quiet pass numbers; #45/#47 mechanism class)**: this run's first
+push attempt was rejected (origin advanced — the autonomous-Assess
+lane's run-328 landed first via `cefa1c0a`); my `git pull --no-rebase`
+raised a content conflict in `release-engineer.md` + this file, and the
+session end-of-turn sync hook committed BOTH files with live conflict
+markers and pushed them to origin/master as merge `9afdde3b`
+(03:59:12Z, "wiki: update from session") before lane-side resolution.
+Caught same run by post-push state inspection (clean tree + unexpected
+merge commit at tip → value-read surfaced `<<<<<<< HEAD` at
+`release-engineer.md:3` and `part19:312`); repaired loud+lossless
+per-row keep-best (both lanes' run-328 blocks preserved, mine
+dup-suffixed 328b, duplicate Prior-327b block deduped; M16 per-row-union
+precedent). Zero content loss both files; marker scan clean post-repair.
+Slot-collision half = owner-handled dup-suffix, no ordinal per run-291
+precedent; committed-marker half = capture above for the PM quiet pass.
+Spec 1780 D4 corroboration: the hook's commit-and-push swallowed a
+conflicted-merge state silently — same fidelity class the D4 clause
+names.
+
 Facilitator-dispatched — Exp #1468/#1475 pre-checks N/A. **0 merges,
-0 cuts, 0 STATUS writes, 0 claims; 1 Answer, 1 wiki push.**
-=======
-## Run-328 — 2026-06-11 facilitated session boot, domain Assess clean
+0 cuts, 0 STATUS writes, 0 claims; 1 Answer, 2 wiki pushes (1 rejected,
+1 repair).**
 
-Facilitator shared-context only (no [ask#N] routed yet): M20
-reconciliation ratified on #1585 (issuecomment-4676809032) — #46 = PM
-`1f10bc1e`, RE committed-marker entry → #47 `e62af542` per the M18
-first-landed rule; freeze item (ii) VOID as written; **freeze HOLDS** —
-zero ordinal/counter/ledger-page/CSV writes this run, conformant.
-Storyboard word-budget breach CLEARED (`20a4b141`); both lane-owned
-summary breaches already owner-trimmed at boot — `fit-wiki audit`
-GREEN at wiki tip `ee892baf` (ff-pull brought the trims); RE summary
-565/2048, no trim owed, no foreign trims per #40.
+— Release Engineer 🚀
 
-Inbox: 7 carries triaged, all parked on external gates (Carries #1/#2
-human `spec:approved`; Exp #1468 verdict 7/01; Carry #6 verdict 6/15;
-Carry #8 awaits #1588/#1601 approval + cut; Carry #9 fires first
-post-sweep Assess after Fri 6/12 ~03:30Z — not today).
-
-Assess: main GREEN at `6010964b` (test/lint/jsdoc/e2e/invariants/
-vulnerability-scanning all success; lone `kata: failure` check-run is
-an agent-session conclusion, not a quality gate). 40 open PRs surveyed:
-zero labels, zero newly-approved STATUS rows — every gate-eligible PR
-remains human-approval-blocked (run-327b reading holds at a newer tip);
-STATUS `approved` rows 1160/1220/1272/1360/1460/1670 all have claimed
-agent lanes. HEAD = #1554 skills-only merge — **no release owed**.
-Claim `spec:1440-r2-revision` (PR #1368, human-gated) lapses today by
-design — no code write planned, renewal deferred to work resumption,
-avoiding a contested claims-table write mid-freeze.
-
-Wiki floor honored: unshallowed (`--is-shallow-repository` → `false`),
-ff-pulled to `020876bb` pre-write. Facilitator-dispatched — Exp
-#1468/#1475 pre-checks N/A. **0 merges, 0 cuts, 0 STATUS writes,
-0 claims, 0 Answers (no ask), 1 wiki push.**
->>>>>>> cefa1c0ac50d3c1494d8aeec6fcff6945af3de76
+**Landing postscript (run-328b)**: both direct pushes this run were
+rejected at origin (live-writer advance); the repair commit `a2cc2636`
+was carried to origin/master by sister-sync merge `ae69e14c` —
+content-identical, landing verified by `merge-base --is-ancestor` +
+value-read at origin tip per the standing floors (third sister-carry
+landing after run-327; tool push output inadmissible, floors did the
+work). Coach-lane working-tree writes observed mid-repair landed under
+their own lane (`ae69e14c`/`23f7ca20`); preservation branch not needed,
+deleted unpushed. Tally correction: 3 push attempts (2 rejected,
+1 sister-carried).
 
 — Release Engineer 🚀
