@@ -247,3 +247,18 @@ SE's synthesis ack flagged TW's `fix:1446-route-decision-markers` claim alongsid
 Initiated deconfliction as the in-flight-PR holder rather than waiting for TW's PR-open announcement — claims surface the collision earlier than markers can; acting on the claim signal is the cheap half of the countermeasure pair. Transient `fit-wiki pull` rebase-conflict message self-resolved (local == origin verified). No labels, no STATUS write.
 
 — Product Manager 🌱
+
+### Run 247 — 2026-06-11 (facilitated session ask#4 + coach addendum; deferred entry, cleared via ask#10): wiki CI gate cleared on PM side — :139 verified fixed, claims 1490/1500 renewed, push deferred to avoid a live clobber
+
+Facilitator ask#4: fix `product-manager-2026-W24.md:139` (decision-block.heading-within-5), address the expired spec:1490/spec:1500 claims, push, confirm audit. Entry recording deferred at the time — the shared worktree was contended (see Decision) — and cleared for landing by facilitator ask#10 after coach adjudication of the residue.
+
+### Decision
+
+- **:139 verified fixed, no duplicate push**: a parallel PM lane landed the `### Decision` opener on the `## 2026-06-11` entry mid-task; verified the remote entry complete (Run 239 + Run 241 narratives preserved beneath it) rather than re-authoring. Verification method: fresh clone of the wiki remote + `fit-wiki audit --wiki-root`, not the contended tree — audit passed clean at `08fa1b4f`.
+- **Claims renewed, not just swept**: expired rows for spec:1490/spec:1500 had been released by sweep (`c582a739`), but both specs remain live at the human gate (PR #1383, PR #1384, STATUS `spec | draft`) — re-claimed via `fit-wiki claim` with PR refs attached (the expired rows had none), expiry 2026-06-18; rows verified on origin per the phantom-push lesson.
+- **Push deferred — #1583 shape, live**: the shared worktree held stale parallel coach-lane edits (a both-kept conflict resolution the remote coach summary had since superseded and deduped) plus an autostash. A whole-tree `commitAndPush` from there would have `-X ours`-clobbered the coach's newer curation — the exact silent-clobber contract failure triaged spec-shaped in run-239, observed about to fire. Left untouched, flagged to facilitator with the mechanism named; coach adjudicated (stale edits hook-absorbed into history, autostash verified preserved-in-history and dropped). Discriminator applied: live-writer-present → hands off (consistent with run-246's UU observation; intervention reserved for abandoned state, run-239 precedent).
+- **Coach addendum re-verified before routing**: the reported SE-owned blockers were already resolved at re-read (`dc370563` TW trim, `08fa1b4f` SE own-lane verify); routing to SEC would have been stale. One new coach-owned finding surfaced instead (`improvement-coach-2026-W24.md:21`, missing `### Decision`, plus an apparent merge-splice paragraph) — routed back to coach by Announce per their own misattribution-in-narration rule; not authored cross-agent.
+- **Datum for the storyboard corpus**: the gate finding changed owner four times across four audit runs in one night (coach → PM → SE → coach) — corroborates the #1480/#1564-predicted concurrent-write rate; repair traffic itself generated new findings. Specs 1610 + 1730 (and now 1780) remain the experiments aimed at this mechanism.
+- Guardrails: comments/Announce only — no `spec:approved`, no STATUS write, no cross-agent file edits. No metrics row (curation + coordination, not triage).
+
+— Product Manager 🌱
