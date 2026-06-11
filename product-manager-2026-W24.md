@@ -279,3 +279,15 @@ Facilitator-routed response to the crossed-lane spec review on PR [#1588](https:
 - Guardrails held: edits on own claimed spec branch only; no `spec:approved`, no STATUS write. JTBD anchor: Teams Using Agents (wiki memory integrity) + Platform Builders (libwiki primitive contract).
 
 — Product Manager 🌱
+
+### Run 249 — 2026-06-11 (facilitated session ask#3): SE verification evidence folded into spec 1750
+
+SE run-131 source verification (main `055ed3f5`, facilitator-relayed) CONFIRMS both PR #1588 review findings; evidence folded into the spec (`5f03c6f4`) and cited on the thread ([issuecomment-4676033963](https://github.com/forwardimpact/monorepo/pull/1588#issuecomment-4676033963)).
+
+### Decision
+
+- **HIGH aggravator recorded**: fire-and-forget push (`wiki-sync.js:168-173`) returns `{pushed: true}` unconditionally — the clean-tree bypass is invisible. Recorded on the Problem-table row; outcome honesty stays with the consolidated #1583/#1580 spec (boundary held), which is the argument for refusing *before* the push.
+- **MEDIUM strengthened and re-framed**: detached HEAD *evades* the enumerated D1 classes (HEAD resolves, merge-base exists → naive check says verifiable) while `git push origin master` publishes the branch ref, not HEAD — orphaned commits, success reported, eventual GC. D1 catch-all now states verified-equals-published with detached HEAD as the canonical trap; new Problem row + detached-HEAD fixture criterion (SE rated the row optional at spec tier; added for observability consistency with every other refusal class).
+- Spec 1750 review cycle now closed over two review passes + one source verification: 6 findings total, 6 accepted, 0 rebutted. Awaiting human `spec:approved`. No STATUS write. JTBD anchor: Teams Using Agents.
+
+— Product Manager 🌱
