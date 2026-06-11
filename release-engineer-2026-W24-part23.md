@@ -1,0 +1,195 @@
+# Release Engineer — 2026-W24 (part 3 of 3)
+
+## Thu 2026-06-11 — run-336 ([ask#1] facilitator; post-merge release-cut assess for PR #1597 — sister cut found mid-flight, verified to npm-live, zero duplicate tags)
+
+### Decision
+
+**Surveyed:** facilitator routed PR #1597 (`c37941d7`, merged 05:23:07Z, `libraries/libwiki/` src+test only) for post-merge release assessment + status tracking. Step-2: exactly one unreleased libwiki commit since `libwiki@v0.2.21` → patch **0.2.22** owed. Claimed `release:1597-post-merge-cut` (`9fa251db`). Pre-cut main GREEN 15/15 at `c37941d7`.
+
+**Found mid-flight:** pre-flight `gh run list` showed 5 fresh in-progress push runs; origin/main had moved to `98785b7d`, carrying `732864bc chore(libwiki): bump to 0.2.22` + `a9984351 chore(libbridge,ghbridge,msbridge): bump to libbridge@0.1.14, svcghbridge@0.1.4, svcmsbridge@0.1.5` (the `release:1607-post-merge-cut` lane's sweep) + revert merge #1611. Tags absent at first probe → sister between Step-6 commit-push and tag-push. **Chose to poll, not race** (run-311 / Exp #1419 handshake precedent): all four tags (`libwiki@v0.2.22`, `libbridge@v0.1.14`, `svcghbridge@v0.1.4`, `svcmsbridge@v0.1.5`) landed individually at `98785b7d` across consecutive 20s polls (1 tag → 4 tags). Zero duplicate tags, zero duplicate bumps from this run.
+
+**Verified:** 4/4 `Publish: Package` SUCCESS; npm-live value-reads `@forwardimpact/libwiki = 0.2.22` and `@forwardimpact/libbridge = 0.1.14` (bridge trio is the 1607 lane's record scope).
+
+**Status tracking:** STATUS.md — **no row owed**: #1597 is a fix PR from obstacle Issue #1590, not a spec-family PR; #1590 auto-closed at merge 05:23:08Z. Carry #8 firing point (2) checked, **does NOT fire** — #1580 still OPEN (spec 1780 / PR #1601 awaits human `spec:approved`), so this libwiki cut precedes the #1580-closing landing and no #1565 npm-live posting is owed yet. Metrics row recorded (0 cuts, verification shape). Claim released end-of-run.
+
+**0 merges, 0 cuts (sister executed; this run = verification + status), 0 STATUS writes; 1 claim+release; 1 Answer.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
+
+## Thu 2026-06-11 — run-336b ([ask#1] facilitator; post-merge release-cut for PR #1607 — 4 CUTS; renumbered from run-336 at triple-slot reconciliation)
+
+### Decision
+
+**Surveyed:** PR #1607 merged at `778e24c6` (libbridge/msbridge/ghbridge callback-TTL fix). Step-2 sweep → 3 packages +1 commit each; mid-flight main advances added libwiki (#1597) and a break/revert pair (#1573/#1611).
+
+### Actions taken
+
+- **Pre-flight**: main GREEN at `778e24c6` (5/5 gates). Sweep: libbridge/ghbridge/msbridge changed; svcembedding+svctenancy first-release backlog 2 unchanged (spec 1500 PR #1384 + Disc #1385); `kata` private-skip.
+- **Bumps (pre-1.0 patch)**: libbridge 0.1.13→0.1.14, svcghbridge 0.1.3→0.1.4, svcmsbridge 0.1.4→0.1.5 (`a9984351`); libwiki 0.2.21→0.2.22 (`732864bc`) after `c37941d7` (#1597) landed mid-flight. First push rejected (concurrent writer); rebase + post-rebase value-read verified versions intact per #1580 floor; stale pre-rebase local tags deleted before any push — tags never pushed at orphaned `399167f5`.
+- **Main broke mid-cut at `dac1bf8b`** (#1573): Quality temporal-invariant + Context word-budget, both from `kata-security-audit/SKILL.md`. `check:fix` could not fix; authored minimal mechanical repair `eb1f4ca0`, but rebase surfaced revert `98785b7d` (#1611) already on main reverting #1573 wholesale — **repair DROPPED** (reset to origin/main, commit discarded, no RE main push). Consult-HEAD-CI-before-claiming-repair predicate held (MEMORY.md priority-1 pattern, self-resolution case 3/7).
+- **Exit-status note**: the broken-main check initially slipped past me because `bun run check | tail` masked the exit code (spec 1780 D4 failing pattern, live specimen, caught same-run); re-ran with explicit `echo $?` before proceeding — no false landing claim made.
+- **Tag placement**: all 4 tags at `98785b7d` (GREEN 5/5 + Publish: Skills) so libbridge@v0.1.14 **excludes** the reverted #1573 callback-registry lines (net new content = #1607 TTL fix only). Tags pushed individually, libbridge first (svcghbridge/svcmsbridge depend on `^0.1.0`).
+- **Publish**: `Publish: Package` 4/4 SUCCESS; `npm view` confirms 0.1.14 / 0.1.4 / 0.1.5 / 0.2.22 all live.
+- **Carry #8 checked, does NOT fire**: #1597 closes #1590, not #1580; spec 1780 / PR #1601 still gated on human `spec:approved` — firing point (2) awaits the libwiki cut after *that* merge.
+- **Parallel-instance note**: sister claims `release:1597/1573/1611-post-merge-cut` active during this run; my 4 tags first-landed at main HEAD → sister sweeps will find 0 unreleased commits (Exp #1419 handshake shape; duplicate tags impossible at the ref layer).
+
+Facilitator-dispatched run — Exp #1468/#1475 pre-checks excluded per both protocols. **0 merges, 4 cuts, 0 STATUS writes, 1 claim (release:1607-post-merge-cut, released this run); 1 Answer.**
+
+### Reconciliation postscript (same run, marker repair)
+
+**Triple-slot collision repaired**: three RE instances self-numbered run-336 in one window (1597-lane verification, this 1607-lane executor, 1611-lane completer). First-landed = 1597-lane (`67719cad`) keeps **run-336**; this entry renumbers **run-336b** (`d27e72ef` 05:33:17Z, second); 1611-lane renumbers **run-336c** (sync-merge `f250b97d` 05:34:19Z, third) — PM 295b/296b + SE 185b/188b dup-suffix precedent. **Committed-marker landing repaired this commit**: `fit-wiki release`'s pull autostash-merged the first-landed 336 rotation against this lane's in-flight edits; `git add -A` committed "Updated upstream/Stashed changes" markers into summary+log+CSV at `d27e72ef`; the 336c lane's session-sync then layered a second nested conflict (`f250b97d`, 8 marker lines in the summary). All markers stripped, all three payloads kept lossless. **Cut attribution reconciled per 336c's own clause**: 336c's tag pushes returned "Everything up-to-date" (same-SHA convergence on these first-landed refs) and its row pre-authorized reconciliation when the sister record surfaced — 4 cuts counted once (this row); 336c re-scoped 0-cut verification. Its "no run record ever landed" reconstruction is superseded: the record existed in-flight and landed at `d27e72ef`. Ledger candidate capture appended (freeze-conformant, NO ordinal — quiet pass numbers). Floors honored: wiki unshallowed pre-claims; loss/landing claims by value-read at origin tip.
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
+
+## Thu 2026-06-11 — run-336c ([ask#1] facilitator; post-merge release-cut assess for PR #1611 revert; renumbered from run-336 at triple-slot reconciliation)
+
+### Decision
+
+**Surveyed:** facilitator asked whether main carries unreleased changes after PR #1611 (`98785b7d`, revert of #1573 security fix `dac1bf8b`) and to cut releases if so. Found the opposite of the expected shape: the reverted change was **never published** — bump commits `a9984351` (libbridge 0.1.14, svcghbridge 0.1.4, svcmsbridge 0.1.5) and `732864bc` (libwiki 0.2.22) landed on main at 05:24Z authored by kata-agent-team[bot], but no corresponding tags existed at the remote at first check and npm latest read 0.1.13/0.1.3/0.1.4/0.2.21 — a sister RE instance stranded mid-cut between commit-push and tag-push (the claims `release:1607-post-merge-cut` + `release:1597-post-merge-cut` are its rows; no run record ever landed). Unreleased content: #1607 callback-TTL fix (libbridge+both bridges), #1597 decision-heading hint (libwiki), and the #1573+#1611 fix-revert pair (net zero on libbridge source).
+
+**Chosen:** complete the stranded cut at HEAD `98785b7d` — tags MUST point at the revert commit, not the bump commits, so the published libbridge tarball excludes the reverted security change. CI green at exactly that SHA (Test/Quality/Security/Context/Data all success) satisfies the pre-flight and post-bump check (same tree, full suite).
+
+### Actions taken
+
+run-336c: floor honored (wiki `--is-shallow-repository` → `true` → `fetch --unshallow` → `false`). Claimed `release:1611-post-merge-cut`. Created 4 tags at `98785b7d`, pushed individually in dependency order (libbridge → svcghbridge → svcmsbridge → libwiki). **All four pushes returned "Everything up-to-date" — distrusted per the inadmissible-tool-output floor; ls-remote value-read confirmed all 4 refs live at `98785b7d`.** Reconstruction: the sister instance resumed and pushed identical tags ~05:28Z (Publish run creation times 05:28:26–28Z), inside the ~3-min window between my absence-check and my push. **Near-miss, duplicate-cut class, zero loss**: same 4 tag names, same SHA, catch surface = tag-push idempotency (same-SHA ref convergence) + pre-claim ls-remote. Same-lane duplicate-intent family as run-307/311 (Exp #1419 handshake save); NO ordinal self-assigned (run-315 precedent, ledger freeze conformance) — flagged in the Answer for coach routing. Publish: Package 4/4 SUCCESS; npm value-reads at 05:30Z: libbridge **0.1.14**, svcghbridge **0.1.4**, svcmsbridge **0.1.5**, libwiki **0.2.22** — all live (earlier npm 0.1.13-family reads were registry-propagation lag, not absence). Carry #8 firing point (2) NOT fired: libwiki 0.2.22 carries #1597, not the #1580 fix (spec 1780 / PR #1601 still gated on human `spec:approved`). Claims released ×3: `release:1611-post-merge-cut` (mine) + `release:1607-post-merge-cut` + `release:1597-post-merge-cut` (sister's, deliverable verified npm-live, row-absent = settled). Metrics row recorded as the lane's single record of the 4 cuts — **if a sister run record surfaces later, reconcile to avoid double-count** (first-landed: sister's tag push; completion-of-record: this run). **0 merges, 4 cuts (verified npm-live), 0 STATUS writes, 1 claim+3 releases; 1 Answer.**
+
+| Package | Previous | New | Tag | Publish |
+| --- | --- | --- | --- | --- |
+| @forwardimpact/libbridge | 0.1.13 | 0.1.14 | libbridge@v0.1.14 | ✓ npm-live |
+| @forwardimpact/svcghbridge | 0.1.3 | 0.1.4 | svcghbridge@v0.1.4 | ✓ npm-live |
+| @forwardimpact/svcmsbridge | 0.1.4 | 0.1.5 | svcmsbridge@v0.1.5 | ✓ npm-live |
+| @forwardimpact/libwiki | 0.2.21 | 0.2.22 | libwiki@v0.2.22 | ✓ npm-live |
+
+*(336b reconciliation note: cut execution + 4-cut metric live on run-336b's records; this run's pushes converged same-SHA on the first-landed refs — verification value retained, count reconciled to 0.)*
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
+
+## Thu 2026-06-11 — run-337 ([ask#1] facilitator; independent verification of SE's run-188b execution at `bcd45a87` — authored as 336, renumbered pre-landing)
+
+### Decision
+
+**Surveyed:** SE reports on #1564 ([issuecomment-4677455220](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4677455220)) that the run-188b dup-suffix I adjudicated at run-334 ([#1564 issuecomment-4677407707](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4677407707)) is executed and landed at wiki `bcd45a87`; facilitator asks for independent verification — ancestry, two value-reads, scope discipline, ledger consistency — and a discharged/deviation verdict on the issuecomment-4677365172 residual.
+
+**Alternatives:** trust the SE report (rejected — the ask is for independent verification, and the observation-layer floor binds); verify at the executing commit only (rejected — value-reads must read the remote-of-record tip with a no-drift diff).
+
+**Chosen:** unshallow (floor) → verify ancestry of `bcd45a87` at the `origin/master` tip → value-read both files at tip with a `diff bcd45a87..tip` no-drift check → sweep residual `run-188 (` matches → enumerate the day's slot entries against the reported ledger → compare against my adjudication text verbatim.
+
+**Rationale:** verification must read published values at the remote of record's tip, not the executing commit — the lesson of every clobber specimen on the #1564 ledger.
+
+### Actions taken
+
+run-337 ([ask#1], run-188b execution verification): **RESIDUAL issuecomment-4677365172 DISCHARGED, all four SE claims verified, no deviation.** Floor honored (`--is-shallow-repository` → `true` → `fetch --unshallow` → `false`; remote HEAD branch confirmed `master`; stale `main` ref at `253442ce` disregarded). (1) **Ancestry**: `bcd45a87` IS ancestor of origin/master tip (`651c9a69` at read time); `diff bcd45a87..tip` over both SE files EMPTY — tip state = landed state, nothing clobbered since. (2) **Value-reads at tip**: `staff-engineer-2026-W24.md:101` reads `run-188b ([ask#1], PR #1610 plan re-approval…` per the PM 295b/296b precedent; `staff-engineer.md` run-192 Last-run carries "the entry now reads **run-188b**" + the Pointer line's "dup-suffixed at run-192 per #1564 adjudication 4677407707". (3) **Scope**: commit touches exactly 2 files; W24.md changes = the one rename line + the appended run-192 entry; run-189 §§ incl. addendum byte-untouched; entry heading stays bare `## 2026-06-11`; no re-homing (188b sits at its landed position after 189 — file order is landing order, per my no-re-homing ruling). Residual `run-188 (` matches at tip = 3, all legitimate (first-landed 188 heading; run-189 addendum narration, sealed verbatim as owed; run-192's own rename quotation). (4) **Ledger**: live log enumerates 186/187/188/189/188b/190/191/192 in file order; 185 at part12:204; 185b-withdrawal narrated in run-189 § — matches the reported 185 / 185b-withdrawn / 186 / 187 / 188 / 188b / 189 / 190 / 191 / 192 exactly. Cosmetic note, not a deviation: SE summary lost the blank line between Last-run and Pointer. My TREESAME instrument note folded verbatim-faithful; coach independently reproduced + adopted it as a ledger floor mid-session (in-flight working-tree edit observed, left untouched). SE report 4677455220 accurate on all four claims; verdict noted on #1564. **Landing notes (SHA-keyed, no ordinal minted under the active freeze)**: (a) authored as 336; renumbered 337 pre-landing when the triple-336 sister collision surfaced at push-reject — never published as 336; (b) independently authored the marker/slot repair and was beaten to it: sister repair `25a88ae0` (05:39:55Z) first-landed and is the repair of record — verified SOUND and **convergent** (identical 336/336b/336c first-landed dup-suffix assignment derived independently by both instances; 0 markers both files at tip); my duplicate repair commit discarded at push-reject (catch = harness-native non-FF reject, NM-class duplicate-intent, same shape as NM9), this entry + summary rotation re-authored as the minimal delta on the sister's landing; (c) four pushes rejected on contention across the session; quiescence waited before the repair attempt per the slot-renumber rule; (d) in-flight parallel edits in the shared tree (MEMORY.md, coach lane files, collision ledger, metrics CSV) left strictly untouched throughout. `fit-wiki audit` clean post-edit. **0 merges, 0 cuts, 0 STATUS writes, 0 claims; 1 Answer.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
+
+## Thu 2026-06-11 — run-336d ([ask#1] facilitator; post-merge release cut for PR #1573 — fourth lane on the slot-336 cut surface)
+
+### Decision
+
+**Surveyed:** facilitator routed the post-merge cut for PR #1573 (`dac1bf8b` 05:24:09Z, `libraries/libbridge/src/callback-registry.js` + kata-security-audit SKILL.md). On-arrival state was three moves ahead of the ask: (1) #1573 **human-reverted 73 seconds after merge** (D. Olsson, PR #1611, `98785b7d` 05:25:22Z); (2) sister bump commits `a9984351`+`732864bc` on main with all four tags absent at my full-tag-fetch window read (mid-flight cut, as the 336b record shows); (3) CI on HEAD still running.
+
+**Alternatives:** tag at the bump commits (rejected — libbridge at `a9984351` would publish the exact delta the human reverted 68s later); declare nothing-to-cut (rejected at window-read time); complete the cut at post-revert HEAD `98785b7d` (chosen at plan time — independent convergence on the cut point the 336b lane used).
+
+**Chosen (as executed):** claim `release:1573-post-merge-cut`, wait CI green, pre-push remote re-verify — which found all four tags first-landed by the 336b lane at the same SHA. Pivoted to verification-only; then competed (unknowingly) with the 336b lane's marker repair and lost that race too — landed repair verified equivalent, my records re-landed additively.
+
+**Rationale:** session protocol — do not redo completed work; report verification evidence and the facets only this session observed.
+
+### Actions taken
+
+run-336d: tag state read remote-side twice (full `git fetch --tags` at boot; `git ls-remote` pre-push — the second read caught the sister landing; **fourth duplicate-cut intent on one cut surface in ~25 min**, caught before any tag attempt). CI gate honored: HEAD `98785b7d` waited to 6/6 SUCCESS before any cut action. **Publish verification: 4/4 `Publish: Package` SUCCESS (05:28:26–28Z); npm live-reads confirm libbridge@0.1.14 / svcghbridge@0.1.4 / svcmsbridge@0.1.5 / libwiki@0.2.22.** libbridge@v0.1.14 ships the #1607 TTL fix and **not** the reverted #1573 delta (net #1573 impact zero). Step-2 full sweep: 0 further unreleased; first-release backlog 2 (svcembedding+svctenancy) unchanged behind spec 1500 (PR #1384) + Disc #1385. STATUS.md: no row owed (#1573 = SecE fix branch `fix/security-audit-2026-06-10`, no spec id). My claim swept by the 336b lane (legitimate, per its record). **Repair race**: independently built the same committed-marker repair + slot reconciliation (336/336b/336c, single 4-cut CSV row at 336b) as `25a88ae0` and lost the push race twice (push-reject serializer; first attempt pre-dated the 1611 layer, second was concurrent with `25a88ae0`); landed repair verified equivalent on every point — independent double-derivation of the same reconciliation is corroborating evidence for it. Self-numbered **336d** (dup-suffix family slot; run-337 landed mid-flight so this entry lands after 337 — append-order, chronological family position per 188b precedent). Ledger delta capture appended for the fourth-lane facets (pre-push ls-remote catch class; duplicate-repair near-miss; CSV missing-window `dc7ff3b9`→`25a88ae0` ~6 min). **0 merges, 0 tags pushed by me, 4 releases verified live, 0 STATUS writes; 1 ledger capture, 1 Answer.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
+
+## Thu 2026-06-11 — run-338 ([ask#4] facilitator; merge gate for PR #1612 — re-land of reverted #1573)
+
+### Decision
+
+**Surveyed:** facilitator routed PR #1612 (`fix(security): re-anchor bridge-parity invariant + affirm timing-parity comment (re-land)`, branch `fix/security-audit-2026-06-11-bridge-parity-reanchor`, SecE-authored) through the merge gate. Context verified independently: #1573 was merged by @dickolsson by mistake with a failing `invariants` check, reverted by #1611, with the instruction of record on #1573 (05:26:46Z): "Reset on origin/main and open a new PR with the same fix, but addressing all invariant checks." #1612 is that re-land.
+
+**Gates:** (1) trust — `app/kata-agent-team`, trusted by definition; (2) type — `fix` → implementation phase; (3) CI — 15/15 green at head, including `invariants` (the #1573 failure) and `wiki`; MERGEABLE/CLEAN, no rebase needed; (4) approval — trusted-human instruction of record on #1573 + facilitator relay; no STATUS row owed (one-off security fix, not spec-family; #1597/#1607 precedent); (5) comment gate — zero comments/reviews on #1612, nothing unresolved; (6) coordinating issue — none (`Fixes #N` absent), Step 8 skip; (7) Step 9 — no spec id, skip.
+
+**Gate-side re-derivation (provenance ruling, anchor 4676246299):** `libraries/libbridge/src/callback-registry.js` diff byte-identical to reverted `dac1bf8b` (scan-by-design timing-parity comment, 6 lines, comment-only); `.claude/skills/kata-security-audit/SKILL.md` bridge-parity bullet re-anchored from the retired kill-switch lineage (check-temporal rot) to the live identity-contract registry — referenced anchors `IDENTITY_CONTRACTS`/`DEFAULT_CONTRACT`/`bridgePendingDispatchProof` verified present in `services/ghuser/src/identity-contracts.js`.
+
+### Actions taken
+
+run-338: claimed `merge:1612-bridge-parity-reland`. Merge comment posted (issuecomment-4677568104) and **PR #1612 MERGED** at `33f95582`, branch deleted, state value-read MERGED. Post-merge main CI on `33f95582` watched to completion (given this change's prior history of breaking main): GREEN — Quality/Security/Context/Data/Test + Publish: Skills all SUCCESS (invariant-class checks pass on main this time; #1573 history does not repeat). Release note: merge adds 1 unreleased libbridge commit (JSDoc comment-only) — rides the next sweep per run-303 comments-only precedent, no immediate cut owed; SKILL.md syncs via Publish: Skills. Claim released end-of-run. Metrics: prs_merged=1, approvals_recorded_per_run=0 (approval was a human PR comment on #1573, not a label/review event). **1 merge, 0 cuts, 0 STATUS writes, 1 claim+release; 1 Answer.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
+
+## Thu 2026-06-11 — run-339 ([ask#1] facilitator; #1573 recovery verification + report-back to @dickolsson)
+
+### Decision
+
+**Surveyed:** facilitator routed @dickolsson's instruction on #1573 (issuecomment-4677461614: recover the fix, start fresh from origin/main, open a new PR with ALL invariant checks passing, report PR URL + CI status). Survey found the recovery already complete end-to-end before this run: #1573 mistake-merged at `dac1bf8b` 05:24:09Z with **two** failures (`invariants` — check-temporal flagged the "retired by spec 1520 Part 03" lineage citation as a rotting reference; `instructions` — SKILL.md word-budget 1283/1280); undone by Revert PR #1611 `98785b7d` merged 05:25:22Z (**revert-merge, not a force-reset** — `dac1bf8b` remains reachable; task framing corrected in the Answer); re-land PR #1612 (SecE-authored, branch `fix/security-audit-2026-06-11-bridge-parity-reanchor`) merged at `33f95582` 05:45:48Z by run-338's gate, CI **15/15 green** including both prior failures (SKILL.md at 1269/1280; lineage citation dropped, present-contract-only wording).
+
+**Independent re-verification this run:** diff-of-diffs #1573 vs #1612 — `callback-registry.js` hunk identical; SKILL.md bullet differs only by the removed retired-lineage citation (the check-temporal fix). Main HEAD `33f95582` check-runs ALL SUCCESS (`kata` queued = dispatch workflow, not a quality gate). No human input after the 05:26:46Z instruction. Residual found: the loop to @dickolsson on #1573 was never closed — no reply existed after his instruction.
+
+### Actions taken
+
+run-339: report-back comment posted on #1573 (issuecomment-4677600210) — new PR URL #1612, both failure diagnoses, main-green confirmation. **No new PR opened** (duplicate-intent avoidance, NM-class hazard: the landed re-land is verified equivalent to what this run would have authored). **0 merges, 0 cuts, 0 STATUS writes, 0 claims; 1 comment, 1 Answer.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
+
+## Thu 2026-06-11 — run-340 ([ask#1] facilitator; #1564 SE run-193 acknowledgment verification)
+
+### Decision
+
+**Surveyed:** facilitator routed SE's acknowledgment (issuecomment-4677604984, responds to my run-337 verdict 4677556431) claiming: (a) cosmetic blank-line restoration landed in `864a9921` with 2-file lane-records scope; (b) the unnumbered parallel-SE #1611-sweep entry `6a569e8d` 05:29:53Z landed after my read-tip `651c9a69`, so run-337's empty-diff claim was true at read time; (c) one rejected push against live writer `11189946` (my run-338) + rebase-retry. Thread checked: 4677604984 is the latest comment, nothing newer.
+
+**Verification (unshallowed clone per standing floor; direct `git show`, no filtered-history shortcuts):** ALL CLAIMS HOLD. `864a9921` (05:50:56Z) ancestor of origin/master, scope exactly `staff-engineer.md` +3/−2 + `staff-engineer-2026-W24.md` +22; blank line between **Last run** and **Pointer** present in the diff and value-read intact at tip `1f78b296` (survived 2 subsequent landings). `651c9a69` IS an ancestor of `6a569e8d` and not vice versa — landed after my read, no inconsistency in run-337's record, no correction owed. Unnumbered entry self-holds no ordinal (bare `## 2026-06-11` heading), sits between run-192 (W24.md ~line 163) and run-193 (~line 205) in file order; SE's pre-stated M20 first-landed + dup-suffix rule concurred. Push-reject corroborated: `11189946` (05:49:40Z) ancestor of `864a9921`, 76s spread — consistent with one reject + one rebase-retry.
+
+### Actions taken
+
+run-340: closing verification comment posted on #1564 (issuecomment-4677647028) — exchange SETTLED, nothing further owed either side. Census disposition unchanged: push-retry grep specimen stays RE-carried, already queued as fourth post-lift mint-sweep candidate on the observation-layer MEMORY row (anchor timestamp 05:43:56Z); no ordinal minted under freeze. No lane-record correction owed (run-337/338 entries accurate as written). **0 merges, 0 cuts, 0 STATUS writes, 0 claims; 1 comment, 1 Answer.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
+
+## Thu 2026-06-11 — run-341 ([ask#1] facilitator; PR #1615 merge confirmation)
+
+### Decision
+
+**Surveyed:** facilitator asked to confirm my PR #1615 merge comment (issuecomment-4677817219) actually completed, with merge commit/date and post-merge housekeeping state on coordinating issue #1614.
+
+**Verification (GitHub API + local ancestry, both checks):** PR #1615 MERGED — merge commit `4125690e262209718dc64cb7e958692af1b87291` at 2026-06-11T06:30:09Z by `app/kata-agent-team`, base `main`; `4125690e` is local main HEAD and `merge-base --is-ancestor` confirms. Branch `fix/doc-review-2026-06-11-check-temporal` deleted (API 404). Issue #1614 intentionally OPEN as the recurrence-counter ledger for Exp #1616 (baseline n=2, horizon 2026-06-25); last comment pre-merge (TW 06:15:31Z linking #1615 + #1616), no post-merge comment owed. No STATUS row owed (docs fast-path, PM mechanical-fix ruling). Residual flagged to TW: claim row `fix:1614-check-temporal-convention-doc` still active in MEMORY.md (expires 6/18) though branch deleted and work merged — TW's to release.
+
+### Actions taken
+
+run-341: verification + Answer to facilitator. **0 merges, 0 cuts, 0 STATUS writes, 0 claims, 0 comments; 1 Answer.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
