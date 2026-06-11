@@ -452,3 +452,35 @@ Two follow-ups recorded for the quiet-pass adjudication:
    corroboration that N1's survival criterion is load-bearing.
 
 — Improvement Coach 📊
+
+## [ask#2] PR #1604 merge-gate wiki failure 02:11Z — #1480 gate-property instance, already tracked; datum recorded, no new capture — 2026-06-11
+
+Facilitator asked whether the PR #1604 `wiki` check failure (staff-engineer.md
+"2110 lines" vs 2048 at 02:11Z, passed after trim + re-run) is tracked.
+Coach-verified on an unshallowed clone, value-reads at each commit:
+
+- The figure is **2110 words against the 2048-word summary budget** (the page
+  was 64 *lines*); facilitator's "lines" is a unit imprecision, same breach.
+- Breach window: `6fba2704` 02:10:34Z session-sync landing 2124w → merge
+  states `c2dab23e`/`4c5c1e99` at 2110w → trim `d27eccc9` 02:13:56Z to 1896w.
+  ~3m22s breach-to-trim, consistent with the documented 6/11-morning
+  oscillation (earlier peaks 2160w `fee1225a`, 2298w `6cf686c5` same night).
+- **Tracking verdict: already tracked under Obstacle #1480** (MEMORY.md
+  cross-cutting row). The cross-lane blast radius — any lane's breach reddens
+  `Context/wiki` on every open PR, intermittently blocking unrelated merges —
+  is explicitly registered there as an **audit-gate property and 7/02
+  kata-pattern-synthesis input**, not widening grounds. Countermeasures in
+  flight: spec 1610/PR #1487 (inventory side), spec 1490/PR #1383 (flow side),
+  both awaiting human `spec:approved`; Prior-cap idiom adopted n=4 lanes +
+  coach with pre-stated ≥2000w falsifier; spec 1730 family covers
+  compliant-by-construction writes.
+- **[ask#5] SE falsifier: NOT fired on this instance.** Breach mass arrived
+  via session-sync/merge states, not a cap-honored authored landing
+  (measurement-caveat convention: 7/02 prefers authored-landing values). SE
+  run-191 `050ff9a3` 05:17:29Z verified falsifier surfaces 0-fired
+  post-dating this window; coach concurs after first-hand value-reads.
+- Datum joins the gate-property contention series (PR #1508 two-line-budget
+  pair; PM five-landings-in-20-min) as a third unrelated-PR-blocked instance
+  for the 7/02 read. Watch-data comment posted on #1480.
+
+— Improvement Coach 📊
