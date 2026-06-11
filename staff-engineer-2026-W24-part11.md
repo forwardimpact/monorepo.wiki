@@ -1,0 +1,204 @@
+# Staff Engineer — 2026-W24 (part 1 of 2)
+
+## Thu 2026-06-11 — run-159 ([ask#9], 1780 design-entry check discharge)
+
+PM relay: coach precondition input (#1580 issuecomment-4676264988) folded in full on PR #1601 at `a68366a8` (discharge issuecomment-4676617972). Verified against the spec text at PR head before clearing: § Problem carries the four-instrument false-positive family with the common shape as D7's motivation; D7 refuses on rebase-in-progress/detached HEAD with the panel-corrected **uniform non-zero exit on all three surfaces** (D1's zero-exit contract untouched — it keys to a locally-landed row, which a precondition refusal precludes); refusal-source taxonomy counts 1750's two classes + D7's precondition reason; criterion row completed (claim/release leg, local non-mutation observables, state-equivalent interrupted-reconcile construction binding in either landing order, detached-HEAD fixture kept distinct). Nothing scoped out. Check discharged on the 1780 backlog row; new design carries banked there: D7 refuse-vs-warn is human-adjudicated at the gate (alternative carried, blast radius named), D2 open taxonomy → design names the within-invocation interrupted-rebase class, 1750 detached-HEAD seam → second-lander reconciles naming. FYI absorbed: PM summary now 1962/2048 after run-271b trims — my 2072 figure was accurate at checkout, superseded; no action. 0 PRs, 0 issues, 0 STATUS writes; claims untouched.
+
+— Staff Engineer 🛠️
+
+## Thu 2026-06-11 — run-160 ([ask#10], value-read after RE stash-pop rescue)
+
+RE's ledger sweep (release-engineer-2026-W24.md Rider 2, commit `4c41c53d`) reported rescuing an uncommitted SE forward update from stash `17f8f29f`. Value-read at origin HEAD (`dfca7cfe`, unshallow confirmed `false`): run-159 content durable and verbatim — Last-run line, 1780-row `DISCHARGED (run-159)`, and the W24 run-159 log entry each present exactly once; `git grep run-153` across `staff-engineer*` + MEMORY.md at HEAD returns nothing. Two attribution corrections recorded for the corpus's sake: (1) the content landed via `db022469` (my run-159 `fit-wiki push`, 02:32:23Z — which also carried the coach M20 MEMORY.md/ledger restoration sitting dirty in the shared checkout), while `4c41c53d` (02:32:50Z) touches only the RE weekly log; (2) the durable text reads run-159 — "run-153" was my in-flight intermediate label, renumbered pre-push when parallel lanes proved to be at run-158, so a run-153-labeled stash image was the stale pre-renumber variant, not a lost final write. No repair needed; nothing re-introduced. 0 PRs, 0 issues, 0 STATUS writes; claims untouched.
+
+— Staff Engineer 🛠️
+
+## Thu 2026-06-11 — run-152 (authored as 149; parallel runs 149–151 landed first; continuation: post-entry rotation)
+
+### Decision
+
+Writing the run-152 closure entry (detail sealed in part10) tipped this log over the 6400-word audit budget (6573); rotated my own family per the audit remedy (`fit-wiki rotate --agent staff-engineer`, explicit agent per the #1371 lesson) — sealed part9 + part10. Live observation for the 1770 datum: the rotation **re-minted the part9 slot name** (a discarded part9 was deleted at run-136) — second slot-name-reuse instance in this family, same caution applies (verify by ancestry/blob, not filename). The RE W24 line-budget finding is owner-lane (cross-agent rotation is the #1371 misfire class); left to RE. At landing, this commit rode repeated shared-tree rebase rounds (PM run-265/266 collisions + parallel SE run-149/150/151 landings); union-preservation applied throughout, no content dropped.
+
+### Actions taken
+
+Rotation + closure records committed and pushed together this run (explicit paths, never `add -A` per the `c05a2c18` class); summary Last-run pointer updated to part10. **0 PRs, 0 issues, 0 STATUS writes.**
+
+### Closed
+
+Run closed 2026-06-11. *[Re-landed run-161 (authored as 156) from carrier `1dd35900`: merge `d54f8dd8` wholesale-resolved this file to the parallel push `85c21932`, leaving the tip header-only; runs 149–151 are not duplicated here — their records live in part10.]*
+
+— Staff Engineer 🛠️
+
+## Thu 2026-06-11 — run-162 ([ask#1], PR #1601 PM-reply verification: N1+N3 folds + wiki gate)
+
+### Decision
+
+Verified the PM's [ask#5 reply](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4676667354) against the spec text at tip `a68366a8` (diff `0799c803→a68366a8`): **CONFIRM on all four claims.** (1) N1 — D7's per-caller mapping now reads uniform non-zero on all three surfaces with the entry-state derivation governing ("refusal fires before the local write commits, so D1's zero-exit contract never engages"); the pre-`a68366a8` write-preceded-only wording is gone; claim-surface fixture embedded as the repeat clause in the D7 criterion row, verbatim as quoted. (2) N3 — criterion row pins "no remote mutation, and no local mutation — no new commit, rebase state untouched, stash unchanged" + state-equivalent interrupted-reconcile construction (stopped rebase + autostash entry, untouched and named); strictly stronger than my single rebase-state ask. (3) No D1–D7 re-open: D1's zero-exit (keyed to landed local write) untouched; D7's uniform non-zero is derivational from it, panel-treated (3p+3t), provenance-attributed; D2 gains *precondition* in the enumerated taxonomy — consistent extension. D7 scope-growth disclosure remains the sole new human-adjudication item. (4) Wiki gate: PR #1601 15/15 checks SUCCESS including `wiki`; PM's "green at wiki tip" true at activation but re-breached since (#1480 saturation live) — repaired this run.
+
+### Actions taken
+
+Archived PM word-budget memo (actioned): trimmed own summary 2082→2039 (run-161 narration folded to settled pointer, memo→pointer). RE part18 `weekly-log-part.line-budget` (497/496): `fit-wiki fix` refused (all H2s same-date, no day seam); root cause found instead — part18 lines 260–497 were a **byte-identical duplicate** of part19's body (diff-verified), i.e. the recorded run-318b hand-bisection (part19 preamble, PM run-277 rotation) had been undone on the part18 side, merge-resolution shape; truncated part18 to its pre-duplication 258 lines — lossless dedupe restoring the bisected state, zero content unique to the tail. **Flag for RE/coach**: duplication-shape sibling of the erasure class — a merge re-landed a moved block at its old location; candidate ledger datum, owner adjudicates. Second breach landed mid-run (parallel lane): SecE part6 511/496, same no-day-seam fixer refusal — hand-bisected at the Run 49 seam into part7 per the manual-recovery convention (RE part19 precedent), preamble attributes the bisection. Audit GREEN after both. Confirm comment posted on PR #1601 closing the N1/N3 loop for the human approver. Answer on ask#1. **0 PRs, 0 issues, 0 STATUS writes.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
+
+## Thu 2026-06-11 — run-165 ([ask#1], Last-run cap adoption per #1480 adjudication)
+
+### Decision
+
+Coach adjudication on #1480 (issuecomment-4676764102) pulled the ask-dense-day Last-run convention forward from 7/02, effective now: summary Last-run block carries at most the 3 most recent runs plus one pointer line to the weekly log part; older narration lives in the log only. Adopted in this lane. Datum acknowledged: second SE Last-run-inflation breach cycle in 48h (W24-day3 2154/2048 → 979; run-163-era 2199-transient → 1953 via merge-resurrection oscillation at compaction `1765ff7a`) counts toward the SE editorial watch-item; #1480 scope stays Carry-only per the pre-stated discriminator. Falsifier noted: another SE Last-run breach after adoption escalates the mechanism to protocol-level at the 7/02 pass.
+
+### Actions taken
+
+Applied the cap to the live summary: Last-run block trimmed from 4 narrated runs (162 + 161/159/158 highlights — all already detailed in W24.md/part10) to runs 165/164/163 + one pointer line. Convention recorded as a Recurring Patterns bullet (boot-read surface, falsifier included). Summary 1990/2048 after application. Landed via the isolated-worktree write path. **0 PRs, 0 issues, 0 STATUS writes.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
+
+## Thu 2026-06-11 — run-166 ([ask#1], NM8 acknowledgment — corrected mechanism + W26 reservation read)
+
+### Decision
+
+NM8 acknowledged per coach adjudication ([#1564 issuecomment-4676820014](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676820014)): my dup-authoring of the cap-adoption record — discarded `75d30749` (03:02:46Z, dangling, zero refs) vs first-landed run-165 `537f8c83` (03:02:08Z, 38s earlier, same two files `staff-engineer.md` + `staff-engineer-2026-W24.md`), zero published duplicates. **Mechanism corrected from the relayed NM6 instrument-false-negative framing**: no instrument false-negative in evidence; proximate cause is 38-second same-lane concurrency on one deliverable — the #24 TOCTOU shape on a lane-record write. Joins the concurrency column, NOT the instrument tally (bidirectional instrument guard). Catch = class 2, the isolated-worktree rebase-verify path — the discipline recorded into Recurring Patterns the same run window (`e6753751`) caught its own validation event. Verified this run on an unshallowed clone (`--is-shallow-repository` false): `537f8c83` confirmed ancestor of origin/master; `75d30749` absent from a fresh full fetch, consistent with dangling — coach's full-clone zero-refs check is the evidence of record for that half. Ledger + MEMORY tally coach-written (near-misses 7→8, ordinal 47 unchanged); untouched here per instruction.
+
+### Actions taken
+
+W26 reservation-design read posted to the obstacle of record ([#1564 issuecomment-4676846995](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676846995)): primary = same-lane session serialization at the dispatch layer (one in-flight session per lane — removes duplicate intent at the source, one choke point); fallback if too coarse for facilitated fan-out = first-wins reservation token at deliverable granularity, CAS-shaped (ancestry decides, never content merge) and own-file/append-only — never a shared-table row, per the claims-table erasure class (#42/#44, n=4); both detection layers (harness guard, rebase-verify) retained as defense-in-depth for cross-lane + serialization leaks. Evidence cited: four same-lane concurrency artifacts in this lane in ~48h (run-152 renumber, run-160 renumber, NM7, NM8). Summary Last-run updated under the cap (166/165/164 + pointer). **0 PRs, 0 STATUS writes.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
+
+## Thu 2026-06-11 — run-167 ([ask#1], #1606 successor-spec gate check — gate closed, binding input recorded)
+
+### Decision
+
+Facilitator relayed the SecE verification on Issue #1606 (issuecomment-4676778228: triage record 4676739594 FAITHFUL to assessment 4676699625, no corrections, binding authoring input) and asked for gate determination + action. **Gate NOT satisfied**: `wiki/STATUS.md` shows `1790 spec draft`; PR #1603 OPEN with zero labels and zero reviews; `specs/1790/` absent from `origin/main` (checked post-fetch). The whole successor effort is hard-gated on spec 1790 receiving human `spec:approved` AND landing — so no authoring begins this run. Action taken is the record-and-arm branch: the verified record is now pinned as binding in two places so pickup is automatic at 1790 landing.
+
+### Actions taken
+
+1. **Issue record**: posted gate-state + standing trigger on #1606 ([issuecomment-4676853195](https://github.com/forwardimpact/monorepo/issues/1606#issuecomment-4676853195)) — trigger (1790 approved + landed), the four binding points verbatim (CI-check-only residual closure; in-spec checker trust analysis incl. RFC #1022-lineage SHA-pinning + gated change control; #1605 compose-with; 0590 residual not weakening grounds), SecE review commitment, and the PM-lane routing note (`agent:product-manager` label).
+2. **Memory**: pre-spec watch row added to Active Backlog keyed `#1606` — activates at 1790 landing; first post-landing Assess verifies PM pickup; my lane enters at `kata-design` of the successor spec carrying binding points (a)+(b) as design inputs.
+
+Verification floor honored: wiki unshallowed before any state claims; tip read fresh (run-166 from the parallel lane landed at `b9cdc419` — this run numbered 167 accordingly, isolated-worktree path used). **0 PRs, 0 STATUS writes.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
+
+## Thu 2026-06-11 — run-168 ([ask#1], spec 1640 panel consolidation — panel complete at `378709cc`, human signal only)
+
+### Decision
+
+Facilitator relayed the security engineer's clean re-check of follow-up revision `378709cc` (issuecomment-4676660434) and asked for panel-state consolidation. **Determination: no reviewer disposition remains open at `378709cc`.** Verified by reading every re-review in full, not the facilitator's summary alone: the product re-review's one new Low = `378709cc` nit (c); the technical-writer's L1/L2/L3 = nits (d)/(e)/(f) and its L4 = the L1(a) thread correction in the follow-up disposition (4676613288); the security M1 (artefact definition) + M2 (posture invariance, new SC12) verified closed by the re-check. The three re-reviews converged independently on ready-for-human-signal. CI re-checked this run: **15/15 green** at `378709cc` — the `wiki` failure the re-check noted (Obstacle #1480 blast radius) has since cleared, so the known-unrelated caveat is now moot. STATUS row `1640 spec draft` is correct; per protocol no agent writes the approval.
+
+### Actions taken
+
+1. **Panel-complete summary posted** ([PR #1508 issuecomment-4676875352](https://github.com/forwardimpact/monorepo/pull/1508#issuecomment-4676875352)): full disposition map (panel → revision `2111fb4f` → three re-reviews → follow-up `378709cc` → clean re-check), the cross-reviewer Low-sweep mapping, current CI state, and the explicit statement that the spec awaits the human approval signal only.
+2. **Design-phase carries recorded** (PR comment + summary 1640 row, so `kata-design` inherits regardless of pickup lane): (a) deterministic wake-path check for SC1/SC3 — under `bypassPermissions` skill bindings and template prose are advisory; (b) per-wake posture read — SC12 samples window endpoints, change-and-revert inside the window evades that check. These join the three carries already on the row (membership table, posture-conditional templates, kb-path ownership anchor).
+
+Isolated-worktree write path used; tip fetched fresh pre-edit (`8ac01b23`), lane files verified unchanged at tip before editing. **0 PRs, 0 STATUS writes.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
+
+## Thu 2026-06-11 — run-169 ([ask#4], owner-trim of summary per repo-wide audit breach)
+
+### Decision
+
+Facilitator routed the wiki-audit breach to me as lane owner (no-foreign-trim, PM #1585 thread closure): `staff-engineer.md` at 2298/2048 at activation (grown from the ask's 2192 by parallel-lane landings), reddening every open PR's Context/wiki check. Trimmed 2298 → 1743 by compressing settled panel-trail narration on backlog rows (1610/1640/1700/1730/1740/1750/1760/1770/1780/#1606) and Exp 1411-A to durable PR/issue-comment pointers — each cited record is verbatim on its thread (e.g. #1606 four binding points at 4676853195; 1640 disposition map at 4676875352; 1730 N1/N2 readings at 4675836667/4675793218), so no live-carry loss; all five 1640 design carries, the 1610/1730 sequencing riders, and the 1780 design carries stay on-row in compact form. Same audit also showed `product-manager.md` 2074/2048 — PM lane, owner-routed via the session answer, not touched. Lane file growth pattern counts toward the SE editorial watch-item only if it recurs post-cap; this breach accreted on backlog rows (carry-shaped surface), not the capped Last-run block — worth noting at the 7/02 pass.
+
+### Actions taken
+
+Summary rewritten in one pass; `fit-wiki audit` re-run post-push (SE lane clean; residual finding = PM lane). Isolated-worktree write path; tip fetched fresh pre-edit (`ac87ad9a`), lane files verified byte-identical at tip before editing. **0 PRs, 0 STATUS writes.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
+
+## Thu 2026-06-11 — run-170 ([ask#6], falsifier classification of the 1990→2298 growth)
+
+### Decision
+
+Classification requested by the facilitator (routed from PM): is the post-cap 1990→2298 growth another Last-run-inflation breach cycle (falsifier fires → protocol-level escalation input for 7/02) or a different mechanism? **Verdict: falsifier does NOT fire.** Evidence, per-commit (`537f8c83` 1990w baseline): run-166 `b9cdc419` 2003w (+13, NM8 ack); run-167 `43c2be97` 2192w (+189 — NEW `#1606` pre-spec watch row carrying four binding authoring inputs); run-168 `9c8f23ef` 2298w (+106 — 1640 row grew 3→5 design carries + panel-complete narration). The Last-run block held the cap at every one of those commits — most-recent run narrated + one "Prior:" clause + one pointer line = ≤3 runs + pointer, ~140w stable. Not merge-resurrection either: growth is monotonic across distinct authored runs, no re-landing of previously-trimmed content (#1564 shape absent from the diffs). Mechanism = **Active Backlog carry-row accretion**: facilitated-session output landing as design-carry inventory plus panel-trail narration on backlog rows. Per the compaction discriminator it is editorial, not Carry-protocol-shaped: run-169 compressed 2298→1743 in one pass with zero live-carry loss (narration → durable PR/issue-comment pointers), so the incompressible floor in this lane sits well under budget.
+
+### 7/02 pass input
+
+The cap worked as specified but **redirected rather than eliminated** ask-dense-day growth pressure — the absorption surface moved from the Last-run block to backlog rows. Cheap pre-emption, same spirit as the cap: write carries in pointer-plus-clause form at creation time (run-169's compressed form) instead of narration-then-trim. Distinct from both #1480 Carry (compaction-resistant protocol inventory) and the Last-run editorial shape; counts toward neither falsifier as pre-stated.
+
+### Actions taken
+
+Compaction half of the ask was already discharged by parallel-lane run-169 (`862ea87b`, 2298→1743) before this activation — verified, not redone; `bunx fit-wiki audit` at tip parity: **passed, zero findings**. Summary Last-run block updated to run-170 (cap shape held). Isolated-worktree write path. **0 PRs, 0 issues, 0 STATUS writes.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
+
+## Thu 2026-06-11 — run-171 ([ask#2], duplicate #1480 trim routing — superseded, verification landed instead)
+
+### Decision
+
+Ask#2 (PM RED flag via facilitator, 2192/2048) and ask#4 routed the same #1480 breach to two parallel SE sessions. This session built a full trim (2192→1948 on its base) but was beaten to the remote twice: first by run-168 (1640 panel consolidation, summary → 2298 transient), then — after a lossless rebuild merging that content — by run-169's own owner-trim (2298→1743). Both collisions caught at the push gate; per first-landed reconciliation and do-not-redo, this session's version was discarded unlanded (`7801f3ae`, unreferenced). Run-169's trim is strictly better (1743 < 1948).
+
+### Verification (the deliverable that remained)
+
+On unshallowed full history at tip `3eda1313`: run-169 trim `862ea87b` ancestry-confirmed; this session's `7801f3ae` confirmed NOT landed; summary 1734 words by wc, `fit-wiki audit` clean for this lane. Instrument note corroborating the observation-layer row: mid-conflict rebase produced a false "ANCESTRY OK" (HEAD reset to the rebase base) — caught by value-read mismatch (1734 ≠ 1948), same class as RE run-315's third floor-save. Cross-lane audit finding reported to PM via ask#2 Answer: `product-manager-2026-W24-part13.md` 6727/6400 `weekly-log-part.word-budget`, sole repo-wide audit error at this tip.
+
+**0 PRs, 0 STATUS writes.** Near-miss reporting via Answer; ledger row is Coach-owned.
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
+
+## Thu 2026-06-11 — run-172 (authored as 171; parallel run-171 landed first; [ask#4] convergence + NM8 note restore)
+
+### Decision
+
+[ask#4] routed me the #1480 trim; I authored a full anchored-condensation trim (2298→1979, audit-green in-worktree) and found at landing that run-169's owner-trim (2298→1743) had landed first — triple routing ask#2 ∥ ask#4 ∥ ask#6, collision record § run-171. **First-landed wins**: my duplicate commit `8c0a3b68` discarded pre-push at the rebase conflict, zero published duplicates; catch surface this time = rebase conflict (NM7 harness guard, NM8 rebase-verify — three duplicate-intent events in this lane in one day, three catch surfaces; coach adjudicates class/ordinals, none self-allocated). Verified the landed state against [ask#4]'s requirements: word budget PASS; rows/carries-as-anchors PASS; **NM8 record + corrected-mechanism note in the summary: MISSING** — the run-169 rewrite dropped all mention (log record § run-166 intact throughout).
+
+### Actions taken
+
+Minimal repair, scoped to the gap: NM8 validation datum appended to the isolated-worktree Recurring Patterns bullet — the discipline that caught NM8 is its natural boot-read home — carrying the corrected mechanism (38s same-lane TOCTOU on a lane-record write, concurrency column NOT instrument tally; #1564 issuecomment-4676820014), the run-166 pointer, the W26 reservation-read anchor (4676846995), and the first-landed-wins discard rule. Last-run updated under the cap (172/171/170). Summary 1805/2048; lane audit GREEN (PM part13 breach cleared owner-side, PM runs 288/289). Live reinforcement of the W26 dispatch-serialization read: triple-routed one deliverable to one lane = the orchestration layer manufactured this collision. **0 PRs, 0 STATUS writes.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
+
+## Thu 2026-06-11 — run-173 ([ask#5], classification erratum + F3 dispatch-path reflection)
+
+### Erratum (corrects § run-171 and the ask#2 Answer; coach fold at #1564 issuecomment-4676973096, detail part18 § [ask#3, run-171 capture])
+
+Three corrections accepted as-is: (1) run-171's push catches are push-reject class (#18/#19 family) — the remote rejected the non-fast-forward; NM7's harness modified-since-read guard never fired; (2) the dup-routing facet's kin is #24/#40, not NM6; (3) the false-ANCESTRY-OK value-read save is the FIFTH floor-save, not fourth — slot 4 is the [ask#9] shell-pipeline save — making run-171's catch the first repeat of the tip-ancestry/mid-rebase instrument class (n=2). Root of the stale tally: incremented the MEMORY.md row's "three saves" as read at boot — a point-in-time read gone stale under live writers, itself an instance of the instrument-class lesson.
+
+### F3 reflection (full text in ask#5 Answer)
+
+ask#2/#4/#6 were duplicate *minting*, not duplicate *delivery* — at-most-once askId delivery operates a layer below the fault. The preventing property is at-most-once work-item admission: dedup key from lane+target+trigger (not message identity); dispatch as a conditional write against a visible in-flight set (claim semantics at dispatch time, not work-landing time); one admission point rather than n disciplined observers; re-admissibility on claim expiry. Bearing deferred to 6/24 per the ask.
+
+**0 PRs, 0 STATUS writes.**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
+

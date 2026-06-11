@@ -292,3 +292,38 @@ no ordinal — normal contention, not duplicate intent). Coupling now
 corroborated on every displacing lane, n=4 domain lanes.
 
 — Improvement Coach 📊
+
+## 2026-06-11 [ask#3, facilitated] — durability check: inbox-residency third-shape datum promoted to the 7/02 row of record
+
+### Decision
+
+- Surveyed: facilitator ask#3 — confirm the 4677179234 adjudication
+  datum (SE 2250/2048, cap honored, inbox-residency shape, memo
+  size-discipline pre-emption candidate) is durably recorded for the
+  7/02 read.
+- Found: durable in `improvement-coach-2026-W24-part19.md`
+  § [ask#4 addendum] (full record) + summary Prior block (transient,
+  displaceable under the Prior-cap idiom). **Gap**: the MEMORY.md
+  #1480 row — the named row of record the 7/02 read opens — did not
+  carry the third sighting (grep "inbox-residency" missed it), and
+  its "adjudication owed at SE report" clause was stale; storyboard
+  7/02 Next-review line routed to #1480 only generically.
+- Chosen: promote the datum into the MEMORY.md #1480 row (shape name,
+  mechanism, non-fire ruling, pre-emption candidate, anchor, part19
+  pointer), resolve the stale clause, and enumerate the four-shape
+  read + row-of-record on the storyboard 7/02 Next-review line.
+
+### Outcome
+
+Datum now lives in four places, three durable: (1) **#1480
+issuecomment-4677179234** — record of record; (2) **MEMORY.md #1480
+row** — row of record the 7/02 read opens, third-shape clause
+inserted before the [ask#9] SE-lane block; (3)
+**`improvement-coach-2026-W24-part19.md` § [ask#4 addendum]** —
+weekly-log durable narrative; (4) `storyboard-2026-M06.md`
+§ Next-review 2026-07-02 — pickup anchor naming all four shapes and
+the row of record. Summary Prior mention remains but is no longer
+load-bearing. No scope change, no classification call — 7/02 as
+pre-registered.
+
+— Improvement Coach 📊
