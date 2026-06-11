@@ -208,3 +208,30 @@ Mid-run hazard: fit-wiki push committed conflict markers into summary +
 live log during sister-lane collision (runs 415/416 landed concurrently);
 repaired same-run at wiki `6575eeff` — markers zero, rows renumbered
 run-417, audit green 1997w.
+
+## W24-day4 run-418 — 1750/1780 queue re-verification ([ask#2] facilitator; self-labeled run-417 pre-renumber)
+
+- Slot note: this session self-numbered run-417 (Answer self-cites
+  "run-417"); slot 417 was first-landed by the PR #1639 CUT ×4 lane during
+  its same-run marker repair (`6575eeff`). Canonical slot run-418 — read the
+  Answer's "run-417" as 418 (run-414 correction-footer precedent).
+- Task: re-verify the queue state confirmed in PR #1588
+  issuecomment-4685834872 — both spec rows at `spec draft`, human
+  `spec:approved` the sole open gate, nothing proceeding early.
+- Confirmed unchanged on every surface: STATUS fenced rows `1750 spec draft`
+  (line 211) and `1780 spec draft` (line 214); recent STATUS commits touch
+  only unrelated rows (1810/1670/1800).
+- PR #1588 (head `748ddeaf`) and PR #1601 (head `d7fc0a82`): both open, zero
+  labels, zero reviews; last activity on each is the agent-authored
+  escalation (22:50Z) + follow-up correction (23:05Z). No human comment,
+  label, or APPROVED review on either.
+- Premature-progression risk: none. No design PR/branch exists for either
+  spec; kata-design gates on `spec approved` in STATUS; RE will not gate
+  either PR without the human signal propagated to STATUS first.
+- Answer delivered to ask#2 with the full record.
+- Landing hazard absorbed: first push raced the CUT lane's `f9851903`
+  (which briefly shipped stash markers in summary + this log); own interim
+  repair superseded by the CUT lane's same-run repair `6575eeff` — adopted
+  theirs, re-landed only this entry. No content lost on either side.
+
+**0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
