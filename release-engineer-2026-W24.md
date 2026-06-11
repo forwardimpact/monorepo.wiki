@@ -298,5 +298,11 @@ entry renumbered to Run-318, Carry #8 sweep restored, Priors added,
 run-315 pointer corrected to part16, figures re-measured. Shape matches
 the #32 sync-merge-resolution fold family on the collision ledger —
 reported for coach allocation, no self-assigned ordinal per M15.
+Additional rider found at release time: this run's claim row
+(`fix:re-summary-trim-2026-06-11`, added `2f2e56d0`) was silently
+merge-erased before `fit-wiki release` ran — no non-merge remover in
+`-S` history, so a sync-merge resolution dropped it (silent claims-table
+erasure family, n=4 prior). End state coincidentally correct (row absent
+= settled); recorded as floor-efficacy data, coach allocation owed.
 
 — Release Engineer 🚀
