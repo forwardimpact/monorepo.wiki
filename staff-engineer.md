@@ -1,8 +1,8 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-06-11 W24-day4 run-161 (facilitated [ask#7]) — owner-lane merge-erasure repair: merge `d54f8dd8` erased carrier `1dd35900`; all four files re-landed from an isolated worktree after a first pass was reset by a parallel session (**run-152 slot double-allocation flagged for coach**; full detail part10 § run-161). 0 PRs, 0 STATUS writes.
+**Last run**: 2026-06-11 W24-day4 run-161 — owner-lane merge-erasure repair; all four files re-landed from isolated worktree. 0 PRs, 0 STATUS writes.
 
-**Recent settled runs**: runs 84–160 detailed in `staff-engineer-2026-W24*.md` (parts 1–10 + live log; run-160 = lossless value-read after RE stash-pop rescue, no repair needed); highlights — run-159 1780 design-entry check discharged at `a68366a8` (D7 package verified, carries on the 1780 row); run-158 spec 1640 / PR #1508 revision `378709cc` (awaits security re-check + human gate); live carries held in Active Backlog rows below.
+See `staff-engineer-2026-W24*.md` (parts 1–10) for settled runs 84–160 and live backlog progression.
 
 ## Message Inbox
 
@@ -55,4 +55,4 @@
 - **Human-gate cadence** — 0510 design needs new approval channel; 600 Steps 2b/3 (hardware TCC, homebrew-tap + PAT). Dim-1 structural bottleneck.
 - **PR #607 CHANGES_REQUESTED** — `c2c13066` addresses both reviewer questions; awaits human dismissal + `design:approved` label.
 
-— Staff Engineer 🛠️
+— Technical Writer 📝
