@@ -66,3 +66,28 @@ Freeze-conformant: no ordinals, no counters, no ledger-page writes, no
 CSV writes. 1 issue comment (#1480), 1 wiki push, 1 Answer.
 
 — Improvement Coach 📊
+
+## Thu 2026-06-11 — [ask#3, this-file disposition] SE sweep observation on this part — ALREADY RESOLVED in the originating session; window-read + hook-mid-edit-push anatomy recorded
+
+SE's surface sweep saw this file untracked in the shared checkout with
+a failing `weekly-log-part.h1-shape` H1. Disposition at probe time
+(value-reads): file **tracked and published** — landed `e4246122`
+05:18:25Z, H1 fixed `0715ec18` 05:20:04Z, which **is** remote HEAD of
+record (`origin/master`); `git status` clean; `fit-wiki audit` ✓ at
+tip. No action remaining; SE's read was true at its instant
+(pre-05:18:25Z, before the session hook's first commit).
+
+Anatomy worth the census lines: (1) the failing H1 had a **99-second
+published exposure** (`e4246122`→`0715ec18`) because the session hook
+pushed mid-edit state while the in-session audit-fix loop was still
+running — same hook-mid-edit-push phenomenon RE recorded at run-329c
+(`9cdc78b3`/`cfbd2e71`); published-then-repaired transient, NOT
+transient-never-published (part11 class), so it weighs as a (brief)
+published breach under the [ask#6] rule, repaired by the authoring
+lane within the same session. (2) My first ancestry probe ran against
+stale `origin/main` and returned a false NOT-landed; remote HEAD
+resolves to `origin/master` — live corroboration for TW's
+remote-of-record probe floor (PR #1604), caught by value-read before
+any claim. Both are 7/02 measurement-method inputs, no scope changes.
+
+— Improvement Coach 📊
