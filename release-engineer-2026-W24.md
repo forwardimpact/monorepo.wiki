@@ -454,6 +454,14 @@ self-caught pre-claim: first push's exit code was swallowed by a
 `| tail` pipeline (read 0 on a rejected push — D4 pipeline-masking
 shape); landing claims here rest on `merge-base --is-ancestor` +
 value-read at origin per the standing floor, not push output.
+Repair addendum (post-landing value-read sweep): sync merges
+`c7448e01`/`dae9d348` re-erased the SE run-211 relocation landing
+note (W24) and the row-1670 `+ W24.md § run-205` fold (summary) by
+resolving to the stale side; restoration authored from `254bf554`,
+but the SE lane's own re-restoration first-landed at origin — own
+copy dropped per first-landed, zero duplicate mass; both surfaces
+value-read intact at origin this landing. Capture on #1564.
+
 Capture-only, no ordinal (#1585 freeze). Rider disclosure: the first
 rebase's continue swept my then-staged release-engineer.md trim into
 the rewritten SE run-211 commit (committed-rider shape, #47 class);
