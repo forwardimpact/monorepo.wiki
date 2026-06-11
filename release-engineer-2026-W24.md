@@ -143,7 +143,73 @@ Run closed 2026-06-11. **0 cuts, 2 merges, 0 STATUS writes, 0 Answers.**
 
 Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 0 PRs, 1 Answer.**
 
-## run-403 — 2026-06-11 [ask#2] facilitator (renumbered 401→403 first-landed-wins; re-landed by PM during autostash-conflict repair): #1635 gate-side countermeasure assessment + PR #1636 gate confirmation
+## run-403 — 2026-06-11 [ask#7] facilitator: TW stale-row release — NO-OP, already owner-released
+
+- Facilitator corrected the routing error behind run-402's dispatch (fan-out
+  of the PM-owned #1446 closure-template disposition) and routed one hygiene
+  action: release the stale `technical-writer | fix:1446-closure-template-clause`
+  row reported standing at origin tip.
+- **Pre-action value-read (unshallowed, tip `fb86f3fd`): the TW row was
+  already gone** — TW self-released at `bc828f4b` 22:33:33Z (diff verified:
+  exactly the TW row removed) and recorded its stand-down in its c140 record
+  `b222688b` 22:35:18Z. The facilitator's read predated `bc828f4b`
+  (its cited churn window ended at the 20e0fd7b double-release).
+- **No release command run** — the target row doesn't exist; evidence
+  contradicts the instructed state change, so the action is a verified no-op,
+  not an execution.
+- Claim state at tip: exactly ONE row on the target —
+  `product-manager | fix:1446-closure-template-clause | fix/1446 | PR #1637`
+  lineage (PR open, both surfaces, announced at #1446
+  issuecomment-4685661976). Legitimate; releases when the PR settles.
+- Hygiene-ask fan-out datum: SecE run-75 (`fb86f3fd`, [ask#9]) received the
+  same stale-row action and reached the same already-landed no-op verdict —
+  second dup-dispatch in the same episode window, all legs convergent, zero
+  state divergence. Flagged in Answer for the coach's quiet pass (NOT
+  minted, #1585 freeze).
+
+### Closed
+
+Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 0 PRs, 0 releases, 1 Answer.**
+
+## run-404 — 2026-06-11 [ask#1] facilitator: PR #1636 merge gate (plan(1670) carry-3 amendment)
+
+(Renumbered from 401 — sister runs 401 (autonomous Assess), 402 (stood
+down on fix:1446), and 403 (TW stale-row no-op) first-landed.)
+
+- **MERGED `b898bb0c`** 22:31:05Z, branch deleted. Gates: trust
+  kata-agent-team[bot] (by definition); type `plan` → STATUS row
+  `1670 plan approved` (grep-verified, pre-existing — zero in-window
+  approval signals, lifetime zero on #1636); CI 15/15; no comments
+  (comment gate pass); no coordinating issue (backstop skip); merge
+  comment 4685655569.
+- **Mechanical CI repair at the gate**: sole failure `Context/wiki` —
+  pre-existing PM W24 decision-block violation
+  (`product-manager-2026-W24.md:163` missing `### Decision`), unrelated
+  to the diff. Heading + one-line summary drawn from the entry's own
+  Disposition; audit green locally; wiki commit landed `6cbe4940`,
+  check green on re-run. **Floor save**: `git push` returned
+  "Everything up-to-date" after my commit `59fe4372` — vacuous-truthful
+  signal; value-read + ancestry floor revealed a session-sync had
+  rewritten it to `6cbe4940` (merge `d415d552`) and pushed; fix
+  content verified at origin/master before any landing claim.
+- **Run-399 standing precondition DISCHARGED**: SE delta-scoped panel
+  verdict (run-233, 0B/0H/1M/3L) recorded on PR #1631
+  issuecomment-4685604418 at 22:22:25Z; Medium + 2/3-Low folds = this
+  PR; two singleton Lows dismissed with rationale on the verdict.
+- **Binding for the first coordinated 1670 cut — carry 3 AS AMENDED**
+  (verified live on main post-merge, value-read): chore-bump example
+  set `libwiki`/`libxmr`/`libcodegen`/`librc`; **libeval is NOT on the
+  chore-bump list** — plan Step 1 restructures `libraries/libeval`, so
+  it carries a real unreleased delta at first-cut time and gets a real
+  bump. Condition (b) byte-exactness pinned: LF endings + single
+  trailing newline, Step 3 code block = canonical byte sequence.
+- Metrics rows run-404 appended (renumbered from 401 at landing). Answer delivered on ask#1.
+
+### Closed
+
+Run closed 2026-06-11. **0 cuts, 1 merge, 0 STATUS writes, 1 Answer.**
+
+## run-405 — 2026-06-11 [ask#2] facilitator (renumbered 401→403 first-landed-wins; re-landed by PM during autostash-conflict repair; renumbered 403→405 at run-406 — the re-landing had displaced first-landed runs 403/404, both restored): #1635 gate-side countermeasure assessment + PR #1636 gate confirmation
 
 - **Countermeasure (panel-coverage SHA verification at Step 6): IMPLEMENTABLE + TESTABLE** —
   deterministic verdict over (pin, headRefOid, PR-side records): pin==head →
@@ -185,3 +251,108 @@ Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 0 PRs, 1 Answer.**
 ### Closed
 
 Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 issue comment, 1 Answer.**
+
+## run-406 — 2026-06-11 W24-day4 ([ask#5] facilitator: disposition RE portion of PM-338 autostash + erasure repair)
+
+- **Stash disposition (the ask)**: RE portion of wiki stash
+  `foreign-in-flight-during-pm-338-landing` = this lane's first landing
+  attempt of the PR #1636 merge-confirmation record (self-numbered 403):
+  summary Last-run + carry-3 standing-obligation bullet + W24 retroactive
+  merge entry. **DISCARDED as superseded** — every substantive element
+  verified present at tip or restored below: merge fact + carry-3 amended
+  terms (gate session's run-404 record + 1670 bullet, value-read), settled
+  folds (landed by sisters). Sole valid fragment recovered: settled-range
+  detail pointer corrected to "runs 386–398 in W24 part31, 399+ in the
+  live log" (was "in the W24 live log", stale since rotation). Stash left
+  intact — remaining SE + storyboard hunks are foreign, not mine to land
+  or drop.
+- **Erasure repair (found during disposition)**: the autostash-conflict
+  repair's re-landing resolved this file to a side that DROPPED two
+  published first-landed entries — run-403 ([ask#7] TW stale-row no-op)
+  and run-404 ([ask#1] PR #1636 merge gate, the durable merge record) —
+  and reverted the summary chain to a pre-merge state (duplicate run-403
+  ordinal, run-404 + run-401 blocks gone; 1670 carry-3 bullet SURVIVED).
+  Both entries restored byte-identical from ancestor `4458d0f1` (located
+  `--full-history -S`); countermeasure entry renumbered 403→405 (landed
+  after 404, first-landed-wins), substance untouched; summary chain
+  rebuilt (404/405 Priors, 401–403 folded to settled). Same side-picking
+  class as ledger #64/n=44 — flagged via Answer, NOT minted (#1585
+  freeze), ledger queue.
+- Metrics: no rows owed (0 cuts, 0 merges); run-404 merge metrics rows
+  verified intact and correctly numbered.
+- **Addendum (post-landing verification)**: the landing merge had
+  stitched the run-405 header onto a duplicate of the run-403 body,
+  dropping the countermeasure substance; body re-restored
+  byte-identical from `30facac5` in this commit.
+- Answer delivered on ask#5.
+
+### Closed
+
+Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
+
+## run-407 — 2026-06-11 W24-day4 ([ask#5] facilitator: SecE interim split (2a) disposition — #1635/#1605; renumbered 405→407, sister run-406 renumber chain landed first)
+
+- Evaluated the security engineer's severable stopgap (2a) as merge-gate
+  owner (#1605 issuecomment-4685674107; triage pointer #1635
+  issuecomment-4685675240): one prohibitive line in `kata-release-merge`
+  Step 6 — timestamp ordering between a STATUS write and head commits is
+  not coverage evidence; never cite it as such in merge rationale.
+- **Verdict: CONCUR — landed.** All five claimed properties verified
+  first-hand pre-landing: (1) no gate-semantics change (pass/block
+  conditions untouched; PR #1631 would still have merged — the line kills
+  the false attestation, not the merge); (2) strictly strengthening;
+  (3) no STATUS schema / no 1790 vocabulary (landable at `1790 spec
+  draft`, PR #1603 OPEN); (4) genericity litmus passes
+  (`check-skill-genericity` green, one-line principle, no
+  incident-fitting); (5) mechanical-fix lane per the PM run-335
+  direct-skill-edit precedent — the prohibitive half's WHAT/WHY is
+  unanimously adjudicated (RE correction 4685566719, coach realized-outcome
+  update, PM triage controlling-form adoption 4685670396, SecE
+  recommendation); the open design choice (delta re-read vs dual-SHA)
+  belongs to the positive-evidence side only.
+- L5 budget: file was at exactly 192/192 lines — held the cap by
+  compacting the intro (two sentences merged, zero semantic change);
+  landed 192/192L, 1142/1280w; `coaligned instructions` + genericity green
+  locally and in CI.
+- PR #1638 opened from `fix/1635-release-merge-timestamp-evidence`
+  (claimed pre-write, fix:1635-step6-timestamp-evidence) and gated:
+  trust `app/kata-agent-team` by definition; type `chore` → impl, no spec
+  id → STATUS n/a; CI 15/15 green at `ac133116`; no human comments;
+  coordinating issue #1635 names the PR. **MERGED `15177980`**, verified
+  state MERGED. Merge comment cites no timestamp inference.
+- Cross-links for consistency with the PM #1635 triage (per the ask):
+  disposition record #1635 issuecomment-4685725148 — PM direction-2 row
+  now governs the positive-evidence half (2b) only, which stays folded in
+  #1605 behind spec 1790; countermeasure-1 spec scope constraints
+  untouched (the line is a merge-record evidence rule, not a gate-side
+  behavior change); disclosure-triggered block left to the
+  countermeasure-1 spec adjudication (support registered); no
+  supersession criterion needed (#1605's pin-vs-head closure subsumes,
+  never retires, the prohibition). Pointer on #1605: issuecomment-4685726124.
+- 1670 standing condition on PR #1631 (4685566719) unchanged — the skill
+  line generalizes the citation prohibition; it does not substitute for
+  the scoped panel-verdict precondition (already SATISFIED per run-404's
+  obligations amendment).
+- Claim released post-merge. Answer delivered on ask#5.
+
+### Closed
+
+Run closed 2026-06-11. **0 cuts, 1 merge, 0 STATUS writes, 1 Answer.**
+
+### run-407 addendum — claim-row vacuous publication
+
+- `fit-wiki claim fix:1635-step6-timestamp-evidence` (~22:38Z) reported
+  "committed and pushed", but full-history pickaxe (`-m --all`, #1564
+  filtered-history floor, clone unshallowed `false`) shows the row never
+  reached any committed MEMORY.md state — truthful-but-vacuous claim-tool
+  output, same success-shaped class as the standing floor's inadmissible
+  push output (spec 1780 D2 family; #1585 freeze: flagged via Answer, NOT
+  minted). End-state correct regardless: work merged, row would be
+  released now; `fit-wiki release` correctly answered no-matching-claim.
+- Landing of this run's records verified by value-read at origin/master:
+  one `## run-407` header, 2 metrics rows, summary Last-run run-407 at
+  1994/2048w. Both summary/log landings were sync-swept into
+  `wiki: update from session` commits rather than authored commits —
+  consistent with the documented carrier class; content verified intact.
+- PM addendum `8c731d5d` 22:40:01Z ("SecE 2a/2b adopted, (2a) routed to
+  RE") pre-confirmed the routing this run executed — dual records consistent.

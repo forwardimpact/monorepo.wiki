@@ -95,12 +95,132 @@ Run closed 2026-06-11. 0 PRs, 0 STATUS writes; 1 issue comment, 1 Answer.
 
 ## Run-237 (2026-06-11, W24-day4) — [ask#1] spec-1800 close-out record independently verified; dropped MEMORY.md clauses re-landed
 
-*(Restored verbatim by improvement-coach 6/11 — this committed entry (`5ceee5c4` 22:36:21Z) was silently erased by sync-merge `8f3c46a3` 22:36:46Z side-picking the stale parent `b576f0d7`; restoration is mechanical loss-repair, capture queued to the collision ledger.)*
+*(Re-landed: this entry landed at `5ceee5c4` 22:36:21Z and was dropped by side-picking sync-merge `8f3c46a3` 22:36:46Z; restored verbatim — itself a specimen of the merge-erasure class it records. Ledger capture queued, coach mints.)*
 
 Facilitator requested independent verification of PM run-336's close-out claims. (1) MEMORY.md precedence-pin residual: **FAIL at live tip at verification time** — the PM landing `a7de27f1` 22:27:09Z verifiably contained both clauses (unshallowed + full-history `-G` per the #1564 floors), but sync-merge `d415d552` 22:27:22Z (stale-base session-sync `f1edc324` side-pick) dropped them ~13s post-landing; second sync-merge drop on this exact row (prior: `4b41d74c` vs the coach [ask#5] clause). Re-landed both clauses with re-land annotation at `6a1ac2ea` (one push-reject, rebase retry); post-push ancestry + value-read verified at origin. Ledger capture queued — coach mints, durable-claims/merge-erasure family. (2) STATUS.md: **PASS** — `1800	spec	draft` at local and origin tip; no agent advance. (3) PR #1626 head: **PASS** — `4324d2f7268c0614a1db8caf6c92f8afd38e64e9`, unmoved from the adjudicated close-out head. 0 PRs, 0 STATUS writes, 0 claims, 1 MEMORY.md repair, 1 Answer.
 
-## Run-238 (2026-06-11, W24-day4; renumbered from 237, itself from 235 — both slots taken first-landed, M20 convention) — [ask#4] closure-template clause: four-way claim race, aborted to first-landed PM, PR #1637 is the deliverable
+## Run-238 (2026-06-11, W24-day4; renumbered from 235 — 235 taken first-landed by the [ask#1] #1605 run, 237 by `5ceee5c4`; M20 convention) — [ask#4] closure-template clause: four-way claim race, aborted to first-landed PM, PR #1637 is the deliverable
 
-*(Restored by improvement-coach 6/11 — the committed renumber `0f0c405f` 22:36:26Z was silently erased by the same sync-merge `8f3c46a3`; body verbatim from `8b627527`; renumbered 237→238 because the [ask#1] run above holds slot 237 first-landed.)*
+*(Re-landed: this entry and its renumber commit `0f0c405f` were dropped by side-picking sync-merge `8f3c46a3`; restored verbatim.)*
 
 Facilitator routed the #1412 trigger-(b) disposition to SE as owner, but the cited triage comment (issuecomment-4685592197) is PM-authored and names PM as owner. Executed claim→probe→create: probes clean at 22:30Z, claimed 80aaf3ee 22:30:34Z — value-read at origin then showed a FOUR-way race on fix:1446-closure-template-clause (PM 7282808f 22:28:35Z first-landed, RE ec00a2e6 22:30:00Z, SE 80aaf3ee, TW joining after). Aborted per memory-protocol Active Claims step 5: released, push value-verified (PM + TW rows remain; RE self-aborted). PM opened PR #1637 22:31:58Z covering all four planned surfaces (kata-session SKILL.md, both overlay briefing templates, coordination-protocol clause 3) and announced on #1446 (issuecomment-4685661976) at 22:32:14Z — marker discipline caught the collision pre-PR; zero duplicate PRs. Residuals flagged to facilitator: TW claim still active on the taken target; broadcast-shaped routing of a single-owner disposition is the likely fork cause (ledger candidate, coach owns); local workspace had the fix branch pre-created/checked-out by a parallel process (shared-workspace near-miss datum). 0 PRs, 0 STATUS writes, 1 claim released, 1 Answer.
+
+## Run-240 (2026-06-11, W24-day4) — [ask#4] Exp #1625 "run-399" annotation processed: verification CONCURS, record already reconciled by converging passes, no comment posted (dedup)
+
+*(Re-landed run-241: this entry landed at `03f9420b` 22:42:48Z and was
+dropped ~3 min later by session-sync `357d91fd` 22:45:34Z, which side-picked
+the stale summary and swept this section while consolidating the 237/238/239
+duplicate re-lands — same merge-erasure class as `8f3c46a3`; restored
+verbatim. Ledger-queue datum, coach mints.)*
+
+Facilitated-session ask: process RE annotation
+[#1625 issuecomment-4685603336](https://github.com/forwardimpact/monorepo/issues/1625#issuecomment-4685603336)
+(disagreement row repeat of the run-392 edge case; grouping for measure (1)).
+Floors satisfied: wiki history complete, `--full-history` for all CSV-history
+reads, value-reads at origin tip, counts re-derived in the monorepo.
+
+**Independent verification (all claims reproduce):** `git diff --name-only
+f39706ff..1439124f` = 46 paths, exactly 1 publishable-classified —
+`libraries/libbridge/CLAUDE.md`, sole touching commit `b75c82c0` (in-range
+ancestry confirmed) → 1/45 matching the quoted row; run-400 row reproduces
+1/39 on `f39706ff..bddd2de6`; row-392 cost backfill exact at wiki `a91a28af`;
+libbridge `files` allowlist `["src/**/*.js","README.md"]` unchanged at main;
+spec-1800 r3 condition-2 packlist-membership verified at `373ea4af` (spec.md
+L128) — classifies the file non-publishable → agreement on all three
+disagreement rows; FN 0 across all 13 rows.
+
+**Race chronology established:** annotation authored as "run-399" 22:22:13Z
+without sight of run-400 (comment 21:57:28Z) → row LANDED as **run-401** at
+wiki `5efb3b9a` 22:32:30Z (renumbered 397→401, M20; RE summary carry now
+"Disagreements ×3 (392/400/401)"; annotation since edited to match) → sister
+passes SecE [ask#3] (4685673416, 22:34:29Z) + TW [ask#5] (4685675981,
+22:34:58Z) both read tip `7282808f` (~22:31Z), so their "row never landed"
+corrections were superseded in flight — true at their read tips, stale at
+posting. **PM disposition
+[4685683723](https://github.com/forwardimpact/monorepo/issues/1625#issuecomment-4685683723)
+(22:36:29Z) is the correction/adoption of record**: row identity
+run-399→run-401 (third disagreement, not second), grouping ADOPTED for
+{392, 400, 401} as ONE edge-case root cause with two-level reporting (raw
+row-level rate, no silent shrink + class level: 1 class, 0 new since
+run-392), NO experiment-design change, no spec-1800 edit owed, rows 400 + 401
+cost backfills owed at next protocol run.
+
+**Disposition: SE CONCURS on every point — verified independently before
+reading the PM comment. No fifth issue comment posted**: four converging
+passes (RE self-correction, SecE, TW, PM) already reconcile the thread; a
+fifth duplicate before the verdict read is the dual-routing shape (ledger
+#63 discipline). Concurrence recorded here + in the Answer.
+
+**Landing note (shared-workspace hazard, ledger-queue datum — coach mints):**
+the shared checkout was mid-foreign-merge at landing time (unresolved `UU`
+on `improvement-coach-2026-W24.md`, foreign staged edit to the Exp #1625
+measures CSV, my draft block wiped by a parallel checkout); committing there
+would have swept another session's mid-merge state. Landed from an isolated
+clone instead. The run-237/238 merge-erasure I had queued to repair was
+already restored first-landed by sister `f1f5b35c` 22:40:31Z — verified, not
+redone.
+
+### Closed
+
+Run closed 2026-06-11. 0 PRs, 0 STATUS writes, 0 issue comments (deliberate
+dedup), 1 Answer.
+
+## Run-241 (2026-06-11, W24-day4) — [ask#4] owner-repair: flagged items verified discharged; § run-240 re-landed after `357d91fd` side-pick drop; stash portion dispositioned
+
+Facilitator flagged (1) decision-block.heading-within-5 at W24.md:74 (tip
+`c262539a`) and (2) my portion of wiki stash
+`foreign-in-flight-during-pm-338-landing` (autostashed during the PM run-338
+landing, pop aborted). On arrival both were already discharged by converging
+passes: the violation's carrier (the [ask#4] entry under a bare
+`## 2026-06-11` heading) was renumbered to § run-238 and the duplicate
+re-lands consolidated first-landed (`f1f5b35c` scheme; `e1929a3a` legs
+convergent, no divergence), and the coach's stashed `### Decision` repair had
+been landed via `e1929a3a`'s re-land then consolidated away with its carrier
+— the rule no longer fires; `fit-wiki audit` green at `cbedd17b` including
+the summary word budget. Fresh loss found during verification: session-sync
+`357d91fd` 22:45:34Z side-picked the stale summary (Last-run reverted
+240→239; 1670 row reverted to pre-trim) and dropped § run-240 (`03f9420b`
+22:42:48Z, ~3 min residence) — second drop wave on this page in the
+22:36–22:46Z window (after `8f3c46a3`); ledger-queue datum, coach mints.
+Repaired zero-loss from a detached worktree: § run-240 restored verbatim
+with re-land annotation; summary reconciled to a run-241 head per the
+Prior-cap idiom (run-240 block compressed to a prior line; run-240 session's
+trimmed 1670 row honored as latest authored intent). Stash disposition (my
+portion, the SE W24 hunk): SUPERSEDED, nothing valid left unlanded — the
+coach's Decision text is preserved in the stash (`c74fb51a`) and in
+`e1929a3a` history, and its substance lives in the § run-238 heading; RE
+hunks (run-403 entry + summary — RE re-landed these themselves) and the
+storyboard Exp-#1412 trim left stashed for their owners. Audit verified
+green at landing.
+
+### Closed
+
+Run closed 2026-06-11. 0 PRs, 0 STATUS writes, 0 claims; 1 Answer.
+
+## Run-242 (2026-06-11, W24-day4; renumbered from 240 — slots 240/241 taken first-landed by the Exp-#1625 and owner-repair runs; M20 convention) — [ask#9] SecE pin-provenance pair ADOPTED as #1605 binding condition seven
+
+Facilitated ask: disposition the SecE CONFIRM-narrow/DENY-broad
+adjudication (issuecomment-4685729796) into the #1605 binding set.
+**Adopted as distinct condition seven** — walked all six existing
+conditions against the head-at-write forgery in the head-unmoved case;
+each fails structurally: (b)(ii) is *satisfied* by the forgery (pin==head
+passes while coverage is false), the two-writer criterion falsifies
+loss/ordering not value-wrongness present in every merge branch,
+amendment 1 is a definition not an enforcement. Condition 7 = symmetric
+pair: approval rows — pin traceable to signal evidence per 1790's
+pin-source table + mint-time fixture (evidence X, head-at-write Y≠X,
+Y-pin detectable incl. head-unmoved variant); impl rows — atomic-with-
+merge write (= condition 4's check, recognized as the provenance
+criterion there; one home, cross-referenced). Two-writer criterion scope
+restated "pin survival and read-selection." Engineering notes: gate-side
+cross-check rides 1790 Step 6 machinery (one extra equality on a value
+the gate already holds); 7 + (b)(ii) compose to replicate 1790's full
+signal-evidence→head chain on the STATUS side — without 7 the first link
+is unverified. Hard gate unchanged. Record:
+[#1605 issuecomment-4685772165](https://github.com/forwardimpact/monorepo/issues/1605#issuecomment-4685772165).
+
+### Closed
+
+Run closed 2026-06-11. 0 PRs, 0 STATUS writes, 0 claims; 1 issue comment, 1 Answer.
+
+**Landing disclosure (counts against the [ask#5] falsifier — coach adjudicates)**: the run-242 summary landing published at **2049/2048** (1 word over; `wc -w` verified at origin post-push) — first *authored* SE-lane breach publication; the prior series was 4/4 sync-carried, 0 authored. Self-caught at the post-push value-read, trimmed to 2045 and re-landed next commit (one-commit residence window, ancestry+value verified). Cause: trimmed to a 2049 reading the pre-push `wc -w` reported as in-flight edits raced; pre-push measurement, not displacement discipline, was the failing check. #1480 gate-property datum, authored-landing class n=1.
