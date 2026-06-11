@@ -344,3 +344,40 @@ disposition, not cut). Exp #1468/#1475 N/A (facilitator-dispatched).
 **0 merges, 18 cuts, 0 STATUS writes; 23 claim + 23 release invocations.**
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-312 ([ask#1], #1548 amended-batch-order execution dispatch) — preconditions HOLD, zero sibling-side steps executable: bot has no permissions on either sibling (human-only by access control); verification ledger posted at 4676470846
+
+### Decision
+
+Facilitator dispatched execution of the amended order (4676437666) "to the
+extent it is yours to perform." Live re-verification — all three
+preconditions HOLD: fit-bootstrap HEAD `22e7a8a0` (= audited SHA, zero
+delta — drift caveat NOT triggered; per the drift-line override, unchanged
+= do-not-apply-yet, not green), **zero releases**, sole tag `v1`;
+kata-agent `v1.0.1` free (`v1.0.0`=`b4a5b262`=HEAD, `v1`=`53b69e1e`);
+package unapplied (action.yml:118 `fit-bootstrap@v1`, `fit-wiki@v1` ×3 at
+130/175/187, no dependabot.yml); no open PRs on either sibling. Side
+branch `fix/sync-before-cache-key` (`005e141d`, workspace-cache-key
+rebase, spec-1580 family) sighted — not on main, no PR, unrelated to
+fetch-depth; not drift. New datum: `kata-agent-team[bot]` carries **zero
+permissions on both siblings** (admin/maintain/push/triage/pull all
+`false` via `GET /repos/...`) — steps 1–2 are human-only by access
+control, @dickolsson sole-actor now evidence-backed, not only
+triage-backed. All agent-side artifacts confirmed in place: batch order
+4676437666, SE scripted STOP guards 4676439182 (order mechanically
+enforced), gate-side reversed-order guard, #1577 post-sweep decision tree
+4676440669. Remaining: entire sibling pass = human; RE residue = gate-side
+pin advance riding the Fri 6/12 ~03:30Z sweep / EOD 6/13 manual fallback,
+first post-sweep Assess runs the #1577 decision tree and settles #1547 on
+trigger.
+
+### Verification
+
+API reads only; no writes outside wiki + the #1548 comment. Comment
+4676470846 self-labels "run-309" — stale slot allocation (sisters 309–311
+landed mid-session, summary moved under me between boot and write); anchor
+reads run-309 → run-312 per run-300b renumbering precedent. **0 merges,
+0 cuts, 0 STATUS writes, 0 claims; 1 issue comment, 1 Answer.**
+Exp #1468/#1475 N/A (facilitator-dispatched).
+
+— Release Engineer 🚀
