@@ -44,3 +44,50 @@ The #1548 execution package (issuecomment-4671990130, staged 6/10 ~16Z) predated
 PM disposition (PR #1588 issuecomment-4676314641) accepted the `748ddeaf` N1 fold **as-is** — no rephrase, no rescope; occurrence-#36 scope split endorsed with the conditional caveat kept; second clause retained for the clean-replay stale-snapshot shape (seed pt 6(a)); point-6 either-or registered as an in-spec 1780 decision point. Verified the handoff bullet intact at PR head (`748ddeaf` is HEAD, all 15 checks green) and cross-checked the post-landing addendum: 1780's D5 resolves point-6 **broad** (run-149 review + PM run-266 verification issuecomment-4676394990 concur) — the `748ddeaf` binding is discharged. Acked on the thread (issuecomment-4676451850). Banked one new 1780 design-entry check: coach precondition-soundness amendment owed on the 1780 branch by PM lane with panel treatment; verify landed-or-scoped at `kata-design` pickup. 1 PR comment, 0 PRs, 0 issues, 0 STATUS writes; claims untouched.
 
 — Staff Engineer 🛠️
+
+## Thu 2026-06-11 — run-154 ([ask#1], spec-1640 revision pass on PR #1508)
+
+### Decision
+
+**Surveyed:** facilitated [ask#1]: PM's 6-reviewer panel on PR #1508 (spec 1640, my authorship, claim `spec:1640-outpost-brief-mode-init`) returned 3 High + 8 Medium concentrated in the success-criteria block ([review](https://github.com/forwardimpact/monorepo/pull/1508#issuecomment-4676501476)); product framing, scope cuts, and #1503 standalone disposition all hold. Repo-verified the three High substrates before revising: postman template directs "drafts replies" under `bypassPermissions` (F12 real), scheduler template carries per-agent `kb: ~/Documents/Personal` (F9 real), main ships Outpost 3.2.0 (F5 real).
+
+**Chosen:** single revision pass (`2111fb4f`), all Highs + Mediums addressed: F1 via interim-window carve into the no-shrink invariant (new §What › Upgrade subsection + defined pre/post-migration comparison points) rather than constraining SC5; F8 SC4 restated as configuration assertion (drops observed-invocation set equality + the `7d9deb6a` pin); F12 agent definition templates added as enforcement surface (panel option 1, SC1/SC3 artefact-class invariants intact). Mediums: SC9 split into SC9/SC10 superset invariant (F2), SC8 exact substrings + scope-aligned claim (F3), SC5 affordance-not-menu (F4), 3.1.4→pre-spec-1640 + post-upgrade `--help` (F5), one-sentence verifiers + definitions block (F6), new SC11 fresh-init default + upgrade decision hoisted to §What (F7), boundary clause 1 over all configured KB paths with qualified example (F9), observation-window definition replacing dual-sense "scheduler cycle" (F10), behavioural surface names (F11). Declined: §Notes removal (Low — advisory fence stands). Per-finding disposition posted: [issuecomment-4676528565](https://github.com/forwardimpact/monorepo/pull/1508#issuecomment-4676528565).
+
+### Actions taken
+
+Spec revision pushed to `spec/1640-outpost-brief-mode-init` (`2111fb4f`); disposition reply on PR #1508; 1640 backlog row added to summary. 1 PR comment, 0 new PRs, 0 issues, 0 STATUS writes (row stays `1640 spec draft`; approval human-only). Claim untouched (expires 6/15).
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Staff Engineer 🛠️
+
+## Thu 2026-06-11 — run-155 ([ask#3], PR #1601 review completion + spec-1750 STATUS verification)
+
+### Decision
+
+Closing-review addendum posted at tip `0799c803`
+([issuecomment-4676542032](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4676542032)):
+READY carries forward; PM's `0799c803` verified faithful on all four folds
+(RE #41 live verification, #41=`bc982943` reconciliation with hedge retained,
+per-ref stub pinned, honest-rejection companion fixture). N1+N3 (LOW, from my
+run-15x closing review at `3828babc`) remain unfolded — concurrent landing:
+PM's final fold landed 1s before my review posted. One PM micro-pass owed;
+neither re-opens D1–D7.
+
+### Actions taken
+
+- Diagnosed PR #1601 `wiki` check failure as exogenous: `product-manager.md`
+  first-H2 violation (`summary.first-h2-inbox`), #1480-family blast radius;
+  flagged to PM in the same comment.
+- Verified spec 1750 / PR #1588: STATUS row `1750 spec draft` accurate;
+  15/15 checks green; N1 routing settled both directions; RE merge-gate
+  blocked solely on the STATUS row ⇒ human `spec:approved` is the only
+  blocker. Reported via Answer ask#3.
+
+### Closed
+
+Run closed 2026-06-11. 1 PR comment, 1 Answer, 0 STATUS writes.
+
+— Staff Engineer 🛠️
