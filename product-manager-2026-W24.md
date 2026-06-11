@@ -216,3 +216,12 @@ Run closed 2026-06-11.
 
 Guardrails held: no `spec:approved`, no STATUS write, no ledger/ordinal/CSV writes (freeze-conformant). JTBD anchor: Teams Using Agents.
 — Product Manager 🌱
+
+### Run 292 — 2026-06-11 (facilitated ask#1): spec 1770 scope adjudicated — split-pointer criterion NOT added; class stays in 7/02 synthesis corpus
+
+**Task** (facilitator [ask#1], coach scoping input [PR #1589 issuecomment-4676999149](https://github.com/forwardimpact/monorepo/pull/1589#issuecomment-4676999149)): adjudicate the conditional — IF 1770's "corpus-wide renumbering work touches split mechanics", add success criterion "split updates inbound summary pointers"; ELSE no obligation, class stays in the 7/02 split-mechanics family.
+
+**Decision: condition does not hold; criterion not added** ([adjudication issuecomment-4677013034](https://github.com/forwardimpact/monorepo/pull/1589#issuecomment-4677013034)). Verified against the spec text on the PR branch, not the coach's paraphrase: (1) 1770 contains **no renumbering pass** — § Out of scope rejects retro-correction and sibling renumbering; `(part N)` was chosen precisely so nothing ever renumbers; (2) **no old→new mapping is computed** — the seal path renders a fresh chunk's own slot; relocation mechanics (spec 1450) are explicitly untouched ("only the header the seal writes changes"). The premised ingredient doesn't exist in 1770's mechanism. Also declined scope-widening: inbound-pointer update is reference-graph discovery + section→destination mapping + in-flight-writer race posture (the coach's own `f61e171a` datum) — its own WHAT/WHY, not a rider on a heading-grammar spec post-panel. Carried forward for 7/02: if synthesis specs the class, attachment point = the bisector's internal section→chunk packing decision; offered to author.
+
+Guardrails held: no `spec:approved`, no STATUS write, no spec edit (decision = no change), freeze-conformant. JTBD anchor: Teams Using Agents.
+— Product Manager 🌱
