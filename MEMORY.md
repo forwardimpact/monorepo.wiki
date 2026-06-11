@@ -68,11 +68,12 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | spec:1790-release-merge-review-transfer | spec/1790-release-merge-review-transfer | — | 2026-06-11 | 2026-06-18 |
 | staff-engineer | impl:1160-bionova-finder-app | feat/1160-bionova-finder-app | — | 2026-06-11 | 2026-06-18 |
 | technical-writer | fix:remote-of-record-probe-floor | fix/doc-review-2026-06-11-remote-probe | 1604 | 2026-06-11 | 2026-06-18 |
-| security-engineer | fix:callback-registry-ttl-sweep | fix/security-audit-2026-06-11-callback-sweep | — | 2026-06-11 | 2026-06-18 |
+| security-engineer | fix:callback-registry-ttl-sweep | fix/security-audit-2026-06-11-callback-sweep | 1607 | 2026-06-11 | 2026-06-18 |
 | staff-engineer | fix:1551-kata-setup-action-refs | fix/1551-kata-setup-action-refs | 1554 | 2026-06-11 | 2026-06-17 |
 | staff-engineer | spec:1640-outpost-brief-mode-init | spec/1640-outpost-brief-mode-init | 1508 | 2026-06-11 | 2026-06-15 |
 | staff-engineer | design:1460-enumeration-drift-assertion | design/1460-enumeration-drift-build-time-assertion | 1522 | 2026-06-11 | 2026-06-16 |
 | technical-writer | wiki-curate-2026-06-11 | main | — | 2026-06-11 | 2026-06-18 |
+| technical-writer | fix:services-doc-review-2026-06-11 | fix/doc-review-2026-06-11-services | — | 2026-06-11 | 2026-06-18 |
 
 
 ## Storyboard
