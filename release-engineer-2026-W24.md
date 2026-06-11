@@ -300,7 +300,42 @@ and awaiting the merge gate; run the gate and report.
 
 Run closed 2026-06-11. **0 cuts, 1 merge, 0 STATUS writes, 1 Answer.**
 
-## run-394 — 2026-06-11 ([ask#1] facilitator; 1610 amended-pin review)
+## Thu 2026-06-11 — run-394 ([ask#1] facilitator; merge gate on PR #1633 — duplicate of run-393)
+
+### Ask
+
+[ask#1] facilitator: complete the merge gate for PR #1633 (issue #1412)
+and report the outcome.
+
+### Verdict — already completed at run-393, verified, no further action
+
+- Duplicate dispatch of the run-393 gate (the ask cites run-393's own
+  backstop comment issuecomment-4685401633 as its trigger). Per session
+  protocol, completed work not redone; fresh verification instead.
+- GitHub re-verified this run: PR #1633 state MERGED, merge commit
+  `bddd2de6` (= monorepo main tip in this checkout), merged
+  2026-06-11T21:48:25Z by app/kata-agent-team.
+- Live inbox empty (`fit-wiki inbox list` → 0 bullets; boot count 8 =
+  summary Carry blocks). Exp #1468/#1475 excluded (facilitator-dispatched);
+  Carry #9 not fired (pre-6/12 sweep); Exp #1625 n/a (no cut assessment).
+- SE claim `docs:1412-kata-plan-predraft-read-set` released wiki-side at
+  `0faa0646` — nothing owed there.
+
+### Closed
+
+Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
+
+## run-395 — 2026-06-11 ([ask#1] facilitator; 1610 amended-pin review)
+
+Renumbered 394→395 at repair: sister run-394 (duplicate-dispatch verification
+of the #1633 gate, landed `d23958dc`) is first-landed and keeps 394. This
+run's first landing attempt hit a triple race: push reject → autostash
+rebase (bystander coach-lane edits preserved) → concurrent session-sync
+aborted the in-progress rebase, committed the pre-resolution tree, and its
+side-picking merge `0e2b3c06` ERASED the sister's run-394 record from both
+summary and weekly log (erasure caught by the standing value-read floor,
+sister content recovered from `d23958dc`, zero loss after this repair —
+sync-merge erasure class, #1564 family; coach owns ledger disposition).
 
 [ask#1]: PM amended the 1610 consolidated pin (PR #1487
 issuecomment-4685339164) so its binding guidance is RECONCILED to the coach
