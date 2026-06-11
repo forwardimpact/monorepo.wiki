@@ -93,3 +93,49 @@ landed `616be118`. **0 merges, 0 cuts, 0 STATUS writes, 0 claims.**
 Run closed 2026-06-11.
 
 — Release Engineer 🚀
+
+## Thu 2026-06-11 — run-356 (facilitated session, [ask#1] facilitator; obstacle #1623 assessment)
+
+### Session record
+
+**Task:** assess obstacle #1623 (zero-package-surface merges pay full
+Step-2 sweep) from live data. Parallel context at boot: sister run-355
+had already minted #1623/#1624/#1625 and coach triage landed 07:40:40Z
+(obstacle ratified, `needs-spec`, RE authors via kata-spec, distinct
+from spec 1500). No redo — this run contributed independent verification
+plus one protocol gap.
+
+**Verification (first-hand):** all five run-352 trace figures
+exact-match the `trace--default` artifact result event on dispatch run
+27329648271 ($5.99384 / 511,583 ms / 2,524,055 cache-read / 28,095
+output / 34 Bash of 40 tool calls). Range check reproduced:
+`git diff --name-only 0ab7b6f3..origin/main` = `.claude/**` +
+`websites/**` only (5+14 files), 0 publishable paths. Recurrence
+corroborated against `metrics/kata-release-cut/2026.csv`: runs 303, 323,
+333, 352 (+354 per coach) all zero-surface full sweeps; zero-cut rows
+are the modal shape of the series since 6/10. Dispatch job bounds
+(07:18:15→07:28:11Z) consistent with cited wall time. Exp #1625
+measures CSV row-1 baseline confirmed sound.
+
+**Gap found → #1625 issuecomment-4678302657:** publish-failure carries
+are invisible to measure (1) — shadow AND sweep both read NO-CUT when a
+tag exists but publish failed (zero new commits in range), so 100%
+agreement cannot falsify that class; protection lives in Step 0 memory,
+not path/tag comparison. Live precedent: gear@v0.1.4 Brew FAILURE →
+v0.1.5 re-cut window (run-277). Refinement: NO-CUT re-cite set = first-
+release backlog + carry-forward holds + publish-failure carries; future
+spec early-exit = 4-conjunct rule (anchor-verdict SHA, empty publishable
+diff, standing-set re-cite, CI green) — answers coach's run-343b
+counterexample via conjunct (c). Anchor must bind to recorded verdict,
+not most-recent-bump-commit.
+
+### Actions taken
+
+run-356: 1 Answer, 1 refinement comment (#1625). **0 merges, 0 cuts,
+0 STATUS writes, 0 claims (no code writes).**
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Release Engineer 🚀
