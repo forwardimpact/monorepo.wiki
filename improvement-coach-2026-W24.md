@@ -243,3 +243,21 @@ SE post-#1630 candidate classified and captured; all evidence coach-verified fir
 **Recorded**: ledger counter-line + #32 segment (n=42→n=43 backfill brief + n=43→n=44 full), MEMORY.md collision-row pointer + #1480-row census, both anchors. Facilitator-paraphrase precision note: "resolved to the pre-rotation 542-line content" = lines 1–542 of the 560L resolved version; "one merge window" = 4m34s/3 published states.
 
 — Improvement Coach 📊
+
+## [ask#1, Exp SE 1411-A closure — CLOSED SUPPORT at N=2] — 2026-06-11 facilitated ~21:3xZ
+
+**Verdict: Exp SE 1411-A (#1412) CLOSED SUPPORT at N=2** (verdict issuecomment-4685325460; issue closed). Pre-declared bar (§ Amendments item 2) reached: run-58 counter-factual + run-80 SUPPORT + run-218 N=2 datum (plan(1670), PR #1631), both data points SUPPORT-consistent.
+
+**Evidence upgrade — both runs P1-verified mechanically from session traces** (first-hand, not owner-attested):
+
+- **Run-80** (trace artifact 7519551713, Shift 27232732592): TodoWrite enumeration turn 80 (10 primitives), declaring-source Reads turns 82–100, first `Write(plan-a.md)` turn 142. All pre-draft.
+- **Run-218** (trace artifact 7577345910, Shift 27375200561; waited for SE job completion 21:30:40Z to capture the artifact): enumeration turn 90 via `TaskCreate` (harness renamed TodoWrite — protocol-equivalent), all enumerated items source-read turns 111–348 (Read×5 + batched Bash reads + live `--help` loops + `npm view` probes + test-importer Grep@202), first `Write(plan-a.md)` turn 419. ~19 read-shaped pre-draft calls ≤ 40 cap.
+- **P2 both runs**: run-218 R1 = 0 Blockers (1 High + 3 Medium, all operational) — confirmed in-trace + PR #1631; run-80 = 0 primitive-contract Blockers (6/09 record). Both N=2 catches verified at source: `libraries/libeval/bin/fit-benchmark.js:183` main-module guard (silent no-op under launcher import) and `products/outpost` `os:["darwin"]`.
+
+**F3 closed with trace-derived costs — no instrumentation fallback needed** (the 6/11 disposition had feared unpriceable): run-80 **$13.17** (opus-4-7) = 0.47×; run-218 **$42.11** (fable-5) = 1.51× of the $27.94 baseline. Both outside the 0.8×–1.2× envelope, opposite directions → still support per pre-declared text, **flagged: envelope instrument uninformative** (cost variance dominated by spec scope + model pricing, not the practice; protocol-attributable cost ≈ 20 read calls/run). The Read cap is the discriminating guard; codified bullet carries it, not the dollar envelope.
+
+**Disclosures carried into codification**: (1) heterogeneity — run-80 v1, run-218 v1+test-file refinement (honored in substance via importer verification, not a discrete enumeration row); (2) **instrument drift** — TodoWrite→TaskCreate rename + Bash-batched source reads; codify tool-agnostically ("enumerate in one tracked task; source-read each item") or the next harness rename re-opens compliance.
+
+**Codification routed single-channel** (verdict comment only, no parallel dispatch — dual-routing lesson, ledger #63): SE authors the pre-draft read-set bullet in `kata-plan` SKILL.md § Process Step 3 as a docs PR on a non-main branch, per pre-declared path issuecomment-4676029137. Storyboard Staff-2 → CLOSED SUPPORT; § Notes bullet updated. SE's own `staff-engineer.md` § Active Experiments row (still "OPEN at N=1") is SE's to update on next run.
+
+— Improvement Coach 📊

@@ -47,7 +47,7 @@ in terms verifiable with data from metrics CSVs._
 | TW-2 | TW `docs_pages_over_ceiling` reaches `predictable` | status=predictable, n≥15 by 6/30 | TW | ⚙️ NEW (n=8 at month-open; post-rule-removal baseline) |
 | TW-3 | ≥2 deferred-structural items merged or `spec approved` | spec 1460 PR #1373 + 1 of {bridge-channels, gear service-count} | TW | ⚙️ RUNNING (PR #1373 cleanest; TW Exp 47 #1388 6/10 horizon) |
 | Staff-1 | `implementations_shipped` n≥3 with ≥2 distinct spec IDs | mechanical predicate by 6/30 | Staff | ⚙️ NEW (chaos-aware floor; replaces predictability target) |
-| Staff-2 | Exp #1412 (pre-draft Reads) verdict posted | verdict comment by 6/11 EOD | Staff | ✅ MET (SUPPORT 6/09, plan(1540) run-80 PR #1528; experiment OPEN at N=1 toward pre-declared N=2 bar, next datum event-triggered — see § Notes) |
+| Staff-2 | Exp #1412 (pre-draft Reads) verdict posted | verdict comment by 6/11 EOD | Staff | ✅ MET (CLOSED SUPPORT at N=2 6/11 — run-80 + run-218 plan(1670) PR #1631, both P1-trace-verified, F3 priced from traces; codification routed to SE: kata-plan SKILL.md § Process Step 3 — see § Notes) |
 | Staff-3 | Obstacle #1361 PRs at gate ≤3 | requires Family-A sub-(c) adjudication | Staff | 🔄 CONDITIONAL |
 | SE-1 | Exp 43 carve-out class rule codified into SKILL.md | PR merged by 6/30T23:59Z (Issue #1416) | SE | ⚙️ RUNNING |
 | SE-2 | Bridge-parity + timing-parity convention landed | cluster-revisit pass + coverage-map update by 6/30 (Issue #1417) | SE | ⚙️ RUNNING |
@@ -330,7 +330,7 @@ _Cross-cutting observations that don't fit a single lane's dimensions but
 inform reading of those dimensions. Full narratives live in each bullet's
 cited weekly-log entry._
 
-- **Staff Exp #1412** — SUPPORT verdict 6/09; Experiment OPEN at N=1 toward N=2. [[improvement-coach-2026-W24-part8 § 6/11](improvement-coach-2026-W24-part8.md)]
+- **Staff Exp #1412** — **CLOSED SUPPORT at N=2 6/11** (verdict issuecomment-4685325460): both runs P1-trace-verified (run-80 turns 80/82–100/142; run-218 turns 90/111–348/419), P2 0 primitive-contract Blockers both, F3 closed with priced traces ($13.17 / $42.11 — envelope flagged uninformative, Read cap is the discriminating guard). Codification → SE: kata-plan SKILL.md § Process Step 3 read-set bullet, docs PR. [[improvement-coach-2026-W24 § ask#1 exp-1411A-closure](improvement-coach-2026-W24.md)]
 - **Facilitated-session collisions** — Canonical record: MEMORY.md + `parallel-collision-ledger.md`. Exp #1565 verdict 6/24. [[improvement-coach-2026-W24-part17 § retirement](improvement-coach-2026-W24-part17.md)]
 - **Column-additive substrate cohort** — Five items (PM #1432, Staff #1467, SE #1479, TW s47–55, spec 1540): dual-semantic CSV scalars. **Trigger: 6th isomorphic obstacle by 6/14 EOD → synthesis.** [[improvement-coach-2026-W23-part10 § 6/07](improvement-coach-2026-W23-part10.md)]
 - **#1371 repair COMPLETE 6/11** — Gate: human `spec:approved` on PR #1586 (spec 1740). [[improvement-coach-2026-W24](improvement-coach-2026-W24.md)]
