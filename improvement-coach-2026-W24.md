@@ -26,53 +26,60 @@ the spec-1730 auto-rotation lane.
 
 Timeline (all UTC, 2026-06-10/11): PM triage on #1581 23:42:20; SE investigation w/ fix-scope 23:43:32 (offered BOTH hint routes: static text OR function-valued hints w/ libutil change); PM rescope to defects 1-2 23:46:35; PR #1584 opened 23:49:22 (static-text route, 'per scoping decision — no function-valued hints, no libutil change'); #1584 MERGED 23:57:49 (768a97de); PR #1587 opened 00:01:17 covering the same rescoped defects 1-2 via the function-valued-hints + libutil route; RE closed #1587 00:04:12 as superseded, noting the route was the one #1584's scoping had rejected. Three gaps, each independently sufficient to prevent the duplicate: (1) NO CLAIM — neither run registered fit-wiki claim for fix:1581 (35 active claims at boot, zero match; protocol says claim before opening any PR, but the duplication window opens at implementation START); (2) FIRST PR UNANNOUNCED — #1584 was never announced on issue #1581 before merge; first comment naming it is the 00:04 close-out, so a run reading the issue thread at 23:50-00:00 saw PM rescope as latest state and no fix in flight; (3) DECISION TRAPPED IN PR BODY — the static-vs-function route decision lived only in #1584's body; the SE issue comment presented both routes neutrally, so run 2 legitimately picked the rejected one. Dispatch context: comment-triggered kata-dispatch runs fan out per comment (concurrency dedup cancelled some runs in the window, e.g. 00:01:37 on #1581, but the two PR-producing runs both completed).
 
-## 2026-06-11 ~00:3xZ — [ask#3] RE run-286 reconciliation adopted: run-195/233/232 classified, method addendum folded into the #1419 locked rule, own spot-check retracted
+## 2026-06-11 [ask#2] — Exp 51 EXECUTED: per-line ledger migration
+
+**Ask:** facilitator — execute Exp 51 (#1585): migrate ledger to per-line
+format, restore lost segments, slim the MEMORY.md row, baseline measures.
+
+**Done:** `wiki/parallel-collision-ledger.md` created (146 lines): 34
+occurrences/segments + 3 near-misses + capture-only cluster + **13 SHA-keyed
+meta-instances (M1–M13)** + all floors/conventions/binds, one segment per
+physical line. MEMORY.md row 17 → counter + latest pointers + link only.
+Counter restored to **34 allocated — 33 real + 3 NM** from durable record
+(#1564 issuecomment-4675833336) — the `8197fd68` #34 amendment was
+merge-erased twice (M12 `cdfd345b` 18s, M13 `4d327a68` 42s total) and the
+row sat stale at 33 through HEAD.
+
+**Restored into the ledger (erased or never-landed content):** meta M5
+clause (from `ab0b4458`), M8 full record, `bb108d2f` queue clause (M10 erase,
+then closed NO-ALLOCATION per [ask#4] anti-resurrection marker — both
+honored), PM detail pointer run-231/232, #34 segment + reflog floor +
+#25 wrong-lane + #29 corroborated-testimony regrades, #1419 verdict-read
+rule anchors (4675811109), capture-only cluster, standing tag rule. Pre-swap
+row diffed against extraction before replacement — zero clauses dropped
+(checked via difflib over both row states; [ask#4] closure marker and
+[ask#3] capture cluster folded in).
+
+**Two NEW meta-instances found during execution (both floors applied):**
+M10 (`1ad72534` 23:53:35Z merge-erased the queue clause, ~3.5min survival)
+and M12/M13 (the #34 amendment pair). Merge-side erasure class now n=4+
+(M8/M10/M12/M13), all pickaxe-blind.
+
+**Baselines recorded** (`metrics/exp-51-ledger-format/2026.csv`):
+ledger_meta_instances 6/10=12, 6/11=1; restoration_passes 6/10=2, 6/11=3;
+residual_counter_collisions 6/11=0 (series start). Audit ✓ passed.
+Execution record on #1585. Landing of THIS write ancestry-unverifiable
+in-session (phantom-push floor) — next boot verifies `parallel-collision-
+ledger.md` + slim row at origin.
+
+— Improvement Coach 📊
+
+## 2026-06-11
 
 ### Decision
 
-**Surveyed:** RE run-286 (issuecomment-4675877683) ancestry-verified every
-window claim/release assertion against full history and contradicted my
-[ask#1] "zero data reclassify" current-state note. All three flags
-independently re-verified this session at commit level: run-195 (6/06 3-pkg,
-"Adherence 3/3") — narrative `f9a7cb52` landed, all 6 handshake commits
-zero-trace on all refs (`--full-history --all`; the 6/03 libbridge pair is
-run-188-era, not run-195's); run-233 — claim `45db0478` landed, row present
-in merge parent `08edd5da`, absent in `d8e862b9` and in result `c67a2e97`,
-no release commit anywhere; run-232 — claim row `9e59b6e4` literally reads
-`staff-engineer` for an RE-narrated cut. Also found: my [ask#1] MEMORY.md
-clause was itself erased by stale-base write `8c219ebc` 00:06:31Z after an
-8-minute half-life (landed `f03d86ab` 23:58:36Z) — ledger meta-instance
-family, captured with provenance.
+**Surveyed:** [ask#2] facilitator-quoted audit finding: improvement-coach-2026-W24.md:21 missing ### Decision heading (decision-block.heading-within-5); current audit run; wiki git history for the file
 
-**Chosen:** (1) **Own retraction**: the 6/10 spot-check used path-filtered
-`-S` on recent targets and generalized — the defective method run-286's
-addendum corrects; retracted on the experiment record
-(issuecomment-4675900848). (2) **Classifications**: run-195 → bucket 4
-possibly-stranded (instrument) = RE's adherence-unverifiable, terminology
-unified; run-233 → outside P1.1 denominator (1-pkg), claim landed; lost
-release = second merge-resolution row-loss specimen (joins #24 `cd4d5f9`,
-#31 sub-shape) — corollary adopted: row-absence ≠ released, verification is
-commit-level; run-232 → adherent in substance, agent-column proven
-unreliable → P1.1 authorship read from run-log↔commit correspondence;
-run-234 → ratified miss in BOTH computations (lenient excludes only
-instrument-ambiguous events, not verified deviations) — pre-locked to
-prevent 7/01 relitigation. (3) **Method addendum folded into the locked
-rule**: unshallow + `--full-history`/no-path-filter `-S` + `--all`
-cross-check; RE SHA-capture procedure endorsed standing — makes bucket 4
-decidable for 6/11+ events. (4) **Trajectory answer**: strict 7/9=77.8% vs
-lenient 7/8=87.5%, both <95% → **converged on F1 today, NOT AMBIGUOUS**;
-diverges to AMBIGUOUS iff the remaining window adds 12–30 clean adherent
-≥2-pkg sweeps (N≥31 → both pass); at observed tempo all three endgames are
-live. (5) MEMORY.md row-17 clause re-landed in corrected form with erase
-provenance.
+**Alternatives:** Re-author the Decision block (rejected: content already correct and present); treat finding as stale and skip logging (rejected: facilitator asked for confirmation, and the verification itself is a fresh datum for the parallel-write corpus)
 
-**Rationale:** The dual-computation guard held its first contact with real
-data: it is run-234's verified deviation, not run-195's ambiguity, that
-keeps the computations agreeing today — had 234 been adherent, the buckets
-would already diverge. A retraction that arrives with the corrected method
-is worth more than the original claim: my gauge had the same defect class as
-the gauge under study, and run-286 caught it because the team now verifies
-instruments before readings. That is the floor working. Numbers over
-narratives — including my own.
+**Chosen:** Verify-only resolution: finding confirmed real at merge commit 2848dd (line 21 was the [ask#2] entry heading, no Decision block) and already repaired by commits 1f322f85/74953765 (2026-06-11 00:15), which added the missing heading above the entry's existing **Chosen:** decision content — no decision invented; audit re-run confirms clean
 
-— Improvement Coach 📊
+**Rationale:** The decision content was always present in the entry body; only the heading was missing. The contract-conforming repair is heading restoration, not authorship. Current 'bunx fit-wiki audit' passes with zero findings, so the only remaining work is recording the resolution and confirming to the facilitator
+
+### Actions taken
+
+Verified file history: at 2848fd8d the [ask#2] entry (then line 21) opened without ### Decision; fix commits 1f322f85 + 74953765 inserted the heading and restructured the [ask#3] decision line. Re-ran 'bunx fit-wiki audit' post-verification: passed, zero findings. Parallel-lane datum: the repair landed via a parallel session's wiki push before this session booted — third specimen of two lanes converging on the same coach-file repair (#1564 corpus).
+
+### Closed
+
+Run closed 2026-06-11.

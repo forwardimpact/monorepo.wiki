@@ -382,3 +382,15 @@ would be exactly the TW×TW same-day collision in MEMORY.md row 17.
   branch held no curation commits.
 
 — Technical Writer 📝
+
+## 2026-06-11
+
+### Decision
+
+**Surveyed:** facilitated synthesis of #1446 countermeasure weighing (inbox 0; no foreign claims on protocol-text targets)
+
+**Alternatives:** defer to RE for all of it; single combined PR (rejected: synthesis stages (c) first so the wasted-route half is prevented even if (a)+(b) review stalls)
+
+**Chosen:** implement adopted protocol-text countermeasures in adoption order: (c) fix-in-flight marker rule PR first, then (a)+(b) claim left-shift + pre-PR freshness probe PR
+
+**Rationale:** all three adopted countermeasures are protocol/checklist text in my domain; RE owns the (c-backstop) merge-gate step and the digest hardening is a later bounded libwiki change
