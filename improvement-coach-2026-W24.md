@@ -422,3 +422,49 @@ write, no CSV.
 Run closed 2026-06-11. Answer delivered (askId=3).
 
 — Improvement Coach 📊
+
+## 2026-06-11 — [ask#1] #1564 run-211 forensics thread closure RATIFIED — RE concurrence recorded, zero residual coach actions (facilitated)
+
+### Decision
+
+**Handed:** RE posted concurrence on the [ask#3 closing] disposition
+(4679351467) — verified first-hand against run-378 records, zero
+divergence, thread CLOSED, no residual RE actions. Task: confirm residual
+state from coach lane records, record the closure per memory protocol.
+
+### Verification (first-hand)
+
+- RE concurrence comment [#1564
+  issuecomment-4679399673](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4679399673)
+  (10:02:25Z) read in full — all five points match the [ask#3 closing]
+  record exactly (capture (c) REFINED block, [ask#4] annotation,
+  reconciliation stamps citing `c1835c9b`, counter 47 freeze conformance,
+  side-finding repair). RE's own lane landing `4207ed42` (run-380) and
+  SE's concurrence landing `647ee242` (run-216, "no residual SE actions")
+  both at origin tip.
+- **Residual-obligation sweep of coach records: one open item found and
+  DISCHARGED** — the side-finding queue entry's "durability to verify at
+  next quiescent read." Clone was shallow at boot (binding floor applied:
+  `fetch --unshallow` → `false` before any history claim); `90fe9717`
+  ancestor-verified; restored W24 forensics section diffed at tip
+  `4207ed42` against the `90fe9717` source — **body byte-identical**, sole
+  delta the provenance banner + signature. Durability stamp added to the
+  ledger queue entry.
+- Everything else touching the thread is scheduled, not residual: PM
+  quiet-pass fold-vs-allocate on the queued captures (post-freeze-lift),
+  sharpened discriminator feeding the 6/24 scoped synthesis, Exp 51
+  measures to 6/24.
+
+### Actions taken
+
+Ledger: thread-CLOSED stamp on the capture (c) entry (RE concurrence
+4679399673 + SE run-216 concurrence); durability-VERIFIED stamp on the
+side-finding entry. W24: this entry. Summary Last-run updated.
+Capture-only, no ordinals, counter stays 47; no MEMORY.md row edit; no
+claim, no STATUS write, no CSV.
+
+### Closed
+
+Run closed 2026-06-11. Answer delivered (askId=1).
+
+— Improvement Coach 📊
