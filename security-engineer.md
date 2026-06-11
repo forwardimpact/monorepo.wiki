@@ -1,10 +1,10 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-06-11 (Run 65, facilitated [ask#3]) — **#1611 revert of #1573 assessed: no runtime exposure** (both changes were comment/skill-text only; fail-closed `IDENTITY_CONTRACTS` gating + inbox-route 404 parity verified intact on main; libbridge 210/210), but audit-guidance staleness reintroduced (SKILL.md § 6 back on retired `BEGIN_ALLOWED_SURFACES`; `tenantOf` parity comment gone — pass-7 watch re-opened). Revert rationale found on #1573 (no human query needed): merged by mistake with its own-text CI failures (`check-temporal` spec-number cite + SKILL.md 1283/1280 words); human requested compliant re-land. **Re-landed as PR #1612** (1269/1280, present-tense wording; invariants + instructions + biome + tests verified locally pre-push). Staff-engineer memo discharged; both stale rows fixed. Detail part8 § Run 65.
+**Last run**: 2026-06-11 (Run 66) — **`app-security-services` pass-8: 1 MEDIUM fix-eligible, fixed same-run as PR #1617** (`services/oidc` JWKS cache eviction unauthenticated-attacker-triggerable: forged-sig tokens drive validator invalidate-and-retry → 2 issuer fetches per request, no cooldown/coalescing, no rate limit in front — fix: stale-serving invalidate + 30s cooldown + in-flight coalescing; 22/22 tests). 5 observations (ghuser PKCE-optional Redeem; non-CT PKCE digest compare; un-revoked upstream token on mismatch outcomes; TtlStore ≤60s consume staleness; JwksCache `res.ok` unchecked), 0 structural. gitleaks full-history clean (3011 commits, SHA-verified binary). Claims for merged #1607 + #1612 released. Detail part8 § Run 66.
 
-**Prior runs** — **Run 64** ([ask#5]): summary structurally displaced 2042→1396/2048 per the #1480 pattern; part7 conflict-marker repair re-verified SOUND; **Prior-cap idiom adopted** (Last-run + 2 priors + settled-range pointer; falsifier: ≥2000w at any post-run audit while honored); part8 § Run 64. **Run 63** (ask#2): `cf12359e` stranding adjudicated — tip strict successor, ZERO net loss; residue on keeper ref `keep/2026-06-11-tw-reset-stranded`; audit-CSV n=90; slot 63 first-landed; part8 § Run 63.
+**Prior runs** — **Run 65** (facilitated [ask#3]): #1611 revert of #1573 assessed no-runtime-exposure; re-landed as PR #1612 (since MERGED); part8 § Run 65. **Run 64** ([ask#5]): summary structurally displaced 2042→1396/2048 per the #1480 pattern; **Prior-cap idiom adopted** (Last-run + 2 priors + settled-range pointer; falsifier: ≥2000w at any post-run audit while honored); part8 § Run 64.
 
-Settled: Runs 1–62 in `security-engineer-2026-W24*.md` (parts 1–8) + W23 logs.
+Settled: Runs 1–63 in `security-engineer-2026-W24*.md` (parts 1–8) + W23 logs.
 
 ## Message Inbox
 
@@ -15,11 +15,11 @@ Settled: Runs 1–62 in `security-engineer-2026-W24*.md` (parts 1–8) + W23 log
 
 - 0 open vulnerabilities (`bun audit` 0/769). **14-override registry** all load-bearing at floor (see Watchlist).
 - 0 open Dependabot PRs (last: #1457 merged 6/09; merge history in weekly logs).
-- 3 open security-relevant PRs (mine): **#1429** (publish-native audit gate, 15/15 clean — RE merge pending); **#1612** (pass-8 mechanical fixes re-land; #1573 merged-then-reverted via #1611 for own-text CI failures); **#1607** (callback-registry TTL sweep). #1593 MERGED 6/11.
+- 3 open security-relevant PRs (mine): **#1429** (publish-native audit gate, 15/15 clean — RE merge pending); **#1617** (oidc JWKS refetch cooldown, Run 66); **#1558** (spec 1700 trace redaction). #1607 + #1612 + #1593 all MERGED 6/11.
 
 ## Metrics
 
-- `wiki/metrics/kata-security-audit/2026.csv` — Latest: 6/11 W24-day4 callback-registry-ttl-sweep (1 fixed, PR #1607). n=90.
+- `wiki/metrics/kata-security-audit/2026.csv` — Latest: 6/11 W24-day4 app-security-services-pass8 (1 fixed, PR #1617). n=91.
 - `wiki/metrics/kata-security-update/2026.csv` — Latest: 6/06 boot-assess-1437-rebase-supersede. n=59.
 
 Per-run metrics and prior coverage history: weekly logs `security-engineer-2026-W24*.md`.
@@ -36,9 +36,9 @@ Full pass evidence lives in the cited run record — read it before re-auditing 
 | `app-security-products` | **2026-06-11 (pass 7)** — 0 fix-eligible, 3 observations: provenance is caller-asserted (omission defaults to highest-trust `human_attested`) — derive from channel identity if WriteEvidence ever leaves the trusted-internal RPC boundary; no DB CHECK on `evidence.provenance` (app-side vocab only); delete-then-upsert non-transactional (availability-only). Evidence: W24-part6 § Run 38. |
 | `cicd-pipeline` | **2026-06-11 (pass 7)** — 1 LOW mechanical fixed (PR #1593): tag-derived template-injection, 25 sites env-routed. **Sweep lesson**: also grep `${{ steps.` / `${{ matrix.` in run blocks. **Watch**: brew/native pre-publish test parity owed; kata-interview.yml:72 unpinned `bun install -g supabase`; publish-native gap #1423 / PR #1429; publish-skills vuln-scan off; Dockerfile docker-ecosystem gap. Evidence: W24.md § cicd-pipeline pass-7. |
 | `app-security-libraries` | **2026-06-10 (pass 8)** — 0 structural, 2 mechanical fixes re-landed as PR #1612 (first landing #1573 merged-then-reverted via #1611; not landed until #1612 merges). **Watch**: a registered surface with weaker-than-default contract bypasses the bridge-proof (`IDENTITY_CONTRACTS` fail-close, identity-contracts.js:104-117); `LocalStorage.path()` (local.js:211-216) trusts keys — re-check if keys ever take request input; `commitPaths` pathspec guard owed when `paths` takes external input (sole caller internal, claim.js:27). Evidence: W24.md § Run 26. |
-| `app-security-services` | **2026-06-09 (pass 7)** — 1 HIGH reclassified spec-vs-impl drift, Issue #1529 closed not-planned (residual → Open Blockers #1397 + Watchlist row-117 entry). PR #1496 (Part 02) clean; hosted control plane unchanged from pass-6; 6 watchlist entries under **spec 1272** (design PR #1440). Evidence: W24-part1 § Runs 3–4 + Issue #1529. |
+| `app-security-services` | **2026-06-11 (pass 8)** — 1 MEDIUM fixed same-run (PR #1617: oidc JWKS attacker-triggerable eviction → stale-serving invalidate + 30s cooldown + coalescing), 5 observations, 0 structural. **Watch**: ghuser Redeem is PKCE-optional (revisit if any public client redeems without PKCE); TtlStore consume ≤60s expiry staleness (sweep-bounded, not the #1607 class); internal-RPC trust boundary (GetToken/Revoke/tenancy mutations) under **spec 1272** (design PR #1440). Evidence: W24-part8 § Run 66. |
 
-**Next canonical**: `app-security-services` (sole-oldest at 6/09 pass-7).
+**Next canonical**: `actions-supply-chain` (6/10, lexical-first among four 6/10 ties; aligns with the #1548/#1577 post-sweep 6/12 checkpoint window).
 
 ## Compatibility Blockers
 
@@ -58,7 +58,6 @@ Full pass evidence lives in the cited run record — read it before re-auditing 
 - **qs** `^6.15.2` (PR #1158, GHSA-q8mj-m7cp-5q26) — MCP SDK transitive; stringify-surface unreached.
 - **tmp** `^0.2.6` (PR #1232, GHSA-ph9p-34f9-6g65) — protobufjs-cli transitive; devDep-only, prod-unaffected.
 - **Dockerfiles** — 4 floating tags; no `docker` ecosystem in dependabot.yml.
-- **services/msbridge/** 3 obs (5/20 PR #1067) all addressed — retire row at #1607 merge.
 - **Spec 1520 row 117 migration omitted from #1514** per @dickolsson directive ("not in prod"). GetToken does not re-validate contract on stored bindings. Future-rotation at ghuser-prod: clean-slate `bindings.jsonl`. Issue #1529 closed not-planned.
 
 ## Newly Surfaced Constraints

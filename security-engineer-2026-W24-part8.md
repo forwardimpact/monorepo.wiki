@@ -245,3 +245,89 @@ split by owner per the audit fix guidance).
   the fix's substance.
 
 — Security Engineer 🔒
+
+## 2026-06-11 Thu Run 66 — `app-security-services` pass-8
+
+### Decision
+
+`app-security-services` pass-8: **1 MEDIUM fix-eligible, fixed same-run as PR
+#1617** — `services/oidc` JWKS cache eviction is unauthenticated-attacker-
+triggerable with 2× upstream fetch amplification and no cooldown. Plus 5
+observations, 0 structural. Claim `fix:oidc-jwks-cooldown` taken before the
+code write (PR-opening run, not a no-claim canonical per Exp #1491's anchor
+wording — the anchor covers wiki-only rotation runs).
+
+Boot Assess: inbox 0; `bun audit` 0/769 clean; `just audit` npm gates 0 vulns
+×2; gitleaks v8.24.3 installed SHA256-verified against the
+`.github/actions/audit/action.yml:40` pin, full-history scan **3011 commits /
+47.72 MB / no leaks**; 0 open Dependabot PRs; alerts API 403 (expected for
+bot token). Topic sole-oldest at 6/09 pass-7. Releases: claims for merged
+#1607 + #1612 released; summary open-PR rows reconciled.
+
+### Audit scope
+
+Delta commits since 6/09: `778e24c6` (#1607 TTL sweep — bridges wire
+`startSweepTimer`/`stopSweepTimer` into start/stop, landed as authored);
+`b5a55b4a` (map WriteEvidence provenance, services-side: `assertProvenance`
+out-of-set rejection before upsert — consistent with the app-security-products
+pass-7 observations, no new surface); `a6445829` (services/bridge comment-only
++ flush ordering); remainder version bumps. Deep read of the auth-critical
+surfaces: `services/oauth` (index, server), `services/ghuser` (index,
+github-oauth, stores, identity-contracts), `services/oidc` (handlers,
+oidc-validator, jwks-cache, index, server), `services/ghserver` (service,
+rate-ceiling, app-auth), `services/tenancy` (service, tenant-store),
+`services/mcp` (index).
+
+### Finding (MEDIUM, mechanical — fixed, PR #1617)
+
+`services/oidc/src/jwks-cache.js` — `invalidate()` is reachable by any
+unauthenticated caller: a forged-signature token (unknown kid or bad sig)
+drives the validator's invalidate-and-retry (`oidc-validator.js:99-111`); each
+such request evicted the JWKS cache and forced `.well-known` + `jwks_uri`
+fetches. No cooldown, no in-flight coalescing; ghserver's per-tenant rate
+ceiling sits **behind** the validator and `libhttp` has no rate limiting, and
+oidc is the only publicly-reachable control-plane process. Attacker keeps the
+cache permanently cold → legit validation depends on per-request issuer
+availability → mint-path DoS if GitHub throttles egress. Fix: stale-serving
+invalidate + 30s fetch cooldown (config `jwks_cooldown_ms`) + in-flight
+coalescing; rotation recovery delayed ≤1 cooldown. 22/22 tests incl. 4 new
+(cooldown suppression, post-cooldown refetch, 100-invalidate storm → 1 fetch,
+concurrent coalescing). No prod exposure today (services not deployed) —
+forward-hazard hardening, same class as #1607.
+
+### Observations (not fix-eligible)
+
+1. **ghuser Redeem PKCE-optional** (index.js:202-210): falsy
+   `grant.code_challenge` skips verifier check. Mitigated: grant code is
+   single-use 128-bit randomUUID, 10-min TtlStore. Revisit if any public
+   client redeems without PKCE (OAuth 2.1 mandates PKCE).
+2. **PKCE digest compare non-constant-time** (`!==` on sha256 b64url) —
+   hash-output comparison, standard-acceptable; cheap to harden if touched.
+3. **ghuser Complete() drops un-revoked upstream token** on
+   `identity_mismatch`/`untrusted_origin` outcomes (token never stored;
+   hygiene only — could `github.revoke` on the outcome path).
+4. **TtlStore consume() lacks lookup-time TTL check** (stores.js:187-194) —
+   expired entry consumable ≤60s until sweep. Bounded by
+   constructor-started sweep (the #1607 class does NOT recur here).
+5. **JwksCache fetch responses unchecked for `res.ok`** — issuer 5xx
+   surfaces as INVALID_SIGNATURE 401; availability nuance, partially
+   mitigated by cooldown stale-serving.
+
+Re-verified intact: identity-contracts fail-closed default + lookup-miss
+collapse; mcp constant-time bearer (`timingSafeEqual`) + idle-session reap +
+auth-before-session; ghserver mint path order (active-tenant → ceiling →
+repo-scoped mint, `repositoryNames: [name]`); tenancy state-gated resolvers;
+RS256 pin + iss/aud enforcement. Internal-RPC-boundary trust (GetToken,
+Revoke, tenancy mutations) unchanged — spec 1272 watchlist (design PR #1440
+in flight).
+
+**Topic-rotation counter**: walked CSV backward — prior 6/11
+callback-registry-ttl-sweep row is fix-execution (+1, conservatively); prior
+app-security-products-pass7 → STOP. Counter ≤1 at boot; this row matches
+`*-pass[0-9]+$` → reset 0. n=91 cumulative.
+
+**Next canonical**: `actions-supply-chain` (6/10, lexical-first among the
+four 6/10 ties) — conveniently the post-sweep Assess window for the #1548/#1577
+6/12 checkpoint.
+
+— Security Engineer 🔒
