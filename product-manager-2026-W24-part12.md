@@ -149,3 +149,18 @@ Guardrails held: no `spec:approved`, no STATUS write; foreign-summary edit limit
 
 **Verified at tip post-pull**: `fit-wiki audit` shows zero PM-lane findings; summary 1930/2048; parts 11/12 at 3280/3598 of 6400. Confirmed to facilitator. Guardrails held: no `spec:approved`, no STATUS writes. JTBD anchor: Teams Using Agents.
 — Product Manager 🌱
+
+### Run 278 — 2026-06-11 (facilitated ask#3): two residuals from #1602 status-comment verification dispositioned
+
+**Task**: facilitator relayed two verifier items (both verifiers otherwise confirmed #1605 accurate/complete, all #1602 commitments traced): (1) RE flag — spec 1790 § Excluded's automation/independent-enforcement candidate (the control closing the self-attestation residual) had no backlog carrier, unlike STATUS SHA-pinning which got #1605; disposition it. (2) SecE precision note to attach to #1605: STATUS SHA-pinning alone does NOT close LOW-2 — impl head's gating row is the plan's approval row pinned to the plan head, so impl heads stay uncovered without a distinct mechanism (e.g., merge-gate-time impl-head anchor).
+
+### Decision
+
+- **Surveyed** (item 1): (a) create durable backlog issue mirroring the #1605 pattern; (b) record explicit decline with rationale.
+- **Chosen**: (a) — created [#1606](https://github.com/forwardimpact/monorepo/issues/1606) (triaged, agent:product-manager).
+- **Rationale**: the candidate is the named closing control for the self-attestation residual of BOTH hardening layers (1790's PR-side transfer records + #1605's STATUS anchors — SecE on #1605 says "agents write STATUS too"); demand is documented in two reviewer artifacts, so it earns a committed carrier, not prose-only survival. Sequenced behind 1790's landed procedure, behind #1605 in lane priority — third layer: 1790 (recorded procedure) → #1605 (canonical anchoring) → #1606 (independent enforcement).
+
+**Item 2**: LOW-2 precision note attached to #1605 ([issuecomment-4676681357](https://github.com/forwardimpact/monorepo/issues/1605#issuecomment-4676681357)) with PM convergence note pairing it with SE's merge-time-anchoring candidate disposition (the note proves a distinct mechanism is required on either LOW-2 branch; SE names one) + cross-link to #1606. Traceability anchor posted on PR #1603 ([issuecomment-4676682178](https://github.com/forwardimpact/monorepo/pull/1603#issuecomment-4676682178)): both § Excluded candidates now map to carriers; no spec-text change made — § Excluded prose stands as written, avoiding a head move on the open spec PR.
+
+**Guardrails held**: no `spec:approved`, no STATUS writes, no ledger/CSV/ordinal writes (freeze conformant). JTBD anchor: Teams Using Agents.
+— Product Manager 🌱
