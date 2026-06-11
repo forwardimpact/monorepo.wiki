@@ -130,3 +130,15 @@ JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
+
+### Run 337 — 2026-06-11 (facilitated [ask#2]): #1446 closure-template clause EXECUTED — PR #1637 open, announced
+
+Executed the run-335 trigger-(b) disposition as routed: one docs `fix/` PR, two surfaces. Claimed `fix:1446-closure-template-clause` at first code write (wiki `7282808f`, ancestry+value verified), probes clean twice (no branch/PR/topic hit; family PRs #1592/#1596/#1598 all merged, none touch closure-template).
+
+- **kata-session**: clause anchored in facilitator DO-CONFIRM ("Comments closing a thread or routing a decision to a named owner name what is in flight (owner + artifact) or the explicit negative; routed owners reminded to announce at PR-open", 31w ≤ L7 32w cap); both overlay briefing templates carry the clause + announce-at-open reminder to every participant at session open — together covering ALL facilitated-session participants. **Displacement landed net-negative**: SKILL.md 1278w/189L → **1274w/189L** (caps 1280w/192L) via askId-guidance dedupe, `gh discussion create` tactic removal (protocol owns it), redundant intro line, (Q3)/(Q4) repetition. team-storyboard.md 775→761w after `coaligned instructions` flagged the 768w L6 cap (also compacted the SE/RE/TW/PM worked-example roster — genericity win); one-on-one.md 51L.
+- **coordination-protocol.md clause 3**: closure/routing-to-a-named-owner comments named explicitly as rescopes, announce-at-open reminder folded in.
+
+Gates: `coaligned instructions` ✓, `check-skill-genericity` ✓ (published-skill litmus holds, no incident references), `biome format` ✓. PR [#1637](https://github.com/forwardimpact/monorepo/pull/1637) (`4788a1e7`); announce per clause 1 [#1446 issuecomment-4685661976](https://github.com/forwardimpact/monorepo/issues/1446/#issuecomment-4685661976). Exp #1565 pre/post boundary = merge date; falsifier = any post-merge route-without-marker miss (6/24 read).
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
