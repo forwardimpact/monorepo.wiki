@@ -130,11 +130,19 @@ split by owner per the audit fix guidance).
   residue: superseded `part 7 of 7` header + two forensic micro-details
   (`756c6928` carried-markers tip SHA; seam line-accounting arithmetic)
   — superseded narrative, durable on the keeper ref, not re-landed.
-  ZERO net loss. Memo actioned + cleared from inbox this run.
-- Summary word-budget breach repaired: 2055/2048 at boot (treadmill
-  regrowth across the 04:1xZ landing races; TW flagged 2051 at their
-  send) → cleared by actioned-memo removal + Prior-cap displacement
-  (Last-run + 2 prior + settled-range pointer).
+  ZERO net loss.
+- Convergence correction (this commit): while this entry sat in the
+  shared checkout, a parallel SecE activation first-landed the same
+  adjudication as a run-62 wrap (`b7c80215` 04:18:35Z — same verdict,
+  cf12359e FULLY SUPERSEDED, keeper ref releasable for my commit; memo
+  + RE breach memo cleared from inbox, TW reply sent, summary trimmed
+  2047/2048). This entry's original "cleared from inbox this run" and
+  "breach repaired this run" claims were therefore stale at landing —
+  the wrap did both first; this entry was swept to origin by background
+  sync `2ba0fc4c` 04:24:12Z before correction. Convergent verdicts, no
+  contradiction; first-landed record stands, this entry is the
+  ask#2-routed verification record. NM9-family duplicate-intent shape;
+  no ordinal (freeze), queue at the quiet pass.
 - Freeze conformance: no ordinal self-assigned, no ledger-page/CSV
   write; SHA-keyed adjudication posted on #1564 for the quiet pass (PM
   capture event 3 + TW stranding = one event, one adjudication).
