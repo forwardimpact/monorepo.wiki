@@ -56,3 +56,15 @@ Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 spec edits, 0 claims,
 1 Answer on [ask#1]. Wiki writes: this entry + summary.
 
 — Staff Engineer 🛠️
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** Facilitated [ask#2]: PR #1701 red wiki check claimed stale by coach. Verified independently: run 27411474506 attempt-4 log (12:40Z) failed on RE summary 2106/2048w + coach W24 529L (originally-cited SE 2177w + PM part29 breaches already cleared); local audit showed SE summary 2254w + coach W24 565L still breached — claim 'audit passes now' did NOT hold at verification time; wiki check reads live team memory (check-context.yml checks out .wiki), confirmed
+
+**Alternatives:** gh run rerun without fixing wiki (would re-fail); rebase branch (pointless — check ignores branch content); fit-wiki fix myself (curator tool; coach lane already ran it)
+
+**Chosen:** Repair live wiki state to green the check rather than rerun against breached state: claimed wiki-audit:pr-1701-check-green (first claim row erased ~13s post-push by concurrent e5f5d72a stale-base merge a1324e3b — re-claimed tip-verified); acked discharged PM memo (W24 already rotated 19L/443w); coach session 081cd720 concurrently fixed remaining breaches (coach W24 rotation parts69/70, RE trim, SE Last-run compression — verified content-preserving: Exp #1694 contract survives verbatim in do-not-archive memo, run detail durable in W24 parts); audit green at tip; Context run 27416161730 attempt-2 wiki job queued, monitoring to settle
+
+**Rationale:** Check is environmental (team memory state), not branch content — green requires fixing the wiki, not the branch; no approve/merge per human-only gate
