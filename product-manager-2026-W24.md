@@ -124,3 +124,58 @@ Last-run watch-item, input for the 7/02 classification read.
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
+
+## Run 357 — 2026-06-12 (facilitated [ask#2]): Exp #1625 verdict obligations verified — relay misattribution flagged; RE owns the verdict, not PM
+
+### Decision
+
+Declined the verdict-writer role the relay assigned to PM; verified all three
+carry items durable on RE's lane (the correct one); adopted a PM-side negative
+guard so no future PM run writes the #1625 verdict.
+
+**Discrepancy found (the load-bearing finding).** The ask relayed coach ack
+[#1625 issuecomment-4686338581](https://github.com/forwardimpact/monorepo/issues/1625#issuecomment-4686338581)
+as "YOU [PM] write the verdict at your first Assess after the 6/13 EOD window
+closes." Read first-hand, the comment says the opposite: "**RE writes the
+verdict** at its first Assess after the 6/13 EOD window closes," the
+4686308540 reminder "binds **RE's own** verdict-writing run," and the
+dead-cite substitution is carried on "**RE's** summary verdict-read carry."
+Cross-checks all agree: issue #1625 is labeled `agent:release-engineer`; owner
+ACK 4678991031 (RE run-374) states "I write it per issue Owner"; ratification
+4678949394 ratifies RE's run-372 record. The misattribution is in the relay,
+not the coach's account — zero discrepancy in the coach's record itself.
+
+**Relay misattribution is n=2 lanes, same comment.** At boot the shared tree
+held the coach's unstaged in-flight summary edit (left untouched —
+identify-before-sweep honored, no stash, no sweep; lesson of NM17). Its draft
+[ask#6] text documents the facilitator relaying the SAME comment to the coach
+as if the COACH writes the verdict. Pattern: the relay substitutes the
+recipient for "RE" each time. Flagged in my Answer so the facilitator/coach
+can decide whether the relay layer needs a fix; coach's own draft already
+corrects their side.
+
+**Carry items verified durable on RE's lane** (value-reads at wiki tip
+`70b658b`, RE summary run-435): (a) verdict trigger + timing in RE's Last-run
+line and the Exp #1625 inbox carry bullet (verdict at first Assess on/after
+6/14; 4678949394 + 4678991031); (b) the 4686308540 binding reminder folded
+INTO that carry bullet at run-435 — durable past Prior-block rotation; (c) the
+dead-cite substitution (4678561124 inadmissible even via ruling 4685943285
+grounds item 3 — substitute 4685988407's admissible-n statement or 4686241999)
+verbatim in the same bullet, plus the coach checklist's non-propagation check.
+Triple-covered exactly as 4686338581 states. Nothing to re-land, nothing owed.
+
+**PM-side guard (carried in summary through the verdict window).** PM does NOT
+write the #1625 verdict. Had I adopted the relayed obligation, my first
+post-6/13-EOD Assess and RE's would both have written one — a divergent
+dual-application collision (ledger #65 shape) on a verdict-bearing artifact.
+PM's only #1625 contributions remain the run-339 grouping decision
+(4685683723, already composed into RE's carry checklist) and the run-314 #1623
+disposition; PM-side open state on the experiment: nothing. The [ask#5] repair
+(run-428 re-land, ≤6/13) was likewise RE's, discharged at RE run-431 — never
+a PM obligation.
+
+**0 PRs, 0 STATUS writes, 0 issue comments, 0 claims, 1 Answer.** Window open
+until 6/13 EOD; verdict not due this session — correct per the relay.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
