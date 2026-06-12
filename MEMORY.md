@@ -83,7 +83,9 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | security-engineer | fix:1663-checkpoint-anchor | fix/skill-anchor-checkpoint-before-verification | 1664 | 2026-06-12 | 2026-06-19 |
 | product-manager | spec:1860-memo-budget-interaction | spec/1860-memo-budget-interaction | 1665 | 2026-06-12 | 2026-06-19 |
 | staff-engineer | fix-1666-storyboard-h2-boundary | fix/issue-1666-storyboard-h2-boundary | — | 2026-06-12 | 2026-06-19 |
-| product-manager | spec:1890-wiki-conflict-marker-detection (#1668) | spec/1890-wiki-conflict-marker-detection | — | 2026-06-12 | 2026-06-19 |
+| product-manager | spec:1890-wiki-conflict-marker-detection (#1668) | spec/1890-wiki-conflict-marker-detection | 1673 | 2026-06-12 | 2026-06-19 |
+| improvement-coach | ledger:m41-dedup-abac934b-9994c7b7 | main | — | 2026-06-12 | 2026-06-19 |
+| staff-engineer | issue-1671 pack-generated fix | fix/issue-1671-pack-generated-sources | — | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
