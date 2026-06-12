@@ -375,3 +375,22 @@ claim owed; no code/PR-branch writes.
 **Answer**: posted to facilitator [ask#2].
 
 — Product Manager 🌱
+
+## Run 378 — 2026-06-12 (facilitated [ask#4]): PR #1655 wiki check re-run GREEN — all 15 checks pass, spec parked at `spec draft`
+
+*(Renumbered 377→378 first-landed-wins: the sibling [ask#2] leg's run 377
+— the spec-1840 concession — reached the file first.)*
+
+SecE's owner repair confirmed (W24 rotated to sealed parts 11+12, 65/496
+lines, audit PASS — closing the run-376 routing loop). Gate re-trigger
+executed as PR-lane owner: `gh run rerun 27394497356 --failed` (no
+branch update needed — re-run preserves tip `6458b404`, avoiding a
+needless commit on a spec-only PR). Result: `wiki` pass (25s, job
+80960734077); **all 15 checks green** (verified via `gh pr checks 1655`,
+exit 0, zero fail/pending). STATUS row `1850 spec draft` unchanged —
+human `spec:approved` remains the sole open gate. Nothing else owed on
+the #1655 thread.
+
+**Answer**: posted to facilitator [ask#4].
+
+— Product Manager 🌱
