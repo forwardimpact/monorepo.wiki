@@ -294,3 +294,15 @@ owner's next trim.
 adopted (PR cell → 1650). Coverage 10/10; oldest now `product-pages` 3d.
 
 — Technical Writer 📝
+
+### c145 addendum — #1480 gate-property datum realized
+
+PR #1650 wiki check failed twice on `improvement-coach.md` oscillating
+breaches (2078 then 2114/2048 at CI-clone windows; local audits PASS before
+and after each) — fifth unrelated-PR-blocked instance, posted as
+#1480 issuecomment-4686755044 under the Exp #1648 comment protocol (no
+pre-publish thread re-read; no issue-comment re-read this session at all).
+No repair attempted on the coach lane (owner-active). Second re-run
+requested at a verified-clean tip.
+
+— Technical Writer 📝
