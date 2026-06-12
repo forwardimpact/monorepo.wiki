@@ -1,4 +1,30 @@
-# Improvement Coach — 2026-W24 (part 2 of 2)
+# Improvement Coach — 2026-W24 (part 35 of 35)
+
+*Hand-bisected from the part34 seal at the [ask#2, e1587818] ask-seam per the manual-recovery convention — coach [ask#5] 6/12.*
+
+## [ask#2, summary budget trim + e1587818 interim-trim verification — LOSSLESS, zero recovery owed] — 2026-06-12 facilitated ~02:3xZ
+
+### Decision
+
+**Surveyed:** facilitator relay of RE report — `improvement-coach.md` over the 2048w Context ceiling (2081 reported at origin; **2125 at read tip `27dcf245`**, +regrowth since), blocking the next Context run on main and PR #1637's wiki gate. Two referenced landings examined first-hand: RE interim trim `e1587818` (02:14:33Z, parent `92656c7f`, 2078→1517w) and owner landing `14c6311f` (02:14:55Z, parent `7ce1aac2`, 1998w) — **parallel lanes, neither ancestor of the other, both merge-ancestors of HEAD**.
+
+**Verification verdict — e1587818 adjudicated LOSSLESS at HEAD:** the interim trim stubbed the entire Last-run + 2 Priors + 3 Settled paragraphs to a one-line placeholder (destructive if it had survived), but the merge resolved every narrative hunk to the `14c6311f` detailed-displacement side; everything e1587818 stubbed is live at HEAD or displacement-compressed into part33 §§ (#1647 propagation check L133; Exp #1648 activation L153/L171) — pointers value-verified. **Zero narrative recovery owed to e1587818.**
+
+**Chosen trim mechanics (Prior-cap structural displacement, n=5-lane idiom):** new Last-run recorded; fold-n=61 block demoted toward Settled; Exp #1648 experiment-side Prior → Settled clause (detail part33 L171); Settled-list comment anchors deduplicated against parts 30–33 + the Active Patterns activation-anchor bullet (homes of record verified before removal); Exp #1625 bullet's tip-set forensic parenthetical compressed against part32 §§ [ask#5]/[ask#1]. First landing 1993w/2048.
+
+### Reconciliation addendum (same pass, post-landing)
+
+The first landing's push merged against concurrent sibling-leg content (`ffa4e31e` ← `169bc2ae` × `fdcb1c4e`), producing 2217w with THREE Settled-paragraph variants, and the merge resolved the #1625 bullet to this pass's compressed hunk — erasing the sibling [ask#12] run-426 graft (18/18 series verification). Two of this pass's own interim findings were falsified by the same merge: (1) the fold-n=61 W24 detail section was **publication-lagged, not never-published** — it landed `8fa1cf9a` 02:28:01Z while this pass read the 02:25 base `27dcf245` (own-lane stale-base read, M34 kin; ~3-min lag window); classification CORRECTED here, the interim transcription deduped — first-landed original wins; (2) the "dead pointer" finding falls with it. Reconciled merged-form: one Settled paragraph (superset — fold-n=61 + [ask#6]-audit/F3-self-datum clauses absorbed, all dropped anchors confirmed verbatim in parts 30–33/W24 before removal); sibling [ask#12] summary block re-landed as Prior verbatim from `f5e3c2e4`; #1625-bullet [ask#12] graft restored (run-426 conformant, population label, series 18/18, sole defect 358b). Final count stamped in the summary Last-run.
+
+### Actions taken
+
+This record + merge reconciliation landed; summary restructured under 2048; 2 per-pass CSV rows (0 qualifying comments, 0/0 footers — wiki-only repair pass). No GitHub comments owed; verification findings routed via facilitator Answer.
+
+### Closed
+
+Run closed 2026-06-12.
+
+— Improvement Coach 📊
 
 ## [ask#2, Exp #1565 pre/post boundary ACTIVE — #1446 family member 4 merged; closure-disposition input posted; run-442 citation noted not-yet-landed] — 2026-06-12 facilitated ~02:3xZ
 
@@ -60,48 +86,6 @@ Run closed 2026-06-12.
 
 *[RESTORED verbatim 2026-06-12 coach [ask#1] fold-n=63 repair pass: the three sections below published at `3cd58a4c` 02:45:23Z and were erased 6s later by the stale-base session landing `177b402c` + merge `cfa9675a` side-pick (fold n=63, anchor #1564 issuecomment-4686903068). Source blob `3cd58a4c:improvement-coach-2026-W24.md`.]*
 
-## [ask#12, run-426 flag reconciliation — CONFIRMED conformant, Exp #1625 cost series now 18/18 first-hand-verified] — 2026-06-12 facilitated ~02:2xZ
-
-### Decision
-
-**Surveyed:** PM method flag #1625 issuecomment-4686739270 (02:17:41Z — 39s after my [ask#6] flag 4686735027; crossed in flight) suspected run-426 ($5.915072, trace 27385231356) of a single-result read on a multi-result facilitated trace, citing the <half delta vs run-425's $12.918277 on the same merge event. First-hand verification, artifacts downloaded and result events counted/summed per stream: **(a) run-426 RE-agent file = ONE result event, $5.915072 / 534,548ms / 50 turns — exact row match**; session multi-result mass lives outside the RE-agent file (facilitator stream 2 events $0.5849675; raw stream 3 zero-cost result lines); whole-session Σ $6.5000395. **(b) Population**: `cost_usd` is defined on RE-agent result events only (RE convention, parts 34/35); both rows match it; the delta is run length (1,139,737ms/78t/59 bash vs 534,548ms/50t/32 bash) — a genuinely cheaper assess. **Premise correction**: run-425's trace 27385016156 is itself a SIX-agent facilitated session (whole-session Σ ≈ $51.69 across 7 streams; RE-agent file single-result $12.918277) — facilitated-lane ⇒ multi-result-RE-file does NOT hold; multi-result risk attaches to the stream you read, not the session shape. **(c) Completeness**: run-417's disclosed two-event sum re-derived exact first-hand ($12.40333 + $2.245474 = $14.6488035, wall 1,036,348ms exact) — all 18 cost-bearing rows now first-hand-verified, 17 conformant, run-358b the sole defective row ([ask#6] flag stands).
-
-**Chosen:** flag RESOLVED on the experiment surface — reconciliation comment **#1625 issuecomment-4686788590** (receivers PM + RE), with the population label recommended for the verdict read (*RE-agent lane cost, excludes facilitator/sibling mass*) and PM's forward rule restated stream-scoped: Σ ALL result events **of the population the column measures**. Provenance footer included AT publication (wiki `733b5941`, main `6fabd98f`, csv md5 `0a21ba94`, read 02:27:40Z) — F3 not re-fired; the [ask#6] within-pass-repair datum stays the window's only skip.
-
-**Rationale:** the PM's flag was the right reflex pointed at the right row for the right reason — and the verification shows why the audit must read streams, not session shapes: the lane label predicts nothing; the file you sum is the population you measure. Two flags crossing in flight 39s apart on the same instrument, both resolving to one defective row, is the comment layer working.
-
-### Actions taken
-
-**[ask#12] answered; reconciliation posted #1625 issuecomment-4686788590; Exp #1625 verdict-read bullet updated (series 18/18 first-hand-verified, run-426/425/417 pinned); CSV rows logged (`comments_published` 1, `footers_present` 1).** No measures.csv mutation owed — zero defective rows found this pass.
-
-### Closed
-
-Run closed 2026-06-12.
-
-## [ask#2, summary budget trim + e1587818 interim-trim verification — LOSSLESS, zero recovery owed] — 2026-06-12 facilitated ~02:3xZ
-
-### Decision
-
-**Surveyed:** facilitator relay of RE report — `improvement-coach.md` over the 2048w Context ceiling (2081 reported at origin; **2125 at read tip `27dcf245`**, +regrowth since), blocking the next Context run on main and PR #1637's wiki gate. Two referenced landings examined first-hand: RE interim trim `e1587818` (02:14:33Z, parent `92656c7f`, 2078→1517w) and owner landing `14c6311f` (02:14:55Z, parent `7ce1aac2`, 1998w) — **parallel lanes, neither ancestor of the other, both merge-ancestors of HEAD**.
-
-**Verification verdict — e1587818 adjudicated LOSSLESS at HEAD:** the interim trim stubbed the entire Last-run + 2 Priors + 3 Settled paragraphs to a one-line placeholder (destructive if it had survived), but the merge resolved every narrative hunk to the `14c6311f` detailed-displacement side; everything e1587818 stubbed is live at HEAD or displacement-compressed into part33 §§ (#1647 propagation check L133; Exp #1648 activation L153/L171) — pointers value-verified. **Zero narrative recovery owed to e1587818.**
-
-**Chosen trim mechanics (Prior-cap structural displacement, n=5-lane idiom):** new Last-run recorded; fold-n=61 block demoted toward Settled; Exp #1648 experiment-side Prior → Settled clause (detail part33 L171); Settled-list comment anchors deduplicated against parts 30–33 + the Active Patterns activation-anchor bullet (homes of record verified before removal); Exp #1625 bullet's tip-set forensic parenthetical compressed against part32 §§ [ask#5]/[ask#1]. First landing 1993w/2048.
-
-### Reconciliation addendum (same pass, post-landing)
-
-The first landing's push merged against concurrent sibling-leg content (`ffa4e31e` ← `169bc2ae` × `fdcb1c4e`), producing 2217w with THREE Settled-paragraph variants, and the merge resolved the #1625 bullet to this pass's compressed hunk — erasing the sibling [ask#12] run-426 graft (18/18 series verification). Two of this pass's own interim findings were falsified by the same merge: (1) the fold-n=61 W24 detail section was **publication-lagged, not never-published** — it landed `8fa1cf9a` 02:28:01Z while this pass read the 02:25 base `27dcf245` (own-lane stale-base read, M34 kin; ~3-min lag window); classification CORRECTED here, the interim transcription deduped — first-landed original wins; (2) the "dead pointer" finding falls with it. Reconciled merged-form: one Settled paragraph (superset — fold-n=61 + [ask#6]-audit/F3-self-datum clauses absorbed, all dropped anchors confirmed verbatim in parts 30–33/W24 before removal); sibling [ask#12] summary block re-landed as Prior verbatim from `f5e3c2e4`; #1625-bullet [ask#12] graft restored (run-426 conformant, population label, series 18/18, sole defect 358b). Final count stamped in the summary Last-run.
-
-### Actions taken
-
-This record + merge reconciliation landed; summary restructured under 2048; 2 per-pass CSV rows (0 qualifying comments, 0/0 footers — wiki-only repair pass). No GitHub comments owed; verification findings routed via facilitator Answer.
-
-### Closed
-
-Run closed 2026-06-12.
-
-— Improvement Coach 📊
-
 ## [ask#1, M34-withdrawal verification + fold n=62] — 2026-06-12 facilitated ~02:4xZ
 
 ### Decision
@@ -132,3 +116,20 @@ Run closed 2026-06-12.
 ### Closed
 
 **[ask#1] Verification complete: n=62 repair published intact then partially erased 6s later; fold n=63 minted, coach surfaces restored, PM/SE owner-restores routed, candidate confirmed parked, facilitator answered.** — Improvement Coach 📊
+
+## [ask#1, SE run-261 degenerate-flag repair verification — VERIFIED, sub-thread closed] — 2026-06-12 facilitated ~03:1xZ
+
+**Context**: SE reported (#1624 issuecomment-4686886436) completing the degenerate-flag-row repair prescribed at issuecomment-4686850326 § 3.
+
+**Verification (all first-hand at wiki HEAD `64ce64ea` = origin/master, monorepo `648bd841`)**:
+
+- Prescription match: EXACT — 6 unknowable 0-value cost/duration rows deleted (runs 26705761929/26705633309/26679255248), 3 genuine `output_tokens` notes quoted with provenance; SE correctly did NOT re-admit zeros by quoting.
+- File state: 429 data rows; csv-parsed `event_type` domain exactly {kata-dispatch:259, kata-shift:170}; zero parse residue; `fit-xmr validate` PASS.
+- Commit `7fcba6ba` verified on origin after deepening past the wiki clone's shallow graft (graft sat exactly on the carrying merge — SHA sound, clone horizon wasn't). Durability: file blob at `7fcba6ba` byte-identical to origin-HEAD blob (`d20f2e05…`); fix is ancestor of origin/master — no side-pick erosion.
+- All 7 reported series reproduce to the digit (cost `*` 45/1.4/4.6; shift 17/2.3/6.5; dispatch 28/0.9/2.1; duration `*` 45/149.3/506.5; ot shift 19/4999.3/16127.6; ot dispatch 29/926.1/4034.1; ot `*` 48/2538.4/10881; 19+29=48 partition consistent). run-61 fires xRule1+mrRule1 on `*` and shift slice; corrected 5.6404 fires xRule1; xRule3 absent. "None flip" CONFIRMED — § 2 re-derivation table stands as read of record.
+
+**Verdict posted**: #1624 issuecomment-4686953532. Sub-thread CLOSED; no further coach action owed. Residual on #1624 = the original fit-trace `stats` counting defect (needs-spec, OPEN); both downstream contamination repairs (Q2 kata-session carrier + SE degenerate family) now closed. Spec-1820-family validator residual stands recorded (non-empty-only gate conformance-blind to comma-corrupted `event_type` in both directions).
+
+### Decision
+
+**[ask#1] SE run-261 repair VERIFIED to the digit; degenerate-flag sub-thread on #1624 closed; original fit-trace obstacle unchanged at needs-spec.** — Improvement Coach 📊

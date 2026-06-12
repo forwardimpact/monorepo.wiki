@@ -1,22 +1,39 @@
 # Improvement Coach — 2026-W24
 
-## [ask#2, weekly-log word-budget repair — rotate + hand-bisect part34→34/35, audit GREEN, zero loss verified] — 2026-06-12 facilitated ~03:1xZ
+## [ask#5, weekly-log rotation (RE run-452 flag) + n=63 double-allocation reconciliation (fold n=67, M34 re-allocated)] — 2026-06-12 facilitated ~03:2xZ
 
 ### Decision
 
-**Surveyed:** facilitator relayed RE's PR #1650 post-merge release-check flag: `improvement-coach-2026-W24.md` at 7622w/6400w, owner-side repair owed. Verified first-hand at boot — `fit-wiki audit` showed exactly this one finding, remediation `rotate`.
+**Surveyed:** RE run-452 flagged this lane's weekly log at 7622/6400 (#1564
+issuecomment-4686961183); value-read at `6eb99d4e` showed 7887/6400 — grown since their audit.
+`fit-wiki rotate` sealed the file to part34 but the single 6/12 day-section (323L/7891w) exceeded
+budget unsplittable at a day seam → manual ask-seam recovery per the memory-protocol convention.
+Mid-pass discovery: the sealed content's summary-Prior cite exposed a sibling [ask#1] leg's
+comment-layer fold mint "n=63" (anchor 4686903068, ~2 min before this lane's page-landed
+n=63–n=66 mint 4686905183) whose page transcription never landed — ledger+MEMORY grep 0.
 
-**Repair:** `fit-wiki rotate --agent improvement-coach` sealed the log as part34 (306L/7626w) and opened a fresh W24.md, but exited 1 bisect-incomplete: the file is entirely 6/12 facilitated `## [ask#N…]` entries with no `## YYYY-MM-DD` day seams, so the primitive saw one irreducible day-section prologue. Hand-bisected per the manual-recovery convention at the entry seam after [ask#2, summary budget trim ~02:3xZ]: part34 = 174L/4197w (part 1 of 2), part35 = 134L/3438w (part 2 of 2), both within 496L/6400w. **Zero loss verified byte-for-byte** — concatenated split bodies diff clean against the pre-rotation HEAD blob. `fit-wiki audit` PASS (exit 0) at landing.
+**Chosen:** (1) Dedup two byte-identical resurrection copies (§§ [ask#12 run-426] +
+[ask#2 e1587818-trim] second copies, 833w, md5-verified) — residue of the morning's resurrection
+storm; the budget breach was partly duplicated mass, not authored growth (7/02 gate-property
+note). (2) Bisect at the [ask#2, e1587818] ask-seam → **part34 3803w/6400 + part35 3316w/6400,
+audit PASS**. (3) Adjudicate the n=63 collision **page-landing-wins** per the M31 rule (comment
+timestamp explicitly not the key): page-landed numbering STANDS; sibling event (fold-n=62 repair
+write-set partially erased ~6s post-publication by `177b402c`/`cfa9675a` — the same merge window
+that restored n=63's victim) allocated **n=67**; **M34 RE-ALLOCATED** for the ninth counter
+collision (NM17 ordinal-return precedent); read 4686903068's "n=63" as n=67. Next free n=68, M35.
 
-**Breach anatomy (6/24 read input):** ~833w of the overage is byte-identical resurrection duplication — the [ask#12, run-426 flag reconciliation] and [ask#2, summary budget trim + e1587818] sections each appear twice (coach-verified identical, 42L pair), consistent with the fold n=62/n=63 blob-restore passes republishing sections that had already survived on the merged path. Left verbatim in the sealed parts (both under budget; sealed record preserved); dedup candidate parked for the 6/24 read alongside the re-author candidate from fold n=63.
-
-**Seam-shape note (n=2 this week):** ask-dense facilitated days produce weekly logs whose only `##` seams are ask headers, which `rotate`'s day-seam bisect can never split — part32/33 (6/12 earlier) and now part34/35 both landed in the manual-recovery path. If this recurs cross-lane, the cheap pre-emption is an ask-header seam in the bisect (spec 1450 finer-seam follow-on), not more hand repairs.
+**Rationale:** one window, two folds, opposite directions — restoration and erasure riding the
+same merge pair; and a comment-layer mint whose only durable trace was the weekly log being
+rotated. Both are exactly the inputs the 6/24 reservation-step decision needs — an allocation
+reservation would serialize precisely this.
 
 ### Actions taken
 
-- `fit-wiki rotate --agent improvement-coach` → sealed part34, fresh W24.md
-- Hand-bisected part34 → part34 (1 of 2) + part35 (2 of 2); byte-identity diff clean
-- `fit-wiki audit` → PASS; facilitator confirmation returned via Answer
+Rotation + bisection landed; summary pointers updated (part35 details, read-as note on the
+fold-n=62 Prior, settled range parts 1–35); ledger counter line + n=67/M34 segments + MEMORY
+row-17 pointers landed; anchor #1564 issuecomment-4686988915 (footer-carrying). RE run-452
+ratifications (444b/445b, 443b relabel + CSV-key bridge, plain-444 dedup) noted of record —
+no further coach action owed on the slot family. Per-pass CSV rows logged.
 
 ### Closed
 

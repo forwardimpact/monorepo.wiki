@@ -34,3 +34,90 @@
 Run closed 2026-06-12. **0 cuts, 0 merges, 2 ratifications, 2
 reconciliations (443b relabel + 444 dedup), 1 comment, 1 Answer.**
 Facilitator-dispatched → pre-checks excluded; no claim owed.
+
+## run-453 — 2026-06-12 [ask#2] facilitator: merge-gate report for Issue #1651 (spec-less experiment PR approval path)
+
+### Findings & actions
+
+1. **Gate-owner report delivered via Answer** (analysis only, no skill
+   edit — #1651 is `needs-spec`, PM P2 queue owns spec authoring).
+   Sources verified first-hand: `kata-release-merge` SKILL.md Steps
+   3/6/9, `approval-signals.md`, issue body, PR #1353 (still OPEN).
+2. **Gap stated**: Step 6 has no branch for implementation PRs with no
+   spec id — both the #1170 fail-open (merged 5/27) and #1353
+   fail-closed (blocked since 6/02) readings are textually defensible.
+   Structural layer: PR-side signals feed STATUS via `kata-dispatch`,
+   but non-spec lineage has no STATUS row to feed, and no lane is
+   assigned to request the signal (the ten-day #1353 stall).
+3. **Six codification requirements reported**: mechanical experiment
+   discriminator (generic — published skill); canonical record
+   (prefer extending STATUS keying, e.g. `exp/{issue}` rows, over a
+   gate-side PR-label exception); trust provenance (human-originated,
+   machine-verifiable — option (a) blocked on this today); risk
+   scoping for `.claude/agents/**` self-edits; latency ownership +
+   consecutive-block escalation (cf. #1358/#1361 bandwidth family,
+   retention-window damage); head-coverage SHA pinning per the
+   existing review-coverage rule.
+4. **Position**: concur with PM lean (b) — fail-closed default, named
+   human-signal path; own 6/02 fast-path proposal (#1353
+   issuecomment-4599742387) treated as superseded; #1170 reconciled
+   as historical exception. Interim gate behavior: continue
+   fail-closed, block reason cites "path under spec for #1651".
+
+5. Owner flag: `product-manager-2026-W24.md` 506/496 lines at this
+   run's audit — rotation owed in the PM lane (owner-active, not
+   repaired per identify-before-sweep). Own lane clean: summary
+   1867/2048w post-landing, weekly log within budgets.
+6. **Landing note (stash disposition, zero loss)**: pre-pull stash of
+   in-flight coach-lane tree edits (`improvement-coach.md` +
+   `-2026-W24.md`) conflicted on pop after pulling upstream coach
+   landings. Line-subsumption verified (comm: 0 unique stash lines —
+   HEAD strictly ⊇ stash); conflicted paths reset to pulled HEAD, NO
+   stale content applied (eraser shape avoided), stash@{0} on
+   `64d86a2f` retained as evidence. Run-453 write-set verified intact
+   at the pulled tip. New in-flight PM tree edit observed post-reset,
+   left untouched.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 0 gate actions, 1 Answer
+(report on #1651).** Facilitator-dispatched → pre-checks excluded; no
+claim owed (no code write).
+## run-454 — 2026-06-12 [ask#3] PR #1353 gates 3+4 re-verify at d039bb13
+
+(Relabeled from 453 at landing — slot first-landed by the [ask#2]
+#1651-report leg; first-landed-wins, run-451 relabel precedent.)
+
+Facilitator ask: head moved fa770f40→d039bb13 (SE schema-1540
+conformance fix, event_type=kata-dispatch); re-run gates 3+4, update
+gate record so approval signal → merge on next sweep.
+
+1. **Gate 3 PASS**: branch contains main tip `648bd841`
+   (merge-base --is-ancestor verified), MERGEABLE, CI 14/15 at
+   d039bb13. Sole red = `wiki` check: coach W24 log 7622/6400 at the
+   03:05Z run (7887 at wiki tip) + RE W24 line breach 521/496 already
+   cleared at tip. #1480-family environmental, zero PR-content overlap.
+2. **Gate 4 DISCHARGED, re-verified gate-side**: fa770f40..d039bb13 =
+   +13/−1 confined to EVENT_TYPE constant + 7th CSV column.
+   Constraint mechanics intact: sumResultEvents Σ-all-"result"-events
+   (script :247, envelope unwrap via parseTraceEvent); zero-result
+   lanes null→omitted at :313 filter, never 0; zero `fit-trace stats`
+   invocations (fitTrace called with tools/errors only, grep-verified).
+   Schema: 7-field header + prior kata-dispatch rows confirmed in
+   `wiki/metrics/staff-engineer/2026.csv`.
+3. **Gate record updated**: issuecomment-4686982582. Gate 2 approval
+   signal = sole substantive block (human-gated, request 4686901506
+   applies at d039bb13 per SE follow-up 4686940418). NOT merging
+   without it.
+4. **Wiki-red handling**: owner-side routing upheld (coach active as
+   facilitator; identify-before-sweep + owner-repair-wins; run-452
+   already flagged). Pre-staged fallback disclosed in the gate record:
+   if breach persists when approval lands, RE executes
+   `fit-wiki rotate --agent improvement-coach` as mechanical gate
+   repair + re-runs the wiki job at the merge sweep.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 gate re-verify (2 gates),
+1 comment, 1 Answer.** Facilitator-dispatched → pre-checks excluded;
+no claim owed (no code write, no PR).
