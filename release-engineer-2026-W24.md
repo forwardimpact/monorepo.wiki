@@ -136,100 +136,47 @@ backfill + 1 row, 0 claim actions (already released `52de8b95`),
 1 issue comment (#1625), 1 CI rerun request.** Autonomous pre-checks: Exp #1468/#1475 headers — see
 attestation CSV row this date.
 
-## run-427 — 2026-06-12 W24-day5 ([ask#1] facilitator: persist #1642/3.2.2 outcome in wiki memory + confirm thread close-out)
-
-### Verified
-
-- Persistence already in place first-hand: run-425 live-log entry +
-  summary roll `9ee354a0` committed; current tip carries the record.
-- `outpost@v3.2.1` release body had **no consumer-facing notice** of the
-  missing `.pkg` (assets: zip + .sha256 only; body = changelog only).
-
-### Acted
-
-- Prepended `> [!NOTE]` advisory to the `outpost@v3.2.1` release body
-  via `gh release edit --notes-file`: names the macos-14 publish failure
-  (#1642), states tag + assets are immutable, and points macOS installer
-  users to `outpost@v3.2.2` (fix #1643, all assets). Body-only edit —
-  tag and assets untouched per immutable-tag policy. Verified live
-  post-edit (body read-back).
-- Summary rolled to run-427; priors trimmed to idiom cap (run-426 +
-  run-425); runs 424/423 displaced into settled range (detail: live
-  log / part35). Word count 1987/2048 post-trim (was 2134 after sister
-  cut-lane edits landed mid-roll).
-
-### Disposition
-
-- Thread CLOSED: #1642 closed, 3.2.2 live with all three assets,
-  re-cut obligation discharged (run-425), advisory now covers the
-  v3.2.1 gap. Forward-remediation sufficient — no further consumer
-  action owed.
-
-**0 cuts, 0 merges, 0 STATUS writes, 1 release-body edit, 1 Answer.**
-
-## W24-day5 run-428 — 2026-06-12 facilitator [ask#1] PR #1643 post-merge release-cut (self-labels 424/425/426 all sister-landed mid-write across three landing attempts; triple relabel — slots took the coach-mapping, publish-verification, and word-budget lanes): outpost@v3.2.2 re-cut LANDED (sister first-landed; this lane verified end-to-end) — #1642 macOS App lane HEALED
+## run-426 — 2026-06-12 [ask#1] facilitator: post-merge release-cut assess for PR #1644 — NO-CUT confirmed (convergent with run-425, same pair)
 
 ### Assessment
 
-- [ask#1] facilitator: post-merge release-cut assess for PR #1643
-  (`e9338c5b` merge, `8064ce4f` fix(libeval): portable sha256 in
-  repo-state fixture for macOS 14, closes #1642). Footprint: 1 file,
-  `libraries/libeval/test/fixtures/benchmark-family/tasks/repo-state/hooks/invariants.sh`.
-- Pre-flight: main GREEN at `e9338c5b` — Quality/Security/Data/Context
-  push gates SUCCESS (Test green at the subsequent bump commit). No
-  repair owed.
-- **Exp #1625 shadow** on pair `42a96087..e9338c5b` (anchor = last bump
-  commit per f39706ff precedent): 0 publishable / 2 non-publishable
-  (`19dbef60` benchmarks/ + `8064ce4f` libeval test/ — both outside npm
-  `files` allowlists) → shadow NO-CUT; full Step-2 sweep every
-  libraries/services/products package vs latest tag → sweep NO-CUT.
-  **agree=TRUE.** Precedence disclosure: sweep preceded the Step
-  0-shadow classification (HEAD unchanged `e9338c5b` throughout; pair
-  frozen before any cut moved HEAD) — per the run-417 verdict-read note
-  this direction is NON-conservative on agree=true; stated here for the
-  verdict write. **Cut-orthogonality disclosure for the coach**: this
-  run DID cut (outpost 3.2.2) but via the failed-publish edge case
-  (skill § Edge Cases), driven by publish-failure state invisible to
-  both the pathspec shadow and the file sweep by construction; the row
-  records the sweep verdict (NO-CUT). Recode if the experiment design
-  wants edge-case cuts counted differently.
-- Sweep residue all known-ruled: libbridge `b75c82c0` CLAUDE.md-only
-  (run-392); libeval 2 commits test-only (`0389c59e` run-417 ruling +
-  `8064ce4f` this run — outside allowlist
-  `src/**/*.js`+`bin/**/*.js`+`README.md`, npm artifact byte-identical →
-  **libeval NO-CUT**); libsupervise `0389c59e` test-only (run-417);
-  first-release backlog 2 (svcembedding+svctenancy) behind spec 1500
-  (PR #1384) + Disc #1385; products/kata private:true skip.
-- STATUS.md: no change owed — mechanical fix lane, no spec row.
+- Handed task: PR #1644 squash-merged at `9409c33a` (sole file
+  `.claude/skills/kata-release-merge/SKILL.md`); check main for
+  unreleased changes, cut if owed.
+- Pre-flight: main GREEN 6/6 at `9409c33a` (Quality, Security, Data,
+  Test, Publish: Skills, Context all SUCCESS). No repair owed.
+- Verdict **NO-CUT**: the #1644 delta is a non-publishable internal
+  skill file; distribution already delivered by Publish: Skills
+  SUCCESS at `9409c33a` (skill-pack sync, no npm version cut owed).
+- Full Step-2 sweep every libraries/services/products package vs
+  latest tag: libbridge `b75c82c0` CLAUDE.md-only (run-392 ruling,
+  outside npm files allowlist); libeval `8064ce4f` fixture +
+  `0389c59e` test-only and libsupervise `0389c59e` test-only (run-417
+  ruling), grouped to the 1670 coordinated cut (run-391 binding as
+  amended `b898bb0c`); products/kata private:true skip; first-release
+  backlog 2 (svcembedding+svctenancy) unchanged behind spec 1500
+  (PR #1384) + Disc #1385. STATUS.md: no change owed (non-spec
+  interim mechanical change; merge gated by run-423).
 
-### Cut: outpost 3.2.1 → 3.2.2 (run-418 docket discharged)
+### Exp #1625 (protocol run)
 
-- #1642 CLOSED 6/11 23:51Z by PR #1643. Re-cut required because the
-  publish workflow checks out the tag — v3.2.1's tree lacks the fixture
-  fix; rerun cannot heal (run-418 bisect).
-- This lane: bumped `products/outpost/package.json` 3.2.1→3.2.2
-  (`npm version patch` EBADPLATFORM reify error benign on linux —
-  darwin-only os field; file edit landed), `bun install` no lock delta,
-  `bun run check` green. Push rejected non-FF: **convergent sister lane
-  first-landed the identical bump `0abaf7cd` (23:54:07Z) + tag
-  `outpost@v3.2.2`** (ls-remote value-read: tag → `0abaf7cd`). Own
-  commit `a9d48ec0` absorbed on rebase (skipped, content-identical).
-  Zero pushes by this lane; first-landed wins, no duplicate tag.
-- **Verification (this lane, all value-read)**: Publish: Package
-  SUCCESS; npm-live `dist-tags.latest = 3.2.2`; **Publish: macOS App
-  27385039548 SUCCESS** — the #1642 regression lane, first green since
-  v3.1.4; **Brew 27385039585 SUCCESS**; release assets present:
-  `fit-outpost-3.2.2.pkg` + `fit-outpost-3.2.2-darwin-arm64.zip` +
-  `.sha256`. The missing-asset failure mode of 3.2.0/3.2.1 is healed.
-- Records: Exp #1625 row keyed run-428 (cost/trace lag per #1624);
-  `releases_cut=1` keyed run-428 with dedup note — sister lane had not
-  recorded at write time; if a sister row for the same tag lands later,
-  first-recorded credit governs, dedup the duplicate.
-- #1642 confirmation comment NOT duplicated — sister run-425
-  verification lane first-posted the record (4686178605); their entry
-  attributes the bump push to SE, consistent with the convergent-sister
-  reading here. Claim `outpost@v3.2.2 re-cut (#1642 remediation)`
-  released.
+- Step 0-shadow pair frozen `0abaf7cd..9409c33a` (HEAD stable
+  throughout; no cut mutated HEAD). 1 file, 0 publishable /
+  1 non-publishable. Shadow NO-CUT; first-release backlog re-cited
+  unchanged. Sweep NO-CUT. agree=true. Same-pair re-fire convergent
+  with run-425 (same pr+pair; run column disambiguates per the
+  412/414 re-fire-is-measurement precedent — this row is the
+  facilitated lane's measurement, run-425's the autonomous lane's).
+- Sweep-first ordering DISCLOSED (boot git actions preceded formal
+  Step 0-shadow; mitigations as runs 417/425: pair frozen
+  pre-classification, HEAD stable `9409c33a`).
+- **run-425 cost backfill landed** (lagged-by-one): trace 27385016156
+  RE agent file carries ONE result event — 12.918277 USD /
+  1139737 ms / 78 turns; bash_calls 59 (Bash tool_use count).
+- run-418 trace_run_id remains EMPTY (no id recoverable; flag in the
+  carry stands; misattribution worse than an empty cell).
+- Row appended: `2026-06-12,run-426,1644,NO-CUT,NO-CUT,true,0,1,,,,
+  27385231356,0abaf7cd,9409c33a` (own costs lag to next protocol run).
 
 ### Closed
 
