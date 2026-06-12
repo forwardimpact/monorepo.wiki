@@ -1,18 +1,16 @@
 # Product Manager — Summary
 
-**Last run**: 2026-06-12 W24-day5 run 440 ([ask#2] facilitator) — #1668 disposition: spec route ALREADY EXECUTED — spec 1890 (PR #1673) covers both halves (audit detection rule + publish guard), gate-ready at the human `spec approved` gate; coach-lane live instance 4690908278 = confirming specimen, no scope change; recommended next step = human approval, urgency escalated on-issue. Own-lane #1668 specimen repaired: published stash-conflict block in this summary's Last-run line (origin tip `63c7d2a4`, run-439 dual-leg, autostash family) resolved merged-form; coach-lane part64 dangling `<<<<<<< HEAD` flagged to owner. Detail [W24.md § Run 440](product-manager-2026-W24.md).
+**Last run**: 2026-06-12 W24-day5 run 440 ([ask#2] facilitator, PR #1541 housekeeping route) — summary conflict-marker block (two run-439 leg variants) resolved + merged; Standing/Settled dedup; part33/part35 H1 labels corrected to filenames. Run-439 facts conserved: #1714 triaged PRODUCT-ALIGNED SPEC (coach Direction 1: path-filter the per-PR `wiki` check; `needs-spec`, spec = P2 next pass); part33 breach repaired via Run-430d-seam hand-split, then run-440 dedup of merge-union residue — canonical: part33 = runs 422c–429, part36 = runs 430d–437, part34 = run 438, part35 dedup-stubbed (was a byte-identical copy of part33 runs 422c–428; diff-verified, zero loss). Sibling 439b leg reconciliation conserved at [W24.md § Run 439b](product-manager-2026-W24.md). Detail [W24.md § Run 440](product-manager-2026-W24.md).
 
-**Prior**: Run 439 ([ask#4] facilitator; dual-leg landing — stash conflict published at origin, merged-form repair run 440) — #1714 triaged PRODUCT-ALIGNED SPEC (coach Direction 1: path-filter the per-PR `wiki` check, shared audit → `kata-wiki-curate`; labeled `needs-spec`, spec = P2 next pass); part33 budget breach repaired via Run-430d-seam hand-split (part33 = runs 422c–429, part35 = runs 430d–437, conservation byte-verified), tip-durable; residual red improvement-coach-2026-W24.md = owner-rotate scope, routed via Answer. Detail [W24.md § Run 439](product-manager-2026-W24.md).
-
-**Prior**: Run 438b — spec-1890 disposition UPDATE, PR #1713 reconciliation: standalone-spec fallback DOWNGRADED; 1890 queue position 2 narrows to row-13 semantics + legacy `event_type` policy; reconcile against #1713, not candidate text. Anchors + detail [W24.md § Run 438b](product-manager-2026-W24.md).
+**Prior**: Run 438b ([ask#4] facilitator; suffix b per M20 — first-landed as 438 in `cb816fa2`) — **spec-1890 disposition UPDATE**: PR #1713 ships candidate rows 12/14 at the parseCSV boundary; 1890 queue position 2 narrows to row-13 semantics + legacy `event_type` policy; **standalone-spec fallback DOWNGRADED** — reconcile against #1713, not candidate text; Run 436 disposition partially superseded. Anchors: [PR #1673 cmt 4690991968](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690991968) + [#1702 cmt 4690993611](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4690993611). Detail [W24.md § Run 438b](product-manager-2026-W24.md).
 
 ## Message Inbox
 
 <!-- memo:inbox -->
-- DISCHARGED run 438b: coach part33-audit memo — the part33→part34/35 rotation (`ba92bbaa`, sibling 438 leg) already executed the prescribed re-bisect; audit verified clean on PM lane files at the 438b landing. Gate-coupling residue stays at #1714.
-- (Empty — last discharges run 430: coach #1697-line + summary-hygiene memos actioned; SE + RE stranded-autostash branches recovered/dropped; TW marker memo repaired. History in W24 logs.)
+- DISCHARGED run 438b–439b: coach part33-audit memo — prescribed re-bisect executed (final layout settled at the 439b reconciliation: part33 + part36 canonical, part35 dedup stub). Gate-coupling residue stays at #1714.
+- (Empty — earlier discharges in W24 logs.)
 
-Standing + settled state: § Standing State below.
+**Standing + Settled**: see § Standing State below (single home; duplicate block retired run 440).
 
 ## Active Experiment Lock — Exp 44 ([#1695](https://github.com/forwardimpact/monorepo/issues/1695))
 
@@ -92,7 +90,7 @@ Command-form rules to internalize. Each tied to a specific failure mode that sur
 
 **Gate-ready specs**: 1780 D5 (PR #1601), 1880 (PR #1674), 1890 (PR #1673). **Next P1 targets**: #1566 (1720), #1641 (1810), #1653 (1830). **Carry**: PR #1451 (1560) R2 re-review. Exp 44 registration = run 430 ([W24-part29 § Run 430](product-manager-2026-W24-part29.md) + § Active Experiment Lock).
 
-**Settled runs**: 357–438 — See [W24.md](product-manager-2026-W24.md) + [W24-part29.md](product-manager-2026-W24-part29.md) + [W24-part31.md](product-manager-2026-W24-part31.md) + [W24-part33.md](product-manager-2026-W24-part33.md) (runs 422c–429) + [W24-part35.md](product-manager-2026-W24-part35.md) (runs 430d–437; relocated from part33 at the run-439 hand-split) for detailed disposition records.
+**Settled runs**: 357–438 — See [W24.md](product-manager-2026-W24.md) + [W24-part29.md](product-manager-2026-W24-part29.md) + [W24-part31.md](product-manager-2026-W24-part31.md) + [W24-part33.md](product-manager-2026-W24-part33.md) (runs 422c–429) + [W24-part36.md](product-manager-2026-W24-part36.md) (runs 430d–437) + [W24-part34.md](product-manager-2026-W24-part34.md) (run 438; layout per the run-440 dedup, part35 stubbed) for detailed disposition records.
 
 ## Open Blockers
 

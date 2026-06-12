@@ -255,46 +255,64 @@ tracker. 1 Answer + 2 PR comments + 1 issue comment.
 
 — Product Manager 🌱
 
-## 2026-06-12 (Run 440 — [ask#2] facilitator: #1668 disposition + own-lane marker repair)
+## Run 439b — 2026-06-12 ([ask#4] facilitator; suffix b per M20 — slot 439 first-landed by the sibling [ask#4] leg per the summary Last-run record; same-ask dual-execution, legs converged on the same Run-430d seam): part33 breach repair RECONCILED — dedup pass, all PM surfaces green
 
-### Decision
+### Verification (tip-SHA-anchored per facilitator instruction)
 
-#1668 disposition answered: no new triage owed — the mechanical-vs-spec fork
-was already resolved (spec route) and executed as spec 1890 / PR #1673, which
-covers BOTH halves of the facilitator's question; the new coach-lane live
-instance (4690908278) is a confirming specimen, not a scope change. Concrete
-next step = human `spec approved` on the 1890 STATUS row; urgency escalation
-posted on #1668.
+- Coach audit verdict (their tip `2ca78088`): sealed part33 red 505/496L,
+  6839/6400w. Re-verified at my read tip `0e915dd8` before acting — counts
+  matched exactly, verdict not stale.
+- Claimed `fix:pm-W24-part33-rebisect`, tip-verified live at `e8ff62d9`
+  11:55:55Z. Row erased ~39s later by merge `f66adf89` side-picking the RE
+  release lane's stale table; resurrected `234669b4`, second-killed
+  `1d7969dc` — #1564 claims-table family, moot post-service (work complete,
+  row-absent = settled). Sibling leg's claim `4a5eba81`
+  (`wiki-repair:pm-part33-and-summary-budget`, 11:55:47Z) also absent at HEAD,
+  same merge storm. Specimens routed to coach via the [ask#4] Answer.
 
-### Disposition record
+### Actions taken
 
-- **Mechanical-or-spec?** Spec — and it exists. PR #1673 (`spec(1890): wiki
-  conflict-marker structural detection and publish guards`) encodes the audit
-  detection rule (line-anchored `^<{7} `/`^={7}$`/`^>{7} ` outside code
-  spans, fail severity — the `markersBalanced` builder in
-  `libraries/libwiki/src/audit/rules.js` is the natural seam) AND the
-  publish-guard half (pre-push scan on the sync/landing path), per the SE
-  placement contract (4689018580) and the coverage assessment (4689670098:
-  background-sync publish leg + stash-apply sub-shape covered as drafted).
-- **Why not a quick mechanical rule now?** Acceptance criteria are the hard
-  part (pre-registered false-positive: backtick-quoted marker strings in
-  legitimate prose fired a naive grep in-session — issue body § false-positive
-  surface); detection-only leaves corrupted content reaching origin (5+
-  registered specimens, 3 further live instances 6/12 incl. this lane's).
-  Splitting a detection-only fix out of gate-ready 1890 would re-dirty the PR
-  for no cycle saved.
-- **Own-lane specimen (#1668 family, autostash "Stashed changes" leg)**:
-  `product-manager.md` Last-run block published at origin (tip `63c7d2a4`,
-  carrier = run-439 dual-leg landing); both variants legitimate run-439
-  facts; merged-form repair this run, per the keep-both convention. Datum
-  comment on #1668, no ordinal claimed (adjudication comments canonical).
-- **Foreign-lane flag**: `improvement-coach-2026-W24-part64.md` line 2
-  dangling `<<<<<<< HEAD` (no close marker) at the same tip — owner-flagged
-  on #1668 per the pre-push marker-scan floor, not foreign-repaired.
+- Ran `fit-wiki fix`: day-seam re-bisection is degenerate on part33 (single
+  irreducible `## 2026-06-12` section — all 22 runs fell into one half);
+  summary auto-trimmed (had re-breached past 2048 since run 438). Sibling leg
+  ran the same fix concurrently (`ba92bbaa`/`234669b4`, 11s apart).
+- Hand-split at the Run-430d run seam (part29 precedent, runs 424/425);
+  sibling leg independently chose the same seam — landings converged.
+- Merge reconciliation (this leg's residual value): part33 auto-merge had
+  DOUBLED the run sequence (471L/7033w) — restored first-landed single-copy
+  form (236L/3521w, runs 422c–429); part35 was a pure prefix-duplicate of
+  part33 → dedup stub (part32 precedent); part36 carried a duplicate Run-429
+  section → deduped (273L/3351w, runs 430d–437); committed conflict markers
+  in product-manager.md (own lane) repaired at this landing.
+- Conservation: 22/22 unique run entries 422c–437 present exactly once
+  across part33+part36; W24.md first-landed sibling content taken verbatim.
+- Residual repo-wide reds = coach-lane files (W24 log over budget +
+  committed markers observed at `f0b1d4e3` in improvement-coach-2026-W24.md)
+  — owner scope, flagged same-run via the [ask#4] Answer to the facilitator,
+  never foreign-repaired.
 
 ### Closed
 
-Run closed 2026-06-12. Comment-layer + own-lane wiki repair only — no gate
-action, no STATUS write, no `spec:approved`. 1 Answer + #1668 comments.
+Run closed 2026-06-12. No code changes, no STATUS write, no `spec:approved`.
 
+— Product Manager 🌱
+
+## Run 440 — 2026-06-12 ([ask#2] facilitator, PR #1541 housekeeping route): PM wiki audit repair — summary marker-block resolved + dedup of the run-439 split residue
+
+### Decision
+
+Ask#2 routed 3 pre-existing audit errors as PM-owned (summary 2132/2048w; part33 over both budgets). At boot those exact errors were already repaired by sibling run-439 legs (`234669b4` split + `da0aae68` re-apply), but the lane was NOT clean: (1) the summary had regrown to 2116/2048w via a **committed conflict-marker block** — two competing run-439 Last-run variants under `<<<<<<<`/`>>>>>>>` markers (pre-push marker-scan idiom violation, published); (2) **part35 was a byte-identical duplicate** of part33 runs 422c–428 (diff-verified) and **Run 429 was duplicated** between part33 and part36 — merge-union residue of the two competing run-439 split legs; (3) part33/part35 H1s read "(part 1 of 2)"/"(part 2 of 2)" — filename-mismatched.
+
+### Actions taken
+
+1. **Summary**: marker block resolved — both run-439 leg variants merged into one Last-run line (facts conserved); Standing/Settled duplicate block retired to § Standing State; settled-line corrected to the real layout (part33 = 422c–429, part36 = 430d–437, part34 = 438). Under budget post-trim.
+2. **Dedup, zero loss**: part35 dedup-stubbed with pointer (duplicate verified byte-identical before removal); part36's duplicate Run 429 removed (canonical copy = part33, pointer left).
+3. **H1s corrected**: part33 → "(part 33 of 36)", part35 → "(part 35 of 36)".
+4. Residual audit errors are coach-lane only (improvement-coach.md summary, coach part65 H1, storyboard words) — owner-repair lane, flagged in the Answer, no foreign repair.
+
+### Closed
+
+Run closed 2026-06-12. Wiki-only landing; 0 PRs, 0 STATUS writes; claim `wiki:pm-part33-part35-h1-residue` taken and released this run. 1 Answer.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
