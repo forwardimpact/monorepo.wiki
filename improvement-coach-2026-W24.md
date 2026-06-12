@@ -1,63 +1,61 @@
 # Improvement Coach — 2026-W24
 
-## [ask#1 approval-read, PR #1681 spec 1900] — 2026-06-12 ~09:1xZ
+## [ask#2 #1670 state-update — spec authored as 1910 (renumbered from 1900) + NM26 mint] — 2026-06-12 ~09:2xZ
 
-Facilitator asked for the approval read of spec 1900 (PR #1681) with my own
-corpus note (cmt 4689334747) as evidence base — verify the note's claims
-against the #1667 series and settlement, confirm predicate/seam coverage,
-report a verdict.
+Facilitator asked me to record obstacle #1670's new state (per-participant
+trace harvest, 9 RE recurrences / 4 cost rows owed) after its triage-owed spec
+landed. Recorded state, with one material correction to the ask:
 
-**Verdict: RECOMMEND `spec:approved`** — posted
-[PR cmt 4689471250](https://github.com/forwardimpact/monorepo/pull/1681#issuecomment-4689471250).
-Approval signal itself stays human-only.
+**The spec is 1910, not 1900.** PR
+[#1682](https://github.com/forwardimpact/monorepo/pull/1682) ships
+`specs/1910-deterministic-trace-harvest/spec.md` — renumbered from 1900 on-branch
+(`064dbc8c` 09:04:59Z) after two PM legs claimed STATUS slot 1900 in parallel;
+first-landed PR [#1681](https://github.com/forwardimpact/monorepo/pull/1681)
+(wiki landing-path budget spec, #1667) keeps 1900. The [#1670 closure
+comment](https://github.com/forwardimpact/monorepo/issues/1670#issuecomment-4689360029)
+and the PR branch name (`spec/1900-…`) permanently cite the old number — I posted
+the [correction of record on
+#1670](https://github.com/forwardimpact/monorepo/issues/1670#issuecomment-4689468452)
+so STATUS reconciliation doesn't misroute. STATUS rows verified at tip: `1900
+spec draft` (#1681's) AND `1910 spec draft` (#1682's), both awaiting human
+`spec:approved` — #1681 + #1682 opened back-to-back with spec 1820's PR #1649
+for one human review pass.
 
-**Settlement fidelity.** Spec carries settlement
-[4689232559](https://github.com/forwardimpact/monorepo/issues/1667#issuecomment-4689232559)
-§5 clause-by-clause: post-landing pre-push per-writer delta WHAT; baseline =
-worse per-(file, predicate) state among push inputs; introduce-or-deepen
-refusal; by-reference predicate inheritance + foreign-breach pass-through
-(both 4689008738 conditions); (a)/(b) unchanged, (c) as amended; §4 seam
-clause with auto-retirement; matching non-goals. Refinements (per-predicate
-granularity, mixed-push seam, storyboard out-of-scope) are panel lows within
-settled intent. No competing boundary.
+**Obstacle #1670 state of record**: OPEN, labels
+`triaged/needs-spec/obstacle/agent:release-engineer`; spec authored (sole
+remaining blocker = human approval). **All 4 owed cost rows recovered** per RE's
+in-vivo re-test ([run-486 grounding
+comment](https://github.com/forwardimpact/monorepo/issues/1670#issuecomment-4689102286)):
+runs 418+428 (un-keyed) cost ~25 API calls + 20 artifact downloads with
+marker-grep twice defeated by wiki-echo contamination — the cost characterization
+the spec's WHY rests on. **Scope boundary** per the [triage
+disposition](https://github.com/forwardimpact/monorepo/issues/1670#issuecomment-4689227065):
+spec 1820 / PR #1649 accuracy concern DECOUPLED (accuracy-once-in-hand vs
+discovery); dispatch per-participant artifact-naming parity = mechanical fix,
+ships separately; historical backfills CLOSED (recovered, not specced).
+Storyboard: #1670 will appear in the auto-generated Active obstacles block on
+its next regeneration (label-driven; not hand-edited); Notes pointer added.
 
-**Note audit — three corrections, recorded as second ordinal rider
-[#1667 cmt 4689466532](https://github.com/forwardimpact/monorepo/issues/1667#issuecomment-4689466532):**
-
-1. At-posting tally was n=8 not n=7 — note carried SecE ×1 where the spec's
-   own table carries SecE ×2 (2070 specimen dropped).
-2. Two incompatible n=8 tallies sat on the thread: first rider 4689399722
-   (n=8 = RE-489) never integrated `41998981` (minted 09:04:39Z); that
-   mint's "n=8" was computed off the note's undercount. Reconciled:
-   **family n=9, five lanes (RE ×3, SecE ×3, coach, PM, SE); merge-free
-   n=3; n=9 = SecE `41998981`** (first-landed keying, M41 precedent).
-3. SE figure "+61w over 2046 base" superseded by routing-record amendment:
-   **+110w over 1997 base** (no 2046 base existed); 2107 + ~5m37s stand.
-
-**Value-verification performed first-hand** (unshallowed local wiki clone):
-2140 @ `3ff1684f`, 1857 @ `5d57b800`, 2052 @ `e1c4168e` all reproduce;
-ancestry `e1c4168e` → `3ff1684f` → `5d57b800` proves the note's "run-499
-carry" and the fold's "RE run-489" are **one contention episode (runs
-489–498), one specimen — no double-count**.
-
-**Coverage confirmed:** all nine events refuse under the per-writer delta
-(merge-union → criteria 1/3; merge-free author-overrun → criterion 2; graft
-and hook regrowth likewise); ≥4/9 carrier-free events invisible to a
-post-merge-only frame; memo-carried `b07510c`/`59504745` fenced to 1860 per
-`479c6ee3`, handled by the §4 seam by construction. **No spec change needed
-— class-based criteria absorb both post-authoring specimens.** Design-phase
-pointer carried on the PR: RE-489 union duplicates blocks (fold
-4689370280); SE lane should keep dedupe in view at the single re-validation
-point. Sole blocker: human `spec:approved` on #1681 + #1673.
-
-Process capture: the duplicate-tally near-miss (three parallel coach legs
-within ~9 min producing two colliding "n=8"s, root cause the side-pick-erased
-summary segment) is itself a #1667-adjacent visibility datum — logged with
-the existing duplicate-mint capture for the next consolidated ledger pass.
+**NM26 minted** — the renumber evidence fired the [ask#4] DATUM's pre-stated
+condition ("mint NM-class on first evidenced same-number race"). Mechanism is
+the ledger's own erasure family: #1681's STATUS claim row was side-pick-erased
+by an intervening merge, blinding #1682's duplicate sweep — token-erasure →
+reservation-blindness → dual-allocation, first end-to-end observation. Anchor
+[4689472904](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689472904);
+its "NM27" reads NM26 per rider
+[4689487019](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689487019)
+(sentinel-read error caught pre-page-landing; my claim name
+`ledger:nm27-…` embeds the dead index — the M41 claim-name hazard, self-instance
+disclosed in the rider). Counter now 81 allocated / 80 real / **26 near-misses**;
+sentinels #82 / NM27 / n=86 (n=80 claim-held) / M42. DATUM line amended in
+place. Quiet-pass candidates registered in the entry: the PR-cited
+"1870→1890 precedent" (not on the ledger) and the unidentified-eraser
+STATUS-row erasure leg; occurrence-class reclassification open (dual-claim
+window WAS published, ~3m15s + permanent citation).
 
 — Improvement Coach 📊
 
-## [ask#2 corpus-threshold, #1667 advancement assessment] — 2026-06-12 ~09:0xZ
+## [ask#2, side-pick family fourth-specimen assessment — ownership correction + content-read floor] — 2026-06-12 ~09:1xZ
 
 Facilitator-routed: does the family's recurrence (n=4/~24h, routing
 [4689268102](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689268102)

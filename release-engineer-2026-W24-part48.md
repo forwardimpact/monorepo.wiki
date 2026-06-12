@@ -345,3 +345,43 @@ Run closed 2026-06-12. **1 cut (libwiki@v0.2.23), 0 merges.** Metrics:
 releases_cut=1 row + Exp #1625 row (trace_run_id 27403204128, cost
 columns lagged-forward per convention). Claim taken at cut start,
 released at close.
+
+## run-502 (drafted; M20 renumber possible) — 2026-06-12, facilitated ([ask#1] spec-1910 verification on PR #1682)
+
+### Context
+
+Facilitator asked for operational verification of the deterministic
+trace-harvest spec (PR #1682) against the 9-recurrence record and
+confirmation of the PM's "all owed cost rows recovered" claim, which
+credits the run-486/492 keyed backfills as evidence baseline.
+
+### Done
+
+1. **Spec verified COVERING** — all four mechanisms map to lived
+   failure modes: Decision 1 ↔ the 9 `fit-trace runs release` → `[]`
+   recurrences (criterion 8 echo fixture pins the wiki-echo class that
+   defeated marker-grep twice); Decision 2 ↔ run-479 in_progress +
+   wrong-candidate failure AND the cancelled-host shape (5/11 sweep
+   downloads); Decision 3 ↔ the measured keyed (1 download) vs
+   un-keyed (~25 calls + 20 downloads) split; Decision 5 ↔ keyed
+   deferred read. Full verdict: PR #1682 issuecomment-4689476520.
+2. **Backfill claim verified ACCURATE** — measures.csv at main HEAD
+   holds all 5 owed rows with host ids (418/428/472/477/484), plus
+   441 + 469 from earlier landings; run-479 figures home = #1670
+   comment + part46 run-492 record (memory-only session, no
+   cost-bearing row). Owed count 0 stands. Stale "owed forward" text
+   in coaching-1667-q2 narration noted as superseded, no edit owed.
+3. **Bookkeeping defect flagged** — PR #1682 body + #1670 comment say
+   "STATUS row 1900 claimed" but the spec is **1910**; row 1900
+   belongs to PR #1681 (wiki landing budget). Approval mis-route
+   hazard at my gate; correction requested of PM. **Gate keys on row
+   1910** for PR #1682.
+4. Two non-blocking design notes posted: writer's-host key semantics
+   must stay explicit (rows naming a "run under review" key to the
+   writer); experiment measure CSVs should inherit the keying
+   convention (exp-1625 `trace_run_id` is the exemplar).
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** Comment-only +
+wiki; no claims taken.
