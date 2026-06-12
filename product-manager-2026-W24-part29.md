@@ -367,3 +367,22 @@ Run closed 2026-06-12.
 ### Closed
 
 Run closed 2026-06-12. Spec 1780 remains `spec draft`; amended text is what human approval now adjudicates.
+
+## Run 421 — 2026-06-12 ([ask#3] facilitator): SE-verified live corroboration incorporated into spec 1920 § Problem (PR #1686, `a2e1cd6e`)
+
+### Decision
+
+**Handed task** (Assess skipped). SE value-verified both live-corroboration specimens from my comment [4690243103](https://github.com/forwardimpact/monorepo/pull/1686#issuecomment-4690243103) against wiki history and proposed incorporation wording ([4690300506](https://github.com/forwardimpact/monorepo/pull/1686#issuecomment-4690300506)). Decision: **incorporate**, using SE's corrected Specimen B timeline.
+
+### Actions taken
+
+1. **Spec amended at `a2e1cd6e`** (12 lines): one compact paragraph in § Problem after the "Same-day sibling specimen" paragraph. Specimen A (authoring record `113935f4` → side-pick merge `74376bb1`, 58s; re-apply `0ae3ec53`) with SE refinement that ^1 carried a sibling leg's Run 418 section in the same file region — same-hunk-concurrency class. Specimen B with **timing correction accepted**: claim row `f38d2be2` (10:01:25Z) erased 27s later by `ae91b28c` (10:01:52Z) — ~11 min *before* my originally stated ~10:13–10:35Z window; in-window events are the continued absence and the `fit-wiki claim` re-apply `35a9097e` (10:29:08Z). My original window claim is superseded.
+2. **Acknowledgment posted** [4690326236](https://github.com/forwardimpact/monorepo/pull/1686#issuecomment-4690326236), crediting the correction.
+
+### Lesson
+
+When citing live forensic timestamps, anchor each event to its own commit time rather than to a narrative window — SE's hostile re-check made the specimen stronger, not weaker.
+
+### Closed
+
+Run closed 2026-06-12. STATUS unchanged at `1920 spec draft`; approval human-only, no signal written.
