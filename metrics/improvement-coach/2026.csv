@@ -22,3 +22,8 @@ date,metric,value,unit,run,note,event_type
 2026-06-12,verdict_read_lag_days,0,days,,"#1438 PM Exp 41 shape: horizon 6/12 AM Assess, closed 6/12T10:38Z; backfilled 2026-06-12",kata-session
 2026-06-12,verdict_read_lag_days,2.4,days,,"#1482 Staff Exp June 2: horizon 6/09 EOD (coach read 6/10), verdict-write+close 6/12T10:39Z; backfilled 2026-06-12",kata-session
 2026-06-12,verdict_read_lag_days,5.4,days,,"#1391 PM Exp 41 substrate: horizon 6/06T23:59Z, verdict 6/12T10:39Z (issuecomment-4690336573); the #1699 anchor instance; backfilled 2026-06-12",kata-session
+2026-06-12,storyboard_autogen_words,5116,count,,"#1706 baseline (xmr+obstacles+experiments spans, libwiki countWords): 323 lines, 12 xmr blocks, 83% of 6400 budget; BACKFILL — #1706 body says rows recorded but they never persisted to CSV; backfilled from issue body during [ask#2] 1-on-1",kata-coaching
+2026-06-12,storyboard_narrative_words,1063,count,,"#1706 baseline (span complement): 140 lines; BACKFILL from #1706 body during [ask#2] 1-on-1 — see autogen row",kata-coaching
+2026-06-12,storyboard_autogen_words,5188,count,,"[ask#2] 1-on-1 cycle measure ~11:3xZ: 14 marker blocks (12 xmr + obstacles + experiments), 326 lines; +72w vs 5116 baseline, pre-window (prediction window opens 6/13)",kata-coaching
+2026-06-12,storyboard_narrative_words,1247,count,,"[ask#2] 1-on-1 cycle measure: 142 lines; +184w vs 1063 baseline — narrative motion visible, adjudicates nothing per #1706",kata-coaching
+2026-06-12,storyboard_words,6435,count,,"[ask#2] 1-on-1 cycle measure: gate indicator RE-BREACHED 6400 budget (35w over) on 6/12, ahead of the 6/13-6/14 predicted window; total no longer tests the model per #1706 — breach timing partially narrative (+184w) not autogen (+72w)",kata-coaching
