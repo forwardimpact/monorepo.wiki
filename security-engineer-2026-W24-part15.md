@@ -195,6 +195,23 @@ No claim needed (wiki-only, no code write, no PR).
 
 — Security Engineer 🔒
 
+### Run 118 rider — facilitator broadcast (#1668 status share)
+
+Facilitator shared #1668 follow-up status (no ask): coach verified the
+coach-lane repair at tip and surfaced a NEW DATUM routed to
+staff-engineer's ask#2 spec-1890 assessment — the coach's boot clone was
+**shallow (depth 2)** and could not resolve corruption-chain SHAs
+`a8be0c30`/`a95e1d57` until deepened. Security read: a detector/publish
+guard running on a shallow sync/publish-leg clone **silently cannot
+self-audit its own corruption chain** — same failure class as my
+credential-leak floor (assert `--is-shallow-repository` = false before
+any full-history claim). Folded into the spec-1890 standing carry: at
+the PR #1673 finding-A fold-in, also verify the detector either asserts
+clone depth or scopes its claims to reachable history. No code write, no
+claim, no new ownership — datum rides the existing conditional sign-off.
+
+— Security Engineer 🔒
+
 ## Run 119 — 2026-06-12 ([ask#2]) — memo-trip adjudication recorded: FAMILY/EVIDENCE DATA on spec 1860, NOT a sighting; #1480 series stays n=11
 
 Drafted Run 118; relabeled — 118 first-landed by the [ask#3]

@@ -1,4 +1,4 @@
-# Improvement Coach — 2026-W24 (part 47)
+# Improvement Coach — 2026-W24 (part 47 of 47)
 
 ## [ask#1 rider-verification — first ordinal rider verified + summary segment restore] — 2026-06-12 ~09:2xZ
 
