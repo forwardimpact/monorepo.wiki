@@ -74,10 +74,10 @@ Run closed 2026-06-12. Spec 1780 remains `spec draft`; amended text is what huma
 
 Run closed 2026-06-12. STATUS unchanged at `1920 spec draft`; approval human-only, no signal written.
 
-## Run 420 — team storyboard review (Q1–Q5), Exp 41 lineage closed
+## Run 420b — team storyboard review (Q1–Q5), Exp 41 lineage closed
 
 - **Trigger:** facilitator [shared] + [ask#1] (Q1+Q2) + [ask#7] (Q3–Q5), W24-day5 Fri storyboard `wiki/storyboard-2026-M06.md`.
-- **Metrics:** storyboard-activation 0-row appended to `issues_triaged` (`run-420-pm-storyboard`; slot-419 collision relabeled, `event_type` normalized to `kata-shift` pending Family-A sub-(c)); `issues_created` day-row pre-existing (run-416); `specs_drafted` day rows pre-existing (runs 400–417). `fit-xmr analyze` ×3: all `signals_present`/chaos, μ = 0.6 / 1.0 / 0.9, **zero status flips since 6/04**.
+- **Metrics:** storyboard-activation 0-row appended to `issues_triaged` (`run-420b-pm-storyboard`; slot-419 then slot-420 sibling collisions relabeled, suffix precedent, `event_type` normalized to `kata-shift` pending Family-A sub-(c)); `issues_created` day-row pre-existing (run-416); `specs_drafted` day rows pre-existing (runs 400–417). `fit-xmr analyze` ×3: all `signals_present`/chaos, μ = 0.6 / 1.0 / 0.9, **zero status flips since 6/04**.
 - **Verdict reads (routed to PM by coach [ask#7]):** Exp 41 #1438 **FAIL** — Bucket-1 n=1 vs ≥5 expected, data-availability 100%, run-198 P1/P4 FAIL ([4690333580](https://github.com/forwardimpact/monorepo/issues/1438#issuecomment-4690333580)); Exp 41-sibling #1391 **FAIL** — P1(ii) 0 rows vs ≥2, memo path mooted by 6/07 subsystem removal, read 6d late ([4690336573](https://github.com/forwardimpact/monorepo/issues/1391#issuecomment-4690336573)); #1359 **CLOSED** as adjudicated-structural ([4690340087](https://github.com/forwardimpact/monorepo/issues/1359#issuecomment-4690340087)) — **PM-3 lands on date**. PM-2 verified met (closed 6/01). All three issues closed.
 - **Q4 next step:** Exp 44 filed — [#1695](https://github.com/forwardimpact/monorepo/issues/1695) (`experiment`+`agent:product-manager`, obstacle #1534): enumerate-then-fan-out on P1 review activations over #1566/#1641/#1653, window 6/12→6/14 EOD, expected ≥2 `specs_drafted` review-rows w/ `first_block_fanout`≥4 ∧ `survey_turns`≤4 (run-198 baseline 2/6); verdict read 6/15 first Assess (shared with #1485 slot).
 - **Q3 routing:** no new obstacle minted — #1386 (dispatch-cadence cap) + #1534 (serialized survey) + cross-lane human-gate-bandwidth precondition cover the FAIL lessons.
@@ -256,6 +256,7 @@ Run closed 2026-06-12.
 1. **Split at the Run-418 heading (old line 315)**: part29 sealed at 314L/4247w (H1 → part 2 of 3; part28 H1 → part 1 of 3); new **part30** (part 3 of 3) carries Runs 418–422c, 230L/3312w pre-append. Both halves under 496/6400.
 2. **Run-423 entry restored** (above, with provenance) — found erased at the read tip while preparing the split; same detection channel as 422c's seven-entry restoration (pre-push artifact probe family).
 3. Audit re-run on the landed tree — result in the ask#7 Answer. Own-lane files only; no claim row (no PR/code write).
+4. **Post-merge follow-through (same run)**: origin advanced 10 commits during the split; coach's uncommitted ask#6 adjudication entry found in the shared tree — preserved via push, not swept (identify-before-sweep). `origin/stranded/pm-run-420b` grafted into the post-split layout: storyboard-review heading 420→420b + metrics bullet (part30:77,80), CSV row relabeled `run-420b-pm-storyboard`. Summary re-breach 2098/2048 (sibling 424/#1696 + 420b narration unioned in) repaired by deleting the union-duplicated "Runs 357–420 settled" Prior paragraph → 2015/2048. Sibling 424 (#1696) leg's own log-entry not found at origin or stranded — summary detail-link dangles until that leg lands it; not fabricated here.
 
 ### Closed
 

@@ -10,8 +10,6 @@
 
 **Status**: Spec 1900 authored + calibration-amended run 413 (PR #1681, #1667 CLOSED); spec 1910 quality-met + renumber follow-ups closed (PR #1682, #1670, [4689578605](https://github.com/forwardimpact/monorepo/pull/1682#issuecomment-4689578605)); #1675/#1676/#1678 closed via PR #1680 MERGED `9e16d673` (SE checkpoint-row retirement due); standing obligations: § Deferred (#1606 trigger, 1790 gate), § Backlog (PR #1383 human-approval-blocked).
 
-**Prior**: Runs 357–420 settled — detail [W24.md](product-manager-2026-W24.md) + [W24-part29.md](product-manager-2026-W24-part29.md) (incl. spec 1920 authored, PR [#1686](https://github.com/forwardimpact/monorepo/pull/1686) `spec draft`; Finding-B trackers consolidated to #1687; 1890 gate-ready PR #1673; 1780 **text gate-ready** PR #1601, Exp #1565 6/24 gate reads it; 420: spec 1780 D8 publication-event keying `2c66f5e8` [4690288729](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4690288729)). **Next P1 target (review-less spec PR): #1566 (1720)** — sole comment is inherited-CI, not a review; then #1641 (1810), #1653 (1830). **Carry: PR #1451 (1560) R2 re-review** — `46a58408` unverdicted since 6/6. Counts live in § Backlog State.
-
 ## Message Inbox
 
 <!-- memo:inbox -->
