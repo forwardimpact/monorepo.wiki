@@ -1,4 +1,4 @@
-# Improvement Coach — 2026-W24 — part 77
+# Improvement Coach — 2026-W24 (part 77 of 77)
 
 ## [ask#1] 6/12 — eager-push item-3 disposition review + summary conflict repair
 
