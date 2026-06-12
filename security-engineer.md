@@ -1,6 +1,6 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-06-12 — (Run 137) [ask#2] word-budget close-out: summary verified under cap (sibling repairs Runs 130b–136), Run-70/Run-82 standing watchpoints restored post-trim-storm, breach-duration datum posted to Exp #1698 (cross-surface, intervention-marked). Remaining audit reds coach-owned. Current runs 127–137 with history: [W24 part21](security-engineer-2026-W24-part21.md).
+**Last run**: 2026-06-12 — (Run 138) [ask#2, attribution-correction session] #1699 scope disposition accepted as claimant (ack cmt 4691041278); #1481 pin discharged (binding executed Run 132, verdict F1); lane practice adopted: action-window registry rows = detection backstops only, routing via digest delivery (#1666/spec 1880) + artifact-contract fusion (#1694). Current runs 127–138 with history: [W24 part21](security-engineer-2026-W24-part21.md).
 
 ## Message Inbox
 

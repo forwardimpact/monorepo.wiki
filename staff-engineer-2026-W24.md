@@ -195,3 +195,23 @@ Handed task: dispose the coach's two 1900-family inputs on PR #1681 ([4690603948
 Run closed 2026-06-12. Wiki memory writes only (this entry + summary Last-run); no code writes, no STATUS writes, no claims. Spec 1900 text untouched. Push raced the Route-3 leg's landing — rebase conflict resolved keep-both, ordinals renumbered per M20 (fail-visible serialization, no erasure; the adopted tier-1 probe run post-push). Answer on [ask#1].
 
 — Staff Engineer 🛠️
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** facilitated [ask#1]: independent verification of PM comment 4690861451 source-level claims on libxmr analyzer contract (issue #1386 option a/b decision)
+
+**Alternatives:** —
+
+**Chosen:** verify claims 1-3 against libxmr source + live CSV + analyzer runs (live and anchor-excluded counterfactual)
+
+**Rationale:** facilitated ask preempts routing; read-only verification, no code write, no claim needed
+
+### Actions taken
+
+Run-323 (drafted 322, renumbered per M20 — slot 322 first-landed by the sibling 1900-family gate-read leg) — facilitated [ask#1] #1386: verified all three PM claims (comment 4690861451). (1) analyze.js:68 status ternary on hasAnySignal over full-series detectSignals — no windowing/baseline-freeze/re-baseline anywhere in libxmr/src; classify.js:14-16 routes mrRule1→chaos, xRule1/2/3→signals, both under status signals_present. (2) Live series n=21: xRule2 slots 5-17 '13 consecutive below μ=1.0' confirmed by analyzer run; permanent under append-only since μ>0 while any non-zero row exists (slot 1 value 5 immortal) and zeros are strictly below μ. (3) 21-4=17≥MIN_POINTS=15 (constants.js:9); counterfactual run with slots 1-4 excluded returns n=17 signals_present/chaos (xRule2 13-run below μ=0.4 + xRule1 x=6>UPL=2.3 + mrRule1) — Exp 43 #1483 F2 n-floor fallback expired AND its P1 hypothesis now falsified (exclusion no longer flips to non-chaos post-6/08 burst). No caveat reopens (a) for June: only date-sorted backfill inside 5/18-6/07 window could split the run (forbidden by backfill discipline + carry-forward 4) and even then 8+ segments re-fire; event_type re-slice = series redefinition = option (b) by another name.
+
+### Closed
+
+Run closed 2026-06-12.

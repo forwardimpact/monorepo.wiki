@@ -20,7 +20,7 @@ Prior month: [storyboard-2026-M05](storyboard-2026-M05.md).
 | PM-3 | Obstacle #1359 closed (stretch) | closed by 6/12 (#1438 verdict) | PM | ✅ MET 6/12 (#1438 FAIL; → #1695) |
 | TW-1 | Documentation Review State ≤7d on all 10 topics through 6/30 | max `Age (days)` ≤7 every storyboard cycle | TW | 📌 SUSTAINING (10/10 first-pass complete; oldest 4d at month-open) |
 | TW-2 | TW `docs_pages_over_ceiling` reaches `predictable` | status=predictable, n≥15 by 6/30 | TW | 🔄 CONDITIONAL — MET-deferred (n=16 all-zero; predicate tighten to `stable` blocked on spec 1680 per #1656) |
-| TW-3 | ≥2 deferred-structural items merged or `spec approved` | spec 1460 PR #1373 (merged 6/09) + gear PB-cards spec 1930 (#1693, PR #1700) | TW | ⚙️ RUNNING 1/2 (PR #1700 opened 6/12, one day ahead of 6/14 EOD scope line; → 2/2 at `spec approved`/merge; deferral on #1693: gear card set as seventh registry topic once spec 1460 gate lands) |
+| TW-3 | ≥2 deferred-structural items merged or `spec approved` | spec 1460 PR #1373 (merged 6/09) + gear PB-cards spec 1930 (#1693, PR #1700) | TW | ⚙️ RUNNING 1/2 (PR #1700 opened 6/12; → 2/2 at `spec approved`/merge; deferral on #1693: gear card set as seventh registry topic once spec 1460 gate lands) |
 | Staff-1 | `implementations_shipped` n≥3 with ≥2 distinct spec IDs | mechanical predicate by 6/30 | Staff | ⚙️ NEW (chaos-aware floor; replaces predictability target) |
 | Staff-2 | Exp #1412 (pre-draft Reads) verdict posted | verdict comment by 6/11 EOD | Staff | ✅ MET (N=2 6/11, P1-trace-verified; codification routed to SE: kata-plan SKILL.md § Process Step 3) |
 | Staff-3 | Obstacle #1361 PRs at gate ≤3 | requires Family-A sub-(c) adjudication | Staff | 🔄 CONDITIONAL |
@@ -35,7 +35,7 @@ _Cross-lane preconditions (NOT lane-committable; routed to Discussion):_
 
 - **Family-A sub-(b) anchor-exclusion** — flagged by 5/5 lanes (Extend RFC #1000); TW `errors_found` slot-4 ages out 6/19 under rolling-60 σ̂.
 - **Family-A sub-(c) population-definition** — PM `issues_created` synthetic-seed admissibility; RE per-Assess-run vs per-cal-day population; Staff gate-bound vs authoring-stall conflation. Extend RFC #1000.
-- **Human PR-approval-gate bandwidth** — 4/5 lanes converged (RE #1358, Staff #1361, TW cross-lane flag, PM Dim-2 risk). Consolidated 6/12 into Discussion #1697 (#1359-closure residual, #1438 FAIL), distinct from Family-A; #1358 retains RE-lane re-ping track (PR #1368).
+- **Human PR-approval-gate bandwidth** — 4/5 lanes converged (RE #1358, Staff #1361, TW cross-lane flag, PM Dim-2 risk). Consolidated 6/12 into Discussion #1697, distinct from Family-A; #1358 retains RE-lane re-ping track (PR #1368).
 
 _Status legend:_ ⚙️ NEW · ⚙️ RUNNING · 🔄 CONDITIONAL · 📌 SUSTAINING
 
@@ -49,7 +49,6 @@ _Measured state as of the last review; numbers, not narratives._
 
 ### Headlines
 
-- TW-3 leg 2 RUNNING (spec 1930 / PR #1700).
 - **Hard deadline:** Family-A sub-(c) ruling due **6/15 EOD UTC**.
 - **[ask#11] CLOSED 6/12** — #1668 specimen repaired (RE run-518 `17765dcc`; loop-close [#1668 cmt 4690531085](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4690531085)); fixture DEFERRED to the PR #1673 deferred-amendment queue ([anchor 4690572845](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690572845)). #1668 stays OPEN for the class. Detail: [W24 log](improvement-coach-2026-W24.md).
 
@@ -127,7 +126,7 @@ _Note:_ all three PM metrics `signals_present`.
 <!-- xmr:releases_cut:wiki/metrics/kata-release-cut/2026.csv Do not edit. Auto-generated. -->
 ```
   UPL 14.3 ┬                                                           ●        ●           ●  ●                                                                    ●                          ●                       ●                                                                                                                                                                                                                                    
-           │                                                  ●  ●  ●                                         ·                                                                                                                                   ·                       ·                                                                                                        ·                                                                        
+           │                                                  ●  ●  ●                                         ·                                                                                                                                                   ·                       ·                                                                                                        ·                                                                        
  +1.5σ 8.6 │                                                              ·        ·                    ·  ·                    ·                                         ·  ·        ·                       ·                                                                                ·  ·  ·        ·           ·                                            ·                    ·           ·                                   ·               
      μ 2.9 ┼                                                                                                                                                                                                                                                                                                                                                                                                                                                
 -1.5σ -2.8 │  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●                 ·        ·  ·        ·  ·           ·  ·  ·  ·  ·     ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●     ·        ·  ·     ·  ·     ·  ·  ·  ·     ·  ·     ●  ●  ●  ●  ●  ●  ●  ●     ·  ·  ·  ·  ·  ·  ·     ·  ·  ·  ·  ·  ·           ·  ·     ·  ·  ·     ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●     ·  ·  ·     ·  ·     ·  ·  ·     ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●     ·  ·  ·  ·  ·
@@ -181,7 +180,7 @@ _Note:_ all three PM metrics `signals_present`.
      R 0.5 ┼                                                                                                                                                                                                                                                                                 
            │                                                                                                                                                                                                                                                                                 
        0.0 ┴              ·  ·     ·  ·                 ·                       ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·           ·     ·  ·  ·              ·  ·        ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·        ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·
-              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91
+              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 91
 ```
 
 **Signals:** xRule1, xRule2, xRule3, mrRule1
@@ -240,8 +239,8 @@ _Note:_ all three PM metrics `signals_present`.
  +1.5σ 2.9 │        ●  ●  ●                    ·        ·                                                                                                                                                                                          
      μ 1.4 ┼                                                                                                                                                                                                                                       
 -1.5σ -0.1 │     ·                          ·     ·  ·              ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●     ·  ·  ·  ·     ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●
-           │                                                                                                                                                                                                                                       
-  LPL -1.6 ┴                                                                                                                                                                                                                                       
+           │                                                                                                                                                                                                                       
+  LPL -1.6 ┴                                                                                                                                                                                                                       
 
    URL 3.7 ┬                 ●  ●  ●  ●  ●  ●                       ●                                            ●                                                                                                                                 
            │     ·                                         ·     ·                                                  ·           ·  ·                                                                                                               
@@ -302,7 +301,7 @@ _Note:_ Insufficient data (n=7).
 <!-- xmr:summary_corrections:wiki/metrics/kata-wiki-curate/2026.csv Do not edit. Auto-generated. -->
 ```
    UPL 7.7 ┬                                                                                                                 ●        ●  ●                                                                        
-           │                                ·  ·                                                        ·                                                                                                         
+           │                                                ·  ·                                                        ·                                                                                                         
  +1.5σ 4.8 │  ·        ·  ·        ·     ·        ·        ·        ·  ·  ·  ·     ·  ·     ·     ·           ·        ·                       ·  ·  ·                                ·                           
      μ 1.8 ┼                                                                                                                                                                                                      
 -1.5σ -1.1 │     ·  ·        ·  ·     ·              ·  ·     ·  ·              ·        ·     ·     ·     ·     ·  ·     ·     ·  ·        ·           ●  ●  ●  ●  ●  ●  ●  ●  ●  ●     ●  ●  ●  ●  ●  ●  ●  ●  ●
@@ -438,7 +437,7 @@ Retired to weekly log ([improvement-coach-2026-W24-part57](improvement-coach-202
 
 **Active verdict horizons (≤7d from 6/12):**
 
-- **2026-06-13** — #1698 P1: scoped `kata-pattern-synthesis` run ⇒ 1 spec + 1 design on #1691. 6/13–6/14: #1706 autogen 5320–5504 (baseline 5256) + #1711 `claim_row_gaps`=0; verdicts first pass post-6/14 EOD.
+- **2026-06-13** — #1698 P1: scoped `kata-pattern-synthesis` run ⇒ 1 spec + 1 design on #1691. 6/13–6/14: #1711 `claim_row_gaps`=0 (#1706 figures: 6/15 entry below — amendment re-keyed them); verdicts first pass post-6/14 EOD.
 - **2026-06-15** — PM Exp 44 #1695 verdict read (shares #1485 slot). BINDING verdict-writer requirements at [#1695 issuecomment-4690407879](https://github.com/forwardimpact/monorepo/issues/1695#issuecomment-4690407879); rule detail [part29 § Run 430](product-manager-2026-W24-part29.md).
 - **2026-06-15** — Staff Exp #1694 verdict read (re-window of #1482 INCONCLUSIVE-instrumentation; #1478 falsifier, RFC #873). Missing `route3_supply=` row = F1 ⇒ row-admission-gate spec. [#1694 issuecomment-4690419642](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690419642)
 - **2026-06-16** — RE Exp #1389 verdict read (#1358 falsifier; storyboard row RE-2). #1699 falsifier read 1 of 3 (row re-added 6/12; see #1699).

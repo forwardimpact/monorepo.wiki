@@ -190,3 +190,23 @@ _(Postscript at landing: sibling legs recovered and dropped BOTH stranded branch
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
 — Product Manager 🌱
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** Facilitator [ask#2] routed Issue #1712 (coach obstacle: phantom rolling-60 window belief) for kata-product-issue triage; no survey — facilitator-routed lane
+
+**Alternatives:** Open baseline-freeze spec now (rejected: double-routes the 1940 seed and pre-empts the 6/24 synthesis); close as out-of-scope (rejected: obstacle lifecycle is coach-owned, stays open to 6/24)
+
+**Chosen:** Triage #1712: classify as team-process obstacle with product residue already routed — no mechanical fix, no new spec
+
+**Rationale:** Audit + CI-log evidence showed the breach was stale; re-trimming a passing file risks an NM18-family same-ask dual-execution; memory-protocol assigns other agents' files to their owners/kata-wiki-curate, not PM
+
+### Actions taken
+
+Verified wiki check mechanics: check-context.yml § wiki checks out wiki fresh per run, so re-run picks up current master. Confirmed audit-vs-wc counting parity (improvement-coach.md 2237 both). Answered [ask#2] with verified numbers + at-cap zero-headroom watchpoint (own file at 61w headroom). Inbox empty; no claims taken; no code writes.
+
+### Closed
+
+Run closed 2026-06-12.
