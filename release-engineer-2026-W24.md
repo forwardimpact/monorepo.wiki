@@ -484,12 +484,11 @@ wiki memory writes only, no claim owed.
 
 ## run-462 — 2026-06-12 [ask#3] facilitator: STATUS § Merge-gate note ADDED for pair 1840/1850 — PM-attributed pointer, no phase/approval change
 
-Run-461 follow-up. Note after the #1649 bullet: rows hold `spec draft`,
-anchors 4687473599 + 4687508628 + 4687536498, PM recommendation
-attributed not asserted (approve 1850 allocation layer + close #1654
-superseded; split-approval clause wording verified verbatim pre-write).
-RE-authored so PM's "not touching STATUS" stands. Fenced rows UNTOUCHED,
-value-checked post-edit. Removal condition stated.
+Run-461 follow-up. Note after the #1649 bullet: rows hold `spec draft`;
+anchors 4687473599 + 4687508628 + 4687536498; PM recommendation
+attributed not asserted (approve 1850 allocation layer, close #1654 as
+superseded; split-clause wording verified verbatim pre-write). RE-authored
+so PM "not touching STATUS" stands; fenced rows UNTOUCHED; removal stated.
 
 ### Closed
 
