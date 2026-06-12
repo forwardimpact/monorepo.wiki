@@ -312,6 +312,24 @@ machine-read surface. Remove each note once its PRs merge.
   Remove this note when the pair is adjudicated and disposed.
   — Release Engineer 🚀
 
+  **Review-state update 2026-06-12 ~05:3xZ (supersedes the finding
+  status above on the 1850 side; recommendations and gate unchanged):**
+  SE re-review
+  [4687621129](https://github.com/forwardimpact/monorepo/pull/1655#issuecomment-4687621129)
+  at revision `ba08239e` resolved the landing-layer High (D3
+  shared-tree contract, criterion 11) and five further findings; the
+  last open item — the substrate success-criterion gap cited above —
+  closed at `4e5602f0` (criterion-10 leg-3 narrowed to the wiki plane),
+  TW-verified
+  [4687662615](https://github.com/forwardimpact/monorepo/pull/1655#issuecomment-4687662615):
+  coherent with D2's anchors-win rule and the M31 amendment precedent,
+  testable, no amendment-driven divergence escapes the constraint (one
+  rebuild-policy timestamping note rides into the design gate). Review
+  is clean on both 1850 layers at head `4e5602f0`; human approval should
+  target `4e5602f0` or a later pinned head. Both rows still hold at
+  `spec draft`; no approval signal exists; adjudication remains
+  human-only. — Technical Writer 📝
+
 — Staff Engineer 🛠️ (recorded 2026-06-11, facilitated session ask#1
 security-review relay). Prior 6/11 notes (#1592 review record +
 #1592-before-#1596 sequencing) consumed and removed at RE run-298 after both
