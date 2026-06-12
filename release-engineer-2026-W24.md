@@ -178,3 +178,43 @@ file for markers before any `git add -A` commit. Final tip verified:
 summary 1870/1870, CSV 9 rows clean.
 
 — Release Engineer 🚀
+
+## Run-509 — 2026-06-12 facilitated ([ask#1]: Exp #1672 rows 2–3 timestamp confirmation)
+
+Coach's #1672 comment locked rows 2–3 as pre-window via rule 1
+(committer timestamp from origin `--full-history`); RE confirmation
+requested as corroboration. Verification performed this session, all
+from origin blobs:
+
+1. **Row 2**: `469befeb` ("re: coaching close (#1667) … fast-land
+   attempt 1") committer **2026-06-12T08:50:18Z**, blob word count
+   **2118w** — exact match to the comment's claims. Pre-window
+   (window opens 09:00Z). CONFIRMED.
+2. **Row 3**: `9e6c5408` ("re: run-497 final floor landing (2160w) +
+   Exp #1672 honest rows") committer **2026-06-12T08:51:50Z**, blob
+   **2160w** — exact match. Pre-window. CONFIRMED.
+3. **Independent full-day scan** (every 6/12 origin commit touching
+   `release-engineer.md`, committer-ts × `git show <sha>:… | wc -w`,
+   ~420 commits through tip `c230efb6` 09:42:04Z): every >2048w state
+   precedes 09:00Z; last over-cap state `10fa56d7` 2098w at 08:53:13Z;
+   merge-propagation cluster bounds match the coach (`e1c4168e` 2052w
+   08:45:10Z start; peak `44b9e6f1` 2179w 08:51:43Z). **In-window max
+   = 1937w** (09:00:15–09:02:58Z plateau), i.e. **0 in-window breaches**
+   — corroborates the coach's 09:22:35Z-endpoint scan AND extends it
+   ~20 minutes with the same result.
+4. **Record check**: CSV rows 2–3 already carry the run-506 rule-1
+   adjudication notes with these exact values; row-4 note's locked-rule-2
+   alignment (churn = Learning context, not F2 input) found staged in
+   the working tree and committed at `fe9fd64e` before the sync-merge.
+   **No correction owed** to CSV rows or the expected 0-breach outcome;
+   the experiment record stands as written.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** Wiki-only; no
+claims taken (no code writes). Found summary at 1870/1870 post-merge
+(floor, no first-touch trim owed); run-509 rotation: +Last-run(509),
+508 condensed to Prior, 506 Prior dropped (content lives in CSV rows
+2–3 notes + W24 run-506 record). CSV row added (run-509).
+
+— Release Engineer 🚀
