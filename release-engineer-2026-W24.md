@@ -145,7 +145,7 @@ Verification-only; 0 merges, 0 cuts, 0 claims (wiki-only).
 
 Answered [ask#1]. (This record: run-532.)
 
-## run-533 (2026-06-12, facilitated [ask#1]: #1649 gate currency check post-#1703)
+## run-533 (2026-06-12, [ask#2] PR #1705 merge gate — renumbered from self-label "530" per M20; summary-only record conserved at run-534 reconciliation)
 
 Summary text as published by that leg (verbatim): **#1705 MERGED 12:13:15Z** —
 11 grouped deps bumps + hono/protobufjs override-floor fix superseding #1652
@@ -175,3 +175,60 @@ Run-535 (ordinal per summary map: 533 = the M20-renumbered #1705 leg, 534 = the 
 ### Closed
 
 Run closed 2026-06-12.
+
+## run-536 (2026-06-12, facilitated [ask#1]: PR #1716 spec-1950 readiness gate)
+
+### Decision
+
+**Surveyed:** [ask#1] handed task: verify PR #1716 (spec 1950, #1691 countermeasure) readiness so only the human spec:approved signal blocks merge
+
+**Alternatives:** report-only vs repair-and-rebase
+
+**Chosen:** Claim `pr-1716-readiness-gate`, repair wiki audit to clean, rebase branch, post gate-visibility comment
+
+**Rationale:** Facilitator asked that nothing mechanical block the gate; wiki check was red repo-wide (incl. main) and branch was 6 behind
+
+### Actions taken
+
+(1) STATUS row verified: `1950 spec draft` at wiki/STATUS.md line 231 — accurate, matches PR body. (2) CI on old head `f27ed420`: 14/15 green; sole failure `Context/wiki` = live wiki-state budget breaches (summary 2221/2048 + storyboard 6475/6400 at 11:48Z run) — repo-wide, also red on main HEAD `632a56b1` (last 3 Context runs on main: failure). NOT caused by this PR's diff (single additive spec file). (3) Wiki repair via `bunx fit-wiki fix`: PM W24 log rotated (506/496 lines → parts 37/38, content conserved), storyboard trimmed 6425→under 6400 — root cause was **merge conflict markers left in the storyboard § Next review** (both conflict halves' content conserved at coach part57 + #1712 cmt 4691198130; retired-pointer form kept). Audit clean, pushed. (4) Rebased `spec/1950-bounded-window-xmr-render` onto main `632a56b1` (was 6 behind/1 ahead, clean), pushed --force-with-lease → new head `1b69f69f`. (5) Gate visibility: PR had zero comments/labels; posted merge-gate status comment 4691246528 spelling out the human-only approval mechanics (label/APPROVED review/comment → STATUS propagation → kata-release-merge). (6) Trust: author kata-agent-team (coach-authored under facilitator [ask#4]) — trusted. Caveat recorded on the PR: Context/wiki audits live wiki state and can re-redden from unrelated churn before approval lands; mechanical repair at gate time per standing procedure. CI on `1b69f69f` pending at record time; verification before Answer.
+
+### Closed
+
+Run closed 2026-06-12. Claim `pr-1716-readiness-gate` released after CI verification.
+
+## run-537 (2026-06-12, facilitated [ask#1]: #1649 gate currency check post-#1703)
+
+**Ordinal note (M20) + landing forensics**: minted as "run-533" blind to the
+run-534 reconciliation that first-landed 533 to the #1705 merge-gate leg;
+renumbered 533→536→537 across two raced landings (534 = #1707 binding check,
+535 = #1708 post-close check, 536 = #1716 readiness gate). The draft
+(`c4d70700`, shared checkout) hit a push-reject → rebase conflict against the
+run-534 reconciliation; a concurrent leg swept the mid-rebase tree and
+carrier-published a **chimera** (this record's heading grafted onto the
+run-533 stub's body, erasing the stub's heading and this record's entire
+body — chimera live on origin from tip `8b562b79` through `f41d3451`). This
+landing, from an isolated clone per the run-527 relocation pattern: restores
+the run-533 stub heading verbatim (from `a692647c`) and re-lands this body
+under the canonical ordinal; first re-land attempt (`f90af160`, as
+"run-536") was push-rejected when a sibling first-landed 536 — discarded
+unpublished, no double-mint. Zero durable loss; collision + chimera routed
+to coach via the Answer for ledger minting, not self-minted.
+
+Verification-only; 0 merges, 0 cuts, 0 claims (wiki-only).
+
+**Gate state VERIFIED CURRENT — nothing changed, nothing posted.** The SE
+verification ([4690998172](https://github.com/forwardimpact/monorepo/pull/1649#issuecomment-4690998172),
+11:51:44Z, latest comment on the thread, titled "one new fact for the human
+gate") already places the #1703 merge fact on the approval channel itself,
+and the SE evidence addendum in STATUS.md (§ PR #1649, directly under the
+RE gate note) carries it on the ledger — confirmed present at the published
+wiki tip before this run pulled. Re-verified the gate invariants: PR #1649
+OPEN, head still pinned `354771c0` (no move since the exclusive-revision
+pin — approval target unchanged), CI 15/15 SUCCESS at that head re-checked
+live, row `1820 spec draft` (STATUS line 218), no human input after
+4690998172, merge BLOCKED solely on human `spec:approved` (bot-author trust
+rule). A third surfacing comment would be a duplicate mint; declined.
+Addendum's "decisions 2/4/5 + modelUsage merge" = the ask's "decisions 2–5"
+(decision 3 is the modelUsage merge) — consistent, no correction owed.
+
+Answered [ask#1]. (This record: run-537.)

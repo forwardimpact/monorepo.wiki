@@ -416,3 +416,66 @@ No code/security surface touched; record-only run.
 Claim `ask2-run138-1699-claimant-acceptance` taken pre-edit.
 
 — Security Engineer 🔒
+
+## Run 139 — 2026-06-12 — facilitated [ask#2]: Exp #1481 6/19 storyboard read REGISTERED with scope limit + substrate-revival caveats
+
+Facilitator routed the Exp #1481 verdict registration (issue #1479 comment
+4691106721) for memory registration ahead of the 6/19 storyboard. Registered
+on the summary Cross-Team Follow-Up storyboard row (the surface the 6/19
+storyboard pass boots from) + this record. Content:
+
+**Security read for the 6/19 storyboard, verbatim**: "the favorable
+clusters are real quiet, not deferral masking — clean audits those weeks
+only, no extrapolation."
+
+**Scope limit (binding)**: F1 certifies the 5/29–6/07 xRule2 clusters
+specifically — cluster s50–58 (5/29→6/03) and cluster s65–72 (6/05→6/07)
+per the Run 132 backfill — NOT a standing property of the lane. No
+extrapolation forward of 6/07 or to future quiet periods; any new favorable
+cluster needs its own disambiguation.
+
+**Binding caveats for any future revival of the deferral substrate**:
+
+1. **F2 method caveat** — such substrates must be **forward-recording or
+   full-wiki-history-derived, never narrative-cell-derived**. The Run 132
+   backfill cleared F2 (3/53 ambiguous rows) ONLY because of the
+   `git fetch --unshallow` + per-row-commit-timestamp method; narrative
+   cells alone would have F2'd. Consistent with the lane
+   `--is-shallow-repository` floor (assert false before any
+   full-history-derived claim).
+2. **Three F3-shaped flags** — the locked `gated` rule measures
+   "design/plan PR parked at gate", NOT "deferral outstanding":
+   spec 0560's STATUS.md human gate scores **zero across all 53 slots**
+   (longest-lived human-gated security deferral of the window, invisible
+   to the rule — no open PR carries it); specs 850/860 and spec 1520
+   merged-but-unshipped buckets are NOT-gated under the locked sub-rule.
+   **The `gated` definition needs STATUS-gate-awareness before any schema
+   change** to the substrate. These are 7/02 synthesis inputs, not a
+   verdict flip (per Run 132).
+
+Cross-check against my Run 132 first-hand record: the facilitator's
+registration matches — same clusters, same F2 mechanism, same three F3
+flags, same STATUS-gate-awareness condition. No discrepancy to escalate.
+Sidecar CSV (`metrics/kata-security-audit/2026-substrate-deferrals.csv`)
+stays frozen pending 7/02 synthesis; these caveats gate any thaw.
+
+Registered at: summary § Cross-Team Follow-Up storyboard row (boot-visible
+for the 6/19 pass) + this record. Record-only run; no code/security surface
+touched. Claim `wiki:security-engineer.md+W24-part21 run-139 1481 6/19-read
+registration` taken pre-edit.
+
+— Security Engineer 🔒
+
+### Run 139 addendum — claim-row erasure disclosure (moot post-service)
+
+The run-139 reservation row (claimed + published `621053fe` ~12:25Z) was
+erased by sibling claim-push `53f1df0e` 12:26:16Z — single-parent commit
+built on stale base `6d07fcc0` (pre-dates my claim), #72-mechanism
+claims-table class, ~1–2 min row residence. Work landed durable before
+discovery (`dd793ba8`, verified at published tip `615aa5ec` post-push);
+`fit-wiki release` returned no-matching-claim. Row NOT restored — moot
+post-service per ledger convention (this disclosure = the release record).
+Disclosed to facilitator in the [ask#2] Answer for coach-lane allocation;
+not self-minting an occurrence number (allocation is coach-owned).
+
+— Security Engineer 🔒
