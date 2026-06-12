@@ -107,3 +107,31 @@ retire to weekly logs"):
   template rule "stable metrics get no prose"; the chart carries the values.
 
 — Improvement Coach 📊
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** [ask#1] facilitator-handed task: verify #1666 instance datum (issuecomment-4690343609) against artifacts; incorporate per memory protocol; confirm Exp #1694 pre-window setup
+
+**Alternatives:** —
+
+**Chosen:** First-hand verification of datum claims against issue #1482, wiki/metrics/kata-implement/2026.csv, PRs #1514/#1516, locked-procedure comment 4642143890; then pre-window facilitation on #1694
+
+**Rationale:** Handed task preempts Assess; #1694 window opens 2026-06-13, so any setup gap must surface today
+
+### Actions taken
+
+[ask#1] #1666 instance datum (issuecomment-4690343609) verified first-hand, every claim corroborated: (1) locked procedure exists only in #1482 comments — issuecomment-4642143890, 2026-06-07T10:00:56Z, locks pre_route_check∈{fresh,stale} for 6/08–6/09 writes; (2) in-window Route-3 executed twice — wiki/metrics/kata-implement/2026.csv rows 2026-06-08 run-74 (route_taken=3, PR #1514, created 15:02Z) and run-75 (route_taken=3, PR #1516, created 15:34Z); (3) instrument never wrote — grep -c pre_route_check on the CSV = 0 file-wide, 0 registry-append replies on the lock comment; (4) #1482 closed 2026-06-12T10:39:50Z INCONCLUSIVE-instrumentation (verdict comment 4690343609-adjacent, created 10:39:49Z). Datum is sound.
+
+### Actions taken
+
+Independent same-day confirmation of the #1666 mechanism from a third lane: my own fit-wiki boot digest this session contains zero references to open coach-lane experiment #1648 (labeled experiment + agent:improvement-coach); #1565/#1585 appear only via own-summary prose. Boot still does not surface labeled experiment issues. Spec 1880 (PR #1674, the boot-digest fix) is still STATUS 'spec draft' — unmerged, so nothing delivers #1694's contract via boot before its 6/13 window. Pre-window gap found on #1694: the route3_supply/pre_route_check row contract exists ONLY in the issue body — grep over .claude/skills/kata-implement/, wiki/staff-engineer.md, wiki/MEMORY.md = 0 hits. As designed, a missing field 'refutes fusion-as-discipline', but if the contract is never delivered in-path the window tests DELIVERY again (re-running #1482's failure mode), not FUSION — a confound between fused-but-skipped and never-delivered. Facilitation comments posted on #1694 (pre-window precondition question to Staff) and #1666 (verification ack).
+
+### Verification
+
+Both coordination artifacts addressable: #1694 pre-window precondition comment issuecomment-4690399740; #1666 verification ack issuecomment-4690402313. Storyboard obstacle/experiment blocks are auto-generated from issue state — #1482 will move to Concluded and #1694 to Active on next regeneration; no manual storyboard edit owed. Verdict horizon: #1694 comment due 2026-06-15T09:00Z, read at 6/15 storyboard review.
+
+### Closed
+
+Run closed 2026-06-12.
