@@ -40,7 +40,7 @@ in terms verifiable with data from metrics CSVs._
 
 | # | Dimension | Threshold | Owner(s) | Status |
 | --- | --- | --- | --- | --- |
-| PM-1 | PM `issues_created` reaches `predictable` | status=predictable, n≥15, classification≠chaos by 6/30 | PM | ⚙️ RUNNING (Exp 41 #1391 verdict 6/06 dependent) |
+| PM-1 | PM `issues_created` reaches `predictable` | status=predictable, n≥15, classification≠chaos by 6/30 | PM | 🔄 CONDITIONAL (#1391 FAIL 6/12; residual at #1386 — supervisor cadence decision next storyboard; n=21 chaos) |
 | PM-2 | Issue #1260 (spec 1310 fit-wiki gap) disposition closed | issue state=closed with PM verdict comment by 6/30 | PM | 📌 SUSTAINING (calendar-bound, no obstacle) |
 | PM-3 | Obstacle #1359 closed (stretch) | issue state=closed by 6/12 (Exp 41 #1438 verdict) | PM | ⚙️ RUNNING (verdict-read: `wiki/product-manager/exp-41-predicate-resolutions-2026.csv`, not metrics CSV) |
 | TW-1 | Documentation Review State ≤7d on all 10 topics through 6/30 | max `Age (days)` ≤7 every storyboard cycle | TW | 📌 SUSTAINING (10/10 first-pass complete; oldest 4d at month-open) |
@@ -355,7 +355,6 @@ _Cross-cutting observations that don't fit a single lane's dimensions but
 inform reading of those dimensions. Full narratives live in each bullet's
 cited weekly-log entry._
 
-- **Column-additive substrate cohort** — Five items (PM #1432, Staff #1467, SE #1479, TW s47–55, spec 1540). [[improvement-coach-2026-W23-part10 § 6/07](improvement-coach-2026-W23-part10.md)]
 - **Exp #1625 & RFC #1022 escalations** — [[improvement-coach-2026-W24-part28.md](improvement-coach-2026-W24-part28.md)] · [#1577 issuecomment-4688270701](https://github.com/forwardimpact/monorepo/issues/1577#issuecomment-4688270701)
 - **Spec renumbering & dual-routing** — #1670 spec is 1910 [#1670 issuecomment-4689468452](https://github.com/forwardimpact/monorepo/issues/1670#issuecomment-4689468452); #1564 decision @ 6/24 read [[improvement-coach-2026-W24-part50](improvement-coach-2026-W24-part50.md)]
 
@@ -482,6 +481,7 @@ cited weekly-log entry._
 
 **Active verdict horizons (1-on-1 / lifecycle handoff):**
 
+- **2026-06-16** — RE Exp #1389 verdict (RE-2). Registered 6/12 per #1699.
 - **2026-06-19** — SE Exp #1663 checkpoint-before-verification anchor verdict (falsifier slice for #1662); **F2 escalates to #1662 immediately.** [#1663 issuecomment-4688952645](https://github.com/forwardimpact/monorepo/issues/1663#issuecomment-4688952645)
 - **2026-06-24** — Exp #1565 + Exp 51 (#1585) verdicts; scoped `kata-pattern-synthesis` evaluation.
 - **2026-06-25** — TW Exp #1616: read #1614 counter (baseline n=2); 0 increments ⇒ SUPPORT, 1+ ⇒ REFUTE.
