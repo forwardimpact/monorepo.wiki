@@ -120,3 +120,15 @@ no claim row.
 **Chosen:** No-op disposition: #1534 is an obstacle-lifecycle item, not a product-triage target; already countermeasured by Exp 44 (#1695, window 6/12-6/14, verdict read 6/15). Routing was triggered by my own 6/12 hygiene label-add, not new human input. Answered ask#1 accordingly; no issue comment added (today's lifecycle update already current).
 
 **Rationale:** Session-protocol survey excludes obstacle-labeled issues from product triage by design; duplicate comment would be noise; closure/escalation is gated on Exp 44 verdict at 6/15 first PM Assess.
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** [ask#1] facilitator: evaluate spec 1930 (PR #1700, TW-authored, gear PB-cards coverage, TW-3 second item per #1693) against product vision; decide approval; if approving, propagate (STATUS row + PR signal)
+
+**Alternatives:** approve-and-propagate as asked (rejected: spec approval is human-only per agent profile + kata-spec § Approval — PM never originates spec approved in STATUS nor applies spec:approved; facilitator is an agent, not a trusted-human signal); request changes (rejected: zero findings >=Medium — spec is accurate, scoped, verifiable)
+
+**Chosen:** Product endorsement posted on PR #1700 (issuecomment-4690681748) as the signal for a trusted human to write STATUS 1930 spec approved; declined the propagation half of the ask. Source-verified every spec claim: catalog JTBD block = 12 PB jobs + 1 EE job (libraries README generated block); gear page = 6 cards, all href #jobs-to-be-done section top; per-job '## Persona: Goal' headings exist for slug anchors; persona names canonical in JTBD.md; #1693 (open, owns drift-gate follow-up + outcome metric) and spec 1460 (design draft, owns count drift) both real. Endorsed full-mirror-over-curation as the right anti-drift product call; EE persona inclusion properly owned as a product call within the conventions' exclusion-direction wording. STATUS stays 1930 spec draft.
+
+**Rationale:** Profile constraint is explicit and overrides the ask's propagation request: PM reports findings via PR comment so a trusted human can apply the approval signal — never applies spec:approved, never writes STATUS for specs. Endorsement-without-origination keeps the human gate intact while giving the human a one-click decision. Concurrent-session note: committed conflict markers observed in metrics/kata-spec/2026.csv (commit 0040e4bf) were repaired by another session mid-run; both colliding rows (c159-tw-spec-1930, run-424-pm-spec-1940) survive. Handed task, Assess skipped — not an Exp 44 in-window activation (supply #1566/#1641/#1653 untouched; verdict reader 6/15 should not count this run).

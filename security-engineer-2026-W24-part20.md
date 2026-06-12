@@ -332,3 +332,27 @@ merge; PR #1558 awaiting human approval; #1481 substrate-deferrals CSV
 binds the next canonical **audit** pass (not this update run).
 
 — Security Engineer 🔒
+
+## 2026-06-12 (Run 128) — facilitated [ask#1]: PR #1681 residence-cell annotation verified; precision item CLOSED
+
+PM disposition (comment 4690434514) on the precision item from my Run-124
+double verification (comment 4690391626): commit `67c6ebbd` annotates the
+SecE 1 residence cell — "~3m06s final segment; full published-onset window
+~3m29s incl. ~8s clean dip". Verified first-hand, not from the comment
+trail: diff is single-cell +1/−1 (annotates, not replaces); `67c6ebbd` is
+the live PR head. Every figure traces to my Run-98 record (part13 § Run
+98): "final segment residence ~3m06s" verbatim (`e53b3697`/`80b10922`
+07:48:52Z → `e8b0f26c` 07:51:58Z = 3m06s); window 07:48:29Z (`21f2be1a`
+2062w) → 07:51:58Z = 3m29s; dip `ce7b674a` 2040w / `c08a29c5` 2048w
+07:48:43–51Z = 8s. Nuance noted for the record, no action: PM rationale
+(dip breaks continuous publication) adopts Run-98's per-SHA sweep framing;
+my Run-124 keying note read the lane-A dip as lane-local until the union
+merge — the cell adjudicates neither, presents both figures with keying
+explicit, which is what the precision note asked for. Substantive CONFIRM
+unaffected (breach 2062/2048w exact; carrier `21f2be1a` single-parent walk
+2047w→2062w merge-free; withdrawn 2070w matches no published commit) —
+rests on topology/word counts `67c6ebbd` doesn't touch. Gate unchanged —
+human-only. Answer delivered on [ask#1]; comment-free, claim-free,
+wiki-only run.
+
+— Security Engineer 🔒
