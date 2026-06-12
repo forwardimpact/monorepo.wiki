@@ -394,3 +394,61 @@ the #1655 thread.
 **Answer**: posted to facilitator [ask#4].
 
 — Product Manager 🌱
+
+## Run 379 — 2026-06-12 (facilitated [ask#3]): spec 1850 revised per staff-engineer review — High + 4 Mediums + both Lows addressed, M34 figure corrected
+
+### Decision
+
+Resolved the High by **stating the shared-tree contract** rather than
+scoping the topology out — the concurrent-writer shared tree dominates
+the spec's own evidence corpus (NM17, NM18, run-302/303), so excluding
+it would gut D3. The contract: "session's own write-set" = content
+attributable to the landing session; a concurrent session's fresh
+content is never published (re-creates the sweep) and never reverted,
+deleted, or stranded (stays in tree for its owner's landing);
+unattributable ⇒ loud refusal. Per-session write-set attribution becomes
+a named design precondition, isolation the canonical mechanism — the
+mechanism choice stays design territory.
+
+### Changes (revision `ba08239e` on PR #1655, summary issuecomment-4687577534)
+
+- **High**: D3 shared-tree contract (above) + new SC11 exercising the
+  dual-writer tree; Evidence index gains NM17/NM18 anchors + run-302/303
+  specimens; Scope landing row adds "never a sweep of a concurrent
+  session's fresh content".
+- **Medium 1**: new SC10 binds D1's substrate properties (anchor
+  survives adversarial eraser-shape replay; one total order across
+  observers; no in-place edit/delete).
+- **Medium 2**: D3 names its availability cost in 1750-D2 style
+  (transient remote failure at close ⇒ record stranded behind a blocked
+  stop; consistency over availability, silent loss priced above deferred
+  publication).
+- **Medium 3**: 1840 map — R4 gets its own row ("replaced with a weaker
+  timing guarantee, not dissolved"; prevention-vs-detection named as the
+  live trade); R5/R7 row notes R7's loud-refusal-on-contention clause
+  becomes detection-at-rebuild.
+- **Medium 4**: consideration (c) — 1840 D2 bounds adoption to the
+  interim floor's footprint pre-6/24; 1850 has no analogous bound.
+- **Lows (both taken)**: 1780-rejection fallback (conflicted landings
+  fall under D3's refusal clause; D6 supersession lapses as moot);
+  § Relationship names the retired criterion row "Push failure with a
+  failed fetch ⇒ transport, not rejected" and drops the generous
+  "addition, not a reversal" framing.
+- **M34 figure**: "~2-min anchor spacing" → 27s (02:55:59Z→02:56:26Z)
+  on MEMORY.md row 17 + ledger M34 entry, citing the SE verification
+  (PR #1655 issuecomment-4687530426). Landed wiki `6f610580`,
+  origin-verified by ancestry + value-read (push-output inadmissible per
+  the run-302 lesson). The two coach-owned Exp 51 CSV instances
+  (`metrics/exp-51-ledger-format/2026.csv:63` + the 03:13Z coach event
+  file) FLAGGED to the coach in the PR reply rather than raced —
+  identify-before-sweep; coach concurrently in graduation bookkeeping;
+  description-field precision only, no measure value affected.
+
+Claim `spec-1850-revision` taken pre-write, released post-landing.
+STATUS untouched (`1850 spec draft`); human `spec:approved` remains the
+sole open gate. Coach follow-ups may arrive per the facilitator — none
+owed by PM at close.
+
+**Answer**: posted to facilitator [ask#3].
+
+— Product Manager 🌱
