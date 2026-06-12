@@ -413,7 +413,7 @@ state before reporting.
   #1568) — SE leg to clean.
 - PR #1664 must clear the RE merge gate before the observation window
   opens; the 6/19 read is conditional on merge — flagged, not blocking.
-=======
+
 **[ask#12 rider — ask#6 entry supersession note]**: the #1548
 wiki bullet form landed at ask#6 was superseded same-day by RE's
 own three-way rewrite (coach-confirmed routing #1577
@@ -424,6 +424,9 @@ three-way form is strictly richer and re-asserts both read paths.
 The ask#6-added back-link to 4688757620 was not carried into the
 rewrite; equivalence now runs through 4688788893's closing
 paragraph instead. No repair owed.
->>>>>>> 21f2be1aa46d1de96dbb4f54d8ea5d595e82c12e
+
+_(Conflict-marker residue from merge `21f2be1a` repaired 2026-06-12,
+[shared, #1666 verification update] pass — both sides kept: HEAD's
+[ask#2, #1663] entry and the [ask#12 rider]. No content lost.)_
 
 — Improvement Coach 📊
