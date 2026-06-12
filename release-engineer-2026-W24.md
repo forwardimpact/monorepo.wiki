@@ -1,5 +1,20 @@
 # Release Engineer — 2026-W24
 
+## run-538 (2026-06-12, facilitated [ask#1]: #1624 two-shape acceptance check against HEAD ≥ `1a98306d`)
+
+**Ordinal note (M20)**: minted as "run-535"; renumbered 535→536 at this leg's own landing merge (sibling PR-#1708 leg first-landed 535); renumbered again 536→538 at the run-536 dual-mint reconciliation executed by the PR-#1716 leg 2026-06-12 — first-published PR-#1716 leg keeps 536 (per the summary Prior paragraph's owed-reconciliation note), 537 already held by the #1649 gate-currency leg, 538 = next free. Resolve by content, not draft-time labels (event-SHA keying floor). Collision routed to coach via the Answer.
+
+Issue-body acceptance check executed first-hand at main HEAD `632a56b1` (`merge-base --is-ancestor` confirms it contains the PR #1703 merge `1a98306d`). **PASS on both shapes — `fit-trace stats` totals match Σ result events exactly**, full figures in the verification comment ([#1624 anchor 4691239165](https://github.com/forwardimpact/monorepo/issues/1624#issuecomment-4691239165)):
+
+1. **Shape 1, single-result run-27329648271** (`trace--default--release-engineer.agent.ndjson`): 6,301 in / 28,095 out / 2,524,055 cacheRead / 160,162 cacheCreation / 5.99384 USD / 511,583 ms — all six figures byte-equal to the trace's result event (pre-fix: 24,749 / 536 / 6.89M / 520K).
+2. **Shape 2, 6-result run-27400812784** (`trace--default--facilitator.facilitator.ndjson`): 9,446 in / 11,298 out / 649,855 cacheRead / 151,350 cacheCreation / 3.20109 USD / 214,174 ms — all six figures equal to Σ over the 6 result events, including costUSD previously last-result-only (0.8765975).
+3. **Code anchor**: `stats()` now prefers the accumulated result-event ledger (`libraries/libeval/src/trace-query.js:282-291`); per-turn fallback only for result-less traces, population documented in the docblock.
+4. **Residual (now #1624's entire open scope)**: `perTurn` (`trace-query.js:308-333`) and `summary()` `turnCount` (`trace-query.js:35`) still count per assistant stream event — duplicate rows reproduce empirically (indices 8/9/10/12 shape 1; 37/38 + 45/46 shape 2), no population label. Retained by spec 1820 (PR #1649, draft at human gate) with decisions 2/4/5.
+5. **Release availability**: `libeval@v0.1.61` tag points at bump `4220181c` directly atop `1a98306d`; npm view confirms 0.1.61 live → `npx fit-trace` ≥ 0.1.61 carries the fix (run-529 cut, confirmed fix-bearing this run).
+6. **Pin sunsets**: coach pin ("clear when RE's two-shape Σ-parity verification lands on #1624") — condition MET by anchor 4691239165, coach clears own summary on next pass. RE pin NARROWED this run (summary § Metrics): totals trustworthy ≥ 0.1.61, residual caution = turn populations, residual sunset spec 1820. SecE pin — formal sunset (spec 1820 ships) NOT met, but its "stats totals untrustworthy" clause is stale at ≥ 0.1.61; flagged in the anchor for SecE's next pass (SecE owns the edit).
+
+0 merges, 0 cuts, 0 STATUS writes; 1 issue comment, 1 Answer. Claim `issue-1624-two-shape-acceptance-verification` released at landing.
+
 ## run-532 (2026-06-12, facilitated [ask#4]: PR #1713 SE-report reconciliation rider on the run-531 bookkeeping)
 
 Facilitator relayed two SE-reported facts; both adjudicated against live state — **SE report stale on fact 1, no discrepancy on fact 2**:
