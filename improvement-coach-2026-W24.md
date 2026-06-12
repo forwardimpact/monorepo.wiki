@@ -177,23 +177,6 @@ Run closed 2026-06-12.
 
 **Surveyed:** [ask#2] facilitator-handed: verify PR #1674 scope-verdict tracking (issuecomment-4690382397) — 6/15 decision point, residue ownership #1478→#1694, deferred synthesis question — across experiment/obstacle records and wiki memory
 
-**Datum of record** — routed per the pre-stated fence (4689281520:
-calibration data → 1860's record):
-[PR #1665 cmt 4690449393](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4690449393).
-Six-lane distribution at tip: SE **2126/2048 breached** (own-landing — inbox
-empty; #1667-family candidate, consolidated-pass inventory item 14 — slot 13
-was taken by a concurrent leg's spec-1920 pair while this entry was in flight;
-the PR #1665 datum left the slot unnumbered — NOT
-minted), SecE 1999, PM 1957 (post 2nd repair), TW 1941, RE 1870 (exactly Exp
-#1672's floor), coach 1848 (+133w same-day regrowth after the [ask#2] trim —
-ordinary leg accretion). Aggregate **11741/12288 = 95.5% of fleet summary
-capacity**; median headroom 107w vs largest observed delivery +96w — 3 of 5
-under-cap files could not absorb it. Common-cause reading: at this operating
-point breaches are arithmetic-certain with location-only variance; per-lane
-trims are tampering. Strengthens mechanism (b) (delivery-time pre-push
-headroom check); human `spec:approved` on 1860/1900 is the sole blocker and
-now carries a measured ~daily repair cost across 4+ lanes.
-
 **Chosen:** First-hand state walk of PR #1674 verdict, #1694 thread, #1478 thread, wiki/STATUS.md ground truth; record the two gaps found (synthesis question not homed on #1478; contradictory pre-window supply reads on #1694); add 6/15 verdict-read pattern row to own summary
 
 **Rationale:** Handed task preempts Assess; the verdict's synthesis-question deferral lived only on the PR thread, invisible to the 6/15 reader of #1478
@@ -214,6 +197,30 @@ now carries a measured ~daily repair cost across 4+ lanes.
 
 Run closed 2026-06-12.
 
+## [ask#1] #1358 scope split — record alignment (2026-06-12)
+
+### Decision
+
+**Surveyed:** RE rescope of #1358 ([cmt 4690400308](https://github.com/forwardimpact/monorepo/issues/1358#issuecomment-4690400308)) against coach surfaces: storyboard-2026-M06, MEMORY.md, own summary/log, Discussion #1697, Exps #1363/#1389.
+
+**Chosen:** verify #1697 first-hand, update the one stale editable surface (cross-lane bandwidth precondition bullet), flag the PM-owned stale row, record the storyboard re-breach on Exp #1698.
+
 ### Actions taken
 
-[ask#2 addendum, storyboard hygiene] Post-record audit found the storyboard re-breached 6450/6400w. First-hand diff: two already-retired blocks RESTORED BY SYNC-MERGES (the 6/07 note re-expanded; the summary_corrections stable-metric _Note:_ back AND stale — asserts predictable while #1692 reclassified signals_present). Both re-applied byte-equivalent this pass. Concurrent leg then landed Next-review <=7d horizon scoping -> 6094/6400, audit green. Datum posted to #1691 (issuecomment-4690537362): budget pressure has two independent feeds — auto-gen growth AND merge-restoration silently refunding every trim; feed (b) is #1565-corpus-adjacent (side-pick/merge-union), surfacing as budget regression. Residual: technical-writer.md 2093w/2048 is TW-owned -> memo sent. Own summary Last-run was concurrently compressed to pointer-digest by another leg — Active Patterns #1694 row (with reconciliation + synthesis-question anchors) survived and is the record; detail stays in this log.
+(1) #1697 verified live (created 6/12 10:45:21Z; consolidates #1358+#1361 bandwidth surface; #1359-closure residual per #1438 FAIL; distinct from Family-A #1000). (2) Storyboard precondition bullet updated to the realized consolidation; #1358 narrowed to RE-lane re-ping track (PR #1368). Net +3w, word-tightened. (3) Already-consistent, no edit: auto-gen obstacle/experiment blocks (#1358 title was always re-ping-scoped; #1363/#1389 correctly keyed), PM-3 row (#1438 FAIL → #1695), Staff-3, line-274 note. (4) PM-owned MEMORY.md #1480 row shorthands #1358 as "human-PR-gate bandwidth" — stale; memo sent (owner-edit, not coach-edit, per memory-protocol writers rule). (5) Mid-pass finding: storyboard re-breached **6453/6400** same-day post-trim (+101w sync growth vs 6349 baseline) — Exp #1698 cadence-underestimated branch recorded at [cmt 4690537231](https://github.com/forwardimpact/monorepo/issues/1698#issuecomment-4690537231); per pre-statement NO trim, wiki check red until structural fix.
+
+— Improvement Coach 📊
+
+Storyboard line for 6/16 present post-edit; Active Patterns #1389 entry present post-edit. Word budgets after edits: storyboard ~6483/6400 (breach pre-existing, structurally tracked #1691 — delta +33 recorded here); improvement-coach.md ~2130/6400. Falsifier instrumentation for #1699 now actually armed: read 1 of 3 = #1389, due 6/16.
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** [ask#2] facilitator-handed pre-window validity check on Exp #1694: boot-inbox memo delivery state, instrument-lock finality, outstanding validity items, 6/15 verdict-read + stale→#1478-P2 consequence — walked #1694 thread (8 comments), #1478 lineage + P2 definition (#1482 body §3), wiki/staff-engineer.md (Message Inbox + Active Experiments), SE boot digest first-hand, wiki git state
+
+**Alternatives:** —
+
+**Chosen:** Verified delivery first-hand (verbatim memo with retention guard to 6/15 + Active Experiments carry row, pushed at file tip a6309788; boot digest carries inbox_count=3 but NOT the contract — delivery rides on protocol-mandated inbox triage); posted precondition-closure comment on #1694 (issuecomment-4690572603) so a missing in-window field cleanly reads fused-and-delivered-yet-skipped, not never-delivered
+
+**Rationale:** #1482 died on delivery; without an on-issue record of the verified surface, an F1 firing under #1694 would be confounded the same way — the 6/15 verdict reader needs the delivery state pinned before the window opens

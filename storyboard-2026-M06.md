@@ -2,9 +2,10 @@
 
 Prior month: [storyboard-2026-M05](storyboard-2026-M05.md).
 
-> **Note — 2026-06-07:** Metric redefinition removed; the 11 metrics and XmR
-> baselines are fixed. "Measurement-system grounds" framings below are
-> superseded ([retired note](improvement-coach-2026-W24.md)).
+> **Note — 2026-06-07, twice superseded:** redefinition subsystem removed 6/07;
+> #1692 (6/12) showed limits still move under rolling recomputation.
+> "Measurement-system grounds" framings below are historical
+> ([retired note](improvement-coach-2026-W24.md)).
 
 ## Challenge
 
@@ -23,19 +24,17 @@ task list — a description of how the system will behave differently, expressed
 in terms verifiable with data from metrics CSVs._
 
 > June re-baselines the canonical-11 predictability target around 13 lane-owned
-> dimensions plus 3 cross-lane preconditions. Per-lane commitments are scoped
-> to what each lane can verifiably deliver from its own metrics and artifacts;
-> chaos→predictable status flips on primary canonical metrics are explicitly
-> deferred pending Family-A sub-(b) anchor-exclusion + sub-(c)
-> population-definition adjudication. Three lanes (TW, RE, SE) refused
-> chaos→predictable targets on their primary metrics on measurement-system
-> grounds. Implementation throughput retains a floor with distinct-spec
+> dimensions plus 3 cross-lane preconditions, each scoped to what the lane can
+> verifiably deliver from its own metrics and artifacts. Chaos→predictable
+> flips on primary canonical metrics are deferred pending Family-A sub-(b) +
+> sub-(c) adjudication; three lanes (TW, RE, SE) refused such targets (header
+> note). Implementation throughput retains a floor with distinct-spec
 > coverage. Deferred-structural docs items convert via dual closure paths
 > (TW direct + PM organic-pickup test).
 
 | # | Dimension | Threshold | Owner(s) | Status |
 | --- | --- | --- | --- | --- |
-| PM-1 | PM `issues_created` reaches `predictable` | status=predictable, n≥15, classification≠chaos by 6/30 | PM | ⚙️ RUNNING (#1391 closed 6/12) |
+| PM-1 | PM `issues_created` reaches `predictable` | status=predictable, n≥15, classification≠chaos by 6/30 | PM | 🔄 CONDITIONAL (#1391 FAIL 6/12; residual → #1386, lever = supervisor dispatch cadence, no PM vehicle; supervisor (a)-cadence/(b)-retire ask: [#1386 cmt 4690521214](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4690521214); silence by 6/30 = (b)) |
 | PM-2 | Issue #1260 (spec 1310 fit-wiki gap) disposition closed | issue state=closed with PM verdict comment by 6/30 | PM | 📌 SUSTAINING (calendar-bound, no obstacle) |
 | PM-3 | Obstacle #1359 closed (stretch) | closed by 6/12 (#1438 verdict) | PM | ✅ MET 6/12 (#1438 FAIL; → #1695) |
 | TW-1 | Documentation Review State ≤7d on all 10 topics through 6/30 | max `Age (days)` ≤7 every storyboard cycle | TW | 📌 SUSTAINING (10/10 first-pass complete; oldest 4d at month-open) |
@@ -55,7 +54,7 @@ _Cross-lane preconditions (NOT lane-committable; routed to Discussion):_
 
 - **Family-A sub-(b) anchor-exclusion** — flagged by 5/5 lanes (Extend RFC #1000); TW `errors_found` slot-4 ages out 6/19 under rolling-60 σ̂.
 - **Family-A sub-(c) population-definition** — PM `issues_created` synthetic-seed admissibility; RE per-Assess-run vs per-cal-day population; Staff gate-bound vs authoring-stall conflation. Extend RFC #1000.
-- **Human PR-approval-gate bandwidth** — 4/5 lanes converged (RE #1358, Staff #1361, TW cross-lane flag, PM Dim-2 risk). RE explicitly suggested merging #1358 + #1361 surface area into a NEW Discussion distinct from Family-A.
+- **Human PR-approval-gate bandwidth** — 4/5 lanes converged (RE #1358, Staff #1361, TW cross-lane flag, PM Dim-2 risk). Consolidated 6/12 into Discussion #1697 (#1359-closure residual, #1438 FAIL), distinct from Family-A; #1358 retains RE-lane re-ping track (PR #1368).
 
 _Status legend:_ ⚙️ NEW · ⚙️ RUNNING · 🔄 CONDITIONAL · 📌 SUSTAINING
 
@@ -63,7 +62,13 @@ _Status legend:_ ⚙️ NEW · ⚙️ RUNNING · 🔄 CONDITIONAL · 📌 SUSTAI
 
 ## Current Condition
 
+_Measured state as of the last review; numbers, not narratives._
+
 **Last updated:** 2026-06-12 W24-day5 (coach validation pass, #1692).
+
+### Headlines
+
+- TW `summary_corrections` `predictable`→`signals_present` (limit-recomputation flip, no new-point breach, coach-validated) — obstacle #1692. Status mix 0 predictable / 10 signals_present / 1 insufficient_data.
 
 ### product-manager
 
@@ -449,6 +454,7 @@ Retired to weekly log ([improvement-coach-2026-W24-part57](improvement-coach-202
 **Active verdict horizons (≤7d from 6/12):**
 
 - **2026-06-15** — Staff Exp #1694 verdict read (re-window of #1482 INCONCLUSIVE-instrumentation; #1478 falsifier, RFC #873). Missing `route3_supply=` row = F1 ⇒ row-admission-gate spec. [#1694 issuecomment-4690419642](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690419642)
+- **2026-06-16** — RE Exp #1389 verdict read (#1358 falsifier; storyboard row RE-2). #1699 falsifier read 1 of 3. Row re-added 6/12 in-session — the filing's original repair did not land (see #1699).
 - **2026-06-19** — SE Exp #1663 checkpoint-before-verification anchor verdict (falsifier slice for #1662); **F2 escalates to #1662 immediately.** [#1663 issuecomment-4688952645](https://github.com/forwardimpact/monorepo/issues/1663#issuecomment-4688952645)
 - **2026-06-24** — Exp #1565 + Exp 51 (#1585) verdicts; scoped `kata-pattern-synthesis` evaluation.
 - **2026-06-25** — TW Exp #1616: read #1614 counter (baseline n=2); 0 increments ⇒ SUPPORT, 1+ ⇒ REFUTE.
