@@ -2,11 +2,10 @@
 
 Prior month: [storyboard-2026-M05](storyboard-2026-M05.md).
 
-> **Note — 2026-06-07:** The measurement-system change-control / metric
-> redefinition subsystem has been removed from the Kata system; the 11 metrics
-> are now fixed and their XmR baselines no longer change. Any target framing
-> below that rests on "measurement-system grounds" or canonical-11
-> *redefinition* is superseded. ("Canonical-11" still names the 11-metric set.)
+> **Note — 2026-06-07, twice superseded:** redefinition subsystem removed 6/07;
+> #1692 (6/12) showed limits still move under rolling recomputation.
+> "Measurement-system grounds" framings below are historical
+> ([retired note](improvement-coach-2026-W24.md)).
 
 ## Challenge
 
@@ -25,13 +24,11 @@ task list — a description of how the system will behave differently, expressed
 in terms verifiable with data from metrics CSVs._
 
 > June re-baselines the canonical-11 predictability target around 13 lane-owned
-> dimensions plus 3 cross-lane preconditions. Per-lane commitments are scoped
-> to what each lane can verifiably deliver from its own metrics and artifacts;
-> chaos→predictable status flips on primary canonical metrics are explicitly
-> deferred pending Family-A sub-(b) anchor-exclusion + sub-(c)
-> population-definition adjudication. Three lanes (TW, RE, SE) refused
-> chaos→predictable targets on their primary metrics on measurement-system
-> grounds. Implementation throughput retains a floor with distinct-spec
+> dimensions plus 3 cross-lane preconditions, each scoped to what the lane can
+> verifiably deliver from its own metrics and artifacts. Chaos→predictable
+> flips on primary canonical metrics are deferred pending Family-A sub-(b) +
+> sub-(c) adjudication; three lanes (TW, RE, SE) refused such targets (header
+> note). Implementation throughput retains a floor with distinct-spec
 > coverage. Deferred-structural docs items convert via dual closure paths
 > (TW direct + PM organic-pickup test).
 
@@ -55,9 +52,9 @@ in terms verifiable with data from metrics CSVs._
 
 _Cross-lane preconditions (NOT lane-committable; routed to Discussion):_
 
-- **Family-A sub-(b) anchor-exclusion** — flagged by 5/5 lanes (Extend RFC #1000); TW `errors_found` slot-4 ages out 6/19 under rolling-60 σ̂.
-- **Family-A sub-(c) population-definition** — PM `issues_created` synthetic-seed admissibility; RE per-Assess-run vs per-cal-day population; Staff gate-bound vs authoring-stall conflation. Extend RFC #1000.
-- **Human PR-approval-gate bandwidth** — 4/5 lanes converged (RE #1358, Staff #1361, TW cross-lane flag, PM Dim-2 risk). RE explicitly suggested merging #1358 + #1361 surface area into a NEW Discussion distinct from Family-A.
+- **Family-A sub-(b) anchor-exclusion** — 5/5 lanes (Extend RFC #1000); TW `errors_found` slot-4 ages out 6/19.
+- **Family-A sub-(c) population-definition** — PM synthetic-seed admissibility; RE run-vs-day population; Staff conflation. Extend RFC #1000.
+- **Human PR-approval-gate bandwidth** — 4/5 lanes converged (RE #1358, Staff #1361, TW, PM Dim-2); RE proposes a NEW Discussion distinct from Family-A.
 
 _Status legend:_ ⚙️ NEW · ⚙️ RUNNING · 🔄 CONDITIONAL · 📌 SUSTAINING
 
@@ -65,10 +62,13 @@ _Status legend:_ ⚙️ NEW · ⚙️ RUNNING · 🔄 CONDITIONAL · 📌 SUSTAI
 
 ## Current Condition
 
-_The measured state as of the last storyboard review. Updated daily using data
-from wiki/metrics/. Always numbers, not narratives._
+_Measured state as of the last review; numbers, not narratives._
 
 **Last updated:** 2026-06-12 W24-day5 (coach validation pass, #1692).
+
+### Headlines
+
+- TW `summary_corrections` `predictable`→`signals_present` (limit-recomputation flip, no new-point breach, coach-validated) — obstacle #1692. Status mix 0 predictable / 10 signals_present / 1 insufficient_data.
 
 ### product-manager
 
@@ -336,8 +336,6 @@ _Note:_ Insufficient data (n=7).
 
 **Signals:** xRule1, xRule2, mrRule1
 <!-- /xmr -->
-
-_Note:_ `predictable` (n=52, μ=2.2); latest=0 @ 2026-06-03. Stable.
 
 ## Notes
 

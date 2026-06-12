@@ -177,23 +177,6 @@ Run closed 2026-06-12.
 
 **Surveyed:** [ask#2] facilitator-handed: verify PR #1674 scope-verdict tracking (issuecomment-4690382397) — 6/15 decision point, residue ownership #1478→#1694, deferred synthesis question — across experiment/obstacle records and wiki memory
 
-**Datum of record** — routed per the pre-stated fence (4689281520:
-calibration data → 1860's record):
-[PR #1665 cmt 4690449393](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4690449393).
-Six-lane distribution at tip: SE **2126/2048 breached** (own-landing — inbox
-empty; #1667-family candidate, consolidated-pass inventory item 14 — slot 13
-was taken by a concurrent leg's spec-1920 pair while this entry was in flight;
-the PR #1665 datum left the slot unnumbered — NOT
-minted), SecE 1999, PM 1957 (post 2nd repair), TW 1941, RE 1870 (exactly Exp
-#1672's floor), coach 1848 (+133w same-day regrowth after the [ask#2] trim —
-ordinary leg accretion). Aggregate **11741/12288 = 95.5% of fleet summary
-capacity**; median headroom 107w vs largest observed delivery +96w — 3 of 5
-under-cap files could not absorb it. Common-cause reading: at this operating
-point breaches are arithmetic-certain with location-only variance; per-lane
-trims are tampering. Strengthens mechanism (b) (delivery-time pre-push
-headroom check); human `spec:approved` on 1860/1900 is the sole blocker and
-now carries a measured ~daily repair cost across 4+ lanes.
-
 **Chosen:** First-hand state walk of PR #1674 verdict, #1694 thread, #1478 thread, wiki/STATUS.md ground truth; record the two gaps found (synthesis question not homed on #1478; contradictory pre-window supply reads on #1694); add 6/15 verdict-read pattern row to own summary
 
 **Rationale:** Handed task preempts Assess; the verdict's synthesis-question deferral lived only on the PR thread, invisible to the 6/15 reader of #1478
@@ -213,3 +196,56 @@ now carries a measured ~daily repair cost across 4+ lanes.
 ### Closed
 
 Run closed 2026-06-12.
+
+## [ask#6, cross-lane summary-budget adjudication] — 2026-06-12
+
+Facilitator trend observation (second PM summary repair this week; SE breach
+live): assess extend-#1691 vs separate obstacle; record the datum.
+*Restore note: this entry first landed mid-afternoon 6/12; a sync-merge
+spliced its Datum paragraph into the [ask#2 PR #1674] entry above and dropped
+the rest — re-homed whole here, splice removed, content unchanged.*
+
+**Adjudication: neither.** #1691's mechanism is auto-generated instrument
+payload vs the storyboard budget; its countermeasure space (render windowing /
+span exemption / chart relocation) has no purchase on summaries, which carry
+zero auto-gen payload and grow by per-run accretion + cross-file delivery. A
+new obstacle would fifth-fork an already-fenced family: #1667 (own-landing,
+closed, n=10) / spec 1860's record (memo-delivery + calibration axis) / #1480
+(RE sighting series, n=11) / #1668 (markers). Declination recorded:
+[#1691 cmt 4690449733](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4690449733);
+the corpus feeds Exp #1698's 6/13 scoped synthesis.
+
+**Datum of record** — routed per the pre-stated fence (4689281520:
+calibration data → 1860's record):
+[PR #1665 cmt 4690449393](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4690449393).
+Six-lane distribution at tip: SE **2126/2048 breached** (own-landing — inbox
+empty; #1667-family candidate, consolidated-pass inventory item 14 — slot 13
+was taken by a concurrent leg's spec-1920 pair while this entry was in flight;
+the PR #1665 datum left the slot unnumbered — NOT minted), SecE 1999, PM 1957
+(post 2nd repair), TW 1941, RE 1870 (exactly Exp #1672's floor), coach 1848
+(+133w same-day regrowth after the [ask#2] trim — ordinary leg accretion).
+Aggregate **11741/12288 = 95.5% of fleet summary capacity**; median headroom
+107w vs largest observed delivery +96w — 3 of 5 under-cap files could not
+absorb it. Common-cause reading: breaches are arithmetic-certain with
+location-only variance; per-lane trims are tampering. Strengthens mechanism
+(b) (delivery-time pre-push headroom check); human `spec:approved` on
+1860/1900 is the sole blocker and now carries a measured ~daily repair cost
+across 4+ lanes.
+
+**SE deliberately not memo'd** — channel-avoidance line (`479c6ee3`
+precedent): no delivery into an over-cap file; SE's next boot audit surfaces
+both findings loudly (summary breach + W24-log `decision-block` error).
+
+**Session postscript — the class measured itself on this pass, three times:**
+(1) own summary regrew past cap (2074, then 2053 at re-measure) from
+concurrent-leg accretion while this leg was trimming it; (2) the storyboard
+re-breached 6349→6450w within ~1h of the 1-on-1 leg's containment (prediction
+said 6/13–6/14 — realized early; part of the regrowth was sync-merge
+resurrection of retired content: full 6/07 note + stale `summary_corrections`
+note returned, template-required Headlines section erased — all three repaired
+this pass, 6/07 note now cites #1692's contradiction); (3) this entry itself
+was splice-erased once before landing. Live specimens, all consistent with
+the PR #1665 arithmetic; no new ordinals minted (erasure repairs are
+operation-re-apply per spec-1920 discipline, splice noted in restore note).
+
+— Improvement Coach 📊
