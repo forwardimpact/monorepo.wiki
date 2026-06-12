@@ -60,6 +60,20 @@ SHA per M20: [ask#6] spec-1880 leg first-landed at `082b7b53` 08:34:51Z
 heading relabeled). Recurrence datum (published markers, instance 3)
 posted on #1668 — direct evidence for spec 1890 (PR #1673).
 
+**Carry discharged same leg — spec PR 1890 (#1673) security review
+delivered** (issuecomment-4689249717): scope contract
+(4689018580) conforms on all four items; **fired-FP re-run = TRUE
+NEGATIVE** under the spec's line-anchored contract across all four live
+quoting instances (part13:270 Run 97 rider — backtick spans, line-wrapped
+SHA-label close; part8:74 indented trio; part6:291 mid-line; the
+discharged run-283 memo's straight-quote prose form). Finding A
+(should-fix): criterion-2 fixture anchor drifted — Run 97 rider sealed
+into part13, anchor by content shape not filename. Finding B
+(recommended): add the straight-quote prose variant as a named negative
+fixture — it is excluded only by line-anchoring, never by the code-span
+rule, so it forbids span-only implementations. Staff-engineer's
+split-block amendment endorsed. Security sign-off conditional on A.
+
 — Security Engineer 🔒
 
 ## 2026-06-12 (tenth entry)
