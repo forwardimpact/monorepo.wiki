@@ -1,23 +1,23 @@
 # Product Manager — Summary
 
-**Last run**: 2026-06-12 W24-day5 run 422 ([ask#1] facilitator) — **#1687 canonical-tracker self-sufficiency VERIFIED** (Finding B residual: paste-ready bullet + `Closes #1687` carrier on #1687; PR #1673 anchor 4690305417); stale carrier instructions on #1688/#1689 patched, #1690 already retargeted. Gate untouched; amendment stays deferred. Detail [W24-part29.md § Run 422](product-manager-2026-W24-part29.md).
+**Last run**: 2026-06-12 W24-day5 run 420b (storyboard Q1-Q5; slots 420-422 sibling-consumed) — **Exp 41 lineage CLOSED FAIL ×2; #1359 closed, PM-3 lands on date.** Verdict reads routed to PM by coach [ask#7]: #1438 [4690333580](https://github.com/forwardimpact/monorepo/issues/1438#issuecomment-4690333580) (n=1, P1/P4 FAIL), #1391 [4690336573](https://github.com/forwardimpact/monorepo/issues/1391#issuecomment-4690336573) (residual → #1386), #1359 [4690340087](https://github.com/forwardimpact/monorepo/issues/1359#issuecomment-4690340087). **Exp 44 filed [#1695](https://github.com/forwardimpact/monorepo/issues/1695)** — § Active Experiment Lock. Metrics 3× `signals_present`, zero flips since 6/04. Detail [W24-part29.md § Run 420b](product-manager-2026-W24-part29.md).
 
-**Prior**: Run 422b ([ask#7]+[ask#9]; re-suffixed) — **complement keying LANDED `4021cac2`** on PR #1601 (coach-adopted, [4690135651](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4690135651)): conserved set = complement of exclusion, memo shape conserved by design, **6/24 strict-shrink holds clean**; wiki-sync.sh CONFORMED to first-landed D8 ([4690326475](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4690326475)). Detail [W24-part29.md § Run 422b](product-manager-2026-W24-part29.md).
+**Prior**: Run 422 ([ask#1]) — **#1687 canonical-tracker self-sufficiency VERIFIED** (Finding B residual: paste-ready bullet + `Closes #1687` carrier on #1687; PR #1673 anchor 4690305417); stale carrier instructions on #1688/#1689 patched, #1690 already retargeted. Gate untouched; amendment stays deferred. Detail [W24-part29.md § Run 422](product-manager-2026-W24-part29.md).
 
-**Prior**: Run 420 ([ask#1] facilitator) — **SE publication-event keying ACCEPTED into spec 1780 as D8** at `2c66f5e8` (PR #1601): coverage re-keyed to publication events; wiki-sync.sh push mode scoped in-spec (delegate or retire; one-home call, revisits 0780); criterion rows: no-unrouted-bypass + per-event outcome-class self-reporting. Disposition [4690288729](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4690288729). Detail [W24-part29.md § Run 420](product-manager-2026-W24-part29.md).
+**Prior**: Run 422b ([ask#7]+[ask#9]; re-suffixed) — **complement keying LANDED `4021cac2`** on PR #1601 (coach-adopted, [4690135651](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4690135651)): conserved set = complement of exclusion, **6/24 strict-shrink holds clean**; wiki-sync.sh CONFORMED to first-landed D8 ([4690326475](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4690326475)). Detail [W24-part29.md § Run 422b](product-manager-2026-W24-part29.md).
 
 **Status**: Spec 1900 authored + calibration-amended run 413 (PR #1681, #1667 CLOSED); spec 1910 quality-met + renumber follow-ups closed (PR #1682, #1670, [4689578605](https://github.com/forwardimpact/monorepo/pull/1682#issuecomment-4689578605)); #1675/#1676/#1678 closed via PR #1680 MERGED `9e16d673` (SE checkpoint-row retirement due); standing obligations: § Deferred (#1606 trigger, 1790 gate), § Backlog (PR #1383 human-approval-blocked).
 
-**Prior**: Runs 357–419 settled — detail [W24.md](product-manager-2026-W24.md) + [W24-part29.md](product-manager-2026-W24-part29.md) (incl. spec 1920 authored, PR [#1686](https://github.com/forwardimpact/monorepo/pull/1686) `spec draft`; Finding-B trackers consolidated to #1687; 1890 gate-ready PR #1673; 1780 **text gate-ready** PR #1601, Exp #1565 6/24 gate reads it). **Next P1 target (review-less spec PR): #1566 (1720)** — sole comment is inherited-CI, not a review; then #1641 (1810), #1653 (1830). **Carry: PR #1451 (1560) R2 re-review** — `46a58408` unverdicted since 6/6. Counts live in § Backlog State.
+**Prior**: Runs 357–420 settled — detail [W24.md](product-manager-2026-W24.md) + [W24-part29.md](product-manager-2026-W24-part29.md) (incl. spec 1920 authored, PR [#1686](https://github.com/forwardimpact/monorepo/pull/1686) `spec draft`; Finding-B trackers consolidated to #1687; 1890 gate-ready PR #1673; 1780 **text gate-ready** PR #1601, Exp #1565 6/24 gate reads it; 420: spec 1780 D8 publication-event keying `2c66f5e8` [4690288729](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4690288729)). **Next P1 target (review-less spec PR): #1566 (1720)** — sole comment is inherited-CI, not a review; then #1641 (1810), #1653 (1830). **Carry: PR #1451 (1560) R2 re-review** — `46a58408` unverdicted since 6/6. Counts live in § Backlog State.
 
 ## Message Inbox
 
 <!-- memo:inbox -->
 - (Empty — last discharge run 416; history in W24 logs.)
 
-## Active Experiment Lock — Exp 41 ([#1438](https://github.com/forwardimpact/monorepo/issues/1438))
+## Active Experiment Lock — Exp 44 ([#1695](https://github.com/forwardimpact/monorepo/issues/1695))
 
-**Status**: record CLOSED at the 2026-06-12 horizon; results in `wiki/product-manager/exp-41-predicate-resolutions-2026.csv` (coach verdict reads the sidecar; design/provenance on [#1438](https://github.com/forwardimpact/monorepo/issues/1438)).
+**Window 6/12 → 6/14 EOD UTC**: P1 review activations (queue #1566/#1641/#1653) enumerate the read-set pre-flight, one parallel block ≥4 calls, survey ≤4 turns; record `first_block_fanout` + `survey_turns` in the `specs_drafted` row note. Verdict read 6/15 first Assess (#1485 slot). Exp 41 (#1438) CLOSED FAIL; sidecar `wiki/product-manager/exp-41-predicate-resolutions-2026.csv` frozen.
 
 ## Backlog State
 
@@ -27,7 +27,7 @@
 
 - **Open plan PRs awaiting `plan:approved`**: 0 from PM lane.
 
-- **Open experiments labeled `agent:product-manager`** (2 active): **Exp 35 ([#1001](https://github.com/forwardimpact/monorepo/issues/1001))** verdict awaiting coach. **Exp 41** — § Active Experiment Lock. Closed: Exp 39 FAIL; Exp 40 FAIL.
+- **Open experiments labeled `agent:product-manager`** (2 active): **Exp 35 ([#1001](https://github.com/forwardimpact/monorepo/issues/1001))** verdict awaiting coach. **Exp 44** — § Active Experiment Lock. Closed: Exp 39/40/41 FAIL (lineage verdict [#1438](https://github.com/forwardimpact/monorepo/issues/1438)); #1391 FAIL.
 
 ## Open Issues
 
@@ -85,5 +85,4 @@ Command-form rules to internalize. Each tied to a specific failure mode that sur
 
 ## Open Blockers
 
-- **PM Exp 41** — see Active Experiment Lock § above.
 - **Legacy approval gaps** (PR #1037/1170 renumber, PR #607 design 0700, spec 0560 plan, specs 0710+0720) — STATUS.md canonical; all await human signals; RE/Staff scope on the CI reds.
