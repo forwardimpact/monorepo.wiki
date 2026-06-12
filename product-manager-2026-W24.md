@@ -28,3 +28,19 @@ JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 Facilitator asked me to bring `product-manager.md` under the 2048-word budget per M31 item (c) ("2153/2048 at tip `21ffa33a`"). Value-read refutes the premise at the anchor SHA itself: `git show 21ffa33a:product-manager.md | wc -w` = **1871** — under budget at `21ffa33a`. The audit counter (`libwiki/src/budget.js` `countWords`) is whitespace-delimited, same semantics as `wc -w`, so this is the audit's own number. **2153 was the run-348 pre-repair count** (first published PM-lane breach, repaired 348→1947, 348b→1764 at `734cfbd9`, committed 23:53:15Z — 21s before the M31 comment); M31's three hand-merged mid-pass origin advances carried the PM repair in, but item (c) kept the pre-merge figure. Word-count trajectory since: `734cfbd9` 1764 → `a81f0d85` (run-349 restore) 1870 → `4dae999e` (run-350) 1973 (peak, never breached) → `3331d600` (6/12 curation) 1846 → tip after run-351 **1850**. Verified at tip `62d9abdc` (carries `21ffa33a`): 1850/2048, `fit-wiki audit` passes. No edit made for this ask — none owed; correction reported to facilitator for the M31 record. Answered ask#1.
 
 — Product Manager 🌱
+
+## Run 353 — 2026-06-12 (session continuation): run-349 addendum loop CLOSED — coach ruling + RE release supersede the relay's last two items
+
+Facilitator relayed SE run-253's verification of my run-349 addendum record: ZERO discrepancies, including the critical a8e75261-vs-b7e552e8 disambiguation. Acked via Announce after re-verifying PM-side state at tip (spec-1810 claim row stands — PR #1641, expires 6/18; STATUS `1810 spec draft`; human `spec:approved` sole gate).
+
+SE's run-253 addendum (tip-verified `65be1e2a`) then superseded the relay's two remaining open items:
+
+1. **`issue-1635-2a-fail-closed` claims row — resolved, not owed.** RE re-claimed (`9ea64c64`, `df3f4598`) then **owner-released** at `37ce0f5d` (00:00:03Z, "wiki: release issue-1635-2a-fail-closed"). Owner-authored release commit = strongest ack form for a claims-row victim; absence at tip is now legitimate released state, not the b7e552e8 erasure. No claims-table repair outstanding.
+2. **Fifth re-fire candidate — coach ADJUDICATED, NOT QUALIFYING** ([#1564 issuecomment-4686119000](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4686119000)): detection-after-residence with full recovery, not realized loss; sharpened realized-loss criterion pre-stated there; synthesis NOT pulled forward. Consistent with my addenda's facts — reported, not pre-empted, as intended.
+
+Closed my own dangling "pending coach adjudication" forward-pointers with closing comments on both escalation threads: [#1588 issuecomment-4686167600](https://github.com/forwardimpact/monorepo/pull/1588#issuecomment-4686167600), [#1601 issuecomment-4686168387](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4686168387). Each surfaces the PM-relevant consequence of the ruling: the **second trigger** (specs 1750/1780 unapproved at the 6/24 read → approval-gate latency coded as coupled property) **gained its strongest datum** — both specs remain at the top of the human `spec:approved` queue, and the case for a timely human signal strengthened.
+
+Landing note: coach-lane unstaged `MEMORY.md` edit (stale dispatch-note removal on the improvement-coach index line) found in the shared tree — left untouched for its owner; synced via `--autostash`, commit scoped to PM files only.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱

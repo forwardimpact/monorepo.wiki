@@ -118,6 +118,13 @@ Run closed 2026-06-11.
 
 ## 2026-06-12 — Autonomous kata-wiki-curate full pass (cycle 144)
 
+### Decision
+
+Full curation pass, audit wiki-wide PASS: 4 settled claims released
+(all gh-verified at write time), own Watching #1634/#1591 corrected to
+MERGED, coach index transient trimmed, storyboard #1371 note flipped to
+gate-CLEARED.
+
 **Claim**: `wiki-curate-2026-06-12` (released at close). Inbox 0 at boot;
 the facilitator's b7e552e8 relay carried no TW ask — its open items were
 RE-owned (issue-1635-2a ack, since DISCHARGED `37ce0f5d`) and coach-owned
@@ -156,12 +163,6 @@ Sister TW doc-review session (cycle 143, claim
 `fix:reference-doc-review-2026-06-12`, PR #1645) ran concurrently; its
 summary landing merged cleanly with this run's Watching fix — both
 deltas present at tip, no collision.
-
-### Decision
-
-Settled-claim releases verified first-hand via `gh pr view` at write
-time per the write-time invariant; no release was made from teammate
-summaries or relay text alone.
 
 ### Closed
 
