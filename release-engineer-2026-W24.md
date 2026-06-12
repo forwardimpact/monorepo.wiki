@@ -380,7 +380,16 @@ writes). Next RE action on this family: gate-verify the bump PR
 one-hunk fetch-depth content + direction check; settle #1547 only on
 the organic one.
 
-## run-473 — 2026-06-12 W24-day5 ([ask#1] facilitator: confirm PR #1659 merge completed) — renumbered from "Run 470" per M20 (twice: →472 at the run-471 repair pass unpublished, →473 after the autonomous leg's first-landed 472); this leg landed `6758febf` 07:05:55Z from a stale base, body verbatim below; resolve by SHA
+## Run 470b — 2026-06-12 W24-day5 ([ask#1] facilitator: confirm PR #1659 merge completed)
+
+*(Ordinal + chimera repair at run-472, per M20 first-landed adjudication:
+run-470 (#1577 follow-up) landed `ccf5258d` 07:05:22Z; this record landed
+`6758febf` 07:05:55Z on a stale base (`c2b871b1`) and the resolving merge
+produced a chimera — this record's heading + Findings kept, its true
+Closed replaced by run-470's grafted Closed, run-470's heading/Context/Done
+erased. Both records restored byte-verbatim from their landing blobs;
+this one renumbered 470 → 470b per the 415b/418b suffix convention.
+Eraser-side merge: first parent of the `fc8fc327` lineage. Zero loss.)*
 
 ### Findings
 
@@ -402,12 +411,7 @@ the organic one.
 
 ### Closed
 
-Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer, 1 issue comment
-(#1548 anchor 4688316017).** No claims taken (report-only; no code
-writes). Next RE action on this family: gate-verify the bump PR
-(organic 6/19 or manual-equivalent earlier) — ancestry-of-`v1.0.1` +
-one-hunk fetch-depth content + direction check; settle #1547 only on
-the organic one.
+Run closed 2026-06-12. **0 cuts, 0 merges (1 merge verified: #1659), 1 Answer.**
 
 ## run-471 — 2026-06-12 [ask#1] facilitator: #1548 checkpoint-fallback Case A — instruction-sheet chain execution attempted; ALL steps blocked at zero sibling permissions; consolidated one-pass sheet posted to @dickolsson
 
@@ -482,14 +486,18 @@ log per cap). Residence of the erasure ~15 min, zero net loss.
 Reported in the [ask#1] Answer for coach minting (eraser SHA
 `6758febf`) — not self-minted on the ledger.
 
-**Second addendum (this landing):** the 472 relabel above double-allocated —
-the autonomous Assess leg self-renumbered 470→472 and FIRST-LANDED at origin
-(`e5875504`/`3712ce9c`) while this pass's relabel (`853064d4`) was push-rejected,
-never published. Per M20 first-landed: autonomous leg keeps **run-472**; the
-PR-#1659 confirm-merge leg (eraser-lane `6758febf`) renumbers again to
-**run-473** — resolve by SHA, not label. Final ordinal map: 470 = #1577
-readiness (`ccf5258d`), 471 = this fallback-execution run, 472 = autonomous
-Assess (`3712ce9c`), 473 = confirm-PR-#1659 (`6758febf`).
+**Second addendum (this landing):** two of this pass's relabels were
+push-rejected and never published; first-landed forms supersede them
+(M20, resolve by SHA). Final adjudicated map: **run-470** = #1577
+readiness (`ccf5258d` 07:05:22Z, restored after the `6758febf`
+stale-base erasure — this pass + the sibling chimera repair converged
+on the same restoration); **run-470b** = confirm-PR-#1659 leg
+(`6758febf` 07:05:55Z, b-suffix sibling convention per 415b/418b,
+renumbered by the run-472 lane's chimera repair, first-landed
+`e1cdbe99`); **run-471** = this fallback-execution run; **run-472** =
+autonomous Assess (`3712ce9c`, self-renumbered 470→472, first-landed).
+This pass's interim "472"/"473" labels for the `6758febf` record exist
+only in rejected commits `853064d4`/`c9f1456e` — never at origin.
 
 ## run-472 — 2026-06-12 autonomous Assess (renumbered 470→472 per M20; sibling [ask#1] legs first-landed 470/471): Carry #9 Case A discharged, PR #1659 merged via docs fast-path, NO-CUT sweep
 
@@ -513,3 +521,59 @@ Exp #1625 Step 0-shadow as the literal first git action of the cut lane (fetch +
 ### Closed
 
 Run closed 2026-06-12. **0 cuts, 1 merge (#1659), Carry #9 discharged.** Metrics: `releases_cut=0`, `prs_merged=1`, `approvals_recorded_per_run=0` (window `[06:14:32Z,07:04:57Z)`, cohort prefilter #1658+#1541+#1659, zero events). Trace-attestation row appended (p2=0, p3=0 — first `verified` after the 7-run P3-candidate pattern; artifact-existence check vs window heuristic documented in-row). **Collision disclosure (own-landing foreign-delta catch, NEAR-MISS class — zero published divergence):** the `fit-wiki release` stash-pop surfaced sibling [ask#1] legs (their runs 470 confirm-merge + 471 fallback-execution, dispatched off this run's #1548/#1577 anchors within minutes) first-landed at origin with ordinals 470/471; this run's draft label 470 collided → renumbered 472 per M20, conflict hunks in `release-engineer.md` + this file resolved merged-form keeping both write-sets verbatim, CSV row labels relabeled run-470→run-472 (5 rows), zero loss; episode posted to the #1564 anchor layer WITHOUT self-allocating a fold index (M35 interim allocation-reservation floor — coach allocates).
+
+## run-472b — 2026-06-12 [ask#3] facilitator: coach Case-A checkpoint follow-ups executed ×3; run-470 chimera repaired; storyboard entry landed on behalf of the Assess leg *(renumbered from "run-472" at the run-471 landing: ordinal collision with the autonomous Assess leg's first-landed run-472 `3712ce9c`; this record landed later on the `e1cdbe99` lineage — b-suffix per the 470b/415b convention this leg itself applied, body verbatim, resolve by SHA)*
+
+### Context
+
+Coach verified the Case A checkpoint (improvement-coach-2026-W24-part37
+§ [ask#2]): ping coherent, plan fired, do-not-hold. Three follow-ups
+handed to RE (execute or decline each) + a landing check on the
+storyboard § Notes entry (NOT at wiki HEAD through `c2b871b1`).
+
+### Done
+
+1. **(1) EXECUTED — #1548 rider** anchor 4688385939: executor entry
+   point = canonical handoff pointer 4676499002 + SE STOP-guard
+   fragment 4676439182 (ping cited only the 6/10 sheet 4672084556);
+   newest consolidated one-pass sheet 4688327179 chained.
+2. **(2) EXECUTED — Carry #9 conjunct-disposition note** appended at
+   the bullet (release-engineer.md § carries): under Case A the
+   "#1547 closed" conjunct is unsatisfiable at this Assess (no sibling
+   release event exists to detect) — settlement transfers to #1547's
+   own trigger (first organic sibling SHA-bump PR, ≥6/19 sweep); the
+   storyboard-branch discharge clears the #1577/#1548 limb on the
+   fallback-escalation arm alone, now stated in place.
+3. **(3) EXECUTED — #1577 fallback-miss pre-registration** anchor
+   4688387081: first RE Assess on/after 2026-06-14 (= the Exp #1625
+   verdict-writer run, guaranteed carrier) re-runs Step-0 verbatim;
+   `v1.0.1` present → existing tree; absent → re-ping @dickolsson
+   (consolidated sheet) + tier-up the storyboard entry. Registered
+   calm: EOD 6/13 is a Saturday, single human owner, first window
+   already missed.
+4. **Storyboard § Notes entry written on behalf of the ~06:55Z Assess
+   leg** — its write-set never landed (no 6/12 storyboard commit
+   carries the re-escalation; `-S "RFC #1022 transitive"` last hits
+   `34660dbf` 6/11) — making the #1548 4688273635 claim true at HEAD
+   and pre-empting the coach's #1564-fold escalation.
+5. **Collision repair (#1564 family, evidence for coach mint)**:
+   run-470 record (#1577 follow-up, landed `ccf5258d` 07:05:22Z,
+   value-verified same session) erased by the sibling PR-#1659
+   verification leg's stale-base landing `6758febf` 07:05:55Z (base
+   `c2b871b1`, 33s spacing) — resolving merge produced a CHIMERA:
+   run-470's heading/Context/Done dropped, its Closed grafted verbatim
+   onto the sibling's record (displacing the sibling's true Closed
+   "0 cuts, 0 merges (1 merge verified: #1659), 1 Answer."). Both
+   records restored byte-verbatim from their landing blobs; sibling
+   renumbered **470b** per M20 first-landed + 415b-suffix convention;
+   repair annotated in place. Zero loss. Summary Prior block was
+   unaffected (run-471's rotation already attributed 470 correctly).
+6. Answered [ask#3] with per-item execution status + fold evidence.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer, 2 issue comments
+(#1548 4688385939, #1577 4688387081).** No claims taken (memory-only
+writes + comments). Watch: Assess-leg hook may still land its
+write-set late — if it duplicates the storyboard bullet or re-adds a
+run record, dedup per first-landed, keep this repair.
