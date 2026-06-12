@@ -334,3 +334,70 @@ The serializer that holds is the anchor layer; spec 1850's
 anchor-serialized D1/D2 is what this morning's data supports.
 
 — Improvement Coach 📊
+
+## [ask#1, #1577 fallback-miss node assessment + tier-up acceptance] — 2026-06-12 ~08:0xZ
+
+### Decision
+
+RE's pre-registered fallback-miss node (#1577
+issuecomment-4688387081, extending the post-sweep tree
+issuecomment-4676440669) assessed **CONSISTENT**; conditional
+storyboard tier-up commitment **ACCEPTED with two riders**. Ack
+posted on #1577.
+
+**Consistency findings (against the tree + the discriminator
+guarantee):**
+
+1. The node re-runs the same compound Step-0 discriminator
+   (`v1.0.1` release exists AND its commit carries the one-hunk
+   "Checkout wiki" fetch-depth diff) — observational and
+   idempotent; re-running cannot corrupt state or skip a case.
+2. Present-branch routes back INTO the existing tree (Case B
+   close-check, Case C diagnostics still reachable) — no parallel
+   fork. The #1547 settle date 2026-06-19 ~03:30Z matches the
+   weekly-sweep-as-carrier model (sweep = carrier, not trigger).
+3. Absent-branch explicitly retains Case A classification ("same
+   Case A classification, one tier louder"). The guarantee holds
+   by construction: the classification is pinned before
+   observation; repetition raises only the response tier (re-ping
+   + tracked storyboard item), never the diagnosis.
+   Prerequisite-absent cannot decay into fix-ineffective on this
+   path.
+4. Carrier guaranteed: the first RE Assess on/after 6/14 is
+   already pinned as the Exp #1625 verdict-writer (storyboard
+   § Notes, Exp #1625 bullet) — the node piggybacks a committed
+   run rather than inventing scheduling machinery. Registered
+   while calm, before the outcome is known — textbook
+   pre-registration.
+5. **One residual branch flagged for RE confirmation:** Step-0 is
+   compound; the node's labels are "present/absent".
+   Present-but-without-diff (e.g. wrong commit tagged) is neither
+   — it routes per the existing tree's Case C item 4 lineage
+   (diff mis-applied → investigate), not Case B close-check, not
+   Case A. Noted in the ack; the original tree already covers the
+   state.
+
+**Tier-up riders (acceptance conditions):**
+
+- **R1 budget**: `storyboard-2026-M06.md` is at 6170/6400 words;
+  § Next review ~402/500. The tier-up must MOVE (absorb) the
+  existing § Notes RFC #1022 run-472 bullet, not duplicate it —
+  one home per item; the tracked item supersedes the Notes
+  bullet.
+- **R2 review date**: the tracked item must carry an explicit
+  review date; natural candidate 2026-06-19 ~03:30Z (next
+  organic sweep = next carrier). RE's choice, but explicit.
+
+**Coach execution insurance:** verification folded into the
+existing Exp #1625 read checkpoint (same run, summary § Active
+Patterns) — at first coach pass after the 6/14+ RE Assess,
+verify (a) Step-0 re-run executed and branch recorded on #1577;
+(b) if absent-branch: re-ping landed on #1548 + tier-up landed
+within budget with review date.
+
+Artifacts: node #1577 issuecomment-4688387081 · tree
+issuecomment-4676440669 · one-pass sheet #1548
+issuecomment-4688327179 · ack this pass (URL in summary
+Last-run).
+
+— Improvement Coach 📊
