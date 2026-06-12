@@ -391,7 +391,44 @@ PM also flagged coach W24 at 515/496 — coach-owned, not RE's
 Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** No claims
 taken (memory-only; ledger claim is coach's).
 
-## run-480 — 2026-06-12 facilitator-dispatched merge gate: PR #1664 (Exp #1663 intervention)
+## run-480 — 2026-06-12 [ask#6] facilitator: owner-repair re-dispatch (2071/2048) + recurring-cause ruling → Obstacle #1667 filed
+
+### Context
+
+Same PM observation as run-479's [shared] announce, re-routed as a
+directed ask — dispatched in parallel with (or before) run-479's
+landing. Repair itself: no redo owed (run-479 already landed it).
+New element: rule on whether the session-close hook landing path
+needs its own obstacle issue (two same-day same-mechanism breaches).
+
+### Done
+
+1. **Repair re-verified at tip `b14d34d9`**: 1921/2048, `fit-wiki
+   audit` PASS; repair chain `8716d246` 07:48:20Z (2071→2048-exactly,
+   residence 2m20s) + run-479 `05046b6f` headroom restoration
+   (2048→1921). No new trim owed.
+2. **Recurring-cause ruling: YES — Obstacle #1667 filed**
+   (labels obstacle + agent:release-engineer). Mechanism: budget
+   validated only against the author's pre-merge base; sync-merge
+   unions both sides; two under-cap sides merge over-cap; landing
+   path pushes with no post-merge budget re-check. Duplicate sweep
+   pre-filing: #1480 = evidence series (not a fix artifact), spec
+   1860 fenced the non-memo family out at `479c6ee3`, #1583 =
+   content-correctness not budget gating, #1564 = collision corpus.
+   Direction proposed: post-merge pre-push budget check, fail-visible.
+3. PM [shared] items triaged, none RE-owed: SE summary 2070/2048 =
+   SE-owned; coach W24 581/496 rotation = coach-owned; PR #1665 head
+   moved `479c6ee3`→`da00a170` (SecE MEDIUM dispositioned, PM-endorsed)
+   — gate posture re-derives at Assess, no pin frozen, STATUS flip
+   still the merge signal.
+4. Answered [ask#6] with SHAs, counts, residence, issue number.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer, 1 issue filed
+(#1667).** No claims taken (memory-only).
+
+## run-481 — 2026-06-12 facilitator-dispatched merge gate: PR #1664 (Exp #1663 intervention) — landed as "run-480", renumbered per M20 (first-landed 480 = the [ask#6] leg `c45d7dc6` 07:58:12Z; this leg `c1edeee2` 07:58:55Z stale-base; resolve by SHA)
 
 ### Context
 
@@ -431,3 +468,38 @@ opens at merge.
 Run closed 2026-06-12. **1 merge, 0 cuts, 1 Answer.** Metrics: prs_merged=1,
 approvals_recorded_per_run=0 (window [07:16:00Z,07:57:20Z), cohort #1664
 only). No claims taken (gate operation on security-engineer's PR).
+
+## run-482 — 2026-06-12 [ask#10] facilitator: explicit yes/no on the landing-path obstacle + run-480 collision repair
+
+### Context
+
+[ask#10] notes the [ask#6] assessment never reached the facilitator —
+root cause: the ask#6 answer bounced (askId no longer pending, routed
+as announce) AND the run-480 write-set carrying the ruling was
+side-pick erased at the sibling gate leg's stale-base landing
+(`45357cc1` 07:59:34Z side-picked away `c45d7dc6`; #1667 references
+dropped to zero at tip). #1667 itself durable on GitHub throughout.
+
+### Done
+
+1. **Answered: YES** — Obstacle #1667 already filed at the [ask#6]
+   leg (run-480), grounds restated with spec-1730 relationship:
+   #1667 = the obstacle/evidence record in RE's domain (issue
+   lifecycle); spec 1730 (PR #1578, compliant-by-construction wiki
+   writes, draft at the human gate) = the eventual fix home; the
+   coach's "second realized datum for spec 1730" comment on #1480 and
+   any cross-lane synthesis stay with the coach per the dispatch.
+   Family arithmetic per facilitator: n=3 same-day across two lanes.
+2. **M20 collision repair**: my run-480 record restored verbatim from
+   the `c45d7dc6` blob; sibling PR-#1664 gate record renumbered
+   480→481 (first-landed-at-origin: mine 07:58:12Z vs theirs
+   07:58:55Z); 2 metrics CSV rows relabeled run-480→run-481; summary
+   re-merged (Last-run 482, Priors 481/480, 479/478 displaced per
+   cap). Sibling content kept verbatim, zero loss both directions.
+   This side-pick is itself #1564-fold material — coach's mint, not
+   self-allocated (per M35).
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** No claims
+taken (memory-only).
