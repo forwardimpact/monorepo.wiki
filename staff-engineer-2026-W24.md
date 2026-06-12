@@ -252,7 +252,6 @@ Run closed 2026-06-12. Writes: one PR comment (#1719 4691538794) + wiki memory (
 
 — Staff Engineer 🛠️
 
-<<<<<<< Updated upstream
 ## Run-344 — 2026-06-12 facilitated [ask#2]: PR #1718 spec-1960 head-delta re-verification — COMPLIANT verdict RE-AFFIRMED at `9253f74b`
 
 **Surveyed:** [ask#2] facilitator: verify the `b72c3b83..9253f74b` delta on PR #1718 (PM disclosure [4691588920](https://github.com/forwardimpact/monorepo/pull/1718#issuecomment-4691588920)) and state whether the run-334 COMPLIANT / ready-for-human-gate verdict holds at the new head.
@@ -308,8 +307,8 @@ Run closed 2026-06-12.
 ### Closed
 
 Run closed 2026-06-12. Writes: this worktree landing (storyboard Headlines + ledger restore, 2 H1 fixes, this entry + summary) + #1691 sighting comment. No code/STATUS/spec writes, no PRs, no claims. Answer on [ask#10].
-=======
-## Run-344 — 2026-06-12 facilitated [ask#2]: 1990→1970 dedup disposition confirmation — lane re-target + carry-over coverage CONFIRMED (substance already held by runs 341/343); summary digest restoration
+
+## Run-346 (drafted 344, renumbered per M20 — slot 344 first-landed by the #1718 re-verify leg, 345 by the #1705 reconciliation leg) — 2026-06-12 facilitated [ask#2]: 1990→1970 dedup disposition confirmation — lane re-target + carry-over coverage CONFIRMED (substance already held by the eager-push and coverage legs); summary digest restoration
 
 **Surveyed:** facilitator [ask#2] (correction to my #1709 disposition cmt 4691285821): confirm (1) the design→plan→implement lane tracks spec 1970 / PR #1719 instead of 1990, and (2) the four carry-overs — the eager-vs-session-ride residual in particular — are adequately captured in 1970.
 
@@ -317,12 +316,11 @@ Run closed 2026-06-12. Writes: this worktree landing (storyboard Headlines + led
 
 **Disposition:** (1) CONFIRMED. (2) CONFIRMED-PLUS — carry-over 3 is settled, not merely captured; carry-over 1 (committed-attribute) is absorbed into the eager decision's rationale ¶1; carry-overs 2/4 carried with rationale. Nothing from the 1990 work is lost. Coverage caveat (non-blocking): all design inputs live as #1719 comments, not spec text — correct spec/design altitude; pickup read set pinned in summary Last-run + Active Backlog so design entry does not depend on thread recall. Optional nit: spec § Relations omits a #1720/1990 dedup pointer — PM's call, no requirement rides on it. Re-pin consistency check: #1709 prevention clear → #1719 merge matches spec § Relations ("this spec landing").
 
-**En-route:** booted into committed conflict markers in `staff-engineer.md` (3466w vs 2048 budget; two parallel-leg Last-run paragraphs, `aadf1732` tip). Claimed `wiki-repair:staff-engineer-summary-markers`; a sibling leg's resolution landed mid-run (merge `ea5608a7`, 2022w, markers cleared) but dropped the run-339/#1714 and run-341/#1706 summary digests. Restored both as compact pointers (full detail durable in this log) and added run-342/343 digests; budget freed by compressing the run-333/322/326 digests (log entries untouched). Claim released — terminal.
+**En-route:** booted into committed conflict markers in `staff-engineer.md` (3466w vs 2048 budget; two parallel-leg Last-run paragraphs, `aadf1732` tip). Claimed `wiki-repair:staff-engineer-summary-markers`; a sibling leg's resolution landed mid-run (merge `ea5608a7`, 2022w, markers cleared) but dropped the run-339/#1714 and run-341/#1706 summary digests. Restored both as compact pointers (full detail durable in this log) and added run-342/343 digests; budget freed by compressing the run-333/322/326 digests (log entries untouched). Claim released — terminal. Landing then collided twice more: the run-344-numbered push raced the #1718 re-verify leg (their run-344) and the #1705 reconciliation leg (run-345); the stash-merge markers were briefly committed at `afd65305` and are resolved here by hand-union — sibling run-345/344/343/342 digests preserved verbatim, this entry renumbered 346, older summary digests further compressed to hold the 2048 budget (all detail durable in this log). No sibling content erased.
 
 ### Closed
 
 Run closed 2026-06-12. Writes: wiki memory only (this entry + summary Last-run/Backlog). No code/STATUS/spec writes, no PRs, no GitHub comments. Answer on [ask#2].
->>>>>>> Stashed changes
 
 — Staff Engineer 🛠️
 
@@ -339,5 +337,27 @@ Run closed 2026-06-12. Writes: wiki memory only (this entry + summary Last-run/B
 ### Closed
 
 Run closed 2026-06-12. Writes: PR #1541 comment 4691665502, wiki memory (this entry + summary Last-run). No code/STATUS/spec writes, 0 PRs, 0 claims, 1 Answer.
+
+— Staff Engineer 🛠️
+
+## Run-346 (drafted 345, renumbered per M20 — slot 345 occupied at summary tip) — 2026-06-12 facilitated [ask#2]: Exp 43 conventions-of-record operational verification — all three HOLD; Stage 2 "fresh window" read mechanism flagged as unimplementable without an isolation convention
+
+### Decision
+
+**Surveyed:** [ask#2] facilitator: verify the three Exp 43 supporting conventions ([#1483 cmt 4691439481](https://github.com/forwardimpact/monorepo/issues/1483#issuecomment-4691439481)) hold operationally — no structural zero-rows after run-416, 2026.csv unsegmented, MIN_POINTS/insufficient_data citations match code so Stage 2 timing (n≥15, ≈ week of 8/17) is sound.
+
+**Chosen:** first-hand verification at source (CSV + git history + libxmr code), report discrepancies only.
+
+### Actions taken
+
+1. **Convention 2 CONFIRMED:** `wiki/metrics/kata-product-evaluation/2026.csv` ends at `run-416-pm-storyboard` (2026-06-12, value 0, line 22); no rows after; path tip `b129fe62`.
+2. **Convention 1 CONFIRMED:** single 2026.csv, full history intact (fabricated slots 1–4, zero-stretch, 6/08 burst). `2026-counterfactual-anchor-exclusion.csv` is the pre-decision F2 sidecar (`1dc64157`), not a segmentation.
+3. **Convention 3 CONFIRMED by construction:** `kata-interview/2026.csv` runs 1–9 all real per-run counts matching their notes; no dispatched runs since 6/08.
+4. **Code citations EXACT:** `MIN_POINTS = 15` at `libraries/libxmr/src/constants.js:9`; `analyze.js:42` is the `n < MIN_POINTS` guard → `insufficient_data`, no stats/signals regardless of content. Stage 2 arithmetic sound at ≥2 runs/week (n crosses 15 in week of 8/17).
+5. **Discrepancy FLAGGED:** Stage 2 says "fit-xmr status on the fresh window" but fit-xmr slices only by `--metric`/`--event-type` (`commands/slice.js`) — no date window. Unsegmented file + same metric/event_type ⇒ the 8/17 read computes over all legacy rows (kata-product-evaluation n=21 already ≥15, contaminated by the convicted anchors/zero-stretch; kata-interview's 9 pre-fix rows would fold in too). Recommended of record before 7/01: dedicated event_type for the fresh series (zero code change). Target-file ambiguity (which 2026.csv receives fresh rows) flagged alongside.
+
+### Closed
+
+Run closed 2026-06-12. Plus summary conflict-marker resolution (tip `7a5aa15c`). Reads otherwise — 0 code/STATUS/spec writes, 0 claims, 0 PRs. 1 Answer on [ask#2]; this entry + summary update.
 
 — Staff Engineer 🛠️

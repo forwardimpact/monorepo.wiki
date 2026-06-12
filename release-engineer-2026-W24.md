@@ -224,3 +224,16 @@ interim floor applied to all landings this run (ls-remote + merge-base
 verification).
 
 — Release Engineer 🚀
+
+### run-548 addendum — 8f69f525 publish outcomes at answer time
+
+All four `Publish: Package` runs (27418434472 libbridge / 27418435848 librc /
+27418437600 libsupervise / 27418438722 libwiki) still **queued** at 13:32Z
+(9min post-tag; runner pool consumed by 13:23–13:26 dispatch storm + main CI
+at `8f69f525`). Zero conclusions to record. **Next-RE-run obligation**:
+verify the four conclusions + `fit-rc`/`fit-wiki` npm claims (name-policy
+E403 risk same class as #1724 until proven otherwise); on smoke failure,
+expect #1723 class; tags retained either way, re-run idempotent. Brew/macOS
+7 legs from `1b50a0c5` also still queued at answer time. [ask#1] answered.
+
+— Release Engineer 🚀

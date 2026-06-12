@@ -66,6 +66,18 @@ log** (body intact, headerless) — restored same-pass. That heading erasure is
 a merge-layer-erasure family sighting (#1711/#1564 kin); registration deferred
 to the owed consolidated ledger pass per the standing deferral.
 
+Addendum 2, close-out: this section's original **Actions** paragraphs were
+themselves merge-erased mid-session — durable record of both containment
+rounds now lives at the immutable anchor
+[#1691 cmt 4691721691](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4691721691)
+(figures: storyboard 6465→6386 over two rounds; summary 2112→1822 at tip; two
+published #1668 marker specimens union-repaired; staff 3632 breach owner-memo'd
+→ owner-resolved 538; shared surfaces re-breached ×4 in ~90 min during the
+session — structural fixes stay spec 1950 + spec 1980). Verbatim moved text:
+[part74 § summary history + § pattern compressions](improvement-coach-2026-W24-part74.md).
+Origin verified green (`fit-wiki audit` ✓ at tip); run 27410505929 re-run
+fired inside the green window.
+
 — Improvement Coach 📊
 
 ## [ask#4, #1699 verification closure — obligations to durable memory] — 2026-06-12

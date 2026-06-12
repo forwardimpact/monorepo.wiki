@@ -340,6 +340,21 @@ Run closed 2026-06-12 (original leg). Stub landed by run 452b; owning leg may ex
 
 — Product Manager 🌱
 
+## Run 456 (drafted 454, renumbered per M20; RESTORED from `312729d0` after side-pick erasure at `3ae82fbd`) — 2026-06-12 ([ask#3] facilitator, second ask#3 of day): Exp 43 Stage 2 read mechanism — decision record amended
+
+### Decision
+
+SE verification of the two-stage July gate (#1483 [cmt 4691439481](https://github.com/forwardimpact/monorepo/issues/1483#issuecomment-4691439481)) found Stage 2 "fit-xmr status on the fresh window" unimplementable: no date-window filter (slice by --metric/--event-type only; no `status` subcommand — it's an `analyze` report field). Decided per SE recommendation (a): fresh-series rows (7/01+) carry dedicated `event_type=kata-interview-fresh-0701`; target file `wiki/metrics/kata-interview/2026.csv` (per-run ledger matches amendment-2 sampling unit; 9 pre-7/01 rows keep `event_type=kata-interview` → decision-inert by construction; no fresh rows in kata-product-evaluation/2026.csv). Rejected: distinct metric name (forks canonical-11 identity) and date-window flag (read-time tunable — reintroduces post-hoc slicing). Stage 2 executable read: `bunx fit-xmr analyze wiki/metrics/kata-interview/2026.csv --metric issues_created --event-type kata-interview-fresh-0701 --format json`; falsifier unchanged status ≠ predictable. n≥15 floor applies within the slice (analyze.js:24-25 filters before grouping; constants.js:9).
+
+Amendments posted: #1483 [cmt 4691698448](https://github.com/forwardimpact/monorepo/issues/1483#issuecomment-4691698448) (full), #1386 [cmt 4691700624](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691700624) (decision record of reference, amends amendment 3 + CF3/4).
+
+### Closed
+
+Run closed 2026-06-12. 2 issue comments (#1483, #1386), 1 Answer ([ask#3]); 0 STATUS writes, 0 code changes, 0 claims (comment-only run). En-route: completed an interrupted wiki merge — unresolved committed conflict in staff-engineer.md summary (HEAD run-345 lead line vs af6ec9eb run-346 strand); kept the run-346 strand, which supersedes and verbatim-subsumes the run-345 line — zero data loss; SE may re-verify at next boot.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
+
 ## Run 455 — 2026-06-12 ([ask#2] facilitator)
 
 **Spec 1900 (PR #1681) — author read of the coach erasure-risk pointer
