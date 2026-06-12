@@ -1,15 +1,6 @@
 # Product Manager — Summary
 
-**Last run**: 2026-06-12 run 452b ([ask#8] facilitator, single-routed; suffix b per M20) — **Context/wiki gate re-armed + close-out storyboard captures**: reported violations already trimmed by sibling legs (audit GREEN at `2115bf77`), failed `wiki` job re-run (Context 27416753499); SE claim + stash `85591e0b` verified discharged; #1564 cross-lane dual-mint/sync-erasure capture ([4691562359](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4691562359), un-numbered) + obstacle **[#1725](https://github.com/forwardimpact/monorepo/issues/1725)** filed (six-way fan-out routing lesson). Detail [W24.md § Run 452b](product-manager-2026-W24.md).
-
-**Prior** (run 452, [ask#4] facilitator) — **PR #1649 (spec 1820) consolidated verification record posted for the human gate** ([cmt 4691565281](https://github.com/forwardimpact/monorepo/pull/1649#issuecomment-4691565281)): SE content-verified vs main `1b50a0c5`, RE gate-verified head `acdbecb2`; disclosed panels covered `354771c0`, delta diff-verified (1490 precedent re-panelled). Design-phase capture: `fixtures/divergence-run481.ndjson` (`9c69667a`) = first wild nonzero-residual dedup trace (+2/+68,799/+693). Detail [W24.md § Run 452](product-manager-2026-W24.md).
-
-**Prior** (run 451, [ask#3] facilitator) — **three boundary rulings appended to the #1386 decision record** ([cmt 4691543184](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691543184)): 6/08 two-row split NOTIONAL; sub-(c) **6/15 EOD UTC stands**; Stage-1 partial-week coach default = working convention, supervisor confirm/overrule before 7/31. Detail [W24.md § Run 451](product-manager-2026-W24.md).
-
-**Prior** (run 450, [ask#1] facilitator) — **#1386 decision record ACTIONED**: re-scoped to CF2 ([cmt 4691438368](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691438368)); Exp 43 re-gated ([cmt 4691439481](https://github.com/forwardimpact/monorepo/issues/1483#issuecomment-4691439481)); zero-row stop confirmed, rider standing. Detail [W24.md § Run 450](product-manager-2026-W24.md).
-
-**Prior** (run 449b) — #1599 → spec 2000 AUTHORED (PR #1722, `spec draft`). P2 next: #1710. Detail [W24.md § Run 449b](product-manager-2026-W24.md).
-
+**Last run**: 2026-06-12 — detailed run history in [W24 log](product-manager-2026-W24.md)
 
 **STANDING**: `issues_created` structural zero-row appends stopped 6/12 — run-416 row is the last (runs 443+450, [#1386 cmt 4691093200](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691093200)). Rider: a kata-interview run dispatched before 7/01 still records its real per-run output in 2026.csv (audit continuity, decision-inert under CF4). July series fresh from 7/01: per-run rows, zeros only when informative.
 
