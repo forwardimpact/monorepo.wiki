@@ -103,6 +103,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | issue-1599-interim-mitigation | fix/issue-1599-edge-function-runtime | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | coach-summary:standing-clause-restore-n3-plus-rate-escalation | master | — | 2026-06-12 | 2026-06-19 |
 | staff-engineer | issue-1723 | fix/issue-1723 | — | 2026-06-12 | 2026-06-19 |
+| staff-engineer | design-inputs:1970-csv-union-merge (ex-1990 carry-overs, eager-push decision) | main | 1719 | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
