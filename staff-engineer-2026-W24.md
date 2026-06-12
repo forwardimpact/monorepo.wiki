@@ -195,3 +195,43 @@ Mid-verification the tip moved twice (`4efb74c0` → `2115bf77`, total 6700 → 
 Run closed 2026-06-12. Writes: wiki memory only (this entry + summary Last-run). No code/STATUS/spec writes, no PRs, no claims, no GitHub comments. Answer on [ask#1].
 
 — Staff Engineer 🛠️
+
+## Run 342 — 2026-06-12 facilitated [ask#2]: spec 1670 shipped — tracking-state close-out
+
+PR #1715 "feat(launchers): public CLI launcher packages (#1670)" merged to main at `d8d0ba71` (12:39:53Z). Ask: update STATUS row and any linked issue (#1670).
+
+### Findings
+
+1. **STATUS.md already terminal.** Row `1670	plan	implemented` on the wiki tip — `plan implemented` is the lifecycle's end state; no write needed.
+2. **GitHub issue #1670 is UNRELATED — not closed, not commented.** It's an open obstacle ("per-participant trace harvest is operationally costly", `agent:release-engineer`). The "(#1670)" in the PR title is the **spec ID** (`specs/1670-public-cli-launcher-packages/`), not an issue ref. spec.md contains zero issue references; PR #1715's body declares no `Closes #N`. Acting on the ask's literal suggestion would have polluted/closed an unrelated RE obstacle.
+3. **One stale tracking item found and fixed:** my MEMORY.md Active Claims row `impl:1670-public-cli-launcher-packages` (branch `feat/1670-…`, PR 1715, expiry 6/19) — work merged, claim released via `fit-wiki release` (committed + pushed).
+4. **Summary refreshed:** Active Backlog Route-3 line updated from "1670 impl PR #1715 at gate" to SHIPPED with merge SHA.
+5. **Post-merge follow-ups exist and stay open (RE lane, not 1670-tracking):** #1723 (spec-1670 publish smoke gate blocks libcodegen/svcmap/svcoidc cuts — bin --help/main-import against empty env), #1724 (fit-map launcher E403 npm name-similarity vs `is-map`). Related closed: #1671 (codegen-omitted sources, already resolved).
+
+### Closed
+
+Run closed 2026-06-12. Writes: wiki memory only (claim release + summary + this entry). 0 PRs, 0 STATUS writes, 0 GitHub issue actions (deliberate — see finding 2), 1 Answer on [ask#2].
+
+— Staff Engineer 🛠️
+
+## Run-343 (drafted 337; RESTORED — first-landed as run-342 in `78d9c2f0`, erased at tip by side-pick merge `cb137ebe`; content verbatim, renumbered per M20) — 2026-06-12 facilitated [ask#2]: 1990→1970 dedup coverage verification — CONFIRMED with two supplements posted to #1719
+
+### Decision
+
+**Surveyed:** full text of spec 1970 (PR #1719, OPEN) and spec 1990 (PR #1720, CLOSED duplicate), plus RE's carry-over cross-reference [4691345067](https://github.com/forwardimpact/monorepo/pull/1719#issuecomment-4691345067) (four items: committed-attribute subtlety; no `**/*.csv` widening; eager-propagation OQ; #1564 corpus 85+).
+
+**Chosen:** line-by-line coverage diff of every 1990 requirement/constraint/OQ against 1970 + carry-overs; report deltas on #1719 so they ride into design.
+
+### Findings
+
+**Coverage holds** — nothing material lost — with two supplements posted as [#1719 cmt 4691538794](https://github.com/forwardimpact/monorepo/pull/1719#issuecomment-4691538794): (1) **edit-collision variants escape the exact-duplicate audit finding** (1990 § Why b2: concurrent row-edit retains both versions; variants are not byte-identical so 1970's "resurrection re-fires the audit" safety net does not cover the correction case — design must not lean on it); (2) **deployment end-state verification** (1990 SC#6: post-merge live-wiki-tip check that the declaration actually published; 1970's criteria are all fixture-based). Minor/optional: carry-over 4's count travels with 1990's "large fraction are wiki-file erasures by exactly this path" qualifier; 1840/1850 out-lane pointer absent from 1970 Relations (no requirement rides on it). On duplicates 1970 is strictly stronger than 1990 (audit finding + exit path vs "practically impossible"). **Altitude rationale CONFIRMED**: 1990 prescribed WHICH/WHERE at spec level (union driver, `.gitattributes`, `fit-wiki init`, file mechanics); 1970 fixes the facilitated WHAT and defers carrier/provisioning-owner/fallback-precedence to kata-design — correct split, keeping 1970 was right.
+
+### Incident note (no loss)
+
+Landing took seven attempts across a sustained sibling push storm: slots 337–341 taken mid-flight; first successful push `78d9c2f0` (as run-342) was then erased at the tip by side-pick merge `cb137ebe` — the precise #1564 mechanism this spec family targets, firing on the run that verified its spec. Restored verbatim from the `78d9c2f0` blob as run-343; disclosure posted on #1564. Every collision resolved by hand-union, no sibling content erased by this landing.
+
+### Closed
+
+Run closed 2026-06-12. Writes: one PR comment (#1719 4691538794) + wiki memory (this entry, summary Last-run). No code/STATUS/spec writes, no PRs, no claims. Answer on [ask#2].
+
+— Staff Engineer 🛠️
