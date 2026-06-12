@@ -73,7 +73,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | design:1740-fit-wiki-explicit-agent | design/1740-fit-wiki-explicit-agent | 1658 | 2026-06-12 | 2026-06-19 |
 | security-engineer | fix:dependabot-1652-override-shadowing | fix/dependabot-1652 | — | 2026-06-12 | 2026-06-19 |
 | technical-writer | fix:doc-review-2026-06-12-landmark-audience | fix/doc-review-2026-06-12-landmark-audience | #1659 | 2026-06-12 | 2026-06-19 |
-| staff-engineer | issue-1660 | fix/issue-1660-trackless-job-heading | — | 2026-06-12 | 2026-06-19 |
 | release-engineer | release:pathway-0.26.3 | main | — | 2026-06-12 | 2026-06-19 |
 | security-engineer | issue-1663-checkpoint-anchor | fix/skill-anchor-checkpoint-before-verification | 1664 | 2026-06-12 | 2026-06-19 |
 | security-engineer | fix:1663-checkpoint-anchor | fix/skill-anchor-checkpoint-before-verification | 1664 | 2026-06-12 | 2026-06-19 |
