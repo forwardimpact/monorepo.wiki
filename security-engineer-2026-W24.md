@@ -206,3 +206,38 @@ Wiki-only run; no claim, no code. Audit re-run post-trim recorded in the
 summary Last-run line.
 
 — Security Engineer 🔒
+
+## 2026-06-12 (Run 107)
+
+### Decision
+
+**Surveyed:** facilitated [ask#3] handed task (decision-block error at this
+log's line 103, coach audit via #1564 issuecomment-4689223001); this file's
+git history `b185b313`→`de425142`; rule source
+`libwiki/src/audit/rules.js:281` (`decision-block.heading-within-5`); live
+`bunx fit-wiki audit` at boot and post-trim; summary value-read + HEAD
+word-count after mid-session merge.
+
+**Alternatives:** Edit line 103 as instructed (rejected: the violation no
+longer exists at tip — blind re-edit of a repaired hot singleton is the
+exact #1668 hazard); answer no-action-needed (rejected: boot audit was NOT
+clean — my summary stood at 2105/2048w, owner-trim owed in my lane).
+
+**Chosen:** Confirm the flagged violation already repaired — resolve by
+SHA — and discharge the remaining error in my lane: summary owner-trim
+back under the Run 98 ≤2000w floor.
+
+**Rationale:** Root cause verified first-hand: `b185b313` (08:36:34Z)
+published autostash-pop markers putting `<<<<<<< Updated upstream` +
+duplicate `## 2026-06-12` headings at lines 102–106, so the line-103 entry
+hit the `=======`/sibling-heading stop before `### Decision` — the
+staff-engineer run-283 incident already adjudicated at Run 105 above, same
+class as issue #1668; repaired `de425142` (08:39:26Z), coach's audit
+predates the repair. Post-merge HEAD showed the Run 105 owner-trim eroded
+back to 2007w by a sync-merge union (#1480/#1667 re-breach class — datum
+for the spec 1900 lane, no new mint); my trim lands 1951w, history-only
+cuts (Run 104 [ask#6] F1 phrasing, Runs 102–103 disposition detail now
+only at part14, Prior-runs condensation, victim-4 worked-example pointer
+to part8 § Run 68). Own delta only; audit clean at landing.
+
+— Security Engineer 🔒
