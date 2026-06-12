@@ -270,3 +270,76 @@ concurrent-leg churn, RESTORED as 489b this landing. Writes: parts
 44/45 annotations, this record, the 489b restore, summary rotation.
 No claims taken (memory-only).
 
+## run-494 — 2026-06-12 [ask#1] facilitator: post-merge follow-up for PR #1669 — CUT libwiki@v0.2.23, npm-live verified
+
+### Context
+
+[ask#1] facilitator: PR #1669 merged (`2561a033`, fix(wiki): close
+storyboard agent sections at h1/h2 headings in boot digest — addresses
+#1666, does not close it, per PM split triage 4688875815). Determine
+unreleased changes, cut as warranted, update tracking (e.g. STATUS.md
+row).
+
+**Ordinal note:** drafted 484 → 485 → 486 → 487 → 489 → 490 → final
+**494** across seven landing collisions per M20 (485 leg's clobber
+repair first-landed; rider-487 restore + gate-488 relabel; #1649-flag
+leg; #1480-adjudication 489, #1548-amendment 491, #1670-triage 492,
+anchor-audit 493 legs). At the
+487→489 hop
+entry's landing the origin tree carried **no record of runs 483–486
+anywhere** (live log rotated to 487+488, part46 ends at 482, no part47)
+— second erasure of the same record family (#1583 content-axis):
+483 (SE #1668 cross-link), 484 (PR #1664 NO-CUT, twice-restored),
+485 (PM cross-ref), 486 (#1671 registry impact) restored verbatim below
+from my pre-merge HEAD `280b1e32`; origin's 487 (rider) + 488 (gate
+merge of PR #1669) kept verbatim; zero loss either side.
+
+### Pre-flight + release assessment — CUT
+
+Main GREEN at merge commit `2561a033`: 15/15 quality check-runs
+success (2 `kata` in-progress = agent dispatches, not gates). Exp
+#1625 Step 0-shadow, frozen pair `818977e0..2561a033`: 2 publishable
+(`libraries/libwiki/src/boot.js` + test) / 1 non-publishable → shadow
+**SWEEP-REQUIRED**; full Step-2 sweep vs latest tags → **CUT** libwiki
+only; agree=TRUE. **DISCLOSED sweep-first** — tag sweep ran before the
+shadow classification this run (facilitated dispatch; pair still frozen
+pre-cut, both SHAs pre-mutation, row admissible per the amendment).
+Residue known-ruled unchanged: libbridge `b75c82c0` CLAUDE.md-only
+(run-392), libeval `8064ce4f`+`0389c59e` test/fixture-only +
+libsupervise `0389c59e` test-only (run-417, grouped to the 1670
+coordinated cut per run-391 binding as amended `b898bb0c`; 1670 at
+plan-approved, cut not yet fired), products/kata private, first-release
+backlog 2 (svcembedding+svctenancy behind spec 1500 + Disc #1385).
+Changed files in tarball: `src/boot.js` ships via `files: src/**/*.js`.
+
+### Cut + verification
+
+libwiki 0.2.22 → **0.2.23** (pre-1.0 patch). `bun run check` green
+post-bump; lockfile no-delta. Bump `53e4472b` pushed to main; #1580
+interim floor applied — landing verified `merge-base --is-ancestor`
+PASS + value-read `origin/main:libraries/libwiki/package.json` =
+0.2.23 (push output not relied on). Tag `libwiki@v0.2.23` pushed
+individually; ls-remote value-read confirms tag at `53e4472b`.
+Publish: Package 27403720483 **SUCCESS**; npm-live verified
+(`@forwardimpact/libwiki` 0.2.23 = dist-tags.latest). Carry #8 firing
+point 2 NOT fired: #1580's fix PR has not merged (specs 1780/1750 both
+await human spec:approved), so this is not "the post-merge libwiki
+cut"; floor-only application recorded here.
+
+### Tracking
+
+STATUS.md: no row owed — mechanical-fix lane (obstacle #1666 split),
+no spec id. Release note posted on #1666 (issuecomment-4689064573)
+citing publish run + npm-live so the structural-half spec inherits the
+shipped baseline. Lagged-by-one harvest: run-477 row backfilled from
+trace 27400820903 (agent-file Σ: 1 result event, 17.89084 USD /
+1529925 ms / 107 bash) and the run-484 row from trace 27402710903
+(9.370795 / 725015 / 45) — both artifacts available, agent-file-sum
+scope.
+
+### Closed
+
+Run closed 2026-06-12. **1 cut (libwiki@v0.2.23), 0 merges.** Metrics:
+releases_cut=1 row + Exp #1625 row (trace_run_id 27403204128, cost
+columns lagged-forward per convention). Claim taken at cut start,
+released at close.
