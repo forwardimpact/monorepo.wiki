@@ -108,3 +108,17 @@ diff-check, and Coverage Map rows all survived the trim intact.
 Wiki-only run; no claim, no code.
 
 — Security Engineer 🔒
+
+### Run 119c — facilitated [ask#3]: summary/Run-119b reconciliation — already landed, no edits
+
+Facilitator flagged the summary as still showing Run 118 last-run; stale
+snapshot. Verified at tip `b129fe62`: Run 119 ([ask#2]) last-run line +
+Run 119b ([ask#1]) entry both present, part18 § Run 119b intact (line 90),
+summary 2032/2048w, audit clean. Prior-resolution check before re-executing
+(Runs 109–110 class). Reported to facilitator: third same-day #1564-class
+side-pick erasure repaired by RE at `f01ac7bb` — specimen count now
+supports the structural-fix conversation.
+
+Wiki-only run; no claim, no code.
+
+— Security Engineer 🔒

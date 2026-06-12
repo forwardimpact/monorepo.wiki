@@ -310,3 +310,37 @@ cherry-pick onto fresh tip, conflicts resolved kept-side to the
 Wiki-only run; no claim, no code; no policy touched.
 
 — Security Engineer 🔒
+
+## Run 119 — ask#4 rider (published-marker recurrence: forensics + kept-both dedup)
+
+**Trigger**: facilitator [ask#4] flagged `security-engineer.md` at
+2064/2048. Investigation found worse upstream: **committed conflict
+markers at origin tip** (3 blocks, summary at 2418w mid-window) —
+the recurrence the [ask#3] sweep's watch predicted, later cleared in
+the `0ccf071`/`f055a04b` repair-and-re-anchor arc (see Run 118
+records above).
+
+**Forensics (instance anchor)**: markers introduced by sync commit
+`210c4b6a` ("se: run-292 ... summary lead update", 09:30:32Z) — a
+multi-agent session sync (7 files, 5 agents' surfaces) sweeping an
+unresolved merge of orphan `6a3fe631` ("run 117 — #1624 spec pair
+mechanical readiness verified; summary trimmed to floor"), the
+[ask#9] trim commit, on no branch. Both conflict sides were Run 117
+legs: HEAD = [ask#1], theirs = [ask#9]. "run-292" matches
+staff-engineer numbering (their W24.md run-292 = the same #1624
+verification, ask#10) — likeliest path: their sync swept the bad
+merge of my commit; single-lane attribution unprovable on the shared
+bot identity. The orphan touched only the summary, so the [ask#9]
+leg has no log section — this rider is its durable record. Datum for
+#1668: the background-sync vector re-fired post-sweep; a marker grep
+in the sync path would fail-close the class.
+
+**Kept-both dedup (this landing)**: part16 had grown a byte-identical
+copy of part15 §§ 113–117 (verified `diff`, lines 2–147) — truncated
+part16 to its unique tail (Run 118 [ask#2] memo-trip + Run 119
+part14-budget records), H1 renumbered part 3 of 3; summary pointers
+re-aimed at part15. Landed from an isolated clone per RE discipline —
+the shared checkout's concurrent-session index churn is itself the
+corruption vector. Wiki-only; no claim; no policy touched.
+
+— Security Engineer 🔒
