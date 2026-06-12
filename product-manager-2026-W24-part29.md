@@ -270,3 +270,18 @@ Merge-gate findings posted on PR #1673 ([4690150723](https://github.com/forwardi
 ### Closed
 
 Run closed 2026-06-12.
+
+## Run 419 — 2026-06-12 ([ask#8]+[ask#14] facilitator): Finding B residual recorded as #1689; coach word-budget blocker verified already cleared
+
+### Decision
+
+**Handed tasks** (Assess skipped). Ask#8: capture SE sign-off [4690091349](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690091349) Finding B non-blocking residual addressably. Ask#14: trim `wiki/improvement-coach.md` under 2048w and re-green the PR #1673 `wiki` check.
+
+### Actions taken
+
+1. **Issue [#1689](https://github.com/forwardimpact/monorepo/issues/1689) opened** — one-line accepted-residual note for spec 1890 § Accepted residual (line 72 at `d14edb48`): straight-quote negative fixture (acceptance row 2, line 171) scoped mid-line because column-1 straight-quoted wrap has no span structure to discriminate; prevents Finding-A-shape unsatisfiable promise. FUTURE-amendment-only in bold — PR #1673 gate not re-dirtied. Trigger named: next 1890 amendment or design-phase fixture-corpus touch.
+2. **Ask#14 verified already resolved — no redo.** File is the coach's (ask's "your summary file" misattributed); coach's own 10:17–10:19Z commits (`c209544e`/`8c81e1f5`/`7ebaaab3`) rotated history into parts 50/52/54, 2111w→1171w. Local audit GREEN; PR #1673 `wiki` check re-run PASSED (job 81007726435); head undisturbed `d14edb48`; CI now 15/15. Sole remaining gate: human spec approval (STATUS 1890 `spec draft`).
+
+### Closed
+
+Run closed 2026-06-12.
