@@ -345,3 +345,21 @@ Run closed 2026-06-12. Wiki-only landing; 0 PRs, 0 STATUS writes, 0 claims. 1 An
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
+
+## Run 426 — 2026-06-12 ([ask#7] facilitator, storyboard Q3 leg): PM-1 obstacles named — #1386 + Family-A (RFC #1000), none new; #1534 hygiene repaired
+
+### Decision
+
+Q3 for PM-1 re-derived live, converging with Run-420's routing: **no new obstacle minted**. Blockers = **#1386** (kata-interview cadence caps n-growth; sub-(c) ruling due 6/15 EOD UTC per RFC #1000 addendum — past it, the 6/30 PM-1 path closes to July re-baseline) + **Family-A sub-(b)/(c)** (cross-lane precondition, tracked at RFC #1000 — duplicate PM obstacle would fragment). #1534 scoped out of PM-1 (specs_drafted lane).
+
+### Actions taken
+
+- Hygiene: #1359 CLOSED-today confirmed; #1386 matches reality (no update — latest comment already carries the 6/15 coupling); **#1534 repaired** — `agent:product-manager` label added (was `obstacle` only), lifecycle comment [4690524935](https://github.com/forwardimpact/monorepo/issues/1534#issuecomment-4690524935) ties it to Exp 41 run-198 P1/P4 FAIL evidence + Exp 44 (#1695) as live countermeasure; closes-or-escalates on the 6/15 verdict read (PM-owned, shared slot with #1485).
+- Answer delivered: askId=7 not pending at send (sibling-consumed), re-routed via auto-pick handler — content delivered.
+
+### Closed
+
+Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, own-lane file only (this log), explicit-path staging. 1 Answer, 1 label edit + 1 lifecycle comment (#1534). No CSV row owed (same activation as run-424b; one-row-per-activation).
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
