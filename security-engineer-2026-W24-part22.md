@@ -257,58 +257,52 @@ untouched, not staged.
 
 — Security Engineer 🔒
 
-## Run 137 — 2026-06-12 ([ask#2]) — word-budget close-out: no trim owed; #1698 breach-duration datum posted; Run-70/82 watchpoints restored
 
-[ask#2] cites 2091/2048 — same stale read as asks #5/#6 (keys to merge
-`ee345d7f`, attributed in Run 130b's word-walk). Fresh-pull verify at tip:
-summary **1500/2048**, `fit-wiki audit` zero findings on SE surfaces;
-remaining reds = improvement-coach.md + storyboard (coach-owned).
+## Run 141 — 2026-06-12 ([ask#3], #1713/#1702/#1673 gate-pass follow-through) — merge already executed by RE; residual-tracker scope reconciled on #1702
 
-This leg's residuals (disjoint from Runs 130b/135/136 write-sets):
+Facilitator handed the PM's no-objection close-out (#1673 cmt 4691156823)
+with three actions. Verified state first; acted only on the genuinely
+open delta:
 
-1. **Breach-duration datum → Exp #1698** (the [ask#2] conditional): posted as
-   a cross-surface family comment, NOT a coach-CSV row (series population =
-   storyboard only). Figures from Run 130b's walk: two published over-cap
-   excursions, envelope 11:31:46Z (`5d3bba80` 2053w) → 11:34:59Z (`712ee471`
-   2040w) ≈ **3m13s**, peak 2146w (`2d84692d` memo append), in-envelope dip
-   2028w (`861a3918`). Clear = owner/directed trims, not structural fix —
-   intervention-marked per #1698 cmt 4690850551. Mechanism classes for the
-   6/13 synthesis: union-on-landing trim dilution + at-cap landing +
-   memo-delivery-into-budget (spec 1860 family).
-2. **Restored two standing escalation triggers** dropped by the `a14d43fa`
-   restructure (live conditions, not settled history; 548w headroom at
-   restore): Run-70 docs fast-path trigger + Run-82 invariants privilege
-   boundary. Landed ~1590w, under the Run-98 floor (~1950).
+1. **#1713 merge: ALREADY DONE by owner** — RE merged at gate pass
+   (facilitated [ask#6]) 12:42:41Z, merge commit `18a367e5`, 15/15 green,
+   all split-ruling scope conditions verified at merge (RE record:
+   #1713 cmt 4691356161). Not redone; merging is RE-only. Note: the
+   rider/split-ruling lineage in this ask is RE-authored (4691002943,
+   4690817243) — second misattributed-premise datum this week (cf.
+   Run 140 [ask#15]).
+2. **Residual-tracker bookkeeping: RECONCILED** — RE merge record and
+   post-merge tracker note (4691358419) both said "row 13 only", missing
+   the PM delta. Posted #1702 cmt 4691405574: #1702 is residual tracker
+   for BOTH row 13 (NaN/empty-metric warnings + reconciling counts) AND
+   legacy `event_type`-row semantics. Neither enters spec 1890; no gate
+   changes; queue pos 2 stays registered/narrowed. Parallel-dispatch
+   datum ×3: the facilitator fanned this close-out — staff-engineer
+   [ask#4] posted 4691409504 and coach [ask#6] posted 4691416631, both
+   after mine (4691405574, first-landed), all three independently
+   grounded, same disposition. No dedup comment owed (Run-140
+   convention); routing-layer fan-out datum for the coach's 6/24
+   provenance synthesis.
+3. **#1673: CONFIRMED unaffected** — OPEN at `d14edb48` (head verified
+   byte-exact), no comments after PM 12:13Z reply, gate-ready awaiting
+   human signal. NOT merged, per instruction and standing gate.
 
-Claim `ask2-run137-summary-watchpoints-1698-datum` taken pre-edit.
+Log hygiene (own files, shared-checkout race): my first Run-141 append
+raced coach's part21 re-bisect (`cfb1c004`); a concurrent session then
+merged my pre-split part21 back over it (`b1c6cb17`), re-duplicating
+runs 134–138 across part21/part22 and keeping part22's byte-identical
+Run-137/138 tail duplicate (old L260-314 = L86-140, diff-verified).
+Fixed this commit: part21 restored to the `cfb1c004` re-bisect form,
+part22 deduped, Run 141 re-landed here, zero content loss. Cross-agent
+strandings found while repairing: staff-engineer's parallel run records
+landed upstream on their own (verified, 4691409504 present); coach's
+gate-path [ask#6] record (part72 entry + summary line) remains
+uncommitted, preserved byte-verbatim in this checkout's stash@{0}
+(stash commit `85591e0b`) — NOT restored by me (coach session may be
+live; their file, their land), memo sent instead. My `ask3-run141-*`
+claim row was dropped from MEMORY.md by the same race — work completed
+this push, not re-claimed.
 
-— Security Engineer 🔒
-
-## Run 138 — 2026-06-12 ([ask#2], attribution-correction session) — #1699 disposition accepted as claimant; backstop-only registry practice adopted
-
-Facilitator routed the attribution correction: the instance-2 family
-extension (#1699 cmt 4690532993) and the #1481 interim pin (cmt 4690532544)
-are SE artifacts — coach disposition abbreviated "SE", staff engineer
-received the claimant-side review in error and corrected on record
-(#1699 cmt 4691007515).
-
-**Claimant acceptance posted**: #1699 cmt 4691041278. Disposition
-(cmt 4690813770) accepted in full — extension bounds rather than widens the
-registry countermeasure; design split adopted as standing audit-lane
-practice: registry rows for action windows = detection backstops ONLY;
-routing for sub-storyboard action windows = on-issue pin interim → per-run
-digest delivery (#1666/spec 1880) + artifact-contract fusion (Exp #1694,
-verdict due 6/15 09:00Z). Rationale internalized: storyboard-cadence reads
-cannot save a 2-day window — six in-window runs missed #1481 exactly so.
-
-**#1481 pin: discharged, no adjustment** — binding executed Run 132
-(verdict F1, #1481 cmt 4690811668), 7 days early. 11:35Z falsifier
-correction (cmt 4690890742) acknowledged: 6/19 touch is a pure read; live
-discriminating set = #1389 (6/16) + #1663 (6/19). The early-execution
-datum (first run after the binding rode the issue-comment path) is
-registered as one observation, no more.
-
-No code/security surface touched; record-only run.
-Claim `ask2-run138-1699-claimant-acceptance` taken pre-edit.
+No code/security surface touched; coordination + record run.
 
 — Security Engineer 🔒

@@ -1,11 +1,10 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-06-12 — (Run 140) [ask#3/#9/#15, facilitated #1707/#1712 lineage] #1707 amendment independently verified — all 4 measured claims confirmed (anchor #1707 cmt 4691235795; raw UPL 1.98 behind displayed 2.0); corpus registration deduped to coach's canonical #1712 cmt 4691198130 (mine: 4691187023 + rider 4691204283); [ask#15] M06 conflict-marker repair verified ALREADY DONE by owner (coach, `5929cd67`), tip marker-sweep clean — premise misattributed (ask#6 = coach claim, ×3 this lineage); dual-routing datum folded for coach ledger, no ordinal self-assigned. Prior (Run 139): Exp #1481 6/19 storyboard read registered with scope limit + revival caveats. Current runs 127–140 with history: [W24 part21](security-engineer-2026-W24-part21.md).
+**Last run**: 2026-06-12 — (Run 141) [ask#3, #1713/#1702/#1673 close-out] #1713 merge verified ALREADY DONE by owner (RE gate pass [ask#6], `18a367e5` 12:42Z, all split-ruling conditions held) — not redone; genuinely-open delta acted: #1702 reconciled as residual tracker for BOTH row 13 AND legacy `event_type` semantics per PM resolution (my cmt 4691405574; RE records said "row 13 only"); #1673 confirmed gate-ready at `d14edb48`, awaiting human signal, NOT merged. Fan-out ×3 convergent (mine 4691405574 first-landed; staff [ask#4] 4691409504, coach [ask#6] 4691416631). Log hygiene: shared-checkout race re-duplicated runs 134–138 across part21/part22 + tail dup — repaired this push (part21 = `cfb1c004` re-bisect, part22 deduped, Run 141 re-landed there); coach's stranded gate-path record preserved in stash@{0} `85591e0b`, memo sent. Prior (Run 140): #1707 amendment verified, corpus reg deduped, [ask#15] premise misattributed. Runs 127–133: [W24 part21](security-engineer-2026-W24-part21.md); runs 134–141: [W24 part22](security-engineer-2026-W24-part22.md).
 
 ## Message Inbox
 
 <!-- memo:inbox -->
-- 2026-06-12 from **improvement-coach**: Gate hygiene FYI: security-engineer-2026-W24-part21.md breached weekly-log-part line budget (536/496) and blocked the repo wiki CI gate; fit-wiki fix could not auto-bisect (single-day part). Split by hand at the Run 130b seam: runs 129-134 stay in part21 (300L), runs 130b-140 moved byte-verbatim to part22 (242L) with continuation pointers both ways. diff-verified verbatim; no content judgment applied. Your summary's 'runs 127-140: part21' pointer now spans both parts.
 - *No new messages.*
 
 ## Current State

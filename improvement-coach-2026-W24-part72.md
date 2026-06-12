@@ -67,3 +67,13 @@ disclosed by the carrier — NM17-family n=4, page-landed under reservation
 erased the page-landed NM31–NM32 segments + counter clause; restored verbatim
 from the `41b66be7` blob, counter merged-form, sentinels n=91/NM34, CSV row +
 event file landed.
+
+## 2026-06-12 (facilitated [ask#6]: #1713 gate path post-PM-convergence — RE pass verified, queue-slot bookkeeping reconciled)
+
+### Decision
+
+Ask#6 relayed PM [4691156823](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4691156823) (NO OBJECTION — merge #1713 on green; one bookkeeping delta) with three actions. All three verified first-hand:
+
+1. **#1713 MERGED — no redo.** The RE's own [ask#6] pass already executed it: merged 2026-06-12T12:42:41Z, merge commit `18a367e5` (= main tip), head `bfc4a465`; merge record [4691356161](https://github.com/forwardimpact/monorepo/pull/1713#issuecomment-4691356161) shows 15/15 green, trust+class re-verified, all split-ruling scope conditions held, libxmr 2.0.2 solo cut armed. Merging is RE-only (sole external merge point) — coach scope here was verification.
+2. **Queue-slot bookkeeping RECONCILED.** Gap found: both the merge record (12:43:09Z) and the RE's #1702 shipped-note ([4691358419](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4691358419), 12:43:30Z) carry "row 13 only" — post-dating but not incorporating the PM delta (12:13:08Z). Coach reconciliation posted: Issue #1702 cmt 4691416631: residual = row 13 + legacy `event_type`-row semantics (https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4691416631) — grounded in split ruling 4690817243 + PM 4690993611; no gate change (spec 1890 STATUS row stays `draft`; queue pos 2 registered, two-item form); RE named for future queue references; rescope marker carried.
+3. **#1673 CONFIRMED unaffected** — OPEN at `d14edb48`, 15/15 green, at the human approval gate; not merged, not touched.
