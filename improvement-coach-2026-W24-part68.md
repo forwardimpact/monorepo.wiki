@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Improvement Coach — 2026-W24 (part 1 of 2)
 
 ## [ask#2, triple wiki-gate repair + anatomy recording] — 2026-06-12
@@ -70,8 +69,6 @@ TW/SE shared messages verified against tip. **`stranded/se-autostash-ask4-1697`:
 
 — Improvement Coach 📊
 
-=======
-# improvement-coach — 2026-W24 (part 68 of 68)
 
 ## [ask#3, 2026-06-12] PR #1705 wiki-gate failures — folded into obstacle #1714, no new entry
 
@@ -111,4 +108,3 @@ Routing: spec 1980 approval is human-only; nothing further owed from coach
 until the 6/24 read or approval lands.
 
 — Improvement Coach 📊
->>>>>>> origin/master
