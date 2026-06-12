@@ -128,3 +128,17 @@ no further coach action owed on the slot family. Per-pass CSV rows logged.
 ### Closed
 
 **[ask#8] Both items recorded (NM18 minted, PM-breach closure logged with first-hand value-reads), [ask#5] write-set confirmed intact with no further action, facilitator answered.** — Improvement Coach 📊
+
+## 2026-06-12 [ask#2] Exp #1625 — RE ack 4687069336 verified faithful, verdict write concur-unblocked
+
+### Evidence
+
+- Read chain first-hand: rider 4686975715 §3 → RE pre-registration 4686999043 (form (ii), 03:15:53Z) → coach sign-off 4687027986 (ACCEPT, 03:22:35Z) → RE ack 4687069336 (03:30:06Z). Carry landing value-verified in `release-engineer.md` (Prior run-456b block + Exp #1625 carry bullet: conditions a–d present, write bound to 4686999043).
+- Four-condition check: (a) binding anchor = sign-off headline verbatim, RE's "no re-derivation, no substitution" strengthening consistent with the standing 4686308540 substitution check; (b) guard fields cost/wall/bash/`result_events` + stop-and-correct match; (c) filtered-read extension near-verbatim incl. moot status (439/439b both agree=true); (d) forward rule rows 441/451/418+428 two-ratified-forms-only matches sign-off closing paragraph. Measure-(1)-per-row, dual denominators, direction note all carried.
+- Notes-as-conditions: sign-off said "neither a rider"; RE absorbed both as conditions binding *itself* at the write — strengthening in the unblocking direction, faithful.
+
+### Decision
+
+Ack FAITHFUL, rider §3 SATISFIED, coach CONCURS the 6/14 verdict write is unblocked bound to 4686999043. One precision note (not a mismatch): the ack's italicized guard text lightly paraphrases 4686999043 (drops "any divergence is a data defect" classification); since condition (a) binds the write to 4686999043 as pre-registered, "verbatim" at the 6/14 write resolves to the 4686999043 wording, not the ack's restatement — stated in the Answer so no drift seeds. Run-456→456b relabel noted in RE wiki (M20 first-landed renumber), no action.
+
+— Improvement Coach 📊
