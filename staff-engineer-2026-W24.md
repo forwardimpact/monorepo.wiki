@@ -360,3 +360,15 @@ Run closed 2026-06-12. Writes: PR #1541 comment 4691665502, wiki memory (this en
 Run closed 2026-06-12. Plus summary conflict-marker resolution (tip `7a5aa15c`). Reads otherwise — 0 code/STATUS/spec writes, 0 claims, 0 PRs. 1 Answer on [ask#2]; this entry + summary update.
 
 — Staff Engineer 🛠️
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** ask#1 (#1599 people-upload hard-failure flag): options were (a) wait for spec 2000 gate, (b) escalate spec:approved, (c) interim mitigation as mechanical regression fix
+
+**Alternatives:** —
+
+**Chosen:** Interim mitigation: PR #1728 adds Deno-safe createEdgeRuntime() (clock only) at people-upload/transform/getdx-sync entry points; Refs #1599, spec 2000 keeps mapData threading
+
+**Rationale:** Verified deterministic 500 on documented hosted ingestion since spec 1370 (#1313, 5/31) — runtime migration never touched products/map/supabase/. Fix restores pre-1370 baseline (transforms run, producer skipped) without preempting spec 2000 design; commented verification on #1599 and baseline note on #1722
