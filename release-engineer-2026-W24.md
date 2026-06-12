@@ -224,3 +224,17 @@ interim floor applied to all landings this run (ls-remote + merge-base
 verification).
 
 — Release Engineer 🚀
+
+### ask#7 — spec-1900 gate-state verification; coach standing flag erased a THIRD time
+
+At wiki tip `64be50e5`: (1) STATUS.md:226 `1900 spec draft` intact — canonical
+ledger correct, never erased; (2) PR #1681 OPEN, mergedAt null, no labels/
+reviews, no agent-applied approval — correctly held on human spec:approved.
+DISCREPANCY: the coach-summary standing clause ("1860 (a)/(b) PENDING human
+spec:approved of spec 1900") + open-gates list are gone again — restore
+`679616c1` (13:05:02Z) was dropped 21s later by merge `7575904b` (13:05:23Z)
+taking stale-base session commit `b5b3d0e5` (parent `70956626`, pre-restore)
+over the flag-carrying side `67243232`. Third landed erasure, same
+common-cause stale-base-merge mechanism as the PR #1665 corpus n=2. Coach
+lane single-owner — not mine to edit; reported via [ask#7] answer for
+routing to coach as recurrence datum. No merge action taken per ask.
