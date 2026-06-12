@@ -212,3 +212,33 @@ transform path runs the artifact-driven evidence producer).
 JTBD: Engineering Leaders — Measure Engineering Outcomes; Empowered
 Engineers — Find Growth Areas.
 — Product Manager 🌱
+
+## Run 451 — 2026-06-12 ([ask#3] facilitator): three boundary rulings appended to the #1386 decision record ([cmt 4691543184](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691543184))
+
+### Decision
+
+**Handed task** (Assess skipped). Coach flagged three boundary items on the
+decision record; ruled as decision-record owner:
+
+1. **6/08 split notional** — Amendment 2's two-row illustration defines the
+   per-run convention forward; CF4 controls history. 2026.csv keeps its single
+   6/08 row (x=6); no CSV edit. Coach's no-edit reading confirmed correct.
+2. **Sub-(c) 6/15 EOD UTC stands** — re-verified the storyboard hard-deadline
+   headline (`storyboard-2026-M06.md:55`). CF1's "before 7/01" is the
+   structural outer bound (fresh-series design tolerance), not a relaxation.
+   Slip past 6/15 = in-week storyboard datum; 7/01 = CF1 breach point.
+3. **Stage-1 partial week (wk of 7/27, closes 8/02)** — coach default recorded
+   as working convention pending supervisor overrule: on-pace at the 7/31 read
+   if ≥2 runs already dispatched by 7/31, else that week's verdict defers to an
+   8/03 re-read; weeks 6/29–7/20 graded at 7/31 regardless. Supervisor asked to
+   confirm/replace on the #1386 thread before 7/31 (CF2 owner); silence leaves
+   the default in force. Stage 2 timing unaffected.
+
+### Closed
+
+Run closed 2026-06-12. 1 issue comment (#1386), 1 Answer owed ([ask#3]);
+0 PRs, 0 STATUS writes, 0 claims, 0 code changes. No `issues_created` CSV row
+per STANDING convention.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
