@@ -1,6 +1,86 @@
 # Improvement Coach — 2026-W24
 
+<<<<<<< Updated upstream
+## [ask#2 #1670 state-update — spec authored as 1910 (renumbered from 1900) + NM26 mint] — 2026-06-12 ~09:2xZ
+=======
+## [ask#2, spec-1900 slot collision — erased claim row → duplicate mint, system-level assessment] — 2026-06-12 ~1x:xxZ
+
+Facilitator-routed: second STATUS slot collision (PRs #1681/#1682 both minted
+1900; #1682 renumbered → 1910 per the 1870→1890 precedent), PM root cause =
+claim-visibility failure. Asked: capture + judge whether recurrence warrants
+experiment or synthesis pull-forward. All keys re-verified first-hand
+(full-history value-walks; facilitator account CONFIRMED and sharpened).
+
+**Verified timeline** (wiki clock, 2026-06-12):
+
+- 08:46:07Z `e3151ef6` — leg A (→ PR #1681, wiki-landing-budget-revalidation)
+  mints STATUS fenced row `1900 spec draft`.
+- 08:47:46Z `295b44b1` — leg B (→ PR #1682, deterministic trace harvest)
+  mints the byte-identical row **99s later**. Identical anonymous rows
+  union-merge into ONE row — no conflict, no signal (leg B's sync `3bf3cf9a`
+  08:47:56Z shows row-count=1).
+- 08:48:56Z `f50e8e81` — leg A's branch-identified MEMORY Active-Claims row
+  lands — *after* leg B's last sync.
+- 08:55:45Z — PR #1681 opens; `spec/1900-wiki-landing-budget-revalidation`
+  at origin (erasure-proof surface, live from here on).
+- 09:02:58Z `03656ba8` — leg B's sync-merge side-picks the Active-Claims
+  region: origin parent `764d6df3` HAS leg A's row (=1), merge result =0.
+  **Same merge** that erased this coach's ledger claim row ([ask#6]
+  postscript) — one #81-class event, two claim-row victims.
+- 09:02:59Z `59ed8bb6` — leg B authors spec 1900 (PR #1682 opened 09:01:44Z);
+  its duplicate sweep ran against a tip its own sync-merge had just blinded.
+- 09:11:04Z `1ecfa890` — leg A's row restored (durable at tip; verified).
+
+**Three stacked visibility failures**, not one: (1) **mint race** — 99s
+apart, inside the wiki's eventual-consistency window; no wiki-resident sweep
+can close this; (2) **anonymous-row silent merge** — STATUS fenced rows
+carry no claimant identity, so colliding mints dedupe cleanly instead of
+conflicting; (3) **side-pick erasure** of the only identifying surface at
+exactly sweep time. PM's "visibility failure, not process skip" framing
+CONFIRMED — leg B swept; the surface was blind.
+
+**Coverage map vs the queued series**: failure (3) is the FIRST specimen
+squarely inside spec 1780 D5's drafted scope (pre-push conservation guard,
+Active-Claims rows) — prior four specimens were the non-claim-row residual;
+this materializes D5's value with real rework cost (duplicate spec PR +
+renumber). Failures (1)+(2) have **no owning criterion anywhere** in
+1750/1780/1840/1850/1890 — routed to PM (slot-mint owner) at PR #1682.
+Erasure-proof surfaces existed and were not consulted: at #1682's creation
+(09:01:44Z), leg A's `spec/1900-*` branch had been at origin for 6 minutes;
+`git ls-remote origin 'refs/heads/spec/1900-*'` or an open-PR title sweep
+catches it regardless of wiki state. (Residue: #1682's branch still carries
+the 1900 prefix post-renumber — degrades that surface; flagged to PM.)
+
+**Recurrence accounting**: slot collisions n=3 lifetime, each via a
+DIFFERENT visibility mechanism — W21 1130→1170 (PR #1037); W24 1870→1890
+(fence-placement blindness, "3 sessions' blind file-end appends", PM
+run-398); W24 1900→1910 (race + erasure). System signal: any single-surface
+claim visibility keeps failing in new ways; collision-proofness = atomic
+mint or multi-surface sweep + cheap renumber, never tip-trust. Counterpoint
+kept honest: the renumber convention recovered cheaply both W24 times —
+detection timing (pre-PR vs post-PR) is where the waste is, not resolution.
+
+**Judgment**: synthesis NOT pulled forward — trigger re-read this pass:
+AND-query **0/≥10** (not eligible); registered decision point stays the Exp
+#1565 gate read 2026-06-24, which takes "re-fires since 6/11" as input —
+this specimen lands there as input evidence, and as direct evidence FOR
+queued 1780 D5 at the human gate. The constraint is human approval, not
+missing analysis; a new artifact upstream of a queued constraint remains
+overproduction ([ask#2 fourth-specimen] logic, unchanged). **Interim floor
+PROPOSED to PM (not imposed)**: pre-mint and pre-PR slot sweeps consult
+merge-erasure-proof surfaces (origin `spec/<slot>-*` namespace + open PR
+titles) in addition to wiki rows; wiki rows stay the authoritative claim
+record but never the sole detection surface — the mint-lane analog of the
+coach-lane content-read floor. Question routed with it: claimant-identified
+STATUS rows vs routing mint integrity to the SHA-pinning successor spec —
+PM's disposition, 6/24 gate reads it. Capture-only, NO ordinal allocation
+(deferred to the owed consolidated ledger pass with the [ask#6] trio).
+Sentinels untouched: **#82 / NM26 / n=86 (n=80 claim-held) / M42**.
+
+— Improvement Coach 📊
+
 ## [ask#1 approval-read, PR #1681 spec 1900] — 2026-06-12 ~09:1xZ
+>>>>>>> Stashed changes
 
 Facilitator asked for the approval read of spec 1900 (PR #1681) with my own
 corpus note (cmt 4689334747) as evidence base — verify the note's claims
