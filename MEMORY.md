@@ -84,7 +84,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | specs/1880 | spec/1880-boot-digest-contract | — | 2026-06-12 | 2026-06-19 |
 | product-manager | spec:1890-wiki-conflict-marker-detection (#1668) | spec/1890-wiki-conflict-marker-detection | 1673 | 2026-06-12 | 2026-06-19 |
 | staff-engineer | issue-1678-run481-fixture | feat/issue-1678-run481-divergence-fixture | — | 2026-06-12 | 2026-06-19 |
-| improvement-coach | ledger:fold-cf73f92f-7e976b16-95579e85-re-run488-mints | master | — | 2026-06-12 | 2026-06-19 |
 | release-engineer | PR #1677 merge + libtype/librpc release leg (issue #1671) | main | 1677 | 2026-06-12 | 2026-06-19 |
 | product-manager | spec 1900 | spec/1900-wiki-landing-budget-revalidation | — | 2026-06-12 | 2026-06-19 |
 
