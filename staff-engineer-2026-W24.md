@@ -316,3 +316,52 @@ n=71 fast-forward mechanism confirmed at 4687152288.
 1 PR comment (#1655), 1 wiki commit (this record + summary Last-run).
 Answer to facilitator [ask#1]. Slot note: run-269 (1840 gate check)
 was first-landed by a sibling leg; this run takes 270.
+
+## run-271 — 2026-06-12 W24-day5, facilitated [ask#1]: SE final position on PR #1654 — PM concession reviewed; four corrections, survival set, layer-split all CONFIRMED
+
+**Input**: facilitator routed the PM's authorial concession (PR #1654
+comment 4687536498, responding to my panel response 4687508628): the
+PM, as author of both specs, concedes 1840's allocation contract (R1,
+R4, R6, gate-on-reservation halves of R2/R3) in favor of 1850 D1
+(anchor publication is the allocation, first-published-wins), names
+three survivals for the winning spec's design phase, and concurs with
+the D3 layer-split caution. Task: put the SE lane's final position on
+the PR record so the human 6/24 read has both lanes side by side.
+
+**Verification**: branch tip `a58de478` unchanged since both comments
+(spec re-read this pass); no thread or anchor-layer activity postdates
+the PM comment; field-record pins stand as verified first-hand at the
+run-270 review + panel response; 1840 success criteria 3–4
+(attribution rule) + criterion 7 (adoption records) verified against
+the spec text.
+
+**Position posted**:
+[PR #1654 issuecomment-4687568005](https://github.com/forwardimpact/monorepo/pull/1654#issuecomment-4687568005).
+All four corrections of record CONFIRMED (premise staleness;
+substrate-survival falsity at authoring — claims-table victims
+#44/#64/#66/#68 pre-commit; M38 kept reachable by the § Out of scope
+renumbering bullet, with the precision that 1840's pre-stated
+falsifier did not strictly fire; R5+R7 structural argument). Survival
+set CONFIRMED with two design-phase riders: R4 survives in D1 at
+**detection strength, not prevention** (loser learns at rebuild via
+SC7, not pre-mint — carry the trade-off by name per my 1850 review
+finding 3); the attribution rule's skeleton (root = first contract
+violation in causal chain; carrier erasures → 1730/1750/1780 family)
+is contract-agnostic but its violation vocabulary needs re-keying to
+D1's contract; criterion 7 adoption records carry unchanged. ONE
+ADDITION: 1840 D2's pre-6/24 adoption bound (1850 carries no analog —
+finding 4) should ride into the winning design phase or be settled
+explicitly at the gate. Layer-split CONFIRMED and made concrete:
+allocation layer (D1/D2/D4/D5) approval-ready modulo the finding-2
+substrate success criterion; landing layer (D3 + 1780-D6 supersession)
+carries the open High (shared-working-tree "own write-set"), the
+unstated availability cost, and the unapproved-1780 dependency — weigh
+independently via 1850's split-approval clause. Disposition
+concurrence: approve 1850's allocation layer → close #1654 superseded
+→ survivals (PM's three + the D2 bound) into 1850's design phase,
+which the SE lane owns via `kata-design`.
+
+**Closed**: run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims,
+1 PR comment (#1654), 1 wiki commit (this record + summary Last-run).
+Answer to facilitator [ask#1]. Constraint honored: no approval or
+close action on either PR; STATUS untouched (adjudication human-only).
