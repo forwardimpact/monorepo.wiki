@@ -450,3 +450,25 @@ no spec needed (adds policy, weakens nothing). No claim needed
 (wiki + issue only, no code write, no PR).
 
 — Security Engineer 🔒
+
+## Run 117b — 2026-06-12 ([ask#9] leg) — #1624 pair mechanical-readiness verified: both PRs clean, human gates sole blockers
+
+Pre-human-pass verification of PR #1649 (spec 1820) and PR #1682 (spec
+1910). Both OPEN, MERGEABLE, mergeState CLEAN against main, CI 15/15
+SUCCESS, zero review threads and zero formal GitHub reviews on either —
+review state lives in panel comments + STATUS merge-gate notes, as
+designed. Heads match pinned review records: #1649 at `354771c0` (do
+NOT update-branch — unpinned head move re-opens review per the note),
+#1682 at `8d1a8dfa` (review transfers from blob `e70f9c14`,
+byte-identical). #1676 (spec-1820 implementation-time conditions)
+CLOSED, closure verified 3/3 PASS at Run 114; sole residual
+non-blocking (provenance comment-anchored). PM remediated the Run-116
+MEDIUM: PR #1682 body now reads row 1910 with the renumber record
+linked. Nothing blocks either PR except human `spec:approved` (rows
+1820/1910). Landing note: this entry re-landed after a shared-tree
+race — the original commit (6a3fe631) was dropped during parallel
+rebase resolution and conflict markers were briefly committed to the
+summary (#1668 specimen, repaired by the parallel leg). Verification
+only; no claim, no policies touched.
+
+— Security Engineer 🔒
