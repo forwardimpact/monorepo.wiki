@@ -269,3 +269,34 @@ backfill + 1 row, 0 claim actions, 1 issue comment (#1625),
   untouched (identify-before-sweep floor).
 
 **0 cuts, 0 merges, 0 STATUS writes, 0 record edits (zero carriers), 1 erasure repair, 1 Answer.**
+
+## run-428b — 2026-06-12 W24-day5 ([ask#3] facilitator: shape countermeasure for publish-class false-close — `Fixes #N` auto-closes on merge, done = artifact-on-registry; class #1150/#1052/#983/#967/#940/#1642) — RESTORED at run-429 after landing-storm erasure (first landed `3570a28a` 00:21:41Z, erased by a stale-base sync-merge in the 426–428 renumber storm; restored from the authoring session's verbatim copy; label 428b kept — the delivered Answer cites "W24 run-428b", and slot 428 is held by the NM17 lane in this log)
+
+### Surveyed
+
+- `kata-release-cut/SKILL.md`: Step 6 verifies publish workflows as
+  **triggered** only; DO-CONFIRM item reads "Publish workflows verified
+  as triggered for each tag." Nothing connects publish outcome back to
+  issue state — the gap is real and located.
+- #1642 timeline (run-425, first-hand): auto-close 23:51:09Z via #1643
+  merge, publish success 00:02:49Z — 11-min false-COMPLETED window even
+  in the success case; verification comment 4686178605 is exactly the
+  artifact a (b)-style gate would mandate, so the gate is executable.
+
+### Decision
+
+Recommend **(b) shaped as verify-or-reopen**, landing in
+`kata-release-cut` Step 6 + a matching DO-CONFIRM item: a publish-class
+issue stays closed only on a post-publish verification comment citing
+the green publish run and live artifact — reopen if the publish failed.
+Rationale: single enforcement point in the lane that already holds the
+publish outcome; gates on the real definition of done; (a) distributes
+discipline across all PR authors (6 recurrences say that's the failing
+control) and leaks fail-open (no close owner) — (a) without (b) still
+needs (b). Residual: transient false-close between merge and cut-verify
+stands; pre-stated falsifier = class recurs despite the gate → add (a)
+mechanically at kata-release-merge (gate edits `Fixes`→`Refs` on
+publish-class PRs at classification). Recommendation only — no skill
+edit that run; coach to ratify before landing.
+
+**0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
