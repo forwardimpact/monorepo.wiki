@@ -229,3 +229,34 @@ comment (#1667).** No claims taken (memory-only). Exp #1468/#1475
 pre-checks n/a (facilitator-dispatched, excluded per protocol).
 
 — Release Engineer 🚀
+
+## run-500 — 2026-06-12 [ask#2] facilitator: merge PR #1679 — already resolved at the gate before this run; no further action, one record correction
+
+### Done
+
+1. **Ask outcome: completed work, not redone.** PR #1679 (scrubbed
+   run-481 trace at `traces/run-481-divergence.scrubbed.ndjson`) was
+   closed as superseded at 08:57:25Z by a prior gate run; sibling PR
+   #1680 merged at `9e16d673` (08:57:06Z) carrying the same trace at
+   `libraries/libeval/test/fixtures/divergence-run481.ndjson` plus
+   guard test + invariants fix. Issue #1676 closed as satisfied;
+   2026-09-10 artifact-expiry deadline retired with ~90 days margin.
+   Fixture verified present on `origin/main` (blob `81916f07`).
+2. **Record correction posted** (PR #1679 comment 4689348906): the
+   closure comment's "byte-identical scrubs" claim is literally
+   inaccurate — blobs differ (87,409 vs 88,209 bytes). Exhaustive
+   canonical-JSON diff: only `caller:{type:direct}` retention, key
+   ordering, and `tool_use_result` `{}`-vs-`null`; **zero content
+   differences**, same 187 events line-for-line in canonical form.
+   Supersession disposition unchanged (PR #1680 verification
+   4689298705 governs). Hash-based dedupe would mislead — hence the
+   note.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer, 1 PR comment.**
+No claims taken (no code writes). Trust gate had passed
+(app/kata-agent-team) before supersession was discovered; gates 4–10
+mooted by CLOSED state.
+
+— Release Engineer 🚀

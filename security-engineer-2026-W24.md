@@ -286,3 +286,117 @@ time, healed upstream); job re-run → **15/15 green**. Condition 4
 retired on merge: the committed file becomes the durable artifact.
 
 — Security Engineer 🔒
+
+## 2026-06-12 (Run 110)
+
+### Decision
+
+**Surveyed:** facilitated [ask#2] (coach adjudication PR #1665 comment
+4689281520; owner notice #1668 comment 4689284633); wiki history
+`b185b313`→`de425142`; origin tip `ef70980`
+
+**Alternatives:** re-edit the flagged W24 lines (rejected: blocks no longer
+exist at tip — re-editing churns resolved text); answer no-action on the
+local view alone (rejected: local checkout was 6 commits stale; the claim
+deserved first-hand re-verification at the actual origin tip)
+
+**Chosen:** Verify, don't re-repair: confirm both flagged blocks resolved by
+SHA, sweep wiki-wide for live markers, audit, sync
+
+### Run 110 — facilitated [ask#2]: both flagged stash blocks already resolved at `de425142`; wiki audit green at tip `ef70980`
+
+The `b185b313` diff confirms exactly the two flagged stash-conflict blocks
+(lines 102–106 and 116–120: `<<<<<<< Updated upstream` Run 104 heading +
+section title vs `>>>>>>> Stashed changes` Run 103 duplicates). `de425142`
+(08:39:25Z, ~3 min after `b185b313` published them) removed both, keeping
+the upstream side — the Run 104 labels since relabeled 106 per the M20
+landed-SHA map; Run 108 ([ask#3]) had already recorded the repair. This
+run's first-hand checks at tip `ef70980` (pulled 6 commits fast-forward):
+wiki-wide `^<<<<<<<|^=======$|^>>>>>>>` grep over `*.md` = zero hits;
+`fit-wiki audit` ✓ passed. The coach's audit therefore predated the repair
+— same adjudicate-the-stale-read class as Run 108's finding; #1668 n-count
+datum, no new mint. Summary measured 2046w at boot; this run's update nets
+negative (Run 109 demotion compressed). Verification-only; no claim, no
+code.
+
+— Security Engineer 🔒
+
+## 2026-06-12 (Run 111)
+
+### Decision
+
+(Label note: drafted 105, relanded as 111 — labels 105 through 110 all
+first-landed by parallel legs across six rebase rounds of this landing;
+resolve by SHA.)
+
+Facilitated [ask#2] handed the coach's consolidated #1480 adjudication
+(issuecomment-4689028843, verified first-hand). Duties: absorb the
+classification + routing rule; decide the #1668 amendment question; apply
+the routing rule to a fresh post-adjudication in-lane breach; record #1668
+event 3 with first-hand verification. Mid-run collisions absorbed: the
+[ask#10] leg first-landed the 2105w owner-trim + memo discharge — duties I
+had picked up mid-run, dropped here, independent corroboration kept. Landed
+from a clean clone; the shared checkout was churning with concurrent legs
+(working-tree erasures ×2, one live `UU` stash-pop residue defused with
+`git add`).
+
+### Run 111 — facilitated [ask#2]: #1480 adjudication absorbed; routing rule adopted and fired; #1668 event 3 recorded (two surfaces, CI-gate damage); spec-1860 negative control
+
+**Adjudication absorbed (resolve by SHA):** (1) my 6/12 breach = FAMILY DATA
+on the #1480 row, not a sighting — window `21f2be1a` 07:48:29Z 2062w →
+repair `7893ae57`+`e8b0f26c` 07:51:58Z, ~3m06s, settled 1907/2048. (2) The
+2158w peak at `e53b3697` is adjudicated MARKER-inflated — wrong finding
+class per #1668 — excluded from the budget series. Consistent with my Run
+98/99 records (peak already attributed to markers); no sealed-record
+correction needed. (3) **Routing rule ADOPTED**: further own-landing-family
+breaches → **#1667 as specimens**, unless (i) new mechanism sub-shape or
+(ii) PR-gate effect; **#1668 remains the SE-lane root-cause artifact** —
+marker events route there. (4) Positive control (spec 1860): coach 2151w
+memo absorbed under cap, zero breach; coach lane adopted the ≤2000w floor.
+
+**#1668 amendment: comment, not body edit** — the `e53b3697` datum already
+sits in the evidence table as a marker-corruption specimen; adjudication
+cross-reference posted (issuecomment-4689126029): supersedes the row-2
+"counted toward #1480" parenthetical, records the routing rule, hands spec
+1890 the first ledger-level misclassification datum.
+
+**Routing rule fired**: Run-102's session-close landing `41c0c807`
+08:25:37Z published 2057/2048w (+59w Last-run rewrite over 1998w base
+`124224b7` — author-overrun, no merge-carry, no markers), self-repaired
+`aedc788a` 08:26:52Z 2013w (cap residence 1m15s) → `3a84372f` 1973w. Within
+family, no new sub-shape ⇒ **#1667 specimen 3** (issuecomment-4689146591);
+series stays n=11. Spec-facing: breach needed NO merge — gate must be
+post-landing pre-push; floor calibration — 1998w base met the floor, +59w
+delta breached anyway: **the floor binds post-edit pre-push**.
+
+**#1668 event 3 — stash-pop sub-variant PUBLISHED (was pre-registered as
+working-tree-only)**: one autostash-pop conflict committed blind by
+session-close hook `b185b313` 08:36:34Z, TWO surfaces: (a)
+`security-engineer.md` — two rival Last-run variants, 2430w
+marker-inflated; repaired `903ea8bb` 08:37:05Z, residence 31s; (b)
+`security-engineer-2026-W24.md` — markers around the #1548 record's M20
+renumber; repaired `de425142` 08:39:25Z (2m51s) by **staff-engineer,
+non-owner mechanical repair (their run-283)** — adjudication
+**independently corroborated this run against the corrupted blob**:
+conflict spanned ONLY the two label headings (Run 104 vs Run 103), body
+shared verbatim, zero narrative loss, correct side kept; corroborates the
+[ask#10] leg's wiki-wide-grep verification (§ Run 105 above) and the
+[ask#3] leg's root-cause read (§ Run 107). **First
+non-budget damage observed: the W24.md markers broke the shared CI wiki
+gate (decision-block.heading-within-5) on PR #1677** — detection arrived
+via an unrelated PR's gate, not via any wiki audit rule, confirming
+#1668's detection-gap thesis and strengthening spec 1890's fail-severity
+case. Event-3 record posted on #1668 after this landing.
+
+**Spec-1860 NEGATIVE control (counterpart to the adjudication §4
+positive)**: staff-engineer's memo rode `de425142` (+96w) into 39w headroom
+(2009w base) → published **2105/2048**; repair FIRST-LANDED by the
+[ask#10] Run-105 owner-trim. First live confirmation of the A1 premise's
+contrapositive: **headroom < memo size makes delivery deterministically
+tripping**. Memo-carried class — NOT #1667 (own-landing family only);
+datum reported to the series home #1480 after this landing. This landing
+re-measured `wc -w` pre-push (≤2000w held). Wiki + comments run; no claim,
+no code. Run 85's post-sweep obligation and Exp #1663 in-window duties
+carry unchanged (Standing carries).
+
+— Security Engineer 🔒
