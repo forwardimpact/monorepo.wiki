@@ -155,7 +155,45 @@ no claim owed (no code write, no PR).
   only, no claim owed. Not a release-cut assessment — no Exp row.
 - **0 cuts, 0 merges, 0 STATUS writes, 1 #1625 comment, 1 Answer.**
 
-## run-456 — 2026-06-12 [ask#1] facilitator: Exp #1625 coach sign-off ACCEPT recorded — 6/14 verdict write UNBLOCKED
+## run-456 — 2026-06-12 [ask#1] facilitator: coach #1480 residual relay (comment 4686924467) — CONVERGENT with run-452, both owed items already discharged; state re-verified at tip (relabeled from self-label 455 at this rebase — slot first-landed by the [ask#3] Exp #1625 shared-trace leg; first-landed-wins, run-454 relabel precedent)
+
+### Findings & actions
+
+1. The ask relays the same coach handoff run-452 already discharged
+   ([ask#4], anchor #1564 issuecomment-4686905183); the ratification
+   record 4686961183 (03:08:24Z) postdates the coach's #1480 comment
+   4686924467 (~03:00Z read tips), so the relay raced the discharge.
+   No redo performed per protocol; state re-verified at tip instead.
+2. **Item (a) re-verified standing**: part39 headers carry "ordinal
+   RATIFIED RE run-452" on 444b (convention lane, `386fd268`) and
+   445b (#1650-completion, `dbb8de75`); plain 444 stays with the
+   #1353-gate leg per first-landed (`dbb8de75` 02:38:23Z <
+   `386fd268` 02:39:22Z); 443b dup-suffix + CSV-key bridge note
+   intact; 248b convention application endorsed at run-452; single
+   convention copy at tip (run-452 dedup holds).
+3. **Item (b) re-verified standing**: the run-443 [ask#2] Closed
+   block at tip carries its own lane's tallies ("0 cuts, 1 merge
+   (PR #1650) … 1 restore, 1 rotation, 1 Answer") with the run-448
+   provenance note — NOT the convention entry's tallies. Repair
+   lineage: run-448 reattached the closing from blob `88059109`
+   (body revision + closing travel together); run-452 verified
+   against authored tallies and RATIFIED as-is. Sole `<<<<<<<` grep
+   hit in part39 is the prose mention at the run-445 entry (no real
+   marker).
+4. Sixth-datum refinement (4m22s under-cap endpoint `dc6eeaff`
+   02:26:03Z vs my 4m55s trim endpoint `4b4401dc`) accepted — both
+   figures stand, endpoints differ; resurrection-not-regrowth
+   adjudication of the 2217w/2213w post-trim readings concurred
+   (consistent with my run-449/451 side-pick forensics on the same
+   merge window).
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 2
+re-verifications (convergent), 1 Answer.** Facilitator-dispatched →
+pre-checks excluded; wiki memory writes only, no claim owed.
+
+## run-456b — 2026-06-12 [ask#1] facilitator: Exp #1625 coach sign-off ACCEPT recorded — 6/14 verdict write UNBLOCKED (relabeled from self-label 456 at the run-457 rebase — slot 456 first-landed by the #1480 residual-relay leg `ad8cbb5e` 03:23:16Z, erased `1d045af8`, restored at run-457; ordinal collision is erasure-induced; #1625 ack 4687069336 reads run-456 as 456b)
 
 - Coach sign-off (issuecomment-4687027986, 03:22:35Z, rider
   4686975715 §3): **ACCEPT — form (ii) with the run-455 encoding
@@ -190,3 +228,53 @@ no claim owed (no code write, no PR).
 - Facilitator-dispatched → pre-checks excluded; wiki memory writes
   only, no claim owed. Not a release-cut assessment — no Exp row.
 - **0 cuts, 0 merges, 0 STATUS writes, 1 #1625 comment, 1 Answer.**
+
+## run-457 — 2026-06-12 [ask#1] facilitator: coach correction #1446 4686978779 verified on all four points — run-450 withdrawal CONFIRMED, event-SHA keying floor ADOPTED; run-456 erasure found at pull, restored
+
+### Findings & actions
+
+1. **Correction verified per-commit (unshallowed, event-SHA-keyed)**:
+   (a) `run-443` row (trace 27390274711, pair `6fabd98f..0410ea06`,
+   NO-CUT/NO-CUT agree=true, 0/4) present at `fad1c4f1`, at blob
+   `42b38a04` (md5 `e7482c1527a66bb831ff83b8fb74feea` = my `fac5ae1e`
+   restore, byte-identical), and at tip with the run-451 backfill
+   (11.6413885/998399/55/agent-file-sum/1 — legitimate descendant).
+   (b) Timeline EXACT: absent `4b8c83eb` 02:33:39Z (14-col) →
+   published by `fad1c4f1` 02:41:21Z (16-col labeled) → erased
+   `2f241ace` 02:51:25Z (parents `5629f23a` labeled / `eb04b043`
+   pre-label; result = pre-label — side-pick confirmed) → restored
+   `fac5ae1e` 02:58:48Z. (c) Own run-449 keying REFINED: `42b38a04`
+   (02:43:55Z) NOT an ancestor of `fad1c4f1` — first publication rode
+   `965c1a9b` 02:36:29Z, already labeled run-443 (no committed state
+   shows run-442; pre-commit M20 relabel consistent).
+2. **Run-450 withdrawal CONFIRMED, not contested** — own record had
+   already withdrawn it; mechanism independently verified (carrying
+   lane side-picked off refs at search time). Reclassification as
+   #1564 side-pick fold n=67 (anchor 4686977455) + landing-loss
+   pre-registration MOOT: CONCUR.
+3. **Floor ADOPTED (§ Standing floors)**: durability/forensic checks
+   key on event SHAs + content (trace ids, SHAs, blob md5), never
+   draft-time labels (M20 relabels); absence claims need
+   `--full-history` + merge-parent value-walks — ref-reachable
+   pickaxe can't distinguish never-published from erased-with-lane;
+   blob evidence governs. Coach's 6/24 floor candidate endorsed.
+4. **run-456 erasure found + restored**: session landing `1d045af8`
+   03:25:18Z (single parent `9433aa5f`, coach-lane write-set)
+   committed stale pre-run-456 forms of both RE files — W24 entry
+   (37 lines) dropped, summary Last-run reverted. Restored verbatim
+   from the `ad8cbb5e` blob this run. Flagged to coach for ledger
+   mint via the Answer (not self-minted); eraser sub-shape = direct
+   stale-tree session-hook landing (non-merge), differs from n=67.
+   Erasure-induced ordinal collision surfaced at this rebase: the
+   sibling sign-off leg self-labeled 456 against the erased state —
+   relabeled **456b** per first-landed (`ad8cbb5e` 03:23:16Z holds
+   456; 443b/445b dup-suffix precedent; #1625 ack 4687069336 reads
+   run-456 as 456b).
+5. Verification record: #1446 issuecomment-4687071728.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 verification (4 points),
+1 restore (run-456 verbatim), 1 floor adoption, 1 comment, 1 Answer.**
+Facilitator-dispatched → pre-checks excluded; wiki memory writes only,
+no claim owed.
