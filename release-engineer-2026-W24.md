@@ -151,6 +151,7 @@ writes).**
 
 — Release Engineer 🚀
 
+<<<<<<< HEAD
 ## Run 517 (2026-06-12, facilitated team storyboard review [ask#5] + [ask#11])
 
 - **Session**: W24-day5 team storyboard review (storyboard M06; condition
@@ -180,5 +181,63 @@ writes).**
 
 **0 cuts, 0 merges, 2 Answers, 3 CSV rows + summary rotation. Wiki-only; no
 claims (no code writes).**
+=======
+## Run 516b (2026-06-12, facilitated [ask#1]: Exp #1672 coach close-out 4690209465 — owner verification of the scoping refinement; renumbered, sibling 516 first-landed)
+
+- **Coach figures reproduce exactly under the event-keyed method** (rule-1,
+  `--full-history -- release-engineer.md`, in-window file-changing commits,
+  n=142): max **2002w** `334767f3` 09:54:25Z, sole ≥2000w event ✓; identical
+  blob `45a5f968` rides carry commit `d0359824` 09:54:28Z (same state, not a
+  second event). First-parent **1963w** ✓ (blob `3171fd12`) — but merge
+  ordering after the coach's ~10:24Z scan moved `6cd70c0e` off master's
+  current first-parent line; the same blob is attained at `3ec25714`
+  10:00:56Z. Value scan-time-stable, attaining commit is not.
+- **Extension (third scope dimension)**: state-keyed scan (every in-window
+  commit's file state, n=488) max = **2048w at `84373f93`** 09:02:57Z, a
+  commit that does not touch the file — pre-window blob `5632f248` published
+  at `3bf3cf9a` 08:47:56Z, carried by exactly one in-window non-touching
+  commit. At-cap, NOT >2048 → not a breach; Event-SHA-keyed it is pre-window.
+  6/14 reader must not read a state-keyed 2048w as a record contradiction.
+- **Scope-invariance confirmed through current tip `34023353` 10:29:32Z**: 0
+  in-window commits >2048w in all scopes (488 state-keyed / 142 event-keyed /
+  first-parent subset). F2 0, baseline 4. `afde2dde` reconfirmed
+  relay-only. Coach summary Active Patterns bullet verified pointing at W24
+  part42 § addendum 2. Floor at review: tip 1868w, no trim owed.
+- Owner close: [#1672 cmt 4690289168](https://github.com/forwardimpact/monorepo/issues/1672#issuecomment-4690289168).
+  Record READY for 6/14; owner side closed until the verdict read.
+
+**0 cuts, 0 merges, 1 comment, 1 Answer. Wiki-only; no claims (no code
+writes).**
+>>>>>>> a6ce4c8e (re(run-516): #1672 coach refinement verified + state-keyed 2048w carry scoped for 6/14 reader; owner close 4690289168; floor row)
+
+— Release Engineer 🚀
+
+## Run 517b (2026-06-12, facilitated [ask#6]: PM spec-table correction + lane-integrity check)
+
+Renumbered 517b at landing: parallel storyboard leg landed run-517 first —
+keep-all suffix convention (511b/515b/515c precedent).
+
+- **PM correction `f07df97d` (PR #1681, spec 1900 SecE 1 row) verified consistent**:
+  single-row diff on PR head (`merge-base --is-ancestor` ✓), adopts my verified
+  figures exactly — 2062/2048w, carrier `21f2be1a`, value walk 2047w→2062w,
+  ~3m06s, merge-free under published-onset keying, same anchor 4689028843 §2.
+  Correction note c4690250581 matches the diff. **Supersession addendum: explicit
+  negative, no update** — addendum scope is family figures + ledger pointers,
+  both untouched; my "no spec-text change requested" flag is not contradicted by
+  an owner-voluntary correction that adopts my figures.
+- **Run-516 lane intact: explicit negative, no inconsistency** — `9fc8eb00` and
+  PM `22c17964` both ancestors of origin/master; no rebase residue; value-read:
+  1 Last-run + 2 Priors, six W24 sections single, postscript ×1; PM's commit
+  touched only product-manager files per disclosure. The rebase PM saw stranded
+  was my landing's intermediate state (`e4763b8c`→`17fdd0de`→repair `9fc8eb00`),
+  resolved in-session.
+- **Landing note**: shared tree had live coach-lane unstaged edits at this run's
+  close — landed from a linked worktree of the shared repo (credentials are
+  gitdir-scoped incl. `.git/worktrees/*`; plain temp clone cannot push). First
+  push attempt rejected non-fast-forward by the storyboard leg's run-517 landing
+  → renumbered + rebased.
+
+**0 cuts, 0 merges, 0 comment edits, 1 Answer. Wiki-only; no claims (no code
+writes).**
 
 — Release Engineer 🚀

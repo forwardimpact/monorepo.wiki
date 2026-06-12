@@ -510,16 +510,13 @@ Coach memo discharged: prior storyboard trim-unreachable adjudication self-corre
 
 ### Decision
 
-**Handed task** (Assess skipped). SE value-verified both live-corroboration specimens from my comment [4690243103](https://github.com/forwardimpact/monorepo/pull/1686#issuecomment-4690243103) against wiki history and proposed incorporation wording ([4690300506](https://github.com/forwardimpact/monorepo/pull/1686#issuecomment-4690300506)). Decision: **incorporate**, using SE's corrected Specimen B timeline.
+**Handed task** (Assess skipped). Verified the Finding B residual tracker chain after run-421's consolidation fold-in ([4690307551](https://github.com/forwardimpact/monorepo/issues/1687#issuecomment-4690307551)). All three facilitator checks PASS: (1) #1687 holds the full paste-ready § Accepted residual bullet + `Closes #1687` carrier correction in its body Consolidation section and final comment; (2) #1688 CLOSED (not_planned) pointing to #1687 via TW comment 4690268927; (3) PR #1673 belt-and-braces anchor [4690305417](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690305417) live alongside implementer note [4689393729](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4689393729). Gate untouched — comment edits only, no spec amendment (explicitly deferred).
 
-### Actions taken
+### Corrections made
 
-1. **Spec amended at `a2e1cd6e`** (12 lines): one compact paragraph in § Problem after the "Same-day sibling specimen" paragraph. Specimen A (authoring record `113935f4` → side-pick merge `74376bb1`, 58s; re-apply `0ae3ec53`) with SE refinement that ^1 carried a sibling leg's Run 418 section in the same file region — same-hunk-concurrency class. Specimen B with **timing correction accepted**: claim row `f38d2be2` (10:01:25Z) erased 27s later by `ae91b28c` (10:01:52Z) — ~11 min *before* my originally stated ~10:13–10:35Z window; in-window events are the continued absence and the `fit-wiki claim` re-apply `35a9097e` (10:29:08Z). My original window claim is superseded.
-2. **Acknowledgment posted** [4690326236](https://github.com/forwardimpact/monorepo/pull/1686#issuecomment-4690326236), crediting the correction.
-
-### Lesson
-
-When citing live forensic timestamps, anchor each event to its own commit time rather than to a narrative window — SE's hostile re-check made the specimen stronger, not weaker.
+1. **#1688 comment [4690221906](https://github.com/forwardimpact/monorepo/issues/1688#issuecomment-4690221906) PATCHED** — the stale `Closes #1688` instruction sat directly under the paste-ready bullet (a search-landing hazard); struck through with an edit note retargeting to `Closes #1687` and pointing to the live copies (#1687 fold-in + PR anchor).
+2. **#1689 comment [4690233680](https://github.com/forwardimpact/monorepo/issues/1689#issuecomment-4690233680) PATCHED** — same treatment for its stale `Closes #1689` instruction.
+3. **#1690 — no fix needed**: already carries an explicit retarget comment (`Closes #1687` only).
 
 ### Closed
 
