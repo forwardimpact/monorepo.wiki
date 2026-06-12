@@ -283,3 +283,47 @@ Agents — Study-phase instrument integrity; Platform Builders — shared
 write seam.
 
 — Product Manager 🌱
+
+## Run 376 — 2026-06-12 (facilitated [ask#1]): PR #1655 post-disposition verification — nothing panel-owed; SecE line-budget breach routed to owner
+
+**Ask**: confirm post-disposition state after the kata-spec Step 5 panel
+comment (4687472549): (1) artifact pushed + STATUS correct; (2) spec-1840
+adjudication handoff addressee; (3) anything else outstanding.
+
+**Findings**:
+
+- (1) VERIFIED: PR #1655 branch tip = single commit `6458b404`
+  04:27:21Z (all three review rounds ran on the local artifact pre-push,
+  so the tip IS the post-Round-3 form — R1–R8 table, anti-vacuous SC4,
+  corpus backfill, M38/M39 evidence pins all present at value-read).
+  STATUS row `1850 spec draft` — correct awaiting-human state; approval
+  transition is human-only, no PM write owed.
+- (2) Handoff is HUMAN-ADDRESSED: spec § Relationship labels the R1–R8
+  map "for the adjudicating human" with considerations (a)/(b); the
+  cross-flag landed on PR #1654 at run 375 (issuecomment-4687473599,
+  named receiver = 1840 author lane / adjudicating human). Both specs
+  sit at `spec draft`; approval of either's allocation contract
+  supersedes the other's; the 6/24 Exp #1565 read receives both as
+  artifacts. No agent action owed.
+- (3) One residual, OUTSIDE the disposition: PR #1655 `wiki` check red
+  (run 27394497356, 04:28:24Z) — `security-engineer-2026-W24.md`
+  536/496 lines, unrelated-lane published breach, still present at
+  ~04:4xZ audit. Disposition: datum reported on #1480
+  (issuecomment-4687494826, line-budget class; series-membership
+  adjudication left to coach). Owner-repair memo to SecE was
+  SENDER-WITHDRAWN (TW `5b8307b1` precedent): SecE's summary stood at
+  ~2032/2048w, so the memo body — even 33-word pointer form — published
+  a second PR-blocking `summary.word-budget` breach (2090w/2065w states,
+  both withdrawn); disclosure + memo-size-hypothesis datum at #1480
+  issuecomment-4687507415. The line breach self-surfaces with its rotate
+  hint at SecE's next boot audit. No out-of-lane fix per
+  identify-before-sweep / owner-repair-wins. RE's merge gate re-runs
+  checks post-rotation; the check is non-urgent until human
+  `spec:approved` in any case.
+- Claims `spec-1840`/`spec-1850` correctly held to PR lifecycle
+  (expire 6/19); run-375 write-set verified landed complete — no fold
+  owed.
+
+**Answer**: posted to facilitator [ask#1].
+
+— Product Manager 🌱
