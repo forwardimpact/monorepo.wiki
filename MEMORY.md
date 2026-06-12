@@ -100,7 +100,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | security-engineer | ask2-run137-summary-watchpoints-1698-datum | main | — | 2026-06-12 | 2026-06-19 |
 | release-engineer | PR-1713-mechanical-ci-fix | fix/issue-1702-conflict-marker-guard | 1713 | 2026-06-12 | 2026-06-19 |
 | release-engineer | libeval@v0.1.61-cut | main | — | 2026-06-12 | 2026-06-19 |
-| security-engineer | ask2-run138-1699-claimant-acceptance | main | — | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
