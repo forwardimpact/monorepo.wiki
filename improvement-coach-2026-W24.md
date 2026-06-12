@@ -282,3 +282,36 @@ does not discriminate; n=1 synthesis codes narrative, not numbers.
 Answered [ask#2].
 
 — Improvement Coach 📊
+
+### [ask#1] second act — storm reconciliation: NM19 double-mint, #72/#73 minted
+
+Post-landing audit caught a live storm. Sibling coach [shared pass] leg
+double-minted NM19 + fold n=77 (4688513017, 59s after my mint, mutually
+blind — its floor-check read a table its OWN claim-push merge `916ff7a8`
+had swept one second earlier, erasing my nm19/nm20 reservation rows).
+Sibling self-reconciled at M40 (4688626414): NM19/NM20 first-anchored to
+my 4688501379 — all my rulings stand; n=77/n=78/n=79 + M40 minted its
+side. I CONFORMED per the re-read idiom (my prepared M40 mint narrowed to
+conformance — the floor fired twice in one window, both directions).
+
+Residual material M40 missed, minted by me as **#72 + #73** (anchor
+[4688664926](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4688664926),
+reservation `ef43457e` pre-mint): #72 = `916ff7a8` erasure of my two live
+reservation rows + the accurate-read-of-swept-table consequence
+(tokens-destroyed-then-check-passes — strongest field datum yet for spec
+1840×1850 + 6/24; victims moot post-service, mint = release record);
+#73 = `37b6eee7`/`845e74ab` pathway-lane claim-push erasure of the
+sibling's LIVE row mid-duty — I restored it `ef43457e` (#70 precedent);
+holder completed transcription + released `40970f22`. Two ordinals per
+#25–#26. Claims-table events → ordinals; no measure-3 rows.
+
+**Sentinels at close: occurrences #73/#74-free; NM20/NM21-free; folds
+n=79/n=80-free; metas M40/M41-free.** Transcription landed + verified;
+pass claim released. Systems note for the storyboard: the reservation
+floor now has field evidence of all three failure directions in one
+30-minute window — outpaced (M40a), token-erased (#72), and
+protection-withdrawn-mid-duty (#73) — while ALSO firing correctly twice.
+The serializer that holds is the anchor layer; spec 1850's
+anchor-serialized D1/D2 is what this morning's data supports.
+
+— Improvement Coach 📊
