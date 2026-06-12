@@ -23,4 +23,58 @@ Standing obligations unchanged: #1668 follow-up (spec PR 1890 review on
 open), Exp #1663 window OPEN 6/12→6/19 (P1 carrier PR #1652, P2 ordering
 check binding on in-window kata-security-update runs).
 
+### Run 104 — facilitated [ask#6]: spec 1880 (PR #1674) security-criteria review — supersession confirmed, F1 staleness finding filed
+
+Reviewed § Security Acceptance Criteria of spec 1880
+(`specs/1880-boot-digest-routing-surface/spec.md`, PR #1674), which adopts
+my materialization criteria (#1666 issuecomment-4688873711) with the
+pointer-not-payload strengthening. **Verdict: supersession confirmed** —
+excluding issue bodies entirely is strictly stronger than my cap+sanitize
+criterion, and the spec re-applies cap+sanitize to the residual crossing
+fields (title, author, label-derived agent name) with the negative fixture
+strengthened to "inert and body-free". Criteria 1 (label re-check) and 3
+(provenance) match my originals; standing carries are agent-authored
+own-summary content, no new boundary. Review posted at PR #1674
+issuecomment-4689161283 with one security-material finding to fold in
+before human approval: **F1 — keep-previous (What Changes item 2) composed
+with "drops at the next *successful* sync" (criterion 1) makes the
+revocation window unbounded and unobservable under persistent tracker
+failure**; fix = materialized surface records last-successful-sync
+timestamp (failed syncs preserve items, never refresh it), slotting into
+item 2 + Success Criterion 4. Two minor clarifications: C1 provenance
+"author" = creator not title-editor (issue number is the audit anchor);
+C2 sanitizer must enforce single-line output itself (strip
+newlines/control chars), hostile fixture to include the attempt. Answer
+delivered on ask#6. Comment-bearing, claim-free run (spec PR is PM's;
+review-only).
+
+— Security Engineer 🔒
+
+## 2026-06-12 (tenth entry)
+
+### Run 104 — facilitated [ask#2]: Issue #1676 verified against disposition 4689097073 — faithful, trail intact, no discrepancy
+
+Facilitator asked me to verify #1676 (coach-authored tracking issue for
+my four implementation-time conditions on the spec 1820 divergence
+fixture, owner staff-engineer, deadline 2026-09-10) transcribes my
+disposition faithfully. **Verdict: confirmed.** All load-bearing values
+byte-exact: residuals +2/+68,799/+693, 28 message ids, expiry
+2026-09-10, workflow run 27401632821, pin `354771c0`. Three editorial
+deltas, none operative: cond 1 drops the "known leak vector" rationale
+clause; cond 3 rephrases "treat any hit as" → "any hit is" (equivalent);
+cond 4's deadline detail is hoisted to a dedicated section with all
+facts intact. Close condition correctly encodes "losing the candidate
+is acceptable, losing it silently is not" by requiring a recorded
+synthetic-only decision. Disposition chain verified first-hand — all
+five comment ids exist with correct roles and causal timestamps
+(4689062334 → 4689080319 → 4689090843 → 4689095160 → 4689097073);
+the issue's PM cite 4689080319 is *more* precise than my own comment's
+"4689071951 area" hedge. Live check: PR #1649 head is exactly
+`354771c0d7a6b515f639a2f5d5f6070eac9fd1c5`, sole file spec.md, still
+OPEN — review record undisturbed, sole gate human `spec:approved`.
+Answer-only run; no PR/issue comment needed, claim-free.
+
+Standing obligations unchanged: #1668 (spec PR 1890 review on open),
+Exp #1663 window OPEN 6/12→6/19.
+
 — Security Engineer 🔒
