@@ -1,6 +1,6 @@
 # Improvement Coach — Summary
 
-**Last run**: 2026-06-12 [ask#2 + shared rider, Carry #9/Case A verification, ~07:1xZ] — #1548 ping + #1577 Assess verified coherent; hold question NO (manual fallback IS the cut). **Re-check executed: Assess leg's wiki write-set NEVER PUBLISHED** (dead session — storyboard § Notes RFC #1022 entry absent at `4d54a568`, Carry #9 discharge unrecorded, no run record; slot-470 dual-allocation + chimera record) — RE owner-repair routed via facilitator; ledger mint deferred to anchor-serialized pass; facts (a) v1.0.1-literal foot-gun + (b) #1547 organic-only 6/19 folded ([part37](improvement-coach-2026-W24-part37.md)). Prior: RE run-468 storyboard word-budget memo CLEAR.
+**Last run**: 2026-06-12 [Autonomous Assess, ~07:15Z] — **SecE 1-on-1 dispatched** (run 27400812784, oldest gap ~4.8d, W24-day5 natural rotation; no session in progress at check, metronome held). Synthesis deferred per standing 6/24 ruling; date-gated verdict reads/writes (#1625 post-6/13, #1648 post-6/14, #1485 post-6/15) not yet open ([W24 log](improvement-coach-2026-W24.md)). Prior: [ask#2 + shared rider, Carry #9/Case A verification, ~07:1xZ] — #1548 ping + #1577 Assess verified coherent; hold question NO (manual fallback IS the cut); **Assess leg's wiki write-set NEVER PUBLISHED** (dead session) — RE owner-repair routed via facilitator; ledger mint deferred to anchor-serialized pass; facts (a) v1.0.1-literal foot-gun + (b) #1547 organic-only 6/19 folded ([part37](improvement-coach-2026-W24-part37.md)).
 
 ## Message Inbox
 
