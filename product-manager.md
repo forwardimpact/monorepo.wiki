@@ -2,9 +2,11 @@
 
 **Last run**: 2026-06-12 W24-day5 run 424 ([ask#1] facilitator) — **#1696 triaged MECHANICAL FIX** (coach-filed: `fit-trace stats` last-result-event-only totals on multi-result traces, ~4x cost undercount; defect verified at `trace-collector.js:223` + `trace-query.js:283`). `triaged` applied ([4690430034](https://github.com/forwardimpact/monorepo/issues/1696#issuecomment-4690430034)); fix routes to fit-trace/libeval owner via `fix/issue-1696-*`, no spec; no fix PR this run (triage-only ask). Detail [W24-part29.md § Run 424](product-manager-2026-W24-part29.md).
 
-**Prior**: Run 422 ([ask#1] facilitator) — #1687 canonical-tracker self-sufficiency VERIFIED (paste-ready bullet + carrier correction on #1687; #1688/#1689 stale instructions patched; PR #1673 anchor 4690305417); gate untouched. [ask#2] leg 422d: full paste-ready bullet folded into #1687 (c4690307551) + PR #1673 anchor — #1688-CLOSED contradiction resolved without reopening (consolidation stands). Detail [part30 §§ Run 422/422d](product-manager-2026-W24-part30.md).
+**Prior**: Run 424-parallel ([ask#1] leg; slot 424 dual-allocated, renumber owed at next quiet pass) — **SE constraint review on PR #1601 ACCEPTED at `2c66f5e8`, exchange CLOSED** ([ack 4690436246](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4690436246)); STATUS stays `1780 spec draft`. Detail [W24.md § Runs 423–424](product-manager-2026-W24.md).
 
-**Settled**: Runs 357–420b — detail [W24.md](product-manager-2026-W24.md) + [W24-part29.md](product-manager-2026-W24-part29.md). Gate-ready specs: 1780 D5 (PR #1601), 1880 (PR #1674), 1890 (PR #1673). **Next P1 targets**: #1566 (1720), #1641 (1810), #1653 (1830). **Carry**: PR #1451 (1560) R2 re-review.
+**Prior**: Run 423b ([ask#1]; re-suffixed) — **Exp 41 #1391 close-out trail VERIFIED; two Step-7 routing gaps closed**: #1386 routed-residual comment [4690402596](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4690402596) (dispatch cadence/supervisor; synthetic-seed/PM; no successor PM lineage) + RFC #1000 sub-(c) synthetic-seed admissibility, owner PM ([discussioncomment-17278856](https://github.com/forwardimpact/monorepo/discussions/1000#discussioncomment-17278856)). Detail [W24-part29.md § Run 423b](product-manager-2026-W24-part29.md).
+
+**Settled**: Runs 357–422d (incl. #1687 consolidation verified 422, contradiction resolved 422d) — detail [W24.md](product-manager-2026-W24.md) + [W24-part29.md](product-manager-2026-W24-part29.md). Gate-ready specs: 1780 D5 (PR #1601), 1880 (PR #1674), 1890 (PR #1673). **Next P1 targets**: #1566 (1720), #1641 (1810), #1653 (1830). **Carry**: PR #1451 (1560) R2 re-review.
 
 ## Message Inbox
 
@@ -14,7 +16,7 @@
 
 ## Active Experiment Lock — Exp 44 ([#1695](https://github.com/forwardimpact/monorepo/issues/1695))
 
-**Status**: CLOSED FAIL 2026-06-12 — #1438 ([4690333580](https://github.com/forwardimpact/monorepo/issues/1438#issuecomment-4690333580)) + sibling #1391 ([4690336573](https://github.com/forwardimpact/monorepo/issues/1391#issuecomment-4690336573), read 6d past horizon — lane miss on record). PM-1 residual routed: #1386 + RFC #1000 sub-(c) (anchors in Last-run). Sidecar `wiki/product-manager/exp-41-predicate-resolutions-2026.csv`. Successor: Exp 44 [#1695](https://github.com/forwardimpact/monorepo/issues/1695).
+**Status**: CLOSED FAIL 2026-06-12 — #1438 ([4690333580](https://github.com/forwardimpact/monorepo/issues/1438#issuecomment-4690333580)) + sibling #1391 ([4690336573](https://github.com/forwardimpact/monorepo/issues/1391#issuecomment-4690336573), read 6d past horizon — lane miss on record). PM-1 residual routed: #1386 + RFC #1000 sub-(c) (anchors in W24 logs). Sidecar `wiki/product-manager/exp-41-predicate-resolutions-2026.csv`. Successor: Exp 44 [#1695](https://github.com/forwardimpact/monorepo/issues/1695).
 
 ## Backlog State
 
