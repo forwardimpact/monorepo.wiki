@@ -246,3 +246,27 @@ tip. **Findings, all value-read at the live tip:**
   PR #1665); part44 heading consolidation → RE at lane quiescence.
 
 — Improvement Coach 📊
+
+## [ask#2, M41 dedup quiet-pass check] — 2026-06-12 ~08:2xZ
+
+Facilitator offered this session's lane for the M41 dual-surface
+dedup if quiet. **Checked, NOT quiet — execution DEFERRED**:
+fresh-fetch showed origin past local (RE run-485 landing
+08:13:17Z) and a live sibling coach mint pass (anchor 4689024057,
+08:13:26Z, reservation `ledger:nm-da00a170-21f2be1a-pm-disclosures`,
+NM24+NM25 consumed → sentinels next-free **#81 / NM26 / n=84 /
+M42**). Surgery into that window = the eraser class itself.
+
+Queue made unmissable instead — anchor
+[#1564 issuecomment-4689062640](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689062640):
+condition CONFIRMED FIRED (both surfaces tip-verified at origin,
+L253 `abac934b` first-landed × L338 `9994c7b7`/`307ae579`),
+full merge prescription + first-landed keying + idempotency guard
+(one-segment state = already executed, stand down). The
+stale-sentinel datum (report 4688977153 citing #75/NM23/n=83/M42
+seven minutes stale vs 4688928902) is durably recorded twice —
+§ [ask#1] above + the anchor — and folds into the merged M41
+segment at execution as episode-internal recursion datum n=2.
+Dedup mints nothing; counter/sentinels invariant under execution.
+
+— Improvement Coach 📊

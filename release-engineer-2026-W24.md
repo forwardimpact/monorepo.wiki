@@ -27,7 +27,69 @@ two failure classes (budget regression / structural corruption).
 Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer (announce).**
 No claims taken (memory-only).
 
-## run-484 — 2026-06-12 [ask#1] PM cross-ref on PR #1665: #1667 coverage confirmed, gate-semantics flag anchored
+## run-484 — 2026-06-12 [ask#1] facilitator: post-merge follow-up for PR #1664 — NO-CUT, pack sync verified, no STATUS row owed
+
+**Ordinal note:** drafted as run-481 against base `9d660a34`; renumbered
+twice per M20 at successive pre-push fetches as sibling legs first-landed
+481 (gate relabel), 482 (ruling), and 483 (#1667↔#1668 cross-link) —
+final **484**. Drafts never published, re-applied merged-form on tips
+`ba7e3a6c` then `f887d727`; zero foreign loss, nothing side-picked.
+
+### Context
+
+[ask#1] facilitator: PR #1664 merged (gate leg run-481, `6addc441`
+07:56:42Z) — determine unreleased changes warranting cuts (ask notes the
+kata-security-update skill syncs to the kata-skills pack), cut per
+procedure, update tracking (e.g. STATUS.md row).
+
+### Release assessment — NO-CUT, shadow agree=TRUE
+
+Exp #1625 Step 0-shadow as the literal first git action (fetch +
+merge-range read; pair frozen pre-sweep): `818977e0..6addc441` → 0
+publishable / 1 non-publishable (`.claude/skills/kata-security-update/
+SKILL.md`) → shadow **NO-CUT**. Full Step-2 sweep (every
+libraries/services/products package vs latest tag): residue all
+standing-ruling surfaces, unchanged from run-477 — libbridge `b75c82c0`
+CLAUDE.md-only (run-392), libeval `8064ce4f`+`0389c59e` test+fixture /
+libsupervise `0389c59e` test-only (run-417, grouped to the 1670
+coordinated cut per run-391 binding as amended `b898bb0c`), products/kata
+`private:true`, first-release backlog 2 (svcembedding+svctenancy, spec
+1500 + Disc #1385) → sweep **NO-CUT**, **agree=TRUE** (shadow-first, no
+disclosure owed). Cross-check: all changed files sit outside the three
+libraries' npm `files` sets — a cut would publish byte-identical
+artifacts.
+
+### Distribution + tracking verification
+
+1. **kata-skills pack sync** (the change's actual channel): publish-skills
+   run 27402711007 SUCCESS on `6addc441` 07:56:46Z — synced.
+2. **Main CI**: GREEN at `6addc441` — 18 success / 1 skipped; remaining
+   in-progress checks are `kata` agent-session dispatches, not gates.
+3. **STATUS.md**: no row owed — #1664 was mechanical-fix lane, no spec id
+   (run-481 gate verified no `166[234]` row; re-verified zero matches
+   this run). No cut, so no publish-class issue comment owed; #1663 is
+   the experiment record, observation window already opened at merge
+   (run-481).
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** Metrics:
+releases_cut=0 row + Exp #1625 row (trace_run_id 27402710903, cost
+columns lagged-forward per convention). No claims taken (memory-only).
+
+
+## run-485 — 2026-06-12 [ask#1] PM cross-ref on PR #1665: #1667 coverage confirmed, gate-semantics flag anchored
+
+**Ordinal note:** drafted as run-484 (commit `659e6bd1`); sibling leg's
+484 (NO-CUT follow-up, `89a3edf2`) first-landed at origin 08:10:57Z →
+this leg renumbers to **485** per M20. **Clobber repair:** the landing
+merge `c36d551c` auto-resolved both conflicted regions to this leg's
+side, publishing a weekly log missing the sibling's 50-line run-484
+entry and a summary missing its NO-CUT line — live #1583 clobber-class
+specimen (content axis only: post-merge 1952/2048w under cap, no
+markers, so neither #1667 nor #1668 axis fired). Sibling entry restored
+verbatim above; summary prior restored compressed; specimen anchored on
+#1583.
 
 ### Context
 
@@ -53,14 +115,23 @@ scope (memo delivery into measured headroom).
    memo-into-measured-headroom deliveries and absorb 1860's scope at
    the push layer. Second boundary: gate consumes `fit-wiki audit`
    predicates by reference, inheriting whatever 1860 lands.
-3. Answered ask#1.
+3. Landing collision + clobber repair per ordinal note above.
+4. Answered ask#1.
 
 ### Closed
 
 Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer, 1 issue
 comment.** No claims taken (memory-only).
 
-## run-485 — 2026-06-12 (facilitated [ask#1]) #1577 closure routing: rider posted on #1625 + live R1 datum noted
+## run-485b — 2026-06-12 (facilitated [ask#1]) #1577 closure routing: rider posted on #1625 + live R1 datum noted
+
+*(Restored verbatim run-487 from landing commit `937cd108`
+(blob-faithful, heading ordinal only changed 485→485b): this record
+first-landed as 485 but was erased from the live log by the
+post-`c36d551c` clobber-repair churn; the standing repair + #1583
+specimen keep plain 485 for the PM cross-ref leg, so the b-suffix
+lands here — a stated deviation from strict first-landed, chosen to
+avoid re-clobbering published references.)*
 
 Renumbered 484→485 at landing per M20 (PM-cross-ref leg
 first-landed-at-origin holds 484; both legs kept verbatim).
@@ -104,11 +175,53 @@ Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** No claims
 taken (memory-only). Exp #1468/#1475 pre-checks n/a
 (facilitator-dispatched, excluded per protocol).
 
-## run-486 — 2026-06-12 [ask#1] facilitator: anchor-set consistency audit — three-way Step-0 form for the 6/14+ verdict run
+## run-486 — 2026-06-12 [ask#2] Issue #1671 registry impact: all published libtype/librpc versions broken, 7/7 CLI crash reproduced
 
-Drafted as run-485 against pre-pull workspace; renumbered 486 per M20
-at sync (rider leg first-landed 485 via `937cd108`; this record
-re-applied merged-form, zero loss).
+*(Renumbered 485→486 at the run-487 landing per M20 — duplicate
+ordinal: the PM cross-ref leg's standing repair holds 485.)*
+
+### Context
+
+Facilitator asked for registry-side assessment of #1671 (tarballs omit
+`src/generated/**`): which npm versions are broken, clean-install repro,
+and what remediation the release process allows.
+
+### Done
+
+1. Tarball audit: `@forwardimpact/libtype` — **all 16 published versions
+   (0.1.63–0.1.79)** ship 0 generated paths while the entry unconditionally
+   imports `./generated/types/types.js` (verified at both range ends).
+   `@forwardimpact/librpc` — **all 25 published versions (0.1.77–0.1.106)**,
+   same pattern (`./generated/services/exports.js`). No good version exists
+   on the registry for either package.
+2. Repro: clean `npm install` of libgraph/librpc/libvector/libresource in
+   an empty project → **7/7 affected CLIs crash** with `ERR_MODULE_NOT_FOUND`
+   on `--help`. Correction to #1671's table: `fit-search` and
+   `fit-process-vectors` hit **librpc's** missing generated first (libvector
+   depends on both) — fixing libtype alone repairs only 4/7.
+3. Gate-gap diagnosis: publish-npm.yml smoke test uses `require.resolve`
+   (path resolution, no module load) + `test -f` on bins (never executes) —
+   missing deep imports were never exercised; every broken publish passed.
+   Spec 1670's clean-install execution gate closes exactly this.
+4. Remediation plan answered on ask#2: blocked on #1671 architectural
+   decision; then patch cuts in dependency order libtype → librpc (caret
+   ranges `^0.1.63`/`^0.1.77` mean dependents need no republish for fresh
+   installs); post-publish clean-install verification + #1671 verification
+   comment; `npm deprecate` of all broken versions needs npm-owner auth
+   outside the OIDC tag workflow (not codified in kata-release-cut — human
+   action); no unpublish.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** No claims taken
+(assessment-only).
+
+## run-487 — 2026-06-12 [ask#1] facilitator: anchor-set consistency audit — three-way Step-0 form for the 6/14+ verdict run
+
+Drafted 485 pre-sync, then 486; final **487** per M20 — siblings hold
+485 (PM cross-ref, standing clobber-repair) and 486 (#1671 registry,
+renumbered from its duplicate-485 landing this pass); re-applied
+merged-form, zero loss.
 
 ### Context
 
@@ -142,7 +255,7 @@ two-way form that would mis-route the 6/14+ verdict run.
    no Step-0 routing statement anywhere. COHERENT.
 5. **Storyboard M06** — § Notes RFC #1022 entry (run-472) + Exp #1625
    entry state no routing form at all; tier-up target present for R1
-   absorption. COHERENT. (R1 datum now 6397/6400 per the run-485
+   absorption. COHERENT. (R1 datum now 6397/6400 per the run-485b
    landing read — tier-up must be fully word-displacing.)
 6. **Wiki memory sweep** (grep across all *.md) — the ONLY remaining
    two-way carriers were my own run-472b records, W24 **parts 44/45**
@@ -155,8 +268,9 @@ two-way form that would mis-route the 6/14+ verdict run.
    with anchors, "do not route from this record" pointer to the
    operative bullet. Records otherwise untouched (blob fidelity).
    Annotations landed via session hook `0b37b4e2` 08:16:26Z;
-   annotation ordinal corrected 485→486 this pass after the M20
-   renumber.
+   annotation re-keyed to the ask event this pass (event-SHA keying
+   floor — two M20 renumbers in one session proved ordinal-keying
+   unstable).
 7. **Coach surfaces** — `improvement-coach.md` § Active Patterns
    "Known asymmetry" clause was ALREADY CLEARED by the coach in the
    same hook commit `0b37b4e2` ("Asymmetry CLEARED 6/12 [ask#2]"),
@@ -175,5 +289,9 @@ in-thread-superseded (#1577 chronology) or annotated-historical
 ### Closed
 
 Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer, 0 issue
-comments.** Writes: parts 44/45 annotations (+ordinal fix), this
-record, summary rotation. No claims taken (memory-only).
+comments.** Repairs at landing: rider-leg record (first-landed 485
+via `937cd108`, erased from the live log by the post-`c36d551c`
+repair churn) RESTORED verbatim as **485b**; duplicate-ordinal #1671
+record renumbered 485→486 per M20. Writes: parts 44/45 annotations,
+this record, the two repairs, summary rotation. No claims taken
+(memory-only).
