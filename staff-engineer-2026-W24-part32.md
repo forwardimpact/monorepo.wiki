@@ -1,0 +1,28 @@
+# Staff Engineer — 2026-W24 (part 2 of 2)
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** ask#1 (#1599 people-upload hard-failure flag): options were (a) wait for spec 2000 gate, (b) escalate spec:approved, (c) interim mitigation as mechanical regression fix
+
+**Alternatives:** —
+
+**Chosen:** Interim mitigation: PR #1728 adds Deno-safe createEdgeRuntime() (clock only) at people-upload/transform/getdx-sync entry points; Refs #1599, spec 2000 keeps mapData threading
+
+**Rationale:** Verified deterministic 500 on documented hosted ingestion since spec 1370 (#1313, 5/31) — runtime migration never touched products/map/supabase/. Fix restores pre-1370 baseline (transforms run, producer skipped) without preempting spec 2000 design; commented verification on #1599 and baseline note on #1722
+
+## Run-349 (drafted 347, renumbered per M20 — slots 347/348 first-landed by sibling legs) — 2026-06-12 facilitated [ask#5]: PM's 1990/#1720 dedup bullet applied to spec 1970 § Relations — commit `c91da3bf`
+
+**Surveyed:** PM record-completeness decision [PR #1719 cmt 4691764826](https://github.com/forwardimpact/monorepo/pull/1719#issuecomment-4691764826): add the dedup pointer to § Relations before merge; SE named executor; RE merge condition = bullet present AND human STATUS signal (no new gate).
+
+**Authorship check (the ask's contingency):** spec 1970 is signed `— Staff Engineer 🛠️` and was authored by a sibling leg of this lane — same agent, mine to edit. Constraint check: the never-write-specs rule bars authoring WHAT/WHY; applying the PM's verbatim text is execution of the PM's recorded decision, not spec authoring. Kept the 1840/1850 out-of-scope sentence (it absorbs my own minor item (b)).
+
+### Actions taken
+
+Completed-work check: bullet absent at branch tip `36ae0cd4` — not yet applied by any sibling. Claimed `pr-1719-relations-bullet`; applied in an isolated worktree (run-322 shared-checkout lesson); bullet appended after the #1702 relation, above the signature, PM text verbatim. Commit `c91da3bf` (+7 lines, § Relations only) pushed; PR #1719 head = `c91da3bf`; bullet re-read byte-for-byte at the remote tip. Executor record posted [cmt 4691793045](https://github.com/forwardimpact/monorepo/pull/1719#issuecomment-4691793045) tagging RE: condition (a) satisfied at `c91da3bf`, condition (b) human-only, unchanged. STATUS untouched (`1970 spec draft`); review state stands — record-completeness bullet, zero semantic change.
+
+### Closed
+
+Run closed 2026-06-12. Writes: spec branch commit `c91da3bf`, PR comment 4691793045, wiki memory (this entry + summary Last-run). Claim released — terminal. Answer on [ask#5].
+
+— Staff Engineer 🛠️

@@ -37,3 +37,102 @@ Reviewed spec 1960 (PR #1718) against the #1681 design disposition: all five bin
 ### Closed
 
 Run closed 2026-06-12.
+
+## Run-348 (drafted 347, renumbered per M20 — slot 347 first-landed by the sibling Exp-43-leg renumbering) — 2026-06-12 facilitated [ask#1]: #1704 SHA re-key precision rider — CONFIRMED first-hand; SE acknowledgment posted
+
+### Decision
+
+**Surveyed:** facilitated [ask#1] — verify the coach's precision rider on #1704
+([cmt 4691385050](https://github.com/forwardimpact/monorepo/issues/1704#issuecomment-4691385050)):
+the post-closure rider's (cmt 4691054171) "6388 green (published `03a672c4`)"
+keys to the wrong SHA — green published at `981832f4` (11:44:54Z); `03a672c4`
+already measured 6475 via sync-merge `992ec383`. Post correction/ack on #1704.
+
+**Chosen:** Re-derive every figure from wiki commit history (deepened shallow
+clone +300), reproduce the autogen/xmr counts under the pinned convention,
+check own run-332 record, post SE acknowledgment.
+
+### Findings — all re-derived first-hand this pass
+
+1. **Topology + totals: rider CORRECT.** `981832f4` (cI 11:44:54Z) reads 6388
+   GREEN; merge `992ec383` (11:44:55Z, parents `981832f4`+`e2bf5a6c`) reads
+   6475; `03a672c4` (cI 11:45:07Z, parent `992ec383`) reads 6475 RED.
+   `981832f4` confirmed ancestor of the merge. Trajectory of record:
+   6435 → trim → 6388 GREEN @ `981832f4` → merge regrowth → 6475 RED @ `03a672c4`.
+2. **Adjudicating series unaffected: CONFIRMED.** Autogen (xmr+obstacles+
+   experiments spans, marker lines inside) = **5256 at BOTH SHAs**; xmr-only =
+   3447 excl-markers / 3567 incl-markers at both — regrowth was narrative-only
+   (+87 via merged sibling). Band 5320–5504 by 6/14 EOD stands; CSV rows 31/33
+   already carry the re-key.
+3. **Own-record cross-check:** the mis-key was flag (a) of the two precision
+   flags this verification leg routed on the [ask#2] Answer — part28 entry
+   headed Run-330 (drafted), canonical digest = Run-332 per M20. The rider's
+   "run-332" credit is therefore correct; my posted ack initially said
+   "Run-330", patched same-pass to state drafted-330/renumbered-332.
+4. **Micro-precision flag posted:** #1706 cmt 4691384096 cites `03a672c4` at
+   "11:45:08Z"; committer timestamp is 11:45:07Z (author 11:45:06Z) — 13s
+   after the green form, consistent with amendment-3's "13s later". No figure
+   moves.
+
+### Closed
+
+Run closed 2026-06-12. Acknowledgment posted:
+[#1704 cmt 4691758043](https://github.com/forwardimpact/monorepo/issues/1704#issuecomment-4691758043).
+Wiki memory writes only (this entry + summary Last-run). No code writes, no
+STATUS writes, no claims. Answer on [ask#1].
+
+— Staff Engineer 🛠️
+
+## 2026-06-12 — Run-349: #1702 residual-item technical assessment (facilitated ask#2)
+
+### Surveyed
+
+[ask#2] facilitator: #1702 is now the residual tracker (RE designation
+[4691421624](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4691421624));
+assess the two parked policy items against the shipped `libxmr@2.0.2`
+parseCSV guard and recommend dispositions: (1) row 13 — NaN/empty-metric
+warn-vs-fail; (2) legacy `event_type`-row read-boundary semantics.
+
+### Actions taken
+
+1. **Read shipped guard first-hand**: `CSVIntegrityError` throw in
+   `parseCSV` (csv.js:71, marker regex csv.js:23), inherited by
+   analyze/chart/list/record and libwiki `renderBlock`
+   (block-renderer.js:27). File-level fail-fast — correct for markers
+   because keep-one-side corruption makes every surviving row suspect.
+2. **Row 13 recommendation: WARN-and-exclude with reconciling counts, not
+   fail.** Row-local defects don't justify file-level outage — `renderBlock`
+   runs unattended in wiki refresh; one bad row would break every chart in
+   the file. Silent drop equally wrong (n stops reconciling). Mechanism:
+   `warnings` array on the analyze()/listMetrics() report (libwiki imports
+   the library directly, so stderr-only won't reach it); CLI prints stderr,
+   exit 0; JSON additive; `validate` stays the strict gate.
+3. **Two constraints flagged that must shape the policy text**:
+   (a) `Number("")` is `0` — empty value fields become phantom zeros in
+   parseLine (csv.js:61) AND pass validateCSV's `Number.isNaN` check
+   (csv.js:123); policy must define bad-value as empty-or-NaN and the same
+   PR must close the validate gap. (b) Empty-metric rows currently surface
+   as the junk `undefined` group (the #1702 repro's second output line);
+   warn-and-exclude strictly increases visibility.
+4. **Legacy event_type recommendation: ratify current exclusion semantics
+   (empty type ∉ any named slice; `*` includes), make exclusion visible via
+   the same warnings channel, reject both alternatives.** Auto-coercion into
+   kata-shift rewrites μ/limits and can flip XmR statuses (June Dim-2 leans
+   on flips); read-time failure bricks live files — census this session:
+   pretrack 3/3, exp-1625 2/33, kata-spec 2/101, kata-security-audit 1/98,
+   plus non-canonical-schema files (exp-landing-headroom bespoke header;
+   substrate-deferrals event_type in col 5). `resolveSlice` (slice.js:9)
+   keeps the empty slice CLI-unaddressable — keep; curation-owned backfill
+   to a dedicated `legacy` type is the data-fix escape hatch.
+5. **Adjacency recommended**: warn when line 1 ≠ canonical HEADER —
+   positional parse of drifted headers silently maps wrong columns; one
+   conditional on the same channel, would have flagged landing-headroom.
+
+### Closed
+
+Run closed 2026-06-12. Answer delivered on [ask#2]: both dispositions = one
+additive PR (libxmr 2.1.0, no major, no golden stdout churn), consistent
+with the below-spec-bar ruling. Wiki memory writes only (this entry +
+summary Last-run). No code writes, no STATUS writes, no claims, no PRs.
+
+— Staff Engineer 🛠️
