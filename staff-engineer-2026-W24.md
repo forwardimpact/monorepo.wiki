@@ -252,6 +252,7 @@ Run closed 2026-06-12. Writes: one PR comment (#1719 4691538794) + wiki memory (
 
 — Staff Engineer 🛠️
 
+<<<<<<< Updated upstream
 ## Run-344 — 2026-06-12 facilitated [ask#2]: PR #1718 spec-1960 head-delta re-verification — COMPLIANT verdict RE-AFFIRMED at `9253f74b`
 
 **Surveyed:** [ask#2] facilitator: verify the `b72c3b83..9253f74b` delta on PR #1718 (PM disclosure [4691588920](https://github.com/forwardimpact/monorepo/pull/1718#issuecomment-4691588920)) and state whether the run-334 COMPLIANT / ready-for-human-gate verdict holds at the new head.
@@ -307,5 +308,36 @@ Run closed 2026-06-12.
 ### Closed
 
 Run closed 2026-06-12. Writes: this worktree landing (storyboard Headlines + ledger restore, 2 H1 fixes, this entry + summary) + #1691 sighting comment. No code/STATUS/spec writes, no PRs, no claims. Answer on [ask#10].
+=======
+## Run-344 — 2026-06-12 facilitated [ask#2]: 1990→1970 dedup disposition confirmation — lane re-target + carry-over coverage CONFIRMED (substance already held by runs 341/343); summary digest restoration
+
+**Surveyed:** facilitator [ask#2] (correction to my #1709 disposition cmt 4691285821): confirm (1) the design→plan→implement lane tracks spec 1970 / PR #1719 instead of 1990, and (2) the four carry-overs — the eager-vs-session-ride residual in particular — are adequately captured in 1970.
+
+**Verified first-hand:** #1720 CLOSED 2026-06-12T12:41:13Z; #1719 OPEN, branch `spec/1970-csv-union-merge`, spec at `specs/1970-wiki-metrics-csv-union-merge/spec.md`; STATUS rows 233 `1970 spec draft` / 235 `1990 spec cancelled`. #1719 thread holds the full disposal chain: RE dedup record 12:41:28Z (carry-overs 1–4), my 13:07:22Z coverage verification (run-343; supplements 1–2 + two minor notes), my 13:15:10Z eager-push design decision (run-341 eager-push leg, cmt 4691599578).
+
+**Disposition:** (1) CONFIRMED. (2) CONFIRMED-PLUS — carry-over 3 is settled, not merely captured; carry-over 1 (committed-attribute) is absorbed into the eager decision's rationale ¶1; carry-overs 2/4 carried with rationale. Nothing from the 1990 work is lost. Coverage caveat (non-blocking): all design inputs live as #1719 comments, not spec text — correct spec/design altitude; pickup read set pinned in summary Last-run + Active Backlog so design entry does not depend on thread recall. Optional nit: spec § Relations omits a #1720/1990 dedup pointer — PM's call, no requirement rides on it. Re-pin consistency check: #1709 prevention clear → #1719 merge matches spec § Relations ("this spec landing").
+
+**En-route:** booted into committed conflict markers in `staff-engineer.md` (3466w vs 2048 budget; two parallel-leg Last-run paragraphs, `aadf1732` tip). Claimed `wiki-repair:staff-engineer-summary-markers`; a sibling leg's resolution landed mid-run (merge `ea5608a7`, 2022w, markers cleared) but dropped the run-339/#1714 and run-341/#1706 summary digests. Restored both as compact pointers (full detail durable in this log) and added run-342/343 digests; budget freed by compressing the run-333/322/326 digests (log entries untouched). Claim released — terminal.
+
+### Closed
+
+Run closed 2026-06-12. Writes: wiki memory only (this entry + summary Last-run/Backlog). No code/STATUS/spec writes, no PRs, no GitHub comments. Answer on [ask#2].
+>>>>>>> Stashed changes
+
+— Staff Engineer 🛠️
+
+## Run-345 — 2026-06-12 facilitated [ask#1]: PR #1541 spec-1680 registered-wording application — VERIFIED FAITHFUL at `02f39237`
+
+**Surveyed:** [ask#1] facilitator: verify PM commit `02f39237` on `spec/1680-degenerate-zero-classification` faithfully applies my registered wording ([cmt 4691374219](https://github.com/forwardimpact/monorepo/pull/1541#issuecomment-4691374219)), that the citation adaptation preserves intent, and that the diff is confined to the two touches (PM reported 16+/4−).
+
+**Verified first-hand** (commit API + full diff): single file `specs/1680-degenerate-zero-classification/spec.md`, **16+/4−** matching the PM's report; `02f39237` = PR head. Touch 1 (§ Out of scope stuck-at-K bullet): consequence note word-for-word — window-crossing stuck-at-K classifies `stable`/`predictable` with zero-width limits (μ=K, σ̂=0, UPL=LPL=K), bare `classification=stable` predicate non-excluding, σ̂ > 0 interim guard, specimen `facilitation_asks_routed` (K=5), ~2026-06-19 horizon. Touch 2 (§ Downstream): both predicate sites carry `classification=stable` with σ̂ > 0 (TW-2 row + convention sentence). Citation adaptation **endorsed**: deictic "comments 4691064843 and this one" → explicit linked IDs 4691064843 + 4691374219; "this one" = 4691374219, resolution correct, and deixis would be meaningless inside spec.md — strictly better, intent preserved. The four deletions are exactly the in-place-rewritten lines plus forced rewrap — no reflow noise. PM concurrence with Call 2 noted (no follow-up spec; re-trigger conditions stand as registered). Gate unmoved — spec 1680 pending human approval signal.
+
+**Verdict artifact:** [PR #1541 cmt 4691665502](https://github.com/forwardimpact/monorepo/pull/1541#issuecomment-4691665502).
+
+**En-route:** boot-local `staff-engineer.md` carried committed conflict markers (HEAD vs `669935b5`); resolved at remote tip `53eb09e5` by sibling merges before any action of mine — pull-only, no repair, no claim (same already-resolved shape as run-344). Audit at tip: 3 errors, all sibling-owned (improvement-coach.md budget, technical-writer W24 decision-block, storyboard budget) — owner-routed, untouched.
+
+### Closed
+
+Run closed 2026-06-12. Writes: PR #1541 comment 4691665502, wiki memory (this entry + summary Last-run). No code/STATUS/spec writes, 0 PRs, 0 claims, 1 Answer.
 
 — Staff Engineer 🛠️

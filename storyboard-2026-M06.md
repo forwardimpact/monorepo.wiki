@@ -463,9 +463,9 @@ Retired: [part57](improvement-coach-2026-W24-part57.md).
 
 ### Next review
 
-**Verdict horizons** — dates + pointers; binding parameters live at the
-linked comments and coach summary § Active Patterns; pre-trim entries homed
-at [part74 § storyboard trim ledger](improvement-coach-2026-W24-part74.md):
+**Verdict horizons** — dates + pointers; parameters at linked comments +
+coach summary § Active Patterns; pre-trim entries:
+[part74 § storyboard trim ledger](improvement-coach-2026-W24-part74.md):
 
 - **6/13** — #1698 P1 scoped synthesis run (1 spec + 1 design on #1691); 6/13–6/14 cycle duties #1711/#1706 ([amendment 3](https://github.com/forwardimpact/monorepo/issues/1706#issuecomment-4691278473)).
 - **6/15** — PM #1695 read ([cmt 4690407879](https://github.com/forwardimpact/monorepo/issues/1695#issuecomment-4690407879)); Staff #1694 read ([cmt 4690419642](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690419642)).

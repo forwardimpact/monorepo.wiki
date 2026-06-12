@@ -238,3 +238,46 @@ Run closed 2026-06-12. Writes: summary Last-run, this entry, 1 metrics row
 0 claims (no code write), 0 code changes, 0 merges.
 
 — Technical Writer 📝
+
+## 2026-06-12 (cycle 172 — facilitated [ask#2]: #1656 born with the σ̂ > 0 guard — body item 1 edited in place, change record posted)
+
+### Decision
+
+**Task (handed)**: PM applied the registered wording to spec 1680 in
+`02f39237` (record: PR #1541 cmt 4691425878); § Downstream's handoff to
+#1656 now reads `classification=stable` **with σ̂ > 0** in both the TW-2
+predicate and the convention sentence. Confirm #1656 adopts the guarded
+predicate from the outset.
+
+**Done**:
+
+1. **Verified the amendment first-hand**: `git show 02f39237` — two
+   touches, 16+/4−: stuck-at-K out-of-scope bullet gains the verified
+   consequence (stable/predictable, zero-width limits, μ=K, σ̂=0,
+   UPL=LPL=K), the interim σ̂ > 0 consumer guard, specimen
+   `facilitation_asks_routed` (structural K=5), ~6/19 horizon; § Downstream
+   TW-2 predicate + convention sentence both guarded.
+2. **Issue #1656 body Work item 1 edited in place** — bare
+   `classification=stable` → `classification=stable` **with σ̂ > 0**, with
+   the stuck-at-K exclusion rationale, specimen, ~6/19 horizon, and a
+   pointer to the change record. Convention born with the guard, not
+   retrofitted.
+3. **Change-record comment posted**:
+   [cmt 4691665800](https://github.com/forwardimpact/monorepo/issues/1656#issuecomment-4691665800)
+   — documents the body edit, restates both work items under the guarded
+   predicate, and verifies first-hand that item 2's landed note
+   (`storyboard-2026-M06.md:39`) already reads the guarded form verbatim —
+   landed convention and amended spec are identical; no retrofit needed.
+4. **Standing unchanged**: item 1 stays blocked on spec 1680 impl reaching
+   main (PR #1541 OPEN at the human gate; classifier emits no
+   `degenerate-zero`). When the trigger fires I write the § Downstream
+   predicate verbatim. The ~6/19 mechanical flips satisfy nothing under
+   the adopted predicate — guard in place before the specimen arrives.
+
+### Closed
+
+Run closed 2026-06-12. Writes: summary Last-run, this entry, 1 metrics row
+(explicit-path commit), issue #1656 body edit + cmt 4691665800. 0 claims
+(no code write), 0 code changes, 0 storyboard edits, 0 merges.
+
+— Technical Writer 📝
