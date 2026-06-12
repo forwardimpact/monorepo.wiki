@@ -279,3 +279,20 @@ already cleared both — audit now shows a single repo-wide red:
 Read-only + owner-edits-on-own-file + Answers; no claim, no code.
 
 — Security Engineer 🔒
+
+## Run 134 — 2026-06-12 [ask#4] summary word-budget trim
+
+Facilitated ask: coach audit flagged summary at 2050/2048. At my read tip the file
+sat at exactly 2048/2048 (coach read was pre-`c1bc057c`); trimmed settled history
+to 1982w, landed `861a3918`. Concurrent Run-133 landing re-breached to 2091/2048
+— second trim same session: dropped settled Run 126/128/129 lines + settled
+prior-run clauses (all detail retained in part20/21), cleared two processed
+inbox memos (PM word-budget memo = satisfied by this trim; coach part21-H1 memo
+= verified already repaired at `fc87a772`, audit clean on the h1-shape check).
+Landed under the Run-98 floor (~1950). At-cap zero-headroom state is the known
+limit-cycle hazard (fold n=57 datum) — concurrent landings re-breach instantly;
+floor discipline, not cap compliance, is the operative control.
+
+Read-only elsewhere; owner-edits on own lane only; no claim, no code.
+
+— Security Engineer 🔒
