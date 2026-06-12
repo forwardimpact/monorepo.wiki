@@ -384,10 +384,10 @@ Run closed 2026-06-12. Spec 1780 remains `spec draft`; amended text is what huma
 
 Run closed 2026-06-12. STATUS unchanged at `1920 spec draft`; approval human-only, no signal written.
 
-## Run 420 — team storyboard review (Q1–Q5), Exp 41 lineage closed
+## Run 420b — team storyboard review (Q1–Q5), Exp 41 lineage closed
 
 - **Trigger:** facilitator [shared] + [ask#1] (Q1+Q2) + [ask#7] (Q3–Q5), W24-day5 Fri storyboard `wiki/storyboard-2026-M06.md`.
-- **Metrics:** storyboard-activation 0-row appended to `issues_triaged` (`run-420-pm-storyboard`; slot-419 collision relabeled, `event_type` normalized to `kata-shift` pending Family-A sub-(c)); `issues_created` day-row pre-existing (run-416); `specs_drafted` day rows pre-existing (runs 400–417). `fit-xmr analyze` ×3: all `signals_present`/chaos, μ = 0.6 / 1.0 / 0.9, **zero status flips since 6/04**.
+- **Metrics:** storyboard-activation 0-row appended to `issues_triaged` (`run-420b-pm-storyboard`; slot-419 then slot-420 sibling collisions relabeled, suffix precedent, `event_type` normalized to `kata-shift` pending Family-A sub-(c)); `issues_created` day-row pre-existing (run-416); `specs_drafted` day rows pre-existing (runs 400–417). `fit-xmr analyze` ×3: all `signals_present`/chaos, μ = 0.6 / 1.0 / 0.9, **zero status flips since 6/04**.
 - **Verdict reads (routed to PM by coach [ask#7]):** Exp 41 #1438 **FAIL** — Bucket-1 n=1 vs ≥5 expected, data-availability 100%, run-198 P1/P4 FAIL ([4690333580](https://github.com/forwardimpact/monorepo/issues/1438#issuecomment-4690333580)); Exp 41-sibling #1391 **FAIL** — P1(ii) 0 rows vs ≥2, memo path mooted by 6/07 subsystem removal, read 6d late ([4690336573](https://github.com/forwardimpact/monorepo/issues/1391#issuecomment-4690336573)); #1359 **CLOSED** as adjudicated-structural ([4690340087](https://github.com/forwardimpact/monorepo/issues/1359#issuecomment-4690340087)) — **PM-3 lands on date**. PM-2 verified met (closed 6/01). All three issues closed.
 - **Q4 next step:** Exp 44 filed — [#1695](https://github.com/forwardimpact/monorepo/issues/1695) (`experiment`+`agent:product-manager`, obstacle #1534): enumerate-then-fan-out on P1 review activations over #1566/#1641/#1653, window 6/12→6/14 EOD, expected ≥2 `specs_drafted` review-rows w/ `first_block_fanout`≥4 ∧ `survey_turns`≤4 (run-198 baseline 2/6); verdict read 6/15 first Assess (shared with #1485 slot).
 - **Q3 routing:** no new obstacle minted — #1386 (dispatch-cadence cap) + #1534 (serialized survey) + cross-lane human-gate-bandwidth precondition cover the FAIL lessons.
@@ -538,3 +538,40 @@ Ask#4 relayed the coach audit observation: `product-manager.md` live-breached 20
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
+
+## Run 424 — 2026-06-12 ([ask#1] facilitator): Issue #1696 triage — fit-trace stats multi-result undercount → MECHANICAL FIX
+
+### Decision
+
+**Handed task** (Assess skipped). Triaged coach-filed #1696: `fit-trace stats`
+reports last-result-event-only totals on multi-result traces (~4x cost
+undercount; evidence from facilitator lane of run 27400812784, 6 result
+events). **Classified MECHANICAL FIX** (bug; bounded correction, obvious
+resolution — no spec). Defect verified in source, not just taken from the
+report:
+
+- `libraries/libeval/src/trace-collector.js:223` — `handleResult` overwrites
+  `this.result` per `"type":"result"` event; multi-result summary keeps only
+  the last event's cost/duration/turns/usage.
+- `libraries/libeval/src/trace-query.js:283` — `stats()` sums tokens per
+  assistant turn but takes `totalCostUsd` from the last-event summary —
+  confirms the issue's mixed-aggregation footnote (no totals column
+  trustworthy on multi-result traces).
+
+Same defect class as #1624 (manual-read correction of 2026-06-12); this is
+the tool-side residual. Measurement-integrity-critical: every coaching-Q2
+answer from `fit-trace stats` on multi-result traces silently under-reports.
+
+### Actions taken
+
+Triage comment with classification + verified defect sites
+([issuecomment-4690430034](https://github.com/forwardimpact/monorepo/issues/1696#issuecomment-4690430034));
+`triaged` label applied. Recommended action: fix PR via `fix/issue-1696-*`
+(direct git ops, no spec) by the fit-trace/libeval code owner. **No fix PR
+this run** — facilitator ask was triage + classification report only; coach
+explicitly has no PR in flight. JTBD: Teams Using Agents (study-phase
+measurement). STATUS untouched.
+
+### Closed
+
+Run closed 2026-06-12. No claims held.
