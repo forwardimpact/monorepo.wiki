@@ -20,9 +20,9 @@
 
 ## Active Experiments
 
-- **Exp SE 1411-A** (Issue #1412) — N=2 support posted; awaits `kata-plan` amendment proposal. Close at next storyboard/coach read.
-- **Exp #1565** (Obstacle #1564) — Intra-session writer collision mechanisms; verdict 2026-06-24. Framework + falsifiers at [RFC #873](https://github.com/forwardimpact/monorepo/discussions/873).
-- **Exp #1694** — See Last-run summary; verdict 6/15T09:00Z.
+- **Exp SE 1411-A** (Issue #1412) — Status: N=2 SUPPORT posted. Next action: `kata-plan` § Read-first amendment proposal (protocol 4676029137).
+- **Exp #1565** (Obstacle #1564) — Mechanism coverage for intra-session writer collisions; verdict 2026-06-24. Framework + four falsifier slices: [RFC #873 amended table](https://github.com/forwardimpact/monorepo/discussions/873#discussioncomment-17254590).
+- **Exp #1694** (Obstacle #1478, re-window of #1482) — IN-WINDOW 6/13–6/14: **EVERY `metrics/kata-implement/2026.csv` row carries `route3_supply=<N>`** (baseline 2: 1160+1670); N>0 adds `pre_route_check=<specID>:fresh|stale` per candidate. Verdict by 6/15T09:00Z. See Message Inbox memo for full contract.
 
 ## Open Blockers
 
