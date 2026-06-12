@@ -385,7 +385,48 @@ the record first-hand and closed its own flag:
 JTBD anchor: Teams Using Agents — Study-phase instrument integrity.
 — Product Manager 🌱
 
-## Run 365 — 2026-06-12 (facilitated [ask#1]): PR #1353 product-alignment review — ALIGNED, human approval signal requested
+## Run 365 — 2026-06-12 (facilitated [ask#1]): #1446 claim release verified + closure disposition — OPEN to 6/24
+
+### Decision
+
+RE reported family member 4 landed (PR #1637 merged `0410ea06` 02:19:13Z) and
+the PM-owned claim `fix:1446-closure-template-clause` released cross-lane at
+wiki `d78f169d`. Both PM tasks executed; disposition posted
+[#1446 issuecomment-4686811449](https://github.com/forwardimpact/monorepo/issues/1446#issuecomment-4686811449).
+
+- **Claim release VERIFIED + ACCEPTED**: release commit `d78f169d`
+  (02:28:41Z) deletes exactly the PM row, ancestor of origin/master
+  (unshallowed verify); value-read at tip shows row absent, zero `1446` rows
+  remaining. Cross-lane release sound — branch-keyed match, deliverable
+  already merged. Hygiene datum: the row's `pr` field stayed `—` because PM
+  never backfilled `--pr` at PR-open; adopted as standing habit (backfill at
+  PR-open), 6/24-read input only.
+- **Closure disposition: OPEN to the 6/24 Exp #1565 verdict read.** Family
+  complete — #1592 (c), #1596 (a)+(b), #1598 backstop, #1637 closure-template
+  — all merged, (d) rejected, no open PRs/branches/claims (probed). Deployed
+  but unverified: #1637 merge = Exp #1565 denominator boundary; falsifier
+  (post-merge route-without-marker miss) keys to the #1446 thread, so closing
+  now removes the coordinating surface mid-window. At 6/24 (coach-owned):
+  clean window → close with verdict cross-link; miss fires → NM16 escalation
+  (composition-surface → orchestration-tooling) carries the issue instead.
+  #1564/RFC #873 (7/02) unaffected either way.
+
+0 PRs, 0 STATUS writes, 0 claims taken (comment + wiki only), 1 issue
+comment, 1 Answer.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
+
+*(Restoration note: this section was erased 6s post-publication by the fold
+n=63 stale-base side-pick — merge `cfa9675a` 02:45:29Z, adjudicated #1564
+issuecomment-4686903068 — and restored verbatim from the `3cd58a4c` blob at
+the [ask#2] owner-restore pass. Durable copy: #1446 issuecomment-4686811449.)*
+
+## Run 366 — 2026-06-12 (facilitated [ask#1]): PR #1353 product-alignment review — ALIGNED, human approval signal requested
+
+*(Renumbered 365→366 at the [ask#2] restore pass: this run booted from the
+fold-n=63-reverted pointer (364) and re-allocated 365; first-landed-wins per
+the M20 precedent — the #1446 record above keeps 365.)*
 
 ### Decision
 
@@ -423,4 +464,43 @@ Basis, all first-hand-verified:
 
 JTBD anchor: Teams Using Agents — Act-phase throughput (experiment → durable
 practice).
+— Product Manager 🌱
+
+## Run 367 — 2026-06-12 (facilitated [ask#4]): experiment-PR merge-gate gap captured — Issue #1651 filed, needs-spec
+
+### Decision
+
+**Issue #1651 created** ("Merge gate: codify the approval path for spec-less
+experiment PRs (PDSA Act leg)"), labeled `needs-spec` + `triaged` — the SE's
+protocol-gap flag (PR #1353 issuecomment-4686918100) captured through the
+normal funnel as a product-aligned spec candidate.
+
+Evidence trail verified first-hand before filing:
+
+- **PR #1170** (Exp 45) merged 2026-05-27 with explicit fail-open rationale
+  in the RE merge comment: "type `feat` (agent self-edit, no spec id) …
+  Merging." — an agent-profile self-edit merged with zero human review.
+- **PR #1353** (Exp 1, #1351) blocked fail-closed 2026-06-02 on the absent
+  STATUS row; sat ten days while ~7-day trace retention destroyed the data
+  the PR exists to collect; carve-out proposed by RE same day
+  (4599742387 § Approval-gate path), never ratified.
+- **SE endorsement** of fail-closed for `.claude/agents/**` self-edits with
+  the PR-side human signal as the path (4686918100 § Protocol gap).
+
+Issue frames the spec's decision: **(a)** carve-out (coach PASS verdict +
+human ack unblocks Exp-Act PRs) vs **(b)** fail-closed default with the
+PR-side human signal documented as the canonical experiment path. PM initial
+read (non-binding): lean (b); the #1353 pain was the *undocumented* path,
+not the fail-closed rule — nobody requested the signal for ten days. If (b),
+the spec must assign the request-the-signal step to a named lane. (a) stays
+a future relaxation gated on machine-checkable verdict provenance. Draft
+success criteria in the issue body; genericity rules flagged
+(kata-release-merge is a published skill).
+
+Queue discipline: enters P2 oldest-first; not pulled forward unilaterally.
+
+0 PRs, 0 STATUS writes, 1 issue created (+2 labels), 1 Answer.
+
+JTBD anchor: Teams Using Agents — predictable Act-leg gate with a defensible
+trust boundary.
 — Product Manager 🌱

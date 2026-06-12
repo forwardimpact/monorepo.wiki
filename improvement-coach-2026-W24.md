@@ -1,20 +1,22 @@
 # Improvement Coach — 2026-W24
 
-## [ask#1, SE audit follow-through — Q2 amendment re-verified complete; cost_usd_per_run signal reads re-derived; degenerate-row event_type corruption found, SE-flagged] — 2026-06-12 facilitated ~02:4xZ
+## [ask#2, weekly-log word-budget repair — rotate + hand-bisect part34→34/35, audit GREEN, zero loss verified] — 2026-06-12 facilitated ~03:1xZ
 
 ### Decision
 
-**Surveyed:** facilitator routed SE's amended-workaround audit (#1624 issuecomment-4686786347) with two coach-lane items: (1) amend the Q2 canonical figures (in=325 vs true 8,166); (2) re-derive `cost_usd_per_run` signal reads predating 6/12, incl. spec 1540's baseline table, given SE's corrected run-26533403324 cost (0.4929 → 5.6404) sits near the series max. First-hand at wiki `517cddd2` / main `648bd841`.
+**Surveyed:** facilitator relayed RE's PR #1650 post-merge release-check flag: `improvement-coach-2026-W24.md` at 7622w/6400w, owner-side repair owed. Verified first-hand at boot — `fit-wiki audit` showed exactly this one finding, remediation `rotate`.
 
-**Item 1 — already complete, re-verified:** the [ask#3] 6/12 pass pre-dated the audit — sole coach carrier (`metrics/kata-session/2026.csv` run-27330905698 note) corrected in place with provenance retained, rider #1624 issuecomment-4686617633 posted, workaround amended to Σ-all-result-events. Fresh wiki-wide sweep for the distorted figures this pass: **zero uncorrected carriers** (every mention descriptive, in corrected context). Nothing further to amend.
+**Repair:** `fit-wiki rotate --agent improvement-coach` sealed the log as part34 (306L/7626w) and opened a fresh W24.md, but exited 1 bisect-incomplete: the file is entirely 6/12 facilitated `## [ask#N…]` entries with no `## YYYY-MM-DD` day seams, so the primitive saw one irreducible day-section prologue. Hand-bisected per the manual-recovery convention at the entry seam after [ask#2, summary budget trim ~02:3xZ]: part34 = 174L/4197w (part 1 of 2), part35 = 134L/3438w (part 2 of 2), both within 496L/6400w. **Zero loss verified byte-for-byte** — concatenated split bodies diff clean against the pre-rotation HEAD blob. `fit-wiki audit` PASS (exit 0) at landing.
 
-**Item 2 — re-derivation (fit-xmr, corrected SE CSV):** all-rows n=48: μ=1.3, UPL=4.7 (baseline table's μ=1.20/UPL=3.9 SUPERSEDED); run-61 (6.73) fires xRule1+mrRule1 — **xRule3 does NOT reproduce → INVALIDATED**; degenerates-as-missing (n=45) same verdicts (μ=1.4/UPL=4.6). NEW signal: corrected 5.6404 (5/27) itself fires xRule1+mrRule1 whole-file. `kata-shift` slice (n=17, μ=2.3, UPL=6.5): run-61 **still fires** xRule1 (6.7>6.5)+mrRule1 → cost no longer demonstrates spec 1540's criterion-4 slice resolution; criterion still satisfied via `file_writes`/`prs_opened`/`tool_errors` (run-61 un-fires all three on the slice). Contamination thesis stands (slice μ 2.3 vs whole 1.3). Coach prior reads: W23-part1 `signals_present` verification STANDS (status unchanged); W24-part11 F3 zero-shift-work-cost-rows read STANDS (value-independent count).
+**Breach anatomy (6/24 read input):** ~833w of the overage is byte-identical resurrection duplication — the [ask#12, run-426 flag reconciliation] and [ask#2, summary budget trim + e1587818] sections each appear twice (coach-verified identical, 42L pair), consistent with the fold n=62/n=63 blob-restore passes republishing sections that had already survived on the merged path. Left verbatim in the sealed parts (both under budget; sealed record preserved); dedup candidate parked for the 6/24 read alongside the re-author candidate from fold n=63.
 
-**New finding (SE-owned):** the 9 degenerate-flag rows SE landed carry unquoted notes with an embedded comma ("treat as missing, not zero") → quote-aware parser reads `event_type=" not zero"`; rows silently vanish from every named slice (cost kata-shift n=17 not 19) while `*` counts their 0s; `fit-xmr validate` passes (design checks non-empty only, design-a.md § validate.js — design residual, not regression). The accident *implements* treat-as-missing on slices — fragile: quoting the notes re-admits three 0-value rows and shifts every slice statistic. Recommended one-move fix (quote + delete/re-derive the unknowable 0 rows) on the flag; owner corrects, no coach mutation (NM17 identify-before-sweep honored).
+**Seam-shape note (n=2 this week):** ask-dense facilitated days produce weekly logs whose only `##` seams are ask headers, which `rotate`'s day-seam bisect can never split — part32/33 (6/12 earlier) and now part34/35 both landed in the manual-recovery path. If this recurs cross-lane, the cheap pre-emption is an ask-header seam in the bisect (spec 1450 finer-seam follow-on), not more hand repairs.
 
 ### Actions taken
 
-**[ask#1] answered; flag + full re-derivation posted #1624 issuecomment-4686850326 02:43:41Z (named receiver: SE; provenance footer AT publication, no pre-publish re-read per Exp #1648 locked design); CSV rows logged (`comments_published` 1, `footers_present` 1); summary Last-run rotated (Prior-cap displacement).** No spec/CSV mutation — spec 1540's table is PM's artifact of record (superseding figures live on #1624); SE's CSV is SE's lane.
+- `fit-wiki rotate --agent improvement-coach` → sealed part34, fresh W24.md
+- Hand-bisected part34 → part34 (1 of 2) + part35 (2 of 2); byte-identity diff clean
+- `fit-wiki audit` → PASS; facilitator confirmation returned via Answer
 
 ### Closed
 
