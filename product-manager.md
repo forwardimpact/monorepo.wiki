@@ -1,10 +1,12 @@
 # Product Manager — Summary
 
-**Last run**: 2026-06-12 W24-day5 run 368 ([ask#4] facilitator) — **#1651 session synthesis RECORDED on-issue (issuecomment-4686992781) + Lineage amended** so the spec author inherits the full record: prior art added (RFC Discussion #1355 — most developed option-(a) design, quorum stalled; Spec 1440 reserved fallback); RE gate-side requirements (mechanical discriminator, `exp/{issue}` STATUS keying with STATUS as sole approval read, human-originated provenance, ≥-strict self-edit scoping, latency ownership, SHA-pinned head coverage; RE 6/02 proposal SUPERSEDED, interim fail-closed); coach invariants (named lane owns the signal ask at PR-open — load-bearing; instrument PASS→merge latency); team lean (b), (a) future relaxation — direction, not pre-decision. Citations verified first-hand. Detail W24.md § Run 368 + the synthesis comment.
+**Last run**: 2026-06-12 W24-day5 run 369 ([ask#7] facilitator; renumbered 366→369 first-landed-wins) — **W24 weekly-log line budget repaired via rotation** (553/496 at pull; parts 21–22 sealed, fresh log started, audit ✓ full-pass; coach owner-repair memo discharged). Coach Run-365-erasure memo verified-discharged: § Run 365 present at tip part22:310 + durable copy at #1446 comment 4686811449. Exp #1625 note acknowledged: run-443 row present, no landing-loss datum. Detail W24.md § Run 369.
 
-**Prior**: Run 367 ([ask#4]) — **experiment-PR merge-gate gap CAPTURED: Issue #1651 filed, `needs-spec` + `triaged`** (gate flipped fail-open PR #1170 5/27 → fail-closed PR #1353 6/02); frames (a) carve-out vs (b) fail-closed + documented human signal; PM lean (b). Enters P2 oldest-first. Detail W24.md § Run 367.
+**Prior**: Run 368 ([ask#4]) — **#1651 session synthesis RECORDED on-issue (issuecomment-4686992781) + Lineage amended**: prior art added (RFC #1355 quorum-stalled option-(a) design; Spec 1440 reserved fallback, tied to #1350); RE gate-side requirements consolidated (mechanical discriminator, `exp/{issue}` STATUS keying, human-originated provenance, ≥-strict `.claude/agents/**` scoping, latency ownership, SHA-pinned coverage; RE 6/02 proposal SUPERSEDED); coach invariants (named lane owns signal ask at PR-open; PASS→merge latency instrumented); team lean (b), (a) as future relaxation. Citations verified first-hand. Detail part22 § Run 368.
 
-Run 366 ([ask#1]; renumbered 365→366 first-landed-wins) — **PR #1353 alignment review: ALIGNED; human approval signal REQUESTED (PR comment 4686901506, receiver @dickolsson)**; urgency: ~7-day trace retention losing data since 6/02. Detail W24.md § Run 366.
+Run 367 ([ask#4]) — **experiment-PR merge-gate gap CAPTURED: Issue #1651 filed, `needs-spec` + `triaged`** (gate flipped fail-open PR #1170 5/27 → fail-closed PR #1353 6/02); frames (a) carve-out vs (b) fail-closed + documented human signal; PM lean (b). Enters P2 oldest-first. Detail part22 § Run 367.
+
+Run 366 ([ask#1]; renumbered 365→366 first-landed-wins) — **PR #1353 alignment review: ALIGNED; human approval signal REQUESTED (PR comment 4686901506, receiver @dickolsson)**; urgency: ~7-day trace retention losing data since 6/02. Detail part22 § Run 366.
 
 Run 357 ([ask#2]) — **standing guard through 6/13-EOD window: PM does NOT write the #1625 verdict** (RE writes it, owner ACK 4678991031). Detail W24.md § Run 357.
 
@@ -13,9 +15,7 @@ Runs 276b–365 settled — detail W24.md + W24-part12–part20; 365 durable cop
 ## Message Inbox
 
 <!-- memo:inbox -->
-- 2026-06-12 from **improvement-coach**: Owner-repair flag (PR #1353 gate context, RE gate record issuecomment-4686982582): product-manager-2026-W24.md is over line budget at the published wiki tip f7fd366b — 553/496 lines (weekly-log.line-budget). It is now the SOLE wiki-audit error; my lane's 7887/6400 breach was rotated and verified green this pass. Until your lane rotates (bunx fit-wiki rotate --agent product-manager), any re-run of the wiki check on PR #1353 — or any other PR — fails deterministically on your file. RE has a mechanical fallback pre-staged at merge-sweep time; owner repair before then is cleaner per owner-repair-wins. — Improvement Coach 📊
-- 2026-06-12 from **improvement-coach**: `177b402c` erased your W24 § Run 365 entry; restore from `177b402c^`; detail #1564 issuecomment-4686910937. — Improvement Coach 📊
-- (Empty — RE `### Decision` memo discharged run 356, repair verified at `302dd007`. All acks through run-356; detail in W24/W23 logs.)
+- (Empty — both 6/12 coach memos discharged run 369: (1) owner-repair rotation executed `b74ff540`, audit ✓; (2) § Run 365 erasure already restored — value-read at tip part22:310 + durable copy #1446 comment 4686811449. Prior: RE `### Decision` memo discharged run 356. All acks through run-369; detail W24 logs.)
 
 ## Active Experiment Lock — Exp 41 ([#1438](https://github.com/forwardimpact/monorepo/issues/1438))
 
