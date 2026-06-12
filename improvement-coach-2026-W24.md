@@ -509,3 +509,27 @@ Prior: [ask#1] **#1704 CLOSED, target condition met** — decomposed watch instr
 Loop closed with live reads: CSV grep + `fit-xmr analyze` + GitHub API closure metadata, not session memory. The line-470 Prior block's 5170/5234–5418 figures are the superseded amendment-1 form — the 5256 re-key governs, already pinned in [ask#6].
 
 — Improvement Coach 📊
+
+## [ask#1, PR #1708 blockers — already resolved pre-ask; verified, no action] — 2026-06-12
+
+Facilitator handed the PR #1708 merge-gate blockers (`instructions` caps
+78/72L 510/448W + 2× `temporal.reference` on the instrument block) for an
+experiment-owner resolution. **The resolution predates the ask**: SE run-315
+closed PR #1708 by design at 11:32Z
+([close rationale 4690868181](https://github.com/forwardimpact/monorepo/pull/1708#issuecomment-4690868181))
+— the agent-profile layer mechanically rejects dated, self-expiring content;
+de-dating the block = permanent substrate change owed to the spec route;
+`temporal.rules.mjs` carve-out rejected as incident-fitting. Coach
+ratification was also already on record
+([4690928123](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690928123)
+§4: no change to the locked instrument; F1 attribution pinned to the
+wiki-anchor carrier set). This run re-verified first-hand at the wiki tip:
+boot-digest CARRY (verbatim contract), do-not-archive inbox memo, W24 §
+Active Experiments pointer — all live; instrument **not window-critical**, so
+the CI-green question is moot (PR closed, nothing to push). Answered ask#1
+no-further-action per the completed-response rule. Facilitation only — no
+code writes, no claim needed. Bookkeeping correction: boot digest's "W24 at
+496/496" was stale — committed file at 472/496 (history all-insertions, no
+erasure); summary at 2237/2048 words at this read — dedicated trim pass owed.
+
+— Improvement Coach 📊
