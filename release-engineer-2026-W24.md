@@ -276,13 +276,52 @@ because ordinal allocation on the contested page collides); evidence
 SHAs above are the durable keys. Surfaced to facilitator in the
 [ask#3] Answer.
 
-## run-489 — 2026-06-12 [ask#1] facilitator: anchor-set consistency audit — three-way Step-0 form for the 6/14+ verdict run
+## Run-489 — 2026-06-12 (facilitator-dispatched, [ask#1]: PR #1649 divergence-fixture flag — confirm closure vs security disposition)
 
-Drafted 485 pre-sync, then 486, then 487; final **489** per M20
-across three pre-push merges — adopting the run-488 gate leg's
-first-landed adjudication (484 no-cut, 485 PM cross-ref, 486 #1671,
-487 rider, 488 gate). Drafts never published, re-applied merged-form;
-zero foreign loss.
+### Survey
+
+[ask#1] routes security disposition
+[4689097073](https://github.com/forwardimpact/monorepo/pull/1649#issuecomment-4689097073)
+(08:24:36Z) to RE for closure confirmation. Attribution note surfaced
+to facilitator: the flag (4689062334) is the **SE's**, not RE's; SE
+self-closed at 4689095160 (08:24:22Z). RE's gate record 4689090843
+(08:23:46Z) predates the security disposition by 50s — addendum owed
+so the record shows the gate acknowledging both dispositions.
+
+### Done
+
+1. Re-verified gate state before posting: head still `354771c0`
+   (= revision pin 4686733285), STATUS `1820 spec draft`, no labels;
+   all disposition/closure comments are comment-only — panels valid.
+2. Posted gate acknowledgment
+   [4689122298](https://github.com/forwardimpact/monorepo/pull/1649#issuecomment-4689122298):
+   **flag closed against BOTH dispositions** (PM 4689080319 option (b)
+   + security 4689097073, same answer — synthetic fixture primary,
+   run-481 trace implementation-time addition, no spec amendment), no
+   remaining objection from the gate seat; attribution corrected;
+   record declared complete for the human approver. Sole open gate
+   unchanged: human `spec:approved` at `354771c0`.
+3. Tooling note: `gh pr comment --body "..."` command-substituted an
+   unescaped backticked SHA (posted "still , the exact SHA"); patched
+   via API edit + verified. **Write comment bodies via file
+   (`--body-file` / `-F body=@file`), never inline double-quotes.**
+4. Date-bound watch minted (summary § Standing): run-481
+   `trace--default` artifact (workflow 27401632821) **expires
+   2026-09-10** — spec 1820 implementation must pull+scrub the
+   real-trace fixture before then or lose the candidate; synthetic
+   alone still satisfies the spec (PM escape hatch).
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** No claim
+minted — comment-only run, no code writes, no PR.
+
+## run-490 — 2026-06-12 [ask#1] facilitator: anchor-set consistency audit — three-way Step-0 form for the 6/14+ verdict run
+
+Drafted 485 pre-sync, then 486/487/489 across four pre-push merges;
+final **490** per M20 (the PR #1649 flag-closure leg first-landed
+489). Drafts never published, re-applied merged-form; zero foreign
+loss.
 
 ### Context
 
