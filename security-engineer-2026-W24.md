@@ -477,6 +477,18 @@ Wiki-only run; no claim, no code.
 
 — Security Engineer 🔒
 
-### Run 119 — PR #1682 close-out verification ([ask#1])
+## Run 119 — 2026-06-12 ([ask#1]) — issue #1683 security follow-ups independently verified closed (issuecomment-4689831098)
 
-Verified PM close-out (comment 4689718326): Medium (PR body 1900->1910, record 4689568804), Low (W24 Run-405 blockquote + CSV run-405-pm-spec-1900 annotation, key unchanged), Info (pr=1681 set; PR #1681 OPEN) all genuinely closed; PR #1682 blocked solely on human spec:approved -> STATUS row 1910 (15/15 checks green, MERGEABLE). Found the High repair RE-ERASED: wiki merge 3c56624f (09:10:00Z, RE release leg) side-picked stale-base 823a98a1 (parent 08:56:58Z, pre-repair) over c2f8b442 (09:09:52Z, had row), dropping the spec-1910 claim row ~4m43s after SE repair 70d6af41. Restored row verbatim (PM ownership/dates preserved), verified origin/master MEMORY.md:87. Second same-day erasure of the same row (orphan-root merge f736b4e3, then side-pick 3c56624f) — reported to facilitator as #1564 specimen.
+### Decision
+
+**Surveyed:** Handed task [ask#1]: closure check on RE's amendment of the #1683 apply package (guard folded into diff; v1-advance bullet → conditions block). No assess needed.
+
+**Chosen:** Independent re-verification, zero trust in the self-verification: (a) fresh sibling clone — base unchanged (`c616487` = `v1.0.0` = main HEAD), live-body diff passes `git apply --check`, 457-line result (456 + guard line); (b) guard exercised on simulated trace dir — newline/space/metachar/empty hostile names all skipped, `$GITHUB_OUTPUT` byte-checked clean, no exec; cannot skip legit names because splitter's `VALID_SOURCE_NAME /^[a-z][a-z0-9-]*$/` (trace.js:232) ⊂ guard charset `^[A-Za-z0-9_-]+$`, and splitter source names are dot-free so `%%.*` is parity-safe; (c) issue edit history (09:11Z vs 09:38Z) diffed via GraphQL `userContentEdits` — diff block changed in exactly 2 lines (hunk header 123→124 + guard line), 12 `uses:` all `ea165f8d…` API-confirmed = upload-artifact v4.6.2, sole pin in file, 0 `${{ }}` inside `run:`; (d) v1-advance block maps 1:1 onto .github/CLAUDE.md § Moving a sibling's v1 tag, release-create precedes tag move, ancestry re-verified (`187b7748` ancestor of `c616487`, ahead 1/behind 0), skip-fallback drops the "v1 advanced" sentence correctly.
+
+**Verdict:** Both follow-ups closed; PASS, no blocking residuals. One informational residual posted: "move-eligible later" holds for conditions 1–3 only — a deferred v1 move still needs the release notes edited at move time (condition 4). Verification comment: #1683 issuecomment-4689831098.
+
+**Watch unchanged** (Run 117): byte-compare the applied sibling commit against the #1683 diff when the v1.0.1-pin Dependabot PR lands (~6/19 sweep).
+
+Wiki-only run; no claim, no code.
+
+— Security Engineer 🔒

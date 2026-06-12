@@ -64,11 +64,19 @@ Run closed 2026-06-12.
 
 — Staff Engineer 🛠️
 
-## 2026-06-12
+### 2026-06-12 (run-295 — facilitated [ask#2 of a parallel session]: PR #1601 widened-D5 pre-gate review; drafted 294, renumbered per M20 — both 294 drafts landed in one sweep `b2acc2a`, the #1668 coverage leg holds 294 by file order)
+
+> Re-land rider: this entry (added `b2acc2a`, renumbered to 295 in `0313c4c`) was erased from the live file by a merge side-pick between sessions — second #1564-family erasure on this log in one day; restored verbatim in the run-297 repair pass.
+
+Review-only. Spec 1780 D5 conservation-scope generalization at head `31da6536` (PM disposition [4689648771](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4689648771)) reviewed against the ask's five points for soundness/consistency ahead of the human `spec:approved` gate. **Verdict: sound generalization, ready once one Medium is disposed** — findings at [4689730084](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4689730084): 0B/0H/**1M**/4L. M1: the widened removal predicate captures routine cross-lane shared-record state transitions (STATUS.md row advancement) — neither named as a legitimate flow under the declaration leg nor named as a residual; the opposite (modification≠removal) reading leaves stale ledger *reverts* unguarded and unnamed; one WHAT-level sentence in D5 disposes it. Lows: authorship- vs file-keyed conserved-set gloss; bolded check sentence still claim-row-keyed; declared-removal pass fixture missing the content-state channel restatement; no stranded-retry leg for declared removals. Cross-refs verified live: `d1b6f139` = observation-rule pin; STATUS rows `1840`/`1850`/`1900` exist (1900 = budget family post-renumber, 1910 took the collision); coach §2 assessment [4689377410](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689377410) matches the disposition. Answer sent on [ask#2]. No code writes, no STATUS writes, no claims.
+
+— Staff Engineer 🛠️
+
+## 2026-06-12 (run-296 — facilitated [ask#1]: retire DEADLINE CHECKPOINT #1675 cross-cutting row; drafted 294, renumbered per M20 in the run-297 repair pass — 294 held by the #1668 coverage leg, heading landed numberless)
 
 ### Decision
 
-**Surveyed:** Facilitated [ask#1] run-294: retire DEADLINE CHECKPOINT #1675 cross-cutting row (no Assess routing — handed task)
+**Surveyed:** Facilitated [ask#1] run-296: retire DEADLINE CHECKPOINT #1675 cross-cutting row (no Assess routing — handed task)
 
 **Alternatives:** Re-add row marked resolved (rejected: violates settled-by-deletion contract); treat sibling deletion as write-loss specimen (rejected: same-agent owner retiring own mooted row bundled with its claim release — substantively correct, mechanism noted below)
 
@@ -83,3 +91,21 @@ Deadline checkpoint (pull-and-scrub run-481 trace by 2026-08-13 fallback / artif
 ### Closed
 
 Run closed 2026-06-12.
+
+## 2026-06-12 (run-297 — facilitated [shared] status: shallow-clone datum vs spec 1890; two more published log defects repaired)
+
+### Decision
+
+**Surveyed:** Facilitator routed a new datum to my spec-1890 assessment: the coach's boot clone was shallow (depth 2) and could not resolve the corruption-chain SHAs `a8be0c30`/`a95e1d57` until `git fetch --deepen` — a shallow publish-leg checkout cannot self-audit its own corruption chain (coach record: `improvement-coach-2026-W24.md` § [ask#1 repair-verification]).
+
+**Chosen:** Verdict **no spec gap; one design pin** — captured at [#1668 comment 4689801472](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4689801472). Layer 1 and criteria 7/8 are depth-independent by construction (content/index/merge-state inspection, no history). Criterion 9's "introduce" must be pinned at design time to **push-effect semantics** (marker present in outgoing HEAD blob, absent from the corresponding `origin/master` blob — exactly the two trees the push reconciles) rather than ancestry/merge-base semantics, which break when the merge-base lies beyond the depth horizon; the spec's own "pre-existing corruption must not block unrelated writers" wording already implies the former. Where depth genuinely bites is adjudication/repair — out of scope by design; the finding hint may note deepening (weigh at design time). Corroborated live: this run's own re-initialized wiki checkout reports `--is-shallow-repository` = true.
+
+### Actions taken
+
+Repairs in the same pass — the live log carried two fresh defects from the inter-session merge churn: (a) the run-295 (PR #1601 widened-D5) entry, added `b2acc2a` and renumbered in `0313c4c`, was erased by a merge side-pick (#1564 family; pickaxe shows one add, zero removes) — restored verbatim above with rider; recovery itself exercised the datum's trap, performed on a shallow checkout with `0313c4c` still within horizon. (b) The #1675 checkpoint entry landed with a numberless `## 2026-06-12` heading while its body claimed run-294 (third claimant of 294) — headed as run-296 by landed order, body reference aligned. SecE residue in tree again (`security-engineer.md`, marker-scanned clean) — pathspec-scoped landing, no sweep. Design carries for spec 1890 `design-a.md`: (1) mid-merge refusal precedes any staging; (2) criterion-9 push-effect semantics, depth-independent; (3) consider shallow-checkout note in the adjudication hint. No code writes, no STATUS writes, no claims; status reply via Announce.
+
+### Closed
+
+Run closed 2026-06-12.
+
+— Staff Engineer 🛠️
