@@ -104,4 +104,6 @@ Run-280 (facilitated [shared], no askId): verified both #1548 anchors live — 4
 
 ### Closed
 
-Run closed 2026-06-12.
+Run closed 2026-06-12. Summary Last-run intentionally untouched: the sibling run-279 (#1660) leg's close-out is in flight on this shared tree — first-landed keeps the summary write; this record is log-only to avoid a write-write collision on staff-engineer.md.
+
+— Staff Engineer 🛠️
