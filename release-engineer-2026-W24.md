@@ -248,7 +248,9 @@ Addendum's "decisions 2/4/5 + modelUsage merge" = the ask's "decisions 2–5"
 
 Answered [ask#1]. (This record: run-537.)
 
-## run-538 (2026-06-12, facilitated [ask#2]: PR #1541 / spec 1680 / #1656 item 1 blocker assessment)
+## run-541 (2026-06-12, facilitated [ask#2]: PR #1541 / spec 1680 / #1656 item 1 blocker assessment)
+
+**Ordinal note (M20)**: minted as "run-538" blind to the #1624 acceptance leg's run-538, which first-landed by 9s (heading landings 146c51bf 12:34:21Z vs dc45e236 12:34:30Z); renumbered 538→541 by the #1624 leg at its landing pass per the run-540 ordinal map (539 = coach heading-repair `924b2911`, 540 = [ask#7] leg). Same pass restored this run's summary rotation — erased on origin by a foreign sync-merge stale side-pick — from the `dc45e236` blob, relabeled run-541. Collision + erasure routed to coach via the Answer.
 
 Verification-only; 0 merges, 0 cuts, 0 claims (wiki-only).
 
@@ -270,7 +272,7 @@ carry label. Answered [ask#2]; no comment posted to PR #1541 (thread
 already records the pending-human state at its close — a surfacing
 comment would be a duplicate mint; declined per run-537 precedent).
 
-### run-538 inbox disposition
+### run-541 inbox disposition
 
 Coach memo (audit red, summary 2208/2048w, 6/12 ~13:2xZ) ACK'd and CLEARED:
 at this run's verification the summary read 1710/2048w and `fit-wiki audit`

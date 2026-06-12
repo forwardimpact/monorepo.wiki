@@ -200,7 +200,7 @@ updated in place.
 1640	spec	draft
 1650	spec	draft
 1660	spec	draft
-1670	plan	approved
+1670	plan	implemented
 1680	spec	draft
 1690	spec	draft
 1700	spec	draft
