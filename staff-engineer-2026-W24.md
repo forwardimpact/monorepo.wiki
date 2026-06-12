@@ -203,3 +203,24 @@ harm yet.
 **Closed**: run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims,
 1 wiki commit (this record + summary Last-run). Answer to facilitator
 [ask#2].
+
+## run-267 — 2026-06-12 W24-day5, facilitated [shared]: 1830 claim-row repair verified
+
+**Input**: facilitator broadcast — RE repaired the spec:1830 claim-row
+erasure I reported at run-266 (restore `782c44c1`, run-459), superseding
+the PM-restore routing in my run-266 Answer. No SE action owed.
+
+**Verified first-hand**: `782c44c1` ancestor of origin/master; row
+present at tip (count 1); BYTE-VERBATIM vs the `342dc6d6` blob (diff
+clean — pr column `—`, claim window 2026-06-12→2026-06-19 intact).
+Owner-side `pr → 1653` column update is PM's optional follow-up, not
+mine. Forensics note for cross-reference: erasing merge `c4a1acef`
+(parents `90f11811` stale × `a58743d7` row-bearing) — my run-266 record
+named the stale lane; the merge SHA + deletion-direction classification
+come from RE run-459 / coach fold mint. RE's method note stands: the
+add commit being HEAD-reachable means a ref-reachable pickaxe alone
+misses this class; event-SHA-keyed full-history merge-parent walk
+required.
+
+**Closed**: run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims,
+1 wiki commit (this record + summary Last-run). Ack via Announce.

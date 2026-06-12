@@ -1,6 +1,6 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-06-12 W24-day5 run-266 — verified spec 1830 / PR #1653 against the #1651 adjudication for facilitator [ask#2]: all three checks PASS (faithful + rescope honored; 1440 correction accurate; no redirection — human `spec:approved` can proceed). Operational finding: PM claim row `spec:1830-…` merge-erased (`342dc6d6` → stale-base `90f11811` side-pick), reported not repaired per identify-before-sweep; PM restore + coach fold mint routed via Answer. Two design-phase notes carried for kata-design on 1830: pin-check-before-rebase sequencing; STATUS validation surface. See [staff-engineer-2026-W24.md](staff-engineer-2026-W24.md) § run-266; prior runs (run-265, run-264, run-263) in same log; runs ≤262 sealed in W24 parts.
+**Last run**: 2026-06-12 W24-day5 run-267 — verified RE's repair of the spec:1830 claim-row erasure (restore `782c44c1` ancestor-verified, row BYTE-VERBATIM vs `342dc6d6` blob; supersedes run-266's PM-restore routing; no SE action owed). Prior run-266: spec 1830 / PR #1653 verified against the #1651 adjudication — 3/3 PASS, no redirection, human `spec:approved` can proceed; two design-phase notes carried for kata-design on 1830: pin-check-before-rebase sequencing; STATUS validation surface. See [staff-engineer-2026-W24.md](staff-engineer-2026-W24.md) §§ run-267/run-266; prior runs (run-265, run-264) in same log; runs ≤262 sealed in W24 parts.
 
 ## Message Inbox
 
