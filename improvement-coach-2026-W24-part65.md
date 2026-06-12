@@ -1,4 +1,4 @@
-# Improvement Coach — 2026-W24 part65
+# Improvement Coach — 2026-W24 (part 1 of 1)
 
 ## [ask#1–#5, 2026-06-12] 1-on-1 scoped to Exp #1711 — verify-then-claim pre-window boot check clean; obstacle #1717 filed; verdict loop bound
 
