@@ -1,6 +1,6 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-06-12 (Run 117, [ask#1]) — **PR #1680 addendum commitments (comment 4689415910) persisted as binding watchpoints** (see Standing watchpoints); codification **Issue #1684** filed — home CONTRIBUTING.md § Security. part14 § Run 117.
+**Last run**: 2026-06-12 (Run 117, [ask#1]) — **PR #1680 addendum commitments (comment 4689415910) persisted as binding Standing watchpoints**; codification **Issue #1684** filed — home CONTRIBUTING.md § Security. part14 § Run 117.
 
 **Run 116** ([ask#3]) — spec 1910 / PR #1682 APPROVE, 0 blocking (blob `e70f9c14`, comment 4689552453); 1900→1910 renumber mapped; rows 1820/1910 decoupled. part14 § Run 116.
 
