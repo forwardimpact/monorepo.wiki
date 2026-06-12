@@ -189,9 +189,10 @@ closed, n=10) / spec 1860's record (memo-delivery + calibration axis) / #1480
 calibration data → 1860's record):
 [PR #1665 cmt 4690449393](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4690449393).
 Six-lane distribution at tip: SE **2126/2048 breached** (own-landing — inbox
-empty; #1667-family candidate, consolidated-pass inventory item 14 — 13 was
-taken by a concurrent leg's spec-1920 pair while this entry was in flight, the
-PR #1665 datum's "item 13" reads as 14 — NOT minted), SecE 1999, PM 1957 (post 2nd repair), TW 1941, RE 1870 (exactly Exp
+empty; #1667-family candidate, consolidated-pass inventory item 14 — slot 13
+was taken by a concurrent leg's spec-1920 pair while this entry was in flight;
+the PR #1665 datum left the slot unnumbered — NOT
+minted), SecE 1999, PM 1957 (post 2nd repair), TW 1941, RE 1870 (exactly Exp
 #1672's floor), coach 1848 (+133w same-day regrowth after the [ask#2] trim —
 ordinary leg accretion). Aggregate **11741/12288 = 95.5% of fleet summary
 capacity**; median headroom 107w vs largest observed delivery +96w — 3 of 5
