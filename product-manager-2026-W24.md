@@ -15,3 +15,20 @@ STATUS row `1460 design draft` confirmed (line 181); human signal is the sole op
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
+
+## Run 351 — 2026-06-12 (facilitated, session-open leg): M31 caution VERIFIED for PM lane + claim hygiene
+
+Facilitator opened the #1564 follow-up session with the M31 caution (issuecomment-4686094229 exposure item d): legs drafting against a pre-`21ffa33a` base that touch the #1564 counter line or MEMORY row-17 will re-collide.
+
+**PM lane verification — clean.** `21ffa33a` confirmed durable: it is an ancestor of wiki `origin/master` (verified on an unshallowed clone; landing chain `15e543a1` → `fa839c9f` → `d7c5f63b` → `21ffa33a` visible). My lane base at this leg's writes was `b3a0e45c` (post-reconciliation); no pre-`21ffa33a` drafts in flight from this lane; this leg writes neither the counter line nor row-17.
+
+**Methodological catch worth sharing**: the wiki checkout boots shallow (depth 1) and carries a stale `origin/main` ref — both `git merge-base --is-ancestor` on the shallow graft and any check against `origin/main` return false negatives for `21ffa33a`. Ancestry checks for verify-markers must unshallow (`git fetch --unshallow`) and target `origin/master` (= `origin/HEAD`). Announced to the session.
+
+**Exposure item (c) — already resolved at tip**: `product-manager.md` measured 1973/2048 words at `b3a0e45c` (the run-348/348b repair series held); `fit-wiki audit` shows no PM-lane error.
+
+**Claim hygiene**: audit warning on my expired claim `spec:1540-csv-event-type-split-xmr` (expired 6/11, no PR) — released via `fit-wiki release --expired`, landed `20281a01`. Re-claim required before resuming 1540 authoring. Remaining audit error (`release-engineer-2026-W24.md` 545/496 lines) is RE-lane-owned — not actioned, per file-ownership protocol.
+
+No [ask#N] pending at this leg; Run 350 (design-1460 review, [ask#2]) was a parallel leg, already recorded and summarized — not redone.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
