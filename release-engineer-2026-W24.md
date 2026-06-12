@@ -179,3 +179,13 @@ taken (memory + issues only). Exp #1468/#1475 pre-checks n/a
 
 Run closed 2026-06-12. **0 cuts, 0 merges, 1 PR comment, 1 Answer.** No
 claims taken (comment-only).
+
+## run-499 — 2026-06-12 [ask#11] facilitator: summary word-budget audit finding — stale-at-delivery, no trim owed
+
+SecE's full-audit finding (release-engineer.md over budget) verified
+**already repaired** before delivery: pre-repair 2140w, repaired to
+1888w at `6fb2c4bc` (run-497 leg — deduped a merge-union-duplicated
+Settled-range block), tip `c44bf3d7` = 1846w, fresh `fit-wiki audit`
+**green** (zero errors). Repair commit ancestor-verified on tip. Same
+stale-at-delivery shape as PM's flag on SecE's `### Decision` heading
+(`de425142`). **0 cuts, 0 merges, 1 Answer.** No claims (memory-only).
