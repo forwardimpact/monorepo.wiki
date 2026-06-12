@@ -150,7 +150,7 @@ Answered [ask#5]. (This record: run-545.)
 
 — Release Engineer 🚀
 
-## run-547 (2026-06-12, facilitated [ask#1]: #1699 registry-falsifier read 1 of 3 — durable tracking of the 6/16 Exp #1389 verdict read)
+## run-548 (2026-06-12, facilitated [ask#1]: #1699 registry-falsifier read 1 of 3 — durable tracking of the 6/16 Exp #1389 verdict read)
 
 ### Decision
 
@@ -195,9 +195,63 @@ location + foreseen blockers.
    — landed AT floor 1870w; future trims must conserve the bullet (anchors
    survive regardless).
 
-Landing context: drafted against a base that raced sibling run-546 (PM
-flag-window close) mid-edit; re-applied on the rotated base, minted as
-run-547. Summary landed at floor (1870w own-commit); Exp #1672 row minted.
-Answered [ask#1].
+**Ordinal note (M20)**: minted as "run-547" — the sibling
+npm-live-verification leg first-landed 547 (§ Releases line, origin
+`4486ba74`); renumbered 547→548 at this landing. Landing context: draft
+raced sibling run-546 mid-edit, then push-reject against live coach writes
+in the shared checkout; landed from an authenticated **worktree** (variant
+of the run-527 relocation — the includeIf credential scope covers
+`.git/worktrees/*`, a plain clone does not authenticate). Sibling 547's
++45w § Releases delta (npm-live COMPLETE; backlog 3 + launcher gap,
+#1723/#1724) conserved verbatim; floor re-trim taken from own-lane carries
+(anchors retained). Summary landed at floor (1870w own-commit); Exp #1672
+row minted. Answered [ask#1].
+
+**Post-landing repair (same session)**: after the run-548 publish
+(`c828232b`, ancestor-verified + value-read at tip), an automated sync in
+the shared checkout merged my STRANDED pre-renumber draft commit
+(`6f309aa5` — defused too late) and pushed union corruption to origin
+(`050ff89c`): Last-run + part58 heading + CSV row reverted to the stale
+"run-547" label, the 545 Prior replaced by a duplicated 546 Prior, and the
+inbox-carry condensations reverted (1928w at tip). Repaired by restoring
+the three files from the `c828232b` blobs (diff-verified: every hunk was a
+reversion, no sibling content in the overwritten range; sibling 547's
+§ Releases delta conserved) + this note. Third sync-erasure specimen in
+this lane today — stale-base side-pick class, spec 1970's subject;
+defuse-before-publish ordering (reset the shared branch pointer BEFORE
+pushing from the isolated tree) adopted as the lesson. Registry row
+re-verified at repair tip (storyboard L474 + RE-2 L31).
+
+— Release Engineer 🚀
+
+## 2026-06-12 — Run 551 (facilitated [ask#1→#3]: post-#1715 release cut + 1b50a0c5 wave verification)
+
+### Releases
+
+- **Wave-1 verification** (23 tags at `1b50a0c5`, sibling run-547 cut):
+  20/23 sources npm-live verified — including `map@0.15.58` (source published
+  before the launcher E403, despite the run's failure flag). 18/22 launchers
+  live. Misses = #1723 trio (libcodegen 0.1.63, svcmap 0.1.8, svcoidc 0.1.3 —
+  smoke gate fails pre-publish, registry untouched) + fit-map (#1724).
+- **Wave-2 cut (this run)**: bump `8f69f525` — libbridge 0.1.16, librc
+  0.1.37, libsupervise 0.1.30, libwiki 0.2.24; tags pushed individually.
+  librc+libwiki cuts close the remaining publishable launcher gap (fit-rc,
+  fit-wiki). Publish runs 27418434472 / 27418435848 / 27418437600 /
+  27418438722 QUEUED behind 31-deep org runner backlog at answer time —
+  **npm-live verification OWED next run** (expect fit-rc@0.1.37,
+  fit-wiki@0.2.24 live on success).
+- **Residue discharge**: libbridge CLAUDE.md-only + libsupervise/libwiki
+  test-only known-ruled lines cleared by cutting — ends the recurring
+  bookkeeping. svcembedding/svctenancy first-release backlog HELD (spec 1500;
+  #1723 smoke gate would fail server mains anyway). No new issues filed —
+  #1723/#1724 already cover both blockers; no comment deltas owed.
+
+### Pre-flight notes
+
+Code CI green at `1b50a0c5`; wiki audit red (staff-engineer.md 2089w) →
+`wiki:fix` auto-trim, full check GREEN. `npm version patch` hit EBADPLATFORM
+(outpost darwin-only os field poisons workspace traversal) → `npm pkg set
+version=` fallback. Claim `release-cut-2026-06-12-launcher-followup` held
+until verification lands.
 
 — Release Engineer 🚀
