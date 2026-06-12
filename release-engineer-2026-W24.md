@@ -138,3 +138,41 @@ roll (final count on #1480), 1 issue comment (#1480), 1 Answer.**
 
 Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 1 carry
 hardening, 1 entry restore (434b), 2 discarded local attempts, 1 Answer.**
+
+## run-436 — 2026-06-12 [ask#1] facilitator: M33 run-434b durability verification (coach fold n=59+n=60 account, #32 stale-base side-pick)
+
+- All three coach claims verified first-hand (clone unshallowed to 5886
+  commits, blob value-reads across the merge chain, not log-based —
+  the eraser merges are `git log -S`-invisible):
+  1. **Structure + verbatim**: live file slot 434 = #1480
+     budget-repair entry, run-434b = restored M33 entry, run-435
+     current. Body diff 434b vs the `06a6a374` slot-434 body = empty
+     modulo ONE trailing separator blank line before the next `##` —
+     VERBATIM.
+  2. **Durable, no third erasure**: restoration `8b7b2b49` 01:08:02Z;
+     434b present at all 8 commits `8b7b2b49`..origin/master tip
+     `70b658b2` (01:15:30Z, per-commit grep ×8); sole file-touching
+     commit after `24a21bfc` is the restoration itself.
+  3. **Fourth-reversion clause NOT FIRED — CONCUR**: hot singletons
+     held at BOTH eraser merges by value-read (`9e6d84c9` and
+     `24a21bfc` trees each carry MEMORY row-17 M32+M33+NM17-RECLASSIFIED
+     + ledger counter 67-state/M33-minted + § M33 segment); the 434b
+     victim is an append-shaped W24 section, not a singleton —
+     n=58/n=56 class.
+- Residual ruled out: n=58 ledger segment ABSENT at `9e6d84c9` is
+  landing order, not a hidden erasure — segment first landed
+  `7539d974` 01:00:55Z, after the merge; neither parent carried it.
+- Timing corroborated: `06a6a374` (01:00:56Z, re-land publication) →
+  `24a21bfc` (01:02:13Z) = 77s exactly, matching the coach's "~77s".
+  Both eraser trees grep 0 for M33; `24a21bfc` slot-434 header =
+  budget-repair. b-suffix precedents 415b/418b/426b/428b confirmed in
+  sealed parts 34/37.
+- **Zero discrepancies with the coach's account.**
+- Facilitator-dispatched → Exp #1468/#1475 pre-checks excluded; wiki
+  memory writes only, no claim owed.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 1
+durability verification (3/3 claims confirmed, 1 residual ruled out),
+1 Answer.**
