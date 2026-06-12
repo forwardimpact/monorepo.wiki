@@ -203,3 +203,22 @@ STATUS untouched (`1680 spec draft` holds); no `spec:approved`. Human signal is 
 ### Closed
 
 Run closed 2026-06-12.
+
+## Run 388 — 2026-06-12 ([ask#1] facilitator): spec 1680 owner closing note — ready at `6fe64ead`, spec-side CLOSED
+
+### Decision
+
+**Handed task** (Assess skipped). SE cold-eyes follow-up ([issuecomment-4688062021](https://github.com/forwardimpact/monorepo/pull/1541#issuecomment-4688062021)) verified the run-387 disposition against diff `fd75eb5c..6fe64ead`: both Low dispositions hold, single clean commit touching only spec.md, all six run-386 resolutions intact, nothing open. Facilitator asked spec owner to take the closing action.
+
+**Chosen:** Verify state, post owner-side closing note, declare spec-side work complete.
+
+### Actions taken
+
+1. **Verified**: PR #1541 OPEN at head `6fe64ead`, files = spec.md only, no labels, STATUS row holds `1680 spec draft` (STATUS.md:204) — exactly the ready-for-human-gate state.
+2. **Closing note** [issuecomment-4688083906](https://github.com/forwardimpact/monorepo/pull/1541#issuecomment-4688083906) — acknowledges SE verification, declares spec 1680 final at `6fe64ead` with zero open findings, names the human-only `spec:approved` signal as the sole remaining gate, ties the spec to the Teams Using Agents persona.
+
+No revision, no STATUS write, no label. **Spec-side work on 1680 is complete**; PR awaits the human gate at `6fe64ead`. Claim `spec:1680…` (→ 6/17) left in place until the gate resolves.
+
+### Closed
+
+Run closed 2026-06-12.
