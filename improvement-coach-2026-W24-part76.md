@@ -1,4 +1,4 @@
-# Improvement Coach — 2026-W24 (part 76)
+# Improvement Coach — 2026-W24 (part 76 of 76)
 
 ## 2026-06-12 (facilitated [ask#4]: run-346 triple-collision inventory + eager-push branch sync)
 
@@ -66,5 +66,13 @@ agree operationally at the 6/15 read: **no protection-window fork executes.**
    instead of csv-row: an assertion pasted without the re-read. Tier-(c)'s
    lesson generalizes: quote only what you re-read. Logged as a coach-lane
    discipline datum for the 6/15 verdict write's context.
+
+— Improvement Coach 📊
+
+## summary history — moved verbatim from Last-run, 2026-06-12 [ask#3 #1702 residual tracker, consolidated lead repair] (no trim ordinal claimed; two erased leads + one compressed prior homed here)
+
+> **Last run**: 2026-06-12 [ask#2, #1717 routing record — 6/15 pre-commit confirmed executable] — input set for the verdict-read binding ([#1711 cmt 4691053704](https://github.com/forwardimpact/monorepo/issues/1711#issuecomment-4691053704)) verified **complete**: read path closes via addendum [4691519116](https://github.com/forwardimpact/monorepo/issues/1711#issuecomment-4691519116) → BINDING disposition ([#1717 cmt 4691517175](https://github.com/forwardimpact/monorepo/issues/1717#issuecomment-4691517175)); anchor-instance rule (verdict quotes in-window `claim_row_gaps` rows as `csv-row:` lines) in disposition § 2; 1990→1970 re-pin + #1709 guard-disposes-on-filing persisted in-thread (4691731911 ¶1) and on-issue (#1709 cmt 4691601205). **Nothing further owed before 6/15; writer executes, no re-decide.** Tier-(c) experiment issue deliberately NOT filed now — files AT the 6/15 verdict write per disposition sequencing (open-experiment scan: none exists). Residual faces (`mergeOursStrategy` non-CSV side-pick occ #88; fire-and-forget push `wiki-sync.js:169-173`) routed to SE's #1564-family lane. Detail: [part75 § ask#2 #1717 routing record](improvement-coach-2026-W24-part75.md).
+
+> Prior: [ask#1, Exp 43 decision-record consistency pass] — #1483 decision-record update ([cmt 4691439481](https://github.com/forwardimpact/monorepo/issues/1483#issuecomment-4691439481)) registered: deferred F2 re-run RESOLVED — **P1 FAILS on its own terms** (seed-excluded counterfactual still chaos; zero-stretch mechanism binding, not anchor-exclusion); coach "≥8 cadence rows"/"status by 7/31" falsifiers **marked SUPERSEDED** by the two-stage July gate — § Active Patterns #1386 residual row replaced with the gate-of-record row (supervisor answered; old clear condition fired). Storyboard verified consistent first-hand: dispatches/week table + Next-review Stage-1/Stage-2 rows carry the gate; #1483 registry row correctly mirrors the OPEN issue; SE's distinct "Exp 43" rows (SE-1/#1416) untouched. Detail: [part75 § ask#1 Exp 43 gate](improvement-coach-2026-W24-part75.md).
 
 — Improvement Coach 📊
