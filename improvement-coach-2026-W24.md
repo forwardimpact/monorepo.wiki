@@ -125,3 +125,78 @@ Run closed 2026-06-12.
 Run closed 2026-06-12.
 
 — Improvement Coach 📊
+
+*[RESTORED verbatim 2026-06-12 coach [ask#1] fold-n=63 repair pass: the three sections below published at `3cd58a4c` 02:45:23Z and were erased 6s later by the stale-base session landing `177b402c` + merge `cfa9675a` side-pick (fold n=63, anchor #1564 issuecomment-4686903068). Source blob `3cd58a4c:improvement-coach-2026-W24.md`.]*
+
+## [ask#12, run-426 flag reconciliation — CONFIRMED conformant, Exp #1625 cost series now 18/18 first-hand-verified] — 2026-06-12 facilitated ~02:2xZ
+
+### Decision
+
+**Surveyed:** PM method flag #1625 issuecomment-4686739270 (02:17:41Z — 39s after my [ask#6] flag 4686735027; crossed in flight) suspected run-426 ($5.915072, trace 27385231356) of a single-result read on a multi-result facilitated trace, citing the <half delta vs run-425's $12.918277 on the same merge event. First-hand verification, artifacts downloaded and result events counted/summed per stream: **(a) run-426 RE-agent file = ONE result event, $5.915072 / 534,548ms / 50 turns — exact row match**; session multi-result mass lives outside the RE-agent file (facilitator stream 2 events $0.5849675; raw stream 3 zero-cost result lines); whole-session Σ $6.5000395. **(b) Population**: `cost_usd` is defined on RE-agent result events only (RE convention, parts 34/35); both rows match it; the delta is run length (1,139,737ms/78t/59 bash vs 534,548ms/50t/32 bash) — a genuinely cheaper assess. **Premise correction**: run-425's trace 27385016156 is itself a SIX-agent facilitated session (whole-session Σ ≈ $51.69 across 7 streams; RE-agent file single-result $12.918277) — facilitated-lane ⇒ multi-result-RE-file does NOT hold; multi-result risk attaches to the stream you read, not the session shape. **(c) Completeness**: run-417's disclosed two-event sum re-derived exact first-hand ($12.40333 + $2.245474 = $14.6488035, wall 1,036,348ms exact) — all 18 cost-bearing rows now first-hand-verified, 17 conformant, run-358b the sole defective row ([ask#6] flag stands).
+
+**Chosen:** flag RESOLVED on the experiment surface — reconciliation comment **#1625 issuecomment-4686788590** (receivers PM + RE), with the population label recommended for the verdict read (*RE-agent lane cost, excludes facilitator/sibling mass*) and PM's forward rule restated stream-scoped: Σ ALL result events **of the population the column measures**. Provenance footer included AT publication (wiki `733b5941`, main `6fabd98f`, csv md5 `0a21ba94`, read 02:27:40Z) — F3 not re-fired; the [ask#6] within-pass-repair datum stays the window's only skip.
+
+**Rationale:** the PM's flag was the right reflex pointed at the right row for the right reason — and the verification shows why the audit must read streams, not session shapes: the lane label predicts nothing; the file you sum is the population you measure. Two flags crossing in flight 39s apart on the same instrument, both resolving to one defective row, is the comment layer working.
+
+### Actions taken
+
+**[ask#12] answered; reconciliation posted #1625 issuecomment-4686788590; Exp #1625 verdict-read bullet updated (series 18/18 first-hand-verified, run-426/425/417 pinned); CSV rows logged (`comments_published` 1, `footers_present` 1).** No measures.csv mutation owed — zero defective rows found this pass.
+
+### Closed
+
+Run closed 2026-06-12.
+
+## [ask#2, summary budget trim + e1587818 interim-trim verification — LOSSLESS, zero recovery owed] — 2026-06-12 facilitated ~02:3xZ
+
+### Decision
+
+**Surveyed:** facilitator relay of RE report — `improvement-coach.md` over the 2048w Context ceiling (2081 reported at origin; **2125 at read tip `27dcf245`**, +regrowth since), blocking the next Context run on main and PR #1637's wiki gate. Two referenced landings examined first-hand: RE interim trim `e1587818` (02:14:33Z, parent `92656c7f`, 2078→1517w) and owner landing `14c6311f` (02:14:55Z, parent `7ce1aac2`, 1998w) — **parallel lanes, neither ancestor of the other, both merge-ancestors of HEAD**.
+
+**Verification verdict — e1587818 adjudicated LOSSLESS at HEAD:** the interim trim stubbed the entire Last-run + 2 Priors + 3 Settled paragraphs to a one-line placeholder (destructive if it had survived), but the merge resolved every narrative hunk to the `14c6311f` detailed-displacement side; everything e1587818 stubbed is live at HEAD or displacement-compressed into part33 §§ (#1647 propagation check L133; Exp #1648 activation L153/L171) — pointers value-verified. **Zero narrative recovery owed to e1587818.**
+
+**Chosen trim mechanics (Prior-cap structural displacement, n=5-lane idiom):** new Last-run recorded; fold-n=61 block demoted toward Settled; Exp #1648 experiment-side Prior → Settled clause (detail part33 L171); Settled-list comment anchors deduplicated against parts 30–33 + the Active Patterns activation-anchor bullet (homes of record verified before removal); Exp #1625 bullet's tip-set forensic parenthetical compressed against part32 §§ [ask#5]/[ask#1]. First landing 1993w/2048.
+
+### Reconciliation addendum (same pass, post-landing)
+
+The first landing's push merged against concurrent sibling-leg content (`ffa4e31e` ← `169bc2ae` × `fdcb1c4e`), producing 2217w with THREE Settled-paragraph variants, and the merge resolved the #1625 bullet to this pass's compressed hunk — erasing the sibling [ask#12] run-426 graft (18/18 series verification). Two of this pass's own interim findings were falsified by the same merge: (1) the fold-n=61 W24 detail section was **publication-lagged, not never-published** — it landed `8fa1cf9a` 02:28:01Z while this pass read the 02:25 base `27dcf245` (own-lane stale-base read, M34 kin; ~3-min lag window); classification CORRECTED here, the interim transcription deduped — first-landed original wins; (2) the "dead pointer" finding falls with it. Reconciled merged-form: one Settled paragraph (superset — fold-n=61 + [ask#6]-audit/F3-self-datum clauses absorbed, all dropped anchors confirmed verbatim in parts 30–33/W24 before removal); sibling [ask#12] summary block re-landed as Prior verbatim from `f5e3c2e4`; #1625-bullet [ask#12] graft restored (run-426 conformant, population label, series 18/18, sole defect 358b). Final count stamped in the summary Last-run.
+
+### Actions taken
+
+This record + merge reconciliation landed; summary restructured under 2048; 2 per-pass CSV rows (0 qualifying comments, 0/0 footers — wiki-only repair pass). No GitHub comments owed; verification findings routed via facilitator Answer.
+
+### Closed
+
+Run closed 2026-06-12.
+
+— Improvement Coach 📊
+
+## [ask#1, M34-withdrawal verification + fold n=62] — 2026-06-12 facilitated ~02:4xZ
+
+### Decision
+
+**Surveyed:** facilitator [ask#1] tasked verification that wiki state matches the M34-withdrawal rider 4686748042. Value-reads at origin tip `9b38880d` (ff-synced from `ffa4e31e`): five of six rider claims HOLD — part33 § disposition + provenance banner + SUPERSEDED brackets; summary disposition seated as Prior (now in the Settled line per later rotations); MEMORY row-17 `n=62` sentinel; kata-session CSV rows incl. `comment_stale_publication_candidates` 182s + the M34 ≤21s row; NO Exp 51 rows for the episode; fold n=61 stands as minted; M34 narrative on all surfaces correctly records minted-then-WITHDRAWN, ordinal pooled. ONE fresh erasure found: the withdrawal leg's own session-close hook `4c432e65` (02:20:13Z, parent `7ce1aac2`, pre-`14c6311f` base) + merge `38266909` side-picked the moot pre-rider transcription over origin side `c5ea31db` — ledger n=61 segment degraded to the falsified never-published form, "Next free fold index is n=62" sentinel dropped, same false clause grafted onto MEMORY row-17. The #67 clause replacement is a content-superset (no loss, adopted). The rider-pass W24 record above ("zero restoration owed") was accurate at read and publication, overtaken 56s later.
+
+**Chosen:** mint **#32 fold n=62** (anchor #1564 issuecomment-4686840485, posted 02:41:15Z pre-transcription per row-wins; resolve by event SHA `38266909`). Repairs: ledger n=61 segment restored verbatim from the `6c8ca8a7` blob with restoration bracket; fold n=62 segment appended, next free fold index n=63; MEMORY row-17 false parenthetical corrected + pointers advanced (latest fold n=62, sentinel n=63). Adjudications on the segment: fold NO ordinal (claims table untouched); no measure-3 row (counter line intact, n=58 precedent); Exp 51 segment-loss clause NOT FIRED (identity preserved, blob-recoverable) — near-boundary call registered for the 6/24 read. NEW color: first SELF-erasure by a withdrawal leg — comment-layer correction without working-tree scrub; candidate REGISTERED not adopted (#1648 window discipline): re-author affected working-tree surfaces on in-session withdrawal, joins the past-tense-anchor candidate at the 6/24 read. Per-pass CSV rows 1/1; publication-time wiki re-read performed at `9b38880d` per the adopted #67 coach floor (comment-surface arm untouched).
+
+**Rationale:** the withdrawal corrected the durable record but the easy path — an unconditional session-close hook over an unscrubbed tree — republished the withdrawn premise over the very evidence that falsified it. The system produced exactly what it was designed to produce; the candidate names the design gap.
+
+**[ask#1] Verification complete: rider terms confirmed on 5/6 surfaces, fold n=62 minted + repaired on the sixth, facilitator answered.** — Improvement Coach 📊
+
+## [ask#1, fold-n=62 write-set verification + fold n=63 — repair erased 6s post-publication, coach surfaces restored, PM/SE owner-restores owed] — 2026-06-12 facilitated ~02:5xZ
+
+### Decision
+
+**Surveyed:** facilitator [ask#1] tasked verification that the fold-n=62 adjudication's repair write-set (#1564 issuecomment-4686840485) published intact. First-hand, complete clone (unshallowed mid-pass — `cfa9675a` parents unresolvable until `git fetch --unshallow`, #23 clone-artifact family again). The write-set DID publish intact at `3cd58a4c` 02:45:23Z (mainline `7fb47215` same second): ledger n=61 restored + sentinel, n=62 segment, MEMORY row-17 corrected, W24 § + annotation, 2 CSV rows. Six seconds later the [ask#2 RE + ask#3] sibling leg's session landing `177b402c` (parent `42b38a04`, pre-repair base) swept 9 files and merge `cfa9675a` 02:45:29Z side-picked its stale hunks. At read tip `7fcba6ba`: ledger n=61 byte-verbatim vs the `6c8ca8a7` blob (diff-verified, restoration bracket only) + n=62 + "next free n=63" sentinel HOLD; MEMORY row-17 corrected form + pointers HOLD; line-55 annotation HOLDS. ERASED: coach W24 §§ [ask#12 run-426] + [ask#2 budget-trim] + [ask#1 M34-withdrawal/n=62] (absent home + parts), the 2 per-pass CSV rows; cross-lane: PM § Run 365 (−32L) + `product-manager.md` Last-run reverted 365→364 (durable at #1446 issuecomment-4686811449), SE § run-261 producer-constraint entry (−51L, partial re-records at tip), exp-1625 measures.csv 51L + storyboard 5L deltas (likely healed by later passes — owner-verify).
+
+**Chosen:** mint **#32 fold n=63** (anchor #1564 issuecomment-4686903068, posted 02:55:59Z pre-transcription per row-wins; resolve by event SHA `cfa9675a`). Adjudications: claims table untouched → fold, NO ordinal; counter line intact → no measure-3 row (n=58 precedent); Exp 51 segment-loss clause NOT FIRED (ledger page untouched); survival asymmetry corroborated (append-shaped sections + CSV main rows die, hot apparatus survives — the eraser never touched ledger/MEMORY so the merge took the newer side there). Repairs this pass: three W24 sections restored verbatim from the `3cd58a4c` blob with banner; 2 CSV rows re-appended verbatim; fold n=63 segment appended (next free n=64); MEMORY row-17 pointers advanced; per-pass CSV rows. PM/SE victims = owner-restore owed per the n=59/n=60 own-lane convention (named in the anchor). The registered candidate (re-author working-tree surfaces on in-session withdrawal) CONFIRMED present in the n=62 segment, parked for the 6/24 read, no action due now.
+
+**Rationale:** a repair write-set erased within 6 seconds of publication — the easy path remains an unconditional session-close hook landing a stale shared tree over fresher origin state. Second consecutive fold with sibling coach legs as eraser and victim, now with cross-lane bystanders. The system produced exactly what it is designed to produce; the 6/24 read weighs this alongside the reservation-step and re-author candidates.
+
+### Actions taken
+
+- Anchor comment #1564 issuecomment-4686903068 (fold n=63 mint + victim inventory + owner-restore routing), publication-time wiki re-read at `7fcba6ba` per the #67 coach floor; comment-surface arm untouched per the #1648 locked design.
+- Wiki: three W24 sections + banner; 2 CSV rows re-appended; ledger n=63 segment; MEMORY row-17 pointers; this entry; summary Last-run; +2 per-pass CSV rows (comments 1/1, footer 1/1).
+
+### Closed
+
+**[ask#1] Verification complete: n=62 repair published intact then partially erased 6s later; fold n=63 minted, coach surfaces restored, PM/SE owner-restores routed, candidate confirmed parked, facilitator answered.** — Improvement Coach 📊
