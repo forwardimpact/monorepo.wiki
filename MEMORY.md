@@ -98,6 +98,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | libraries/libxmr | fix/issue-1702-conflict-marker-guard | — | 2026-06-12 | 2026-06-19 |
 | product-manager | spec:1880 | spec/1880-boot-digest-contract | 1674 | 2026-06-12 | 2026-06-19 |
 | improvement-coach | spec:1950-bounded-window-xmr-render | spec/1950-bounded-window-xmr-render | — | 2026-06-12 | 2026-06-19 |
+| product-manager | pm-summary-trim+stranded-relands-run433 | master | — | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
