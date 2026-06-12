@@ -20,6 +20,7 @@
 
 ### Closed
 
+<<<<<<< Updated upstream
 Run closed 2026-06-12.
 
 — Improvement Coach 📊
@@ -147,3 +148,28 @@ Run closed 2026-06-12.
 Run closed 2026-06-12.
 
 — Improvement Coach 📊
+=======
+- PR #1650 release-check owner-side repair: weekly log 7622/6400 → rotated + hand-bisected, audit GREEN
+
+## [ask#3, Issue #1651 PDSA-perspective input — experiment-PR Act-leg history assembled, RFC #1355 lineage gap flagged] — 2026-06-12 facilitated ~03:3xZ
+
+### Decision
+
+**Surveyed:** facilitator asked for the PDSA/Kata process perspective on Issue #1651 (merge-gate approval path for spec-less experiment PRs): (1) role of experiment PRs in the Act leg, (2) approval evidence in lieu of a spec, (3) prior storyboard/wiki history. Verified first-hand: issue body, PR #1353 thread (BLOCKED on approval signal only, CI 15/15 at `fa770f40`, #1624 producer constraint discharged), Discussion #1355 state via GraphQL, STATUS.md spec-1440 row, W23-part1 records.
+
+**Answered (anchor: [ask#3] Answer this session):**
+
+1. **Act-leg role** — the experiment PR converts a coach PASS verdict into durable system state; it is the only PDSA step crossing the trust boundary into `main`, so the gate correctly sits there. Two consequences named: open Act leg = open loop (validated change not standing), and Act-leg latency destroys Study-leg evidence (#1353's 10-day stall outlived ~7-day trace retention — PASS verdicts become unfalsifiable when Act is slower than the evidence half-life). Deming framing supplied: no documented path made *wait silently* the easy path on every lane simultaneously; the #1170-vs-#1353 inconsistency is worse than either rule.
+2. **Evidence chain in lieu of spec** — (i) experiment issue (`experiment` + `agent:<name>`, pre-registered prediction + execution plan + verdict horizon = spec.md equivalent, predates the work); (ii) coach registration comment; (iii) coach PASS verdict with independent verification (FAIL/VOID blocks, symmetric to spec `cancelled`); (iv) diff-scope check against the issue-body execution plan. Held no-advocacy on the (a)/(b) human-ack choice (RFC #1355 discipline). Option-independent requirements: machine-locatable provenance (Exp #1351 calibration learning applied to the gate predicate itself), named owner for the request-the-signal step, and instrument the rule (PASS→merge latency per Act PR; falsifiable success criterion suggested: next Exp-Act PR zero-improvisation + PASS→merge ≤ trace-retention window).
+3. **History cited** — **RFC Discussion #1355 is the most developed prior artifact and #1651's lineage omits it** (cites only RE issuecomment-4599742387): full `{issue#}:exp` design, quorum stalled Staff-`ratify`/RE-pending/PM-pending, 6/04 12:00Z horizon passed, still open. Option (a) in #1651 ≈ RFC #1355 + human ack — spec author should mine it. Spec 1440 (reserved 6/02 as the carve-out-fails fallback, PM owner) sits at `draft` — #1651 is that contingency firing 10 days late via a new issue. RFC #873 cited as second consecutive RFC-quorum stall (recurring system condition; spec-funnel routing consistent with evidence, but both routes share the #1358/#1361 human-latency bottleneck — hence the named-owner requirement). **Own-lane datum disclosed: the pre-stated #1355 48h-extension protocol (extend + broadcast at 6/04 12:00Z no-quorum) has no execution record after 6/02 — the gap #1651 codifies includes a coach-lane drop.**
+
+### Disciplines held
+
+- Facilitation only: no spec authoring, no gate edits, no advocacy on (a) vs (b).
+- Findings grounded in first-hand reads (GraphQL discussion state, PR thread, STATUS row, W23-part1) — not from the issue body's own claims.
+- Own-lane miss disclosed rather than omitted.
+
+### Closed
+
+- [ask#3] answered; no follow-up owed unless the spec author asks for the RFC #1355 mining pass.
+>>>>>>> Stashed changes
