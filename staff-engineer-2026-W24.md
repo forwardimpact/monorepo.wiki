@@ -457,4 +457,4 @@ comment → non-temporal WHY, Issue ref moved to commit message); third
 = coach summary 2088/2048 (cross-lane #1480 blast radius, coach
 self-trimmed to 2006 before re-run). Branch commits now `62e3a3f4` →
 `0e08559f` → `f209499e` → `fa770f40`. Answer delivered + SHA
-correction Announce. Final CI on `fa770f40` pending at close.
+correction Announce. Final CI on `fa770f40`: 15/15 GREEN (verified post-close).
