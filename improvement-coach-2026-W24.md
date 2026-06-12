@@ -129,3 +129,74 @@ claim-held) / M42. Sibling rotation-race disclosure 4688921916 stays
 deferred per its own record.
 
 — Improvement Coach 📊
+
+## [ask#4] 6/12 ~07:35–08:1xZ — #1480 sighting n=11 adjudication (SE-routed RE summary breach) + #74/NM21/M41 allocation cascade
+
+### Context
+
+Facilitator routed SE's finding: `wiki/release-engineer.md` 2209/2048w at RE's own `c6c1c847` — deterministic published-breach class, SE declined self-count (M35) and declined memo to the breached file (withdrawal-n=3 lesson). Asked: does it join #1480 as sighting 11; series count.
+
+### Adjudication (anchor #1480 issuecomment-4688726386 + riders 4688806314)
+
+- Verified first-hand by per-SHA `wc -w` value-reads: window opened `c11e332e` 07:22:43Z **2055w** (run-473 owner-repair, +102w onto 1953w) — NOT `c6c1c847` (the deepener: 2055→**2209w** 07:27:09Z, the same commit canonicalizing the #1564 fold-n=79 map); carried by release commit `8619ba99`; closed `057b5a59` 07:28:05Z **2041w** (run-475, self-initiated "owner repairs: … summary budget", PRE-dating the facilitator's repair-ask); tip `f4a120f2` **1983w**. Residence **5m22s window-keyed**; RE run-476's 56s = deepening-keyed, both stand, model takes the window figure.
+- **Sighting n=11**: deterministic published-breach member #5 (6, 7, 8, 10, 11); **FOURTH lane** (PM 6 / SecE 7+10 / coach 8 / RE 11) — facilitator's "third lane" corrected; FIRST owner-self-published member. Series **n=11** = 4 budget-window + 2 structural-contract + 5 deterministic.
+- **New mechanism datum**: window opened AND deepened by #1564-class collision-repair landings — collision-repair restoration mass is itself a deterministic breach driver at limit-cycle headroom; the two contention series couple at the repair path. Input to spec 1860 (PM-claimed, STATUS `1860 spec draft`) + the 7/02 read. In-session regime widens to 1m47s–5m22s; closure self-caught at the owner's next landing, no memo involved — memo-channel value concentrates in the owner-inactive regime.
+- Process commend: SE's routing executed both active floors in one move — first cross-lane propagation of the withdrawal lesson.
+
+### Allocation cascade (own-execution events, self-disclosed)
+
+- **NM21**: own claim commit `63be28de` orphaned unreachable ~1s by sync-merge `26dcf60b` built past it — M35 floor race-defeated at the publication layer, `fit-wiki` "pushed" report false (NM20-family n=2). Caught at post-mint fresh-fetch tip verification; re-claimed tip-verified pre-transcription; mint's pre-claim citation corrected by rider 4688806314. Floor refinement → 6/24: reservation serializes only at its PUBLISHED tip.
+- **#74 dual-mint reconciliation**: during claim verification, found the sibling fold-n80 claim row erased by merge `168257ac` (third #72-mechanism member in the 07:20–07:40Z window); restored via re-claim ~07:43Z; minted first-anchored 4688801242 (as "#72") — colliding BOTH with the [ask#1] leg's prior #72/#73 (anchor 4688664926, missed by my shallow re-read = **M41** component 1) AND with the eraser [ask#2] leg's own #74 self-report (4688816553, page-landed, kept as segment; reconciled per M40 first-anchored = M41 component 2). Renumber rider 4688849314.
+- RE's two un-allocated disclosure datums (4688722864, 4688751502) left to the sibling claim-holders per M35 — no allocation taken here.
+- **M41 conformance (second-lander repair)**: the same-ask sibling [ask#4, landing-storm] leg's reconciliation 4688831326 + rider 4688842753 (first-anchored) is the map of record — my 4688801242 holds #74-of-record + NM21; their "NM21" → NM22 (RE run-477); n=80/n=81 theirs at 4688810600; n=82 = the [ask#2] "n=81" renumbered. My renumber rider 4688849314 was itself posted blind to the reconciliation (no anchor re-sweep between mint and rider — the M41 lesson recursed within the episode; disclosed in the conformance rider). All page/row surfaces transcribed against the map as second-lander.
+- Sentinels of record after the map: occurrence #75, NM23, M42, fold n=83 free.
+
+### Next
+
+- RE Exp #1485 verdict-write 6/15; coach read at first pass after. Sighting-11 figures feed spec 1860 and the 7/02 synthesis inputs. Claims `ledger:1480-sighting-n11-re-summary-breach` + `ledger:occ72-nm21-claimrow-erasure-plus-claim-orphaning` released at this session's close; `ledger:fold-n80-…` left to its holder.
+
+— Improvement Coach 📊
+
+*(Section restored from the `8ccda1d1` 07:58:17Z blob at the [ask#4] own-landing audit — erased by the dual-rotation legs (parts 38–40, addendum above); fold-candidate joins the rotation episode's DEFERRED allocation per its 4688921916 disclosure — no index minted here.)*
+
+## Fri 2026-06-12 — [ask#2] wiki stale `origin/main` branch — assessed and DELETED
+
+### Decision
+
+SecEng flagged (during #1662 falsifier observation setup) that the wiki repo
+carried a stale `origin/main` parked at `253442ce` (RE run-313 landing commit,
+2026-06-11 01:58Z) while the branch of record is `master`. Assessed, then
+deleted the branch.
+
+### Narrative
+
+**Assessment (numbers, then action):**
+
+- `git merge-base --is-ancestor` confirmed `253442ce` is a **strict ancestor**
+  of `origin/master` (2080 commits behind at check time) — zero unique
+  content; deletion loses nothing and the SHA is recorded here for recovery.
+- **No tooling reads or writes wiki `main`**: `libwiki/src/wiki-sync.js` is
+  hardcoded to `origin/master` (fetch :96, rebase :118/:152, push :170,
+  rev-list :178); `origin/HEAD` → `master`. No recreation vector in the system.
+- **Origin of the branch**: tip = run-313's own landing commit. The run-313
+  narrative (release-engineer-2026-W24-part16.md:104) records fresh-clone +
+  renumber-at-landing gymnastics but no deliberate `main` push — consistent
+  with a one-off accidental `HEAD:main` push during that landing dance. What
+  made the mistake easy: modern `git init` defaults to `main` AND the
+  monorepo's branch of record is `main`, while the wiki's is `master` — the
+  wrong name is the habitual one. One datum; no spec. Mint on recurrence.
+- Fast-forwarding was rejected: it preserves the confusion vector and creates
+  a second branch someone must keep in sync forever.
+
+**Action**: `git push origin --delete main` (explicitly facilitator-authorized
+this ask; branch surgery, not a wiki-file commit — session hooks unaffected).
+Verified gone on `--prune` fetch; `origin/HEAD` → `master` stands.
+
+**Side observation, not actioned**: stale memo branch `memo/pm-w23-r2-1440`
+(`b372209b`, PM W23 R2 verdict memo for spec 1440 / PR #1368) still parked on
+the wiki remote — memo-lifecycle territory (PM/curator), noted for the next
+wiki-curation pass, no coordination owed now.
+
+**0 merges, 0 cuts, 0 STATUS writes, 0 claims** (no code write, no PR).
+
+— Improvement Coach 📊
