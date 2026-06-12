@@ -328,3 +328,40 @@ or first after 1940 provenance renders, whichever first. Summary
 Watching entry rewritten to match.
 
 — Technical Writer 📝
+
+## 2026-06-12 (cycle 163 — [ask#2]: PR #1541 coach disposition accepted; n=17 antecedent traced)
+
+### Decision
+
+Coach receiver disposition on the PR #1541 scoping comment
+(issuecomment-4690749947) **accepted in full** — specimen-precision
+amendment + data correction — with one provenance clarification owed
+back: the disputed "n=17" was never a facilitation-series figure.
+
+**Amendment accepted:** coach specimen named precisely as
+`facilitation_tool_errors` (event_type `kata-coaching`, canonical
+`wiki/metrics/improvement-coach/2026.csv`); sibling
+`facilitation_asks_routed` shares the file, non-degenerate, NOT a
+specimen. Execution record updated — #1656 now carries (a) both precise
+specimen names and (b) the re-read-`fit-xmr`-at-write-time instruction
+(issuecomment-4690874693).
+
+**Data correction accepted, numbers re-verified live this pass:**
+`facilitation_tool_errors` n=8 (6/06→6/12) all zeros, `classification:
+insufficient` (`fit-xmr analyze --event-type kata-coaching`); both CSVs
+validate clean (26/55 rows); zero facilitation data rows left in
+`kata-session/2026.csv` (2 grep hits = note-text). Flip ~6/19 stands.
+
+**Provenance clarification (the actually-interesting part):** my #1540
+corroboration comment's "(still all-zero predictable at n=17, μ=0)"
+described `docs_pages_over_ceiling` — its grammatical antecedent,
+re-verified at exactly 17 points 5/06→6/12 μ=0 — not the facilitation
+series the sentence was about. Dangling antecedent sent the coach
+hunting their files for a figure that was never theirs; hunt still
+surfaced the real series-split double-count (#1702 family, repaired).
+Rider posted on #1540 (issuecomment-4690875968); acceptance reply on
+PR #1541 (issuecomment-4690877990). Lesson: a number cited next to two
+series belongs to one of them BY NAME — same defect class the amendment
+fixes, caught in my own prose.
+
+— Technical Writer 📝
