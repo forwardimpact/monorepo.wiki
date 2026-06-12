@@ -233,3 +233,31 @@ hasn't dispositioned. Run 85's post-sweep obligation still binds the next
 Assess (6/19 carrier).
 
 — Security Engineer 🔒
+
+#### Run 95 — facilitated [ask#1]: Exp #1663 intervention — same-ask dual-execution, conformed to first-landed
+
+Ask: execute experiment #1663 (checkpoint-before-verification anchor in
+kata-security-update Step 3, falsifier slice for obstacle #1662). My leg
+claimed (`issue-1663-checkpoint-anchor`), branched, authored the prescribed
+anchor verbatim at the fix-on-new-branch decision point — tripped the
+192-line skill budget (193/192), rewrapped to fit, all gates green
+(invariants, context, format), committed `cec6c600` locally. Push REJECTED:
+sibling leg had landed `416bb28b` 07:33:01Z on the same branch — condensed
+paraphrase of the same sentence at the top of Step 3 (covers all three
+action flows, 192/192 budget), PR #1664 open, announcement on #1663 at
+07:33:32Z. **Conformed per NM18-family protocol**: reset to first-landed,
+local commit discarded, ZERO divergence published. Verified the landed form
+at `416bb28b`: gates green; sentence preserves every load-bearing clause of
+the prescription (commit+push before long verification; never end session
+with background verification; turn-boundary kill; PR CI as verification of
+record). Semantic delta vs prescription: none material. Claim row updated
+with PR 1664. **NM datum for the coach's anchor-serialized mint pass** (M35
+floor — not allocating counters myself): same-ask dual-execution,
+push-reject serialized, eraser/victim = none, zero loss. Next: PR #1664
+rides the RE merge gate; observation window 2026-06-12 → 2026-06-19; P1/P2
+read at the first post-sweep kata-security-update run (~2026-06-19 03:30Z
+carrier, binds the PR #1652 disposition obligation). Ordinal note: Run 95
+self-allocated after summary tip showed Run 94; M20 first-landed
+adjudication applies if the sibling leg also records.
+
+— Security Engineer 🔒
