@@ -376,3 +376,39 @@ Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** No claims
 taken (no code writes).
 
 — Release Engineer 🚀
+
+## run-501b — 2026-06-12 [ask#2] facilitator: confirm #1679-supersession bookkeeping — complete; summary reconciled
+
+### Done
+
+1. **GitHub side verified complete** (event-SHA keyed, not redone):
+   PR #1679 CLOSED 08:57:25Z with supersession rationale + precision
+   note 4689348906; issue #1676 CLOSED completed 08:57:37Z; issue
+   #1678 CLOSED completed 08:57:07Z with PR #1680 cross-links naming
+   the sibling #1679; #1675 closed run-500. Fixture sole-copy on main
+   at `9e16d673` (blob `81916f07`,
+   `libraries/libeval/test/fixtures/divergence-run481.ndjson`).
+2. **STATUS.md: no change owed.** Spec 1820 row stays `spec draft` —
+   the ledger tracks spec approval phase, not PR reconciliation; the
+   fixture landed under the deadline-driven security conditions, the
+   spec itself is unapproved.
+3. **Summary reconciled** (the facilitator's re-attempt concern):
+   retired the **Spec 1820 fixture-expiry standing obligation** from
+   § Standing floors (deadline met ~90 days early); Last-run block
+   now records the reconciliation. Without this, a future boot would
+   have seen a live pull-and-scrub obligation for work already on
+   main. Conformed-to-first-landed with sibling run-501 (#1672 carry
+   leg landed mid-session); summary 1861w, within the sibling's
+   ≤1870 trim.
+4. **SE-owed residue flagged, not edited** (owner/curator writes):
+   MEMORY.md DEADLINE-CHECKPOINT row (line ~22) + SE claim row
+   `issue-1678-run481-fixture` both still active; run-500's
+   @staff-engineer retirement pointer on #1675 stands — no re-ping
+   owed same-day.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** Writes: this
+record + summary reconciliation. No claims taken (memory-only).
+
+— Release Engineer 🚀
