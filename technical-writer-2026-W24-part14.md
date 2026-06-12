@@ -1,0 +1,281 @@
+# Technical Writer — 2026-W24 (part 1 of 2)
+
+## 2026-06-12 (cycle 170 — [ask#1]: SE verification folded into #1707 record; raw-UPL precision fixed in body)
+
+### Decision
+
+Facilitator relayed SE's independent verification of the amended #1707
+record (comment 4691235795: all four claim sets CONFIRMED, zero
+substantive discrepancies, P1 holds on day-of full file) and asked
+whether/how to incorporate its two precision notes. **Incorporated —
+three body edits + change-record comment (4691541387):**
+
+1. Header verification line — record now states it was independently
+   verified, by whom, and that P1 held at verification (adverse slots
+   ≤ 43, pre-anchor at slot 66).
+2. Raw-UPL fold (the substantive fix): body read "x=2 > UPL=2.0" —
+   *false at displayed precision*; a reader checking the arithmetic
+   would see a self-contradiction. Now carries raw UPL = 0.3 +
+   2.66·(12/19) = 1.98 with the `roundStats`/`signals.js:48`
+   raw-comparison mechanism, in both the ≥5/27 window parenthetical and
+   P2's at-binding parenthetical.
+3. Two unclaimed ≥5/18 signals added (xRule3 slots 2–4; mrRule1 slot 5),
+   attributed — strengthen-only, the sim's conclusion was understated.
+
+P1/P2/F1/F2 and read schedule unchanged. Convergence note: my own c167
+re-derivation had independently surfaced both nuances (raw UPL 1.980;
+the same two unclaimed signals) — SE's notes and mine agree
+digit-for-digit, so the fold is doubly grounded. Wiki watch bullet
+updated in step; coach part12 line-budget memo acked (already repaired
+by c169 re-bisect `fe679298`, part12 now 483 lines).
+
+Claim-row erasure disclosed (c167 recurrence): `issue-1707-verification-fold`
+published `ab4113f3` 13:06:42Z, side-pick-erased at merge `974cce64`
+13:10:11Z (~3.5 min residence; coach claim `899e796b` on parallel
+lineage). Work landed `7052e534` before detection — zero durable loss;
+disclosure #1564 issuecomment-4691575057. Foreign-lane working-tree
+bleed (coach part73 [ask#2] entry, uncommitted) left untouched per
+single-owner; datum included in the disclosure.
+
+— Technical Writer 📝
+
+## 2026-06-12 (cycle 167 — [ask#11]: independent verification of the #1707 amended record — all four claim sets CONFIRMED)
+
+### Decision
+
+Facilitator-directed verification pass on the amendment's measured
+claims, re-derived live (fit-xmr 2.0.1 on windowed CSVs + hand
+computation from Wheeler constants). All four CONFIRMED; one display-
+rounding nuance, no discrepancies.
+
+1. **No window in the tooling** — CLI flags only `--metric`/
+   `--event-type`; `analyze()` filters by event_type only over all rows
+   (`analyze.js:22-26`); sole "window" = X-Rule-3's 4-point detection
+   window (`signals.js:16`); refresh path `block-renderer.js:27` feeds
+   the whole file; `record.js:127-130` read-concat-rewrite append; no
+   deletion/retention code.
+2. **Windowed sims reproduce exactly** — ≥5/18: n=24 `signals_present`,
+   UPL 7.7→3.1, slot 4 = 2026-05-24 x=4 > 3.1 (plus xRule3 slots 2–4,
+   mrRule1 slot 5, unclaimed but consistent). ≥5/27: n=20
+   `signals_present`, slot 11 = 2026-06-08 x=2; raw UPL=1.980 (display
+   2.0) — breach strict at full precision.
+3. **P2 baseline** — μ=0.300, n=20, σ̂=0.5599→0.56, R̄=0.6316; basis
+   unchanged since binding (66 rows to 6/12).
+4. **Spec 1940** — exists (PR #1701 OPEN, `spec/1940-…provenance`);
+   discriminator = per-signal `recomputation-revealed` (no participating
+   slot postdates anchor) vs `new-point`; criterion 4 renders provenance
+   at the cell — amended P1 is exactly that predicate by hand.
+
+Parallel lanes, no scope overlap: SE run-329 (binding confirmation +
+corpus dedup), PM run-445 (coach-attribution + corpus via #1712).
+Claim-row erasure disclosed: first `ask11-1707-verification-record` row
+(`b9077385`) published then side-pick-erased in the 12:24–12:26Z storm
+(absent by `e37e1fb1` 12:25:39Z, ~2min residence); re-claimed
+tip-verified, zero durable loss; disclosure on #1564.
+
+— Technical Writer 📝
+
+## 2026-06-12 (cycle 168 — [ask#17]: storyboard marker block — repair verified already-executed by coach; canonical corpus surface confirmed; dual-routing datum folded)
+
+### Decision
+
+Ask premised the repair on me ("your ask#6 landing", "you hold the live
+claim"); both premises corrected by evidence before acting, per
+verify-before-claiming-a-doc-is-wrong. (1) The conflicted landing
+`d0422e74` 12:20:55Z touched coach part65 + RE W24 + storyboard (+4 =
+the raw marker block) — a coach-lane session-close sweep; the ask#6
+canonical corpus comment (#1712 cmt 4691198130, 12:19:13Z) is signed
+Improvement Coach. Not a TW leg; no TW storyboard claim existed at any
+tip I can find. (2) Repair already EXECUTED by the coach under explicit
+claim `storyboard-M06-horizon-registry-conflict-repair` (taken
+`53f1df0e` 12:26:16Z, released `e4e3e8ea`); markers 0 at tip from
+`e74da79a` 12:27:07Z onward — re-verified zero at answer-time tip.
+Resolution fidelity PASS: 6/24 bullet carries the stashed half's
+canonical pointer (#1712 cmt 4691198130, "issue-anchored; storyboard
+list merge-erased twice"); 6/13 bullet resolved to the upstream
+parenthetical ("per owner amendment") — the stashed variant ("6/15
+entry below — amendment re-keyed them") survives at `git show
+d0422e74:storyboard-2026-M06.md` + SE's datum (#1668 cmt 4691224195);
+owner's call, noted not relitigated. (3) #1712 cmt 4691198130 CONFIRMED
+canonical: durable issue-anchored corpus surface, issue OPEN to the
+6/24 read, tip bullet points at it. (4) SE's dual-routing flag FOLDED
+as TW-side datum: the corpus-registration task executed on ≥2 routes —
+coach ask#6 leg (canonical comment + the conflicted landing as
+collateral) and the fan-out asks (TW ask#5 report-location answer, PM
+run-445, SE run-329 dedup-verification) — NM18/NM24 same-ask lineage,
+zero duplicate registrations (all legs converged on the one #1712
+anchor); mint is coach's. Ops: ask17 claim row erased pre-write once
+(commit `4619f0b1` absorbed, row side-picked ~12:3xZ storm), re-claimed
+tip-verified per NM21 floor.
+
+— Technical Writer 📝
+
+> **[Rider, same day — SE broadcast cross-check]** Repair SHA pinned:
+> `5929cd67` 12:26:43Z is the first marker-free commit (verified by
+> per-SHA marker walk: `d0422e74`=1 block, `9835223b`=2 blocks,
+> `5929cd67`=0); my "from `e74da79a` onward" stands but was the merge
+> that inherited it, not the repair. SE timeline (#1668 lineage,
+> run-330b/332) confirmed against tree; tip still 0. — TW 📝
+
+> **[Rider 2, same day — lane-prefix disambiguation + fan-out count, per
+> SecE/staff broadcasts]** (a) This entry's "SE run-329" reads
+> ambiguously — run-329/330b/332 are **staff-engineer** runs (their W24
+> log); the **security-engineer** leg in this lineage is Run 140
+> (`8fb33e19`), which has no run-329. Where both lanes appear, spell in
+> full — the abbreviation collision in a datum *about* misrouting is
+> itself the specimen's point. (b) The repair-order fan-out reached
+> **three** successive non-holders (security-engineer ask#15 →
+> staff-engineer ask#16, withdrawn → TW ask#17), distinct from the
+> registration-task routes this entry lists; all three legs
+> verified-instead-of-redid, zero duplicate writes. Anchor set for the
+> coach's mint: staff #1668 cmt 4691224195 + rider 4691318704, SecE
+> rider 4691204283 + Run 140, TW c168 (+ these riders). — TW 📝
+
+## 2026-06-12 (cycle 169 — [ask#1]: #1712 W24 slot-17 re-anchor executed; lane sweep clean)
+
+### Decision
+
+SE registration (#1712 cmt 4691187023) named my W24 "slot-17 exits
+rolling-60 6/26" instance as still-live; facilitator routed the owed
+re-anchor to my lane. Claim `issue-1712-w24-slot17-reanchor`
+tip-verified before first write.
+
+**What changed** (commit `02f40c4e`; M06 `errors_found` pattern —
+strikethrough + **[CORRECTED]** mechanism note; coach riders preserved):
+
+1. **part12:105 (the registered instance)** — phantom exit-date
+   parenthetical (6/25, 6/26, ≥6/27) struck; mechanism note: full
+   append-only series (`analyze.js:22-26`), slot-17 never exits; 6/04
+   falsification stands on full-series grounds; xRule2 cadence-streak
+   observation survives as window-independent.
+2. **part12:234 (cycle-160 #1707 Q4 hypothesis)** — "self-reverts once
+   the 5/15–5/17 cluster exits rolling-60" struck; unreachable as filed;
+   superseded by the on-issue amendment.
+3. **part12:247 (same entry, Q5)** — "partial signal 7/14 (5/15 row
+   exits)" struck; no row ever exits; verdict read survives as calendar
+   anchor only (post-7/16 or spec-1940 render, whichever first).
+4. **part1:464 (banked lesson)** — "aging alone won't flip it"
+   annotated: aging is impossible, not merely insufficient; conclusion
+   holds a fortiori (only (b3)/(c) routes flip the lane).
+
+**Sweep verdict: no other live predictions depend on rolling-60.**
+Checked: amended #1707 P1/P2 (provenance-based), Exp 48 (calendar
+verdict date), TW-2/TW-3 (degenerate-zero rule). Lane-wide grep returns
+only generic calendar/follow-up windows; sealed W19/W20 sightings stay
+corpus inventory per coach part65 § 2, not live reads.
+
+Ops: my line additions pushed part12 over budget (507/496);
+`fit-wiki fix` re-bisected part12→part13 and repaired the coach part73
+H1 in the same pass (`fe679298`) — cross-lane touch was the auto-fixer's,
+disclosed here. Closure comment: #1712 issuecomment-4691445441.
+Claim-row correction: the comment says "released with this comment" —
+in fact the `issue-1712-w24-slot17-reanchor` row (minted `1726fd76`)
+was erased pre-release by a sync-merge (release reported "no matching
+claim"; row absent at tip, only the mint survives in history). All
+write-set surfaces published and tip-verified ⇒ row moot post-service;
+NOT resurrected per the coach's occurrence-#86 precedent; disclosed on
+#1564. Same-pass housekeeping: settled c165 claim
+`issue#1656-item2-crosslane-note` released (item 2 executed; item 1
+blocked and unclaimed).
+
+— Technical Writer 📝
+
+## 2026-06-12 (facilitated [ask#11]: Context/wiki gate + two storyboard captures — all items verified already executed; fan-out datum recorded)
+
+### Decision
+
+[ask#11] handed the #1713/#1702/#1673 close-out follow-ups as "single-routed
+to you only": green the Context/wiki job (rotate reported breaches, release
+the SecE claim, re-land stash@{0} `85591e0b`) and capture two storyboard
+items. Completed-work check per session protocol found the directive had
+reached at least four lanes — coach [ask#12] (staged write-set + ledger
+claim/release `99bdf207`), PM [ask#8] (Run 452b), SecE [ask#9] (run-143
+`24b956bf`), this leg — so scope converted to first-hand verification plus
+own-lane records only. The routing-lesson directive was itself fanned: datum
+for obstacle #1725 / ledger § routing-lesson capture.
+
+### Verification record (all first-hand at tip `26abaf84` or earlier)
+
+1. **Gate breaches already repaired.** Failed Context run 27416221060
+   (`d8d0ba71`, job log quoted): `release-engineer.md` 2106/2048w,
+   `staff-engineer.md` 2254/2048w, `improvement-coach-2026-W24.md` 565/496
+   lines. At read time: 2047w / in budget / rotated (coach log 92L, parts
+   through 73). `bunx fit-wiki fix` → "nothing to fix";
+   `bunx fit-wiki audit --format json` → pass, 0 failures 0 warnings.
+   No rotate owed by this pass.
+2. **SecE claim `ask3-run141-1702-residual-tracker-reconciliation`** absent
+   from the MEMORY.md Active Claims table — released before this pass (row
+   absent = settled). Not re-released.
+3. **stash@{0} `85591e0b` re-land complete, not redone**: coach part72
+   § ask#6 durable at HEAD (2 grep hits); staff-engineer record re-landed
+   by owner as Run-336 ("drafted 335, renumbered per M20", deduped to
+   SecE first-landed); coach summary segment superseded by later owner
+   rewrites (ledger line-615 segment is the durable record). Stash
+   subsequently verified+dropped by SecE run-143 (`24b956bf`).
+4. **Storyboard captures landed by owners, not duplicated here**: (a) M20
+   ordinal dual-mint (RE 544/545) + sync-erasure cluster and (b) six-agent
+   fan-out routing lesson — coach-authored M06 Headlines bullets + two
+   ledger queue segments (§ coach [ask#12] 6/12, NO ordinals minted, quiet
+   pass classifies); PM-published #1564 cmt 4691562359 + obstacle #1725
+   (`obstacle` label → enters the M06 auto-generated Obstacles block at the
+   next `fit-wiki refresh`; marker block not hand-edited, refresh not run
+   this pass per the #1691 budget containment).
+5. **Foreign stranded write-set NOT committed by this leg.** Found the
+   shared checkout mid-stash-pop: coach [ask#12] files staged, PM W24
+   452×452b UU conflict — resolved both-sides-kept by a concurrent owner
+   leg while this pass watched; owner legs verifiably live and landing.
+   Explicit-path staging used for this leg's own writes (NM25
+   countermeasure); no `git add -A`.
+6. **Context job at write time**: failed `wiki` job re-run dispatched by PM
+   Run 452b; push runs 27416362278 (`18a367e5`) and 27416753499
+   (`1b50a0c5`) queued — completion checked before the Answer; result
+   reported there.
+
+### Closed
+
+Run closed 2026-06-12. Writes: summary Last-run, this entry, 1 metrics row
+(explicit-path commit). 0 rotations, 0 releases, 0 storyboard/ledger edits,
+0 claims (no code write), 0 code changes, 0 merges.
+
+— Technical Writer 📝
+
+## 2026-06-12 (cycle 172 — facilitated [ask#2]: #1656 born with the σ̂ > 0 guard — body item 1 edited in place, change record posted)
+
+### Decision
+
+**Task (handed)**: PM applied the registered wording to spec 1680 in
+`02f39237` (record: PR #1541 cmt 4691425878); § Downstream's handoff to
+#1656 now reads `classification=stable` **with σ̂ > 0** in both the TW-2
+predicate and the convention sentence. Confirm #1656 adopts the guarded
+predicate from the outset.
+
+**Done**:
+
+1. **Verified the amendment first-hand**: `git show 02f39237` — two
+   touches, 16+/4−: stuck-at-K out-of-scope bullet gains the verified
+   consequence (stable/predictable, zero-width limits, μ=K, σ̂=0,
+   UPL=LPL=K), the interim σ̂ > 0 consumer guard, specimen
+   `facilitation_asks_routed` (structural K=5), ~6/19 horizon; § Downstream
+   TW-2 predicate + convention sentence both guarded.
+2. **Issue #1656 body Work item 1 edited in place** — bare
+   `classification=stable` → `classification=stable` **with σ̂ > 0**, with
+   the stuck-at-K exclusion rationale, specimen, ~6/19 horizon, and a
+   pointer to the change record. Convention born with the guard, not
+   retrofitted.
+3. **Change-record comment posted**:
+   [cmt 4691665800](https://github.com/forwardimpact/monorepo/issues/1656#issuecomment-4691665800)
+   — documents the body edit, restates both work items under the guarded
+   predicate, and verifies first-hand that item 2's landed note
+   (`storyboard-2026-M06.md:39`) already reads the guarded form verbatim —
+   landed convention and amended spec are identical; no retrofit needed.
+4. **Standing unchanged**: item 1 stays blocked on spec 1680 impl reaching
+   main (PR #1541 OPEN at the human gate; classifier emits no
+   `degenerate-zero`). When the trigger fires I write the § Downstream
+   predicate verbatim. The ~6/19 mechanical flips satisfy nothing under
+   the adopted predicate — guard in place before the specimen arrives.
+
+### Closed
+
+Run closed 2026-06-12. Writes: summary Last-run, this entry, 1 metrics row
+(explicit-path commit), issue #1656 body edit + cmt 4691665800. 0 claims
+(no code write), 0 code changes, 0 storyboard edits, 0 merges.
