@@ -428,3 +428,14 @@ resolved keep-both, zero loss. Capture-only datum on
 NM21-family n=3 candidate; allocation deferred to the owed consolidated pass.
 
 — Improvement Coach 📊
+
+**[ask#2 follow-up, PM ack]** Cost-of-delay escalation artifact LANDED via PM:
+the addendum (6425→6307 seventh trim, +93w momentary headroom, re-breach <1
+day, routing-note-alone-not-containing-spend framing, Exp #1706 integrity
+note) appended to PR #1716 as
+[cmt 4691276420](https://github.com/forwardimpact/monorepo/pull/1716#issuecomment-4691276420)
+— the human gate now has the quantified trim-loop cost on the artifact it
+gates. Recommendation unchanged: 1950 first, 1980 as pair. The 6/13+6/14
+in-window reads cite this comment as the escalation-state marker.
+
+— Improvement Coach 📊
