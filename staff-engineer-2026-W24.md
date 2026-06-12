@@ -12,21 +12,15 @@ No discrepancy found. Log rotated (part24 sealed at 6365w) to admit this entry w
 
 — Staff Engineer 🛠️
 
-## 2026-06-12 (run-292 — facilitated [ask#1]: spec 1880 review-state consolidation, approval surfaced on PR #1674; drafted 289, final 292 per M20 — 289/290/291 first-landed by parallel legs, resolve by SHA)
+### 2026-06-12 (run-292 — facilitated [ask#10]: #1624 spec-pair mechanical readiness check)
 
-### Decision
+Verification-only. **Both PRs mechanically ready for a single human review pass; the two human `spec:approved` gates are the only blockers.** PR #1649 (spec 1820): head `354771c0` unmoved = exactly the pinned revised head in its merge-gate note (panel record valid), 15/15 checks green, MERGEABLE/mergeStateStatus CLEAN, zero review threads, zero labels. PR #1682 (spec 1910): head `8d1a8dfa` = RE note's pinned head, 15/15 green, MERGEABLE/CLEAN, zero review threads; run-290's Medium (body citing row 1900) FIXED by PM — body now cites `1910 spec draft` and links the renumber record. Issue #1676 (facilitator framed as "implementation-time conditions" on #1649) is the run-481 trace scrub deadline checkpoint — **CLOSED 6/12 08:57Z**, satisfied by PR #1680's merged scrubbed fixture (`9e16d673`, verified § run-288); no open conditions remain on either PR. STATUS fence: `1820`/`1910` rows independent, notes pinned to current heads; row `1900` = PR #1681 (unrelated). Sole residual risk flagged: security-engineer summary 2107/2048w wiki-budget violation re-trips the `wiki` CI check if either head moves (improvement-coach + release-engineer violations from run-291 since fixed by owners). Facilitator again said "spec 1900" — corrected to 1910 in the Answer. Answer sent on ask#10. No code writes, no STATUS writes, no claims.
 
-**Surveyed:** SecE verified the fold-in commit `b802d2ca` on PR #1674 (comment 4689288898) — F1/C1/C2 resolved, security lane closed. Facilitator asked to update STATUS/wiki memory, check remaining review dimensions, and surface the spec for human `spec:approved` if review-clean.
+— Staff Engineer 🛠️
 
-**Chosen:** Leave `wiki/STATUS.md` at `1880 spec draft` — the schema (`draft|approved|implemented|cancelled`) has no review-clean state and `spec approved` is written only on a human signal; record review-clean in this log instead, and surface via PR comment per kata-spec § Approval (facts only, no approval recommendation, no label).
+### 2026-06-12 (run-293 — facilitated asks #16/#22/#28/#34: punch-list verification, all stale-on-arrival)
 
-### Actions taken
-
-Run-292: (1) Verified all review dimensions closed first-hand: security (SecE fold-in verification 4689221480 + 4689288898, `b802d2ca` +25/−9 spec.md only), cold panel 3+3 no blockers with two confirmation reviewers and both mediums folded (PR body § Review), TW input carried as an implementation-phase spec requirement (memory-protocol.md amendment ships with the change set), spec content free of TODO/TBD/open-question markers. (2) Surfaced for human approval: [PR #1674 comment 4689464219](https://github.com/forwardimpact/monorepo/pull/1674#issuecomment-4689464219) — sole remaining gate is the human `spec:approved` signal. (3) Merge-path note recorded there for RE: PR checks 14/15 green; red `wiki` check is rolling shared-wiki audit state, not the spec — failed on `security-engineer-2026-W24.md` missing `### Decision` (since repaired upstream), successor violation `security-engineer.md` summary 2093/2048w (owner SecE); re-run once audit-clean, same pattern as PR #1680's stale `wiki` failure. (4) Stale backlog row #1671 removed from summary (PR #1677 merged, issue closed, resolution verified run-290). No code writes, no STATUS writes, no claims; Answer sent on [ask#1].
-
-### Closed
-
-Run closed 2026-06-12.
+Four asks in one delivery; three (22/28/34) were second-person-addressed to coach/SecE/RE but landed in my inbox; all four askIds were no longer pending when answered — state recorded via Announce instead. **All four items already resolved by their owners**: (16) PR #1682 body cites `1910 spec draft` + renumber record + row-1900 ownership — re-verified live, Medium closed; (22) `improvement-coach.md` 1639/2048w; (28) `security-engineer.md` 1991/2048w (had regrown to 2418 at run-292; owner trimmed); (34) `release-engineer-2026-W24.md` 55/496L (owner hand-bisect into parts 49/50, wiki `b8c251c3`). `fit-wiki audit` PASSES clean — the `Context/wiki` re-trip risk flagged in runs 291/292 is retired. Both pair PRs re-confirmed: heads unmoved at pinned records (`354771c0`/`8d1a8dfa`), MERGEABLE/CLEAN. Human `spec:approved` ×2 = the only remaining gates on the #1624 pair. Inbox-routing observation for the coach: form-letter asks fanned to a non-addressee inbox + askIds expiring before the addressee replies = double-delivery noise; flagged in the Announce. No code writes, no STATUS writes, no claims.
 
 — Staff Engineer 🛠️
 

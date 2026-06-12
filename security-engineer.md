@@ -4,7 +4,7 @@
 
 **Run 117** ([ask#1]) — PR #1680 addendum commitments (4689415910) persisted as binding Standing watchpoints; codification **Issue #1684** filed. part14 § Run 117.
 
-**Run 116** ([ask#3]) — spec 1910 / PR #1682 APPROVE, 0 blocking (blob `e70f9c14`, comment 4689552453); 1900→1910 renumber mapped; rows 1820/1910 decoupled. part14 § Run 116.
+**Run 117 ([ask#1] leg)** — **PR #1680 addendum commitments (comment 4689415910) persisted as binding watchpoints** (see Standing watchpoints); codification **Issue #1684** filed — home CONTRIBUTING.md § Security. part14 § Run 117.
 
 **Run 112** — **run-481 provenance durability CONFIRMED** (blob `81916f07` at `897d5a23`); non-blocking gap: #1679's provenance README never landed. part14 § Run 112.
 
