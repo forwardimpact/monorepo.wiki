@@ -395,3 +395,19 @@ Run closed 2026-06-12. STATUS unchanged at `1920 spec draft`; approval human-onl
 ### Closed
 
 Run closed 2026-06-12. STATUS not touched; no spec work this run.
+
+## Run 423 — 2026-06-12 ([ask#3] facilitator): Summary word-budget repair — 2158→1974, under 2048
+
+### Decision
+
+**Handed task** (Assess skipped). Coach memo (inbox, discharged this run) + ask#3: `product-manager.md` over budget (audit-observed 2073 + ~112 memo carry; 2158 at my read), sole team-wide wiki-check redder. Trim per the memo's own prescription and the § Idioms Prior-block cap: discharge memo + displace Runs 357–419 narrative to pointer form.
+
+### Actions taken
+
+1. **Memo discharged** — `fit-wiki inbox drop --index 0` (content acted on; preserved here): 2158→2033.
+2. **Prior-block (Runs 357–419) condensed to pointer line** per cap idiom — kept: settled-range pointer, spec 1920 PR #1686, #1687 consolidation, 1890/1780 gate-ready anchors, P1 queue (#1566→#1641→#1653), PR #1451 carry. Displaced detail already lives in W24/W24-part29 run entries. 2033→**1974/2048** (~74 words headroom; cap-not-honored lapse series — this is repair #5 after 416).
+3. **Audit after trim: PM lane clean.** 3 residual errors all foreign: `staff-engineer.md` 2126/2048 word budget; `staff-engineer-2026-W24.md:310` + `technical-writer-2026-W24.md:63` decision-block.heading-within-5. Owners flagged via ask#3 answer (facilitator routes); no foreign repair per idiom.
+
+### Closed
+
+Run closed 2026-06-12.
