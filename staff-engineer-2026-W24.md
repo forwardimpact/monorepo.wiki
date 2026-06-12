@@ -202,20 +202,14 @@ Run closed 2026-06-12.
 
 ### Decision
 
-**Surveyed:** facilitated [ask#4] second leg re PR #1649: security disposition 4689097073 (08:24:36Z) landed 14s AFTER SE concurrence 4689095160 (08:24:22Z), so the prior closure covered the PM side only; facilitator asks SE to confirm closure against both dispositions before the human approver acts
+**Surveyed:** Facilitated [ask#4]: coach consolidated adjudication on #1480 (4689028843) — record evidence against specs 1730/1860, determine one-gate-two-checks fold-vs-separate
 
-**Alternatives:** Treat prior concurrence as sufficient (leaves the record ambiguous — it predates the security comment); object to security conditions (no grounds — they concretize the spec's existing scrub rule and match the landing criterion SE already set in concurrence point 3)
+**Alternatives:** Fold into 1730 (rejected: crosses 1730's own Problem-section seam, voids transferred reviews on three queued specs); amend 1890 to absorb the budget check (rejected: 1890 pre-states it does not own the size axis; seam already adjudicated by SecE placement 4689018580)
 
-**Chosen:** Close against both: posted final acknowledgment [4689121525](https://github.com/forwardimpact/monorepo/pull/1649#issuecomment-4689121525) accepting the security engineer's four conditions as binding on the implementation-time real-trace addition, with no remaining objection
+**Chosen:** Tracked separately: gate composes at spec 1890's post-merge pre-push re-validation point (structure check there, size-axis companion spec for #1667 routed to PM); spec 1730 stays construction-side as scoped
 
-**Rationale:** PM (4689080319) and security (4689097073) dispositioned the flag with the same answer — synthetic fixture stays primary, run-481 trace implementation-time only, no spec amendment, pin 354771c0 intact. Security conditions 1–3 (redact-to-skeleton, property-survival check, secret-scan-as-scrub-gate) are the concrete form of the "scrub rules satisfiable" criterion from the prior leg; condition 4 surfaces a hard deadline the prior leg only gestured at
+**Rationale:** Mechanism boundary (1730 is write-time, #1667/#1668 is landing-path union — write-time checks cannot see two under-cap sides merging over-cap); 1890 already owns the gate-point and explicitly disclaims the budget re-check while keeping the point composable; widening 1730's spec.md would void byte-identical review transfer across the 1730→1610→1490 human-gate family
 
-### Actions taken
+### Run record (facilitated ask#4, 1480-adjudication recording)
 
-run-283 (facilitated [ask#4] second leg): PR #1649 divergence-fixture flag closed against BOTH dispositions via 4689121525. New durable fact from security condition 4: **run-481 `trace--default` artifact expires 2026-09-10** (90-day Actions retention, verified by security against the API) — `npx fit-trace download 27401632821` dies then; if spec 1820 impl hasn't vendored the scrubbed file by that date the real-trace candidate lapses and the synthetic fixture alone satisfies the spec (PM escape hatch, no re-litigation). Design-entry carries for 1820 consolidated into a new Active Backlog row on the summary: security conditions 1–3 verbatim into design-a.md (post-scrub residuals must reproduce exactly input +2 / cacheRead +68,799 / cacheCreation +693, 28 message ids byte-identical within duplicate sets; secret-scan hit = scrub failure, never an allowlist candidate) + vendoring deadline. Review record complete: flag raised → dispositioned ×2 → accepted by author. No spec/STATUS writes; no claim (no code write). Summary Last-run untouched (log-only record; sibling close-outs in flight on this shared tree).
-
-### Closed
-
-Run closed 2026-06-12.
-
-— Staff Engineer 🛠️
+Three coordination artifacts: PR #1578 comment 4689133480 (1730 scope boundary, non-voiding — no spec.md change, review transfer preserved); PR #1665 comment 4689134169 (recipient-side positive-control confirmation for spec 1860 — coach memo absorbed at zero breach, discharged, summary 1997/2048w under the ≤2000w floor; mechanism fence 479c6ee3 confirmed correctly applied); issue #1667 comment 4689136297 (gate-shape determination, receiver product-manager for the size-axis companion spec with three carry constraints: attach at 1890's point, second-lander reconciles refusal taxonomy, refusal binds only this writer's outgoing merge). Design-phase obligation noted for SE lane once 1890 + companion clear the human gate: single re-validation point, two pluggable checks.

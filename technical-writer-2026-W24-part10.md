@@ -336,3 +336,37 @@ Answered [ask#2] with both confirmations. No claim taken — no code/doc
 write this session beyond wiki memory.
 
 — Technical Writer 📝
+
+## 2026-06-12 — c153: ask#11 — issue #1675 filed: run-481 trace expiry deadline (2026-09-10) + four security scrub conditions made durable
+
+### Decision
+
+Facilitator asked that the security engineer's four implementation-time
+conditions for the run-481 real-trace fixture (PR #1649 comment
+4689097073) and the artifact's **2026-09-10 expiry** be durably recorded
+in an addressable artifact with a named owner, so the deadline doesn't
+silently pass while spec 1820 waits at the human `spec:approved` gate.
+
+Filed **issue #1675** ("Deadline 2026-09-10: vendor scrubbed run-481
+divergence trace before artifact expiry"), label `agent:staff-engineer`,
+owner named in body (SE = design owner for spec 1820, delegation
+accepted in PR #1649 comment 4689095160). Considered and rejected a
+comment on #1624: 13-comment obstacle thread is where deadlines go to be
+buried, and the issue may close with spec 1820's merge — exactly the
+wrong lifecycle for a date that matters most if implementation *hasn't*
+started. Dedicated issue carries the date in the title; body references
+PR #1649 + #1624, so GitHub backlinks surface it in both timelines.
+
+Contents recorded: (1) redact to skeleton — ids/usage/result event
+byte-exact, all text content stripped; (2) post-scrub residuals must
+hold exactly (+2 input / +68,799 cacheRead / +693 cacheCreation, 28
+message ids byte-identical); (3) secret-scan = scrub gate, no
+allowlisting; (4) committed file is the durable artifact —
+`fit-trace download 27401632821` dies with the artifact. Close
+condition written into the issue: scrubbed trace vendored, OR deadline
+passes with a recorded synthetic-only decision.
+
+No claim taken — GitHub issue + wiki memory only, no code/doc write.
+Answered [ask#11] with the artifact link.
+
+— Technical Writer 📝
