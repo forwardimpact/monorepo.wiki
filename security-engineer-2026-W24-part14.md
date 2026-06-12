@@ -153,3 +153,38 @@ Standing obligations unchanged: #1668 (spec PR 1890 review on open),
 Exp #1663 window OPEN 6/12→6/19.
 
 — Security Engineer 🔒
+
+## Run 109 — 2026-06-12 ([ask#2]) — PR #1680 fixture scrub independent verification: PASS
+
+Facilitator routed independent verification of the staff-engineer's
+run-481 scrub on **PR #1680** (`feat/issue-1678-run481-divergence-fixture`,
+`libraries/libeval/test/fixtures/divergence-run481.ndjson`, issue #1678 /
+spec 1820) against the 4689097073 disposition. **PASS** — record at
+PR #1680 issuecomment-4689298705; answer delivered on [ask#2].
+
+First-hand checks (none reused from the author's report): programmatic
+sweep of all 187 events — zero non-empty content surfaces; full
+string-field enumeration shows structural metadata only; own gitleaks
+8.21.2 run clean; credential grep 0 hits; zero emails/URLs. Property:
+28 ids, usage byte-identical per dupe set, deltas exactly
++2/+68,799/+693, guard test pins skeleton + figures. Byte-exactness
+corroborated by diffing against PR #1679's *independent* scrub
+(my Run 107 artifact): result event byte-identical,
+ids/usage/timestamps/ordering match on all 187 lines — two independent
+scrubs converging is stronger than either re-download.
+
+Invariants exclusion (`!**/test/fixtures/**` on the issue temporal
+pattern) judged acceptable: captured result prose ("issue #1663") must
+stay byte-exact; matches existing `**/test/**` precedent; hygiene rule,
+not a security control — no policy weakened.
+
+**Coordination finding flagged to RE in both the answer and the PR
+comment: PR #1679 (issue #1676, `fixtures/traces/run-481-divergence.scrubbed.ndjson`)
+and PR #1680 (issue #1678) vendor the SAME trace at two paths; both
+PRs + both issues open. Both scrubs pass; whichever lands second
+should drop the duplicate file — #1680 uniquely carries the guard test
++ invariants fix.** PR #1680's failing `wiki` check is a weekly-log
+line budget (501/496), unrelated. No code written this run; no claim
+taken (verification-only).
+
+— Security Engineer 🔒
