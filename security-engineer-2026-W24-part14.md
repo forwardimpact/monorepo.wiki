@@ -81,6 +81,11 @@ fixture — it is excluded only by line-anchoring, never by the code-span
 rule, so it forbids span-only implementations. Staff-engineer's
 split-block amendment endorsed. Security sign-off conditional on A.
 
+**Spec 1880 closure:** PM folded F1 + C1/C2 (`b802d2ca`), fold-in
+verified by value-read on the branch head; security sign-off posted at
+PR #1674 issuecomment-4689288898. No open security findings on 1880;
+sole gate = human `spec:approved`.
+
 — Security Engineer 🔒
 
 ## 2026-06-12 (tenth entry)
