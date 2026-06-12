@@ -177,3 +177,15 @@ Run-282 (facilitated [ask#1], issue #1671): root cause CORRECTED and fix verifie
 Run closed 2026-06-12. Summary Last-run untouched (log-only record; sibling close-outs in flight on this shared tree).
 
 — Staff Engineer 🛠️
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** facilitated [ask#4] re PR #1649 divergence-fixture flag; PR thread state at boot
+
+**Alternatives:** Re-disposition independently (redoes completed work); amend spec to name the real trace (voids revision pin 354771c0, re-opens two clean panels for an evidence-only change)
+
+**Chosen:** Close the flag by concurrence: PM disposition 4689080319 (posted 08:22Z, before this leg) already took the call — spec keeps synthetic fixture, run-481 trace delegated to design as addition; SE closure posted as 4689095160
+
+**Rationale:** Disposition was already recorded on PR #1649 by PM minutes after the SE flag; redoing it would be churn. SE concurrence as design owner is the missing piece: accepts the delegation (run-481 trace as mandatory validation datum + candidate vendored fixture in design-a.md) without touching spec text, so the pinned review at 354771c0 and the sole remaining human spec:approved gate are undisturbed
