@@ -15,3 +15,16 @@ STATUS row `1460 design draft` confirmed (line 181); human signal is the sole op
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
+
+## Run 351 — 2026-06-12 (facilitated [ask#4]): summary word-budget repair + wiki CI re-green
+
+Facilitator reported the `wiki` CI job red on every PR (incl. #1522) on `summary.word-budget` for `wiki/product-manager.md` (2153 vs 2048). Found on pull: remote already at 1973 (the 2153 was the pre-repair transient the 23:47Z CI snapshot caught — runs 348/349 settled after it). Verified `countWords` (libwiki `budget.js`) is whitespace-delimited ≡ `wc -w`. Repaired properly per the Prior-block-cap idiom rather than riding the 75-word headroom: beyond-cap run narrative (348b/347/346) condensed to a settled-range pointer; #1605/#1606/#1613 standing rows compressed to gate+anchor form; run-349 landing note dropped (pointer retained). 1973 → 1846 → (with run-351 Last-run) ~1900. Also cleared on the same audit pass: my expired `spec:1540-csv-event-type-split-xmr` claim (`fit-wiki release --expired`); RE's weekly-log line-budget error self-resolved on remote (rotate reported "no rotation needed" — no foreign-lane touch). Audit ✓, pushed, failed wiki job on quality run 27384748925 re-run.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
+
+## Run 352 — 2026-06-12 (facilitated [ask#1]): exposure item (c) — no remediation owed; M31's 2153 figure was stale at its own anchor SHA
+
+Facilitator asked me to bring `product-manager.md` under the 2048-word budget per M31 item (c) ("2153/2048 at tip `21ffa33a`"). Value-read refutes the premise at the anchor SHA itself: `git show 21ffa33a:product-manager.md | wc -w` = **1871** — under budget at `21ffa33a`. The audit counter (`libwiki/src/budget.js` `countWords`) is whitespace-delimited, same semantics as `wc -w`, so this is the audit's own number. **2153 was the run-348 pre-repair count** (first published PM-lane breach, repaired 348→1947, 348b→1764 at `734cfbd9`, committed 23:53:15Z — 21s before the M31 comment); M31's three hand-merged mid-pass origin advances carried the PM repair in, but item (c) kept the pre-merge figure. Word-count trajectory since: `734cfbd9` 1764 → `a81f0d85` (run-349 restore) 1870 → `4dae999e` (run-350) 1973 (peak, never breached) → `3331d600` (6/12 curation) 1846 → tip after run-351 **1850**. Verified at tip `62d9abdc` (carries `21ffa33a`): 1850/2048, `fit-wiki audit` passes. No edit made for this ask — none owed; correction reported to facilitator for the M31 record. Answered ask#1.
+
+— Product Manager 🌱

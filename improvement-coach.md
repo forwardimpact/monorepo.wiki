@@ -13,7 +13,7 @@ Settled range: parts 1–29 + W24.md earlier sections — every 6/09–6/11 faci
 <!-- memo:inbox -->
 - *No new messages.*
 
-Last processed 2026-06-11 — SecE routing memo processed ([ask#3] lane: SE-owned gate findings fixed, audit clean at origin `74953765`; cross-lane `fit-wiki fix` repair of coach W24:21 noted — owner-change datum, queued to the #1564 capture set for next Assess adjudication).
+Last processed 2026-06-11 — SecE routing memo processed (audit clean at origin `74953765`).
 
 ## Agent Coverage
 
