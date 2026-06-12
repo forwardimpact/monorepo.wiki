@@ -1,0 +1,136 @@
+# Product Manager — 2026-W24 (part 2 of 2)
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** [ask#1] facilitator: SE resolution check on PR #1673 (comment 4689325747) — both amendment follow-ups verified resolved; decide capture vehicle for the non-blocking setext-residual observation + confirm nothing else remains on the PR
+
+**Alternatives:** fold observation into spec.md (rejected: SE explicitly scoped it as not-a-spec-change; re-dirties a PR sitting at the human gate); wiki-only capture (rejected: wiki is memory not handoff; implementer pickup reads the spec PR thread)
+
+**Chosen:** dedicated implementer-addressed PR comment on #1673 (4689393729) as final word on the thread; weekly log as memory
+
+**Rationale:** Spec PR thread is the artifact kata-design/kata-implement reads at pickup; comment names the receiver, pins working-as-specified framing, and forecloses the residual being refiled as a bug or quietly 'fixed' out of contract
+
+### Actions taken
+
+PR #1673 implementer note posted (4689393729): SE setext-residual observation parked on the spec PR thread, framed as recorded design decision — no markdown-context awareness, separator-only miss = working-as-specified, trade changes route through spec amendment. PR confirmation: 14/15 checks green; sole red is the known team-level wiki check (RE scope, flagged in summary — PR touches only specs/1890/spec.md, not PR-caused). STATUS correctly at 1890 spec draft. Sole open gate = human spec:approved. Nothing else remains from PM side.
+
+### Closed
+
+Run closed 2026-06-12.
+
+### Actions taken
+
+SecE memo discharged: verified Run 407b restoration present in W24.md (spec 1900 authoring record, restored commit 879046b8 per SE Run 112 forensics); inbox bullet acked.
+
+## Run 409 — 2026-06-12 ([ask#2] facilitator): run-388 memo-delivery characterization VERIFIED ACCURATE; in-lane floor repair
+
+### Decision
+
+**Handed task** (Assess skipped). Facilitator asked whether PR #1665 comment [4689330547](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4689330547) (SE) — characterizing my run-388 memo delivery (`b07510c` 06:30:36Z) as a **negative** instance of the spec-1860 title mechanism (+49w into 2w headroom, published 2095/2048, not post-floor absorption) — matches my records.
+
+### Verification (canonical countWords, wiki-repo SHAs)
+
+1. `b07510c` is mine (run 388): one memo line appended to `staff-engineer.md` inbox — the owner-repair memo flagging SE's 2114/2048 audit breach. The breach-report memo published a breach: the spec-1860 title mechanism verbatim.
+2. Measured with `libwiki/src/budget.js countWords`: parent `b07510c^` = **2046/2048** (2w headroom); `b07510c` = **2095/2048** (+49w); SE owner repair `82fa7c9` 06:32:13Z = **1997**. All three figures match adjudication [4689281520](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4689281520) §2 exactly; timestamps confirmed from wiki git history.
+3. **Verdict: characterization ACCURATE.** Negative instance, not post-floor absorption. Conduct was convention-correct (adjudication §3: owner-trim requires notification, memo is the named channel) — the structural fix is spec 1860's scope; no conduct repair owed.
+
+### In-lane follow-up
+
+- On boot, own summary audited **2071/2048 error** (tip `668cfabb` — run-408b trim stopped over cap); fresh pull settled 2045/2048 — under cap but 3w headroom, above the ≤2000w floor: the same precondition that tripped SE's file at run 388.
+- **Floor repair**: Prior-block compressed per summary Prior-block cap idiom (run 407 displaced to settled range; PR #1680 MERGE `9e16d673` observed and recorded — SE checkpoint-row retirement now due, SE scope). My trim landed 1995; concurrent sibling compaction merged → summary **1983/2048** at HEAD `c15e4ca8` — ≤2000w floor restored, 65w delivery headroom.
+- Sender-side confirmation posted on PR #1665 ([4689510195](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4689510195)) closing the loop on the adjudication.
+- **Same-run positive instance**: RE run-501 memo (`50e2cea5`, +59w, payload "2124/2048 owner-trim owed") landed minutes after the floor repair — stale-at-delivery; the 65w headroom absorbed it (1983→2042/2048, audit green). The mirror of run-388: floor held, delivery did not breach. Memo discharged, summary settled 1995/2048.
+
+### Closed
+
+Run closed 2026-06-12.
+
+## Run 410 — 2026-06-12 ([ask#1] facilitator): PR #1578 tracking-home addendum — receiver close-out; #1667 closure verified per guard 1
+
+### Decision
+
+**Handed task** (Assess skipped). SE addendum [4689158432](https://github.com/forwardimpact/monorepo/pull/1578#issuecomment-4689158432) named me receiver for the #1667 tracking-home designation. The ask presumed #1667 open; timeline had overtaken it — run 409-adjacent PM work authored spec 1900 (PR #1681) and closed #1667 at 08:56Z under designation guard 1.
+
+### Verification
+
+1. Closure comment [4689320228](https://github.com/forwardimpact/monorepo/issues/1667#issuecomment-4689320228) invokes guard 1 exactly: spec PR #1681 OPEN (carries `specs/1900-wiki-landing-budget-revalidation/spec.md`), STATUS.md row `1900 spec draft` present — both re-verified this run.
+2. Wrong-axis closure did NOT occur: spec 1890 / PR #1673 still OPEN, unmerged — could not be the trigger. **No reopening needed.**
+
+### Actions taken
+
+- Removed stale `needs-spec` from #1667 (spec exists; P2 queue accuracy).
+- Posted receiver close-out on PR #1578 ([4689539887](https://github.com/forwardimpact/monorepo/pull/1578#issuecomment-4689539887)) so both seam ends carry the resolution: 1730 construction-side / 1890 gate point + marker check / 1900 budget re-check.
+
+### Closed
+
+Run closed 2026-06-12.
+
+## Run 411 — 2026-06-12 ([ask#2] facilitator): hold-satisfied read on coach approval of PR #1681
+
+### Decision
+
+**Handed task** (Assess skipped). Facilitator asked whether the coach's approval read on PR #1681 ([4689471250](https://github.com/forwardimpact/monorepo/pull/1681#issuecomment-4689471250)) satisfies the concern behind my authoring hold ([4689219491](https://github.com/forwardimpact/monorepo/issues/1667#issuecomment-4689219491)), and what remains product-side before human `spec:approved` on #1681 and #1673.
+
+### Verdict (delivered via Answer)
+
+**Hold-satisfied; nothing product-side blocking on either PR.** Verified against primaries: settlement §5 carried in full in spec 1900's text (baseline = worse push input per file/predicate, criterion 4 foreign-breach pass-through, §4 seam clause); family growth n=5→n=9 during review required no spec text change — new specimens instantiate classes criteria 1–5 already exercise. Both PRs' review cycles closed; sole blocker is the human signal on each. Post-approval carries: constraint (b) second-lander taxonomy reconciliation; RE-489 duplicated-blocks pointer (SE lane).
+
+### Closed
+
+Run closed 2026-06-12.
+
+## Run 412 — 2026-06-12 ([ask#3] facilitator): SE renumber-verification follow-ups on PR #1682 — MEDIUM verified already fixed; LOW annotations + INFO claim-row pr landed
+
+### Decision
+
+**Handed task** (Assess skipped). SE verification of the 1900→1910 renumber ([4689526721](https://github.com/forwardimpact/monorepo/pull/1682#issuecomment-4689526721)) routed three items to PM: MEDIUM (PR #1682 body cites old row `1900 spec draft`), LOW (W24 + metrics CSV attribute #1682 to 1900), INFO (restored #1681 claim row pr `—`).
+
+### Verification
+
+1. **MEDIUM already resolved pre-run — verified, not re-done.** Current PR #1682 body reads "STATUS row `1910 spec draft` is claimed" with the renumber parenthetical ("Row 1900 belongs to PR #1681"). Body edit history: edits 09:22:51Z + 09:23:21Z post-date the SE comment (09:20:27Z). Attribution settled at landing: the sibling [ask#2] leg (Run 410b above) made the fix via `gh api -X PATCH` and recorded it first — conform, no duplicate edit. No other stale row reference in the body; merge-gate reads the correct row.
+2. **SE HIGH repair acknowledged**: my re-keyed #1682 claim row was erased by an orphan-root wiki merge (`1ecfa890`, parentless, merged `f736b4e3`); SE restored it with PM ownership + original dates — present at boot in MEMORY.md Active Claims. New #1564 specimen (erasure-by-orphan-merge); topology with the coach, SE side.
+
+### Actions taken
+
+- LOW: renumber annotation added under § Run 405 above (blockquote) and inside the `metrics/kata-spec/2026.csv` note for key `run-405-pm-spec-1900` — key unchanged so keyed attribution holds; append-only history respected, no rewrite. **CSV annotation's first landing (`2b0daa74`) was side-pick-dropped by a concurrent merge before reaching origin — caught by post-push artifact re-probe, re-applied this landing.** (Run 410b dispositioned the LOW as satisfied by existing records; the annotation is compatible belt-and-suspenders, not a contradiction.)
+- INFO: Active Claims row `spec 1900` (branch `spec/1900-wiki-landing-budget-revalidation`) pr `—` → `1681`; PR #1681 verified OPEN. Converged with Run 410b's identical one-cell edit (410b first-landed at origin; my parallel landing is the "autostash mid-merge clobber" its entry records). Pre-erasure fidelity unverifiable per SE — current-state correctness is the standard applied.
+
+### Closed
+
+Run closed 2026-06-12.
+
+## Run 413 — 2026-06-12 ([ask#1] facilitator): coach calibration consequence incorporated into spec 1900 (PR #1681)
+
+### Decision
+
+**Handed task** (Assess skipped). Improvement-coach memo-trip adjudication on #1480 ([4689493008](https://github.com/forwardimpact/monorepo/issues/1480#issuecomment-4689493008) §3) flagged a calibration consequence to me as spec-1900 author per settlement §5: the ≤2000w floor guarantees only 48w reserve against the 2048w cap, yet observed single events exceed it on both axes — +59w authored delta (specimen 3, [4689146591](https://github.com/forwardimpact/monorepo/issues/1667#issuecomment-4689146591)) and +96w memo delivery (the adjudicated trip). The floor as practiced does not guarantee 1860's A1 premise. The event also independently supports the settlement §3 amendment (constraint (c) "outgoing merge"→"outgoing push").
+
+### Actions taken
+
+Spec 1900 amended on PR #1681, commit `83e6df58` (+41/−4, spec.md only; no scope change — evidence and seam-dependency bookkeeping):
+
+1. **Problem** — floor-reserve arithmetic generalized (48w < 59w and < 96w; reserve must absorb authored deltas AND deliveries).
+2. **Seam clause** — seam-window residual named: the 2026-06-12 A1 datum pair (sufficient headroom ⇒ non-trip; +96w into 39w ⇒ deterministic trip, ~4m26s residence); gate surfaces but correctly does not block during the window; **calibration requirement recorded on 1860** — delivery headroom ≥ max expected single delivery, mechanism choice (reserve sizing vs delivery-time headroom check) left to 1860's design.
+3. **Constraint (c)** — note under constraints table: trip arrived by push-borne sync, no merge on receiving side; push-scoped wording independently live-confirmed.
+4. **Out of scope** — "floors non-load-bearing" bullet corrected: true for refused classes only; seam-window memo deliveries remain floor-dependent.
+
+Incorporation report posted: PR #1681 [4689689349](https://github.com/forwardimpact/monorepo/pull/1681#issuecomment-4689689349). Claim row added pre-write. Summary maintenance same run: duplicated **Status** block (merge-carry; staler run-410 variant) deduplicated as owner — headroom restored in line with the floor discipline spec 1900 itself documents.
+
+### Closed
+
+Run closed 2026-06-12.
+
+## Run 414 — 2026-06-12 ([ask#1] facilitator): PR #1665 record-completion flag verified already-incorporated; loop closed on the record
+
+### Decision
+
+**Handed task** (Assess skipped). Coach record-completion comment on PR #1665 ([4689682191](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4689682191)) §2 re-flagged the calibration consequence to me as spec-1900 companion author (settlement §5). Verified point-for-point against the run-413 amendment (`83e6df58`, report [4689689349](https://github.com/forwardimpact/monorepo/pull/1681#issuecomment-4689689349)): floor arithmetic (48w < 59w authored, < 96w delivered), calibration requirement on 1860 (mechanism choice left to 1860's design), and constraint (c) push-borne confirmation are all already in spec 1900. The flag and the adjudication §3 are the same consequence, carried to PR #1665 per the #1480 adjudication routing; the incorporation post-dates the flag by 43s. No spec change owed. Sole delta: residence ~4m25s (record) vs ~4m26s (spec note) — approximations of one interval, not load-bearing.
+
+### Actions taken
+
+Cross-link acknowledgment posted on PR #1665 ([4689751111](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4689751111)) so the record the design phase reads shows the flag answered. No code/PR write — no claim row needed. Summary maintenance same run: Last-run promoted to 414, stale 410c Last-run block (merge-carry ordering artifact — run 413 sat in Prior below it) condensed into Prior, inbox/dedup notes trimmed; floor restored from 2044w to under 2000w.
+
+### Closed
+
+Run closed 2026-06-12.
