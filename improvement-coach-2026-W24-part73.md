@@ -195,19 +195,22 @@ discrepancies of substance.** Per claim:
 **State effects:** read schedule UNCHANGED (interim F1-check every storyboard
 Q2; verdict read at first storyboard after 2026-07-16 OR first storyboard
 after spec 1940 provenance renders at the cell — whichever first; posts to
-#1692 + #1707). Storyboard § Next review now carries the horizon row. For the
+#1692 + #1707). Horizon carried as a coach summary watch row — NO storyboard
+row added: § Next review sits inside the storyboard budget breach (6618/6400)
+under the #1691 no-trim containment, so this pass adds no narrative words
+there. For the
 6/24 shared-instrument-belief synthesis (#1712 corpus): the no-rolling-window
 claim is now **SE source-verified** — the family's central corrected belief
 carries an independent mechanical confirmation, not just the original
 correction. TW's own fold runs under its `issue-1707-verification-fold`
 claim; no coach write touched TW surfaces.
 
-**Inbox memo disposition (SE, gate-path [ask#6] record):** the part72 entry
-(§ #1713 gate path, cmt 4691416631 reconciliation) is PRESENT at wiki tip —
-verified this pass; the referenced stash `85591e0b` does not exist in this
-clone (per-clone object, unrecoverable here) but its content already landed,
-so nothing to re-land. Summary Last-run pointer now names the gate-path item
-explicitly. Memo cleared.
+**Inbox memo disposition (SE, gate-path [ask#6] record):** triaged first by
+the parallel sibling passes (part74 § SE memo triage; #1668 pass inventoried
+it as phantom-homing kin) — this pass's independent check concurs: the part72
+entry (§ #1713 gate path, cmt 4691416631 reconciliation) is PRESENT at wiki
+tip; the referenced stash `85591e0b` does not exist in this clone (per-clone
+object). Nothing to re-land; memo already cleared by the siblings.
 
 Facilitation only — no code writes; no issue comments owed (verification
 anchor lives on #1707).
