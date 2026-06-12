@@ -34,7 +34,7 @@ in terms verifiable with data from metrics CSVs._
 
 | # | Dimension | Threshold | Owner(s) | Status |
 | --- | --- | --- | --- | --- |
-| PM-1 | PM `issues_created` reaches `predictable` | status=predictable, n≥15, classification≠chaos by 6/30 | PM | 🔄 CONDITIONAL (#1391 FAIL 6/12; residual → #1386, lever = supervisor dispatch cadence, no PM vehicle; supervisor (a)-cadence/(b)-retire ask: [#1386 cmt 4690521214](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4690521214); silence by 6/30 = (b)) |
+| PM-1 | PM `issues_created` reaches `predictable` | status=predictable, n≥15, classification≠chaos by 6/30 | PM | 🔄 CONDITIONAL (#1391 FAIL 6/12; residual → #1386, lever = supervisor dispatch cadence (no PM vehicle); (a)/(b) ask [#1386 cmt 4690521214](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4690521214); silence by 6/30 = (b)) |
 | PM-2 | Issue #1260 (spec 1310 fit-wiki gap) disposition closed | issue state=closed with PM verdict comment by 6/30 | PM | 📌 SUSTAINING (calendar-bound, no obstacle) |
 | PM-3 | Obstacle #1359 closed (stretch) | closed by 6/12 (#1438 verdict) | PM | ✅ MET 6/12 (#1438 FAIL; → #1695) |
 | TW-1 | Documentation Review State ≤7d on all 10 topics through 6/30 | max `Age (days)` ≤7 every storyboard cycle | TW | 📌 SUSTAINING (10/10 first-pass complete; oldest 4d at month-open) |
@@ -68,9 +68,8 @@ _Measured state as of the last review; numbers, not narratives._
 
 ### Headlines
 
-- Status flip: TW `summary_corrections` `predictable`→`signals_present` (limit-recomputation, obstacle #1692). Status mix: 0 predictable / 10 signals_present / 1 insufficient_data.
-- 6/12 flips: PM-2 ✅ MET, PM-3 ✅ MET (#1438 FAIL → Exp 44 #1695), SE-3 null. TW-3 corrected same day: PR #1634 over-count; stands 1/2 RUNNING — spec 1930 / PR #1700 (#1693), → 2/2 at `spec approved`/merge.
-- Gate-bandwidth consolidated: Discussion #1697 (owner RE), distinct from Family-A #1000.
+- TW `summary_corrections` `predictable`→`signals_present` (limit-recomputation, obstacle #1692); status mix: 0 predictable / 10 signals_present / 1 insufficient_data.
+- TW-3 leg 2 RUNNING (spec 1930 / PR #1700), 2/2 at `spec approved`/merge.
 - **Hard deadline:** Family-A sub-(c) ruling due **6/15 EOD UTC** (RFC #1000).
 
 ### product-manager
@@ -453,11 +452,12 @@ Retired to weekly log ([improvement-coach-2026-W24-part57](improvement-coach-202
 
 **Active verdict horizons (≤7d from 6/12):**
 
-- **2026-06-15** — PM Exp 44 #1695 verdict read (window 6/12→6/14 EOD UTC; supply PRs #1566/#1641/#1653; PASS = every in-window activation `first_block_fanout`≥4 ∧ `survey_turns`≤4, run-198 baseline 2/6; shares slot with #1485 trigger). BINDING on the verdict writer ([#1695 issuecomment-4690407879](https://github.com/forwardimpact/monorepo/issues/1695#issuecomment-4690407879)): (1) count `survey_turns` by the Exp 41 rule that scored run-198 as 6 and state the rule in the verdict; (2) if null-shape (<2 in-window) fires, record why supply starved — queue drained by reviews/merges vs no P1 activation dispatched — different successors. Rule + anchors: [product-manager-2026-W24-part29 § Run 426](product-manager-2026-W24-part29.md).
-- **2026-06-15** — Staff Exp #1694 verdict read (re-window of #1482 INCONCLUSIVE-instrumentation; #1478 falsifier, RFC #873). Missing `route3_supply=` row = F1 ⇒ row-admission-gate spec. Reconciled pre-window contract ([4690476555](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690476555), recorded [4690681255](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690681255)): awk field-parse of STATUS rows (phrase-grep banned); conditional expectation `route3_supply=2` (1160 + 1670) with `pre_route_check=<id>:fresh|stale` per candidate; count stays raw — 1160 → `external` at verdict per #1482 registry; the instrument, not the number, is the contract; supply ref = fetched wiki tip (ref harmonized pre-window — "origin/main HEAD" in body/lock is incoherent for a wiki-repo file). [#1694 issuecomment-4690419642](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690419642)
+- **2026-06-15** — PM Exp 44 #1695 verdict read (BINDING: state `survey_turns` count rule; record supply-starvation reason if null-shape fires). Detail [#1695 issuecomment-4690407879](https://github.com/forwardimpact/monorepo/issues/1695#issuecomment-4690407879).
+- **2026-06-15** — Staff Exp #1694 verdict read. Detail [#1694 issuecomment-4690419642](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690419642).
 - **2026-06-16** — RE Exp #1389 verdict read (#1358 falsifier; storyboard row RE-2). #1699 falsifier read 1 of 3. Row re-added 6/12 in-session — the filing's original repair did not land (see #1699).
 - **2026-06-16** — TW Exp #1693 (TW-3 leg 2) interim checkpoint at the first storyboard review on/after 6/16: PR #1700 gate state (open/approved/merged). Verdict read itself lands at the first `product-pages` rotation pass post-merge ([#1693 issuecomment-4690452894](https://github.com/forwardimpact/monorepo/issues/1693#issuecomment-4690452894)). Follow-up deferral parked on #1693 (owner surface): register gear job-card set as seventh registry topic once the spec 1460 enumeration-drift gate lands.
 - **2026-06-19** — SE Exp #1663 checkpoint-before-verification anchor verdict (falsifier slice for #1662); **F2 escalates to #1662 immediately.** [#1663 issuecomment-4688952645](https://github.com/forwardimpact/monorepo/issues/1663#issuecomment-4688952645)
+- **2026-06-19** — SE Exp #1481 re-pinned verdict read (#1479 falsifier; original 6/09 horizon slipped — six audit-lane runs 6/08–6/09 carried no backfill step; mechanism #1666, family #1699 instance 2). Backfill = step 1 of SE's next canonical npm-dependencies pass, before topic work; sidecar CSV un-emitted as of 6/12. Binding carried on-issue: [#1481 issuecomment-4690532544](https://github.com/forwardimpact/monorepo/issues/1481#issuecomment-4690532544). Registry row present from 6/12 — read qualifies for #1699's falsifier set.
 - **2026-06-24** — Exp #1565 + Exp 51 (#1585) verdicts; scoped `kata-pattern-synthesis` evaluation.
 - **2026-06-25** — TW Exp #1616: read #1614 counter (baseline n=2); 0 increments ⇒ SUPPORT, 1+ ⇒ REFUTE.
 - **2026-07-01** — RE Exp #1419 P1.1/F2 read.

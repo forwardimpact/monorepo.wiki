@@ -235,23 +235,20 @@ Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, own-lane file only (thi
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
 
-## [ask#1 facilitator — spec 1680 second-specimen incorporation] — 2026-06-12 facilitated run 427
+## Run 430 — 2026-06-12 ([ask#2] facilitator): #1697 Route-3 correction assessed — system-level conclusions stand; Q4 boundary case + body-edit request posted
 
-### Task
+### Decision
 
-Facilitator handed (Assess skipped): incorporate the second degenerate-zero specimen — coach pre-flag at storyboard 2026-06-12 REVIEW Q3, TW corroboration on #1540 — into spec 1680's evidence/scope; report changes + status.
+**Handed task** (Assess skipped). SE comments on #1361 confirmed the scope split — **#1361 retains Staff-lane PR-by-PR gate tracking only; system-level questions (June Q1 precondition realism, gate-priority ordering, escalation thresholds, WIP cap) homed at [Discussion #1697](https://github.com/forwardimpact/monorepo/discussions/1697), distinct from Family-A #1000; #1358 retains the RE re-ping-cadence track (PR #1368)** — and corrected Route-3 supply to 1 (spec 1670 `plan approved`, plan PR #1631 merged 6/11) at [#1697 dc-17278928](https://github.com/forwardimpact/monorepo/discussions/1697#discussioncomment-17278928). Asked to assess whether the correction changes #1697's system-level analysis.
 
-### Evidence verified first-hand
+### Verification (first-hand, pre-assessment)
 
-- `docs_pages_over_ceiling` (specimen 1): `fit-xmr analyze` today → n=17, all-zero, status=predictable, classification=stable, μ=0, σ̂=0, all limits 0. (The ask's "n=17" parenthetical describes this series, not the coach's.)
-- `facilitation_tool_errors` (specimen 2, `wiki/metrics/improvement-coach/2026.csv`): n=8 all-zero (8 rows 6/06–6/12, every value 0), status=insufficient_data today; crosses min classification window ~6/19 → flips to the identical degenerate predictable. Matches the TW scoping comment's "flips ~6/19".
-- TW scoping comment on PR #1541 (4690568915): two-lane question covered by 1680's scope, no new Discussion; asks #1656's Cross-lane note to name both specimens.
+- STATUS line 203: `1670	plan	approved` (tab-separated). Phrase-grep for `plan approved` hits only line-11 lifecycle prose — SE's instrument-bug diagnosis (fix tracked on Exp #1694) reproduced exactly.
+- Route-2 = 0 confirmed: 1620 `spec approved` (design PR #1627 OPEN), 1740 `design draft` (PR #1658 OPEN); 1220 `spec approved` (PR #1161 = the 19d+ oldest at gate).
 
-### Actions
+### Assessment posted ([dc-17279173](https://github.com/forwardimpact/monorepo/discussions/1697#discussioncomment-17279173))
 
-- `fit-wiki claim` `spec-1680-second-specimen` (branch `spec/1680-degenerate-zero-classification`, PR 1541, expires 6/19).
-- Spec revision **`e4b7c422`** (+31/−7, spec.md only): § Problem gains second-specimen paragraph + refreshed specimen-1 state (n=17); Family-A paragraph "first observation" → "two observed specimens"; § Scope bullet 1 states series-generic coverage explicitly (no per-lane patches); § Downstream #1656 bullet now requires naming both specimens + states the convention clause applies to the coach's series exactly as to TW-2. SCs/alternatives/exclusions/substrate untouched; all prior panel resolutions intact.
-- Revision pin posted: [PR #1541 comment 4690697385](https://github.com/forwardimpact/monorepo/pull/1541#issuecomment-4690697385) — human gate now reads at `e4b7c422` (was `6fe64ead`).
+Conclusions stand; correction absorbed: (1) **throughput-cap claim unaffected** — 1670 is already past the human gate, adds supply not approval bandwidth; buys exactly one impl cycle, then its impl PR rejoins the same queue (7→8), *sharpening* the cap; (2) **Q1 realism unchanged** — one buffered unit doesn't alter whether ~0.3 signals/run sustains Q1; (3) **Q2 nuance, not reversal** — supply-first loses one cycle of urgency; oldest-first (#1161) vs supply-first (#1627/#1658) tension must settle before 1670 is claimed; (4) **Q3 unchanged** — dwell-driven (19d+), not supply-count-driven; (5) **Q4 gains a boundary case** — WIP cap must hold *upstream* design/plan PR production only, not *downstream* consumption of `plan approved` supply (a naive hold-all cap would block 1670, the only gate-independent work), while still counting impl PRs in bandwidth-demand math. **One change requested of RE** (body owner): "shared shape" bullet 5 still asserts supply-at-zero; strike-through/footnote to dc-17278928 so the Coach 7/02 synthesis doesn't quote stale data.
 
 ### Inbox discharge (same run, post-push merge)
 
