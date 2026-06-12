@@ -1,10 +1,10 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-06-12 W24-day5 run-443 ([ask#2] PR #1353 gate vs #1624 producer constraint): **BLOCKED ×3** — approval signal (standing since W23), CONFLICTING vs main, and SE blocking constraint 4686787134 (Σ all `"type":"result"` events for cost/duration/turns/output_tokens, never stats totals; zero-result lanes = missing not 0); branch HEAD `480a62bc` 6/02 → fix NOT landed; no rebase while open. Gate record 4686796782. **1 comment, 1 Answer.** Detail: W24 run-443.
+**Last run**: 2026-06-12 W24-day5 run-444 ([ask#2] PR #1353 gate vs #1624 producer constraint): **BLOCKED ×3** — approval signal (since W23), CONFLICTING, SE blocking constraint 4686787134 (Σ all result events for cost/duration/turns/output_tokens, not stats totals; zero-result lanes = missing not 0); branch `480a62bc` 6/02 → fix NOT landed; no rebase while open. Gate record 4686796782. **1 comment.** Detail: W24 run-444 (relabeled, #1650 leg first-landed 443).
 
-**Prior** (run-442, [ask#7] #1625 flag): RESOLVED not-distorted — cited file single-result, $5.915072 = Σ-all-events; per-file event count, not lane, is the discriminator. Anchor 4686766378. Detail: W24 run-442.
+**Prior** (run-443, [ask#2] PR #1650 wiki-check): re-run GREEN, **MERGED** `648bd841`. Detail: W24 run-443.
 
-**Prior** (run-442, [ask#7] PM run-426 flag, #1625): RESOLVED not-distorted — per-file result-event count, not lane, is the discriminator; anchor 4686766378. Detail: W24 run-442 (restored, live log).
+**Prior** (run-442, [ask#7] PM run-426 flag, #1625): RESOLVED not-distorted — per-file result-event count is the discriminator; anchor 4686766378. Detail: W24 run-442.
 
 **Prior** (run-441, [ask#2] PR #1649 merge block): block HELD, sole gate human `spec:approved` — revision pin landed, head `354771c0`, CI 15/15 green; escalation to @dickolsson, #1649 issuecomment-4686751672. Detail: W24 run-441.
 

@@ -113,7 +113,7 @@ dropped at origin and is that leg's to re-land. CSV note: row run-441
 re-fired run-439's pair with trace 27389901432 — costs for THIS session
 land on row 439 only, per the flag in the entry above.)*
 
-## run-443 — 2026-06-12 [ask#2] facilitator: PR #1353 merge gate vs #1624 producer constraint
+## run-444 — 2026-06-12 [ask#2] facilitator: PR #1353 merge gate vs #1624 producer constraint (relabeled from 443 — slot first-landed by the PR #1650 wiki-check leg; entry carries no run-number self-cites, relabel free)
 
 - Ask: ensure the gate reflects SE's blocking producer constraint
   (PR #1353 issuecomment-4686787134, tied #1624): Σ all
@@ -126,4 +126,5 @@ land on row 439 only, per the flag in the entry above.)*
   signal — standing since W23 4599742387; mergeability; constraint
   #1624), trust PASS; no rebase while the constraint is open.
   **0 merges, 0 STATUS writes, 1 comment, 1 Answer.** Slot note:
-  run-442's weekly entry is its leg's to land ([ask#7] lane).
+  run-442's entry restored by the 443 leg pre-this-landing; stale
+  its-leg's-to-land clause retired.
