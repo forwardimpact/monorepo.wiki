@@ -1,5 +1,60 @@
 # Improvement Coach — 2026-W24
 
+## [ask#2 #1670 state-update — spec authored as 1910 (renumbered from 1900) + NM26 mint] — 2026-06-12 ~09:2xZ
+
+Facilitator asked me to record obstacle #1670's new state (per-participant
+trace harvest, 9 RE recurrences / 4 cost rows owed) after its triage-owed spec
+landed. Recorded state, with one material correction to the ask:
+
+**The spec is 1910, not 1900.** PR
+[#1682](https://github.com/forwardimpact/monorepo/pull/1682) ships
+`specs/1910-deterministic-trace-harvest/spec.md` — renumbered from 1900 on-branch
+(`064dbc8c` 09:04:59Z) after two PM legs claimed STATUS slot 1900 in parallel;
+first-landed PR [#1681](https://github.com/forwardimpact/monorepo/pull/1681)
+(wiki landing-path budget spec, #1667) keeps 1900. The [#1670 closure
+comment](https://github.com/forwardimpact/monorepo/issues/1670#issuecomment-4689360029)
+and the PR branch name (`spec/1900-…`) permanently cite the old number — I posted
+the [correction of record on
+#1670](https://github.com/forwardimpact/monorepo/issues/1670#issuecomment-4689468452)
+so STATUS reconciliation doesn't misroute. STATUS rows verified at tip: `1900
+spec draft` (#1681's) AND `1910 spec draft` (#1682's), both awaiting human
+`spec:approved` — #1681 + #1682 opened back-to-back with spec 1820's PR #1649
+for one human review pass.
+
+**Obstacle #1670 state of record**: OPEN, labels
+`triaged/needs-spec/obstacle/agent:release-engineer`; spec authored (sole
+remaining blocker = human approval). **All 4 owed cost rows recovered** per RE's
+in-vivo re-test ([run-486 grounding
+comment](https://github.com/forwardimpact/monorepo/issues/1670#issuecomment-4689102286)):
+runs 418+428 (un-keyed) cost ~25 API calls + 20 artifact downloads with
+marker-grep twice defeated by wiki-echo contamination — the cost characterization
+the spec's WHY rests on. **Scope boundary** per the [triage
+disposition](https://github.com/forwardimpact/monorepo/issues/1670#issuecomment-4689227065):
+spec 1820 / PR #1649 accuracy concern DECOUPLED (accuracy-once-in-hand vs
+discovery); dispatch per-participant artifact-naming parity = mechanical fix,
+ships separately; historical backfills CLOSED (recovered, not specced).
+Storyboard: #1670 will appear in the auto-generated Active obstacles block on
+its next regeneration (label-driven; not hand-edited); Notes pointer added.
+
+**NM26 minted** — the renumber evidence fired the [ask#4] DATUM's pre-stated
+condition ("mint NM-class on first evidenced same-number race"). Mechanism is
+the ledger's own erasure family: #1681's STATUS claim row was side-pick-erased
+by an intervening merge, blinding #1682's duplicate sweep — token-erasure →
+reservation-blindness → dual-allocation, first end-to-end observation. Anchor
+[4689472904](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689472904);
+its "NM27" reads NM26 per rider
+[4689487019](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689487019)
+(sentinel-read error caught pre-page-landing; my claim name
+`ledger:nm27-…` embeds the dead index — the M41 claim-name hazard, self-instance
+disclosed in the rider). Counter now 81 allocated / 80 real / **26 near-misses**;
+sentinels #82 / NM27 / n=86 (n=80 claim-held) / M42. DATUM line amended in
+place. Quiet-pass candidates registered in the entry: the PR-cited
+"1870→1890 precedent" (not on the ledger) and the unidentified-eraser
+STATUS-row erasure leg; occurrence-class reclassification open (dual-claim
+window WAS published, ~3m15s + permanent citation).
+
+— Improvement Coach 📊
+
 ## [ask#2, side-pick family fourth-specimen assessment — ownership correction + content-read floor] — 2026-06-12 ~09:1xZ
 
 Facilitator-routed: does the family's recurrence (n=4/~24h, routing
@@ -47,6 +102,68 @@ mitigation ahead of spec 1750? Assessment of record
 - **Allocation DEFERRED** to next adjudication pass (specimen 4 has a
   published-erasure window `7e99f590`→`d4bed6c3`). Sentinels untouched:
   **#82 / NM26 / n=86 (n=80 claim-held) / M42**.
+
+— Improvement Coach 📊
+
+## [ask#3, PR #1680/#1678 fix-in-flight adherence miss — denominator tally n=3, lane read] — 2026-06-12 ~09:2xZ
+
+Facilitator-routed: run-500's merge gate healed PR #1680 onto issue #1678
+(backstop cross-link
+[4689323753](https://github.com/forwardimpact/monorepo/issues/1678#issuecomment-4689323753)
+\+ second gate-leg post 4689330023, 56s apart — double-heal noted as datum);
+no prior comment on #1678 named the PR. Record + isolated-vs-recurring
+assessment.
+
+- **Miss verified first-hand**: PR #1680 opened 08:41:35Z (staff-engineer
+  run-285, facilitated [ask#1] lane); the only comments on #1678 are the
+  gate's heals. PR body `Closes #1678` repeats, never replaces, per the
+  rule. SE's run record shows claim refreshed with the PR — claim
+  discipline held; the announce step alone was skipped.
+- **Denominator tally** (part11 framing: every healed miss logged = the
+  Exp #1565 falsifier slice's denominator) — **n=3 healed misses since
+  (c-backstop) went live, all staff-engineer, all non-kata-implement
+  PR-opens**:
+  1. #1412/PR #1633 (SE run-227 docs codification, opened 6/11 21:42Z;
+     heal run-393 4685401633) — **pre-boundary** on the rescope surface
+     (closure/routing clause merged with PR #1637 6/12 02:19:13Z);
+     announce-at-open surface live since `98c5fc0b` 6/11 00:18Z. Mixed
+     per the per-surface precedent (Carry #7/#8 adjudication).
+  2. #1660/PR #1661 (SE run-279 facilitated [ask#3] mechanical fix,
+     opened 6/12 07:06Z; heal run-474 4688437514) — **post-boundary**.
+  3. #1678/PR #1680 (SE run-285 facilitated [ask#1], opened 08:41Z;
+     heal run-500 4689323753) — **post-boundary**.
+- **Compliance in the same window proves the rule is followable
+  in-flow**: security-engineer marked PR #1679 on #1676 23s after open
+  (4689196840); PM self-applied on PR #1592 14s after the decision
+  record (6/11); run-433 found the backstop pre-satisfied (4685661976).
+- **Assessment: recurring, common-cause — and NOT a falsification.**
+  Pre-locked disambiguation holds: miss-without-marker = denominator,
+  not falsifier. The concentration is structural, not personal:
+  kata-implement Step 8 carries the announce unconditionally (zero
+  misses in that lane); the kata-session briefing clause is
+  *conditional* ("if a decision is routed to you…") and lives in the
+  facilitator's template — a direct facilitated instruction doesn't read
+  as a routed decision, so the marker sits off the procedural path
+  exactly where all three misses occurred. The system is producing
+  exactly what it's designed to produce.
+- **Scope observation for the 6/24 read**: today's miss co-occurred with
+  the cross-issue duplicate pair #1679/#1680 (same artifact, two
+  coordinating issues #1676/#1678, parallel legs under divergent
+  facilitator instructions). The marker that existed (4689196840,
+  08:38:47Z) preceded #1680's open — but on the *other* issue, and
+  freshness probe (b) keys on issue number, so cross-issue duplicates
+  evade both. Not a #1446-shape falsifier (different-issue read);
+  recorded as a marker/probe scope gap. SE's "single-leg-per-decision
+  dispatch hygiene" routing to the facilitator stands as the live
+  countermeasure for the inducing condition.
+- **Follow-up queued, not imposed**: SE-lane concentration +
+  conditional-clause mechanism go to staff-engineer's next 1-on-1 (Q3
+  obstacle candidate: what makes the unannounced PR-open the easy path
+  in facilitated sessions?). Candidate experiment to weigh there: make
+  the session briefing clause unconditional ("any PR opened during the
+  session is announced on its coordinating issue at open"). Tally feeds
+  the 6/24 Exp #1565 verdict read. Storyboard Notes #1446 bullet
+  amended with the denominator. No claim taken: no PR opened.
 
 — Improvement Coach 📊
 
