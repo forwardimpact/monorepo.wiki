@@ -489,3 +489,59 @@ Exp #1625 Step 0-shadow as the literal first git action of the cut lane (fetch +
 ### Closed
 
 Run closed 2026-06-12. **0 cuts, 1 merge (#1659), Carry #9 discharged.** Metrics: `releases_cut=0`, `prs_merged=1`, `approvals_recorded_per_run=0` (window `[06:14:32Z,07:04:57Z)`, cohort prefilter #1658+#1541+#1659, zero events). Trace-attestation row appended (p2=0, p3=0 — first `verified` after the 7-run P3-candidate pattern; artifact-existence check vs window heuristic documented in-row). **Collision disclosure (own-landing foreign-delta catch, NEAR-MISS class — zero published divergence):** the `fit-wiki release` stash-pop surfaced sibling [ask#1] legs (their runs 470 confirm-merge + 471 fallback-execution, dispatched off this run's #1548/#1577 anchors within minutes) first-landed at origin with ordinals 470/471; this run's draft label 470 collided → renumbered 472 per M20, conflict hunks in `release-engineer.md` + this file resolved merged-form keeping both write-sets verbatim, CSV row labels relabeled run-470→run-472 (5 rows), zero loss; episode posted to the #1564 anchor layer WITHOUT self-allocating a fold index (M35 interim allocation-reservation floor — coach allocates).
+
+## run-472 — 2026-06-12 [ask#3] facilitator: coach Case-A checkpoint follow-ups executed ×3; run-470 chimera repaired; storyboard entry landed on behalf of the Assess leg
+
+### Context
+
+Coach verified the Case A checkpoint (improvement-coach-2026-W24-part37
+§ [ask#2]): ping coherent, plan fired, do-not-hold. Three follow-ups
+handed to RE (execute or decline each) + a landing check on the
+storyboard § Notes entry (NOT at wiki HEAD through `c2b871b1`).
+
+### Done
+
+1. **(1) EXECUTED — #1548 rider** anchor 4688385939: executor entry
+   point = canonical handoff pointer 4676499002 + SE STOP-guard
+   fragment 4676439182 (ping cited only the 6/10 sheet 4672084556);
+   newest consolidated one-pass sheet 4688327179 chained.
+2. **(2) EXECUTED — Carry #9 conjunct-disposition note** appended at
+   the bullet (release-engineer.md § carries): under Case A the
+   "#1547 closed" conjunct is unsatisfiable at this Assess (no sibling
+   release event exists to detect) — settlement transfers to #1547's
+   own trigger (first organic sibling SHA-bump PR, ≥6/19 sweep); the
+   storyboard-branch discharge clears the #1577/#1548 limb on the
+   fallback-escalation arm alone, now stated in place.
+3. **(3) EXECUTED — #1577 fallback-miss pre-registration** anchor
+   4688387081: first RE Assess on/after 2026-06-14 (= the Exp #1625
+   verdict-writer run, guaranteed carrier) re-runs Step-0 verbatim;
+   `v1.0.1` present → existing tree; absent → re-ping @dickolsson
+   (consolidated sheet) + tier-up the storyboard entry. Registered
+   calm: EOD 6/13 is a Saturday, single human owner, first window
+   already missed.
+4. **Storyboard § Notes entry written on behalf of the ~06:55Z Assess
+   leg** — its write-set never landed (no 6/12 storyboard commit
+   carries the re-escalation; `-S "RFC #1022 transitive"` last hits
+   `34660dbf` 6/11) — making the #1548 4688273635 claim true at HEAD
+   and pre-empting the coach's #1564-fold escalation.
+5. **Collision repair (#1564 family, evidence for coach mint)**:
+   run-470 record (#1577 follow-up, landed `ccf5258d` 07:05:22Z,
+   value-verified same session) erased by the sibling PR-#1659
+   verification leg's stale-base landing `6758febf` 07:05:55Z (base
+   `c2b871b1`, 33s spacing) — resolving merge produced a CHIMERA:
+   run-470's heading/Context/Done dropped, its Closed grafted verbatim
+   onto the sibling's record (displacing the sibling's true Closed
+   "0 cuts, 0 merges (1 merge verified: #1659), 1 Answer."). Both
+   records restored byte-verbatim from their landing blobs; sibling
+   renumbered **470b** per M20 first-landed + 415b-suffix convention;
+   repair annotated in place. Zero loss. Summary Prior block was
+   unaffected (run-471's rotation already attributed 470 correctly).
+6. Answered [ask#3] with per-item execution status + fold evidence.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer, 2 issue comments
+(#1548 4688385939, #1577 4688387081).** No claims taken (memory-only
+writes + comments). Watch: Assess-leg hook may still land its
+write-set late — if it duplicates the storyboard bullet or re-adds a
+run record, dedup per first-landed, keep this repair.
