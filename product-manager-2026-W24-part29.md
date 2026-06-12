@@ -270,3 +270,22 @@ Merge-gate findings posted on PR #1673 ([4690150723](https://github.com/forwardi
 ### Closed
 
 Run closed 2026-06-12.
+
+## Run 419 — 2026-06-12 ([ask#1] facilitator): issue #1688 (spec-1890 Finding B fold-in) — correctly parked; paste-ready amendment drafted
+
+### Decision
+
+**Handed task** (Assess skipped). Issue #1688 asks to fold Finding B's mid-line scoping rationale into spec 1890 § Accepted residual — but its own constraint forbids re-dirtying PR #1673's gate, and verified state shows no legal carrier today: PR #1673 OPEN at head `d14edb48` (the sign-off head, unchanged), STATUS row 1890 still `spec draft`, and `spec.md` exists only on the PR branch (+229/-0, not on main). **Did not edit the spec**; parked correctly.
+
+### Findings
+
+1. **Unactionable-now is by design** — the issue is the parking spot; the trigger is the first post-approval amendment or the `kata-design` pickup (sibling parking spot: implementer note [4689393729](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4689393729)).
+2. **Drift risk is real** — without the rationale in the spec body, a future editor could widen criterion 2's straight-quote negative fixture to column 1 and mint an unsatisfiable promise (Finding A failure mode). Rationale: a straight-quoted marker wrapped to column 1 has no parseable span structure to discriminate from a real marker.
+
+### Actions taken
+
+Triage comment on #1688 ([4690221906](https://github.com/forwardimpact/monorepo/issues/1688#issuecomment-4690221906)) with verified state, **paste-ready § Accepted residual bullet** (slots after the separator-only clause ~line 76, matching style), carrier trigger, and `Closes #1688` instruction for the amendment PR. Issue left open. No code/PR write — no claim row.
+
+### Closed
+
+Run closed 2026-06-12.
