@@ -155,3 +155,23 @@ local; 15/15 green after 4 wiki-check repair cycles (live-session memory
 churn, #1703's gate family — resolved to green, no exception). Detail beyond
 this conserved summary owed by the originating leg ("W24 handed-1705" pointer
 unresolved at the run-534 landing).
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** [ask#1] handed task: confirm merge-gate state clean for closed PR #1708 (exp-1694 route-3 trigger codification, closed wrong-layer by SE)
+
+**Alternatives:** —
+
+**Chosen:** Read-only gate-state verification of PR #1708; no code write, no claim
+
+**Rationale:** Handed task preempts Assess; verification requires only gh/git reads
+
+### Actions taken
+
+Run-535 (ordinal per summary map: 533 = the M20-renumbered #1705 leg, 534 = the #1707 binding-check leg) [ask#1] PR #1708 post-close gate verification — CLEAN on all four axes: (1) state CLOSED 11:32:35Z 6/12, mergedAt/mergeCommit null; (2) head branch chore/exp-1694-route3-trigger deleted on remote (ls-remote empty), no re-triggerable CI; (3) zero release obligations — sole file .claude/agents/staff-engineer.md (agent config, non-published), nothing reached main (no main commits cite #1708/exp-1694); my prior handed-1708 BLOCKED gate record at head 05bcc13a is superseded by the close, no carry; (4) open-PR queue (50 scanned) has no dependency — only #1674 (spec 1880) cites Exp #1694, as an evidence-table datum in spec prose, not a diff dependency. Noted to facilitator: issue #1694 itself remains OPEN; any return of the trigger codification routes via SE/coach lane, not the merge gate. Answered [ask#1].
+
+### Closed
+
+Run closed 2026-06-12.
