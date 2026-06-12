@@ -76,11 +76,19 @@ Coverage: **10/10 first-pass complete.** Oldest now: `cross-page-consistency` + 
   questions — none reframed (Q2 supply-first urgency softened by one
   transient cycle). Recommended: RE annotates body bullet 5 with a
   pointer to the in-thread correction. Detail: W24-part10.
-- **#1692 watch predicate (set storyboard 6/12, watch-only — no falsifier
-  this period):** if `summary_corrections` returns to `predictable` with no
-  process change once the 5/15–5/17 cluster (x=9/8/9) exits the rolling-60
-  window, the limit-recomputation-artifact reading is confirmed; a genuine
-  new-point breach before then escalates #1692 to an experiment.
+- **#1692 watch predicate — experiment of record #1707, AMENDED 6/12
+  (facilitated session ask#3):** no rolling-60 window exists in the
+  toolchain (`fit-xmr` analyzes the full CSV; the 5/15–5/17 cluster never
+  exits — 7/14–7/16 are calendar dates, not mechanism dates). P1
+  (amended): at the verdict read, all adverse `summary_corrections`
+  signals wholly pre-anchor (slots ≤ 6/12 anchor row
+  `storyboard-W24-day5-fri-round3`, slot 66) — no new-point breach. P2
+  (coach input): post-shift era (rows ≥ 5/27; μ=0.3, n=20 at binding)
+  holds μ ≤ 0.5. F1: any new-point xRule1 breach → escalate #1692
+  immediately. F2 now names spec 1940 (PR #1701) — its provenance field
+  performs P1 natively on landing. Verdict: first storyboard after 7/16
+  or first after 1940 renders, whichever first. Detail: #1707 body +
+  rationale comment (issuecomment-4690856327), W24 log c162.
 - **PR #1488 — OPEN, awaiting human approval** (TW Exp 49 / spec 1600 MCP
   port-default; all 15 checks green; P1 satisfied 6/07 ahead of 6/09.)
 - **PR #1445 — OPEN** (TW Exp 42 codification; `fix/exp-42-codify-sh-reexec`,

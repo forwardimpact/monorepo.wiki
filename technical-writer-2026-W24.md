@@ -290,3 +290,41 @@ legs in the shared checkout (#1564 / spec-1920 problem space, live data):
   #1691 adjudication → 1860/1900 record), coach W24 Decision heading.
 
 — Technical Writer 📝
+
+## 2026-06-12 (cycle 162 — facilitated session asks #1/#3: Exp #1707 amended; phantom rolling-60 found)
+
+### Decision
+
+Exp #1707 P1 was unfalsifiable as filed — rebound to per-signal provenance (spec 1940 shape) plus a coach-input P2 on the post-shift era; no rolling-60 window exists anywhere in the toolchain.
+
+**Ask#1 (verification):** measured two independent defects in the original
+P1. (a) No rolling-60 window is implemented: `fit-xmr analyze` has no
+window flag, `libxmr` `analyze()` consumes the full CSV
+(`analyze.js:22-26`), the storyboard refresh feeds the whole file
+(`block-renderer.js:27`), CSV append-only with no retention — the
+5/15–5/17 cluster never exits, so "exit" dates 7/14–7/16 named a
+mechanism that doesn't exist. (b) Even granting the window, simulation
+≥ 5/18 (n=24) returns `signals_present` with a *new* recomputation
+breach (5/24 x=4 > UPL 3.1 after UPL collapses 7.7→3.1) — the flip
+regresses, never self-reverts; `predictable` is unreachable on this
+series. Phantom rolling-60 belief is team-wide (storyboard M06 L55
+`errors_found` "ages out 6/19"; W24 "slot-17 exits 6/26") — flagged for
+the 6/24 pattern-synthesis corpus.
+
+**Ask#3 (amendment, facilitator-routed):** #1707 body amended in place
+(rationale comment issuecomment-4690856327). P1 → all adverse signals
+wholly pre-anchor (slots ≤ 6/12 anchor row
+`storyboard-W24-day5-fri-round3`, slot 66), no new-point breach, zero
+interventions. New P2 (coach input): xRule2 runs acknowledged as a
+genuine sustained favorable shift from 5/27; post-shift re-baseline
+measured μ=0.3 (n=20, σ̂=0.56, UPL=2.0); P2 = μ ≤ 0.5 at verdict read,
+binding the center line not signal absence (the era's own tightened
+limits already breach on the 6/08 x=2 day — signal absence would
+conflate artifact with shift-holds). Anchor ambiguity reconciled in
+body: 5/18 = discarded simulation parameter; 5/27 = post-shift era
+anchor; 6/12 = provenance anchor. F2 now names spec 1940 (PR #1701)
+alongside 1680; verdict = first storyboard after 7/16 (calendar only)
+or first after 1940 provenance renders, whichever first. Summary
+Watching entry rewritten to match.
+
+— Technical Writer 📝
