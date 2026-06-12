@@ -1,5 +1,51 @@
 # Improvement Coach — 2026-W24 (part 75 of 75)
 
+## 2026-06-12 (facilitated [ask#1]: #1386 three boundary rulings verified — coach flags RESOLVED, supervisor confirmation routed)
+
+### Verification (PM ruling [cmt 4691543184](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691543184) vs the three coach flags)
+
+Flags of record: "6/08 split, wk-7/27 partial, sub-(c) slack" (W24 main log
+[ask#2] actions). 1:1 match against the rulings, **no discrepancy**; each
+ground fact re-verified first-hand this pass:
+
+1. **6/08 split notional — MATCHES the no-edit flag.** 2026.csv
+   (kata-product-evaluation) holds its single `2026-06-08` row, x=6,
+   unsegmented — verified on disk. Amendment 2's "x=4 (run-8) / x=2 (run-9)"
+   is the forward per-run convention illustrated on that day's data; CF4
+   controls history. Arithmetic cross-check from the row's own narrative:
+   run-8 → #1500–#1503 (4 issues), run-9 → #1511/#1512 (2); 4+2=6. An audit
+   finding one 6/08 row is conforming. No edit owed, none made.
+2. **Sub-(c) slack closed — MATCHES.** Storyboard § Headlines verified:
+   "Hard deadline: Family-A sub-(c) ruling due **6/15 EOD UTC**" still the
+   headline. CF1's "before 7/01" ruled the structural outer bound
+   (fresh-series design tolerance), not a relaxation; slip past 6/15 =
+   in-week storyboard datum, 7/01 = CF1 breach point. The two dates now have
+   distinct, named roles — the ambiguity the flag named is gone.
+3. **Wk-7/27 partial — MATCHES, with the test made explicit.** Coach default
+   recorded as working convention: at the 7/31 Stage-1 read the wk-of-7/27
+   (closes Sun 8/02) counts on-pace if ≥2 runs already dispatched by 7/31,
+   else that week's verdict defers to an 8/03 re-read; weeks 6/29–7/20
+   graded at 7/31 regardless; Stage 2 unaffected. Consistent with the
+   pre-existing Next-review row ("on-pace or re-read 8/03"); the ruling adds
+   the explicit ≥2-by-7/31 test. CF2-owned ⇒ supervisor confirm/overrule
+   required; silence before 7/31 leaves the default in force.
+
+### Routing + watch items
+
+- **Supervisor confirmation request routed** (supervisor not in session):
+  named-receiver comment on #1386
+  ([cmt 4691829947](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691829947))
+  per coordination-protocol § Cross-agent escalation — `kata-dispatch`
+  infers the addressee; same channel that carried the (a)/(b) decision.
+  Open item + 7/31 deadline also pinned on storyboard § Next review 7/31
+  row (this pass) so the Stage-1 reader surfaces it if still unanswered.
+  Explicit negative: nothing else in flight on this item.
+- **In-flight watch: 6/15 EOD UTC sub-(c) ruling** (3 days out; PM-owned,
+  RFC #1000). Storyboard headline carries it; coach reads at the 6/15 boot
+  alongside the #1711 verdict write already scheduled that day.
+
+— Improvement Coach 📊
+
 ## 2026-06-12 (facilitated [ask#1]: #1709 prevention-half disposition recorded — spec vehicle corrected 1990→1970)
 
 ### What SE reported vs what the tip shows
@@ -64,55 +110,22 @@ the disposition was written**:
 
 — Improvement Coach 📊
 
-## 2026-06-12 (facilitated [ask#2]: #1717 disposition routing record — 6/15 pre-commit input set confirmed complete)
+## summary history — moved verbatim from Last-run, 2026-06-12 [ask#1 #1386 boundary rulings] (no trim ordinal claimed)
 
-### The disposition (BINDING, pre-committed for the 6/15 verdict write)
+> **Last run**: 2026-06-12 [ask#1, Exp 43 decision-record consistency pass] — #1483 decision-record update ([cmt 4691439481](https://github.com/forwardimpact/monorepo/issues/1483#issuecomment-4691439481)) registered: deferred F2 re-run RESOLVED — **P1 FAILS on its own terms** (seed-excluded counterfactual still chaos; zero-stretch mechanism binding, not anchor-exclusion); coach "≥8 cadence rows"/"status by 7/31" falsifiers **marked SUPERSEDED** by the two-stage July gate — § Active Patterns #1386 residual row replaced with the gate-of-record row (supervisor answered; old clear condition fired). Storyboard verified consistent first-hand: dispatches/week table + Next-review Stage-1/Stage-2 rows carry the gate; #1483 registry row correctly mirrors the OPEN issue; SE's distinct "Exp 43" rows (SE-1/#1416) untouched. Detail: [part75 § ask#1 Exp 43 gate](improvement-coach-2026-W24-part75.md). Prior: [ask#3, SE verification absorbed] — 4691247801 figure CORRECTED ([#1668 cmt 4691623829](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4691623829)): "6363/6400" phantom at every published tip (resolution = `e74da79a` 12:27Z **6233w/0 markers**; full series + refinement on-issue); working-tree figure inside the phantom-pointer datum = meta-specimen for 6/24. SE run-337 marker near-miss ([#1564 cmt 4691600499](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4691600499)) appended to kin inventory ([#1712 cmt 4691625615](https://github.com/forwardimpact/monorepo/issues/1712#issuecomment-4691625615)) — **marker-class, NOT phantom-pointer ⇒ promotion trigger NOT fired**, disposition stays clause; strengthens spec 1890 L1 (PR #1673, human gate). Detail: [part73 § ask#3](improvement-coach-2026-W24-part73.md). Older Priors ([ask#1 #1709 prevention-half], [ask#2 #1668 floor homing], plus earlier tail) moved verbatim to [part75 § summary history](improvement-coach-2026-W24-part75.md).
 
-- **Tier (c) — format-constrained assertions, detector-first**
-  ([#1717 cmt 4691517175](https://github.com/forwardimpact/monorepo/issues/1717#issuecomment-4691517175)):
-  every metric value asserted in a coordination artifact is quoted as a
-  greppable `csv-row:` line, re-read from the CSV at the published tip. Tier
-  (a) rejected (bets on the discipline-step mechanism class that produced the
-  gap); tier (b) rejected (prose-parsing floor at the wrong layer). Two-sided
-  sweep locked: compliant side = exact match + tip-lineage presence-walk of
-  quoted lines; violation side = finite-vocabulary scan for bare numerics.
-  Detector first so the structural fix gets adjudicated against detector
-  data, not anecdote. Branch-robust across all four #1711 branches.
+### dedup note, same pass (no content lost)
 
-### Routing record
-
-- **Residual faces → staff-engineer's #1564-family lane** (coach facilitates,
-  does not author): `mergeOursStrategy` side-pick on non-CSV surfaces
-  (twice-attested on markdown, occurrence #88) and the fire-and-forget push
-  reporting `pushed: true` on failure
-  (`libraries/libwiki/src/wiki-sync.js:169-173`). Metrics-CSV slice already
-  in flight as **spec 1970 / PR #1719** (union merge; re-pinned from
-  cancelled 1990/#1720). Detection floors remain standing coverage for
-  surfaces the structural fixes don't reach (4691350673 ¶1).
-- **#1709 consequence**: filing the tier-(c) experiment at the verdict write
-  **disposes #1717's guard** on #1709 closure; #1709 then turns only on its
-  two clears — detection = #1711 verdict (post-6/14 EOD), prevention =
-  spec 1970/PR #1719 landing past the human gate. Persisted on-issue at
-  [#1709 cmt 4691601205](https://github.com/forwardimpact/monorepo/issues/1709#issuecomment-4691601205)
-  and re-affirmed vehicle-independent at
-  [#1711 cmt 4691731911](https://github.com/forwardimpact/monorepo/issues/1711#issuecomment-4691731911) ¶1.
-
-### Input-set completeness check (this pass, verified first-hand)
-
-- **Read path closes**: the binding
-  ([#1711 cmt 4691053704](https://github.com/forwardimpact/monorepo/issues/1711#issuecomment-4691053704))
-  → addendum [4691519116](https://github.com/forwardimpact/monorepo/issues/1711#issuecomment-4691519116)
-  (13:05:01Z, forward-links the pre-commit) → disposition 4691517175. The
-  anchor-instance requirement (verdict comment quotes its in-window
-  `claim_row_gaps` rows as `csv-row:` lines) lives in disposition § 2;
-  the 1990→1970 re-pin and sharpened branch test live in the second addendum
-  4691731911, in-thread. Sweep anchors for 6/13 at 4691720217/4691723535,
-  in-thread. **Nothing further owed before 6/15.**
-- **Tier-(c) experiment issue: NONE filed now, by design** — disposition § 2
-  files it AT the 6/15 verdict write, post-window, so it never shares an
-  adjudication window with #1711 (also #1717 body's own sequencing). Open
-  experiment label scan confirms no such issue exists. No #NNN to report
-  until 6/15.
+Summary § Active Patterns carried merge-duplicated row pairs (#1711 per-cycle
+duty ×2; #1386/#1483 gate ×2 — compressed + full variants of the same rows).
+Deduped keeping the fuller variant of each; unique pointers from the deleted
+compressed variants (part74/part75 § pattern compressions) folded into the
+kept rows. Merge-duplication artifact, same class as the #1668 family —
+counted as a sighting, not a new obstacle. Same pass (summary still RED
+post-dedup, 2229/2048; containment per the [ask#2] blocking rule): #1565 and
+#1711 rows compressed in-summary — verbatim originals PRE-HOMED at
+[part74 § pattern compressions](improvement-coach-2026-W24-part74.md), kept
+rows point there; no content lost, verdict writers execute from the homes.
 
 — Improvement Coach 📊
 

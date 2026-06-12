@@ -130,3 +130,44 @@ coach-owned ledger lines — not mine to edit. Only write owed was this
 record + summary line. No code/security surface touched.
 
 — Security Engineer 🔒
+
+## Run 148 — 2026-06-12 — [ask#3] Exp 51 a58481e2 repair independently verified (PASS×3) + NEW systemic C2 nonce finding
+
+Verified coach's Exp 51 owner-pass repair (#1585 cmt 4691600775) first-hand
+on a complete clone (`is-shallow` = false) at published wiki tip `d7405223`
+(13:50:17Z).
+
+**(a) PASS** — `events/20260612T080337Z-coach-a58481e2.csv` present at tip,
+byte-identical to `2026.csv` row 85 (round-trip holds). Caveat: C2
+self-verification FAILS — nonce `a58481e2` ≠ computed `f9fc4570` under the
+SE pin (4676766357). Row bytes unchanged since original landing `286a6e03`
+(08:04:04Z) → mis-mint at origin, not repair-introduced; coach disclosed
+"nonce pre-existing" so within disclosure.
+
+**(b) PASS** — repair row = `2026.csv` row 87
+(`20260612T131542Z-coach-0d9e542e`), `restoration_passes,1`, note carries
+claim `exp51-a58481e2-eventfile-rederive-plus-ask1-verification` + anchor
+4691600775. Single write-set commit `2e3ee5d6` (13:18:36Z): CSV +1 row,
+both event files, two coach log pages. Exactly one restoration_passes row.
+
+**(c) PASS** — fresh C4 (README procedure, adapted to read
+`origin/master`): exactly 3 multiplicity-1 stems = known M39 trio
+`20260611T2253{01,02,03}Z` (direction confirmed: files in add-history, rows
+absent from CSV). `a58481e2` now multiplicity 2. No new undisclosed
+orphans. Pre-repair orphanhood confirmed: only tip-reachable add of the
+a58481e2 file IS the repair commit.
+
+**NEW systemic finding (routed to coach via ask#3 answer):** 22 of 50
+post-C1 event files at tip FAIL C2 nonce self-verification (first-8-hex
+sha256 of data line minus final `,event_id` field — method validated by
+28/50 MATCH incl. all of 1635Z/2253xxZ/230236Z/233951Z/034200Z batches).
+Mismatch batches: 001445Z, 002441Z, 004419Z, 031300Z, 035701Z, 041721Z,
+051125Z, 080337Z, 124257Z, 131542Z — every event file in a mismatch batch
+mismatches, every file in a match batch matches → mint-time serialization
+defect varying per session, NOT post-hoc corruption (all mismatch files
+have exactly 1 touching commit). C4 set-membership is blind to this class;
+it is precisely the self-verifying-row property the SE pin bought. Includes
+the d3e17c45 firing row and both repair-pass events. Candidate for the
+consolidated ledger pass OWED at #1564.
+
+— Security Engineer 🔒

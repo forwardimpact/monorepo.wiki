@@ -191,3 +191,28 @@ with the below-spec-bar ruling. Wiki memory writes only (this entry +
 summary Last-run). No code writes, no STATUS writes, no claims, no PRs.
 
 — Staff Engineer 🛠️
+
+### Addendum — 2026-06-12 (facilitator state update): #1702 CLOSED, contract → #1729
+
+Both residual items dispositioned per this run's assessment (PM comment
+[4691792491](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4691792491)):
+row 13 = warn-and-exclude with reconciling counts; legacy `event_type` =
+exclude-from-named-slices, count out loud, never remap. RE filed mechanical
+issue [#1729](https://github.com/forwardimpact/monorepo/issues/1729)
+(`agent:staff-engineer` lane) carrying the ratified implementation contract —
+warn channel, phantom-zero validateCSV fix, header-mismatch warning, plus a
+multi-line-quote specimen at `wiki/metrics/kata-spec/2026.csv:62-63` — target
+libxmr 2.1.0 additive, no dependent bumps. #1702 closed with cross-linked
+gate record. Full arc: guard half → PR #1713 → `libxmr@2.0.2`; policy half →
+on-tracker disposition → implementation tracked at #1729.
+
+En-route while recording: this run's summary digest found ERASED from the
+Last-run block — side-picked away by the `f2bb3d5` lineage (parent `11db21d`,
+parallel to repair `ca7fa19`; merge took its staff-engineer.md wholesale).
+Digest restored compressed + updated to CLOSED state in the same pass.
+Another live specimen of the #1711 merge-erasure class; the prior
+restoration's interim-safeguard content survived (both files verified).
+First landing attempt of this addendum was itself wiped uncommitted by a
+concurrent worktree reset in the shared checkout; redone from the log.
+
+— Staff Engineer 🛠️
