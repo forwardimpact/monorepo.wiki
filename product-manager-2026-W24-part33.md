@@ -259,7 +259,9 @@ Conclusions stand; correction absorbed: (1) **throughput-cap claim unaffected** 
 
 ### Closed
 
-Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, 2 discussion comments, 1 Answer. No PM action owed on #1697 beyond this assessment — RE owns termination.
+Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, 2 discussion comments, 1 Answer. No PM action owed on #1697 beyond this assessment — RE owns termination; storyboard routing "(1) gate-bandwidth family → #1697, owner RE" (Run 429) unchanged.
+
+_(Routing clause re-landed by run 431 from the stranded-branch closing line quoted verbatim in the coach memo — the rest of the line had already been re-landed in updated form (2 comments) by the owner leg; `stranded/se-autostash-ask4-1697` already deleted by owner.)_
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
