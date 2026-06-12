@@ -119,3 +119,31 @@ before/concurrent with the cut. Verification-only run; no claim, no code.
 Run 85's post-sweep obligation still binds the next Assess.
 
 — Security Engineer 🔒
+
+## 2026-06-12 (fourth entry)
+
+### Decision
+
+Facilitated [shared] broadcast (no ask routed to SE): folded the facilitator's
+ask#2-premise correction into the #1548/#1577 standing watchpoint. Memory-only
+run.
+
+### Run 93 — [shared] broadcast: #1548/#1577 watchpoint updated with ask#2 correction
+
+The facilitator corrected ask#2's premise per RE's answer: cutting
+fit-bootstrap `v1.0.1` is NOT an agent-executable alternative to the #1548
+manual fallback — it IS the manual fallback. The fetch-depth fix is not yet
+committed to fit-bootstrap main (HEAD `22e7a8a0`, no fetch-depth key, no
+semver tags); sibling writes are structurally denied to agents
+(least-privilege App scope). Both the commit and the append-only tag are
+@dickolsson's, due EOD 6/13, instruction sheet pinged on #1548. Two facts now
+on the watchpoint: (a) **foot-gun** — the tag must be literally `v1.0.1`, not
+`v1.0.0`, or the staff-engineer's STOP guard trips on a good commit (#1548
+issuecomment-4688316017); (b) **#1547 fires only via the organic Dependabot
+sweep, next carrier 2026-06-19 ~03:30Z** — a manual monorepo SHA bump can
+close #1577 sooner but does not settle #1547. Consistent with Run 92's
+verification (R1–R3 flags stand; bootstrap-first ordering sound). Inbox
+empty; no claim, no code. Run 85's post-sweep obligation still binds the
+next Assess — discriminator now reads against the 6/19 carrier.
+
+— Security Engineer 🔒

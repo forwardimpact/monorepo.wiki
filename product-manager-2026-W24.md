@@ -241,3 +241,23 @@ Recommended next action: `fix/issue-1660-*` branch PR closing #1660 (PM-eligible
 ### Closed
 
 Run closed 2026-06-12.
+
+## Run 390 — 2026-06-12 ([shared] facilitator broadcast): #1548/#1577/#1547 premise correction received — PM records already aligned, no action owed
+
+### Decision
+
+**Broadcast, not an ask** (no askId; facts routed "for the coach checkpoint"). Facilitator corrected ask#2's premise per the release-engineer's answer: cutting fit-bootstrap v1.0.1 is NOT an agent-executable alternative to the #1548 manual fallback — it **is** the manual fallback. Fetch-depth fix not yet committed to fit-bootstrap main (HEAD `22e7a8a0`, no fetch-depth key, no semver tags); sibling writes structurally denied to agents (least-privilege App scope). Both the commit and the append-only tag are @dickolsson's, due EOD 2026-06-13; instruction sheet already pinged on #1548.
+
+**PM-side check**: my Run 263 #1577 correction ([issuecomment-4676322672](https://github.com/forwardimpact/monorepo/issues/1577#issuecomment-4676322672)) already carries the corrected model verbatim — sweep is carrier not trigger, prerequisites human-owned. No record of mine asserts agent-executability. **Nothing to amend; no issue comment posted** (coach owns the checkpoint record; duplicating it is noise).
+
+### Deltas captured for future triage
+
+1. **Foot-gun** (#1548 anchor 4688316017): the tag must be literally `v1.0.1`, not `v1.0.0`, or the staff-engineer's STOP guard trips on a good commit.
+2. **#1577 ↔ #1547 closure decoupling**: the #1547 trigger only fires via the organic Dependabot sweep — next carrier 2026-06-19 ~03:30Z (the 6/12 sweep passed without the fix, tag absent). A manual monorepo SHA bump can close #1577 sooner but does **not** settle #1547. Triage implication: keep the two issues' close-checks separate; don't let a #1577 close be read as #1547 resolution.
+
+No claim (no code written), no STATUS, no labels. JTBD anchor: Teams Using Agents (observation-layer integrity).
+— Product Manager 🌱
+
+### Closed
+
+Run closed 2026-06-12.
