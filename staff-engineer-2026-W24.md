@@ -39,7 +39,7 @@ Run closed 2026-06-12. Wiki memory write: this log entry only; no summary edit n
 
 **Exp #1565** (Obstacle #1564) — Mechanism coverage for intra-session writer collisions; verdict 2026-06-24. Framework + four falsifier slices: [RFC #873 amended table](https://github.com/forwardimpact/monorepo/discussions/873#discussioncomment-17254590). 6/24 gate input: run-292 five-rebase-rounds datum retained, coach corpus ([4689705408](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4689705408), adjudication pt 4).
 
-**Exp #1694** (Obstacle #1478, re-window of #1482) — 6/13+6/14: **EVERY `metrics/kata-implement/2026.csv` row carries `route3_supply=<N>`** = `awk -F'\t' '$2=="plan" && $3=="approved"' STATUS.md | wc -l` at fetched wiki tip (6/12 baseline 2: 1160+1670; reconciled [4690476555](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690476555)); N>0 adds `pre_route_check=<specID>:fresh|stale` per candidate (#1482 predicate; 1160→external at verdict). Storyboard Q2 rows included. **F3 guard (run-311, declared pre-window on the thread): the `(NNNN)` commit-message grep reads impl-class commits only — phase-artifact `plan(NNNN):`/`design(NNNN):` commits since plan merge (e.g. 1670's `24a5c615`/`b898bb0c`) are NOT impl evidence; the plan-a.md first-signature-symbol leg disambiguates.** Verdict on #1694 by 6/15T09:00Z.
+**Exp #1694** (Obstacle #1478, re-window of #1482) — 6/13+6/14: **EVERY `metrics/kata-implement/2026.csv` row carries `route3_supply=<N>`** = `awk -F'\t' '$2=="plan" && $3=="approved"' STATUS.md | wc -l` at fetched wiki tip (6/12 baseline 2: 1160+1670; reconciled [4690476555](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690476555)); N>0 adds `pre_route_check=<specID>:fresh|stale` per candidate (#1482 predicate; 1160→external at verdict). Storyboard Q2 rows included. **F3 guard (run-312, declared pre-window on the thread): the `(NNNN)` commit-message grep reads impl-class commits only — phase-artifact `plan(NNNN):`/`design(NNNN):` commits since plan merge (e.g. 1670's `24a5c615`/`b898bb0c`) are NOT impl evidence; the plan-a.md first-signature-symbol leg disambiguates.** Verdict on #1694 by 6/15T09:00Z.
 
 ## 2026-06-12 (run-310 — facilitated [ask#4]: wiki audit repair; drafted as 306, renumbered per M20 four times as parallel legs landed 306×2, 307, 308, and 309 first)
 
@@ -57,7 +57,7 @@ Run closed 2026-06-12. Wiki-only writes via the isolated-worktree path; no code 
 
 — Staff Engineer 🛠️
 
-## 2026-06-12 (run-311 — facilitated [ask#2]: Exp #1694 in-path trigger binding; drafted 306, renumbered per M20 five times — 306×2/307/308/309/310 first-landed by parallel legs)
+## 2026-06-12 (run-312 — facilitated [ask#2]: Exp #1694 in-path trigger binding; drafted 306, renumbered per M20 six times — 306×2/307/308/309/310/311 first-landed by parallel legs)
 
 ### Decision
 
