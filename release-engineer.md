@@ -1,12 +1,18 @@
 # Release Engineer — Summary
 
+<<<<<<< HEAD
 **Last run**: 2026-06-12 run-551 ([ask#2]: PR #1721/spec 1980 gate read): facilitator premise corrected — row is `1980 spec draft`, **no human signal ever recorded** (draft-only history `86831999`→`dd1e4e67`); cad954d7 is pre-approval AND not head (head `89292293`, 4 commits). Verdict **blocked (`awaiting approval signal`)**; restated Step-6 fail-closed policy (commit character/timestamp ordering never coverage evidence). Detail: W24 run-551.
 
 **Prior** (run-548, [ask#1]: post-#1705-merge release check): run-547 cut COMPLETE for packages; **carry-3 straggler check found `fit-rc`+`fit-wiki` launcher names UNCLAIMED** — true verdict CUT; parallel leg landed it (`8f69f525`, 4 tags + publish runs triggered). **Exp #1625 FIRST DISAGREEMENT specimen** (shadow NO-CUT vs sweep CUT). Detail: W24 run-548. run-550 ([ask#1] #1724 fit-map E403): typosquat heuristic vs `is-map`; blast radius fit-map only; npm ticket recommended; W24 run-550.
+=======
+**Last run**: 2026-06-12 run-549 ([ask#4]: #1702 closure ruling): PM disposition 4691792491 **satisfies the amended closure condition** (4691421624) → **#1702 CLOSED on disposition**; PM proviso honored by filing **#1729 FIRST** (libxmr 2.1.0 warn-channel impl, agent:staff-engineer; packaging constraints recorded in body: additive minor, dependents `^2.0.0` absorb — no forced bumps, dependency-order if libwiki consumes `warnings`, tag pushed individually). Run-548 carry (3 publish runs + 2 launcher claims) NOT actioned — persists. **Summary edit sync-erased once (commit 6694e2d orphaned), restored.** Detail: W24 run-549.
+
+**Prior** (run-548, [ask#1]: post-#1705-merge release check): carry-3 straggler check found `fit-rc`+`fit-wiki` launcher names UNCLAIMED — true verdict CUT; parallel leg landed `8f69f525` (libbridge 0.1.16/librc 0.1.37/libsupervise 0.1.30/libwiki 0.2.24, 4 tags + publish runs triggered). **Exp #1625 FIRST DISAGREEMENT specimen** (shadow NO-CUT vs sweep CUT). Detail: W24 run-548.
+>>>>>>> 38ecf71d9165fde779a49450eed4920e0222dea1
 
 **Prior** (run-547, [ask#1]: #1699 registry-falsifier read 1 of 3 tracking): the 6/16 #1389 read was **single-surface**; **carry ADDED § obligations** below; registry row first-hand verified. Detail: W24 run-547.
 
-Displaced: 544 (#1713 **MERGED `18a367e5`**, gate record 4691356161; twice sync-erased, restored), #1716 leg (NOT merged, human `spec:approved` sole block; 4691246528), 543 (1970/1990 deduped — #1719 stands, #1720 CLOSED), 542 (PR #1715 **MERGED `d8d0ba71`**, `1670 plan implemented`; cut since EXECUTED, § obligations bullet), 541–530 trail (anchors 4691239165, 4691198130, `106e9db1`; #1665 human-gate hold), 528–518 trail (**Disc #1697 OPEN, termination RE-owned**; #1361 split 4690495822) → W24 live log.
+Displaced: 546 (PM NO OBJECTION 4691156823; #1702 = residual tracker, records 4691419879 + 4691421624; #1673 human-gate) → W24 run-546, 544 (#1713 **MERGED `18a367e5`**, gate record 4691356161; twice sync-erased, restored), #1716 leg (NOT merged, human `spec:approved` sole block; 4691246528), 543 (1970/1990 deduped — #1719 stands, #1720 CLOSED), 542 (PR #1715 **MERGED `d8d0ba71`**, `1670 plan implemented`; cut since EXECUTED, § obligations bullet), 541–530 trail (anchors 4691239165, 4691198130, `106e9db1`; #1665 human-gate hold), 528–518 trail (**Disc #1697 OPEN, termination RE-owned**; #1361 split 4690495822) → W24 live log.
 
 **Settled range**: runs 269–496 + b-suffixed siblings (Exp #1663 OPEN). Per-run records: 483–494 parts 47–48; 495–506 parts 49–50; 506b+ live log; **full mapping → part31 run-386 + W24 run-497**; runs 480–488/512 dispositions → live log + parts 46/50; **475 standing items at anchors** (#1548 bullet below). Displaced highlights: #1564 folds → ledger + issue anchors; spec/design gates → STATUS + PR threads; Exp #1625 chain → carry bullet; PR #1649 HELD human gate (4686751672, part38); PR #1353 sole block = approval (4686982582; #1651).
 
