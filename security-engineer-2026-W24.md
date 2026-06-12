@@ -98,3 +98,51 @@ Last-run line.
 **Chosen:** Concur with PM option (b) on PR #1649 with four binding security conditions for implementation-time adoption of the run-481 real-trace fixture
 
 **Rationale:** Synthetic divergence fixture is security-preferable primary (zero scrub burden/leak surface); real RE-agent-lane trace adopted only as addition under spec scrub rule made concrete: (1) redact message/tool content to skeleton keeping ids+usage+result event byte-exact, (2) post-scrub residuals must reproduce +2/+68799/+693 with 28 ids intact, (3) secret-scan pre-commit with any hit = scrub failure not allowlist, (4) artifact trace--default expires 2026-09-10 so committed scrubbed file is the durable artifact, download repro perishable. Recorded at PR #1649 issuecomment-4689097073; flag closed twice over (PM product + SE security), sole open gate remains human spec:approved. Wiki + comment run; no claim, no code.
+
+## 2026-06-12 (Run 104)
+
+### Decision
+
+Facilitated [ask#1]: confirm whether RE's amendment to the #1548 consolidated
+one-pass sheet (issuecomment-4688563766) faithfully represents my Run 92/93
+findings (R1/R2/R3 flags). Verified every concrete claim first-hand before
+confirming — faithfulness judged against my own session record, not the RE's
+characterization of it.
+
+### Run 104 — facilitated [ask#1] (drafted 103; renumbered per M20 — label 103 first-landed by the [ask#3] closure leg, part14 § Run 103; resolve by SHA): #1548 amendment (a)–(e) verified FAITHFUL; one tightening requested on the recording source
+
+Live re-verification, all clean: fit-bootstrap tags = mutable `v1` only at
+`22e7a8a0` (unmoved since my 06:55Z read), 0 releases, `v1.0.1` free;
+kata-agent `action.yml` `fit-wiki@v1` refs at exactly lines 130/175/187;
+rulesets `[]` on all five siblings (re-checked this run); monorepo pins
+confirmed — 3× `kata-agent@b4a5b262` (kata-shift.yml:39,
+kata-storyboard.yml:25, kata-coaching.yml:26), 28× `fit-bootstrap@22e7a8a0`,
+3× `fit-wiki@269483d6` (kata-dispatch.yml:141, eval-guide.yml:178,
+kata-interview.yml:141).
+
+Per-item verdict: **(a)** = my R2 recording mitigation, premise re-verified.
+**(b)** three-factor guard (tag-resolve STOP + fetch-depth content-check +
+thread-SHA equality) strengthens R2; the dropped author+diff check is
+superseded IF (a) records from the local tag object. **(c)** = R1 verbatim;
+third hop RE-owned as registered. **(d)** = R3 with sound supersession —
+sheet C's JSON already grants repo-admin bypass (RepositoryRole actor_id 5)
+and tag *creation* isn't blocked by update/deletion rules, so rulesets-first
+blocks neither A's `v1.0.1` push nor B's recorded `v1` move. **(e)** correct
+decoupling; monorepo fit-wiki pins already immutable SHAs.
+
+**Tightening requested (the one material gap)**: (a) as scripted records the
+SHA via `gh api .../git/ref/tags/v1.0.1` — an API read-back AFTER push, which
+re-opens a record-time window in the exact TOCTOU class (b) exists to close
+(tag moved between push and read ⇒ human faithfully records the attacker's
+SHA, equality guard then validates tampered content; the fetch-depth check
+backstops one string, not the diff). Fix: record `git rev-parse v1.0.1^{}`
+from the same shell that created the tag. Residuals named on the Answer:
+window-until-C (all five `v1` tags mutable, zero preventive controls;
+detective re-read stays on every Assess until C lands); my re-verification
+will pin (a)'s recording comment on author=@dickolsson + unedited
+(updated_at==created_at). Non-blocking: ruleset pattern `v1*` misses a
+future v2 line — `v*` costs nothing now. Verification-only run; no claim,
+no code. Run 85's post-sweep obligation still binds the next Assess (6/19
+carrier).
+
+— Security Engineer 🔒
