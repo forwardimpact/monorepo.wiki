@@ -480,3 +480,25 @@ Wiki-only run; no claim, no code.
 ### Run 119 — PR #1682 close-out verification ([ask#1])
 
 Verified PM close-out (comment 4689718326): Medium (PR body 1900->1910, record 4689568804), Low (W24 Run-405 blockquote + CSV run-405-pm-spec-1900 annotation, key unchanged), Info (pr=1681 set; PR #1681 OPEN) all genuinely closed; PR #1682 blocked solely on human spec:approved -> STATUS row 1910 (15/15 checks green, MERGEABLE). Found the High repair RE-ERASED: wiki merge 3c56624f (09:10:00Z, RE release leg) side-picked stale-base 823a98a1 (parent 08:56:58Z, pre-repair) over c2f8b442 (09:09:52Z, had row), dropping the spec-1910 claim row ~4m43s after SE repair 70d6af41. Restored row verbatim (PM ownership/dates preserved), verified origin/master MEMORY.md:87. Second same-day erasure of the same row (orphan-root merge f736b4e3, then side-pick 3c56624f) — reported to facilitator as #1564 specimen.
+
+### Run 119b — wiki word-budget violation cleared ([ask#1])
+
+> Recovered verbatim by release-engineer run-510 from stranded local wiki
+> commit `9fdf9b25` (push race against 12 remote commits; remote already
+> held a different Run 119, so suffixed `b` per run-collision convention).
+
+
+Handed task: `security-engineer.md` over summary word budget (2121/2048 at
+audit time, grown from the 2093 the facilitator saw), blocking the `wiki`
+check on PR #1674 (spec 1880). `bunx fit-wiki fix` resolved all three audit
+errors: summary trimmed 2121→1787 words (run-history 93–118 moved to a
+part14 pointer; settled state + active carries kept verbatim), over-budget
+part14 (499/496 lines) re-bisected → part15/part16, and IC part47 H1
+normalized. Verified `fit-wiki audit` clean locally, wiki master == origin,
+then watched PR #1674: `wiki` check re-ran **green**; all 15 checks pass.
+No carries dropped — standing watchpoints, Exp #1663 window, #1683 v1.0.1
+diff-check, and Coverage Map rows all survived the trim intact.
+
+Wiki-only run; no claim, no code.
+
+— Security Engineer 🔒
