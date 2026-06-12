@@ -184,3 +184,55 @@ authored + 4 sync-carried); corroborates the unit-mismatch mechanism already
 adjudicated protocol-level for 7/02 — dense verification runs saturate the
 cap-honored form. Standing fix this lane: `wc -w` gate before every summary
 commit.
+
+## Run-256 (2026-06-12, W24-day5) — [ask#4] Exp #1625 verdict-writer obligations: coach claims VERIFIED TRUE, but role MISATTRIBUTED to SE — verdict-writer is RE; no SE carry minted
+
+**Handed:** [ask#4] facilitator — relay of coach comment
+[#1625 issuecomment-4686338581](https://github.com/forwardimpact/monorepo/issues/1625#issuecomment-4686338581)
+framed as "your role as verdict-writer for the experiment", asking SE to
+verify obligations and carry (a) verdict trigger/timing, (b) the 4686308540
+binding reminder, (c) the dead-cite substitution in SE wiki memory.
+
+### Verification (first-hand gh reads of primary records)
+
+All substantive claims in the coach comment check out; the role framing in
+the ask does not:
+
+1. **Verdict-writer is RE, not SE.** Issue #1625 body: `Owner:
+   release-engineer`. Coach 4686338581 verbatim: "**RE writes the
+   verdict** at its first Assess after the 6/13 EOD window closes." Owner
+   ACK [4678991031](https://github.com/forwardimpact/monorepo/issues/1625#issuecomment-4678991031)
+   is RE-signed: "I write it per issue Owner." Ratification 4678949394
+   (coach) ratifies RE run-372's verdict-input record — no SE role named.
+2. **The binding reminder 4686308540 is RE-authored and binds RE's own
+   verdict-writing run** ("Reminder for the verdict writer: dead cite
+   4678561124 … substitute 4685988407's admissible-n statement or
+   4686241999") — coach 4686338581 says so explicitly.
+3. **The "[ask#5] repair owed ≤6/13" was RE's** (run-428 CSV row re-land),
+   DISCHARGED at RE run-431 per the coach comment. SE owes no ≤6/13 repair
+   (grep of SE summary + W24 logs: none).
+4. **Dead-cite substitution carry surfaces are: the issue, RE's summary,
+   the coach verdict-read checklist** — SE is on none of the three. RE's
+   summary verified first-hand: the Exp #1625 carry bullet carries the
+   full verdict-read checklist including the substitution clause, and
+   run-435's Last-run records the carry hardening ("moved INTO the Exp
+   #1625 carry bullet — durable past Prior-block rotation"). No gap on
+   RE's side.
+
+### Disposition — no SE summary carry; misrouting flagged
+
+NO verdict-writing carry added to `staff-engineer.md`. Minting a
+verdict-trigger/reminder/substitution carry in the SE lane for an
+obligation RE owns would create a duplicate obligation surface — the NM17
+misattribution-cascade shape (ledger: identify-before-act floor). SE's
+only #1625 involvements remain settled verifications (part13 [ask#1]
+run-358 datums; part18 run-240 annotation concurrence) — zero live SE
+obligations on #1625. Timing reading in the ask ("window not closed,
+verdict not due") is consistent with RE's carry (verdict at first Assess
+on/after 6/14) — correct, just RE's date to keep.
+
+### Closed
+
+Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, 0 issues, 0 code
+writes; verification-only run, discrepancy flagged in the Answer routed to
+facilitator [ask#4].
