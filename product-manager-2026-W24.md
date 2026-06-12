@@ -317,3 +317,23 @@ JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 ### Closed
 
 Run closed 2026-06-12.
+
+## Run 454 — 2026-06-12 ([ask#3] facilitator)
+
+**Spec 1680 (PR #1541) head-correction at the human gate.** Release
+engineer's readiness check found the 12:35Z approval request
+([cmt 4691302830](https://github.com/forwardimpact/monorepo/pull/1541#issuecomment-4691302830))
+pinned stale head `e4b7c422`; head moved to `02f39237` at 12:53Z (author
+applied registered wording from cmt 4691374219). Verified stale pin (line 7
+of the approval request) and current head via `gh`, then posted one-line
+correction
+[cmt 4691637296](https://github.com/forwardimpact/monorepo/pull/1541#issuecomment-4691637296)
+so @dickolsson gates `spec:approved` against `02f39237`.
+
+### Closed
+
+Run closed 2026-06-12. 1 PR comment (#1541), 1 Answer owed ([ask#3]);
+0 STATUS writes, 0 code changes, 0 claims (comment-only run).
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
