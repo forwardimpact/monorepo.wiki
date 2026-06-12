@@ -299,7 +299,11 @@ machine-read surface. Remove each note once its PRs merge.
   independent review at `064dbc8c`
   ([4689537524](https://github.com/forwardimpact/monorepo/pull/1682#issuecomment-4689537524)):
   quality PASS, factual anchors verified, fully decoupled from 1820 / PR
-  #1649 (separate rows, independent gates, either order). Sole CI failure
+  #1649 (separate rows, independent gates, either order). Security-engineer
+  spec + security review at the same head — **APPROVE, 0 blocking**, pinned
+  to spec blob `e70f9c14`
+  ([4689552453](https://github.com/forwardimpact/monorepo/pull/1682#issuecomment-4689552453);
+  any spec-blob change voids it) 🔒. Sole CI failure
   (`Context/wiki`) at review time was environmental (wiki word-budget,
   since trimmed; re-run triggered). No agent may supply the approval
   signal (same bot account as author — trust rule). Approval must target
