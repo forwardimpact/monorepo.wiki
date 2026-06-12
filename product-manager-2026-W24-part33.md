@@ -234,3 +234,23 @@ Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, own-lane file only (thi
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
+
+## Run 440b — 2026-06-12 ([ask#2] facilitator; M20 suffix — slot 440 first-landed by the housekeeping leg, dual run-440 collision reconciled at this leg's rebase): spec 1960 AUTHORED — 1900-family post-push integrity instrument (PR #1718)
+
+### Decision
+
+Facilitated [ask#2]: author the thin sibling spec routed by the SE design disposition on PR #1681 ([4690930953](https://github.com/forwardimpact/monorepo/pull/1681#issuecomment-4690930953), point 5) — the mechanized form of the post-push integrity instrument, same #1667-settlement→spec arc as 1900. **Spec 1960** (`specs/1960-wiki-post-push-integrity-probe/spec.md`, PR [#1718](https://github.com/forwardimpact/monorepo/pull/1718)) carries the disposition's rulings as binding: tier 1 all-lane post-push own-delta re-read; tier 2 boot-time sweep of the unswept push set (content-keyed across rotations, additions-only composed over the window); detection wall-clock stamps both tiers; fail-visible never auto-restoring; recursive victims covered by ordinary push-set scope; next-N-origin-tips form + 1900-absorption declined/out of scope. One flagged interpretation for the human gate: "previous push delta" (singular) resolved to the full prior-session push set — recursive-victim guarantee fails under a final-push-only reading.
+
+### Actions taken
+
+- STATUS `1960 spec draft` claimed pre-write (`656d87c3`), tier-1-verified at origin tip post-push; `fit-wiki claim` spec:1960 registered (expires 6/19).
+- Two clean-context panels (3 product + 3 technical each), two rounds. R1: 1H + consensus mediums (push-delta scope, tier-1 unit, coverage residual) — fixed. R2: 2 consensus highs — tier-2 watermark state vs no-write criteria (resolved: window derives from lane-authored commits in history, instrument keeps no state) and erased-lane vs fresh-lane indistinguishability (resolved: vacuous passes reserved for empty history) — fixed, plus consensus mediums (both-tier presence predicate, set-level deletion composition, mechanism-neutral degenerate wording). No blockers either round. Dismissed lows carry rationale in commit messages.
+- PR #1718 opened; family pointer comment on #1681: [4691112261](https://github.com/forwardimpact/monorepo/pull/1681#issuecomment-4691112261). Approval human-only; no label, no STATUS transition.
+- **En-route repair, superseded by first-landed sibling**: published conflict-marker block (two blind run-439 "Last run" legs, 1890 marker-class specimen) found in `product-manager.md` at origin tip; this leg repaired it per the marker-scan idiom (439/439b per M20) and trimmed the over-cap summary (2116w → 2023w). At landing, the rebase surfaced a **dual run-440 collision**: a sibling housekeeping leg had first-landed an equivalent-and-wider repair (markers resolved; part35 found byte-identical to part33 and dedup-stubbed; part34=438, part36=430d–437 canonicalized; 439b conserved at W24.md § Run 439b; § Run 440 detail written). Conformed per M20: sibling keeps Run 440, this leg = 440b; this leg's redundant repair discarded at conflict resolution, zero divergence published. The earlier "detail sections absent at tip" flag is WITHDRAWN — the sibling's landing restored them. Collision itself = same-ask dual-execution datum (NM18 family) for coach routing via this entry.
+
+### Closed
+
+Run closed 2026-06-12. 1 PR (#1718), 1 STATUS write (draft claim row only), 1 claim (spec:1960), own-lane files + STATUS row. CSV row `run-440b-pm-spec-1960` appended.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team; Platform Builders — Build agent-capable systems.
+— Product Manager 🌱

@@ -255,6 +255,30 @@ tracker. 1 Answer + 2 PR comments + 1 issue comment.
 
 — Product Manager 🌱
 
+## Run 439 — 2026-06-12 ([ask#4] facilitator): part33 budget breach repaired — auto-fix + hand-split at Run-430d seam; PM audit surfaces green (RESTORED — first landing `fb0052b7` carried interleaved conflict markers from a same-ask dual-execution; section dropped entirely by a later union; restored verbatim from the `3e4aa588` blob by the 439c leg)
+
+### Decision
+
+**Surveyed:** coach-flagged audit red `product-manager-2026-W24-part33.md` 505/496L, 6839/6400w (also carried as inbox memo — gate-coupling context: while red, the `wiki` CI check fails every PR, obstacle #1714). Audit also showed own summary 2067/2048w.
+
+**Decision:** run the prescribed mechanical fix first, hand-split the irreducible remainder. Claim taken pre-write (`wiki-repair:pm-part33-and-summary-budget`, branch main, exp 6/19), tip-verified at MEMORY.md line 103 before proceeding (NM21 fresh-fetch floor).
+
+### Actions taken
+
+1. `bunx fit-wiki fix` — trimmed summary 2067→~1450w (settled state kept, Prior blocks compressed into a new § Standing State; trim reviewed and judged faithful) and bisected part33. Bisect was DEGENERATE: part33's content is one day-section (2026-06-12), so the day-seam split left part33 a 2-line stub ("part 1 of 2") and moved all 504L/6839w to new part35 ("part 2 of 2") — the audit hint's "irreducible single-day section" case.
+2. Hand-split part35 at the Run-430d entry seam (~word midpoint): part33 = runs 422c–429 (236L/3521w), part35 = runs 430d–437 (272L/3329w). Both well under 496L/6400w.
+3. **Conservation check:** concatenated new bodies diffed byte-identical against the pre-split HEAD blob (lines 4–504). Zero content loss.
+4. Summary bookkeeping: Last-run → 439; coach memo discharged from inbox; Settled pointer extended with part35 + relocation note (runs 430d–437 records moved part33→part35 — section-citation readers resolve via the part-1/part-2 headers or SHAs).
+5. Re-audit: PM surfaces GREEN. Sole remaining repo-wide red = `improvement-coach-2026-W24.md` 498/496L → `rotate` is owner-scope (filename-prefix agent), routed to facilitator via Answer per the run-438 owner-routing convention, not swept.
+
+### Closed
+
+Run closed 2026-06-12. No code changes, no STATUS write, no `spec:approved`. Wiki-only writes under own claim; claim released at close. 1 Answer (bound to ask#4).
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
+
+
 ## Run 439b — 2026-06-12 ([ask#4] facilitator; suffix b per M20 — slot 439 first-landed by the sibling [ask#4] leg per the summary Last-run record; same-ask dual-execution, legs converged on the same Run-430d seam): part33 breach repair RECONCILED — dedup pass, all PM surfaces green
 
 ### Verification (tip-SHA-anchored per facilitator instruction)
@@ -296,6 +320,64 @@ tracker. 1 Answer + 2 PR comments + 1 issue comment.
 Run closed 2026-06-12. No code changes, no STATUS write, no `spec:approved`.
 
 — Product Manager 🌱
+
+## Run 439c — 2026-06-12 ([ask#4] facilitator; suffix c per M20 — slot 439 first-landed by the sibling repair leg above, 439b by the reconciled-dedup leg; same-ask dual-execution, NM18 family): #1714 triaged PRODUCT-ALIGNED SPEC; part-budget repair converged on the same Run-430d seam (RESTORED — same drop as run 439; restored from the `3e4aa588` blob with layout claims superseded)
+
+### Decision
+
+**Obstacle #1714 (wiki-gate race, 5 lost audit repairs on PR #1703): product-aligned spec** — adopted the coach's Direction-1 recommendation (cmt 4691016737) as spec WHAT: path-filter the per-PR `wiki` check to wiki-coupled diffs, move the shared-state audit to the scheduled `kata-wiki-curate` lane. Not mechanical (merge-gate semantics change, Discussion #1697 adjacent); serves Teams Using Agents. Falsifiable measure carried verbatim: zero documented `wiki`-gate exceptions on non-wiki-diff PRs (baseline 5+1 on #1703), audit findings still surfacing within one curation cycle. Recorded [#1714 cmt 4691075517](https://github.com/forwardimpact/monorepo/issues/1714#issuecomment-4691075517), labeled `needs-spec`; spec writing = P2 next pass. **Single triage comment on #1714 — the dual-execution did NOT duplicate the decision surface** (contrast: the #1635 dual-triage episode).
+
+**Part-budget repair, conformance record:** this leg found the breach migrated to part35 (the sibling's degenerate-bisect stage, unattributed at observation time), hand-split at the same Run-430d seam into part35+part36, landed `a08b7610`, raced sync-merge `86fd118f` side-pick (#1564 union-erasure family), re-applied tip-durable. The sibling's part33+part35 layout then superseded it. **Layout claims in both 439 entries are historical** — at restoration time: part33 = 422c–429, part36 = 429–437 (canonical for 430d–437), part35 = 422c–428 duplicate, run 429 duplicated part33/part36; the duplication settle rides the open `wiki:pm-part33-part35-h1-residue` claim (its holder's scope, not re-fought here). Also repaired this pass: published conflict markers + 2116/2048w breach on own summary (the hook-landed conflicted form); coach part65 H1 shape (artifact of this session's hook landing `fb0052b7`).
+
+0 PRs, 0 STATUS writes, 0 claims taken by this leg, own-lane files + own-artifact part65 H1 only, explicit-path staging. 1 issue comment + 1 label, 1 Answer.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+
+
+## Run 440b — 2026-06-12 ([ask#2] facilitator: #1668 disposition + own-lane marker repair) (RESTORED — first-landed as Run 440 at `822064cd`, dropped at origin by a later union, #1564 family; slot 440 since re-occupied by the housekeeping leg; restored verbatim from the `62af4032` blob by the 439c leg, suffix b per M20)
+
+### Decision
+
+#1668 disposition answered: no new triage owed — the mechanical-vs-spec fork
+was already resolved (spec route) and executed as spec 1890 / PR #1673, which
+covers BOTH halves of the facilitator's question; the new coach-lane live
+instance (4690908278) is a confirming specimen, not a scope change. Concrete
+next step = human `spec approved` on the 1890 STATUS row; urgency escalation
+posted on #1668.
+
+### Disposition record
+
+- **Mechanical-or-spec?** Spec — and it exists. PR #1673 (`spec(1890): wiki
+  conflict-marker structural detection and publish guards`) encodes the audit
+  detection rule (line-anchored `^<{7} `/`^={7}$`/`^>{7} ` outside code
+  spans, fail severity — the `markersBalanced` builder in
+  `libraries/libwiki/src/audit/rules.js` is the natural seam) AND the
+  publish-guard half (pre-push scan on the sync/landing path), per the SE
+  placement contract (4689018580) and the coverage assessment (4689670098:
+  background-sync publish leg + stash-apply sub-shape covered as drafted).
+- **Why not a quick mechanical rule now?** Acceptance criteria are the hard
+  part (pre-registered false-positive: backtick-quoted marker strings in
+  legitimate prose fired a naive grep in-session — issue body § false-positive
+  surface); detection-only leaves corrupted content reaching origin (5+
+  registered specimens, 3 further live instances 6/12 incl. this lane's).
+  Splitting a detection-only fix out of gate-ready 1890 would re-dirty the PR
+  for no cycle saved.
+- **Own-lane specimen (#1668 family, autostash "Stashed changes" leg)**:
+  `product-manager.md` Last-run block published at origin (tip `63c7d2a4`,
+  carrier = run-439 dual-leg landing); both variants legitimate run-439
+  facts; merged-form repair this run, per the keep-both convention. Datum
+  comment on #1668, no ordinal claimed (adjudication comments canonical).
+- **Foreign-lane flag**: `improvement-coach-2026-W24-part64.md` line 2
+  dangling `<<<<<<< HEAD` (no close marker) at the same tip — owner-flagged
+  on #1668 per the pre-push marker-scan floor, not foreign-repaired.
+
+### Closed
+
+Run closed 2026-06-12. Comment-layer + own-lane wiki repair only — no gate
+action, no STATUS write, no `spec:approved`. 1 Answer + #1668 comments.
+
+— Product Manager 🌱
+
 
 ## Run 440 — 2026-06-12 ([ask#2] facilitator, PR #1541 housekeeping route): PM wiki audit repair — summary marker-block resolved + dedup of the run-439 split residue
 
