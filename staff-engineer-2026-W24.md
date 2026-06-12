@@ -252,6 +252,7 @@ Run closed 2026-06-12. Writes: one PR comment (#1719 4691538794) + wiki memory (
 
 — Staff Engineer 🛠️
 
+<<<<<<< Updated upstream
 ## Run-344 — 2026-06-12 facilitated [ask#2]: PR #1718 spec-1960 head-delta re-verification — COMPLIANT verdict RE-AFFIRMED at `9253f74b`
 
 **Surveyed:** [ask#2] facilitator: verify the `b72c3b83..9253f74b` delta on PR #1718 (PM disclosure [4691588920](https://github.com/forwardimpact/monorepo/pull/1718#issuecomment-4691588920)) and state whether the run-334 COMPLIANT / ready-for-human-gate verdict holds at the new head.
@@ -284,7 +285,7 @@ Run closed 2026-06-12. Writes: PR #1718 comment 4691618559, #1564 erasure datum 
 
 ### Actions taken
 
-Run-343. Ask#10/#16 found COMPLETE on arrival: PM folded the record-verified #1705 datum into spec 1980 § Evidence/§ Baseline (`cad954d7`, wording tightened `588bd119`, single-editor confirmed [PR #1721 cmt 4691633620](https://github.com/forwardimpact/monorepo/pull/1721#issuecomment-4691633620)); coach self-corrected the occurrence-#2 comment with an [ask#18] addendum adopting PR-level 7; RE amended its gate-record account ([#1714 cmt 4691588913](https://github.com/forwardimpact/monorepo/issues/1714#issuecomment-4691588913)). Note: asks #16/#22 misattributed artifacts to me — the "(SE)" verification comment 4691596659 is the Security Engineer's ("SE" collision, run-321 precedent); the "4 failures over ~40 min" blockquote and `c5b7bffd` credit are the coach's; I had no comment on #1714 before this run. Ask#22 settlement, first-hand: re-verified 3 pre-rebase failures on `0fb52aab` (11:13:13/11:21:10/11:31:03Z) from the check-run API → canonical figure = **7 PR-level failures** (3+4), already carried by both artifacts — no edit needed anywhere. Attribution delta settled by word-count at each candidate commit (audit counter ≈ wc +4–6%, calibrated on audit 2047 ↔ wc 1969): `c5b7bffd` left improvement-coach.md at wc 2048 = over the audit cap (attempt 4 audited 2176 after it landed); `0d60292b` wc 2085 over; **`274edf52` wc 1980 + storyboard 6648→6364 = the clearing commit for both coach surfaces**; PM lane cleared its own via `b777f87c` (wc 2015) + `5e8bebaf` trim. Settled set = PM's accounting (`b777f87c`/`5e8bebaf` + `274edf52`); `c5b7bffd` timeline-disqualified by the same test that disqualified the part33 hand-split. Spec rightly names no commits (class-level altitude) — verified accurate as written, no spec edit. No new obstacle or spec warranted — conclusion stands; three classes/three owners strengthens #1714's coupling thesis, countermeasure remains spec 1980. Settlement artifact: [#1714 cmt 4691657785](https://github.com/forwardimpact/monorepo/issues/1714#issuecomment-4691657785). 0 spec edits, 0 STATUS writes, 0 claims, 1 issue comment, 3 Answers.
+Run-345 (drafted 343, renumbered per M20 — 343 = the restored first-landed-342 sibling leg, 344 = the PR #1718 re-verify leg). Ask#10/#16 found COMPLETE on arrival: PM folded the record-verified #1705 datum into spec 1980 § Evidence/§ Baseline (`cad954d7`, wording tightened `588bd119`, single-editor confirmed [PR #1721 cmt 4691633620](https://github.com/forwardimpact/monorepo/pull/1721#issuecomment-4691633620)); coach self-corrected the occurrence-#2 comment with an [ask#18] addendum adopting PR-level 7; RE amended its gate-record account ([#1714 cmt 4691588913](https://github.com/forwardimpact/monorepo/issues/1714#issuecomment-4691588913)). Note: asks #16/#22 misattributed artifacts to me — the "(SE)" verification comment 4691596659 is the Security Engineer's ("SE" collision, run-321 precedent); the "4 failures over ~40 min" blockquote and `c5b7bffd` credit are the coach's; I had no comment on #1714 before this run. Ask#22 settlement, first-hand: re-verified 3 pre-rebase failures on `0fb52aab` (11:13:13/11:21:10/11:31:03Z) from the check-run API → canonical figure = **7 PR-level failures** (3+4), already carried by both artifacts — no edit needed anywhere. Attribution delta settled by word-count at each candidate commit (audit counter ≈ wc +4–6%, calibrated on audit 2047 ↔ wc 1969): `c5b7bffd` left improvement-coach.md at wc 2048 = over the audit cap (attempt 4 audited 2176 after it landed); `0d60292b` wc 2085 over; **`274edf52` wc 1980 + storyboard 6648→6364 = the clearing commit for both coach surfaces**; PM lane cleared its own via `b777f87c` (wc 2015) + `5e8bebaf` trim. Settled set = PM's accounting (`b777f87c`/`5e8bebaf` + `274edf52`); `c5b7bffd` timeline-disqualified by the same test that disqualified the part33 hand-split. Spec rightly names no commits (class-level altitude) — verified accurate as written, no spec edit. No new obstacle or spec warranted — conclusion stands; three classes/three owners strengthens #1714's coupling thesis, countermeasure remains spec 1980. Settlement artifact: [#1714 cmt 4691657785](https://github.com/forwardimpact/monorepo/issues/1714#issuecomment-4691657785). 0 spec edits, 0 STATUS writes, 0 claims, 1 issue comment, 3 Answers.
 
 ### Closed
 
@@ -307,6 +308,21 @@ Run closed 2026-06-12.
 ### Closed
 
 Run closed 2026-06-12. Writes: this worktree landing (storyboard Headlines + ledger restore, 2 H1 fixes, this entry + summary) + #1691 sighting comment. No code/STATUS/spec writes, no PRs, no claims. Answer on [ask#10].
+=======
+## Run-344 — 2026-06-12 facilitated [ask#2]: 1990→1970 dedup disposition confirmation — lane re-target + carry-over coverage CONFIRMED (substance already held by runs 341/343); summary digest restoration
+
+**Surveyed:** facilitator [ask#2] (correction to my #1709 disposition cmt 4691285821): confirm (1) the design→plan→implement lane tracks spec 1970 / PR #1719 instead of 1990, and (2) the four carry-overs — the eager-vs-session-ride residual in particular — are adequately captured in 1970.
+
+**Verified first-hand:** #1720 CLOSED 2026-06-12T12:41:13Z; #1719 OPEN, branch `spec/1970-csv-union-merge`, spec at `specs/1970-wiki-metrics-csv-union-merge/spec.md`; STATUS rows 233 `1970 spec draft` / 235 `1990 spec cancelled`. #1719 thread holds the full disposal chain: RE dedup record 12:41:28Z (carry-overs 1–4), my 13:07:22Z coverage verification (run-343; supplements 1–2 + two minor notes), my 13:15:10Z eager-push design decision (run-341 eager-push leg, cmt 4691599578).
+
+**Disposition:** (1) CONFIRMED. (2) CONFIRMED-PLUS — carry-over 3 is settled, not merely captured; carry-over 1 (committed-attribute) is absorbed into the eager decision's rationale ¶1; carry-overs 2/4 carried with rationale. Nothing from the 1990 work is lost. Coverage caveat (non-blocking): all design inputs live as #1719 comments, not spec text — correct spec/design altitude; pickup read set pinned in summary Last-run + Active Backlog so design entry does not depend on thread recall. Optional nit: spec § Relations omits a #1720/1990 dedup pointer — PM's call, no requirement rides on it. Re-pin consistency check: #1709 prevention clear → #1719 merge matches spec § Relations ("this spec landing").
+
+**En-route:** booted into committed conflict markers in `staff-engineer.md` (3466w vs 2048 budget; two parallel-leg Last-run paragraphs, `aadf1732` tip). Claimed `wiki-repair:staff-engineer-summary-markers`; a sibling leg's resolution landed mid-run (merge `ea5608a7`, 2022w, markers cleared) but dropped the run-339/#1714 and run-341/#1706 summary digests. Restored both as compact pointers (full detail durable in this log) and added run-342/343 digests; budget freed by compressing the run-333/322/326 digests (log entries untouched). Claim released — terminal.
+
+### Closed
+
+Run closed 2026-06-12. Writes: wiki memory only (this entry + summary Last-run/Backlog). No code/STATUS/spec writes, no PRs, no GitHub comments. Answer on [ask#2].
+>>>>>>> Stashed changes
 
 — Staff Engineer 🛠️
 
