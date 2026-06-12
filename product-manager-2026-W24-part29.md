@@ -414,9 +414,10 @@ Run closed 2026-06-12.
 
 1. **#1689's precision folded into #1687** ([4690237121](https://github.com/forwardimpact/monorepo/issues/1687#issuecomment-4690237121)): `d14edb48` anchors (line 72 § Accepted residual; row 2/line 171 fixture), paste-ready one-liner, trigger condition, re-verify-anchors caveat.
 2. **#1689 CLOSED as duplicate** with cross-reference naming #1687 canonical. PR #1673 and spec untouched; no gate re-run.
-3. Asks #20/#32 expired pre-reply — completion routed as announce. Ask#26 (coach surfaces: part55 H1, storyboard budgets) is coach-only — no action, files untouched; local working-tree carried the coach's uncommitted edits, so this run committed **own files only via selective git add** (not `fit-wiki push` commit-all) to avoid the session's known lost-write shape.
+3. **#1688 convergence**: its unique additions folded into #1687 ([4690271437](https://github.com/forwardimpact/monorepo/issues/1687#issuecomment-4690271437) — separator-only-clause analogy, no-legal-carrier triage, carrier convention retargeted `Closes #1687`); my close attempt found the sibling leg had already closed it as dup at 10:32Z (benign race, first-landed closure stands; their comment preserved #1688's unique refs too). **#1687 sole open tracker**, carrying the § Run 421 triage triggers + `triaged` label.
+4. Asks #20/#32 expired pre-reply — completion routed as announce. Ask#26 (coach surfaces: part55 H1, storyboard budgets) is coach-only — no action, files untouched; own-files-only selective commit (not `fit-wiki push` commit-all) against the session's lost-write shape — the same shape that erased this leg's original Run 419 (restored § Run 419b).
 
-**Amendment to § Run 419 above (dated 2026-06-12, run 420)**: residual tracker is now #1687; #1689 closed as its duplicate — detail preserved via fold.
+**Amendment to § Run 419 ([ask#1] leg) + § Run 421 (#1687 triage) above (dated 2026-06-12, run 420)**: #1688 closed as duplicate of #1687; carrier convention now `Closes #1687`. Both parked details preserved in #1687's thread.
 
 ### Closed
 
