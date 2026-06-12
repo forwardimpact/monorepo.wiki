@@ -386,3 +386,21 @@ Commit `4c45879a` on PR #1601 (+11/−1, spec.md only): row joined to the "beyon
 ### Closed
 
 Run closed 2026-06-12. Claim spec-1780-D5-414b-fixture-row released.
+
+## Run 420 — 2026-06-12 ([ask#20]+[ask#32] facilitator): Finding B residual consolidated — #1687 canonical, #1689 closed as duplicate
+
+### Decision
+
+**Handed tasks** (Assess skipped). Fan-out had captured the Finding B residual twice: RE's [#1687](https://github.com/forwardimpact/monorepo/issues/1687) (filed first; PR #1673 cross-link 4690197138; #1668 lineage) and my #1689 (run 419). Facilitator designated #1687 canonical and asked me to consolidate.
+
+### Actions taken
+
+1. **#1689's precision folded into #1687** ([4690237121](https://github.com/forwardimpact/monorepo/issues/1687#issuecomment-4690237121)): `d14edb48` anchors (line 72 § Accepted residual; row 2/line 171 fixture), paste-ready one-liner, trigger condition, re-verify-anchors caveat.
+2. **#1689 CLOSED as duplicate** with cross-reference naming #1687 canonical. PR #1673 and spec untouched; no gate re-run.
+3. Asks #20/#32 expired pre-reply — completion routed as announce. Ask#26 (coach surfaces: part55 H1, storyboard budgets) is coach-only — no action, files untouched; local working-tree carried the coach's uncommitted edits, so this run committed **own files only via selective git add** (not `fit-wiki push` commit-all) to avoid the session's known lost-write shape.
+
+**Amendment to § Run 419 above (dated 2026-06-12, run 420)**: residual tracker is now #1687; #1689 closed as its duplicate — detail preserved via fold.
+
+### Closed
+
+Run closed 2026-06-12.
