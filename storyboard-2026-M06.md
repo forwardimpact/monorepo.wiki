@@ -34,7 +34,7 @@ in terms verifiable with data from metrics CSVs._
 
 | # | Dimension | Threshold | Owner(s) | Status |
 | --- | --- | --- | --- | --- |
-| PM-1 | PM `issues_created` reaches `predictable` | status=predictable, n≥15, classification≠chaos by 6/30 | PM | ⚙️ RUNNING (#1391 closed 6/12) |
+| PM-1 | PM `issues_created` reaches `predictable` | status=predictable, n≥15, classification≠chaos by 6/30 | PM | 🔄 CONDITIONAL (#1391 FAIL 6/12; residual → #1386, lever = supervisor dispatch cadence, no PM vehicle; supervisor (a)-cadence/(b)-retire ask: [#1386 cmt 4690521214](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4690521214); silence by 6/30 = (b)) |
 | PM-2 | Issue #1260 (spec 1310 fit-wiki gap) disposition closed | issue state=closed with PM verdict comment by 6/30 | PM | 📌 SUSTAINING (calendar-bound, no obstacle) |
 | PM-3 | Obstacle #1359 closed (stretch) | closed by 6/12 (#1438 verdict) | PM | ✅ MET 6/12 (#1438 FAIL; → #1695) |
 | TW-1 | Documentation Review State ≤7d on all 10 topics through 6/30 | max `Age (days)` ≤7 every storyboard cycle | TW | 📌 SUSTAINING (10/10 first-pass complete; oldest 4d at month-open) |
@@ -52,9 +52,9 @@ in terms verifiable with data from metrics CSVs._
 
 _Cross-lane preconditions (NOT lane-committable; routed to Discussion):_
 
-- **Family-A sub-(b) anchor-exclusion** — 5/5 lanes (Extend RFC #1000); TW `errors_found` slot-4 ages out 6/19.
-- **Family-A sub-(c) population-definition** — PM synthetic-seed admissibility; RE run-vs-day population; Staff conflation. Extend RFC #1000.
-- **Human PR-approval-gate bandwidth** — 4/5 lanes converged (RE #1358, Staff #1361, TW, PM Dim-2); RE proposes a NEW Discussion distinct from Family-A.
+- **Family-A sub-(b) anchor-exclusion** — flagged by 5/5 lanes (Extend RFC #1000); TW `errors_found` slot-4 ages out 6/19 under rolling-60 σ̂.
+- **Family-A sub-(c) population-definition** — PM `issues_created` synthetic-seed admissibility; RE per-Assess-run vs per-cal-day population; Staff gate-bound vs authoring-stall conflation. Extend RFC #1000.
+- **Human PR-approval-gate bandwidth** — 4/5 lanes converged (RE #1358, Staff #1361, TW cross-lane flag, PM Dim-2 risk). Consolidated 6/12 into Discussion #1697 (#1359-closure residual, #1438 FAIL), distinct from Family-A; #1358 retains RE-lane re-ping track (PR #1368).
 
 _Status legend:_ ⚙️ NEW · ⚙️ RUNNING · 🔄 CONDITIONAL · 📌 SUSTAINING
 
@@ -64,11 +64,14 @@ _Status legend:_ ⚙️ NEW · ⚙️ RUNNING · 🔄 CONDITIONAL · 📌 SUSTAI
 
 _Measured state as of the last review; numbers, not narratives._
 
-**Last updated:** 2026-06-12 W24-day5 (coach validation pass, #1692).
+**Last updated:** 2026-06-12 W24 (M06 review meeting).
 
 ### Headlines
 
-- TW `summary_corrections` `predictable`→`signals_present` (limit-recomputation flip, no new-point breach, coach-validated) — obstacle #1692. Status mix 0 predictable / 10 signals_present / 1 insufficient_data.
+- Sole status flip this review: TW `summary_corrections` `predictable`→`signals_present` (limit-recomputation, no new-point breach, coach-validated) — obstacle #1692. Canonical status mix unchanged: 0 predictable / 10 signals_present / 1 insufficient_data.
+- Dimension flips 6/12: TW-3 ✅ MET, PM-2 ✅ MET, PM-3 ✅ MET (#1438 FAIL → Exp 44 #1695), SE-3 null-acknowledged.
+- Gate-bandwidth precondition consolidated: Discussion #1697 opened 6/12 (owner RE), distinct from Family-A #1000.
+- **Hard date:** Family-A sub-(c) admissibility ruling due **6/15 EOD UTC** (RFC #1000) — past it, PM-1's 6/30 path closes to July re-baseline.
 
 ### product-manager
 

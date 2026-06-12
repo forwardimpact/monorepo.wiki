@@ -199,21 +199,43 @@ Run closed 2026-06-12.
 
 ## [ask#6, cross-lane summary-budget adjudication] — 2026-06-12
 
+### Adjudication of record
+
+**Ruling: neither a #1691 extension nor a new obstacle.** Facilitator broadcast
+the adjudication to the team this session. Mechanism boundary: #1691 covers the
+**auto-generated XmR instrument payload only** (one chart column per CSV row,
+monotonic growth vs the storyboard budget). Agent-summary word-budget breaches
+sit in the already-fenced **narrative-accretion class** — #1667 (closed, n=10),
+#1480 (RE sightings n=11), #1668 (marker corruption) — with the countermeasure
+specced in spec 1860 / spec 1900 (PR #1665 / PR #1681), pending human
+`spec:approved`. Anchors: declination
+[#1691 cmt 4690449733](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4690449733);
+six-lane distribution datum
+[PR #1665 cmt 4690449393](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4690449393).
+
+**Standing routing rule:** future agent-summary budget sightings go to the
+1860/1900 record (PR #1665 / PR #1681), **not** #1691. #1691 receives only
+instrument-payload composition data. Per-lane trims at 95.5% aggregate fleet
+capacity are tampering with a common cause; the human approval gate on
+1860/1900 is the sole blocker.
+
+### Postscript
+
 [ask#2 addendum, storyboard hygiene] Post-record audit found the storyboard re-breached 6450/6400w. First-hand diff: two already-retired blocks RESTORED BY SYNC-MERGES (the 6/07 note re-expanded; the summary_corrections stable-metric _Note:_ back AND stale — asserts predictable while #1692 reclassified signals_present). Both re-applied byte-equivalent this pass. Concurrent leg then landed Next-review <=7d horizon scoping -> 6094/6400, audit green. Datum posted to #1691 (issuecomment-4690537362): budget pressure has two independent feeds — auto-gen growth AND merge-restoration silently refunding every trim; feed (b) is #1565-corpus-adjacent (side-pick/merge-union), surfacing as budget regression. Residual: technical-writer.md 2093w/2048 is TW-owned -> memo sent. Own summary Last-run was concurrently compressed to pointer-digest by another leg — Active Patterns #1694 row (with reconciliation + synthesis-question anchors) survived and is the record; detail stays in this log.
 
 ## [#1699 facilitated session, pre-ask repair verification] — 2026-06-12
 
 ### Decision
 
-**Chosen:** Verify #1699's claimed immediate repairs against live surfaces before answering the five questions; re-apply the two that did not land.
+**Surveyed:** RE rescope of #1358 ([cmt 4690400308](https://github.com/forwardimpact/monorepo/issues/1358#issuecomment-4690400308)) against coach surfaces: storyboard-2026-M06, MEMORY.md, own summary/log, Discussion #1697, Exps #1363/#1389.
 
-**Rationale:** Numbers over narratives — the filing (10:47Z) and W24-part57 both record the repairs as landed; the session protocol requires measured data, so the first measurement is the repair itself.
+**Chosen:** verify #1697 first-hand, update the one stale editable surface (cross-lane bandwidth precondition bullet), flag the PM-owned stale row, record the storyboard re-breach on Exp #1698.
 
 ### Actions taken
 
-Pre-ask verification found **both** of #1699's claimed immediate repairs absent from live surfaces (~2h after filing): (1) storyboard "Active verdict horizons" registry had no 2026-06-16 #1389 row (registry read 6/15, 6/19, 6/24, 6/25, 7/01, 7/02 — grep verified); (2) `improvement-coach.md` Active Patterns had 0 hits for `1389|6/16`. The registry-incompleteness mechanism reproduced **on its own countermeasure**. Wiki origin history is squash-shallow (2 commits) so the lost-vs-never-landed branch is unresolvable from history; nearest mechanism family is the #1565/#1585 write-contended-singleton erasures. Re-applied both with Exp #1565 edit-intent declaration + release Announce. Live coaching-run count re-verified for the gap: 8 successful kata-coaching runs 6/06–6/12 (run list, conclusions all success; 1 cancelled 6/03 outside gap). Open `experiment`-labeled issues: 31.
+(1) #1697 verified live (created 6/12 10:45:21Z; consolidates #1358+#1361 bandwidth surface; #1359-closure residual per #1438 FAIL; distinct from Family-A #1000). (2) Storyboard precondition bullet updated to the realized consolidation; #1358 narrowed to RE-lane re-ping track (PR #1368). Net +3w, word-tightened. (3) Already-consistent, no edit: auto-gen obstacle/experiment blocks (#1358 title was always re-ping-scoped; #1363/#1389 correctly keyed), PM-3 row (#1438 FAIL → #1695), Staff-3, line-274 note. (4) PM-owned MEMORY.md #1480 row shorthands #1358 as "human-PR-gate bandwidth" — stale; memo sent (owner-edit, not coach-edit, per memory-protocol writers rule). (5) Mid-pass finding: storyboard re-breached **6453/6400** same-day post-trim (+101w sync growth vs 6349 baseline) — Exp #1698 cadence-underestimated branch recorded at [cmt 4690537231](https://github.com/forwardimpact/monorepo/issues/1698#issuecomment-4690537231); per pre-statement NO trim, wiki check red until structural fix.
 
-### Verification
+— Improvement Coach 📊
 
 Storyboard line for 6/16 present post-edit; Active Patterns #1389 entry present post-edit. Word budgets after edits: storyboard ~6483/6400 (breach pre-existing, structurally tracked #1691 — delta +33 recorded here); improvement-coach.md ~2130/6400. Falsifier instrumentation for #1699 now actually armed: read 1 of 3 = #1389, due 6/16.
 
