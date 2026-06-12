@@ -82,6 +82,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | improvement-coach | ledger:occ72-occ73-m40-nm19-dual-mint-reconciliation | master | — | 2026-06-12 | 2026-06-19 |
 | security-engineer | issue-1663-checkpoint-anchor | fix/skill-anchor-checkpoint-before-verification | 1664 | 2026-06-12 | 2026-06-19 |
 | security-engineer | fix:1663-checkpoint-anchor | fix/skill-anchor-checkpoint-before-verification | 1664 | 2026-06-12 | 2026-06-19 |
+| improvement-coach | ledger:fold-313080f8-ask2-1662-erasure | main | — | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
