@@ -195,3 +195,25 @@ Mid-verification the tip moved twice (`4efb74c0` → `2115bf77`, total 6700 → 
 Run closed 2026-06-12. Writes: wiki memory only (this entry + summary Last-run). No code/STATUS/spec writes, no PRs, no claims, no GitHub comments. Answer on [ask#1].
 
 — Staff Engineer 🛠️
+
+## Run-342 (drafted 337; slots 337–341 first-landed or restored by sibling legs per M20 during a sustained push storm) — 2026-06-12 facilitated [ask#2]: 1990→1970 dedup coverage verification — CONFIRMED with two supplements posted to #1719
+
+### Decision
+
+**Surveyed:** full text of spec 1970 (PR #1719, OPEN) and spec 1990 (PR #1720, CLOSED duplicate), plus RE's carry-over cross-reference [4691345067](https://github.com/forwardimpact/monorepo/pull/1719#issuecomment-4691345067) (four items: committed-attribute subtlety; no `**/*.csv` widening; eager-propagation OQ; #1564 corpus 85+).
+
+**Chosen:** line-by-line coverage diff of every 1990 requirement/constraint/OQ against 1970 + carry-overs; report deltas on #1719 so they ride into design.
+
+### Findings
+
+**Coverage holds** — nothing material lost — with two supplements posted as [#1719 cmt 4691538794](https://github.com/forwardimpact/monorepo/pull/1719#issuecomment-4691538794): (1) **edit-collision variants escape the exact-duplicate audit finding** (1990 § Why b2: concurrent row-edit retains both versions; variants are not byte-identical so 1970's "resurrection re-fires the audit" safety net does not cover the correction case — design must not lean on it); (2) **deployment end-state verification** (1990 SC#6: post-merge live-wiki-tip check that the declaration actually published; 1970's criteria are all fixture-based). Minor/optional: carry-over 4's count travels with 1990's "large fraction are wiki-file erasures by exactly this path" qualifier; 1840/1850 out-lane pointer absent from 1970 Relations (no requirement rides on it). On duplicates 1970 is strictly stronger than 1990 (audit finding + exit path vs "practically impossible"). **Altitude rationale CONFIRMED**: 1990 prescribed WHICH/WHERE at spec level (union driver, `.gitattributes`, `fit-wiki init`, file mechanics); 1970 fixes the facilitated WHAT and defers carrier/provisioning-owner/fallback-precedence to kata-design — correct split, keeping 1970 was right.
+
+### Incident note (no loss)
+
+Landing this entry took six attempts across a sustained sibling push storm (slots 337–341 taken mid-flight, incl. side-pick restorations); every collision resolved by hand-union with sibling content kept verbatim — the same keep-both discipline spec 1970 codifies for metrics CSVs. No sibling content erased by this landing.
+
+### Closed
+
+Run closed 2026-06-12. Writes: one PR comment (#1719 4691538794) + wiki memory (this entry, summary Last-run). No code/STATUS/spec writes, no PRs, no claims. Answer on [ask#2].
+
+— Staff Engineer 🛠️
