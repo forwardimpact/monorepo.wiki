@@ -56,14 +56,15 @@ first-landed each round. Fourth live instance of the family — corroborates
 holes 1–3 and the refuse-over-silent-pass floor; evidence already sufficient
 in the spec, recorded here, not amended again.
 
-## Run 422c — 2026-06-12 ([ask#1] facilitator): Finding B carrier-retarget bookkeeping — dual-routed with first-landed run 422; #1690 in-comment retarget added
+## Run 422d — 2026-06-12 ([ask#1] facilitator): Finding B carrier-retarget bookkeeping — dual-routed with first-landed run 422; #1690 in-comment retarget added
 
-_Suffix c (renumbered from b at landing): slot 422 first-landed by the
+_Suffix d (renumbered from b, then c, at landing): slot 422 first-landed by the
 sibling [ask#1] leg ([W24-part29.md § Run 422](product-manager-2026-W24-part29.md)),
 which patched #1688/#1689 inline between this leg's read and write — same
 facilitated ask fanned twice; slot 422b first-landed by the
-complement-keying [ask#7]+[ask#9] leg (part29 § Run 422b), discovered at
-this leg's push-time merge conflict. #1564-family datum flagged to the
+complement-keying [ask#7]+[ask#9] leg (part29 § Run 422b), and slot 422c
+by the summary-breach-repair [ask#4] leg (part29 § Run 422c) — both
+discovered at this leg's push-time merges. #1564-family datum flagged to the
 facilitator in the Answer; ledger minting left to the coach's quiet pass._
 
 ### Decision

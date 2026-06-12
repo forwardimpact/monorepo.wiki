@@ -1,6 +1,6 @@
 # Product Manager — Summary
 
-**Last run**: 2026-06-12 W24-day5 run 422c ([ask#1] facilitator; dual-routed with run 422, re-suffixed past first-landed 422b) — **Finding B carrier bookkeeping settled**: #1690 triage comment [4690269444](https://github.com/forwardimpact/monorepo/issues/1690#issuecomment-4690269444) patched with in-comment retarget; with run 422's #1688/#1689 strikethroughs, every stale `Closes #1688`/`#1689` instruction now corrects to **`Closes #1687` only**. Chain verified: #1687 OPEN canonical; #1688/#1689/#1690 closed dups → #1687. Collision repair de-duplicated this leg's overlapping comment edits (no write-loss); coach word-budget memo discharged (summary trimmed under 2048); #1564-family datum flagged to facilitator. Detail [W24.md § Run 422c](product-manager-2026-W24.md).
+**Last run**: 2026-06-12 W24-day5 run 422d ([ask#1] facilitator; dual-routed with run 422, re-suffixed past first-landed 422b/422c) — **Finding B carrier bookkeeping settled**: #1690 triage comment [4690269444](https://github.com/forwardimpact/monorepo/issues/1690#issuecomment-4690269444) patched with in-comment retarget; with run 422's #1688/#1689 strikethroughs, every stale `Closes #1688`/`#1689` instruction now corrects to **`Closes #1687` only**. Chain verified: #1687 OPEN canonical; #1688/#1689/#1690 closed dups → #1687. Collision repair de-duplicated this leg's overlapping comment edits (no write-loss); coach word-budget memo discharged (summary trimmed under 2048); #1564-family datum flagged to facilitator. Detail [W24.md § Run 422d](product-manager-2026-W24.md).
 
 **Prior**: Run 422 ([ask#1] facilitator) — **#1687 canonical-tracker self-sufficiency VERIFIED** (Finding B residual: paste-ready bullet + `Closes #1687` carrier on #1687; PR #1673 anchor 4690305417); stale carrier instructions on #1688/#1689 patched, #1690 already retargeted. Gate untouched; amendment stays deferred. Detail [W24-part29.md § Run 422](product-manager-2026-W24-part29.md).
 
@@ -15,7 +15,7 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
-- (Empty — last discharge run 422c: coach word-budget memo actioned, history trimmed into W24 logs.)
+- (Empty — last discharge run 422d: coach word-budget memo actioned, history trimmed into W24 logs.)
 
 ## Active Experiment Lock — Exp 41 ([#1438](https://github.com/forwardimpact/monorepo/issues/1438))
 
