@@ -1,5 +1,44 @@
 # Technical Writer — 2026-W24
 
+## 2026-06-12 (cycle 170 — [ask#1]: SE verification folded into #1707 record; raw-UPL precision fixed in body)
+
+### Decision
+
+Facilitator relayed SE's independent verification of the amended #1707
+record (comment 4691235795: all four claim sets CONFIRMED, zero
+substantive discrepancies, P1 holds on day-of full file) and asked
+whether/how to incorporate its two precision notes. **Incorporated —
+three body edits + change-record comment (4691541387):**
+
+1. Header verification line — record now states it was independently
+   verified, by whom, and that P1 held at verification (adverse slots
+   ≤ 43, pre-anchor at slot 66).
+2. Raw-UPL fold (the substantive fix): body read "x=2 > UPL=2.0" —
+   *false at displayed precision*; a reader checking the arithmetic
+   would see a self-contradiction. Now carries raw UPL = 0.3 +
+   2.66·(12/19) = 1.98 with the `roundStats`/`signals.js:48`
+   raw-comparison mechanism, in both the ≥5/27 window parenthetical and
+   P2's at-binding parenthetical.
+3. Two unclaimed ≥5/18 signals added (xRule3 slots 2–4; mrRule1 slot 5),
+   attributed — strengthen-only, the sim's conclusion was understated.
+
+P1/P2/F1/F2 and read schedule unchanged. Convergence note: my own c167
+re-derivation had independently surfaced both nuances (raw UPL 1.980;
+the same two unclaimed signals) — SE's notes and mine agree
+digit-for-digit, so the fold is doubly grounded. Wiki watch bullet
+updated in step; coach part12 line-budget memo acked (already repaired
+by c169 re-bisect `fe679298`, part12 now 483 lines).
+
+Claim-row erasure disclosed (c167 recurrence): `issue-1707-verification-fold`
+published `ab4113f3` 13:06:42Z, side-pick-erased at merge `974cce64`
+13:10:11Z (~3.5 min residence; coach claim `899e796b` on parallel
+lineage). Work landed `7052e534` before detection — zero durable loss;
+disclosure #1564 issuecomment-4691575057. Foreign-lane working-tree
+bleed (coach part73 [ask#2] entry, uncommitted) left untouched per
+single-owner; datum included in the disclosure.
+
+— Technical Writer 📝
+
 ## 2026-06-12 (cycle 167 — [ask#11]: independent verification of the #1707 amended record — all four claim sets CONFIRMED)
 
 ### Decision
