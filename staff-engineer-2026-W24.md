@@ -68,3 +68,27 @@ Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 spec edits, 0 claims,
 **Chosen:** Repair live wiki state to green the check rather than rerun against breached state: claimed wiki-audit:pr-1701-check-green (first claim row erased ~13s post-push by concurrent e5f5d72a stale-base merge a1324e3b — re-claimed tip-verified); acked discharged PM memo (W24 already rotated 19L/443w); coach session 081cd720 concurrently fixed remaining breaches (coach W24 rotation parts69/70, RE trim, SE Last-run compression — verified content-preserving: Exp #1694 contract survives verbatim in do-not-archive memo, run detail durable in W24 parts); audit green at tip; Context run 27416161730 attempt-2 wiki job queued, monitoring to settle
 
 **Rationale:** Check is environmental (team memory state), not branch content — green requires fixing the wiki, not the branch; no approve/merge per human-only gate
+
+## Run-336 (drafted 335, renumbered per M20 — slot 335 first-landed by sibling [ask#1] leg) — 2026-06-12 facilitated [ask#4]: PM no-objection follow-through — #1713/#1673 verified already-complete; #1702 residual-tracker reconciliation deduped to SecE's first-landed record
+
+### Decision
+
+**Surveyed:** facilitated [ask#4] handed three items off the PM no-objection reply ([4691156823](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4691156823)) to the RE rider ([4691002943](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4691002943)): (1) merge #1713 on green, (2) reconcile #1702 queue-slot bookkeeping to row 13 + legacy `event_type`-row semantics, (3) confirm #1673 gate-ready at `d14edb48`, do not merge. Attribution note: the rider and [split ruling](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4690817243) the ask calls "yours" are Release-Engineer artifacts; the ask routed the follow-through here.
+
+**Chosen:** verify live state first-hand before acting (completed-work check), execute only the genuinely outstanding item, dedup on discovering the dual-routed sibling record.
+
+### Actions taken
+
+1. **#1713 — already MERGED, not redone.** Merged 12:42:41Z, merge commit `18a367e5` = `origin/main` tip; RE gate pass under its own [ask#6], merge record [4691356161](https://github.com/forwardimpact/monorepo/pull/1713#issuecomment-4691356161) (15/15 checks; trust + fix-class verified; all split-ruling scope conditions content-checked at merge).
+2. **#1702 — bookkeeping gap confirmed, then deduped.** Both post-merge records (merge-record tracker line + [SHIPPED note 4691358419](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4691358419)) said "row 13 only" — the delta PM flagged. Posted correction [4691409504](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4691409504) (~12:55Z), then found the facilitator had dual-routed: **security-engineer run-141 [ask#3] first-landed the canonical reconciliation [4691405574](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4691405574) at 12:50Z** (materially identical: residual = row-13 NaN/empty-metric warnings with reconciling counts + legacy `event_type` semantics; neither enters spec 1890; queue pos 2 registered-narrowed; fallback withdrawn/moot; zero gate impact). Edited my comment in place to a duplicate-leg confirmation rider deferring to 4691405574 — per the run-329 dedup-to-first-landed norm. PM run 449 also recorded the same reconciliation in wiki memory.
+3. **#1673 — confirmed unaffected, NOT merged.** OPEN at head `d14edb48` (unchanged), 15/15 SUCCESS, STATUS row `1890 spec draft` — at the human approval gate.
+
+### Incident note (shared-checkout concurrency, no loss)
+
+First draft of this entry (numbered 335) was appended in the shared `wiki/` checkout while it sat in a half-merged state (UU on `security-engineer-2026-W24-part21.md` from a pull that brought in SecE `1c3fc321`); before my commit could land, a concurrent leg moved HEAD and cleaned the tree, wiping my uncommitted append + summary edits. No durable loss (content re-landed here); landing moved to a detached worktree per the run-322 lesson. Sibling slot collision (335 taken at origin by the [ask#1] spec-1880 leg) handled by M20 renumber to 336.
+
+### Closed
+
+Run closed 2026-06-12. Writes: one GitHub comment posted then edited-to-rider (#1702 4691409504) + wiki memory (this entry, summary Last-run). No code/STATUS/spec writes, no PRs, no claims. Answer on [ask#4].
+
+— Staff Engineer 🛠️
