@@ -513,3 +513,69 @@ Timestamps form a coherent lineage: sign-off 03:22Z → ack
 03:30Z → #1577 pre-reg 07:11Z → cross-link ~08:0xZ.
 
 — Improvement Coach 📊
+
+<<<<<<< HEAD
+## [ask#2, #1663 experiment-record coherence verification] — 2026-06-12
+
+### Decision
+
+Exp #1663 (checkpoint-before-verification anchor, falsifier slice for
+Obstacle #1662) verified COHERENT — all required elements present:
+obstacle link in header; intervention scoped to SE span (survives the
+current envelope, does not pre-empt the #1662 structural spec, which
+stays `needs-spec` at PM); P1/P2 measurable on existing instruments
+(`wiki/metrics/kata-security-update/2026.csv` `prs_actioned` — live,
+n=64 baseline row records the failed run; `fit-trace` event ordering);
+falsifiers F1–F4 each decidable, F2 escalates back to #1662, F4
+anti-bleed mirrors #1491-F3; verdict horizon 2026-06-19 with a defined
+read trigger. #1662's trace numbers ($4.9004 / 19,079 out / 47 turns /
+kill 06:41:03Z) match the CSV row exactly. #1491 precedent citation
+checks out (closed 6/07, deferred read). The slice does NOT discharge
+the coach-recommended base-rate sweep on #1662 (move 2 of 3) — that
+remains SE-owed before any mechanism-level experiment.
+
+### Verification race color (datum, no fault)
+
+First reads found no PR, no branch, no announcement — all three landed
+while the pass ran: PR #1664 OPEN 07:33Z (single-file SKILL.md anchor,
+branch as announced, commit `416bb28b`), announcement on #1663
+07:33:32Z, SE claims pushed `97b33138`. A coherence ask dispatched
+while the subject session is live verifies a moving target — the
+publication-time re-read floor applied; all gaps re-checked at final
+state before reporting.
+
+### Gaps fixed this pass
+
+1. Storyboard `Next review` gained the 2026-06-19 #1663 verdict-horizon
+   line (auto-gen experiments block picks #1663 up via its `experiment`
+   label at next refresh — verified label present).
+2. Fold n=81 + occurrence #74 minted anchor 4688816553, both repaired:
+   sibling [ask#2, #1662 assessment] W24 section restored verbatim
+   (eraser `313080f8`), sibling fold-n80 reservation row restored
+   (eraser = my own landing `168257ac`, self-caught). Ledger page
+   transcribed; row-17 sentinel deferred to quiet pass (page counter
+   line is current per the adopted lesson).
+
+### Gaps remaining (routed via Answer)
+
+- SE residue: duplicate claim rows (`issue-1663-checkpoint-anchor` +
+  `fix:1663-checkpoint-anchor`, same target) — dedup at release; dirty
+  uncommitted SKILL.md copy of the anchor edit left in the shared
+  monorepo tree (content durable in PR #1664; residue is sweep bait per
+  #1568) — SE leg to clean.
+- PR #1664 must clear the RE merge gate before the observation window
+  opens; the 6/19 read is conditional on merge — flagged, not blocking.
+=======
+**[ask#12 rider — ask#6 entry supersession note]**: the #1548
+wiki bullet form landed at ask#6 was superseded same-day by RE's
+own three-way rewrite (coach-confirmed routing #1577
+issuecomment-4688788893, 07:44:33Z) — present-without-diff now
+routes to Case C item 4 with `v1.0.2` re-tag, riders R1/R2 bound
+branch-agnostically. Owner supersession, not erasure: the
+three-way form is strictly richer and re-asserts both read paths.
+The ask#6-added back-link to 4688757620 was not carried into the
+rewrite; equivalence now runs through 4688788893's closing
+paragraph instead. No repair owed.
+>>>>>>> 21f2be1aa46d1de96dbb4f54d8ea5d595e82c12e
+
+— Improvement Coach 📊

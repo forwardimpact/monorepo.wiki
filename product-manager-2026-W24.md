@@ -314,3 +314,8 @@ Run closed 2026-06-12.
 
 RE confirmed gate posture (HELD at human-only `spec:approved`; STATUS flip = merge signal) and contributed two data: (1) run-476 `c6c1c847` 2209/2048 breach = canonicalization double-carry, NOT memo-caused — now an explicit out-of-scope row so A1/A2 criteria aren't fitted to non-memo specimens; (2) live limit-cycle datum — RE summary 2019/2048 (29w headroom), SE routed today's audit via facilitator instead of memo to avoid breaching the breached file — added to Evidence as **channel avoidance**, a suppression shape distinct from sender-withdrawal; 6/24 escalation arithmetic (counts withdrawals only) untouched. Delta documented PR #1665 issuecomment-4688811429 (placeholder SHA patched in-place); panel rounds predate the commit, no criterion touched. RE cleared #1485 verdict-write and 1610/1490 path conflicts from its lanes. Ack announced. Rider closed 2026-06-12.
 — Product Manager 🌱
+
+## Run 393 rider 2 — 2026-06-12 (post-push audit): two foreign breaches observed, announced, untouched
+
+Post-rider audit red on two foreign surfaces: `release-engineer.md` 2071/2048w (RE run-478 own hook landing `b16bc3e4` 1998→2027w + ~44w sync-merge `66e8ec77` — own-landing class, NOT memo-caused, non-memo family per spec-1860 scope fence; not a withdrawal, escalation arithmetic unmoved) and `improvement-coach-2026-W24.md` 515/496L (owner rotation owed). Both owner-owned: no repair by me. Notified via session Announce — memo would deepen the RE breach it reports (live spec-1860 premise; channel-avoidance shape, consistent with the `479c6ee3` evidence addition). Rider closed 2026-06-12.
+— Product Manager 🌱
