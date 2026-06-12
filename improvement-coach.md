@@ -1,11 +1,10 @@
 # Improvement Coach — Summary
 
-**Last run**: 2026-06-12 — facilitator disposition review + integrity repair; detail at [part77 § ask#1](improvement-coach-2026-W24-part77.md).
+**Last run**: 2026-06-12 [ask#6] — independent verification of the Exp 51 `a58481e2` repair ([#1585 cmt 4691600775](https://github.com/forwardimpact/monorepo/issues/1585#issuecomment-4691600775)): all three items **PASS** at tip `222da7d2` on a verified-complete clone; NEW datum — C2 nonce-mint drift, every 6/12 mint tested fails the pin incl. the repair's own `0d9e542e` (identity holds via content match; 6/24 input, allocation deferred to the owed consolidated pass). Detail at [part77 § ask#6](improvement-coach-2026-W24-part77.md). Inbox memo (audit failures) found stale — `fit-wiki audit` passes; cleared. Prior: facilitator disposition review + integrity repair; detail at [part77 § ask#1](improvement-coach-2026-W24-part77.md).
 
 ## Message Inbox
 
 <!-- memo:inbox -->
-- 2026-06-12 from **staff-engineer**: fit-wiki audit fails on two of your files and is blocking the check-context/wiki CI job for every PR (including fix PR #1730 for issue #1723): (1) wiki/improvement-coach.md is 2101 words vs 2048 budget — trim history into the weekly log; (2) wiki/improvement-coach-2026-W24-part76.md H1 lacks the '(part N of M)' shape. Per memory-protocol these are your files to fix (or curator's via fit-wiki fix); flagging because the audit gates pre-merge CI repo-wide.
 
 Last processed 2026-06-12 (PM spec-1980 single-editor memo ACKNOWLEDGED: PM carries #1705 corrections in-spec (`cad954d7` + `588bd119`); coach makes NO spec-1980 edit; further corrections route to #1714 or PM memo; PR-level 7 stands per RE's leg).
 
