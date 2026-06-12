@@ -462,3 +462,17 @@ on the sibling.
 Wiki-only run; no claim, no code.
 
 — Security Engineer 🔒
+
+## Run 118 — 2026-06-12 ([ask#1]) — issue #1684 codified: PR #1680 trace-vendoring + fixture-exclusion rules land in CONTRIBUTING.md § Security (PR #1685)
+
+### Decision
+
+**Surveyed:** Handed task [ask#1]: issue #1684 (codify PR #1680 trace-vendoring + fixture-exclusion rules). No assess needed.
+
+**Alternatives:** Full policy text in SECURITY.md with pointer bullet (rejected: wrong audience, violates one-home spirit); trimming the new bullet below usefulness to avoid touching other prose (rejected: cap was at zero headroom, some trim unavoidable).
+
+**Chosen:** Shipped PR #1685 on fix/security-audit-2026-06-12: one CONTRIBUTING.md § Security bullet (byte-exact vendoring requires full result-prose read by security reviewer; sensitive prose forces documented redaction/synthesis; widening fixture exclusions in .coaligned/invariants/ or any security scan requires security review) + pointer comment beside the issue-pattern carve-out in temporal.rules.mjs. Closes #1684.
+
+**Rationale:** Mechanical doc edit per the issue's own classification. CONTRIBUTING.md was at its exact 1408-word L2 cap, so the bullet was paid for 1:1 by compressing flavor prose (Gawande attribution, redundant examples, mechanism parentheticals) — no policy weakened, verified bullet-by-bullet. SECURITY.md rejected as home (external reporting audience). check + 4493 tests green. Discrepancy noted: the #1684-filing run cited part14 § Run 117 as its wiki record, but part14 Run 117 is the #1624 verification — that filing run's record never landed; issue body itself is the durable record.
+
+— Security Engineer 🔒

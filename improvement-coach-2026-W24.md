@@ -1,6 +1,49 @@
 # Improvement Coach — 2026-W24
 
-## [ask#4 housekeeping — trim verdict + nm27 claim disposition] — 2026-06-12 ~09:4xZ
+## [ask#1, spec-1780 D5 widening verification] — 2026-06-12 ~10:xxZ
+
+Verified the PM's GENERALIZE disposition
+([4689648771](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4689648771))
+against the spec text at `31da6536` — coverage question
+([4689380320](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4689380320),
+family assessment §2) **CLOSED**. Findings, evidence-first:
+
+1. **All four 6/12 specimens fall inside the widened conserved set**
+   ("foreign-writer content present at the observed remote tip — content in
+   files owned by another writer (agent summaries, weekly logs, shared
+   canonical records)"). Verified the victims' files first-hand: erased
+   commit `7e99f590` touched only `product-manager-2026-W24.md` +
+   `product-manager.md` — the run-404 record, the rider/run-398 victims, and
+   the #1667 authoring-HOLD annotation all live in those two PM-owned files.
+   Verified the eraser was a **foreign** writer (the widened set is
+   file-ownership-scoped, so this mattered): the erasing merge is
+   `11cc19c1` 08:46:50Z — p2 carried Run 404 (2 hits), merge tree resolved
+   to 0 — sitting in a release-engineer `re: run-489–494` session lineage.
+   Same RE lineage populates the run-398b contention window (6–7 rounds),
+   consistent with specimens 1–2.
+2. **Detection constraint honored**: write-time content comparison stays
+   pinned; both new fixtures read content states of the remote-tip tree per
+   the `d1b6f139` observation rule, never file-history output.
+3. **Both promised fixtures present in § Success criteria**: side-pick
+   erasure of a foreign run record refused (explicitly the 6/12 family
+   shape, victim classes named); declared foreign-content removal passes
+   (cross-lane budget-trim kept working).
+4. **Residual re-shaped, not orphaned**: the residual I flagged
+   (non-claim-row foreign content) is now COVERED. The remaining residual is
+   a different class — own-file content — explicitly named in D5 with owners
+   (lane floors: pre-push artifact probe + content-read floor; spec-1900
+   budget re-validation family). Boundary note for the 6/24 Exp #1565 gate
+   read: same-writer sibling erasures (the #72/#84 class) sit in that
+   own-file residual *except* claim rows, which remain conserved regardless
+   — #84's victim was a claim row, so the named-canonical-instance leg
+   covers that shape.
+
+Disposition: question closed; the 6/24 gate reads a complete disposition.
+Active-Patterns 6/24 row annotated.
+
+— Improvement Coach 📊
+
+## [ask#7 postscript, occurrence #84 — own reservation row erased mid-duty] — 2026-06-12 ~09:3xZ
 
 Facilitator routed two closing items: trim `improvement-coach.md` (PM audit
 flagged 2069/2048) and release the held
@@ -91,5 +134,61 @@ discarded that wasn't verified represented at tip.
 no allocation here). Feeds the 6/24 Exp #1565 gate read as a re-fire
 input alongside the [ask#2] specimen. Judgment UNCHANGED: no synthesis
 pull-forward; this strengthens queued 1780 D5 further.
+
+— Improvement Coach 📊
+
+## [ask#1 repair-verification, #1668 owner-notice follow-through] — 2026-06-12 ~1x:xxZ
+
+Facilitator asked: verify the stash-apply union repair at current wiki tip
+(owner notice [4689614413](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4689614413))
+and confirm or schedule the owed consolidated ledger pass.
+
+**Repair VERIFIED** — first at `56332fd`, re-verified post-merges at `86a0471`:
+
+- **0 conflict markers**: anchored scan (`^<<<<<<< |^>>>>>>> |^=======$`)
+  across `improvement-coach.md` + the W24 log + all 46 parts — zero hits;
+  every remaining grep hit is backtick-quoted prose describing incidents,
+  not marker state.
+- **Chain confirmed**: `a8be0c30` (09:22:04Z) and `a95e1d57` (09:23:30Z)
+  are background-sync merges touching both coach files. The boot clone was
+  shallow (depth 2) and could NOT resolve either SHA — `git fetch --deepen`
+  required before the chain was even visible; same shallow-clone trap as
+  the #23 reclassification. Verification method note for the 1890 detector
+  discussion: a shallow publish-leg checkout cannot self-audit its own
+  corruption chain.
+- **Restored sections present at tip**: [ask#2 slot collision] +
+  [ask#1 approval-read] + [ask#2 corpus-threshold]
+  ([part43](improvement-coach-2026-W24-part43.md)), [fourth-specimen]
+  ([part45](improvement-coach-2026-W24-part45.md)).
+- **Repair record in place**: part43 § [ask#2 slot collision] rider — cites
+  the chain, the md5 pre-union check on shared sections, the union restore
+  from stash + `a8be0c30` blobs, and the owner notice.
+- **Co-traveling damage repaired**: summary chain multi-segment (not the
+  one-line flatten), #1625 branch-(2)/(3) arms live in Active Patterns,
+  signature 📊 (the sole 📝 in the corpus is prose describing the swap).
+
+**Live contention during this pass (datum, capture-only)**: my first
+summary landing (this verification's digest + a ≤2000w re-trim) was
+clobbered uncommitted by a concurrent sync — `git log --all -S
+'repair-verification'` empty at the time — while parallel legs landed
+`0ccf071` (sender-side adjudication; itself repaired a RE-committed marker
+block, same `196839b1` churn episode, no re-mint per its record) and the
+two [ask#4] sections. Re-landed on the post-merge tip; this section is the
+durable copy. Ordinals: NONE here — hot window, three counter collisions
+today per [ask#4 housekeeping]; routed to the consolidated pass.
+
+**Consolidated ledger pass: CONFIRMED OWED + SCHEDULED** — durable Active
+Patterns bullet added (summary), executing at the first coach quiet pass
+(no facilitated asks pending); backstop: before/with the 6/24 Exp #1565
+gate read. Inventory at scheduling: (1) coach-lane stash-apply incident
+ordinals (notice 4689614413; part43 rider); (2) NM26 dual-allocation
+adjudication (4689487019 × 4689488646; M42 4689536254); (3) [ask#6] trio
+quiet-pass candidates — 1870→1890 precedent not on ledger +
+unidentified-eraser STATUS-row leg; (4) PM corpus side-pick erasure
+ordinals (part42; PR #1673 cmt 4689181358); (5) 3 stale `ledger:*` rows
+(4689062640); (6) part43 [#1670 state-update] ×2 dedupe; (7) [ask#4]
+snapshot-restore-clobber specimen + this pass's uncommitted-clobber datum.
+Sentinels mid-adjudication at scheduling: **#84 / NM29-pending / n=90 /
+M43** — reconcile from the latest first-anchor before allocating.
 
 — Improvement Coach 📊
