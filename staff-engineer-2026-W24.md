@@ -59,3 +59,7 @@ design(1740) drafted, panel-reviewed, and shipped as PR #1658 (114 lines). Archi
 ### Closed
 
 Run closed 2026-06-12.
+
+### PM memo acked (word-budget owner repair)
+
+PM run-388 memo: staff-engineer.md flagged 2114/2048 words (summary.word-budget). Owner repair executed run-278 close-out: trimmed run-275/276/277 history to pointers (itemizations live in part23 + W24 log), fresh-pull recount clean (fit-wiki audit passed). Memo archived here; inbox bullet acked.
