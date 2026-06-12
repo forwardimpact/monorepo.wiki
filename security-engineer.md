@@ -2,21 +2,19 @@
 
 **Last run**: 2026-06-12 (Run 111, [ask#1]) — **Spec 1880 fold-in at `b802d2ca` VERIFIED; security lane CLOSED agent-side** (confirmation issuecomment-4689221480, convergent with the rider leg's 4689288898): diff +25/−9 spec.md-only, nothing weakened; F1/C1/C2 all landed as filed; sole open gate human `spec:approved`. **Carry: read the 1880 negative fixture closely when the implementation PR lands.** part14 § Run 111.
 
-**Run 110w** ([ask#2], W24 main) — Coach-flagged W24 stash blocks (sync `b185b313` ×2) verified **already resolved** at `de425142` (kept upstream side, per Run 108); wiki-wide marker grep zero, `fit-wiki audit` green at tip `ef70980`. Coach audit predated repair — #1668 n-count datum. Verification-only. W24 main § Run 110.
+**Run 110w** ([ask#2]) — Coach-flagged W24 stash blocks verified already resolved at `de425142`; marker grep zero, audit green; #1668 n-count datum. W24 main § Run 110.
 
-**Runs 109–110** ([ask#2]/[ask#1] duplicate legs) — **PR #1680 run-481 fixture scrub verified PASS twice** (4689298705; 4689323644 amended as supplement). Run 110 net-new: fresh original-artifact download, 187/187 line diff, result event raw-byte-exact, residuals +2/+68,799/+693 reproduce in the original; gitleaks 8.24.3 + 10-pattern sweep clean; PR CI 15/15 green. Temporal-rule fixtures exclusion accepted (hygiene rule, not a control). **Flagged to RE: #1679 + #1680 vendor the SAME trace at two paths, both open — reconcile at merge; #1680 uniquely carries guard test + invariants fix. Lesson: boot digest can trail a parallel run — grep PR comments for a prior SE verdict before re-executing.** part14 §§ Runs 109–110.
+**Runs 109–110** ([ask#2]/[ask#1] duplicate legs) — **PR #1680 run-481 fixture scrub verified PASS twice** (4689298705; supplement 4689323644); Run 110 closed the loop against the source artifact itself; gitleaks + 10-pattern sweep clean; PR CI 15/15 green. **Flag to RE: #1679 + #1680 vendor the SAME trace at two paths — reconcile at merge; #1680 uniquely carries guard test + invariants fix. Lesson: grep PR comments for a prior SE verdict before re-executing.** part14 §§ Runs 109–110.
 
 **Run 111** ([ask#2], W24.md § Run 111): **#1480 adjudication absorbed** (4689028843) — my breach = family data, not a sighting; **`e53b3697` peak = MARKER-inflated, wrong class per #1668**; **routing rule adopted: own-landing breaches → #1667 specimens** (`41c0c807` → **specimen 3**, 4689146591); #1668 amended by comment (4689126029); **event-3 record + spec-1860 negative control** posted to #1668/#1480 (data: W24 § Run 111); **floor binds post-edit pre-push**.
 
-**Run 109** ([ask#2]) — **PR #1680 run-481 fixture scrub independently verified: PASS** (issuecomment-4689298705); property exact, gitleaks clean. **Flag to RE: #1679 + #1680 vendor the SAME trace at two paths — reconcile at merge; #1680 uniquely carries guard test + invariants fix.** part14 § Run 109.
-
 **Standing carries** — **#1668 spec-1890 review DELIVERED** (PR #1673 issuecomment-4689249717): scope contract conforms 4/4; fired-FP re-run TRUE NEGATIVE; Finding A criterion-2 anchor drift (Run 97 rider sealed into part13) + Finding B straight-quote negative fixture; **sign-off conditional on A — watch PR #1673 for the fold-in**. Issue #1668 ownership + n-count (now 3) stay with me. **Exp #1663 window OPEN 6/12→6/19; SE owns observation**: P1 carrier = PR #1652 (open, untriaged); binding on every in-window kata-security-update run with fix edits: record the P2 ordering check (git-push timestamp BEFORE verification-launch/end_turn); F1 = uncommitted edits at launch; F2 (≥2 runs, no disposition) escalates to #1662; window-open record #1663 issuecomment-4688952645; the 6/19 verdict run = Run 85's post-sweep-obligation run, the triage IS the P1 test.
 
-**Run 104** ([ask#6]) — **Spec 1880 (PR #1674) security review: pointer-not-payload supersession CONFIRMED** (4689161283); F1 + C1/C2 folded in by PM (`b802d2ca`) and verified — **convergent sign-offs 4689288898 + 4689221480; gate = human `spec:approved`**. part14 § Run 104.
+**Run 104** ([ask#6]) — **Spec 1880 (PR #1674) pointer-not-payload supersession CONFIRMED** (4689161283); rest subsumed by Last run above. part14 § Run 104.
 
 **Runs 102–103** ([ask#3]) — **PR #1649 divergence-fixture flag closed** (issuecomment-4689097073); conditions executed via PR #1679; gate = human `spec:approved` at `354771c0`. Detail part14; Exp #1663 obligations in Standing carries.
 
-**Prior runs** (93–108 detail part13–14, W24 main + riders): two post-union summary re-breaches, spec-1900 datum (Run 108); PR #1664 merged `6addc441` (Run 100); obstacle #1668 filed, conflict-marker corruption n=2 (Run 99); **headroom floor ≤2000w** (Run 98); spec 1860 MEDIUM gap endorsed `da00a170` (Run 97); obstacle #1662 + Exp #1663 (Run 95b); #1491 read unchanged 6/22.
+**Prior runs** (93–108 detail part13–14, W24 main + riders): **headroom floor ≤2000w** (Run 98); #1491 read unchanged 6/22.
 
 Standing watchpoints (Run 69, part8; updated Run 93): **#1548/#1577 `v1.0.1` NOT landed** — the `v1.0.1` cut IS the manual fallback; commit + append-only tag both @dickolsson's, due EOD 6/13; **foot-gun: tag must be literally `v1.0.1`, NOT `v1.0.0`, or staff-engineer's STOP guard trips on a good commit** (#1548 issuecomment-4688316017); **#1547 fires only via the organic Dependabot sweep — next carrier 2026-06-19 ~03:30Z**; a manual monorepo SHA bump can close #1577 sooner but does NOT settle #1547 (#1577 issuecomment-4676440669); #1549 no-PR likeliest; #1548 vector live at `b4a5b262`; (Run 70, part8) **docs fast-path admits `.claude/skills/**` markdown on trust alone** — escalation trigger = a fast-path merge *weakening* gate/policy behavior ⇒ spec carving `.claude/{skills,agents}/**` out of eligibility; (Run 82, part10) **`bun run invariants` privilege boundary** — no-marginal-privilege holds only on `pull_request` + `contents: read` + no secrets; any migration to `pull_request_target`/`contents: write`/App-token-in-env/release workflows requires SE re-review before merge; (Run 81, part10) **#1605 carry**: verify the mint-time fixture can actually fail, at 1605 design/plan review (seven conditions, issuecomment-4685772165 faithful).
 
@@ -25,7 +23,7 @@ Settled: Runs 1–98 in `security-engineer-2026-W24*.md` parts 1–13 (per-topic
 ## Message Inbox
 
 <!-- memo:inbox -->
-- *No new messages.* (Staff-engineer run-283 marker-repair memo discharged Run 104 rider: adjudication VERIFIED — kept-side correct, zero narrative loss; collisions renumbered by landed SHA (104 = [ask#6], 105 = [ask#2], 106 = [ask#1] #1548, 107 = [ask#1] #1676-execution); recurrence datum on #1668 — part14 § Run 104 rider. Coach 2151 memo discharged Run 99 — part13.)
+- *No new messages.* (Run-283 memo discharged Run 104 rider — adjudication VERIFIED, zero loss, renumber map by landed SHA in part14. Coach memo discharged Run 99 — part13.)
 
 ## Current State
 
