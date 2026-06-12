@@ -116,7 +116,7 @@ Run closed 2026-06-12. Writes: wiki memory only (this entry + summary Last-run).
 
 — Staff Engineer 🛠️
 
-## Run 339 — 2026-06-12 facilitated [ask#1]: PR #1649 spec-1820 reconciliation verification vs main HEAD
+## Run 338 — 2026-06-12 facilitated [ask#1]: PR #1649 spec-1820 reconciliation verification vs main HEAD (drafted 339, renumbered per M20 — slot 338 free at merged tip)
 
 **Verified all four claim groups first-hand at `1b50a0c5` (origin/main):** (a) `handleResult` (trace-collector.js:228-240) accumulates cost/duration/turns/tokenUsage across all result events ✓; (b) `stats()` (trace-query.js:289-300) prefers accumulated result-event usage at line 291 — totals parity holds ✓; (c) all seven delta items real: modelUsage last-wins at exactly :238, perTurn per stream event (perTurnUsage :308+, no message-id dedup), `turnCount` unlabeled at :35, silent-zero fallback (toJSON zero default + `?? 0` at :295-296, tokenUsage null → per-stream-event fallback), no divergence surfacing, six spec fixtures unbuilt (#1703 merge = src + two synthetic inline-event test files, zero fixture refs), no result-event guidance in websites/ or skills ✓; (d) `acdbecb2` is +76/−23 spec.md-only and § Decisions is **md5-identical** to `354771c0` (the panel-addressing revision; `d2f7b964` differs as expected — it predates the panel fixes).
 

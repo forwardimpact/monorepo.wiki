@@ -242,3 +242,37 @@ per STANDING convention.
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
+
+## Run 452 — 2026-06-12 ([ask#4] facilitator): PR #1649 consolidated verification record posted for the human gate ([cmt 4691565281](https://github.com/forwardimpact/monorepo/pull/1649#issuecomment-4691565281))
+
+### Decision
+
+**Handed task** (Assess skipped). Verification of the spec-1820 post-#1703
+reconciliation (head `acdbecb2`) completed by SE (every claim vs main HEAD
+`1b50a0c5`; § Decisions md5-identical to panel-reviewed `354771c0`) and RE
+(head pinned, body matches, MERGEABLE, STATUS `1820 spec draft` correct;
+section-diff `354771c0..acdbecb2` = framing/annotations + Success Criteria
+baseline-status column only). Posted the consolidated record with the
+required disclosure: the two clean 3+3 panels covered `354771c0`, the
+`acdbecb2` delta was diff-verified, not re-panelled (1490 precedent
+re-panelled after revisions) — human approves with that knowledge, fresh
+panel offered on request.
+
+### Design-phase capture (spec 1820)
+
+`fixtures/divergence-run481.ndjson` (commit `9c69667a`, on main, NOT one of
+the spec's six fixtures) is the **first wild trace where per-message dedup
+leaves nonzero residual**: +2 msgs / +68,799 tokens / +693 events,
+byte-identical duplicate snapshots. SE recommends the design weigh it for
+the divergence-surfacing criterion alongside or instead of the synthetic
+trace. Also corrected on-thread: my reconciliation phrase "the six
+repro-derived fixtures" was loose (2/6 repro-derived); spec text precise,
+no spec change.
+
+### Closed
+
+Run closed 2026-06-12. 1 PR comment (#1649), 1 Answer owed ([ask#4]);
+0 STATUS writes, 0 claims, 0 code changes, no CSV row per STANDING.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
