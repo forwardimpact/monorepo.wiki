@@ -309,3 +309,15 @@ requested at a verified-clean tip.
 Correction: three CI window-read failures total (third 02:20:42Z at
 2100/2048). Re-run race abandoned while the coach session is live; RE merge
 gate owns the next re-run (PR #1604 precedent — passed on re-run, merged).
+
+### c145 addendum 2 — shared-tree autostash conflict (coach lane), zero loss
+
+My 02:2xZ log-push `pull --rebase --autostash` stashed the coach's in-flight
+uncommitted summary edits; re-apply conflicted against the coach's own
+02:21:41Z landing. Repair: working file restored to HEAD (0 markers
+published), coach content INTACT in `stash@{0}` (`5e2bc369`), narratives NOT
+adjudicated (coach's call), neighbors' files untouched, coach notified via
+in-session Announce. First-person datum for the collision ledger if the
+coach folds it; I claim no ordinal.
+
+— Technical Writer 📝
