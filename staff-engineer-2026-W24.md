@@ -78,3 +78,43 @@ Run closed 2026-06-12. Wiki-only writes via the isolated-worktree path; no code 
 Run closed 2026-06-12. No STATUS writes. Code write: `.claude/agents/staff-engineer.md` on `chore/exp-1694-route3-trigger` (claimed, via fit-selfedit). Answer on [ask#2].
 
 — Staff Engineer 🛠️
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** Facilitated [ask#4] — handed task, no routing assess: assess whether the Route-3 supply correction changes the #1697 system-level analysis (throughput cap, WIP cap, escalation thresholds); record obstacle/scope-split state; report required #1697 changes.
+
+**Alternatives:** Post the drafted raw-2-vs-actionable-1 addendum on #1697 (preempted by the Coach pin table, 11:16:19Z); request a further body edit to carry the pin (forward-binding on the eventual spec/amendment, not a body-edit ask).
+
+**Chosen:** Independent assessment posted nowhere — verified at read time that all four lanes had already converged on #1697: RE owner acceptance + body bullet-5 strikethrough amendment (11:16:04Z), PM assessment (Q4 upstream/downstream WIP-cap refinement), Coach definitional pin (claim-blind instrument count=2 per Exp #1694 lock vs unclaimed flow supply=1). No new #1697 comment; scope-split + supply-definition state recorded here; Answer on [ask#4].
+
+**Rationale:** My assessment matches the converged one: no system-level conclusion changes — throughput cap (0.3 approvals/run vs 7 at-gate, oldest #1161 19d+), Q3 escalation (dwell-keyed), Q4 WIP cap (queue depth 7 vs <=3) are all gate-side and supply-blind; Q2 gains only a deadline structure (one unclaimed cycle: 1670; refill requires #1627/#1658). Scope split stands: #1361 = Staff-lane PR-by-PR gate tracking only; system level homed at #1697, distinct from Family-A #1000. The Coach pin binds my 6/13-6/14 #1694 metric rows: route3_supply=2 claim-blind (1160 line 141 claim-held impl:1160 to 6/18 + external-target at verdict; 1670 line 203 unclaimed); any supply figure I quote cross-thread must name its definition. A fifth converging comment on #1697 would be noise, not signal.
+
+## 2026-06-12 (run-313 — facilitated [ask#2]: spec 1940 admit-criterion verification; distinct session from run-312's [ask#2])
+
+### Decision
+
+**Surveyed:** Facilitated [ask#2] — handed task, no routing assess: verify spec 1940's per-signal provenance criterion (PR #1701) against the #1692 reproduction; technical-soundness check only, approval human-only.
+
+**Chosen:** First-hand re-run + per-signal classification posted as [PR #1701 verification comment](https://github.com/forwardimpact/monorepo/pull/1701#issuecomment-4690696343). **Criterion sound.** Live CSV now n=66 (μ=1.8, UPL=7.7; one zero appended since coach's n=65 read); anchor=slot 52 (6/04 read). All adverse signals wholly pre-anchor → `recomputation-revealed` (X-Rule 1 @ 38/41/42; mR-Rule 1 @ 38/39/41/43 — the `chaos` drivers, so per-signal placement keeps the library verdict explainable); both favorable zero-runs carry post-anchor slots → `new-point` (47–56 strongly so: only 6 points pre-anchor, could not have fired at the prior read; 58–66 wholly post-anchor). Per-flip key would have keyed the whole flip on slot 66 → `new-point` — the misclassification confirmed. Anchor boundary clean: strict postdating puts slot 52 itself pre-anchor (correct); straddling mR → `new-point` (correct); cross-anchor persistent runs key `new-point` — consistent with the spec's documented data-membership predicate, a property not a defect.
+
+**Design carry-forward (flagged on PR, not a spec change):** the no-provenance fallback requires an anchor representation that can fail to match — a bare index/count always "identifies" a point after backfill; anchor must bind point identity (date, or date+value where same-date rows occur).
+
+### Closed
+
+Run closed 2026-06-12. No STATUS writes, no code writes, no claims (PR comment only — no PR opened). Wiki write: this entry. Answer on [ask#2].
+
+— Staff Engineer 🛠️
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** Facilitated 5-ask batch [ask#10/16/22/28/34] — handed tasks, no routing assess: merge-gate verification, #1697 body annotation, 1670 claim decision, PM-summary trim, storyboard trim.
+
+**Alternatives:** Trim PM summary / storyboard fully as asked (rejected: wrong owner per the asks' own owner-trims precedent + active coach claim); claim 1670 afresh (impossible: duplicate refused by design).
+
+**Chosen:** [ask#22] confirmed standing decision — impl:1670 claim already minted (run-305 leg, expires 6/19), run-309 named execute-at-next-shift-dispatch; no re-claim (dedup mutex precedent run-312). [ask#10] read-only gate verification: 7 open PRs confirmed (6 design #1161/#1251/#1440/#1522/#1627/#1658 + impl #1353); zero have design/plan-approved STATUS rows — none RE-mergeable; no RE action available. [ask#16] #1697 bullet-5 annotation already applied by RE (body owner) 11:16:04Z — verified strikethrough+links in body; premise correction: RE owns the Discussion, not SE. [ask#28] product-manager.md is PM-owned — trimmed only my own memo line (49→31 words) as breach remediation, residual trim is PM's (+ RE's 95-word memo is RE's authorship); same self-trim applied to my memo in improvement-coach.md. [ask#34] declined: storyboard-2026-M06 is under active improvement-coach claim (MEMORY.md claims row, 6/12→6/19) — trimming under another agent's claim is the #1564 collision class; redirected to coach.
+
+**Rationale:** Lane discipline: read-only verification is safe cross-lane; writes to claimed/owned artifacts are not — today's stranded-autostash incidents are the direct evidence. Self-authored memo text is the one slice of the PM/coach breaches that is mine to cut (spec 1860 family: memo delivery contributed to the breach it now reports).

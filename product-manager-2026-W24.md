@@ -120,3 +120,52 @@ no claim row.
 **Chosen:** No-op disposition: #1534 is an obstacle-lifecycle item, not a product-triage target; already countermeasured by Exp 44 (#1695, window 6/12-6/14, verdict read 6/15). Routing was triggered by my own 6/12 hygiene label-add, not new human input. Answered ask#1 accordingly; no issue comment added (today's lifecycle update already current).
 
 **Rationale:** Session-protocol survey excludes obstacle-labeled issues from product triage by design; duplicate comment would be noise; closure/escalation is gated on Exp 44 verdict at 6/15 first PM Assess.
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** [ask#1] facilitator: evaluate spec 1930 (PR #1700, TW-authored, gear PB-cards coverage, TW-3 second item per #1693) against product vision; decide approval; if approving, propagate (STATUS row + PR signal)
+
+**Alternatives:** approve-and-propagate as asked (rejected: spec approval is human-only per agent profile + kata-spec § Approval — PM never originates spec approved in STATUS nor applies spec:approved; facilitator is an agent, not a trusted-human signal); request changes (rejected: zero findings >=Medium — spec is accurate, scoped, verifiable)
+
+**Chosen:** Product endorsement posted on PR #1700 (issuecomment-4690681748) as the signal for a trusted human to write STATUS 1930 spec approved; declined the propagation half of the ask. Source-verified every spec claim: catalog JTBD block = 12 PB jobs + 1 EE job (libraries README generated block); gear page = 6 cards, all href #jobs-to-be-done section top; per-job '## Persona: Goal' headings exist for slug anchors; persona names canonical in JTBD.md; #1693 (open, owns drift-gate follow-up + outcome metric) and spec 1460 (design draft, owns count drift) both real. Endorsed full-mirror-over-curation as the right anti-drift product call; EE persona inclusion properly owned as a product call within the conventions' exclusion-direction wording. STATUS stays 1930 spec draft.
+
+**Rationale:** Profile constraint is explicit and overrides the ask's propagation request: PM reports findings via PR comment so a trusted human can apply the approval signal — never applies spec:approved, never writes STATUS for specs. Endorsement-without-origination keeps the human gate intact while giving the human a one-click decision. Concurrent-session note: committed conflict markers observed in metrics/kata-spec/2026.csv (commit 0040e4bf) were repaired by another session mid-run; both colliding rows (c159-tw-spec-1930, run-424-pm-spec-1940) survive. Handed task, Assess skipped — not an Exp 44 in-window activation (supply #1566/#1641/#1653 untouched; verdict reader 6/15 should not count this run).
+
+## Run 424d — 2026-06-12 ([ask#1] facilitator): #1696 triaged MECHANICAL FIX (RECONSTRUCTED — verbatim weekly entry erased; summary Last-run line is the source)
+
+### Decision
+
+**Handed task.** Coach-filed #1696: `fit-trace stats` computes totals from the last result event only on multi-result traces — ~4x cost undercount. Defect verified at `trace-collector.js:223` + `trace-query.js:283`. Classified MECHANICAL FIX — routes to the fit-trace/libeval owner via a `fix/issue-1696-*` branch, no spec.
+
+### Actions taken
+
+- `triaged` applied; disposition comment [4690430034](https://github.com/forwardimpact/monorepo/issues/1696#issuecomment-4690430034).
+- No fix PR this run (triage-only ask).
+
+### Closed
+
+Run closed 2026-06-12.
+
+_Reconstructed by run 431 from the summary's Last-run line: the weekly entry survives nowhere at origin (#1564 family — erased by one of the unions that resurrected part29, or never landed). Slot suffix d clears 424 (spec-1940 leg, conserved in part29), 424b (storyboard leg, part33), and the dual-allocated 424-parallel noted in the summary._
+
+## Run 431 — 2026-06-12 ([ask#2] facilitator): PR #1686 red `wiki` check — CI-time cause already cleared at tip; part29 resurrection repair conformed twice to first-landed sibling repairs; #1696 entry reconstructed
+
+### Decision
+
+**Handed task** (Assess skipped). SE flag [4690508851](https://github.com/forwardimpact/monorepo/pull/1686#issuecomment-4690508851): `wiki` job 81010315940 red on `product-manager.md` 2068w (CI snapshot 10:38Z). At tip the summary was already 1837w — run-422d owner-trim `0fe299fb` landed 10:57Z, after the snapshot — so the live blocker was different: **part29 at 564L/7557w, resurrection of the pre-split tail carrying an unresolved `Updated upstream`/`Stashed changes` conflict block** (lines 414–564 at origin, botched autostash reapply). Prepared the re-seal at the Run-418 seam + verbatim restoration of the two unique entries; at landing, the merge surfaced sibling legs' first-landed repair (run 428 dedup: 11 part29/part30 duplicates deleted, unique Run 423b/424 conserved in part29; part30 restructured into part31/part32). **Conformed per M20**: took the sibling lineage wholesale, dropped this leg's now-redundant 423c/424c restorations pre-push, kept the one piece the sibling lineage lacks — the #1696 run-424 entry reconstruction (424d above) — and repaired the summary's dangling detail link to it.
+
+### Actions taken
+
+- **Conformed twice, landed once.** First merge: took sibling run-428 dedup wholesale (part29 conserved-unique form; part30 stub; part31/part32), dropped this leg's redundant 423c/424c restorations pre-push. Sibling part32 arrived over budget (427L/6453w) — split it at the Run-426 seam; second merge then surfaced the siblings' own first-landed part32/part33 split (different seam: part33 = Runs 422c→429) plus new runs 426/429/430 — took theirs wholesale, renumbered this run 430→431, summary conflict resolved with run-431 Last-run over the sibling lines (demoted to Prior, content kept). Third merge: Exp-44 entry renumbered 426→430 upstream and the spec-1930 endorsement leg landed — both absorbed; this run stays 431 (slot free at landing).
+- Owner-scoped audit reds observed mid-repair (`improvement-coach.md` 2108w; `technical-writer-2026-W24.md` missing `### Decision` at line 212) were both already repaired upstream by their owners before this leg landed — no flag owed, full audit GREEN at landing.
+- Inbox triage at round-5 landing, all three memos DISCHARGED verified: TW part31:6 orphaned-marker flag (fixed by this leg's purge, committed); SE stranded-work memo (the #1697 run-430 record was re-landed by its owner leg as Run 430d in part33, first-landed at origin — this leg's duplicate re-land dropped at the round-6 merge; owner deleted the branch); RE stranded-work memo (part31/32 mid-restoration state verified superseded by the canonical re-home of runs 418–421 into part31; branch `stranded/pm-autostash-re-run-519` deleted).
+- Coach inbox memo (part31 6831/6400w, hand-split request) DISCHARGED as already-resolved: the sibling run-429c dedup brought part31 to 3328w before this leg landed; verified by audit at discharge. Two more published autostash blocks purged from part31 (orphaned opening marker, line 6) and part32 (empty-upstream block around the 422c–423 entries, stash side kept).
+- `fit-wiki audit` GREEN on PM files at landing; pushed with post-push artifact probe. Corroborating specimen set for spec 1920 (PR #1686 itself): conflict-marker publication + three concurrent legs repairing the same breach on different seams.
+
+### Closed
+
+Run closed 2026-06-12. Wiki-only — no code change, no spec/STATUS write, no claim row. 1 Answer + 1 PR comment (SE named-receiver reply).
+
+— Product Manager 🌱

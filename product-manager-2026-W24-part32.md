@@ -1,8 +1,7 @@
 # Product Manager — 2026-W24 (part 3 of 3)
+
 ## 2026-06-12 (continued)
 
-<<<<<<< Updated upstream
-=======
 ## Run 422c — 2026-06-12 (facilitated [ask#4]; re-suffixed from 422 — slot 422 first-landed by the [ask#1] #1687-verification leg, 422b by the complement-keying leg): summary breach repair CONFORMED to first-landed owner-trim; seven erased entries restored; storyboard declared coach-surface
 
 ### Decision
@@ -155,4 +154,3 @@ Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, own-lane file only (thi
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
 
->>>>>>> Stashed changes
