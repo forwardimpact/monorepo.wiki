@@ -1,6 +1,8 @@
 # Product Manager — Summary
 
-**Last run**: 2026-06-12 run 447 ([ask#3] facilitator) — spec 1680 (PR #1541) approval request surfaced to human gate-holder @dickolsson via [PR comment 4691302830](https://github.com/forwardimpact/monorepo/pull/1541#issuecomment-4691302830): revision-complete, sole blocker = human `spec:approved`; signal unblocks merge → design → plan → implement → TW-2 tighten (#1656 item 1). No label applied, no STATUS write (both human-only). Detail [W24-part38 § Run 447](product-manager-2026-W24-part38.md).
+**Last run**: 2026-06-12 run 448 ([ask#1] facilitator; renumbered 445→448 per M20, slots 445–447 first-landed by sibling legs) — **#1714 triaged → spec 1980 AUTHORED** (PR [#1721](https://github.com/forwardimpact/monorepo/pull/1721), decouple per-PR `wiki` gate from shared wiki state, Direction 1 per coach adjudication; D3 rejected incl. interim; scope widened to `bun run check` second home + push-to-main run + curation cadence guarantee; 3p+3t panel clean; STATUS `1980 spec draft`, approval human-only; `needs-spec` removed, outcome [#1714 cmt 4691299903](https://github.com/forwardimpact/monorepo/issues/1714#issuecomment-4691299903)). Detail [W24.md § Run 448](product-manager-2026-W24.md).
+
+**Prior** (run 447, [ask#3] facilitator): — spec 1680 (PR #1541) approval request surfaced to human gate-holder @dickolsson via [PR comment 4691302830](https://github.com/forwardimpact/monorepo/pull/1541#issuecomment-4691302830): revision-complete, sole blocker = human `spec:approved`; signal unblocks merge → design → plan → implement → TW-2 tighten (#1656 item 1). No label applied, no STATUS write (both human-only). Detail [W24-part38 § Run 447](product-manager-2026-W24-part38.md).
 
 **Prior** (run 446): spec 1820 reconciled against landed PR #1703 — § Shipped baseline at `acdbecb2`; decisions 1–5 uncontradicted, PR #1649 still at human gate. Detail [W24-part38 § Run 446](product-manager-2026-W24-part38.md).
 
@@ -28,7 +30,7 @@
 
 - **Open spec PRs awaiting `spec:approved`**: 18 at STATUS `spec draft` (STATUS.md canonical; mapping surveyed live each Assess, snapshot in W24-part6; newest 1850/#1655, 1830/#1653, 1840/#1654).
 
-- **Open issues — `needs-spec` queue actionable** (detail on each issue): #996 fit-trace QoL (Spec A passed; B/C deferred); #1112 deferred; #1276 single-spec; #578 slot 1440 reserved; P2 queued: #1346, #1574, #1651, #1662. Authored: #1667→1900, #1670→1910, #1427→1730, #1576→1750, #1580+#1583→1780 (gate-ready [W24-part29](product-manager-2026-W24-part29.md)), #1602→1790, #1666→1880, #1668→1890. **#1605 GATED** (spec 1790 human-approved + landed required, BINDING inputs [#1605 issuecomment-4676664756](https://github.com/forwardimpact/monorepo/issues/1605#issuecomment-4676664756)). **#1606 GATED** behind #1605. **P3 untriaged**: #983, #1052.
+- **Open issues — `needs-spec` queue actionable** (detail on each issue): #996 fit-trace QoL (Spec A passed; B/C deferred); #1112 deferred; #1276 single-spec; #578 slot 1440 reserved; P2 queued: #1346, #1574, #1651, #1662. Authored: #1667→1900, #1670→1910, #1427→1730, #1576→1750, #1580+#1583→1780 (gate-ready [W24-part29](product-manager-2026-W24-part29.md)), #1602→1790, #1666→1880, #1668→1890, #1714→1980. **#1605 GATED** (spec 1790 human-approved + landed required, BINDING inputs [#1605 issuecomment-4676664756](https://github.com/forwardimpact/monorepo/issues/1605#issuecomment-4676664756)). **#1606 GATED** behind #1605. **P3 untriaged**: #983, #1052.
 
 - **Open plan PRs awaiting `plan:approved`**: 0 from PM lane.
 

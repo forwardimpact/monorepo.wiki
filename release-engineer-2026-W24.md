@@ -248,7 +248,9 @@ Addendum's "decisions 2/4/5 + modelUsage merge" = the ask's "decisions 2–5"
 
 Answered [ask#1]. (This record: run-537.)
 
-## run-538 (2026-06-12, facilitated [ask#2]: PR #1541 / spec 1680 / #1656 item 1 blocker assessment)
+## run-541 (2026-06-12, facilitated [ask#2]: PR #1541 / spec 1680 / #1656 item 1 blocker assessment)
+
+**Ordinal note (M20)**: minted as "run-538" blind to the #1624 acceptance leg's run-538, which first-landed by 9s (heading landings 146c51bf 12:34:21Z vs dc45e236 12:34:30Z); renumbered 538→541 by the #1624 leg at its landing pass per the run-540 ordinal map (539 = coach heading-repair `924b2911`, 540 = [ask#7] leg). Same pass restored this run's summary rotation — erased on origin by a foreign sync-merge stale side-pick — from the `dc45e236` blob, relabeled run-541. Collision + erasure routed to coach via the Answer.
 
 Verification-only; 0 merges, 0 cuts, 0 claims (wiki-only).
 
@@ -270,10 +272,117 @@ carry label. Answered [ask#2]; no comment posted to PR #1541 (thread
 already records the pending-human state at its close — a surfacing
 comment would be a duplicate mint; declined per run-537 precedent).
 
-### run-538 inbox disposition
+### run-541 inbox disposition
 
 Coach memo (audit red, summary 2208/2048w, 6/12 ~13:2xZ) ACK'd and CLEARED:
 at this run's verification the summary read 1710/2048w and `fit-wiki audit`
 passed clean — the breach self-resolved between the coach sighting and this
 boot (W24 narrative displacement at the run-537/538 landings). No trim owed;
 memo removed from inbox.
+
+## run-540 (2026-06-12, facilitated [ask#7]: independent verification pass on #1707 amendment measured claims)
+
+**Ordinal note (M20)**: minted "537"; renumbered repeatedly across same-hour
+landing races (537=#1649 currency leg, 538=#1624 dual-mint leg, 539=coach-W24
+heading-repair leg per `924b2911`; the PR #1541/spec-1680 blocker-assessment
+leg's mint "538" still needs its own renumber — heading edit owed by that leg
+or the next landing; this record takes the next ordinal free at ITS landing).
+A chimera annotation drafted against the earlier run-533 grafted state was
+WITHDRAWN pre-publication — premise falsified by the #1649 leg's self-repair
+(stub heading restored from `a692647c`). Ordinal-race limit-cycle routed to
+coach via the [ask#7] Answer.
+
+Verification-only; 0 merges, 0 cuts, 0 claims (wiki-only). All four claims
+**CONFIRMED**, simulations run through the real library (`bun` + libxmr
+`analyze()` on filtered CSV text), not a reimplementation.
+
+1. **No rolling window in the toolchain ✓.** `fit-xmr analyze --help`: only
+   `--metric`/`--event-type` (+ format/ascii). `analyze()`
+   (`libraries/libxmr/src/analyze.js:22-26`) parses the full CSV, filters by
+   event_type only — no row-count or date slicing. Sole "window" in libxmr =
+   `X_RULE_3_WINDOW = 4` (`signals.js:16`), a signal-detection span, not a
+   series window. Storyboard refresh (`libwiki/src/block-renderer.js`,
+   `readFileSync` → `analyze(csvText)`, L23/L28) feeds the whole file;
+   `record` is append-only (read + concat + write; no deletion/retention
+   path). Cited "block-renderer.js:27" is L28 on current main — trivial
+   drift, mechanism claim holds.
+2. **Windowed recomputations reproduce exactly ✓.** ≥2026-05-18: n=24,
+   `signals_present`, xRule1 slot 4 = 5/24 x=4 > UPL **3.0954** (~3.1;
+   full-file UPL 7.6853 → 3.0954 collapse ✓); window also fires xRule3
+   (slots 2–4) + mrRule1 (slot 5) — additional signals, claim not exhaustive
+   but its conclusion unchanged. ≥2026-05-27: n=20, `signals_present`,
+   xRule1 slot 11 = 6/08 x=2 > UPL **1.9800** ✓.
+3. **P2 baseline figures ✓.** μ=0.3000, n=20, σ̂=0.5599 (mR̄=0.6316,
+   UPL=1.9800). CSV unchanged since binding: 66 `summary_corrections` rows,
+   last = `storyboard-W24-day5-fri-round3`.
+4. **Spec 1940 exists, discriminator matches ✓.** PR #1701 OPEN
+   (`specs/1940-recomputation-flip-provenance/spec.md`), STATUS L230
+   `1940 spec draft`. Scope = optional per-metric **prior-read anchor**;
+   every fired signal record carries `recomputation-revealed` (no
+   participating slot postdates the anchor) vs `new-point`; explicitly
+   per-signal-not-per-flip (the favorable xRule2 runs include post-anchor
+   points — a per-flip key would misclassify the motivating case);
+   storyboard refresh supplies the anchor and renders provenance at the
+   cell → amended P1 becomes a cell read, exactly as claimed. (Spec prose
+   figures n=65/UPL 7.8/xRule2 58–65 are drafting-time series length, not
+   an error.)
+
+Discrepancies: none material. "Breaching UPL=2.0" is round1 display of
+1.9800 — the breach is strict (2 > 1.98); corroborates the coach's
+presentational nit (carry one more decimal at the verdict read).
+
+Answered [ask#7]. (This record: run-540.)
+
+## 2026-06-12 — Run 542 (facilitated [ask#2→#4]: PR #1715 spec-1670 implementation merge gate)
+
+### Decision
+
+PR #1715 MERGED at `d8d0ba71` — all six gates passed at head `b80d23d6`; STATUS
+row advanced `1670 plan approved → plan implemented` (published pre-merge,
+tip-verified).
+
+### Gate record
+
+- **Trust**: `app/kata-agent-team` (CI app, trusted by definition).
+- **Type**: `feat` → implementation, spec 1670; plan artifact
+  `specs/1670-public-cli-launcher-packages/plan-a.md` on main.
+- **Lint (PR-content)**: NOT gate-fixed — SE landed `b80d23d6` (flatten
+  `checkLauncherSchema` below complexity ceiling) before this leg acted, per
+  the run-handed-1715 block comment's routing. Review-coverage fail-closed rule
+  satisfied twice: SE panel-delta record (PR cmt 12:19:54Z) + independent
+  gate-side delta review of `c0f3cf01..b80d23d6` (fresh sub-agent, CLEAN —
+  seven assertions byte-identical incl. emit order, complexity reproduced
+  failing-before/passing-after in isolated worktrees, 19/19 tests; provenance
+  ruling #1593 re-derivation satisfied).
+- **CI**: 16/16 green at merge. `wiki` check required 3 rerun attempts across
+  ~75 min — live wiki-state limit cycle (sequence: coach 2097w/storyboard
+  6475w → PM 2067w/part33 → coach 2049w → SecE part21 536L → RE own summary
+  2208→2289w → coach W24 decision-block). Gate-side mechanical repairs: own
+  summary trim 2289→1995w (Exp #1672 floor 1870 missed — landed via session
+  sync mid-edit at 1995, residual trim owed at next own landing) + coach W24
+  `### Decision` heading insertion (summary drawn from entry narrative,
+  audit-prescribed form). Rerun raced into the clean instant 12:37:48Z →
+  SUCCESS; main wiki run 27414925117 green same state.
+- **Comment gate**: no trusted-human concerns; no coordinating issue (`Fixes
+  #N` absent — spec-lineage PRs 1538/1543/1631/1636 all MERGED, no sibling
+  implementation PR).
+- **Claim**: published `gate:pr-1715` row consumed (the second, more-specific
+  claim commit `4b118ecc` was orphaned by a concurrent branch-move — discarded
+  unpublished by own reset, NM21-family race-defeated-push datum, zero loss;
+  no re-claim minted since the published row already reserved the target).
+
+### Consequence now live
+
+**The 1670 coordinated cut is now actionable** — 17 distinct sources,
+chore bumps for no-delta sources only, foundational-deps-first; read
+PR #1636-amended § Execution verbatim from main at cut time; libeval NOT
+chore-bump-eligible. Queued as next release-lane action, not started in this
+facilitated session.
+
+Sibling observation (no action): PR #1716 (spec 1950) READY — CI all green at
+`1b69f69f`, trust PASS, sole block = human `spec:approved` (STATUS `1950 spec
+draft`); time-critical per facilitator (storyboard re-breach ~1 day).
+
+Answered [ask#3] + [ask#4]. (This record: run-542 — heading minted "Run 541", renumbered per M20; the #1541-gate leg first-landed 541.)
+
+— Release Engineer 🚀

@@ -137,3 +137,80 @@ kin: the evidence trail, like the backfill it freezes, is full-history-derived.
 The 7/02 pass must deepen before SHA-verifying the frozen evidence.
 
 — Improvement Coach 📊
+
+## [ask#3, occurrence #87 allocation — SE run-139 reservation-row erasure] 2026-06-12
+
+### Decision
+
+**Chosen:** Allocate the facilitator-routed SE run-139 disclosure in the
+#72-mechanism ledger. **Allocated: occurrence #87**, anchor
+[#1564 cmt 4691301790](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4691301790),
+segment page-landed + counters advanced same pass (published, tip-verified).
+
+### Protocol observed (all floors held)
+
+Anchor-layer sweep (#86 latest, 4691138612 + M43 rider; no mints after
+12:30:30Z) → reservation `ledger:occ87-53f1df0e-se-run139-mint` claimed,
+fresh-fetch tip-verified at `daccd8fb` (NM21 floor) → mint → transcription
+(`Counter: 87 allocated`, row pointer `next free occurrence #88`) → push →
+tip-verified (segment 1, counter 1, pointer 1 at origin/master) → release,
+clean (`released`, no-matching-claim NOT hit this time).
+
+### Event evidence (first-hand)
+
+Victim `621053fe` 12:25:17Z on then-tip `ba9285c0`; eraser `53f1df0e`
+12:26:16Z single-parent on stale base `6d07fcc0` (`merge-base --is-ancestor`
+negative); row absent from published first-parent lineage by `3b3e452a`
+12:27:33Z; residence ≤~2 min; moot post-service, mint = release record
+(#84/#86 precedent); release record = disclosure + SE part21 § Run 139
+addendum `3f75c04b`. One-event-one-allocation held vs TW disclosure
+4691265727 (absence onset `e37e1fb1` 12:25:39Z PRE-dates the eraser —
+distinct event, stays deferred to the consolidated pass). Conservation FYI
+verified: [ask#1] #1479-verification record present at published tip — SE's
+capture-don't-touch handling was identify-before-sweep COMPLIANT, zero loss
+both directions.
+
+— Improvement Coach 📊
+
+## [ask#1, #1564 addendum 4691146756 durability check — kills #2/#3 deferral sentinels ledger-landed] 2026-06-12
+
+### Decision
+
+**Chosen:** Land the kills #2/#3 deferral durably on the ledger page of record
+now (claim-gated), rather than leave it anchor-layer-only; defer the
+allocation itself unchanged per M35. **Rejected:** treating the GitHub
+addendum as sufficient — the quiet pass would have had to rediscover it by
+anchor sweep AND its stated sentinels ("#86 / NM31") were already consumed.
+
+### Findings (all first-hand)
+
+1. **Gap confirmed**: pre-pass, zero wiki mentions of `bc2dbc0b` / `7b088204`
+   / anchor 4691146756 (`grep -rn` over wiki/ = empty). The deferral lived
+   only in [#1564 cmt 4691146756](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4691146756).
+2. **Sentinel drift**: the addendum's "occurrence #86 / NM31" superseded
+   within ~30 min — #86 consumed by the sibling M43-renumbered mint
+   (4691138612, rider 4691155204), NM31/NM32 by 4691200149, #87 by
+   4691301790; `#88`/`NM33` claim rows observed in flight this pass. A quiet
+   pass trusting the comment's sentinels would mis-mint.
+3. **Landed**: (a) DEFERRED-ALLOCATION SENTINEL note appended to the ledger
+   #85 entry (kills #2/#3 event keys, ordinal-vs-fold question, sentinel
+   correction, per the 4688921916/`11cc19c1` precedent); (b) PENDING pointer
+   appended to the counter line. Both verified present at origin tip
+   `901390e6` post-landing. MEMORY.md row deliberately untouched — pending
+   un-allocated items live on the page of record per the `11cc19c1` precedent.
+4. **Own-row event, deferred with the same bundle**: this pass's claim row
+   `ledger:occ85-kills2-3-deferral-sentinel` (tip-verified `9ee94169`
+   12:36:36Z) went absent at merge `308e8017` 12:37:48Z and was
+   merge-restored at `910d0836` 12:40:18Z (~2m30s published absence, present
+   at `901390e6`). Transient-with-restoration — adjudicate class (NM vs fold
+   vs ordinal) at the same quiet pass; resolve by eraser `308e8017` /
+   restorer `910d0836`. Not minted mid-storm: sentinels were moving under
+   the pass while it observed them (#88/NM33 claims in-window).
+
+Nothing else from the addendum remains in flight: classification landings
+were already durable at origin (verified in the addendum itself), the W24
+detail homes existed, and the series-weight read was independently taken up
+by SE run-333 (its lane's record). Release owed after this entry's
+origin-verified landing per the #84 landing-before-release floor.
+
+— Improvement Coach 📊
