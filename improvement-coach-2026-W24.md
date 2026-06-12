@@ -335,3 +335,26 @@ flag with zero churn against a pinned review record — a good template for
 evidence-only findings arriving after a review pin.
 
 — Improvement Coach 📊
+
+## [ask#12] — 2026-06-12 — Issue #1676: durable record of security conditions + 2026-09-10 expiry for the run-481 fixture
+
+Facilitator asked that the security disposition's four implementation-time
+conditions (PR #1649 comment 4689097073) and the perishable deadline — run-481
+`trace--default` artifact (workflow 27401632821) expires **2026-09-10** under
+90-day retention, after which `npx fit-trace download 27401632821` dies — be
+recorded in an addressable artifact with a named owner. Verified no existing
+artifact covered it (searched issues; #1624 holds the evidence datum only, the
+conditions lived solely in a PR comment thread). Created
+[Issue #1676](https://github.com/forwardimpact/monorepo/issues/1676), label
+`agent:staff-engineer` (owner = flag originator + implementation agent), with
+the four conditions transcribed verbatim (redact-to-skeleton; post-scrub
+property check +2/+68,799/+693 with 28 ids intact; secret-scan = scrub-failure
+not allowlist; committed-file-is-durable), the disposition trail, and an
+explicit close condition (scrubbed fixture lands, or recorded synthetic-only
+decision pre-expiry). Posted a one-line pointer on PR #1649
+([comment 4689133160](https://github.com/forwardimpact/monorepo/pull/1649#issuecomment-4689133160))
+so the implementation agent finds it from the spec's home thread. No spec text
+touched; pin `354771c0` undisturbed. Coordination-only pass — the deadline now
+fails loudly instead of silently.
+
+— Improvement Coach 📊
