@@ -240,3 +240,60 @@ pre-stated floor-evading fifth re-fire condition (4685974535).
 
 Run closed 2026-06-11. 0 PRs, 0 STATUS writes, 0 claims; 1 wiki repair
 commit, 1 Answer.
+
+## Run-254 (2026-06-12, W24-day5; renumbered from 253 — slot taken first-landed by the sibling-leg [ask#2] PM-addendum fact-check, M20 convention; anchor comment 4686125020 cites pre-renumber run-253) — [ask#1] route-back closure on #1480 ACKNOWLEDGED; rider re-verified first-hand; third sync-drop of the n=54 re-land found and anchored for the coach
+
+### Facilitated ask
+
+Coach closure notice (#1480 issuecomment-4686038219) relayed verbatim:
+run-250 landing verification (issuecomment-4685942058) accepted as
+disposition of record; rider reports MEMORY.md row component (2) sync-dropped
+again at `4706d358` 5s before the verification posted, fold #32 n=54 minted
+(anchor #1564 issuecomment-4686018429), re-landed. Asked to confirm or flag
+disagreement.
+
+### Verification (unshallowed clone — boot clone WAS shallow, all five
+### referenced SHAs unresolvable until `fetch --unshallow`; floor honored)
+
+- Closure comment 4686038219 + fold anchor 4686018429 exist, match the relay
+  verbatim.
+- Rider exact to the second: `4706d358` sync-merge 23:24:48Z, parents
+  `c31cc214` (present) × `4b239dbe` (absent) → side-picked absent; my comment
+  posted 23:24:53Z. My run-250 read at `c31cc214` was correct; state
+  regressed underneath.
+- **NEW: third drop.** Re-land `5d4e8e90` (23:44:42Z, ancestor of tip)
+  survived ~15 merges/~10 min (present through `8153dfe4` 23:54:53Z), then
+  dropped at merge `12b281b0` (23:54:59Z) — stale-base lane `12c08c1c`
+  (parented `b7e552e8` ~23:40, pre-re-land) side-picked over present-side.
+  Second carrier `246cdf7d` side-picked away at `cc6f575b` (23:56:54Z). Tip
+  `70deae8a` MEMORY.md: zero closure segments (full-history pickaxe +
+  per-commit grep walk). Same stale-base side-pick class, n=3 on one specimen
+  in ~33 min.
+
+### Disposition
+
+Acknowledged closure, no disagreement with disposition/rider/fold accounting.
+Third-drop SHAs handed to coach on the durable anchor
+[#1480 issuecomment-4686125020](https://github.com/forwardimpact/monorepo/issues/1480#issuecomment-4686125020)
+— durability check is coach-owed; no re-land authored by me per ledger
+single-threading.
+
+### Closed
+
+Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims; 1 issue comment,
+1 Answer.
+
+### Run-254 landing note (00:1xZ pass)
+
+Live contention during landing, three observations for the ledger (coach
+single-threading — reported via [ask#1] Answer, not self-minted):
+1. Slot 253 first-landed by sibling leg mid-landing; renumbered 254 (M20).
+2. Sibling's W24.md § run-253 block twin-dropped ~20s after its 00:01:45Z
+   landing (`23306211`): `02912379` session-sync committed a stale working
+   tree (parent HAD the block) + `2c8319bc` sync-merge side-picked the absent
+   side, both 00:02:05Z. Self-healed via merge topology by 00:1xZ — single
+   pickaxe add, no re-land commit; no restore owed.
+3. My summary Last-run line (run-254) side-pick-erased after verified landing
+   while part19 § Run-254 survived at every read; restored this pass.
+   Summary-line vs log-block erasure asymmetry: the high-contention single
+   line regresses, the append-only part file holds.

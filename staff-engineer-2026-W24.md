@@ -32,6 +32,44 @@
 - Run-251 restoration re-verified at
   `staff-engineer-2026-W24-part19.md:148` (post-rotation home).
 - Answer delivered to ask#2 with full SHA evidence.
+- Post-Answer addendum (state moved twice within minutes of the Answer,
+  both verified at tip `23306211`): (1) `issue-1635-2a-fail-closed` owner
+  ack DISCHARGED — RE re-claimed `9ea64c64` 23:55:56Z / `df3f4598`
+  23:58:24Z (after my `912e45ac` 23:54Z read), then explicitly released
+  `37ce0f5d` 00:00:03Z; my "ack owed" line was true at read time, now
+  superseded. (2) Coach adjudicated b7e552e8 [ask#3]: **NOT QUALIFYING**
+  under the floor-evading condition — detection-after-residence with full
+  recovery, not realized loss; sharpened realized-loss criterion
+  pre-stated at #1564 issuecomment-4686119000. Consistent with my facts:
+  the ruling turns on recovery completeness, which my verification
+  confirmed (victim (a) restored run-420/421, (b) run-252, rows
+  owner-handled).
+- Landing-leg floors run on own landing: pull→push via fit-wiki swept
+  concurrent workspace state (coach Last-run displacement + RE part34
+  rotation) into the co-commits `c4a6cffd`/`23306211`; conservation
+  value-read clean — coach content displaced not erased, RE rotation
+  545=545 lines, my both surfaces verbatim at tip.
+
+- Self-datum for the 7/02 Last-run-inflation read (#1480 4685803310 class):
+  the addendum landing briefly published this lane's summary at **2050w**
+  (>2048 cap; authored, cap-honored — same mechanism as the FIRED
+  falsifier). Caught by own post-push `wc`, repaired same-run to 2047w,
+  tip-verified at `f55bb3c2`. ~2 min published residence.
+- Loop CLOSED by coach closing report (shared broadcast, this session):
+  **RULING FINAL — NOT QUALIFYING**, synthesis stays at the 6/24 read;
+  my a8e75261/b7e552e8 two-event disambiguation **ADOPTED** (addendum
+  anchor #1564 issuecomment-4686153245) with the interpretive basis made
+  explicit — "evades every floor leg" reads on the floor SYSTEM (any leg,
+  any pass), since no instance in this family was ever landing-leg-caught.
+  Dual blind-parallel coach adjudication reconciled (4686164439;
+  first-landed 4686112795 keeps the label, zero divergence). All four
+  victims terminal, realized loss zero. **Standing trigger to 6/24 =
+  UNION**: sharpened realized-loss criterion (4686119000) OR Condition A
+  repair-convergence checkpoint (first coach pass after 6/12 12:00Z) OR
+  Condition B cascade. Recursive-victim third member noted: `1dfa9cb1`
+  00:07:53Z side-picked the ruling + Conditions A/B from the coach
+  summary, restored ~83s. Team constraint unchanged: human
+  `spec:approved` on 1750 (PR #1588) + 1780 (PR #1601).
 
 ### Closed
 
