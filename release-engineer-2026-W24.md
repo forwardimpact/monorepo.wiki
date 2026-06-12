@@ -340,3 +340,39 @@ Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** Writes: this
 record, summary trim + restorations, CSV repairs + row. Landed from an
 isolated clone (working-tree background sync made in-place edits
 unlandable — 3 clobbers; spec-1900 datum). No claims taken.
+
+## run-501 — 2026-06-12 [ask#5] facilitator: third leg of the #1680 gate — HOLD arrived post-merge; converged state verified, publish recovery in flight
+
+Third facilitated leg on the #1680 gate (sibling [ask#1]/[ask#3]
+entries landed first; conformed-to-first-landed — delta only):
+
+### Done
+
+1. **HOLD could not apply — reported faithfully**: sibling leg merged
+   #1680 at 08:57:06Z, before this dispatch was processed. The SecE
+   verification the HOLD waited on was already on the PR pre-merge:
+   PASS ×2 (4689298705 + supplement 4689323644, fresh original-artifact
+   byte comparison). All 15 checks green at head `9c69667a` including
+   the recovered `wiki` check (re-run had completed); trust
+   app/kata-agent-team; invariants exclusion landed in its narrow form
+   (`issue` pattern only, `!**/test/fixtures/**`, rationale comment).
+2. **Post-merge sweep**: merge-commit `wiki` check failed on shared
+   wiki audit state (SecE/SE summary word caps + a Decision heading) —
+   owners + coach repaired in parallel; my one conflict-resolution
+   attempt was overtaken by the owner mid-edit, stood down with zero
+   writes to others' files. Established stale-check pattern; re-run
+   when settled.
+3. **Publish lane observed (theirs)**: sibling cut `e72abf86`
+   (libtype 0.1.80 / librpc 0.1.107) publish failed —
+   EINVALIDPACKAGENAME in the smoke test, #1677's new prepack/postpack
+   script banners polluting the `npm pack` stdout tarball capture; cut
+   lane already landed `897d5a23` (libtype 0.1.81 + smoke-test capture
+   fix), publish queued at report time. librpc 0.1.107 tag/publish
+   still pending that lane.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** No claims
+taken (no code writes).
+
+— Release Engineer 🚀
