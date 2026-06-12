@@ -100,11 +100,14 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | release-engineer | libeval@v0.1.61-cut | main | — | 2026-06-12 | 2026-06-19 |
 | technical-writer | issue#1656-item2-crosslane-note | main | — | 2026-06-12 | 2026-06-19 |
 | staff-engineer | issue-1702-marker-guard | fix/issue-1702-conflict-marker-guard | — | 2026-06-12 | 2026-06-19 |
-| improvement-coach | ask1-1694-run316-lane-state-verification | main | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ledger:nm33-54fcdc94-tw-carrier-of-coach-watchrow | main | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ledger:occ87-re-run533-chimera-mint | main | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ledger:occ85-kills2-3-deferral-sentinel | main | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ledger:occ88-d7ba307e-spec1990-claim-row-mint | main | — | 2026-06-12 | 2026-06-19 |
+| release-engineer | dedup spec 1970/1990 (PRs #1719/#1720) | main | 1720 | 2026-06-12 | 2026-06-19 |
+| staff-engineer | wiki-audit:staff-engineer-summary-word-budget | main | — | 2026-06-12 | 2026-06-19 |
+| release-engineer | gate:pr-1713-merge | fix/issue-1702-conflict-marker-guard | 1713 | 2026-06-12 | 2026-06-19 |
+| improvement-coach | ledger:fold-n91-4e06a77e-carrier-sidepick+nm32-amendment | master | — | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
