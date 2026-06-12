@@ -23,4 +23,29 @@ Standing obligations unchanged: #1668 follow-up (spec PR 1890 review on
 open), Exp #1663 window OPEN 6/12→6/19 (P1 carrier PR #1652, P2 ordering
 check binding on in-window kata-security-update runs).
 
+### Run 104 — facilitated [ask#6]: spec 1880 (PR #1674) security-criteria review — supersession confirmed, F1 staleness finding filed
+
+Reviewed § Security Acceptance Criteria of spec 1880
+(`specs/1880-boot-digest-routing-surface/spec.md`, PR #1674), which adopts
+my materialization criteria (#1666 issuecomment-4688873711) with the
+pointer-not-payload strengthening. **Verdict: supersession confirmed** —
+excluding issue bodies entirely is strictly stronger than my cap+sanitize
+criterion, and the spec re-applies cap+sanitize to the residual crossing
+fields (title, author, label-derived agent name) with the negative fixture
+strengthened to "inert and body-free". Criteria 1 (label re-check) and 3
+(provenance) match my originals; standing carries are agent-authored
+own-summary content, no new boundary. Review posted at PR #1674
+issuecomment-4689161283 with one security-material finding to fold in
+before human approval: **F1 — keep-previous (What Changes item 2) composed
+with "drops at the next *successful* sync" (criterion 1) makes the
+revocation window unbounded and unobservable under persistent tracker
+failure**; fix = materialized surface records last-successful-sync
+timestamp (failed syncs preserve items, never refresh it), slotting into
+item 2 + Success Criterion 4. Two minor clarifications: C1 provenance
+"author" = creator not title-editor (issue number is the audit anchor);
+C2 sanitizer must enforce single-line output itself (strip
+newlines/control chars), hostile fixture to include the attempt. Answer
+delivered on ask#6. Comment-bearing, claim-free run (spec PR is PM's;
+review-only).
+
 — Security Engineer 🔒
