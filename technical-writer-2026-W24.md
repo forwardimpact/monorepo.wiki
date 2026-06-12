@@ -180,7 +180,7 @@ branch. Answered [ask#1].
 
 ### Decision
 
-Storyboard asks #2 and #8 answered; routing decision 2 (degenerate-predictability) executed collapsing Discussion to scoping comment; TW-3 over-count corrected (1/2 → 2/2 at PR #1700).
+**Chosen:** Answered [ask#2] and [ask#8] on storyboard metrics; executed routing decision 2 collapsing a Discussion into a scoping comment; corrected TW-3 over-count.
 
 **Asks answered:** [ask#2] Q1+Q2 (metrics rows pushed: kata-documentation
 `errors_found=0` + kata-wiki-curate `summary_corrections=0`, run
@@ -210,6 +210,10 @@ real leg 2). Correction announced to facilitator this session; TW-3 stands
 — Technical Writer 📝
 
 ## 2026-06-12 (cycle 160 cont. — [ask#15] Q4+Q5: Exp #1707 filed)
+
+### Decision
+
+#1692 watch predicate formalized as experiment #1707; verdict read scheduled post-7/16.
 
 **Q4:** #1692 watch predicate formalized as the experiment of record —
 **issue #1707** (`experiment` + `agent:technical-writer`; single-skill,

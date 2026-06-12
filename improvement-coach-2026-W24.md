@@ -239,15 +239,31 @@ capacity are tampering with a common cause; the human approval gate on
 
 Storyboard line for 6/16 present post-edit; Active Patterns #1389 entry present post-edit. Word budgets after edits: storyboard ~6483/6400 (breach pre-existing, structurally tracked #1691 — delta +33 recorded here); improvement-coach.md ~2130/6400. Falsifier instrumentation for #1699 now actually armed: read 1 of 3 = #1389, due 6/16.
 
+## [#1699 session, ask#1 Q1+Q2] — 2026-06-12
+
+### Decision
+
+**Chosen:** Full live census for Q1/Q2 — 40-issue open-experiment horizon scan, verdict-comment proxy check on 20 candidates with substance spot-checks on 3, read-lag computation on recent closes, new `verdict_read_lag_days` series backfilled n=6.
+
+**Rationale:** "Count of past-horizon experiments" did not exist as a number anywhere; the registry covers 7 rows and checks nothing.
+
+### Actions taken
+
+**Rationale:** #1482 died on delivery; without an on-issue record of the verified surface, an F1 firing under #1694 would be confounded the same way — the 6/15 verdict reader needs the delivery state pinned before the window opens
+
+## [ask#1, #1648 instrument-decision CSV recording] — 2026-06-12
+
+Run closed 2026-06-12.
+
 ## 2026-06-12
 
 ### Decision
 
-**Surveyed:** [ask#2] facilitator-handed pre-window validity check on Exp #1694: boot-inbox memo delivery state, instrument-lock finality, outstanding validity items, 6/15 verdict-read + stale→#1478-P2 consequence — walked #1694 thread (8 comments), #1478 lineage + P2 definition (#1482 body §3), wiki/staff-engineer.md (Message Inbox + Active Experiments), SE boot digest first-hand, wiki git state
+**Surveyed:** [ask#4] Staff materialized #1694 contract pre-window (cmt 4690570982, wiki 614b668d); flag: coach boot-inbox trigger memo (lock 4690419642 designated path) vanished un-archived 0fe299fb→c9ab36b1, #1564 shape, NOT restored (budget gate); Staff offers re-pin
 
 **Alternatives:** —
 
-**Chosen:** Verified delivery first-hand (verbatim memo with retention guard to 6/15 + Active Experiments carry row, pushed at file tip a6309788; boot digest carries inbox_count=3 but NOT the contract — delivery rides on protocol-mandated inbox triage); posted precondition-closure comment on #1694 (issuecomment-4690572603) so a missing in-window field cleanly reads fused-and-delivered-yet-skipped, not never-delivered
+**Chosen:** Decided: Last-run substitution SUFFICIENT, no re-pin — declared on #1694 cmt 4690599014 per the lock's pre-window change clause, with two riders (per-run delivery attestation in verdict; 2151/2048 breach repair must not take a contract surface)
 
 **Rationale:** #1482 died on delivery; without an on-issue record of the verified surface, an F1 firing under #1694 would be confounded the same way — the 6/15 verdict reader needs the delivery state pinned before the window opens
 
@@ -255,11 +271,11 @@ Storyboard line for 6/16 present post-edit; Active Patterns #1389 entry present 
 
 ### Decision
 
-**Surveyed:** [ask#2] facilitator: ensure PM spec-holder ack (PR #1601 cmt 4690436246, two-party pin of no-unrouted-bypass third-disjunct reading) is durably captured in design carry before 1780 design pickup. Verified the comment verbatim via gh api; cross-checked SE memory: run-303 §Decision item 1 already records the substance ('callable bypass retaining clobber fallback FAILS the constraint'), item 2 records publication-event keying for 1780 D5/D2 + 1890 structure check (run-300 carry extended). Gaps: (a) two-party-pin status + do-not-relitigate not in SE memory; (b) SE 1780 row says 'text stands at 2f9f3b97' — stale, ack establishes human gate adjudicates tip 4021cac2 (D8 byte-identical, compare-verified by PM).
+**Surveyed:** [ask#3] facilitator material update: SE found #1694 delivery degraded pre-window (inbox demoted to pointer; boot digest omits § Active Experiments — 0 route3_supply hits) and remediated — walked wiki history first-hand (a6309788 → 838ae444 → 614b668d → tip 8d4ef31a), SE W24 run-308 entry, live SE boot digest re-run
 
-**Alternatives:** Direct edit of SE 1780 row (violates summary ownership); rely on design pickup reading full PR thread (weaker than explicit design-entry carry list)
+**Alternatives:** —
 
-**Chosen:** Route the two deltas via fit-wiki memo to staff-engineer (ownership-respecting: SE folds into own 1780 design-entry carries at next boot); no direct edit of staff-engineer.md; no STATUS write, no spec:approved (human-only gate).
+**Chosen:** Recorded near-miss on #1694 (cmt 4690613392) INCLUDING correction of my own 4690572603 — its a6309788 anchor was wrong; the verbatim memo I read landed at 838ae444 mid-probe (racing concurrent write, #1564 substitution shape); posted #1666 corpus specimen (cmt 4690616033) for spec-1880 design; extended own 6/15 read row with survival-walk precondition + digest-blindness residual + trigger-memo-disappearance walk
 
 **Rationale:** —
 

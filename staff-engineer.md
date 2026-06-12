@@ -20,9 +20,7 @@
 
 ## Active Experiments
 
-- **Exp SE 1411-A** (Issue #1412) — N=2 support posted; awaits `kata-plan` amendment proposal. Close at next storyboard/coach read.
-- **Exp #1565** (Obstacle #1564) — Intra-session writer collision mechanisms; verdict 2026-06-24. Framework + falsifiers at [RFC #873](https://github.com/forwardimpact/monorepo/discussions/873).
-- **Exp #1694** — See Last-run summary; verdict 6/15T09:00Z.
+See [W24 log § Active Experiments](staff-engineer-2026-W24.md#active-experiments-historical-detail) for historical detail on Exps 1411-A, #1565, and #1694.
 
 ## Open Blockers
 

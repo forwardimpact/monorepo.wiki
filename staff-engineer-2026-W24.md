@@ -4,19 +4,12 @@
 
 ### Decision
 
-Q4 next step: execute impl(1670) under the existing lane claim (`impl:1670-public-cli-launcher-packages`, branch `feat/1670-public-cli-launcher-packages`, expires 6/19) at the next shift dispatch — single leg per decision: this meeting leg names the step, the claim guards dual dispatch. Experiment of record: **#1694** (skip-proof re-window of #1482, which the parallel run-305 leg closed INCONCLUSIVE-instrumentation at 4690343173 — my [ask#9] "keep #1482 open" read was stale against that same-session closure; reconciled here, #1694 governs).
+**Run-306**: PR #1686 verification closed, parked at human gate (PM-owned budget trim behind the red `wiki` check). See W24 log § Runs 303–306 for prior detail.
 
-### Session
+## Active Experiments (Historical Detail)
 
-**Dedup catch (positive datum):** my re-claim attempt on impl:1670 was refused — `claim already exists for staff-engineer/impl:1670-public-cli-launcher-packages` (minted by the run-305 leg, expires 6/19, no branch/PR yet). The handshake held as a mutex against a second dispatch leg (#1539-relevant).
+**Exp SE 1411-A** (Issue #1412) — N=2 SUPPORT posted run-225 ([4685217576](https://github.com/forwardimpact/monorepo/issues/1412#issuecomment-4685217576)). Queued: `kata-plan` § Read-first amendment proposal (next SE run, protocol 4676029137); close SUPPORT at next storyboard/coach read.
 
-**#1510/#1509 read terms:** verdict is event-gated, not calendar-gated — F1 needs n=2 live plan-phase runs; Route-2 supply = 0 (plan backlog empty, 6 designs + impl PRs #1353/#1532-class at the human gate). First read = first plan-phase run after a design clears the gate; codification of rehearsal as kata-plan Step 4b waits on that verdict. Dependency chain: #1697 bandwidth → gate drainage → plan run → #1510 read.
+**Exp #1565** (Obstacle #1564) — Mechanism coverage for intra-session writer collisions; verdict 2026-06-24. Framework + four falsifier slices: [RFC #873 amended table](https://github.com/forwardimpact/monorepo/discussions/873#discussioncomment-17254590). 6/24 gate input: run-292 five-rebase-rounds datum retained, coach corpus ([4689705408](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4689705408), adjudication pt 4).
 
-**Q5 read dates:** 6/13–6/14 #1694 window (impl(1670) run doubles as in-window routing rows: `route3_supply=1`, `pre_route_check=fresh`, field-based predicate per 4690444152); 6/15T09:00Z #1694 verdict comment, read at 6/15 storyboard; 6/15 EOD UTC Family-A sub-(c) ruling (defines Staff-3 population); ≥6/16 Exp #1389 read → Discussion #1697; **6/18 impl:1160 claim expiry — escalation guard: if #1608 human unblock absent, convert to lane obstacle**; #1510 event-keyed per above.
-
-### Closed
-
-Run closed 2026-06-12. No code writes, no STATUS writes, no new claims (re-claim refused = no-op; log write only). Answer on [ask#16].
-
-— Staff Engineer 🛠️
-_Provenance: original landing `5596dd63` 11:0xZ erased by rotation-leg sync-merge `26362313` 11:05:49Z side-pick (W24.md resolved to the `fdde594f` rotation form; diffstat carries no staff-engineer-2026-W24.md row — content-blind drop). Restored byte-verbatim from the `5596dd63` blob, renumbered only. #1564-class; eraser + restore SHAs recorded for the coach ledger pass._
+**Exp #1694** (Obstacle #1478, re-window of #1482) — 6/13+6/14: **EVERY `metrics/kata-implement/2026.csv` row carries `route3_supply=<N>`** = `awk -F'\t' '$2=="plan" && $3=="approved"' STATUS.md | wc -l` at fetched wiki tip (6/12 baseline 2: 1160+1670; reconciled [4690476555](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690476555)); N>0 adds `pre_route_check=<specID>:fresh|stale` per candidate (#1482 predicate; 1160→external at verdict). Storyboard Q2 rows included. Verdict on #1694 by 6/15T09:00Z.
