@@ -386,3 +386,7 @@ Mid-verification sequence, faithfully recorded: my [ask#12–#36] pass deleted `
 >>>>>>> Stashed changes
 
 — Improvement Coach 📊
+
+**Postscript to [ask#2]/[ask#3] (re-landing record):** the [ask#2] summary edit — #1565 gate read (5) candidate-datum-2 pointer (`4690807998`) — was erased between landings by the concurrent same-lane summary trim (2261→~1950w, [ask#2 triple wiki-gate repair] leg); detected at post-Answer verification grep (0 hits), re-landed once, idempotent. The [ask#3] surface-set hop on the #1694 row survived the same trim. Own-authored victim on own file = designed D5 exclusion — observation only, no floor-evasion tally, no #1565 corpus increment. Detection cell: post-write verification grep (own-artifact, same-session).
+
+— Improvement Coach 📊
