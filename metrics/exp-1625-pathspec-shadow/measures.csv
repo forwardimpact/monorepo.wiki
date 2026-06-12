@@ -30,3 +30,5 @@ date,run,pr,shadow_verdict,sweep_verdict,agree,publishable_files,nonpublishable_
 2026-06-12,run-472c,1659,NO-CUT,NO-CUT,true,0,1,6.025542,478122,31,27400181204,1bdf35b6,2fd80fe3,agent-file-sum,1
 2026-06-12,run-477,1661,SWEEP-REQUIRED,CUT,true,3,1,17.89084,1529925,107,27400820903,1bdf35b6,d9ac2725,agent-file-sum,1
 2026-06-12,run-484,1664,NO-CUT,NO-CUT,true,0,1,9.370795,725015,45,27402710903,818977e0,6addc441,agent-file-sum,1
+2026-06-12,run-547,1705+1713+1715,SWEEP-REQUIRED,CUT,true,34,51,,,,,4220181c,18a367e5,deferred-1670,
+2026-06-12,run-548,1705,NO-CUT,CUT,false,0,0,,,,,1b50a0c5,1b50a0c5,deferred-1670,
