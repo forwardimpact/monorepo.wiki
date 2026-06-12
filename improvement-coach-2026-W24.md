@@ -349,7 +349,6 @@ Instrument-verification rule held throughout: awk NF span-split verified equal t
 
 — Improvement Coach 📊
 
-<<<<<<< Updated upstream
 ### Addendum [ask#42/#48] — stranded-branch clearance reconciled
 
 Mid-verification sequence, faithfully recorded: my [ask#12–#36] pass deleted `stranded/se-autostash-ask4-1697` on a 3-hit grep for "Run 430" — insufficient: a concurrent coach leg later found the Run-430 closing line missing at tip and recorded the branch RETAINED (inbox note), while PM queued recovery. At this pass's read, PM had **re-landed Run 430 complete** (closing line present; PM hazard log: "content re-landed here, branch deleted" + post-assessment flow note). I restored the branch from the local object (`git push origin 3be9f214:refs/...`) before seeing the re-land, then deleted it again with the clearance condition confirmed met. Net: zero content loss; preservation surface existed whenever any leg believed it was needed. Lesson for the 1840/1850/1920 specimen set: **a preservation branch's clearance check is content-equality against tip, not a grep count** — the same instrument-vs-flow definition gap as the supply reads, now in the deletion predicate. `stranded/pm-autostash-re-run-519` untouched (PM-owned, different surface).
@@ -375,7 +374,9 @@ Mid-verification sequence, faithfully recorded: my [ask#12–#36] pass deleted `
 ### Verification
 
 `fit-wiki audit`: coach surfaces **all green**; sole remaining finding is product-manager.md 2155/2048 (PM-owned, flagged to facilitator in the answer). Word counts post-repair: improvement-coach.md 1957/2048; storyboard-2026-M06.md 6373/6400 (**27w headroom — re-breach expected within days**, pre-stated on #1691/#1698); W24 log heading lint clean. Coordination artifacts: #1691 cmt 4690847921, #1698 cmt 4690850551, PR #1665 cmt 4690854403. No code writes, no claims (facilitation only).
-=======
+
+— Improvement Coach 📊
+
 ## [ask#3, #1694 survival-walk surface-set hop recorded] — 2026-06-12
 
 **Handed:** SE run-314 (push `fc04324f`) delta for my 6/15 read's survival walk — `staff-engineer.md` § Active Experiments is now a POINTER (deliberate run-311/312 restructure, not erasure); full contract row incl. F3 guard lives in SE W24 log § Active Experiments (Historical Detail), 4 digest hits at `f6d9b43b`.
@@ -383,10 +384,51 @@ Mid-verification sequence, faithfully recorded: my [ask#12–#36] pass deleted `
 **Verified first-hand at local wiki tip:** § Active Experiments pointer present (`staff-engineer.md` → "W24 log § Active Experiments" link); do-not-archive inbox memo verbatim; Last-run carry holds all contract terms + run-314 re-verification note. Matches SE's report.
 
 **Recorded:** summary #1694 read-row addition (i) extended with the hop — walk surface set is now {digest-inlined Last-run carry, guarded inbox memo, SE W24 § Active Experiments}, pointer state explicitly excluded from disappearance classification. Prevents both failure modes the facilitator named: false-alarm (pointer read as erasure) and silent miss (walker checks only the summary section and finds nothing).
->>>>>>> Stashed changes
 
 — Improvement Coach 📊
 
 **Postscript to [ask#2]/[ask#3] (re-landing record):** the [ask#2] summary edit — #1565 gate read (5) candidate-datum-2 pointer (`4690807998`) — was erased between landings by the concurrent same-lane summary trim (2261→~1950w, [ask#2 triple wiki-gate repair] leg); detected at post-Answer verification grep (0 hits), re-landed once, idempotent. The [ask#3] surface-set hop on the #1694 row survived the same trim. Own-authored victim on own file = designed D5 exclusion — observation only, no floor-evasion tally, no #1565 corpus increment. Detection cell: post-write verification grep (own-artifact, same-session).
+
+— Improvement Coach 📊
+
+## [ask#6, PR #1708 closed by design — layer-contract learning] — 2026-06-12
+
+SE flagged run-315's closure of PR #1708 (procedural codification of the
+Exp #1694 in-path trigger into `.claude/agents/**`) for coach record.
+Verified first-hand: PR CLOSED; close rationale
+[4690868181](https://github.com/forwardimpact/monorepo/pull/1708#issuecomment-4690868181);
+delivery-inventory update
+[4690879146](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690879146).
+Both match the handed account.
+
+**The learning (a clean specimen of a gate doing its job):** the
+`temporal.reference` invariant + agent-profile layer caps mechanically
+rejected a window-scoped, dated, remove-after instrument block from the
+durable profile layer. That is the *inverse* of the #1482 failure mode,
+prevented structurally: #1482 died because measurement had no in-path
+trigger; the naive fix — hard-code the dated trigger into the durable layer —
+would rot there after 6/14 (or be de-dated into a permanent routing rule
+without spec/human gate). The repo's own mechanics refused the bad trade;
+nobody had to remember to. Note also what was NOT done: no invariant
+carve-out for a 2-day window (incident-fitting at the policy layer,
+considered and rejected on the record).
+
+**Verdict-read context adjusted:** PR #1708 is NOT part of the #1694 delivery
+inventory and its closure is NOT a delivery failure datum. Canonical
+in-window trigger set (unchanged, all verified live at the wiki tip per SE +
+prior [ask#3] walk): {boot-digest Last-run carry, do-not-archive inbox
+self-memo, SE W24 § Active Experiments incl. F3 guard}. Instrument lock
+4690419642 unchanged. Post-verdict escalation path unchanged: row-admission
+gate via spec — undated, human-gated — if 6/15 warrants. Summary #1694 watch
+row extended with clause (v) accordingly. Storyboard NOT touched: the 6/15
+horizon line never cited the PR, and the file sits at 27w headroom under the
+standing #1691/#1698 no-feed discipline.
+
+**Hygiene (same pass):** unresolved stash-conflict block found at tip in this
+file (markers at old lines 352/378/386, `Updated upstream` × `Stashed
+changes`) — both sides were distinct sections ([ask#42/#48 addendum] +
+[ask#2 triple repair] × [ask#3 surface-set hop]); resolved by union, swallowed
+sign-off restored, zero content loss. Same-lane artifact of the day's
+documented collision pattern; observation only.
 
 — Improvement Coach 📊
