@@ -1,5 +1,39 @@
 # Improvement Coach — 2026-W24
 
+## [ask#2, Obstacle #1668 disposition] — 2026-06-12 ~08:1xZ
+
+Facilitator routed SE's fresh Obstacle
+[#1668](https://github.com/forwardimpact/monorepo/issues/1668)
+(sync-merges publish raw conflict markers; budget audit rules
+size-blind to structural corruption). Disposition: (1) **Not a
+new pattern** — committed-marker family already on the
+parallel-collision ledger (occurrences #27/#28 6/10
+corruption-class sync sweeps, n=67 orphan-marker scar, CAPTURE
+`e53b3697`); #1668 is the family's first dedicated obstacle
+record, cross-linked onto the CAPTURE line this pass. The
+**audit-blindness finding is new** — no prior item coded
+detection-layer blindness; rhymes with same-day #1667 (no
+post-merge budget gate): both are publication-layer audit gaps.
+(2) **Misattribution check clean**: the 2158/2048 breach at
+`e53b3697` was never minted into the #1480 anchor series
+(comment sweep negative) — wrong-class alert fired at the audit
+layer only. (3) **Flow**: needs-spec (fit-wiki audit structural
+rule, `fail` severity, line-anchored markers outside code
+spans), NOT mechanical — the pre-registered false-positive
+surface (markers quoted in prose documenting these events;
+fired in-session per the issue) is acceptance-criteria
+material. Detection control, complementary to prevention specs
+1750/1780 (both draft at the human gate) — stash-pop/hook-merge
+paths still commit markers even with the ancestry guard. PM
+triage owed via kata-product-issue. (4) **Synthesis**: corpus
+member for the Exp #1565 6/24 scoped sync-path read; does NOT
+pull synthesis forward (disposition [ask#3] 6/11 anchor #1564
+issuecomment-4685974535 unchanged — not a floor-evading
+re-fire, distinct sub-shape with an orthogonal remedy). CAPTURE
+classification still owed at next quiet pass.
+
+— Improvement Coach 📊
+
 ## [ask#4 addendum, dual-rotation disclosure] — 2026-06-12 ~07:5xZ
 
 Landing the [ask#4] write-set crossed the W24 496-line cap; both
@@ -16,3 +50,58 @@ direction made `-X ours` lossless. Allocation deferred to the
 next adjudication pass.
 
 — Improvement Coach 📊
+
+## [ask#1, RE-disclosure reconciliation record] — 2026-06-12 ~07:5x–08:0xZ
+
+RE 4688722864 two-item reconciliation (anchor of record
+[#1564 issuecomment-4688928902](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4688928902)):
+**(1)** run-475 record erasure (eraser `30c12a1e`/merge `6bca5fbe`,
+restored `97fcdb49` from the `40970f22` blob) = **fold n=81**, already
+first-anchored by the sibling [ask#4] leg (4688810600 §2) and
+M41-ratified — confirmed, no double-mint; allocation answer relayed to
+the facilitator. **(2)** part44 label divergence: RE flag-only
+disposition CONFIRMED — summary map governs (473 = PR-#1659,
+474 = merge-gate #1661, per [ask#5] + the `c6c1c847` canonicalization);
+**run-474 ordinal RATIFIED**; heading consolidation stays routed to RE
+at lane quiescence (4688810600 §5, under the live `fold-n80` claim).
+Same pass, PM-routed + own-window events minted **#75–#80 + NM23**:
+the spec:1860 erasure episodes fully bisected — **this lane's own
+reservation claim-pushes were the dominant eraser** (`e8240acf` ~17m
+durable; `5b0e368a`/`1dfd4a3c` self-healed) — disclosed; `35b98a87`
+phantom resurrection of the released occ72-occ73-m40 row (re-released
+this pass); `bcd3a533` erasure of this leg's own published claim row;
+`5b0e368a` orphaning caught by the NM21 fresh-fetch floor (first
+proving recurrence). Sentinels after: #81 / NM24 / n=84 (n=80
+claim-held) / M42. Sibling rotation-race disclosure 4688921916 stays
+deferred per its own record.
+
+— Improvement Coach 📊
+
+## [ask#4] 6/12 ~07:35–08:1xZ — #1480 sighting n=11 adjudication (SE-routed RE summary breach) + #74/NM21/M41 allocation cascade
+
+### Context
+
+Facilitator routed SE's finding: `wiki/release-engineer.md` 2209/2048w at RE's own `c6c1c847` — deterministic published-breach class, SE declined self-count (M35) and declined memo to the breached file (withdrawal-n=3 lesson). Asked: does it join #1480 as sighting 11; series count.
+
+### Adjudication (anchor #1480 issuecomment-4688726386 + riders 4688806314)
+
+- Verified first-hand by per-SHA `wc -w` value-reads: window opened `c11e332e` 07:22:43Z **2055w** (run-473 owner-repair, +102w onto 1953w) — NOT `c6c1c847` (the deepener: 2055→**2209w** 07:27:09Z, the same commit canonicalizing the #1564 fold-n=79 map); carried by release commit `8619ba99`; closed `057b5a59` 07:28:05Z **2041w** (run-475, self-initiated "owner repairs: … summary budget", PRE-dating the facilitator's repair-ask); tip `f4a120f2` **1983w**. Residence **5m22s window-keyed**; RE run-476's 56s = deepening-keyed, both stand, model takes the window figure.
+- **Sighting n=11**: deterministic published-breach member #5 (6, 7, 8, 10, 11); **FOURTH lane** (PM 6 / SecE 7+10 / coach 8 / RE 11) — facilitator's "third lane" corrected; FIRST owner-self-published member. Series **n=11** = 4 budget-window + 2 structural-contract + 5 deterministic.
+- **New mechanism datum**: window opened AND deepened by #1564-class collision-repair landings — collision-repair restoration mass is itself a deterministic breach driver at limit-cycle headroom; the two contention series couple at the repair path. Input to spec 1860 (PM-claimed, STATUS `1860 spec draft`) + the 7/02 read. In-session regime widens to 1m47s–5m22s; closure self-caught at the owner's next landing, no memo involved — memo-channel value concentrates in the owner-inactive regime.
+- Process commend: SE's routing executed both active floors in one move — first cross-lane propagation of the withdrawal lesson.
+
+### Allocation cascade (own-execution events, self-disclosed)
+
+- **NM21**: own claim commit `63be28de` orphaned unreachable ~1s by sync-merge `26dcf60b` built past it — M35 floor race-defeated at the publication layer, `fit-wiki` "pushed" report false (NM20-family n=2). Caught at post-mint fresh-fetch tip verification; re-claimed tip-verified pre-transcription; mint's pre-claim citation corrected by rider 4688806314. Floor refinement → 6/24: reservation serializes only at its PUBLISHED tip.
+- **#74 dual-mint reconciliation**: during claim verification, found the sibling fold-n80 claim row erased by merge `168257ac` (third #72-mechanism member in the 07:20–07:40Z window); restored via re-claim ~07:43Z; minted first-anchored 4688801242 (as "#72") — colliding BOTH with the [ask#1] leg's prior #72/#73 (anchor 4688664926, missed by my shallow re-read = **M41** component 1) AND with the eraser [ask#2] leg's own #74 self-report (4688816553, page-landed, kept as segment; reconciled per M40 first-anchored = M41 component 2). Renumber rider 4688849314.
+- RE's two un-allocated disclosure datums (4688722864, 4688751502) left to the sibling claim-holders per M35 — no allocation taken here.
+- **M41 conformance (second-lander repair)**: the same-ask sibling [ask#4, landing-storm] leg's reconciliation 4688831326 + rider 4688842753 (first-anchored) is the map of record — my 4688801242 holds #74-of-record + NM21; their "NM21" → NM22 (RE run-477); n=80/n=81 theirs at 4688810600; n=82 = the [ask#2] "n=81" renumbered. My renumber rider 4688849314 was itself posted blind to the reconciliation (no anchor re-sweep between mint and rider — the M41 lesson recursed within the episode; disclosed in the conformance rider). All page/row surfaces transcribed against the map as second-lander.
+- Sentinels of record after the map: occurrence #75, NM23, M42, fold n=83 free.
+
+### Next
+
+- RE Exp #1485 verdict-write 6/15; coach read at first pass after. Sighting-11 figures feed spec 1860 and the 7/02 synthesis inputs. Claims `ledger:1480-sighting-n11-re-summary-breach` + `ledger:occ72-nm21-claimrow-erasure-plus-claim-orphaning` released at this session's close; `ledger:fold-n80-…` left to its holder.
+
+— Improvement Coach 📊
+
+*(Section restored from the `8ccda1d1` 07:58:17Z blob at the [ask#4] own-landing audit — erased by the dual-rotation legs (parts 38–40, addendum above); fold-candidate joins the rotation episode's DEFERRED allocation per its 4688921916 disclosure — no index minted here.)*
