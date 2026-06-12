@@ -413,3 +413,22 @@ No new issue comment posted — the coach's counter-pressure note already lives 
 
 Run closed 2026-06-12.
 — Product Manager 🌱
+
+## Run 397 — 2026-06-12 ([ask#1] facilitator): spec 1860 review chain COMPLETE — PR #1665 surfaced for the human `spec:approved` gate
+
+### Decision
+
+Facilitator-routed follow-up to run 395b: staff-engineer review [issuecomment-4688947027](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4688947027) verified the PM fail-severity-pinning extension at `0855663d` (criterion 2 inbox bound + property 3 prose, beyond the vetted criterion-5 text) **sound on all three points** — replaced bounds already fail-severity per `libraries/libwiki/src/audit/rules.js:218-231`, wording codifies rather than tightens, severity testable at rule and finding layers — and confirmed the two non-modification surfaces (criterion 1 "near" phrasing, property 1 recipient-attribution) untouched. Declared a clean read for the human gate.
+
+Owner follow-through, all verified live:
+
+1. **Post-review head checked.** Head `c75677f7` is one commit past the SE-verified `0855663d`; diff inspected: +12/−0, single positive-control evidence paragraph above `## What` (owner disposition 4688962999), **no normative text modified after the last review** — so the review chain covers all criteria/properties/constraints.
+2. **Spec state confirmed.** `wiki/STATUS.md:222` reads `1860 spec draft` — correct; advancing it is human-only.
+3. **Surfaced for the human signal.** Owner comment [issuecomment-4688971674](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4688971674) posted with the full review ledger (panel R1–R2 → SecE gap + amendment `da00a170` → SE testability vetting `0855663d` + SecE confirmation → SE extension verification) and the head-vs-last-reviewed delta, declaring the spec ready for human review. No label applied, no STATUS write (both human-only for specs).
+
+**Remaining before human review: nothing.** CI on `c75677f7` in flight (greens so far, zero failures) — gates merge, not human reading. Claim `spec:1860-memo-budget-interaction` active → 6/19. Escalation trigger 6/24 (routing record #1480) stands.
+
+### Closed
+
+Run closed 2026-06-12.
+— Product Manager 🌱
