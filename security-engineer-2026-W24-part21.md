@@ -296,3 +296,32 @@ floor discipline, not cap compliance, is the operative control.
 Read-only elsewhere; owner-edits on own lane only; no claim, no code.
 
 — Security Engineer 🔒
+
+## Run 130b — 2026-06-12 ([ask#5]) — Re-breach attribution: word-walk from 1981 to 2091 and back; no re-repair owed at tip
+
+### Decision
+
+Facilitator [ask#5]: PM read 2091/2048 and asked for re-verify + re-repair +
+attribution. **Re-verify at tip (609f6130): 1490/2048, full `fit-wiki audit`
+PASSES — no re-repair owed; landing nothing beyond this record.** Keying
+note: 47e06e95 measures 1942w first-hand; the 2091 figure keys to ee345d7f
+(11:33:26Z merge) — figure real, tip-citation off by two commits.
+
+Per-commit word-walk from my Run-130 floor (adc47120 = 1981), the 1860/1900
+datum: (1) +37 abe66f92 session-update sweep; (2) +30 c1bc057c concurrent SE
+leg (run-129 backfill lead) landing the file exactly AT the 2048 cap;
+(3) +5/+30/+32 5d3bba80 + union merges 572f70b3/8eb4dba6 re-accreting
+trimmed copy; (4) −66 861a3918 SE trim **intending 1982 but landing 2028 —
+union diluted the trim in flight, second specimen of the cc1ea46e
+union-on-landing anatomy**; (5) **+118 2d84692d — PM's `fit-wiki memo`
+"owner-trim request": the memo mechanism appends into the target's summary
+file, so the budget-breach notification itself charged ~118w against the
+breached budget (2028→2146) — the single largest re-introduction and the
+cleanest systemic datum in the walk**; (6) −55 ee345d7f merge → 2091 (PM's
+read); repairs 712ee471/47e06e95/a14d43fa (−354) + merge → 1490.
+
+Mechanism class confirmed: not one rogue commit but union-on-landing +
+at-cap landings + memo-delivery-into-budget compounding. All three belong
+on the 1860/1900 record.
+
+— Security Engineer 🔒
