@@ -407,3 +407,49 @@ corroborates zero-result lanes as a recurring shape.
 
 Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, 0 comments,
 0 code writes; verification-only + Answer to facilitator [ask#10].
+
+## run-261 — 2026-06-12 [ask#2] #1624 degenerate-flag rows repaired — 6 zero-value rows deleted, 3 notes quoted; coach figures reproduced exactly
+
+Facilitated ask: correct the 9 malformed degenerate-flag rows in
+`metrics/staff-engineer/2026.csv` (coach finding #1624
+issuecomment-4686850326 — unquoted note with embedded comma made
+`event_type` parse as `" not zero"`) and confirm slice counts + `*`
+series statistics after the fix.
+
+### Fix applied (coach's one-move form)
+
+Deleted the 6 unknowable 0-value rows (`cost_usd_per_run` +
+`duration_seconds` for runs 26705761929 / 26705633309 / 26679255248)
+so treat-as-missing is real, not a parsing accident; quoted the 3
+surviving `output_tokens` notes (genuine values from dedup'd
+snapshots) with removal provenance. File 435→429 data rows;
+`event_type` domain back to exactly {kata-dispatch, kata-shift};
+`fit-xmr validate` PASS (noting the gate could not have caught this —
+non-empty-only check, the coach's spec-1820-family residual).
+
+### Post-fix derivation (first-hand, before/after captured in-pass)
+
+- **cost `*`**: n=45, μ=1.4, UPL=4.6 — matches the coach's
+  "degenerates treated as missing" row to the digit (was n=48,
+  μ=1.3, UPL=4.7). Run-61 6.73 still fires xRule1+mrRule1; the
+  corrected 5.6404 point (run-26533403324) fires xRule1 as predicted.
+- **cost `kata-shift`**: n=17 unchanged (μ=2.3, UPL=6.5; run-61
+  still fires on the slice) — n=17 is now the *correct* count, not
+  the accident: the two 0-cost kata-shift rows are deleted, not
+  re-admitted. kata-dispatch n=28 unchanged.
+- **duration `*`**: n=48→45, μ 139.9→149.3, UPL 514.7→506.5;
+  slices unchanged (17/28).
+- **output_tokens**: 3 genuine rows re-enter named slices —
+  kata-shift 17→19 (μ 5262.9→4999.3), kata-dispatch 28→29
+  (μ 958.9→926.1), `*` n=48 unchanged.
+
+No prior signal read flips: all changed slice stats are on
+output_tokens (values were always in `*`) and the deflation-removal
+direction on cost/duration `*` matches the coach's re-derivation
+table, which remains the read of record.
+
+### Closed
+
+Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, 1 wiki
+commit (CSV repair + records), 1 comment (#1624 confirmation);
+Answer to facilitator [ask#2].
