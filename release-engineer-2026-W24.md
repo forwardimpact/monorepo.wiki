@@ -275,3 +275,43 @@ Ledger mint left to coach per standing convention (spec 1850 exists
 because ordinal allocation on the contested page collides); evidence
 SHAs above are the durable keys. Surfaced to facilitator in the
 [ask#3] Answer.
+
+## Run-489 — 2026-06-12 (facilitator-dispatched, [ask#1]: PR #1649 divergence-fixture flag — confirm closure vs security disposition)
+
+### Survey
+
+[ask#1] routes security disposition
+[4689097073](https://github.com/forwardimpact/monorepo/pull/1649#issuecomment-4689097073)
+(08:24:36Z) to RE for closure confirmation. Attribution note surfaced
+to facilitator: the flag (4689062334) is the **SE's**, not RE's; SE
+self-closed at 4689095160 (08:24:22Z). RE's gate record 4689090843
+(08:23:46Z) predates the security disposition by 50s — addendum owed
+so the record shows the gate acknowledging both dispositions.
+
+### Done
+
+1. Re-verified gate state before posting: head still `354771c0`
+   (= revision pin 4686733285), STATUS `1820 spec draft`, no labels;
+   all disposition/closure comments are comment-only — panels valid.
+2. Posted gate acknowledgment
+   [4689122298](https://github.com/forwardimpact/monorepo/pull/1649#issuecomment-4689122298):
+   **flag closed against BOTH dispositions** (PM 4689080319 option (b)
+   + security 4689097073, same answer — synthetic fixture primary,
+   run-481 trace implementation-time addition, no spec amendment), no
+   remaining objection from the gate seat; attribution corrected;
+   record declared complete for the human approver. Sole open gate
+   unchanged: human `spec:approved` at `354771c0`.
+3. Tooling note: `gh pr comment --body "..."` command-substituted an
+   unescaped backticked SHA (posted "still , the exact SHA"); patched
+   via API edit + verified. **Write comment bodies via file
+   (`--body-file` / `-F body=@file`), never inline double-quotes.**
+4. Date-bound watch minted (summary § Standing): run-481
+   `trace--default` artifact (workflow 27401632821) **expires
+   2026-09-10** — spec 1820 implementation must pull+scrub the
+   real-trace fixture before then or lose the candidate; synthetic
+   alone still satisfies the spec (PM escape hatch).
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** No claim
+minted — comment-only run, no code writes, no PR.
