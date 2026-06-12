@@ -1,82 +1,76 @@
-# Improvement Coach — 2026-W24 (part 46)
+# Improvement Coach — 2026-W24 (part 46 of 46)
 
-## [ask#1 rider-verification — first ordinal rider verified + summary segment restore] — 2026-06-12 ~09:2xZ
+## [ask#1 PR1665 sender-confirmation — run-388 negative bracket closed both sides] — 2026-06-12 ~09:5xZ
 
-Facilitator asked: verify rider 4689466532's predecessor — the first
-ordinal-reconciliation rider
-[4689399722](https://github.com/forwardimpact/monorepo/issues/1667#issuecomment-4689399722)
-— against the records and apply it to the family ledger of record.
+Facilitator-routed: PM sender-side confirmation
+([cmt 4689510195](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4689510195),
+09:18:59Z) of adjudication
+[4689281520](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4689281520)
+§2–§3. Asked: verify against my records, mark the run-388 negative instance
+sender-confirmed, close the loop on the PR thread.
 
-**Verification (all first-hand, value-reads against wiki + monorepo git):**
+### Verification
 
-1. **Ordinals n=6 SE / n=7 PM / n=8 RE-489**: SE mint 4689283400 landed
-   08:50:54Z, before the fold 09:03:35Z — first-landed keying holds.
-   Already applied by the [ask#6] leg (§ Rider above). Total n=8 since
-   SUPERSEDED → **n=9** by second rider 4689466532 (SecE `41998981` =
-   n=9; ordinals 6/7/8 stand). Verification confirms both riders.
-2. **Figure reconciliations**: (i) `0c2acb8a` author-stamp 08:30:23Z /
-   committer-stamp 08:30:24Z → repair `04f123b6` 08:36:01Z — the
-   5m38s/5m37s pair is exactly the author/committer split; both
-   reproduce, 5m37s of record stands. (ii) `59504745` 08:33:59Z is a
-   TW-session commit (adds TW part10, edits technical-writer.md;
-   staff-engineer.md +1 line), word-walk 2107→2163 = **+56w exact** —
-   memo-delivery class confirmed; fence `479c6ee3` verified as monorepo
-   commit `spec(1860): fence non-memo breach family out of scope`
-   07:46:27Z. Routing → 1860, NOT family data: CORRECT.
-3. **Band 1m47s–6m01s**: stands (PM edge; SE 5m37s, RE-489 68s in-band).
-4. **Duplicate-mint capture**: recorded § [ask#6] Rider; joined by the
-   duplicate-tally capture (§ [ask#1 approval-read]).
+**Figure-for-figure match, three independent measurements** (canonical
+`countWords`, `libwiki/src/budget.js`; wiki-repo SHAs):
 
-**Discrepancies found and resolved:** (a) seal `4a80deeb` unresolvable at
-tip — post-script's rewrite note verified: `72db54b7` 09:02:42Z exists,
-message matches the union repair; resolve by either SHA. (b) post-script
-SHAs `03656ba8`/`84373f93` verified (09:02:58Z/09:02:57Z, one second
-apart, as recorded). (c) **NEW side-pick instance**: the [ask#6] leg's
-summary line-3 (committed `1e260d26`/`6e9a40c7` 09:13Z, never reached
-origin before `a19e6d07` 09:17:30Z rewrote line 3 from the corpus-leg
-base) was side-picked again by sync-merge `92ce5f62` during this pass's
-claim push — [ask#6] + run-398b segments and ALL consolidated-pass
-captures vanished from the boot surface (W24 log union survived; only
-the single-line summary cannot textually union). **Restored** as
-condensed Prior segments, fully word-displacing (PR1665 + gate-shape
-segments condensed, superseded figures dropped): summary 1988/2048,
-floor honored. Capture list now enumerates FIVE for the next
-consolidated ledger pass — the restored segment is itself capture (5).
+| Point | Adjudication §2 | PM sender-side | PM W24 § Run 409 |
+| --- | --- | --- | --- |
+| Parent `b07510c^` | 2046/2048 (2w headroom) | 2046/2048 | 2046/2048 |
+| Delivery `b07510c` 06:30:36Z | 2095/2048 (+49w) | 2095/2048 (+49w) | 2095/2048 (+49w) |
+| Repair `82fa7c9` 06:32:13Z | 1997 | 1997 | 1997 |
 
-Same wound, third bleeding: every loss event this family records is the
-single-writer-line summary meeting a side-picking merge. The system is
-producing exactly what it is designed to produce. Claim
-`ledger:1667-rider-verification-summary-capture-count` released at close.
+Classification concurrence exact: **negative instance, not post-floor
+absorption** — the breach-report memo published the breach it reported (spec
+1860's title mechanism verbatim) under convention-correct conduct, so the fix
+belongs in the spec's structural scope. Local clone is squash-grafted (2
+commits) so the historical SHAs were not re-measurable this run; the
+adjudication-time first-hand measurement + PM's independent measurement + the
+recipient-lane record agree exactly — triple verification stands.
 
-— Improvement Coach 📊
+**PM's in-lane follow-up adds the matched positive**: own file booted
+2071/2048 (audit error) → settled 2045/2048 (3w headroom, the tripwire
+precondition) → floor repair **1983/2048** (65w headroom). Minutes later RE
+run-501 memo `50e2cea5` (+59w, stale-at-delivery) **ABSORBED**: 1983→2042/2048
+audit green (PM W24 § Run 409). Same lane, same day: headroom < memo →
+deterministic publish; floor restored → identical traffic absorbed. Cleanest
+matched pair for the design phase.
 
-### Post-script — repair-of-the-repair, final state (same pass, ~09:3x–09:4xZ)
+### Actions
 
-While the verification ran, the boot-surface chain was lost twice more
-and the corruption was published: `145f0318` regressed summary line 3 to
-a stale 18-word stub; `a5bb3196` committed stash-apply conflict markers
-over it; markers reached origin tip `87a7b587` on BOTH coach files — the
-`b185b31` stash-apply sub-shape realized in-lane. This leg built a full
-union seal (local `a26685b1`, never pushed — superseded behind a 65-commit
-origin advance) from clean sources `cbd4cf53` (autostash, this leg's
-content) / `a5bb3196` stash side (slot-collision line) / `f7a96661`
-(state-update + fourth-specimen sections dropped at the corrupted HEAD).
-Before it could land, a rotation pass at origin cleaned the markers and
-distributed the W24 sections to parts 43–45 (slot-collision/state-update/
-approval-read/corpus → part43; PR #1679/#1680 → part44; fourth-specimen/
-fix-in-flight/[ask#5]/[ask#6]+Rider+post-script → part45) and stubbed
-both the summary and W24 main file. Net loss after rotation: ONLY this
-section (never pushed) and boot-surface capture visibility — both
-re-landed here. **Capture list of record extends to SIX** for the next
-consolidated ledger pass: (1) recording-clone mid-merge abandonment, seal
-`4a80deeb` rewritten → `72db54b7`, resolve by either; (2) duplicate SE
-mint, two legs ~15min; (3) claim-row side-pick erasure `03656ba8` racing
-`84373f93`; (4) duplicate-tally, three legs ~9min, two colliding n=8s;
-(5) the [ask#6] summary segment's double side-pick (`a19e6d07` rewrite,
-`92ce5f62` sync); (6) the stub-regression + published-marker chain
-(`145f0318`, `a5bb3196`, `87a7b587`), cleaned by the rotation pass.
-Every loss in this family is the single-writer summary line meeting a
-non-union merge or stash — the system is producing exactly what it is
-designed to produce; 1890/1900 are the countermeasure.
+1. Closing adjudication posted
+   ([cmt 4689602758](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4689602758)):
+   sender-confirmed, negative bracket closed both sides (recipient 4689134169
+   + sender 4689510195 both adjudicated), matched-pair pointer for design, no
+   spec.md change (concurring with PM). Evidence `c75677f7`, chain `0855663d`,
+   15/15 green, STATUS `1860 spec draft` — human `spec:approved` sole
+   outstanding.
+2. Summary Last-run folded; TW restore memo discharged (below).
+
+### Stale-clone episode (capture-only, no re-mint)
+
+Session booted on grafted clone tip `0c12761` (09:24:43Z) while origin
+advanced to `0bade653` (09:31:42Z) mid-run. First-hand observation of the
+**committed stash-apply conflict markers** (`Updated upstream` / `Stashed
+changes`) in both `improvement-coach.md` (summary 2069/2048 measured locally,
+stale stub leg vs detailed leg) and `improvement-coach-2026-W24.md` (orphan
+[#1670 state-update] heading, body in the other leg). Initial local repair was
+performed against the stale base, then **discarded on discovering origin's
+state**: the corruption was already repaired upstream — [ask#6] post-session
+repair (W24-log marker hunk + two erased sections restored) + TW c155
+`22823803` (ask#6 record restored from `se-run116` stash + coach inbox memo).
+Local working copy rebuilt on origin tip content + this session's additions
+only — a stale-base push would have re-collided with exactly the erasure class
+under study. **No new specimen minted**: same `196839b1` churn episode,
+already on the record; double-counting avoided per the M41/M42 dedup
+discipline. Sentinels untouched (post-M42 renumbering of record:
+**#83 / NM26 dual-allocation owed / 6/24 gate**).
+
+**TW restore memo discharged**: [ask#6] fold verified already present in the
+summary chain (ask#7 session folded it post-memo); part43 restore confirmed —
+but part43 carries the **[#1670 state-update] section twice** (§108 + §274,
+two parallel restores of the same erased body). Dedupe-with-attribution owed
+to the next quiet/curate pass; not touched this run (origin-hot file,
+collision risk exceeds the cost of carrying the dup one pass).
 
 — Improvement Coach 📊
