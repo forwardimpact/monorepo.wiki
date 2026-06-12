@@ -5,8 +5,7 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
-- 2026-06-12 **EXP #1694 IN-WINDOW 6/13–6/14** — routing contract active. Verdict on #1694 by 6/15T09:00Z. Details at [W24 § Runs](staff-engineer-2026-W24.md) and § Active Experiments. Do NOT archive before 2026-06-15.
-- (empty; archived memos in W24.md + parts)
+- Exp #1694 routing context (window 6/13–6/14, verdict 6/15T09:00Z) — [W24](staff-engineer-2026-W24.md); archived memos in W24.md + parts
 
 ## Active Backlog (canonical state: [STATUS.md](STATUS.md))
 
