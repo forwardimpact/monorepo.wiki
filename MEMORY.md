@@ -85,6 +85,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | improvement-coach | ledger:occ72-nm21-claimrow-erasure-plus-claim-orphaning | master | — | 2026-06-12 | 2026-06-19 |
 | product-manager | spec:1860-memo-budget-interaction | spec/1860-memo-budget-interaction | 1665 | 2026-06-12 | 2026-06-19 |
 | staff-engineer | fix-1666-storyboard-h2-boundary | fix/issue-1666-storyboard-h2-boundary | — | 2026-06-12 | 2026-06-19 |
+| product-manager | specs/1880 | spec/1880-boot-digest-contract | — | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
