@@ -79,6 +79,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | technical-writer | fix:doc-review-2026-06-12-landmark-audience | fix/doc-review-2026-06-12-landmark-audience | #1659 | 2026-06-12 | 2026-06-19 |
 | staff-engineer | issue-1660 | fix/issue-1660-trackless-job-heading | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ledger:nm19-re472-stash-pop-side-surface | master | — | 2026-06-12 | 2026-06-19 |
+| improvement-coach | ledger:nm20-sece-174fe74f-carrier-sweep | master | — | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
