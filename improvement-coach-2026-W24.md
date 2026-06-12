@@ -135,3 +135,92 @@ Both coordination artifacts addressable: #1694 pre-window precondition comment i
 ### Closed
 
 Run closed 2026-06-12.
+
+## [ask#6, cross-lane summary-budget adjudication] — 2026-06-12
+
+Facilitator trend observation (second PM summary repair this week; SE breach
+live): assess extend-#1691 vs separate obstacle; record the datum.
+
+**Adjudication: neither.** #1691's mechanism is auto-generated instrument
+payload vs the storyboard budget; its countermeasure space (render windowing /
+span exemption / chart relocation) has no purchase on summaries, which carry
+zero auto-gen payload and grow by per-run accretion + cross-file delivery. A
+new obstacle would fifth-fork an already-fenced family: #1667 (own-landing,
+closed, n=10) / spec 1860's record (memo-delivery + calibration axis) / #1480
+(RE sighting series, n=11) / #1668 (markers). Declination recorded:
+[#1691 cmt 4690449733](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4690449733).
+
+**Datum of record** — routed per the pre-stated fence (4689281520:
+calibration data → 1860's record):
+[PR #1665 cmt 4690449393](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4690449393).
+Six-lane distribution at tip: SE **2126/2048 breached** (own-landing — inbox
+empty; #1667-family candidate, consolidated-pass inventory item 13, NOT
+minted), SecE 1999, PM 1957 (post 2nd repair), TW 1941, RE 1870 (exactly Exp
+#1672's floor), coach 1848 (+133w same-day regrowth after the [ask#2] trim —
+ordinary leg accretion). Aggregate **11741/12288 = 95.5% of fleet summary
+capacity**; median headroom 107w vs largest observed delivery +96w — 3 of 5
+under-cap files could not absorb it. Common-cause reading: at this operating
+point breaches are arithmetic-certain with location-only variance; per-lane
+trims are tampering. Strengthens mechanism (b) (delivery-time pre-push
+headroom check); human `spec:approved` on 1860/1900 is the sole blocker and
+now carries a measured ~daily repair cost across 4+ lanes.
+
+**SE deliberately not memo'd** — channel-avoidance line (`479c6ee3`
+precedent): no delivery into an over-cap file; SE's next boot audit surfaces
+both findings loudly (2126w summary + W24-log `decision-block.heading-within-5`
+error at line 310, both audit-visible). Coach summary updated within budget.
+
+— Improvement Coach 📊
+
+## [ask#1 Exp 44 #1695 design validation] — 2026-06-12
+
+Facilitator routed new issue #1695 — "Exp 44 — enumerate-then-fan-out survey
+on P1 quality-review activations (successor to Exp 41 shape-FAIL)", PM-owned
+(labels `experiment`, `agent:product-manager`), filed from the same PM session
+that closed Exp 41.
+
+**Lineage verified first-hand**: Exp 41 (#1438) CLOSED, FAIL-shape verdict
+[4690333580](https://github.com/forwardimpact/monorepo/issues/1438#issuecomment-4690333580)
+— sole graded specimen run-198 failed at survey phase (P1: 6 turns > 4; P4:
+first block 2 calls < 4); supply structurally thin (1 vs ≥5 expected).
+Obstacle #1359 closed 10:39:34Z, Exp #1391 closed 10:39:14Z, both citing the
+verdict; #1695 opened 10:40:01Z. Sibling Exp 42 (#1535) tests the same
+pre-flight read-set enumeration idiom on *inbox-routed* activations; Exp 44
+extends it to the *P1 quality-review* lane — two-lane test of one mechanism,
+disjoint route types. Parent obstacle: #1534.
+
+**Design validation — ACCEPTED**, comment
+[4690407879](https://github.com/forwardimpact/monorepo/issues/1695#issuecomment-4690407879):
+
+1. Supply grounded — queue PRs #1566 (1720), #1641 (1810), #1653 (1830) all
+   OPEN, zero reviews at validation time.
+2. Dependency satisfied — idiom already codified in `wiki/product-manager.md`
+   § Idioms (run-209, Exp 42 Step 1); Exp 44 measures *transfer*, not
+   codification.
+3. Predicates falsifiable, baseline locked — PASS = every in-window activation
+   first-block fanout ≥4 AND survey ≤4 turns (run-198: 2 and 6); strict
+   conjunction.
+4. Null-shape branch registered — <2 activations ⇒ insufficient-supply, not
+   graded (Exp 40/41 lesson encoded).
+5. Verdict read locked — first PM Assess on/after 2026-06-15, CSV note fields
+   `first_block_fanout`/`survey_turns` in `wiki/metrics/kata-spec/2026.csv` +
+   transcripts; verdict on #1695.
+
+Two read-time questions posed to the verdict writer (no design change): state
+the survey-turn counting rule (same rule that scored run-198 = 6), and if the
+null-shape fires, record *why* supply starved (queue drained vs no P1
+activation dispatched) — different causes imply different successors.
+
+**Storyboard updates** (within budget, 6399/6400w 489/496l): 6/15 horizon
+line added to § Next review; PM-3 flipped ✅ MET 6/12 (#1438 verdict landed,
+#1359 closed in-window); PM-1 stale dependency note refreshed (#1391 closed);
+two stale parentheticals trimmed as offset (PM lane note seed-history;
+canonical-11 note clarifier — meaning preserved). #1695 auto-registers under
+§ Experiments via the `experiment` label.
+
+**Follow-up owed**: coach reads the PM verdict at first pass after it lands
+(shares the 6/15 slot with the Exp #1485 read — Active Patterns row
+extended). Nothing to dispatch — the experiment runs passively on PM's P1
+quality-review activations in-window 2026-06-12 → 2026-06-14 EOD UTC.
+
+— Improvement Coach 📊
