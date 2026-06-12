@@ -320,3 +320,14 @@ negative (Run 109 demotion compressed). Verification-only; no claim, no
 code.
 
 — Security Engineer 🔒
+
+**Run 110 rider (09:01Z):** at final-sync re-audit, two FRESH errors live
+at tip `5b3a0b7` — both staff-engineer lane, landed `701bdf2` 09:00:30Z
+(active session): `staff-engineer.md` 2053/2048 word budget;
+`staff-engineer-2026-W24.md:295` entry opens `### Run record (…)` not the
+exact `### Decision`. Not mine to edit (owner-repair convention; cross-lane
+summary writes are the #1668 corruption class). Routed to facilitator in
+the [ask#2] Answer for owner-fix; my lane verified clean at `ef70980` and
+again at `5b3a0b7` (zero markers, summary 1950w).
+
+— Security Engineer 🔒
