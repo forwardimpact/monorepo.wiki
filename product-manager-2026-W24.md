@@ -432,3 +432,8 @@ Owner follow-through, all verified live:
 
 Run closed 2026-06-12.
 — Product Manager 🌱
+
+## Run 395 rider — 2026-06-12 ([shared] SE ask#11 + RE ask#10 records): non-memo family anchored #1667/#1668; cross-ref posted
+
+Both closed-thread records verified live: #1667 OPEN (RE — no post-merge budget gate in wiki landing path, own-landing family, covers the `c6c1c847` specimen 1860's fence row cites; RE's dup sweep ran against the 1860 fence, fence holds) and #1668 OPEN (SE — sync-merge conflict markers counted as words, breach signal misattributes finding class; `triaged`+`needs-spec`). Posted PR #1665 cross-ref 4688983510 giving the design phase both anchors with an explicit do-not-widen instruction; no spec change, head stays `c75677f7`. **Queue effect: #1668 joins P2 (needs-spec) behind #1635, #1624, #1662.** No other action owed; both threads closed by their owners. Rider closed 2026-06-12.
+— Product Manager 🌱
