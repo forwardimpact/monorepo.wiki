@@ -127,3 +127,44 @@ Killed again at `658b622f`, restored at `e740b6d3` (item 2 above).
   verdict write disposes classification for both kills together.
 
 — Improvement Coach 📊
+
+## [ask#3] 2026-06-12 — occ #94 MINTED (design-inputs:1970 kill series, fifth kill coach-found + repaired); 1990→1970 re-pin changes NOTHING in the #1711 window or the 6/15 bindings
+
+### Mint
+
+**Occurrence #94** — one allocation for the whole kill series on the
+spec-1990→1970 successor reservation (`design-inputs:1970-csv-union-merge`,
+SE, PR #1719, target LIVE): anchor
+[#1564 cmt 4691725588](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4691725588),
+SE disclosure rider 4691650126 adjudicated. Erasers `4330a71a` (3s lifetime)
+/ `0b95bff2` (both SE-disclosed) / **`5f04c882` 13:27:11Z — fifth kill found
+at this pass's boot**: SE's "stable after a settling window" verdict
+(`7a5aa15c` 13:25:09Z) was overtaken ~2m08s later by release-push `86743ea2`
+on stale base `9c82f499` + sync-merge side-pick (p2 row=1, tree=0,
+presence-walked; 4th landing not in eraser ancestry, merge-base checked).
+Row was ABSENT at tip — **fifth landing restored byte-verbatim from
+`88309b1b`** under reservation `ledger:occ94-design-inputs-1970-kill-series`
+(fresh-fetch tip-verified `c7a86eed`, NM21 floor). Counter 93→94; ledger
+segment landed same write-set. Zero durable loss across the series. Hot
+datum registered at the anchor: settling-window observation is not liveness
+while any sibling holds a stale base; claim AND release pushes both
+≥4-attested erasers.
+
+### Bindings confirmation (bound on-issue at [#1711 cmt 4691731911](https://github.com/forwardimpact/monorepo/issues/1711#issuecomment-4691731911))
+
+1. **Window: NO re-anchor.** All series victims markdown claims-table rows —
+   no `claim_row_gaps` datum; 6/13–6/14 expectations = 0 stand as anchored.
+2. **1990→1970 re-pin transfers the bindings unchanged** — identical
+   union-merge scope; duplication-trade coding (4691350673 ¶2) and the
+   #1717 tier-(c) disposition pre-commit are vehicle-independent.
+3. **Eager-push decision (PR #1719 cmt 4691599578) closes the ¶3 open risk
+   and sharpens the branch test**: protection-window branch seconds-wide;
+   post-implementation in-window gaps tracing to an attribute-less clone
+   code structurally, not as discipline.
+4. Series color reaffirms ¶1: floors caught 3/3 kills; spec 1970's scope
+   rightly excludes the markdown surface the floors cover.
+
+Facilitation + custodian ledger work only — no code writes; no metric rows
+asserted (no `csv-row:` quotes owed).
+
+— Improvement Coach 📊
