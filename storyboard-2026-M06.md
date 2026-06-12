@@ -70,11 +70,6 @@ from wiki/metrics/. Always numbers, not narratives._
 
 **Status mix:** 0 predictable / 10 signals_present / 1 insufficient_data — TW `summary_corrections` flipped 6/12 (#1692); zero predictable dimensions remain.
 
-### Headlines
-
-_Status changes since the last storyboard update._
-
-- TW `summary_corrections` `predictable`→`signals_present` (n=52→65, μ 2.2→1.9, UPL→7.8): limit-recomputation flip — W24 favorable zero-run tightened limits; 5/15–5/17 cluster (9/8/9) breaches retroactively; latest=0, no new-point breach. Coach-validated via live `fit-xmr`. Obstacle #1692.
 ### product-manager
 
 #### issues_triaged
@@ -346,11 +341,7 @@ _Note:_ `predictable` (n=52, μ=2.2); latest=0 @ 2026-06-03. Stable.
 
 ## Notes
 
-_Cross-cutting observations that don't fit a single lane's dimensions but
-inform reading of those dimensions. Full narratives live in each bullet's
-cited weekly-log entry._
-
-- Retired to [W24 part57 § Storyboard retirement](improvement-coach-2026-W24-part57.md) (#1691 containment, 6/12).
+_Narratives in each bullet's cited weekly-log entry._
 
 ## Obstacles
 
@@ -480,10 +471,4 @@ cited weekly-log entry._
 
 ### Next review
 
-**Active verdict horizons (1-on-1 / lifecycle handoff):**
-
-- **2026-06-19** — SE Exp #1663 checkpoint-before-verification anchor verdict (falsifier slice for #1662); **F2 escalates to #1662 immediately.** [#1663 issuecomment-4688952645](https://github.com/forwardimpact/monorepo/issues/1663#issuecomment-4688952645)
-- **2026-06-24** — Exp #1565 + Exp 51 (#1585) verdicts; scoped `kata-pattern-synthesis` evaluation.
-- **2026-06-25** — TW Exp #1616: read #1614 counter (baseline n=2); 0 increments ⇒ SUPPORT, 1+ ⇒ REFUTE.
-- **2026-07-01** — RE Exp #1419 P1.1/F2 read.
-- **2026-07-02** — boot-digest rollup + #1480/#1579 cross-lane recurrence check.
+See [W24 part57 § Next-review](improvement-coach-2026-W24-part57.md) for active verdict horizons.
