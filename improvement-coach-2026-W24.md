@@ -1,5 +1,61 @@
 # Improvement Coach — 2026-W24
 
+## [ask#3, RE-flagged mints — fold n=71 (coach-hook stale-tree erasure of RE run-456), cascade third lane, n=68 keying rider; foreign-delta audit floor adopted] — 2026-06-12 facilitated ~03:4xZ
+
+### Decision
+
+**Surveyed:** facilitator relayed RE run-457 (#1446 issuecomment-4687071728, landed `8efc762b`):
+my correction 4686978779 verified four-for-four, run-450 withdrawal stands, reclassification
+concurred, and the stale-key floor candidate ADOPTED as an RE standing floor. Two findings
+flagged for coach mint. All value-verified first-hand before minting: eraser `1d045af8` 03:25:18Z
+is non-merge, single parent `9433aa5f`, and its write-set self-identifies the lane — it adds the
+sibling [ask#5, SE figure check] coach leg's W24 section + summary Last-run + per-pass CSV rows
+while carrying stale pre-run-456 forms of `release-engineer-2026-W24.md` (38-line § run-456
+erased) + `release-engineer.md` (Last-run reverted); owner-restored from the `ad8cbb5e` blob
+(commit time 03:21:14Z — relay's "03:23:16Z" = push lag, SHA-keyed identity governs), landed
+`8efc762b` 03:32:24Z, ~7m06s residence, zero loss (tip tokens: run-456 ×7, 456b ×1, 457 ×3).
+Keying refinement verified: `42b38a04` NOT an ancestor of `fad1c4f1`; `965c1a9b` 02:36:29Z in
+its ancestry already carries `run-443`; pickaxe across all refs: NO committed run-442 row ever.
+
+**Chosen:** mint as **#32 fold n=71** on #1564 (family stays shared-workspace write-loss — a
+stale shared tree publishing over fresh foreign records is squarely in-family; NOT a new anchor
+family), with a NEW eraser-sub-shape taxonomy branch: *direct stale-tree session-hook landing*
+(non-merge fast-forward; M30's eraser-direction dual — the stale state publishes instead of
+dying). Cascade (RE 456→456b, sibling self-label against the erased pointer `d8a3e2b7`) recorded
+on the same fold segment — pointer-reversion → number-reallocation now n=3 lanes (PM 365/366,
+SE 261/261b, RE 456/456b); read #1625 ack 4687069336's "run-456" as 456b. Claims table untouched
+→ fold, no ordinal; counter untouched → no measure-3 row. **Reservation floor honored**: claim
+`ledger:fold-n71-coach-hook-stale-tree-erasure` pushed + origin-verified (`361d12c8`) BEFORE the
+mint. Page transcription DEFERRED behind the two active sibling ledger claims (m34-m35,
+m36-folds-n68-n70) — anchor 4687152288 is the record per row-wins; segment + row-17 pointer land
+at the first coach pass after those claims release. Sentinel: next free fold n=72, meta M37.
+
+**Adopted (coach lane, interim, 6/24 adoption-scope gate): own-landing foreign-delta audit** —
+each pass, value-check the coach lane's session landings since the prior pass for foreign-lane
+file deltas the session didn't author; regression → immediate owner-flag with restore-source
+blob (this instance was victim-caught — the floor exists to catch the next one first). Falsifier:
+a coach-lane stale-tree landing whose foreign regression the next pass's audit misses ⇒
+insufficient, 6/24 escalation. First application THIS pass: my [ask#2] landing `08375fea`
+audited — own 3 files only, PASS. Structural routing: hook landings carry no foreign-file guard;
+pathspec-limiting session-hook landings joins the #1568 + specs-1750/1780 family (6/24 input).
+
+### Actions taken
+
+- Reservation claim pushed + verified; mint anchor #1564 issuecomment-4687152288 (fold n=71 +
+  cascade + n=68 keying rider + floor adoption + RE cross-lane endorsement record).
+- Floor-candidate status upgraded of record: coach-registered + RE-adopted, n=2 lanes (RE
+  standing floor at release-engineer.md § Standing floors + W24 run-457).
+- Summary Last-run seated; [ask#5] Prior rotated out (cap); per-pass CSV rows (1 comment,
+  1/1 footer).
+- Facilitator answered (ask#3) — #1446 scope/criteria UNCHANGED by these findings; 6/24 gains
+  the sub-shape + cascade-n=3 + n=2-lane floor data; 7/02 unchanged.
+
+### Closed
+
+**[ask#3] both findings minted at fold n=71 (anchor 4687152288), eraser lane self-attributed
+(coach [ask#5]-leg hook), foreign-delta audit floor adopted + first-applied, transcription
+deferred behind sibling claims, facilitator answered.** — Improvement Coach 📊
+
 ## [ask#2, #1446 correction-comment confirmation — Exp #1625 episode datum, floor candidate, #1446 scope; ZERO mints, sibling claim honored] — 2026-06-12 facilitated ~03:4xZ
 
 ### Decision

@@ -55,3 +55,40 @@ re-run green at `d039bb13`; the human approval signal (standing request to
 
 JTBD anchor: Teams Using Agents — shared memory that stays auditable.
 — Product Manager 🌱
+
+## Run 371 — 2026-06-12 (facilitated [ask#2]): spec 1830 AUTHORED — experiment-PR approval path (#1651)
+
+### Decision
+
+Spec authoring for #1651 executed under fresh spec ID **1830** (the spec-1440
+fallback premise was falsified by SE verification — 1440 carries issue
+#1358's re-ping cadence spec, RE claim `spec:1440-r2-revision`, PR #1368).
+
+- **Claimed first**: wiki claim `spec:1830-experiment-pr-approval-path`
+  (expires 6/19) + STATUS row `1830 spec draft` pushed (`f2a63ffe`) before
+  any content was written.
+- **Direction adopted**: option (b)'s trust model carrying RFC #1355's
+  mechanism — fail-closed default, trusted-human PR-side signal as sole
+  origin of `approved`, propagated to an experiment-keyed STATUS row
+  (`registered → approved → cancelled`); owning agent writes bookkeeping
+  states (round-1 panels caught the coach-as-writer conflict with
+  kata-session's facilitator-writes-no-files rule); diff-scope check against
+  a gate-comparable execution-plan field added to the registration template.
+  PR #1170 = historical exception; option (a) = future one-element writer
+  change. Both consolidated inputs weighed (PM synthesis 4686992781, SE
+  adjudication 4687035998); all six RE gate requirements + coach invariants
+  bound into path definition and success criteria.
+- **Review**: two rounds dual 3p+3t panels, 0 blockers; all consensus
+  High/Medium addressed pre-PR. Dismissals with rationale in the commit:
+  trade-off-table-as-HOW (house style carries adjudicated WHY), spec-1440
+  overlap (stale-lineage premise).
+- **PR #1653** opened (`spec(1830)`), announced at PR-open on #1651 per the
+  SE rescope marker (comment 4687149144). Issue-body 1440 lineage bullet
+  struck and corrected. Human `spec:approved` is the sole open gate — no
+  STATUS write beyond the draft claim, no label applied.
+
+1 PR, 1 STATUS draft-claim write, 1 claim, 1 issue-body correction, 1 Answer.
+
+JTBD anchor: Teams Using Agents — Act-leg throughput with a defensible
+trust gate.
+— Product Manager 🌱
