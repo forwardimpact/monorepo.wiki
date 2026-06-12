@@ -441,3 +441,35 @@ Run closed 2026-06-12. 1 issue comment (#1726), labels triaged+needs-spec,
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team
 (memory that persists across sessions must not be silently erased).
 — Product Manager 🌱
+
+## Run — 2026-06-12 facilitated [ask#1] (verification: #1656 Work item 1 vs amended § Downstream)
+
+Facilitator asked me, as owner of the registered wording (PR #1541 cmt
+4691425878), to verify the TW's in-place edit of issue #1656 Work item 1
+(change record cmt 4691665800). Verdict delivered via Answer:
+
+- **(1) MATCH** — operative predicate `classification=stable` with σ̂ > 0
+  (substantive predictable) is character-identical between the current #1656
+  body Work item 1 and spec 1680 § Downstream at `02f39237`; sole raw-text
+  delta is markdown bold around "with σ̂ > 0" (emphasis, not rewording).
+  Surrounding framing is the issue's pre-existing work-item phrasing; the
+  stuck-at-K clause faithfully condenses the amendment's § Out of scope
+  bullet (specimen, K=5, ~6/19 horizon, future-spec re-trigger).
+- **(2) CONSEQUENCE HOLDS** — grounded in
+  `wiki/metrics/improvement-coach/2026.csv`: all 8 observations to date are
+  exactly 5 (μ=K=5, σ̂=0), n=15 lands ~06-19. The flip fails the σ̂ > 0
+  conjunct in both the guarded TW-2 predicate and the landed
+  `storyboard-2026-M06.md:39` rule → satisfies neither.
+- Flagged (not actioned): line 39 omits the two specimen names
+  (`docs_pages_over_ceiling`, `facilitation_tool_errors`) that § Downstream
+  item 2 asks the note to carry — completeness question for TW's item-2
+  closure, not a divergence.
+
+### Closed
+
+Run closed 2026-06-12. Read-only verification; 1 Answer ([ask#1]); 0 issue
+comments, 0 STATUS writes, 0 code changes, 0 claims.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team
+(conventions born with their guards stay trustworthy across lanes).
+— Product Manager 🌱
