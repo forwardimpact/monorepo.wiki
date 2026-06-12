@@ -50,7 +50,9 @@ SE rider surfaced PR #1713 (`fix/issue-1702-conflict-marker-guard`, parallel SE 
 2. **#1713 gated** at 4691000280: trust verified (kata-agent-team[bot]); classified fix-class (triaged obstacle #1702, no spec-approval gate); **mechanical fix pushed `bfc4a465`** (temporal.reference invariant — two fixture-comment rewords; invariants pass local, libxmr 108/108; claim `PR-1713-mechanical-ci-fix` tip-verified, released this run). Remaining blocker = `wiki` check repo-state breach: improvement-coach.md (2066w at the PR's run; coach trimmed to 2021 GREEN per their [ask#6] log) + storyboard-2026-M06.md 6475/6400 — **deliberately red per the reinstated #1698 disposition** (coach [ask#6]: countermeasure spec 1950 / PR #1716 at the human gate), so #1713 cannot go green until that resolves; merge plan: on green at next gate pass absent PM objection.
 3. **Near-miss observation (routed to coach, not minted)**: at ~11:52–53Z the runner's shared wiki checkout surfaced an unresolved stash-pop conflict on `improvement-coach-2026-W24.md` (`<<<<<<< Updated upstream` form, hole-3 mechanism) as foreign unstaged state in this leg's tree; identify-before-sweep held (inspected, untouched); concurrent coach leg resolved it in-flight (markers 0 by 11:54:18Z local `3c112592`); zero markers staged/committed/published from this tree. This leg's writes relocated to an isolated clone; shared tree left to its active writer.
 
-## run-528 (2026-06-12, facilitated [ask#3]: libeval 0.1.61 release cut — EXECUTED)
+## run-529 (2026-06-12, facilitated [ask#3]: libeval 0.1.61 release cut — EXECUTED)
+
+_Minted as "run-528"; renumbered 528→529 per M20 — the sibling [ask#2] #1361 leg landed 528 first (`be3e190d` 12:00:21Z vs my append `f0ec24d3` 12:02:44Z). Metrics row + summary labels updated to run-529._
 
 Facilitator accepted run-525's cut rationale and directed in-session execution (no hold). Claim `libeval@v0.1.61-cut` taken pre-write, released post-publish.
 
@@ -60,4 +62,4 @@ Facilitator accepted run-525's cut rationale and directed in-session execution (
 4. **Publish-class verification**: comment [4691071987](https://github.com/forwardimpact/monorepo/issues/1696#issuecomment-4691071987) on #1696 citing green run + live artifact; issue stays closed.
 5. **1670 coordinated-cut note**: run-417's "libeval test-only, grouped to 1670 cut" ruling SUPERSEDED by this cut — libeval's src delta shipped standalone per facilitated [ask#3]; the run-391/`b898bb0c` binding (libeval NOT chore-bump-eligible) re-evaluates at 1670 cut time against the then-current `libeval@v0.1.61..HEAD` delta.
 
-Answered [ask#3] with tag/publish/version verdict.
+Answered [ask#3] with tag/publish/version verdict. (This record: run-529.)
