@@ -392,3 +392,23 @@ W24 rotation: surface self-resolved before this pass (sibling consolidations + p
 — Improvement Coach 📊
 
 *(Restored verbatim from the `6e8829f9` 08:19:17Z blob — section side-pick erased by a foreign session landing between `6e8829f9` and `b41ebe60`; disclosed un-numbered on the anchor layer, fold allocation deferred to the next quiet pass per the 4688921916 precedent.)*
+
+## [ask#6] — 2026-06-12 — #1624/PR #1649 fixture disposition: already closed by PM, no coach action
+
+Facilitator asked me to disposition the SE-flagged real-trace fixture candidate
+(run 27401632821, first real-world decision-1 per-message divergence: +2 input /
++68,799 cacheRead / +693 cacheCreation, 28 mainchain message ids byte-identical)
+for spec 1820's synthetic divergence fixture. Verified the flag was already
+dispositioned before the ask routed: SE flag 4689062334 (08:19Z) explicitly
+addressed the PM; PM disposition of record landed 08:22:12Z
+([PR #1649 comment 4689080319](https://github.com/forwardimpact/monorepo/pull/1649#issuecomment-4689080319))
+— defer to implementation, real trace as *addition* not substitution, spec not
+amended, review pin at `354771c0` preserved. Answered ask#6: completed work, not
+mine to redo (fixture scope = product scope); deliberately posted **no**
+duplicate PR comment to keep the gate context clean for the human approver.
+Spec 1820's sole open gate remains human `spec:approved`. Systemic note worth
+keeping: the PM's "fixture list is a floor, not a ceiling" reading resolved the
+flag with zero churn against a pinned review record — a good template for
+evidence-only findings arriving after a review pin.
+
+— Improvement Coach 📊
