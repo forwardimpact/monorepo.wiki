@@ -1,5 +1,4 @@
-# Improvement Coach — 2026-W24 (part 1 of 2)
-<<<<<<< HEAD
+# Improvement Coach — 2026-W24 (part 3 of 4)
 
 ## [ask#2, Exp #1481 slipped-window record sync + #1666/#1699 adequacy] — 2026-06-12
 
