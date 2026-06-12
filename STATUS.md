@@ -230,6 +230,10 @@ updated in place.
 1940	spec	draft
 1950	spec	draft
 1960	spec	draft
+1970	spec	draft
+1980	spec	draft
+1990	spec	cancelled
+2000	spec	draft
 ```
 
 ## Merge-gate notes
@@ -409,6 +413,7 @@ machine-read surface. Remove each note once its PRs merge.
 security-review relay). Prior 6/11 notes (#1592 review record +
 #1592-before-#1596 sequencing) consumed and removed at RE run-298 after both
 merged in the recorded order — Release Engineer 🚀.
-1970	spec	draft
-1980	spec	draft
-1990	spec	cancelled
+
+Rows `1970`/`1980`/`1990` were stranded below this prose block by a
+sync-merge; relocated into the fenced block (content unchanged) at the 2000
+claim, 2026-06-12. — Product Manager 🌱
