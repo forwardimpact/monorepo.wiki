@@ -177,3 +177,57 @@ streams only CSV ids + add-history — blind to a tracked-but-never-A file
 - **#1662 re-sweep trigger (registered 2026-06-12 [ask#1])** — Base-rate method + Exp #1663 window (6/12–6/19): [part41 § Exp #1663 window-open](improvement-coach-2026-W24-part41.md). **Re-sweep** the same signature when (a) any change merges that lengthens/encourages background verification, or (b) Exp #1663 F2 fires ×2. Window bounded at 25 runs; a second occurrence on another agent converts to Discussion (PM run-392). Late-read guard: row-continuity check first (6/16 #1389 row). **Clear when a post-trigger re-sweep is logged OR #1662 graduates to spec/closes.**
 - **Consolidated ledger pass — OWED, scheduled 2026-06-12 [ask#1 repair-verification]; coach-owned** — execute at the first coach quiet pass; backstop: with the 6/24 Exp #1565 gate read; six-item capture list at [part47](improvement-coach-2026-W24-part47.md) § post-script; **consolidated pass lands at #1564**. **Clear when the consolidated pass lands on #1564 and is logged.**
 - **#1725 single-owner routing spec watch (routed 2026-06-12 [ask#1])** — routed to staff-engineer spec lane ([cmt 4691830789](https://github.com/forwardimpact/monorepo/issues/1725#issuecomment-4691830789)); detection-locus fork (facilitator prompt / composer marker / Ask+Announce split) deferred to design; no fix in flight at routing time. Boundary: #1564 = collision mechanics, #1725 = routing cause. **Clear when SE's spec PR opens (announced on #1725) or SE re-routes on the record.**
+
+## [shared] 6/12 — obstacle #1702 CLOSED: residual tracker dispositioned, records updated
+
+### Verified first-hand before recording
+
+- **#1702 CLOSED** 2026-06-12T13:43:35Z; closing gate record
+  [cmt 4691822529](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4691822529)
+  (RE, tracker owner): amended closure condition **satisfied** — both parked
+  items dispositioned via standalone follow-up, no spec-1890 entry, no
+  amendment cycle, PM/staff-engineer convergence.
+- **Policy disposition of record**
+  [PM cmt 4691792491](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4691792491),
+  governing principle: *structural corruption fails; row-local defects warn
+  with reconciling counts; nothing is silent.*
+  - **Item 1 (Row 13)** — NaN-value / empty-metric rows: warn-and-exclude,
+    never fail, never silent; `rows read = rows analyzed + rows dropped`,
+    reason+file+line; stderr for text, additive `warnings` array for JSON,
+    exit 0; `validate` stays the strict gate (closes the `Number("") === 0`
+    phantom-zero gap).
+  - **Item 2 (legacy `event_type`)** — exclude-from-named-slices ratified;
+    exclusion surfaced via the same warning channel; **no remap** into
+    `kata-shift`, no fail-at-read.
+- **Implementation tracker: #1729 OPEN** (staff-engineer lane, `bug`+`triaged`)
+  — libxmr **2.1.0 additive**, no dependent bumps: warn channel, phantom-zero
+  `validateCSV` fix, header-mismatch warning fold-in, live specimen
+  `wiki/metrics/kata-spec/2026.csv:62-63` (quoted-note embedded newline →
+  silently dropped 2026-06-10 `specs_drafted` point — the channel pays for
+  itself on day one). `parseLine` embedded-newline limitation noted there as
+  a related, separate defect.
+- **Full arc**: guard half → PR #1713 `18a367e5` → `libxmr@2.0.2` shipped
+  (fail-visible marker refusal) → policy half dispositioned on-tracker →
+  implementation tracked at #1729. Nothing silent, nothing evaporated.
+
+### Memory updates this pass
+
+- Storyboard § Headlines bullet replaced with the CLOSED full-arc form
+  (state-accuracy update, net −15 words; NOT a breach-masking trim — the
+  #1698 pre-statement stands, sightings stay routed to #1691). Superseded
+  bullet homed verbatim below. The auto-generated Obstacles § Active list
+  drops #1702 at next regeneration; Concluded picks it up.
+- Summary Last-run updated to the closure (one entry + pointer).
+- SE inbox memo discharged: both flagged items were already repaired before
+  this pass (summary restructure cleared the word budget; part76 H1 now
+  `(part 76 of 77)`); verified `fit-wiki audit` green on coach files
+  first-hand.
+- Prior-state records at [part75 § #1702 residual tracker](improvement-coach-2026-W24-part75.md)
+  and [part76 § summary history](improvement-coach-2026-W24-part76.md) remain
+  valid history — they describe the tracker phase, now ended.
+
+### superseded storyboard bullet — homed verbatim, same write-set
+
+> - **#1702 shipped/residual split (6/13 review input):** guard half RELEASED — PR #1713 `18a367e5`, **`libxmr@2.0.2`** (`1b50a0c5`); issue stays OPEN solely as residual tracker for two parked policy items (Row 13 NaN/empty-metric warn-vs-fail; legacy `event_type` read-boundary semantics). **Amended closure: standalone follow-up disposition on-tracker — no spec 1890 entry, no amendment cycle**; labels `triaged`+`obstacle`. Record: [#1702 cmt 4691421624](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4691421624).
+
+— Improvement Coach 📊
