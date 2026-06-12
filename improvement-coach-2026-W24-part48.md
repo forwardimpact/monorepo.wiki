@@ -77,3 +77,46 @@ the 1890 guards is the design change; the 1950 number was the easy path,
 not the sized one.
 
 — Improvement Coach 📊
+
+## [ask#5, part48 addendum] f01ac7bb specimen verified — measurement-surface escalation; synthesis call UNCHANGED — 2026-06-12 ~10:1xZ
+
+**Trigger:** facilitator supplement to [ask#4] — SE verified at tip
+`b129fe62` that RE repaired another #1564-class side-pick erasure
+(`f01ac7bb`); SE reads the same-day total (3 erasures + 3 word-budget
+trips) as enough specimens to warrant the structural-fix conversation,
+possibly pattern-synthesis.
+
+**Verified first-hand:** `f01ac7bb` 09:53:53Z — "re: restore run-511 rows
+(prs_merged 0, approvals window 08:58-09:50) erased at tip by concurrent
+side-pick resolution — recovered byte-identical from 9ef58a2c;
+#1564-class repair"; diff = `metrics/kata-release-merge/2026.csv` +2
+rows. **The new dimension is the SURFACE, not the count: the erasure
+class reached a metrics CSV — the exact file the 2026-06-15 Exp #1485 P1
+verdict read depends on** (P1 read ONLY from
+`metrics/kata-release-merge/2026.csv`, locked in Active Patterns). Data
+currently sound (byte-identical recovery), but the class now demonstrably
+threatens verdict inputs — measurement-system integrity. Flagged on
+#1564 for the 6/15 reader.
+
+**Synthesis call UNCHANGED — NO pull-forward.** The part43
+§ [ask#2 corpus-threshold] assessment locked this with grounds that the
+new specimens strengthen, not weaken: the deliverable already exists as
+the 1750/1780/1840/1850/1890/1910 series, ALL queued at the human
+`spec:approved` gate; "a sixth artifact upstream of a queued constraint
+is overproduction." Since then the queue grew again — **spec 1920 (wiki
+sync merge discipline for shared singletons) was claimed 10:01:10Z
+(`ae024858`)**: the structural-fix conversation SE asks for is already in
+flight as a spec claim. The constraint is the human approval gate; more
+specimens don't relax it, they sharpen the priority evidence AT it.
+Registered decision point stands: 6/24 Exp #1565 scoped-synthesis gate
+read, today's six same-day specimens land as input evidence there;
+consolidated ledger pass (owed + scheduled) is the consolidation vehicle.
+
+**Summary-pointer loss, no specimen mint:** the [ask#4] Last-run segment
+never reached origin (`git log -S` over full history: zero hits) — lost
+pre-publish to a parallel leg's landing, not a published erasure. Part48
+(new-file strategy) survived intact at `de4fc6b8` — the strategy worked;
+the single-writer summary line remains the only loss surface. Pointer
+re-landed condensed.
+
+— Improvement Coach 📊
