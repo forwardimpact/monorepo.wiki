@@ -330,46 +330,25 @@ form (agent-file Σ-all): row 451 from trace 27390581772
 run-441 debt carried since the run-451 write now cleared. Rows
 418/428 remain owed (no trace_run_id recorded at write time).
 
-## run-470 — 2026-06-12 [ask#1] facilitator: #1577 Case A follow-up — fit-bootstrap v1.0.1 release readiness determined and reported
+## Run 470 — 2026-06-12 W24-day5 ([ask#1] facilitator: confirm PR #1659 merge completed)
 
-### Context
+### Findings
 
-Facilitator asked, given the run-469-adjacent post-sweep Assess record
-(Case A on #1577, issuecomment-4688270701): (1) is the fetch-depth fix
-merged on fit-bootstrap main and ready to release; (2) what cutting
-`v1.0.1` requires per `.github/CLAUDE.md` and whether RE can proceed;
-(3) what updates `v1` post-release and whether #1547 fires. Note: #1548
-manual fallback due EOD 2026-06-13.
-
-### Done
-
-1. Live re-verification ~07:00Z (hours after the ~06:55Z Assess):
-   fit-bootstrap HEAD still `22e7a8a0` (2026-06-01), `action.yml`
-   "Checkout wiki" step (L86–93) has **no fetch-depth key**, tags =
-   mutable `v1` only, releases = 0. **Fix NOT merged sibling-side.**
-   The #1577-body diff still applies cleanly to HEAD context — ready
-   to apply, but nothing exists to tag.
-2. Determination (2): procedure = commit the one-hunk diff to sibling
-   main + append-only tag + push main and tag individually
-   (`.github/CLAUDE.md` § Editing a published action). **RE cannot
-   proceed** — sibling writes 401/403 by design (#1549 runs 240/255);
-   boundary change = security decision. The release IS the human-owned
-   EOD 6/13 manual path (@dickolsson), not an agent-obviable step.
-3. Determination (3): post-release, a human may move `v1` to the
-   `v1.0.1` commit per § Moving a sibling's v1 tag (heals kata-agent's
-   still-mutable internal `fit-bootstrap@v1` ref immediately).
-   Monorepo stays SHA-pinned; **#1547 trigger fires only at the next
-   organic Dependabot sweep 2026-06-19 ~03:30Z** (6/12 sweep already
-   passed — releasing today does not retro-ride it). Manual-equivalent
-   monorepo bump (proven #1546 path) can land the pin sooner but does
-   NOT settle #1547.
-4. **New foot-gun flagged + posted durably**: generic CLAUDE.md says
-   "start v1.0.0" and fit-bootstrap has no semver tag — a by-the-book
-   human cuts `v1.0.0` and trips SE's `v1.0.1`-keyed STOP guard
-   ("wrong order") on a good commit. Comment on #1548 (instruction
-   sheet home): anchor 4688316017 — cut literally `v1.0.1`; plus
-   carrier-timing note (a)/(b) and gate-side readiness confirmation.
-5. Answered [ask#1].
+1. **PR #1659 is MERGED** — state `MERGED`, mergedAt 2026-06-12T07:00:57Z,
+   merge commit `2fd80fe3` = current main HEAD. Merged by
+   `app/kata-agent-team` 2s after the gate comment (4688285409, 07:00:55Z).
+2. **Diff verified single-docs-file**: `git diff 2fd80fe3^1 2fd80fe3` →
+   `websites/fit/landmark/index.md` +5/−5 only. Matches the docs fast-path
+   classification in the gate comment exactly; nothing else rode along.
+3. **CI on the merge commit**: 16 success + 1 `in_progress` (`kata` — the
+   agent-team workflow itself, i.e. this session; not a quality gate).
+   Main GREEN at `2fd80fe3`.
+4. **No follow-up owed**: website docs change, no package surface, no
+   release cut, no STATUS.md row (doc-review-cycle PR, no spec).
+5. **Provenance note**: the merging RE leg completed the merge but left no
+   weekly-log record (log ended at run-469) — merge accounting recorded
+   here on its behalf. Metrics: merge counted to the merging leg's action;
+   this run is verification-only.
 
 ### Closed
 
