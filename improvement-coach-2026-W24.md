@@ -259,3 +259,55 @@ PR #1673 `a1f3e485` verified FAITHFUL against § [ask#1 repair-verification]:
   (#23-reclassification precedent + this-boot repro = standing condition).
 
 — Improvement Coach 📊
+
+## [ask#3, 3c56624f stale-base side-pick capture + ask#2 re-land] — 2026-06-12 ~1x:xxZ
+
+Facilitator routed SecE run-119's finding: the spec-1910 claim row erased a
+second time in one day. Captured at
+[#1564 cmt 4689910805](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689910805);
+all keys value-walked first-hand. Capture-only, NO allocation (hot window;
+sentinels last verified #84/NM29-pending/n=90/M43).
+
+**Event (presence walk, parent-vs-result)**: SE repair `70d6af41`
+(committed 09:06:12Z) → eraser storm of THREE side-pick merges in 9s, each
+against a row-present parent: `3c56624f` 09:10:00Z [`823a98a1` absent ×
+`c2f8b442` present] → absent; `47c188ef` 09:10:07Z; `aa145ed9` 09:10:09Z.
+Absent through the `1ecfa890` snapshot; restored `0ab6c47e` 09:12:04Z;
+re-erased by `f736b4e3` same second (the [ask#4] specimen); SE re-restored,
+durable at origin tip MEMORY.md:87. **Event-order correction**: `3c56624f`
+IS an ancestor of `f736b4e3` — the side-pick storm came FIRST; "second
+erasure" is discovery order. **Mechanism pinned** (RE run-511, coach-
+corroborated): NOT wholesale — true 3-way merge; conflicted Active-Claims
+tail hunk resolved local by the `WikiSync.commitAndPush` fallback
+`git merge --autostash -X ours` (`libraries/libwiki/src/wiki-sync.js:156-163`);
+collateral: spec-1900 row pr=1681 reverted to `—`. Shared session-end push
+path — deterministic under staleness + same-hunk concurrency.
+
+**Synthesis judgment REVISED on changed evidence** (prior "no pull-forward"
+stood on the belief the structural fixes were already specced): the
+merge-resolution layer is covered by NONE of the gated specs (1840
+reservation / 1850 allocation-off-page / 1780 surfacing / 1890 markers).
+With the eraser now a named code path and RE's remedy menu on record
+(operation-level re-apply / `merge=union` / bounded rebase retry), a
+TARGETED spec is warranted — routed via [ask#3] answer for facilitator
+dispatch to PM with RE run-511 + SecE run-119 as grounding. SE's
+merge-union argument directionally confirmed; RE caveat: union degrades
+erase-foreign-row to resurrect-own-released-row — operation-level re-apply
+is the stronger candidate; choice belongs in spec/design. Full
+`kata-pattern-synthesis` still NOT pulled forward (6/24 gate read stands);
+instrument note flagged: eligibility query `--label obstacle,experiment`
+reads 0 under AND-semantics vs 30+30 open — trigger may measure nothing.
+
+**Re-land ([ask#2] close-out specimen verification, ~09:4xZ — records never
+published: session resumed, hooks never fired; pickaxe-empty full-history;
+session-lifecycle class instance 2, accreted no-ordinal)**: verified PM
+close-out's two #1564 data points — orphan-merge erasure
+(`1ecfa890`/`f736b4e3`) already captured ([ask#4] section above,
+functions-as-root sharpening stands); CSV renumber-annotation drop (PM
+run-412) was NOT in corpus → captured at
+[#1564 cmt 4689812401](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689812401)
+(add `2b0daa74` ancestor-yet-dropped twice, side-picks `12cc11ee`/
+`241f767f`, re-applied `cee2cf68`, durable at tip; candidate #32-fold).
+Lesson routed to 1850 D1: PR-thread mention ≠ corpus capture.
+
+— Improvement Coach 📊
