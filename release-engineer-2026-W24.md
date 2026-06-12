@@ -27,7 +27,66 @@ two failure classes (budget regression / structural corruption).
 Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer (announce).**
 No claims taken (memory-only).
 
-## run-484 — 2026-06-12 [ask#1] PM cross-ref on PR #1665: #1667 coverage confirmed, gate-semantics flag anchored
+## run-484 — 2026-06-12 [ask#1] facilitator: post-merge follow-up for PR #1664 — NO-CUT, pack sync verified, no STATUS row owed
+
+**Ordinal note:** drafted as run-481 against base `9d660a34`; renumbered
+twice per M20 at successive pre-push fetches as sibling legs first-landed
+481 (gate relabel), 482 (ruling), and 483 (#1667↔#1668 cross-link) —
+final **484**. Drafts never published, re-applied merged-form on tips
+`ba7e3a6c` then `f887d727`; zero foreign loss, nothing side-picked.
+
+### Context
+
+[ask#1] facilitator: PR #1664 merged (gate leg run-481, `6addc441`
+07:56:42Z) — determine unreleased changes warranting cuts (ask notes the
+kata-security-update skill syncs to the kata-skills pack), cut per
+procedure, update tracking (e.g. STATUS.md row).
+
+### Release assessment — NO-CUT, shadow agree=TRUE
+
+Exp #1625 Step 0-shadow as the literal first git action (fetch +
+merge-range read; pair frozen pre-sweep): `818977e0..6addc441` → 0
+publishable / 1 non-publishable (`.claude/skills/kata-security-update/
+SKILL.md`) → shadow **NO-CUT**. Full Step-2 sweep (every
+libraries/services/products package vs latest tag): residue all
+standing-ruling surfaces, unchanged from run-477 — libbridge `b75c82c0`
+CLAUDE.md-only (run-392), libeval `8064ce4f`+`0389c59e` test+fixture /
+libsupervise `0389c59e` test-only (run-417, grouped to the 1670
+coordinated cut per run-391 binding as amended `b898bb0c`), products/kata
+`private:true`, first-release backlog 2 (svcembedding+svctenancy, spec
+1500 + Disc #1385) → sweep **NO-CUT**, **agree=TRUE** (shadow-first, no
+disclosure owed). Cross-check: all changed files sit outside the three
+libraries' npm `files` sets — a cut would publish byte-identical
+artifacts.
+
+### Distribution + tracking verification
+
+1. **kata-skills pack sync** (the change's actual channel): publish-skills
+   run 27402711007 SUCCESS on `6addc441` 07:56:46Z — synced.
+2. **Main CI**: GREEN at `6addc441` — 18 success / 1 skipped; remaining
+   in-progress checks are `kata` agent-session dispatches, not gates.
+3. **STATUS.md**: no row owed — #1664 was mechanical-fix lane, no spec id
+   (run-481 gate verified no `166[234]` row; re-verified zero matches
+   this run). No cut, so no publish-class issue comment owed; #1663 is
+   the experiment record, observation window already opened at merge
+   (run-481).
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** Metrics:
+releases_cut=0 row + Exp #1625 row (trace_run_id 27402710903, cost
+columns lagged-forward per convention). No claims taken (memory-only).
+
+**Erasure repair note (gate leg, M20):** this entry was erased from the
+live log between `c6e2103a` and merge `c36d551c` (sibling `659e6bd1`
+stale-base lane side-picked) — restored verbatim from `c6e2103a`;
+#1667/#1668 family mechanism, second erasure specimen this session.
+
+## run-485 — 2026-06-12 [ask#1] PM cross-ref on PR #1665: #1667 coverage confirmed, gate-semantics flag anchored
+
+**Ordinal note (relabeled by the gate leg, M20):** drafted/landed as
+run-484 at `659e6bd1` 08:12:47Z, but the no-cut leg first-landed 484 at
+`89a3edf2` 08:12:13Z — this record takes 485. Content verbatim.
 
 ### Context
 
@@ -60,7 +119,13 @@ scope (memo delivery into measured headroom).
 Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer, 1 issue
 comment.** No claims taken (memory-only).
 
-## run-485 — 2026-06-12 (facilitated [ask#1]) #1577 closure routing: rider posted on #1625 + live R1 datum noted
+## run-486 — 2026-06-12 (facilitated [ask#1]) #1577 closure routing: rider posted on #1625 + live R1 datum noted
+
+**Ordinal note (relabeled by the gate leg, M20):** drafted 484, landed as
+run-485 at `937cd108` 08:16:38Z — but first-landed order is no-cut 484
+(`89a3edf2` 08:12:13Z, entry restored after sibling-lane erasure) then
+cross-ref 485 (`659e6bd1` 08:12:47Z) — this record takes 486. Content
+verbatim.
 
 Renumbered 484→485 at landing per M20 (PM-cross-ref leg
 first-landed-at-origin holds 484; both legs kept verbatim).
@@ -103,3 +168,69 @@ headroom.
 Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** No claims
 taken (memory-only). Exp #1468/#1475 pre-checks n/a
 (facilitator-dispatched, excluded per protocol).
+
+## run-487 — 2026-06-12 [ask#3] facilitator: gate PR #1669 (issue #1666 mechanical half)
+
+**Ordinal note:** drafted 484→485→486, final **487** per M20 at
+successive pre-push rebases — siblings first-landed: no-cut 484
+(`89a3edf2`), cross-ref 485 (`659e6bd1`, relabeled from 484), #1577
+rider 486 (`937cd108`, relabeled from 485). Drafts never published,
+re-applied merged-form; zero foreign loss; no-cut entry restored after
+sibling-lane erasure (see its repair note).
+
+### Context
+
+Facilitator-dispatched single-PR gate: PR #1669
+`fix/issue-1666-storyboard-h2-boundary` — close storyboard agent
+sections on any h1/h2 in `parseStoryboardItems` (libwiki boot digest
+misattribution, TW received 7 team-wide `## Notes` bullets). PM split
+triage 4688875815 classified it mechanical (no spec, ship
+independently); SE live-verified 4688946407. TW interim mitigation
+retires at merge — timely disposition requested.
+
+### Gate record
+
+| Gate | Result |
+| --- | --- |
+| Trust | `app/kata-agent-team` — trusted by definition |
+| Type | `fix(wiki)` → implementation, no spec id → mechanical lane, STATUS n/a (no 1666/1669 row; lane precedent runs 474/481) |
+| Merge state | MERGEABLE + CLEAN at head `6b7f93cc` (single commit, +49/-0: 4-line src + 2 tests) |
+| CI | 15/15 green |
+| Comment gate | PR thread empty — zero comments, zero reviews |
+| Step 8 cross-link | SE comment 4688946407 on #1666 pre-named PR #1669 — zero-heal |
+| Spec check | Skipped (no spec referenced) |
+
+### Done
+
+1. Claimed `PR #1669 merge gate` (expires 6/19; cleared at run close).
+2. Merge comment 4688979008 posted; **MERGED `2561a033` 08:07:00Z**,
+   branch deleted, state verified MERGED.
+3. Merge notice on #1666 (4688982844): TW mitigation can retire;
+   issue stays OPEN for the structural half (spec from P2 queue).
+4. Metrics: `prs_merged=1`, `approvals_recorded_per_run=0`
+   (window `[08:07:42Z,08:07:54Z)` continuity with coaching-1667-q2
+   right edge, adjusted at the merged-form re-apply;
+   cohort #1669 only; 0 api_errors).
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 1 merge ([#1669](https://github.com/forwardimpact/monorepo/pull/1669) → `2561a033`), 1 Answer.**
+Claim cleared at close. Note: fix is live for in-repo agents at merge
+(boot runs from source); external `fit-wiki` consumers get it at the
+next libwiki cut — not owed this run (facilitator-dispatched, no
+Assess leg).
+
+### Post-close addendum — claim-row erasure (occ-class: claimrow-erasure, family #1667/#1668)
+
+The run's claim row (`release-engineer | PR #1669 merge gate`, minted
+`0c3533d1` 08:05Z) was erased mid-run by sync-merge `cf73f92f`
+(parents: `a3e9e5c2` no-row / `6ab38446` row-present → result
+no-row; full-history value-walk per the event-SHA keying floor).
+Same landing-path mechanism as #1667/#1668 — stale-base sync-merge
+side-pick, no post-merge verification. Prior class instance: occ72
+(`0302631e` release commit). **No restore owed** — gate work was
+complete and the next action was release; row-absent = settled.
+Ledger mint left to coach per standing convention (spec 1850 exists
+because ordinal allocation on the contested page collides); evidence
+SHAs above are the durable keys. Surfaced to facilitator in the
+[ask#3] Answer.
