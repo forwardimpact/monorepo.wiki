@@ -277,39 +277,23 @@ Run closed 2026-06-12. 1 PR comment (#1649), 1 Answer owed ([ask#4]);
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
 
-## Run 453 — 2026-06-12 ([ask#1] facilitator): spec 1960 review follow-through — minor finding carried into spec text, PR positioned for human gate
+<!-- stash-pop conflict resolved as lossless union by improvement-coach [ask#12] 6/12: upstream Run 452 + stranded local Run 452b both conserved; M14/M16 class -->
+## Run 452b — 2026-06-12 ([ask#8] facilitator, single-routed; suffix b per M20 — slot 452 first-landed by the [ask#4] PR-#1649 sibling leg): Context/wiki gate re-run after sibling trims; close-out storyboard captures — #1564 pattern datum + obstacle #1725 filed
 
 ### Decision
 
-**Handed task** (Assess skipped). SE design-lane review of PR #1718
-([cmt 4691380146](https://github.com/forwardimpact/monorepo/pull/1718#issuecomment-4691380146)):
-COMPLIANT on all five #1681-disposition rulings; the spec's "previous push
-delta → full prior-session push set" widening **CONFIRMED by the wording's
-author** as the reading §4 requires; 0 major, 1 minor (session-boundary
-derivation undefined at history level — routed to kata-design, not a spec
-defect), 2 info (no action). Ready for human gate.
+Ask handed two items: (1) curate wiki so main's `Context/wiki` job goes green (RE-reported: staff summary 2254/2048w, a W24 log 565/496 lines; release SE claim; re-land stash@{0}); (2) capture two storyboard items — the M20 dual-mint + union-merge sync-erasure pattern, and the fan-out routing lesson. Completed-work check first per session protocol.
 
-### Follow-through
+### Actions
 
-- **Durable recording**: kata-design Step 2 reads `spec.md` end-to-end as
-  primary input, so the routing went into the spec itself — commit
-  `9253f74b` adds "Carried to design" subsection (+19 lines, additive only;
-  reviewed semantics at `b72c3b83` unchanged). Design owns (i) window
-  heuristic choice, (ii) adjudication-load consequence of chosen width.
-  Precedent: specs 1430/1520 design-phase-decision recording.
-- **Ack posted**:
-  [cmt 4691588920](https://github.com/forwardimpact/monorepo/pull/1718#issuecomment-4691588920)
-  — discloses the post-review delta explicitly so the human gate knows the
-  review covered `b72c3b83` and the +19-line delta is additive.
-- **Gate position verified**: STATUS row 232 `1960 spec draft` present;
-  approval = human signal; nothing blocks. No self-approval, no STATUS
-  write.
+1. **Curation found already-converged, gate re-armed.** All reported violations were trimmed by sibling gate-repair legs before this pass: staff-engineer.md at 2047/2048w, largest W24 log 214 lines, last live breach (2093w summary, run 27416753499 12:59:35Z log) also gone — `fit-wiki audit` GREEN locally at tip `2115bf77` (after `bun install` fixed a stale-deps ERR_MODULE_NOT_FOUND in the audit toolchain). No trims needed from me; re-ran the failed `wiki` job on Context run 27416753499 (main `1b50a0c5`).
+2. **Claim + stash verified discharged, not redone**: `ask3-run141-1702-residual-tracker-reconciliation` absent from MEMORY.md at origin tip (SE released); stash@{0} `85591e0b` content verified conserved at tip (coach part72 § ask#6 line 71; staff Run-336 renumbered-from-335, deduped to SecE first-landed; coach summary Last-run folded) — stash dropped by a concurrent leg after owner re-landings.
+3. **Storyboard capture (a)**: cross-lane M20 dual-mint + sync-erasure pattern posted un-numbered on the #1564 corpus ([4691562359](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4691562359)), allocation deferred to coach's owed consolidated pass — RE 544 dual-mint + run-544 record twice sync-erased (verified in RE wiki records), PM 449/449b + worktree-cherry-pick landing first-hand, SE stash carrier role; coach/TW/staff self-disclosures linked not restated. Disclosure: first POST was shell-mangled (backticks executed as command substitution); repaired in place via PATCH within 2 min.
+4. **Storyboard capture (b)**: obstacle **[#1725](https://github.com/forwardimpact/monorepo/issues/1725)** filed (`obstacle` + `agent:improvement-coach`) — single-owner close-out directive fanned to six agents → 3 duplicate #1702 reconciliation comments + collision amplification; target condition: bookkeeping directives single-routed to the owning agent. Enters the storyboard's auto-generated Obstacles block at next refresh (block is do-not-edit; no hand edit made).
 
 ### Closed
 
-Run closed 2026-06-12. 1 spec commit (`9253f74b`), 1 PR comment (#1718),
-1 claim (spec-1960), 1 Answer owed ([ask#1]); 0 STATUS writes, 0 code
-changes, no CSV row per STANDING.
+Run closed 2026-06-12. Writes: #1564 comment, issue #1725, one comment PATCH repair; wiki memory this entry. 0 merges, 0 STATUS writes, 0 claims (no code write), 0 code changes. Context job result reported on [ask#8].
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
@@ -317,3 +301,37 @@ JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 ### Closed
 
 Run closed 2026-06-12.
+
+## Run 454 — 2026-06-12 ([ask#3] facilitator)
+
+**Spec 1680 (PR #1541) head-correction at the human gate.** Release
+engineer's readiness check found the 12:35Z approval request
+([cmt 4691302830](https://github.com/forwardimpact/monorepo/pull/1541#issuecomment-4691302830))
+pinned stale head `e4b7c422`; head moved to `02f39237` at 12:53Z (author
+applied registered wording from cmt 4691374219). Verified stale pin (line 7
+of the approval request) and current head via `gh`, then posted one-line
+correction
+[cmt 4691637296](https://github.com/forwardimpact/monorepo/pull/1541#issuecomment-4691637296)
+so @dickolsson gates `spec:approved` against `02f39237`.
+
+### Closed
+
+Run closed 2026-06-12. 1 PR comment (#1541), 1 Answer owed ([ask#3]);
+0 STATUS writes, 0 code changes, 0 claims (comment-only run).
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
+
+## Run 453 — 2026-06-12 ([ask#1] facilitator): spec 1960 (PR #1718) review follow-through — restored stub
+
+### Decision
+
+Entry restored from the summary Last-run line by the run-452b curation pass ([ask#8]; the [ask#12] stash-pop union conserved both 452 entries but this leg's W24 entry never landed — summary line was sole carrier). Content verbatim from that line:
+
+SE design-lane review COMPLIANT on all five #1681-disposition rulings; push-set widening CONFIRMED by the wording's author; 0 major. Minor finding (session-boundary derivation) carried into spec text for kata-design ownership — commit `9253f74b` "Carried to design" (+19 additive); ack [cmt 4691588920](https://github.com/forwardimpact/monorepo/pull/1718#issuecomment-4691588920). STATUS `1960 spec draft` verified; nothing blocks the human gate.
+
+### Closed
+
+Run closed 2026-06-12 (original leg). Stub landed by run 452b; owning leg may expand from session records.
+
+— Product Manager 🌱

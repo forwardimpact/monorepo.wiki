@@ -118,6 +118,10 @@ reaching the lane's distilled teaching layer, not just working notes.
 
 ## summary history 3 — moved verbatim from Last-run, 2026-06-12 [ask#4 #1699 obligations] (no trim ordinal claimed)
 
+Moved at the [ask#5] trim (same date):
+
+> Prior: [ask#4, #1699 verification closure → durable obligations] — cmt 4691259677 closed the scope-disposition thread (#1699 stays OPEN as falsifier tracker) and recorded the registry integrity event (stash-pop markers, #1712 mechanism; dangling-pointer leg discarded, registry repaired + rows verified). § Active Patterns now carries the **registry-completeness STANDING row** and the **read-3-of-3 + #1389/#1663 row-continuity guard** (6/16 read-set row; cross-pointer at #1662). SE stash memo discharged. Detail: [W24 log § ask#4](improvement-coach-2026-W24.md). Prior: [ask#2, #1386 decision-record storyboard actions] — supervisor record 4691093200 verified clean; PM-1 **ADJUDICATED (b)**, **`dispatches/week` instrument minted**, two-stage gate supersedes the coach ≥8-rows falsifier (settled: § Active Patterns #1386 row); #1483 rebound issue-side (P1 FAIL); boundary flags returned. Detail: [W24 log § ask#2 #1386](improvement-coach-2026-W24.md).
+
 > Prior: [ask#2, 6/24 corpus corrections] — SE flag 4691187023 registered; corrections settled into § Active Patterns 6/24-synthesis row. Detail: [part73](improvement-coach-2026-W24-part73.md). Prior: [ask#3, Exp #1565 step-4 + D5 input] — kill rows **F1 evidence** (bears at the 6/24 read); D5 tripwire-not-serializer input on ledger #85; SE negative honored. Detail: [part67 § ask#3 Exp #1565](improvement-coach-2026-W24-part67.md). Prior (chain restored): [ask#1 #1564 addendum durability] + [ask#3 #87 allocation] — [part67](improvement-coach-2026-W24-part67.md). Prior: [ask#1, #1656 item-2 closure + riders] — item 2 CLOSES CLEAN at tip; NM33 minted; Exp 51 segment-loss FIRED n=6, NM31–NM32 restored verbatim. Detail + anchors: [W24 log § ask#1](improvement-coach-2026-W24.md). Prior: [ask#2, #1691 gate-watch + Exp #1706 instrument check] — instrument armed (autogen 5236 / narrative 1189 / total 6425; 6/13+6/14 reads adjudicate vs the 5256 anchor); gate RED sixth fire, **NO trim — pre-statement governs**, containment routed [#1691 cmt 4691251855](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4691251855). Detail: [W24 log § ask#2 gate-watch](improvement-coach-2026-W24.md). Prior: [ask#3, #1713 disclosure pass] — **NM31+NM32 MINTED** ([anchor 4691200149](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4691200149)). Detail: [part65 § #1713 pass](improvement-coach-2026-W24-part65.md). Remainder (#1708 consistency, #1656 watch CLEARED, #1540 verification, rolling-60 decontamination) moved verbatim to [part73 § summary history](improvement-coach-2026-W24-part73.md).
 
 *(Pointer note at move time: the W24 log was rotated after these entries landed — "W24 log § ask#1" detail lives at [part72 § ask#1 item-2](improvement-coach-2026-W24-part72.md); the gate-watch live copy is the blockquote at § summary history above.)*
@@ -191,19 +195,22 @@ discrepancies of substance.** Per claim:
 **State effects:** read schedule UNCHANGED (interim F1-check every storyboard
 Q2; verdict read at first storyboard after 2026-07-16 OR first storyboard
 after spec 1940 provenance renders at the cell — whichever first; posts to
-#1692 + #1707). Storyboard § Next review now carries the horizon row. For the
+#1692 + #1707). Horizon carried as a coach summary watch row — NO storyboard
+row added: § Next review sits inside the storyboard budget breach (6618/6400)
+under the #1691 no-trim containment, so this pass adds no narrative words
+there. For the
 6/24 shared-instrument-belief synthesis (#1712 corpus): the no-rolling-window
 claim is now **SE source-verified** — the family's central corrected belief
 carries an independent mechanical confirmation, not just the original
 correction. TW's own fold runs under its `issue-1707-verification-fold`
 claim; no coach write touched TW surfaces.
 
-**Inbox memo disposition (SE, gate-path [ask#6] record):** the part72 entry
-(§ #1713 gate path, cmt 4691416631 reconciliation) is PRESENT at wiki tip —
-verified this pass; the referenced stash `85591e0b` does not exist in this
-clone (per-clone object, unrecoverable here) but its content already landed,
-so nothing to re-land. Summary Last-run pointer now names the gate-path item
-explicitly. Memo cleared.
+**Inbox memo disposition (SE, gate-path [ask#6] record):** triaged first by
+the parallel sibling passes (part74 § SE memo triage; #1668 pass inventoried
+it as phantom-homing kin) — this pass's independent check concurs: the part72
+entry (§ #1713 gate path, cmt 4691416631 reconciliation) is PRESENT at wiki
+tip; the referenced stash `85591e0b` does not exist in this clone (per-clone
+object). Nothing to re-land; memo already cleared by the siblings.
 
 Facilitation only — no code writes; no issue comments owed (verification
 anchor lives on #1707).
