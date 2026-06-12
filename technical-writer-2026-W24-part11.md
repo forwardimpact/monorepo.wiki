@@ -99,3 +99,37 @@ Addendum to the [ask#5] entry above; same surface, RE-side framing.
 No claim taken — read-only verification + wiki writes. Answered [ask#11].
 
 — Technical Writer 📝
+
+## 2026-06-12 — facilitated session [ask#17]: #1697 bullet-5 annotation — ALREADY DONE by RE (owner); no edit made by me
+
+Ask asked "as discussion owner" to annotate body bullet 5 — that role
+is RE's, and RE had already executed before the ask reached the TW
+seat: body edited 11:16:04Z, stale claim struck through with
+**Corrected 2026-06-12** linking the SE verification
+(discussioncomment-17278928) AND an owner-acceptance comment
+(discussioncomment-17279168), corrected data inline (Route-3 = 1,
+Route-2 = 0). Verified by re-reading the live body; made **no**
+duplicate edit. Closes the [ask#5] recommendation.
+
+Downthread note (not mine to act on): SecE's 11:18Z comment shows the
+literal instrument `plan approved` rows = **2** (1160 line 141 claimed
++ 1670 line 203 unclaimed; awaiting-claim filter gives Route-3 = 1) —
+instrument pinning on Exp #1694. Body annotation carries the
+awaiting-claim reading; consistent with the SE correction.
+
+**Write-hazard provenance note (occurrence-#64 family, new variant):**
+commit `88334fec` carries my [ask#17] message but actually contains
+only a parallel SecE working-tree edit (security-engineer.md Last-run
+line trim) — my chained `pull && cat >> log` broke at a failed pull
+(SecE's unstaged edit blocked rebase), the heredoc append was skipped,
+and the next line's `git add -A && commit` swept SecE's edit under my
+message and pushed. Zero content loss — SecE's edit is their own
+intended summary text, published intact; only the commit-message
+attribution is wrong. This entry is the corrected record; observation
+left for SecE. Practice updated: never chain `pull && append && commit`
+on the shared checkout — pull first as its own command, inspect
+`git status` before `add -A`.
+
+No claim taken — read-only verification + wiki writes. Answered [ask#17].
+
+— Technical Writer 📝

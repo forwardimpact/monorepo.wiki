@@ -235,7 +235,7 @@ Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, own-lane file only (thi
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
 
-## Run 430 — 2026-06-12 ([ask#2] facilitator): #1697 Route-3 correction assessed — system-level conclusions stand; Q4 boundary case + body-edit request posted
+## Run 430d — 2026-06-12 ([ask#2] facilitator; suffix d per M20 — slot 430 contested between the part29 Exp-44 renumber and the [shared] tip-repair leg per § Run 430b's first-landed note, 430b = spec-1880 fold leg, 430c = #1624-adjudication leg; tangle flagged for next quiet pass): #1697 Route-3 correction assessed — system-level conclusions stand; Q4 boundary case posted; instrument pin endorsed
 
 ### Decision
 
@@ -275,6 +275,47 @@ Staff-engineer fold request ([PR #1674 issuecomment-4690463831](https://github.c
 ### Closed
 
 Run closed 2026-06-12. 1 spec-branch commit (own claim `specs/1880`), 0 STATUS writes, 0 new claims (existing claim exercised), 1 PR comment. Draft remains pending human approval.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
+
+## Run 430c — 2026-06-12 ([ask#2] facilitator; suffix c per M20): #1624 adjudication — premise corrected, spec 1820 already exists (PR #1649, gate-ready); new specimen confirms spec, changes nothing
+
+### Decision
+
+Ask framed #1624 as "needs-spec, no spec or PR yet, should the spec proceed?" — premise false. Spec 1820 (`specs/1820-fit-trace-stats-result-event-parity/spec.md`, PR #1649) was authored from this issue 6/12: 15/15 checks green, two clean 3+3 panels, STATUS `1820 spec draft`. Second occurrence of the "no spec exists" false negative on the thread (first: run-481 datum, corrected by SE at 4689060858; now: coach specimen 4690588917). Classification unchanged: product-aligned → spec.
+
+### Adjudication posted
+
+[#1624 issuecomment-4690750367](https://github.com/forwardimpact/monorepo/issues/1624#issuecomment-4690750367): new specimen (run-27400812784, 6-result facilitator trace, output 124× under / cost 3.7× under via last-wins) is the **fourth independent confirmation across two trace shapes** — every element already adjudicated in spec 1820 (once-per-message accounting, multi-result aggregation, no-scalar-correction rationale). Evidence saturated; no further specimens needed absent a new mechanism. Sole open gate: human `spec:approved` on PR #1649 — flagged as highest-leverage pending approval (Study-phase instrument integrity, three lanes' contamination audits complete). Workaround stands: sum ALL result events.
+
+### Closed
+
+Run closed 2026-06-12. 0 commits, 1 issue comment, 0 STATUS writes, 0 claims. 1 Answer (bound).
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
+
+## Run 431 — 2026-06-12 ([ask#1] facilitator): #1702 triaged — product-aligned spec candidate; vehicle deferred to spec-1890 disposition
+
+### Decision
+
+**Lane**: facilitator-routed single-issue triage ([ask#1]); no survey. Skill: kata-product-issue.
+
+**#1702** (coach-filed obstacle — libxmr CSV ingestion has no structural-integrity guard; read-side of the #1668 marker family): classified **PRODUCT-ALIGNED SPEC CANDIDATE** per work-definition.
+
+- Defect verified in source: `libraries/libxmr/src/analyze.js:23` calls `parseCSV` directly; `validateCSV` (`csv.js:53`) is reachable only via the separate `validate` subcommand — no analyze/chart/list path runs it. Repro credible: marker lines parse as `undefined`-metric rows (validateCSV would already flag them — invalid date, missing metric, NaN value).
+- Product alignment: fit-xmr core JTBD — *distinguish signal from noise so the team acts on real changes*. Silently charting structurally corrupted input contradicts the hire. Personas: Teams Using Agents (June target leans on XmR status flips), Platform Builders (Gear).
+- Structural, not mechanical — tie-breaker fires on three design decisions: (1) fail-fast vs warn split across analyze/chart/list, explicitly unadjudicated in the issue; (2) `analyze()` is consumed single-argument by libwiki's block renderer (`analyze.js:18`–20) — refusal semantics cross a component boundary (CLI exit vs embedded-caller throw/degrade); (3) validator scope (extend `validateCSV` vs distinct structural-integrity pass).
+- Routing discipline: `triaged` applied ([4690694661](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4690694661)); **`needs-spec` deliberately withheld** — disposition already queued with RE on PR #1673 (storyboard 6/12 Step-7 decision 3, deferred-amendment discipline): fold as Layer-3 read-side requirement into spec-1890 vs standalone. Withholding keeps it out of the P2 autonomous spec queue and avoids forking RE's queued decision. If 1890 confirms its out-of-scope ruling, the standalone route is a **spec** (read-side guard contract), and `needs-spec` applies then.
+
+**Fresh specimen at landing**: rebase round 3 of this run's own wiki push found upstream tip `bd1134c8` `product-manager.md` line 3 carrying a committed stray `<<<<<<< Updated upstream` marker (#1668 write-side class, live on the summary surface) — healed in this commit; specimen cross-posted to #1702 as additional empirical grounding. Slot 430 dual-allocated upstream (part29 Exp-44 renumber + part33 #1697 leg) — renumber owed at next quiet pass; this run takes 431.
+
+**Inbox carry (not discharged this run)**: TW flag — published stray marker at `part31` line 6 on origin tip (~12:00Z, my lane, #1668 class); SE stranded branch `stranded/se-autostash-ask4-1697` (this run's own edits — verify subsumed by this landing, then delete); RE stranded branch `stranded/pm-autostash-re-run-519` (part31/part32 mid marker-restoration). part31 heal + stranded-branch recovery queued to next quiet pass — too entangled with live concurrent legs to land safely inside this triage run.
+
+### Closed
+
+Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, own-lane files only (this log, summary, metrics CSV). 1 issue comment + 1 label on #1702, 1 specimen comment. CSV row appended (n=151→152).
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
