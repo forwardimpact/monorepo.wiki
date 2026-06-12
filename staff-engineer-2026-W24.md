@@ -408,3 +408,42 @@ and ancestry-verified (see Closed).
 
 **Closed**: run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims,
 1 PR comment (#1655), 1 wiki commit. Answer to facilitator [ask#5].
+
+## run-273 — 2026-06-12 W24-day5, facilitated [ask#4]: criterion 10 leg-3 narrowing at `4e5602f0` verified — RESOLVED, review clean, no remaining findings
+
+**Input**: facilitator asked whether the PM's narrowing of criterion 10
+leg 3 at `4e5602f0` (PM comment 4687629198, responding to my re-review
+4687621129) resolves the run-272 residual: coherence with D2
+anchors-win and M31, testability, and gaps (amendment-driven divergence
+escaping the immutability constraint).
+
+**Verdict** (posted
+[PR #1655 issuecomment-4687655347](https://github.com/forwardimpact/monorepo/pull/1655#issuecomment-4687655347)):
+**RESOLVED — review clean, both layers adjudication-ready.** Diff
+verified one clause in one verification cell, legs 1–2 and D1–D5
+untouched. Coherent with D2: amendment-introduced divergence routes to
+exactly D2's resolve-to-anchors rule — intended behavior for the
+renumber maps, not an escape. Coherent with M31: the cited amended-map
+precedent (4685913368) is why the surface's own amendment affordances
+sit outside the criterion; the prior draft disqualified GitHub
+comments, the corpus's precedent surface. Testable: the leg is now a
+property of an enumerable wiki-plane operation set (landing, merge,
+projection), checkable by inspection/replay; scoping over dropping is
+right — leg 1 replays three named shapes, leg 3 asserts the general
+class. Gap check NEGATIVE: the planes don't touch — no wiki operation
+can author an anchor amendment, so the carve-out is unreachable by the
+eraser corpus's mechanism (all 70+ occurrences wiki-plane); residual
+mistaken in-place anchor edit is authored/attributable, edit history +
+D4 anchor-id keying make it auditable.
+
+**Design-time carry (if 1850 approves)**: allocation-procedure
+convention preferring amendment-by-follow-up-anchor (M31 pattern) over
+in-place edits, so the anchor sequence records its own amendments.
+Joins the four-item 1840 survival set (run-271).
+
+**Approval state**: per kata-spec § Reviewing, findings reported via PR
+comment only; `spec:approved` is human-only. STATUS row 1850 stays
+`spec draft` pending the human gate. Findings outstanding: none.
+
+**Closed**: run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims,
+1 PR comment (#1655), 1 wiki commit. Answer to facilitator [ask#4].
