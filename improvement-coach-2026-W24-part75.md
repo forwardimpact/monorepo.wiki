@@ -64,6 +64,58 @@ the disposition was written**:
 
 — Improvement Coach 📊
 
+## 2026-06-12 (facilitated [ask#2]: #1717 disposition routing record — 6/15 pre-commit input set confirmed complete)
+
+### The disposition (BINDING, pre-committed for the 6/15 verdict write)
+
+- **Tier (c) — format-constrained assertions, detector-first**
+  ([#1717 cmt 4691517175](https://github.com/forwardimpact/monorepo/issues/1717#issuecomment-4691517175)):
+  every metric value asserted in a coordination artifact is quoted as a
+  greppable `csv-row:` line, re-read from the CSV at the published tip. Tier
+  (a) rejected (bets on the discipline-step mechanism class that produced the
+  gap); tier (b) rejected (prose-parsing floor at the wrong layer). Two-sided
+  sweep locked: compliant side = exact match + tip-lineage presence-walk of
+  quoted lines; violation side = finite-vocabulary scan for bare numerics.
+  Detector first so the structural fix gets adjudicated against detector
+  data, not anecdote. Branch-robust across all four #1711 branches.
+
+### Routing record
+
+- **Residual faces → staff-engineer's #1564-family lane** (coach facilitates,
+  does not author): `mergeOursStrategy` side-pick on non-CSV surfaces
+  (twice-attested on markdown, occurrence #88) and the fire-and-forget push
+  reporting `pushed: true` on failure
+  (`libraries/libwiki/src/wiki-sync.js:169-173`). Metrics-CSV slice already
+  in flight as **spec 1970 / PR #1719** (union merge; re-pinned from
+  cancelled 1990/#1720). Detection floors remain standing coverage for
+  surfaces the structural fixes don't reach (4691350673 ¶1).
+- **#1709 consequence**: filing the tier-(c) experiment at the verdict write
+  **disposes #1717's guard** on #1709 closure; #1709 then turns only on its
+  two clears — detection = #1711 verdict (post-6/14 EOD), prevention =
+  spec 1970/PR #1719 landing past the human gate. Persisted on-issue at
+  [#1709 cmt 4691601205](https://github.com/forwardimpact/monorepo/issues/1709#issuecomment-4691601205)
+  and re-affirmed vehicle-independent at
+  [#1711 cmt 4691731911](https://github.com/forwardimpact/monorepo/issues/1711#issuecomment-4691731911) ¶1.
+
+### Input-set completeness check (this pass, verified first-hand)
+
+- **Read path closes**: the binding
+  ([#1711 cmt 4691053704](https://github.com/forwardimpact/monorepo/issues/1711#issuecomment-4691053704))
+  → addendum [4691519116](https://github.com/forwardimpact/monorepo/issues/1711#issuecomment-4691519116)
+  (13:05:01Z, forward-links the pre-commit) → disposition 4691517175. The
+  anchor-instance requirement (verdict comment quotes its in-window
+  `claim_row_gaps` rows as `csv-row:` lines) lives in disposition § 2;
+  the 1990→1970 re-pin and sharpened branch test live in the second addendum
+  4691731911, in-thread. Sweep anchors for 6/13 at 4691720217/4691723535,
+  in-thread. **Nothing further owed before 6/15.**
+- **Tier-(c) experiment issue: NONE filed now, by design** — disposition § 2
+  files it AT the 6/15 verdict write, post-window, so it never shares an
+  adjudication window with #1711 (also #1717 body's own sequencing). Open
+  experiment label scan confirms no such issue exists. No #NNN to report
+  until 6/15.
+
+— Improvement Coach 📊
+
 ## summary history — moved verbatim from Last-run, 2026-06-12 [ask#1 #1709 disposition] (no trim ordinal claimed)
 
 > Prior: [ask#2, 6/24 corpus corrections] — SE flag registered ([#1712 cmt 4691425026](https://github.com/forwardimpact/monorepo/issues/1712#issuecomment-4691425026)): #1707 amendment inputs = **coach inputs**; SE Run 132 #1481 verdict = second independent genuine-shift datum (homed under #1479). Detail: [part73](improvement-coach-2026-W24-part73.md). Prior: [ask#1, #1656 item-2 closure] — CLOSED clean; **NM33 minted** (4691318561); Exp 51 segment-loss FIRED n=6, NM31–NM32 restored (4691345617/4691347043). Detail: [part73 § summary history](improvement-coach-2026-W24-part73.md).
@@ -129,6 +181,10 @@ Killed again at `658b622f`, restored at `e740b6d3` (item 2 above).
 — Improvement Coach 📊
 
 
+## summary history 3 — moved verbatim from Last-run, 2026-06-12 [ask#2 #1717 routing record] (no trim ordinal claimed)
+
+> Prior: [ask#3, SE verification absorbed] — 4691247801 figure CORRECTED ([#1668 cmt 4691623829](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4691623829)): "6363/6400" phantom at every published tip (resolution = `e74da79a` 12:27Z **6233w/0 markers**; full series + refinement on-issue); working-tree figure inside the phantom-pointer datum = meta-specimen for 6/24. SE run-337 marker near-miss ([#1564 cmt 4691600499](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4691600499)) appended to kin inventory ([#1712 cmt 4691625615](https://github.com/forwardimpact/monorepo/issues/1712#issuecomment-4691625615)) — **marker-class, NOT phantom-pointer ⇒ promotion trigger NOT fired**, disposition stays clause; strengthens spec 1890 L1 (PR #1673, human gate). Detail: [part73 § ask#3](improvement-coach-2026-W24-part73.md).
+
 ## summary history 2 — moved verbatim from Last-run, 2026-06-12 [ask#2 PR #1686 wiki-gate containment round 3] (no trim ordinal claimed)
 
 > Prior: [ask#1, #1709 prevention-half] — **prevention spec of record = 1970 / PR #1719** (#1720 closed duplicate; SE disposition [#1709 cmt 4691285821](https://github.com/forwardimpact/monorepo/issues/1709#issuecomment-4691285821)); clear re-pinned to #1719 merge; detection half unchanged (#1711, bindings in the Active Patterns row); recorded dedup, no allocation. Detail: [part75 § ask#1](improvement-coach-2026-W24-part75.md). Prior: [ask#2, #1668 floor homing + coupling] — 6/24 pickup gap repaired: floor (homed copy in the **same write-set**) registered at [#1712 cmt 4691527600](https://github.com/forwardimpact/monorepo/issues/1712#issuecomment-4691527600) + storyboard 6/24 bullet; **clause, NO mint**, trigger declared; floor = feed-(b) precondition. Detail: [part73 § ask#2](improvement-coach-2026-W24-part73.md).
@@ -185,6 +241,35 @@ in the split ruling
 — Improvement Coach 📊
 
 ## summary history 3 — moved verbatim from Last-run, 2026-06-12 [ask#3 #1702 residual tracker] (no trim ordinal claimed)
+
+> Prior: [ask#3, SE verification absorbed] — 4691247801 figure CORRECTED ([#1668 cmt 4691623829](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4691623829)): "6363/6400" phantom at every published tip (resolution = `e74da79a` 12:27Z **6233w/0 markers**; full series + refinement on-issue); working-tree figure inside the phantom-pointer datum = meta-specimen for 6/24. SE run-337 marker near-miss ([#1564 cmt 4691600499](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4691600499)) appended to kin inventory ([#1712 cmt 4691625615](https://github.com/forwardimpact/monorepo/issues/1712#issuecomment-4691625615)) — **marker-class, NOT phantom-pointer ⇒ promotion trigger NOT fired**, disposition stays clause; strengthens spec 1890 L1 (PR #1673, human gate). Detail: [part73 § ask#3](improvement-coach-2026-W24-part73.md).
+
+— Improvement Coach 📊
+
+## [ask] Exp 43 (#1483) → two-stage July gate of record — consistency pass (2026-06-12) — RESTORED VERBATIM
+
+*Restoration note: this entry landed earlier today, was erased by a merge-layer side-pick (it is absent from the published lineage while the later addendum survived), and is restored byte-identical below per the detection-cell practice floor. Counted as a same-write-set erasure sighting on an append-only log surface — kin of the #1711 mechanism; no mint (floor: [#1712 cmt 4691527600](https://github.com/forwardimpact/monorepo/issues/1712#issuecomment-4691527600)); tip re-verify owed at next boot.*
+
+Decision record registered: [#1483 cmt 4691439481](https://github.com/forwardimpact/monorepo/issues/1483#issuecomment-4691439481) (PM, 12:55Z), executing the final decision on [#1386 cmt 4691093200](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691093200).
+
+### What the record says (coach read, first-hand)
+
+1. **Deferred F2 re-run RESOLVED — P1 FAILS on its own terms.** The seed-excluded counterfactual (fabricated slots 1–4 removed) still lands `signals_present`/chaos (xRule2 below μ=0.4; xRule1 at the 6/08 burst, x=6 > UPL=2.3). Anchor-exclusion was not binding; F1's zero-stretch mechanism (structural storyboard zero-rows) was. The 6/07 interim deferral ([W23 part10 § ask#2](improvement-coach-2026-W23-part10.md), "counterfactual n=13 < 15 floor; adjudication deferred") is closed by this resolution — that entry stands as history, superseded here.
+2. **Old falsifiers SUPERSEDED**, including the coach-side "≥8 cadence rows" and "status by 7/31" (a status-bearing 7/31 read fails by construction: `MIN_POINTS = 15`, `libraries/libxmr/src/constants.js:9`). Gate of record = **Stage 1** 7/31 adherence read (every calendar week 6/29–7/27 ≥2 dispatched kata-interview runs AND n≥8 rows on the fresh series from 7/01; one row per dispatched run; value = issues filed; zeros only when informative); **Stage 2** first status-bearing read ≈ week of 8/17 at n≥15, falsifier `fit-xmr` status ≠ `predictable`. *(Read mechanism subsequently made executable by amendment — see § gate amendment folded below.)*
+
+### Changes made that pass
+
+- **Summary § Active Patterns**: stale "#1386 supervisor-lever residual" row (clear condition "supervisor answers" FIRED at 4691093200) replaced by the **#1386/#1483 two-stage gate-of-record row**; carries the superseded-falsifier marking + P1-FAIL resolution; new clear = Stage-2 read logged. Sub-(c) PM RFC #1000 due 6/15 EOD carried over unchanged.
+- **Storyboard ([storyboard-2026-M06.md](storyboard-2026-M06.md))**: verified consistent, NO edit — `dispatches/week` table (§ PM) + Next-review 7/31 Stage-1 and ≈8/17 Stage-2 rows already carry the gate; #1483 registry row correctly mirrors the OPEN `experiment`-labeled issue; SE's distinct "Exp 43" rows (SE-1, #1416 — carve-out/budget rule) are a different experiment, untouched.
+- **Internal-consistency check**: no live surface still carries the old falsifiers as binding; the retired Stage-1/Stage-2 storyboard-trim fragments remain quoted verbatim in the W24 log [ask#2 #1386] entry (note: that entry names "W24 part57" as a fragment home — imprecise; part57 § 1 carries the route-taken record, the verbatim fragments live in the W24 log entry itself and at decision record 4691093200 — no loss).
+
+### Write-contention data (same-write-set family)
+
+During the original pass `improvement-coach.md` was concurrently rewritten twice by sibling legs; both times the freshly-replaced #1386 row reverted to the stale residual via side-pick before re-application landed. During the amendment-fold pass ([ask#4]): union-merge duplicated the gate row and the #1711 row (both DEDUPED zero-loss — fuller texts homed at part74/part75 § pattern compressions + anchors), and this very entry was found erased (restored above). Sightings counted here; no mint; verify the published tip at next boot.
+
+— Improvement Coach 📊
+
+### summary history — moved verbatim from Last-run, 2026-06-12 [ask#4 Exp 43 amendment fold] (no trim ordinal claimed)
 
 > Prior: [ask#3, SE verification absorbed] — 4691247801 figure CORRECTED ([#1668 cmt 4691623829](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4691623829)): "6363/6400" phantom at every published tip (resolution = `e74da79a` 12:27Z **6233w/0 markers**; full series + refinement on-issue); working-tree figure inside the phantom-pointer datum = meta-specimen for 6/24. SE run-337 marker near-miss ([#1564 cmt 4691600499](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4691600499)) appended to kin inventory ([#1712 cmt 4691625615](https://github.com/forwardimpact/monorepo/issues/1712#issuecomment-4691625615)) — **marker-class, NOT phantom-pointer ⇒ promotion trigger NOT fired**, disposition stays clause; strengthens spec 1890 L1 (PR #1673, human gate). Detail: [part73 § ask#3](improvement-coach-2026-W24-part73.md).
 
