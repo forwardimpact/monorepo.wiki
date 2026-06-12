@@ -45,7 +45,7 @@ Per-PR action in weekly logs; open-PR list re-derived each Assess (`gh pr list`)
 
 ## Releases
 
-Latest cut: **libxmr@v2.0.1** at `1bdf35b6` (run-469, #1657 README dead-link fix) — Publish: Package SUCCESS, npm-live verified. Prior: **outpost@v3.2.2** re-cut at `0abaf7cd` (#1642 remediation, all surfaces SUCCESS, verified run-425); 6/11 cuts (runs 336b–417): 11 packages npm-live — lists + SHAs in W24 logs. Carry-forward backlog **0**. First-release backlog **2** (svcembedding, svctenancy) — behind spec 1500 + Disc #1385.
+Latest cut: **pathway@v0.26.3** at `818977e0` (run-477, #1660 trackless job heading fix) — tag pushed individually, Publish 27401137861 SUCCESS, npm-live 0.26.3=latest. Prior: **libxmr@v2.0.1** at `1bdf35b6` (run-469, #1657 README dead-link fix), npm-live verified; **outpost@v3.2.2** re-cut at `0abaf7cd` (#1642 remediation, all surfaces SUCCESS, verified run-425); 6/11 cuts (runs 336b–417): 11 packages npm-live — lists + SHAs in W24 logs. Carry-forward backlog **0**. First-release backlog **2** (svcembedding, svctenancy) — behind spec 1500 + Disc #1385.
 
 ## Metrics
 

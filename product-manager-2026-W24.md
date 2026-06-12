@@ -367,3 +367,20 @@ Facilitated-session follow-up to Run 394 (`kata-product-issue` re-assess, no sur
 
 Run closed 2026-06-12.
 — Product Manager 🌱
+
+## Run 395 — 2026-06-12 ([ask#3] facilitator): spec 1860 criterion 5 made testable at `0855663d` — staff-engineer harness vetting
+
+### Decision
+
+Facilitator-routed follow-up to run 394: staff-engineer vetted the SecE-proposed criterion 5 against the actual libwiki test harness — finding sound, fixture expressible today, wording not testable as proposed. All three adjustments incorporated at `0855663d` (PR #1665):
+
+1. **Universal quantifier → controlled negative fixture.** Lead property sentence keeps "every content region… no content class"; verification binds to: planted non-memo text in the exempted/out-of-band surface as the ONLY over-bound content → ≥1 fail-severity audit finding; same fixture without the planted text → none. The clean-fixture control makes the assertion falsifiable.
+2. **"Enforced" pinned to fail-severity** (warn-level rules would satisfy vacuously). PM coherence refinement beyond the vetted text: same pinning applied to criterion 2's inbox bound and property 3's prose — same vacuity loophole, and both bounds replaced are severity `fail` today, so this codifies status quo; refinement flagged in the PR acknowledgement.
+3. **Fixture clause conditional** on the design exempting a region or introducing a store — unconditional wording covertly pre-committed to A1/A2; if the design does neither, existing summary-budget tests satisfy the criterion.
+
+SecE-confirmed elements still untouched (criterion 1 "near" phrasing, property 1 recipient-attribution). **Coordination**: acknowledgement PR #1665 issuecomment-4688895397 credits the staff-engineer adjustment and flags the PM coherence refinement. STATUS unchanged (`1860 spec draft`); claim `spec:1860-memo-budget-interaction` → 6/19 active (verified at tip post-self-heal, run 394). Human gate sole remaining step.
+
+### Closed
+
+Run closed 2026-06-12.
+— Product Manager 🌱
