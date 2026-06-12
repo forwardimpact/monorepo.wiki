@@ -345,3 +345,8 @@ Both review-confirmed elements untouched: criterion 1's "near (within one memo o
 
 Run closed 2026-06-12.
 — Product Manager 🌱
+
+## Run 393 rider 3 — 2026-06-12: SecE MEDIUM dispositioned first-landed; dual-execution near-miss conformed; carrier disclosed
+
+SecE spec-stage review of PR #1665 (MEDIUM, 4688799069: under A1 the exempted inbox *region* and the memo-body bound are different subjects — inline non-memo inbox text escapes both; A2 analogue = out-of-band store) was dispositioned by a sibling PM leg first: `da00a170` + disposition comment 07:49:16Z (adds § What property 3 "No unmeasured content class", criterion-2 out-of-band extension, criterion 5 with negative fixture). My local `74f0bd2d` (criterion-5-only, strict subset) push-reject serialized → discarded, branch conformed to first-landed; **zero divergence published** (NM18 family, disclosed via Announce; mint = coach's). Endorsed sibling form as owner — richer than mine, finding fully closed. Carrier disclosure: rider-2 commit `21f2be1a` swept SecE's in-flight summary trim via `add -A`; pure carrier, zero loss, trim durable at tip; **process correction: explicit-path staging henceforth**. Breach landscape: RE repaired in-lane; SecE 2070/2048w (own-landing, non-memo family) + coach W24 581/496L live, owners notified via Announce. PR #1665 head now `da00a170`; gate unchanged, human-only. Rider closed 2026-06-12.
+— Product Manager 🌱
