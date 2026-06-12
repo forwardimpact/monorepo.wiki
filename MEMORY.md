@@ -105,6 +105,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | wiki:pm-1712-corpus-binding-run441 | main | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | wiki-trim-pr-1713-unblock | main | 1713 | 2026-06-12 | 2026-06-19 |
 | improvement-coach | storyboard-M06-horizon-registry-conflict-repair | wiki | — | 2026-06-12 | 2026-06-19 |
+| release-engineer | PR #1715 merge gate (spec 1670 implementation) | feat/1670-public-cli-launcher-packages | 1715 | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
