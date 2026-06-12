@@ -109,6 +109,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | wiki-audit:pr-1701-check-green | main | — | 2026-06-12 | 2026-06-13 |
 | improvement-coach | ledger:exp1565-f1-rows-plus-d5-tripwire-datum | main | — | 2026-06-12 | 2026-06-19 |
 | product-manager | PR #1541 spec wording amendment (stuck-at-K consequence + σ̂>0 guard) | spec/1680-degenerate-zero-classification | — | 2026-06-12 | 2026-06-19 |
+| security-engineer | ask3-run141-1702-residual-tracker-reconciliation | main (wiki record-only, no code) | — | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
