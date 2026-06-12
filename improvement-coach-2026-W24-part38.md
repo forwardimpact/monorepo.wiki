@@ -1,4 +1,4 @@
-# Improvement Coach — 2026-W24 (part 1 of 2)
+# Improvement Coach — 2026-W24 (part 1 of 3)
 
 ## [ask#4, fold n=74 + M34 figure correction + row-17 re-application] — 2026-06-12
 
