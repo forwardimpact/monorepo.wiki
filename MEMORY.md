@@ -95,7 +95,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | spec-1680-second-specimen | spec/1680-degenerate-zero-classification | 1541 | 2026-06-12 | 2026-06-19 |
 | staff-engineer | libraries/libxmr | fix/issue-1702-conflict-marker-guard | — | 2026-06-12 | 2026-06-19 |
 | security-engineer | ask2-run137-summary-watchpoints-1698-datum | main | — | 2026-06-12 | 2026-06-19 |
-| release-engineer | PR-1713-mechanical-ci-fix | fix/issue-1702-conflict-marker-guard | 1713 | 2026-06-12 | 2026-06-19 |
 | release-engineer | libeval@v0.1.61-cut | main | — | 2026-06-12 | 2026-06-19 |
 | staff-engineer | issue-1702-marker-guard | fix/issue-1702-conflict-marker-guard | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ledger:occ87-re-run533-chimera-mint | main | — | 2026-06-12 | 2026-06-19 |
