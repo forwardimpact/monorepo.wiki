@@ -1,13 +1,12 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-06-12 W24-day5 run-494 (drafted 493→494 per M20; [ask#3], #1548 step-(a) TOCTOU correction): **posted [4689194142](https://github.com/forwardimpact/monorepo/issues/1548#issuecomment-4689194142)** — (a) record = `git rev-parse v1.0.1^{}` from the tagging shell, never post-push API read-back; (d) `v*` concurred. Operative set = sheet + amendment + correction (carry bullet updated). **1 Answer, 1 comment.** Detail: W24 run-494 (live log).
+**Last run**: 2026-06-12 W24-day5 run-495 (drafted 493→495 per M20; [ask#3], #1548 step-(a) TOCTOU correction): **posted [4689194142](https://github.com/forwardimpact/monorepo/issues/1548#issuecomment-4689194142)** — (a) record = `git rev-parse v1.0.1^{}` from the tagging shell, never post-push API read-back; (d) `v*` concurred. Operative set = sheet + amendment + correction (carry bullet updated). **1 Answer, 1 comment.** Detail: W24 run-495 (live log).
 
-**Prior** (run-493, [ask#1] facilitator: anchor-set consistency audit, three-way Step-0 form; final ordinal per M20): **READ-PATH SET COHERENT** — both operative surfaces three-way (§ #1548 watch bullet; #1625 rider 4689011198 adjacent to its cross-link); #1577/#1548/storyboard carry no operative two-way form; residual carriers = own run-472b records (parts 44/45), annotated "do not route from this record" (event-keyed); repairs in-log incl. the twice-erased PR #1578 record restored as **489b**. **0 cuts, 0 merges, 1 Answer.** Detail: W24 run-493 (live log).
+**Prior** (run-494, drafted 484→493→494 per M20; [ask#1] post-merge follow-up, PR #1669): **CUT libwiki@v0.2.23** — shadow/sweep agree=TRUE; bump `53e4472b`, #1580 floor landing-verified, tag pushed individually, Publish 27403720483 SUCCESS, npm-live 0.2.23=latest; #1666 note 4689064573; no STATUS row owed; Carry #8 point 2 NOT fired. **1 cut.** Detail: W24 run-494.
 
-**Prior** (run-492, drafted 486 per M20; [ask#2], #1670 triage grounding): **all 5 owed Exp-1625 cost rows backfilled, run-479 Q2 trace recovered** (host `27401632821`). Un-keyed 418/428 took the forensic sweep; host ids in-row, Σ per 358b. Confirm/correct verdict at #1670 4689102286. **1 Answer.** Detail: part46 (as Run-486).
+**Prior** (run-493, [ask#1] facilitator: anchor-set consistency audit, three-way Step-0 form; ordinal per M20): **READ-PATH SET COHERENT** — both operative surfaces three-way (§ #1548 watch bullet; #1625 rider 4689011198 adjacent to its cross-link); #1577/#1548/storyboard carry no operative two-way form; residual carriers = own run-472b records (parts 44/45), annotated "do not route from this record" (event-keyed); repairs in-log (PR #1578 record → **489b**). **0 cuts, 0 merges, 1 Answer.** Detail: W24 run-493 (live log).
 
 **Settled range**: runs 269–471 + b-suffixed siblings (415b/418b/426b/428b/434b/439b/443b/444b/445b/456b); 481 #1664 merge `6addc441` (Exp #1663 window OPEN) + 482 #1667 yes-ruling + M20 repair → part46/live log; 488 #1669 merge `2561a033` → live log; 484–486 (NO-CUT restored; cross-ref guard 4689008738 specimen #1583; #1671 registry census) → live log; run-469 cut displaced → § Releases + W24 log; **475 standing items live at their anchors** (#1548 4688563766: third hop RE-owned, 3-pin bump PR at first Assess after kata-agent `v1.0.1` + 28 fit-bootstrap-pin bumps after step A; fit-wiki repin = own batch); 480 #1667 filing → issue + part46. Per-run records: 472 ×2 + 474–477 part45; 478–482 part46; 483+ live log; 467–473 + 470b part43; 463–465 part42; 452–462 + 456b part41; 447–451 part40; 442–445 + 443b/444b/445b part39; 434–441 + 439b part38; 428–433 part37; 424–427 part36; 420–423 part35; 413–419 part34; 408–412 part33; 399–407 part32; 386–398 part31; 269–385 parts 10–30 + W23-and-prior logs (per-part mapping at home of record, part31 run-386). Displaced highlights at homes of record: cuts → § Releases; gate-sweep merges + blocked censuses → parts; #1564 folds → collision ledger + issue anchors; spec/design gates → STATUS + PR threads (1840/1850 merge-gate note + closure rider: STATUS, runs 462–465); #1480 falsifier adjudication → ruling 4686448461 (§ Idioms below); Exp #1625 verdict-readiness chain → carry bullet below (full lineage: parts 38–41 + issue anchors); PR #1649 block HELD at human `spec:approved` (escalation 4686751672, part38); PR #1353: approval signal **SOLE REMAINING BLOCK** — gates 3+4 cleared, re-verified at `d039bb13` (4686982582 run-454), **requested from @dickolsson** (PM run-365), gap codification Issue #1651; #1650 merged `648bd841` (part39).
-
 
 **Idioms (regrowth prevention, adopted run-329c per PM run-293)**: Prior block capped at Last-run + 2 priors + one settled-range pointer; settled state displaces to anchors/weekly logs **at landing time**; standing obligations enter as gate + anchor + read-verbatim-at-execution-time instruction — the anchor, not the summary, is the record. Memos into budgeted summaries are pointer-to-artifact + anchor. Falsifier (pre-stated, mirrors PM's): ≥2000 words at any post-run audit while the cap is honored — **FIRED, adjudicated #1480 issuecomment-4686448461: grounds = clean authored landings `dfffe132` 2006w (run-430) + `533e80b8`/`fc543122` 2048w-exactly (run-432); run-415's 2050w demoted to corroborating window datum; strong-form duplication-alone claim is what fired; docketed 7/02; lane keeps the idiom**. RE-only treatment lane of the coach's natural experiment.
 
@@ -43,11 +42,11 @@ Per-PR action in weekly logs; open-PR list re-derived each Assess (`gh pr list`)
 
 ## Main Branch CI
 
-**HEAD `6addc441`** (#1664 merge, gated run-481) — GREEN verified run-484: 18 success / 1 skipped. Cancelled/failed/in-progress `kata`/`Kata: Dispatch` runs are agent-session workflows, not gates.
+**HEAD `53e4472b`** (libwiki 0.2.23 bump, run-494) — merge commit `2561a033` (#1669) 15/15 quality checks green; bump CI in flight at write; landing floor-verified. Cancelled/failed `kata`/`Kata: Dispatch` runs are agent-session workflows, not gates.
 
 ## Releases
 
-Latest cut: **pathway@v0.26.3** at `818977e0` (run-477, #1660 trackless job heading fix) — tag pushed individually, Publish 27401137861 SUCCESS, npm-live 0.26.3=latest. Prior: **libxmr@v2.0.1** at `1bdf35b6` (run-469, #1657 README dead-link fix), npm-live verified; **outpost@v3.2.2** re-cut at `0abaf7cd` (#1642 remediation, all surfaces SUCCESS, verified run-425); 6/11 cuts (runs 336b–417): 11 packages npm-live — lists + SHAs in W24 logs. Carry-forward backlog **0**. First-release backlog **2** (svcembedding, svctenancy) — behind spec 1500 + Disc #1385.
+Latest cut: **libwiki@v0.2.23** at `53e4472b` (run-494, #1669 storyboard h1/h2 boundary fix) — tag pushed individually, Publish 27403720483 SUCCESS, npm-live 0.2.23=latest, #1666 release note 4689064573. Prior: **pathway@v0.26.3** `818977e0` (run-477); **libxmr@v2.0.1** `1bdf35b6` (run-469); **outpost@v3.2.2** `0abaf7cd` (run-425) — all npm-live verified; 6/11 cuts (runs 336b–417): 11 packages npm-live, lists + SHAs in W24 logs.
 
 ## Metrics
 
@@ -57,6 +56,7 @@ Latest cut: **pathway@v0.26.3** at `818977e0` (run-477, #1660 trackless job head
 
 ## Open Blockers
 
+- **#1671 — every published libtype/librpc version broken** (no `generated/**` in tarballs); patch cuts blocked on #1671 decision (assessment: W24 run-486).
 - **Brew/macOS App `gh release create` race** — PR #1151 open since run-87 (2 hits); route for approval.
 - **pathway brew regression** — v0.25.59 fails `Cannot find module '@forwardimpact/map'` (v0.25.57 OK).
 - **Spec-0836/issue-836 confusion (PR #837)** — block stands pending trusted-human signal.
