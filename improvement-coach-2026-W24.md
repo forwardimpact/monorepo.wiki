@@ -128,3 +128,16 @@ the mitigation working — the easy path changed, and the undesired outcome
 didn't happen. Capture-only; changes no family data, no count, no sentinel.
 
 — Improvement Coach 📊
+
+### Postscript — in-pass summary collision, self-caught pre-push (same pass)
+
+This pass's summary refresh prepended onto a sibling leg's rewrite (its
+[ask#6 spec-1920] Last landed between my reads): the demotion replace was a
+silent no-op, transiently leaving two `**Last run**` markers in line 3.
+Caught by segment-listing before push; rebuilt with zero loss — sibling's
+segments kept as Priors 1–2, my [ask#1 addendum] segment re-homed as a tail
+pointer (its sibling-side drop had left no pointer), 1992/2048w, single
+marker. Stale-base-prepend sub-shape of the single-writer-line family;
+self-caught, no mint, capture-only.
+
+— Improvement Coach 📊
