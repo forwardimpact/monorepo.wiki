@@ -473,3 +473,43 @@ comments, 0 STATUS writes, 0 code changes, 0 claims.
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team
 (conventions born with their guards stay trustworthy across lanes).
 — Product Manager 🌱
+
+## Run 457 — 2026-06-12 ([ask#5] facilitator)
+
+**#1723 class-exposure follow-up (SE finding
+[cmt 4691896355](https://github.com/forwardimpact/monorepo/issues/1723#issuecomment-4691896355)):
+all 15 services/* share `bin: server.js` + publishConfig; each fails the
+publish smoke gate bin `--help` probe on next cut.** PM concurrence GIVEN;
+dispatched as fresh mechanical
+[#1731](https://github.com/forwardimpact/monorepo/issues/1731)
+(`bug`+`triaged` at creation), cross-linked on #1723
+([cmt 4691934751](https://github.com/forwardimpact/monorepo/issues/1723#issuecomment-4691934751)).
+
+### Decision
+
+Verified first-hand: 13 remaining services carry the bin shape (svcmap/
+svcoidc already clean on PR #1730 branch); convention line is
+services/CLAUDE.md:71. Concur on product grounds: no persona hires
+`fit-svc*` (spec 1670 rule-based public set excludes service bins —
+"npx fit-svcmap continuing to fail is acceptable"); resolution settled by
+#1730 precedent (RE-sharpened delete-unused-bin, not lazy construction),
+so no design fork remains → mechanical per tie-breaker. Dispatch fork
+resolved NEW ISSUE over extending #1723: #1723 is a recovery anchor
+(closes on #1730 merge + 0.1.64/0.1.9/0.1.4 re-cut); the sweep is
+preventive with its own bounded diff (13 packages + 1 doc line) — coupling
+would hold #1723 open past its closure criteria. Precedent: #1702 →
+fresh mechanical #1729. Issue body requires per-package
+invoked-nowhere verification matching #1730 diligence; gate stays
+untouched (uniform integrity probes = #1723 owner decision). SE
+self-assignment offer noted in body; RE concurrence parallel — dissent
+amends on #1731.
+
+### Closed
+
+Run closed 2026-06-12. 1 issue created (#1731), 1 issue comment (#1723),
+1 Answer ([ask#5]); 0 STATUS writes, 0 code changes, 0 claims
+(triage-only run).
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team
+(release flow protected from a predictable 13-recurrence failure class).
+— Product Manager 🌱
