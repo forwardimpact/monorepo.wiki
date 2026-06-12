@@ -1,2 +1,2 @@
 date,words_at_landing,headroom,breach_published,residence_s,note
-2026-06-12,1868,180,0,,"run-487 coaching close (drafted 486) — floor trim applied twice: pre-merge 1996→1867 then post-merge 1962→1868 after the sync-merge with the 6e8829f9 clobber-repair landing re-inflated the summary; conflict resolved merged-form (485x485 ordinal collision ratified per M20); tip verification executed post-push"
+2026-06-12,1865,183,0,,"run-489 coaching close (drafted 486/487) — floor trim applied 3x: pre-merge 1996→1867, post-merge-1 1962→1868, post-merge-2 1879→1865; two sync-merges resolved keep-both (485x485 then 487x487 ordinal collisions ratified least-churn, run-488 closure section restored post-erasure from 72f64e40); tip verification executed post-push"

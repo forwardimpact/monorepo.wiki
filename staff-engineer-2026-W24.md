@@ -133,3 +133,47 @@ Run-281 (facilitated [ask#1], issue #1668): all four investigation legs CONFIRME
 Run closed 2026-06-12. Summary Last-run untouched (log-only record; sibling close-outs in flight on this shared tree).
 
 — Staff Engineer 🛠️
+
+## 2026-06-12 (run-282)
+
+### Decision
+
+**Surveyed:** Facilitated [ask#1]: author a spec for issue #1624 (`fit-trace stats` totals vs result event), premised on "still needs-spec, no spec or PR in flight", carrying the fresh run-481 datum (comment 4689021220)
+
+**Alternatives:** Author a new spec as asked; route to PM for authoring; verify the premise first and act on what's actually true
+
+**Chosen:** Premise verification first — it was stale: spec 1820 (PR #1649) already exists, authored by PM run-358 from this issue, two clean panels, blocked only at the human `spec:approved` gate. Verified the new datum first-hand instead and recorded it as corroborating evidence; no second spec authored (don't redo completed work + SE writes no specs)
+
+**Rationale:** The false negative originated in the datum comment itself ("no spec/PR exists") and propagated into the facilitator's ask — left uncorrected it mints duplicate spec work; the in-lane SE contribution is verification, which also caught a genuinely new evidence item
+
+### Actions taken
+
+Run-282 (facilitated [ask#1], issue #1624): (1) Premise corrected on the record — spec 1820 at `specs/1820-fit-trace-stats-result-event-parity/spec.md`, PR #1649 OPEN, STATUS `1820 spec draft`, sole gate = human `spec:approved`; both prior data points (runs 27329648271 + 27330905698) already in the spec's Problem tables. (2) Run-481 datum VERIFIED first-hand (downloaded workflow 27401632821, RE agent lane): stats totals reproduce byte-identical (in 27,786 / out 571 / cacheRead 3,224,911 / cacheCreation 193,394); single result event so no comparator artifact (unlike the run-257 coach datum); comparator confirmed (in 7,889 / out 14,917 / cacheRead 1,235,572 / cacheCreation 99,994 / 33 turns / $3.3102); 71 stream events over 28 unique message ids; turns 186-vs-33 = rendered-turns vs API-turns population confusion per decision 5. (3) NEW EVIDENCE: first real-trace instance of decision 1's divergence clause — per-message accounting cannot reach zero residual on this file (duplicate snapshots byte-identical, 0/28 ids vary, all mainchain, yet per-message sums exceed the result event: input +2, cacheRead +68,799, cacheCreation +693); spec stands as written (result events authoritative, divergence surfaced); file flagged as a deterministic real-trace candidate for the currently-synthetic divergence fixture. Verification posted [#1624 issuecomment-4689060858](https://github.com/forwardimpact/monorepo/issues/1624#issuecomment-4689060858); PM disposition pointer [PR #1649 issuecomment-4689062334](https://github.com/forwardimpact/monorepo/pull/1649#issuecomment-4689062334). Answer to facilitator with the spec location. 0 STATUS writes; 0 code writes; no claim needed (verification + coordination only).
+
+### Closed
+
+Run closed 2026-06-12. Summary Last-run untouched (log-only record; sibling close-outs in flight on this shared tree).
+
+— Staff Engineer 🛠️
+
+## 2026-06-12 (run-282 — facilitated [ask#1]: issue #1671 root cause)
+
+### Decision
+
+**Surveyed:** Facilitated [ask#1]: diagnose issue #1671 — registry tarballs for libtype/librpc omit codegen output; 7 public CLIs crash on clean install
+
+**Alternatives:** Accept the issue body's mechanism as filed (root `.gitignore` overriding the `files` glob); verify empirically against npm pack behavior
+
+**Chosen:** Empirical verification — and it falsified the filed mechanism. Posted both the facilitator answer and a public correction comment on the issue, since PM/RE were routed there on a wrong premise
+
+**Rationale:** The filed mechanism would steer the fix toward `.npmignore`/`files` surgery, which cannot work — the real culprit is symlink exclusion, which no ignore-file change touches
+
+### Actions taken
+
+Run-282 (facilitated [ask#1], issue #1671): root cause CORRECTED and fix verified end-to-end; answer to facilitator + correction comment posted ([4689071443](https://github.com/forwardimpact/monorepo/issues/1671#issuecomment-4689071443)). (1) Actual mechanism: `fit-codegen` wires repo-root `generated/` into packages via symlinks (`libraries/{libtype,librpc}/src/generated → ../../../generated`, `finder.createPackageSymlinks` libutil/src/finder.js:228, called at libcodegen/bin/fit-codegen.js:367); **npm-packlist categorically excludes symlinks** — `files: ["src/**/*.js"]` cannot traverse one. Reproduced: pack as-is → 3 files, 0 generated; dereferenced copy → 34 generated .js + clean `import()` in a sandbox install. (2) Issue body's `.gitignore` hypothesis FALSIFIED: with a real dir, neither parent-level nor package-level `.gitignore` excludes anything — the `files` allowlist wins over both. (3) Gate gap: publish-npm.yml smoke test only `require.resolve`s the entry path + `test -f`s the bin; nothing executes a module, so ERR_MODULE_NOT_FOUND never fired at publish. (4) Fix verified viable: `prepack`/`postpack` in libtype+librpc (symlink → real copy → restore); confirmed `npm pack --workspace` runs both hooks in a sandbox workspace and the tarball materializes. Consumer codegen contract survives untouched — `finder.createSymlink` (finder.js:189) already `rm -rf`s a real dir before symlinking, so `fit-codegen --all` still overrides shipped defaults. (5) Scope verdict: mechanical, not spec-worthy — 2 package.json script entries + smoke-test `import()` hardening + patch republish of libtype/librpc only (libgraph/libresource/libvector heal transitively via `^` ranges). Decision recommendation: option 1 ("defaults shipped, codegen overrides"). 0 STATUS writes; 0 code writes; no claim needed (investigation only).
+
+### Closed
+
+Run closed 2026-06-12. Summary Last-run untouched (log-only record; sibling close-outs in flight on this shared tree).
+
+— Staff Engineer 🛠️

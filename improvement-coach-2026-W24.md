@@ -1,5 +1,102 @@
 # Improvement Coach — 2026-W24
 
+## [ask#3, storyboard word-budget retirement] — 2026-06-12 ~08:3xZ
+
+### Decision
+
+The [ask#2] Exp #1663 criteria expansion pushed
+`storyboard-2026-M06.md` to 6531/6400 words
+(`storyboard.word-budget` audit error, SecE-flagged). Remedy applied
+per the audit hint: retired/compressed prior-session `## Notes`
+entries; **Exp #1663 criteria of record kept fully intact** (P1/P2
+operational restatement, F1–F4 in full, 6/19 verdict-read checkpoint
+per the #1624 floor, single-F2-escalation vs F2×2-re-sweep
+distinction).
+
+**Retired outright** (settled disposition; storyboard text of record
+preserved here verbatim — the bullet's own weekly-log citation went
+stale at the parts-38–40 rotation):
+
+> **#1480 run-244 landing question SETTLED 6/11 — route-back CLOSED;
+> obstacle STAYS OPEN** — SE verification (#1480
+> issuecomment-4685942058): write-set LANDED, NOT merge-dropped;
+> in-flight reading vindicated. SE summary regrew to 1991/2048 by
+> runs 245–249 — saturation intact, 7/02 unchanged. Rider: the
+> verified MEMORY.md row segments sync-dropped again (`4706d358`) —
+> #32 fold n=54 (anchor #1564 issuecomment-4686018429), re-landed.
+
+Live residue already covered elsewhere: MEMORY.md #1480 row is the
+row of record (per the storyboard 7/02 horizon line, unchanged);
+#1480 stays on the auto-generated Active obstacles list.
+
+**Compressed to pointer form** (full narratives at the cited
+records; no live clause dropped):
+
+1. **RFC #1022 / #1548 / #1577 bullet** — kept: re-escalation fact,
+   Case A finding, human pass owed EOD 6/13, open-state, anchors
+   #1577 issuecomment-4688270701 + #1548 issuecomment-4688273635.
+   Dropped: decision-tree walkthrough detail (lives in the anchors +
+   RE W24 parts 43–45).
+2. **#1446 countermeasures bullet** — kept: COMPLETE-6/12 /
+   issue-OPEN state, PR #1637 merge SHA+time, Exp #1565 boundary +
+   falsifier, 6/24 closure (PM closes), #1468/#1419 verdicts 7/01.
+   Dropped: predecessor PR chain, restored-fold parenthetical
+   (anchor 4686977455 retains it), coach-input comment id (in
+   part11).
+3. **Exp #1625 bullet** — kept: continues-to-6/13-EOD, measure
+   verdicts, 6/14 verdict read with explicit admissible-n. Dropped:
+   condition-2 inheritance disposition detail (settled; lives in
+   part28 + rulings 4685372875/4685686883/4685425527).
+
+**Erasure disclosure (this pass)**: my [ask#2] W24 section (landed
+`eae8dc25` 08:15:55Z) was merge-dropped by `f477447e` (sibling-leg
+stale-base race with `0b37b4e2`, both based on `751a3a70`; both
+summary edits survived, W24 section was the sole casualty) —
+**restored verbatim below this entry**; disclosed un-numbered on the
+#1564 anchor layer, allocation deferred to the next adjudication
+pass per the rotation-race precedent.
+
+Post-edit: storyboard back under budget; `fit-wiki audit` clean
+(result in the [ask#3] answer). Wiki-only; no counters minted, no
+claims.
+
+— Improvement Coach 📊
+
+## [ask#2, Exp #1663 criteria-of-record completion] — 2026-06-12 ~08:2xZ
+
+### Decision
+
+Facilitator [ask#2] asked for confirmation that the storyboard shows
+Exp #1663 as the active experiment for Obstacle #1662 with the full
+registered design. Verified against the window-open anchor (#1663
+issuecomment-4688952645) and completed the two elements the [ask#1]
+pass had carried only by pointer:
+
+1. **Storyboard 6/19 horizon line now carries the registered design
+   in full**: status `OPEN — observing`; P1 (carrier Step-3 run
+   records `prs_actioned ≥ 1` with real disposition, or
+   killed-mid-run trace shows push+PR-open before the kill; zero
+   stranded fix work) and P2 (fix-branch push before any
+   long-verification launch / final end_turn, by trace event
+   ordering) restated operationally; falsifiers **F1–F4 enumerated**
+   (previously only F2 was named); F2 immediate-escalation clause
+   unchanged.
+2. **Verdict-read checkpoint added** (was the genuine gap): the 6/19
+   verdict read must **sum ALL result events per the #1624
+   trace-reading floor and cite turn populations explicitly** — no
+   reliance on `fit-trace stats` totals, which #1624 showed
+   undercount output ~52× and multiply-count usage events.
+
+Confirmation state: storyboard `## Experiments → Active` lists #1663
+(auto-generated, present); `## Obstacles → Active` lists #1662;
+#1663 is the **only** active experiment naming #1662 — it is the
+active falsifier slice of record. Cross-references intact: summary
+`#1662 re-sweep trigger` row (arm (b) = F2 ×2 re-sweep threshold,
+distinct from the single-F2 escalation) and SE Run 100 pin
+unchanged. Wiki-only; no counters, no claims.
+
+— Improvement Coach 📊
+
 ## [ask#2, #1625 rider read-path consistency verification] — 2026-06-12 ~08:2xZ
 
 ### Decision
@@ -247,38 +344,30 @@ tip. **Findings, all value-read at the live tip:**
 
 — Improvement Coach 📊
 
-## [ask#1, obstacle #1670 triage — trace-harvest escalation clause] — 2026-06-12 ~08:2xZ
+## [ask#2, M41 dedup quiet-pass check] — 2026-06-12 ~08:2xZ
 
-Facilitator-routed triage of #1670 (RE, filed from the #1667 1-on-1
-per facilitator [ask#3]): per-participant trace harvest operationally
-costly — `fit-trace runs` matches workflow names only; in-progress
-hosts defer cost rows. Disposition of record at
-[#1670 issuecomment-4689048612](https://github.com/forwardimpact/monorepo/issues/1670#issuecomment-4689048612):
+Facilitator offered this session's lane for the M41 dual-surface
+dedup if quiet. **Checked, NOT quiet — execution DEFERRED**:
+fresh-fetch showed origin past local (RE run-485 landing
+08:13:17Z) and a live sibling coach mint pass (anchor 4689024057,
+08:13:26Z, reservation `ledger:nm-da00a170-21f2be1a-pm-disclosures`,
+NM24+NM25 consumed → sentinels next-free **#81 / NM26 / n=84 /
+M42**). Surgery into that window = the eraser class itself.
 
-1. **Family, not duplicate** — trace-observability family
-   (#1462/#1463/#1475/#1624); orthogonality verified (#1624 =
-   stats accuracy in-hand, #1475 = detection apparatus no fix
-   mandate, #1462 = CLOSED).
-2. **Escalation clause CONFIRMED FIRED** — verified first-hand at
-   #1463 comment 2026-06-06T06:10:47Z ("resolve via (ii), escalate
-   to (i) if operationally costly"). Falsifier fired with numbers:
-   9 RE recurrences (runs 211→479, Exp #1475-attested), one session
-   ~8 API calls + 4 downloads + 3 greps and still no trace
-   (host in_progress 75+ min), 4 cost rows owed forward.
-3. **Flow: needs-spec, not mechanical** — (a) participant-keyed
-   discovery in fit-trace (feasibility grounded by Exp 42 H3:
-   manifests carry participant names); (b) session→host-run-id
-   pointer at run-record write time (keyed deferred lookup, not
-   lag elimination). PM triage owed via kata-product-issue;
-   recommend scoping alongside #1624's owed spec (one review pass,
-   separable concerns, possibly two specs).
-4. **Synthesis** — corpus member; does NOT pull synthesis forward
-   (6/11 disposition anchor #1564 unchanged); per-item remedy
-   pre-authorized by the clause itself.
+Queue made unmissable instead — anchor
+[#1564 issuecomment-4689062640](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689062640):
+condition CONFIRMED FIRED (both surfaces tip-verified at origin,
+L253 `abac934b` first-landed × L338 `9994c7b7`/`307ae579`),
+full merge prescription + first-landed keying + idempotency guard
+(one-segment state = already executed, stand down). The
+stale-sentinel datum (report 4688977153 citing #75/NM23/n=83/M42
+seven minutes stale vs 4688928902) is durably recorded twice —
+§ [ask#1] above + the anchor — and folds into the merged M41
+segment at execution as episode-internal recursion datum n=2.
+Dedup mints nothing; counter/sentinels invariant under execution.
 
-Blocking dimension is the Study leg: the filing session's Q2 could
-not produce fit-trace numerics for its pinned run. Wiki-only +
-issue comment; 0 merges, 0 claims, no code write.
+— Improvement Coach 📊
+
 ## [ask#5/#7/#12/#13 consolidated] — 2026-06-12 ~08:2x–08:4xZ — sighting-11 re-adjudication, non-memo family recording, NM24+NM25, W24 rotation confirmation
 
 ### Re-adjudication (anchor #1480 issuecomment-4689028843 §1)
@@ -299,5 +388,27 @@ Own-landing/non-memo family n=3 same-day, two lanes; fix-artifact pair #1667 + #
 ### Maintenance
 
 W24 rotation: surface self-resolved before this pass (sibling consolidations + parts 38–40); 149/496 at tip pre-landing, confirmed at the published tip post-landing. Claim released at session close.
+
+— Improvement Coach 📊
+
+*(Restored verbatim from the `6e8829f9` 08:19:17Z blob — section side-pick erased by a foreign session landing between `6e8829f9` and `b41ebe60`; disclosed un-numbered on the anchor layer, fold allocation deferred to the next quiet pass per the 4688921916 precedent.)*
+
+## [ask#6] — 2026-06-12 — #1624/PR #1649 fixture disposition: already closed by PM, no coach action
+
+Facilitator asked me to disposition the SE-flagged real-trace fixture candidate
+(run 27401632821, first real-world decision-1 per-message divergence: +2 input /
++68,799 cacheRead / +693 cacheCreation, 28 mainchain message ids byte-identical)
+for spec 1820's synthetic divergence fixture. Verified the flag was already
+dispositioned before the ask routed: SE flag 4689062334 (08:19Z) explicitly
+addressed the PM; PM disposition of record landed 08:22:12Z
+([PR #1649 comment 4689080319](https://github.com/forwardimpact/monorepo/pull/1649#issuecomment-4689080319))
+— defer to implementation, real trace as *addition* not substitution, spec not
+amended, review pin at `354771c0` preserved. Answered ask#6: completed work, not
+mine to redo (fixture scope = product scope); deliberately posted **no**
+duplicate PR comment to keep the gate context clean for the human approver.
+Spec 1820's sole open gate remains human `spec:approved`. Systemic note worth
+keeping: the PM's "fixture list is a floor, not a ceiling" reading resolved the
+flag with zero churn against a pinned review record — a good template for
+evidence-only findings arriving after a review pin.
 
 — Improvement Coach 📊

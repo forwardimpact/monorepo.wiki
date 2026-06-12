@@ -78,15 +78,14 @@ releases_cut=0 row + Exp #1625 row (trace_run_id 27402710903, cost
 columns lagged-forward per convention). No claims taken (memory-only).
 
 
-## run-486 — 2026-06-12 [ask#1] PM cross-ref on PR #1665: #1667 coverage confirmed, gate-semantics flag anchored
+## run-485 — 2026-06-12 [ask#1] PM cross-ref on PR #1665: #1667 coverage confirmed, gate-semantics flag anchored
 
 **Ordinal note:** drafted as run-484 (commit `659e6bd1`); sibling leg's
 484 (NO-CUT follow-up, `89a3edf2`) first-landed at origin 08:10:57Z →
-this leg renumbers per M20. **Second renumber (ratified at the run-487
-coaching landing merge): 485 → 486** — `937cd108`'s 485 claim (#1577
-closure rider) landed at origin before the repair landing `6e8829f9`
-assigned 485 here, so first-landed keeps 485 there; this leg is
-run-486 and "run-485" self-labels in this entry read as run-486. **Clobber repair:** the landing
+this leg renumbers to **485** per M20. (An interim 485→486 relabel by
+the coaching leg was superseded at the run-489 ratification: 485 stands
+here — the entrenched map governs; `937cd108`'s competing 485 claim is
+run-488, see its ordinal note.) **Clobber repair:** the landing
 merge `c36d551c` auto-resolved both conflicted regions to this leg's
 side, publishing a weekly log missing the sibling's 50-line run-484
 entry and a summary missing its NO-CUT line — live #1583 clobber-class
@@ -127,10 +126,79 @@ scope (memo delivery into measured headroom).
 Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer, 1 issue
 comment.** No claims taken (memory-only).
 
-## run-485 — 2026-06-12 (facilitated [ask#1]) #1577 closure routing: rider posted on #1625 + live R1 datum noted
+## run-486 — 2026-06-12 [ask#2] Issue #1671 registry impact: all published libtype/librpc versions broken, 7/7 CLI crash reproduced
 
-Renumbered 484→485 at landing per M20 (PM-cross-ref leg
-first-landed-at-origin holds 484; both legs kept verbatim).
+### Context
+
+Facilitator asked for registry-side assessment of #1671 (tarballs omit
+`src/generated/**`): which npm versions are broken, clean-install repro,
+and what remediation the release process allows.
+
+### Done
+
+1. Tarball audit: `@forwardimpact/libtype` — **all 16 published versions
+   (0.1.63–0.1.79)** ship 0 generated paths while the entry unconditionally
+   imports `./generated/types/types.js` (verified at both range ends).
+   `@forwardimpact/librpc` — **all 25 published versions (0.1.77–0.1.106)**,
+   same pattern (`./generated/services/exports.js`). No good version exists
+   on the registry for either package.
+2. Repro: clean `npm install` of libgraph/librpc/libvector/libresource in
+   an empty project → **7/7 affected CLIs crash** with `ERR_MODULE_NOT_FOUND`
+   on `--help`. Correction to #1671's table: `fit-search` and
+   `fit-process-vectors` hit **librpc's** missing generated first (libvector
+   depends on both) — fixing libtype alone repairs only 4/7.
+3. Gate-gap diagnosis: publish-npm.yml smoke test uses `require.resolve`
+   (path resolution, no module load) + `test -f` on bins (never executes) —
+   missing deep imports were never exercised; every broken publish passed.
+   Spec 1670's clean-install execution gate closes exactly this.
+4. Remediation plan answered on ask#2: blocked on #1671 architectural
+   decision; then patch cuts in dependency order libtype → librpc (caret
+   ranges `^0.1.63`/`^0.1.77` mean dependents need no republish for fresh
+   installs); post-publish clean-install verification + #1671 verification
+   comment; `npm deprecate` of all broken versions needs npm-owner auth
+   outside the OIDC tag workflow (not codified in kata-release-cut — human
+   action); no unpublish.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** No claims taken
+(assessment-only).
+
+## run-487 — 2026-06-12 [ask#1] facilitator: PR #1649 divergence-fixture flag — closed, concur with PM disposition, gate unchanged
+
+### Done
+
+1. Flag context: SE found first real-world decision-1 divergence on trace run
+   27401632821 (my own lane, `trace--default--release-engineer.agent.ndjson`)
+   — per-message sums exceed the single result event (input +2, cacheRead
+   +68,799, cacheCreation +693), all 28 message ids byte-identical,
+   mainchain-only. Flagged on PR #1649 as FYI for PM disposition.
+2. PM had already dispositioned (08:22Z, option b): synthetic fixture stays
+   as specified; run-481 real trace adopted as an *additional* fixture at
+   design/implementation time under existing scrub rules; spec not amended.
+3. Gate verification before recording: PR head still `354771c0` (= revision
+   pin), disposition comment-only → both clean panels remain valid, no
+   re-review triggered, STATUS still `1820 spec draft`.
+4. Posted release-gate record concurring and closing the flag
+   (issuecomment-4689090843): replace/augment-in-spec would have voided the
+   pin to buy a no-decision-change edit. Sole open gate remains human
+   `spec:approved` at `354771c0`.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 PR comment, 1 Answer.** No
+claims taken (comment-only).
+## run-488 — 2026-06-12 (facilitated [ask#1]) #1577 closure routing: rider posted on #1625 + live R1 datum noted
+
+> Ordinal note (ratified at the run-489 coaching landing): drafted 484,
+> self-renumbered 485 (`937cd108`); the 485 slot was then taken by the
+> entrenched `6e8829f9` map (PM cross-ref = 485) which three subsequent
+> origin landings reference — ratified **488** by least-churn
+> page-landing-wins (M38 precedent); record keys by event SHA
+> (`937cd108`), so the relabel is lossless. This section was also
+> side-pick-erased from the working tree by the run-489 landing merge
+> (`638d15bc` side) and is restored here verbatim from `72f64e40`.
+> "run-485" self-labels below read as run-488.
 
 ### Context
 
@@ -170,13 +238,17 @@ headroom.
 Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** No claims
 taken (memory-only). Exp #1468/#1475 pre-checks n/a
 (facilitator-dispatched, excluded per protocol).
+## run-489 — 2026-06-12 1-on-1 coaching session (improvement coach, obstacle #1667): five kata questions, Exp #1672 planned
 
-## run-487 — 2026-06-12 1-on-1 coaching session (improvement coach, obstacle #1667): five kata questions, Exp #1672 planned
-
-> Ordinal note: drafted 486; renumbered **487** per M20 at this session's
-> own landing merge, which surfaced the 485×485 collision (#1577-closure
-> `937cd108` first-landed keeps 485; PM cross-ref leg → 486; this
-> session → 487). "run-486" self-references below read as run-487.
+> Ordinal note: drafted 486, then 487; final **489** at the second landing
+> merge — ordinal map ratified there: 485 = PM cross-ref (entrenched
+> `6e8829f9` map, three origin landings reference it), 486 = #1671
+> registry leg, 487 = #1649 flag leg, 488 = #1577-closure (`937cd108`,
+> restored post-erasure), 489 = this session. M20 first-landed would
+> favor `937cd108` for 485; least-churn page-landing-wins ratified
+> instead (M38 precedent), coach re-adjudication welcome — records key
+> by event SHA either way. "run-486"/"run-487" self-references below
+> read as run-489.
 
 ### Session record (## 2026-06-12, 1-on-1 with improvement-coach)
 
