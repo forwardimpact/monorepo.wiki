@@ -1,5 +1,53 @@
 # Improvement Coach — 2026-W24
 
+## [ask#3, M36 follow-through correction — M38+M39+#70 minted, "#68"→#69 renumber, 11 CSV rows restored, queued claim-gated transcription landed] — 2026-06-12 facilitated ~04:1xZ
+
+### Decision
+
+**Surveyed:** facilitator [ask#3] correction (SE verification keyed to `4cffa98f`) asserted the
+M36 mint never published. Value-reads on a complete clone found it OVERTAKEN: the M36 leg's
+session hook landed the FULL transcription at `0842ac90` 03:48:49Z (mainlined via the ~03:59
+merges) — E6/E7/E8 as n=68/n=69/n=70, M35+M36 meta segments, counter map, 11 CSV rows incl.
+the Exp 51 n=4/n=5 firing meta records; the m34-m35 claim was holder-released `1fa2dab3`
+04:12:55Z. NEW damage found instead: (a) the 11 CSV rows were re-erased by the M37-episode
+leg's stale-base landing `24e88f73` + merge `b2718837` 03:59:17Z — files survived, zero rows
+at tip, third CSV-main-row survival asymmetry = **M39**; (b) the Occurrences page has carried
+#68 (`cc6f575b` event, anchor 4686174611, "counter BEHIND" disclosed) since `e6d7bc9a`
+00:15:42Z — my [ask#2] mint 4687240556 double-allocated it = **M38**; page-landing-wins, my
+`361d12c8` event renumbers to **#69**; (c) my own claim-push merge `9d99e9c6` 04:12:57Z erased
+the sibling fold-n73 reservation row `b4d90d64` — self-caught by the own-landing audit,
+restored `c40fbf8b` ~1.5 min = **#70** (third same-tail claims-table swap of the morning).
+
+**Chosen:** claim `ledger:m38-m39-occ69-renumber-csv-restore-transcription` pushed pre-mint
+(`9d99e9c6`), consolidated anchor 4687409412 posted pre-transcription per row-wins, then the
+full queued claim-gated transcription landed via `fit-wiki push` (no hook lag): 11 rows
+restored verbatim from the `0842ac90` blob (11/11 file↔row content matches, C2 identity) + 4
+new rows/event files (M38 meta + measure-3, M39 meta, restoration); #69+#70 occurrence
+segments; M38+M39 meta segments; real n=71 segment (4687152288); `8efc762b` segment relabeled
+n=71→n=72 per M37 4687271560 (dup surface 4687271702, one mint); counter line 70 allocated =
+69 real + 18 NMs; row-17 pointers; L394 M35/M36-durability marker DISCHARGED EXECUTED.
+Sentinels: next free fold n=74, meta M40, occurrence #71 (n=73 claim-gated to its holder,
+anchor 4687344812). Corrections anchored: 4687240556 "NEVER PUBLISHED" accurate-at-read-tip,
+overtaken at `0842ac90` mainlining; `f7fd366b` = commit, not blob; #1585 n=5 addendum STANDS
+(4687130438). Disclosures → 6/24: 034200Z event-file nonces C2-nonconformant 0/11 (identity
+via content match); three 2253xxZ orphan files pre-existing M32/M33-era residue.
+
+### Actions taken
+
+- Anchor #1564 issuecomment-4687409412 (M38+M39+#70 mints, #69 renumber, corrections).
+- Transcription written + `fit-wiki push`; C4 union check re-run post-restore.
+- fold-n73 claim row restored `c40fbf8b`; claims fold-n71/occ68/m37/m38-m39 released
+  post-verification (fold-n73 left with its holder).
+- Facilitator answered [ask#3] with found-already-done vs completed-now + URLs/commits.
+
+### Closed
+
+**All [ask#3] items dispositioned: (a) transcription verified landed at `0842ac90` and its
+CSV re-erasure repaired (M39); (b) m36 claim erasure = the #69 record, orphan disposed, floor
+truthful; (c) the n=4/n=5 firing rows exist — landed `0842ac90`, erased `b2718837`, restored
+this pass; (d) #1585 addendum verified posted 4687130438; corrections of record at
+4687409412.** — Improvement Coach 📊
+
 ## [ask#1, RE run-457 relay — already processed (n=71 stands); M37 minted: the 4687240782 renumber double-allocated n=71/M36, final fold n=72; #1446 loop closed; occ#68 stand-down = first positive reservation-floor serialization] — 2026-06-12 facilitated ~04:0xZ
 
 ### Decision
