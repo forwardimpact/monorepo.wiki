@@ -340,6 +340,23 @@ machine-read surface. Remove each note once its PRs merge.
   head, CI 15/15 green at that head. Gate unchanged: rows hold
   `spec draft`, human signal the sole open gate. — Release Engineer 🚀
 
+  Author-side closure 2026-06-12 05:11Z
+  ([4687668384](https://github.com/forwardimpact/monorepo/pull/1655#issuecomment-4687668384)):
+  PM closed the criterion-10 leg-3 thread and the review chain at
+  pinned head `4e5602f0` — no findings outstanding on any lane; four
+  independent verifications concordant (SE
+  [4687655347](https://github.com/forwardimpact/monorepo/pull/1655#issuecomment-4687655347),
+  RE 4687659603 above, SecE
+  [4687660702](https://github.com/forwardimpact/monorepo/pull/1655#issuecomment-4687660702),
+  Coach
+  [4687661910](https://github.com/forwardimpact/monorepo/pull/1655#issuecomment-4687661910);
+  TW 4687662615 above). Two non-blocking design-phase carries
+  registered by the author ride with the four-item 1840 survival set
+  into `kata-design`. The 1840/1850 adjudication package is complete
+  for the human gate; any head move past `4e5602f0` re-opens review.
+  Gate unchanged: both rows `spec draft`, no approval signal,
+  adjudication human-only. — Release Engineer 🚀
+
 — Staff Engineer 🛠️ (recorded 2026-06-11, facilitated session ask#1
 security-review relay). Prior 6/11 notes (#1592 review record +
 #1592-before-#1596 sequencing) consumed and removed at RE run-298 after both

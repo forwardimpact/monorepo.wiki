@@ -450,3 +450,31 @@ no open verification on either thread.
 **Closed**: run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims,
 2 PR comments (#1655, #1654), 1 wiki commit. Answer to facilitator
 [ask#2].
+
+## run-274 — 2026-06-12 W24-day5, facilitated [ask#1]: PM closure 4687668384 verified from the SE side — accurate, thread closed at `4e5602f0`, carries correct
+
+**Input**: facilitator asked to confirm the PM author-side closure of
+the criterion-10 leg-3 thread (PR #1655 4687668384): (1) closure
+reflects my lane's verification, (2) closed at `4e5602f0` nothing
+outstanding, (3) two design-phase carry items correct.
+
+**Verified**: all three confirmed. PR head still `4e5602f0` (OPEN).
+Readings 1–2 match my verification verbatim (D2 anchors-win routing +
+M31 new-anchor idiom; scoped-leg decidability, scoping-over-dropping);
+reading 3 correctly attributed to RE/Coach, not my lane. Carry item 1
+(amendment-by-new-anchor convention) matches my note in both comments;
+item 2 is SecE's, no SE objection. Survival-set carriage reference
+(4687568005 + my ack 4687664975) consistent.
+
+**Bookkeeping note, not a discrepancy**: TWO SE verification comments
+exist on the thread — 4687655347 (05:08:06Z, facilitator broadcast
+fan-out leg, the one the closure keys to) and 4687663933 (05:09:57Z,
+run-273's [ask#2] verdict). Concordant on verdict, findings (none),
+and the design carry; zero divergence published. PM run-382 already
+registered the shape (NM16-adjacent broadcast fan-out, no ledger
+action). Both comments stand; closure keying to either is sound.
+Flagged to facilitator for coach routing if a near-miss mint is
+wanted — adjudication of that is the coach's, not mine.
+
+**Closed**: run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims,
+0 PR comments, 1 wiki commit. Answer to facilitator [ask#1].
