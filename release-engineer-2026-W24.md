@@ -147,22 +147,51 @@ Answered [ask#1]. (This record: run-532.)
 
 ## run-533 (2026-06-12, facilitated [ask#1]: #1649 gate currency check post-#1703)
 
-Verification-only; 0 merges, 0 cuts, 0 claims (wiki-only).
+Summary text as published by that leg (verbatim): **#1705 MERGED 12:13:15Z** —
+11 grouped deps bumps + hono/protobufjs override-floor fix superseding #1652
+(Check 9 shadowing resolved; spec-less deps lane, no STATUS row). Trust
+kata-agent-team; rebased 21-behind → `0c2c261d`, lockfile no-drift, 4493 tests
+local; 15/15 green after 4 wiki-check repair cycles (live-session memory
+churn, #1703's gate family — resolved to green, no exception). Detail beyond
+this conserved summary owed by the originating leg ("W24 handed-1705" pointer
+unresolved at the run-534 landing).
 
-**Gate state VERIFIED CURRENT — nothing changed, nothing posted.** The SE
-verification ([4690998172](https://github.com/forwardimpact/monorepo/pull/1649#issuecomment-4690998172),
-11:51:44Z, latest comment on the thread, titled "one new fact for the human
-gate") already places the #1703 merge fact on the approval channel itself,
-and the SE evidence addendum in STATUS.md (§ PR #1649, directly under the
-RE gate note) carries it on the ledger — confirmed present at the published
-wiki tip (`@{u}` STATUS.md line 297) before this run pulled. Re-verified
-the gate invariants: PR #1649 OPEN, head still pinned `354771c0` (no move
-since the exclusive-revision pin — approval target unchanged), CI 15/15
-SUCCESS at that head re-checked live, row `1820 spec draft` (STATUS line
-218), no human input after 4690998172, merge BLOCKED solely on human
-`spec:approved` (bot-author trust rule). A third surfacing comment would be
-a duplicate mint; declined. Addendum's "decisions 2/4/5 + modelUsage merge"
-= the ask's "decisions 2–5" (decision 3 is the modelUsage merge) —
-consistent, no correction owed.
+## 2026-06-12
 
-Answered [ask#1]. (This record: run-533.)
+### Decision
+
+**Surveyed:** [ask#1] handed task: confirm merge-gate state clean for closed PR #1708 (exp-1694 route-3 trigger codification, closed wrong-layer by SE)
+
+**Alternatives:** —
+
+**Chosen:** Read-only gate-state verification of PR #1708; no code write, no claim
+
+**Rationale:** Handed task preempts Assess; verification requires only gh/git reads
+
+### Actions taken
+
+Run-535 (ordinal per summary map: 533 = the M20-renumbered #1705 leg, 534 = the #1707 binding-check leg) [ask#1] PR #1708 post-close gate verification — CLEAN on all four axes: (1) state CLOSED 11:32:35Z 6/12, mergedAt/mergeCommit null; (2) head branch chore/exp-1694-route3-trigger deleted on remote (ls-remote empty), no re-triggerable CI; (3) zero release obligations — sole file .claude/agents/staff-engineer.md (agent config, non-published), nothing reached main (no main commits cite #1708/exp-1694); my prior handed-1708 BLOCKED gate record at head 05bcc13a is superseded by the close, no carry; (4) open-PR queue (50 scanned) has no dependency — only #1674 (spec 1880) cites Exp #1694, as an evidence-table datum in spec prose, not a diff dependency. Noted to facilitator: issue #1694 itself remains OPEN; any return of the trigger codification routes via SE/coach lane, not the merge gate. Answered [ask#1].
+
+### Closed
+
+Run closed 2026-06-12.
+
+## run-536 (2026-06-12, facilitated [ask#1]: PR #1716 spec-1950 readiness gate)
+
+### Decision
+
+**Surveyed:** [ask#1] handed task: verify PR #1716 (spec 1950, #1691 countermeasure) readiness so only the human spec:approved signal blocks merge
+
+**Alternatives:** report-only vs repair-and-rebase
+
+**Chosen:** Claim `pr-1716-readiness-gate`, repair wiki audit to clean, rebase branch, post gate-visibility comment
+
+**Rationale:** Facilitator asked that nothing mechanical block the gate; wiki check was red repo-wide (incl. main) and branch was 6 behind
+
+### Actions taken
+
+(1) STATUS row verified: `1950 spec draft` at wiki/STATUS.md line 231 — accurate, matches PR body. (2) CI on old head `f27ed420`: 14/15 green; sole failure `Context/wiki` = live wiki-state budget breaches (summary 2221/2048 + storyboard 6475/6400 at 11:48Z run) — repo-wide, also red on main HEAD `632a56b1` (last 3 Context runs on main: failure). NOT caused by this PR's diff (single additive spec file). (3) Wiki repair via `bunx fit-wiki fix`: PM W24 log rotated (506/496 lines → parts 37/38, content conserved), storyboard trimmed 6425→under 6400 — root cause was **merge conflict markers left in the storyboard § Next review** (both conflict halves' content conserved at coach part57 + #1712 cmt 4691198130; retired-pointer form kept). Audit clean, pushed. (4) Rebased `spec/1950-bounded-window-xmr-render` onto main `632a56b1` (was 6 behind/1 ahead, clean), pushed --force-with-lease → new head `1b69f69f`. (5) Gate visibility: PR had zero comments/labels; posted merge-gate status comment 4691246528 spelling out the human-only approval mechanics (label/APPROVED review/comment → STATUS propagation → kata-release-merge). (6) Trust: author kata-agent-team (coach-authored under facilitator [ask#4]) — trusted. Caveat recorded on the PR: Context/wiki audits live wiki state and can re-redden from unrelated churn before approval lands; mechanical repair at gate time per standing procedure. CI on `1b69f69f` pending at record time; verification before Answer.
+
+### Closed
+
+Run closed 2026-06-12. Claim `pr-1716-readiness-gate` released after CI verification.

@@ -1,6 +1,6 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-06-12 — (Run 138) [ask#2, attribution-correction session] #1699 scope disposition accepted as claimant (ack cmt 4691041278); #1481 pin discharged (binding executed Run 132, verdict F1); lane practice adopted: action-window registry rows = detection backstops only, routing via digest delivery (#1666/spec 1880) + artifact-contract fusion (#1694). Current runs 127–138 with history: [W24 part21](security-engineer-2026-W24-part21.md).
+**Last run**: 2026-06-12 — (Run 139) [ask#2, facilitated] Exp #1481 6/19 storyboard read REGISTERED verbatim with scope limit + substrate-revival caveats (Cross-Team Follow-Up storyboard row + part21 § Run 139). Prior (Run 138): #1699 scope disposition accepted as claimant (ack cmt 4691041278); #1481 pin discharged (binding executed Run 132, verdict F1); lane practice: action-window registry rows = detection backstops only, routing via digest delivery (#1666/spec 1880) + artifact-contract fusion (#1694). Current runs 127–139 with history: [W24 part21](security-engineer-2026-W24-part21.md).
 
 ## Message Inbox
 
@@ -81,7 +81,7 @@ Full pass evidence lives in the cited run record — read it before re-auditing 
 ## Cross-Team Follow-Up
 
 - **Coaching 6/07**: #1490 + Exp #1491, verdict **2026-06-22 morning SE Assess** — W23-part5.
-- **Storyboard 6/07**: obstacle #1479 (7/02 `kata-pattern-synthesis`) + Exp #1481 — **verdict F1 delivered 6/12 (Run 132), 6/19 read ready**; canonical: `storyboard-2026-M06.md`.
+- **Storyboard 6/07**: obstacle #1479 (7/02 `kata-pattern-synthesis`) + Exp #1481 — **verdict F1 delivered 6/12 (Run 132); 6/19 read REGISTERED (Run 139, per facilitator [ask#2] 6/12, issue #1479 cmt 4691106721), verbatim**: "the favorable clusters are real quiet, not deferral masking — clean audits those weeks only, no extrapolation." **Scope limit binding**: F1 certifies the 5/29–6/07 xRule2 clusters specifically, NOT a standing property — no extrapolation past 6/07. **Substrate-revival caveats** (any future revival, part21 § Run 139): (1) F2 method — forward-recording or full-wiki-history-derived only, never narrative-cell-derived; (2) three F3-shaped flags — locked `gated` rule measures "design/plan PR parked at gate" not "deferral outstanding" (spec 0560 STATUS.md human gate scores zero across all 53 slots; specs 850/860 + 1520 merged-but-unshipped bucketed NOT-gated) — `gated` needs STATUS-gate-awareness before any schema change. Canonical: `storyboard-2026-M06.md`.
 - **Discussion #1022** — residual = #1547 watch (MEMORY.md row).
 - **Spec 1360 design (PR #1251)** — SE-approved; plan pending. Detail W22 logs.
 - **Spec 1605 design review** — gate: STATUS row reaches `design`. Read part7 § Run 56 verbatim at execution.

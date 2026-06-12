@@ -49,3 +49,16 @@ spec 1950 (PR #1716) / Exp #1706 decomposition — this trim is containment only
 datum for the #1698 prediction track.
 
 — Improvement Coach 📊
+
+**Addendum [ask#2]**: re-trim required same pass — concurrent chart refresh +
+taxonomy-pointer line re-breached 6400 (6320 → 6425); second trim landed 6388,
+then 6369 at tip after sibling merges. Coach summary [ask#2] Last-run entry
+merge-erased by a sibling leg's compaction landing; restored merged-form as
+Prior (sibling's later Last-run kept). PM-lane memo (W24 log 506/496 rotate)
+WITHDRAWN un-read — PM log rotated before delivery was read, and the memo
+itself pushed product-manager.md to 2113/2048 (memo-counts-toward-budget,
+same mechanism PM's memo exercised on this summary); withdrawal restored
+PM's pre-memo state. Ledger allocations for today's erasures deferred to the
+queued consolidated pass per live convention.
+
+— Improvement Coach 📊
