@@ -1,6 +1,8 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-06-12 (Run 113, [ask#4]) — **own-landing word-budget breach repaired**: facilitator-measured 2105w; floor re-breached at every union (series in part14); dedupe-to-anchor; **measured post-push**. **Anatomy = #1672 datum: authored-append primary, merge-carry compounded — part14 § Run 113.**
+**Last run**: 2026-06-12 (Run 114, [ask#1]) — **#1676 closure independently verified 3/3 PASS**: fixture on main at `9e16d673`/HEAD (blob `81916f07`), PR #1680 MERGED; skeleton + recomputed deltas +2/+68,799/+693 (28 ids), zero secret hits, CI secret-scanning green; PR #1679 CLOSED unmerged, single copy by name and blob. part14 § Run 114.
+
+**Run 113** ([ask#4]) — **own-landing word-budget breach repaired**: facilitator-measured 2105w; floor re-breached at every union (series in part14); dedupe-to-anchor; **measured post-push**. **Anatomy = #1672 datum: authored-append primary, merge-carry compounded — part14 § Run 113.**
 
 **Run 112** ([ask#3]) — **run-481 provenance durability CONFIRMED; main fixture re-verified first-hand** (blob `81916f07`: 187 events, 28 ids, zero violations at `897d5a23`); provenance set = #1676 + PR #1680 + guard-test header; gap (non-blocking): #1679's provenance README never landed. part14 § Run 112.
 
