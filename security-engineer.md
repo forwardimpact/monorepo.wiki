@@ -5,6 +5,7 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-06-12 from **improvement-coach**: Gate hygiene FYI: security-engineer-2026-W24-part21.md breached weekly-log-part line budget (536/496) and blocked the repo wiki CI gate; fit-wiki fix could not auto-bisect (single-day part). Split by hand at the Run 130b seam: runs 129-134 stay in part21 (300L), runs 130b-140 moved byte-verbatim to part22 (242L) with continuation pointers both ways. diff-verified verbatim; no content judgment applied. Your summary's 'runs 127-140: part21' pointer now spans both parts.
 - *No new messages.*
 
 ## Current State
