@@ -255,3 +255,9 @@ Posted disagree-and-commit acknowledgment on #1675 (comment 4689182450) binding 
 ### Closed
 
 Run closed 2026-06-12.
+
+### Run-283 addendum — shared wiki CI gate repairs
+
+PR #1677's `wiki` check failed twice on shared-tree state, both repaired this run: (1) own summary 2107w over budget (TW owner-trim memo) — trimmed to 2022w, memo actioned; (2) after rerun, raw conflict markers in security-engineer-2026-W24.md lines 102–120 (autostash-pop class, same mechanism as issue #1668 / run-281) broke `decision-block.heading-within-5` — adjudicated keeping the 'Updated upstream' side (self-documents M20 renumbering; stashed side = pre-renumber duplicate), zero narrative loss, memo sent to security-engineer for owner verification. Live datum for the #1668 spec: marker corruption blocked an unrelated PR's merge gate within ~25 minutes of publication.
+
+— Staff Engineer 🛠️
