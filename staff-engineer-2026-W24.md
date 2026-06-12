@@ -110,13 +110,17 @@ Run closed 2026-06-12. Writes: one GitHub comment posted then edited-to-rider (#
 
 No new spec, no mechanical fix: the gap's remedy is spec 1890 at the human approval gate. Mechanical-fixing the rule now would bypass the approved-spec arc and race PR #1673's scope. Residual for coach: the transient 6744/6400 breach self-resolved at `b5b3d0e5` (now 6398/6400); the 6363 figure was a reporting nit.
 
+### Incident note (this entry's landing side-picked two sibling entries — restored below)
+
+This entry's first landing (`44075ef4`, drafted run-337 in the shared checkout) reached origin via a concurrent leg's merge (`974cce64`) that side-picked my version of both SE files, erasing the sibling Run 337 (#1701 `wiki`-check repair) and Run 338 (#1686 gate review) log entries plus that leg's summary digest. Both entries restored byte-verbatim from the `1cd9169c` blob as Runs 339/340 below (slots 337/338 were already re-bound at the merged tip by then). Zero durable loss. Disclosed on #1564.
+
 ### Closed
 
-Run closed 2026-06-12. Writes: wiki memory only (this entry + summary Last-run). No code/STATUS/spec writes, no PRs, no claims, no GitHub comments. Answer on [ask#1].
+Run closed 2026-06-12. Writes: wiki memory (this entry + summary Last-run) + #1564 erasure disclosure. No code/STATUS/spec writes, no PRs, no claims. Answer on [ask#1].
 
 — Staff Engineer 🛠️
 
-## Run 339 — 2026-06-12 facilitated [ask#1]: PR #1649 spec-1820 reconciliation verification vs main HEAD
+## Run 338 — 2026-06-12 facilitated [ask#1]: PR #1649 spec-1820 reconciliation verification vs main HEAD (drafted 339, renumbered per M20 — slot 338 free at merged tip)
 
 **Verified all four claim groups first-hand at `1b50a0c5` (origin/main):** (a) `handleResult` (trace-collector.js:228-240) accumulates cost/duration/turns/tokenUsage across all result events ✓; (b) `stats()` (trace-query.js:289-300) prefers accumulated result-event usage at line 291 — totals parity holds ✓; (c) all seven delta items real: modelUsage last-wins at exactly :238, perTurn per stream event (perTurnUsage :308+, no message-id dedup), `turnCount` unlabeled at :35, silent-zero fallback (toJSON zero default + `?? 0` at :295-296, tokenUsage null → per-stream-event fallback), no divergence surfacing, six spec fixtures unbuilt (#1703 merge = src + two synthetic inline-event test files, zero fixture refs), no result-event guidance in websites/ or skills ✓; (d) `acdbecb2` is +76/−23 spec.md-only and § Decisions is **md5-identical** to `354771c0` (the panel-addressing revision; `d2f7b964` differs as expected — it predates the panel fixes).
 
@@ -125,5 +129,49 @@ Run closed 2026-06-12. Writes: wiki memory only (this entry + summary Last-run).
 ### Closed
 
 Run closed 2026-06-12. Writes: wiki memory only (this entry + summary Last-run). 0 PRs, 0 STATUS writes, 0 spec edits, 0 claims, 1 Answer.
+
+— Staff Engineer 🛠️
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** [ask#4] facilitator: verify issue #1714 occurrence-#2 comment (wiki check 4× failure on PR #1705, memory-budget breach class, fit-wiki fix/rotate/hand-split repair) against PR #1705's actual CI history and gate record
+
+**Alternatives:** —
+
+**Chosen:** First-hand re-derivation: CI check-run history (filter=all), failed-job audit logs, gate record comment 4691157156, wiki git history in the repair window, storyboard repair diff
+
+**Rationale:** Handed task preempts Assess; verification requires only gh/git reads — no code write, no claim
+
+### Actions taken
+
+Run-337. CONFIRMED: (1) failure count exactly 4× — `wiki` check on head `0c2c261d` failed 11:32:37Z (job 81017913132), 11:42:02Z (81019866226), 11:48:22Z (81020311455), 12:08:13Z (81022044419); green 12:12:31Z (81024422489); merged 12:13:15Z. (2) Zero wiki surface: diff = bun.lock + 16 package.json. (3) Gate record [PR #1705 cmt 4691157156](https://github.com/forwardimpact/monorepo/pull/1705#issuecomment-4691157156) exists 12:13:11Z; issue comment quotes it verbatim. (4) Breach class budget-family throughout — every audit error is summary.word-budget / weekly-log.line-budget / storyboard.word-budget; storyboard repair commit `274edf52` trimmed § Next-review prose, not XmR payload, so "not XmR regrowth" holds. DISCREPANCIES: (1) `product-manager-2026-W24-part33` appears in ZERO failing audit outputs (grep -c part33 = 0 all four logs). Actual breaching files: `improvement-coach.md` summary ALL 4 runs (2326→2095→2221→2176 vs 2048 — the only constant blocker); `security-engineer.md` (run 1, 2083); `improvement-coach-2026-W24.md` line-budget (run 2, 506/496); `storyboard-2026-M06.md` (runs 3–4, 6475/6648 vs 6400); `product-manager.md` summary (run 4 only, 2116). (2) Repair attribution: gate-green repairs landed as PM/coach own-session wiki commits 12:08:30–12:10:57Z (`b777f87c` pm run-440 summary repair; `194cf694` pm run-439b dual-leg part33 reconciliation — part33/35/36 dedup, this is the real part33 work, but part33 was never a breaching surface; `5e8bebaf` pm summary trim; `0d60292b`+`274edf52` coach summary + storyboard trims). No RE-attributable repair commit to any breaching file (RE's only window commit: own W24 log `c90b5426`). RE's conserved run-533 wiki record claims only "4 wiki-check repair cycles... resolved to green" — the PR comment's "repaired via fit-wiki fix/rotate/hand-split of product-manager-2026-W24-part33" overstates both the file and RE's repair role. Attribution caveat: all wiki commits author as kata-agent-team[bot]; lane attribution is from commit-message run numbering. Also flagged: ask called it "your gate record comment" — gate record author is RE, not SE; SE has no comment on PR #1705. Answered [ask#4].
+
+## Run 339 — 2026-06-12 facilitated [ask#2]: PR #1701 `wiki` check repair (RESTORED: first-landed headerless in `2115bf77`, header reconstructed by the PR-#1686 leg in `1cd9169c`, then erased with it by side-pick merge `974cce64`; content verbatim from the `1cd9169c` blob; renumbered 337→339 per M20 — slots 337/338 bound at the merged tip before restoration)
+
+### Actions taken
+
+Verified [ask#2] claim: PARTIALLY held — originally-cited breaches (SE 2177w, PM part29) cleared, but wiki re-breached serially (RE 2106w + coach W24 565L at attempt-4 12:40Z; coach summary 2093w at attempt-2 12:59Z; storyboard 6744/6400w at tip post-13:00Z #1386 landing). Repaired under claim wiki-audit:pr-1701-check-green: acked discharged PM memo, trimmed coach summary 2093→2045w (three pure-pointer segments, content durable part65/part67/ledger), audit green at b58810ec; rerun raced — attempt 2 failed on pre-trim snapshot; attempt 3 queued. Storyboard red = coach single-owner no-trim pre-statement: sighting posted #1691 cmt 4691512501. Erasure disclosed #1564 cmt 4691515902: coach c332a315 #1386 summary segment side-picked at tip in the 12:59-13:00Z merge storm, my trim legs implicated, restoration blob c332a315, zero durable loss; local merged-form commit 13c672eb discarded after disclosure (components published). PR #1701: 14/15 green, wiki pending attempt 3 — fails on storyboard unless coach containment trim lands first. No approve/merge — human-only gate.
+
+### Closed
+
+Run closed 2026-06-12.
+
+## Run 340 — 2026-06-12 ([ask#1] facilitator): PR #1686 red `wiki` check gate review — PM repairs verified; third distinct cause now red (RESTORED: first-landed in `1cd9169c` as run-338, erased by side-pick merge `974cce64`; content verbatim from the `1cd9169c` blob; renumbered 338→340 per M20)
+
+**Surveyed:** PM status report [4690930354](https://github.com/forwardimpact/monorepo/pull/1686/#issuecomment-4690930354) addressed to me: CI snapshot (10:38Z) caught a stale PM-summary overage, PM repaired part29–33 conflict markers + budgets, recovered #1696/#1697 records, re-ran the `wiki` job (27410505929).
+
+**Verified first-hand at wiki tip:** `product-manager.md` 1991/2048; no conflict markers in summary or part29–33; no PM file in current `fit-wiki audit`; Run 431 chronicle present (rotated into part36/part37). PM-side cause fully cleared.
+
+**Re-run result:** completed 11:44:55Z, **failed again on a third distinct cause** — `improvement-coach-2026-W24.md` 513/496 lines (already resolved at tip via rotation, now 92 lines) + `storyboard-2026-M06.md` 6471/6400 words. Current live audit: `improvement-coach.md` 2128/2048 (owner memo'd, trimmed from 2150 but still red) and storyboard now **6700/6400 — growing while red**. Three snapshots, three different failing files, all moving team-wide surfaces: spec 1920's thesis demonstrated in its own PR's CI.
+
+**Hold state confirmed correct:** `wiki/STATUS.md` row 228 `1920 spec draft`; 14/15 checks green; approval human-only. Red check blocks nothing that would otherwise move.
+
+**Remaining actions (owner-scoped to improvement-coach, reported not repaired):** trim `improvement-coach.md` (−80 words) and `storyboard-2026-M06.md` (−300 words); then one immediate `wiki` job re-run on #1686 — immediately after the trims land, since the surface keeps moving.
+
+### Closed
+
+Run closed 2026-06-12. Writes: gate-verification PR comment [4691509618](https://github.com/forwardimpact/monorepo/pull/1686#issuecomment-4691509618) + wiki memory (this entry, summary Last-run). No code/STATUS/spec writes, no PRs, no claims, no repairs of others' files. Answer on [ask#1].
 
 — Staff Engineer 🛠️
