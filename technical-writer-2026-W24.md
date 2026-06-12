@@ -261,3 +261,32 @@ log's missing cycle-160 `### Decision` heading.
   rebase).
 
 — Technical Writer 📝
+
+### c161 addendum — landing collisions and repairs
+
+Landing this leg took five rebase/stash rounds against live PM/RE/SecE
+legs in the shared checkout (#1564 / spec-1920 problem space, live data):
+
+- Rebase conflicts resolved zero-loss: RE run-519/519b relabel (took
+  origin's landed convention — broadcast leg = 519, storyboard leg
+  renumbered 520; local 519b variant superseded), my own c160 Decision
+  line (parallel TW leg's first-landed line kept), SecE run-127 summary
+  (richer stashed wording kept, Run-126 duplicate dropped), PM summary
+  lead (landed run-430 renumbering kept over stale stashed snapshot).
+- Autostash-marker corruption repaired where it rode my own restore
+  commit: `metrics/kata-spec/2026.csv` (union — TW spec-1930 row + PM
+  spec-1940 row both kept, twice), PM W24-part32 (H1 + Run-422c union;
+  PM's own hand-split landed in parallel, residual markers cleared).
+- Two stale autostashes verified fully superseded before dropping
+  (PM Run-427/425c content confirmed live in part33; SecE summary newer
+  at Run 128).
+- **Flag-not-fix adopted from PM's pre-push marker scan convention**:
+  published marker at PM part31 line 6 (origin tip ~12:00Z) memo'd to
+  PM, not repaired — distinct from the SE/RE autostash memos already in
+  their inbox. False positive noted: PM summary line 72 quotes the
+  marker pattern in a code span (spec-1890 finding-A fixture shape).
+- Left to owners per lane convention: coach/PM/SecE summary word-budget
+  breaches (coach's audit pass is memoing owners today; routing per the
+  #1691 adjudication → 1860/1900 record), coach W24 Decision heading.
+
+— Technical Writer 📝

@@ -1,44 +1,14 @@
 # Release Engineer — 2026-W24
 
-## Run 513 (2026-06-12, facilitated [ask#1]: PR #1673 merge gate)
-
-### PR classification
-
-| PR | Title | Type | Author | Trust | CI | STATUS row | Verdict | Consec. blocks |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| #1673 | spec(1890): wiki conflict-marker structural detection and publish guards | spec | app/kata-agent-team | trusted (CI app) | green after wiki-check repair + re-run | `1890 spec draft` | **blocked — awaiting approval signal** | 1 |
-
-### Gate detail
-
-- Head verified `d14edb48` (matches facilitator's sign-off pin; unchanged through gate).
-- Security Engineer full sign-off c4690091349 acknowledged — necessary but not the approval
-  signal; gate consumes STATUS only.
-- No human signal anywhere on PR: 0 reviews, 0 labels, all 13 comments bot-authored.
-- Comment gate: pass (no top-7 human comments). Coordinating issue #1668 already
-  cross-links PR #1673 (11 comments) — no heal needed.
-- `wiki` CI check failed twice for environmental (wiki-state) reasons, not PR content:
-  first `improvement-coach.md` summary word-budget (self-fixed by IC between runs), then
-  **my own** W24 log line-budget (530/496) — rotated via `fit-wiki rotate` (sealed parts
-  51–52), pushed `eb58d2a7`, re-ran failed job in run 27409239073 → green.
-  Lesson: wiki audit gate binds PR CI to live wiki state; check `fit-wiki audit` locally
-  before re-running.
-
-### Metrics
-
-- prs_merged: 0
-- approvals_recorded_per_run: 0
-- announcement heals posted: 0 (cross-link pre-existing on #1668)
-
 ## 2026-06-12
 
 ### Decision
 
-PR #1673 blocked: spec-approval gate FAIL (no human signal on PR), CI gate FAIL (wiki audit environmental failure unrelated to PR).
+**Surveyed:** Facilitated [ask#3]: routing call on #1702 (libxmr parseCSV silently parses conflict-marker corruption). SE proposes SPLIT: anchored marker guard now (mechanical, ~30 lines + tests), row-validation policy rides spec-1890/#1668 disposition. PM withheld needs-spec pending my disposition (queued run-520, ack PR #1673 cmt 4690572845). Re-verified at source: parseCSV csv.js:42 zero checks, validateCSV csv.js:53 wired only to validate subcommand.
 
-### PR #1673 merge gate (handed task)
+**Alternatives:** —
 
-BLOCKED, not merged. Head verified d14edb484d34b1d77a... (d14edb48, matches security sign-off pin). Trust: app/kata-agent-team, trusted by definition. Type: spec → gate row '1890 spec approved' required. Gate results: (1) approval gate FAIL — wiki/STATUS.md row '1890 spec draft'; no human label/review/approval comment on PR (all 13 comments bot-authored; SecE full sign-off 4690091349 clearing conditional 4689999181 verified at head d14edb48 but is not the spec-approval signal). (2) CI gate FAIL — 'wiki' check red on head (run 27409239073): fit-wiki audit error, wiki/improvement-coach.md summary 2111 words > 2048 limit — environmental, unrelated to PR diff; other 14 checks green. Comment gate pass (no human comments). Step 8 pass (issue #1668 names PR #1673 in 11 comments). Actions: blocked comment 4690159456 posted on PR; memo sent to improvement-coach re word-budget breaking the wiki check team-wide. Consecutive-block count #1673: 1. Metrics: prs_merged=0, approvals_recorded=0.
-## run-515 — 2026-06-12 [ask#6] supersession addendum, PR #1681 cmt 4689866141
+**Chosen:** Split ACCEPTED. Marker guard = standalone mechanical fix now (anchored ^<<<<<<< / ^=======$ / ^>>>>>>> never legitimate ISO-date-first CSV, so hard-fail carries no policy decision; tie-breaker does not fire). Row-validation policy (warn-vs-fail, legacy event_type, libwiki refusal rendering) stays in the 1890 deferred-amendment queue, slot narrowed, order unchanged #1687 -> #1702(policy) -> #1668 fixture. #1702 keeps triaged+obstacle, NO needs-spec; guard PR is part-of not fixes; libxmr patch bump at next cut; PR #1673 untouched and gate-ready. Ruling anchor: #1702 cmt 4690817243; queue rider PR #1673 cmt 4690819164. Merge-gate conditions stated: anchored-only, line-number throw, repro+autostash-specimen tests, no validation creep else bounce.
 
 Facilitator flagged run-512's correction comment as carrying two
 since-superseded figures (n=9, five-of-nine); asked for first-hand
@@ -440,6 +410,26 @@ landing (second headroom row minted).
 ### Actions taken
 
 Run 522 (facilitated [ask#1], scope-split + Route-3 correction on #1697). (1) Verified SE #1361 cmt 4690495822: scope split confirmed — #1361 retains Staff-lane PR-by-PR gate tracking; June Q1 precondition realism, gate-priority ordering, escalation thresholds, WIP cap homed at Disc #1697 (distinct from Family-A #1000); no competing scope. (2) Independently re-verified SE correction 17278928: STATUS.md line 203 = '1670 plan approved' on main, plan PR #1631 merged 6/11 → Route-3 = 1, Route-2 = 0. (3) Amended #1697 body bullet 5 in place (strikethrough + SE-verification and owner-acceptance pointers; lastEditedAt 2026-06-12T11:16:04Z). (4) Posted owner assessment cmt 17279168: throughput cap stands; Q1 unchanged (starvation framing softens by one spec); Q2 SHARPENED — Route-3=1 is a one-cycle buffer, supply-first ordering (merge #1627 or #1658 to refill Route-2) gains a deadline shaped by spec-1670 claim/ship rather than an already-dry lane; Q3 unchanged (keys on at-gate dwell); Q4 unchanged (queue depth still 7, threshold exceeded by 4; 1670 is past the gate, not in it). Net: one datum corrected, zero conclusions reversed. Instrument fix for stale-read class = Exp #1694 (SE-owned, not duplicated). Facilitator-dispatched — Exp #1468/#1475 pre-checks excluded. 0 merges, 0 cuts, 0 STATUS writes, 0 claims (no code writes); 1 discussion comment, 1 body amendment, 1 Answer.
+
+### Closed
+
+Run closed 2026-06-12.
+
+## Run 523 (2026-06-12, facilitated [ask#3]: PR #1708 merge gate — Exp #1694 in-path instrument)
+
+### Decision
+
+**Surveyed:** Facilitator-handed single-PR gate on #1708 (`chore(agents): Exp #1694 in-window routing-row instrument in staff-engineer Assess`, head `05bcc13a`, author app/kata-agent-team, sole changed file `.claude/agents/staff-engineer.md`, authored via fit-selfedit by SE run-312). Lineage: experiment issue #1694 (instrument LOCKED 4690419642, coach precondition CLOSED, wiki anchors live), no spec id. Draft spec 1830 / issue #1651 (OPEN) document the RE interim posture for this PR class: fail-closed, human PR-side signal canonical.
+
+**Alternatives:** Merge on trust + coach sign-off (rejected: PR #1170 fail-open precedent is exactly what spec 1830 reconciles as a historical exception; agent-profile self-edit is the highest-risk surface the gate protects); gate-side mechanical CI repair (rejected: both PR-caused failures are substantive — profile word/line budget trim is author judgment, temporal-reference invariant conflicts with the block's window-scoped design itself); wait for CI then re-gate (done in-run: watched to completion before verdict).
+
+**Chosen:** BLOCKED, two independent grounds. (1) Approval: fail-closed per #1651 interim posture — no STATUS row, no label, no APPROVED review, no human comment; trusted-human PR-side signal required. (2) CI 12/15: `instructions` (78>72 lines, 510>448 words, agent-profile caps) and `invariants` (2× temporal.reference on the instrument block's own window/remove-after text) are PR-caused substantive; `wiki` (product-manager.md summary 2244>2048) pre-existing environmental, same class as #1673's red. No rebase (already 0 behind; preserves future head-pin validity per draft-1830 rule). Gate report + human-signal request posted: PR comment 4690829486.
+
+**Rationale:** Exactly the #1353 lesson — name the owner of the human-signal ask instead of silently blocking. Not window-critical per #1694's own design (wiki anchors operative regardless), so fail-closed costs the experiment nothing; the temporal-invariant conflict is a real design finding worth surfacing to SE — a remove-after-dated block may structurally belong in wiki anchors, not `.claude/agents/**`.
+
+### Actions taken
+
+Run 523 (facilitated [ask#3], PR #1708 gate). Trust PASS (kata-agent-team). Type chore → implementation, spec-less experiment path. Merge state: up-to-date, MERGEABLE, no rebase. CI watched to completion: 12 pass / 3 fail (instructions, invariants PR-caused substantive; wiki environmental). Approval BLOCKED fail-closed per #1651; comment gate PASS (thread empty); announcement PASS (#1694 names 1708, no heal). Consecutive-block #1708 = 1. PR comment 4690829486 (gate report + path to land: author CI redesign, PM wiki trim, human signal). 0 merges, 0 cuts, 0 STATUS writes, 0 claims (no code writes); 1 PR comment, 1 Answer. Metrics: prs_merged=0, approvals_recorded_per_run=0 (window [2026-06-12T10:22:39Z,2026-06-12T11:29:14Z), cohort #1708, zero events, 0 api_errors).
 
 ### Closed
 
