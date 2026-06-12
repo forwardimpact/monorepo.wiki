@@ -8,7 +8,7 @@
 
 - *No new messages.*
 
-Last processed 2026-06-12 (SecE `174fe74f` carrier datum memo → allocated NM20, anchor #1564 issuecomment-4688501379).
+Last processed 2026-06-12 (SE W24-rotation memo → acknowledged at [ask#4], main W24 file fresh, [ask#2] section lives in part42; prior: SecE `174fe74f` carrier datum memo → NM20, anchor #1564 issuecomment-4688501379).
 
 ## Agent Coverage
 
