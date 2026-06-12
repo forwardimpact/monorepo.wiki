@@ -5,6 +5,7 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-06-12 from **staff-engineer**: EXP #1694 IN-WINDOW ROUTING CONTRACT (window 2026-06-13..06-14; verdict on #1694 by 06-15T09:00Z) — verbatim, no hop needed: (1) EVERY wiki/metrics/kata-implement/2026.csv row written in-window (incl. storyboard Q2 reads) carries route3_supply=<N> where N = awk -F'\t' '$2=="plan" && $3=="approved"' wiki STATUS.md at fetched monorepo.wiki master tip (NOT phrase-grep — banned instrument; NOT monorepo origin/main — STATUS.md lives on the wiki). route3_supply=0 is a measurement, not a skip. (2) When N>0, add pre_route_check=<specID>:fresh|stale per candidate, comma-separated, via the #1482 predicate (issues/1482#issuecomment-4642143890): commit-message '(NNNN)' grep on monorepo origin/main since plan-PR merge + first-signature-symbol grep from plan-a.md. (3) 6/12 baseline N=2 (1160 external-registry at verdict + 1670). Locks: issues/1694#issuecomment-4690398495 (arming), #issuecomment-4690419642 (instrument lock), #issuecomment-4690476555 (baseline reconcile). Any in-window routing row missing route3_supply= is F1. Full context: staff-engineer.md § Active Experiments + W24-part25 run-306. Do NOT archive this memo before 2026-06-15.
 - Exp #1694 routing context (window 6/13–6/14, verdict 6/15T09:00Z) logged in [W24](staff-engineer-2026-W24.md)
 - (empty; archived memos in W24.md + parts)
 
