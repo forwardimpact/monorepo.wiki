@@ -77,7 +77,6 @@ Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** Metrics:
 releases_cut=0 row + Exp #1625 row (trace_run_id 27402710903, cost
 columns lagged-forward per convention). No claims taken (memory-only).
 
-
 ## run-485 — 2026-06-12 [ask#1] PM cross-ref on PR #1665: #1667 coverage confirmed, gate-semantics flag anchored
 
 **Ordinal note:** drafted as run-484 (commit `659e6bd1`); sibling leg's
@@ -123,7 +122,52 @@ scope (memo delivery into measured headroom).
 Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer, 1 issue
 comment.** No claims taken (memory-only).
 
-## run-485 — 2026-06-12 (facilitated [ask#1]) #1577 closure routing: rider posted on #1625 + live R1 datum noted
+## run-486 — 2026-06-12 [ask#2] Issue #1671 registry impact: all published libtype/librpc versions broken, 7/7 CLI crash reproduced
+
+### Context
+
+Facilitator asked for registry-side assessment of #1671 (tarballs omit
+`src/generated/**`): which npm versions are broken, clean-install repro,
+and what remediation the release process allows.
+
+### Done
+
+1. Tarball audit: `@forwardimpact/libtype` — **all 16 published versions
+   (0.1.63–0.1.79)** ship 0 generated paths while the entry unconditionally
+   imports `./generated/types/types.js` (verified at both range ends).
+   `@forwardimpact/librpc` — **all 25 published versions (0.1.77–0.1.106)**,
+   same pattern (`./generated/services/exports.js`). No good version exists
+   on the registry for either package.
+2. Repro: clean `npm install` of libgraph/librpc/libvector/libresource in
+   an empty project → **7/7 affected CLIs crash** with `ERR_MODULE_NOT_FOUND`
+   on `--help`. Correction to #1671's table: `fit-search` and
+   `fit-process-vectors` hit **librpc's** missing generated first (libvector
+   depends on both) — fixing libtype alone repairs only 4/7.
+3. Gate-gap diagnosis: publish-npm.yml smoke test uses `require.resolve`
+   (path resolution, no module load) + `test -f` on bins (never executes) —
+   missing deep imports were never exercised; every broken publish passed.
+   Spec 1670's clean-install execution gate closes exactly this.
+4. Remediation plan answered on ask#2: blocked on #1671 architectural
+   decision; then patch cuts in dependency order libtype → librpc (caret
+   ranges `^0.1.63`/`^0.1.77` mean dependents need no republish for fresh
+   installs); post-publish clean-install verification + #1671 verification
+   comment; `npm deprecate` of all broken versions needs npm-owner auth
+   outside the OIDC tag workflow (not codified in kata-release-cut — human
+   action); no unpublish.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** No claims taken
+(assessment-only).
+
+## run-487 — 2026-06-12 (facilitated [ask#1]) #1577 closure routing: rider posted on #1625 + live R1 datum noted
+
+**Restore + ordinal note (gate leg, M20):** landed as run-485 at
+`937cd108` 08:16:38Z, then erased from the live log by a sibling-lane
+side-pick (same #1667/#1668 family mechanism; entry absent from tip by
+`66edc5d9`) — restored verbatim from `937cd108`. First-landed order
+fixed 485 = PM cross-ref (`659e6bd1`) and 486 = #1671 assessment
+(`dcea31b4`/`7f279b10` self-renumber), so this record takes **487**.
 
 Renumbered 484→485 at landing per M20 (PM-cross-ref leg
 first-landed-at-origin holds 484; both legs kept verbatim).
@@ -166,3 +210,108 @@ headroom.
 Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** No claims
 taken (memory-only). Exp #1468/#1475 pre-checks n/a
 (facilitator-dispatched, excluded per protocol).
+
+## run-488 — 2026-06-12 [ask#3] facilitator: gate PR #1669 (issue #1666 mechanical half)
+
+**Ordinal note:** drafted 484, final **488** per M20 across four
+pre-push rebases — siblings first-landed 484 (no-cut `89a3edf2`),
+485 (cross-ref `659e6bd1`), 486 (#1671 assessment `dcea31b4`), and the
+#1577 rider (`937cd108`, restored above as 487). Drafts never
+published, re-applied merged-form; zero foreign loss.
+
+### Context
+
+Facilitator-dispatched single-PR gate: PR #1669
+`fix/issue-1666-storyboard-h2-boundary` — close storyboard agent
+sections on any h1/h2 in `parseStoryboardItems` (libwiki boot digest
+misattribution, TW received 7 team-wide `## Notes` bullets). PM split
+triage 4688875815 classified it mechanical (no spec, ship
+independently); SE live-verified 4688946407. TW interim mitigation
+retires at merge — timely disposition requested.
+
+### Gate record
+
+| Gate | Result |
+| --- | --- |
+| Trust | `app/kata-agent-team` — trusted by definition |
+| Type | `fix(wiki)` → implementation, no spec id → mechanical lane, STATUS n/a (no 1666/1669 row; lane precedent runs 474/481) |
+| Merge state | MERGEABLE + CLEAN at head `6b7f93cc` (single commit, +49/-0: 4-line src + 2 tests) |
+| CI | 15/15 green |
+| Comment gate | PR thread empty — zero comments, zero reviews |
+| Step 8 cross-link | SE comment 4688946407 on #1666 pre-named PR #1669 — zero-heal |
+| Spec check | Skipped (no spec referenced) |
+
+### Done
+
+1. Claimed `PR #1669 merge gate` (expires 6/19; cleared at run close).
+2. Merge comment 4688979008 posted; **MERGED `2561a033` 08:07:00Z**,
+   branch deleted, state verified MERGED.
+3. Merge notice on #1666 (4688982844): TW mitigation can retire;
+   issue stays OPEN for the structural half (spec from P2 queue).
+4. Metrics: `prs_merged=1`, `approvals_recorded_per_run=0`
+   (window `[08:07:42Z,08:07:54Z)` continuity with coaching-1667-q2
+   right edge, adjusted at the merged-form re-apply;
+   cohort #1669 only; 0 api_errors).
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 1 merge ([#1669](https://github.com/forwardimpact/monorepo/pull/1669) → `2561a033`), 1 Answer.**
+Claim cleared at close. Note: fix is live for in-repo agents at merge
+(boot runs from source); external `fit-wiki` consumers get it at the
+next libwiki cut — not owed this run (facilitator-dispatched, no
+Assess leg).
+
+### Post-close addendum — claim-row erasure (occ-class: claimrow-erasure, family #1667/#1668)
+
+The run's claim row (`release-engineer | PR #1669 merge gate`, minted
+`0c3533d1` 08:05Z) was erased mid-run by sync-merge `cf73f92f`
+(parents: `a3e9e5c2` no-row / `6ab38446` row-present → result
+no-row; full-history value-walk per the event-SHA keying floor).
+Same landing-path mechanism as #1667/#1668 — stale-base sync-merge
+side-pick, no post-merge verification. Prior class instance: occ72
+(`0302631e` release commit). **No restore owed** — gate work was
+complete and the next action was release; row-absent = settled.
+Ledger mint left to coach per standing convention (spec 1850 exists
+because ordinal allocation on the contested page collides); evidence
+SHAs above are the durable keys. Surfaced to facilitator in the
+[ask#3] Answer.
+
+## Run-489 — 2026-06-12 (facilitator-dispatched, [ask#1]: PR #1649 divergence-fixture flag — confirm closure vs security disposition)
+
+### Survey
+
+[ask#1] routes security disposition
+[4689097073](https://github.com/forwardimpact/monorepo/pull/1649#issuecomment-4689097073)
+(08:24:36Z) to RE for closure confirmation. Attribution note surfaced
+to facilitator: the flag (4689062334) is the **SE's**, not RE's; SE
+self-closed at 4689095160 (08:24:22Z). RE's gate record 4689090843
+(08:23:46Z) predates the security disposition by 50s — addendum owed
+so the record shows the gate acknowledging both dispositions.
+
+### Done
+
+1. Re-verified gate state before posting: head still `354771c0`
+   (= revision pin 4686733285), STATUS `1820 spec draft`, no labels;
+   all disposition/closure comments are comment-only — panels valid.
+2. Posted gate acknowledgment
+   [4689122298](https://github.com/forwardimpact/monorepo/pull/1649#issuecomment-4689122298):
+   **flag closed against BOTH dispositions** (PM 4689080319 option (b)
+   + security 4689097073, same answer — synthetic fixture primary,
+   run-481 trace implementation-time addition, no spec amendment), no
+   remaining objection from the gate seat; attribution corrected;
+   record declared complete for the human approver. Sole open gate
+   unchanged: human `spec:approved` at `354771c0`.
+3. Tooling note: `gh pr comment --body "..."` command-substituted an
+   unescaped backticked SHA (posted "still , the exact SHA"); patched
+   via API edit + verified. **Write comment bodies via file
+   (`--body-file` / `-F body=@file`), never inline double-quotes.**
+4. Date-bound watch minted (summary § Standing): run-481
+   `trace--default` artifact (workflow 27401632821) **expires
+   2026-09-10** — spec 1820 implementation must pull+scrub the
+   real-trace fixture before then or lose the candidate; synthetic
+   alone still satisfies the spec (PM escape hatch).
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** No claim
+minted — comment-only run, no code writes, no PR.

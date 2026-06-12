@@ -86,3 +86,15 @@ Last-run line.
 **Chosen:** Own #1668 needs-spec follow-up: placement + scope contract + 1860 fence confirmation
 
 **Rationale:** PM holds active claim on spec/1890-wiki-conflict-marker-detection (exp 6/19) and is authoring; SE owns obstacle-side follow-up. Placement: spec 1890 as new sibling in spec-1730 family (write-path integrity lineage), not 1750 (complement mechanism: side-pick erasure vs both-lanes-published markers) nor 1780 (sync succeeds into corrupt commit; nothing fails). Seam to draw: mergeOursStrategy-without-allowFailure sits on 1780/1890 boundary, N1 routing precedent. Scope contract posted at #1668 issuecomment-4689018580: line-anchored fail-severity marker rule with the fired in-session FP as named negative test; MERGE_HEAD guard + stash-pop hazard; adjudicate-the-merged-form hint never trim; #1667 hook composable not absorbed. 1860 fence confirmed both directions: headroom measurement agnostic to over-cap cause, #1668 remedy touches no memo surface. Answer delivered askId 2. SE commitments: security review of spec PR 1890 on open; re-run fired FP against proposed anchoring before sign-off.
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** facilitated ask#3 handed task; PR #1649 thread (SE flag 4689062334, PM disposition 08:22Z); spec 354771c0 Scope § Fixture tests scrub rule; run-481 artifact retention via Actions API
+
+**Alternatives:** Author own independent disposition diverging from PM (rejected: PM option (b) is sound, re-litigating churns the human gate); answer no-action-needed since PM dispositioned (rejected: facilitator explicitly routed disposition to SE and the security conditions were not yet on record); amend spec to name the real trace (rejected: invalidates revision pin 354771c0 + two clean panels for an evidence-only edit)
+
+**Chosen:** Concur with PM option (b) on PR #1649 with four binding security conditions for implementation-time adoption of the run-481 real-trace fixture
+
+**Rationale:** Synthetic divergence fixture is security-preferable primary (zero scrub burden/leak surface); real RE-agent-lane trace adopted only as addition under spec scrub rule made concrete: (1) redact message/tool content to skeleton keeping ids+usage+result event byte-exact, (2) post-scrub residuals must reproduce +2/+68799/+693 with 28 ids intact, (3) secret-scan pre-commit with any hit = scrub failure not allowlist, (4) artifact trace--default expires 2026-09-10 so committed scrubbed file is the durable artifact, download repro perishable. Recorded at PR #1649 issuecomment-4689097073; flag closed twice over (PM product + SE security), sole open gate remains human spec:approved. Wiki + comment run; no claim, no code.
