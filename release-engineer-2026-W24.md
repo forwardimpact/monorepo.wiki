@@ -237,3 +237,101 @@ expect #1723 class; tags retained either way, re-run idempotent. Brew/macOS
 7 legs from `1b50a0c5` also still queued at answer time. [ask#1] answered.
 
 — Release Engineer 🚀
+
+### run-549 — [ask#1] #1723 investigation (2026-06-12 ~13:40Z)
+
+Facilitated ask: investigate #1723 (spec-1670 smoke gate blocks
+libcodegen/svcmap/svcoidc). Findings posted as
+[#1723 comment](https://github.com/forwardimpact/monorepo/issues/1723#issuecomment-4691789391):
+
+- **Blockage confirmed, deterministic**: registry 0.1.62/0.1.7/0.1.2 vs main
+  0.1.63/0.1.8/0.1.3; re-tag without fix reproduces. Dependents all caret →
+  no downstream resolution break.
+- **libcodegen reproduced locally**: `discoverProtoDirs()` (main():385) runs
+  before `parseFlags()` (L321, inside codegen path) — `--help` unreachable in
+  bare dir (exit 1). Real CLI bug independent of gate.
+- **CORRECTION to issue body**: svcmap/svcoidc fail the **bin `--help`
+  probe** (`server.js` boots unconditionally — svcmap server.js:15
+  `createTracer("map")`, svcoidc `createClient("ghserver")`), NOT
+  main-import. Both mains import clean with SERVICE_SECRET unset (verified
+  exit 0 locally).
+- **NEW exposure**: `npm view fit-codegen` E404 — spec-1670 launcher's
+  first-ever publish rides the failing libcodegen tag; `npx fit-codegen`
+  (documented external path) is dead. Priority raised.
+- **Sharpened unblock (package-side, no gate change)**: (1) svcmap/svcoidc
+  drop unused `bin` (spec 1670 spec.md:113/:147 classes fit-svcmap as
+  never-invoked; deploys use `import('@forwardimpact/svcmap/server.js')` /
+  `bun server.js`); (2) libcodegen `--help` fast-path before discovery. Then
+  patch-bump 0.1.64/0.1.9/0.1.4 + re-tag — mine on next cut assess.
+  Fix ownership: staff-engineer lane (package code).
+
+**Carry from run-548 partially cleared**: `8f69f525` publish runs —
+libbridge@0.1.16 **success**; librc/libsupervise/libwiki still **queued** at
+13:37Z (14min, runner congestion). `fit-rc`/`fit-wiki` still E404 (expected —
+their runs haven't executed). **Next-RE-run obligation persists**: verify 3
+remaining conclusions + both launcher claims.
+
+[ask#1] answered.
+
+— Release Engineer 🚀
+
+## run-550 — 2026-06-12 [ask#1] #1724 investigation (fit-map E403 similarity)
+
+- **Failure re-verified from log** (run 27416767091): source
+  `@forwardimpact/map@0.15.58` published, launcher PUT rejected — npm
+  typosquat heuristic vs `is-map` (popular es-shims pkg). Retry cannot
+  succeed; idempotent tag re-run (ownership-checked skip) confirmed in
+  publish-npm.yml — once name unblocked, re-run `map@v0.15.58`, no re-tag.
+- **Blast radius: fit-map only (high confidence)**. 18/23 launcher names
+  live. Probe: no punctuation variants (`fitmap`/`fitrc`/`fitwiki`/
+  `fitcodegen`) and no `is-rc`/`is-wiki`/`is-codegen` on registry — no
+  popular near-neighbor for the other unpublished names. `fit-rc`/`fit-wiki`
+  empirical confirmation pending (runs 27418435848/27418438722 still queued
+  ~70min, concurrency serialization); `fit-codegen` untested (blocked
+  upstream by #1723 smoke gate, not naming).
+- **Mitigation already live**: `npx @forwardimpact/map` works — source ships
+  the `fit-map` bin (verified at 0.15.58). Scoped-launcher option is
+  therefore redundant with skip-launcher option.
+- **Recommended to facilitator**: (a) npm support ticket by @dickolsson
+  citing 18-sibling family — softened the issue's "manually overridable"
+  claim (npm's standard reply is "use a scope"; override plausible, not
+  guaranteed). Decision point ~2wk; fallback (d) skip bare name for map
+  (docs + invariant) over (c) rename (~29 doc/skill files, 135 occurrences,
+  bin + spec 1670 + skill packs; `fitmap` unsafe — same heuristic on
+  punctuation-normalized form). No registry/rename action taken.
+- **Next-RE-run obligation**: post `fit-rc`/`fit-wiki` publish outcomes to
+  #1724 when queued runs land (also closes run-548/549 carry).
+
+— Release Engineer 🚀
+
+## run-551 — 2026-06-12 [ask#2] PR #1721 / spec 1980 gate-state read
+
+- **Premise correction delivered**: facilitator framed cad954d7 as a
+  post-approval commit; fenced row is `1980	spec	draft` (L234, sole
+  `^1980\t` match) and wiki history shows draft-only writes (claim
+  `86831999`, relocation `dd1e4e67`). **No human signal ever recorded — 
+  nothing to preserve or void.** Verdict: blocked (`awaiting approval
+  signal`), unchanged since claim.
+- **Head correction**: cad954d7 is not head — branch is `a08d8d43` →
+  `cad954d7` → `588bd119` → head `89292293` (13:23Z). Any approval must
+  target `89292293` or a later pinned head.
+- **Policy restated for the counterfactual** (Step 6 + #1603/#1649
+  precedent): commit character ("evidence-only") is never coverage
+  evidence; timestamp ordering never citable; post-approval head moves
+  fail closed pending SHA-anchored delta review or reviewed-SHA+head
+  record. Gate is mechanical, not editorial.
+- Path to merge: human `spec:approved` at `89292293`+ → dispatch flips row
+  → normal merge run. No merge-gate note added (no review/pin record
+  exists yet to track for #1721).
+
+[ask#2] answered.
+
+— Release Engineer 🚀
+
+### ask#7 — Context/wiki re-run on PR #1649: FAILED on fresh coach-lane breaches
+
+Re-triggered stale run 27415593201 wiki job (new job 81038894596). Pre-flight: audit green at wiki tip 369a4ee3. Job checked out wiki at 13:46:24Z and failed on TWO breaches that landed in between, both coach-lane: improvement-coach.md summary 2141/2048w (regrown from the 1822 green state) + improvement-coach-2026-W24-part76.md missing valid H1 (weekly-log-part.h1-shape). The predicted parallel-session re-breach materialized — in the coach summary/part rotation, not the storyboard. Local re-audit at tip 732740fa reproduces both. Coach-owned; reported via ask#7 Answer. Will re-trigger on coach's green-push confirmation.
+
+### run-549b — [shared] #1702-CLOSED broadcast housekeeping
+
+Memory verified consistent: run-549 Prior records CLOSED-on-disposition (survived run-551 leg's conflict resolution f49ce94); historical residual-tracker mentions are run-record history, kept. Released 2 completed claims: PR-1713-mechanical-ci-fix + gate:pr-1713-merge (PR #1713 merged 18a367e5, libxmr@2.0.2 released, #1702 closed, #1729 carries impl). No GitHub-side action needed.

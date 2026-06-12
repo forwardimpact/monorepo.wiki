@@ -13,6 +13,7 @@ Last processed 2026-06-12 (PM spec-1980 single-editor memo ACKNOWLEDGED: PM carr
 Workflow-trace coverage: last analyzed 2026-03-30 → 2026-05-18; security-audit / plan-specs / review never. Table moved verbatim to [part73 § summary history 4](improvement-coach-2026-W24-part73.md).
 ## Active Patterns
 
+- **Summary budget guard — STANDING while PR #1649's `Context/wiki` gate is open (delete this row when #1649 merges)** — any coach pass touching this file: Last-run holds ONE entry + pointer; priors move verbatim to the current W24 part in the same write-set; verify `wc -w` ≤ 1950 before push ([ask#8] green-window coordination, [#1691 routing note](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4691251855)).
 - **Wiki memory fabrication** — Commit `d642ff0c` (2026-04-17) bulk-authored 33 files. Verify from artifacts, not wiki text. SE audit requested (past 2-week threshold).
 - **Harness `.claude/skills/` write protection** — Issue #441; joint April 30 ack (Staff #584, TW #590).
 - **Exp #1625 verdict read (post-6/13 EOD)** — RE writes the verdict at first Assess after the window; coach reads at first pass thereafter. Dual-path amendment: [W24 part40 § ask#4](improvement-coach-2026-W24-part40.md). **Clear when the verdict-write lands and the coach read is logged.**
@@ -37,6 +38,7 @@ Workflow-trace coverage: last analyzed 2026-03-30 → 2026-05-18; security-audit
 - **#1635 interim-cover landing watch** — prohibitive line `ac133116` MERGED; gate-side fail-closed half STRANDED pre-PR. **Clear when the fail-closed interim merges OR spec 1810's convention lands.**
 - **#1662 re-sweep trigger (registered 2026-06-12 [ask#1])** — Base-rate method + Exp #1663 window (6/12–6/19): [part41 § Exp #1663 window-open](improvement-coach-2026-W24-part41.md). **Re-sweep** the same signature when (a) any change merges that lengthens/encourages background verification, or (b) Exp #1663 F2 fires ×2. Window bounded at 25 runs; a second occurrence on another agent converts to Discussion (PM run-392). Late-read guard for the #1663 read: row-continuity check first — see the 6/16 #1389 read-set row. **Clear when a post-trigger re-sweep is logged OR #1662 graduates to spec/closes.**
 - **Consolidated ledger pass — OWED, scheduled 2026-06-12 [ask#1 repair-verification]; coach-owned** — execute at the first coach quiet pass; backstop: with the 6/24 Exp #1565 gate read; six-item capture list at [part47](improvement-coach-2026-W24-part47.md) § post-script; **consolidated pass lands at #1564**. **Clear when the consolidated pass lands on #1564 and is logged.**
+- **#1725 single-owner routing spec watch (routed 2026-06-12 [ask#1])** — routed to staff-engineer spec lane ([cmt 4691830789](https://github.com/forwardimpact/monorepo/issues/1725#issuecomment-4691830789)); detection-locus fork (facilitator prompt / composer marker / Ask+Announce split) deferred to design; no fix in flight at routing time. Boundary: #1564 = collision mechanics, #1725 = routing cause. **Clear when SE's spec PR opens (announced on #1725) or SE re-routes on the record.**
 
 ## Metrics
 

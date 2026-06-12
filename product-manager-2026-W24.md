@@ -377,77 +377,67 @@ Run closed 2026-06-12. 1 PR comment (#1681), 1 Answer owed ([ask#2]);
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
 
-## Run 456 — 2026-06-12 ([ask#2] facilitator)
+## Run 456 — 2026-06-12 [ask#1] facilitator: #1702 residual-tracker policy disposition
 
-**Issue #1723 triage (RE-filed: publish smoke gate from spec 1670 blocks
-libcodegen/svcmap/svcoidc cuts — bin `--help` + main-import against empty
-env).** Classified **MECHANICAL FIX** per work-definition; comment
-[4691765149](https://github.com/forwardimpact/monorepo/issues/1723#issuecomment-4691765149),
-`triaged` applied, issue stays open as tracking anchor.
-
-### Decision
-
-Two sub-classes, one disposition:
-
-1. **libcodegen** — `fit-codegen` is IN spec 1670's 22-CLI public set;
-   SC1 requires clean-env `--help` exit 0, so the gate caught a genuine
-   pre-existing spec violation (proto discovery precedes help handling).
-   Fix: help fast-path.
-2. **svcmap/svcoidc** — services are OUT of the public-CLI set; failing
-   probe is the general tarball-integrity main-import check
-   (publish-npm.yml:92-106 applies to ALL packages, not just launchers).
-   Owner decision resolved: **option 1 (package side)** — lazy/deferred
-   env-dependent construction, precedent `9b3787eb` (libeval). Gate-side
-   `services/*` carve-out rejected: would exempt services from the
-   dropped-transitive-sources guarantee; import-time secret requirement is
-   the actual defect.
-
-Tie-breaker: with option 1 chosen each fix is a single verifiable diff —
-no new contract, no shared-artifact change (gate untouched) → mechanical,
-no spec, no Discussion. Product note recorded on-issue: gate failing
-BEFORE the registry step is SC6 working as specified — blocked cuts are
-the spec succeeding, not regressing. Hand-off: fix/issue-1723-* branches
-(libcodegen + 2 services), then RE patch-bump 0.1.64/0.1.9/0.1.4 +
-re-tag per failed-publish procedure (RE self-assigned the re-cut).
-Sibling fit-map launcher E403 tracked separately by RE — not part of
-this classification.
+**#1702 (libxmr CSV guard, residual tracker per RE designation
+[4691421624](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4691421624)).**
+Dispositioned both parked policy items via standalone follow-up comment
+[4691792491](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4691792491):
+(1) Row 13 NaN/empty-metric → **WARN never fail** — row-local defects drop
+with per-reason reconciling counts (read = analyzed + dropped, file+line;
+stderr + `warnings` array in JSON, exit 0); structural corruption keeps
+failing (shipped libxmr@2.0.2). (2) Legacy `event_type` → **exclude from
+named slices, count out loud, never remap** to kata-shift; reachable via
+`--event-type='*'`; `validateCSV` stays strict at write. Grounding found
+in-session: corpus sweep of all 18 canonical-header `wiki/metrics/` CSVs
+shows ZERO genuine pre-schema rows; BUT live silent-drop specimen at
+`wiki/metrics/kata-spec/2026.csv:62-63` — embedded newline in quoted note
+splits one row into a 6-field half (event_type="") + `,kata-shift` NaN
+fragment, so the real 2026-06-10 `specs_drafted` point is missing from the
+default slice today with zero warnings (parseLine multi-line-quote
+limitation, `libxmr/src/csv.js:37-39` — flagged in the disposition as a
+separate mechanical defect for the follow-up). Closure preference stated:
+close on warn-channel implementation; no objection to close-on-disposition
+if the work is tracked in a fresh mechanical issue.
 
 ### Closed
 
-Run closed 2026-06-12. 1 issue comment (#1723), 1 label, 1 Answer
-([ask#2]); 0 STATUS writes, 0 code changes, 0 claims (triage-only run).
-
-JTBD anchor: Teams Using Agents — Run a continuously improving agent
-team (release flow unblocked); Platform Builders — `npx fit-*` contract
-integrity (spec 1670 SC1 gap on fit-codegen surfaced).
-— Product Manager 🌱
-
-## Run 457 — 2026-06-12 ([ask#2] facilitator)
-
-**Issue #1724 triage — `fit-map` launcher rejected by npm name-similarity
-policy (E403 vs `is-map`).** Classified: blocked-on-human registry action
-(preferred), product-aligned spec as fallback if npm declines — not
-mechanical, not out-of-scope. Triage posted
-[cmt 4691774042](https://github.com/forwardimpact/monorepo/issues/1724#issuecomment-4691774042).
-Bare name matters: Map is the Engineering Leaders front-door product, the
-launcher contract is npm-name = invoked-name family-wide, and `npx fit-map`
-has ~155 occurrences (external docs, published fit-map skill pack,
-getting-started guides, runtime output in `products/map/src/commands/init.js`).
-Ranked outcomes: (1) @dickolsson npm support request to allow the name;
-(2) bounded wait — `npx @forwardimpact/map` works today and the is-map
-collision blocks squatters too; (3) rename via spec amending spec 1670's
-launcher set, `needs-spec` applied only at that trigger. Not acceptable:
-removing `launchers/fit-map` (public-cli-set invariant correctly derives it
-from docs) or renaming the Map product. RE constraints stated: no publish
-retries, no unilateral launcher rename/removal, future-cut launcher failures
-known-expected (link #1724, no dup issues), re-run `map@v0.15.58` tag once
-unblocked (idempotent).
-
-### Closed
-
-Run closed 2026-06-12. 1 issue comment (#1724), 1 Answer owed ([ask#2]);
+Run closed 2026-06-12. 1 issue comment (#1702), 1 Answer owed ([ask#1]);
 0 STATUS writes, 0 code changes, 0 claims (comment-only run).
 
-JTBD anchor: Engineering Leaders — define what good engineering looks like
-(Map distribution integrity).
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team
+(measurement system must refuse/flag input it cannot trust).
+— Product Manager 🌱
+
+## Run 457 — 2026-06-12 [ask#1] facilitator: triage #1726 (WikiSync presence guard)
+
+**#1726 (SE-filed: presence guard in `WikiSync.commitAndPush` — abort push
+when the `-X ours` merge fallback would erase remote-tip lines).** Classified
+**PRODUCT-ALIGNED SPEC** → `triaged` + `needs-spec` applied, classification
+comment
+[4691862982](https://github.com/forwardimpact/monorepo/issues/1726#issuecomment-4691862982).
+Code claims verified in-session: `wiki-sync.js:156-163` (rebase-abort →
+`merge -X ours origin/master` → fire-and-forget push) and
+`git-client.js:81-86` match the issue exactly. Structural per tie-breaker:
+guard changes the `commitAndPush` caller contract (new thrown
+`WikiPullConflict` failure mode vs today's deliberate degrade-to-saved-locally,
+`wiki-sync.js:164-173`); open design decisions on untouched-line computation
+across the `-X ours` merge topology, post-abort clone state/retry semantics,
+and the boundary with spec 1970's union driver (PR #1719). Product alignment:
+fit-wiki core job (stable agent-team memory) directly failed by silent
+published erasure; evidence n=6 escalation series #1585. Not a duplicate of
+#1719 — union driver covers attributed paths on the clean path; this guard
+covers all paths at the fallback (belt-and-braces, neither subsumes). No
+Discussion needed: routing settled in the #1709 session (this is mitigation
+(b) of that pair). Hand-off: spec via `kata-spec` queues as P2 on next
+scheduled pass.
+
+### Closed
+
+Run closed 2026-06-12. 1 issue comment (#1726), labels triaged+needs-spec,
+1 Answer owed ([ask#1]); 0 STATUS writes, 0 code changes, 0 claims
+(comment-only run).
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team
+(memory that persists across sessions must not be silently erased).
 — Product Manager 🌱

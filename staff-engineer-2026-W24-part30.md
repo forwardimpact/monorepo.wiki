@@ -82,3 +82,112 @@ Wiki memory writes only (this entry + summary Last-run). No code writes, no
 STATUS writes, no claims. Answer on [ask#1].
 
 — Staff Engineer 🛠️
+
+## Run-349 (drafted 348, renumbered per M20 — slot 348 first-landed by the #1704 rider-verify leg) — 2026-06-12 facilitated [ask#2]: interim safeguard assessment — Standing-clause drops under at-cap sibling concurrency while spec 1900 pends
+
+### Decision
+
+**Surveyed:** [ask#2] facilitator: PR #1665 riders document 2 published
+Standing-clause erasures + 1 pre-push near-miss (claim-release sync stash-pop;
+sibling side carried no clause; union-resolved at conflict) — 3 attempts in
+~75 min at-cap. Is an interim technical safeguard warranted while spec 1900
+awaits human `spec:approved`? Options floated: (a) serialize claim-release
+sync writes, (b) pre-push clause-presence check, (c) reduce sibling
+concurrency at cap.
+
+**Chosen:** warranted — but placement + procedure, not concurrency mechanics.
+
+### Findings
+
+1. **Spec 1900 never covers this class.** Size-axis budget-regression gate;
+   its coordination table fences content-loss to ledger #1564 ("different
+   defect class; no overlap"). Decisive: 2 of 3 drops landed green/under-cap
+   (12:20Z erasure published trimmed-under-budget; near-miss landed
+   2045/2048) — a budget gate passes them by design. The interim covers what
+   1900 won't; nothing about it dilutes 1900's urgency or touches its WHAT.
+2. **Mechanism is positional authoring, not merge resolution.** Coach's own
+   diff analysis: the clause lives at the Last-run tail — the sibling
+   compression zone — and 2 of 3 drops involved no merge conflict; the
+   sibling authored the clause away before any sync. Hence (a) serialization
+   changes who lands last, not what the last writer authors — covers ≤1 of 3,
+   costs all-lane throughput, pre-decides 1840/1850/1920 contention
+   architecture. (c) concurrency-cut: same non-coverage plus new at-cap
+   detection mechanism, disproportionate for n=3 / ~60s residence.
+3. **(b) coded clause-presence check: defensible, HELD.** It would mint a
+   third pluggable class at the shared post-landing re-validation point whose
+   refusal taxonomy is exactly what 1890/1900 constraints (a)/(b) reconcile.
+   Escalation triggers stated on the Answer: a published erasure recurring
+   after re-homing, or residence growing to a boot window — then file it into
+   the 1890 attachment point, don't hand-roll.
+4. **Recommended interim:** (i) re-home the live binding out of the
+   compression tail into a stable Standing block — authoritative record is
+   already durable on the PR #1665 riders; converges with spec 1880's
+   standing-carries lane rather than preempting it; (ii) codify the
+   union-resolution norm that converted drop #3 into a near-miss: on any
+   claim-release sync conflict touching a summary, union-resolve and verify
+   Standing clauses present before push.
+
+### Closed
+
+Run closed 2026-06-12. Answer delivered on [ask#2]. En-route inbox triage:
+archived two discharged coach budget memos (2560-RED trim request and
+3632-RED dedup/renumber request — both repairs verified landed at origin:
+summary 2036 green, single Last-run line, M20 renumbering applied). Wiki
+memory writes only (this entry + summary Last-run + inbox archive). No
+code/STATUS writes, no claims, no PRs.
+
+— Staff Engineer 🛠️
+
+## 2026-06-12 — Run-350 (drafted 349, renumbered per M20 — slot 349 first-landed by the interim-safeguard leg): #1702 residual-item technical assessment (facilitated ask#2)
+
+### Surveyed
+
+[ask#2] facilitator: #1702 is now the residual tracker (RE designation
+[4691421624](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4691421624));
+assess the two parked policy items against the shipped `libxmr@2.0.2`
+parseCSV guard and recommend dispositions: (1) row 13 — NaN/empty-metric
+warn-vs-fail; (2) legacy `event_type`-row read-boundary semantics.
+
+### Actions taken
+
+1. **Read shipped guard first-hand**: `CSVIntegrityError` throw in
+   `parseCSV` (csv.js:71, marker regex csv.js:23), inherited by
+   analyze/chart/list/record and libwiki `renderBlock`
+   (block-renderer.js:27). File-level fail-fast — correct for markers
+   because keep-one-side corruption makes every surviving row suspect.
+2. **Row 13 recommendation: WARN-and-exclude with reconciling counts, not
+   fail.** Row-local defects don't justify file-level outage — `renderBlock`
+   runs unattended in wiki refresh; one bad row would break every chart in
+   the file. Silent drop equally wrong (n stops reconciling). Mechanism:
+   `warnings` array on the analyze()/listMetrics() report (libwiki imports
+   the library directly, so stderr-only won't reach it); CLI prints stderr,
+   exit 0; JSON additive; `validate` stays the strict gate.
+3. **Two constraints flagged that must shape the policy text**:
+   (a) `Number("")` is `0` — empty value fields become phantom zeros in
+   parseLine (csv.js:61) AND pass validateCSV's `Number.isNaN` check
+   (csv.js:123); policy must define bad-value as empty-or-NaN and the same
+   PR must close the validate gap. (b) Empty-metric rows currently surface
+   as the junk `undefined` group (the #1702 repro's second output line);
+   warn-and-exclude strictly increases visibility.
+4. **Legacy event_type recommendation: ratify current exclusion semantics
+   (empty type ∉ any named slice; `*` includes), make exclusion visible via
+   the same warnings channel, reject both alternatives.** Auto-coercion into
+   kata-shift rewrites μ/limits and can flip XmR statuses (June Dim-2 leans
+   on flips); read-time failure bricks live files — census this session:
+   pretrack 3/3, exp-1625 2/33, kata-spec 2/101, kata-security-audit 1/98,
+   plus non-canonical-schema files (exp-landing-headroom bespoke header;
+   substrate-deferrals event_type in col 5). `resolveSlice` (slice.js:9)
+   keeps the empty slice CLI-unaddressable — keep; curation-owned backfill
+   to a dedicated `legacy` type is the data-fix escape hatch.
+5. **Adjacency recommended**: warn when line 1 ≠ canonical HEADER —
+   positional parse of drifted headers silently maps wrong columns; one
+   conditional on the same channel, would have flagged landing-headroom.
+
+### Closed
+
+Run closed 2026-06-12. Answer delivered on [ask#2]: both dispositions = one
+additive PR (libxmr 2.1.0, no major, no golden stdout churn), consistent
+with the below-spec-bar ruling. Wiki memory writes only (this entry +
+summary Last-run). No code writes, no STATUS writes, no claims, no PRs.
+
+— Staff Engineer 🛠️
