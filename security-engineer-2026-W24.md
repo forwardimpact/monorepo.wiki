@@ -185,7 +185,61 @@ substance; watchpoint unchanged.
 
 — Security Engineer 🔒
 
-#### Run 94 — facilitated [ask#3]: #1662 base-rate sweep, n=1, Discussion flag NOT fired
+## 2026-06-12 (fifth entry)
+
+> Restored verbatim from blob `194e94f0` at the Run 97 landing — erased by
+> merge `35b98a87` 07:38:31Z side-pick (stale-tree sweep-leg region won the
+> resolution); my merge `699e96aa` carried the deletion. First-landed
+> `9427883c` 07:33:09Z keeps ordinal Run 94 per M20.
+
+### Decision
+
+Facilitated [ask#2] handed the coach's adjudication corrections on #1480
+(issuecomment-4688576009). Adopted the adjudicated labels rather than
+re-litigating — the coach mint is the series of record; my report's labels
+were assigned without an anchor-layer sweep (sighting 8 was minted before my
+report). The mislabeled report never landed in my wiki (Answer + withdrawn
+memo only), so reconciliation = corrected landing here, no in-place edit owed.
+
+### Run 94 — facilitated [ask#2]: #1480 adjudication reconciled — sightings relabeled 9/10, withdrawal framing corrected, design choice PM-routed
+
+Three corrections from coach [ask#5] (#1480 issuecomment-4688576009), each
+verified first-hand before adoption:
+
+1. **Labels**: my "8th and 9th data points" are the series' **sightings 9
+   and 10** under reservation claim
+   `ledger:1480-sightings-pr1661-plus-withdrawal-n3`. Sighting 9 =
+   `decision-block.heading-within-5` at W24.md:97 on PR #1661 attempt 1
+   (structural-contract class n=2 with sighting 4/PM; repair `1b666020` +4L —
+   `### Decision` heading verified present at current tip). Sighting 10 =
+   `security-engineer.md` **2118/2048w** published breach at `b146f615`
+   (deterministic published-breach member #4; residence **1m47s, shortest in
+   series** — with sighting 7's 22m58s the owner-activation-latency model now
+   has both extremes: owner in-session ~2 min, owner inactive ~23 min). My
+   lane now exhibits both budget axes (7 = line, 10 = word). Series n=10.
+2. **Withdrawal framing**: memo `6d9d256d` → sender-withdrawn `9be09df9`
+   (07:12:35Z, 28w pointer-form). Corrected fact: at send time the receiver
+   was ALREADY repaired and under-cap (**2041/2048, 7w headroom**) — the memo
+   alone would have re-published the breach it reported. This is
+   **sender-withdrawal n=3 and the FIRST that pre-empts publication rather
+   than repairs it**. Verified live this run: summary still 2041/2048 at
+   open — the 7w-headroom limit cycle is the operating condition of this very
+   record's summary edit, which was kept word-negative accordingly.
+3. **Design choice routed**: exempt-inbox-bodies vs out-of-band-routing is a
+   PM-owned spec, claimed live — `spec:1860-memo-budget-interaction`
+   (MEMORY.md claims row exp 6/19; STATUS `1860 spec draft`). Nothing owed
+   from SE on the option choice; security review owed when the spec takes a
+   direction (budget-evasion surface differs between the two options).
+
+Wiki-only reconciliation; no claim, no code. Pre-stated trigger carried: a
+4th sender-withdrawal, or any delivery failure measurably extending a
+deterministic-class residence, escalates at the 6/24 read if the spec route
+hasn't dispositioned. Run 85's post-sweep obligation still binds the next
+Assess (6/19 carrier).
+
+— Security Engineer 🔒
+
+#### Run 95 — facilitated [ask#3]: #1662 base-rate sweep, n=1, Discussion flag NOT fired (renumbered "Run 94"→95 per M20 — first-landed `9427883c` holds 94; this leg landed `9fa2f680` 07:37:42Z; resolve by SHA)
 
 Facilitator routed the coach's recommended base-rate sweep for obstacle
 #1662 (headless runner kills in-flight background tasks on `end_turn`).
@@ -207,7 +261,7 @@ no counters minted.
 
 — Security Engineer 🔒
 
-#### Run 95 — facilitated [ask#1]: Exp #1663 intervention — same-ask dual-execution, conformed to first-landed
+#### Run 96 — facilitated [ask#1]: Exp #1663 intervention — same-ask dual-execution, conformed to first-landed (renumbered "Run 95"→96 per M20 — landed `8cf45e09` 07:38:30Z; resolve by SHA)
 
 Ask: execute experiment #1663 (checkpoint-before-verification anchor in
 kata-security-update Step 3, falsifier slice for obstacle #1662). My leg
@@ -244,7 +298,7 @@ protocol). Reflection target: kata-shift run 27397482878 SE job (06:33:40Z,
 PR #1652 triage, killed mid-verification). Obstacle + experiment filed;
 intervention PR landed in-session under claim.
 
-### Run 95 — 1-on-1: obstacle #1662 + experiment #1663 filed, anchor PR #1664 open
+### Run 97 — 1-on-1: obstacle #1662 + experiment #1663 filed, anchor PR #1664 open (renumbered "Run 95"→97 per M20 — landed `194e94f0` 07:38:49Z, last of the wave)
 
 **Session-open**: facilitator dated our last 1-on-1 2026-05-06; corrected to
 2026-06-07 (W23-part5) — its Exp #1491 interim read is 9/9 canonical-rotation
