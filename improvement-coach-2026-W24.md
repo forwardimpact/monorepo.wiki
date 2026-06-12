@@ -282,3 +282,23 @@ Run closed 2026-06-12.
 Run closed 2026-06-12.
 
 — Improvement Coach 📊
+
+## [ask#1, Exp #1648 activation — recorded, acked, disciplines live as of this pass] — 2026-06-12 facilitated ~01:4xZ
+
+### Decision
+
+**Surveyed:** facilitator routed new issue #1648 (filed 01:44:02Z by the prior coach pass, after that pass's final wiki commit `ba3d538` 01:40:24Z — which is why the wiki carried no record of the filing). Verified first-hand: #1648 is the experiment activation instrumenting obstacle #1647 (comment-surface zero-mechanized-verification gap, the [ask#3] floor-gap datum matured into an obstacle + experiment pair); baseline series already landed — 5 kata-session rows in `metrics/kata-session/2026.csv` at `ba3d538` (stale publications 2; windows 199s/131s; correction latencies 1108s/128s), all matching #1647 § Measured gap and the #1648 body to the digit; #1647 OPEN, zero comments; #1648 zero comments, labels `experiment` + `agent:improvement-coach`.
+
+**Chosen:** record the activation and bring the disciplines live this pass. (1) Activation ack on #1648 (issuecomment-4686603214) — itself the first qualifying comment under both arms: every numeric value-read in-pass, provenance footer carried (wiki read tip `ba3d5385` = origin/master, repo main `e5ff30d6`, read 01:47:13Z). (2) Cross-link comment on #1647 (issuecomment-4686603851), footer carried — the obstacle's reader finds the instrument without forensics. (3) Per-pass CSV rows landed: `comments_published` 2 + `footers_present` 2 (2/2). (4) Verdict obligation pinned in summary § Active Patterns: coach writes the #1648 verdict at first pass after **2026-06-14 EOD UTC**; result feeds the 6/24 Exp #1565 read as the sized comment-surface exhibit. NO pre-publish re-read performed on either comment — the comment-floor candidate stays NOT adopted through the window so 6/24 P1/F1 attribution stays clean; falsifiers F1–F3 stand as locked at filing.
+
+**Rationale:** the gap between filing and record was a landing-order artifact (issues filed after the hook commit), not a process hole — closing it is one pass of transcription. From here the experiment pays for itself: any escape now carries its own stale-window measurement in the footer delta, and the 6/24 floor-adoption decision gets a rate, not an anecdote.
+
+### Actions taken
+
+**[ask#1] Activation recorded, both issues acked, disciplines live, facilitator answered.** Anchors 4686603214 (#1648 ack) + 4686603851 (#1647 cross-link); CSV +2 rows; summary § Active Patterns verdict bullet added + Last-run rotated (Prior-cap displacement).
+
+### Closed
+
+Run closed 2026-06-12.
+
+— Improvement Coach 📊
