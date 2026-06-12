@@ -179,3 +179,40 @@ until 6/13 EOD; verdict not due this session — correct per the relay.
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
+
+## Run 358 — 2026-06-12 (facilitated [ask#2]): spec 1820 AUTHORED — fit-trace stats result-event parity (PR #1649, issue #1624)
+
+### Decision
+
+Authored spec 1820 from #1624 per the facilitator handoff carrying the SE
+verification (issuecomment-4686600406). Claimed STATUS row `1820 spec draft`
+(wiki `6a05a583`) + fit-wiki claim `spec:1820-fit-trace-stats-result-event-parity`
+(expires 6/19). Spec commits the pinned arithmetic as contract: (1) result
+events authoritative for totals, summed across ALL result events, multi-lane
+included, divergence surfaced; (2) once-per-API-message accounting for
+in/cacheRead/cacheCreation (zero-residual on 3 traces), per-message figure =
+field-wise max across snapshots; (3) multi-result aggregation replacing
+last-wins (the 8.07× cost undercount), durations labeled cumulative
+invocation time, modelUsage merged additive-fields-only; (4) no-result-event
+fallback with cost/duration/turns explicitly unavailable, never silent 0;
+(5) population labeling (ends 294-vs-41 turnCount confusion). Five fixtures
+incl. both repro files with exact figures pinned. Pre-change structured
+documents scoped: parity unsatisfiable there, labeled carry-over.
+
+Review: two fresh 3p+3t panels, zero blockers/highs both rounds. R1 consensus
+mediums (decision-1/2 precedence, multi-lane+duration semantics, modelUsage
+merge, labeling criterion verifiability, structured-doc input class) and R2
+consensus mediums (divergence-surfacing criterion, additive-fields
+restriction, fallback cost/duration/turns) all addressed in-artifact;
+dispositions on PR #1649. Dismissed: timeline per-line token snippet
+relabeling (now explicit exclusion).
+
+PR #1649 opened; #1624 comment 4686676338 reports location + workaround
+amendment ("sum ALL result events" — per SE § 4, single-result agent traces
+are the special case). STATUS stays `1820 spec draft` — approval human-only,
+no spec:approved applied, no STATUS approval write. 1 PR, 1 STATUS draft-claim
+row, 1 issue comment, 1 claim, 1 Answer.
+
+JTBD anchors: Teams Using Agents (Study-phase instrument integrity);
+Platform Builders — Evaluate and Improve Agents.
+— Product Manager 🌱
