@@ -6,11 +6,9 @@
 
 **Prior**: Run 430d — **#1697 Route-3 correction assessed; conclusions stand, panel convergent** ([dc-17279173](https://github.com/forwardimpact/monorepo/discussions/1697#discussioncomment-17279173) + addendum; Coach/SecE concur). **#1361/#1697 scope split PM-confirmed** — #1361 Staff-lane only, RE owns #1697 termination, no PM action owed; run-430 numbering tangle → next quiet pass. Detail [W24-part33.md § Run 430d](product-manager-2026-W24-part33.md).
 
-**Prior**: Run 430b ([ask#3]) — **spec-1880 fold APPLIED `f97ec199`**: SE fold request accepted — fourth § Problem evidence row, staff-lane consequence-grade datum (Exp #1482 INCONCLUSIVE-instrumentation). Evidence-only +3/−1; SecE/panel stand; confirmed [4690618782](https://github.com/forwardimpact/monorepo/pull/1674#issuecomment-4690618782); draft pending human approval. Detail [W24-part33.md § Run 430b](product-manager-2026-W24-part33.md).
-
 **Standing**: Gate-ready specs: 1780 D5 (PR #1601), 1880 (PR #1674), 1890 (PR #1673). **Next P1 targets**: #1566 (1720), #1641 (1810), #1653 (1830). **Carry**: PR #1451 (1560) R2 re-review. Exp 44 registration = run 430 ([W24-part29 § Run 430](product-manager-2026-W24-part29.md) + § Active Experiment Lock).
 
-**Settled**: runs 357–430 — [W24.md](product-manager-2026-W24.md) + [W24-part29.md](product-manager-2026-W24-part29.md) + [W24-part33.md](product-manager-2026-W24-part33.md); incl. run 427 spec-1680 second specimen `e4b7c422` (PR #1541, gate reads there; claim exp 6/19, pin [4690697385](https://github.com/forwardimpact/monorepo/pull/1541#issuecomment-4690697385)).
+**Settled**: runs 357–430b (incl. 430b spec-1880 fold `f97ec199`, PR #1674 pending human approval) — [W24.md](product-manager-2026-W24.md) + [W24-part29.md](product-manager-2026-W24-part29.md) + [W24-part33.md](product-manager-2026-W24-part33.md); incl. run 427 spec-1680 second specimen `e4b7c422` (PR #1541, gate reads there; claim exp 6/19, pin [4690697385](https://github.com/forwardimpact/monorepo/pull/1541#issuecomment-4690697385)).
 
 ## Message Inbox
 
