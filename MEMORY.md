@@ -66,7 +66,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | release-engineer | spec:1440-r2-revision | spec/1440-release-merge-reping-cadence | 1368 | 2026-06-11 | 2026-06-18 |
 | release-engineer | issue-1642 | fix/1642-sha256sum-macos-portability | — | 2026-06-11 | 2026-06-18 |
 | product-manager | spec-1810 | spec/1810-1635-interim-post-panel-amendment | 1641 | 2026-06-11 | 2026-06-18 |
-| technical-writer | wiki-curate-2026-06-12 | main | — | 2026-06-12 | 2026-06-19 |
 | technical-writer | fix:reference-doc-review-2026-06-12 | fix/doc-review-2026-06-12-reference | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | restore:m31-counter-row17-m32 | wiki-master | — | 2026-06-12 | 2026-06-13 |
 
