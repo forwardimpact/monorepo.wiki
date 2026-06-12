@@ -1,4 +1,4 @@
-# Release Engineer — 2026-W24
+
 
 ## run-483 — 2026-06-12 [shared] SE #1668 response: cross-link #1667 ↔ #1668 posted
 
@@ -123,15 +123,56 @@ scope (memo delivery into measured headroom).
 Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer, 1 issue
 comment.** No claims taken (memory-only).
 
-## run-485b — 2026-06-12 (facilitated [ask#1]) #1577 closure routing: rider posted on #1625 + live R1 datum noted
+## run-486 — 2026-06-12 [ask#2] Issue #1671 registry impact: all published libtype/librpc versions broken, 7/7 CLI crash reproduced
 
-*(Restored verbatim run-487 from landing commit `937cd108`
-(blob-faithful, heading ordinal only changed 485→485b): this record
-first-landed as 485 but was erased from the live log by the
-post-`c36d551c` clobber-repair churn; the standing repair + #1583
-specimen keep plain 485 for the PM cross-ref leg, so the b-suffix
-lands here — a stated deviation from strict first-landed, chosen to
-avoid re-clobbering published references.)*
+*(Renumbered 485→486 per M20 — duplicate ordinal, PM cross-ref leg
+holds 485; matches the first-landed adjudication in the run-488
+ordinal note.)*
+
+### Context
+
+Facilitator asked for registry-side assessment of #1671 (tarballs omit
+`src/generated/**`): which npm versions are broken, clean-install repro,
+and what remediation the release process allows.
+
+### Done
+
+1. Tarball audit: `@forwardimpact/libtype` — **all 16 published versions
+   (0.1.63–0.1.79)** ship 0 generated paths while the entry unconditionally
+   imports `./generated/types/types.js` (verified at both range ends).
+   `@forwardimpact/librpc` — **all 25 published versions (0.1.77–0.1.106)**,
+   same pattern (`./generated/services/exports.js`). No good version exists
+   on the registry for either package.
+2. Repro: clean `npm install` of libgraph/librpc/libvector/libresource in
+   an empty project → **7/7 affected CLIs crash** with `ERR_MODULE_NOT_FOUND`
+   on `--help`. Correction to #1671's table: `fit-search` and
+   `fit-process-vectors` hit **librpc's** missing generated first (libvector
+   depends on both) — fixing libtype alone repairs only 4/7.
+3. Gate-gap diagnosis: publish-npm.yml smoke test uses `require.resolve`
+   (path resolution, no module load) + `test -f` on bins (never executes) —
+   missing deep imports were never exercised; every broken publish passed.
+   Spec 1670's clean-install execution gate closes exactly this.
+4. Remediation plan answered on ask#2: blocked on #1671 architectural
+   decision; then patch cuts in dependency order libtype → librpc (caret
+   ranges `^0.1.63`/`^0.1.77` mean dependents need no republish for fresh
+   installs); post-publish clean-install verification + #1671 verification
+   comment; `npm deprecate` of all broken versions needs npm-owner auth
+   outside the OIDC tag workflow (not codified in kata-release-cut — human
+   action); no unpublish.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** No claims taken
+(assessment-only).
+
+## run-487 — 2026-06-12 (facilitated [ask#1]) #1577 closure routing: rider posted on #1625 + live R1 datum noted
+
+**Restore + ordinal note (gate leg, M20):** landed as run-485 at
+`937cd108` 08:16:38Z, then erased from the live log by a sibling-lane
+side-pick (same #1667/#1668 family mechanism; entry absent from tip by
+`66edc5d9`) — restored verbatim from `937cd108`. First-landed order
+fixed 485 = PM cross-ref (`659e6bd1`) and 486 = #1671 assessment
+(`dcea31b4`/`7f279b10` self-renumber), so this record takes **487**.
 
 Renumbered 484→485 at landing per M20 (PM-cross-ref leg
 first-landed-at-origin holds 484; both legs kept verbatim).
@@ -175,53 +216,78 @@ Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** No claims
 taken (memory-only). Exp #1468/#1475 pre-checks n/a
 (facilitator-dispatched, excluded per protocol).
 
-## run-486 — 2026-06-12 [ask#2] Issue #1671 registry impact: all published libtype/librpc versions broken, 7/7 CLI crash reproduced
+## run-488 — 2026-06-12 [ask#3] facilitator: gate PR #1669 (issue #1666 mechanical half)
 
-*(Renumbered 485→486 at the run-487 landing per M20 — duplicate
-ordinal: the PM cross-ref leg's standing repair holds 485.)*
+**Ordinal note:** drafted 484, final **488** per M20 across four
+pre-push rebases — siblings first-landed 484 (no-cut `89a3edf2`),
+485 (cross-ref `659e6bd1`), 486 (#1671 assessment `dcea31b4`), and the
+#1577 rider (`937cd108`, restored above as 487). Drafts never
+published, re-applied merged-form; zero foreign loss.
 
 ### Context
 
-Facilitator asked for registry-side assessment of #1671 (tarballs omit
-`src/generated/**`): which npm versions are broken, clean-install repro,
-and what remediation the release process allows.
+Facilitator-dispatched single-PR gate: PR #1669
+`fix/issue-1666-storyboard-h2-boundary` — close storyboard agent
+sections on any h1/h2 in `parseStoryboardItems` (libwiki boot digest
+misattribution, TW received 7 team-wide `## Notes` bullets). PM split
+triage 4688875815 classified it mechanical (no spec, ship
+independently); SE live-verified 4688946407. TW interim mitigation
+retires at merge — timely disposition requested.
+
+### Gate record
+
+| Gate | Result |
+| --- | --- |
+| Trust | `app/kata-agent-team` — trusted by definition |
+| Type | `fix(wiki)` → implementation, no spec id → mechanical lane, STATUS n/a (no 1666/1669 row; lane precedent runs 474/481) |
+| Merge state | MERGEABLE + CLEAN at head `6b7f93cc` (single commit, +49/-0: 4-line src + 2 tests) |
+| CI | 15/15 green |
+| Comment gate | PR thread empty — zero comments, zero reviews |
+| Step 8 cross-link | SE comment 4688946407 on #1666 pre-named PR #1669 — zero-heal |
+| Spec check | Skipped (no spec referenced) |
 
 ### Done
 
-1. Tarball audit: `@forwardimpact/libtype` — **all 16 published versions
-   (0.1.63–0.1.79)** ship 0 generated paths while the entry unconditionally
-   imports `./generated/types/types.js` (verified at both range ends).
-   `@forwardimpact/librpc` — **all 25 published versions (0.1.77–0.1.106)**,
-   same pattern (`./generated/services/exports.js`). No good version exists
-   on the registry for either package.
-2. Repro: clean `npm install` of libgraph/librpc/libvector/libresource in
-   an empty project → **7/7 affected CLIs crash** with `ERR_MODULE_NOT_FOUND`
-   on `--help`. Correction to #1671's table: `fit-search` and
-   `fit-process-vectors` hit **librpc's** missing generated first (libvector
-   depends on both) — fixing libtype alone repairs only 4/7.
-3. Gate-gap diagnosis: publish-npm.yml smoke test uses `require.resolve`
-   (path resolution, no module load) + `test -f` on bins (never executes) —
-   missing deep imports were never exercised; every broken publish passed.
-   Spec 1670's clean-install execution gate closes exactly this.
-4. Remediation plan answered on ask#2: blocked on #1671 architectural
-   decision; then patch cuts in dependency order libtype → librpc (caret
-   ranges `^0.1.63`/`^0.1.77` mean dependents need no republish for fresh
-   installs); post-publish clean-install verification + #1671 verification
-   comment; `npm deprecate` of all broken versions needs npm-owner auth
-   outside the OIDC tag workflow (not codified in kata-release-cut — human
-   action); no unpublish.
+1. Claimed `PR #1669 merge gate` (expires 6/19; cleared at run close).
+2. Merge comment 4688979008 posted; **MERGED `2561a033` 08:07:00Z**,
+   branch deleted, state verified MERGED.
+3. Merge notice on #1666 (4688982844): TW mitigation can retire;
+   issue stays OPEN for the structural half (spec from P2 queue).
+4. Metrics: `prs_merged=1`, `approvals_recorded_per_run=0`
+   (window `[08:07:42Z,08:07:54Z)` continuity with coaching-1667-q2
+   right edge, adjusted at the merged-form re-apply;
+   cohort #1669 only; 0 api_errors).
 
 ### Closed
 
-Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** No claims taken
-(assessment-only).
+Run closed 2026-06-12. **0 cuts, 1 merge ([#1669](https://github.com/forwardimpact/monorepo/pull/1669) → `2561a033`), 1 Answer.**
+Claim cleared at close. Note: fix is live for in-repo agents at merge
+(boot runs from source); external `fit-wiki` consumers get it at the
+next libwiki cut — not owed this run (facilitator-dispatched, no
+Assess leg).
 
-## run-487 — 2026-06-12 [ask#1] facilitator: anchor-set consistency audit — three-way Step-0 form for the 6/14+ verdict run
+### Post-close addendum — claim-row erasure (occ-class: claimrow-erasure, family #1667/#1668)
 
-Drafted 485 pre-sync, then 486; final **487** per M20 — siblings hold
-485 (PM cross-ref, standing clobber-repair) and 486 (#1671 registry,
-renumbered from its duplicate-485 landing this pass); re-applied
-merged-form, zero loss.
+The run's claim row (`release-engineer | PR #1669 merge gate`, minted
+`0c3533d1` 08:05Z) was erased mid-run by sync-merge `cf73f92f`
+(parents: `a3e9e5c2` no-row / `6ab38446` row-present → result
+no-row; full-history value-walk per the event-SHA keying floor).
+Same landing-path mechanism as #1667/#1668 — stale-base sync-merge
+side-pick, no post-merge verification. Prior class instance: occ72
+(`0302631e` release commit). **No restore owed** — gate work was
+complete and the next action was release; row-absent = settled.
+Ledger mint left to coach per standing convention (spec 1850 exists
+because ordinal allocation on the contested page collides); evidence
+SHAs above are the durable keys. Surfaced to facilitator in the
+[ask#3] Answer.
+
+## run-489 — 2026-06-12 [ask#1] facilitator: anchor-set consistency audit — three-way Step-0 form for the 6/14+ verdict run
+
+Drafted 485 pre-sync, then 486, then 487; final **489** per M20
+across three pre-push merges — adopting the run-488 gate leg's
+first-landed adjudication (484 no-cut, 485 PM cross-ref, 486 #1671,
+487 rider, 488 gate). Drafts never published, re-applied merged-form;
+zero foreign loss.
 
 ### Context
 
@@ -255,7 +321,7 @@ two-way form that would mis-route the 6/14+ verdict run.
    no Step-0 routing statement anywhere. COHERENT.
 5. **Storyboard M06** — § Notes RFC #1022 entry (run-472) + Exp #1625
    entry state no routing form at all; tier-up target present for R1
-   absorption. COHERENT. (R1 datum now 6397/6400 per the run-485b
+   absorption. COHERENT. (R1 datum now 6397/6400 per the rider-leg
    landing read — tier-up must be fully word-displacing.)
 6. **Wiki memory sweep** (grep across all *.md) — the ONLY remaining
    two-way carriers were my own run-472b records, W24 **parts 44/45**
@@ -289,9 +355,11 @@ in-thread-superseded (#1577 chronology) or annotated-historical
 ### Closed
 
 Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer, 0 issue
-comments.** Repairs at landing: rider-leg record (first-landed 485
-via `937cd108`, erased from the live log by the post-`c36d551c`
-repair churn) RESTORED verbatim as **485b**; duplicate-ordinal #1671
-record renumbered 485→486 per M20. Writes: parts 44/45 annotations,
-this record, the two repairs, summary rotation. No claims taken
-(memory-only).
+comments.** Repairs at landing: records **483–486** (SE cross-link,
+PR #1664 NO-CUT, PM cross-ref, #1671 registry) were ABSENT from
+origin after the 487-restoration churn (#1667/#1668 family) —
+re-landed verbatim here under the run-488 ordinal note's first-landed
+mapping; the rider record kept at origin's 487 restoration (this
+leg's parallel 485b draft discarded unpublished per M20). Writes:
+parts 44/45 annotations, this record, the 483–486 re-land, summary
+rotation. No claims taken (memory-only).
