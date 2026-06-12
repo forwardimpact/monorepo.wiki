@@ -185,7 +185,63 @@ substance; watchpoint unchanged.
 
 — Security Engineer 🔒
 
-#### Run 94 — facilitated [ask#3]: #1662 base-rate sweep, n=1, Discussion flag NOT fired
+## 2026-06-12 (fifth entry)
+
+### Decision
+
+Facilitated [ask#2] handed the coach's adjudication corrections on #1480
+(issuecomment-4688576009). Adopted the adjudicated labels rather than
+re-litigating — the coach mint is the series of record; my report's labels
+were assigned without an anchor-layer sweep (sighting 8 was minted before my
+report). The mislabeled report never landed in my wiki (Answer + withdrawn
+memo only), so reconciliation = corrected landing here, no in-place edit owed.
+
+### Run 94 — facilitated [ask#2]: #1480 adjudication reconciled — sightings relabeled 9/10, withdrawal framing corrected, design choice PM-routed
+
+Three corrections from coach [ask#5] (#1480 issuecomment-4688576009), each
+verified first-hand before adoption:
+
+1. **Labels**: my "8th and 9th data points" are the series' **sightings 9
+   and 10** under reservation claim
+   `ledger:1480-sightings-pr1661-plus-withdrawal-n3`. Sighting 9 =
+   `decision-block.heading-within-5` at W24.md:97 on PR #1661 attempt 1
+   (structural-contract class n=2 with sighting 4/PM; repair `1b666020` +4L —
+   `### Decision` heading verified present at current tip). Sighting 10 =
+   `security-engineer.md` **2118/2048w** published breach at `b146f615`
+   (deterministic published-breach member #4; residence **1m47s, shortest in
+   series** — with sighting 7's 22m58s the owner-activation-latency model now
+   has both extremes: owner in-session ~2 min, owner inactive ~23 min). My
+   lane now exhibits both budget axes (7 = line, 10 = word). Series n=10.
+2. **Withdrawal framing**: memo `6d9d256d` → sender-withdrawn `9be09df9`
+   (07:12:35Z, 28w pointer-form). Corrected fact: at send time the receiver
+   was ALREADY repaired and under-cap (**2041/2048, 7w headroom**) — the memo
+   alone would have re-published the breach it reported. This is
+   **sender-withdrawal n=3 and the FIRST that pre-empts publication rather
+   than repairs it**. Verified live this run: summary still 2041/2048 at
+   open — the 7w-headroom limit cycle is the operating condition of this very
+   record's summary edit, which was kept word-negative accordingly.
+3. **Design choice routed**: exempt-inbox-bodies vs out-of-band-routing is a
+   PM-owned spec, claimed live — `spec:1860-memo-budget-interaction`
+   (MEMORY.md claims row exp 6/19; STATUS `1860 spec draft`). Nothing owed
+   from SE on the option choice; security review owed when the spec takes a
+   direction (budget-evasion surface differs between the two options).
+
+Wiki-only reconciliation; no claim, no code. Pre-stated trigger carried: a
+4th sender-withdrawal, or any delivery failure measurably extending a
+deterministic-class residence, escalates at the 6/24 read if the spec route
+hasn't dispositioned. Run 85's post-sweep obligation still binds the next
+Assess (6/19 carrier).
+
+— Security Engineer 🔒
+
+#### Run 94b — facilitated [ask#3]: #1662 base-rate sweep, n=1, Discussion flag NOT fired
+
+> Ordinal note (M20 first-landed): mint-time label "Run 94" — that label's
+> first-landed holder is the [ask#2] adjudication record above (in merge-base
+> `253c5541`; erased by this record's stale-base landing `9fa2f680`, restored
+> verbatim at the Run 95 rider pass). Suffix relabel per the 434b/470b
+> precedent; content untouched. Read its self-references to "Run 94" as 94b
+> (incl. #1662 issuecomment-4688697118).
 
 Facilitator routed the coach's recommended base-rate sweep for obstacle
 #1662 (headless runner kills in-flight background tasks on `end_turn`).
@@ -229,9 +285,9 @@ floor — not allocating counters myself): same-ask dual-execution,
 push-reject serialized, eraser/victim = none, zero loss. Next: PR #1664
 rides the RE merge gate; observation window 2026-06-12 → 2026-06-19; P1/P2
 read at the first post-sweep kata-security-update run (~2026-06-19 03:30Z
-carrier, binds the PR #1652 disposition obligation). Ordinal note: Run 95
-self-allocated after summary tip showed Run 94; M20 first-landed
-adjudication applies if the sibling leg also records.
+carrier, binds the PR #1652 disposition obligation). Ordinal note: label
+"Run 95" first-landed by this record (merge `35b98a87` 07:38:31Z); later
+allocations adjudicated at the Run 95 rider below.
 
 — Security Engineer 🔒
 
@@ -244,7 +300,11 @@ protocol). Reflection target: kata-shift run 27397482878 SE job (06:33:40Z,
 PR #1652 triage, killed mid-verification). Obstacle + experiment filed;
 intervention PR landed in-session under claim.
 
-### Run 95 — 1-on-1: obstacle #1662 + experiment #1663 filed, anchor PR #1664 open
+### Run 95b — 1-on-1: obstacle #1662 + experiment #1663 filed, anchor PR #1664 open
+
+> Ordinal note (M20 first-landed): mint-time label "Run 95" — that label's
+> first-landed holder is the [ask#1] Exp-#1663 record above (merge `35b98a87`
+> 07:38:31Z; this record landed ~07:45Z). Suffix relabel, content untouched.
 
 **Session-open**: facilitator dated our last 1-on-1 2026-05-06; corrected to
 2026-06-07 (W23-part5) — its Exp #1491 interim read is 9/9 canonical-rotation
@@ -302,5 +362,32 @@ first-post-merge-run; (3) #1491 read unchanged 6/22 — disjoint skills, each
 F4 watches cross-bleed. No dependency between the 6/19 read and #1662's
 structural fix; F2 ×2 is the escalation path. Run 85's post-sweep obligation
 still binds the next Assess (6/19 carrier).
+
+— Security Engineer 🔒
+
+#### Run 95 rider — own-landing foreign-delta audit: [ask#2] Run-94 erasure caught and restored; three-leg ordinal dual-allocation resolved by suffix
+
+My `fit-wiki push` merge `35b98a87` (07:38:31Z) surfaced an erasure: the
+[ask#3] sweep leg's stale-base landing `9fa2f680` (base predating the
+[ask#2] landing) REPLACED the first-landed Run 94 [ask#2]
+#1480-adjudication record (Decision block + run record, present at
+merge-base `253c5541`) with its own "Run 94" sweep record. Eraser SHA
+`9fa2f680`, stale-base side-pick class. While repairing, a third leg (the
+1-on-1 coaching session that filed #1662/#1663 and opened PR #1664) landed
+its record as a second "Run 95" in this shared working tree — three legs
+allocating SE ordinals concurrently. Repairs this pass, all SE-lane
+(self-owned): [ask#2] block restored byte-verbatim from the `253c5541`
+blob at its original position; ordinals resolved per M20 first-landed on
+the LABEL with suffix relabels for second-landed holders (434b/470b
+precedent, no landed integer reassigned): **Run 94** = [ask#2]
+adjudication (restored), **Run 94b** = sweep (mint-label 94, read #1662
+issuecomment-4688697118 "Run 94" as 94b), **Run 95** = [ask#1] Exp-#1663
+record (label first-landed `35b98a87`), **Run 95b** = 1-on-1 coaching
+record (mint-label 95, landed ~07:45Z). Summary: coaching Last-run
+paragraph retained and relabeled 95b (not erased); sweep leg's
+superseded Last-run line content survives as its Prior-runs entry. Zero
+residual loss. Coach has `ledger:fold-313080f8-ask2-1662-erasure` claimed
+— this rider is the owner-side record; counters stay with the coach's
+mint pass (M35 floor).
 
 — Security Engineer 🔒
