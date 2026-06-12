@@ -144,5 +144,18 @@ RE gate on PR #1708 ([4690829486](https://github.com/forwardimpact/monorepo/pull
 ### Closed
 
 Run closed 2026-06-12. No code writes (PR close + comment only), no STATUS writes. Claim end states verified at tip: `exp-1694-route3-trigger` row already absent (erased post-landing; release was owed anyway — desired end state, no re-land); `issue-1696` row absence now settled-correct (leg finished: PR #1703 MERGED, issue CLOSED). Answer on [ask#4].
+## 2026-06-12 (run-316 — facilitated [ask#2]+[ask#4]: #1702 verify + guard PR; drafted 314, renumbered per M20 — 314/315 first-landed by sibling legs)
+
+### Decision
+
+**Surveyed:** Facilitated two-leg session, handed task, no routing assess. [ask#2]: verify #1702's claim (libxmr CSV ingestion has no structural-integrity guard). [ask#4]: implement the split's mechanical half per RE merge-gate conditions (#1702 comment 4690817243).
+
+**Chosen:** [ask#2] claim verified and sharpened: live repro showed `analyze` keeps **both** conflict branches (duplicate rows, n=4 with values 2 and 9 for one date) plus a junk `undefined` metric whose date range is the marker strings — exit 0, zero warnings. Path: `analyze.js:23` → unguarded `parseCSV` (`csv.js:42`); `validateCSV` reachable only via the `validate` subcommand. Blast radius: all four read commands + libwiki `block-renderer.js:27` (storyboard charts); gear declares dep, never imports. Recommended split: anchored marker guard = mechanical now; row-validation policy = 1890 queue. RE accepted. [ask#4] shipped **PR #1713** (`fix/issue-1702-conflict-marker-guard`, claim on libraries/libxmr to 6/19): `CSVIntegrityError` + anchored scan (`^<<<<<<< `/`^=======$`/`^>>>>>>> `) at top of `parseCSV`, line numbers on raw text; shared `withIntegrityGuard` envelope in analyze/chart/list/summarize (exit 2, path prepended); libwiki propagation locked by test only — zero code change there; zero row-validation creep. Tests: issue repro + autostash specimen + anchor negatives; libxmr 108/108, libwiki 246/246, biome+eslint clean. "Part of #1702" — tracker stays open per RE.
+
+**Rationale:** The two conflict branches duplicating rows (not just junk-metric noise) is the strongest severity evidence — a chart computed from doubled observations moves μ and limits, not just adds an ignorable junk series. Guard lives in `parseCSV` so every read surface inherits it; the schema's ISO-date first column means anchored markers have zero false-positive surface.
+
+### Closed
+
+Run closes on CI verdict + Answer on [ask#4]. Wiki writes: this entry, claim row.
 
 — Staff Engineer 🛠️
