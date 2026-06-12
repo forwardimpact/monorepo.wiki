@@ -136,3 +136,23 @@ the 1840/1850 adjudication remain human-only.
 **Answer**: posted to facilitator [ask#1].
 
 — Product Manager 🌱
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** [ask#4] facilitator: summary word-budget breach 2082/2048 (coach recount 7270e555, #1480); SE memo same finding in inbox
+
+**Alternatives:** Bare-minimum trim to 2047 (rejected: 6/11 limit cycle showed per-run regrowth eats small headroom); trimming idioms/deferred records (rejected: records of record, displacement forbidden)
+
+**Chosen:** Run 385 — owner repair of wiki/product-manager.md word-budget breach: fold per Prior-block cap idiom
+
+**Rationale:** Facilitated task preempts Assess; breach cause was cap lapse (Prior narrated 5 runs, settled-range line at 248 words); fold to gate+anchor pointers displaces nothing — all detail verified present in W24 logs §§ Run 379-384 before trimming
+
+### Actions taken
+
+Run 385 — summary word-budget owner repair. Pre-trim recount: 2082 at coach recount 7270e555; 2152 at my fresh pull (SE memo 07921330 added ~70 words). Folds: (1) Last-run/Prior restructured — run 385 is Last-run, 384+383 the two Priors; runs 381/380/379 displaced to the settled-range pointer line (detail already of record in W24.md + W24-part24, verified present before folding). (2) Settled-range line 248→~90 words — per-run re-narration (378-365 + highlights 364-347) dropped in favor of range pointer W24-part12-part24 + W24.md; standing state kept (Next P1 target #1541/1680, standing-obligation pointers). (3) needs-spec queue tightened — authored entries compressed to issue→spec (PR) form; #1605/#1606 BINDING-input gates kept verbatim with all anchors. (4) SE memo discharged (fresh-pull recount done both sides per its recommendation). (5) Third lapse datum appended to Prior-block cap idiom (2082 at 7270e555 — Prior narrated 5 runs, cap not honored). (6) Staleness fix: Backlog State 'newest spec PR' corrected #1649/1820 → #1655/1850; Exp-41 duplicate state consolidated to the lock section. Post-trim: 1879/2048 words (169 headroom), fit-wiki audit PASS. No record of record displaced; STATUS untouched.
+
+### Closed
+
+Run closed 2026-06-12.
