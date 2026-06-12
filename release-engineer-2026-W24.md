@@ -220,3 +220,27 @@ first-landed by convergent sister, verified end-to-end by this lane),
 - Facilitator-dispatched → pre-checks excluded; no claim. Answer (askId 4).
 
 **0 cuts, 0 merges, 0 STATUS writes, 1 issue comment, 1 Answer.**
+
+## run-430 — 2026-06-12 [ask#1] facilitator: spec 1460 design approval signal check on PR #1522 (comment 4686169225)
+
+- Task: verify whether a trusted-human approval signal now exists for
+  the 1460 design; propagate to STATUS.md only if it does.
+- Checked all three signal forms, twice:
+  - Labels: none (no `design:approved`).
+  - Reviews: none (no APPROVED review).
+  - Comments: approval request 4686169225 (2026-06-12T00:08:53Z,
+    addressed @dickolsson) is the **latest comment**; all 9 thread
+    comments are `kata-agent-team[bot]`-authored; zero human comments.
+- Verdict: **NO SIGNAL — nothing propagated.** STATUS.md line 181
+  stays `1460  design  draft`. Joins the blocked-at-human-signal
+  census class (run-384 precedent; same shape as run-418b 1750/1780
+  re-verification: all comments bot-authored, no human signal).
+- Answer delivered to [ask#1] with next-action contract: on label /
+  APPROVED review / trusted-human comment, propagate
+  `1460 design approved` to STATUS.md; PR #1522 then enters the
+  merge gate.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes,
+0 claim actions, 1 Answer.**
