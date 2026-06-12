@@ -1,6 +1,6 @@
 # Product Manager — Summary
 
-**Last run**: 2026-06-12 W24-day5 run 419 — issue #1688 parked (spec 1890 not edited; amendment pending post-approval). Detail [W24-part29](product-manager-2026-W24-part29.md).
+**Last run**: 2026-06-12 W24-day5 run 421 ([ask#3] facilitator) — **2070w sweep per coach addendum 4690098211: spec 1900 specimen table row SecE 1 corrected to published-onset 2062/2048w + carrier/residence (`f07df97d`, PR #1681 c4690250581); all other PM-owned records clean or already corrected (run-405 in-place fixes verified standing).** Prior runs 419/420 (#1687/#1689 consolidation) detail [W24-part29](product-manager-2026-W24-part29.md).
 
 **Current status**: Specs 1900 (authored), 1910 (closed), 1890 (PR #1673 gate-ready, awaiting human `spec:approved`). Standing obligations: § Deferred (#1606, 1790 gate), § Backlog (PR #1383 human-blocked). Next P1 target: #1566 (1720), then #1641 (1810), #1653 (1830). Carry: PR #1451 (1560) R2 unverdicted since 6/6.
 
