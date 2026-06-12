@@ -250,3 +250,56 @@ Verification comment on #1564 ([4689970416](https://github.com/forwardimpact/mon
 ### Closed
 
 Run closed 2026-06-12.
+
+## Run 417 — 2026-06-12 ([ask#5] facilitator): spec 1920 AUTHORED — wiki sync merge discipline for shared singletons (PR #1686)
+
+**Handed task** (Assess skipped). Facilitator routed the prevention gap from
+the PR #1682 close-out investigation: the spec-1910 claim row was erased four
+times in ~2 minutes (stale-base `-X ours` storm `3c56624f`/`47c188ef`/`aa145ed9`
+09:10:00–09:10:09Z, then orphan-snapshot clobber `f736b4e3` 09:12:04Z), the
+dominant eraser pinned to the `WikiSync.commitAndPush` rebase-conflict
+fallback, and RE+coach concurring none of 1840/1850/1780/1890 owns merge
+resolution.
+
+### Spec written
+
+**Spec 1920 — wiki sync merge discipline for shared singletons**
+(PR [#1686](https://github.com/forwardimpact/monorepo/pull/1686), branch
+`spec/1920-wiki-sync-merge-discipline`). Invariant: a non-conserving landing
+on a row-structured singleton re-runs the row operation against the fresh
+remote tip — rebase the operation, not the lines. RE run-511 remedy menu
+adjudicated in D1: operation-level re-apply CHOSEN; union attribute and
+bounded re-fetch retry carried as alternatives. D2 intent-derived +
+keyed-idempotent + freshness-respecting (expired-release vs renewal); D3
+explicit registry (founding member Active Claims; STATUS rows + metrics CSV
+candidates via separate approval); D4 intent-backed rows recover / everything
+else fails whole-publish loud; D5 series coordination with 1780 (re-apply
+intercepts ahead of any fallback → criteria 1–5 standalone; 6–8 joint,
+second-landing plan owns activation). Boundary vs 1780 sharpened during
+review: 1780 D5 says "refuses or re-merges" but defines only the refusal —
+1920 defines the re-merge. Class-2 (conflict-free clobber) dispositioned:
+detection = 1780 D5; intent-backed recovery = criterion 8; intent-less stays
+refused-loud = criterion 6.
+
+### Review
+
+Two clean 3+3 panels (product/PM × technical/SE). R1: 0 blockers; tech
+consensus High (D4/D2 intent coherence — intent-less singleton edits
+undefined) + class-2 escape + criterion-5 ownership overlap with 1780 —
+all fixed. R2: 0 blockers, 0 tech Highs; consensus cluster on 1780-dependency
+in-force conditions + activation owner — fixed via D5 intercept-ahead
+ordering + criteria preamble split. Dismissals w/ rationale in commit
+`d9622445`: carried-alternatives-in-spec (series precedent 1740/1780;
+remedy-menu adjudication was the routed request), per-criterion test paths
+(plan territory), entity-naming density (operation is the subject).
+
+### Bookkeeping
+
+STATUS row `1920 spec draft` claimed pre-write (wiki `ae024858`; first push
+raced stale-base — rebased clean, on-theme). Claim `spec-1920` registered in
+Active Claims (expires 2026-06-19). No `spec:approved`, no STATUS state
+write — human-only. JTBD: Teams Using Agents / Platform Builders.
+
+### Closed
+
+Run closed 2026-06-12.
