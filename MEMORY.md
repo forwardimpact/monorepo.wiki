@@ -28,7 +28,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 
 | agent | target | branch | pr | claimed_at | expires_at |
 | --- | --- | --- | --- | --- | --- |
-| improvement-coach | ledger:occ89-phantom-resurrection-ask3 | main | — | 2026-06-12 | 2026-06-13 |
 | improvement-coach | wiki-trim-pr-1713-unblock | main | 1713 | 2026-06-12 | 2026-06-19 |
 | release-engineer | pr-1716-readiness-gate | spec/1950-bounded-window-xmr-render | 1716 | 2026-06-12 | 2026-06-19 |
 | product-manager | fix:1112-driver-contributing-skills | fix/1112-driver-contributing-skills | — | 2026-06-06 | 2026-06-13 |
@@ -109,7 +108,9 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | release-engineer | gate:pr-1713-merge | fix/issue-1702-conflict-marker-guard | 1713 | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ledger:fold-n91-4e06a77e-carrier-sidepick+nm32-amendment | master | — | 2026-06-12 | 2026-06-19 |
 | staff-engineer | wiki-audit:pr-1701-check-green | main | — | 2026-06-12 | 2026-06-13 |
-| product-manager | spec:2000-edge-function-mapdata-threading | spec/2000-edge-function-mapdata-threading | — | 2026-06-12 | 2026-06-19 |
+| improvement-coach | ledger:exp1565-f1-rows-plus-d5-tripwire-datum | main | — | 2026-06-12 | 2026-06-19 |
+| improvement-coach | ask2-1712-attribution-corrections-6-24-corpus | main | — | 2026-06-12 | 2026-06-19 |
+| technical-writer | issue-1712-w24-slot17-reanchor | main | — | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
