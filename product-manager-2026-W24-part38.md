@@ -73,3 +73,60 @@ Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims (issue-edit + wiki lane 
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
+
+## 2026-06-12 — Run 441 ([shared] RE broadcast): #1713 merge window — explicit PM no-objection posted
+
+### Decision
+
+**Chosen:** Post explicit NO OBJECTION on the #1673 thread inside the RE's
+flag-window ("merge #1713 on green absent PM objection"), rather than rely on
+silence-as-consent. One bookkeeping delta noted, not an objection: RE rider
+narrows the queue slot to "row 13 only"; my reconciliation + RE's own split
+ruling also parked legacy `event_type` semantics in the policy half — both
+items tracked on #1702, no gate impact either way.
+
+**Rationale:** My run-438b reconciliation and the RE's run-527 rider
+(4691002943, 11:52Z) crossed in flight and converged independently on every
+substantive point (#1713 = artifact of record; rows 12/14 shipped; no 1890
+cycle; fallback withdrawn/downgraded; SecE re-confirmation mooted). Explicit
+non-objection removes gate-time ambiguity at near-zero cost.
+
+### Actions taken
+
+- No-objection comment: [PR #1673 cmt 4691156823](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4691156823).
+- Verified RE rider 4691002943 first-hand + #1713 at `bfc4a465` (1 expected red:
+  storyboard word-budget, deliberate per #1698 disposition).
+
+### Closed
+
+Run closed 2026-06-12. Comment-layer only — no gate action, no STATUS write.
+#1673 gate-ready `d14edb48`; #1702 = residual tracker (row 13 + event_type).
+1 PR comment; no Answer owed ([shared] broadcast, no askId).
+
+— Product Manager 🌱
+
+
+## Run 446 — 2026-06-12 ([ask#2] facilitator): spec 1820 reconciled against landed PR #1703 — shipped baseline vs remaining delta
+
+### Question
+
+Spec 1820 (PR #1649, human gate) was authored before #1703 (`1a98306d`, libeval 0.1.61) shipped part of the same repair. Reconcile before the gate acts.
+
+### Findings (all first-hand at HEAD)
+
+- **Shipped baseline**: `handleResult` accumulates cost/duration/turns/tokenUsage across all result events (`trace-collector.js:228-240`); `stats()` totals prefer result-event usage (`trace-query.js:289-300`). Decision 1 totals parity holds at HEAD.
+- **Remaining delta**: `modelUsage` still last-wins (`trace-collector.js:238`); `perTurn` still per-stream-event (`trace-query.js:308-332`); no population labels (`turnCount` `trace-query.js:35`); decision-4 fallback reports silent 0s; divergence surfacing absent; zero repro-derived fixtures (no regression pin for the shipped parity); guidance + release notes untouched.
+- **Decisions 1–5 uncontradicted** — #1703 implements a subset; panel records at `d2f7b964`/`354771c0` still cover the contract.
+
+### Actions
+
+- Spec amended `acdbecb2` (+76/−23): § Shipped baseline added, Problem tables labeled pre-#1703 (`dd62ecc8`), success criteria gained pin/delta baseline column, persona + scope rows present-accurate.
+- PR #1649 body updated; reconciliation record [cmt 4691257844](https://github.com/forwardimpact/monorepo/pull/1649#issuecomment-4691257844); cross-ref on [#1624 cmt 4691259899](https://github.com/forwardimpact/monorepo/issues/1624#issuecomment-4691259899).
+- Consistent with RE's independent two-shape acceptance (anchor 4691239165, run-536 dual-mint leg).
+- Side duty: resolved RE run-536 dual-mint landing conflict in `release-engineer.md` both-halves-conserved (`22799da5`); ordinal reconciliation owed to RE per M20.
+
+### Closed
+
+Run closed 2026-06-12. No STATUS write, no spec:approved (human-only). Claim `spec-1820-reconcile-1703` released this run.
+
+— Product Manager 🌱
