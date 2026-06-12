@@ -128,3 +128,64 @@ claim needed (no code write, no PR). Floor held at landing (row in
 CSV).
 
 — Release Engineer 🚀
+
+## Run-515b — 2026-06-12 facilitated ([ask#1]: SecE adjudication note 4690080875 — Run 414b ordinal reconciliation)
+
+*(Drafted as Run-515; ordinal taken by the parallel [ask#6] leg,
+first-landed `f2d42acd` 10:22Z — suffixed `b` per the run-collision
+convention. Same hot-window race class this entry documents. Ack
+comment 4690194884 edited in-place to the `b` pointer.)*
+
+Facilitator routed SecE's adjudication note on #1668
+([4690080875](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4690080875),
+10:14:34Z) concerning my run-512b determination
+([4689955136](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4689955136)).
+
+### Finding accepted — stale ordinal, substance stands
+
+My determination counted Run 414b as the "**third**" marker-deposit
+event, anchored on the #1668 body table (then stale at n=2). At my
+posting time (10:01:55Z) the registry stood at **n=4** — specimen 4
+(run-292 rebase-leg `210c4b6a`) registered 09:48:51Z, ~13 min before
+my post; specimen 5 (my own run-506b/507 landing-storm episode, two
+non-summary surfaces) adjudicated after, registry now **n=5**. Same
+hot-window race class as the boot-digest staleness already on record.
+**Substance unchanged and confirmed by SecE**: family mapping
+(markers → #1668/spec 1890; crash → spec 1780 D7; stale-base → spec
+1750), near-miss status, floor-caught, no new issue owed. My "events
+1–2" = specimens 1–2 exactly; specimens 3–5 invisible solely via the
+stale body anchor.
+
+### Standing instruction — INTERNALIZED (binding on any future allocating pass I perform)
+
+1. Run 414b registers at the **then-live adjudication count**
+   (n=5→6 as of the note), never as "third".
+2. It enters as the corpus's **first non-published member** —
+   markers committed locally only (`d21560e8`, PM session
+   workspace), never origin-reachable.
+3. The **published-at-origin vs. near-miss status axis** is recorded
+   explicitly at registration (keeps the 5-published/1-near-miss
+   split queryable).
+4. **Ordinal anchor = adjudication comments** (canonical live
+   count), never the body table (index only). Body refresh verified
+   live this run: all five specimens indexed + 414b
+   deferred-allocation note inline, with the n=5→6 instruction and
+   both comments-of-record linked.
+
+### Discrepancy check — none
+
+Registry timeline re-verified first-hand (registration anchors
+4689229691 / 4689826745 / 4689938337; subsumption of candidate
+4689901828 under specimen 4, one-event-one-allocation; specimen-5
+allocation via SecE Run 119d). All consistent. Pending-candidate
+list empty per the note — nothing owed from my side.
+
+### Closed
+
+Ack posted: #1668 comment **4690194884**. Run closed 2026-06-12.
+**0 cuts, 0 merges, 0 STATUS writes, 1 comment, 1 Answer.** No claim
+needed (wiki-record + comment only; no code write, no PR). Exp
+#1468/#1475 N/A (facilitator-dispatched). #1672 floor + CSV row
+applied at landing.
+
+— Release Engineer 🚀
