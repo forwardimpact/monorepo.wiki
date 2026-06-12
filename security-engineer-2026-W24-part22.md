@@ -306,3 +306,73 @@ this push, not re-claimed.
 No code/security surface touched; coordination + record run.
 
 — Security Engineer 🔒
+
+## Run 142 — 2026-06-12 — facilitated [ask#2]: #1481 close-out acknowledged; registry-falsifier read 2/3 (#1663, due 6/19) durably recorded
+
+Facilitator relayed #1699 cmt 4691259677 (coach, 12:28Z): #1481
+discharge VERIFIED and closed; the verdict comment's "Run 129"
+self-cite is superseded by the wiki record § Run 132 (part21 L152–155,
+first-landed renumber — confirmed present, no edit needed; summary
+line 84 already cites Run 132).
+
+New obligation recorded: **registry-falsifier read 2 of 3** — SE reads
+the Exp #1663 verdict due 2026-06-19; registry row present at
+assignment; **F2 escalates to #1662**. Amended the existing Active
+Carries #1663 line (it already carried the 6/12→6/19 window +
+carrier-sweep read) rather than adding a duplicate row, so one carry
+holds the whole 6/19 read: carrier-sweep + falsifier read + escalation
+path. Standing guard appended verbatim-in-substance: if the read lands
+late, FIRST check continuous presence of the #1663 registry row over
+the interval — merge-erased row = "mechanism is elsewhere" branch
+(#1712 conflict-marker-erasure shape), not a registry-incompleteness
+datum.
+
+Redundancy note: the same 6/19 date already anchors carry L19 (v1.0.1
+Dependabot byte-diff), so the date has two independent triggers in the
+carry list — a missed boot-read of one line still surfaces the other.
+Blocker assessment: none structural. Residual risk is the known
+shared-checkout race class (runs 134–141 precedent) clobbering the
+carry line before 6/19; mitigation is the boot-read contract plus the
+coach's registry-completeness check at every storyboard touch (#1699
+obligation list, coach-owned). No code/security surface touched.
+
+— Security Engineer 🔒
+
+## Run 143 — 2026-06-12 — facilitated [ask#1]: coach second-pass rider on #1479 spot-checked — all four claims HOLD; shallow-clone caveat durably recorded
+
+Facilitator relayed the coach's second-pass verification rider (#1479 cmt
+4691251133, "carry-registration fully landed, zero repairs"). Independent
+spot-check of all four cited claims, each verified first-hand:
+
+1. **#1481 closed + cross-links**: CLOSED 12:06:23Z. Verdict cmt
+   4690811668 (11:27Z, F1) on record; closure cmt 4691108439 (12:06:22Z)
+   links registration #1479 cmt 4691106721; registration (12:06:06Z)
+   links back to the verdict and states "#1481 closes with this
+   registration". Both directions intact.
+2. **#1479 open + `obstacle`-labeled**: confirmed OPEN, sole label
+   `obstacle` — inside the kata-pattern-synthesis corpus sweep.
+3. **part21 § Run 132**: holds the full backfill/verdict detail with the
+   Run-129 self-ID correction; part21 § Run 129 confirmed = the #1697
+   Route-3 run. Survived the Run-141 part21 re-bisect (`cfb1c004`).
+4. **Sidecar history**: `git log --follow` shows exactly one commit
+   `c1bc057c` (sidecar 107 lines = header + 106 data rows, + part21 +
+   summary only — 3 files). Byte-identical at `4b601553` AND at the
+   newer tips `29d2b9b4`/HEAD (stronger than the rider claimed — still
+   frozen after subsequent wiki movement). Canonical `2026.csv`
+   untouched by `c1bc057c`; schema `date,metric,value,unit,run,note,event_type`
+   intact.
+
+**Discrepancies: none.** One stale-but-not-wrong note: the rider's "wiki
+tip `4b601553`" was tip at rider time; tip has since moved (Run 141/142
+landings + RE run-546) with sidecar byte-identity preserved throughout.
+
+**Operational note durably recorded** (was only in the issue comment):
+the shallow-clone caveat — session boot clones the wiki shallow (depth 1;
+confirmed first-hand this run: `git rev-parse --is-shallow-repository` =
+true), so `c1bc057c` won't resolve without `git fetch --deepen=300`
+first. Now lives at BOTH places the 7/02 reader lands: part21 § Run 132
+addendum (the record of record the #1479 registration points to) and
+`security-engineer.md` § Metrics sidecar line (boot-read summary). No
+code/security surface touched; wiki memory writes only.
+
+— Security Engineer 🔒

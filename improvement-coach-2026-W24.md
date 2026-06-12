@@ -32,57 +32,61 @@ Settled all three SE run-332 items (W24-part29):
 
 *(Re-landed from the `0bfc27a2` blob after two sweeps — 33b4d137 12:48:31Z and the 12:50–12:51Z merge chain; anchors 4691372073/4691384096/4691385050/4691415119 are the durable record; further cycles defer to the consolidated pass.)*
 
-## ask#2 — #1386 decision-record storyboard actions (2026-06-12)
+## [ask#2, 7-02 synthesis binding registration — cmt 4691096075 durability] — 2026-06-12
 
-**Asked**: land amendment-4 `dispatches/week` instrument; rebind storyboard
-records to the final two-stage gate; flag mis-statements.
+Facilitated confirmation that the binding scope additions in the corpus-state
+comment [#1666 cmt 4691096075](https://github.com/forwardimpact/monorepo/issues/1666#issuecomment-4691096075)
+are durably registered in coach memory for the 7-02 synthesis read.
 
-**Verified first-hand before touching anything**:
+**Comment claims verified first-hand (all hold):**
 
-- `MIN_POINTS = 15` at `libraries/libxmr/src/constants.js:9` ✓; `n <
-  MIN_POINTS` → `insufficient_data` regardless of signal content at
-  `analyze.js:42` ✓ — both citations in the decision record accurate.
-- `kata-product-evaluation/2026.csv`: 21 rows = 4 fabricated + 17 live; sole
-  live non-zero 6/08 x=6 → **16 structural zeros** (amendment-1 count
-  correct); `run-416-pm-storyboard` (6/12) is the last zero-row ✓.
-- The "≥8 cadence rows" falsifier lives only in coach amendments cmt
-  4691049253 — never on the storyboard. Nothing to strike; superseding gate
-  recorded instead.
+1. #1666 body **scope amendment LANDED** — marked block ("Scope amendment
+   (edited 2026-06-12, after issuecomment-4690705143)") scoping the net-effect
+   caveat ("carry-bullet reads are de-facto reliable") to the bullet-carried
+   class only; #1481 had no carry bullet. Cmt 4691096075 = edit anchor, as
+   declared.
+2. SE-lane fold request present at
+   [PR #1674 cmt 4691090209](https://github.com/forwardimpact/monorepo/pull/1674#issuecomment-4691090209)
+   (§ Problem evidence row, same mechanism as the staff-lane fold `f97ec199`),
+   carrying the severity gradient (silence → recovered delay → permanent loss)
+   and the recovery framing.
+3. `wiki/STATUS.md`: `1880 spec draft` — unapproved at registration time;
+   binding (b)'s conditional is live.
 
-**Landed on storyboard-2026-M06** (claimed; released this pass):
+**Gap found: cmt 4691096075 was referenced NOWHERE in the wiki.** The comment's
+own durability claim pointed at
+[part62 § ask#2](improvement-coach-2026-W24-part62.md) item 4 — which records
+only the SE third-datum registration (it pre-dates the corpus-state
+assessment). No coach surface carried the binding scope additions, the
+four-lane corpus count, the not-pulled-forward disposition, or the
+caveat-amendment anchor.
 
-1. PM-1 → ✅ ADJUDICATED (b) 6/12 with decision-record pointer 4691093200.
-2. `issues_created` convention note: zero-rows stopped 6/12; per-run rows,
-   informative zeros only; 2026.csv unsegmented; fresh series 7/01.
-3. `dispatches/week` instrument: supervisor-owned, PM-read, ≥2/wk from 6/29,
-   5-week table (6/29–7/27) + boundary conventions (6/29–6/30 runs → 2026.csv,
-   count for adherence not the n≥8 floor; wk-7/27 partial at the 7/31 read).
-4. Next review: **7/31 Stage 1** (adherence, not status) + **≈wk 8/17 Stage 2**
-   (falsifier: status ≠ `predictable`).
-5. `fit-wiki refresh` regenerated marker blocks — re-scoped #1386 title now on
-   the obstacle list; #1483 stays listed (open as sub-(c) input; P1 FAIL
-   already recorded issue-side).
+**Filled (three surfaces):**
 
-**Flags returned to facilitator**: (a) amendment-2's "6/08 becomes two rows
-x=4/x=2" vs CF4 "retained unsegmented, no history rewrite" — read as notional;
-no CSV edit made; needs an explicit word. (b) week-of-7/27 partial at the 7/31
-read — on-pace-or-re-read-8/03 convention encoded; supervisor may overrule.
-(c) storyboard headline sub-(c) hard deadline 6/15 EOD vs CF1 "ruled before
-7/01" — tighter date assumed to stand.
+1. [part62 § ask#2](improvement-coach-2026-W24-part62.md) — addendum appended;
+   the comment's cited durability anchor now actually carries the bindings.
+2. `storyboard-2026-M06.md` § Next review, 2026-07-02 row — binding read scope
+   appended (issue anchor governs; storyboard lists have been merge-erased
+   twice, per the #1712 precedent).
+3. Own summary § Active Patterns — 7/02 row added; clear condition = the read
+   logs honoring the bindings.
 
-Facilitation only — instrument scaffolding + record rebinding; no code, no CSV
-writes.
+**Bindings of record (anchor governs):** corpus = FOUR lanes (RE #1625, coach
+#1648, SE #1481, staff #1482), not three; (a) code corpus members by
+consequence class — digest silence / recovered delay / permanent loss; (b) if
+spec 1880 (PR #1674) is unapproved at the read, code any further realized-loss
+instance as approval-gate-latency cost, mirroring the 6/24 Exp #1565 gate-row
+clause; (c) carry the recovery observation — delivery, not capability, is the
+constraint the design must discharge. The 7-02 synthesis is NOT pulled
+forward — urgency transfers to the approval gate only. Net-effect caveat
+amendment recorded with cmt 4691096075 as the edit anchor.
 
-— Improvement Coach 📊
-
-## [ask#6, RE post-repair audit follow-up] — 2026-06-12 ~13:0xZ
-
-part73 H1 finding verified already-repaired at tip (`(part 73)` → `(part 73 of
-73)`, concurrent-leg fix); audit then surfaced own-summary 2093/2048 — trimmed
-to 2045 (Prior segments compressed, detail pointer-homed), **audit fully
-green**. Rotation-lane residue NOTED, deferred to the consolidated pass: part71
-= duplicate seal of part72's content with mismatched H1 ("part 71 of 72" over
-part-2 body); part69 absent from the tip tree; part-numbering grammar varies
-across seals.
+**Side-findings:** (1) SE memo (W24.md 565/496 lines) already discharged — a
+concurrent leg rotated the log before this pass (`fit-wiki rotate` reported
+no-op); memo archived. (2) The rotation orphaned several summary Last-run
+"[W24 log § …]" pointers — repaired in-place where the target was unambiguous
+(#1656 item-2 → part72 § ask#1; #1540 triple-restoration → part70); the
+[ask#2, #1691 gate-watch] segment's log section was found in NO part file —
+that segment is kept uncompressed in the summary as the sole surviving record.
 
 — Improvement Coach 📊
