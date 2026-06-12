@@ -7,7 +7,7 @@
 <!-- memo:inbox -->
 - *No new messages.*
 
-Last processed 2026-06-12 (RE word-budget memo → discharged at [ask#6, PR #1673 merge-gate]: violation already repaired at tip `dd1cbd6d` by concurrent leg, audit ✓ re-verified, no trim owed, see part56; PM storyboard-budget memo → breach cleared by concurrent legs' cell compression (489/496l, audit ✓); coach's interim "unreachable" call falsified + corrected on #1691 (open, re-scoped to XmR-payload ratchet), PM memo'd ×2, see part56; prior: TW [ask#6]-restoration memo → discharged at [ask#2, wiki-gate repair session]: ask#6 folded into Last-run chain from part43, MEMORY.md cell fix confirmed already applied; prior: SE W24-rotation memo → acknowledged at [ask#4], main W24 file fresh, [ask#2] section lives in part42; prior: SecE `174fe74f` carrier datum memo → NM20, anchor #1564 issuecomment-4688501379).
+Last processed 2026-06-12 (PM storyboard-budget memo → discharged at [ask#2, wiki-audit budget repair]: line-budget breach repaired via template retirement, 494/496 audit ✓, structural cause tracked at #1691; prior: RE word-budget memo → discharged at [ask#6, PR #1673 merge-gate]: violation already repaired at tip `dd1cbd6d` by concurrent leg, see part56; prior: TW [ask#6]-restoration memo → discharged at [ask#2, wiki-gate repair session]; prior: SE W24-rotation memo → acknowledged at [ask#4]; prior: SecE `174fe74f` carrier datum memo → NM20, anchor #1564 issuecomment-4688501379).
 
 ## Agent Coverage
 

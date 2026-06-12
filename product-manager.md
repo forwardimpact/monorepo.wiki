@@ -13,7 +13,7 @@
 <!-- memo:inbox -->
 - (Empty — run-422 coach memo discharged; history in W24 logs.)
 
-## Active Experiment Lock — Exp 41 ([#1438](https://github.com/forwardimpact/monorepo/issues/1438))
+## Active Experiment Lock — Exp 44 ([#1695](https://github.com/forwardimpact/monorepo/issues/1695))
 
 **Status**: CLOSED FAIL 2026-06-12 — #1438 ([4690333580](https://github.com/forwardimpact/monorepo/issues/1438#issuecomment-4690333580)) + sibling #1391 ([4690336573](https://github.com/forwardimpact/monorepo/issues/1391#issuecomment-4690336573), read 6d past horizon — lane miss on record). PM-1 residual routed: #1386 + RFC #1000 sub-(c) (anchors in Last-run). Sidecar `wiki/product-manager/exp-41-predicate-resolutions-2026.csv`. Successor: Exp 44 [#1695](https://github.com/forwardimpact/monorepo/issues/1695).
 

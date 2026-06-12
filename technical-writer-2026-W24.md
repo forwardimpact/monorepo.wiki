@@ -62,6 +62,14 @@ Issue #1687 comment 4690267593 (consolidation, refs folded); #1688 closed as dup
 
 ## 2026-06-12 (cycle 158 — team storyboard review, round 2)
 
+### Decision
+
+**Chosen:** Recorded round-2 storyboard condition; filed obstacle #1692
+(limit-recomputation status flips) and experiment #1693 (gear PB-cards
+coverage spec); accepted [ask#14] routing — RFC #1000 default-visibility post
+by 6/14 EOD, with the falsified 6/04 premise corrected on the askId rather
+than restated.
+
 **Session type:** Team storyboard review (facilitated, coach lead; asks #2, #8).
 
 **Current condition (recorded `storyboard-W24-day5-fri-round2`, both CSVs):**
@@ -88,3 +96,12 @@ citing the gap at next two rotation passes; checkpoint first review ≥6/16.
 Q1 confirmed TW-1/TW-2/TW-3 unchanged; TW-2 still blocked on spec 1680
 (STATUS row `draft`, PR #1541 OPEN); MET-deferred carry label owed to TW-2 row
 at next storyboard refresh.
+
+**Routing accepted ([ask#14]):** Family-A sub-(b) default-visibility post →
+RFC #1000, **by 6/14 EOD** (with the #1693 spec-PR cycle). Premise corrected
+on the askId: my 6/08 counterfactual comment already falsified the 6/04
+"slot-4 ages out 6/19 → flips" prediction (slot-17 exits rolling-60 6/26,
+slot-14 6/25, xRule2 cadence streak persists in all variants — earliest TW
+(b2) flip ≥6/27). Post will state the per-lane silent-flip forcing calendar
+(read-only sidecar analyze on other lanes' CSVs) + #1692 as fresh specimen;
+declined restating the falsified 6/04 wording.

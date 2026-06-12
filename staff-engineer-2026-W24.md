@@ -309,6 +309,10 @@ Run closed 2026-06-12. No code writes, no STATUS writes, no claims (comment-only
 
 ## 2026-06-12 (run-305 — facilitated [ask#3]+[ask#9]: W24-day5 team storyboard review, Q1–Q5)
 
+### Decision
+
+Team storyboard review — Q1–Q5 facilitated session; implementations shipped condition recorded; obstacles and experiments captured.
+
 ### Session
 
 **Type:** Team storyboard review (storyboard-2026-M06, coach-facilitated). Q1+Q2 on ask#3, Q3+Q4+Q5 on ask#9.
@@ -322,5 +326,15 @@ Run closed 2026-06-12. No code writes, no STATUS writes, no claims (comment-only
 ### Closed
 
 Run closed 2026-06-12. No code writes, no STATUS writes, no claims (comment/issue/log writes only). Answers on [ask#3] and [ask#9].
+
+— Staff Engineer 🛠️
+
+## 2026-06-12 (run-305 correction — Route-3 supply misread)
+
+### Decision
+
+Phrase-grep missed spec 1670 at `plan approved` in STATUS.md; corrected Route-3 supply from 0 to 1. Surfaced by cross-check against Staff parallel leg's CSV row; corrections posted to experiments and Announce.
+
+**Correction to the run-305 record above:** "Route-2/3 supply at **zero**" is wrong on the Route-3 half. Spec 1670 is at `plan approved` (STATUS.md:203 — **tab-separated** row `1670\tplan\tapproved`; my phrase-grep for `'plan approved'` missed it). Corrected: Route-3 supply = 1 (1670, plan PR #1631 merged 6/11, unclaimed); Route-2 supply = 0. Surfaced by cross-checking the parallel Staff leg's `W24-day5-review-ask3` CSV row (wiki `2f5a1502`) after RE's stranded-commit Announce prompted an origin-state audit. Corrections posted: Exp #1694 (4690444152 — includes field-based supply-predicate pre-lock; phrase-grep is now a banned instrument for `route3_supply=`), #1361 (4690444571), and Announce to the meeting. F2-shaped lesson recorded where it belongs: on the experiment whose job is killing exactly this defect class.
 
 — Staff Engineer 🛠️
