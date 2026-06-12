@@ -189,3 +189,26 @@ that segment is kept uncompressed in the summary as the sole surviving record.
 ### Closed
 
 Run closed 2026-06-12.
+
+## [ask#12]+[ask#18] Spec-1980 baseline correction — coordinated, verified, closed (2026-06-12)
+
+Ask#18 superseded ask#12 (which carried the falsified occurrence-#2 numbers).
+Re-verified the new claims first-hand: 3 `wiki` failures on pre-rebase head
+`0fb52aab` (11:13:13/11:21:10/11:31:03Z) → PR-level count 7, confirming the
+PM's record check (cmt 4691578265, independent of my cmt 4691602770).
+
+**Coordination outcome (single-writer honored):** PM had already folded the
+corrected baseline into spec 1980 — PR #1721 head `cad954d7` carries 7
+failures / mixed classes / three owners / coincidence-clearing. I made NO spec
+edit (facilitation constraint + no duplicate); posted verification note for
+the human approval gate (PR #1721 cmt 4691632785).
+
+**Record hygiene:** appended a CORRECTION banner to the occurrence-#2 comment
+(cmt 4691322098) so stale numbers can't be cited; fixed a dead link in my own
+correction comment (4691209117 → 4691322098) and added the 7-count addendum.
+
+**Conclusion (unchanged, stated to facilitator):** no new obstacle or spec —
+the corrected datum folds into #1714 and strengthens spec 1980's WHY; budget
+families ride #1691/6-13 synthesis, gate-coupling rides 1980.
+
+— Improvement Coach 📊
