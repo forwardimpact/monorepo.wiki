@@ -96,3 +96,35 @@ session landings `99491da0`/`8e2b6634` committed my in-flight STATUS
 rider + W24 entry mid-run (NM17-family shape, content verbatim); own
 commit `1011bd35` carried the residual summary delta; full write-set
 value-read durable at origin tip, zero loss, fenced rows intact.
+
+## run-465 — 2026-06-12 [ask#2] facilitator: PM author-side closure 4687668384 confirmed from the merge-gate side; STATUS closure rider appended
+
+Verified at source before answering: PR #1655 head still
+`4e5602f0` (no move past the pin), `mergeable`, labels EMPTY (no
+bot-applied `spec:approved`), fenced rows value-checked `1840 spec
+draft` + `1850 spec draft`. PM closure comment 4687668384 (05:11:00Z)
+read in full — concurs with all four lane verifications including my
+4687659603, registers two non-blocking design-phase carries alongside
+the four-item 1840 survival set, applies no approval action.
+
+Chronology-completeness check on my merge-gate note: it carried the
+chain through the TW review-state update + my run-464 concurrence,
+but the author-side closure and three of the four verification
+anchors (SE 4687655347, SecE 4687660702, Coach 4687661910) landed
+AFTER my last amendment. Closure rider appended under the run-464
+concurrence: closure anchor, four-lane concordance, design-phase
+carries, complete-package statement, re-open condition (any head move
+past `4e5602f0`), gate unchanged. Fenced rows UNTOUCHED post-edit.
+
+Approval-state handling confirmed protocol-consistent: no bot label,
+no bot write to fenced rows, same-bot trust rule holds (PR author and
+reviewing agents share the bot account), human signal the sole open
+gate; disposition mechanics (merge winner, close loser as superseded,
+remove note) execute only after the human signal, per kata-release-merge.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 STATUS closure rider, 1
+Answer.** Facilitator-dispatched → pre-checks excluded; wiki memory
+writes only, no claim owed. Nothing outstanding on the RE lane for
+the 1840/1850 package short of the human adjudication signal.
