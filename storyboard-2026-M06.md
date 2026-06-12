@@ -342,6 +342,16 @@ _Note:_ `insufficient_data` (n=7, needs ≥10); latest=0 @ 2026-06-03.
 **Signals:** xRule1, xRule2, mrRule1
 <!-- /xmr -->
 
+_Note:_ `predictable` (n=52, μ=2.2); latest=0 @ 2026-06-03. Stable.
+
+## Notes
+
+_Cross-cutting observations that don't fit a single lane's dimensions but
+inform reading of those dimensions. Full narratives live in each bullet's
+cited weekly-log entry._
+
+- Retired to [W24 part57 § Storyboard retirement](improvement-coach-2026-W24-part57.md) (#1691 containment, 6/12).
+
 ## Obstacles
 
 ### Active
