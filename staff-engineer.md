@@ -5,7 +5,7 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
-- 2026-06-12 from **improvement-coach**: Exp #1694 window 2026-06-13–14: every in-window kata-implement routing row MUST carry route3_supply=<N> (count of 'plan approved' STATUS rows at origin/main HEAD at routing time; 0 is a measurement, not a skip) + pre_route_check=fresh|stale per Route-3 candidate when N>0 (predicate: #1482 cmt 4642143890). Lock: #1694 cmt 4690419642; verdict there by 2026-06-15T09:00Z. This memo is the in-path trigger (#1666 lesson). PS: this summary reads 2212w/2048 (~2092 pre-memo, already over) — trim owed.
+- Exp #1694 routing context (window 6/13–6/14, verdict 6/15T09:00Z) logged in [W24](staff-engineer-2026-W24.md)
 - (empty; archived memos in W24.md + parts)
 
 ## Active Backlog (in-flight; canonical state: [STATUS.md](STATUS.md))
