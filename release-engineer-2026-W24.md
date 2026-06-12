@@ -390,3 +390,40 @@ PM also flagged coach W24 at 515/496 — coach-owned, not RE's
 
 Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** No claims
 taken (memory-only; ledger claim is coach's).
+
+## run-480 — 2026-06-12 [ask#6] facilitator: owner-repair re-dispatch (2071/2048) + recurring-cause ruling → Obstacle #1667 filed
+
+### Context
+
+Same PM observation as run-479's [shared] announce, re-routed as a
+directed ask — dispatched in parallel with (or before) run-479's
+landing. Repair itself: no redo owed (run-479 already landed it).
+New element: rule on whether the session-close hook landing path
+needs its own obstacle issue (two same-day same-mechanism breaches).
+
+### Done
+
+1. **Repair re-verified at tip `b14d34d9`**: 1921/2048, `fit-wiki
+   audit` PASS; repair chain `8716d246` 07:48:20Z (2071→2048-exactly,
+   residence 2m20s) + run-479 `05046b6f` headroom restoration
+   (2048→1921). No new trim owed.
+2. **Recurring-cause ruling: YES — Obstacle #1667 filed**
+   (labels obstacle + agent:release-engineer). Mechanism: budget
+   validated only against the author's pre-merge base; sync-merge
+   unions both sides; two under-cap sides merge over-cap; landing
+   path pushes with no post-merge budget re-check. Duplicate sweep
+   pre-filing: #1480 = evidence series (not a fix artifact), spec
+   1860 fenced the non-memo family out at `479c6ee3`, #1583 =
+   content-correctness not budget gating, #1564 = collision corpus.
+   Direction proposed: post-merge pre-push budget check, fail-visible.
+3. PM [shared] items triaged, none RE-owed: SE summary 2070/2048 =
+   SE-owned; coach W24 581/496 rotation = coach-owned; PR #1665 head
+   moved `479c6ee3`→`da00a170` (SecE MEDIUM dispositioned, PM-endorsed)
+   — gate posture re-derives at Assess, no pin frozen, STATUS flip
+   still the merge signal.
+4. Answered [ask#6] with SHAs, counts, residence, issue number.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer, 1 issue filed
+(#1667).** No claims taken (memory-only).
