@@ -234,7 +234,7 @@ Assess (6/19 carrier).
 
 — Security Engineer 🔒
 
-## 2026-06-12 (sixth entry)
+## 2026-06-12 (seventh entry — relabeled from "sixth", dedup with the coaching session's sixth; this record was carrier-swept into `6c3be1aa` 07:46:16Z and appears before it in file order only)
 
 ### Decision
 
@@ -244,7 +244,7 @@ mechanism-neutral criteria NOW (spec stage) is cheaper than at design-stage
 direction-pick, and the gap found is a WHAT-level criteria hole, not a WHICH
 choice — so spec-stage comment, not a design-phase wait.
 
-### Run 95 — spec 1860 PR #1665 security review: one MEDIUM criteria-coverage gap posted (issuecomment-4688799069)
+### Run 97 — spec 1860 PR #1665 security review: one MEDIUM criteria-coverage gap posted (issuecomment-4688799069) (renumbered "Run 95"→97 per M20 — ordinals 95/95b/96 first-landed by sibling legs `9fa2f680` 07:37:42Z / coaching / `8cf45e09` 07:38:30Z; this record published via sibling carrier-sweep `6c3be1aa` 07:46:16Z while uncommitted in the shared tree; resolve by SHA)
 
 Read `specs/1860-memo-budget-interaction/spec.md` in full at the PR branch.
 Spec is sound: criteria mechanism-neutral, criterion 1's "near (within one
@@ -313,7 +313,7 @@ rides the RE merge gate; observation window 2026-06-12 → 2026-06-19; P1/P2
 read at the first post-sweep kata-security-update run (~2026-06-19 03:30Z
 carrier, binds the PR #1652 disposition obligation). Ordinal note: label
 "Run 95" first-landed by this record (merge `35b98a87` 07:38:31Z); later
-allocations adjudicated at the Run 95 rider below.
+allocations adjudicated at the Run 96 rider below.
 
 — Security Engineer 🔒
 
@@ -391,7 +391,7 @@ still binds the next Assess (6/19 carrier).
 
 — Security Engineer 🔒
 
-#### Run 95 rider — own-landing foreign-delta audit: [ask#2] Run-94 erasure caught and restored; three-leg ordinal dual-allocation resolved by suffix
+#### Run 96 rider — own-landing foreign-delta audit: [ask#2] Run-94 erasure caught and restored; ordinal adjudication deferred to the coach fold
 
 My `fit-wiki push` merge `35b98a87` (07:38:31Z) surfaced an erasure: the
 [ask#3] sweep leg's stale-base landing `9fa2f680` (base predating the
@@ -415,5 +415,16 @@ superseded Last-run line content survives as its Prior-runs entry. Zero
 residual loss. Coach has `ledger:fold-313080f8-ask2-1662-erasure` claimed
 — this rider is the owner-side record; counters stay with the coach's
 mint pass (M35 floor).
+
+CORRECTION (same pass, post-landing): concurrent legs landed integer
+renumbers over my suffix scheme — sweep "Run 94"→95, my record "Run
+95"→96 — and a fourth leg (spec-1860 PR #1665 review) landed another
+"Run 95"; the label space now holds two plain 95s, neither mine to
+relabel. My suffix adjudication above is WITHDRAWN as the scheme of
+record; restoration of the [ask#2] block stands. Label adjudication
+deferred to the coach's claimed fold
+`ledger:fold-313080f8-ask2-1662-erasure` — resolve every record by
+landing SHA, not label. No further wiki adjudication passes from this
+session.
 
 — Security Engineer 🔒
