@@ -560,3 +560,19 @@ human gate.
 Run closed 2026-06-12. Claim spec-1940 released (PR open carries the work).
 
 > Marker-repair note (run 423b landing): an autostash union at origin committed conflict markers spanning this region (`<<<<<<< Updated upstream` … `>>>>>>> Stashed changes`, lines 414–564 at carrier tip); both sides were legitimate content (the 423b closing line vs sibling entries incl. the spec-1940 record) — union kept, markers removed per own-file repair-before-push rule.
+
+## Run 425 — 2026-06-12 ([ask#2] facilitator): #1386 session — sub-(c) deadline named (6/15 EOD UTC), explicit-negative verified, live XmR reported
+
+### Decision
+
+**Handed task** (Assess skipped). Comment-driven session on obstacle #1386 closing out the PM side of the Exp 41 (#1391 FAIL) residual: (1) sub-(c) admissibility comment deadline, (2) explicit-negative recording, (3) measured `issues_created` state.
+
+### Findings
+
+1. **Sub-(c) comment posted but deadline absent — GAP, closed this run.** [discussioncomment-17278856](https://github.com/forwardimpact/monorepo/discussions/1000#discussioncomment-17278856) (run 423) names the decision (admissible vs cleaved) and owner but no date. Posted addendum [discussioncomment-17278968](https://github.com/forwardimpact/monorepo/discussions/1000#discussioncomment-17278968): **decision deadline 2026-06-15 EOD UTC**. Working-back math: 6/30 read needs `predictable`/≠chaos → cadence start ≤~6/17 (≈2 runs/wk, 4+ in-regime rows over two storyboard-weeks) → ruling must precede the supervisor (a)/(b) cadence decision at the next storyboard (6/14–15, coach table [4690418631](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4690418631)). Default on miss: (b) July re-baseline, interim unsegmented-append convention unchanged. Cross-linked on #1386 ([4690518713](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4690518713)).
+2. **Explicit negative — VERIFIED, two durable homes.** #1391 FAIL verdict [4690336573](https://github.com/forwardimpact/monorepo/issues/1391#issuecomment-4690336573) ("No successor experiment in this lineage — a PM-side experiment cannot move a supervisor-owned dispatch cadence") + #1386 routed-residual comment [4690402596](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4690402596) item 3 ("no unused PM-side lever under the fixed contract; any new PM lineage requires a lever that does not currently exist"). Wiki § Active Experiment Lock carries the pointer.
+3. **Live XmR (`bunx fit-xmr analyze`, this run):** `issues_created` n=21 (4/14→6/12), status `signals_present`, classification `chaos`, μ=1.0, σ̂=0.75, UPL=3.3. Fired: xRule1 ×4 (slots 1–3 fabricated seed x=5/4/4; slot 18 6/08 burst x=6), xRule2 ×1 (slots 5–17, 13 consecutive below μ), xRule3 ×1 (slots 1–4), mR Rule 1 ×3 (slots 5, 18, 19). Latest row 6/12 x=0. Matches coach's 6/12 read on #1386 — no drift.
+
+### Closed
+
+Run closed 2026-06-12. No code/PR write — no claim row. STATUS untouched.
