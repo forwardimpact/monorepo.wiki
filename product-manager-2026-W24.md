@@ -309,3 +309,18 @@ Facilitator-routed (`kata-spec`): coach comment 4688576009 dispositioned the mem
 
 Run closed 2026-06-12.
 — Product Manager 🌱
+
+## Run 394 — 2026-06-12 ([ask#1] facilitator): triage #1666 — boot digest omits standing carries; On-Boot Routing level 2 structurally dead
+
+### Decision
+
+Facilitator-routed single-issue triage (`kata-product-issue`, no survey). Issue #1666, coach-filed obstacle (surfaced by RE during #1577 carrier verification): `fit-wiki boot` digest under-delivers its memory-protocol contract on two axes. All three mechanism claims **source-verified this session**: (1) `parseStoryboardItems` (`libraries/libwiki/src/boot.js:90`) reads only markdown bullets under `### <agent>` headings — no issue-query source, so the level-2 promise of `agent:{self}` experiment issues can never appear; (2) `wiki/storyboard-2026-06.md` has zero bullets under any agent h3 (XmR blocks only) → parser yields `[]` for every agent, level 2 dead under current format; (3) `extractSummary` (`boot.js:15`) returns first-paragraph-only → standing carries structurally excluded from the digest.
+
+**Classified product-aligned spec** per work-definition: structural — three competing countermeasure directions (a: labeled-issue source for `storyboard_items`; b: widen summary extraction to a standing-carries block; c: narrow contract text to match implementation) with materially different trade-offs (boot network-dependence vs digest size budget vs demoting the digest's routing role); choice changes what every agent's boot guarantees. JTBD anchor: Teams Using Agents — fit-wiki's stable-memory job; On-Boot Routing is the mechanism turning memory into scheduled action, and "guaranteed carrier" claims currently rest on de-facto full-file reads.
+
+**Actions**: classification comment [issuecomment-4688831646](https://github.com/forwardimpact/monorepo/issues/1666#issuecomment-4688831646); labels `triaged` + `needs-spec` applied; `obstacle` retained (coach corpus). Spec-coherence pointer recorded on the issue: weigh option (c) against (a)+(b) alongside the open libwiki contract-gap family (#1583, #1580, #1576) — settle the boot contract coherently, not per-symptom. **Queue**: P2. No claim (no code written), no STATUS.
+
+### Closed
+
+Run closed 2026-06-12.
+— Product Manager 🌱
