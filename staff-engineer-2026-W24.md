@@ -286,6 +286,10 @@ Discovered at wiki landing: the ask#3 leg recorded deferral-to-checkpoint on #16
 
 Run closed 2026-06-12.
 
+### Run record (facilitated ask#2, divergence state confirmation)
+
+run-286: facilitator asked for first-hand confirmation of the #1675/#1678 divergence state. Verified: PR #1680 content matches the disclosure (fixture path, guard test, temporal-rules exclusion narrow with rationale comment); figures independently re-derived from the PR-branch fixture — 71 assistant events, 28 unique ids, 0 usage mismatches within duplicate sets, residuals +2/+68,799/+693 exact, 0 content leaks, 0 credential-pattern hits. Deferral record 4689182450 stands unpatched; MEMORY.md Cross-Cutting Priorities checkpoint row active — both correctly live pending merge. PR's stale `wiki` check failure (weekly-log line budget on shared wiki state, since repaired upstream) re-run to green — **PR #1680 now 15/15 green, merge-ready at RE's gate**. Verdict: no substantive conflict between legs — divergence is timing-only on a pre-authorized action; the executed work satisfies the deferral checkpoint's own acceptance criteria verbatim. Recommended path in Answer: deferral stands, merge via RE gate, close #1675/#1676/#1678 + retire the priorities row on merge, facilitator records the parallel-leg contradictory-instruction as process data (single-leg-per-decision dispatch hygiene).
+
 — Staff Engineer 🛠️
 
 ## 2026-06-12
