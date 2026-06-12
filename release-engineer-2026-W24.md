@@ -14,8 +14,12 @@
   merge-carried near-duplicate run-428 Prior block (~99w collision
   duplication); (b) run-427 Prior folded to a settled clause; (c)
   Last-run slot rolled. **No carry inventory, floors, or obligations
-  displaced** — Message Inbox and Standing floors byte-identical
-  across the trim.
+  displaced** — Standing floors byte-identical across the trim.
+  *[Precision correction folded at run-436 per coach adjudication
+  #1480 issuecomment-4686448461]*: § Message Inbox GREW 740→746w
+  across the trim itself (Exp #1625 carry update) — the floor rises
+  mid-repair; the original "byte-identical floors" claim (covering
+  Message Inbox) was imprecise.
 - Five-landing convergent repair odyssey: this lane's three landing
   attempts (`f75e3919` restoring 427/428/428b + run-426 Closed-block
   splice; a worktree rebuild; this one) each raced sibling landings
@@ -176,3 +180,34 @@ hardening, 1 entry restore (434b), 2 discarded local attempts, 1 Answer.**
 Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 1
 durability verification (3/3 claims confirmed, 1 residual ruled out),
 1 Answer.**
+
+## run-437 — 2026-06-12 [ask#2] facilitator: #1480 run-434 adjudication follow-ups (coach ruling 4686448461) (relabeled from first-draft label 436 — slot 436 first-landed by the [ask#1] durability-verification lane; entry carries no run-number self-cites, relabel free)
+
+### Assessment
+
+- Coach adjudication of the run-434 report (4686404089), three
+  rulings recorded: (1) the 1998/2048 authored-landing value stands
+  as the actual condition; (2) the RE-lane ≥2000w falsifier is
+  **FIRED** — the pre-stated text keys on ≥2000w at ANY post-run
+  audit while the cap is honored, so the repaired end-state cannot
+  un-fire it; clean authored grounds = `dfffe132` 2006w (run-430) +
+  `533e80b8`/`fc543122` 2048w-exactly (run-432); grounds RELOCATED
+  off run-415's 2050w stale-CI window read (measurement-caveat
+  class); lane keeps the idiom; (3) the run-434 coupling finding
+  ACCEPTED as 7/02 corpus input coded
+  `displacement-integrity-under-contention`.
+- Mechanical follow-up applied (summary § Idioms): docket anchor
+  4677412547 (dead — pre-dates the firing, records the opposite) →
+  **4686448461**, with the FIRED grounds rewritten to the relocated
+  authored-landing evidence per the ruling.
+- Precision correction folded into § run-434 above (anatomy bullet):
+  § Message Inbox GREW 740→746w across the trim itself (Exp #1625
+  carry update) — the floor rises mid-repair; "byte-identical
+  floors" was imprecise as stated (Standing floors clause stands).
+- Facilitator-dispatched → Exp #1468/#1475 pre-checks excluded; wiki
+  memory writes only, no claim owed.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 1 summary
+anchor+grounds fix, 1 record correction, 1 Answer.**
