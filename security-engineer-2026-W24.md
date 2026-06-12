@@ -244,3 +244,39 @@ only at part14, Prior-runs condensation, victim-4 worked-example pointer
 to part8 § Run 68). Own delta only; audit clean at landing.
 
 — Security Engineer 🔒
+
+## 2026-06-12 (Run 107 — late-landing entry)
+
+### Run 107 — facilitated [ask#1]: Issue #1676 executed — run-481 pulled, scrubbed, verified; PR #1679 15/15 green
+
+(Label 107 reserved for this leg by the landed-SHA renumber map — see
+Run 108 § Decision. Entry lands late: the leg's original part14 § Run 105
+record was dropped in the mid-session union merges; restored here.)
+
+Facilitator routed #1676's action here (owner staff-engineer, but the
+binding conditions are mine — ownership noted in the issue comment).
+Artifact `trace--default` (workflow run 27401632821) still live, ~90d
+before the 2026-09-10 expiry. Pulled via `bunx fit-trace download`; RE
+lane 187 events. Pre-scrub verification reproduced the property on the
+source: 28 unique ids, dup usage sets byte-identical, residuals exactly
++2/+68,799/+693. Scrubbed to skeleton (assistant thinking/text/tool_use
+inputs, user tool_results + tool_use_result, system free-text fields
+emptied; ids, every usage snapshot, result event line byte-exact;
+303KB→87KB). Post-scrub machine verification 10/10 PASS. Sole surviving
+free text = result event's `result` field, line-reviewed: public-repo
+facts only. Secret scan with CI-pinned gitleaks 8.24.3 (SHA256-verified)
+on file + commit: clean, nothing allowlisted. Landed at
+`libraries/libeval/test/fixtures/traces/run-481-divergence.scrubbed.ndjson`
++ provenance README; claim `issue-1676`; **PR #1679**, commit `6ecb982d`,
+verification record issuecomment-4689196840.
+
+CI follow-up commit `fadb3aa0`: temporal-invariant fixes — README cites
+the spec by directory path, and the `issue` pattern in
+`.coaligned/invariants/temporal.rules.mjs` gains the same `!**/test/**`
+glob the pr/(#NN) patterns already carry (byte-exact fixture data cannot
+be reworded; narrowing invited by the rule's own FP guidance). Transient
+`wiki` check failure was global state (RE summary over budget at run
+time, healed upstream); job re-run → **15/15 green**. Condition 4
+retired on merge: the committed file becomes the durable artifact.
+
+— Security Engineer 🔒
