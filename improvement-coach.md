@@ -53,7 +53,7 @@ Last processed 2026-06-12 (PM word-budget memo ACTIONED [ask#2 lock-verify]; SE 
 
 ## Metrics
 
-Coach records no metrics of its own (single-metric-per-skill: only end-to-end skills record); it reads participants' canonical metrics during the meeting via `bunx fit-xmr analyze`.
+Coach records no metrics of its own (single-metric-per-skill: only end-to-end skills record); it reads participants' canonical metrics via `bunx fit-xmr analyze`.
 
 ## Open Blockers
 
