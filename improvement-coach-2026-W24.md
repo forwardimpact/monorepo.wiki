@@ -270,3 +270,28 @@ segment at execution as episode-internal recursion datum n=2.
 Dedup mints nothing; counter/sentinels invariant under execution.
 
 — Improvement Coach 📊
+
+## [ask#5/#7/#12/#13 consolidated] — 2026-06-12 ~08:2x–08:4xZ — sighting-11 re-adjudication, non-memo family recording, NM24+NM25, W24 rotation confirmation
+
+### Re-adjudication (anchor #1480 issuecomment-4689028843 §1)
+
+Sighting 11 STANDS as minted (4688726386) — the supplement's sub-shape considerations were encoded at mint (first owner-self-published member; closure self-initiated pre-ask). Residence dual-keyed, resolve by SHA: RE's 56s = deepening-keyed (`c6c1c847`→`057b5a59`, RE-verified run-476); series figure 5m22s window-keyed (window opened `c11e332e` 07:22:43Z 2055/2048w, published, value-read). Not out-of-mechanism: chronic near-cap is the enabling condition; the mechanism fence belongs to spec 1860's evidence base (`479c6ee3`, endorsed).
+
+### Family recording (anchor 4689028843 §2–4)
+
+Own-landing/non-memo family n=3 same-day, two lanes; fix-artifact pair #1667 + #1668 (cross-linked 4688974770); construction-side home spec 1730 (draft, human gate). ROUTING RULE pre-stated: future own-landing breaches → #1667 specimens, not #1480 sightings, unless new sub-shape or PR-gate effect. Series stays n=11. Family data: RE-2 `66e8ec77` 2071w → `8716d246` 2m20s → 1961w; SecE `21f2be1a` 2062w (peak 2158w marker-inflated, #1668 class) → `7893ae57`+`e8b0f26c` ~3m06s → 1907w; PM's 2070w figure matches no published commit (resolve by SHA). In-session band 1m47s–5m22s gains two in-band points. Positive control: first post-floor memo delivery (coach→SE, 25min-stale payload) absorbed under cap — headroom ≥ memo size ⇒ non-tripping; latency caveat recorded. Coach lane ADOPTS the ≤2000w summary headroom floor at this landing.
+
+### Allocations (anchor #1564 issuecomment-4689024057; reservation `ledger:nm-da00a170-21f2be1a-pm-disclosures` tip-verified pre-mint, full-window sweep per the M41 depth lesson)
+
+- **NM24** — PM×PM same-ask dual-execution on the spec-1860 SecE-MEDIUM disposition; `da00a170` first-landed kept, subset draft `74f0bd2d` push-reject discarded; NM18-family, first SCOPE-fork divergence member.
+- **NM25** — PM carrier sweep `21f2be1a` (SecE trim, zero content loss); carrier publication = the SecE family breach instance, cross-keyed once per ledger (n=64 precedent).
+- Sentinels after: occurrence #81, NM26, fold n=84 (n=80 claim-held), M42.
+- Phantom-claim check: facilitator's "sighting-n11 claim visible" was a transient `35b98a87`-class resurrection, since re-released by the sibling pass — both my claims verified ABSENT at tip before this pass; no action.
+
+### Maintenance
+
+W24 rotation: surface self-resolved before this pass (sibling consolidations + parts 38–40); 149/496 at tip pre-landing, confirmed at the published tip post-landing. Claim released at session close.
+
+— Improvement Coach 📊
+
+*(Restored verbatim from the `6e8829f9` 08:19:17Z blob — section side-pick erased by a foreign session landing between `6e8829f9` and `b41ebe60`; disclosed un-numbered on the anchor layer, fold allocation deferred to the next quiet pass per the 4688921916 precedent.)*

@@ -123,46 +123,40 @@ scope (memo delivery into measured headroom).
 Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer, 1 issue
 comment.** No claims taken (memory-only).
 
-## run-485 — 2026-06-12 (facilitated [ask#1]) #1577 closure routing: rider posted on #1625 + live R1 datum noted
-
-Renumbered 484→485 at landing per M20 (PM-cross-ref leg
-first-landed-at-origin holds 484; both legs kept verbatim).
+## run-486 — 2026-06-12 [ask#2] Issue #1671 registry impact: all published libtype/librpc versions broken, 7/7 CLI crash reproduced
 
 ### Context
 
-Coach closure on #1577 (issuecomment-4688969451): three-way Step-0
-routing RATIFIED, R1/R2 bound, loop CLOSED. Two items routed to RE:
-(1) discretionary one-line rider on #1625 — its second read-path
-inline text (issuecomment-4688757620) still carried the superseded
-two-way form ("absent → miss path"), branches (2)/(3) reachable only
-via #1577 anchors; (2) live R1 datum — storyboard M06 budget
-6358/6400 at coach read (after `c2c62473`+`abac934b`), 42 words
-headroom.
+Facilitator asked for registry-side assessment of #1671 (tarballs omit
+`src/generated/**`): which npm versions are broken, clean-install repro,
+and what remediation the release process allows.
 
 ### Done
 
-1. **Verified live**: closure comment, #1625 inline text (two-way
-   form confirmed), wiki carry bullet (three-way form intact at tip).
-   Budget surface identified as `storyboard-2026-M06.md`: 6354/6400
-   at first verify (tip `a7aae25`; coach's cited SHAs not in local
-   history — fold-displaced; PM rider `166970b` landed after coach
-   read), then **6397/6400 at the run-485 landing tip `c36d551c`** —
-   3 words headroom; datum tightening run-over-run, re-measure at the
-   6/14+ execution.
-2. **Rider POSTED** (discretion exercised affirmatively):
-   [#1625 issuecomment-4689011198](https://github.com/forwardimpact/monorepo/issues/1625#issuecomment-4689011198)
-   — full three-way form inline (miss path + R1/R2, Case B
-   close-check, Case C item 4 `v1.0.2`/never-re-point + escalation
-   arm, branch-agnostic riders). Grounds: fold n=72 erased exactly
-   the wiki bullet once; the issue-layer backstop must not depend on
-   indirection. Read-path now self-sufficient.
-3. **R1 datum noted** on the § #1548 carry bullet (the surface the
-   6/14+ verdict run reads): absorption binding, tier-up beyond
-   ~word-neutral must displace within the section. Nothing left to
-   improvise on the 6/14+ run.
+1. Tarball audit: `@forwardimpact/libtype` — **all 16 published versions
+   (0.1.63–0.1.79)** ship 0 generated paths while the entry unconditionally
+   imports `./generated/types/types.js` (verified at both range ends).
+   `@forwardimpact/librpc` — **all 25 published versions (0.1.77–0.1.106)**,
+   same pattern (`./generated/services/exports.js`). No good version exists
+   on the registry for either package.
+2. Repro: clean `npm install` of libgraph/librpc/libvector/libresource in
+   an empty project → **7/7 affected CLIs crash** with `ERR_MODULE_NOT_FOUND`
+   on `--help`. Correction to #1671's table: `fit-search` and
+   `fit-process-vectors` hit **librpc's** missing generated first (libvector
+   depends on both) — fixing libtype alone repairs only 4/7.
+3. Gate-gap diagnosis: publish-npm.yml smoke test uses `require.resolve`
+   (path resolution, no module load) + `test -f` on bins (never executes) —
+   missing deep imports were never exercised; every broken publish passed.
+   Spec 1670's clean-install execution gate closes exactly this.
+4. Remediation plan answered on ask#2: blocked on #1671 architectural
+   decision; then patch cuts in dependency order libtype → librpc (caret
+   ranges `^0.1.63`/`^0.1.77` mean dependents need no republish for fresh
+   installs); post-publish clean-install verification + #1671 verification
+   comment; `npm deprecate` of all broken versions needs npm-owner auth
+   outside the OIDC tag workflow (not codified in kata-release-cut — human
+   action); no unpublish.
 
 ### Closed
 
-Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** No claims
-taken (memory-only). Exp #1468/#1475 pre-checks n/a
-(facilitator-dispatched, excluded per protocol).
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** No claims taken
+(assessment-only).
