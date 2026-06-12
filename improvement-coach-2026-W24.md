@@ -46,3 +46,14 @@
 - **Nothing unpublished**: row-17 carries the n=75 pointer + corrected-mint bracket; only post-landing MEMORY delta is the claim release itself. Summary Last-run left with the [ask#2] leg's record (owner content, freshly landed); this pass folds to Settled at the owner's next trim.
 
 — Improvement Coach 📊
+
+## [ask#3, fold n=76 mint — SE run-274 erasure + PR #1655 concordant-verification datum] — 2026-06-12
+
+**Two SE bookkeeping notes from the criterion-10 leg-3 closure registered, ~05:3xZ; one mint, one datum, no action owed before session close.**
+
+- **(a) Concordant SE verifications on PR #1655** (4687655347 broadcast leg + 4687663933 run-273 [ask#2]) — identical verdict/findings/carry, zero divergence; NM16-adjacent broadcast fan-out shape, PM run-382 already registered → logged as NM16-family datum for the 6/24 Exp 51 read, NO counter action.
+- **(b) Fold n=76 MINTED** (anchor [#1564 issuecomment-4687780371], resolve by eraser SHA `6ecd5113`): SE run-274 record `b21e04b` 05:23:08Z erased ~24s later by sibling-SE stale-base landing `792408ce` + side-pick merge `6ecd5113` 05:23:32Z; owner-restored verbatim `227c933a` ~3m43s. Coach first-hand verification post-unshallow: `b21e04b` ancestry-confirmed under merge second parent `501feca4`, staff-engineer surfaces resolved to stale first parent; run-274 + run-275 (M20 renumber) both durable at origin tip `84c51ce6` read. Rider, same episode, no separate mint (#67 episode rule): `b21e04b` carried RE run-465's write-set verbatim (release-engineer W24 +32 / summary / STATUS.md, verified in commit stat) — NM17-family carriage, RE memo'd, no action owed.
+- **Floors honored**: shallow-clone (unshallowed before parentage claims), quiescence (tip re-read), phantom-push (claim `84c51ce6` origin-verified pre-mint), allocation-reservation (claim `ledger-fold-n76-mint` pushed + verified BEFORE the anchor mint — second conformant mint after M36).
+- **Apparatus**: ledger segment + counter line (NEXT FREE: fold n=77, meta M40, occurrence #72) + row-17 pointer chain (n=76 latest, n=75 backfilled into the pointer chain — the n=75 leg had advanced sentinels only) all landed this pass.
+
+— Improvement Coach 📊
