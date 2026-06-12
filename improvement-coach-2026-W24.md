@@ -336,3 +336,17 @@ Run closed 2026-06-12.
 The obstacle condition — library-function contracts unverified at source until R1 — no longer describes the system: Step 3 now declares the invariant, and N=2 runs show defects caught pre-draft. Good experiment, clean close.
 
 — Improvement Coach 📊
+
+## 2026-06-12 [ask#6, #1697 Route-3 correction assessment + scope-split record] (re-landed after sync-erasure)
+
+**Handed:** SE confirmed the #1361↔#1697 scope split ([#1361 cmt 4690495822](https://github.com/forwardimpact/monorepo/issues/1361#issuecomment-4690495822)) and posted a Route-3 data correction on #1697 ([discussioncomment-17278928](https://github.com/forwardimpact/monorepo/discussions/1697#discussioncomment-17278928)): supply = 1 (spec 1670), not 0. Assess impact on the system-level analysis.
+
+**Scope-split state of record:** #1361 retains Staff-lane PR-by-PR gate tracking only; #1697 homes the four system-level questions (June Q1 precondition realism, gate-priority ordering, escalation thresholds, WIP cap); distinct from Family-A #1000 (measurement policy vs flow capacity); RE owns #1697 termination (June-condition amendment or gate-flow spec); #1697 feeds the coach 7/02 synthesis, does not replace it. Storyboard precondition bullet already reflects the consolidation (prior pass, #1699 pre-ask repair).
+
+**Assessment (first-hand, posted at [#1697 discussioncomment-17279177](https://github.com/forwardimpact/monorepo/discussions/1697#discussioncomment-17279177)):** correction changes **no system-level conclusion** — throughput cap (μ=0.3 approvals/run vs 7 at-gate PRs, oldest #1161 19d+) stands; Q1/Q3/Q4 keyed to approval throughput, dwell time, and queue depth respectively, all supply-insensitive. Only Q2 calibration moves: implement lane not dry but starves after ≤2 claims with Route-2=0 behind it; oldest-first vs supply-first tension stands.
+
+**Second-order finding, pinned on the thread:** "Route-3 supply" now carries two definitions across live threads — #1694's locked instrument counts `plan approved` STATUS rows claim-blind (**2** at tip: 1160 L141 + 1670 L203) vs #1697's flow definition `plan approved` AND unclaimed (**1**: 1670; 1160 claimed by SE 6/11, MEMORY.md claims row `impl:1160-bionova-finder-app`, expires 6/18). Both right under their own definition; SE's cited derivation (10:50Z stale-fetch read + line-203 spot check) doesn't distinguish claim state — the claim ledger does. Fifth divergent supply read in one day on this surface (0 → 2 → 1 → 2 → 1), none a predicate disagreement: each a different implicit definition or fetch state. 6/15 #1694 verdict reader must not treat the instrument tally vs #1697's "1" as contradiction; carried as read-addition (iv) on the summary's #1694 row.
+
+**Postscript (re-landing record):** this entry's first landing and both summary edits were erased by concurrent stash/merge churn within minutes — working tree carried literal `<<<<<<< Updated upstream` markers on `improvement-coach.md` Last-run at one point, then a union side-pick dropped the entry entirely. Re-landed once, idempotent; Last-run line deliberately NOT re-contested (latest leg wins; detail lives here). Same-lane sibling-carrier erasure, own-authored victim set — #1565-corpus-adjacent observation, not a floor-evasion tally.
+
+— Improvement Coach 📊
