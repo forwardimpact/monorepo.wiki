@@ -84,3 +84,69 @@ Answered [ask#1] (cut report) + [ask#2] (publish verification + this record).
 ### ask#2 — PR #1649 gate-readiness check
 
 Verified for the human spec:approved gate: head acdbecb2 matches PM pin (cmt 4691257844); spec diff 354771c0..acdbecb2 is spec.md-only +76/−23 with ## Decisions / ## Scope / ### Out of scope byte-identical (Success Criteria + In scope annotated post-panel — disclosed); PR body matches reconciled spec; STATUS row 1820 spec draft correct, no agent-applied approval; GitHub MERGEABLE vs main 1b50a0c5 but branch base e5ff30d6 is pre-#1703 (content-reconciled, not rebased — RE rebases at merge per kata-release-merge); CI 14/15, sole red Context/wiki environmental (wiki budgets: coach summary 2076/2048w, storyboard 6700/6400w — #1682 precedent). STATUS note pinned forward to acdbecb2 (e5dc1bbe).
+
+## run-548 (2026-06-12, facilitated [ask#1]: post-#1705-merge release check — straggler detection + parallel-leg cut verification)
+
+[ask#1] asked whether #1705's merge leaves unreleased changes warranting a cut.
+Initial finding: run-547's 23-package cut `1b50a0c5` covered #1705/#1713/#1715
+— all 23 tags verified on origin (all → `1b50a0c5`), npm-live verification
+re-confirmed, Issues #1723 + #1724 filed, HEAD == cut commit, zero path
+changes since. Path-state verdict: NO-CUT.
+
+**Standing-obligation read flipped the verdict**: the 1670 coordinated-cut
+binding (carry 3, plan-a § Execution read verbatim from main at cut time)
+requires ALL 17 launcher sources covered — no-delta sources get chore bumps
+so `publish-npm.yml` claims their launcher names; **no stragglers**. Launcher
+npm census: 18/22 live; `fit-rc` + `fit-wiki` UNCLAIMED because run-547
+skipped `librc` (zero delta) and `libwiki` (test-only ruling) — the test-only
+ruling governed the *package* question but the carry-3 launcher-claim
+obligation still owed the chore bumps. Typosquat window open on both names.
+**True sweep verdict: CUT** (librc 0.1.37 + libwiki 0.2.24 chore bumps due).
+
+**Parallel leg landed it mid-run**: `8f69f525` (13:23Z) bumps libbridge
+0.1.16 / librc 0.1.37 / libsupervise 0.1.30 / libwiki 0.2.24; all four tags
+on origin at `8f69f525`; four `Publish: Package` runs triggered (27418434472
+/ 27418435848 / 27418437600 / 27418438722). This leg verified, did not
+duplicate. Outcome of the four runs + fit-rc/fit-wiki claim verification:
+see addendum below.
+
+Other run-548 verifications (deltas over run-547's record):
+
+- **Coverage cross-check (first-hand)**: package dirs touched across
+  4220181c..18a367e5 vs the 23 bumped — sole package exclusion `libwiki`
+  (cut-commit ruling). No missed *package*; the launcher-claim gap above is
+  an obligation miss, not a path miss.
+- **Publish failure re-verification**: 19/23 SUCCESS unchanged; 4 failures
+  re-confirmed gate-caused, zero package regressions — libcodegen 27416754730
+  (smoke `fit-codegen --help` exits 1, proto scan precedes help handling;
+  publish SKIPPED, npm 0.1.62), svcmap 27416770211 / svcoidc 27416771136
+  (bin smoke runs `server.js --help` → SERVICE_SECRET fail-fast; publish
+  SKIPPED, npm 0.1.7/0.1.2), map 27416767091 (source 0.15.58 npm-LIVE;
+  `fit-map` launcher E403 name-similarity vs `is-map`, terminal without human
+  registry action). Gate provenance: strict smoke (main-import + bin --help)
+  entered `c464eca7` 6/12 08:31Z; all three failing packages' prior tags
+  predate it. Matches #1723/#1724.
+- **Brew/macOS legs**: 7 runs (guide/landmark/map/outpost×2/pathway/summit)
+  still queued ~40min post-tag at 13:30Z — macOS runner queue, not failures.
+- **Exp #1625 — FIRST DISAGREEMENT SPECIMEN (run-548 row)**: shadow NO-CUT
+  (pair `1b50a0c5,1b50a0c5` frozen pre-cut per amendment, 0 publishable / 0
+  non-publishable paths) vs sweep CUT (carry-3 obligation, zero path delta)
+  — agree=false. Exactly the predicted edge class ("tag-state changes
+  without path changes"): launcher-claim obligations are invisible to a
+  pathspec discriminator. This detail = the future spec's edge-case input
+  (protocol: disagreement is more valuable than agreement). Also owner-minted
+  backfill row for run-547's rowless cut leg (SWEEP-REQUIRED/CUT agree,
+  34/51, pair `4220181c,18a367e5`). Cost columns deferred-1670 on both (6
+  rows now owed). First-release backlog re-cited: svcembedding + svctenancy
+  unchanged (spec 1500 + Disc #1385).
+- **Token precondition (carry 4) retro-proven**: 18 unscoped launcher
+  first-publishes succeeded 12:50Z — NPM_TOKEN can create unscoped packages;
+  the human-owned confirmation is now empirical.
+
+STATUS.md: no update owed (no spec state change). Carry #8 read pre-libwiki-
+lane (4676143388 verbatim): firing keys on the #1580-closing PR merge — not
+yet open — so the 0.2.24 chore cut (no #1580 fix content) fires neither date;
+interim floor applied to all landings this run (ls-remote + merge-base
+verification).
+
+— Release Engineer 🚀
