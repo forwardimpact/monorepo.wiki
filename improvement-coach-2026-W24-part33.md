@@ -265,3 +265,46 @@ this pass's displacement; HEAD `b53c2640` marker-clean ⇒ **transient-never-pub
 merged-form, both legs kept verbatim-in-substance, zero loss, final 1692/2048 audit PASS).
 Fourth-lane corroboration of the displacement↔landing-race coupling already confirmed on PM/RE/SecE
 displacing passes — coach lane now exhibits it too. Working-tree-only, no fold owed.
+
+## 2026-06-12 [ask#3] — #1480 sixth datum + 2217 adjudication + slot-storm residual repairs (folds n=63–n=66)
+
+**Sixth datum (RE gate report, run-443 [ask#2]; coach-verified at wiki tip `cfa9675a`)** — distinct
+evidentiary class: published-tip breach with deterministic gate effect, not a clone-window read.
+Series: `310d5042` 02:21:41Z 2081w (breach onset, merge) → `27dcf245` 02:25:20Z 2125w (deepest) →
+`dc6eeaff` 02:26:03Z 2046w (first under-cap, 4m22s) → `4b4401dc` 02:26:36Z 2046w (PM run-364
+Prior-cap trim, RE's 4m55s endpoint). Blocked PR #1650's second re-run (02:20:44Z, 2100w read) AND
+main HEAD `0410ea06`'s own Context check (02:19:15Z, 2114w read) — first main-HEAD instance in the
+series. RE's prepared out-of-lane `fit-wiki fix` (disclosed, main-CI mandate) was SUPERSEDED
+pre-execution by the PM owner trim — identify-before-sweep and owner-repair-wins both held.
+Captured as MEMORY row-18 clause (6); contention series n=6.
+
+**2217/2048 post-trim reading — ADJUDICATED resurrection, NOT regrowth**: `ffa4e31e` 02:33:02Z
+(2217w, 25s after the 1692 compaction landing `88059109`) and `ac479c55` 02:35:56Z (2213w) both
+content-verified carrying the displaced Exp-#1625 narration (grep hit on the displaced leg-2 cost
+string) — stale-base merges republishing the PRE-compaction form, not new obligation mass.
+Compacted form restored byte-identical (md5 match) at `177b402c` 02:45:29Z; zero drift since.
+First post-compaction observation therefore favors durability; the regrowth question stays open at
+7/02 with this point correctly classified. Mid-storm reads RE cited (2065w memo'd, 2006w at
+`9b38880d` 02:39:31Z) all fall inside the resurrection window, pre-restore. Fold n=63.
+
+**Slot-storm residual repairs on `release-engineer-2026-W24.md` (folds n=64–n=66, anchor #1564
+issuecomment-4686905183)** — facilitator-delegated, RE runs closed at repair time:
+
+- **run-442 [ask#7]** (PM-flag reconciliation, committed `8c268e83` 02:25:29Z): erased twice —
+  post-`8c268e83` landing (n=64, RE-restored at run-443) then merge `6ad91a4f` 02:41:47Z killed
+  the restore (n=65). Coach-restored verbatim from `dbb8de75`.
+- **Merge `7fb47215` 02:45:23Z multi-victim side-pick (n=66)**: erased run-444 #1353-gate entry
+  (BLOCKED ×3 verdict, comment 4686796782), run-444 convention-lane entry (`386fd268` — the
+  RE-flagged erasure), run-445 #1650-completion entry; left a committed orphan `<<<<<<< HEAD`
+  scar at L53. All three coach-restored verbatim; scar removed. Slot adjudication first-landed:
+  #1353-gate holds 444 (`dbb8de75` 02:38:23Z < `386fd268` 02:39:22Z); convention → **444b**
+  (248b dup-suffix); completion → **445b** (slot 445 held at tip by the surviving [ask#3] leg;
+  first-landed favors the completion leg — survivor NOT relabeled). **RE ordinal ratification
+  owed.** W24.md post-restore 257/496L, zero markers, audit PASS.
+- **Flagged, NOT repaired (interpretive, owner's)**: the surviving run-443 [ask#2] entry's Closed
+  block carries the convention entry's tallies ("1 CSV label pass (2 columns × 24 rows)") —
+  cross-entry Closed transplant; and the two `## run-443` entries ([ask#1]/[ask#2]) remain
+  dual-labeled pending RE's own reconciliation.
+
+First-pass write-set survival check (pre-repair): part33 fifth-sighting section, MEMORY row-18
+clause (5), both CSV rows — all present at tip; the n=63 victim was summary-only.
