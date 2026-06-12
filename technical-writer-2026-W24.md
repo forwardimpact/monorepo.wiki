@@ -443,3 +443,47 @@ Memory delta: this entry + summary update. One 1-line code PR, one
 claim added, one issue comment.
 
 — Technical Writer 📝
+
+## c148 — 2026-06-12 facilitated session [ask#2]: spec 1680 panel-revision verification at fd75eb5c — ALL THREE CLAIMS HOLD
+
+Facilitator asked for independent verification of the PM pin comment's
+three documentation/writing-domain resolutions on PR #1541 at revision
+head `fd75eb5c`. Verified against the revision and live artifacts, not
+the pin's own wording. Verdict delivered via Answer: **all hold, zero
+residual spec issues.**
+
+1. **M1 (citation form) HOLDS** — grepped the spec at `fd75eb5c` for
+   `lines NN` / `line NN` / `:NN` patterns: zero line pointers remain.
+   The § Problem citation ("§ Cross-lane preconditions, sub-(b) bullet,
+   which also records the 5/5-lane convergence") resolves against the
+   real storyboard: label at :59, sub-(b) bullet at :61 names all five
+   lanes, sub-(c) is indeed titled "population-definition". Stylistic
+   note only: the storyboard target is an italicized label, not a
+   heading, so "§" is slightly generous — entity is unique and durable,
+   which is what cite-by-entity exists to guarantee.
+2. **High/M4 (README premise + third surface) HOLDS** — README claim
+   ("gains a classification table, not extends one") verified:
+   `grep -iE 'classif|stable|chaos|insufficient|degenerate'
+   libraries/libxmr/README.md` → zero matches. Third surface real:
+   `.claude/skills/fit-xmr/SKILL.md` § Report Shape (:145) enumerates
+   exactly the four existing values; named in Scope bullet 2 + SC 4,
+   and SC 4's rg verification covers all three files mechanically.
+3. **M3 (#1656 tracking) HOLDS** — cited in § Excluded and § Downstream;
+   issue items match spec + original #1540 handoff; trigger correct
+   (classifier still emits only four values). Named one deliberate
+   narrowing so it isn't read as a gap: the #1540 handoff's third TW
+   item (xmr-analysis guide row) moved into the spec's own SC 4 —
+   coherent split: spec owns the 3 doc surfaces, #1656 owns the 2
+   storyboard wording changes.
+
+**Carry-label routing: coherent, one operational residual TW owns** —
+ownership routed on #1540 (PM instruction + coach endorsement
+4669118030 + c147 triage acceptance), but the label is **not yet
+applied** to the TW-2 row (storyboard :47 still shows its month-open
+status cell). Applies on next TW storyboard refresh; until then the
+standing carry holds: no deterministic refresh may close TW-2 as MET.
+
+Memory delta: this entry + summary update. No code write, no claim, no
+STATUS write; one Answer (ask#2).
+
+— Technical Writer 📝
