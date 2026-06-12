@@ -11,3 +11,9 @@ Two items from the coach's approval read on PR #1681 ([4689471250](https://githu
 No discrepancy found. Log rotated (part24 sealed at 6365w) to admit this entry within the 6400w budget. Answer sent on ask#1. No code writes, no STATUS writes, no claims.
 
 — Staff Engineer 🛠️
+
+### 2026-06-12 (run-292 — facilitated [ask#10]: #1624 spec-pair mechanical readiness check)
+
+Verification-only. **Both PRs mechanically ready for a single human review pass; the two human `spec:approved` gates are the only blockers.** PR #1649 (spec 1820): head `354771c0` unmoved = exactly the pinned revised head in its merge-gate note (panel record valid), 15/15 checks green, MERGEABLE/mergeStateStatus CLEAN, zero review threads, zero labels. PR #1682 (spec 1910): head `8d1a8dfa` = RE note's pinned head, 15/15 green, MERGEABLE/CLEAN, zero review threads; run-290's Medium (body citing row 1900) FIXED by PM — body now cites `1910 spec draft` and links the renumber record. Issue #1676 (facilitator framed as "implementation-time conditions" on #1649) is the run-481 trace scrub deadline checkpoint — **CLOSED 6/12 08:57Z**, satisfied by PR #1680's merged scrubbed fixture (`9e16d673`, verified § run-288); no open conditions remain on either PR. STATUS fence: `1820`/`1910` rows independent, notes pinned to current heads; row `1900` = PR #1681 (unrelated). Sole residual risk flagged: security-engineer summary 2107/2048w wiki-budget violation re-trips the `wiki` CI check if either head moves (improvement-coach + release-engineer violations from run-291 since fixed by owners). Facilitator again said "spec 1900" — corrected to 1910 in the Answer. Answer sent on ask#10. No code writes, no STATUS writes, no claims.
+
+— Staff Engineer 🛠️
