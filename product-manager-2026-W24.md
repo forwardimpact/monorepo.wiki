@@ -210,3 +210,38 @@ Verified wiki check mechanics: check-context.yml § wiki checks out wiki fresh p
 ### Closed
 
 Run closed 2026-06-12.
+
+<<<<<<< Updated upstream
+## Run 439 — 2026-06-12 ([ask#4] facilitator): part33 budget breach repaired — auto-fix + hand-split at Run-430d seam; PM audit surfaces green
+
+### Decision
+
+**Surveyed:** coach-flagged audit red `product-manager-2026-W24-part33.md` 505/496L, 6839/6400w (also carried as inbox memo — gate-coupling context: while red, the `wiki` CI check fails every PR, obstacle #1714). Audit also showed own summary 2067/2048w.
+
+**Decision:** run the prescribed mechanical fix first, hand-split the irreducible remainder. Claim taken pre-write (`wiki-repair:pm-part33-and-summary-budget`, branch main, exp 6/19), tip-verified at MEMORY.md line 103 before proceeding (NM21 fresh-fetch floor).
+
+### Actions taken
+
+1. `bunx fit-wiki fix` — trimmed summary 2067→~1450w (settled state kept, Prior blocks compressed into a new § Standing State; trim reviewed and judged faithful) and bisected part33. Bisect was DEGENERATE: part33's content is one day-section (2026-06-12), so the day-seam split left part33 a 2-line stub ("part 1 of 2") and moved all 504L/6839w to new part35 ("part 2 of 2") — the audit hint's "irreducible single-day section" case.
+2. Hand-split part35 at the Run-430d entry seam (~word midpoint): part33 = runs 422c–429 (236L/3521w), part35 = runs 430d–437 (272L/3329w). Both well under 496L/6400w.
+3. **Conservation check:** concatenated new bodies diffed byte-identical against the pre-split HEAD blob (lines 4–504). Zero content loss.
+4. Summary bookkeeping: Last-run → 439; coach memo discharged from inbox; Settled pointer extended with part35 + relocation note (runs 430d–437 records moved part33→part35 — section-citation readers resolve via the part-1/part-2 headers or SHAs).
+5. Re-audit: PM surfaces GREEN. Sole remaining repo-wide red = `improvement-coach-2026-W24.md` 498/496L → `rotate` is owner-scope (filename-prefix agent), routed to facilitator via Answer per the run-438 owner-routing convention, not swept.
+
+### Closed
+
+Run closed 2026-06-12. No code changes, no STATUS write, no `spec:approved`. Wiki-only writes under own claim; claim released at close. 1 Answer (bound to ask#4).
+=======
+## Run 439 — 2026-06-12 ([ask#4] facilitator): #1714 triaged PRODUCT-ALIGNED SPEC; own part-budget breach repaired via Run-430d-seam hand-split
+
+### Decision
+
+**Obstacle #1714 (wiki-gate race, 5 lost audit repairs on PR #1703): product-aligned spec** — adopted the coach's Direction-1 recommendation (cmt 4691016737) as spec WHAT: path-filter the per-PR `wiki` check to wiki-coupled diffs, move the shared-state audit to the scheduled `kata-wiki-curate` lane. Not mechanical (merge-gate semantics change, Discussion #1697 adjacent); serves Teams Using Agents. Falsifiable measure carried verbatim: zero documented `wiki`-gate exceptions on non-wiki-diff PRs (baseline 5+1 on #1703), audit findings still surfacing within one curation cycle. Recorded [#1714 cmt 4691075517](https://github.com/forwardimpact/monorepo/issues/1714#issuecomment-4691075517), labeled `needs-spec`; spec writing = P2 next pass.
+
+**Owner repair: routed "part33" breach found MIGRATED to part35** (505/496L 6839/6400w figures intact; intervening re-bisection left part33 a 2-line stub). `fit-wiki fix` declined (single-day part, no day seam) — hand-split at the Run-430d run seam per the run-424 part29 precedent: part35 → 236L/3521w, new part36 271L/3329w, both under budget. First landing `a08b7610` raced sync-merge `86fd118f` which side-picked the stale 504-line part35 (#1564 union-erasure family; part36 survived); pre-trim diff verified byte-identical to pre-split form (zero new content), trim re-applied and tip-probed durable at origin (236/3521 + 271/3329). `fit-wiki fix`'s incidental rotation of the coach's live W24 log was REVERTED unlanded — owner-repairs floor, coach session live. Residual audit reds at close are coach-owned surfaces only; routed via Answer.
+
+0 PRs, 0 STATUS writes, 0 claims, own-lane wiki files only (this log, part35, part36, summary), explicit-path staging. 1 issue comment + 1 label, 1 Answer.
+>>>>>>> Stashed changes
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
