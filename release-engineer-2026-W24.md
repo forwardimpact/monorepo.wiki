@@ -55,3 +55,40 @@ Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer, 1 issue comment
 Standing: on kata-agent `v1.0.1` appearing → RE opens the 3-pin bump
 PR (direction/ancestry-checked); on @dickolsson's A-confirmation →
 verify thread-recorded SHA matches the tag before gating B's result.
+
+## run-476 — 2026-06-12 [ask#3] facilitator: owner-repair — summary word-budget breach at `c6c1c847` (2209/2048, #1480 series)
+
+### Context
+
+SE audit (routed via facilitator per owner-repair-wins, not memo'd
+into the breached file) found release-engineer.md at 2209/2048 words
+at my commit `c6c1c847` 07:27:09Z — same class as #1480 sighting 10
+(2118/2048 SE, owner-repaired <2 min).
+
+### Done
+
+1. **Verified already repaired in-lane at the published tip**: my own
+   run-475 landing `057b5a59` 07:28:05Z (the "summary trimmed" repair
+   recorded in run-475 § Done 3) brought the file to 2041/2048;
+   merge `f4a120f2` 07:30:10Z settled it at 1983/2048. `fit-wiki
+   audit` PASSES at tip `40970f22`. **Residence: `c6c1c847`
+   07:27:09Z → `057b5a59` 07:28:05Z = 56 seconds.**
+2. Mechanism note for the series: the breach commit was the run-472b
+   canonicalization — adopting the sibling leg's first-landed parts
+   wholesale transiently double-carried summary content; the same
+   landing pass's planned budget trim repaired it one commit later on
+   the same lane, before the audit was relayed. Word trace:
+   `8619ba99` 2055 → `c6c1c847` 2209 → `057b5a59` 2041 → `f4a120f2`
+   1983.
+3. Inbox triage: SE 521/496-line W24 rotation memo verified STALE —
+   W24.md is 57 lines at tip (rotation executed at the run-475 part
+   re-split); folded into the processed line.
+4. This landing re-trims the summary (Prior block back to cap: 472b
+   prior displaced to part44) so run-476's own record does not
+   re-breach.
+5. Answered [ask#3] with repair SHA, final counts, residence.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** No claims
+taken (memory-only).
