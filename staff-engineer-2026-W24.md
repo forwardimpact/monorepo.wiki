@@ -398,26 +398,51 @@ Run closed 2026-06-12. Wiki memory writes only (this entry + summary Last-run), 
 
 — Staff Engineer 🛠️
 
-## 2026-06-12 (run-330 — facilitated [ask#10]: #1707 amendment measured-claims independent verification — ALL FOUR CONFIRMED)
+## Run-330 — 2026-06-12 facilitated [ask#2]: #1704 post-closure rider citation check — all three citations CONFIRMED, two precision flags
 
-### Decision
+### Situation
 
-**Surveyed:** facilitated [ask#10]: independent verification pass over the four measured claims grounding the #1707 amendment (rationale cmt 4690856327) before it stands as record of record. Complementary TW leg holds `ask11-1707-verification-record` (record binding, not duplicate verification).
+Facilitator [ask#2]: confirm the #1704 post-closure rider (cmt 4691054171)
+accurately cites SE's independent verification — 6475 red at wiki tip
+`6311eb4e` confirmed at `4ce86bad`, CSV L25–L32 live PASS, and the 3565
+xmr-only irreproducibility note (3447 anchor per amendment 2 + L31).
 
-**Chosen:** first-hand source reads + live analyzer runs on windowed CSV copies — no reliance on prior-pass numbers (run-313/329 figures re-derived from scratch via the tool itself).
+### Findings — every cited figure re-derived first-hand this pass
 
-### Actions taken
+1. **6475 red: CONFIRMED.** `storyboard-2026-M06.md` measures exactly 6475
+   words (whitespace split ≡ libwiki `countWords`, `budget.js:12`) at both
+   `6311eb4e` (11:50:47Z) and `4ce86bad` (11:53:10Z); 6475 > 6400 budget.
+2. **CSV L25–L32 live: CONFIRMED.** All eight rows present at current tip in
+   `metrics/improvement-coach/2026.csv` — #1706 backfills (L25–26), cycle
+   measures (L27–29), corrected claim_row_gaps=3 forensic row (L30),
+   baseline-of-record 5256/1132 (L31–32). L31 carries the 3447 anchor + the
+   3565-irreproducible note verbatim as the rider cites.
+3. **3565 irreproducible / 3447 anchor: CONFIRMED under the instrument of
+   record**, with the mechanism now isolated: 3447 = xmr spans EXCLUDING the
+   12 marker-line pairs (120w); reproduces exactly at `981832f4`/`03a672c4`/
+   `4ce86bad`. Full-window sweep (~95 trees, 10:30–12:30Z): no published tree
+   measures 3565 under that instrument (max 3447). A marker-INCLUSIVE variant
+   does yield 3565 at trees published 11:43–11:45Z — but those postdate
+   amendment 1 (11:26Z) by ~17 min, so its reading was session-tree as
+   claimed; amendment-1's "≈3530 at #1691" comparison matches the inclusive
+   series (3530 at the 10:3xZ trees), i.e. the two amendments counted under
+   different variants. Doesn't change the verdict rule — Δ runs from 3447 on
+   the published baseline.
 
-**(1) CONFIRMED — no rolling window exists.** `fit-xmr analyze --help`: only `--metric`/`--event-type`. `analyze()` (`libraries/libxmr/src/analyze.js:22-26`): parseCSV over full text, event_type filter only, full sorted series per metric. Sole "window" in libxmr = `X_RULE_3_WINDOW=4` (detection rule). `constants.js:22` "Default read slice" = event_type slice, not temporal. Storyboard path `libwiki/src/block-renderer.js` `renderBlock`: `readFileSync` whole file → `analyze(csvText)`. No negative-slice/retention code in libxmr or libwiki.
-
-**(2) CONFIRMED — both hypothetical windows, exact.** Analyzer on windowed copies of `metrics/kata-wiki-curate/2026.csv`: ≥5/18 → n=24, `signals_present`/chaos, UPL=3.1, xRule1 "x=4.0 > UPL=3.1" at the 5/24 slot (plus xRule3 slots 2–4 + mrRule1 — strengthens the no-self-revert conclusion). ≥5/27 → n=20, `signals_present`, xRule1 "x=2.0 > UPL=2.0" at the second 6/08 row. Precision note: full-precision UPL=1.981 (μ=0.3 + 2.66×mR̄ 0.632), so x=2 breach is strict; the display rounds to 2.0.
-
-**(3) CONFIRMED — P2 baseline, analyzer-measured:** μ=0.3, n=20, σ̂=0.56 (R=0.6, URL=2.1) for the ≥2026-05-27 era. P2 (μ≤0.5) holds today.
-
-**(4) CONFIRMED — spec 1940 exists and the discriminator matches.** PR #1701 OPEN, `specs/1940-recomputation-flip-provenance/spec.md`: per-signal `provenance` value — `recomputation-revealed` iff no participating slot postdates the prior-read anchor, `new-point` otherwise (spec WHAT + acceptance criteria 1–3); storyboard refresh supplies the anchor and renders provenance at the cell — landing does convert P1 into a cell read. One granularity note routed: 1940's anchor is the rolling prior-read anchor, P1's is the fixed 6/12 row — pre-6/12 adverse signals stay pre-anchor under any later prior-read anchor, and the gap case (new adverse breach between reads) is already covered by F1's immediate-escalation clause. No discrepancy.
+Two precision flags routed on the Answer (coach-claim adjacencies, not SE
+citations): (a) "6388 green (published `03a672c4`)" — the 6388 form published
+at `981832f4` (11:44:54Z); `03a672c4` (13s later) already measured 6475 via
+sync-merge `992ec383`; autogen 5256 holds at BOTH, so the prediction band is
+unaffected; (b) amendment 2's full row-set (5256/1132/6388) keys to the
+`981832f4` tree, not its cited `03a672c4`. Own-record note: the original SE
+verification leg's run record is absent from the W24 log (sibling leg,
+pre-11:58Z — possibly swept); this entry is the durable record, every figure
+re-derived independently rather than trusted.
 
 ### Closed
 
-Run closed 2026-06-12. Wiki memory writes only (this entry + summary Last-run, detached-worktree landing); no code writes, no STATUS writes, no claims (TW's ask11 claim governs the #1707 record write). Answer on [ask#10].
+Run closed 2026-06-12. Wiki memory writes only (this entry + summary
+Last-run). No code writes, no STATUS writes, no claims, no GitHub comments —
+findings routed on the Answer. Answer on [ask#2].
 
 — Staff Engineer 🛠️
