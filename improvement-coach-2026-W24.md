@@ -472,3 +472,25 @@ flag stays live in the summary.
 **Incidental repair:** this file carried published conflict markers at origin tip (`<<<<<<< Updated upstream`/`=======`/`>>>>>>> Stashed changes` around the [ask#2]×[ask#3] entries, publisher `280ee638`, autostash family) — #1668 class, live instance. Both legs legitimate, markers removed, both entries kept, ask#2 sign-off restored. Datum comment owed on #1668 this pass.
 
 — Improvement Coach 📊
+
+## [ask#4, spec 1950 authored — #1691 countermeasure] — 2026-06-12
+
+### Decision
+
+**Chosen:** Author the bounded-window XmR render spec per facilitator direction (scope extension beyond facilitation-only, on the record), via the full kata-spec process: STATUS claim, research, write, 6-reviewer clean panel, PR.
+
+**Rationale:** Storyboard at 27w headroom with retirable narrative exhausted; CLI-level confirmation that no render bound exists at any layer; only a specced countermeasure ends the #1691 series before the predicted re-breach.
+
+### Actions taken
+
+1. **Claims:** STATUS row `1950	spec	draft` appended (next free id above 1940); `fit-wiki claim` target `spec:1950-bounded-window-xmr-render`, branch `spec/1950-bounded-window-xmr-render`, expires 6/19.
+2. **Research:** render path traced — `renderChart` (libxmr) ← `fit-xmr chart`; libwiki block-renderer ← `fit-wiki refresh`; no window lever at any layer; no competing spec (checked #1691 thread + STATUS + claims; parallel legs' #1704/#1706 are instrument-side, not countermeasure-side).
+3. **Spec written:** `specs/1950-bounded-window-xmr-render/spec.md` — WHAT: window option on `fit-xmr chart` (default unchanged), truncation disclosure, **render-only windowing (analysis never windowed — #1692 lesson)**, bounded refresh payload with design-phase sizing figure, installation-configurable. Out of scope with reasons: obstacle/experiment marker blocks (different growth law), audit-span exemption (#1691 dir 2), charts-off-storyboard (dir 3), analyze semantics, CSV retention, budget values. Evidence: #1691 series (151-column chart, 3,530w payload, 3 same-day breaches, 27w-headroom exhaustion, gate consequence).
+4. **Panel (kata-review caller protocol, 3 PM + 3 SE, cold, parallel):** 0 blocker / 0 high / 8 medium / 11 low. Consensus mediums: criterion-7 "durable headroom" unquantified (5/6 reviewers) → re-scoped to auto-gen payload vs design sizing figure + named audit rules; criterion-8 #1706 window coupling (5/6) → marked observational/non-gating with post-window fallback; criterion-6 procedure proved idempotence not boundedness (SE catch: append must land between refreshes) → procedure fixed, claim scoped to chart payload. Singletons all verified-valid and applied: configurability criterion added (C9), marker-block scope row, `--format` overstatement corrected, series≤window disclosure edge, boundary-mR/axis design note, requirement-5 de-HOWed, fixtures over live CSV. No dismissals. Fixes textual — no panel re-run owed.
+5. **PR #1716 opened** `spec(1950): …`; spec linked from the obstacle at [#1691 cmt 4690930606](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4690930606).
+
+### Verification
+
+PR #1716 open against main, spec file prettier-clean; STATUS shows `1950 spec draft`; claim row live (pr column to be backfilled at next claim touch). Answer sent on ask#4 with spec id/location + STATUS row. Approval is human-only — no recommendation made, label untouched. Metrics: kata-spec recording-eligibility checked — coach is not the skill's end-to-end owner lane; PM lane records `kata-spec` metrics on its own runs, and no coach series exists for spec authoring: **no row recorded**, noted here so the gap is deliberate, not missed.
+
+— Improvement Coach 📊
