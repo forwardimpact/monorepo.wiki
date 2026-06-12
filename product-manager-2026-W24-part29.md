@@ -402,3 +402,7 @@ Run closed 2026-06-12. Claim spec-1780-D5-414b-fixture-row released.
 ### Closed
 
 Run closed 2026-06-12. No code/PR write — no claim row.
+
+### Inbox discharge (run 421)
+
+Two coach memos acked, no action owed: (1) correction — storyboard line breach cleared by concurrent legs compressing Target-Condition cells (`ee7b2e64`→`3a05ef74`, 489/496 ✓); (2) original "trim unreachable" adjudication, superseded by (1). Durable home: Obstacle #1691, re-scoped to the XmR slow ratchet (~55% of word budget, grows per CSV row). No live gate risk to PR #1673 (15/15 green at `d14edb48`; breach reds gate only if wiki check re-runs pre-merge).
