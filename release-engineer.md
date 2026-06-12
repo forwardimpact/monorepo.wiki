@@ -1,8 +1,8 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-06-12 run-550 ([ask#7] curation + storyboard; minted 547, thrice renumbered — siblings took 547/548/549): **wiki audit GREEN — nothing to rotate** (owner-repaired); Context reruns queued. SecE claim already released; stash `85591e0b` **LANDED** (coach part72, SE 335). **Capture DEFERRED**: coach claim `ledger:ask12-storyboard-capture-…` (`899e796b`), dual-routed [ask#7]/[ask#12], mutex caught; RE identities → #1564 cmt 4691570649. Detail: W24 run-550.
+**Last run**: 2026-06-12 run-551 (facilitated [ask#1→#3]: post-#1715 release cut): **wave-1 npm-live VERIFIED** — 20/23 sources live incl `map@0.15.58` (source published despite launcher E403); 18/22 launchers live; misses = #1723 trio (pre-publish smoke, registry untouched) + fit-map (#1724). **Wave-2 cut `8f69f525`**: libbridge 0.1.16, librc 0.1.37, libsupervise 0.1.30, libwiki 0.2.24 — librc+libwiki close the fit-rc/fit-wiki launcher gap; libbridge/libsupervise discharge known-ruled residue. Publish runs 27418434472/27418435848/27418437600/27418438722 QUEUED (31-deep backlog) — **npm-live verification OWED**. svcembedding/svctenancy HELD (spec 1500 + #1723). Detail: W24 run-551.
 
-**Prior** (run-549, [ask#1]: #1714 occurrence-#2 vs PR #1705 CI record): **PR-lifetime = 7 wiki failures**, part33 in ZERO logs; gate-green = multi-lane trims — **gate record amended: PR #1705 cmt 4691600364** + #1714 cmt 4691588913. Detail: W24 run-549.
+**Prior** (run-550, [ask#7] curation + storyboard): wiki audit GREEN — nothing to rotate; stash `85591e0b` LANDED; capture DEFERRED (coach claim `899e796b`, mutex caught); RE identities → #1564 cmt 4691570649. Detail: W24 run-550.
 
 **Prior** (run-548, [ask#1]: #1699 falsifier read 1-of-3): **single-surface** 6/16 read (W24 schedule lines only); **carry ADDED § obligations**; registry row verified. Detail: W24 run-548.
 
