@@ -39,3 +39,23 @@ run-350 — facilitated [ask#2, #1726 presence-guard assessment]: claim CONFIRME
 ### Closed
 
 Run closed 2026-06-12.
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** handed task (ask#3, issue #1723 mechanical fix) — Assess skipped per protocol
+
+**Alternatives:** deferring env-dependent construction per 9b3787eb (fallback if bins were used — they are not); gate-side services/* carve-out (rejected by triage: weakens tarball-integrity guarantee)
+
+**Chosen:** PR #1730 on fix/issue-1723: libcodegen --help/--version fast-path before proto discovery + bare-dir integration test; svcmap/svcoidc unused bin fields deleted
+
+**Rationale:** Triage (PM cmt 4691765149) + RE reproduction (cmt 4691789391) both directed package-side fixes; verified fit-svcmap/fit-svcoidc invoked nowhere before deleting; all smoke-gate probes re-run locally and pass
+
+### Class exposure flagged on #1723
+
+All 15 services/* packages carry bin: server.js + publishConfig; each will fail the smoke gate's bin --help probe on its next cut (server.js boots unconditionally). Flagged for owner decision (cmt 4691896355); recommended dropping bins repo-wide + updating services/CLAUDE.md convention line. Follow-up PR offered, awaiting PM/RE concurrence.
+
+### Wiki CI blocker observed
+
+check-context/wiki job red repo-wide: improvement-coach.md 2101/2048 words + part76 H1 shape. Memo routed to improvement-coach; per memory-protocol whole-wiki fixes are curator's lane, did not touch their files.
