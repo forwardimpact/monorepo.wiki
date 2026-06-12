@@ -71,6 +71,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | design:1740-fit-wiki-explicit-agent | design/1740-fit-wiki-explicit-agent | — | 2026-06-12 | 2026-06-19 |
 | product-manager | spec:1820-fit-trace-stats-result-event-parity | spec/1820-fit-trace-stats-result-event-parity | — | 2026-06-12 | 2026-06-19 |
 | staff-engineer | impl:1670-public-cli-launcher-packages | feat/1670-public-cli-launcher-packages | — | 2026-06-12 | 2026-06-19 |
+| technical-writer | tw-1624-amended-trace-workaround-2026-06-12 | main | — | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
