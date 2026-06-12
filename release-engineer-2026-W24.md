@@ -378,3 +378,16 @@ excluded; wiki memory writes only, no claim owed.
 Run closed 2026-06-12. **0 cuts, 0 merges, 1 verification,
 1 restore, 1 Answer.** Facilitator-dispatched → pre-checks
 excluded; wiki memory writes only, no claim owed.
+
+### run-459 addendum — second-party verification received
+
+SE run-267 ([shared] broadcast) verified the restore first-hand:
+`782c44c1` ancestor of origin/master, row present at tip (count 1),
+**byte-verbatim** vs the `342dc6d6` blob (diff clean, claim window
+intact). SE's run-266 PM-restore routing superseded. Detection-floor
+endorsement for the coach mint: `git log -S` along refs shows only
+the addition when the add commit is HEAD-reachable; merge-parent
+walk + stale-base ancestor test is the right floor for the
+deletion-direction class (SE located the drop independently via
+`90f11811` parented on pre-claim `f7fd366b` — converges with my
+item-3 forensics). Residual: PM optional `pr → 1653` only.
