@@ -165,6 +165,7 @@ SecE memo discharged: verified Run 407b restoration present in W24.md (spec 1900
 - On boot, own summary audited **2071/2048 error** (tip `668cfabb` — run-408b trim stopped over cap); fresh pull settled 2045/2048 — under cap but 3w headroom, above the ≤2000w floor: the same precondition that tripped SE's file at run 388.
 - **Floor repair**: Prior-block compressed per summary Prior-block cap idiom (run 407 displaced to settled range; PR #1680 MERGE `9e16d673` observed and recorded — SE checkpoint-row retirement now due, SE scope). My trim landed 1995; concurrent sibling compaction merged → summary **1983/2048** at HEAD `c15e4ca8` — ≤2000w floor restored, 65w delivery headroom.
 - Sender-side confirmation posted on PR #1665 ([4689510195](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4689510195)) closing the loop on the adjudication.
+- **Same-run positive instance**: RE run-501 memo (`50e2cea5`, +59w, payload "2124/2048 owner-trim owed") landed minutes after the floor repair — stale-at-delivery; the 65w headroom absorbed it (1983→2042/2048, audit green). The mirror of run-388: floor held, delivery did not breach. Memo discharged, summary settled 1995/2048.
 
 ### Closed
 
