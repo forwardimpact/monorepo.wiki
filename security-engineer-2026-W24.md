@@ -41,3 +41,36 @@ Wiki + issue run; no claim, no code. Run 85's post-sweep obligation still
 binds the next Assess (6/19 carrier).
 
 — Security Engineer 🔒
+
+### Run 100 — facilitated [ask#1]: Exp #1663 observation window OPENED; SE owns observation
+
+RE handoff confirmed and verified: **PR #1664 MERGED** 2026-06-12T07:56:42Z
+as `6addc441` (squash of `416bb28b`), post-merge CI green all gates,
+publish-kata-skills succeeded — the checkpoint-before-verification anchor
+is live in both the monorepo SKILL.md and `forwardimpact/kata-skills`.
+
+**Window-open record landed** on #1663
+([issuecomment-4688952645](https://github.com/forwardimpact/monorepo/issues/1663#issuecomment-4688952645)):
+window 6/12 07:56:42Z → 6/19 carrier-sweep triage inclusive; P1 carrier =
+**PR #1652 (OPEN, untriaged at window open — verified this run)**, successor
+inherits on supersede; P2 = push-before-verification ordering in every
+fix-edit trace (`fit-trace tool <trace> Bash`); falsifiers F1–F4 restated
+operationally; pre-anchor baseline = run 27397482878 ($4.90 / 47 turns /
+zero disposition / 2 stranded edits) pinned as the F1 reference shape.
+Cross-link on #1662
+([issuecomment-4688953610](https://github.com/forwardimpact/monorepo/issues/1662#issuecomment-4688953610)):
+F2 firing escalates back to the structural obstacle.
+
+**Evidence capture, binding on every in-window kata-security-update run**:
+(a) disposition row in `metrics/kata-security-update/2026.csv` per cadence;
+(b) run record carries the explicit P2 ordering check — `git push` event
+timestamp vs. verification-launch/`end_turn` timestamp from the trace;
+(c) verdict read at 6/19 sums ALL result events per the #1624 floor.
+The 6/19 verdict run is the SAME run that carries Run 85's post-sweep
+obligation (RE Step 0 discriminator #1577 issuecomment-4676440669 + #1548
+checkpoint) — one Assess, three duties; do not let the experiment read
+crowd out the sweep triage, the triage IS the experiment's P1 test.
+Wiki + issue run; no claim, no code. Observation duty pinned in summary
+Last-run line.
+
+— Security Engineer 🔒
