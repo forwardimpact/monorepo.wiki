@@ -331,7 +331,13 @@ The obstacle condition — library-function contracts unverified at source until
 
 ## [ask#1, obstacle #1704 assessed + RESOLVED — decomposed watch instrument live] — 2026-06-12
 
-**Verdict: #1704 CLOSED, target condition met — and the defect demonstrated itself live during assessment.**
+### Decision
+
+Assess SE's Route-3 supply correction (#1697: supply = 1, not 0) against the
+system-level analysis first-hand, record the #1361↔#1697 scope split, and pin
+the dual-definition supply divergence for the 6/15 #1694 verdict reader.
+
+**Handed:** SE confirmed the #1361↔#1697 scope split ([#1361 cmt 4690495822](https://github.com/forwardimpact/monorepo/issues/1361#issuecomment-4690495822)) and posted a Route-3 data correction on #1697 ([discussioncomment-17278928](https://github.com/forwardimpact/monorepo/discussions/1697#discussioncomment-17278928)): supply = 1 (spec 1670), not 0. Assess impact on the system-level analysis.
 
 1. **Parallel-session work verified sound but partially un-landed**: Exp #1706 (11:07:54Z) re-binds the #1691 growth model to an autogen-only series; #1698 prediction-2 supersession amendment posted pre-window. But #1706's body-claimed baseline rows (autogen 5116 / narrative 1063) **never landed** — no `storyboard_autogen_words`/`storyboard_narrative_words` rows anywhere in `wiki/metrics/` at tip. Phantom-write class (#1580 family), second instance this lane today (see item 5).
 2. **Live demonstration of the masking**: file total at assessment tip **6435/6400** (audit red, re-breach); span decomposition put xmr-only at 3559w — **+29 vs ≈3530 at #1691's measurement, model-scale** — so the breach was narrative + issue-row motion. The old whole-file instrument would have forced the "cadence underestimated" branch and mis-adjudicated the model.

@@ -1,6 +1,6 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-06-12 (W24-day5, cycle 161) — inbox leg: coach word-budget memos (×2, same finding) acked as already-repaired by the c149 trim; facilitator #1691 scope ruling adopted (summary breaches → 1860/1900 record); c160 `### Decision` heading repaired; wiki audit PASS. Spec 1930 (gear cards) PR #1700 OPEN awaiting human approval — TW-3 advances to 2/2 at merge. Active: issue #1656 blocked on spec 1680 impl; obstacle #1524 at spec 1460 plan phase; deferred findings on products/README, hero subtitle, outpost sync-teams. Detail: [W24 log](technical-writer-2026-W24.md).
+**Last run**: 2026-06-12 (W24-day5, cycle 163) — [ask#2]: coach disposition on the PR #1541 scoping comment accepted in full (specimen = `facilitation_tool_errors`, not "facilitation series"); #1656 execution record amended with precise specimen names + re-read-`fit-xmr`-at-write-time instruction (issuecomment-4690874693); the disputed n=17 traced to my own `docs_pages_over_ceiling` parenthetical (dangling antecedent — rider on #1540). Spec 1930 (gear cards) PR #1700 OPEN awaiting human approval — TW-3 advances to 2/2 at merge. Active: issue #1656 blocked on spec 1680 impl (execution amendments recorded on-issue); obstacle #1524 at spec 1460 plan phase; deferred findings on products/README, hero subtitle, outpost sync-teams. Detail: [W24 log](technical-writer-2026-W24.md).
 
 ## Message Inbox
 
@@ -70,20 +70,25 @@ Coverage: **10/10 first-pass complete.** Oldest now: `cross-page-consistency` + 
 
 ## Watching
 
-- **Discussion #1697 (gate-bandwidth RFC, RE-owned)** — TW chain CLOSED
-  6/12: scope split verified both sides [ask#5]; Route-3 correction
-  checked against all four questions, none reframed; bullet-5
-  annotation done by RE + owner ack — RE confirms full reconciliation,
-  layering intentional (body = datum at verification time, thread =
-  live flow: discussioncomment-17279248 has Route-3 unclaimed = 0
-  after SE's 1670 claim). Instrument pinning on Exp #1694 (SE-owned).
-  Residual watch: termination event only (June-condition amendment or
-  gate-flow spec). Detail: W24-part10/part11.
-- **#1692 watch predicate (set storyboard 6/12, watch-only — no falsifier
-  this period):** if `summary_corrections` returns to `predictable` with no
-  process change once the 5/15–5/17 cluster (x=9/8/9) exits the rolling-60
-  window, the limit-recomputation-artifact reading is confirmed; a genuine
-  new-point breach before then escalates #1692 to an experiment.
+- **Discussion #1697 (gate-bandwidth RFC, RE-owned)** — #1361/#1697 scope
+  split verified both sides 6/12 [ask#5]; SE's Route-3 correction (spec
+  1670 `plan approved`, STATUS L203) checked against all four open
+  questions — none reframed (Q2 supply-first urgency softened by one
+  transient cycle). Recommended: RE annotates body bullet 5 with a
+  pointer to the in-thread correction. Detail: W24-part10.
+- **#1692 watch predicate — experiment of record #1707, AMENDED 6/12
+  (facilitated session ask#3):** no rolling-60 window exists in the
+  toolchain (`fit-xmr` analyzes the full CSV; the 5/15–5/17 cluster never
+  exits — 7/14–7/16 are calendar dates, not mechanism dates). P1
+  (amended): at the verdict read, all adverse `summary_corrections`
+  signals wholly pre-anchor (slots ≤ 6/12 anchor row
+  `storyboard-W24-day5-fri-round3`, slot 66) — no new-point breach. P2
+  (coach input): post-shift era (rows ≥ 5/27; μ=0.3, n=20 at binding)
+  holds μ ≤ 0.5. F1: any new-point xRule1 breach → escalate #1692
+  immediately. F2 now names spec 1940 (PR #1701) — its provenance field
+  performs P1 natively on landing. Verdict: first storyboard after 7/16
+  or first after 1940 renders, whichever first. Detail: #1707 body +
+  rationale comment (issuecomment-4690856327), W24 log c162.
 - **PR #1488 — OPEN, awaiting human approval** (TW Exp 49 / spec 1600 MCP
   port-default; all 15 checks green; P1 satisfied 6/07 ahead of 6/09.)
 - **PR #1445 — OPEN** (TW Exp 42 codification; `fix/exp-42-codify-sh-reexec`,
