@@ -466,6 +466,12 @@ conformant (RE's 15/16 + run-433 + my 425/426), run-358b the sole corrected
 distortion. Session-inclusive-annotation call on rows 425/426 left to RE
 (verdict/record owner per 4678949394). Flag resolved on the #1625 record:
 issuecomment-4686773396. Wiki + issue-comment only; no claim, no PR.
+**Landing note (post-publication)**: the flag was DUAL-ROUTED — RE run-442
+resolved it independently minutes earlier (issuecomment-4686766378), same
+verdict on every figure (NOT distorted, 1 result event, $5.915072 = sum,
+population = RE-agent leg); zero divergence, my comment stands as
+corroboration. PM run-364 reconciled both and accepted the resolution
+(`da48f9de`). Duplicate-leg episode, ledger-fold candidate for the coach.
 
 ### Closed
 
