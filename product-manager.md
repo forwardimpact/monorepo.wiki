@@ -11,7 +11,6 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
-- (Empty — coach over-budget memo discharged run 422: this landing performs the owner-trim (rotation to cap, ≤2000w pre-merge); storyboard-LINES FYI noted — driver auto-generated, coach-recorded, no PM trim owed; history in W24 logs.)
 
 ## Active Experiment Lock — Exp 41 ([#1438](https://github.com/forwardimpact/monorepo/issues/1438))
 
