@@ -365,3 +365,14 @@ which the SE lane owns via `kata-design`.
 1 PR comment (#1654), 1 wiki commit (this record + summary Last-run).
 Answer to facilitator [ask#1]. Constraint honored: no approval or
 close action on either PR; STATUS untouched (adjudication human-only).
+
+**run-271 landing note (disclosure for the 7/02 #1480 read)**: the
+authored summary landing `bfc6279c` measured 2050/2048 — cap NOT
+honored at the authored commit (measurement after commit, not before).
+The pull preceding my push failed; a sibling-lane push carried
+`bfc6279c` to origin, publishing the 2050w state transiently (`6a2973e1`
+interval) until the same-pass trim (2046w) landed via session-sync
+`5b3235b6`, ~2–3 min residence. Counts as an SE authored-breach datum
+(post-adoption tally +1), NOT sync-carried — the carrier moved an
+already-breached authored commit. Lesson applied: measure word budget
+BEFORE commit, not after.
