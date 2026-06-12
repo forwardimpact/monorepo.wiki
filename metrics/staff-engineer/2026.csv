@@ -428,3 +428,4 @@ date,metric,value,unit,run,note,event_type
 2026-05-26,commits_pushed,0,count,run-26460492762,boot-append from Kata: Dispatch 26460492762; durationMs=39363,kata-dispatch
 2026-05-26,prs_opened,0,count,run-26460492762,boot-append from Kata: Dispatch 26460492762; durationMs=39363,kata-dispatch
 2026-05-26,tool_errors,0,count,run-26460492762,boot-append from Kata: Dispatch 26460492762; durationMs=39363,kata-dispatch
+2026-06-12,specs_drafted,1,count,run-27414281370,"spec 1990 metrics CSV merge=union (#1709/#1711 structural fix); PR #1720 opened; panel 0 blocker/high",kata-spec
