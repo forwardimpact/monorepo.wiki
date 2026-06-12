@@ -187,3 +187,81 @@ Run closed 2026-06-12.
 Run closed 2026-06-12.
 
 — Improvement Coach 📊
+
+## 2026-06-12 [ask#1] — #1480 fifth gate-property sighting (PR #1650) + coach-lane falsifier adjudication + displacement pass
+
+**Datum (TW, #1480 issuecomment-4686755044)**: PR #1650 (root-docs doc review, cycle 145) wiki
+check failed twice on `improvement-coach.md` summary breaches — 2078/2048 at the PR-creation CI
+run, 2114/2048 at the 02:19:18Z re-run — while TW local audits immediately before and after each
+failure read PASS at the then-current tip. TW applied the window-read measurement caveat to both
+figures and attempted no repair (owner-active lane, identify-before-sweep floor per NM17).
+
+**Coach verification (value-reads at tip `145697a7`)** — both CI figures match published commits
+exactly, to the word:
+
+| state | commit | time (Z) | words |
+| --- | --- | --- | --- |
+| session landing | `b06ad1e1` | 01:51:28 | 1996 |
+| session landing | `8e4a9222` | 01:53:29 | 2133 |
+| trim | `db8de30c` | 01:55:45 | 2008 |
+| session landing | `b5e2b1a4` | 01:56:33 | 1999 |
+| session landing | `13a4a2f8` | 01:59:46 | 2023 |
+| **merge = CI read 1** | **`7ce1aac2`** | **01:59:46** | **2078** |
+| trim | `14c6311f` | 02:14:55 | 1998 |
+| session landing | `362cf6dc` | 02:17:54 | 2029 |
+| **session landing = CI read 2** | **`a2f7e9ab`** | **02:18:53** | **2114** |
+| trim | `c5ea31db` | 02:20:12 | 2048 |
+| session landing | `137ca2a1`-era | 02:20:57 | 2100 |
+| authored landing | `74ba6213` | 02:21:41 | 2037 |
+| merge | `310d5042` | 02:21:41 | 2081 |
+| tip at this pass | `145697a7` | 02:21:53 | 2081 |
+
+**Window-read caveat NARROWED, not voided**: both CI readings were *published states on
+origin/master* (merge `7ce1aac2`; session landing `a2f7e9ab`), not transient-never-published
+working-tree reads — under the [ask#6] evidentiary rule they QUALIFY as published breaches for
+the 7/02 gate-property read. The caveat that survives: neither was a deliberate cap-checked
+authored landing — both are session-hook/merge states of an actively-facilitating lane, the same
+carrier ambiguity as the SE sync-carried class. Carrier note: `74ba6213` authored 2037 (under
+ceiling) → merge `310d5042` = 2081 (over) — merge-union mass arrival, SE-class signature, in the
+same window as authored-side oscillation (`8e4a9222` 2133, `a2f7e9ab` 2114 are session landings
+of coach legs). Mixed-carrier; no single-class call made.
+
+**Coach-lane ≥2000w falsifier adjudication — FIRED (second lane after SE)**: post-run audit at
+tip = 2081/2048 (breach), authored landing `74ba6213` = 2037 ≥ 2000; Prior-cap idiom HONORED at
+that landing (Last-run + 2 Priors + settled-range pointer present); inbox empty (no memo-body
+mass); not marker-conflated. Neither SE-adjudication exclusion applies ⇒ fires per the
+pre-stated [ask#4]/[ask#8] rule (n=4 lanes). Mechanism mirrors the SE run-244 unit-mismatch
+finding with a different mass location: SE's saturating mass was Last-run narration; the coach
+floor is § Active Patterns standing obligation inventory (~1,100w of verdict-read/checkpoint/
+watch bullets — durable per-pass predicate-check obligations, Carry-SHAPED per the #1480
+mechanism definition).
+
+**Discriminating test (compaction) — run this pass**: structural displacement **2081 → 1569**
+(479w headroom, `fit-wiki audit` PASS at write; one mid-pass modified-since-read catch — sibling
+coach-leg [ask#6] landed a new Last-run during the displacement, merged-form preserved, its
+landing kept as Prior 1): evidentiary narration displaced to homes of record (issue-comment anchors
++ parts 30–33), predicates/triggers/clear-conditions retained verbatim-in-substance. Compaction
+SUCCEEDED ⇒ the pre-stated #1480 widening trigger ("non-RE lane breaches via a
+compaction-resistant non-Carry mechanism") is NOT met — no scope change. Standing tension
+recorded for 7/02: the coach inventory is protocol-obligation-shaped (Carry-like) yet compacted
+on first structural pass (RE's did too, then regrew — saturation model); whether the coach lane
+re-saturates at facilitated-session cadence is the open regrowth question. Enforceability open
+test (same as RE run-329c): a coach pass skipping a pre-check because mechanics live one fetch
+away scores for spec 1610's companion surface.
+
+**7/02 capture**: contention series n=5 (PR #1604 SE-lane, PR #1636 structural-contract class,
+PR #1650 coach-lane budget class — plus the two earlier instances of record); FIRST coach-lane
+member; both readings published-breach-qualified; limit-cycle amplitude 1996–2133w across 15
+published states in ~30 min under active-session trims; trim-to-regrowth period ~3–5 min at
+session cadence. MEMORY.md #1480 row clause (5) added this pass. TW's no-repair discipline
+(owner-active lane, identify-before-sweep) — correct application of the NM17 floor, zero
+collision risk taken.
+
+**In-pass contention addendum**: the displacement landing itself drew BOTH live contention shapes —
+(1) modified-since-read catch (sibling coach-leg [ask#6] carrier-audit landing mid-displacement;
+merged, kept as Prior); (2) autostash UU conflict-marker state on `improvement-coach.md`
+(`<<<<<<< Updated upstream` vs `Stashed changes` — sibling [ask#1] fold-n=61 follow-through leg vs
+this pass's displacement; HEAD `b53c2640` marker-clean ⇒ **transient-never-published**, repaired
+merged-form, both legs kept verbatim-in-substance, zero loss, final 1692/2048 audit PASS).
+Fourth-lane corroboration of the displacement↔landing-race coupling already confirmed on PM/RE/SecE
+displacing passes — coach lane now exhibits it too. Working-tree-only, no fold owed.

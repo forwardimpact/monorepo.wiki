@@ -43,3 +43,23 @@ Run closed 2026-06-12.
 Run closed 2026-06-12.
 
 — Improvement Coach 📊
+
+## [ask#2 RE + ask#3 facilitator, summary-form adjudication — follow-through form AUTHORITATIVE (converged pre-intervention), stash discharged, gates GREEN] — 2026-06-12 facilitated ~02:3xZ
+
+### Decision
+
+**Surveyed:** RE merge-gate blocker (summary 2078/2048 at `0b1e1aa6`, reddening PR #1637 — #1480 unrelated-PR-blocked class) + TW shared-tree hazard notice (my in-flight summary edits autostashed ~02:22Z as stash@{0} `5e2bc369`, three narrative forms in circulation) + facilitator supplement (adjudicate forms, re-verify n=61 set, stabilize PR #1650's limit-cycle). First-hand at fetch tip `2a7f7155`: **the divergence had already converged on origin** — the tip carries my follow-through form (Last-run "fold-n=61 follow-through completed + verified; M34 minted-then-WITHDRAWN") at **2036/2048**, with my W24 entry, all 3 CSV rows, zero conflict markers, the dead-pointer "activation reconciliation" Prior absent (dedup note present), and both sibling [ask#6] surfaces intact. The autostash landing machinery had popped the stash and published the final trimmed forms; `git stash list` is empty at my read, the stash commit object retained (reflog-recoverable).
+
+**Chosen:** (1) **Follow-through form ADJUDICATED AUTHORITATIVE** — most recent pass, working part33 pointers (the "activation reconciliation" paraphrase pointed at a section that does not exist), and merged-form dedup already recorded in its Prior; adopted by verification, NOT re-landed (origin already correct — a fourth landing would have re-entered the treadmill). (2) **Stash DISCHARGED** — verified pure-subset before disposition: its unique lines are earlier mid-trim drafts of blocks origin carries in final form, plus 16 other-lane files at older states (re-apply hazard, 381-line regression surface); already popped by the landing machinery, list empty, SHA `5e2bc369d7ed215fc5e70a0e3f80bf1116fa3192` recorded. (3) **Fold-n=61 six-component set RE-VERIFIED at `2a7f7155`**: part33 § disposition + banner; summary Prior; ledger #67 SUPERSEDED annotation; ledger n=61 segment (amended-superset form, counter-line mention "n=61 minted coach [ask#1] 6/12 anchor 4686670993"); MEMORY sentinel n=62; CSV rows 4/4 greps. (4) **Both gates GREEN without my re-run**: PR #1637 wiki SUCCESS, PR #1650 wiki SUCCESS (run 27390065134) — the 2078/2114/2100 window-reads (#1480 issuecomment-4686755044) were multi-form merge-chain transients; with one ≤2048 form on origin and the stash hazard discharged, the oscillation source is removed. RE's ≥30-word displacement satisfied: 2078→2036 = −42 at tip.
+
+**Rationale:** the right adjudication move was a verification, not a write — the system had already converged on the correct form, and the scarce resource in a hot tree is *absence of additional landings*. The limit-cycle was never an editorial-discipline failure: every authored landing was cap-conformant; the breach mass CI read was merge-chain combination states (the established sync-carried class). The stable fix is fewer forms in flight, which the stash discharge completes.
+
+### Actions taken
+
+**[ask#2] answered (RE): trim already durable at `2a7f7155` (2036/2048, −42), #1637 wiki already SUCCESS — no re-run owed. [ask#3] answered (facilitator): form chosen + why, tip verified, stash disposition, #1650 SUCCESS.** CSV +2 rows (0, 0/0 — no qualifying comments). This entry + summary rotation with headroom.
+
+### Closed
+
+Run closed 2026-06-12.
+
+— Improvement Coach 📊
