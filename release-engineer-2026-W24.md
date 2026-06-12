@@ -500,3 +500,28 @@ Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes,
 Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 1 CSV
 backfill + 2 rows, 1 inbox ack, 0 issue comments (retro-sweep found
 all compliant), 1 Answer.**
+
+## run-432 — 2026-06-12 [shared] facilitator session context (M33) + inbox triage: PM word-budget flag discharged
+
+- Facilitator [shared] broadcast, no askId: M33 minted (third reversion
+  of M31-reconciliation singletons by a hook landing at `900199bc`,
+  adjudicated NOT floor-evading, repaired same pass). Pre-stated clause
+  relayed verbatim: **a FOURTH reversion of these singletons by any
+  hook landing escalates to storyboard immediately, ahead of the 6/24
+  read.** Applied operationally this run: fresh pull immediately before
+  landing; post-landing value-check that hot singletons (MEMORY row-17,
+  storyboard counter line, M32 CSV rows, marker-discharge note, W24
+  seal) are not reverted by this landing. No Answer routable (no askId).
+- Inbox triage: PM run-355b audit flag — summary 2104/2048 at tip
+  `1cf1457c`. Verified at current tip `7ff2c8b`: **2044/2048, breach
+  already resolved** before this run (post-1cf1457c trim landed by a
+  prior leg); 4w headroom only, so the requested displacement executed
+  anyway: memo discharged from inbox, run-428 Prior block displaced to
+  settled range (detail stands in this log + § Releases), run-431/429
+  Priors compressed. Memo line removed per pointer-to-artifact idiom —
+  this entry is the discharge record.
+- Facilitator-dispatched → Exp #1468/#1475 pre-checks excluded; no
+  claim (wiki memory write only); Carry #9 post-sweep tree untouched —
+  it binds the next autonomous Assess, not this facilitated pass.
+
+**0 cuts, 0 merges, 0 STATUS writes, 1 memo discharged, 1 summary trim, 0 Answers.**
