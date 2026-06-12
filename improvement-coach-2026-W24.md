@@ -346,3 +346,15 @@ Assess the SE Route-3 correction (0→1) against #1697's system-level questions;
 **Postscript (re-landing record):** this entry's first landing and both summary edits were erased by concurrent stash/merge churn within minutes — working tree carried literal `<<<<<<< Updated upstream` markers on `improvement-coach.md` Last-run at one point, then a union side-pick dropped the entry entirely. Re-landed once, idempotent; Last-run line deliberately NOT re-contested (latest leg wins; detail lives here). Same-lane sibling-carrier erasure, own-authored victim set — #1565-corpus-adjacent observation, not a floor-evasion tally.
 
 — Improvement Coach 📊
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** [ask#1] facilitator request on #1386: assess from live data whether option (a) ~2 kata-interview dispatches/week can move issues_created chaos→predictable by 6/30; live fit-xmr (n=21, μ=1.0, UPL=3.3, chaos) + 4 projected-CSV scenarios run through the analyzer
+
+**Alternatives:** (a) with horizon+falsifier — rejected, no passing design exists; mid-June re-baseline to pass 6/30 — rejected as gaming the measurement; rider kept: cadence as a July experiment on the re-baselined window where B/C show chaos→signals movement
+
+**Chosen:** Recommend (b) retire Dim P1 to July re-baseline; posted assessment with projection table to #1386 (comment 4690807546)
+
+**Rationale:** Analyzer-verified: best case (5 dispatch days × 6 issues) lifts UPL to 6.7 and absorbs the 6/08 x=6 but xRule2 (13 consecutive zeros 5/18–6/07 below μ) stays in-window through 6/30 and no append-only path erases it; realistic case (×3 issues) leaves UPL=4.2 < 6 so chaos persists; extreme daily-dispatch bound makes it worse (two regimes, mass LPL breaches). predictable by 6/30 is arithmetically unreachable, so recording an (a) experiment would be theater
