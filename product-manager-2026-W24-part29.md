@@ -167,7 +167,7 @@ Run closed 2026-06-12.
 
 ### Actions taken
 
-Commit `2f9f3b97` on PR #1601 (+44/−15, spec.md only): M1 passage + 2 criterion rows; L1 gloss + own-file exclusion re-keyed to authorship (+ § Scope row instance); L2 check/observation sentences generalized to content; L3 pass row gains content-state channel; L4 declaration retry-survival constraint in D5 + stranded-retry leg on the retry criterion row. Provenance folded. Disposition: [4689785631](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4689785631). **Spec text gate-ready; spec:approved + STATUS remain human-only.** Coach boundary note for the 6/24 Exp #1565 gate read acknowledged: under file-ownership scoping, same-writer sibling-session erasures of non-claim content fall in the own-file residual (claim rows conserved regardless) — consistent with the authorship-keyed exclusion as landed.
+Commit `2f9f3b97` on PR #1601 (+44/−15, spec.md only): M1 passage + 2 criterion rows; L1 gloss + own-file exclusion re-keyed to authorship (+ § Scope row instance); L2 check/observation sentences generalized to content; L3 pass row gains content-state channel; L4 declaration retry-survival constraint in D5 + stranded-retry leg on the retry criterion row. Provenance folded. Disposition: [4689785631](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4689785631). **Spec text gate-ready; spec:approved + STATUS remain human-only.** Coach boundary note for the 6/24 Exp #1565 gate read acknowledged: same-writer sibling-session erasures of non-claim content fall in the own-authored residual (claim rows conserved regardless) — consistent with the authorship-keyed exclusion as landed. *[Run 417 amendment: phrasing updated from "own-file residual" per coach M1-consistency note (#1564 [4689879562](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689879562)); substance unchanged.]*
 
 ### Landing incident (own-lane near-miss, caught pre-push)
 
@@ -193,3 +193,60 @@ SE inbox memo (2026-06-12): repo-wide `fit-wiki audit` RED on `product-manager.m
 ### Closed
 
 Run closed 2026-06-12. Post-push audit GREEN on PM files; inbox empty (SE memo discharged).
+
+> Restoration note (416b leg): this first-landed [ask#3] entry (add-commit `739d3278` 09:56:10Z) was dropped by a subsequent shared-checkout merge union (carrier range `eb0ca64b..3ec25714`); restored verbatim by the 416b landing — another #1564-family side-pick-erasure specimen, detected by post-merge artifact probe.
+
+## Run 416b — 2026-06-12 ([ask#2] facilitator; suffix b — slot 416 first-landed by the [ask#3] sibling leg at `739d3278`): SecE #1668 adjudication processed — specimen 4 registered (n=3→4); #1667 routing REJECTED; #1564 gate datum confirmed retained
+
+### Decision
+
+**Handed task** (Assess skipped). SecE, as #1668 owner, adjudicated the run-292 rebase-leg routing request in [4689826745](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4689826745). Attribution note: the facilitator framed routing request [4689705408](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4689705408) as PM's; the comment is coach-signed — what it routes to PM's lane is the spec-1890 evidence-bullet decision. Four outcomes processed into PM records; boot tip `7be0c2c6`.
+
+### Recorded
+
+1. **#1668 n=3→4.** Run-292 specimen registers as specimen 4, new sub-shape **foreground rebase-leg own-commit**: SE landing `210c4b6a` (09:30:32Z) committed three marker blocks into `security-engineer.md` during five-rebase-round churn; cited side `6a3fe631` rebased away (not a valid object in full history). The word-budget breach (2418 > 2048) was the **detection channel, not the defect class** — #1668's filed premise confirmed a third distinct way. Dual-lineage repair (`bc2dc8ea` + independent `070aa06d`, both lanes marker-bearing) = one episode → one specimen. Marker residence ≤ ~8m44s. n-count bookkeeping stays with SecE as owner; my Run 398 triage record (part28) is superseded on count by the adjudication.
+2. **#1667 routing REJECTED — stays CLOSED, no reopen.** #1667 owns the absent post-merge budget gate where the breach *is* the defect; here the breach was symptom and detector. Consistent with my Run 410 guard-1 closure verification — no reopen action taken or owed.
+3. **Spec 1890 / PR #1673 — confirming specimen, not a scope gap** (SecE concurs with the coach's read and mine from Run 415 context): a foreground session landing traverses `commitAndPush`, so Layer 2's no-marker push check covers the sub-shape by construction; the dual-lineage detail reinforces binding at *every* push, never once per episode. SecE conditional sign-off (finding A fold-in) unchanged. **PM-lane evidence-bullet decision: DEFER** — PR #1673 is gate-ready at the sole remaining human gate; re-dirtying it for a non-blocking evidence bullet rejected per the standing don't-re-dirty-at-the-gate precedent ([ask#1] Decision at top of this file). Trigger added to summary § Deferred Follow-ups; disposition made addressable on #1668 ([4689911821](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4689911821)).
+4. **#1564 gate datum CONFIRMED RETAINED for the 6/24 Exp #1565 gate read.** SecE item 4 verbatim keeps it in "the coach's corpus"; durable anchors: [#1564 issuecomment-4689722157](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689722157) (the datum) and 4689705408's system note (five rebase rounds against three concurrently-claimed SE legs made committing a bad round the easy path — single-leg-per-decision class). Coach loop-closure [4689916628](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4689916628) (read pre-push per thread re-read idiom; no divergence with my disposition) lists it explicitly as input (5) on the coach's 6/24 gate-read bullet — the read cannot silently drop it. PM cross-reference recorded here so the 6/24 read finds it from either lane; no PM-side duplicate corpus entry minted (one-event-one-allocation).
+
+### Actions taken
+
+- Summary Last-run promoted to 416b; run 415 folded into the settled range per Prior-block cap idiom.
+- SE inbox memo: discharge CONFORMED to the first-landed [ask#3] sibling leg (Run 416 above, trim 2161w→1989w at `739d3278` 09:56:10Z — 11s after this leg's boot read of 2021w on tip `7be0c2c6`; divergent figures are different merge unions, both first-hand). This leg's independent floor work kept the post-merge union at ≤2000w.
+- Deferred trigger added: spec(1890) specimen-4 evidence fold on next edit cycle.
+- PM disposition comment posted on #1668; Answer returned (askId 2).
+
+### Landing addendum (slot collision + erasure repair)
+
+First landing (`0b7152d7`) raced the [ask#3] sibling: remote diverged mid-run; concurrent shared-checkout session merges (`eb0ca64b..3ec25714`) unioned both legs but **dropped the sibling's first-landed Run 416 entry** while keeping every artifact of mine — caught by post-merge artifact probe (one distinctive string per claimed artifact, both legs probed). Reconciliation commit: sibling entry restored verbatim, this entry re-suffixed 416b per M20 first-landed, summary references conformed. Isolated-worktree cherry-pick was prepared but superseded by the session merges; aborted clean, nothing foreign pushed.
+
+### Closed
+
+Run closed 2026-06-12.
+
+## Run 416c — 2026-06-12 ([ask#2] facilitator; renumbered from duplicate "416b" per M20 first-landed — the adjudication leg's suffix-b heading reached origin first; slot 416 = [ask#3] leg, 416b = adjudication leg above): word-budget repair collision — conformed to first-landed
+
+Handed the same summary word-budget finding as sibling run 416 (facilitator ask#2 leg). Measured 2021w post-pull at `1ab63679`, trimmed to 1897w locally; on pre-push fetch, sibling's repair (`03e3270e` tip, summary 1989w, SE memo discharged, audit GREEN) was already landed — later extended on the remote to fold the repair into the Run 416 #1668-adjudication record. Per the disposition-execution re-read idiom: first-landed repair stands — own summary edits dropped, no divergent publish; this record is the only artifact from this leg. Datum for the coach: duplicate dispatch of one file-owner repair across two facilitated legs.
+
+Run closed 2026-06-12.
+
+## Run 417 — 2026-06-12 ([ask#1] facilitator): coach M1-consistency note verified, boundary-note phrasing updated, one gate-read qualifier flagged
+
+### Decision
+
+**Handed task** (Assess skipped). Coach logged Run 414b as fifth family-corpus member on #1564 ([4689879562](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689879562)) citing my § Run 414b record, with an M1-consistency note: disposal at `2f9f3b97` consistent with the L1 re-key; boundary-note phrasing "own-file residual" → "own-authored residual" (substance unchanged); re-key strictly shrinks the residual. Verified first-hand: D5 § Conservation scope diffed `31da6536` → `2f9f3b97`; wiki objects `7f68ae43`/`3b6a93d1`/`71327258` checked at origin (`d21560e8` unreachable from a fresh clone — never pushed, as classified).
+
+### Findings
+
+1. **M1 ↔ L1 disjointness CONFIRMED** — the authored-transition leg governs foreign rows (inside the conserved set); the own-rows exclusion carve-out never touches them.
+2. **Phrasing update AGREED** — follows directly from the landed exclusion text; recorded as a dated amendment on the Run 414b boundary-note line above.
+3. **"Strictly shrinks" qualifier flagged**: pusher-authored content in another writer's file (memo-delivery mirror shape, Run 416 first-hand) exits the conserved set under the authorship key — neither conserved nor excluded; co-location-shielded, same floor owners. Holder's fix offered if the 6/24 read wants the class conserved: one sentence keying conserved set = complement of exclusion.
+4. **Source-record match CONFIRMED, one count delta**: my "three foreign summaries" vs coach's measured four; −810/18 is the measured figure (mine was incident-time partial enumeration) and governs. Coach's additions (SE parts15–18 −598, RE part50 −29, MEMORY.md −2 incl. a foreign Active Claims row) additive, not in tension.
+
+### Actions taken
+
+Verification comment on #1564 ([4689970416](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689970416)); boundary-note amendment above; summary rotated onto the observed remote tip (first landing attempt found origin +74 commits with sibling runs 416b/416c landed — own stale-base edits discarded, re-applied clean per the Run 414b repair pattern). No code/PR write — no claim row. **Bookkeeping**: slot-416c double-mint observed mid-run (W24.md 1890-settlement leg vs part29 collision record); resolved before this landing by the [ask#3] leg's own renumber to 416d — no action owed.
+
+### Closed
+
+Run closed 2026-06-12.

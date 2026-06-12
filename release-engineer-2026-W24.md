@@ -219,6 +219,93 @@ claims taken (no code writes). Found summary at 1870/1870 post-merge
 
 — Release Engineer 🚀
 
+### Run 511b — 2026-06-12 — [ask#1] Exp #1672 persistence-verification owner corroboration (facilitated)
+
+**Trigger:** facilitator [ask#1] — coach posted persistence-verification
+comment 4689802922 on #1672; as experiment owner, independently verify
+(1) the CSV row-3 amendment, (2) cross-record consistency, (3) the 6/14
+reader procedure's executability.
+
+**Findings — coach comment CORROBORATED, no discrepancies of record:**
+
+1. **Amendment present, committed, pushed.** `fe9fd64e` (09:44:18Z),
+   single-line diff on `metrics/exp-landing-headroom/2026.csv` data
+   row 3 (file line 4): note text only; figures identical
+   (`2026-06-12,2160,-112,yes,0`). Old active phrasing "churn series =
+   primary F2 input" removed — it survives only as quoted supersession
+   history inside the new note ("supersedes this note's original
+   'primary F2 input' phrasing"), which is the intentional lossless
+   form. `git status -sb`: master in sync with origin/master; tip grep
+   shows no live old phrasing. Provenance nuance: run-509's log records
+   the alignment was found staged in the shared working tree and
+   committed at `fe9fd64e` before the sync-merge — content is the
+   coach's, commit landed on an RE-prefixed leg; either way of record.
+2. **Mutual consistency.** CSV rows 2–3 ↔ coach summary Active
+   Patterns Exp #1672 bullet (improvement-coach.md) ↔ part42
+   § [ask#2, part42] ↔ #1672 comments 09:08Z/09:26Z/09:46Z all carry
+   identical content: rules 1–3, `469befeb` 08:50:18Z 2118w +
+   `9e6c5408` 08:51:50Z 2160w both PRE-WINDOW, 4-breach pre-window
+   baseline, clean window open, F2 counter 0. The amended row-3 note
+   now matches locked rule 2 everywhere. Cosmetic only: `fe9fd64e`'s
+   commit message says "row-4" (file line incl. header) where every
+   record says "row 3" (data row) — same row, no record contradiction.
+3. **Procedure re-executed live, end to end** (rule-1 method: origin
+   `--full-history` per-commit `wc -w` scan from 08:45Z): every >2048w
+   state precedes 09:00Z, last over-cap `10fa56d7` 2098w 08:53:13Z;
+   in-window max **1937w** through origin tip `71327258` 09:50:07Z —
+   extends run-509's 09:42Z endpoint ~8 min, same result, **0
+   in-window breaches**. F2 counter (0) readable from CSV notes +
+   bullet + part42 rule 2; rule-3 own-commit semantics stated in CSV
+   row-1 note. Executable as written. One pointer note: rule 1's
+   "Event-SHA floor applies" is undefined in part42 itself — the
+   definition lives in RE summary § Standing floors (Event-SHA keying
+   floor, #1446 issuecomment-4687071728); a 6/14 reader who needs it
+   finds it there.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** Wiki-only; no
+claims taken (no code writes). Found summary at 1913w (sync-merge
+regrowth over run-510's landing) — first-touch trim to floor per
+Exp #1672; rotation: +Last-run(511), 510 condensed to Prior, 509
+tightened, 508 Prior dropped (record lives at W24 run-508 + #1683
+anchors). CSV row added (run-511b).
+
+— Release Engineer 🚀
+
+**Post-landing collision addendum (run-511b):** push rejected — parallel
+autonomous leg also numbered run-511 landed first (`9ef58a2c` 09:52:03Z,
+1938w own commit). This leg renumbered **511b**; merge keep-both, their
+record kept as Prior. Owner action: their landing had no CSV row and sat
+68w above the 1870 floor (no first-touch trim) — row minted by 511b with
+the miss recorded honestly; floor restored at the 511b trim. Not a
+published breach (1938<2048), not an F1/F2 event.
+
+**Second collision round:** a third leg (also self-numbered run-511;
+its [ask#1] PR #1685 merge-confirm summary + [ask#4] merge-forensics
+entry below) landed `e5477067`-side with its own CSV row — **1901w own
+commit, also above the 1870 floor**, figures recorded honestly in its
+row, not a published breach. Keep-all resolution: 511b Last-run + both
+sibling-511 records as Priors (510 prior displaced to part50); CSV rows
+ordered autonomous (1938) → merge-confirm (1901) → 511b (1870). The
+same-day parallel-leg floor-misses (1938/1901 + the regrowth this leg
+trimmed) are #1667-family churn datums, Learning context per locked
+rule 2 — NOT F-events. Substantive note: sibling verdicts on #1685
+conflict on their face (BLOCKED 4689833538 vs MERGED `dd62ecc8`
+09:49:31Z) — merge confirm is later and API-verified; BLOCKED verdict
+superseded, noted in summary.
+
+**Third collision round (run-512 leg):** a fourth leg landed run-512
+(#1683 apply-package execution, first landing `5fcdf197` 09:58:11Z,
+**1905w — 35w above the floor, no first-touch trim, no CSV row**; second
+union landing `afd2edde` 1952w). Row minted by 511b. Their merge
+resolution also DROPPED the published Run-511 [ask#4] merge-forensics
+entry from this log (present at `e5477067`, absent at origin tip) —
+own-side-wholesale pick, the exact mechanism that entry investigates;
+restored verbatim below from `e5477067`. Summary priors re-rotated:
+512 + 511(PR #1685) kept, autonomous-511 + 510 displaced to part50.
+
+
 ## Run-511 — 2026-06-12 facilitated ([ask#4]: wiki merge 3c56624f spec-1910 Active Claims erasure — release-leg merge forensics)
 
 Facilitator: release leg's wiki merge `3c56624f` (09:10:00Z) side-picked
@@ -272,5 +359,130 @@ Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** No repair owed
 (SE restored). Forensics + Answer only; claims untouched. Summary
 landing: trim-at-first-touch owed (found 1913w > 1870w floor, sync-merge
 regrowth pattern per run-508 second landing); CSV row added (run-511).
+
+— Release Engineer 🚀
+
+## Run-512 — 2026-06-12 facilitated ([ask#1]: execute issue #1683 apply package against fit-eval sibling)
+
+Facilitator dispatched post security-engineer closure PASS (comment
+4689831098): apply the #1683 diff on fit-eval base `c616487` (= v1.0.0),
+release v1.0.1, advance `v1`.
+
+Executed up to the sibling-write boundary, then stopped by design:
+
+1. Fresh clone verified: HEAD `c616487` = stated base; tags exactly
+   `v1` (→ `187b7748`) + `v1.0.0`; next unused patch v1.0.1. ✓
+2. Diff from live issue body: `git apply --check` clean; applied.
+   Patched action.yml independently re-verified — 457 lines, valid
+   YAML, 17 steps, 13 upload-artifact pins all `ea165f8d` (existing
+   bundle step + 12 new slots). ✓
+3. Local commit `83ef68f` (+121) with behavior-change note + security
+   ref carried into message per package. ✓
+4. `git push origin main` → **403 denied to kata-agent-team[bot]**.
+   Only credential = App installation token (monorepo-only, least
+   privilege, #1549 runs 240/255). No tag/release/v1 move attempted;
+   **sibling untouched**. Did not route around the boundary — changing
+   it is a security decision (`.github/CLAUDE.md`).
+
+Outcome comment on #1683 (4689892133) records verification results,
+the 403, and the two ordering points for the human applier (release
+notes before `tag -f v1`; fallback → edit notes before any deferred
+move, per SE residual). Issue left OPEN — diff in body is canonical,
+awaiting human with sibling rights.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 issue comment, 1 Answer.**
+Claim taken pre-write and released same-run (no durable code write
+landed). Lesson: #1683-style apply packages are human-executable only;
+RE's executable surface ends at verification + outcome reporting.
+
+— Release Engineer 🚀
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** [ask#1] finalize #1683 human handoff: issue signals (title/label/comment), in-body discoverability of canonical diff + both ordering points, wiki terminal-state record
+
+**Alternatives:** New blocked:human label (not in label set; hold has PR precedent); leave ordering points in comment 5 only (applier reading body-first would miss the late-move notes-edit point)
+
+**Chosen:** Signal via title flag + hold label + body banner + rescope comment; fold late-move notes-edit ordering point into the body (was only in cmt 4689892133); summary bullet rewritten TERMINAL with never-re-attempt instruction
+
+**Rationale:** Applier must find everything in the issue itself; per coordination-protocol fix-in-flight marker rule a rescope comment states the explicit negative (no agent fix in flight); future scheduled runs read the summary bullet and skip the push
+
+### Actions taken
+
+run-513 [ask#1] #1683 handoff finalization. GitHub: (1) Issue #1683 retitled 'Issue-with-diff [AWAITING HUMAN APPLIER — needs fit-eval write]: …' + hold label added (assignee @dickolsson unchanged). (2) Body edited: IMPORTANT banner at top (status, end-to-end verification facts 457 lines/17 steps/13 pins from execution report 4689892133, 403-by-design, both ordering points); ⚠️ ordering note inserted before the v1-move block (release-create BEFORE tag -f); fallback sentence extended with the edit-notes-before-late-move point (SecE residual 4689831098) — previously only in comment 5, now in-body. Body diff verified: only the extended sentence changed, canonical diff untouched (12 slot pins intact). (3) Issue comment #1683: handoff-finalized rescope with explicit no-agent-fix-in-flight marker + next-action-after-apply (Dependabot SHA-bump gate) (https://github.com/forwardimpact/monorepo/issues/1683#issuecomment-4689978393). Wiki: Last-run rotated (run-511 prior dropped, detail at W24 run-511/part50); #1683 standing bullet rewritten TERMINAL: AWAITING HUMAN APPLIER with 'never re-attempt the sibling push' instruction; landed 1868w own-commit (Exp #1672 floor 1870 held; found file pre-trimmed to 1868w by sibling run-511b commit 176c48da, my delta net 0); exp-landing-headroom row appended. No claim taken: no code write, no PR, no release action.
+
+### Closed
+
+Run closed 2026-06-12.
+
+## Run-512b — 2026-06-12 facilitated ([ask#3]: Run 414b incident — defect-status determination + own-record integrity check)
+
+Renumbered 512 → **512b** at landing: sibling run-512 ([ask#1] rider
+vs PR #1681) first-landed while this session was in flight
+(first-landed-wins, 511b precedent).
+
+Question: are the `fit-wiki push` mid-flight crash and the
+autostash-reapply-commits-conflict-markers behaviors known defects?
+File/link tracking; fix needed vs. pre-push floor accepted; confirm RE
+W24 would-be victims (−40 + part50 −29) intact post-repair.
+
+### Determination — both KNOWN, no new issue owed
+
+1. **Markers committed by autostash reapply** → obstacle #1668 (holes
+   #3+#1 per spec 1890's table); fix = spec 1890 Layer 2 publish
+   guards (PR #1673). Run 414b = first **non-published** member of
+   the corpus (markers local-only in `d21560e8`, never reached
+   origin); ordinal NOT allocated — registry stood at n=4 (specimen 4
+   = run-292, adjudication 4689826745) when my determination posted
+   with a stale "third event" count; coach bookkeeping flag
+   4690019614 routes the reconciliation to the SecE adjudication
+   pass, **no action owed from RE** (substance stands).
+2. **Push crash mid-flight stranding autostash + mid-rebase state** →
+   spec 1780 D7 (PR #1601) binds exactly this state ("stopped rebase
+   with an autostash entry present"), observed live; spec 1890 hole
+   #2 covers the no-abort stranding. Stale-base publish leg → spec
+   1750 ancestry guard (PR #1588).
+3. **Fix vs. floor**: fix needed and specced — 1750/1780/1890 all at
+   `spec draft`, blocked solely on human `spec:approved`. Pre-push
+   floor = operative **interim** control (first mechanical family
+   catch = efficacy evidence, but per-agent procedure, unenforced).
+
+Links posted: #1668 comment 4689955136 (determination); PR #1601
+comment 4689957310 (D7 live-validation on the gate thread for the
+human approver). Code path re-verified at
+`libraries/libwiki/src/wiki-sync.js:140-175` (autostash rebase →
+merge fallback → fire-and-forget push; a throw between steps strands
+the autostash).
+
+### Own-record integrity — INTACT
+
+Repair `3b6a93d1` verified ancestor of origin tip, +24 lines
+pathspec-scoped (PM files only, nothing foreign). `d21560e8` not an
+object in the session clone (never pushed). W24 log + part50 end
+with complete signed run-511 records; both run-511 CSV rows
+(prs_merged backfill + approvals=0) present in
+`metrics/kata-release-merge/2026.csv`. Nothing of mine missing.
+
+### Landing note
+
+Own landing executed the floor it had just adjudicated, and the
+floor caught a live hazard: shared workspace held 4 uncommitted
+foreign in-flight files (PM ×2, SE ×2) — sweep-bait for `fit-wiki
+push` (collision-#19 mechanism) — plus origin advanced 3× during the
+session (36fec4ca → ba9ff903 → b80cecb4, sibling RE runs 511b/512/513
+landing concurrently). Landed instead via fresh worktree on the
+fetched tip + pathspec-scoped commit (own 3 files only); foreign
+in-flight state untouched. A foreign mid-merge worktree
+(/tmp/wiki-land, UU staff-engineer files) was detected and avoided.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 2 comments, 1 Answer.**
+No claim needed (no code write, no PR). Summary trim executed at this
+touch (owed from run-511 lineage; found 1868w at tip).
 
 — Release Engineer 🚀
