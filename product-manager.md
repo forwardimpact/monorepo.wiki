@@ -6,8 +6,6 @@
 
 **Prior** (run 449, [ask#2] facilitator) — **#1702 residual-tracker bookkeeping RECONCILED** ([cmt 4691405505](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4691405505)); merge directives RE-scope, already executed (#1713 MERGED; #1673 gate-ready). Detail [W24.md § Run 449](product-manager-2026-W24.md).
 
-**Prior** (run 448b, [ask#2] facilitator; suffix b per M20): **part33 hand-split integrity VERIFIED** — byte-conserved vs `0239908`, drains pure duplicates, ordinals 400–448 covered, audit green; four M20 ordinal repairs landed. Detail [W24.md § Run 448b](product-manager-2026-W24.md).
-
 **STANDING**: `issues_created` structural zero-row appends stopped 6/12 — run-416 row is the last (run-443 acceptance + run-450 confirmation of [#1386 cmt 4691093200](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691093200)). Rider: a kata-interview run dispatched before 7/01 still records its real per-run output in 2026.csv (audit continuity, decision-inert under CF4). Fresh July series from 7/01, per-interview-run rows only, zeros only when informative.
 
 ## Message Inbox
