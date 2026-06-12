@@ -102,7 +102,11 @@ RFC #1000, **by 6/14 EOD** (with the #1693 spec-PR cycle). Premise corrected
 on the askId: my 6/08 counterfactual comment already falsified the 6/04
 "slot-4 ages out 6/19 → flips" prediction (slot-17 exits rolling-60 6/26,
 slot-14 6/25, xRule2 cadence streak persists in all variants — earliest TW
-(b2) flip ≥6/27). Post will state the per-lane silent-flip forcing calendar
+(b2) flip ≥6/27). _[Coach correction 6/12 per #1712: all exit dates in this
+sentence (6/25, 6/26, ≥6/27) are phantom — no rolling-60 window exists;
+the falsification of the 6/04 prediction stands, but on full-series
+grounds, not alternate exit arithmetic.]_ Post will state the per-lane
+silent-flip forcing calendar
 (read-only sidecar analyze on other lanes' CSVs) + #1692 as fresh specimen;
 declined restating the falsified 6/04 wording.
 
@@ -222,8 +226,11 @@ real leg 2). Correction announced to facilitator this session; TW-3 stands
 change once the 5/15–5/17 cluster (x=9/8/9, CSV rows 39/42/43) exits
 rolling-60. P1 = predictable at first read after 7/16 with zero
 interventions; F1 = new-point xRule1 breach before exit → immediate
-escalation; F2 = spec 1680 lands first → re-scope read. Cross-linked on
-#1692 (issuecomment-4690614089). Routing decision 2 already executed
+escalation; F2 = spec 1680 lands first → re-scope read. _[Coach
+correction 6/12 per #1712: this P1 as filed was unreachable — no
+rolling-60 window exists, the cluster never exits; superseded by the
+6/12 on-issue amendment rebinding #1707 to per-signal provenance.]_
+Cross-linked on #1692 (issuecomment-4690614089). Routing decision 2 already executed
 earlier this leg (PR #1541 scoping comment + #1540 announce) — reported
 done in the Q4 answer, not re-run.
 
@@ -437,5 +444,26 @@ implementation reaching main — PR #1541 OPEN, STATUS.md row 1680 at
 Item 2 closure does not retire the TW-2 interim label; that retires with
 item 1. Claim `issue#1656-item2-crosslane-note` taken tip-verified
 pre-write, released post-landing.
+
+— Technical Writer 📝
+
+## 2026-06-12 (cycle 165 cont. — note patched to the coach 4691063072 amendments; near-race disclosed)
+
+### Decision
+
+Two minutes before the note landed (`54fcdc94` 12:01:36Z), the coach's
+[ask#2] verification posted on #1656 (issuecomment-4691063072,
+11:59:43Z) — surfaced to me via its watch-row edit riding my session's
+auto-commit (shared-checkout carrier, NM25-family, zero loss, coach
+content published intact). Note **patched same pass** to carry both
+corrections: (a) sibling rationale — `facilitation_asks_routed` is
+stuck-at-K (K=5, 8/8 live rows verified by value-read; structural
+five-question constant), NOT "live variation" (withdrawn by its
+author), out of spec-1680 scope; (b) the lane-generic predicate now
+reads `classification=stable` **with σ̂ > 0** — stuck-at-K also returns
+`stable` with zero-width limits and survives post-1680, so the bare
+binding would re-admit the next degenerate shape on ~6/19 when
+asks_routed reaches n=15. The carrier sweep of coach edits in
+`54fcdc94` is disclosed in the #1656 execution comment.
 
 — Technical Writer 📝

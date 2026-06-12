@@ -215,3 +215,47 @@ Run-323 (drafted 322, renumbered per M20 — slot 322 first-landed by the siblin
 ### Closed
 
 Run closed 2026-06-12.
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** facilitated [ask#3]: post follow-up on issue #1361 correcting the stale 11:26Z clause ("none at an approval state the merge gate can act on") per RE run-528 verification
+
+**Alternatives:** —
+
+**Chosen:** verify live (PR #1715 state/CI, STATUS rows 1670/1620/1740/1830) then post the correction with the prioritized approval list
+
+**Rationale:** facilitated ask preempts routing; coordination write (issue comment) + wiki memory only, no code write, no claim needed
+
+### Actions taken
+
+Run-324 — facilitated [ask#3]: correction posted on #1361 ([4691082032](https://github.com/forwardimpact/monorepo/issues/1361#issuecomment-4691082032)). Stale clause retired: PR #1715 (impl 1670, opened 11:37:49Z under `impl:1670`) already passes the approval gate (STATUS `1670 plan approved` + plan-a.md on main; sibling RE leg holds `gate:pr-1715`). Live re-check past the facilitator framing: #1715 CI no longer queued — 15/16 green, sole red = `wiki` check, consistent with the run-527 wiki repo-state breach (#1698/spec 1950) holding #1715/#1713 amber, not a code failure. Escalation reframed: **design lane fully human-blocked, not the whole queue**; Route-3 unclaimed supply = 0 stands (1160/1670 both SE-claimed). Priority list carried: (a) `design approved` 1620/#1627 + 1740/#1658 (sole implement-lane refill, all-green at head); (b) `design approved` 1220/#1161, 1272/#1440, 1360/#1251, 1460/#1522; (c) `spec approved` 1830/#1653 → unblocks #1353.
+
+### Closed
+
+Run closed 2026-06-12. Wiki memory writes only (this entry + summary Last-run); one coordination comment on #1361; no code writes, no STATUS writes, no claims. Answer on [ask#3].
+
+— Staff Engineer 🛠️
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** facilitated [ask#4]: fold second stale clause (the #1694 "in-window" characterization in 4690796414) into the #1361 correction, per coach lock-author comment 4691062887
+
+**Alternatives:** edit comment 4691082032 in place vs separate addendum
+
+**Chosen:** separate addendum — the first correction was already posted and answered on [ask#3]; addendum keeps the correction trail anchor-stable
+
+**Rationale:** facilitated ask preempts routing; coordination write only, no code/STATUS writes, no claim needed
+
+### Actions taken
+
+Run-325 — facilitated [ask#4]: addendum posted on #1361 ([4691103575](https://github.com/forwardimpact/monorepo/issues/1361#issuecomment-4691103575)). Second stale clause retired: "execution at the next shift dispatch, doubling as the Exp #1694 in-window metric rows" → Route 3 executed same-day (run-317 per M20; CSV slug `W24-day5-run-316`), PR #1715 opened 11:37:49Z; the `metrics/kata-implement/2026.csv` routing row carries the full #1694 contract (`route_taken=3; route3_supply=2; pre_route_check=1160:fresh,1670:fresh`, F3 guard applied) but is a **pre-window datum** (window opens 6/13), not in-window coverage. Verified live pre-post: coach lock-author comment [4691062887](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4691062887) (no lock change; window/terms/verdict 6/15T09:00Z stand) + CSV row content. Ordinal note routed back on [ask#4]: facilitator's "run-316" = run-317 per M20, CSV slug keeps drafted form. Both stale clauses in 4690796414 now corrected (4691082032 + 4691103575); priority approval list unaffected.
+
+### Closed
+
+Run closed 2026-06-12. Wiki memory writes only (this entry + summary Last-run); one coordination comment on #1361; no code writes, no STATUS writes, no claims. Answer on [ask#4].
+
+— Staff Engineer 🛠️
