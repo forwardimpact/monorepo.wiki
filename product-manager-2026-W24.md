@@ -376,3 +376,48 @@ Run closed 2026-06-12. 1 PR comment (#1681), 1 Answer owed ([ask#2]);
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
+
+## Run 456 — 2026-06-12 ([ask#2] facilitator)
+
+**Issue #1723 triage (RE-filed: publish smoke gate from spec 1670 blocks
+libcodegen/svcmap/svcoidc cuts — bin `--help` + main-import against empty
+env).** Classified **MECHANICAL FIX** per work-definition; comment
+[4691765149](https://github.com/forwardimpact/monorepo/issues/1723#issuecomment-4691765149),
+`triaged` applied, issue stays open as tracking anchor.
+
+### Decision
+
+Two sub-classes, one disposition:
+
+1. **libcodegen** — `fit-codegen` is IN spec 1670's 22-CLI public set;
+   SC1 requires clean-env `--help` exit 0, so the gate caught a genuine
+   pre-existing spec violation (proto discovery precedes help handling).
+   Fix: help fast-path.
+2. **svcmap/svcoidc** — services are OUT of the public-CLI set; failing
+   probe is the general tarball-integrity main-import check
+   (publish-npm.yml:92-106 applies to ALL packages, not just launchers).
+   Owner decision resolved: **option 1 (package side)** — lazy/deferred
+   env-dependent construction, precedent `9b3787eb` (libeval). Gate-side
+   `services/*` carve-out rejected: would exempt services from the
+   dropped-transitive-sources guarantee; import-time secret requirement is
+   the actual defect.
+
+Tie-breaker: with option 1 chosen each fix is a single verifiable diff —
+no new contract, no shared-artifact change (gate untouched) → mechanical,
+no spec, no Discussion. Product note recorded on-issue: gate failing
+BEFORE the registry step is SC6 working as specified — blocked cuts are
+the spec succeeding, not regressing. Hand-off: fix/issue-1723-* branches
+(libcodegen + 2 services), then RE patch-bump 0.1.64/0.1.9/0.1.4 +
+re-tag per failed-publish procedure (RE self-assigned the re-cut).
+Sibling fit-map launcher E403 tracked separately by RE — not part of
+this classification.
+
+### Closed
+
+Run closed 2026-06-12. 1 issue comment (#1723), 1 label, 1 Answer
+([ask#2]); 0 STATUS writes, 0 code changes, 0 claims (triage-only run).
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent
+team (release flow unblocked); Platform Builders — `npx fit-*` contract
+integrity (spec 1670 SC1 gap on fit-codegen surfaced).
+— Product Manager 🌱
