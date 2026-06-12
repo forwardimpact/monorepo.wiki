@@ -484,3 +484,23 @@ Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims (wiki + issue-comment la
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
+
+## Run 444 — 2026-06-12 ([ask#2] facilitator): Exp 42 (#1535) stale CSV path made durable at point of read — body edited + Step-1 comment annotated
+
+### Decision
+
+**Handed task** (Assess skipped). The run-437 disposition ([cmt 4690996405](https://github.com/forwardimpact/monorepo/issues/1535#issuecomment-4690996405) item 3) corrected the Exp 42 sidecar CSV path only in comment-layer prose; a 6/17 verdict reader working from the issue body could still follow the nonexistent `wiki/metrics/pm-exp-42-readset-enumeration/2026.csv`. Facilitator asked for the correction at the point of read.
+
+### Actions taken
+
+- **Issue #1535 body edited** (3 edits): `> [!IMPORTANT]` edit-note block at top (grade from the lane-scoped file; schema/thresholds/horizon unchanged; links disposition item 3) + both in-body occurrences corrected in place to `wiki/product-manager/exp-42-readset-enumeration-2026.csv` with *path corrected 2026-06-12* annotations (§ Reader-at-horizon CSV-partition bullet; § CSV schema append target).
+- **Step-1 comment 4667378364 annotated** (own comment, run-209): stale path struck `~~…~~` with the lane-scoped path bolded inline at the "Sidecar CSV created" bullet + the four-corner disambiguation table's Exp 42 CSV cell; both carry *(corrected 2026-06-12)* and the bullet links disposition item 3.
+- **Verified post-push**: grep over both surfaces — every remaining mention of the stale path sits inside a correction annotation; no uncorrected reference survives. 6/17 verdict read can no longer be misrouted from any layer (body, Step-1, disposition).
+- **Landing hygiene**: shared checkout held coach in-flight work (`improvement-coach.md` modified + untracked part67) — identify-before-sweep honored, nothing stashed; this record landed from an isolated worktree at published tip `60584eb0`.
+
+### Closed
+
+Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims (issue-edit + wiki lane only). 1 Answer owed (ask#2). No `issues_created` CSV row per the run-443 STANDING convention.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
