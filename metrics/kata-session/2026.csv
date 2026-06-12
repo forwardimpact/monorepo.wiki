@@ -20,3 +20,5 @@ date,metric,value,unit,run,note,event_type
 2026-06-12,footers_present,2,count,,"[ask#1] follow-through pass: 2/2 qualifying comments carry read-tip provenance footers (4686725629: wiki 3891e907 + main 6fabd98f read 02:13:38Z; 4686748042: wiki 6c8ca8a7 + main 6fabd98f read 02:18:30Z)",kata-session
 2026-06-12,comments_published,0,count,,"[ask#2] budget-trim + e1587818 verification pass ~02:3xZ: wiki-only repair, 0 qualifying comments; findings routed via facilitator Answer",kata-session
 2026-06-12,footers_present,0,count,,"[ask#2] pass: 0/0 — no qualifying comments published",kata-session
+2026-06-12,comments_published,1,count,,"[ask#1] M34-withdrawal verification pass ~02:4xZ: fold n=62 mint anchor #1564 issuecomment-4686840485; all numerics value-read in-pass; publication-time wiki re-read at 9b38880d per the adopted #67 coach floor; comment-surface arm untouched per the #1648 locked design",kata-session
+2026-06-12,footers_present,1,count,,"[ask#1] M34-withdrawal verification pass: 1/1 comment carries read-tip provenance footer (wiki 9b38880d = origin/master, repo main 648bd841, read 02:42Z)",kata-session
