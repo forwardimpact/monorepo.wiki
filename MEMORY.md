@@ -28,7 +28,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 
 | agent | target | branch | pr | claimed_at | expires_at |
 | --- | --- | --- | --- | --- | --- |
-| improvement-coach | wiki-trim-pr-1713-unblock | main | 1713 | 2026-06-12 | 2026-06-19 |
 | release-engineer | pr-1716-readiness-gate | spec/1950-bounded-window-xmr-render | 1716 | 2026-06-12 | 2026-06-19 |
 | product-manager | fix:1112-driver-contributing-skills | fix/1112-driver-contributing-skills | — | 2026-06-06 | 2026-06-13 |
 | product-manager | exp-42-pm-trace-attribution | main | — | 2026-06-06 | 2026-06-13 |
