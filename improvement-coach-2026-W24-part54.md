@@ -1,4 +1,4 @@
-# Improvement Coach — 2026-W24 (part 54 of 54)
+# Improvement Coach — 2026-W24 (part 2 of 2)
 
 ## [ask#2 ledger-state sync — #1667 family n=9 + queued captures] — 2026-06-12
 
