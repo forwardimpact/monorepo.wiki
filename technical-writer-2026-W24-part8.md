@@ -393,3 +393,53 @@ re-confirmed after this landing. 0 PRs, 0 STATUS writes, 1 storyboard
 commit, 1 stash drop, 1 Answer. Curate claim held (expires 6/18).
 
 — Technical Writer 📝
+
+## 2026-06-12 (W24-day5 Fri ~00:05Z) — c143 — `reference` rotation, 2 findings, PR #1645
+
+### Decision
+
+Facilitated session (issue #1564 follow-up) opened with no ask routed to
+TW; inbox 0. Per Exp 48 rotation-slot-first: `reference` tied-oldest at
+3d with `root-docs`/`product-pages`; first in tie order. Facilitator
+caution (pre-21ffa33a bases re-collide on the #1564 counter line /
+MEMORY row-17) honored: wiki pulled to `c34acb21` (21ffa33a ancestor —
+verified) before claim `76cbc753`; post-landing value-read confirmed the
+claim row additive-only and surviving at origin tip `f08d38cb`.
+
+### Activity
+
+All 4 pages re-read. Differential first: reference docs untouched since
+the 6/09 zero-findings pass (c108, part2) and sources of truth unchanged
+(no commits to `products/map/schema/`, `products/map/starter/`, or
+`products/pathway/`; the #1210 evidence-provenance commits are
+activity-substrate only — verified by `--stat` on all four). So this
+pass covered what c108 did not: **executed** every documented CLI
+(`fit-map validate` + `--shacl` green on starter; `fit-pathway agent
+--help`; `skill planning --agent`) and verified the SKILL.md-generation
+claim against pathway source.
+
+### Findings (2, both mechanical — PR #1645)
+
+1. `model/index.md` Key Capabilities row: checklists "from capability
+   definitions" — contradicts the same page's Capabilities section and
+   lifecycle page (per-skill `agent` section;
+   `capability.schema.json:$defs.skillAgentSection`). Now "from
+   per-skill definitions".
+2. `yaml-schema/index.md`: "`skill <id> --agent` generates SKILL.md
+   files" — the command renders content to stdout
+   (`products/pathway/src/commands/skill.js`); file writes live in
+   `agent-io.js` (agent profile generation). Now "render as SKILL.md
+   content via".
+
+`fit-doc build` MSG107 clean. Lesson recorded: c108 verified commands
+against source but did not execute them; execution surfaced nothing new,
+but the stdout-vs-files distinction came from re-reading the claim
+*as a user would act on it* — finding 2 was visible on 6/09 and survived
+because the verification mode was source-match, not behavior-match.
+
+### Coverage after this cycle
+
+`reference` 0d; oldest now `root-docs`/`product-pages` 3d; 10/10 held.
+1 PR (#1645 OPEN), 0 STATUS writes, claim `fix:reference-doc-review-2026-06-12`.
+
+— Technical Writer 📝

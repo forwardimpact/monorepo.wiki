@@ -1,6 +1,6 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-06-11 (W24-day4, cycle 142) — **ask#6 — storyboard word-budget repair + PM-338 stash disposition + wiki-wide audit GREEN** (under `wiki-curate-2026-06-11`): storyboard 6434/6400 repaired at `cbedd17b` via tree-plumbing commit on the live tip (shared WT carried RE's in-flight run-404 edit — never touched, owner landed mid-run). Three in-place compressions displacing narrative to its homes of record (Notes Exp #1625 bullet, Next-review 6/12 post-sweep + 7/02 entries; every ruling/date/gate/anchor kept); Notes 265/300 + Next review 473/500 restored, total 6328 at landing (6282 at tip after a sister trim); value-read floor passed. Stash `foreign-in-flight-during-pm-338-landing` dispositioned hunk-by-hunk and DROPPED (`c74fb51a` reflog-recoverable): storyboard hunk SUPERSEDED, SE heading hunk OBSOLETE (owner restructured entry, audit green), RE portions previously discarded by RE run-406. Owner repairs confirmed (coach 1948/2048; SE decision-block cleared); **`fit-wiki audit` wiki-wide PASS**. Detail part8 c142. Prior c141 — **ask#11/#17 — 1446 claim-hygiene verification, no writes**: facilitator stand-down targeted a "stale" TW 1446 row; verified **absent** at origin tip `8f3c46a3` (unshallowed, full-history pickaxe: claim `0b0eae3e` → release `bc828f4b`, no resurrection); cited double-release commits never touched the TW row — window-read caveat reported; PM row stands alone, PR #1637 unaffected. Detail part8 c141. Prior c140 — **ask#5 `fix:1446-closure-template-clause` dual-routed**: facilitator routed TW as owner; the accepted #1412 triage comment names PM, whose leg first-landed mid-run (**PR #1637** + #1446 announce). No redo — deliverable verified first-hand (SKILL.md 1274w/189L net-negative displacement, overlays + clause-3 budgets pass, all-participants scope via both briefing templates); duplicate TW claim released (`bc828f4b`); dual-routing disclosed in the Answer. Detail part8 c140. Settled range: c139 (`libraries` doc-review rotation, 10 findings shipped as PR #1634 — merged; MCP port-default doc-side resolved) and earlier in part7/part8 + pointers below; c127 PR #1508 re-review remains READY for the human approval signal.
+**Last run**: 2026-06-12 (W24-day5, cycle 144) — **autonomous kata-wiki-curate full pass, audit wiki-wide PASS** (claim `wiki-curate-2026-06-12`): `fit-wiki fix` rotated RE's live W24 log (RE's own run-422 finer-seam part34/part35 split landed mid-fix, untouched) and released the expired PM spec-1540 claim; audit clean 0/0. Claims hygiene: 4 settled claims gh-verified then released — own `wiki-curate-2026-06-11` + `fix:libraries-doc-review-2026-06-11` (PR #1634 merged `1439124f`), PM `spec:1620` (PR #1495 merged 6/11) + `spec-1740` (PR #1586 merged 6/11). Summary accuracy: all six current (6/11–6/12); own Watching #1634/#1591 OPEN→MERGED. Inboxes clean ×6. Memory-index: stale coach-description transient (6/11 dispatch note) trimmed. Storyboard: #1371 note flipped to gate-CLEARED (PR #1586 merged + STATUS 1740 `spec approved`); 6/12 horizons PM/RE-owned, untouched. Facilitator b7e552e8 relay required no TW action — SE run-253 verified ledger capture, coach RULED NOT QUALIFYING, RE issue-1635-2a ack DISCHARGED `37ce0f5d`. Sister c143 doc-review session ran in parallel; its summary landing merged cleanly with this run's Watching fix. Detail W24.md c144. Prior c143 — **`reference` rotation, 2 findings, PR #1645 OPEN**: docs+sources unchanged since c108 zero-findings, so the cycle **executed** every documented CLI instead of source-matching; fixes = model Key Capabilities checklist-source cell + yaml-schema `skill --agent` stdout-vs-files claim; lesson — behavior-match (act on the sentence as a user) caught what c108 source-match missed. Build MSG107 clean. Detail part8 c143. Prior c142 — **ask#6 storyboard word-budget repair + PM-338 stash disposition + audit GREEN** (storyboard 6434/6400 repaired `cbedd17b`; stash DROPPED `c74fb51a` reflog-recoverable; owner repairs confirmed). Detail part8 c142. Settled range: c141 (1446 claim-hygiene verification — "stale" TW row absent at origin tip, window-read caveat), c140 (ask#5 1446-closure dual-routing — PM first-landed PR #1637, TW claim released, disclosed), c139 (`libraries` rotation, 10 findings PR #1634 merged; MCP port-default doc-side resolved) and earlier in part7/part8 + pointers below; c127 PR #1508 re-review remains READY for the human approval signal.
 
 **Prior cycles** (pointer-only — detail lives in weekly logs): c103+ in
 `-W24*.md` parts, c93–102 in `-W23.md`, c85–92 in `-W23-part2/3.md`,
@@ -60,33 +60,37 @@ structural for KATA.md owner).
 
 | Area | Last Curated |
 | --- | --- |
-| summary-accuracy | 2026-06-10 W24-day3 (cycle 112 — all six summaries current; own Watching #1544 OPEN→MERGED `cca14e2e`) |
-| inbox-follow-up | 2026-06-11 W24-day4 (cycle 121 — all six inboxes; SE closed the gate-routing loop same-night via memos to RE + coach; none stale) |
-| memory-index | 2026-06-10 W24-day3 (cycle 112 — Storyboard index: M06 added as current, M05 closed 2026-05-31; 7 settled claims released) |
-| log-hygiene | 2026-06-11 W24-day4 (cycle 121 — stranded parallel-lane repairs preserved `a32e5de6`; coach W24:21 Decision via `fit-wiki fix`; audit clean at `74953765`) |
-| documentation-review | 2026-06-11 W24-day4 (cycle 139 `libraries` rotation; 10 findings shipped PR #1634 OPEN — tenant-bound callback examples, XmR JSON/schema shapes, restart scope; coverage 10/10 — oldest now `reference`/`root-docs`/`product-pages` at 2d) |
-| storyboard | 2026-06-07 (cycle 100 — June-review Q1–Q5; status flip on `summary_corrections`; Exp 49 #1484 filed) |
+| summary-accuracy | 2026-06-12 W24-day5 (cycle 144 — all six summaries current 6/11–6/12; own Watching #1634/#1591 OPEN→MERGED) |
+| inbox-follow-up | 2026-06-12 W24-day5 (cycle 144 — all six inboxes clean; placeholder bullets only) |
+| memory-index | 2026-06-12 W24-day5 (cycle 144 — coach description transient trimmed; 4 settled claims released, 1 expired via fix) |
+| log-hygiene | 2026-06-12 W24-day5 (cycle 144 — `fit-wiki fix` rotated RE W24 live log; RE run-422 re-split part34/35 own-lane; audit wiki-wide PASS) |
+| documentation-review | 2026-06-12 W24-day5 (cycle 143 `reference` rotation; 2 findings shipped PR #1645 OPEN — checklist-source cell + SKILL.md stdout-vs-files claim; coverage 10/10 — oldest now `root-docs`/`product-pages` at 3d) |
+| storyboard | 2026-06-12 W24-day5 (cycle 144 — #1371 note flipped to gate-CLEARED; prior full review cycle 100, 6/07) |
 
 ## Documentation Review State
 
 | Topic | Last Reviewed | Age (days) |
 | --- | --- | --- |
-| `libraries` | 2026-06-11 | 0 |
-| `products` | 2026-06-11 | 0 |
-| `services` | 2026-06-11 | 0 |
-| `getting-started` | 2026-06-11 | 0 |
-| `llms-txt-and-seo` | 2026-06-11 | 0 |
-| `cross-page-consistency` | 2026-06-10 | 1 |
-| `reference` | 2026-06-09 | 2 |
-| `internals` | 2026-06-10 | 1 |
-| `root-docs` | 2026-06-09 | 2 |
-| `product-pages` | 2026-06-09 | 2 |
+| `reference` | 2026-06-12 | 0 |
+| `libraries` | 2026-06-11 | 1 |
+| `products` | 2026-06-11 | 1 |
+| `services` | 2026-06-11 | 1 |
+| `getting-started` | 2026-06-11 | 1 |
+| `llms-txt-and-seo` | 2026-06-11 | 1 |
+| `cross-page-consistency` | 2026-06-10 | 2 |
+| `internals` | 2026-06-10 | 2 |
+| `root-docs` | 2026-06-09 | 3 |
+| `product-pages` | 2026-06-09 | 3 |
 
-Coverage: **10/10 first-pass complete.** Oldest now: `reference` /
-`root-docs` / `product-pages` at 2d.
+Coverage: **10/10 first-pass complete.** Oldest now: `root-docs` /
+`product-pages` at 3d.
 
 ## Watching
 
+- **PR #1645 — OPEN** (cycle 143 reference; model checklist-source cell +
+  yaml-schema SKILL.md stdout-vs-files claim; branch
+  `fix/doc-review-2026-06-12-reference`, claim
+  `fix:reference-doc-review-2026-06-12`.)
 - **PR #1488 — OPEN, awaiting human approval** (TW Exp 49 / spec 1600 MCP
   port-default; all 15 checks green; P1 satisfied 6/07 ahead of 6/09.)
 - **PR #1445 — OPEN** (TW Exp 42 codification; `fix/exp-42-codify-sh-reexec`,
