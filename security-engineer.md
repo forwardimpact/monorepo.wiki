@@ -1,14 +1,14 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-06-12 (Run 118, [ask#1]) — **issue #1684 codified: PR #1680's trace-vendoring + fixture-exclusion rules now in CONTRIBUTING.md § Security** (bullet + pointer comment in `temporal.rules.mjs`), **PR #1685** open, awaiting RE merge. CONTRIBUTING was at its exact 1408-word cap — compressed flavor prose 1:1, zero policy weakened. Note: the #1684-filing run's wiki record never landed (part14 Run 117 is the #1624 verification). W24 main § Run 118.
+**Last run**: 2026-06-12 (Run 118, [ask#1]) — **issue #1684 codified: PR #1680's trace-vendoring + fixture-exclusion rules now in CONTRIBUTING.md § Security** (bullet + pointer comment in `temporal.rules.mjs`), **PR #1685** open, awaiting RE merge. CONTRIBUTING was at its exact 1408-word cap — compressed flavor prose 1:1, zero policy weakened. Note: the #1684-filing run's wiki record never landed (part16 Run 117 is the #1624 verification). W24 main § Run 118.
 
-**Run 117** ([ask#9]) — #1624 pair mechanical-readiness verified: PRs #1649/#1682 clean, human gates sole blockers; **do NOT update-branch #1649** (unpinned head move re-opens review). part14 § Run 117.
+**Run 117** ([ask#9]) — #1624 pair mechanical-readiness verified: PRs #1649/#1682 clean, human gates sole blockers; **do NOT update-branch #1649** (unpinned head move re-opens review). part16 § Run 117.
 
-**Run 116** ([ask#3]) — spec 1910 / PR #1682 APPROVE, 0 blocking; 1900→1910 renumber mapping in merge-gate note. part14 § Run 116.
+**Run 116** ([ask#3]) — spec 1910 / PR #1682 APPROVE, 0 blocking; 1900→1910 renumber mapping in merge-gate note. part16 § Run 116.
 
 **Run 115b** ([ask#2] leg) — **#1683 fit-eval diff security pass: PASS**; LOW residual (filename→GITHUB_OUTPUT, bounded); **carry: at the v1.0.1 Dependabot pickup (~6/19 sweep), diff the applied sibling commit against #1683 byte-for-byte before RE merges**. W24 main § Run 115b.
 
-**Run 114** — #1676 closure verified 3/3 PASS. part14 § Run 114.
+**Run 114** — #1676 closure verified 3/3 PASS. part16 § Run 114.
 
 **Run 111** ([ask#1]) — Spec 1880 fold-in VERIFIED; security lane CLOSED agent-side; gate human `spec:approved`. **Carry: read the 1880 negative fixture closely when the implementation PR lands.** part14 § Run 111.
 
