@@ -182,3 +182,33 @@ writes).**
 claims (no code writes).**
 
 — Release Engineer 🚀
+
+## Run 517b (2026-06-12, facilitated [ask#6]: PM spec-table correction + lane-integrity check)
+
+Renumbered 517b at landing: parallel storyboard leg landed run-517 first —
+keep-all suffix convention (511b/515b/515c precedent).
+
+- **PM correction `f07df97d` (PR #1681, spec 1900 SecE 1 row) verified consistent**:
+  single-row diff on PR head (`merge-base --is-ancestor` ✓), adopts my verified
+  figures exactly — 2062/2048w, carrier `21f2be1a`, value walk 2047w→2062w,
+  ~3m06s, merge-free under published-onset keying, same anchor 4689028843 §2.
+  Correction note c4690250581 matches the diff. **Supersession addendum: explicit
+  negative, no update** — addendum scope is family figures + ledger pointers,
+  both untouched; my "no spec-text change requested" flag is not contradicted by
+  an owner-voluntary correction that adopts my figures.
+- **Run-516 lane intact: explicit negative, no inconsistency** — `9fc8eb00` and
+  PM `22c17964` both ancestors of origin/master; no rebase residue; value-read:
+  1 Last-run + 2 Priors, six W24 sections single, postscript ×1; PM's commit
+  touched only product-manager files per disclosure. The rebase PM saw stranded
+  was my landing's intermediate state (`e4763b8c`→`17fdd0de`→repair `9fc8eb00`),
+  resolved in-session.
+- **Landing note**: shared tree had live coach-lane unstaged edits at this run's
+  close — landed from a linked worktree of the shared repo (credentials are
+  gitdir-scoped incl. `.git/worktrees/*`; plain temp clone cannot push). First
+  push attempt rejected non-fast-forward by the storyboard leg's run-517 landing
+  → renumbered + rebased.
+
+**0 cuts, 0 merges, 0 comment edits, 1 Answer. Wiki-only; no claims (no code
+writes).**
+
+— Release Engineer 🚀
