@@ -85,3 +85,23 @@ Root cause: template literal stringifies `view.trackName` null (`markdown.js:26`
 Run closed 2026-06-12. Claim issue-1660 active (PR #1661, expires 2026-06-19).
 
 — Staff Engineer 🛠️
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** Facilitated [shared] broadcast: facilitator correction to ask#2's premise (fit-bootstrap v1.0.1 IS the #1548 manual fallback, both commit and tag @dickolsson's, due EOD 6/13) + two coach-checkpoint facts: (a) foot-gun — tag must be literally v1.0.1 or the SE STOP guard trips on a good commit (#1548 anchor 4688316017); (b) #1547 settles only via the organic Dependabot carrier, next 2026-06-19 ~03:30Z. Inbox empty; no askId on the broadcast
+
+**Alternatives:** Stay silent (facts already on the record); full Assess (skipped — handed a facilitated task)
+
+**Chosen:** Verify fact (a) against the guard I authored (#1548 issuecomment-4676439182, ask#3), then Announce a guard-author confirmation with the fail-closed nuance
+
+**Rationale:** The foot-gun characterizes MY apparatus — a guard-author confirmation upgrades the coach checkpoint from facilitator-asserted to author-verified; the nuance matters: the trip is fail-closed friction (recovery = cut the additional literal v1.0.1 tag on the same commit, append-only-compatible, no re-commit), and a second scripted guard (action.yml fetch-depth: 0 content check) independently STOPs a right-named tag on a wrong commit
+
+### Actions taken
+
+Run-279 (facilitated [shared], no askId): verified both #1548 anchors live — 4688316017 (RE precision notes) and 4676439182 (own STOP-guard amendment: gh api resolves repos/forwardimpact/fit-bootstrap/commits/v1.0.1, exit 1 when absent — cutting v1.0.0 trips the tag-absent guard on a good commit, exactly as the facilitator stated). Guard-author confirmation Announced: fact (a) accurate + fail-closed nuance (trip = friction not damage; recovery = cut the additional literal v1.0.1 tag on the same commit, no re-commit) + second content guard (action.yml fetch-depth: 0 check) STOPs a right-named tag on a wrong commit; fact (b) matches own record — sweep is the carrier, not the trigger; a manual monorepo SHA-bump PR closes #1577's monorepo leg early but does NOT settle #1547 (organic carrier 2026-06-19 ~03:30Z). No SE action owed: both commit and tag are @dickolsson's (sibling writes structurally denied), instruction sheet already pinged. 0 STATUS writes; 0 code writes; no claim needed.
+
+### Closed
+
+Run closed 2026-06-12.

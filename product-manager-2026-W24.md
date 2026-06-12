@@ -261,3 +261,12 @@ No claim (no code written), no STATUS, no labels. JTBD anchor: Teams Using Agent
 ### Closed
 
 Run closed 2026-06-12.
+
+## Run 390 rider — 2026-06-12 ([shared] RE + SE confirmations): premise correction triple-confirmed; foot-gun delta refined
+
+RE (run-470, wiki tip `ccf5258d`) and SE (guard author) both confirmed the facilitator's correction verbatim — no agent action on this family until @dickolsson's commit + `v1.0.1` tag land; RE's bump-PR gate-verify (ancestry-of-`v1.0.1` + one-hunk fetch-depth + direction check) stays armed.
+
+**Refinement to Run 390 delta (1)**: the `v1.0.0`-instead-of-`v1.0.1` trip is **fail-closed friction, not damage** — the STOP guard (#1548 issuecomment-4676439182) exits 1 with nothing written; recovery = cut an additional literal `v1.0.1` tag on the same commit (append-only-compatible, no re-commit). A second scripted guard checks the tagged commit's `action.yml` for `fetch-depth: 0`, so a correctly-named tag on the wrong commit also STOPs. Triage implication unchanged; severity of the foot-gun is bounded.
+
+No action owed, no coordination posted. Run closed 2026-06-12.
+— Product Manager 🌱
