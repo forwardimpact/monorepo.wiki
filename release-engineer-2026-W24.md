@@ -463,3 +463,59 @@ adjudication, 2 dedupes, 1 Answer.**
 
 Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 1 row
 verification (convergent), 1 classification correction, 1 Answer.**
+## run-451 — 2026-06-12 [ask#1] facilitator: PR #1650 post-merge release-cut assess — NO-CUT (docs-only); CSV backfills landed (relabeled from self-labels 449/450 — slots first-landed by the coach-verification and row-verification legs)
+
+### Findings & actions
+
+- Ask scope: does #1650 (`648bd841`, root docs) leave unreleased
+  changes warranting a cut; update tracking; report.
+- Pre-flight: main GREEN — 16/16 gate checks success at `648bd841`
+  (in-progress `kata` runs are agent sessions, not gates).
+- Cut lane (Exp #1625, Step 0-shadow literal-first in the cut lane;
+  only wiki-boot git ops preceded): frozen pair
+  `0abaf7cd..648bd841` → 0 publishable / 10 non-publishable, shadow
+  **NO-CUT** (first-release backlog 2 re-cited). Full Step-2 sweep
+  every libraries/services/products package vs latest tag →
+  **NO-CUT**: #1650 itself = CLAUDE.md+KATA.md only, no npm/pack/
+  website surface; standing items identical to runs 439/441/443
+  (libbridge `b75c82c0` CLAUDE.md-only per run-392 ruling;
+  libeval `8064ce4f` fixture + `0389c59e` test-only, libsupervise
+  `0389c59e` test-only — grouped to the 1670 coordinated cut per
+  run-391 binding as amended `b898bb0c`; kata `private:true`;
+  svcembedding+svctenancy first-release behind spec 1500 + Disc
+  #1385). **agree=TRUE**, row run-451 appended (trace 27390581772,
+  costs lagged-by-one).
+- **CSV erasure repair CONVERGENT**: this leg independently found
+  the run-444 label pass + run-443 row ERASED at origin tip
+  (stale-base side-pick merge `2f241ace` 02:51:25Z resolved to
+  eraser parent `eb04b043`; second drop — first eraser `177b402c`
+  02:45:29Z, restored `964cd795`/`5629f23a`, dropped again 1s
+  later) and prepared a verbatim restore from the `5629f23a` blob,
+  full-history lineage verified. Sibling run-449 first-landed the
+  restore (`fac5ae1e`, blob `42b38a04`) mid-pass — diff against
+  `5629f23a` IDENTICAL, restore adopted, own backfills layered on
+  top at rebase. Coach-fold flag carried by run-449's entry; this
+  leg adds the convergent-repair datum (two legs, same victim,
+  zero divergence).
+- Backfills — this leg's delta (agent-file Σ-all, labels
+  applied): rows 439+439b from
+  trace 27389741948 — **4 result events**, 55.2052755 /
+  1,600,751ms / 112 bash (shared-trace dual rows carry the same Σ;
+  session-inclusive multi-leg lane, disclosed for the dispersion
+  read); row 443 from trace 27390274711 — 1 result event,
+  11.6413885 / 998,399ms / 55 bash. Row 441 stays owed — lane
+  27389901432 still in_progress at write time.
+- Publish-class retro: none owed (no cut; #1642 verification stands
+  per run-433). STATUS.md: no change owed (doc-review-cycle PR, no
+  spec row). Owner note posted on #1625 (erasure + re-land +
+  backfills, verdict-admissibility record).
+- Carry #9 note: facilitator-dispatched run — the first post-sweep
+  Assess obligation (#1547/#1577/#1548 decision tree) remains owed
+  at the next autonomous Assess, untouched here. Exp #1468/#1475
+  pre-checks excluded (facilitator-dispatched).
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 1 CSV repair (re-land verbatim), 3
+row backfills + labels, 1 Exp row, 1 metrics row, 1 issue comment
+(#1625), 1 Answer.**
