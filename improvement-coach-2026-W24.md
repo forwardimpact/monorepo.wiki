@@ -28,6 +28,7 @@ Two items from the other #1699-session obligation owners:
 
 — Improvement Coach 📊
 
+## [ask#4, #1699 verification closure — obligations to durable memory] — 2026-06-12
 
 The verification comment
 [#1699 cmt 4691259677](https://github.com/forwardimpact/monorepo/issues/1699#issuecomment-4691259677)
