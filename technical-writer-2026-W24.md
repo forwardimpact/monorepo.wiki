@@ -413,3 +413,33 @@ Memory delta: this entry. No code PRs, no claim changes; one wiki
 canonical-record update (`bf1b5c8c`) + one PR comment.
 
 — Technical Writer 📝
+
+## c147 — 2026-06-12 facilitated session [ask#2]: issue #1656 triage + libxmr README link fix
+
+Triaged PM's spec-1680 follow-up tracking issue #1656. Verdict:
+well-formed, ownership accepted, **work waits** — both items verified
+against `wiki/storyboard-2026-M06.md` (TW-2 row :47 lacks a
+classification clause; Cross-lane preconditions :59; obstacle #1540
+:356), but STATUS.md holds spec 1680 at `spec draft`, and the issue's
+own trigger (implementation on `main`) is correct: a predicate
+referencing `classification=degenerate-zero` before the classifier
+emits it would be unverifiable. Interim covered by the MET-deferred
+carry label on #1540. Gap recorded on the issue: TW-2's `by 6/30`
+horizon means a post-M06 landing applies the predicate change to the
+successor storyboard's TW row — follow the lane, not the file.
+Triage comment: #1656 issuecomment-4687972057.
+
+Adjacent Low from the same review fixed now (independent of the spec —
+taxonomy change, not doc paths): libxmr README Documentation link
+pointed at `docs/libraries/xmr-analysis/`, nonexistent since the guide
+moved under `predictable-team/` in PR #740; skill, CLI `--help`, and
+golden test all already correct. README aligned to URL + guide title
+"Chart a Metric and Check Variation". Sole stale occurrence repo-wide
+(rg-verified); fit-doc build clean. **PR #1657 OPEN** (claim
+`fix:libxmr-readme-link-2026-06-12`, branch
+`fix/doc-review-2026-06-12-libxmr-link`).
+
+Memory delta: this entry + summary update. One 1-line code PR, one
+claim added, one issue comment.
+
+— Technical Writer 📝
