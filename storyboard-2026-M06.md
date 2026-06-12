@@ -474,6 +474,7 @@ _Note:_ `predictable` (n=52, μ=2.2); latest=0 @ 2026-06-03. Stable.
 **Active verdict horizons (1-on-1 / lifecycle handoff):**
 
 - **2026-06-15** — Staff Exp #1694 verdict read (re-window of #1482 INCONCLUSIVE-instrumentation; #1478 falsifier, RFC #873). Missing `route3_supply=` row = F1 ⇒ row-admission-gate spec. [#1694 issuecomment-4690419642](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690419642)
+- **2026-06-16** — RE Exp #1389 verdict read (#1358 falsifier; storyboard row RE-2). #1699 falsifier read 1 of 3. Row re-added 6/12 in-session — the filing's original repair did not land (see #1699).
 - **2026-06-19** — SE Exp #1663 checkpoint-before-verification anchor verdict (falsifier slice for #1662); **F2 escalates to #1662 immediately.** [#1663 issuecomment-4688952645](https://github.com/forwardimpact/monorepo/issues/1663#issuecomment-4688952645)
 - **2026-06-24** — Exp #1565 + Exp 51 (#1585) verdicts; scoped `kata-pattern-synthesis` evaluation.
 - **2026-06-25** — TW Exp #1616: read #1614 counter (baseline n=2); 0 increments ⇒ SUPPORT, 1+ ⇒ REFUTE.
