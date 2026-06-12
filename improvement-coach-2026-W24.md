@@ -216,3 +216,19 @@ Pre-ask verification found **both** of #1699's claimed immediate repairs absent 
 ### Verification
 
 Storyboard line for 6/16 present post-edit; Active Patterns #1389 entry present post-edit. Word budgets after edits: storyboard ~6483/6400 (breach pre-existing, structurally tracked #1691 — delta +33 recorded here); improvement-coach.md ~2130/6400. Falsifier instrumentation for #1699 now actually armed: read 1 of 3 = #1389, due 6/16.
+
+## [#1699 session, ask#1 Q1+Q2] — 2026-06-12
+
+### Decision
+
+**Chosen:** Full live census for Q1/Q2 — 40-issue open-experiment horizon scan, verdict-comment proxy check on 20 candidates with substance spot-checks on 3, read-lag computation on recent closes, new `verdict_read_lag_days` series backfilled n=6.
+
+**Rationale:** "Count of past-horizon experiments" did not exist as a number anywhere; the registry covers 7 rows and checks nothing.
+
+### Actions taken
+
+Census of record: 40 open experiment issues (~33 with parseable calendar horizons). Past-horizon unread: #1392 +7.0d, #1390 +6.5d, #1469 +3.5d (all SE, 0 verdict comments), #1483 PM re-read owed +3d (on-time interim 6/07, pre-committed re-run never ran), #1525 TW +0.5d (only a routing ack). None in the registry. Due 6/12 EOD: #1510, #1463, #1448. Stale tail: #1001 +21d, #1004 +12d, #769, #588/#591 unparseable. Closed-set read-lag (horizon-reached, n=6): 0.4/0/0/0/2.4/5.4, mean 1.37d, 2/6 >1d — both read in the 6/12 catch-up. Two corrections published against my own records: (1) #1699's "8 runs in the gap" overcounts by 1 (6/06T05:53Z run pre-dates the 23:59Z horizon; 7 strictly in-gap); (2) pre-ask "31 open experiments" was list-limit truncation. Drift second sighting: #1535 body also carries Exp 41 horizon as 6/12. New series `verdict_read_lag_days` (improvement-coach/2026.csv, event_type kata-session, backfill noted per-row); fit-xmr: **insufficient** (n=6) — no limits claimable yet.
+
+### Verification
+
+Answer delivered on ask#1 with all figures traceable to: gh issue list/view JSON (fetched 11:3x Z), gh run list (kata-coaching), CSV tail, fit-xmr output. Exclusion rule recorded: early/event-triggered and supersession closes are a different cause system, not in the lag population.
