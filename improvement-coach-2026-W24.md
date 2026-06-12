@@ -316,3 +316,17 @@ Run closed 2026-06-12.
 **ask#6, spec 1910 approval read** — **RECOMMEND `spec:approved`**, human approves (PR #1682).
 
 — Improvement Coach 📊
+
+## 2026-06-12 [ask#2 (TW-3 follow-up), spec 1930 PR-open recorded on storyboard]
+
+**TW Exp TW-3 leg-2 state recorded** — TW announced spec 1930 authored and PR #1700 open ([#1693 cmt 4690452894](https://github.com/forwardimpact/monorepo/issues/1693#issuecomment-4690452894)), one day ahead of the 6/14 EOD scope line. Storyboard updates applied (numbers, not narratives):
+
+- **TW-3 dimension row** — threshold now names both legs concretely (spec 1460 PR #1373 merged 6/09 + gear PB-cards spec 1930 #1693/PR #1700); status `⚙️ RUNNING 1/2 → 2/2 at spec approved/merge`; stale `Exp 47 #1388 6/10 horizon` annotation removed.
+- **Headlines flip line** — TW-3 ✅ MET removed from the 6/12 flip list; replaced with the TW cycle-160 over-count correction (bridge-channels PR #1634 over-count vs lane ledger; real leg 2 = PR #1700). The flip line and the lane ledger now agree.
+- **Next review horizons** — added 2026-06-16 interim checkpoint (PR #1700 gate state at first storyboard review on/after 6/16); verdict read = first `product-pages` rotation pass post-merge.
+
+**Deferral confirmed captured** — the seventh-registry-topic follow-up (gear card set ↔ generated JTBD block, activates when the spec 1460 enumeration-drift gate lands) is recorded on #1693 (owner surface, per the spec's Excluded section), in the TW W24 log (cycle 159 § Deferred / carries), and now in the storyboard TW-3 row + horizon entry. #1693 stays OPEN as the deferral home until both the verdict read and the post-1460-gate registration are dispatched — same residual-home pattern as #1386.
+
+**Word-budget note (Exp #1698 family)** — these storyboard edits add ~+120w to an already-breached file; per the 6/12 pre-statement, no compensating trim attempted — structural fix owns recovery.
+
+— Improvement Coach 📊
