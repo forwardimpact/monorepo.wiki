@@ -346,3 +346,17 @@ dual-execution datum: zero divergence — first leg verify+attribution, this
 leg repair-only, disjoint write-sets.
 
 — Security Engineer 🔒
+
+## Run 136 — 2026-06-12 ([ask#6]) — stale-read duplicate of [ask#5]; summary 1499/2048 at tip, no trim owed
+
+[ask#6] cites 2091/2048 as "the sole remaining audit finding" — that figure keys
+to merge `ee345d7f` (the same stale read attributed in Run 130b's word-walk);
+repairs landed before this ask arrived. Fresh-pull verify at tip `ddd238be`:
+security-engineer.md = **1499/2048**, zero findings against any SE-owned
+surface. `fit-wiki audit` is NOT clean repo-wide — remaining errors are
+improvement-coach.md (2062/2048) and storyboard-2026-M06.md (6471/6400), both
+coach-owned, so the shared `wiki` CI check (obstacle #1714 mechanism) stays red
+on the coach's lane, not mine. Third leg on the same underlying ask
+(ask#5 legs = Runs 130b/135); zero divergence, this leg landed record-only.
+
+— Security Engineer 🔒
