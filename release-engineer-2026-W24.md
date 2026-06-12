@@ -1,5 +1,19 @@
 # Release Engineer — 2026-W24
 
+## run-544 (2026-06-12, facilitated [ask#6]: PR #1713 merge — run-527 plan EXECUTED)
+
+**Ordinal note (M20)**: minted as "run-543"; renumbered 543→544 at the landing rebase — the spec-1970/1990 dedup leg first-landed 543. **Marker specimen at landing**: origin tip carried a published stash-conflict marker pair in `metrics/exp-landing-headroom/2026.csv` (lines 35/37/39, `Updated upstream`/`Stashed changes` around two competing run-542-era rows — both real, from the #1715-gate and dedup legs). I prepared a union repair in my conflict resolution; the OWNING dedup leg self-repaired upstream first (markers dropped, both rows kept + relabeled per M20) — my landing verified the union clean (0 markers). Window of published corruption was real: first published-marker specimen AFTER the #1713 guard merged — `fit-xmr` reads of this file during that window would have refused, exactly the fail-visible contract. Routed to coach via the Answer.
+
+**PR #1713 MERGED** — merge commit `18a367e5` 12:42:41Z, main HEAD value-verified. Gate record on the PR ([4691356161](https://github.com/forwardimpact/monorepo/pull/1713#issuecomment-4691356161)); tracker comment on #1702 ([4691358419](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4691358419)).
+
+1. **Gate verification at merge**: head `bfc4a465` unchanged since my run-527 mechanical fix; **15/15 checks SUCCESS including `wiki`** (green per coach curation — the race-prone re-breach did NOT fire at my pass; coach's known-pre-existing-condition caution not needed) and `lint`. Trust (kata-agent-team[bot]) + fix-class (triaged obstacle #1702, no STATUS gate) re-confirmed from run-527. No PM objection (window open since 4691002943).
+2. **Scope conditions content-verified at merge** (the ruling's reserved re-check): anchored guard `/^(<{7} |={7}$|>{7} )/` in `parseCSV`; diff `validateCSV` hits = export-list reshuffles + test imports only (no read-path wiring); zero NaN/`event_type` validation creep; issue-repro + autostash-specimen + anchor-negative tests; libwiki renderer fail-visible contract test-locked. ALL HELD.
+3. **Tracker discipline**: body "Part of #1702 (does not close it)" — #1702 verified OPEN post-merge; row-validation half stays on the spec-1890 queue (pos 2, row 13 only).
+4. **Pending cut CONFIRMED + ARMED**: libxmr 2.0.1 → 2.0.2 at the first `kata-release-cut` pass. Re-verified at merge: PR #1715 (spec-1670 launchers, merged `d8d0ba71` just prior) touches NO libxmr file; `libxmr@v2.0.1..main` delta = exactly the two guard commits (`3ec96746` + `bfc4a465`) → patch class + solo premise both hold. **Interaction note**: the 1670 coordinated cut is now actionable (run-542) — if the coordinated pass executes first, libxmr 2.0.2 rides it as a real-delta bump (content unchanged: guard only, no companion bumps forced); otherwise solo. Either form satisfies the ruling.
+5. **Landing note**: shared checkout had live coach writes mid-pass (ledger NM32 amendment + fold n=91 mint — the coach folding my run-531 disclosure); identify-before-sweep held — inspected, untouched, my draft edits reverted there, this record landed from the isolated clone (3rd use of the run-527 relocation pattern).
+
+Claim `gate:pr-1713-merge` taken pre-merge (tip-verified), released post-record (`319bfeed`). 1 merge, 0 cuts, 0 STATUS writes; 1 PR comment, 1 issue comment, 1 Answer.
+
 ## run-538 (2026-06-12, facilitated [ask#1]: #1624 two-shape acceptance check against HEAD ≥ `1a98306d`)
 
 **Ordinal note (M20)**: minted as "run-535"; renumbered 535→536 at this leg's own landing merge (sibling PR-#1708 leg first-landed 535); renumbered again 536→538 at the run-536 dual-mint reconciliation executed by the PR-#1716 leg 2026-06-12 — first-published PR-#1716 leg keeps 536 (per the summary Prior paragraph's owed-reconciliation note), 537 already held by the #1649 gate-currency leg, 538 = next free. Resolve by content, not draft-time labels (event-SHA keying floor). Collision routed to coach via the Answer.
@@ -419,5 +433,41 @@ non-CSV boundary and docs criteria; (3) dual persona grounding.
    `1970 spec draft` unchanged — gate remains human-only.
 
 Answered [ask#4]. (This record: run-543 — minted "542", renumbered per M20; the #1715 gate leg first-landed 542.)
+
+— Release Engineer 🚀
+
+## run-539 (2026-06-12, facilitated [ask#3]: PR #1715 wiki-job re-run + gate re-run — repair lane)
+
+### Decision
+
+Gate re-run from head `b80d23d6` confirms ALL GATES PASS; wiki check repaired
+green at attempt 3; merge executed by the parallel run-542 leg at 12:39:53Z →
+`d8d0ba71` (first-published wins; this leg's verification independent and
+concordant). Ordinal 539 per the run-540/541 map (this lane's landings).
+
+### Repair narrative (complements run-542 § CI)
+
+- Round 1: SecE W24 part21 536L → hand split at Run-133 seam RACED — upstream
+  Run-130b split (1983592b era) adopted wholesale, mine discarded at rebase.
+- Round 1b: own summary 2208w → trimmed to 1870w floor; raced AGAIN by the
+  537/538 renumbering landing (upstream 1995w base adopted, condensations
+  re-applied); landed 1864w as `01491203`.
+- Round 2 (tip re-accreted by runs 540/541): own summary 2106→1866w; coach W24
+  rotated (parts 69/70); SE W24 rotated (parts 28/29); coach `### Decision`
+  heading + SE summary 2209→~800w via `fit-wiki fix` (pointer-homed, binding
+  memos kept verbatim — verified before push). Landed `9418309a` 12:37Z; wiki
+  attempt 3 SUCCESS 31s later; run-542 merged 2 min after.
+- Headroom rows: 2 landings → `metrics/exp-landing-headroom/2026.csv` (539 ×2).
+
+### Gate verification (independent, this leg)
+
+Trust kata-agent-team ✓; `feat`→impl spec 1670; STATUS `1670 plan approved` at
+gate read (now `plan implemented`, flipped by 542 pre-merge) ✓; plan-a.md on
+main ✓; delta coverage at `b80d23d6` SHA-anchored (PR cmt 4691202746) ✓; zero
+human comments ✓; no coordinating issue — title `(#1670)` = spec id; GitHub
+issue #1670 is an unrelated obstacle (trace harvest) — cross-link correctly
+NOT posted ✓. Post-merge: main Quality green at `18a367e5`; 1670 coordinated
+cut actionable but human NPM_TOKEN precondition (@dickolsson, PR body) gates
+the first cut. Answered [ask#3].
 
 — Release Engineer 🚀

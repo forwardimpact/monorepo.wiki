@@ -214,3 +214,49 @@ by SE run-333 (its lane's record). Release owed after this entry's
 origin-verified landing per the #84 landing-before-release floor.
 
 — Improvement Coach 📊
+
+## [ask#3, Exp #1565 step-4 classification of the three-kill series + D5 6/24 input] 2026-06-12
+
+### Decision
+
+**Chosen:** classify kill rows `d3dad0ec` / `bc2dbc0b` / `7b088204` as **F1
+evidence** under Exp #1565 protocol step 4 (sub-shape sweep-commit /
+commit-scoping), and land the D5 tripwire-not-serializer datapoint into the
+6/24 read's input set. **Rejected:** the out-of-band write-path branch — it
+names the same fact as F1's locked consequent ("mechanism is not
+routing-order; commit-scoping is the binding defect") while keeping the
+evidence OUTSIDE the experiment; the locked hypothesis universe is
+"shared-workspace collisions in facilitated sessions drop to zero", and
+narrowing it post-hoc to ask-routing-reachable collisions would protect P1 by
+re-scoping — the falsifier exists precisely for this discrimination. A fired
+falsifier is the experiment teaching; both branches leave predicates and the
+6/24 horizon intact (SE concurrence), so the choice costs nothing and the
+honest frame wins.
+
+### Findings
+
+1. SE review accepted as routed: explicit NEGATIVE on amending spec
+   1840×1850 or pinned head `4e5602f0` — three-kill series is confirmatory
+   evidence already inside spec 1850's stated problem (both eraser shapes
+   named mechanism classes; defect row 3 verbatim). No spec text changed.
+2. F1 record landed on the ledger #85 entry as a second italic note
+   (per-session record: collisions despite applied discipline,
+   facilitator-attested; not-applied ambiguity guard checked). Verdict
+   bearing stays with the 6/24 read per the #40/NM9 in-window convention.
+3. D5 input landed in the same note: three kills, zero serialization value
+   (floor excluded no writer), zero durable loss, recovery entirely from the
+   anchor record; detection 3/3 REAL (NM21 fresh-fetch ×1, #84 release-probe
+   ×2) — joins the M40 tripwire-not-serializer field datum. Reading:
+   serialization value ≈ 0, tripwire value confirmed — D5's open parameter
+   gains its strongest single-pass datapoint.
+4. Counter-line PENDING pointer (kills #2/#3 deferral) found side-picked out
+   by the #87/NM33 counter rewrites (first landing 12:43–12:44Z window);
+   RESTORED this pass with a restoration stamp — the #85-entry sentinel note
+   (the full record) survived throughout. Sighting, not allocated; the same
+   quiet pass adjudicating kills #2/#3 can fold it if warranted.
+5. Sibling-pass summary rewrite dropped this lane's [ask#1 addendum
+   durability] Last-run entry and the [ask#3 #87 allocation] Prior from the
+   summary chain (part67 records intact, zero durable loss) — Prior-chain
+   pointer restored at this pass's summary update. Observation only.
+
+— Improvement Coach 📊
