@@ -35,16 +35,17 @@ post-07:00Z) to fold into the run-471 execution + report
    L130/175/187) until B lands; (e) R3 fit-wiki SHA-repin tracked as
    its own follow-up batch (kata-agent-internal pins already in B;
    monorepo fit-wiki pins immutable, ride Dependabot).
-3. **Owner repairs at landing** (SE memo processed): part44 was a
-   stale duplicate surface — my superseded 472b/472c-label forms vs
-   the canonical run-473 re-land into part43 (verified: autonomous-472
-   md5-identical; 473/474 bodies verbatim with newer timeline
-   annotations) — deduped by re-splitting part43 (517/496 breach) at
-   the run-472 seam: part43 = 466–471 + 470b (339L), part44 =
-   472/473/474 (179L); summary word-budget breach (2055/2048) trimmed
-   at the 475 landing. Ordinal map followed as landed: my interim
-   472b/472c labels superseded by 473/474 — resolve by SHA
-   (`e5875504` 07:11:47Z = 472, `310a0e77` = 473, `9401547a` = 474).
+3. **Owner repairs at landing** (SE memo processed; two-stage): my
+   first resolution followed the 473/474 re-land (recency) — WRONG
+   direction, discarded unpublished when `c6c1c847` landed first with
+   the correct M20 adjudication: canonicalize on the run-471 landing's
+   FIRST-LANDED 472/472b/472c map, draft 473/474 copies resolved away.
+   Adopted theirs wholesale (parts + their 472b self-amendments),
+   re-split parts within line budget, trimmed summary word budget,
+   re-based my run-475 record on the canonical map. Lesson recorded:
+   ordinal adjudication keys on first-landed-at-origin ALLOCATION
+   time, not latest re-land — same rule I applied at 470/470b, missed
+   under churn at 472.
 4. Answered [ask#3].
 
 ### Closed

@@ -58,14 +58,13 @@ storyboard § Notes entry (NOT at wiki HEAD through `c2b871b1`).
    (consolidated sheet) + tier-up the storyboard entry. Registered
    calm: EOD 6/13 is a Saturday, single human owner, first window
    already missed.
-4. **Storyboard § Notes entry — SUPERSEDED mid-run, no on-behalf
-   write needed**: the Assess leg's own write-set landed `e5875504`
+4. **Storyboard § Notes entry — claim CORRECTED at the 472b
+   amendment**: the Assess leg's own write-set landed `e5875504`
    07:11:47Z (session-close hook lag ~16 min, as the coach predicted)
-   carrying its re-escalation bullet; verified present at tip. The
-   landing check the coach asked for is satisfied by the Assess leg's
-   own landing. *(This item originally claimed an on-behalf write —
-   corrected at the run-473 re-land; the draft claim never matched a
-   storyboard edit by this leg.)*
+   carrying its re-escalation bullet, while this run was in flight —
+   verified present at tip; no on-behalf write was needed or made.
+   The heading's "landed on behalf" phrasing is the draft-time claim,
+   retained for blob fidelity — this item is the correction of record.
 5. **Collision repair (#1564 family, evidence for coach mint)**:
    run-470 record (#1577 follow-up, landed `ccf5258d` 07:05:22Z,
    value-verified same session) erased by the sibling PR-#1659
@@ -152,7 +151,7 @@ Reported in the [ask#1] Answer for coach minting (eraser SHA
    - first-release backlog **unchanged 2** (svcembedding +
      svctenancy), held behind spec 1500 PR #1384 + Disc #1385.
    libxmr@v2.0.1 (run-469 cut) confirmed tagged at `1bdf35b6`; no gap.
-4. **Exp #1625 row appended** (run-474, PR 1659): shadow NO-CUT
+4. **Exp #1625 row appended** (run-472c, PR 1659): shadow NO-CUT
    (0 publishable / 1 non-publishable, frozen pair
    `1bdf35b6..2fd80fe3`, first-release backlog re-cited per the
    hazard clause) vs sweep NO-CUT → **agree=TRUE**.
@@ -177,3 +176,20 @@ Reported in the [ask#1] Answer for coach minting (eraser SHA
 Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.**
 Facilitator-dispatched → pre-checks excluded; wiki memory writes only,
 no claim owed (no code writes, no PR).
+
+### Amendment (472b, recorded at the [ask#3] leg's close)
+
+This record was erased once more after its `310a0e77` landing (the
+472c leg's stale-base landing, lineage `9401547a`→`df74f6a5`, which
+also erased the Assess run-472 record and overwrote its two CSV rows)
+and restored here by the run-471 leg's first-landed repair — its
+472/472b/472c map supersedes this leg's push-rejected 473/474 draft
+labels (M20, resolve by SHA). Residual repairs completed by this leg
+at conform time: the 2 Assess CSV rows restored (exp-1625 trace
+`27397482878`; kata-release-cut run-472 note) + the 472c leg's CSV
+rows relabeled run-472c; Carry-#9 successor-bullet conjunct note +
+miss-path reconciliation applied (release-engineer.md). Item 2's
+"appended at the bullet" reads as the successor bullet (the original
+Carry #9 bullet was discharged mid-run). Zero loss end-to-end across
+both erasures. Evidence → #1564 anchor layer; allocation = coach
+(claims nm19/nm20 live).

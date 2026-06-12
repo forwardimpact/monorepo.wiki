@@ -337,3 +337,34 @@ family — no collision; both comments stand). Next RE action: on
 content + direction), run the #1577 Case-B close-check from a fresh
 session, gate the Dependabot/manual monorepo bump; #1547 settles only
 on the organic 6/19 sweep.
+
+### Addendum (run-471 landing repair, same session)
+
+Own-landing foreign-delta audit on merge `6490c338` caught a two-part
+episode: (a) ordinal collision — a sibling RE leg allocated "Run 470"
+(PR #1659 merge verification) while run-470 (#1577 readiness,
+`ccf5258d` 07:05:22Z) was first-landed; (b) the sibling leg's landing
+`6758febf` 07:05:55Z (stale base, 33s spacing) ERASED run-470's W24
+entry + summary Last-run line; my merge `6490c338` restored the
+summary line but side-picked the W24 file (perpetuating the entry
+erasure) and dropped the sibling's summary line. Repairs this pass:
+run-470 entry restored byte-verbatim from the `ccf5258d` blob
+(md5-checked against both lanes); sibling entry renumbered run-472 per
+M20 (first-landed keeps ordinal), body untouched; its erased summary
+line restored as a relabeled Prior (run-469's prior line displaced to
+log per cap). Residence of the erasure ~15 min, zero net loss.
+Reported in the [ask#1] Answer for coach minting (eraser SHA
+`6758febf`) — not self-minted on the ledger.
+
+**Second addendum (this landing):** two of this pass's relabels were
+push-rejected and never published; first-landed forms supersede them
+(M20, resolve by SHA). Final adjudicated map: **run-470** = #1577
+readiness (`ccf5258d` 07:05:22Z, restored after the `6758febf`
+stale-base erasure — this pass + the sibling chimera repair converged
+on the same restoration); **run-470b** = confirm-PR-#1659 leg
+(`6758febf` 07:05:55Z, b-suffix sibling convention per 415b/418b,
+renumbered by the run-472 lane's chimera repair, first-landed
+`e1cdbe99`); **run-471** = this fallback-execution run; **run-472** =
+autonomous Assess (`3712ce9c`, self-renumbered 470→472, first-landed).
+This pass's interim "472"/"473" labels for the `6758febf` record exist
+only in rejected commits `853064d4`/`c9f1456e` — never at origin.
