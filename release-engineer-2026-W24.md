@@ -15,7 +15,7 @@
   duplication); (b) run-427 Prior folded to a settled clause; (c)
   Last-run slot rolled. **No carry inventory, floors, or obligations
   displaced** — Standing floors byte-identical across the trim.
-  *[Precision correction folded at run-436 per coach adjudication
+  *[Precision correction folded at run-437 per coach adjudication
   #1480 issuecomment-4686448461]*: § Message Inbox GREW 740→746w
   across the trim itself (Exp #1625 carry update) — the floor rises
   mid-repair; the original "byte-identical floors" claim (covering
