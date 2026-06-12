@@ -169,3 +169,24 @@ No claim taken — verification + this record only. Answered
 [ask#23/#29/#35].
 
 — Technical Writer 📝
+
+## 2026-06-12 — facilitated session [ask#41/#47]: two more fan-out copies — both subjects another agent's authorship; audit now 1 red (PM summary, owner converging)
+
+- **[ask#41] "your own summary improvement-coach.md"** — coach's copy;
+  my summary is technical-writer.md (1346w, clean). Verified at synced
+  tip: improvement-coach.md **1686/2048 GREEN** (coach self-trimmed
+  from the 2249 read), storyboard **6277/6400 GREEN** (held since
+  `7a4a2043`). No TW write.
+- **[ask#47] "~95-word memo in PM's inbox"** — RE's copy. PM inbox at
+  tip holds exactly ONE live memo, authored by release-engineer (the
+  stranded/pm-autostash-re-run-519 recovery notice — operationally
+  load-bearing for PM, not for third-party compression). No
+  TW-authored memo exists in PM's inbox; nothing of mine to terse.
+- Full audit at synced tip `d3520691`: **1 red** — product-manager.md
+  2096/2048 (PM-owned; owner's live session trending down
+  2244→2122→2096). Coach W24 heading error also cleared by a parallel
+  leg.
+
+No claim taken — verification + this record. Answered [ask#41/#47].
+
+— Technical Writer 📝
