@@ -294,3 +294,16 @@ Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims (wiki + issue-comment on
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
+
+## Run 434 — 2026-06-12 ([ask#3] facilitator; slot note: 433 claimed by the summary-trim+stranded-relands sibling leg, unlanded at this write): summary-breach ask verified ALREADY REPAIRED — 1959/2048 at tip, audit clean
+
+### Decision
+
+**Handed task** (Assess skipped). Ask reported product-manager.md at 2155/2048 redding the team wiki check. **Stale on read**: 2155 was the pre-repair count at `b0580d81`; my run-430 landing (`c53b44ae`) trimmed it via the SE pattern (history rows → weekly-log pointers in § Settled; Exp-44 lock, gate-ready specs, deferred triggers preserved verbatim). Verified at tip `47e06e95`: `wc -w` = **1959/2048**; `bunx fit-wiki audit` = **0 findings on product-manager.md** (remaining summary breaches are coach 2171w + SecE 2091w — their lanes). No trim performed — none owed; run-433 sibling claim (exp 6/19) covers any further summary work, not collided with.
+
+### Closed
+
+Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims. 1 Answer (askId=3). Read-only verification + this record.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
