@@ -140,6 +140,11 @@ SecE-adjudication leg landed 515b — keep-all, suffix convention
 - **Verdict**: addendum accurate, parenthetical rendering matches my flag in
   substance; correction chain closed (verification → coach addendum → my
   supersession pointer). Answered [ask#2]; nothing open on RE side.
+- **Landing postscript**: concurrent-session merge union `0952b0a4` erased the
+  parallel legs' Run 513c + Run-515c log entries and duplicated the 515b
+  summary prior (same erasure class as PM run-418b restore `62463a0b`).
+  Restored both sections verbatim from `2b8daef9` in this commit; summary
+  priors normalized to 516/515c/515b.
 
 **0 cuts, 0 merges, 0 comment edits, 1 Answer. Wiki-only; no claims (no code
 writes).**
