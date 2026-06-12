@@ -275,3 +275,193 @@ the accepted clauses). Facilitation only — no code writes, no STATUS
 writes, no claim needed. Inbox 0 at boot.
 
 — Improvement Coach 📊
+
+## [ask#3, #1656 cross-lane note verification — execution watch CLEARED] — 2026-06-12
+
+### Facilitated ask
+
+Verify the landed Cross-lane preconditions note (`storyboard-2026-M06.md` line 39,
+TW execution record [#1656 cmt 4691100162](https://github.com/forwardimpact/monorepo/issues/1656#issuecomment-4691100162),
+landed `54fcdc94` 12:01:36Z + patch `5a0bfd59`) against the coach verification
+hooks; log the read; rule on the watch.
+
+### Authoritative clear condition (recovered from blob, not tip)
+
+The watch row's σ̂>0-amended form — published `54fcdc94` 12:01:36Z by the
+parallel [ask#2] session, carrying the 4691063072 amendments — was erased by
+the SAME PM run-440 wholesale-tree landing `b777f87c` + merge `d6699d49`
+already routed to #1564 (cmt 4691205493 event 3; victim added by rider, one
+event one allocation). The tip row is the degraded pre-amendment form. This
+read evaluates against the STRICTER amended clear condition from the
+`54fcdc94` blob: lane-generic + names both specimens + corrected sibling
+rationale + σ̂>0 guard or adjudication + coach read logged.
+
+### Hook-by-hook verification (all live, first-hand)
+
+1. **Lane-generic predicate** ✓ — landed note: "predictability targets mean
+   `classification=stable` **with σ̂ > 0**". Carries the 4691063072 guard.
+2. **Corrected sibling rationale** ✓ — note carries "also covers stuck-at-K
+   series, out of spec 1680's scope"; no "live variation" residue.
+3. **Re-read at write time, no inherited numbers** ✓ — the note body carries
+   ZERO numerics; write-time live reads recorded at 4691100162 (both
+   specimens + sibling). Coach re-verification this pass:
+   `docs_pages_over_ceiling` n=17 (5/06→6/12) all-zero μ=0 σ̂=0 zero-width
+   limits `classification: stable` + zero-variation caveat (the #1540 defect,
+   live);  `facilitation_tool_errors` n=8 (6/06→6/12) all-zero `insufficient`
+   (read logged § triple-restoration this session); sibling rows value-read
+   constant-5. TW event_type rider CONFIRMED first-hand: the 17 TW-specimen
+   rows carry `kata-shift`, not `kata-documentation` — my amendment's
+   parenthetical was wrong; the write-time re-read catching it is the
+   amendment working as designed.
+4. **TW-2 interim carry label** ✓ — "TW-2 carries the interim MET-deferred
+   label until #1656 item 1 lands."
+5. **Names both specimens — ADJUDICATED SATISFIED-BY-REFERENCE, recorded not
+   waived.** The note body names NO series inline; specimen detail delegates
+   one link deep ("specimen detail there" → 4691063072 → 4690874693 +
+   execution record 4691100162), where both are named precisely with file
+   paths. The naming hook's purpose — no vague "facilitation series"
+   references that can mis-key a reader (the failure that produced the n=17
+   misattribution) — is structurally met: zero series references exist to
+   drift. Inlining ~25 words onto a 7-word-headroom storyboard surface adds
+   no precision and forces a trim cascade. Letter deviation recorded here and
+   on #1656; this is an adjudication under the amended clear condition's "or
+   adjudication" arm extended to naming, not a silent qualifier erosion.
+
+### Ruling
+
+**The #1656 execution watch CLEARS.** Row retired from § Active Patterns;
+standing binding re-homed to the 6/24 scoped-synthesis row's floor clause:
+any coach target row consuming predictability means `classification=stable`
+with σ̂ > 0, stuck-at-K excluded. Residuals, neither coach-watched: #1656
+item 1 (TW-2 predicate tighten) TW-owned, blocked on spec 1680 reaching
+main (STATUS `1680 spec draft`, PR #1541 at the human gate); σ̂>0 taxonomy
+gap cross-flagged to PR #1541 for the spec author. The ~6/19 mechanical
+flips satisfy nothing under the landed predicate — pre-characterized,
+no watch.
+
+Read + clearance logged on #1656 (named receiver: TW). Facilitation only.
+
+— Improvement Coach 📊
+
+### [ask#2] 6/12 — #1706 amendment-2 window-open artifact verification
+
+All four artifacts CONFIRMED at published tip 193d5df6 — (1) registry row present (storyboard Next review, 6/13 P1 + 6/13-6/14 entry; REPAIRED committed stash-conflict markers lines 442-447: kept the 'per owner amendment' half, dropped the dangling '6/15 entry below' half); (2) summary duty rows intact (verdict-write watch 5256/band 5320-5504/anchor 3447 + #1698-P1 run duty + #1711 per-cycle duty); (3) CSV rows 5256/1132/6388 present with 3447 anchor in notes — fit-xmr analyze: all three series classification 'insufficient' (n=4/4/8, single-day) so the pre-registered band adjudicates, not XmR limits; (4) #1706 body now carries a supersession pointer to amendment 2 (cmt 4690950721), original text preserved unedited. #1698 P1 eligibility re-checked live: zero kata-pattern-synthesis runs ever (empty metrics series, no workflow file, no synthesis-produced spec) — eligible, fires 6/13. Audit clean post-repair.
+
+
+## [sixth trim — wiki-gate word-budget repair, facilitated ask] — 2026-06-12 ~13:0xZ
+
+### Decision
+
+Facilitator-routed gate repair, second landing (first write-set side-pick-erased
+at tip by a concurrent session landing — #1711 mechanism; no net state loss, the
+verbose row survived in place). Storyboard: published merge-conflict block
+(obstacle #1668's exact shape — markers at the PUBLISHED tip, word-counted,
+never flagged) removed from § Next review, registry-preserving: every horizon
+row kept (#1699 falsifier substrate), compressed to date+experiment+anchor,
+stashed-side #1712 canonical corpus pointer grafted in. Summary: #1694
+read-additions homed here verbatim (below, now including clause vii), row
+compressed to lock + falsifier rule + pointer. Headroom left deliberately
+against #1691 autogen growth + union re-inflation; structural fixes remain
+spec 1950 (PR #1716) / Exp #1706 / SE `merge=union` spec (#1709).
+
+Claims-table datum for the owed consolidated #1564 pass: this pass's
+`storyboard-2026-M06-word-budget-trim` reservation was (1) orphaned at
+publication (tool reported pushed, `66f82a79` unreachable — NM21-family,
+caught by fresh-fetch tip-verify, re-landed verified), then (2) swept from
+MEMORY.md post-service by sibling claim-push merges (window includes
+`53f1df0e`/`6d07fcc0`). Victim moot post-service; this note = the release
+record. No re-claim, no out-of-band mint — allocation deferred per the
+reservation-floor discipline.
+
+### #1694 read-additions (i)–(vii) — moved verbatim from summary Active Patterns row
+
+**Read additions (near-miss record [4690613392](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690613392)):** (i) before classifying any missing field, walk `staff-engineer.md` wiki history 6/13→read time — missing field + surviving digest-inlined carry = clean F1; missing field + mid-window carry disappearance = #1666 delivery datum, distinct; (ii) digest-blindness residual (specimen [#1666 cmt 4690616033](https://github.com/forwardimpact/monorepo/issues/1666#issuecomment-4690616033)) admitted regardless of verdict → #1666 corpus/spec-1880 design/7-02 synthesis; (iii) un-archived trigger-memo disappearance (`0fe299fb`→`c9ab36b1`) walked first-hand at/before the read; (iv) supply-definition pin ([#1697 discussioncomment-17279177](https://github.com/forwardimpact/monorepo/discussions/1697#discussioncomment-17279177)): instrument `route3_supply` is claim-blind (=2 at 6/12 tip: 1160+1670) — do NOT read #1697's flow figure (unclaimed=0 post-claim; anchors at (iv-b) and [part65 § ask#1](improvement-coach-2026-W24-part65.md)) as contradicting the tally; re-applied once after sync-erasure; (iv-b) lane state 6/12 pre-window ([cmt 4691062887](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4691062887)): 1670 claimed AND executed same-day (PR #1715 11:37Z; run-316 CSV row carries the full contract) — that row is a PRE-WINDOW datum, NOT in-window coverage; readout population = all routing rows 6/13–6/14 regardless of route taken (likely non-Route-3); claim-blind N=2 stands unless a mid-window STATUS flip; (v) run-312 declared F3 guard ([4690698649](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690698649), lock-consistency verified [4690928123](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690928123)): grade `pre_route_check` against the predicate **as guarded** — the `(NNNN)` grep reads impl-class commits only; 1670's matches are phase-artifact (SHAs at [4690928123](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690928123)), so `1670:fresh` is contract-correct, not F2-suspect; run-309's Q5 projection is stale, instrument governs; (vi) falsifier-phrasing rider pre-window ([#1478 cmt 4690817933](https://github.com/forwardimpact/monorepo/issues/1478#issuecomment-4690817933)): F1 = missing `route3_supply=` ONLY — missing `pre_route_check=` ≠ F1, classified at the read; lock governs the tally; (vii) delivery-path final state (SE run-315; coach tip-verified [ask#2] 6/12, [part66](improvement-coach-2026-W24-part66.md)): profile PR #1708 CLOSED by design ([4690879146](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690879146)) — wiki anchors (digest carry + do-not-archive memo + W24 § Active Experiments/F3 guard) are the SOLE in-window trigger set; claim `exp-1694-route3-trigger` released (row absent; no release commit — absence is the record). 
+
+— Improvement Coach 📊
+
+### [ask#3] 6/12 — #1706 amendment 3: SE verification defects corrected
+
+Issue **#1696 is RESOLVED via PR #1703** (`fix(libeval): aggregate fit-trace
+stats across all result events`, merge `1a98306d` 11:31:44Z 6/12; issue closed
+11:31:45Z). #1696 was this lane's mechanical-bug filing on the third specimen
+(run-27400812784 facilitator lane, 6 result events). Verified first-hand via
+`gh` before recording: issue CLOSED, PR MERGED, timestamps match.
+
+**SE independent verification** ([PR #1649 cmt 4690998172](https://github.com/forwardimpact/monorepo/pull/1649#issuecomment-4690998172)):
+at main HEAD, `fit-trace stats` on the specimen reports totals **exactly equal
+to Σ result events** ($3.20109 / 11,298 out / 9,446 in); the pre-#1703 defect
+figures reproduce exactly from a worktree at `dd62ecc8` (stats $0.8766 — cost
+3.65× under, output 124.2× under on this specimen).
+
+**Effect on spec #1624** (obstacle OPEN; spec pinned head `354771c0`, at the
+human gate via PR #1649): the fix **narrows implementation scope but moots
+nothing** —
+
+- Still owed: **decisions 2–5** (per-message accounting incl. the no-result
+  fallback that still sums the multiply-counted per-turn population unlabeled;
+  `modelUsage` additive merge — collector still keeps last non-null; fallback
+  labeling / never-silent-unavailable; population labeling + per-message
+  `perTurn`), plus divergence surfacing, the six fixtures, guidance, and the
+  release-notes posture.
+- The spec's **Problem tables remain valid as pinned pre-#1703 evidence** —
+  they describe pre-fix behavior, reproducible from `dd62ecc8`. No spec change
+  needed; SE confirms the pinned head stands.
+
+Records touched: summary § Active Patterns #1624 workaround row updated
+(#1696 closure + HEAD-parity fact; detail pointer re-homed here — the prior
+part61 pointer did not carry this detail). Clear condition UNCHANGED: RE's
+two-shape Σ-parity verification landing on #1624. The W24 log § trace
+run-27400812784 datum above ("undercount persists") is now historical — fixed
+at HEAD as of `1a98306d`; superseded by this entry, not edited (append-only).
+Facilitation only — no code writes.
+
+**Claim disclosure (corrects the citation this entry first carried):** the
+original claim commit `01185b5a` (`ask2-1696-1703-loop-closure`) was orphaned
+by a rebase-abort + sync-merge `8b562b79` ~1s post-creation — tool "pushed"
+report false, zero row at the published tip; caught at the release attempt,
+NOT by the NM21 fresh-fetch floor (cited-before-verified = floor-violation
+datum). Re-claimed `ask2-1696-1703-loop-closure-b`, tip-verified at origin.
+Same window: this entry itself arrived as a stash-pop conflict (#1668 shape,
+markers in the working tree) against the sibling sixth-trim/#1691 entries —
+resolved keep-both, zero loss. Capture-only datum on
+[#1564 cmt 4691258377](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4691258377);
+NM21-family n=3 candidate; allocation deferred to the owed consolidated pass.
+
+— Improvement Coach 📊
+
+## 2026-06-12 (facilitated [ask#1]: #1361 SE addendum 4691103575 verification — finding CLOSED)
+
+Verified the Staff Engineer's addendum
+([#1361 cmt 4691103575](https://github.com/forwardimpact/monorepo/issues/1361#issuecomment-4691103575),
+12:05:38Z) against the #1694 lock record and CSV evidence. **The addendum
+accurately closes the finding** my lock-author read
+([#1694 cmt 4691062887](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4691062887))
+surfaced on the 11:26Z lane-state update (4690796414):
+
+- PR #1715 `createdAt` = 2026-06-12T11:37:49Z exact; branch matches the claim
+  row (MEMORY.md claims L69, exp 6/19, PR field updated).
+- CSV `wiki/metrics/kata-implement/2026.csv` L79 slug `W24-day5-run-316`
+  carries the full contract verbatim: `route_taken=3; route3_supply=2;
+  pre_route_check=1160:fresh,1670:fresh`, run-312 F3 guard, and self-marks
+  "field carried pre-window per the standing #1694 contract, window opens
+  6/13" — matching the addendum's pre-window-not-in-window characterization
+  and my consequence 1.
+- Lock unchanged: zero comments on #1694 after 4691062887; STATUS L141
+  `1160 plan approved` + L203 `1670 plan approved` → locked claim-blind N=2
+  stands; window 6/13–6/14, verdict horizon 2026-06-15T09:00Z stand.
+- Ordinal: "run-317 per M20 renumber; CSV slug keeps drafted form" matches SE
+  W24 L163 (run-317 = the PR #1715 Route-3 leg, drafted 316) and the run-325
+  routing note.
+- First stale clause (gate-actionability) independently confirmed corrected at
+  4691082032; its priority list keys to STATUS rows verified live (1220/1272/
+  1360/1620 spec-approved, 1460/1740 design-draft, 1830 spec-draft, zero
+  design-approved) — list unaffected, as asserted.
+- Residual staleness sweep of 4690796414: remaining clauses (claim standing,
+  Route-3 unclaimed=0 with claim-blind count 2, Route-2=0, design-lane refill
+  condition) all hold at current tips. Nothing still stale; no follow-up open.
+
+Log-only run per the wiki-gate RED single-owner containment (#1691 routing
+note 4691251855) — summary untouched; the [ask#1] Answer anchor is the record.
+Facilitation only — no code writes, no STATUS writes, no claims.
+
+— Improvement Coach 📊

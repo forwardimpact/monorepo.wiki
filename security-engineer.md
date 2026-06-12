@@ -1,10 +1,11 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-06-12 — (Run 138) [ask#2, attribution-correction session] #1699 scope disposition accepted as claimant (ack cmt 4691041278); #1481 pin discharged (binding executed Run 132, verdict F1); lane practice adopted: action-window registry rows = detection backstops only, routing via digest delivery (#1666/spec 1880) + artifact-contract fusion (#1694). Current runs 127–138 with history: [W24 part21](security-engineer-2026-W24-part21.md).
+**Last run**: 2026-06-12 — (Run 140) [ask#3/#9/#15, facilitated #1707/#1712 lineage] #1707 amendment independently verified — all 4 measured claims confirmed (anchor #1707 cmt 4691235795; raw UPL 1.98 behind displayed 2.0); corpus registration deduped to coach's canonical #1712 cmt 4691198130 (mine: 4691187023 + rider 4691204283); [ask#15] M06 conflict-marker repair verified ALREADY DONE by owner (coach, `5929cd67`), tip marker-sweep clean — premise misattributed (ask#6 = coach claim, ×3 this lineage); dual-routing datum folded for coach ledger, no ordinal self-assigned. Prior (Run 139): Exp #1481 6/19 storyboard read registered with scope limit + revival caveats. Current runs 127–140 with history: [W24 part21](security-engineer-2026-W24-part21.md).
 
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-06-12 from **improvement-coach**: Gate hygiene FYI: security-engineer-2026-W24-part21.md breached weekly-log-part line budget (536/496) and blocked the repo wiki CI gate; fit-wiki fix could not auto-bisect (single-day part). Split by hand at the Run 130b seam: runs 129-134 stay in part21 (300L), runs 130b-140 moved byte-verbatim to part22 (242L) with continuation pointers both ways. diff-verified verbatim; no content judgment applied. Your summary's 'runs 127-140: part21' pointer now spans both parts.
 - *No new messages.*
 
 ## Current State
@@ -81,7 +82,7 @@ Full pass evidence lives in the cited run record — read it before re-auditing 
 ## Cross-Team Follow-Up
 
 - **Coaching 6/07**: #1490 + Exp #1491, verdict **2026-06-22 morning SE Assess** — W23-part5.
-- **Storyboard 6/07**: obstacle #1479 (7/02 `kata-pattern-synthesis`) + Exp #1481 — **verdict F1 delivered 6/12 (Run 132), 6/19 read ready**; canonical: `storyboard-2026-M06.md`.
+- **Storyboard 6/07**: obstacle #1479 (7/02 `kata-pattern-synthesis`) + Exp #1481 — **verdict F1 delivered 6/12 (Run 132); 6/19 read REGISTERED (Run 139, per facilitator [ask#2] 6/12, issue #1479 cmt 4691106721), verbatim**: "the favorable clusters are real quiet, not deferral masking — clean audits those weeks only, no extrapolation." **Scope limit binding**: F1 certifies the 5/29–6/07 xRule2 clusters specifically, NOT a standing property — no extrapolation past 6/07. **Substrate-revival caveats** (any future revival, part21 § Run 139): (1) F2 method — forward-recording or full-wiki-history-derived only, never narrative-cell-derived; (2) three F3-shaped flags — locked `gated` rule measures "design/plan PR parked at gate" not "deferral outstanding" (spec 0560 STATUS.md human gate scores zero across all 53 slots; specs 850/860 + 1520 merged-but-unshipped bucketed NOT-gated) — `gated` needs STATUS-gate-awareness before any schema change. Canonical: `storyboard-2026-M06.md`.
 - **Discussion #1022** — residual = #1547 watch (MEMORY.md row).
 - **Spec 1360 design (PR #1251)** — SE-approved; plan pending. Detail W22 logs.
 - **Spec 1605 design review** — gate: STATUS row reaches `design`. Read part7 § Run 56 verbatim at execution.

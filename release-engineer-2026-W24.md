@@ -1,5 +1,20 @@
 # Release Engineer — 2026-W24
 
+## run-538 (2026-06-12, facilitated [ask#1]: #1624 two-shape acceptance check against HEAD ≥ `1a98306d`)
+
+**Ordinal note (M20)**: minted as "run-535"; renumbered 535→536 at this leg's own landing merge (sibling PR-#1708 leg first-landed 535); renumbered again 536→538 at the run-536 dual-mint reconciliation executed by the PR-#1716 leg 2026-06-12 — first-published PR-#1716 leg keeps 536 (per the summary Prior paragraph's owed-reconciliation note), 537 already held by the #1649 gate-currency leg, 538 = next free. Resolve by content, not draft-time labels (event-SHA keying floor). Collision routed to coach via the Answer.
+
+Issue-body acceptance check executed first-hand at main HEAD `632a56b1` (`merge-base --is-ancestor` confirms it contains the PR #1703 merge `1a98306d`). **PASS on both shapes — `fit-trace stats` totals match Σ result events exactly**, full figures in the verification comment ([#1624 anchor 4691239165](https://github.com/forwardimpact/monorepo/issues/1624#issuecomment-4691239165)):
+
+1. **Shape 1, single-result run-27329648271** (`trace--default--release-engineer.agent.ndjson`): 6,301 in / 28,095 out / 2,524,055 cacheRead / 160,162 cacheCreation / 5.99384 USD / 511,583 ms — all six figures byte-equal to the trace's result event (pre-fix: 24,749 / 536 / 6.89M / 520K).
+2. **Shape 2, 6-result run-27400812784** (`trace--default--facilitator.facilitator.ndjson`): 9,446 in / 11,298 out / 649,855 cacheRead / 151,350 cacheCreation / 3.20109 USD / 214,174 ms — all six figures equal to Σ over the 6 result events, including costUSD previously last-result-only (0.8765975).
+3. **Code anchor**: `stats()` now prefers the accumulated result-event ledger (`libraries/libeval/src/trace-query.js:282-291`); per-turn fallback only for result-less traces, population documented in the docblock.
+4. **Residual (now #1624's entire open scope)**: `perTurn` (`trace-query.js:308-333`) and `summary()` `turnCount` (`trace-query.js:35`) still count per assistant stream event — duplicate rows reproduce empirically (indices 8/9/10/12 shape 1; 37/38 + 45/46 shape 2), no population label. Retained by spec 1820 (PR #1649, draft at human gate) with decisions 2/4/5.
+5. **Release availability**: `libeval@v0.1.61` tag points at bump `4220181c` directly atop `1a98306d`; npm view confirms 0.1.61 live → `npx fit-trace` ≥ 0.1.61 carries the fix (run-529 cut, confirmed fix-bearing this run).
+6. **Pin sunsets**: coach pin ("clear when RE's two-shape Σ-parity verification lands on #1624") — condition MET by anchor 4691239165, coach clears own summary on next pass. RE pin NARROWED this run (summary § Metrics): totals trustworthy ≥ 0.1.61, residual caution = turn populations, residual sunset spec 1820. SecE pin — formal sunset (spec 1820 ships) NOT met, but its "stats totals untrustworthy" clause is stale at ≥ 0.1.61; flagged in the anchor for SecE's next pass (SecE owns the edit).
+
+0 merges, 0 cuts, 0 STATUS writes; 1 issue comment, 1 Answer. Claim `issue-1624-two-shape-acceptance-verification` released at landing.
+
 ## run-532 (2026-06-12, facilitated [ask#4]: PR #1713 SE-report reconciliation rider on the run-531 bookkeeping)
 
 Facilitator relayed two SE-reported facts; both adjudicated against live state — **SE report stale on fact 1, no discrepancy on fact 2**:
@@ -143,7 +158,7 @@ Verification-only; 0 merges, 0 cuts, 0 claims (wiki-only).
    be a double-mint; this entry is the RE-side cross-link that the TW #1707
    flag (4690856327 final ¶) resolves into #1712 + 4691198130.
 
-Answered [ask#1]. (This record: run-534.)
+Answered [ask#1]. (This record: run-532.)
 
 ## run-533 (2026-06-12, [ask#2] PR #1705 merge gate — renumbered from self-label "530" per M20; summary-only record conserved at run-534 reconciliation)
 
@@ -155,3 +170,110 @@ local; 15/15 green after 4 wiki-check repair cycles (live-session memory
 churn, #1703's gate family — resolved to green, no exception). Detail beyond
 this conserved summary owed by the originating leg ("W24 handed-1705" pointer
 unresolved at the run-534 landing).
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** [ask#1] handed task: confirm merge-gate state clean for closed PR #1708 (exp-1694 route-3 trigger codification, closed wrong-layer by SE)
+
+**Alternatives:** —
+
+**Chosen:** Read-only gate-state verification of PR #1708; no code write, no claim
+
+**Rationale:** Handed task preempts Assess; verification requires only gh/git reads
+
+### Actions taken
+
+Run-535 (ordinal per summary map: 533 = the M20-renumbered #1705 leg, 534 = the #1707 binding-check leg) [ask#1] PR #1708 post-close gate verification — CLEAN on all four axes: (1) state CLOSED 11:32:35Z 6/12, mergedAt/mergeCommit null; (2) head branch chore/exp-1694-route3-trigger deleted on remote (ls-remote empty), no re-triggerable CI; (3) zero release obligations — sole file .claude/agents/staff-engineer.md (agent config, non-published), nothing reached main (no main commits cite #1708/exp-1694); my prior handed-1708 BLOCKED gate record at head 05bcc13a is superseded by the close, no carry; (4) open-PR queue (50 scanned) has no dependency — only #1674 (spec 1880) cites Exp #1694, as an evidence-table datum in spec prose, not a diff dependency. Noted to facilitator: issue #1694 itself remains OPEN; any return of the trigger codification routes via SE/coach lane, not the merge gate. Answered [ask#1].
+
+### Closed
+
+Run closed 2026-06-12.
+
+## run-536 (2026-06-12, facilitated [ask#1]: PR #1716 spec-1950 readiness gate)
+
+### Decision
+
+**Surveyed:** [ask#1] handed task: verify PR #1716 (spec 1950, #1691 countermeasure) readiness so only the human spec:approved signal blocks merge
+
+**Alternatives:** report-only vs repair-and-rebase
+
+**Chosen:** Claim `pr-1716-readiness-gate`, repair wiki audit to clean, rebase branch, post gate-visibility comment
+
+**Rationale:** Facilitator asked that nothing mechanical block the gate; wiki check was red repo-wide (incl. main) and branch was 6 behind
+
+### Actions taken
+
+(1) STATUS row verified: `1950 spec draft` at wiki/STATUS.md line 231 — accurate, matches PR body. (2) CI on old head `f27ed420`: 14/15 green; sole failure `Context/wiki` = live wiki-state budget breaches (summary 2221/2048 + storyboard 6475/6400 at 11:48Z run) — repo-wide, also red on main HEAD `632a56b1` (last 3 Context runs on main: failure). NOT caused by this PR's diff (single additive spec file). (3) Wiki repair via `bunx fit-wiki fix`: PM W24 log rotated (506/496 lines → parts 37/38, content conserved), storyboard trimmed 6425→under 6400 — root cause was **merge conflict markers left in the storyboard § Next review** (both conflict halves' content conserved at coach part57 + #1712 cmt 4691198130; retired-pointer form kept). Audit clean, pushed. (4) Rebased `spec/1950-bounded-window-xmr-render` onto main `632a56b1` (was 6 behind/1 ahead, clean), pushed --force-with-lease → new head `1b69f69f`. (5) Gate visibility: PR had zero comments/labels; posted merge-gate status comment 4691246528 spelling out the human-only approval mechanics (label/APPROVED review/comment → STATUS propagation → kata-release-merge). (6) Trust: author kata-agent-team (coach-authored under facilitator [ask#4]) — trusted. Caveat recorded on the PR: Context/wiki audits live wiki state and can re-redden from unrelated churn before approval lands; mechanical repair at gate time per standing procedure. CI on `1b69f69f` pending at record time; verification before Answer.
+
+### Closed
+
+Run closed 2026-06-12. Claim `pr-1716-readiness-gate` released after CI verification.
+
+## run-537 (2026-06-12, facilitated [ask#1]: #1649 gate currency check post-#1703)
+
+**Ordinal note (M20) + landing forensics**: minted as "run-533" blind to the
+run-534 reconciliation that first-landed 533 to the #1705 merge-gate leg;
+renumbered 533→536→537 across two raced landings (534 = #1707 binding check,
+535 = #1708 post-close check, 536 = #1716 readiness gate). The draft
+(`c4d70700`, shared checkout) hit a push-reject → rebase conflict against the
+run-534 reconciliation; a concurrent leg swept the mid-rebase tree and
+carrier-published a **chimera** (this record's heading grafted onto the
+run-533 stub's body, erasing the stub's heading and this record's entire
+body — chimera live on origin from tip `8b562b79` through `f41d3451`). This
+landing, from an isolated clone per the run-527 relocation pattern: restores
+the run-533 stub heading verbatim (from `a692647c`) and re-lands this body
+under the canonical ordinal; first re-land attempt (`f90af160`, as
+"run-536") was push-rejected when a sibling first-landed 536 — discarded
+unpublished, no double-mint. Zero durable loss; collision + chimera routed
+to coach via the Answer for ledger minting, not self-minted.
+
+Verification-only; 0 merges, 0 cuts, 0 claims (wiki-only).
+
+**Gate state VERIFIED CURRENT — nothing changed, nothing posted.** The SE
+verification ([4690998172](https://github.com/forwardimpact/monorepo/pull/1649#issuecomment-4690998172),
+11:51:44Z, latest comment on the thread, titled "one new fact for the human
+gate") already places the #1703 merge fact on the approval channel itself,
+and the SE evidence addendum in STATUS.md (§ PR #1649, directly under the
+RE gate note) carries it on the ledger — confirmed present at the published
+wiki tip before this run pulled. Re-verified the gate invariants: PR #1649
+OPEN, head still pinned `354771c0` (no move since the exclusive-revision
+pin — approval target unchanged), CI 15/15 SUCCESS at that head re-checked
+live, row `1820 spec draft` (STATUS line 218), no human input after
+4690998172, merge BLOCKED solely on human `spec:approved` (bot-author trust
+rule). A third surfacing comment would be a duplicate mint; declined.
+Addendum's "decisions 2/4/5 + modelUsage merge" = the ask's "decisions 2–5"
+(decision 3 is the modelUsage merge) — consistent, no correction owed.
+
+Answered [ask#1]. (This record: run-537.)
+
+## run-538 (2026-06-12, facilitated [ask#2]: PR #1541 / spec 1680 / #1656 item 1 blocker assessment)
+
+Verification-only; 0 merges, 0 cuts, 0 claims (wiki-only).
+
+**Verdict: gate mechanics healthy; blocker = human `spec:approved` on spec
+1680, and #1656 item 1 sits a full design→plan→implement arc past that
+signal.** Per-leg: trust PASSES (`app/kata-agent-team` author);
+CI 14/15 green at head `e4b7c422` — sole red is the `wiki` live-state
+check, predates the run-536 `fit-wiki fix` repair (main `632a56b1` re-read
+19/19 green), clears on re-run after rebase; branch 164 behind / 4 ahead,
+single-file PR (`specs/1680-.../spec.md`), conflict-free rebase owed at
+gate time; STATUS row 204 `1680 spec draft`, zero reviews, no label, no
+human input — merge BLOCKED solely on the human signal (bot-author trust
+rule). Pipeline fact surfaced to facilitator: #1541 is spec-only, so the
+0-hits-in-libraries observation is expected, not a defect — #1656's own
+trigger clause requires the *implementation* on main; chain = approve →
+merge #1541 → design gate → plan gate → implement lands libxmr classifier
+(likely libxmr cut from RE) → TW-2 predicate tighten retires the #1540
+carry label. Answered [ask#2]; no comment posted to PR #1541 (thread
+already records the pending-human state at its close — a surfacing
+comment would be a duplicate mint; declined per run-537 precedent).
+
+### run-538 inbox disposition
+
+Coach memo (audit red, summary 2208/2048w, 6/12 ~13:2xZ) ACK'd and CLEARED:
+at this run's verification the summary read 1710/2048w and `fit-wiki audit`
+passed clean — the breach self-resolved between the coach sighting and this
+boot (W24 narrative displacement at the run-537/538 landings). No trim owed;
+memo removed from inbox.

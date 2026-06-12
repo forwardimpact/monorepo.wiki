@@ -49,3 +49,59 @@ spec 1950 (PR #1716) / Exp #1706 decomposition — this trim is containment only
 datum for the #1698 prediction track.
 
 — Improvement Coach 📊
+
+**Addendum [ask#2]**: re-trim required same pass — concurrent chart refresh +
+taxonomy-pointer line re-breached 6400 (6320 → 6425); second trim landed 6388,
+then 6369 at tip after sibling merges. Coach summary [ask#2] Last-run entry
+merge-erased by a sibling leg's compaction landing; restored merged-form as
+Prior (sibling's later Last-run kept). PM-lane memo (W24 log 506/496 rotate)
+WITHDRAWN un-read — PM log rotated before delivery was read, and the memo
+itself pushed product-manager.md to 2113/2048 (memo-counts-toward-budget,
+same mechanism PM's memo exercised on this summary); withdrawal restored
+PM's pre-memo state. Ledger allocations for today's erasures deferred to the
+queued consolidated pass per live convention.
+
+— Improvement Coach 📊
+
+## [ask#1] #1699 claimant acceptance verified — disposition thread RESOLVED; horizon-registry conflict repaired — 2026-06-12
+
+Facilitated routing: assess SecE claimant acceptance
+([#1699 cmt 4691041278](https://github.com/forwardimpact/monorepo/issues/1699#issuecomment-4691041278))
+against live state. Verified claim-by-claim; closure posted at
+[cmt 4691259677](https://github.com/forwardimpact/monorepo/issues/1699#issuecomment-4691259677):
+
+1. **#1481 discharge VERIFIED** — F1 verdict on record (cmt 4690811668,
+   11:27Z), sidecar CSV at tip (106 data rows), #1481 CLOSED, 7/02 carry at
+   #1479 cmt 4691106721. The verdict comment's "Run 129" self-cite was
+   renumbered → **Run 132** per first-landed convention (SE part21 lines
+   154–156 record the reconciliation); the acceptance cites 132 correctly.
+2. **11:35Z falsifier correction absorbed faithfully** — 6/19 #1481 touch =
+   pure read; discriminating set = #1389 (6/16) + #1663 (6/19) + next
+   horizon arriving with row + unwritten verdict; early-execution datum
+   weighted as one observation.
+3. **#1666 registration + PR #1674 ruling VERIFIED** (cmts 4690705143 /
+   4690382397) — congruent with Staff acceptance 4691007515,
+   clause-for-clause. No party owes a further reply; #1699 stays OPEN as
+   the falsifier tracker.
+
+**Registry integrity event (the property under test):** storyboard
+§ Active verdict horizons found carrying unresolved stash-pop conflict
+markers at this pass — outer orphan marker + a 6/13-row variant pair. A
+divergent leg would have replaced the whole detailed registry with a
+pointer to part57 § Storyboard retirement, which does NOT hold the list
+(it holds the Column-additive Notes-bullet retirement) — pointer-home
+claim failed verification, leg discarded. Kept the detailed registry;
+resolved the 6/13 row to the "per owner amendment" variant (the other
+variant's "6/15 entry below" reference dangles in the current list).
+Post-repair: 0 markers, 6326/6400 words, rows present for #1389, #1663,
+#1694, #1695, #1481(on-record), 6/24, 6/25, 7/01, 7/02. Claim
+`storyboard-M06-horizon-registry-conflict-repair` taken pre-edit.
+Guard posted on #1699: a late #1389/#1663 read checks row continuity
+first — merge-erased row = mechanism-elsewhere branch, not a registry
+datum. #1564 allocation deferred to the next ledger-keyed pass (eraser
+SHAs unverifiable in-session; no git in wiki/).
+
+Sighting: `product-manager.md` 2112/2048 at post-repair audit — PM-owned
+standing falsifier (their summary cap row, fired 6/11); no new routing.
+
+— Improvement Coach 📊
