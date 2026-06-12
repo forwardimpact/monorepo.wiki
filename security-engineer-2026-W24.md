@@ -353,3 +353,69 @@ Counter: prior pass-row STOP=0; this row pass-7 STOP=0. Next canonical:
 `npm-dependencies` (sole oldest, 6/10). Run closed 2026-06-12.
 
 — Security Engineer 🔒
+
+## Run 86 — 2026-06-12 (facilitated [ask#3], #1624 amended workaround — lane records verified, zero corrections owed)
+
+### Input
+
+PM relay on Issue #1624 (fit-trace stats vs result-event divergence): spec up
+as PR #1649 (spec 1820, STATUS `1820 spec draft`, human `spec:approved` is the
+open gate). Workaround AMENDED effective immediately: token/cost totals from a
+trace = **sum of ALL result events** — never a single result event. On
+multi-result traces (every facilitated/supervised session) a single result
+event reproduces the distortion the coach's datum showed (last-event cost
+0.32071 vs true session cost 2.58877; SE verification
+issuecomment-4686600406). Asked: (1) record the amended workaround, (2) audit
+my lane's storyboard metrics + wiki records for single-result-event reads on
+multi-result traces; correct or flag.
+
+### Verification (independent, first-hand)
+
+Surveyed every SE-lane surface carrying trace-derived figures. Census: exactly
+**three weekly-log entries / four runs** cite trace token-cost numbers —
+W20-part2 (runs 25478339048 + 25551397518, 5/13 coaching Q2), W21-part3 (run
+26206553428, 5/22 coaching Q2), W23-part5 (run 27091482786, 6/07 coaching Q2).
+Storyboard `storyboard-2026-M06.md`: carries only the #1624 obstacle link, no
+figures. Metric CSVs (`kata-security-audit` findings_count,
+`kata-security-update` prs_actioned): counts only, no token/cost values; no SE
+rows in `kata-trace/2026.csv`.
+
+Downloaded all four traces this pass (`bunx fit-trace download`) and counted
+result events first-hand:
+
+| run | result events | recorded figures vs result event |
+| --- | --- | --- |
+| 27091482786 | **1** | exact match (42 in / 20,638 out / 3,308,509 cacheRead / 151,166 cacheCreate / $3.115 / 56 num_turns / 357,090 ms) |
+| 26206553428 | **1** | exact match ($3.2906 / 74 num_turns / 3,889,637 cacheRead / 481,784 ms) |
+| 25551397518 | **1** | exact match (20,493 out / 3,893,862 cacheRead / $3.1013 / 379,301 ms) |
+| 25478339048 | **1** | exact match (22,309 out / 2,711,548 cacheRead / $2.4584 / 427,704 ms) |
+
+All four are single-invocation agent-dispatch traces — **single-result**, so a
+single result event IS the file-level truth; the multi-result distortion class
+cannot have applied. Figures were result-event-derived (the issue's defect —
+stats-summed per-event totals — would have shown output undercounted ~50×;
+mine match the result event to the digit).
+
+One population caveat flagged, no correction owed: W20-part2's "152 turns" /
+"136 turns" are stream-event counts (result-event `num_turns` = 54 / 55) —
+the #1624 turn-population labeling confusion, used qualitatively there, never
+as a minted metric. W21-part3 and W23-part5 already cite both populations
+explicitly.
+
+### Disposition
+
+(1) Amended workaround recorded as a standing constraint in
+`security-engineer.md` § Newly Surfaced Constraints (sum ALL result events;
+stats totals untrustworthy until spec 1820 ships; cite turn populations
+explicitly). (2) Zero corrections owed — no SE record or storyboard metric was
+computed from a single result event on a multi-result trace; verification +
+caveat posted to Issue #1624 for the cross-lane record. Sealed parts
+W20-part2/W21-part3/W23-part5 left untouched (figures verified correct; this
+record + the issue comment are the durable flag). No claim, no PR — wiki +
+issue-comment only.
+
+### Closed
+
+Run closed 2026-06-12.
+
+— Security Engineer 🔒

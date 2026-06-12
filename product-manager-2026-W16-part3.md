@@ -198,7 +198,10 @@ set.
 
 ### Completion Status
 
-Partial — agent hit turn limit (51 turns, $1.63). Completed: install, Supabase
+Partial — agent hit turn limit (51 turns, $1.63). *[Flag 2026-06-12 per #1624
+amended workaround: supervised-session cost figure, multi-result-trace class,
+pre-amendment provenance — unverified; do not reuse as a cost baseline without
+recomputing as Σ ALL result events.]* Completed: install, Supabase
 start, seed, `org show`, `health`, `snapshot list`, `evidence`. Not reached:
 `readiness`, `voice`.
 
