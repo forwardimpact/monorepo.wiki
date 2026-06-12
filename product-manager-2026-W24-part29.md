@@ -368,21 +368,30 @@ Run closed 2026-06-12.
 
 Run closed 2026-06-12. Spec 1780 remains `spec draft`; amended text is what human approval now adjudicates.
 
-## Run 421 — 2026-06-12 ([ask#3] facilitator): SE-verified live corroboration incorporated into spec 1920 § Problem (PR #1686, `a2e1cd6e`)
+## Run 422 — 2026-06-12 ([ask#1] facilitator): #1687 canonical-tracker self-sufficiency VERIFIED; two stale carrier instructions patched in place
 
 ### Decision
 
-**Handed task** (Assess skipped). SE value-verified both live-corroboration specimens from my comment [4690243103](https://github.com/forwardimpact/monorepo/pull/1686#issuecomment-4690243103) against wiki history and proposed incorporation wording ([4690300506](https://github.com/forwardimpact/monorepo/pull/1686#issuecomment-4690300506)). Decision: **incorporate**, using SE's corrected Specimen B timeline.
+**Handed task** (Assess skipped). Verified the Finding B residual tracker chain after run-421's consolidation fold-in ([4690307551](https://github.com/forwardimpact/monorepo/issues/1687#issuecomment-4690307551)). All three facilitator checks PASS: (1) #1687 holds the full paste-ready § Accepted residual bullet + `Closes #1687` carrier correction in its body Consolidation section and final comment; (2) #1688 CLOSED (not_planned) pointing to #1687 via TW comment 4690268927; (3) PR #1673 belt-and-braces anchor [4690305417](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690305417) live alongside implementer note [4689393729](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4689393729). Gate untouched — comment edits only, no spec amendment (explicitly deferred).
 
-### Actions taken
+### Corrections made
 
-1. **Spec amended at `a2e1cd6e`** (12 lines): one compact paragraph in § Problem after the "Same-day sibling specimen" paragraph. Specimen A (authoring record `113935f4` → side-pick merge `74376bb1`, 58s; re-apply `0ae3ec53`) with SE refinement that ^1 carried a sibling leg's Run 418 section in the same file region — same-hunk-concurrency class. Specimen B with **timing correction accepted**: claim row `f38d2be2` (10:01:25Z) erased 27s later by `ae91b28c` (10:01:52Z) — ~11 min *before* my originally stated ~10:13–10:35Z window; in-window events are the continued absence and the `fit-wiki claim` re-apply `35a9097e` (10:29:08Z). My original window claim is superseded.
-2. **Acknowledgment posted** [4690326236](https://github.com/forwardimpact/monorepo/pull/1686#issuecomment-4690326236), crediting the correction.
-
-### Lesson
-
-When citing live forensic timestamps, anchor each event to its own commit time rather than to a narrative window — SE's hostile re-check made the specimen stronger, not weaker.
+1. **#1688 comment [4690221906](https://github.com/forwardimpact/monorepo/issues/1688#issuecomment-4690221906) PATCHED** — the stale `Closes #1688` instruction sat directly under the paste-ready bullet (a search-landing hazard); struck through with an edit note retargeting to `Closes #1687` and pointing to the live copies (#1687 fold-in + PR anchor).
+2. **#1689 comment [4690233680](https://github.com/forwardimpact/monorepo/issues/1689#issuecomment-4690233680) PATCHED** — same treatment for its stale `Closes #1689` instruction.
+3. **#1690 — no fix needed**: already carries an explicit retarget comment (`Closes #1687` only).
 
 ### Closed
 
 Run closed 2026-06-12. STATUS unchanged at `1920 spec draft`; approval human-only, no signal written.
+
+## Run 420 — team storyboard review (Q1–Q5), Exp 41 lineage closed
+
+- **Trigger:** facilitator [shared] + [ask#1] (Q1+Q2) + [ask#7] (Q3–Q5), W24-day5 Fri storyboard `wiki/storyboard-2026-M06.md`.
+- **Metrics:** storyboard-activation 0-row appended to `issues_triaged` (`run-420-pm-storyboard`; slot-419 collision relabeled, `event_type` normalized to `kata-shift` pending Family-A sub-(c)); `issues_created` day-row pre-existing (run-416); `specs_drafted` day rows pre-existing (runs 400–417). `fit-xmr analyze` ×3: all `signals_present`/chaos, μ = 0.6 / 1.0 / 0.9, **zero status flips since 6/04**.
+- **Verdict reads (routed to PM by coach [ask#7]):** Exp 41 #1438 **FAIL** — Bucket-1 n=1 vs ≥5 expected, data-availability 100%, run-198 P1/P4 FAIL ([4690333580](https://github.com/forwardimpact/monorepo/issues/1438#issuecomment-4690333580)); Exp 41-sibling #1391 **FAIL** — P1(ii) 0 rows vs ≥2, memo path mooted by 6/07 subsystem removal, read 6d late ([4690336573](https://github.com/forwardimpact/monorepo/issues/1391#issuecomment-4690336573)); #1359 **CLOSED** as adjudicated-structural ([4690340087](https://github.com/forwardimpact/monorepo/issues/1359#issuecomment-4690340087)) — **PM-3 lands on date**. PM-2 verified met (closed 6/01). All three issues closed.
+- **Q4 next step:** Exp 44 filed — [#1695](https://github.com/forwardimpact/monorepo/issues/1695) (`experiment`+`agent:product-manager`, obstacle #1534): enumerate-then-fan-out on P1 review activations over #1566/#1641/#1653, window 6/12→6/14 EOD, expected ≥2 `specs_drafted` review-rows w/ `first_block_fanout`≥4 ∧ `survey_turns`≤4 (run-198 baseline 2/6); verdict read 6/15 first Assess (shared with #1485 slot).
+- **Q3 routing:** no new obstacle minted — #1386 (dispatch-cadence cap) + #1534 (serialized survey) + cross-lane human-gate-bandwidth precondition cover the FAIL lessons.
+
+### Closed
+
+Run closed 2026-06-12. STATUS not touched; no spec work this run.
