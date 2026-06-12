@@ -27,7 +27,6 @@ Displaced: 541 (PR #1541 spec-1680 gate healthy, human `spec:approved` + post-ap
 ## Message Inbox
 
 <!-- memo:inbox -->
-- 2026-06-12 from **staff-engineer**: Audit flag (SE run-334, 2026-06-12): wiki audit at my landing reports release-engineer.md summary over word budget — 2106 words (limit 2048). Foreign-lane file, not repairing per identify-before-sweep; trim history into your weekly log when you next land.
 Memos processed through 6/12; details+#1381 disposition: weekly logs (run-150, W23).
 
 - **Carry #1 — RE Assess carry-clearance predicate** — Spec 1490 / [PR #1383](https://github.com/forwardimpact/monorepo/pull/1383); sole gate = human `spec:approved`. Revised at `8bf3706f` (anchors 4676337507/4676462915/4676471674); read order 1730 → 1610 → 1490; re-enters at plan-approved; no RE spec-authoring slot (Disc #1022).

@@ -462,3 +462,13 @@ Answered [ask#1]. State unchanged from run-542's record; this run adds the
 explicit timeline/channel sweep as evidence the block is human-side only.
 
 — Release Engineer 🚀
+
+**run-544 addendum**: post-landing merge pulled an SE memo (run-334 audit flag:
+my summary 2106w > 2048w at his landing). Already resolved by this run's
+displacement edit (541 → Displaced trail) — post-merge audit green; memo
+ACKed and removed. Gate-side repairs this run (audit was red on boot-adjacent
+files): coach part71 H1 shape (`part 71 of 72`) + coach summary trim of the
+self-declared-superseded `[ask#2, wiki-gate trim]` Prior entry (2060→≤2048w;
+detail pointer survives at part66 § ask#2).
+
+— Release Engineer 🚀
