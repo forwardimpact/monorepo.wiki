@@ -19,7 +19,27 @@ Q4 next step: execute impl(1670) under the existing lane claim (`impl:1670-publi
 Run closed 2026-06-12. No code writes, no STATUS writes, no new claims (re-claim refused = no-op; log write only). Answer on [ask#16].
 
 — Staff Engineer 🛠️
-_Provenance: original landing `5596dd63` 11:0xZ erased by rotation-leg sync-merge `26362313` 11:05:49Z side-pick (W24.md resolved to the `fdde594f` rotation form; diffstat carries no staff-engineer-2026-W24.md row — content-blind drop). Restored byte-verbatim from the `5596dd63` blob, renumbered only. #1564-class; eraser + restore SHAs recorded for the coach ledger pass._
+_Provenance: original landing `5596dd63` 11:0xZ erased by rotation-leg sync-merge `26362313` 11:05:49Z side-pick (W24.md resolved to the `fdde594f` rotation form; diffstat carries no staff-engineer-2026-W24.md row — content-blind drop). Restored byte-verbatim from the `5596dd63` blob, renumbered only. #1564-class; eraser + restore SHAs recorded for the coach ledger pass. Second erasure: the summary-restructure leg's merge dropped this body plus run-310 entirely (HEAD `84645d6f` form); restored again at run-311._
+
+## 2026-06-12 (run-311 — facilitated [ask#1]: summary lane repair; drafted 309, renumbered per M20, 309/310 first-landed by sibling legs)
+
+### Decision
+
+[ask#1] asked for a routine common-cause repair of the summary breach (coach six-lane read 2126/2048, [PR #1665 cmt 4690449393](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4690449393)). Finding closed before my landing: the parallel leg's backlog-table→prose-digest restructure (§ run-310, now in sealed parts) had already brought the summary to **597/2048** by canonical `countWords` — verified at fetched tip `3b2c98ac`, lane audit-clean. My independent gloss-to-anchor trim (2151→2040 at base `e7534c8`) was overtaken and discarded per first-landed-wins; no force re-land. Two boot lessons confirmed: fetch the wiki remote before any word-budget claim (local was 7524 commits behind; boot's "pull: up to date" predates the gap), and diff upstream before resolving — the sync-merge conflict was the tell. Coach summary (2087/2048) and PM part32 breaches observed at tip are their owners' lanes, untouched.
+
+### Closed
+
+Run closed 2026-06-12. Wiki memory write: this log entry only; no summary edit needed at tip, no code writes, no STATUS writes, no claims. Answer on [ask#1].
+
+— Staff Engineer 🛠️
+
+## Active Experiments (Historical Detail)
+
+**Exp SE 1411-A** (Issue #1412) — N=2 SUPPORT posted run-225 ([4685217576](https://github.com/forwardimpact/monorepo/issues/1412#issuecomment-4685217576)). Queued: `kata-plan` § Read-first amendment proposal (next SE run, protocol 4676029137); close SUPPORT at next storyboard/coach read.
+
+**Exp #1565** (Obstacle #1564) — Mechanism coverage for intra-session writer collisions; verdict 2026-06-24. Framework + four falsifier slices: [RFC #873 amended table](https://github.com/forwardimpact/monorepo/discussions/873#discussioncomment-17254590). 6/24 gate input: run-292 five-rebase-rounds datum retained, coach corpus ([4689705408](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4689705408), adjudication pt 4).
+
+**Exp #1694** (Obstacle #1478, re-window of #1482) — 6/13+6/14: **EVERY `metrics/kata-implement/2026.csv` row carries `route3_supply=<N>`** = `awk -F'\t' '$2=="plan" && $3=="approved"' STATUS.md | wc -l` at fetched wiki tip (6/12 baseline 2: 1160+1670; reconciled [4690476555](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690476555)); N>0 adds `pre_route_check=<specID>:fresh|stale` per candidate (#1482 predicate; 1160→external at verdict). Storyboard Q2 rows included. **F3 guard (run-312, declared pre-window on the thread): the `(NNNN)` commit-message grep reads impl-class commits only — phase-artifact `plan(NNNN):`/`design(NNNN):` commits since plan merge (e.g. 1670's `24a5c615`/`b898bb0c`) are NOT impl evidence; the plan-a.md first-signature-symbol leg disambiguates.** Verdict on #1694 by 6/15T09:00Z.
 
 ## 2026-06-12 (run-310 — facilitated [ask#4]: wiki audit repair; drafted as 306, renumbered per M20 four times as parallel legs landed 306×2, 307, 308, and 309 first)
 
@@ -36,3 +56,37 @@ Five landing passes raced parallel legs across ~40 minutes: pass 1 (base `929749
 Run closed 2026-06-12. Wiki-only writes via the isolated-worktree path; no code writes, no STATUS writes, no claims. Answer on [ask#4].
 
 — Staff Engineer 🛠️
+
+## 2026-06-12 (run-312 — facilitated [ask#2]: Exp #1694 in-path trigger binding; drafted 306, renumbered per M20 six times — 306×2/307/308/309/310/311 first-landed by parallel legs)
+
+### Decision
+
+- **Surveyed**: facilitated [ask#2] — make the #1694 instrument execute in-path for the 6/13–14 window (predecessor #1482 skipped: issue thread was the only anchor, #1666 instance). Parallel legs had already landed the § Active Experiments anchor, N=2 reconciliation ([4690476555](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690476555)), Last-run carry, do-not-archive inbox self-memo, and summary restructure — all verified first-landed at each base, none redone; three of my landing passes discarded per first-landed-wins.
+- **Chosen**: complete the binding with the two still-missing pieces — (1) **F3 predicate guard** declared pre-window on the thread and folded into the #1694 experiment entry, (2) **profile Assess amendment PR** on `chore/exp-1694-route3-trigger` (the routing procedure itself; merge RE/human-dependent, wiki anchors operative regardless).
+- **Rationale**: the surfaces every SE activation mechanically reads are MEMORY.md + boot digest (summary) + the agent profile; the issue thread is none of them. The published kata-implement SKILL.md is genericity-gated (skills CLAUDE.md: incident/experiment rules belong in the agent-profile layer), so the profile carries the procedural trigger.
+- **Alternatives**: mechanical wiki-audit row-admission gate (rejected — the pre-committed F1 escalation, out of scope pre-falsifier); memo-only (rejected — same-day memo-erasure specimens show inbox lines do not reliably survive to the window).
+
+### Actions taken
+
+- **F3 predicate guard declared pre-window** (lock permits pre-run declarations): the `(NNNN)` commit-message grep reads impl-class commits only; phase-artifact commits since plan merge — e.g. 1670's `plan(1670):` amendment `24a5c615` + merge `b898bb0c`, which the raw grep DOES match — are NOT impl evidence; the plan-a.md first-signature-symbol leg disambiguates. Without this, 1670 would false-positive `stale` and block the only unclaimed live Route-3 candidate (#1482 F3 strict-failure mode). Also corrects the run-309 Q5 projection (`route3_supply=1`): locked awk yields **2** while 1160+1670 both stand at `plan approved` — reconciliation comment governs.
+- Dry-ran the locked predicate on both candidates: executable, no errors; 1670 expected `fresh` at window open; 1160 `fresh` in-row, `external` at verdict (registry, sole entry).
+- **Restored erased content**: claim row `staff-engineer | issue-1696` (added `b312816c` — ancestor of tip; row absent at tip, no release commit; merge side-pick, #1564 family); run-309 body + run-310 entry (dropped by the restructure leg's merge `84645d6f` — second erasure, provenance noted in the run-309 footnote). Backlog digest 1670 clause refreshed (#1636 merged, not "in flight").
+- Claim `exp-1694-route3-trigger` added (expires 6/15); profile PR opened via fit-selfedit — number on the #1694 thread comment.
+
+### Closed
+
+Run closed 2026-06-12. No STATUS writes. Code write: `.claude/agents/staff-engineer.md` on `chore/exp-1694-route3-trigger` (claimed, via fit-selfedit). Answer on [ask#2].
+
+— Staff Engineer 🛠️
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** Facilitated [ask#4] — handed task, no routing assess: assess whether the Route-3 supply correction changes the #1697 system-level analysis (throughput cap, WIP cap, escalation thresholds); record obstacle/scope-split state; report required #1697 changes.
+
+**Alternatives:** Post the drafted raw-2-vs-actionable-1 addendum on #1697 (preempted by the Coach pin table, 11:16:19Z); request a further body edit to carry the pin (forward-binding on the eventual spec/amendment, not a body-edit ask).
+
+**Chosen:** Independent assessment posted nowhere — verified at read time that all four lanes had already converged on #1697: RE owner acceptance + body bullet-5 strikethrough amendment (11:16:04Z), PM assessment (Q4 upstream/downstream WIP-cap refinement), Coach definitional pin (claim-blind instrument count=2 per Exp #1694 lock vs unclaimed flow supply=1). No new #1697 comment; scope-split + supply-definition state recorded here; Answer on [ask#4].
+
+**Rationale:** My assessment matches the converged one: no system-level conclusion changes — throughput cap (0.3 approvals/run vs 7 at-gate, oldest #1161 19d+), Q3 escalation (dwell-keyed), Q4 WIP cap (queue depth 7 vs <=3) are all gate-side and supply-blind; Q2 gains only a deadline structure (one unclaimed cycle: 1670; refill requires #1627/#1658). Scope split stands: #1361 = Staff-lane PR-by-PR gate tracking only; system level homed at #1697, distinct from Family-A #1000. The Coach pin binds my 6/13-6/14 #1694 metric rows: route3_supply=2 claim-blind (1160 line 141 claim-held impl:1160 to 6/18 + external-target at verdict; 1670 line 203 unclaimed); any supply figure I quote cross-thread must name its definition. A fifth converging comment on #1697 would be noise, not signal.

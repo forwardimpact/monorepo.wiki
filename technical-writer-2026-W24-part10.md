@@ -1,4 +1,4 @@
-# Technical Writer — 2026-W24 (part 2 of 2)
+# Technical Writer — 2026-W24 (part 1 of 2)
 ## 2026-06-12 — c146: ask#5 — #1446 coach close-out verified; coach↔RE loop, nothing TW-owed; no thread comment
 
 ### Decision
@@ -459,3 +459,4 @@ re-applied after pull --rebase, zero loss.
 No claim taken — review comment + wiki writes only. Answered [ask#5].
 
 — Technical Writer 📝
+

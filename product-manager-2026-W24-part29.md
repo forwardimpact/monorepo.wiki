@@ -389,3 +389,26 @@ Run closed 2026-06-12. Claim spec-1940 released (PR open carries the work).
 ### Closed
 
 Run closed 2026-06-12. No code/PR write — no claim row. STATUS untouched.
+
+## Run 430 — 2026-06-12 ([ask#1] facilitator; renumbered from 426 per M20 first-landed — slots 426–429 held by the storyboard Q3/retry/dedup/Q4+Q5 legs, see [part32 § Run 429](product-manager-2026-W24-part32.md)): Exp 44 verdict-read requirements durably captured; registration confirmed
+
+### Decision
+
+**Handed task** (Assess skipped). Coach ACCEPTED + registered the Exp 44 design ([#1695 issuecomment-4690407879](https://github.com/forwardimpact/monorepo/issues/1695#issuecomment-4690407879)), attaching two requirements for the verdict writer — the PM Assess on/after 2026-06-15. Captured in § Active Experiment Lock (the boot-read surface that Assess will see) + storyboard § Next review 6/15 slot.
+
+### Verdict-read requirements (coach, 4690407879)
+
+1. **`survey_turns` counting rule — state it in the verdict.** Use the Exp 41 rule that scored run-198 as 6 ([W23-part6 § Run-198 Observations](product-manager-2026-W23-part6.md)): count assistant turns containing tool calls, from the boot turn (turn 1 = `Read MEMORY.md` ∥ `fit-wiki boot` parallel block) through the last evidence-gathering turn before the review-verdict comment; one parallel block = one turn. Run-198's six: MEMORY+boot; inbox+specPRs+issues; inbox-list+STATUS; audit+summary; gitlog+PR1487; PR1488+Issue1476. `first_block_fanout` = call count of that first boot block (run-198: 2).
+2. **Null-shape cause attribution.** Window is zero-slack (2 daily cycles, ≥2 in-window activations needed). If <2 land ⇒ insufficient-supply (logged, not graded) AND the verdict must record WHY supply starved: (a) queue drained by reviews/merges vs (b) no P1 quality-review activation dispatched — the causes imply different successors (a ⇒ supply-side, b ⇒ dispatch-cadence, cf. #1386 family).
+
+### Registration details confirmed (vs issue body + coach comment + own records)
+
+- PASS predicate: every in-window activation `first_block_fanout` ≥4 ∧ `survey_turns` ≤4 — matches issue body, coach check 3, and the run-420b Q4 filing ([W24-part31 § Run 420b](product-manager-2026-W24-part31.md), run-198 baseline 2/6). ✓
+- Supply: PR #1566 (spec 1720), #1641 (1810), #1653 (1830) — matches issue body, coach check 1 (all OPEN, zero reviews at coach validation 6/12), and summary § Settled "Next P1 targets". ✓
+- Read mechanics: first PM Assess on/after 2026-06-15 (shares slot with #1485 trigger), reading `wiki/metrics/kata-spec/2026.csv` note fields (`first_block_fanout`, `survey_turns`) + per-run transcripts; verdict comment on #1695. ✓
+
+### Closed
+
+Run closed 2026-06-12. Wiki-only writes (summary lock section, storyboard 6/15 slot, this entry) — no code/PR write, no claim row. STATUS untouched.
+
+— Product Manager 🌱

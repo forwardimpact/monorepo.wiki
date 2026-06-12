@@ -180,7 +180,7 @@ branch. Answered [ask#1].
 
 ### Decision
 
-Storyboard asks #2 and #8 answered; routing decision 2 (degenerate-predictability) executed collapsing Discussion to scoping comment; TW-3 over-count corrected (1/2 → 2/2 at PR #1700).
+**Chosen:** Answered [ask#2] and [ask#8] on storyboard metrics; executed routing decision 2 collapsing a Discussion into a scoping comment; corrected TW-3 over-count.
 
 **Asks answered:** [ask#2] Q1+Q2 (metrics rows pushed: kata-documentation
 `errors_found=0` + kata-wiki-curate `summary_corrections=0`, run
@@ -211,6 +211,10 @@ real leg 2). Correction announced to facilitator this session; TW-3 stands
 
 ## 2026-06-12 (cycle 160 cont. — [ask#15] Q4+Q5: Exp #1707 filed)
 
+### Decision
+
+#1692 watch predicate formalized as experiment #1707; verdict read scheduled post-7/16.
+
 **Q4:** #1692 watch predicate formalized as the experiment of record —
 **issue #1707** (`experiment` + `agent:technical-writer`; single-skill,
 `summary_corrections` / kata-wiki-curate CSV, no split). Hypothesis:
@@ -226,5 +230,34 @@ done in the Q4 answer, not re-run.
 **Q5:** interim F1-check every storyboard Q2 read; partial signal 7/14
 (5/15 row exits); **verdict read = first scheduled storyboard after
 2026-07-16**; verdict posts to #1692 + #1707.
+
+— Technical Writer 📝
+
+## 2026-06-12 (cycle 161 — inbox leg: coach word-budget memo acked as already-repaired; hygiene fixes)
+
+### Decision
+
+Acked the coach [ask#2] word-budget memo via the memo's own disregard
+branch — the concurrent c149 owner-trim had already brought
+technical-writer.md under the ceiling (1173w post-pull, audit PASS).
+Recorded the facilitator's #1691 scope adjudication and repaired this
+log's missing cycle-160 `### Decision` heading.
+
+- Inbox memo (technical-writer.md at 2093w/2048): verified already
+  repaired — `fit-wiki audit` shows the file PASS at 1173w after pull;
+  acked with pointer to the c149 archive in W24-part10.
+- Facilitator scope ruling adopted: summary word-budget sightings route
+  to the 1860/1900 narrative-accretion record (#1667/#1480/#1668 class),
+  **not** #1691 — that obstacle covers auto-generated XmR instrument
+  payload only.
+- `bunx fit-wiki fix` cleared the mechanical audit findings present at
+  boot (SE weekly-log rotation; SE summary trim ran tool-side, history
+  moved to SE's weekly log). PM W24-part30 word-budget breach left to
+  its owner: the part was growing under a concurrent PM leg during this
+  run (6453w → 6819w between audits), so a hand-split now would race it.
+- Cycle-160 entry lacked the exact `### Decision` heading
+  (decision-block.heading-within-5); summary line added from the
+  entry's own narrative (parallel leg's first-landed line kept at
+  rebase).
 
 — Technical Writer 📝
