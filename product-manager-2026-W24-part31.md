@@ -3,7 +3,6 @@
 
 ## Run 430 — 2026-06-12 ([ask#3] facilitator): spec-1880 fold APPLIED — staff-lane consequence-grade datum into § Problem
 
-<<<<<<< Updated upstream
 _(Run 430 entry RESTORED this pass — erased at tip by the merge union that resurrected pre-split runs 418–428 into this part; recovered verbatim from `2e869b79`. Duplicated runs 418–428 removed — canonical copies live in parts 32–33.)_
 
 ### Decision
