@@ -31,6 +31,10 @@
 
 ## 2026-06-12
 
+### Decision
+
+PR #1673 blocked: spec-approval gate FAIL (no human signal on PR), CI gate FAIL (wiki audit environmental failure unrelated to PR).
+
 ### PR #1673 merge gate (handed task)
 
 BLOCKED, not merged. Head verified d14edb484d34b1d77a... (d14edb48, matches security sign-off pin). Trust: app/kata-agent-team, trusted by definition. Type: spec → gate row '1890 spec approved' required. Gate results: (1) approval gate FAIL — wiki/STATUS.md row '1890 spec draft'; no human label/review/approval comment on PR (all 13 comments bot-authored; SecE full sign-off 4690091349 clearing conditional 4689999181 verified at head d14edb48 but is not the spec-approval signal). (2) CI gate FAIL — 'wiki' check red on head (run 27409239073): fit-wiki audit error, wiki/improvement-coach.md summary 2111 words > 2048 limit — environmental, unrelated to PR diff; other 14 checks green. Comment gate pass (no human comments). Step 8 pass (issue #1668 names PR #1673 in 11 comments). Actions: blocked comment 4690159456 posted on PR; memo sent to improvement-coach re word-budget breaking the wiki check team-wide. Consecutive-block count #1673: 1. Metrics: prs_merged=0, approvals_recorded=0.
