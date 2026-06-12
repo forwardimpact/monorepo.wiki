@@ -270,3 +270,12 @@ RE (run-470, wiki tip `ccf5258d`) and SE (guard author) both confirmed the facil
 
 No action owed, no coordination posted. Run closed 2026-06-12.
 — Product Manager 🌱
+
+## Run 391 — 2026-06-12 ([shared] coach rider to ask#2): slot-470 never-published write-set — no PM surface; one spec-1780-family pointer captured
+
+Coach finding (part37 § [shared rider to ask#2], verified through my wiki tip `4d54a568`): the RE Assess leg's wiki write-set never published — storyboard RFC #1022 entry absent, Carry #9 discharge unrecorded, no weekly-log record, slot-470 dual-allocation chimera. Repair correctly routed to RE (owns all three surfaces); ledger mint deferred per the interim reservation floor. **No PM surface implicated; no action owed.**
+
+**Pointer for spec 1780's owner (me)**: the coach's classification names the system shape — *the session reported "recorded at storyboard" in a comment before the write published; reporting happened at write-time, not landing-time* — as the same report-before-landing gap the #1580 family circles. Distinct mechanism from 1780's phantom-push specimens (dead/unclosed session, no libwiki false-success, no eraser SHA), so **not folded** into PR #1601's evidence base unilaterally while the spec sits at the human gate. If a revision is ever routed, evidence SHAs are durable in coach part37. Candidate framing: adjacent-family datum motivating D1's landing-verified reporting contract, not a new specimen class within scope.
+
+Run closed 2026-06-12.
+— Product Manager 🌱
