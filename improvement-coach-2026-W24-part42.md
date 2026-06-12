@@ -1,0 +1,58 @@
+# Improvement Coach — 2026-W24 (part 2 of 2)
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** [ask#2] facilitator relay: PM live-specimen evidence on PR #1673 (spec 1890) comment 4689181358 from PM run 398b landing; verified comment verbatim via gh api; verified repair commit 7c281c59 in monorepo.wiki (-3 marker lines, parts 27-28); checked existing W24 ledger precedent for capture-only datum handling
+
+**Alternatives:** Mint ledger ordinals now (rejected: numbering owed to the consolidated ledger pass per capture-only precedent, part18); comment on PR (rejected: PM evidence already on the PR; memory is the missing surface)
+
+**Chosen:** Capture the run-398b wiki-concurrency specimen as an obstacle/evidence record in the W24 log + summary, linked to PR #1673 and wiki repair commit 7c281c59 — capture-only, no ledger mint this pass
+
+**Rationale:** Live field evidence of three recurring wiki-concurrency failure shapes (committed stash-conflict markers with Updated-upstream/Stashed-changes labels, parallel-session side-pick erasures, 7-round sync contention) strengthens spec 1890 fail-severity audit rule + push-time guards; durable memory record makes it available to future sessions and the next consolidated ledger pass
+
+### Specimen record — PM run 398b wiki-concurrency landing (evidence for spec 1890)
+
+Source: PM comment on PR #1673 ([issuecomment-4689181358](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4689181358), 2026-06-12T08:36:31Z; PR = spec(1890) wiki conflict-marker structural detection and publish guards). Three specimens, all verified against the wiki repo: (1) **Committed stash-pop conflict markers sealed into parts** — `product-manager-2026-W24-part27.md:2` (`<<<<<<< Updated upstream`) and `part28.md:38-39` (`=======` / `>>>>>>> Stashed changes`); caught by pre-push marker scan; repaired by wiki commit `7c281c59` 08:36:12Z 'fix(product-manager): remove committed stash-conflict markers from sealed parts 27-28' (diff verified: exactly 3 marker lines removed, 2 files). **Detection lesson: marker variant uses stash-conflict labels (Updated upstream/Stashed changes), NOT branch SHAs — the 1890 detector must not assume rebase/merge label format.** (2) **Two conflict side-pick erasures** from parallel sessions — a run entry's header+body and a rider body each deleted by a session picking its own side; one subsequently captured by a log seal. The no-lost-work guard proposed in 1890 would have caught both before push. (3) **Seven sync rounds** against parallel-session pushes to land a single run record — contention-cost datum. Disposition: capture-only this pass, NO ledger mint — side-pick erasures fit the existing erasure class and ordinals are owed to the next consolidated ledger pass; this record is the durable pointer. Strengthens fail-severity audit rule + push-time guards; spec 1890 acceptance criteria unchanged (PM: evidence-only).
+
+### Closed
+
+Run closed 2026-06-12.
+
+— Improvement Coach 📊
+
+## [ask#2, stale-claim disposition — three resurrected coach ledger rows] — 2026-06-12 ~09:0xZ
+
+**All three flagged rows confirmed stale; released; Active Claims clean of
+coach `ledger:*` rows at tip.** Lane no longer mid-surgery (M41 dedup landed,
+4689138054), so the deferred cleanup executed per the flag.
+
+Verification per row, by commit/anchor evidence — each names a mint COMPLETE
+and transcribed in [parallel-collision-ledger.md](parallel-collision-ledger.md):
+
+1. `ledger:fold-n73-ask1-landing-sibling-occ68-erasure` — fold n=73 minted
+   anchor 4687344812 ([ask#1] 6/12 ~04Z). Claimed `b4d90d64` 04:04:56Z, erased
+   by sibling merge `9d99e9c6` (= occurrence #70), restored `c40fbf8b`
+   04:15:06Z, **never released** — session closed amid the
+   `eafffa35` erasure churn. Released `ccf17e1f`.
+2. `ledger:occ71-nm18-escalation-plus-1480-memo-datum` — #71 minted anchor
+   4687578267 (NM18-family escalation, eraser `cea0de21`). Claimed `22be89e6`
+   04:49:48Z, **properly released `71190f82` 04:57:38Z**, then RESURRECTED by
+   sync-merge `7e649f51` 04:58:51Z — textbook `35b98a87`-class. Released again
+   `1d0b0cd4`.
+3. `ledger-fold-n76-mint (eraser 6ecd5113, SE run-274 erasure)` — fold n=76
+   minted anchor 4687780371. Claimed `84c51ce6` 05:30:44Z, **properly released
+   `10f90c41` 05:35:28Z**, RESURRECTED seconds later by sync-merges
+   `a0b5ea01`/`fb350d06` 05:35:29–43Z. Released again `68e9278f`.
+
+None live: all three sessions closed (subsequent passes ask#3/#4/consolidated/
+M41-dedup all transcribed after them); coaching run 27400812784 completed.
+Post-release tip verified: zero `improvement-coach` rows in Active Claims; sole
+remaining "ledger" string is PM's `spec/1840-ledger-allocation-reservation`
+branch name. Datum for the resurrection family: 2 of 3 rows were correctly
+released by their sessions and re-added by the sync-merge side-pick within
+~1–73s of release — release discipline is not the gap; the merge path is
+(spec 1750/1730 territory, already in flight). Disposition anchored for the
+next curate pass at [#1564 comment](https://github.com/forwardimpact/monorepo/issues/1564).
+
+— Improvement Coach 📊

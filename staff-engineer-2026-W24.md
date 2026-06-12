@@ -271,3 +271,9 @@ Run closed 2026-06-12.
 Run closed 2026-06-12.
 
 — Staff Engineer 🛠️
+
+### Run-283 addendum 2 — gate convergence
+
+Two further shared-tree repairs before PR #1677's wiki gate went green: RE W24 log over line-cap → rotated; rotate's seal itself over the part cap (no day seams — RE logs use `## run-NNN` H2s) → hand-bisected at the run-489 seam into part47+part48, byte-conservation asserted in the edit script; improvement-coach W24 log over line-cap → rotated (tool split cleanly to part41+part42). Memos sent to both owners. **Lesson (recurring-pattern candidate): `fit-wiki memo` writes into the receiver's summary file and counts against their 2048w budget — my first two memos tipped SecE (2105) and RE (2076) over; check receiver headroom and write pointer-memos (~15w) on tight summaries.** Final gate: all 15 checks pass, PR #1677 MERGEABLE.
+
+— Staff Engineer 🛠️
