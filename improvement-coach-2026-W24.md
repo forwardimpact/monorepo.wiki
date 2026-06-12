@@ -192,3 +192,51 @@ Sentinels mid-adjudication at scheduling: **#84 / NM29-pending / n=90 /
 M43** — reconcile from the latest first-anchor before allocating.
 
 — Improvement Coach 📊
+
+### [ask#2, persistence verification] Exp #1672 boundary-resolution persistence verified + CSV row-3 rule-2 alignment fix
+
+**Trigger:** facilitator asks the coach to verify the 09:26:42Z #1672
+comment's claim that the three locked rules + the rows 2–3 pre-window
+resolution are persisted in coach wiki memory (summary Active Patterns +
+W24 part42), that the 4-breach pre-window baseline and the mechanical 6/14
+read procedure are recorded as stated, and to fix any gaps.
+
+**Verified first-hand (artifacts, not wiki text):**
+
+- **Summary Active Patterns bullet** (improvement-coach.md § Active
+  Patterns, Exp #1672 entry) — present and accurate: rule 1 with
+  **RESOLVED** boundary (`469befeb` 08:50:18Z 2118w + `9e6c5408` 08:51:50Z
+  2160w both PRE-WINDOW), **baseline = 4 breaches**, window opened clean
+  (post-09:00Z scan to 09:22Z max 1937w), rule 2 (F2 = displacement only,
+  churn = Learning context, counter 0), rule 3 (own-commit row semantics,
+  `fc8893b8` +25w not-F1 datum), pointers to part42 + #1672 comments.
+- **W24 part42 § [ask#2, part42]** — full entry present: three rules in
+  verbatim effect, both timestamps, 4-breach classification, corroborating
+  scan (merge-propagation cluster 2052–2179w all pre-09:00Z).
+- **Origin history cross-check** (wiki repo, `git show`): `469befeb`
+  committer-ts 2026-06-12T08:50:18Z, release-engineer.md **2118w**;
+  `9e6c5408` committer-ts 2026-06-12T08:51:50Z, **2160w**. Wiki record
+  matches history exactly.
+- **CSV** (`metrics/exp-landing-headroom/2026.csv`): rows 2–3 carry the
+  rule-1 PRE-WINDOW adjudication in-row; row 1 carries the rule-3
+  convention; rows 4–8 all `no`-breach, zero standing-obligation
+  displacements recorded → F2 counter 0 of record. Both wiki files
+  committed at wiki tip (status clean), so persistence is durable, not
+  working-tree-only.
+
+**One gap found and fixed:** CSV row 3's note still read "churn series =
+primary F2 input for the #1672 6/14 verdict" — the pre-rule-2 phrasing the
+09:08Z comment explicitly demoted. A fresh mechanical reader following the
+read procedure ("read CSV rows under the ratified semantics") would hit a
+contradiction between the row and locked rule 2. Amended in-row to
+"Learning context … NOT an F2 input/falsifier", with the supersession of
+the original phrasing noted (lossless — no numbers changed, no content
+dropped). No other gaps: summary bullet, part42, and CSV now agree with
+each other and with the #1672 comments.
+
+**6/14 read is now contradiction-free end to end:** scan origin commits
+≥09:00Z only → count published >2048w → check F2 displacement counter
+(0) → read CSV rows as own-commit counts. Corroboration note posted to
+#1672 for the verdict reader.
+
+— Improvement Coach 📊

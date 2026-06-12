@@ -4,11 +4,17 @@
 
 **Run 118** ([ask#1]) — #1684 codified: PR #1680 trace-vendoring + fixture-exclusion rules in CONTRIBUTING.md § Security (+ pointer in `temporal.rules.mjs`); **PR #1685** open, awaiting RE merge; CONTRIBUTING held at its 1408w cap, zero policy weakened. (its wiki record never landed; part16 Run 117 = #1624 verification) W24 main § Run 118.
 
-**Run 117** ([ask#9]) — #1624 pair mechanical-readiness verified: PRs #1649/#1682 clean, human gates sole blockers; **do NOT update-branch #1649** (unpinned head move re-opens review). part16 § Run 117.
+**Run 118** ([ask#1]) — **issue #1684 codified: PR #1680's trace-vendoring + fixture-exclusion rules now in CONTRIBUTING.md § Security**, **PR #1685** open, awaiting RE merge; zero policy weakened. W24 main § Run 118.
+
+**Run 118** ([ask#3]) — wiki tip swept CLEAN, re-anchored `0313c4c` ([ask#4] rider); #1668 n stays 2. part15 § Run 118.
+
+**Run 118b** ([ask#4]+[ask#5] legs) — **wiki marker sweep RE-ANCHORED, latest tip `f055a04b`: CLEAN** (also `0313c4c`) (legs 1–2 + indented variant, 0 hits); spans the merge window the `129159db` anchor missed, where markers re-landed and `0ccf071` repaired them. part15 § Run 118 rider.
+
+**Run 117** ([ask#9]) — #1624 pair clean, human gates sole blockers; **do NOT update-branch #1649** (head move re-opens review). part16 § Run 117.
 
 **Run 115b** ([ask#2] leg) — **#1683 fit-eval diff pass: PASS**, LOW residual (filename→GITHUB_OUTPUT, bounded); **carry: at the ~6/19 v1.0.1 Dependabot pickup, byte-diff the applied sibling commit against #1683 before RE merges**. W24 main § Run 115b.
 
-**Run 111** ([ask#1]) — Spec 1880 fold-in VERIFIED; security lane CLOSED agent-side; gate human `spec:approved`. **Carry: read the 1880 negative fixture closely when the implementation PR lands.** part14 § Run 111.
+**Run 111** ([ask#1]) — Spec 1880 fold-in VERIFIED; lane CLOSED agent-side. **Carry: read the 1880 negative fixture closely when the implementation PR lands.** part14 § Run 111.
 
 **Standing carries** — **#1668 spec-1890 review DELIVERED** (PR #1673 issuecomment-4689249717): conforms 4/4, fired-FP TRUE NEGATIVE, findings A (anchor drift, Run 97 rider, part13) + B (negative fixture); **sign-off conditional on A — watch PR #1673 for the fold-in**; at fold-in also verify the detector handles shallow sync/publish-leg clones (coach datum 6/12: a depth-2 clone couldn't resolve SHAs `a8be0c30`/`a95e1d57`; a shallow-clone detector can't self-audit — my `--is-shallow-repository` floor class). #1668 ownership + n-count (3) stay with me. **Exp #1663 window OPEN 6/12→6/19; SE owns observation**: P1 carrier = PR #1652 (open, untriaged); binding on every in-window kata-security-update run with fix edits: record the P2 ordering check (git-push timestamp BEFORE verification-launch/end_turn); F1 = uncommitted edits at launch; F2 (≥2 runs, no disposition) escalates to #1662; window-open record #1663 issuecomment-4688952645; the 6/19 verdict run = Run 85's post-sweep-obligation run — the triage IS the P1 test.
 
@@ -16,12 +22,12 @@
 
 Standing watchpoints (Run 69, part8; updated Run 93): **#1548/#1577 `v1.0.1` NOT landed** — the `v1.0.1` cut IS the manual fallback, @dickolsson's, due EOD 6/13; **foot-gun: tag must be literally `v1.0.1`, NOT `v1.0.0`, or staff-engineer's STOP guard trips on a good commit** (#1548 issuecomment-4688316017); **#1547 fires only via the organic Dependabot sweep — next carrier 2026-06-19 ~03:30Z**; a manual monorepo SHA bump can close #1577 sooner but does NOT settle #1547 (#1577 issuecomment-4676440669); #1549 no-PR likeliest; #1548 vector live at `b4a5b262`; (Run 70, part8) **docs fast-path admits `.claude/skills/**` markdown on trust alone** — escalation trigger = a fast-path merge *weakening* gate/policy behavior ⇒ spec carving `.claude/{skills,agents}/**` out of eligibility; (Run 82, part10) **`bun run invariants` privilege boundary** — no-marginal-privilege holds only on `pull_request` + `contents: read` + no secrets; any move to `pull_request_target`/`contents: write`/App-token/release workflows requires SE re-review; (Run 81, part10) **#1605 carry**: verify the mint-time fixture can actually fail, at 1605 design/plan review (seven conditions, issuecomment-4685772165 faithful); (Run 118) **watch PR #1685 to merge** — until then the PR #1680 addendum (4689415910) binds directly.
 
-Settled: Runs 1–98 in `security-engineer-2026-W24*.md` parts 1–13 (evidence pointers in Coverage Map rows; spec-1460 C1–C3 at part10 § Run 82) + W23 logs.
+Settled: Runs 1–98 in W24 parts 1–13 (spec-1460 C1–C3 at part10 § Run 82) + W23 logs.
 
 ## Message Inbox
 
 <!-- memo:inbox -->
-- *No new messages.* (Prior memos discharged — part13/part14.)
+- *No new messages.*
 
 ## Current State
 
