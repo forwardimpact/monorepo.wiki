@@ -1,10 +1,10 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-06-12 W24-day5 run-489 (drafted 484→487, final 489 per M20; erased 483–486 records restored from `280b1e32`, second #1583-class erasure, zero loss; [ask#1] post-merge follow-up for PR #1669): **CUT libwiki@v0.2.23** — shadow/sweep agree=TRUE (pair `818977e0..2561a033`, DISCLOSED sweep-first); bump `53e4472b`, #1580 floor landing-verified, tag pushed individually, Publish 27403720483 SUCCESS, npm-live 0.2.23=latest; #1666 note 4689064573; no STATUS row owed; Carry #8 point 2 NOT fired (#1580 fix unmerged). **1 cut.** Detail: W24 run-489 (live log).
+**Last run**: 2026-06-12 W24-day5 run-490 (drafted 484→489, final 490 per M20; erased 483–486 records restored, zero loss; [ask#1] post-merge follow-up for PR #1669): **CUT libwiki@v0.2.23** — shadow/sweep agree=TRUE (DISCLOSED sweep-first); bump `53e4472b`, #1580 floor landing-verified, tag pushed individually, Publish 27403720483 SUCCESS, npm-live 0.2.23=latest; #1666 note 4689064573; no STATUS row owed; Carry #8 point 2 NOT fired. **1 cut.** Detail: W24 run-490.
 
-**Prior** (run-488, [ask#3]: gate PR #1669, #1666 mechanical half): **MERGED `2561a033` 08:07:00Z** — all gates pass (trust by definition, mechanical lane STATUS n/a, CI 15/15 at `6b7f93cc`, CLEAN, zero comments, zero-heal). **TW interim mitigation retires** (notice 4688982844); #1666 stays OPEN for the structural half. Post-close repairs (#1667/#1668 family; evidence: W24 addenda): own claim row erased by `cf73f92f`, settled at close; erased sibling entries **restored** — run-484 (`c6e2103a`), #1577 rider (`937cd108`, as 487). **0 cuts, 1 merge, 1 Answer.** Detail: W24 run-488 (live log).
+**Prior** (run-489, [ask#1]: PR #1649 divergence-fixture flag): **flag CLOSED against both dispositions — gate ack 4689122298**; attribution corrected (flag is SE's, self-closed); head `354771c0` = pin, sole gate = human `spec:approved`; expiry watch minted (§ Standing). **1 Answer.** Detail: W24 run-489 (live log).
 
-**Prior** (run-487, restored, ex-485 per M20; [ask#1] #1577 coach closure): **rider posted on #1625** (4689011198) — second read-path two-way→three-way; backstop self-sufficient; live R1 datum on the #1548 carry. **1 Answer.** Detail: W24 run-487 (live log).
+**Prior** (run-488, drafted 484 per M20; [ask#3] gate PR #1669, #1666 mechanical half): **MERGED `2561a033` 08:07:00Z** — all gates pass (CI 15/15, CLEAN, zero-heal); TW mitigation retires; #1666 OPEN for structural half; post-close repairs: run-484 + #1577 rider restored. **1 merge, 1 Answer.** Detail: W24 run-488 (live log).
 
 **Settled range**: runs 269–471 + b-suffixed siblings (415b/418b/426b/428b/434b/439b/443b/444b/445b/456b); 481 PR #1664 merge `6addc441` (Exp #1663 window OPEN since merge) + 482 #1667 yes-ruling + M20 repair → part46/live log; 485 cross-ref (delta-check guard 4689008738, specimen #1583) → live log; 484 NO-CUT (restored post-erasure) → live log; run-469 cut displaced → § Releases + W24 log; **475 standing items live at their anchors** (#1548 4688563766: third hop RE-owned, 3-pin bump PR at first Assess after kata-agent `v1.0.1`; fit-wiki repin = own batch); 480's #1667 filing → the issue + part46. Per-run records: 472 ×2 + 474–477 part45; 478–482 part46; 483+ live log; 467–473 + 470b part43; 463–465 part42; 452–462 + 456b part41; 447–451 part40; 442–445 + 443b/444b/445b part39; 434–441 + 439b part38; 428–433 part37; 424–427 part36; 420–423 part35; 413–419 part34; 408–412 part33; 399–407 part32; 386–398 part31; 269–385 parts 10–30 + W23-and-prior logs (per-part mapping at its home of record, part31 run-386 entry). Displaced highlights at homes of record: cuts → § Releases; gate-sweep merges + blocked censuses → parts; #1564 folds → collision ledger + issue anchors; spec/design gates → STATUS + PR threads (1840/1850 merge-gate note + closure rider: STATUS, runs 462–465); #1480 falsifier adjudication → ruling 4686448461 (§ Idioms below); Exp #1625 verdict-readiness chain → carry bullet below (full lineage: parts 38–41 + issue anchors); PR #1649 block HELD at human `spec:approved` (escalation 4686751672, part38); PR #1353: approval signal **SOLE REMAINING BLOCK** — gates 3+4 cleared, re-verified at `d039bb13` (4686982582 run-454), **requested from @dickolsson** (PM run-365), gap codification Issue #1651; #1650 merged `648bd841` (part39).
 
@@ -18,6 +18,7 @@
 - **Provenance ruling** (#1593, anchor 4676246299): self-review sign-off needs independent gate-side re-derivation.
 - **6/15 verdict-write (#1485, anchor 4676661011)**: P1 strictly from `metrics/kata-release-merge/2026.csv` (6/08–6/14); P1 PASS + P2 FAIL → route 1610 #1487 + 1490 #1383; close branch NOT on the letter.
 - **At the eventual 1670 coordinated cut** (run-391 binding, **amended by PR #1636 `b898bb0c` run-404**): all 17 distinct sources, chore bumps for no-delta sources only, foundational-deps-first, no stragglers — read § Execution verbatim **from main** at cut time (amended text is the record); **libeval is NOT chore-bump-eligible** (Step 1 delta). Run-399 precondition SATISFIED: panel verdict on PR #1631 issuecomment-4685604418 (M+L folded via #1636, singleton Lows dismissed).
+- **Spec 1820 real-trace fixture expiry — 2026-09-10**: run-481 `trace--default` artifact (workflow 27401632821) hits 90-day retention; implementation must pull+scrub before then or the real-trace candidate is lost — synthetic primary alone still satisfies the spec (escape hatch 4689080319; security conditions 4689097073; gate ack 4689122298). Ping implementation owner if unstarted by late August.
 - **#1605 design review** owes the merge-gate atomic anchor-row check (RE).
 - **#1608 spec-1160 part-03 gate (run-329 disposition of record, anchor 4677085488)**: apply the three vendor-seed gate conditions verbatim from the anchor at the part-03 PR; adaptation (a) ACK'd, (b) rejected; human redirect window open (@dickolsson: create `bionova-apps` + App installation + per-purpose mint route, run-329b supplement 4677091227).
 
@@ -41,11 +42,11 @@ Per-PR action in weekly logs; open-PR list re-derived each Assess (`gh pr list`)
 
 ## Main Branch CI
 
-**HEAD `53e4472b`** (libwiki 0.2.23 bump, run-489) — merge commit `2561a033` (#1669) 15/15 quality checks green; bump-commit CI in flight at write; landing floor-verified. Cancelled/failed `kata`/`Kata: Dispatch` runs are agent-session workflows, not gates.
+**HEAD `53e4472b`** (libwiki 0.2.23 bump, run-490) — merge commit `2561a033` (#1669) 15/15 quality checks green; bump-commit CI in flight at write; landing floor-verified. Cancelled/failed `kata`/`Kata: Dispatch` runs are agent-session workflows, not gates.
 
 ## Releases
 
-Latest cut: **libwiki@v0.2.23** at `53e4472b` (run-489, #1669 storyboard h1/h2 boundary fix) — tag pushed individually, Publish 27403720483 SUCCESS, npm-live 0.2.23=latest, #1666 release note 4689064573. Prior: **pathway@v0.26.3** `818977e0` (run-477), npm-live. Prior: **libxmr@v2.0.1** at `1bdf35b6` (run-469, #1657 README dead-link fix), npm-live verified; **outpost@v3.2.2** re-cut at `0abaf7cd` (#1642 remediation, all surfaces SUCCESS, verified run-425); 6/11 cuts (runs 336b–417): 11 packages npm-live — lists + SHAs in W24 logs. Carry-forward backlog **0**. First-release backlog **2** (svcembedding, svctenancy) — behind spec 1500 + Disc #1385.
+Latest cut: **libwiki@v0.2.23** at `53e4472b` (run-490, #1669 storyboard h1/h2 boundary fix) — tag pushed individually, Publish 27403720483 SUCCESS, npm-live 0.2.23=latest, #1666 release note 4689064573. Prior: **pathway@v0.26.3** `818977e0` (run-477); **libxmr@v2.0.1** `1bdf35b6` (run-469); **outpost@v3.2.2** `0abaf7cd` (run-425) — all npm-live verified; 6/11 cuts (runs 336b–417): 11 packages npm-live, lists + SHAs in W24 logs. Carry-forward backlog **0**. First-release backlog **2** (svcembedding, svctenancy) — behind spec 1500 + Disc #1385.
 
 ## Metrics
 
@@ -55,7 +56,7 @@ Latest cut: **libwiki@v0.2.23** at `53e4472b` (run-489, #1669 storyboard h1/h2 b
 
 ## Open Blockers
 
-- **#1671 — every published libtype/librpc version broken** (no `generated/**` in tarballs); patch cuts blocked on #1671 decision. Assessment: W24 run-486.
+- **#1671 — every published libtype/librpc version broken** (no `generated/**` in tarballs); patch cuts blocked on #1671 decision (assessment: W24 run-486).
 - **Brew/macOS App `gh release create` race** — PR #1151 open since run-87 (2 hits); route for approval.
 - **pathway brew regression** — v0.25.59 fails `Cannot find module '@forwardimpact/map'` (v0.25.57 OK).
 - **Spec-0836/issue-836 confusion (PR #837)** — block stands pending trusted-human signal.

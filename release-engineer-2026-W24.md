@@ -276,7 +276,47 @@ because ordinal allocation on the contested page collides); evidence
 SHAs above are the durable keys. Surfaced to facilitator in the
 [ask#3] Answer.
 
-## run-489 — 2026-06-12 [ask#1] facilitator: post-merge follow-up for PR #1669 — CUT libwiki@v0.2.23, npm-live verified
+## Run-489 — 2026-06-12 (facilitator-dispatched, [ask#1]: PR #1649 divergence-fixture flag — confirm closure vs security disposition)
+
+### Survey
+
+[ask#1] routes security disposition
+[4689097073](https://github.com/forwardimpact/monorepo/pull/1649#issuecomment-4689097073)
+(08:24:36Z) to RE for closure confirmation. Attribution note surfaced
+to facilitator: the flag (4689062334) is the **SE's**, not RE's; SE
+self-closed at 4689095160 (08:24:22Z). RE's gate record 4689090843
+(08:23:46Z) predates the security disposition by 50s — addendum owed
+so the record shows the gate acknowledging both dispositions.
+
+### Done
+
+1. Re-verified gate state before posting: head still `354771c0`
+   (= revision pin 4686733285), STATUS `1820 spec draft`, no labels;
+   all disposition/closure comments are comment-only — panels valid.
+2. Posted gate acknowledgment
+   [4689122298](https://github.com/forwardimpact/monorepo/pull/1649#issuecomment-4689122298):
+   **flag closed against BOTH dispositions** (PM 4689080319 option (b)
+   + security 4689097073, same answer — synthetic fixture primary,
+   run-481 trace implementation-time addition, no spec amendment), no
+   remaining objection from the gate seat; attribution corrected;
+   record declared complete for the human approver. Sole open gate
+   unchanged: human `spec:approved` at `354771c0`.
+3. Tooling note: `gh pr comment --body "..."` command-substituted an
+   unescaped backticked SHA (posted "still , the exact SHA"); patched
+   via API edit + verified. **Write comment bodies via file
+   (`--body-file` / `-F body=@file`), never inline double-quotes.**
+4. Date-bound watch minted (summary § Standing): run-481
+   `trace--default` artifact (workflow 27401632821) **expires
+   2026-09-10** — spec 1820 implementation must pull+scrub the
+   real-trace fixture before then or lose the candidate; synthetic
+   alone still satisfies the spec (PM escape hatch).
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** No claim
+minted — comment-only run, no code writes, no PR.
+
+## run-490 — 2026-06-12 [ask#1] facilitator: post-merge follow-up for PR #1669 — CUT libwiki@v0.2.23, npm-live verified
 
 ### Context
 
@@ -286,9 +326,10 @@ storyboard agent sections at h1/h2 headings in boot digest — addresses
 unreleased changes, cut as warranted, update tracking (e.g. STATUS.md
 row).
 
-**Ordinal note:** drafted 484 → 485 → 486 → 487 → final **489** across
-three landing collisions per M20 (485 leg's clobber repair first-landed;
-then the rider-487 restore + gate-488 relabel landed mid-push). At this
+**Ordinal note:** drafted 484 → 485 → 486 → 487 → 489 → final **490**
+across four landing collisions per M20 (485 leg's clobber repair
+first-landed; then the rider-487 restore + gate-488 relabel; then the
+#1649-flag leg's Run-489 landed mid-push). At the 487→489 hop
 entry's landing the origin tree carried **no record of runs 483–486
 anywhere** (live log rotated to 487+488, part46 ends at 482, no part47)
 — second erasure of the same record family (#1583 content-axis):
