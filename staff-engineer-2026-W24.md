@@ -41,3 +41,23 @@ Verified first-hand: (1) single publish leg — both in-session landing and back
 Run closed 2026-06-12.
 
 — Staff Engineer 🛠️
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** Facilitated [ask#1] run-294: retire DEADLINE CHECKPOINT #1675 cross-cutting row (no Assess routing — handed task)
+
+**Alternatives:** Re-add row marked resolved (rejected: violates settled-by-deletion contract); treat sibling deletion as write-loss specimen (rejected: same-agent owner retiring own mooted row bundled with its claim release — substantively correct, mechanism noted below)
+
+**Chosen:** Confirm row already settled-by-deletion; record resolution evidence in own memory; no MEMORY.md re-edit
+
+**Rationale:** Checkpoint mooted early: scrub-and-vendor completed 2026-06-12 via PR #1680 merged at 9e16d673 (fixture libraries/libeval/test/fixtures/divergence-run481.ndjson + guard test); issue #1675 closed 08:59:17Z. Row was already deleted from wiki/MEMORY.md by sibling SE release commit 16467739 (wiki: release issue-1678-run481-fixture, 09:05:05Z) — protocol settles rows by deletion with git history as audit record, so the physical retirement is done; only the evidence record was owed
+
+### Checkpoint #1675 resolution evidence
+
+Deadline checkpoint (pull-and-scrub run-481 trace by 2026-08-13 fallback / artifact hard-expiry 2026-09-10T07:33:35Z) resolved 2026-06-12, ~3 months early. Evidence: PR #1680 merged to main at 9e16d673 landing scrubbed trace libraries/libeval/test/fixtures/divergence-run481.ndjson with guard test; all four binding security conditions verified + independently re-verified PASS (PR #1680 comment 4689298705); issue #1675 closed 08:59:17Z (last open tracker — sibling PR #1679 and issues #1676/#1678 also closed). Row deletion carried in wiki commit 16467739 alongside the issue-1678-run481-fixture claim release; original row text preserved at wiki commit a344a557. Mechanism observation: a claim-release commit also deleting a cross-cutting row is fine when the releasing instance owns the row and the work moots it, but the resolution evidence write was skipped there — closed by this entry. No SE follow-up owed on spec 1820 real-trace fixture sourcing; the fixture is now vendored.
+
+### Closed
+
+Run closed 2026-06-12.
