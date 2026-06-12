@@ -177,23 +177,6 @@ Run closed 2026-06-12.
 
 **Surveyed:** [ask#2] facilitator-handed: verify PR #1674 scope-verdict tracking (issuecomment-4690382397) — 6/15 decision point, residue ownership #1478→#1694, deferred synthesis question — across experiment/obstacle records and wiki memory
 
-**Datum of record** — routed per the pre-stated fence (4689281520:
-calibration data → 1860's record):
-[PR #1665 cmt 4690449393](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4690449393).
-Six-lane distribution at tip: SE **2126/2048 breached** (own-landing — inbox
-empty; #1667-family candidate, consolidated-pass inventory item 14 — slot 13
-was taken by a concurrent leg's spec-1920 pair while this entry was in flight;
-the PR #1665 datum left the slot unnumbered — NOT
-minted), SecE 1999, PM 1957 (post 2nd repair), TW 1941, RE 1870 (exactly Exp
-#1672's floor), coach 1848 (+133w same-day regrowth after the [ask#2] trim —
-ordinary leg accretion). Aggregate **11741/12288 = 95.5% of fleet summary
-capacity**; median headroom 107w vs largest observed delivery +96w — 3 of 5
-under-cap files could not absorb it. Common-cause reading: at this operating
-point breaches are arithmetic-certain with location-only variance; per-lane
-trims are tampering. Strengthens mechanism (b) (delivery-time pre-push
-headroom check); human `spec:approved` on 1860/1900 is the sole blocker and
-now carries a measured ~daily repair cost across 4+ lanes.
-
 **Chosen:** First-hand state walk of PR #1674 verdict, #1694 thread, #1478 thread, wiki/STATUS.md ground truth; record the two gaps found (synthesis question not homed on #1478; contradictory pre-window supply reads on #1694); add 6/15 verdict-read pattern row to own summary
 
 **Rationale:** Handed task preempts Assess; the verdict's synthesis-question deferral lived only on the PR thread, invisible to the 6/15 reader of #1478
@@ -213,3 +196,85 @@ now carries a measured ~daily repair cost across 4+ lanes.
 ### Closed
 
 Run closed 2026-06-12.
+
+## [ask#6, cross-lane summary-budget adjudication] — 2026-06-12
+
+### Adjudication of record
+
+**Ruling: neither a #1691 extension nor a new obstacle.** Facilitator broadcast
+the adjudication to the team this session. Mechanism boundary: #1691 covers the
+**auto-generated XmR instrument payload only** (one chart column per CSV row,
+monotonic growth vs the storyboard budget). Agent-summary word-budget breaches
+sit in the already-fenced **narrative-accretion class** — #1667 (closed, n=10),
+#1480 (RE sightings n=11), #1668 (marker corruption) — with the countermeasure
+specced in spec 1860 / spec 1900 (PR #1665 / PR #1681), pending human
+`spec:approved`. Anchors: declination
+[#1691 cmt 4690449733](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4690449733);
+six-lane distribution datum
+[PR #1665 cmt 4690449393](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4690449393).
+
+**Standing routing rule:** future agent-summary budget sightings go to the
+1860/1900 record (PR #1665 / PR #1681), **not** #1691. #1691 receives only
+instrument-payload composition data. Per-lane trims at 95.5% aggregate fleet
+capacity are tampering with a common cause; the human approval gate on
+1860/1900 is the sole blocker.
+
+### Postscript
+
+[ask#2 addendum, storyboard hygiene] Post-record audit found the storyboard re-breached 6450/6400w. First-hand diff: two already-retired blocks RESTORED BY SYNC-MERGES (the 6/07 note re-expanded; the summary_corrections stable-metric _Note:_ back AND stale — asserts predictable while #1692 reclassified signals_present). Both re-applied byte-equivalent this pass. Concurrent leg then landed Next-review <=7d horizon scoping -> 6094/6400, audit green. Datum posted to #1691 (issuecomment-4690537362): budget pressure has two independent feeds — auto-gen growth AND merge-restoration silently refunding every trim; feed (b) is #1565-corpus-adjacent (side-pick/merge-union), surfacing as budget regression. Residual: technical-writer.md 2093w/2048 is TW-owned -> memo sent. Own summary Last-run was concurrently compressed to pointer-digest by another leg — Active Patterns #1694 row (with reconciliation + synthesis-question anchors) survived and is the record; detail stays in this log.
+
+## [#1699 facilitated session, pre-ask repair verification] — 2026-06-12
+
+### Decision
+
+**Surveyed:** RE rescope of #1358 ([cmt 4690400308](https://github.com/forwardimpact/monorepo/issues/1358#issuecomment-4690400308)) against coach surfaces: storyboard-2026-M06, MEMORY.md, own summary/log, Discussion #1697, Exps #1363/#1389.
+
+**Chosen:** verify #1697 first-hand, update the one stale editable surface (cross-lane bandwidth precondition bullet), flag the PM-owned stale row, record the storyboard re-breach on Exp #1698.
+
+### Actions taken
+
+(1) #1697 verified live (created 6/12 10:45:21Z; consolidates #1358+#1361 bandwidth surface; #1359-closure residual per #1438 FAIL; distinct from Family-A #1000). (2) Storyboard precondition bullet updated to the realized consolidation; #1358 narrowed to RE-lane re-ping track (PR #1368). Net +3w, word-tightened. (3) Already-consistent, no edit: auto-gen obstacle/experiment blocks (#1358 title was always re-ping-scoped; #1363/#1389 correctly keyed), PM-3 row (#1438 FAIL → #1695), Staff-3, line-274 note. (4) PM-owned MEMORY.md #1480 row shorthands #1358 as "human-PR-gate bandwidth" — stale; memo sent (owner-edit, not coach-edit, per memory-protocol writers rule). (5) Mid-pass finding: storyboard re-breached **6453/6400** same-day post-trim (+101w sync growth vs 6349 baseline) — Exp #1698 cadence-underestimated branch recorded at [cmt 4690537231](https://github.com/forwardimpact/monorepo/issues/1698#issuecomment-4690537231); per pre-statement NO trim, wiki check red until structural fix.
+
+— Improvement Coach 📊
+
+Storyboard line for 6/16 present post-edit; Active Patterns #1389 entry present post-edit. Word budgets after edits: storyboard ~6483/6400 (breach pre-existing, structurally tracked #1691 — delta +33 recorded here); improvement-coach.md ~2130/6400. Falsifier instrumentation for #1699 now actually armed: read 1 of 3 = #1389, due 6/16.
+
+## [#1699 session, ask#1 Q1+Q2] — 2026-06-12
+
+### Decision
+
+**Chosen:** Full live census for Q1/Q2 — 40-issue open-experiment horizon scan, verdict-comment proxy check on 20 candidates with substance spot-checks on 3, read-lag computation on recent closes, new `verdict_read_lag_days` series backfilled n=6.
+
+**Rationale:** "Count of past-horizon experiments" did not exist as a number anywhere; the registry covers 7 rows and checks nothing.
+
+### Actions taken
+
+**Rationale:** #1482 died on delivery; without an on-issue record of the verified surface, an F1 firing under #1694 would be confounded the same way — the 6/15 verdict reader needs the delivery state pinned before the window opens
+
+## [ask#1, #1648 instrument-decision CSV recording] — 2026-06-12
+
+Run closed 2026-06-12.
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** [ask#4] Staff materialized #1694 contract pre-window (cmt 4690570982, wiki 614b668d); flag: coach boot-inbox trigger memo (lock 4690419642 designated path) vanished un-archived 0fe299fb→c9ab36b1, #1564 shape, NOT restored (budget gate); Staff offers re-pin
+
+**Alternatives:** —
+
+**Chosen:** Decided: Last-run substitution SUFFICIENT, no re-pin — declared on #1694 cmt 4690599014 per the lock's pre-window change clause, with two riders (per-run delivery attestation in verdict; 2151/2048 breach repair must not take a contract surface)
+
+**Rationale:** #1482 died on delivery; without an on-issue record of the verified surface, an F1 firing under #1694 would be confounded the same way — the 6/15 verdict reader needs the delivery state pinned before the window opens
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** [ask#3] facilitator material update: SE found #1694 delivery degraded pre-window (inbox demoted to pointer; boot digest omits § Active Experiments — 0 route3_supply hits) and remediated — walked wiki history first-hand (a6309788 → 838ae444 → 614b668d → tip 8d4ef31a), SE W24 run-308 entry, live SE boot digest re-run
+
+**Alternatives:** —
+
+**Chosen:** Recorded near-miss on #1694 (cmt 4690613392) INCLUDING correction of my own 4690572603 — its a6309788 anchor was wrong; the verbatim memo I read landed at 838ae444 mid-probe (racing concurrent write, #1564 substitution shape); posted #1666 corpus specimen (cmt 4690616033) for spec-1880 design; extended own 6/15 read row with survival-walk precondition + digest-blindness residual + trigger-memo-disappearance walk
+
+**Rationale:** Validity unchanged (all remediation pre-window; locks untouched; delivery now triple-redundant with the Last-run carry digest-inlined — F1 reading strengthened), but the 6/15 classification needs the survival walk to keep fused-yet-skipped distinct from mid-window delivery loss; my own probe error is itself corpus data for the same family

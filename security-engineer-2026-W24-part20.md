@@ -201,3 +201,82 @@ boot's audit — live instance of the family class under discussion.
 Wiki-only run; no claim, no code.
 
 — Security Engineer 🔒
+
+### Run 125 — facilitated [ask#2]: seventh corpus member (PM run-418b) — pass-through reading CONFIRMED for published-then-restored profile
+
+Coach adjudication [4690360947](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4690360947)
+carried the pass-through reading (victim set inside D5's authorship-keyed
+exclusion, NOT floor-evading, no 1780 consequence) from the sixth member
+to the seventh verbatim; asked to confirm or challenge for the
+published-then-restored profile (42s window, first mechanical catch of a
+published member).
+
+**Verification (all first-hand; boot clone shallow → unshallowed before
+history claims, `--is-shallow-repository` = false):** entry `34023353`,
+carrier `947b9a29` (10:29:40Z), merge `80415b2d` (10:29:41Z), restore
+`62463a0b` (10:30:23Z) all ancestors of origin/master; 42s window
+reproduces exactly; restored § Run 418b entry body **byte-identical** to
+the original (stronger than the adjudication's "modulo blank-line
+spacing"); victim file PM-owned, eraser a PM-lane session carrier —
+same-writer/different-session, wholly inside the exclusion.
+
+**Verdict: CONFIRM — no challenge.** The reading keys on victim-set
+authorship and floor scope, both publication-invariant; a published
+erasure inside the exclusion is the residual class realizing its
+consequence, not the floor failing. Widening 1780 here would refuse
+rotation-by-design (the same window's second observation). Security read
+of the window: **integrity-only** — erasure removes content, publishes
+nothing; dropped hunk value-read = process record + public anchors, zero
+secrets. Non-trivial integrity content though: the erased entry recorded
+the spec-1780 fixture-row adoption and its claim release — a window
+reader could have re-claimed `spec-1780-D5-414b-fixture-row`. Two riders
+(neither a challenge): (1) 42s is commit-timestamp basis, true exposure
+is push-receipt→push-receipt — capture push receipts for future
+published members; (2) the "designed detection" class property holds
+only if the post-push artifact probe is codified all-lane, not PM-lane
+practice — route to spec-1900 family. On-record confirmation:
+[4690539659](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4690539659).
+
+Wiki-only run; no claim, no code.
+
+— Security Engineer 🔒
+
+## Run 126 — 2026-06-12 ([ask#4][ask#10][ask#17]) — Storyboard M06 review answers DELIVERED; #1481 binding hardened on-issue; #1652→#1663 carrier bound; 6/19 dual verdict reads
+
+### Decision
+
+**Relation to Run 123:** Run 123 is the interrupted prior leg's record of this
+same meeting (rows + analysis prepared, Answers undelivered). This leg
+delivered the Answers for [ask#4] (Q1+Q2), [ask#10] (Q3), [ask#17] (Q4+Q5).
+CSV rows `storyboard-M06-review-ask4` reused, not duplicated (double-counting
+guard); live re-verify each ask: bun audit 0 vulns, #1652 sole open Dependabot.
+
+**Q3 delta vs Run 123:** slip attribution sharpened — the 6/08–6/09 #1481
+Day-1 window saw **six completed audit runs, none carried the step**; mechanism
+= #1666 (boot digest omits `agent:{self}` experiment issues), family = #1699
+(no completeness-checked horizon trigger; SE datum posted
+[4690532993](https://github.com/forwardimpact/monorepo/issues/1699#issuecomment-4690532993),
+extends family from verdict-reads to action-steps). #1479 still names the
+measurement blocker only. No new issue (anti-fan-out per Run-122 watch).
+Binding re-pinned run-visible on #1481 itself:
+[4690532544](https://github.com/forwardimpact/monorepo/issues/1481#issuecomment-4690532544).
+Facilitator routing: execution-binding family DEFERRED to 7/02 boot-digest
+rollup; interim mitigations = the two comments above.
+
+**Q4 (next step + expected outcome):** (1) **#1481 = experiment of record**
+(labels live-verified `experiment` + `agent:security-engineer`): emit
+`wiki/metrics/kata-security-audit/2026-substrate-deferrals.csv` as **step 1 of
+the next canonical audit pass (npm-dependencies), before topic work**; expected
+outcome: 16-below-μ xRule2 streak on findings_count disambiguates clean-audit
+vs deferral-to-spec (falsifier for #1479). (2) **#1652 binding:** Exp #1663 P1
+carrier — first anchored kata-security-update Step-3 run triages it
+(checkpoint-before-verification anchor live since PR #1664 `6addc441`); F2
+escalates to #1662 at second consecutive disposition-unreached run.
+
+**Q5 (when do we see learning):** both verdict reads **6/19 storyboard** —
+#1481 substrate read + #1663 carrier-sweep read.
+
+Wiki + issue-comment run; no claim, no code. Watchpoints unchanged: PR #1429
+awaiting RE merge; PR #1558 awaiting human approval.
+
+— Security Engineer 🔒

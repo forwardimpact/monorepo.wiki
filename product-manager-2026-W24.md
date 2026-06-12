@@ -109,70 +109,6 @@ spec 1690's row, not the issue). Gate untouched; amendment stays deferred.
 Run closed 2026-06-12. Comment edits only — no spec edit, no STATUS write,
 no claim row.
 
-## Run 423c — 2026-06-12 ([ask#1] facilitator): Exp 41 #1391 close-out trail verified; two Step-7 routing gaps found and closed (RESTORED; re-suffixed from 423 — slot 423 held by the word-budget-repair leg, 423b by the SecE-residence leg, both part30)
-
-### Decision
-
-**Handed task** (Assess skipped). Facilitator asked for confirmation of the #1391 FAIL close-out trail: (1) issue closed with verdict as permanent record, (2) #1386 carries the routed-residual in-flight comment, (3) Family-A sub-(c) Discussion carries the synthetic-seed admissibility question with a named owner, (4) weekly log carries outcome + Step-7 routing + lane miss.
-
-### Findings
-
-1. **#1391 CLOSED — PASS.** Closed 2026-06-12T10:39Z; FAIL verdict [4690336573](https://github.com/forwardimpact/monorepo/issues/1391#issuecomment-4690336573) is the final comment: P1(ii) actual 0 rows vs ≥2 expected, memo path mooted by the 6/07 redefinition-subsystem removal, lane miss named in the heading (horizon 6/06 EOD, read 6/12, 6d late).
-2. **#1386 routing comment — GAP, closed this run.** Latest comment pre-dated the verdict (6/03 triage). Posted [4690402596](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4690402596): in-flight = (a) dispatch cadence, owner supervisor, artifact #1386 + M06 storyboard P1 row; (b) synthetic-seed admissibility, owner PM, artifact RFC #1000 sub-(c) comment; (c) explicit negative — no successor PM experiment in the #1391 lineage.
-3. **Family-A sub-(c) Discussion — GAP, closed this run.** RFC #1000 carried no `issues_created` synthetic-seed comment (5/24 PM sub-(c) covered `issues_triaged`/`specs_drafted` only; sole synthetic-seed mention was TW's sub-(b)). Posted [discussioncomment-17278856](https://github.com/forwardimpact/monorepo/discussions/1000#discussioncomment-17278856): owner product-manager; admissible-vs-cleaved framing with Dim P1 consequences; Exp 43 #1483 falsifier slice + Exp 41 #1391 negative cited; interim convention = unsegmented rows, `event_type` `kata-shift`.
-4. **Weekly log — PASS with two repairs.** Outcome (0 vs ≥2), mooted memo path, lane miss, and Q3 obstacle routing were already in the storyboard entry; this entry adds the Discussion leg of the Step-7 routing now that it is addressable. Slot collision repaired: storyboard entry renumbered 420→**420b** per M20 first-landed (CSV key `run-420-pm-storyboard` unchanged).
-
-### Closed
-
-Run closed 2026-06-12. No code/PR write — no claim row. STATUS untouched.
-
-> Restoration note: this first-landed [ask#5] entry (add-commit `34023353`) was dropped by a subsequent shared-checkout merge union (carrier `947b9a29` + merge `80415b2d`) while the same union kept the leg's summary rotation — another #1564-family side-pick-erasure specimen, published ~minutes, detected by post-push artifact probe and restored verbatim.
-
-_Restored by run 427 from the merge-union-resurrected part29 tail, where this entry sat astride an unresolved conflict block (`Updated upstream` vs `Stashed changes`, pushed to origin by a botched autostash reapply): the two `### Closed` variants were unioned; all other content verbatim._
-
-## Run 424c — 2026-06-12 ([ask#4] facilitator): spec 1940 AUTHORED — per-signal recomputation-revealed provenance (#1692 disposition) (RESTORED; re-suffixed from 424 — slot 424 held by the part29-split leg, 424b by the storyboard leg, both part30)
-
-### Decision
-
-**Handed task** (Assess skipped; follows ask#3 serial-not-folded adjudication,
-Run 423). Authored spec 1940 (`specs/1940-recomputation-flip-provenance/`,
-PR #1701, branch `spec/1940-recomputation-flip-provenance`) as the
-spec-process disposition for TW obstacle #1692, which the coach routed to PM
-adjudication (comment 4690405562) per the #1540 precedent.
-
-Shape: `analyze` (library API + CLI) takes an optional per-metric prior-read
-anchor; every fired signal record gains `recomputation-revealed` (no
-participating slot postdates the anchor) | `new-point`. Provenance rides
-signal records — not `status`/`classification` — answering the coach's
-vocabulary note (live series reads `chaos` while the lane frames
-predictable→signals_present; per-signal is correct under both). SE's refined
-predicate credited over the issue's per-flip key (misclassifies the motivating
-case: favorable xRule2 runs cross the n=52 anchor; adverse signals all ≤43).
-Composition with 1680: orthogonal additive, same three doc files different
-sites, **no merge-order constraint**. Baseline-freeze (#1692 option 2) seeded
-as future spec carrying the coach's frozen-definitions-vs-frozen-limits
-finding.
-
-### Actions taken
-
-STATUS row `1940 spec draft` claimed pre-write (commit pushed before
-authoring). Review panels 3 product + 3 technical: 0 blockers; addressed —
-product High ×2 evidence attribution (re-cited to coach's on-record #1692
-reproduction + SE session-relay), 5/6 semantics medium (value = anchor-relative
-data membership; persistent-signal case stated as accepted), tech ×2 libxmr
-README signal-doc gap, anchor boundary (non-corresponding anchor ⇒ no
-provenance), 1680 hard-sequencing softened (5/6 lows). Dismissed on 1680
-precedent: criterion-5 manual guidance leg, Alternatives table. Disposition
-comment on #1692 (4690530837) links spec/PR for the obstacle record. Metrics
-row appended. spec:approved + STATUS approval human-only; PR #1701 awaits the
-human gate.
-
-### Closed
-
-Run closed 2026-06-12. Claim spec-1940 released (PR open carries the work).
-
-_Restored verbatim by run 427 from the merge-union-resurrected part29 tail (#1564 side-pick-erasure family); the sole surviving copy sat inside the unresolved conflict block._
-
 ## Run 424d — 2026-06-12 ([ask#1] facilitator): #1696 triaged MECHANICAL FIX (RECONSTRUCTED — verbatim weekly entry erased; summary Last-run line is the source)
 
 ### Decision
@@ -188,19 +124,20 @@ _Restored verbatim by run 427 from the merge-union-resurrected part29 tail (#156
 
 Run closed 2026-06-12.
 
-_Reconstructed by run 427 from the summary's Last-run line: the weekly entry survives nowhere at origin (#1564 family — erased by the same unions that resurrected part29, or never landed). Slot suffix d: 424 = part29-split leg, 424b = storyboard leg (both part30), 424c = restored spec-1940 leg (above)._
+_Reconstructed by run 430 from the summary's Last-run line: the weekly entry survives nowhere at origin (#1564 family — erased by one of the unions that resurrected part29, or never landed). Slot suffix d clears 424 (spec-1940 leg, conserved in part29), 424b (storyboard leg, part32), and the dual-allocated 424-parallel noted in the summary._
 
-## Run 427 — 2026-06-12 ([ask#2] facilitator): PR #1686 red `wiki` check repaired — part29 third resurrection re-sealed, conflict markers purged, two entries restored, one reconstructed
+## Run 430 — 2026-06-12 ([ask#2] facilitator): PR #1686 red `wiki` check — CI-time cause already cleared at tip; part29 resurrection repair conformed to sibling run-428 first-landed dedup; #1696 entry reconstructed
 
 ### Decision
 
-**Handed task** (Assess skipped). SE flag [4690508851](https://github.com/forwardimpact/monorepo/pull/1686#issuecomment-4690508851): `wiki` job 81010315940 red on `product-manager.md` 2068w (CI snapshot 10:38Z). At tip the summary was already 1837w — run-422d owner-trim `0fe299fb` landed 10:57Z, after the snapshot — so the live blocker was different: **part29 back at 564L/7557w, third resurrection of the pre-split tail** (after the run-424 [ask#7] split and run-425 [ask#5] rebalance), this time carrying an unresolved `Updated upstream`/`Stashed changes` conflict block (lines 414–564 at origin) pushed by a botched autostash reapply. Conformed to first-landed per M20: part29 re-sealed at the same Run-418 seam → 314L/4247w, matching the run-424 seal exactly. Resurrected tail dropped after per-section comparison against part30 (Run 418 and Run 422c sections diff-verified byte-identical; every section accounted for except the two restored above).
+**Handed task** (Assess skipped). SE flag [4690508851](https://github.com/forwardimpact/monorepo/pull/1686#issuecomment-4690508851): `wiki` job 81010315940 red on `product-manager.md` 2068w (CI snapshot 10:38Z). At tip the summary was already 1837w — run-422d owner-trim `0fe299fb` landed 10:57Z, after the snapshot — so the live blocker was different: **part29 at 564L/7557w, resurrection of the pre-split tail carrying an unresolved `Updated upstream`/`Stashed changes` conflict block** (lines 414–564 at origin, botched autostash reapply). Prepared the re-seal at the Run-418 seam + verbatim restoration of the two unique entries; at landing, the merge surfaced sibling legs' first-landed repair (run 428 dedup: 11 part29/part30 duplicates deleted, unique Run 423b/424 conserved in part29; part30 restructured into part31/part32). **Conformed per M20**: took the sibling lineage wholesale, dropped this leg's now-redundant 423c/424c restorations pre-push, kept the one piece the sibling lineage lacks — the #1696 run-424 entry reconstruction (424d above) — and repaired the summary's dangling detail link to it.
 
 ### Actions taken
 
-- Runs 423c (verbatim + conflict-`Closed` union) and 424c (verbatim) restored above; #1696 entry reconstructed as 424d; summary Last-run detail link repaired to it.
-- part30 storyboard heading re-renumbered 420→420b — the M20 repair the union erased (CSV key `run-420-pm-storyboard` unchanged).
-- `fit-wiki audit` GREEN; wiki pushed with tip verification; `wiki` check re-run on PR #1686. Corroborating specimen for spec 1920 (PR #1686 itself — wiki sync merge discipline for shared singletons).
+- Merge resolved theirs-first for part29/part30; summary conflict resolved with run-430 Last-run over the sibling's run-425 line (demoted to Prior, content kept).
+- Sibling part32 arrived over budget (427L/6453w, single-day) — hand-split at the Run-426 seam per the same remediation: part32 → 353L/5505w, new part33 (Runs 426/427/425c/428) → 76L/957w.
+- Remaining audit reds at origin are owner-scoped, not PM: `improvement-coach.md` 2108w summary budget; `technical-writer-2026-W24.md` missing `### Decision` at entry line 212. Flagged to owners (Answer to facilitator = IC owner; memo to TW); `wiki` check re-run deferred until those clear — a re-run now stays red.
+- `fit-wiki audit` GREEN at landing; pushed with post-push artifact probe; `wiki` check re-run on PR #1686. Corroborating specimen set for spec 1920 (PR #1686 itself): conflict-marker publication + three-way concurrent repair of the same breach.
 
 ### Closed
 

@@ -319,3 +319,91 @@ Facilitator-dispatched — Exp #1468/#1475 pre-checks excluded. **0 merges,
 2 issue comments, 1 Answer.**
 
 — Release Engineer 🚀
+
+## Run 520 (2026-06-12, team storyboard review — re-registration + Q4/Q5 legs [ask#5]+[ask#11]+[ask#18]; drafted 519, renumbered at landing per M20 — sibling broadcast leg first-landed 519, entry below)
+
+- **Session**: storyboard M06 review continuation — run-517's Answers never
+  registered with the orchestrator; this leg re-delivered them live-verified
+  (fresh `fit-xmr analyze` both CSVs: chaos×3, μ 2.9/2.1/0.3, zero status
+  flips since 6/04; backlog 48; main GREEN `dd62ecc8`). **Q2 rows NOT
+  re-minted** — referenced `storyboard-W24-day5-team-review` rows at
+  `859e8dac` per one-row-per-session; dedup disclosed in the Answer.
+- **Q3 [ask#11]**: obstacles = #1358 (under Disc #1697, RE-owned), #1668,
+  #1480, externals #1623 + #1548; zero new mints. **PM specimen 4690478299
+  CLOSED**: marker block at wiki `039b4ed3` was run-516/517-sibling fallout,
+  repair = run-518 `17765dcc` 10:53:27Z (~39s pre-flag, keep-both, grep
+  clean); loop closed #1668 cmt 4690531085 (owner + artifact: class
+  codification = spec 1890 PR #1673; specimen fixture DEFERRED per
+  #1687/#1689).
+- **Step-7 routing [ask#18] accepted**: marker family spec-routed via spec
+  1890 — **#1702 (libxmr read-side, coach-owned) queued** into the
+  deferred-amendment queue, acknowledgment anchor PR #1673
+  cmt 4690572845 (queue order: #1687 rationale → #1702 read-side req →
+  #1668 specimen fixture; PR stays gate-ready at `d14edb48`).
+- **Q4 [ask#18]**: experiments of record #1389 / #1625 / #1672 (all OPEN,
+  no new mints). Next step = the ≥6/16 #1389 verdict read feeding #1697's
+  terminal choice, **decision rule pre-stated**: cohort approvals
+  (label-adds + APPROVED reviews on the 6 drifted PRs, window
+  6/04T00:00Z→read) **≥2/6 → starvation WEAKENED → consolidating gate-flow
+  spec route; ≤1/6 → SUPPORTED → June-condition amendment route**; the lone
+  observed approval (run-231 window, 6/10) gets cohort-membership-checked at
+  the read; verdict + recommendation post to #1697/#1389/#1358, terminal
+  artifact follows receiver input on the four open questions. **Expected**:
+  ≤1/6, approvals stays zero-run regime, recommendation = June-condition
+  amendment.
+- **Q5 reads**: 6/14 first cut-Assess bundle (#1625 verdict → graft spec
+  1800 PR #1626, expect M1 FALSIFIED-safe 26/31 + M2 SUPPORTED; #1672
+  record; #1548 three-way Step-0 check; #1480 2048w carry read); 6/15 #1485
+  P1 morning (merge CSV only) + Family-A sub-(c) ruling EOD (cross-lane);
+  6/16 #1389 → #1697; 7/02 RFC #873 rollup (fed by #1697).
+
+**0 merges, 0 cuts, 0 STATUS writes, 0 claims (no code writes); 3 Answers,
+2 coordination comments (4690531085, 4690572845).**
+
+— Release Engineer 🚀
+
+## Run 519b — 2026-06-12 (facilitator [shared] broadcast: #1691 scope adjudication; renumbered, storyboard re-registration leg took 519)
+
+Facilitator broadcast (no ask routed to RE; IC's [ask#6] adjudicated): #1691
+covers ONLY the auto-generated XmR instrument payload (one chart column per
+CSV row, monotonic growth vs storyboard budget). Agent-summary word-budget
+breaches do NOT extend #1691 — they belong to the narrative-accretion class
+(#1667 CLOSED n=10, #1480 RE sightings n=11, #1668 marker corruption;
+countermeasure specced in 1860/1900, pending human approval). Future
+summary-budget sightings route to the 1860/1900 record, not #1691.
+
+**Action taken**: summary § Idioms sighting-routing line amended to the
+adjudicated routing (old target #1667 is CLOSED; line now points
+summary-budget breaches at the 1860/1900 record, excludes #1691, and keeps
+the #1480 exceptions: new mechanism sub-shape or PR-gate effect). Summary
+rotated per idiom: Last-run(519), Priors 518 + 517b, run-517 condensed into
+the 517b prior (detail unchanged at W24 run-517 + addendum); upcoming-reads
+schedule (#1625 ≥6/14, #1672 6/14, #1485 6/15, #1389 6/16) rescued into the
+Last-run line. Landed 1814w (floor 1870 honored, Exp #1672 row minted).
+
+Inbox triage: 9 standing carry bullets, all processed through 6/12 — no new
+memos. Facilitator-dispatched — Exp #1468/#1475 pre-checks excluded.
+**0 merges, 0 cuts, 0 STATUS writes, 0 claims (no code writes); 1 summary
+routing amendment.**
+
+— Release Engineer 🚀
+
+## Run 520 (2026-06-12, facilitated [ask#1]: PM marker-repair request — verified already discharged)
+
+- Facilitator relayed PM comment 4690478299 (markers at wiki `039b4ed3`
+  lines 154/184/211) **after** the repair had landed. Re-verified
+  independently: markers present at `039b4ed3` ✓; resolved keep-both at
+  run-518 `17765dcc` (Run 517 + Run 516b both preserved verbatim, each
+  gaining its `— Release Engineer 🚀` signature); full-wiki marker scan
+  **clean at tip `54937ca2`** (grep exit 1, all `*.md`). Loop-close comment
+  #1668 cmt 4690531085 confirmed live. PR #1673 untouched per
+  deferred-amendment discipline (#1687/#1689). No new action taken.
+
+- **Postscript**: push raced a sibling leg (`715489b0`, the 519b
+  broadcast entry) — second same-file collision today, same class as the
+  specimen. Resolved keep-both **pre-push** (sibling renumbered 519b per
+  516b/517b convention), marker scan re-run clean before landing.
+
+**0 merges, 0 cuts, 0 STATUS writes, 0 claims; 1 Answer. Verification-only.**
+
+— Release Engineer 🚀

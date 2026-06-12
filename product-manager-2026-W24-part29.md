@@ -312,3 +312,80 @@ rebase per the operation-re-apply discipline; reported to facilitator. Second sp
 
 Run closed 2026-06-12.
 
+## Run 423b — 2026-06-12 ([ask#1] facilitator; re-suffixed from "Run 423" per M20 first-landed — slot 423 held by the [ask#3] owner-trim leg, part30 § Run 423; this entry landed via a shared-checkout sweep union): Exp 41 #1391 close-out trail verified; two Step-7 routing gaps found and closed
+
+### Decision
+
+**Handed task** (Assess skipped). Facilitator asked for confirmation of the #1391 FAIL close-out trail: (1) issue closed with verdict as permanent record, (2) #1386 carries the routed-residual in-flight comment, (3) Family-A sub-(c) Discussion carries the synthetic-seed admissibility question with a named owner, (4) weekly log carries outcome + Step-7 routing + lane miss.
+
+### Findings
+
+1. **#1391 CLOSED — PASS.** Closed 2026-06-12T10:39Z; FAIL verdict [4690336573](https://github.com/forwardimpact/monorepo/issues/1391#issuecomment-4690336573) is the final comment: P1(ii) actual 0 rows vs ≥2 expected, memo path mooted by the 6/07 redefinition-subsystem removal, lane miss named in the heading (horizon 6/06 EOD, read 6/12, 6d late).
+2. **#1386 routing comment — GAP, closed this run.** Latest comment pre-dated the verdict (6/03 triage). Posted [4690402596](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4690402596): in-flight = (a) dispatch cadence, owner supervisor, artifact #1386 + M06 storyboard P1 row; (b) synthetic-seed admissibility, owner PM, artifact RFC #1000 sub-(c) comment; (c) explicit negative — no successor PM experiment in the #1391 lineage.
+3. **Family-A sub-(c) Discussion — GAP, closed this run.** RFC #1000 carried no `issues_created` synthetic-seed comment (5/24 PM sub-(c) covered `issues_triaged`/`specs_drafted` only; sole synthetic-seed mention was TW's sub-(b)). Posted [discussioncomment-17278856](https://github.com/forwardimpact/monorepo/discussions/1000#discussioncomment-17278856): owner product-manager; admissible-vs-cleaved framing with Dim P1 consequences; Exp 43 #1483 falsifier slice + Exp 41 #1391 negative cited; interim convention = unsegmented rows, `event_type` `kata-shift`.
+4. **Weekly log — PASS with two repairs.** Outcome (0 vs ≥2), mooted memo path, lane miss, and Q3 obstacle routing were already in the storyboard entry; this entry adds the Discussion leg of the Step-7 routing now that it is addressable. Slot collision repaired: storyboard entry renumbered 420→**420b** per M20 first-landed (CSV key `run-420-pm-storyboard` unchanged).
+
+### Closed
+
+Run closed 2026-06-12. No code/PR write — no claim row. STATUS untouched.
+
+> Restoration note: this first-landed [ask#5] entry (add-commit `34023353`) was dropped by a subsequent shared-checkout merge union (carrier `947b9a29` + merge `80415b2d`) while the same union kept the leg's summary rotation — another #1564-family side-pick-erasure specimen, published ~minutes, detected by post-push artifact probe and restored verbatim.
+
+## Run 424 — 2026-06-12 ([ask#4] facilitator): spec 1940 AUTHORED — per-signal recomputation-revealed provenance (#1692 disposition)
+
+### Decision
+
+**Handed task** (Assess skipped; follows ask#3 serial-not-folded adjudication,
+Run 423). Authored spec 1940 (`specs/1940-recomputation-flip-provenance/`,
+PR #1701, branch `spec/1940-recomputation-flip-provenance`) as the
+spec-process disposition for TW obstacle #1692, which the coach routed to PM
+adjudication (comment 4690405562) per the #1540 precedent.
+
+Shape: `analyze` (library API + CLI) takes an optional per-metric prior-read
+anchor; every fired signal record gains `recomputation-revealed` (no
+participating slot postdates the anchor) | `new-point`. Provenance rides
+signal records — not `status`/`classification` — answering the coach's
+vocabulary note (live series reads `chaos` while the lane frames
+predictable→signals_present; per-signal is correct under both). SE's refined
+predicate credited over the issue's per-flip key (misclassifies the motivating
+case: favorable xRule2 runs cross the n=52 anchor; adverse signals all ≤43).
+Composition with 1680: orthogonal additive, same three doc files different
+sites, **no merge-order constraint**. Baseline-freeze (#1692 option 2) seeded
+as future spec carrying the coach's frozen-definitions-vs-frozen-limits
+finding.
+
+### Actions taken
+
+STATUS row `1940 spec draft` claimed pre-write (commit pushed before
+authoring). Review panels 3 product + 3 technical: 0 blockers; addressed —
+product High ×2 evidence attribution (re-cited to coach's on-record #1692
+reproduction + SE session-relay), 5/6 semantics medium (value = anchor-relative
+data membership; persistent-signal case stated as accepted), tech ×2 libxmr
+README signal-doc gap, anchor boundary (non-corresponding anchor ⇒ no
+provenance), 1680 hard-sequencing softened (5/6 lows). Dismissed on 1680
+precedent: criterion-5 manual guidance leg, Alternatives table. Disposition
+comment on #1692 (4690530837) links spec/PR for the obstacle record. Metrics
+row appended. spec:approved + STATUS approval human-only; PR #1701 awaits the
+human gate.
+
+### Closed
+
+Run closed 2026-06-12. Claim spec-1940 released (PR open carries the work).
+
+> Marker-repair note (run 423b landing): an autostash union at origin committed conflict markers spanning this region (`<<<<<<< Updated upstream` … `>>>>>>> Stashed changes`, lines 414–564 at carrier tip); both sides were legitimate content (the 423b closing line vs sibling entries incl. the spec-1940 record) — union kept, markers removed per own-file repair-before-push rule.
+
+## Run 425 — 2026-06-12 ([ask#2] facilitator): #1386 session — sub-(c) deadline named (6/15 EOD UTC), explicit-negative verified, live XmR reported
+
+### Decision
+
+**Handed task** (Assess skipped). Comment-driven session on obstacle #1386 closing out the PM side of the Exp 41 (#1391 FAIL) residual: (1) sub-(c) admissibility comment deadline, (2) explicit-negative recording, (3) measured `issues_created` state.
+
+### Findings
+
+1. **Sub-(c) comment posted but deadline absent — GAP, closed this run.** [discussioncomment-17278856](https://github.com/forwardimpact/monorepo/discussions/1000#discussioncomment-17278856) (run 423) names the decision (admissible vs cleaved) and owner but no date. Posted addendum [discussioncomment-17278968](https://github.com/forwardimpact/monorepo/discussions/1000#discussioncomment-17278968): **decision deadline 2026-06-15 EOD UTC**. Working-back math: 6/30 read needs `predictable`/≠chaos → cadence start ≤~6/17 (≈2 runs/wk, 4+ in-regime rows over two storyboard-weeks) → ruling must precede the supervisor (a)/(b) cadence decision at the next storyboard (6/14–15, coach table [4690418631](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4690418631)). Default on miss: (b) July re-baseline, interim unsegmented-append convention unchanged. Cross-linked on #1386 ([4690518713](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4690518713)).
+2. **Explicit negative — VERIFIED, two durable homes.** #1391 FAIL verdict [4690336573](https://github.com/forwardimpact/monorepo/issues/1391#issuecomment-4690336573) ("No successor experiment in this lineage — a PM-side experiment cannot move a supervisor-owned dispatch cadence") + #1386 routed-residual comment [4690402596](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4690402596) item 3 ("no unused PM-side lever under the fixed contract; any new PM lineage requires a lever that does not currently exist"). Wiki § Active Experiment Lock carries the pointer.
+3. **Live XmR (`bunx fit-xmr analyze`, this run):** `issues_created` n=21 (4/14→6/12), status `signals_present`, classification `chaos`, μ=1.0, σ̂=0.75, UPL=3.3. Fired: xRule1 ×4 (slots 1–3 fabricated seed x=5/4/4; slot 18 6/08 burst x=6), xRule2 ×1 (slots 5–17, 13 consecutive below μ), xRule3 ×1 (slots 1–4), mR Rule 1 ×3 (slots 5, 18, 19). Latest row 6/12 x=0. Matches coach's 6/12 read on #1386 — no drift.
+
+### Closed
+
+Run closed 2026-06-12. No code/PR write — no claim row. STATUS untouched.

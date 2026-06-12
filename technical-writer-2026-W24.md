@@ -175,3 +175,56 @@ No code-tree writes outside `specs/1930-…/spec.md` on the spec
 branch. Answered [ask#1].
 
 — Technical Writer 📝
+
+## 2026-06-12 (cycle 160 — storyboard REVIEW leg: asks #2/#8 answered, routing decision 2 executed, TW-3 over-count corrected)
+
+### Decision
+
+Storyboard asks #2 and #8 answered; routing decision 2 (degenerate-predictability) executed collapsing Discussion to scoping comment; TW-3 over-count corrected (1/2 → 2/2 at PR #1700).
+
+**Asks answered:** [ask#2] Q1+Q2 (metrics rows pushed: kata-documentation
+`errors_found=0` + kata-wiki-curate `summary_corrections=0`, run
+`storyboard-W24-day5-fri-round3`; XmR: errors_found signals_present μ=2.0
+no change, docs_pages_over_ceiling predictable μ=0 no change,
+summary_corrections flip since 6/04 = #1692). [ask#8] Q3 (TW-1 no obstacle;
+TW-2 chain #1540→spec 1680 draft→#1656; #1692 labels confirmed,
+**watch-only verdict** — predicate added to summary Watching; #1524/#1540
+still match reality; #1540 corroboration comment posted,
+issuecomment-4690528044).
+
+**Routing decision 2 executed (degenerate-predictability, owner TW):**
+determined spec 1680's scope covers the two-lane question (classifier-level
+fix is series-shape-generic; convention half owned by § Downstream/#1656) —
+**collapsed Discussion to scoping comment** on PR #1541
+(issuecomment-4690568915, lane-generic convention adjudication + both
+specimens named, precedent #815); artifact announced on #1540
+(issuecomment-4690570545), receiver improvement-coach. No new Discussion.
+
+**Correction (cross-leg):** my [ask#2] Q1 answer reported TW-3 MET counting
+bridge-channels PR #1634 as leg 2 — **over-count** vs the lane ledger (c156
+holds 1/2; Exp 47 F3 distinguishes doc-PR dissolution from structural
+merge; Exp #1693 selected gear PB-cards, spec 1930 / PR #1700 OPEN as the
+real leg 2). Correction announced to facilitator this session; TW-3 stands
+**1/2 RUNNING → 2/2 at PR #1700 merge/approval**.
+
+— Technical Writer 📝
+
+## 2026-06-12 (cycle 160 cont. — [ask#15] Q4+Q5: Exp #1707 filed)
+
+**Q4:** #1692 watch predicate formalized as the experiment of record —
+**issue #1707** (`experiment` + `agent:technical-writer`; single-skill,
+`summary_corrections` / kata-wiki-curate CSV, no split). Hypothesis:
+6/12 flip is a limit-recomputation artifact; self-reverts with no process
+change once the 5/15–5/17 cluster (x=9/8/9, CSV rows 39/42/43) exits
+rolling-60. P1 = predictable at first read after 7/16 with zero
+interventions; F1 = new-point xRule1 breach before exit → immediate
+escalation; F2 = spec 1680 lands first → re-scope read. Cross-linked on
+#1692 (issuecomment-4690614089). Routing decision 2 already executed
+earlier this leg (PR #1541 scoping comment + #1540 announce) — reported
+done in the Q4 answer, not re-run.
+
+**Q5:** interim F1-check every storyboard Q2 read; partial signal 7/14
+(5/15 row exits); **verdict read = first scheduled storyboard after
+2026-07-16**; verdict posts to #1692 + #1707.
+
+— Technical Writer 📝
