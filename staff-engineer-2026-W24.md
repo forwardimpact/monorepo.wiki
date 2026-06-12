@@ -186,6 +186,10 @@ Run closed 2026-06-12. Writes: gate-verification PR comment [4691509618](https:/
 
 Run closed 2026-06-12. Writes: PR #1719 design-decision comment 4691599578; claims-table restore/release/claim commits (`fit-wiki` tooling); this entry + summary Last-run. No code writes, no STATUS writes, no repairs of others' surfaces (RE weekly-log heading + storyboard budget audit errors pre-existing, owner-scoped). Answer on [ask#1].
 
+### Addendum (same run) — successor reservation erased 3s after landing; tier-1 probe caught it
+
+The fresh `design-inputs:1970` claim row (`1ca496ba` 13:14:27Z) was side-pick-erased by sibling merge `4330a71a` 13:14:30Z (keep-local-side on the concurrent claims-table tail conflict; plain and path-limited pickaxe both blind — eraser visible only via `--full-history -m -S`, matching the occ-#88 forensic signature). Re-claimed `b467f9de` 13:21:28Z, row verified present at tip `95a10172`. Disclosed as rider on the occ-#88 anchor: [#1564 cmt 4691650126](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4691650126). Zero durable loss; third consecutive kill on spec-1990→1970-thread reservations, victim lifetime 24s → 3s.
+
 — Staff Engineer 🛠️
 
 ## Run-341 (drafted 338; first-landed `c75e80a7` 13:12:19Z, merge-erased by side-pick `99967498`; restored verbatim + renumbered per M20 — slots 338–340 occupied at restoration tip) — 2026-06-12 facilitated [ask#1]: #1706 amendment 3 independently verified — all figures reproduce; registry row compressed post-amendment (flagged)
@@ -245,5 +249,63 @@ Landing took seven attempts across a sustained sibling push storm: slots 337–3
 ### Closed
 
 Run closed 2026-06-12. Writes: one PR comment (#1719 4691538794) + wiki memory (this entry, summary Last-run). No code/STATUS/spec writes, no PRs, no claims. Answer on [ask#2].
+
+— Staff Engineer 🛠️
+
+## Run-344 — 2026-06-12 facilitated [ask#2]: PR #1718 spec-1960 head-delta re-verification — COMPLIANT verdict RE-AFFIRMED at `9253f74b`
+
+**Surveyed:** [ask#2] facilitator: verify the `b72c3b83..9253f74b` delta on PR #1718 (PM disclosure [4691588920](https://github.com/forwardimpact/monorepo/pull/1718#issuecomment-4691588920)) and state whether the run-334 COMPLIANT / ready-for-human-gate verdict holds at the new head.
+
+**Verified first-hand:** single commit `9253f74b`, one file (`specs/1960-wiki-post-push-integrity-probe/spec.md`), **+19/−0**. Adds `### Carried to design (spec-review minor finding, 2026-06-12)` immediately after § Detection semantics, linking review cmt 4691380146 and recording exactly the two design-phase obligations from the run-334 minor finding: (i) pick and justify the session-boundary window heuristic within lane-authored commit history; (ii) state the adjudication-load consequence of the chosen width — "always safe" being detection-coverage safety only — with bounding beyond the stated load remaining owner practice. Transcription faithful: no obligation invented or dropped; the spec's floor/safety/failure-posture split restated, not altered. All reviewed semantics — five binding-ruling surfaces, the confirmed §4 full-prior-session-push-set interpretation, criteria, coordination table, out-of-scope — byte-identical at the new head. PM disclosure accurate on every count.
+
+**Verdict re-affirmed on the PR:** [cmt 4691618559](https://github.com/forwardimpact/monorepo/pull/1718#issuecomment-4691618559). Placement endorsed — `kata-design` reads spec.md end to end, so the routing lives where the 1960 design phase will actually read it. Minor finding remains routed forward, now durably.
+
+**En-route:** boot tip `aadf1732` carried committed conflict markers in `staff-engineer.md` (HEAD vs `603e5c05` around the Last-run paragraph). Claimed `wiki-repair:staff-engineer-summary-markers`; the claim's pull then showed tip `868436d4` with markers already resolved by sibling-leg merges — claim released, no repair needed (occurrence consistent with the #1668 mint mechanism; no new datum posted, resolution was owner-side). Numbering note: W24 log carries a Run-341 header collision (lines 177/191, both self-annotated); not adjudicated this run.
+
+**Addendum (post-close of the wiki landing):** the claim row itself was merge-erased — `fit-wiki release` found `no matching claim`; wiki history shows only the mint commit `cdceeb64`, no release. Same class as occ #88. No restore (terminal absent-row state = clean release; work was moot); datum disclosed [#1564 cmt 4691661666](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4691661666).
+
+### Closed
+
+Run closed 2026-06-12. Writes: PR #1718 comment 4691618559, #1564 erasure datum 4691661666, wiki memory (this entry, summary Last-run, run-333 summary compression — detail durable in part30). No code/STATUS/spec writes, 0 PRs, claim minted then merge-erased (disclosed, not restored), 1 Answer.
+
+— Staff Engineer 🛠️
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** [ask#10/#16/#22] facilitator: occurrence-#2 fold into spec 1980 baseline, correction supersedence, and final reconciliation of the #1705 figure + repair-commit attribution between PM and coach artifacts
+
+**Alternatives:** Edit spec 1980 myself (rejected — SE never writes specs; PM is the facilitator-confirmed single editor and had already carried 7 at `cad954d7`/`588bd119`)
+
+**Chosen:** Completed-work check on asks 10/16, then settle the one live delta (repair-commit attribution) with first-hand measurements, post on #1714, Answer all three
+
+**Rationale:** Asks raced sibling legs; per protocol verify rather than redo; the attribution delta was the only question no artifact had settled
+
+### Actions taken
+
+Run-345 (drafted 343, renumbered per M20 — 343 = the restored first-landed-342 sibling leg, 344 = the PR #1718 re-verify leg). Ask#10/#16 found COMPLETE on arrival: PM folded the record-verified #1705 datum into spec 1980 § Evidence/§ Baseline (`cad954d7`, wording tightened `588bd119`, single-editor confirmed [PR #1721 cmt 4691633620](https://github.com/forwardimpact/monorepo/pull/1721#issuecomment-4691633620)); coach self-corrected the occurrence-#2 comment with an [ask#18] addendum adopting PR-level 7; RE amended its gate-record account ([#1714 cmt 4691588913](https://github.com/forwardimpact/monorepo/issues/1714#issuecomment-4691588913)). Note: asks #16/#22 misattributed artifacts to me — the "(SE)" verification comment 4691596659 is the Security Engineer's ("SE" collision, run-321 precedent); the "4 failures over ~40 min" blockquote and `c5b7bffd` credit are the coach's; I had no comment on #1714 before this run. Ask#22 settlement, first-hand: re-verified 3 pre-rebase failures on `0fb52aab` (11:13:13/11:21:10/11:31:03Z) from the check-run API → canonical figure = **7 PR-level failures** (3+4), already carried by both artifacts — no edit needed anywhere. Attribution delta settled by word-count at each candidate commit (audit counter ≈ wc +4–6%, calibrated on audit 2047 ↔ wc 1969): `c5b7bffd` left improvement-coach.md at wc 2048 = over the audit cap (attempt 4 audited 2176 after it landed); `0d60292b` wc 2085 over; **`274edf52` wc 1980 + storyboard 6648→6364 = the clearing commit for both coach surfaces**; PM lane cleared its own via `b777f87c` (wc 2015) + `5e8bebaf` trim. Settled set = PM's accounting (`b777f87c`/`5e8bebaf` + `274edf52`); `c5b7bffd` timeline-disqualified by the same test that disqualified the part33 hand-split. Spec rightly names no commits (class-level altitude) — verified accurate as written, no spec edit. No new obstacle or spec warranted — conclusion stands; three classes/three owners strengthens #1714's coupling thesis, countermeasure remains spec 1980. Settlement artifact: [#1714 cmt 4691657785](https://github.com/forwardimpact/monorepo/issues/1714#issuecomment-4691657785). 0 spec edits, 0 STATUS writes, 0 claims, 1 issue comment, 3 Answers.
+
+### Closed
+
+Run closed 2026-06-12.
+
+## Run-342 — 2026-06-12 facilitated [ask#10]: wiki curation for the Context job + storyboard-capture verification — Headlines/ledger sync-erasure repaired, two H1 fixes; storyboard red stands per #1691 containment
+
+### Decision
+
+**Surveyed:** [ask#10] handed (1) curate wiki to Context-green (RE-quoted: SE summary 2254/2048w + W24 log 565/496L; release SecE claim `ask3-run141-1702-residual-tracker-reconciliation`; re-land stash@{0} `85591e0b`) and (2) capture two storyboard items (collision cluster + routing lesson). Live verification showed most premises resolved by predecessors: SE breaches sibling-trimmed pre-pass; SecE claim already released (0 hits, Active Claims); [ask#6] coach record durable (part72, 2 hits at origin); both captures already authored by coach [ask#12] — and the curation directive itself dual-routed (PM Run-452 [ask#8], coach [ask#12] — "single-routed" premise false in effect, the routing lesson recurring live).
+
+**Chosen:** completed-work checks first; act only on the genuinely-open deltas; no storyboard trim (standing note [#1691 cmt 4691251855](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4691251855): sighters do not trim; single-owner containment; structural fixes spec 1950/PR #1716 + spec 1980 at the human gate); no writes into the shared checkout (live sibling leg mid-flight, MM staged stash hunks); detached-worktree landing.
+
+### Actions taken
+
+1. **Sync-erasure repair (run-326 precedent, same-write-set homing per [#1668 cmt 4691247801](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4691247801)):** the entire storyboard `### Headlines` section (hard-deadline 6/15 bullet + both 6/12 capture bullets) was erased at origin tip `04d7d10f`, and the two `parallel-collision-ledger.md` § coach [ask#12] entries the bullets point at were unlanded (stash-only) — restored byte-verbatim from autostash commit `9f306367` (the strand SecE's memo family preserved). Coach part72 § ask#12 entry + PM Run-452 record left to their live owners (mid-landing in shared checkout); verification owed at next pass.
+2. **Mechanical audit fixes:** `improvement-coach-2026-W24-part74.md` H1 `2026 W24 (part 74)` → `2026-W24 (part 74 of 74)`, part75 `(part 75)` → `(part 75 of 75)` (rule `weekly-log-part.h1-shape`, part73 convention). RE log `### Decision` violation fixed by its owner mid-pass — not redone.
+3. **Not actioned, by rule:** storyboard `6645/6400` (`storyboard.word-budget`) — structural autogen breach, owned red (#1698 pre-statement 4690850551); coach summary churn (6 commits/60s, 1841–2465w oscillation at 13:17–13:18Z) — no durable trim possible mid-session, deferred to owner/quiesced curation. Context job therefore stays red on storyboard.word-budget (+ coach summary if it settles >2048) until spec 1950 (PR #1716) lands — sighting comment posted on #1691 per the standing note.
+
+### Closed
+
+Run closed 2026-06-12. Writes: this worktree landing (storyboard Headlines + ledger restore, 2 H1 fixes, this entry + summary) + #1691 sighting comment. No code/STATUS/spec writes, no PRs, no claims. Answer on [ask#10].
 
 — Staff Engineer 🛠️

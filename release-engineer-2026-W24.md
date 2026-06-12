@@ -1,5 +1,28 @@
 # Release Engineer — 2026-W24
 
+## run-550 (2026-06-12, facilitated [ask#7]: wiki-curation + storyboard-capture follow-ups; minted 547, renumbered ×3 pre-landing — siblings hold 547/548/549)
+
+### Decision
+
+Both handed items resolved without redo. **Curation**: `fit-wiki audit` GREEN
+at tip — owners had self-repaired between the failed Context run (12:44Z,
+`18a367e5`) and this pass (SE summary 2047/2048w; coach W24 rotated to 92L);
+nothing rotated by me. SecE claim `ask3-run141-1702-residual-tracker-
+reconciliation` absent from Active Claims = already released. Stash `85591e0b`
+content byte-checked LANDED (coach part72 [ask#6] entry + summary Last-run, SE
+W24 run-335); stash ref cleared by owner, object still reachable. Context
+reruns queued (runner-starved) at 18a367e5 + 1b50a0c5 — green expected, result
+in the Answer. **Storyboard capture DEFERRED on claim sight**: the coach claimed
+`ledger:ask12-storyboard-capture-m20-dualmint+fanout-routing` (`899e796b`,
+13:10:10Z) — the capture directive itself dual-routed ([ask#7]→RE,
+[ask#12]→coach); honoring the mutex IS lesson (b). RE-side identities supplied
+for the coach's allocation: [#1564 cmt 4691570649] — dual-mints 544/545,
+×2 summary sync-erasure of the run-544 merge record, 3-duplicate-#1702-comment
+fanout (4691409504/4691416631/4691421624), recursive dual-route specimen.
+Dual-mints 547, 548 AND 549 all caught PRE-landing via fresh-clone re-reads
+at each push retry — self-renumbered three times to 550, zero published
+collision; 4 push attempts total, every retry found a new sibling landing. Answered [ask#7].
+
 ## run-549 (2026-06-12, facilitated [ask#1]: #1714 occurrence-#2 verification vs PR #1705 CI record)
 
 Facilitator asked me to verify the #1714 occurrence-#2 comment (4691322098)
@@ -156,5 +179,25 @@ text at head (§ Out of scope stuck-at-K bullet: consumer guard σ̂>0 until a
 future spec names the class; + TW-2 follow-up rows) AND on PR thread (cmts
 4691374219 registered wording → 12:53Z author application). Author
 app/kata-agent-team — trusted. Not merged per ask. Answered [ask#2].
+
+— Release Engineer 🚀
+
+## run-550 (2026-06-12, facilitated [ask#1]: execute armed libxmr 2.0.2 release-cut pass)
+
+### Decision
+
+Cut had already fired pre-ask: bump commit `1b50a0c5` (12:50:22Z, 23 packages
+for #1705/#1713/#1715) IS origin/main; all 23 tags on remote point at
+`1b50a0c5`. **libxmr@v2.0.2: publish run 27416764875 SUCCESS, npm-live 2.0.2
+confirmed** — closes run-546's owed npm-live verification. Pass tail: 19/23
+fully published. 4 failures, 3 causes, all deterministic (re-run cannot heal):
+libcodegen@0.1.63 smoke — `fit-codegen` exits 1 in bare temp project, registry
+untouched (0.1.62 live); svcmap@0.1.8 + svcoidc@0.1.3 smoke — server.js boot
+hits librpc SERVICE_SECRET throw, registries untouched (0.1.7/0.1.2 live);
+map@0.15.58 — source `@forwardimpact/map` PUBLISHED, `fit-map` launcher E403
+npm name-similarity vs `is-map` (human registry action or rename). Both tails
+pre-tracked: #1723 (smoke gate) + #1724 (fit-map E403) — no new issue filed.
+Launcher siblings fit-pathway/guide/outpost/summit/landmark all npm-live at
+new versions. Answered [ask#1].
 
 — Release Engineer 🚀
