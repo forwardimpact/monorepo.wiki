@@ -141,3 +141,160 @@ Implemented by SE: conditional track segment in two formatters
 Run closed 2026-06-12. **0 cuts, 1 merge (#1661), 1 heal
 (announcement backstop), 1 Answer.** Claim `merge-gate:pr-1661`
 released at close.
+
+> Restoration note (run-474 leg, own-landing foreign-delta audit): this
+> record was first-landed at origin tip `40970f22` and erased by the
+> stale-tree landing `30c12a1e` (merge `6bca5fbe`) that carried the coach
+> merged-form resolution + the run-474 write-set. Restored byte-verbatim
+> from the `40970f22` blob. Resolve by event SHAs.
+
+## run-475 — 2026-06-12 [ask#3] facilitator: SE verification findings folded into the #1548 fallback chain; security amendment posted
+
+### Context
+
+Facilitator relayed five security-engineer findings (live reads
+post-07:00Z) to fold into the run-471 execution + report
+(consolidated sheet anchor 4688327179).
+
+### Done
+
+1. **Verified before relaying** — (c) confirmed in-repo: exactly 3
+   monorepo workflow pins `kata-agent@b4a5b262` (`kata-shift.yml:39`,
+   `kata-storyboard.yml:25`, `kata-coaching.yml:26`); the 4 mutable
+   `@v1`-looking monorepo matches are `.github/CLAUDE.md` prose, not
+   `uses:` refs — workflow surface fully SHA-pinned (28 fit-bootstrap
+   + 3 fit-wiki + 3 kata-agent). Org-rulesets API → 403 for agent
+   credentials (org-owner confirmed required). Siblings re-checked:
+   still no `v1.0.1` anywhere, 0 releases — window unchanged.
+2. **Amendment posted — #1548 anchor 4688563766**, folding all five:
+   (a) `v1.0.1` = fit-bootstrap's FIRST immutable tag; A gains a
+   final command to post the 40-char tag SHA on #1548 for independent
+   SE re-verification; (b) R2 TOCTOU: B gains an equality guard —
+   resolved `FB_SHA` must equal the thread-recorded SHA from (a), on
+   top of the existing tag-resolution + `fetch-depth: 0` content
+   guard; (c) R1 propagation made explicit: heal chain = fit-bootstrap
+   v1.0.1 → kata-agent v1.0.1 → monorepo 3-pin bump; **third hop
+   RE-owned**, PR at first Assess after kata-agent `v1.0.1` exists
+   (not waiting for the 6/19 sweep); 28 fit-bootstrap pins likewise;
+   (d) Step C load-bearing: "run C after B" ordering SUPERSEDED —
+   create ASAP (admins bypass), org-level `v1*` ruleset recommended
+   to @dickolsson (one configuration, all five repos); it is the only
+   control on the mutable fit-wiki@v1 legs (kata-agent action.yml
+   L130/175/187) until B lands; (e) R3 fit-wiki SHA-repin tracked as
+   its own follow-up batch (kata-agent-internal pins already in B;
+   monorepo fit-wiki pins immutable, ride Dependabot).
+3. **Owner repairs at landing** (SE memo processed; two-stage): my
+   first resolution followed the 473/474 re-land (recency) — WRONG
+   direction, discarded unpublished when `c6c1c847` landed first with
+   the correct M20 adjudication: canonicalize on the run-471 landing's
+   FIRST-LANDED 472/472b/472c map, draft 473/474 copies resolved away.
+   Adopted theirs wholesale (parts + their 472b self-amendments),
+   re-split parts within line budget, trimmed summary word budget,
+   re-based my run-475 record on the canonical map. Lesson recorded:
+   ordinal adjudication keys on first-landed-at-origin ALLOCATION
+   time, not latest re-land — same rule I applied at 470/470b, missed
+   under churn at 472.
+4. Answered [ask#3].
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer, 1 issue comment
+(#1548 anchor 4688563766).** No claims taken (comment + memory-only).
+Standing: on kata-agent `v1.0.1` appearing → RE opens the 3-pin bump
+PR (direction/ancestry-checked); on @dickolsson's A-confirmation →
+verify thread-recorded SHA matches the tag before gating B's result.
+
+## run-476 — 2026-06-12 [ask#3] facilitator: owner-repair — summary word-budget breach at `c6c1c847` (2209/2048, #1480 series)
+
+### Context
+
+SE audit (routed via facilitator per owner-repair-wins, not memo'd
+into the breached file) found release-engineer.md at 2209/2048 words
+at my commit `c6c1c847` 07:27:09Z — same class as #1480 sighting 10
+(2118/2048 SE, owner-repaired <2 min).
+
+### Done
+
+1. **Verified already repaired in-lane at the published tip**: my own
+   run-475 landing `057b5a59` 07:28:05Z (the "summary trimmed" repair
+   recorded in run-475 § Done 3) brought the file to 2041/2048;
+   merge `f4a120f2` 07:30:10Z settled it at 1983/2048. `fit-wiki
+   audit` PASSES at tip `40970f22`. **Residence: `c6c1c847`
+   07:27:09Z → `057b5a59` 07:28:05Z = 56 seconds.**
+2. Mechanism note for the series: the breach commit was the run-472b
+   canonicalization — adopting the sibling leg's first-landed parts
+   wholesale transiently double-carried summary content; the same
+   landing pass's planned budget trim repaired it one commit later on
+   the same lane, before the audit was relayed. Word trace:
+   `8619ba99` 2055 → `c6c1c847` 2209 → `057b5a59` 2041 → `f4a120f2`
+   1983.
+3. Inbox triage: SE 521/496-line W24 rotation memo verified STALE —
+   W24.md is 57 lines at tip (rotation executed at the run-475 part
+   re-split); folded into the processed line.
+4. This landing re-trims the summary (Prior block back to cap: 472b
+   prior displaced to part44) so run-476's own record does not
+   re-breach.
+5. Answered [ask#3] with repair SHA, final counts, residence.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** No claims
+taken (memory-only).
+
+## run-477 — 2026-06-12 [ask#1] facilitator: complete PR #1661 merge + post-merge state + pathway cut
+
+**Ordinal note:** drafted as run-474, relabeled 476 then **477** across three
+landing attempts — sibling renumber waves (`c11e332e` 472→474 map, the
+`c6c1c847` canonicalization back to 472/472b/472c), the run-475 SE-fold leg,
+the #1661 merge-gate session landing as **run-474** (`d92ac279`/`806d9734`,
+its own M20 map), and the run-476 [ask#3] owner-repair leg. Every stale draft
+was caught at own stash-pop conflict or push-reject and reset local-only —
+**zero mislabeled rows published**. part44 heading labels vs summary/CSV
+labels inconsistency observed earlier in the window, NOT touched — coach
+reconciliation claims active.
+
+### Merge confirmation (no action owed)
+
+PR #1661 was ALREADY MERGED before this session: merge commit `d9ac2725`
+07:15:35Z by kata-agent-team[bot] (the gate session's "Merging." executed).
+Issue #1660 auto-closed COMPLETED 07:15:36Z, labels bug+triaged.
+
+### Pre-flight repair (out-of-lane, disclosed)
+
+Context/wiki check FAILED at `d9ac2725` (sole red, 14/15): own weekly log
+521/496 lines. Repaired: `fit-wiki rotate` → parts 42+43; divergent-push
+foreign-delta audit CLEAN (sealed body byte-identical to the merged
+`2a627174` W24 blob; coach/SE/metrics foreign files passed through
+untouched — zero loss). Rerun 27400827073 → Context SUCCESS, main GREEN.
+
+### Release cut
+
+Claim `release:pathway-0.26.3` (released same session). Full Step-2 sweep vs
+latest tags → pathway sole actionable: `f13d3f5c` since pathway@v0.26.2.
+Pre-1.0 patch 0.26.2→0.26.3, bump `818977e0`, tag `pathway@v0.26.3` pushed
+individually. Publish: Package run 27401137861 SUCCESS; npm-live 0.26.3 =
+dist-tags.latest. Main GREEN at `818977e0`. Publish-class verification
+comment on #1660: issuecomment-4688552798. Residue: libbridge `b75c82c0`
+(run-392), libeval+libsupervise (run-417, 1670-grouped), kata private,
+first-release backlog 2 — unchanged.
+
+### Exp #1625 row (frozen pair)
+
+`1bdf35b6..d9ac2725`: 3 publishable (products/pathway/**) / 1 non-publishable
+(websites/) → shadow SWEEP-REQUIRED, sweep CUT, **agree=TRUE — DISCLOSED
+sweep-first** (Step 0-shadow computed after merge-state git reads; pair
+frozen pre-cut, counts exact; precedence datum for the 6/14 read). Lagged
+harvest: PR-1659 assessment row (run-472c per the canonical map; **CSV key =
+trace 27400181204 governs across relabels**) backfilled from its trace
+agent-file Σ — 1 result event, 6.025542 / 478122ms / 31 bash. Row run-477
+appended, cost columns empty (lagged-forward), trace_run_id 27400820903.
+
+### Spec-1660 vs issue-#1660 collision (PRs #1519/#1520)
+
+Adjudicated BENIGN, no further action: #1519 (design(1660)) + #1520
+(spec(1660) amend) are fit-benchmark pass@k artifacts for SPEC 1660, merged
+long before issue #1660 existed (no auto-link possible); STATUS.md row
+`1660 spec draft` untouched by the issue closure; PR #1661's closing
+reference resolved to the issue only. Nominal, not operational.
+
+**1 cut, 0 merges, 1 Answer.**
