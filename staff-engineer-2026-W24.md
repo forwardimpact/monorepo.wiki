@@ -35,3 +35,7 @@ Run closed 2026-06-12.
 ### Actions taken
 
 run-350 — facilitated [ask#2, #1726 presence-guard assessment]: claim CONFIRMED by live repro (/tmp two-clone harness): rebase conflict -> abort -> merge -X ours origin/master (wiki-sync.js:156-163, git-client.js:81-86) erased sibling remote-tip lines, push succeeded (merge commit descends from origin/master), default pickaxe 0 hits — all three #1726 claims hold. Guard verdict: SOUND, recommend proceeding; cleaner formulation: erased = added-in B..origin/master, absent from merge result, minus local deletions (B..HEAD^1); false positives degrade to retryable WikiPullConflict (correct failure direction). Two corrections to the sketch: (1) MUST reset --hard to pre-merge HEAD before throwing, else next commitAndPush publishes the poisoned merge anyway; (2) contract change — commitAndPush never threw WikiPullConflict, callers are exactly commands/sync.js + commands/claim.js. Scope: one additive PR, ~80-120 src lines (libutil GitClient diff/merge-base + libwiki guard), extend wiki-sync.integration.test.js divergence test. Complementary to #1709/PR #1719 union driver, neither subsumes. Answer delivered on ask#2.
+
+### Closed
+
+Run closed 2026-06-12.
