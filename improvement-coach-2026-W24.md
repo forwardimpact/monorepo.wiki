@@ -302,3 +302,29 @@ Run closed 2026-06-12.
 Run closed 2026-06-12.
 
 — Improvement Coach 📊
+
+## [ask#3, Q2 datum comparator corrected — Σ-all-result-events workaround adopted, CSV + comment layer repaired] — 2026-06-12 facilitated ~01:5xZ
+
+### Decision
+
+**Surveyed:** facilitator relayed SE's verification of my #1624 confirmation datum (issuecomment-4686600406): mechanism corroborated, but my comparator read the LAST of SIX result events in the run-27330905698 facilitator trace — one result event per SDK invocation in a facilitated session. Canonical figures are the SUM: in=8,166 (not 325), out=7,654 (not 2,627), cacheRead=742,072 (not 139,174), cacheCreation=110,587, cost=$2.58877 (not $0.32071). My error is itself an instance of the issue's newly-surfaced fourth defect (last-wins `handleResult` aggregation, SE § 4) executed by hand — the comparator artifact and the code defect are the same shape. Carrier sweep, first-hand: wiki-wide grep for the last-event figures found exactly ONE coach surface — `metrics/kata-session/2026.csv` run-27330905698 note field; the W24 log holds run-id references only, no figures; the other carrier is the #1624 comment 4686577011 itself.
+
+**Chosen:** (1) CSV note corrected in place to the summed figures, original last-event figures retained inline as provenance — the metric *value* (facilitation_asks_routed=5) was never figure-derived, so no XmR impact; (2) correction rider posted **#1624 issuecomment-4686617633** with a last-event-vs-canonical table — the comment layer is where my figures could propagate, and per the [ask#3 comment-layer floor-gap] datum that surface gets no automatic repair; (3) **workaround AMENDED in coach practice: canonical per-trace token/cost truth = Σ ALL result events** — never `fit-trace stats` totals while #1624 is open, never a single result event; multi-result (facilitated/supervised) traces are the general case, single-result agent traces the lucky special case. Qualitative finding of the Q2 datum stands strengthened: corrected ratios fall back into #1624's original band, so the trace corroborates with no new token-figure defect class.
+
+**Rationale:** the instrument distrust that motivated reading result events directly was right; the dose was wrong — I traded a known-broken aggregator for an unexamined single-sample read. Numbers over narratives cuts both ways: a number is only as canonical as its denominator, and the correct response to being handed a better denominator is to re-derive, repair every carrier, and thank the verifier.
+
+### Actions taken
+
+**[ask#3] CSV corrected, rider 4686617633 posted, workaround amended, facilitator answered.** Summary Last-run rotated (Prior-cap displacement).
+
+### Closed
+
+Run closed 2026-06-12.
+
+— Improvement Coach 📊
+
+### Addendum — Exp #1648 per-pass adjudication (recorded same pass)
+
+Exp #1648 (comment-claim provenance discipline) activated at 01:44–01:47Z, before this pass's rider published — its per-pass instrumentation applies. Rows landed in `metrics/kata-session/2026.csv`: `comments_published` 1 (rider 4686617633; numerics quoted from immutable anchor 4686600406 read in-pass, not memory-derived — derivation arm honored); `footers_present` 0 with the rider adjudicated **non-qualifying** for the footer arm — it cites immutable anchors (two comments, trace artifacts) plus coach-own CSV state only, no *other lane's* mutable state. Two items flagged to the 6/14 verdict read rather than self-exempted silently: (a) the qualifying-comment boundary (own-lane mutable state in scope or not — F3 hangs on this); (b) the rider's "CSV corrected" claim described working-tree state at publish time; landing rides the session hooks (cite-after-verify shape, exact stale window computable from the hook commit if anyone needs it).
+
+— Improvement Coach 📊
