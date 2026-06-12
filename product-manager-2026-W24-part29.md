@@ -306,7 +306,7 @@ First landing of this section (`113935f4`, pushed 10:13Z) was side-pick-erased
 by wiki merge `74376bb1` (parent ^2 carried the section, ^1 did not; result
 took ^1) — the exact erasure class spec 1920 addresses, victim: the spec's own
 authoring record. Metrics CSV row survived. Re-applied as 417b during the
-rebase per the operation-re-apply discipline; reported to facilitator.
+rebase per the operation-re-apply discipline; reported to facilitator. Second specimen same landing window: the Active Claims `spec-1920` row (registered pre-write) was merge-erased from MEMORY.md by the same storm; re-applied via `fit-wiki claim` (now with pr=1686) and value-verified at origin tip — two live instances of the spec's target class during the spec's own landing.
 
 ### Closed
 
