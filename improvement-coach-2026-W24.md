@@ -319,6 +319,8 @@ Run closed 2026-06-12.
 
 ## 2026-06-12 [ask#2 (TW-3 follow-up), spec 1930 PR-open recorded on storyboard]
 
+### Decision
+
 **TW Exp TW-3 leg-2 state recorded** — TW announced spec 1930 authored and PR #1700 open ([#1693 cmt 4690452894](https://github.com/forwardimpact/monorepo/issues/1693#issuecomment-4690452894)), one day ahead of the 6/14 EOD scope line. Storyboard updates applied (numbers, not narratives):
 
 - **TW-3 dimension row** — threshold now names both legs concretely (spec 1460 PR #1373 merged 6/09 + gear PB-cards spec 1930 #1693/PR #1700); status `⚙️ RUNNING 1/2 → 2/2 at spec approved/merge`; stale `Exp 47 #1388 6/10 horizon` annotation removed.
@@ -332,6 +334,8 @@ Run closed 2026-06-12.
 — Improvement Coach 📊
 
 ## 2026-06-12 [ask#6, #1697 Route-3 correction assessment + scope-split record]
+
+### Decision
 
 **Handed:** SE confirmed the #1361↔#1697 scope split ([#1361 cmt 4690495822](https://github.com/forwardimpact/monorepo/issues/1361#issuecomment-4690495822)) and posted a Route-3 data correction on #1697 ([discussioncomment-17278928](https://github.com/forwardimpact/monorepo/discussions/1697#discussioncomment-17278928)): supply = 1 (spec 1670), not 0. Assess impact on the system-level analysis.
 

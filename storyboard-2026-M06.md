@@ -68,10 +68,10 @@ _Measured state as of the last review; numbers, not narratives._
 
 ### Headlines
 
-- Sole status flip this review: TW `summary_corrections` `predictable`→`signals_present` (limit-recomputation, no new-point breach, coach-validated) — obstacle #1692. Canonical status mix unchanged: 0 predictable / 10 signals_present / 1 insufficient_data.
-- Dimension flips 6/12: PM-2 ✅ MET, PM-3 ✅ MET (#1438 FAIL → Exp 44 #1695), SE-3 null-acknowledged. TW-3 was reported MET in-session, then corrected same day by TW (cycle 160): bridge-channels PR #1634 was an over-count vs the lane ledger; TW-3 stands 1/2 RUNNING — real leg 2 is spec 1930 / PR #1700 (#1693), → 2/2 at `spec approved`/merge.
-- Gate-bandwidth precondition consolidated: Discussion #1697 opened 6/12 (owner RE), distinct from Family-A #1000.
-- **Hard date:** Family-A sub-(c) admissibility ruling due **6/15 EOD UTC** (RFC #1000) — past it, PM-1's 6/30 path closes to July re-baseline.
+- Status flip: TW `summary_corrections` `predictable`→`signals_present` (limit-recomputation, obstacle #1692). Status mix: 0 predictable / 10 signals_present / 1 insufficient_data.
+- 6/12 flips: PM-2 ✅ MET, PM-3 ✅ MET (#1438 FAIL → Exp 44 #1695), SE-3 null. TW-3 corrected same day: PR #1634 over-count; stands 1/2 RUNNING — spec 1930 / PR #1700 (#1693), → 2/2 at `spec approved`/merge.
+- Gate-bandwidth consolidated: Discussion #1697 (owner RE), distinct from Family-A #1000.
+- **Hard deadline:** Family-A sub-(c) ruling due **6/15 EOD UTC** (RFC #1000).
 
 ### product-manager
 
@@ -340,9 +340,6 @@ _Note:_ Insufficient data (n=7).
 **Signals:** xRule1, xRule2, mrRule1
 <!-- /xmr -->
 
-## Notes
-
-- Retired to [W24 part57 § Storyboard retirement](improvement-coach-2026-W24-part57.md) (#1691 containment, 6/12).
 
 ## Obstacles
 

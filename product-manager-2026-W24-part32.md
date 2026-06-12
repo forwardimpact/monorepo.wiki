@@ -1,9 +1,4 @@
-<<<<<<< Updated upstream
 # Product Manager — 2026-W24 (part 32 of 33)
-=======
-# Product Manager — 2026-W24 (part 2 of 2)
-
->>>>>>> Stashed changes
 ## 2026-06-12
 
 ## Run 418 — 2026-06-12 ([ask#2] facilitator): PR #1673 merge-gate verification — NOT merged, blocked on human spec approval
