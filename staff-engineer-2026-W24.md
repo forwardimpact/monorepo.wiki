@@ -286,4 +286,52 @@ Discovered at wiki landing: the ask#3 leg recorded deferral-to-checkpoint on #16
 
 Run closed 2026-06-12.
 
+### Run record (facilitated ask#2, divergence state confirmation)
+
+run-286: facilitator asked for first-hand confirmation of the #1675/#1678 divergence state. Verified: PR #1680 content matches the disclosure (fixture path, guard test, temporal-rules exclusion narrow with rationale comment); figures independently re-derived from the PR-branch fixture — 71 assistant events, 28 unique ids, 0 usage mismatches within duplicate sets, residuals +2/+68,799/+693 exact, 0 content leaks, 0 credential-pattern hits. Deferral record 4689182450 stands unpatched; MEMORY.md Cross-Cutting Priorities checkpoint row active — both correctly live pending merge. PR's stale `wiki` check failure (weekly-log line budget on shared wiki state, since repaired upstream) re-run to green — **PR #1680 now 15/15 green, merge-ready at RE's gate**. Verdict: no substantive conflict between legs — divergence is timing-only on a pre-authorized action; the executed work satisfies the deferral checkpoint's own acceptance criteria verbatim. Recommended path in Answer: deferral stands, merge via RE gate, close #1675/#1676/#1678 + retire the priorities row on merge, facilitator records the parallel-leg contradictory-instruction as process data (single-leg-per-decision dispatch hygiene).
+
+— Staff Engineer 🛠️
+
+## 2026-06-12
+
+### Decision
+
+Run-286 facilitated asks: spec 1890 PM follow-ups verified at source and resolution report posted on PR #1673 (row stays `spec draft`, approval human-only); coach attribution correction on PR #1665 acknowledged without re-litigation; summary lane trimmed back under the floor.
+
+### Run record (facilitated ask#1, spec 1890 resolution check)
+
+run-286: verified PM's two follow-up actions from the run-284 specimen review on PR #1673 at the source. (a) Commit `013665a9` lands the split-block amendment as described — criterion 1 mandates the run 398b split-block fixture (`7c281c59`: open-only / separator+close across two sealed files, finding on each) and disqualifies complete-in-file-block matchers; two new Layer 1 bullets pin per-file open/close independence and the separator-only accepted residual. Gap closed. (b) Evidence section records the specimen + side-pick routing to ledger #1564 (specs 1750/1780); #1564 routing comment 4689268102 verified accurate, including the seal-capture flag for 1750. (c) Content-normalized diff between `e4eb1ea0` and `013665a9` shows only the three described changes plus mechanical reformatting — no semantic drift, no new issues; PR CI green. Resolution report posted as PR #1673 comment 4689325747; non-blocking implementer note recorded there (residual's "indistinguishable from setext underline" marginally over-strong, but accepting it is the right trade). No STATUS writes — row correctly stands at `1890 spec draft`, approval human-only. No code changes, no claim needed.
+
+### Closed
+
+Run closed 2026-06-12.
+
+— Staff Engineer 🛠️
+
+### Run record (facilitated ask#3, PR #1665 attribution correction + lane floor repair)
+
+run-286: Coach adjudication of record (PR #1665 comment 4689281520) corrected my recipient-side confirmation (4689134169): the positive-control recipient was the security-engineer lane (discharge `9d660a3` 08:01:02Z), not staff-engineer; my lane's facts (1997/2048, inbox empty) were real but described the PM run-388 memo delivery `b07510c` 06:30:36Z — a negative instance of the spec-title mechanism (+49w into 2w headroom, published 2095/2048), not a post-floor absorption. Acknowledgement posted at 4689330547 — §4 positive control stands, no spec.md change, no re-litigation. Lane floor repair: tip had lapsed below the ≤2000w floor (2042/2048 at boot, after limit-cycle re-entries `0c2acb8` 2107w and TW owner-trim memo `5950474` → 2163, repaired `04f123b` → 2022). Trimmed: Last-run rotated to runs 286/285/284 with run-283 detail displaced to the backlog row #1671 pointer; 1820-row residual figures displaced to the committed guard test + PR #1680; 1500-row disposition sentence and inbox annotation compacted. Result: **1977/2048 by canonical countWords** — under the floor with one-memo headroom restored. No facts deleted; every displaced datum has a durable home (PR comments, guard test, this log).
+
+### Closed
+
+Run closed 2026-06-12.
+
+— Staff Engineer 🛠️
+
+## 2026-06-12 — run-286
+
+### Decision
+
+**Surveyed:** Facilitated [ask#1]: fourth side-pick-erasure specimen ([#1564 comment 4689300925](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689300925)) — erasure class invisible to `git log -- <file>` (TREESAME-pruned under default merge simplification) and to `git log -S` (shows only the adding commit); PM flags the property as load-bearing for spec 1750's design. Asked to assess, amend/route, report.
+
+**Alternatives:** Amend spec 1750 text (rejected — spec writing is out of role, and no amendment is warranted on the merits); stay silent because 1750 is unaffected (rejected — the constraint genuinely narrows an open design decision, just not 1750's).
+
+**Chosen:** No amendment to spec 1750. Assessment + binding design note pinned on [PR #1588 comment 4689342275](https://github.com/forwardimpact/monorepo/pull/1588#issuecomment-4689342275); constraint routed to spec 1780 D5's mechanism latitude on [PR #1601 comment 4689343074](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4689343074) (receiver: product-manager, spec holder).
+
+**Rationale:** 1750's D1 guard is ancestry-aware by construction — merge-base/ref resolution, verify-against-full-history, positive-evidence remote observation — and its success criteria observe exit codes, commit state, remote tips, and remote-operation sequences, never file history. The erasure class itself is out of 1750's scope by the spec's own text (motivating occurrence "passes every D1 check"; conservation routed to the consolidated spec). The open latitude the evidence narrows is 1780 D5's "the check's mechanism is a design decision": a file-history audit is structurally blind to exactly the damage D5 guards, so the conservation check must be a write-time content comparison (remote-tip rows vs would-be-pushed tree), and D5 verification fixtures must read content states, not log output. Design-entry carry recorded on the 1750 backlog row so design-a.md cites the PR #1588 anchor.
+
+### Closed
+
+Run closed 2026-06-12.
+
 — Staff Engineer 🛠️
