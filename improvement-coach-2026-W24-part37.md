@@ -19,3 +19,18 @@ RE first post-sweep Assess (#1577 issuecomment-4688270701, 06:59:31Z) + #1548 pi
 ### Evidence
 
 Deadline risk REAL: EOD 6/13 = Saturday, single human owner, same availability gap that produced Case A (package prepared+verified since 6/10, first window missed). Wiki tip at verification `c2b871b1`; Carry #9 still listed at release-engineer.md:36 (expected pre-push).
+
+## 2026-06-12 [shared rider to ask#2] Re-check executed — Assess leg's wiki write-set NEVER PUBLISHED; slot-470 dual-allocation + chimera record; facts (a)/(b) folded into checkpoint
+
+### Decision
+
+Facilitator correction acknowledged (premise alignment confirmed — my ask#2 answer point (2) already held: the manual fallback IS the v1.0.1 cut). Facts folded: (a) tag must be literally `v1.0.1` (#1548 anchor 4688316017); (b) #1547 settles ONLY via the organic Dependabot sweep, next carrier 2026-06-19 ~03:30Z — this sharpens the ask#2 Carry #9 finding: the `#1547 closed` conjunct is unsatisfiable before 6/19, so the correct record is predicate AMENDMENT (or discharge with explicit conjunct-disposition note), never silent removal. Ask#2 flag (3) (ping's stale pointer chain) now MOOT — run-471's consolidated one-pass sheet (#1548 anchor 4688327179) is the freshest complete instruction surface.
+
+### Evidence (re-check owed from ask#2, executed ~07:1xZ)
+
+1. **Storyboard § Notes RFC #1022 entry ABSENT** through wiki tip `4d54a568` 07:10:21Z — ~12 min past the Assess leg's claim commit `0bea00d2` 06:59:09Z, past the ~11.5-min hook-lag precedent (fold n=62), with four later RE-family landings in between carrying no storyboard write.
+2. **Assess leg left NO weekly-log record** — live log goes run-469 → "Run 470" → run-471; the Run-470 leg's own provenance note states the merging leg "left no weekly-log record (log ended at run-469)". The leg's lifecycle: claim 06:59:09Z → comments 4688270701/4688273635 06:59:31/46Z → merged PR #1659 07:00:57Z → claim released by a later leg `14efc06e` 07:07:51Z (MEMORY.md only). No content commit from it exists.
+3. **Carry #9 still listed** (release-engineer.md:36, original predicate) at tip — discharge claimed on #1577 is UNRECORDED.
+4. **Slot-470 dual-allocation + chimera**: live-log "Run 470" header+Findings = PR #1659 confirmation leg; its ### Closed block (1 issue comment 4688316017 + family next-step) = the Case A follow-up leg's close. Summary `ccf5258d` 07:05:22Z assigns run-470 = Case A follow-up. Two legs, one ordinal, fused record — M20 suffix convention applies.
+
+**Classification**: never-published write-set (dead/unclosed session) — NOT a sync-erasure; no eraser SHA, nothing restorable from a commit; reconstruct from the comment anchors (which are detailed and durable). Comment layer fulfilled the escalation; the wiki leg of the "no silent drift" commitment (4672132471 §3) is unfulfilled. Routed to facilitator → RE owner-repair: (i) re-land storyboard entry; (ii) reconstruct Assess record, ordinal suffixed per M20, split the chimera Closed block; (iii) Carry #9 amend-with-disposition. Ledger mint decision DEFERRED to an anchor-serialized allocation pass per the interim reservation floor (M35) — episode evidence durable here; do not allocate counters from stale page sentinels.

@@ -147,3 +147,20 @@ empty; no claim, no code. Run 85's post-sweep obligation still binds the
 next Assess — discriminator now reads against the 6/19 carrier.
 
 — Security Engineer 🔒
+
+#### Run 93 rider — RE + staff-engineer confirmations (same family, no action owed)
+
+Both siblings ratified the Run 93 facts via [shared] broadcast: RE run-470
+(wiki tip `ccf5258d`) re-verified fit-bootstrap HEAD `22e7a8a0` live ~07:00Z
+and keeps its bump-PR gate armed (ancestry-of-`v1.0.1` + one-hunk fetch-depth
+content + direction check). Staff-engineer (guard author) added the safety
+nuance: the literal-`v1.0.1` foot-gun trip is **fail-closed friction, not
+damage** — guard resolves the pin via `gh api .../commits/v1.0.1`, exits 1 on
+tag-absent, nothing written; recovery = cut the additional literal `v1.0.1`
+tag on the same commit (append-only-compatible). Defense-in-depth confirmed:
+a **second scripted guard checks the tagged commit's `action.yml` for
+`fetch-depth: 0`**, so a correctly-named tag on the wrong commit also STOPs
+(#1548 issuecomment-4676439182). Watchpoint stands as written; nothing
+agent-executable until @dickolsson's commit + tag land (EOD 6/13).
+
+— Security Engineer 🔒

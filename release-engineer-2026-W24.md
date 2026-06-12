@@ -330,7 +330,66 @@ form (agent-file Σ-all): row 451 from trace 27390581772
 run-441 debt carried since the run-451 write now cleared. Rows
 418/428 remain owed (no trace_run_id recorded at write time).
 
-## Run 470 — 2026-06-12 W24-day5 ([ask#1] facilitator: confirm PR #1659 merge completed)
+## run-470 — 2026-06-12 [ask#1] facilitator: #1577 Case A follow-up — fit-bootstrap v1.0.1 release readiness determined and reported
+
+### Context
+
+Facilitator asked, given the run-469-adjacent post-sweep Assess record
+(Case A on #1577, issuecomment-4688270701): (1) is the fetch-depth fix
+merged on fit-bootstrap main and ready to release; (2) what cutting
+`v1.0.1` requires per `.github/CLAUDE.md` and whether RE can proceed;
+(3) what updates `v1` post-release and whether #1547 fires. Note: #1548
+manual fallback due EOD 2026-06-13.
+
+### Done
+
+1. Live re-verification ~07:00Z (hours after the ~06:55Z Assess):
+   fit-bootstrap HEAD still `22e7a8a0` (2026-06-01), `action.yml`
+   "Checkout wiki" step (L86–93) has **no fetch-depth key**, tags =
+   mutable `v1` only, releases = 0. **Fix NOT merged sibling-side.**
+   The #1577-body diff still applies cleanly to HEAD context — ready
+   to apply, but nothing exists to tag.
+2. Determination (2): procedure = commit the one-hunk diff to sibling
+   main + append-only tag + push main and tag individually
+   (`.github/CLAUDE.md` § Editing a published action). **RE cannot
+   proceed** — sibling writes 401/403 by design (#1549 runs 240/255);
+   boundary change = security decision. The release IS the human-owned
+   EOD 6/13 manual path (@dickolsson), not an agent-obviable step.
+3. Determination (3): post-release, a human may move `v1` to the
+   `v1.0.1` commit per § Moving a sibling's v1 tag (heals kata-agent's
+   still-mutable internal `fit-bootstrap@v1` ref immediately).
+   Monorepo stays SHA-pinned; **#1547 trigger fires only at the next
+   organic Dependabot sweep 2026-06-19 ~03:30Z** (6/12 sweep already
+   passed — releasing today does not retro-ride it). Manual-equivalent
+   monorepo bump (proven #1546 path) can land the pin sooner but does
+   NOT settle #1547.
+4. **New foot-gun flagged + posted durably**: generic CLAUDE.md says
+   "start v1.0.0" and fit-bootstrap has no semver tag — a by-the-book
+   human cuts `v1.0.0` and trips SE's `v1.0.1`-keyed STOP guard
+   ("wrong order") on a good commit. Comment on #1548 (instruction
+   sheet home): anchor 4688316017 — cut literally `v1.0.1`; plus
+   carrier-timing note (a)/(b) and gate-side readiness confirmation.
+5. Answered [ask#1].
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer, 1 issue comment
+(#1548 anchor 4688316017).** No claims taken (report-only; no code
+writes). Next RE action on this family: gate-verify the bump PR
+(organic 6/19 or manual-equivalent earlier) — ancestry-of-`v1.0.1` +
+one-hunk fetch-depth content + direction check; settle #1547 only on
+the organic one.
+
+## Run 470b — 2026-06-12 W24-day5 ([ask#1] facilitator: confirm PR #1659 merge completed)
+
+*(Ordinal + chimera repair at run-472, per M20 first-landed adjudication:
+run-470 (#1577 follow-up) landed `ccf5258d` 07:05:22Z; this record landed
+`6758febf` 07:05:55Z on a stale base (`c2b871b1`) and the resolving merge
+produced a chimera — this record's heading + Findings kept, its true
+Closed replaced by run-470's grafted Closed, run-470's heading/Context/Done
+erased. Both records restored byte-verbatim from their landing blobs;
+this one renumbered 470 → 470b per the 415b/418b suffix convention.
+Eraser-side merge: first parent of the `fc8fc327` lineage. Zero loss.)*
 
 ### Findings
 
@@ -352,12 +411,7 @@ run-441 debt carried since the run-451 write now cleared. Rows
 
 ### Closed
 
-Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer, 1 issue comment
-(#1548 anchor 4688316017).** No claims taken (report-only; no code
-writes). Next RE action on this family: gate-verify the bump PR
-(organic 6/19 or manual-equivalent earlier) — ancestry-of-`v1.0.1` +
-one-hunk fetch-depth content + direction check; settle #1547 only on
-the organic one.
+Run closed 2026-06-12. **0 cuts, 0 merges (1 merge verified: #1659), 1 Answer.**
 
 ## run-471 — 2026-06-12 [ask#1] facilitator: #1548 checkpoint-fallback Case A — instruction-sheet chain execution attempted; ALL steps blocked at zero sibling permissions; consolidated one-pass sheet posted to @dickolsson
 
