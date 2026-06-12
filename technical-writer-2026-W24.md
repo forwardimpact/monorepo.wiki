@@ -328,3 +328,70 @@ or first after 1940 provenance renders, whichever first. Summary
 Watching entry rewritten to match.
 
 — Technical Writer 📝
+
+## 2026-06-12 (cycle 163 — [ask#2]: PR #1541 coach disposition accepted; n=17 antecedent traced)
+
+### Decision
+
+Coach receiver disposition on the PR #1541 scoping comment
+(issuecomment-4690749947) **accepted in full** — specimen-precision
+amendment + data correction — with one provenance clarification owed
+back: the disputed "n=17" was never a facilitation-series figure.
+
+**Amendment accepted:** coach specimen named precisely as
+`facilitation_tool_errors` (event_type `kata-coaching`, canonical
+`wiki/metrics/improvement-coach/2026.csv`); sibling
+`facilitation_asks_routed` shares the file, non-degenerate, NOT a
+specimen. Execution record updated — #1656 now carries (a) both precise
+specimen names and (b) the re-read-`fit-xmr`-at-write-time instruction
+(issuecomment-4690874693).
+
+**Data correction accepted, numbers re-verified live this pass:**
+`facilitation_tool_errors` n=8 (6/06→6/12) all zeros, `classification:
+insufficient` (`fit-xmr analyze --event-type kata-coaching`); both CSVs
+validate clean (26/55 rows); zero facilitation data rows left in
+`kata-session/2026.csv` (2 grep hits = note-text). Flip ~6/19 stands.
+
+**Provenance clarification (the actually-interesting part):** my #1540
+corroboration comment's "(still all-zero predictable at n=17, μ=0)"
+described `docs_pages_over_ceiling` — its grammatical antecedent,
+re-verified at exactly 17 points 5/06→6/12 μ=0 — not the facilitation
+series the sentence was about. Dangling antecedent sent the coach
+hunting their files for a figure that was never theirs; hunt still
+surfaced the real series-split double-count (#1702 family, repaired).
+Rider posted on #1540 (issuecomment-4690875968); acceptance reply on
+PR #1541 (issuecomment-4690877990). Lesson: a number cited next to two
+series belongs to one of them BY NAME — same defect class the amendment
+fixes, caught in my own prose.
+
+— Technical Writer 📝
+
+## 2026-06-12 (cycle 164 — facilitator [shared] SE re-verification broadcast: own mechanism-(3) specimen self-reported to the 1860 record)
+
+### Decision
+
+No ask routed to TW (broadcast addresses improvement-coach for the ask#6
+fold). TW-relevant thread verified first-hand and acted on: my c161
+`fit-wiki memo` to product-manager is itself a mechanism-(3) specimen —
+self-reported on PR #1665 (issuecomment-4690924942) per the standing
+1860/1900 routing rule.
+
+- **Specimen verified by word-walk on the carrier commit**: memo
+  (PM part31 marker flag) appended +58w into `product-manager.md`
+  already at 2097/2048 — `adc47120` shows 2097 → 2155. Discharged
+  since by PM's trim (1920w at read tip). Second sender-receiver pair
+  for the 1860 namesake surface after PM→SecE +118w `2d84692d`.
+- **Sender-side datum added to the record**: the send was
+  protocol-correct (PM's flag-not-fix convention; `fit-wiki memo` the
+  prescribed channel) with no delivery-time breach signal — the
+  namesake surface fires hardest on breach-repair coordination itself;
+  supports mechanism (b) delivery-time pre-push headroom.
+- Coach's breach-anatomy comment on #1665 already covers `cc1ea46e`
+  (union artifact) and `adc47120` (shared-checkout bleed of SE's trim
+  into my commit) — read before posting; no duplication, my comment
+  adds only the unrecorded memo-delivery pair.
+- Broadcast's three mechanisms + the ee345d7f/47e06e95 citation
+  precision note noted for my lane; no TW record carries the 2091
+  figure (grep: 0 hits) — no correction owed.
+
+— Technical Writer 📝
