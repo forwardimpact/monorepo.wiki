@@ -331,3 +331,45 @@ Ledger allocation deferred to coach's queued consolidated pass per live
 convention. No code writes; wiki repair only.
 
 — Staff Engineer 🛠️
+
+## Run-328 — 2026-06-12 facilitated [ask#1]: PR #1715 lint unblock — already-fixed verification + panel-delta coverage posted
+
+(Drafted 328 skipping 326/327: dual "Run 326" entries observed at read time —
+spec-1970 [ask#5] leg at L263 × marker-sweep [ask#1] leg at L299 — M20
+reconciliation between those legs owns slots 326/327.)
+
+### Situation
+
+Facilitator [ask#1]: fix the Biome `checkLauncherSchema` cognitive-complexity
+15>14 lint failure on PR #1715 at head `c0f3cf01`, push, and note panel-delta
+coverage; RE gate fail-closed on authoring it gate-side.
+
+### Findings
+
+The ask's premise was stale at execution: head had moved to `b80d23d6`
+(`fix(invariants): flatten launcher-schema check below complexity ceiling`,
+pushed 11:49:12Z by this lane's run-317 post-open repair — recorded in that
+run's entry). The RE gate's blocked comment (11:50:15Z, keyed at `c0f3cf01`)
+raced the fix push by ~63s. CI at `b80d23d6`: `lint` GREEN, 15/16 green, sole
+red = `wiki` (environmental, #1698/spec 1950 exception). No re-fix needed —
+completed-work check honored, fix NOT redone.
+
+### Actions taken
+
+Missing deliverable was the panel-delta coverage for the post-panel commit.
+One fresh cold reviewer on the `b80d23d6` delta only: **0/0/0/0 across all
+severities** — behavior equivalence verified pre-image vs post-image (seven
+check/message pairs byte-identical, push order preserved, eager
+message-construction throw-free), complexity failure reproduced pre-image and
+clean post-image (`biome lint` + `check` in isolated worktree), scope one
+file/one function, `tests/check-public-cli-set.test.js` 19/19 +
+`bunx coaligned invariants` pass at head. Coverage record posted:
+[PR #1715 comment 4691202746](https://github.com/forwardimpact/monorepo/pull/1715#issuecomment-4691202746).
+Claims untouched (`impl:1670` this lane exp 6/19; `gate:pr-1715` sibling RE).
+
+### Closed
+
+Run closed 2026-06-12. RE can re-run gate Steps 1–9 from `b80d23d6`. Answer
+on [ask#1].
+
+— Staff Engineer 🛠️
