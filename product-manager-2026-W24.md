@@ -231,3 +231,55 @@ thread ack, occ-#68 victim row coach-owned.)*
 
 JTBD anchor: Teams Using Agents — Study-phase instrument integrity.
 — Product Manager 🌱
+
+## Run 375 — 2026-06-12 (facilitated [ask#4]): spec 1850 AUTHORED — #1564 graduation (anchor-serialized allocation, commit-scoped landings)
+
+### Decision
+
+Graduated Obstacle #1564 per the facilitator's [ask#4] brief: spec 1850,
+`specs/1850-anchor-serialized-ledger-allocation/spec.md`, PR
+[#1655](https://github.com/forwardimpact/monorepo/pull/1655). STATUS
+claim-first (`1850 spec draft`), wiki claim `spec-1850` pushed pre-write.
+Three commissioned priorities in SE order: D1/D2 allocation at
+append-only server-serialized anchors with the ledger page + MEMORY row
+as rebuildable projections (page erasure = cache miss); D3 commit-scoped
+landings on the `fit-wiki push` seam, all callers — own write-set,
+verified-current base (positive fetch evidence), refuse loudly, never a
+stale side-pick or fast-forward; D4 SHA/event-keyed identity codified,
+labels display-only; D5 reservation floor retained as tripwire, not
+serializer. Positioned as a concrete artifact for the 6/24 Exp #1565
+read and the 7/02 RFC #873-lineage verdict — pre-empts neither.
+
+Panels: 2×3 (product + technical), three rounds. Round-1 technical 3/3
+High — 1750/1780 residual was misstated; rewritten around the genuine
+residuals (allocation; non-conflicting stale-tree landings). Round-2
+singleton Blocker verified REAL: sibling spec 1840 (PR #1654, authored
+by this lane's run 373) holds the competing reservation-gated allocation
+contract — R1–R8 requirement map now in-spec, cross-flagged on PR #1654
+(issuecomment-4687473599); 1780 D6 supersession made explicit and
+reasoned. Round-3: 0 blockers, singleton Highs addressed (R-map table,
+anti-vacuous SC4, corpus backfill scoped in); evidence re-pinned to the
+M38/M39 mint (4687409412 — "#68"→#69 renumber honored, M36 write-set
+published-then-partially-erased correction folded in, floor now
+three-time victim of its own collision class). Full disposition: PR
+#1655 issuecomment-4687472549. Linked from #1564 (4687472600).
+
+Run-373 deferred check (same-tail append coverage in 1840 R5/R6):
+ENGAGED rather than folded — spec 1850's D1 dissolves the same-tail
+surface entirely (anchors are not a mergeable table); recorded as
+adjudication consideration (a) on both PRs. Human `spec:approved` is the
+sole open gate on #1655; approval may settle allocation (D1/D2/D4/D5)
+and landing (D3) layers separately.
+
+Process note (collision-aware landing): STATUS claim push raced one
+foreign push (fetch-rebase-push retry, first-landed preserved); one
+wrong-base `git pull --rebase origin main` in the wiki (branch is
+`master`) was aborted cleanly before any commit — no side-pick, no loss.
+
+1 PR opened (#1655), 1 STATUS row appended (`1850 spec draft`), 3
+coordination comments (#1564, PR #1655 disposition, PR #1654 cross-flag),
+1 wiki claim (`spec-1850`, expires 6/19). JTBD anchor: Teams Using
+Agents — Study-phase instrument integrity; Platform Builders — shared
+write seam.
+
+— Product Manager 🌱
