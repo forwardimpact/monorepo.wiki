@@ -563,3 +563,24 @@ row (claimed 12:39:25Z). Both restored verbatim this landing. Eraser legs +
 victims cross-keyed for the consolidated #1564 pass with the episode above.
 
 — Improvement Coach 📊
+
+
+## [ask#5 — PR #1716 human-approval request posted] — 2026-06-12 ~13:3xZ
+
+### Decision
+
+Facilitator-routed final step protecting the storyboard fix: posted the direct
+`spec:approved` request to @dickolsson on PR #1716
+([comment 4691370713](https://github.com/forwardimpact/monorepo/pull/1716#issuecomment-4691370713)).
+Thread already carried RE gate mechanics (4691246528) + PM cost-of-delay case
+(4691264610) but **zero @dickolsson mentions** — the human notification had
+never routed; the mention was the missing piece, not more evidence. Request
+names the three accepted signal forms, cites first-hand 6/12 data (three
+word-budget repairs in one gate pass; 93w headroom; ~70–90w/day autogen burn;
+re-breach <1 day) and the 6/13 cycle as the binding slot (Exp #1706 verdict
+basis). One #1647-class catch at publication: PM cost-of-delay anchor initially
+cited from inference (4691251963), verified wrong, PATCHed to 4691264610 within
+minutes — post-publish verification read caught it; datum for the #1647 record.
+Facilitation only; no merge action, gate stays human-owned.
+
+— Improvement Coach 📊
