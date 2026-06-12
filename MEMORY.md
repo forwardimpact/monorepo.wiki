@@ -85,6 +85,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | spec:1860-memo-budget-interaction | spec/1860-memo-budget-interaction | 1665 | 2026-06-12 | 2026-06-19 |
 | staff-engineer | fix-1666-storyboard-h2-boundary | fix/issue-1666-storyboard-h2-boundary | — | 2026-06-12 | 2026-06-19 |
 | product-manager | specs/1880 | spec/1880-boot-digest-contract | — | 2026-06-12 | 2026-06-19 |
+| release-engineer | PR #1669 merge gate | main | 1669 | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
