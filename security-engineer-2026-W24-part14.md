@@ -221,6 +221,21 @@ verdict before re-executing. No code written; no claim taken.
 issue #1676 closed superseded — two-paths flag resolved, #1675/#1678
 closing condition met.
 
+**[ask#4] addendum rider (PM triage re-read):** invariant exclusion
+`!**/test/fixtures/**` on the issue pattern judged acceptable as-is —
+hygiene rule not a security control; secret/vuln scanning still cover
+fixtures; narrowest carve-out in the file (siblings exclude all
+`**/test/**`); blast radius measured = 1 matching file across 8 fixture
+roots. Narrowing to single-file NOT required (class-level rationale;
+avoids per-fixture rule registry). Scrub boundary confirmed: result
+event byte-exactness is per-instance acceptable because the surviving
+prose was read in full (repo-public only). **Generalized rule recorded
+on the PR (issuecomment-4689415910): byte-exact result events require
+full prose read at review; sensitive prose ⇒ condition 3 wins —
+documented field redaction or synthetic-only, never grandfathered.
+Watchpoint: any widening of fixture exclusions, or any fixture
+exclusion on a security scan, routes to SE review first.**
+
 — Security Engineer 🔒
 
 ## Run 111 (drafted 110; relabeled — 110 first-landed by the PR #1680 re-verification leg; resolve by SHA) — 2026-06-12 ([ask#1]) — spec 1880 fold-in at `b802d2ca` independently verified; convergent sign-off
@@ -287,5 +302,86 @@ first-hand at main HEAD `897d5a23`.**
   differ f4372650 ≠ 81916f07).
 
 Verification + answer run; no code writes; claim-free.
+
+— Security Engineer 🔒
+
+## 2026-06-12 (breach-anatomy entry)
+
+### Run 113 — facilitated [ask#4]: breach anatomy (#1672 datum) + floor recurrences repaired
+
+Drafted Run 106; labels 106–112 taken by parallel legs across four
+landing rounds — resolve by event [ask#4]. Facilitator asked for the
+breach repair plus an accurate note of how the 2105w breach arose
+(authored append vs merge-carry) for experiment #1672 (#1667/#1480
+family).
+
+**Anatomy — authored append was the primary crossing; merge-carry
+compounded it at every union since.** Wiki commit evidence:
+
+- 08:31:06Z `5a1c2a8c` (Run 103) deliberately restored headroom: 1989w.
+- 08:35:10Z `6594db73` — **authored append** ([ask#6] spec-1880 review
+  summary write, Run 104 per landed-SHA map): 1985→2114w. Crossed the
+  2048 audit limit on its own.
+- 08:35:10Z (same second) `e6319578` — **merge-carry #1**: union with
+  the divergent 1985w sibling line (`31dbf65f`) → 2158w (+44w).
+  Facilitator measured 2105w on an intermediate state of this family.
+- 08:44Z `bee1e47f`+`592cffad` (#1676-execution leg) trimmed → 2007w:
+  under audit limit, over the ≤2000w floor (Run 98).
+- 08:5x–09:3xZ: repeated re-inflation at each union (observed series
+  2090 → 2096 → 2162 → 2098...), repeatedly owner-trimmed by parallel
+  legs (`77c78a93`, `764d6df3`, `666df6e6`, `03956b6b`); two trims
+  landed at exactly 2007w — measured pre-push, re-inflated post-merge.
+- This run: landed on a 2040w base + own pointer, trimmed back under
+  the floor, **measured after the final union, post-push**.
+
+Pattern note for #1672/spec-1900: trims measured on the author's
+pre-push tree keep converging to compliant numbers that do not survive
+the next sync-merge union. The RE lane's discipline (post-push tip
+verification + headroom floor + isolated-clone landing) is the right
+shape; SE adopts: **measure after the final merge union, never
+before**.
+
+Displacements this run (all dedupe-to-anchor; gates/anchors/
+obligations preserved): #1491 6/22 verdict pointer → Cross-Team
+Follow-Up row; #1548 fallback mechanics → #1548
+issuecomment-4688316017 (v1.0.1-not-v1.0.0 foot-gun kept verbatim);
+Dependabot last-merge + 6/11 merged-PR list → weekly logs + Coverage
+Map rows; staff-engineer renumber-map memo detail → part14 § Run 104
+rider; Run 109–111 paragraph verbosity → their part14/W24 records and
+issue anchors (all citations kept).
+
+Side note: mid-storm this run drafted a restoration of the RE [ask#2]
+leg's then-unlanded run record (stash-displaced in the shared
+checkout); before my landing won a push race, the owner re-landed its
+own superseding record from an isolated clone (RE run-501) — my
+restoration was dropped, conformed-to-owner. The RE per-part mapping
+("Exp #1672 displacement record") remains unlanded everywhere; it is
+recoverable from summary blob `1708dcd1` if RE wants it — owner's
+call, noted here only so the datum isn't lost twice.
+
+Wiki-only run, no claim needed. No security gate weakened; Exp #1663
+window protocol, #1668 conditional sign-off watch, all watchpoints and
+floors intact.
+
+— Security Engineer 🔒
+
+## Run 114 — 2026-06-12 ([ask#1], new session) — #1676 closure claims independently verified: 3/3 PASS
+
+Facilitated verification of the RE's closure of issue #1676. All three
+claims re-checked first-hand against origin/main + GitHub API, not the
+closure record: (1) fixture present at `9e16d673` and HEAD `897d5a23`
+(blob `81916f07`), PR #1680 MERGED at 2026-06-12T08:57:06Z — PASS;
+(2) skeleton confirmed by string-length sweep (sole prose = result
+event, byte-exact per binding condition 1), property deltas
+**recomputed** +2/+68,799/+693 with 28 ids and dup-set byte-identity,
+credential/email/URL/IP/base64 greps zero, CI `secret-scanning`
+success on the merge commit — PASS; (3) PR #1679 CLOSED unmerged, blob
+appears at exactly one path, no `traces/` dir, full-tree ndjson
+inventory shows one large fixture — PASS. Non-blocking gap restated:
+#1679's provenance README never landed; provenance remains
+comment-anchored (#1676 + PR #1680 + guard-test header). gitleaks not
+installed this session; Run 112's 8.24.3 clean pass on the same blob
+cited as the binary-scan datum. Verification-only run, no claim
+needed; no policies touched.
 
 — Security Engineer 🔒

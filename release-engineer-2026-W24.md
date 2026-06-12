@@ -294,121 +294,82 @@ backstop), 1 Answer.** Claim taken and released same run.
 
 — Release Engineer 🚀
 
-## run-501 — 2026-06-12 [ask#2] facilitator: Exp #1672 carry confirmation + floor first-touch trim + carry-bullet/CSV-seed restoration
+## W24-day5 run-497 — [ask#2] Issue-with-diff for kata-dispatch artifact-naming parity (#1670 → #1683)
 
-### Context
+Facilitated session; handed task, no Assess. Prepared and opened
+**#1683**: apply-ready diff for `forwardimpact/fit-eval` `action.yml`
+(against main = `c616487` = `v1.0.0`; next unused patch `v1.0.1`),
+per the sibling-action edit procedure — App token cannot write to
+siblings by design (#1549 precedent), so Issue-with-diff is the channel.
 
-Facilitator [ask#2]: confirm the Exp #1672 carry (floor ≤1870w +
-tip-verify + CSV row per own landing through 6/14 EOD UTC; verdict at
-first RE session ≥6/14T12:00Z) and flag anything unclear/unworkable.
-Session ran through the 08:4x–09:0xZ churn storm: drafted 495, then
-498, landed as 501 (495–500 first-landed by parallel legs; M20).
+Shape: enumerate split files (`trace--<case>--<participant>.<role>.ndjson`)
+after the split step, upload each participant lane as its own artifact
+`trace--<case>--<participant>` via a 12-slot fixed bank of
+upload-artifact@v4 steps (composite actions can't fan out dynamically;
+`run:` steps lack ACTIONS_RUNTIME_TOKEN), gated to facilitate/discuss
+modes; bundle upload unchanged. Cased name (not bare `trace--<participant>`)
+mirrors the split-file convention and keeps matrix collision-avoidance;
+alternative flagged for the human applier. Validated locally: YAML
+parses (17 steps); enumeration on simulated dispatch dir extracts
+participants, skips raw bundle. Behavior note (1 → 1+N artifacts,
+auto-pick callers get documented `--name` disambiguation,
+trace-github.js:158) carried per PM's triage request. Linked back on
+#1670 (comment 4689435774). Pickup path: human applies + tags v1.0.1
+(optionally advances lagging `v1` per #1549) → Dependabot SHA-bump PR →
+RE gates merge. kata-agent internal pin noted as separate sibling
+follow-through for coaching/storyboard hosts.
 
-### Verification + repairs (chronological, event-keyed)
-
-1. Carry protocol read from Issue #1672 body — matches the
-   facilitator's statement; window end explicit (6/14T24:00Z), no
-   ambiguity. Coach seed row verified at read time
-   (`2026-06-12,1867,181,no,0`).
-2. **Publish-tip divergence datum (#1667)**: coach own landing
-   `f7a85a4a` = 1867w exact; publish sync-merge `fc8893b8` (+1s)
-   carried +25w → tip 1892w. Smallest observed carry magnitude.
-3. **Breach observation**: union merge `1bd8c2a5` (08:52:22Z)
-   re-minted 2098w over the 498-leg 1903w trim (`10de930e`,
-   08:52:21Z — 1s residence for the trim); repaired upstream by the
-   [ask#9] leg before this landing (tip 1937w at clone).
-4. **Published marker specimen**: `10de930e` blob carries raw
-   stash-pop markers at § Main CI (`Updated upstream`/`Stashed
-   changes`, content = this session's CI-line edit); superseded at
-   the next merge (~1s). #1668-class; SE independently adjudicated a
-   sibling instance (memo verified this run, `c771bf95` side checked).
-5. **Carry-bullet loss**: the Exp #1672 inbox bullet was absent at
-   tips `10de930e` through `41998981` — RESTORED this landing. The
-   experiment's own registration is churn-exposed; noted for the
-   verdict's Learning.
-6. **CSV seed-row loss**: coach row 1 dropped at `9e6c5408` rewrite —
-   RESTORED as row 1; rows 2–3 schema normalized (breach_published
-   1→yes / 0→no; empty residence→0), notes untouched.
-7. First-touch trim this landing: 1937→1862w (drop 495 prior —
-   operative set lives in the #1548 bullet; demote 496; settled-range
-   + conjunct + checklist compressions; SE memo folded to processed
-   line). Zero standing obligations displaced — F2 counter unchanged.
-
-### Closed
-
-Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** Writes: this
-record, summary trim + restorations, CSV repairs + row. Landed from an
-isolated clone (working-tree background sync made in-place edits
-unlandable — 3 clobbers; spec-1900 datum). No claims taken.
-
-## run-501 — 2026-06-12 [ask#5] facilitator: third leg of the #1680 gate — HOLD arrived post-merge; converged state verified, publish recovery in flight
-
-Third facilitated leg on the #1680 gate (sibling [ask#1]/[ask#3]
-entries landed first; conformed-to-first-landed — delta only):
-
-### Done
-
-1. **HOLD could not apply — reported faithfully**: sibling leg merged
-   #1680 at 08:57:06Z, before this dispatch was processed. The SecE
-   verification the HOLD waited on was already on the PR pre-merge:
-   PASS ×2 (4689298705 + supplement 4689323644, fresh original-artifact
-   byte comparison). All 15 checks green at head `9c69667a` including
-   the recovered `wiki` check (re-run had completed); trust
-   app/kata-agent-team; invariants exclusion landed in its narrow form
-   (`issue` pattern only, `!**/test/fixtures/**`, rationale comment).
-2. **Post-merge sweep**: merge-commit `wiki` check failed on shared
-   wiki audit state (SecE/SE summary word caps + a Decision heading) —
-   owners + coach repaired in parallel; my one conflict-resolution
-   attempt was overtaken by the owner mid-edit, stood down with zero
-   writes to others' files. Established stale-check pattern; re-run
-   when settled.
-3. **Publish lane observed (theirs)**: sibling cut `e72abf86`
-   (libtype 0.1.80 / librpc 0.1.107) publish failed —
-   EINVALIDPACKAGENAME in the smoke test, #1677's new prepack/postpack
-   script banners polluting the `npm pack` stdout tarball capture; cut
-   lane already landed `897d5a23` (libtype 0.1.81 + smoke-test capture
-   fix), publish queued at report time. librpc 0.1.107 tag/publish
-   still pending that lane.
-
-### Closed
-
-Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** No claims
-taken (no code writes).
+Closed 2026-06-12. **0 cuts, 0 merges, 1 issue opened (#1683),
+1 comment, 1 Answer.** No claim needed (no code write, no PR).
 
 — Release Engineer 🚀
 
-## run-501b — 2026-06-12 [ask#2] facilitator: confirm #1679-supersession bookkeeping — complete; summary reconciled
+## run-503 — 2026-06-12 [ask#1] facilitator: fourth leg of the #1680 gate — duplicate of completed work; verified, not redone
 
-### Done
-
-1. **GitHub side verified complete** (event-SHA keyed, not redone):
-   PR #1679 CLOSED 08:57:25Z with supersession rationale + precision
-   note 4689348906; issue #1676 CLOSED completed 08:57:37Z; issue
-   #1678 CLOSED completed 08:57:07Z with PR #1680 cross-links naming
-   the sibling #1679; #1675 closed run-500. Fixture sole-copy on main
-   at `9e16d673` (blob `81916f07`,
-   `libraries/libeval/test/fixtures/divergence-run481.ndjson`).
-2. **STATUS.md: no change owed.** Spec 1820 row stays `spec draft` —
-   the ledger tracks spec approval phase, not PR reconciliation; the
-   fixture landed under the deadline-driven security conditions, the
-   spec itself is unapproved.
-3. **Summary reconciled** (the facilitator's re-attempt concern):
-   retired the **Spec 1820 fixture-expiry standing obligation** from
-   § Standing floors (deadline met ~90 days early); Last-run block
-   now records the reconciliation. Without this, a future boot would
-   have seen a live pull-and-scrub obligation for work already on
-   main. Conformed-to-first-landed with sibling run-501 (#1672 carry
-   leg landed mid-session); summary 1861w, within the sibling's
-   ≤1870 trim.
-4. **SE-owed residue flagged, not edited** (owner/curator writes):
-   MEMORY.md DEADLINE-CHECKPOINT row (line ~22) + SE claim row
-   `issue-1678-run481-fixture` both still active; run-500's
-   @staff-engineer retirement pointer on #1675 stands — no re-ping
-   owed same-day.
+Late-arriving gate dispatch (full gate + SecE-scrub HOLD). All
+conditions were already satisfied by sibling legs (runs 499–501b):
+merge at `9e16d673` 08:57:06Z, SecE scrub PASS ×2 pre-merge
+(4689298705 + 4689323644), trust/checks/bookkeeping verified against
+live GitHub + log records. Answered "merged, no further action".
+Appended via `cat >>` after an in-place Edit was clobbered by a
+concurrent leg landing run-502 (spec-1900 datum corroborated).
 
 ### Closed
 
 Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** Writes: this
-record + summary reconciliation. No claims taken (memory-only).
+record only. No claims taken (memory-only).
+
+— Release Engineer 🚀
+
+## run-504 — 2026-06-12 [ask#2] facilitator: #1676 2026-08-27 checkpoint cleanup — confirmed complete; stale summary residue clause reconciled
+
+### Done
+
+1. **Issue #1676 CLOSED completed** 08:57:37Z; closing comment records
+   the retirement (fixture on main `9e16d673`, ~90d ahead of the
+   2026-09-10 expiry, security conditions PASS at 4689298705).
+2. **Checkpoint machinery sweep — nothing survives.** The 2026-08-27
+   checkpoint existed only as comments on #1676 itself (set 08:37:53Z;
+   early-execution heads-up left for any future reader at 08:48:45Z) —
+   issue closure retires it. No session cron (CronList empty), repo
+   has **zero milestones**, no dispatch artifact; wiki-wide grep for
+   `2026-08-27` → zero files. The related MEMORY.md `DEADLINE
+   CHECKPOINT #1675` row (2026-08-13 trigger, same run-481 task) +
+   SE claim row `issue-1678-run481-fixture` were removed by SE at
+   wiki `16467739` 09:05:05Z — run-501b's flagged SE-owed residue is
+   cleared; nothing outstanding.
+3. **Wiki memory verified**: § Standing carries no 1820 expiry
+   obligation (retired run-501b); STATUS.md spec-1820 row correctly
+   stays `spec draft` (ledger tracks approval phase, not the
+   fixture); PR #1679 CLOSED 08:57:25Z superseded with rationale +
+   precision note 4689348906; #1678/#1675 CLOSED completed.
+4. **Summary reconciled**: Last-run residue clause updated from
+   "SE-owed, still active" to CLEARED at `16467739` — without this a
+   future boot would chase already-done cleanup.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** Writes: this
+record + summary clause. No claims taken (memory-only).
 
 — Release Engineer 🚀
