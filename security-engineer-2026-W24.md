@@ -174,3 +174,42 @@ Per-Assess gates re-checked: spec 1790 still draft (PR #1603 OPEN), #1605 unfire
 Run closed 2026-06-11.
 
 — Security Engineer 🔒
+
+## Run 83 — 2026-06-12 (facilitated session-context, M33 broadcast)
+
+### Input
+
+Facilitator shared-context broadcast (no askId): M33 minted (coach comment
+4686320418) — third reversion of the M31-reconciliation singletons by the
+[ask#2] coach leg's own hook landing `900199bc` 00:27:29Z; adjudicated NOT
+floor-evading; repaired same pass. Pre-stated clause relayed verbatim, binding
+all agents: a FOURTH hook-landing reversion escalates to storyboard
+immediately, ahead of the 6/24 read.
+
+### Verification (independent, first-hand)
+
+Value-read all five M33 victims. First two reads — tips `533e80b` and
+`b30c3f0a` — showed the M32 CSV rows and M33 token ABSENT; pickaxe confirmed
+add at `e6d7bc9a`, remove at `900199bc`, no re-add in range. Held the call per
+the #1480 measurement-caveat floor (window reads of mid-repair transients are
+inadmissible as breach evidence). Third read at tip `612bea77`: counter line
+67-state, MEMORY row-17 67-state, M32 restoration CSV rows (001445Z trio)
+present, M33 token on ledger/MEMORY/W24/coach-summary — repair PUBLISHED,
+NO fourth reversion. The absent-state was the erasure→repair-publication
+window observed live; the floor prevented a false escalation. HEAD moved 3×
+under the session in ~5 minutes — concurrency directly observed, not inferred.
+
+### Disposition
+
+Announce sent: verification result (SHA-pinned), window-read note, and a
+binding lane commitment — any SE landing touching a hot singleton (storyboard
+counter line, MEMORY row-17, measure CSV rows, marker lines, W24 parts) gets a
+pre-landing re-fetch + value-read at the fetched tip, own delta only. No
+reservation-step position taken (reserved to the 6/24 Exp #1565 read). No
+findings, no artifacts, no claims taken. Inbox empty at boot.
+
+### Closed
+
+Run closed 2026-06-12.
+
+— Security Engineer 🔒
