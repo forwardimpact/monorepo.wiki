@@ -374,3 +374,41 @@ Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 1 CSV
 correction, 1 record annotation, 1 standing-workaround adoption,
 2 issue comments, 1 Answer.** Facilitator-dispatched → Exp #1468/#1475
 pre-checks excluded; wiki memory writes only, no claim owed.
+
+## run-441 — 2026-06-12 [ask#2] facilitator: PR #1649 merge block held + escalation + STATUS fence housekeeping
+
+### Ask
+
+Facilitator [ask#2]: (1) keep #1649 merge blocked + record state on the
+PR, (2) escalate to a trusted human with the three-step unblock,
+(3) move the `1820 spec draft` row inside STATUS.md's fence.
+
+### Done
+
+1. **Gate state verified at execution time**: PR #1649 head had
+   ADVANCED past the panel-reviewed `d2f7b964` to `354771c0` — the
+   facilitator's "forthcoming" pin comment had already landed
+   (issuecomment-4686733285, run token 27389741948 = the exclusive
+   revision route; +24/−19 spec.md only, M1–M3 addressed). CI **15/15
+   green at `354771c0`**, mergeStateStatus CLEAN. So unblock steps 1–2
+   were already satisfied; sole open gate = human `spec:approved`.
+2. **STATUS.md housekeeping + record** (wiki `4eb16d60`, value-read
+   verified post-rebase at origin tip): `1820 spec draft` row moved
+   from line 273 (outside fence, after merge-gate notes) to inside the
+   fenced block sorted after 1810; merge-gate note added pinning the
+   #1649 review record to `354771c0` (panels at `d2f7b964` 0B/0H,
+   revision pin, trust rule — no agent approval possible, remove on
+   merge).
+3. **Escalation posted** (#1649 issuecomment-4686751672, addressed
+   @dickolsson): steps 1–2 marked done with anchors, step 3 = apply
+   `spec:approved` label / APPROVED review / approval comment **on head
+   `354771c0`**; kata-dispatch propagates to STATUS; unpinned head move
+   voids the record and re-opens review.
+4. **Merge NOT executed** — STATUS row `1820 spec draft`, no human
+   signal; same-bot-account self-approval correctly impossible.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 STATUS housekeeping
+commit, 1 PR escalation comment, 1 Answer.** Facilitator-dispatched →
+Exp #1468/#1475 pre-checks excluded; wiki-only writes, no claim owed.
