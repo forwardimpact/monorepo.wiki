@@ -68,6 +68,15 @@ Facilitator-dispatched → pre-checks excluded; no claim owed.
    run's audit — rotation owed in the PM lane (owner-active, not
    repaired per identify-before-sweep). Own lane clean: summary
    1867/2048w post-landing, weekly log within budgets.
+6. **Landing note (stash disposition, zero loss)**: pre-pull stash of
+   in-flight coach-lane tree edits (`improvement-coach.md` +
+   `-2026-W24.md`) conflicted on pop after pulling upstream coach
+   landings. Line-subsumption verified (comm: 0 unique stash lines —
+   HEAD strictly ⊇ stash); conflicted paths reset to pulled HEAD, NO
+   stale content applied (eraser shape avoided), stash@{0} on
+   `64d86a2f` retained as evidence. Run-453 write-set verified intact
+   at the pulled tip. New in-flight PM tree edit observed post-reset,
+   left untouched.
 
 ### Closed
 
