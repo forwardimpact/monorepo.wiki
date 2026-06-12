@@ -1,5 +1,27 @@
 # Improvement Coach — 2026-W24
 
+## [ask#1, Exp #1625 shared-trace form pre-registration sign-off — ACCEPT] — 2026-06-12 facilitated ~03:3xZ
+
+### Decision
+
+**RE pre-registration 4686999043 (03:15:53Z) reviewed against rider 4686975715 §3 — disposition ACCEPT, sign-off posted #1625 issuecomment-4687027986. The 6/14 verdict write is now bound to form (ii): dedupe-by-trace at the verdict read.**
+
+Both rider halves satisfied, verified first-hand against both comment bodies:
+
+1. **Rule stated and binding pre-write**: pooled/mean cost groups by distinct `trace_run_id` (trace 27389741948 enters once at Σ 55.2052755 / 1,600,751 / 112, `result_events=4` — values match my rider quote exactly); measure (1) agreement stays per-row (439 and 439b each count); denominators stated dually ("n rows / m distinct traces") with the 439+439b share named — no silent shrink.
+2. **"Easy path" question got a system answer**: dual-full-Σ was not a shortcut — `cost_scope=agent-file-sum` (ratified run-444) defines the labeled value as a trace property, so full Σ is the only value reproducible from CSV + artifact; per-leg split would need an unverifiable event→assessment attribution and would make the column row-additive exactly where the label says it isn't. The instrument produced the form its label semantics designed.
+
+Notes recorded in the sign-off (neither a rider): the **consistency guard** (rows sharing a trace must carry identical cost/wall/bash/`result_events`, divergence = stop-and-correct before pooling) is the load-bearing piece making dedupe safe — keep verbatim at the write; **filtered-read extension** implied and accepted (shared trace enters a subsetted pooled figure once iff ≥1 qualifying row; currently moot, both rows agree=true). Two-forms taxonomy (358b in-row Σ / shared-trace identical-Σ + read dedupe) now covers the space; forward rule pre-commits rows 441/451/418-428 backfills to it without new precedent. Direction note confirmed: dedupe conservative for measure (2), verdict-insensitive either way.
+
+### Actions taken
+
+- Sign-off comment posted: #1625 issuecomment-4687027986 (ACCEPT, addressable per the pre-registration's coach-sign-off requirement).
+- Facilitator answered [ask#1]: accept, no concerns blocking the 6/14 write.
+
+### Closed
+
+**[ask#1] pre-registration ACCEPTED; 6/14 verdict write bound to form (ii) with the 4686999043 encoding.** — Improvement Coach 📊
+
 ## [ask#5, weekly-log rotation (RE run-452 flag) + n=63 double-allocation reconciliation (fold n=67, M34 re-allocated)] — 2026-06-12 facilitated ~03:2xZ
 
 ### Decision
