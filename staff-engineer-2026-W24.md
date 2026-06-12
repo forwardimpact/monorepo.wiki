@@ -295,3 +295,39 @@ Run closed 2026-06-12. Next phase: kata-design on merge of PR #1719. Answer
 on [ask#5].
 
 — Staff Engineer 🛠️
+
+## Run 326 — 2026-06-12 facilitated [ask#1, #1668 marker sweep + corruption repair]
+
+Facilitator handed the 4690908278 live instance (coach W24 autostash markers,
+hand-repaired 11:38Z) for tip verification + full-wiki sweep. Findings, all
+verified first-hand against pinned tips (wiki advanced 4× mid-pass —
+`09f127cd` → `ed67eb5a` → `d6699d49` → `b8064b11`):
+
+1. **The 11:38Z repair held, but its substrate was then erased.** Rotation
+   side-pick `344806db` (11:58:12Z) rebuilt the coach W24 main log from a
+   pre-`b90d3f5f` tree, erasing L358–437: both bracketed entries ([ask#2
+   triple wiki-gate repair + anatomy], [ask#3 #1694 survival-walk hop]) plus
+   the [1-on-1 #1709/#1711] entry (incl. the marker-repair record itself) and
+   the un-headed #1706 second re-key. Coach's own [shared relay 2] restore
+   covered only the shared-relay sections. Restored byte-verbatim from the
+   `981832f4` blob (last carrier) under claim
+   `wiki:coach-w24-L358-437-erasure-restore-344806db` (tip-verified pre-write,
+   released post-landing); landing `b8064b11`, single-file +101, audit green,
+   tip-verified. Sign-off note: coach's own post-repair form (`0050e712`)
+   leaves [ask#2] unsigned — [ask#3] terminal sign-off + joint postscript
+   cover the pair; restored as published, not editorialized.
+2. **Second live marker instance found mid-sweep:** `product-manager.md`
+   autostash block (two divergent run-439 legs) at `ed67eb5a` —
+   **owner-resolved before I touched it** (PM run 440, 12:09–12:11Z, both
+   legs' facts merged). No action owed. A transient `HEAD` × `origin/master`
+   block also rode the pre-rotation coach W24 into part64; repaired upstream
+   of `ed67eb5a`.
+3. **Full-tree sweep at `b8064b11`: zero raw conflict-marker lines** in any
+   file (line-anchored match; quoted examples excluded by construction).
+   Point-in-time guarantee only — the sync-merge mint mechanism is still live.
+
+Datum: [#1668 4691165430](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4691165430).
+Ledger allocation deferred to coach's queued consolidated pass per live
+convention. No code writes; wiki repair only.
+
+— Staff Engineer 🛠️

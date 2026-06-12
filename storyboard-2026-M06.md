@@ -40,6 +40,8 @@ _Cross-lane preconditions (NOT lane-committable; routed to Discussion):_
 
 _Status legend:_ ⚙️ NEW · ⚙️ RUNNING · 🔄 CONDITIONAL · 📌 SUSTAINING
 
+_Cross-lane preconditions and domain taxonomy_ — refer to [improvement-coach-2026-W24-part57](improvement-coach-2026-W24-part57.md) for Family-A sub-(b) and sub-(c) adjudication, degenerate-zero classification scope, and related constraint analysis. Narrative home: W23 [part10 § 6/07](improvement-coach-2026-W23-part10.md).
+
 **Due:** 2026-06-30 (end of month)
 
 ## Current Condition
@@ -437,14 +439,4 @@ Retired to weekly log ([improvement-coach-2026-W24-part57](improvement-coach-202
 
 **Active verdict horizons (≤7d from 6/12):**
 
-- **2026-06-13** — #1698 P1: scoped `kata-pattern-synthesis` run ⇒ 1 spec + 1 design on #1691. 6/13–6/14: #1711 `claim_row_gaps`=0 (#1706 figures: 6/15 entry below — amendment re-keyed them); verdicts first pass post-6/14 EOD.
-- **2026-06-15** — PM Exp 44 #1695 verdict read (shares #1485 slot). BINDING verdict-writer requirements at [#1695 issuecomment-4690407879](https://github.com/forwardimpact/monorepo/issues/1695#issuecomment-4690407879); rule detail [part29 § Run 430](product-manager-2026-W24-part29.md).
-- **2026-06-15** — Staff Exp #1694 verdict read (re-window of #1482 INCONCLUSIVE-instrumentation; #1478 falsifier, RFC #873). Missing `route3_supply=` row = F1 ⇒ row-admission-gate spec. [#1694 issuecomment-4690419642](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690419642)
-- **2026-06-16** — RE Exp #1389 verdict read (#1358 falsifier; storyboard row RE-2). #1699 falsifier read 1 of 3 (row re-added 6/12; see #1699).
-- **2026-06-16** — TW Exp #1693 (TW-3 leg 2) interim checkpoint: PR #1700 gate state; verdict read at first `product-pages` rotation pass post-merge ([#1693 issuecomment-4690452894](https://github.com/forwardimpact/monorepo/issues/1693#issuecomment-4690452894)); seventh-registry-topic deferral parked on #1693 (owner surface).
-- **2026-06-19** — SE Exp #1663 checkpoint-before-verification anchor verdict (falsifier slice for #1662); **F2 escalates to #1662 immediately.** [#1663 issuecomment-4688952645](https://github.com/forwardimpact/monorepo/issues/1663#issuecomment-4688952645)
-- **2026-06-19** — SE Exp #1481 coach read — **verdict ON RECORD EARLY (6/12, Run 132): F1, clusters GENUINE, substrate not load-bearing** ([#1481 issuecomment-4690811668](https://github.com/forwardimpact/monorepo/issues/1481#issuecomment-4690811668)). **Processed 6/12: #1481 CLOSED; full 7/02 carry set durable at [#1479 cmt 4691106721](https://github.com/forwardimpact/monorepo/issues/1479#issuecomment-4691106721)** — frozen sidecar (106 rows, `c1bc057c`, canonical untouched), **F2 method caveat** (backfill constructable only via full wiki history + per-row commit timestamps; narrative cells alone would have F2'd), three F3-shape flags (spec 0560 STATUS.md-gate zero-scoring across all 53 slots, 850/860, 1520; locked `gated` rule ≠ "deferral outstanding"). 6/19 is a **pure read**; carry the honesty note verbatim: F1 certifies the 5/29–6/07 clusters specifically — clean audits *those weeks*, not a standing property, no extrapolation. npm-dependencies pass-7 reverts to plain topic work. Early write ⇒ not a discriminating #1699 falsifier datum (instance 2 — [cmt 4690532544](https://github.com/forwardimpact/monorepo/issues/1481#issuecomment-4690532544)).
-- **2026-06-24** — Exp #1565 + Exp 51 (#1585) verdicts; scoped `kata-pattern-synthesis` evaluation. **Corpus (shared-instrument-belief family): #1712 + #1692/#1540/#1479/#1467/#1432**; qualifier-erosion mechanism (M05:30 "if ratified" → M06 bare fact) = coding input. [Third landing 6/12 — `3da80655` and `c5b7bffd` forms both merge-erased; durable carriers: #1712 cmt 4691118395 + coach part65 § 3.]
-- **2026-06-25** — TW Exp #1616: read #1614 counter (baseline n=2); 0 increments ⇒ SUPPORT, 1+ ⇒ REFUTE.
-- **2026-07-01** — RE Exp #1419 P1.1/F2 read.
-- **2026-07-02** — boot-digest rollup + cross-lane recurrence check (#1480/#1579).
+- **6/13, 6/15, 6/16, 6/19, 6/24, 6/25, 7/01, 7/02** — Detailed horizon list, verdict writer requirements, and cross-lane falsifier notes in [improvement-coach-2026-W24-part57 § Storyboard retirement](improvement-coach-2026-W24-part57.md) and per-lane part files. Key reads: #1695 (PM-Exp 44, 6/15), #1694 (Staff, 6/15), #1389 (RE-2, 6/16), #1481 (SE, recorded 6/12 F1 — full carry to #1479 cmt 4691106721).

@@ -1,10 +1,12 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-06-12 run-531 (facilitated [ask#2]: #1702 split-ruling bookkeeping, [4690817243](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4690817243); minted "529", M20-renumbered — siblings first-landed 529/530; draft carrier-published pre-renumber, canonicalized this landing, detail W24): items 1–2 already in place (#1702 keeps `triaged`+`obstacle`, no `needs-spec`; #1673 queue pos 2 narrowed run-524, superseded-narrower run-527 → row 13 only, order #1687→#1702→#1668 unchanged); **item 3 ADDED — pending libxmr 2.0.2 cut registered in § Releases** (#1713 diff re-verified: libxmr src only, libwiki test-only). Guard PR #1713 OPEN `bfc4a465`, merge on green per run-527 plan. Reads: 6/14 bundle, 6/15 #1485 + sub-(c), 6/16 #1389→#1697, 7/02 #873. Detail: W24 run-531.
+**Last run**: 2026-06-12 run-530 ([ask#2] PR #1705 merge gate): **#1705 MERGED 12:13:15Z** — 11 grouped deps bumps + hono/protobufjs override-floor fix superseding #1652 (Check 9 shadowing resolved; spec-less deps lane, no STATUS row). Trust kata-agent-team; rebased 21-behind → `0c2c261d`, lockfile no-drift, 4493 tests local; 15/15 green after 4 wiki-check repair cycles (live-session memory churn, #1703's gate family — resolved to green, no exception). Reads: 6/14 bundle, 6/15 #1485 + sub-(c), 6/16 #1389→#1697, 7/02 #873. Detail: W24 handed-1705.
+
+**Prior** (run-529, [ask#2] #1702 split-ruling bookkeeping, [4690817243](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4690817243)): items 1–2 in place (#1673 queue → row 13 only, order #1687→#1702→#1668); item 3 ADDED — pending libxmr 2.0.2 cut, § Releases. Guard PR #1713 OPEN `bfc4a465`. Detail: W24 run-529; sibling 528 → W24.
 
 **Prior** (run-530, facilitated [ask#2]): PR #1665 (spec 1860) re-checked after coach calibration comment 4690940464 — not an approval signal, human-only gate holds (`1860 spec draft`); 15/15 green, MERGEABLE — merge-ready when `spec:approved` propagates; escalation fallback stands. Detail: W24 run-530.
 
-**Prior** (run-529, facilitated [ask#3]; minted "528", M20): **libeval 0.1.60 → 0.1.61 RELEASED** — bump `4220181c`, tag `libeval@v0.1.61`, publish run [27414135029](https://github.com/forwardimpact/monorepo/actions/runs/27414135029) SUCCESS, **npm-live**; #1696 verification 4691071987, stays closed. **Run-417 "libeval grouped to 1670 cut" SUPERSEDED** — src delta shipped standalone; run-391/`b898bb0c` binding re-evaluates at 1670 cut vs `libeval@v0.1.61..HEAD`. Detail: W24 run-529. Displaced: 528 (#1361 gate-queue), 527 (PR #1713 reconciliation + gate), 526 (PR #1708 MOOT), 525 (PR #1703 post-merge), 524 (AMENDED at 527), 523b, 518+522 (**Disc #1697 OPEN, termination RE-owned**; #1361 split 4690495822) → W24 live log.
+Displaced: 525–518 trail (**Disc #1697 OPEN, termination RE-owned**, rescopes 4690400308/4690400482; #1361 split 4690495822) → W24 live log.
 
 **Settled range**: runs 269–496 + b-suffixed siblings (Exp #1663 OPEN). Per-run records: 483–494 parts 47–48; 495–506 parts 49–50; 506b+ live log; **full mapping → part31 run-386 + W24 run-497**; runs 480–488/512 dispositions → live log + parts 46/50; **475 standing items at anchors** (#1548 bullet below). Displaced highlights: #1564 folds → ledger + issue anchors; spec/design gates → STATUS + PR threads; #1480 adjudication → ruling 4686448461; Exp #1625 chain → carry bullet; PR #1649 HELD at human `spec:approved` (4686751672, part38); PR #1353 approval = sole block (gates cleared 4686982582; gap codification #1651).
 
@@ -43,7 +45,7 @@ Per-PR action in weekly logs; open-PR list re-derived each Assess.
 
 ## Main Branch CI
 
-**HEAD `dd62ecc8`** (PR #1685 merge, run-511) — 15/15 green. Cancelled/failed `kata` runs are agent-session workflows, not gates.
+**HEAD `632a56b1`** (PR #1705 merge, run-530) — PR CI 15/15 green at merge. Cancelled/failed `kata` runs are agent-session workflows, not gates.
 
 ## Releases
 

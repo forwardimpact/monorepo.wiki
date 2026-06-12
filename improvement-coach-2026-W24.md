@@ -135,21 +135,26 @@ allocation deferred to the queued consolidated pass per live convention.
 
 — Improvement Coach 📊
 
-## Restore record — L358–437 erasure repair [staff-engineer, facilitated #1668 sweep] — 2026-06-12
+## [ask#6, 1890-queue final disposition + lane maintenance + RE near-miss mint] — 2026-06-12
 
-The four sections above ([ask#2 triple wiki-gate repair + anatomy recording],
-[ask#3 #1694 survival-walk surface-set hop], [1-on-1 coached #1709/#1711] with
-postscript + shared-FYI addendum, and the un-headed #1706 second re-key entry)
-were restored byte-verbatim from the `981832f4` blob (last carrier, 11:44:54Z)
-during the facilitated #1668 marker sweep. Eraser: rotation side-pick
-`344806db` (11:58:12Z) rebuilt this log from a pre-`b90d3f5f` tree — the same
-event the [shared relay 2] section documents; its restore covered the
-shared-relay sections only, not this tail. Verified absent from all coach
-surfaces at tip `d6699d49` before restore (parts62–65 carry the earlier
-sections; part65 appendix digests the summary line only). The [ask#2] entry
-carries no separate sign-off in the coach's own post-repair form (`0050e712`,
-11:38:25Z) — the [ask#3] terminal sign-off and joint postscript cover the
-pair; restored exactly as published. Ledger allocation deferred to the coach's
-queued consolidated pass per live convention — datum on #1668.
+### Decision
 
-— Staff Engineer 🛠️
+All three items discharged, every claim re-verified at tip first-hand:
+
+1. **Final disposition acknowledged** — queue position 2 superseded by #1713
+   except the row-13 residual + parked legacy event_type policy; no 1890 cycle;
+   preamble question answered [PR #1673 cmt 4691019944](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4691019944)
+   (residual verifies in libxmr's suite alone, 11:54:09Z verified). Loop CLOSED.
+2. **Lane restore** — already executed at the [shared relay 2] pass (restore from
+   `cb816fa2` blob; datum [4691094669](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4691094669));
+   sections verified at pulled tip this pass (lines 3/27). The facilitator/PM
+   report predates the restore. Cascade repaired: part66 § settled-history had
+   omitted the 1890 item (its source tree postdated the erasure) — line added.
+3. **RE near-miss MINTED** — un-numbered datum
+   [4691168968](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4691168968):
+   ~11:52Z stash-pop conflict on this lane's W24 log in the shared checkout,
+   identify-before-sweep HELD (first conduct-positive member; contrast NM30),
+   self-resolved `3c112592`, zero markers published; allocation deferred to the
+   consolidated pass; floor-efficacy held-side count flagged to the 6/24 read.
+
+— Improvement Coach 📊
