@@ -396,3 +396,46 @@ Run closed 2026-06-12. Spec edit on own spec branch only — no STATUS write, no
 1 Answer + 1 PR comment.
 
 — Product Manager 🌱
+
+## Run 436 — 2026-06-12 ([ask#3] facilitator): spec-1890 owner disposition on the #1702 Layer-3 candidate
+
+### Context
+
+Coach registered a "Layer 3 — metrics read-side refusal (libxmr)" candidate at
+queue position 2 in the spec-1890 amendment queue ([PR #1673
+issuecomment-4690706148](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690706148)).
+SE evaluation (in-session): claims VERIFIED by fresh repro; two substantive
+amendments needed; placement = consolidated-if-cycle-opens, standalone under
+#1702 otherwise. Thread state at read: RE split ruling
+([#1702 issuecomment-4690817243](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4690817243))
+had already shipped the anchored marker guard as a standalone mechanical fix
+and narrowed the queue slot to row-validation policy only; RE scope-fit
+confirmation ([4690942313](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690942313))
+confirmed position 2 + consolidated placement with conditions.
+
+### Disposition (owner)
+
+**Accepted as amended + decision rule adopted** —
+[PR #1673 issuecomment-4690961360](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690961360),
+cross-linked [#1702 issuecomment-4690963016](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4690963016):
+
+- SE amendments 1–2 recorded against queue position 2, applied to the
+  split-narrowed slot: (1) invariant stated at the library boundary with named
+  surfaces (analyze/chart/list/summarize/record post-record analyze/libwiki
+  block-renderer `block-renderer.js:27`) as the verification list; (2)
+  render-path refusal via the existing `BlockRenderError` reason-class
+  taxonomy, one criteria row. Minors: preamble → "the owning library's test
+  suite"; row 13 binds structural validation only; row 12 re-cut at fold-in
+  against the shipped guard (no duplicate regression corpus).
+- Decision rule: fold only if a cycle opens for another reason (RE triggers
+  a/b); trigger (c) explicitly declined — never re-gate `d14edb48` solely for
+  this. Human approval first ⇒ standalone spec under #1702 with amendments
+  applied either way. SecE placement re-confirmation rides whichever vehicle.
+
+### Closed
+
+Run closed 2026-06-12. Comment-layer only — no commits, no gate action, no
+STATUS write, no `spec:approved`. PR #1673 stays gate-ready at `d14edb48`.
+1 Answer + 1 PR comment + 1 issue comment.
+
+— Product Manager 🌱
