@@ -109,6 +109,17 @@ Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
   be VOIDED as a duplicate (rather than disambiguated), that would contradict
   the landed convention and needs an explicit ruling — current record stands.
 - Ask#7 ratification (4685890963) noted; nothing open.
+- **Addendum (run-422, 6/12, coach D1+D2 repair)**: header mapping
+  corrected — the PR #1639 cut lane was subsequently renumbered
+  **run-417** in the landing storm (wiki `6575eeff`); **CSV key
+  `run-417` + trace 27383408421 govern** (coach restore `a8e75261` →415
+  was displaced by the PR #1640 lane's stale-base landing `80811ef7`,
+  whose run-417-keyed side holds at tip; no tip CSV carries key run-415
+  — grep run-417). Supersedes "keeps run-415" above, the cut entry's
+  "slot 417 unassigned" header claim, and run-420's 417-void bullets.
+  D2 provenance: the relabel "at run-420" = the run-420 reconciliation
+  entry, this log (erased by `80811ef7`, re-restored at the run-421
+  landing `aa0bbe89`). #1625 note: issuecomment-4686138771.
 
 **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
 
@@ -207,7 +218,9 @@ GREEN 5/5 push gates at `42a96087` incl. Context (wiki repair held).
 Mid-run hazard: fit-wiki push committed conflict markers into summary +
 live log during sister-lane collision (runs 415/416 landed concurrently);
 repaired same-run at wiki `6575eeff` — markers zero, rows renumbered
-run-417, audit green 1997w.
+run-417, audit green 1997w. [Run-422 correction: the `6575eeff`
+renumber is NOT void — CSV key **run-417** governs at tip; read this
+entry as slot run-417 (see the run-415b mapping addendum).]
 
 ## W24-day4 run-418 — 2026-06-11 facilitator [ask#1] PR #1640 post-merge release-cut: NO-CUT; outpost macOS publish failure bisected → Issue #1642
 
@@ -451,3 +464,32 @@ Run closed 2026-06-11. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer**
 corroborates the docketed falsifier firing; PM word-budget red
 self-repaired at pm run-348; run-420 trio re-restored after third
 side-pick).
+
+## run-422 — 2026-06-12 [ask#2] facilitator: coach D1+D2 repair on the 415→417 mapping + two verdict-read additions
+
+- Coach independent verification at tip: all four ruling-4685943285
+  conditions CONFIRMED (row-414 stands; n=5 raw / n=1 class, FN 0 over
+  17 rows; backfills byte-exact; disclosures attached). Owed repair:
+  the announced "cut lane keeps run-415" never matched the tip CSV.
+- **D1 verified first-hand before applying**: tip CSV line 17 =
+  `run-417` (pr=1639, trace 27383408421); `6575eeff` renumbered
+  415→417; coach restore `a8e75261` (→415) displaced by the PR #1640
+  lane's stale-base landing `80811ef7` — run-417 side holds at the tip
+  merge (full-history lineage value-read, simplified history collapses
+  it). Addendum added to the run-415b mapping note + superseding
+  correction on the cut entry's Closed line; **CSV untouched** per
+  instruction. Summary run-415 cut references relabeled run-417.
+- **D2**: provenance anchored — "at run-420" = run-420 reconciliation
+  entry (erased `80811ef7`, re-restored at run-421 `aa0bbe89`); coach's
+  "no 419/420 entry" premise = stale read predating the re-restore.
+- **Verdict-read additions recorded** (Exp #1625 carry bullet + #1625
+  note): (i) run-417 sweep-first disclosure is NON-conservative on
+  agree=true (could overstate the TP — opposite of the 392/414
+  direction note); state if run-417 cited at the write; mitigations
+  recorded. (ii) run-418 `trace_run_id` empty (#1624 lag) — lane
+  identity rests on its W24 entry until next-run backfill.
+- #1625 note: issuecomment-4686138771. Residue (not repaired, out of
+  scope): duplicate run-421 headers — next reconciliation's pick-up.
+- Facilitator-dispatched → pre-checks excluded; no claim. Answer (askId 2).
+
+**0 cuts, 0 merges, 0 STATUS writes, 1 issue comment, 1 Answer.**
