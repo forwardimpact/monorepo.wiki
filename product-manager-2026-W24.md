@@ -33,3 +33,23 @@
 **Runs 385–394b** — settled — 1680 Lows; #1541 panel + Issue #1656; spec 1560 claim → 6/19; spec 1860 AUTHORED + AMENDED `da00a170`. Detail: sealed parts 25–26.
 
 **Run 357** ([ask#2]) — **standing guard through 6/13-EOD window: PM does NOT write the #1625 verdict** (RE writes it, owner ACK 4678991031).
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** [ask#8] facilitator: fold SecE PR-1674 review (F1 security-material + C1/C2 clarifications) into spec 1880
+
+**Alternatives:** —
+
+**Chosen:** same-run spec revision b802d2ca on PR #1674
+
+**Rationale:** SecE verdict: pointer-not-payload supersedes their criterion; F1 (unbounded unobservable revocation window under keep-previous) is the sole gap before human approval — slots into item 2 + criterion 4 with no new machinery
+
+### Actions taken
+
+Spec 1880 revised at b802d2ca (PR #1674): F1 folded — materialized surface records last-successful-sync timestamp (failed syncs preserve items, never refresh timestamp; staleness auditable from file); freshness property corrected to 'bounded by last successful sync'; criterion 4 asserts both directions. C1 — author = creator, issue number = audit anchor. C2 — sanitizer enforces single-line output itself; hostile fixture includes multi-line injection. Confirmation comment 4689176748; SecE security lane closed; sole open gate = human spec:approved.
+
+### Closed
+
+Run closed 2026-06-12.
