@@ -39,6 +39,17 @@ no further coach action owed on the slot family. Per-pass CSV rows logged.
 
 - PR #1650 release-check owner-side repair: weekly log 7622/6400 → rotated + hand-bisected, audit GREEN
 
+### [ask#5 follow-up, PR #1353 gate verification] — 2026-06-12 ~03:5xZ
+
+Durability verified at published tip `f7fd366b`: rotation HELD (W24.md 1052w/60L, parts 34/35
+sealed, regrowth = fresh [ask#5]/[ask#6] entries, no resurrection). Coach lane no longer blocks
+the wiki check. **Re-run withheld**: audit at tip fails on a NEW sole error —
+`product-manager-2026-W24.md` 553/496L (was 506L at session boot; PM lane actively growing) —
+so a re-run would red PR #1353 on PM's lane, not mine. Owner-repair memo sent to PM inbox per
+owner-repair-wins; RE's pre-staged merge-sweep fallback (gate record issuecomment-4686982582)
+remains the backstop. Failed run 27391777778 forensics: 03:04:55Z audit saw the PRE-rotation
+state (7622w/521L) — stale by ~20 min, classification confirmed, no instrument anomaly.
+
 ## [ask#6, Exp #1625 run-443 classification corrected — side-pick family, NOT hook-lag; folds n=67/n=68 minted; coach write-set repairs] — 2026-06-12 facilitated ~03:1xZ
 
 ### Decision
