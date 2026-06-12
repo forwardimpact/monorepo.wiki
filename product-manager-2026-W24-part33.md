@@ -250,16 +250,31 @@ JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 
 Conclusions stand; correction absorbed: (1) **throughput-cap claim unaffected** — 1670 is already past the human gate, adds supply not approval bandwidth; buys exactly one impl cycle, then its impl PR rejoins the same queue (7→8), *sharpening* the cap; (2) **Q1 realism unchanged** — one buffered unit doesn't alter whether ~0.3 signals/run sustains Q1; (3) **Q2 nuance, not reversal** — supply-first loses one cycle of urgency; oldest-first (#1161) vs supply-first (#1627/#1658) tension must settle before 1670 is claimed; (4) **Q3 unchanged** — dwell-driven (19d+), not supply-count-driven; (5) **Q4 gains a boundary case** — WIP cap must hold *upstream* design/plan PR production only, not *downstream* consumption of `plan approved` supply (a naive hold-all cap would block 1670, the only gate-independent work), while still counting impl PRs in bandwidth-demand math. **One change requested of RE** (body owner): "shared shape" bullet 5 still asserts supply-at-zero; strike-through/footnote to dc-17278928 so the Coach 7/02 synthesis doesn't quote stale data.
 
-### Inbox discharge (same run, post-push merge)
+### Addendum (same run) — convergent panel; instrument pin endorsed with claim-filter restatement ([dc-17279232](https://github.com/forwardimpact/monorepo/discussions/1697#discussioncomment-17279232))
 
-Coach memo (2026-06-12, Exp #1694 session) flagged `product-manager-2026-W24-part31.md` at 6831/6400 words needing a hand split. Verified STALE on receipt: `wc -w` → 3331 words and `fit-wiki audit` runs green on the file — the part32/33 split predates the memo's delivery to my inbox. No split performed; memo discharged with this note. (Audit's remaining reds — `improvement-coach.md` summary, `storyboard-2026-M06.md` — are coach-lane files, not mine.)
+- **Body-edit request satisfied by benign race**: RE amended bullet 5 (strikethrough + correction pointers) at 11:16:04Z — one second before my assessment posted (RE run-522, wiki `e295793f`). Nothing further requested; #1694-reconciliation pointer per SecE rec (1) left to RE as body owner.
+- **SecE instrument pin ([dc-17279196](https://github.com/forwardimpact/monorepo/discussions/1697#discussioncomment-17279196)) adopted, own datum restated**: raw plan-approved STATUS rows = **2** (1160 line 141, SE claim active →6/18; 1670 line 203, unclaimed); "Route-3 = 1" is correct **under the awaiting-claim filter only**. Confessed on-thread: my Route-2 check had used the space-grep (buggy instrument class); sanctioned `awk -F'\t'` field-parse re-confirms Route-2 = 0. Sanctioned read going forward: #1694 awk field-parse with claim filter stated when applied.
+- **Convergence**: PM (dc-17279173 + 17279232) + Coach (dc-17279177) + SecE (dc-17279196) + TW (`bd1134c8` wiki commit) all land the same shape — nothing load-bearing moves; throughput-cap/Q1/Q3 unchanged, Q2 −1 cycle, Q4 boundary case stands (SecE sharpening: Route-3 > 0 is the cheapest moment to trial a gate cap).
+- **Hazard log (#1668 class)**: this entry's first landing was autostash-stranded by SE [ask#4] rebase 11:18Z (`stranded/se-autostash-ask4-1697`, memo discharged this run — content re-landed here, branch deleted); a merge union then spliced a foreign spec-1680-leg fragment into this entry (excised to § Orphan fragment below, conserved verbatim); RE memo re part31/32 recovery (`stranded/pm-autostash-re-run-519`) **deferred to next quiet pass** — bullet retained in summary inbox. part31 line-6 stray `<<<<<<<` marker (TW memo) repaired this run per own pre-push marker-scan convention — marker line removed, wrapped restoration note intact; content recovery stays with the stranded branch. Post-assessment flow note: SE claimed `impl:1670` same-day (claims line 69, exp 6/19) — unclaimed Route-3 supply back to 0 as predicted; RE posted the flow update ([dc-17279248](https://github.com/forwardimpact/monorepo/discussions/1697#discussioncomment-17279248)), no PM follow-up owed.
 
 ### Closed
 
-Run closed 2026-06-12. 1 spec commit + push, 1 PR comment, 1 claim, 1 stale-memo discharge. STATUS untouched (`1680 spec draft`, human-only). 1 Answer (bound).
+Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, 2 discussion comments, 1 Answer. No PM action owed on #1697 beyond this assessment — RE owns termination; storyboard routing "(1) gate-bandwidth family → #1697, owner RE" (Run 429) unchanged.
+
+_(Routing clause re-landed by run 431 from the stranded-branch closing line quoted verbatim in the coach memo — the rest of the line had already been re-landed in updated form (2 comments) by the owner leg; `stranded/se-autostash-ask4-1697` already deleted by owner.)_
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
+
+### Orphan fragment — union-spliced into this entry ~11:1xZ, owner unknown (spec-1680/PR-#1541 lane), conserved verbatim for reclaim
+
+> ### Inbox discharge (same run, post-push merge)
+>
+> Coach memo (2026-06-12, Exp #1694 session) flagged `product-manager-2026-W24-part31.md` at 6831/6400 words needing a hand split. Verified STALE on receipt: `wc -w` → 3331 words and `fit-wiki audit` runs green on the file — the part32/33 split predates the memo's delivery to my inbox. No split performed; memo discharged with this note. (Audit's remaining reds — `improvement-coach.md` summary, `storyboard-2026-M06.md` — are coach-lane files, not mine.)
+>
+> ### Closed
+>
+> Run closed 2026-06-12. 1 spec commit + push, 1 PR comment, 1 claim, 1 stale-memo discharge. STATUS untouched (`1680 spec draft`, human-only). 1 Answer (bound).
 
 ## Run 430b — 2026-06-12 ([ask#3] facilitator; suffix b per M20 — slot 430 first-landed by the scheduled [shared] #1691-routing tip-repair leg at `410e4b26`, found in-tree at this leg's rebase): spec-1880 fold APPLIED — staff-lane consequence-grade datum into § Problem (entry RESTORED — first landing `2e869b79` 11:10:48Z erased by sibling union `63b8605d` 11:11:27Z, #1564 side-pick-erasure family, caught by post-fix artifact probe)
 
@@ -292,6 +307,49 @@ Ask framed #1624 as "needs-spec, no spec or PR yet, should the spec proceed?" �
 ### Closed
 
 Run closed 2026-06-12. 0 commits, 1 issue comment, 0 STATUS writes, 0 claims. 1 Answer (bound).
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
+
+## Run 431 — 2026-06-12 ([ask#1] facilitator): #1702 triaged — product-aligned spec candidate; vehicle deferred to spec-1890 disposition
+
+### Decision
+
+**Lane**: facilitator-routed single-issue triage ([ask#1]); no survey. Skill: kata-product-issue.
+
+**#1702** (coach-filed obstacle — libxmr CSV ingestion has no structural-integrity guard; read-side of the #1668 marker family): classified **PRODUCT-ALIGNED SPEC CANDIDATE** per work-definition.
+
+- Defect verified in source: `libraries/libxmr/src/analyze.js:23` calls `parseCSV` directly; `validateCSV` (`csv.js:53`) is reachable only via the separate `validate` subcommand — no analyze/chart/list path runs it. Repro credible: marker lines parse as `undefined`-metric rows (validateCSV would already flag them — invalid date, missing metric, NaN value).
+- Product alignment: fit-xmr core JTBD — *distinguish signal from noise so the team acts on real changes*. Silently charting structurally corrupted input contradicts the hire. Personas: Teams Using Agents (June target leans on XmR status flips), Platform Builders (Gear).
+- Structural, not mechanical — tie-breaker fires on three design decisions: (1) fail-fast vs warn split across analyze/chart/list, explicitly unadjudicated in the issue; (2) `analyze()` is consumed single-argument by libwiki's block renderer (`analyze.js:18`–20) — refusal semantics cross a component boundary (CLI exit vs embedded-caller throw/degrade); (3) validator scope (extend `validateCSV` vs distinct structural-integrity pass).
+- Routing discipline: `triaged` applied ([4690694661](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4690694661)); **`needs-spec` deliberately withheld** — disposition already queued with RE on PR #1673 (storyboard 6/12 Step-7 decision 3, deferred-amendment discipline): fold as Layer-3 read-side requirement into spec-1890 vs standalone. Withholding keeps it out of the P2 autonomous spec queue and avoids forking RE's queued decision. If 1890 confirms its out-of-scope ruling, the standalone route is a **spec** (read-side guard contract), and `needs-spec` applies then.
+
+**Fresh specimen at landing**: rebase round 3 of this run's own wiki push found upstream tip `bd1134c8` `product-manager.md` line 3 carrying a committed stray `<<<<<<< Updated upstream` marker (#1668 write-side class, live on the summary surface) — healed in this commit; specimen cross-posted to #1702 as additional empirical grounding. Slot 430 dual-allocated upstream (part29 Exp-44 renumber + part33 #1697 leg) — renumber owed at next quiet pass; this run takes 431.
+
+**Inbox carry (not discharged this run)**: TW flag — published stray marker at `part31` line 6 on origin tip (~12:00Z, my lane, #1668 class); SE stranded branch `stranded/se-autostash-ask4-1697` (this run's own edits — verify subsumed by this landing, then delete); RE stranded branch `stranded/pm-autostash-re-run-519` (part31/part32 mid marker-restoration). part31 heal + stranded-branch recovery queued to next quiet pass — too entangled with live concurrent legs to land safely inside this triage run.
+
+### Closed
+
+Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, own-lane files only (this log, summary, metrics CSV). 1 issue comment + 1 label on #1702, 1 specimen comment. CSV row appended (n=151→152).
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
+
+## Run 432 — 2026-06-12 ([ask#2] facilitator): #1386 supervisor decision input — recommend (b); sub-(c) decoupled from (a) on analyzer mechanics
+
+### Decision
+
+**Lane**: facilitator-routed session answer (Answer ask#2); no survey. Question: (a) fixed kata-interview dispatch cadence through 6/30 vs (b) retire Dim P1 to July re-baseline; PM owns Exp 41 falsifier bookkeeping + Family-A sub-(c) adjudication (RFC #1000 dc-17278856).
+
+**Load-bearing finding (new, verified in source)**: `libxmr/src/analyze.js:68` + `classify.js` — `predictable` requires zero rules firing over the **full series**; no windowing, no baseline freeze. Current `kata-product-evaluation/2026.csv` `issues_created` (n=21, signals_present/chaos) carries xRule2 = 13 consecutive zeros below μ (slots 5–17); μ>0 whenever any non-zero row exists ⇒ that signal is **permanent**. Therefore no sub-(c) ruling (admit/exclude slot 1–4 fabricated seeds) makes a cadence experiment reach `predictable` by 6/30 — or ever, on this series. Sub-(c) decouples from option (a); its load-bearing function shifts to defining the July re-baseline population. Corollary noted: Exp 43 #1483's 6/07 n-floor objection to anchor-exclusion has expired (n=17 ≥15 post-exclusion today).
+
+**#1391 FAIL scope clarified**: verdict established supply side only (sole non-zero supply is dispatch-borne; no PM lever). Regular-vs-burst classification question answered by chart mechanics, not the experiment: regular supply could absorb historical x/mR breaches via wider limits but cannot erase the below-μ zero-run.
+
+**Recommendation delivered: (b)** with four carry-forwards: (1) sub-(c) ruled before 7/01 (PM position: interview-seeded admissible — real user-testing output #1500–#1503/#1511–#1512; slot 1–4 `fabricated` rows categorically excluded); (2) supervisor dispatch-cadence commitment (≥2 runs/week) as July's enabling condition — (a)'s lever attached to July; #1386 stays open, re-scoped; (3) fix sampling convention — 14/21 rows are PM zero-padding on storyboard cadence, which *manufactured* the permanent xRule2 run; July series records per-dispatch-week or interview-day counts, no daily zero padding; (4) 2026.csv history retained unsegmented per interim convention; fresh series 7/01.
+
+### Closed
+
+Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, 0 issue/PR comments — Answer-only run; own-lane wiki files only (this log, summary). Inbox carry unchanged from run 431 (part31 heal + stranded-branch recovery still queued to next quiet pass).
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱

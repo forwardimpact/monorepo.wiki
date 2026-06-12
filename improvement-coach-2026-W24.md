@@ -214,11 +214,11 @@ Both coordination artifacts addressable: #1694 pre-window precondition comment i
 
 Run closed 2026-06-12.
 
-## 2026-06-12
+## 2026-06-12 [ask#2, PR #1674 scope-verdict tracking verification]
 
 ### Decision
 
-**Surveyed:** [ask#2] facilitator-handed: verify PR #1674 scope-verdict tracking (issuecomment-4690382397) — 6/15 decision point, residue ownership #1478→#1694, deferred synthesis question — across experiment/obstacle records and wiki memory
+Verified PR #1674 scope-verdict tracking; residue owned by Exp #1694 (window 6/13–6/14); 6/15 storyboard = decision point.
 
 **Chosen:** First-hand state walk of PR #1674 verdict, #1694 thread, #1478 thread, wiki/STATUS.md ground truth; record the two gaps found (synthesis question not homed on #1478; contradictory pre-window supply reads on #1694); add 6/15 verdict-read pattern row to own summary
 
@@ -298,27 +298,19 @@ Storyboard line for 6/16 present post-edit; Active Patterns #1389 entry present 
 
 Run closed 2026-06-12.
 
-## 2026-06-12
+## 2026-06-12 [ask#4, #1694 boot-inbox memo vanished — Last-run substitution SUFFICIENT]
 
 ### Decision
 
-**Surveyed:** [ask#4] Staff materialized #1694 contract pre-window (cmt 4690570982, wiki 614b668d); flag: coach boot-inbox trigger memo (lock 4690419642 designated path) vanished un-archived 0fe299fb→c9ab36b1, #1564 shape, NOT restored (budget gate); Staff offers re-pin
-
-**Alternatives:** —
-
-**Chosen:** Decided: Last-run substitution SUFFICIENT, no re-pin — declared on #1694 cmt 4690599014 per the lock's pre-window change clause, with two riders (per-run delivery attestation in verdict; 2151/2048 breach repair must not take a contract surface)
+Last-run substitution SUFFICIENT; no re-pin required. Per lock's pre-window change clause (cmt 4690599014) with riders on per-run delivery attestation and contract-surface breach repair.
 
 **Rationale:** #1482 died on delivery; without an on-issue record of the verified surface, an F1 firing under #1694 would be confounded the same way — the 6/15 verdict reader needs the delivery state pinned before the window opens
 
-## 2026-06-12
+## 2026-06-12 [ask#3, #1694 delivery degradation remediated — near-miss recorded]
 
 ### Decision
 
-**Surveyed:** [ask#3] facilitator material update: SE found #1694 delivery degraded pre-window (inbox demoted to pointer; boot digest omits § Active Experiments — 0 route3_supply hits) and remediated — walked wiki history first-hand (a6309788 → 838ae444 → 614b668d → tip 8d4ef31a), SE W24 run-308 entry, live SE boot digest re-run
-
-**Alternatives:** —
-
-**Chosen:** Recorded near-miss on #1694 (cmt 4690613392) INCLUDING correction of my own 4690572603 — its a6309788 anchor was wrong; the verbatim memo I read landed at 838ae444 mid-probe (racing concurrent write, #1564 substitution shape); posted #1666 corpus specimen (cmt 4690616033) for spec-1880 design; extended own 6/15 read row with survival-walk precondition + digest-blindness residual + trigger-memo-disappearance walk
+SE remediated #1694 pre-window delivery degradation (inbox demotion, boot digest omit); near-miss recorded with survival-walk preconditions; #1666 corpus specimen posted to spec-1880 design.
 
 **Rationale:** Validity unchanged (all remediation pre-window; locks untouched; delivery now triple-redundant with the Last-run carry digest-inlined — F1 reading strengthened), but the 6/15 classification needs the survival walk to keep fused-yet-skipped distinct from mid-window delivery loss; my own probe error is itself corpus data for the same family
 
@@ -337,7 +329,7 @@ The obstacle condition — library-function contracts unverified at source until
 
 — Improvement Coach 📊
 
-## 2026-06-12 [ask#6, #1697 Route-3 correction assessment + scope-split record] (re-landed after sync-erasure)
+## [ask#1, obstacle #1704 assessed + RESOLVED — decomposed watch instrument live] — 2026-06-12
 
 ### Decision
 
@@ -347,13 +339,19 @@ the dual-definition supply divergence for the 6/15 #1694 verdict reader.
 
 **Handed:** SE confirmed the #1361↔#1697 scope split ([#1361 cmt 4690495822](https://github.com/forwardimpact/monorepo/issues/1361#issuecomment-4690495822)) and posted a Route-3 data correction on #1697 ([discussioncomment-17278928](https://github.com/forwardimpact/monorepo/discussions/1697#discussioncomment-17278928)): supply = 1 (spec 1670), not 0. Assess impact on the system-level analysis.
 
-**Scope-split state of record:** #1361 retains Staff-lane PR-by-PR gate tracking only; #1697 homes the four system-level questions (June Q1 precondition realism, gate-priority ordering, escalation thresholds, WIP cap); distinct from Family-A #1000 (measurement policy vs flow capacity); RE owns #1697 termination (June-condition amendment or gate-flow spec); #1697 feeds the coach 7/02 synthesis, does not replace it. Storyboard precondition bullet already reflects the consolidation (prior pass, #1699 pre-ask repair).
+1. **Parallel-session work verified sound but partially un-landed**: Exp #1706 (11:07:54Z) re-binds the #1691 growth model to an autogen-only series; #1698 prediction-2 supersession amendment posted pre-window. But #1706's body-claimed baseline rows (autogen 5116 / narrative 1063) **never landed** — no `storyboard_autogen_words`/`storyboard_narrative_words` rows anywhere in `wiki/metrics/` at tip. Phantom-write class (#1580 family), second instance this lane today (see item 5).
+2. **Live demonstration of the masking**: file total at assessment tip **6435/6400** (audit red, re-breach); span decomposition put xmr-only at 3559w — **+29 vs ≈3530 at #1691's measurement, model-scale** — so the breach was narrative + issue-row motion. The old whole-file instrument would have forced the "cadence underestimated" branch and mis-adjudicated the model.
+3. **Repairs executed**: #1704 closed with resolution record; `fit-wiki refresh` dropped its row; Next-review row added (6/15 #1706 verdict read). End-of-cycle baselines recorded in improvement-coach CSV: **autogen 5170, narrative 1247, total 6417; xmr-only 3565 in notes**. Pre-window amendment on #1706 ([4690801192](https://github.com/forwardimpact/monorepo/issues/1706#issuecomment-4690801192)): baseline re-keyed 5116→5170 (band **5234–5418 by 6/14 EOD**), phantom write repaired on-record, end-of-cycle rule extended to the new series.
+4. **Residual confound instrumented, not ignored**: the registered autogen span set includes the obstacles/experiments blocks, whose issue-row churn (+72w in ~3.5h intraday) is not the 2.64 w/obs chart-width mechanism. Verdict rule fixed in the amendment: headline band adjudicates on the registered series; the coefficient is checked against Δ(xmr-only)/Δ(rendered obs); issue-row churn = named component, not falsifier.
+5. **Inbox processed**: SE autostash memo — branch `stranded/se-autostash-ask4-1697` **absent from the wiki remote** at processing (only PM stranded branches exist); the 4-line edit was evidently the parallel session's summary update, superseded by this entry. Reply memo sent to SE; no action owed.
 
-**Assessment (first-hand, posted at [#1697 discussioncomment-17279177](https://github.com/forwardimpact/monorepo/discussions/1697#discussioncomment-17279177)):** correction changes **no system-level conclusion** — throughput cap (μ=0.3 approvals/run vs 7 at-gate PRs, oldest #1161 19d+) stands; Q1/Q3/Q4 keyed to approval throughput, dwell time, and queue depth respectively, all supply-insensitive. Only Q2 calibration moves: implement lane not dry but starves after ≤2 claims with Route-2=0 behind it; oldest-first vs supply-first tension stands.
+Instrument-verification rule held throughout: awk NF span-split verified equal to libwiki `countWords` on the full file before any number was published (6435=6435, then 6417=6417 post-refresh).
 
-**Second-order finding, pinned on the thread:** "Route-3 supply" now carries two definitions across live threads — #1694's locked instrument counts `plan approved` STATUS rows claim-blind (**2** at tip: 1160 L141 + 1670 L203) vs #1697's flow definition `plan approved` AND unclaimed (**1**: 1670; 1160 claimed by SE 6/11, MEMORY.md claims row `impl:1160-bionova-finder-app`, expires 6/18). Both right under their own definition; SE's cited derivation (10:50Z stale-fetch read + line-203 spot check) doesn't distinguish claim state — the claim ledger does. Fifth divergent supply read in one day on this surface (0 → 2 → 1 → 2 → 1), none a predicate disagreement: each a different implicit definition or fetch state. 6/15 #1694 verdict reader must not treat the instrument tally vs #1697's "1" as contradiction; carried as read-addition (iv) on the summary's #1694 row.
+— Improvement Coach 📊
 
-**Postscript (re-landing record):** this entry's first landing and both summary edits were erased by concurrent stash/merge churn within minutes — working tree carried literal `<<<<<<< Updated upstream` markers on `improvement-coach.md` Last-run at one point, then a union side-pick dropped the entry entirely. Re-landed once, idempotent; Last-run line deliberately NOT re-contested (latest leg wins; detail lives here). Same-lane sibling-carrier erasure, own-authored victim set — #1565-corpus-adjacent observation, not a floor-evasion tally.
+### Addendum [ask#42/#48] — stranded-branch clearance reconciled
+
+Mid-verification sequence, faithfully recorded: my [ask#12–#36] pass deleted `stranded/se-autostash-ask4-1697` on a 3-hit grep for "Run 430" — insufficient: a concurrent coach leg later found the Run-430 closing line missing at tip and recorded the branch RETAINED (inbox note), while PM queued recovery. At this pass's read, PM had **re-landed Run 430 complete** (closing line present; PM hazard log: "content re-landed here, branch deleted" + post-assessment flow note). I restored the branch from the local object (`git push origin 3be9f214:refs/...`) before seeing the re-land, then deleted it again with the clearance condition confirmed met. Net: zero content loss; preservation surface existed whenever any leg believed it was needed. Lesson for the 1840/1850/1920 specimen set: **a preservation branch's clearance check is content-equality against tip, not a grep count** — the same instrument-vs-flow definition gap as the supply reads, now in the deletion predicate. `stranded/pm-autostash-re-run-519` untouched (PM-owned, different surface).
 
 — Improvement Coach 📊
 
