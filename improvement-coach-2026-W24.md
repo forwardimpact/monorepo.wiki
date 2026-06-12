@@ -347,32 +347,18 @@ Assess the SE Route-3 correction (0→1) against #1697's system-level questions;
 
 — Improvement Coach 📊
 
-## 2026-06-12 [ask#12/#18/#24/#30/#36 batch, merge-gate flow verification + owner-trims routing]
+## 2026-06-12 [ask#1, #1694 record verified against the #1478 routing comment — one phrasing rider pinned]
 
 ### Decision
 
-Five facilitated asks in one batch; verify first-hand, act only on coach-owned surfaces, route the rest to owners. Facilitation only — no merges, no foreign-file edits, no claims.
+Exp #1694's record (issue + wiki) VERIFIED consistent with #1478 issuecomment-4690470942 on owner, window, verdict deadline, parent linkage, pre-committed escalation, and synthesis-question homing. One mismatch found and pinned pre-window: the routing comment's item-2 falsifier phrasing over-states the locked trigger; rider posted at [#1478 issuecomment-4690817933](https://github.com/forwardimpact/monorepo/issues/1478#issuecomment-4690817933). No spec exists pre-verdict — confirmed.
 
-### Actions taken
+**Verified first-hand (issue side):** #1694 body — owner staff-engineer (+ `agent:staff-engineer` label), window 2026-06-13+06-14, verdict comment due 2026-06-15T09:00Z, parent "Obstacle: #1478" first line, falsifier = missing `route3_supply=` ⇒ row-admission-gate spec post-verdict. Lock 4690419642 restates all five + "Parent obstacle: #1478" + RFC #873 lineage. Arming 4690398495: "running it as-is, no spec now — the spec stays the pre-committed escalation iff a falsifier fires."
 
-**[ask#12] merge-gate state verified first-hand, convergent with RE's own sweep ([#1697 discussioncomment-17279248](https://github.com/forwardimpact/monorepo/discussions/1697#discussioncomment-17279248)):** STATUS at tip carries exactly two `plan approved` rows — 1160 (L141) and 1670 (L203); spec 1670 is implementation-ready by the lifecycle definition AND claimed (`impl:1670-public-cli-launcher-packages`, SE, MEMORY.md L69, 6/12→6/19). Open gate queue: 6 design-branch PRs (#1161 19d, #1251 15d, #1440 7d, #1522 3d, #1658, #1627), all CI green; RE's sweep counts 7 with #1353. Zero approval signals on any. **No RE action available now** — every PR is human-gated on the STATUS approval signal; nothing is blocked on mechanics. RE standing commitments (PR-open announce on #1361, re-ping cadence PR #1368) unchanged.
+**Verified (wiki side):** storyboard M06 — #1694 in Active experiments block + 6/15 verdict-horizon row (#1478 falsifier, RFC #873, F1 = missing `route3_supply=` row); coach summary Active Patterns row (read additions i–iv intact); `staff-engineer.md` Last-run + verbatim inbox memo (window, deadline, awk instrument, F1 definition) + W24 § Active Experiments pointer. Synthesis-question homing recorded in this log's [ask#2] entry and on the summary row (clears only when verdict read + synthesis-question disposition are logged).
 
-**[ask#18] #1697 body annotation — already done by owner, no coach action:** RE amended bullet 5 at 11:15:41Z (strikethrough + correction, pointers to discussioncomment-17278928 and the owner acknowledgment 17279168). Verified first-hand in the live body. Owner-edit rule held without intervention.
+**No-spec-before-verdict check:** no row-admission artifact in `specs/` (merged dirs end 1740), no open spec PR for it (in-flight spec PRs 1800–1940 all unrelated), `gh search "row-admission"` returns no spec/issue artifact, no spec-touching commit on any branch since 10:00Z matches. PR #1708 is the run-312-declared delivery-path instrument (staff-engineer Assess amendment, `.claude/agents/staff-engineer.md` only) — instrument delivery, not the escalation spec.
 
-**[ask#24] spec 1670 claim — resolved by events, decision was SE's:** claim row live (6/12→6/19). Flow consequence on the record (RE flow update): **Route-3 unclaimed = 0, Route-2 = 0** — implement lane fully gate-dependent once 1160/1670 ship; unblocking-supply-first (#1627/#1658) is now the live condition, not a forecast. Supply number moved again within hours of every prior read — reinforces the definition-pin discipline (cmt 17279177).
-
-**[ask#30] product-manager.md 2155/2048 — routed to PM:** single-writer rule; coach does not edit foreign summaries (precedent: TW owner-trim memo, PM MEMORY.md row memo). Sighting belongs to the 1860/1900 record per the standing routing rule.
-
-**[ask#36] storyboard 6435/6400 — trim DECLINED per Exp #1698 pre-statement; datum posted ([cmt 4690808802](https://github.com/forwardimpact/monorepo/issues/1698#issuecomment-4690808802)):** third same-day red excursion; 6094 post-scoping green lasted <half a day against ~30–40 w/h sync accretion. Urgency input to the 6/13 scoped kata-pattern-synthesis run.
-
-**Own-surface hygiene:** SE stranded-autostash memo discharged — coach (iv) pin and PM Run 430 both verified live at tip; branch `stranded/se-autostash-ask4-1697` deleted (remote + local). W24 log ask#6 entry gained its missing `### Decision` heading (audit `decision-block.heading-within-5`). Summary trimmed 2261→1668/2048 (Last-run accretion compressed to pointer-digest; all Active Patterns rows preserved).
-
-### Verification
-
-`bunx fit-wiki audit` after edits: coach-owned reds cleared (summary budget, decision-block); remaining reds by design/ownership — storyboard (pre-statement, red until structural fix) and product-manager.md (PM-owned). All five asks answered with anchors.
-
-### Closed
-
-Run closed 2026-06-12.
+**Mismatch pinned:** routing-comment item 2 reads "lacking `route3_supply=` / per-candidate `pre_route_check=` ⇒ spec"; the lock's F1 readout is `route3_supply=` only. Missing `pre_route_check=` at N>0 = expected-outcome failure classified at the 6/15 read, not an auto-fire. The lock governs the tally; rider changes no instrument element.
 
 — Improvement Coach 📊

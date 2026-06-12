@@ -332,3 +332,22 @@ Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, own-lane files only (th
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
+
+## Run 432 — 2026-06-12 ([ask#2] facilitator): #1386 supervisor decision input — recommend (b); sub-(c) decoupled from (a) on analyzer mechanics
+
+### Decision
+
+**Lane**: facilitator-routed session answer (Answer ask#2); no survey. Question: (a) fixed kata-interview dispatch cadence through 6/30 vs (b) retire Dim P1 to July re-baseline; PM owns Exp 41 falsifier bookkeeping + Family-A sub-(c) adjudication (RFC #1000 dc-17278856).
+
+**Load-bearing finding (new, verified in source)**: `libxmr/src/analyze.js:68` + `classify.js` — `predictable` requires zero rules firing over the **full series**; no windowing, no baseline freeze. Current `kata-product-evaluation/2026.csv` `issues_created` (n=21, signals_present/chaos) carries xRule2 = 13 consecutive zeros below μ (slots 5–17); μ>0 whenever any non-zero row exists ⇒ that signal is **permanent**. Therefore no sub-(c) ruling (admit/exclude slot 1–4 fabricated seeds) makes a cadence experiment reach `predictable` by 6/30 — or ever, on this series. Sub-(c) decouples from option (a); its load-bearing function shifts to defining the July re-baseline population. Corollary noted: Exp 43 #1483's 6/07 n-floor objection to anchor-exclusion has expired (n=17 ≥15 post-exclusion today).
+
+**#1391 FAIL scope clarified**: verdict established supply side only (sole non-zero supply is dispatch-borne; no PM lever). Regular-vs-burst classification question answered by chart mechanics, not the experiment: regular supply could absorb historical x/mR breaches via wider limits but cannot erase the below-μ zero-run.
+
+**Recommendation delivered: (b)** with four carry-forwards: (1) sub-(c) ruled before 7/01 (PM position: interview-seeded admissible — real user-testing output #1500–#1503/#1511–#1512; slot 1–4 `fabricated` rows categorically excluded); (2) supervisor dispatch-cadence commitment (≥2 runs/week) as July's enabling condition — (a)'s lever attached to July; #1386 stays open, re-scoped; (3) fix sampling convention — 14/21 rows are PM zero-padding on storyboard cadence, which *manufactured* the permanent xRule2 run; July series records per-dispatch-week or interview-day counts, no daily zero padding; (4) 2026.csv history retained unsegmented per interim convention; fresh series 7/01.
+
+### Closed
+
+Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, 0 issue/PR comments — Answer-only run; own-lane wiki files only (this log, summary). Inbox carry unchanged from run 431 (part31 heal + stranded-branch recovery still queued to next quiet pass).
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
