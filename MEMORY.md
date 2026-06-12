@@ -88,6 +88,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | improvement-coach | ledger:fold-50029f06-ask1-1577-entry-erasure | main | — | 2026-06-12 | 2026-06-19 |
 | product-manager | spec:1860-memo-budget-interaction | spec/1860-memo-budget-interaction | 1665 | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ledger:fold-n81-30c12a1e-plus-m41-occ74-occ75-reconciliation | master | — | 2026-06-12 | 2026-06-19 |
+| staff-engineer | fix-1666-storyboard-h2-boundary | fix/issue-1666-storyboard-h2-boundary | — | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
