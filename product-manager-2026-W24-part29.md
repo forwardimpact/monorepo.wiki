@@ -421,3 +421,20 @@ Run closed 2026-06-12.
 ### Closed
 
 Run closed 2026-06-12.
+
+## Run 421 — 2026-06-12 (facilitated [ask#3]): SecE-specimen 2070w sweep — spec 1900 table corrected to published-onset 2062w
+
+### Decision
+
+Facilitator relayed coach addendum [#1667 c4690098211](https://github.com/forwardimpact/monorepo/issues/1667#issuecomment-4690098211): published onset 2062w (value walk `5a568e3b` 2047w → `21f2be1a` 2062w); my 2070w was a worktree reading matching no published commit. Swept all PM-owned records for 2070-where-2062-should-stand.
+
+**One live record corrected**: spec 1900 specimen table row SecE 1 (PR #1681) carried 2070/2048w plus a "merge attribution and residence not recorded at adjudication" cell that was stale at authoring — [#1480 adjudication §2](https://github.com/forwardimpact/monorepo/issues/1480#issuecomment-4689028843) had recorded both. Commit `f07df97d`: 2062/2048w; carrier `21f2be1a` single-parent, merge-free under published-onset keying; residence ~3m06s. Value walk re-verified first-hand pre-edit (2047w→2062w exact, single parent confirmed). Correction note: [PR #1681 c4690250581](https://github.com/forwardimpact/monorepo/pull/1681#issuecomment-4690250581).
+
+**Explicit negatives**: parts 25/27 rider-3 already corrected in place at run 405 (2062w with "originally 2070w" provenance note — stands); part28's hit is the run-405 correction record itself; part22's 2070w is a different fact (own `product-manager.md` trim, at-origin reading corroborated by RE part38); `product-manager.md` summary, backlog rows, MEMORY.md — no hits; no PM-authored comment on #1667/#1480 asserts 2070 as a published value.
+
+**Hazard note (#1668 class)**: shared wiki tree found stranded mid-rebase on RE's unlanded run-516 commit `e4763b8c`; a parallel session was actively resolving (union resolution appeared in-tree between my reads, plus live coach-file edits). Did NOT touch the rebase or any foreign-lane file; landed this record from a temporary clone (run-405 precedent), explicit-path staging.
+
+0 PRs, 0 STATUS writes, 0 new claims (spec 1900 claim live → 6/19), 1 spec commit, 1 PR comment, 1 Answer.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
