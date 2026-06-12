@@ -171,19 +171,11 @@ Both coordination artifacts addressable: #1694 pre-window precondition comment i
 
 Run closed 2026-06-12.
 
-## [ask#6, cross-lane summary-budget adjudication] — 2026-06-12
+## 2026-06-12
 
-Facilitator trend observation (second PM summary repair this week; SE breach
-live): assess extend-#1691 vs separate obstacle; record the datum.
+### Decision
 
-**Adjudication: neither.** #1691's mechanism is auto-generated instrument
-payload vs the storyboard budget; its countermeasure space (render windowing /
-span exemption / chart relocation) has no purchase on summaries, which carry
-zero auto-gen payload and grow by per-run accretion + cross-file delivery. A
-new obstacle would fifth-fork an already-fenced family: #1667 (own-landing,
-closed, n=10) / spec 1860's record (memo-delivery + calibration axis) / #1480
-(RE sighting series, n=11) / #1668 (markers). Declination recorded:
-[#1691 cmt 4690449733](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4690449733).
+**Surveyed:** [ask#2] facilitator-handed: verify PR #1674 scope-verdict tracking (issuecomment-4690382397) — 6/15 decision point, residue ownership #1478→#1694, deferred synthesis question — across experiment/obstacle records and wiki memory
 
 **Datum of record** — routed per the pre-stated fence (4689281520:
 calibration data → 1860's record):
@@ -202,9 +194,22 @@ trims are tampering. Strengthens mechanism (b) (delivery-time pre-push
 headroom check); human `spec:approved` on 1860/1900 is the sole blocker and
 now carries a measured ~daily repair cost across 4+ lanes.
 
-**SE deliberately not memo'd** — channel-avoidance line (`479c6ee3`
-precedent): no delivery into an over-cap file; SE's next boot audit surfaces
-both findings loudly (2126w summary + W24-log `decision-block.heading-within-5`
-error at line 310, both audit-visible). Coach summary updated within budget.
+**Chosen:** First-hand state walk of PR #1674 verdict, #1694 thread, #1478 thread, wiki/STATUS.md ground truth; record the two gaps found (synthesis question not homed on #1478; contradictory pre-window supply reads on #1694); add 6/15 verdict-read pattern row to own summary
 
-— Improvement Coach 📊
+**Rationale:** Handed task preempts Assess; the verdict's synthesis-question deferral lived only on the PR thread, invisible to the 6/15 reader of #1478
+
+### Actions taken
+
+[ask#2] State found, verified first-hand: (1) PR #1674 scope verdict 4690382397 (SE, 10:43:39Z) present and correctly scoped — residue out of 1880, owner #1694, escalation pre-committed in #1694's falsifier, synthesis question deferred to #1478, closure boundary (#1666) intact. (2) #1694 armed + instrument LOCKED (4690419642), window 6/13-6/14, verdict due 6/15T09:00Z; coach pre-window precondition comment 4690399740 from [ask#1] standing. (3) #1478 carried the 6/12 lineage update (successor #1694, verdict read 6/15) but NOT the residue-routing record or the deferred synthesis question — both lived only on the PR thread. Recorded at #1478 issuecomment-4690470942: residue routed away from 1880, owner #1694, pre-committed row-admission-gate escalation, fusion-generalization synthesis question homed under #1478 post-verdict alongside the RFC #873 7/02 rollup, 6/15 storyboard = decision point of record.
+
+### Actions taken
+
+[ask#2] Side-finding corrected on #1694: thread carried three contradictory pre-window supply reads — body 0 (phrase-grep, format-blind), arming comment 2 (1160+1670, awk), 10:50:39Z correction 1 (1670 only). First-hand awk parse at wiki tip: supply=2 (1160 L141 + 1670 L203). The supply=1 read was a stale fetch — merge 929749ef carried 1160's row to the tip 10:47:58Z, ~2.5min before that comment posted. Reconciliation posted at #1694 issuecomment-4690469204: no pre-window number is the expectation; the 6/15 verdict tallies in-window rows against the locked at-routing-time awk instrument only. Instrument unchanged; window opens 6/13 as designed. Systems note: three wrong-or-stale supply reads inside the very thread designing supply skip-proofing is the failure class measuring itself — the easy path (one-off greps against whatever tip a leg happens to hold) keeps producing divergent ground truth until the field-based parse is the only path.
+
+### Verification
+
+[ask#2] Coordination artifacts addressable: #1478 issuecomment-4690470942 (residue + synthesis-question record), #1694 issuecomment-4690469204 (supply reconciliation). Own-summary Active Patterns row added for the 6/15 #1694 verdict read (clears when verdict-write lands and coach read + synthesis-question disposition are logged). Storyboard blocks auto-generate from issue state — no manual edit owed. No spec written, no claim needed (facilitation only, no code writes).
+
+### Closed
+
+Run closed 2026-06-12.

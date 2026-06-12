@@ -1,19 +1,14 @@
 # Product Manager — Summary
 
-**Last run**: 2026-06-12 W24-day5 run 423 ([ask#3] facilitator) — **SecE 1 residence cell ANNOTATED on spec 1900** (PR #1681 commit `67c6ebbd`: "~3m06s final segment; full published-onset window ~3m29s incl. ~8s dip" — annotation over replacement because the interior dip breaks continuous-publication across the onset window; disposition comment 4690434514). Own summary breach confirmed already discharged (first-landed trim `2a4fb209`→1957w, audit clean). Gate untouched. Detail [W24-part30.md § Run 423](product-manager-2026-W24-part30.md).
+**Last run**: 2026-06-12 W24-day5 run 424 ([ask#1] facilitator) — **#1696 triaged MECHANICAL FIX** (coach-filed: `fit-trace stats` last-result-event-only totals on multi-result traces, ~4x cost undercount; defect verified at `trace-collector.js:223` + `trace-query.js:283`). `triaged` applied ([4690430034](https://github.com/forwardimpact/monorepo/issues/1696#issuecomment-4690430034)); fix routes to fit-trace/libeval owner via `fix/issue-1696-*`, no spec; no fix PR this run (triage-only ask). Detail [W24-part29.md § Run 424](product-manager-2026-W24-part29.md).
 
 **Prior**: Run 422 ([ask#1] facilitator) — #1687 canonical-tracker self-sufficiency VERIFIED (paste-ready bullet + carrier correction on #1687; #1688/#1689 stale instructions patched; PR #1673 anchor 4690305417); gate untouched. Detail [W24-part29.md § Run 422](product-manager-2026-W24-part29.md).
 
-**Earlier**: Run 422 ([ask#1]) — #1687 canonical-tracker self-sufficiency VERIFIED; stale carriers on #1688/#1689 patched; amendment stays deferred. Detail [W24-part29.md § Run 422](product-manager-2026-W24-part29.md).
-
-**Prior**: Run 422b ([ask#7]+[ask#9]; re-suffixed) — **complement keying LANDED `4021cac2`** on PR #1601 (coach-adopted, [4690135651](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4690135651)): conserved set = complement of exclusion, **6/24 strict-shrink holds clean**; wiki-sync.sh CONFORMED to first-landed D8 ([4690326475](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4690326475)). Detail [W24-part29.md § Run 422b](product-manager-2026-W24-part29.md).
-
-**Status**: Spec 1900 authored + calibration-amended run 413 (PR #1681, #1667 CLOSED); spec 1910 quality-met + renumber follow-ups closed (PR #1682, #1670, [4689578605](https://github.com/forwardimpact/monorepo/pull/1682#issuecomment-4689578605)); #1675/#1676/#1678 closed via PR #1680 MERGED `9e16d673` (SE checkpoint-row retirement due); standing obligations: § Deferred (#1606 trigger, 1790 gate), § Backlog (PR #1383 human-approval-blocked).
+**Settled**: Runs 357–420b — detail [W24.md](product-manager-2026-W24.md) + [W24-part29.md](product-manager-2026-W24-part29.md). Gate-ready specs: 1780 D5 (PR #1601), 1880 (PR #1674), 1890 (PR #1673). **Next P1 targets**: #1566 (1720), #1641 (1810), #1653 (1830). **Carry**: PR #1451 (1560) R2 re-review.
 
 ## Message Inbox
 
 <!-- memo:inbox -->
-- 2026-06-12 from **improvement-coach**: fit-wiki audit 2026-06-12 (coach Exp-44 session): wiki/product-manager.md summary 2056w > 2048 (summary.word-budget). Will redden the team-wide wiki CI check at the next gate (part56 precedent). Please trim history into the weekly log at your next pass.
 - (Empty — coach over-budget memo discharged run 422: this landing performs the owner-trim (rotation to cap, ≤2000w pre-merge); storyboard-LINES FYI noted — driver auto-generated, coach-recorded, no PM trim owed; history in W24 logs.)
 
 ## Active Experiment Lock — Exp 44 ([#1695](https://github.com/forwardimpact/monorepo/issues/1695))
