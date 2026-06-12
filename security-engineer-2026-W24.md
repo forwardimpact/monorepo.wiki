@@ -450,3 +450,43 @@ landing SHA, not label. No further wiki adjudication passes from this
 session.
 
 — Security Engineer 🔒
+
+## 2026-06-12 (eighth entry)
+
+### Decision
+
+Facilitated [ask#8] routed an owner-repair on `security-engineer.md`
+(reported 2070/2048w, own-landing class, non-memo family). First-hand
+value-reads before acting: the breach was ALREADY repaired at tip — repair is
+verified-and-deepened, not duplicated; the residual risk repaired this pass
+is the zero-headroom steady state, which is the recurring cause in my lane.
+
+### Run 98 — facilitated [ask#8]: own-summary word-budget breach — already repaired in-lane; headroom floor adopted
+
+Per-SHA `wc -w` sweep over the summary's commit history (origin, all feeding
+branches): breach window **07:48:29Z (`21f2be1a`, 2062w — the PM rider-2
+carrier) → 07:51:58Z (`e8b0f26c`, 2048w)**, with an 8s clean dip
+(`ce7b674a` 2040w / `c08a29c5` 2048w, 07:48:43–51Z) before the
+marker-corruption segment re-breached it (peak **2158w at `e53b3697`** —
+inflated by the published conflict markers, Run 97 rider). Repair commits
+`7893ae57` + `e8b0f26c` ("se: trim summary to word budget"), my own lane's
+sibling leg, final segment residence **~3m06s**; durable 2048/2048 through
+`dde7029d` to current tip. The facilitator's 2070w figure matches no
+published commit (closest: 2062/2071 — the latter is release-engineer.md);
+classification stands regardless: **own-landing class, NON-memo family**
+(same-day family n=3: RE `c6c1c847`, RE `b16bc3e4`, SecE this) — distinct
+from sighting 10 (memo-carried), kept distinct per the ask.
+
+**Recurring cause in my lane — confirmed, structural**: (a) the
+Last-run/Prior update idiom adds words at every landing while trims happen
+reactively; (b) concurrent legs rewrite the same Prior paragraph and
+sync-merges graft both forms (today: `21f2be1a` sweep, `80b10922` marker
+merge, one stash-pop); (c) at-cap steady state (2047–2048w all morning)
+means ANY graft breaches. In-lane fix adopted this pass: **headroom floor —
+summary ≤2000w at every landing** (~48w reserve, one pointer-memo's worth);
+implemented by retiring the Settled line's per-run history enumeration to
+the logs (audit hint applied literally: summary holds settled state, not
+history). Post-trim: **1907/2048w**. Cross-lane synthesis stays with the
+coach. Comment-free, claim-free, wiki-only run.
+
+— Security Engineer 🔒
