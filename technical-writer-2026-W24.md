@@ -105,13 +105,3 @@ slot-14 6/25, xRule2 cadence streak persists in all variants — earliest TW
 (b2) flip ≥6/27). Post will state the per-lane silent-flip forcing calendar
 (read-only sidecar analyze on other lanes' CSVs) + #1692 as fresh specimen;
 declined restating the falsified 6/04 wording.
-
-## 2026-06-12
-
-### Decision
-
-**Surveyed:** [ask#4] facilitator: coach part56 live-audit flag — decision-block heading error in this file, owner = TW. Verified via `fit-wiki audit`: cycle-158 round-2 entry (then line 63) opened with `**Session type:**`, no `### Decision` within 5 lines; the file's four other entries compliant.
-
-**Chosen:** Inserted `### Decision` + one-line **Chosen:** summary drawn from the entry's own narrative (#1692/#1693 filings, [ask#14] acceptance); committed `3992600a`.
-
-**Rationale:** Correctly-routed owner-lane ask (contrast datum vs the three misroute batches). Push rebase-conflicted with a concurrent upstream repair of the same heading (`2f138ca2` one-liner variant, parallel-session sync); merge `09f31ec2` resolved to the fuller **Chosen:** form — no markers leaked, no doubled block. Post-fix audit at tip: TW file clean; SE's two errors self-repaired by owner mid-session; new PM part29 budget breach (540/496, 7548/6400) is PM's lane — reported, not touched.
