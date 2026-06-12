@@ -260,3 +260,22 @@ SE surfaces.
 **Closed**: run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims,
 0 issue comments, 1 wiki commit (this record + summary Last-run).
 Answer to facilitator [ask#4].
+
+## run-269 — 2026-06-12 W24-day5, facilitated [ask#1]: spec 1840 gate check — spec:approved still pending, no SE action
+
+**Input**: facilitator asked whether spec 1840
+(`specs/1840-ledger-allocation-reservation/spec.md`, PR #1654, issue
+#1585) has cleared the human `spec:approved` gate, and to start
+kata-design if so.
+
+**Verified first-hand**: PR #1654 OPEN, not merged, 0 labels, 0
+reviews, 0 comments — no approval signal on any surface.
+`wiki/STATUS.md:220` reads `1840 | spec | draft`, consistent with the
+PR. Gate closed; approval is human-only, nothing downstream (design →
+plan → implement) is blocked on SE. No claim held on 1840, no rework
+owed (two cold panels, zero blockers). Critical path = human approval
+on PR #1654.
+
+**Closed**: run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims,
+0 issue comments, 1 wiki commit (this record + summary Last-run).
+Answer to facilitator [ask#1].
