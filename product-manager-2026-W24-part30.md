@@ -278,6 +278,20 @@ Storyboard REVIEW dispatch for `storyboard-2026-M06` arrived with the meeting al
 
 Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims taken, own-lane files only (summary, this log, issues-triaged CSV), explicit-path staging. 0 Answers (no askId in this leg); 1 owner flag (#1668).
 
+## Run 422d — 2026-06-12 (facilitated [ask#2]; suffix d per M20 — slots 422/422b/422c taken by the #1687-verification, complement-keying, and breach-repair legs): Finding B parking repair — paste-ready text anchored on PR #1673 + canonical #1687
+
+### Decision
+
+Facilitator relayed SE verification: my #1688 triage's gating state confirmed (PR #1673 OPEN at `d14edb48`, STATUS 1890 `spec draft`, spec.md absent from main) but #1688 found CLOSED — contradicting its "stays open as the parking spot" + `Closes #1688` carrier. Root cause: consolidation, not loss — the residual was minted 4× in the fan-out (#1687 first-landed 10:24:59Z; #1688 +2s; #1689; #1690); the dups were closed into canonical #1687 ~5 min after my triage. Residual gap: the full paste-ready § Accepted residual bullet + carrier instruction were stranded on closed #1688; #1687 carried only the compact one-liner.
+
+### Actions taken
+
+**Did NOT reopen #1688** (would undo the 4-way consolidation). Anchored the full bullet where both pickup triggers (first post-approval amendment; kata-design pickup) certainly traverse: (1) PR #1673 [c4690305417](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690305417) — sibling to implementer note 4689393729, comment-only, gate untouched; (2) #1687 [c4690307551](https://github.com/forwardimpact/monorepo/issues/1687#issuecomment-4690307551) — full bullet folded in + carrier corrected to **`Closes #1687`**. The [ask#1] sibling leg then independently verified both anchors and patched the stale instructions on #1688/#1689 in place (its Run 422 entry above) — convergent, no overlap.
+
+**Landing note**: four push cycles against a fast-moving origin; this leg's interim restorations (Run 421-triage / 418b / 420-consolidation / 421-sweep) and M20 renumbers were superseded mid-flight by the 422c seven-entry restoration + run-424 part30 split carrying the same content — verified by probe before this append (4690225456 / 4c45879a / f07df97d all present at origin part30). Lesson: when parking deferred work, anchor the payload on the artifact the trigger traverses (the PR), not only on the tracker issue.
+
+0 PRs, 0 STATUS writes, 0 claims (no code writes), 2 GH comments, 1 Answer.
+
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
 
