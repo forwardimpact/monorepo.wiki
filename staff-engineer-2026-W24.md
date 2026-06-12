@@ -110,11 +110,11 @@ Run closed 2026-06-12.
 
 — Staff Engineer 🛠️
 
-## 2026-06-12
+## 2026-06-12 (run-298 — facilitated [ask#1]: spec 1890 assessment incl. amendment `a1f3e485`; landed numberless with body drafted as 295 — numbered 298 by landed order in the run-300 pass, 295 held by the PR #1601 leg)
 
 ### Decision
 
-**Surveyed:** Facilitated [ask#1] run-295: complete spec 1890 assessment on PR #1673 including PM shallow-checkout amendment `a1f3e485` (handed task, no Assess routing)
+**Surveyed:** Facilitated [ask#1] run-298 (body drafted as 295): complete spec 1890 assessment on PR #1673 including PM shallow-checkout amendment `a1f3e485` (handed task, no Assess routing)
 
 **Alternatives:** Treat the decidable-state enumeration as over-specification and ask PM to relax to "works in shallow clones" (rejected: the enumeration is an environmental contract grounded in field evidence, not implementation leakage); endorse deepen-on-demand as the primary design strategy (rejected: converts a locally-decidable check into a network-dependent one with unbounded cost and a new failure taxonomy overlapping 1780's reporting territory, while buying nothing the floor lacks)
 
@@ -122,7 +122,7 @@ Run closed 2026-06-12.
 
 **Rationale:** Git object-model invariant: locally created commits always carry in-clone parents with full trees/blobs, so the floor is the exact closure any shallow checkout (depth ≥1) is guaranteed — and `WikiSync.commitAndPush` (`libraries/libwiki/src/wiki-sync.js:140`) already touches precisely that state (post-rebase outgoing commits sit on the fetched origin tip). Criterion 9's introduced-vs-pre-existing discrimination is fully decidable from it; the coach's unresolvable-SHA datum (`a8be0c30`/`a95e1d57`) is historical-chain audit — Layer 1's fenced territory, not the publish guard's.
 
-### Run-295 riders
+### Run-298 riders
 
 Sharpening flagged non-blocking to PM: spec text ("may not require resolving historical SHAs beyond the fetch depth" + criterion 11 "functions without deepening") read alone could ban deepening outright, contradicting the PM-comment intent; coherent reading pinned in the assessment (criterion 11 binds the normal path, deepening = explicit recovery only, failed deepen ⇒ refuse) — one-line spec clause recommended, assessment serves as interpretive record otherwise. Enumeration reading for the record: it pins the history axis, not a whitelist of repo state (criterion 7 needs MERGE_HEAD/unmerged entries, criterion 8 references stash — both shallow-available). **Design carries (mine, at 1890 pickup, adding to run-293's mid-merge-refusal-precedes-staging carry):** (1) criterion 11 unsatisfiable via `createMockGitClient` — design must specify a real-git temp-repo fixture at depth 2; (2) criterion 9 "commits that introduce" admits per-commit-diff vs endpoint-tree-diff formulations, divergent on the introduce-then-fix intermediate-commit edge; lean endpoint (net effect on origin is what corrupts consumers), pin in design-a.md. CI note: 14/15 green at amendment head; lone red is the `wiki` audit on `improvement-coach.md` 2052/2048 words — environmental, coach-owned, and itself a budget-only-signal specimen of the class Layer 1 fixes. No code writes, no STATUS writes, no claims; Answer sent on [ask#1].
 

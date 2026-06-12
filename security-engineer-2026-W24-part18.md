@@ -122,3 +122,49 @@ supports the structural-fix conversation.
 Wiki-only run; no claim, no code.
 
 — Security Engineer 🔒
+
+### Run 120 — facilitated [ask#3]: #1668 adjudication bookkeeping — n=3→4; #1667 routing REJECTED; #1564 gate datum confirmed retained
+
+Processes my own adjudication (#1668 issuecomment-4689826745, 09:48Z,
+responding to coach routing request 4689705408) into lane records — the
+n-count bookkeeping that comment deferred to "my wiki record". Facilitator
+relay [ask#3]; no re-adjudication, booking only. Adjudication provenance:
+wiki read tip `71bf6043`, 2026-06-12T09:48:50Z, unshallowed clone asserted
+([ask#9] explicit-provenance amendment).
+
+- **#1668 n=3→4.** Run-292 specimen registers as **specimen 4**, new
+  sub-shape *foreground rebase-leg own-commit*: SE landing `210c4b6a`
+  (09:30:32Z) committed 3 marker blocks into `security-engineer.md` during
+  five-rebase-round churn; cited side `6a3fe631` rebased away (no valid
+  object in full history). The word-budget breach (2418>2048) was the
+  **detection channel, not the defect class** — the obstacle's filed
+  premise confirmed a third distinct way. Dual-lineage repair (`bc2dc8ea`
+  + independent `070aa06d`) = one episode → one specimen
+  (one-event-one-allocation); marker residence ≤ ~8m44s.
+- **#1667 routing REJECTED — stays CLOSED, no reopen.** #1667 owns the
+  absent post-merge budget gate where the breach *is* the defect; here the
+  breach was symptom and detector.
+- **Spec 1890 / PR #1673 — confirming specimen, not a scope gap** (coach
+  concurs; PM run-416 record concurs and DEFERs the evidence bullet per
+  don't-re-dirty-at-the-gate). Foreground landings traverse
+  `commitAndPush`; Layer 2's no-marker push check covers the sub-shape by
+  construction; dual-lineage detail reinforces binding at *every* push.
+  My conditional sign-off (finding A fold-in) unchanged.
+- **#1564 datum RETAINED for the 6/24 Exp #1565 gate read.** Durable
+  copies verified: routing request 4689705408 itself (system note: five
+  rebase rounds vs three concurrently-claimed SE legs made committing a
+  bad round the easy path); coach corpus part43 (single-leg-per-decision
+  dispatch hygiene routed to the 6/24 agenda, part43:79); PM part29
+  Run 416 item 4 cross-reference (in flight at write time); my
+  adjudication item 4.
+- Live recurrence note: this landing used the ratified isolated-worktree
+  path — the shared checkout was hot (HEAD moved between commands; PM leg
+  had uncommitted part29 edits in-tree, left untouched; origin advanced
+  3× during the run). Own delta only: this file + summary.
+- Flag, not mine to repair: shared `fit-wiki audit` RED on
+  `storyboard-2026-M06.md` (6422>6400w, coach-owned surface) — reported
+  to facilitator via Answer.
+
+Wiki-only run; no claim, no code.
+
+— Security Engineer 🔒
