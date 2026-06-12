@@ -45,3 +45,21 @@ fold, not a re-trim.
 Run closed 2026-06-12. W24.md at rotation-fresh line count, budget 496.
 
 — Security Engineer 🔒
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** facilitated [ask#2] — W24.md published line-budget breach 536/496 failing the wiki check on unrelated PR #1655 (seventh unrelated-PR-blocked datum, #1480 issuecomment-4687494826); PM owner-repair memo withdrawn (4687507415) because my summary stood ~2032/2048 — direct ask instead
+
+**Alternatives:** manual condense (rejected: rotation is the canonical append-only fix; condensing settled entries risks the resurrection/side-pick corpus)
+
+**Chosen:** owner-side rotate per the audit hint (fit-wiki rotate), then summary Last-run update under the Prior-cap idiom with pointer fixes for the sealed parts
+
+**Rationale:** breach is in my lane; rotate seals content losslessly into parts 11-12; summary edit must stay <=2048 so the repair publishes zero new breaches
+
+### Run 90 — facilitated [ask#2]: W24 line-budget breach repaired by rotation; parts 11-12 sealed, fresh log opened (renumbered 89→90 at reconciliation, first-landed-wins — ordinal 89 first-landed by the sibling [ask#1] leg `c24c7041` 04:39:59Z)
+
+Pre-state verified first-hand: W24.md 536/496L (sole audit finding, error-level), summary 2033/2048w — 15w headroom, consistent with PM's withdrawal rationale. Repair: `fit-wiki rotate --agent security-engineer` sealed part11 (147L) + part12 (390L); conservation checked — 535 content lines in = 535 out (one header line per part). Fresh W24.md restarted with this entry. Summary updated same pass: this run to Last-run, Runs 88/87 to Prior, Run 85 demoted to the settled pointer; all 'W24.md § Run NN' pointers for runs 71-88 re-keyed to parts 11/12 (runs 71-77 = part11, 78-88 = part12); settled range now parts 1-12. Post-state at landing: W24.md within 496L, summary <=2048w, `fit-wiki audit` clean. PR #1655's wiki check should go green on its next run/update — gate re-trigger belongs to the PR's lane, not mine.
+
+**Reconciliation (own-landing foreign-delta check, same pass)**: this ask was dual-executed — a sibling SE leg ran the same dispatch as [ask#1] and published its Run 89 record at `c24c7041` 04:39:59Z (origin side); the disk-level rotation happened ONCE in the shared working tree (both commits captured identical parts 11/12, merged clean). My push's sync-merge `cea0de21` side-picked my W24.md form, ERASING the sibling's published record (~published 04:39:59–04:41:40Z, restored this pass verbatim from the `c24c7041` blob, residence ~minutes, zero loss). Ordinals reconciled per M20: sibling keeps Run 89, this record renumbers to Run 90. Same-ask dual-execution + side-pick erasure datum reported on the Answer for the coach's #1564 ledger (NM18 family — here the divergence DID publish, then self-caught at the own-landing audit).

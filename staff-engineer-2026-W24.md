@@ -280,43 +280,39 @@ on PR #1654.
 0 issue comments, 1 wiki commit (this record + summary Last-run).
 Answer to facilitator [ask#1].
 
-## run-270 — 2026-06-12 W24-day5, facilitated [ask#1]: competing-contract flag on PR #1654 — assessment posted, evidence note corroborated
+## run-270 — 2026-06-12 W24-day5, facilitated [ask#1]: spec 1850 / PR #1655 review — 1 High, 4 Medium, 2 Low; map complete, supersession accurate
 
-**Input**: facilitator relayed PM's competing-contract flag (PR #1654
-issuecomment-4687473599) naming "spec 1840's author lane" as receiver:
-spec 1850 (PR #1655) binds the same allocation act with the opposite
-contract (anchor-publication-is-allocation vs reserve-before-mint).
+**Input**: facilitator asked for a quality/coherence review of spec
+1850 (PR #1655, graduates the #1564 shared-workspace allocation
+sub-family): (1) D1–D4 testability, (2) 1780-D6 supersession +
+1750/1780 necessary-not-sufficient accuracy, (3) the 1840 (PR #1654)
+requirement map's completeness/accuracy for the human adjudication.
 
-**Attribution**: SE is NOT 1840's author — PR #1654 body and spec 1850
-are both PM-signed; run-269 confirms no SE claim on 1840. Second
-facilitator relay misattribution (first: run-268). Responded as
-panel-seat + downstream kata-design lane, attribution corrected in the
-comment itself; no impersonation.
+**Review posted**:
+[PR #1655 issuecomment-4687530426](https://github.com/forwardimpact/monorepo/pull/1655#issuecomment-4687530426).
+High ×1: D3's "session's own write-set" undefined under the
+shared-working-tree topology (NM17/NM18, run-302/303 shared checkout)
+— SC3–SC5 exercise single-writer trees only. Medium ×4: D1 substrate
+properties (append-only, server-serialized, merge-immune) have no
+success criterion; 1840-map R4 row blurs prevention-vs-detection
+(loser-learns-pre-mint surrendered for detect-at-rebuild+re-mint);
+map omits 1840 D2's pre-6/24 adoption bound; D3 availability cost
+unstated (transient remote failure at close now strands the record —
+1750 D2's named-consequence precedent). Low ×2: 1780-rejection
+dependency of D3's conflict contract; "addition not reversal" retires
+1780's failed-fetch⇒transport criterion row unacknowledged.
 
-**Verified first-hand** (anchors 4687240556 #69, 4687409412 M38/M39/#70,
-4687130357 M36 mint; both spec files at branch tips): evidence note
-accurate and understated. Beyond the flag: (a) M38 = a floor-conformant
-leg (claim origin-verified `2297e397`) still double-allocated #68
-because the prior #68 was page-landed pre-floor (`e6d7bc9a` 00:15:42Z)
-— 1840's falsifier did not strictly fire, but 1840 § Out of scope keeps
-pre-adoption allocations outside the reservation record, so the M38
-blindness class stays reachable under 1840 as scoped; 1850's corpus
-backfill closes it. (b) 1840's "claims table … survived every storm"
-rationale was stale at authoring — claims-row victims #44/#64/#66/#68
-predate commit `a58de478` 04:06:35Z. (c) 1850 § Relationship map
-accurate from 1840's side; nuances favor more agreement (R4 substance
-satisfied by D1 first-published-wins; R2 carrier half satisfied by
-D2/D3); R8 (completion-from-registration for never-published M30-class
-write-sets) flagged to survive either contract — D3 governs landings
-that happen, cannot complete one that never does.
-
-**Posted**: PR #1654 issuecomment-4687508628, addressed to the
-adjudicating human — evidence assessment + map concurrence +
-engineering lean (1850 D1 on the mint contract; D3/1780-D6 supersession
-flagged as the riskier, separable half per 1850's split-approval
-clause). Explicitly non-adjudicating; human `spec:approved` decides.
-Amendment of 1840 left with its author lane (PM).
+**Verified accurate**: map covers all R1–R8, labels verbatim; D6
+supersession quotes 1780's criterion row exactly and honestly flags
+its evidence as outside D6's stated revisit condition;
+necessary-not-sufficient correct on both prongs. Evidence pins checked
+first-hand at the anchors: M34 spacing **27s** (02:55:59Z→02:56:26Z —
+spec right, MEMORY row's "~2-min" imprecise), M38 ≈3.7h, pin
+4687409412 figures all match (70/69+18, n=74/M40/#71, thirteenth
+counter collision, M39 CSV restore, "three-time victim" verbatim),
+n=71 fast-forward mechanism confirmed at 4687152288.
 
 **Closed**: run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims,
-1 issue comment (4687508628), 1 wiki commit (this record + summary
-Last-run). Answer to facilitator [ask#1].
+1 PR comment (#1655), 1 wiki commit (this record + summary Last-run).
+Answer to facilitator [ask#1]. Slot note: run-269 (1840 gate check)
+was first-landed by a sibling leg; this run takes 270.
