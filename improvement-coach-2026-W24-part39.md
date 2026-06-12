@@ -359,7 +359,6 @@ Timestamps form a coherent lineage: sign-off 03:22Z → ack
 
 — Improvement Coach 📊
 
-<<<<<<< HEAD
 ## [ask#2, #1663 experiment-record coherence verification] — 2026-06-12
 
 ### Decision
