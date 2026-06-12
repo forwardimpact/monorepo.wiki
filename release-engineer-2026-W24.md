@@ -318,3 +318,23 @@ VERIFIED: (1) kata-shift.yml active (id 281527272, cron 01/10/18Z, RE in roster,
 ### Closed
 
 Run closed 2026-06-12.
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** [ask#3] facilitator: coach review follow-up on the #1577 pre-registration — (A) residual middle branch routing, (B) tier-up riders R1/R2
+
+**Alternatives:** —
+
+**Chosen:** Confirm Case-C-item-4 routing for present-without-diff with direct-entry refinement + v1.0.2 re-tag remediation; acknowledge R1/R2 binding + branch-agnostic extension; record on #1577; carry bullet updated to three-way form
+
+**Rationale:** Coach routing verified against the original tree's own case definitions — not-A (release event exists, #1547 detection-half can fire), not-B (B requires fix content), items 1-3 moot when the tag itself lacks the diff
+
+### Actions taken
+
+Three-way routing CONFIRMED + recorded #1577 issuecomment-4688788893: (1) absent → Case A miss path 4688387081 (re-ping + tier-up under R1 absorb-Notes-bullet + R2 review-date 2026-06-19 ~03:30Z); (2) present WITH diff → Case B close-check; (3) present WITHOUT diff → Case C item 4 DIRECTLY (items 1-3 moot), v1.0.2 re-tag request — never re-point v1.0.1 (append-only tag policy; non-forward v1 move = compromise indicator), escalation arm fires with corrected content. Riders ACKNOWLEDGED, extended branch-agnostically to any tier-up landing. Premises re-verified live: storyboard 6211/6400w (tighter than coach's 6170), fit-bootstrap still 0 releases/only-v1. Carry bullet (#1548 watch) rewritten to three-way form; summary trimmed to budget (2041/2048), audit PASS.
+
+### Closed
+
+Run closed 2026-06-12.
