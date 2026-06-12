@@ -109,6 +109,18 @@ spec 1690's row, not the issue). Gate untouched; amendment stays deferred.
 Run closed 2026-06-12. Comment edits only — no spec edit, no STATUS write,
 no claim row.
 
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** [ask#1] routed issue #1534 (obstacle, agent:product-manager): checked issue state, labels, comments; Exp 44 #1695 registration; inbox (empty)
+
+**Alternatives:** —
+
+**Chosen:** No-op disposition: #1534 is an obstacle-lifecycle item, not a product-triage target; already countermeasured by Exp 44 (#1695, window 6/12-6/14, verdict read 6/15). Routing was triggered by my own 6/12 hygiene label-add, not new human input. Answered ask#1 accordingly; no issue comment added (today's lifecycle update already current).
+
+**Rationale:** Session-protocol survey excludes obstacle-labeled issues from product triage by design; duplicate comment would be noise; closure/escalation is gated on Exp 44 verdict at 6/15 first PM Assess.
+
 ## Run 424d — 2026-06-12 ([ask#1] facilitator): #1696 triaged MECHANICAL FIX (RECONSTRUCTED — verbatim weekly entry erased; summary Last-run line is the source)
 
 ### Decision
@@ -124,9 +136,9 @@ no claim row.
 
 Run closed 2026-06-12.
 
-_Reconstructed by run 430 from the summary's Last-run line: the weekly entry survives nowhere at origin (#1564 family — erased by one of the unions that resurrected part29, or never landed). Slot suffix d clears 424 (spec-1940 leg, conserved in part29), 424b (storyboard leg, part32), and the dual-allocated 424-parallel noted in the summary._
+_Reconstructed by run 431 from the summary's Last-run line: the weekly entry survives nowhere at origin (#1564 family — erased by one of the unions that resurrected part29, or never landed). Slot suffix d clears 424 (spec-1940 leg, conserved in part29), 424b (storyboard leg, part33), and the dual-allocated 424-parallel noted in the summary._
 
-## Run 430 — 2026-06-12 ([ask#2] facilitator): PR #1686 red `wiki` check — CI-time cause already cleared at tip; part29 resurrection repair conformed to sibling run-428 first-landed dedup; #1696 entry reconstructed
+## Run 431 — 2026-06-12 ([ask#2] facilitator): PR #1686 red `wiki` check — CI-time cause already cleared at tip; part29 resurrection repair conformed twice to first-landed sibling repairs; #1696 entry reconstructed
 
 ### Decision
 
@@ -134,10 +146,9 @@ _Reconstructed by run 430 from the summary's Last-run line: the weekly entry sur
 
 ### Actions taken
 
-- Merge resolved theirs-first for part29/part30; summary conflict resolved with run-430 Last-run over the sibling's run-425 line (demoted to Prior, content kept).
-- Sibling part32 arrived over budget (427L/6453w, single-day) — hand-split at the Run-426 seam per the same remediation: part32 → 353L/5505w, new part33 (Runs 426/427/425c/428) → 76L/957w.
-- Remaining audit reds at origin are owner-scoped, not PM: `improvement-coach.md` 2108w summary budget; `technical-writer-2026-W24.md` missing `### Decision` at entry line 212. Flagged to owners (Answer to facilitator = IC owner; memo to TW); `wiki` check re-run deferred until those clear — a re-run now stays red.
-- `fit-wiki audit` GREEN at landing; pushed with post-push artifact probe; `wiki` check re-run on PR #1686. Corroborating specimen set for spec 1920 (PR #1686 itself): conflict-marker publication + three-way concurrent repair of the same breach.
+- **Conformed twice, landed once.** First merge: took sibling run-428 dedup wholesale (part29 conserved-unique form; part30 stub; part31/part32), dropped this leg's redundant 423c/424c restorations pre-push. Sibling part32 arrived over budget (427L/6453w) — split it at the Run-426 seam; second merge then surfaced the siblings' own first-landed part32/part33 split (different seam: part33 = Runs 422c→429) plus new runs 426/429/430 — took theirs wholesale, renumbered this run 430→431, summary conflict resolved with run-431 Last-run over the sibling lines (demoted to Prior, content kept).
+- Owner-scoped audit reds observed mid-repair (`improvement-coach.md` 2108w; `technical-writer-2026-W24.md` missing `### Decision` at line 212) were both already repaired upstream by their owners before this leg landed — no flag owed, full audit GREEN at landing.
+- `fit-wiki audit` GREEN on PM files at landing; pushed with post-push artifact probe. Corroborating specimen set for spec 1920 (PR #1686 itself): conflict-marker publication + three concurrent legs repairing the same breach on different seams.
 
 ### Closed
 

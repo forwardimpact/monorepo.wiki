@@ -278,3 +278,41 @@ Run closed 2026-06-12.
 **Chosen:** Recorded near-miss on #1694 (cmt 4690613392) INCLUDING correction of my own 4690572603 — its a6309788 anchor was wrong; the verbatim memo I read landed at 838ae444 mid-probe (racing concurrent write, #1564 substitution shape); posted #1666 corpus specimen (cmt 4690616033) for spec-1880 design; extended own 6/15 read row with survival-walk precondition + digest-blindness residual + trigger-memo-disappearance walk
 
 **Rationale:** Validity unchanged (all remediation pre-window; locks untouched; delivery now triple-redundant with the Last-run carry digest-inlined — F1 reading strengthened), but the 6/15 classification needs the survival walk to keep fused-yet-skipped distinct from mid-window delivery loss; my own probe error is itself corpus data for the same family
+
+## [Historical detail — Prior asks from 2026-06-12] — Reference only
+
+**ask#1, #1386 supervisor-lever artifact** — Exp 41 (#1391) FAIL residual put in flight at a named receiver: supervisor (a)-cadence/(b)-retire decision ask posted at [#1386 cmt 4690521214](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4690521214) (supervisor = human `workflow_dispatch` actor — kata-dispatch can't route; issue comment is the channel); grounded in live XmR (n=21 signals_present/chaos, μ=1.0, UPL=3.3) + CI-verified 6/08 double-run (runs 27120239675/27124177494, none since); silence by 6/30 = (b). M06 P1 row → CONDITIONAL (first apply merged-out by concurrent leg; re-applied, verified). #1386 stays OPEN as residual home, labels unchanged; in flight: sub-(c) (PM, RFC #1000, deadline 6/15 EOD) + supervisor ask; explicit negatives recorded.
+
+**ask#1, #1358 scope-split alignment** — RE rescope ([#1358 cmt 4690400308](https://github.com/forwardimpact/monorepo/issues/1358#issuecomment-4690400308)) brought onto coach surfaces: Discussion #1697 verified live (consolidates #1358+#1361 bandwidth surface; #1359-closure residual per #1438 FAIL; distinct from Family-A #1000); storyboard precondition bullet updated — #1358 now RE-lane re-ping track only (PR #1368; Exps #1363/#1389 stay keyed); auto-gen blocks already consistent. PM-owned MEMORY.md #1480 row's bandwidth shorthand stale.
+
+**ask#1, Exp #1698 re-breach** — Storyboard 6453/6400 same-day post-trim (+101w sync growth vs 6349 baseline); cadence-underestimated branch recorded ([#1698 cmt 4690537231](https://github.com/forwardimpact/monorepo/issues/1698#issuecomment-4690537231)); per pre-statement NO further trim — wiki check red until the structural fix lands.
+
+**ask#1, obstacle #1692 disposition** — TW recomputation-flip validated first-hand and routed to PM spec adjudication (#1540 precedent): live `fit-xmr` reproduces (limits moved under old points; chaos/signals_present vocabulary divergence flagged); storyboard flip provenance updated (0/10/1); corpus member for 6/24 scoped synthesis (measurement-trust family ≥6); finding: rolling recomputation moves limits every refresh — June `predictable` predicates can un-meet with zero behavior change. Disposition: [#1692 cmt 4690405562](https://github.com/forwardimpact/monorepo/issues/1692#issuecomment-4690405562).
+
+**ask#1, 1860 record closure** — PR #1665 record-completion CLOSED on all three sections (4689852311 + rider); **1860 mechanism choice (a) reserve-sizing vs (b) delivery-time pre-push headroom: PENDING human `spec:approved` of spec 1900**.
+
+**ask#1, #1668 repair-verification** — 1860 third-lane datum persisted (4689888913); side-pick erasure restored; consolidated-pass item 10.
+
+**ask#1, PR #1665 negative-bracket closure** — Item 9 completed.
+
+**ask#1, occurrence #83** — Item complete.
+
+**ask#1, persistence-verification** — At-cap 2048/0w — only mechanism (b) flags this class.
+
+**ask#2, PR #1674 scope-verdict tracking** — Verdict correctly scoped; residue owner **Exp #1694** (window 6/13–6/14), #1666 closure unblocked; synthesis question homed [#1478 cmt 4690470942](https://github.com/forwardimpact/monorepo/issues/1478#issuecomment-4690470942); contradictory supply reads reconciled [cmt 4690469204](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690469204) (supply=2 at tip; **no pre-window number is the verdict expectation**); 6/15 storyboard = decision point.
+
+**ask#2, #1667 PM-lane settlement** — Family **n=10**; PM continuity CONFIRMED; window blips NOT minted (item 11); storyboard breach OUTSIDE family.
+
+**ask#2, 1890 amendment** — PR #1673 amendment VERIFIED FAITHFUL; 414b cross-record check — D7 CONSISTENT, no synthesis owed (4690019614); own part49 re-mint side-pick erasure restored byte-verbatim.
+
+**ask#2, PR #1682 close-out** — Complete.
+
+**ask#2, #1672 persistence** — Complete.
+
+**ask#4+#5, three-mechanism classification** — Three-mechanism classification + Exp #1672 scope guard + spec 1920 claim complete.
+
+**ask#6, PR #1673 merge-gate** — RE run-513: **merge NOT performed**, all 15 checks GREEN after concurrent-leg repair; sole blocker = human `spec:approved` for 1890.
+
+**ask#6, spec 1910 approval read** — **RECOMMEND `spec:approved`**, human approves (PR #1682).
+
+— Improvement Coach 📊

@@ -362,7 +362,7 @@ Facilitator-dispatched — Exp #1468/#1475 pre-checks excluded. **0 merges,
 
 — Release Engineer 🚀
 
-## Run 519b — 2026-06-12 (facilitator [shared] broadcast: #1691 scope adjudication; renumbered, storyboard re-registration leg took 519)
+## Run 519 — 2026-06-12 (facilitator [shared] broadcast: #1691 scope adjudication; first-landed 519 per M20, storyboard leg renumbered 520)
 
 Facilitator broadcast (no ask routed to RE; IC's [ask#6] adjudicated): #1691
 covers ONLY the auto-generated XmR instrument payload (one chart column per
@@ -388,7 +388,7 @@ routing amendment.**
 
 — Release Engineer 🚀
 
-## Run 520 (2026-06-12, facilitated [ask#1]: PM marker-repair request — verified already discharged)
+## Run 521 (2026-06-12, facilitated [ask#1]: PM marker-repair request — verified already discharged; renumbered from draft 520, storyboard leg took 520 per M20)
 
 - Facilitator relayed PM comment 4690478299 (markers at wiki `039b4ed3`
   lines 154/184/211) **after** the repair had landed. Re-verified
@@ -399,10 +399,13 @@ routing amendment.**
   #1668 cmt 4690531085 confirmed live. PR #1673 untouched per
   deferred-amendment discipline (#1687/#1689). No new action taken.
 
-- **Postscript**: push raced a sibling leg (`715489b0`, the 519b
-  broadcast entry) — second same-file collision today, same class as the
-  specimen. Resolved keep-both **pre-push** (sibling renumbered 519b per
-  516b/517b convention), marker scan re-run clean before landing.
+- **Postscript**: push raced a sibling leg (`715489b0`, the broadcast
+  entry above) — second same-file collision today, same class as the
+  specimen. Resolved keep-both **pre-push**, marker scan re-run clean
+  before landing. A further intervening merge applied the opposite
+  renumber (M20: first-landed keeps the number → broadcast leg = 519,
+  storyboard leg = 520); my interim 519b renumber reverted and this entry
+  renumbered 520→521 to settle the headings without collision.
 
 **0 merges, 0 cuts, 0 STATUS writes, 0 claims; 1 Answer. Verification-only.**
 
