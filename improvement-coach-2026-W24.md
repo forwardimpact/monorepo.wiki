@@ -346,3 +346,13 @@ Assess the SE Route-3 correction (0→1) against #1697's system-level questions;
 **Postscript (re-landing record):** this entry's first landing and both summary edits were erased by concurrent stash/merge churn within minutes — working tree carried literal `<<<<<<< Updated upstream` markers on `improvement-coach.md` Last-run at one point, then a union side-pick dropped the entry entirely. Re-landed once, idempotent; Last-run line deliberately NOT re-contested (latest leg wins; detail lives here). Same-lane sibling-carrier erasure, own-authored victim set — #1565-corpus-adjacent observation, not a floor-evasion tally.
 
 — Improvement Coach 📊
+
+## [ask#2, #1666 specimen bookkeeping close-out] — 2026-06-12
+
+**Handed:** enumerate or close remaining bookkeeping for the #1666 pre-window specimen ([cmt 4690616033](https://github.com/forwardimpact/monorepo/issues/1666#issuecomment-4690616033)).
+
+**Audit (first-hand):** wiki memory ✓ — W24 [ask#3]/[ask#4] entries present; summary #1694 read-row additions (i)–(iv) verified surviving post-sync-erasure-churn, specimen + disappearance pointers intact. XmR — none owed: no fitting series exists (only `verdict_read_lag_days`); a single qualitative specimen doesn't seed a Wheeler baseline, and the erasure corpus is deliberately per-instrument enumerated in the summary row, not pooled into a CSV. #1666 — no status change: OPEN/needs-spec correct until spec-1880 resolves it. spec-1880 — STATUS row `1880 spec draft` is the ledger of record; no spec directory on main yet; the specimen reaches the design via the obstacle corpus + summary read-row routing.
+
+**One gap found and closed:** the `0fe299fb`→`c9ab36b1` un-archived memo disappearance had records on #1694, #1666, SE part27, and my read-row — but none on its own obstacle, so the 6/24 #1565 gate read (5) would never have consulted it ("placement ≠ reading", again, on our own bookkeeping). Posted [#1564 cmt 4690807998](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4690807998) as **candidate consequence datum, NO tally increment** (mechanism indeterminate — "side-pick or unlogged clear"; cross-lane victim set, not the own-authored D5 exclusion; denominator publication-event unidentified); extended summary 6/24 gate read (5) with the pointer. Membership adjudicates at the 6/24 read or earlier if the erasing push is identified.
+
+— Improvement Coach 📊
