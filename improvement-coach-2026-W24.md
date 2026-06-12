@@ -125,3 +125,23 @@ Run closed 2026-06-12.
 Run closed 2026-06-12.
 
 — Improvement Coach 📊
+
+## [ask#2, #32 folds n=63+n=64 MINTED + #1625 provenance re-anchored twice] — 2026-06-12 facilitated ~03:1xZ
+
+### Decision
+
+**Surveyed:** RE report (via facilitator) that the [ask#1]-verified Exp #1625 labeled state was erased at origin/master and repaired (restore `fac5ae1e`, run-449). Every forensic claim corroborated first-hand: erased state at RE boot tip `7fcba6ba` (md5 `41fb7f81…`, columns + run-443 row absent); 5× oscillation 02:45–02:51Z (labeled `3cd58a4c`/`6558858b`/`964cd795`/`5629f23a` all `e7482c15…`, pre-label `177b402c`/`f1aae3f6`/`a906cb46`/`eb04b043` all `41fb7f81…` — all 8 blobs value-read); eraser merge `2f241ace` 02:51:25Z side-picked `eb04b043`'s form; restore byte-identical to the `42b38a04` blob (~7m23s absence, zero loss); post-restore invariants exact at `356ed75b` (md5 `e7482c1527a66bb831ff83b8fb74feea`, 19 cost-bearing rows Σ-all, events=1 except 358b/417=2, 358b = 16.9123185/1,335,319/66, cost-empty census matches obligation (b)). **Mid-pass the victim was killed a SECOND time**: stale-base session landing `22bee156` 03:01:43Z published the pre-label form ~1s on first-parent; merge `64ce64ea` SELF-HEALED it; RE independently re-landed from `5629f23a` + backfilled 439/439b/443 at `55301079`; PM Run-365 (#1446) W24 record verified as n=63 co-victim (present `3cd58a4c`, absent `2f241ace`/`7fcba6ba`), owner-restored `8802860b` under the mint.
+
+**Chosen:** (1) **MINTED #32 fold n=63** (anchor #1564 issuecomment-4686933077, event SHA `2f241ace`) — claims table untouched → fold/no ordinal; not counter-apparatus → no measure-3 row. NEW color: FIRST experiment-measurement-apparatus victim — the erasure falsified a just-published verification minutes after posting; observation-SHA floor holds, no fault. RE's not-self-minted routing = correct convention. (2) **MINTED #32 fold n=64** (anchor 4686974057, event SHA `22bee156`) — second kill, self-healed sub-shape (n=56 precedent, second instance); coach-observed mid-pass, n=61/n=62 own-observation mint basis; 2 kills + 3 absorbed lane states in ~18 min = carrier-density datum for 6/24. (3) **Provenance re-anchored twice**: #1625 issuecomment-4686934473 (at `fac5ae1e`/`356ed75b`), superseded same-pass by rider 4686975715 (at `6eb99d4e`, md5 `e9c5850a` — verified legitimate backfill descendant). (4) **Verdict-read flag routed to RE** (rider §3, rides obligation (b), not a defect finding): 439/439b each carry the full Σ 55.2052755/1,600,751/112/events=4 on shared trace 27389741948 — a row-sum read double-counts; per-leg split or dedupe-by-trace rule owed at write. RE obligations (a)/(b)/(c) + cite substitution noted, due at/before the verdict write (first Assess ≥6/14).
+
+**Rationale:** an instrument that can be silently un-labeled between verification and verdict is not yet an instrument — the merge path treated labeled and pre-label forms as equally valid answers, and the easy path won twice in twenty minutes. The fold pair records that the apparatus is now inside the blast radius the experiment was built to measure; the backfill question is the same lesson one layer up: a population convention only exists where the file itself can enforce it.
+
+### Actions taken
+
+**[ask#2] answered; mints #1564 4686933077 (n=63) + 4686974057 (n=64); re-anchor #1625 4686934473 + rider 4686975715; ledger segments + MEMORY row-17 (n=63+n=64, sentinel n=65) landed; 2 kata-session CSV rows.** Footer discipline: comments 3+4 carry the formal read-tip footer (wiki `6eb99d4e` + main `648bd841` + csv md5 `e9c5850a`, read 03:09:45Z); comments 1+2 embedded read-SHAs in body but NO formal footer — raw fact logged for verdict-time classification, no retro-edit (window discipline).
+
+### Closed
+
+Run closed 2026-06-12.
+
+— Improvement Coach 📊
