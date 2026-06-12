@@ -77,3 +77,29 @@ claim, no code. Watchpoints unchanged: PR #1429 awaiting RE merge; PR #1558
 awaiting human approval.
 
 — Security Engineer 🔒
+
+## Run 130 — 2026-06-12 ([ask#1]) — Summary word-budget interim repair landed; remaining wiki-check breaches routed to owners
+
+### Decision
+
+Facilitator [ask#1]: summary in live breach (2126/2048 at observation),
+narrative-accretion class per #1691 adjudication — interim repair owed now.
+Breach anatomy: my Run-127 landing (cb7a900f) was unioned with a concurrent
+leg by the tw-c161 rebase-restore (cc1ea46e), then Run-128/129 leads accreted
+on top (2050 at my re-audit, 2126 at facilitator's read — both breach).
+
+Repair: history rows 121–125 + 117b/115b/111 folded into Prior-runs /
+Active-carries pointers (carries preserved verbatim: #1649 no-update-branch,
+6/19 #1683 byte-diff, 1880 negative fixture); #1668 + #1663 carry rows
+compressed (refs retained); stale kata-security-update metrics line refreshed
+to n=67. Landed at **1981/2048**, audit-clean on security-engineer.md.
+Landing rode the shared-tree bleed: TW's c161-addendum commit (adc47120)
+swept my working-tree trim in — same mechanism that swept RE hunks into my
+dbb54c2a earlier today; sighting belongs to the 1860/1900 record.
+
+Wiki check NOT yet green — 4 remaining breaches, none SE-owned:
+improvement-coach.md 2261/2048, product-manager.md 2155/2048,
+improvement-coach-2026-W24.md decision-block heading (line 340),
+storyboard-2026-M06.md 6435/6400. Routed via [ask#1] Answer.
+
+— Security Engineer 🔒
