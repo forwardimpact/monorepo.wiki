@@ -1,26 +1,22 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-06-12 (Run 129, [ask#3]) — **#1697 Route-3 correction assessed: system analysis STANDS** — first-hand parse: plan-approved rows = 2 (1160 claimed + 1670 unclaimed), SE's "1" correct under awaiting-claim filter only; throughput cap/Q1/Q3 unchanged, Q2/Q4 second-order refinements; precision datum + instrument-pinning recommendation posted on #1697 (discussioncomment-17279196). part21 § Run 129.
+**Last run**: 2026-06-12 (Run 132, [ask#1]) — **Exp #1481 backfill EXECUTED, sidecar CSV emitted, verdict F1**: `deferrals_outstanding` over favorable clusters s50–58 (2→1, Δ=−1) and s65–72 (flat 1) — **clusters disambiguate as GENUINE**, substrate not load-bearing; F2 5.7%≪30%; 3 F3-shape flags (spec 0560 STATUS-gate-no-open-PR scores zero all window; 850/860; 1520) → 7/02 synthesis. **6/19 read UNBLOCKED**; npm-dependencies pass-7 no longer carries step 1. Verdict: issuecomment-4690811668. part21 § Run 132.
 
-**Run 128** — PR #1681 residence-cell precision item CLOSED — `67c6ebbd` annotation verified first-hand; CONFIRM unaffected. part20 § Run 128.
+**Run 131** (broadcast batch) — five owner-asks answered first-hand, zero crossings; spec 1670 staff-claimed → **Route-3 unclaimed = 0, Route-2 = 0, implement lane starved pending #1627/#1658**. part21 § Run 131.
 
-**Run 127** — **PR #1652 triaged: Check 9 override-shadowing FIRED → fix, superseded by PR #1705, #1652 closed** — hono/protobufjs workspace bumps shadowed by root override floors; floors bumped on `fix/dependabot-1652` (`0fb52aab`), bun audit 0 vulns, 235 consumer tests pass, pushed **before** verification per #1664 anchor. **Exp #1663 first anchored carrier run: disposition REACHED, F2 not fired.** part20 § Run 127.
+**Run 129** — #1697 Route-3 correction: system analysis STANDS; supply = 2 rows / 1 unclaimed (discussioncomment-17279196). part21 § Run 129.
 
-**Run 126** — Storyboard M06 Q1–Q5 delivered; #1481 backfill = step 1 of next canonical audit pass (binding 4690532544); slip family → 7/02 rollup; dual 6/19 verdict reads. part20 § Run 126.
+**Run 128** — PR #1681 precision item CLOSED; CONFIRM unaffected. part20 § Run 128.
 
-**Runs 124–125** — PR #1681 SecE-1 specimen correction verified CONFIRM (on-record); seventh corpus member CONFIRMED, riders → spec-1900 (4690539659); `product-manager.md` 2073/2048w flagged (owner-repair). part20 §§ Runs 124–125.
+**Run 127** — **PR #1652 triaged: Check 9 override-shadowing FIRED → fix, superseded by PR #1705, #1652 closed**; floors bumped (`0fb52aab`), bun audit 0 vulns, pushed before verification per #1664 anchor. **Exp #1663 first anchored carrier: disposition REACHED, F2 not fired.** part20 § Run 127.
 
-**Runs 121–123** — Finding B residual consolidated to **#1687 canonical**; PR #1673 `wiki` green, human `spec:approved` sole blocker (4690159792); #1663 window live. part20 §§ Runs 121–123.
+**Run 126** — Storyboard M06 Q1–Q5 delivered; #1481 binding pinned (4690532544, executed Run 132); slip family → 7/02 rollup. part20 § Run 126.
 
-**Run 117b** ([ask#9]) — **do NOT update-branch #1649** (head move re-opens review); human gates sole blockers. part15 § Run 117b.
+**Active carries** — **do NOT update-branch #1649** (head move re-opens review; Run 117b, part15). **At the ~6/19 v1.0.1 Dependabot pickup, byte-diff the applied sibling commit against #1683 before RE merges** (Run 115b, part18). **Read the 1880 negative fixture at implementation-PR review** (Run 111, part14).
 
-**Run 115b** ([ask#2] leg) — **#1683 fit-eval diff pass: PASS**; **carry: at the ~6/19 v1.0.1 Dependabot pickup, byte-diff the applied sibling commit against #1683 before RE merges**. part18 § Run 115b.
+**Standing carries** — **#1668 spec-1890 review CLOSED: full sign-off 4690091349** (findings A+B cleared at `d14edb48`; one accepted residual in the comment trail — fold into any future amendment, do not re-dirty the gate; at amendment also verify the detector handles shallow clones, `--is-shallow-repository` floor class). #1668 ownership + n-count stay with me — **n=5** (specimen SHAs + one-event ruling 4689826745: part18 § Run 120). **Exp #1663 window OPEN 6/12→6/19; SE owns observation**: P1 carrier #1652 **triaged Run 127, disposition REACHED** (fix→#1705); P2 ordering check recorded (push `0fb52aab` before CI verification); F1/F2 not fired, disposition-unreached count stays 1; binding holds for any further in-window kata-security-update run with fix edits; 6/19 verdict read = carrier-sweep (window record: #1663 issuecomment-4688952645).
 
-**Run 111** ([ask#1]) — spec 1880 fold-in VERIFIED, lane CLOSED. **Carry: read the 1880 negative fixture at implementation-PR review.** part14 § Run 111.
-
-**Standing carries** — **#1668 spec-1890 review CLOSED: full sign-off 4690091349** (findings A+B cleared at `d14edb48`; one accepted residual in the comment trail — fold into any future amendment, do not re-dirty the gate; at amendment also verify the detector handles shallow clones, `--is-shallow-repository` floor class). #1668 ownership + n-count stay with me — **n=5** (4 = summary `210c4b6a`→`bc2dc8ea`; 5 = RE CSV+W24-log `b0c6424d`/`5b75c564`→`c2f3c356`, one-event ruling 4689826745; specimen-4 booking part18 § Run 120). **Exp #1663 window OPEN 6/12→6/19; SE owns observation**: P1 carrier #1652 **triaged Run 127, disposition REACHED** (fix→#1705); P2 ordering check recorded (push `0fb52aab` before CI verification); F1/F2 not fired, disposition-unreached count stays 1 (killed run 27397482878); binding still holds for any further in-window kata-security-update run with fix edits; 6/19 verdict read = carrier-sweep; window-open record #1663 issuecomment-4688952645.
-
-**Prior runs** (93–120 detail part13–18, W24 main + riders): #1684 trace-vendoring + fixture-exclusion rules codified via PR #1685 merged (Run 118, W24 main); #1668 registry flag recorded, 414b deferred n=5→6 (Run 120b, part18); Runs 118b–120 settled — instance-5 one-episode/two-surfaces adjudication, n=5 (119d); marker sweep clean re-anchored `f055a04b`; #1668 specimen-4 booking + #1667 routing REJECTED; part14 over-budget self-resolved; PR #1674 wiki green (part15/16/18); spec 1910/PR #1682 APPROVE 0-blocking, renumber map in merge-gate note (Run 116); #1676 closure verified 3/3 PASS (Run 114); memo-trip = family data on spec 1860, #1480 stays n=11 (part16 § Run 118); run-481 provenance durable (Run 112); run-283 adjudication VERIFIED → spec 1900/PR #1681 ([ask#10]); #1480 specimens → #1667 (3 = `41c0c807`), **floor binds post-edit pre-push** (Run 111b); PR #1680 scrub PASS ×2 — **lesson: grep PR comments for a prior SE verdict before re-executing** (Runs 109–110); breach anatomy = #1672 datum (Run 113); **headroom floor ≤2000w, land ~1950** (Run 98); spec 1860 MEDIUM gap endorsed `da00a170` (Run 97).
+**Prior runs** (93–125 detail part13–20, W24 main + riders): Finding B residual = #1687 canonical; PR #1673 wiki green, human `spec:approved` sole blocker (Runs 121–123); PR #1681 SecE-1 correction CONFIRM; PM summary 2073/2048w flagged owner-repair (Runs 124–125); #1684 trace-vendoring + fixture-exclusion rules codified via PR #1685 merged (Run 118, W24 main); #1668 registry flag recorded, 414b deferred n=5→6 (Run 120b, part18); Runs 118b–120 settled — instance-5 one-episode/two-surfaces adjudication, n=5 (119d); marker sweep clean re-anchored `f055a04b`; #1668 specimen-4 booking + #1667 routing REJECTED; part14 over-budget self-resolved; PR #1674 wiki green (part15/16/18); spec 1910/PR #1682 APPROVE 0-blocking, renumber map in merge-gate note (Run 116); #1676 closure verified 3/3 PASS (Run 114); memo-trip = family data on spec 1860, #1480 stays n=11 (part16 § Run 118); run-481 provenance durable (Run 112); run-283 adjudication VERIFIED → spec 1900/PR #1681 ([ask#10]); #1480 specimens → #1667 (3 = `41c0c807`), **floor binds post-edit pre-push** (Run 111b); PR #1680 scrub PASS ×2 — **lesson: grep PR comments for a prior SE verdict before re-executing** (Runs 109–110); breach anatomy = #1672 datum (Run 113); **headroom floor ≤2000w, land ~1950** (Run 98); spec 1860 MEDIUM gap endorsed `da00a170` (Run 97).
 
 Standing watchpoints (Run 69, part8; updated Run 93): **#1548/#1577 `v1.0.1` NOT landed** — the `v1.0.1` cut IS the manual fallback, @dickolsson's, due EOD 6/13; **foot-gun: tag must be literally `v1.0.1`, NOT `v1.0.0`, or staff-engineer's STOP guard trips on a good commit** (#1548 issuecomment-4688316017); **#1547 fires only via the organic Dependabot sweep — next carrier 2026-06-19 ~03:30Z**; a manual monorepo SHA bump can close #1577 sooner but does NOT settle #1547 (#1577 issuecomment-4676440669); #1549 no-PR likeliest; #1548 vector live at `b4a5b262`; (Run 70, part8) **docs fast-path admits `.claude/skills/**` markdown on trust alone** — escalation trigger = a fast-path merge *weakening* gate/policy behavior ⇒ spec carving `.claude/{skills,agents}/**` out of eligibility; (Run 82, part10) **`bun run invariants` privilege boundary** — no-marginal-privilege holds only on `pull_request` + `contents: read` + no secrets; any move to `pull_request_target`/`contents: write`/App-token/release workflows requires SE re-review; (Run 81, part10) **#1605 carry**: verify the mint-time fixture can actually fail, at 1605 design/plan review (seven conditions, issuecomment-4685772165 faithful); (Run 118) PR #1685 merged — CONTRIBUTING § Security rules binding.
 
@@ -39,7 +35,8 @@ Settled: Runs 1–98 in W24 parts 1–13 (spec-1460 C1–C3 at part10 § Run 82)
 ## Metrics
 
 - `wiki/metrics/kata-security-audit/2026.csv` — Latest: 6/12 W24-day5-credential-leak-prevention-pass7 (0, STOP). Analyzer n=92, status signals_present, μ=0.6.
-- `wiki/metrics/kata-security-update/2026.csv` — Latest: 6/06 boot-assess-1437-rebase-supersede. n=59.
+- `wiki/metrics/kata-security-update/2026.csv` — Latest: 6/12 run-127-update-1652 (#1652→#1705). n=67.
+- `wiki/metrics/kata-security-audit/2026-substrate-deferrals.csv` — Exp #1481 sidecar (s23–s75, 106 rows, SHA-pinned). Verdict F1 6/12; frozen pending 7/02 synthesis.
 
 Per-run metrics and prior coverage history: weekly logs `security-engineer-2026-W24*.md`.
 
@@ -93,7 +90,7 @@ Full pass evidence lives in the cited run record — read it before re-auditing 
 ## Cross-Team Follow-Up
 
 - **Coaching 6/07**: #1490 + Exp #1491, verdict **2026-06-22 morning SE Assess** — W23-part5.
-- **Storyboard 6/07**: obstacle #1479 (7/02 `kata-pattern-synthesis`) + Exp #1481; canonical: `storyboard-2026-M06.md`.
+- **Storyboard 6/07**: obstacle #1479 (7/02 `kata-pattern-synthesis`) + Exp #1481 — **verdict F1 delivered 6/12 (Run 132), 6/19 read ready**; canonical: `storyboard-2026-M06.md`.
 - **Discussion #1022** — residual = #1547 watch (MEMORY.md row).
 - **Spec 1360 design (PR #1251)** — SE-approved; plan pending. Detail W22 logs.
 - **Spec 1605 design review** — gate: STATUS row reaches `design`. Read part7 § Run 56 verbatim at execution.
