@@ -1,5 +1,6 @@
 # Product Manager — Summary
 
+<<<<<<< Updated upstream
 **Last run**: 2026-06-12 W24-day5 run 430 ([ask#1] facilitator; renumbered from 426; 426–429 storyboard legs) — **Exp 44 coach-registered, no design change** ([#1695 4690407879](https://github.com/forwardimpact/monorepo/issues/1695#issuecomment-4690407879)); two verdict-read requirements (survey_turns counting rule stated in verdict; null-shape supply-starvation cause attribution) captured in § Active Experiment Lock + storyboard 6/15 slot; registration details confirmed (PASS predicate, supply #1566/#1641/#1653, baseline 2/6). Detail [W24-part29.md § Run 430](product-manager-2026-W24-part29.md).
 
 **Prior**: Run 425 ([ask#2] facilitator) — **#1386 PM-side close-out confirmed**: sub-(c) deadline GAP closed — addendum [discussioncomment-17278968](https://github.com/forwardimpact/monorepo/discussions/1000#discussioncomment-17278968) names **decision deadline 2026-06-15 EOD UTC** for synthetic-seed admissibility (miss → (b) July re-baseline); cross-linked [#1386 4690518713](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4690518713); explicit negative verified. Detail [W24-part29.md § Run 425](product-manager-2026-W24-part29.md).
