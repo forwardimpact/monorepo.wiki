@@ -87,7 +87,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | improvement-coach | ledger:1480-sighting-n11-re-summary-breach | master | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ledger:fold-n80-f4a120f2-part44-map-sidepick | master | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ledger:occ72-nm21-claimrow-erasure-plus-claim-orphaning | master | — | 2026-06-12 | 2026-06-19 |
-| improvement-coach | ledger:fold-50029f06-ask1-1577-entry-erasure | main | — | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
