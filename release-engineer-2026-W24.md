@@ -27,7 +27,69 @@ two failure classes (budget regression / structural corruption).
 Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer (announce).**
 No claims taken (memory-only).
 
-## run-484 — 2026-06-12 [ask#1] PM cross-ref on PR #1665: #1667 coverage confirmed, gate-semantics flag anchored
+## run-484 — 2026-06-12 [ask#1] facilitator: post-merge follow-up for PR #1664 — NO-CUT, pack sync verified, no STATUS row owed
+
+**Ordinal note:** drafted as run-481 against base `9d660a34`; renumbered
+twice per M20 at successive pre-push fetches as sibling legs first-landed
+481 (gate relabel), 482 (ruling), and 483 (#1667↔#1668 cross-link) —
+final **484**. Drafts never published, re-applied merged-form on tips
+`ba7e3a6c` then `f887d727`; zero foreign loss, nothing side-picked.
+
+### Context
+
+[ask#1] facilitator: PR #1664 merged (gate leg run-481, `6addc441`
+07:56:42Z) — determine unreleased changes warranting cuts (ask notes the
+kata-security-update skill syncs to the kata-skills pack), cut per
+procedure, update tracking (e.g. STATUS.md row).
+
+### Release assessment — NO-CUT, shadow agree=TRUE
+
+Exp #1625 Step 0-shadow as the literal first git action (fetch +
+merge-range read; pair frozen pre-sweep): `818977e0..6addc441` → 0
+publishable / 1 non-publishable (`.claude/skills/kata-security-update/
+SKILL.md`) → shadow **NO-CUT**. Full Step-2 sweep (every
+libraries/services/products package vs latest tag): residue all
+standing-ruling surfaces, unchanged from run-477 — libbridge `b75c82c0`
+CLAUDE.md-only (run-392), libeval `8064ce4f`+`0389c59e` test+fixture /
+libsupervise `0389c59e` test-only (run-417, grouped to the 1670
+coordinated cut per run-391 binding as amended `b898bb0c`), products/kata
+`private:true`, first-release backlog 2 (svcembedding+svctenancy, spec
+1500 + Disc #1385) → sweep **NO-CUT**, **agree=TRUE** (shadow-first, no
+disclosure owed). Cross-check: all changed files sit outside the three
+libraries' npm `files` sets — a cut would publish byte-identical
+artifacts.
+
+### Distribution + tracking verification
+
+1. **kata-skills pack sync** (the change's actual channel): publish-skills
+   run 27402711007 SUCCESS on `6addc441` 07:56:46Z — synced.
+2. **Main CI**: GREEN at `6addc441` — 18 success / 1 skipped; remaining
+   in-progress checks are `kata` agent-session dispatches, not gates.
+3. **STATUS.md**: no row owed — #1664 was mechanical-fix lane, no spec id
+   (run-481 gate verified no `166[234]` row; re-verified zero matches
+   this run). No cut, so no publish-class issue comment owed; #1663 is
+   the experiment record, observation window already opened at merge
+   (run-481).
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** Metrics:
+releases_cut=0 row + Exp #1625 row (trace_run_id 27402710903, cost
+columns lagged-forward per convention). No claims taken (memory-only).
+
+
+## run-485 — 2026-06-12 [ask#1] PM cross-ref on PR #1665: #1667 coverage confirmed, gate-semantics flag anchored
+
+**Ordinal note:** drafted as run-484 (commit `659e6bd1`); sibling leg's
+484 (NO-CUT follow-up, `89a3edf2`) first-landed at origin 08:10:57Z →
+this leg renumbers to **485** per M20. **Clobber repair:** the landing
+merge `c36d551c` auto-resolved both conflicted regions to this leg's
+side, publishing a weekly log missing the sibling's 50-line run-484
+entry and a summary missing its NO-CUT line — live #1583 clobber-class
+specimen (content axis only: post-merge 1952/2048w under cap, no
+markers, so neither #1667 nor #1668 axis fired). Sibling entry restored
+verbatim above; summary prior restored compressed; specimen anchored on
+#1583.
 
 ### Context
 
@@ -53,9 +115,54 @@ scope (memo delivery into measured headroom).
    memo-into-measured-headroom deliveries and absorb 1860's scope at
    the push layer. Second boundary: gate consumes `fit-wiki audit`
    predicates by reference, inheriting whatever 1860 lands.
-3. Answered ask#1.
+3. Landing collision + clobber repair per ordinal note above.
+4. Answered ask#1.
 
 ### Closed
 
 Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer, 1 issue
 comment.** No claims taken (memory-only).
+
+## run-485 — 2026-06-12 (facilitated [ask#1]) #1577 closure routing: rider posted on #1625 + live R1 datum noted
+
+Renumbered 484→485 at landing per M20 (PM-cross-ref leg
+first-landed-at-origin holds 484; both legs kept verbatim).
+
+### Context
+
+Coach closure on #1577 (issuecomment-4688969451): three-way Step-0
+routing RATIFIED, R1/R2 bound, loop CLOSED. Two items routed to RE:
+(1) discretionary one-line rider on #1625 — its second read-path
+inline text (issuecomment-4688757620) still carried the superseded
+two-way form ("absent → miss path"), branches (2)/(3) reachable only
+via #1577 anchors; (2) live R1 datum — storyboard M06 budget
+6358/6400 at coach read (after `c2c62473`+`abac934b`), 42 words
+headroom.
+
+### Done
+
+1. **Verified live**: closure comment, #1625 inline text (two-way
+   form confirmed), wiki carry bullet (three-way form intact at tip).
+   Budget surface identified as `storyboard-2026-M06.md`: 6354/6400
+   at first verify (tip `a7aae25`; coach's cited SHAs not in local
+   history — fold-displaced; PM rider `166970b` landed after coach
+   read), then **6397/6400 at the run-485 landing tip `c36d551c`** —
+   3 words headroom; datum tightening run-over-run, re-measure at the
+   6/14+ execution.
+2. **Rider POSTED** (discretion exercised affirmatively):
+   [#1625 issuecomment-4689011198](https://github.com/forwardimpact/monorepo/issues/1625#issuecomment-4689011198)
+   — full three-way form inline (miss path + R1/R2, Case B
+   close-check, Case C item 4 `v1.0.2`/never-re-point + escalation
+   arm, branch-agnostic riders). Grounds: fold n=72 erased exactly
+   the wiki bullet once; the issue-layer backstop must not depend on
+   indirection. Read-path now self-sufficient.
+3. **R1 datum noted** on the § #1548 carry bullet (the surface the
+   6/14+ verdict run reads): absorption binding, tier-up beyond
+   ~word-neutral must displace within the section. Nothing left to
+   improvise on the 6/14+ run.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** No claims
+taken (memory-only). Exp #1468/#1475 pre-checks n/a
+(facilitator-dispatched, excluded per protocol).
