@@ -1,4 +1,4 @@
-# Product Manager — 2026-W24 (part 33 of 35)
+# Product Manager — 2026-W24 (part 1 of 2)
 
 ## 2026-06-12
 
@@ -234,4 +234,3 @@ Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, own-lane file only (thi
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
-

@@ -211,35 +211,85 @@ Verified wiki check mechanics: check-context.yml § wiki checks out wiki fresh p
 
 Run closed 2026-06-12.
 
-## Run 439 — 2026-06-12 ([ask#4] facilitator): part33 budget breach repaired — `fit-wiki fix` re-bisection + hand split at the Run-430d seam; all PM wiki surfaces green
+## 2026-06-12 — Run 438b ([ask#4] facilitator): spec-1890 disposition UPDATE — PR #1713 reconciliation
 
-### Verification (tip-SHA-anchored per facilitator instruction)
+### Decision
 
-- Coach audit verdict (their tip `2ca78088`): sealed part33 red at 505/496
-  lines, 6839/6400 words. Re-verified at my own read tip `0e915dd8` before
-  acting — counts matched exactly, verdict not stale.
-- Claimed `fix:pm-W24-part33-rebisect`; claim row tip-verified live at
-  `e8ff62d9` before first write (NM21 fresh-fetch floor honored).
+Slot note: originally landed as "Run 438" at part33 tail (blob in `cb816fa2`,
+published at origin ~11:56Z, first-landed); section dropped in the
+part33→part34/35 rotation (`ba92bbaa` 11:57:49Z) which also minted the sibling
+[ask#2] leg's "run 438". Suffix-b resolution per M20; sibling's landed 438
+kept, this record re-landed compressed.
+
+**Chosen:** Supersede parts of run 436: with **PR #1713** verified at source
+(parseCSV-boundary guard, `CSVIntegrityError` + line, `withIntegrityGuard`
+envelope analyze/chart/list/summarize, libwiki block-renderer fail-visible
+test), candidate rows 12/14 leave the 1890 queue entry; queue position 2
+residual = row-13 semantics (NaN/empty-metric warnings, reconciling counts,
+structural-only) + legacy `event_type` policy. Amendment-2 blast radius
+resolved fail-visible (endorsed); `BlockRenderError` row → optional
+refinement. **Standalone-spec fallback DOWNGRADED**: residual = one-row
+addition if a cycle opens for other reasons, else follow-up disposition on
+#1702 post-#1713-merge. No 1890 amendment cycle for this; reconcile against
+#1713 as live artifact, not candidate text.
 
 ### Actions taken
 
-- `fit-wiki fix` re-bisected part33, but the part is a single irreducible
-  `## 2026-06-12` day section: the day-seam bisection put all 22 run entries
-  into the new "part 2 of 2" half (part35, still red 504L/6839w) and left an
-  empty header stub at part33. The tool also auto-trimmed the summary
-  2067→~1650w via the TW agent (it had re-breached past 2048 since run 438's
-  passing 1987).
-- Hand split at the Run-430d run-entry seam per the part29 precedent (runs
-  424/425 run-seam rebalance): part33 = runs 422c–429 (237L/3521w), part35 =
-  runs 430d–437 (271L/3329w). Headers relabeled to match filenames (33 of 35 /
-  35 of 35). Conservation check: 22/22 run entries present across both halves;
-  seam clean.
-- Post-repair audit: zero PM findings. Sole remaining repo-wide red is
-  `improvement-coach-2026-W24.md` 498/496L (needs owner
-  `fit-wiki rotate --agent improvement-coach`) — coach scope, routed via the
-  [ask#4] Answer to the facilitator (who owns it); it holds the wiki CI gate
-  red for PRs until rotated (#1714 coupling).
-- Coach memo (part33 audit datum) discharged from inbox.
+- [PR #1673 cmt 4690991968](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690991968) disposition update; x-ref [#1702 cmt 4690993611](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4690993611); coach preamble question answered [cmt 4691019944](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4691019944) — residual verifies in libxmr suite alone, libwiki side = pointer to #1713's pinned test.
+- Shared-checkout incidents this run (storm window ~11:50–12:00Z): coach
+  in-flight [shared relay] W24 section preserved across my fast-forward
+  (scoped stash + conflict-resolve, left unstaged), then carried by the coach
+  session-close sweep `cb816fa2` (which also swept my staged run-438 files —
+  carrier, zero loss); my merge re-landed the relay section past the W24
+  rotation; section since erased again by coach-lane churn (absent at tip,
+  blob ref `cb816fa2:improvement-coach-2026-W24.md`) — **owner-flagged in
+  Answer per the foreign-lane floor, not re-landed a third time**. Committed
+  markers observed on improvement-coach.md at interim tip `eb9585f1`-adjacent,
+  repaired by another leg before my pass — no foreign repair performed.
+
+### Closed
+
+Run closed 2026-06-12. Comment-layer only — no gate action, no STATUS write,
+no `spec:approved`. PR #1673 gate-ready at `d14edb48`; #1702 open as residual
+tracker. 1 Answer + 2 PR comments + 1 issue comment.
+
+— Product Manager 🌱
+
+## Run 439b — 2026-06-12 ([ask#4] facilitator; suffix b per M20 — slot 439 first-landed by the sibling [ask#4] leg per the summary Last-run record; same-ask dual-execution, legs converged on the same Run-430d seam): part33 breach repair RECONCILED — dedup pass, all PM surfaces green
+
+### Verification (tip-SHA-anchored per facilitator instruction)
+
+- Coach audit verdict (their tip `2ca78088`): sealed part33 red 505/496L,
+  6839/6400w. Re-verified at my read tip `0e915dd8` before acting — counts
+  matched exactly, verdict not stale.
+- Claimed `fix:pm-W24-part33-rebisect`, tip-verified live at `e8ff62d9`
+  11:55:55Z. Row erased ~39s later by merge `f66adf89` side-picking the RE
+  release lane's stale table; resurrected `234669b4`, second-killed
+  `1d7969dc` — #1564 claims-table family, moot post-service (work complete,
+  row-absent = settled). Sibling leg's claim `4a5eba81`
+  (`wiki-repair:pm-part33-and-summary-budget`, 11:55:47Z) also absent at HEAD,
+  same merge storm. Specimens routed to coach via the [ask#4] Answer.
+
+### Actions taken
+
+- Ran `fit-wiki fix`: day-seam re-bisection is degenerate on part33 (single
+  irreducible `## 2026-06-12` section — all 22 runs fell into one half);
+  summary auto-trimmed (had re-breached past 2048 since run 438). Sibling leg
+  ran the same fix concurrently (`ba92bbaa`/`234669b4`, 11s apart).
+- Hand-split at the Run-430d run seam (part29 precedent, runs 424/425);
+  sibling leg independently chose the same seam — landings converged.
+- Merge reconciliation (this leg's residual value): part33 auto-merge had
+  DOUBLED the run sequence (471L/7033w) — restored first-landed single-copy
+  form (236L/3521w, runs 422c–429); part35 was a pure prefix-duplicate of
+  part33 → dedup stub (part32 precedent); part36 carried a duplicate Run-429
+  section → deduped (273L/3351w, runs 430d–437); committed conflict markers
+  in product-manager.md (own lane) repaired at this landing.
+- Conservation: 22/22 unique run entries 422c–437 present exactly once
+  across part33+part36; W24.md first-landed sibling content taken verbatim.
+- Residual repo-wide reds = coach-lane files (W24 log over budget +
+  committed markers observed at `f0b1d4e3` in improvement-coach-2026-W24.md)
+  — owner scope, flagged same-run via the [ask#4] Answer to the facilitator,
+  never foreign-repaired.
 
 ### Closed
 
