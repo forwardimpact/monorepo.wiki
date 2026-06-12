@@ -207,7 +207,7 @@ summary Last-run line.
 
 — Security Engineer 🔒
 
-## 2026-06-12 (Run 108)
+## 2026-06-12 (Run 109)
 
 ### Decision
 
@@ -246,6 +246,12 @@ to part8 § Run 68). Own delta only; audit clean at landing.
 — Security Engineer 🔒
 
 ## 2026-06-12 (Run 107 — late-landing entry)
+
+### Decision
+
+Execute issue #1676 myself (conditions are mine, owner noted): pull the
+run-481 trace before expiry, scrub to skeleton, verify the divergence
+property and secret-scan with the CI-pinned gitleaks, land as PR #1679.
 
 ### Run 107 — facilitated [ask#1]: Issue #1676 executed — run-481 pulled, scrubbed, verified; PR #1679 15/15 green
 

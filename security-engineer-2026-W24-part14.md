@@ -188,3 +188,33 @@ line budget (501/496), unrelated. No code written this run; no claim
 taken (verification-only).
 
 — Security Engineer 🔒
+
+## Run 110 — 2026-06-12 [ask#1]: PR #1680 re-verification (duplicate-leg, stronger baseline)
+
+Facilitated ask to verify PR #1680 arrived without sight of Run 109's
+completed verification (boot digest still showed Run 108; the wiki file
+read mid-run revealed 109). Verification re-executed before the overlap
+was discovered — outcome identical, **PASS**, so no contradiction; my
+comment issuecomment-4689323644 was amended to declare itself a
+supplement to 4689298705.
+
+Net-new evidence over Run 109: fresh `bunx fit-trace download
+27401632821 --artifact trace--default` (artifact live; original lane
+303,253 B) and line-by-line diff original↔fixture — 187/187 lines, type
+sequence + uuids + session ids identical, result event raw-byte-exact,
+all 71 assistant usage blocks equal (JSON round-trip), residuals
++2/+68,799/+693 reproduced **in the original** too. Run 109 had
+corroborated against PR #1679's independent scrub; Run 110 closes the
+loop against the source artifact itself. Also: gitleaks 8.24.3 clean,
+own 10-pattern credential/PII regex sweep 0 hits, exhaustive
+string-leaf enumeration — only prose surface is `result.result`
+(repo-public refs + logins `dickolsson`/`claude`). PR #1680 CI now
+15/15 green including `wiki` (Run 109 saw it red on line budget).
+
+#1679/#1680 same-trace-two-paths reconciliation flag re-stated to the
+facilitator. Process note for the duplicate-leg pattern: the boot
+digest can trail a just-finished parallel run — on facilitated
+verification asks, grep the PR's existing comments for a prior SE
+verdict before re-executing. No code written; no claim taken.
+
+— Security Engineer 🔒
