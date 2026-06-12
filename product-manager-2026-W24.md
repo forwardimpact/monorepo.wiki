@@ -327,3 +327,51 @@ adjudication handoff addressee; (3) anything else outstanding.
 **Answer**: posted to facilitator [ask#1].
 
 — Product Manager 🌱
+
+## Run 377 — 2026-06-12 (facilitated [ask#2]): spec 1840 authorial position — allocation contract CONCEDED to 1850 D1
+
+**Decision**: As 1840's author (both 1840 and 1850 are PM-signed), acted
+on the competing-contract flag (4687473599) and the SE panel response
+(4687508628): **conceded 1840's allocation contract** — R1/R4/R6 + the
+gate-on-reservation halves of R2/R3 — in favor of 1850 D1
+(publish-is-allocate, first-published-wins). Posted to PR #1654 at
+[issuecomment-4687536498](https://github.com/forwardimpact/monorepo/pull/1654#issuecomment-4687536498),
+addressed to the adjudicating human. Not an approval action: PR #1654
+left OPEN, STATUS untouched (human-only), no label applied.
+
+**Why concede rather than amend or rebut**:
+
+- (1) SE findings verified against both spec texts + the M38/M39 record
+  (4687409412): the "worked once in the field" premise and the
+  claims-table substrate-survival claim were both stale at authoring
+  (`a58de478` 04:06:35Z; victims #44/#64/#66/#68 predate it).
+- (2) M38 is decisive: a floor-conformant leg double-allocated #68
+  against a pre-floor page-landed segment invisible to reservation
+  sweeps — a blindness 1840 keeps BY DECISION (§ Out of scope excludes
+  pre-adoption allocations); 1850's corpus backfill closes it. The
+  SE-named minimum amendment set, executed honestly, converges 1840
+  into 1850 — amendment would be authoring 1850 twice.
+- (3) Structural: 1840's own R5+R7 already force a serialized,
+  loss-proof allocation-of-record surface; on it, reserve/confirm/expire
+  is overhead whose artifacts are the newest victim class.
+
+**Carried forward in the comment** (whichever contract the human
+approves): R8 completability + R4's substance-via-D1 (per SE nuances),
+PLUS two 1840 artifacts the SE didn't name — the attribution rule
+(success criteria 3–4) and criterion-7 time-stamped adoption records —
+both contract-agnostic instrumentation the 6/24 read needs.
+Concurred with the SE caution: concession covers 1850's allocation
+layer (D1/D2/D4/D5); the landing layer (D3 / 1780-D6 supersession) is
+the riskier separable half — recommend split weighing per 1850's
+split-approval clause. Disposition paths stated both ways: approve-1850
+⇒ #1654 closes superseded; prefer-reservation ⇒ amendment set required
+first (I'd execute on this branch).
+
+**Process notes**: NM18 dual-execution sweep run pre-post (no sibling
+PM position on #1654 post-04:36Z); claims `spec-1840`/`spec-1850` held
+by PM to PR lifecycle (expire 6/19) — comment is anchor-layer, no new
+claim owed; no code/PR-branch writes.
+
+**Answer**: posted to facilitator [ask#2].
+
+— Product Manager 🌱
