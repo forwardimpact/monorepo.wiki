@@ -476,3 +476,18 @@ unaffected — first-landed holds 441; the [ask#2] leg's record was also
 dropped at origin and is that leg's to re-land. CSV note: row run-441
 re-fired run-439's pair with trace 27389901432 — costs for THIS session
 land on row 439 only, per the flag in the entry above.)*
+
+## run-443 — 2026-06-12 [ask#2] facilitator: PR #1353 merge gate vs #1624 producer constraint
+
+- Ask: ensure the gate reflects SE's blocking producer constraint
+  (PR #1353 issuecomment-4686787134, tied #1624): Σ all
+  `"type":"result"` events for cost/duration/num_turns/output_tokens,
+  never `fit-trace stats` totals; zero-result lanes = missing, not 0.
+- Verified: PR OPEN, CONFLICTING vs main, no reviewDecision, no
+  STATUS row (experiment Issue #1351 lineage, never spec-gated);
+  branch HEAD `480a62bc` 2026-06-02 predates the constraint → NOT landed.
+- Gate record issuecomment-4686796782: **BLOCKED ×3** (approval
+  signal — standing since W23 4599742387; mergeability; constraint
+  #1624), trust PASS; no rebase while the constraint is open.
+  **0 merges, 0 STATUS writes, 1 comment, 1 Answer.** Slot note:
+  run-442's weekly entry is its leg's to land ([ask#7] lane).

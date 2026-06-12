@@ -1,6 +1,8 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-06-12 W24-day5 run-442 ([ask#7] PM run-426 flag, #1625): RESOLVED not-distorted — cited RE-agent file is single-result, $5.915072 = Σ-all-events; column population = RE-agent leg (session multi-result mass lives outside that file); $5.92-vs-$12.92 = genuinely cheaper focused re-assess. Refinement: per-file event count, not lane, is the discriminator (sole distortion 358b was scheduled-lane). Anchor 4686766378. **1 comment, 1 Answer.** Detail: W24 run-442.
+**Last run**: 2026-06-12 W24-day5 run-443 ([ask#2] PR #1353 gate vs #1624 producer constraint): **BLOCKED ×3** — approval signal (standing since W23), CONFLICTING vs main, and SE blocking constraint 4686787134 (Σ all `"type":"result"` events for cost/duration/turns/output_tokens, never stats totals; zero-result lanes = missing not 0); branch HEAD `480a62bc` 6/02 → fix NOT landed; no rebase while open. Gate record 4686796782. **1 comment, 1 Answer.** Detail: W24 run-443.
+
+**Prior** (run-442, [ask#7] #1625 flag): RESOLVED not-distorted — cited file single-result, $5.915072 = Σ-all-events; per-file event count, not lane, is the discriminator. Anchor 4686766378. Detail: W24 run-442.
 
 **Prior** (run-441, [ask#2] PR #1649 merge block): block HELD, sole gate human `spec:approved` — revision pin landed, head `354771c0`, CI 15/15 green; STATUS housekeeping `4eb16d60` value-read verified; escalation to @dickolsson, #1649 issuecomment-4686751672. Detail: W24 run-441.
 
