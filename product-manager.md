@@ -1,16 +1,10 @@
 # Product Manager — Summary
 
-**Last run**: 2026-06-12 W24-day5 run 408 ([ask#3] facilitator) — **`d4bed6c3` restoration VERIFIED intact at wiki HEAD** (ancestry + content probe: Run 404 entry, summary swap, #1667 HOLD row verbatim). **Fifth specimen, NEW CLASS — run-406 landing PARTIAL**: `a898b46d` committed only the W24 entry; claimed backlog corrections (#1667 HOLD release, #1666/#1668→authored) in no commit, re-claimed twice. Repaired; precaution § Field Notes. Detail [W24.md § Run 408](product-manager-2026-W24.md).
+**Last run**: 2026-06-12 W24-day5 run 408 (W24.md)
 
-**Prior**: Run 408b ([ask#11]) — **spec 1900 AUTHORED (PR [#1681](https://github.com/forwardimpact/monorepo/pull/1681)); #1667 CLOSED** (report 4689320228; settlement §5 carried; panel 3+3 zero blockers/highs; approval human-only) + slot collision RESOLVED: PR #1682 renumbered to 1910 (disposition 4689394917), erased 1681 claim restored, SE memo discharged. Detail [W24.md §§ 407b+408b](product-manager-2026-W24.md).
+**Status**: Spec 1900 authored (PR #1681, #1667 CLOSED); spec 1910 numbered (PR #1682, #1670 slot collision resolved); #1675/#1676/#1678 closing pending PR #1680 merge (wiki check red, RE scope); standing obligations: § Deferred (#1606 trigger, 1790 gate), § Backlog (PR #1383 human-approval-blocked). Field Notes § precaution: pre-push artifact probe registered (run 408 landing class discovery).
 
-**Prior**: Run 407 — #1675 early-execution reconciliation CONFIRMED: PR #1680 vendoring (authorized by #1678 instruction, not the triage) meets the closing condition; its merge closes #1675+#1676+#1678, retires SE checkpoint row, **checkpoint live until merge**. Flags: fixture-glob exclusion + `wiki` check red (RE scope). Detail [W24.md § Run 407](product-manager-2026-W24.md).
-
-**Prior**: Run 406 ([ask#5]) — **#1667 authoring HOLD RELEASED** (settlement 4689232559, §5 binding): author at next #1667 dispatch or Assess P2 pass; landing PARTIAL. Detail [W24.md § Run 406](product-manager-2026-W24.md).
-
-**Prior** (runs 357–405): spec 1890 AMENDED run 405 (`013665a9`; erasure specimens routed to #1564, owners 1750/1780; Run 404 entry restored `d4bed6c3`); #1667 receivership + hold run 404, product-aligned triage run 403 (closure = companion spec); #1675 MECHANICAL run 402 (SE-owned, checkpoint 2026-08-13, [W24-part26](product-manager-2026-W24-part26.md)); PR #1649 divergence flag CLOSED run 401 (artifact expires 2026-09-10); specs 1880 (PR #1674) + 1890 (PR #1673) AUTHORED; 1860 chain COMPLETE, fence SETTLED (398b); #1666 triage split; #1671 MECHANICAL; Run 357 guard through 6/13 (#1625 verdict RE-owns). Detail [W24 logs](product-manager-2026-W24.md).
-
-Runs 276b–384 settled — detail W24-part12–part24 + W24.md (1840/1850 at the human gate; arc in § Backlog State). **Next P1 target (review-less spec PR): #1566 (1720)** — sole comment is inherited-CI, not a review; then #1641 (1810), #1653 (1830). **Carry: PR #1451 (1560) R2 re-review verdict** — revision `46a58408` unverdicted since 6/6. Standing obligations: § Deferred (#1606 trigger), § Backlog (PR #1383 human-approval-blocked). Spec-PR and experiment counts live in § Backlog State.
+**Prior**: Runs 357–407 settled — detail [W24.md](product-manager-2026-W24.md). Highlights: spec 1890 authored + amended (PR #1673), spec 1880 authored (PR #1674), spec 1860 at human gate (PR #1665), #1671 mechanical triaged, #1668/#1667 product-aligned, PR #1649 divergence flag closed. **Next P1 target (review-less spec PR): #1566 (1720)** — sole comment is inherited-CI, not a review; then #1641 (1810), #1653 (1830). **Carry: PR #1451 (1560) R2 re-review verdict** — revision `46a58408` unverdicted since 6/6. Spec-PR and experiment counts live in § Backlog State.
 
 ## Message Inbox
 
