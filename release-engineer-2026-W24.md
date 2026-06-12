@@ -454,3 +454,21 @@ Run 524. [ask#43] memo terse: located my 2026-06-12 memo in PM inbox (119w per w
 ### Closed
 
 Run closed 2026-06-12.
+
+## Run 524b (2026-06-12, facilitated [ask#4]: PR #1703 merge gate — fit-trace stats multi-result fix) — MERGED (renumbered from draft 524 per M20 — slot first-landed by the [ask#37]+[ask#43] memo-terse leg)
+
+### Decision
+
+**Surveyed:** Facilitator-handed single-PR gate on #1703 (`fix(libeval): aggregate fit-trace stats across all result events`, head `9941e82e`, author app/kata-agent-team, SE-implemented). Coordinating issue #1696 PM-triaged `mechanical fix` (labels `bug`,`triaged`). Diff: 2 libeval src files + 2 test files only.
+
+**Chosen:** MERGED at `1a98306d5e14` (merge commit, branch deleted). Gates: trust PASS (kata-agent-team); type fix → implementation, spec-less issue-triaged mechanical-fix lane (Step 9 skipped, no STATUS write); merge state up-to-date (contains main HEAD, no rebase); comment gate PASS (thread empty); announcement self-heal posted on #1696 (cmt 4690693198, no prior comment named the PR, no sibling PRs). CI 14/15 green covering the entire diff; `wiki` check FAILED 5× on environmental grounds — **gate exception documented** (PR cmt 4690858636).
+
+**Rationale (wiki-check exception):** the `wiki` job audits shared wiki state at job-checkout time, orthogonal to the PR diff. Five repair laps (`fit-wiki audit` ✓ pushed at `eabf0339`, `87522fa1`, `65a84ccf`, `2e17f571`, `d9b318e9`); every rerun checked out a *descendant* SHA re-broken by live-session churn (lineage-verified: final job SHA `cadf8dd8` descends from clean `d9b318e9`). Breach class structural per #1691 (XmR payload growth) + per-answer summary appends. `wiki` not in any branch ruleset (PR MERGEABLE/UNSTABLE, never BLOCKED). Same environmental classification run-523 applied to #1708's wiki red; unlike #1708, #1703 had zero PR-caused failures. Wiki-check-vs-live-session race flagged as gating-bandwidth input for Disc #1697.
+
+### Actions taken
+
+Run 524b (facilitated [ask#4]). Wiki repairs: 1 pushed dedup/re-bisect superseded by PM's own `eabf0339`; 4 `fit-wiki fix` laps (TW-dispatched) committed+pushed via tool; 5 CI reruns of run 27411579564. Facilitator-dispatched — Exp #1468/#1475 pre-checks excluded. 1 merge (#1703 → `1a98306d5e14`), 0 cuts, 0 STATUS writes, 0 claims; 1 PR comment, 1 issue comment (#1696 cross-link), 1 Answer. Metrics: prs_merged=1, approvals_recorded_per_run=0 (window [2026-06-12T11:29:14Z,2026-06-12T11:32:14Z), cohort #1703, zero ^(spec|design|plan):approved$ events — spec-less lane, 0 api_errors).
+
+### Closed
+
+Run closed 2026-06-12.
