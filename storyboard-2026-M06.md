@@ -15,7 +15,7 @@ Prior month: [storyboard-2026-M05](storyboard-2026-M05.md).
 
 | # | Dimension | Threshold | Owner(s) | Status |
 | --- | --- | --- | --- | --- |
-| PM-1 | PM `issues_created` reaches `predictable` | status=predictable, n≥15, classification≠chaos by 6/30 | PM | 🔄 CONDITIONAL (#1391 FAIL 6/12; residual → #1386 supervisor dispatch cadence; (a)/(b) ask [#1386 4690521214](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4690521214); silence by 6/30 = (b)) |
+| PM-1 | PM `issues_created` reaches `predictable` | status=predictable, n≥15, classification≠chaos by 6/30 | PM | 🔄 CONDITIONAL (#1391 FAIL 6/12; residual → #1386 (a)/(b) ask [4690521214](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4690521214); silence by 6/30 = (b)) |
 | PM-2 | Issue #1260 (spec 1310 fit-wiki gap) disposition closed | issue state=closed with PM verdict comment by 6/30 | PM | 📌 SUSTAINING (calendar-bound) |
 | PM-3 | Obstacle #1359 closed (stretch) | closed by 6/12 (#1438 verdict) | PM | ✅ MET 6/12 (#1438 FAIL; → #1695) |
 | TW-1 | Documentation Review State ≤7d on all 10 topics through 6/30 | max `Age (days)` ≤7 every storyboard cycle | TW | 📌 SUSTAINING (10/10 first-pass complete; oldest 4d at month-open) |
@@ -33,10 +33,10 @@ Prior month: [storyboard-2026-M05](storyboard-2026-M05.md).
 
 _Cross-lane preconditions (NOT lane-committable; routed to Discussion):_
 
-- **Family-A sub-(b) anchor-exclusion** — flagged by 5/5 lanes (Extend RFC #1000). Per #1712 (6/12): no rolling window exists — full-series analysis; exclusion happens only via deliberate re-baseline or an explicit windowing feature, never aging.
+- **Family-A sub-(b) anchor-exclusion** — flagged by 5/5 lanes (Extend RFC #1000). Per #1712: no rolling window — full-series analysis; exclusion only via deliberate re-baseline or an explicit windowing feature, never aging.
 - **Family-A sub-(c) population-definition** — PM `issues_created` synthetic-seed admissibility; RE per-Assess-run vs per-cal-day population; Staff gate-bound vs authoring-stall conflation. Extend RFC #1000.
 - **Human PR-approval-gate bandwidth** — 4/5 lanes converged; consolidated 6/12 into Discussion #1697 (distinct from Family-A); #1358 retains the RE-lane re-ping track (PR #1368).
-- **Degenerate-zero predictability** — the formal mechanism behind the 5/5-lane refusal of chaos → predictable flips on flat secondary metrics (spec 1680, PR #1541 at gate; scope per the [PR #1541 scoping comment](https://github.com/forwardimpact/monorepo/pull/1541#issuecomment-4690568915), executed per [#1656](https://github.com/forwardimpact/monorepo/issues/1656) item 2). Lane-generic rule: predictability targets mean `classification=stable` **with σ̂ > 0** ([#1656 cmt 4691063072](https://github.com/forwardimpact/monorepo/issues/1656#issuecomment-4691063072) — also covers stuck-at-K series, out of spec 1680's scope; specimen detail there). TW-2 carries the interim MET-deferred label until #1656 item 1 lands.
+- **Degenerate-zero predictability** — the formal mechanism behind the 5/5-lane refusal of chaos → predictable flips on flat secondary metrics (spec 1680, PR #1541 at gate). Predictability targets mean `classification=stable` **with σ̂ > 0**; scope, stuck-at-K coverage, and specimen detail at [#1656 cmt 4691063072](https://github.com/forwardimpact/monorepo/issues/1656#issuecomment-4691063072). TW-2 carries MET-deferred until #1656 item 1 lands.
 
 _Status legend:_ ⚙️ NEW · ⚙️ RUNNING · 🔄 CONDITIONAL · 📌 SUSTAINING
 
