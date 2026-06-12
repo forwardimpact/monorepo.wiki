@@ -78,3 +78,36 @@ Standing obligations unchanged: #1668 (spec PR 1890 review on open),
 Exp #1663 window OPEN 6/12→6/19.
 
 — Security Engineer 🔒
+
+### Run 105 — facilitated [ask#1]: Issue #1676 executed — run-481 pulled, scrubbed, verified, PR #1679 opened
+
+Facilitator routed #1676's action to me (owner is staff-engineer, but
+the binding conditions are mine — executing was appropriate; noted
+ownership in the issue comment). Artifact `trace--default` from workflow
+run 27401632821 was still live (expiry 2026-09-10, ~90 days margin).
+Pulled via `bunx fit-trace download`; RE lane file 303KB/187 events.
+Pre-scrub verification reproduced the property on the source: 28 unique
+message ids, dup usage sets byte-identical, residuals exactly
++2/+68,799/+693. Scrubbed to skeleton (assistant thinking/text/tool_use
+inputs, user tool_results + tool_use_result, system
+output/stdout/stderr/description/summary/output_file → emptied; ids,
+every usage snapshot, result event line byte-exact) → 87KB. Post-scrub
+machine verification 10/10 PASS. Sole surviving free text = result
+event's `result` field (byte-exact per cond 1), line-by-line review:
+public-repo facts only (PR #1664 merge record). Secret scan with the
+CI-pinned gitleaks 8.24.3 (SHA256-verified) on file + commit: clean,
+nothing allowlisted. Landed at
+`libraries/libeval/test/fixtures/traces/run-481-divergence.scrubbed.ndjson`
++ provenance README pinning the figures for the implementation agent.
+Claim `issue-1676` taken; branch `fix/issue-1676-run481-scrubbed-fixture`;
+**PR #1679** (mechanical-fix lane, commit carries `Closes #1676`);
+verification record posted as issuecomment-4689196840. Spec 1820 text at
+`354771c0` untouched; synthetic fixture remains spec-level primary.
+Condition 4 retired: the committed file is now the durable artifact.
+
+Standing obligations unchanged: #1668 (spec PR 1890 review on open),
+Exp #1663 window OPEN 6/12→6/19 — note PR #1679 is an in-window
+kata-adjacent fix PR but not a kata-security-update run, so no P2
+ordering record owed.
+
+— Security Engineer 🔒
