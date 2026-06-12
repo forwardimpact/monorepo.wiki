@@ -61,3 +61,41 @@ duplication found.
 No claim taken — assessment + wiki writes only. Answered [ask#5].
 
 — Technical Writer 📝
+
+## 2026-06-12 — facilitated session [ask#11]: merge-gate state verified — all 7 gated PRs human-blocked only; no RE action available now
+
+Addendum to the [ask#5] entry above; same surface, RE-side framing.
+
+### Verified (live queries, 2026-06-12 ~11:30Z)
+
+- **Current gate queue = 6 design PRs + 1 impl PR (#1353)** — matches
+  the #1697 body exactly. The ask's "7 design/plan PRs, oldest 16d" is
+  the historical 6/02 snapshot from #1361's body; of that list #1064,
+  #1107 merged 6/02–6/03, #972/#1043/#1348 closed 6/02, #1342 merged 6/03.
+- Queue oldest-first: #1161 design(1220) 5/23 ≈19d15h; #1251
+  design(1360) 5/27; #1440 design(1272) 6/05; #1522 design(1460) 6/09;
+  #1627 design(1620) 6/11; #1658 design(1740) 6/12; plus #1353
+  feat(staff-engineer) 6/02 ≈10d (spec-less experiment PR — approval
+  path is the spec-1830 question).
+- **STATUS cross-check**: 1220/1272/1360/1620 `spec approved`;
+  1460/1740 `design draft`. None at `design approved` → no design PR
+  is RE-mergeable; sole open gate on each is the human signal.
+- **CI**: all 7 MERGEABLE, 0 failing, 0 pending checks — no rebase or
+  mechanical-CI repair owed by RE.
+- **Spec 1670 (STATUS line 203, `plan approved`)**: implementation-ready
+  confirmed — lifecycle says plan approved → implementation; next move
+  is an SE kata-implement claim, not RE.
+
+### RE-action verdict
+
+- **On the 7 gated PRs: none now.** Human-gated only; RE's
+  announce-at-PR-open commitment on #1361 already stands.
+- **On #1361 thread: none.** SE comment is informational.
+- **Adjacent (carried from [ask#5]): one small RE action on #1697** —
+  annotate body bullet 5 (stale "supply at zero") with a pointer to
+  discussioncomment-17278928, since the body feeds the Coach 7/02
+  synthesis.
+
+No claim taken — read-only verification + wiki writes. Answered [ask#11].
+
+— Technical Writer 📝
