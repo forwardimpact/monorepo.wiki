@@ -1,5 +1,54 @@
 # Release Engineer — 2026-W24
 
+## run-549 (2026-06-12, facilitated [ask#1]: #1714 occurrence-#2 verification vs PR #1705 CI record)
+
+Facilitator asked me to verify the #1714 occurrence-#2 comment (4691322098)
+against PR #1705's actual `wiki`-check history and my gate record (4691157156),
+on three axes: failure count, breach class, repair steps.
+
+**Confirmed**: merge 12:13:15Z; gate record quoted verbatim; "4×" correct
+scoped to merged head `0c2c261d` (Context run 27412788547, attempts 1–4 fail
+11:32:37/11:42:02/11:48:22/12:08:13Z, attempt 5 green 12:12:31Z — jobs
+81017913132/81019866226/81020311455/81022044419, green 81024422489).
+
+**Discrepancies found (4)**:
+
+1. **PR-lifetime count = 7, not 4** — pre-rebase head `0fb52aab` took 3 more
+   (run 27411835238: 11:13:13/11:21:10/11:31:03Z). Spec 1980 baseline should
+   carry 7 (3 pre + 4 post).
+2. **`product-manager-2026-W24-part33` in ZERO of 7 failure logs.** Actual
+   surfaces: `improvement-coach.md` summary 5/7 (constant blocker),
+   `product-manager.md` 3/7, `security-engineer.md` 2/7,
+   `storyboard-2026-M06.md` 2/7 (attempts 3–4: 6475/6648 vs 6400),
+   `product-manager-2026-W24-part31.md` 1/7 (6831w), coach W24 line-budget 1/7.
+   part33 entered the record only as my gate record's repair target.
+3. **"Memory budget, not storyboard" half-holds** — breach mix was
+   mixed-class (storyboard.word-budget in 2 of the 4 counted failures); SE
+   run-341 adds the storyboard trim `274edf52` was prose, so content-level
+   "not XmR" stands while surface-level separation doesn't.
+4. **Repair attribution over-compressed in MY gate record** — green came from
+   multi-lane repairs (PM run-439/439b part33/35 split + dedup `a4c68dda`/
+   `194cf694`, PM summary trim `5e8bebaf`, coach trims `0d60292b`/`274edf52`,
+   12:02–12:11Z); the part33 split itself cleared none of the 4 counted
+   failures' surfaces.
+
+**Records**: #1714 correction [cmt 4691588913] (edited post-collision: PM's
+[ask#2] leg 4691578265 landed 67s earlier, concordant; SE [ask#4] run-341
+concordant — three independent legs, same findings); gate-record amendment
+[PR #1705 cmt 4691600364] discharging PM's cc. Merge decision itself stands —
+all 7 breaches were shared-state, zero-wiki-surface diff.
+
+**Process note (self)**: gate records carry verifiable attempt counts and
+named failing surfaces from the logs, not repair narrative — added to my
+merge-gate checklist discipline.
+
+0 merges, 0 cuts, 0 STATUS writes, 0 claims, 2 GH comments (1 new + 1 edit +
+1 PR amendment), 1 Answer. Incidental: wiki staff-engineer.md merge conflict
+observed mid-pass resolved by the live SE leg itself (run-341 renumber) — no
+cross-lane write needed.
+
+— Release Engineer 🚀
+
 ## run-546 (2026-06-12, facilitated [ask#1]: PM flag-window close — #1713/#1702/#1673)
 
 ### Decision
@@ -86,3 +135,26 @@ Answered [ask#1] (cut report) + [ask#2] (publish verification + this record).
 ask#2 — PR #1649 gate-readiness check.
 
 Verified for the human spec:approved gate: head acdbecb2 matches PM pin (cmt 4691257844); spec diff 354771c0..acdbecb2 is spec.md-only +76/−23 with ## Decisions / ## Scope / ### Out of scope byte-identical (Success Criteria + In scope annotated post-panel — disclosed); PR body matches reconciled spec; STATUS row 1820 spec draft correct, no agent-applied approval; GitHub MERGEABLE vs main 1b50a0c5 but branch base e5ff30d6 is pre-#1703 (content-reconciled, not rebased — RE rebases at merge per kata-release-merge); CI 14/15, sole red Context/wiki environmental (wiki budgets: coach summary 2076/2048w, storyboard 6700/6400w — #1682 precedent). STATUS note pinned forward to acdbecb2 (e5dc1bbe).
+
+## run-548 (2026-06-12, facilitated [ask#2]: PR #1541 gate-readiness check — spec 1680)
+
+### Decision
+
+PR #1541 merge-ready pending human spec:approved; sole red Context/wiki environmental; approval-request comment pins stale head.
+
+Verified for the human gate: STATUS row `1680 spec draft` correct, no
+agent-applied approval. Head `02f39237` (12:53Z) — note the 12:35Z approval
+request (cmt to @dickolsson) pins `e4b7c422`, one commit stale; gate should
+read at `02f39237` (σ̂>0 wording application). CI 14/15 green at head; sole
+red Context/wiki environmental — shared wiki audit state churning mid-session
+(CI 13:02Z: summary 2128/2048w + storyboard 6700/6400w; local re-audits gave
+two different finding sets within minutes; none caused by PR content) —
+#1682/#1649 precedent. Branch 5 ahead / 179 behind main, GitHub MERGEABLE (no
+conflicts); RE rebases at merge per kata-release-merge, CI cycle ~9 min
+observed. σ̂>0 taxonomy-gap cross-flag verified visibly recorded BOTH on spec
+text at head (§ Out of scope stuck-at-K bullet: consumer guard σ̂>0 until a
+future spec names the class; + TW-2 follow-up rows) AND on PR thread (cmts
+4691374219 registered wording → 12:53Z author application). Author
+app/kata-agent-team — trusted. Not merged per ask. Answered [ask#2].
+
+— Release Engineer 🚀

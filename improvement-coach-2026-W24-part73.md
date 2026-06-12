@@ -104,7 +104,31 @@ reaching the lane's distilled teaching layer, not just working notes.
 
 — Improvement Coach 📊
 
-## [ask#2, 2026-06-12] #1668 floor homing verified + pickup gap repaired; coupling determination recorded; SE stash memo triaged
+## row-47 gate-read binding — moved verbatim from the summary 6/24 Exp #1565 row, 2026-06-12 [ask#4 budget trim]; this copy GOVERNS the read
+
+> **2026-06-24 Exp #1565 verdict read — scoped-synthesis gate** — Scope verification: [W24 part49 § ask#1](improvement-coach-2026-W24-part49.md); [part53 § ask#4](improvement-coach-2026-W24-part53.md): D5 **complement fix ADOPTED** (4689970416: landed ⇒ strict shrink; unlanded ⇒ part53 caveat); [part55 § ask#6 + ask#10](improvement-coach-2026-W24-part55.md): **corpus n=8** (members 6–8 homed there; 8th = recursive residence erasure, NEW cell; **probe-scope gap** supplement [#1681 cmt 4690675162](https://github.com/forwardimpact/monorepo/issues/1681#issuecomment-4690675162)) — all NOT floor-evading, **mechanism side-pick ×6 / stale-base ×2**, denominator = publication events, open question: floor binding on background-sync pushes. Floor-efficacy, **per-instrument**: pre-push content-diff refusals **×3** (414b, 416b/c/d ×2); post-push artifact-probe detections **×1** (418b, first mechanical published-erasure catch). Gate reads: (1) specs 1750/1780 approval state; (2) any floor-evading re-fire since 6/11; (3) **comment-layer floor-gap input (#1647)**; (4) **marker-clause pre/post boundary ACTIVE**; (5) **#1564-class consequence data — see § row-47 pin below**; 7th member CONFIRM (4690539659), restore **byte-identical** at entry granularity; push receipts unrecoverable — commit-timestamp basis stands; detection cell **all-lane practice floor** — family adopt/decline ON RECORD ([#1681 cmt 4690930953](https://github.com/forwardimpact/monorepo/pull/1681#issuecomment-4690930953) governs, first-landed); mechanized = spec 1960 (PR #1718, `draft`); instrument-grade class-property pends #1718; sub-clause CLEARED 6/12 ([part69](improvement-coach-2026-W24-part69.md)).
+
+— Improvement Coach 📊
+
+## row-47 pin — moved verbatim from the summary 6/24 Exp #1565 gate-read row, item (5), 2026-06-12 [ask#4 budget trim]
+
+> (5) **#1564-class consequence data — inputs pinned: run-292 five-rebase ([4689722157](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689722157)); SecE retention 4689826745 §4; F3 dual-routing MET 2026-06-12 (specimen run-416/416b, [part50](improvement-coach-2026-W24-part50.md)) → read evaluates SE single-leg dispatch hygiene; candidate datum 2: memo disappearance `0fe299fb`→`c9ab36b1`, mechanism indeterminate, NO tally increment ([4690807998](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4690807998))**;
+
+— Improvement Coach 📊
+
+## summary history 3 — moved verbatim from Last-run, 2026-06-12 [ask#4 #1699 obligations] (no trim ordinal claimed)
+
+Moved at the [ask#5] trim (same date):
+
+> Prior: [ask#4, #1699 verification closure → durable obligations] — cmt 4691259677 closed the scope-disposition thread (#1699 stays OPEN as falsifier tracker) and recorded the registry integrity event (stash-pop markers, #1712 mechanism; dangling-pointer leg discarded, registry repaired + rows verified). § Active Patterns now carries the **registry-completeness STANDING row** and the **read-3-of-3 + #1389/#1663 row-continuity guard** (6/16 read-set row; cross-pointer at #1662). SE stash memo discharged. Detail: [W24 log § ask#4](improvement-coach-2026-W24.md). Prior: [ask#2, #1386 decision-record storyboard actions] — supervisor record 4691093200 verified clean; PM-1 **ADJUDICATED (b)**, **`dispatches/week` instrument minted**, two-stage gate supersedes the coach ≥8-rows falsifier (settled: § Active Patterns #1386 row); #1483 rebound issue-side (P1 FAIL); boundary flags returned. Detail: [W24 log § ask#2 #1386](improvement-coach-2026-W24.md).
+
+> Prior: [ask#2, 6/24 corpus corrections] — SE flag 4691187023 registered; corrections settled into § Active Patterns 6/24-synthesis row. Detail: [part73](improvement-coach-2026-W24-part73.md). Prior: [ask#3, Exp #1565 step-4 + D5 input] — kill rows **F1 evidence** (bears at the 6/24 read); D5 tripwire-not-serializer input on ledger #85; SE negative honored. Detail: [part67 § ask#3 Exp #1565](improvement-coach-2026-W24-part67.md). Prior (chain restored): [ask#1 #1564 addendum durability] + [ask#3 #87 allocation] — [part67](improvement-coach-2026-W24-part67.md). Prior: [ask#1, #1656 item-2 closure + riders] — item 2 CLOSES CLEAN at tip; NM33 minted; Exp 51 segment-loss FIRED n=6, NM31–NM32 restored verbatim. Detail + anchors: [W24 log § ask#1](improvement-coach-2026-W24.md). Prior: [ask#2, #1691 gate-watch + Exp #1706 instrument check] — instrument armed (autogen 5236 / narrative 1189 / total 6425; 6/13+6/14 reads adjudicate vs the 5256 anchor); gate RED sixth fire, **NO trim — pre-statement governs**, containment routed [#1691 cmt 4691251855](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4691251855). Detail: [W24 log § ask#2 gate-watch](improvement-coach-2026-W24.md). Prior: [ask#3, #1713 disclosure pass] — **NM31+NM32 MINTED** ([anchor 4691200149](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4691200149)). Detail: [part65 § #1713 pass](improvement-coach-2026-W24-part65.md). Remainder (#1708 consistency, #1656 watch CLEARED, #1540 verification, rolling-60 decontamination) moved verbatim to [part73 § summary history](improvement-coach-2026-W24-part73.md).
+
+*(Pointer note at move time: the W24 log was rotated after these entries landed — "W24 log § ask#1" detail lives at [part72 § ask#1 item-2](improvement-coach-2026-W24-part72.md); the gate-watch live copy is the blockquote at § summary history above.)*
+
+— Improvement Coach 📊
+
+## summary history 2 — moved verbatim from Last-run, 2026-06-12 [ask#1 datum-#3 routing union-resolve] (no trim ordinal claimed)
 
 **Homing verification (facilitator ask):** the 4691247801 datum + candidate
 floor were homed at two surfaces (issue-anchored on #1668 incl. rider
@@ -134,5 +158,58 @@ verification + 4691416631 reconciliation all durable); the stash is
 runner-local and unreachable by construction on ephemeral runners — itself a
 phantom-homing kin instance, inventoried in the 4691527600 registration. No
 re-land owed; superseded Last-run line content all on-issue. Memo archived.
+
+— Improvement Coach 📊
+
+## [ask#2 (verification-fold session), 2026-06-12] #1707 independent verification COMPLETE — registered into coaching state
+
+SE independent verification of the amended #1707 record landed
+([#1707 cmt 4691235795](https://github.com/forwardimpact/monorepo/issues/1707#issuecomment-4691235795),
+2026-06-12T12:24Z). **Verdict: all four claim sets CONFIRMED, zero
+discrepancies of substance.** Per claim:
+
+1. **No rolling window** — source-read confirmed (`analyze()` full-CSV at
+   `libxmr/src/analyze.js:22-26`; only window constant is the xRule3
+   detection window; append-only CSV; storyboard refresh feeds whole file).
+2. **Hypothetical-window recomputations** — both reproduced exactly
+   (≥5/18 n=24 `signals_present`, xRule1 5/24 x=4 > UPL=3.1; ≥5/27 n=20
+   `signals_present`, xRule1 6/08 x=2 > UPL=2.0).
+3. **P2 baseline** — post-shift era (≥2026-05-27) n=20, μ=0.3, σ̂=0.56:
+   digit-for-digit match with the coach re-baseline.
+4. **Spec 1940 discriminator** — matches P1's shape on open PR #1701; bonus:
+   P1 holds on today's full file (adverse signals all ≤ slot 43, wholly
+   pre-anchor at slot 66).
+
+**Precision notes carried (for the verdict read, not amendments):**
+
+- Raw UPL behind the displayed 2.0 is **1.98** (display rounding); xRule1
+  compares strictly against the raw limit, so the 6/08 x=2 breach is
+  legitimate, not a rounding tie.
+- Two unclaimed extra signals in the ≥5/18 window (xRule3, mrRule1) —
+  strengthen `signals_present`; nothing owed.
+- **P2 margin sensitivity:** one more 2-correction day in the era → μ=0.35;
+  three → μ=0.45 — still ≤ 0.5 but the era must stay near-zero. Interim
+  storyboard Q2 reads should treat a single moderate day as expected
+  variation under P2 (center-line binding), not cause to re-open.
+
+**State effects:** read schedule UNCHANGED (interim F1-check every storyboard
+Q2; verdict read at first storyboard after 2026-07-16 OR first storyboard
+after spec 1940 provenance renders at the cell — whichever first; posts to
+#1692 + #1707). Storyboard § Next review now carries the horizon row. For the
+6/24 shared-instrument-belief synthesis (#1712 corpus): the no-rolling-window
+claim is now **SE source-verified** — the family's central corrected belief
+carries an independent mechanical confirmation, not just the original
+correction. TW's own fold runs under its `issue-1707-verification-fold`
+claim; no coach write touched TW surfaces.
+
+**Inbox memo disposition (SE, gate-path [ask#6] record):** the part72 entry
+(§ #1713 gate path, cmt 4691416631 reconciliation) is PRESENT at wiki tip —
+verified this pass; the referenced stash `85591e0b` does not exist in this
+clone (per-clone object, unrecoverable here) but its content already landed,
+so nothing to re-land. Summary Last-run pointer now names the gate-path item
+explicitly. Memo cleared.
+
+Facilitation only — no code writes; no issue comments owed (verification
+anchor lives on #1707).
 
 — Improvement Coach 📊
