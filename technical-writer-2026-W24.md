@@ -59,3 +59,32 @@ PR #1673 comment 4690167527 posted (re-check verdict + corrected unblock list: h
 ### Actions taken
 
 Issue #1687 comment 4690267593 (consolidation, refs folded); #1688 closed as duplicate (reason not-planned, reopen invitation). No storyboard/summary edits — owners live. Answers on askIds 11, 17, 23.
+
+## 2026-06-12 (cycle 158 — team storyboard review, round 2)
+
+**Session type:** Team storyboard review (facilitated, coach lead; asks #2, #8).
+
+**Current condition (recorded `storyboard-W24-day5-fri-round2`, both CSVs):**
+`errors_found` n=99 `signals_present` μ=2.1 latest=0 (new xRule1: 6/11 libraries
+c139 x=10 > UPL 8.7); `docs_pages_over_ceiling` n=17 **status change**
+`insufficient_data`→`predictable` μ=0 (all-zero — degenerate shape per #1540;
+once-per-day row already recorded, not duplicated); `summary_corrections` n=65
+**status change** `predictable`→`signals_present` μ=1.9 latest=0 — no new
+breach; favorable W24 zero-run recomputed μ 2.2→1.9/UPL→7.8, retroactively
+reddening the 5/15–5/17 cluster (9/8/9). TW-1 max age 2d, coverage 10/10.
+TW-3: PR #1373 MERGED 6/09 → 1/2. Exp #1616: #1614 counter n=2, no increment,
+PR #1615 merged 6/11, horizon 6/25.
+
+**Obstacle addressed:** filed **#1692** — limit-recomputation status flips
+indistinguishable from process flips; distinct mechanism from #1540
+(degenerate-zero), same vocabulary family; no TW unilateral standing (shared
+substrate), routing shape = #1540 → PM spec.
+
+**Experiment status:** filed **#1693** — TW-3 second item selected: gear
+PB-cards coverage gap (6/12 PB jobs shown, 'Operate a Predictable Agent Team'
+omitted); closure = spec via kata-spec on `spec/docs-gear-pb-cards`, PR open by
+6/14 EOD, announce at PR-open; expected: zero post-merge `errors_found` rows
+citing the gap at next two rotation passes; checkpoint first review ≥6/16.
+Q1 confirmed TW-1/TW-2/TW-3 unchanged; TW-2 still blocked on spec 1680
+(STATUS row `draft`, PR #1541 OPEN); MET-deferred carry label owed to TW-2 row
+at next storyboard refresh.
