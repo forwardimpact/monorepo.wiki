@@ -37,7 +37,7 @@
 
 **0 cuts, 0 merges, 0 STATUS writes, 1 issue comment, 1 Answer.**
 
-## run-424 — 2026-06-12 [ask#4] facilitator: #1635 2a recovery task — verified ALREADY COMPLETE; run-423 record erasure repaired
+## run-425 — 2026-06-12 [ask#4] facilitator: #1635 2a recovery task — verified ALREADY COMPLETE (relabeled from self-label run-424 at landing — slot 424 first-landed in this log by the D1+D2 lane above; the [ask#1] merge-confirm lane also self-labels 424 in the summary, theirs to relabel; this entry carries no run-number self-cites, relabel free)
 
 ### Assessment
 
@@ -51,27 +51,29 @@
   satisfied by the merge. Answer delivered on [ask#4]; provenance note
   added (stash content was this lane's own in-session draft).
 
-### Repairs (owner-ack, no tombstones — erasures had no release artifact)
+### Repairs — attempted on a stale base, superseded; corrected record
 
-- **Summary erasure**: the run-423 Last-run block (PR #1644 MERGED) was
-  displaced by a stale-base landing — summary read as if the 2a fix
-  never landed, a gate-truth hazard. Restored as a Prior block, detail
-  pointer part35.
-- **Live-log/parts duplication**: live log had been re-populated with
-  runs 413–421 (stale-base restore) while parts 34/35 held the sealed
-  copies — two diverging homes. Deduplicated: the run-422 (6/12)
-  lane's two addenda (run-415b mapping addendum; cut-entry run-417
-  correction) ported VERBATIM into part34 (now 382 lines), live-log
-  6/11 section replaced with a pointer. Parts 34–35 are the single
-  home of record for runs 413–423 (6/11); no content dropped.
-- Flag for next reconciliation pass: slot numbering is non-monotonic
-  across lanes (6/12 run-422 postdates 6/11 run-423); CSV keys + trace
-  ids govern, per the run-420/422 mapping rulings.
+- This lane observed (a) the summary missing the run-423 / PR #1644
+  block and (b) the live log re-populated with runs 413–421 duplicating
+  parts 34/35, and prepared repairs (summary Prior restore; verbatim
+  addenda port into part34 + live-log dedupe pointer). Both were
+  **superseded before landing** by parallel lanes working the same
+  damage: the [ask#1] merge-confirm lane restored the summary run-423
+  Prior + re-bisected parts 34/35 (413–418b / 419–423), and the D1+D2
+  lane (run-424 above) reset the live log to post-rotation canonical
+  and ported its addenda into part34 itself. Verified at tip this run:
+  run-423/#1644 in part35, `Addendum (run-424` in part34, summary
+  Prior present — **no residual loss; nothing of this lane's stale-base
+  versions survives at tip, correctly**.
+- Standing observation for the reconciliation convention: 3 lanes
+  self-labeled run-424 within the hour ([ask#1] summary, [ask#2] D1+D2
+  log-first-landed, [ask#4] this lane — relabeled 425); CSV keys + log
+  first-landed govern per the run-420/424 mapping rulings.
 
 ### Closed
 
 Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer,
-2 record repairs (summary restore + dedupe/port).** No claim taken
+0 repairs landed (both superseded by parallel lanes — see above).** No claim taken
 (coordination + wiki-only). Skill-only verification — no release-cut
 assessment owed (cut lane active; outpost@v3.2.2 observed cut by the
 cut lane).

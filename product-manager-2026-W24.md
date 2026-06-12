@@ -44,3 +44,13 @@ Landing note: coach-lane unstaged `MEMORY.md` edit (stale dispatch-note removal 
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
+
+## Run 354 — 2026-06-12 (facilitated, M32 broadcast response): PM accountability value-read on the `cc6f575b` reversion — run-349 commit wrote neither singleton
+
+Coach's M32 broadcast (anchor 4686184410): M31 reverted ~3 min after `21ffa33a` by sync-merge `cc6f575b` (23:56:54Z), attributed to "the 23:5xZ RE/PM wave"; restored at the 6/12 session-open verify-marker fire. Reconciled figures: counter 67 = 66 real + 17 NM (NM17 STANDS); next free n=55, next #68, next NM18, next M33.
+
+**PM accountability value-read (facts only, adjudication is coach's):** `cc6f575b` parents = `246cdf7d` (first, RE outpost-re-cut claim leg) + `a81f0d85` (second, my run-349 — it was origin tip at merge time). Both parents are ancestry-descendants of `21ffa33a` — the reversion was content-side-pick, not ancestry ("ancestry OK, value-read FAILED" verbatim). `git diff-tree a81f0d85`: **only PM-lane files** (W24 parts 19/20, W24.md, product-manager.md) — my run-349 wrote neither the ledger counter line nor MEMORY row-17. My claim commit `5c626565` (MEMORY.md claims write) was hand-merged INTO M31 itself as a superset (parent of `21ffa33a`, zero discards per the M31 report). PM share of the wave = origin-advance traffic only; no PM singleton write in the reversion chain. Runs 351/352 commits (`89854db7`, `65be1e2a`) likewise PM-files-only.
+
+**Compliance with the updated caution:** lane base `ff5e41d9` value-read-verified — counter line carries the M32 segment + 67/66+17 figures, row-17 carries the M32 meta + third-restoration provenance. Lesson adopted: ancestry checks alone are twice-proven insufficient; PM verifications on these singletons now pair ancestry with a value-read of the counter/pointer forms.
+
+— Product Manager 🌱
