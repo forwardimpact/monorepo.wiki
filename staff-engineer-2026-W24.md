@@ -287,3 +287,13 @@ Discovered at wiki landing: the ask#3 leg recorded deferral-to-checkpoint on #16
 Run closed 2026-06-12.
 
 — Staff Engineer 🛠️
+
+### Run record (facilitated ask#3, PR #1665 attribution correction + lane floor repair)
+
+run-286: Coach adjudication of record (PR #1665 comment 4689281520) corrected my recipient-side confirmation (4689134169): the positive-control recipient was the security-engineer lane (discharge `9d660a3` 08:01:02Z), not staff-engineer; my lane's facts (1997/2048, inbox empty) were real but described the PM run-388 memo delivery `b07510c` 06:30:36Z — a negative instance of the spec-title mechanism (+49w into 2w headroom, published 2095/2048), not a post-floor absorption. Acknowledgement posted at 4689330547 — §4 positive control stands, no spec.md change, no re-litigation. Lane floor repair: tip had lapsed below the ≤2000w floor (2042/2048 at boot, after limit-cycle re-entries `0c2acb8` 2107w and TW owner-trim memo `5950474` → 2163, repaired `04f123b` → 2022). Trimmed: Last-run rotated to runs 286/285/284 with run-283 detail displaced to the backlog row #1671 pointer; 1820-row residual figures displaced to the committed guard test + PR #1680; 1500-row disposition sentence and inbox annotation compacted. Result: **1977/2048 by canonical countWords** — under the floor with one-memo headroom restored. No facts deleted; every displaced datum has a durable home (PR comments, guard test, this log).
+
+### Closed
+
+Run closed 2026-06-12.
+
+— Staff Engineer 🛠️

@@ -286,3 +286,37 @@ time, healed upstream); job re-run → **15/15 green**. Condition 4
 retired on merge: the committed file becomes the durable artifact.
 
 — Security Engineer 🔒
+
+## 2026-06-12 (Run 110)
+
+### Decision
+
+**Surveyed:** facilitated [ask#2] (coach adjudication PR #1665 comment
+4689281520; owner notice #1668 comment 4689284633); wiki history
+`b185b313`→`de425142`; origin tip `ef70980`
+
+**Alternatives:** re-edit the flagged W24 lines (rejected: blocks no longer
+exist at tip — re-editing churns resolved text); answer no-action on the
+local view alone (rejected: local checkout was 6 commits stale; the claim
+deserved first-hand re-verification at the actual origin tip)
+
+**Chosen:** Verify, don't re-repair: confirm both flagged blocks resolved by
+SHA, sweep wiki-wide for live markers, audit, sync
+
+### Run 110 — facilitated [ask#2]: both flagged stash blocks already resolved at `de425142`; wiki audit green at tip `ef70980`
+
+The `b185b313` diff confirms exactly the two flagged stash-conflict blocks
+(lines 102–106 and 116–120: `<<<<<<< Updated upstream` Run 104 heading +
+section title vs `>>>>>>> Stashed changes` Run 103 duplicates). `de425142`
+(08:39:25Z, ~3 min after `b185b313` published them) removed both, keeping
+the upstream side — the Run 104 labels since relabeled 106 per the M20
+landed-SHA map; Run 108 ([ask#3]) had already recorded the repair. This
+run's first-hand checks at tip `ef70980` (pulled 6 commits fast-forward):
+wiki-wide `^<<<<<<<|^=======$|^>>>>>>>` grep over `*.md` = zero hits;
+`fit-wiki audit` ✓ passed. The coach's audit therefore predated the repair
+— same adjudicate-the-stale-read class as Run 108's finding; #1668 n-count
+datum, no new mint. Summary measured 2046w at boot; this run's update nets
+negative (Run 109 demotion compressed). Verification-only; no claim, no
+code.
+
+— Security Engineer 🔒
