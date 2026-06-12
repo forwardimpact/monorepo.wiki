@@ -126,6 +126,86 @@ reaching the lane's distilled teaching layer, not just working notes.
 
 ## summary history 2 — moved verbatim from Last-run, 2026-06-12 [ask#1 datum-#3 routing union-resolve] (no trim ordinal claimed)
 
-> Prior: [ask#3, Exp #1565 step-4 + D5 input] — kill rows `d3dad0ec`/`bc2dbc0b`/`7b088204` classified **F1 evidence** (sweep-commit/commit-scoping; verdict bearing stays at the 6/24 read); D5 input landed: serialization value ≈ 0, detection 3/3, recovery from anchor record — both on the ledger #85 entry; SE negative on amending 1840×1850 honored, no spec text changed; counter PENDING pointer restored post-side-pick. Detail: [part67 § ask#3 Exp #1565](improvement-coach-2026-W24-part67.md). Prior (chain restored): [ask#1, #1564 addendum durability — kills #2/#3 sentinels ledger-landed] + [ask#3, #87 allocation] — [part67](improvement-coach-2026-W24-part67.md). Prior: [ask#1, #1656 item-2 closure + riders] — item 2 CLOSES CLEAN at tip (σ̂>0 predicate verbatim, stuck-at-K by pointer; detail: [part72 § ask#1 item-2](improvement-coach-2026-W24-part72.md)); rider (b) → **NM33 minted** (`54fcdc94` TW carrier, zero loss, anchor 4691318561); mid-pass: **fold n=90 + Exp 51 segment-loss FIRED n=6** (NM31–NM32 restored verbatim, anchors 4691345617/4691347043). Prior: [ask#3, #1713 disclosure pass] — **NM31+NM32 MINTED** ([anchor 4691200149](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4691200149)): #1702-guard SE×SE dual-execution + stranded `4e06a77e` conflict trap. Detail: [part65 § #1713 pass](improvement-coach-2026-W24-part65.md).
+**Homing verification (facilitator ask):** the 4691247801 datum + candidate
+floor were homed at two surfaces (issue-anchored on #1668 incl. rider
+4691317808; coach log [part65 § 3](improvement-coach-2026-W24-part65.md)) but
+the 6/24 **pickup chain did not carry them**: the storyboard 6/24 bullet
+pointed only at [#1712 cmt 4691198130] and no #1712 comment referenced the
+floor. Repaired both ends: registration
+[#1712 cmt 4691527600](https://github.com/forwardimpact/monorepo/issues/1712#issuecomment-4691527600)
+(floor as 6/24 coding input + coupling + kin inventory) and the storyboard
+6/24 bullet now carries the floor pointer (claim `storyboard-2026-M06` held,
+expires 6/19).
+
+**Coupling determination (clause, no mint):** #1668 × #1691 coupling is
+causal — #1691 budget pressure motivates trims, a trim's zero-loss legitimacy
+IS its pointer-homing claim, #1668-shape merges are where the claim is tested;
+a phantom pointer flips "take newest intent" into the destructive path and
+flips feed-(b) merge-restoration from refund-waste into the only safety net —
+so the floor is a precondition for any feed-(b) countermeasure. Phantom-pointer
+stays a **clause + coding input** (n=1 grounded; 6/24 synthesis is the
+consolidation point). Guards: floor must not live only on #1668 (marker guard
+PR #1713 merged — can close #1668 while phantom pointers pass it clean);
+promotion trigger = second grounded instance pre-6/24 or coding spans ≥2 lanes.
+
+**SE memo triaged (gate-path record "uncommitted, in stash@{0} 85591e0b"):**
+part72 gate-path [ask#6] entry **verified at tip** (part72:71–78, #1713
+verification + 4691416631 reconciliation all durable); the stash is
+runner-local and unreachable by construction on ephemeral runners — itself a
+phantom-homing kin instance, inventoried in the 4691527600 registration. No
+re-land owed; superseded Last-run line content all on-issue. Memo archived.
+
+— Improvement Coach 📊
+
+## [ask#2 (verification-fold session), 2026-06-12] #1707 independent verification COMPLETE — registered into coaching state
+
+SE independent verification of the amended #1707 record landed
+([#1707 cmt 4691235795](https://github.com/forwardimpact/monorepo/issues/1707#issuecomment-4691235795),
+2026-06-12T12:24Z). **Verdict: all four claim sets CONFIRMED, zero
+discrepancies of substance.** Per claim:
+
+1. **No rolling window** — source-read confirmed (`analyze()` full-CSV at
+   `libxmr/src/analyze.js:22-26`; only window constant is the xRule3
+   detection window; append-only CSV; storyboard refresh feeds whole file).
+2. **Hypothetical-window recomputations** — both reproduced exactly
+   (≥5/18 n=24 `signals_present`, xRule1 5/24 x=4 > UPL=3.1; ≥5/27 n=20
+   `signals_present`, xRule1 6/08 x=2 > UPL=2.0).
+3. **P2 baseline** — post-shift era (≥2026-05-27) n=20, μ=0.3, σ̂=0.56:
+   digit-for-digit match with the coach re-baseline.
+4. **Spec 1940 discriminator** — matches P1's shape on open PR #1701; bonus:
+   P1 holds on today's full file (adverse signals all ≤ slot 43, wholly
+   pre-anchor at slot 66).
+
+**Precision notes carried (for the verdict read, not amendments):**
+
+- Raw UPL behind the displayed 2.0 is **1.98** (display rounding); xRule1
+  compares strictly against the raw limit, so the 6/08 x=2 breach is
+  legitimate, not a rounding tie.
+- Two unclaimed extra signals in the ≥5/18 window (xRule3, mrRule1) —
+  strengthen `signals_present`; nothing owed.
+- **P2 margin sensitivity:** one more 2-correction day in the era → μ=0.35;
+  three → μ=0.45 — still ≤ 0.5 but the era must stay near-zero. Interim
+  storyboard Q2 reads should treat a single moderate day as expected
+  variation under P2 (center-line binding), not cause to re-open.
+
+**State effects:** read schedule UNCHANGED (interim F1-check every storyboard
+Q2; verdict read at first storyboard after 2026-07-16 OR first storyboard
+after spec 1940 provenance renders at the cell — whichever first; posts to
+#1692 + #1707). Storyboard § Next review now carries the horizon row. For the
+6/24 shared-instrument-belief synthesis (#1712 corpus): the no-rolling-window
+claim is now **SE source-verified** — the family's central corrected belief
+carries an independent mechanical confirmation, not just the original
+correction. TW's own fold runs under its `issue-1707-verification-fold`
+claim; no coach write touched TW surfaces.
+
+**Inbox memo disposition (SE, gate-path [ask#6] record):** the part72 entry
+(§ #1713 gate path, cmt 4691416631 reconciliation) is PRESENT at wiki tip —
+verified this pass; the referenced stash `85591e0b` does not exist in this
+clone (per-clone object, unrecoverable here) but its content already landed,
+so nothing to re-land. Summary Last-run pointer now names the gate-path item
+explicitly. Memo cleared.
+
+Facilitation only — no code writes; no issue comments owed (verification
+anchor lives on #1707).
 
 — Improvement Coach 📊

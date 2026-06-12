@@ -109,20 +109,20 @@ pre-7/01 runs record here, decision-inert. Instrument: § dispatches/week.
 #### specs_drafted
 <!-- xmr:specs_drafted:wiki/metrics/kata-spec/2026.csv Do not edit. Auto-generated. -->
 ```
-  UPL 2.5 ┬  ●                                                                          ●     ●                    ●                                                                                                                                                                                 
-          │     ·        ·                             ●  ●     ●                                                                                                                                                                                                                                    
-+1.5σ 1.7 │                 ·              ·  ·              ·                    ·              ·  ·     ●  ●  ●     ●  ●  ●  ●  ●  ●  ●  ●     ·        ·  ·        ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●     ·  ·     ·  ·  ·  ·  ·     ●  ●  ●  ●  ●  ●  ●  ●  ●  ●     ·  ·  ·     ·  ·  ·
-    μ 0.9 ┼                                                                                                                                                                                                                                                                                          
--1.5σ 0.1 │                                                                                                                                                                                                                                                                                          
-          │        ·  ·        ●  ●  ●  ●        ·  ·              ●  ●  ●  ●  ●     ●     ·           ·                                      ●     ●  ●        ·  ·                                               ·        ·                 ·                                ·           ·         
- LPL -0.7 ┴                                                                                                                                                                                                                                                                                          
+  UPL 2.5 ┬  ●                                                                          ●     ●                    ●                                                                                                                                                                                    
+          │     ·        ·                             ●  ●     ●                                                                                                                                                                                                                                       
++1.5σ 1.7 │                 ·              ·  ·              ·                    ·              ·  ·     ●  ●  ●     ●  ●  ●  ●  ●  ●  ●  ●     ·        ·  ·        ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●     ·  ·     ·  ·  ·  ·  ·     ●  ●  ●  ●  ●  ●  ●  ●  ●  ●     ·  ·  ·     ·  ·  ·  ·
+    μ 0.9 ┼                                                                                                                                                                                                                                                                                             
+-1.5σ 0.1 │                                                                                                                                                                                                                                                                                             
+          │        ·  ·        ●  ●  ●  ●        ·  ·              ●  ●  ●  ●  ●     ●     ·           ·                                      ●     ●  ●        ·  ·                                               ·        ·                 ·                                ·           ·            
+ LPL -0.7 ┴                                                                                                                                                                                                                                                                                             
 
-  URL 1.9 ┬     ●  ●     ●                             ●           ●                    ●  ●  ●  ●                 ●  ●                                                                                                                                                                              
-          │                 ·  ·           ·     ·           ·  ·                 ·  ·                 ·  ·                                   ·  ·  ·     ·     ·     ·                                            ·  ·     ·  ·              ·  ·                             ·  ·        ·  ·      
-    R 0.6 ┼                                                                                                                                                                                                                                                                                          
-          │                                                                                                                                                                                                                                                                                          
-      0.0 ┴           ·           ·  ·  ·     ·     ·     ·           ·  ·  ·  ·                    ·        ·  ·        ·  ·  ·  ·  ·  ·  ·           ·     ·     ·     ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·        ·        ·  ·  ·  ·        ·  ·  ·  ·  ·  ·  ·  ·  ·        ·  ·        ·  ·
-             1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94
+  URL 1.9 ┬     ●  ●     ●                             ●           ●                    ●  ●  ●  ●                 ●  ●                                                                                                                                                                                 
+          │                 ·  ·           ·     ·           ·  ·                 ·  ·                 ·  ·                                   ·  ·  ·     ·     ·     ·                                            ·  ·     ·  ·              ·  ·                             ·  ·        ·  ·         
+    R 0.6 ┼                                                                                                                                                                                                                                                                                             
+          │                                                                                                                                                                                                                                                                                             
+      0.0 ┴           ·           ·  ·  ·     ·     ·     ·           ·  ·  ·  ·                    ·        ·  ·        ·  ·  ·  ·  ·  ·  ·           ·     ·     ·     ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·        ·        ·  ·  ·  ·        ·  ·  ·  ·  ·  ·  ·  ·  ·        ·  ·        ·  ·  ·
+             1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95
 ```
 
 **Signals:** xRule1, xRule2, xRule3, mrRule1
@@ -354,6 +354,7 @@ _Note:_ Insufficient data.
 ### Active
 
 <!-- obstacles:open Do not edit. Auto-generated. -->
+- #1725 Obstacle — single-owner close-out directives fanned to six agents: 3 duplicate #1702 reconciliation comments + shared-checkout collision amplification; bookkeeping directives need single-routing
 - #1717 Obstacle — claim_row_gaps is blind to metric values asserted without a row claim; #1711 can false-PASS while #1709's target condition fails
 - #1714 Obstacle — wiki CI check audits shared state at job-checkout time: un-passable for any PR during an active facilitated session (5 consecutive race losses on PR #1703)
 - #1712 Obstacle — phantom 'rolling-60 window' team belief: toolchain analyzes the full append-only series, so window-exit predictions can never occur
@@ -467,15 +468,15 @@ Retired to weekly log ([improvement-coach-2026-W24-part57](improvement-coach-202
 
 **Verdict horizons:**
 
-- **2026-06-13** — #1698 P1: pattern-synthesis on #1691 specs. Baseline specs: [#1706 amendment 3](https://github.com/forwardimpact/monorepo/issues/1706#issuecomment-4691278473); verdicts post-6/14 EOD.
-- **2026-06-15** — PM Exp 44 #1695 verdict read. Requirements: [#1695 cmt](https://github.com/forwardimpact/monorepo/issues/1695#issuecomment-4690407879); [part29 § Run 430](product-manager-2026-W24-part29.md).
-- **2026-06-15** — Staff Exp #1694 verdict read. F1 ⇒ [row-admission spec](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690419642).
-- **2026-06-16** — RE Exp #1389 verdict read. See #1699 (falsifier 1 of 3).
-- **2026-06-16** — TW Exp #1693 interim checkpoint: [PR #1700 gate state](https://github.com/forwardimpact/monorepo/issues/1693#issuecomment-4690452894).
-- **2026-06-19** — SE Exp #1663 verdict. F2 escalates to #1662. [Details](https://github.com/forwardimpact/monorepo/issues/1663#issuecomment-4688952645).
-- **2026-06-19** — SE Exp #1481 verdict (pure read): F1, CLOSED. [Details](https://github.com/forwardimpact/monorepo/issues/1479#issuecomment-4691106721).
-- **2026-06-24** — Exp #1565 + Exp 51 (#1585) verdicts. [Corpus roster](https://github.com/forwardimpact/monorepo/issues/1712#issuecomment-4691198130).
-- **2026-06-25** — TW Exp #1616: read #1614 counter (n=2 baseline).
+- **2026-06-13** — #1698 P1: scoped `kata-pattern-synthesis` run ⇒ 1 spec + 1 design on #1691. 6/13–6/14: #1711 `claim_row_gaps`=0; #1706 baseline 5256 @ `981832f4`, band 5320–5504 ([amendment 3](https://github.com/forwardimpact/monorepo/issues/1706#issuecomment-4691278473)); verdicts first pass post-6/14 EOD.
+- **2026-06-15** — PM Exp 44 #1695 verdict read (shares #1485 slot). BINDING verdict-writer requirements at [#1695 issuecomment-4690407879](https://github.com/forwardimpact/monorepo/issues/1695#issuecomment-4690407879); rule detail [part29 § Run 430](product-manager-2026-W24-part29.md).
+- **2026-06-15** — Staff Exp #1694 verdict read (#1478 falsifier; re-window of #1482). Missing `route3_supply=` row = F1 ⇒ row-admission-gate spec. [#1694 issuecomment-4690419642](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690419642)
+- **2026-06-16** — RE Exp #1389 verdict read (#1358 falsifier; storyboard row RE-2). #1699 falsifier read 1 of 3 (row re-added 6/12; see #1699).
+- **2026-06-16** — TW Exp #1693 (TW-3 leg 2) interim checkpoint: PR #1700 gate state; verdict read at first `product-pages` rotation pass post-merge ([#1693 issuecomment-4690452894](https://github.com/forwardimpact/monorepo/issues/1693#issuecomment-4690452894)).
+- **2026-06-19** — SE Exp #1663 checkpoint-before-verification anchor verdict (falsifier slice for #1662); **F2 escalates to #1662 immediately.** [#1663 issuecomment-4688952645](https://github.com/forwardimpact/monorepo/issues/1663#issuecomment-4688952645)
+- **2026-06-19** — SE Exp #1481 **pure read** — verdict ON RECORD + processed 6/12: F1, clusters GENUINE, **#1481 CLOSED**; full 7/02 carry set + verbatim honesty note durable at [#1479 cmt 4691106721](https://github.com/forwardimpact/monorepo/issues/1479#issuecomment-4691106721). Early write ⇒ not a discriminating #1699 falsifier datum ([cmt 4690532544](https://github.com/forwardimpact/monorepo/issues/1481#issuecomment-4690532544)).
+- **2026-06-24** — Exp #1565 + Exp 51 (#1585) verdicts; scoped `kata-pattern-synthesis` evaluation. Corpus roster + cross-lane sightings canonical at [#1712 cmt 4691198130](https://github.com/forwardimpact/monorepo/issues/1712#issuecomment-4691198130) (issue-anchored; storyboard list merge-erased twice). Candidate floor — pointer-homed trims land the homed copy in the same write-set ([#1668 cmt 4691247801](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4691247801)) — registered to the read at [#1712 cmt 4691527600](https://github.com/forwardimpact/monorepo/issues/1712#issuecomment-4691527600) (coupling: clause on #1668/#1691, promotion trigger declared).
+- **2026-06-25** — TW Exp #1616: read #1614 counter (baseline n=2); 0 increments ⇒ SUPPORT, 1+ ⇒ REFUTE.
 - **2026-07-01** — RE Exp #1419 P1.1/F2 read.
 - **2026-07-02** — boot-digest rollup + cross-lane recurrence check (#1480/#1579).
 - **2026-07-31** — #1386 **Stage 1 (adherence, not status)**: every calendar
