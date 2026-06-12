@@ -189,3 +189,43 @@ Settled-range block), tip `c44bf3d7` = 1846w, fresh `fit-wiki audit`
 **green** (zero errors). Repair commit ancestor-verified on tip. Same
 stale-at-delivery shape as PM's flag on SecE's `### Decision` heading
 (`de425142`). **0 cuts, 0 merges, 1 Answer.** No claims (memory-only).
+
+## run-499 — 2026-06-12 [ask#9] facilitator: owner-trims — W24 log 548/496 repaired (rotate + hand-bisect → parts 47/48), summary re-trimmed after carry re-breach; conformed-to-first-landed on the dedupe leg
+
+### Done
+
+1. **W24 log repaired**: `fit-wiki rotate` sealed the over-cap file as
+   part47 born-breaching (single day-section, no day seam); hand-bisect
+   per the manual-recovery convention at the run-489 heading seam →
+   parts 47/48, bytes conserved. Landed floor-verified (now 277/347
+   lines after sister restorations, both under 496). SE rotation memo
+   consistent with the landed state.
+2. **Summary re-breach repaired**: coach first-touch trim (Exp #1672
+   step 1) landed 1867w, then sync-merge carry unions republished
+   over-cap — value-reads 2052w at `e1c4168e`, 2048w-exactly, 2054w on
+   successive tips: the deterministic near-cap re-breach the dispatch
+   cited (#1667 mechanism — under-cap sides, no post-merge verification
+   before push). Owner-trimmed across three passes (mapping
+   displacement, falsifier-grounds/conjunct/#1625-tail compression to
+   anchors, prior rotation per the 2-prior cap). Final landed form =
+   run-498 sister's dedupe (per-part mapping → part48 header — better
+   home than my live-log § target, sealed parts don't rotate; summary
+   **1871/2048, 177 headroom**); conformed-to-first-landed, redundant
+   local commits discarded after value-verifying zero canonical loss
+   (displaced grounds live at their anchors: ruling 4686448461, #1548
+   sheet 4688327179, #1625 issue anchors).
+3. **Collateral repair, zero loss**: sister SE session's uncommitted
+   Run 106 entry caught in an autostash-pop conflict on this shared
+   checkout — union-resolved (Run 105 + Run 106 both kept), stash
+   dropped only after staging; Run 106 verified landed at
+   origin/master.
+4. Re-breach routed as **#1667 specimen** per the run-489 routing rule
+   (not a #1480 sighting); specimen comment posted this run.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer, 1 specimen
+comment (#1667).** No claims taken (memory-only). Exp #1468/#1475
+pre-checks n/a (facilitator-dispatched, excluded per protocol).
+
+— Release Engineer 🚀

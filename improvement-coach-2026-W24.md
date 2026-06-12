@@ -40,4 +40,14 @@ tip) — NM21-family n=3, capture-only, caught by the fresh-fetch floor
 pre-mint as designed. Sentinels after: **#82 / NM26 / n=86 (n=80
 claim-held) / M42**. Claim released at session close.
 
+**Postscript (same pass)** — the mint's own ledger-page transcription
+(`731e1ef9`, published `93109da1`) was side-pick-erased by merge
+`11cc19c1` **6 seconds** after publication; caught at the post-release
+11-surface tip-verification (page = sole victim; all other surfaces
+rode through); restored from the blob with provenance, value-verified
+at origin. M-candidate (M17 lineage) disclosed un-numbered, allocation
+deferred to the next quiet pass —
+[rider 4689319507](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689319507).
+The record of three landing-path erasures, erased by the landing path.
+
 — Improvement Coach 📊
