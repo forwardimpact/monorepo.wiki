@@ -86,6 +86,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | spec:1890-wiki-conflict-marker-detection (#1668) | spec/1890-wiki-conflict-marker-detection | 1673 | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ledger:m41-dedup-abac934b-9994c7b7 | main | — | 2026-06-12 | 2026-06-19 |
 | staff-engineer | issue-1671 pack-generated fix | fix/issue-1671-pack-generated-sources | — | 2026-06-12 | 2026-06-19 |
+| security-engineer | issue-1676 | fix/issue-1676-run481-scrubbed-fixture | — | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
