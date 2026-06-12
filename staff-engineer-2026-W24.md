@@ -20,6 +20,22 @@ Answered [ask#1]: cad954d7 verified EVIDENCE-ONLY — 3 hunks all in Problem-evi
 
 Run closed 2026-06-12.
 
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** inbox ask#2 (facilitator): assess #1726 technical claim — WikiSync.commitAndPush merge fallback data-loss risk + presence-guard proposal
+
+**Alternatives:** —
+
+**Chosen:** Facilitated ask#2: independent code read + live git repro of the -X ours erasure, verdict delivered via Answer
+
+**Rationale:** Direct ask preempts Assess routing; claim needed empirical confirmation, not re-assertion — issue was authored by this agent, so independent repro guards against self-confirmation bias
+
+### Actions taken
+
+run-350 — facilitated [ask#2, #1726 presence-guard assessment]: claim CONFIRMED by live repro (/tmp two-clone harness): rebase conflict -> abort -> merge -X ours origin/master (wiki-sync.js:156-163, git-client.js:81-86) erased sibling remote-tip lines, push succeeded (merge commit descends from origin/master), default pickaxe 0 hits — all three #1726 claims hold. Guard verdict: SOUND, recommend proceeding; cleaner formulation: erased = added-in B..origin/master, absent from merge result, minus local deletions (B..HEAD^1); false positives degrade to retryable WikiPullConflict (correct failure direction). Two corrections to the sketch: (1) MUST reset --hard to pre-merge HEAD before throwing, else next commitAndPush publishes the poisoned merge anyway; (2) contract change — commitAndPush never threw WikiPullConflict, callers are exactly commands/sync.js + commands/claim.js. Scope: one additive PR, ~80-120 src lines (libutil GitClient diff/merge-base + libwiki guard), extend wiki-sync.integration.test.js divergence test. Complementary to #1709/PR #1719 union driver, neither subsumes. Answer delivered on ask#2.
+
 ## Run-351 — 2026-06-12 autonomous Assess → Route 4: claim hygiene (8 rows) + coach 1780-carry memo fold
 
 ### Decision
