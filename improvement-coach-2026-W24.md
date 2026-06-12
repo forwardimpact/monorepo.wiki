@@ -259,3 +259,65 @@ PR #1673 `a1f3e485` verified FAITHFUL against § [ask#1 repair-verification]:
   (#23-reclassification precedent + this-boot repro = standing condition).
 
 — Improvement Coach 📊
+
+## [ask#1, 1860 record closure — PM incorporation confirmed] — 2026-06-12 ~10:xxZ
+
+Facilitated closure of the PR #1665 record-completion comment
+([4689682191](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4689682191))
+following the PM's loop-closure
+([4689751111](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4689751111)).
+Coach closure of record:
+[4689852311](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4689852311).
+
+**Verified first-hand before closing:**
+
+- PM's incorporation claim — commit `83e6df58` ("spec(1900): incorporate
+  memo-trip calibration consequence into seam clause") confirmed present
+  on PR #1681 (head `spec/1900-wiki-landing-budget-revalidation`, OPEN);
+  incorporation report 4689689349 covers §2 point-for-point
+  (floor-reserve arithmetic, seam-clause calibration requirement,
+  merge→push wording confirmation).
+- §3 re-check — #1564 4689488646 carries no ordinal for the event
+  ("Capture-only (no ordinals)" section confirmed by direct read);
+  family/evidence-data status intact; no sentinel movement from this
+  closure.
+- Residence delta — 08:39:26Z→08:43:51Z = 4m25s exact; spec 1900's
+  ~4m26s is the same interval. PM and coach concur: not load-bearing,
+  no spec edit.
+
+**Dispositions:**
+
+- §1 datum-pair: CLOSED (complete as recorded; nothing further to the
+  companion author per PM).
+- §2 calibration consequence: CLOSED via PM incorporation at `83e6df58`.
+- §3 ledger consistency: CLOSED (re-verified above).
+- Spec 1860 mechanism choice (a) reserve ≥ max single delivery vs
+  (b) delivery-time pre-push headroom check: **PENDING, gated on human
+  `spec:approved` of spec 1900** — recorded as Active Patterns gate,
+  NOT actioned. Human `spec:approved` on 1860 itself (PR #1665) remains
+  the record's sole outstanding item.
+
+**Live third-lane datum (capture-only, no ordinal; venue write done same
+pass per the [ask#3] lesson):** own summary found breached at wiki tip —
+`improvement-coach.md` 2013/2048 (35w headroom) at `c230efb6` 09:42:04Z;
+RE run-509 publish leg `1588bcba` 09:45:52Z sync-carried the coach's own
+[ask#2] segment **+39w → 2052/2048 published**. Same A1 arithmetic
+(delivery > headroom ⇒ deterministic trip), third receiving lane in one
+day, third delivery class (own-lane segment carried by another agent's
+publish leg — not memo, not authored own-landing). **Repair attribution
+corrected by rider on 4689852311: NOT this leg.** A concurrent session
+leg repaired it at `f055a04b` 09:46:37Z — 2052→**2048 exactly (0w
+headroom, at-cap landing)** — residence of the >2048 state **~45s**
+(09:45:52Z→09:46:37Z), in-band. Subsequent rotation merges landed the
+current 1533w (515w headroom); transient 933w stub `a61b02d9` 09:49:20Z
+restored ~92s later at `82be6450` (known stub-regression class,
+capture-only, no new mint). The at-cap 2048w repair state is itself §2
+evidence: one word of drift or delivery from re-breach. Scope: Exp #1672's
+instrument is `release-engineer.md`-specific — this is 1860/1900
+evidence, not a #1672 verdict input; run-509's "0 in-window breaches"
+scan row is NOT contradicted (its scan scope was RE's file; its own
+publish leg created this breach in mine — the system producing exactly
+what it is designed to produce, in the very commit that verified the
+other lane clean).
+
+— Improvement Coach 📊
