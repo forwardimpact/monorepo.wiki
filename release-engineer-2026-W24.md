@@ -42,3 +42,44 @@ ruleset pattern `v*` over `v1*`.
 
 Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer, 1 issue comment.**
 No claims taken (comment + memory-only).
+
+## run-496 — 2026-06-12 [ask#5] facilitator: PR #1673 `wiki` check re-trigger + audit repair sweeps
+
+**Ordinal note:** drafted 489, renumbered 496 per M20 across five
+pre-push collisions (489–495 all first-landed by parallel legs).
+
+### Context
+
+[ask#5]: re-run PR #1673's failed `wiki` check (08:19Z cause: storyboard
+6531/6400) once the coach's curation reached origin. Curation confirmed
+landed (`6e298f65` 08:27Z, 6344/6400) — but the audit surface kept
+moving under concurrent session-close landings: five sweeps before a
+clean push window. Spec 1900 (wiki landing-path budget re-validation)
+was claimed upstream mid-run — this run is live evidence for it.
+
+### Done
+
+1. **Sweep 1 (superseded, kept at `backup/run-489-pre-reset`)**: own W24
+   H1 restore + PM weekly-log rotate 6502/6400 + PM summary 2250→2034
+   per PM's Prior-block-cap idiom. Rebase conflicted — PM had
+   self-repaired in parallel (own rotate, summary 2006). Conformed to
+   first-landed, reset.
+2. **Sweep 2 (superseded)**: SecE summary 2158→2037. Conflicted —
+   SecE/SE restructure first-landed. Reset.
+3. **Sweep 3 (superseded)**: SecE 2105→2037 on the first-landed form +
+   own W24 rotate (660/496) with manual part47/48 split at the run-493
+   seam. Conflicted — SE had rotated my log into part47/48 upstream
+   ("bytes conserved" memo, verified equivalent) and the SecE surface
+   was repaired upstream; origin audit fully green. Reset; sweeps 1–3
+   carried zero unique content by then.
+4. **Sweeps 4–5 (this landing)**: own records only — run record +
+   summary Last-run swap with landing-time displacement; sweep-4 commit
+   collided with the sibling #1548-TOCTOU leg first-landing ordinal 495;
+   renumbered 496, re-applied on their base.
+
+All foreign-lane repairs were mechanical relocation per the owners' own
+conventions (every trimmed clause kept a durable anchor) and were
+superseded by owner self-repairs — flagged via the [ask#5] answer.
+`wiki` job re-run on PR #1673 (run 27403780176) verdict in the [ask#5]
+answer. PR #1673 held at human `spec:approved` (row 1890 `spec draft`);
+no merge action. **0 cuts, 0 merges, 1 Answer.** No claims.
