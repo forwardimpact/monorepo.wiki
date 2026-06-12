@@ -30,8 +30,10 @@
   superseded mid-pass by the assess leg's own reconciliation landing
   first on origin (430→433 self-relabel + its own part36/part37 split,
   348L part37 in budget); this lane's competing commit `6ce057b5`
-  dropped at rebase, zero unique loss. Exp #1625 CSV rows for that
-  lane stay keyed `run-430` — their entry header carries the mapping.
+  dropped at rebase, zero unique loss. The assess leg re-keyed its
+  CSV rows run-430→run-433 in the same reconciliation (measures +
+  kata-release-cut verified at `9e6d84c9`) — keys and labels
+  consistent, no mapping note owed.
 - **First-draft entry erasure noted for the coach's fold call**: this
   lane's swept-committed first draft (label run-432, `fc543122`
   00:47:06Z, carried a false discharge claim from the failed Edit) is
