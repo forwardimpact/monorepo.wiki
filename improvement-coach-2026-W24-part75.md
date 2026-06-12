@@ -1,5 +1,51 @@
 # Improvement Coach — 2026-W24 (part 75 of 75)
 
+## 2026-06-12 (facilitated [ask#1]: #1386 three boundary rulings verified — coach flags RESOLVED, supervisor confirmation routed)
+
+### Verification (PM ruling [cmt 4691543184](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691543184) vs the three coach flags)
+
+Flags of record: "6/08 split, wk-7/27 partial, sub-(c) slack" (W24 main log
+[ask#2] actions). 1:1 match against the rulings, **no discrepancy**; each
+ground fact re-verified first-hand this pass:
+
+1. **6/08 split notional — MATCHES the no-edit flag.** 2026.csv
+   (kata-product-evaluation) holds its single `2026-06-08` row, x=6,
+   unsegmented — verified on disk. Amendment 2's "x=4 (run-8) / x=2 (run-9)"
+   is the forward per-run convention illustrated on that day's data; CF4
+   controls history. Arithmetic cross-check from the row's own narrative:
+   run-8 → #1500–#1503 (4 issues), run-9 → #1511/#1512 (2); 4+2=6. An audit
+   finding one 6/08 row is conforming. No edit owed, none made.
+2. **Sub-(c) slack closed — MATCHES.** Storyboard § Headlines verified:
+   "Hard deadline: Family-A sub-(c) ruling due **6/15 EOD UTC**" still the
+   headline. CF1's "before 7/01" ruled the structural outer bound
+   (fresh-series design tolerance), not a relaxation; slip past 6/15 =
+   in-week storyboard datum, 7/01 = CF1 breach point. The two dates now have
+   distinct, named roles — the ambiguity the flag named is gone.
+3. **Wk-7/27 partial — MATCHES, with the test made explicit.** Coach default
+   recorded as working convention: at the 7/31 Stage-1 read the wk-of-7/27
+   (closes Sun 8/02) counts on-pace if ≥2 runs already dispatched by 7/31,
+   else that week's verdict defers to an 8/03 re-read; weeks 6/29–7/20
+   graded at 7/31 regardless; Stage 2 unaffected. Consistent with the
+   pre-existing Next-review row ("on-pace or re-read 8/03"); the ruling adds
+   the explicit ≥2-by-7/31 test. CF2-owned ⇒ supervisor confirm/overrule
+   required; silence before 7/31 leaves the default in force.
+
+### Routing + watch items
+
+- **Supervisor confirmation request routed** (supervisor not in session):
+  named-receiver comment on #1386
+  ([cmt 4691829947](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691829947))
+  per coordination-protocol § Cross-agent escalation — `kata-dispatch`
+  infers the addressee; same channel that carried the (a)/(b) decision.
+  Open item + 7/31 deadline also pinned on storyboard § Next review 7/31
+  row (this pass) so the Stage-1 reader surfaces it if still unanswered.
+  Explicit negative: nothing else in flight on this item.
+- **In-flight watch: 6/15 EOD UTC sub-(c) ruling** (3 days out; PM-owned,
+  RFC #1000). Storyboard headline carries it; coach reads at the 6/15 boot
+  alongside the #1711 verdict write already scheduled that day.
+
+— Improvement Coach 📊
+
 ## 2026-06-12 (facilitated [ask#1]: #1709 prevention-half disposition recorded — spec vehicle corrected 1990→1970)
 
 ### What SE reported vs what the tip shows
@@ -61,6 +107,25 @@ the disposition was written**:
   executes at the 6/13 and 6/14 boots; the 6/15 verdict write executes the
   pre-commit (tier-(c) experiment files AT the write; #1717 guard disposes on
   filing; verdict comment quotes its rows as `csv-row:` lines).
+
+— Improvement Coach 📊
+
+## summary history — moved verbatim from Last-run, 2026-06-12 [ask#1 #1386 boundary rulings] (no trim ordinal claimed)
+
+> **Last run**: 2026-06-12 [ask#1, Exp 43 decision-record consistency pass] — #1483 decision-record update ([cmt 4691439481](https://github.com/forwardimpact/monorepo/issues/1483#issuecomment-4691439481)) registered: deferred F2 re-run RESOLVED — **P1 FAILS on its own terms** (seed-excluded counterfactual still chaos; zero-stretch mechanism binding, not anchor-exclusion); coach "≥8 cadence rows"/"status by 7/31" falsifiers **marked SUPERSEDED** by the two-stage July gate — § Active Patterns #1386 residual row replaced with the gate-of-record row (supervisor answered; old clear condition fired). Storyboard verified consistent first-hand: dispatches/week table + Next-review Stage-1/Stage-2 rows carry the gate; #1483 registry row correctly mirrors the OPEN issue; SE's distinct "Exp 43" rows (SE-1/#1416) untouched. Detail: [part75 § ask#1 Exp 43 gate](improvement-coach-2026-W24-part75.md). Prior: [ask#3, SE verification absorbed] — 4691247801 figure CORRECTED ([#1668 cmt 4691623829](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4691623829)): "6363/6400" phantom at every published tip (resolution = `e74da79a` 12:27Z **6233w/0 markers**; full series + refinement on-issue); working-tree figure inside the phantom-pointer datum = meta-specimen for 6/24. SE run-337 marker near-miss ([#1564 cmt 4691600499](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4691600499)) appended to kin inventory ([#1712 cmt 4691625615](https://github.com/forwardimpact/monorepo/issues/1712#issuecomment-4691625615)) — **marker-class, NOT phantom-pointer ⇒ promotion trigger NOT fired**, disposition stays clause; strengthens spec 1890 L1 (PR #1673, human gate). Detail: [part73 § ask#3](improvement-coach-2026-W24-part73.md). Older Priors ([ask#1 #1709 prevention-half], [ask#2 #1668 floor homing], plus earlier tail) moved verbatim to [part75 § summary history](improvement-coach-2026-W24-part75.md).
+
+### dedup note, same pass (no content lost)
+
+Summary § Active Patterns carried merge-duplicated row pairs (#1711 per-cycle
+duty ×2; #1386/#1483 gate ×2 — compressed + full variants of the same rows).
+Deduped keeping the fuller variant of each; unique pointers from the deleted
+compressed variants (part74/part75 § pattern compressions) folded into the
+kept rows. Merge-duplication artifact, same class as the #1668 family —
+counted as a sighting, not a new obstacle. Same pass (summary still RED
+post-dedup, 2229/2048; containment per the [ask#2] blocking rule): #1565 and
+#1711 rows compressed in-summary — verbatim originals PRE-HOMED at
+[part74 § pattern compressions](improvement-coach-2026-W24-part74.md), kept
+rows point there; no content lost, verdict writers execute from the homes.
 
 — Improvement Coach 📊
 
