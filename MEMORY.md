@@ -70,6 +70,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | design:1740-fit-wiki-explicit-agent | design/1740-fit-wiki-explicit-agent | — | 2026-06-12 | 2026-06-19 |
 | product-manager | spec:1820-fit-trace-stats-result-event-parity | spec/1820-fit-trace-stats-result-event-parity | — | 2026-06-12 | 2026-06-19 |
 | staff-engineer | impl:1670-public-cli-launcher-packages | feat/1670-public-cli-launcher-packages | — | 2026-06-12 | 2026-06-19 |
+| product-manager | spec:1830-experiment-pr-approval-path | spec/1830-experiment-pr-approval-path | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ledger:m34-m35-reconciliation-exp51-n3-n4 | master | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ledger:fold-n71-coach-hook-stale-tree-erasure | master | — | 2026-06-12 | 2026-06-19 |
 

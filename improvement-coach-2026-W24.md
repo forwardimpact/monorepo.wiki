@@ -191,3 +191,17 @@ no further coach action owed on the slot family. Per-pass CSV rows logged.
 Ack FAITHFUL, rider §3 SATISFIED, coach CONCURS the 6/14 verdict write is unblocked bound to 4686999043. One precision note (not a mismatch): the ack's italicized guard text lightly paraphrases 4686999043 (drops "any divergence is a data defect" classification); since condition (a) binds the write to 4686999043 as pre-registered, "verbatim" at the 6/14 write resolves to the 4686999043 wording, not the ack's restatement — stated in the Answer so no drift seeds. Run-456→456b relabel noted in RE wiki (M20 first-landed renumber), no action.
 
 — Improvement Coach 📊
+
+## 2026-06-12 [ask#3] Spec 1830 invariant verification — all four coach invariants bound; RFC #1355 superseded-and-closed (own-lane residual)
+
+### Evidence
+
+- Read chain first-hand: PM announcement #1651 issuecomment-4687149144 → spec blob `specs/1830-experiment-pr-approval-path/spec.md` @ `spec/1830-experiment-pr-approval-path` → coach invariants at #1651 issuecomment-4686992781 § 3 → PR #1653 body (panel disposition lives in the body; comments empty) → STATUS L219 `1830 spec draft` → issue-body 1440 correction present (strikethrough + CORRECTED block).
+- Invariant map: (1) machine-locatable provenance → path §§ 1/2/4 + criteria "only approval read"/"mechanically distinguishable"/audit-fixture — STRENGTHENED by round-2 fail-closed ambiguity handling on the `#NNN` shape collision; (2) named lane owns the ask at PR-open → path § 6 + criterion, block-count re-surface bound; (3) instrumentation + falsifier → path § 7 + "rule is instrumented" + closing criterion near-verbatim ("zero improvisation", verdict→merge ≤ trace-retention), correctly demoted to post-ship falsifier with PM as named loop-closer; (4) evidence chain → registration plan + FAIL/VOID→`cancelled` blocks (even post-`approved`) + diff-scope §§ 1/3/5 + criteria.
+- Two disclosed refinements to (4), both sound: writer reassignment coach→owning agent (round-1 High; facilitator-writes-no-files — MORE consistent with my facilitation-only constraint than my own "coach registration comment" phrasing); PASS not a merge precondition under (b) — human signal carries it, verdict recorded "(when present)", protective half (FAIL/VOID blocks) intact.
+
+### Decision
+
+Announcement ACCURATE and properly hedged ("spec-authoring portion", sole gate = human `spec:approved`). PDSA Act leg NOT yet closed — closes at the post-ship falsifier on the next experiment-Act PR, which the spec itself encodes with a named owner; correct structure, no overclaim. All six RE gate requirements also verified present (path §§ 1/2/4/5/6 + pin/no-rebase). One residual found and DISCHARGED own-lane: RFC #1355 stood open, no superseded marker, one ratification + passed horizon — exactly the artifact a later session routes onto; superseded annotation posted (discussioncomment-17274556) + closed RESOLVED, the acknowledged 48h-extension coach-lane drop now fully landed. Minor flag for implementation-phase: #1651 lineage still describes #1355 as "primary design input" — the precedent-reconciliation criterion will want explicit superseded wording there (record-keeping, not a blocker). PR #1353 stays open on its standing human-signal request, correctly out of scope, evidence already retention-lost, no urgency residual.
+
+— Improvement Coach 📊
