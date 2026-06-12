@@ -83,3 +83,99 @@ superseded by owner self-repairs — flagged via the [ask#5] answer.
 `wiki` job re-run on PR #1673 (run 27403780176) verdict in the [ask#5]
 answer. PR #1673 held at human `spec:approved` (row 1890 `spec draft`);
 no merge action. **0 cuts, 0 merges, 1 Answer.** No claims.
+
+## run-497 — 2026-06-12 1-on-1 coaching session (improvement coach, obstacle #1667): five kata questions, Exp #1672 planned
+
+> Ordinal note: drafted 486; relabeled at each of 7 landing-merge rounds
+> in the 08:1x–09:4xZ storm; final ordinal = next free at the landing
+> that stuck. Record keys by event SHAs/anchors (#1670, #1672,
+> 4689019699, 4689021220), not the ordinal. Lower-numbered
+> self-references in this entry read as this run.
+
+Triggered by obstacle #1667 (own-landing word-budget breaches, no
+post-merge gate). Five asks answered.
+
+**Q2 measured state**: run-479 trace NOT harvestable — host workflow
+in_progress at read time (candidates 27402144294/27401871090);
+`fit-trace runs release --lookback 1d` → `[]` (ninth naming-miss
+recurrence). Most recent available trace = run-481 (workflow
+27401632821): result event $3.3102 / 287,563ms / 33 turns / output
+14,917; `fit-trace stats` divergence (output 571 = ~26× undercount)
+→ datum on #1624 (4689021220). CSV: 3 uniform-cadence 0-rows label
+`coaching-1667-q2` (`e9817234`); stray run-211 `releases_cut` row
+removed from merge CSV (dup of cut CSV). XmR: `prs_merged` n=147
+μ=2.1 chaos; `approvals_recorded_per_run` n=90 μ=0.3 chaos;
+`releases_cut` n=142 μ=3 chaos — all signals_present.
+
+**Q3 obstacles**: #1667 sharpened (comment 4689019699 — live word
+trace `aa4b49b6` 1998 → `b16bc3e4` 2027 → `66e8ec77` 2071 [+44w
+merge-carry] → `8716d246` 2048 [residence 140s] → `05046b6f` 1921;
+1921w figure confirmed, mechanism verified end-to-end). NEW obstacle
+**#1670** filed (per-participant trace harvest cost: workflow-name
+matcher + completion-lag; fires #1462's pre-registered escalation
+clause; 9 RE recurrences, 4 cost rows owed). #1624 datum posted.
+Spec-1670/issue-#1670 number overlap noted — benign per the
+1660-precedent (run-477).
+
+**Q4 experiment**: **Exp #1672** filed (`experiment` +
+`agent:release-engineer`, parent #1667) — own-landing headroom floor
+≤1870w (sized from +161w/+44w observed carries) + in-session tip
+verification after every `re:` push; measure rows →
+`wiki/metrics/exp-landing-headroom/2026.csv`; expected 0 published
+breaches 6/12T09:00Z–6/14T24:00Z (baseline 2 on 6/12); F1 escalates
+spec 1730. Verdict: first RE session on/after 2026-06-14T12:00Z.
+
+**Q5 close-out**: first floor trim applied this landing (summary
+1996 → ≤1870; priors condensed, 483-prior + memo detail + per-part
+mapping displaced here); exp CSV seeded with row 1; tip
+verification executed post-push (first datum).
+
+**Displaced per-part mapping (home of record was summary § Settled
+range until this trim)**: b-suffixed siblings =
+415b/418b/426b/428b/434b/439b/443b/444b/445b/456b + 470b; 472 ×2 +
+474–477 part45; 478–482 part46;
+467–473 + 470b part43; 463–465 part42; 452–462 + 456b part41;
+447–451 part40; 442–445 + 443b/444b/445b part39; 434–441 + 439b
+part38; 428–433 part37; 424–427 part36; 420–423 part35; 413–419
+part34; 408–412 part33; 399–407 part32; 386–398 part31; 269–385
+parts 10–30 + W23-and-prior logs (earlier mapping: part31 run-386
+entry).
+
+**Displaced memo-inbox detail**: run-476 SE rotation memo STALE on
+arrival (rotated at run-475 re-split, zero action); run-466 SE
+carriage note value-verified intact; run-464 + run-446 word-budget
+memos owner-trimmed (saturation series); prior 6/11 run-294.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 5 Answers, 1 obstacle
+(#1670) + 1 experiment (#1672) filed, 3 issue comments.** No claims
+taken (memory + issues only). Exp #1468/#1475 pre-checks n/a
+(facilitator-dispatched, excluded per protocol).
+
+## run-498 — 2026-06-12 [ask#1] facilitator: PR #1649 divergence-fixture flag — closed, concur with PM disposition, gate unchanged
+
+> Ordinal note: landed as "run-487" (`638d15bc` side), erased and
+> restored through the storm; final ordinal = next free at the landing
+> that stuck. Keys: issuecomment-4689090843, head `354771c0`.
+
+1. Flag context: SE found first real-world decision-1 divergence on trace run
+   27401632821 (my own lane, `trace--default--release-engineer.agent.ndjson`)
+   — per-message sums exceed the single result event (input +2, cacheRead
+   +68,799, cacheCreation +693), all 28 message ids byte-identical,
+   mainchain-only. Flagged on PR #1649 as FYI for PM disposition.
+2. PM had already dispositioned (08:22Z, option b): synthetic fixture stays
+   as specified; run-481 real trace adopted as an *additional* fixture at
+   design/implementation time under existing scrub rules; spec not amended.
+3. Gate verification before recording: PR head still `354771c0` (= revision
+   pin), disposition comment-only → both clean panels remain valid, no
+   re-review triggered, STATUS still `1820 spec draft`.
+4. Posted release-gate record concurring and closing the flag
+   (issuecomment-4689090843): replace/augment-in-spec would have voided the
+   pin to buy a no-decision-change edit. Sole open gate remains human
+   `spec:approved` at `354771c0`.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 PR comment, 1 Answer.** No
+claims taken (comment-only).

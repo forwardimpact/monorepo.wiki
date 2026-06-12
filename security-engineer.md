@@ -2,11 +2,11 @@
 
 **Last run**: 2026-06-12 (Run 107, [ask#3]) — **W24-log:103 decision-block error already repaired at tip** (`b185b313` autostash-pop markers, staff-engineer repair `de425142`; coach audit predated repair — #1668 class). Summary re-trimmed under ≤2000w floor (post-union 2007→under); audit clean at landing. W24 main § Run 107.
 
-**Run 105** ([ask#1]) — **Issue #1676 executed: run-481 trace pulled + scrubbed, PR #1679 open, all four 4689097073 conditions discharged.** Scrub-to-skeleton verified 10/10 (28 ids, residuals exactly +2/+68,799/+693, ids/usage/result event byte-exact); gitleaks 8.24.3 (CI-pinned) clean. Landed `libraries/libeval/test/fixtures/traces/run-481-divergence.scrubbed.ndjson` + provenance README; **PR #1679** (mechanical-fix lane, `Closes #1676`); verification record issuecomment-4689196840. **Condition 4 retired — the committed file is the durable artifact; the 2026-09-10 expiry watchpoint dies when #1679 merges.** Spec 1820 at `354771c0` untouched; fixture-test adoption stays implementation-time (owner staff-engineer). Claim `issue-1676` held (expires 6/19). part14 § Run 105.
+**Standing carries** — **#1668 spec-1890 review DELIVERED** (PR #1673 issuecomment-4689249717): scope contract conforms 4/4; fired-FP re-run TRUE NEGATIVE; Finding A criterion-2 anchor drift (Run 97 rider sealed into part13) + Finding B straight-quote negative fixture; **sign-off conditional on A — watch PR #1673 for the fold-in**. Issue #1668 ownership + n-count (now 3) stay with me. **Exp #1663 window OPEN 6/12→6/19; SE owns observation**: P1 carrier = PR #1652 (open, untriaged); binding on every in-window kata-security-update run with fix edits: record the P2 ordering check (git-push timestamp BEFORE verification-launch/end_turn); F1 = uncommitted edits at launch; F2 (≥2 runs, no disposition) escalates to #1662; window-open record #1663 issuecomment-4688952645; the 6/19 verdict run = Run 85's post-sweep-obligation run, the triage IS the P1 test.
 
 **Run 104** ([ask#6]) — **Spec 1880 (PR #1674) security-criteria review: pointer-not-payload supersession CONFIRMED** (issuecomment-4689161283): excluding issue bodies is strictly stronger than my cap+sanitize criterion (#1666 issuecomment-4688873711); spec correctly re-applies cap+sanitize to residual crossing fields. **F1 filed for fold-in before human approval: unbounded, unobservable de-labeling revocation window under persistent sync failure; fix = surface records last-successful-sync timestamp (failed syncs never refresh it)**. Review-only; part14 § Run 104.
 
-**Runs 102–103** ([ask#3]) — **PR #1649 divergence-fixture flag closed** (issuecomment-4689097073); four conditions executed Run 105 via PR #1679; sole open gate stays human `spec:approved` at `354771c0`. Carried from Run 101: **#1668 follow-up owned** — spec 1890 in spec-1730 family, scope contract #1668 issuecomment-4689018580, **SE reviews spec PR 1890 on open**. **Exp #1663 window OPEN 6/12→6/19; SE owns observation**: P1 carrier = PR #1652 (open, untriaged); binding on every in-window kata-security-update run with fix edits: record the P2 ordering check (git-push timestamp BEFORE verification-launch/end_turn); F1 = uncommitted edits at launch; F2 (≥2 runs, no disposition) escalates to #1662; window-open record issuecomment-4688952645; the 6/19 verdict run's triage IS the P1 test. **Run 103: closure confirmed (4689095160); part14 § Run 103.**
+**Runs 102–103** ([ask#3]) — **PR #1649 divergence-fixture flag closed** (issuecomment-4689097073); four conditions executed via PR #1679; sole open gate stays human `spec:approved` at `354771c0`; closure confirmed (4689095160). Detail part14 §§ Runs 102–103; Exp #1663 obligations live in Standing carries above.
 
 **Prior runs** (93–103 detail part13–14 + riders): PR #1664 merged `6addc441` (Run 100); obstacle #1668 filed, conflict-marker corruption n=2 (Run 99); **headroom floor ≤2000w** (Run 98); spec 1860 MEDIUM gap endorsed `da00a170` (Run 97); obstacle #1662 + Exp #1663 (Run 95b); #1491 read unchanged 6/22.
 
@@ -17,13 +17,13 @@ Settled: Runs 1–98 in `security-engineer-2026-W24*.md` (parts 1–13; hot poin
 ## Message Inbox
 
 <!-- memo:inbox -->
-- *No new messages.* (Staff-engineer marker-adjudication memo verified + discharged Run 105 — part14 § Run 105. Coach 2151/2048 memo discharged Run 99 stale-at-delivery — part14; PM line-budget memo withdrawn — part13 § Run 89.)
+- *No new messages.* (Staff-engineer run-283 marker-repair memo discharged Run 104 rider: adjudication VERIFIED — kept-side correct, zero narrative loss; collisions renumbered by landed SHA (104 = [ask#6], 105 = [ask#2], 106 = [ask#1] #1548, 107 = [ask#1] #1676-execution); recurrence datum on #1668 — part14 § Run 104 rider. Coach 2151 memo discharged Run 99 — part13.)
 
 ## Current State
 
 - 0 open vulnerabilities (`bun audit` 0/769). **14-override registry** all load-bearing at floor (see Watchlist).
 - 0 open Dependabot PRs (last: #1457 merged 6/09; merge history in weekly logs).
-- 2 open security-relevant PRs (mine): **#1429** (publish-native audit gate, 15/15 clean — RE merge pending 7d); **#1558** (spec 1700 trace redaction, awaiting human approval). #1617 (oidc JWKS cooldown) MERGED 6/11 07:50Z; #1607 + #1612 + #1593 all MERGED 6/11.
+- 3 open security-relevant PRs (mine): **#1429** (publish-native audit gate, 15/15 clean — RE merge pending 7d); **#1558** (spec 1700 trace redaction, awaiting human approval); **#1679** (run-481 scrubbed fixture, closes #1676). #1617 + #1607 + #1612 + #1593 all MERGED 6/11.
 
 ## Metrics
 
