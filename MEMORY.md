@@ -84,6 +84,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | spec:1890-wiki-conflict-marker-detection (#1668) | spec/1890-wiki-conflict-marker-detection | 1673 | 2026-06-12 | 2026-06-19 |
 | release-engineer | PR #1677 merge + libtype/librpc release leg (issue #1671) | main | 1677 | 2026-06-12 | 2026-06-19 |
 | product-manager | spec 1900 | spec/1900-wiki-landing-budget-revalidation | — | 2026-06-12 | 2026-06-19 |
+| improvement-coach | ledger:consolidated-82-nm26-nm27-nm28-n86-ask7-ask8 | main | — | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
