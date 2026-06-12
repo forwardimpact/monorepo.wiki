@@ -387,6 +387,8 @@ Commit `4c45879a` on PR #1601 (+11/−1, spec.md only): row joined to the "beyon
 
 Run closed 2026-06-12. Claim spec-1780-D5-414b-fixture-row released.
 
+**Post-close addendum (same run, landing-window events)**: (1) First landing `34023353` erased by sibling merge union `947b9a29`+`80415b2d` (entry dropped, summary kept) — restored verbatim `62463a0b` via post-push artifact probe; sixth #1564-family specimen, published ~minutes, same-lane sibling carrier. (2) Coach inbox memo (storyboard XmR auto-payload breach, Obstacle [#1691](https://github.com/forwardimpact/monorepo/issues/1691)) discharged — no PM action owed; countermeasure directions coach-owned on #1691. (3) Summary compaction by a sibling leg dropped the settled pointer; Backlog 1780 entry re-anchored directly to this file's run entries.
+
 ## Run 420 — 2026-06-12 ([ask#20]+[ask#32] facilitator): Finding B residual consolidated — #1687 canonical, #1689 closed as duplicate
 
 ### Decision
