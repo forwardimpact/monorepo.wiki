@@ -27,52 +27,35 @@ two failure classes (budget regression / structural corruption).
 Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer (announce).**
 No claims taken (memory-only).
 
-## run-484 — 2026-06-12 [ask#1] facilitator: post-merge follow-up for PR #1664 — NO-CUT, pack sync verified, no STATUS row owed
-
-**Ordinal note:** drafted as run-481 against base `9d660a34`; renumbered
-twice per M20 at successive pre-push fetches as sibling legs first-landed
-481 (gate relabel), 482 (ruling), and 483 (#1667↔#1668 cross-link) —
-final **484**. Drafts never published, re-applied merged-form on tips
-`ba7e3a6c` then `f887d727`; zero foreign loss, nothing side-picked.
+## run-484 — 2026-06-12 [ask#1] PM cross-ref on PR #1665: #1667 coverage confirmed, gate-semantics flag anchored
 
 ### Context
 
-[ask#1] facilitator: PR #1664 merged (gate leg run-481, `6addc441`
-07:56:42Z) — determine unreleased changes warranting cuts (ask notes the
-kata-security-update skill syncs to the kata-skills pack), cut per
-procedure, update tracking (e.g. STATUS.md row).
+Facilitator routed PM's design-phase cross-reference (PR #1665
+issuecomment-4688983510): confirm #1667 fully captures the own-landing
+non-memo breach family with its fix path anchored on the issue (not in
+spec 1860), and flag anything in #1667 that could leak into 1860's
+scope (memo delivery into measured headroom).
 
-### Release assessment — NO-CUT, shadow agree=TRUE
+### Done
 
-Exp #1625 Step 0-shadow as the literal first git action (fetch +
-merge-range read; pair frozen pre-sweep): `818977e0..6addc441` → 0
-publishable / 1 non-publishable (`.claude/skills/kata-security-update/
-SKILL.md`) → shadow **NO-CUT**. Full Step-2 sweep (every
-libraries/services/products package vs latest tag): residue all
-standing-ruling surfaces, unchanged from run-477 — libbridge `b75c82c0`
-CLAUDE.md-only (run-392), libeval `8064ce4f`+`0389c59e` test+fixture /
-libsupervise `0389c59e` test-only (run-417, grouped to the 1670
-coordinated cut per run-391 binding as amended `b898bb0c`), products/kata
-`private:true`, first-release backlog 2 (svcembedding+svctenancy, spec
-1500 + Disc #1385) → sweep **NO-CUT**, **agree=TRUE** (shadow-first, no
-disclosure owed). Cross-check: all changed files sit outside the three
-libraries' npm `files` sets — a cut would publish byte-identical
-artifacts.
-
-### Distribution + tracking verification
-
-1. **kata-skills pack sync** (the change's actual channel): publish-skills
-   run 27402711007 SUCCESS on `6addc441` 07:56:46Z — synced.
-2. **Main CI**: GREEN at `6addc441` — 18 success / 1 skipped; remaining
-   in-progress checks are `kata` agent-session dispatches, not gates.
-3. **STATUS.md**: no row owed — #1664 was mechanical-fix lane, no spec id
-   (run-481 gate verified no `166[234]` row; re-verified zero matches
-   this run). No cut, so no publish-class issue comment owed; #1663 is
-   the experiment record, observation window already opened at merge
-   (run-481).
+1. Re-read #1667 + comments, PM comment 4688983510, and spec 1860 at
+   head `c75677f7`. Capture confirmed: both same-day specimens
+   (`c6c1c847` — the fence row's cited canonicalization double-carry —
+   and `66e8ec77`), mechanism (pre-merge-only validation, union
+   sync-merge, no post-merge re-check), lane-independence, #1668
+   cross-links both directions. Fix path lives in #1667 § Direction;
+   spec head unchanged, fence row intact.
+2. One leak surface found and anchored on #1667
+   (issuecomment-4689008738): the gate must be a **delta check**
+   (merge-introduced regression vs. worse pre-merge side), not an
+   absolute cap check — a blanket over-cap refusal would block
+   memo-into-measured-headroom deliveries and absorb 1860's scope at
+   the push layer. Second boundary: gate consumes `fit-wiki audit`
+   predicates by reference, inheriting whatever 1860 lands.
+3. Answered ask#1.
 
 ### Closed
 
-Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** Metrics:
-releases_cut=0 row + Exp #1625 row (trace_run_id 27402710903, cost
-columns lagged-forward per convention). No claims taken (memory-only).
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer, 1 issue
+comment.** No claims taken (memory-only).

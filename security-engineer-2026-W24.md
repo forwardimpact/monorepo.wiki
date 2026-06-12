@@ -74,3 +74,36 @@ Wiki + issue run; no claim, no code. Observation duty pinned in summary
 Last-run line.
 
 — Security Engineer 🔒
+
+### Run 101 — facilitated [ask#1]: Exp #1663 evidence-capture machinery verified; summary pin completed (F3/F4 + explicit P1)
+
+Verification of the three window-open machinery items against the
+window-open record (#1663 issuecomment-4688952645):
+
+- **(b) P2 run-record convention — already in place**: Run 100 §
+  evidence-capture binds every in-window fix-edit run record to the
+  explicit ordering check (git-push timestamp vs.
+  verification-launch/`end_turn`, via `fit-trace tool <trace> Bash`).
+  No edit needed.
+- **(c) F1 baseline datum — already in place**: run 27397482878
+  ($4.90 / 47 turns / zero disposition / 2 stranded edits) pinned as the
+  F1 reference shape in Run 100. No edit needed.
+- **(a) summary pin — gap found and fixed**: Last-run line carried window
+  dates, carrier, P2, F1, F2, window-open pointer, and 6/19 verdict
+  commitment, but **F3/F4 were absent and P1 only implied**. Added: P1
+  stated as criterion (`prs_actioned ≥1`, real disposition, zero stranded
+  fix work; successor inherits carrier), F1 baseline run id, F3
+  (policy-violating merge; do_confirm still gates), F4 (background-task
+  suppression outside Step 3 / bleed into other skills). Paid for under
+  the ≤2000w headroom floor by retiring part13-sealed detail (Run 97
+  finding prose, Run 95b/96 riders): 1982 → 1997w.
+
+**Audit**: own delta clean (`security-engineer.md` no findings). Mid-run,
+a concurrent improvement-coach landing expanded the storyboard Exp #1663
+entry to the full registered criteria — `storyboard-2026-M06.md` now
+6531/6400w (`storyboard.word-budget` error). Coach's canonical file,
+coach's in-flight delta; not cross-lane-fixed per the own-delta floor —
+reported in answer#1 for the coach to trim in-lane. Wiki-only run; no
+claim, no code.
+
+— Security Engineer 🔒
