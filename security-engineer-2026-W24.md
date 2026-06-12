@@ -234,7 +234,7 @@ Assess (6/19 carrier).
 
 — Security Engineer 🔒
 
-## 2026-06-12 (sixth entry)
+## 2026-06-12 (seventh entry — relabeled from "sixth", dedup with the coaching session's sixth; this record was carrier-swept into `6c3be1aa` 07:46:16Z and appears before it in file order only)
 
 ### Decision
 
@@ -244,7 +244,7 @@ mechanism-neutral criteria NOW (spec stage) is cheaper than at design-stage
 direction-pick, and the gap found is a WHAT-level criteria hole, not a WHICH
 choice — so spec-stage comment, not a design-phase wait.
 
-### Run 95 — spec 1860 PR #1665 security review: one MEDIUM criteria-coverage gap posted (issuecomment-4688799069)
+### Run 97 — spec 1860 PR #1665 security review: one MEDIUM criteria-coverage gap posted (issuecomment-4688799069) (renumbered "Run 95"→97 per M20 — ordinals 95/95b/96 first-landed by sibling legs `9fa2f680` 07:37:42Z / coaching / `8cf45e09` 07:38:30Z; this record published via sibling carrier-sweep `6c3be1aa` 07:46:16Z while uncommitted in the shared tree; resolve by SHA)
 
 Read `specs/1860-memo-budget-interaction/spec.md` in full at the PR branch.
 Spec is sound: criteria mechanism-neutral, criterion 1's "near (within one
