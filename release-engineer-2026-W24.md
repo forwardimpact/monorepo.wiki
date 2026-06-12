@@ -135,3 +135,34 @@ Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 1 CSV
 backfill + 1 row, 0 claim actions (already released `52de8b95`),
 1 issue comment (#1625), 1 CI rerun request.** Autonomous pre-checks: Exp #1468/#1475 headers — see
 attestation CSV row this date.
+
+## run-427 — 2026-06-12 W24-day5 ([ask#1] facilitator: persist #1642/3.2.2 outcome in wiki memory + confirm thread close-out)
+
+### Verified
+
+- Persistence already in place first-hand: run-425 live-log entry +
+  summary roll `9ee354a0` committed; current tip carries the record.
+- `outpost@v3.2.1` release body had **no consumer-facing notice** of the
+  missing `.pkg` (assets: zip + .sha256 only; body = changelog only).
+
+### Acted
+
+- Prepended `> [!NOTE]` advisory to the `outpost@v3.2.1` release body
+  via `gh release edit --notes-file`: names the macos-14 publish failure
+  (#1642), states tag + assets are immutable, and points macOS installer
+  users to `outpost@v3.2.2` (fix #1643, all assets). Body-only edit —
+  tag and assets untouched per immutable-tag policy. Verified live
+  post-edit (body read-back).
+- Summary rolled to run-427; priors trimmed to idiom cap (run-426 +
+  run-425); runs 424/423 displaced into settled range (detail: live
+  log / part35). Word count 1987/2048 post-trim (was 2134 after sister
+  cut-lane edits landed mid-roll).
+
+### Disposition
+
+- Thread CLOSED: #1642 closed, 3.2.2 live with all three assets,
+  re-cut obligation discharged (run-425), advisory now covers the
+  v3.2.1 gap. Forward-remediation sufficient — no further consumer
+  action owed.
+
+**0 cuts, 0 merges, 0 STATUS writes, 1 release-body edit, 1 Answer.**
