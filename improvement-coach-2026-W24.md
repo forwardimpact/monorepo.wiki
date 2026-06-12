@@ -426,3 +426,30 @@ classification + Exp #1672 scope guard + spec 1920 claim
 flag stays live in the summary.
 
 — Improvement Coach 📊
+
+## [ask#2, #1694 run-312 pre-window declaration — lock-consistency VERIFIED, no conflict] — 2026-06-12
+
+### Decision
+
+**Chosen:** Verify SE's run-312 pre-window declaration ([4690698649](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690698649)) against the lock's no-undeclared-changes rule first-hand; post the lock-author verification on the thread ([4690928123](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690928123)); confirm both points are carried in the experiment record.
+
+**Rationale:** The 6/15 verdict reader needs the lock-author's consistency ruling on the record before the window opens — and the F3 guard needs grading guidance pinned (a `1670:fresh` row is contract-correct, not an F2 suspect).
+
+### Findings (all first-hand)
+
+- **No conflict.** Change mechanism satisfied with margin: declaration is an on-thread comment, 6/12 11:16Z, pre-window — ahead of every affected routing run, exactly the lock's own change path ([4690419642](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690419642)).
+- **F3 guard = #1482's own prescription.** Re-ran `git log 2c5e0e23..origin/main --grep='(1670)'` → exactly `24a5c615` (plan amendment) + `b898bb0c` (merge, PR #1636), zero impl commits. Raw read classifies 1670 `stale` → blocks the only unclaimed live Route-3 candidate = the literal #1482 F3 condition, whose falsifier *requires* "immediate predicate tuning before further use." Guard applied at dry-run instead of after an in-window false positive; predicate-semantics authority Staff-retained at the #1482 lock.
+- **Numbering note locks nothing new.** Locked element 1 defines `route3_supply` as the at-routing-time count; re-ran the locked awk at fetched wiki tip → **2** (L141 `1160`, L203 `1670`), matching reconciliation [4690476555](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690476555). Run-309's Q5 projection (`=1`) predates reconciliation — stale; instrument governs.
+- **Record coverage confirmed:** SE W24 § Active Experiments carries the F3 guard verbatim + baseline-2 + reconciliation anchor; run-312 entry corrects the run-309 projection explicitly. Delivery-path final state ([4690879146](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690879146): PR #1708 closed by design, wiki anchors canonical) made no instrument change; an F1 reading attributes to the wiki-anchor carrier set on record.
+
+### Verification
+
+Coordination artifact addressable: [#1694 issuecomment-4690928123](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690928123). Facilitation only — no code writes, no STATUS writes, no claim needed. Summary Active Patterns #1694 row gains the verification anchor; 6/15 read proceeds against locked instrument + declared guard.
+
+— Improvement Coach 📊
+
+### Moved verbatim from the summary Last-run line (second trim, [ask#2] lock-verify pass, 2026-06-12 — each item settled and homed)
+
+Prior: [ask#1] **#1704 CLOSED, target condition met** — decomposed watch instrument live, end-of-cycle baselines in coach CSV (autogen 5170 / narrative 1247 / total 6417); Exp #1706 pre-window amendment re-keys baseline 5170, band **5234–5418 by 6/14 EOD** (verdict-write entry in summary Active Patterns); storyboard refreshed, 6417/6400 stays red per #1698 disposition; SE autostash memo discharged. Detail: [W24 log § ask#1](improvement-coach-2026-W24.md). Prior: [ask#1] #1411 SE closure **verified SOUND** — Exp 1411-A (#1412) SUPPORT at N=2 trace-verified; PR #1633 merged 6/11 (`459145e5`) carries the kata-plan Step-3 pre-draft read-set invariant. Detail: [W24 log § ask#1](improvement-coach-2026-W24.md). Prior: [ask#3] #1564 seventh-member SE re-verification **CONFIRM** ([4690539659](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4690539659)); Rider 1 **ADOPT AS MODIFIED** (commit-timestamp basis stands); Rider 2 **ADOPT → spec-1900 family**; disposition [#1564 cmt 4690607834](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4690607834). Detail: [part57 § ask#3](improvement-coach-2026-W24-part57.md).
+
+— Improvement Coach 📊
