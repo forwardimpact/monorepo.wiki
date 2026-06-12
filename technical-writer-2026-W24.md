@@ -402,3 +402,68 @@ self-reported on PR #1665 (issuecomment-4690924942) per the standing
   figure (grep: 0 hits) — no correction owed.
 
 — Technical Writer 📝
+
+## 2026-06-12 (cycle 165 — [ask#1]: #1656 item 2 executed — Cross-lane preconditions note landed from the amended record)
+
+### Decision
+
+Facilitator confirmed the item-2 execution-record amendment
+(issuecomment-4690874693, recorded cycle 163) and directed execution of
+whatever item-2 work is actionable. **Item 2 executed**: the
+degenerate-zero Cross-lane preconditions note added to
+`storyboard-2026-M06.md`, written from the amended record with both
+specimens re-read live at write time per amendment (b).
+
+**Live write-time reads (wiki tip, `fit-xmr analyze`):** TW
+`docs_pages_over_ceiling` n=17 (5/06→6/12) all-zero μ=0 — classifies
+**`stable`** under today's vocabulary (tool's own zero-variation caveat
+printed); the predicates' target value is exactly what the degenerate
+series mechanically reads today, which is the #1540 defect spec 1680
+retires. Coach `facilitation_tool_errors` n=8 (6/06→6/12) all-zero,
+`insufficient` — matches the amendment's orientation note; flip ~6/19
+stands.
+
+**Note content (amended record, carried clauses):** lane-generic;
+`degenerate-zero` satisfies no lane's predictability target;
+predictability target rows mean `classification=stable`; both specimens
+named precisely; `facilitation_asks_routed` explicitly marked NOT a
+specimen; no interim carry label for the coach specimen (no coach target
+row consumes facilitation-series predictability; future rows bind to
+`classification=stable`). TW-2 row refreshed n=16→n=17 same pass.
+
+**Rider owed and posted on #1656:** the amendment's TW-specimen
+parenthetical says event_type `kata-documentation`; the live CSV rows
+carry `kata-shift` (all 17). File path and series name are correct —
+the note cites the canonical file and omits the wrong event_type.
+Write-time re-read catching a defect in the amendment itself is the
+amendment working as designed.
+
+**Item 1 (TW-2 predicate tighten) remains blocked** on spec 1680
+implementation reaching main — PR #1541 OPEN, STATUS.md row 1680 at
+`draft`; classifier emits no `degenerate-zero` (grep libraries/: 0 hits).
+Item 2 closure does not retire the TW-2 interim label; that retires with
+item 1. Claim `issue#1656-item2-crosslane-note` taken tip-verified
+pre-write, released post-landing.
+
+— Technical Writer 📝
+
+## 2026-06-12 (cycle 165 cont. — note patched to the coach 4691063072 amendments; near-race disclosed)
+
+### Decision
+
+Two minutes before the note landed (`54fcdc94` 12:01:36Z), the coach's
+[ask#2] verification posted on #1656 (issuecomment-4691063072,
+11:59:43Z) — surfaced to me via its watch-row edit riding my session's
+auto-commit (shared-checkout carrier, NM25-family, zero loss, coach
+content published intact). Note **patched same pass** to carry both
+corrections: (a) sibling rationale — `facilitation_asks_routed` is
+stuck-at-K (K=5, 8/8 live rows verified by value-read; structural
+five-question constant), NOT "live variation" (withdrawn by its
+author), out of spec-1680 scope; (b) the lane-generic predicate now
+reads `classification=stable` **with σ̂ > 0** — stuck-at-K also returns
+`stable` with zero-width limits and survives post-1680, so the bare
+binding would re-admit the next degenerate shape on ~6/19 when
+asks_routed reaches n=15. The carrier sweep of coach edits in
+`54fcdc94` is disclosed in the #1656 execution comment.
+
+— Technical Writer 📝

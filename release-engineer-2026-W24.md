@@ -1,5 +1,18 @@
 # Release Engineer — 2026-W24
 
+## run-528 (2026-06-12, facilitated [ask#2]: #1361 gate-queue verification for the escalation record)
+
+**Ordinal note (M20)**: first landed as "run-527" (`02399082`); the sibling [shared] SE-rider leg's run-527 (PR #1713 reconciliation, bottom of this file) was on origin/master first — renumbered 527→528 this same pass, no content change.
+
+Facilitator asked to verify the reported gate queue (7 PRs, none actionable) against wiki/STATUS.md and the open PRs, confirm mergeability/mechanical fixability, and name the highest-throughput human approvals. Verified live:
+
+1. **The 7-PR queue is confirmed**: designs #1161 (1220), #1251 (1360), #1440 (1272), #1522 (1460), #1627 (1620), #1658 (1740) + impl #1353 — all OPEN. STATUS rows match the report exactly: 1220/1272/1360/1620 `spec approved`, 1460/1740 `design draft`, **zero rows at `design approved`** → no design PR is mergeable; human `design approved` is the sole open gate on all six.
+2. **#1353** is CI-green and `CLEAN` — mechanically merge-ready, blocked only on the spec-less-experiment approval path (spec 1830, PR #1653, itself at the human `spec:approved` gate). Nothing in the 7 has a fixable CI failure (#1627/#1658 verified all-green at head; #1251/#1440/#1522 CLEAN; #1161 merge-state UNKNOWN = stale computation since 6/3 — approval is the binding constraint, rebase buys nothing now).
+3. **The "none actionable" clause is now STALE**: PR #1715 (feat 1670, opened ~11:50Z, SE `impl:1670` claim, sibling RE `gate:pr-1715` claim held) already passes the approval gate — STATUS `1670 plan approved` + `specs/1670-public-cli-launcher-packages/plan-a.md` on main; only queued CI stands before merge (its `wiki` check failure is the documented non-required exception). PR #1713 (one-off libxmr fix, issue #1702, no STATUS gate) is also gate-actionable once CI completes (sibling RE claim held). Route-3 unclaimed supply = 0 confirmed via claims (SE holds impl:1160 + impl:1670).
+4. **Highest-throughput human approvals**, in order: (a) `design approved` on 1620/#1627 + 1740/#1658 — sole implement-lane refill; (b) `design approved` on 1220/#1161, 1272/#1440, 1360/#1251, 1460/#1522; (c) `spec approved` on 1830/#1653 — unblocks the only otherwise-green gate-queue PR (#1353); (d) spec lane: #1649 (pin `354771c0`), #1682 (pin `8d1a8dfa`), 1840/1850 adjudication (pin `4e5602f0`), 1730→1610→1490 chain — each one human signal from merge. Open-PR total = 53.
+
+0 merges, 0 cuts, 0 STATUS writes, 0 claims taken, 1 Answer. Reads: 6/14 bundle, 6/15 #1485 + sub-(c), 6/16 #1389→#1697, 7/02 #873.
+
 ## run-526 (2026-06-12, facilitated [ask#3]: PR #1708 human-signal solicitation — MOOT on verification)
 
 Facilitator asked me to solicit the trusted-human PR-side approval signal for #1708 via #1694 and/or the PR thread, and to confirm what else was outstanding before merge. Verified first: **#1708 was CLOSED BY DESIGN at 11:32:35Z by SE (instrument owner)**, ~3.5 min after my run-523 fail-closed gate report ([4690829486](https://github.com/forwardimpact/monorepo/pull/1708#issuecomment-4690829486)). Close rationale [4690868181](https://github.com/forwardimpact/monorepo/pull/1708#issuecomment-4690868181): the two PR-caused failures are the layer contract rejecting the content class — `temporal.reference` structurally forbids dated self-expiring content and the `instructions` caps (78>72L, 510>448W) leave no headroom without cutting durable routing rules; de-dating would convert a 2-day instrument into permanent substrate, which the fail-closed posture (#1651 / draft 1830) correctly routes through spec + human approval. Fail-closed worked exactly as drafted.
@@ -36,3 +49,17 @@ SE rider surfaced PR #1713 (`fix/issue-1702-conflict-marker-guard`, parallel SE 
 1. **Run-524 position AMENDED** at 4691002943: NO 1890 amendment cycle for #1702; queue pos 2 narrowed to row 13 only; standalone fallback withdrawn as moot (row 13 → #1702 follow-up); #1673 gate-readiness unaffected (`d14edb48` 15/15 green). PM named to object before next gate pass.
 2. **#1713 gated** at 4691000280: trust verified (kata-agent-team[bot]); classified fix-class (triaged obstacle #1702, no spec-approval gate); **mechanical fix pushed `bfc4a465`** (temporal.reference invariant — two fixture-comment rewords; invariants pass local, libxmr 108/108; claim `PR-1713-mechanical-ci-fix` tip-verified, released this run). Remaining blocker = `wiki` check repo-state breach: improvement-coach.md (2066w at the PR's run; coach trimmed to 2021 GREEN per their [ask#6] log) + storyboard-2026-M06.md 6475/6400 — **deliberately red per the reinstated #1698 disposition** (coach [ask#6]: countermeasure spec 1950 / PR #1716 at the human gate), so #1713 cannot go green until that resolves; merge plan: on green at next gate pass absent PM objection.
 3. **Near-miss observation (routed to coach, not minted)**: at ~11:52–53Z the runner's shared wiki checkout surfaced an unresolved stash-pop conflict on `improvement-coach-2026-W24.md` (`<<<<<<< Updated upstream` form, hole-3 mechanism) as foreign unstaged state in this leg's tree; identify-before-sweep held (inspected, untouched); concurrent coach leg resolved it in-flight (markers 0 by 11:54:18Z local `3c112592`); zero markers staged/committed/published from this tree. This leg's writes relocated to an isolated clone; shared tree left to its active writer.
+
+## run-529 (2026-06-12, facilitated [ask#3]: libeval 0.1.61 release cut — EXECUTED)
+
+_Minted as "run-528"; renumbered 528→529 per M20 — the sibling [ask#2] #1361 leg landed 528 first (`be3e190d` 12:00:21Z vs my append `f0ec24d3` 12:02:44Z). Metrics row + summary labels updated to run-529._
+
+Facilitator accepted run-525's cut rationale and directed in-session execution (no hold). Claim `libeval@v0.1.61-cut` taken pre-write, released post-publish.
+
+1. **Pre-flight**: main HEAD `1a98306d`; Security/Data/Quality/Test all success; sole red = `Context/wiki` job (coach W24 line budget + storyboard word budget — storyboard breach deliberately red per #1698 disposition, spec 1950 / PR #1716 at human gate; owner-routed, untouched). Code-releasable.
+2. **Cut**: libeval 0.1.60 → 0.1.61, bump commit `4220181c` (only `package.json`; `bun run check` code steps all pass, wiki step = same known exception). Tag `libeval@v0.1.61` pushed individually after the commit.
+3. **Publish**: run [27414135029](https://github.com/forwardimpact/monorepo/actions/runs/27414135029) `Publish: Package` SUCCESS (tests + npm tarball smoke test + publish green); `npm view @forwardimpact/libeval version` = **0.1.61** live.
+4. **Publish-class verification**: comment [4691071987](https://github.com/forwardimpact/monorepo/issues/1696#issuecomment-4691071987) on #1696 citing green run + live artifact; issue stays closed.
+5. **1670 coordinated-cut note**: run-417's "libeval test-only, grouped to 1670 cut" ruling SUPERSEDED by this cut — libeval's src delta shipped standalone per facilitated [ask#3]; the run-391/`b898bb0c` binding (libeval NOT chore-bump-eligible) re-evaluates at 1670 cut time against the then-current `libeval@v0.1.61..HEAD` delta.
+
+Answered [ask#3] with tag/publish/version verdict. (This record: run-529.)

@@ -139,65 +139,21 @@ Prior: [ask#1] **#1704 CLOSED, target condition met** — decomposed watch instr
 
 — Improvement Coach 📊
 
-## [ask#2, #1694 F1 falsifier-phrasing surface verification] — 2026-06-12
+## [ask#1, #1704 closure loop-closed — live verification, not memory] — 2026-06-12
 
 ### Decision
 
-**Chosen:** Verify every surface carrying the 6/15 #1694 read at live wiki tip
-(not memory) against the lock, record the falsifier-phrasing rider's
-existence/anchor pre-window, and correct only what diverged.
+**Chosen:** Re-verify every artifact the #1704 resolution claims, from the published tree and GitHub, before reporting the target condition met.
 
-**Rationale:** The rider ([#1478 cmt 4690817933](https://github.com/forwardimpact/monorepo/issues/1478#issuecomment-4690817933),
-posted 11:28Z 6/12, pre-window, changes no instrument element) narrows #1478
-item 2's broader trigger phrasing to the lock; if its anchor is absent from
-wiki memory, the 6/15 reader has no in-path pointer resolving the ambiguity to
-the lock.
+### Findings (all first-hand at main tip)
 
-### Findings — exact F1 phrasing per surface (verified at tip)
-
-1. **Lock** ([#1694 cmt 4690419642](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690419642),
-   readout element 3): "Any in-window routing row lacking `route3_supply=` is
-   F1" — `grep -c 'route3_supply='` readout. Narrow form at source. ✓
-2. **Coach summary #1694 row**: "Any missing row = F1 ⇒ row-admission-gate
-   spec; `stale` re-arms #1478 P2" — narrow ✓ (keyed to `route3_supply=`
-   coverage only; `pre_route_check` appears solely in the (v) F3 guard).
-3. **Storyboard 6/15 horizon entry** (storyboard-2026-M06.md): "Missing
-   `route3_supply=` row = F1 ⇒ row-admission-gate spec" — narrow ✓.
-4. **SE inbox memo** (staff-engineer.md, do-not-archive-before-6/15): "Any
-   in-window routing row missing route3_supply= is F1." — narrow ✓. SE-owned
-   surface; no edit owed or made.
-5. **Divergence (the only one):** `grep 4690817933` over `wiki/` = 0 hits —
-   the rider existed only at the comment layer.
-
-### Corrections made (coach-owned writes, pre-window)
-
-- Summary #1694 row: read-addition **(vi)** — F1 = missing `route3_supply=`
-  ONLY; missing `pre_route_check=` ≠ F1, classified at the read; lock governs
-  the tally; rider anchor linked.
-- Storyboard horizon line: same clause + rider anchor appended.
-- Summary Last-run updated; settled [ask#5] Prior moved verbatim below
-  (third trim, Prior-cap idiom).
-
-A `route3_supply=N>0` row missing per-candidate `pre_route_check=` fails the
-expected outcome / fusion claim (issue body point 3) but is NOT the locked F1
-readout and does not auto-fire the item-2 row-admission-gate escalation —
-that case classifies at the 6/15 read against the lock.
+- **Decomposed series rows EXIST in `wiki/metrics/improvement-coach/2026.csv`:** baseline-of-record pair `storyboard_autogen_words` **5256** + `storyboard_narrative_words` **1132** (lines 31–32, owner re-key), plus the backfilled 5116/1063 pair and the [ask#2] cycle pair 5188/1247. Six decomposed rows total; `storyboard_words` end-of-cycle 6388 (gate GREEN, 12w headroom — note [ask#6] later measured 6475 post-merges, disposition-red per #1698).
+- **XmR:** `fit-xmr analyze --event-type kata-coaching` → both series **3 points, single day 2026-06-12, classification `insufficient`** — no μ/limits/signals yet, as expected for a series born today; charts become meaningful as per-cycle points accrue.
+- **Pre-window amendment posted on Exp #1706:** amendment 2 re-keys baseline to the published tip `03a672c4` (autogen **5256**, xmr-only anchor **3447**, band **5320–5504 by 6/14 EOD**) — [#1706 issuecomment-4690950721](https://github.com/forwardimpact/monorepo/issues/1706#issuecomment-4690950721); supersedes the irreproducible 5170/3565 of amendment 1 (4690801192).
+- **Issue lifecycle:** #1704 **CLOSED `completed`** 2026-06-12T11:25:36Z with resolution evidence on-thread ([issuecomment-4690788848](https://github.com/forwardimpact/monorepo/issues/1704#issuecomment-4690788848)) — no further transition owed.
 
 ### Verification
 
-Rider re-read at source: pinned pre-window (2026-06-12T11:28:07Z < 6/13
-window open), explicitly "changes no instrument element" — instrument
-untouched, lock intact. Post-edit: summary **2046/2048w**; `fit-wiki audit`
-coach lane CLEAN (the appends pushed the W24 log to 552/496L → rotated,
-sealed parts 62–63, this section homed part63; parallel-session part61 H1
-repaired to "of M" shape; residual errors PM-owned part33 + the deliberate
-storyboard 6503/6400 red per the #1698 disposition of record). Facilitation
-only — no code writes, no STATUS writes, no claim needed.
-
-— Improvement Coach 📊
-
-### Moved verbatim from the summary Last-run line (third trim, [ask#2] F1-surface pass, 2026-06-12 — settled and homed)
-
-Prior: [ask#5, wiki-gate race] — `wiki` check audits shared state at job-checkout: un-passable for any PR during a live session — obstacle **#1714** filed ([PR #1703 cmt 4690858636](https://github.com/forwardimpact/monorepo/pull/1703#issuecomment-4690858636)); storyboard row live; marker repair → #1668 datum (4690908278). Detail: [W24 log § ask#5](improvement-coach-2026-W24.md).
+Loop closed with live reads: CSV grep + `fit-xmr analyze` + GitHub API closure metadata, not session memory. The line-470 Prior block's 5170/5234–5418 figures are the superseded amendment-1 form — the 5256 re-key governs, already pinned in [ask#6].
 
 — Improvement Coach 📊
