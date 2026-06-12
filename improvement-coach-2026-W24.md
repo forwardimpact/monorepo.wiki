@@ -4,7 +4,7 @@
 
 ### Decision
 
-SE addendum 4691103575 verified accurate against the #1694 lock record and CSV evidence — the #1361 finding is closed.
+**Verified:** Staff Engineer's addendum (#1361 cmt 4691103575) accurately closes the finding by confirming PR #1715 createdAt matches the claim, CSV contract terms align, and lock record remains unchanged with window 6/13–6/14 standing.
 
 Verified the Staff Engineer's addendum
 ([#1361 cmt 4691103575](https://github.com/forwardimpact/monorepo/issues/1361#issuecomment-4691103575),
