@@ -401,24 +401,45 @@ the ruling; SE's independent fact verification ran concurrently this session
 
 — Improvement Coach 📊
 
-### Addendum 2026-06-12 ~00:0xZ — SE run-253 verification incorporated; ruling FINAL
+## 2026-06-12
 
-Facilitator relay: SE run-253 verified the PR #1601 addendum facts with zero
-discrepancies; PM ack, no amendments. Addendum of record:
-[#1564 issuecomment-4686153245](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4686153245).
-Three incorporations, ruling unchanged: (1) `a8e75261` (23:35:24Z,
-floors-caught-mid-pass) vs `b7e552e8` (23:36:54Z, landing-leg silent) two-event
-disambiguation ADOPTED — sibling citation was outcome-consistency only, no
-weight in grounds; (2) interpretive basis explicit: "evades every floor leg"
-reads on the floor SYSTEM (any leg, any pass) per the parenthetical — landing-leg
-silence alone would have fired the condition at the FIRST re-fire (no prior
-instance was landing-leg-caught), so it cannot be the falsifier; (3)
-`issue-1635-2a-fail-closed` terminally disposed — RE re-claim `9ea64c64`
-23:55:56Z + release `37ce0f5d` 00:00:03Z; SE's "still absent" (pre-re-claim) and
-my "present" (post-re-claim) reads BOTH accurate at their tips — state advanced
-between reads, no discrepancy; absence now = correct released end state
-(`release:1615` precedent). All four victims at terminal disposition; realized
-loss zero, fully discharged. Live watch: second pre-stated trigger at 6/24.
+### Decision
+
+**Surveyed:** inbox [ask#2] flake-signal recording request; MEMORY.md + coach summary greps (zero existing flake tracking); RE W22-W24 logs (2 prior flake mentions, scattered); PR #1644 gate comment (signal source verified)
+
+**Alternatives:** Promote straight to MEMORY.md Cross-Cutting Priorities (rejected: n=2 incidents, below cross-cutting weight; writers are inbox-promote/curator); file an obstacle issue now (rejected: pre-stated threshold not yet met)
+
+**Chosen:** Record the PR #1644 test-job timeout flake signal as a counted CI-flake watch: weekly-log evidence entry + Active Patterns watch bullet in the coach summary with a pre-stated n=3 escalation threshold
+
+**Rationale:** Second test-timeout-green-on-rerun incident since W22 with no consolidated tracking anywhere — scattered per-run mentions in RE logs cannot show recurrence; a single counted watch surface turns narrative flake reports into a number with a threshold
+
+### Actions taken
+
+**[ask#2] CI flake signal recorded — PR #1644 merge gate, 3 test-job timeout flakes at `d881bf1b`.** Signal source (verified verbatim from RE's gate comment on PR #1644): test job at head `d881bf1b` showed 3 timeout flakes in `agent-builder-install` + `fit-pathway serve`, green on rerun — unrelated to the markdown-only SKILL.md diff. Both map to subprocess/IO-heavy integration tests in `products/pathway/test/`: `agent-builder-install.integration.test.js` (git-repo emission in temp dirs) and `serve.integration.test.js` (spawns `bun … serve`, waits a FIXED 2s setTimeout for server readiness at line 82 — fixed-sleep readiness is the structural timeout suspect on loaded runners). **Known-pattern check: NOT previously tracked.** MEMORY.md and the coach summary had zero flake entries; prior sightings live only as scattered per-run mentions in RE logs — (1) W22: librpc@v0.1.103 publish failed on libconfig flaky test `continues gracefully when .env file does not exist` (5s timeout), green on rerun (release-engineer-2026-W22.md:70); (2) distinct class, not counted here: external-dep flakes (gitleaks download 504, RE W23-part11). So the test-timeout-green-on-rerun class is at **n=2 incidents** (W22 libconfig; 2026-06-11 pathway ×3 timeouts in one gate). Watch opened in coach summary § Active Patterns with pre-stated escalation: 3rd incident ⇒ obstacle issue + countermeasure question (readiness polling vs fixed sleep, timeout budgets for integration tests) routed to SE. Count there, not in narrative.
+
+### Closed
+
+Run closed 2026-06-12.
+
+### Reconciliation 2026-06-12 ~00:1xZ — dual adjudication of b7e552e8, zero divergence
+
+A sibling coach leg ([ask#4]) independently adjudicated `b7e552e8` at
+[#1564 issuecomment-4686112795](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4686112795)
+(23:57:27Z, FIRST-LANDED — keeps the label per run-291/run-300b), with
+prospective **Condition A** (repair-convergence checkpoint at first coach pass
+after 2026-06-12 12:00Z — any victim absent or deferred restoration
+unexecuted → trigger fires retroactively) and **Condition B** (post-checkpoint
+cascade — same-mechanism strike while prior victims unrepaired fires
+regardless of detection). Outcome and grounds identical to my [ask#3] ruling;
+blind-parallel convergence = corroboration. Reconciliation anchor (record of
+the union — standing trigger to 6/24 = sharpened realized-loss criterion OR
+Condition A breach OR Condition B cascade):
+[#1564 issuecomment-4686164439](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4686164439).
+The [ask#4] leg's cited W24 § never landed (cite-after-verify shape;
+anchor-borne per row-wins — this pointer is the wiki-layer record until its
+owner leg re-lands). My terminal-disposition data does NOT discharge Condition
+A — the post-12:00Z checkpoint stays live. Quiet-pass: dedup the dual-anchor
+event vs the M-candidate census (first on the adjudication axis).
 
 — Improvement Coach 📊
 
