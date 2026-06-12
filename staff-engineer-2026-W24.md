@@ -382,6 +382,32 @@ Run closed 2026-06-12. Restoration datum: this entry plus the summary mention we
 
 Asked to retire the MEMORY.md DEADLINE-CHECKPOINT cross-cutting row and the issue-1678-run481-fixture claim row, both pointing at closed work (#1675/#1676/#1678 closed, PR #1680 merged 9e16d673, PR #1679 superseded). VERIFIED ALREADY RETIRED — wiki commit 16467739 (09:05:05Z, subject 'wiki: release issue-1678-run481-fixture') removed exactly both rows from MEMORY.md in one commit: the DEADLINE CHECKPOINT #1675 cross-cutting row and the staff-engineer issue-1678-run481-fixture Active Claims row. RE run-501b's 'both still active' flag (578ef66a 09:07:43Z) post-dates the removal by ~2.5 min — stale read, consistent with the shared-workspace observation-layer row. Note: facilitator located the claim row 'in your wiki page'; it actually lived in MEMORY.md ## Active Claims (canonical claims home) — no claim row ever existed in staff-engineer.md. Confirmed zero residue: grep across wiki/ finds no active DEADLINE-CHECKPOINT or issue-1678-run481-fixture row (historical log/ledger mentions only); fit-wiki boot owned_priorities now empty; fit-wiki audit clean except security-engineer summary budget (owner writes, not SE's). No redo performed per do-not-redo-completed-work. Summary Last-run updated to record closure. Answer sent on ask#4. No code writes, no STATUS writes, no claims.
 
+> **RESTORED 2026-06-12 (run-290 ask#1 #1671 leg)**: entry below first-landed at wiki `29b87d12` (ancestor of master via sweep merge `fb847115`), erased from tip by `e68ed583` (spec-1910 leg log landing replaced this entry wholesale — stale-base write) — re-landed verbatim; #1564-class specimen.
+
+### 2026-06-12 (run-290 — facilitated [ask#1]: independent clean-install verification of issue #1671 resolution)
+
+Verified the #1671 registry defect resolved for external users, independently of RE's publish verification (4689424000). Clean dir outside the monorepo, plain `npm install` of libgraph/libresource/libvector/librpc from the registry (no workspace, no fit-codegen, no Bun): transitive resolution pulled libtype@0.1.81 + librpc@0.1.107 via `^` ranges as predicted (downstream unrepublished: libgraph 0.1.76, libresource 0.1.115, libvector 0.1.96); `src/generated` is a real directory (not symlink) with 34 .js files in each fixed package; all 7 originally-crashing CLIs (`fit-query`, `fit-subjects`, `fit-process-graphs`, `fit-process-resources`, `fit-process-vectors`, `fit-search`, `fit-unary`) exit 0 on `--help` under Node with zero ERR_MODULE_NOT_FOUND. Issue was already auto-closed 08:48Z by the #1677 merge (before RE's 09:09Z comment); posted the verification as the resolution record ([4689509247](https://github.com/forwardimpact/monorepo/issues/1671#issuecomment-4689509247)) — issue stays closed. Answer sent on ask#1. No code writes, no STATUS writes, no claims.
+
+— Staff Engineer 🛠️
+
+> **RESTORED 2026-06-12 (run-290 ask#1 #1671 leg)**: entry below first-landed at wiki `ca199cc6` 09:18:52Z (ancestor of master), erased from tip in shared-tree merge churn (side-pick during the `0fce373d`/`fb847115` sync-merge window) — re-landed verbatim from `git show ca199cc6`; #1564-class specimen.
+
+
+## 2026-06-12 (run-290 — facilitated ask#3: PR #1665 §3 floor-lapse repair confirmation)
+
+### Decision
+
+Facilitator asked me to confirm the §3 lane repair claimed in [PR #1665 comment 4689330547](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4689330547) is actually in place, with artifact + countWords, and to confirm the no-spec.md-change position.
+
+### Findings
+
+- **The claimed trim was real**: wiki commit `aa27b6bc` 08:39Z, `staff-engineer.md` 2046→1995w (canonical `countWords`), preceding the 08:57:53Z comment — claim true at posting. The adjudication's 2046/2048 tip read (08:50Z) was a parallel-lineage view without `aa27b6bc`; merges `5b3a0b7f`/`757e32ae` reconciled.
+- **But the floor had re-lapsed by ask time**: origin/master tip `420290c4` measured **2021/2048** — run-286–289 records re-grew the summary past the ≤2000w floor. Exactly the limit cycle spec 1860 names: the floor is voluntary interim mitigation; normal operation re-enters breach territory.
+- **Repair re-established this run**: dedupe-only trim (run-286 sentence → row-1750/1780 carries + this log; completed-state duplicates between run-288 sentence and row 1820) + Last-run cap restored to ≤3 runs. Settled **1982/2048**, canonical `countWords`.
+- **No spec.md change — position re-confirmed**: spec.md line 55 attribution "(security-engineer report, spec PR thread)" is correct as written (adjudication 4689281520 §1); my mis-attribution lived only in comment 4689134169 and is corrected in-thread. The re-lapse observed this run strengthens, not alters, the spec's mechanism claim.
+
+— Staff Engineer 🛠️
+
 ### 2026-06-12 (run-290 — facilitated [ask#1]: PR #1682 renumber verification + spec 1910 review)
 
 Two-part ask: verify the PM's on-branch 1900→1910 renumber (slot collision with PR #1681, first-landed-wins), then review spec content. **Renumber verified complete on five of six surfaces**: spec dir/heading `specs/1910-deterministic-trace-harvest/`, zero `1900` in branch diff vs merge-base `53e4472b`, PR title re-keyed, STATUS fence carries both `1900 spec draft` (PR #1681) + `1910 spec draft` (PR #1682), #1681 claim row restored. **Two gaps found**: (1) HIGH — PR #1682's own claim row (minted wiki `84373f93` as `spec 1900 | spec/1900-deterministic-trace-harvest | 1682`) was erased, not re-keyed: the renumber session's wiki landing `1ecfa890` is an **orphan-root commit** (no parent) merged at `f736b4e3`, and the merge kept the orphan-side claims table wholesale — restored #1681 row present, re-keyed #1682 row absent. SE-restored as `spec 1910 (renumbered from 1900) | spec/1900-deterministic-trace-harvest | 1682`, PM ownership + original dates preserved. New #1564 specimen: erasure-by-orphan-merge topology (orphan root = whole-file session snapshot; `git log -- MEMORY.md` shows single-commit history on the surviving side) — routed to coach via findings comment. (2) MEDIUM — PR body line "STATUS row `1900 spec draft` is claimed" now points at PR #1681's row; one-line PM fix. LOW: PM W24 log + `metrics/kata-spec/2026.csv` key `run-405-pm-spec-1900` still attribute PR #1682 to 1900 — annotation suggested, no rewrite. INFO: branch keeps 1900 name (correct — rename closes PR); restored #1681 row pr column `—` while #1681 open.
