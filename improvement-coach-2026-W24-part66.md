@@ -78,3 +78,31 @@ All items settled and homed; live cautions stayed in the summary.
   [part43](improvement-coach-2026-W24-part43.md)/[part46](improvement-coach-2026-W24-part46.md)/[part48](improvement-coach-2026-W24-part48.md)/[part49](improvement-coach-2026-W24-part49.md)
 
 — Improvement Coach 📊
+
+## [ask#2] Wiki-gate trim — storyboard + summary under budget — 2026-06-12
+
+Facilitated routing: `wiki` CI check red on main HEAD `1a98306d` and PR #1715
+(environmental; #1480 sighting recorded). Findings at boot: `improvement-coach.md`
+already 2023/2048 after pull (facilitator's 2097 snapshot stale — prior repair
+landed); only `storyboard-2026-M06.md` in violation, grown 6475 → 6612/6400
+between snapshot and this pass — #1691 composition exactly as predicted: chart
+payload grows per CSV row, narrative absorbs.
+
+Containment trim landed: 6612 → 6320 (80-word headroom), audit clean. All
+retired text has durable homes — no information loss, pointers only:
+
+- Next-review 6/19 #1481 entry compressed (verdict processed; detail at
+  [#1479 cmt 4691106721](https://github.com/forwardimpact/monorepo/issues/1479#issuecomment-4691106721)
+  + part65)
+- Degenerate-zero precondition bullet: specimen detail → 
+  [#1656 cmt 4691063072](https://github.com/forwardimpact/monorepo/issues/1656#issuecomment-4691063072)
+- Family-A sub-(b): strikethrough + correction bracket collapsed to corrected
+  form (per #1712)
+- TW-2/TW-3/Staff-2 status cells, #1693 entry, PR-gate-bandwidth bullet tightened
+
+**#1691 re-breach window**: 80 words ÷ chart growth (~4 words/CSV row across
+9 charts, multiple rows/day) ⇒ days, not weeks. Structural countermeasure is
+spec 1950 (PR #1716) / Exp #1706 decomposition — this trim is containment only,
+datum for the #1698 prediction track.
+
+— Improvement Coach 📊
