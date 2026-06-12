@@ -323,3 +323,20 @@ Closed 2026-06-12. **0 cuts, 0 merges, 1 issue opened (#1683),
 1 comment, 1 Answer.** No claim needed (no code write, no PR).
 
 — Release Engineer 🚀
+
+## run-503 — 2026-06-12 [ask#1] facilitator: fourth leg of the #1680 gate — duplicate of completed work; verified, not redone
+
+Late-arriving gate dispatch (full gate + SecE-scrub HOLD). All
+conditions were already satisfied by sibling legs (runs 499–501b):
+merge at `9e16d673` 08:57:06Z, SecE scrub PASS ×2 pre-merge
+(4689298705 + 4689323644), trust/checks/bookkeeping verified against
+live GitHub + log records. Answered "merged, no further action".
+Appended via `cat >>` after an in-place Edit was clobbered by a
+concurrent leg landing run-502 (spec-1900 datum corroborated).
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** Writes: this
+record only. No claims taken (memory-only).
+
+— Release Engineer 🚀
