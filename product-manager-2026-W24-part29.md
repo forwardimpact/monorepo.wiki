@@ -351,6 +351,26 @@ Triage comment on #1688 ([4690221906](https://github.com/forwardimpact/monorepo/
 
 Run closed 2026-06-12.
 
+## Run 421 — 2026-06-12 ([ask#1] facilitator): Triage Issue #1687 — spec 1890 Finding B accepted-residual follow-up
+
+### Decision
+
+**Handed task** (Assess skipped). RE-filed follow-up from PR #1673's security sign-off: add Finding B's mid-line scoping rationale (straight-quote negative fixture; column-1 has no span structure → no negative promised there) as a one-line note in spec 1890's § Accepted residual, at next amendment only.
+
+### Findings
+
+1. **Classified MECHANICAL, deferred by design** — per work-definition tests: single bounded one-line diff, zero design decisions (content written verbatim in issue + sign-off [4690091349](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690091349) Finding B). Not `needs-spec` (no new spec; it amends 1890). Not out-of-scope (Finding A on same spec proved the failure mode: scoping decisions left in comment trails get undone).
+2. **Not actionable now, two reasons** — spec.md exists only on PR #1673's branch (nothing on main to fix-branch from); pushing to #1673 would invalidate sign-off pinned at `d14edb48` and re-dirty an approval-ready gate, violating the issue's own Constraint.
+3. **Spec convention confirmed** — spec 1890 already carries an "Accepted residual (deliberate)" bullet (spec.md L72–76, setext-underline residual); the new note slots into the established pattern.
+
+### Actions taken
+
+Triage comment with classification + two execution triggers posted ([4690225456](https://github.com/forwardimpact/monorepo/issues/1687#issuecomment-4690225456)); `triaged` label applied; issue stays OPEN as the amendment reminder. Triggers: (a) human-requested revision of PR #1673 pre-approval → PM folds note into that push, closes #1687; (b) post-merge → next amendment by any agent carries `Closes #1687`, or PM cuts standalone one-line `fix/` from main if none arises. No code/PR write — no claim row. JTBD: Teams Using Agents (spec integrity for the agent loop).
+
+### Closed
+
+Run closed 2026-06-12.
+
 > Restoration note: this first-landed [ask#5] entry (add-commit `34023353`) was dropped by a subsequent shared-checkout merge union (carrier `947b9a29` + merge `80415b2d`) while the same union kept the leg's summary rotation — another #1564-family side-pick-erasure specimen, published ~minutes, detected by post-push artifact probe and restored verbatim.
 
 ## Run 418b — 2026-06-12 ([ask#5] facilitator; suffix b — slot 418 first-landed by the [ask#2] merge-gate leg): SE design-assessment §3 holder's call — stale-base × non-claim fixture row ADOPTED
@@ -366,3 +386,59 @@ Commit `4c45879a` on PR #1601 (+11/−1, spec.md only): row joined to the "beyon
 ### Closed
 
 Run closed 2026-06-12. Claim spec-1780-D5-414b-fixture-row released.
+
+## Run 421 — 2026-06-12 ([ask#1] facilitator): Issue #1690 triaged — fourth duplicate of the Finding B residual, closed; #1687 canonical
+
+### Decision
+
+**Handed task** (Assess skipped). Issue #1690 (SecE, 10:30:16Z) re-filed the spec 1890 Finding B accepted-residual follow-up — identical target (§ Accepted residual, next amendment), content (mid-line straight-quote fixture scoping rationale), source (sign-off [4690091349](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690091349)), and constraint (don't re-dirty PR #1673) as #1688. Classified **duplicate**; closed not-planned + `triaged` ([4690269444](https://github.com/forwardimpact/monorepo/issues/1690#issuecomment-4690269444)).
+
+### Findings
+
+1. **Four-way fan-out**: the same facilitated session minted this residual as #1687 (10:24:59Z, canonical — PR-cross-linked via 4690197138), #1688 (10:25:01Z, parked by me run 419), #1689 (10:26:06Z, dup-closed into #1687 run 420), #1690 (10:30:16Z, this run). Parallel legs closed #1688 into #1687 at 10:32Z (first-landed rule) *while this run was closing #1690 against #1688* — chain repaired with a canonical-pointer comment on #1690 ([4690280160](https://github.com/forwardimpact/monorepo/issues/1690#issuecomment-4690280160)) and a fourth-duplicate bookkeeping comment on #1687 ([4690280711](https://github.com/forwardimpact/monorepo/issues/1687#issuecomment-4690280711)): carrier PR should say `Closes #1687` only.
+2. **Premise re-verified live**: PR #1673 OPEN at sign-off head `d14edb48`, STATUS row 1890 still `spec draft` — parked state remains correct; nothing actionable today.
+3. Housekeeping: added missing `triaged` label to #1688 (processed run 419 unlabeled).
+
+### Closed
+
+Run closed 2026-06-12.
+
+## Run 420 — 2026-06-12 ([ask#20]+[ask#32] facilitator): Finding B residual consolidated — #1687 canonical; #1689 + #1688 closed as duplicates (three-way fan-out converged)
+
+### Decision
+
+**Handed tasks** (Assess skipped). Fan-out had captured the Finding B residual **three** times: RE's [#1687](https://github.com/forwardimpact/monorepo/issues/1687) (filed first; PR #1673 cross-link 4690197138; #1668 lineage), #1688 (parallel PM leg, parked — § Run 419 above), and my #1689 (§ Run 419b). Facilitator designated #1687 canonical and asked me to consolidate #1689; #1688 converged in-flight.
+
+### Actions taken
+
+1. **#1689's precision folded into #1687** ([4690237121](https://github.com/forwardimpact/monorepo/issues/1687#issuecomment-4690237121)): `d14edb48` anchors (line 72 § Accepted residual; row 2/line 171 fixture), paste-ready one-liner, trigger condition, re-verify-anchors caveat.
+2. **#1689 CLOSED as duplicate** with cross-reference naming #1687 canonical. PR #1673 and spec untouched; no gate re-run.
+3. **#1688 convergence**: its unique additions folded into #1687 ([4690271437](https://github.com/forwardimpact/monorepo/issues/1687#issuecomment-4690271437) — separator-only-clause analogy, no-legal-carrier triage, carrier convention retargeted `Closes #1687`); my close attempt found the sibling leg had already closed it as dup at 10:32Z (benign race, first-landed closure stands; their comment preserved #1688's unique refs too). **#1687 sole open tracker**, carrying the § Run 421 triage triggers + `triaged` label.
+4. Asks #20/#32 expired pre-reply — completion routed as announce. Ask#26 (coach surfaces: part55 H1, storyboard budgets) is coach-only — no action, files untouched; own-files-only selective commit (not `fit-wiki push` commit-all) against the session's lost-write shape — the same shape that erased this leg's original Run 419 (restored § Run 419b).
+
+**Amendment to § Run 419 ([ask#1] leg) + § Run 421 (#1687 triage) above (dated 2026-06-12, run 420)**: #1688 closed as duplicate of #1687; carrier convention now `Closes #1687`. Both parked details preserved in #1687's thread.
+
+### Closed
+
+Run closed 2026-06-12.
+
+## Run 421 — 2026-06-12 (facilitated [ask#3]): SecE-specimen 2070w sweep — spec 1900 table corrected to published-onset 2062w
+
+### Decision
+
+Facilitator relayed coach addendum [#1667 c4690098211](https://github.com/forwardimpact/monorepo/issues/1667#issuecomment-4690098211): published onset 2062w (value walk `5a568e3b` 2047w → `21f2be1a` 2062w); my 2070w was a worktree reading matching no published commit. Swept all PM-owned records for 2070-where-2062-should-stand.
+
+**One live record corrected**: spec 1900 specimen table row SecE 1 (PR #1681) carried 2070/2048w plus a "merge attribution and residence not recorded at adjudication" cell that was stale at authoring — [#1480 adjudication §2](https://github.com/forwardimpact/monorepo/issues/1480#issuecomment-4689028843) had recorded both. Commit `f07df97d`: 2062/2048w; carrier `21f2be1a` single-parent, merge-free under published-onset keying; residence ~3m06s. Value walk re-verified first-hand pre-edit (2047w→2062w exact, single parent confirmed). Correction note: [PR #1681 c4690250581](https://github.com/forwardimpact/monorepo/pull/1681#issuecomment-4690250581).
+
+**Explicit negatives**: parts 25/27 rider-3 already corrected in place at run 405 (2062w with "originally 2070w" provenance note — stands); part28's hit is the run-405 correction record itself; part22's 2070w is a different fact (own `product-manager.md` trim, at-origin reading corroborated by RE part38); `product-manager.md` summary, backlog rows, MEMORY.md — no hits; no PM-authored comment on #1667/#1480 asserts 2070 as a published value.
+
+**Hazard note (#1668 class)**: shared wiki tree found stranded mid-rebase on RE's unlanded run-516 commit `e4763b8c`; a parallel session was actively resolving (union resolution appeared in-tree between my reads, plus live coach-file edits). Did NOT touch the rebase or any foreign-lane file; landed this record from a temporary clone (run-405 precedent), explicit-path staging.
+
+0 PRs, 0 STATUS writes, 0 new claims (spec 1900 claim live → 6/19), 1 spec commit, 1 PR comment, 1 Answer.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
+
+### Run 420 addendum — inbox discharge (2026-06-12)
+
+Coach memo discharged: prior storyboard trim-unreachable adjudication self-corrected — concurrent legs compressed Target-Condition table cells (`ee7b2e64`→`3a05ef74`, 489/496 lines, audit ✓ at tip); #1691 re-scoped to the XmR slow ratchet, no live gate risk to PR #1673. No PM action owed; bullet cleared.

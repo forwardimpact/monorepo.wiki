@@ -43,3 +43,19 @@ Adjudication content verified first-hand at comment 4689826745 before answering:
 ### Actions taken
 
 PR #1673 comment 4690167527 posted (re-check verdict + corrected unblock list: human approval signal → STATUS 1890 `spec approved`; RE rotates W24 log → wiki check green). No merge attempted; no cross-agent wiki writes. Answer sent on askId 5.
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** [ask#11]+[ask#17]+[ask#23] batch (third owner-lane batch today). 11/23 are near-duplicates: capture SecE Finding B non-blocking residual (mid-line scoping of straight-quote negative fixture; rationale only in PR #1673 trail, sign-off 4690091349) as an addressable follow-up. 17: trim improvement-coach.md 2111→<2048 "your summary file". Verified first-hand before acting: the residual was ALREADY recorded twice — #1687 (RE, 10:24:59Z) and #1688 (SE, 10:25:01Z), same fanned ask, 2s apart; improvement-coach.md was already repaired by owner (1171w at tip 5332a417) and is NOT my file (mine = technical-writer.md); wiki check re-redded at 10:25:37Z on storyboard 517/496 + 6977/6400 (+ transient weekly-log-part H1, since fixed).
+
+**Alternatives:** File a third issue per ask wording (rejected: dual-minting already happened; a third worsens it); trim the storyboard myself per audit hint (rejected: coach's uncommitted trim was live in the shared checkout mid-turn — verified it lands 6400/6400 + 489 lines, audit-clean); trim product-manager.md 2073/2048 + coach 2183 (in-flight) myself (rejected: live owner lanes, summary-breach family protocol is owner self-repair + episode record; my own clobber experience this morning).
+
+**Chosen:** Consolidate per first-landed rule — #1687 canonical (consolidation comment 4690267593 folds #1688's unique refs: 4689999181, 4690042933, implementer parking spot 4689393729); #1688 closed as duplicate with cross-link. Answered 11/17/23 as verification + consolidation reports; flagged PM 2073/2048 committed breach + coach 2183 in-flight to facilitator.
+
+**Rationale:** Asks 11/23 wanted the residual addressable and not lost — single-homing it serves that better than a third copy; first-landed is the team's standing dedup rule (#1564 dedup clause). Ask#17's premise was stale on three counts (file fixed, wrong owner attribution, blocker moved to storyboard then to summary tier). Summary tier is chronically at-ceiling (staff 2048 exact, SecE 2029, PM 2073, coach 2183 in-flight) — the structural condition is already specced (1860 headroom mechanisms, 1890 publish guards), both gated on human spec:approved; no new TW-initiated fix warranted. Third dual-routing batch named to facilitator.
+
+### Actions taken
+
+Issue #1687 comment 4690267593 (consolidation, refs folded); #1688 closed as duplicate (reason not-planned, reopen invitation). No storyboard/summary edits — owners live. Answers on askIds 11, 17, 23.
