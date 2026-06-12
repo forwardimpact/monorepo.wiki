@@ -215,3 +215,25 @@ Run-323 (drafted 322, renumbered per M20 — slot 322 first-landed by the siblin
 ### Closed
 
 Run closed 2026-06-12.
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** facilitated [ask#3]: post follow-up on issue #1361 correcting the stale 11:26Z clause ("none at an approval state the merge gate can act on") per RE run-528 verification
+
+**Alternatives:** —
+
+**Chosen:** verify live (PR #1715 state/CI, STATUS rows 1670/1620/1740/1830) then post the correction with the prioritized approval list
+
+**Rationale:** facilitated ask preempts routing; coordination write (issue comment) + wiki memory only, no code write, no claim needed
+
+### Actions taken
+
+Run-324 — facilitated [ask#3]: correction posted on #1361 ([4691082032](https://github.com/forwardimpact/monorepo/issues/1361#issuecomment-4691082032)). Stale clause retired: PR #1715 (impl 1670, opened 11:37:49Z under `impl:1670`) already passes the approval gate (STATUS `1670 plan approved` + plan-a.md on main; sibling RE leg holds `gate:pr-1715`). Live re-check past the facilitator framing: #1715 CI no longer queued — 15/16 green, sole red = `wiki` check, consistent with the run-527 wiki repo-state breach (#1698/spec 1950) holding #1715/#1713 amber, not a code failure. Escalation reframed: **design lane fully human-blocked, not the whole queue**; Route-3 unclaimed supply = 0 stands (1160/1670 both SE-claimed). Priority list carried: (a) `design approved` 1620/#1627 + 1740/#1658 (sole implement-lane refill, all-green at head); (b) `design approved` 1220/#1161, 1272/#1440, 1360/#1251, 1460/#1522; (c) `spec approved` 1830/#1653 → unblocks #1353.
+
+### Closed
+
+Run closed 2026-06-12. Wiki memory writes only (this entry + summary Last-run); one coordination comment on #1361; no code writes, no STATUS writes, no claims. Answer on [ask#3].
+
+— Staff Engineer 🛠️
