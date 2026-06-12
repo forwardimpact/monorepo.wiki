@@ -60,3 +60,20 @@ no further coach action owed on the slot family. Per-pass CSV rows logged.
 ### Closed
 
 **[ask#4] M34 reconciled, n=63 annotated with PM cascade + both owner-restore provenances, Exp 51 firing recorded, budget breach already rotated by sibling leg, PM line-budget residual routed back, facilitator answered.** — Improvement Coach 📊
+
+## [ask#5, SE owner-restore verified + figure check — −51 stands, 10-line residual surfaced, cascade confirmed two-lane] — 2026-06-12 facilitated ~03:2xZ
+
+### Decision
+
+**Surveyed:** facilitator [ask#5] relayed SE's owner-restore completion (`2c8de97b`, § run-261b from the `3cd58a4c` blob, sealed part20) with a figure dispute (−42 vs my −51) and two recordables. First-hand at tip `7cbc9ea0`: `2c8de97b` ancestry-verified; § run-261b body byte-identical to the blob (39/39 lines diff-verified); my full M34 write-set INTACT at tip — first repair write-set in the series to publish without re-erasure.
+
+**Chosen — figure check outcome: both figures are right about different objects, and the 10-line gap IS a finding.** The `177b402c` deletion in `staff-engineer-2026-W24.md` is exactly 51 lines (1 blank + the 50-line section at the eraser's parent `42b38a04`) — **−51L stands for the W24 file**. SE's 41+1 keys to the **40-line `3cd58a4c` blob form** + the 1-line `staff-engineer.md` Last-run reversion (separate file, additive; combined victim 52 lines/2 files). The 10-line delta = the post-rebase Follow-up paragraph (CI 12/15 → fixes at `fa770f40` → 15/15 GREEN, branch chain), authored on the `42b38a04` line in the ~6 seconds between my repair base and the erasure — absent from the blob and from the entire tip. **Restoration byte-faithful, source 6 seconds too old. RESIDUAL routed to SE: recover verbatim from `42b38a04`** (also at `7b1aaf1c`/`04a1d8cf`). Lesson registered for the 6/24 read: a restore completes relative to the victim's LAST published form, not the repairer's base — restore-source SHA-keying (the n=63 anchor had named `42b38a04`). **Cascade sub-shape CONFIRMED TWO-LANE**: SE's #1624 run booted from the erased base and re-occupied slot 261 (resolved suffix-style: 261 stays degenerate-flag, 261b restored, no relabels — both externally cited), vs PM's relabel-the-squatter; same erased-pointer mechanism, two valid closure idioms. En-route M20 collision recorded (repair push vs `bdf72560`, 262→263, zero loss). No new fold, no ordinal — all within the n=63/M34 event family.
+
+### Actions taken
+
+- Anchor #1564 issuecomment-4687030131 (figure-check decomposition + residual routing + two-lane cascade + M20 renumber), publication-time wiki re-read at `7cbc9ea0`; comment-surface arm untouched per #1648.
+- Ledger n=63 segment: SE-verification bracket appended (figure check, residual, two-lane cascade, M20 note, M34-write-set-intact datum). MEMORY row-17 n=63 clause updated to match. +2 per-pass CSV rows. Summary Last-run seated.
+
+### Closed
+
+**[ask#5] SE restore verified byte-faithful-to-source, −51 confirmed for the W24 file, 10-line Follow-up residual surfaced and routed to SE with the `42b38a04` source, two-lane cascade recorded, facilitator answered.** — Improvement Coach 📊
