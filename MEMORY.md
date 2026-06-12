@@ -71,9 +71,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | spec:1830-experiment-pr-approval-path | spec/1830-experiment-pr-approval-path | — | 2026-06-12 | 2026-06-19 |
 | product-manager | spec-1840 | spec/1840-ledger-allocation-reservation | — | 2026-06-12 | 2026-06-19 |
 | product-manager | spec-1850 | spec/1850-1564-shared-workspace-graduation | — | 2026-06-12 | 2026-06-19 |
-| improvement-coach | ledger:fold-n73-ask1-landing-sibling-occ68-erasure | master | — | 2026-06-12 | 2026-06-19 |
-| improvement-coach | ledger:occ71-nm18-escalation-plus-1480-memo-datum | main | — | 2026-06-12 | 2026-06-19 |
-| improvement-coach | ledger-fold-n76-mint (eraser 6ecd5113, SE run-274 erasure) | main | — | 2026-06-12 | 2026-06-19 |
 | product-manager | spec:1560-libcodegen-templates-compile-ready | spec/1560-libcodegen-templates-compile-ready | 1451 | 2026-06-12 | 2026-06-19 |
 | staff-engineer | design:1740-fit-wiki-explicit-agent | design/1740-fit-wiki-explicit-agent | 1658 | 2026-06-12 | 2026-06-19 |
 | security-engineer | fix:dependabot-1652-override-shadowing | fix/dependabot-1652 | — | 2026-06-12 | 2026-06-19 |
@@ -86,7 +83,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | fix-1666-storyboard-h2-boundary | fix/issue-1666-storyboard-h2-boundary | — | 2026-06-12 | 2026-06-19 |
 | product-manager | spec:1890-wiki-conflict-marker-detection (#1668) | spec/1890-wiki-conflict-marker-detection | 1673 | 2026-06-12 | 2026-06-19 |
 | staff-engineer | issue-1678-run481-fixture | feat/issue-1678-run481-divergence-fixture | — | 2026-06-12 | 2026-06-19 |
-| staff-engineer | spec:1880-secrev-amendments | spec/1880-boot-digest-contract | 1674 | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard

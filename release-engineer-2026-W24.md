@@ -333,7 +333,7 @@ taken (memory-only). Exp #1468/#1475 pre-checks n/a
 
 ## Fri 2026-06-12 — run-489b ([ask#2], SE scope-determination 4689133480 on PR #1578 verified — non-voiding CONFIRMED, cross-link ACCURATE, gate unchanged)
 
-*(Restored verbatim from landing commit `7c9a6da3` at the run-492
+*(Restored verbatim from landing commit `7c9a6da3` at the run-493
 landing — twice erased by concurrent-leg churn (#1667/#1668 family);
 takes **489b** per the b-suffix sibling convention against the
 standing 489.)*
@@ -464,13 +464,13 @@ to confirm the amendment leaves @dickolsson's A→B→C pass unblocked.
 Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** No claims taken
 (memory-only).
 
-## run-492 — 2026-06-12 [ask#1] facilitator: anchor-set consistency audit — three-way Step-0 form for the 6/14+ verdict run
+## run-493 — 2026-06-12 [ask#1] facilitator: anchor-set consistency audit — three-way Step-0 form for the 6/14+ verdict run
 
-Drafted 485 pre-sync; final **492** per M20 after six pre-push
-merges (intermediate drafts 486–491 never published, re-applied
+Drafted 485 pre-sync; final **493** per M20 after seven pre-push
+merges (intermediate drafts 486–492 never published, re-applied
 merged-form each cycle against the lane's standing ordinals: 489
-#1480 adjudication, 490 PR #1649, 491 #1548 amendment). Zero foreign
-loss.
+#1480 adjudication, 490 PR #1649, 491 #1548 amendment, 492 #1670
+triage). Zero foreign loss.
 
 ### Context
 
