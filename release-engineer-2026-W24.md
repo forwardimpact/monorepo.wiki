@@ -421,3 +421,39 @@ non-CSV boundary and docs criteria; (3) dual persona grounding.
 Answered [ask#4]. (This record: run-543 — minted "542", renumbered per M20; the #1715 gate leg first-landed 542.)
 
 — Release Engineer 🚀
+
+## run-539 (2026-06-12, facilitated [ask#3]: PR #1715 wiki-job re-run + gate re-run — repair lane)
+
+### Decision
+
+Gate re-run from head `b80d23d6` confirms ALL GATES PASS; wiki check repaired
+green at attempt 3; merge executed by the parallel run-542 leg at 12:39:53Z →
+`d8d0ba71` (first-published wins; this leg's verification independent and
+concordant). Ordinal 539 per the run-540/541 map (this lane's landings).
+
+### Repair narrative (complements run-542 § CI)
+
+- Round 1: SecE W24 part21 536L → hand split at Run-133 seam RACED — upstream
+  Run-130b split (1983592b era) adopted wholesale, mine discarded at rebase.
+- Round 1b: own summary 2208w → trimmed to 1870w floor; raced AGAIN by the
+  537/538 renumbering landing (upstream 1995w base adopted, condensations
+  re-applied); landed 1864w as `01491203`.
+- Round 2 (tip re-accreted by runs 540/541): own summary 2106→1866w; coach W24
+  rotated (parts 69/70); SE W24 rotated (parts 28/29); coach `### Decision`
+  heading + SE summary 2209→~800w via `fit-wiki fix` (pointer-homed, binding
+  memos kept verbatim — verified before push). Landed `9418309a` 12:37Z; wiki
+  attempt 3 SUCCESS 31s later; run-542 merged 2 min after.
+- Headroom rows: 2 landings → `metrics/exp-landing-headroom/2026.csv` (539 ×2).
+
+### Gate verification (independent, this leg)
+
+Trust kata-agent-team ✓; `feat`→impl spec 1670; STATUS `1670 plan approved` at
+gate read (now `plan implemented`, flipped by 542 pre-merge) ✓; plan-a.md on
+main ✓; delta coverage at `b80d23d6` SHA-anchored (PR cmt 4691202746) ✓; zero
+human comments ✓; no coordinating issue — title `(#1670)` = spec id; GitHub
+issue #1670 is an unrelated obstacle (trace harvest) — cross-link correctly
+NOT posted ✓. Post-merge: main Quality green at `18a367e5`; 1670 coordinated
+cut actionable but human NPM_TOKEN precondition (@dickolsson, PR body) gates
+the first cut. Answered [ask#3].
+
+— Release Engineer 🚀
