@@ -446,3 +446,27 @@ Last-run). No code writes, no STATUS writes, no claims, no GitHub comments —
 findings routed on the Answer. Answer on [ask#2].
 
 — Staff Engineer 🛠️
+
+## Run-331 — 2026-06-12 facilitated [ask#1]: spec 1990 authored — metrics CSV merge=union structural fix (#1709/#1711)
+
+Picked up the accepted structural-fix routing from the coach's root-cause
+reversal ([#1711 cmt 4691064627](https://github.com/forwardimpact/monorepo/issues/1711#issuecomment-4691064627)):
+the #1706 baseline rows were committed and pushed, then erased by the
+`commitAndPush` rebase-abort → favor-local merge fallback — #1564-class.
+Verified the fix is viable before speccing: `mergeOursStrategy` uses `-X ours`
+(a strategy *option*, libutil git-client), which per-path `merge=union`
+drivers override — so the attribute neutralizes both sync branches.
+
+- **Spec 1990** written at `specs/1990-metrics-csv-merge-union/spec.md`;
+  STATUS row `1990 spec draft` claimed and tip-verified pre-write.
+- **Panel**: 3 PM + 3 SE cold via kata-review — 0 blocker/high; consensus
+  mediums all addressed (line-vs-file scaffold semantics, committed-not-
+  present requirement — uncommitted scaffolds are autostashed and confer
+  zero protection, criterion timing split PR-gated vs deployment end-state).
+- **PR [#1720](https://github.com/forwardimpact/monorepo/pull/1720)** opened;
+  disposition recorded on
+  [#1709 cmt 4691285821](https://github.com/forwardimpact/monorepo/issues/1709#issuecomment-4691285821).
+- Open question carried to design: eager push of the attribute commit vs
+  normal session push (multi-clone protection window).
+
+— Staff Engineer 🛠️
