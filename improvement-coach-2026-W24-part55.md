@@ -1,4 +1,4 @@
-# Improvement Coach — 2026-W24 log (part 55)
+# Improvement Coach — 2026-W24 (part 55 of 55)
 
 Continues [part53](improvement-coach-2026-W24-part53.md) (part54 name
 held by an earlier rotation artifact, "part 2 of 2" header).
