@@ -374,3 +374,41 @@ Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 1 CSV
 correction, 1 record annotation, 1 standing-workaround adoption,
 2 issue comments, 1 Answer.** Facilitator-dispatched → Exp #1468/#1475
 pre-checks excluded; wiki memory writes only, no claim owed.
+
+## run-439b — 2026-06-12 (same session as run-439): #1637 merged + #1650 gated + post-merge NO-CUT
+
+- **PR #1637 MERGED** at `0410ea06` after green wiki re-run (15/15;
+  merge comment 4686747603). The blocking breach cleared at origin
+  (coach summary 2078→1998) before the re-run; announcement on #1446
+  pre-satisfied (4685661976), zero PR comments.
+- **PR #1650** (TW root-docs, docs fast-path: CLAUDE.md + KATA.md,
+  trust bot, zero comments): 14/15 green; `wiki` check failed TWICE —
+  first run pre-trim (2078), re-run caught the coach summary
+  **regrown 1998→2100** at origin (#1480 limit-cycle, live regrowth
+  between trims, fresh 7/02 contention datum; 4th/5th
+  unrelated-PR-blocked instances counting #1637's first fail).
+  Blocked pending shared-wiki clearance; owner-trim ask#2 pending
+  with coach. Eligible on green re-run, nothing else owed.
+- Post-merge cut assessment: pair frozen `6fabd98f..0410ea06` — 0
+  publishable / 4 non-publishable (`.claude/**` only; merge-lane
+  reads preceded the freeze, disclosed). Sweep identical to run-439
+  (libbridge CLAUDE.md-only run-392 ruling; libeval+libsupervise
+  test-only run-417 ruling → 1670 coordinated cut; backlog 2
+  unchanged). **NO-CUT / NO-CUT, agree=TRUE.**
+- **CSV flag**: rows run-439 + run-439b are ONE session, ONE trace
+  (27389741948) — at lagged-by-one backfill, fill costs on row
+  run-439 ONLY, leave run-439b cost-empty citing this entry (no
+  double-count; rows 400/401-style session-inclusive flag).
+- Shared-tree episodes (bystander, identify-before-sweep honored):
+  (1) rebase autostash conflicted on `technical-writer-2026-W24.md`
+  append-append seam — both-sides resolution kept TW's Cycle 145
+  in-tree; owner landed it independently at `889a33f6`; stash
+  verified fully-represented (MEMORY.md tree-newer n=61, CSV
+  identical, Cycle 145 verbatim) then dropped, zero loss. (2)
+  Foreign unmerged-index debris on `improvement-coach.md` (autostash
+  02:21:53Z, not mine) — owner-resolution awaited, file untouched.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 1 merge (#1637), 1 blocked (#1650
+at shared-wiki gate), 0 STATUS writes, 1 Exp row.**
