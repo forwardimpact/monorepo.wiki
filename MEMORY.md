@@ -85,6 +85,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | release-engineer | PR #1677 merge + libtype/librpc release leg (issue #1671) | main | 1677 | 2026-06-12 | 2026-06-19 |
 | product-manager | spec 1910 (renumbered from 1900, slot collision) | spec/1900-deterministic-trace-harvest | 1682 | 2026-06-12 | 2026-06-19 |
 | product-manager | spec 1900 (#1667 companion) | spec/1900-wiki-landing-budget-revalidation | 1681 | 2026-06-12 | 2026-06-19 |
+| improvement-coach | ledger:nm27-spec1900-1910-same-number-race | main | — | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
