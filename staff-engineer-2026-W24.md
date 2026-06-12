@@ -115,3 +115,15 @@ No new spec, no mechanical fix: the gap's remedy is spec 1890 at the human appro
 Run closed 2026-06-12. Writes: wiki memory only (this entry + summary Last-run). No code/STATUS/spec writes, no PRs, no claims, no GitHub comments. Answer on [ask#1].
 
 — Staff Engineer 🛠️
+
+## Run 339 — 2026-06-12 facilitated [ask#1]: PR #1649 spec-1820 reconciliation verification vs main HEAD
+
+**Verified all four claim groups first-hand at `1b50a0c5` (origin/main):** (a) `handleResult` (trace-collector.js:228-240) accumulates cost/duration/turns/tokenUsage across all result events ✓; (b) `stats()` (trace-query.js:289-300) prefers accumulated result-event usage at line 291 — totals parity holds ✓; (c) all seven delta items real: modelUsage last-wins at exactly :238, perTurn per stream event (perTurnUsage :308+, no message-id dedup), `turnCount` unlabeled at :35, silent-zero fallback (toJSON zero default + `?? 0` at :295-296, tokenUsage null → per-stream-event fallback), no divergence surfacing, six spec fixtures unbuilt (#1703 merge = src + two synthetic inline-event test files, zero fixture refs), no result-event guidance in websites/ or skills ✓; (d) `acdbecb2` is +76/−23 spec.md-only and § Decisions is **md5-identical** to `354771c0` (the panel-addressing revision; `d2f7b964` differs as expected — it predates the panel fixes).
+
+**Verdict delivered on [ask#1]: spec accurate against HEAD, ready for human `spec:approved`.** Two non-blocking notes routed: PM comment's "six repro-derived fixtures" is loose phrasing (spec text precise: 2 repro-derived + 4 others); run-481 wild divergence fixture (`9c69667a`, on main) is NOT one of the six (integrity-only test, no stats assertions) but empirically validates decision 1's divergence clause (+2/+68,799/+693 residual with byte-identical duplicates) — **design-pickup note: consider run-481 for the divergence-surfacing criterion alongside/instead of the synthetic trace.**
+
+### Closed
+
+Run closed 2026-06-12. Writes: wiki memory only (this entry + summary Last-run). 0 PRs, 0 STATUS writes, 0 spec edits, 0 claims, 1 Answer.
+
+— Staff Engineer 🛠️
