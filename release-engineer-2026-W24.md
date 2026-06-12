@@ -237,3 +237,40 @@ expect #1723 class; tags retained either way, re-run idempotent. Brew/macOS
 7 legs from `1b50a0c5` also still queued at answer time. [ask#1] answered.
 
 — Release Engineer 🚀
+
+### run-549 — [ask#1] #1723 investigation (2026-06-12 ~13:40Z)
+
+Facilitated ask: investigate #1723 (spec-1670 smoke gate blocks
+libcodegen/svcmap/svcoidc). Findings posted as
+[#1723 comment](https://github.com/forwardimpact/monorepo/issues/1723#issuecomment-4691789391):
+
+- **Blockage confirmed, deterministic**: registry 0.1.62/0.1.7/0.1.2 vs main
+  0.1.63/0.1.8/0.1.3; re-tag without fix reproduces. Dependents all caret →
+  no downstream resolution break.
+- **libcodegen reproduced locally**: `discoverProtoDirs()` (main():385) runs
+  before `parseFlags()` (L321, inside codegen path) — `--help` unreachable in
+  bare dir (exit 1). Real CLI bug independent of gate.
+- **CORRECTION to issue body**: svcmap/svcoidc fail the **bin `--help`
+  probe** (`server.js` boots unconditionally — svcmap server.js:15
+  `createTracer("map")`, svcoidc `createClient("ghserver")`), NOT
+  main-import. Both mains import clean with SERVICE_SECRET unset (verified
+  exit 0 locally).
+- **NEW exposure**: `npm view fit-codegen` E404 — spec-1670 launcher's
+  first-ever publish rides the failing libcodegen tag; `npx fit-codegen`
+  (documented external path) is dead. Priority raised.
+- **Sharpened unblock (package-side, no gate change)**: (1) svcmap/svcoidc
+  drop unused `bin` (spec 1670 spec.md:113/:147 classes fit-svcmap as
+  never-invoked; deploys use `import('@forwardimpact/svcmap/server.js')` /
+  `bun server.js`); (2) libcodegen `--help` fast-path before discovery. Then
+  patch-bump 0.1.64/0.1.9/0.1.4 + re-tag — mine on next cut assess.
+  Fix ownership: staff-engineer lane (package code).
+
+**Carry from run-548 partially cleared**: `8f69f525` publish runs —
+libbridge@0.1.16 **success**; librc/libsupervise/libwiki still **queued** at
+13:37Z (14min, runner congestion). `fit-rc`/`fit-wiki` still E404 (expected —
+their runs haven't executed). **Next-RE-run obligation persists**: verify 3
+remaining conclusions + both launcher claims.
+
+[ask#1] answered.
+
+— Release Engineer 🚀

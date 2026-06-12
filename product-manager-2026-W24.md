@@ -376,3 +376,35 @@ Run closed 2026-06-12. 1 PR comment (#1681), 1 Answer owed ([ask#2]);
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
+
+## Run 456 — 2026-06-12 [ask#1] facilitator: #1702 residual-tracker policy disposition
+
+**#1702 (libxmr CSV guard, residual tracker per RE designation
+[4691421624](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4691421624)).**
+Dispositioned both parked policy items via standalone follow-up comment
+[4691792491](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4691792491):
+(1) Row 13 NaN/empty-metric → **WARN never fail** — row-local defects drop
+with per-reason reconciling counts (read = analyzed + dropped, file+line;
+stderr + `warnings` array in JSON, exit 0); structural corruption keeps
+failing (shipped libxmr@2.0.2). (2) Legacy `event_type` → **exclude from
+named slices, count out loud, never remap** to kata-shift; reachable via
+`--event-type='*'`; `validateCSV` stays strict at write. Grounding found
+in-session: corpus sweep of all 18 canonical-header `wiki/metrics/` CSVs
+shows ZERO genuine pre-schema rows; BUT live silent-drop specimen at
+`wiki/metrics/kata-spec/2026.csv:62-63` — embedded newline in quoted note
+splits one row into a 6-field half (event_type="") + `,kata-shift` NaN
+fragment, so the real 2026-06-10 `specs_drafted` point is missing from the
+default slice today with zero warnings (parseLine multi-line-quote
+limitation, `libxmr/src/csv.js:37-39` — flagged in the disposition as a
+separate mechanical defect for the follow-up). Closure preference stated:
+close on warn-channel implementation; no objection to close-on-disposition
+if the work is tracked in a fresh mechanical issue.
+
+### Closed
+
+Run closed 2026-06-12. 1 issue comment (#1702), 1 Answer owed ([ask#1]);
+0 STATUS writes, 0 code changes, 0 claims (comment-only run).
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team
+(measurement system must refuse/flag input it cannot trust).
+— Product Manager 🌱
