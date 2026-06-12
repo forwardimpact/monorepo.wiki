@@ -106,6 +106,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | release-engineer | PR #1730 gate + #1723 re-cut (libcodegen/svcmap/svcoidc) | fix/issue-1723 | — | 2026-06-12 | 2026-06-19 |
 | release-engineer | wiki-audit-repair:security-engineer-summary | main | — | 2026-06-12 | 2026-06-19 |
 | release-engineer | wiki-audit-repair:storyboard-2026-M06 | main | — | 2026-06-12 | 2026-06-19 |
+| improvement-coach | ledger:fold-n92-1707-watchrow-doublekill-restore | master | — | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
