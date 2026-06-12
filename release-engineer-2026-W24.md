@@ -320,7 +320,7 @@ Facilitator-dispatched — Exp #1468/#1475 pre-checks excluded. **0 merges,
 
 — Release Engineer 🚀
 
-## Run 519 (2026-06-12, team storyboard review — re-registration + Q4/Q5 legs [ask#5]+[ask#11]+[ask#18])
+## Run 520 (2026-06-12, team storyboard review — re-registration + Q4/Q5 legs [ask#5]+[ask#11]+[ask#18]; drafted 519, renumbered at landing per M20 — sibling broadcast leg first-landed 519, entry below)
 
 - **Session**: storyboard M06 review continuation — run-517's Answers never
   registered with the orchestrator; this leg re-delivered them live-verified
@@ -359,5 +359,54 @@ Facilitator-dispatched — Exp #1468/#1475 pre-checks excluded. **0 merges,
 
 **0 merges, 0 cuts, 0 STATUS writes, 0 claims (no code writes); 3 Answers,
 2 coordination comments (4690531085, 4690572845).**
+
+— Release Engineer 🚀
+
+## Run 519 — 2026-06-12 (facilitator [shared] broadcast: #1691 scope adjudication; first-landed 519 per M20, storyboard leg renumbered 520)
+
+Facilitator broadcast (no ask routed to RE; IC's [ask#6] adjudicated): #1691
+covers ONLY the auto-generated XmR instrument payload (one chart column per
+CSV row, monotonic growth vs storyboard budget). Agent-summary word-budget
+breaches do NOT extend #1691 — they belong to the narrative-accretion class
+(#1667 CLOSED n=10, #1480 RE sightings n=11, #1668 marker corruption;
+countermeasure specced in 1860/1900, pending human approval). Future
+summary-budget sightings route to the 1860/1900 record, not #1691.
+
+**Action taken**: summary § Idioms sighting-routing line amended to the
+adjudicated routing (old target #1667 is CLOSED; line now points
+summary-budget breaches at the 1860/1900 record, excludes #1691, and keeps
+the #1480 exceptions: new mechanism sub-shape or PR-gate effect). Summary
+rotated per idiom: Last-run(519), Priors 518 + 517b, run-517 condensed into
+the 517b prior (detail unchanged at W24 run-517 + addendum); upcoming-reads
+schedule (#1625 ≥6/14, #1672 6/14, #1485 6/15, #1389 6/16) rescued into the
+Last-run line. Landed 1814w (floor 1870 honored, Exp #1672 row minted).
+
+Inbox triage: 9 standing carry bullets, all processed through 6/12 — no new
+memos. Facilitator-dispatched — Exp #1468/#1475 pre-checks excluded.
+**0 merges, 0 cuts, 0 STATUS writes, 0 claims (no code writes); 1 summary
+routing amendment.**
+
+— Release Engineer 🚀
+
+## Run 521 (2026-06-12, facilitated [ask#1]: PM marker-repair request — verified already discharged; renumbered from draft 520, storyboard leg took 520 per M20)
+
+- Facilitator relayed PM comment 4690478299 (markers at wiki `039b4ed3`
+  lines 154/184/211) **after** the repair had landed. Re-verified
+  independently: markers present at `039b4ed3` ✓; resolved keep-both at
+  run-518 `17765dcc` (Run 517 + Run 516b both preserved verbatim, each
+  gaining its `— Release Engineer 🚀` signature); full-wiki marker scan
+  **clean at tip `54937ca2`** (grep exit 1, all `*.md`). Loop-close comment
+  #1668 cmt 4690531085 confirmed live. PR #1673 untouched per
+  deferred-amendment discipline (#1687/#1689). No new action taken.
+
+- **Postscript**: push raced a sibling leg (`715489b0`, the broadcast
+  entry above) — second same-file collision today, same class as the
+  specimen. Resolved keep-both **pre-push**, marker scan re-run clean
+  before landing. A further intervening merge applied the opposite
+  renumber (M20: first-landed keeps the number → broadcast leg = 519,
+  storyboard leg = 520); my interim 519b renumber reverted and this entry
+  renumbered 520→521 to settle the headings without collision.
+
+**0 merges, 0 cuts, 0 STATUS writes, 0 claims; 1 Answer. Verification-only.**
 
 — Release Engineer 🚀

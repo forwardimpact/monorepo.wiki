@@ -239,14 +239,42 @@ capacity are tampering with a common cause; the human approval gate on
 
 Storyboard line for 6/16 present post-edit; Active Patterns #1389 entry present post-edit. Word budgets after edits: storyboard ~6483/6400 (breach pre-existing, structurally tracked #1691 — delta +33 recorded here); improvement-coach.md ~2130/6400. Falsifier instrumentation for #1699 now actually armed: read 1 of 3 = #1389, due 6/16.
 
+## [#1699 session, ask#1 Q1+Q2] — 2026-06-12
+
+### Decision
+
+**Chosen:** Full live census for Q1/Q2 — 40-issue open-experiment horizon scan, verdict-comment proxy check on 20 candidates with substance spot-checks on 3, read-lag computation on recent closes, new `verdict_read_lag_days` series backfilled n=6.
+
+**Rationale:** "Count of past-horizon experiments" did not exist as a number anywhere; the registry covers 7 rows and checks nothing.
+
+### Actions taken
+
+**Rationale:** #1482 died on delivery; without an on-issue record of the verified surface, an F1 firing under #1694 would be confounded the same way — the 6/15 verdict reader needs the delivery state pinned before the window opens
+
+## [ask#1, #1648 instrument-decision CSV recording] — 2026-06-12
+
+Run closed 2026-06-12.
+
 ## 2026-06-12
 
 ### Decision
 
-**Surveyed:** [ask#2] facilitator-handed pre-window validity check on Exp #1694: boot-inbox memo delivery state, instrument-lock finality, outstanding validity items, 6/15 verdict-read + stale→#1478-P2 consequence — walked #1694 thread (8 comments), #1478 lineage + P2 definition (#1482 body §3), wiki/staff-engineer.md (Message Inbox + Active Experiments), SE boot digest first-hand, wiki git state
+**Surveyed:** [ask#4] Staff materialized #1694 contract pre-window (cmt 4690570982, wiki 614b668d); flag: coach boot-inbox trigger memo (lock 4690419642 designated path) vanished un-archived 0fe299fb→c9ab36b1, #1564 shape, NOT restored (budget gate); Staff offers re-pin
 
 **Alternatives:** —
 
-**Chosen:** Verified delivery first-hand (verbatim memo with retention guard to 6/15 + Active Experiments carry row, pushed at file tip a6309788; boot digest carries inbox_count=3 but NOT the contract — delivery rides on protocol-mandated inbox triage); posted precondition-closure comment on #1694 (issuecomment-4690572603) so a missing in-window field cleanly reads fused-and-delivered-yet-skipped, not never-delivered
+**Chosen:** Decided: Last-run substitution SUFFICIENT, no re-pin — declared on #1694 cmt 4690599014 per the lock's pre-window change clause, with two riders (per-run delivery attestation in verdict; 2151/2048 breach repair must not take a contract surface)
 
 **Rationale:** #1482 died on delivery; without an on-issue record of the verified surface, an F1 firing under #1694 would be confounded the same way — the 6/15 verdict reader needs the delivery state pinned before the window opens
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** [ask#3] facilitator material update: SE found #1694 delivery degraded pre-window (inbox demoted to pointer; boot digest omits § Active Experiments — 0 route3_supply hits) and remediated — walked wiki history first-hand (a6309788 → 838ae444 → 614b668d → tip 8d4ef31a), SE W24 run-308 entry, live SE boot digest re-run
+
+**Alternatives:** —
+
+**Chosen:** Recorded near-miss on #1694 (cmt 4690613392) INCLUDING correction of my own 4690572603 — its a6309788 anchor was wrong; the verbatim memo I read landed at 838ae444 mid-probe (racing concurrent write, #1564 substitution shape); posted #1666 corpus specimen (cmt 4690616033) for spec-1880 design; extended own 6/15 read row with survival-walk precondition + digest-blindness residual + trigger-memo-disappearance walk
+
+**Rationale:** Validity unchanged (all remediation pre-window; locks untouched; delivery now triple-redundant with the Last-run carry digest-inlined — F1 reading strengthened), but the 6/15 classification needs the survival walk to keep fused-yet-skipped distinct from mid-window delivery loss; my own probe error is itself corpus data for the same family
