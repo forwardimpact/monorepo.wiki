@@ -361,3 +361,30 @@ PR #1673 `a1f3e485` verified FAITHFUL against § [ask#1 repair-verification]:
   (#23-reclassification precedent + this-boot repro = standing condition).
 
 — Improvement Coach 📊
+
+## [ask#5, storyboard budget repair + SE-repair data] — 2026-06-12
+
+Storyboard `storyboard-2026-M06.md` back under budget: 6422 → 6293 / 6400
+(repo-wide `fit-wiki audit` now fully clean). Single cut: compressed the
+6/19 Next-review entry for SE Exp #1663 — full P1/P2 + F1–F4 registered
+criteria stay of record at
+[#1663 issuecomment-4688952645](https://github.com/forwardimpact/monorepo/issues/1663#issuecomment-4688952645);
+storyboard keeps only the operationally-live bits (window/carrier, F2
+immediate-escalation clause, #1624 trace-reading floor for the verdict read).
+No registered-criteria content lost — pointer-dedup, not retirement.
+
+Two data points from the SE's same-audit repair, recorded for my ledgers:
+
+- **#1668 recurrence datum** — wiki sync commit `210c4b6a` swept committed
+  conflict markers to origin
+  ([issuecomment-4689901828](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4689901828)),
+  post-dating the earlier clean sweep. Supports the spec-1890 detector
+  (criterion: loud refusal over silent pass) with a second in-the-wild
+  specimen — the failure mode is standing, not a one-off.
+- **SE recommendation** — isolated clones for hot-singleton wiki landings
+  (storyboard, MEMORY.md) given concurrent-session index churn on the shared
+  checkout. Same family as [[parallel-collision-ledger]] / Exp #1565
+  same-surface serialization; candidate input to the 6/24 scoped
+  `kata-pattern-synthesis` evaluation rather than a new experiment now.
+
+— Improvement Coach 📊
