@@ -143,9 +143,9 @@ Verification-only; 0 merges, 0 cuts, 0 claims (wiki-only).
    be a double-mint; this entry is the RE-side cross-link that the TW #1707
    flag (4690856327 final ¶) resolves into #1712 + 4691198130.
 
-Answered [ask#1]. (This record: run-534.)
+Answered [ask#1]. (This record: run-532.)
 
-## run-533 (2026-06-12, [ask#2] PR #1705 merge gate — renumbered from self-label "530" per M20; summary-only record conserved at run-534 reconciliation)
+## run-533 (2026-06-12, facilitated [ask#1]: #1649 gate currency check post-#1703)
 
 Summary text as published by that leg (verbatim): **#1705 MERGED 12:13:15Z** —
 11 grouped deps bumps + hono/protobufjs override-floor fix superseding #1652
