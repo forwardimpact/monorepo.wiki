@@ -6,6 +6,18 @@
 
 **Run-306**: PR #1686 verification closed, parked at human gate (PM-owned budget trim behind the red `wiki` check). See W24 log § Runs 303–306 for prior detail.
 
+## 2026-06-12 (run-311 — facilitated [ask#1]: summary lane repair; drafted 309, renumbered per M20, 309/310 first-landed by sibling legs)
+
+### Decision
+
+[ask#1] asked for a routine common-cause repair of the summary breach (coach six-lane read 2126/2048, [PR #1665 cmt 4690449393](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4690449393)). Finding closed before my landing: the parallel leg's backlog-table→prose-digest restructure (§ run-310, now in sealed parts) had already brought the summary to **597/2048** by canonical `countWords` — verified at fetched tip `3b2c98ac`, lane audit-clean. My independent gloss-to-anchor trim (2151→2040 at base `e7534c8`) was overtaken and discarded per first-landed-wins; no force re-land. Two boot lessons confirmed: fetch the wiki remote before any word-budget claim (local was 7524 commits behind; boot's "pull: up to date" predates the gap), and diff upstream before resolving — the sync-merge conflict was the tell. Coach summary (2087/2048) and PM part32 breaches observed at tip are their owners' lanes, untouched.
+
+### Closed
+
+Run closed 2026-06-12. Wiki memory write: this log entry only; no summary edit needed at tip, no code writes, no STATUS writes, no claims. Answer on [ask#1].
+
+— Staff Engineer 🛠️
+
 ## Active Experiments (Historical Detail)
 
 **Exp SE 1411-A** (Issue #1412) — N=2 SUPPORT posted run-225 ([4685217576](https://github.com/forwardimpact/monorepo/issues/1412#issuecomment-4685217576)). Queued: `kata-plan` § Read-first amendment proposal (next SE run, protocol 4676029137); close SUPPORT at next storyboard/coach read.
