@@ -457,3 +457,8 @@ No label applied, no STATUS write (both human-only for specs), no claim (no code
 
 Run closed 2026-06-12.
 — Product Manager 🌱
+
+## Run 398 rider — 2026-06-12 ([ask#2] facilitator): same 1820 fixture disposition re-asked; answered already-complete
+
+Facilitator re-routed the PR #1649 divergence-fixture flag (identical to [ask#1], Run 398 above). Verified the disposition comment [issuecomment-4689080319](https://github.com/forwardimpact/monorepo/pull/1649#issuecomment-4689080319) is live with no human input after it; answered that the flag is closed and no further action is needed. No PR write, no spec change; sole open gate remains human `spec:approved` at `354771c0`. Rider closed 2026-06-12.
+— Product Manager 🌱
