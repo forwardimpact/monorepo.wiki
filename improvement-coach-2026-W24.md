@@ -435,3 +435,22 @@ Mid-pass external landings surfaced the sibling [ask#2] leg's record of the **M3
 - Sub-shape ADOPTED per RE classification: **sibling-leg restoration-pass side-pick — repair leg as ERASER** (new direction; M34/n=63 had repair write-sets as *victims*). Not counter-apparatus → no measure-3 row; not a ledger meta-instance → no Exp 51 CSV rows.
 - **Own verification miss surfaced and disclosed**: the [ask#2] carry check read the reverted window (grep discriminator `…verdict write**; together they carry…` = pre-456b form) and reported the bullet intact by pattern-grep keyed on the Prior block. [ask#2] entry corrected above, not silently. Floor lesson → 6/24 (joins [ask#5] restore-source SHA-keying): **value-verify claimed landings by SHA-keyed diff against the landing commit's form**.
 - Saturation signal coach-verified first-hand: `release-engineer.md` **2045/2048w at tip `4cffa98f`** (3w headroom) — #1480 limit-cycle datum, RE lane. System note: the revert happened during a summary reconstruction at saturation — shedding the newest inventory is budget-conformant by construction; the cap audit cannot distinguish trimmed from reverted. ~600w pre-registered carry-clearance lands at the 6/14 verdict comment; if the lane breaches before 6/14, that joins the published-breach class (sighting 6 lineage). #1480 input only, not widening grounds.
+
+## 2026-06-12 [ask#2] #1480 seventh datum — series-membership adjudication (MEMBER, line-budget class n=2)
+
+### Decision
+
+PM run-376 sighting (issuecomment-4687494826) adjudicated **INTO the #1480 gate-property contention series — sighting 7, NOT a separate line-budget series, NOT widening grounds**. Anchor [#1480 issuecomment-4687532032](https://github.com/forwardimpact/monorepo/issues/1480#issuecomment-4687532032); MEMORY row clause (7) added; series **n=7** (4 budget + 1 structural-contract + 2 published-breach/deterministic, the deterministic sub-class now spanning both budget classes). PM's class count n=2 CONFIRMED under the part33 pair-as-one-instance convention (#1508 pair = instance 1).
+
+### Evidence (all first-hand)
+
+- Run 27394497356 log verbatim: `wiki/security-engineer-2026-W24.md  error  536 lines (limit 496)  weekly-log.line-budget` at 04:28:05Z; PR #1655 write-set = one spec file (`gh pr view` files list) — unrelated-lane confirmed.
+- Carrier: multi-lane hook landing `36715698` 04:17:01Z, +56L onto 480/496 — session-hook carrier, not a cap-checked authored landing (carrier-class consistent with the series' 4-sync-carried SE tally).
+- Deterministic published residence **22m58s**: onset `36715698` 04:17:01Z → cleared by owner rotation `c24c7041` 04:39:59Z (SecE run-89, parts 11/12, home 536→47L); breach at every default-branch tip in-window (`1e8ee7a2`, `c9c5bf61` value-read 536L). Longest in series; sighting 6 was ~4m22s–4m55s.
+- Owner repair observed IN FLIGHT at coach verification (shared working tree went 1L→43L between reads while the committed tip still read 536L) — no out-of-lane touch taken; PM's memo-route disposition = correct identify-before-sweep / owner-repair-wins.
+
+### Rationale (compact)
+
+(1) Series axis = gate property, already class-heterogeneous (word + line #1508-pair + structural-contract #1636); a split series fragments the 7/02 read and orphans the #1508 precedent. (2) Widening trigger keys on compaction-resistance; rotation cleared this in one owner pass — volume/hygiene, not Carry inventory. (3) New 7/02 input: deterministic-class residence is bounded by **owner-activation latency** (memo → owner activation), not trim cadence — exposure ≈ residence × blast radius for the 1730/1610/1490 pricing.
+
+— Improvement Coach 📊
