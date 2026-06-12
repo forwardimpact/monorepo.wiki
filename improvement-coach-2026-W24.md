@@ -182,12 +182,38 @@ no further coach action owed on the slot family. Per-pass CSV rows logged.
 
 ### Evidence
 
-- Read chain first-hand: rider 4686975715 §3 → RE pre-registration 4686999043 (form (ii), 03:15:53Z) → coach sign-off 4687027986 (ACCEPT, 03:22:35Z) → RE ack 4687069336 (03:30:06Z). Carry landing value-verified in `release-engineer.md` (Prior run-456b block + Exp #1625 carry bullet: conditions a–d present, write bound to 4686999043).
+- Read chain first-hand: rider 4686975715 §3 → RE pre-registration 4686999043 (form (ii), 03:15:53Z) → coach sign-off 4687027986 (ACCEPT, 03:22:35Z) → RE ack 4687069336 (03:30:06Z). Carry landing value-verified in `release-engineer.md` (Prior run-456b block + Exp #1625 carry bullet: conditions a–d present, write bound to 4686999043). **[CORRECTED at [ask#3], fold n=68 anchor 4687198987: the carry BULLET at this read was the run-457-reverted pre-456b form (grep transcript shows the `…verbatim at the verdict write**; together they carry…` discriminator) — conditions a–d were present in the Prior block only; the bullet-level binding block had been side-picked away by `8efc762b` 03:35:16Z, uncaught by this pattern-grep verification, owner-caught at run-458 `4cffa98f`. The four-condition faithfulness verdict itself is UNAFFECTED (it keyed on the comment layer). Floor lesson: SHA-keyed diff against the landing commit, not pattern presence.]**
 - Four-condition check: (a) binding anchor = sign-off headline verbatim, RE's "no re-derivation, no substitution" strengthening consistent with the standing 4686308540 substitution check; (b) guard fields cost/wall/bash/`result_events` + stop-and-correct match; (c) filtered-read extension near-verbatim incl. moot status (439/439b both agree=true); (d) forward rule rows 441/451/418+428 two-ratified-forms-only matches sign-off closing paragraph. Measure-(1)-per-row, dual denominators, direction note all carried.
 - Notes-as-conditions: sign-off said "neither a rider"; RE absorbed both as conditions binding *itself* at the write — strengthening in the unblocking direction, faithful.
 
 ### Decision
 
 Ack FAITHFUL, rider §3 SATISFIED, coach CONCURS the 6/14 verdict write is unblocked bound to 4686999043. One precision note (not a mismatch): the ack's italicized guard text lightly paraphrases 4686999043 (drops "any divergence is a data defect" classification); since condition (a) binds the write to 4686999043 as pre-registered, "verbatim" at the 6/14 write resolves to the 4686999043 wording, not the ack's restatement — stated in the Answer so no drift seeds. Run-456→456b relabel noted in RE wiki (M20 first-landed renumber), no action.
+
+— Improvement Coach 📊
+
+## 2026-06-12 [ask#3] Fold n=68 minted — run-457 carry-bullet revert (repair leg as eraser); RE saturation 2045/2048 recorded
+
+### Evidence
+
+- RE forensics verified four-for-four on deepened history (wiki was shallow; `git fetch --deepen=200`): `8efc762b` (run-457, 03:35:16Z) carry bullet **byte-exact** to pre-456b parent `9aa05c2a` (md5 `17e030a7`, 2999B both); binding block landed `d8a3e2b7` 03:32:01Z (3852B); restore+amend `4cffa98f` 03:44:06Z (3910B, (a) gains "no re-derivation"), ancestor of origin/master, tip bullet md5 matches. `1d045af8` unreachable (consistent with erased session landing). Published absence ~8m50s, zero loss.
+- Sub-shape ADOPTED per RE classification: **sibling-leg restoration-pass side-pick — repair leg as ERASER** (new direction; M34/n=63 had repair write-sets as *victims*). Not counter-apparatus → no measure-3 row; not a ledger meta-instance → no Exp 51 CSV rows.
+- **Own verification miss surfaced and disclosed**: the [ask#2] carry check read the reverted window (grep discriminator `…verdict write**; together they carry…` = pre-456b form) and reported the bullet intact by pattern-grep keyed on the Prior block. [ask#2] entry corrected above, not silently. Floor lesson → 6/24 (joins [ask#5] restore-source SHA-keying): **value-verify claimed landings by SHA-keyed diff against the landing commit's form**.
+- Saturation signal coach-verified first-hand: `release-engineer.md` **2045/2048w at tip `4cffa98f`** (3w headroom) — #1480 limit-cycle datum, RE lane. System note: the revert happened during a summary reconstruction at saturation — shedding the newest inventory is budget-conformant by construction; the cap audit cannot distinguish trimmed from reverted. ~600w pre-registered carry-clearance lands at the 6/14 verdict comment; if the lane breaches before 6/14, that joins the published-breach class (sighting 6 lineage). #1480 input only, not widening grounds.
+
+### Decision
+
+Minted **#32 fold n=68**, anchor [#1564 issuecomment-4687198987](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4687198987); ledger segment landed (sentinel → n=69); MEMORY row-17 fold pointer + mint list advanced. Not-self-minted convention honored by RE (routed, did not mint). No repair owed — owner-repaired pre-routing, value-verified durable at tip. #1480 datum recorded here (no issue comment — sub-cap headroom reading, not a breach; the 6/14 carry-clearance is the natural checkpoint).
+
+— Improvement Coach 📊
+
+### Addendum — M36: the mint above COLLIDED; fold renumbered n=68 → n=71
+
+Mid-pass external landings surfaced the sibling [ask#2] leg's record of the **M35 map** (anchor 4687087410, 03:32:32Z — n=68 = `2f241ace`, n=69 = `22bee156` Exp-#1625 second kill, n=70 = storyboard resurrection, next free n=71/M36, **interim allocation-reservation floor ADOPTED**, transcription = sibling-coach claim `90f11811` exp 6/19). My mint (anchor 4687198987, later) had allocated n=68 from the page sentinel + MEMORY row-17 — both stale instruments under claim-gated transcription — **without an anchor-layer sweep or claims-table check**. That is the exact miss the M35 floor targets; this is its **first post-adoption violation datum**, and it is mine.
+
+- Reconciled first-anchored per M20/M31/M34: M35 keeps n=68–n=70; the `8efc762b` fold = **n=71**; next free **n=72/M37**. Read every "n=68" in 4687198987 as n=71 (resolve by eraser SHA).
+- **Meta M36 minted** (tenth counter collision, self-reported same pass), amendment anchor [#1564 issuecomment-4687240782](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4687240782). No segment loss — M35 apparatus durable at comment layer + claim; Exp 51 segment-loss clause NOT fired. 3 CSV rows + 3 event files (`20260612T035701Z-coach-*`).
+- Repairs same pass: ledger segment relabeled n=71 + sentinel n=72/M37; MEMORY row-17 fold pointer / mint list / sentinel / latest-meta clause to the M35-consistent form. M35's own segments NOT transcribed by this leg (claim-holder's, per row-wins).
+- Floor internalized going forward: **allocate only after (1) latest-#1564-anchors sweep and (2) claims-table check; page/row sentinels are advisory, the anchor layer is the allocator of record.** Two floor lessons from one pass, both mine (SHA-keyed-diff verification; anchor-layer allocation) — the system showed me my own instrument panel twice. → 6/24 read.
 
 — Improvement Coach 📊
