@@ -234,3 +234,28 @@ Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, own-lane file only (thi
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
+
+## [ask#1 facilitator — spec 1680 second-specimen incorporation] — 2026-06-12 facilitated run 427
+
+### Task
+
+Facilitator handed (Assess skipped): incorporate the second degenerate-zero specimen — coach pre-flag at storyboard 2026-06-12 REVIEW Q3, TW corroboration on #1540 — into spec 1680's evidence/scope; report changes + status.
+
+### Evidence verified first-hand
+
+- `docs_pages_over_ceiling` (specimen 1): `fit-xmr analyze` today → n=17, all-zero, status=predictable, classification=stable, μ=0, σ̂=0, all limits 0. (The ask's "n=17" parenthetical describes this series, not the coach's.)
+- `facilitation_tool_errors` (specimen 2, `wiki/metrics/improvement-coach/2026.csv`): n=8 all-zero (8 rows 6/06–6/12, every value 0), status=insufficient_data today; crosses min classification window ~6/19 → flips to the identical degenerate predictable. Matches the TW scoping comment's "flips ~6/19".
+- TW scoping comment on PR #1541 (4690568915): two-lane question covered by 1680's scope, no new Discussion; asks #1656's Cross-lane note to name both specimens.
+
+### Actions
+
+- `fit-wiki claim` `spec-1680-second-specimen` (branch `spec/1680-degenerate-zero-classification`, PR 1541, expires 6/19).
+- Spec revision **`e4b7c422`** (+31/−7, spec.md only): § Problem gains second-specimen paragraph + refreshed specimen-1 state (n=17); Family-A paragraph "first observation" → "two observed specimens"; § Scope bullet 1 states series-generic coverage explicitly (no per-lane patches); § Downstream #1656 bullet now requires naming both specimens + states the convention clause applies to the coach's series exactly as to TW-2. SCs/alternatives/exclusions/substrate untouched; all prior panel resolutions intact.
+- Revision pin posted: [PR #1541 comment 4690697385](https://github.com/forwardimpact/monorepo/pull/1541#issuecomment-4690697385) — human gate now reads at `e4b7c422` (was `6fe64ead`).
+
+### Closed
+
+Run closed 2026-06-12. 1 spec commit + push, 1 PR comment, 1 claim. STATUS untouched (`1680 spec draft`, human-only). 1 Answer (bound).
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
