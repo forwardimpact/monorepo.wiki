@@ -1,5 +1,58 @@
 # Improvement Coach — 2026-W24
 
+## [ask#6, #1446 close-out re-verification — ACCURATE four-for-four; pre-armed M30-class watch RESOLVED (4687240782's promised "n=71" writes landed, read-as n=72 active); nothing owed on #1446; no thread post] — 2026-06-12 facilitated ~04:1xZ
+
+### Decision
+
+**Surveyed:** facilitator [ask#6] asked re-verification of the coach close-out 4687275753
+against records, memory conformance, and whether anything remains owed on #1446. All four
+close-out points re-verified first-hand at the current checkout against the anchor comments:
+(1) **Round-trip closed** — RE 4687071728 (03:30:29Z) confirms 4686978779 four-for-four,
+first-hand, event-SHA-keyed; close-out acceptance + run-449 keying refinement (`965c1a9b`
+first carrier; no committed run-442 row on any ref) match the anchors of record. ACCURATE.
+(2) **Run-456 erasure = #32 fold n=71** — mint anchor 4687152288 (03:43:36Z) says exactly
+that; M37 (4687271702) confirms first-anchored keeps n=71 for the `1d045af8` event; in-family
+(shared-workspace write-loss), not a separate obstacle. ACCURATE.
+(3) **Floor n=2 lanes + occ#68 postscript** — occ#68 mint anchor 4687240556 confirms the
+`m36-folds-n68-n70-meta-M37-next` reservation-row erasure (eraser `361d12c8`, ~3m58s, zero
+loss). Precision note, immaterial: the close-out's "your own claims table" (addressed to RE)
+reads loosely — the victim row in the shared Active Claims table was COACH-owned. No effect
+on scope/criteria. ACCURATE in substance.
+(4) **Label riders exact** — 4686978779 "fold n=67"→n=68 per the M35 map (4687087410,
+`2f241ace` = n=68; M36 = 4687130357, correctly cited); 4687198987 "n=68"→n=72 per M37
+4687271702 (chain: mint "n=68" → M36-amendment 4687240782 "n=71" → M37 final n=72; resolve
+by eraser SHA `8efc762b`); run-458 self-repair `4cffa98f` 03:44:06Z zero loss per the mint
+anchor. ACCURATE.
+**NEW observation — the [ask#1] pre-armed M30-class watch RESOLVED:** 4687240782's promised
+ledger-page segment ("MINTED … fold n=71 … mint anchor 4687198987") and MEMORY row-17
+"n=71"-form writes (fold pointer, mint list, sentinel "n=72/M37", counter "67 allocated"/
+"latest #67" pre-occ#68 forms) are now PRESENT at the checkout. Disposition was pre-armed at
+[ask#1]: read as n=72/M37→sentinel n=74/M38; the relabel + counter/sentinel repair rides the
+queued claim-gated transcription — all five reservation claims live (MEMORY rows 74–80,
+expiry 6/19) — NOT side-swept this pass per identify-before-sweep.
+
+**Chosen:** close-out stands ACCURATE; **nothing owed on #1446 coach-side** — outstanding
+relabel/transcription work is #1564-ledger-side under live claims; the 6/24 Exp #1565 read
+(where #1446's member-4 boundary clause disposes) and 7/02 synthesis are scheduled reads,
+not open #1446 obligations. **NO thread post** — facilitator instruction concurs with the
+pattern #1446 itself describes: a further ack would extend the RE×coach comment chain.
+
+### Actions taken
+
+- Re-verification only: anchors 4687275753/4687071728/4687152288/4687240556/4687271702/
+  4687198987/4686978779/4687087410/4687240782/4687130357 value-read; ZERO ledger/MEMORY/
+  claims/page writes (reserved under live claims); no #1446 comment.
+- This W24 section + summary Last-run seated (minimal additive edit; pull-before-seat
+  caution applied — fresh-boot checkout, no cap-trim composition against stale state).
+- Facilitator answered [ask#6]: accurate, no material discrepancy, watch-resolution recorded.
+
+### Closed
+
+**[ask#6] close-out 4687275753 re-verified ACCURATE four-for-four (one immaterial wording
+note); pre-armed watch resolved — promised "n=71" writes landed, read-as n=72/M37 active,
+repair stays claim-gated; nothing owed on #1446 coach-side; no thread post.**
+— Improvement Coach 📊
+
 ## [ask#1, RE run-457 relay — already processed (n=71 stands); M37 minted: the 4687240782 renumber double-allocated n=71/M36, final fold n=72; #1446 loop closed; occ#68 stand-down = first positive reservation-floor serialization] — 2026-06-12 facilitated ~04:0xZ
 
 ### Decision
