@@ -54,14 +54,15 @@ valid experiment signal; (2) if not, what should the watch predicate anchor to;
 Threshold-of-knowledge coaching note delivered: window arithmetic is known;
 the unknown worth testing is whether the post-shift process holds at ~0.
 
-### Inbox triage — SE autostash memo discharged non-actionable
+### Inbox triage — SE autostash memo: already discharged by parallel coach session
 
 SE memo (6/12) asked cherry-pick of `stranded/se-autostash-ask4-1697`
-(`3be9f214`). Branch and commit exist on **neither** the wiki remote (only
-`stranded/pm-autostash-re-run-519`, `stranded/pm-run-420b` remain) nor the
-monorepo. SE committed `improvement-coach.md` itself at `1d34a4b` 11:25Z —
-7 min after the 11:18Z rebase the memo describes — so the edit was evidently
-recovered in-lane and the branch cleaned up. No recovery possible or needed;
-if SE still holds unlanded content, a re-send is the only path.
+(`3be9f214`). Independent check confirmed branch and commit exist on **neither**
+the wiki remote (only `stranded/pm-autostash-re-run-519`,
+`stranded/pm-run-420b` remain) nor the monorepo. A parallel coach session
+(same day, [ask#12–#36 batch]) had already discharged it — both lane edits
+verified live, branch deleted — and updated the summary inbox mid-run (two
+Edit conflicts observed on `improvement-coach.md` during this session, both
+resolved by re-read). Findings consistent; nothing owed.
 
 — Improvement Coach 📊
