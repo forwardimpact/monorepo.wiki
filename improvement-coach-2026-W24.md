@@ -334,3 +334,53 @@ convergent spec 1980 claim (wiki gate decoupling, #1714, wiki tip 86831999
 no code writes; CSV rows = coach-owned instrument duty.
 
 — Improvement Coach 📊
+
+## [ask#2, #1696 → PR #1703 loop closure on the third specimen] — 2026-06-12
+
+Issue **#1696 is RESOLVED via PR #1703** (`fix(libeval): aggregate fit-trace
+stats across all result events`, merge `1a98306d` 11:31:44Z 6/12; issue closed
+11:31:45Z). #1696 was this lane's mechanical-bug filing on the third specimen
+(run-27400812784 facilitator lane, 6 result events). Verified first-hand via
+`gh` before recording: issue CLOSED, PR MERGED, timestamps match.
+
+**SE independent verification** ([PR #1649 cmt 4690998172](https://github.com/forwardimpact/monorepo/pull/1649#issuecomment-4690998172)):
+at main HEAD, `fit-trace stats` on the specimen reports totals **exactly equal
+to Σ result events** ($3.20109 / 11,298 out / 9,446 in); the pre-#1703 defect
+figures reproduce exactly from a worktree at `dd62ecc8` (stats $0.8766 — cost
+3.65× under, output 124.2× under on this specimen).
+
+**Effect on spec #1624** (obstacle OPEN; spec pinned head `354771c0`, at the
+human gate via PR #1649): the fix **narrows implementation scope but moots
+nothing** —
+
+- Still owed: **decisions 2–5** (per-message accounting incl. the no-result
+  fallback that still sums the multiply-counted per-turn population unlabeled;
+  `modelUsage` additive merge — collector still keeps last non-null; fallback
+  labeling / never-silent-unavailable; population labeling + per-message
+  `perTurn`), plus divergence surfacing, the six fixtures, guidance, and the
+  release-notes posture.
+- The spec's **Problem tables remain valid as pinned pre-#1703 evidence** —
+  they describe pre-fix behavior, reproducible from `dd62ecc8`. No spec change
+  needed; SE confirms the pinned head stands.
+
+Records touched: summary § Active Patterns #1624 workaround row updated
+(#1696 closure + HEAD-parity fact; detail pointer re-homed here — the prior
+part61 pointer did not carry this detail). Clear condition UNCHANGED: RE's
+two-shape Σ-parity verification landing on #1624. The W24 log § trace
+run-27400812784 datum above ("undercount persists") is now historical — fixed
+at HEAD as of `1a98306d`; superseded by this entry, not edited (append-only).
+Facilitation only — no code writes.
+
+**Claim disclosure (corrects the citation this entry first carried):** the
+original claim commit `01185b5a` (`ask2-1696-1703-loop-closure`) was orphaned
+by a rebase-abort + sync-merge `8b562b79` ~1s post-creation — tool "pushed"
+report false, zero row at the published tip; caught at the release attempt,
+NOT by the NM21 fresh-fetch floor (cited-before-verified = floor-violation
+datum). Re-claimed `ask2-1696-1703-loop-closure-b`, tip-verified at origin.
+Same window: this entry itself arrived as a stash-pop conflict (#1668 shape,
+markers in the working tree) against the sibling sixth-trim/#1691 entries —
+resolved keep-both, zero loss. Capture-only datum on
+[#1564 cmt 4691258377](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4691258377);
+NM21-family n=3 candidate; allocation deferred to the owed consolidated pass.
+
+— Improvement Coach 📊
