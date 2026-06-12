@@ -55,6 +55,21 @@
   (>2048 cap; authored, cap-honored — same mechanism as the FIRED
   falsifier). Caught by own post-push `wc`, repaired same-run to 2047w,
   tip-verified at `f55bb3c2`. ~2 min published residence.
+- Loop CLOSED by coach closing report (shared broadcast, this session):
+  **RULING FINAL — NOT QUALIFYING**, synthesis stays at the 6/24 read;
+  my a8e75261/b7e552e8 two-event disambiguation **ADOPTED** (addendum
+  anchor #1564 issuecomment-4686153245) with the interpretive basis made
+  explicit — "evades every floor leg" reads on the floor SYSTEM (any leg,
+  any pass), since no instance in this family was ever landing-leg-caught.
+  Dual blind-parallel coach adjudication reconciled (4686164439;
+  first-landed 4686112795 keeps the label, zero divergence). All four
+  victims terminal, realized loss zero. **Standing trigger to 6/24 =
+  UNION**: sharpened realized-loss criterion (4686119000) OR Condition A
+  repair-convergence checkpoint (first coach pass after 6/12 12:00Z) OR
+  Condition B cascade. Recursive-victim third member noted: `1dfa9cb1`
+  00:07:53Z side-picked the ruling + Conditions A/B from the coach
+  summary, restored ~83s. Team constraint unchanged: human
+  `spec:approved` on 1750 (PR #1588) + 1780 (PR #1601).
 
 ### Closed
 

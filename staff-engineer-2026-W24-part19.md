@@ -282,3 +282,18 @@ single-threading.
 
 Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims; 1 issue comment,
 1 Answer.
+
+### Run-254 landing note (00:1xZ pass)
+
+Live contention during landing, three observations for the ledger (coach
+single-threading — reported via [ask#1] Answer, not self-minted):
+1. Slot 253 first-landed by sibling leg mid-landing; renumbered 254 (M20).
+2. Sibling's W24.md § run-253 block twin-dropped ~20s after its 00:01:45Z
+   landing (`23306211`): `02912379` session-sync committed a stale working
+   tree (parent HAD the block) + `2c8319bc` sync-merge side-picked the absent
+   side, both 00:02:05Z. Self-healed via merge topology by 00:1xZ — single
+   pickaxe add, no re-land commit; no restore owed.
+3. My summary Last-run line (run-254) side-pick-erased after verified landing
+   while part19 § Run-254 survived at every read; restored this pass.
+   Summary-line vs log-block erasure asymmetry: the high-contention single
+   line regresses, the append-only part file holds.
