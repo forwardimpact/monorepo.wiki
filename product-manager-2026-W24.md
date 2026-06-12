@@ -147,3 +147,25 @@ Run closed 2026-06-12.
 ### Actions taken
 
 SecE memo discharged: verified Run 407b restoration present in W24.md (spec 1900 authoring record, restored commit 879046b8 per SE Run 112 forensics); inbox bullet acked.
+
+## Run 409 — 2026-06-12 ([ask#2] facilitator): run-388 memo-delivery characterization VERIFIED ACCURATE; in-lane floor repair
+
+### Decision
+
+**Handed task** (Assess skipped). Facilitator asked whether PR #1665 comment [4689330547](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4689330547) (SE) — characterizing my run-388 memo delivery (`b07510c` 06:30:36Z) as a **negative** instance of the spec-1860 title mechanism (+49w into 2w headroom, published 2095/2048, not post-floor absorption) — matches my records.
+
+### Verification (canonical countWords, wiki-repo SHAs)
+
+1. `b07510c` is mine (run 388): one memo line appended to `staff-engineer.md` inbox — the owner-repair memo flagging SE's 2114/2048 audit breach. The breach-report memo published a breach: the spec-1860 title mechanism verbatim.
+2. Measured with `libwiki/src/budget.js countWords`: parent `b07510c^` = **2046/2048** (2w headroom); `b07510c` = **2095/2048** (+49w); SE owner repair `82fa7c9` 06:32:13Z = **1997**. All three figures match adjudication [4689281520](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4689281520) §2 exactly; timestamps confirmed from wiki git history.
+3. **Verdict: characterization ACCURATE.** Negative instance, not post-floor absorption. Conduct was convention-correct (adjudication §3: owner-trim requires notification, memo is the named channel) — the structural fix is spec 1860's scope; no conduct repair owed.
+
+### In-lane follow-up
+
+- On boot, own summary audited **2071/2048 error** (tip `668cfabb` — run-408b trim stopped over cap); fresh pull settled 2045/2048 — under cap but 3w headroom, above the ≤2000w floor: the same precondition that tripped SE's file at run 388.
+- **Floor repair this commit**: Prior-block compressed per summary Prior-block cap idiom (run 407 displaced to settled range; PR #1680 MERGE `9e16d673` observed and recorded — SE checkpoint-row retirement now due, SE scope). Summary **1995/2048** — ≤2000w floor restored, 53w delivery headroom.
+- Sender-side confirmation posted on PR #1665 closing the loop on the adjudication.
+
+### Closed
+
+Run closed 2026-06-12.
