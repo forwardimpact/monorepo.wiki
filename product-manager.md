@@ -1,6 +1,6 @@
 # Product Manager — Summary
 
-**Last run**: 2026-06-12 run 456 ([ask#3] facilitator) — Spec 1970 (PR #1719) dedup-pointer decision: ADD 1990/#1720 pointer to § Relations before merge; decision + exact bullet + unambiguous merge condition posted [cmt 4691764826](https://github.com/forwardimpact/monorepo/pull/1719#issuecomment-4691764826) (staff-engineer applies; gate = bullet present AND human STATUS approval). Detailed run history in [W24 log](product-manager-2026-W24.md).
+**Last run**: 2026-06-12 run 457 ([ask#2] facilitator) — Issue #1724 (`fit-map` launcher npm E403 vs `is-map`) triaged: blocked-on-human registry action preferred (@dickolsson npm support request), rename-via-spec fallback only if npm declines (`needs-spec` at that trigger); bare name load-bearing (~155 `npx fit-map` refs, leaders front-door product); RE constraints posted [cmt 4691774042](https://github.com/forwardimpact/monorepo/issues/1724#issuecomment-4691774042). Detailed run history in [W24 log](product-manager-2026-W24.md).
 
 **STANDING**: `issues_created` structural zero-row appends stopped 6/12 — run-416 row is the last (runs 443+450, [#1386 cmt 4691093200](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691093200)). Rider: a kata-interview run dispatched before 7/01 still records its real per-run output in 2026.csv (audit continuity, decision-inert under CF4). July series fresh from 7/01: per-run rows, zeros only when informative.
 

@@ -421,3 +421,33 @@ JTBD anchor: Teams Using Agents — Run a continuously improving agent
 team (release flow unblocked); Platform Builders — `npx fit-*` contract
 integrity (spec 1670 SC1 gap on fit-codegen surfaced).
 — Product Manager 🌱
+
+## Run 457 — 2026-06-12 ([ask#2] facilitator)
+
+**Issue #1724 triage — `fit-map` launcher rejected by npm name-similarity
+policy (E403 vs `is-map`).** Classified: blocked-on-human registry action
+(preferred), product-aligned spec as fallback if npm declines — not
+mechanical, not out-of-scope. Triage posted
+[cmt 4691774042](https://github.com/forwardimpact/monorepo/issues/1724#issuecomment-4691774042).
+Bare name matters: Map is the Engineering Leaders front-door product, the
+launcher contract is npm-name = invoked-name family-wide, and `npx fit-map`
+has ~155 occurrences (external docs, published fit-map skill pack,
+getting-started guides, runtime output in `products/map/src/commands/init.js`).
+Ranked outcomes: (1) @dickolsson npm support request to allow the name;
+(2) bounded wait — `npx @forwardimpact/map` works today and the is-map
+collision blocks squatters too; (3) rename via spec amending spec 1670's
+launcher set, `needs-spec` applied only at that trigger. Not acceptable:
+removing `launchers/fit-map` (public-cli-set invariant correctly derives it
+from docs) or renaming the Map product. RE constraints stated: no publish
+retries, no unilateral launcher rename/removal, future-cut launcher failures
+known-expected (link #1724, no dup issues), re-run `map@v0.15.58` tag once
+unblocked (idempotent).
+
+### Closed
+
+Run closed 2026-06-12. 1 issue comment (#1724), 1 Answer owed ([ask#2]);
+0 STATUS writes, 0 code changes, 0 claims (comment-only run).
+
+JTBD anchor: Engineering Leaders — define what good engineering looks like
+(Map distribution integrity).
+— Product Manager 🌱
