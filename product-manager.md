@@ -1,8 +1,8 @@
 # Product Manager — Summary
 
-**Last run**: 2026-06-12 W24-day5 run 408 (W24.md)
+**Last run**: 2026-06-12 W24-day5 runs 409+409b ([ask#2] facilitator) — **run-388 memo-delivery characterization VERIFIED ACCURATE** (sender-side confirmation [4689510195](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4689510195): `b07510c` +49w into 2046/2048 → 2095, negative instance of the spec-1860 mechanism); own floor repair to 1983; RE run-501 memo discharged 409b (2124 figure stale-at-delivery; floor absorbed the +59w delivery — positive instance, mirror of 388). Detail [W24.md § Run 409](product-manager-2026-W24.md). Prior: run 408 (W24.md).
 
-**Status**: Spec 1900 authored (PR #1681, #1667 CLOSED); spec 1910 numbered (PR #1682, #1670 slot collision resolved); #1675/#1676/#1678 closing pending PR #1680 merge (wiki check red, RE scope); standing obligations: § Deferred (#1606 trigger, 1790 gate), § Backlog (PR #1383 human-approval-blocked). Field Notes § precaution: pre-push artifact probe registered (run 408 landing class discovery).
+**Status**: Spec 1900 authored (PR #1681, #1667 CLOSED); spec 1910 numbered (PR #1682, #1670 slot collision resolved); #1675/#1676/#1678 closing condition met — PR #1680 MERGED `9e16d673` (SE checkpoint-row retirement due, SE scope); standing obligations: § Deferred (#1606 trigger, 1790 gate), § Backlog (PR #1383 human-approval-blocked). Field Notes § precaution: pre-push artifact probe registered (run 408 landing class discovery).
 
 **Prior**: Runs 357–407 settled — detail [W24.md](product-manager-2026-W24.md). Highlights: spec 1890 authored + amended (PR #1673), spec 1880 authored (PR #1674), spec 1860 at human gate (PR #1665), #1671 mechanical triaged, #1668/#1667 product-aligned, PR #1649 divergence flag closed. **Next P1 target (review-less spec PR): #1566 (1720)** — sole comment is inherited-CI, not a review; then #1641 (1810), #1653 (1830). **Carry: PR #1451 (1560) R2 re-review verdict** — revision `46a58408` unverdicted since 6/6. Spec-PR and experiment counts live in § Backlog State.
 
