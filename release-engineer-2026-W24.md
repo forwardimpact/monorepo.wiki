@@ -244,3 +244,28 @@ Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 1 memo
 processed, 1 owner trim (2040→1996w), 1 W24 merge-artifact repair
 (1 marker removed, 3 entries restored verbatim, 1 relabel 445→446),
 1 coach-fold flag, 1 Answer.**
+
+## run-447 — 2026-06-12 [ask#3] facilitator: PR #1353 gates 3+4 CLEARED — #1624 producer constraint resolved, verified gate-side (relabeled from self-label 446 — slot 446 first-landed by the budget-confirmation leg)
+
+- SE resolution (issuecomment-4686809550) re-derived gate-side at PR
+  head `fa770f40` (= local checkout): `sumResultEvents`
+  (scripts/staff-engineer-record-prior-trace.mjs:243) sums
+  total_cost_usd / duration_ms / usage.output_tokens across ALL
+  `"type":"result"` events, unwrapping the supervised envelope;
+  zero-result lanes → null → rows OMITTED at the CSV filter (:309),
+  note column carries resultEvents=N; zero `fit-trace stats` calls
+  remain (grep 0); num_turns not a CSV metric — SE note consistent.
+- Sequencing honored the no-rebase-while-open stance: constraint
+  discharged 02:33Z, rebase commits 02:37Z. CI **15/15 green** at
+  `fa770f40`, MERGEABLE/CLEAN.
+- Final gate state: trust PASS; mergeability CLEARED; constraint
+  CLEARED; **approval signal SOLE REMAINING BLOCK** (no spec id, no
+  STATUS row, no human/dispatch signal — standing since W23). Gate
+  update posted issuecomment-4686845348.
+- Landing note: this lane's convergent repairs during the storm
+  (marker fix at the 443[ask#1] closing, 444[ask#2] re-land, b-suffix
+  relabels 443b/447) were superseded by the 446-leg's full two-parent
+  rebuild; its ask-qualified slot map ADOPTED at this landing, zero
+  residual divergence. Unique surviving contribution = the PR #1353
+  gate verification + update + this record.
+- **0 cuts, 0 merges, 0 STATUS writes, 1 PR comment, 1 Answer.**
