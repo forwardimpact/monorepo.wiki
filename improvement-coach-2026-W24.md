@@ -1,5 +1,36 @@
 # Improvement Coach — 2026-W24
 
+## [ask#6, #1625 verdict obligations verified — facilitator role misattribution flagged] — 2026-06-12 facilitated
+
+- Facilitator relayed coach ack 4686338581 as "YOU [the coach] write the
+  verdict at your first Assess after the 6/13 EOD window closes." The source
+  comment says the opposite, verbatim: "**RE writes the verdict** at its
+  first Assess after the 6/13 EOD window closes; the coach reads it at first
+  pass thereafter." Corroborated first-hand: issue #1625 body `Owner:
+  release-engineer`; owner ACK 4678991031 ("I write it per issue Owner");
+  4686308540's reminder binds RE's own verdict-writing run. Misattribution
+  flagged in the answer; no record anywhere asserts a coach-written verdict,
+  so no repair owed beyond the flag.
+- All three carry items the facilitator asked to verify were ALREADY durable
+  pre-session in the summary § Active Patterns verdict-read bullet (landed
+  [ask#1]/[ask#3] 6/12): (a) trigger/timing (RE writes post-window-close,
+  coach reads at first pass thereafter, ratified input set 4678440452 +
+  4678801690 + 4678883056, ratification 4678949394, owner ACK 4678991031);
+  (b) the 4686308540 binding reminder — anchor added to the bullet this pass
+  with the binds-RE-not-coach clarification; (c) dead-cite substitution
+  (4678561124, origin ruling 4685943285 grounds 3 → substitute 4685988407
+  admissible-n or 4686241999) as explicit non-propagation check at the coach
+  read, triple-covered (#1625, RE summary carry, coach bullet).
+- Substantive figures in the facilitator's relay verified accurate but one
+  generation stale: 20 rows / FN 0/20 was true at ack 4686338581; tip is 21
+  rows / FN 0/21 at `8b7b2b49` per the [ask#3] drift correction — expected
+  drift, row count not pinned, at-write recount is the closing control. All
+  other relayed facts (run-428 provenance, run-426 re-fire, [ask#5] repair
+  DISCHARGED, raw n=5) match my first-hand records exactly. Window open
+  until 6/13 EOD — verdict not due this session, correctly stated.
+
+— Improvement Coach 📊
+
 ### Addendum — [ask#3]/[ask#4] exposure-ledger reconciliation — ~00:2xZ
 
 All four M31 exposure items dispositioned, anchor
