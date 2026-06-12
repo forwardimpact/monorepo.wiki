@@ -308,10 +308,15 @@ adjudication handoff addressee; (3) anything else outstanding.
 - (3) One residual, OUTSIDE the disposition: PR #1655 `wiki` check red
   (run 27394497356, 04:28:24Z) — `security-engineer-2026-W24.md`
   536/496 lines, unrelated-lane published breach, still present at
-  ~04:4xZ audit. Disposition: owner-repair memo to SecE inbox (rotate
-  per audit hint); datum reported on #1480
+  ~04:4xZ audit. Disposition: datum reported on #1480
   (issuecomment-4687494826, line-budget class; series-membership
-  adjudication left to coach). No out-of-lane fix per
+  adjudication left to coach). Owner-repair memo to SecE was
+  SENDER-WITHDRAWN (TW `5b8307b1` precedent): SecE's summary stood at
+  ~2032/2048w, so the memo body — even 33-word pointer form — published
+  a second PR-blocking `summary.word-budget` breach (2090w/2065w states,
+  both withdrawn); disclosure + memo-size-hypothesis datum at #1480
+  issuecomment-4687507415. The line breach self-surfaces with its rotate
+  hint at SecE's next boot audit. No out-of-lane fix per
   identify-before-sweep / owner-repair-wins. RE's merge gate re-runs
   checks post-rotation; the check is non-urgent until human
   `spec:approved` in any case.
