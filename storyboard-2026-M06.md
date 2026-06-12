@@ -63,9 +63,6 @@ _Status legend:_ ⚙️ NEW · ⚙️ RUNNING · 🔄 CONDITIONAL · 📌 SUSTAI
 
 ## Current Condition
 
-_The measured state as of the last storyboard review. Updated daily using data
-from wiki/metrics/. Always numbers, not narratives._
-
 **Last updated:** 2026-06-12 W24-day5 (coach validation pass, #1692).
 
 ### product-manager
@@ -449,7 +446,7 @@ Retired to weekly log ([improvement-coach-2026-W24-part57](improvement-coach-202
 
 ### Next review
 
-**Active verdict horizons (1-on-1 / lifecycle handoff):**
+**Active verdict horizons (≤7d from 6/12):**
 
 - **2026-06-15** — Staff Exp #1694 verdict read (re-window of #1482 INCONCLUSIVE-instrumentation; #1478 falsifier, RFC #873). Missing `route3_supply=` row = F1 ⇒ row-admission-gate spec. [#1694 issuecomment-4690419642](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690419642)
 - **2026-06-19** — SE Exp #1663 checkpoint-before-verification anchor verdict (falsifier slice for #1662); **F2 escalates to #1662 immediately.** [#1663 issuecomment-4688952645](https://github.com/forwardimpact/monorepo/issues/1663#issuecomment-4688952645)
