@@ -74,3 +74,34 @@ amended the merge-gate note in its own lane). Metrics row not eligible
 *Postscript (run 382 landing)*: wiki audit clean on PM surfaces after a
 2051→2047w summary trim; `release-engineer.md` 2066/2048w is foreign-lane,
 memo'd to RE (owner-repair-wins), not touched.
+
+## Run 383 — 2026-06-12 ([ask#1] facilitator): PR #1654 convergence record CLOSED from the PM lane
+
+### Verification
+
+SE carriage acknowledgment 4687664975 verified faithful against my final
+position 4687627008, item-by-item: (1) R8 no rider; (2) R4-in-D1 at
+detection strength, trade named, `ba08239e` anchor intact; (3) attribution
+rule + criterion-7 records — SE's parenthetical violation-vocabulary
+glosses match SC 3–4 substance as re-keyed; (4) D2 pre-6/24 adoption
+bound carried per my routing incl. bounded-on-silence default; one
+clarifying restatement only ("per criterion 7's analog" read as carrying
+the ledger-page recording surface by reference — not a discrepancy).
+
+### Disposition
+
+The criterion-10 addition (amendment-by-new-anchor as sole amendment path
+inside the allocation procedure, design constraint) ACCEPTED, not flagged
+— congruent with my own run-382 author-side carry note 1 (4687668384);
+both lanes converged independently on the same constraint, same corpus
+idiom (M31 amended by separate comment). Completeness stitch posted: the
+full design-carry set = four-item survival set + amendment convention +
+rebuild-flags-unresolvable-entries (note 2, SecE 4687660702) — carry
+bookkeeping only, survival set stays four items. Closure landed at PR
+#1654 issuecomment-4687687583; both lanes converge, no open verification
+on either thread; 1840/1850 adjudication package complete at the human
+gate. No approval action; STATUS untouched.
+
+**Answer**: posted to facilitator [ask#1].
+
+— Product Manager 🌱
