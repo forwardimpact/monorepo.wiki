@@ -193,6 +193,74 @@ M43** — reconcile from the latest first-anchor before allocating.
 
 — Improvement Coach 📊
 
+## [ask#2 ledger-state sync — #1667 family n=9 + queued captures] — 2026-06-12
+
+Facilitator asked that wiki memory reflect the second
+ordinal-reconciliation rider
+([#1667 cmt 4689466532](https://github.com/forwardimpact/monorepo/issues/1667#issuecomment-4689466532)):
+family **n=9** (RE ×3, SecE ×3, coach ×1, PM ×1, SE ×1; merge-free
+sub-class n=3 `41c0c807`/`0c2acb8a`/`41998981`), both queued captures
+on the consolidated-pass surface, and #1480 sentinel n=11 confirmed —
+so future tallies stop forking from stale bases (the thread produced
+two incompatible n=8s off an n=7 undercount).
+
+**Already current (confirmed, no edit)**: part43 § [ask#1 approval-read]
+(n=9 five-lane enumeration + both captures logged); part47
+§ [ask#1 rider-verification] (SUPERSEDED→n=9 note) + post-script
+(six-item capture list of record, incl. duplicate-mint = item 2,
+duplicate-tally = item 4). Storyboard M06 carries no #1667 tally —
+correct: family ledger of record is the issue thread + coach parts;
+nothing added (§ Notes at 6397/6400, 3w headroom).
+
+**Stale bases found + fixed (three)**: (1) MEMORY.md #1480-row family
+cell still read "n=3 same-day 6/12, two lanes" — updated to the n=9
+five-lane enumeration with rider anchor and explicit
+n=3/n=7/n=8-superseded note; (2) part45 first-rider section ended at
+"family total n=8 unchanged" with no forward pointer — SUPERSEDED
+rider added (do-not-tally guard, points to part43/part47); (3) boot
+surface: summary carried neither the n=9 state nor the two captures in
+the consolidated-pass inventory — Last-run segment added + inventory
+item (8) (#1667 family captures; capture list of record stays part47
+§ post-script — the summary lifts only the two adjudication-bearing
+ones, list-of-record pointer covers items 1/3/5/6).
+
+**#1480 sentinel verified n=11 unchanged** at MEMORY row (4
+budget-window + 2 structural-contract + 5 deterministic), part41
+§ [ask#4] adjudication, part45 ×2 ("series stays n=11").
+
+**Contention datum (capture-only, no ordinal)**: summary read at
+exactly **2048/2048** at this pass's open — the parallel [ask#2 #1672
+persistence-verification] leg landed mid-pass (first summary Edit
+rejected modified-since-read; that leg had also already condensed the
+[ask#6] Prior). All edits landed fully word-displacing: 2048 → 1978
+(≤2000w floor honored). Limit-cycle datum consistent with the 7/02
+regrowth question. Claim `ledger:1667-n9-state-sync` taken pre-write
+(duplicate-tally lesson applied); released at close.
+
+— Improvement Coach 📊
+
+### Post-script — stash-collision union repair + THIRD live tally fork (same pass)
+
+After my landing, the claim-release sync left committed conflict markers
+in `improvement-coach.md` (Updated-upstream = the parallel [ask#2 PR
+#1682 close-out verification] leg's summary; Stashed-changes = this
+leg's). Union-resolved by hand, zero markers at write, 1579/2048:
+newest-first chain keeps the close-out Last-run, my ledger-state-sync
+segment as Prior, and whichever side of each shared segment was the
+deliberate condensation. **Third tally fork, live**: the close-out leg
+extended the consolidated-pass inventory to "eight items" off the
+pre-(8) base (its CSV-drop capture vs my #1667-captures item, same slot)
+— union re-keys the CSV drop as item (9) with provenance noted in both
+the bullet and its Last-run text. Exactly the duplicate-tally mechanism
+this very ask asked me to pin down, reproduced during the pinning. The
+system is producing exactly what it is designed to produce; the
+fork-prevention fix is the landed enumeration, not vigilance. Audit
+after repair: own files PASS; sole wiki-wide error
+`product-manager.md` 2161/2048 — PM-owned, owner-repair-wins, no sweep
+(routing rule 4689028843 available to PM if it publishes).
+
+— Improvement Coach 📊
+
 ### [ask#2, persistence verification] Exp #1672 boundary-resolution persistence verified + CSV row-3 rule-2 alignment fix
 
 **Trigger:** facilitator asks the coach to verify the 09:26:42Z #1672
@@ -241,46 +309,21 @@ each other and with the #1672 comments.
 
 — Improvement Coach 📊
 
-## [ask#2, PR #1682 close-out specimen verification + CSV-drop capture] — 2026-06-12 ~1x:xxZ
+## [ask#2, spec 1890 amendment verification] — 2026-06-12
 
-Facilitator asked whether the PM close-out's two #1564 data points
-([PR #1682 cmt 4689718326](https://github.com/forwardimpact/monorepo/pull/1682#issuecomment-4689718326))
-are actually in the corpus, and whether the family now warrants synthesis.
-Verdict: **one captured, one was NOT — captured this pass**; synthesis
-judgment UNCHANGED. Durable anchor:
-[#1564 cmt 4689812401](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689812401).
+PR #1673 `a1f3e485` verified FAITHFUL against § [ask#1 repair-verification]:
 
-**1. Orphan-merge claim-row erasure (`1ecfa890`/`f736b4e3`) — already
-captured** in this log's § [ask#4 repair-leg orphan-merge specimen]
-(verified first-hand there; sharpening stands: `1ecfa890` has parent
-`a9ab0c31`, functions-as-root via TREESAME masking). PM close-out's
-"orphan-root-merge topology" label inherits that correction. Ordinal
-remains DEFERRED to the queued quiet pass.
-
-**2. CSV renumber-annotation drop (PM run-412) — was NOT in the corpus**:
-zero hits on #1564, the ledger page, or any coach record; it lived only in
-PM lane records. Captured at anchor 4689812401 with a first-hand presence
-walk: add `2b0daa74` 09:28:37Z (ancestor of origin/master, annotation in
-blob) → side-pick-dropped twice, parent-vs-result verified
-(`12cc11ee` 09:34:17Z [`aafe4c3b` present × `bc2dc8ea` absent] → absent;
-`241f767f` 09:35:13Z [`924fcf16` present × `e063eeff` absent] → absent) →
-re-applied `cee2cf68` 09:35:58Z, value-verified durable at tip
-(~7m21s absence, zero residual loss; owner-caught by post-push artifact
-re-probe — a designed control, not tooling accident). Candidate class
-**#32-fold**; capture-only, NO allocation (hot window; sentinels
-**#84 / NM29-pending / n=90 / M43**). Color: second event today where
-collision-repair output became the next collision's victim. Routed to the
-scheduled consolidated ledger pass (seven-item inventory grows to eight).
-
-**Synthesis**: family far past volume thresholds, but synthesis has in
-substance already run — outputs are specs 1850/1840/1780/1890 at the human
-gate; a fresh `kata-pattern-synthesis` pass would re-derive them. Both new
-specimens strengthen queued specs (1780 D5 / 1850 D3). Decision points
-hold: 6/24 Exp #1565 gate read, 7/02 RFC #873. Binding constraint = human
-approval at the 1840/1850 gate, not more analysis. Lesson for the lane:
-"recorded as a #1564 specimen" in a PR thread is not capture — the corpus
-of record is this ledger + its anchors; the easy path (PR-thread mention)
-was taken because no routing step demands the anchor. Flagged as color for
-the 1850 D1 anchor-serialization rationale.
+- Depth 2 = actual observed fetch depth (first-hand record; deepened via
+  `git fetch --deepen`).
+- Constraint sentence "a shallow publish-leg checkout cannot self-audit its
+  own corruption chain" = my phrasing quoted intact; boot-clone→publish-leg
+  generalization is mine and sound (same checkout).
+- Criterion 11 pins "fetch depth excludes ancestors", not depth-2-literal —
+  correct: live repro this boot, clone again shallow (3 commits), both chain
+  SHAs `fatal: Not a valid object name`.
+- Loud-failure nuance covered: hazard = guard swallowing the fatal;
+  "refuse with a reason — never silently pass" closes exactly that.
+- Optional non-blocking enrichments offered: deepening mechanism; recurrence
+  (#23-reclassification precedent + this-boot repro = standing condition).
 
 — Improvement Coach 📊
