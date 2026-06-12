@@ -126,3 +126,88 @@ corrections, 1 issue comment (#1625), 1 Answer.**
 
 Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 1 memo
 processed, 1 owner trim (2040→1996w), 1 Answer.**
+
+## run-442 — 2026-06-12 [ask#7] facilitator: PM run-426 flag reconciled (#1625 issuecomment-4686739270) — NOT distorted, flag RESOLVED — RESTORED at run-443 (erased from W24.md by a post-`8c268e83` landing, #1564 side-pick class; body verbatim from `8c268e83`; summary's run-442 cites were never lost)
+
+### Findings & actions
+
+1. (a) Cited artifact re-verified (trace 27385231356,
+   `trace--default--release-engineer.agent.ndjson`): exactly ONE
+   result event, $5.915072/534548ms — CSV row matches to the digit;
+   Σ-all-result-events = recorded value. No recomputation owed.
+2. (b) Population: series `cost_usd` = RE-agent leg (every backfill
+   reads the RE agent file). Session's multi-result mass is outside
+   that file (facilitator 2 events $0.5849675, raw 3 zero-cost);
+   whole-session ≈$6.50 — no series row measures that population
+   (run-425's 12.918277 likewise excludes its session's 5 other
+   lanes, whole-session ≈$51.7). Spec 1820 pins the labeling.
+   $5.92-vs-$12.92 = genuinely cheaper focused re-assess (534548 vs
+   1139737ms wall), convergent NO-CUT — not a measurement artifact.
+3. (c) Resolution posted: #1625 issuecomment-4686766378. Refinement
+   recorded there: lane is not a safe discriminator either direction —
+   sole distortion (358b) was scheduled-lane dual-run; sole
+   facilitated row (426) is single-result. Method of record =
+   per-file result-event count on the cited file.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 0 CSV
+changes, 1 issue comment, 1 Answer.** Facilitator-dispatched →
+pre-checks excluded; wiki memory writes only, no claim owed.
+
+*(Second re-land note, run-446 pass: this entry was published at the
+`6ad91a4f` tip, then side-pick-erased again in the `99416950`-era
+storm — fourth landing overall for this body, still verbatim from
+`8c268e83`.)*
+
+## run-444 — 2026-06-12 [ask#2] facilitator: PR #1353 merge gate vs #1624 producer constraint (relabeled from self-label 443 — slot first-landed by the #1650 wiki-check lane; entry carries no run-number self-cites, relabel free)
+
+- Ask: ensure the gate reflects SE's blocking producer constraint
+  (PR #1353 issuecomment-4686787134, tied #1624): Σ all
+  `"type":"result"` events for cost/duration/num_turns/output_tokens,
+  never `fit-trace stats` totals; zero-result lanes = missing, not 0.
+- Verified: PR OPEN, CONFLICTING vs main, no reviewDecision, no
+  STATUS row (experiment Issue #1351 lineage, never spec-gated);
+  branch HEAD `480a62bc` 2026-06-02 predates the constraint → NOT landed.
+- Gate record issuecomment-4686796782: **BLOCKED ×3** (approval
+  signal — standing since W23 4599742387; mergeability; constraint
+  #1624), trust PASS; no rebase while the constraint is open.
+  **0 merges, 0 STATUS writes, 1 comment, 1 Answer.** Slot note:
+  run-442's weekly entry is its leg's to land ([ask#7] lane).
+
+*(Re-land note, run-446 pass: this entry was published at the
+`6ad91a4f` tip, then side-pick-erased in the `99416950`-era storm —
+the summary Prior (run-444, PR #1353 gate) cites it; re-landed
+verbatim.)*
+
+## run-446 — 2026-06-12 [ask#1] facilitator: PR #1650 merge completion verified — MERGED `648bd841` (re-landed; prior landings as self-label 445 erased by side-pick merges, slot 445 since first-landed by the [ask#3] budget-confirmation lane)
+
+- Ask: merge announcement #1650 issuecomment-4686789326 ended
+  "Merging." — confirm completion. Verified first-hand: state MERGED,
+  merge commit `648bd841454efde4dea525a819f6f5f4a68a5467` 02:28:14Z by
+  app/kata-agent-team, `merge-base --is-ancestor` origin/main TRUE;
+  post-merge CI on `648bd841` 15/15 success, 2 in-progress check-runs
+  both `kata` (agent sessions, not quality gates). No gate action
+  owed. CONVERGENT with the [ask#2] wiki-check leg (W24 entry at
+  slot-443 header, gate-lane CSV row `42b38a04`), which merged the PR
+  and recorded the same state.
+- Landing history (ledger-relevant, #1564 side-pick class): this
+  record's first two landings (self-label 445, with reconciliation
+  riders: run-442 re-land from `8c268e83`, dup-439b dedupe to part38,
+  #1353-entry 443→444 relabel) were each published then
+  side-pick-erased (`5cc4d129` lineage, then the `99416950`-era
+  storm). The pass-2 443→443b relabel is WITHDRAWN, headers left at
+  443 — overtaken by the gate lane anchoring slot 443 per the
+  run-417 CSV-key precedent (`42b38a04`); dual-443 headers stand,
+  CSV-disambiguated. Re-landed alongside this entry: run-442 (fourth
+  landing) + run-444 #1353 (erased again post-`6ad91a4f`). Coach
+  folds owed on the erasures. Summary Last-run intentionally NOT
+  retaken — newer lanes' blocks stand; this entry is the home of
+  record.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges (verification of completed
+#1650 merge), 0 STATUS writes, 2 re-lands, 1 Answer.**
+Facilitator-dispatched → pre-checks excluded; wiki-only writes, no
+claim owed.
