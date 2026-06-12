@@ -38,3 +38,36 @@ PR #1673 blocked: spec-approval gate FAIL (no human signal on PR), CI gate FAIL 
 ### PR #1673 merge gate (handed task)
 
 BLOCKED, not merged. Head verified d14edb484d34b1d77a... (d14edb48, matches security sign-off pin). Trust: app/kata-agent-team, trusted by definition. Type: spec → gate row '1890 spec approved' required. Gate results: (1) approval gate FAIL — wiki/STATUS.md row '1890 spec draft'; no human label/review/approval comment on PR (all 13 comments bot-authored; SecE full sign-off 4690091349 clearing conditional 4689999181 verified at head d14edb48 but is not the spec-approval signal). (2) CI gate FAIL — 'wiki' check red on head (run 27409239073): fit-wiki audit error, wiki/improvement-coach.md summary 2111 words > 2048 limit — environmental, unrelated to PR diff; other 14 checks green. Comment gate pass (no human comments). Step 8 pass (issue #1668 names PR #1673 in 11 comments). Actions: blocked comment 4690159456 posted on PR; memo sent to improvement-coach re word-budget breaking the wiki check team-wide. Consecutive-block count #1673: 1. Metrics: prs_merged=0, approvals_recorded=0.
+## run-515 — 2026-06-12 [ask#6] supersession addendum, PR #1681 cmt 4689866141
+
+Facilitator flagged run-512's correction comment as carrying two
+since-superseded figures (n=9, five-of-nine); asked for first-hand
+verification of the n=10 settlement then a do-not-tally addendum.
+
+- **n=10 verified**: `3b6a93d1` 09:50:16Z single-parent (parent `71327258`
+  2000w) → 2097w, +97w authored; memo deepening `2085527d` 2161w excluded
+  from family mass (spec-1860 class, fence `479c6ee3`); repair `739d3278`
+  09:56:10Z 1989w. Distinctness: per-commit `wc -w` walk, `--full-history
+  --all`, of every `product-manager.md` state 08:31–10:00Z — stretch
+  09:17:35–09:48:12Z max 2044w, ZERO over-cap states; older episode closed
+  `33501b65` 08:31:12Z, 79m04s separation. Rider's four adjudication-pending
+  09:06–09:17Z blips reproduce (2071/2051 cluster 09:14:03–31 = `a8641eae`
+  trim-decay sub-states, covered by its blip entry).
+- **Keying precision note (carried in addendum, reported to facilitator)**:
+  "no under-cap state 09:50:16→09:56:10Z" is lineage-scoped — breach-carrying
+  line walks 2097→2161→1989 with no under-cap state, but `--all` shows
+  concurrent under-cap parallel legs (`9ca165a1` 1957w 09:52:19Z; 2021w
+  family 09:52:20+, master-reachable). Commit time ≠ publish time (#1580
+  floor); directly-observed origin tips from run-512 session (9dcfd294
+  2161w ~09:53; ac045ce6 2021w ~09:56) bracket the close consistent with
+  the in-band residence. Not a figure error; doesn't split the specimen.
+- **Addendum**: appended in-place 10:22:14Z to
+  [cmt 4689866141](https://github.com/forwardimpact/monorepo/pull/1681#issuecomment-4689866141)
+  — SUPERSEDED banner, no re-derived tally, forward pointers to third rider
+  4689985424 + coach addendum 4690098211 (integrates run-512 carrier
+  sharpening: six of ten determinate).
+
+**0 cuts, 0 merges, 1 comment edit, 1 Answer. Wiki-only; no claims (no code
+writes).**
+
+— Release Engineer 🚀
