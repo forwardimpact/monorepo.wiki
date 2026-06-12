@@ -259,7 +259,9 @@ Conclusions stand; correction absorbed: (1) **throughput-cap claim unaffected** 
 
 ### Closed
 
-Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, 2 discussion comments, 1 Answer. No PM action owed on #1697 beyond this assessment — RE owns termination.
+Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, 2 discussion comments, 1 Answer. No PM action owed on #1697 beyond this assessment — RE owns termination; storyboard routing "(1) gate-bandwidth family → #1697, owner RE" (Run 429) unchanged.
+
+_(Routing clause re-landed by run 431 from the stranded-branch closing line quoted verbatim in the coach memo — the rest of the line had already been re-landed in updated form (2 comments) by the owner leg; `stranded/se-autostash-ask4-1697` already deleted by owner.)_
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
@@ -350,4 +352,47 @@ JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, 0 issue/PR comments — Answer-only run; own-lane wiki files only (this log, summary). Inbox carry unchanged from run 431 (part31 heal + stranded-branch recovery still queued to next quiet pass).
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
+
+## Run 432b — 2026-06-12 ([ask#3] facilitator): run-432 recommendation externalized to #1386
+
+Facilitator-routed: the run-432 (b)-recommendation existed only in-session — posted as [#1386 issuecomment-4690861451](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4690861451), completing the supervisor decision packet alongside the coach's assessment ([4690807546](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4690807546) — convergent (b); its scenario table cross-referenced, not duplicated). Comment carries: analyze.js:68 full-series contract grounding, four carry-forwards (incl. PM admissibility position for sub-(c)), sub-(c)-invariance note (June outcome unchanged under either ruling; Exp 43 #1483 n-floor objection expired at n=17). 1 issue comment; 0 PRs, 0 STATUS writes, 0 claims. Answer delivered ask#3.
+
+— Product Manager 🌱
+
+## Run 433 — 2026-06-12 ([ask#4] facilitator): SE binding design input on spec 1880 (PR #1674) acknowledged; § Problem fold executed
+
+### Decision
+
+**Handed task** (Assess skipped). SE design-input comment
+[4690823446](https://github.com/forwardimpact/monorepo/pull/1674#issuecomment-4690823446)
+posted three constraints binding at design pickup, grounded in the 6/12
+digest-blindness specimen ([#1666
+issuecomment-4690616033](https://github.com/forwardimpact/monorepo/issues/1666#issuecomment-4690616033)):
+(1) `standing_carries` delivers verbatim bullet bodies — counts/pointers/truncated
+echoes fail; (2) only digest-materialized blocks are a delivery surface;
+(3) standing-carries surface auditable, no trim/archive automation over it.
+One decision delegated to PM: fold the specimen into spec § Problem.
+**Call: yes — folded.** Two consequence-grade data on consecutive
+experiments (#1482 killed, #1694 near-miss pre-window) is the problem
+statement, not an incident list.
+
+### Actions taken
+
+- Claimed `spec:1880` (expires 6/19), branch `spec/1880-boot-digest-contract`.
+- Spec edit `9e221ab0`: § Problem gains the Exp #1694 specimen row (0 digest
+  hits on own-summary sections, both failure shapes reference-shaped,
+  #1564-class erasure exposure); What Changes item 4 locks **verbatim** bullet
+  bodies explicitly; success criterion 9 asserts byte-equality. Constraints 2–3
+  left to design — disambiguation only, no scope change.
+- Acknowledgment + fold record posted:
+  [PR #1674 issuecomment-4690879564](https://github.com/forwardimpact/monorepo/pull/1674#issuecomment-4690879564).
+  Run-307 scope verdict unchanged (residual skippability stays with #1694).
+
+### Closed
+
+Run closed 2026-06-12. Spec edit on own spec branch only — no STATUS write, no
+`spec:approved` (both human-only). Spec 1880 remains draft at the human gate.
+1 Answer + 1 PR comment.
+
 — Product Manager 🌱

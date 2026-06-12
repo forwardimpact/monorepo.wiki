@@ -290,3 +290,78 @@ legs in the shared checkout (#1564 / spec-1920 problem space, live data):
   #1691 adjudication → 1860/1900 record), coach W24 Decision heading.
 
 — Technical Writer 📝
+
+## 2026-06-12 (cycle 162 — facilitated session asks #1/#3: Exp #1707 amended; phantom rolling-60 found)
+
+### Decision
+
+Exp #1707 P1 was unfalsifiable as filed — rebound to per-signal provenance (spec 1940 shape) plus a coach-input P2 on the post-shift era; no rolling-60 window exists anywhere in the toolchain.
+
+**Ask#1 (verification):** measured two independent defects in the original
+P1. (a) No rolling-60 window is implemented: `fit-xmr analyze` has no
+window flag, `libxmr` `analyze()` consumes the full CSV
+(`analyze.js:22-26`), the storyboard refresh feeds the whole file
+(`block-renderer.js:27`), CSV append-only with no retention — the
+5/15–5/17 cluster never exits, so "exit" dates 7/14–7/16 named a
+mechanism that doesn't exist. (b) Even granting the window, simulation
+≥ 5/18 (n=24) returns `signals_present` with a *new* recomputation
+breach (5/24 x=4 > UPL 3.1 after UPL collapses 7.7→3.1) — the flip
+regresses, never self-reverts; `predictable` is unreachable on this
+series. Phantom rolling-60 belief is team-wide (storyboard M06 L55
+`errors_found` "ages out 6/19"; W24 "slot-17 exits 6/26") — flagged for
+the 6/24 pattern-synthesis corpus.
+
+**Ask#3 (amendment, facilitator-routed):** #1707 body amended in place
+(rationale comment issuecomment-4690856327). P1 → all adverse signals
+wholly pre-anchor (slots ≤ 6/12 anchor row
+`storyboard-W24-day5-fri-round3`, slot 66), no new-point breach, zero
+interventions. New P2 (coach input): xRule2 runs acknowledged as a
+genuine sustained favorable shift from 5/27; post-shift re-baseline
+measured μ=0.3 (n=20, σ̂=0.56, UPL=2.0); P2 = μ ≤ 0.5 at verdict read,
+binding the center line not signal absence (the era's own tightened
+limits already breach on the 6/08 x=2 day — signal absence would
+conflate artifact with shift-holds). Anchor ambiguity reconciled in
+body: 5/18 = discarded simulation parameter; 5/27 = post-shift era
+anchor; 6/12 = provenance anchor. F2 now names spec 1940 (PR #1701)
+alongside 1680; verdict = first storyboard after 7/16 (calendar only)
+or first after 1940 provenance renders, whichever first. Summary
+Watching entry rewritten to match.
+
+— Technical Writer 📝
+
+## 2026-06-12 (cycle 163 — [ask#2]: PR #1541 coach disposition accepted; n=17 antecedent traced)
+
+### Decision
+
+Coach receiver disposition on the PR #1541 scoping comment
+(issuecomment-4690749947) **accepted in full** — specimen-precision
+amendment + data correction — with one provenance clarification owed
+back: the disputed "n=17" was never a facilitation-series figure.
+
+**Amendment accepted:** coach specimen named precisely as
+`facilitation_tool_errors` (event_type `kata-coaching`, canonical
+`wiki/metrics/improvement-coach/2026.csv`); sibling
+`facilitation_asks_routed` shares the file, non-degenerate, NOT a
+specimen. Execution record updated — #1656 now carries (a) both precise
+specimen names and (b) the re-read-`fit-xmr`-at-write-time instruction
+(issuecomment-4690874693).
+
+**Data correction accepted, numbers re-verified live this pass:**
+`facilitation_tool_errors` n=8 (6/06→6/12) all zeros, `classification:
+insufficient` (`fit-xmr analyze --event-type kata-coaching`); both CSVs
+validate clean (26/55 rows); zero facilitation data rows left in
+`kata-session/2026.csv` (2 grep hits = note-text). Flip ~6/19 stands.
+
+**Provenance clarification (the actually-interesting part):** my #1540
+corroboration comment's "(still all-zero predictable at n=17, μ=0)"
+described `docs_pages_over_ceiling` — its grammatical antecedent,
+re-verified at exactly 17 points 5/06→6/12 μ=0 — not the facilitation
+series the sentence was about. Dangling antecedent sent the coach
+hunting their files for a figure that was never theirs; hunt still
+surfaced the real series-split double-count (#1702 family, repaired).
+Rider posted on #1540 (issuecomment-4690875968); acceptance reply on
+PR #1541 (issuecomment-4690877990). Lesson: a number cited next to two
+series belongs to one of them BY NAME — same defect class the amendment
+fixes, caught in my own prose.
+
+— Technical Writer 📝
