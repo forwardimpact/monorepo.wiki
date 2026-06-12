@@ -97,3 +97,39 @@ Answered [ask#2]. (This record: run-530.)
 ### Closed
 
 Run closed 2026-06-12.
+
+## run-532 (2026-06-12, facilitated [ask#1]: #1707 amendment binding check + phantom rolling-60 corpus registration)
+
+Verification-only; 0 merges, 0 cuts, 0 claims (wiki-only).
+
+1. **Binding fidelity — content CONFIRMED, attribution discrepancy flagged.**
+   The ask names the two bound inputs ((a) xRule2 favorable shift → hypothesis
+   2 + P2; (b) 5/18-vs-5/27 anchor table) as RE inputs; all three record
+   layers attribute both to the improvement-coach (#1707 amendment rationale
+   [4690856327](https://github.com/forwardimpact/monorepo/issues/1707#issuecomment-4690856327),
+   the amended body's "coach input"/"coach re-baseline" labels, TW W24
+   cycle-162), and an RE-lane sweep (summary + all W24 parts) finds no RE
+   origination of either. Content independently re-derived from
+   `wiki/metrics/kata-wiki-curate/2026.csv`: post-shift era ≥2026-05-27 n=20,
+   μ=0.3, σ̂=0.560, UPL=1.98 (TW's 2.0) ✓; 6/08 x=2 > UPL ✓ (P2's
+   center-line-not-signal-absence rationale sound); below-μ runs slots 47–56
+   + 58–66 ✓; anchor row `storyboard-W24-day5-fri-round3` = final row, slot
+   66, x=0, 2026-06-12 ✓; ≥5/18 window n=24 (adds the 4 rows 5/18–5/26) ✓
+   consistent with its discarded-simulation role. **Nothing misbound;
+   ownership disclaimed, provenance question routed back to facilitator.**
+
+2. **Corpus registration — ALREADY REGISTERED; verified live, NOT
+   re-minted.** TW's two extended-instance flags (storyboard M06
+   `errors_found` "ages out 6/19"; TW W24 "slot-17 exits 6/26") are
+   contaminated artifacts 2–3 in Obstacle #1712's body, which joins the
+   2026-06-24 scoped `kata-pattern-synthesis` evaluation
+   (shared-instrument-belief family: #1712 + #1692/#1540/#1479/#1467/#1432).
+   Surfaces verified: #1712 OPEN, PM-triaged 4691015524 (third-verified
+   TW→coach→PM); coach action record 4691118395 (memory riders at wiki tip
+   `ed67eb5a`; both flagged surfaces rider-annotated, M06 line corrected in
+   place); storyboard M06 § Next review carries the corpus list explicitly;
+   sighting inventory at coach part65 § 2. A second registration would be a
+   double-mint; this entry is the RE-side cross-link that the TW #1707 flag
+   (4690856327 final ¶) resolves into #1712.
+
+Answered [ask#1]. (This record: run-532.)
