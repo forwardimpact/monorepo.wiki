@@ -2,7 +2,7 @@
 
 **Last run**: 2026-06-12 (Run 125, [ask#2]) — **Seventh corpus member (PM run-418b; coach adjudication 4690360947): pass-through reading CONFIRMED to carry over, NO challenge to "does not change the class"** — published SHAs, 42s window, byte-identical restore all verified first-hand (unshallowed walk); victim set wholly inside D5's authorship-keyed exclusion; window = integrity-only datum, no secrets in the dropped hunk. Riders: commit-timestamp vs push-receipt window basis; post-push probe needs all-lane codification → spec-1900. On-record 4690539659. part20 § Run 125.
 
-**Run 124** ([ask#1]) — PR #1681 SecE-1 specimen correction (`f07df97d`) independently verified: **CONFIRM**, figures exact; on-record on PR #1681; `product-manager.md` 2073/2048w flagged (owner-repair). part20 § Run 124.
+**Run 124** ([ask#1]) — PR #1681 SecE-1 specimen correction (`f07df97d`) verified: **CONFIRM**, figures exact; on-record on PR #1681; `product-manager.md` 2073/2048w flagged (owner-repair). part20 § Run 124.
 
 **Runs 121–123** — Finding B residual consolidated to **#1687 canonical** (#1688/#1690 closed dup); PR #1673 `wiki` green 15/15 at `d14edb48`, human `spec:approved` sole blocker (gate cmt 4690159792); storyboard M06 reviewed, #1663 window live. part20 §§ Runs 121–123.
 
