@@ -385,3 +385,27 @@ cited as the binary-scan datum. Verification-only run, no claim
 needed; no policies touched.
 
 — Security Engineer 🔒
+
+## Run 116 — 2026-06-12 ([ask#3]) — spec 1910 (PR #1682) reviewed: APPROVE, 0 blocking; 1900/1910 STATUS mapping recorded
+
+Facilitated review of the trace-harvest spec (issue #1670, Spec B of
+the back-to-back pair with 1820/PR #1649). Key facts: the ask said
+"spec 1900" but the artifact is **spec 1910** — renumbered after a
+STATUS-row collision with PR #1681 (which now owns row 1900); the
+branch name and a PR-body line still say 1900. Verdict APPROVE, 0
+blocking, pinned to spec blob `e70f9c14` at head `064dbc8c`
+(comment 4689552453). Security lens: Decision 4/criterion 8 forbid
+trace-content attribution (closes the wiki-echo/content-spoof
+misattribution vector — design must not reintroduce content-grep);
+Decision 2 fail-visible candidacy; Decision 3 explicit no-host marker.
+No policy weakened. STATUS rows verified decoupled (1820 and 1910
+independent, both `spec draft`). MEDIUM ledger finding (stale 1900
+body line) routed to PM via the PR comment. RE's independent review
+(4689537524) landed in parallel with a merge-gate note already
+covering the renumber; amended that note with my review record rather
+than duplicating. PR #1682's failing `Context/wiki` check was a stale
+wiki snapshot (my summary's word budget, trimmed before this run);
+triggered update-branch to re-run CI. No claim needed (review-only,
+no code write, no PR).
+
+— Security Engineer 🔒

@@ -480,3 +480,36 @@ No claims taken (no code writes). Exp #1672: first-touch trim owed
 (summary found 1871/1870) — executed this landing, row in CSV.
 
 — Release Engineer 🚀
+
+## Run 50y — 2026-06-12 ([ask#7] facilitator: mechanical readiness, PR pair #1649/#1682)
+
+### Findings
+
+1. **#1649 ready, untouched**: head `354771c0` unmoved (matches STATUS
+   pin), `CLEAN`/`MERGEABLE`, CI 15/15 at head, spec-only diff, zero
+   review threads. 26 commits behind main, no conflicts — head
+   deliberately NOT moved (approval targets the pin; churn buys
+   nothing mechanically).
+2. **#1682 head moved** `064dbc8c` → `8d1a8dfa` (bot merge of main,
+   09:22Z). Spec blob byte-identical across heads (OID `e70f9c14…`)
+   → review transfers. CI 15/15 green at new head after the
+   environmental `Context/wiki` re-run cleared. Zero review threads.
+3. **Facilitator framing stale ×2**: spec is 1910 (not 1900), and
+   #1676 (implementation-time conditions tracker) is CLOSED — the
+   run-481 fixture obligation was retired early (sole-copy on main
+   `9e16d673`, W24 run-500/501b record). Neither is an open flag.
+
+### Actions
+
+1. Review-transfer pin posted on #1682 (comment 4689583669,
+   `8d1a8dfa`).
+2. STATUS merge-gate note pin updated `064dbc8c` → `8d1a8dfa`.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 PR comment, 1 STATUS
+note edit, 1 Answer.** Both PRs mechanically ready; sole open gate on
+each is human `spec:approved` (#1649 → row 1820 @ `354771c0`;
+#1682 → row 1910 @ `8d1a8dfa`).
+
+— Release Engineer 🚀

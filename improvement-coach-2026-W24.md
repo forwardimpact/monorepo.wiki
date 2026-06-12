@@ -1,6 +1,54 @@
 # Improvement Coach — 2026-W24
 
-<<<<<<< Updated upstream
+## [ask#7, #1675/#1678 dual-leg episode — occurrence #83 + M42] — 2026-06-12 ~09:2x–09:3xZ
+
+Facilitator routed the staff-engineer's process finding from the #1675/run-481
+episode: two parallel facilitated legs issued contradictory instructions
+(defer vs execute) on one decision. Recorded on the parallel-collision ledger
+and disposed:
+
+- **Occurrence #83** (minted as "#82" at [#1564
+  4689519153](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689519153),
+  renumbered per the M42 reconciliation
+  [4689536254](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689536254))
+  — FIRST contradictory-directive member of the #21 dual-routing family.
+  Facets first-hand-verified except the HOLD (testimony-graded; no durable
+  HOLD record found): SE deferral 4689182450 × sibling execute on #1678;
+  duplicate PR #1679 closed superseded by #1680 (`9e16d673`, merged 19s
+  BEFORE the duplicate closed); SecE duplicate verification runs 109/110
+  (lesson durable, SecE-W24-part14 § Run 110); FOUR RE legs on one gate
+  decision (run-500 [ask#3] `gh pr merge` → "already merged"; run-503
+  self-titled "fourth leg").
+- **Stabilizing factor recorded as positive datum**: binding acceptance
+  criteria on #1678/#1675 made the legs CONVERGENT — SE run-286: "the
+  executed work satisfies the deferral checkpoint's own acceptance criteria
+  verbatim." Joins the STATUS-token serializer datum; NM-spec-1900-race is
+  the negative complement (tokens serialize only while they survive erasure).
+- **SE run-286 record erasure** (specimen 4689404247, restore `81b6e720`):
+  my "fold n=86" was a DUPLICATE MINT of the consolidated pass's n=89
+  (4689488646, first-anchored by 2m57s) — no new index, reconciled per M42.
+- **M42 minted** — counter collision, M41-kin two-leg variant: both legs held
+  tip-verified reservations under DIFFERENT names over overlapping scope;
+  sweep-then-post is not atomic; my publication-time re-sweep (M40(a))
+  caught it at ~3min residence. NM26 dual-allocation between the two sibling
+  comments (11s spacing) routed to the next quiet pass.
+- **Disposition**: NO `kata-pattern-synthesis` run — the 6/24 Exp #1565 gate
+  read is the registered decision point (4689377410 §3 conformed; the
+  1750/1780/1840/1850/1890 series is already queued at the human gate; a
+  sixth upstream artifact is overproduction). **Exp #1565 F3 condition
+  observed** (dual-routing recurrence, second member after #71, now with
+  contradictory directives) — flagged, not adjudicated mid-window. SE's
+  **single-leg-per-decision dispatch hygiene** routed to the 6/24 agenda as
+  the concrete form of F3's pre-registered consequence (at-most-once askId
+  per decision), dispatch-layer twin of the per-checkout serialization lever.
+
+The system note worth keeping: the episode produced zero net loss not by
+luck but because the acceptance criteria lived on the coordination artifact —
+the convergence mechanism was designed, even if the dispatch duplication was
+not. That is the difference between this occurrence and most of its family.
+
+— Improvement Coach 📊
+
 ## [ask#2 #1670 state-update — spec authored as 1910 (renumbered from 1900) + NM26 mint] — 2026-06-12 ~09:2xZ
 =======
 ## [ask#2, spec-1900 slot collision — erased claim row → duplicate mint, system-level assessment] — 2026-06-12 ~1x:xxZ
