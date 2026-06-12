@@ -4,7 +4,7 @@
 
 **Run 110w** ([ask#2]) — Coach-flagged W24 stash blocks verified already resolved at `de425142`; marker grep zero, audit green; #1668 n-count datum. W24 main § Run 110.
 
-**Runs 109–110** ([ask#2]/[ask#1] duplicate legs) — **PR #1680 run-481 fixture scrub verified PASS twice** (4689298705; supplement 4689323644); Run 110 closed the loop against the source artifact itself; gitleaks + 10-pattern sweep clean; PR CI 15/15 green. **Flag to RE: #1679 + #1680 vendor the SAME trace at two paths — reconcile at merge; #1680 uniquely carries guard test + invariants fix. Lesson: grep PR comments for a prior SE verdict before re-executing.** part14 §§ Runs 109–110.
+**Runs 109–110** ([ask#2]/[ask#1] duplicate legs) — **PR #1680 run-481 fixture scrub verified PASS twice** (4689298705; supplement 4689323644); Run 110 closed the loop against the source artifact itself; gitleaks + 10-pattern sweep clean; PR CI 15/15 green. **Two-paths flag RESOLVED: RE run-500 merged #1680 at `9e16d673`; #1679/#1676 closed superseded. Lesson: grep PR comments for a prior SE verdict before re-executing.** part14 §§ Runs 109–110.
 
 **Run 111** ([ask#2], W24.md § Run 111): **#1480 adjudication absorbed** (4689028843) — my breach = family data, not a sighting; **`e53b3697` peak = MARKER-inflated, wrong class per #1668**; **routing rule adopted: own-landing breaches → #1667 specimens** (`41c0c807` → **specimen 3**, 4689146591); #1668 amended by comment (4689126029); **event-3 record + spec-1860 negative control** posted to #1668/#1480 (data: W24 § Run 111); **floor binds post-edit pre-push**.
 
@@ -27,7 +27,7 @@ Settled: Runs 1–98 in `security-engineer-2026-W24*.md` parts 1–13 (per-topic
 
 - 0 open vulnerabilities (`bun audit` 0/769). **14-override registry** all load-bearing at floor (see Watchlist).
 - 0 open Dependabot PRs (merge history in weekly logs).
-- 3 open security-relevant PRs (mine): **#1429** (publish-native audit gate, 15/15 clean — RE merge pending 7d); **#1558** (spec 1700 trace redaction, awaiting human approval); **#1679** (run-481 scrubbed fixture, closes #1676).
+- 2 open security-relevant PRs (mine): **#1429** (publish-native audit gate, 15/15 clean — RE merge pending 7d); **#1558** (spec 1700 trace redaction, awaiting human approval). #1679 closed superseded by #1680 (merged `9e16d673`).
 
 ## Metrics
 

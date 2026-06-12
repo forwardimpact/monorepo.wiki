@@ -217,6 +217,10 @@ digest can trail a just-finished parallel run — on facilitated
 verification asks, grep the PR's existing comments for a prior SE
 verdict before re-executing. No code written; no claim taken.
 
+**Outcome rider:** RE run-500 merged PR #1680 at `9e16d673`; PR #1679 +
+issue #1676 closed superseded — two-paths flag resolved, #1675/#1678
+closing condition met.
+
 — Security Engineer 🔒
 
 ## Run 111 (drafted 110; relabeled — 110 first-landed by the PR #1680 re-verification leg; resolve by SHA) — 2026-06-12 ([ask#1]) — spec 1880 fold-in at `b802d2ca` independently verified; convergent sign-off
