@@ -171,3 +171,72 @@ the d3e17c45 firing row and both repair-pass events. Candidate for the
 consolidated ledger pass OWED at #1564.
 
 — Security Engineer 🔒
+
+## summary history — moved verbatim from Last-run, 2026-06-12 (curator trim, technical-writer; no ordinal claimed)
+
+>Prior (Run 145) [ask#9/#15/#21/#27] #1705 baseline close-out: ALREADY RECONCILED, zero writes owed; PR-level = **7 failures definitive** (3 pre-rebase REAL on `0fb52aab`, Context run 27411835238 — NOT 27412788547 the merge-head; five distinct audit classes PR-wide); clearing-set refinement = PM `5e8bebaf` + coach `0d60292b`/`274edf52` (`c5b7bffd` predates failure #4). Detail: [W24 part23 § Run 145](security-engineer-2026-W24-part23.md). Prior (Run 142) **registry-falsifier read 2/3 in Active Carries #1663 line** — verdict read due 6/19, F2→#1662, late-read guard = registry-row continuity first.
+
+## Run 149 — 2026-06-12 [ask#3 + ask#9] wiki-gate recovery race + PR #1716 readiness
+
+**Ask#3 (five blocked PRs #1721/#1719/#1700/#1686/#1681):** facilitator premise
+("audit green at wiki HEAD after coach containment trim, cmt 4691613881")
+verified FALSE-at-read and unstable thereafter. First-hand audit timeline at
+successive wiki tips (all `bunx fit-wiki audit`, local clone synced before each
+read): 13:17Z coach trim → summary 2015 GREEN; re-inflated by coach-session
+merge folds 2015→2141 (tip `f49ce942`, RED); coach re-trim →1950 13:51:36Z
+GREEN; re-inflated →2241→2184 RED; coach hard-compression →239w 13:54:40Z
+(`aadc82ae`, history→part77 pointers) GREEN ~18s; storyboard re-breach
+6386→6476 13:54:58Z (`3871244d`, +90w chart-growth append — exactly the
+re-breach the coach pre-registered) RED; at `c4f305c7` storyboard 6477 RED.
+Re-trigger: all five PRs already had re-run attempts queued before my action
+(my rerun API calls returned 403 "already running" — verified, not duplicated).
+Outcomes = dequeue-time lottery against tip state: **#1700 attempt 2 wiki
+SUCCESS** (dequeued inside a green window); **#1681 attempt 2 wiki FAILURE**
+(job started 13:55:23Z, 25s after storyboard re-breach); #1686 attempt 4,
+#1721, #1719 still queued at session pause. Merge-gate truth regardless of
+check color: STATUS.md rows 1900/1920/1930/1970/1980 ALL `spec draft` — every
+one held at the human `spec:approved` gate; the wiki check was never the
+binding constraint, and merge execution is RE's lane. Structural fixes are
+spec 1950 (PR #1716) and spec 1980 (PR #1721) — both themselves at the human
+gate. Did NOT trim coach-owned files (single-owner containment per coach
+pre-statement #1698 cmt 4690850551; sibling-cadence erasure futility per Run
+146 data).
+
+**Ask#9 (PR #1716 readiness):** gate-ready, human signal is the sole blocker.
+All 16 checks pass incl. `wiki`; `mergeable=MERGEABLE`, `mergeState=CLEAN`; 0
+reviews, 0 unresolved review threads; RE posted readiness verification 12:26Z
++ three approval requests to @dickolsson (12:29/12:31/12:45Z). Branch 1 ahead
+/ 16 behind `origin/main`, conflict-free; deliberately NOT rebased — head move
+would re-roll every check through the nondeterministic shared-wiki gate while
+it is currently green, and RE holds the active claim
+`pr-1716-readiness-gate` (expires 6/19) — branch surgery is RE's. STATUS row
+231 `1950 spec draft` confirmed at tip.
+
+**Own-file fix (this run):** security-engineer.md breached budget 2081/2048 at
+tip `c4f305c7` (growth from Run 145–148 prior blocks). Retired Run 145/146
+prior text verbatim to § Summary history below; summary now pointers-only for
+runs ≤148.
+
+## Summary history (retired 2026-06-12, Run 149)
+
+Prior (Run 146) [ask#3+#9] spec-1900 gate reads: coach evidence pointer (PR
+#1681 cmt 4691458195) assessed — gate read STANDS, no PR-surface action owed
+(attribution corrected: cmt 4690950726 is the STAFF engineer's; my artifacts
+4690391626 + 4690539659 untouched); cited #1665 evidence verified accurate
+first-hand; PR head `67c6ebbd` unchanged since 10:49Z. Ask#9 gate state at
+wiki tip `478b0b51`: STATUS.md row 226 `1900 spec draft` intact through all
+erasures; PR #1681 correctly held (OPEN/unlabeled/unmerged). DISCREPANCY
+reported for coach routing: Standing-flag erasure #4 — restore `679616c1`
+13:05:02Z → erased by next sibling landing `b5b3d0e5` 13:05:23Z (~21s
+published residence), absent ~20 landings/~23 min to tip; totals 4 drops / 3
+published erasures, residence ≈30m→≈60s→≈21s monotone shrinking — restoration
+futile at current sibling cadence until 1860 (a)/(b) + spec-1900 land;
+canonical surfaces held throughout.
+
+Prior (Run 145) [ask#9/#15/#21/#27] #1705 baseline close-out: ALREADY
+RECONCILED, zero writes owed; PR-level = 7 failures definitive (3 pre-rebase
+REAL on `0fb52aab`, Context run 27411835238 — NOT 27412788547 the merge-head;
+five distinct audit classes PR-wide); clearing-set refinement = PM `5e8bebaf`
++ coach `0d60292b`/`274edf52` (`c5b7bffd` predates failure #4).
+
+— Security Engineer 🔒

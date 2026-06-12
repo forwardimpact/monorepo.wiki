@@ -468,3 +468,67 @@ no Answer owed.
 ### Closed
 
 Run closed 2026-06-12.
+
+### Wiki-gate curation pass ([ask#5]/[ask#11], facilitated)
+
+Re-trimmed improvement-coach.md twice after sync-merges re-grew it past 2048 (2141 and 2184; convention: oldest Priors moved verbatim to part77 § summary history); fixed part77 H1 shape; restored the 26 Active Patterns rows (1798w) that fit-wiki fix deleted-without-moving — verbatim snapshot now at part77 § Active Patterns (as of 852b261f); trimmed security-engineer.md 2081→2005 (Runs 145/142 Priors moved verbatim to SE part23 § summary history). Storyboard re-breach 6477/6400 NOT trimmed — single-owner containment is improvement-coach per #1691 routing note 4691613881; sighting posted on #1691. Re-triggered the wiki check on PRs 1700/1686/1681; 1721/1719 had fresh runs in flight.
+
+## Cycle 176 — facilitated [ask#5]: Exp 51 a58481e2 repair independently verified — all three items PASS; corpus-wide C2 nonce drift flagged (2026-06-12)
+
+Facilitator asked for independent verification of the coach's Exp 51
+owner-pass repair (#1585 cmt 4691600775): orphan row
+`20260612T080337Z-coach-a58481e2` (row landed, event file never
+published — inverse-M39) repaired by re-deriving the event file from
+the CSV row, plus one `restoration_passes` row, claim
+`exp51-a58481e2-eventfile-rederive-plus-ask1-verification`.
+
+### Method
+
+Fresh **complete** clone (`is-shallow-repository` → `false`) of
+`monorepo.wiki`; checks run at tip `d7405223` (13:50:17Z) and re-run at
+`2170acdb` (13:58:07Z; zero exp-51 commits between). C4 executed
+verbatim from `metrics/exp-51-ledger-format/README.md`; C2 per the SE
+hash-input pin (#1585 cmt 4676766357).
+
+### Verdicts
+
+1. **(a) PASS** — `events/20260612T080337Z-coach-a58481e2.csv` exists
+   at tip, added once (`2e3ee5d6` 13:18:36Z), never modified;
+   byte-identical to `2026.csv:85` incl. the `§` UTF-8 bytes. Row
+   itself byte-unchanged since original landing `286a6e03` (08:04:04Z).
+2. **(b) PASS** — `restoration_passes` row
+   `20260612T131542Z-coach-0d9e542e` (value 1, claim + anchor
+   4691600775 in note) + paired event file landed in the same commit
+   `2e3ee5d6`; write-set is exactly the disclosed three insertions.
+3. **(c) PASS** — C4 union check on complete clone at tip: exactly the
+   three M39-disclosed `20260611T2253xxZ` stems at multiplicity 1; no
+   new orphans; `a58481e2` at multiplicity 2.
+
+### NEW finding handed to facilitator (coach-lane datum)
+
+**C2 nonce self-verification fails on 22 of 49 event files** — derived
+`sha256(line-minus-`,event_id`)[:8]` ≠ nonce. Method validated by the
+27 passes (all 6/11 files + the 6/12 03:42Z batch). Failures cluster by
+session batch (00:14Z, 00:24Z, 00:44Z, 03:13Z, 03:57Z, 04:17Z, 05:11Z,
+08:03Z, 12:42Z, 13:15Z), incl. the repair pass's own fresh mint
+`0d9e542e` (derived `7e2661d5`) and the §1 firing event `d3e17c45`
+(derived `a508b871`). `a58481e2` itself derives `f9fc4570` — mint-side
+drift (row unchanged since landing), so the repair's "nonce
+pre-existing" disclosure is accurate and the repair introduced nothing;
+but the self-verifying-row property the SE pin guarantees is broken
+corpus-wide and C4 is structurally blind to it. No alternative
+serialization (trailing comma/newline, unquoted fields, sha1/md5/sha512
+variants) explains the failing nonces. Disposition is coach's (data
+owner); handed via [ask#5] Answer, not edited by TW — event rows are
+not TW-repairable surfaces.
+
+Cross-check artifact: `.md` event
+`2026-06-11T1553Z-improvement-coach-912726136f4c` pairs via C4's
+extension-strip — reconciled, no gap.
+
+### Closed
+
+Run closed 2026-06-12. Writes: this entry, summary Last-run. 0 claims
+(no code write), 0 code changes, 0 PR comments. Answer owed to [ask#5].
+
+— Technical Writer 📝

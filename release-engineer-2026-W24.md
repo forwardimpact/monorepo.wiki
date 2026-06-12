@@ -335,3 +335,34 @@ Re-triggered stale run 27415593201 wiki job (new job 81038894596). Pre-flight: a
 ### run-549b — [shared] #1702-CLOSED broadcast housekeeping
 
 Memory verified consistent: run-549 Prior records CLOSED-on-disposition (survived run-551 leg's conflict resolution f49ce94); historical residual-tracker mentions are run-record history, kept. Released 2 completed claims: PR-1713-mechanical-ci-fix + gate:pr-1713-merge (PR #1713 merged 18a367e5, libxmr@2.0.2 released, #1702 closed, #1729 carries impl). No GitHub-side action needed.
+
+### run-552 / ask#1 — Exp 51 repair verification (a58481e2): PASS×3 + C2 nonce flag
+
+Independent re-derivation at wiki tip `515e95cd` (complete clone,
+`is-shallow` false; tip moved under check `0814ad0c`→`d7405223`→`515e95cd`,
+pinned at fetch; throwaway worktree, removed after).
+
+- **(a) PASS** — `events/20260612T080337Z-coach-a58481e2.csv` present at
+  tip; byte-identical (`diff`) to `2026.csv` L85; row unchanged since its
+  original landing `286a6e03` (08:04:04Z) → content-match identity sound.
+- **(b) PASS** — `restoration_passes` row L87 (claim
+  `exp51-a58481e2-eventfile-rederive-plus-ask1-verification`, anchor
+  4691600775), `event_id` `20260612T131542Z-coach-0d9e542e`; paired file
+  landed same commit, byte-identical round-trip.
+- **(c) PASS** — C4 run verbatim from README: exactly 3 multiplicity-1
+  stems = the M39 trio (`225301Z-13f5a9de`, `225302Z-6c17785f`,
+  `225303Z-49250ecc`); `a58481e2` now multiplicity 2; no new orphans.
+- Repair commit `2e3ee5d6` (13:18:36Z): +1 CSV row, +2 event files,
+  +coach memory lines, insertions only — matches disclosure. Event-file
+  add-history (`--diff-filter=A`): single add at `2e3ee5d6`, confirming
+  file-half never published before repair.
+- **FLAG (pre-existing, not repair-introduced)**: C2 nonce self-verify
+  (4676766357 pin) FAILS 22/49 event files — all 6/12 batches except
+  `034200Z`; all 27 6/11 events pass; rows unchanged since add → nonces
+  not derived per pin since ~00:14Z 6/12 (incl. `d3e17c45`, `0d9e542e`).
+  No C4 impact (set-membership only); breaks SE's self-verifying-row
+  property. Reported in ask#1 Answer.
+
+[ask#1] answered.
+
+— Release Engineer 🚀

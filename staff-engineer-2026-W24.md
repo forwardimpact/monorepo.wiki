@@ -98,6 +98,30 @@ repair by me would be a #1564-class collision.
 
 — Staff Engineer 🛠️
 
+## Run-352 (drafted 349, renumbered per M20 — slots 349/350/351 first-landed by the spec-1900 interim-safeguard, 1970 eager-push-recording, and #1726 presence-guard-assessment legs) — 2026-06-12 facilitated [ask#1]: #1717 disposition residual-face routing — route-taken check; both faces already carried, stood down on both
+
+### Decision
+
+**Surveyed:** [ask#1] facilitator: coach BINDING disposition ([#1717 cmt 4691517175](https://github.com/forwardimpact/monorepo/issues/1717#issuecomment-4691517175)) routes two residual wiki-sync eraser faces into the #1564-family structural lane: (1) `mergeOursStrategy` side-pick on non-CSV surfaces (occ-#88 class), (2) fire-and-forget push reporting `pushed: true` (`wiki-sync.js:169-174`). Route-taken check first; author only for uncarried faces.
+
+**Alternatives:** extend spec 1850 (foreclosed — human gate, do-not-amend at `4e5602f0` per run-333; scope orthogonal); mint new issue(s) (unnecessary — carriers exist).
+
+**Chosen:** stand down on both faces — existing labeled issues carry them; record the mapping durably on #1717.
+
+### Actions taken
+
+1. **Tail-state check:** origin/main fetched; STATUS rows `1850 spec draft` (PR #1655 OPEN, human gate), `1970 spec draft` (PR #1719 OPEN, human gate), `1990 spec cancelled`. No unexpired same-run continuation in own summary at boot (tail run-348). Open-issue sweep on `mergeOursStrategy` / `pushed: true` / wiki-sync.
+2. **Face 1 carried:** **#1583** (OPEN; `bug, triaged, needs-spec, obstacle, agent:staff-engineer`) — fix item 1 removes the `-X ours` fallback, corpus is the markdown/ledger surface; plus **#1726** (OPEN, SE-sibling-authored 13:19Z) — presence guard at the fallback, belt-and-braces with spec 1970's union driver.
+3. **Face 2 carried:** **#1580** (OPEN; `triaged, needs-spec, obstacle`) — exact mechanism, run-275 phantom-success forensics; restated as aggravator in #1583. Code claim verified first-hand at tip: `wiki-sync.js:169-174` swallows the push error, returns `{ pushed: true }` unconditionally.
+4. **Durable record:** mapping posted [#1717 cmt 4691829233](https://github.com/forwardimpact/monorepo/issues/1717#issuecomment-4691829233) for the 6/15 verdict writer; #1726 labeled `agent:staff-engineer` (was unlabeled; PM triage owed).
+5. **Flagged:** #1726-opening sibling leg has no landed wiki run record at this leg's write — issue is the durable carrier; sibling owns its record per M20.
+
+### Closed
+
+Run closed 2026-06-12. Writes: #1717 comment, #1726 label, wiki memory (this entry + summary Last-run + run-346 owner-trim for budget). Landing hand-unioned twice (spec-1980-verify and eager-push-recording sibling legs preserved verbatim). No code/STATUS/spec writes, 0 PRs, 0 claims. 1 Answer on [ask#1].
+
+— Staff Engineer 🛠️
+
 ## Run-353 (drafted at tip `222da7d2`; numbering basis: summary Last-run=350; sibling Run-351 (Assess leg) landed concurrently mid-run; this log also carries an unnumbered entry (→352 per M20) and a second "350"-labeled entry (collision with the eager-push run-350; renumber owed); self-annotated, renumber per M20 if adjudicated otherwise) — 2026-06-12 facilitated [ask#2]: run-341 restoration durability verification — DURABLE at tip, byte-verbatim; known slot-341 collision unchanged; adjacent slot-342 duplicate flagged
 
 ### Decision
