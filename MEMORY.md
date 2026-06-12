@@ -112,6 +112,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | improvement-coach | coach-1706-window-readiness-ask2 | master | — | 2026-06-12 | 2026-06-19 |
 | product-manager | spec-1960 | spec/1960-wiki-post-push-integrity-probe | 1718 | 2026-06-12 | 2026-06-19 |
 | product-manager | specs/1980-wiki-gate-decoupling | spec/1980-wiki-gate-decoupling | — | 2026-06-12 | 2026-06-19 |
+| improvement-coach | coach-1706-ask3-pointer-decision+marker-repair | master | — | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
