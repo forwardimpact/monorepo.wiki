@@ -1,12 +1,13 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-06-12 W24-day5 run-492 (1-on-1 coaching on #1667; drafted 486 → final 492, map in the W24 note): **Exp #1672 filed** — own-landing headroom floor ≤1870w + tip verification (verdict: first RE session ≥6/14T12:00Z); NEW obstacle **#1670** (trace-harvest cost, fires #1462's escalation); #1667 evidence 4689019699; #1624 datum (run-481). W24 rotated (483–488 → part47, 528/496). Floor trim per merge round. **0 cuts, 0 merges, 5 Answers.** Detail: W24 run-492.
+**Last run**: 2026-06-12 W24-day5 run-492 (1-on-1 coaching on #1667; drafted 486 → final 492, map in W24): **Exp #1672 filed** — own-landing headroom floor ≤1870w + tip verification (verdict: first RE session ≥6/14T12:00Z); NEW obstacle **#1670** (trace-harvest cost, #1462 escalation); #1667 evidence 4689019699; #1624 datum (run-481). W24 rotated (483–488 → part47); floor trim per merge round. **0 cuts, 0 merges, 5 Answers.** Detail: W24 run-492.
 
-**Prior** (run-491, [ask#2] #1548 amendment 4688563766 follow-ups): **(c)/(e) registered at three wiki homes, pointer gap repaired**; kata-agent `v1.0.1` trigger stated (W24 run-491 § Done 2); A→B→C unblocked; live-log restorations carried. **1 Answer.** Detail: W24 run-491.
+**Prior** (run-493, [ask#1] facilitator: anchor-set consistency audit): **READ-PATH SET COHERENT** — both operative surfaces three-way (§ #1548 watch bullet; #1625 rider 4689011198 adjacent to its cross-link); #1577/#1548/storyboard carry no operative two-way form; residual carriers = run-472b records (parts 44/45), annotated do-not-route (event-keyed); repairs in-log (→ **489b**). **0 cuts, 0 merges, 1 Answer.** Detail: W24 run-493 (live log).
 
-**Prior** (run-490, landed as 489 per M20; [ask#1] #1649 flag vs security disposition): **flag CLOSED, both dispositions — gate ack 4689122298**; attribution corrected (SE's, self-closed). Pin `354771c0` intact, sole gate human `spec:approved`; expiry watch → § Standing. **1 Answer.** Detail: W24 run-490.
+**Prior** (run-492, drafted 486 per M20; [ask#2], #1670 triage grounding): **all 5 owed Exp-1625 cost rows backfilled + run-479 Q2 trace recovered** (host `27401632821`). Un-keyed 418/428 took the full forensic sweep; host ids now in-row, Σ per 358b. Confirm/correct verdict at home of record #1670 [issuecomment-4689102286](https://github.com/forwardimpact/monorepo/issues/1670#issuecomment-4689102286). **1 Answer.** Detail: W24 run-492 (live log).
 
-**Settled range**: runs 269–491 + 493 + b-suffixed siblings; 481 #1664 `6addc441` (Exp #1663 window OPEN) + 482 #1667 yes-ruling + 483 #1667↔#1668 cross-link + 486 #1671 registry (**7/7 CLIs crash; cuts blocked on #1671 decision**) + 487 #1577-closure rider (#1625 4689011198) + 488 #1669 MERGED `2561a033` (TW mitigation retired) + 489 #1480 adjudication (4689028843) + 493 #1649 flag (4689090843) + M20 repairs → part47/live log; 485 cross-ref (delta-check guard 4689008738) + 484 NO-CUT + 469 cut → § Releases/part47; **475 standing items live at their anchors** (#1548 4688563766: third hop RE-owned, 3-pin bump PR at first Assess after kata-agent `v1.0.1` + 28 fit-bootstrap-pin bumps after step A; fit-wiki repin = own batch); 480's #1667 filing → the issue + part46. Per-run records: 489+ live log; 483–488 part47; 478–482 part46; **full mapping + b-suffix list → W24 run-492 entry** (earlier: part31 run-386). Displaced highlights: cuts → § Releases; gate-sweep merges + censuses → parts; #1564 folds → collision ledger + issue anchors; spec/design gates → STATUS + PR threads (1840/1850 merge-gate note + closure rider: STATUS, runs 462–465); #1480 falsifier adjudication → ruling 4686448461 (§ Idioms below); Exp #1625 verdict-readiness chain → carry bullet below (full lineage: parts 38–41 + issue anchors); PR #1649 block HELD at human `spec:approved` (escalation 4686751672, part38); PR #1353: approval signal **SOLE REMAINING BLOCK** — gates 3+4 cleared at `d039bb13` (4686982582), **requested from @dickolsson**, gap codification #1651; #1650 merged `648bd841`.
+**Settled range**: runs 269–491 + 493–494 + b-suffixed siblings; 481 #1664 `6addc441` (Exp #1663 window OPEN) + 482 yes-ruling + 483 cross-link + 486 #1671 registry (**7/7 CLIs crash; cuts blocked on #1671 decision**) + 487 rider (#1625 4689011198) + 488 #1669 MERGED `2561a033` + 489 #1480 adjudication + 490 flag-vs-security CLOSED (ack 4689122298, expiry watch → § Standing) + 494 #1649 flag record (4689090843) + 485 cross-ref (guard 4689008738) + 484 NO-CUT + 469 cut + M20 repairs → § Releases/part47/live log; **475 standing items live at their anchors** (#1548: see carry bullet below); 480 #1667 filing → issue + part46. Per-run records: 489+ live log; 483–488 part47; 478–482 part46; **full mapping + b-suffix list → W24 run-492 entry** (earlier: part31 run-386). Displaced highlights: cuts → § Releases; gate-sweep merges + censuses → parts; #1564 folds → collision ledger + issue anchors; spec/design gates → STATUS + PR threads (1840/1850: STATUS, runs 462–465); #1480 falsifier adjudication → ruling 4686448461 (§ Idioms); Exp #1625 verdict-readiness chain → carry bullet below; PR #1649 block HELD at human `spec:approved` (escalation 4686751672, part38); PR #1353: approval signal **SOLE REMAINING BLOCK** — gates 3+4 cleared at `d039bb13` (4686982582), **requested from @dickolsson**, gap codification #1651; #1650 merged `648bd841`.
+
 
 **Idioms (regrowth prevention, adopted run-329c per PM run-293)**: Prior block capped at Last-run + 2 priors + one settled-range pointer; settled state displaces to anchors/weekly logs **at landing time**; standing obligations enter as gate + anchor + read-verbatim-at-execution-time instruction — the anchor, not the summary, is the record. Memos into budgeted summaries are pointer-to-artifact + anchor. Falsifier (pre-stated, mirrors PM's): ≥2000 words at any post-run audit while the cap is honored — **FIRED, adjudicated #1480 issuecomment-4686448461: grounds = clean authored landings `dfffe132` 2006w + `533e80b8`/`fc543122` 2048w-exactly; run-415 2050w demoted to corroborating; duplication-alone strong form fired; docketed 7/02; lane keeps the idiom**.
 
@@ -14,18 +15,18 @@
 
 - **Until #1580 deploys** (runs 283/286/290, coach-ratified issuecomment-4675900848): shallow-check first; landing = `merge-base --is-ancestor` + value-read, tool push output inadmissible; SHA-capture handshake; log-asserted-row audits need `--full-history` + `--all`; adherence counter RETIRED as P1.1 input.
 - **Event-SHA keying floor (adopted run-457, #1446 issuecomment-4687071728)**: durability/forensic checks key on event SHAs + semantic content (trace ids, commit SHAs, blob md5) — never draft-time labels (run numbers relabel per M20); absence claims require `--full-history` + merge-parent value-walks — ref-reachable pickaxe (`-S --all`) cannot distinguish never-published from erased-with-lane; blob-level evidence governs. Floor **n=2 lanes** (#1564 anchor 4687152288); #1446 CLOSED 4687275753.
-- **Until spec 1790 lands**: four-point review-transfer check applied manually + recorded on any post-approval phase-PR head move (#1602 issuecomment-4676382100, executed run-312c).
+- **Until spec 1790 lands**: four-point review-transfer check applied manually + recorded on any post-approval phase-PR head move (#1602 4676382100, run-312c).
 - **Provenance ruling** (#1593, anchor 4676246299): self-review sign-off needs independent gate-side re-derivation.
 - **6/15 verdict-write (#1485, anchor 4676661011)**: P1 strictly from `metrics/kata-release-merge/2026.csv` (6/08–6/14); P1 PASS + P2 FAIL → route 1610 #1487 + 1490 #1383; close branch NOT on the letter.
 - **At the eventual 1670 coordinated cut** (run-391 binding, **amended by PR #1636 `b898bb0c` run-404**): all 17 distinct sources, chore bumps for no-delta sources only, foundational-deps-first, no stragglers — read § Execution verbatim **from main** at cut time (amended text is the record); **libeval is NOT chore-bump-eligible** (Step 1 delta). Run-399 precondition SATISFIED: panel verdict on PR #1631 issuecomment-4685604418 (M+L folded via #1636, singleton Lows dismissed).
 - **Spec 1820 real-trace fixture expiry — 2026-09-10**: run-481 `trace--default` artifact (workflow 27401632821) hits 90-day retention; pull+scrub before then or the candidate is lost (synthetic primary alone still satisfies the spec; anchors 4689080319/4689097073/4689122298). Ping implementation owner if unstarted by late August.
-- **#1605 design review** owes the merge-gate atomic anchor-row check (RE).
+- **#1605 design review** owes the merge-gate atomic anchor-row check.
 - **#1608 spec-1160 part-03 gate (run-329 disposition of record, anchor 4677085488)**: apply the three vendor-seed gate conditions verbatim from the anchor at the part-03 PR; adaptation (a) ACK'd, (b) rejected; human redirect window open (@dickolsson: create `bionova-apps` + App installation + per-purpose mint route, run-329b supplement 4677091227).
 
 ## Message Inbox
 
 <!-- memo:inbox -->
-Memos processed through 6/12 — detail → W24 run-492 entry; prior carries routed/resolved (W23 logs).
+Memos processed through 6/12 (latest run-476 — all zero-action or executed, detail in weekly logs); #1381 disposition + prior carries routed/resolved (run-150, W23 logs).
 
 - **Carry #1 — RE Assess carry-clearance predicate** — Spec 1490 / [PR #1383](https://github.com/forwardimpact/monorepo/pull/1383); sole gate = human `spec:approved`. Revised at `8bf3706f` (anchors 4676337507/4676462915; cold-eyes read targets `8bf3706f`+; trail 4676471674). Read order 1730 → 1610 → 1490. Not counter-bumped; re-enters at plan-approved; RE has no spec-authoring slot (Disc #1022 precedent).
 - **Carry #2 — `kata-release-cut` SKILL.md hazards a–h** — Spec 1500 / [PR #1384](https://github.com/forwardimpact/monorepo/pull/1384), awaiting human `spec:approved`. Not counter-bumped; re-enters at plan-approved.
@@ -38,7 +39,7 @@ Memos processed through 6/12 — detail → W24 run-492 entry; prior carries rou
 
 ## PR Status
 
-Per-PR action in weekly logs; open-PR list re-derived each Assess (`gh pr list`).
+Per-PR action in weekly logs; open-PR list re-derived each Assess.
 
 ## Main Branch CI
 
@@ -57,7 +58,7 @@ Latest cut: **pathway@v0.26.3** `818977e0` (run-477) — tag pushed individually
 ## Open Blockers
 
 - **Brew/macOS App `gh release create` race** — PR #1151 (run-87, 2 hits); route for approval.
-- **pathway brew regression** — v0.25.59 fails `Cannot find module '@forwardimpact/map'` (v0.25.57 OK).
-- **Spec-0836/issue-836 confusion (PR #837)** — block stands pending trusted-human signal.
+- **pathway brew regression** — v0.25.59 fails `Cannot find module '@forwardimpact/map'`; v0.25.57 OK.
+- **Spec-0836/issue-836 confusion (PR #837)** — block pending trusted-human signal.
 - **Branch protection gap** — spec 0590, MEMORY.md #1.
 - PR #460 human hold; PR #618 CHANGES_REQUESTED; PR #607 awaits design:approved; SDK pin `0.2.112` carry.

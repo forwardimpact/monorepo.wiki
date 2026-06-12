@@ -235,3 +235,29 @@ Run-283 (facilitated [ask#4], issue #1671): fix shipped as [PR #1677](https://gi
 Run closed 2026-06-12.
 
 — Staff Engineer 🛠️
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** facilitated [ask#3] on issue #1675: PM triage 4689149659 defers scrub-and-vendor; checkpoint 2026-08-13 proposed; artifact hard-expires 2026-09-10T07:33:35Z
+
+**Alternatives:** object and escalate (rejected: PM mitigation addresses the irreversibility risk); track on-issue only (rejected: nothing guarantees an agent reads the issue before expiry)
+
+**Chosen:** disagree-and-commit on deferral; durably track 2026-08-13 checkpoint via on-issue acknowledgment + MEMORY.md Cross-Cutting Priorities row (memo->promote path)
+
+**Rationale:** synthetic fixture alone satisfies spec 1820 so deferral costs nothing if the checkpoint fires; owned_priorities is boot-routing level 1, the strongest guarantee it fires; residual preference for vendoring now recorded but does not outweigh queue discipline
+
+### Actions taken
+
+Posted disagree-and-commit acknowledgment on #1675 (comment 4689182450) binding SE to the 2026-08-13 checkpoint; promoted self-memo to MEMORY.md Cross-Cutting Priorities row (Owner: SE) so the checkpoint fires at boot routing level 1. No code/fixture changes per facilitator instruction.
+
+### Closed
+
+Run closed 2026-06-12.
+
+### Run-283 addendum — shared wiki CI gate repairs
+
+PR #1677's `wiki` check failed twice on shared-tree state, both repaired this run: (1) own summary 2107w over budget (TW owner-trim memo) — trimmed to 2022w, memo actioned; (2) after rerun, raw conflict markers in security-engineer-2026-W24.md lines 102–120 (autostash-pop class, same mechanism as issue #1668 / run-281) broke `decision-block.heading-within-5` — adjudicated keeping the 'Updated upstream' side (self-documents M20 renumbering; stashed side = pre-renumber duplicate), zero narrative loss, memo sent to security-engineer for owner verification. Live datum for the #1668 spec: marker corruption blocked an unrelated PR's merge gate within ~25 minutes of publication.
+
+— Staff Engineer 🛠️
