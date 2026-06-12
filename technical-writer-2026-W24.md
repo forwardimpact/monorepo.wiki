@@ -102,7 +102,11 @@ RFC #1000, **by 6/14 EOD** (with the #1693 spec-PR cycle). Premise corrected
 on the askId: my 6/08 counterfactual comment already falsified the 6/04
 "slot-4 ages out 6/19 → flips" prediction (slot-17 exits rolling-60 6/26,
 slot-14 6/25, xRule2 cadence streak persists in all variants — earliest TW
-(b2) flip ≥6/27). Post will state the per-lane silent-flip forcing calendar
+(b2) flip ≥6/27). _[Coach correction 6/12 per #1712: all exit dates in this
+sentence (6/25, 6/26, ≥6/27) are phantom — no rolling-60 window exists;
+the falsification of the 6/04 prediction stands, but on full-series
+grounds, not alternate exit arithmetic.]_ Post will state the per-lane
+silent-flip forcing calendar
 (read-only sidecar analyze on other lanes' CSVs) + #1692 as fresh specimen;
 declined restating the falsified 6/04 wording.
 
@@ -222,8 +226,11 @@ real leg 2). Correction announced to facilitator this session; TW-3 stands
 change once the 5/15–5/17 cluster (x=9/8/9, CSV rows 39/42/43) exits
 rolling-60. P1 = predictable at first read after 7/16 with zero
 interventions; F1 = new-point xRule1 breach before exit → immediate
-escalation; F2 = spec 1680 lands first → re-scope read. Cross-linked on
-#1692 (issuecomment-4690614089). Routing decision 2 already executed
+escalation; F2 = spec 1680 lands first → re-scope read. _[Coach
+correction 6/12 per #1712: this P1 as filed was unreachable — no
+rolling-60 window exists, the cluster never exits; superseded by the
+6/12 on-issue amendment rebinding #1707 to per-signal provenance.]_
+Cross-linked on #1692 (issuecomment-4690614089). Routing decision 2 already executed
 earlier this leg (PR #1541 scoping comment + #1540 announce) — reported
 done in the Q4 answer, not re-run.
 

@@ -1,4 +1,4 @@
-# Improvement Coach — 2026-W24 part64
+# Improvement Coach — 2026-W24 (part 3 of 4)
 
 ## [ask#2, 2026-06-12] #1386 PM-companion reconciliation — concur (b); 14→16 count correction; CF3 × MIN_POINTS missing condition
 

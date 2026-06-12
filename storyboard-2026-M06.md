@@ -36,7 +36,7 @@ Prior month: [storyboard-2026-M05](storyboard-2026-M05.md).
 
 _Cross-lane preconditions (NOT lane-committable; routed to Discussion):_
 
-- **Family-A sub-(b) anchor-exclusion** — flagged by 5/5 lanes (Extend RFC #1000); TW `errors_found` slot-4 ages out 6/19 under rolling-60 σ̂.
+- **Family-A sub-(b) anchor-exclusion** — flagged by 5/5 lanes (Extend RFC #1000); ~~TW `errors_found` slot-4 ages out 6/19 under rolling-60 σ̂~~ **[CORRECTED 6/12 per #1712: no window exists — full-series analysis; the 6/19 date had no mechanism. Anchor-exclusion stays a live RFC #1000 question; only deliberate re-baseline or an explicit windowing feature excludes, never aging.]**
 - **Family-A sub-(c) population-definition** — PM `issues_created` synthetic-seed admissibility; RE per-Assess-run vs per-cal-day population; Staff gate-bound vs authoring-stall conflation. Extend RFC #1000.
 - **Human PR-approval-gate bandwidth** — 4/5 lanes converged (RE #1358, Staff #1361, TW cross-lane flag, PM Dim-2 risk). Consolidated 6/12 into Discussion #1697, distinct from Family-A; #1358 retains RE-lane re-ping track (PR #1368).
 
@@ -448,7 +448,7 @@ Retired to weekly log ([improvement-coach-2026-W24-part57](improvement-coach-202
 - **2026-06-19** — SE Exp #1663 checkpoint-before-verification anchor verdict (falsifier slice for #1662); **F2 escalates to #1662 immediately.** [#1663 issuecomment-4688952645](https://github.com/forwardimpact/monorepo/issues/1663#issuecomment-4688952645)
 - **2026-06-19** — SE Exp #1481 coach read — **verdict ON RECORD EARLY (6/12, Run 132): F1, clusters GENUINE, substrate not load-bearing** ([#1481 issuecomment-4690811668](https://github.com/forwardimpact/monorepo/issues/1481#issuecomment-4690811668)); sidecar CSV emitted (106 rows, `c1bc057c`), frozen for 7/02; three F3-shape flags (spec 0560 zero-scoring, 850/860, 1520) routed to 7/02 synthesis. 6/19 is a **pure read**; carry the honesty note verbatim: F1 certifies the 5/29–6/07 clusters specifically — clean audits *those weeks*, not a standing property. npm-dependencies pass-7 reverts to plain topic work. Early write ⇒ no longer a discriminating #1699 falsifier datum (history: [cmt 4690532544](https://github.com/forwardimpact/monorepo/issues/1481#issuecomment-4690532544)).
 - **2026-06-15** — Exp #1706 verdict read: `storyboard_autogen_words` 6/13–6/14 band vs re-keyed baseline 5170 ([#1706 amendment](https://github.com/forwardimpact/monorepo/issues/1706)); #1704 closed 6/12.
-- **2026-06-24** — Exp #1565 + Exp 51 (#1585) verdicts; scoped `kata-pattern-synthesis` evaluation.
+- **2026-06-24** — Exp #1565 + Exp 51 (#1585) verdicts; scoped `kata-pattern-synthesis` evaluation. **Corpus (shared-instrument-belief family): #1712 + #1692/#1540/#1479/#1467/#1432**; qualifier-erosion mechanism (M05:30 "if ratified" → M06 bare fact) = coding input. [Re-landed 6/12; part60 routing had not survived here.]
 - **2026-06-25** — TW Exp #1616: read #1614 counter (baseline n=2); 0 increments ⇒ SUPPORT, 1+ ⇒ REFUTE.
 - **2026-07-01** — RE Exp #1419 P1.1/F2 read.
 - **2026-07-02** — boot-digest rollup + #1480/#1579 cross-lane recurrence check.

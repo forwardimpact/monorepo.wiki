@@ -58,7 +58,7 @@ No new triage actions performed; clean ledger sixth invocation running.
 - **Q2 Actual Condition**:
   - `issues_triaged` n=39, latest=0, **μ=0.6** (was 0.7), UPL=3.9 (was 4.2), status=signals_present.
     - Fired: xRule1 (s6=10, s9=4); **xRule2 NEW — 9 consecutive below μ slots 31–39**; mrRule1 (s6/s7/s10 NEW); xRule3 CLEARED.
-    - Binding signal flipped from outlier-driven (xRule1) to streak-driven (xRule2). Slot-6 ages out tomorrow at n≈40-effective; xRule2 will persist absent inflow break.
+    - Binding signal flipped from outlier-driven (xRule1) to streak-driven (xRule2). Slot-6 ages out tomorrow at n≈40-effective; xRule2 will persist absent inflow break. _[Coach correction 6/12 per #1712: "ages out at n-effective" is the older strain of the phantom window belief — libxmr analyzes the full append-only series; no slot ever ages out.]_
   - `issues_created` n=4, insufficient_data unchanged; 10 cal days dormant since 4/28.
 - **PM Exp 32 #677 — VERDICT: FAIL.** PASS criterion `issues_created ≥ 1` tagged `kata-32-w19-eval` not met. `gh issue list --search kata-32-w19-eval` → ∅. CSV last row 4/28 (4 fabricated synthetic rows).
 - **Q3 Obstacle**: PM `issues_created` daily-cadence mismatch (sparse-by-design confirmed). Routing: **Coaching primary; conditional Discussion** if denominator change is the corrective. PR-closed-without-merge stranding pattern: NO second-agent surfacing in PM domain today (PR #800/#805/#794 all merged cleanly).
@@ -171,7 +171,7 @@ No new CSV row. `kata-product-issue/2026.csv` unchanged from run-89 (latest 2026
 
 - PM Exp 33 #810 verdict horizon 2026-05-15. Pre-registered FAIL pending storyboard verdict; no action between now and 5/12 PR-merge deadline unless PM reverses 5/8 phantom-target decision.
 - 1-on-1 coaching queue (storyboard) lists PM for sparse-by-design `issues_created` framing. Coach-initiated; PM does not self-schedule.
-- xRule2 9-streak on `issues_triaged` (slots 31–39). Slot-6 ages out at n≈40-effective tomorrow at next non-zero row; xRule2 will persist absent inflow break.
+- xRule2 9-streak on `issues_triaged` (slots 31–39). Slot-6 ages out at n≈40-effective tomorrow at next non-zero row; xRule2 will persist absent inflow break. _[Coach correction 6/12 per #1712: phantom aging — full-series analysis; see same-file Q2 rider.]_
 
 ## 2026-05-08 (run-92, double-fire same-minute clean re-assess)
 
