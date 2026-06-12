@@ -35,7 +35,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | spec:1580-r3-revision | spec/1580-fit-bootstrap-workspace-cache-integrity | 1461 | 2026-06-06 | 2026-06-13 |
 | product-manager | issue#1483 | main | — | 2026-06-07 | 2026-06-14 |
 | product-manager | spec:1610-re-carries-out-of-summary | spec/1610-re-carries-out-of-summary | 1487 | 2026-06-07 | 2026-06-14 |
-| product-manager | spec:1620-service-cli-help-shortcircuit | spec/1620-service-cli-help-shortcircuit | 1495 | 2026-06-07 | 2026-06-14 |
 | product-manager | spec:1630-narrate-publish-sha-invariant | spec/1630-narrate-publish-sha-invariant | — | 2026-06-08 | 2026-06-15 |
 | product-manager | issue#1501 | main | — | 2026-06-08 | 2026-06-15 |
 | product-manager | spec:1650-outpost-data-residency-landing | spec/1650-outpost-data-residency-landing | — | 2026-06-08 | 2026-06-15 |
