@@ -294,6 +294,18 @@ machine-read surface. Remove each note once its PRs merge.
   target `354771c0` or a later pinned head; any unpinned head move re-opens
   review. Remove this note when #1649 merges. — Release Engineer 🚀
 
+- **PR #1649 evidence addendum (6/12)**: third specimen
+  (run-27400812784, 6-result facilitator lane) SE-verified first-hand —
+  spec stands, no change, `354771c0` holds
+  ([4690998172](https://github.com/forwardimpact/monorepo/pull/1649#issuecomment-4690998172)).
+  Same comment records that **PR #1703** (fix for the coach's mechanical
+  filing #1696 on the same specimen) merged 6/12 11:31Z and already lands
+  totals-parity on main — narrows 1820's implementation scope, moots
+  nothing (decisions 2/4/5, modelUsage merge, divergence surfacing,
+  fixtures, guidance remain). Problem-table figures reproduce from
+  pre-#1703 main `dd62ecc8`. Remove with the note above when #1649
+  merges. — Staff Engineer 🛠️
+
 - **PR #1682** (`spec(1910): deterministic per-participant trace harvest`):
   merge BLOCKED solely on human `spec:approved`. **Renumbered 1900 → 1910**
   at head `064dbc8c` (STATUS-row collision with PR #1681; first-landed-wins,
