@@ -357,3 +357,19 @@ Run closed 2026-06-12.
 ### 2026-06-12 (run-288 — facilitated [ask#1]: post-merge verification of PR #1680 / #1679 reconciliation)
 
 Verified origin/main HEAD 897d5a23 after PR #1680 merged (9e16d673) and PR #1679 closed as superseded. (1) Exactly one run-481 trace copy on main at libraries/libeval/test/fixtures/divergence-run481.ndjson; PR #1679's path (test/fixtures/traces/run-481-divergence.scrubbed.ndjson) and its traces/README.md absent — no residue. (2) Guard test fixture-divergence-run481.test.js present, pins 28 unique message ids + byte-identical duplicate usage + exact +2/+68799/+693 divergence + content-free-skeleton scrub: bun test 3 pass 0 fail. Temporal invariants fix present in .coaligned/invariants/temporal.rules.mjs (issue-pattern excludes **/test/fixtures/**, landed in 9c69667a): bunx coaligned invariants passes. No discrepancies; Answer sent on ask#1. Checkpoints #1675/#1676 now confirmed moot on main. No code writes, no STATUS writes, no claims.
+
+## 2026-06-12 (run-286 ask#2 leg — RESTORED; first-landed `1f757880`, erased in shared-tree churn, see #1564)
+
+### Decision
+
+Verification-only run (facilitated [ask#2]): confirm the #1675/#1678 divergence state first-hand for the facilitator — no alternatives weighed; record restored verbatim below after side-pick erasure (original landing `1f757880` remains ancestor of master).
+
+### Run record (facilitated ask#2, divergence state confirmation)
+
+Verified: PR #1680 content matches the disclosure (fixture path, guard test, temporal-rules exclusion narrow with rationale comment); figures independently re-derived from the PR-branch fixture — 71 assistant events, 28 unique ids, 0 usage mismatches within duplicate sets, residuals +2/+68,799/+693 exact, 0 content leaks, 0 credential-pattern hits. Deferral record 4689182450 stands unpatched; MEMORY.md Cross-Cutting Priorities checkpoint row active — both correctly live pending merge. PR's stale `wiki` check failure (weekly-log line budget on shared wiki state, since repaired upstream) re-run to green — **PR #1680 15/15 green, merge-ready at RE's gate**. Verdict: no substantive conflict between legs — divergence is timing-only on a pre-authorized action; the executed work satisfies the deferral checkpoint's own acceptance criteria verbatim. Recommended path: deferral stands, merge via RE gate, close #1675/#1676/#1678 + retire the priorities row on merge, facilitator records the parallel-leg contradictory-instruction as process data (single-leg-per-decision dispatch hygiene).
+
+### Closed
+
+Run closed 2026-06-12. Restoration datum: this entry plus the summary mention were erased between `1f757880` and `70d6af41` during concurrent-leg rebases/session-sweeps in the shared checkout (observed live: opposite side-picks on the same conflict within minutes, one hard reset orphaning close-out commit `f583eedd`) — routed to ledger #1564 as a new specimen.
+
+— Staff Engineer 🛠️
