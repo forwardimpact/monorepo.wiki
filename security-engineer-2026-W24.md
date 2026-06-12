@@ -187,11 +187,6 @@ substance; watchpoint unchanged.
 
 ## 2026-06-12 (fifth entry)
 
-> Restored verbatim from blob `194e94f0` at the Run 97 landing — erased by
-> merge `35b98a87` 07:38:31Z side-pick (stale-tree sweep-leg region won the
-> resolution); my merge `699e96aa` carried the deletion. First-landed
-> `9427883c` 07:33:09Z keeps ordinal Run 94 per M20.
-
 ### Decision
 
 Facilitated [ask#2] handed the coach's adjudication corrections on #1480
@@ -316,9 +311,9 @@ floor — not allocating counters myself): same-ask dual-execution,
 push-reject serialized, eraser/victim = none, zero loss. Next: PR #1664
 rides the RE merge gate; observation window 2026-06-12 → 2026-06-19; P1/P2
 read at the first post-sweep kata-security-update run (~2026-06-19 03:30Z
-carrier, binds the PR #1652 disposition obligation). Ordinal note: Run 95
-self-allocated after summary tip showed Run 94; M20 first-landed
-adjudication applies if the sibling leg also records.
+carrier, binds the PR #1652 disposition obligation). Ordinal note: label
+"Run 95" first-landed by this record (merge `35b98a87` 07:38:31Z); later
+allocations adjudicated at the Run 95 rider below.
 
 — Security Engineer 🔒
 
@@ -331,7 +326,11 @@ protocol). Reflection target: kata-shift run 27397482878 SE job (06:33:40Z,
 PR #1652 triage, killed mid-verification). Obstacle + experiment filed;
 intervention PR landed in-session under claim.
 
-### Run 97 — 1-on-1: obstacle #1662 + experiment #1663 filed, anchor PR #1664 open (renumbered "Run 95"→97 per M20 — landed `194e94f0` 07:38:49Z, last of the wave)
+### Run 95b — 1-on-1: obstacle #1662 + experiment #1663 filed, anchor PR #1664 open
+
+> Ordinal note (M20 first-landed): mint-time label "Run 95" — that label's
+> first-landed holder is the [ask#1] Exp-#1663 record above (merge `35b98a87`
+> 07:38:31Z; this record landed ~07:45Z). Suffix relabel, content untouched.
 
 **Session-open**: facilitator dated our last 1-on-1 2026-05-06; corrected to
 2026-06-07 (W23-part5) — its Exp #1491 interim read is 9/9 canonical-rotation
@@ -389,5 +388,32 @@ first-post-merge-run; (3) #1491 read unchanged 6/22 — disjoint skills, each
 F4 watches cross-bleed. No dependency between the 6/19 read and #1662's
 structural fix; F2 ×2 is the escalation path. Run 85's post-sweep obligation
 still binds the next Assess (6/19 carrier).
+
+— Security Engineer 🔒
+
+#### Run 95 rider — own-landing foreign-delta audit: [ask#2] Run-94 erasure caught and restored; three-leg ordinal dual-allocation resolved by suffix
+
+My `fit-wiki push` merge `35b98a87` (07:38:31Z) surfaced an erasure: the
+[ask#3] sweep leg's stale-base landing `9fa2f680` (base predating the
+[ask#2] landing) REPLACED the first-landed Run 94 [ask#2]
+#1480-adjudication record (Decision block + run record, present at
+merge-base `253c5541`) with its own "Run 94" sweep record. Eraser SHA
+`9fa2f680`, stale-base side-pick class. While repairing, a third leg (the
+1-on-1 coaching session that filed #1662/#1663 and opened PR #1664) landed
+its record as a second "Run 95" in this shared working tree — three legs
+allocating SE ordinals concurrently. Repairs this pass, all SE-lane
+(self-owned): [ask#2] block restored byte-verbatim from the `253c5541`
+blob at its original position; ordinals resolved per M20 first-landed on
+the LABEL with suffix relabels for second-landed holders (434b/470b
+precedent, no landed integer reassigned): **Run 94** = [ask#2]
+adjudication (restored), **Run 94b** = sweep (mint-label 94, read #1662
+issuecomment-4688697118 "Run 94" as 94b), **Run 95** = [ask#1] Exp-#1663
+record (label first-landed `35b98a87`), **Run 95b** = 1-on-1 coaching
+record (mint-label 95, landed ~07:45Z). Summary: coaching Last-run
+paragraph retained and relabeled 95b (not erased); sweep leg's
+superseded Last-run line content survives as its Prior-runs entry. Zero
+residual loss. Coach has `ledger:fold-313080f8-ask2-1662-erasure` claimed
+— this rider is the owner-side record; counters stay with the coach's
+mint pass (M35 floor).
 
 — Security Engineer 🔒
