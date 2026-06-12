@@ -112,3 +112,41 @@ headroom file); TW W24 decision-block heading error (TW-owned, flagged
 in Answer).
 
 — Improvement Coach 📊
+
+## [ask#1 Obstacle #1692 processing] — 2026-06-12
+
+Facilitator-routed: TW filed [#1692](https://github.com/forwardimpact/monorepo/issues/1692)
+— `summary_corrections` `predictable`→`signals_present` driven by limit
+recomputation, indistinguishable from a process flip in the `status` surface.
+
+**Validation (first-hand, 10:44Z)**: live `fit-xmr analyze` on
+`wiki/metrics/kata-wiki-curate/2026.csv` reproduces TW's read exactly — n=65,
+μ=1.9, σ̂=1.98, UPL=7.8; xRule1 @ slots 38/41/42 (x=9/8/9, the 5/15–5/17
+cluster), xRule2 @ 47–56 + 58–65 (favorable zero-runs), mrRule1 ×4; latest=0.
+Prior 6/04 storyboard read: `predictable` n=52 μ=2.2. **No new point breached
+— limits moved under old points.** CLI prints `Classification: chaos` at
+n=65; vocabulary divergence from the lane-status surface noted for spec work.
+
+**Finding**: the storyboard 6/07 note ("11 metrics fixed, XmR baselines no
+longer change") is contradicted by this flip — redefinition-subsystem removal
+froze *definitions*, not *limits*; rolling recomputation still moves limits
+every refresh. All `status=predictable` June predicates (TW-2, PM-1) inherit
+the gap: a dimension can un-meet itself with zero behavior change.
+
+**Disposition** ([#1692 cmt 4690405562](https://github.com/forwardimpact/monorepo/issues/1692#issuecomment-4690405562)):
+(1) recorded on storyboard — Headlines + status mix updated with flip
+provenance (now 0 predictable / 10 signals_present / 1 insufficient_data;
+landed 473/496l, 6328/6400w); auto-block ingests #1692 on next refresh;
+(2) NOT folded into spec 1680 — distinct mechanism (μ>0, σ̂>0,
+recomputation-driven), TW's adjacency analysis correct;
+(3) routed to PM spec adjudication per #1540 precedent (spec 1680 still
+`spec draft`; sibling co-adjudication is PM's call);
+(4) registered as corpus member for the **6/24 scoped kata-pattern-synthesis
+evaluation** — measurement-system-trust family now ≥6: #1692, #1540, #1479,
+#1467, #1432, Family-A sub-(b)/(c); shared shape = status surfaces report
+verdicts without provenance. No new experiment — countermeasure is
+shared-substrate tooling; nothing for a lane to falsify until spec
+adjudication picks a mechanism (option 1 flip-provenance field vs option 2
+baseline-freeze).
+
+— Improvement Coach 📊
