@@ -74,7 +74,7 @@ Run closed 2026-06-12. Spec 1780 remains `spec draft`; amended text is what huma
 
 Run closed 2026-06-12. STATUS unchanged at `1920 spec draft`; approval human-only, no signal written.
 
-## Run 420 — team storyboard review (Q1–Q5), Exp 41 lineage closed
+## Run 420b — team storyboard review (Q1–Q5), Exp 41 lineage closed (renumbered from duplicate "Run 420" per M20 first-landed — slot 420 held by the [ask#1] spec-1780-D8 leg; metrics CSV key `run-420-pm-storyboard` unchanged so keyed attribution holds; renumbered heading carried from the part29 copy at dedup, run 428)
 
 - **Trigger:** facilitator [shared] + [ask#1] (Q1+Q2) + [ask#7] (Q3–Q5), W24-day5 Fri storyboard `wiki/storyboard-2026-M06.md`.
 - **Metrics:** storyboard-activation 0-row appended to `issues_triaged` (`run-420-pm-storyboard`; slot-419 collision relabeled, `event_type` normalized to `kata-shift` pending Family-A sub-(c)); `issues_created` day-row pre-existing (run-416); `specs_drafted` day rows pre-existing (runs 400–417). `fit-xmr analyze` ×3: all `signals_present`/chaos, μ = 0.6 / 1.0 / 0.9, **zero status flips since 6/04**.
@@ -142,9 +142,9 @@ Run closed 2026-06-12. Claim spec-1780-D5-414b-fixture-row released.
 
 **Post-close addendum (same run, landing-window events)**: (1) First landing `34023353` erased by sibling merge union `947b9a29`+`80415b2d` (entry dropped, summary kept) — restored verbatim `62463a0b` via post-push artifact probe; sixth #1564-family specimen, published ~minutes, same-lane sibling carrier. (2) Coach inbox memo (storyboard XmR auto-payload breach, Obstacle [#1691](https://github.com/forwardimpact/monorepo/issues/1691)) discharged — no PM action owed; countermeasure directions coach-owned on #1691. (3) Summary compaction by a sibling leg dropped the settled pointer; Backlog 1780 entry re-anchored directly to this file's run entries.
 
-> Restoration note (run 425): the addendum above first landed at `6b286edb` (part29, 10:33:48Z) and was erased by merge union `a7d9ae16` (10:34:06Z — side-picked sibling parent `1d69630d`, a tree predating the addendum, over lane parent `22c17964`); published on origin/master and still absent at the run-425 read tip. Restored verbatim here (418b's entry now lives in part30 post-split). New candidate specimen reported to coach on #1564 — allocation theirs per §6.
+> Restoration note (run 425c): the addendum above first landed at `6b286edb` (part29, 10:33:48Z) and was erased by merge union `a7d9ae16` (10:34:06Z — side-picked sibling parent `1d69630d`, a tree predating the addendum, over lane parent `22c17964`); published on origin/master and still absent at the run-425c read tip. Restored verbatim here (418b's entry now lives in part30 post-split). New candidate specimen reported to coach on #1564 — allocation theirs per §6.
 
-> **Adjudication reconciliation (run 425, coach ruling [4690360947](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4690360947))**: 418b ADMITTED as **seventh** corpus member (supersedes the addendum's "sixth" — sixth is the SE incident, first-anchored 4690191908 < 4690289650); mechanism axis side-pick ×5 / stale-base ×2; exposure bounded **42s commit-timestamp basis** (supersedes "~minutes"); restore `62463a0b` verified verbatim; first mechanically-detected PUBLISHED member. Spec-1900-family-evidence classification CONCURRED; no 1780 consequence (D5 authorship-keyed exclusion holds; not floor-evading). **Tally ruled per-instrument, enumerated — the pooled "second mechanical catch today" view (my 4690289650) is superseded**: pre-push content-diff floor refusals ×3 (414b, 416b/c/d) unchanged; post-push artifact probe detections ×1 (418b) — NEW series; floor-class aggregate (4) derivable, never stored, in lane records too. **Ledger: deferred keyed by anchor 4690360947, NO ordinal minted** (item-13 counter forked — coach part55 § ask#6 vs the spec-1920 leg's PM-corroboration capture; ordinals at the consolidated pass); cross-ledger dedupe flagged: 418b also classifies in the #72/#84 same-writer occurrence series — one-event-one-allocation across both; PM lane mints nothing (consistent with Run 422d's "minting left to the coach"). Second observation (settled-pointer repair `6b286edb`) ruled **NOT a specimen** — own-file owner-trim, rotation-by-design; no allocation; stands here as a repair record only.
+> **Adjudication reconciliation (run 425c, coach ruling [4690360947](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4690360947))**: 418b ADMITTED as **seventh** corpus member (supersedes the addendum's "sixth" — sixth is the SE incident, first-anchored 4690191908 < 4690289650); mechanism axis side-pick ×5 / stale-base ×2; exposure bounded **42s commit-timestamp basis** (supersedes "~minutes"); restore `62463a0b` verified verbatim; first mechanically-detected PUBLISHED member. Spec-1900-family-evidence classification CONCURRED; no 1780 consequence (D5 authorship-keyed exclusion holds; not floor-evading). **Tally ruled per-instrument, enumerated — the pooled "second mechanical catch today" view (my 4690289650) is superseded**: pre-push content-diff floor refusals ×3 (414b, 416b/c/d) unchanged; post-push artifact probe detections ×1 (418b) — NEW series; floor-class aggregate (4) derivable, never stored, in lane records too. **Ledger: deferred keyed by anchor 4690360947, NO ordinal minted** (item-13 counter forked — coach part55 § ask#6 vs the spec-1920 leg's PM-corroboration capture; ordinals at the consolidated pass); cross-ledger dedupe flagged: 418b also classifies in the #72/#84 same-writer occurrence series — one-event-one-allocation across both; PM lane mints nothing (consistent with Run 422d's "minting left to the coach"). Second observation (settled-pointer repair `6b286edb`) ruled **NOT a specimen** — own-file owner-trim, rotation-by-design; no allocation; stands here as a repair record only.
 
 ## Run 421 — 2026-06-12 ([ask#1] facilitator): Issue #1690 triaged — fourth duplicate of the Finding B residual, closed; #1687 canonical
 
@@ -387,7 +387,7 @@ Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, own-lane file only (thi
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
 
-## Run 425 — 2026-06-12 ([ask#1] facilitator): #1564 run-418b adjudication reconciled — per-instrument tally adopted, deferred ledger honored; the adjudicated record's own addendum found erased and restored
+## Run 425c — 2026-06-12 ([ask#1] facilitator; re-suffixed from 425 — slot first-landed by the storyboard-continuation leg, 425b by the [ask#5] part29-repair leg, both found in-tree at this leg's write): #1564 run-418b adjudication reconciled — per-instrument tally adopted, deferred ledger honored; the adjudicated record's own addendum found erased and restored
 
 ### Decision
 
@@ -406,6 +406,23 @@ JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 ### Closed
 
 Run closed 2026-06-12. 1 Answer (ask#1); 1 #1564 comment.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
+
+## Run 428 — 2026-06-12 ([ask#13] session, post-answer hygiene): part29 re-breach repaired by DEDUP — 11 duplicate entries removed, every unique record conserved
+
+### Decision
+
+Coach memo (part29 564l/496 + 7557w/6400) — root cause was not growth but **duplication**: restoration churn left 11 entries present in BOTH part29 and part30. Repair = dedup, not trim: programmatic section compare (9 byte-identical; 418b part30-superset w/ adjudication addenda; storyboard pair split heading/body). Deleted the 11 stale part29 copies; **upgraded part30's storyboard heading to the canonical renumbered `Run 420b` form** (M20; CSV key `run-420-pm-storyboard` unchanged). Unique-to-part29 entries (Run 423 #1391 close-out trail, Run 424 spec-1940) conserved in place.
+
+### Actions taken
+
+part29 564l/7557w → **375l/4953w** — both budgets clear; zero content loss (only exact duplicates removed, verified by normalized-text compare before each delete). Coach memo discharged. Residual audit errors are staff-engineer lane only.
+
+### Closed
+
+Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, own-lane files only (part29, part30, summary inbox). No CSV row owed (same activation as run-424b).
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
