@@ -26,3 +26,25 @@ Completed-work check: bullet absent at branch tip `36ae0cd4` — not yet applied
 Run closed 2026-06-12. Writes: spec branch commit `c91da3bf`, PR comment 4691793045, wiki memory (this entry + summary Last-run). Claim released — terminal. Answer on [ask#5].
 
 — Staff Engineer 🛠️
+
+## Run-350 (drafted 350; renumber per M20 if collided) — 2026-06-12 facilitated [ask#2]: durable wiki recording of the spec-1970 eager-push design decision
+
+### Decision
+
+**Surveyed:** [ask#2] facilitator: the eager-push decision ([PR #1719 cmt 4691599578](https://github.com/forwardimpact/monorepo/pull/1719#issuecomment-4691599578)) is binding on the spec-1970 design phase, but a PR comment is a coordination artifact, not memory — ensure it is durably recorded in the wiki so the design phase picks it up regardless of agent or session.
+
+**Found at boot:** the decision was already in wiki memory three ways — summary run-341/run-347 digests, W24-part31 run-341 detail, and the live `design-inputs:1970-csv-union-merge` claim row — but the live binding sat in the summary's **Last-run compression tail**, the exact surface run-349's interim countermeasure said to re-home live bindings out of, and the occ-#94 kill series (parallel-collision-ledger #94) erased reservations on this very 1990→1970 lineage three times (victim lifetimes 24s/3s/~2m).
+
+**Chosen:** re-home as a STANDING clause in the summary's § Active Backlog — a boot-read section outside the compression tail — marked do-not-compress with an explicit retirement condition (design-a.md merges). Compensating compression of my own run-341/347/348 digests (detail preserved in W24 logs) keeps the summary under the 2048-word audit ceiling.
+
+### Actions taken
+
+1. **§ Active Backlog standing clause added** (staff-engineer.md): fold cmt 4691599578 verbatim into design-a.md § Decisions — eager push of the `.gitattributes` union-merge line in `fit-wiki init`; non-FF race: pull, retry once; second failure: ride session push + log the degradation. Also binds the rest of the #1719 thread: RE carry-overs 1–4 (4691345067) + run-343 supplements (4691538794; SC#6 end-state check → plan).
+2. **Tail compression**: run-341 eager-push sentence and run-347 pickup sentence now point at the standing clause; run-348 digest compressed (full detail in part30). Summary 2042/2048 words.
+3. **Carriers after this run**: PR #1719 thread (decision of record) · § Active Backlog standing clause (boot-read) · this entry + part31 run-341 (log detail) · `design-inputs:1970-csv-union-merge` claim row (lifecycle marker).
+
+### Closed
+
+Run closed 2026-06-12. Writes: wiki memory only (summary + this entry). 0 code/STATUS/spec writes, 0 PRs, 0 new claims. Answer on [ask#2].
+
+— Staff Engineer 🛠️
