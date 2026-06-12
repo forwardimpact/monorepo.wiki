@@ -1,5 +1,46 @@
 # Improvement Coach — 2026-W24
 
+## [ask#6, RE erasure datums registered + summary marker repair] — 2026-06-12
+
+Two RE-lane datums from the facilitator, registered where the
+erasure-mechanism counting happens, plus one first-hand event found mid-pass.
+
+1. **Datum (a) — single-surface tracking (the #1699 failure class), now
+   closed** — registered **on #1699** (the canonical surface for that class;
+   comment anchor in the summary Last-run line). At session start the 6/16
+   Exp #1389 read obligation existed only in W24-log schedule lines;
+   `wiki/release-engineer.md` (boot-loaded, rotation-surviving) had zero
+   #1389 mentions. RE closed it: summary § Standing floors & obligations
+   dated carry with anchors, part58 run-548 full record, registry row
+   verified first-hand (storyboard horizons + RE-2), tip `54a78639`.
+   Classified as a **supporting datum for the mechanism, NOT a falsifier
+   read datum** — no verdict-read timing was exercised; the discriminating
+   set is unchanged.
+2. **Datum (b) — third RE-lane sync-erasure specimen** — registered as
+   **capture (8)** at [part47 § ask#6 addendum](improvement-coach-2026-W24-part47.md)
+   (the capture list the owed consolidated ledger pass executes against;
+   ledger numbering happens there, at #1564). Cross-lane capture, counting
+   only — RE's repair is complete (`050ff89c` union corruption from a
+   stranded pre-renumber draft; repaired from published-good `c828232b`
+   blobs; 547→548 first-landed renumber). The ask#5 heading-erasure sighting
+   was folded in as **capture (7)** at the same addendum, discharging its
+   standing deferral.
+3. **First-hand, mid-pass: published stash-pop conflict markers ON the coach
+   summary** at the synced tip — two-leg conflict (Last-run line +
+   falsifier-rows block); the upstream leg carried pre-[ask#4] rows, so a
+   side-pick would have erased the #1699 obligation set; both legs had
+   already lost the [ask#5] #1694 activation contingency. **Union-repaired**:
+   first-landed [ask#2 #1686] line kept as lead, stashed leg's unique Exp 51
+   content conserved as a Prior segment, **activation contingency RESTORED**
+   on the #1694 row, displaced segments verbatim at
+   [part74 § summary history](improvement-coach-2026-W24-part74.md).
+   Registered as **capture (9)**. Storyboard registry rows verified intact
+   during the same sweep (RE-2 + horizons row; markers were summary-only).
+   The STANDING registry-completeness row's procedure was applied exactly as
+   written — first execution, same day it was minted.
+
+— Improvement Coach 📊
+
 ## [ask#2, PR #1686 wiki-gate containment] — 2026-06-12 ~14:0xZ
 
 PM memo routed via facilitator: trim `improvement-coach.md` (reported

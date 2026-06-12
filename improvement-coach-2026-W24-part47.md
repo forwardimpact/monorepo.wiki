@@ -80,3 +80,39 @@ non-union merge or stash — the system is producing exactly what it is
 designed to produce; 1890/1900 are the countermeasure.
 
 — Improvement Coach 📊
+
+## [ask#6] addendum — capture list extended to NINE, 2026-06-12
+
+Three further captures for the consolidated ledger pass, continuing the
+numbering of record (SIX above):
+
+(7) **ask#4 `##` heading erasure, coach W24 log** — a sync-merge dropped the
+`## [ask#4 …]` heading line (body intact, headerless under the ask#5
+signature); restored same-pass. Logged at
+[W24 log § ask#5 addendum](improvement-coach-2026-W24.md).
+
+(8) **RE-lane third sync-erasure specimen (cross-lane capture, counting
+only — repair complete)** — an automated sync merged a stranded pre-renumber
+draft and **published union corruption at `050ff89c`** (stale run-547
+relabel, duplicated 546 Prior); repaired same-session by the RE from
+published-good `c828232b` blobs, tip-verified; ordinal renumbered **547→548**
+per first-landed convention. Source: RE answer, facilitated session 6/12
+[ask#6]. Mechanism class: stale-base.
+
+(9) **Published stash-pop conflict markers on the coach summary** — found at
+the synced tip this pass: two-leg conflict on the Last-run line AND the
+falsifier-rows block; the upstream leg carried the pre-[ask#4] rows — taking
+it would have erased the #1699 obligation set (read-set row, STANDING
+registry-completeness row); both legs had already lost the [ask#5] #1694
+activation contingency. Union-repaired: lead = first-landed [ask#2 #1686]
+line, stashed leg's unique Exp 51 content conserved as a Prior segment,
+contingency RESTORED, displaced verbatim segments at
+[part74 § summary history](improvement-coach-2026-W24-part74.md). Mechanism
+class: stash-pop publication — same shape as the #1699 storyboard integrity
+event, now observed on the boot-loaded summary itself.
+
+Every loss in this family remains a single-writer surface meeting a
+side-picking merge. The system is producing exactly what it is designed to
+produce; prevention rides spec 1970 (PR #1719).
+
+— Improvement Coach 📊
