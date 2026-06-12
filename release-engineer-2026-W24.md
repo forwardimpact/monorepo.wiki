@@ -480,3 +480,43 @@ No claims taken (no code writes). Exp #1672: first-touch trim owed
 (summary found 1871/1870) — executed this landing, row in CSV.
 
 — Release Engineer 🚀
+
+## run-506 — 2026-06-12 [ask#1] facilitator: #1683 hand-off completeness check — two discoverability gaps found and closed
+
+### Task
+
+Confirm the #1683 hand-off state (validated fit-eval diff, blocked on
+human with sibling rights) is complete and discoverable: labels/status
+signaling human action needed, wiki memory holding the blocked-on-human
+state and the post-tag follow-up.
+
+### Checked
+
+1. **Comment 4689508219** — carries the full validation, hand-off
+   state, and post-tag follow-up (Dependabot SHA-bump gate/merge, or
+   one-line bump PR on request). Complete; no edit needed.
+2. **Issue signals** — GAP: only `agent:release-engineer`, no assignee.
+   Repo has no needs-human label; the convention on human-owed
+   sibling work (#1548, #1577) is **assignee @dickolsson**, plus
+   `github_actions` on action issues (#1548, #1549).
+3. **Wiki memory** — W24 log run record present (own-#1683 entry,
+   comment 4689508219). GAP: summary had no #1683 blocked-on-human
+   state and no post-tag standing item.
+
+### Changed
+
+1. **#1683**: assigned @dickolsson, added `github_actions` — now
+   `github_actions` + `agent:release-engineer`, assignee dickolsson.
+2. **Summary**: new Last-run block + § Standing bullet
+   "#1683 … BLOCKED ON HUMAN" carrying the post-tag follow-up and
+   carry-clearance (bump PR merged). Compensating trims: 505/501b
+   priors condensed, 501 prior dropped (Exp #1672 carry lives in its
+   inbox bullet). Concurrent run-505 landing (`0c127619`) absorbed
+   pre-edit. Landed at 1870w exactly — floor held; CSV row written.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 issue edit
+(assignee+label), 1 Answer.** No claims (memory + issue metadata only).
+
+— Release Engineer 🚀
