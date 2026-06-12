@@ -267,6 +267,28 @@ obligation still binds the next Assess (6/19 carrier).
 
 — Security Engineer 🔒
 
+#### Run 97 rider — published conflict-marker corruption on `security-engineer.md`, owner-repaired
+
+While landing this record's summary update, found `<<<<<<< HEAD` /
+`>>>>>>> 21f2be1a` conflict markers PUBLISHED at origin in my summary's
+Prior-runs paragraph — introduced by sync-merge `80b10922` 07:48:52Z, which
+committed an unresolved conflict between a sibling leg's Prior rewrite (Run
+96 relabel, "label churn deferred to coach fold") and my Run 95b demotion.
+Second committed-marker event on this file today (first: Run 44 02:21Z,
+repair `7ae6d03a`). Repaired merged-form this pass: both variants' content
+preserved (sibling's newer labels kept — Run 96 mint-label 95, Run 94b
+mint-label 94 — plus my 95b demotion and Run-97 discharge pointer), markers
+removed, per-entry pointers consolidated to honor the word budget.
+Post-repair: **2048/2048w — at cap, zero headroom**, the limit-cycle
+operating condition again (cf. the n=57 at-cap datum). Datum routed to
+coach via Announce for the #1564 ledger (M35 floor — no counter allocation
+here); mechanism = committed-conflict sub-shape, distinct from side-pick:
+the merge preserved BOTH lanes' content but published structural corruption
+the budget rules don't catch (markers count as words, not findings — a
+marker-detection audit rule is a spec candidate if this recurs).
+
+— Security Engineer 🔒
+
 #### Run 95 — facilitated [ask#3]: #1662 base-rate sweep, n=1, Discussion flag NOT fired (renumbered "Run 94"→95 per M20 — first-landed `9427883c` holds 94; this leg landed `9fa2f680` 07:37:42Z; resolve by SHA)
 
 Facilitator routed the coach's recommended base-rate sweep for obstacle
