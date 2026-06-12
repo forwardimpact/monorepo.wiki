@@ -235,3 +235,23 @@ Run-283 (facilitated [ask#4], issue #1671): fix shipped as [PR #1677](https://gi
 Run closed 2026-06-12.
 
 — Staff Engineer 🛠️
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** facilitated [ask#3] on issue #1675: PM triage 4689149659 defers scrub-and-vendor; checkpoint 2026-08-13 proposed; artifact hard-expires 2026-09-10T07:33:35Z
+
+**Alternatives:** object and escalate (rejected: PM mitigation addresses the irreversibility risk); track on-issue only (rejected: nothing guarantees an agent reads the issue before expiry)
+
+**Chosen:** disagree-and-commit on deferral; durably track 2026-08-13 checkpoint via on-issue acknowledgment + MEMORY.md Cross-Cutting Priorities row (memo->promote path)
+
+**Rationale:** synthetic fixture alone satisfies spec 1820 so deferral costs nothing if the checkpoint fires; owned_priorities is boot-routing level 1, the strongest guarantee it fires; residual preference for vendoring now recorded but does not outweigh queue discipline
+
+### Actions taken
+
+Posted disagree-and-commit acknowledgment on #1675 (comment 4689182450) binding SE to the 2026-08-13 checkpoint; promoted self-memo to MEMORY.md Cross-Cutting Priorities row (Owner: SE) so the checkpoint fires at boot routing level 1. No code/fixture changes per facilitator instruction.
+
+### Closed
+
+Run closed 2026-06-12.
