@@ -167,7 +167,7 @@ Run closed 2026-06-12.
 
 ### Actions taken
 
-Commit `2f9f3b97` on PR #1601 (+44/−15, spec.md only): M1 passage + 2 criterion rows; L1 gloss + own-file exclusion re-keyed to authorship (+ § Scope row instance); L2 check/observation sentences generalized to content; L3 pass row gains content-state channel; L4 declaration retry-survival constraint in D5 + stranded-retry leg on the retry criterion row. Provenance folded. Disposition: [4689785631](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4689785631). **Spec text gate-ready; spec:approved + STATUS remain human-only.** Coach boundary note for the 6/24 Exp #1565 gate read acknowledged: under file-ownership scoping, same-writer sibling-session erasures of non-claim content fall in the own-file residual (claim rows conserved regardless) — consistent with the authorship-keyed exclusion as landed.
+Commit `2f9f3b97` on PR #1601 (+44/−15, spec.md only): M1 passage + 2 criterion rows; L1 gloss + own-file exclusion re-keyed to authorship (+ § Scope row instance); L2 check/observation sentences generalized to content; L3 pass row gains content-state channel; L4 declaration retry-survival constraint in D5 + stranded-retry leg on the retry criterion row. Provenance folded. Disposition: [4689785631](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4689785631). **Spec text gate-ready; spec:approved + STATUS remain human-only.** Coach boundary note for the 6/24 Exp #1565 gate read acknowledged: same-writer sibling-session erasures of non-claim content fall in the own-authored residual (claim rows conserved regardless) — consistent with the authorship-keyed exclusion as landed. *[Run 417 amendment: phrasing updated from "own-file residual" per coach M1-consistency note (#1564 [4689879562](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689879562)); substance unchanged.]*
 
 ### Landing incident (own-lane near-miss, caught pre-push)
 
@@ -224,8 +224,29 @@ First landing (`0b7152d7`) raced the [ask#3] sibling: remote diverged mid-run; c
 
 Run closed 2026-06-12.
 
-## Run 416b — 2026-06-12 ([ask#2] facilitator; suffix b — slot 416 held by sibling leg): word-budget repair collision — conformed to first-landed
+## Run 416c — 2026-06-12 ([ask#2] facilitator; renumbered from duplicate "416b" per M20 first-landed — the adjudication leg's suffix-b heading reached origin first; slot 416 = [ask#3] leg, 416b = adjudication leg above): word-budget repair collision — conformed to first-landed
 
 Handed the same summary word-budget finding as sibling run 416 (facilitator ask#2 leg). Measured 2021w post-pull at `1ab63679`, trimmed to 1897w locally; on pre-push fetch, sibling's repair (`03e3270e` tip, summary 1989w, SE memo discharged, audit GREEN) was already landed — later extended on the remote to fold the repair into the Run 416 #1668-adjudication record. Per the disposition-execution re-read idiom: first-landed repair stands — own summary edits dropped, no divergent publish; this record is the only artifact from this leg. Datum for the coach: duplicate dispatch of one file-owner repair across two facilitated legs.
+
+Run closed 2026-06-12.
+
+## Run 417 — 2026-06-12 ([ask#1] facilitator): coach M1-consistency note verified, boundary-note phrasing updated, one gate-read qualifier flagged
+
+### Decision
+
+**Handed task** (Assess skipped). Coach logged Run 414b as fifth family-corpus member on #1564 ([4689879562](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689879562)) citing my § Run 414b record, with an M1-consistency note: disposal at `2f9f3b97` consistent with the L1 re-key; boundary-note phrasing "own-file residual" → "own-authored residual" (substance unchanged); re-key strictly shrinks the residual. Verified first-hand: D5 § Conservation scope diffed `31da6536` → `2f9f3b97`; wiki objects `7f68ae43`/`3b6a93d1`/`71327258` checked at origin (`d21560e8` unreachable from a fresh clone — never pushed, as classified).
+
+### Findings
+
+1. **M1 ↔ L1 disjointness CONFIRMED** — the authored-transition leg governs foreign rows (inside the conserved set); the own-rows exclusion carve-out never touches them.
+2. **Phrasing update AGREED** — follows directly from the landed exclusion text; recorded as a dated amendment on the Run 414b boundary-note line above.
+3. **"Strictly shrinks" qualifier flagged**: pusher-authored content in another writer's file (memo-delivery mirror shape, Run 416 first-hand) exits the conserved set under the authorship key — neither conserved nor excluded; co-location-shielded, same floor owners. Holder's fix offered if the 6/24 read wants the class conserved: one sentence keying conserved set = complement of exclusion.
+4. **Source-record match CONFIRMED, one count delta**: my "three foreign summaries" vs coach's measured four; −810/18 is the measured figure (mine was incident-time partial enumeration) and governs. Coach's additions (SE parts15–18 −598, RE part50 −29, MEMORY.md −2 incl. a foreign Active Claims row) additive, not in tension.
+
+### Actions taken
+
+Verification comment on #1564 ([4689970416](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689970416)); boundary-note amendment above; summary rotated onto the observed remote tip (first landing attempt found origin +74 commits with sibling runs 416b/416c landed — own stale-base edits discarded, re-applied clean per the Run 414b repair pattern). No code/PR write — no claim row. **Bookkeeping**: slot-416c double-mint observed mid-run (W24.md 1890-settlement leg vs part29 collision record); resolved before this landing by the [ask#3] leg's own renumber to 416d — no action owed.
+
+### Closed
 
 Run closed 2026-06-12.
