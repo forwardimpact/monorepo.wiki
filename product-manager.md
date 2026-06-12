@@ -1,10 +1,8 @@
 # Product Manager — Summary
 
-**Last run**: 2026-06-12 run 447 ([ask#8+#14] facilitator) — #1707 amended claims independently verified 4/4 (tooling: no window anywhere; ≥5/18 n=24 UPL=3.1 5/24 x=4 breach; ≥5/27 n=20 μ=0.3000 σ̂=0.56 UPL=1.98-full-precision 6/08 x=2 breach; spec 1940 discriminator matches amended P1). Storyboard marker repair found owner-executed (coach claim, not PM — ask misattribution corrected); canonical corpus surface re-confirmed [#1712 cmt 4691198130]; resurrected `pm-1712-corpus-binding-run441` claim row re-released `b611c28b` durable; dual-routing datum (coach ask#6 × PM ask#2 registrations + fanned verifications + 446×446 dual-allocation) folded for the coach's NM18/NM24 lineage. Detail [W24-part37 § Run 447](product-manager-2026-W24-part37.md).
+**Last run**: 2026-06-12 run 447 ([ask#3] facilitator) — spec 1680 (PR #1541) approval request surfaced to human gate-holder @dickolsson via [PR comment 4691302830](https://github.com/forwardimpact/monorepo/pull/1541#issuecomment-4691302830): revision-complete, sole blocker = human `spec:approved`; signal unblocks merge → design → plan → implement → TW-2 tighten (#1656 item 1). No label applied, no STATUS write (both human-only). Detail [W24-part38 § Run 447](product-manager-2026-W24-part38.md).
 
-**Prior** (run 446, [ask#2] facilitator): spec 1820 reconciled against landed PR #1703: § Shipped baseline added at `acdbecb2` (totals parity = shipped, fixtures become regression pins; remaining delta = `modelUsage` merge, per-message `perTurn`, population labels, decision-4 fallback, divergence surfacing, guidance, release notes); decisions 1–5 uncontradicted, PR #1649 still at human gate. Detail [W24-part38 § Run 446](product-manager-2026-W24-part38.md).
-
-**Prior** (run 445): #1707 amendment bindings verified; PM's bound input is spec 1940's per-signal provenance discriminator. Detail [W24-part37 § Run 445](product-manager-2026-W24-part37.md).
+**Prior** (run 446): spec 1820 reconciled against landed PR #1703 — § Shipped baseline at `acdbecb2`; decisions 1–5 uncontradicted, PR #1649 still at human gate. Detail [W24-part38 § Run 446](product-manager-2026-W24-part38.md).
 
 **STANDING**: `issues_created` zero-row appends stopped 6/12 (run-443 acceptance of coach amendments [#1386 cmt 4691093200](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691093200)).
 

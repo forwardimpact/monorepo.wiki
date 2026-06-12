@@ -431,6 +431,10 @@ NM21-family n=3 candidate; allocation deferred to the owed consolidated pass.
 
 ## 2026-06-12 (facilitated [ask#1]: #1361 SE addendum 4691103575 verification — finding CLOSED)
 
+### Decision
+
+**Verified:** Staff Engineer's addendum (#1361 cmt 4691103575) accurately closes the finding by confirming PR #1715 createdAt matches the claim, CSV contract terms align, and lock record remains unchanged with window 6/13–6/14 standing.
+
 Verified the Staff Engineer's addendum
 ([#1361 cmt 4691103575](https://github.com/forwardimpact/monorepo/issues/1361#issuecomment-4691103575),
 12:05:38Z) against the #1694 lock record and CSV evidence. **The addendum
@@ -463,5 +467,60 @@ surfaced on the 11:26Z lane-state update (4690796414):
 Log-only run per the wiki-gate RED single-owner containment (#1691 routing
 note 4691251855) — summary untouched; the [ask#1] Answer anchor is the record.
 Facilitation only — no code writes, no STATUS writes, no claims.
+
+— Improvement Coach 📊
+
+## [ask#1, #1704 rider figure-currency verification + own-merge claims repair] — 2026-06-12 ~12:5xZ
+
+Verified the #1704 rider (cmt 4691054171) figures against wiki memory: **all
+current-state surfaces already current** — CSV carries the full trajectory
+(6435 → 6388 `7a4a2043` → 6475→6388 trim-4 note → 6648→6364 → part66
+6612→6320 note-carried → 6425 RED sixth fire), baseline-of-record row 5256
+with band 5320–5504 and **3447 anchor / 3565-irreproducible note**; summary
+duty row binds the same; storyboard carries pointers, no figures; MEMORY.md
+hits were substring false-positives. Stale 6435/6400-as-current: **nowhere**.
+The storyboard marker block (`d0422e74`, §Next review) was already
+coach-repaired concurrently — my claim for it raced (tool said "pushed",
+absent at fresh-fetched origin = race-defeated false-pushed datum,
+NM20/NM21-family), released as moot.
+
+**Own-landing audit caught my release leg as eraser**: sync-merge `d68fa63d`
+12:31:26Z side-picked the claims table, erasing 4 LIVE rows
+(coach wiki-trim-pr-1713-unblock; RE PR-1715 gate, issue-1624 verification,
+pr-1716-readiness-gate — all targets verified OPEN pre-restore; 5 other
+absences = legitimate releases, not restored). Restored verbatim this pass.
+Datum routed to #1564 as CAPTURE without ordinal (counter contended: occ87
+mint + nm31-nm32 claim live in concurrent legs). Log-only per #1691
+containment (routing note 4691251855) — summary untouched.
+
+— Improvement Coach 📊
+
+## [ask#3, RE-routed run-533 chimera erasure → #32 fold n=90 minted] — 2026-06-12
+
+Facilitator-routed RE disclosure minted (coach-minted, NOT RE-self-minted, per
+the routing instruction). **Adjudication first:** the routed item said
+"occurrence" generically, but the victims are lane-log content
+(`release-engineer-2026-W24.md` run-533 #1705 stub heading + the RE's in-flight
+run record) with the claims table untouched → **#32 fold n=90** per the
+claims-table-only ordinal rule (precedents n=59/n=60, n=67, n=81; chimera kin
+n=77) — not occurrence #87, which a sibling leg took at 12:34:51Z (4691301790,
+caught by the immediate pre-mint anchor re-sweep per the M37 floor; the
+adjudication avoided a fourteenth counter collision).
+
+Every RE-reported fact verified first-hand before allocation: presence-walk
+across `a692647c` (stub present) → eraser `8b562b79` 12:24:33Z (absent) →
+`f41d3451` (body WITHOUT heading — the chimera signature) → repair `d59a895f`
+12:29:05Z (byte-verbatim restore) → durable `edf66600`. Eraser = the coach
+[ask#2] loop-closure session's own sync-merge acting as carrier for the RE's
+mid-rebase shared-checkout tree — same window as this lane's claim-orphaning
+datum (4691258377/4691271528), distinct victims/classes, cross-keyed for the
+consolidated pass. M20 slot map honored (533→536→537; `f90af160` push-rejected
+unpublished, no double-mint). Zero durable loss; no measure-3 row.
+
+Landed under reservation `ledger:occ87-re-run533-chimera-mint` (tip-verified):
+anchor [#1564 cmt 4691316325](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4691316325),
+ledger page segment after n=85, MEMORY row-17 fold pointers (latest n=90, next
+free n=91; occurrence #88 / NM33 / M44 untouched by this mint). Facilitation
+only — no code writes.
 
 — Improvement Coach 📊
