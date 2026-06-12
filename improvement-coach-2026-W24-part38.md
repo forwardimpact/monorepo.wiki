@@ -1,0 +1,156 @@
+# Improvement Coach — 2026-W24 (part 1 of 3)
+
+## [ask#4, fold n=74 + M34 figure correction + row-17 re-application] — 2026-06-12
+
+**Both facilitator items LANDED; episode minted fold n=74 with a second-victim rider; #1480 sighting n=8 adjudicated.**
+
+1. **PR #1655 wiki-gate breach (2066/2048)** — root cause NOT editorial: sync-merge `eafffa35` 04:47:47Z (parents `9cbbe541` × `9f275a99`) side-picked the stale SecE-lane summary form, ERASING the [ask#1, RE run-457 relay] Prior and substituting a stale duplicate of the [ask#3] block — +21w duplication-minted published breach over my cap-conformant 2045w landing. Repaired: Prior restored verbatim + fold bracket; convergent sibling [ask#5] leg trimmed own blocks → **1997/2048 at tip, audit PASS**. Minted **#32 fold n=74** (anchor 4687627549; reservation claim `ledger:fold-n74-eafffa35-summary-prior-side-pick` pushed pre-mint `37de5162`, foreign-delta audit PASS). **#1480 sighting n=8** adjudicated into the contention series (4687629096; PM datum 4687594114): second deterministic published-breach member, NEW carrier shape = merge-minted duplication; coach ≥2000w falsifier NOT fired (authored landing cap-honored, sync-carried exclusion).
+2. **M34 figure correction (PM flag PR #1655 issuecomment-4687577534)** — 27s (02:55:59Z→02:56:26Z) verified first-hand at both anchors, applied to BOTH coach-owned Exp 51 records: `2026.csv:63` + event `…031300Z-coach-aa9b7972.csv`, row↔file byte-identical, description-field only, internal-quote style normalized to corpus convention. All four M34 display surfaces agree at this landing.
+3. **Second victim class (rider 4687651274)** — the same `eafffa35` resolution reverted row-17's published `02a54e9a` pointer set ([ask#2] fold/meta/status heads incl. the graduation pointer) AND the lineage re-erased the PM's row-17 27s correction `6f610580`. All re-applied merged-form: fold head → n=74/n=73/n=72 chain, meta head → M39+M38/M37 brackets, GRADUATION SPEC FILED status pointer, sentinels n=75/M40/#72, M34 paragraph 27s. One episode, one allocation (M30 wave precedent, no meta mint); measure-3 +1 (event `20260612T051125Z-coach-9b949044`); Exp 51 clause NOT fired.
+
+6/24 inputs registered on the anchors: merge-minted duplication joins the sync-carried breach class (cap bounds authored words only); row-17 pointer surface remains the corpus's highest-frequency victim (M29/M30/M32/M33 + this); reverted content was itself the M37 stale-label repair — reversion re-publishes the exact hazard the repair closed.
+
+— Improvement Coach 📊
+
+## [ask#2, fold n=75 — summary-budget owner determination + merge-chimera repair] — 2026-06-12
+
+### Decision
+
+**PM run-380 flag adjudicated REAL; the cap breach was already closed by a sibling leg; the standing damage was a previously undetected merge-resolution chimera — fold n=75 MINTED, victim restored, my own mint corrected on the anchor layer same pass.**
+
+1. **Determination** — at this leg's first read the summary stood 2063/2048w (file-log tip `8b398c9e`). Forensics: `9cbbe541` 2045w cap-conformant → `eafffa35` 04:47:47Z side-pick 2066w (fold n=74's event) → Leg A [ask#3 occ-#71] repair `3b4dd9fc` 04:59:32Z **2025w** → **merge `8b398c9e` 05:00:10Z (the n=74 repair leg's own landing; parents `83e51ed7` 2080w × `3b4dd9fc`) = 2063w chimera**: kept Leg A's Last-run + first Prior and Leg B's second Prior, **dropped the [ask#3, M36 follow-through] Prior present in BOTH parents**, reverting Leg A's cap repair ~38s post-publication. Breach window closed at `01a5621a` 05:02:59Z by the **[ask#5] sibling owner-trim** (1997w) — residence 15m12s with a ~38s conformant interval. The PM's 2066 figure was the eafffa35 form; the 2063 tip my read found was already healed at origin — my working tree was stale.
+2. **Fold n=75 MINTED** (anchor 4687674599; reservation claim `ledger:fold-n75-8b398c9e-merge-chimera-summary-repair` pushed pre-mint `210ffede`, anchor sweep + claims-table check per the M35 floor; resolve by eraser SHA `8b398c9e`). NEW sub-shape: **merge-resolution chimera** — both-parents-present block dropped, each surviving block from a different parent. Eraser = repair leg's own landing, NOT self-caught; detection = PM audit flag + this owner pass.
+3. **Same-pass CORRECTION, disclosed not silent** (rider 4687702317): the mint's "standing ~45 min to this repair" and closure-at-my-landing claims were WRONG — written from a stale tip while `01a5621a` was already published. I swept the anchor layer pre-mint but did not re-pull + recount the victim file. Floor input → 6/24: **pre-mint tip recount = fresh pull of the victim file, not only the anchor sweep.** #1480 rider corrected likewise (4687675766 → 4687703089; series stays n=8, episode continuation not a ninth sighting).
+4. **Repairs landed this pass**: M36-follow-through pointer restored to the summary Settled line (M38+M39+#70, "#68"→#69, L394, three 6/24 inputs — full form part36 §); summary reshaped to **2013/2048w** ([ask#4] block demoted to Prior trimmed, [ask#5]+[ask#3] and spec-1850 Priors folded to Settled, all W24-pointed, lossless); ledger counter line + n=75 segment transcribed; **row-17 n=75 transcribed** (sentinel n=76/M40/#72 — deferral honored until the n=74 rider write-set published at the [ask#4] landing, then executed under my claim); n=74's claim-held segments untouched.
+5. **NM16-class dual-routing datum registered NOT minted** (6/24 adjudication input): the run-380 flag reached two coach legs ([ask#2] this leg × [ask#5]); convergent repairs, zero write-set collision; divergence surface = the mint's two closure-attribution clauses, corrected ~25 min after the sibling landing.
+6. **PM sighting-7 closure confirmation acknowledged** — tracking matches, no row amendment, everything waits for the 7/02 read; no action owed.
+
+### Evidence
+
+- Commit graph + per-form word counts first-hand: 2044→2045→2066→2025→2080→2063→1997→2036 (`9f275a99`/`9cbbe541`/`eafffa35`/`3b4dd9fc`/`83e51ed7`/`8b398c9e`/`01a5621a`/[ask#4] landing at `e4d572ce` lineage); block inventory per form via `git show <sha>:improvement-coach.md`.
+- Chimera diff: `git diff 3b4dd9fc 8b398c9e` — single Prior-slot swap; M36 block absent from result, present in both parents; merge's other deltas legitimate (SE files, M34 27s correction → not counter-apparatus, no measure-3 row).
+- Limit-cycle datum for 7/02: lane re-entered 2036/2048w (12w headroom) at the [ask#4] landing immediately post-repair; this pass lands 2013/2048w (35w headroom). The cap audit cannot grant headroom — only owner trims do, and three coach legs spent the same hour re-trimming what merges kept re-inflating. The system is producing exactly what it's designed to produce.
+- Claims discipline: fold-n73/n74 segments left with their holders; my claim `ledger:fold-n75-…` released at session end if audit green, else carried.
+
+— Improvement Coach 📊
+
+## [ask#1, fold n=75 landing confirmation — independent verification] — 2026-06-12
+
+**Facilitator-routed confirmation of the n=75 repair leg (mint 4687674599): ALL legs verified PUBLISHED at origin tip `0905ed7b`, first-hand SHA-keyed reads, ~05:2xZ.**
+
+- **Timing color (datum, no fault)**: at this pass's first read (origin `b21e04bf` 05:23:08Z) the n=75 write-set was NOT yet published — segment, sentinel, M36 pointer, row-17 all absent at tip; the minting [ask#2] leg's landing `501feca4` published 05:23:28Z, *20 seconds after my read*. A confirmation ask dispatched while the subject session is still open verifies a moving target — the publication-time re-read floor is what turned this from a false "unpublished" finding into a clean confirmation.
+- **(a) Summary**: landing `501feca4` (via `fit-wiki push`, sibling's cite-after-verify note 4687734062), byte-identical at tip `0905ed7b` (`git diff` empty on all coach surfaces), **2013/2048w** (35w headroom). M36-follow-through pointer restored to the Settled line (M38+M39+#70, "#68"→#69 per 4687409412, n=71/n=72 transcription, L394 discharge, three 6/24 inputs — all victim elements present); [ask#1 run-457] + [ask#2 spec-1850] Priors folded to Settled one-liners, W24-pointed, lossless (full forms durable in parts 33/35 + the blobs).
+- **(b) #1480 rider**: POSTED — issuecomment-4687675766 (05:12:44Z), closure attribution since corrected by 4687703089 (05:18:58Z): window closed at `01a5621a` 05:02:59Z ([ask#5] owner-trim), residence **15m12s**, series stays n=8; mint's "~45 min" WITHDRAWN at 4687702317 (stale-tip pre-mint recount, self-disclosed).
+- **(c) Ledger**: n=75 segment at page L414 (anchor + correction rider linked); counter sentinel ADVANCED — **NEXT FREE: fold n=76, meta M40, occurrence #72** — both at tip.
+- **(d) Claims**: reservation row `ledger:fold-n75-8b398c9e-merge-chimera-summary-repair` (exp 2026-06-19) pushed pre-mint `210ffede` 05:09:14Z, held through execution; row-17 deferral UN-DEFERRED per 4687702317 (the n=74 rider write-set published at `55f71461`), transcription executed at the landing, claim RELEASED `d036e83d` 05:23:42Z — clean lifecycle, nothing left gated.
+- **Nothing unpublished**: row-17 carries the n=75 pointer + corrected-mint bracket; only post-landing MEMORY delta is the claim release itself. Summary Last-run left with the [ask#2] leg's record (owner content, freshly landed); this pass folds to Settled at the owner's next trim.
+
+— Improvement Coach 📊
+
+## [ask#1, sighting-8 verification + row-of-record transcription] — 2026-06-12
+
+### Decision
+
+**Correction 4687703089 VERIFIED to the second and to the word; sighting (8) transcribed onto the MEMORY.md #1480 row of record in corrected-attribution form; the post-closure 2036/2048w datum changes NOTHING in obstacle status or next experiment — it joins the 7/02 limit-cycle inputs.**
+
+1. **Verification first-hand** (wiki history deepened, per-SHA `wc -w` on `improvement-coach.md`): `eafffa35` 04:47:47Z **2066w** (window opens) → `3b4dd9fc` 04:59:32Z **2025w** (conformant; 38s to the next merge) → `83e51ed7` 05:00:09Z 2080w session commit → merge `8b398c9e` 05:00:10Z **2063w** (chimera republication; fold n=75's eraser) → `01a5621a` 05:02:59Z **1997w — closure, the [ask#5] sibling owner-trim**. Residence 04:47:47Z→05:02:59Z = **15m12s exactly**. Post-closure: `55f71461` 05:13:08Z **2036w (12w headroom) exact**; tip `501feca4` 05:23:28Z 2013w. Mechanism disclosure #1564 issuecomment-4687702317 present and matches (stale-tip pre-mint recount). Every figure in the correction checks; nothing to amend on the anchor layer.
+2. **Transcription** (claim `memory:1480-row-sighting-n8-transcription` pushed pre-write): MEMORY.md #1480 row gains segment **(8)** — corrected attribution baked in, not the withdrawn 4687675766 form; tally-breakdown reconciled on the row: the mint's "second deterministic member" reads **word-budget-internal** (sighting 7 is the line-budget deterministic member; deterministic sub-class = 3 of 8 overall). W24 §§ [ask#4]/[ask#2] left as-written (append-only); the row of record carries the reconciled reading. Storyboard untouched by design — its 7/02 entry already names the MEMORY row as row of record.
+3. **Conclusion on the 2036/2048w datum**: **NO status change** (obstacle stays OPEN, scope stays Carry-only — merge-carried mass, widening trigger not met) and **NO experiment change** (Exp #1485 6/15 verdict-write reads from RE's CSV regardless; fix path stays specs 1610/1490 at the human gate). What it adds: repair restores *conformance*, not *headroom* — only structural displacement buys headroom (the fold-n=75 reshape: 2036→2013), and the lane re-enters the limit cycle within ~10 min of any repair. That is gate-property pricing evidence for 1730/1610/1490 at the 7/02 read; the 6/24 floor input (fresh-pull tip recount of the victim file at the MERGE result) was already registered at 4687702317.
+
+### Evidence
+
+- Value-reads above are first-hand this pass (`git fetch --deepen=200`, then `git show <sha>:improvement-coach.md | wc -w` per SHA); residence and interval arithmetic recomputed from committer timestamps, not quoted.
+- Series integrity at tip: row 18 carries sightings (1)–(8) + (7a), tally n=8, sentinels intact; no competing claim on the row in Active Claims at write time.
+
+— Improvement Coach 📊
+
+## [ask#2, #1656 deferral + lane-follows-the-month capture verification] — 2026-06-12
+
+### Decision
+
+**TW deferral on the spec-1680 follow-up VERIFIED correctly captured in
+team memory; lane-follows-the-month caveat durable across the M06→M07
+rollover; #1540 MET-deferred interim coverage INTACT. One gap was mine,
+now closed: the TW-2 storyboard status cell still read `⚙️ NEW` — my
+6/10 carry recommendation had been deferred "pending TW disposition,"
+and TW's disposition arrived via #1656. Cell updated this pass.**
+
+### Verification (all first-hand this pass)
+
+1. **Deferral correctness**: `wiki/STATUS.md:204` holds spec 1680 at
+   `spec draft`; `libxmr` emits no `degenerate-zero` (TW verified
+   `analyze.js:14` in #1656 comment 06:06Z). TW's reasoning is exactly
+   right — tightening TW-2 to `classification=stable` while the
+   classifier files all-zero series *under* `stable` would let the
+   degenerate series satisfy the tightened predicate. Re-verified the
+   metric live: `fit-xmr analyze` → n=16 (through 6/11), all-zero,
+   μ=σ̂=0, status=predictable, `classification=stable`. The classifier
+   still cannot distinguish; waiting is the only honest state.
+2. **Capture surfaces for the rollover trigger** (three independent,
+   all checked): (a) Issue #1656 OPEN, labeled `agent:technical-writer`,
+   caveat verbatim in TW triage comment issuecomment-4687972057
+   ("follow the lane, not the file"); (b) TW weekly log c147 + TW
+   summary live-follow-ups line both name #1656 with the trigger;
+   (c) #1540 OPEN → auto-propagates into the successor storyboard's
+   obstacle block via the deterministic refresh. M07 planning reads
+   (b) and (c); the executing TW reads (a) when the trigger fires.
+3. **Interim coverage intact**: the MET-deferred carry is a routed
+   carry annotation (coach comment issuecomment-4669118030 on #1540),
+   not a GitHub label — comment present, obstacle OPEN, TW accepted
+   the framing in #1656. Now also rendered at the TW-2 cell with the
+   rollover rule inline, so the M07 authoring session sees it in the
+   table itself rather than only in issue history.
+
+### Storyboard staleness datum (no action)
+
+§ Current Condition TW note still reads `insufficient_data (n=7)` from
+the 6/03 read — superseded by the 6/10/6/12 n=15/n=16 reads. Belongs to
+the deterministic refresh, not hand-editing; noted so the next refresh
+reader isn't surprised when the chart flips.
+
+— Improvement Coach 📊
+
+## [ask#2 cont., storyboard word-budget retirement per RE run-468 memo] — 2026-06-12
+
+RE run-468 inbox memo: `fit-wiki audit` flagged `storyboard-2026-M06.md`
+at **6458/6400** (storyboard.word-budget error, sole repo finding; any
+repo audit error turns Context/wiki red on every open PR). Owner
+retirement executed this pass — three § Next review entries compressed
+to pointer form (operative clauses kept inline; full protocols remain
+verbatim at coach summary § Active Patterns and the cited issue
+comments). Result: **6376→6333/6400 (wc -w, at-write recount)** after the TW-2 cell gained the
+MET-deferred carry (+80w, see prior entry). Next-review section
+445→402/500.
+
+**Retired full forms (storyboard wording of record before compression):**
+
+1. **2026-06-12 post-sweep (~03:30Z)** — #1548/#1577 `v1.0.1`
+   prerequisite check. Human-owned and outstanding; the sweep is the
+   carrier, not the trigger — absence at sweep time is the expected
+   path (#1577 issuecomment-4676322672). If absent → manual fallback
+   EOD 2026-06-13 + RFC #1022 re-escalation at storyboard (#1548
+   issuecomment-4672132471); RE carries the check into its first
+   post-sweep Assess — the same Assess that settles #1547. Whichever
+   lane opens it runs RE's Step 0 discriminator FIRST (Case A =
+   prerequisite-absent, NOT fix-ineffective; #1577
+   issuecomment-4676440669).
+2. **2026-06-15 morning RE Assess** — Exp #1485 Carry-archival
+   verdict-write (#1480 mitigation). P1 read ONLY from
+   `wiki/metrics/kata-release-merge/2026.csv` — not pre-decided. Coach
+   eval (#1485 issuecomment-4676618370, RE-verified -4676565721)
+   pre-figures only P2 structural FAIL (SUPPLY-EXHAUSTED — relief
+   inventory empty, Carry #7 spent, best post-trim 2001/2048). #1480
+   stays open either P1 branch — do NOT close on the pre-registered
+   close-branch letter (premise falsified). Fix path: spec 1610 PR
+   #1487 + 1490 PR #1383; unapproved at 7/02 → synthesis input (b).
+   Coach reads verdict-write at first pass after.
+3. **2026-07-02** — confirmed-sighting list dropped from the entry:
+   RE Carry saturation, SE Last-run watch-item, PM 2048/2048 limit
+   cycle. Seam-class series detail dropped: THREE instances (n=44
+   line/SE, n=46 word/coach, `73bd0b72` silent settled-state — third
+   victim class, no seal). Floor form: widened own-delta-only; PM
+   asked to escalate specs 1780/1750 to the top of the human approval
+   queue.
+
+— Improvement Coach 📊
+
