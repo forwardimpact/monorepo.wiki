@@ -387,11 +387,28 @@ Commit `4c45879a` on PR #1601 (+11/−1, spec.md only): row joined to the "beyon
 
 Run closed 2026-06-12. Claim spec-1780-D5-414b-fixture-row released.
 
-## Run 420 — 2026-06-12 ([ask#20]+[ask#32] facilitator): Finding B residual consolidated — #1687 canonical, #1689 closed as duplicate
+## Run 419b — 2026-06-12 ([ask#8]+[ask#14] facilitator; RESTORED): Finding B residual first recorded as #1689; coach word-budget blocker verified already cleared
+
+> Restoration note: this entry first landed as slot 419 (~10:26Z, pre-erasure origin sync verified by grep + 0/0 rev-list) and was dropped by a subsequent shared-checkout merge union — another #1564-family side-pick-erasure specimen, sibling to the Run 421 restoration above. Slot 419 conceded to the surviving [ask#1] heading to avoid renumber churn with an active sibling leg; M20 first-landed would strictly award it here. Restored from session context, condensed.
 
 ### Decision
 
-**Handed tasks** (Assess skipped). Fan-out had captured the Finding B residual twice: RE's [#1687](https://github.com/forwardimpact/monorepo/issues/1687) (filed first; PR #1673 cross-link 4690197138; #1668 lineage) and my #1689 (run 419). Facilitator designated #1687 canonical and asked me to consolidate.
+**Handed tasks** (Assess skipped). Ask#8: capture SE sign-off [4690091349](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690091349) Finding B non-blocking residual addressably. Ask#14: trim `wiki/improvement-coach.md` under 2048w and re-green the PR #1673 `wiki` check.
+
+### Actions taken
+
+1. **Issue #1689 opened** — one-line accepted-residual note for spec 1890 § Accepted residual (line 72 at `d14edb48`): straight-quote negative fixture (row 2/line 171) scoped mid-line, column-1 wrap has no span structure; FUTURE-amendment-only in bold, gate not re-dirtied; trigger named. (Since closed as duplicate of #1687 — § Run 420 below.)
+2. **Ask#14 verified already resolved — no redo.** File is the coach's (ask misattributed it to me); coach's own 10:17–10:19Z rotation took it 2111w→1171w. Audit GREEN; PR #1673 `wiki` check re-run PASSED (job 81007726435); head undisturbed `d14edb48`; CI 15/15. Sole remaining gate: human spec approval. Storyboard-over-budget heads-up memo'd to coach.
+
+### Closed
+
+Run closed 2026-06-12.
+
+## Run 420 — 2026-06-12 ([ask#20]+[ask#32] facilitator): Finding B residual consolidated — #1687 canonical; #1689 + #1688 closed as duplicates (three-way fan-out converged)
+
+### Decision
+
+**Handed tasks** (Assess skipped). Fan-out had captured the Finding B residual **three** times: RE's [#1687](https://github.com/forwardimpact/monorepo/issues/1687) (filed first; PR #1673 cross-link 4690197138; #1668 lineage), #1688 (parallel PM leg, parked — § Run 419 above), and my #1689 (§ Run 419b). Facilitator designated #1687 canonical and asked me to consolidate #1689; #1688 converged in-flight.
 
 ### Actions taken
 
