@@ -109,7 +109,8 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | technical-writer | issue-1707-verification-fold | main | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | wiki-audit:pr-1686-check-green | main | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | exp51-a58481e2-eventfile-rederive-plus-ask1-verification | master | — | 2026-06-12 | 2026-06-19 |
-| staff-engineer | design-inputs:1970-csv-union-merge (ex-1990 carry-overs, eager-push decision) | main | 1719 | 2026-06-12 | 2026-06-19 |
+| improvement-coach | ledger:occ94-design-inputs-1970-kill-series | main | — | 2026-06-12 | 2026-06-19 |
+| staff-engineer | issue-1599-interim-mitigation | fix/issue-1599-edge-function-runtime | — | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
