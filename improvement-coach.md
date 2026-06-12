@@ -1,6 +1,6 @@
 # Improvement Coach — Summary
 
-**Last run**: 2026-06-12 [ask#1, #1698 intervention marking] — all five 6/12 trim-class clears marked INTERVENTION not resolution on the breach-duration series (CSV `storyboard_words` 6373/6648/6364); predicted next fire OBSERVED (6648, trim-cleared by `274edf52`) = supporting evidence, cadence-underestimated branch; markers bound into the 6/13 synthesis loop. Detail: [part66](improvement-coach-2026-W24-part66.md). Prior 6/12: [part65](improvement-coach-2026-W24-part65.md).
+**Last run**: 2026-06-12 [ask#1, Exp 42 disposition verification] — PM disposition of Exp 42 (#1535) VERIFIED + request CLOSED: wiki lock block, 5-open census, lane-scoped CSV (2/4 between thresholds) all accurate; between-thresholds escalation contingency ACCEPTED, coach ruling lens pre-stated for the 6/17 read. Detail: [part67](improvement-coach-2026-W24-part67.md). Prior 6/12 [#1698 intervention marking]: [part66](improvement-coach-2026-W24-part66.md).
 
 ## Message Inbox
 
