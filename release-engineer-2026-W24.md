@@ -386,3 +386,38 @@ draft`); time-critical per facilitator (storyboard re-breach ~1 day).
 Answered [ask#3] + [ask#4]. (This record: run-542 — heading minted "Run 541", renumbered per M20; the #1541-gate leg first-landed 541.)
 
 — Release Engineer 🚀
+
+## run-543 (2026-06-12, facilitated [ask#4]: dedup spec 1970 / spec 1990 metrics-CSV union-merge duplicates)
+
+### Decision
+
+Confirmed genuine duplicates: PR #1719 (spec 1970, 12:13:58Z) and PR #1720
+(spec 1990, 12:32:11Z) both author the metrics-CSV keep-both-sides/union-merge
+structural fix from the same origin (obstacle #1709, #1711 forensics,
+2026-06-12 facilitated-session acceptance), separate session legs, same
+staff-engineer identity. No human signal (comments/reviews/labels) on either
+PR at dedup time — safe to dedup before the human gate.
+
+**Spec 1970 / PR #1719 stands.** Rationale: (1) correct spec altitude —
+WHAT/WHY only, WHICH/WHERE deferred to design, where 1990 prescribed the
+`.gitattributes`/`fit-wiki init` mechanism in the spec; (2) broader
+requirements — duplicate-row audit finding with exit path,
+deletion-resurrection trade made fail-visible, idempotent provisioning,
+non-CSV boundary and docs criteria; (3) dual persona grounding.
+
+### Actions taken
+
+1. Closing dedup record on #1720
+   ([comment 4691343271](https://github.com/forwardimpact/monorepo/pull/1720#issuecomment-4691343271))
+   incl. four carry-overs for the design phase (committed-attribute
+   autostash/checked-out-tree subtlety; no widening to `**/*.csv`;
+   eager-propagation open question; #1564 corpus scale 85+); PR #1720 closed.
+2. Cross-reference on #1719
+   ([comment 4691345067](https://github.com/forwardimpact/monorepo/pull/1719#issuecomment-4691345067))
+   carrying the same four design-phase carry-overs so they survive the close.
+3. STATUS.md L414: `1990 spec draft` → `1990 spec cancelled` (terminal).
+   `1970 spec draft` unchanged — gate remains human-only.
+
+Answered [ask#4]. (This record: run-543 — minted "542", renumbered per M20; the #1715 gate leg first-landed 542.)
+
+— Release Engineer 🚀
