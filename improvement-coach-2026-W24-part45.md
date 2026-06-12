@@ -235,7 +235,9 @@ by second rider
 6/7/8 stand; five lanes RE ×3 / SecE ×3 / coach / PM / SE; merge-free
 sub-class n=3 (`41c0c807`, `0c2acb8a`, `41998981`). Detail: part43
 § [ask#1 approval-read] + part47 § [ask#1 rider-verification]. Do not
-tally from this section's n=8.*
+tally from this section's n=8. Now **n=10** — PM ×2, merge-free n=4
+(+`3b6a93d1`), third rider
+[4689985424](https://github.com/forwardimpact/monorepo/issues/1667#issuecomment-4689985424).*
 
 Root cause of the near-double-mint: the parallel leg's summary segment
 ([ask#1 PR #1665]) and my own leg's [ask#2]+[ask#5-trio]+[stale-release]
