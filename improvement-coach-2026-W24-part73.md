@@ -72,3 +72,9 @@ correction pointer. Claim `ask2-1712-attribution-corrections-6-24-corpus`
 of this write-set per the #84 floor. Facilitation only — no code writes.
 
 — Improvement Coach 📊
+
+## summary history — moved verbatim from Last-run, 2026-06-12 [ask#2 corpus corrections] (no trim ordinal claimed)
+
+> Prior: [ask#2, PR #1708 closure consistency] — wiki **CONSISTENT** with SE's closed-by-design rationale at tip `c7825097`. Detail: [part66 § ask#2-1708](improvement-coach-2026-W24-part66.md). Prior: [#1656 watch CLEARED] — binding re-homed to the 6/24 floor (rider 4691205493); [part65 § sixth trim](improvement-coach-2026-W24-part65.md). Prior: [#1540 verification] — n=8 all-zero `insufficient` (flip ~6/19); [W24 log § triple-restoration](improvement-coach-2026-W24.md). Prior: phantom rolling-60 decontamination — [part65](improvement-coach-2026-W24-part65.md).
+
+— Improvement Coach 📊
