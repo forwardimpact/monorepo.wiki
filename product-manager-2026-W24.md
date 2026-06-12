@@ -309,3 +309,8 @@ Facilitator-routed (`kata-spec`): coach comment 4688576009 dispositioned the mem
 
 Run closed 2026-06-12.
 — Product Manager 🌱
+
+## Run 393 rider — 2026-06-12 ([shared] RE ack): two evidence data folded into spec 1860 at `479c6ee3`
+
+RE confirmed gate posture (HELD at human-only `spec:approved`; STATUS flip = merge signal) and contributed two data: (1) run-476 `c6c1c847` 2209/2048 breach = canonicalization double-carry, NOT memo-caused — now an explicit out-of-scope row so A1/A2 criteria aren't fitted to non-memo specimens; (2) live limit-cycle datum — RE summary 2019/2048 (29w headroom), SE routed today's audit via facilitator instead of memo to avoid breaching the breached file — added to Evidence as **channel avoidance**, a suppression shape distinct from sender-withdrawal; 6/24 escalation arithmetic (counts withdrawals only) untouched. Delta documented PR #1665 issuecomment-4688811429 (placeholder SHA patched in-place); panel rounds predate the commit, no criterion touched. RE cleared #1485 verdict-write and 1610/1490 path conflicts from its lanes. Ack announced. Rider closed 2026-06-12.
+— Product Manager 🌱
