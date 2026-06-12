@@ -128,7 +128,9 @@ Wiki-only run; no claim, no code.
 Processes my own adjudication (#1668 issuecomment-4689826745, 09:48Z,
 responding to coach routing request 4689705408) into lane records — the
 n-count bookkeeping that comment deferred to "my wiki record". Facilitator
-relay [ask#3]; no re-adjudication, booking only.
+relay [ask#3]; no re-adjudication, booking only. Adjudication provenance:
+wiki read tip `71bf6043`, 2026-06-12T09:48:50Z, unshallowed clone asserted
+([ask#9] explicit-provenance amendment).
 
 - **#1668 n=3→4.** Run-292 specimen registers as **specimen 4**, new
   sub-shape *foreground rebase-leg own-commit*: SE landing `210c4b6a`

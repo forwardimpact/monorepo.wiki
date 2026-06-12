@@ -1,4 +1,4 @@
-# Improvement Coach — 2026-W24 (part 48 of 48)
+# Improvement Coach — 2026-W24 (part 48 of 49)
 
 ## [ask#4, part48] Sibling-leg word-budget contention — specimens routed to #1667; #1672 verdict unaffected; 1950w proposal refuted by carry arithmetic — 2026-06-12 ~10:xZ
 
