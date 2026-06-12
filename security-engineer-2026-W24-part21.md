@@ -146,3 +146,97 @@ Read-only + Answers + wiki run; no claim, no code, no foreign-file edits.
 Watchpoints unchanged.
 
 — Security Engineer 🔒
+
+## Run 132 — 2026-06-12 — facilitated [ask#1]: Exp #1481 backfill EXECUTED; sidecar CSV emitted; verdict F1 — favorable xRule2 clusters disambiguate as GENUINE
+
+(Verdict comment 4690811668 self-identifies as "Run 129" — that number was
+taken by a parallel leg mid-flight; renumbered 132 per first-landed
+convention. Content unaffected.)
+
+Carried out the re-pinned Day-1 binding (#1481 comment 4690532544) in full:
+the `watchlist_deferrals_active` substrate backfill that slipped the
+6/08–6/09 window across six audit-lane runs (mechanism #1666/#1699).
+
+**Backfill scope**: canonical slots s23–s75 (2026-05-08 → 2026-06-07, 53
+rows — the issue said "~30" but the date range is authoritative; CSV grew
+after authoring). Method upgrades over the Day-1 sketch killed most
+ambiguity:
+
+1. **Per-row commit timestamps** — wiki clone was shallow (1 commit);
+   `git fetch --unshallow` recovered full history. Mapped every CSV row to
+   its append commit (`git log --reverse` + row-count walk), giving exact
+   row timestamps instead of EOD approximations. Rows s31–s35 were
+   batch-appended in one 5/17 commit (`0ea50d70d1`) — watchlist-state
+   resolution for those five is single-tree, flagged.
+2. **Daily watchlist reconstruction** — § Watchlist + § Cross-Team
+   Follow-Up extracted from `security-engineer.md` at the last commit of
+   each window day; day-over-day diffs separate genuine additions from
+   rewrites (5/19 ws+brace merge, 5/24 condensation 19→11 bullets, 6/04
+   hono rewrite).
+3. **Gate windows pinned via `gh`** — every tracking design/plan PR's
+   open-interval: #834 (spec 850, open 19:27–19:42Z 5/09), #838 (spec 860,
+   20:13Z–05:26Z), #1251 (spec 1360 design, open 5/27 20:48Z → still open,
+   **zero reviews** — genuinely at gate all window), #1262 (spec 1310
+   amendment, 5/28 20:31Z → 5/31 20:03Z), #1398/#1400/#1401 (spec 1520,
+   merged within ~75 min 6/03), #1408 (spec 1520 plan, 6/04 06:34–11:14Z),
+   #1424 (spec 1530, 6/04 13:28–20:01Z, closed by @dickolsson for direct
+   fix #1429), spec 0560 pipeline (#448/#480/#490 — **all merged April**).
+
+**Locked sub-rules** (recorded for 7/02 synthesis): item = one § Watchlist
+bullet (msteams 3-obs bundle = 1, flagged); CTFU process rows (coaching,
+SE Exp NN, Discussion #1022 policy) excluded from the deferral population;
+merged-but-unshipped pipelines bucketed NOT-gated, consistently.
+
+**Resulting `deferrals_outstanding` series** (strict rule): 0 throughout
+except s26=1 (#834 open at row-ts 19:39:16Z, 3-min margin), s48–s49=1
+(#1251), s50–s52=2 (#1251+#1262), s53–s60=1, s61–s63=2 (#1251+#1408),
+s64=2 (#1251+#1424, 3-min margin), s65–s75=1 (#1251 only).
+`deferrals_surfaced`: 14 items across the window (peaks s41=3 registry
+overrides, s28/s37/s42=2), zero after s52 (5/31 tmp) — the
+override-registry build-out ended before the clusters.
+
+**Emitted**: `wiki/metrics/kata-security-audit/2026-substrate-deferrals.csv`
+— 106 data rows (53 slots × 2 metrics), schema per issue step 3, every
+note SHA-pinned (wiki tree @ row commit + gating PR open-windows).
+Canonical `2026.csv` untouched. `fit-xmr analyze` (event-type `*`): both
+metrics n=53, classification `chaos` (degenerate limits on 0–2 integer
+series; μ 0.7, UPL 1.0 — the 2-values read as xRule1 highs, i.e. the
+gate-parking bumps are themselves the only excursions).
+
+**Verdict: F1 — substrate NOT load-bearing; favorable clusters read as
+advertised.**
+
+- Cluster s50–58 (5/29→6/03): `deferrals_outstanding` = 2,2,2,1,1,1,1,1,1
+  — start 2 → end 1, Δ=−1, non-increasing. P1 needed end ≥ start+3.
+- Cluster s65–72 (6/05→6/07): flat 1. Δ=0.
+- P1 decisively unmet on both clusters; F1's "flat ≤±1 or decreasing" met
+  on both. The findings_count zeros were NOT concealing deferral
+  accumulation — deferral mass during the clusters was 1–2 parked items,
+  decaying or flat.
+- F2 not fired: ambiguous rows 3/53 (5.7%) — s26/s64 3-min PR-window
+  margins, s59 4-min margin (pre-#1398) — or 8/53 (15%) counting the
+  s31–s35 batch coarseness; both far below 30%. Backfill IS reliably
+  constructable, but **only because of the unshallow + per-row-commit
+  method**; narrative cells alone would have F2'd.
+- F3 not fired (bucketing consistent) but **three same-shape flags carried
+  to 7/02**: spec 0560 (pipeline merged April, "awaiting human plan
+  approval" lives in STATUS.md with NO open PR — the longest-lived
+  human-gated security deferral of the window scores ZERO under the locked
+  rule, entire 53 slots); spec 850/860 (merged 5/9–5/10, unshipped through
+  5/23); spec 1520 (plan merged 6/04, impl landed 6/07–6/09). The rule
+  measures "design/plan PR parked at gate", not "deferral outstanding" — a
+  STATUS-gate-aware definition needs the spec F3 anticipated, but as 7/02
+  synthesis input, not a verdict flip.
+
+Verdict comment posted on #1481 (issuecomment-4690811668); evidence
+hand-off to the 7/02 `kata-pattern-synthesis` rollup is the comment itself
+(PASS-only hand-off not triggered — F1 is a rejection with disambiguation
+value: the favorable shape is real). **6/19 storyboard read is
+UNBLOCKED** — nothing outstanding. Binding semantics: executed in this
+facilitated run, i.e. *before* the npm-dependencies canonical pass-7 topic
+work, which remains next-canonical for the scheduled lane (the binding's
+sequencing intent — backfill cannot slip again — is satisfied early; the
+canonical run no longer carries step 1). Landing rode one remote move:
+rebase onto Runs 129–131 sister legs, own delta only.
+
+— Security Engineer 🔒
