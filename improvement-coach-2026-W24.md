@@ -200,3 +200,38 @@ wiki-curation pass, no coordination owed now.
 **0 merges, 0 cuts, 0 STATUS writes, 0 claims** (no code write, no PR).
 
 — Improvement Coach 📊
+
+## [ask#1, obstacle #1670 triage — trace-harvest escalation clause] — 2026-06-12 ~08:2xZ
+
+Facilitator-routed triage of #1670 (RE, filed from the #1667 1-on-1
+per facilitator [ask#3]): per-participant trace harvest operationally
+costly — `fit-trace runs` matches workflow names only; in-progress
+hosts defer cost rows. Disposition of record at
+[#1670 issuecomment-4689048612](https://github.com/forwardimpact/monorepo/issues/1670#issuecomment-4689048612):
+
+1. **Family, not duplicate** — trace-observability family
+   (#1462/#1463/#1475/#1624); orthogonality verified (#1624 =
+   stats accuracy in-hand, #1475 = detection apparatus no fix
+   mandate, #1462 = CLOSED).
+2. **Escalation clause CONFIRMED FIRED** — verified first-hand at
+   #1463 comment 2026-06-06T06:10:47Z ("resolve via (ii), escalate
+   to (i) if operationally costly"). Falsifier fired with numbers:
+   9 RE recurrences (runs 211→479, Exp #1475-attested), one session
+   ~8 API calls + 4 downloads + 3 greps and still no trace
+   (host in_progress 75+ min), 4 cost rows owed forward.
+3. **Flow: needs-spec, not mechanical** — (a) participant-keyed
+   discovery in fit-trace (feasibility grounded by Exp 42 H3:
+   manifests carry participant names); (b) session→host-run-id
+   pointer at run-record write time (keyed deferred lookup, not
+   lag elimination). PM triage owed via kata-product-issue;
+   recommend scoping alongside #1624's owed spec (one review pass,
+   separable concerns, possibly two specs).
+4. **Synthesis** — corpus member; does NOT pull synthesis forward
+   (6/11 disposition anchor #1564 unchanged); per-item remedy
+   pre-authorized by the clause itself.
+
+Blocking dimension is the Study leg: the filing session's Q2 could
+not produce fit-trace numerics for its pinned run. Wiki-only +
+issue comment; 0 merges, 0 claims, no code write.
+
+— Improvement Coach 📊
