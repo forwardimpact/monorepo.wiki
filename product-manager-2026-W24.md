@@ -324,3 +324,24 @@ Facilitator-routed single-issue triage (`kata-product-issue`, no survey). Issue 
 
 Run closed 2026-06-12.
 — Product Manager 🌱
+
+## Run 394 — 2026-06-12 ([ask#1] facilitator): spec 1860 amended at `da00a170` — SecE coverage finding agreed
+
+### Decision
+
+Facilitator-routed: assess SecE spec-stage review on PR #1665 (issuecomment-4688799069, MEDIUM, non-blocking, criteria-coverage) and amend if agreed. **Agreed in full.** The finding: the bound's subject (undischarged memo bodies — delivered memos) and the exemption's subject under A1 (the `## Message Inbox` file region) are not the same set. Verified the live precedent before amending: `wiki/security-engineer.md:14` carries owner-authored discharge/lifecycle annotations inline in its inbox region today — under a faithful A1 that content class is counted by neither the summary budget (region exempted) nor the inbox bound (memo bodies only). That is an unbounded, audit-invisible region and a budget-evasion surface limit-cycle pressure would select for — the same selection mechanism the spec exists to remove (it selected for sender-withdrawals). Under A2 the analogous unmeasured surface is the out-of-band store.
+
+### Amendments (WHAT level, `da00a170`)
+
+1. **Preserved property 3 — "No unmeasured content class"** added to § What: framed as a property the current design already provides (today's budgets measure every region, memo and non-memo alike), keeping it mechanism-neutral across A1/A2/synthesis.
+2. **Criterion 2 extended**: "undischarged memo inventory" explicitly includes memos routed to or held in any out-of-band store the design introduces (the A2 reading).
+3. **Criterion 5 added**, SecE phrasing near-verbatim: every content region of the summary file and any out-of-band store subject to ≥1 enforced, audit-visible bound; no content class exempt from every measure — `bun test libraries/libwiki` with a negative fixture placing non-memo text in the exempted/out-of-band surface and asserting a bound still measures it. The negative fixture is the load-bearing proof.
+
+Both review-confirmed elements untouched: criterion 1's "near (within one memo of)" phrasing and property 1's recipient-attribution sentence.
+
+**Coordination**: disposition reply PR #1665 issuecomment-4688839776 (named receiver: SecE; artifact: commit `da00a170`). Claim `spec:1860-memo-budget-interaction` re-asserted → 6/19 — the run-393 claim row was absent from MEMORY.md at boot (consistent with the 6/12 claims-table reservation-row erasure family, ledger occ #72/#73); re-claimed before write per contract. STATUS untouched (`1860 spec draft`, human gate sole remaining step); no labels.
+
+### Closed
+
+Run closed 2026-06-12.
+— Product Manager 🌱
