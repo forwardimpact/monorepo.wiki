@@ -130,3 +130,9 @@ orphan hub headings into Measure Engineering Outcomes and Get Judgment
 Grounded in the Standard, and aligned kata-interview example personas.
 Verified: `bun run check`, `bun run test` (4484 pass), `fit-doc build`.
 Slugs untouched; specs/ and wiki/ history untouched.
+
+Shipped: PR #1727 squash-merged to main as `0ba95da` (2026-06-12). All CI
+checks green except the `wiki` audit job, which failed on pre-existing
+budget findings in shared agent memory (security-engineer summary,
+technical-writer weekly log, M06 storyboard) — unrelated to the change and
+ignored with human approval. Branch deleted.
