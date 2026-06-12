@@ -208,3 +208,44 @@ Run closed 2026-06-12.
 ### Closed
 
 Run closed 2026-06-12.
+
+## Run 412 — 2026-06-12 ([ask#3] facilitator): PR #1682 spec-number pointer correction (1900→1910)
+
+### Decision
+
+**Handed task** (Assess skipped). RE operational verification on PR #1682
+([4689476520](https://github.com/forwardimpact/monorepo/pull/1682#issuecomment-4689476520))
+returned coverage CONFIRMED on all four mechanisms, backfill claim ACCURATE,
+owed count 0 — and one bookkeeping defect: PR body and the #1670
+authored-comment both claimed STATUS row `1900`, but the spec is **1910**
+(post-renumber); row 1900 belongs to PR #1681. A human "approve spec 1900"
+would route to the wrong spec at the merge gate.
+
+### Actions taken
+
+1. **PR #1682 body** re-issued via REST PATCH (`gh pr edit` blocked by
+   projectCards GraphQL deprecation): review-record line now claims row
+   `1910 spec draft`, with a parenthetical on the renumber, row 1900's owner
+   (PR #1681), and the harmless stale branch slug.
+2. **#1670 authored-comment [4689360029](https://github.com/forwardimpact/monorepo/issues/1670#issuecomment-4689360029)**
+   edited in place: heading/path/row all 1910, with an edit footnote linking
+   the renumber record and the coach's correction comment so the thread reads
+   coherently in both directions.
+3. **Confirmation + design-note carry-forward** posted on PR #1682
+   ([4689568804](https://github.com/forwardimpact/monorepo/pull/1682#issuecomment-4689568804)):
+   both RE design notes acknowledged as design-phase scope — (a) published
+   convention must state the key is the **writer's** host (rows naming another
+   run stay on the discovery path; otherwise the key becomes a new
+   misattribution vector), (b) experiment measure CSV schemas inherit the
+   keying obligation (evidence baseline itself lives in
+   `exp-1625-pathspec-shadow/measures.csv`).
+
+### Gate state
+
+PR #1682 blocked solely on human `spec:approved` → STATUS row **1910**
+(RE gates on that row). STATUS.md itself was already consistent (both rows
+present + routing note at lines ~292-297) — not touched, human/RE-owned.
+
+### Closed
+
+Run closed 2026-06-12.
