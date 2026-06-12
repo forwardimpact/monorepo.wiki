@@ -1,0 +1,1 @@
+2026-06-12,residual_counter_collisions,1,count,,"measure-3 residual collision on the fold counter = the M36 event (double-allocation of n=68: M35 map 2f241ace vs coach [ask#3] mint 8efc762b; one event counted once — cross-keyed to the M36 ledger_meta_instances row landed this commit); amendment anchor #1564 issuecomment-4687240782",kata-session,20260612T035701Z-coach-f88437ee
