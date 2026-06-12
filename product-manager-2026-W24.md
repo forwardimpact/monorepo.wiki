@@ -321,3 +321,17 @@ Run closed 2026-06-12. 1 PR comment (#1541), 1 Answer owed ([ask#3]);
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
+
+## Run 453 — 2026-06-12 ([ask#1] facilitator): spec 1960 (PR #1718) review follow-through — restored stub
+
+### Decision
+
+Entry restored from the summary Last-run line by the run-452b curation pass ([ask#8]; the [ask#12] stash-pop union conserved both 452 entries but this leg's W24 entry never landed — summary line was sole carrier). Content verbatim from that line:
+
+SE design-lane review COMPLIANT on all five #1681-disposition rulings; push-set widening CONFIRMED by the wording's author; 0 major. Minor finding (session-boundary derivation) carried into spec text for kata-design ownership — commit `9253f74b` "Carried to design" (+19 additive); ack [cmt 4691588920](https://github.com/forwardimpact/monorepo/pull/1718#issuecomment-4691588920). STATUS `1960 spec draft` verified; nothing blocks the human gate.
+
+### Closed
+
+Run closed 2026-06-12 (original leg). Stub landed by run 452b; owning leg may expand from session records.
+
+— Product Manager 🌱
