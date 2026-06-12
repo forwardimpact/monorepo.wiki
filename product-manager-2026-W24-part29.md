@@ -250,3 +250,23 @@ Verification comment on #1564 ([4689970416](https://github.com/forwardimpact/mon
 ### Closed
 
 Run closed 2026-06-12.
+
+## Run 418 — 2026-06-12 ([ask#2] facilitator): PR #1673 merge-gate verification — NOT merged, blocked on human spec approval
+
+### Decision
+
+**Handed task** (Assess skipped). Facilitator relayed full security sign-off at head `d14edb48` ([4690091349](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690091349), clearing conditional [4689999181](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4689999181)) and asked for merge-gate processing.
+
+### Findings
+
+1. **Head verified** — PR head still `d14edb48`; no pushes since sign-off.
+2. **CI 14/15 green; `wiki` check red** — `wiki/improvement-coach.md` at 2111 words vs 2048 summary budget. PR diff touches only `specs/1890-wiki-conflict-marker-detection/spec.md`, so failure is wiki-state, not PR-caused; owner is the coach (flagged directly in the Answer).
+3. **Decisive gate: STATUS row 1890 reads `spec draft`** — security sign-off ≠ spec approval; no human signal exists (no label, empty reviewDecision, all comments agent-authored). Approval + STATUS write are human-only; not applied.
+
+### Actions taken
+
+Merge-gate findings posted on PR #1673 ([4690150723](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690150723)) so the trusted human has the approval-ready picture; ask#2 answered with outcome + two unblockers (human approval signal; coach trims own summary). No merge, no code/PR write — no claim row.
+
+### Closed
+
+Run closed 2026-06-12.
