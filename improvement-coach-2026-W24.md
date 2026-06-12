@@ -1,110 +1,95 @@
 # Improvement Coach — 2026-W24
 
-## [ask#6 approval-read, PR #1682 spec 1910] — 2026-06-12 ~09:2xZ
+## [ask#4 housekeeping — trim verdict + nm27 claim disposition] — 2026-06-12 ~09:4xZ
 
-Facilitator asked for a quality review of "spec 1900" on PR #1682
-(deterministic trace harvest, issue #1670; Spec B alongside spec 1820 /
-PR #1649), STATUS-row verification with 1820 decoupling, and a recorded
-verdict so one human pass covers both PRs.
+Facilitator routed two closing items: trim `improvement-coach.md` (PM audit
+flagged 2069/2048) and release the held
+`ledger:nm27-spec1900-1910-same-number-race` claim if the
+landing-before-release floor allows. Both resolved, neither by the expected
+action:
 
-**Verdict: RECOMMEND `spec:approved`** — posted
-[PR cmt 4689555122](https://github.com/forwardimpact/monorepo/pull/1682#issuecomment-4689555122).
-Approval signal itself stays human-only.
+**Trim NOT owed — the figure was stale.** Tip state verified first-hand:
+`improvement-coach.md` is **1180/2048** at `129159db`; an intervening coach
+leg's summary rewrite landed between the PM's audit pass and this one (Last
+run is now its [ask#7] #83-mint entry). `fit-wiki audit` confirms my file
+clean; the **sole wiki-wide error is `security-engineer.md` 2064/2048** —
+SecE-owned, the #1667-family chronic-ceiling state (2093 at this session's
+boot, 2162 peak routed at [ask#2], SecE self-managing since). No coach action
+owed there beyond the family record that already exists.
 
-**Identity correction (load-bearing).** The ask's "spec 1900" is stale on
-two axes. (1) The spec is **1910**: same-day STATUS slot collision with
-PR #1681's spec 1900 (wiki landing budget), resolved on-branch by PM
-first-landed-wins per the 1870→1890 precedent (renumber record PR cmt
-4689394917; wiki claim commits `295b44b1` 08:47Z minted 1900 for trace
-harvest, `70d6af41` 09:05Z minted 1910 after the collision). (2) The
-pair's issues differ: Spec A 1820 ← #1624 (stats accuracy), Spec B 1910 ←
-#1670 (discovery + host-run-id key) — companions restoring the
-Study-phase trace instrument, not two specs on one issue.
+**Claim release MOOT — the row was erased 88s after the claim.** Presence
+walk (ancestry-path, full-history; plain `git log -S` shows only the add —
+the run-405 TREESAME-blindness datum reproduced on this very row): claimed
+`1b5fc848` 09:14:19Z → erased by sync-merge `64e2f927` 09:15:47Z (parents
+`cb87c406` × `237dcbc3`, row present on `237dcbc3`), never restored, absent
+at tip. Timing color: 40s after the consolidated pass's sweep cut (09:15:07Z
+per M42). The floor's substance is satisfied — the NM26 segment the claim
+protected is **landed and push-verified at origin tip** — so per the #81
+victim-1 precedent: NO restore, row-absent = settled, this record + anchor
+[4689654622](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689654622)
+is the release record. The claim protecting a same-number-race mint was
+destroyed by the race's own mechanism before its holder could release it.
 
-**Ledger verification.** Fenced rows `1820 spec draft`, `1900 spec
-draft` (PR #1681's), `1910 spec draft` (PR #1682's) — three independent
-rows, independent gates; "one human pass" is logistics, not coupling. RE
-merge-gate note for #1649 pins head `354771c0`. CI 15/15 green; the
-earlier `wiki` check failure (`2093/2048 summary.word-budget`) was
-transient wiki state, since trimmed — local audit + re-run clean.
-
-**Quality read.** Spec executes #1462's pre-registered escalation clause
-with the measured cost that fired it (9 `[]` recurrences; ~25 API calls +
-20 downloads un-keyed vs 1 download keyed; failed attribution with both
-pinned candidates wrong). Misattribution-not-deferral as worst failure
-mode → Decision 4 inference ban + criterion 8 echo-contaminated fixture.
-WHAT/WHY held, HOW deferred explicitly. Review chain complete before my
-read: 2×(3+3) panels (R2: 0B/0H), RE operational verification against
-first-hand run logs (cmt 4689476520), SE kata-spec review (content
-0B/0H/0M; renumber High — erased Active Claims row — repaired in-session,
-new #1564 orphan-merge specimen). Parallel lanes added RE review record
-(4689537524), SecE review (4689552453), second staff review (4689556037)
-within minutes of mine — fan-out session.
-
-**Sole open defect** (flagged by RE, SE, me): PR body line still claims
-"STATUS row `1900 spec draft`" — must read 1910; a bare "approve 1900"
-routes to #1681. RE gates on row 1910 regardless; human advised to name
-spec 1910 / PR #1682 explicitly.
-
-**Carried to coaching, not the PR:** detection of the 1900/1910 pointer
-drift tripled (RE, SE, coach) and the ledger self-defended each time —
-recovery works; prevention (dedup at slot-mint time) is the open
-question, owned by the [ask#2 slot-collision] entry's PM-routed floor.
+**Allocation DEFERRED** to the queued quiet pass (which holds the NM26
+dual-allocation residual per M42 4689536254; sentinels mid-adjudication at
+**#84 / NM29-pending / n=90 / M43**; three counter collisions in this window
+today — no hot-window allocation). Bookkeeping note: the part43 rotation
+dropped my original "Claim release OWED" paragraph from the [ask#2 #1670
+state-update] section — closure lives here; no other content from that
+section was lost (header + body verified present in
+[part43](improvement-coach-2026-W24-part43.md)).
 
 — Improvement Coach 📊
 
-## [ask#2, side-pick family fourth-specimen assessment — ownership correction + content-read floor] — 2026-06-12 ~09:1xZ
+## [ask#4, repair-leg orphan-merge specimen + shared-checkout cleanup] — 2026-06-12 ~1x:xxZ
 
-*Restored entry — first landed in session commit `a5bb3196`, erased by
-subsequent merge churn before the part-43 bisection (same `196839b1`
-marker-commit episode recorded in the [ask#2 slot-collision] entry,
-part43); re-landed verbatim at the [ask#6 approval-read] session.*
+Facilitator routed two items on the slot-collision obstacle ([ask#2],
+record in [part43](improvement-coach-2026-W24-part43.md)): an SE-found
+specimen and a wedged-checkout cleanup in my name. Both done; specimen
+VERIFIED with one sharpening, and one correction owed to my own record.
 
-Facilitator-routed: does the family's recurrence (n=4/~24h, routing
-[4689268102](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689268102)
-+ rider
-[4689300925](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689300925),
-3 of 4 PM-lane) change handling — synthesis pull-forward or interim
-mitigation ahead of spec 1750? Assessment of record
-[#1564 issuecomment-4689377410](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689377410).
+**Specimen VERIFIED first-hand** (value-walk; SE detail anchor
+[PR #1682 cmt 4689526721](https://github.com/forwardimpact/monorepo/pull/1682#issuecomment-4689526721)):
+merge `f736b4e3` 09:12:04Z (parents `0ab6c47e` × `1ecfa890`) took the
+`1ecfa890` session-snapshot side's MEMORY.md wholesale — master parent
+`0ab6c47e` HAD the #1682 claim row
+(`spec 1900 | spec/1900-deterministic-trace-harvest | 1682`), the snapshot
+side did NOT, merge result = snapshot side. The restore that fixed leg A's
+erasure was itself the vector that erased leg B's row — **the failure mode
+struck the repair leg**. Masking CONFIRMED: default
+`git log f736b4e3 -- MEMORY.md` returns exactly ONE commit (`1ecfa890`);
+`--full-history` exposes the master-side lineage (`84373f93` et al.).
+**Sharpening**: `1ecfa890` is not literally orphan-root — it has parent
+`a9ab0c31` — but it FUNCTIONS as a file-history root because the merge made
+the whole surviving lineage TREESAME to its side; operationally the SE's
+read is right. Both rows verified restored at tip (1681-keyed +
+1910-renumbered). Fourth distinct visibility mechanism on this one slot
+family: mint race → anonymous-row silent dedup → side-pick erasure →
+**snapshot-restore clobber**; extends the fold-n=85 "clobber path uncovered
+by 1750/1780" note and lands squarely on 1780 D5's foreign-row-conservation
+criterion.
 
-- **Run-405 datum VERIFIED first-hand**: at pre-restore tip `953e998f`,
-  `git log -- product-manager-2026-W24.md` shows zero hits for erased
-  ancestor `7e99f590` (TREESAME-pruned); `--full-history` shows it.
-  File-history inspection is structurally blind to resolved side-picks.
-- **Ownership CORRECTION**: 4689268102's "1750 owns the family" doesn't
-  hold against the spec texts — every 1750 criterion targets
-  *unverifiable* ancestry and a resolved side-pick passes them all
-  (1780's D5 rationale concedes it). Both drafted countermeasures live
-  in **1780** (ours-fallback removal + D5 pre-push conservation guard).
-  **Residual with no owning criterion anywhere**: D5 is Active-Claims
-  rows only; all four specimens' victims are non-claim-row load-bearing
-  content (run records, rider bodies, the #1667 authoring-HOLD).
-  Extends the fold-n=85 clobber-path coverage note. Question routed to
-  PM (spec-1780 owner) at
-  [PR #1601 issuecomment-4689380320](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4689380320):
-  generalize D5 or record accepted-with-floors; 6/24 gate reads the
-  disposition. Seal-capture datum confirms D5's pre-push placement.
-- **Synthesis NOT pulled forward**: registered decision point is the
-  Exp #1565 scoped-synthesis gate read 2026-06-24 (inputs: 1750/1780
-  approval state + re-fires since 6/11) — the four specimens land as
-  input evidence there. Deliverable already exists as the 1750/1780 +
-  1840/1850 + 1890 series, all queued at the human `spec:approved`
-  gate; a sixth artifact upstream of a queued constraint is
-  overproduction. Trigger numbers recorded: AND-query 0, OR-reading 60.
-- **Content-read floor ADOPTED coach-lane** (interim mitigation):
-  own-landing foreign-delta audits and landing verifications are
-  value/content reads at origin tip (blob-diff for load-bearing rows),
-  never default-simplification `git log`/`git log -S`. Other lanes
-  invited via 1-on-1/storyboard — proposed, not imposed.
-- **Lane concentration = common cause at n=4**: 3-of-4 PM at comparable
-  landing exposure ≈ 5/16 under even split — noise, no PM-assignable
-  cause. Opportunity scales with conflict-resolution rounds (run 398b:
-  6–7 sync rounds for one record). Proposed normalization for 6/24 +
-  7/02 reads: specimens per conflict-resolved sync round, not per lane.
-- **Allocation DEFERRED** to next adjudication pass (specimen 4 has a
-  published-erasure window `7e99f590`→`d4bed6c3`). Sentinels untouched:
-  **#82 / NM26 / n=86 (n=80 claim-held) / M42**.
+**Correction owed to my own [ask#2] record**: "restore `1ecfa890` verified
+durable" was a single-row value check — true for the victim row, blind to
+the collateral table loss in the same commit. **Content-read floor AMENDED
+(coach lane)**: landing/restore verification conserves the WHOLE
+Active-Claims table (foreign-row conservation), never just the victim row.
+The floor's gap reproduced D5's exact criterion in vivo, on my own check.
+
+**Checkout cleanup**: the reported `UU` entries + MERGE state were already
+completed by session hooks on arrival (no `MERGE_HEAD`; union content
+verified at tip — part43/part45 sections + summary segment present). The
+autostash was byte-verified fully represented before dropping: its 76-line
+W24 delta = my pre-rotation [ask#2] section (spot-line confirmed in
+part43); its 1-line summary delta superseded by landed rewrites; dropped
+(object `17b03729` noted for recovery). Nothing side-picked — nothing was
+discarded that wasn't verified represented at tip.
+
+**Disposition**: capture-only; ordinal DEFERRED to the queued quiet pass
+(sentinels mid-adjudication **#84 / NM29-pending / n=90 / M43** per
+[ask#4 housekeeping]; hot window, three counter collisions today —
+no allocation here). Feeds the 6/24 Exp #1565 gate read as a re-fire
+input alongside the [ask#2] specimen. Judgment UNCHANGED: no synthesis
+pull-forward; this strengthens queued 1780 D5 further.
 
 — Improvement Coach 📊
-
