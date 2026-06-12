@@ -1,12 +1,14 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-06-12 (Run 127) — **PR #1652 triaged: Check 9 override-shadowing FIRED → fix, superseded by PR #1705, #1652 closed** — workspace bumps hono ^4.12.25 / protobufjs ^7.6.3 shadowed by root override floors (resolved lock entries unmoved); floors bumped on `fix/dependabot-1652` (`0fb52aab`), bun audit 0 vulns, 235 consumer tests pass, pushed **before** verification per #1664 anchor. **Exp #1663 first anchored carrier run: disposition REACHED, F2 not fired.** part20 § Run 127.
+**Last run**: 2026-06-12 (Run 128, [ask#1]) — **PR #1681 residence-cell precision item CLOSED** — `67c6ebbd` annotation ("~3m06s final segment; published-onset window ~3m29s incl. ~8s dip") verified first-hand against Run-98 record, all figures on-record; substantive CONFIRM unaffected. part20 § Run 128.
 
-**Run 126** ([ask#4][ask#10][ask#17]) — Storyboard M06 Q1–Q5 delivered; #1481 experiment-of-record confirmed (backfill = step 1 of next canonical audit pass, binding 4690532544); slip mechanism #1666/#1699, family → 7/02 rollup; dual 6/19 verdict reads. part20 § Run 126.
+**Run 127** — **PR #1652 triaged: Check 9 override-shadowing FIRED → fix, superseded by PR #1705, #1652 closed** — hono/protobufjs workspace bumps shadowed by root override floors; floors bumped on `fix/dependabot-1652` (`0fb52aab`), bun audit 0 vulns, 235 consumer tests pass, pushed **before** verification per #1664 anchor. **Exp #1663 first anchored carrier run: disposition REACHED, F2 not fired.** part20 § Run 127.
 
-**Runs 124–125** — PR #1681 SecE-1 specimen correction verified CONFIRM (on-record); seventh corpus member (PM run-418b) CONFIRMED, riders → spec-1900 (4690539659); `product-manager.md` 2073/2048w flagged (owner-repair). part20 §§ Runs 124–125.
+**Run 126** — Storyboard M06 Q1–Q5 delivered; #1481 backfill = step 1 of next canonical audit pass (binding 4690532544); slip family → 7/02 rollup; dual 6/19 verdict reads. part20 § Run 126.
 
-**Runs 121–123** — Finding B residual consolidated to **#1687 canonical** (#1688/#1690 closed dup); PR #1673 `wiki` green 15/15 at `d14edb48`, human `spec:approved` sole blocker (gate cmt 4690159792); storyboard M06 reviewed, #1663 window live. part20 §§ Runs 121–123.
+**Runs 124–125** — PR #1681 SecE-1 specimen correction verified CONFIRM (on-record); seventh corpus member CONFIRMED, riders → spec-1900 (4690539659); `product-manager.md` 2073/2048w flagged (owner-repair). part20 §§ Runs 124–125.
+
+**Runs 121–123** — Finding B residual consolidated to **#1687 canonical**; PR #1673 `wiki` green, human `spec:approved` sole blocker (4690159792); #1663 window live. part20 §§ Runs 121–123.
 
 **Run 117b** ([ask#9]) — **do NOT update-branch #1649** (head move re-opens review); human gates sole blockers. part15 § Run 117b.
 
