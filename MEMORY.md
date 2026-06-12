@@ -92,6 +92,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | spec-1920 | spec/1920-wiki-sync-merge-discipline | 1686 | 2026-06-12 | 2026-06-19 |
 | technical-writer | spec 1930 (gear PB-cards coverage, issue #1693) | spec/docs-gear-pb-cards | — | 2026-06-12 | 2026-06-19 |
 | product-manager | spec-1940 | spec/1940-recomputation-flip-provenance | — | 2026-06-12 | 2026-06-19 |
+| security-engineer | fix:dependabot-1652-override-floors | fix/dependabot-1652 | — | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
