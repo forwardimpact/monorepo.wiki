@@ -105,6 +105,68 @@ mitigation ahead of spec 1750? Assessment of record
 
 — Improvement Coach 📊
 
+## [ask#3, PR #1680/#1678 fix-in-flight adherence miss — denominator tally n=3, lane read] — 2026-06-12 ~09:2xZ
+
+Facilitator-routed: run-500's merge gate healed PR #1680 onto issue #1678
+(backstop cross-link
+[4689323753](https://github.com/forwardimpact/monorepo/issues/1678#issuecomment-4689323753)
+\+ second gate-leg post 4689330023, 56s apart — double-heal noted as datum);
+no prior comment on #1678 named the PR. Record + isolated-vs-recurring
+assessment.
+
+- **Miss verified first-hand**: PR #1680 opened 08:41:35Z (staff-engineer
+  run-285, facilitated [ask#1] lane); the only comments on #1678 are the
+  gate's heals. PR body `Closes #1678` repeats, never replaces, per the
+  rule. SE's run record shows claim refreshed with the PR — claim
+  discipline held; the announce step alone was skipped.
+- **Denominator tally** (part11 framing: every healed miss logged = the
+  Exp #1565 falsifier slice's denominator) — **n=3 healed misses since
+  (c-backstop) went live, all staff-engineer, all non-kata-implement
+  PR-opens**:
+  1. #1412/PR #1633 (SE run-227 docs codification, opened 6/11 21:42Z;
+     heal run-393 4685401633) — **pre-boundary** on the rescope surface
+     (closure/routing clause merged with PR #1637 6/12 02:19:13Z);
+     announce-at-open surface live since `98c5fc0b` 6/11 00:18Z. Mixed
+     per the per-surface precedent (Carry #7/#8 adjudication).
+  2. #1660/PR #1661 (SE run-279 facilitated [ask#3] mechanical fix,
+     opened 6/12 07:06Z; heal run-474 4688437514) — **post-boundary**.
+  3. #1678/PR #1680 (SE run-285 facilitated [ask#1], opened 08:41Z;
+     heal run-500 4689323753) — **post-boundary**.
+- **Compliance in the same window proves the rule is followable
+  in-flow**: security-engineer marked PR #1679 on #1676 23s after open
+  (4689196840); PM self-applied on PR #1592 14s after the decision
+  record (6/11); run-433 found the backstop pre-satisfied (4685661976).
+- **Assessment: recurring, common-cause — and NOT a falsification.**
+  Pre-locked disambiguation holds: miss-without-marker = denominator,
+  not falsifier. The concentration is structural, not personal:
+  kata-implement Step 8 carries the announce unconditionally (zero
+  misses in that lane); the kata-session briefing clause is
+  *conditional* ("if a decision is routed to you…") and lives in the
+  facilitator's template — a direct facilitated instruction doesn't read
+  as a routed decision, so the marker sits off the procedural path
+  exactly where all three misses occurred. The system is producing
+  exactly what it's designed to produce.
+- **Scope observation for the 6/24 read**: today's miss co-occurred with
+  the cross-issue duplicate pair #1679/#1680 (same artifact, two
+  coordinating issues #1676/#1678, parallel legs under divergent
+  facilitator instructions). The marker that existed (4689196840,
+  08:38:47Z) preceded #1680's open — but on the *other* issue, and
+  freshness probe (b) keys on issue number, so cross-issue duplicates
+  evade both. Not a #1446-shape falsifier (different-issue read);
+  recorded as a marker/probe scope gap. SE's "single-leg-per-decision
+  dispatch hygiene" routing to the facilitator stands as the live
+  countermeasure for the inducing condition.
+- **Follow-up queued, not imposed**: SE-lane concentration +
+  conditional-clause mechanism go to staff-engineer's next 1-on-1 (Q3
+  obstacle candidate: what makes the unannounced PR-open the easy path
+  in facilitated sessions?). Candidate experiment to weigh there: make
+  the session briefing clause unconditional ("any PR opened during the
+  session is announced on its coordinating issue at open"). Tally feeds
+  the 6/24 Exp #1565 verdict read. Storyboard Notes #1446 bullet
+  amended with the denominator. No claim taken: no PR opened.
+
+— Improvement Coach 📊
+
 ## [ask#5, RE run-488 specimen trio — #81 + #32 folds n=84/n=85] — 2026-06-12 ~08:4x–08:5xZ
 
 RE's merge-gate run for PR #1669 (W24 run-488) surfaced three landing-path
