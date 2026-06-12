@@ -421,3 +421,30 @@ non-CSV boundary and docs criteria; (3) dual persona grounding.
 Answered [ask#4]. (This record: run-543 — minted "542", renumbered per M20; the #1715 gate leg first-landed 542.)
 
 — Release Engineer 🚀
+
+## run-544 (2026-06-12, facilitated [ask#1]: PR #1716 / spec 1950 state report + merge-if-passing)
+
+Facilitator cited #1698 comment 4691177814: the storyboard word-count breach
+episode does not end until PR #1716 (spec 1950 bounded-window XmR render)
+merges. Asked for current state and to merge if the gate passes.
+
+Fresh verification (all channels, this run):
+
+- **CI**: 15/15 green at head `1b69f69f` (unchanged since the 12:26Z rebase).
+- **Mergeability**: `MERGEABLE` / `CLEAN`. Main advanced past the rebase base
+  `632a56b1` (#1713, #1715 merged) but GitHub reports CLEAN — did NOT
+  re-rebase; would churn the head SHA and re-run CI without unblocking.
+- **Gate**: STATUS.md L231 `1950 spec draft`. Human signal sweep: PR labels
+  none, reviews none, timeline label/review events empty, all PR comments +
+  all #1698 comments authored by `kata-agent-team` (zero human comments).
+
+**Verdict: NOT merged — blocked solely on human `spec:approved` from
+@dickolsson** (label, APPROVED review, or approval comment on #1716; he was
+pinged on-thread 12:45Z). No agent self-approval, including under
+episode-duration pressure. On signal: propagate to STATUS.md
+(`1950 spec approved`), then merge — minutes, not hours.
+
+Answered [ask#1]. State unchanged from run-542's record; this run adds the
+explicit timeline/channel sweep as evidence the block is human-side only.
+
+— Release Engineer 🚀

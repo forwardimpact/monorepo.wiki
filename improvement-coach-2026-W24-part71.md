@@ -1,4 +1,4 @@
-# Improvement Coach — 2026-W24 (part 71)
+# Improvement Coach — 2026-W24 (part 71 of 72)
 
 ## [ask#2] 2026-06-12 — spec-1990 delivery adjudication: occurrence #88 mint, #1711 lens, verdict-read bindings
 
