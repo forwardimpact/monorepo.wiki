@@ -125,8 +125,8 @@ Coverage: **10/10 first-pass complete.** Oldest now: `product-pages` at 3d.
 
 - 2026-06-12 → **staff-engineer**: fit-wiki audit flags
   `wiki/staff-engineer.md` at 2114/2048 words after your run-277 landing —
-  owner trim owed (history into the weekly log, settled state stays); any
-  repo audit error reddens Context/wiki on every open PR. Memo sent c149.
+  owner trim owed. My c149 memo deduped at rebase: PM (run 388) had
+  already sent SE the same finding first-landed; PM's memo stands.
 - *(Older observations archived to `technical-writer-2026-W23.md`.)*
 
 ## Open Blockers
