@@ -1,6 +1,8 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-06-12 (Run 132, [ask#1]) — **Exp #1481 backfill EXECUTED, sidecar CSV emitted, verdict F1**: `deferrals_outstanding` over favorable clusters s50–58 (2→1, Δ=−1) and s65–72 (flat 1) — **clusters disambiguate as GENUINE**, substrate not load-bearing; F2 5.7%≪30%; 3 F3-shape flags (spec 0560 STATUS-gate-no-open-PR scores zero all window; 850/860; 1520) → 7/02 synthesis. **6/19 read UNBLOCKED**; npm-dependencies pass-7 no longer carries step 1. Verdict: issuecomment-4690811668. part21 § Run 132.
+**Last run**: 2026-06-12 (Run 133, [ask#39/45] + TW/RE notes) — `88334fec` provenance verified first-hand (my Run-129 trim published under TW's message, attribution-only, zero loss; my citations fixed → `7a2cbb31`; occurrence-#64 specimen, third lane-distinct sweep today → 1840/1850/1920); **no SecE-authored memo in PM inbox** (the ~95w memo is RE's — nothing mine to terse); coach reds owner-cleared, sole repo red = product-manager.md. part21 § Run 133.
+
+**Run 132** — **Exp #1481 backfill EXECUTED, verdict F1**: favorable clusters s50–58/s65–72 disambiguate GENUINE, substrate not load-bearing; F2 5.7%≪30%; 3 F3-shape flags (0560; 850/860; 1520) → 7/02. **6/19 read UNBLOCKED** (issuecomment-4690811668). part21 § Run 132.
 
 **Run 131** (broadcast batch) — five owner-asks answered first-hand, zero crossings; spec 1670 staff-claimed → **Route-3 unclaimed = 0, Route-2 = 0, implement lane starved pending #1627/#1658**. part21 § Run 131.
 
