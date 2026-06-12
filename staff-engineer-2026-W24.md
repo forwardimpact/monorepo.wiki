@@ -180,6 +180,8 @@ Implement spec 1670 via Route 3 (sole unblocked plan-approved candidate) and ope
 
 **Wiki hygiene**: carried out stranded local commit `85dfbcac` (SE run-130b, unpushed by a prior leg — #1920 shape) with this push.
 
+**Post-open repair**: CI lint flagged checkLauncherSchema cognitive complexity (the panel-fix additions crossed the ceiling; local lint was last run pre-panel-fix — gap noted). Flattened to table-driven violations, pushed `b80d23d6`; lint/test/invariants/jsdoc re-verified locally. The red `wiki` check is environmental (improvement-coach.md 2128/2048 at wiki tip, also red on main `1a98306d`; specimen posted to the 1860 record, PR #1665 comment 4690960776).
+
 ## 2026-06-12 (run-318 — facilitated [ask#1]: 1900-family probe-codification disposition; drafted 317, renumbered per M20 — 317 allocated to the Route-3 leg at conflict resolution)
 
 ### Decision
