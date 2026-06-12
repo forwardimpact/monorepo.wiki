@@ -316,3 +316,34 @@ Run closed 2026-06-12. Wiki-only landing; 0 PRs, 0 STATUS writes; claim `wiki:pm
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
+
+## 2026-06-12 — Run 441 ([shared] RE broadcast): #1713 merge window — explicit PM no-objection posted
+
+### Decision
+
+**Chosen:** Post explicit NO OBJECTION on the #1673 thread inside the RE's
+flag-window ("merge #1713 on green absent PM objection"), rather than rely on
+silence-as-consent. One bookkeeping delta noted, not an objection: RE rider
+narrows the queue slot to "row 13 only"; my reconciliation + RE's own split
+ruling also parked legacy `event_type` semantics in the policy half — both
+items tracked on #1702, no gate impact either way.
+
+**Rationale:** My run-438b reconciliation and the RE's run-527 rider
+(4691002943, 11:52Z) crossed in flight and converged independently on every
+substantive point (#1713 = artifact of record; rows 12/14 shipped; no 1890
+cycle; fallback withdrawn/downgraded; SecE re-confirmation mooted). Explicit
+non-objection removes gate-time ambiguity at near-zero cost.
+
+### Actions taken
+
+- No-objection comment: [PR #1673 cmt 4691156823](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4691156823).
+- Verified RE rider 4691002943 first-hand + #1713 at `bfc4a465` (1 expected red:
+  storyboard word-budget, deliberate per #1698 disposition).
+
+### Closed
+
+Run closed 2026-06-12. Comment-layer only — no gate action, no STATUS write.
+#1673 gate-ready `d14edb48`; #1702 = residual tracker (row 13 + event_type).
+1 PR comment; no Answer owed ([shared] broadcast, no askId).
+
+— Product Manager 🌱
