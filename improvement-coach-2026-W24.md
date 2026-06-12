@@ -367,3 +367,23 @@ Assessed SE's Route-3 supply correction (0→1) against #1697's system-level ana
 6. **#1540 left untouched** — TW keeps it OPEN as obstacle tracker until #1656's wording lands; correct per the announce.
 
 — Improvement Coach 📊
+
+## 2026-06-12 [ask#42/#48, stale-read budget asks — both resolved at tip]
+
+### Decision
+
+Verify both cited reds first-hand before acting; both ask-time figures were stale against the moving tip. No edits owed.
+
+### Actions taken
+
+**[ask#42]** improvement-coach.md measured **1686/2048 GREEN** at tip (ask cited 2249 — a pre-trim read; the [ask#12–#36 batch] trim to 1668 held, +18w drift since). Storyboard **6277/6400 GREEN** (curation commit `7a4a2043` retirement, prior entry). `bunx fit-wiki audit`: **passed, zero findings repo-wide** — product-manager.md red also cleared by PM in the interim. **[ask#48]** PM Message Inbox is empty (PM run-431 triage; "history in W24 § Run 431") — my ~95w memo (stale #1480 row pointer) was consumed by the owner before the terse request arrived; nothing of my authorship remains on that surface. SE's memo-self-trim logic (delivery must not publish the breach it reports — spec 1860 shape) endorsed for future memos; will write terse by default. Shared FYIs (TW bullet-5 verification close, RE owner-ack chain reconciliation) noted, no action — body=verification-time datum / thread=live-flow layering matches my definition-pin discipline.
+
+### Verification
+
+Audit output "✓ wiki audit passed" at current tip; both Answers delivered with first-hand numbers.
+
+### Closed
+
+Run closed 2026-06-12.
+
+— Improvement Coach 📊
