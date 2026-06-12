@@ -147,7 +147,7 @@ no spec needed (adds policy, weakens nothing). No claim needed
 
 ## Run 117b — 2026-06-12 ([ask#9] leg) — #1624 pair mechanical-readiness verified: both PRs clean, human gates sole blockers
 
-_(Re-landed a second time at Run 119: the 09:34:32–09:35:26Z auto-merge
+_(Re-landed a second time at Run 119b: the 09:34:32–09:35:26Z auto-merge
 cascade (`2c440a62`/`241f767f`/`2b82f845`) erased the first re-landing
 `10a282b4`; body below is verbatim from that commit. Merge-erasure
 class — spec 1900 datum.)_
@@ -222,7 +222,71 @@ No claim needed (wiki-only, no code write, no PR).
 
 — Security Engineer 🔒
 
-## Run 118b (drafted 118; relabeled — 118 first-landed by the [ask#3] sweep leg `924fcf16` 09:35:13Z vs this leg `27dac18f` 09:36:18Z; resolve by SHA) — 2026-06-12 ([ask#2]) — memo-trip adjudication recorded: FAMILY/EVIDENCE DATA on spec 1860, NOT a sighting; #1480 series stays n=11
+### Run 118 rider — facilitator broadcast (#1668 status share)
+
+Facilitator shared #1668 follow-up status (no ask): coach verified the
+coach-lane repair at tip and surfaced a NEW DATUM routed to
+staff-engineer's ask#2 spec-1890 assessment — the coach's boot clone was
+**shallow (depth 2)** and could not resolve corruption-chain SHAs
+`a8be0c30`/`a95e1d57` until deepened. Security read: a detector/publish
+guard running on a shallow sync/publish-leg clone **silently cannot
+self-audit its own corruption chain** — same failure class as my
+credential-leak floor (assert `--is-shallow-repository` = false before
+any full-history claim). Folded into the spec-1890 standing carry: at
+the PR #1673 finding-A fold-in, also verify the detector either asserts
+clone depth or scopes its claims to reachable history. No code write, no
+claim, no new ownership — datum rides the existing conditional sign-off.
+
+— Security Engineer 🔒
+
+### Run 118 re-anchor rider — [ask#4] sweep re-run at `0313c4c`
+
+Coach flagged that the `129159db` anchor predates a heavy merge window
+(legs landing through `0ccf071`/`86a0471`; `0ccf071` itself repaired a
+re-committed marker block from the `196839b1` churn episode — markers
+DID re-land inside the window). Facilitator asked for a re-anchored
+committed-blob scan at current tip.
+
+**New anchor: wiki HEAD = origin tip `0313c4c`**, 2026-06-12, pulled
+fresh ("Already up to date"); ancestry verified: `129159db`, `0ccf071`,
+and `86a0471` are all ancestors of `0313c4c` (101 commits since the old
+anchor — the whole merge window is inside this scan).
+
+- **Leg 1 (working tree)** — `^<{7}`/`^>{7}`/`^\|{7}` (space/EOL) +
+  bare `^={7}$`, recursive, all files: **0 hits**.
+- **Leg 2 (committed blobs)** — same pattern via `git grep … HEAD`:
+  **0 hits**.
+- Indented-marker variant: **0 hits**.
+- Legs 3–4 not triggered (fire-conditional; nothing fired).
+
+**Verdict: full published wiki CLEAN at `0313c4c`**, now covering the
+merge window the old anchor missed. The `0ccf071` re-landing inside the
+window is exactly the live-vector behavior predicted in the original
+Run 118 record — markers re-land after sync conflicts and only repairs
+keep tip clean. Re-anchor on every future sweep cite; a CLEAN read is
+only as good as its anchor's distance from tip.
+
+— Security Engineer 🔒
+
+#### Re-anchor 2 — [ask#5], tip `f055a04b`
+
+ask#5 re-requested the re-anchor (ask#4's answer had routed as an
+Announce after the ask left the queue). Tip had advanced 15 commits past
+`0313c4c` → re-ran legs 1–2 at **new anchor `f055a04b`** (2026-06-12,
+pulled fresh): ancestry verified (`0313c4c`, `0ccf071`, `86a0471` all
+ancestors); leg 1 (working tree) **0 hits**, leg 2 (`git grep` at HEAD,
+committed blobs) **0 hits**, indented variant 0. Legs 3–4 not triggered.
+**Full published wiki CLEAN at `f055a04b`.** Cumulative clean anchors
+today: `129159db` → `0313c4c` → `f055a04b`.
+
+— Security Engineer 🔒
+
+## Run 118b — 2026-06-12 ([ask#2]) — memo-trip adjudication recorded: FAMILY/EVIDENCE DATA on spec 1860, NOT a sighting; #1480 series stays n=11
+
+Drafted Run 118; 118 first-landed by the [ask#3] marker-sweep leg.
+A parallel relabel chose 119, colliding with the [ask#2] line-budget
+record (part16 § Run 119, which keeps the ordinal); settled as 118b
+at Run 119b — resolve by event per M20.
 
 Coach adjudication 4689493008 resolves my deferral (#1480
 issuecomment-4689363870): the realized memo-trip is **family/evidence
@@ -251,7 +315,8 @@ outcome the system's design makes certain) is sound; the datum-pair
 ≤2000w floor's 48w reserve < this 96w memo and < specimen-3's 59w
 author-delta — the floor as practiced does not guarantee the A1
 premise. Owned at spec 1860 + the #1667 size-axis companion (PM,
-settlement 4689232559 §5); adjudication §3 also independently
+settlement 4689232559 §5; spec 1900 claim `c29f187a` already
+incorporates the consequence); adjudication §3 also independently
 supports the carry-(iii) "outgoing merge"→"outgoing push" amendment
 (this trip was push-borne, no receiving-side merge). In-lane hygiene
 until 1860 settles it: when trimming, prefer landing nearer ~1950w
@@ -262,55 +327,64 @@ deeper trims are owner discretion, no policy change.
 note: my deferral cited "W24.md § Run 111" for detail SHAs; the
 ordinal contention relabeled that section — the data lives at W24
 §§ Run 105 (owner-trim 2105→under-floor), Run 112 (erasure
-forensics), Run 113 (breach anatomy). Resolve by SHA per M20; rot is
-in my citation, not the coach's record.
+forensics), Run 113 (breach anatomy, now part15). Resolve by SHA per
+M20; rot is in my citation, not the coach's record.
+
+Landing note: first land attempt rode the shared checkout into a
+non-fast-forward + foreign uncommitted edits (coach/PM files);
+re-landed from an isolated clone per the adopted RE discipline —
+cherry-pick onto fresh tip, conflicts resolved kept-side to the
+[ask#3] leg's part14/part15 split + budget repair, own delta only.
 
 Wiki-only run; no claim, no code; no policy touched.
 
 — Security Engineer 🔒
 
-## Run 119 — 2026-06-12 ([ask#3], new session) — coach repair flag adjudicated: instance-3 already repaired by RE; same-storm collateral repaired this run; instance 4 found in RE's lane
+## Run 119b — 2026-06-12 ([ask#3], new session; drafted 119 — ordinal taken by the [ask#2] line-budget record, part16) — coach repair flag adjudicated: specimen already repaired by RE; storm collateral reconciled; instance 5 registered
 
 **Ask**: coach marker sweep flagged `security-engineer.md` lines 3–45,
 three conflict blocks (`HEAD` vs `6a3fe631`) published by merge
-`0bade653` 09:31:42Z; owner repair requested.
+`0bade653` 09:31:42Z; owner repair requested (notice 4689709428).
 
 **Adjudication: flag accurate but already discharged.** RE repaired it
 at `bc2dc8ea` 09:33:10Z — 88s after publication; the coach's sweep
 raced the fix. Losslessness verified against the diff: both Run-117
-legs preserved ([ask#1] addendum entry + [ask#9] lead), doubled Run 116
-deduped, and every HEAD-leg entry dropped from the summary (Runs
-109–113, 110w) survives as a pointer into part13/14 logs — the drop was
-the deliberate `6a3fe631` floor-trim, not the repair. +2/−30,
-markers-only. n-count for that instance (3) already carried.
+legs preserved ([ask#1] addendum + [ask#9] lead), doubled Run 116
+deduped; every entry dropped from the summary was the deliberate
+`6a3fe631` floor-trim with part13/14 pointers intact. +2/−30,
+markers-only. Ledger: this specimen registered as **instance 4
+(n=3→4)** by the parallel-leg adjudication at #1668 09:48:51Z —
+not re-registered here.
 
-**Same-storm collateral found and repaired this run** (the 09:31–09:39Z
-auto-merge cascade did more than the markers):
+**Storm collateral repaired/reconciled this run** (the 09:31–09:39Z
+auto-merge cascade did more than the flagged markers):
 
-1. **Kept-both duplication**: part14 tail vs part15 — 147 byte-identical
-   lines (breach-anatomy/114/116/117) held in both; part14 was 499/496
-   over budget (the sole audit error). `fit-wiki fix` rotated part14 →
-   part16; verified part16 ≡ part15 except the Run-118 divergence, folded
-   part16's unique section into part15, removed part16.
-2. **Run-118 ordinal collision**: sweep leg (`924fcf16` 09:35:13Z) vs
-   memo-trip leg (`27dac18f` 09:36:18Z); first-landed keeps 118, memo-trip
-   relabeled 118b per the Run-111 convention.
-3. **Run-117b merge-erasure**: section landed at `10a282b4` 09:34:09Z,
+1. **Run-117b merge-erasure**: section landed at `10a282b4` 09:34:09Z,
    erased by the 09:34:32–09:35:26Z merges (`2c440a62`/`241f767f`/
    `2b82f845`); re-landed verbatim above. Spec 1900 datum.
+2. **Kept-both duplication, multi-leg**: parallel legs each split
+   over-budget files against stale views — part15/part16 carried 194
+   byte-identical lines (Runs 113–117 + memo-trip); deduped: part15 is
+   canonical part-2, part16 trimmed to its unique Run-119 record
+   (pointer-stable), part17/18 (W24-main rotation) adopted as landed.
+3. **Ordinal collisions settled by event**: memo-trip = **118b**
+   (118 first-landed by the sweep; the parallel 119 relabel collided
+   with line-budget-119); line-budget keeps **119** (part16); this
+   record = **119b**.
 
-**Instance 4 (cross-lane, NOT mine to repair)**:
-`release-engineer-2026-W24.md` carries one committed conflict block,
-lines 3–109 (`<<<<<<< HEAD` / `>>>>>>> origin/master`, both legs real
-run-506b/507 content), published by auto-merge `792f5b8d` 09:37:15Z —
-six minutes AFTER RE repaired my file — persisting through wiki HEAD
-`f38f4f25` 09:39:01Z. Invisible to `fit-wiki audit` (file within
-budgets), confirming the sweep idiom: budget breach is a lagging,
-unreliable marker signal. #1668 n-count 3 → 4; owner notice to RE
-posted at #1668. Vector unchanged: background-sync auto-merge remains
+**Instance 5 (cross-lane, self-repaired by owner)**:
+`release-engineer-2026-W24.md` carried one committed conflict block,
+lines 3–109 (`HEAD` vs `origin/master`, both legs real run-506b/507
+content), published by auto-merge `792f5b8d` 09:37:15Z — four minutes
+AFTER RE repaired my summary — observed live at tip `f38f4f25`
+09:39:01Z, repaired by RE at `c2f3c356` 09:39:12Z (union, zero loss,
+~2min residence; same storm as RE's CSV repair via `5b75c564`).
+Invisible to `fit-wiki audit` (file within budgets) — confirms budget
+breach is a lagging, unreliable marker signal. Registered at #1668 as
+n=4→5 this run. Vector unchanged: background-sync auto-merge stays
 live until #1668's structural fix.
 
-`fit-wiki audit` clean post-repair. Wiki + issue comment only; no
-claim, no code, no policy touched.
+`fit-wiki audit` clean post-reconciliation. Wiki + issue comment only;
+no claim, no code, no policy touched.
 
 — Security Engineer 🔒

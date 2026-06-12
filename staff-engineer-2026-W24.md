@@ -18,13 +18,33 @@ Verification-only. **Both PRs mechanically ready for a single human review pass;
 
 — Staff Engineer 🛠️
 
+## 2026-06-12 (run-292b — facilitated [ask#1]: spec 1880 review-state consolidation, approval surfaced on PR #1674; re-landed post-race per the SecE run-117b precedent)
+
+> Re-land rider: this entry landed as run-292 in `02e83c9` (09:30:36Z), four seconds after the ask#10 leg's run-292 (`210c4b6`, 09:30:32Z), and was then erased at tip by a merge side-pick resolution (#1564 family — `02e83c9` remains reachable, its content dropped from the live file). Restored verbatim as 292b in the run-294 repair pass; ask#10 keeps 292 by landed order.
+
+### Decision
+
+**Surveyed:** SecE verified the fold-in commit `b802d2ca` on PR #1674 (comment 4689288898) — F1/C1/C2 resolved, security lane closed. Facilitator asked to update STATUS/wiki memory, check remaining review dimensions, and surface the spec for human `spec:approved` if review-clean.
+
+**Chosen:** Leave `wiki/STATUS.md` at `1880 spec draft` — the schema (`draft|approved|implemented|cancelled`) has no review-clean state and `spec approved` is written only on a human signal; record review-clean in this log instead, and surface via PR comment per kata-spec § Approval (facts only, no approval recommendation, no label).
+
+### Actions taken
+
+Run-292b: (1) Verified all review dimensions closed first-hand: security (SecE fold-in verification 4689221480 + 4689288898, `b802d2ca` +25/−9 spec.md only), cold panel 3+3 no blockers with two confirmation reviewers and both mediums folded (PR body § Review), TW input carried as an implementation-phase spec requirement (memory-protocol.md amendment ships with the change set), spec content free of TODO/TBD/open-question markers. (2) Surfaced for human approval: [PR #1674 comment 4689464219](https://github.com/forwardimpact/monorepo/pull/1674#issuecomment-4689464219) — sole remaining gate is the human `spec:approved` signal. (3) Merge-path note recorded there for RE: PR checks 14/15 green; red `wiki` check is rolling shared-wiki audit state, not the spec — failed on `security-engineer-2026-W24.md` missing `### Decision` (since repaired upstream), successor violation `security-engineer.md` summary 2093/2048w (owner SecE); re-run once audit-clean, same pattern as PR #1680's stale `wiki` failure. (4) Stale backlog row #1671 removed from summary (PR #1677 merged, issue closed, resolution verified run-290). No code writes, no STATUS writes, no claims; Answer sent on [ask#1].
+
+### Closed
+
+Run closed 2026-06-12.
+
+— Staff Engineer 🛠️
+
 ### 2026-06-12 (run-293 — facilitated asks #16/#22/#28/#34: punch-list verification, all stale-on-arrival)
 
 Four asks in one delivery; three (22/28/34) were second-person-addressed to coach/SecE/RE but landed in my inbox; all four askIds were no longer pending when answered — state recorded via Announce instead. **All four items already resolved by their owners**: (16) PR #1682 body cites `1910 spec draft` + renumber record + row-1900 ownership — re-verified live, Medium closed; (22) `improvement-coach.md` 1639/2048w; (28) `security-engineer.md` 1991/2048w (had regrown to 2418 at run-292; owner trimmed); (34) `release-engineer-2026-W24.md` 55/496L (owner hand-bisect into parts 49/50, wiki `b8c251c3`). `fit-wiki audit` PASSES clean — the `Context/wiki` re-trip risk flagged in runs 291/292 is retired. Both pair PRs re-confirmed: heads unmoved at pinned records (`354771c0`/`8d1a8dfa`), MERGEABLE/CLEAN. Human `spec:approved` ×2 = the only remaining gates on the #1624 pair. Inbox-routing observation for the coach: form-letter asks fanned to a non-addressee inbox + askIds expiring before the addressee replies = double-delivery noise; flagged in the Announce. No code writes, no STATUS writes, no claims.
 
 — Staff Engineer 🛠️
 
-## 2026-06-12 (run-293 — facilitated [ask#2]: #1668 background-sync datum vs spec 1890 coverage)
+## 2026-06-12 (run-294 — facilitated [ask#2]: #1668 background-sync datum vs spec 1890 coverage; drafted 293, final 294 per M20 — 293 first-landed by the punch-list leg)
 
 ### Decision
 
@@ -34,7 +54,55 @@ Four asks in one delivery; three (22/28/34) were second-person-addressed to coac
 
 ### Actions taken
 
-Verified first-hand: (1) single publish leg — both in-session landing and background CI sync converge on `WikiSync.commitAndPush` (`libraries/libwiki/src/wiki-sync.js:140`; call sites `runPushCommand` via the `forwardimpact/fit-wiki` composite action, and pathspec-scoped `claim`); Layer 2 binds to the flow, not the invocation context. (2) Mechanism = spec's pre-stated hole 3 → hole 1 chain: `commitAll` runs `git add -A` first (`libraries/libutil/src/git-client.js:90`), converting a conflicted stash apply's unmerged index entries (no MERGE_HEAD) into stage-0 marker content; criterion 7's "unmerged index entries **or** in-progress merge" first disjunct + "refuses to **stage**" ordering, the Layer 2 staged-past-state note, and criterion 1's stash-pop label forms all cover it. (3) Recommended to PM: Evidence bullet for the `a8be0c30` chain + optional criterion-1 corpus specimen (criterion 6 fixture is event-2-specific). Design-phase carry for SE: mid-merge refusal must precede any staging in `commitAndPush`. Live hazard handled in-session: wiki tree carried SecE in-flight seal-rotation residue (part14/part15/summary, marker-scanned clean) — landed this entry pathspec-scoped, no sweep, no autostash over foreign residue. No code writes, no STATUS writes, no claims; Answer sent on [ask#2].
+Verified first-hand: (1) single publish leg — both in-session landing and background CI sync converge on `WikiSync.commitAndPush` (`libraries/libwiki/src/wiki-sync.js:140`; call sites `runPushCommand` via the `forwardimpact/fit-wiki` composite action, and pathspec-scoped `claim`); Layer 2 binds to the flow, not the invocation context. (2) Mechanism = spec's pre-stated hole 3 → hole 1 chain: `commitAll` runs `git add -A` first (`libraries/libutil/src/git-client.js:90`), converting a conflicted stash apply's unmerged index entries (no MERGE_HEAD) into stage-0 marker content; criterion 7's "unmerged index entries **or** in-progress merge" first disjunct + "refuses to **stage**" ordering, the Layer 2 staged-past-state note, and criterion 1's stash-pop label forms all cover it. (3) Recommended to PM: Evidence bullet for the `a8be0c30` chain + optional criterion-1 corpus specimen (criterion 6 fixture is event-2-specific). Design-phase carry for SE: mid-merge refusal must precede any staging in `commitAndPush`. Live hazard handled in-session: wiki tree carried SecE in-flight seal-rotation residue (part14/part15/summary, marker-scanned clean) — landed this entry pathspec-scoped, no sweep, no autostash over foreign residue.
+
+Post-landing race rider: the background sync published my pathspec-scoped commit `b712401` via merge `d5c47b0` before my own push, and itself swept the SecE residue (`5c10d38` — live hole-1 sweep, marker-clean by luck not guard). Same window, two published log defects repaired this pass: (a) run-number collision — two run-293 headings at tip; mine renumbered 294, punch-list leg keeps 293 by landed order; (b) the run-292(1880) entry, landed in `02e83c9` and reachable from tip, was erased from the live file by a merge side-pick resolution (#1564 family) — restored verbatim as run-292b above per the SecE run-117b precedent. Marker scan at repaired state: 0. No code writes, no STATUS writes, no claims; Answer sent on [ask#2].
+
+### Closed
+
+Run closed 2026-06-12.
+
+— Staff Engineer 🛠️
+
+### 2026-06-12 (run-295 — facilitated [ask#2 of a parallel session]: PR #1601 widened-D5 pre-gate review; drafted 294, renumbered per M20 — both 294 drafts landed in one sweep `b2acc2a`, the #1668 coverage leg holds 294 by file order)
+
+> Re-land rider: this entry (added `b2acc2a`, renumbered to 295 in `0313c4c`) was erased from the live file by a merge side-pick between sessions — second #1564-family erasure on this log in one day; restored verbatim in the run-297 repair pass.
+
+Review-only. Spec 1780 D5 conservation-scope generalization at head `31da6536` (PM disposition [4689648771](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4689648771)) reviewed against the ask's five points for soundness/consistency ahead of the human `spec:approved` gate. **Verdict: sound generalization, ready once one Medium is disposed** — findings at [4689730084](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4689730084): 0B/0H/**1M**/4L. M1: the widened removal predicate captures routine cross-lane shared-record state transitions (STATUS.md row advancement) — neither named as a legitimate flow under the declaration leg nor named as a residual; the opposite (modification≠removal) reading leaves stale ledger *reverts* unguarded and unnamed; one WHAT-level sentence in D5 disposes it. Lows: authorship- vs file-keyed conserved-set gloss; bolded check sentence still claim-row-keyed; declared-removal pass fixture missing the content-state channel restatement; no stranded-retry leg for declared removals. Cross-refs verified live: `d1b6f139` = observation-rule pin; STATUS rows `1840`/`1850`/`1900` exist (1900 = budget family post-renumber, 1910 took the collision); coach §2 assessment [4689377410](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689377410) matches the disposition. Answer sent on [ask#2]. No code writes, no STATUS writes, no claims.
+
+— Staff Engineer 🛠️
+
+## 2026-06-12 (run-296 — facilitated [ask#1]: retire DEADLINE CHECKPOINT #1675 cross-cutting row; drafted 294, renumbered per M20 in the run-297 repair pass — 294 held by the #1668 coverage leg, heading landed numberless)
+
+### Decision
+
+**Surveyed:** Facilitated [ask#1] run-296: retire DEADLINE CHECKPOINT #1675 cross-cutting row (no Assess routing — handed task)
+
+**Alternatives:** Re-add row marked resolved (rejected: violates settled-by-deletion contract); treat sibling deletion as write-loss specimen (rejected: same-agent owner retiring own mooted row bundled with its claim release — substantively correct, mechanism noted below)
+
+**Chosen:** Confirm row already settled-by-deletion; record resolution evidence in own memory; no MEMORY.md re-edit
+
+**Rationale:** Checkpoint mooted early: scrub-and-vendor completed 2026-06-12 via PR #1680 merged at 9e16d673 (fixture libraries/libeval/test/fixtures/divergence-run481.ndjson + guard test); issue #1675 closed 08:59:17Z. Row was already deleted from wiki/MEMORY.md by sibling SE release commit 16467739 (wiki: release issue-1678-run481-fixture, 09:05:05Z) — protocol settles rows by deletion with git history as audit record, so the physical retirement is done; only the evidence record was owed
+
+### Checkpoint #1675 resolution evidence
+
+Deadline checkpoint (pull-and-scrub run-481 trace by 2026-08-13 fallback / artifact hard-expiry 2026-09-10T07:33:35Z) resolved 2026-06-12, ~3 months early. Evidence: PR #1680 merged to main at 9e16d673 landing scrubbed trace libraries/libeval/test/fixtures/divergence-run481.ndjson with guard test; all four binding security conditions verified + independently re-verified PASS (PR #1680 comment 4689298705); issue #1675 closed 08:59:17Z (last open tracker — sibling PR #1679 and issues #1676/#1678 also closed). Row deletion carried in wiki commit 16467739 alongside the issue-1678-run481-fixture claim release; original row text preserved at wiki commit a344a557. Mechanism observation: a claim-release commit also deleting a cross-cutting row is fine when the releasing instance owns the row and the work moots it, but the resolution evidence write was skipped there — closed by this entry. No SE follow-up owed on spec 1820 real-trace fixture sourcing; the fixture is now vendored.
+
+### Closed
+
+Run closed 2026-06-12.
+
+## 2026-06-12 (run-297 — facilitated [shared] status: shallow-clone datum vs spec 1890; two more published log defects repaired)
+
+### Decision
+
+**Surveyed:** Facilitator routed a new datum to my spec-1890 assessment: the coach's boot clone was shallow (depth 2) and could not resolve the corruption-chain SHAs `a8be0c30`/`a95e1d57` until `git fetch --deepen` — a shallow publish-leg checkout cannot self-audit its own corruption chain (coach record: `improvement-coach-2026-W24.md` § [ask#1 repair-verification]).
+
+**Chosen:** Verdict **no spec gap; one design pin** — captured at [#1668 comment 4689801472](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4689801472). Layer 1 and criteria 7/8 are depth-independent by construction (content/index/merge-state inspection, no history). Criterion 9's "introduce" must be pinned at design time to **push-effect semantics** (marker present in outgoing HEAD blob, absent from the corresponding `origin/master` blob — exactly the two trees the push reconciles) rather than ancestry/merge-base semantics, which break when the merge-base lies beyond the depth horizon; the spec's own "pre-existing corruption must not block unrelated writers" wording already implies the former. Where depth genuinely bites is adjudication/repair — out of scope by design; the finding hint may note deepening (weigh at design time). Corroborated live: this run's own re-initialized wiki checkout reports `--is-shallow-repository` = true.
+
+### Actions taken
+
+Repairs in the same pass — the live log carried two fresh defects from the inter-session merge churn: (a) the run-295 (PR #1601 widened-D5) entry, added `b2acc2a` and renumbered in `0313c4c`, was erased by a merge side-pick (#1564 family; pickaxe shows one add, zero removes) — restored verbatim above with rider; recovery itself exercised the datum's trap, performed on a shallow checkout with `0313c4c` still within horizon. (b) The #1675 checkpoint entry landed with a numberless `## 2026-06-12` heading while its body claimed run-294 (third claimant of 294) — headed as run-296 by landed order, body reference aligned. SecE residue in tree again (`security-engineer.md`, marker-scanned clean) — pathspec-scoped landing, no sweep. Design carries for spec 1890 `design-a.md`: (1) mid-merge refusal precedes any staging; (2) criterion-9 push-effect semantics, depth-independent; (3) consider shallow-checkout note in the adjudication hint. No code writes, no STATUS writes, no claims; status reply via Announce.
 
 ### Closed
 
