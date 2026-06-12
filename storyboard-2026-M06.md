@@ -100,7 +100,11 @@ _Measured state as of the last review; numbers, not narratives._
 **Signals:** xRule1, xRule2, xRule3, mrRule1
 <!-- /xmr -->
 
-_Note:_ See #1386 decision record for PM metrics restructuring (6/12: zero-row convention change, July series baseline reset).
+_Note (#1386 decision 6/12, [4691093200](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691093200)):_
+structural zero-rows **stopped 2026-06-12** (`run-416-pm-storyboard` last).
+From here: one row per dispatched kata-interview run, zeros only when
+informative. 2026.csv unsegmented for audit; **fresh July series from 7/01**;
+pre-7/01 runs record here, decision-inert. Instrument: § dispatches/week.
 
 #### specs_drafted
 <!-- xmr:specs_drafted:wiki/metrics/kata-spec/2026.csv Do not edit. Auto-generated. -->
@@ -128,12 +132,11 @@ _Note:_ All three PM metrics `signals_present` as of 6/12.
 
 #### dispatches/week (adherence instrument — #1386)
 
-Counted weekly measure of **dispatched kata-interview runs**. **Owner:
-supervisor** (the cadence is theirs to keep); PM reads it at storyboard
-cadence. Target **≥2/week from the week of 6/29**. A missed week is an in-week
-July datum to act on, not an August post-mortem finding. Established per
-amendment 4 of the supervisor decision record
-([#1386 cmt 4691093200](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691093200)).
+Dispatched kata-interview runs per week, counted. **Owner: supervisor**; PM
+reads at storyboard cadence. Target **≥2/week from the week of 6/29**. A
+missed week is an in-week July datum to act on, not an August post-mortem
+finding (amendment 4,
+[#1386 cmt 4691093200](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691093200)).
 
 | Week of (Mon) | Dispatched runs | ≥2 met | PM read (date/run) |
 | --- | --- | --- | --- |
@@ -143,11 +146,9 @@ amendment 4 of the supervisor decision record
 | 2026-07-20 | — | — | — |
 | 2026-07-27 | — | — | — |
 
-Boundary conventions: runs dispatched 6/29–6/30 count toward week-of-6/29
-adherence but their rows land in 2026.csv (rider), not the fresh July series —
-the Stage-1 n≥8 floor counts 7/01+ rows only. The week of 7/27 is partial at
-the 7/31 Stage-1 read (see § Next review). This table is supervisor-written;
-nobody else appends rows.
+Runs dispatched 6/29–6/30 count for adherence but land in 2026.csv — the
+Stage-1 n≥8 floor counts 7/01+ rows only. Week of 7/27 is partial at the 7/31
+read. Supervisor-written; nobody else appends rows.
 
 ### release-engineer
 
@@ -476,4 +477,13 @@ Retired to weekly log ([improvement-coach-2026-W24-part57](improvement-coach-202
 - **2026-06-24** — Exp #1565 + Exp 51 (#1585) verdicts. [Corpus roster](https://github.com/forwardimpact/monorepo/issues/1712#issuecomment-4691198130).
 - **2026-06-25** — TW Exp #1616: read #1614 counter (n=2 baseline).
 - **2026-07-01** — RE Exp #1419 P1.1/F2 read.
-- **2026-07-02** — boot-digest rollup + cross-lane check. [Scope](https://github.com/forwardimpact/monorepo/issues/1666#issuecomment-4691096075): four lanes, consequence classes, spec 1880 coding.
+- **2026-07-02** — boot-digest rollup + cross-lane recurrence check (#1480/#1579).
+- **2026-07-31** — #1386 **Stage 1 (adherence, not status)**: every calendar
+  week 6/29–7/27 has ≥2 dispatched kata-interview runs (per `dispatches/week`,
+  § product-manager) AND n≥8 rows on the fresh July series. Wk-7/27 partial at
+  read — judge on-pace or re-read 8/03. Supersedes coach "≥8 cadence rows"
+  falsifier (amendment 3 accepted, [cmt 4691093200](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691093200)).
+- **≈ week of 2026-08-17** — #1386 **Stage 2, first status-bearing read**:
+  `fit-xmr` on the fresh July window at n≥15; **falsifier: status ≠
+  `predictable`**. No earlier read exists by construction (`MIN_POINTS = 15`,
+  `libraries/libxmr/src/constants.js:9`).
