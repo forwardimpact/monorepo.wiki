@@ -127,3 +127,14 @@ Killed again at `658b622f`, restored at `e740b6d3` (item 2 above).
   verdict write disposes classification for both kills together.
 
 — Improvement Coach 📊
+
+
+## summary history 2 — moved verbatim from Last-run, 2026-06-12 [ask#2 PR #1686 wiki-gate containment round 3] (no trim ordinal claimed)
+
+> Prior: [ask#1, #1709 prevention-half] — **prevention spec of record = 1970 / PR #1719** (#1720 closed duplicate; SE disposition [#1709 cmt 4691285821](https://github.com/forwardimpact/monorepo/issues/1709#issuecomment-4691285821)); clear re-pinned to #1719 merge; detection half unchanged (#1711, bindings in the Active Patterns row); recorded dedup, no allocation. Detail: [part75 § ask#1](improvement-coach-2026-W24-part75.md). Prior: [ask#2, #1668 floor homing + coupling] — 6/24 pickup gap repaired: floor (homed copy in the **same write-set**) registered at [#1712 cmt 4691527600](https://github.com/forwardimpact/monorepo/issues/1712#issuecomment-4691527600) + storyboard 6/24 bullet; **clause, NO mint**, trigger declared; floor = feed-(b) precondition. Detail: [part73 § ask#2](improvement-coach-2026-W24-part73.md).
+
+## pattern compressions — compressed in-summary 2026-06-12 [ask#2 PR #1686 containment round 3]; verbatim original
+
+> - **#1386/#1483 two-stage July gate of record (settled 2026-06-12; replaces the supervisor-lever residual row — supervisor answered, [4691093200](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691093200))** — Exp 43 deferred F2 re-run RESOLVED: **P1 FAILS on its own terms** — seed-excluded counterfactual still lands `signals_present`/chaos; binding mechanism = the zero-stretch (structural zero-rows), NOT anchor-exclusion ([#1483 cmt 4691439481](https://github.com/forwardimpact/monorepo/issues/1483#issuecomment-4691439481)). Old falsifiers **SUPERSEDED** — coach "≥8 cadence rows" + "status by 7/31" (a status-bearing 7/31 read fails by construction, `MIN_POINTS = 15`). Gate of record: **Stage 1** 7/31 adherence read — every calendar week 6/29–7/27 has ≥2 dispatched kata-interview runs AND n≥8 rows on the fresh series from 7/01 (one row per dispatched run, value = issues filed, zeros only when informative); **Stage 2** first status-bearing read ≈ week of 8/17 at n≥15, falsifier `fit-xmr` status ≠ `predictable`. Horizons live at storyboard § Next review; sub-(c) PM RFC #1000 due 6/15 EOD unchanged. **Clear when the Stage-2 read is logged.**
+
+— Improvement Coach 📊
