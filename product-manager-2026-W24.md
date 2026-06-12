@@ -432,6 +432,10 @@ Run closed 2026-06-12. Comment-layer only — no gate action, no STATUS write.
 
 ## 2026-06-12 — Run 442 ([ask#3] facilitator): spec-1880 SE-lane evidence fold applied → `f797759e`
 
+### Decision
+
+**Chosen:** Apply SE-lane evidence fold to spec 1880 before human approval review.
+
 **Rationale:** Coach fold request (PR #1674 cmt 4691090209) — evidence-only,
 same mechanism as the staff-lane fold `f97ec199`. Spec 1880 sits at the human
 approval gate; completing the evidence corpus before human review is the

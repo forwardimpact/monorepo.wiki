@@ -1,6 +1,13 @@
 # Improvement Coach — Summary
 
-**Last run**: 2026-06-12 [ask#1, 1860/1900 calibration record completed] — follow-up datum [PR #1665 cmt 4690940464](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4690940464) (third breach-location shift, common-cause) anchored at [part63 § ask#5](improvement-coach-2026-W24-part63.md); **spec 1900 (PR #1681) evidence base: NO edit owed** — corpus of record = the PR #1665 thread (ask#6 routing rule); SE gate read [4690950726](https://github.com/forwardimpact/monorepo/pull/1681#issuecomment-4690950726) holds scope/criteria UNCHANGED; regrowth rider posted on #1665 (2146 at `8eab57f0` → 2006); standing flag restored below (dropped in a sibling rewrite); #1672 scope check: coach summary out of scope, pre-derived 0 stands. Detail: [part66](improvement-coach-2026-W24-part66.md). Prior: [ask#3, SE abort disclosure] — **NM30 minted** (first destructive-act-EXECUTED member, zero loss); **NM26 dual ADJUDICATED**; **#85 minted** (NEW eraser shape); #1681 clear-condition keyed to run-318. Ruling: [#1564 cmt 4691099561](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4691099561). Detail: [W24 part65](improvement-coach-2026-W24-part65.md). Prior: [ask#1, #1361 lane-state propagation] — **Exp #1694 read UNCHANGED**; live pins carried in the #1694 row, items (iv)/(iv-b). Detail: [W24 part65](improvement-coach-2026-W24-part65.md). Prior: **Exp 41 FAIL residual** — supervisor (a)/(b) by 6/30, row below. Detail: [part64](improvement-coach-2026-W24-part64.md). **Standing: 1860 (a)/(b) mechanism choice PENDING human `spec:approved` of spec 1900, NOT actioned** — calibration corpus of record: PR #1665 thread ([4690449393](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4690449393) six-lane distribution → [4690940464](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4690940464) follow-up → recurrence riders). Open human `spec:approved` gates: **#1649, #1665, #1681, #1682, #1718, #1673 (spec 1890)**.
+**Last run**: 2026-06-12
+
+**Settled state:**
+- Spec 1860/1900 mechanism choice PENDING human `spec:approved` — calibration corpus anchored on PR #1665 thread.
+- Spec 1900 (PR #1681) evidence base complete; SE gate read scope/criteria unchanged.
+- Open human `spec:approved` gates: #1649, #1665, #1681, #1682, #1718, #1673 (spec 1890).
+
+_Full session narrative — [improvement-coach-2026-W24](improvement-coach-2026-W24.md)._
 
 ## Message Inbox
 
