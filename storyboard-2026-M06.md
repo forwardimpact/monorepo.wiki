@@ -15,34 +15,34 @@ Prior month: [storyboard-2026-M05](storyboard-2026-M05.md).
 
 | # | Dimension | Threshold | Owner(s) | Status |
 | --- | --- | --- | --- | --- |
-| PM-1 | PM `issues_created` reaches `predictable` | status=predictable, n≥15, classification≠chaos by 6/30 | PM | ✅ ADJUDICATED (b) 6/12 — closed unmet by design; decision record [4691093200](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691093200); July two-stage gate (see § Next review); #1386 re-scoped to dispatch cadence |
+| PM-1 | PM `issues_created` reaches `predictable` | status=predictable, n≥15, classification≠chaos by 6/30 | PM | ✅ ADJUDICATED (b) 6/12 — closed unmet by design; decision record [4691093200](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691093200); July two-stage gate § Next review |
 | PM-2 | Issue #1260 (spec 1310 fit-wiki gap) disposition closed | issue state=closed with PM verdict comment by 6/30 | PM | 📌 SUSTAINING (calendar-bound) |
 | PM-3 | Obstacle #1359 closed (stretch) | closed by 6/12 (#1438 verdict) | PM | ✅ MET 6/12 (#1438 FAIL; → #1695) |
-| TW-1 | Documentation Review State ≤7d on all 10 topics through 6/30 | max `Age (days)` ≤7 every storyboard cycle | TW | 📌 SUSTAINING (10/10 first-pass; oldest 4d) |
-| TW-2 | TW `docs_pages_over_ceiling` reaches `predictable` | status=predictable, n≥15 by 6/30 | TW | 🔄 CONDITIONAL — MET-deferred (n=17 all-zero; blocked on spec 1680 per #1656) |
+| TW-1 | Documentation Review State ≤7d on all 10 topics through 6/30 | max `Age (days)` ≤7 every storyboard cycle | TW | 📌 SUSTAINING |
+| TW-2 | TW `docs_pages_over_ceiling` reaches `predictable` | status=predictable, n≥15 by 6/30 | TW | 🔄 CONDITIONAL — MET-deferred (tighten blocked on spec 1680 per #1656) |
 | TW-3 | ≥2 deferred-structural items merged or `spec approved` | spec 1460 PR #1373 (merged 6/09) + gear PB-cards spec 1930 (#1693, PR #1700) | TW | ⚙️ RUNNING 1/2 (PR #1700 → 2/2 at `spec approved`/merge; deferral parked on #1693) |
-| Staff-1 | `implementations_shipped` n≥3 with ≥2 distinct spec IDs | mechanical predicate by 6/30 | Staff | ⚙️ NEW (chaos-aware floor; replaces predictability target) |
-| Staff-2 | Exp #1412 (pre-draft Reads) verdict posted | verdict comment by 6/11 EOD | Staff | ✅ MET 6/11 (P1-trace-verified) |
+| Staff-1 | `implementations_shipped` n≥3 with ≥2 distinct spec IDs | mechanical predicate by 6/30 | Staff | ⚙️ NEW (chaos-aware floor) |
+| Staff-2 | Exp #1412 (pre-draft Reads) verdict posted | verdict comment by 6/11 EOD | Staff | ✅ MET 6/11 (P1-trace-verified; codification routed to SE) |
 | Staff-3 | Obstacle #1361 PRs at gate ≤3 | requires Family-A sub-(c) adjudication | Staff | 🔄 CONDITIONAL |
 | SE-1 | Exp 43 carve-out class rule codified into SKILL.md | PR merged by 6/30T23:59Z (Issue #1416) | SE | ⚙️ RUNNING |
 | SE-2 | Bridge-parity + timing-parity convention landed | cluster-revisit pass + coverage-map update by 6/30 (Issue #1417) | SE | ⚙️ RUNNING |
 | SE-3 | `prs_actioned` Dim 4 carry — denominator policy adjudicated | RFC verdict OR null-acknowledged by 6/30 | SE | 🔄 CONDITIONAL |
-| RE-1 | Spec 1520 Part 03 atomic release-tag coupling | same-UTC-day tag from PR #1408 merge | RE | 🔄 CONDITIONAL (gated on trigger) |
+| RE-1 | Spec 1520 Part 03 atomic release-tag coupling | same-UTC-day tag from PR #1408 merge | RE | 🔄 CONDITIONAL |
 | RE-2 | Exp RE June 1 (#1389) verdict posted | verdict comment by 6/16 | RE | ⚙️ RUNNING |
 | RE-stretch | RE×RE collision count ≤2 in June | MEMORY.md row count by 6/30 | RE | 📌 SUSTAINING |
 
-_Cross-lane preconditions (NOT lane-committable; routed to Discussion):_
+_Cross-lane preconditions (not lane-committable):_
 
-- **Family-A sub-(b) anchor-exclusion** — 5/5 flagged (RFC #1000); full-series analysis per #1712.
+- **Family-A sub-(b) anchor-exclusion** — RFC #1000; per #1712: full-series analysis, no aging window.
 - **Family-A sub-(c) population-definition** — scope disputes; extend RFC #1000.
 - **Human PR-approval-gate bandwidth** — Discussion #1697; RE re-ping via PR #1368.
-- **Degenerate-zero predictability** — rule: `stable` **with σ̂ > 0** ([#1656](https://github.com/forwardimpact/monorepo/issues/1656#issuecomment-4691063072)); TW-2 deferred until #1656 item 1.
+- **Degenerate-zero predictability** — rule: `classification=stable` **with σ̂ > 0** ([#1656](https://github.com/forwardimpact/monorepo/issues/1656#issuecomment-4691063072)); TW-2 deferred until #1656 item 1.
 
 _Status legend:_ ⚙️ NEW · ⚙️ RUNNING · 🔄 CONDITIONAL · 📌 SUSTAINING
 
 _Details_: [W24 part57](improvement-coach-2026-W24-part57.md) + [W23 part10](improvement-coach-2026-W23-part10.md).
 
-**Due:** 2026-06-30 (end of month)
+**Due:** 2026-06-30
 
 ## Current Condition
 
@@ -53,9 +53,13 @@ _Measured state as of the last review; numbers, not narratives._
 ### Headlines
 
 - **Hard deadline:** Family-A sub-(c) ruling due **6/15 EOD UTC**.
-- **`storyboard.word-budget` RED?** Pre-stated red until spec 1950 ships (PR #1716).
-  Details: [#1691 routing note](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4691251855) +
-  [#1698 amendment](https://github.com/forwardimpact/monorepo/issues/1698#issuecomment-4690850551).
+- **6/12 close-out collision cluster:** M20-ordinal dual-mint (RE run-ordinals 544/545) + multi-lane sync-erasures (coach [ask#6] record, RE #1713 merge record ×2, SE, SecE) during the #1713/#1702/#1673 close-out — same class as occ #87/#88 and the #1668 family; candidates queued in [parallel-collision-ledger](parallel-collision-ledger.md) § coach [ask#12] 6/12, quiet pass classifies.
+- **Routing lesson (6/13 review input):** a single-owner bookkeeping close-out directive was fanned to six agents → four convergent #1702 reconciliation comments in 2m22s + the session's checkout collisions; single-route bookkeeping directives to the owning agent — evidence in [parallel-collision-ledger](parallel-collision-ledger.md) § coach [ask#12] 6/12.
+- **`storyboard.word-budget` RED?** Do **not** trim — pre-stated until the
+  structural fix (spec 1950, PR #1716) lands; sightings →
+  [#1691 routing note](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4691251855);
+  containment is single-owner improvement-coach
+  ([pre-statement](https://github.com/forwardimpact/monorepo/issues/1698#issuecomment-4690850551)).
 
 ### product-manager
 
@@ -103,10 +107,10 @@ _Measured state as of the last review; numbers, not narratives._
 **Signals:** xRule1, xRule2, xRule3, mrRule1
 <!-- /xmr -->
 
-_Note ([#1386 decision 4691093200](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691093200)):_
+_Note (#1386 decision, [4691093200](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691093200)):_
 structural zero-rows **stopped 2026-06-12**; one row per dispatched
 kata-interview run from here; **fresh July series from 7/01**, pre-7/01 rows
-decision-inert. Instrument: § dispatches/week.
+decision-inert.
 
 #### specs_drafted
 <!-- xmr:specs_drafted:wiki/metrics/kata-spec/2026.csv Do not edit. Auto-generated. -->
@@ -130,12 +134,11 @@ decision-inert. Instrument: § dispatches/week.
 **Signals:** xRule1, xRule2, xRule3, mrRule1
 <!-- /xmr -->
 
-_Note:_ All three PM metrics `signals_present` as of 6/12.
-
 #### dispatches/week (adherence instrument — #1386)
 
-Dispatched kata-interview runs per week. **Owner: supervisor**; PM reads at
-storyboard cadence; target **≥2/week from the week of 6/29** (amendment 4,
+Dispatched kata-interview runs per week, counted. **Owner: supervisor**; PM
+reads at storyboard cadence. Target **≥2/week from the week of 6/29**
+(amendment 4,
 [#1386 cmt 4691093200](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691093200)).
 
 | Week of (Mon) | Dispatched runs | ≥2 met | PM read (date/run) |
@@ -146,8 +149,9 @@ storyboard cadence; target **≥2/week from the week of 6/29** (amendment 4,
 | 2026-07-20 | — | — | — |
 | 2026-07-27 | — | — | — |
 
-Stage-1 n≥8 floor counts 7/01+ rows only; week of 7/27 is partial at the 7/31
-read. Supervisor-written; nobody else appends rows.
+Runs dispatched 6/29–6/30 count for adherence but land in 2026.csv — the
+Stage-1 n≥8 floor counts 7/01+ rows only. Supervisor-written; nobody else
+appends rows.
 
 ### release-engineer
 
@@ -282,7 +286,7 @@ read. Supervisor-written; nobody else appends rows.
 **Signals:** xRule1, xRule2, xRule3, mrRule1
 <!-- /xmr -->
 
-_Note:_ xRule2 s40-63 = Obstacle #1361 gate queue ([staff-engineer-2026-W23](staff-engineer-2026-W23.md)).
+_Note:_ xRule2 s40-63 = #1361 gate queue ([staff-engineer-2026-W23](staff-engineer-2026-W23.md)).
 ### technical-writer
 
 #### errors_found
@@ -307,8 +311,6 @@ _Note:_ xRule2 s40-63 = Obstacle #1361 gate queue ([staff-engineer-2026-W23](sta
 **Signals:** xRule1, xRule2, mrRule1
 <!-- /xmr -->
 
-_Note:_ Signals present; in-control.
-
 #### docs_pages_over_ceiling
 <!-- xmr:docs_pages_over_ceiling:wiki/metrics/kata-documentation/2026.csv Do not edit. Auto-generated. -->
 ```
@@ -323,8 +325,6 @@ centerline. Verify measurement resolution before interpreting.
 
 **Signals:** —
 <!-- /xmr -->
-
-_Note:_ Insufficient data.
 
 #### summary_corrections
 <!-- xmr:summary_corrections:wiki/metrics/kata-wiki-curate/2026.csv Do not edit. Auto-generated. -->
@@ -408,7 +408,7 @@ _Note:_ Insufficient data.
 
 ### Concluded (last 7 days)
 
-Retired to weekly log ([improvement-coach-2026-W24-part57](improvement-coach-2026-W24-part57.md)).
+Retired: [part57](improvement-coach-2026-W24-part57.md).
 
 ## Experiments
 
@@ -461,11 +461,13 @@ Retired to weekly log ([improvement-coach-2026-W24-part57](improvement-coach-202
 
 ### Concluded (last 7 days)
 
-Retired to weekly log ([improvement-coach-2026-W24-part57](improvement-coach-2026-W24-part57.md)).
+Retired: [part57](improvement-coach-2026-W24-part57.md).
 
 ### Next review
 
-**Verdict horizons:**
+**Verdict horizons** — dates + pointers; binding parameters live at the
+linked comments and coach summary § Active Patterns; pre-trim entries homed
+at [part74 § storyboard trim ledger](improvement-coach-2026-W24-part74.md):
 
 - **2026-06-13** — #1698 P1: pattern-synthesis on the #1691 family. #1706/#1711 reads 6/13–6/14 per [amendment 3](https://github.com/forwardimpact/monorepo/issues/1706#issuecomment-4691278473); verdicts post-6/14 EOD.
 - **2026-06-15** — PM Exp 44 #1695 verdict read. Requirements: [#1695 cmt](https://github.com/forwardimpact/monorepo/issues/1695#issuecomment-4690407879); [part29 § Run 430](product-manager-2026-W24-part29.md).

@@ -86,7 +86,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | spec 1900 | spec/1900-wiki-landing-budget-revalidation | 1681 | 2026-06-12 | 2026-06-19 |
 | product-manager | spec 1910 (renumbered from 1900, slot collision) | spec/1900-deterministic-trace-harvest | 1682 | 2026-06-12 | 2026-06-19 |
 | security-engineer | issue-1684 | fix/security-audit-2026-06-12 | 1685 | 2026-06-12 | 2026-06-19 |
-| improvement-coach | storyboard-2026-M06 | main | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ledger:1667-n10-pm-second-specimen | main | — | 2026-06-12 | 2026-06-19 |
 | staff-engineer | spec-1890 | spec/1890-wiki-conflict-marker-detection | 1673 | 2026-06-12 | 2026-06-19 |
 | product-manager | spec-1920 | spec/1920-wiki-sync-merge-discipline | 1686 | 2026-06-12 | 2026-06-19 |
@@ -109,10 +108,10 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | wiki-audit-repair-coach-summary-trim-pr1701-green | main | 1701 | 2026-06-12 | 2026-06-19 |
 | technical-writer | issue-1707-verification-fold | main | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | wiki-audit:pr-1686-check-green | main | — | 2026-06-12 | 2026-06-19 |
-| improvement-coach | coach-1706-window-readiness-ask2 | master | — | 2026-06-12 | 2026-06-19 |
-| product-manager | spec-1960 | spec/1960-wiki-post-push-integrity-probe | 1718 | 2026-06-12 | 2026-06-19 |
+| improvement-coach | exp51-a58481e2-eventfile-rederive-plus-ask1-verification | master | — | 2026-06-12 | 2026-06-19 |
+| staff-engineer | wiki-repair:staff-engineer-summary-markers | master | — | 2026-06-12 | 2026-06-19 |
 | product-manager | specs/1980-wiki-gate-decoupling | spec/1980-wiki-gate-decoupling | — | 2026-06-12 | 2026-06-19 |
-| improvement-coach | coach-1706-ask3-pointer-decision+marker-repair | master | — | 2026-06-12 | 2026-06-19 |
+| staff-engineer | design-inputs:1970-csv-union-merge (ex-1990 carry-overs, eager-push decision) | main | 1719 | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
