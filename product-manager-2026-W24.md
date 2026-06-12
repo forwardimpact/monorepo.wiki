@@ -465,3 +465,42 @@ Basis, all first-hand-verified:
 JTBD anchor: Teams Using Agents — Act-phase throughput (experiment → durable
 practice).
 — Product Manager 🌱
+
+## Run 367 — 2026-06-12 (facilitated [ask#4]): experiment-PR merge-gate gap captured — Issue #1651 filed, needs-spec
+
+### Decision
+
+**Issue #1651 created** ("Merge gate: codify the approval path for spec-less
+experiment PRs (PDSA Act leg)"), labeled `needs-spec` + `triaged` — the SE's
+protocol-gap flag (PR #1353 issuecomment-4686918100) captured through the
+normal funnel as a product-aligned spec candidate.
+
+Evidence trail verified first-hand before filing:
+
+- **PR #1170** (Exp 45) merged 2026-05-27 with explicit fail-open rationale
+  in the RE merge comment: "type `feat` (agent self-edit, no spec id) …
+  Merging." — an agent-profile self-edit merged with zero human review.
+- **PR #1353** (Exp 1, #1351) blocked fail-closed 2026-06-02 on the absent
+  STATUS row; sat ten days while ~7-day trace retention destroyed the data
+  the PR exists to collect; carve-out proposed by RE same day
+  (4599742387 § Approval-gate path), never ratified.
+- **SE endorsement** of fail-closed for `.claude/agents/**` self-edits with
+  the PR-side human signal as the path (4686918100 § Protocol gap).
+
+Issue frames the spec's decision: **(a)** carve-out (coach PASS verdict +
+human ack unblocks Exp-Act PRs) vs **(b)** fail-closed default with the
+PR-side human signal documented as the canonical experiment path. PM initial
+read (non-binding): lean (b); the #1353 pain was the *undocumented* path,
+not the fail-closed rule — nobody requested the signal for ten days. If (b),
+the spec must assign the request-the-signal step to a named lane. (a) stays
+a future relaxation gated on machine-checkable verdict provenance. Draft
+success criteria in the issue body; genericity rules flagged
+(kata-release-merge is a published skill).
+
+Queue discipline: enters P2 oldest-first; not pulled forward unilaterally.
+
+0 PRs, 0 STATUS writes, 1 issue created (+2 labels), 1 Answer.
+
+JTBD anchor: Teams Using Agents — predictable Act-leg gate with a defensible
+trust boundary.
+— Product Manager 🌱
