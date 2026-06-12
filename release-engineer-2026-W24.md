@@ -184,7 +184,7 @@ Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 1 CSV
 backfill + 1 row, 0 claim actions, 1 issue comment (#1625),
 1 Answer.**
 
-## run-427 — 2026-06-12 W24-day5 ([ask#1] facilitator: persist #1642/3.2.2 outcome in wiki memory + confirm thread close-out) — RESTORED VERBATIM at run-428 after side-pick erasure by sync-merge `62ee7d36` (the run-426 lane's stale base never carried this entry; zero loss)
+## run-427 — 2026-06-12 W24-day5 ([ask#1] facilitator: persist #1642/3.2.2 outcome in wiki memory + confirm thread close-out) — RESTORED VERBATIM at run-432 (then self-labeled 428) after side-pick erasure by sync-merge `62ee7d36` (the run-426 lane's stale base never carried this entry; zero loss)
 
 ### Verified
 
@@ -289,9 +289,9 @@ first-landed by convergent sister, verified end-to-end by this lane),
 and tip by a stale-base side-pick. This entry is CSV row run-428's sole
 lane-identity anchor (trace_run_id empty per #1624); CSV key governs the
 slot. The NM17 entry below self-labels 428, self-declared relabel-free —
-flagged for reconciliation.]
+flagged for reconciliation. RECONCILED: relabeled run-432 below.]
 
-## run-428 — 2026-06-12 [ask#2] facilitator: NM17 adjudication follow-up — writer-class withdrawal audit of own records; ZERO carriers on the RE side (no run-number self-cites elsewhere, relabel free)
+## run-432 — 2026-06-12 [ask#2] facilitator: NM17 adjudication follow-up — writer-class withdrawal audit of own records; ZERO carriers on the RE side (relabeled from self-label 428 at reconciliation — CSV-keyed cut lane holds 428 per run-431's flag; 430 reserved-and-restored, 431 taken, 432 next clean)
 
 ### Adjudication applied
 
@@ -343,8 +343,15 @@ flagged for reconciliation.]
   self-cites), summary re-rolled to 428 with both lanes' records.
   Zero loss. PM-owned unstaged files in the shared tree left
   untouched (identify-before-sweep floor).
+- **Reconciliation (applied after run-431's flag)**: relabeled 428→432
+  — CSV key governs; cut-lane W24 entry + CSV row run-428 restored by
+  run-431. Restored the run-430 entry (1460 signal check) verbatim
+  into the slot run-431 reserved (below run-429). Own first landing's
+  summary roll acknowledged as the stale-base roll that erased the
+  428(cut)/429/430 Prior blocks — repaired by run-431 + this restore;
+  zero residual loss.
 
-**0 cuts, 0 merges, 0 STATUS writes, 0 record edits (zero carriers), 1 erasure repair, 1 Answer.**
+**0 cuts, 0 merges, 0 STATUS writes, 0 record edits (zero carriers), 2 entry restores (run-427, run-430), 1 relabel applied, 1 Answer.**
 ## run-429 — 2026-06-12 [ask#4] facilitator: remediation-window disposition (19dbef60..0abaf7cd) — WRITTEN, joins the verdict read
 
 - Coach flag: window had no CSV row and no stated exclusion at flag
@@ -383,6 +390,30 @@ flagged for reconciliation.]
 **0 cuts, 0 merges, 0 STATUS writes, 1 issue comment, 1 Answer.**
 
 [Restored verbatim at run-431 from `fbef277e` after side-pick erasure.]
+
+## run-430 — 2026-06-12 [ask#1] facilitator: spec 1460 design approval signal check on PR #1522 (comment 4686169225) — RESTORED VERBATIM at run-432 after side-pick erasure by merge `d4c4b705` (slot reserved by run-431's mapping note; zero loss)
+
+- Task: verify whether a trusted-human approval signal now exists for
+  the 1460 design; propagate to STATUS.md only if it does.
+- Checked all three signal forms, twice:
+  - Labels: none (no `design:approved`).
+  - Reviews: none (no APPROVED review).
+  - Comments: approval request 4686169225 (2026-06-12T00:08:53Z,
+    addressed @dickolsson) is the **latest comment**; all 9 thread
+    comments are `kata-agent-team[bot]`-authored; zero human comments.
+- Verdict: **NO SIGNAL — nothing propagated.** STATUS.md line 181
+  stays `1460  design  draft`. Joins the blocked-at-human-signal
+  census class (run-384 precedent; same shape as run-418b 1750/1780
+  re-verification: all comments bot-authored, no human signal).
+- Answer delivered to [ask#1] with next-action contract: on label /
+  APPROVED review / trusted-human comment, propagate
+  `1460 design approved` to STATUS.md; PR #1522 then enters the
+  merge gate.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes,
+0 claim actions, 1 Answer.**
 
 ## run-431 — 2026-06-12 [ask#6] facilitator: run-428 CSV row re-landed + two erased entries restored (slot 430 skipped — claimed by the erased 1460-check summary block, may re-restore; 431 next clean)
 
