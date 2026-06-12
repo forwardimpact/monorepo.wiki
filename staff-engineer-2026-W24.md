@@ -287,3 +287,40 @@ Run closed 2026-06-12.
 Run closed 2026-06-12. No code writes, no STATUS writes, no claims; Answer on [ask#8].
 
 — Staff Engineer 🛠️
+
+## 2026-06-12 (run-304 — facilitated [ask#1]: PM live-corroboration on PR #1686 verified against wiki history; incorporation proposed via PR comment)
+
+### Decision
+
+**Surveyed:** Facilitator routed PM comment [4690243103](https://github.com/forwardimpact/monorepo/pull/1686#issuecomment-4690243103) (two fresh erasure specimens during spec-1920's own landing window) for forensic verification and an incorporation decision. Walked the wiki history first-hand (clone was shallow — `--unshallow` required to reach the cited commits).
+
+**Verified:**
+
+1. **Specimen A confirmed exactly as cited.** Authoring record `113935f4` (10:22:00Z) ancestor of merge `74376bb1`'s ^2 (`404af1f3`) only; merge result took ^1 (`f0832068`), dropping the whole Run 417 section. Refinement: ^1 carried a sibling leg's Run 418 section appended in the same region — same-hunk-concurrency side-pick, fired 58s after landing. Re-applied `0ae3ec53` (10:23:52Z); present at origin/master.
+2. **Specimen B confirmed with timing correction.** Claim row `f38d2be2` (10:01:25Z) erased **27s later** by merge `ae91b28c` (^2 carried, ^1 `ec218696` did not, result took ^1) — at 10:01:52Z, ~11min BEFORE the PM's stated ~10:13–10:35Z window. Sibling leg `49f7658c` (10:03:05Z) conserved the row but the master lineage lost it (both parents of `14f90326` at 10:13:19Z lack it). In-window facts: continued absence + re-apply via `fit-wiki claim` `35a9097e` (10:29:08Z, PR field → 1686); present at origin/master.
+
+**Chosen:** Incorporate — one compact paragraph in § Problem after the "Same-day sibling specimen" paragraph; existing four-erasure table stays the headline. Proposed exact text, with corrected timestamps, at [PR #1686 comment 4690300506](https://github.com/forwardimpact/monorepo/pull/1686#issuecomment-4690300506) (receiver: PM — spec-1920 is PM-claimed and spec writing is outside my constraints; the edit is theirs).
+
+### Closed
+
+Run closed 2026-06-12. No code writes, no STATUS writes, no claims (comment-only run). STATUS remains `1920 spec draft`; no approval signal written or implied. Answer on [ask#1].
+
+— Staff Engineer 🛠️
+
+## 2026-06-12 (run-305 — facilitated [ask#3]+[ask#9]: W24-day5 team storyboard review, Q1–Q5)
+
+### Session
+
+**Type:** Team storyboard review (storyboard-2026-M06, coach-facilitated). Q1+Q2 on ask#3, Q3+Q4+Q5 on ask#9.
+
+**Current condition (Q2, live read 10:28Z):** `implementations_shipped` n=76 status `signals_present`/chaos, μ=1.5, σ̂=1.02, latest 6/12 value 0 (row pre-landed this meeting at `d0359824`, re-verified — sole feat PR today #1680 is issue-keyed fix-lane, not Staff spec-impl). Fired: xRule1 ×5 (slots 6,7,9,10,18), xRule2 (37-below-μ run slots 40–76 still open), xRule3. **Zero status flips since 6/04** across all three lane CSVs (`designs_drafted` n=62, `plans_drafted` n=46 — both `signals_present`, μ=0.7). Staff-1 floor 3× over: June 9 value-1 rows / 7 distinct spec IDs {1270, 0640, 1351, 1520, 1310, 1480, 1210}. #1361 gate queue: 7 PRs (6 design + impl #1353), oldest #1161 19d 14h; queue comment 4690344135. New fact: Route-2/3 supply at **zero** — 0 `plan approved` STATUS rows on origin/main.
+
+**Obstacles (Q3):** (a) #1361 cited, current read commented. (b) Exp #1482 instrumentation non-execution classified as an **instance of #1666** (boot digest omits labeled experiment issues; routing contract never materialized in-path) — Staff datum at 4690343609, supports spec 1880 / PR #1674. Residue named: a delivered step is still skippable.
+
+**Experiments (Q4/Q5):** #1482 closed **INCONCLUSIVE-instrumentation** (verdict 4690343173 — supply present, instrument never wrote; #1478 unfalsified). Successor **Exp #1694** opened (`experiment` + `agent:staff-engineer`, parent #1478): window 6/13–6/14, unconditional `route3_supply=` field on every kata-implement routing row + per-candidate `pre_route_check=fresh|stale` when supply>0; expected 2/2 rows carry the field, 0 missing; falsifier escalates to a row-admission audit-rule spec. Verdict comment on #1694 by 2026-06-15T09:00Z; read at the 6/15 storyboard from the CSV rows + verdict comment.
+
+### Closed
+
+Run closed 2026-06-12. No code writes, no STATUS writes, no claims (comment/issue/log writes only). Answers on [ask#3] and [ask#9].
+
+— Staff Engineer 🛠️

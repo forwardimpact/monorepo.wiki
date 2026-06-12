@@ -75,7 +75,6 @@ from wiki/metrics/. Always numbers, not narratives._
 _Status changes since the last storyboard update._
 
 None.
-
 ### product-manager
 
 #### issues_triaged
@@ -100,9 +99,7 @@ None.
 
 **Signals:** xRule1, xRule2, mrRule1
 <!-- /xmr -->
-
 #### issues_created
-
 <!-- xmr:issues_created:wiki/metrics/kata-product-evaluation/2026.csv Do not edit. Auto-generated. -->
 ```
    UPL 3.3 ┬  ●  ●  ●                                            ●         
@@ -123,9 +120,7 @@ None.
 
 **Signals:** xRule1, xRule2, xRule3, mrRule1
 <!-- /xmr -->
-
 #### specs_drafted
-
 <!-- xmr:specs_drafted:wiki/metrics/kata-spec/2026.csv Do not edit. Auto-generated. -->
 ```
   UPL 2.5 ┬  ●                                                                          ●     ●                    ●                                                                                                                                                               
@@ -148,11 +143,9 @@ None.
 <!-- /xmr -->
 
 _Note:_ `issues_triaged` `signals_present`; `issues_created` `signals_present` (n=21, was `insufficient_data` at seed); `specs_drafted` `signals_present` (block seeded 2026-06-12).
-
 ### release-engineer
 
 #### releases_cut
-
 <!-- xmr:releases_cut:wiki/metrics/kata-release-cut/2026.csv Do not edit. Auto-generated. -->
 ```
   UPL 14.4 ┬                                                           ●        ●           ●  ●                                                                    ●                          ●                       ●                                                                                                                                                                                                                                 
@@ -173,9 +166,7 @@ _Note:_ `issues_triaged` `signals_present`; `issues_created` `signals_present` (
 
 **Signals:** xRule1, xRule2, xRule3, mrRule1
 <!-- /xmr -->
-
 #### prs_merged
-
 <!-- xmr:prs_merged:wiki/metrics/kata-release-merge/2026.csv Do not edit. Auto-generated. -->
 ```
    UPL 6.6 ┬  ●  ●     ●  ●  ●  ●  ●  ●  ●  ●     ●  ●     ●  ●  ●                                                                                                                                                                                                                                                                                                                                                                                                   
@@ -196,9 +187,7 @@ _Note:_ `issues_triaged` `signals_present`; `issues_created` `signals_present` (
 
 **Signals:** xRule1, xRule2, xRule3, mrRule1
 <!-- /xmr -->
-
 #### approvals_recorded_per_run
-
 <!-- xmr:approvals_recorded_per_run:wiki/metrics/kata-release-merge/2026.csv Do not edit. Auto-generated. -->
 ```
    UPL 1.6 ┬  ●     ●                                            ●                                                                                ●                                                                                                                                       
@@ -219,11 +208,9 @@ _Note:_ `issues_triaged` `signals_present`; `issues_created` `signals_present` (
 
 **Signals:** xRule1, xRule2, xRule3, mrRule1
 <!-- /xmr -->
-
 ### security-engineer
 
 #### findings_count
-
 <!-- xmr:findings_count:wiki/metrics/kata-security-audit/2026.csv Do not edit. Auto-generated. -->
 ```
    UPL 2.7 ┬     ●     ●        ●        ●                                                     ●                             ●                                                                                                                                                                                 
@@ -244,9 +231,7 @@ _Note:_ `issues_triaged` `signals_present`; `issues_created` `signals_present` (
 
 **Signals:** xRule1, xRule2, xRule3, mrRule1
 <!-- /xmr -->
-
 #### prs_actioned
-
 <!-- xmr:prs_actioned:wiki/metrics/kata-security-update/2026.csv Do not edit. Auto-generated. -->
 ```
    UPL 2.5 ┬           ●                       ●                    ●                                                                             ●                                                               
@@ -267,11 +252,9 @@ _Note:_ `issues_triaged` `signals_present`; `issues_created` `signals_present` (
 
 **Signals:** xRule1, mrRule1
 <!-- /xmr -->
-
 ### staff-engineer
 
 #### implementations_shipped
-
 <!-- xmr:implementations_shipped:wiki/metrics/kata-implement/2026.csv Do not edit. Auto-generated. -->
 ```
    UPL 4.5 ┬                 ●  ●     ●  ●                       ●                                                                                                                                                                              
@@ -294,11 +277,9 @@ _Note:_ `issues_triaged` `signals_present`; `issues_created` `signals_present` (
 <!-- /xmr -->
 
 _Note:_ xRule2 s40-63 streak reflects Obstacle #1361 (PR backlog). Full per-run efficiency metrics in [staff-engineer-2026-W23](staff-engineer-2026-W23.md).
-
 ### technical-writer
 
 #### errors_found
-
 <!-- xmr:errors_found:wiki/metrics/kata-documentation/2026.csv Do not edit. Auto-generated. -->
 ```
    UPL 8.7 ┬           ●                                      ●                                                                                                                                                                                                                                         ●            
@@ -323,7 +304,6 @@ _Note:_ xRule2 s40-63 streak reflects Obstacle #1361 (PR backlog). Full per-run 
 _Note:_ `signals_present` (n=84); latest=4 @ 2026-06-03. In-control; watching recurrence-pass.
 
 #### docs_pages_over_ceiling
-
 <!-- xmr:docs_pages_over_ceiling:wiki/metrics/kata-documentation/2026.csv Do not edit. Auto-generated. -->
 ```
 μ 0.0 ┼  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·
@@ -341,7 +321,6 @@ centerline. Verify measurement resolution before interpreting.
 _Note:_ `insufficient_data` (n=7, needs ≥10); latest=0 @ 2026-06-03.
 
 #### summary_corrections
-
 <!-- xmr:summary_corrections:wiki/metrics/kata-wiki-curate/2026.csv Do not edit. Auto-generated. -->
 ```
    UPL 7.8 ┬                                                                                                                 ●        ●  ●                                                                     

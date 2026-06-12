@@ -90,6 +90,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | improvement-coach | ledger:1667-n10-pm-second-specimen | main | — | 2026-06-12 | 2026-06-19 |
 | staff-engineer | spec-1890 | spec/1890-wiki-conflict-marker-detection | 1673 | 2026-06-12 | 2026-06-19 |
 | product-manager | spec-1920 | spec/1920-wiki-sync-merge-discipline | 1686 | 2026-06-12 | 2026-06-19 |
+| technical-writer | spec 1930 (gear PB-cards coverage, issue #1693) | spec/docs-gear-pb-cards | — | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard

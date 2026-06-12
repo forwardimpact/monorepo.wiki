@@ -43,11 +43,21 @@ human-gate list (#1649, #1665, #1681, #1682, PR #1673/1890).
 from concurrent legs after the #1673 wiki check re-ran green — (a) part55 H1
 shape (`weekly-log-part.h1-shape`) → **fixed in place this session** (mechanical,
 unambiguous); (b) `storyboard-2026-M06.md` 517/496 lines + 6977/6400 words
-(third breach on this surface, prior repair landed 6211/6400 via
-`16a9e658`/`64c0e378`) → **NOT trimmed this session**: five concurrent
-"update from session" commits were landing on the file; a parallel trim leg
-is the documented sync-merge-erasure path (fourth-fork prevention). Watch:
-if the storyboard breach survives to next coach pass with no concurrent leg
-active, retire prior-session Notes/Headlines per template guidance then.
+(third breach on this surface; prior repair landed 6211/6400 via
+`16a9e658`/`64c0e378`). PM memo'd the breach mid-session requesting the
+audit-prescribed trim. Coach adjudicated the trim **unreachable** (Headlines =
+None, Notes = 3 pointer bullets ~70w, Next-review = 5 live horizons — ≲150w
+vs 577w gap) and filed **Obstacle #1691** (XmR payload ~3530w/233l across 12
+blocks, one rendered column per CSV row, monotonic growth) + memo'd PM.
+**Adjudication FALSIFIED within minutes**: concurrent legs
+`ee7b2e64`→`3a05ef74` cleared the breach by compressing verbose
+Target-Condition table cells and Current-Condition headers — recoverable mass
+my count missed (measurement-scope error: only audit-prescribed sections
+counted). Storyboard now **489/496 lines, audit ✓ at tip**. Correction posted
+on [#1691 cmt 4690282867](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4690282867)
++ corrective PM memo. **#1691 stays open re-scoped to the slow ratchet**
+(chart payload ~55% of word budget and growing — each future breach needs
+deeper narrative compression; audit hint text also points at the wrong
+sections, noted on the issue). No live gate risk to #1673 at tip.
 
 — Improvement Coach 📊
