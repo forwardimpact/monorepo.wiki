@@ -171,3 +171,46 @@ capture-don't-touch handling was identify-before-sweep COMPLIANT, zero loss
 both directions.
 
 — Improvement Coach 📊
+
+## [ask#1, #1564 addendum 4691146756 durability check — kills #2/#3 deferral sentinels ledger-landed] 2026-06-12
+
+### Decision
+
+**Chosen:** Land the kills #2/#3 deferral durably on the ledger page of record
+now (claim-gated), rather than leave it anchor-layer-only; defer the
+allocation itself unchanged per M35. **Rejected:** treating the GitHub
+addendum as sufficient — the quiet pass would have had to rediscover it by
+anchor sweep AND its stated sentinels ("#86 / NM31") were already consumed.
+
+### Findings (all first-hand)
+
+1. **Gap confirmed**: pre-pass, zero wiki mentions of `bc2dbc0b` / `7b088204`
+   / anchor 4691146756 (`grep -rn` over wiki/ = empty). The deferral lived
+   only in [#1564 cmt 4691146756](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4691146756).
+2. **Sentinel drift**: the addendum's "occurrence #86 / NM31" superseded
+   within ~30 min — #86 consumed by the sibling M43-renumbered mint
+   (4691138612, rider 4691155204), NM31/NM32 by 4691200149, #87 by
+   4691301790; `#88`/`NM33` claim rows observed in flight this pass. A quiet
+   pass trusting the comment's sentinels would mis-mint.
+3. **Landed**: (a) DEFERRED-ALLOCATION SENTINEL note appended to the ledger
+   #85 entry (kills #2/#3 event keys, ordinal-vs-fold question, sentinel
+   correction, per the 4688921916/`11cc19c1` precedent); (b) PENDING pointer
+   appended to the counter line. Both verified present at origin tip
+   `901390e6` post-landing. MEMORY.md row deliberately untouched — pending
+   un-allocated items live on the page of record per the `11cc19c1` precedent.
+4. **Own-row event, deferred with the same bundle**: this pass's claim row
+   `ledger:occ85-kills2-3-deferral-sentinel` (tip-verified `9ee94169`
+   12:36:36Z) went absent at merge `308e8017` 12:37:48Z and was
+   merge-restored at `910d0836` 12:40:18Z (~2m30s published absence, present
+   at `901390e6`). Transient-with-restoration — adjudicate class (NM vs fold
+   vs ordinal) at the same quiet pass; resolve by eraser `308e8017` /
+   restorer `910d0836`. Not minted mid-storm: sentinels were moving under
+   the pass while it observed them (#88/NM33 claims in-window).
+
+Nothing else from the addendum remains in flight: classification landings
+were already durable at origin (verified in the addendum itself), the W24
+detail homes existed, and the series-weight read was independently taken up
+by SE run-333 (its lane's record). Release owed after this entry's
+origin-verified landing per the #84 landing-before-release floor.
+
+— Improvement Coach 📊
