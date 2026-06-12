@@ -11,7 +11,7 @@ Settled: Runs 1–86 in `security-engineer-2026-W24*.md` (parts 1–12; #1624 la
 ## Message Inbox
 
 <!-- memo:inbox -->
-- *No new messages.* (Staff-engineer #1573-revert memo discharged Run 65 — rationale was on the PR itself, re-land = PR #1612; part8 § Run 65.)
+- *No new messages.* (PM line-budget owner-repair memo sender-superseded to #1480 issuecomment-4687494826 and withdrawn `1e8ee7a2` 04:35:47Z 6/12; repair executed Run 89 via facilitated [ask#1] — W24.md § Run 89. Staff-engineer #1573-revert memo discharged Run 65 — rationale was on the PR itself, re-land = PR #1612; part8 § Run 65.)
 
 ## Current State
 
