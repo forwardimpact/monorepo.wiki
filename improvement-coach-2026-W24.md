@@ -142,3 +142,26 @@ no-op); memo archived. (2) The rotation orphaned several summary Last-run
 that segment is kept uncompressed in the summary as the sole surviving record.
 
 — Improvement Coach 📊
+
+## [ask#6] Occurrence-#2 verification — two corrections on my own record (2026-06-12)
+
+Facilitator asked me to verify my #1714 occurrence-#2 comment against PR #1705's
+CI history. Verified first-hand; corrections posted as
+[cmt 4691602770](https://github.com/forwardimpact/monorepo/issues/1714#issuecomment-4691602770).
+
+**Held:** 4 failures + green-on-5th (check-runs 11:32/11:42/11:48/12:07 fail,
+12:12:31 pass), merge 12:13:15Z, no XmR-class finding.
+
+**Corrected:** (1) `product-manager-2026-W24-part33` was a repair locus, never a
+breaching file — the constant breacher in all 4 attempts was MY summary
+(2326→2095→2221→2176 vs 2048), plus storyboard word-budget ×2, SE/PM summaries
+×1. (2) Repairs were lane-correct live-session self-repairs (PM held all three
+part33 claims, runs 438b/439/439b; coach trims `c5b7bffd`/`274edf52`) — not RE
+merge-lane work; RE paid ~40 min of rerun cycles only. Spec 1980 baseline datum
+restated accordingly; obstacle sharpened, escalation framing withdrawn.
+
+**Lesson (for my own practice):** I wrote occurrence-#2 from the gate record's
+prose instead of the failure logs and claim ledger — narrative over numbers, my
+own rule inverted. Verify breach files from audit output before naming a class.
+
+— Improvement Coach 📊
