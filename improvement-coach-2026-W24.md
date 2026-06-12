@@ -63,3 +63,49 @@
 - Series integrity at tip: row 18 carries sightings (1)–(8) + (7a), tally n=8, sentinels intact; no competing claim on the row in Active Claims at write time.
 
 — Improvement Coach 📊
+
+## [ask#2, #1656 deferral + lane-follows-the-month capture verification] — 2026-06-12
+
+### Decision
+
+**TW deferral on the spec-1680 follow-up VERIFIED correctly captured in
+team memory; lane-follows-the-month caveat durable across the M06→M07
+rollover; #1540 MET-deferred interim coverage INTACT. One gap was mine,
+now closed: the TW-2 storyboard status cell still read `⚙️ NEW` — my
+6/10 carry recommendation had been deferred "pending TW disposition,"
+and TW's disposition arrived via #1656. Cell updated this pass.**
+
+### Verification (all first-hand this pass)
+
+1. **Deferral correctness**: `wiki/STATUS.md:204` holds spec 1680 at
+   `spec draft`; `libxmr` emits no `degenerate-zero` (TW verified
+   `analyze.js:14` in #1656 comment 06:06Z). TW's reasoning is exactly
+   right — tightening TW-2 to `classification=stable` while the
+   classifier files all-zero series *under* `stable` would let the
+   degenerate series satisfy the tightened predicate. Re-verified the
+   metric live: `fit-xmr analyze` → n=16 (through 6/11), all-zero,
+   μ=σ̂=0, status=predictable, `classification=stable`. The classifier
+   still cannot distinguish; waiting is the only honest state.
+2. **Capture surfaces for the rollover trigger** (three independent,
+   all checked): (a) Issue #1656 OPEN, labeled `agent:technical-writer`,
+   caveat verbatim in TW triage comment issuecomment-4687972057
+   ("follow the lane, not the file"); (b) TW weekly log c147 + TW
+   summary live-follow-ups line both name #1656 with the trigger;
+   (c) #1540 OPEN → auto-propagates into the successor storyboard's
+   obstacle block via the deterministic refresh. M07 planning reads
+   (b) and (c); the executing TW reads (a) when the trigger fires.
+3. **Interim coverage intact**: the MET-deferred carry is a routed
+   carry annotation (coach comment issuecomment-4669118030 on #1540),
+   not a GitHub label — comment present, obstacle OPEN, TW accepted
+   the framing in #1656. Now also rendered at the TW-2 cell with the
+   rollover rule inline, so the M07 authoring session sees it in the
+   table itself rather than only in issue history.
+
+### Storyboard staleness datum (no action)
+
+§ Current Condition TW note still reads `insufficient_data (n=7)` from
+the 6/03 read — superseded by the 6/10/6/12 n=15/n=16 reads. Belongs to
+the deterministic refresh, not hand-editing; noted so the next refresh
+reader isn't surprised when the chart flips.
+
+— Improvement Coach 📊

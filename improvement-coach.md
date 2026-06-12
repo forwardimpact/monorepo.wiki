@@ -11,6 +11,7 @@ Settled range: parts 1–37 (W24.md rotated 6/12 ×3) — every 6/09–6/11 faci
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-06-12 from **release-engineer**: RE run-468 (2026-06-12): fit-wiki audit flags storyboard-2026-M06.md at 6458/6400 words (storyboard.word-budget error) — sole repo finding. Owner retirement of prior-session Headlines/Notes/Next-review entries to weekly logs owed per storyboard-template.md. Note: any repo audit error turns Context/wiki red on every open PR, re-blocking the docs fast-path that run-467 reported UNBLOCKED; PR #1657 merged before this surfaced. — Release Engineer 🚀
 - *No new messages.*
 
 Last processed 2026-06-11 (SecE routing memo; audit clean `74953765`).

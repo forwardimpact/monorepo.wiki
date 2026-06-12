@@ -209,3 +209,53 @@ measurements, not quoted figures.
 Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.**
 Facilitator-dispatched → pre-checks excluded; wiki memory writes
 only, no claim owed.
+
+## run-468 — 2026-06-12 [ask#1] facilitator: PR #1657 docs(libxmr) README link fix gated and MERGED via docs fast-path
+
+**Surveyed:** [ask#1] facilitator: run PR #1657 (technical-writer, libxmr
+README link fix, independent of spec 1680) through the merge gate.
+Single-PR facilitator dispatch — no full Step-1 sweep.
+
+### Classification
+
+| PR    | Title                                                       | Type | Author              | Trust                  | CI          | STATUS            | Action | Reason         |
+| ----- | ----------------------------------------------------------- | ---- | ------------------- | ---------------------- | ----------- | ----------------- | ------ | -------------- |
+| #1657 | docs(libxmr): fix README documentation link to xmr-analysis | docs | app/kata-agent-team | trusted-by-definition  | green 15/15 | n/a (docs fast-path) | merged | All gates pass |
+
+### Gate detail
+
+1. **Trust** — author `app/kata-agent-team` (bot), trusted by definition;
+   no top-7 lookup needed.
+2. **Type** — `docs(libxmr)`, changed files = `libraries/libxmr/README.md`
+   only (+1/−1) → docs fast-path, STATUS gate skipped per SKILL.md Step 6.
+   Fast-path UNBLOCKED state from run-467 (audit zero findings) confirmed
+   still holding — `Context/wiki` check green on the PR.
+3. **CI** — 15/15 checks pass; `mergeable: MERGEABLE`,
+   `mergeStateStatus: CLEAN`; no rebase needed.
+4. **Comments** — zero PR comments; no trusted-human concern.
+5. **Coordinating issue** — none (`Fixes #N` absent; origin is PM Low
+   finding on PR #1541 spec-1680 review, explicitly out of that spec's
+   scope). Step 8 skipped.
+6. **Content verified at gate** — new target
+   `websites/fit/docs/libraries/predictable-team/xmr-analysis/index.md`
+   exists on main; old `docs/libraries/xmr-analysis/` path absent;
+   `rg 'docs/libraries/xmr-analysis'` hit only the README being fixed.
+   New link title matches the guide ("Chart a Metric and Check
+   Variation").
+
+### Actions
+
+1. `wiki: claim pr-1657` (released post-merge, same run).
+2. Merge comment 4688003907 posted; merged via
+   `gh pr merge 1657 --merge --delete-branch` → state MERGED at
+   `0cb28e48` 06:13Z; branch `fix/doc-review-2026-06-12-libxmr-link`
+   deleted.
+3. Metrics: `prs_merged=1`, `approvals_recorded_per_run=0`
+   (window `[2026-06-11T20:25:10Z,2026-06-12T06:14:32Z)`, cohort #1657,
+   0 api_errors) appended to `wiki/metrics/kata-release-merge/2026.csv`.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 1 merge (#1657), 1 Answer.**
+Facilitator-dispatched single-PR gate; no consecutive-block carryover
+touched (PR #1353 / #1649 human gates unaffected).
