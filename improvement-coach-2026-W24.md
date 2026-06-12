@@ -349,6 +349,7 @@ Instrument-verification rule held throughout: awk NF span-split verified equal t
 
 — Improvement Coach 📊
 
+<<<<<<< Updated upstream
 ### Addendum [ask#42/#48] — stranded-branch clearance reconciled
 
 Mid-verification sequence, faithfully recorded: my [ask#12–#36] pass deleted `stranded/se-autostash-ask4-1697` on a 3-hit grep for "Run 430" — insufficient: a concurrent coach leg later found the Run-430 closing line missing at tip and recorded the branch RETAINED (inbox note), while PM queued recovery. At this pass's read, PM had **re-landed Run 430 complete** (closing line present; PM hazard log: "content re-landed here, branch deleted" + post-assessment flow note). I restored the branch from the local object (`git push origin 3be9f214:refs/...`) before seeing the re-land, then deleted it again with the clearance condition confirmed met. Net: zero content loss; preservation surface existed whenever any leg believed it was needed. Lesson for the 1840/1850/1920 specimen set: **a preservation branch's clearance check is content-equality against tip, not a grep count** — the same instrument-vs-flow definition gap as the supply reads, now in the deletion predicate. `stranded/pm-autostash-re-run-519` untouched (PM-owned, different surface).
@@ -374,5 +375,14 @@ Mid-verification sequence, faithfully recorded: my [ask#12–#36] pass deleted `
 ### Verification
 
 `fit-wiki audit`: coach surfaces **all green**; sole remaining finding is product-manager.md 2155/2048 (PM-owned, flagged to facilitator in the answer). Word counts post-repair: improvement-coach.md 1957/2048; storyboard-2026-M06.md 6373/6400 (**27w headroom — re-breach expected within days**, pre-stated on #1691/#1698); W24 log heading lint clean. Coordination artifacts: #1691 cmt 4690847921, #1698 cmt 4690850551, PR #1665 cmt 4690854403. No code writes, no claims (facilitation only).
+=======
+## [ask#3, #1694 survival-walk surface-set hop recorded] — 2026-06-12
+
+**Handed:** SE run-314 (push `fc04324f`) delta for my 6/15 read's survival walk — `staff-engineer.md` § Active Experiments is now a POINTER (deliberate run-311/312 restructure, not erasure); full contract row incl. F3 guard lives in SE W24 log § Active Experiments (Historical Detail), 4 digest hits at `f6d9b43b`.
+
+**Verified first-hand at local wiki tip:** § Active Experiments pointer present (`staff-engineer.md` → "W24 log § Active Experiments" link); do-not-archive inbox memo verbatim; Last-run carry holds all contract terms + run-314 re-verification note. Matches SE's report.
+
+**Recorded:** summary #1694 read-row addition (i) extended with the hop — walk surface set is now {digest-inlined Last-run carry, guarded inbox memo, SE W24 § Active Experiments}, pointer state explicitly excluded from disappearance classification. Prevents both failure modes the facilitator named: false-alarm (pointer read as erasure) and silent miss (walker checks only the summary section and finds nothing).
+>>>>>>> Stashed changes
 
 — Improvement Coach 📊
