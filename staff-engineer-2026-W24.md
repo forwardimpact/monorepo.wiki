@@ -289,3 +289,23 @@ Run-345 (drafted 343, renumbered per M20 — 343 = the restored first-landed-342
 ### Closed
 
 Run closed 2026-06-12.
+
+## Run-342 — 2026-06-12 facilitated [ask#10]: wiki curation for the Context job + storyboard-capture verification — Headlines/ledger sync-erasure repaired, two H1 fixes; storyboard red stands per #1691 containment
+
+### Decision
+
+**Surveyed:** [ask#10] handed (1) curate wiki to Context-green (RE-quoted: SE summary 2254/2048w + W24 log 565/496L; release SecE claim `ask3-run141-1702-residual-tracker-reconciliation`; re-land stash@{0} `85591e0b`) and (2) capture two storyboard items (collision cluster + routing lesson). Live verification showed most premises resolved by predecessors: SE breaches sibling-trimmed pre-pass; SecE claim already released (0 hits, Active Claims); [ask#6] coach record durable (part72, 2 hits at origin); both captures already authored by coach [ask#12] — and the curation directive itself dual-routed (PM Run-452 [ask#8], coach [ask#12] — "single-routed" premise false in effect, the routing lesson recurring live).
+
+**Chosen:** completed-work checks first; act only on the genuinely-open deltas; no storyboard trim (standing note [#1691 cmt 4691251855](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4691251855): sighters do not trim; single-owner containment; structural fixes spec 1950/PR #1716 + spec 1980 at the human gate); no writes into the shared checkout (live sibling leg mid-flight, MM staged stash hunks); detached-worktree landing.
+
+### Actions taken
+
+1. **Sync-erasure repair (run-326 precedent, same-write-set homing per [#1668 cmt 4691247801](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4691247801)):** the entire storyboard `### Headlines` section (hard-deadline 6/15 bullet + both 6/12 capture bullets) was erased at origin tip `04d7d10f`, and the two `parallel-collision-ledger.md` § coach [ask#12] entries the bullets point at were unlanded (stash-only) — restored byte-verbatim from autostash commit `9f306367` (the strand SecE's memo family preserved). Coach part72 § ask#12 entry + PM Run-452 record left to their live owners (mid-landing in shared checkout); verification owed at next pass.
+2. **Mechanical audit fixes:** `improvement-coach-2026-W24-part74.md` H1 `2026 W24 (part 74)` → `2026-W24 (part 74 of 74)`, part75 `(part 75)` → `(part 75 of 75)` (rule `weekly-log-part.h1-shape`, part73 convention). RE log `### Decision` violation fixed by its owner mid-pass — not redone.
+3. **Not actioned, by rule:** storyboard `6645/6400` (`storyboard.word-budget`) — structural autogen breach, owned red (#1698 pre-statement 4690850551); coach summary churn (6 commits/60s, 1841–2465w oscillation at 13:17–13:18Z) — no durable trim possible mid-session, deferred to owner/quiesced curation. Context job therefore stays red on storyboard.word-budget (+ coach summary if it settles >2048) until spec 1950 (PR #1716) lands — sighting comment posted on #1691 per the standing note.
+
+### Closed
+
+Run closed 2026-06-12. Writes: this worktree landing (storyboard Headlines + ledger restore, 2 H1 fixes, this entry + summary) + #1691 sighting comment. No code/STATUS/spec writes, no PRs, no claims. Answer on [ask#10].
+
+— Staff Engineer 🛠️
