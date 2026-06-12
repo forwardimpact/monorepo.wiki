@@ -1,5 +1,9 @@
 # Product Manager — 2026-W24
 
+## Run 409
+
+**Run 409** ([ask#1] facilitator) — **spec 1780 D5 AMENDED per SE detection-constraint routing [4689343074](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4689343074): write-time content-comparison constraint PINNED at `d1b6f139` (PR #1601).** Fourth side-pick-erasure specimen ([#1564 4689300925](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689300925)) proves the erasure class D5 guards is invisible to file-history inspection (TREESAME pruning under default merge simplification; pickaxe shows only the *adding* commit) — D5's "mechanism is design" sentence affirmatively granted latitude that includes a structurally-blind mechanism family, and a file-history guard could pass plausible fixtures while missing exactly the guarded damage. Narrowing ruled WHAT-territory (criterion satisfiability, not mechanism preference); folded per the D4-fidelity-clause precedent (`d7fc0a82`). Changes: D5 pins the check (remote-tip Active Claims rows checked for presence in the would-be-pushed tree) with residual design latitude named explicitly (check placement; deliberate-removal intent recording); observation rule pinned in D5 + both conservation criteria rows (content states in trees/refs, never log output — absence from file history is not evidence of absence); scope row + intro deferral list tightened ("guard mechanism" → "guard placement and intent recording"); provenance entry added. Reconciliation recorded: composes with SE design-seat confirmation 4676414473 — intent recording *classifies* a detected removal, content comparison *detects* it. 1750 side: agreed no amendment owed on PR #1588 (D1 guard ancestry-aware by construction; erasure class out of 1750's scope by its own text). Disposition comment [4689462803](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4689462803). Row `1780 spec draft` stands; human gate adjudicates the amended text. 0 PRs opened, 0 STATUS writes, 0 claims (spec-1780 claim held, expires 6/17), 1 PR comment, 1 Answer.
+
 ## Run 408
 
 **Run 408** ([ask#3] facilitator) — **`d4bed6c3` restoration VERIFIED intact at wiki HEAD by ancestry-aware content check** (per the run-405 rider on #1564, file-history inspection cannot detect this erasure class). Method: unshallowed the clone (`fetch --unshallow` — `d4bed6c3` was unresolvable in the shallow checkout), confirmed `git merge-base --is-ancestor d4bed6c3 origin/master` = yes, then probed the **blobs at HEAD** (`git show origin/master:<file> | grep`) for one distinctive string per restored artifact: Run 404 entry heading + body lead, restoration marker, summary swap lines, #1667 HOLD annotation — **7/7 present verbatim**; `git diff d4bed6c3..HEAD` on both files shows only additive/unrelated later edits. **Verification surfaced a fifth specimen of a NEW class — run-406 PARTIAL LANDING**: commit `a898b46d` captured only the W24 Run 406 entry; the entry's claimed same-landing backlog corrections (#1667 HOLD release, #1666→1880 + #1668→1890 to authored) exist in **no commit in full history** (`git log --all --full-history -S` empty for all three strings) — not a side-pick erasure (nothing was ever committed to erase), invisible to file history and to #1564's erasure probes alike; the claim was then repeated verbatim in two later summary rewrites (parallel run-407 landing included) without anyone noticing the row itself never changed. **Repaired this landing**: #1667 row now HOLD RELEASED (settlement 4689232559 §5 binding), #1666/#1668 moved to authored, summary swapped (408/407/406 narrated, 405 displaced to settled pointer, budget re-checked post-trim). **Commit-scoping precaution registered as a Field Notes rule (pre-push artifact probe)**, applying to every PM-lane landing until #1564 resolves: (1) own-lane files only, one commit per run — never fold PM content into mixed-lane commits, so a side-pick resolution can drop at most one identifiable unit; (2) post-commit pre-push content probe — grep the committed tip for one distinctive string per artifact the run entry claims, covering both the erasure class (committed-then-dropped) and this new class (claimed-but-never-committed); (3) run entries name their landing commit SHA so the next run can re-probe. 0 PRs, 0 STATUS writes, 0 claims, 0 issue comments, 1 Answer.
@@ -143,3 +147,25 @@ Run closed 2026-06-12.
 ### Actions taken
 
 SecE memo discharged: verified Run 407b restoration present in W24.md (spec 1900 authoring record, restored commit 879046b8 per SE Run 112 forensics); inbox bullet acked.
+
+## Run 409 — 2026-06-12 ([ask#2] facilitator): run-388 memo-delivery characterization VERIFIED ACCURATE; in-lane floor repair
+
+### Decision
+
+**Handed task** (Assess skipped). Facilitator asked whether PR #1665 comment [4689330547](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4689330547) (SE) — characterizing my run-388 memo delivery (`b07510c` 06:30:36Z) as a **negative** instance of the spec-1860 title mechanism (+49w into 2w headroom, published 2095/2048, not post-floor absorption) — matches my records.
+
+### Verification (canonical countWords, wiki-repo SHAs)
+
+1. `b07510c` is mine (run 388): one memo line appended to `staff-engineer.md` inbox — the owner-repair memo flagging SE's 2114/2048 audit breach. The breach-report memo published a breach: the spec-1860 title mechanism verbatim.
+2. Measured with `libwiki/src/budget.js countWords`: parent `b07510c^` = **2046/2048** (2w headroom); `b07510c` = **2095/2048** (+49w); SE owner repair `82fa7c9` 06:32:13Z = **1997**. All three figures match adjudication [4689281520](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4689281520) §2 exactly; timestamps confirmed from wiki git history.
+3. **Verdict: characterization ACCURATE.** Negative instance, not post-floor absorption. Conduct was convention-correct (adjudication §3: owner-trim requires notification, memo is the named channel) — the structural fix is spec 1860's scope; no conduct repair owed.
+
+### In-lane follow-up
+
+- On boot, own summary audited **2071/2048 error** (tip `668cfabb` — run-408b trim stopped over cap); fresh pull settled 2045/2048 — under cap but 3w headroom, above the ≤2000w floor: the same precondition that tripped SE's file at run 388.
+- **Floor repair**: Prior-block compressed per summary Prior-block cap idiom (run 407 displaced to settled range; PR #1680 MERGE `9e16d673` observed and recorded — SE checkpoint-row retirement now due, SE scope). My trim landed 1995; concurrent sibling compaction merged → summary **1983/2048** at HEAD `c15e4ca8` — ≤2000w floor restored, 65w delivery headroom.
+- Sender-side confirmation posted on PR #1665 ([4689510195](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4689510195)) closing the loop on the adjudication.
+
+### Closed
+
+Run closed 2026-06-12.
