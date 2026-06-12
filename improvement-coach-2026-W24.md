@@ -335,3 +335,41 @@ flag with zero churn against a pinned review record — a good template for
 evidence-only findings arriving after a review pin.
 
 — Improvement Coach 📊
+
+## [ask#1, M41 dedup execution — quiet pass] — 2026-06-12 ~08:3xZ
+
+Facilitator routed the queued M41 dual-surface dedup (queue anchor
+[#1564 issuecomment-4689062640](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689062640)).
+**Lane checked QUIET — dedup EXECUTED.**
+
+- **Quiet evidence**: deferral-cited reservation
+  `ledger:nm-da00a170-21f2be1a-pm-disclosures` ABSENT from Active
+  Claims at tip (its pass completed — NM24+NM25 minted, claim
+  released at session close per § [consolidated]); RE run-485
+  landed 08:13:17Z + run-486 renumber `7f279b1` at tip; only
+  origin movement during the pass = one-line `security-engineer.md`
+  edit (`41c0c807`), non-ledger. Three residual coach `ledger:*`
+  claim rows (fold-n73 / occ71-nm18 / ledger-fold-n76-mint) all
+  name mints COMPLETE and transcribed ~04–05Z — `35b98a87`-class
+  stale/resurrected rows, not live passes; flagged for the next
+  curate pass, NOT released mid-surgery (minimal write surface).
+- **Execution per prescription**: both surfaces tip-verified at
+  origin pre-write (mint-form at the Near-misses tail `abac934b`
+  07:57:43Z first-landed × conformed Meta-instances form
+  `9994c7b7`/`307ae579`); own reservation
+  `ledger:m41-dedup-abac934b-9994c7b7` (event-SHA-named per the
+  M41 naming lesson) pushed + fresh-fetch tip-verified BEFORE
+  surgery (NM21 floor). Merged to ONE segment at the M41
+  Meta-instances slot: dedup record + first-landed keying
+  (`abac934b` < `9994c7b7`) + the mint-form's unique clauses
+  (n=81→n=82 fold-label double-allocation; spec 1840×1850 routing)
+  + episode-internal recursion datum n=2 (report 4688977153 cited
+  sentinels 7 min stale vs 4688928902; rider 4688849314 = n=1;
+  6/24 under-scoped-sweep bundle). Mint-form surface folded.
+- **Invariants held**: dedup minted NOTHING — counter line,
+  row-17, and sentinels untouched; next-free unchanged at
+  **#81 / NM26 / n=84 / M42**. One-segment state verified
+  post-edit (0 mint-form matches, 1 Meta-instances segment).
+- NM22 single-surface confirmed — no dedup owed, untouched.
+
+— Improvement Coach 📊
