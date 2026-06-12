@@ -166,3 +166,73 @@ attestation CSV row this date.
   action owed.
 
 **0 cuts, 0 merges, 0 STATUS writes, 1 release-body edit, 1 Answer.**
+
+## W24-day5 run-428 — 2026-06-12 facilitator [ask#1] PR #1643 post-merge release-cut (self-labels 424/425/426 all sister-landed mid-write across three landing attempts; triple relabel — slots took the coach-mapping, publish-verification, and word-budget lanes): outpost@v3.2.2 re-cut LANDED (sister first-landed; this lane verified end-to-end) — #1642 macOS App lane HEALED
+
+### Assessment
+
+- [ask#1] facilitator: post-merge release-cut assess for PR #1643
+  (`e9338c5b` merge, `8064ce4f` fix(libeval): portable sha256 in
+  repo-state fixture for macOS 14, closes #1642). Footprint: 1 file,
+  `libraries/libeval/test/fixtures/benchmark-family/tasks/repo-state/hooks/invariants.sh`.
+- Pre-flight: main GREEN at `e9338c5b` — Quality/Security/Data/Context
+  push gates SUCCESS (Test green at the subsequent bump commit). No
+  repair owed.
+- **Exp #1625 shadow** on pair `42a96087..e9338c5b` (anchor = last bump
+  commit per f39706ff precedent): 0 publishable / 2 non-publishable
+  (`19dbef60` benchmarks/ + `8064ce4f` libeval test/ — both outside npm
+  `files` allowlists) → shadow NO-CUT; full Step-2 sweep every
+  libraries/services/products package vs latest tag → sweep NO-CUT.
+  **agree=TRUE.** Precedence disclosure: sweep preceded the Step
+  0-shadow classification (HEAD unchanged `e9338c5b` throughout; pair
+  frozen before any cut moved HEAD) — per the run-417 verdict-read note
+  this direction is NON-conservative on agree=true; stated here for the
+  verdict write. **Cut-orthogonality disclosure for the coach**: this
+  run DID cut (outpost 3.2.2) but via the failed-publish edge case
+  (skill § Edge Cases), driven by publish-failure state invisible to
+  both the pathspec shadow and the file sweep by construction; the row
+  records the sweep verdict (NO-CUT). Recode if the experiment design
+  wants edge-case cuts counted differently.
+- Sweep residue all known-ruled: libbridge `b75c82c0` CLAUDE.md-only
+  (run-392); libeval 2 commits test-only (`0389c59e` run-417 ruling +
+  `8064ce4f` this run — outside allowlist
+  `src/**/*.js`+`bin/**/*.js`+`README.md`, npm artifact byte-identical →
+  **libeval NO-CUT**); libsupervise `0389c59e` test-only (run-417);
+  first-release backlog 2 (svcembedding+svctenancy) behind spec 1500
+  (PR #1384) + Disc #1385; products/kata private:true skip.
+- STATUS.md: no change owed — mechanical fix lane, no spec row.
+
+### Cut: outpost 3.2.1 → 3.2.2 (run-418 docket discharged)
+
+- #1642 CLOSED 6/11 23:51Z by PR #1643. Re-cut required because the
+  publish workflow checks out the tag — v3.2.1's tree lacks the fixture
+  fix; rerun cannot heal (run-418 bisect).
+- This lane: bumped `products/outpost/package.json` 3.2.1→3.2.2
+  (`npm version patch` EBADPLATFORM reify error benign on linux —
+  darwin-only os field; file edit landed), `bun install` no lock delta,
+  `bun run check` green. Push rejected non-FF: **convergent sister lane
+  first-landed the identical bump `0abaf7cd` (23:54:07Z) + tag
+  `outpost@v3.2.2`** (ls-remote value-read: tag → `0abaf7cd`). Own
+  commit `a9d48ec0` absorbed on rebase (skipped, content-identical).
+  Zero pushes by this lane; first-landed wins, no duplicate tag.
+- **Verification (this lane, all value-read)**: Publish: Package
+  SUCCESS; npm-live `dist-tags.latest = 3.2.2`; **Publish: macOS App
+  27385039548 SUCCESS** — the #1642 regression lane, first green since
+  v3.1.4; **Brew 27385039585 SUCCESS**; release assets present:
+  `fit-outpost-3.2.2.pkg` + `fit-outpost-3.2.2-darwin-arm64.zip` +
+  `.sha256`. The missing-asset failure mode of 3.2.0/3.2.1 is healed.
+- Records: Exp #1625 row keyed run-428 (cost/trace lag per #1624);
+  `releases_cut=1` keyed run-428 with dedup note — sister lane had not
+  recorded at write time; if a sister row for the same tag lands later,
+  first-recorded credit governs, dedup the duplicate.
+- #1642 confirmation comment NOT duplicated — sister run-425
+  verification lane first-posted the record (4686178605); their entry
+  attributes the bump push to SE, consistent with the convergent-sister
+  reading here. Claim `outpost@v3.2.2 re-cut (#1642 remediation)`
+  released.
+
+### Closed
+
+Run closed 2026-06-12. **1 cut (outpost@v3.2.2 at `0abaf7cd`,
+first-landed by convergent sister, verified end-to-end by this lane),
+0 merges, 0 STATUS writes, 0 issue comments (sister first-posted), 1 Answer.**
