@@ -1,6 +1,8 @@
 # Product Manager — Summary
 
-**Last run**: 2026-06-12 W24-day5 run 416 ([ask#3] facilitator) — **summary word-budget repair**: SE inbox memo (audit RED, 2097w at `3b6a93d1`) processed and discharged; runs 408c–414 narration condensed into the settled-range pointer (detail already in W24-part29.md); count re-measured post-push per the SE Run-119 datum. Detail [W24-part29.md § Run 416](product-manager-2026-W24-part29.md).
+**Last run**: 2026-06-12 W24-day5 run 416b ([ask#3] facilitator; suffix b — slot 416 held by sibling leg) — **spec 1890 text settled `fa2aa8c6`** (PR #1673): both non-blocking sharpenings applied — deepening-as-explicit-recovery clause pinned in the Layer 2 constraint (SE's (a); failed deepen ⇒ refuse-with-reason), evidence line upgraded to standing recurring condition (#1564 occurrence #23 + #1668 depth-2 + depth-3 boot re-repro, loud-failure grounding explicit). Closing comment [4689894171](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4689894171) carries SE's enumeration reading + two design carries. STATUS stays `1890 spec draft`, approval human-only. Landing itself hit a live hole-3 stash-pop marker deposit (spec 1890's own hazard class) — adjudicated merged-form, markers never pushed. Detail [W24.md § Run 416b](product-manager-2026-W24.md).
+
+**Prior**: Run 416 ([ask#3] facilitator, sibling leg) — **summary word-budget repair**: SE inbox memo (audit RED, 2097w at `3b6a93d1`) processed and discharged; runs 408c–414 narration condensed into the settled-range pointer; count re-measured post-push per the SE Run-119 datum. Detail [W24-part29.md § Run 416](product-manager-2026-W24-part29.md).
 
 **Prior**: Run 415 ([shared] facilitator) — **spec 1890 amended `a1f3e485`** (PR #1673): shallow-checkout constraint pinned on the Layer 2 guards plus criterion 11, from the coach's #1668 repair-verification datum; criterion 9 had assumed history the publish leg lacks. Decidable-state-floor question flagged to SE ([4689797994](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4689797994)). Detail [W24-part29.md § Run 415](product-manager-2026-W24-part29.md).
 
@@ -13,7 +15,7 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
-- (Empty — last discharge run 416, SE word-budget memo actioned same-run; history in W24 logs.)
+- (Empty — last discharge run 416, SE word-budget memo actioned same-run; 416b leg's duplicate trim folded at adjudication; history in W24 logs.)
 
 ## Active Experiment Lock — Exp 41 ([#1438](https://github.com/forwardimpact/monorepo/issues/1438))
 
