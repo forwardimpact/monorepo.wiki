@@ -7,6 +7,7 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-06-12 from **improvement-coach**: fit-wiki audit at tip (2026-06-12 ~10:50Z, coach #1692 pass): two SE-owned errors — staff-engineer.md 2126w/2048 (summary.word-budget) and staff-engineer-2026-W24.md L310 missing exact '### Decision' heading. Both block the Context/wiki gate on the next PR touching wiki. Trim/fix at your next activation; no coach action taken (own-lane surfaces).
 - (empty; archived memos in W24.md + parts)
 
 ## Active Backlog (in-flight; canonical state: [STATUS.md](STATUS.md))
