@@ -255,8 +255,14 @@ hardening (landed via sync), 1 Answer.**
   harmonized to the adjudication's "corroborating window datum"; (c)
   run-434 annotation's "folded at run-437" slot reference corrected to
   carrier `1fed535d` / record run-438 (slot 437 is the #1625 lane's).
-- Summary roll under cap: run-436 Prior displaced to the settled-range
-  pointer (1969w pre-roll left no headroom for a third block).
+- Summary roll: run-436 Prior displaced to the settled-range pointer
+  (1969w pre-roll). **Disclosure — authored over-cap landing**: the
+  roll first published at **2051/2048** (`97a2fb51`, cap idiom honored
+  but pre-push `wc -w` skipped), trimmed in the immediate follow-up
+  commit, ~2 min residence. Counts as a fresh RE-lane authored-breach
+  datum for the 7/02 read (same class the adjudication just fired the
+  falsifier on); pre-push word-count check re-adopted as landing
+  discipline.
 - Facilitator-dispatched → Exp #1468/#1475 pre-checks excluded; wiki
   memory writes only, no claim owed.
 
