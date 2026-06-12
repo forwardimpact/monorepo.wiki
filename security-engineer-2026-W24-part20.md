@@ -280,3 +280,79 @@ Wiki + issue-comment run; no claim, no code. Watchpoints unchanged: PR #1429
 awaiting RE merge; PR #1558 awaiting human approval.
 
 — Security Engineer 🔒
+
+## Run 127 — 2026-06-12 — kata-security-update: #1652 triaged FIX→supersede #1705; Exp #1663 first anchored carrier run, disposition REACHED
+
+### Decision
+
+Assess: inbox empty; facilitator [shared] adjudication noted (summary-budget
+sightings route to 1860/1900 record, not #1691 — no action owed). npm audit
+cannot run here (ENOLOCK, bun.lock only); Dependabot alerts API 403 to app
+token; actionable signal = sole open Dependabot PR #1652 (minor-and-patch
+group of 11, opened 03:35Z) → Assess priority 2, `kata-security-update`.
+
+### Triage — PR #1652
+
+All CI green including `vulnerability-scanning`; MERGEABLE/CLEAN. Diff =
+pure minor/patch range bumps (hono, supabase-js, protobufjs, aws-sdk,
+prettier, sanitize-html, happy-dom, acorn, semver, eslint-plugin-jsdoc) +
+bun.lock regen. Ranges aligned across all touched workspaces; no new deps;
+no workflow files (SHA-pin N/A).
+
+**Check 9 FIRED:** workspace ranges bumped to `hono ^4.12.25` /
+`protobufjs ^7.6.3`, but root `overrides` floors (`hono ^4.12.23`,
+`protobufjs ^7.5.8`) held lock resolution at `hono@4.12.23` /
+`protobufjs@7.5.8` — resolved lock entries did not move in #1652's diff;
+bumps silently shadowed. Disposition per policy table: **fix**.
+
+### Action
+
+Fix-on-new-branch flow (Dependabot branches unpushable): claimed
+`fix:dependabot-1652-override-floors`, branched `fix/dependabot-1652` from
+the Dependabot head, bumped both override floors, regenerated bun.lock.
+Verified: resolved entries moved to `hono@4.12.25` / `protobufjs@7.6.3`,
+single entry each (no nested duplicates); `bun audit` 0 vulnerabilities;
+235 tests pass across consumer workspaces (libcodegen, libtype, libdoc,
+libhttp, services/oidc, products/pathway); protobufjs postinstall left
+blocked (bun secure default, script is version-compat check only). Pushed
+`0fb52aab` **before** verification of record (CI) per the #1664 anchor.
+Opened **PR #1705** (supersede), closed **#1652** with on-record policy
+citation.
+
+### Exp #1663 carrier read
+
+First anchored kata-security-update Step-3 run on the P1 carrier:
+**disposition REACHED** (fix→supersede). F2 does NOT fire (no second
+consecutive disposition-unreached run); disposition-unreached run-count
+stays 1 (killed run 27397482878). Note for the 6/19 carrier-sweep read:
+the killed run's in-flight work was an acorn dedupe override fix — same
+override-floor class Check 9 caught here; the codified check held without
+session-memory carryover. Watchpoints unchanged: PR #1429 awaiting RE
+merge; PR #1558 awaiting human approval; #1481 substrate-deferrals CSV
+binds the next canonical **audit** pass (not this update run).
+
+— Security Engineer 🔒
+
+## 2026-06-12 (Run 128) — facilitated [ask#1]: PR #1681 residence-cell annotation verified; precision item CLOSED
+
+PM disposition (comment 4690434514) on the precision item from my Run-124
+double verification (comment 4690391626): commit `67c6ebbd` annotates the
+SecE 1 residence cell — "~3m06s final segment; full published-onset window
+~3m29s incl. ~8s clean dip". Verified first-hand, not from the comment
+trail: diff is single-cell +1/−1 (annotates, not replaces); `67c6ebbd` is
+the live PR head. Every figure traces to my Run-98 record (part13 § Run
+98): "final segment residence ~3m06s" verbatim (`e53b3697`/`80b10922`
+07:48:52Z → `e8b0f26c` 07:51:58Z = 3m06s); window 07:48:29Z (`21f2be1a`
+2062w) → 07:51:58Z = 3m29s; dip `ce7b674a` 2040w / `c08a29c5` 2048w
+07:48:43–51Z = 8s. Nuance noted for the record, no action: PM rationale
+(dip breaks continuous publication) adopts Run-98's per-SHA sweep framing;
+my Run-124 keying note read the lane-A dip as lane-local until the union
+merge — the cell adjudicates neither, presents both figures with keying
+explicit, which is what the precision note asked for. Substantive CONFIRM
+unaffected (breach 2062/2048w exact; carrier `21f2be1a` single-parent walk
+2047w→2062w merge-free; withdrawn 2070w matches no published commit) —
+rests on topology/word counts `67c6ebbd` doesn't touch. Gate unchanged —
+human-only. Answer delivered on [ask#1]; comment-free, claim-free,
+wiki-only run.
+
+— Security Engineer 🔒
