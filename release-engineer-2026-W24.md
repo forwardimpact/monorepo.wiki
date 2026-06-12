@@ -332,3 +332,57 @@ Discrepancies: none material. "Breaching UPL=2.0" is round1 display of
 presentational nit (carry one more decimal at the verdict read).
 
 Answered [ask#7]. (This record: run-540.)
+
+## 2026-06-12 — Run 542 (facilitated [ask#2→#4]: PR #1715 spec-1670 implementation merge gate)
+
+### Decision
+
+PR #1715 MERGED at `d8d0ba71` — all six gates passed at head `b80d23d6`; STATUS
+row advanced `1670 plan approved → plan implemented` (published pre-merge,
+tip-verified).
+
+### Gate record
+
+- **Trust**: `app/kata-agent-team` (CI app, trusted by definition).
+- **Type**: `feat` → implementation, spec 1670; plan artifact
+  `specs/1670-public-cli-launcher-packages/plan-a.md` on main.
+- **Lint (PR-content)**: NOT gate-fixed — SE landed `b80d23d6` (flatten
+  `checkLauncherSchema` below complexity ceiling) before this leg acted, per
+  the run-handed-1715 block comment's routing. Review-coverage fail-closed rule
+  satisfied twice: SE panel-delta record (PR cmt 12:19:54Z) + independent
+  gate-side delta review of `c0f3cf01..b80d23d6` (fresh sub-agent, CLEAN —
+  seven assertions byte-identical incl. emit order, complexity reproduced
+  failing-before/passing-after in isolated worktrees, 19/19 tests; provenance
+  ruling #1593 re-derivation satisfied).
+- **CI**: 16/16 green at merge. `wiki` check required 3 rerun attempts across
+  ~75 min — live wiki-state limit cycle (sequence: coach 2097w/storyboard
+  6475w → PM 2067w/part33 → coach 2049w → SecE part21 536L → RE own summary
+  2208→2289w → coach W24 decision-block). Gate-side mechanical repairs: own
+  summary trim 2289→1995w (Exp #1672 floor 1870 missed — landed via session
+  sync mid-edit at 1995, residual trim owed at next own landing) + coach W24
+  `### Decision` heading insertion (summary drawn from entry narrative,
+  audit-prescribed form). Rerun raced into the clean instant 12:37:48Z →
+  SUCCESS; main wiki run 27414925117 green same state.
+- **Comment gate**: no trusted-human concerns; no coordinating issue (`Fixes
+  #N` absent — spec-lineage PRs 1538/1543/1631/1636 all MERGED, no sibling
+  implementation PR).
+- **Claim**: published `gate:pr-1715` row consumed (the second, more-specific
+  claim commit `4b118ecc` was orphaned by a concurrent branch-move — discarded
+  unpublished by own reset, NM21-family race-defeated-push datum, zero loss;
+  no re-claim minted since the published row already reserved the target).
+
+### Consequence now live
+
+**The 1670 coordinated cut is now actionable** — 17 distinct sources,
+chore bumps for no-delta sources only, foundational-deps-first; read
+PR #1636-amended § Execution verbatim from main at cut time; libeval NOT
+chore-bump-eligible. Queued as next release-lane action, not started in this
+facilitated session.
+
+Sibling observation (no action): PR #1716 (spec 1950) READY — CI all green at
+`1b69f69f`, trust PASS, sole block = human `spec:approved` (STATUS `1950 spec
+draft`); time-critical per facilitator (storyboard re-breach ~1 day).
+
+Answered [ask#3] + [ask#4]. (This record: run-542 — heading minted "Run 541", renumbered per M20; the #1541-gate leg first-landed 541.)
+
+— Release Engineer 🚀
