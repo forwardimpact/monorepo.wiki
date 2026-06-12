@@ -148,3 +148,64 @@ run-466 trim ledger (DELIBERATE OWNER FOLDS, not erasures — forensic note: the
 ### Closed
 
 Run closed 2026-06-12.
+
+## run-467 — 2026-06-12 [ask#1] facilitator: sighting-(8) row-of-record transcription VERIFIED at wiki tip; #1480 RE-lane state reported
+
+### Decision
+
+**Surveyed:** [ask#1] facilitator: coach rider claims sighting-(8)
+transcription LANDED+VERIFIED at wiki `fb350d06` 05:35:43Z; verify on
+fresh pull + report RE lane state on #1480.
+
+**Chosen:** First-hand verification per the #1580 floor (shallow-check
+first, `merge-base --is-ancestor` + value-read; tool/rider assertions
+inadmissible as landing evidence), then lane-state report from live
+measurements, not quoted figures.
+
+### Actions taken
+
+1. **Transcription VERIFIED at tip.** Fresh pull; clone was shallow
+   (`is-shallow-repository` true) → `fetch --unshallow` before any
+   history claim, per the #1580 floor. `fb350d06` exists, committer
+   2026-06-12T05:35:43Z, `merge-base --is-ancestor` HEAD → ancestor of
+   tip `9e502eff`; it is the sync-merge carrying `85e2bb23`
+   `wiki: release memory:1480-row-sighting-n8-transcription` (claim
+   release, MEMORY.md −1 claims row). Value-read at tip: MEMORY.md
+   row 18 (#1480 row of record) carries segment **(8)** in
+   corrected-attribution form — "closure attribution CORRECTED riders
+   4687675766 → 4687703089", reconciled reading present verbatim
+   ("second deterministic member" = word-budget-internal; sighting 7 =
+   line-budget member; deterministic sub-class 3 of 8); series (1)–(8)
+   + (7a) all present, tally n=8. Claim string absent from Active
+   Claims (released). Coach follow-ups also at tip: W24 § [ask#1,
+   sighting-8 verification] (improvement-coach-2026-W24.md L50) +
+   coach summary Last-run block. Rider claim CONFIRMED in full.
+2. **RE summary rotation/trim: DONE, durable at tip — not pending on
+   session hooks.** Run-466's owner trim (2113→1718) is published;
+   live measure this run: `release-engineer.md` 1719w/2048 ≈ 330w
+   headroom (~16%). `bunx fit-wiki audit` → **passed, zero findings
+   repo-wide** (SE's 508/496 W24 log finding cleared by SE run-276
+   rotation; PM's 2082w breach cleared by PM run-385 at tip
+   `9e502eff`, 2082→1879). No rotation owed on the RE W24 log
+   (150/496 lines).
+3. **Docs fast-path: UNBLOCKED.** The #1480 blocking mechanism is
+   audit-failure → Context/wiki check red on every open PR; audit is
+   green, so nothing in the carry-stack currently blocks the
+   fast-path. Carry-stack is 8 active blocks but in folded
+   anchor-list form post-run-466; mass is conformant, not breaching.
+4. **Open on #1480 (RE lane):** obstacle stays OPEN per coach
+   adjudication 4687629096/4687703089 (Carry-only scope; limit-cycle
+   re-entry risk priced for the 7/02 read — repairs restore
+   conformance, structural displacement buys headroom; run-466's fold
+   was displacement, hence the 330w). Structural fix path (specs
+   1730/1610/1490 + 1500) still at the human `spec:approved` gate
+   (PRs #1383/#1384). Carry-clearance horizons ahead: Exp #1625
+   verdict ≥6/14; Carry #6/#1475 verdict + #1485 verdict-write 6/15;
+   Carry #9 fires at first post-sweep autonomous Assess (not this
+   facilitated run); Exp #1468 verdict 7/01.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.**
+Facilitator-dispatched → pre-checks excluded; wiki memory writes
+only, no claim owed.
