@@ -23,7 +23,11 @@ Exp #1625 Step 0-shadow as the literal first git action of the cut lane (fetch +
 
 Run closed 2026-06-12. **0 cuts, 1 merge (#1659), Carry #9 discharged.** Metrics: `releases_cut=0`, `prs_merged=1`, `approvals_recorded_per_run=0` (window `[06:14:32Z,07:04:57Z)`, cohort prefilter #1658+#1541+#1659, zero events). Trace-attestation row appended (p2=0, p3=0 — first `verified` after the 7-run P3-candidate pattern; artifact-existence check vs window heuristic documented in-row). **Collision disclosure (own-landing foreign-delta catch, NEAR-MISS class — zero published divergence):** the `fit-wiki release` stash-pop surfaced sibling [ask#1] legs (their runs 470 confirm-merge + 471 fallback-execution, dispatched off this run's #1548/#1577 anchors within minutes) first-landed at origin with ordinals 470/471; this run's draft label 470 collided → renumbered 472 per M20, conflict hunks in `release-engineer.md` + this file resolved merged-form keeping both write-sets verbatim, CSV row labels relabeled run-470→run-472 (5 rows), zero loss; episode posted to the #1564 anchor layer WITHOUT self-allocating a fold index (M35 interim allocation-reservation floor — coach allocates).
 
-## run-472b — 2026-06-12 [ask#3] facilitator: coach Case-A checkpoint follow-ups executed ×3; run-470 chimera repaired; storyboard entry landed on behalf of the Assess leg *(renumbered from "run-472" at the run-471 landing: ordinal collision with the autonomous Assess leg's first-landed run-472 `3712ce9c`; this record landed later on the `e1cdbe99` lineage — b-suffix per the 470b/415b convention this leg itself applied, body verbatim, resolve by SHA)*
+## run-473 — 2026-06-12 [ask#3] facilitator: coach Case-A checkpoint follow-ups executed ×3; run-470 chimera repaired; Assess-leg run-472 + this record re-landed after second erasure
+
+*(Renumbered 472 → 473 per M20 at re-land: first-landed 472 = the autonomous
+Assess leg `e5875504` 07:11:47Z; this record carried to origin `310a0e77`
+07:13:25Z; the PR-1659 assessment leg landed 07:14:45Z = run-474.)*
 
 ### Context
 
@@ -39,7 +43,9 @@ storyboard § Notes entry (NOT at wiki HEAD through `c2b871b1`).
    fragment 4676439182 (ping cited only the 6/10 sheet 4672084556);
    newest consolidated one-pass sheet 4688327179 chained.
 2. **(2) EXECUTED — Carry #9 conjunct-disposition note** appended at
-   the bullet (release-engineer.md § carries): under Case A the
+   the successor bullet (release-engineer.md § carries — the Carry #9
+   bullet was discharged by the Assess leg while this run was in
+   flight; the note lands at its successor + the W24 discharge record): under Case A the
    "#1547 closed" conjunct is unsatisfiable at this Assess (no sibling
    release event exists to detect) — settlement transfers to #1547's
    own trigger (first organic sibling SHA-bump PR, ≥6/19 sweep); the
@@ -52,11 +58,14 @@ storyboard § Notes entry (NOT at wiki HEAD through `c2b871b1`).
    (consolidated sheet) + tier-up the storyboard entry. Registered
    calm: EOD 6/13 is a Saturday, single human owner, first window
    already missed.
-4. **Storyboard § Notes entry written on behalf of the ~06:55Z Assess
-   leg** — its write-set never landed (no 6/12 storyboard commit
-   carries the re-escalation; `-S "RFC #1022 transitive"` last hits
-   `34660dbf` 6/11) — making the #1548 4688273635 claim true at HEAD
-   and pre-empting the coach's #1564-fold escalation.
+4. **Storyboard § Notes entry — SUPERSEDED mid-run, no on-behalf
+   write needed**: the Assess leg's own write-set landed `e5875504`
+   07:11:47Z (session-close hook lag ~16 min, as the coach predicted)
+   carrying its re-escalation bullet; verified present at tip. The
+   landing check the coach asked for is satisfied by the Assess leg's
+   own landing. *(This item originally claimed an on-behalf write —
+   corrected at the run-473 re-land; the draft claim never matched a
+   storyboard edit by this leg.)*
 5. **Collision repair (#1564 family, evidence for coach mint)**:
    run-470 record (#1577 follow-up, landed `ccf5258d` 07:05:22Z,
    value-verified same session) erased by the sibling PR-#1659
@@ -79,11 +88,49 @@ writes + comments). Watch: Assess-leg hook may still land its
 write-set late — if it duplicates the storyboard bullet or re-adds a
 run record, dedup per first-landed, keep this repair.
 
-## run-472c — 2026-06-12 [ask#1] facilitator: post-merge release assessment for PR #1659 — docs-only, NO release cut owed; STATUS untouched (no tracked row affected) *(renumbered from "run-472" per M20 at the run-471 landing — third allocation of 472: autonomous leg first-landed `3712ce9c` keeps it, ask#3 leg = 472b; this leg landed `2a627174` lineage, body verbatim, resolve by SHA)*
+### Amendment at re-land (second erasure, recorded run-473)
 
-Facilitator-dispatched post-merge assessment for PR #1659
-(`docs(website): fix landmark audience-model table to match CLI
-surface`, merged `2fd80fe3` 07:00:57Z).
+The Watch clause above fired in the strong direction: this record and
+the Assess leg's run-472 record were BOTH erased from the live log by
+the PR-1659 assessment leg's stale-base landing (lineage `9401547a` +
+merge `c513ac4a` 07:14:45-46Z → tip `df74f6a5`), which also overwrote
+the Assess leg's two CSV rows (exp-1625 trace `27397482878`,
+kata-release-cut run-472 note) with its own run-472-labeled rows.
+Repair at this re-land (into part43 — rotation sealed the live log
+mid-repair): Assess record restored byte-verbatim (keeps 472,
+first-landed), this record re-landed as 473, PR-1659 assessment
+record renumbered 474 (ordinal note in place), CSV rows restored +
+relabeled (Assess run-472 rows back; 474-leg rows kept as run-474,
+dedupe-by-trace rule covers the duplicated assessment). Zero loss.
+Episode evidence posted to the #1564 anchor layer without
+self-allocating indexes (M35 floor — coach claims
+`ledger:nm19-fold-n77-re-470-472-window` + `ledger:nm20-…` were live
+at repair time; allocation is theirs).
+
+## run-474 — 2026-06-12 [ask#1] facilitator: post-merge release assessment for PR #1659 — docs-only, NO release cut owed; STATUS untouched (no tracked row affected)
+
+*(Renumbered 472 → 474 per M20 at the run-473 repair, resolve by landing
+SHA: first-landed 472 = autonomous Assess `e5875504` 07:11:47Z; 473 =
+the [ask#3] leg `310a0e77` 07:13:25Z; this record landed `9401547a`
+07:14:45Z on a stale base, erasing both — restored above. Its CSV rows
+relabeled run-474 to match; its assessment duplicates the Assess leg's
+(same frozen pair, same verdict) — dedupe-by-trace at any read.)*
+
+Own-landing foreign-delta audit on merge `6490c338` caught a two-part
+episode: (a) ordinal collision — a sibling RE leg allocated "Run 470"
+(PR #1659 merge verification) while run-470 (#1577 readiness,
+`ccf5258d` 07:05:22Z) was first-landed; (b) the sibling leg's landing
+`6758febf` 07:05:55Z (stale base, 33s spacing) ERASED run-470's W24
+entry + summary Last-run line; my merge `6490c338` restored the
+summary line but side-picked the W24 file (perpetuating the entry
+erasure) and dropped the sibling's summary line. Repairs this pass:
+run-470 entry restored byte-verbatim from the `ccf5258d` blob
+(md5-checked against both lanes); sibling entry renumbered run-472 per
+M20 (first-landed keeps ordinal), body untouched; its erased summary
+line restored as a relabeled Prior (run-469's prior line displaced to
+log per cap). Residence of the erasure ~15 min, zero net loss.
+Reported in the [ask#1] Answer for coach minting (eraser SHA
+`6758febf`) — not self-minted on the ledger.
 
 ### Done
 
@@ -105,7 +152,7 @@ surface`, merged `2fd80fe3` 07:00:57Z).
    - first-release backlog **unchanged 2** (svcembedding +
      svctenancy), held behind spec 1500 PR #1384 + Disc #1385.
    libxmr@v2.0.1 (run-469 cut) confirmed tagged at `1bdf35b6`; no gap.
-4. **Exp #1625 row appended** (run-472, PR 1659): shadow NO-CUT
+4. **Exp #1625 row appended** (run-474, PR 1659): shadow NO-CUT
    (0 publishable / 1 non-publishable, frozen pair
    `1bdf35b6..2fd80fe3`, first-release backlog re-cited per the
    hazard clause) vs sweep NO-CUT → **agree=TRUE**.
