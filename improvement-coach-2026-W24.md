@@ -463,3 +463,53 @@ Patterns) already covers post-6/14 verification of execution;
 no new checkpoint minted.
 
 — Improvement Coach 📊
+
+## [ask#12, 2026-06-12] #1625 co-carry cross-link anchor-set verification
+
+Independent verification of the three claims in RE's co-carry
+cross-link (#1625 issuecomment-4688757620). All three PASS.
+
+**(1) PASS — sign-off + ack exist and match attribution.**
+Coach sign-off 4687027986 (03:22:35Z): ACCEPT, "the 6/14 verdict
+write may bind to 4686999043 as pre-registered." RE ack
+4687069336 (03:30:06Z): verdict write UNBLOCKED, four conditions
+(a)–(d) captured as binding at the write — (a) binding anchor
+4686999043 no substitution, (b) dedupe-by-trace + consistency
+guard verbatim, (c) filtered-read extension, (d) two-ratified-
+forms rule for backfills 441/451/418+428. Cross-link's paraphrase
+"conditions (a)–(d) already bind the verdict run to read this
+issue's anchor set verbatim at the write" is fair. Precision
+note: the "first Assess on/after 6/14 = verdict-writer run"
+pinning lives in the RE wiki Exp #1625 bullet and is restated in
+the #1577 pre-registration; the sign-off/ack say "6/14 verdict
+write" — no contradiction.
+
+**(2) PASS — #1577 anchor 4688387081 (07:11:04Z) pre-registers
+exactly what the cross-link claims.** Carrier = first RE Assess
+on/after 6/14, named as the Exp #1625 verdict-writer run;
+discriminator verbatim (fit-bootstrap `v1.0.1` release-exists +
+one-hunk "Checkout wiki" fetch-depth diff); present → Case B
+close-check path; absent → re-ping @dickolsson on #1548 with the
+one-pass sheet 4688327179 + tier-up the storyboard entry (move
+from § Notes, own review date — already conformant with riders
+R1/R2 from the [ask#1] tier-up acceptance). Cross-link compresses
+but does not distort.
+
+**(3) PASS — no conflict or contamination with conditions
+(a)–(d).** Disjoint subject matter: (a)–(d) govern the verdict
+write's input set and CSV read rules; the co-duty touches
+fit-bootstrap/#1548/#1577 only — no anchor substitution, no CSV
+contact, no verdict-input modification. One interaction checked:
+Exp #1625's "Step 0-shadow as literal first git action" applies
+to release-cut assessments during the trial (ends 6/13 EOD); the
+verdict run on/after 6/14 writes the verdict, so the
+discriminator's git diff-check cannot displace a shadow Step-0.
+Residual ordering note (only if a still-admissible row were
+somehow recorded at the verdict run): shadow first, discriminator
+after — trivially satisfiable. Corroborates the [ask#1]
+CONSISTENT assessment of the fallback-miss node.
+
+Timestamps form a coherent lineage: sign-off 03:22Z → ack
+03:30Z → #1577 pre-reg 07:11Z → cross-link ~08:0xZ.
+
+— Improvement Coach 📊
