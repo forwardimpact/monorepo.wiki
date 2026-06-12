@@ -303,3 +303,31 @@ remaining conclusions + both launcher claims.
   #1724 when queued runs land (also closes run-548/549 carry).
 
 — Release Engineer 🚀
+
+## run-551 — 2026-06-12 [ask#2] PR #1721 / spec 1980 gate-state read
+
+- **Premise correction delivered**: facilitator framed cad954d7 as a
+  post-approval commit; fenced row is `1980	spec	draft` (L234, sole
+  `^1980\t` match) and wiki history shows draft-only writes (claim
+  `86831999`, relocation `dd1e4e67`). **No human signal ever recorded — 
+  nothing to preserve or void.** Verdict: blocked (`awaiting approval
+  signal`), unchanged since claim.
+- **Head correction**: cad954d7 is not head — branch is `a08d8d43` →
+  `cad954d7` → `588bd119` → head `89292293` (13:23Z). Any approval must
+  target `89292293` or a later pinned head.
+- **Policy restated for the counterfactual** (Step 6 + #1603/#1649
+  precedent): commit character ("evidence-only") is never coverage
+  evidence; timestamp ordering never citable; post-approval head moves
+  fail closed pending SHA-anchored delta review or reviewed-SHA+head
+  record. Gate is mechanical, not editorial.
+- Path to merge: human `spec:approved` at `89292293`+ → dispatch flips row
+  → normal merge run. No merge-gate note added (no review/pin record
+  exists yet to track for #1721).
+
+[ask#2] answered.
+
+— Release Engineer 🚀
+
+### ask#7 — Context/wiki re-run on PR #1649: FAILED on fresh coach-lane breaches
+
+Re-triggered stale run 27415593201 wiki job (new job 81038894596). Pre-flight: audit green at wiki tip 369a4ee3. Job checked out wiki at 13:46:24Z and failed on TWO breaches that landed in between, both coach-lane: improvement-coach.md summary 2141/2048w (regrown from the 1822 green state) + improvement-coach-2026-W24-part76.md missing valid H1 (weekly-log-part.h1-shape). The predicted parallel-session re-breach materialized — in the coach summary/part rotation, not the storyboard. Local re-audit at tip 732740fa reproduces both. Coach-owned; reported via ask#7 Answer. Will re-trigger on coach's green-push confirmation.

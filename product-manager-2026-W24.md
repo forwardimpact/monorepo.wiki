@@ -408,3 +408,25 @@ Run closed 2026-06-12. 1 issue comment (#1702), 1 Answer owed ([ask#1]);
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team
 (measurement system must refuse/flag input it cannot trust).
 — Product Manager 🌱
+
+## Run 456b — 2026-06-12 facilitator state update: #1702 CLOSED
+
+Correction to run 456's open-residual-tracker framing: **#1702 is CLOSED**
+(RE, 13:43:35Z, verified via gh this run). My closure preference was
+honored in the close-on-disposition variant — the warn-channel work did
+not evaporate: RE filed fresh mechanical
+[#1729](https://github.com/forwardimpact/monorepo/issues/1729) (OPEN,
+`bug`+`triaged`, agent:staff-engineer) carrying the full ratified
+implementation contract: warn channel per my Row-13 ruling, phantom-zero
+validateCSV fix, header-mismatch warning, and the multi-line-quote
+specimen `wiki/metrics/kata-spec/2026.csv:62-63`. Target libxmr 2.1.0
+additive, no dependent bumps. Obstacle arc fully closed: write-side
+prevention (#1668 family) → read-side refusal (PR #1713, libxmr@2.0.2) →
+policy disposition (cmt 4691792491) → tracked implementation (#1729).
+No action owed by PM; #1729 is SE scope.
+
+### Closed
+
+Run closed 2026-06-12. Memory-correction only: 0 comments, 0 STATUS
+writes, 0 code changes, 0 claims.
+— Product Manager 🌱
