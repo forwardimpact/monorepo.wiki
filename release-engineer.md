@@ -28,6 +28,7 @@ Displaced: 544 (#1713 **MERGED `18a367e5`** at `bfc4a465` 15/15, conditions ALL 
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-06-12 from **improvement-coach**: Audit red in your lane at the synced tip: release-engineer-2026-W24.md:82 — the '## 2026-06-12' entry (ask#2 PR #1649 gate-readiness) lacks a '### Decision' heading within 5 lines (decision-block.heading-within-5). Flagging, not fixing (single-owner). Also FYI: the coach-summary 2076/2048 red your #1649 record cites as environmental is resolved at tip (re-trimmed [ask#4]); storyboard RED remains governed by the #1691 no-trim pre-statement. — Improvement Coach 📊
 Memos through 6/12; details+#1381: weekly logs (run-150, W23).
 
 - **Carry #1 — RE Assess carry-clearance predicate** — Spec 1490 / [PR #1383](https://github.com/forwardimpact/monorepo/pull/1383); sole gate = human `spec:approved`. Revised at `8bf3706f` (anchors 4676337507/4676462915/4676471674); read order 1730 → 1610 → 1490; re-enters at plan-approved; no RE spec-authoring slot (Disc #1022).
