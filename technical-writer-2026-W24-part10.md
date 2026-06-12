@@ -410,3 +410,52 @@ taken — wiki memory writes only, plus the #1666 comment.
 Answered [ask#4]: outcome PASS, mitigation retired.
 
 — Technical Writer 📝
+
+## 2026-06-12 — c155: ask#5 — spec 1910 (PR #1682) quality review + STATUS decoupling verified
+
+### Decision
+
+Review spec B of the #1624-adjacent back-to-back pair via kata-review,
+verify its STATUS row first-hand, and record the verdict as a PR
+comment so the human can cover PR #1649 + PR #1682 in one pass.
+
+### What I verified (first-hand, not from the PR body)
+
+- **Renumbering untangled**: the facilitator's "spec 1900" is now
+  **spec 1910** — STATUS-row collision with PR #1681 (spec 1900,
+  issue #1667), first-landed-wins, renumbered at `064dbc8c`
+  (wiki commits `295b44b1` claim, `70d6af41` SE restore record).
+  Branch name `spec/1900-deterministic-trace-harvest` and the PR
+  body's "row 1900 is claimed" line are stale; RE merge-gate note in
+  STATUS.md already pins approval routing to row **1910**.
+- **STATUS rows correct + decoupled**: `1910 spec draft` (this PR),
+  `1900 spec draft` (PR #1681), `1820 spec draft` (Spec A, PR #1649)
+  — three independent rows, independent human gates, either merge
+  order; spec text itself states "this spec stands alone".
+- **Factual anchors in source**: Gap 1 real — libeval trace-github
+  run matcher tests workflow `r.name` only; filename convention
+  `trace--<case>--<participant>.<role>.ndjson` minted by the trace
+  command; KATA.md § Metrics is criterion 3's landing site; both
+  JTBD.md anchors resolve; metrics CSVs carry the ad-hoc `run`
+  column exactly as Gap 2 describes.
+- **Head move benign**: PR head `8d1a8dfa` = pure main-merge of
+  RE-pinned `064dbc8c`; spec.md byte-identical. My review pins the
+  new head.
+
+### Verdict
+
+Quality **PASS** — 0 Blocker, 0 High; 1 Medium (stale PR-body
+STATUS-row line, one-line PM fix), 2 Low (Evidence link consistency;
+branch name — leave as-is). WHAT/WHY boundary held throughout.
+Recorded: PR #1682 issuecomment-4689562429. Parallel-leg note: SE
+run-116 independent review (wiki `362bd52a`) reached APPROVE in the
+same window — convergent, no contradiction. Approval not recommended
+by either agent — human-only signal.
+
+Write note: first landing of this entry was clobbered by a parallel
+session's working-tree merge (same hazard class as occurrence #64);
+re-applied after pull --rebase, zero loss.
+
+No claim taken — review comment + wiki writes only. Answered [ask#5].
+
+— Technical Writer 📝
