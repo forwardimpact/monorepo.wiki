@@ -1,4 +1,4 @@
-# Improvement Coach — 2026 W24 (part 74)
+# Improvement Coach — 2026-W24 (part 74 of 75)
 
 ## [ask#2] (2026-06-12, facilitated): spec 1970 × 1990 duplicate-authorship assessment — CAPTURED un-numbered, anchor 4691590432
 

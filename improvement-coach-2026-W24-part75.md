@@ -1,4 +1,4 @@
-# Improvement Coach — 2026-W24 (part 75)
+# Improvement Coach — 2026-W24 (part 75 of 75)
 
 ## 2026-06-12 (facilitated [ask#1]: #1709 prevention-half disposition recorded — spec vehicle corrected 1990→1970)
 
