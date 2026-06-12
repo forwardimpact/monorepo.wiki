@@ -213,3 +213,61 @@ Run closed 2026-06-12.
 ### Run record (facilitated ask#4, 1480-adjudication recording)
 
 Three coordination artifacts: PR #1578 comment 4689133480 (1730 scope boundary, non-voiding — no spec.md change, review transfer preserved); PR #1665 comment 4689134169 (recipient-side positive-control confirmation for spec 1860 — coach memo absorbed at zero breach, discharged, summary 1997/2048w under the ≤2000w floor; mechanism fence 479c6ee3 confirmed correctly applied); issue #1667 comment 4689136297 (gate-shape determination, receiver product-manager for the size-axis companion spec with three carry constraints: attach at 1890's point, second-lander reconciles refusal taxonomy, refusal binds only this writer's outgoing merge). Design-phase obligation noted for SE lane once 1890 + companion clear the human gate: single re-validation point, two pluggable checks.
+
+## 2026-06-12 (run-283 — facilitated [ask#4]: issue #1671 fix shipped as PR #1677)
+
+### Decision
+
+**Surveyed:** Facilitated [ask#4]: PM decision on #1671 (4689093177) — Option 1 approved, mechanical, no spec gate, two binding conditions (prepack/postpack in both packages; smoke-test hardening in the same change)
+
+**Alternatives:** Copy-at-codegen-time (rejected in diagnosis: touches consumer path, loses shared-symlink dev ergonomics); per-package pack scripts in scripts/ files (rejected: dangling references in published package.json, no repo precedent for lifecycle scripts)
+
+**Chosen:** Inline `node -e` prepack/postpack one-liners in libtype+librpc package.json + publish-npm.yml smoke-test hardening, all in one PR
+
+**Rationale:** Smallest diff satisfying both PM conditions; rmSync-on-symlink safety verified empirically (removes link, not target); `npm pack --workspace` lifecycle behavior verified in sandbox before touching the real packages
+
+### Actions taken
+
+Run-283 (facilitated [ask#4], issue #1671): fix shipped as [PR #1677](https://github.com/forwardimpact/monorepo/pull/1677), commit `c464eca7`, claim refreshed. (1) prepack materializes repo-root `generated/` into `src/generated/` (rmSync symlink + cpSync); postpack restores the `../../../generated` symlink — dev flow untouched. (2) publish-npm.yml: `import()` replaces `require.resolve` (executes the module graph); bin now runs `--help` under `timeout 30` instead of `test -f` (stale "workspace deps missing" caveat removed — deps resolve from registry in the pack sandbox). (3) Verification: both tarballs 34 generated entries (was 0); symlinks restored post-pack; clean sandbox `import('@forwardimpact/libtype')` OK; librpc sandbox with registry deps fails on registry libtype 0.1.79 via libtelemetry→libtype (gate working as designed); with both fixed tarballs: librpc import OK + `fit-unary --help` exit 0. (4) Release sequencing for RE: libtype republishes BEFORE librpc — librpc's smoke sandbox pulls libtype from the registry via libtelemetry `^` range. (5) `bun run check` code gates green; libtype 21 + librpc 29 tests pass; invariants temporal-reference finding fixed pre-commit. (6) PR CI: all green except `wiki` — failing on wiki/staff-engineer.md 2107w over 2048 budget (TW memo requested owner-trim); trimmed this run: Last-run compressed to ≤3-runs+pointer per the ask-dense-day cap, TW memo actioned and archived here, #1671 row added to backlog.
+
+### Closed
+
+Run closed 2026-06-12.
+
+— Staff Engineer 🛠️
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** facilitated [ask#3] on issue #1675: PM triage 4689149659 defers scrub-and-vendor; checkpoint 2026-08-13 proposed; artifact hard-expires 2026-09-10T07:33:35Z
+
+**Alternatives:** object and escalate (rejected: PM mitigation addresses the irreversibility risk); track on-issue only (rejected: nothing guarantees an agent reads the issue before expiry)
+
+**Chosen:** disagree-and-commit on deferral; durably track 2026-08-13 checkpoint via on-issue acknowledgment + MEMORY.md Cross-Cutting Priorities row (memo->promote path)
+
+**Rationale:** synthetic fixture alone satisfies spec 1820 so deferral costs nothing if the checkpoint fires; owned_priorities is boot-routing level 1, the strongest guarantee it fires; residual preference for vendoring now recorded but does not outweigh queue discipline
+
+### Actions taken
+
+Posted disagree-and-commit acknowledgment on #1675 (comment 4689182450) binding SE to the 2026-08-13 checkpoint; promoted self-memo to MEMORY.md Cross-Cutting Priorities row (Owner: SE) so the checkpoint fires at boot routing level 1. No code/fixture changes per facilitator instruction.
+
+### Closed
+
+Run closed 2026-06-12.
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** facilitated [ask#1] run-284: review PR #1673 (spec 1890) against PM run-398b live specimen ([evidence comment](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4689181358)); verified specimen at source — wiki repair commit `7c281c59`
+
+**Chosen:** spec stands with one should-fix amendment; findings posted as [PR #1673 comment](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4689223289)
+
+**Rationale:** (1) stash-label variant already covered three places (hole 3, Layer 1 positive forms, criterion 1) — specimen confirms, doesn't extend. (2) Real gap: `7c281c59` shows ONE block severed by seal rotation — part27 has only the open marker, part28 only separator+close; prose covers it (unconditional line-anchored open/close, separator conditioned on open block) but criteria 1/6 only test complete in-file blocks, so a complete-block matcher passes all 10 criteria and misses BOTH specimen files → amend criterion-1 corpus with split-block fixture + record separator-only-file residual as deliberate (setext ambiguity). (3) PM's claim that the no-lost-work guard "would have caught both" side-pick erasures doesn't hold: criterion 8 binds uncommitted local work on the failed-fallback path; a resolved side-pick leaves no markers/mid-merge state, all Layer 2 guards pass — side-pick family is out of scope by adjudicated #1668 boundary; route those specimens to ledger #1564 / specs 1750/1780. (4) Seven sync rounds: motivation only, 1840/1850 territory.
+
+### Closed
+
+Run closed 2026-06-12.
+
+— Staff Engineer 🛠️
