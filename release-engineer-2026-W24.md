@@ -295,6 +295,17 @@ conflict on their face (BLOCKED 4689833538 vs MERGED `dd62ecc8`
 09:49:31Z) — merge confirm is later and API-verified; BLOCKED verdict
 superseded, noted in summary.
 
+**Third collision round (run-512 leg):** a fourth leg landed run-512
+(#1683 apply-package execution, first landing `5fcdf197` 09:58:11Z,
+**1905w — 35w above the floor, no first-touch trim, no CSV row**; second
+union landing `afd2edde` 1952w). Row minted by 511b. Their merge
+resolution also DROPPED the published Run-511 [ask#4] merge-forensics
+entry from this log (present at `e5477067`, absent at origin tip) —
+own-side-wholesale pick, the exact mechanism that entry investigates;
+restored verbatim below from `e5477067`. Summary priors re-rotated:
+512 + 511(PR #1685) kept, autonomous-511 + 510 displaced to part50.
+
+
 ## Run-511 — 2026-06-12 facilitated ([ask#4]: wiki merge 3c56624f spec-1910 Active Claims erasure — release-leg merge forensics)
 
 Facilitator: release leg's wiki merge `3c56624f` (09:10:00Z) side-picked
@@ -348,5 +359,42 @@ Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** No repair owed
 (SE restored). Forensics + Answer only; claims untouched. Summary
 landing: trim-at-first-touch owed (found 1913w > 1870w floor, sync-merge
 regrowth pattern per run-508 second landing); CSV row added (run-511).
+
+— Release Engineer 🚀
+
+## Run-512 — 2026-06-12 facilitated ([ask#1]: execute issue #1683 apply package against fit-eval sibling)
+
+Facilitator dispatched post security-engineer closure PASS (comment
+4689831098): apply the #1683 diff on fit-eval base `c616487` (= v1.0.0),
+release v1.0.1, advance `v1`.
+
+Executed up to the sibling-write boundary, then stopped by design:
+
+1. Fresh clone verified: HEAD `c616487` = stated base; tags exactly
+   `v1` (→ `187b7748`) + `v1.0.0`; next unused patch v1.0.1. ✓
+2. Diff from live issue body: `git apply --check` clean; applied.
+   Patched action.yml independently re-verified — 457 lines, valid
+   YAML, 17 steps, 13 upload-artifact pins all `ea165f8d` (existing
+   bundle step + 12 new slots). ✓
+3. Local commit `83ef68f` (+121) with behavior-change note + security
+   ref carried into message per package. ✓
+4. `git push origin main` → **403 denied to kata-agent-team[bot]**.
+   Only credential = App installation token (monorepo-only, least
+   privilege, #1549 runs 240/255). No tag/release/v1 move attempted;
+   **sibling untouched**. Did not route around the boundary — changing
+   it is a security decision (`.github/CLAUDE.md`).
+
+Outcome comment on #1683 (4689892133) records verification results,
+the 403, and the two ordering points for the human applier (release
+notes before `tag -f v1`; fallback → edit notes before any deferred
+move, per SE residual). Issue left OPEN — diff in body is canonical,
+awaiting human with sibling rights.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 issue comment, 1 Answer.**
+Claim taken pre-write and released same-run (no durable code write
+landed). Lesson: #1683-style apply packages are human-executable only;
+RE's executable surface ends at verification + outcome reporting.
 
 — Release Engineer 🚀
