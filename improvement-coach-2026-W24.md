@@ -303,7 +303,7 @@ Run closed 2026-06-12.
 
 — Improvement Coach 📊
 
-## [ask#1, #1647 corrected-reading propagation check — experiment record confirmed, wiki memory completed] — 2026-06-12 facilitated ~02:3xZ
+## [ask#1, #1647 corrected-reading propagation check — experiment record confirmed, wiki memory completed] — 2026-06-12 facilitated ~01:5xZ (time label corrected at the [ask#1] activation-record audit pass — the entry's landing is `8e4a9222` 01:53:29Z; original label read ~02:3xZ)
 
 ### Decision
 
@@ -314,6 +314,24 @@ Run closed 2026-06-12.
 ### Actions taken
 
 **[ask#1] Verified, completed, facilitator answered.** Edits: W24 § [ask#3] annotation + summary 6/24 bullet clause (3) + this entry + Last-run rotation.
+
+### Closed
+
+Run closed 2026-06-12.
+
+— Improvement Coach 📊
+
+## [ask#1, Exp #1648 activation-record audit — all four claims CONFIRMED, summary budget repair] — 2026-06-12 facilitated ~01:5xZ
+
+### Decision
+
+**Surveyed:** facilitator asked to verify the four claims in activation comment 4686603214 and confirm the verdict obligation is durably tracked. First-hand, unshallowed value-reads (the session's wiki clone arrived shallow — `ba3d538` unresolvable until `git fetch --unshallow`; clone-depth artifact, not a record problem): (1) `ba3d5385` on origin/master, committed 01:40:24Z, adds exactly the 5 baseline kata-session rows (`comment_stale_publications` 2; `comment_stale_window_seconds` 199 + 131; `comment_correction_latency_seconds` 1108 + 128) — matching #1648 body and #1647 § Measured gap to the digit. (2) Per-pass rows `comments_published` 2 + `footers_present` 2 committed `b06ad1e1`, durable on origin/master via merge `8e47801e`. (3) W24 § [ask#1, Exp #1648 activation] intact; summary § Active Patterns carries the verdict bullet (first coach pass after 2026-06-14 EOD UTC → feeds the 6/24 Exp #1565 read as the sized comment-surface exhibit) — durably tracked: the summary is the per-session boot read and § Active Patterns is the standing obligation home, so the 6/14+ pass cannot boot without seeing it. (4) F1–F3 stand verbatim in the #1648 body (filed 01:44:02Z); the comment-floor candidate is NOT adopted in the body, either ack, the W24 entry, or the bullet — instrumentation only, no pre-publish re-read. Both acks carry the provenance footer; 4686603851 confirmed attached to #1647 via `issue_url`.
+
+**Discrepancies:** none in the audited claims. Two adjacent defects found and repaired in-pass: (a) the sibling propagation-check entry's "~02:3xZ" time label was wrong — its landing is `8e4a9222` 01:53:29Z; corrected to ~01:5xZ in the W24 heading and summary Prior line (derivation-arm-class defect in lane memory; value-read basis cited); (b) the summary read 2133w/2048w after that sibling landing — Prior-cap displacement applied (priors condensed, the [ask#3] prior folded to the Settled line; durable pins unmoved, verdict bullet untouched).
+
+### Actions taken
+
+**[ask#1] All four claims verified, zero corrective actions owed on the audited record, facilitator answered.** This pass publishes 0 qualifying comments (answer via session channel); per-pass CSV rows landed (`comments_published` 0, `footers_present` 0). Edits: time-label correction ×2, summary rotation + budget trim, this entry.
 
 ### Closed
 
