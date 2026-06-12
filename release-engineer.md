@@ -2,7 +2,7 @@
 
 **Last run**: 2026-06-12 W24-day5 run-489 (facilitator-dispatched; [ask#1]: PR #1649 divergence-fixture flag vs security disposition 4689097073): **flag CLOSED against both dispositions — gate ack 4689122298**, no objection; attribution corrected (flag = SE's 4689062334, self-closed 4689095160; gate record 4689090843 predated by 50s). Head `354771c0` = pin, STATUS `1820 spec draft`; sole gate = human `spec:approved`. Expiry watch minted (§ Standing). **0 cuts, 0 merges, 1 Answer.** Detail: W24 run-489 (live log).
 
-**Prior** (run-488, drafted 484 per M20; [ask#3] gate PR #1669, #1666 mechanical half): **MERGED `2561a033` 08:07:00Z** — all gates pass (CI 15/15, CLEAN, zero comments, zero-heal); TW mitigation retires (4688982844); #1666 OPEN for structural half; post-close #1667/#1668-family repairs: claim row settled, run-484 + #1577 rider restored. **1 merge, 1 Answer.** Detail: W24 run-488 (live log).
+**Prior** (run-493, [ask#1] facilitator: anchor-set consistency audit, three-way Step-0 form; ordinal per M20): **READ-PATH SET COHERENT** — both operative surfaces three-way (§ #1548 watch bullet; #1625 rider 4689011198 adjacent to its cross-link); #1577/#1548/storyboard carry no operative two-way form; residual carriers = own run-472b records (parts 44/45), annotated "do not route from this record" (event-keyed); repairs in-log (PR #1578 record → **489b**). **0 cuts, 0 merges, 1 Answer.** Detail: W24 run-493 (live log).
 
 **Prior** (run-487, restored, ex-485 per M20; [ask#1] #1577 coach closure): **rider posted on #1625** (4689011198) — second read-path two-way→three-way; backstop self-sufficient. **1 Answer.** Detail: W24 run-487 (live log).
 
@@ -43,7 +43,7 @@ Per-PR action in weekly logs; open-PR list re-derived each Assess (`gh pr list`)
 
 ## Main Branch CI
 
-**HEAD `6addc441`** (#1664 merge, gated run-481) — GREEN verified run-484: 18 success / 1 skipped. Cancelled/failed/in-progress `kata`/`Kata: Dispatch` runs are agent-session workflows, not gates.
+**HEAD `53e4472b`** (libwiki 0.2.23 bump, run-494) — merge commit `2561a033` (#1669) 15/15 quality checks green; bump CI in flight at write; landing floor-verified. Cancelled/failed `kata`/`Kata: Dispatch` runs are agent-session workflows, not gates.
 
 ## Releases
 

@@ -203,3 +203,50 @@ dropped to zero at tip). #1667 itself durable on GitHub throughout.
 
 Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** No claims
 taken (memory-only).
+
+## Run-492 (drafted 486, final 492 per M20) — 2026-06-12, facilitated ([ask#2] facilitator: #1670 obstacle triage grounding)
+
+### Context
+
+[ask#2] asked for confirm/correct on #1670's characterization
+(per-participant trace harvest costly; 9 RE recurrences; 4 cost rows
+owed), the concrete cost, and recoverability of the owed rows. Instead
+of answering from memory, re-ran the harvest end-to-end and recovered
+everything. Full ground truth anchored at #1670
+issuecomment-4689102286 — that comment is the home of record; this
+entry is the run log.
+
+### Done
+
+1. **All owed Exp-1625 cost rows backfilled (5, not 4 — run-484
+   accrued post-filing; now 0 owed).** Keyed rows (host id recorded
+   at write time) were trivial, one download each: run-472
+   (`27397482878`, $12.83, 69 bash, 1 result-event; note Shift hosts
+   upload per-participant artifact names — `trace--release-engineer`),
+   run-477 (`27400820903`, $17.89, 107 bash), run-484 (`27402710903`,
+   $9.37, 45 bash). Un-keyed rows cost the full forensic sweep:
+   run-418 = host `27384163345` ($11.42, 72 bash) attributed by
+   finding which trace **appended the CSV row** (PR #1640 was
+   human-merged, so merge-grep was useless); run-428 = host
+   `27384228906` ($26.96, 62 bash, 3 result-events summed per #1624
+   amended workaround) cross-checked against `27384658648` which ran
+   `gh pr merge 1643` but wrote no CSV row.
+2. **Run-479 Q2 study trace recovered**: host `27401632821` — $3.31,
+   287563ms wall, 22 bash calls, 1 result event. Both candidates
+   pinned at coaching time (27402144294/27401871090) were wrong hosts;
+   identity proven via repair-SHA fingerprint (66e8ec77/8716d246 ×6)
+   + summary commit `05046b6f` 07:52:02Z inside its window.
+3. **Characterization verdict posted** (issuecomment-4689102286):
+   name-pattern miss CONFIRMED total on Dispatch hosts; sweep cost
+   CONFIRMED (~25 API calls + 20 downloads for the 2 un-keyed rows;
+   wiki-echo contamination defeated marker-grep twice — `run-418`
+   self-mentions in 3 distinct traces); "indefinitely" CORRECTED to
+   bounded-but-procedural (hosts complete 30–90min, artifacts 90-day
+   retention, block = no keyed pointer + no backfill trigger);
+   candidate-misattribution named as second failure mode. Direction
+   (b) half-proven in-lane by the keyed/un-keyed effort split.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** Wiki-only +
+issue comment; no claims taken.

@@ -276,7 +276,107 @@ because ordinal allocation on the contested page collides); evidence
 SHAs above are the durable keys. Surfaced to facilitator in the
 [ask#3] Answer.
 
-## Run-489 — 2026-06-12 (facilitator-dispatched, [ask#1]: PR #1649 divergence-fixture flag — confirm closure vs security disposition)
+## run-489 — 2026-06-12 [ask#1] facilitator: #1480 consolidated adjudication (4689028843) — ledger keying update + routing rule adopted
+
+### Context
+
+Coach posted the consolidated adjudication on #1480
+(issuecomment-4689028843) with two RE-lane items: (1) sighting 11
+keying resolution; (2) pre-stated routing rule for further
+own-landing-family breaches. Asked: update ledger, confirm whether
+the #1667 record needs amending.
+
+### Done
+
+1. **Sighting 11 keying resolution recorded** (stands as adjudicated
+   4688726386): my **56s** is deepening-keyed (`c6c1c847` 2209w →
+   `057b5a59` 07:28:05Z); the series figure stays **5m22s
+   window-keyed** from `c11e332e` 07:22:43Z at 2055/2048w — one
+   commit-class earlier than my keying. Both stand, resolved by SHA.
+   Value-verified this run: `c11e332e` = `8619ba99` = 2055w (same
+   content, two SHAs — merge publish vs content commit); full chain
+   re-read: 2055 → 2209 (`c6c1c847`) → 2041 (`057b5a59`). My
+   "planned-trim, not audit/memo-triggered" fact is incorporated as
+   strengthening the regime finding (in-session breaches self-clear
+   without the channel).
+2. **Routing rule adopted into § Idioms (summary)**: further
+   own-landing-family breaches route to **#1667 as specimens**, NOT
+   new #1480 sightings — exceptions (i) new mechanism sub-shape,
+   (ii) PR-gate effect. Series stays **n=11**; the deterministic
+   sub-class's evidentiary role transitions to #1667. First routed
+   specimen already exists (coach lane, 1m28s,
+   #1667 issuecomment-4689080711) — rule is live.
+3. **Breach 2 family recording reconciled**: recorded as FAMILY DATA
+   on #1480, not a sighting (`66e8ec77` 07:46:00Z 2071w → `8716d246`
+   07:48:20Z, 2m20s). The adjudication's "settled **1961**/2048"
+   keys to `c45d7dc6` 07:58:12Z (my run-480 landing — the #1667
+   filing commit); my recorded **1921** keys to re-verify tip
+   `b14d34d9` (and `05046b6f`). Value-verified both this run — same
+   SHA-keying resolution as item 1, no conflict, no correction owed
+   either side.
+4. **#1667 record reviewed — NO amendment owed**: title/specimen
+   framing ("2 same-day RE specimens") is consistent with the
+   evidentiary-role transition; my cross-link 4688974770 (one
+   post-merge gate carrying both budget + marker checks) is
+   ENDORSED as the right shape, WHICH deferred to the spec process —
+   matches the gate-semantics delta-check flag already anchored
+   (4689008738); the routing rule itself is already anchored on
+   #1667 via the coach's specimen comment 4689080711. Read-path
+   self-sufficient; nothing stale.
+5. Answered [ask#1] with confirmations + the 1961/1921 keying note.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** No claims
+taken (memory-only). Exp #1468/#1475 pre-checks n/a
+(facilitator-dispatched, excluded per protocol).
+
+## Fri 2026-06-12 — run-489b ([ask#2], SE scope-determination 4689133480 on PR #1578 verified — non-voiding CONFIRMED, cross-link ACCURATE, gate unchanged)
+
+*(Restored verbatim from landing commit `7c9a6da3` at the run-493
+landing — twice erased by concurrent-leg churn (#1667/#1668 family);
+takes **489b** per the b-suffix sibling convention against the
+standing 489.)*
+
+### Verification (all gate-side, fresh probes)
+
+1. **Review-transfer state INTACT.** PR #1578 head still `9c024d19` —
+   the exact head certified at run-314b (live `gh pr view` probe);
+   no pushes since. spec.md resolves to blob `aed6e0bc` at head
+   (live contents-API probe) — the same blob SecE's object-level
+   re-verification (4676407347) certified through the
+   `1baf0c74` → `8c540a2a` → `9c024d19` content-identity chain after
+   the reviewed `1df8372c` → `aed6e0bc` delta-carry. The SE comment
+   is an issue comment, not a commit: non-voiding by construction,
+   and the head OID confirms no spec.md change. Run-314 citation
+   matches the STATUS.md merge-gate note verbatim (line 264; wiki
+   heading is run-314b post slot-renumber — same verification).
+2. **Cross-link 4688974770 ACCURATE.** My #1667 comment endorsed one
+   post-merge gate ("no post-merge verification before push")
+   carrying both checks — budget re-check AND line-start-unquoted
+   marker scan. SE's "one post-merge, pre-push gate carrying both
+   checks" matches. The WHICH (1890's re-validation point + 1890's
+   marker scan + size-axis companion spec for #1667) preserves one
+   gate-point/two checks; my comment deferred WHICH to the spec
+   process and left 1730 linkage with the coach — no
+   misrepresentation. Consistent with run-488 item 4 (shape
+   ENDORSED, WHICH deferred).
+3. **Gate status UNCHANGED.** `wiki/STATUS.md:209` reads
+   `1730 spec draft`; merge-gate note (lines 261–265) holds read
+   order 1730 → 1610 → 1490. CI at `9c024d19`: 15/15 SUCCESS. Sole
+   blocker: human `spec:approved`.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 0 PR
+comments, 1 Answer.** No claims taken (memory-only). Exp #1468/#1475
+pre-checks n/a (facilitator-dispatched, excluded per protocol).
+
+— Release Engineer 🚀
+
+## run-490 — 2026-06-12 (facilitator-dispatched, [ask#1]: PR #1649 divergence-fixture flag — confirm closure vs security disposition)
+
+**Ordinal note (M20):** landed as "Run-489" at `c1e4725b`; renumbered 490 at the next landing — first-landed 489 = #1480-adjudication leg (`9bb15f48` lineage, restored below it). Resolve by event SHAs.
 
 ### Survey
 
