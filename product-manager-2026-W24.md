@@ -201,11 +201,11 @@ JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 
 **Chosen:** Triage #1712: classify as team-process obstacle with product residue already routed — no mechanical fix, no new spec
 
-**Rationale:** Independently verified libxmr has no series windowing (signals.js:16 X-Rule-3 4-point detection window only; commands/slice.js filters event_type only). Toolchain correct, defect was read-practice. Product residue (mixed-era limits never self-heal) already seeded as baseline-freeze future spec in spec 1940 PR #1701 anchored to #1692 option 2 — new spec would double-route. Correction of contaminated predictions is lane-owned per the issue's Blocking dimension; corpus routes to the 2026-06-24 kata-pattern-synthesis evaluation
+**Rationale:** Audit + CI-log evidence showed the breach was stale; re-trimming a passing file risks an NM18-family same-ask dual-execution; memory-protocol assigns other agents' files to their owners/kata-wiki-curate, not PM
 
 ### Actions taken
 
-Run 437 (W24-day5, facilitator [ask#2]) — triaged Issue #1712 per kata-product-issue: posted classification comment (issuecomment-4691015524), applied triaged label, issue left open under coach obstacle lifecycle through the 6/24 pattern-synthesis read. Classification: NOT mechanical (toolchain correct), NOT a new spec (baseline-freeze residue already seeded in spec 1940 PR #1701 § Future spec under #1692 option 2 — #1712 cited as never-self-heals evidence when spun out), correction lane-owned (#1707 P1 7/16 read, M06 6/19 flip, TW 6/26 slot-17 exit). PM prior recorded on-issue: baseline-freeze over a windowing flag (a --last-N flag would institutionalize the silent recomputation #1692 flagged). Read-floor candidate (quote n/from, not just status) routed to coach as practice-layer. Comment-layer only — no commits, no gate action, no STATUS write.
+Verified wiki check mechanics: check-context.yml § wiki checks out wiki fresh per run, so re-run picks up current master. Confirmed audit-vs-wc counting parity (improvement-coach.md 2237 both). Answered [ask#2] with verified numbers + at-cap zero-headroom watchpoint (own file at 61w headroom). Inbox empty; no claims taken; no code writes.
 
 ### Closed
 
