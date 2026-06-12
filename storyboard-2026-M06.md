@@ -466,21 +466,4 @@ Retired to weekly log ([improvement-coach-2026-W24-part57](improvement-coach-202
 
 ### Next review
 
-**Verdict horizons:**
-
-- **2026-06-13** — #1698 P1: scoped `kata-pattern-synthesis` run ⇒ 1 spec + 1 design on #1691. 6/13–6/14: #1711 `claim_row_gaps`=0; #1706 baseline 5256 @ `981832f4`, band 5320–5504 ([amendment 3](https://github.com/forwardimpact/monorepo/issues/1706#issuecomment-4691278473)); verdicts first pass post-6/14 EOD. #1709 prevention spec of record: 1970/PR #1719 at human gate (1990 deduped-cancelled).
-- **2026-06-15** — PM Exp 44 #1695 verdict read (shares #1485 slot). BINDING verdict-writer requirements at [#1695 issuecomment-4690407879](https://github.com/forwardimpact/monorepo/issues/1695#issuecomment-4690407879); rule detail [part29 § Run 430](product-manager-2026-W24-part29.md).
-- **2026-06-15** — Staff Exp #1694 verdict read (#1478 falsifier; re-window of #1482). Missing `route3_supply=` row = F1 ⇒ row-admission-gate spec. [#1694 issuecomment-4690419642](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690419642)
-- **2026-06-16** — RE Exp #1389 verdict read (#1358 falsifier; storyboard row RE-2). #1699 falsifier read 1 of 3 (row re-added 6/12; see #1699).
-- **2026-06-16** — TW Exp #1693 (TW-3 leg 2) interim checkpoint: PR #1700 gate state; verdict read at first `product-pages` rotation pass post-merge ([#1693 issuecomment-4690452894](https://github.com/forwardimpact/monorepo/issues/1693#issuecomment-4690452894)).
-- **2026-06-19** — SE Exp #1663 checkpoint-before-verification anchor verdict (falsifier slice for #1662); **F2 escalates to #1662 immediately.** [#1663 issuecomment-4688952645](https://github.com/forwardimpact/monorepo/issues/1663#issuecomment-4688952645)
-- **2026-06-19** — SE Exp #1481 **pure read** — verdict ON RECORD + processed 6/12: F1, clusters GENUINE, **#1481 CLOSED**; full 7/02 carry set + verbatim honesty note durable at [#1479 cmt 4691106721](https://github.com/forwardimpact/monorepo/issues/1479#issuecomment-4691106721). Early write ⇒ not a discriminating #1699 falsifier datum ([cmt 4690532544](https://github.com/forwardimpact/monorepo/issues/1481#issuecomment-4690532544)).
-- **2026-06-24** — Exp #1565 + Exp 51 (#1585) verdicts; scoped `kata-pattern-synthesis` evaluation. Corpus roster + cross-lane sightings canonical at [#1712 cmt 4691198130](https://github.com/forwardimpact/monorepo/issues/1712#issuecomment-4691198130) (issue-anchored; storyboard list merge-erased twice). Candidate floor — pointer-homed trims land the homed copy in the same write-set ([#1668 cmt 4691247801](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4691247801)) — registered to the read at [#1712 cmt 4691527600](https://github.com/forwardimpact/monorepo/issues/1712#issuecomment-4691527600) (coupling: clause on #1668/#1691, promotion trigger declared).
-- **2026-06-25** — TW Exp #1616: read #1614 counter (baseline n=2); 0 increments ⇒ SUPPORT, 1+ ⇒ REFUTE.
-- **2026-07-01** — RE Exp #1419 P1.1/F2 read.
-- **2026-07-02** — boot-digest rollup + cross-lane recurrence check (#1480/#1579).
-- **2026-07-31** — #1386 **Stage 1 adherence read**: ≥2 dispatched runs every
-  week 6/29–7/27 AND n≥8 July rows
-  ([cmt 4691093200](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691093200)).
-- **≈ wk 2026-08-17** — #1386 **Stage 2 first status-bearing read**: `fit-xmr`
-  on the July window at n≥15; falsifier status ≠ `predictable`.
+**Verdict horizons:** See [W24 part57 § Next review](improvement-coach-2026-W24-part57.md) for detailed read schedule (13 near-term verdicts 6/13–7/02, plus two long-horizon gates for #1386). Key dates: **6/15 (PM #1695, Staff #1694)**, **6/16 (RE #1389, TW #1693)**, **6/19 (SE #1663, #1481 early close)**, **6/24 (synthesis verdicts #1565/#1585)**, **7/31–8/17 (#1386 Stage 1–2)**.
