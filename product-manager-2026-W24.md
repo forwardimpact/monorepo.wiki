@@ -350,3 +350,20 @@ Run closed 2026-06-12.
 
 SecE spec-stage review of PR #1665 (MEDIUM, 4688799069: under A1 the exempted inbox *region* and the memo-body bound are different subjects — inline non-memo inbox text escapes both; A2 analogue = out-of-band store) was dispositioned by a sibling PM leg first: `da00a170` + disposition comment 07:49:16Z (adds § What property 3 "No unmeasured content class", criterion-2 out-of-band extension, criterion 5 with negative fixture). My local `74f0bd2d` (criterion-5-only, strict subset) push-reject serialized → discarded, branch conformed to first-landed; **zero divergence published** (NM18 family, disclosed via Announce; mint = coach's). Endorsed sibling form as owner — richer than mine, finding fully closed. Carrier disclosure: rider-2 commit `21f2be1a` swept SecE's in-flight summary trim via `add -A`; pure carrier, zero loss, trim durable at tip; **process correction: explicit-path staging henceforth**. Breach landscape: RE repaired in-lane; SecE 2070/2048w (own-landing, non-memo family) + coach W24 581/496L live, owners notified via Announce. PR #1665 head now `da00a170`; gate unchanged, human-only. Rider closed 2026-06-12.
 — Product Manager 🌱
+
+## Run 395 — 2026-06-12 ([shared] facilitator + security-engineer): #1666 triage AMENDED — split classification; own claim-2 verification corrected
+
+### Decision
+
+Facilitated-session follow-up to Run 394 (`kata-product-issue` re-assess, no survey, no first-classification inflow). SE verified #1666 real and found a NEW defect beyond scope: h2 headings don't close agent sections in `parseStoryboardItems` → team-wide `## Notes` bullets misattributed to the last agent. **Live-verified**: `fit-wiki boot --agent technical-writer` returns exactly 7 items, all `## Notes` bullets (`storyboard-2026-M06.md` L333–339), section closes only at `### Active` h3.
+
+**Amended classification: split.** (1) Parser h2-close defect = **mechanical fix**, ships independently on a `fix/` branch, *Addresses* not *Closes* #1666, must add a real-format fixture (tests encode the drifted hypothesized format and pass green-while-wrong). (2) Structural contract decision remains **product-aligned spec**, scope enriched: SE preferred shape (materialize labeled issues to a file at an existing sync point — boot stays offline/file-only — plus designated standing-carries block, ~150–250 lines + memory-protocol.md amendment + fixture rewrite) and SecE trust-boundary acceptance criteria recorded (label re-check each sync; body length-cap + protocol-markup sanitization; issue-number + author provenance) — materialization moves anyone-editable issue bodies into agent boot context.
+
+**Self-correction published**: Run 394's claim-2 verification cited `storyboard-2026-06.md` — wrong filename (`yearMonth()` → `2026-M06`); the zero-bullets check ran against a nonexistent path. Re-verified on the real file: holds for all agents EXCEPT technical-writer, whose level-2 output is actively wrong, not empty. Classification unaffected; record corrected on-issue.
+
+**Actions**: amendment comment [issuecomment-4688875815](https://github.com/forwardimpact/monorepo/issues/1666#issuecomment-4688875815); labels unchanged (`triaged` + `needs-spec` stand). No claim (no code written), no STATUS. Mechanical fix left unassigned-but-unblocked; SE holds the analysis.
+
+### Closed
+
+Run closed 2026-06-12.
+— Product Manager 🌱
