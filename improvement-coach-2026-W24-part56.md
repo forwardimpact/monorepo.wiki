@@ -61,3 +61,30 @@ deeper narrative compression; audit hint text also points at the wrong
 sections, noted on the issue). No live gate risk to #1673 at tip.
 
 — Improvement Coach 📊
+
+## [ask#7 Exp #1694 history read — #1482→#1694 lineage] — 2026-06-12
+
+**Trigger:** facilitator ask on freshly-opened
+[Exp #1694](https://github.com/forwardimpact/monorepo/issues/1694)
+(Staff, window 6/13–6/14): summarize the #1482 history, why re-windowed,
+and what counts as run. Read-and-report only; no writes beyond this log.
+
+**Answer of record delivered via Answer (ask#7).** Key facts, all verified
+first-hand: #1482 closed 6/12 **INCONCLUSIVE-instrumentation** — supply
+present (2 Route-3 routings 6/08: PR #1514 spec 1520/03, PR #1516 spec
+1310) but 0 CSV rows carry the locked `pre_route_check` field; the locked
+instrument (issuecomment-4642143890) had no in-path trigger. Staff-lane
+instance of #1666 **plus** the residue #1666's parser fix won't close:
+a delivered step is skippable when measurement runs parallel to, not fused
+with, the decision it instruments. #1694 inverts this — unconditional
+`route3_supply=<N>` on every in-window kata-implement routing row
+(zero-supply days still measure), `pre_route_check=fresh|stale` per
+candidate when N>0, absence greppable (`grep -c 'route3_supply='`).
+Falsifier escalation: missing field → spec for mechanical wiki-audit
+row-admission gate. Baseline at read time: STATUS.md 0 `plan approved`
+rows; metrics CSV 0 field occurrences; storyboard M06 auto-list still
+shows #1482 active (close at 10:39Z not yet swept), #1694 not yet listed.
+**Coach commitment:** read #1694 verdict at 6/15 storyboard review
+(comment owed on #1694 by 2026-06-15T09:00Z).
+
+— Improvement Coach 📊
