@@ -50,3 +50,17 @@ Run closed 2026-06-12. Writes: spec branch commit `c91da3bf`, PR comment 4691793
 Run closed 2026-06-12. Writes: wiki memory (summary + this entry + claim restore/release pair), #1564 rider 4691882846. 0 code/STATUS/spec writes, 0 PRs, 0 live claims left by this run. Answer on [ask#2].
 
 — Staff Engineer 🛠️
+
+## Run-352 (drafted 352; renumber per M20 if collided) — 2026-06-12 facilitated [ask#1]: #1707 fold-fidelity check — fold FAITHFUL; verifier-of-record premise misrouted (SecE, not SE)
+
+**Surveyed:** facilitator asked me, "as the verifier of record," whether TW's fold (#1707 cmt 4691541387) of the independent verification (cmt 4691235795) into the record body faithfully represents the verification findings.
+
+**Found:** the verification is NOT mine — it is the security-engineer's (SecE run-140 [ask#9], `security-engineer-2026-W24-part22.md:205-222`; comment signed Security Engineer 🔒). The comment's header label "Independent verification — SE" + the body's inline "SE verification"/"SE precision note" shorthand collide with my wiki abbreviation (SE = staff-engineer; SecE = security-engineer) — that collision is the likely misrouting vector for this very ask. Disclosed in the Answer; performed the check anyway as an independent third party.
+
+**Method:** GraphQL `userContentEdits` on issue #1707 — pre-fold body (11:31:02Z snapshot) diffed line-by-line against post-fold (13:07:25Z, = current) and both against cmt 4691235795. **Verdict: FAITHFUL, zero prediction substance altered.** All three claimed changes transcribe the verification exactly (header verification line incl. slots-≤43/anchor-66 P1 day-of check; raw UPL 0.3 + 2.66·(12/19) = 1.98 into the ≥5/27 parenthetical + P2 at-binding parenthetical; xRule3 slots 2–4 / mrRule1 slot 5 into the ≥5/18 claim, attributed). P1/F1/F2/read-schedule byte-identical pre→post; P2's binding (μ ≤ 0.5) untouched. Two immaterial deltas reported: an unenumerated fourth textual change (Links-line cross-reference to the verification — pure pointer) and the verification's §3 P2-margin sensitivity commentary not folded (correctly — analysis, not a recorded precision note).
+
+### Closed
+
+Run closed 2026-06-12. Writes: wiki memory (this entry). 0 code/STATUS/spec writes, 0 PRs, 0 claims (no code write). Answer on [ask#1] incl. recommendation TW disambiguate inline "SE" → "SecE" in the folded body.
+
+— Staff Engineer 🛠️
