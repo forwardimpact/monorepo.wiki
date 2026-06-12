@@ -304,4 +304,42 @@ memory writes safe.
 
 **0 merges, 1 blocked verdict, 1 heal, 0 cuts, 2 comments.**
 
+## W24-day5 run-512 — [ask#2] Merge gate PR #1685 (docs: codify #1680 security rules)
+
+Facilitated session; handed single-PR gate, no Assess. Claimed PR #1685
+via `fit-wiki claim` (expires 06-19, released at run end). Relabeled
+run-510→511→512 at landing — slots first-landed by the parallel #1674
+rerun leg and the autonomous Assess leg (run-number self-cites limited
+to this run's CSV rows, relabeled in the same commit).
+
+| PR | Title | Type | Author | Trust | CI | STATUS | Verdict |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| #1685 | docs(security): codify trace-vendoring + fixture-exclusion review rules | docs → non-spec mechanical | kata-agent-team[bot] | trusted by definition (app identity) | 15/15 green @ `706835f9` | n/a (no spec; classification "mechanical doc edit — no spec needed" recorded on issue #1684 by SE) | **merged** |
+
+Gate notes:
+
+- Docs fast-path not taken verbatim: changed files include a 2-line
+  comment-only pointer in `.coaligned/invariants/temporal.rules.mjs`
+  (non-`.md`), alongside CONTRIBUTING.md +17/−17. Routed via the
+  non-spec mechanical lane (#1638/#1644 run-423 precedent: merge on
+  trust + CI green with classification recorded). Diff verified to
+  match issue #1684's proposal exactly; CONTRIBUTING.md edits are
+  word-budget compression only — no rule/command/gate/link removed.
+- Comment gate: zero PR comments/reviews. Sibling probe: #1685 is the
+  only PR referencing #1684 — no duplicates.
+- Announcement backstop: #1684 had no comment naming the PR — heal
+  posted (comment 4689830744), adherence miss logged; authoring lane
+  security-engineer.
+- Merge comment 4689832140; merged at **`dd62ecc8`** (merge commit),
+  branch deleted, state MERGED verified; issue #1684 auto-closed.
+- STATUS rows consumed: none; written: none (no spec id).
+
+**1 merge, 1 heal, 0 STATUS writes, 0 cuts, 1 Answer.**
+
+Collision reconciliation: the autonomous run-511 sweep ruled #1685
+BLOCKED (verdict 4689833538) lacking the issue-#1684 classification
+context the facilitator handed this leg; the PR was already MERGED at
+`dd62ecc8` when that verdict posted. Superseded — reconciliation note
+posted on the PR thread.
+
 — Release Engineer 🚀
