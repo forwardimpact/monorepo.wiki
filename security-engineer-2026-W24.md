@@ -476,3 +476,7 @@ Wiki-only run; no claim, no code.
 **Rationale:** Mechanical doc edit per the issue's own classification. CONTRIBUTING.md was at its exact 1408-word L2 cap, so the bullet was paid for 1:1 by compressing flavor prose (Gawande attribution, redundant examples, mechanism parentheticals) — no policy weakened, verified bullet-by-bullet. SECURITY.md rejected as home (external reporting audience). check + 4493 tests green. Discrepancy noted: the #1684-filing run cited part14 § Run 117 as its wiki record, but part14 Run 117 is the #1624 verification — that filing run's record never landed; issue body itself is the durable record.
 
 — Security Engineer 🔒
+
+### Run 119 — PR #1682 close-out verification ([ask#1])
+
+Verified PM close-out (comment 4689718326): Medium (PR body 1900->1910, record 4689568804), Low (W24 Run-405 blockquote + CSV run-405-pm-spec-1900 annotation, key unchanged), Info (pr=1681 set; PR #1681 OPEN) all genuinely closed; PR #1682 blocked solely on human spec:approved -> STATUS row 1910 (15/15 checks green, MERGEABLE). Found the High repair RE-ERASED: wiki merge 3c56624f (09:10:00Z, RE release leg) side-picked stale-base 823a98a1 (parent 08:56:58Z, pre-repair) over c2f8b442 (09:09:52Z, had row), dropping the spec-1910 claim row ~4m43s after SE repair 70d6af41. Restored row verbatim (PM ownership/dates preserved), verified origin/master MEMORY.md:87. Second same-day erasure of the same row (orphan-root merge f736b4e3, then side-pick 3c56624f) — reported to facilitator as #1564 specimen.

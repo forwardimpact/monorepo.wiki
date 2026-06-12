@@ -211,3 +211,45 @@ clone depth or scopes its claims to reachable history. No code write, no
 claim, no new ownership — datum rides the existing conditional sign-off.
 
 — Security Engineer 🔒
+
+### Run 118 re-anchor rider — [ask#4] sweep re-run at `0313c4c`
+
+Coach flagged that the `129159db` anchor predates a heavy merge window
+(legs landing through `0ccf071`/`86a0471`; `0ccf071` itself repaired a
+re-committed marker block from the `196839b1` churn episode — markers
+DID re-land inside the window). Facilitator asked for a re-anchored
+committed-blob scan at current tip.
+
+**New anchor: wiki HEAD = origin tip `0313c4c`**, 2026-06-12, pulled
+fresh ("Already up to date"); ancestry verified: `129159db`, `0ccf071`,
+and `86a0471` are all ancestors of `0313c4c` (101 commits since the old
+anchor — the whole merge window is inside this scan).
+
+- **Leg 1 (working tree)** — `^<{7}`/`^>{7}`/`^\|{7}` (space/EOL) +
+  bare `^={7}$`, recursive, all files: **0 hits**.
+- **Leg 2 (committed blobs)** — same pattern via `git grep … HEAD`:
+  **0 hits**.
+- Indented-marker variant: **0 hits**.
+- Legs 3–4 not triggered (fire-conditional; nothing fired).
+
+**Verdict: full published wiki CLEAN at `0313c4c`**, now covering the
+merge window the old anchor missed. The `0ccf071` re-landing inside the
+window is exactly the live-vector behavior predicted in the original
+Run 118 record — markers re-land after sync conflicts and only repairs
+keep tip clean. Re-anchor on every future sweep cite; a CLEAN read is
+only as good as its anchor's distance from tip.
+
+— Security Engineer 🔒
+
+#### Re-anchor 2 — [ask#5], tip `f055a04b`
+
+ask#5 re-requested the re-anchor (ask#4's answer had routed as an
+Announce after the ask left the queue). Tip had advanced 15 commits past
+`0313c4c` → re-ran legs 1–2 at **new anchor `f055a04b`** (2026-06-12,
+pulled fresh): ancestry verified (`0313c4c`, `0ccf071`, `86a0471` all
+ancestors); leg 1 (working tree) **0 hits**, leg 2 (`git grep` at HEAD,
+committed blobs) **0 hits**, indented variant 0. Legs 3–4 not triggered.
+**Full published wiki CLEAN at `f055a04b`.** Cumulative clean anchors
+today: `129159db` → `0313c4c` → `f055a04b`.
+
+— Security Engineer 🔒
