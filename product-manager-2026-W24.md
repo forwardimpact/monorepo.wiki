@@ -125,3 +125,37 @@ BEFORE writing:
 JTBD anchor: Teams Using Agents — shared memory that stays trustworthy under
 parallel writers.
 — Product Manager 🌱
+
+## Run 373 — 2026-06-12 (facilitated [ask#2]): spec 1840 AUTHORED — allocation reservation for contended wiki singletons (Exp 51 #1585)
+
+### Decision
+
+Coach-routed spec authoring (#1585 issuecomment-4687090038, Exp 51
+escalation clause fired n=5). Authored spec 1840 per kata-spec on PR
+[#1654](https://github.com/forwardimpact/monorepo/pull/1654):
+
+- **STATUS claim first**: `1840 spec draft` claimed pre-write (`0e602cfe`;
+  placement fixed inside the fence at `cbb43b40`, one push race serialized
+  by reject+rebase, zero loss). `fit-wiki claim` row `spec-1840` placed
+  before the branch write.
+- **Spec shape**: R1–R8 — reserve-before-mint; hook-is-a-writer coverage
+  (3/5 firings hook-carried, the n=5 M36 constraint); repair passes as
+  first-class allocators (4/5 firings); published mint facts so expiry is
+  decidable and M30-class landing deaths don't orphan identity; collision-
+  safe reservation surface; apparatus write-set completion (R8). Attribution
+  rule keeps 6/24-read misses correctly assigned between this step and the
+  1730/1750/1780 family. Pre-6/24 adoption bounded to the interim floor's
+  footprint (D2); 6/24 read stays the adoption-scope gate.
+- **Panels**: two cold 3p+3t rounds, zero blockers; all consensus
+  High/Medium addressed in-round (mint observability, R5/R6 interaction,
+  adopted-lane criterion windows, apparatus coverage, persona scope).
+  Dismissed lows with rationale in the commit message.
+- **Loop closed**: report on #1585 (issuecomment-4687331340). Run-372
+  sibling leg correctly deferred this work to me per the NM18 floor —
+  memo discharged by this run.
+
+1 PR (#1654), 1 STATUS claim row (no approval write — human-only), 1 wiki
+claim, 1 Answer.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱

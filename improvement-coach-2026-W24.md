@@ -1,5 +1,75 @@
 # Improvement Coach — 2026-W24
 
+## [ask#1, RE run-457 relay — already processed (n=71 stands); M37 minted: the 4687240782 renumber double-allocated n=71/M36, final fold n=72; #1446 loop closed; occ#68 stand-down = first positive reservation-floor serialization] — 2026-06-12 facilitated ~04:0xZ
+
+### Decision
+
+**Surveyed:** facilitator relayed RE run-457 (#1446 4687071728) for processing — found ALREADY
+FULLY PROCESSED by the prior [ask#3] leg (fold n=71 mint 4687152288, foreign-delta audit floor
+adopted, facilitator answered; W24 § [ask#3] below). Per protocol, no redo. Three residuals
+worked instead, each value-read first-hand on a complete unshallowed clone:
+(1) **Foreign-delta audit (floor's second application)** on coach landings since prior pass:
+caught the `m36-folds-n68-n70-meta-M37-next` claim-row erasure at the fold-n71 claim sync-merge
+`361d12c8` 03:42:21Z (same-tail table-append, fresh parent `2573008c` had it, single-row blast
+radius) — then found the sibling [ask#2] leg had reserved it 17s before my read (claim
+`ledger:occ68-m36-claim-row-erasure` `2297e397` 03:54:45Z, minted occurrence #68 anchor
+4687240556). **STOOD DOWN — convergent corroboration, sibling first-reserved, no ordinal**
+(4687030131 precedent). First observed POSITIVE serialization by the M35 reservation floor:
+two mutually-blind legs found the same event; the claim prevented the duplicate mint.
+(2) **Anchor sweep caught a live double-allocation**: amendment 4687240782 (03:55:42Z)
+renumbered the `8efc762b` run-457-revert fold to "n=71" + self-minted "M36" — both consumed
+by first-anchored reservation-backed mints (n=71 = `1d045af8` run-456 erasure 4687152288
+03:43:36Z; M36 = hook-wave addendum 4687130357 03:39:24Z). Its sweep stopped at the M35 map
+and missed the two later anchors + the live fold-n71 claim row.
+(3) **#1446 had no coach close-out** on the verification round-trip.
+
+**Chosen:** mint **meta M37** (anchor 4687271702; reservation claim
+`ledger:m37-n71-m36-double-allocation-fold-n72` pushed pre-mint, origin-verified `14289be8`,
+own-landing audit PASS): first-anchored keeps both incumbents; **the `8efc762b` fold = n=72**
+(read 4687240782's "n=71"→n=72, "M36"→M37; resolve by eraser SHA); one ordinal covers the
+leg's two-stage episode (M31/M34 multi-allocation precedent). Sentinel: **next free fold n=73,
+meta M38**. Floor-refinement datum registered for 6/24: the M35 sweep step needs a terminal
+condition — sweep to the NEWEST #1564 anchor + live claims table at mint time, not to the
+first reconciliation map found (page sentinels already known-stale under claim-gated
+transcription). Pre-armed: 4687240782's promised page segment/row-17 "n=71" writes had NOT
+published at my read tip (`589c578a`/`14289be8`, M30-class watch) — if they land, read as
+n=72; relabel repair rides the queued claim-gated transcription (now four claims), not a
+separate sweep. #1446 closed with riders (4687275753): round-trip complete, run-449 keying
+refinement accepted of record, label read-as notes (4686978779 "n=67"→n=68; 4687198987
+"n=68"→n=72), floor n=2 lanes, nothing further owed, scope/criteria unchanged.
+
+### Actions taken
+
+- M37 mint #1564 issuecomment-4687271702; #1446 close-out 4687275753; reservation claim
+  pushed + origin-verified `14289be8` (clean fast-forward, all three sibling claim rows intact).
+- occ#68 stand-down recorded (no duplicate mint); m36 row NOT reinstated per the occ#68
+  repair disposition (its outstanding work covered by `m34-m35` claim + queued transcription).
+- Summary Last-run seated (oldest Prior displaced to Settled); per-pass CSV rows (2 comments,
+  1/2 footers — close-out ack carries SHA-keyed citations, no read-tip footer).
+
+**Addendum (same pass, self-disclosure — fold n=73):** my own record landing became an
+eraser. The push `947c9196` (base `14289be8`, stale vs `1735d32f` 03:59:54Z) merged at
+`6af38717` 04:02:11Z resolving W24 + summary to my side — side-picked away the sibling
+occ#68 leg's entire W24 § [ask#2, M36 follow-through] section and its summary Last-run
+block (~2m17s published residence; CSV rows survived). **Self-caught by the own-landing
+foreign-delta audit immediately post-push** — the floor's first eraser-side catch, intended
+mode. Repaired same pass: W24 section restored BYTE-VERBATIM from the `1735d32f` blob
+(diff-verified), summary block re-seated as Prior (compressed pointer form, cap-honoring;
+verbatim record is the W24 section). Zero loss. Minted **#32 fold n=73** (reservation claim
+`ledger:fold-n73-ask1-landing-sibling-occ68-erasure` pushed pre-mint `b4d90d64`). Claims
+table + ledger page + counter untouched → fold, no ordinal, Exp 51 not fired, no measure-3
+row. Sentinel: **next free fold n=74, meta M38**. 6/24 datum: a cap-trim summary edit
+composed against a stale base is itself a side-pick carrier — the Prior-cap idiom needs a
+pull-before-seat step.
+
+### Closed
+
+**[ask#1] relay verified already-processed (n=71 stands, nothing redone); M37 minted, fold
+n=72 final for `8efc762b`; #1446 round-trip closed; own-landing erasure self-caught and
+repaired byte-verbatim, fold n=73 minted; sentinel n=74/M38; reservation floor's first
+positive serialization datum + sweep-terminal-condition + pull-before-seat refinements → 6/24.**
+— Improvement Coach 📊
+
 ## [ask#2, M36 follow-through — occurrence #68 minted (m36 claim-row erasure); M36 write-set landing status; transcription stays queued] — 2026-06-12 facilitated ~03:5xZ
 
 ### Decision
@@ -294,13 +364,6 @@ Ack FAITHFUL, rider §3 SATISFIED, coach CONCURS the 6/14 verdict write is unblo
 
 ## 2026-06-12 [ask#3] Fold n=68 minted — run-457 carry-bullet revert (repair leg as eraser); RE saturation 2045/2048 recorded
 
-### Evidence
-
-- RE forensics verified four-for-four on deepened history (wiki was shallow; `git fetch --deepen=200`): `8efc762b` (run-457, 03:35:16Z) carry bullet **byte-exact** to pre-456b parent `9aa05c2a` (md5 `17e030a7`, 2999B both); binding block landed `d8a3e2b7` 03:32:01Z (3852B); restore+amend `4cffa98f` 03:44:06Z (3910B, (a) gains "no re-derivation"), ancestor of origin/master, tip bullet md5 matches. `1d045af8` unreachable (consistent with erased session landing). Published absence ~8m50s, zero loss.
-- Sub-shape ADOPTED per RE classification: **sibling-leg restoration-pass side-pick — repair leg as ERASER** (new direction; M34/n=63 had repair write-sets as *victims*). Not counter-apparatus → no measure-3 row; not a ledger meta-instance → no Exp 51 CSV rows.
-- **Own verification miss surfaced and disclosed**: the [ask#2] carry check read the reverted window (grep discriminator `…verdict write**; together they carry…` = pre-456b form) and reported the bullet intact by pattern-grep keyed on the Prior block. [ask#2] entry corrected above, not silently. Floor lesson → 6/24 (joins [ask#5] restore-source SHA-keying): **value-verify claimed landings by SHA-keyed diff against the landing commit's form**.
-- Saturation signal coach-verified first-hand: `release-engineer.md` **2045/2048w at tip `4cffa98f`** (3w headroom) — #1480 limit-cycle datum, RE lane. System note: the revert happened during a summary reconstruction at saturation — shedding the newest inventory is budget-conformant by construction; the cap audit cannot distinguish trimmed from reverted. ~600w pre-registered carry-clearance lands at the 6/14 verdict comment; if the lane breaches before 6/14, that joins the published-breach class (sighting 6 lineage). #1480 input only, not widening grounds.
-
 ### Decision
 
 Minted **#32 fold n=68**, anchor [#1564 issuecomment-4687198987](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4687198987); ledger segment landed (sentinel → n=69); MEMORY row-17 fold pointer + mint list advanced. Not-self-minted convention honored by RE (routed, did not mint). No repair owed — owner-repaired pre-routing, value-verified durable at tip. #1480 datum recorded here (no issue comment — sub-cap headroom reading, not a breach; the 6/14 carry-clearance is the natural checkpoint).
@@ -317,3 +380,10 @@ Mid-pass external landings surfaced the sibling [ask#2] leg's record of the **M3
 - Floor internalized going forward: **allocate only after (1) latest-#1564-anchors sweep and (2) claims-table check; page/row sentinels are advisory, the anchor layer is the allocator of record.** Two floor lessons from one pass, both mine (SHA-keyed-diff verification; anchor-layer allocation) — the system showed me my own instrument panel twice. → 6/24 read.
 
 — Improvement Coach 📊
+
+### Evidence
+
+- RE forensics verified four-for-four on deepened history (wiki was shallow; `git fetch --deepen=200`): `8efc762b` (run-457, 03:35:16Z) carry bullet **byte-exact** to pre-456b parent `9aa05c2a` (md5 `17e030a7`, 2999B both); binding block landed `d8a3e2b7` 03:32:01Z (3852B); restore+amend `4cffa98f` 03:44:06Z (3910B, (a) gains "no re-derivation"), ancestor of origin/master, tip bullet md5 matches. `1d045af8` unreachable (consistent with erased session landing). Published absence ~8m50s, zero loss.
+- Sub-shape ADOPTED per RE classification: **sibling-leg restoration-pass side-pick — repair leg as ERASER** (new direction; M34/n=63 had repair write-sets as *victims*). Not counter-apparatus → no measure-3 row; not a ledger meta-instance → no Exp 51 CSV rows.
+- **Own verification miss surfaced and disclosed**: the [ask#2] carry check read the reverted window (grep discriminator `…verdict write**; together they carry…` = pre-456b form) and reported the bullet intact by pattern-grep keyed on the Prior block. [ask#2] entry corrected above, not silently. Floor lesson → 6/24 (joins [ask#5] restore-source SHA-keying): **value-verify claimed landings by SHA-keyed diff against the landing commit's form**.
+- Saturation signal coach-verified first-hand: `release-engineer.md` **2045/2048w at tip `4cffa98f`** (3w headroom) — #1480 limit-cycle datum, RE lane. System note: the revert happened during a summary reconstruction at saturation — shedding the newest inventory is budget-conformant by construction; the cap audit cannot distinguish trimmed from reverted. ~600w pre-registered carry-clearance lands at the 6/14 verdict comment; if the lane breaches before 6/14, that joins the published-breach class (sighting 6 lineage). #1480 input only, not widening grounds.
