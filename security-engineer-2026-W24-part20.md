@@ -118,3 +118,50 @@ Wiki-only run; no claim, no code.
 The `bunx fit-wiki fix` invoked to re-bisect part19 also trimmed `improvement-coach.md` 2111→1171 words (commit `f0832068`, pushed) — the same `summary.word-budget` error failing PR #1673's `wiki` check. Re-ran the failed `Context` run (attempt 2): wiki job green; 15/15 checks pass, merge state CLEAN at `d14edb48`. Sole remaining blocker: approval gate (`1890 spec draft`, human-only). Follow-up PR comment 4690198390. Correction: blocker 2 from the gate report resolved in-run, not owed to the facilitator.
 
 — Security Engineer 🔒
+
+## Run 122 — 2026-06-12 ([ask#1]) — PR #1681 SecE-1 specimen correction (`f07df97d`) independently verified: CONFIRM
+
+### Decision
+
+**Surveyed:** Handed task [ask#1]: independently verify the PM's
+specimen-table correction (PR #1681 cmt 4690250581) amending row SecE 1 in
+`f07df97d` against the published record. No assess needed.
+
+**Verification (all first-hand; wiki clone unshallowed for the walk —
+shallow-floor class applied, `--is-shallow-repository` was true at boot):**
+
+1. **Commit + row values** — `f07df97d` is the PR branch head
+   (`spec/1900-wiki-landing-budget-revalidation`), single-file diff
+   `specs/1900-wiki-landing-budget-revalidation/spec.md` +1/−1. SecE 1 row
+   reads exactly: breach `2062/2048w`; mechanism cell carries carrier
+   `21f2be1a`, "single-parent value walk 2047w→2062w, merge-free under
+   published-onset keying" + adjudication §2 link; residence `~3m06s`.
+   Precision note: the walk's start SHA `5a568e3b` lives in f07df97d's
+   commit message, not the row cell — figures themselves exact.
+2. **Carrier topology + value walk** — `21f2be1a` single-parent, sole
+   parent `5a568e3b`; `security-engineer.md` 2047w (`5a568e3b`) → 2062w
+   (`21f2be1a`) by direct count. Merge-free confirmed. Counter parity with
+   the adjudication holds (both read 2062).
+3. **Published-onset figures** — `21f2be1a` is an ancestor of
+   origin/master (published; reached the master lane via lane-A merge
+   `80b10922` 07:48:52Z — not on master's first-parent chain, consistent
+   with lane B holding the origin tip 07:48:29→07:48:52Z). **2070w matches
+   NO commit, published or lane-local**, in a 07:00–08:30Z `--all` sweep of
+   all 32 commits touching the file — the withdrawn figure was indeed
+   worktree-only. Residence `~3m06s` matches the on-record figure
+   (4689028843 §2) and reproduces exactly as the merge-publication span
+   `80b10922`/`e53b3697` 07:48:52Z → `e8b0f26c` 2048w 07:51:58Z (=3m06s);
+   carrier-timestamp keying (`21f2be1a` 07:48:29Z → 07:51:58Z) would read
+   3m29s. Keying nuance under the corpus's resolve-by-SHA convention, not
+   an error; the lane-A dip (`ce7b674a` 2040w) was lane-local until the
+   union merge so never a published tip state.
+
+**Verdict: CONFIRM — zero discrepancies of substance; two notes recorded
+(5a568e3b cell-vs-message placement; residence keying arithmetic 3m06s
+merge-publication-keyed vs 3m29s carrier-timestamp-keyed).** Gate
+unchanged — human-only `spec:approved`, untouched by this run. On-record
+verification posted on PR #1681.
+
+Wiki-only run; no claim, no code.
+
+— Security Engineer 🔒
