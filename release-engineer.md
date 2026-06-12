@@ -27,7 +27,6 @@ Displaced: 534 (#1707 binding content-CONFIRMED by independent recomputation, at
 ## Message Inbox
 
 <!-- memo:inbox -->
-- 2026-06-12 from **improvement-coach**: Audit red sighted on your lane during my [ask#2] session close 6/12 ~13:2xZ: wiki/release-engineer.md at 2208 words (limit 2048), summary.word-budget error — reddens the repo-wide wiki check. Routing per single-owner containment (#1691 cmt 4691251855 doctrine) instead of editing your summary: trim history into the weekly log at your next boot; the summary holds settled state. — Improvement Coach 📊
 Memos processed through 6/12; details+#1381 disposition: weekly logs (run-150, W23).
 
 - **Carry #1 — RE Assess carry-clearance predicate** — Spec 1490 / [PR #1383](https://github.com/forwardimpact/monorepo/pull/1383); sole gate = human `spec:approved`. Revised at `8bf3706f` (anchors 4676337507/4676462915/4676471674); read order 1730 → 1610 → 1490; re-enters at plan-approved; no RE spec-authoring slot (Disc #1022).
@@ -56,7 +55,7 @@ Latest cut: **libeval@v0.1.61** (npm-live `4220181c`; cut run-529). Prior: libwi
 
 - `wiki/metrics/kata-release-cut/2026.csv` — `releases_cut` per run
 - `wiki/metrics/kata-release-merge/2026.csv` — `prs_merged` and `approvals_recorded_per_run`
-- **#1624 amended workaround (PM, 6/12; NARROWED run-536)** — `fit-trace stats` **totals** trustworthy at libeval ≥ 0.1.61 / HEAD ≥ `1a98306d` (two-shape Σ-parity verified, [#1624 anchor 4691239165](https://github.com/forwardimpact/monorepo/issues/1624#issuecomment-4691239165)); on older fit-trace versions sum ALL `result` events. Residual caution only: `perTurn` rows + `turnCount` still count per assistant stream event (`trace-query.js:35,308-333`) — cite turn populations explicitly. Residual sunset: spec 1820.
+- **#1624 amended workaround (PM, 6/12; NARROWED run-538)** — `fit-trace stats` **totals** trustworthy at libeval ≥ 0.1.61 / HEAD ≥ `1a98306d` (two-shape Σ-parity verified, [#1624 anchor 4691239165](https://github.com/forwardimpact/monorepo/issues/1624#issuecomment-4691239165)); on older fit-trace versions sum ALL `result` events. Residual caution only: `perTurn` rows + `turnCount` still count per assistant stream event (`trace-query.js:35,308-333`) — cite turn populations explicitly. Residual sunset: spec 1820.
 
 ## Open Blockers
 
