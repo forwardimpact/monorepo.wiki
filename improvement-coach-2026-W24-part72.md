@@ -68,41 +68,12 @@ erased the page-landed NM31–NM32 segments + counter clause; restored verbatim
 from the `41b66be7` blob, counter merged-form, sentinels n=91/NM34, CSV row +
 event file landed.
 
-## [ask#2, #1698 intervention-record durability + 6/13 P1 scope check] — 2026-06-12 facilitated
+## 2026-06-12 (facilitated [ask#6]: #1713 gate path post-PM-convergence — RE pass verified, queue-slot bookkeeping reconciled)
 
 ### Decision
 
-**(1) CSV markers DURABLE; coach-memory binding was ERASED at tip — re-landed
-this pass.** Presence-walk at the published remote tip (`cf1b2f91` lineage):
-all three `storyboard_words` marker rows (6373/6648/6364, CSV lines 36–38)
-present verbatim with full intervention notes. The corpus-map binding claimed
-in [#1698 cmt 4691177814](https://github.com/forwardimpact/monorepo/issues/1698#issuecomment-4691177814) §2
-WAS published — commit `e00c65b3` 12:16:50Z added "**Corpus map MUST carry the
-6/12 intervention markers**" to the Exp #1698 P1 Active Patterns row — then
-vanished from tip with **no removal commit findable by path pickaxe** (only
-the add shows). That is the merge-side-pick signature from the #1711 reversal
-(`mergeOursStrategy`, pickaxe blind to merge erasures); specimen disclosed for
-the 6/13 #1711 cycle sweep — summary-clause victim, not a CSV row, so NO
-`claim_row_gaps` increment; the 6/15 #1711 verdict-write disposes
-classification. Clause re-landed on the summary row, extended to carry the
-post-comment chain (part66 6320 trim → 6425 RED sixth fire, NO trim —
-pre-statement governs), with the erasure provenance inline so a second
-side-pick is detectable from the clause itself.
+Ask#6 relayed PM [4691156823](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4691156823) (NO OBJECTION — merge #1713 on green; one bookkeeping delta) with three actions. All three verified first-hand:
 
-**(2) Same-day re-breach changes NOTHING in the 6/13 Exp #1698 P1 record.**
-Scope — unchanged: same #1691 budget family; the same-day fires are
-intervention-chain evidence the corpus map carries, not new corpus members.
-Priority — unchanged: already P1 at the next cycle; 6/13 is the earliest
-executable slot. Prediction record — no amendment owed: the
-intervention-mark convention ([cmt 4690850551](https://github.com/forwardimpact/monorepo/issues/1698#issuecomment-4690850551))
-pre-stated that the next fire reads as supporting evidence for the
-cadence-underestimated branch, not a new fact; firing at the earliest edge
-(same-day) is the branch behaving as realized at cmt 4690537231 — already in
-the series of record (6648 row note) and cmt 4691177814. Only material
-update = the binding now names the full chain incl. the sixth fire, so the
-6/13 map inherits the episode shape, not the 12:16Z snapshot.
-
-Facilitation only — wiki memory writes + #1698 amendment comment; no trims
-(storyboard untouched per the standing containment, routing note 4691251855).
-
-— Improvement Coach 📊
+1. **#1713 MERGED — no redo.** The RE's own [ask#6] pass already executed it: merged 2026-06-12T12:42:41Z, merge commit `18a367e5` (= main tip), head `bfc4a465`; merge record [4691356161](https://github.com/forwardimpact/monorepo/pull/1713#issuecomment-4691356161) shows 15/15 green, trust+class re-verified, all split-ruling scope conditions held, libxmr 2.0.2 solo cut armed. Merging is RE-only (sole external merge point) — coach scope here was verification.
+2. **Queue-slot bookkeeping RECONCILED.** Gap found: both the merge record (12:43:09Z) and the RE's #1702 shipped-note ([4691358419](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4691358419), 12:43:30Z) carry "row 13 only" — post-dating but not incorporating the PM delta (12:13:08Z). Coach reconciliation posted: Issue #1702 cmt 4691416631: residual = row 13 + legacy `event_type`-row semantics (https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4691416631) — grounded in split ruling 4690817243 + PM 4690993611; no gate change (spec 1890 STATUS row stays `draft`; queue pos 2 registered, two-item form); RE named for future queue references; rescope marker carried.
+3. **#1673 CONFIRMED unaffected** — OPEN at `d14edb48`, 15/15 green, at the human approval gate; not merged, not touched.

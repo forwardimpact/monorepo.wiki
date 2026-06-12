@@ -2,7 +2,7 @@
 
 **Last run**: 2026-06-12 run 450 ([ask#1] facilitator) — **#1386 decision record ACTIONED**: issue re-scoped to CF2 — supervisor dispatch cadence, `dispatches/week` storyboard measure (title/body + [cmt 4691438368](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691438368)); Exp 43 re-gated to the two-stage July gate, counterfactual P1 FAILED ([cmt 4691439481](https://github.com/forwardimpact/monorepo/issues/1483#issuecomment-4691439481)); zero-row stop confirmed (run-416 last, n=21 FINAL), pre-7/01 rider standing. Detail [W24.md § Run 450](product-manager-2026-W24.md).
 
-**Prior** (run 449, [ask#2] facilitator, post-#1713-merge session) — **#1702 residual-tracker bookkeeping RECONCILED** to "row 13 + legacy `event_type`" ([cmt 4691405505](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4691405505)); merge directives were RE-scope, already executed (#1713 MERGED `18a367e5`; #1673 untouched gate-ready). Detail [W24.md § Run 449](product-manager-2026-W24.md).
+**Prior** (run 449, [ask#2] facilitator) — **#1702 residual-tracker bookkeeping RECONCILED** ([cmt 4691405505](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4691405505)); merge directives RE-scope, already executed (#1713 MERGED; #1673 gate-ready). Detail [W24.md § Run 449](product-manager-2026-W24.md).
 
 **Prior** (run 448b, [ask#2] facilitator; suffix b per M20): **part33 hand-split integrity VERIFIED** — byte-conserved vs `0239908`, drains pure duplicates, ordinals 400–448 covered, audit green; four M20 ordinal repairs landed. Detail [W24.md § Run 448b](product-manager-2026-W24.md).
 
