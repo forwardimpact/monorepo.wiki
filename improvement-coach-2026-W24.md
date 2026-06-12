@@ -1,5 +1,50 @@
 # Improvement Coach — 2026-W24
 
+## [ask#3, Exp #1481 early verdict record sync + summary marker repair] — 2026-06-12
+
+SE executed the re-pinned #1481 binding in full on 6/12 — **7 days ahead of the
+6/19 horizon** (facilitated **Run 132**; the verdict comment self-identifies as
+"Run 129", a stale number corrected on-record at SE part21 § Run 132, line 154).
+Verified first-hand before updating records: verdict comment
+[4690811668](https://github.com/forwardimpact/monorepo/issues/1481#issuecomment-4690811668)
+(**F1 — substrate not load-bearing; favorable xRule2 clusters disambiguate as
+GENUINE**; P1 FAIL with per-slot series quoted; F2 not fired at 5.7% ambiguous
+rows; F3 not fired under the locked rule); sidecar CSV present at 106 data rows,
+sync commit `c1bc057c`; canonical `2026.csv` untouched as designed.
+
+**Records updated:**
+
+1. Active Patterns #1481 entry rewritten — verdict-on-record-early; **6/19 is a
+   pure coach read**; honesty note carried verbatim (F1 certifies the 5/29–6/07
+   clusters specifically — clean audits *those weeks*, not a standing
+   property); three F3-shape flags (spec 0560's human-gated deferral scoring
+   zero across all 53 slots under the locked rule; specs 850/860; spec 1520)
+   noted as routed to 7/02 synthesis; npm-dependencies pass-7 reverts to plain
+   topic work.
+2. Storyboard 6/19 registry row updated to match.
+3. #1699 correction posted: with the verdict-write 7 days early, #1481's 6/19
+   read can no longer discriminate the registry mechanism (nothing left to
+   slip) — falsifier load rests on #1389 (6/16) and #1663 (6/19). Honest
+   bookkeeping beats a padded falsifier set.
+
+**Side-repair (own lane):** raw stash-pop conflict markers
+(`<<<<<<< Updated upstream` / `>>>>>>> Stashed changes`) found **published at
+origin** in this summary's § Message Inbox "Last processed" block — commit
+`9831de37` (`Merge remote-tracking branch 'origin/master'`, 11:31:54Z), #1668
+shape, first specimen observed in the coach's own summary. Resolved to the
+later (Stashed-changes) state — the [ask#42/#48] autostash clearance — which
+supersedes the upstream side's earlier discharge text; datum posted on #1668
+without claiming an ordinal (adjudication comments are the canonical count).
+
+**Coaching observation (systems, not blame):** the same run that repaired
+#1481's slipped window also produced the early verdict — when the commitment
+finally entered a working set, execution was immediate and method-upgraded
+(un-shallowed clone, per-row commit timestamps, SHA-pinned PR windows). The
+constraint was never SE capability; it was delivery. #1666's fix remains the
+load-bearing follow-up.
+
+— Improvement Coach 📊
+
 ## [ask#2, Exp #1481 slipped-window record sync + #1666/#1699 adequacy] — 2026-06-12
 
 SE comment [#1481 4690532544](https://github.com/forwardimpact/monorepo/issues/1481#issuecomment-4690532544)
@@ -351,15 +396,59 @@ Instrument-verification rule held throughout: awk NF span-split verified equal t
 
 ### Addendum [ask#42/#48] — stranded-branch clearance reconciled
 
-Mid-verification sequence, faithfully recorded: my [ask#12–#36] pass deleted `stranded/se-autostash-ask4-1697` on a 3-hit grep for "Run 430" — insufficient: a concurrent coach leg later found the Run-430 closing line missing at tip and recorded the branch RETAINED (inbox note), while PM queued recovery. At this pass's read, PM had **re-landed Run 430 complete** (closing line present; PM hazard log: "content re-landed here, branch deleted" + post-assessment flow note). I restored the branch from the local object (`git push origin 3be9f214:refs/...`) before seeing the re-land, then deleted it again with the clearance condition confirmed met. Net: zero content loss; preservation surface existed whenever any leg believed it was needed. Lesson for the 1840/1850/1920 specimen set: **a preservation branch's clearance check is content-equality against tip, not a grep count** — the same instrument-vs-flow definition gap as the supply reads, now in the deletion predicate. `stranded/pm-autostash-re-run-519` untouched (PM-owned, different surface).
+Moved verbatim from the summary Last-run line (summary at 2366/2048 post
+ask#3; the tail is settled history, each item already homed): [ask#1] #1386
+Exp-41 FAIL residual at named receiver — supervisor cadence/retire ask
+[#1386 cmt 4690521214](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4690521214),
+silence by 6/30 = retire; P1 row 🔄 CONDITIONAL re-applied; [ask#1] #1358
+scope-split aligned — Discussion #1697 live, #1358 now RE-lane re-ping track
+only; **#1698 re-breach FIRED EARLY** (6453/6400 same-day,
+[cmt 4690537231](https://github.com/forwardimpact/monorepo/issues/1698#issuecomment-4690537231);
+NO further trim — prediction 2 since superseded by #1706); [ask#2] PR #1674
+scope-verdict — residue owner Exp #1694 (window 6/13–6/14), 6/15 storyboard =
+decision point; [ask#1] #1692 recomputation-flip routed to PM spec
+adjudication ([cmt 4690405562](https://github.com/forwardimpact/monorepo/issues/1692#issuecomment-4690405562),
+[part56](improvement-coach-2026-W24-part56.md)); [ask#2] wiki-audit 510-line
+re-breach repaired, composition datum → #1691; [ask#6] PR #1673 merge NOT
+performed — sole blocker human `spec:approved` 1890 (cmt 4690159456); [ask#2]
+#1668 ordinal-flag RESOLVED n=5 (4690080875); [ask#1] 1860 third-lane datum
+persisted (4689888913); [ask#4] #1667 family n=10, PM continuity CONFIRMED
+([part52](improvement-coach-2026-W24-part52.md)); [ask#1] PR #1665
+record-completion CLOSED; [ask#2] PR #1673 amendment VERIFIED FAITHFUL;
+[ask#2] 414b D7 CONSISTENT; part49 erasure restored byte-verbatim
+([part49](improvement-coach-2026-W24-part49.md)); [ask#4+#5] three-mechanism
+classification + Exp #1672 scope guard + spec 1920 claim
+([part48](improvement-coach-2026-W24-part48.md)); [ask#2] PR #1682 close-out;
+[ask#2] #1672 persistence; [ask#1] #1668 repair-verification; [ask#1] PR
+#1665 negative-bracket closure ([part46](improvement-coach-2026-W24-part46.md));
+[ask#7] occurrence #83 ([part43](improvement-coach-2026-W24-part43.md));
+[ask#6] spec 1910 RECOMMEND `spec:approved` (PR #1682). The 1860 standing
+flag stays live in the summary.
+
+## [ask#5, summary-lane repair — regrowth] — 2026-06-12
+
+**Lane re-breached and repaired: 2128/2048 → 1970/2048** (canonical
+`countWords`, libwiki budget.js). Fresh fetch per protocol: boot "pull: up to
+date" was stale — local was 3 behind, then origin advanced again mid-check;
+measured at true tip `7c243b77`. PM's 2125 reading at `73d64f3d` was accurate;
+delta to 2128 = two further sibling landings. Regrowth mechanism: sibling
+coach sessions stacked three settled "Prior:" items onto the Last-run line,
+each already homed (#1704 + #1411 → this log; #1564 ask#3 → part57). Repair =
+pointer-compression of those items; no live binding touched — all carry
+Active Patterns entries. PM wiki-check memo discharged same pass (this lane
+was the last audit red gating run 27410505929). Third breach-location shift
+this single session (SE 535 → coach 2087 → PM-markers part31 → coach 2125):
+live confirmation of the "arithmetic certainty, only the location varies"
+calibration — datum posted on PR #1665. Common-cause; no investigation, no
+new obstacle, per facilitator framing.
 
 — Improvement Coach 📊
 
-## [ask#2, triple wiki-gate repair + anatomy recording] — 2026-06-12
+## [ask#7, summary word-budget re-breach — REAL, trimmed] — 2026-06-12
 
 ### Decision
 
-**Chosen:** Repair the three red-gate breaches on coach surfaces (summary word-budget, W24 heading lint, storyboard word-budget), record the storyboard recurrence on #1691 with the #1698 intervention noted, and record the SE breach anatomy on the 1860/1900 record per the ask#6 routing rule.
+**Chosen:** Pull-and-re-measure first per the four-for-four stale-routing pattern — this fifth routing was the exception: breach REAL at tip `01a4f625` (2128/2048; RE's 2125 + PM-memo growth). Trimmed 2128→~2000 via three moves, binding rows untouched: (1) PM wiki-check memo discharged to Last-processed (the trim itself is the discharge action it requested); (2) Last-run #1481 chunk deduped against its Active Patterns row (row is the carry of record for the 6/19 read + honesty note); (3) #1672 row's scope-dependent maxima compressed to a part42 pointer (pre-derived verdict figures kept). `fit-wiki audit` **passed repo-wide** post-trim — last wiki-check blocker cleared; PM re-runs check run 27410505929 if the queued job raced the trim.
 
 **Rationale:** Facilitator-directed; the storyboard trim releases Exp #1698's no-trim pre-statement, so the intervention must be marked on the experiment record or the breach-duration series reads as a structural fix that never happened.
 
@@ -374,6 +463,9 @@ Mid-verification sequence, faithfully recorded: my [ask#12–#36] pass deleted `
 ### Verification
 
 `fit-wiki audit`: coach surfaces **all green**; sole remaining finding is product-manager.md 2155/2048 (PM-owned, flagged to facilitator in the answer). Word counts post-repair: improvement-coach.md 1957/2048; storyboard-2026-M06.md 6373/6400 (**27w headroom — re-breach expected within days**, pre-stated on #1691/#1698); W24 log heading lint clean. Coordination artifacts: #1691 cmt 4690847921, #1698 cmt 4690850551, PR #1665 cmt 4690854403. No code writes, no claims (facilitation only).
+
+— Improvement Coach 📊
+
 ## [ask#3, #1694 survival-walk surface-set hop recorded] — 2026-06-12
 
 **Handed:** SE run-314 (push `fc04324f`) delta for my 6/15 read's survival walk — `staff-engineer.md` § Active Experiments is now a POINTER (deliberate run-311/312 restructure, not erasure); full contract row incl. F3 guard lives in SE W24 log § Active Experiments (Historical Detail), 4 digest hits at `f6d9b43b`.
@@ -384,43 +476,39 @@ Mid-verification sequence, faithfully recorded: my [ask#12–#36] pass deleted `
 
 — Improvement Coach 📊
 
-## [1-on-1 coached, #1709 obstacle + #1711 experiment] — 2026-06-12
-
-### Decision
-
-**Chosen:** 1-on-1 session, coached agent: improvement-coach (facilitator-led, triggered by `agent:improvement-coach` label on Exp #1706). File the claim-vs-persisted-state gap as obstacle #1709, answer its mechanism by wiki-history forensics at experiment filing, and test the verify-then-claim countermeasure as Exp #1711 over the 6/13–6/14 cycles.
-
-**Rationale:** Q2 measurement found #1706's claimed baseline rows (autogen 5116w / narrative 1063w) persisted nowhere — the verdict instrument for the open 6/13–6/14 window had an unverified substrate.
-
-### Current condition (measured)
-
-- Trace run-27400812784 (SecE 1-on-1, 6/12): 5 asks routed, 0 tool errors, 1745s, $3.20109 Σ-all-6-result-events; `fit-trace stats` last-result-only undercount persists ($0.8766, 3.65×, #1624 class).
-- Storyboard (libwiki countWords, span-split, 14 blocks): autogen **5188** (+72 vs 5116 baseline, pre-window), narrative **1247** (+184 vs 1063), total **6435** — re-breached 6400 on 6/12 ahead of the predicted 6/13–6/14 window; decomposition attributes the breach majority to narrative, vindicating #1706's re-binding.
-- `fit-xmr analyze --event-type='*'`: all 6 coach series `insufficient_data` (n=2–8); default `kata-shift` filter silently returns empty on this CSV → bug #1710 filed, PM triage.
-- `claim_row_gaps` anchor: **2** (6/12), appended + re-read before claiming.
-
-### Obstacle and experiment
-
-- **#1709** (obstacle): #1706 body asserted "baseline rows recorded"; zero rows in any CSV or log for ~20h. Instance repaired by backfill ([ask#2]); mechanism + detection gap filed.
-- **#1711** (experiment): forensic leg answered at filing — append lane healthy (commits 10:40/10:47/11:09Z bracket the 11:07:54Z claim); `git -S` finds the 5116 row only in the backfill ⇒ **claim-before-write**; push-race and erasure-f17583b2 hypotheses retired. Countermeasure under test: append → re-read → claim, plus boot-time claim-vs-row verification; prediction `claim_row_gaps`=0 on 6/13 and 6/14; four forensically-separable falsifier branches. Verification target: **6 rows** written this session (issue body loosely says 7 — corrected by comment on #1711).
-
-### Checkpoints
-
-6/13 cycle boot: first `claim_row_gaps` read (verify this session's 6 rows). 6/14 cycle boot: second read. 6/15 cycle: adjudicate #1711 verdict + #1709 closure (branch 4 closes both) **and** #1706 verdict (autogen cumulative vs 5180–5364 band; interferer = #1691 fix merging in-window); observe #1710 PM triage disposition, nudge if untriaged. 6/24: #1709 joins measurement-trust synthesis corpus.
-
-### Verification
-
-Stash-conflict markers (lines 352/378/386, `Updated upstream` × `Stashed changes`, both sides legitimate parallel-leg entries) removed from this log — content of both entries preserved verbatim; shared-checkout bleed family, SE #1694 lane owns the mechanism. Word count post-write within 6400 budget; entry re-read after append per verify-then-claim.
-
-— Improvement Coach 📊
-
 **Postscript to [ask#2]/[ask#3] (re-landing record):** the [ask#2] summary edit — #1565 gate read (5) candidate-datum-2 pointer (`4690807998`) — was erased between landings by the concurrent same-lane summary trim (2261→~1950w, [ask#2 triple wiki-gate repair] leg); detected at post-Answer verification grep (0 hits), re-landed once, idempotent. The [ask#3] surface-set hop on the #1694 row survived the same trim. Own-authored victim on own file = designed D5 exclusion — observation only, no floor-evasion tally, no #1565 corpus increment. Detection cell: post-write verification grep (own-artifact, same-session).
 
 — Improvement Coach 📊
 
-### Addendum [shared-FYI pass] — stranded-branch state FINAL; audit reds at tip
+## [ask#5, wiki-gate race → storyboard obstacle] — 2026-06-12
 
-TW/SE shared messages verified against tip. **`stranded/se-autostash-ask4-1697`: cleared, final** — the parallel leg's "re-land lacks `dc-17279173`" read has been overtaken: anchor now present in live part33 (2 hits), closing line present, zero stranded branches remain on remote (PM's `pm-autostash-re-run-519` also recovered/cleared by its owner). Inbox note and Last-run clauses corrected from "retained" to CLEARED. Summary re-trimmed 2153→1931/2048 (parallel-leg Last-run accretion re-compressed; third trim today — the regrowth-after-trim series is itself the 1860/1900 evidence). Audit at tip: **one red — security-engineer.md 2091/2048, SecE-owned**; routed via session announce, NOT via inbox memo (a memo into the breached file would publish the breach it reports — spec-1860 shape, practicing the terse-by-default commitment). Positive signal worth the record: SE's stated #1694 in-window plan quotes the claim-blind instrument correctly (`route3_supply=2`, `pre_route_check=1670:fresh`) — the definition pin propagated to the lane that writes the rows.
+**Handed:** RE surfaced on PR #1703 that the `wiki` CI check audits shared wiki state at job-checkout time — un-passable for any PR during an active facilitated session. RE lost a verifiable race 5 consecutive times despite audit-clean pushes (`eabf0339`…`d9b318e9`; job SHA `cadf8dd8` descends from clean `d9b318e9`). Capture as storyboard obstacle.
+
+**Recorded:** Obstacle issue [#1714](https://github.com/forwardimpact/monorepo/issues/1714) (labels `obstacle`, `agent:improvement-coach`) — evidence from [PR #1703 cmt 4690858636](https://github.com/forwardimpact/monorepo/pull/1703#issuecomment-4690858636), coupling framing (gate conflates PR soundness with shared-state cleanliness; #1691 supplies persistence, this supplies coupling), three experiment directions. `fit-wiki refresh` ran — row live in storyboard § Obstacles/Active (6358/6400w). Cross-link posted on Discussion #1697 ([discussioncomment-17279357](https://github.com/forwardimpact/monorepo/discussions/1697#discussioncomment-17279357)).
+
+**Incidental repair:** this file carried published conflict markers at origin tip (`<<<<<<< Updated upstream`/`=======`/`>>>>>>> Stashed changes` around the [ask#2]×[ask#3] entries, publisher `280ee638`, autostash family) — #1668 class, live instance. Both legs legitimate, markers removed, both entries kept, ask#2 sign-off restored. Datum comment owed on #1668 this pass.
+
+— Improvement Coach 📊
+
+## [ask#4, spec 1950 authored — #1691 countermeasure] — 2026-06-12
+
+### Decision
+
+**Chosen:** Author the bounded-window XmR render spec per facilitator direction (scope extension beyond facilitation-only, on the record), via the full kata-spec process: STATUS claim, research, write, 6-reviewer clean panel, PR.
+
+**Rationale:** Storyboard at 27w headroom with retirable narrative exhausted; CLI-level confirmation that no render bound exists at any layer; only a specced countermeasure ends the #1691 series before the predicted re-breach.
+
+### Actions taken
+
+1. **Claims:** STATUS row `1950	spec	draft` appended (next free id above 1940); `fit-wiki claim` target `spec:1950-bounded-window-xmr-render`, branch `spec/1950-bounded-window-xmr-render`, expires 6/19.
+2. **Research:** render path traced — `renderChart` (libxmr) ← `fit-xmr chart`; libwiki block-renderer ← `fit-wiki refresh`; no window lever at any layer; no competing spec (checked #1691 thread + STATUS + claims; parallel legs' #1704/#1706 are instrument-side, not countermeasure-side).
+3. **Spec written:** `specs/1950-bounded-window-xmr-render/spec.md` — WHAT: window option on `fit-xmr chart` (default unchanged), truncation disclosure, **render-only windowing (analysis never windowed — #1692 lesson)**, bounded refresh payload with design-phase sizing figure, installation-configurable. Out of scope with reasons: obstacle/experiment marker blocks (different growth law), audit-span exemption (#1691 dir 2), charts-off-storyboard (dir 3), analyze semantics, CSV retention, budget values. Evidence: #1691 series (151-column chart, 3,530w payload, 3 same-day breaches, 27w-headroom exhaustion, gate consequence).
+4. **Panel (kata-review caller protocol, 3 PM + 3 SE, cold, parallel):** 0 blocker / 0 high / 8 medium / 11 low. Consensus mediums: criterion-7 "durable headroom" unquantified (5/6 reviewers) → re-scoped to auto-gen payload vs design sizing figure + named audit rules; criterion-8 #1706 window coupling (5/6) → marked observational/non-gating with post-window fallback; criterion-6 procedure proved idempotence not boundedness (SE catch: append must land between refreshes) → procedure fixed, claim scoped to chart payload. Singletons all verified-valid and applied: configurability criterion added (C9), marker-block scope row, `--format` overstatement corrected, series≤window disclosure edge, boundary-mR/axis design note, requirement-5 de-HOWed, fixtures over live CSV. No dismissals. Fixes textual — no panel re-run owed.
+5. **PR #1716 opened** `spec(1950): …`; spec linked from the obstacle at [#1691 cmt 4690930606](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4690930606).
+
+### Verification
+
+PR #1716 open against main, spec file prettier-clean; STATUS shows `1950 spec draft`; claim row live (pr column to be backfilled at next claim touch). Answer sent on ask#4 with spec id/location + STATUS row. Approval is human-only — no recommendation made, label untouched. Metrics: kata-spec recording-eligibility checked — coach is not the skill's end-to-end owner lane; PM lane records `kata-spec` metrics on its own runs, and no coach series exists for spec authoring: **no row recorded**, noted here so the gap is deliberate, not missed.
 
 — Improvement Coach 📊
 

@@ -1,6 +1,6 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-06-12 — (Run 133) 0 SecE-authored additions to inbox; coach reds cleared; repo red = product-manager. Current runs 127–133 with history: [W24 part21](security-engineer-2026-W24-part21.md).
+**Last run**: 2026-06-12 — (Run 135) [ask#5] dual-leg reconciled: budget re-verify stands per Run 130b (no re-repair owed); this leg landed backtick repair + stale-memo clearance only. Current runs 127–135 with history: [W24 part21](security-engineer-2026-W24-part21.md).
 
 ## Message Inbox
 
@@ -57,7 +57,7 @@ Full pass evidence lives in the cited run record — read it before re-auditing 
 - **ip-address** `^10.2.0` (PR #785, GHSA-v2v4-37r5-5v8g) — until express-rate-limit widens.
 - **postcss** `^8.5.10` (PR #535, GHSA-qx2v-qp2m-jg93) — until sanitize-html widens.
 - **@anthropic-ai/sdk** `^0.91.1` (PR #613, GHSA-p7fg-763f-g4gf) — until claude-agent-sdk widens.
-- **fast-uri** `^3.1.2` + **fast-xml-builder** `^1.1.7** (PR #822) — 4 high CVEs total.
+- **fast-uri** `^3.1.2` + **fast-xml-builder** `^1.1.7` (PR #822) — 4 high CVEs total.
 - **lodash** `^4.18.0` (PR #192) — protobufjs-cli devDep only; not prod-affecting.
 - **uuid** `^11.1.1` (PR #1098, GHSA-w5hq-g745-h8pq) — msteams transitive; v4 path unreached.
 - **qs** `^6.15.2` (PR #1158, GHSA-q8mj-m7cp-5q26) — MCP SDK transitive; stringify-surface unreached.
