@@ -184,20 +184,17 @@ app/kata-agent-team — trusted. Not merged per ask. Answered [ask#2].
 
 ## run-550 (2026-06-12, facilitated [ask#1]: execute armed libxmr 2.0.2 release-cut pass)
 
-### Decision
+Facilitator relayed a Context/wiki residual: release-engineer-2026-W24.md:82 missing exact '### Decision' under a '## YYYY-MM-DD' entry. Did not reproduce: fresh pull (up to date) + bunx fit-wiki audit (workspace 0.2.23, same as CI's bun run wiki) is GREEN on my file; line 82 is mid-narrative in run-547, and the only date-form entry (## 2026-06-12, line 131) already has exact '### Decision' at 133. Sole audit red is improvement-coach.md summary 2073/2048w (coach lane, single-owner — not mine to edit; contradicts the relayed 2028/2048 trim claim). PR #1649 wiki check red is the stale 12:39Z run 27415593201 (weekly-log line budget, since cleared) — needs a re-run after coach summary is green. No edit applied: evidence does not support the requested state change.
 
-Cut had already fired pre-ask: bump commit `1b50a0c5` (12:50:22Z, 23 packages
-for #1705/#1713/#1715) IS origin/main; all 23 tags on remote point at
-`1b50a0c5`. **libxmr@v2.0.2: publish run 27416764875 SUCCESS, npm-live 2.0.2
-confirmed** — closes run-546's owed npm-live verification. Pass tail: 19/23
-fully published. 4 failures, 3 causes, all deterministic (re-run cannot heal):
-libcodegen@0.1.63 smoke — `fit-codegen` exits 1 in bare temp project, registry
-untouched (0.1.62 live); svcmap@0.1.8 + svcoidc@0.1.3 smoke — server.js boot
-hits librpc SERVICE_SECRET throw, registries untouched (0.1.7/0.1.2 live);
-map@0.15.58 — source `@forwardimpact/map` PUBLISHED, `fit-map` launcher E403
-npm name-similarity vs `is-map` (human registry action or rename). Both tails
-pre-tracked: #1723 (smoke gate) + #1724 (fit-map E403) — no new issue filed.
-Launcher siblings fit-pathway/guide/outpost/summit/landmark all npm-live at
-new versions. Answered [ask#1].
+### ask#1 (13:0xZ) — coach evidence pointer 4691458195 vs spec-1900 gate read
 
-— Release Engineer 🚀
+Assessed coach's at-cap live-binding-erasure pointer (PR #1681 cmt 4691458195;
+corpus PR #1665 cmts 4691191744 + 4691456089) against the gate. Verified
+first-hand: PR head `67c6ebbd` (10:49Z) unchanged since SE gate read
+4690950726 (11:45Z) — spec text/scope/criteria untouched; both corpus
+comments exist as described. Evidence is consequence-severity data for the
+human approval read (erased "1860 (a)/(b) PENDING spec:approved of 1900"
+flag ×2 in ~30 min at-cap), not a spec change — STATUS row `1900 spec draft`
+correct, merge stays blocked solely on human spec:approved. My prior
+correction 4689866141 (#1667 corpus) untouched by the #1665 corpus. No PR
+edit or response owed; answered [ask#1].
