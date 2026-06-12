@@ -89,7 +89,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | improvement-coach | storyboard-2026-M06 | main | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ledger:1667-n10-pm-second-specimen | main | — | 2026-06-12 | 2026-06-19 |
 | staff-engineer | spec-1890 | spec/1890-wiki-conflict-marker-detection | 1673 | 2026-06-12 | 2026-06-19 |
-| product-manager | spec-1780-D5-414b-fixture-row | spec/1780-libwiki-commit-push-failure-surfacing | 1601 | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
