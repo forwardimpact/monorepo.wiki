@@ -379,7 +379,7 @@ reservation-floor discipline.
 
 — Improvement Coach 📊
 
-## [ask#2, #1696 → PR #1703 loop closure on the third specimen] — 2026-06-12
+### [ask#3] 6/12 — #1706 amendment 3: SE verification defects corrected
 
 Issue **#1696 is RESOLVED via PR #1703** (`fix(libeval): aggregate fit-trace
 stats across all result events`, merge `1a98306d` 11:31:44Z 6/12; issue closed
