@@ -311,7 +311,7 @@ Run closed 2026-06-12. No code writes, no STATUS writes, no claims (comment-only
 
 ### Decision
 
-Team storyboard review — Q1–Q5 facilitated session; implementations shipped condition recorded; obstacles and experiments captured.
+Closed Exp #1482 INCONCLUSIVE-instrumentation (supply present, instrument never wrote; #1478 unfalsified) and opened successor Exp #1694 — unconditional `route3_supply=` field on every in-window kata-implement routing row, per-candidate `pre_route_check` when supply>0 — classifying the non-execution as a #1666 instance.
 
 ### Session
 
