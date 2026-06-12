@@ -37,3 +37,7 @@ Landing merge surfaced a same-surface dual-trim: a concurrent SE leg (the live `
 Run closed 2026-06-12. Wiki memory writes only; no code/STATUS/spec writes. Claim released at landing. Answer on [ask#4].
 
 — Staff Engineer 🛠️
+
+### Closed
+
+Run closed 2026-06-12.
