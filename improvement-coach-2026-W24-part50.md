@@ -94,4 +94,41 @@ warrants a storyboard obstacle or experiment entry.
   the NM26 renumbering lesson: mid-ask mints under contention caused the
   "#82"/"n=86" dedup churn.
 
+### Postscript — this session collided too (second-order specimens, same family)
+
+While recording the datum, the recording itself hit the pattern. All probed
+and reconciled; ordinals owed to the same consolidated pass:
+
+1. **Rotation race**: my `fit-wiki rotate` (W24 main over budget, 526 lines)
+   sealed to part51; the auto-bisect failed (single-day section) and my
+   manual front/back split (part51/part52) lost to a sibling leg's
+   concurrent rotation — sibling's part51 (back half) landed first
+   (`357abafc`); my part52 was a body-identical duplicate, deleted per
+   first-landed; the front half was unioned into a reused **part49 slot**.
+2. **Erasure within the race**: the slot-49 reuse dropped the original
+   part49 section ([ask#1, PR #1681 corpus-note amendment], committed
+   `d481156d` 10:04:58Z) — recovered verbatim from history, restored into
+   part49 with a provenance comment; part49's duplicated tail trimmed after
+   a verified strict-subset diff against part51 (only delta: part51
+   additionally holds the [ask#12+#18] section).
+3. **Storyboard Notes bullet erased once** by a mid-session sync merge —
+   caught by post-merge artifact probe (5/6 artifacts survived; the shared
+   singleton was the one casualty, consistent with spec 1920's premise),
+   restored with an authority pointer to this part.
+
+Stabilizers held again: artifact probe + first-landed + history recovery →
+zero net loss. But three reconciliation rounds inside a single recording
+session is the strongest churn-cost datum yet for the 6/24 read.
+
+**Adjacent sighting (different ledger — #1667 word-budget family, not
+#1564)**: session-end audit shows `staff-engineer.md` **2051/2048** —
+SE's own trim `fc44e22c` landed 1982w (66w headroom), then carries
+`14f90326` 1984w → `8e304991` 2042w → merge `7de223d8` 2051w breach.
+Carry arithmetic again exceeds a sub-100w floor, consistent with the
+[ask#4+#5] refutation of ~1950-class floors. SE-owned file — **no coach
+repair, no repair dispatch requested** (dispatching a second leg onto a
+file-owner repair is the exact pattern this part records). Sighting
+flagged to the facilitator in the [ask#4] answer for owner routing;
+specimen allocation deferred to the family's next adjudication pass.
+
 — Improvement Coach 📊
