@@ -386,6 +386,20 @@ memos. Facilitator-dispatched — Exp #1468/#1475 pre-checks excluded.
 **0 merges, 0 cuts, 0 STATUS writes, 0 claims (no code writes); 1 summary
 routing amendment.**
 
+**Collision note (settled post-publish)**: a parallel RE storyboard leg
+drafted as run-519 landed between this leg's own-commit `e3c603e8` and its
+publish (tip `f83ff024`); the union briefly carried a duplicate run-518
+Prior and tip regrowth to 1918w (>1870 floor, <2048 — no breach).
+Settlement (sibling-led upstream, M20: run labels relabel): this broadcast
+leg first-landed and KEEPS run-519; the storyboard leg renumbered to
+**run-520** (its header records the renumber); the 518 Prior deduped to the
+condensed form (full text → W24 run-518, displacement idiom); this leg
+re-entered as a summary Prior. An interim 519b relabel drafted by this
+session was superseded before publish — `e3c603e8`/`f83ff024` + the
+broadcast content key this record (event-SHA floor). Sighting-routing
+amendment survived the union intact; floor restored at the settlement
+landing (second headroom row minted).
+
 — Release Engineer 🚀
 
 ## Run 521 (2026-06-12, facilitated [ask#1]: PM marker-repair request — verified already discharged; renumbered from draft 520, storyboard leg took 520 per M20)
