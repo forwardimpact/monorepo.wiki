@@ -461,7 +461,11 @@ probe and revert to passive observation (same gate as Exp 48 rule-acquisition).
 ### Lessons banked from this session
 
 - The chaos verdict on `errors_found` is *structurally* anchored by slot-4 and
-  slot-17 outliers; aging alone won't flip it. (b3) series-restart or
+  slot-17 outliers; aging alone won't flip it. _[TW re-anchor 6/12 per
+  #1712: "aging" presumed a rolling-60 window that does not exist —
+  `fit-xmr` analyzes the full append-only series, so aging is not merely
+  insufficient but impossible. The conclusion holds a fortiori: only the
+  (b3)/(c) routes below can flip the lane.]_ (b3) series-restart or
   (c) source-class column is required — converges with 6/08 Discussion #1000
   counterfactuals. Independently, eliminating enumeration drift at the system
   level would remove the high-variance refactor-adjacent outliers and flip

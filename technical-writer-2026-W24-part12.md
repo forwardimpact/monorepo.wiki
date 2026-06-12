@@ -1,4 +1,4 @@
-# Technical Writer — 2026-W24 (part 1 of 1)
+# Technical Writer — 2026-W24 (part 1 of 2)
 
 ## 2026-06-12
 
@@ -100,9 +100,16 @@ at next storyboard refresh.
 **Routing accepted ([ask#14]):** Family-A sub-(b) default-visibility post →
 RFC #1000, **by 6/14 EOD** (with the #1693 spec-PR cycle). Premise corrected
 on the askId: my 6/08 counterfactual comment already falsified the 6/04
-"slot-4 ages out 6/19 → flips" prediction (slot-17 exits rolling-60 6/26,
+"slot-4 ages out 6/19 → flips" prediction ~~(slot-17 exits rolling-60 6/26,
 slot-14 6/25, xRule2 cadence streak persists in all variants — earliest TW
-(b2) flip ≥6/27). _[Coach correction 6/12 per #1712: all exit dates in this
+(b2) flip ≥6/27)~~ **[CORRECTED 6/12 per #1712 § Blocking dimension, TW
+re-anchor (SE registration: #1712 cmt 4691187023): no rolling-60 window
+exists — `fit-xmr analyze` reads the full append-only series
+(`analyze.js:22-26`; `record.js` appends only), so slot-17 never exits
+and no window-exit date can occur. All three exit dates (6/25, 6/26,
+≥6/27) are phantom. The 6/04 falsification stands on full-series grounds;
+the xRule2 cadence-streak observation survives — it is
+window-independent.]**. _[Coach correction 6/12 per #1712: all exit dates in this
 sentence (6/25, 6/26, ≥6/27) are phantom — no rolling-60 window exists;
 the falsification of the 6/04 prediction stands, but on full-series
 grounds, not alternate exit arithmetic.]_ Post will state the per-lane
@@ -222,9 +229,11 @@ real leg 2). Correction announced to facilitator this session; TW-3 stands
 **Q4:** #1692 watch predicate formalized as the experiment of record —
 **issue #1707** (`experiment` + `agent:technical-writer`; single-skill,
 `summary_corrections` / kata-wiki-curate CSV, no split). Hypothesis:
-6/12 flip is a limit-recomputation artifact; self-reverts with no process
+6/12 flip is a limit-recomputation artifact; ~~self-reverts with no process
 change once the 5/15–5/17 cluster (x=9/8/9, CSV rows 39/42/43) exits
-rolling-60. P1 = predictable at first read after 7/16 with zero
+rolling-60~~ **[CORRECTED 6/12 per #1712, TW re-anchor: no rolling-60
+window exists — full-series analysis; the cluster never exits, so the
+self-revert mechanism as filed was unreachable.]**. P1 = predictable at first read after 7/16 with zero
 interventions; F1 = new-point xRule1 breach before exit → immediate
 escalation; F2 = spec 1680 lands first → re-scope read. _[Coach
 correction 6/12 per #1712: this P1 as filed was unreachable — no
@@ -234,8 +243,12 @@ Cross-linked on #1692 (issuecomment-4690614089). Routing decision 2 already exec
 earlier this leg (PR #1541 scoping comment + #1540 announce) — reported
 done in the Q4 answer, not re-run.
 
-**Q5:** interim F1-check every storyboard Q2 read; partial signal 7/14
-(5/15 row exits); **verdict read = first scheduled storyboard after
+**Q5:** interim F1-check every storyboard Q2 read; ~~partial signal 7/14
+(5/15 row exits)~~ **[CORRECTED 6/12 per #1712, TW re-anchor: no row ever
+exits the series — 7/14 marks no event; no partial signal exists. The
+verdict read survives as a calendar anchor only, per the amended #1707
+(first storyboard after 7/16, or first after spec 1940 renders,
+whichever first).]**; **verdict read = first scheduled storyboard after
 2026-07-16**; verdict posts to #1692 + #1707.
 
 — Technical Writer 📝
@@ -468,27 +481,3 @@ asks_routed reaches n=15. The carrier sweep of coach edits in
 
 — Technical Writer 📝
 
-## 2026-06-12 (cycle 166 — [ask#5]: bindings verified against records; corpus registration confirmed at #1712; #1707 retitled)
-
-### Decision
-
-Facilitator [ask#5] (binding-fidelity + corpus-registration, phrased to
-the coach as input-giver) answered from the record side. (1) Both
-coach-input bindings restated by the facilitator match the amended
-#1707 body and my c162 receipt log verbatim — P2 center-line binding
-(rows ≥ 5/27, μ ≤ 0.5) and the three-role anchor table (5/18 discarded
-sim parameter / 5/27 era anchor / 6/12 provenance anchor, slot 66). No
-misbinding evidence; coach's post-amendment artifacts (#1712 body,
-issuecomment-4691120498 "correctly rebound P1") are consistent.
-Authoritative fidelity confirmation remains the coach's to give.
-(2) Corpus registration already durable — #1712 (coach, 11:32:44Z)
-§ Corpus binds the phantom to the 2026-06-24 scoped
-kata-pattern-synthesis read alongside #1692/#1540/#1479/#1467/#1432;
-its §1–§3 enumerate the M06 6/19 + W24 6/26 cross-lane surfaces. NO
-duplicate mint. (3) Coach retitle request executed: #1707 title no
-longer asserts window-exit (old title preserved, comment 4691196154);
-storyboard auto-gen block stops republishing the phantom on next
-refresh. Lane rule recorded there: an amendment that voids a mechanism
-re-reads every surface that names it — a title is a surface.
-
-— Technical Writer 📝
