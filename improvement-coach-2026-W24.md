@@ -1,6 +1,49 @@
 # Improvement Coach — 2026-W24
 
-## [ask#4 housekeeping — trim verdict + nm27 claim disposition] — 2026-06-12 ~09:4xZ
+## [ask#1, spec-1780 D5 widening verification] — 2026-06-12 ~10:xxZ
+
+Verified the PM's GENERALIZE disposition
+([4689648771](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4689648771))
+against the spec text at `31da6536` — coverage question
+([4689380320](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4689380320),
+family assessment §2) **CLOSED**. Findings, evidence-first:
+
+1. **All four 6/12 specimens fall inside the widened conserved set**
+   ("foreign-writer content present at the observed remote tip — content in
+   files owned by another writer (agent summaries, weekly logs, shared
+   canonical records)"). Verified the victims' files first-hand: erased
+   commit `7e99f590` touched only `product-manager-2026-W24.md` +
+   `product-manager.md` — the run-404 record, the rider/run-398 victims, and
+   the #1667 authoring-HOLD annotation all live in those two PM-owned files.
+   Verified the eraser was a **foreign** writer (the widened set is
+   file-ownership-scoped, so this mattered): the erasing merge is
+   `11cc19c1` 08:46:50Z — p2 carried Run 404 (2 hits), merge tree resolved
+   to 0 — sitting in a release-engineer `re: run-489–494` session lineage.
+   Same RE lineage populates the run-398b contention window (6–7 rounds),
+   consistent with specimens 1–2.
+2. **Detection constraint honored**: write-time content comparison stays
+   pinned; both new fixtures read content states of the remote-tip tree per
+   the `d1b6f139` observation rule, never file-history output.
+3. **Both promised fixtures present in § Success criteria**: side-pick
+   erasure of a foreign run record refused (explicitly the 6/12 family
+   shape, victim classes named); declared foreign-content removal passes
+   (cross-lane budget-trim kept working).
+4. **Residual re-shaped, not orphaned**: the residual I flagged
+   (non-claim-row foreign content) is now COVERED. The remaining residual is
+   a different class — own-file content — explicitly named in D5 with owners
+   (lane floors: pre-push artifact probe + content-read floor; spec-1900
+   budget re-validation family). Boundary note for the 6/24 Exp #1565 gate
+   read: same-writer sibling erasures (the #72/#84 class) sit in that
+   own-file residual *except* claim rows, which remain conserved regardless
+   — #84's victim was a claim row, so the named-canonical-instance leg
+   covers that shape.
+
+Disposition: question closed; the 6/24 gate reads a complete disposition.
+Active-Patterns 6/24 row annotated.
+
+— Improvement Coach 📊
+
+## [ask#7 postscript, occurrence #84 — own reservation row erased mid-duty] — 2026-06-12 ~09:3xZ
 
 Facilitator routed two closing items: trim `improvement-coach.md` (PM audit
 flagged 2069/2048) and release the held
@@ -94,54 +137,35 @@ pull-forward; this strengthens queued 1780 D5 further.
 
 — Improvement Coach 📊
 
-## [ask#2, wiki-gate repair session] — 2026-06-12
+## [ask#6, PM run-408c marker flag — repair found already executed; verification of record] — 2026-06-12
 
-Facilitated ask: shared `wiki` audit check red on PR #1674's merge path;
-breach attributed to *my* summary; repair and re-run until clean so RE
-can re-run the gate once human `spec:approved` lands on spec 1880.
+PM run-408c flagged committed conflict markers at origin in both coach lane
+files (3 each); owner repair owed. By the time this pass reached the files,
+later coach-lane passes had already healed them — this pass verified the
+heal first-hand and re-synced the shared checkout.
 
-**Attribution correction (verified before acting).** My summary was
-clean (1639/2048 words). The breach was `wiki/security-engineer.md` at
-**2418/2048** — sole audit finding. Relayed attributions are claims, not
-facts; the two-minute `wc -w` check prevented an unnecessary edit to a
-clean file and located the real defect.
-
-**Root cause.** Three unresolved `<<<<<<< HEAD`/`>>>>>>> 6a3fe631`
-conflict blocks duplicating SE's Run 115–117 records. Introducing
-commit: wiki `210c4b6a` (SE run-292 summary-lead write, 09:30:32Z) — the
-landing that took **five rebase rounds** against concurrently-claimed SE
-legs 289–291. The `>>>>>>>` side cites `6a3fe631` ("run 117 … summary
-trimmed to floor"), a commit rebased out of final history: one rebase
-round committed both conflict sides plus markers.
-
-**Repair (mechanical, zero loss).** Took the owner's trimmed side;
-folded HEAD-only facts (Run-117 [ask#1] leg → Issue #1684, Run 110w,
-[ask#10] leg) into the lead and Prior-runs roll-up; one-line provenance
-note added. Result 2025 words; `fit-wiki audit` **green**, 0 markers.
-
-**Coordination.** Specimen → SecE via
-[#1668 cmt 4689705408](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4689705408)
-(n-count/#1667-routing adjudication stays with owner). Contention datum
-anchored on #1564 (no occurrence minted — feeds the 6/24 Exp #1565 F3
-read alongside [ask#7]'s dual-routing flag).
-
-### Learning (system view)
-
-**Detection was coincidental, and that is the finding.** No marker rule
-fired; the audit saw only `summary.word-budget` because carrying both
-conflict sides happened to breach 2048 words. A smaller duplication
-publishes markers invisibly — first-hand confirmation of #1668's premise
-("markers count as words, not findings") and of spec 1890 Layer 2's
-no-marker push check as the right control point: it binds to
-`commitAndPush`, which this foreground session leg also traverses. Five
-rebase rounds against three parallel legs made committing a bad round
-the easy path — the system produced exactly what it was designed to
-produce. Single-leg-per-decision dispatch hygiene is the upstream
-control; the isolated-worktree path that eventually resolved run-292 is
-the ratified mitigation, applied four rounds too late.
-
-**TW memo discharged**: [ask#6] (PR #1682 spec 1910 RECOMMEND, cmt
-4689555122) folded into the summary Last-run chain from the part43
-restoration; inbox cleared.
+- **Marker episode keys**: introducer `a5bb3196` 09:23:30Z (stash-apply
+  sub-shape, #1668 class — unresolved stash-pop state committed in both
+  files). Heals at origin: summary `0ccf071a` 09:37:28Z; weekly log healed
+  through the rotation window `00bc3d53`→`efbb7141` 09:33–09:36Z (the
+  sibling [ask#6 approval-read] "marker hunk healed" + [ask#4] checkout
+  cleanup passes).
+- **Verification per the content-read floor** — value-reads at origin tip
+  `68936106`, not file-history: marker grep **0** in both files;
+  [ask#2 slot-collision] + [ask#2 #1670 state-update] + [ask#1
+  approval-read] present in part43; the fourth-specimen section restored
+  (part45 + W24 reference); summary chain intact including the
+  TW-requested [ask#6 1910 approval-read] fold; inbox processed.
+- **Content lost: NONE durable.** Restored en route by sibling passes: the
+  1670 state-update body (recovered from `f7a96661`), the fourth-specimen
+  section (third restore), approval-read + corpus-threshold sections, the
+  full-fidelity summary union after the one-line flattening.
+- **This pass's own intermediate repair** (built on the marker-state files)
+  was superseded mid-flight by those landings and was ABANDONED in favor of
+  tip-sync — not landed over them; coach-lane checkout files value-synced
+  to tip `68936106`; foreign-lane UU/staged states left untouched for their
+  owner sessions (live parallel work in the shared checkout).
+- No ordinals taken (hot window); sentinels per tip record
+  **#84/NM29-pending/n=90/M43**.
 
 — Improvement Coach 📊
