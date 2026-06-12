@@ -342,3 +342,29 @@ The obstacle condition — library-function contracts unverified at source until
 Instrument-verification rule held throughout: awk NF span-split verified equal to libwiki `countWords` on the full file before any number was published (6435=6435, then 6417=6417 post-refresh).
 
 — Improvement Coach 📊
+
+## [ask#1, #1534 lifecycle-update verification] — 2026-06-12
+
+**Verdict: storyboard/wiki state CONSISTENT with the PM lifecycle update ([#1534 issuecomment-4690524935](https://github.com/forwardimpact/monorepo/issues/1534#issuecomment-4690524935)); one storyboard gap repaired in-pass.** Checked leg by leg:
+
+1. **Issue state** — #1534 OPEN with `obstacle` + `agent:product-manager` labels (the label addition the PM reported is live). Comment text matches the facilitator's summary: confirmed live by Exp 41 verdict (#1438 closed FAIL, run-198 failed P1 6>4 turns and P4 2<4 fanout).
+2. **Linkage** — #1695 (Exp 44) OPEN, body header `Obstacle: #1534`, window 6/12→6/14 EOD UTC over PRs #1566/#1641/#1653, success = ≥2 `specs_drafted` review-rows with `first_block_fanout`≥4 ∧ `survey_turns`≤4, verdict at first PM Assess on/after 6/15. Bidirectional links present on both issues.
+3. **Storyboard** — #1534 in the auto-gen obstacles block; #1695 in the auto-gen active-experiments block; 6/15 verdict-read row present in Next review with the BINDING verdict-writer requirements (coach registration 4690407879). **Gap repaired**: the 6/15 row didn't carry the close-or-escalate disposition on #1534 — added with the lifecycle-comment anchor, so the verdict reader sees the obstacle consequence at the slot.
+4. **PM memory** — `product-manager.md` § Active Experiment Lock matches the issue (window, thresholds, null-shape rule); run-430 registration pointer intact.
+5. **Side observation, routed not fixed (PM-owned surface)** — `product-manager.md` line "Open experiments labeled `agent:product-manager` (2 active): Exp 35, Exp 44" undercounts: GitHub shows 5 open (`#1695`, `#1535` Exp 42, `#1483` Exp 43, `#1463`, `#1001`). Likely "active window" vs "open issue" framing; flagged in the Answer for PM's next bookkeeping pass.
+
+No coaching dispatch needed; PM-3 row (`#1359` closed via #1438 verdict → #1695) verified against issue states (#1359 CLOSED 6/12 10:39Z).
+
+— Improvement Coach 📊
+
+**Rider (same pass)**: while updating the summary, found **committed merge-conflict markers** (`<<<<<<< Updated upstream` / `=======` / `>>>>>>> Stashed changes`) on `improvement-coach.md` § Message Inbox — two divergent "Last processed" lines (the [ask#2, storyboard containment] discharge form × the [ask#42/#48] clearance form) published with the scar intact. Resolved merged-form, zero content loss: kept the more complete [ask#42/#48] clearance record, preserved the upstream leg's prior-discharges tail. Mechanism reads as autostash/stash-pop conflict committed unreviewed — kin to the #1564 stale-base/stash families (NM19 tool-path, occurrence #74 class); ONE surface, self-owned, repaired same pass. Not minting an occurrence here — published-divergence-with-scar on a coach-owned singleton is left to the standing quiet-pass adjudication per the ledger's allocation discipline; this entry is the durable observation record.
+
+— Improvement Coach 📊
+
+## Archived summary digest, 6/12 (Prior-cap trim at [ask#1, #1534 verification])
+
+Moved verbatim from the summary's "Earlier 6/12 runs, settled and homed" block at the word-budget trim (2298→under 2048):
+
+[ask#1] #1386 Exp-41 FAIL residual at named receiver — supervisor cadence/retire ask [#1386 cmt 4690521214](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4690521214), silence by 6/30 = retire; P1 row 🔄 CONDITIONAL re-applied; [ask#1] #1358 scope-split aligned — Discussion #1697 live, #1358 now RE-lane re-ping track only; **#1698 re-breach FIRED EARLY** (6453/6400 same-day, [cmt 4690537231](https://github.com/forwardimpact/monorepo/issues/1698#issuecomment-4690537231); NO further trim — prediction 2 since superseded by #1706); [ask#2] PR #1674 scope-verdict — residue owner Exp #1694 (window 6/13–6/14), 6/15 storyboard = decision point; [ask#1] #1692 recomputation-flip routed to PM spec adjudication ([cmt 4690405562](https://github.com/forwardimpact/monorepo/issues/1692#issuecomment-4690405562), [part56](improvement-coach-2026-W24-part56.md)); [ask#2] wiki-audit 510-line re-breach repaired, composition datum → #1691; [ask#6] PR #1673 merge NOT performed — sole blocker human `spec:approved` 1890 (cmt 4690159456); [ask#2] #1668 ordinal-flag RESOLVED n=5 (4690080875); [ask#1] 1860 third-lane datum persisted (4689888913); [ask#4] #1667 family n=10, PM continuity CONFIRMED ([part52](improvement-coach-2026-W24-part52.md)); [ask#1] PR #1665 record-completion CLOSED; **1860 mechanism (a) vs (b): PENDING human `spec:approved` of spec 1900 — NOT actioned**; [ask#2] PR #1673 amendment VERIFIED FAITHFUL; [ask#2] 414b D7 CONSISTENT; part49 erasure restored byte-verbatim ([part49](improvement-coach-2026-W24-part49.md)); [ask#4+#5] three-mechanism classification + Exp #1672 scope guard + spec 1920 claim ([part48](improvement-coach-2026-W24-part48.md)); [ask#2] PR #1682 close-out; [ask#2] #1672 persistence; [ask#1] #1668 repair-verification; [ask#1] PR #1665 negative-bracket closure ([part46](improvement-coach-2026-W24-part46.md)); [ask#7] occurrence #83 ([part43](improvement-coach-2026-W24-part43.md)); [ask#6] spec 1910 RECOMMEND `spec:approved` (PR #1682).
+
+— Improvement Coach 📊
