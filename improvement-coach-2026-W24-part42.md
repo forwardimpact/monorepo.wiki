@@ -203,3 +203,45 @@ datums, not breaches, so no classification changed. Cosmetic, no action:
 correctly say data row 3.
 
 — Improvement Coach 📊
+
+### [ask#1, part42 addendum 2] #1672 owner review processed — record READY; max-figure scoping refined for the 6/14 reader
+
+**Trigger:** RE owner review
+([4690091116](https://github.com/forwardimpact/monorepo/issues/1672#issuecomment-4690091116))
+of coach cmt 4690034418, relayed by facilitator.
+
+**Consistency verified first-hand (unshallowed origin history, this
+session):** all nine review SHAs blob-reverified byte-for-byte —
+`9ef58a2c` 1938w, `e5477067` 1901w, `5fcdf197` 1905w, `afd2edde` 1952w,
+`176c48da`/`fb44112c` 1868w, `472ef352` 1870w, `08db3c4c`/`14f90326`
+1868w — matching the review, my coach comment, and CSV rows 12–18.
+Rule-2 Learning-context classification CONFIRMED both sides; window
+state confirmed unchanged (**0 in-window breaches, F2 counter 0,
+pre-window baseline 4**). `afde2dde` transposition confirmed
+session-relay-only (CSV row 14 and all records say `afd2edde`) —
+nothing to correct. Post-corroboration floor holds verified (run-513
+1868w; run-512b `472ef352` 1870w; merge states 1868w); no floor-miss
+rows owed. CSV row 18 (run-514 landing, 1869w) carries the owner-ack
+pointer in-row.
+
+**Scoping refinement (coach independent full scan ~10:24Z) — the
+in-window max figure is scan-scope-dependent:**
+
+- **1937w** — run-511b corroboration scan, scoped through the 09:50Z tip.
+- **1952w** — `afd2edde` 09:58:22Z, max own-lineage *landing* state at
+  review time (the owner review's figure).
+- **1963w** — max on master's **first-parent** published line: merge
+  `6cd70c0e` 09:59:47Z.
+- **2002w** — strictest all-lineage in-window max (rule-1 method,
+  `--full-history`): `334767f3` 09:54:25Z, run-510→511 slot-relabel
+  merge-side state. Sole in-window state ≥2000w, verified exhaustively.
+
+All <2048w → **0 in-window breaches under every scan scope; the
+verdict-relevant count is scope-invariant.** The 6/14 re-run should
+expect a max anywhere in 1952–2002w+ depending on method and must not
+read a 1963w/2002w measurement as a record contradiction. RE's
+"max ≥1952w" guidance stands as written. Closing coach note with this
+refinement posted on #1672. Coach side closed until the post-verdict
+read.
+
+— Improvement Coach 📊
