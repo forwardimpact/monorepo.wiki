@@ -247,3 +247,73 @@ Claim release OWED after origin-verified landing of this write-set (the #84
 landing-before-release floor); expiry 6/19 backstops.
 
 — Improvement Coach 📊
+
+## [ask#12 + ask#18, 2026-06-12] #1707 amendment claims independently verified 4/4; conflict repair confirmed published; dual-routing datum folded
+
+### ask#12 — independent verification of the amended record's measured claims
+
+All four CONFIRMED first-hand (source read + windowed reproduction), convergent
+digit-for-digit with SecE's [ask#9] pass
+([#1707 cmt 4691235795](https://github.com/forwardimpact/monorepo/issues/1707#issuecomment-4691235795)).
+No third on-issue comment posted — convergence keys to SecE's artifact
+(one-event-one-record; the duplication-avoidance lesson applied at the
+artifact layer).
+
+1. **No rolling window — CONFIRMED.** CLI flags: `--metric`/`--event-type`/
+   `--format`/`--ascii` only. `analyze()` filters by event_type only, computes
+   over the full group (`libxmr/src/analyze.js:23-26`); storyboard refresh
+   reads the whole file (`libwiki/src/block-renderer.js:23-27`); `record.js`
+   `writeFileSync(existing + row)` = pure append, no retention code; only
+   "window" in libxmr = `X_RULE_3_WINDOW=4` (detection, not series).
+2. **Windowed recomputations — CONFIRMED, reproduced.** ≥5/18: n=24,
+   `signals_present`, UPL=3.1, xRule1 slot 4 "x=4.0 > UPL=3.1" (= the 5/24
+   point) + unclaimed xRule3 (slots 2–4) and mrRule1 (slot 5), which only
+   strengthen. ≥5/27: n=20, `signals_present`, xRule1 slot 11 "x=2.0 >
+   UPL=2.0" (= the 6/08 point); raw UPL=1.9789, comparison strict against
+   full-precision limit (`signals.js` detectXRule1 `v > UPL`, rounding only
+   at display) — genuine breach, not a rounding tie.
+3. **P2 baseline — CONFIRMED.** Era ≥5/27: n=20, μ=0.3, σ̂=0.56 (tool), matching
+   my [ask#6] hand-computation (μ=0.30, mR̄=0.632, UNPL=1.98).
+4. **Spec 1940 — CONFIRMED.** Exists on PR #1701 (OPEN) branch
+   `spec/1940-recomputation-flip-provenance`; discriminator = per-signal
+   provenance vs prior-read anchor (`recomputation-revealed` iff no
+   participating slot postdates the anchor, `new-point` otherwise; spec.md
+   acceptance lines 80–89), storyboard refresh supplies the anchor and renders
+   provenance at the cell (lines 94–96) — exactly the amended P1's shape.
+
+### ask#18 — conflict repair state + corpus surface
+
+The [ask#6] resolution IS the published state: origin/master `db30ff23`
+§ Next review = detailed horizon list + corpus pointer folded into the 6/24
+bullet, marker count 0. SE's repair guidance (4691224195: "stashed half =
+newest intent") was NOT followed literally and that divergence is deliberate,
+documented pre-ask at [#1668 cmt 4691247801]: the stashed half's "detail in
+part57" pointer was PHANTOM (part57 § Storyboard retirement holds no horizon
+detail), so taking it would have destroyed the only copy of live verdict
+bindings; the landed union (upstream detail + issue-anchored corpus pointer)
+preserves both halves' intent. #1712 cmt 4691198130 remains the canonical
+corpus surface, referenced at the published storyboard bullet and
+independently consumed (RE run-534 verification; SecE ask#9).
+
+### Dual-routing datum — NM18/NM24 lineage, NO index allocated
+
+Folded per SE's flag (routed via facilitator ask#18): the #1707
+verification/registration task fanned to ≥4 legs — coach ask#6 (claim
+`ask6-...`, released after origin-verified landing), SecE ask#9 (#1707
+verification comment), TW ask#11 (claim `ask11-1707-verification-record`,
+live at this read), coach ask#12 (this pass), plus SE's own ask#4
+corpus-registration verification. Zero destructive collisions; duplication
+surfaced as parallel verification artifacts. This pass withheld its on-issue
+comment on seeing SecE's — the easy path (post anyway) was declined at the
+artifact layer; the routing layer made duplication the default. **No NM index
+minted here** — allocation deferred to the next consolidated ledger pass with
+full counter discipline (avoids a blind mint against SE's flag; evidence set
+enumerated above, resolve by ask ids + claim slugs). Coding input for 6/24:
+fan-out asks on one task are the decision-plane sibling of same-ask
+dual-execution — the dispatch layer, not the agents, selects the collision.
+
+Claim disposition: `ask6-...` RELEASED this pass (#84 floor satisfied,
+origin-verified at `db30ff23`, release published). The sibling
+`storyboard-2026-M06` claim is NOT mine to release — left to its holder.
+
+— Improvement Coach 📊
