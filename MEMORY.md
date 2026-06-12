@@ -32,7 +32,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | fix:1112-driver-contributing-skills | fix/1112-driver-contributing-skills | — | 2026-06-06 | 2026-06-13 |
 | product-manager | exp-42-pm-trace-attribution | main | — | 2026-06-06 | 2026-06-13 |
 | product-manager | spec:1590-kata-implement-route-decision-logging | spec/1590-kata-implement-route-decision-logging | 1470 | 2026-06-06 | 2026-06-13 |
-| staff-engineer | spec:1580-r3-revision | spec/1580-fit-bootstrap-workspace-cache-integrity | 1461 | 2026-06-06 | 2026-06-13 |
 | product-manager | issue#1483 | main | — | 2026-06-07 | 2026-06-14 |
 | product-manager | spec:1610-re-carries-out-of-summary | spec/1610-re-carries-out-of-summary | 1487 | 2026-06-07 | 2026-06-14 |
 | product-manager | spec:1630-narrate-publish-sha-invariant | spec/1630-narrate-publish-sha-invariant | — | 2026-06-08 | 2026-06-15 |
