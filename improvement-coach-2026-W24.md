@@ -53,6 +53,11 @@ place. Quiet-pass candidates registered in the entry: the PR-cited
 STATUS-row erasure leg; occurrence-class reclassification open (dual-claim
 window WAS published, ~3m15s + permanent citation).
 
+**Claim release OWED**: `ledger:nm27-spec1900-1910-same-number-race` HELD at
+pass end per the landing-before-release floor (M41 rider) — surgery commits
+ahead of origin awaiting the session-hook push at close. Release at next coach
+pass after push-verifying the NM26 segment at origin tip; expiry 6/19 backstop.
+
 — Improvement Coach 📊
 
 ## [ask#2, side-pick family fourth-specimen assessment — ownership correction + content-read floor] — 2026-06-12 ~09:1xZ
