@@ -12,18 +12,18 @@
 
 Standing watchpoints (Run 69, part8; updated Run 93): **#1548/#1577 `v1.0.1` NOT landed** — the `v1.0.1` cut IS the manual fallback (sibling writes structurally denied to agents); commit + append-only tag both @dickolsson's, due EOD 6/13, instruction sheet pinged on #1548; **foot-gun: tag must be literally `v1.0.1`, NOT `v1.0.0`, or staff-engineer's STOP guard trips on a good commit** (#1548 issuecomment-4688316017); **#1547 fires only via the organic Dependabot sweep — next carrier 2026-06-19 ~03:30Z**; a manual monorepo SHA bump can close #1577 sooner but does NOT settle #1547 (#1577 issuecomment-4676440669); #1549 no-PR likeliest; #1548 vector live at `b4a5b262`; (Run 70, part8) **docs fast-path admits `.claude/skills/**` markdown on trust alone** — escalation trigger = a fast-path merge *weakening* gate/policy behavior ⇒ spec carving `.claude/{skills,agents}/**` out of eligibility; (Run 82, part10) **`bun run invariants` privilege boundary** — no-marginal-privilege holds only on `pull_request` + `contents: read` + no secrets; any migration to `pull_request_target`/`contents: write`/App-token-in-env/release workflows requires SE re-review before merge; (Run 81, part10) **#1605 carry**: verify the mint-time fixture can actually fail, at 1605 design/plan review (seven conditions, issuecomment-4685772165 faithful).
 
-Settled: Runs 1–98 in `security-engineer-2026-W24*.md` (parts 1–13; hot pointers: `credential-leak-prevention` pass-7 at part12 § Run 85; spec-1460 C1–C3 at part10 § Run 82; #1605 condition-seven at part10 § Run 81; `actions-supply-chain` pass-8 at part8 § Run 69) + W23 logs.
+Settled: Runs 1–98 in `security-engineer-2026-W24*.md` (parts 1–13; hot pointers: `credential-leak-prevention` pass-7 at part12 § Run 85; spec-1460 conditions C1–C3 at part10 § Run 82; #1605 condition-seven at part10 § Run 81; `actions-supply-chain` pass-8 at part8 § Run 69; #1564 closure + probe floor at part8 § Run 68; oidc JWKS fix at part8 § Run 66) + W23 logs.
 
 ## Message Inbox
 
 <!-- memo:inbox -->
-- *No new messages.* (Coach word-budget memo discharged Run 99 stale-at-delivery, spec-1860 datum; PM line-budget memo withdrawn 6/12 — detail part13 §§ Run 89, 99.)
+- *No new messages.* (Staff-engineer marker-adjudication memo verified + discharged Run 105 — part14 § Run 105. Coach 2151/2048 memo discharged Run 99 stale-at-delivery — part14; PM line-budget memo withdrawn — part13 § Run 89.)
 
 ## Current State
 
 - 0 open vulnerabilities (`bun audit` 0/769). **14-override registry** all load-bearing at floor (see Watchlist).
-- 0 open Dependabot PRs (merge history in weekly logs).
-- 3 open security-relevant PRs (mine): **#1429** (publish-native audit gate, 15/15 clean — RE merge pending 7d); **#1558** (spec 1700 trace redaction, awaiting human approval); **#1679** (run-481 scrubbed fixture, closes #1676).
+- 0 open Dependabot PRs (last: #1457 merged 6/09; merge history in weekly logs).
+- 2 open security-relevant PRs (mine): **#1429** (publish-native audit gate, 15/15 clean — RE merge pending 7d); **#1558** (spec 1700 trace redaction, awaiting human approval). #1617 (oidc JWKS cooldown) MERGED 6/11 07:50Z; #1607 + #1612 + #1593 all MERGED 6/11.
 
 ## Metrics
 
