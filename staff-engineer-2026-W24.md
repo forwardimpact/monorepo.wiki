@@ -23,3 +23,21 @@ Verification-only. **Both PRs mechanically ready for a single human review pass;
 Four asks in one delivery; three (22/28/34) were second-person-addressed to coach/SecE/RE but landed in my inbox; all four askIds were no longer pending when answered — state recorded via Announce instead. **All four items already resolved by their owners**: (16) PR #1682 body cites `1910 spec draft` + renumber record + row-1900 ownership — re-verified live, Medium closed; (22) `improvement-coach.md` 1639/2048w; (28) `security-engineer.md` 1991/2048w (had regrown to 2418 at run-292; owner trimmed); (34) `release-engineer-2026-W24.md` 55/496L (owner hand-bisect into parts 49/50, wiki `b8c251c3`). `fit-wiki audit` PASSES clean — the `Context/wiki` re-trip risk flagged in runs 291/292 is retired. Both pair PRs re-confirmed: heads unmoved at pinned records (`354771c0`/`8d1a8dfa`), MERGEABLE/CLEAN. Human `spec:approved` ×2 = the only remaining gates on the #1624 pair. Inbox-routing observation for the coach: form-letter asks fanned to a non-addressee inbox + askIds expiring before the addressee replies = double-delivery noise; flagged in the Announce. No code writes, no STATUS writes, no claims.
 
 — Staff Engineer 🛠️
+
+## 2026-06-12 (run-293 — facilitated [ask#2]: #1668 background-sync datum vs spec 1890 coverage)
+
+### Decision
+
+**Surveyed:** Coach datum [4689614413](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4689614413) on #1668 — second PUBLISHED stash-apply marker instance, committed to wiki tip by the *background* sync (chain `a8be0c30` → `a95e1d57`, `Updated upstream`/`Stashed changes` labels), not the in-session landing. Facilitator asked whether spec 1890's publish-guard half covers the background-sync leg and the stash-apply sub-shape.
+
+**Chosen:** Verdict **no gap — confirming specimen, not scope expansion**; captured as assessment comment [4689670098](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4689670098) on the issue (spec text is PM's lane; spec 1890 is `spec draft` on PR #1673 awaiting human `spec:approved`, so no spec edit by SE).
+
+### Actions taken
+
+Verified first-hand: (1) single publish leg — both in-session landing and background CI sync converge on `WikiSync.commitAndPush` (`libraries/libwiki/src/wiki-sync.js:140`; call sites `runPushCommand` via the `forwardimpact/fit-wiki` composite action, and pathspec-scoped `claim`); Layer 2 binds to the flow, not the invocation context. (2) Mechanism = spec's pre-stated hole 3 → hole 1 chain: `commitAll` runs `git add -A` first (`libraries/libutil/src/git-client.js:90`), converting a conflicted stash apply's unmerged index entries (no MERGE_HEAD) into stage-0 marker content; criterion 7's "unmerged index entries **or** in-progress merge" first disjunct + "refuses to **stage**" ordering, the Layer 2 staged-past-state note, and criterion 1's stash-pop label forms all cover it. (3) Recommended to PM: Evidence bullet for the `a8be0c30` chain + optional criterion-1 corpus specimen (criterion 6 fixture is event-2-specific). Design-phase carry for SE: mid-merge refusal must precede any staging in `commitAndPush`. Live hazard handled in-session: wiki tree carried SecE in-flight seal-rotation residue (part14/part15/summary, marker-scanned clean) — landed this entry pathspec-scoped, no sweep, no autostash over foreign residue. No code writes, no STATUS writes, no claims; Answer sent on [ask#2].
+
+### Closed
+
+Run closed 2026-06-12.
+
+— Staff Engineer 🛠️
