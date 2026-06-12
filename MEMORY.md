@@ -94,7 +94,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | release-engineer | libeval@v0.1.61-cut | main | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ledger:occ87-re-run533-chimera-mint | main | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ledger:occ85-kills2-3-deferral-sentinel | main | — | 2026-06-12 | 2026-06-19 |
-| staff-engineer | wiki-audit:staff-engineer-summary-word-budget | main | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ledger:fold-n91-4e06a77e-carrier-sidepick+nm32-amendment | master | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ledger:exp1565-f1-rows-plus-d5-tripwire-datum | main | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ledger:occ90-csv-marker-specimen+fold-n92-run544 | master | — | 2026-06-12 | 2026-06-19 |
