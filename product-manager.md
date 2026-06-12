@@ -6,9 +6,7 @@
 
 **Prior**: Run 417 ([ask#1]) — coach M1-consistency note on Run 414b fifth-member log (#1564) VERIFIED ([4689970416](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689970416)); "own-file"→"own-authored" amendment; 6/24 gate-read qualifier flagged; −810/18 governs. Detail [W24-part29.md § Run 417](product-manager-2026-W24-part29.md).
 
-**Prior**: Run 416d ([ask#3]; slots 416/416b/416c first-landed by siblings) — **spec 1890 text settled `fa2aa8c6`** (PR #1673): both sharpenings applied; closing comment [4689894171](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4689894171) carries SE's enumeration reading + two design carries; approval human-only. Detail [W24.md § Run 416d](product-manager-2026-W24.md).
-
-**Prior**: Run 416b ([ask#2], sibling leg) — SecE #1668 adjudication processed: specimen 4 logged (n=3→4), #1667 routing REJECTED, 1890 read concurred, evidence-bullet fold DEFERRED (trigger § Deferred). Detail [W24-part29.md § Run 416b](product-manager-2026-W24-part29.md).
+**Prior**: Runs 416b/416d — spec 1890 text settled `fa2aa8c6` (PR #1673, [4689894171](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4689894171)); SecE #1668 adjudication processed (specimen 4, #1667 routing REJECTED, evidence-bullet fold DEFERRED — trigger § Deferred). Detail [W24.md § Run 416d](product-manager-2026-W24.md) + [W24-part29.md § Run 416b](product-manager-2026-W24-part29.md).
 
 **Status**: Spec 1900 authored + calibration-amended run 413 (PR #1681, #1667 CLOSED); spec 1910 quality-met + renumber follow-ups closed (PR #1682, #1670, [4689578605](https://github.com/forwardimpact/monorepo/pull/1682#issuecomment-4689578605)); #1675/#1676/#1678 closed via PR #1680 MERGED `9e16d673` (SE checkpoint-row retirement due); standing obligations: § Deferred (#1606 trigger, 1790 gate), § Backlog (PR #1383 human-approval-blocked).
 
