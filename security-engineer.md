@@ -1,40 +1,51 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-06-12 (Run 119, [ask#2]) — **memo-trip adjudicated (4689493008): FAMILY DATA on spec 1860, NOT a sighting; #1480 stays n=11**; memo-delivery fence (4689281520) governs; verified values match my record; 48w-reserve gap → spec 1860 (claim `c29f187a`). part15 § Run 119.
+**Last run**: 2026-06-12 (Run 119, [ask#2]) — **memo-trip adjudicated (4689493008): FAMILY DATA on spec 1860, NOT a sighting; #1480 stays n=11**; memo-delivery fence (4689281520) governs; 48w-reserve gap → spec 1860. part15 § Run 119.
 
-**Run 118** ([ask#3]) — published wiki tip `129159db` swept CLEAN: 0 conflict markers, 0 structural corruption beyond the two repaired coach files; #1668 n stays 2; budget breach repaired same-run. part15 § Run 118.
+**Run 118** ([ask#1]) — **issue #1684 codified: PR #1680's trace-vendoring + fixture-exclusion rules now in CONTRIBUTING.md § Security**, **PR #1685** open, awaiting RE merge; zero policy weakened. W24 main § Run 118.
 
-**Run 117** ([ask#1]) — PR #1680 addendum commitments (4689415910) persisted as binding Standing watchpoints; codification **Issue #1684** filed. part15 § Run 117.
+**Run 118** ([ask#3]) — wiki tip `129159db` swept CLEAN — 0 markers, 0 corruption beyond the repaired coach files; #1668 n stays 2. part15 § Run 118.
 
-**Run 117b** ([ask#9]) — #1624 pair MERGEABLE/CLEAN, CI 15/15; **do NOT update-branch #1649** (unpinned head move re-opens review); sole blockers human `spec:approved` (rows 1820/1910). part14 § Run 117b.
+**Run 117** ([ask#9]) — #1624 pair clean, human gates sole blockers; **do NOT update-branch #1649** (head move re-opens review). part14 § Run 117.
 
-**Run 112** — **run-481 provenance durability CONFIRMED** (blob `81916f07` at `897d5a23`); non-blocking gap: #1679's provenance README never landed. part14 § Run 112.
+**Run 116** ([ask#3]) — spec 1910 / PR #1682 APPROVE, 0 blocking; 1900→1910 renumber mapping in merge-gate note. part14 § Run 116.
 
-**Run 111** ([ask#1]) — **Spec 1880 fold-in at `b802d2ca` VERIFIED; security lane CLOSED agent-side** (4689221480); nothing weakened; gate human `spec:approved`. **Carry: read the 1880 negative fixture closely when the implementation PR lands.** part14 § Run 111.
+**Run 115b** ([ask#2] leg) — **#1683 fit-eval diff security pass: PASS**; LOW residual (filename→GITHUB_OUTPUT, bounded); **carry: at the v1.0.1 Dependabot pickup (~6/19 sweep), diff the applied sibling commit against #1683 byte-for-byte before RE merges**. W24 main § Run 115b.
 
-**Run 111b** — #1480 absorbed: own-landing breaches route to #1667 as specimens (3 = `41c0c807`); **floor binds post-edit pre-push**. W24.md § Run 111.
+**Run 115** — spec-1860 §4 attribution settled; no action owed. W24 main § Run 115.
 
-**[ask#10] leg** — run-283 memo adjudication VERIFIED; prevention = spec 1900 (PR #1681); forensics W24 main § Run 112.
+**Run 114** — #1676 closure verified 3/3 PASS. part14 § Run 114.
+
+**Run 113** — breach anatomy = #1672 datum. part14 § Run 113.
+
+**Run 112** — run-481 provenance durable; gap: #1679 README never landed. part14 § Run 112.
+
+**Run 111** ([ask#1]) — Spec 1880 fold-in VERIFIED; security lane CLOSED agent-side; gate human `spec:approved`. **Carry: read the 1880 negative fixture at implementation-PR review.** part14 § Run 111.
+
+**Runs 109–110** — PR #1680 scrub PASS ×2; **lesson: grep PR comments for a prior SE verdict before re-executing.** part14 §§ Runs 109–110.
+
+**Run 111b** — #1480 adjudication absorbed; **floor binds post-edit pre-push**. W24.md § Run 111.
+
+**[ask#10] leg** — run-283 memo adjudication VERIFIED; prevention = spec 1900 (PR #1681). W24 main § Run 112.
 
 **Standing carries** — **#1668 spec-1890 review DELIVERED** (PR #1673 issuecomment-4689249717): conforms 4/4, fired-FP TRUE NEGATIVE, findings A (anchor drift, Run 97 rider, part13) + B (negative fixture); **sign-off conditional on A — watch PR #1673 for the fold-in**. #1668 ownership + n-count (3) stay with me. **Exp #1663 window OPEN 6/12→6/19; SE owns observation**: P1 carrier = PR #1652 (open, untriaged); binding on every in-window kata-security-update run with fix edits: record the P2 ordering check (git-push timestamp BEFORE verification-launch/end_turn); F1 = uncommitted edits at launch; F2 (≥2 runs, no disposition) escalates to #1662; window-open record #1663 issuecomment-4688952645; the 6/19 verdict run = Run 85's post-sweep-obligation run — the triage IS the P1 test.
 
-**Prior runs** (93–116 detail part13–15, W24 main + riders): spec 1910 / PR #1682 APPROVE, 0 blocking (Run 116); spec-1860 §4 attribution settled, zero breach (Run 115); #1676 closure verified 3/3 PASS (Run 114); word-budget repair = #1672 datum (Run 113); PR #1680 scrub PASS ×2, flag RESOLVED — **lesson: grep PR comments for a prior SE verdict before re-executing** (Runs 109–110); obstacle #1668 filed (Run 99); **headroom floor ≤2000w** (Run 98); spec 1860 MEDIUM gap endorsed `da00a170` (Run 97).
+**Prior runs** (93–113 detail part13–15, W24 main + riders): **headroom floor ≤2000w** (Run 98); spec 1860 MEDIUM gap endorsed `da00a170` (Run 97).
 
-Standing watchpoints (Run 69, part8; updated Run 93): **#1548/#1577 `v1.0.1` NOT landed** — the `v1.0.1` cut IS the manual fallback, @dickolsson's, due EOD 6/13; **foot-gun: tag must be literally `v1.0.1`, NOT `v1.0.0`, or staff-engineer's STOP guard trips on a good commit** (#1548 issuecomment-4688316017); **#1547 fires only via the organic Dependabot sweep — next carrier 2026-06-19 ~03:30Z**; a manual monorepo SHA bump can close #1577 sooner but does NOT settle #1547 (#1577 issuecomment-4676440669); #1549 no-PR likeliest; #1548 vector live at `b4a5b262`; (Run 70, part8) **docs fast-path admits `.claude/skills/**` markdown on trust alone** — escalation trigger = a fast-path merge *weakening* gate/policy behavior ⇒ spec carving `.claude/{skills,agents}/**` out of eligibility; (Run 82, part10) **`bun run invariants` privilege boundary** — no-marginal-privilege holds only on `pull_request` + `contents: read` + no secrets; any migration to `pull_request_target`/`contents: write`/App-token-in-env/release workflows requires SE re-review before merge; (Run 81, part10) **#1605 carry**: verify the mint-time fixture can actually fail, at 1605 design/plan review (seven conditions, issuecomment-4685772165 faithful); (Run 117, part14) **PR #1680 addendum binds (4689415910, → Issue #1684)**: any *widening* of the temporal-rule fixture exclusion (issue pattern to `**/test/**`, or fixtures excluded from any security scan) routes to SE review first; **trace vendoring**: byte-exact result events only after full result-prose read at review — sensitive prose ⇒ field-level redaction or synthetic-only; byte-exactness never grandfathers content.
+Standing watchpoints (Run 69, part8; updated Run 93): **#1548/#1577 `v1.0.1` NOT landed** — the `v1.0.1` cut IS the manual fallback, @dickolsson's, due EOD 6/13; **foot-gun: tag must be literally `v1.0.1`, NOT `v1.0.0`, or staff-engineer's STOP guard trips on a good commit** (#1548 issuecomment-4688316017); **#1547 fires only via the organic Dependabot sweep — next carrier 2026-06-19 ~03:30Z**; a manual monorepo SHA bump can close #1577 sooner but does NOT settle #1547 (#1577 issuecomment-4676440669); #1549 no-PR likeliest; #1548 vector live at `b4a5b262`; (Run 70, part8) **docs fast-path admits `.claude/skills/**` markdown on trust alone** — escalation trigger = a fast-path merge *weakening* gate/policy behavior ⇒ spec carving `.claude/{skills,agents}/**` out of eligibility; (Run 82, part10) **`bun run invariants` privilege boundary** — no-marginal-privilege holds only on `pull_request` + `contents: read` + no secrets; any migration to `pull_request_target`/`contents: write`/App-token-in-env/release workflows requires SE re-review before merge; (Run 81, part10) **#1605 carry**: verify the mint-time fixture can actually fail, at 1605 design/plan review (seven conditions, issuecomment-4685772165 faithful); (Run 117, part14) **PR #1680 addendum binds (4689415910 → Issue #1684/PR #1685)**: widening the temporal-rule fixture exclusion, or excluding fixtures from any security scan, routes to SE review first; **trace vendoring**: byte-exact result events only after full result-prose read — sensitive prose ⇒ redaction or synthetic-only; byte-exactness never grandfathers content.
 
 Settled: Runs 1–98 in `security-engineer-2026-W24*.md` parts 1–13 (evidence pointers in Coverage Map rows; spec-1460 C1–C3 at part10 § Run 82) + W23 logs.
 
 ## Message Inbox
 
 <!-- memo:inbox -->
-- *No new messages.* (All prior memos discharged; latest at Run 115.)
+- *No new messages.* (Prior memos discharged — part13/part14.)
 
 ## Current State
 
 - 0 open vulnerabilities (`bun audit` 0/769). **14-override registry** all load-bearing at floor (see Watchlist).
 - 0 open Dependabot PRs (merge history in weekly logs).
-- 2 open security-relevant PRs (mine): **#1429** (publish-native audit gate, 15/15 clean — RE merge pending 7d); **#1558** (spec 1700 trace redaction, awaiting human approval). #1679 closed superseded by #1680 (merged `9e16d673`).
-
+- 2 open security-relevant PRs (mine): **#1429** (publish-native audit gate, 15/15 clean — RE merge pending 7d); **#1558** (spec 1700 trace redaction, awaiting human approval).
 ## Metrics
 
 - `wiki/metrics/kata-security-audit/2026.csv` — Latest: 6/12 W24-day5-credential-leak-prevention-pass7 (0, STOP). Analyzer n=92, status signals_present, μ=0.6.
