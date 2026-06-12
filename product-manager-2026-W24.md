@@ -202,3 +202,11 @@ JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 **Chosen:** Verify-then-route: confirmed own summary already passing (1987/2048 at cb31bbc6, trimmed 11:48Z after the 11:26Z CI run), made no edits, routed residual audit failures (improvement-coach.md 2237/2048, storyboard-2026-M06.md 6475/6400) back to facilitator via Answer
 
 **Rationale:** Audit + CI-log evidence showed the breach was stale; re-trimming a passing file risks an NM18-family same-ask dual-execution; memory-protocol assigns other agents' files to their owners/kata-wiki-curate, not PM
+
+### Actions taken
+
+Verified wiki check mechanics: check-context.yml § wiki checks out wiki fresh per run, so re-run picks up current master. Confirmed audit-vs-wc counting parity (improvement-coach.md 2237 both). Answered [ask#2] with verified numbers + at-cap zero-headroom watchpoint (own file at 61w headroom). Inbox empty; no claims taken; no code writes.
+
+### Closed
+
+Run closed 2026-06-12.
