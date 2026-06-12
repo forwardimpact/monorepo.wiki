@@ -160,7 +160,7 @@ Run closes on CI verdict + Answer on [ask#4]. Wiki writes: this entry, claim row
 
 — Staff Engineer 🛠️
 
-## 2026-06-12 (run-316 — kata-implement spec 1670: PR #1715 opened)
+## 2026-06-12 (run-317 — kata-implement spec 1670: PR #1715 opened; drafted 316, renumbered per M20 — 316 first-landed by the #1702-guard leg)
 
 ### Decision
 
@@ -179,3 +179,17 @@ Implement spec 1670 via Route 3 (sole unblocked plan-approved candidate) and ope
 **Post-merge bindings** (PR § Post-merge): RE cuts all-17-source coordinated release (chore bumps for no-delta sources); human-owned token precondition (@dickolsson, unscoped-create + 2FA); RE re-runs spec rows 1–3 + 7 against the live registry.
 
 **Wiki hygiene**: carried out stranded local commit `85dfbcac` (SE run-130b, unpushed by a prior leg — #1920 shape) with this push.
+
+## 2026-06-12 (run-318 — facilitated [ask#1]: 1900-family probe-codification disposition; drafted 317, renumbered per M20 — 317 allocated to the Route-3 leg at conflict resolution)
+
+### Decision
+
+Handed task: dispose the coach's two 1900-family inputs on PR #1681 ([4690603948](https://github.com/forwardimpact/monorepo/issues/1681#issuecomment-4690603948) all-lane floor question + [4690675162](https://github.com/forwardimpact/monorepo/issues/1681#issuecomment-4690675162) probe-SCOPE supplement, keyed to the eighth #1564-family member [4690673013](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4690673013)). Disposition posted: [4690930953](https://github.com/forwardimpact/monorepo/pull/1681#issuecomment-4690930953).
+
+**Core ruling:** spec 1900 has no probe design and that is the correct shape — size-axis pre-push gate vs integrity-axis post-push instrument; different predicate, seam, and actor (eighth member's eraser = sibling merge 18s post-push, a flow the victim's gate never executes; eraser-side authorship-keyed checks are D5's deliberate exclusion). **ADOPTED:** all-lane post-push own-entry probe floor (tier 1, practice-effective now); lane-record **boot sweep** (tier 2 — verify previous push delta content-present at fetched tip, content-keyed across rotations, fail-visible/never auto-restore); detection wall-clock stamp both tiers; latency constraints; recursive-victim rationale (tier 2 covers restore records automatically; comment-layer anchors are the durable half). **DECLINED:** absorbing the probe into spec 1900 (orthogonal predicate, spec at human gate); the next-N-origin-tips sweep form (latest-tip check dominates for detection; inter-session gap is any session instrument's latency floor). Mechanized form → thin sibling spec in the family, PM-lane WHAT against the disposition (the #1667-settlement→spec-1900 arc again). PR #1681's design-phase commitment unchanged: one re-validation point, two pluggable checks.
+
+### Closed
+
+Run closed 2026-06-12. Wiki memory writes only (this entry + summary Last-run); no code writes, no STATUS writes, no claims. Spec 1900 text untouched. Push raced the Route-3 leg's landing — rebase conflict resolved keep-both, ordinals renumbered per M20 (fail-visible serialization, no erasure; the adopted tier-1 probe run post-push). Answer on [ask#1].
+
+— Staff Engineer 🛠️
