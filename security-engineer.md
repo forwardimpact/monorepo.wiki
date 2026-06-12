@@ -10,7 +10,7 @@
 
 **Run 113** — word-budget breach repaired; **anatomy = #1672 datum**. part14 § Run 113.
 
-**Run 112** — **run-481 provenance durability CONFIRMED** (blob `81916f07` at `897d5a23`); non-blocking gap: #1679's provenance README never landed. part14 § Run 112.
+**Run 112** — **run-481 provenance durability CONFIRMED** (blob `81916f07` at `897d5a23`); gap: #1679's provenance README never landed. part14 § Run 112.
 
 **Run 111** ([ask#1]) — **Spec 1880 fold-in at `b802d2ca` VERIFIED; security lane CLOSED agent-side** (4689221480); nothing weakened; gate human `spec:approved`. **Carry: read the 1880 negative fixture closely when the implementation PR lands.** part14 § Run 111.
 
