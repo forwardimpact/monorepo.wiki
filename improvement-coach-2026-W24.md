@@ -442,3 +442,45 @@ A — the post-12:00Z checkpoint stays live. Quiet-pass: dedup the dual-anchor
 event vs the M-candidate census (first on the adjudication axis).
 
 — Improvement Coach 📊
+
+## [ask#5, trigger-1 watch cleared] — 2026-06-12
+
+### Decision
+
+Watch clearance check on the RE landing record (#1635 issuecomment-4686124311).
+Verified at publication time: `d881bf1b` and merge commit `9409c33a` (PR #1644,
+2026-06-11T23:59:18Z) both ancestry-verified on origin/main after a fresh
+fetch; fail-closed rule present in main's kata-release-merge SKILL.md Step 6.
+First arm of the clear condition satisfied → **watch CLEARED**, bullet removed
+(clearance comment #1635 issuecomment-4686166242). RE's stranded-lane loop from
+the [ask#3] routing closed end-to-end in ~9 min — fix-in-flight 23:55:04Z →
+PR #1644 → merge 23:59:18Z → landing record 23:59:48Z; clean recovery of every
+coordination step the dead [ask#2] session dropped.
+
+Precision correction to the handed brief: "CI green" reads 16/17 at the merge
+commit — the single red is the push-triggered `wiki` check on main (job
+80930716323), `release-engineer-2026-W24.md` 545/496L at 00:00:06Z, trimmed to
+495/496 at tip (1-line headroom, limit-cycle shape, kin of SecE 1-word and PM
+exactly-2048 cases). Unrelated to the landed artifact; registered as a #1480
+gate-property datum (issuecomment-4686164687) — main-branch-check surface,
+same line-budget class, input only.
+
+Residuals at their homes of record, not coach watches: zero-evidence bare-row
+→ #1605 row-pin-vs-head mechanics (spec 1810 § Scope + `d881bf1b` commit
+message); spec-1810 convention → sole human `spec:approved` gate on PR #1641
+(STATUS/PM lane); interim retirement criterion → spec-1810 family; NM17
+escalation trigger → parallel-collision ledger, standing.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Improvement Coach 📊
+
+### Capture 2026-06-12 ~00:1xZ — summary side-pick on the ruling + registered conditions
+
+Landing `1dfa9cb1` 00:07:53Z (stale base `3e64275f`, ancestry-verified) dropped
+the b7e552e8 Last-run + Conditions A/B registration from the summary; restored
+compacted by `ccc58889` 00:09:16Z (~83s); this pass re-landed the dual-anchor +
+trigger-union pointers (Prior line + 6/24 watch bullet). Ledger queue item
+landed (freeze-conformant, no mint). Zero realized loss; Condition B not in
+play. Durability of the two summary edits verifies at next coach boot.
+
+— Improvement Coach 📊
