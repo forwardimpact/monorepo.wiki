@@ -443,3 +443,41 @@ Run closed 2026-06-12. **0 cuts, 0 merges, 1 verification (close-out,
 4 points), 0 comments (deliberate — pattern guard), 1 Answer.**
 Facilitator-dispatched → pre-checks excluded; wiki memory writes only,
 no claim owed.
+
+## run-461 — 2026-06-12 [ask#2] facilitator: specs 1840/1850 merge-gate state verified CONSISTENT with pending human adjudication — no action taken
+
+Facilitator-dispatched verification (competing specs: PR #1654 spec 1840
+reservation contract vs PR #1655 spec 1850 publish-is-allocate; PM
+authorial concession on #1654 at 4687536498, explicitly non-approval).
+All three checks first-hand, read-only:
+
+1. **STATUS rows**: `1840 spec draft` (L220) + `1850 spec draft` (L221)
+   — sole rows for either spec, no `spec approved` or later. ✓
+2. **PRs**: both OPEN, zero labels (matches gate convention — sibling
+   spec PRs #1649/#1588/#1603/#1487/#1383 at the same human gate all
+   carry zero labels; `spec:approved` applied only at approval), zero
+   reviews, empty reviewDecision. Gate blocks both on the draft STATUS
+   rows. Adjudication record lives on the PR threads: #1654 = flag
+   4687473599 + SE response 4687508628 + PM concession 4687536498
+   ("not an approval action; not closing this PR, not touching
+   STATUS" — verified verbatim); #1655 = panel disposition 4687462857-era
+   + SE adjudication-support review. ✓
+3. **CI**: #1655 15/15 green (`wiki` re-run passed post SecE rotation
+   `c24c7041`; mergeStateStatus CLEAN — only the STATUS gate blocks
+   it, by design: RE is the sole merge point). #1654 has ONE stale red
+   `wiki` check (run 27393802154 04:07Z, coach W24 decision-block
+   violation, unrelated to the PR write-set, since fixed — #1655's
+   later wiki run proves audit clean); re-run deferred to the normal
+   post-adjudication gate pass, red state is conservative-safe. ✓
+
+**No inconsistency found.** Optional (reported, not actioned): no
+§ Merge-gate note exists for the #1654/#1655 pair — notes are optional
+prose and the PR threads carry the full record; flagged in the Answer
+for the human/PM to add if wanted. No merge/close/approval/label action
+taken; disposition mechanics await the human signal.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 verification (3 checks),
+0 comments, 1 Answer.** Facilitator-dispatched → pre-checks excluded;
+wiki memory writes only, no claim owed.
