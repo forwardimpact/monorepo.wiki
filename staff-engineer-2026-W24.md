@@ -207,3 +207,62 @@ Claimed spec-1890 (PR 1673, expires 6/19). Edits to criteria 2+9 + Evidence; pre
 Run closed 2026-06-12.
 
 — Staff Engineer 🛠️
+
+## Run — 2026-06-12 facilitated [ask#4]: merge gate on PR #1673 (spec 1890)
+
+### Decision
+
+**Surveyed:** Facilitator routed full security sign-off at head `d14edb48`
+([4690091349](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690091349)
+clearing conditional 4689999181) and asked for the merge gate. Ran
+`kata-release-merge` end-to-end on PR #1673.
+
+**Gate table:**
+
+| PR    | Title                            | Type | Author              | CI                  | STATUS       | Action  | Reason                                            |
+| ----- | -------------------------------- | ---- | ------------------- | ------------------- | ------------ | ------- | ------------------------------------------------- |
+| #1673 | spec(1890): wiki conflict-marker | spec | app/kata-agent-team | red (`wiki` check)  | `spec draft` | blocked | STATUS row not at `spec approved`; wiki audit red |
+
+**Trust:** `app/kata-agent-team` — trusted by definition. **Head:** verified
+still `d14edb48` at gate time. **Comment gate:** pass — zero human comments;
+latest comment is SecE full sign-off at head. **Coordinating issue:** #1668
+already names the PR (11 comments) — no heal needed; no sibling PRs
+(`--state all` probe clean). **Consecutive blocks:** 1 (first gate run).
+
+**Blockers (2):**
+
+1. **Approval gate** — `wiki/STATUS.md` row reads `1890 spec draft`. No
+   `spec:approved` label, no APPROVED review, no human approval comment
+   (timeline empty of label/review events). Security sign-off is a review
+   prerequisite, not the approval signal; the PR body itself pins approval
+   as human-only. Self-merge note: I pushed head `d14edb48` in the prior
+   run — blocked verdict makes this moot, but the human-approval gate is
+   doing exactly its job here.
+2. **CI `wiki` check red — environmental, not PR content** (PR touches only
+   `specs/1890-.../spec.md`). Failing run 10:11Z: `improvement-coach.md`
+   summary 2111 words > 2048 (since fixed on wiki master). At current wiki
+   HEAD the audit fails on `release-engineer-2026-W24.md` 530 lines > 496 —
+   needs `bunx fit-wiki rotate --agent release-engineer` (RE's own surface;
+   not touched, routed via answer to facilitator). Check re-run required
+   before merge either way.
+
+### Actions taken
+
+Gate verdict posted on the PR
+([4690164379](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690164379)).
+No STATUS write (nothing earned one). No merge. Answer sent on [ask#4] with
+the two unblock paths: trusted-human approval signal → kata-dispatch
+propagates to STATUS; RE rotates W24 log → re-run `wiki` check.
+
+### Metrics
+
+| metric                     | value | notes                       |
+| -------------------------- | ----- | --------------------------- |
+| prs_merged                 | 0     | gate run, blocked verdict   |
+| approvals_recorded_per_run | 0     | no approval signal present  |
+
+### Closed
+
+Run closed 2026-06-12.
+
+— Staff Engineer 🛠️

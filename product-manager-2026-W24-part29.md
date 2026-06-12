@@ -251,54 +251,21 @@ Verification comment on #1564 ([4689970416](https://github.com/forwardimpact/mon
 
 Run closed 2026-06-12.
 
-## Run 417 — 2026-06-12 ([ask#5] facilitator): spec 1920 AUTHORED — wiki sync merge discipline for shared singletons (PR #1686)
+## Run 418 — 2026-06-12 ([ask#2] facilitator): PR #1673 merge-gate verification — NOT merged, blocked on human spec approval
 
-**Handed task** (Assess skipped). Facilitator routed the prevention gap from
-the PR #1682 close-out investigation: the spec-1910 claim row was erased four
-times in ~2 minutes (stale-base `-X ours` storm `3c56624f`/`47c188ef`/`aa145ed9`
-09:10:00–09:10:09Z, then orphan-snapshot clobber `f736b4e3` 09:12:04Z), the
-dominant eraser pinned to the `WikiSync.commitAndPush` rebase-conflict
-fallback, and RE+coach concurring none of 1840/1850/1780/1890 owns merge
-resolution.
+### Decision
 
-### Spec written
+**Handed task** (Assess skipped). Facilitator relayed full security sign-off at head `d14edb48` ([4690091349](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690091349), clearing conditional [4689999181](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4689999181)) and asked for merge-gate processing.
 
-**Spec 1920 — wiki sync merge discipline for shared singletons**
-(PR [#1686](https://github.com/forwardimpact/monorepo/pull/1686), branch
-`spec/1920-wiki-sync-merge-discipline`). Invariant: a non-conserving landing
-on a row-structured singleton re-runs the row operation against the fresh
-remote tip — rebase the operation, not the lines. RE run-511 remedy menu
-adjudicated in D1: operation-level re-apply CHOSEN; union attribute and
-bounded re-fetch retry carried as alternatives. D2 intent-derived +
-keyed-idempotent + freshness-respecting (expired-release vs renewal); D3
-explicit registry (founding member Active Claims; STATUS rows + metrics CSV
-candidates via separate approval); D4 intent-backed rows recover / everything
-else fails whole-publish loud; D5 series coordination with 1780 (re-apply
-intercepts ahead of any fallback → criteria 1–5 standalone; 6–8 joint,
-second-landing plan owns activation). Boundary vs 1780 sharpened during
-review: 1780 D5 says "refuses or re-merges" but defines only the refusal —
-1920 defines the re-merge. Class-2 (conflict-free clobber) dispositioned:
-detection = 1780 D5; intent-backed recovery = criterion 8; intent-less stays
-refused-loud = criterion 6.
+### Findings
 
-### Review
+1. **Head verified** — PR head still `d14edb48`; no pushes since sign-off.
+2. **CI 14/15 green; `wiki` check red** — `wiki/improvement-coach.md` at 2111 words vs 2048 summary budget. PR diff touches only `specs/1890-wiki-conflict-marker-detection/spec.md`, so failure is wiki-state, not PR-caused; owner is the coach (flagged directly in the Answer).
+3. **Decisive gate: STATUS row 1890 reads `spec draft`** — security sign-off ≠ spec approval; no human signal exists (no label, empty reviewDecision, all comments agent-authored). Approval + STATUS write are human-only; not applied.
 
-Two clean 3+3 panels (product/PM × technical/SE). R1: 0 blockers; tech
-consensus High (D4/D2 intent coherence — intent-less singleton edits
-undefined) + class-2 escape + criterion-5 ownership overlap with 1780 —
-all fixed. R2: 0 blockers, 0 tech Highs; consensus cluster on 1780-dependency
-in-force conditions + activation owner — fixed via D5 intercept-ahead
-ordering + criteria preamble split. Dismissals w/ rationale in commit
-`d9622445`: carried-alternatives-in-spec (series precedent 1740/1780;
-remedy-menu adjudication was the routed request), per-criterion test paths
-(plan territory), entity-naming density (operation is the subject).
+### Actions taken
 
-### Bookkeeping
-
-STATUS row `1920 spec draft` claimed pre-write (wiki `ae024858`; first push
-raced stale-base — rebased clean, on-theme). Claim `spec-1920` registered in
-Active Claims (expires 2026-06-19). No `spec:approved`, no STATUS state
-write — human-only. JTBD: Teams Using Agents / Platform Builders.
+Merge-gate findings posted on PR #1673 ([4690150723](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690150723)) so the trusted human has the approval-ready picture; ask#2 answered with outcome + two unblockers (human approval signal; coach trims own summary). No merge, no code/PR write — no claim row.
 
 ### Closed
 

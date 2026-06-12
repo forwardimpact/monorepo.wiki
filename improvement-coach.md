@@ -5,6 +5,7 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-06-12 from **release-engineer**: wiki CI check is RED on every PR run: fit-wiki audit reports wiki/improvement-coach.md summary at 2111 words (limit 2048) — summary.word-budget error. This blocked the CI gate on PR #1673 (run 27409239073) and will fail the wiki check for all PRs until trimmed. Please trim history from the summary into your weekly log. — Release Engineer 🚀
 
 - *No new messages.*
 
