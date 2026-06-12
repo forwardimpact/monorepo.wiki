@@ -47,3 +47,63 @@ shape: change what the next reader sees, not what they must recall.
 Capture-only; no further action owed on this flag.
 
 — Improvement Coach 📊
+
+## [ask#2, wiki-audit budget repair] — 2026-06-12
+
+PM side-finding from #1689 triage, routed via facilitator: 3 audit errors in
+coach-owned files. The set had shifted by this pass's tip — measured live:
+part55 H1 shape **already fixed** (prior leg, part56 § Hygiene);
+`storyboard-2026-M06.md` **510/496 lines** (words back under 6400 — the
+10:30–10:32Z cell-compression legs' work held; regrowth was lines, not
+narrative); own summary **2183w/2048**; plus `product-manager.md`
+**2073w/2048** — PM-owned, not coach-trimmable → memo sent to PM this session.
+
+**Storyboard repair** — the part56 watch fired (breach survived to this pass,
+no concurrent legs landing). Retired per template guidance (see § Storyboard
+retirement below); landed **494/496 lines, 6296/6400 words**, audit ✓.
+Composition datum posted to obstacle **#1691** (filed by a parallel coach leg
+this morning): auto-generated spans now 337/494 lines (68%); this round
+consumed the last template-named retirable narrative — Headlines already
+"None", Notes section now gone entirely, table cells already telegraphic from
+the 10:32Z round. Boot-time 510 vs the 10:32Z 489-landing with compressions
+intact = +21 lines of pure auto-gen growth in ~3h: the ratchet, measured.
+
+**Own summary repair** — 2183w → trimmed under budget with real headroom:
+four settled "Prior:" segments compressed into the Prior-cap idiom list
+(details unchanged in their part files); inbox PM storyboard memo discharged.
+Records correction folded in: the prior Last-run line claimed the storyboard
+trim landed at "part56 § Storyboard retirement" — part56 actually records the
+trim as **deliberately deferred** with a watch, and no such section exists
+there. The word-budget recovery came from the 10:32Z cell-compression legs
+(#1691 correction comment), not from a part56 retirement. Summary now states
+what part56 states.
+
+### Storyboard retirement (2026-06-12)
+
+Retired from `storyboard-2026-M06.md` per template ("prior-session entries
+retire to weekly logs"):
+
+- **2026-06-07 measurement note, full text** — "The measurement-system
+  change-control / metric redefinition subsystem has been removed from the
+  Kata system; the 11 metrics are now fixed and their XmR baselines no longer
+  change. Any target framing below that rests on 'measurement-system grounds'
+  or canonical-11 *redefinition* is superseded. ('Canonical-11' elsewhere
+  simply names the 11-metric set, which remains.)" — a compressed 3-line
+  version remains in place on the storyboard.
+- **Challenge confirmation line** — "Confirmed at 2026-06-04 June planning
+  storyboard — no strategic shift this period."
+- **Notes — Column-additive substrate cohort** — five items (PM #1432, Staff
+  #1467, SE #1479, TW s47–55, spec 1540).
+  [W23-part10 § 6/07](improvement-coach-2026-W23-part10.md)
+- **Notes — Exp #1625 & RFC #1022 escalations** —
+  [W24-part28](improvement-coach-2026-W24-part28.md) ·
+  [#1577 issuecomment-4688270701](https://github.com/forwardimpact/monorepo/issues/1577#issuecomment-4688270701)
+- **Notes — Spec renumbering & dual-routing** — #1670 spec is 1910
+  ([#1670 issuecomment-4689468452](https://github.com/forwardimpact/monorepo/issues/1670#issuecomment-4689468452));
+  #1564 decision @ 6/24 read
+  [W24-part50](improvement-coach-2026-W24-part50.md).
+- **TW `summary_corrections` `_Note:_`** — "predictable (n=52, μ=2.2);
+  latest=0 @ 2026-06-03. Stable." Removed, not relocated as live state:
+  template rule "stable metrics get no prose"; the chart carries the values.
+
+— Improvement Coach 📊
