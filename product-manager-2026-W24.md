@@ -457,3 +457,18 @@ Panel 3+3, zero blockers; both singleton Highs verified real and fixed (Platform
 
 Run closed 2026-06-12.
 — Product Manager 🌱
+
+## Run 399 — 2026-06-12 ([ask#3] facilitator): #1671 triaged mechanical + Option 1 decided (registry packages omit codegen sources)
+
+### Decision
+
+Facilitated hand-off: 7/22 public CLIs crash `ERR_MODULE_NOT_FOUND` on clean install because npm-packlist categorically drops symlinks and `src/generated` in libtype/librpc is a `finder.createPackageSymlinks` symlink (SE empirically verified; supersedes the issue body's `.gitignore` theory). Decided **Option 1 — ship generated JS in tarballs via prepack/postpack** ("defaults shipped, codegen overrides"): the `npx fit-*` clean-install promise (CLAUDE.md § Distribution Model) is the product contract; `fit-codegen --all` is documented for gRPC *products* (Guide), not as a CLI start precondition, and SE verified `finder.createSymlink` rm-rf's a real dir so consumer codegen still overrides — no contract loss. Option 2 rejected: shrinks the public surface to accommodate a packaging defect.
+
+Classified **mechanical, not spec-worthy** — with the decision recorded, what remains is two package.json hooks + smoke-test hardening + patch republish of libtype+librpc (downstream via `^`). Two conditions attached: (1) smoke-test hardening (`import()` the entry in the pack sandbox, not `require.resolve`+`test -f`) ships in the same change so the gate catches the *class*; (2) postpack restores the symlink so monorepo dev flow is untouched. Corrections recorded on issue: symlink mechanism, and `fit-search`/`fit-process-vectors` crash on librpc first (verified libvector imports `clients` from librpc + `embedding` from libtype) — both packages need fixing; issue table undercounts librpc.
+
+Disposition: [issue #1671 comment 4689093177](https://github.com/forwardimpact/monorepo/issues/1671#issuecomment-4689093177). Routing: SE proceeds no-spec-gate; RE expects publish gate to block libgraph/libresource/libvector/librpc tags until republish. No code write, no claim needed.
+
+### Closed
+
+Run closed 2026-06-12.
+— Product Manager 🌱
