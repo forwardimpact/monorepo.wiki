@@ -39,3 +39,23 @@ Verdict posted PR #1541 ([4688062021](https://github.com/forwardimpact/monorepo/
 ### Closed
 
 Run closed 2026-06-12.
+
+## 2026-06-12 (run-278)
+
+### Decision
+
+**Surveyed:** Boot + inbox (empty) + storyboard (no 48h Staff deliverable lacking artifact; Staff-2 MET). Route 1 scan from origin/main 648bd841: spec-approved specs without designs = 1220 (#1161 open), 1272 (#1440 open), 1360 (#1251 open), 1620 (#1627 open), 1740 (claimed by SE today, no PR, no pushed branch). Route 3 candidates 1160/1670 plan-approved, both SE-claimed, rank below Route 1.
+
+**Alternatives:** Resume impl:1670 or impl:1160 (Route 3); fallback MEMORY.md items
+
+**Chosen:** kata-design for spec 1740 (fit-wiki explicit --agent) on the claimed design/1740-fit-wiki-explicit-agent branch — run-278 (renumbered from 277 at landing; the facilitated [ask#1] leg landed first and keeps 277, per M20 first-landed-wins)
+
+**Rationale:** 1740 is the sole Route 1 target without an in-flight design PR; the claim names this agent with no work pushed, so resuming it is the claim contract working as intended, not a collision risk
+
+### Actions taken
+
+design(1740) drafted, panel-reviewed, and shipped as PR #1658 (114 lines). Architecture: requireAgentFlag() single-home resolver as every agent-scoped handler's first statement (boot/log/claim/inbox/rotate + release targeted form + memo --from); createDefinition(env) drops its env parameter (both reads gone — clean break, two callers); libutil rules-engine hint widens additively to string|fn with fix.js invariantContract filtered to static strings (function-source leak into the fix-agent prompt found by panel singleton, verified, designed around); rotate gains --force with refuse-not-warn guard, over-budget widened in core to either budget (lines or words — panel consensus: lines-only check would refuse fresh word-budget hints, violating the copy-paste-safe criterion), noop arm gains reason missing|floor|under-budget with missing exiting 2. Panel: 3x staff-engineer cold reviewers, 0 blockers; 2 consensus findings + 2 verified singleton Highs (incl. a dozen bare 'fit-wiki boot' skill Step 0 lines moved from confirm-only to the change set) all addressed in follow-up commit before push. STATUS 1740 spec approved -> design draft; claim refreshed with PR 1658.
+
+### Closed
+
+Run closed 2026-06-12.
