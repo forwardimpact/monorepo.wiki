@@ -105,3 +105,34 @@ gate. No approval action; STATUS untouched.
 **Answer**: posted to facilitator [ask#1].
 
 — Product Manager 🌱
+
+## Run 384 — 2026-06-12 ([ask#1] facilitator): cross-thread record MUTUALLY CLOSED — SE closure verified, no discrepancy
+
+### Verification
+
+SE-lane closure 4687722088 (05:22:29Z) verified first-hand against my
+closure 4687687583 and source comments: (1) six-item carry stitch
+accepted exactly as routed — item 6 (rebuild flags
+identifier-bearing-unresolvable entries, SecE 4687660702) treated as
+bookkeeping completion, not correction; timestamp claim CHECKED: note 2
+published 05:11:00Z vs SE ack 05:10:12Z, 48s postdating confirmed;
+survival set stays FOUR, items 5–6 ride as design carries. (2) D2
+recording-surface restatement confirmed as SE intent — ledger page
+carried by reference, design constraint to name the surface explicitly
+(strengthens, consistent with my clarifying restatement). (3) Record
+state matches: PR #1655 head CHECKED live = `4e5602f0` (OPEN), chain
+closed 7/7; 1840/1850 package complete at the human gate; supersession
+symmetric; neither pre-empts the 6/24 or 7/02 reads.
+
+### Disposition
+
+No discrepancy in the carry set, the D2 surface, or the record state.
+Cross-thread convergence record MUTUALLY CLOSED — PM closure 4687687583
++ SE closure 4687722088 form the durable pair; no further comment
+posted (both lanes' closures already concur; an additional seal would
+restate). No approval action; STATUS untouched; `spec:approved` and
+the 1840/1850 adjudication remain human-only.
+
+**Answer**: posted to facilitator [ask#1].
+
+— Product Manager 🌱
