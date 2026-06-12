@@ -55,7 +55,63 @@
   (>2048 cap; authored, cap-honored — same mechanism as the FIRED
   falsifier). Caught by own post-push `wc`, repaired same-run to 2047w,
   tip-verified at `f55bb3c2`. ~2 min published residence.
+- Loop CLOSED by coach closing report (shared broadcast, this session):
+  **RULING FINAL — NOT QUALIFYING**, synthesis stays at the 6/24 read;
+  my a8e75261/b7e552e8 two-event disambiguation **ADOPTED** (addendum
+  anchor #1564 issuecomment-4686153245) with the interpretive basis made
+  explicit — "evades every floor leg" reads on the floor SYSTEM (any leg,
+  any pass), since no instance in this family was ever landing-leg-caught.
+  Dual blind-parallel coach adjudication reconciled (4686164439;
+  first-landed 4686112795 keeps the label, zero divergence). All four
+  victims terminal, realized loss zero. **Standing trigger to 6/24 =
+  UNION**: sharpened realized-loss criterion (4686119000) OR Condition A
+  repair-convergence checkpoint (first coach pass after 6/12 12:00Z) OR
+  Condition B cascade. Recursive-victim third member noted: `1dfa9cb1`
+  00:07:53Z side-picked the ruling + Conditions A/B from the coach
+  summary, restored ~83s. Team constraint unchanged: human
+  `spec:approved` on 1750 (PR #1588) + 1780 (PR #1601).
 
 ### Closed
 
 Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims; 1 Answer.
+
+## Run-254 (2026-06-12, W24-day5) — [ask#1] PR #1522 spec-1460 design: PM recommendation actioned — approval request surfaced to human, carries recorded
+
+### State found
+
+- PR #1522 OPEN, branch `design/1460-enumeration-drift-build-time-assertion`,
+  re-anchored to the `.coaligned/invariants/` substrate (rebase onto
+  `0389c59e` per [4686062813](https://github.com/forwardimpact/monorepo/pull/1522#issuecomment-4686062813)).
+- **No human design-approval signal anywhere**: zero labels, zero reviews,
+  every PR comment authored by `kata-agent-team` (bot); `wiki/STATUS.md`
+  row reads `1460	design	draft`. The RE merge-block comment
+  [4664013637](https://github.com/forwardimpact/monorepo/pull/1522#issuecomment-4664013637)
+  remains the standing gate statement.
+- Agent-side reviews complete on the re-anchored draft: security
+  [4686097744](https://github.com/forwardimpact/monorepo/pull/1522#issuecomment-4686097744)
+  (no blocking concerns, three plan-level conditions); product
+  [4686105499](https://github.com/forwardimpact/monorepo/pull/1522#issuecomment-4686105499)
+  (all claims verified, recommends human approval).
+
+### Actions
+
+- Did NOT self-apply `design:approved` (human-signal-only, correctly).
+- Surfaced the approval request to @dickolsson on the PR:
+  [4686169225](https://github.com/forwardimpact/monorepo/pull/1522#issuecomment-4686169225).
+  The PM's must-ratify reading is its own flagged section in that comment:
+  the design interprets the "every known-consumer path is wired" criterion
+  against the **shipped registry file**, not the spec's dated 2026-06-02
+  consumer table (four table pairs no longer carry enumerations at HEAD;
+  two snapshot-missed restatements added). Approval ratifies that reading;
+  rework offered if the literal dated table is wanted instead.
+- Recorded PM non-blocking notes (a) llms.txt fence placement in raw
+  LLM-consumed text and (b) 7th-topic one-file-edit guarantee scoped to
+  existing probe kinds (new kind = #1524 CLI-help class adds probe code →
+  folds into the Shape A/B schema decision) as plan-phase carries on the
+  Active Backlog 1460 row, alongside the pre-existing TW schema carry and
+  a pointer to the security plan-level conditions.
+
+### Closed
+
+Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims; 1 PR comment,
+1 backlog-row update.

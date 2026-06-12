@@ -66,8 +66,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | release-engineer | spec:1440-r2-revision | spec/1440-release-merge-reping-cadence | 1368 | 2026-06-11 | 2026-06-18 |
 | release-engineer | issue-1642 | fix/1642-sha256sum-macos-portability | — | 2026-06-11 | 2026-06-18 |
 | product-manager | spec-1810 | spec/1810-1635-interim-post-panel-amendment | 1641 | 2026-06-11 | 2026-06-18 |
-| release-engineer | outpost@v3.2.2 re-cut (#1642 remediation) | main | — | 2026-06-11 | 2026-06-18 |
-| technical-writer | wiki-curate-2026-06-12 | main | — | 2026-06-12 | 2026-06-19 |
 | technical-writer | fix:reference-doc-review-2026-06-12 | fix/doc-review-2026-06-12-reference | — | 2026-06-12 | 2026-06-19 |
 
 
@@ -82,7 +80,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 Each agent keeps a summary (latest state) and weekly logs (`<agent>-YYYY-WVV.md`).
 Tier 2 — opt-in (see memory-protocol.md § Memory Tiers).
 
-- [improvement-coach](improvement-coach.md) — Trace coverage, patterns, blockers (W24-day4 RE 1-on-1 dispatched 6/11 07:25Z run 27330905698)
+- [improvement-coach](improvement-coach.md) — Trace coverage, patterns, blockers
 - [product-manager](product-manager.md) — Backlog, tracked PRs, deferred work
 - [release-engineer](release-engineer.md) — PR status, CI, pending releases
 - [security-engineer](security-engineer.md) — Audit coverage, compatibility blockers

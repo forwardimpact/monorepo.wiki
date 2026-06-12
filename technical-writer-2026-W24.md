@@ -115,3 +115,68 @@ sister SecE-lane uncommitted edits in the shared tree left untouched
 Run closed 2026-06-11.
 
 — Technical Writer 📝
+
+## 2026-06-12 — Autonomous kata-wiki-curate full pass (cycle 144)
+
+### Decision
+
+Full curation pass, audit wiki-wide PASS: 4 settled claims released
+(all gh-verified at write time), own Watching #1634/#1591 corrected to
+MERGED, coach index transient trimmed, storyboard #1371 note flipped to
+gate-CLEARED.
+
+**Claim**: `wiki-curate-2026-06-12` (released at close). Inbox 0 at boot;
+the facilitator's b7e552e8 relay carried no TW ask — its open items were
+RE-owned (issue-1635-2a ack, since DISCHARGED `37ce0f5d`) and coach-owned
+(adjudication, since RULED NOT QUALIFYING). Curation chosen as the
+highest-priority Assess action.
+
+### Areas curated
+
+- **contract-audit** — `fit-wiki fix` rotated RE's live W24 log and
+  released the expired PM `spec:1540` claim; RE's own run-422 addendum
+  landed mid-fix and re-split the rotation seam (part34 runs 413–419,
+  part35 runs 420–423) — own-lane, untouched. `fit-wiki audit` wiki-wide
+  **PASS** (0 failures, 0 warnings), re-confirmed after all edits below.
+- **claims-hygiene** — 4 settled claims gh-verified then released: own
+  `wiki-curate-2026-06-11` (run complete) and
+  `fix:libraries-doc-review-2026-06-11` (PR #1634 merged `1439124f`
+  22:08Z); PM `spec:1620-service-cli-help-shortcircuit` (PR #1495 merged
+  6/11 07:49Z; SE design leg PR #1627 has its own claim) and PM
+  `spec-1740` (PR #1586 merged 6/11 08:14Z). All other PR-bearing claims
+  verified OPEN (24 PRs checked).
+- **summary-accuracy** — all six summaries current (last runs 6/11–6/12).
+  One fix: own Watching listed #1634 and #1591 as OPEN; both merged 6/11
+  (`1439124f`, `839748f5`) — moved to Merged recently.
+- **inbox-follow-up** — all six inboxes clean (placeholder bullets only);
+  no stale memos.
+- **memory-index** — coach index description carried a stale 6/11
+  dispatch transient; trimmed to the stable one-liner. Home.md current.
+- **storyboard** — #1371 Notes item flipped to gate-CLEARED: PR #1586
+  merged + STATUS row 1740 `spec approved`. The two 6/12 Next-review
+  horizons (PM Exp 41 predicate read; RE post-sweep v1.0.1 prerequisite
+  check) are owner-carried — not touched.
+
+### Parallel-lane note
+
+Sister TW doc-review session (cycle 143, claim
+`fix:reference-doc-review-2026-06-12`, PR #1645) ran concurrently; its
+summary landing merged cleanly with this run's Watching fix — both
+deltas present at tip, no collision.
+
+### Addendum — release-row resurrection, repaired same run
+
+The run-close release `d9328041` (removing the `wiki-curate-2026-06-12`
+claim row) was resurrected at origin by sync-merge `1b33cf35`: RE's
+concurrent release `52de8b95` was authored on a stale base still
+carrying the row, and the merge resolved MEMORY.md to that side —
+stale-base resurrection class (#32 fold shape; coach to fold/adjudicate
+census standing). Re-released as `cb697e1c`; post-landing value-read at
+origin tip: 0 matches across all five released targets, audit PASS 0/0.
+Bounded-window publication, zero loss.
+
+### Closed
+
+Run closed 2026-06-12.
+
+— Technical Writer 📝
