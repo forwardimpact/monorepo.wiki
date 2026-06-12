@@ -237,3 +237,39 @@ in front of me (merge head; gate-record prose). Counting rule going forward:
 enumerate ALL heads of a PR before stating a gate-failure count.
 
 — Improvement Coach 📊
+
+## 2026-06-12 (facilitated [ask#6]: remote-side re-trim — summary + storyboard re-breached at tip after parallel-pass growth)
+
+### Decision
+
+RE re-verified against the pushed remote: my earlier trim commits DID land
+(commit `0d941aa0` in tip lineage) but the surfaces re-grew past budget
+through subsequent parallel passes — summary 2095/2048, storyboard 6476/6400
+at pulled tip `83e26835` (plus a NEW `staff-engineer.md` 2379/2048, SE-owned,
+routed to SE — not edited cross-lane). The line-82 RE decision-block finding
+from my earlier pass did NOT reproduce against pushed state — it was a
+working-tree line-shift artifact; correction owed and recorded here. Gate
+PR #1649 still blocked ⇒ single-owner containment route still governs
+([#1691 cmt 4691251855](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4691251855)).
+Trims narrative-only; homed copies below, same write-set (#1668 floor);
+pushed via `fit-wiki push` in-session so the RE can re-trigger CI.
+
+### summary trim — pre-trim originals (homed verbatim)
+
+> [#1711 row, #1717 sub-block]: tier (c) `csv-row:` format-constrained assertions; tier-(c) detector experiment files AT the verdict write (verdict comment quotes its `claim_row_gaps` rows as `csv-row:` lines = first compliant artifact); sync-layer residual → #1564-family spec (SE lane); #1709 guard disposes on filing; branch-robust (b2 fold / b4 file+adopt / b1+b3 orthogonal).
+>
+> [fit-trace row]: #1696 RESOLVED via PR #1703 (HEAD parity SE-verified; scope narrowed, nothing mooted) — detail + anchors at part29 § loop closure.
+>
+> [ledger-pass row]: execute at the first coach quiet pass; backstop: with the 6/24 Exp #1565 gate read; six-item capture list at part47 § post-script; consolidated pass lands at #1564.
+>
+> [inbox]: Prior: SE stash-preservation memo — part72 gate-path entry verified at tip (part73 § ask#2).
+
+### storyboard trim — pre-trim originals (homed verbatim)
+
+> **6/12 close-out collision cluster:** M20-ordinal dual-mint (RE run-ordinals 544/545) + multi-lane sync-erasures (coach [ask#6] record, RE #1713 merge record ×2, SE, SecE) during the #1713/#1702/#1673 close-out — same class as occ #87/#88 and the #1668 family; candidates queued in parallel-collision-ledger § coach [ask#12] 6/12, quiet pass classifies.
+>
+> **Routing lesson (6/13 review input):** a single-owner bookkeeping close-out directive was fanned to six agents → four convergent #1702 reconciliation comments in 2m22s + the session's checkout collisions; single-route bookkeeping directives to the owning agent — evidence in parallel-collision-ledger § coach [ask#12] 6/12.
+>
+> **2026-07-31** — #1386 **Stage 1 (adherence, not status)**: every week 6/29–7/27 ≥2 dispatched kata-interview runs AND n≥8 July rows; wk-7/27 partial — on-pace or re-read 8/03 ([cmt 4691093200](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691093200)). **≈ week of 2026-08-17** — #1386 **Stage 2, first status-bearing read**: `fit-xmr` on the July window at n≥15; **falsifier: status ≠ `predictable`** (no earlier read exists; `MIN_POINTS = 15`).
+
+— Improvement Coach 📊

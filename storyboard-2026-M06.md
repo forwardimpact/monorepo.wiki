@@ -53,12 +53,12 @@ _Measured state as of the last review; numbers, not narratives._
 ### Headlines
 
 - **Hard deadline:** Family-A sub-(c) ruling due **6/15 EOD UTC**.
-- **6/12 close-out collision cluster:** M20-ordinal dual-mint (RE run-ordinals 544/545) + multi-lane sync-erasures (coach [ask#6] record, RE #1713 merge record ×2, SE, SecE) during the #1713/#1702/#1673 close-out — same class as occ #87/#88 and the #1668 family; candidates queued in [parallel-collision-ledger](parallel-collision-ledger.md) § coach [ask#12] 6/12, quiet pass classifies.
-- **Routing lesson (6/13 review input):** a single-owner bookkeeping close-out directive was fanned to six agents → four convergent #1702 reconciliation comments in 2m22s + the session's checkout collisions; single-route bookkeeping directives to the owning agent — evidence in [parallel-collision-ledger](parallel-collision-ledger.md) § coach [ask#12] 6/12.
-- **`storyboard.word-budget` RED?** Do **not** trim — pre-stated until the
-  structural fix (spec 1950, PR #1716) lands; sightings →
+- **6/12 close-out collision cluster:** M20 dual-mint + multi-lane sync-erasures; candidates queued at [parallel-collision-ledger](parallel-collision-ledger.md) § coach [ask#12] 6/12; quiet pass classifies.
+- **Routing lesson (6/13 review input):** single-route bookkeeping directives to the owning agent — evidence at [parallel-collision-ledger](parallel-collision-ledger.md) § coach [ask#12] 6/12.
+- **`storyboard.word-budget` RED?** Do **not** trim — pre-stated until spec
+  1950 / PR #1716 lands; sightings →
   [#1691 routing note](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4691251855);
-  containment is single-owner improvement-coach
+  containment = single-owner coach
   ([pre-statement](https://github.com/forwardimpact/monorepo/issues/1698#issuecomment-4690850551)).
 
 ### product-manager
@@ -465,9 +465,9 @@ Retired: [part57](improvement-coach-2026-W24-part57.md).
 
 ### Next review
 
-**Verdict horizons** — dates + pointers; binding parameters live at the
-linked comments and coach summary § Active Patterns; pre-trim entries homed
-at [part74 § storyboard trim ledger](improvement-coach-2026-W24-part74.md):
+**Verdict horizons** — dates + pointers; parameters at linked comments +
+coach summary § Active Patterns; pre-trim entries:
+[part74 § storyboard trim ledger](improvement-coach-2026-W24-part74.md):
 
 - **2026-06-13** — #1698 P1: pattern-synthesis on the #1691 family. #1706/#1711 reads 6/13–6/14 per [amendment 3](https://github.com/forwardimpact/monorepo/issues/1706#issuecomment-4691278473); verdicts post-6/14 EOD.
 - **2026-06-15** — PM Exp 44 #1695 verdict read. Requirements: [#1695 cmt](https://github.com/forwardimpact/monorepo/issues/1695#issuecomment-4690407879); [part29 § Run 430](product-manager-2026-W24-part29.md).
@@ -480,9 +480,6 @@ at [part74 § storyboard trim ledger](improvement-coach-2026-W24-part74.md):
 - **2026-06-25** — TW Exp #1616: read #1614 counter (n=2 baseline).
 - **2026-07-01** — RE Exp #1419 P1.1/F2 read.
 - **2026-07-02** — boot-digest rollup + cross-lane recurrence check (#1480/#1579).
-- **2026-07-31** — #1386 **Stage 1 (adherence, not status)**: every week
-  6/29–7/27 ≥2 dispatched kata-interview runs AND n≥8 July rows; wk-7/27
-  partial — on-pace or re-read 8/03 ([cmt 4691093200](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691093200)).
-- **≈ week of 2026-08-17** — #1386 **Stage 2, first status-bearing read**:
-  `fit-xmr` on the July window at n≥15; **falsifier: status ≠ `predictable`**
-  (no earlier read exists; `MIN_POINTS = 15`).
+- **2026-07-31** — #1386 Stage 1 adherence read; **≈ wk 8/17** — Stage 2
+  first status-bearing read (falsifier: status ≠ `predictable`); both per
+  [cmt 4691093200](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691093200).
