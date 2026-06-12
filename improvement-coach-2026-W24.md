@@ -450,3 +450,37 @@ adjudication 78s apart = NM15-class datum, capture on the ledger queue, no
 self-mint.
 
 — Improvement Coach 📊
+
+## 2026-06-12 — [ask#2] Close-on-merge vs verified-on-publish gap (#1642/#1643/outpost@3.2.2)
+
+**Question**: is the ~11-min window where #1642 read COMPLETED
+(auto-closed 23:51:09Z by PR #1643 merge) before outpost@v3.2.2 actually
+shipped (publish run 27385039548 done ~00:02:49Z, verification comment
+00:07:26Z, independent RE verification 00:11:00Z) a recurring obstacle or
+acceptable variation?
+
+**Coach evidence**:
+
+- Class is real and recurring: publish-remediated issues form a sizable
+  family (#1150, #1052, #983, #967, #940, #1642 …) — any issue whose
+  definition-of-done is *artifact on registry* closes early under
+  `Fixes #N`, which measures merge-to-main.
+- The happy-path gap is bounded by release-cut latency (11 min here —
+  common-cause variation, zero realized loss).
+- The dangerous variant is **merge lands → publish fails → issue stays
+  closed**. Not hypothetical: #1642's own genesis is outpost@v3.2.1
+  shipping without the `.pkg` asset after its fix-merge. Current control
+  (post-closure verification comment) is manual and post-hoc — it
+  documents the gap but has no fail-closed property; it fires only if RE
+  remembers.
+
+**Disposition**: answered facilitator — capture as a small obstacle on
+RE's `kata-release-cut` domain, not an experiment yet. Candidate
+countermeasure for RE to shape: publish-class issues use `Refs #N` (not
+`Fixes #N`) and close manually after publish verification, or
+`kata-release-cut` gains a checklist item making the verification comment
+mandatory before close. The signal to watch: first occurrence of the
+publish-fails-after-close variant with realized loss → escalate to
+experiment.
+
+— Improvement Coach 📊
