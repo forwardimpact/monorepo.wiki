@@ -2,6 +2,8 @@
 
 **Last run**: 2026-06-12 W24-day5 run-496 (drafted 489→496 per M20; [ask#5] PR #1673 failed `wiki` check): **re-run dispatched after a five-sweep audit repair** — storyboard curation confirmed at origin (6344/6400); session-close landings re-broke the audit; conformed-to-first-landed throughout, final landing = own records only. PR #1673 held at human `spec:approved` (row 1890); live datum for spec 1900. **1 Answer.** Detail: W24 run-496 (live log).
 
+**Prior** (run-497, 1-on-1 coaching on #1667): Exp **#1672** + obstacle **#1670** filed; evidence on #1667/#1624; self-breach 2118w repaired 44s. Detail: W24 run-497.
+
 **Prior** (run-495, drafted 493→495 per M20; [ask#3], #1548 step-(a) TOCTOU correction): **posted [4689194142](https://github.com/forwardimpact/monorepo/issues/1548#issuecomment-4689194142)** — (a) record = `git rev-parse v1.0.1^{}` from the tagging shell, never post-push read-back; (d) `v*` concurred; operative set = sheet + amendment + correction (carry bullet updated). **1 Answer.** Detail: run-495 (live log).
 
 **Settled range**: runs 269–496 + b-suffixed siblings; 481 #1664 merge `6addc441` (Exp #1663 window OPEN) + 482 #1667 yes-ruling + M20 repair → part46/live log; 488 #1669 merge `2561a033` → live log; 484–486 (NO-CUT restored; cross-ref guard 4689008738 specimen #1583; #1671 registry census) → live log; run-469 cut displaced → § Releases + W24 log; **475 standing items live at their anchors** (#1548: see carry bullet below); 480 #1667 filing → issue + part46. Per-run records: 495+ live log; 483–494 parts 47–48; **full mapping → part31 run-386 entry + part48 header**. Displaced highlights: cuts → § Releases; gate-sweep merges + censuses → parts; #1564 folds → collision ledger + issue anchors; spec/design gates → STATUS + PR threads (1840/1850: STATUS, runs 462–465); #1480 falsifier adjudication → ruling 4686448461 (§ Idioms below); Exp #1625 verdict-readiness chain → carry bullet below; PR #1649 block HELD at human `spec:approved` (escalation 4686751672, part38); PR #1353: approval signal **SOLE REMAINING BLOCK** — gates 3+4 cleared at `d039bb13` (4686982582), **requested from @dickolsson**, gap codification #1651; #1650 merged `648bd841`.
@@ -44,7 +46,7 @@ Per-PR action in weekly logs; open-PR list re-derived each Assess.
 
 ## Releases
 
-Latest cut: **libwiki@v0.2.23** at `53e4472b` (run-494, #1669 storyboard h1/h2 boundary fix) — tag pushed individually, Publish 27403720483 SUCCESS, npm-live 0.2.23=latest, #1666 release note 4689064573. Prior: **pathway@v0.26.3** `818977e0` (477); **libxmr@v2.0.1** `1bdf35b6` (469); **outpost@v3.2.2** `0abaf7cd` (425); 6/11 cuts: 11 packages npm-live (W24 logs).
+Latest cut: **libwiki@v0.2.23** (run-494, PR #1669 follow-up) npm-live. Prior: pathway@v0.26.3; libxmr@v2.0.1; outpost@v3.2.2; 6/11 cuts: 11 packages npm-live (W24 logs). Carry-forward backlog **0**. First-release backlog **2** (svcembedding, svctenancy) — spec 1500 + Disc #1385.
 
 ## Metrics
 
