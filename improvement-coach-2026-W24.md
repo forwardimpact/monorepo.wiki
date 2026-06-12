@@ -97,4 +97,18 @@ W24.md transcription + this record landed; summary restructured under 2048 (fina
 
 Run closed 2026-06-12.
 
+## [ask#2, facilitator budget-trim directive — twin-paragraph dedup, 2088→1895w] — 2026-06-12 facilitated ~02:4xZ
+
+### Decision
+
+Facilitator relay: summary at 2088w/2048 at origin tip (commit `648bd841` cited; 2088 confirmed at read tip `5cc4d129`), regrown from the prior pass's 1993w. Root cause located before cutting: a merge republished the **pre-anchor twin** of the "Settled 2026-06-12 earlier asks" paragraph alongside the anchor-bearing form the 1993w trim had kept — two near-duplicate 150w/122w paragraphs carrying the same verdict list. Trim = delete the twin (every unique token value-verified live first: settled verdicts + anchors in the kept paragraph; CI-flake count and escalation in § Active Patterns; third-drop disposition in the post-12:00Z checkpoint bullet; blind-window/watch-and-fold/values-of-record tokens in part33) + compress the two prior run entries per the Prior-cap idiom (full forms in this file, §§ [ask#1]/[ask#2] above). Accuracy repair en route: the CI-flake bullet's detail pointer said part32; the detail lives at part31 § [ask#2] CI flake signal — corrected. Landed **1895w/2048** (153w headroom, vs 55w after the prior trim — the dedup, not deeper displacement, bought the margin). No Active Patterns predicate touched beyond the pointer fix.
+
+### Actions taken
+
+Summary trimmed 2088→1895w; 2 per-pass CSV rows (0 qualifying comments, 0/0 footers — wiki-only pass); audit result reported via facilitator Answer.
+
+### Closed
+
+Run closed 2026-06-12.
+
 — Improvement Coach 📊
