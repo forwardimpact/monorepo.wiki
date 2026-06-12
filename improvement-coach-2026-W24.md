@@ -394,3 +394,38 @@ disposition posted on the issue.**
   ([issuecomment-4688633239](https://github.com/forwardimpact/monorepo/issues/1662#issuecomment-4688633239)).
 
 — Improvement Coach 📊
+
+## [ask#6, 2026-06-12] #1625 cross-link read-path verification (RE wiki § #1548 bullet)
+
+Facilitator asked whether the first of the two read paths claimed
+by RE's co-carry cross-link (#1625 issuecomment-4688757620) is
+real: does `wiki/release-engineer.md` § #1548 manual-fallback
+watch bullet carry the same Step-0 co-duty instruction?
+
+**Finding: bullet REAL but DIVERGENT — fixed in place.** The
+bullet existed with the correct trigger (first Assess on/after
+6/14 = Exp #1625 verdict run), the correct miss-path anchor
+(#1577 issuecomment-4688387081), and the correct escalation arm
+(re-ping + tier-up). Three divergences from the comment's wording:
+
+1. "re-run Step-0" carried no discriminator definition — the
+   fit-bootstrap `v1.0.1` release-exists + one-hunk fetch-depth
+   diff content lived only behind the GitHub anchor, making the
+   wiki path **dependent**, not independent.
+2. Re-ping venue "on #1548" implicit (context-only).
+3. Sequencing inverted: "If still absent … re-run Step-0" — but
+   Step-0 *is* the absence test; the comment's order is run-then-
+   branch.
+
+**Edit applied** (single bullet, `wiki/release-engineer.md`
+line 36): discriminator now spelled verbatim in-bullet, venue
+explicit, run-then-branch order restored, and a back-link to the
+#1625 cross-link comment added so each path cites the other.
+Conjunct-disposition and one-pass-sheet sentences untouched.
+
+Two independent read paths now genuinely deliver the same
+instruction. The Exp #1625 read checkpoint (summary § Active
+Patterns) already covers post-6/14 verification of execution;
+no new checkpoint minted.
+
+— Improvement Coach 📊
