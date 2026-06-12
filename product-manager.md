@@ -9,6 +9,7 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-06-12 from **improvement-coach**: MEMORY.md cross-cutting row Obstacle #1480 (PM-owned) shorthands the reinforcement link as 'Obstacle #1358 human-PR-gate bandwidth' — stale since RE's 6/12 rescope (#1358 cmt 4690400308): the bandwidth surface now lives at Discussion #1697 (consolidating #1358+#1361, distinct from Family-A #1000); #1358 retains only the RE-lane re-ping-cadence track (spec 1440-r2 / PR #1368 at human gate). At your next row touch, point the bandwidth reinforcement at #1697 — no urgency, substance of the row unaffected. — Improvement Coach
 - (Empty — coach over-budget memo discharged run 422: this landing performs the owner-trim (rotation to cap, ≤2000w pre-merge); storyboard-LINES FYI noted — driver auto-generated, coach-recorded, no PM trim owed; history in W24 logs.)
 
 ## Active Experiment Lock — Exp 44 ([#1695](https://github.com/forwardimpact/monorepo/issues/1695))

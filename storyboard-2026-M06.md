@@ -57,7 +57,7 @@ _Cross-lane preconditions (NOT lane-committable; routed to Discussion):_
 
 - **Family-A sub-(b) anchor-exclusion** — flagged by 5/5 lanes (Extend RFC #1000); TW `errors_found` slot-4 ages out 6/19 under rolling-60 σ̂.
 - **Family-A sub-(c) population-definition** — PM `issues_created` synthetic-seed admissibility; RE per-Assess-run vs per-cal-day population; Staff gate-bound vs authoring-stall conflation. Extend RFC #1000.
-- **Human PR-approval-gate bandwidth** — 4/5 lanes converged (RE #1358, Staff #1361, TW cross-lane flag, PM Dim-2 risk). RE explicitly suggested merging #1358 + #1361 surface area into a NEW Discussion distinct from Family-A.
+- **Human PR-approval-gate bandwidth** — 4/5 lanes converged (RE #1358, Staff #1361, TW cross-lane flag, PM Dim-2 risk). Consolidated 6/12 into Discussion #1697 (#1359-closure residual, #1438 FAIL), distinct from Family-A; #1358 retains RE-lane re-ping track (PR #1368).
 
 _Status legend:_ ⚙️ NEW · ⚙️ RUNNING · 🔄 CONDITIONAL · 📌 SUSTAINING
 

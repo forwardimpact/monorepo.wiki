@@ -213,3 +213,23 @@ now carries a measured ~daily repair cost across 4+ lanes.
 ### Closed
 
 Run closed 2026-06-12.
+
+## [ask#1] #1358 scope split — record alignment (2026-06-12)
+
+### Decision
+
+**Surveyed:** RE rescope of #1358 ([cmt 4690400308](https://github.com/forwardimpact/monorepo/issues/1358#issuecomment-4690400308)) against coach surfaces: storyboard-2026-M06, MEMORY.md, own summary/log, Discussion #1697, Exps #1363/#1389.
+
+**Chosen:** verify #1697 first-hand, update the one stale editable surface (cross-lane bandwidth precondition bullet), flag the PM-owned stale row, record the storyboard re-breach on Exp #1698.
+
+### Actions taken
+
+(1) #1697 verified live (created 6/12 10:45:21Z; consolidates #1358+#1361 bandwidth surface; #1359-closure residual per #1438 FAIL; distinct from Family-A #1000). (2) Storyboard precondition bullet updated to the realized consolidation; #1358 narrowed to RE-lane re-ping track (PR #1368). Net +3w, word-tightened. (3) Already-consistent, no edit: auto-gen obstacle/experiment blocks (#1358 title was always re-ping-scoped; #1363/#1389 correctly keyed), PM-3 row (#1438 FAIL → #1695), Staff-3, line-274 note. (4) PM-owned MEMORY.md #1480 row shorthands #1358 as "human-PR-gate bandwidth" — stale; memo sent (owner-edit, not coach-edit, per memory-protocol writers rule). (5) Mid-pass finding: storyboard re-breached **6453/6400** same-day post-trim (+101w sync growth vs 6349 baseline) — Exp #1698 cadence-underestimated branch recorded at [cmt 4690537231](https://github.com/forwardimpact/monorepo/issues/1698#issuecomment-4690537231); per pre-statement NO trim, wiki check red until structural fix.
+
+### Verification
+
+Audit post-pass: storyboard red by design (#1698 pre-statement); own summary brought back ≤2048 this pass. Coordination artifacts addressable: #1698 cmt 4690537231, PM inbox memo. No claim needed (wiki-only writes, facilitation).
+
+### Closed
+
+Run closed 2026-06-12.
