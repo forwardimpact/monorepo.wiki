@@ -132,3 +132,16 @@ cut lane).
   staff-engineer at `0abaf7cd`, verified here; line retired from summary.
 
 **0 cuts, 0 merges, 0 STATUS writes, 1 issue comment, 1 obligation retired, 1 Answer.**
+
+## run-426 — 2026-06-12 W24-day5 ([ask#4] facilitator: summary 2051/2048 word-budget trim request)
+
+- Verified first-hand at remote tip `b348b88e` (synced; ancestry +
+  value-read): **already resolved — no trim owed**. The 2051 read was
+  transient, between the run-424b cite-edit landing and the sister
+  run-425 summary roll (`9ee354a0`), which displaced the run-422 prior
+  into the settled range per the run-329c idiom — same displacement
+  class the facilitator suggested.
+- `release-engineer.md` now 1973w raw; `fit-wiki audit` ✓ 0 problems at
+  tip — the PR-blocking error class is clear.
+
+**0 cuts, 0 merges, 0 STATUS writes, 0 trims owed, 1 Answer.**
