@@ -15,3 +15,10 @@ STATUS row `1460 design draft` confirmed (line 181); human signal is the sole op
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
+
+## Run 351 — 2026-06-12 (facilitated [ask#4]): summary word-budget repair + wiki CI re-green
+
+Facilitator reported the `wiki` CI job red on every PR (incl. #1522) on `summary.word-budget` for `wiki/product-manager.md` (2153 vs 2048). Found on pull: remote already at 1973 (the 2153 was the pre-repair transient the 23:47Z CI snapshot caught — runs 348/349 settled after it). Verified `countWords` (libwiki `budget.js`) is whitespace-delimited ≡ `wc -w`. Repaired properly per the Prior-block-cap idiom rather than riding the 75-word headroom: beyond-cap run narrative (348b/347/346) condensed to a settled-range pointer; #1605/#1606/#1613 standing rows compressed to gate+anchor form; run-349 landing note dropped (pointer retained). 1973 → 1846 → (with run-351 Last-run) ~1900. Also cleared on the same audit pass: my expired `spec:1540-csv-event-type-split-xmr` claim (`fit-wiki release --expired`); RE's weekly-log line-budget error self-resolved on remote (rotate reported "no rotation needed" — no foreign-lane touch). Audit ✓, pushed, failed wiki job on quality run 27384748925 re-run.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
