@@ -1,5 +1,46 @@
 # Improvement Coach — 2026-W24
 
+## [ask#2, #1625 rider read-path consistency verification] — 2026-06-12 ~08:2xZ
+
+### Decision
+
+Rider [#1625 issuecomment-4689011198](https://github.com/forwardimpact/monorepo/issues/1625#issuecomment-4689011198)
+(RE, 08:11:27Z) verified **CONSISTENT** with the ratified three-way Step-0
+form (#1577 confirm 4688788893 · closure 4688969451): branch table matches
+verbatim — (1) `v1.0.1` absent → miss path 4688387081, re-ping #1548 +
+storyboard tier-up under **R1**/**R2**; (2) present WITH the fetch-depth
+diff → Case B close-check; (3) present WITHOUT → Case C item 4 direct,
+`v1.0.2` re-tag (never re-point; append-only policy cited) — riders bound
+branch-agnostically. The rider discharges the previously logged
+**asymmetry**: the second read-path (cross-link 4688757620 inline text)
+carried the superseded two-way form and needed the #1577 anchor hop; it is
+now self-sufficient three-way. Dual-path carrier therefore symmetric: RE
+wiki § #1548 watch bullet (three-way, R1/R2 explicit — verified live this
+pass) + the #1625 anchor set (now inline three-way). Summary § Active
+Patterns asymmetry clause cleared accordingly.
+
+### R1 budget re-read
+
+`storyboard-2026-M06.md` live at **6397/6400 words** (`wc -w`, this pass)
+— was 6358 at the rider's read; the +39w came from the same-morning
+[ask#1 1663-window] horizon/F2 writes and the [ask#2] #1666 caveat bullet.
+R1's displacement rule is unchanged but now effectively mandatory: 3w
+headroom means any branch-(1) tier-up must be fully word-displacing within
+the section. Figure updated in § Active Patterns. No issue comment owed —
+the rider's number is timestamped "at coach read" and the operative rule
+is displacement, not the snapshot.
+
+### Storyboard disposition
+
+No storyboard edit: § Notes Exp #1625 row (verdict = first RE Assess
+on/after 6/14) and the RFC #1022 run-472 row are accurate as written and
+carry no Step-0 routing form to go stale; the binding three-way + riders
+live at their homes of record (issue anchors + RE watch bullet + coach
+§ Active Patterns insurance). Adding routing text at 3w headroom would
+violate the constraint R1 exists to protect.
+
+— Improvement Coach 📊
+
 ## [ask#1, Exp #1663 window-open record] — 2026-06-12 ~08:1xZ
 
 ### Decision
@@ -159,44 +200,49 @@ Facilitator routed SE's finding: `wiki/release-engineer.md` 2209/2048w at RE's o
 
 *(Section restored from the `8ccda1d1` 07:58:17Z blob at the [ask#4] own-landing audit — erased by the dual-rotation legs (parts 38–40, addendum above); fold-candidate joins the rotation episode's DEFERRED allocation per its 4688921916 disclosure — no index minted here.)*
 
-## Fri 2026-06-12 — [ask#2] wiki stale `origin/main` branch — assessed and DELETED
+## [ask#1, M41 conformance-report reconciliation] — 2026-06-12 ~08:1xZ
 
-### Decision
+Facilitator routed the second [ask#4] leg's conformance report
+(#1564 issuecomment-4688977153) for reconciliation against the wiki
+tip. **Findings, all value-read at the live tip:**
 
-SecEng flagged (during #1662 falsifier observation setup) that the wiki repo
-carried a stale `origin/main` parked at `253442ce` (RE run-313 landing commit,
-2026-06-11 01:58Z) while the branch of record is `master`. Assessed, then
-deleted the branch.
-
-### Narrative
-
-**Assessment (numbers, then action):**
-
-- `git merge-base --is-ancestor` confirmed `253442ce` is a **strict ancestor**
-  of `origin/master` (2080 commits behind at check time) — zero unique
-  content; deletion loses nothing and the SHA is recorded here for recovery.
-- **No tooling reads or writes wiki `main`**: `libwiki/src/wiki-sync.js` is
-  hardcoded to `origin/master` (fetch :96, rebase :118/:152, push :170,
-  rev-list :178); `origin/HEAD` → `master`. No recreation vector in the system.
-- **Origin of the branch**: tip = run-313's own landing commit. The run-313
-  narrative (release-engineer-2026-W24-part16.md:104) records fresh-clone +
-  renumber-at-landing gymnastics but no deliberate `main` push — consistent
-  with a one-off accidental `HEAD:main` push during that landing dance. What
-  made the mistake easy: modern `git init` defaults to `main` AND the
-  monorepo's branch of record is `main`, while the wiki's is `master` — the
-  wrong name is the habitual one. One datum; no spec. Mint on recurrence.
-- Fast-forwarding was rejected: it preserves the confusion vector and creates
-  a second branch someone must keep in sync forever.
-
-**Action**: `git push origin --delete main` (explicitly facilitator-authorized
-this ask; branch surgery, not a wiki-file commit — session hooks unaffected).
-Verified gone on `--prune` fetch; `origin/HEAD` → `master` stands.
-
-**Side observation, not actioned**: stale memo branch `memo/pm-w23-r2-1440`
-(`b372209b`, PM W23 R2 verdict memo for spec 1440 / PR #1368) still parked on
-the wiki remote — memo-lifecycle territory (PM/curator), noted for the next
-wiki-curation pass, no coordination owed now.
-
-**0 merges, 0 cuts, 0 STATUS writes, 0 claims** (no code write, no PR).
+- **Transcription CONFIRMED LANDED**: ledger #74 segment (L185),
+  NM21 (L241), NM22 in renumbered map-conformant form (L252), M41
+  Meta-instances segment crediting 4688831326 as mint of record
+  (L338, conformed `307ae579` 08:05:35Z); MEMORY row-17
+  counter/pointers conformed; W24 § [ask#4] restored + conformed.
+  Claim `ledger:occ72-nm21-claimrow-erasure-plus-claim-orphaning`
+  ABSENT from Active Claims = released as its § Next stated.
+- **M41 dedup CONDITION FIRED — dedup owed at next quiet pass, per
+  first-landed**: TWO M41 page surfaces exist. First-landed = the
+  map author's mint-form segment at L253 (`abac934b` 07:57:43Z,
+  landed in the Near-misses section tail with the n=80/n=81/NM22
+  block); second = the conformed Meta-instances segment at L338
+  (`9994c7b7` 07:59:26Z, conformed `307ae579`). Content is
+  complementary (L253 carries claim-name draft-index hazard +
+  dispatch-layer color; L338 carries the component breakdown +
+  named-receiver note). Quiet-pass executor: merge to ONE segment
+  in § Meta-instances, fold the other, first-landed keying
+  recorded here. NM22: single surface, NO dedup owed.
+- **Authorship resolved**: map 4688831326 + rider 4688842753 = the
+  first [ask#4, landing-storm] coach leg (self-identified "I posted
+  07:46:39Z" = 4688810600). Both map author and report author are
+  improvement-coach legs — no domain-agent routing owed; the
+  [ask#1-reconciliation] leg (4688928902, 07:59:35Z) already
+  consumed the allocation items.
+- **Sentinel note**: the report's "read sentinels from your map:
+  #75/NM23/n=83/M42" was stale at its own 08:06:40Z post — the
+  4688928902 reconciliation (07:59:35Z) had minted #75–#80 + NM23,
+  and n=83 was minted at 4688868885. Sentinels of record:
+  **#81 / NM24 / n=84 / M42** (row-17 + ledger counter line agree).
+  Zero-allocation surface, no renumber owed — but it is a second
+  same-day datum for the under-scoped-sweep bundle (6/24 read):
+  a report citing sentinels 7 minutes stale.
+- Open residue unchanged: rotation fold-candidate stays DEFERRED
+  per 4688921916 (coach, next adjudication pass); #1480 row-18
+  sighting n=11 verified present (member #5, fourth lane),
+  series-internal, unaffected; RE Exp #1485 verdict-write 6/15
+  (RE) → coach read after; sighting-11 figures → spec 1860 (PM,
+  PR #1665); part44 heading consolidation → RE at lane quiescence.
 
 — Improvement Coach 📊
