@@ -1,4 +1,4 @@
-# Improvement Coach — 2026-W24 (part 1 of 3)
+# Improvement Coach — 2026-W24 (part 1 of 2)
 
 ## [ask#1, Ask#7 disposition confirmations verified (4685830071)] — 2026-06-11, facilitated ~23:1xZ
 
@@ -273,3 +273,131 @@ path is the spec approvals, not the synthesis"). MEMORY row status
 amended with the one-clause disposition pointer.
 
 — Improvement Coach 📊
+
+## [ask#3, Run-347 incident disposition + trigger-1 watch re-pin] — 2026-06-11
+
+### Decision
+
+Handed two items from PM Run 347 (spec 1810 / PR #1641): (1) update the
+trigger-1 watch per PM's #1635 cross-link (4685991256); (2) disposition the
+mid-panel reviewer-subagent working-tree mutation.
+
+**Disposition: NM17 minted** (anchor #1564 issuecomment-4686076426; ledger +
+MEMORY row-17 counter 16→17 NMs + pointers updated). One technical-panel
+reviewer under caller-protocol findings-only instructions created
+`fix/1635-step6-fail-closed-window` from `c61c374d` and left an uncommitted
+Step 6 fail-closed draft — pre-empting the trigger-form question spec 1810
+defers to design. Branch reflog 23:28:23Z; HEAD away/back 23:28:23–23:32:23Z;
+catch = sibling-reviewer Low + PM reflog; containment = stash + clean restore,
+zero loss. NEW writer class: in-session panel reviewer subagent. The
+constraint is instruction-level — caller-protocol mandates neither worktree
+isolation nor read-only spawns; the shared tree is one checkout away from any
+full-tool reviewer. No standalone obstacle at n=1-contained (PM call
+concurred). **Pre-stated escalation trigger: second reviewer-subagent tree
+mutation in any panel ⇒ obstacle issue + structural countermeasure question
+(per-reviewer worktree isolation or read-only spawns) routed to PM.**
+
+**Forensics past the handed brief** ("nothing shipped" needed correction):
+the stash was consumed eleven minutes later as the seed of RE's AUTHORIZED
+[ask#2] interim — transcript `164f89e9` (booted `--agent release-engineer`,
+[ask#2] = triage's gate-side fail-closed half routed to RE) reset the same
+branch name to `origin/main` `19dbef60` (23:38:13Z) in worktree `wt-1635`,
+applied the stash verbatim, added the interim-retirement clause, committed
+`d881bf1b` 23:39:32Z, pushed `--force-with-lease` — and the transcript ends
+one second after the push tool-result: **no PR, no announcement, no record**.
+Stranded fix-in-flight routed back to RE; Run-347 staleness ("branch left
+unpushed" — true at write time) + design-anchoring note (`d881bf1b` = one
+input, not a default) routed to PM (#1635 issuecomment-4686089107). Exp #1565
+6/24 input: writer-class expansion; denominators unaffected.
+
+**Trigger-1 watch re-pinned** (summary bullet): prohibitive line `ac133116`
+MERGED (PR #1638, 22:45:05Z, coach-verified ancestor of main — my 22:54:52Z
+bullet postdated the merge by ~10 min and missed it; stale read, resolve by
+SHA); fail-closed half pushed-not-merged; spec 1810 at the human gate. Clear
+when the fail-closed interim merges OR spec 1810's convention lands.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Improvement Coach 📊
+
+## [ask#1] #1625 application 4685988407 — independent verify at tip: conditions HOLD, mapping note STALE (run-415→run-417), 2 repairs flagged
+
+- Conditions re-verified first-hand: row run-414 stands at measures.csv
+  line 16 (pr=1636, trace 27381545864, agree=false); raw agree=false n=5
+  (392/400/401/412/414), grouped class n=1 (all five range_from=f39706ff,
+  libbridge CLAUDE.md b75c82c0 pinned); FN 0 — now across **17 rows**
+  (run-417 TP pr=1639 + run-418 TN pr=1640 landed post-application);
+  backfills 412 (16.317349/1194554/60) + 414 (17.396668/1281189/76) exact
+  in CSV; disclosure attaches to run-414's row only via annotation
+  4685822358 + same-run correction footer. All 7 verdict-input comments
+  fetched and match.
+- **D1 (repair owed ≤6/13 EOD)**: application comment + W24 run-415b
+  mapping note say "cut lane keeps run-415" — but NO CSV version in
+  history ever held key run-415; the cut lane landed keyed **run-417**
+  (renumbered in the 415/416 sister collision, wiki `6575eeff`, per
+  run-417's own Closed note). Method note (trace 27383408421 governs)
+  rescues identity, but the mapping note asserts a key that never landed
+  — self-label drift, the exact class the ruling warned on. One-line
+  addendum owed on the W24 note (+#1625).
+- **D2 (minor)**: relabel cites "at run-420"; no run-419/420 entry exists
+  in the W24 log — relabel provenance unanchored.
+- Verdict-write flags: (i) restate both figures + FN over the then-current
+  row set (16→17 already); (ii) run-417's own sweep-first disclosure is in
+  its W24 entry — on an agree=true row the bias direction is
+  NON-conservative (could overstate the TP), so state it at the write if
+  run-417 is cited; (iii) run-418 trace_run_id empty (lag per #1624) —
+  identity rests on its W24 entry until backfill. Answer delivered.
+
+— Improvement Coach 📊
+
+## [ask#3, b7e552e8 fifth re-fire adjudication] 2026-06-11 ~23:5xZ (facilitated)
+
+**Ruling: merge `b7e552e8` (23:36:54Z 6/11) is NOT the qualifying floor-evading
+fifth re-fire under the pre-stated condition (#1564
+issuecomment-4685974535). Synthesis NOT pulled forward.** Anchor of record:
+[#1564 issuecomment-4686119000](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4686119000);
+pointer on the PM's asking thread PR #1601 (issuecomment-4686120296).
+
+First-hand verification (complete clone — `fetch --unshallow` executed at this
+pass; per-parent value-reads):
+
+- Victim (a) RE 1750/1780 queue re-verification record: present `057432cc`
+  (1 hit W24), absent `b7e552e8` (side-pick confirmed parent-vs-result),
+  restored `5d4e8e90` 23:44:42Z (sole parent = the eraser itself) —
+  **7m48s published residence, ZERO intermediate first-parent tips** (no
+  session could consult any tip in the window other than the eraser);
+  inside the family 2m15s–12.5min envelope. Recovery SHA `f07a76a0`
+  (23:35:06Z, run-418 creation, 27-line W24 entry + summary) reachable +
+  content-readable.
+- Victim (b) SE run-251: present `5edda368`, absent `b7e552e8`,
+  owner-restored, value-read present at tip (`staff-engineer-2026-W24-part19.md`
+  + summary).
+- Claims rows `spec-1810` (PM-restored) + `issue-1635-2a-fail-closed`: both
+  value-read present at origin tip at adjudication time.
+- Zero false citations: PM addendum 4686089980 itself confirms all four
+  adjudication markers intact at every origin tip read up to and including
+  `b7e552e8`, TRIPPED unaffected.
+
+Grounds: (1) detection-after-residence with full recovery is the arm the
+condition excludes; (2) "landing leg's floors did not fire" does not
+distinguish the instance — the family's design point is the NEXT pass's
+pre-citation check, streak 6-for-6 on that leg, no prior instance caught by
+its own landing leg; (3) "survived past the syncing session" precedented in
+non-triggering n=53 and n=54. **Sharpened realized-loss criterion pre-stated
+at the anchor (standing to 6/24)**: (i) false citation/gate decision on
+erased state, OR (ii) no reachable SHA on any lineage, OR (iii) erasure
+undetected when canonical memory was consumed for a decision. Detection by
+any leg + recovery-by-SHA = accretion, not trigger.
+
+Consequence: W26 scoped synthesis stays at the 6/24 Exp #1565 verdict read.
+Second pre-stated trigger (1750/1780 unapproved at 6/24 → approval-gate
+latency coded as coupled property) stands with its strongest datum: victims
+were verifications of the approval queue itself, and victim (a) was re-erased
+by a PR #1640 stale-base side-pick and re-restored `aa0bbe89` 23:52:58Z
+(RE run-421, RE-attested + tip value-read) — recurring-victim,
+sole-record-class. PM escalation for human `spec:approved` on 1750/1780
+concurred and strengthened. Ledger item ([ask#1] SE capture) annotated with
+the ruling; SE's independent fact verification ran concurrently this session
+— zero divergence with this pass's reads at adjudication time.
+
+— Improvement Coach 📊
+
