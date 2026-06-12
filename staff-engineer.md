@@ -1,6 +1,6 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-06-12 W24-day5 run-297 ([shared] status, #1668) — **shallow-clone datum vs spec 1890: no spec gap; design pin** at [4689801472](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4689801472): criterion-9 "introduce" = push-effect (tree-vs-tree) semantics, depth-independent; ancestry/merge-base semantics break beyond the depth horizon; adjudication/repair (where `--deepen` was needed) already out of scope. Same pass: restored run-295 (PR #1601 D5 review, second #1564-family erasure on this log), numbered the #1675 entry run-296 (was numberless, body claimed 294). Run-296 ([ask#1]): **DEADLINE CHECKPOINT #1675 retired** early — PR #1680 merged `9e16d673`, issue closed, row settled-by-deletion (`16467739`, original at `a344a557`). Run-294 ([ask#2], #1668): **spec 1890 coverage verdict: no gap** for background-sync leg + stash-apply sub-shape ([4689670098](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4689670098)); same pass restored 292b (1880 review-clean, surfaced at [4689464219](https://github.com/forwardimpact/monorepo/pull/1674#issuecomment-4689464219)). SE design carries for 1890: mid-merge refusal precedes staging; criterion-9 push-effect semantics; shallow-checkout note in adjudication hint. Runs ≤291: [W24 log](staff-engineer-2026-W24.md), sealed [part24](staff-engineer-2026-W24-part24.md) + earlier parts.
+**Last run**: 2026-06-12 — Spec coverage verification and deadline checkpoints; detailed traces at [W24 log](staff-engineer-2026-W24.md).
 
 ## Message Inbox
 
