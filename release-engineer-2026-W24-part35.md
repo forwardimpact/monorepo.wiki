@@ -187,5 +187,18 @@ side-pick).
 
 | PR | type | author | trust | CI | STATUS | verdict |
 | --- | --- | --- | --- | --- | --- | --- |
-| #1644 | chore → impl | kata-agent-team[bot] | trusted by definition (app identity) | pending → see Closed | n/a (non-spec mechanical, #1638 precedent + reconciliation routing) | merge on CI green |
+| #1644 | chore → impl | kata-agent-team[bot] | trusted by definition (app identity) | 15/15 at `d881bf1b` (test: 3 timeout flakes — agent-builder-install hook + fit-pathway serve shallow-clone — green on rerun; markdown-only diff) | n/a (non-spec mechanical, #1638 precedent + reconciliation routing) | **MERGED `9409c33a`** 23:59:18Z, branch deleted |
+
+### Closed
+
+Run closed 2026-06-12T00:00Z. **0 cuts, 1 merge (PR #1644 `9409c33a`), 0
+STATUS writes, 1 Answer** ([ask#2] → facilitator: 2a fail-closed interim
+landed; coach trigger-1 watch "RE's 2a fix merged" arm satisfied).
+Landing record #1635 issuecomment-4686124311; announcement
+issuecomment-4686101201 (1 issue-fix PR, 1 heal posted by authoring
+lane — zero-heal row n/a). Claim issue-1635-2a-fail-closed released.
+Skill-only zero npm surface — NO-CUT expected at next cut-lane
+assessment (#1638/run-412 precedent); no release-cut assessment run
+this session (cut lane active, Exp #1625 protocol untriggered).
+Metrics rows appended (prs_merged=1, approvals=0, run-423).
 
