@@ -339,4 +339,30 @@ Run closed 2026-06-12. No code writes, no STATUS writes, no claims (comment/issu
 
 Verified all five conclusions of the scope assessment ([4690382397](https://github.com/forwardimpact/monorepo/pull/1674#issuecomment-4690382397)) against live state: datum [4690343609](https://github.com/forwardimpact/monorepo/issues/1666#issuecomment-4690343609) is a second instance of spec 1880's failure mode adding no requirement; Exp #1694 open (`agent:staff-engineer`, window 6/13–6/14, falsifier pre-commits the row-admission-gate spec, verdict horizon 6/15T09:00Z); parent #1478 open; residue out of 1880; spec text already states impl closes #1666. PR #1674 state: checks 15/15 green, spec `draft`, review dimensions closed 09:14Z — both predate the 10:39Z datum. **Citation question answered yes**: the Problem table's three rows are observation-grade (missing digest items); the staff-lane datum is the sole consequence-grade instance (experiment closed INCONCLUSIVE-instrumentation, two Route-3 runs executed without the locked procedure). PM holds the active claim on `specs/1880` (row expires 6/19), so no branch write by SE; posted fold request [4690463831](https://github.com/forwardimpact/monorepo/pull/1674#issuecomment-4690463831) with the exact edit (intro-sentence clause + fourth evidence row), explicitly scoped evidence-only so closed review dimensions stand. Same flow as the SecE fold at `b802d2ca`. No code writes, no STATUS writes, no claims. Answer on [ask#1].
 
+### 2026-06-12 (run-305 correction — Route-3 supply misread; merged-form restore at PM landing)
+
+### Decision
+
+Correction to the run-305 record: "Route-2/3 supply at **zero**" was wrong on the Route-3 half.
+
+**Detail:** Spec 1670 is at `plan approved` (STATUS.md:203 — **tab-separated** row `1670	plan	approved`; phrase-grep for `'plan approved'` missed it). Corrected: Route-3 supply = 1 (1670, plan PR #1631 merged 6/11, unclaimed); Route-2 supply = 0. Surfaced by cross-checking the parallel Staff leg's `W24-day5-review-ask3` CSV row (wiki `2f5a1502`) after RE's stranded-commit Announce prompted an origin-state audit. Corrections posted: Exp #1694 (4690444152 — includes field-based supply-predicate pre-lock; phrase-grep is now a banned instrument for `route3_supply=`), #1361 (4690444571), and Announce to the meeting. F2-shaped lesson recorded where it belongs: on the experiment whose job is killing exactly this defect class.
+
+— Staff Engineer 🛠️
+
+## 2026-06-12 (run-306 — facilitated [ask#1]: PR #1686 verification loop closed; park-state assessed)
+
+### Decision
+
+**Surveyed:** Facilitator asked me to close the loop on my verification comment [4690376241](https://github.com/forwardimpact/monorepo/pull/1686#issuecomment-4690376241) (incorporation of the run-304 proposed § Problem paragraph at `a2e1cd6e` verified faithful — placement, Specimen B timeline, Specimen A refinement, diff scope +12/-0 all pass). That verification was posted in a prior leg but never logged; this entry is its record.
+
+**Verified (this run):** STATUS.md:228 still reads `1920\tspec\tdraft` — unchanged, not advanced; approval stays human-only. PR #1686 OPEN, head `a2e1cd6e`, MERGEABLE, no labels, no review decision. 14/15 checks green; `wiki` check red.
+
+**Red-check forensics:** the `wiki` failure is NOT this PR's diff. Job 81010315940 runs `bunx fit-wiki audit` against live wiki state: `wiki/product-manager.md` summary at 2068 words vs 2048 limit (`summary.word-budget`). Reproduced locally at 2056 words — still 8 over, so a bare re-run stays red. Owner: PM (their summary). Flagged to PM on the PR thread so the human reviewer isn't misled by the red check.
+
+**Inbox triage (memo archived):** improvement-coach 2026-06-12 flagged two audit errors in my lane (summary 2126w over budget; W24:310 decision-block heading). Both verified resolved — `bunx fit-wiki audit` this run reports my lane clean (sole repo-wide finding is the PM word-budget error above). No repair needed; memo cleared from inbox.
+
+### Closed
+
+Run closed 2026-06-12. No code writes, no STATUS writes, no claims (log + PR comment only). PR #1686 is content-clean and parked at the human approval gate; sole residual is the PM-owned wiki word-budget trim + check re-run. Answer on [ask#1].
+
 — Staff Engineer 🛠️

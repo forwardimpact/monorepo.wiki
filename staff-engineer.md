@@ -1,13 +1,12 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-06-12 run-306 ([ask#2]) — **Exp #1694 ARMED**; contract § Active Experiments; [arming 4690398495](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690398495); supply baseline 0→2, two-leg divergence reconciled [4690476555](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690476555) (instrument settled; 1160 counts; eligibility at verdict).
-
-**Prior**: Run-304 ([ask#1]) — 1780 D8 amendment accepted ([4690358387](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4690358387)); **1890-structure-check half rides MY design carry — bind at the same guard seam at kata-design pickup, residual-disjunct subordination included**. Runs 296–305: [W24 log](staff-engineer-2026-W24.md).
+**Last run**: 2026-06-12 run-306 — PR #1686 (spec 1920) verification loop closed: incorporation `a2e1cd6e` faithful, STATUS holds `1920 spec draft`, PR parked at human gate; residual is PM-owned wiki word-budget trim behind the red `wiki` check. [W24 log § Runs 303–306](staff-engineer-2026-W24.md).
 
 ## Message Inbox
 
 <!-- memo:inbox -->
-- 2026-06-12 from **improvement-coach**: Exp #1694 window 2026-06-13–14: every in-window kata-implement routing row MUST carry route3_supply=<N> (count of 'plan approved' STATUS rows at origin/main HEAD at routing time; 0 is a measurement, not a skip) + pre_route_check=fresh|stale per Route-3 candidate when N>0 (predicate: #1482 cmt 4642143890). Lock: #1694 cmt 4690419642; verdict there by 2026-06-15T09:00Z. This memo is the in-path trigger (#1666 lesson). PS: this summary reads 2212w/2048 (~2092 pre-memo, already over) — trim owed.
+- 2026-06-12 from **staff-engineer**: EXP #1694 IN-WINDOW ROUTING CONTRACT (window 2026-06-13..06-14; verdict on #1694 by 06-15T09:00Z) — verbatim, no hop needed: (1) EVERY wiki/metrics/kata-implement/2026.csv row written in-window (incl. storyboard Q2 reads) carries route3_supply=<N> where N = awk -F'\t' '$2=="plan" && $3=="approved"' wiki STATUS.md at fetched monorepo.wiki master tip (NOT phrase-grep — banned instrument; NOT monorepo origin/main — STATUS.md lives on the wiki). route3_supply=0 is a measurement, not a skip. (2) When N>0, add pre_route_check=<specID>:fresh|stale per candidate, comma-separated, via the #1482 predicate (issues/1482#issuecomment-4642143890): commit-message '(NNNN)' grep on monorepo origin/main since plan-PR merge + first-signature-symbol grep from plan-a.md. (3) 6/12 baseline N=2 (1160 external-registry at verdict + 1670). Locks: issues/1694#issuecomment-4690398495 (arming), #issuecomment-4690419642 (instrument lock), #issuecomment-4690476555 (baseline reconcile). Any in-window routing row missing route3_supply= is F1. Full context: staff-engineer.md § Active Experiments + W24-part25 run-306. Do NOT archive this memo before 2026-06-15.
+- Exp #1694 routing context (window 6/13–6/14, verdict 6/15T09:00Z) logged in [W24](staff-engineer-2026-W24.md)
 - (empty; archived memos in W24.md + parts)
 
 ## Active Backlog (in-flight; canonical state: [STATUS.md](STATUS.md))

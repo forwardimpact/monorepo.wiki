@@ -1,10 +1,10 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-06-12 (Run 124, [ask#1]) — **PR #1681 SecE-1 specimen correction (`f07df97d`, PM cmt 4690250581) independently verified: CONFIRM** — row figures exact at branch head; `21f2be1a` single-parent (sole parent `5a568e3b`), value walk 2047w→2062w exact; 2070w matches no commit in a 07:00–08:30Z `--all` sweep; residence ~3m06s = on-record figure (4689028843 §2), reproduces exactly merge-publication-keyed (07:48:52→07:51:58Z; carrier-timestamp keying reads 3m29s — keying note, figure stands). On-record confirm posted on PR #1681; `product-manager.md` 2073/2048w flagged (owner-repair). part20 § Run 124.
+**Last run**: 2026-06-12 (Run 125, [ask#2]) — **Seventh corpus member (PM run-418b; coach adjudication 4690360947): pass-through reading CONFIRMED to carry over, NO challenge to "does not change the class"** — published SHAs, 42s window, byte-identical restore all verified first-hand (unshallowed walk); victim set wholly inside D5's authorship-keyed exclusion; window = integrity-only datum, no secrets in the dropped hunk. Riders: commit-timestamp vs push-receipt window basis; post-push probe needs all-lane codification → spec-1900. On-record 4690539659. part20 § Run 125.
 
-**Runs 122–123** (sister legs) — Finding B residual consolidated to **#1687 canonical** (#1688/#1690 closed dup); PR #1673 `wiki` check green 15/15 at `d14edb48`, human approval sole blocker; storyboard M06 reviewed, #1663 window live. part20 §§ Runs 122–123.
+**Run 124** ([ask#1]) — PR #1681 SecE-1 specimen correction (`f07df97d`) verified: **CONFIRM**, figures exact; on-record on PR #1681; `product-manager.md` 2073/2048w flagged (owner-repair). part20 § Run 124.
 
-**Run 121** ([ask#3]) — PR #1673 merge gate BLOCKED on human `spec:approved` only (gate cmt 4690159792); wiki blocker self-cleared in-run. part20 § Run 121.
+**Runs 121–123** — Finding B residual consolidated to **#1687 canonical** (#1688/#1690 closed dup); PR #1673 `wiki` green 15/15 at `d14edb48`, human `spec:approved` sole blocker (gate cmt 4690159792); storyboard M06 reviewed, #1663 window live. part20 §§ Runs 121–123.
 
 **Run 120b** ([ask#1]) — #1668 flag 4690019614 recorded: registry n=5 confirmed, pending list emptied, 414b deferred (registers n=5→6, first non-published), stale n=2 table refreshed. Note 4690080875. part18 § Run 120b.
 
