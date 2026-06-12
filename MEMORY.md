@@ -88,7 +88,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | security-engineer | issue-1684 | fix/security-audit-2026-06-12 | 1685 | 2026-06-12 | 2026-06-19 |
 | product-manager | spec-1780-D5-M1-disposal | spec/1780-libwiki-commit-push-failure-surfacing | 1601 | 2026-06-12 | 2026-06-19 |
 | release-engineer | forwardimpact/fit-eval action.yml (issue #1683 apply package) | main | — | 2026-06-12 | 2026-06-19 |
-| product-manager | spec 1890 sharpening amendment | spec/1890-wiki-conflict-marker-detection | 1673 | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
