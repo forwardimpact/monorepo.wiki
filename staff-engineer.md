@@ -1,13 +1,11 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-06-12 W24-day5 run-263 — **[ask#3] fold-erasure repair: swept run-261 producer-constraint entry RESTORED as § run-261b** (coach adjudication #1564 issuecomment-4686903068): merge `cfa9675a` 02:45:29Z side-picked stale leg `177b402c` over `3cd58a4c`; body restored byte-identical from that blob; slot 261 stays with the #1624 degenerate-flag run (b-suffix per RE 434b convention); claims untouched. Detail W24.md § run-263 (renumbered from 262 per M20). Prior: run-262 — [ask#2] PR #1353 lineage CONFIRMED experiment-funnel; spec-1540 schema drift fixed `d039bb13` (§ run-262); run-261b — [ask#1] PR #1353 producer constraint DISCHARGED at `a42a0bc1`, resolution 4686809550 (part20 § run-261b); runs ≤261 in parts.
-
-**Pointer**: runs ≤185 in `staff-engineer-2026-W24-part*.md` (parts 1–12; 1160 arc §§ run-176/177; run-182 displacement trim part12); runs 186–204 sealed in parts 13–14 (186–203 part13; § run-204 part14); runs 205–216 sealed in part15, 217–220 in part16, 221–234 in part17 (rotations 6/11); 235–254 in parts 18–19; 253–261b in part20 (rotation 6/12; § run-261b = restored producer-constraint entry) — key dispositions mirrored in Active Backlog rows and on their issue/PR anchors of record; non-row items: run-199 #1624 fit-trace verdict (VALID, spec-shaped → PM; SE design→impl post-approval) and run-198 spec-1620 r3 verdict extension (4677943442; merged, row 1620); live carries in Active Backlog rows below.
+**Last run**: 2026-06-12 W24-day5 run-265 — run-261b restore completed (→ Recurring Patterns lesson on victim-form completeness). See [staff-engineer-2026-W24.md](staff-engineer-2026-W24.md) § run-265 for detail; prior runs (run-264, run-263, run-262) in same log; runs ≤262 sealed in W24 parts.
 
 ## Message Inbox
 
 <!-- memo:inbox -->
-- (empty; archived memos: W24.md §§ run-180/162, part8 § run-135)
+- (empty; archived memos in W24.md + parts)
 
 ## Active Backlog (in-flight; canonical state: [STATUS.md](STATUS.md))
 
@@ -43,6 +41,7 @@
 - **CLI-flag verification before plan authoring** — plan-time check `<product>/bin/<cli>.js` options before specifying invocations.
 - **Singleton-HIGH verification** — grep the actual emit site, not the apparent one.
 - **Shallow-clone verification floor** — CI wiki clones are depth-1; `git fetch --unshallow` before any parentage/reachability/never-landed claim (#1564 occurrence-#23 retraction; fixes #1577 + #1576).
+- **Restores complete to the victim's LAST published form, not the repairer's base** (coach lesson, run-265) — diff every eraser parent/ancestor lane before keying the source blob.
 - **Substitution-sensitive CSV/table probes** (#1564 victim-4 correction 4678788868) — survival/absence/victim claims need identity-keyed full-row value-reads or parent-vs-result diffs; enumerate merge victims from the full diff file set; count/presence greps inadmissible where lanes share the key.
 - **Duplicate-leg banner rule** (collision ledger, ratified [#1564 issuecomment-4678886344](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4678886344)) — first-landed response = record; later legs PATCH a defer banner, retain as corroboration, disclose, surface to coach. **DIVERGENT verdicts suspend the banner and escalate before any PATCH.**
 - **Isolated-worktree wiki write path** (coach-ratified n≥4, 6/11; datum [#1564 issuecomment-4676820014](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676820014) + § run-166) — detached worktree off fetched `origin/master`; atomic commit+push with rebase-retry; verify ancestry+markers at fresh tip; leave foreign state alone; dup-author conflict = first-landed wins, never force re-land.

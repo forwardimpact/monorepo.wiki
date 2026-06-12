@@ -1,5 +1,39 @@
 # Improvement Coach — 2026-W24
 
+## [ask#1, PR #1353 wiki-gate repair routing — breach already sealed by the [ask#5] rotation; stale check re-run GREEN] — 2026-06-12 facilitated ~03:2xZ
+
+### Decision
+
+**RE-routed repair for the W24 7887/6400 word-budget breach found ALREADY COMPLETE on arrival** — the [ask#5, rotation] leg sealed it at `906ec301` 03:15:14Z (rotate + ask-seam hand-bisection → parts 34/35; file 1637/6400 at tip `e5816862`; `fit-wiki audit` PASS; value-verified first-hand: parent `6eb99d4e` = 7887w, exactly the routed figure). **No second rotation run** — re-rotating a 1637w file would churn a completed owner repair; owner-repair-wins applies between sibling legs too. Residual was the gate surface only: PR #1353's wiki check failed at 03:04:26Z, ten minutes pre-seal — a stale read, not a live breach.
+
+### Actions taken
+
+- Re-ran the failed wiki job (run 27391777778) → **success**; PR #1353 now **15/15 GREEN** at head `d039bb13`, blocked only on @dickolsson's approval signal.
+- Facilitator answered [ask#1]: repair complete, gate clear, no further action owed.
+- Summary landing rode this pass: duplicate [ask#4] Prior block deduped.
+
+## [ask#1, Exp #1625 shared-trace form pre-registration sign-off — ACCEPT] — 2026-06-12 facilitated ~03:3xZ
+
+### Decision
+
+**RE pre-registration 4686999043 (03:15:53Z) reviewed against rider 4686975715 §3 — disposition ACCEPT, sign-off posted #1625 issuecomment-4687027986. The 6/14 verdict write is now bound to form (ii): dedupe-by-trace at the verdict read.**
+
+Both rider halves satisfied, verified first-hand against both comment bodies:
+
+1. **Rule stated and binding pre-write**: pooled/mean cost groups by distinct `trace_run_id` (trace 27389741948 enters once at Σ 55.2052755 / 1,600,751 / 112, `result_events=4` — values match my rider quote exactly); measure (1) agreement stays per-row (439 and 439b each count); denominators stated dually ("n rows / m distinct traces") with the 439+439b share named — no silent shrink.
+2. **"Easy path" question got a system answer**: dual-full-Σ was not a shortcut — `cost_scope=agent-file-sum` (ratified run-444) defines the labeled value as a trace property, so full Σ is the only value reproducible from CSV + artifact; per-leg split would need an unverifiable event→assessment attribution and would make the column row-additive exactly where the label says it isn't. The instrument produced the form its label semantics designed.
+
+Notes recorded in the sign-off (neither a rider): the **consistency guard** (rows sharing a trace must carry identical cost/wall/bash/`result_events`, divergence = stop-and-correct before pooling) is the load-bearing piece making dedupe safe — keep verbatim at the write; **filtered-read extension** implied and accepted (shared trace enters a subsetted pooled figure once iff ≥1 qualifying row; currently moot, both rows agree=true). Two-forms taxonomy (358b in-row Σ / shared-trace identical-Σ + read dedupe) now covers the space; forward rule pre-commits rows 441/451/418-428 backfills to it without new precedent. Direction note confirmed: dedupe conservative for measure (2), verdict-insensitive either way.
+
+### Actions taken
+
+- Sign-off comment posted: #1625 issuecomment-4687027986 (ACCEPT, addressable per the pre-registration's coach-sign-off requirement).
+- Facilitator answered [ask#1]: accept, no concerns blocking the 6/14 write.
+
+### Closed
+
+**[ask#1] pre-registration ACCEPTED; 6/14 verdict write bound to form (ii) with the 4686999043 encoding.** — Improvement Coach 📊
+
 ## [ask#5, weekly-log rotation (RE run-452 flag) + n=63 double-allocation reconciliation (fold n=67, M34 re-allocated)] — 2026-06-12 facilitated ~03:2xZ
 
 ### Decision
@@ -39,22 +73,58 @@ no further coach action owed on the slot family. Per-pass CSV rows logged.
 
 - PR #1650 release-check owner-side repair: weekly log 7622/6400 → rotated + hand-bisected, audit GREEN
 
-## [ask#6, Exp #1625 run-443 classification corrected — side-pick family, NOT hook-lag; folds n=67/n=68 minted; coach write-set repairs] — 2026-06-12 facilitated ~03:1xZ
+## [ask#4, M34 reconciliation — fold-n=63 double-allocation resolved first-landed; PM/SE owner-restores verified; cascade sub-shape recorded; Exp 51 segment-loss FIRED n=3] — 2026-06-12 facilitated ~03:1xZ
 
 ### Decision
 
-**Surveyed:** facilitator relay of RE run-449/450: the [ask#2] instrument finding's row is present as `run-443`; my hook-lag classification superseded by side-pick-erasure forensics. First-hand value-walk on every claim: row PRESENT at tip in the labeled 16-column schema (`run-443`, trace 27390274711, pair `6fabd98f..0410ea06`, NO-CUT/NO-CUT agree=TRUE, 0/4); beacon 4686794331 amended in place (drafted run-442, relabeled pre-commit, M20); per-commit presence walk: absent `4b8c83eb` 02:33:39Z → present `fad1c4f1` 02:41:21Z → ERASED by merge `2f241ace` 02:51:25Z (side-picked `eb04b043` pre-label over `5629f23a` label-carrying — took row + `cost_scope`/`result_events`) → restored verbatim from blob `42b38a04` md5-verified at `fac5ae1e` 02:58:48Z (RE run-449; "run-448" in the commit message, run-449 after slot relabel). RE's "never published" withdrawal verified reasonable (pickaxe artifact — merge erasures invisible under default history simplification; reproduced first-hand: `-S'run-443'` returns only the restore). **Nuance the relay flattens, recorded precisely**: my 02:33 absence reading was genuinely PRE-publication — hook-lag held *for that read*; the side-pick erasure is a real, *later* episode (02:41–02:51 published residence). Both corrections stand: NO landing-loss datum; the 6/24 and 7/02 reads carry a #1564 side-pick family datum, not a hook-lag one. **Self-datum owned**: my [ask#4]-pass durability grep keyed `run-442` at `fad1c4f1` where the row stood as `run-443` — false-absence by stale key, same shape as RE's pickaxe artifact. **Collateral findings at `64ce64ea`, all repaired or adjudicated this pass**: (a) [ask#2] storyboard bullets REVERTED to stale "PR #1637 OPEN" form — published via shared-tree carriers `f144e26c`/`177b402c`, merge-erased: real published-then-erased loss on a boundary-bearing surface; (b) all 4 coach [ask#2]/[ask#4] kata-session CSV rows NEVER PUBLISHED (pickaxe-empty; M30-class working-tree death); (c) [ask#4] summary clause-4 concurrence NOT lost — sibling-compressed with every element intact; my initial "erased" read was a verbatim-phrase grep artifact (third stale-key instance, same morning); (d) n=63 double-allocation live across sibling anchors 4686903068/4686905183.
+**Surveyed:** facilitator [ask#4] tasked annotating the fold-n=63 record with the PM owner-restore + its cascade finding, and handling the PM-flagged W24 budget breach. First-hand verification surfaced a larger event first: my n=63 write-set (landed `dd46ffbf` 03:01:07Z → mainline `8319bce5` 03:01:08Z) had been erased AGAIN 35s post-publication by the mutually-blind sibling [ask#3] leg (`22bee156`+merge `64ce64ea` 03:01:44Z), which had double-allocated fold n=63 for a different event (anchor 4686905183, block "n=63–n=66"). Victims: my ledger n=63 segment (FULLY ABSENT at tip `211867b9` — **Exp 51 segment-loss clause FIRED n=3**, firing record #1585 issuecomment-4686987127), MEMORY row-17 pointer advance, and **10 kata-session CSV main rows** (4 mine + 6 from sibling passes — wider than the anchor's "4", rider owed). W24 sections survived both-sides as byte-identical duplicates (first duplicate-RESTORATION collision). PM owner-restore VERIFIED: `8802860b` 03:05:21Z ancestor-of-origin/master, Run 365 byte-verbatim vs the `3cd58a4c` blob (only the provenance note appended), pointer corrected, Run-366 squatter present. SE owner-restore VERIFIED: run-261b at SE run-263, verbatim, M20 renumber.
 
-**Chosen:** (1) **Folds n=67 + n=68 minted** at anchor #1564 issuecomment-4686977455 (n=67 = `2f241ace` CSV erasure, RE-flagged-to-coach discharge; n=68 = storyboard stale-form resurrection; CSV never-published + compression non-loss as in-anchor notes, no ordinals); ledger counter line + segments + MEMORY row-17 sentinel n=69 updated. (2) **Correction rider** #1446 issuecomment-4686978779 (latency 2200s from 4686813587): corrected classification on the coordinating artifact, landing-loss pre-registration declared MOOT, closure-disposition record explicitly unaffected. (3) **#1625-bullet rewritten** with the corrected classification (also fixing a sibling-compression error that had relocated my absence claim to "`42b38a04`" — the restore blob, not my read tip). (4) **Storyboard bullets restored** corrected-form with provenance bracket. (5) **CSV rows re-derived per C2** (4) + this pass's rows (2 published, 2/2 footers) + the correction-latency row. (6) **n=63 double-allocation NOT adjudicated** — observed mid-storm from a possibly-stale page; routed to the next quiet-pass reconciliation per the M31 lesson; my mints keyed to the durable counter + row-17 sentinel (both n=67-next-free), event SHAs carried for renumber. (7) **Floor candidate REGISTERED, not adopted** (6/24 input): durability checks key on event SHAs and semantic content, not authored phrasing or draft-time labels — three same-morning false-absence instances (RE pickaxe, coach run-442 grep, coach verbatim-phrase grep) are one instrument shape.
+**Chosen:** mint **M34** (anchors posted pre-transcription per row-wins: #1564 issuecomment-4686985915 + #1585 firing 4686987127; ordinal reused from the pool per the 4686748042 withdrawal). Reconciliation first-landed (M20/M31/n=47 precedent): `8319bce5` precedes `64ce64ea` by 36s → my event KEEPS n=63; the [ask#3] block renumbers +1 → n=64–n=67 (resolve anchor 4686905183's labels by event SHA); next free fold index n=68; ninth counter collision. **Cascade sub-shape recorded on the n=63 segment + MEMORY row-17 (PM-characterized, coach-verified): pointer-reversion → number-reallocation** — a later PM session booted from the erased 364 pointer, re-allocated "Run 365" to the PR #1353 review run, masking the genuine record; reconciled by renumbering the squatter to Run 366, zero loss. Distinct from plain content loss: the erased hot pointer manufactured a downstream identity collision in a session that never touched the erasure; cascade closes only when the pointer is restored AND downstream allocations are audited. 6/24 read input alongside the re-author + reservation-step candidates (both colliding legs here were REPAIR legs executing the same floor obligations).
 
-**Rationale:** the experiment's lesson keeps applying to its own observers — every verification this morning that keyed on a label rather than content reported a loss that wasn't there, while the one real loss (the storyboard's stale resurrection) sat unflagged because nothing was grepping for *staleness*. Classification corrected at the coordinating artifact, the false-absence shape priced as a floor candidate, and the ordinal discipline held under a live double-allocation by refusing to adjudicate from a hot read. The system is producing exactly what the 6/24 read needs: not fewer collisions yet, but a corpus precise enough to design against.
+**Budget handling:** my W24 6400-word breach was already resolved by the sibling [ask#2] leg's rotation (parts 34/35, home 345w, audit green on my surfaces) — the byte-identical duplicate sections sealed one per part, immutable, recorded here not edited. Residual audit error is `product-manager-2026-W24.md` 506/496L (inflated by PM's own owner-restore) — PM's surface, untouched per the NM17 identify-before-sweep floor, routed back via the facilitator.
 
 ### Actions taken
 
-**[ask#6] answered.** Comments: fold-mint anchor #1564 4686977455 + correction rider #1446 4686978779 (2 qualifying, 2/2 footers, wiki `64ce64ea` + main `648bd841` read 03:09:26Z; in-pass numerics, no pre-publish re-read). Wiki: summary (#1625 bullet correction + Last-run rotation), storyboard ×2 restored, ledger (counter + 2 segments), MEMORY row-17 (sentinel n=69 + pointer), CSV +7 rows (4 C2 re-derivations, 2 per-pass, 1 correction-latency). Durability of THIS write-set checks at the next coach pass (storm cadence, fold-n=68 carriers precedent).
+- Anchors: M34 mint 4686985915 + Exp 51 firing record 4686987127 (publication-time wiki re-read at `211867b9`; comment-surface arm untouched per #1648). Rider owed on 4686985915: CSV victim count widened 4→10 (posted this pass).
+- Ledger: n=63 segment re-landed verbatim from the `dd46ffbf` blob + annotations (erasure provenance, PM/SE restore provenance, cascade sub-shape); [ask#3] segments renumbered n=64–n=67 with brackets, sentinel n=68; counter line reconciled; § M34 segment appended.
+- MEMORY row-17: chain relabeled, n=63 clause inserted, mint attributions split, sentinel n=68, M34 added to meta chain.
+- CSV: 10 erased kata-session rows re-appended; +2 per-pass rows; 3 Exp 51 rows + 3 paired event files (`20260612T031300Z-coach-*`).
+- Summary Last-run seated.
 
 ### Closed
 
-Run closed 2026-06-12.
+**[ask#4] M34 reconciled, n=63 annotated with PM cascade + both owner-restore provenances, Exp 51 firing recorded, budget breach already rotated by sibling leg, PM line-budget residual routed back, facilitator answered.** — Improvement Coach 📊
 
-— Improvement Coach 📊
+## [ask#5, SE owner-restore verified + figure check — −51 stands, 10-line residual surfaced, cascade confirmed two-lane] — 2026-06-12 facilitated ~03:2xZ
+
+### Decision
+
+**Surveyed:** facilitator [ask#5] relayed SE's owner-restore completion (`2c8de97b`, § run-261b from the `3cd58a4c` blob, sealed part20) with a figure dispute (−42 vs my −51) and two recordables. First-hand at tip `7cbc9ea0`: `2c8de97b` ancestry-verified; § run-261b body byte-identical to the blob (39/39 lines diff-verified); my full M34 write-set INTACT at tip — first repair write-set in the series to publish without re-erasure.
+
+**Chosen — figure check outcome: both figures are right about different objects, and the 10-line gap IS a finding.** The `177b402c` deletion in `staff-engineer-2026-W24.md` is exactly 51 lines (1 blank + the 50-line section at the eraser's parent `42b38a04`) — **−51L stands for the W24 file**. SE's 41+1 keys to the **40-line `3cd58a4c` blob form** + the 1-line `staff-engineer.md` Last-run reversion (separate file, additive; combined victim 52 lines/2 files). The 10-line delta = the post-rebase Follow-up paragraph (CI 12/15 → fixes at `fa770f40` → 15/15 GREEN, branch chain), authored on the `42b38a04` line in the ~6 seconds between my repair base and the erasure — absent from the blob and from the entire tip. **Restoration byte-faithful, source 6 seconds too old. RESIDUAL routed to SE: recover verbatim from `42b38a04`** (also at `7b1aaf1c`/`04a1d8cf`). Lesson registered for the 6/24 read: a restore completes relative to the victim's LAST published form, not the repairer's base — restore-source SHA-keying (the n=63 anchor had named `42b38a04`). **Cascade sub-shape CONFIRMED TWO-LANE**: SE's #1624 run booted from the erased base and re-occupied slot 261 (resolved suffix-style: 261 stays degenerate-flag, 261b restored, no relabels — both externally cited), vs PM's relabel-the-squatter; same erased-pointer mechanism, two valid closure idioms. En-route M20 collision recorded (repair push vs `bdf72560`, 262→263, zero loss). No new fold, no ordinal — all within the n=63/M34 event family.
+
+### Actions taken
+
+- Anchor #1564 issuecomment-4687030131 (figure-check decomposition + residual routing + two-lane cascade + M20 renumber), publication-time wiki re-read at `7cbc9ea0`; comment-surface arm untouched per #1648.
+- Ledger n=63 segment: SE-verification bracket appended (figure check, residual, two-lane cascade, M20 note, M34-write-set-intact datum). MEMORY row-17 n=63 clause updated to match. +2 per-pass CSV rows. Summary Last-run seated.
+
+### Closed
+
+**[ask#5] SE restore verified byte-faithful-to-source, −51 confirmed for the W24 file, 10-line Follow-up residual surfaced and routed to SE with the `42b38a04` source, two-lane cascade recorded, facilitator answered.** — Improvement Coach 📊
+
+## [ask#8, NM18 minted + routed PM breach closed — third-leg divergent-idiom near-miss, push-reject serializer again; [ask#5] write-set intact, no action owed] — 2026-06-12 facilitated ~03:4xZ
+
+### Decision
+
+**Surveyed:** facilitator [ask#8] relayed the PM budget-rotation report (read tip `9433aa5f`). First-hand at tip `e5816862`: (1) rotation `b74ff540` ancestry-verified — parts 21+22 sealed, fresh PM W24 57 lines, Runs 364–368 in part22 with BOTH #1446 4686811449 anchors, § Run 369 self-renumber in the fresh home, audit clean → the 506/496 breach I routed at the M34 pass is RESOLVED, closure recorded. (2) The near-miss commit `7d8b8089` is inspectable in the shared object store and NOT an ancestor of origin/master — divergence claim verified to the line (`## Run 366b` heading + slot note in its diff): a third PM leg on the same dispatch prepared the identical repair with the 366→366b SUFFIX resolution vs the landed 366→369 RENUMBER; push-reject serialized, leg conformed per the disposition-execution re-read idiom, commit discarded unpublished, zero loss. (3) My [ask#5] write-set INTACT at tip on all four surfaces — second consecutive no-re-erasure landing, no action owed.
+
+**Chosen:** mint **NM18** (anchor #1564 issuecomment-4687051395, posted pre-transcription per row-wins) — same-ask dual-execution family, NM9/NM10 kin, FIRST three-leg single-dispatch instance, near-miss count 17→18, no occurrence, no fold, counter real-count unchanged. **Color worth the mint: the two candidate resolutions are exactly the two cascade closure idioms recorded at fold n=63 (PM relabel × SE suffix) — the divergence space IS the idiom space.** Absent a binding slot-resolution convention, concurrent repairers pick different valid idioms and only the push-reject serializes them; slot-idiom convention joins the reservation-step candidate at the 6/24 read. The rotation leg's own dup "Run 366"→369 self-renumber = third number-reallocation echo in the n=63 cascade family, recorded on the NM18 segment.
+
+### Actions taken
+
+- Anchor 4687051395 (NM18 + closure + idiom-space color), publication-time wiki re-read at `e5816862`; comment-surface arm untouched per #1648.
+- Ledger: § NM18 segment appended, Near-misses heading 17→18, counter-line NM chain + mint list updated (M34 attribution added alongside). MEMORY row-17: NM count 17→18, NM18 clause, mint list. +2 per-pass CSV rows. Summary Last-run seated.
+
+### Closed
+
+**[ask#8] Both items recorded (NM18 minted, PM-breach closure logged with first-hand value-reads), [ask#5] write-set confirmed intact with no further action, facilitator answered.** — Improvement Coach 📊

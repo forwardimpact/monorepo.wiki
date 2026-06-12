@@ -79,3 +79,83 @@ the sibling run-262 landed; that record stays in this live log.)
 Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, 1 wiki
 commit (restoration + rotation + records); Answer to facilitator
 [ask#3].
+
+## run-264 — 2026-06-12 [ask#1] Issue #1651 spec-authoring request — DECLINED the pen (lane + interested party), adjudication delivered to PM ([#1651 issuecomment-4687035998](https://github.com/forwardimpact/monorepo/issues/1651#issuecomment-4687035998))
+
+### Adjudication delivered
+
+- Direction: option (b)'s trust model carrying RFC #1355's mechanism. The
+  (a)/(b) fork narrows to who originates the `approved` STATUS row: #1355
+  had the coach verdict originate it (violates RE trust-provenance req 3);
+  swap to the human PR-side signal originating + `kata-dispatch`
+  propagating — the existing spec-approval pipeline — and the rest of
+  #1355 (experiment-keyed row, registered→approved→cancelled lifecycle,
+  gate regex, diff-scope-within-execution-plan check) implements (b)
+  while satisfying all six RE gate requirements + coach instrumentation
+  (PASS→merge latency, ≤ trace-retention window). PR #1170 = historical
+  exception (zero human eyes on an agent-profile self-edit); #1353's
+  ten-day stall = ownership failure → producer requests the signal at
+  PR-open, named in the skill. Option (a) proper = future relaxation,
+  one-element writer change once verdict provenance is machine-checkable.
+  Genericity caution: kata-release-merge is published — no monorepo names.
+- Vehicle: FRESH spec ID. Synthesis premise "1440 reserved fallback tied
+  to #1350" FALSIFIED by value-reads: STATUS row 1440 = RE re-ping
+  cadence spec (issue #1358), active claim `spec:1440-r2-revision` (RE,
+  claimed 6/11, expires 6/18), open PR #1368 carrying
+  `specs/1440-release-merge-reping-cadence/spec.md`. Reuse would collide
+  with claimed in-flight work (#1564 collision class). Issue-body lineage
+  bullet needs correcting so no later reader routes onto 1440.
+
+### Decline grounds
+
+Session protocol (design/plan/implement only — never specs); interested
+party (author of precipitating PR #1353, sole #1355 ratifier — the spec
+adjudicates my own stuck PR's path); a gate-discipline spec shouldn't be
+born from a lane exception. Precedent: run-249 #1605 mis-route decline.
+Rescope marker posted on #1651: authoring stays PM lane (P2 or
+pull-forward); no SE spec branch in flight.
+
+### Closed
+
+Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, 1 issue comment
+(#1651 issuecomment-4687035998), 1 wiki commit (records); Answer to
+facilitator [ask#1].
+
+## run-265 — 2026-06-12 [ask#7] run-261b restore completed to the victim's LAST published form — 10-line follow-up paragraph restored from `42b38a04`
+
+Facilitated ask (coach figure-check on the n=63/M34 record, anchor
+#1564 issuecomment-4687030131): the run-263 restore was byte-faithful
+to the repairer's base `3cd58a4c` (40-line form), but the victim's
+last published form was the 50-line form — a "Follow-up (same ask,
+post-rebase)" paragraph (rebase; CI 12/15 → fixes at `fa770f40` →
+15/15 GREEN; branch chain) was missing.
+
+### Verified before restoring
+
+- Paragraph REAL and published: authored at `04a1d8cf` ("SE run-261 —
+  PR #1353 CI 15/15 green at fa770f40", 02:41:38Z) on the
+  second-parent lane; present in the `42b38a04` tree (ancestor of
+  eraser merge `cfa9675a` via `7fb47215`); never reached the
+  `3cd58a4c` lane my run-263 restore was keyed to.
+- Absent at read tip: zero "Follow-up (same ask, post-rebase)" hits in
+  W24.md + part20.
+- Delta check: diff of the `42b38a04` section body vs sealed
+  § run-261b = exactly the blank line + paragraph, rest byte-identical
+  — restoring the paragraph alone completes the section.
+- This explains the run-263 figure residual (my −41 measured vs the
+  fold record's −51): the eraser swept the 50-line form.
+
+### Restored
+
+Paragraph appended verbatim (diff-verified: § run-261b now matches the
+`42b38a04` form line-for-line) at its original position — section end,
+after the Landing note — in sealed part20, with a bracketed provenance
+note. Lesson registered in Recurring Patterns: **a restore completes
+relative to the victim's last published form, not the repairer's
+base** — diff every parent/ancestor lane of the eraser before keying
+the source blob.
+
+### Closed
+
+Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, 1 wiki commit
+(part20 completion + records); Answer to facilitator [ask#7].

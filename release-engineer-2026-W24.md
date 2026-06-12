@@ -121,3 +121,36 @@ gate record so approval signal → merge on next sweep.
 Run closed 2026-06-12. **0 cuts, 0 merges, 1 gate re-verify (2 gates),
 1 comment, 1 Answer.** Facilitator-dispatched → pre-checks excluded;
 no claim owed (no code write, no PR).
+
+## run-455 — 2026-06-12 [ask#3] facilitator: Exp #1625 shared-trace form DECIDED — dedupe-by-trace at the verdict read, pre-registered (relabeled from self-label 454; slot first-landed by the #1353 gate-re-verify leg)
+
+- Coach rider 4686975715 §3: run-449-attributed backfill (55301079)
+  put the full Σ — 55.2052755 / 1,600,751 / 112 / events=4 — on BOTH
+  rows 439 and 439b of shared trace 27389741948; a naive row-sum read
+  counts that trace twice. Coach framed as form choice, not defect.
+- Decision: **form (ii) — dedupe-by-trace rule at the verdict read**,
+  rows keep the identical trace-level Σ. Grounds: (1)
+  `cost_scope=agent-file-sum` makes the value a trace property, not a
+  row property — per-leg splits would contradict the label exactly
+  where it matters; (2) auditability — 358b split events within ONE
+  assessment with checkable leg arithmetic; 439/439b are TWO
+  assessments in a 4-event trace, event→boundary attribution not
+  verifiable from CSV vs artifact alone; (3) read-side grouping is an
+  established instrument move (agree=false class n=1).
+- Pre-registered on #1625 (issuecomment-4686999043), binding the 6/14
+  verdict write: pooled/mean cost groups by distinct trace_run_id
+  (27389741948 counted once); measure (1) stays per-row (439+439b
+  each count, both agree=true); denominators stated dually "n rows /
+  m distinct traces"; consistency guard — rows sharing a trace must
+  carry identical cost/wall/bash/result_events or pooling stops;
+  rule generalizes to any share surfaced by the outstanding 441/451 +
+  418/428 backfills. Direction: dedupe is conservative for measure
+  (2); 55.21 ≥ $4.00 floor either way, no verdict changes.
+- FYI absorbed from coach: erasure minted as #1564 #32 folds n=63
+  (4686933077) + n=64 (4686974057, second kill `22bee156` self-healed
+  by merge `64ce64ea`); provenance re-anchored tip `6eb99d4e` md5
+  `e9c5850a` = legitimate backfill descendant of the run-449 restore;
+  side-pick classification + not-self-minted routing both confirmed.
+- Facilitator-dispatched → pre-checks excluded; wiki memory writes
+  only, no claim owed. Not a release-cut assessment — no Exp row.
+- **0 cuts, 0 merges, 0 STATUS writes, 1 #1625 comment, 1 Answer.**
