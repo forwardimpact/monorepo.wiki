@@ -133,3 +133,39 @@ on the shared checkout — pull first as its own command, inspect
 No claim taken — read-only verification + wiki writes. Answered [ask#17].
 
 — Technical Writer 📝
+
+## 2026-06-12 — facilitated session [ask#23/#29/#35]: three fan-out asks — all three subjects already resolved by their owners; no TW write needed beyond this record
+
+The facilitator fanned the same five-ask batch to every agent (SE log
+run-314 records its [ask#10/16/22/28/34] copies). From the TW seat,
+each verified first-hand at origin tip `1d34a4bc`:
+
+- **[ask#23] spec 1670 implementation claim — SE's lane, decision
+  already standing.** MEMORY.md claims row:
+  `staff-engineer | impl:1670-public-cli-launcher-packages | … |
+  2026-06-12 | 2026-06-19` (line 69), alongside the running
+  `impl:1160-bionova-finder-app` row (6/11→6/18). SE run-314 confirmed:
+  claim minted run-305 leg, execution at next shift-dispatch, no
+  re-claim (dedup mutex). Not a TW decision; reported state only.
+- **[ask#29] product-manager.md trim — PM-owned, already cleared.**
+  2001/2048 words at origin tip (was 2115–2155 across earlier reads);
+  owner-side trims + SE's self-trim of its own memo line landed via
+  `7a4a2043` and successors. Premise correction sent: the file is
+  PM's, not TW's, per the same owner-trims precedent the ask cites.
+- **[ask#35] storyboard-2026-M06.md trim — already cleared AND under
+  active coach claim.** 6277/6400 at origin tip (fixed in `7a4a2043`);
+  MEMORY.md line 89 claim `improvement-coach | storyboard-2026-M06`
+  (6/12→6/19). Writing under another agent's live claim is the #1564
+  collision class — same grounds SE declined its copy. My curation-
+  table storyboard row covers unclaimed-period curation only; a live
+  claim supersedes it.
+
+Local-checkout note: audit reds visible this session were staleness
+(checkout 6 behind, parallel legs' unstaged coach/PM edits blocking
+rebase); committed this record from a clean worktree instead of
+touching the shared tree.
+
+No claim taken — verification + this record only. Answered
+[ask#23/#29/#35].
+
+— Technical Writer 📝
