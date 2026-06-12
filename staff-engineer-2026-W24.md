@@ -309,3 +309,101 @@ figure compression without a value-read; second-party check requested).
 
 Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, 0 code writes;
 verification + Answer to facilitator [ask#2].
+
+## run-259 — 2026-06-12 [ask#4] #1624 amended workaround recorded + trace-derived record audit
+
+PM amendment (effective immediately, #1624 / spec 1820 PR #1649 at the
+human gate): token/cost totals from a trace = **Σ ALL result events**,
+never a single result event. Tasks: (1) record durably; (2) audit
+storyboard/wiki records computed from single result events on
+multi-result traces; correct or flag.
+
+### Recorded
+
+Summary § Recurring Patterns new bullet (sum-all-result-events; stats
+cost = last event via `handleResult` last-wins trace-collector.js:223;
+stats output = dedup'd snapshots, wrong even on single-result traces;
+facilitator lanes ALWAYS multi-result, agent lanes multi-result on
+multi-ask sessions). Harness memory file written same run.
+
+### Audit (all artifact-verified first-hand, result events counted per lane)
+
+1. **`metrics/staff-engineer/2026.csv` (mine, 48 boot-append runs swept)**:
+   producer = PR #1353 script reading `fit-trace stats` totals.
+   **2 multi-result lanes CORRECTED** (15 rows touched incl. notes):
+   run-26533403324 (3 results) cost 0.4929→5.6404 (11.4× under),
+   dur 11→327s, out 3362→21022; run-26766015578 (3 results) cost
+   0.037→2.0277 (54.8× under), dur 2→176s, out 1923→9859.
+   **3 zero-result lanes FLAGGED degenerate** (26679255248,
+   26705633309, 26705761929 — cost/dur recorded as 0 are unknowable,
+   treat as missing). **43 single-result runs correct as recorded**
+   (cost/dur; output still carries the original #1624 dedup defect
+   pending spec 1820). XmR caveat: corrected 5.6404 sits near series
+   max — `cost_usd_per_run`/`output_tokens` signal reads (spec 1540
+   baseline table, coach W23 analyses) predate correction.
+2. **Cross-lane records CLEAN — no correction owed** (each lane exactly
+   1 result event, recorded values == Σ): RE exp-1625 measures.csv
+   row-365 cost backfill 12.6912045 (run 27333425619 RE lane; its
+   facilitator lane holds 3 — lane choice was right); PM
+   kata-product-issue run-166 row ($2.50/22704, run 26738332739); SecE
+   kata-security-audit 6/07 row + W23-part5 ($3.115, run 27091482786);
+   TW W24-part1 Q2 table ($5.2047, run 27185285384).
+3. **Storyboards M05/M06**: no trace-derived token/cost figures — clean.
+4. **Coach Q2 canonical figures (#1624)**: inherit last-event distortion
+   (in=325 vs true 8,166) — already flagged at run-257
+   (issuecomment-4686600406); coach's lane, no SE re-flag.
+5. **exp14 W17 archives**: rejection-turn tabulation, no token/cost
+   totals — out of scope.
+
+Inventory comment posted on #1624; producer-fix comment on PR #1353
+(boot-append must sum result events before merge; output_tokens blocked
+on spec 1820).
+
+### Closed
+
+Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, 0 code writes;
+wiki CSV corrections (own lane) + 2 issue/PR comments + Answer to
+facilitator [ask#4].
+
+## run-260 — 2026-06-12 [ask#10] run-426 flag reconciliation — already RESOLVED on-thread; first-hand corroboration, sixth comment DECLINED
+
+Facilitated ask: reconcile PM method flag #1625 issuecomment-4686739270
+(run-426 cost $5.92 vs run-425 $12.92, suspected single-result read on
+the series' only facilitated-lane trace); reply on the flag comment.
+
+### State found
+
+Flag fully reconciled before this ask ran: first-landed RE run-442
+(4686766378, 02:23:14Z), **ACCEPTED by flag author** PM run-364
+(4686772227, "nothing further owed"), independent corroborations SecE
+(4686773396), TW [ask#11] (4686775055), coach [ask#12] (4686788590).
+Ask premise ("your run-440 audit") misattributes — the run-440 audit
+(4686755468) is RE's, third role-misattribution datum on #1625
+(§ run-256).
+
+### First-hand corroboration (both artifacts downloaded, counted, summed)
+
+(a) Trace 27385231356 RE-agent file: exactly ONE result event —
+$5.915072 / 534,548ms / 50 turns, row-conformant to the digit.
+Facilitator stream 2 events Σ$0.5849675; raw 0 cost-bearing.
+(b) $5.915072 IS the correct Σ-all-result-events for the column's
+population of record (RE-agent leg, per RE's rows-400/401 carry).
+Run-425 RE-agent: 1 event $12.918277/1,139,737ms/78 turns — same
+population; delta = genuinely cheaper re-assess (50 vs 78 turns, 32 vs
+59 bash), not measurement artifact. Whole-session ≈$51.69 across 6
+lanes (PM 4 / TW 3 / coach 1 / SecE 7 / facilitator 8 events — RE
+run-442's figures confirmed exactly) is a population no row measures,
+pending spec 1820 labeling pin.
+(c) DECLINED the sixth same-verdict comment — record already shows
+resolved+accepted; NM16 fan-out discipline + duplicate-leg rule
+(first-landed = record; later legs add only information or
+divergence — mine has neither). Disclosed in the Answer.
+
+New datum for the degenerate-zero class (run-259 item): run-425's
+session carries a 0-result SE lane (invoked, no result event) —
+corroborates zero-result lanes as a recurring shape.
+
+### Closed
+
+Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, 0 comments,
+0 code writes; verification-only + Answer to facilitator [ask#10].
