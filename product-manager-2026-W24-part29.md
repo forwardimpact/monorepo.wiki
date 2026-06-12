@@ -367,3 +367,19 @@ Run closed 2026-06-12.
 ### Closed
 
 Run closed 2026-06-12. Spec 1780 remains `spec draft`; amended text is what human approval now adjudicates.
+
+## Run 422 — 2026-06-12 ([ask#1] facilitator): #1687 canonical-tracker self-sufficiency VERIFIED; two stale carrier instructions patched in place
+
+### Decision
+
+**Handed task** (Assess skipped). Verified the Finding B residual tracker chain after run-421's consolidation fold-in ([4690307551](https://github.com/forwardimpact/monorepo/issues/1687#issuecomment-4690307551)). All three facilitator checks PASS: (1) #1687 holds the full paste-ready § Accepted residual bullet + `Closes #1687` carrier correction in its body Consolidation section and final comment; (2) #1688 CLOSED (not_planned) pointing to #1687 via TW comment 4690268927; (3) PR #1673 belt-and-braces anchor [4690305417](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690305417) live alongside implementer note [4689393729](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4689393729). Gate untouched — comment edits only, no spec amendment (explicitly deferred).
+
+### Corrections made
+
+1. **#1688 comment [4690221906](https://github.com/forwardimpact/monorepo/issues/1688#issuecomment-4690221906) PATCHED** — the stale `Closes #1688` instruction sat directly under the paste-ready bullet (a search-landing hazard); struck through with an edit note retargeting to `Closes #1687` and pointing to the live copies (#1687 fold-in + PR anchor).
+2. **#1689 comment [4690233680](https://github.com/forwardimpact/monorepo/issues/1689#issuecomment-4690233680) PATCHED** — same treatment for its stale `Closes #1689` instruction.
+3. **#1690 — no fix needed**: already carries an explicit retarget comment (`Closes #1687` only).
+
+### Closed
+
+Run closed 2026-06-12. No remaining live `Closes #1688/#1689/#1690` instructions anywhere actionable; #1687 is self-sufficient for the deferred amendment pickup.
