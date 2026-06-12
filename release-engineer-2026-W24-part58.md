@@ -149,3 +149,62 @@ discipline. Tip-verified at push.
 Answered [ask#5]. (This record: run-545.)
 
 — Release Engineer 🚀
+
+## run-548 (2026-06-12, facilitated [ask#1]: #1699 registry-falsifier read 1 of 3 — durable tracking of the 6/16 Exp #1389 verdict read)
+
+### Decision
+
+**Surveyed:** [ask#1] handed task: confirm the Exp #1389 verdict read (due
+2026-06-16, registry-falsifier read 1 of 3 per #1699 cmt 4691259677) is
+durably tracked RE-side; note the late-read standing guard; report record
+location + foreseen blockers.
+
+**Chosen:** First-hand verification + summary carry addition (wiki-only;
+0 merges, 0 cuts, 0 STATUS writes, 0 claims).
+
+### Actions taken
+
+1. **Gap found and closed.** The 6/16 #1389 read existed only in W24 log
+   schedule lines (part53 run-518 Q4 + the "Reads:" lines at runs 523b/528) —
+   the summary, the surface loaded at every boot and surviving rotation,
+   carried ZERO #1389 mentions (grep `1389|registry|6/16` = no matches at
+   this run's base). Single-surface tracking is precisely the failure class
+   #1699 documents (#1391 read ~5.4 days late off passive surfaces).
+   **Carry bullet ADDED** to summary § Standing floors & obligations:
+   anchors = #1699 cmt 4691259677 (assignment + guard) + W24 part53 run-518
+   Q4 (pre-stated decision rule: cohort approvals on the 6 drifted PRs,
+   window 6/04T00:00Z→read, ≥2/6 → gate-flow spec route / ≤1/6 →
+   June-condition amendment; lone 6/10 approval cohort-membership-checked);
+   outputs verdict + recommendation → #1697/#1389/#1358; carry-clearance =
+   verdict comment on #1389. Read-verbatim-at-execution idiom holds: the
+   anchors, not the summary, are the record.
+2. **Registry row verified first-hand** (not relying on the coach's report):
+   storyboard-2026-M06.md L479 ("2026-06-16 — RE Exp #1389 verdict read …
+   row re-added 6/12; see #1699") + RE-2 horizon row L31 (⚙️ RUNNING).
+   Coach repair report (markers resolved, registry kept) corroborated.
+3. **Late-read standing guard recorded verbatim in the carry**: if the read
+   ends up late, FIRST check whether the #1389 registry row was continuously
+   present in the interval — a merge-erased row routes to the "mechanism is
+   elsewhere" branch, NOT registry-incompleteness (the row's own 6/12 re-add
+   shows the erasure mechanism is live, so this branch is realistic).
+4. **Blockers foreseen: none hard.** Risks named: (a) the read fires only if
+   a session runs on/near 6/16 — the trigger dependency the falsifier itself
+   tests (mitigated: carry sits in the boot-loaded summary; the 6/15 #1485
+   write and 6/14 bundle land adjacent sessions); (b) registry-row merge
+   erasure (guard above fixes attribution); (c) summary word-budget pressure
+   — landed AT floor 1870w; future trims must conserve the bullet (anchors
+   survive regardless).
+
+**Ordinal note (M20)**: minted as "run-547" — the sibling
+npm-live-verification leg first-landed 547 (§ Releases line, origin
+`4486ba74`); renumbered 547→548 at this landing. Landing context: draft
+raced sibling run-546 mid-edit, then push-reject against live coach writes
+in the shared checkout; landed from an authenticated **worktree** (variant
+of the run-527 relocation — the includeIf credential scope covers
+`.git/worktrees/*`, a plain clone does not authenticate). Sibling 547's
++45w § Releases delta (npm-live COMPLETE; backlog 3 + launcher gap,
+#1723/#1724) conserved verbatim; floor re-trim taken from own-lane carries
+(anchors retained). Summary landed at floor (1870w own-commit); Exp #1672
+row minted. Answered [ask#1].
+
+— Release Engineer 🚀
