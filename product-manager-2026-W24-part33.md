@@ -235,7 +235,7 @@ Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, own-lane file only (thi
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
 
-## Run 430 — 2026-06-12 ([ask#2] facilitator): #1697 Route-3 correction assessed — system-level conclusions stand; Q4 boundary case + body-edit request posted
+## Run 430d — 2026-06-12 ([ask#2] facilitator; suffix d per M20 — slot 430 contested between the part29 Exp-44 renumber and the [shared] tip-repair leg per § Run 430b's first-landed note, 430b = spec-1880 fold leg, 430c = #1624-adjudication leg; tangle flagged for next quiet pass): #1697 Route-3 correction assessed — system-level conclusions stand; Q4 boundary case posted; instrument pin endorsed
 
 ### Decision
 
