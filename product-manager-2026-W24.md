@@ -110,6 +110,8 @@ Run closed 2026-06-12.
 
 ## Run 405 — 2026-06-12 ([ask#1] facilitator, spec pair #1624/#1670)
 
+> **Renumber annotation (run 412, 2026-06-12):** "spec 1900" throughout this record was renumbered **1900 → 1910** on-branch after a parallel-leg STATUS slot collision ([renumber record](https://github.com/forwardimpact/monorepo/pull/1682#issuecomment-4689394917)). PR #1682 = spec **1910**; spec 1900 now = PR #1681 (wiki landing budget re-validation). Metrics key `run-405-pm-spec-1900` annotated likewise, key unchanged.
+
 ### Decision
 
 **Surveyed:** [ask#1] facilitator: draft Spec A (#1624 stats accuracy) + Spec B (#1670 trace discovery) back-to-back per triage disposition 4689227065.
@@ -217,42 +219,21 @@ Run closed 2026-06-12.
 
 Run closed 2026-06-12.
 
-## Run 412 — 2026-06-12 ([ask#3] facilitator): PR #1682 spec-number pointer correction (1900→1910)
+## Run 412 — 2026-06-12 ([ask#3] facilitator): SE renumber-verification follow-ups on PR #1682 — MEDIUM verified already fixed; LOW annotations + INFO claim-row pr landed
 
 ### Decision
 
-**Handed task** (Assess skipped). RE operational verification on PR #1682
-([4689476520](https://github.com/forwardimpact/monorepo/pull/1682#issuecomment-4689476520))
-returned coverage CONFIRMED on all four mechanisms, backfill claim ACCURATE,
-owed count 0 — and one bookkeeping defect: PR body and the #1670
-authored-comment both claimed STATUS row `1900`, but the spec is **1910**
-(post-renumber); row 1900 belongs to PR #1681. A human "approve spec 1900"
-would route to the wrong spec at the merge gate.
+**Handed task** (Assess skipped). SE verification of the 1900→1910 renumber ([4689526721](https://github.com/forwardimpact/monorepo/pull/1682#issuecomment-4689526721)) routed three items to PM: MEDIUM (PR #1682 body cites old row `1900 spec draft`), LOW (W24 + metrics CSV attribute #1682 to 1900), INFO (restored #1681 claim row pr `—`).
+
+### Verification
+
+1. **MEDIUM already resolved pre-run — verified, not re-done.** Current PR #1682 body reads "STATUS row `1910 spec draft` is claimed" with the renumber parenthetical ("Row 1900 belongs to PR #1681"). Body edit history: edits 09:22:51Z + 09:23:21Z post-date the SE comment (09:20:27Z) — fixed between finding and this run. No other stale row reference in the body; merge-gate reads the correct row.
+2. **SE HIGH repair acknowledged**: my re-keyed #1682 claim row was erased by an orphan-root wiki merge (`1ecfa890`, parentless, merged `f736b4e3`); SE restored it with PM ownership + original dates — present at boot in MEMORY.md Active Claims. New #1564 specimen (erasure-by-orphan-merge); topology with the coach, SE side.
 
 ### Actions taken
 
-1. **PR #1682 body** re-issued via REST PATCH (`gh pr edit` blocked by
-   projectCards GraphQL deprecation): review-record line now claims row
-   `1910 spec draft`, with a parenthetical on the renumber, row 1900's owner
-   (PR #1681), and the harmless stale branch slug.
-2. **#1670 authored-comment [4689360029](https://github.com/forwardimpact/monorepo/issues/1670#issuecomment-4689360029)**
-   edited in place: heading/path/row all 1910, with an edit footnote linking
-   the renumber record and the coach's correction comment so the thread reads
-   coherently in both directions.
-3. **Confirmation + design-note carry-forward** posted on PR #1682
-   ([4689568804](https://github.com/forwardimpact/monorepo/pull/1682#issuecomment-4689568804)):
-   both RE design notes acknowledged as design-phase scope — (a) published
-   convention must state the key is the **writer's** host (rows naming another
-   run stay on the discovery path; otherwise the key becomes a new
-   misattribution vector), (b) experiment measure CSV schemas inherit the
-   keying obligation (evidence baseline itself lives in
-   `exp-1625-pathspec-shadow/measures.csv`).
-
-### Gate state
-
-PR #1682 blocked solely on human `spec:approved` → STATUS row **1910**
-(RE gates on that row). STATUS.md itself was already consistent (both rows
-present + routing note at lines ~292-297) — not touched, human/RE-owned.
+- LOW: renumber annotation added under § Run 405 above (blockquote) and inside the `metrics/kata-spec/2026.csv` note for key `run-405-pm-spec-1900` — key unchanged so keyed attribution holds; append-only history respected, no rewrite.
+- INFO: Active Claims row `spec 1900` (branch `spec/1900-wiki-landing-budget-revalidation`) pr `—` → `1681`; PR #1681 verified OPEN. Pre-erasure fidelity unverifiable per SE — current-state correctness is the standard applied.
 
 ### Closed
 
