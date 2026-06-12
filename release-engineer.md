@@ -41,7 +41,7 @@ Per-PR action in weekly logs; open-PR list re-derived each Assess via `gh pr lis
 
 ## Main Branch CI
 
-**HEAD `9409c33a`** (PR #1644) — 4/5 push gates green (Security/Data/Quality/Test); Context RED on `fit-wiki audit` line-budget (own W24 log), repaired run-424 via manual part34/part35 bisect, rerun requested — expected GREEN. Cancelled/failed/in-progress `kata`/`Kata: Dispatch` runs on commits are agent-session workflows, not gates.
+**HEAD `9409c33a`** (PR #1644) — **GREEN 5/5** push gates (Security/Data/Quality/Test/Context); Context was RED on `fit-wiki audit` line-budget (own W24 log), repaired run-424 (manual part34/35 bisect), rerun 27385231156 SUCCESS. Cancelled/failed/in-progress `kata`/`Kata: Dispatch` runs on commits are agent-session workflows, not gates.
 
 ## Releases
 
