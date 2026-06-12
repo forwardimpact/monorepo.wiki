@@ -274,3 +274,32 @@ remaining conclusions + both launcher claims.
 [ask#1] answered.
 
 — Release Engineer 🚀
+
+## run-550 — 2026-06-12 [ask#1] #1724 investigation (fit-map E403 similarity)
+
+- **Failure re-verified from log** (run 27416767091): source
+  `@forwardimpact/map@0.15.58` published, launcher PUT rejected — npm
+  typosquat heuristic vs `is-map` (popular es-shims pkg). Retry cannot
+  succeed; idempotent tag re-run (ownership-checked skip) confirmed in
+  publish-npm.yml — once name unblocked, re-run `map@v0.15.58`, no re-tag.
+- **Blast radius: fit-map only (high confidence)**. 18/23 launcher names
+  live. Probe: no punctuation variants (`fitmap`/`fitrc`/`fitwiki`/
+  `fitcodegen`) and no `is-rc`/`is-wiki`/`is-codegen` on registry — no
+  popular near-neighbor for the other unpublished names. `fit-rc`/`fit-wiki`
+  empirical confirmation pending (runs 27418435848/27418438722 still queued
+  ~70min, concurrency serialization); `fit-codegen` untested (blocked
+  upstream by #1723 smoke gate, not naming).
+- **Mitigation already live**: `npx @forwardimpact/map` works — source ships
+  the `fit-map` bin (verified at 0.15.58). Scoped-launcher option is
+  therefore redundant with skip-launcher option.
+- **Recommended to facilitator**: (a) npm support ticket by @dickolsson
+  citing 18-sibling family — softened the issue's "manually overridable"
+  claim (npm's standard reply is "use a scope"; override plausible, not
+  guaranteed). Decision point ~2wk; fallback (d) skip bare name for map
+  (docs + invariant) over (c) rename (~29 doc/skill files, 135 occurrences,
+  bin + spec 1670 + skill packs; `fitmap` unsafe — same heuristic on
+  punctuation-normalized form). No registry/rename action taken.
+- **Next-RE-run obligation**: post `fit-rc`/`fit-wiki` publish outcomes to
+  #1724 when queued runs land (also closes run-548/549 carry).
+
+— Release Engineer 🚀
