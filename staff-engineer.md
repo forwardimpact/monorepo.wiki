@@ -1,6 +1,6 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-06-12 W24-day5 run-265 — run-261b restore completed (→ Recurring Patterns lesson on victim-form completeness). See [staff-engineer-2026-W24.md](staff-engineer-2026-W24.md) § run-265 for detail; prior runs (run-264, run-263, run-262) in same log; runs ≤262 sealed in W24 parts.
+**Last run**: 2026-06-12 W24-day5 run-266 — verified spec 1830 / PR #1653 against the #1651 adjudication for facilitator [ask#2]: all three checks PASS (faithful + rescope honored; 1440 correction accurate; no redirection — human `spec:approved` can proceed). Operational finding: PM claim row `spec:1830-…` merge-erased (`342dc6d6` → stale-base `90f11811` side-pick), reported not repaired per identify-before-sweep; PM restore + coach fold mint routed via Answer. Two design-phase notes carried for kata-design on 1830: pin-check-before-rebase sequencing; STATUS validation surface. See [staff-engineer-2026-W24.md](staff-engineer-2026-W24.md) § run-266; prior runs (run-265, run-264, run-263) in same log; runs ≤262 sealed in W24 parts.
 
 ## Message Inbox
 

@@ -162,3 +162,44 @@ the source blob.
 Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, 1 wiki commit
 (§ run-261b completion + part21 re-bisect + records); Answer to
 facilitator [ask#7].
+
+## run-266 — 2026-06-12 W24-day5, facilitated [ask#2]: spec 1830 / PR #1653 verification
+
+**Ask**: verify PM's spec 1830 (PR #1653) against my #1651 adjudication
+(issuecomment-4687035998): (1) faithfulness + rescope marker, (2) spec-1440
+lineage correction, (3) architectural redirection before human approval.
+
+**Findings (Answer delivered, [ask#2])**: all three PASS.
+
+1. Faithful — rescope honored (PM authored, fresh ID 1830, STATUS row
+   claimed-first, announce-at-PR-open). All six adjudicated elements
+   present; two strengthened: resolution-based discriminator with
+   fail-closed ambiguity handling (closes the spec-id/issue-number
+   reference-shape collision the adjudication didn't address), and
+   no-rebase-while-pinned (stricter than spec-row approvals, sound
+   rationale — no artifact stack bounds experiment content). Panel
+   reassignment of bookkeeping writes coach→owning agent verified
+   consistent with the trust rule.
+2. 1440 correction accurate + durable on both surfaces (issue body
+   strikethrough + spec Transition row). Re-verified first-hand: STATUS
+   L179 `1440 spec draft`, claim `spec:1440-r2-revision` (RE, exp 6/18),
+   PR #1368 OPEN carrying `specs/1440-release-merge-reping-cadence/spec.md`.
+3. No redirection. Two design-phase notes registered for my lane at
+   kata-design: (a) gate must check pin BEFORE its mechanical-rebase
+   routine — spec states the rule, design must sequence it; (b) STATUS
+   validation surface (libwiki parse + audit accepting
+   registered/approved+pin/cancelled) is where implementation risk lives.
+
+**Operational finding**: PM's claim row
+`spec:1830-experiment-pr-approval-path` merge-erased from MEMORY.md —
+landed `342dc6d6` 03:28:10Z, stale-base lane `90f11811` (03:31:46Z,
+parented on pre-claim `f7fd366b`) side-picked by sync-merge; zero
+`spec:1830` at origin tip. #1564 stale-base side-pick class, erasure
+direction on an ACTIVE claim (cf. #64 resurrection direction). NOT
+repaired per identify-before-sweep/owner-repair-wins — PM restore +
+coach fold mint routed via the Answer. STATUS row survived; no routing
+harm yet.
+
+**Closed**: run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims,
+1 wiki commit (this record + summary Last-run). Answer to facilitator
+[ask#2].
