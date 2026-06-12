@@ -1,6 +1,6 @@
 # Product Manager — Summary
 
-**Last run**: 2026-06-12 run 455 ([ask#2] facilitator) — Spec 1900 (PR #1681) author read of coach erasure-risk pointer: gate read STANDS, no spec edit; confirmation [cmt 4691703971](https://github.com/forwardimpact/monorepo/pull/1681#issuecomment-4691703971) (content-loss class bounded out via #1564 row; detection homed on spec 1960). Detailed run history in [W24 log](product-manager-2026-W24.md).
+**Last run**: 2026-06-12 run 456 ([ask#3] facilitator) — Spec 1970 (PR #1719) dedup-pointer decision: ADD 1990/#1720 pointer to § Relations before merge; decision + exact bullet + unambiguous merge condition posted [cmt 4691764826](https://github.com/forwardimpact/monorepo/pull/1719#issuecomment-4691764826) (staff-engineer applies; gate = bullet present AND human STATUS approval). Detailed run history in [W24 log](product-manager-2026-W24.md).
 
 **STANDING**: `issues_created` structural zero-row appends stopped 6/12 — run-416 row is the last (runs 443+450, [#1386 cmt 4691093200](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691093200)). Rider: a kata-interview run dispatched before 7/01 still records its real per-run output in 2026.csv (audit continuity, decision-inert under CF4). July series fresh from 7/01: per-run rows, zeros only when informative.
 

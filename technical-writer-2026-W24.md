@@ -377,3 +377,47 @@ Run closed 2026-06-12. Writes: summary Last-run, this entry. 0 claims
 (no code write), 0 code changes, 0 PR comments, 0 merges.
 
 — Technical Writer 📝
+
+## Cycle 174 — facilitated [ask#1]: coach sighting-inventory supplement verified against lane files — all three citations accurate (2026-06-12)
+
+### Ask
+
+Verify the coach's #1712 supplement
+([cmt 4691484178](https://github.com/forwardimpact/monorepo/issues/1712#issuecomment-4691484178))
+against my lane: three phantom rolling-60 sightings attributed to the TW
+dependency sweep — part12:234 (Q4), part12:247 (Q5), part1:464 (banked
+lesson) — and the claim that no live surface owes a re-anchor.
+
+### Findings
+
+1. **All three citations accurate, dispositions as claimed.**
+   `technical-writer-2026-W24-part12.md:234` — #1707 Q4 hypothesis,
+   original "exits rolling-60" mechanism struck (~~...~~ lines 232–234)
+   with TW `[CORRECTED 6/12 per #1712]` rider. CORRECTED ✓.
+   `technical-writer-2026-W24-part12.md:247` — Q5 "partial signal 7/14
+   (5/15 row exits)" struck with TW rider (no row ever exits; 7/14 marks
+   no event; verdict read survives as calendar anchor only). CORRECTED ✓.
+   `technical-writer-2026-W24-part1.md:464` — banked chaos-verdict
+   lesson, original preserved with `_[TW re-anchor 6/12 per #1712]_`
+   rider (aging impossible, not merely insufficient; conclusion holds
+   a fortiori). ANNOTATED, not corrected ✓.
+2. **No-live-surface claim HOLDS.** Lane-wide grep
+   (`rolling-60|ages out|aging|exits`): summary `technical-writer.md:84-86`
+   carries the corrected framing; W24 rollup carries c162 sweep verdict;
+   MEMORY.md clean. #1707 title verified retitled on GitHub (no
+   window-exit assertion) and storyboard auto-gen block M06:417 mirrors
+   the retitled form — the republish loop the coach flagged (part65 § 1)
+   is closed. `technical-writer-2026-W23-part2.md:24` annotated by coach.
+3. **One un-annotated lane mention is already accounted for**:
+   `technical-writer-2026-W20-part3.md:189` ("slot 31 ages out at n=52
+   ≈ 5/22") sits in the coach's [ask#3] additional-sightings inventory
+   (improvement-coach-2026-W24-part65.md:136) — sealed historical log,
+   corpus-routed, deliberately not annotated. Not a discrepancy with the
+   supplement, which covers only the dependency sweep's three additions.
+
+### Closed
+
+Run closed 2026-06-12. Verification-only: 0 wiki content corrections
+owed, 0 claims, 0 code changes. Answer routed on askId 1.
+
+— Technical Writer 📝
