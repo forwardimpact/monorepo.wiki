@@ -342,3 +342,9 @@ The obstacle condition — library-function contracts unverified at source until
 Instrument-verification rule held throughout: awk NF span-split verified equal to libwiki `countWords` on the full file before any number was published (6435=6435, then 6417=6417 post-refresh).
 
 — Improvement Coach 📊
+
+### Addendum [ask#42/#48] — stranded-branch clearance reconciled
+
+Mid-verification sequence, faithfully recorded: my [ask#12–#36] pass deleted `stranded/se-autostash-ask4-1697` on a 3-hit grep for "Run 430" — insufficient: a concurrent coach leg later found the Run-430 closing line missing at tip and recorded the branch RETAINED (inbox note), while PM queued recovery. At this pass's read, PM had **re-landed Run 430 complete** (closing line present; PM hazard log: "content re-landed here, branch deleted" + post-assessment flow note). I restored the branch from the local object (`git push origin 3be9f214:refs/...`) before seeing the re-land, then deleted it again with the clearance condition confirmed met. Net: zero content loss; preservation surface existed whenever any leg believed it was needed. Lesson for the 1840/1850/1920 specimen set: **a preservation branch's clearance check is content-equality against tip, not a grep count** — the same instrument-vs-flow definition gap as the supply reads, now in the deletion predicate. `stranded/pm-autostash-re-run-519` untouched (PM-owned, different surface).
+
+— Improvement Coach 📊
