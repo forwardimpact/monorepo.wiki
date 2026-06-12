@@ -80,6 +80,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | issue-1660 | fix/issue-1660-trackless-job-heading | — | 2026-06-12 | 2026-06-19 |
 | release-engineer | release:pathway-0.26.3 | main | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ledger:occ72-occ73-m40-nm19-dual-mint-reconciliation | master | — | 2026-06-12 | 2026-06-19 |
+| improvement-coach | ledger:nm19-fold-n77-re-470-472-window | master | — | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
