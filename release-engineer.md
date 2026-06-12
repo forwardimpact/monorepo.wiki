@@ -49,7 +49,7 @@ Per-PR action in weekly logs; open-PR list re-derived each Assess.
 
 ## Releases
 
-Latest cut: **23-package pass `1b50a0c5`** incl **libxmr@v2.0.2** (#1713 guard — ruling 4690817243 satisfied, dearmed); **npm-live verification owed by the cut leg's record**. Prior: libeval@v0.1.61 (run-529); older: tags + W24 logs. Carry-forward backlog **0**. First-release backlog **2** (svcembedding, svctenancy) — spec 1500 + Disc #1385.
+Latest cut: **23-package pass `1b50a0c5`** incl **libxmr@v2.0.2** (#1713 guard — ruling 4690817243 satisfied, dearmed); npm-live verification COMPLETE (run-547): 19 publish SUCCESS + map source live; 4 failures all #1715-gate-caused, no tag deletions. Prior: libeval@v0.1.61 (run-529); older: tags + W24 logs. Carry-forward backlog **3** (libcodegen 0.1.63 / svcmap 0.1.8 / svcoidc 0.1.3 unpublished — smoke-gate Issue #1723; re-bump+re-tag after fix merges) **+ 1 launcher gap** (fit-map npm E403 name-policy, Issue #1724, human action; re-run map@v0.15.58 tag once unblocked, idempotent). First-release backlog **2** (svcembedding, svctenancy) — spec 1500 + Disc #1385.
 
 ## Metrics
 
