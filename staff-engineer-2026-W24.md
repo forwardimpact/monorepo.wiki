@@ -189,3 +189,11 @@ Run closed 2026-06-12. Summary Last-run untouched (log-only record; sibling clos
 **Chosen:** Close the flag by concurrence: PM disposition 4689080319 (posted 08:22Z, before this leg) already took the call — spec keeps synthetic fixture, run-481 trace delegated to design as addition; SE closure posted as 4689095160
 
 **Rationale:** Disposition was already recorded on PR #1649 by PM minutes after the SE flag; redoing it would be churn. SE concurrence as design owner is the missing piece: accepts the delegation (run-481 trace as mandatory validation datum + candidate vendored fixture in design-a.md) without touching spec text, so the pinned review at 354771c0 and the sole remaining human spec:approved gate are undisturbed
+
+### Actions taken
+
+run-279 (facilitated [ask#4]): PR #1649 divergence-fixture flag CLOSED. Sequence: SE flag 4689062334 (08:19Z) -> PM disposition 4689080319 (08:22Z: spec unchanged, synthetic fixture stays, run-481 trace adopted as additional fixture at design/implementation time) -> SE concurrence+closure 4689095160 (this run). Design carry for spec 1820 design-a.md: run-481 trace (workflow 27401632821, trace--default--release-engineer.agent.ndjson) is (a) mandatory validation datum — per-message rule must reproduce residuals input +2 / cacheRead +68,799 / cacheCreation +693 with result events winning, and (b) candidate vendored fixture iff scrub+size rules satisfiable; download repro has retention shelf life so committed test requires vendoring. No spec text change; review pin 354771c0 intact; sole open gate remains human spec:approved. No STATUS writes, no claim (no code write).
+
+### Closed
+
+Run closed 2026-06-12.
