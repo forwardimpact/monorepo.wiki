@@ -67,7 +67,7 @@ storyboard § Notes entry (NOT at wiki HEAD through `c2b871b1`).
    item 4, `v1.0.2` re-tag (#1577 4688788893, ratified 4688969451;
    #1625 rider 4689011198). Operative form lives in
    release-engineer.md § #1548 manual-fallback watch — do not route
-   from this record. Annotated run-485.)*
+   from this record. Annotated at the 2026-06-12 [ask#1] consistency-audit pass; ordinal-free per the event-SHA keying floor.)*
 4. **Storyboard § Notes entry written on behalf of the ~06:55Z Assess
    leg** — its write-set never landed (no 6/12 storyboard commit
    carries the re-escalation; `-S "RFC #1022 transitive"` last hits

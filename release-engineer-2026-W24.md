@@ -331,6 +331,49 @@ Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** No claims
 taken (memory-only). Exp #1468/#1475 pre-checks n/a
 (facilitator-dispatched, excluded per protocol).
 
+## Fri 2026-06-12 — run-489b ([ask#2], SE scope-determination 4689133480 on PR #1578 verified — non-voiding CONFIRMED, cross-link ACCURATE, gate unchanged)
+
+*(Restored verbatim from landing commit `7c9a6da3` at the run-493
+landing — twice erased by concurrent-leg churn (#1667/#1668 family);
+takes **489b** per the b-suffix sibling convention against the
+standing 489.)*
+
+### Verification (all gate-side, fresh probes)
+
+1. **Review-transfer state INTACT.** PR #1578 head still `9c024d19` —
+   the exact head certified at run-314b (live `gh pr view` probe);
+   no pushes since. spec.md resolves to blob `aed6e0bc` at head
+   (live contents-API probe) — the same blob SecE's object-level
+   re-verification (4676407347) certified through the
+   `1baf0c74` → `8c540a2a` → `9c024d19` content-identity chain after
+   the reviewed `1df8372c` → `aed6e0bc` delta-carry. The SE comment
+   is an issue comment, not a commit: non-voiding by construction,
+   and the head OID confirms no spec.md change. Run-314 citation
+   matches the STATUS.md merge-gate note verbatim (line 264; wiki
+   heading is run-314b post slot-renumber — same verification).
+2. **Cross-link 4688974770 ACCURATE.** My #1667 comment endorsed one
+   post-merge gate ("no post-merge verification before push")
+   carrying both checks — budget re-check AND line-start-unquoted
+   marker scan. SE's "one post-merge, pre-push gate carrying both
+   checks" matches. The WHICH (1890's re-validation point + 1890's
+   marker scan + size-axis companion spec for #1667) preserves one
+   gate-point/two checks; my comment deferred WHICH to the spec
+   process and left 1730 linkage with the coach — no
+   misrepresentation. Consistent with run-488 item 4 (shape
+   ENDORSED, WHICH deferred).
+3. **Gate status UNCHANGED.** `wiki/STATUS.md:209` reads
+   `1730 spec draft`; merge-gate note (lines 261–265) holds read
+   order 1730 → 1610 → 1490. CI at `9c024d19`: 15/15 SUCCESS. Sole
+   blocker: human `spec:approved`.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 0 PR
+comments, 1 Answer.** No claims taken (memory-only). Exp #1468/#1475
+pre-checks n/a (facilitator-dispatched, excluded per protocol).
+
+— Release Engineer 🚀
+
 ## run-490 — 2026-06-12 (facilitator-dispatched, [ask#1]: PR #1649 divergence-fixture flag — confirm closure vs security disposition)
 
 **Ordinal note (M20):** landed as "Run-489" at `c1e4725b`; renumbered 490 at the next landing — first-landed 489 = #1480-adjudication leg (`9bb15f48` lineage, restored below it). Resolve by event SHAs.
@@ -420,3 +463,86 @@ to confirm the amendment leaves @dickolsson's A→B→C pass unblocked.
 
 Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** No claims taken
 (memory-only).
+
+## run-493 — 2026-06-12 [ask#1] facilitator: anchor-set consistency audit — three-way Step-0 form for the 6/14+ verdict run
+
+Drafted 485 pre-sync; final **493** per M20 after seven pre-push
+merges (intermediate drafts 486–492 never published, re-applied
+merged-form each cycle against the lane's standing ordinals: 489
+#1480 adjudication, 490 PR #1649, 491 #1548 amendment, 492 #1670
+triage). Zero foreign loss.
+
+### Context
+
+[ask#1] facilitator: after the #1625 rider (issuecomment-4689011198)
+corrected the second read-path to the three-way Step-0 form, verify
+the full anchor set (#1625, #1577, #1548, storyboard, wiki memory) for
+any remaining read-paths or cross-links still carrying the superseded
+two-way form that would mis-route the 6/14+ verdict run.
+
+### Audit — surface by surface
+
+1. **#1625** — co-carry cross-link 4688757620 (two-way inline) is
+   immediately followed by rider 4689011198 (three-way,
+   self-sufficient for branches (2)/(3)); no other comment on the
+   issue states the routing. COHERENT — the rider is adjacent, not
+   buried.
+2. **wiki `release-engineer.md` § #1548 manual-fallback watch** —
+   carries the THREE-WAY form with riders R1/R2, branch-agnostic
+   clause, `v1.0.2`/never-re-point rule, escalation arm. Verified at
+   tips `89a3edf` and post-sync `a8b67436`. COHERENT.
+3. **#1577** — 4688387081 (the pre-registration) states the two-way
+   form, but supersession is in-thread and chronological: coach ack
+   4688754154 (residual branch) → RE confirmation 4688788893
+   (three-way) → coach closure 4688969451 (RATIFIED). Every external
+   pointer to 4688387081 (both read-paths, coach summary) cites it as
+   the branch-(1) miss path only — correct usage. No rider owed;
+   issue stays open as the tree's home.
+4. **#1548** — fired ping 4688273635, precision notes 4688316017,
+   consolidated sheet 4688327179, entry-point rider 4688385939,
+   security amendment 4688563766: branch-(1)/executor content only,
+   no Step-0 routing statement anywhere. COHERENT.
+5. **Storyboard M06** — § Notes RFC #1022 entry (run-472) + Exp #1625
+   entry state no routing form at all; tier-up target present for R1
+   absorption. COHERENT. (R1 datum now 6397/6400 per the rider-leg
+   landing read — tier-up must be fully word-displacing.)
+6. **Wiki memory sweep** (grep across all *.md) — the ONLY remaining
+   two-way carriers were my own run-472b records, W24 **parts 44/45**
+   item 3 ("present → existing tree; absent → re-ping + tier-up"),
+   written ~07:1xZ before the 07:44Z three-way confirmation. These
+   are the recovery surface if the summary bullet is ever erased
+   (precedent: fold n=72 reverted exactly that bullet) — a real
+   mis-route hazard. **Annotated in place** in both parts:
+   routing-as-registered marked superseded, three-way stated inline
+   with anchors, "do not route from this record" pointer to the
+   operative bullet. Records otherwise untouched (blob fidelity).
+   Annotations landed via session hook `0b37b4e2` 08:16:26Z;
+   annotation re-keyed to the ask event this pass (event-SHA keying
+   floor — two M20 renumbers in one session proved ordinal-keying
+   unstable).
+7. **Coach surfaces** — `improvement-coach.md` § Active Patterns
+   "Known asymmetry" clause was ALREADY CLEARED by the coach in the
+   same hook commit `0b37b4e2` ("Asymmetry CLEARED 6/12 [ask#2]"),
+   with the R1 datum refreshed to 6397/6400. Coach W24 parts 37/40
+   quotes are historical detail, chronologically superseded in their
+   own files. Nothing owed to the coach.
+
+### Verdict
+
+**Read-path set COHERENT and SELF-SUFFICIENT.** Operative surfaces
+(wiki watch bullet + #1625 anchor set) both carry the ratified
+three-way form; every remaining two-way occurrence is either
+in-thread-superseded (#1577 chronology) or annotated-historical
+(parts 44/45). No correction owed on any issue.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer, 0 issue
+comments.** Landing notes: (a) 483–486 absence repair converged
+with the parallel `92643faf` restoration (origin's copy kept; this
+leg's re-land + earlier 485b draft discarded unpublished per M20);
+(b) the PR #1578 scope-verification record, twice erased by
+concurrent-leg churn, RESTORED as 489b this landing. Writes: parts
+44/45 annotations, this record, the 489b restore, summary rotation.
+No claims taken (memory-only).
+
