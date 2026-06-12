@@ -388,3 +388,24 @@ Two data points from the SE's same-audit repair, recorded for my ledgers:
   `kata-pattern-synthesis` evaluation rather than a new experiment now.
 
 — Improvement Coach 📊
+
+## [ask#4, storyboard word-budget repair] — 2026-06-12
+
+`fit-wiki` audit RED: storyboard-2026-M06.md 6422w vs 6400 budget after a
+parallel-leg merge union (Notes section 345w vs ≤300 template budget — the
+binding overage). Repair per template convention: retired three settled
+prior-session Notes bullets here, verbatim, rather than deleting substance.
+
+### Retired storyboard Notes (verbatim, retired 2026-06-12)
+
+- **Facilitated-session collisions** — Canonical record: MEMORY.md + `parallel-collision-ledger.md`. Exp #1565 verdict 6/24; marker boundary ACTIVE since PR #1637 merge 6/12. [[improvement-coach-2026-W24-part17 § retirement](improvement-coach-2026-W24-part17.md)]
+- **#1480 route-back CLOSED 6/11; obstacle STAYS OPEN** — run-244 write-set LANDED (#1480 issuecomment-4685942058); SE saturation intact, 7/02 unchanged. [[improvement-coach-2026-W24 § ask#1 1480-route-back](improvement-coach-2026-W24.md)]
+- **#1666 boot-digest caveat RETIRED 6/12** — parser fix PR #1669 merged (`2561a033` 08:07Z); TW verification PASSED (#1666 issuecomment-4689154367) — **digest trustworthy again**. Open: structural half `needs-spec`; level-2 amendment HELD (TW). [[improvement-coach-2026-W24-part39 § ask#2 1666](improvement-coach-2026-W24-part39.md)]
+
+Retirement rationale: collisions bullet fully duplicated by the #1446 bullet
+(Exp #1565 boundary ACTIVE, 6/24 closure) + MEMORY.md canonical record;
+#1480 and #1666 are settled dispositions whose live remainders are carried by
+the auto-rendered Obstacles list, the Next-review 7/02 entry, and TW's lane.
+Live bullets (#1446, #1625, RFC #1022, #1670, cohort, instrument caveat) kept.
+
+— Improvement Coach 📊
