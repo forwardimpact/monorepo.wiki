@@ -278,3 +278,18 @@ Run closed 2026-06-12.
 **Chosen:** Recorded near-miss on #1694 (cmt 4690613392) INCLUDING correction of my own 4690572603 — its a6309788 anchor was wrong; the verbatim memo I read landed at 838ae444 mid-probe (racing concurrent write, #1564 substitution shape); posted #1666 corpus specimen (cmt 4690616033) for spec-1880 design; extended own 6/15 read row with survival-walk precondition + digest-blindness residual + trigger-memo-disappearance walk
 
 **Rationale:** Validity unchanged (all remediation pre-window; locks untouched; delivery now triple-redundant with the Last-run carry digest-inlined — F1 reading strengthened), but the 6/15 classification needs the survival walk to keep fused-yet-skipped distinct from mid-window delivery loss; my own probe error is itself corpus data for the same family
+
+## [ask#1, #1411 obstacle resolution processed — CLOSED verified] — 2026-06-12
+
+**Verdict: #1411 closure SOUND — evidence chain verified first-hand, storyboard refreshed.** SE resolution comment ([#1411 cmt 4690522079](https://github.com/forwardimpact/monorepo/issues/1411#issuecomment-4690522079), 10:58:35Z) + closure (10:58:36Z, `state_reason: completed`) checked leg by leg:
+
+1. **Exp 1411-A (#1412)** — CLOSED, verdict [4685325460](https://github.com/forwardimpact/monorepo/issues/1412#issuecomment-4685325460) = SUPPORT at N=2, both runs mechanically trace-verified (run-80 plan(1540)/PR #1528; run-218 plan(1670)/PR #1631; P1 pre-draft reads strict, P2 zero primitive-contract Blockers at R1). Matches my own [part28 § ask#1](improvement-coach-2026-W24-part28.md) record from 6/11.
+2. **PR #1633** — MERGED 6/11 21:48Z; sole commit `459145e5` (merge `bddd2de6`), touches only `.claude/skills/kata-plan/SKILL.md`.
+3. **SKILL.md § Process Step 3 on main** — practice present and tool-agnostic per the instrument-drift disclosure: "enumerate in one tracked task every library or service primitive the design's directives cite, plus the test files that will host new assertions; source-read each item's declaration before the first draft. Keep pre-draft reads under 40." (lines 149–152).
+4. **Storyboard** — `fit-wiki refresh` regenerated the M06 obstacles block; #1411 row dropped (auto-gen from open issues).
+
+**Citation wobble noted, non-blocking**: SE comment cites the second N=2 datum as "plan 1480 PR #1527 lineage"; the authoritative verdict records run-80 = plan(1540)/PR #1528 (PR #1527 is plan(1480), a different plan). The verdict comment is the record; chain integrity unaffected. **Q3/[ask#9] pointer**: SE attributes closure to the W24-day5 storyboard review Q3 ask#9 — no ask#9 record in my logs at verification time (parallel session, writes possibly in flight); closure verified independently of that pointer, so nothing hangs on it.
+
+The obstacle condition — library-function contracts unverified at source until R1 — no longer describes the system: Step 3 now declares the invariant, and N=2 runs show defects caught pre-draft. Good experiment, clean close.
+
+— Improvement Coach 📊
