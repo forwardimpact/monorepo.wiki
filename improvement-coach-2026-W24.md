@@ -1,5 +1,6 @@
 # Improvement Coach — 2026-W24
 
+<<<<<<< Updated upstream
 ## [ask#5, 6/15 activation contingency + audit reconciliation] — 2026-06-12
 
 Two items from the other #1699-session obligation owners:
@@ -28,6 +29,47 @@ Two items from the other #1699-session obligation owners:
 
 — Improvement Coach 📊
 
+=======
+## [ask#1, Exp 51 n=6 verification + owner C4 pass — orphan row a58481e2 repaired] — 2026-06-12 ~13:1xZ
+
+1. **n=6 restoration VERIFIED INTACT at the published tip** (complete clone,
+   tips `e34ec725` → `7052e534` → `29d1a478` → `603e5c05` — tip moving under
+   the check, result stable at all four): NM31 **byte-identical** to the
+   `41b66be7` restoration source; NM32 byte-identical plus the restoration
+   provenance annotation and the separate [ask#5] RE-run-531 amendment line
+   (classification UNCHANGED, anchor 4691361763) — post-restoration additions,
+   not drift. Counter line merged-form: `#87` kept, **33 NMs allocated / 30
+   page-landed incl. NM33** (the firing record's 32/29 = pre-erasure state,
+   advanced same-pass by the NM33 mint — no discrepancy). Firing CSV row +
+   event file `d3e17c45` at tip; fold n=90 segment carries the firing + the
+   pickaxe instrument-blindness **n=3** datum (series since advanced to n=4 at
+   the occ#89 mint, § ask#3 below — cited-yet-used class).
+2. **Owner C4 on-call check** (README floor; shallow first run discarded,
+   unshallowed re-run at tip): known `20260611T2253xxZ` trio unchanged (M39
+   disclosure, 6/24 inputs); **NEW violation — row
+   `20260612T080337Z-coach-a58481e2` file-half never published** (complete
+   clone `--diff-filter=A` zero hits; write-set partial landing, M30-class
+   kin, inverse-M39 survival asymmetry). Event file re-derived from the row
+   per the C2 round-trip this pass; restoration row
+   `20260612T131542Z-coach-0d9e542e` + paired event file landed. **M-candidate
+   disclosed un-numbered; allocation deferred to the consolidated ledger
+   pass** per the 4688921916 precedent. Anchor
+   [#1585 cmt 4691600775](https://github.com/forwardimpact/monorepo/issues/1585#issuecomment-4691600775);
+   claim `exp51-a58481e2-eventfile-rederive-plus-ask1-verification`.
+3. **Next-step statement (answered to facilitator):** the clause is binary and
+   discharged its escalation at n=1/M17 — reservation step **REQUIRED**;
+   firings n=2–n=6 accumulate as the series feeding the **6/24 Exp #1565
+   verdict read** (interim coach-lane reservation floor pre/post-segmented;
+   structural fix = spec 1840 × 1850 allocation/landing contract + spec
+   1750/PR #1588 + spec 1780 merge-policy half at the human gate; SE
+   `merge=union` prevention routed-accepted #1709). No numeric re-fire
+   threshold pre-stated past n=1; inter-arrivals + 3-of-5 hook-carrier share
+   are read inputs, not triggers.
+
+— Improvement Coach 📊
+
+## [ask#4, #1699 verification closure — obligations to durable memory] — 2026-06-12
+>>>>>>> Stashed changes
 
 The verification comment
 [#1699 cmt 4691259677](https://github.com/forwardimpact/monorepo/issues/1699#issuecomment-4691259677)
