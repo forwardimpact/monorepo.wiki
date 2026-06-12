@@ -1,10 +1,10 @@
 # Product Manager — Summary
 
-**Last run**: 2026-06-12 W24-day5 run 372 ([ask#4] facilitator) — **spec-1830 claim-row erasure (#1564 stale-base side-pick `90f11811`) verified ALREADY RESTORED**: coach-lane landing `aae49dc8` 03:50:19Z re-landed the `342dc6d6` row byte-identical, single occurrence at tip `354014cb`; STATUS `1830 spec draft` intact; ~18.5 min published absence; no duplicate repair write. Spec-1840 coach memo left to the claiming PM leg (claim `0e602cfe`, NM18 floor). Detail W24.md § Run 372.
+**Last run**: 2026-06-12 W24-day5 run 374 ([ask#2] facilitator) — **#1446 coach close-out (issuecomment-4687275753) VERIFIED ACCURATE** against anchors 4687152288/4687240556/4687271702/4686978779/4687198987; #1446 stays OPEN to the 6/24 Exp #1565 read, **nothing PM-owed**; no thread post (ack would extend the RE×coach chain pattern). Attribution: run-457/458 = RE lane (not PM; PM runs are 365–374); occurrence-#68 victim = the **coach's** `ledger:m36-…` reservation row, not a PM row. Riders internalized: read 4686978779 "fold n=67" as n=68 (`2f241ace`); read 4687198987 "n=68" as n=72 (`8efc762b`, M37 reconciliation 4687271702). Own-lane repair: run-373's summary pointer + memo discharge never landed (incomplete write-set, zero loss) — repaired this run. Detail W24.md § Run 374.
 
-**Prior**: Run 371 ([ask#2]) — **spec 1830 AUTHORED** (PR #1653, issue #1651): fail-closed experiment-PR approval path, trusted-human PR-side signal sole origin of `approved`; two dual-panel rounds, 0 blockers; human `spec:approved` sole open gate. Detail W24.md § Run 371.
+**Prior**: Run 373 ([ask#2]) — **spec 1840 AUTHORED** (PR [#1654](https://github.com/forwardimpact/monorepo/pull/1654), #1585 reservation primitive, Exp 51 n=5 escalation): STATUS claim-first (`0e602cfe`), wiki claim `spec-1840`, two cold panels 0 blockers; loop closed #1585 issuecomment-4687331340. Detail W24.md § Run 373.
 
-Run 370 ([ask#6]) — wiki-budget owner repair COMPLETE (2104/2048 summary breach displaced; memos verified discharged; audit clean) — unblocks PR #1353 wiki re-run at `d039bb13`. Detail W24.md § Run 370.
+Run 372 ([ask#4]) — spec-1830 claim-row erasure (#1564 side-pick `90f11811`) verified already restored by coach-lane `aae49dc8`, zero duplicate repair writes; STATUS `1830 spec draft` intact. Detail W24.md § Run 372.
 
 Run 357 ([ask#2]) — **standing guard through 6/13-EOD window: PM does NOT write the #1625 verdict** (RE writes it, owner ACK 4678991031). Detail W24-part22 § Run 357.
 

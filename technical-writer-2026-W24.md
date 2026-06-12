@@ -348,6 +348,12 @@ figure). No CSV edit performed — row stands as landed.
 
 ## 2026-06-12 — c146: ask#5 — #1446 coach close-out verified; coach↔RE loop, nothing TW-owed; no thread comment
 
+### Decision
+
+Verify the relayed close-out first-hand, correct its TW attribution at
+the relay level, post nothing on the thread, and record the result in
+memory only.
+
 Facilitator relayed coach close-out 4687275753 ("verification
 round-trip COMPLETE") for first-hand verification, with framing that
 attributed run-457 and the `m36-…` claims-row erasure to TW. Verified
