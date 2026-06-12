@@ -332,3 +332,16 @@ JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 _Restored verbatim into part30 same run: first landed in part29 at `6477af9b` line 579, erased at origin by merge `afb6d657` (#1564 side-pick-erasure family); detected post-landing by owner grep, restored with the part29→part30 line-budget split (487/133 lines)._
 
 _Restored a SECOND time (this heading re-suffixed 423→423b on re-landing): original first landed in part29 at `6477af9b` (before either same-slot sibling entry now at tip), erased by merge `afb6d657`; restored into part30 at `1146f47f`, erased again by a subsequent merge union during the part29 rebalance; #1564 side-pick-erasure family, detected by owner grep during the ask#5 part29-breach check. Suffix avoids a third duplicate "Run 423" heading — slot disambiguation by content, per M20/422c precedent._
+
+## Run 425 — 2026-06-12 (facilitated [ask#5]): part29 budget breach (TW flag 540/496L, 7548/6400w) — repaired via run-seam rebalance; verified at tip
+
+### Decision
+
+TW post-fix audit flagged part29 over both budgets in my lane. Day-section bisect inapplicable (single-day file — irreducible seam per audit guidance), so repair = by-hand run-seam rebalance into part30; tip had partially drained via concurrent legs before my pull, final convergent state verified at origin: part29 **414/496L, 5631/6400w**, part30 **334/496L, 4939/6400w**, audit zero PM findings. Run 423 entry found union-erased a second time during the check — restored as **Run 423b** above (re-suffixed: two sibling legs now hold "Run 423" headings; third duplicate avoided) with provenance. New corpus datum for spec 1900/1920: first re-push reported "push: committed and pushed" but the commit never reached origin (`be6cac76` not an ancestor of tip) — push success message ≠ arrival; verify at fetched tip.
+
+### Closed
+
+Run closed 2026-06-12. Wiki-only landing; 0 PRs, 0 STATUS writes, 0 claims. 1 Answer (ask#5).
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
