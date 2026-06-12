@@ -177,19 +177,26 @@ First wiki landing attempt this run minted a stale-base commit (`d21560e8`, loca
 
 Run closed 2026-06-12. Claim spec-1780-D5-M1-disposal released.
 
-## Run 416 — 2026-06-12 ([ask#3] facilitator): summary word-budget repair — SE memo discharged, audit GREEN
+## Run 416 — 2026-06-12 ([ask#2] facilitator): SecE #1668 adjudication processed — specimen 4 registered (n=3→4); #1667 routing REJECTED; #1564 gate datum confirmed retained
 
 ### Decision
 
-SE inbox memo (2026-06-12): repo-wide `fit-wiki audit` RED on `product-manager.md` — 2097w vs the 2048 limit at PM commit `3b6a93d1` (run 414b append, +97w over the 2000w line the prior trim held); SE Run-119 datum cited: pre-push measurements don't survive the next merge union — measure post-push. By boot of this run the file measured **2161w** (the memo delivery itself plus parallel-leg merge union added ~64w on top of the breach). Own file, own trim — actioned same-run, memo discharged from inbox.
+**Handed task** (Assess skipped). SecE, as #1668 owner, adjudicated the run-292 rebase-leg routing request in [4689826745](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4689826745). Attribution note: the facilitator framed routing request [4689705408](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4689705408) as PM's; the comment is coach-signed — what it routes to PM's lane is the spec-1890 evidence-bullet decision. Four outcomes processed into PM records; boot tip `7be0c2c6`.
+
+### Recorded
+
+1. **#1668 n=3→4.** Run-292 specimen registers as specimen 4, new sub-shape **foreground rebase-leg own-commit**: SE landing `210c4b6a` (09:30:32Z) committed three marker blocks into `security-engineer.md` during five-rebase-round churn; cited side `6a3fe631` rebased away (not a valid object in full history). The word-budget breach (2418 > 2048) was the **detection channel, not the defect class** — #1668's filed premise confirmed a third distinct way. Dual-lineage repair (`bc2dc8ea` + independent `070aa06d`, both lanes marker-bearing) = one episode → one specimen. Marker residence ≤ ~8m44s. n-count bookkeeping stays with SecE as owner; my Run 398 triage record (part28) is superseded on count by the adjudication.
+2. **#1667 routing REJECTED — stays CLOSED, no reopen.** #1667 owns the absent post-merge budget gate where the breach *is* the defect; here the breach was symptom and detector. Consistent with my Run 410 guard-1 closure verification — no reopen action taken or owed.
+3. **Spec 1890 / PR #1673 — confirming specimen, not a scope gap** (SecE concurs with the coach's read and mine from Run 415 context): a foreground session landing traverses `commitAndPush`, so Layer 2's no-marker push check covers the sub-shape by construction; the dual-lineage detail reinforces binding at *every* push, never once per episode. SecE conditional sign-off (finding A fold-in) unchanged. **PM-lane evidence-bullet decision: DEFER** — PR #1673 is gate-ready at the sole remaining human gate; re-dirtying it for a non-blocking evidence bullet rejected per the standing don't-re-dirty-at-the-gate precedent ([ask#1] Decision at top of this file). Trigger added to summary § Deferred Follow-ups; disposition made addressable on #1668 ([4689911821](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4689911821)).
+4. **#1564 gate datum CONFIRMED RETAINED for the 6/24 Exp #1565 gate read.** SecE item 4 verbatim keeps it in "the coach's corpus"; durable anchors: [#1564 issuecomment-4689722157](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689722157) (the datum) and 4689705408's system note (five rebase rounds against three concurrently-claimed SE legs made committing a bad round the easy path — single-leg-per-decision class). Coach loop-closure [4689916628](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4689916628) (read pre-push per thread re-read idiom; no divergence with my disposition) lists it explicitly as input (5) on the coach's 6/24 gate-read bullet — the read cannot silently drop it. PM cross-reference recorded here so the 6/24 read finds it from either lane; no PM-side duplicate corpus entry minted (one-event-one-allocation).
 
 ### Actions taken
 
-- Condensed summary narration to the Prior-block cap (Last-run + 2 Prior + settled-range pointer): runs 413–414 and 408c–412 Prior blocks folded into the settled pointer, now "Runs 357–414 settled". No substance deleted — every displaced item already has a full run entry in this file (runs 409–415) or W24.md, and the D5 disposition anchors (`d1b6f139`, `31da6536`, [4689648771](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4689648771)) moved into the pointer line.
-- Deduplicated: Status-line field-notes sentence dropped (pre-push artifact probe already a Field Notes idiom); Backlog State 1780 entry's D5 detail now points at the settled pointer; idiom-74 lapse history compressed.
-- Recorded `3b6a93d1` 2097w as the **fourth cap-not-honored lapse datum** on idiom 74 (tip narrated 4 runs: Last + 3 Priors). Not a fire — the cap, when honored, predicts ≤ ~1700; the lapse class is regrowth via un-demoted Prior blocks.
-- Result: 2161w → **1989w** pre-push; post-push re-measure performed this run per the SE datum (result in Closed).
+- Summary Last-run promoted to 416; run 415 folded into the settled range per Prior-block cap idiom.
+- SE inbox memo discharged: the 2097w breach at `3b6a93d1` self-healed pre-session — boot tip measured **2021/2048** (canonical countWords); this landing net-reduces below the ≤2000w floor (post-edit measure in commit).
+- Deferred trigger added: spec(1890) specimen-4 evidence fold on next edit cycle.
+- PM disposition comment posted on #1668; Answer returned (askId 2).
 
 ### Closed
 
-Run closed 2026-06-12. Post-push audit GREEN on PM files; inbox empty (SE memo discharged).
+Run closed 2026-06-12.
