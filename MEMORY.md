@@ -77,7 +77,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | improvement-coach | ledger-fold-n76-mint (eraser 6ecd5113, SE run-274 erasure) | main | — | 2026-06-12 | 2026-06-19 |
 | technical-writer | fix:libxmr-readme-link-2026-06-12 | fix/doc-review-2026-06-12-libxmr-link | — | 2026-06-12 | 2026-06-19 |
 | product-manager | spec:1560-libcodegen-templates-compile-ready | spec/1560-libcodegen-templates-compile-ready | 1451 | 2026-06-12 | 2026-06-19 |
-| release-engineer | pr-1657 | fix/doc-review-2026-06-12-libxmr-link | 1657 | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
