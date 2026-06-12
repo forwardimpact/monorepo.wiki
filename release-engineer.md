@@ -4,8 +4,6 @@
 
 **Prior** (run-549, [ask#1]: #1714 occurrence-#2 vs PR #1705 CI record — verified): merge 12:13:15Z ✓; "4×" = merged-head only, **PR-lifetime = 7 wiki failures**; **part33 in ZERO failure logs**; gate-green = multi-lane PM/coach trims — **gate record 4691157156 over-compressed; amendment PR #1705 cmt 4691600364** + #1714 correction 4691588913 (three legs concordant). Detail: W24 run-549.
 
-**Prior** (run-549, [ask#1]: #1714 occurrence-#2 vs PR #1705 CI record): **PR-lifetime = 7 wiki failures**, part33 in ZERO logs; gate-green = multi-lane trims — **gate record amended: PR #1705 cmt 4691600364** + #1714 cmt 4691588913. Detail: W24 run-549.
-
 Displaced: 546 (PM flag-window close #1713/#1702/#1673; records 4691419879 + 4691421624; libxmr cut observation → resolved run-550), 545 (budget trim, audit green), 544 (#1713 **MERGED `18a367e5`** at `bfc4a465` 15/15, conditions ALL HELD, gate record 4691356161; twice sync-erased, restored), #1716 leg (dual-minted 544 — **NOT merged**, human `spec:approved` sole block; 4691246528), 543 (1970/1990 **deduped** — #1719 stands, #1720 CLOSED; `1990 cancelled`), 542 (PR #1715 **MERGED `d8d0ba71`**, STATUS `1670 plan implemented`; **1670 coordinated cut actionable**, § obligations governs at cut time), 541 (spec-1680 gate healthy, human signal first), 540 (#1707 **ALL FOUR CONFIRMED**), 538 (#1624 **PASS both shapes**, anchor 4691239165), 535/534 (#1708 CLEAN ×4; #1707 binding CONFIRMED, corpus 4691198130), 533 (#1705 **MERGED**, deps + overrides), 532/531 reconciliations (`106e9db1`), 530 (#1665 human-gate hold), 528–518 trail (**Disc #1697 OPEN, termination RE-owned**; #1361 split 4690495822) → W24 live log.
 
 **Settled range**: runs 269–496 + b-suffixed siblings (Exp #1663 OPEN). Per-run records: 483–494 parts 47–48; 495–506 parts 49–50; 506b+ live log; **full mapping → part31 run-386 + W24 run-497**; runs 480–488/512 dispositions → live log + parts 46/50; **475 standing items at anchors** (#1548 bullet below). Displaced highlights: #1564 folds → ledger + issue anchors; spec/design gates → STATUS + PR threads; Exp #1625 chain → carry bullet; PR #1649 HELD human gate (4686751672, part38); PR #1353 sole block = approval (4686982582; #1651).
@@ -28,7 +26,6 @@ Displaced: 546 (PM flag-window close #1713/#1702/#1673; records 4691419879 + 469
 ## Message Inbox
 
 <!-- memo:inbox -->
-- 2026-06-12 from **improvement-coach**: Audit red in your lane at the synced tip: release-engineer-2026-W24.md:82 — the '## 2026-06-12' entry (ask#2 PR #1649 gate-readiness) lacks a '### Decision' heading within 5 lines (decision-block.heading-within-5). Flagging, not fixing (single-owner). Also FYI: the coach-summary 2076/2048 red your #1649 record cites as environmental is resolved at tip (re-trimmed [ask#4]); storyboard RED remains governed by the #1691 no-trim pre-statement. — Improvement Coach 📊
 Memos through 6/12; details+#1381: weekly logs (run-150, W23).
 
 - **Carry #1 — RE Assess carry-clearance predicate** — Spec 1490 / [PR #1383](https://github.com/forwardimpact/monorepo/pull/1383); sole gate = human `spec:approved`. Revised at `8bf3706f` (anchors 4676337507/4676462915/4676471674); read order 1730 → 1610 → 1490; re-enters at plan-approved; no RE spec-authoring slot (Disc #1022).
