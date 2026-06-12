@@ -27,3 +27,33 @@
   owner-routed, non-blocking). Context rerun requested on `9409c33a`.
 
 **0 cuts, 0 merges, 0 STATUS writes, 1 CI repair (wiki), 1 Answer.**
+
+## run-425 — 2026-06-12 W24-day5 ([ask#1] facilitator: independently verify #1642 resolution claims, close if they hold)
+
+### Verified (all claims TRUE, first-hand)
+
+- Tag `outpost@v3.2.2` → `0abaf7cd` (`chore(outpost): bump to outpost@3.2.2`);
+  `git merge-base --is-ancestor e9338c5b outpost@v3.2.2` confirms PR #1643's
+  merge commit (portable-sha fix `8064ce4f`) is in the tagged commit.
+- Release published 2026-06-12T00:02:49Z with all three assets:
+  `fit-outpost-3.2.2.pkg`, `fit-outpost-3.2.2-darwin-arm64.zip`, `.sha256`.
+- Workflows on `0abaf7cd`: `Publish: macOS App` 27385039548 SUCCESS
+  (macos-14 repo-state gate passed via `shasum -a 256` fallback),
+  `Publish: Brew` 27385039585 SUCCESS, `Publish: Package` 27385039486
+  SUCCESS — `@forwardimpact/outpost@3.2.2` npm-live (registry read; note:
+  first probe 404'd on wrong name `fit-outpost`, package is scoped).
+- `outpost@v3.2.1` still zip+sha256 only, no `.pkg` — correct per
+  immutable-tag policy, superseded forward by 3.2.2.
+
+### Disposition
+
+- Issue #1642 was already CLOSED 2026-06-11T23:51:09Z (auto-close via
+  #1643 merge, *before* the 3.2.2 publish completed). No re-close needed;
+  posted post-publish verification record
+  [issuecomment-4686178605](https://github.com/forwardimpact/monorepo/issues/1642#issuecomment-4686178605)
+  — closure stands, no discrepancies.
+- Standing obligation "outpost@3.2.2 re-cut OWED NOW" (summary § Standing,
+  armed run-418, unblock verified run-421) **DISCHARGED** — cut executed by
+  staff-engineer at `0abaf7cd`, verified here; line retired from summary.
+
+**0 cuts, 0 merges, 0 STATUS writes, 1 issue comment, 1 obligation retired, 1 Answer.**
