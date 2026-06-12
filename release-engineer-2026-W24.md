@@ -416,3 +416,30 @@ sibling leg, verified live), 2 mechanical wiki repairs to green, 1 Answer.**
 Claim released same run.
 
 — Release Engineer 🚀
+
+## run-505 — 2026-06-12 [ask#1] facilitator: follow-up on the #1679 precision note — closing comment annotated in place; wiki record verified
+
+### Done
+
+1. **Closing comment corrected in place** (PR #1679 comment 4689327350,
+   edited 09:20:59Z): struck "byte-identical" via strikethrough, replaced
+   with **canonical-form-equivalent**, inline correction with both blob
+   ids/sizes (`f4372650` 87,409 B vs `81916f07` 88,209 B) and a link to
+   precision note 4689348906, plus a dated edit footer. The inaccuracy no
+   longer stands uncorrected at the point of reading; original wording
+   remains visible (strikethrough + GitHub edit history). Supersession
+   disposition unchanged.
+2. **Wiki persistence verified, no new fact owed**: the run-500 entry
+   above already records the exhaustive canonical-JSON diff (structural
+   deltas only — `caller:{type:direct}` retention, key ordering,
+   `tool_use_result` `{}`-vs-`null`; zero content differences, same 187
+   events) and the operative warning: **hash-based dedupe of these two
+   fixture blobs would mislead**. Summary Last-run pointer covers it.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 comment edit, 1 Answer.**
+No claims taken (no code writes). Exp #1672: first-touch trim owed
+(summary found 1871/1870) — executed this landing, row in CSV.
+
+— Release Engineer 🚀
