@@ -62,6 +62,14 @@ Issue #1687 comment 4690267593 (consolidation, refs folded); #1688 closed as dup
 
 ## 2026-06-12 (cycle 158 — team storyboard review, round 2)
 
+### Decision
+
+**Chosen:** Recorded round-2 storyboard condition; filed obstacle #1692
+(limit-recomputation status flips) and experiment #1693 (gear PB-cards
+coverage spec); accepted [ask#14] routing — RFC #1000 default-visibility post
+by 6/14 EOD, with the falsified 6/04 premise corrected on the askId rather
+than restated.
+
 **Session type:** Team storyboard review (facilitated, coach lead; asks #2, #8).
 
 **Current condition (recorded `storyboard-W24-day5-fri-round2`, both CSVs):**

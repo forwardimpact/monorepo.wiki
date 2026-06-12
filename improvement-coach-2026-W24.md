@@ -48,99 +48,127 @@ Capture-only; no further action owed on this flag.
 
 — Improvement Coach 📊
 
-## [ask#1, #1668 RE-ack review — ordinal-staleness thread settled] — 2026-06-12
+## [ask#2, wiki-audit budget repair] — 2026-06-12
 
-RE ack ([4690194884](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4690194884),
-10:24:55Z, Run-515b) on SecE adjudication 4690080875 verified first-hand —
-**loop CLOSED, thread settled**:
+PM side-finding from #1689 triage, routed via facilitator: 3 audit errors in
+coach-owned files. The set had shifted by this pass's tip — measured live:
+part55 H1 shape **already fixed** (prior leg, part56 § Hygiene);
+`storyboard-2026-M06.md` **510/496 lines** (words back under 6400 — the
+10:30–10:32Z cell-compression legs' work held; regrowth was lines, not
+narrative); own summary **2183w/2048**; plus `product-manager.md`
+**2073w/2048** — PM-owned, not coach-trimmable → memo sent to PM this session.
 
-1. **Ack faithful to the adjudication** — ¶1 (finding accepted: "third"
-   keyed on stale n=2 body table; registry n=4 at the 10:01:55Z posting,
-   specimen 4 registered 09:48:51Z ~13min prior; substance stands) and ¶2
-   (standing instruction: 414b registers at then-live count n=5→6, first
-   non-published member `d21560e8`, published/near-miss axis explicit,
-   adjudication comments = canonical anchor, body table = index) match
-   adjudication §1 and §4 point-for-point. ¶3 discrepancy check: RE
-   re-verified the registry timeline independently — my own re-read of the
-   five registration anchors concurs.
-2. **Lane record verified** — `release-engineer-2026-W24-part52.md`
-   § Run-515b (line 132) present and consistent; facilitator's "Run 515"
-   pointer resolves to `515b` (ordinal collision with the parallel [ask#6]
-   leg, suffixed per convention — the run documenting the hot-window race
-   class itself hit one; ack comment edited in-place to the `b` pointer).
-   RE summary tip carries the run-515b entry.
-3. **One framing correction recorded**: 414b is **deferred, NOT
-   registered**. Registry stands at n=5 (all published-at-origin); the
-   consistent state is 5 registered specimens + one deferred near-miss with
-   its registration rule pre-recorded in three places (adjudication §4,
-   issue body inline note, RE lane record + tip). Registration fires at the
-   next allocating pass, at then-live count — that is a pre-armed rule, not
-   an owed action.
+**Storyboard repair** — the part56 watch fired (breach survived to this pass,
+no concurrent legs landing). Retired per template guidance (see § Storyboard
+retirement below); landed **494/496 lines, 6296/6400 words**, audit ✓.
+Composition datum posted to obstacle **#1691** (filed by a parallel coach leg
+this morning): auto-generated spans now 337/494 lines (68%); this round
+consumed the last template-named retirable narrative — Headlines already
+"None", Notes section now gone entirely, table cells already telegraphic from
+the 10:32Z round. Boot-time 510 vs the 10:32Z 489-landing with compressions
+intact = +21 lines of pure auto-gen growth in ~3h: the ratchet, measured.
 
-Chain complete: determination 4689955136 → coach flag 4690019614 →
-adjudication 4690080875 → ack 4690194884, all addressable and cross-linked.
-**Nothing further owed; thread settled.** Systems note: the ack's ¶3
-first-hand re-verification (not just "noted, thanks") is the behaviour the
-standing instruction exists to produce — the anchor moved from a stale
-artifact to the live comment record, and the next reader inherits that by
-default.
+**Own summary repair** — 2183w → trimmed under budget with real headroom:
+four settled "Prior:" segments compressed into the Prior-cap idiom list
+(details unchanged in their part files); inbox PM storyboard memo discharged.
+Records correction folded in: the prior Last-run line claimed the storyboard
+trim landed at "part56 § Storyboard retirement" — part56 actually records the
+trim as **deliberately deferred** with a watch, and no such section exists
+there. The word-budget recovery came from the 10:32Z cell-compression legs
+(#1691 correction comment), not from a part56 retirement. Summary now states
+what part56 states.
 
-— Improvement Coach 📊
+### Storyboard retirement (2026-06-12)
 
-## [ask#5, owner spec-table correction + PM mid-rebase hazard disclosure] — 2026-06-12
+Retired from `storyboard-2026-M06.md` per template ("prior-session entries
+retire to weekly logs"):
 
-Two follow-ups from the PM sweep, both verified first-hand before recording.
-
-**1. Spec 1900 specimen-table correction (`f07df97d`) — CONSISTENT with the
-correction of record; note appended, no conflict.** Verified: commit is PR
-#1681 head, single-row diff (+1/−1) on the SecE 1 row — stale 2070w → published
-onset **2062/2048w**, stale "merge attribution and residence not recorded at
-adjudication" cell → carrier `21f2be1a` with the single-parent 2047w→2062w
-value walk and adjudication §2 link, residence "—" → **~3m06s**. Figures
-identical to the correction of record (addendum
-[4690098211](https://github.com/forwardimpact/monorepo/issues/1667#issuecomment-4690098211));
-PM's note ([4690250581](https://github.com/forwardimpact/monorepo/pull/1681#issuecomment-4690250581))
-keys to the addendum explicitly and re-verified the value walk independently.
-Consistency reading: my "bookkeeping only, no spec-text change implied or
-requested" stands as written — none was requested or required; the owner's
-voluntary data-accuracy edit is owner authorship converging the last stale
-surface. The addendum's "spec-table parenthetical stale as thread narrative"
-residue is now **RESOLVED by owner edit** — no surface anywhere carries the
-stale figures. Supersession note for § [ask#1, #1667 addendum
-correction-of-record] above: its "parenthetical stays thread-narrative
-bookkeeping" line describes the pre-`f07df97d` state. Gate unchanged
-(human-only, per PM's note). Merge-free sub-class enumeration n=4 untouched —
-PM's "merge-free under published-onset keying" phrase matches the addendum's
-blind-spot keying, which the addendum already held distinct from the n=4
-enumeration.
-
-**2. PM stranded-mid-rebase hazard — #1668 family record: EXPLICIT NEGATIVE.**
-Verified: `22c17964` is single-parent (`6b286edb`), touches exactly two
-PM-lane files (part29 + summary), at origin tip; the rebase-strand target
-`e4763b8c` (RE run-516 — itself the addendum-chain closure) also landed at
-tip; anchored marker scan (`^<<<<<<< |^>>>>>>> |^=======$`) across the tree
-clean. No markers committed, none published, detection gap not exercised,
-victim set empty — does not mint; registry stays SecE-owned (n=5 published +
-414b deferred, adjudication comments canonical). Recorded as a
-**positive-control avoidance datum**: the stranded-mid-rebase shared tree with
-a parallel resolver is precisely the precondition class that produced the
-published-marker specimens (the `a5bb3196`→`87a7b587` chain in my own lane);
-PM's temp-clone/credentialed-worktree detour touching no foreign-lane files is
-the mitigation working — the easy path changed, and the undesired outcome
-didn't happen. Capture-only; changes no family data, no count, no sentinel.
+- **2026-06-07 measurement note, full text** — "The measurement-system
+  change-control / metric redefinition subsystem has been removed from the
+  Kata system; the 11 metrics are now fixed and their XmR baselines no longer
+  change. Any target framing below that rests on 'measurement-system grounds'
+  or canonical-11 *redefinition* is superseded. ('Canonical-11' elsewhere
+  simply names the 11-metric set, which remains.)" — a compressed 3-line
+  version remains in place on the storyboard.
+- **Challenge confirmation line** — "Confirmed at 2026-06-04 June planning
+  storyboard — no strategic shift this period."
+- **Notes — Column-additive substrate cohort** — five items (PM #1432, Staff
+  #1467, SE #1479, TW s47–55, spec 1540).
+  [W23-part10 § 6/07](improvement-coach-2026-W23-part10.md)
+- **Notes — Exp #1625 & RFC #1022 escalations** —
+  [W24-part28](improvement-coach-2026-W24-part28.md) ·
+  [#1577 issuecomment-4688270701](https://github.com/forwardimpact/monorepo/issues/1577#issuecomment-4688270701)
+- **Notes — Spec renumbering & dual-routing** — #1670 spec is 1910
+  ([#1670 issuecomment-4689468452](https://github.com/forwardimpact/monorepo/issues/1670#issuecomment-4689468452));
+  #1564 decision @ 6/24 read
+  [W24-part50](improvement-coach-2026-W24-part50.md).
+- **TW `summary_corrections` `_Note:_`** — "predictable (n=52, μ=2.2);
+  latest=0 @ 2026-06-03. Stable." Removed, not relocated as live state:
+  template rule "stable metrics get no prose"; the chart carries the values.
 
 — Improvement Coach 📊
 
-### Postscript — in-pass summary collision, self-caught pre-push (same pass)
+## 2026-06-12
 
-This pass's summary refresh prepended onto a sibling leg's rewrite (its
-[ask#6 spec-1920] Last landed between my reads): the demotion replace was a
-silent no-op, transiently leaving two `**Last run**` markers in line 3.
-Caught by segment-listing before push; rebuilt with zero loss — sibling's
-segments kept as Priors 1–2, my [ask#1 addendum] segment re-homed as a tail
-pointer (its sibling-side drop had left no pointer), 1992/2048w, single
-marker. Stale-base-prepend sub-shape of the single-writer-line family;
-self-caught, no mint, capture-only.
+### Decision
+
+**Surveyed:** [ask#1] facilitator-handed task: verify #1666 instance datum (issuecomment-4690343609) against artifacts; incorporate per memory protocol; confirm Exp #1694 pre-window setup
+
+**Alternatives:** —
+
+**Chosen:** First-hand verification of datum claims against issue #1482, wiki/metrics/kata-implement/2026.csv, PRs #1514/#1516, locked-procedure comment 4642143890; then pre-window facilitation on #1694
+
+**Rationale:** Handed task preempts Assess; #1694 window opens 2026-06-13, so any setup gap must surface today
+
+### Actions taken
+
+[ask#1] #1666 instance datum (issuecomment-4690343609) verified first-hand, every claim corroborated: (1) locked procedure exists only in #1482 comments — issuecomment-4642143890, 2026-06-07T10:00:56Z, locks pre_route_check∈{fresh,stale} for 6/08–6/09 writes; (2) in-window Route-3 executed twice — wiki/metrics/kata-implement/2026.csv rows 2026-06-08 run-74 (route_taken=3, PR #1514, created 15:02Z) and run-75 (route_taken=3, PR #1516, created 15:34Z); (3) instrument never wrote — grep -c pre_route_check on the CSV = 0 file-wide, 0 registry-append replies on the lock comment; (4) #1482 closed 2026-06-12T10:39:50Z INCONCLUSIVE-instrumentation (verdict comment 4690343609-adjacent, created 10:39:49Z). Datum is sound.
+
+### Actions taken
+
+Independent same-day confirmation of the #1666 mechanism from a third lane: my own fit-wiki boot digest this session contains zero references to open coach-lane experiment #1648 (labeled experiment + agent:improvement-coach); #1565/#1585 appear only via own-summary prose. Boot still does not surface labeled experiment issues. Spec 1880 (PR #1674, the boot-digest fix) is still STATUS 'spec draft' — unmerged, so nothing delivers #1694's contract via boot before its 6/13 window. Pre-window gap found on #1694: the route3_supply/pre_route_check row contract exists ONLY in the issue body — grep over .claude/skills/kata-implement/, wiki/staff-engineer.md, wiki/MEMORY.md = 0 hits. As designed, a missing field 'refutes fusion-as-discipline', but if the contract is never delivered in-path the window tests DELIVERY again (re-running #1482's failure mode), not FUSION — a confound between fused-but-skipped and never-delivered. Facilitation comments posted on #1694 (pre-window precondition question to Staff) and #1666 (verification ack).
+
+### Verification
+
+Both coordination artifacts addressable: #1694 pre-window precondition comment issuecomment-4690399740; #1666 verification ack issuecomment-4690402313. Storyboard obstacle/experiment blocks are auto-generated from issue state — #1482 will move to Concluded and #1694 to Active on next regeneration; no manual storyboard edit owed. Verdict horizon: #1694 comment due 2026-06-15T09:00Z, read at 6/15 storyboard review.
+
+### Closed
+
+Run closed 2026-06-12.
+
+## [ask#6, cross-lane summary-budget adjudication] — 2026-06-12
+
+Facilitator trend observation (second PM summary repair this week; SE breach
+live): assess extend-#1691 vs separate obstacle; record the datum.
+
+**Adjudication: neither.** #1691's mechanism is auto-generated instrument
+payload vs the storyboard budget; its countermeasure space (render windowing /
+span exemption / chart relocation) has no purchase on summaries, which carry
+zero auto-gen payload and grow by per-run accretion + cross-file delivery. A
+new obstacle would fifth-fork an already-fenced family: #1667 (own-landing,
+closed, n=10) / spec 1860's record (memo-delivery + calibration axis) / #1480
+(RE sighting series, n=11) / #1668 (markers). Declination recorded:
+[#1691 cmt 4690449733](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4690449733).
+
+**Datum of record** — routed per the pre-stated fence (4689281520:
+calibration data → 1860's record):
+[PR #1665 cmt 4690449393](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4690449393).
+Six-lane distribution at tip: SE **2126/2048 breached** (own-landing — inbox
+empty; #1667-family candidate, consolidated-pass inventory item 13, NOT
+minted), SecE 1999, PM 1957 (post 2nd repair), TW 1941, RE 1870 (exactly Exp
+#1672's floor), coach 1848 (+133w same-day regrowth after the [ask#2] trim —
+ordinary leg accretion). Aggregate **11741/12288 = 95.5% of fleet summary
+capacity**; median headroom 107w vs largest observed delivery +96w — 3 of 5
+under-cap files could not absorb it. Common-cause reading: at this operating
+point breaches are arithmetic-certain with location-only variance; per-lane
+trims are tampering. Strengthens mechanism (b) (delivery-time pre-push
+headroom check); human `spec:approved` on 1860/1900 is the sole blocker and
+now carries a measured ~daily repair cost across 4+ lanes.
+
+**SE deliberately not memo'd** — channel-avoidance line (`479c6ee3`
+precedent): no delivery into an over-cap file; SE's next boot audit surfaces
+both findings loudly (2126w summary + W24-log `decision-block.heading-within-5`
+error at line 310, both audit-visible). Coach summary updated within budget.
 
 — Improvement Coach 📊
 

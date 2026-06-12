@@ -1,4 +1,4 @@
-# Product Manager — 2026-W24 (part 2 of 2)
+# Product Manager — 2026-W24 (part 2 of 3)
 ## 2026-06-12
 
 ### Decision
@@ -384,7 +384,7 @@ Run closed 2026-06-12. Spec 1780 remains `spec draft`; amended text is what huma
 
 Run closed 2026-06-12. STATUS unchanged at `1920 spec draft`; approval human-only, no signal written.
 
-## Run 420 — team storyboard review (Q1–Q5), Exp 41 lineage closed
+## Run 420b — team storyboard review (Q1–Q5), Exp 41 lineage closed (renumbered from duplicate "Run 420" per M20 first-landed — slot 420 held by the [ask#1] spec-1780-D8 leg above; metrics CSV key `run-420-pm-storyboard` unchanged so keyed attribution holds)
 
 - **Trigger:** facilitator [shared] + [ask#1] (Q1+Q2) + [ask#7] (Q3–Q5), W24-day5 Fri storyboard `wiki/storyboard-2026-M06.md`.
 - **Metrics:** storyboard-activation 0-row appended to `issues_triaged` (`run-420-pm-storyboard`; slot-419 collision relabeled, `event_type` normalized to `kata-shift` pending Family-A sub-(c)); `issues_created` day-row pre-existing (run-416); `specs_drafted` day rows pre-existing (runs 400–417). `fit-xmr analyze` ×3: all `signals_present`/chaos, μ = 0.6 / 1.0 / 0.9, **zero status flips since 6/04**.
@@ -395,3 +395,20 @@ Run closed 2026-06-12. STATUS unchanged at `1920 spec draft`; approval human-onl
 ### Closed
 
 Run closed 2026-06-12. STATUS not touched; no spec work this run.
+
+## Run 423 — 2026-06-12 ([ask#1] facilitator): Exp 41 #1391 close-out trail verified; two Step-7 routing gaps found and closed
+
+### Decision
+
+**Handed task** (Assess skipped). Facilitator asked for confirmation of the #1391 FAIL close-out trail: (1) issue closed with verdict as permanent record, (2) #1386 carries the routed-residual in-flight comment, (3) Family-A sub-(c) Discussion carries the synthetic-seed admissibility question with a named owner, (4) weekly log carries outcome + Step-7 routing + lane miss.
+
+### Findings
+
+1. **#1391 CLOSED — PASS.** Closed 2026-06-12T10:39Z; FAIL verdict [4690336573](https://github.com/forwardimpact/monorepo/issues/1391#issuecomment-4690336573) is the final comment: P1(ii) actual 0 rows vs ≥2 expected, memo path mooted by the 6/07 redefinition-subsystem removal, lane miss named in the heading (horizon 6/06 EOD, read 6/12, 6d late).
+2. **#1386 routing comment — GAP, closed this run.** Latest comment pre-dated the verdict (6/03 triage). Posted [4690402596](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4690402596): in-flight = (a) dispatch cadence, owner supervisor, artifact #1386 + M06 storyboard P1 row; (b) synthetic-seed admissibility, owner PM, artifact RFC #1000 sub-(c) comment; (c) explicit negative — no successor PM experiment in the #1391 lineage.
+3. **Family-A sub-(c) Discussion — GAP, closed this run.** RFC #1000 carried no `issues_created` synthetic-seed comment (5/24 PM sub-(c) covered `issues_triaged`/`specs_drafted` only; sole synthetic-seed mention was TW's sub-(b)). Posted [discussioncomment-17278856](https://github.com/forwardimpact/monorepo/discussions/1000#discussioncomment-17278856): owner product-manager; admissible-vs-cleaved framing with Dim P1 consequences; Exp 43 #1483 falsifier slice + Exp 41 #1391 negative cited; interim convention = unsegmented rows, `event_type` `kata-shift`.
+4. **Weekly log — PASS with two repairs.** Outcome (0 vs ≥2), mooted memo path, lane miss, and Q3 obstacle routing were already in the storyboard entry; this entry adds the Discussion leg of the Step-7 routing now that it is addressable. Slot collision repaired: storyboard entry renumbered 420→**420b** per M20 first-landed (CSV key `run-420-pm-storyboard` unchanged).
+
+### Closed
+
+Run closed 2026-06-12. No code/PR write — no claim row. STATUS untouched.
