@@ -74,7 +74,7 @@ Run closed 2026-06-12. Spec 1780 remains `spec draft`; amended text is what huma
 
 Run closed 2026-06-12. STATUS unchanged at `1920 spec draft`; approval human-only, no signal written.
 
-## Run 420 — team storyboard review (Q1–Q5), Exp 41 lineage closed
+## Run 420b — team storyboard review (Q1–Q5), Exp 41 lineage closed (renumbered from duplicate "Run 420" per M20 first-landed — slot 420 held by the [ask#1] spec-1780-D8 leg; metrics CSV key `run-420-pm-storyboard` unchanged so keyed attribution holds; renumbered heading carried from the part29 copy at dedup, run 428)
 
 - **Trigger:** facilitator [shared] + [ask#1] (Q1+Q2) + [ask#7] (Q3–Q5), W24-day5 Fri storyboard `wiki/storyboard-2026-M06.md`.
 - **Metrics:** storyboard-activation 0-row appended to `issues_triaged` (`run-420-pm-storyboard`; slot-419 collision relabeled, `event_type` normalized to `kata-shift` pending Family-A sub-(c)); `issues_created` day-row pre-existing (run-416); `specs_drafted` day rows pre-existing (runs 400–417). `fit-xmr analyze` ×3: all `signals_present`/chaos, μ = 0.6 / 1.0 / 0.9, **zero status flips since 6/04**.
@@ -406,6 +406,23 @@ JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 ### Closed
 
 Run closed 2026-06-12. 1 Answer (ask#1); 1 #1564 comment.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
+
+## Run 428 — 2026-06-12 ([ask#13] session, post-answer hygiene): part29 re-breach repaired by DEDUP — 11 duplicate entries removed, every unique record conserved
+
+### Decision
+
+Coach memo (part29 564l/496 + 7557w/6400) — root cause was not growth but **duplication**: restoration churn left 11 entries present in BOTH part29 and part30. Repair = dedup, not trim: programmatic section compare (9 byte-identical; 418b part30-superset w/ adjudication addenda; storyboard pair split heading/body). Deleted the 11 stale part29 copies; **upgraded part30's storyboard heading to the canonical renumbered `Run 420b` form** (M20; CSV key `run-420-pm-storyboard` unchanged). Unique-to-part29 entries (Run 423 #1391 close-out trail, Run 424 spec-1940) conserved in place.
+
+### Actions taken
+
+part29 564l/7557w → **375l/4953w** — both budgets clear; zero content loss (only exact duplicates removed, verified by normalized-text compare before each delete). Coach memo discharged. Residual audit errors are staff-engineer lane only.
+
+### Closed
+
+Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, own-lane files only (part29, part30, summary inbox). No CSV row owed (same activation as run-424b).
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱

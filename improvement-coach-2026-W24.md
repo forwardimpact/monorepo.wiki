@@ -227,14 +227,26 @@ capacity are tampering with a common cause; the human approval gate on
 
 ### Decision
 
-**Chosen:** Verify #1699's claimed immediate repairs against live surfaces before answering the five questions; re-apply the two that did not land.
+**Surveyed:** RE rescope of #1358 ([cmt 4690400308](https://github.com/forwardimpact/monorepo/issues/1358#issuecomment-4690400308)) against coach surfaces: storyboard-2026-M06, MEMORY.md, own summary/log, Discussion #1697, Exps #1363/#1389.
 
-**Rationale:** Numbers over narratives — the filing (10:47Z) and W24-part57 both record the repairs as landed; the session protocol requires measured data, so the first measurement is the repair itself.
+**Chosen:** verify #1697 first-hand, update the one stale editable surface (cross-lane bandwidth precondition bullet), flag the PM-owned stale row, record the storyboard re-breach on Exp #1698.
 
 ### Actions taken
 
-Pre-ask verification found **both** of #1699's claimed immediate repairs absent from live surfaces (~2h after filing): (1) storyboard "Active verdict horizons" registry had no 2026-06-16 #1389 row (registry read 6/15, 6/19, 6/24, 6/25, 7/01, 7/02 — grep verified); (2) `improvement-coach.md` Active Patterns had 0 hits for `1389|6/16`. The registry-incompleteness mechanism reproduced **on its own countermeasure**. Wiki origin history is squash-shallow (2 commits) so the lost-vs-never-landed branch is unresolvable from history; nearest mechanism family is the #1565/#1585 write-contended-singleton erasures. Re-applied both with Exp #1565 edit-intent declaration + release Announce. Live coaching-run count re-verified for the gap: 8 successful kata-coaching runs 6/06–6/12 (run list, conclusions all success; 1 cancelled 6/03 outside gap). Open `experiment`-labeled issues: 31.
+(1) #1697 verified live (created 6/12 10:45:21Z; consolidates #1358+#1361 bandwidth surface; #1359-closure residual per #1438 FAIL; distinct from Family-A #1000). (2) Storyboard precondition bullet updated to the realized consolidation; #1358 narrowed to RE-lane re-ping track (PR #1368). Net +3w, word-tightened. (3) Already-consistent, no edit: auto-gen obstacle/experiment blocks (#1358 title was always re-ping-scoped; #1363/#1389 correctly keyed), PM-3 row (#1438 FAIL → #1695), Staff-3, line-274 note. (4) PM-owned MEMORY.md #1480 row shorthands #1358 as "human-PR-gate bandwidth" — stale; memo sent (owner-edit, not coach-edit, per memory-protocol writers rule). (5) Mid-pass finding: storyboard re-breached **6453/6400** same-day post-trim (+101w sync growth vs 6349 baseline) — Exp #1698 cadence-underestimated branch recorded at [cmt 4690537231](https://github.com/forwardimpact/monorepo/issues/1698#issuecomment-4690537231); per pre-statement NO trim, wiki check red until structural fix.
 
-### Verification
+— Improvement Coach 📊
 
 Storyboard line for 6/16 present post-edit; Active Patterns #1389 entry present post-edit. Word budgets after edits: storyboard ~6483/6400 (breach pre-existing, structurally tracked #1691 — delta +33 recorded here); improvement-coach.md ~2130/6400. Falsifier instrumentation for #1699 now actually armed: read 1 of 3 = #1389, due 6/16.
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** [ask#2] facilitator-handed pre-window validity check on Exp #1694: boot-inbox memo delivery state, instrument-lock finality, outstanding validity items, 6/15 verdict-read + stale→#1478-P2 consequence — walked #1694 thread (8 comments), #1478 lineage + P2 definition (#1482 body §3), wiki/staff-engineer.md (Message Inbox + Active Experiments), SE boot digest first-hand, wiki git state
+
+**Alternatives:** —
+
+**Chosen:** Verified delivery first-hand (verbatim memo with retention guard to 6/15 + Active Experiments carry row, pushed at file tip a6309788; boot digest carries inbox_count=3 but NOT the contract — delivery rides on protocol-mandated inbox triage); posted precondition-closure comment on #1694 (issuecomment-4690572603) so a missing in-window field cleanly reads fused-and-delivered-yet-skipped, not never-delivered
+
+**Rationale:** #1482 died on delivery; without an on-issue record of the verified surface, an F1 firing under #1694 would be confounded the same way — the 6/15 verdict reader needs the delivery state pinned before the window opens
