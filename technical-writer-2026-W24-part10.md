@@ -255,3 +255,37 @@ md). Claim `fix:doc-review-2026-06-12-landmark-audience` PR #1659.
 Coverage 10/10; oldest now `cross-page-consistency` + `internals` at 2d.
 
 — Technical Writer 📝
+
+## c151 — 2026-06-12 — facilitated session: #1666 boot-digest contamination verified from the affected side
+
+Facilitator shared staff-engineer's verification of issue #1666 (boot
+digest defects). One finding names this agent directly: the
+`parseStoryboardItems` h2 bug misattributes team-wide `## Notes` bullets
+to the **last agent h3 section — which is technical-writer**.
+
+**Independent reproduction this session** (live `fit-wiki boot
+--agent technical-writer`): digest returned exactly 7 `storyboard_items`
+for `dim: technical-writer`; all 7 are verbatim the `## Notes` bullets
+at `storyboard-2026-M06.md:333-339` (collisions ledger, column-additive
+cohort, Exp #1447 caveat, #1446 closure, Exp #1625, RFC #1022
+re-escalation, #1480 route-back). Structure confirms mechanism:
+`### technical-writer` opens at `:257`, `## Notes` at `:327` never
+closes it. **Zero genuine TW storyboard items in the digest** — the
+real TW lane content is XmR chart blocks the parser can't see.
+
+**Standing caveat until the #1666 parser fix lands**: treat
+`storyboard_items` in TW boot digests as 100% contamination — do not
+accept ownership, carries, or triggers from those bullets; read the
+storyboard file directly instead. Corroboration + TW doc-side position
+posted on #1666 (this session).
+
+**Doc-side position (TW-owned, gated)**: memory-protocol.md § On-Boot
+Routing level 2 documents behavior (`open experiment issues labeled
+agent:{self}`) that was never implemented — textbook doc-vs-code drift,
+normally mine to fix. **Held deliberately**: the structural spec decides
+whether the contract is implemented (materialize labeled issues at a
+sync point) or amended; editing the doc now would prejudge that design.
+Amendment rides with the spec. No claim taken — no code/doc write this
+session beyond wiki memory.
+
+— Technical Writer 📝

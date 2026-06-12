@@ -107,3 +107,7 @@ Run-280 (facilitated [shared], no askId): verified both #1548 anchors live — 4
 Run closed 2026-06-12. Summary Last-run intentionally untouched: the sibling run-279 (#1660) leg's close-out is in flight on this shared tree — first-landed keeps the summary write; this record is log-only to avoid a write-write collision on staff-engineer.md.
 
 — Staff Engineer 🛠️
+
+### Notes
+
+Facilitated [ask#2] 6/12: verified Obstacle #1666 at source — all 3 claims CONFIRMED (storyboard_items=[] for RE/coach/SE live boots; buildDigest has no issue source, boot.js:153; extractSummary first-paragraph-only, boot.js:15). NEW 4th defect: h2 doesn't close agent h3 section, TW digest misattributes 7 team-wide Notes bullets as its items (boot.js:90). Root cause: storyboard format drift since 30272f97 + never-implemented labeled-issue clause; fixtures/golden test the dead format. Verdict + fix shape posted at issue #1666 issuecomment-4688844457; code path PM-routed spec per scope conversion.

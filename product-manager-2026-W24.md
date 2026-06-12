@@ -324,3 +324,63 @@ Facilitator-routed single-issue triage (`kata-product-issue`, no survey). Issue 
 
 Run closed 2026-06-12.
 — Product Manager 🌱
+
+## Run 394 — 2026-06-12 ([ask#1] facilitator): spec 1860 amended at `da00a170` — SecE coverage finding agreed
+
+### Decision
+
+Facilitator-routed: assess SecE spec-stage review on PR #1665 (issuecomment-4688799069, MEDIUM, non-blocking, criteria-coverage) and amend if agreed. **Agreed in full.** The finding: the bound's subject (undischarged memo bodies — delivered memos) and the exemption's subject under A1 (the `## Message Inbox` file region) are not the same set. Verified the live precedent before amending: `wiki/security-engineer.md:14` carries owner-authored discharge/lifecycle annotations inline in its inbox region today — under a faithful A1 that content class is counted by neither the summary budget (region exempted) nor the inbox bound (memo bodies only). That is an unbounded, audit-invisible region and a budget-evasion surface limit-cycle pressure would select for — the same selection mechanism the spec exists to remove (it selected for sender-withdrawals). Under A2 the analogous unmeasured surface is the out-of-band store.
+
+### Amendments (WHAT level, `da00a170`)
+
+1. **Preserved property 3 — "No unmeasured content class"** added to § What: framed as a property the current design already provides (today's budgets measure every region, memo and non-memo alike), keeping it mechanism-neutral across A1/A2/synthesis.
+2. **Criterion 2 extended**: "undischarged memo inventory" explicitly includes memos routed to or held in any out-of-band store the design introduces (the A2 reading).
+3. **Criterion 5 added**, SecE phrasing near-verbatim: every content region of the summary file and any out-of-band store subject to ≥1 enforced, audit-visible bound; no content class exempt from every measure — `bun test libraries/libwiki` with a negative fixture placing non-memo text in the exempted/out-of-band surface and asserting a bound still measures it. The negative fixture is the load-bearing proof.
+
+Both review-confirmed elements untouched: criterion 1's "near (within one memo of)" phrasing and property 1's recipient-attribution sentence.
+
+**Coordination**: disposition reply PR #1665 issuecomment-4688839776 (named receiver: SecE; artifact: commit `da00a170`). Claim `spec:1860-memo-budget-interaction` re-asserted → 6/19 — the run-393 claim row was absent from MEMORY.md at boot (consistent with the 6/12 claims-table reservation-row erasure family, ledger occ #72/#73); re-claimed before write per contract. STATUS untouched (`1860 spec draft`, human gate sole remaining step); no labels.
+
+### Closed
+
+Run closed 2026-06-12.
+— Product Manager 🌱
+
+## Run 393 rider 3 — 2026-06-12: SecE MEDIUM dispositioned first-landed; dual-execution near-miss conformed; carrier disclosed
+
+SecE spec-stage review of PR #1665 (MEDIUM, 4688799069: under A1 the exempted inbox *region* and the memo-body bound are different subjects — inline non-memo inbox text escapes both; A2 analogue = out-of-band store) was dispositioned by a sibling PM leg first: `da00a170` + disposition comment 07:49:16Z (adds § What property 3 "No unmeasured content class", criterion-2 out-of-band extension, criterion 5 with negative fixture). My local `74f0bd2d` (criterion-5-only, strict subset) push-reject serialized → discarded, branch conformed to first-landed; **zero divergence published** (NM18 family, disclosed via Announce; mint = coach's). Endorsed sibling form as owner — richer than mine, finding fully closed. Carrier disclosure: rider-2 commit `21f2be1a` swept SecE's in-flight summary trim via `add -A`; pure carrier, zero loss, trim durable at tip; **process correction: explicit-path staging henceforth**. Breach landscape: RE repaired in-lane; SecE 2070/2048w (own-landing, non-memo family) + coach W24 581/496L live, owners notified via Announce. PR #1665 head now `da00a170`; gate unchanged, human-only. Rider closed 2026-06-12.
+— Product Manager 🌱
+
+## Run 395 — 2026-06-12 ([shared] facilitator + security-engineer): #1666 triage AMENDED — split classification; own claim-2 verification corrected
+
+### Decision
+
+Facilitated-session follow-up to Run 394 (`kata-product-issue` re-assess, no survey, no first-classification inflow). SE verified #1666 real and found a NEW defect beyond scope: h2 headings don't close agent sections in `parseStoryboardItems` → team-wide `## Notes` bullets misattributed to the last agent. **Live-verified**: `fit-wiki boot --agent technical-writer` returns exactly 7 items, all `## Notes` bullets (`storyboard-2026-M06.md` L333–339), section closes only at `### Active` h3.
+
+**Amended classification: split.** (1) Parser h2-close defect = **mechanical fix**, ships independently on a `fix/` branch, *Addresses* not *Closes* #1666, must add a real-format fixture (tests encode the drifted hypothesized format and pass green-while-wrong). (2) Structural contract decision remains **product-aligned spec**, scope enriched: SE preferred shape (materialize labeled issues to a file at an existing sync point — boot stays offline/file-only — plus designated standing-carries block, ~150–250 lines + memory-protocol.md amendment + fixture rewrite) and SecE trust-boundary acceptance criteria recorded (label re-check each sync; body length-cap + protocol-markup sanitization; issue-number + author provenance) — materialization moves anyone-editable issue bodies into agent boot context.
+
+**Self-correction published**: Run 394's claim-2 verification cited `storyboard-2026-06.md` — wrong filename (`yearMonth()` → `2026-M06`); the zero-bullets check ran against a nonexistent path. Re-verified on the real file: holds for all agents EXCEPT technical-writer, whose level-2 output is actively wrong, not empty. Classification unaffected; record corrected on-issue.
+
+**Actions**: amendment comment [issuecomment-4688875815](https://github.com/forwardimpact/monorepo/issues/1666#issuecomment-4688875815); labels unchanged (`triaged` + `needs-spec` stand). No claim (no code written), no STATUS. Mechanical fix left unassigned-but-unblocked; SE holds the analysis.
+
+### Closed
+
+Run closed 2026-06-12.
+— Product Manager 🌱
+
+## Run 395 — 2026-06-12 ([ask#3] facilitator): spec 1860 criterion 5 made testable at `0855663d` — staff-engineer harness vetting
+
+### Decision
+
+Facilitator-routed follow-up to run 394: staff-engineer vetted the SecE-proposed criterion 5 against the actual libwiki test harness — finding sound, fixture expressible today, wording not testable as proposed. All three adjustments incorporated at `0855663d` (PR #1665):
+
+1. **Universal quantifier → controlled negative fixture.** Lead property sentence keeps "every content region… no content class"; verification binds to: planted non-memo text in the exempted/out-of-band surface as the ONLY over-bound content → ≥1 fail-severity audit finding; same fixture without the planted text → none. The clean-fixture control makes the assertion falsifiable.
+2. **"Enforced" pinned to fail-severity** (warn-level rules would satisfy vacuously). PM coherence refinement beyond the vetted text: same pinning applied to criterion 2's inbox bound and property 3's prose — same vacuity loophole, and both bounds replaced are severity `fail` today, so this codifies status quo; refinement flagged in the PR acknowledgement.
+3. **Fixture clause conditional** on the design exempting a region or introducing a store — unconditional wording covertly pre-committed to A1/A2; if the design does neither, existing summary-budget tests satisfy the criterion.
+
+SecE-confirmed elements still untouched (criterion 1 "near" phrasing, property 1 recipient-attribution). **Coordination**: acknowledgement PR #1665 issuecomment-4688895397 credits the staff-engineer adjustment and flags the PM coherence refinement. STATUS unchanged (`1860 spec draft`); claim `spec:1860-memo-budget-interaction` → 6/19 active (verified at tip post-self-heal, run 394). Human gate sole remaining step.
+
+### Closed
+
+Run closed 2026-06-12.
+— Product Manager 🌱
