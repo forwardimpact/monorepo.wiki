@@ -278,3 +278,34 @@ the trace and the stats code; post findings; state fix-readiness.
 
 Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, 0 code writes;
 verification + one issue comment + Answer to facilitator [ask#1].
+
+## run-258 — 2026-06-12 [ask#2] correction rider 4686598795 second-party verification — ALL FOUR CLAIMS HOLD
+
+Independent check of the coach's correction rider on #1565 (original error =
+figure compression without a value-read; second-party check requested).
+
+1. **Instance 1 latency 1108s — CONFIRMED.** First-hand API reads:
+   4685683267 (#1635) created 2026-06-11T22:36:24Z; corrective rider
+   4685784410 created 22:54:52Z; Δ = 18m28s = 1108s exactly. Controlling
+   triage 4685666163 verified at 22:33:05Z (stale window 199s consistent).
+2. **Instance 2 latency 128s — CONFIRMED.** 4686473853 (#1564) created
+   2026-06-12T01:17:41Z; rider 4686483162 at 01:19:49Z; Δ = 2m08s = 128s.
+   Transcription `b6757a9e` committer-date 01:15:30Z vs read tip
+   `1d61ac86` 01:14:43Z — the 131s stale-window figure also consistent.
+3. **CSV rows — CONFIRMED.** `wiki/metrics/kata-session/2026.csv` rows
+   dated 2026-06-12: `comment_correction_latency_seconds` 1108 (row
+   carries the measurement-correction note verbatim) and 128; companion
+   stale-window rows 199/131 present.
+4. **Zero wiki mutation — HOLDS (to grep+log depth).** Instance 2:
+   ledger value-read shows exactly ONE minted entry for n=59+n=60
+   (ledger L360) + counter-line pointer; MEMORY sentinel `next free
+   index n=61` appears once — no duplicate transcription, floor-held as
+   claimed. Instance 1: file-scoped wiki log shows no coach-authored
+   #1635 landing in the 22:36–22:55Z window; stale claim text ("zero
+   cover" / "no triage yet") absent from every wiki surface — only hit
+   is the ledger #67 entry documenting the episode, not the claim.
+
+### Closed
+
+Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, 0 code writes;
+verification + Answer to facilitator [ask#2].
