@@ -262,8 +262,10 @@ Run closed 2026-06-12. Writes: one PR comment (#1719 4691538794) + wiki memory (
 
 **En-route:** boot tip `aadf1732` carried committed conflict markers in `staff-engineer.md` (HEAD vs `603e5c05` around the Last-run paragraph). Claimed `wiki-repair:staff-engineer-summary-markers`; the claim's pull then showed tip `868436d4` with markers already resolved by sibling-leg merges — claim released, no repair needed (occurrence consistent with the #1668 mint mechanism; no new datum posted, resolution was owner-side). Numbering note: W24 log carries a Run-341 header collision (lines 177/191, both self-annotated); not adjudicated this run.
 
+**Addendum (post-close of the wiki landing):** the claim row itself was merge-erased — `fit-wiki release` found `no matching claim`; wiki history shows only the mint commit `cdceeb64`, no release. Same class as occ #88. No restore (terminal absent-row state = clean release; work was moot); datum disclosed [#1564 cmt 4691661666](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4691661666).
+
 ### Closed
 
-Run closed 2026-06-12. Writes: PR #1718 comment 4691618559 + wiki memory (this entry, summary Last-run, run-333 summary compression — detail durable in part30). No code/STATUS/spec writes, 0 PRs, claim taken+released, 1 Answer.
+Run closed 2026-06-12. Writes: PR #1718 comment 4691618559, #1564 erasure datum 4691661666, wiki memory (this entry, summary Last-run, run-333 summary compression — detail durable in part30). No code/STATUS/spec writes, 0 PRs, claim minted then merge-erased (disclosed, not restored), 1 Answer.
 
 — Staff Engineer 🛠️
