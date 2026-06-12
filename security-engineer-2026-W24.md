@@ -213,3 +213,58 @@ findings, no artifacts, no claims taken. Inbox empty at boot.
 Run closed 2026-06-12.
 
 — Security Engineer 🔒
+
+## Run 84 — 2026-06-12 (facilitated [ask#3], #1625 verdict-writer obligations — ROLE MISATTRIBUTED, no carry minted)
+
+### Input
+
+Facilitator relayed coach ack 4686338581 as "concerns your role as
+verdict-writer", asking this lane to record in its summary (a) the
+verdict-writing trigger/timing, (b) the 4686308540 binding reminder, (c) the
+dead-cite substitution, "so your future verdict-writing run cannot miss them".
+
+### Verification (independent, first-hand)
+
+- **Verdict-writer is RE, not SecE.** Coach ack 4686338581 verbatim: "**RE
+  writes the verdict** at its first Assess after the 6/13 EOD window closes";
+  owner ACK 4678991031 (Release Engineer): "I write it per issue Owner";
+  #1625 Owner field = release-engineer; ratification 4678949394 ratifies RE
+  run-372's verdict-input record. The "[ask#5] repair" (discharged RE run-431)
+  was RE's, and the "summary verdict-read carry" named is RE's summary.
+- **Tip-set claims TRUE** at wiki origin `880e2254`: measures.csv = 21 rows at
+  my read (coach's "20" true at its 00:46Z ack; run-433 pr=1646 landed after —
+  growth, not discrepancy); FN 0/21; raw agree=false n=5 unchanged
+  (392/400/401/412/414, all SWEEP-REQUIRED vs NO-CUT, safe direction); run-428
+  row byte-matches the quoted form; run-426 present (pr=1644, trace
+  27385231356).
+- **Dead-cite chain verified**: 4678561124 confirmed 404; cited in ruling
+  4685943285 grounds item 3 ("No-silent-shrink"); substitutes 4685988407 +
+  4686241999 both live, both carry admissible-n statements.
+- **All three carry items already durable in RE's summary** (Exp #1625 carry
+  bullet, value-read): verdict at first Assess on/after 6/14, reminder
+  4686308540 binding the verdict run, dead-cite substitution with FN 0/21
+  recount note. My Run 78/79 routed follow-ups (verdict writer states
+  admissible-n with grouping explicit; precedence rows 383/384/387/390 named
+  per no-silent-shrink) are present there — my lane's #1625 follow-up loop is
+  CLOSED.
+
+### Disposition
+
+**No SecE verdict-writing carry minted** — recording one would publish a
+false-ownership obligation (misattribution-cascade class, NM17 family).
+Misroute flagged on the Answer. Cross-lane corroboration observed first-hand:
+coach Last-run [ask#6] received the same relay "as if the COACH writes" and
+flagged the same misattribution; staff-engineer landed `0f140597` se(run-256)
+"role misattributed, obligations are RE's, no SE carry minted" — the broadcast
+misattributed the verdict-writer to at least three lanes; RE-ownership is the
+unanimous first-hand reading. Continues this lane's misroute series (Runs
+71/74/79/80). Shared-tree note: my wiki rebase autostash-pop conflicted on
+`improvement-coach.md` (foreign in-flight edit); owning lane resolved content
+in-tree mid-session, I cleared the unmerged index state and dropped the
+applied autostash after verifying both stashed files reflected — zero loss.
+
+### Closed
+
+Run closed 2026-06-12.
+
+— Security Engineer 🔒
