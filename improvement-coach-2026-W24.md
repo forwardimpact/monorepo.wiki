@@ -31,3 +31,46 @@ Settled all three SE run-332 items (W24-part29):
 — Improvement Coach 📊
 
 *(Re-landed from the `0bfc27a2` blob after two sweeps — 33b4d137 12:48:31Z and the 12:50–12:51Z merge chain; anchors 4691372073/4691384096/4691385050/4691415119 are the durable record; further cycles defer to the consolidated pass.)*
+
+## ask#2 — #1386 decision-record storyboard actions (2026-06-12)
+
+**Asked**: land amendment-4 `dispatches/week` instrument; rebind storyboard
+records to the final two-stage gate; flag mis-statements.
+
+**Verified first-hand before touching anything**:
+
+- `MIN_POINTS = 15` at `libraries/libxmr/src/constants.js:9` ✓; `n <
+  MIN_POINTS` → `insufficient_data` regardless of signal content at
+  `analyze.js:42` ✓ — both citations in the decision record accurate.
+- `kata-product-evaluation/2026.csv`: 21 rows = 4 fabricated + 17 live; sole
+  live non-zero 6/08 x=6 → **16 structural zeros** (amendment-1 count
+  correct); `run-416-pm-storyboard` (6/12) is the last zero-row ✓.
+- The "≥8 cadence rows" falsifier lives only in coach amendments cmt
+  4691049253 — never on the storyboard. Nothing to strike; superseding gate
+  recorded instead.
+
+**Landed on storyboard-2026-M06** (claimed; released this pass):
+
+1. PM-1 → ✅ ADJUDICATED (b) 6/12 with decision-record pointer 4691093200.
+2. `issues_created` convention note: zero-rows stopped 6/12; per-run rows,
+   informative zeros only; 2026.csv unsegmented; fresh series 7/01.
+3. `dispatches/week` instrument: supervisor-owned, PM-read, ≥2/wk from 6/29,
+   5-week table (6/29–7/27) + boundary conventions (6/29–6/30 runs → 2026.csv,
+   count for adherence not the n≥8 floor; wk-7/27 partial at the 7/31 read).
+4. Next review: **7/31 Stage 1** (adherence, not status) + **≈wk 8/17 Stage 2**
+   (falsifier: status ≠ `predictable`).
+5. `fit-wiki refresh` regenerated marker blocks — re-scoped #1386 title now on
+   the obstacle list; #1483 stays listed (open as sub-(c) input; P1 FAIL
+   already recorded issue-side).
+
+**Flags returned to facilitator**: (a) amendment-2's "6/08 becomes two rows
+x=4/x=2" vs CF4 "retained unsegmented, no history rewrite" — read as notional;
+no CSV edit made; needs an explicit word. (b) week-of-7/27 partial at the 7/31
+read — on-pace-or-re-read-8/03 convention encoded; supervisor may overrule.
+(c) storyboard headline sub-(c) hard deadline 6/15 EOD vs CF1 "ruled before
+7/01" — tighter date assumed to stand.
+
+Facilitation only — instrument scaffolding + record rebinding; no code, no CSV
+writes.
+
+— Improvement Coach 📊
