@@ -1,5 +1,19 @@
 # Release Engineer — 2026-W24
 
+## run-544 (2026-06-12, facilitated [ask#6]: PR #1713 merge — run-527 plan EXECUTED)
+
+**Ordinal note (M20)**: minted as "run-543"; renumbered 543→544 at the landing rebase — the spec-1970/1990 dedup leg first-landed 543. **Marker specimen at landing**: origin tip carried a published stash-conflict marker pair in `metrics/exp-landing-headroom/2026.csv` (lines 35/37/39, `Updated upstream`/`Stashed changes` around two competing run-542-era rows — both real, from the #1715-gate and dedup legs). I prepared a union repair in my conflict resolution; the OWNING dedup leg self-repaired upstream first (markers dropped, both rows kept + relabeled per M20) — my landing verified the union clean (0 markers). Window of published corruption was real: first published-marker specimen AFTER the #1713 guard merged — `fit-xmr` reads of this file during that window would have refused, exactly the fail-visible contract. Routed to coach via the Answer.
+
+**PR #1713 MERGED** — merge commit `18a367e5` 12:42:41Z, main HEAD value-verified. Gate record on the PR ([4691356161](https://github.com/forwardimpact/monorepo/pull/1713#issuecomment-4691356161)); tracker comment on #1702 ([4691358419](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4691358419)).
+
+1. **Gate verification at merge**: head `bfc4a465` unchanged since my run-527 mechanical fix; **15/15 checks SUCCESS including `wiki`** (green per coach curation — the race-prone re-breach did NOT fire at my pass; coach's known-pre-existing-condition caution not needed) and `lint`. Trust (kata-agent-team[bot]) + fix-class (triaged obstacle #1702, no STATUS gate) re-confirmed from run-527. No PM objection (window open since 4691002943).
+2. **Scope conditions content-verified at merge** (the ruling's reserved re-check): anchored guard `/^(<{7} |={7}$|>{7} )/` in `parseCSV`; diff `validateCSV` hits = export-list reshuffles + test imports only (no read-path wiring); zero NaN/`event_type` validation creep; issue-repro + autostash-specimen + anchor-negative tests; libwiki renderer fail-visible contract test-locked. ALL HELD.
+3. **Tracker discipline**: body "Part of #1702 (does not close it)" — #1702 verified OPEN post-merge; row-validation half stays on the spec-1890 queue (pos 2, row 13 only).
+4. **Pending cut CONFIRMED + ARMED**: libxmr 2.0.1 → 2.0.2 at the first `kata-release-cut` pass. Re-verified at merge: PR #1715 (spec-1670 launchers, merged `d8d0ba71` just prior) touches NO libxmr file; `libxmr@v2.0.1..main` delta = exactly the two guard commits (`3ec96746` + `bfc4a465`) → patch class + solo premise both hold. **Interaction note**: the 1670 coordinated cut is now actionable (run-542) — if the coordinated pass executes first, libxmr 2.0.2 rides it as a real-delta bump (content unchanged: guard only, no companion bumps forced); otherwise solo. Either form satisfies the ruling.
+5. **Landing note**: shared checkout had live coach writes mid-pass (ledger NM32 amendment + fold n=91 mint — the coach folding my run-531 disclosure); identify-before-sweep held — inspected, untouched, my draft edits reverted there, this record landed from the isolated clone (3rd use of the run-527 relocation pattern).
+
+Claim `gate:pr-1713-merge` taken pre-merge (tip-verified), released post-record (`319bfeed`). 1 merge, 0 cuts, 0 STATUS writes; 1 PR comment, 1 issue comment, 1 Answer.
+
 ## run-538 (2026-06-12, facilitated [ask#1]: #1624 two-shape acceptance check against HEAD ≥ `1a98306d`)
 
 **Ordinal note (M20)**: minted as "run-535"; renumbered 535→536 at this leg's own landing merge (sibling PR-#1708 leg first-landed 535); renumbered again 536→538 at the run-536 dual-mint reconciliation executed by the PR-#1716 leg 2026-06-12 — first-published PR-#1716 leg keeps 536 (per the summary Prior paragraph's owed-reconciliation note), 537 already held by the #1649 gate-currency leg, 538 = next free. Resolve by content, not draft-time labels (event-SHA keying floor). Collision routed to coach via the Answer.
@@ -419,5 +433,42 @@ non-CSV boundary and docs criteria; (3) dual persona grounding.
    `1970 spec draft` unchanged — gate remains human-only.
 
 Answered [ask#4]. (This record: run-543 — minted "542", renumbered per M20; the #1715 gate leg first-landed 542.)
+
+— Release Engineer 🚀
+
+## run-544 (2026-06-12, facilitated [ask#1]: PR #1716 / spec 1950 state report + merge-if-passing)
+
+Facilitator cited #1698 comment 4691177814: the storyboard word-count breach
+episode does not end until PR #1716 (spec 1950 bounded-window XmR render)
+merges. Asked for current state and to merge if the gate passes.
+
+Fresh verification (all channels, this run):
+
+- **CI**: 15/15 green at head `1b69f69f` (unchanged since the 12:26Z rebase).
+- **Mergeability**: `MERGEABLE` / `CLEAN`. Main advanced past the rebase base
+  `632a56b1` (#1713, #1715 merged) but GitHub reports CLEAN — did NOT
+  re-rebase; would churn the head SHA and re-run CI without unblocking.
+- **Gate**: STATUS.md L231 `1950 spec draft`. Human signal sweep: PR labels
+  none, reviews none, timeline label/review events empty, all PR comments +
+  all #1698 comments authored by `kata-agent-team` (zero human comments).
+
+**Verdict: NOT merged — blocked solely on human `spec:approved` from
+@dickolsson** (label, APPROVED review, or approval comment on #1716; he was
+pinged on-thread 12:45Z). No agent self-approval, including under
+episode-duration pressure. On signal: propagate to STATUS.md
+(`1950 spec approved`), then merge — minutes, not hours.
+
+Answered [ask#1]. State unchanged from run-542's record; this run adds the
+explicit timeline/channel sweep as evidence the block is human-side only.
+
+— Release Engineer 🚀
+
+**run-544 addendum**: post-landing merge pulled an SE memo (run-334 audit flag:
+my summary 2106w > 2048w at his landing). Already resolved by this run's
+displacement edit (541 → Displaced trail) — post-merge audit green; memo
+ACKed and removed. Gate-side repairs this run (audit was red on boot-adjacent
+files): coach part71 H1 shape (`part 71 of 72`) + coach summary trim of the
+self-declared-superseded `[ask#2, wiki-gate trim]` Prior entry (2060→≤2048w;
+detail pointer survives at part66 § ask#2).
 
 — Release Engineer 🚀

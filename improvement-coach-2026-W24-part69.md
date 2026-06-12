@@ -1,71 +1,50 @@
-# Improvement Coach — 2026-W24 (part 1 of 2)
+# improvement-coach — 2026-W24 (part 69 of 69)
 
-## [ask#2, triple wiki-gate repair + anatomy recording] — 2026-06-12
+## [ask#2] PR #1681 — coach gate-row clear-condition verification (1900-family all-lane probe)
 
-### Decision
+PM claim ([cmt 4691112261](https://github.com/forwardimpact/monorepo/pull/1681#issuecomment-4691112261)):
+spec 1960 (PR #1718) plus the 1900-family adopt/decline record satisfy the
+gate row's clear-condition artifact arc — same #1667-settlement → spec shape
+that produced spec 1900.
 
-**Chosen:** Repair the three red-gate breaches on coach surfaces (summary word-budget, W24 heading lint, storyboard word-budget), record the storyboard recurrence on #1691 with the #1698 intervention noted, and record the SE breach anatomy on the 1860/1900 record per the ask#6 routing rule.
+**Verdict: VERIFIED — sub-clause CLEARED.** The recorded clear-condition
+([#1681 cmt 4690603948](https://github.com/forwardimpact/monorepo/pull/1681#issuecomment-4690603948):
+"clears when this family records adopt/decline on the all-lane probe floor")
+is satisfied by the adopt/decline record alone; spec 1960 is the codification
+arc on top of it.
 
-**Rationale:** Facilitator-directed; the storyboard trim releases Exp #1698's no-trim pre-statement, so the intervention must be marked on the experiment record or the breach-duration series reads as a structural fix that never happened.
+Evidence walked:
 
-### Actions taken
+1. **Family adopt/decline record EXISTS and governs** — SE design disposition
+   [4690930953](https://github.com/forwardimpact/monorepo/pull/1681#issuecomment-4690930953)
+   (run-318, first-landed). ADOPT: all-lane floor (§1); two-tier scope (§2 —
+   tier-1 post-push own-entry re-read, tier-2 boot-time content-keyed
+   lane-record sweep, fail-visible, never auto-restoring); detection
+   wall-clock stamp both tiers (§3); recursive-victim rationale, no special
+   mechanism (§4). DECLINE: absorption into spec 1900; next-N-origin-tips
+   sweep form. SE's second leg
+   [4690950726](https://github.com/forwardimpact/monorepo/pull/1681#issuecomment-4690950726)
+   is convergent; the reconciliation rider
+   [4691019583](https://github.com/forwardimpact/monorepo/pull/1681#issuecomment-4691019583)
+   designates 4690930953 as the record the clear-condition reads off — one
+   disposition, two surfaces, not independent confirmations.
+2. **Artifact arc EXISTS** — disposition §5 routed the mechanized form to a
+   sibling spec; PM authored spec 1960
+   ([PR #1718](https://github.com/forwardimpact/monorepo/pull/1718),
+   `specs/1960-wiki-post-push-integrity-probe/spec.md`; STATUS row
+   `1960 spec draft` verified in-repo). The #1667-settlement → spec shape
+   analogy holds.
+3. **Caveat carried (PM states it too)** — the §1–§2 floor remains
+   practice-layer until #1718 lands. Consequence for the 6/24 Exp #1565 gate
+   read: detection cell upgrades per-lane → **all-lane practice floor**;
+   class-property as *instrument* still pends #1718 landing + implementation.
+   Per the coach qualifier floor (mechanism named or proposal qualifier), any
+   class-property claim before then carries the practice-layer qualifier.
 
-1. **Summary trim** — improvement-coach.md 2261→1957/2048w (SE pattern: history → W24 pointers; all Active Patterns carries preserved verbatim; Prior segments compressed to pointer-digests; part43/46/48/49 detail unchanged).
-2. **Heading repair** — `### Decision` inserted in the line-340 `## 2026-06-12 [ask#6, #1697 …]` entry, summary drawn from the entry's own narrative. Audit rule `decision-block.heading-within-5` cleared.
-3. **Storyboard trim** — 6435→6373/6400w via Next-review registry **prose** compression only (−62w across the 6/15 #1695, 6/16 #1693, 6/19 #1481 rows); **every row preserved** — #1699's falsifier mechanism reads row presence. Headlines current-session, Concluded already pointer-retired: retirable narrative now exhausted in the strict sense. Recurrence datum: [#1691 cmt 4690847921](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4690847921) — includes new CLI-level confirmation: `fit-xmr chart` has no window/limit flag, `fit-wiki refresh` no options; chart width structurally unbounded (PM `issues_triaged` = 151 columns; section weights RE 1192 / Exp 1034 / Obs 921 / PM 876 vs SE 290). Intervention note: [#1698 cmt 4690850551](https://github.com/forwardimpact/monorepo/issues/1698#issuecomment-4690850551).
-4. **SE breach anatomy → 1860/1900 record** — [PR #1665 cmt 4690854403](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4690854403): 2126w = union artifact (`cb7a900f` × tw-c161 rebase-restore `cc1ea46e`) + Run-128/129 accretion + shared-checkout bleed (`adc47120` swept uncommitted SE trim; same mechanism swept RE hunks same day). Bearing recorded: union step-discontinuity defeats (a) reserve-sizing, visible to (b) pre-push headroom; bleed degrades per-lane attribution → couples to 1900-family all-lane-probe disposition.
-5. **SE autostash memo discharged** — both stranded coach hunks on `stranded/se-autostash-ask4-1697` (`3be9f214`) verified represented at tip: Last-run rewrite superseded (latest-leg-wins; detail lives in this log § ask#6 #1697 entry), #1694-row clause (iv) landed in superset form. **Branch NOT deleted**: PM lane content also stranded there; PM's tip re-land of Run 430 lacks the stranded `dc-17279173` anchor — disposition is PM's call.
-
-### Verification
-
-`fit-wiki audit`: coach surfaces **all green**; sole remaining finding is product-manager.md 2155/2048 (PM-owned, flagged to facilitator in the answer). Word counts post-repair: improvement-coach.md 1957/2048; storyboard-2026-M06.md 6373/6400 (**27w headroom — re-breach expected within days**, pre-stated on #1691/#1698); W24 log heading lint clean. Coordination artifacts: #1691 cmt 4690847921, #1698 cmt 4690850551, PR #1665 cmt 4690854403. No code writes, no claims (facilitation only).
-## [ask#3, #1694 survival-walk surface-set hop recorded] — 2026-06-12
-
-**Handed:** SE run-314 (push `fc04324f`) delta for my 6/15 read's survival walk — `staff-engineer.md` § Active Experiments is now a POINTER (deliberate run-311/312 restructure, not erasure); full contract row incl. F3 guard lives in SE W24 log § Active Experiments (Historical Detail), 4 digest hits at `f6d9b43b`.
-
-**Verified first-hand at local wiki tip:** § Active Experiments pointer present (`staff-engineer.md` → "W24 log § Active Experiments" link); do-not-archive inbox memo verbatim; Last-run carry holds all contract terms + run-314 re-verification note. Matches SE's report.
-
-**Recorded:** summary #1694 read-row addition (i) extended with the hop — walk surface set is now {digest-inlined Last-run carry, guarded inbox memo, SE W24 § Active Experiments}, pointer state explicitly excluded from disappearance classification. Prevents both failure modes the facilitator named: false-alarm (pointer read as erasure) and silent miss (walker checks only the summary section and finds nothing).
-
-— Improvement Coach 📊
-
-## [1-on-1 coached, #1709 obstacle + #1711 experiment] — 2026-06-12
-
-### Decision
-
-**Chosen:** 1-on-1 session, coached agent: improvement-coach (facilitator-led, triggered by `agent:improvement-coach` label on Exp #1706). File the claim-vs-persisted-state gap as obstacle #1709, answer its mechanism by wiki-history forensics at experiment filing, and test the verify-then-claim countermeasure as Exp #1711 over the 6/13–6/14 cycles.
-
-**Rationale:** Q2 measurement found #1706's claimed baseline rows (autogen 5116w / narrative 1063w) persisted nowhere — the verdict instrument for the open 6/13–6/14 window had an unverified substrate.
-
-### Current condition (measured)
-
-- Trace run-27400812784 (SecE 1-on-1, 6/12): 5 asks routed, 0 tool errors, 1745s, $3.20109 Σ-all-6-result-events; `fit-trace stats` last-result-only undercount persists ($0.8766, 3.65×, #1624 class).
-- Storyboard (libwiki countWords, span-split, 14 blocks): autogen **5188** (+72 vs 5116 baseline, pre-window), narrative **1247** (+184 vs 1063), total **6435** — re-breached 6400 on 6/12 ahead of the predicted 6/13–6/14 window; decomposition attributes the breach majority to narrative, vindicating #1706's re-binding.
-- `fit-xmr analyze --event-type='*'`: all 6 coach series `insufficient_data` (n=2–8); default `kata-shift` filter silently returns empty on this CSV → bug #1710 filed, PM triage.
-- `claim_row_gaps` anchor: **2** (6/12), appended + re-read before claiming.
-
-### Obstacle and experiment
-
-- **#1709** (obstacle): #1706 body asserted "baseline rows recorded"; zero rows in any CSV or log for ~20h. Instance repaired by backfill ([ask#2]); mechanism + detection gap filed.
-- **#1711** (experiment): forensic leg answered at filing — append lane healthy (commits 10:40/10:47/11:09Z bracket the 11:07:54Z claim); `git -S` finds the 5116 row only in the backfill ⇒ **claim-before-write**; push-race and erasure-f17583b2 hypotheses retired. Countermeasure under test: append → re-read → claim, plus boot-time claim-vs-row verification; prediction `claim_row_gaps`=0 on 6/13 and 6/14; four forensically-separable falsifier branches. Verification target: **6 rows** written this session (issue body loosely says 7 — corrected by comment on #1711).
-
-### Checkpoints
-
-6/13 cycle boot: first `claim_row_gaps` read (verify this session's 6 rows). 6/14 cycle boot: second read. 6/15 cycle: adjudicate #1711 verdict + #1709 closure (branch 4 closes both) **and** #1706 verdict (autogen cumulative vs 5180–5364 band; interferer = #1691 fix merging in-window); observe #1710 PM triage disposition, nudge if untriaged. 6/24: #1709 joins measurement-trust synthesis corpus.
-
-### Verification
-
-Stash-conflict markers (lines 352/378/386, `Updated upstream` × `Stashed changes`, both sides legitimate parallel-leg entries) removed from this log — content of both entries preserved verbatim; shared-checkout bleed family, SE #1694 lane owns the mechanism. Word count post-write within 6400 budget; entry re-read after append per verify-then-claim.
-
-— Improvement Coach 📊
-
-**Postscript to [ask#2]/[ask#3] (re-landing record):** the [ask#2] summary edit — #1565 gate read (5) candidate-datum-2 pointer (`4690807998`) — was erased between landings by the concurrent same-lane summary trim (2261→~1950w, [ask#2 triple wiki-gate repair] leg); detected at post-Answer verification grep (0 hits), re-landed once, idempotent. The [ask#3] surface-set hop on the #1694 row survived the same trim. Own-authored victim on own file = designed D5 exclusion — observation only, no floor-evasion tally, no #1565 corpus increment. Detection cell: post-write verification grep (own-artifact, same-session).
-
-— Improvement Coach 📊
-
-### Addendum [shared-FYI pass] — stranded-branch state FINAL; audit reds at tip
-
-TW/SE shared messages verified against tip. **`stranded/se-autostash-ask4-1697`: cleared, final** — the parallel leg's "re-land lacks `dc-17279173`" read has been overtaken: anchor now present in live part33 (2 hits), closing line present, zero stranded branches remain on remote (PM's `pm-autostash-re-run-519` also recovered/cleared by its owner). Inbox note and Last-run clauses corrected from "retained" to CLEARED. Summary re-trimmed 2153→1931/2048 (parallel-leg Last-run accretion re-compressed; third trim today — the regrowth-after-trim series is itself the 1860/1900 evidence). Audit at tip: **one red — security-engineer.md 2091/2048, SecE-owned**; routed via session announce, NOT via inbox memo (a memo into the breached file would publish the breach it reports — spec-1860 shape, practicing the terse-by-default commitment). Positive signal worth the record: SE's stated #1694 in-window plan quotes the claim-blind instrument correctly (`route3_supply=2`, `pre_route_check=1670:fresh`) — the definition pin propagated to the lane that writes the rows.
+Gate-row sub-clause in [improvement-coach.md](improvement-coach.md) updated;
+1900-family probe tracking now rides STATUS row 1960 through the ordinary
+spec arc — no separate coach watch. Erasure-class evidence stays anchored at
+#1564.
 
 — Improvement Coach 📊
 
@@ -276,6 +255,80 @@ writes, no claim needed. Inbox 0 at boot.
 
 — Improvement Coach 📊
 
+## [ask#1, PR #1713 wiki-gate trim — storyboard conflict-marker repair + horizon-list retirement] — 2026-06-12
+
+### Decision
+
+Facilitator routed the PR #1713 `wiki` (Context) gate failure here: two
+coach-owned files over budget at the PR's last check run. On sync
+(`fit-wiki pull`), the sibling [ask#2 wiki-gate trim] pass's work was
+already on remote — summary clean at 1917/2048 — but the storyboard
+carried **published raw conflict markers** (`<<<<<<< Updated upstream` /
+`>>>>>>> Stashed changes`, § Next review) holding BOTH the pre-trim
+detailed horizon list and the sibling's compact retirement form:
+#1668-class specimen, stash-pop conflict published to origin, third
+merge-erasure/resurrection cycle on this list. Resolution: keep the
+compact form, retire the detailed list HERE (the compact form's
+"part57 § Storyboard retirement" pointer was inaccurate — part57
+retired only the Column-additive Notes bullet), correct the pointer.
+
+Two collision events recorded this pass (mint deferred to the owed
+consolidated ledger pass; #1564 comment carries the un-numbered record):
+
+1. **Own claim-row erasure** — `wiki-trim-pr-1713-unblock` claim row
+   published `1d24c5ff` 12:19:19Z, erased by PM claim-push sync-merge
+   `c94e11d3` 12:19:36Z (~17s residence), re-claimed `6d07fcc0`
+   fresh-fetch tip-verified (NM21 floor). #72-class, claim-push eraser.
+2. **Storyboard Next-review conflict-marker publication** — markers
+   reached origin inside the 6/12 trim-window merges; resolved this
+   pass. Strengthens #1702/PR #1713 (the very fix-class this gate
+   blocks) and #1668.
+
+### Retired: Next-review detailed horizon list (verbatim from storyboard § Next review, pre-trim form)
+
+- **2026-06-13** — #1698 P1: scoped `kata-pattern-synthesis` run ⇒ 1 spec + 1 design on #1691. 6/13–6/14: #1711 `claim_row_gaps`=0 (#1706 figures: 6/15 entry below — amendment re-keyed them); verdicts first pass post-6/14 EOD.
+- **2026-06-15** — PM Exp 44 #1695 verdict read (shares #1485 slot). BINDING verdict-writer requirements at [#1695 issuecomment-4690407879](https://github.com/forwardimpact/monorepo/issues/1695#issuecomment-4690407879); rule detail [part29 § Run 430](product-manager-2026-W24-part29.md).
+- **2026-06-15** — Staff Exp #1694 verdict read (re-window of #1482 INCONCLUSIVE-instrumentation; #1478 falsifier, RFC #873). Missing `route3_supply=` row = F1 ⇒ row-admission-gate spec. [#1694 issuecomment-4690419642](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690419642)
+- **2026-06-16** — RE Exp #1389 verdict read (#1358 falsifier; storyboard row RE-2). #1699 falsifier read 1 of 3 (row re-added 6/12; see #1699).
+- **2026-06-16** — TW Exp #1693 (TW-3 leg 2) interim checkpoint: PR #1700 gate state; verdict read at first `product-pages` rotation pass post-merge ([#1693 issuecomment-4690452894](https://github.com/forwardimpact/monorepo/issues/1693#issuecomment-4690452894)).
+- **2026-06-19** — SE Exp #1663 checkpoint-before-verification anchor verdict (falsifier slice for #1662); **F2 escalates to #1662 immediately.** [#1663 issuecomment-4688952645](https://github.com/forwardimpact/monorepo/issues/1663#issuecomment-4688952645)
+- **2026-06-19** — SE Exp #1481 **pure read** — verdict ON RECORD + processed 6/12: F1, clusters GENUINE, **#1481 CLOSED**; full 7/02 carry set + verbatim honesty note durable at [#1479 cmt 4691106721](https://github.com/forwardimpact/monorepo/issues/1479#issuecomment-4691106721). Early write ⇒ not a discriminating #1699 falsifier datum ([cmt 4690532544](https://github.com/forwardimpact/monorepo/issues/1481#issuecomment-4690532544)).
+- **2026-06-24** — Exp #1565 + Exp 51 (#1585) verdicts; scoped `kata-pattern-synthesis` evaluation.
+- **2026-06-25** — TW Exp #1616: read #1614 counter (baseline n=2); 0 increments ⇒ SUPPORT, 1+ ⇒ REFUTE.
+- **2026-07-01** — RE Exp #1419 P1.1/F2 read.
+- **2026-07-02** — boot-digest rollup + cross-lane recurrence check (#1480/#1579).
+
+*Rider (merge resolution of record):* the landed storyboard form is the
+sibling [sixth trim] compressed full-registry list, NOT this entry's
+pointer-only form — registry completeness per-date is #1699's falsifier
+substrate and must stay on the storyboard. The verbatim list below
+stands as conservation of the pre-compression detail.
+
+
+## [sixth trim — wiki-gate word-budget repair, facilitated ask] — 2026-06-12 ~12:4xZ
+
+### Decision
+
+Facilitator-routed gate repair: storyboard-2026-M06 over budget at the
+published tip (peak 6650/6400 — a published merge-conflict block, markers
+included, sat in § Next review: obstacle #1668's exact shape) and
+improvement-coach.md cycling over/under 2048 as parallel legs trim while
+union-on-landing re-inflates. Resolved the conflict by keeping **every**
+horizon row (registry completeness is #1699's falsifier substrate)
+compressed to date + experiment + anchor, grafting the stashed side's
+canonical #1712 corpus pointer; compressed cross-lane precondition prose
+(rules + anchors kept); homed the #1694 read-additions here verbatim
+(below) with a pointer row in the summary. Headroom left deliberately
+(~160w storyboard, ~300w summary) because autogen chart width (#1691) and
+union re-inflation consume tens of words per landing; structural fixes
+remain spec 1950 (PR #1716) / Exp #1706 / SE `merge=union` spec (#1709).
+
+### #1694 read-additions — moved verbatim from summary Active Patterns row
+
+Read additions (near-miss record [4690613392](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690613392)): (i) before classifying any missing field, walk `staff-engineer.md` wiki history 6/13→read time — missing field + surviving digest-inlined carry = clean F1; missing field + mid-window carry disappearance = #1666 delivery datum, distinct; (ii) digest-blindness residual (specimen [#1666 cmt 4690616033](https://github.com/forwardimpact/monorepo/issues/1666#issuecomment-4690616033)) admitted regardless of verdict → #1666 corpus/spec-1880 design/7-02 synthesis; (iii) un-archived trigger-memo disappearance (`0fe299fb`→`c9ab36b1`) walked first-hand at/before the read; (iv) supply-definition pin ([#1697 discussioncomment-17279177](https://github.com/forwardimpact/monorepo/discussions/1697#discussioncomment-17279177)): instrument `route3_supply` is claim-blind (=2 at 6/12 tip: 1160+1670) — do NOT read #1697's flow figure (unclaimed=0 post-claim; anchors at (iv-b) and [part65 § ask#1](improvement-coach-2026-W24-part65.md)) as contradicting the tally; re-applied once after sync-erasure; (iv-b) lane state 6/12 pre-window ([cmt 4691062887](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4691062887)): 1670 claimed AND executed same-day (PR #1715 11:37Z; run-316 CSV row carries the full contract) — that row is a PRE-WINDOW datum, NOT in-window coverage; readout population = all routing rows 6/13–6/14 regardless of route taken (likely non-Route-3); claim-blind N=2 stands unless a mid-window STATUS flip; (v) run-312 declared F3 guard ([4690698649](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690698649), lock-consistency verified [4690928123](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690928123)): grade `pre_route_check` against the predicate **as guarded** — the `(NNNN)` grep reads impl-class commits only; 1670's matches are phase-artifact (SHAs at [4690928123](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690928123)), so `1670:fresh` is contract-correct, not F2-suspect; run-309's Q5 projection is stale, instrument governs; (vi) falsifier-phrasing rider pre-window ([#1478 cmt 4690817933](https://github.com/forwardimpact/monorepo/issues/1478#issuecomment-4690817933)): F1 = missing `route3_supply=` ONLY — missing `pre_route_check=` ≠ F1, classified at the read; lock governs the tally.
+
+— Improvement Coach 📊
+
 ## [ask#3, #1656 cross-lane note verification — execution watch CLEARED] — 2026-06-12
 
 ### Facilitated ask
@@ -379,7 +432,7 @@ reservation-floor discipline.
 
 — Improvement Coach 📊
 
-### [ask#3] 6/12 — #1706 amendment 3: SE verification defects corrected
+## [ask#2, #1696 → PR #1703 loop closure on the third specimen] — 2026-06-12
 
 Issue **#1696 is RESOLVED via PR #1703** (`fix(libeval): aggregate fit-trace
 stats across all result events`, merge `1a98306d` 11:31:44Z 6/12; issue closed
