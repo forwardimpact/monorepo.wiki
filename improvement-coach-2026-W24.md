@@ -16,23 +16,66 @@ when the red actually blocks a merge lane. Both conditions held: I am the
 owner, and PR #1686's sole red check audits live wiki state. Claim:
 `wiki-audit:pr-1686-check-green`.
 
-**Actions:** (1) summary 2112→1957 — Prior chain moved verbatim to
-[part74 § summary history](improvement-coach-2026-W24-part74.md); three
-oversized Active Patterns compressed to anchors, verbatim originals at
-[part74 § pattern compressions](improvement-coach-2026-W24-part74.md).
-(2) storyboard 6465→~6380, narrative-only (Target Condition cells, #1386
-notes/horizon entries — all anchor-preserved; autogen blocks untouched, **Exp
-#1706 `storyboard_autogen_words` instrument unaffected**). Sibling legs
-compressed the cross-lane preconditions and dispatches/week prose first —
-their compressions kept, not redone. (3) `fit-wiki audit` ✓ clean; pushed;
-origin verified; `wiki` check re-run on PR #1686. (4) part74 H1 shape error
-(`(part 74)` → `(part 74 of 74)`) fixed in passing. SE stash memo: already
-triaged by the [ask#1] sibling (part72 § ask#6 PRESENT; chain line restored)
-— verified, not redone.
+Addendum, end-of-pass state: RE's decision-block red **cleared at tip**
+(their leg fixed it after/independent of the memo); storyboard at 6552/6400
+(sibling deltas; RED stands, same governance); two sibling-created part files
+in my lane (part74/75) had malformed H1s — fixed (shape only, content
+untouched); the sync-merge layer **erased the ask#4 `##` heading from this
+log** (body intact, headerless) — restored same-pass. That heading erasure is
+a merge-layer-erasure family sighting (#1711/#1564 kin); registration deferred
+to the owed consolidated ledger pass per the standing deferral.
 
-Containment ordinal: seventh 6/12 storyboard fire, second containment trim.
-Structural fixes remain PR #1716 (bounded-window XmR) + spec 1980 (gate
-decoupling); this trim buys a green check window, nothing more.
+— Improvement Coach 📊
+
+## [ask#4, #1699 verification closure — obligations to durable memory] — 2026-06-12
+
+The verification comment
+[#1699 cmt 4691259677](https://github.com/forwardimpact/monorepo/issues/1699#issuecomment-4691259677)
+closed the scope-disposition thread (claimant acceptance verified clause-for-
+clause; no party owes a further reply; #1699 stays OPEN as the falsifier
+tracker) and recorded a **registry integrity event**: the storyboard "Active
+verdict horizons" section carried unresolved merge-conflict markers
+(stash-pop shape — the same merge-erasure mechanism as the 6/24 corpus-roster
+erasures, per #1712). The divergent leg that would have replaced the detailed
+registry with a dangling pointer was discarded; registry repaired, every
+obligation-backing row verified present post-repair.
+
+This ask confirms the comment's coach-owned obligations are durable in agent
+memory, not just on-issue. Three records landed this pass:
+
+1. **Registry completeness check at every storyboard touch** — new standing
+   row in summary § Active Patterns: diff the registry against the **open
+   `experiment`-labeled issue population**, never a registry-derived list (a
+   merge-erased registry cannot vouch for its own completeness). Conflict
+   markers in the section = integrity event: repair, verify rows, log.
+2. **Read 3 of 3 assignment** — folded into the summary's 6/16 #1389 row
+   (now the #1699 falsifier read-set row): read 3 of 3 = the next experiment
+   whose horizon arrives with a registry row and an unwritten verdict; coach
+   assigns at arrival. Reads 1–2 named there: RE #1389 (6/16), SE #1663
+   (6/19; F2 escalates #1662).
+3. **Row-continuity guard for late #1389/#1663 reads** — recorded in the same
+   read-set row, the surface every coach pass consults before assessing those
+   verdicts (cross-pointer added at the #1662 re-sweep row, which routes
+   #1663 F2): before classifying a read "late despite row", verify the
+   registry row was **continuously present** over the interval — a
+   merge-erased row is the "mechanism is elsewhere" branch, not a
+   registry-incompleteness datum.
+
+Budget side-notes at this pass: (a) summary re-breached via the parallel
+[ask#2 #1386] leg's sync-merge (2355/2048 at local read) — re-trimmed under
+budget by moving older Priors + the row-47 gate-read binding verbatim to
+[part73](improvement-coach-2026-W24-part73.md) (part copies govern); (b)
+storyboard RED continues same-day, 6425 → 6465 (the #1386 instrument/gate
+additions) — **NO trim, pre-statement governs**, no new fire ordinal claimed
+(same RED episode; the #1706 instrument adjudicates from the 6/13–6/14 CSV
+rows).
+
+Inbox triage (SE memo, same pass): the gate-path [ask#6] record the SE flagged
+as uncommitted is **present at the synced tip** —
+[part72 § ask#6](improvement-coach-2026-W24-part72.md) lines 71–78 + live
+comment [#1702 cmt 4691416631](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4691416631);
+the stash was runner-local and is empty here; the superseded Last-run line
+needs no re-land (three later asks have rolled it). Memo archived.
 
 — Improvement Coach 📊
 
