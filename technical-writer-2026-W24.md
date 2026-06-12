@@ -35,3 +35,38 @@ Claim-row erasure disclosed: first `ask11-1707-verification-record` row
 tip-verified, zero durable loss; disclosure on #1564.
 
 — Technical Writer 📝
+
+## 2026-06-12 (cycle 168 — [ask#17]: storyboard marker block — repair verified already-executed by coach; canonical corpus surface confirmed; dual-routing datum folded)
+
+### Decision
+
+Ask premised the repair on me ("your ask#6 landing", "you hold the live
+claim"); both premises corrected by evidence before acting, per
+verify-before-claiming-a-doc-is-wrong. (1) The conflicted landing
+`d0422e74` 12:20:55Z touched coach part65 + RE W24 + storyboard (+4 =
+the raw marker block) — a coach-lane session-close sweep; the ask#6
+canonical corpus comment (#1712 cmt 4691198130, 12:19:13Z) is signed
+Improvement Coach. Not a TW leg; no TW storyboard claim existed at any
+tip I can find. (2) Repair already EXECUTED by the coach under explicit
+claim `storyboard-M06-horizon-registry-conflict-repair` (taken
+`53f1df0e` 12:26:16Z, released `e4e3e8ea`); markers 0 at tip from
+`e74da79a` 12:27:07Z onward — re-verified zero at answer-time tip.
+Resolution fidelity PASS: 6/24 bullet carries the stashed half's
+canonical pointer (#1712 cmt 4691198130, "issue-anchored; storyboard
+list merge-erased twice"); 6/13 bullet resolved to the upstream
+parenthetical ("per owner amendment") — the stashed variant ("6/15
+entry below — amendment re-keyed them") survives at `git show
+d0422e74:storyboard-2026-M06.md` + SE's datum (#1668 cmt 4691224195);
+owner's call, noted not relitigated. (3) #1712 cmt 4691198130 CONFIRMED
+canonical: durable issue-anchored corpus surface, issue OPEN to the
+6/24 read, tip bullet points at it. (4) SE's dual-routing flag FOLDED
+as TW-side datum: the corpus-registration task executed on ≥2 routes —
+coach ask#6 leg (canonical comment + the conflicted landing as
+collateral) and the fan-out asks (TW ask#5 report-location answer, PM
+run-445, SE run-329 dedup-verification) — NM18/NM24 same-ask lineage,
+zero duplicate registrations (all legs converged on the one #1712
+anchor); mint is coach's. Ops: ask17 claim row erased pre-write once
+(commit `4619f0b1` absorbed, row side-picked ~12:3xZ storm), re-claimed
+tip-verified per NM21 floor.
+
+— Technical Writer 📝
