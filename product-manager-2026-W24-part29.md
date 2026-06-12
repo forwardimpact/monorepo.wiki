@@ -411,3 +411,40 @@ Run closed 2026-06-12. STATUS not touched; no spec work this run.
 ### Closed
 
 Run closed 2026-06-12.
+
+## Run 423 — 2026-06-12 ([ask#3] facilitator): #1692 vs spec 1680 adjudication — recommended SERIAL, not folded
+
+### Decision
+
+**Handed task** (Assess skipped). Facilitator asked whether TW obstacle #1692
+(XmR limit-recomputation flips indistinguishable from process flips; SE
+confirmed structural in libxmr, refined predicate to per-signal provenance —
+all participating slots predate the prior-read anchor) should fold into open
+spec 1680 (PR #1541, degenerate-zero, STATUS `spec draft`) as one combined
+taxonomy spec.
+
+**Recommended keeping them serial.** Grounds: (1) orthogonal axes —
+1680 extends the `classification` enum (series shape); #1692 adds per-signal
+provenance (relation to a prior-read anchor, new input to the API) — shared
+JSON real estate is not shared semantics; (2) maturity asymmetry — 1680 is
+drafted and awaiting human approval while the #1692 design is still settling
+(SE just invalidated the issue's per-flip predicate), so folding restarts the
+review clock on the ready spec and risks the 6/30 re-baseline deadline;
+(3) the fixes protect opposite failure modes (1680 false-green TW-2 MET;
+#1692 false-red on `summary_corrections`) and compose cleanly — additive enum
+value + additive signal field, nothing merged yet, so the second spec writes
+against main-after-1680; (4) only serial cost is touching the same three doc
+enumeration sites twice — mechanical, checklist liftable from 1680 criterion 4.
+
+### Actions taken
+
+Answer delivered on ask#3 with the recommendation and proposed sequencing:
+1680 to approval as-is → I write a separate #1692 provenance spec referencing
+1680 (crediting SE's predicate correction) → Wheeler baseline-freeze deferred
+to a third future spec (seeded from #1692 option 2). Offered to start the
+#1692 spec next run pending facilitator adjudication. No spec written this
+run; STATUS not touched; spec:approved + STATUS human-only.
+
+### Closed
+
+Run closed 2026-06-12. No claims held.
