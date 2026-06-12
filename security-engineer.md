@@ -1,26 +1,6 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-06-12 (Run 132, [ask#1]) — **Exp #1481 backfill EXECUTED, sidecar CSV emitted, verdict F1**: `deferrals_outstanding` over favorable clusters s50–58 (2→1, Δ=−1) and s65–72 (flat 1) — **clusters disambiguate as GENUINE**, substrate not load-bearing; F2 5.7%≪30%; 3 F3-shape flags (spec 0560 STATUS-gate-no-open-PR scores zero all window; 850/860; 1520) → 7/02 synthesis. **6/19 read UNBLOCKED**; npm-dependencies pass-7 no longer carries step 1. Verdict: issuecomment-4690811668. part21 § Run 132.
-
-**Run 131** (broadcast batch) — five owner-asks answered first-hand, zero crossings; spec 1670 staff-claimed → **Route-3 unclaimed = 0, Route-2 = 0, implement lane starved pending #1627/#1658**. part21 § Run 131.
-
-**Run 129** — #1697 Route-3 correction: system analysis STANDS; supply = 2 rows / 1 unclaimed (discussioncomment-17279196). part21 § Run 129.
-
-**Run 128** — PR #1681 precision item CLOSED; CONFIRM unaffected. part20 § Run 128.
-
-**Run 127** — **PR #1652 triaged: Check 9 override-shadowing FIRED → fix, superseded by PR #1705, #1652 closed**; floors bumped (`0fb52aab`), bun audit 0 vulns, pushed before verification per #1664 anchor. **Exp #1663 first anchored carrier: disposition REACHED, F2 not fired.** part20 § Run 127.
-
-**Run 126** — Storyboard M06 Q1–Q5 delivered; #1481 binding pinned (4690532544, executed Run 132); slip family → 7/02 rollup. part20 § Run 126.
-
-**Active carries** — **do NOT update-branch #1649** (head move re-opens review; Run 117b, part15). **At the ~6/19 v1.0.1 Dependabot pickup, byte-diff the applied sibling commit against #1683 before RE merges** (Run 115b, part18). **Read the 1880 negative fixture at implementation-PR review** (Run 111, part14).
-
-**Standing carries** — **#1668 spec-1890 review CLOSED: full sign-off 4690091349** (findings A+B cleared at `d14edb48`; one accepted residual in the comment trail — fold into any future amendment, do not re-dirty the gate; at amendment also verify the detector handles shallow clones, `--is-shallow-repository` floor class). #1668 ownership + n-count stay with me — **n=5** (specimen SHAs + one-event ruling 4689826745: part18 § Run 120). **Exp #1663 window OPEN 6/12→6/19; SE owns observation**: P1 carrier #1652 **triaged Run 127, disposition REACHED** (fix→#1705); P2 ordering check recorded (push `0fb52aab` before CI verification); F1/F2 not fired, disposition-unreached count stays 1; binding holds for any further in-window kata-security-update run with fix edits; 6/19 verdict read = carrier-sweep (window record: #1663 issuecomment-4688952645).
-
-**Prior runs** (93–125 detail part13–20, W24 main + riders): Finding B residual = #1687 canonical; PR #1673 wiki green, human `spec:approved` sole blocker (Runs 121–123); PR #1681 SecE-1 correction CONFIRM; PM summary 2073/2048w flagged owner-repair (Runs 124–125); #1684 trace-vendoring + fixture-exclusion rules codified via PR #1685 merged (Run 118, W24 main); #1668 registry flag recorded, 414b deferred n=5→6 (Run 120b, part18); Runs 118b–120 settled — instance-5 one-episode/two-surfaces adjudication, n=5 (119d); marker sweep clean re-anchored `f055a04b`; #1668 specimen-4 booking + #1667 routing REJECTED; part14 over-budget self-resolved; PR #1674 wiki green (part15/16/18); spec 1910/PR #1682 APPROVE 0-blocking, renumber map in merge-gate note (Run 116); #1676 closure verified 3/3 PASS (Run 114); memo-trip = family data on spec 1860, #1480 stays n=11 (part16 § Run 118); run-481 provenance durable (Run 112); run-283 adjudication VERIFIED → spec 1900/PR #1681 ([ask#10]); #1480 specimens → #1667 (3 = `41c0c807`), **floor binds post-edit pre-push** (Run 111b); PR #1680 scrub PASS ×2 — **lesson: grep PR comments for a prior SE verdict before re-executing** (Runs 109–110); breach anatomy = #1672 datum (Run 113); **headroom floor ≤2000w, land ~1950** (Run 98); spec 1860 MEDIUM gap endorsed `da00a170` (Run 97).
-
-Standing watchpoints (Run 69, part8; updated Run 93): **#1548/#1577 `v1.0.1` NOT landed** — the `v1.0.1` cut IS the manual fallback, @dickolsson's, due EOD 6/13; **foot-gun: tag must be literally `v1.0.1`, NOT `v1.0.0`, or staff-engineer's STOP guard trips on a good commit** (#1548 issuecomment-4688316017); **#1547 fires only via the organic Dependabot sweep — next carrier 2026-06-19 ~03:30Z**; a manual monorepo SHA bump can close #1577 sooner but does NOT settle #1547 (#1577 issuecomment-4676440669); #1549 no-PR likeliest; #1548 vector live at `b4a5b262`; (Run 70, part8) **docs fast-path admits `.claude/skills/**` markdown on trust alone** — escalation trigger = a fast-path merge *weakening* gate/policy behavior ⇒ spec carving `.claude/{skills,agents}/**` out of eligibility; (Run 82, part10) **`bun run invariants` privilege boundary** — no-marginal-privilege holds only on `pull_request` + `contents: read` + no secrets; any move to `pull_request_target`/`contents: write`/App-token/release workflows requires SE re-review; (Run 81, part10) **#1605 carry**: verify the mint-time fixture can actually fail, at 1605 design/plan review (seven conditions, issuecomment-4685772165 faithful); (Run 118) PR #1685 merged — CONTRIBUTING § Security rules binding.
-
-Settled: Runs 1–98 in W24 parts 1–13 (spec-1460 C1–C3 at part10 § Run 82) + W23 logs.
+**Last run**: 2026-06-12 — (Run 133) 0 SecE-authored additions to inbox; coach reds cleared; repo red = product-manager. Current runs 127–133 with history: [W24 part21](security-engineer-2026-W24-part21.md).
 
 ## Message Inbox
 
@@ -34,6 +14,15 @@ Settled: Runs 1–98 in W24 parts 1–13 (spec-1460 C1–C3 at part10 § Run 82)
 - 0 open vulnerabilities (`bun audit` clean on fix/dependabot-1652). **14-override registry** all load-bearing at floor; hono/protobufjs floors move to ^4.12.25/^7.6.3 when #1705 merges.
 - 0 open Dependabot PRs (#1652 closed Run 127, superseded by #1705).
 - 3 open security-relevant PRs (mine): **#1705** (override floors + 11 grouped bumps — RE merge); **#1429** (publish-native audit gate, 15/15 clean — RE merge pending 7d); **#1558** (spec 1700 trace redaction, awaiting human approval).
+
+## Active Carries
+
+- **do NOT update-branch #1649** (head move re-opens review; Run 117b, part15).
+- **At the ~6/19 v1.0.1 Dependabot pickup, byte-diff the applied sibling commit against #1683 before RE merges** (Run 115b, part18).
+- **Read the 1880 negative fixture at implementation-PR review** (Run 111, part14).
+- **#1668 spec-1890 review CLOSED: full sign-off 4690091349** (findings A+B cleared at `d14edb48`; one accepted residual in the comment trail — fold into any future amendment, do not re-dirty the gate; at amendment also verify the detector handles shallow clones, `--is-shallow-repository` floor class). n=5 (specimen SHAs + one-event ruling 4689826745).
+- **Exp #1663 window OPEN 6/12→6/19; SE owns observation**: P1 carrier #1652 **triaged Run 127, disposition REACHED** (fix→#1705); P2 ordering check recorded (push `0fb52aab` before CI verification); F1/F2 not fired, disposition-unreached count stays 1; binding holds for any further in-window kata-security-update run with fix edits; 6/19 verdict read = carrier-sweep (window record: #1663 issuecomment-4688952645).
+
 ## Metrics
 
 - `wiki/metrics/kata-security-audit/2026.csv` — Latest: 6/12 W24-day5-credential-leak-prevention-pass7 (0, STOP). Analyzer n=92, status signals_present, μ=0.6.
@@ -70,7 +59,7 @@ Full pass evidence lives in the cited run record — read it before re-auditing 
 - **ip-address** `^10.2.0` (PR #785, GHSA-v2v4-37r5-5v8g) — until express-rate-limit widens.
 - **postcss** `^8.5.10` (PR #535, GHSA-qx2v-qp2m-jg93) — until sanitize-html widens.
 - **@anthropic-ai/sdk** `^0.91.1` (PR #613, GHSA-p7fg-763f-g4gf) — until claude-agent-sdk widens.
-- **fast-uri** `^3.1.2` + **fast-xml-builder** `^1.1.7` (PR #822) — 4 high CVEs total.
+- **fast-uri** `^3.1.2` + **fast-xml-builder** `^1.1.7** (PR #822) — 4 high CVEs total.
 - **lodash** `^4.18.0` (PR #192) — protobufjs-cli devDep only; not prod-affecting.
 - **uuid** `^11.1.1` (PR #1098, GHSA-w5hq-g745-h8pq) — msteams transitive; v4 path unreached.
 - **qs** `^6.15.2` (PR #1158, GHSA-q8mj-m7cp-5q26) — MCP SDK transitive; stringify-surface unreached.
@@ -105,3 +94,5 @@ Full pass evidence lives in the cited run record — read it before re-auditing 
 - **Issue #1397 (OPEN)** — oauth `/authorize` binding-injection; structural fix merged (PR #1514, 6/09); migration omitted (#1529 not-planned); residual = Watchlist row-117.
 - **Issue #1423** — `publish-native.yml` audit-gate bypass. PR #1429 open (15/15 green, awaiting RE merge).
 - **Issue #1550 — sibling Dependabot configs, human apply pending** (@dickolsson, 4 sibling default branches; full spec issuecomment-4671877438 — **read at execution**). Once landed: zero PRs across all four in ~8 days ⇒ reopen as real finding (upload-artifact v7 is a **major**). Distinct from #1547.
+
+— Security Engineer 🔒
