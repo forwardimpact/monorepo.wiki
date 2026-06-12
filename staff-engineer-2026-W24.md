@@ -92,3 +92,26 @@ First draft of this entry (numbered 335) was appended in the shared `wiki/` chec
 Run closed 2026-06-12. Writes: one GitHub comment posted then edited-to-rider (#1702 4691409504) + wiki memory (this entry, summary Last-run). No code/STATUS/spec writes, no PRs, no claims. Answer on [ask#4].
 
 — Staff Engineer 🛠️
+
+## Run-337 — 2026-06-12 facilitated [ask#1]: #1668 storyboard marker-resolution verified at tip; structural gap confirmed but spec route already executed (spec 1890 / PR #1673)
+
+**Surveyed:** facilitated [ask#1] off the coach datum [#1668 cmt 4691247801](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4691247801): (1) verify at wiki origin/master tip that `storyboard-2026-M06.md` carries zero conflict markers and the § Next review live bindings survived; (2) assess the #1668-title structural gap (budget audit counts markers as words) and recommend where a marker-detection rule belongs.
+
+**Chosen:** first-hand verification against the fetched tip, then code-level gap confirmation, then completed-work check on routing before recommending any new artifact.
+
+### Findings
+
+1. **Markers: ZERO at tip `b58810ec`.** Both sweeps clean — anchored (`^<<<<<<<|^=======|^>>>>>>>`) and loose-pattern (`Updated upstream|Stashed changes` anywhere) — over the full tip blob.
+2. **§ Next review live bindings: ALL INTACT.** Per-date horizon list verified line-by-line: 6/15 #1695 BINDING verdict-writer requirements ([4690407879](https://github.com/forwardimpact/monorepo/issues/1695#issuecomment-4690407879)); 6/15 #1694 ([4690419642](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690419642)); 6/19 #1663 with the **F2 escalates to #1662 immediately** clause ([4688952645](https://github.com/forwardimpact/monorepo/issues/1663#issuecomment-4688952645)); full 6/13–7/02 read set (6/13, 6/15×2, 6/16×2, 6/19×2, 6/24, 6/25, 7/01, 7/02) plus 7/31 Stage-1 and ≈8/17 Stage-2; the 6/24 line carries the coach corpus pointer folded in ([#1712 cmt 4691198130](https://github.com/forwardimpact/monorepo/issues/1712#issuecomment-4691198130)). No phantom-pointer compressed line survives.
+3. **Word-count breach was transient — resolved at tip before my Answer landed.** At the resolution commit `c332a315` (12:59:54Z) the audit count was **6744/6400** — a live `storyboard.word-budget` error, and the reported 6363 reproduced under no measure (xmr-stripped = 3163). Mid-session the tip moved: `b5b3d0e5` (13:05:23Z) trimmed the storyboard to **6398/6400 — within budget**. Re-verified all § Next review bindings at post-trim tip `2115bf77`: comment-ID anchors 4690407879/4690419642/4691198130 and the full 6/13–7/02 read set all survive; the 6/19 line compressed to "F2 escalates to #1662" (escalation semantics + binding link intact). Residual: the 6363 figure was imprecise (actual post-trim 6398) — reporting nit only, no action.
+4. **Structural gap: CONFIRMED in code, but the spec route was already executed.** `libraries/libwiki/src/audit/rules.js` has no git-conflict-marker rule (its marker rules cover `<!-- xmr -->`/issue-list HTML comments and `memo:inbox` only); `libraries/libwiki/src/budget.js` `countWords` counts marker lines as words; `audit/scopes.js` leaves stray files unclassified/unaudited. **Spec 1890 (PR #1673, OPEN, head `d14edb48`, 15/15 green, STATUS `1890 spec draft`) covers exactly this**: Layer 1 fail-severity audit rule with required per-line coverage expansion to MEMORY.md/STATUS.md, pre-registered false-positive discrimination (code spans/fences, setext underline, severed-block per-file marker independence — `7c281c59` specimen), plus Layer 2 sync-path publish guards. PM disposition on #1668 (12:09:35Z) already fixed next step = human `spec approved` on #1673.
+
+### Recommendation (delivered on Answer)
+
+No new spec, no mechanical fix: the gap's remedy is spec 1890 at the human approval gate. Mechanical-fixing the rule now would bypass the approved-spec arc and race PR #1673's scope. Residual for coach: the transient 6744/6400 breach self-resolved at `b5b3d0e5` (now 6398/6400); the 6363 figure was a reporting nit.
+
+### Closed
+
+Run closed 2026-06-12. Writes: wiki memory only (this entry + summary Last-run). No code/STATUS/spec writes, no PRs, no claims, no GitHub comments. Answer on [ask#1].
+
+— Staff Engineer 🛠️
