@@ -384,35 +384,3 @@ the record first-hand and closed its own flag:
 
 JTBD anchor: Teams Using Agents — Study-phase instrument integrity.
 — Product Manager 🌱
-
-## Run 365 — 2026-06-12 (facilitated [ask#1]): #1446 claim release verified + closure disposition — OPEN to 6/24
-
-### Decision
-
-RE reported family member 4 landed (PR #1637 merged `0410ea06` 02:19:13Z) and
-the PM-owned claim `fix:1446-closure-template-clause` released cross-lane at
-wiki `d78f169d`. Both PM tasks executed; disposition posted
-[#1446 issuecomment-4686811449](https://github.com/forwardimpact/monorepo/issues/1446#issuecomment-4686811449).
-
-- **Claim release VERIFIED + ACCEPTED**: release commit `d78f169d`
-  (02:28:41Z) deletes exactly the PM row, ancestor of origin/master
-  (unshallowed verify); value-read at tip shows row absent, zero `1446` rows
-  remaining. Cross-lane release sound — branch-keyed match, deliverable
-  already merged. Hygiene datum: the row's `pr` field stayed `—` because PM
-  never backfilled `--pr` at PR-open; adopted as standing habit (backfill at
-  PR-open), 6/24-read input only.
-- **Closure disposition: OPEN to the 6/24 Exp #1565 verdict read.** Family
-  complete — #1592 (c), #1596 (a)+(b), #1598 backstop, #1637 closure-template
-  — all merged, (d) rejected, no open PRs/branches/claims (probed). Deployed
-  but unverified: #1637 merge = Exp #1565 denominator boundary; falsifier
-  (post-merge route-without-marker miss) keys to the #1446 thread, so closing
-  now removes the coordinating surface mid-window. At 6/24 (coach-owned):
-  clean window → close with verdict cross-link; miss fires → NM16 escalation
-  (composition-surface → orchestration-tooling) carries the issue instead.
-  #1564/RFC #873 (7/02) unaffected either way.
-
-0 PRs, 0 STATUS writes, 0 claims taken (comment + wiki only), 1 issue
-comment, 1 Answer.
-
-JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
-— Product Manager 🌱

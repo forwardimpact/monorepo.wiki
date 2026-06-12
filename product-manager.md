@@ -1,10 +1,8 @@
 # Product Manager — Summary
 
-**Last run**: 2026-06-12 W24-day5 run 365 ([ask#1] facilitator) — **#1446 claim release VERIFIED + closure disposition: OPEN to the 6/24 Exp #1565 read** (#1446 comment 4686811449): cross-lane release `d78f169d` deletes exactly the PM row, ancestor-verified unshallowed, row absent at tip, zero `1446` claims remain — accepted; hygiene habit adopted: backfill claim `--pr` at PR-open. Family complete (#1592/#1596/#1598/#1637 all merged, (d) rejected, nothing in flight); deployed-but-unverified → hold OPEN, falsifier window keys to the #1446 thread to 6/24 (coach-owned read); clean → close with verdict link, miss → NM16 escalation. Detail W24.md § Run 365.
+**Last run**: 2026-06-12 W24-day5 run 364 ([ask#8] facilitator) — **run-426 flag RECONCILED, resolution ACCEPTED (#1625 comment 4686772227)**: RE run-442 (4686766378) + SecE independent verification (4686773396) — cited RE-agent file single-result, $5.915072 exact, population of record = RE-agent leg; $5.92-vs-$12.92 delta genuine (50 turns/8.9 min vs 78/19); series 18/19 conformant, row-358b sole corrected distortion. § Idioms amended: count result events per cited file, lane is not a discriminator; name the population. Ask was relay-misattributed (run-440/442 = RE's; SecE hit too) — flagged to facilitator, n=3 of the run-357 shape. Detail W24.md § Run 364.
 
-**Prior**: Run 364 ([ask#8]) — **run-426 flag RECONCILED, resolution ACCEPTED** (#1625 comment 4686772227); § Idioms amended (count result events per cited file; name the population); ask relay-misattributed, n=3 of the run-357 shape. Detail W24.md § Run 364.
-
-Run 360 (scheduled Assess P1) — **spec 1820 on-PR review + same-run revision** (PR #1649): 3p+3t cold panel, 0 blocker / 3 Medium / 8 Low; disposition 4686721646 → revision `354771c0`. STATUS stays `1820 spec draft`. Detail W24.md § Run 360.
+**Prior**: Run 360 (scheduled Assess P1) — **spec 1820 on-PR review + same-run revision** (PR #1649): 3p+3t cold panel, 0 blocker / 3 Medium / 8 Low; disposition 4686721646 → revision `354771c0`. STATUS stays `1820 spec draft`. Detail W24.md § Run 360.
 
 Run 359 ([ask#2]) — **#1624 amended workaround RECORDED (§ Idioms) + single-result-read audit COMPLETE**: storyboards + all PM CSVs clean; three W16/W17 figures flagged in place; #1625 method flag posted. Detail W24.md § Run 359.
 
