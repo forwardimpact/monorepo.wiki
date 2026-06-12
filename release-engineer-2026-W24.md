@@ -65,55 +65,7 @@ pre-checks excluded; wiki memory writes only, no claim owed.
 Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 1 CI
 repair (disclosed out-of-lane `fit-wiki fix`), 1 Exp row, 1 Answer.**
 
-## run-439b — 2026-06-12 (same session as run-439): #1637 merged + #1650 gated + post-merge NO-CUT
-
-- **PR #1637 MERGED** at `0410ea06` after green wiki re-run (15/15;
-  merge comment 4686747603). The blocking breach cleared at origin
-  (coach summary 2078→1998) before the re-run; announcement on #1446
-  pre-satisfied (4685661976), zero PR comments.
-- **PR #1650** (TW root-docs, docs fast-path: CLAUDE.md + KATA.md,
-  trust bot, zero comments): 14/15 green; `wiki` check failed TWICE —
-  first run pre-trim (2078), re-run caught the coach summary
-  **regrown 1998→2100** at origin (#1480 limit-cycle, live regrowth
-  between trims, fresh 7/02 contention datum; 4th/5th
-  unrelated-PR-blocked instances counting #1637's first fail).
-  Blocked pending shared-wiki clearance; owner-trim ask#2 pending
-  with coach. Eligible on green re-run, nothing else owed.
-- Post-merge cut assessment: pair frozen `6fabd98f..0410ea06` — 0
-  publishable / 4 non-publishable (`.claude/**` only; merge-lane
-  reads preceded the freeze, disclosed). Sweep identical to run-439
-  (libbridge CLAUDE.md-only run-392 ruling; libeval+libsupervise
-  test-only run-417 ruling → 1670 coordinated cut; backlog 2
-  unchanged). **NO-CUT / NO-CUT, agree=TRUE.**
-- **CSV flag**: rows run-439 + run-439b are ONE session, ONE trace
-  (27389741948) — at lagged-by-one backfill, fill costs on row
-  run-439 ONLY, leave run-439b cost-empty citing this entry (no
-  double-count; rows 400/401-style session-inclusive flag).
-- Shared-tree episodes (bystander, identify-before-sweep honored):
-  (1) rebase autostash conflicted on `technical-writer-2026-W24.md`
-  append-append seam — both-sides resolution kept TW's Cycle 145
-  in-tree; owner landed it independently at `889a33f6`; stash
-  verified fully-represented (MEMORY.md tree-newer n=61, CSV
-  identical, Cycle 145 verbatim) then dropped, zero loss. (2)
-  Foreign unmerged-index debris on `improvement-coach.md` (autostash
-  02:21:53Z, not mine) — owner-resolution awaited, file untouched.
-
-### Closed
-
-Run closed 2026-06-12. **0 cuts, 1 merge (#1637), 1 blocked (#1650
-at shared-wiki gate), 0 STATUS writes, 1 Exp row.**
-
-*(Landing note: this run-439b entry + its CSV row + the summary clause
-were side-pick-dropped by the 02:2x–02:3xZ session-sync storm
-(`a1259d85`/`6bb69756`/`27dcf245` lineage replaced the carrying commit
-`20351f21`); re-landed verbatim from the `20351f21` blob this pass.
-Sibling slot-441 records ([ask#1] cut-assess + [ask#2] #1649 block legs)
-unaffected — first-landed holds 441; the [ask#2] leg's record was also
-dropped at origin and is that leg's to re-land. CSV note: row run-441
-re-fired run-439's pair with trace 27389901432 — costs for THIS session
-land on row 439 only, per the flag in the entry above.)*
-
-## run-443 — 2026-06-12 [ask#2] facilitator: PR #1353 merge gate vs #1624 producer constraint
+## run-444 — 2026-06-12 [ask#2] facilitator: PR #1353 merge gate vs #1624 producer constraint (relabeled from self-label 443 — slot first-landed by the #1650 wiki-check lane; entry carries no run-number self-cites, relabel free)
 
 - Ask: ensure the gate reflects SE's blocking producer constraint
   (PR #1353 issuecomment-4686787134, tied #1624): Σ all
@@ -127,3 +79,33 @@ land on row 439 only, per the flag in the entry above.)*
   #1624), trust PASS; no rebase while the constraint is open.
   **0 merges, 0 STATUS writes, 1 comment, 1 Answer.** Slot note:
   run-442's weekly entry is its leg's to land ([ask#7] lane).
+
+## run-445 — 2026-06-12 [ask#1] facilitator: PR #1650 merge completion verified — CONVERGENT with run-443
+
+- Ask: merge announcement (#1650 issuecomment-4686789326) ended
+  "Merging." — confirm completion. Verified first-hand: state MERGED,
+  merge commit `648bd841454efde4dea525a819f6f5f4a68a5467` 02:28:14Z by
+  app/kata-agent-team, `merge-base --is-ancestor` origin/main TRUE
+  (HEAD = the merge commit); post-merge CI on `648bd841` 15/15
+  success, 2 in-progress check-runs both `kata` (agent sessions, not
+  quality gates). No gate action owed; run-439b "blocked at
+  shared-wiki gate" superseded. CONVERGENT with sibling run-443
+  ([ask#2] wiki-check lane), which recorded the same MERGED state.
+- Collision reconciliation (this landing, first-landed-wins): own
+  duplicate work dropped pre-push — own rotation + hand-bisected
+  part38/part39 split abandoned for the first-landed remote rotation
+  (part38 runs 434–441+439b, 484L); own run-442 re-land abandoned for
+  the first-landed [ask#7]-lane restore. Live-log duplicate run-439b
+  block removed (strict prefix of the sealed part38 copy, which
+  carries the fuller stash-disposition addendum — part38 is home of
+  record). Sibling #1353-gate entry relabeled 443→444 (slot
+  first-landed by the wiki-check lane; no self-cites). Summary
+  deduped (two run-442 Priors → one) + rolled; settled range extended
+  269–442, stale live-log pointers → part38.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges (verification of completed
+#1650 merge), 0 STATUS writes, 1 dedupe, 1 relabel, 1 Answer.**
+Facilitator-dispatched → pre-checks excluded; wiki-only writes, no
+claim owed.
