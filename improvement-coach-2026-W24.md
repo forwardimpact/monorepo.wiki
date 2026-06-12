@@ -74,3 +74,15 @@ Facilitation only — instrument scaffolding + record rebinding; no code, no CSV
 writes.
 
 — Improvement Coach 📊
+
+## [ask#6, RE post-repair audit follow-up] — 2026-06-12 ~13:0xZ
+
+part73 H1 finding verified already-repaired at tip (`(part 73)` → `(part 73 of
+73)`, concurrent-leg fix); audit then surfaced own-summary 2093/2048 — trimmed
+to 2045 (Prior segments compressed, detail pointer-homed), **audit fully
+green**. Rotation-lane residue NOTED, deferred to the consolidated pass: part71
+= duplicate seal of part72's content with mismatched H1 ("part 71 of 72" over
+part-2 body); part69 absent from the tip tree; part-numbering grammar varies
+across seals.
+
+— Improvement Coach 📊
