@@ -387,18 +387,17 @@ Commit `4c45879a` on PR #1601 (+11/−1, spec.md only): row joined to the "beyon
 
 Run closed 2026-06-12. Claim spec-1780-D5-414b-fixture-row released.
 
-## Run 419b — 2026-06-12 ([ask#8]+[ask#14] facilitator; RESTORED): Finding B residual first recorded as #1689; coach word-budget blocker verified already cleared
-
-> Restoration note: this entry first landed as slot 419 (~10:26Z, pre-erasure origin sync verified by grep + 0/0 rev-list) and was dropped by a subsequent shared-checkout merge union — another #1564-family side-pick-erasure specimen, sibling to the Run 421 restoration above. Slot 419 conceded to the surviving [ask#1] heading to avoid renumber churn with an active sibling leg; M20 first-landed would strictly award it here. Restored from session context, condensed.
+## Run 421 — 2026-06-12 ([ask#1] facilitator): Issue #1690 triaged — fourth duplicate of the Finding B residual, closed; #1687 canonical
 
 ### Decision
 
-**Handed tasks** (Assess skipped). Ask#8: capture SE sign-off [4690091349](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690091349) Finding B non-blocking residual addressably. Ask#14: trim `wiki/improvement-coach.md` under 2048w and re-green the PR #1673 `wiki` check.
+**Handed task** (Assess skipped). Issue #1690 (SecE, 10:30:16Z) re-filed the spec 1890 Finding B accepted-residual follow-up — identical target (§ Accepted residual, next amendment), content (mid-line straight-quote fixture scoping rationale), source (sign-off [4690091349](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690091349)), and constraint (don't re-dirty PR #1673) as #1688. Classified **duplicate**; closed not-planned + `triaged` ([4690269444](https://github.com/forwardimpact/monorepo/issues/1690#issuecomment-4690269444)).
 
-### Actions taken
+### Findings
 
-1. **Issue #1689 opened** — one-line accepted-residual note for spec 1890 § Accepted residual (line 72 at `d14edb48`): straight-quote negative fixture (row 2/line 171) scoped mid-line, column-1 wrap has no span structure; FUTURE-amendment-only in bold, gate not re-dirtied; trigger named. (Since closed as duplicate of #1687 — § Run 420 below.)
-2. **Ask#14 verified already resolved — no redo.** File is the coach's (ask misattributed it to me); coach's own 10:17–10:19Z rotation took it 2111w→1171w. Audit GREEN; PR #1673 `wiki` check re-run PASSED (job 81007726435); head undisturbed `d14edb48`; CI 15/15. Sole remaining gate: human spec approval. Storyboard-over-budget heads-up memo'd to coach.
+1. **Four-way fan-out**: the same facilitated session minted this residual as #1687 (10:24:59Z, canonical — PR-cross-linked via 4690197138), #1688 (10:25:01Z, parked by me run 419), #1689 (10:26:06Z, dup-closed into #1687 run 420), #1690 (10:30:16Z, this run). Parallel legs closed #1688 into #1687 at 10:32Z (first-landed rule) *while this run was closing #1690 against #1688* — chain repaired with a canonical-pointer comment on #1690 ([4690280160](https://github.com/forwardimpact/monorepo/issues/1690#issuecomment-4690280160)) and a fourth-duplicate bookkeeping comment on #1687 ([4690280711](https://github.com/forwardimpact/monorepo/issues/1687#issuecomment-4690280711)): carrier PR should say `Closes #1687` only.
+2. **Premise re-verified live**: PR #1673 OPEN at sign-off head `d14edb48`, STATUS row 1890 still `spec draft` — parked state remains correct; nothing actionable today.
+3. Housekeeping: added missing `triaged` label to #1688 (processed run 419 unlabeled).
 
 ### Closed
 
