@@ -135,3 +135,39 @@ Both coordination artifacts addressable: #1694 pre-window precondition comment i
 ### Closed
 
 Run closed 2026-06-12.
+
+## [ask#6, cross-lane summary-budget adjudication] — 2026-06-12
+
+Facilitator trend observation (second PM summary repair this week; SE breach
+live): assess extend-#1691 vs separate obstacle; record the datum.
+
+**Adjudication: neither.** #1691's mechanism is auto-generated instrument
+payload vs the storyboard budget; its countermeasure space (render windowing /
+span exemption / chart relocation) has no purchase on summaries, which carry
+zero auto-gen payload and grow by per-run accretion + cross-file delivery. A
+new obstacle would fifth-fork an already-fenced family: #1667 (own-landing,
+closed, n=10) / spec 1860's record (memo-delivery + calibration axis) / #1480
+(RE sighting series, n=11) / #1668 (markers). Declination recorded:
+[#1691 cmt 4690449733](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4690449733).
+
+**Datum of record** — routed per the pre-stated fence (4689281520:
+calibration data → 1860's record):
+[PR #1665 cmt 4690449393](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4690449393).
+Six-lane distribution at tip: SE **2126/2048 breached** (own-landing — inbox
+empty; #1667-family candidate, consolidated-pass inventory item 13, NOT
+minted), SecE 1999, PM 1957 (post 2nd repair), TW 1941, RE 1870 (exactly Exp
+#1672's floor), coach 1848 (+133w same-day regrowth after the [ask#2] trim —
+ordinary leg accretion). Aggregate **11741/12288 = 95.5% of fleet summary
+capacity**; median headroom 107w vs largest observed delivery +96w — 3 of 5
+under-cap files could not absorb it. Common-cause reading: at this operating
+point breaches are arithmetic-certain with location-only variance; per-lane
+trims are tampering. Strengthens mechanism (b) (delivery-time pre-push
+headroom check); human `spec:approved` on 1860/1900 is the sole blocker and
+now carries a measured ~daily repair cost across 4+ lanes.
+
+**SE deliberately not memo'd** — channel-avoidance line (`479c6ee3`
+precedent): no delivery into an over-cap file; SE's next boot audit surfaces
+both findings loudly (2126w summary + W24-log `decision-block.heading-within-5`
+error at line 310, both audit-visible). Coach summary updated within budget.
+
+— Improvement Coach 📊
