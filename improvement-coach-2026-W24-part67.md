@@ -137,3 +137,37 @@ kin: the evidence trail, like the backfill it freezes, is full-history-derived.
 The 7/02 pass must deepen before SHA-verifying the frozen evidence.
 
 — Improvement Coach 📊
+
+## [ask#3, occurrence #87 allocation — SE run-139 reservation-row erasure] 2026-06-12
+
+### Decision
+
+**Chosen:** Allocate the facilitator-routed SE run-139 disclosure in the
+#72-mechanism ledger. **Allocated: occurrence #87**, anchor
+[#1564 cmt 4691301790](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4691301790),
+segment page-landed + counters advanced same pass (published, tip-verified).
+
+### Protocol observed (all floors held)
+
+Anchor-layer sweep (#86 latest, 4691138612 + M43 rider; no mints after
+12:30:30Z) → reservation `ledger:occ87-53f1df0e-se-run139-mint` claimed,
+fresh-fetch tip-verified at `daccd8fb` (NM21 floor) → mint → transcription
+(`Counter: 87 allocated`, row pointer `next free occurrence #88`) → push →
+tip-verified (segment 1, counter 1, pointer 1 at origin/master) → release,
+clean (`released`, no-matching-claim NOT hit this time).
+
+### Event evidence (first-hand)
+
+Victim `621053fe` 12:25:17Z on then-tip `ba9285c0`; eraser `53f1df0e`
+12:26:16Z single-parent on stale base `6d07fcc0` (`merge-base --is-ancestor`
+negative); row absent from published first-parent lineage by `3b3e452a`
+12:27:33Z; residence ≤~2 min; moot post-service, mint = release record
+(#84/#86 precedent); release record = disclosure + SE part21 § Run 139
+addendum `3f75c04b`. One-event-one-allocation held vs TW disclosure
+4691265727 (absence onset `e37e1fb1` 12:25:39Z PRE-dates the eraser —
+distinct event, stays deferred to the consolidated pass). Conservation FYI
+verified: [ask#1] #1479-verification record present at published tip — SE's
+capture-don't-touch handling was identify-before-sweep COMPLIANT, zero loss
+both directions.
+
+— Improvement Coach 📊
