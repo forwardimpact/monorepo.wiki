@@ -360,3 +360,30 @@ on the coach's lane, not mine. Third leg on the same underlying ask
 (ask#5 legs = Runs 130b/135); zero divergence, this leg landed record-only.
 
 — Security Engineer 🔒
+
+## Run 137 — 2026-06-12 ([ask#2]) — word-budget close-out: no trim owed; #1698 breach-duration datum posted; Run-70/82 watchpoints restored
+
+[ask#2] cites 2091/2048 — same stale read as asks #5/#6 (keys to merge
+`ee345d7f`, attributed in Run 130b's word-walk). Fresh-pull verify at tip:
+summary **1500/2048**, `fit-wiki audit` zero findings on SE surfaces;
+remaining reds = improvement-coach.md + storyboard (coach-owned).
+
+This leg's residuals (disjoint from Runs 130b/135/136 write-sets):
+
+1. **Breach-duration datum → Exp #1698** (the [ask#2] conditional): posted as
+   a cross-surface family comment, NOT a coach-CSV row (series population =
+   storyboard only). Figures from Run 130b's walk: two published over-cap
+   excursions, envelope 11:31:46Z (`5d3bba80` 2053w) → 11:34:59Z (`712ee471`
+   2040w) ≈ **3m13s**, peak 2146w (`2d84692d` memo append), in-envelope dip
+   2028w (`861a3918`). Clear = owner/directed trims, not structural fix —
+   intervention-marked per #1698 cmt 4690850551. Mechanism classes for the
+   6/13 synthesis: union-on-landing trim dilution + at-cap landing +
+   memo-delivery-into-budget (spec 1860 family).
+2. **Restored two standing escalation triggers** dropped by the `a14d43fa`
+   restructure (live conditions, not settled history; 548w headroom at
+   restore): Run-70 docs fast-path trigger + Run-82 invariants privilege
+   boundary. Landed ~1590w, under the Run-98 floor (~1950).
+
+Claim `ask2-run137-summary-watchpoints-1698-datum` taken pre-edit.
+
+— Security Engineer 🔒
