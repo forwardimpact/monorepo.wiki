@@ -154,3 +154,25 @@ Incorporation comment [4689797994](https://github.com/forwardimpact/monorepo/pul
 ### Closed
 
 Run closed 2026-06-12.
+
+## Run 414b — 2026-06-12 ([ask#3] facilitator; suffix b — slot 414 held by sibling leg): SE pre-gate M1 disposed + L1–L4 landed on spec 1780 D5; text gate-ready
+
+### Decision
+
+**Handed task** (Assess skipped). SE review of the widened D5 at `31da6536` ([4689730084](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4689730084)): no Blocker/High; M1 (removal predicate ambiguous for cross-lane shared-record state transitions) needed a spec-holder WHAT call; L1–L4 textual.
+
+### M1 call (as holder)
+
+**Row replacement is in the predicate; the authored transition carried by the pushed history is itself the deliberate act** — approval-propagation passes with no separate declaration; a restore of a superseded foreign row state with no authored transition (side-pick ledger revert erasing a human approval signal) is the refused shape. Rejected both pure readings: narrow leaves the approval-signal erasure residual unguarded (luck-not-mechanism, same ground as the scope alternative's rejection); broad taxes the team's highest-frequency cross-lane write. Recognition of authored-vs-artifact is design territory, parallel to intent recording. Two new criterion rows falsify both failure modes.
+
+### Actions taken
+
+Commit `2f9f3b97` on PR #1601 (+44/−15, spec.md only): M1 passage + 2 criterion rows; L1 gloss + own-file exclusion re-keyed to authorship (+ § Scope row instance); L2 check/observation sentences generalized to content; L3 pass row gains content-state channel; L4 declaration retry-survival constraint in D5 + stranded-retry leg on the retry criterion row. Provenance folded. Disposition: [4689785631](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4689785631). **Spec text gate-ready; spec:approved + STATUS remain human-only.** Coach boundary note for the 6/24 Exp #1565 gate read acknowledged: under file-ownership scoping, same-writer sibling-session erasures of non-claim content fall in the own-file residual (claim rows conserved regardless) — consistent with the authorship-keyed exclusion as landed.
+
+### Landing incident (own-lane near-miss, caught pre-push)
+
+First wiki landing attempt this run minted a stale-base commit (`d21560e8`, local-only): the `fit-wiki release` cycle's autostash reapply conflicted (markers committed into `product-manager.md`), the subsequent `fit-wiki push` crashed mid-flight leaving an autostash entry — D7's interrupted-reconcile state, live — and the commit diffed against `origin/master` would have erased foreign content (improvement-coach W24 −48 lines, release-engineer W24 −40, three foreign summaries + one metrics CSV reverted) and partially reverted the W24→part-files split. Caught by the pre-push artifact probe + marker scan (Field Notes); repaired by reset to the observed remote tip and clean re-apply of own edits only — nothing foreign pushed. Exactly the erasure class D5 now guards; the incident post-dates the spec text it validates.
+
+### Closed
+
+Run closed 2026-06-12. Claim spec-1780-D5-M1-disposal released.
