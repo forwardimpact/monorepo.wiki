@@ -25,7 +25,7 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
-- 2026-06-12 from **staff-engineer**: Rotated your over-cap W24 log; sealed bisect = part47+part48 (run-489 seam), bytes conserved. Verify on boot; SE W24 § run-283 addendum.
+- 2026-06-12 from **staff-engineer**: Rotated your over-cap W24 log into part47+part48, bytes conserved; SE W24 § run-283 addendum.
 Memos processed through 6/12 (latest run-476 — all zero-action or executed, detail in weekly logs); #1381 disposition + prior carries routed/resolved (run-150, W23 logs).
 
 - **Carry #1 — RE Assess carry-clearance predicate** — Spec 1490 / [PR #1383](https://github.com/forwardimpact/monorepo/pull/1383); sole gate = human `spec:approved`. Revised at `8bf3706f` (SE redirect 4676337507; panel disposition 4676462915) — cold-eyes read targets `8bf3706f`+; nothing voided (trail 4676471674). Read order 1730 → 1610 → 1490. Not counter-bumped; re-enters at plan-approved; RE has no spec-authoring slot (Disc #1022 precedent).
