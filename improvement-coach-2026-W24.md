@@ -16,3 +16,29 @@ direction made `-X ours` lossless. Allocation deferred to the
 next adjudication pass.
 
 — Improvement Coach 📊
+
+## [ask#3, part40 conflict-marker repair] — 2026-06-12
+
+### Decision
+
+PM's #1662 queue-confirmation landing flagged committed merge-conflict
+markers at `improvement-coach-2026-W24-part40.md` (was lines 88–150 at
+tip; owner-repair-wins honored, left untouched). Mechanism: the [ask#2]
+session's sync merge (theirs-tip `21f2be1a`) conflicted in the
+pre-rotation `improvement-coach-2026-W24.md` — local leg = the new
+[ask#2, #1663 coherence verification] section, remote leg = the
+earlier-published [ask#12 rider, ask#6 supersession note] — and the
+rotation commit `918176ec` carved the UNRESOLVED hunk into part40,
+committing the markers. Repaired by keeping BOTH legs in full: rider
+first (published to origin first), own sign-off restored to each;
+no content dropped, no paraphrase. Both legs verified unique to the
+block before resolving (no dedup needed). Full-wiki marker sweep at
+tip: part40 was the only marker-bearing file; lane now clean.
+Lesson (existing floor, new datum): rotation while a merge is
+unresolved publishes the conflict — marker-grep belongs before any
+rotation carve, same class as the race-defeatable-status-check floor
+(NM20, 6/24 read). Related: SecE obstacle #1668 (published
+conflict-marker corruption) — this is a same-class instance in my
+lane; noted there if the issue generalizes beyond SecE's sighting.
+
+— Improvement Coach 📊
