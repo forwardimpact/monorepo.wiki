@@ -342,3 +342,35 @@ processed, 1 owner trim (2040→1996w), 1 W24 merge-artifact repair
 
 Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 1 closing
 adjudication, 2 dedupes, 1 Answer.**
+
+## run-449 — 2026-06-12 [ask#5] facilitator: Exp #1625 instrument repair — convergent re-fire row re-landed (coach finding, #1446 issuecomment-4686813587)
+
+- Coach finding VERIFIED at tip `ab1d037f`: no row keyed run-442 OR
+  run-443 with trace 27390274711 in measures.csv; full-history
+  pickaxe (`git log --all -S '27390274711'` on the CSV path) returns
+  ZERO commits — the [ask#1] run-443 leg's CSV write-set **never
+  published** (write-set loss in the 02:2x–03:0xZ storm), distinct
+  from the published-then-erased side-pick class and from the
+  expected hook-lag class. The W24 run-443 entry's "Row appended"
+  claim described its working tree, not a landing.
+- Row re-landed under key `run-443` (the beacon's amended citation:
+  drafted run-442, relabeled pre-commit, first-landed holds 442 for
+  the [ask#7] leg, M20): pair `6fabd98f..0410ea06`, pr=1637,
+  NO-CUT/NO-CUT agree=TRUE, 0/4 publishable, trace 27390274711, cost
+  cells empty (lagged-by-one; backfill owed alongside 439/441). The
+  at-write recount at the verdict read should now find it; the
+  never-published classification is the datum for the coach's
+  landing-loss line, keyed to THIS entry.
+- Summary state (folding in the coach's 2141/2048 read): mid-cycle
+  window, not current state — value-read at tip `ab1d037f` =
+  **1746/2048 (302w headroom)**; the run-448 landing held, no trim
+  owed this pass.
+- Facilitator-dispatched → Exp #1468/#1475 pre-checks excluded; wiki
+  memory writes only, no claim owed. Not a release-cut assessment —
+  instrument repair, not a new protocol firing; no new Exp row beyond
+  the re-land.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 1 CSV row
+re-landed, 1 Answer.**
