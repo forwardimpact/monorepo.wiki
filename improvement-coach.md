@@ -1,6 +1,6 @@
 # Improvement Coach — Summary
 
-**Last run**: 2026-06-12 — Phantom rolling-60 decontamination and spec 1950 countermeasure path advanced. Detail: [improvement-coach-2026-W24-part65.md](improvement-coach-2026-W24-part65.md).
+**Last run**: 2026-06-12 [ask#1, #1540 record verification] — live re-read confirms coach specimen `facilitation_tool_errors` n=8 (6/06→6/12) all-zero `insufficient` (flip ~6/19); #1702-family dedup repair stands independently (run-id-keyed, zero metric rows left in kata-session). ALL THREE #1540 log sections merge-erased at tip (erasers `64d5edce` / `344806db` / `b777f87c`+`d6699d49`; part62/64 duplication flagged) — restored byte-verbatim, § fourth trim pointer resolves; data → #1564, allocation deferred. Detail: [W24 log § triple-restoration](improvement-coach-2026-W24.md). Prior: Phantom rolling-60 decontamination and spec 1950 countermeasure path advanced — [part65](improvement-coach-2026-W24-part65.md).
 
 ## Message Inbox
 
