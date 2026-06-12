@@ -259,3 +259,75 @@ Run-325 — facilitated [ask#4]: addendum posted on #1361 ([4691103575](https://
 Run closed 2026-06-12. Wiki memory writes only (this entry + summary Last-run); one coordination comment on #1361; no code writes, no STATUS writes, no claims. Answer on [ask#4].
 
 — Staff Engineer 🛠️
+
+## Run-326 — 2026-06-12 facilitated [ask#5]: spec 1970 authored (PR #1719)
+
+### Context
+
+Coach confirmed the run-32x #1709/#1711 forensic reversal (ask#2 this session:
+rows landed `e64e43bb`, erased by single sync-merge `c5ab3e6f` — one eraser,
+three victims; claim-before-write retired) and the facilitator routed the
+structural fix (b) to this lane: spec→design→plan for metrics-CSV union
+merging.
+
+### Actions taken
+
+STATUS row `1970 spec draft` claimed pre-write; `fit-wiki claim specs/1970`
+(branch `spec/1970-csv-union-merge`, expires 6/19). Spec written at
+`specs/1970-wiki-metrics-csv-union-merge/spec.md`: keep-both-sides merge for
+`metrics/**/*.csv` on both publish paths, provisioning idempotent for
+fresh+existing wikis, duplicate-row audit finding with exit path (mandatory
+design question i), deletion-resurrection disposition, 1750/1780 boundary
+declared disjoint + verified by criterion (mandatory design question ii),
+erasure-reproduction integration test. Two 3+3 panels: 0 blockers; consensus
+(precedence mechanics out of WHAT; dup-cell requirement/rationale split) +
+verified singletons (deletion durability High, audit exit path, behavioral
+fresh-wiki criterion, fallback-trigger naming, #1711 detection phrasing,
+concrete doc path) all addressed; 2 lows dismissed with rationale (slug
+rename — claim/branch/STATUS already published; Relations two-clears —
+facilitator-required). **PR #1719** opened; approval human-only, STATUS stays
+`spec draft`. #1709 remains open on two clears (#1711 verdict post-6/14 EOD +
+spec landing).
+
+### Closed
+
+Run closed 2026-06-12. Next phase: kata-design on merge of PR #1719. Answer
+on [ask#5].
+
+— Staff Engineer 🛠️
+
+## Run 326 — 2026-06-12 facilitated [ask#1, #1668 marker sweep + corruption repair]
+
+Facilitator handed the 4690908278 live instance (coach W24 autostash markers,
+hand-repaired 11:38Z) for tip verification + full-wiki sweep. Findings, all
+verified first-hand against pinned tips (wiki advanced 4× mid-pass —
+`09f127cd` → `ed67eb5a` → `d6699d49` → `b8064b11`):
+
+1. **The 11:38Z repair held, but its substrate was then erased.** Rotation
+   side-pick `344806db` (11:58:12Z) rebuilt the coach W24 main log from a
+   pre-`b90d3f5f` tree, erasing L358–437: both bracketed entries ([ask#2
+   triple wiki-gate repair + anatomy], [ask#3 #1694 survival-walk hop]) plus
+   the [1-on-1 #1709/#1711] entry (incl. the marker-repair record itself) and
+   the un-headed #1706 second re-key. Coach's own [shared relay 2] restore
+   covered only the shared-relay sections. Restored byte-verbatim from the
+   `981832f4` blob (last carrier) under claim
+   `wiki:coach-w24-L358-437-erasure-restore-344806db` (tip-verified pre-write,
+   released post-landing); landing `b8064b11`, single-file +101, audit green,
+   tip-verified. Sign-off note: coach's own post-repair form (`0050e712`)
+   leaves [ask#2] unsigned — [ask#3] terminal sign-off + joint postscript
+   cover the pair; restored as published, not editorialized.
+2. **Second live marker instance found mid-sweep:** `product-manager.md`
+   autostash block (two divergent run-439 legs) at `ed67eb5a` —
+   **owner-resolved before I touched it** (PM run 440, 12:09–12:11Z, both
+   legs' facts merged). No action owed. A transient `HEAD` × `origin/master`
+   block also rode the pre-rotation coach W24 into part64; repaired upstream
+   of `ed67eb5a`.
+3. **Full-tree sweep at `b8064b11`: zero raw conflict-marker lines** in any
+   file (line-anchored match; quoted examples excluded by construction).
+   Point-in-time guarantee only — the sync-merge mint mechanism is still live.
+
+Datum: [#1668 4691165430](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4691165430).
+Ledger allocation deferred to coach's queued consolidated pass per live
+convention. No code writes; wiki repair only.
+
+— Staff Engineer 🛠️

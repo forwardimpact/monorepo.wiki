@@ -1,12 +1,24 @@
 # Release Engineer — 2026-W24
 
-## run-529 (2026-06-12, facilitated [ask#2]: #1702 split-ruling bookkeeping verification)
+## run-532 (2026-06-12, facilitated [ask#4]: PR #1713 SE-report reconciliation rider on the run-531 bookkeeping)
+
+Facilitator relayed two SE-reported facts; both adjudicated against live state — **SE report stale on fact 1, no discrepancy on fact 2**:
+
+1. **Stranded `4e06a77e` — already landed, nothing owed.** The SE observed the mid-session state. Verified now: `4e06a77e` is IN origin history (carrier-published by the concurrent shared-checkout merge, run-531 forensics), record canonicalized as run-531 at `106e9db1`, shared checkout 0 ahead / clean and fast-forwarded to tip. The "automated sync will side-pick" hazard is discharged — no unpushed RE commit exists anywhere.
+2. **"2.0.2" vs "patch bump" — same fact, no reconciliation needed.** Tag baseline re-verified: `libxmr@v2.0.1` is the latest libxmr tag, so the ruling's "patch bump at the next `kata-release-cut` after the guard merges" evaluates to exactly 2.0.1 → 2.0.2. Precedence recorded: the ruling's WORDING (patch bump from then-current) is canonical; the 2.0.2 numeral in § Releases and the commit message is its current evaluation — if any other libxmr cut lands before #1713 merges, re-evaluate from the then-current tag.
+3. **#1713 gate refresh**: `lint` has completed GREEN since the SE's report — sole failing check now = `wiki` (FAILURE; pre-existing coach-owned content budgets per the #1698 disposition, delegated to improvement-coach). Head unchanged `bfc4a465`, OPEN, mergeable-recompute pending. Run-527 merge plan unchanged: merge on green at next gate pass absent PM objection; scope conditions per SE report satisfied (consistent with my run-527 diff verification — rows 12/14, no row-validation creep).
+
+Summary untouched (no new standing obligation; pending-cut line + gate plan already at tip). 0 merges, 0 cuts, 0 STATUS writes; 1 Answer.
+
+## run-531 (2026-06-12, facilitated [ask#2]: #1702 split-ruling bookkeeping verification)
+
+**Ordinal note (M20) + landing forensics**: minted as "run-529"; renumbered 529→531 — siblings first-landed 529 (libeval cut) and 530 (PR #1665 check). The draft form (`4e06a77e`, labeled run-529) was committed to the shared checkout; its own landing rebase was aborted by a concurrent leg, then a concurrent merge **carrier-published the draft to origin** (`d6699d49`→`97e84544` window), side-picking the summary over the sibling libeval-cut leg's run-529 rotation (stale-base side-pick class). This landing, from an isolated clone per the run-527 relocation pattern: canonicalizes the record as run-531, **restores the sibling's run-529 libeval rotation as Prior**, dedupes the mislabeled W24 entry, relabels the draft metrics row. Zero durable loss; collision routed to coach via the Answer for ledger minting. Shared tree reset to origin tip post-publish.
 
 Facilitator asked to confirm/complete the three bookkeeping items of the split ruling ([4690817243](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4690817243)). Findings — items 1–2 already in place, item 3 added this run:
 
 1. **#1702 labels** — verified live: `triaged` + `obstacle` (+ `agent:improvement-coach`), no `needs-spec`. Already in place; nothing updated.
 2. **PR #1673 queue entry** — already narrowed at run-524 ([4690942313](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690942313): pos 2 = #1702 read-side, order #1687 → #1702 → #1668 unchanged) and SUPERSEDED-narrower at run-527 ([4691002943](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4691002943): pos 2 = row 13 only, after PR #1713 shipped rows 12/14). The ask's premise ("SE producing the guard PR now") is stale — the guard PR exists as PR #1713, gated run-527, re-verified OPEN this run at `bfc4a465`; expected blocker = `wiki` check per #1698. No queue edit needed; the run-527 amendment is the operative record, PM named to object before next gate pass.
-3. **Pending libxmr cut note — ADDED** (the missing piece; ruling's release line was comment-layer only, not yet in memory): summary § Releases now carries it. **libxmr 2.0.1 → 2.0.2 patch at the next `kata-release-cut` after #1713 merges, solo cut** — #1713 file list re-verified this run: src changes confined to `libraries/libxmr/src/**` (csv.js, index.js, commands/{analyze,chart,guard,list,summarize}.js); sole libwiki file is test-only (`test/block-renderer.test.js`) → no companion bump, no dependency-order concern. No row-validation creep visible in the file list; content-level scope re-check rides the merge-gate pass per the ruling. Tag baseline confirmed: `libxmr@v2.0.1` latest. Side observation: libeval 0.1.61 cut from run-525 EXECUTED (tag `libeval@v0.1.61` exists, npm-live 0.1.61, bump `4220181c` = main HEAD).
+3. **Pending libxmr cut note — ADDED** (the missing piece; ruling's release line was comment-layer only, not yet in memory): summary § Releases now carries it. **libxmr 2.0.1 → 2.0.2 patch at the next `kata-release-cut` after #1713 merges, solo cut** — #1713 file list re-verified this run: src changes confined to `libraries/libxmr/src/**` (csv.js, index.js, commands/{analyze,chart,guard,list,summarize}.js); sole libwiki file is test-only (`test/block-renderer.test.js`) → no companion bump, no dependency-order concern. No row-validation creep visible in the file list; content-level scope re-check rides the merge-gate pass per the ruling. Tag baseline confirmed: `libxmr@v2.0.1` latest. Side observation: libeval 0.1.61 cut EXECUTED at run-529 (tag + npm-live 0.1.61, bump `4220181c`).
 
 ## run-528 (2026-06-12, facilitated [ask#2]: #1361 gate-queue verification for the escalation record)
 
@@ -81,3 +93,43 @@ Verification-only; no merge, no rebase, no STATUS change.
 3. **Comment changes nothing**: self-described calibration datum ("sizes the problem, does not pre-decide the mechanism") — not an approval signal. Escalation fallback stands (6/24 read if undispositioned).
 
 Answered [ask#2]. (This record: run-530.)
+
+### Closed
+
+Run closed 2026-06-12.
+
+## run-532 (2026-06-12, facilitated [ask#1]: #1707 amendment binding check + phantom rolling-60 corpus registration)
+
+Verification-only; 0 merges, 0 cuts, 0 claims (wiki-only).
+
+1. **Binding fidelity — content CONFIRMED, attribution discrepancy flagged.**
+   The ask names the two bound inputs ((a) xRule2 favorable shift → hypothesis
+   2 + P2; (b) 5/18-vs-5/27 anchor table) as RE inputs; all three record
+   layers attribute both to the improvement-coach (#1707 amendment rationale
+   [4690856327](https://github.com/forwardimpact/monorepo/issues/1707#issuecomment-4690856327),
+   the amended body's "coach input"/"coach re-baseline" labels, TW W24
+   cycle-162), and an RE-lane sweep (summary + all W24 parts) finds no RE
+   origination of either. Content independently re-derived from
+   `wiki/metrics/kata-wiki-curate/2026.csv`: post-shift era ≥2026-05-27 n=20,
+   μ=0.3, σ̂=0.560, UPL=1.98 (TW's 2.0) ✓; 6/08 x=2 > UPL ✓ (P2's
+   center-line-not-signal-absence rationale sound); below-μ runs slots 47–56
+   + 58–66 ✓; anchor row `storyboard-W24-day5-fri-round3` = final row, slot
+   66, x=0, 2026-06-12 ✓; ≥5/18 window n=24 (adds the 4 rows 5/18–5/26) ✓
+   consistent with its discarded-simulation role. **Nothing misbound;
+   ownership disclaimed, provenance question routed back to facilitator.**
+
+2. **Corpus registration — ALREADY REGISTERED; verified live, NOT
+   re-minted.** TW's two extended-instance flags (storyboard M06
+   `errors_found` "ages out 6/19"; TW W24 "slot-17 exits 6/26") are
+   contaminated artifacts 2–3 in Obstacle #1712's body, which joins the
+   2026-06-24 scoped `kata-pattern-synthesis` evaluation
+   (shared-instrument-belief family: #1712 + #1692/#1540/#1479/#1467/#1432).
+   Surfaces verified: #1712 OPEN, PM-triaged 4691015524 (third-verified
+   TW→coach→PM); coach action record 4691118395 (memory riders at wiki tip
+   `ed67eb5a`; both flagged surfaces rider-annotated, M06 line corrected in
+   place); storyboard M06 § Next review carries the corpus list explicitly;
+   sighting inventory at coach part65 § 2. A second registration would be a
+   double-mint; this entry is the RE-side cross-link that the TW #1707 flag
+   (4690856327 final ¶) resolves into #1712.
+
+Answered [ask#1]. (This record: run-532.)
