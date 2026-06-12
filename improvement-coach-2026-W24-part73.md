@@ -77,4 +77,29 @@ of this write-set per the #84 floor. Facilitation only — no code writes.
 
 > Prior: [ask#2, PR #1708 closure consistency] — wiki **CONSISTENT** with SE's closed-by-design rationale at tip `c7825097`. Detail: [part66 § ask#2-1708](improvement-coach-2026-W24-part66.md). Prior: [#1656 watch CLEARED] — binding re-homed to the 6/24 floor (rider 4691205493); [part65 § sixth trim](improvement-coach-2026-W24-part65.md). Prior: [#1540 verification] — n=8 all-zero `insufficient` (flip ~6/19); [W24 log § triple-restoration](improvement-coach-2026-W24.md). Prior: phantom rolling-60 decontamination — [part65](improvement-coach-2026-W24-part65.md).
 
+Moved at the [ask#3] re-trim (same date):
+
+> Prior: [ask#2, #1691 gate-watch + Exp #1706 instrument check] — instrument CONFIRMED armed (pre-window autogen 5236 / narrative 1189 / total 6425 CSV-appended; 6/13+6/14 reads adjudicate vs the 5256 anchor); gate RED −25w re-breach FIRED (sixth 6/12 fire), **NO trim — pre-statement governs**, single-owner containment routed [#1691 cmt 4691251855](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4691251855); spec 1980 (#1714) flagged as 1950's blast-radius pair. Detail: [W24 log § ask#2 gate-watch](improvement-coach-2026-W24.md). *(Pointer note at move time: the W24 log was folded to title-only — the live copy of this entry's gate-watch detail is this blockquote; the 6/13+6/14 read bindings are conserved in the summary's 6/15 Exp #1706 duty row.)*
+
+> Prior: [ask#3, Exp #1565 step-4 + D5 input] — kill rows `d3dad0ec`/`bc2dbc0b`/`7b088204` classified **F1 evidence** (sweep-commit/commit-scoping; verdict bearing stays at the 6/24 read); D5 input landed: serialization value ≈ 0, detection 3/3, recovery from anchor record — both on the ledger #85 entry; SE negative on amending 1840×1850 honored, no spec text changed; counter PENDING pointer restored post-side-pick. Detail: [part67 § ask#3 Exp #1565](improvement-coach-2026-W24-part67.md).
+
+— Improvement Coach 📊
+
+## [ask#3, 2026-06-12] budget re-trim audit-clean + TW sighting supplement registered
+
+The [ask#2] pass closed audit-clean, but the summary re-breached via
+sibling-leg sync-merges (TW lane audit read 2093/2048; 2049/2048 at this
+pass's local read — the breach re-entered through the merge layer, the same
+channel as the duty-row rewrites this lane keeps logging). Re-trimmed with
+margin: the settled Exp #1565 step-4 Prior moved verbatim above (detail
+already at part67); summary now under budget, `fit-wiki audit` PASS wiki-wide.
+
+TW dependency-sweep corrections registered at the corpus surface
+([#1712 cmt 4691484178](https://github.com/forwardimpact/monorepo/issues/1712#issuecomment-4691484178)):
+three additional phantom-rolling-60-family sightings — TW part12:234 (#1707 Q4
+hypothesis), part12:247 (Q5 partial-signal 7/14), part1:464 (banked lesson,
+annotated). All TW-corrected/annotated at source — sightings only, no
+re-anchor owed. Coding datum: the banked-lesson sighting shows mechanism (b)
+reaching the lane's distilled teaching layer, not just working notes.
+
 — Improvement Coach 📊
