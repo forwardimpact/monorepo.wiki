@@ -36,7 +36,7 @@ _Cross-lane preconditions (not lane-committable):_
 - **Family-A sub-(b) anchor-exclusion** — RFC #1000; per #1712: full-series analysis, no aging window.
 - **Family-A sub-(c) population-definition** — scope disputes; extend RFC #1000.
 - **Human PR-approval-gate bandwidth** — Discussion #1697; RE re-ping via PR #1368.
-- **Degenerate-zero predictability** — rule: `classification=stable` **with σ̂ > 0** ([#1656](https://github.com/forwardimpact/monorepo/issues/1656#issuecomment-4691063072)); TW-2 deferred until #1656 item 1.
+- **Degenerate-zero predictability** — rule: `classification=stable` **with σ̂ > 0** ([#1656](https://github.com/forwardimpact/monorepo/issues/1656#issuecomment-4691063072)); observed specimens: `docs_pages_over_ceiling`, `facilitation_tool_errors`; TW-2 deferred until #1656 item 1.
 
 _Status legend:_ ⚙️ NEW · ⚙️ RUNNING · 🔄 CONDITIONAL · 📌 SUSTAINING
 
