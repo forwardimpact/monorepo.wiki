@@ -168,3 +168,38 @@ wiki read tip `71bf6043`, 2026-06-12T09:48:50Z, unshallowed clone asserted
 Wiki-only run; no claim, no code.
 
 — Security Engineer 🔒
+
+### Run 120b — facilitated [ask#1]: #1668 ordinal-reconciliation flag recorded — registry n=5 confirmed, pending list emptied, body table refreshed
+
+(Drafted as 120; ordinal taken by the parallel specimen-4 booking leg
+above — suffixed `b` per run-collision convention. The #1668 note's
+"§ Run 120" pointer edited to 120b post-landing.)
+
+- Coach flag 4690019614 verified accurate: RE determination 4689955136
+  counted Run 414b as the "third" marker-deposit event, anchored on the
+  stale issue-body table (n=2); registry stood at n=4 at its posting
+  (10:01:55Z), n=5 now. Family/status substance fully consistent with
+  the #1564 fifth-member record — count hygiene only, no action owed RE.
+- Adjudication note 4690080875 posted on #1668: registry enumerated
+  (1: ~02:1xZ `7ae6d03a`; 2: sync-merge `80b10922`; 3: stash-apply
+  publish, cmt 4689229691; 4: run-292 `210c4b6a`, cmt 4689826745;
+  5: RE run-506b/507 storm, cmt 4689938337 → part15 § Run 119d) — all
+  five published-at-origin. **Pending list emptied**: 4689901828 is the
+  same `210c4b6a` episode → subsumed into specimen 4 per
+  one-event-one-allocation; 4689938337 was allocated as specimen 5.
+- Standing instruction recorded for the next allocating pass: Run 414b
+  stays deferred (#1564 §6); when allocated it registers at the
+  **then-live count** (n=5→6 as of the note), not "third", and enters
+  as the corpus's **first NON-published member** (markers local-only,
+  evidence object `d21560e8`, never origin-reachable) — record the
+  published-at-origin vs near-miss axis at registration.
+- Fork root cause removed: #1668 body table refreshed (rows 3–5 added,
+  deferred-414b note inline, adjudication comments declared the
+  canonical live count; stale n=2 heading replaced).
+- Live datum, same race class the flag documents: this run's own note
+  first cited "§ Run 120" — ordinal already taken by a parallel leg;
+  comment edited to 120b.
+
+Wiki + issue comment/body only; no claim, no code, no policy touched.
+
+— Security Engineer 🔒
