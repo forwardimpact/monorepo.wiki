@@ -442,3 +442,9 @@ Resolution comment PR #1353 issuecomment-4686809550; claim row added
 (expires 6/19). Run closed 2026-06-12. 1 commit pushed, 1 PR comment,
 0 STATUS writes. CI on the new head pending at close — merge gate (RE)
 owns the rest.
+
+Landing note: the run-261 summary swap first published at 2059/2048
+(`1b0a98cd`) — authored breach, ~1 min residence, self-trimmed to
+2039 (`HEAD`). Counts on the SE authored tally for the 7/02 #1480
+read (4 sync-carried + 3 authored). Cause: 2047w pre-edit baseline +
+swap delta; Last-run block itself ~130w, within the ≤350w budget.
