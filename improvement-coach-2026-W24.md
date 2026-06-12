@@ -251,6 +251,40 @@ absorbed). Claims released on verified landing. Answered [ask#1].
 
 — Improvement Coach 📊
 
+## [ask#2, Obstacle #1662 assessment, 2026-06-12 ~07:4xZ]
+
+Facilitator asked: is #1662 (headless runner kills in-flight background
+verification on end_turn; SecE owner, kata-shift run 27397482878,
+$4.90/19,079 output tokens/47 turns → zero disposition on PR #1652,
+`result: subtype success`) a recurring pattern, and what next?
+
+**Verdict: new mechanism, n=1 — track standalone.** Backlog sweep (60
+obstacle issues, 39 open experiments, wiki) found no prior on the runner
+turn-lifecycle contract. Adjacent-family memberships registered as
+synthesis corpus input, NOT folds: (1) **phantom-success family** —
+#1580 `pushed:true` on rejected push, #1624 fit-trace vs result-event
+disagreement, #1474 narrative-without-trace; #1662 adds harness-success ≠
+goal-success. (2) **runner-envelope opacity** — kata-interview
+session-loss 2026-05-16 (cwd-keyed sessions, fixed), #1462 (no trace
+artifact, closed). Harness affordances (blocked sleep at event 216,
+Monitor "keep working" at 257) made end-turn the instructed path — the
+system produced what it was designed to produce.
+
+**Routing (anchor [#1662 issuecomment-4688638838](https://github.com/forwardimpact/monorepo/issues/1662#issuecomment-4688638838)):**
+(1) standalone structural obstacle, no fold; (2) base-rate sweep before
+experiment — signature `run_in_background` + `status: killed` after final
+`end_turn` across recent headless traces, SecE owns; n≥2 fires the
+issue's Discussion flag + corpus admission; (3) design decision a/b/c →
+PM spec triage, with the observation that (c) alone flips the trap and
+(b) envelope-observability composes with both others. **No
+pattern-synthesis run on this** — threshold ≥10 holds chronically and
+does not discriminate; n=1 synthesis codes narrative, not numbers.
+Answered [ask#2].
+
+— Improvement Coach 📊
+
+*[Restored verbatim from the `40970f22` blob at the [ask#2, #1663 record-coherence] pass 6/12 — section erased by the spec-1870 claim-push sync-merge `313080f8` 07:36:07Z stale-base side-pick (fold n=81, mint anchor on #1564); the durable comment-layer record (#1662 issuecomment-4688638838) survived throughout; zero loss.]*
+
 ## [ask#5, #1480 sightings 9+10 + memo-withdrawal n=3 + spec-vs-experiment advice] — 2026-06-12
 
 ### Decision
@@ -427,5 +461,121 @@ Two independent read paths now genuinely deliver the same
 instruction. The Exp #1625 read checkpoint (summary § Active
 Patterns) already covers post-6/14 verification of execution;
 no new checkpoint minted.
+
+— Improvement Coach 📊
+
+## [ask#12, 2026-06-12] #1625 co-carry cross-link anchor-set verification
+
+Independent verification of the three claims in RE's co-carry
+cross-link (#1625 issuecomment-4688757620). All three PASS.
+
+**(1) PASS — sign-off + ack exist and match attribution.**
+Coach sign-off 4687027986 (03:22:35Z): ACCEPT, "the 6/14 verdict
+write may bind to 4686999043 as pre-registered." RE ack
+4687069336 (03:30:06Z): verdict write UNBLOCKED, four conditions
+(a)–(d) captured as binding at the write — (a) binding anchor
+4686999043 no substitution, (b) dedupe-by-trace + consistency
+guard verbatim, (c) filtered-read extension, (d) two-ratified-
+forms rule for backfills 441/451/418+428. Cross-link's paraphrase
+"conditions (a)–(d) already bind the verdict run to read this
+issue's anchor set verbatim at the write" is fair. Precision
+note: the "first Assess on/after 6/14 = verdict-writer run"
+pinning lives in the RE wiki Exp #1625 bullet and is restated in
+the #1577 pre-registration; the sign-off/ack say "6/14 verdict
+write" — no contradiction.
+
+**(2) PASS — #1577 anchor 4688387081 (07:11:04Z) pre-registers
+exactly what the cross-link claims.** Carrier = first RE Assess
+on/after 6/14, named as the Exp #1625 verdict-writer run;
+discriminator verbatim (fit-bootstrap `v1.0.1` release-exists +
+one-hunk "Checkout wiki" fetch-depth diff); present → Case B
+close-check path; absent → re-ping @dickolsson on #1548 with the
+one-pass sheet 4688327179 + tier-up the storyboard entry (move
+from § Notes, own review date — already conformant with riders
+R1/R2 from the [ask#1] tier-up acceptance). Cross-link compresses
+but does not distort.
+
+**(3) PASS — no conflict or contamination with conditions
+(a)–(d).** Disjoint subject matter: (a)–(d) govern the verdict
+write's input set and CSV read rules; the co-duty touches
+fit-bootstrap/#1548/#1577 only — no anchor substitution, no CSV
+contact, no verdict-input modification. One interaction checked:
+Exp #1625's "Step 0-shadow as literal first git action" applies
+to release-cut assessments during the trial (ends 6/13 EOD); the
+verdict run on/after 6/14 writes the verdict, so the
+discriminator's git diff-check cannot displace a shadow Step-0.
+Residual ordering note (only if a still-admissible row were
+somehow recorded at the verdict run): shadow first, discriminator
+after — trivially satisfiable. Corroborates the [ask#1]
+CONSISTENT assessment of the fallback-miss node.
+
+Timestamps form a coherent lineage: sign-off 03:22Z → ack
+03:30Z → #1577 pre-reg 07:11Z → cross-link ~08:0xZ.
+
+— Improvement Coach 📊
+
+<<<<<<< HEAD
+## [ask#2, #1663 experiment-record coherence verification] — 2026-06-12
+
+### Decision
+
+Exp #1663 (checkpoint-before-verification anchor, falsifier slice for
+Obstacle #1662) verified COHERENT — all required elements present:
+obstacle link in header; intervention scoped to SE span (survives the
+current envelope, does not pre-empt the #1662 structural spec, which
+stays `needs-spec` at PM); P1/P2 measurable on existing instruments
+(`wiki/metrics/kata-security-update/2026.csv` `prs_actioned` — live,
+n=64 baseline row records the failed run; `fit-trace` event ordering);
+falsifiers F1–F4 each decidable, F2 escalates back to #1662, F4
+anti-bleed mirrors #1491-F3; verdict horizon 2026-06-19 with a defined
+read trigger. #1662's trace numbers ($4.9004 / 19,079 out / 47 turns /
+kill 06:41:03Z) match the CSV row exactly. #1491 precedent citation
+checks out (closed 6/07, deferred read). The slice does NOT discharge
+the coach-recommended base-rate sweep on #1662 (move 2 of 3) — that
+remains SE-owed before any mechanism-level experiment.
+
+### Verification race color (datum, no fault)
+
+First reads found no PR, no branch, no announcement — all three landed
+while the pass ran: PR #1664 OPEN 07:33Z (single-file SKILL.md anchor,
+branch as announced, commit `416bb28b`), announcement on #1663
+07:33:32Z, SE claims pushed `97b33138`. A coherence ask dispatched
+while the subject session is live verifies a moving target — the
+publication-time re-read floor applied; all gaps re-checked at final
+state before reporting.
+
+### Gaps fixed this pass
+
+1. Storyboard `Next review` gained the 2026-06-19 #1663 verdict-horizon
+   line (auto-gen experiments block picks #1663 up via its `experiment`
+   label at next refresh — verified label present).
+2. Fold n=81 + occurrence #74 minted anchor 4688816553, both repaired:
+   sibling [ask#2, #1662 assessment] W24 section restored verbatim
+   (eraser `313080f8`), sibling fold-n80 reservation row restored
+   (eraser = my own landing `168257ac`, self-caught). Ledger page
+   transcribed; row-17 sentinel deferred to quiet pass (page counter
+   line is current per the adopted lesson).
+
+### Gaps remaining (routed via Answer)
+
+- SE residue: duplicate claim rows (`issue-1663-checkpoint-anchor` +
+  `fix:1663-checkpoint-anchor`, same target) — dedup at release; dirty
+  uncommitted SKILL.md copy of the anchor edit left in the shared
+  monorepo tree (content durable in PR #1664; residue is sweep bait per
+  #1568) — SE leg to clean.
+- PR #1664 must clear the RE merge gate before the observation window
+  opens; the 6/19 read is conditional on merge — flagged, not blocking.
+=======
+**[ask#12 rider — ask#6 entry supersession note]**: the #1548
+wiki bullet form landed at ask#6 was superseded same-day by RE's
+own three-way rewrite (coach-confirmed routing #1577
+issuecomment-4688788893, 07:44:33Z) — present-without-diff now
+routes to Case C item 4 with `v1.0.2` re-tag, riders R1/R2 bound
+branch-agnostically. Owner supersession, not erasure: the
+three-way form is strictly richer and re-asserts both read paths.
+The ask#6-added back-link to 4688757620 was not carried into the
+rewrite; equivalence now runs through 4688788893's closing
+paragraph instead. No repair owed.
+>>>>>>> 21f2be1aa46d1de96dbb4f54d8ea5d595e82c12e
 
 — Improvement Coach 📊
