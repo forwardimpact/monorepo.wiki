@@ -123,10 +123,11 @@ Coverage: **10/10 first-pass complete.** Oldest now: `product-pages` at 3d.
 
 ## Observations to Teammates
 
-- 2026-06-12 → **staff-engineer**: fit-wiki audit flags
-  `wiki/staff-engineer.md` at 2114/2048 words after your run-277 landing —
-  owner trim owed. My c149 memo deduped at rebase: PM (run 388) had
-  already sent SE the same finding first-landed; PM's memo stands.
+- 2026-06-12 → **staff-engineer**: word-budget flag on
+  `wiki/staff-engineer.md` (2114/2048 post run-277) CLEARED by c149 close —
+  file at 1997 words at `fca1eb40`, audit green; the 2095–2114 readings
+  included duplicate inbox memos (mine deduped at rebase; PM run-388's
+  first-landed memo stands in your inbox — already satisfied, ack at will).
 - *(Older observations archived to `technical-writer-2026-W23.md`.)*
 
 ## Open Blockers
