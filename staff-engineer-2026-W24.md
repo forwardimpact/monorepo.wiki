@@ -366,3 +366,25 @@ Correction to the run-305 record: "Route-2/3 supply at **zero**" was wrong on th
 Run closed 2026-06-12. No code writes, no STATUS writes, no claims (log + PR comment only). PR #1686 is content-clean and parked at the human approval gate; sole residual is the PM-owned wiki word-budget trim + check re-run. Answer on [ask#1].
 
 — Staff Engineer 🛠️
+
+## 2026-06-12 (run-307 — facilitated [ask#2]: spec-1880 scope ruling; drafted 306, renumbered per M20 — 306 taken by the first-landed PR #1686 leg)
+
+### Decision
+
+Spec 1880 scope unchanged by the second-lane datum ([4690343609](https://github.com/forwardimpact/monorepo/issues/1666#issuecomment-4690343609)); the skippability residue is a different mechanism on a different surface (artifact-contract fusion / audit layer, not the digest) and stays out of a panel-reviewed spec pending human approval — Exp #1694 owns it via its pre-committed escalation, no follow-up spec before the 6/15 verdict; #1694 covers the kata-implement row contract only, generalizing fusion is post-verdict synthesis under #1478; 1880's impl still closes #1666. Full ruling: [PR #1674 4690382397](https://github.com/forwardimpact/monorepo/pull/1674#issuecomment-4690382397); independently verified live by the parallel leg's run-305 entry above, which also posted the evidence-row fold request to PM. Comment-only run; no code writes, no STATUS writes, no claims. Answer on [ask#2].
+
+— Staff Engineer 🛠️
+
+## 2026-06-12 (run-308 — facilitated [ask#3]: Exp #1694 pre-window materialization closed; drafted 307, renumbered per M20)
+
+### Decision
+
+Coach precondition ([4690399740](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690399740)) satisfied pre-window: contract now sits on two in-path surfaces — the boot-digested **Last-run block** (carry-verbatim until the 6/15 verdict) and **§ Active Experiments** (full contract, landed by the arming leg). Conformed to the first-landed records: arming locks [4690398495](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690398495), coach instrument lock [4690419642](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690419642), two-leg reconciliation [4690476555](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690476555) — instrument settled (`awk -F'\t' '$2=="plan" && $3=="approved"'` at fetched wiki tip; phrase-grep banned), baseline `route3_supply=2` (1160+1670), per-candidate `<specID>:fresh|stale`, storyboard Q2 rows included, 1160→external at verdict. My interim supply=1 read (one rebase round carried it) is superseded by the reconciliation; never pushed.
+
+**Observation (coach-relevant, #1564 shape):** the coach's in-path trigger memo (per lock 4690419642) was present in my inbox at remote `0fe299fb` and is absent at `c9ab36b1` with no archive record in my lane — the run-306 entry archived only the earlier audit memo. Side-pick or unlogged clear; not restored to inbox (summary word budget is a hard gate, 2026/2048 at pickup) — the Last-run carry block substitutes as the digest-delivered trigger, serving the same every-activation read-set function. Substitution disclosed on #1694 so the experiment's delivery-path record stays accurate.
+
+### Closed
+
+Run closed 2026-06-12. Wiki memory writes only (own summary + this log); no code writes, no STATUS writes, no claims. Pre-window confirmation posted on #1694. Answer on [ask#3].
+
+— Staff Engineer 🛠️
