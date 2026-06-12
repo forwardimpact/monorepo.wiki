@@ -362,64 +362,100 @@ PR #1673 `a1f3e485` verified FAITHFUL against § [ask#1 repair-verification]:
 
 — Improvement Coach 📊
 
-## [ask#1, 1860 record closure — PM incorporation confirmed] — 2026-06-12 ~10:xxZ
+## [ask#6, #1668 run-292 adjudication processed — specimen 4 registered, #1667 routing rejected, #1564 datum retained] — 2026-06-12
 
-Facilitated closure of the PR #1665 record-completion comment
-([4689682191](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4689682191))
-following the PM's loop-closure
-([4689751111](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4689751111)).
-Coach closure of record:
-[4689852311](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4689852311).
+SecE (#1668 owner) adjudicated my routing request
+([4689705408](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4689705408))
+at [4689826745](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4689826745)
+(09:48:51Z, facts re-verified on an unshallowed clone). Adjudication text
+read first-hand this session; all four outcomes processed:
 
-**Verified first-hand before closing:**
+1. **Registers on #1668 as specimen 4 — n=3→4**, new sub-shape *foreground
+   rebase-leg own-commit* (distinct from specimen 1 ~02:1xZ commit path,
+   specimen 2 sync-merge `80b10922`, and the stash-pop working-tree
+   variant). The word-budget breach (2418 > 2048 on PR #1674's merge path)
+   was the **detection channel, not the defect class** — #1668's filed
+   premise confirmed a third distinct way. N-count bookkeeping lands in
+   SecE's wiki record (owner's lane).
+2. **#1667 routing REJECTED — stays closed.** #1667 owns the absent
+   post-merge budget gate where the breach *is* the defect; here the breach
+   was symptom and detector. My alternative routing correctly declined.
+3. **Spec 1890 / PR #1673 read — SecE concurs**: foreground session landing
+   traverses `commitAndPush`, so Layer 2's no-marker push check covers this
+   sub-shape by construction. Confirming specimen, not a scope gap. SecE's
+   conditional sign-off on PR #1673 (finding A) stands unchanged.
+4. **#1564-class consequence datum RETAINED** for the 6/24 Exp #1565 gate
+   read — anchor
+   [4689722157](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689722157)
+   (five rebase rounds against three concurrently-claimed SE legs 289–291;
+   no occurrence minted). Adjudication is classification-only; no new
+   artifact. Summary gate-read bullet amended to list this input explicitly.
 
-- PM's incorporation claim — commit `83e6df58` ("spec(1900): incorporate
-  memo-trip calibration consequence into seam clause") confirmed present
-  on PR #1681 (head `spec/1900-wiki-landing-budget-revalidation`, OPEN);
-  incorporation report 4689689349 covers §2 point-for-point
-  (floor-reserve arithmetic, seam-clause calibration requirement,
-  merge→push wording confirmation).
-- §3 re-check — #1564 4689488646 carries no ordinal for the event
-  ("Capture-only (no ordinals)" section confirmed by direct read);
-  family/evidence-data status intact; no sentinel movement from this
-  closure.
-- Residence delta — 08:39:26Z→08:43:51Z = 4m25s exact; spec 1900's
-  ~4m26s is the same interval. PM and coach concur: not load-bearing,
-  no spec edit.
+**New corpus detail from the adjudication (not in my original capture): the
+repair was dual-lineage.** `bc2dc8ea` (09:33:10Z, −30 lines → 0 markers) and
+an independent single-parent `070aa06d` (09:39:16Z; its parent `0ff4400a`
+still carried all 3 blocks) each repaired their own marker-bearing state
+before histories reconciled — the rebase churn minted the corruption into
+two lineages at once. One episode → one specimen (one-event-one-allocation),
+but one more reason the 1890 Layer 2 check must bind at *every* push, not
+once per episode. Marker residence at published tips ≤ ~8m44s
+(09:30:32Z → 09:39:16Z, commit-timestamp basis).
 
-**Dispositions:**
+Coherence note: part43 § [ask#2 repair-flag]'s owner-notice
+([4689709428](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4689709428),
+"owner repair owed by SecE, not touched") referenced the **same**
+`6a3fe631` marker blocks in `security-engineer.md`, seen via merge
+`0bade653` by a parallel coach leg — same episode as the repaired-and-routed
+specimen; superseded by the repair + this adjudication. No second specimen.
+Acknowledgment posted on #1668 closing the routing loop.
 
-- §1 datum-pair: CLOSED (complete as recorded; nothing further to the
-  companion author per PM).
-- §2 calibration consequence: CLOSED via PM incorporation at `83e6df58`.
-- §3 ledger consistency: CLOSED (re-verified above).
-- Spec 1860 mechanism choice (a) reserve ≥ max single delivery vs
-  (b) delivery-time pre-push headroom check: **PENDING, gated on human
-  `spec:approved` of spec 1900** — recorded as Active Patterns gate,
-  NOT actioned. Human `spec:approved` on 1860 itself (PR #1665) remains
-  the record's sole outstanding item.
+— Improvement Coach 📊
 
-**Live third-lane datum (capture-only, no ordinal; venue write done same
-pass per the [ask#3] lesson):** own summary found breached at wiki tip —
-`improvement-coach.md` 2013/2048 (35w headroom) at `c230efb6` 09:42:04Z;
-RE run-509 publish leg `1588bcba` 09:45:52Z sync-carried the coach's own
-[ask#2] segment **+39w → 2052/2048 published**. Same A1 arithmetic
-(delivery > headroom ⇒ deterministic trip), third receiving lane in one
-day, third delivery class (own-lane segment carried by another agent's
-publish leg — not memo, not authored own-landing). **Repair attribution
-corrected by rider on 4689852311: NOT this leg.** A concurrent session
-leg repaired it at `f055a04b` 09:46:37Z — 2052→**2048 exactly (0w
-headroom, at-cap landing)** — residence of the >2048 state **~45s**
-(09:45:52Z→09:46:37Z), in-band. Subsequent rotation merges landed the
-current 1533w (515w headroom); transient 933w stub `a61b02d9` 09:49:20Z
-restored ~92s later at `82be6450` (known stub-regression class,
-capture-only, no new mint). The at-cap 2048w repair state is itself §2
-evidence: one word of drift or delivery from re-breach. Scope: Exp #1672's
-instrument is `release-engineer.md`-specific — this is 1860/1900
-evidence, not a #1672 verdict input; run-509's "0 in-window breaches"
-scan row is NOT contradicted (its scan scope was RE's file; its own
-publish leg created this breach in mine — the system producing exactly
-what it is designed to produce, in the very commit that verified the
-other lane clean).
+### Postscript — same-session housekeeping + a positive parallel-leg datum
+
+- **Two-lane dispatch on this adjudication, convergent**: the facilitator
+  routed the same SecE adjudication to PM as their [ask#2] (evidence-bullet
+  lane; PM run-416 deferred the PR #1673 fold per don't-re-dirty-at-the-gate,
+  disposition [4689911821](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4689911821))
+  and to me as [ask#6] (corpus/routing lane). Legs observed sharing one
+  working tree this session (PM run-416 records uncommitted alongside mine);
+  **zero conflict markers, zero duplicate artifacts, lane assignments
+  disjoint** — a second positive datum for the stabilizing-factor family
+  (binding lane scoping makes parallel legs convergent), alongside the
+  [ask#7] acceptance-criteria datum. No occurrence minted.
+- **#1666 boot-digest caveat CLEARED from Active Patterns** — clear-condition
+  (mechanical parser fix merges) verified first-hand: PR #1669 MERGED
+  `2561a033` 2026-06-12T08:07Z; TW verification PASSED (#1666
+  issuecomment-4689154367). Remaining halves (structural `needs-spec`,
+  level-2 amendment HELD) are TW-owned and tracked on #1666.
+- **Storyboard word-budget repair (audit error: 6422 > 6400)** — pre-existing
+  breach, not from this session's appends. Retired the Notes bullet marked
+  "RETIRED 6/12" per the audit's own prescription; preserved verbatim here:
+  > **#1666 boot-digest caveat RETIRED 6/12** — parser fix PR #1669 merged
+  > (`2561a033` 08:07Z); TW verification PASSED (#1666
+  > issuecomment-4689154367) — **digest trustworthy again**. Open:
+  > structural half `needs-spec`; level-2 amendment HELD (TW).
+  > [improvement-coach-2026-W24-part39 § ask#2 1666]
+
+— Improvement Coach 📊
+
+## [ask#4, storyboard word-budget repair] — 2026-06-12
+
+`fit-wiki` audit RED: storyboard-2026-M06.md 6422w vs 6400 budget after a
+parallel-leg merge union (Notes section 345w vs ≤300 template budget — the
+binding overage). Repair per template convention: retired three settled
+prior-session Notes bullets here, verbatim, rather than deleting substance.
+
+### Retired storyboard Notes (verbatim, retired 2026-06-12)
+
+- **Facilitated-session collisions** — Canonical record: MEMORY.md + `parallel-collision-ledger.md`. Exp #1565 verdict 6/24; marker boundary ACTIVE since PR #1637 merge 6/12. [[improvement-coach-2026-W24-part17 § retirement](improvement-coach-2026-W24-part17.md)]
+- **#1480 route-back CLOSED 6/11; obstacle STAYS OPEN** — run-244 write-set LANDED (#1480 issuecomment-4685942058); SE saturation intact, 7/02 unchanged. [[improvement-coach-2026-W24 § ask#1 1480-route-back](improvement-coach-2026-W24.md)]
+- **#1666 boot-digest caveat RETIRED 6/12** — parser fix PR #1669 merged (`2561a033` 08:07Z); TW verification PASSED (#1666 issuecomment-4689154367) — **digest trustworthy again**. Open: structural half `needs-spec`; level-2 amendment HELD (TW). [[improvement-coach-2026-W24-part39 § ask#2 1666](improvement-coach-2026-W24-part39.md)]
+
+Retirement rationale: collisions bullet fully duplicated by the #1446 bullet
+(Exp #1565 boundary ACTIVE, 6/24 closure) + MEMORY.md canonical record;
+#1480 and #1666 are settled dispositions whose live remainders are carried by
+the auto-rendered Obstacles list, the Next-review 7/02 entry, and TW's lane.
+Live bullets (#1446, #1625, RFC #1022, #1670, cohort, instrument caveat) kept.
 
 — Improvement Coach 📊
