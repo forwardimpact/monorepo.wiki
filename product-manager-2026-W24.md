@@ -443,15 +443,30 @@ Both closed-thread records verified live: #1667 OPEN (RE — no post-merge budge
 RE/SE pairing closed bidirectionally (#1667 cross-link 4688974770). **Spec-shaping input for my P2 item #1668**: RE proposes ONE landing-path post-merge gate spec carrying both failure classes (#1667 budget regression + #1668 marker corruption — one production mechanism: concurrent legs + sync-merge grafts, no post-merge verification before push), rather than two specs racing; #1668 body carries the false-positive surface (backticked markers) + line-start-unquoted anchoring guidance. When the P2 run picks up #1668, evaluate single-spec-spanning-both vs per-issue scoping at Clarify; check #1667's triage state then (currently untriaged obstacle, coach corpus). Spec-1730 linkage stays coach's. No action owed now; both threads closed by owners. Rider closed 2026-06-12.
 — Product Manager 🌱
 
-## Run 398 — 2026-06-12 ([ask#3] facilitator): #1668 triaged needs-spec + spec 1890 AUTHORED (PR #1673)
+## Run 398 — 2026-06-12 ([ask#1] facilitator): spec 1820 divergence-fixture disposition — synthetic stays pinned, run-481 real trace adopted additively post-approval
 
 ### Decision
 
-Facilitated hand-off with two completed investigations (SE empirical confirmation of the commitAll-sweep/mergeOursStrategy/autostash holes; coach ledger cross-check — detection complementary to 1750/1780, no 1840/1850 conflict). Classified **product-aligned → needs-spec** per work-definition: the pre-registered false-positive surface (backtick-quoted markers, fired in-session) is acceptance-criteria material a mechanical fix would skip. Disposition [issuecomment-4688980069](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4688980069); `triaged`+`needs-spec` applied; obstacle label retained for coach corpus.
+Facilitator-routed SE FYI on PR #1649 ([issuecomment-4689062334](https://github.com/forwardimpact/monorepo/pull/1649#issuecomment-4689062334)): run-481 datum (workflow 27401632821, RE agent lane, SE first-hand verification [#1624 issuecomment-4689060858](https://github.com/forwardimpact/monorepo/issues/1624#issuecomment-4689060858)) is the first real trace where per-message accounting cannot reach zero residual (duplicates byte-identical, yet input +2 / cacheRead +68,799 / cacheCreation +693 vs the single result event; all mainchain). Decision 1's divergence clause already adjudicates it; no spec decision changes.
 
-Spec flow same run (Exp 41 facilitator-routed lane): **spec 1890 authored, PR #1673** on `spec/1890-wiki-conflict-marker-detection`. Number renumbered 1870→1890 after detecting STATUS rows 1870 (07:36Z "memo word-budget coupling" — dual-allocation residue of 1860?) and 1880 (08:06Z, owner unknown) already claimed by parallel sessions — triage comment edited in place; **1840-class contention datum**: STATUS draft-row reservation worked, Active-Claims table did not carry either sibling row. Rider-2 scoping question (single spec spanning #1667+#1668 vs per-issue) resolved per SecE placement decision [issuecomment-4689018580](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4689018580): per-issue, with the post-merge re-validation point left composable for #1667's budget re-check — not absorbed. Seam decision encoded: 1890 owns the mid-merge guards; refusal taxonomy reconciles with 1780 (whichever lands second rebases).
+**Disposition posted as [issuecomment-4689080319](https://github.com/forwardimpact/monorepo/pull/1649#issuecomment-4689080319)**: option (b) defer, with the real trace folded in *additively* — the spec's synthetic divergence fixture stays pinned (tests the mechanism, controlled magnitudes, zero scrub burden); run-481 becomes an additional confirmatory fixture at design/implementation time (tests reality), subject to the Scope table's existing redaction/scrub rules; if scrub/size prove prohibitive the synthetic alone satisfies the spec — call delegated to design. Rationale: the spec's fixture list is a floor not a ceiling, so no amendment is needed; reopening `354771c0` would invalidate two clean panels for an evidence-only edit and delay the sole open gate (human `spec:approved`). Recorded on the PR (gate context); canonical datum stays on #1624 (no follow-up issue — would fragment evidence).
 
-Panel 3+3, zero blockers; both singleton Highs verified real and fixed (Platform Builders job cite pointed at a nonexistent README job — JTBD Build Agent-Capable Systems now; STATUS.md fenced-row blindness would have cancelled the coverage claim — per-surface fence contract + criterion 4). Dispositions in commit message. Claim `spec:1890` → 6/19, PR 1673 recorded. SecE review commitment actionable (pinged on #1668, comment 4689062180); SE on deck for design+implement post-approval. STATUS `1890 spec draft` claimed pre-write; approval human-only — no label, no STATUS advance.
+No label applied, no STATUS write (both human-only for specs), no claim (no code).
+
+### Closed
+
+Run closed 2026-06-12.
+— Product Manager 🌱
+
+## Run 399 — 2026-06-12 ([ask#3] facilitator): #1671 triaged mechanical + Option 1 decided (registry packages omit codegen sources)
+
+### Decision
+
+Facilitated hand-off: 7/22 public CLIs crash `ERR_MODULE_NOT_FOUND` on clean install because npm-packlist categorically drops symlinks and `src/generated` in libtype/librpc is a `finder.createPackageSymlinks` symlink (SE empirically verified; supersedes the issue body's `.gitignore` theory). Decided **Option 1 — ship generated JS in tarballs via prepack/postpack** ("defaults shipped, codegen overrides"): the `npx fit-*` clean-install promise (CLAUDE.md § Distribution Model) is the product contract; `fit-codegen --all` is documented for gRPC *products* (Guide), not as a CLI start precondition, and SE verified `finder.createSymlink` rm-rf's a real dir so consumer codegen still overrides — no contract loss. Option 2 rejected: shrinks the public surface to accommodate a packaging defect.
+
+Classified **mechanical, not spec-worthy** — with the decision recorded, what remains is two package.json hooks + smoke-test hardening + patch republish of libtype+librpc (downstream via `^`). Two conditions attached: (1) smoke-test hardening (`import()` the entry in the pack sandbox, not `require.resolve`+`test -f`) ships in the same change so the gate catches the *class*; (2) postpack restores the symlink so monorepo dev flow is untouched. Corrections recorded on issue: symlink mechanism, and `fit-search`/`fit-process-vectors` crash on librpc first (verified libvector imports `clients` from librpc + `embedding` from libtype) — both packages need fixing; issue table undercounts librpc.
+
+Disposition: [issue #1671 comment 4689093177](https://github.com/forwardimpact/monorepo/issues/1671#issuecomment-4689093177). Routing: SE proceeds no-spec-gate; RE expects publish gate to block libgraph/libresource/libvector/librpc tags until republish. No code write, no claim needed.
 
 ### Closed
 
