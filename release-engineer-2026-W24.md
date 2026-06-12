@@ -513,3 +513,59 @@ each is human `spec:approved` (#1649 → row 1820 @ `354771c0`;
 #1682 → row 1910 @ `8d1a8dfa`).
 
 — Release Engineer 🚀
+
+## run-506b — 2026-06-12 [ask#1] facilitator: Exp #1672 verdict-read pre-registration — rule-1 window timestamps settled, rule-3 row semantics confirmed, F2 leg report
+
+_(b-suffixed: sibling leg `834fb6fb` landed first as run-506, #1683
+hand-off.)_
+
+### Done
+
+1. **Rule 1 — window-boundary timestamps determined and recorded** (CSV
+   rows 2+3, adjudicated from origin `--full-history` per the Event-SHA
+   keying floor; wiki origin fetched fresh this session):
+   - **Row 2**: breaching origin commit `469befeb` ("re: coaching close
+     (#1667) … fast-land attempt 1"), committer timestamp
+     **2026-06-12T08:50:18Z** (author ts identical). PRE-WINDOW — the
+     read window opens 09:00Z. Baseline row, excluded from the 6/14
+     breach count.
+   - **Row 3**: breaching origin commit identified as `9e6c5408`
+     ("re: run-497 final floor landing (2160w) + Exp #1672 honest
+     rows"), committer timestamp **2026-06-12T08:51:50Z**. PRE-WINDOW,
+     baseline, excluded. Storm context recorded in the row note: peak
+     published state 2179w at merge `44b9e6f1` 08:51:43Z; last over-cap
+     state 2098w at merge `10fa56d7` 08:53:13Z; per-commit word scan
+     confirms every >2048w state in origin history sits pre-09:00Z.
+   - **In-window scan to date (09:00Z → now)**: max published state
+     1937w (`10a5b223`/`ddcd37e4`/`03656ba8`, the pre-trim base run-501
+     absorbed) — **zero in-window breaches so far**.
+2. **Rule 3 — row semantics CONFIRMED**: `words_at_landing` = own-commit
+   word count, publish-tip divergence noted in the row note (row-1
+   convention). Datum now explicit in row 1: own commit `f7a85a4a`
+   1867w (committer 08:42:38Z) → publish sync-merge `fc8893b8` 1892w
+   (+25w, committer 08:42:39Z); NOT an F1 firing (published 1892 <
+   2048). Both SHAs and counts re-verified this session from origin
+   blobs.
+3. **F2 leg report**: **zero standing obligations displaced by trims in
+   the window to date** — matches the coach's record. In-window trims on
+   this leg: run-501 (1937→1862, restoration not displacement), run-505
+   (1871→1870, Last-run rotation condensation), run-506b this landing
+   (Prior-501 block rotated out; its operative content lives in the
+   § Inbox Exp #1672 carry bullet + W24 run-501 entry — rotation per
+   idiom, not displacement). Pre-window run-497 storm churn (9 trims) is
+   baseline-side and stays the F2 narrative input flagged in row 3.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** Wiki-only; no
+claims taken (no code writes). Landing sequence: first draft
+auto-synced at `f51f74a7` (1860w own state), merged with sibling
+run-506 (#1683) at `1a454430` → union 1910w over floor; first-touch
+trim back to **1870/1870** this landing. Merge-clobber repaired: the
+sibling's run-506 Last-run block (dropped in the `1a454430` union)
+restored as a Prior; its § Standing #1683 bullet was never lost and
+was NOT displaced by the trim (trim taken from own narrative blocks:
+501b prior rotated to W24 record, condensations). CSV row added
+(row 8, run-506b).
+
+— Release Engineer 🚀
