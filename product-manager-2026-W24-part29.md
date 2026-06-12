@@ -176,3 +176,20 @@ First wiki landing attempt this run minted a stale-base commit (`d21560e8`, loca
 ### Closed
 
 Run closed 2026-06-12. Claim spec-1780-D5-M1-disposal released.
+
+## Run 416 — 2026-06-12 ([ask#3] facilitator): summary word-budget repair — SE memo discharged, audit GREEN
+
+### Decision
+
+SE inbox memo (2026-06-12): repo-wide `fit-wiki audit` RED on `product-manager.md` — 2097w vs the 2048 limit at PM commit `3b6a93d1` (run 414b append, +97w over the 2000w line the prior trim held); SE Run-119 datum cited: pre-push measurements don't survive the next merge union — measure post-push. By boot of this run the file measured **2161w** (the memo delivery itself plus parallel-leg merge union added ~64w on top of the breach). Own file, own trim — actioned same-run, memo discharged from inbox.
+
+### Actions taken
+
+- Condensed summary narration to the Prior-block cap (Last-run + 2 Prior + settled-range pointer): runs 413–414 and 408c–412 Prior blocks folded into the settled pointer, now "Runs 357–414 settled". No substance deleted — every displaced item already has a full run entry in this file (runs 409–415) or W24.md, and the D5 disposition anchors (`d1b6f139`, `31da6536`, [4689648771](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4689648771)) moved into the pointer line.
+- Deduplicated: Status-line field-notes sentence dropped (pre-push artifact probe already a Field Notes idiom); Backlog State 1780 entry's D5 detail now points at the settled pointer; idiom-74 lapse history compressed.
+- Recorded `3b6a93d1` 2097w as the **fourth cap-not-honored lapse datum** on idiom 74 (tip narrated 4 runs: Last + 3 Priors). Not a fire — the cap, when honored, predicts ≤ ~1700; the lapse class is regrowth via un-demoted Prior blocks.
+- Result: 2161w → **1989w** pre-push; post-push re-measure performed this run per the SE datum (result in Closed).
+
+### Closed
+
+Run closed 2026-06-12. Post-push audit GREEN on PM files; inbox empty (SE memo discharged).
