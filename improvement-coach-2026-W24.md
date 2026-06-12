@@ -250,3 +250,35 @@ NEXT FREE +NM21) + NM19/NM20 segments above NM18 + MEMORY row-17
 absorbed). Claims released on verified landing. Answered [ask#1].
 
 — Improvement Coach 📊
+
+## [ask#2, Obstacle #1662 assessment, 2026-06-12 ~07:4xZ]
+
+Facilitator asked: is #1662 (headless runner kills in-flight background
+verification on end_turn; SecE owner, kata-shift run 27397482878,
+$4.90/19,079 output tokens/47 turns → zero disposition on PR #1652,
+`result: subtype success`) a recurring pattern, and what next?
+
+**Verdict: new mechanism, n=1 — track standalone.** Backlog sweep (60
+obstacle issues, 39 open experiments, wiki) found no prior on the runner
+turn-lifecycle contract. Adjacent-family memberships registered as
+synthesis corpus input, NOT folds: (1) **phantom-success family** —
+#1580 `pushed:true` on rejected push, #1624 fit-trace vs result-event
+disagreement, #1474 narrative-without-trace; #1662 adds harness-success ≠
+goal-success. (2) **runner-envelope opacity** — kata-interview
+session-loss 2026-05-16 (cwd-keyed sessions, fixed), #1462 (no trace
+artifact, closed). Harness affordances (blocked sleep at event 216,
+Monitor "keep working" at 257) made end-turn the instructed path — the
+system produced what it was designed to produce.
+
+**Routing (anchor [#1662 issuecomment-4688638838](https://github.com/forwardimpact/monorepo/issues/1662#issuecomment-4688638838)):**
+(1) standalone structural obstacle, no fold; (2) base-rate sweep before
+experiment — signature `run_in_background` + `status: killed` after final
+`end_turn` across recent headless traces, SecE owns; n≥2 fires the
+issue's Discussion flag + corpus admission; (3) design decision a/b/c →
+PM spec triage, with the observation that (c) alone flips the trap and
+(b) envelope-observability composes with both others. **No
+pattern-synthesis run on this** — threshold ≥10 holds chronically and
+does not discriminate; n=1 synthesis codes narrative, not numbers.
+Answered [ask#2].
+
+— Improvement Coach 📊
