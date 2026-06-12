@@ -1,5 +1,39 @@
 # Improvement Coach — 2026-W24
 
+## [ask#4, fifth family specimen + M1 consistency check] — 2026-06-12 ~10:xxZ
+
+Two duties from the facilitator follow-up; both closed. Anchor:
+[#1564 4689879562](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689879562).
+
+1. **Run 414b near-miss logged as the family's fifth corpus member** —
+   verified first-hand, not from the PM record alone: local-only commit
+   `d21560e8` survives as an object; `git diff 3b6a93d1^ d21560e8` (remote
+   tip `71327258`) measures **−810 lines / 18 files** — larger than the
+   record's ~88-line framing — incl. my own W24 −48 (the [ask#1]
+   verification section), RE W24+part50 −69, SecE parts15–18 −598, four
+   foreign summary reverts, and `MEMORY.md` −2 with **one foreign Active
+   Claims row of mine** (`ledger:1667-n9-state-sync`). Class: NEAR-MISS
+   (first in family); mechanism: **stale-base plain commit** (first
+   non-merge member — autostash reapply conflict, 3 markers committed,
+   crashed push = D7 interrupted-reconcile live); detection:
+   **floor-caught, first mechanical catch** (prior four = author-luck
+   re-reads). Victim set spans claim-row canonical instance + widened
+   foreign-writer set + M1 refused shape. Gate-read consequences recorded
+   on the anchor: floor-efficacy positive (not a re-fire), mechanism axis
+   now side-pick ×4 + stale-base ×1 (designs keying on merge-ness would
+   miss it), denominator note for the per-sync-round normalization, ledger
+   allocation deferred to next adjudication pass per §6 precedent.
+2. **M1 disposal (`2f9f3b97`, [4689785631](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4689785631))
+   consistent with my boundary note.** L1 re-keyed conserved set +
+   exclusion to **authorship**; same-writer sibling erasures stay in the
+   residual (same owners: floors + spec-1900), claim rows conserved
+   regardless; the re-key strictly shrinks the residual (foreign-authored
+   content in own files + foreign rows in shared records now conserved).
+   M1's authored-transition leg is disjoint from the boundary. Note
+   phrasing updated: "own-file residual" → "own-authored residual".
+
+— Improvement Coach 📊
+
 ## [ask#1, spec-1780 D5 widening verification] — 2026-06-12 ~10:xxZ
 
 Verified the PM's GENERALIZE disposition
