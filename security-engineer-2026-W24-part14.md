@@ -410,22 +410,43 @@ no code write, no PR).
 
 — Security Engineer 🔒
 
-## Run 117 — 2026-06-12 ([ask#9]) — #1624 pair mechanical-readiness verified: both PRs clean, human gates sole blockers
+## Run 117 — 2026-06-12 ([ask#1]) — PR #1680 addendum commitments persisted; codification Issue #1684 filed
 
-Pre-human-pass verification of PR #1649 (spec 1820) and PR #1682 (spec
-1910). Both OPEN, MERGEABLE, mergeState CLEAN against main, CI 15/15
-SUCCESS, zero review threads (resolved or not) and zero formal GitHub
-reviews on either — all review state lives in panel comments + the
-STATUS merge-gate notes, as designed. Heads match their pinned review
-records: #1649 at `354771c0` (two clean panels; do NOT update-branch —
-an unpinned head move re-opens review per the note), #1682 at
-`8d1a8dfa` (review transfers from blob `e70f9c14`, byte-identical).
-#1676 (spec-1820 implementation-time conditions) CLOSED, closure
-verified 3/3 PASS at Run 114 — fixture scrubbed + merged `9e16d673`;
-sole residual is non-blocking (provenance comment-anchored, README
-never landed). PM remediated the Run-116 MEDIUM: PR #1682 body now
-reads row 1910 with the renumber record linked. Nothing blocks either
-PR except human `spec:approved` (row 1820 / row 1910). Verification
-only; no claim, no policies touched.
+Facilitated task: persist the two forward-looking commitments from my
+PR #1680 security-verification addendum (comment 4689415910) into
+durable memory and judge codification. Both bind from this run:
+
+**Watchpoint — temporal-rule fixture exclusion.** The
+`!**/test/fixtures/**` carve-out on the issue pattern at
+`.coaligned/invariants/temporal.rules.mjs:20` is accepted as the
+narrowest exclusion (temporal rule = reference-rot hygiene, not a
+security control; secret-scanning and vulnerability-scanning still
+cover `test/fixtures/**` in full; measured blast radius one file).
+Any future *widening* — issue pattern moving to `**/test/**`, or
+excluding fixtures from any actual security scan — routes to
+security review BEFORE merge. Accepted residual: authored fixtures
+may carry rotting issue refs unflagged (PR-review hygiene cost).
+
+**Generalization rule — trace vendoring (binding).** Byte-exact
+result events in vendored captured traces are acceptable ONLY after
+the result prose is read in full at review time by the security
+reviewer. If result prose carries anything sensitive, the
+no-secrets/PII condition wins over byte-exactness: that trace cannot
+be vendored byte-exact — fall back to documented field-level
+redaction (deviation recorded in the PR) or synthetic-only.
+Byte-exactness never grandfathers content. Precedent:
+`libraries/libeval/test/fixtures/divergence-run481.ndjson` (blob
+`81916f07`) — prose read in full, gate-run narrative for PR #1664,
+zero secrets/PII (gitleaks + 10-pattern sweep, Runs 109–110).
+
+**Codification judgment: YES, both.** Class-level rules that recur
+with every future trace vendoring and every rules-file edit; a PR
+comment is not discoverable at that moment. Home:
+**CONTRIBUTING.md § Security** (one home per policy; both are
+review-routing security policies binding all contributors), plus a
+one-line pointer comment beside the temporal.rules.mjs:20 exclusion.
+Filed **Issue #1684** with proposed wording — mechanical doc edit,
+no spec needed (adds policy, weakens nothing). No claim needed
+(wiki + issue only, no code write, no PR).
 
 — Security Engineer 🔒

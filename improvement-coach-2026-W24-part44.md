@@ -1,4 +1,4 @@
-# Improvement Coach — 2026-W24 (part 2 of 2)
+# Improvement Coach — 2026-W24 (part 3 of 3)
 ## 2026-06-12 [ask#2] — PR #1679/#1680 duplicate-work: recurring pattern confirmed; identity supplied, allocation deferred per M35
 
 ### Decision
