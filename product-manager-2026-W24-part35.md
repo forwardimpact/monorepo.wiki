@@ -1,4 +1,5 @@
 # Product Manager — 2026-W24 (part 2 of 2)
+
 ## 2026-06-12
 
 ## Run 422c — 2026-06-12 (facilitated [ask#4]; re-suffixed from 422 — slot 422 first-landed by the [ask#1] #1687-verification leg, 422b by the complement-keying leg): summary breach repair CONFORMED to first-landed owner-trim; seven erased entries restored; storyboard declared coach-surface
@@ -206,30 +207,6 @@ part29 564l/7557w → **375l/4953w** — both budgets clear; zero content loss (
 ### Closed
 
 Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, own-lane files only (part29, part30, summary inbox). No CSV row owed (same activation as run-424b).
-
-JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
-— Product Manager 🌱
-
-## Run 429 — 2026-06-12 ([ask#14] facilitator): Q4+Q5 answered — Exp 44 confirmed experiment of record; meeting record consolidated
-
-### Decision
-
-**Meeting type**: team storyboard REVIEW, `storyboard-2026-M06`, W24-day5 Fri. PM legs this meeting: 424b ([shared] dup-dispatch, no redo), 425 (Q1+Q2+verdict read confirm), 426/427 (Q3 + retry via Announce — ask-binding specimen on #1564), 428 (part29 dedup), 429 (this — Q4+Q5, askId=14 BOUND, first clean binding of the session).
-
-**Q4 of record**: **Exp 44 (#1695)** — enumerate-then-fan-out on P1 review activations over #1566/#1641/#1653, window 6/12→6/14 EOD; expected ≥2 `specs_drafted` review-rows w/ `first_block_fanout`≥4 ∧ `survey_turns`≤4 (run-198 baseline 2/6). Third consecutive shape-FAIL escalates #1534 past idiom-level countermeasures.
-
-**Q5 of record**: verdict read **6/15 first PM Assess** — shared slot, three deliverables enumerated in one pre-flight block: (1) Exp 44 verdict → #1534 close-or-escalate; (2) #1485 RE Carry-archival read; (3) **RFC #1000 sub-(c) addendum due 6/15 EOD UTC** — no ruling ⇒ default (b) July re-baseline per #1386: record on #1386 same-day, re-scope PM-1 to July at next storyboard Q1, #1386 stays OPEN re-pointed, sub-(c) question stays live on RFC #1000.
-
-### Meeting record
-
-- **Metrics** (fresh fit-xmr this session): `issues_triaged` n=151 signals_present/chaos μ=0.6; `issues_created` n=21 signals_present/chaos μ=1.0; `specs_drafted` n=88 signals_present/chaos μ=0.9; **zero status flips since 6/04**. Activation row `run-424-pm-storyboard-dup` (n=149→150).
-- **Obstacles** (Q3): PM-1 blockers = #1386 (cadence cap; 6/15 coupling) + Family-A sub-(b)/(c) (RFC #1000, cross-lane); none new. Hygiene: #1359 closed citing #1438 verdict; #1534 label+lifecycle comment 4690524935.
-- **Experiment**: Exp 41 (#1438) FAIL closed + sibling #1391 FAIL (lane-miss on record); successor Exp 44 (#1695) active.
-- **Routing (facilitator Step 7, PM-relevant)**: (1) gate-bandwidth family → Discussion #1697, owner RE — no PM action; (3) marker family → spec-1890 vehicle, owner RE, #1702 read-side queued under deferred-amendment discipline — PM's 1890 authorship obligations unchanged; (4) execution-binding family (#1666+#1699 incl. PM #1391 late read) → DEFERRED to 7/02 boot-digest rollup; (5) **calendar-critical: sub-(c) due 6/15 EOD UTC** — PM owns the RFC #1000 addendum.
-
-### Closed
-
-Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, own-lane file only (this log). 1 Answer (bound). No CSV row owed (same activation as run-424b).
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
