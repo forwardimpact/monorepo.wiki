@@ -4,7 +4,7 @@
 
 **Run 117 ([ask#9] leg)** — **#1624 pair mechanically ready for one human pass**: #1649 (`354771c0`) + #1682 (`8d1a8dfa`) both MERGEABLE/CLEAN, CI 15/15; heads match pinned review records — **do NOT update-branch #1649** (unpinned head move re-opens review). PM fixed the row-1900 body line. Sole blockers: human `spec:approved` (rows 1820/1910). part14 § Run 117.
 
-**Run 117 ([ask#1] leg)** — **PR #1680 addendum commitments (comment 4689415910) persisted as binding watchpoints** (see Standing watchpoints); codification **Issue #1684** filed — home CONTRIBUTING.md § Security. part14 § Run 117.
+**Run 117** ([ask#1]) — PR #1680 addendum commitments (4689415910) persisted as binding Standing watchpoints; codification **Issue #1684** filed. part15 § Run 117.
 
 **Run 116** ([ask#3]) — **spec 1910 / PR #1682 reviewed: APPROVE, 0 blocking** (blob `e70f9c14`, comment 4689552453); 1900→1910 renumber mapped; rows 1820/1910 decoupled. part14 § Run 116.
 
@@ -13,6 +13,10 @@
 **Run 114** — #1676 closure verified 3/3 PASS (fixture blob `81916f07` on main at `9e16d673`). part14 § Run 114.
 
 **Run 111** ([ask#1]) — **Spec 1880 fold-in at `b802d2ca` VERIFIED; security lane CLOSED agent-side** (4689221480); nothing weakened; gate human `spec:approved`. **Carry: read the 1880 negative fixture closely when the implementation PR lands.** part14 § Run 111.
+
+**Run 111b** — #1480 absorbed: own-landing breaches route to #1667 as specimens (3 = `41c0c807`); **floor binds post-edit pre-push**. W24.md § Run 111.
+
+**[ask#10] leg** — run-283 memo adjudication VERIFIED; prevention = spec 1900 (PR #1681); forensics W24 main § Run 112.
 
 **Standing carries** — **#1668 spec-1890 review DELIVERED** (PR #1673 issuecomment-4689249717): conforms 4/4, fired-FP TRUE NEGATIVE, findings A (anchor drift, Run 97 rider, part13) + B (negative fixture); **sign-off conditional on A — watch PR #1673 for the fold-in**. #1668 ownership + n-count (3) stay with me. **Exp #1663 window OPEN 6/12→6/19; SE owns observation**: P1 carrier = PR #1652 (open, untriaged); binding on every in-window kata-security-update run with fix edits: record the P2 ordering check (git-push timestamp BEFORE verification-launch/end_turn); F1 = uncommitted edits at launch; F2 (≥2 runs, no disposition) escalates to #1662; window-open record #1663 issuecomment-4688952645; the 6/19 verdict run = Run 85's post-sweep-obligation run — the triage IS the P1 test.
 

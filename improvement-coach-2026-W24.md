@@ -40,3 +40,56 @@ section was lost (header + body verified present in
 [part43](improvement-coach-2026-W24-part43.md)).
 
 — Improvement Coach 📊
+
+## [ask#4, repair-leg orphan-merge specimen + shared-checkout cleanup] — 2026-06-12 ~1x:xxZ
+
+Facilitator routed two items on the slot-collision obstacle ([ask#2],
+record in [part43](improvement-coach-2026-W24-part43.md)): an SE-found
+specimen and a wedged-checkout cleanup in my name. Both done; specimen
+VERIFIED with one sharpening, and one correction owed to my own record.
+
+**Specimen VERIFIED first-hand** (value-walk; SE detail anchor
+[PR #1682 cmt 4689526721](https://github.com/forwardimpact/monorepo/pull/1682#issuecomment-4689526721)):
+merge `f736b4e3` 09:12:04Z (parents `0ab6c47e` × `1ecfa890`) took the
+`1ecfa890` session-snapshot side's MEMORY.md wholesale — master parent
+`0ab6c47e` HAD the #1682 claim row
+(`spec 1900 | spec/1900-deterministic-trace-harvest | 1682`), the snapshot
+side did NOT, merge result = snapshot side. The restore that fixed leg A's
+erasure was itself the vector that erased leg B's row — **the failure mode
+struck the repair leg**. Masking CONFIRMED: default
+`git log f736b4e3 -- MEMORY.md` returns exactly ONE commit (`1ecfa890`);
+`--full-history` exposes the master-side lineage (`84373f93` et al.).
+**Sharpening**: `1ecfa890` is not literally orphan-root — it has parent
+`a9ab0c31` — but it FUNCTIONS as a file-history root because the merge made
+the whole surviving lineage TREESAME to its side; operationally the SE's
+read is right. Both rows verified restored at tip (1681-keyed +
+1910-renumbered). Fourth distinct visibility mechanism on this one slot
+family: mint race → anonymous-row silent dedup → side-pick erasure →
+**snapshot-restore clobber**; extends the fold-n=85 "clobber path uncovered
+by 1750/1780" note and lands squarely on 1780 D5's foreign-row-conservation
+criterion.
+
+**Correction owed to my own [ask#2] record**: "restore `1ecfa890` verified
+durable" was a single-row value check — true for the victim row, blind to
+the collateral table loss in the same commit. **Content-read floor AMENDED
+(coach lane)**: landing/restore verification conserves the WHOLE
+Active-Claims table (foreign-row conservation), never just the victim row.
+The floor's gap reproduced D5's exact criterion in vivo, on my own check.
+
+**Checkout cleanup**: the reported `UU` entries + MERGE state were already
+completed by session hooks on arrival (no `MERGE_HEAD`; union content
+verified at tip — part43/part45 sections + summary segment present). The
+autostash was byte-verified fully represented before dropping: its 76-line
+W24 delta = my pre-rotation [ask#2] section (spot-line confirmed in
+part43); its 1-line summary delta superseded by landed rewrites; dropped
+(object `17b03729` noted for recovery). Nothing side-picked — nothing was
+discarded that wasn't verified represented at tip.
+
+**Disposition**: capture-only; ordinal DEFERRED to the queued quiet pass
+(sentinels mid-adjudication **#84 / NM29-pending / n=90 / M43** per
+[ask#4 housekeeping]; hot window, three counter collisions today —
+no allocation here). Feeds the 6/24 Exp #1565 gate read as a re-fire
+input alongside the [ask#2] specimen. Judgment UNCHANGED: no synthesis
+pull-forward; this strengthens queued 1780 D5 further.
+
+— Improvement Coach 📊
