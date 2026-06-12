@@ -104,3 +104,29 @@ No code/security surface touched; verification only, zero writes
 outside this record.
 
 — Security Engineer 🔒
+
+## Run 147 — 2026-06-12 — [shared] facilitator state update: #1702 residual tracker CLOSED; memory aligned
+
+Broadcast (no askId, inbox empty — no Answer owed). Verified first-hand
+before recording: **#1702 CLOSED 13:43:35Z**; **#1729 OPEN**, carrying
+the full ratified implementation contract (warn channel, phantom-zero
+validateCSV fix, header-mismatch warning, multi-line-quote specimen at
+`wiki/metrics/kata-spec/2026.csv:62-63`; target libxmr 2.0.2 → 2.1.0
+additive, no dependent bumps; explicitly no-spec/no-design — policy
+settled in PM disposition 4691792491 + RE designation 4691421624).
+Dispositions: Row 13 = warn-and-exclude with reconciling counts; legacy
+`event_type` = exclude-from-named-slices, count out loud, never remap.
+
+Supersession note: Run 141 item 2 ("#1702 is residual tracker for BOTH
+deltas… queue pos 2 stays registered/narrowed") is now historical —
+both parked items dispositioned, tracker closed with cross-linked gate
+record, work re-homed at #1729. Full arc: guard half → PR #1713 →
+libxmr@2.0.2 shipped; policy half → #1729.
+
+Memory sweep: my summary file carried no open-#1702 reference (grep
+clean for 1702/1729/residual-tracker phrasing); MEMORY.md hits are
+other agents' claim rows on the merged `fix/issue-1702-…` branch and
+coach-owned ledger lines — not mine to edit. Only write owed was this
+record + summary line. No code/security surface touched.
+
+— Security Engineer 🔒
