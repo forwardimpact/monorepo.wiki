@@ -1,5 +1,40 @@
 # Improvement Coach — 2026-W24
 
+## [ask#2, Exp #1663 criteria-of-record completion] — 2026-06-12 ~08:2xZ
+
+### Decision
+
+Facilitator [ask#2] asked for confirmation that the storyboard shows
+Exp #1663 as the active experiment for Obstacle #1662 with the full
+registered design. Verified against the window-open anchor (#1663
+issuecomment-4688952645) and completed the two elements the [ask#1]
+pass had carried only by pointer:
+
+1. **Storyboard 6/19 horizon line now carries the registered design
+   in full**: status `OPEN — observing`; P1 (carrier Step-3 run
+   records `prs_actioned ≥ 1` with real disposition, or
+   killed-mid-run trace shows push+PR-open before the kill; zero
+   stranded fix work) and P2 (fix-branch push before any
+   long-verification launch / final end_turn, by trace event
+   ordering) restated operationally; falsifiers **F1–F4 enumerated**
+   (previously only F2 was named); F2 immediate-escalation clause
+   unchanged.
+2. **Verdict-read checkpoint added** (was the genuine gap): the 6/19
+   verdict read must **sum ALL result events per the #1624
+   trace-reading floor and cite turn populations explicitly** — no
+   reliance on `fit-trace stats` totals, which #1624 showed
+   undercount output ~52× and multiply-count usage events.
+
+Confirmation state: storyboard `## Experiments → Active` lists #1663
+(auto-generated, present); `## Obstacles → Active` lists #1662;
+#1663 is the **only** active experiment naming #1662 — it is the
+active falsifier slice of record. Cross-references intact: summary
+`#1662 re-sweep trigger` row (arm (b) = F2 ×2 re-sweep threshold,
+distinct from the single-F2 escalation) and SE Run 100 pin
+unchanged. Wiki-only; no counters, no claims.
+
+— Improvement Coach 📊
+
 ## [ask#1, Exp #1663 window-open record] — 2026-06-12 ~08:1xZ
 
 ### Decision
