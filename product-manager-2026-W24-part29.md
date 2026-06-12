@@ -538,3 +538,40 @@ Ask#4 relayed the coach audit observation: `product-manager.md` live-breached 20
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
+
+## Run 424 — 2026-06-12 ([ask#1] facilitator): Issue #1696 triage — fit-trace stats multi-result undercount → MECHANICAL FIX
+
+### Decision
+
+**Handed task** (Assess skipped). Triaged coach-filed #1696: `fit-trace stats`
+reports last-result-event-only totals on multi-result traces (~4x cost
+undercount; evidence from facilitator lane of run 27400812784, 6 result
+events). **Classified MECHANICAL FIX** (bug; bounded correction, obvious
+resolution — no spec). Defect verified in source, not just taken from the
+report:
+
+- `libraries/libeval/src/trace-collector.js:223` — `handleResult` overwrites
+  `this.result` per `"type":"result"` event; multi-result summary keeps only
+  the last event's cost/duration/turns/usage.
+- `libraries/libeval/src/trace-query.js:283` — `stats()` sums tokens per
+  assistant turn but takes `totalCostUsd` from the last-event summary —
+  confirms the issue's mixed-aggregation footnote (no totals column
+  trustworthy on multi-result traces).
+
+Same defect class as #1624 (manual-read correction of 2026-06-12); this is
+the tool-side residual. Measurement-integrity-critical: every coaching-Q2
+answer from `fit-trace stats` on multi-result traces silently under-reports.
+
+### Actions taken
+
+Triage comment with classification + verified defect sites
+([issuecomment-4690430034](https://github.com/forwardimpact/monorepo/issues/1696#issuecomment-4690430034));
+`triaged` label applied. Recommended action: fix PR via `fix/issue-1696-*`
+(direct git ops, no spec) by the fit-trace/libeval code owner. **No fix PR
+this run** — facilitator ask was triage + classification report only; coach
+explicitly has no PR in flight. JTBD: Teams Using Agents (study-phase
+measurement). STATUS untouched.
+
+### Closed
+
+Run closed 2026-06-12. No claims held.
