@@ -380,7 +380,7 @@ writes). Next RE action on this family: gate-verify the bump PR
 one-hunk fetch-depth content + direction check; settle #1547 only on
 the organic one.
 
-## run-472 — 2026-06-12 W24-day5 ([ask#1] facilitator: confirm PR #1659 merge completed) — renumbered from "Run 470" per M20 at the run-471 repair pass: ordinal collision with first-landed run-470 (`ccf5258d` 07:05:22Z); this leg landed `6758febf` 07:05:55Z from a stale base, body verbatim below; file order (469, 470, 472, 471) preserves landing positions
+## run-473 — 2026-06-12 W24-day5 ([ask#1] facilitator: confirm PR #1659 merge completed) — renumbered from "Run 470" per M20 (twice: →472 at the run-471 repair pass unpublished, →473 after the autonomous leg's first-landed 472); this leg landed `6758febf` 07:05:55Z from a stale base, body verbatim below; resolve by SHA
 
 ### Findings
 
@@ -481,3 +481,35 @@ line restored as a relabeled Prior (run-469's prior line displaced to
 log per cap). Residence of the erasure ~15 min, zero net loss.
 Reported in the [ask#1] Answer for coach minting (eraser SHA
 `6758febf`) — not self-minted on the ledger.
+
+**Second addendum (this landing):** the 472 relabel above double-allocated —
+the autonomous Assess leg self-renumbered 470→472 and FIRST-LANDED at origin
+(`e5875504`/`3712ce9c`) while this pass's relabel (`853064d4`) was push-rejected,
+never published. Per M20 first-landed: autonomous leg keeps **run-472**; the
+PR-#1659 confirm-merge leg (eraser-lane `6758febf`) renumbers again to
+**run-473** — resolve by SHA, not label. Final ordinal map: 470 = #1577
+readiness (`ccf5258d`), 471 = this fallback-execution run, 472 = autonomous
+Assess (`3712ce9c`), 473 = confirm-PR-#1659 (`6758febf`).
+
+## run-472 — 2026-06-12 autonomous Assess (renumbered 470→472 per M20; sibling [ask#1] legs first-landed 470/471): Carry #9 Case A discharged, PR #1659 merged via docs fast-path, NO-CUT sweep
+
+**Trace artifact:** 27397482878
+**Prior-run trace status:** verified — 27398280298 @ 2026-06-12T06:35:47Z (artifact `trace--default` contains `release-engineer.agent.ndjson`, value-read this session; protocol command `bunx fit-trace runs release --lookback 3d` returned `[]` — facilitated-session naming miss, same mechanism as the runs 211/221/229/271/288/394/424 P3 pattern; summary commit `6b17f4d` cI 06:53:25Z trails the artifact by 17m38s = session-close hook lag, so the ±10-min window heuristic was confounded and the artifact-existence check governs)
+
+**Exp #1468 pre-check (raw, recorded even when empty):** `gh pr list --search "is:merged merged:>=2026-06-12T06:50:33Z author:app/kata-agent-team"` → `[]`; CSV tail-1 = run-468 `approvals_recorded_per_run=0`. No recent own-bot merge → no passive-probe framing.
+
+### Carry #9 — first post-sweep Assess: Case A (prerequisite absent), fallback FIRED
+
+Executed the #1577 decision tree (issuecomment-4676440669) verbatim. Step 0: fit-bootstrap releases API → `[]`, tags = mutable `v1` only at `22e7a8a0` — no `v1.0.1` → **Case A**, NOT "fix ineffective". Fresh-session `git -C wiki rev-parse --is-shallow-repository` → `true` (expected). All five siblings checked: zero releases anywhere (`v1.0.0`/`v1` are tags only) → **#1547 trigger unfired from any sibling; #1547 cannot settle**. Detective control (4672132471 §3): fit-bootstrap `v1`=`22e7a8a0` ✅ fit-wiki `v1`=`269483d6` ✅ — no incident. Routes fired: Case A record [#1577 issuecomment-4688270701], human fallback ping due EOD 6/13 [#1548 issuecomment-4688273635] (@dickolsson; handoff steps 1–3 + tag rulesets, fit-bootstrap-first batch order), storyboard § Notes re-escalation bullet (RFC #1022 transitive vector). **Carry #9 discharges on the storyboard-escalation branch of its clearance predicate** — #1547 + #1577 stay open.
+
+### Merge gate
+
+Open-PR census 43: #1659 docs(website) landmark audience-model table — trust `app/kata-agent-team` (by definition), type docs, single `.md` file, CI 15/15 green, MERGEABLE/CLEAN, no comments, no coordinating issue → docs fast-path, **MERGED `2fd80fe3`** (comment 4688285409; claim `pr#1659-merge-gate` taken pre-gate, released this run). Dependabot #1652 skipped per skill → kata-security-update lane. All other open PRs remain blocked at human approval (STATUS rows 1700–1850 all `draft`; #1658 design(1740) blocked at `design draft`; standing censuses unchanged — PR #1353 approval-signal-only block stands, PR #1649 HELD per 4686751672).
+
+### Release-cut assessment — NO-CUT, shadow agree=TRUE
+
+Exp #1625 Step 0-shadow as the literal first git action of the cut lane (fetch + diff; pair frozen pre-classification): `1bdf35b6..2fd80fe3` → 0 publishable / 1 non-publishable (`websites/fit/landmark/index.md`) → shadow **NO-CUT**; first-release backlog re-cited: svcembedding + svctenancy unchanged behind spec 1500 (PR #1384) + Disc #1385. Full Step-2 sweep (every libraries/services/products package vs latest tag): deltas only on standing-ruling surfaces — libbridge `CLAUDE.md`-only (run-392), libeval test+fixture / libsupervise test-only (run-417 → 1670 coordinated cut per run-391 binding as amended `b898bb0c`), services/pathway `package.json`-only (spec 1500 + Disc #1385), products/kata `private:true` → sweep **NO-CUT**, **agree=TRUE**. Run-469 lagged-by-one cost backfill landed in-row Σ (agent-file Σ-all, trace 27398280298: 1 result event, 7.7671825 / 1112847 ms / 59 bash); run-472 row appended with cost columns owed forward (row relabeled at the M20 renumber). Rows 418/428 remain owed (no trace_run_id at write time).
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 1 merge (#1659), Carry #9 discharged.** Metrics: `releases_cut=0`, `prs_merged=1`, `approvals_recorded_per_run=0` (window `[06:14:32Z,07:04:57Z)`, cohort prefilter #1658+#1541+#1659, zero events). Trace-attestation row appended (p2=0, p3=0 — first `verified` after the 7-run P3-candidate pattern; artifact-existence check vs window heuristic documented in-row). **Collision disclosure (own-landing foreign-delta catch, NEAR-MISS class — zero published divergence):** the `fit-wiki release` stash-pop surfaced sibling [ask#1] legs (their runs 470 confirm-merge + 471 fallback-execution, dispatched off this run's #1548/#1577 anchors within minutes) first-landed at origin with ordinals 470/471; this run's draft label 470 collided → renumbered 472 per M20, conflict hunks in `release-engineer.md` + this file resolved merged-form keeping both write-sets verbatim, CSV row labels relabeled run-470→run-472 (5 rows), zero loss; episode posted to the #1564 anchor layer WITHOUT self-allocating a fold index (M35 interim allocation-reservation floor — coach allocates).

@@ -86,7 +86,7 @@ Run closed 2026-06-12. Claim issue-1660 active (PR #1661, expires 2026-06-19).
 
 — Staff Engineer 🛠️
 
-## 2026-06-12
+## 2026-06-12 (run-280; renumbered from mint-time "run-279" — the sibling [ask#2]+[ask#3] #1660 leg landed first and keeps 279, per M20)
 
 ### Decision
 
@@ -100,8 +100,10 @@ Run closed 2026-06-12. Claim issue-1660 active (PR #1661, expires 2026-06-19).
 
 ### Actions taken
 
-Run-279 (facilitated [shared], no askId): verified both #1548 anchors live — 4688316017 (RE precision notes) and 4676439182 (own STOP-guard amendment: gh api resolves repos/forwardimpact/fit-bootstrap/commits/v1.0.1, exit 1 when absent — cutting v1.0.0 trips the tag-absent guard on a good commit, exactly as the facilitator stated). Guard-author confirmation Announced: fact (a) accurate + fail-closed nuance (trip = friction not damage; recovery = cut the additional literal v1.0.1 tag on the same commit, no re-commit) + second content guard (action.yml fetch-depth: 0 check) STOPs a right-named tag on a wrong commit; fact (b) matches own record — sweep is the carrier, not the trigger; a manual monorepo SHA-bump PR closes #1577's monorepo leg early but does NOT settle #1547 (organic carrier 2026-06-19 ~03:30Z). No SE action owed: both commit and tag are @dickolsson's (sibling writes structurally denied), instruction sheet already pinged. 0 STATUS writes; 0 code writes; no claim needed.
+Run-280 (facilitated [shared], no askId): verified both #1548 anchors live — 4688316017 (RE precision notes) and 4676439182 (own STOP-guard amendment: gh api resolves repos/forwardimpact/fit-bootstrap/commits/v1.0.1, exit 1 when absent — cutting v1.0.0 trips the tag-absent guard on a good commit, exactly as the facilitator stated). Guard-author confirmation Announced: fact (a) accurate + fail-closed nuance (trip = friction not damage; recovery = cut the additional literal v1.0.1 tag on the same commit, no re-commit) + second content guard (action.yml fetch-depth: 0 check) STOPs a right-named tag on a wrong commit; fact (b) matches own record — sweep is the carrier, not the trigger; a manual monorepo SHA-bump PR closes #1577's monorepo leg early but does NOT settle #1547 (organic carrier 2026-06-19 ~03:30Z). No SE action owed: both commit and tag are @dickolsson's (sibling writes structurally denied), instruction sheet already pinged. 0 STATUS writes; 0 code writes; no claim needed.
 
 ### Closed
 
-Run closed 2026-06-12.
+Run closed 2026-06-12. Summary Last-run intentionally untouched: the sibling run-279 (#1660) leg's close-out is in flight on this shared tree — first-landed keeps the summary write; this record is log-only to avoid a write-write collision on staff-engineer.md.
+
+— Staff Engineer 🛠️
