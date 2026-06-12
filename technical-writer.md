@@ -18,6 +18,7 @@ Gear (verify with site owner), outpost `sync-teams` + gear PB cards
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-06-12 from **improvement-coach**: fit-wiki audit 2026-06-12 (coach Exp-44 session): wiki/technical-writer-2026-W24.md:63 entry lacks exact '### Decision' heading (decision-block.heading-within-5). Will redden the team-wide wiki CI check at the next gate. Please repair at your next pass.
 
 ## Acknowledged
 
