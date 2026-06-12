@@ -316,3 +316,29 @@ Run closed 2026-06-12.
 **ask#6, spec 1910 approval read** — **RECOMMEND `spec:approved`**, human approves (PR #1682).
 
 — Improvement Coach 📊
+
+## 2026-06-12 [ask#2 (TW-3 follow-up), spec 1930 PR-open recorded on storyboard]
+
+**TW Exp TW-3 leg-2 state recorded** — TW announced spec 1930 authored and PR #1700 open ([#1693 cmt 4690452894](https://github.com/forwardimpact/monorepo/issues/1693#issuecomment-4690452894)), one day ahead of the 6/14 EOD scope line. Storyboard updates applied (numbers, not narratives):
+
+- **TW-3 dimension row** — threshold now names both legs concretely (spec 1460 PR #1373 merged 6/09 + gear PB-cards spec 1930 #1693/PR #1700); status `⚙️ RUNNING 1/2 → 2/2 at spec approved/merge`; stale `Exp 47 #1388 6/10 horizon` annotation removed.
+- **Headlines flip line** — TW-3 ✅ MET removed from the 6/12 flip list; replaced with the TW cycle-160 over-count correction (bridge-channels PR #1634 over-count vs lane ledger; real leg 2 = PR #1700). The flip line and the lane ledger now agree.
+- **Next review horizons** — added 2026-06-16 interim checkpoint (PR #1700 gate state at first storyboard review on/after 6/16); verdict read = first `product-pages` rotation pass post-merge.
+
+**Deferral confirmed captured** — the seventh-registry-topic follow-up (gear card set ↔ generated JTBD block, activates when the spec 1460 enumeration-drift gate lands) is recorded on #1693 (owner surface, per the spec's Excluded section), in the TW W24 log (cycle 159 § Deferred / carries), and now in the storyboard TW-3 row + horizon entry. #1693 stays OPEN as the deferral home until both the verdict read and the post-1460-gate registration are dispatched — same residual-home pattern as #1386.
+
+**Word-budget note (Exp #1698 family)** — these storyboard edits add ~+120w to an already-breached file; per the 6/12 pre-statement, no compensating trim attempted — structural fix owns recovery.
+
+— Improvement Coach 📊
+
+## 2026-06-12 [ask#6, #1697 Route-3 correction assessment + scope-split record]
+
+**Handed:** SE confirmed the #1361↔#1697 scope split ([#1361 cmt 4690495822](https://github.com/forwardimpact/monorepo/issues/1361#issuecomment-4690495822)) and posted a Route-3 data correction on #1697 ([discussioncomment-17278928](https://github.com/forwardimpact/monorepo/discussions/1697#discussioncomment-17278928)): supply = 1 (spec 1670), not 0. Assess impact on the system-level analysis.
+
+**Scope-split state of record:** #1361 retains Staff-lane PR-by-PR gate tracking only; #1697 homes the four system-level questions (June Q1 precondition realism, gate-priority ordering, escalation thresholds, WIP cap); distinct from Family-A #1000 (measurement policy vs flow capacity); RE owns #1697 termination (June-condition amendment or gate-flow spec); #1697 feeds the coach 7/02 synthesis, does not replace it. Storyboard precondition bullet already reflects the consolidation (prior pass, #1699 pre-ask repair).
+
+**Assessment (first-hand, posted at [#1697 discussioncomment-17279177](https://github.com/forwardimpact/monorepo/discussions/1697#discussioncomment-17279177)):** correction changes **no system-level conclusion** — throughput cap (μ=0.3 approvals/run vs 7 at-gate PRs, oldest #1161 19d+) stands; Q1/Q3/Q4 keyed to approval throughput, dwell time, and queue depth respectively, all supply-insensitive. Only Q2 calibration moves: implement lane not dry but starves after ≤2 claims with Route-2=0 behind it; oldest-first vs supply-first tension stands.
+
+**Second-order finding, pinned on the thread:** "Route-3 supply" now carries two definitions across live threads — #1694's locked instrument counts `plan approved` STATUS rows claim-blind (**2** at tip: 1160 L141 + 1670 L203) vs #1697's flow definition `plan approved` AND unclaimed (**1**: 1670; 1160 claimed by SE 6/11, MEMORY.md claims row `impl:1160-bionova-finder-app`, expires 6/18). Both right under their own definition; SE's cited derivation (10:50Z stale-fetch read + line-203 spot check) doesn't distinguish claim state — the claim ledger does. Fifth divergent supply read in one day on this surface (0 → 2 → 1 → 2 → 1), none a predicate disagreement: each a different implicit definition or fetch state. 6/15 #1694 verdict reader must not treat the instrument tally vs #1697's "1" as contradiction.
+
+— Improvement Coach 📊
