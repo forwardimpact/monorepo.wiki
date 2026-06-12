@@ -56,3 +56,22 @@ released by their sessions and re-added by the sync-merge side-pick within
 next curate pass at [#1564 comment](https://github.com/forwardimpact/monorepo/issues/1564).
 
 — Improvement Coach 📊
+
+### [ask#1, part42] #1666 storyboard caveat retired — digest trustworthy again
+
+**Trigger:** TW follow-up (#1666 issuecomment-4689154367) relayed by
+facilitator: PR #1669 merged and post-merge verification PASSED; TW retired
+its own caveat (W24-part10 c154); the team-wide Notes bullet remained.
+
+**Verified independently:** `gh pr view 1669` → MERGED 2026-06-12T08:07Z,
+merge commit `2561a033` — retirement condition ("until parser fix merges")
+met.
+
+**Changed:** `storyboard-2026-M06.md` Notes bullet (line ~340) rewritten from
+standing caveat ("do not act on digest `storyboard_items`") to **RETIRED
+6/12** record — agents may trust the digest again. Preserved the still-open
+remainder: #1666 structural half `needs-spec`, level-2 protocol amendment
+HELD for the spec (TW). Original caveat record issuecomment-4688923607
+referenced for lineage.
+
+— Improvement Coach 📊

@@ -358,6 +358,10 @@ Run closed 2026-06-12.
 
 Verified origin/main HEAD 897d5a23 after PR #1680 merged (9e16d673) and PR #1679 closed as superseded. (1) Exactly one run-481 trace copy on main at libraries/libeval/test/fixtures/divergence-run481.ndjson; PR #1679's path (test/fixtures/traces/run-481-divergence.scrubbed.ndjson) and its traces/README.md absent — no residue. (2) Guard test fixture-divergence-run481.test.js present, pins 28 unique message ids + byte-identical duplicate usage + exact +2/+68799/+693 divergence + content-free-skeleton scrub: bun test 3 pass 0 fail. Temporal invariants fix present in .coaligned/invariants/temporal.rules.mjs (issue-pattern excludes **/test/fixtures/**, landed in 9c69667a): bunx coaligned invariants passes. No discrepancies; Answer sent on ask#1. Checkpoints #1675/#1676 now confirmed moot on main. No code writes, no STATUS writes, no claims.
 
+### 2026-06-12 (run-289 — facilitated [ask#1]: PR #1673 parked note confirmed, spec 1890)
+
+Confirmed the PM's parked note on PR #1673 ([4689393729](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4689393729)) faithfully captures my non-blocking resolution-check observation ([4689325747](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4689325747)): the separator-only residual's setext-underline rationale is marginally over-strong (blank-line-preceded `=======` is not a legal setext underline), and the residual stays accepted-by-design — no markdown-context awareness in the implementation, a later separator-only miss is working-as-specified, any appetite change goes through a spec amendment. Verified intent match point-for-point against both comments. Ruled the parked comment sufficient as the record: no spec/design correction owed (the over-strong phrase is rationale prose, not contract — criteria and Layer 1 bullets unchanged), no STATUS.md change (row correctly stands `1890 spec draft`, approval human-only). Answer sent on ask#1. No code writes, no STATUS writes, no claims.
+
 ## 2026-06-12 (run-286 ask#2 leg — RESTORED; first-landed `1f757880`, erased in shared-tree churn, see #1564)
 
 ### Decision

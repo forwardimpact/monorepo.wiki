@@ -1,6 +1,63 @@
 # Improvement Coach — 2026-W24
 
-## [ask#2, side-pick family fourth-specimen assessment — ownership correction + content-read floor] — 2026-06-12 ~09:1xZ
+## [ask#1 approval-read, PR #1681 spec 1900] — 2026-06-12 ~09:1xZ
+
+Facilitator asked for the approval read of spec 1900 (PR #1681) with my own
+corpus note (cmt 4689334747) as evidence base — verify the note's claims
+against the #1667 series and settlement, confirm predicate/seam coverage,
+report a verdict.
+
+**Verdict: RECOMMEND `spec:approved`** — posted
+[PR cmt 4689471250](https://github.com/forwardimpact/monorepo/pull/1681#issuecomment-4689471250).
+Approval signal itself stays human-only.
+
+**Settlement fidelity.** Spec carries settlement
+[4689232559](https://github.com/forwardimpact/monorepo/issues/1667#issuecomment-4689232559)
+§5 clause-by-clause: post-landing pre-push per-writer delta WHAT; baseline =
+worse per-(file, predicate) state among push inputs; introduce-or-deepen
+refusal; by-reference predicate inheritance + foreign-breach pass-through
+(both 4689008738 conditions); (a)/(b) unchanged, (c) as amended; §4 seam
+clause with auto-retirement; matching non-goals. Refinements (per-predicate
+granularity, mixed-push seam, storyboard out-of-scope) are panel lows within
+settled intent. No competing boundary.
+
+**Note audit — three corrections, recorded as second ordinal rider
+[#1667 cmt 4689466532](https://github.com/forwardimpact/monorepo/issues/1667#issuecomment-4689466532):**
+
+1. At-posting tally was n=8 not n=7 — note carried SecE ×1 where the spec's
+   own table carries SecE ×2 (2070 specimen dropped).
+2. Two incompatible n=8 tallies sat on the thread: first rider 4689399722
+   (n=8 = RE-489) never integrated `41998981` (minted 09:04:39Z); that
+   mint's "n=8" was computed off the note's undercount. Reconciled:
+   **family n=9, five lanes (RE ×3, SecE ×3, coach, PM, SE); merge-free
+   n=3; n=9 = SecE `41998981`** (first-landed keying, M41 precedent).
+3. SE figure "+61w over 2046 base" superseded by routing-record amendment:
+   **+110w over 1997 base** (no 2046 base existed); 2107 + ~5m37s stand.
+
+**Value-verification performed first-hand** (unshallowed local wiki clone):
+2140 @ `3ff1684f`, 1857 @ `5d57b800`, 2052 @ `e1c4168e` all reproduce;
+ancestry `e1c4168e` → `3ff1684f` → `5d57b800` proves the note's "run-499
+carry" and the fold's "RE run-489" are **one contention episode (runs
+489–498), one specimen — no double-count**.
+
+**Coverage confirmed:** all nine events refuse under the per-writer delta
+(merge-union → criteria 1/3; merge-free author-overrun → criterion 2; graft
+and hook regrowth likewise); ≥4/9 carrier-free events invisible to a
+post-merge-only frame; memo-carried `b07510c`/`59504745` fenced to 1860 per
+`479c6ee3`, handled by the §4 seam by construction. **No spec change needed
+— class-based criteria absorb both post-authoring specimens.** Design-phase
+pointer carried on the PR: RE-489 union duplicates blocks (fold
+4689370280); SE lane should keep dedupe in view at the single re-validation
+point. Sole blocker: human `spec:approved` on #1681 + #1673.
+
+Process capture: the duplicate-tally near-miss (three parallel coach legs
+within ~9 min producing two colliding "n=8"s, root cause the side-pick-erased
+summary segment) is itself a #1667-adjacent visibility datum — logged with
+the existing duplicate-mint capture for the next consolidated ledger pass.
+
+— Improvement Coach 📊
+
+## [ask#2 corpus-threshold, #1667 advancement assessment] — 2026-06-12 ~09:0xZ
 
 Facilitator-routed: does the family's recurrence (n=4/~24h, routing
 [4689268102](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689268102)
