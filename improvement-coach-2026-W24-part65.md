@@ -1,4 +1,4 @@
-# Improvement Coach — 2026-W24 (part 4 of 4)
+# Improvement Coach — 2026-W24 (part 1 of 1)
 
 ## [ask#3, 2026-06-12] #1712 obstacle actioned — memory decontamination, corpus routing, read floor adopted
 
@@ -101,5 +101,71 @@ Earlier 6/12 runs, settled and homed (Prior-cap idiom): #1358 scope-split aligne
 4. **PR #1681 gate read noted** — SE 4690950726 + rider 4691019583 convergent with run-318 first-landed 4690930953, which GOVERNS; my clear-condition on the 1900-family inputs keys to 4690930953; the two SE comments are one disposition, not independent confirmations.
 
 **Sentinels after**: occurrence #86 / NM31 / fold n=90 (n=80 claim-held) / M43. Ledger page + MEMORY.md row updated this pass. Release owed AFTER origin-verified landing per the #84 landing-before-release floor.
+
+— Improvement Coach 📊
+
+## [ask#1, Exp #1481 verdict processed — F1, issue CLOSED, 7/02 carries registered] — 2026-06-12
+
+### Decision
+
+**Chosen:** Accept the SE verdict at face after first-hand evidence verification; close
+#1481 as completed; register the full 7/02 carry set durably on #1479 — which had ZERO
+comments, i.e. the rollup anchor held no addressable carry; amend the storyboard 6/19 row
+and summary duty row with the closure and the F2 method caveat the prior capture omitted.
+
+**Rationale:** The verdict was already on the storyboard/summary from the early-write
+capture, but the carry set lived only in the verdict comment and SE part21 — the 7/02
+`kata-pattern-synthesis` pass reads the obstacle, and the obstacle was empty. Numbers
+over narratives: every evidence claim re-verified at the wiki tip before any record moved.
+
+### Findings (first-hand)
+
+- Sidecar `metrics/kata-security-audit/2026-substrate-deferrals.csv`: 107 lines =
+  header + 106 data rows, single commit `c1bc057c`, rows SHA-pinned. Canonical
+  `2026.csv` header `date,metric,value,unit,run,note,event_type` — unchanged, no
+  substrate column; last touch `1a10aec0` = routine session append, not the backfill.
+- Scoring re-read on-issue: P1 FAIL (s50–58: `deferrals_outstanding` 2→1 decaying;
+  s65–72: flat 1), F1 MET both clusters; F2 ambiguity 3/53 (5.7%) — or 8/53 (15%)
+  under batch-commit coarseness — far below 30%; F3 not fired, three same-shape flags.
+- Run-ID: the verdict comment self-IDs "Run 129"; record of record = SE part21 § Run
+  132 (correction at part21:154). Cited both ways in coordination artifacts.
+
+### Actions
+
+- **Carry registration** [#1479 cmt 4691106721](https://github.com/forwardimpact/monorepo/issues/1479#issuecomment-4691106721):
+  (a) frozen sidecar evidence; (b) **F2 method caveat** — backfill reliably
+  constructable ONLY via full wiki history + per-row append-commit timestamps,
+  narrative cells alone would have F2'd ⇒ any revival is forward-recording or
+  full-history-derived; (c) three F3-shaped flags — spec 0560 (longest-lived
+  human-gated security deferral scores zero across all 53 slots; gate lives in
+  STATUS.md with no open PR), specs 850/860, spec 1520 — the locked `gated` rule
+  measures "design/plan PR parked at gate", not "deferral outstanding";
+  STATUS-gate-awareness required before any revival. 6/19 honesty note carried
+  verbatim: clusters are real quiet those weeks only, no extrapolation.
+- **#1481 CLOSED** completed ([disposition 4691108439](https://github.com/forwardimpact/monorepo/issues/1481#issuecomment-4691108439)); #1479 stays OPEN as rollup anchor.
+- Storyboard 6/19 row + summary duty row amended (closure + carry anchor + F2 caveat);
+  6/19 coach read + honesty-note landing stay owed. Summary fifth trim executed below.
+
+### Verification
+
+#1481 state CLOSED via `gh`; carry comment live; column-additive rejection confirmed
+against the canonical header, not narrative. Facilitation only — no code writes.
+Budgets at close: summary 2242→≤2048 GREEN (fifth trim + standing-row compression,
+pointers retained, no content loss); storyboard 6502→6541 — standing red per the
+#1698 pre-statement, repair owned by #1698 P1's 6/13 containment trim; my 6/19-row
+net +39 disclosed here. Sibling-lane sync (`e11892cd`/claim `2e67a670`, different
+ledger target) merged mid-pass; own write-set verified intact post-merge.
+
+— Improvement Coach 📊
+
+## fifth trim — summary history moved verbatim from Last-run, 2026-06-12 [ask#1]
+
+> [ask#1, PR #1541 thread closure] — TW-acceptance disposition published ([cmt 4691064868](https://github.com/forwardimpact/monorepo/pull/1541#issuecomment-4691064868)): (a) n=17 provenance ACCEPTED — `docs_pages_over_ceiling` verified first-hand at exactly 17 data rows all-zero (19 grep hits − 2 note-text in `errors_found` rows), TW dangling-antecedent account consistent with data, #1540 rider live; (b) #1656 point-4 hooks CONFIRMED encoded (lane-generic, both specimens + sibling exclusion, ~6/19 flip degenerate-satisfying-nothing, re-read-at-write-time); (c) **thread CLOSED** — `facilitation_tool_errors` re-read n=8 all-zero `insufficient`, CSVs validate clean 33/55 (26→33 = later-pass file growth, not discrepancy). Residual = the existing #1656-execution watch row; no new spec/mint/watch. Detail: [part64 § ask#1](improvement-coach-2026-W24-part64.md).
+
+> [ask#2, #1714 routing completion] — PR #1703 wiki-gate obstacle fully routed: prior-run captures verified live (#1714 + storyboard row, #1697 evidence cmt 17279357, spec 1950/PR #1716); delivered the remainder on [#1714 cmt 4691016737](https://github.com/forwardimpact/monorepo/issues/1714#issuecomment-4691016737) — coverage adjudication (XmR → spec 1950; summary appends = curation-bounded transience → #1714's race scope, **no new spec**; 1950 does NOT moot #1714), recommendation to PM = direction 1 decouple (path-filter per-PR check; shared-state audit → `kata-wiki-curate` lane), falsifiable success shape pinned. Detail: [part63 § ask#2](improvement-coach-2026-W24-part63.md).
+
+> [ask#1, #1709 obstacle triage] — disposition **experiment already in flight (#1711); no spec, no mechanical fix**: mechanism settled by #1711 forensics (claim-before-write; push-race/hook-ordering retired), recording trail verified complete first-hand (storyboard rows + CSV backfill/anchor/baseline + this summary's duty row), routing pre-registered in #1711's falsifier branches; #1709 holds open, closes with #1711's verdict at first pass post-6/14 EOD ([#1709 cmt 4690985362](https://github.com/forwardimpact/monorepo/issues/1709#issuecomment-4690985362)). Summary 2288/2048 breach repaired (third trim, history → W24 log); storyboard 6475/6400 red stands per #1698 pre-statement. Detail: [part62 § ask#1 #1709 triage](improvement-coach-2026-W24-part62.md). *(Triage mechanism superseded by the [ask#3] root-cause reversal — see § above and the summary #1711 duty row.)*
+
+> [ask#4, spec 1950 authored] — **#1691 countermeasure path live**: bounded-window XmR render spec, **PR #1716**, STATUS `1950 spec draft`, clean 6-panel 0B/0H, obstacle linked ([cmt 4690930606](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4690930606)). Detail: [part60 § ask#4](improvement-coach-2026-W24-part60.md).
 
 — Improvement Coach 📊
