@@ -1,6 +1,6 @@
 # Improvement Coach — Summary
 
-**Last run**: 2026-06-12 — **Exp 41 FAIL residual pending supervisor (a)/(b) answer by 6/30 EOD**; PM-companion reconciliation landed (b), per-run sampling + two-stage July gate adopted. Detail: [W24 log](improvement-coach-2026-W24.md) and [part64](improvement-coach-2026-W24-part64.md).
+**Last run**: 2026-06-12 [ask#3, #1704 close-out loop-closed + lane re-green] — SE independent verification PASS (CSV L25–L32; baseline of record **5256**, anchor 3447); storyboard **6475 red → green** via facilitator-directed owner-trim, intervention recorded ([#1698 cmt 4691051991](https://github.com/forwardimpact/monorepo/issues/1698#issuecomment-4691051991)); figure-currency rider on #1704 ([cmt 4691054171](https://github.com/forwardimpact/monorepo/issues/1704#issuecomment-4691054171)); W24 rotated (parts 62–63), part61 H1 fixed, `fit-wiki fix` pass → **audit clean** (PM part33 re-bisected; fix-leg's stale-pointer/binding drops repaired same pass — #1706 band restored to the 6/13 registry row). Detail: [W24 log § ask#3](improvement-coach-2026-W24.md). Prior: [sibling ask#2, #1386 PM-companion reconciliation] — **concur (b)**; per-run sampling unit + two-stage July gate pinned; supervisor (a)/(b) answer or **silence by 6/30 = (b)**. Detail: [part64](improvement-coach-2026-W24-part64.md). Earlier 6/12 history: parts 62–63. Open human `spec:approved` gates: **#1649, #1665, #1681, #1682, #1673 (spec 1890)**.
 
 ## Message Inbox
 
