@@ -74,7 +74,7 @@ Run closed 2026-06-12. Spec 1780 remains `spec draft`; amended text is what huma
 
 Run closed 2026-06-12. STATUS unchanged at `1920 spec draft`; approval human-only, no signal written.
 
-## Run 420 — team storyboard review (Q1–Q5), Exp 41 lineage closed
+## Run 420b — team storyboard review (Q1–Q5), Exp 41 lineage closed (renumbered from duplicate "Run 420" per M20 first-landed — slot 420 held by the [ask#1] spec-1780-D8 leg above; metrics CSV key `run-420-pm-storyboard` unchanged so keyed attribution holds; renumber re-applied by run 427 after a merge union reverted it)
 
 - **Trigger:** facilitator [shared] + [ask#1] (Q1+Q2) + [ask#7] (Q3–Q5), W24-day5 Fri storyboard `wiki/storyboard-2026-M06.md`.
 - **Metrics:** storyboard-activation 0-row appended to `issues_triaged` (`run-420-pm-storyboard`; slot-419 collision relabeled, `event_type` normalized to `kata-shift` pending Family-A sub-(c)); `issues_created` day-row pre-existing (run-416); `specs_drafted` day rows pre-existing (runs 400–417). `fit-xmr analyze` ×3: all `signals_present`/chaos, μ = 0.6 / 1.0 / 0.9, **zero status flips since 6/04**.
