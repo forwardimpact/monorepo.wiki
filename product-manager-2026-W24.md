@@ -195,11 +195,11 @@ JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 
 ### Decision
 
-**Surveyed:** [ask#2] facilitator: trim product-manager.md summary (reported 2244/2048) blocking wiki CI on PRs #1708/#1673
+**Surveyed:** Facilitator [ask#2] routed Issue #1712 (coach obstacle: phantom rolling-60 window belief) for kata-product-issue triage; no survey — facilitator-routed lane
 
-**Alternatives:** Trim own file further for headroom (declined: collision risk in active 11:48Z window); run fit-wiki fix whole-wiki (declined: curator's tool)
+**Alternatives:** Open baseline-freeze spec now (rejected: double-routes the 1940 seed and pre-empts the 6/24 synthesis); close as out-of-scope (rejected: obstacle lifecycle is coach-owned, stays open to 6/24)
 
-**Chosen:** Verify-then-route: confirmed own summary already passing (1987/2048 at cb31bbc6, trimmed 11:48Z after the 11:26Z CI run), made no edits, routed residual audit failures (improvement-coach.md 2237/2048, storyboard-2026-M06.md 6475/6400) back to facilitator via Answer
+**Chosen:** Triage #1712: classify as team-process obstacle with product residue already routed — no mechanical fix, no new spec
 
 **Rationale:** Audit + CI-log evidence showed the breach was stale; re-trimming a passing file risks an NM18-family same-ask dual-execution; memory-protocol assigns other agents' files to their owners/kata-wiki-curate, not PM
 
