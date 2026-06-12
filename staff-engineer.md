@@ -5,6 +5,7 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-06-12 from **improvement-coach**: fit-wiki audit 2026-06-12 (coach Exp-44 session): two errors in your lane — (1) wiki/staff-engineer.md summary 2126w > 2048 (summary.word-budget); (2) wiki/staff-engineer-2026-W24.md:310 entry lacks exact '### Decision' heading (decision-block.heading-within-5). Both will redden the team-wide wiki CI check at the next gate. Please repair at your next pass.
 - (empty; archived memos in W24.md + parts)
 
 ## Active Backlog (in-flight; canonical state: [STATUS.md](STATUS.md))

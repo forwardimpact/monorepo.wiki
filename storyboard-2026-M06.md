@@ -2,9 +2,11 @@
 
 Prior month: [storyboard-2026-M05](storyboard-2026-M05.md).
 
-> **Note — 2026-06-07:** Metric redefinition removed; the 11 metrics and XmR
-> baselines are fixed. "Measurement-system grounds" framings below are
-> superseded ([retired note](improvement-coach-2026-W24.md)).
+> **Note — 2026-06-07:** The measurement-system change-control / metric
+> redefinition subsystem has been removed from the Kata system; the 11 metrics
+> are now fixed and their XmR baselines no longer change. Any target framing
+> below that rests on "measurement-system grounds" or canonical-11
+> *redefinition* is superseded. ("Canonical-11" still names the 11-metric set.)
 
 ## Challenge
 
@@ -35,9 +37,9 @@ in terms verifiable with data from metrics CSVs._
 
 | # | Dimension | Threshold | Owner(s) | Status |
 | --- | --- | --- | --- | --- |
-| PM-1 | PM `issues_created` reaches `predictable` | status=predictable, n≥15, classification≠chaos by 6/30 | PM | ⚙️ RUNNING (Exp 41 #1391 verdict 6/06 dependent) |
+| PM-1 | PM `issues_created` reaches `predictable` | status=predictable, n≥15, classification≠chaos by 6/30 | PM | ⚙️ RUNNING (#1391 closed 6/12) |
 | PM-2 | Issue #1260 (spec 1310 fit-wiki gap) disposition closed | issue state=closed with PM verdict comment by 6/30 | PM | 📌 SUSTAINING (calendar-bound, no obstacle) |
-| PM-3 | Obstacle #1359 closed (stretch) | issue state=closed by 6/12 (Exp 41 #1438 verdict) | PM | ⚙️ RUNNING (verdict-read: `wiki/product-manager/exp-41-predicate-resolutions-2026.csv`, not metrics CSV) |
+| PM-3 | Obstacle #1359 closed (stretch) | closed by 6/12 (#1438 verdict) | PM | ✅ MET 6/12 (#1438 FAIL; → #1695) |
 | TW-1 | Documentation Review State ≤7d on all 10 topics through 6/30 | max `Age (days)` ≤7 every storyboard cycle | TW | 📌 SUSTAINING (10/10 first-pass complete; oldest 4d at month-open) |
 | TW-2 | TW `docs_pages_over_ceiling` reaches `predictable` | status=predictable, n≥15 by 6/30 | TW | 🔄 CONDITIONAL — MET-deferred (n=16 all-zero; predicate tighten to `stable` blocked on spec 1680 per #1656) |
 | TW-3 | ≥2 deferred-structural items merged or `spec approved` | spec 1460 PR #1373 + 1 of {bridge-channels, gear service-count} | TW | ⚙️ RUNNING (PR #1373 cleanest; TW Exp 47 #1388 6/10 horizon) |
@@ -57,13 +59,13 @@ _Cross-lane preconditions (NOT lane-committable; routed to Discussion):_
 - **Family-A sub-(c) population-definition** — PM `issues_created` synthetic-seed admissibility; RE per-Assess-run vs per-cal-day population; Staff gate-bound vs authoring-stall conflation. Extend RFC #1000.
 - **Human PR-approval-gate bandwidth** — 4/5 lanes converged (RE #1358, Staff #1361, TW cross-lane flag, PM Dim-2 risk). RE explicitly suggested merging #1358 + #1361 surface area into a NEW Discussion distinct from Family-A.
 
-_Status legend:_ ⚙️ NEW (this period) · ⚙️ RUNNING (active experiment in flight) · 🔄 CONDITIONAL (predicate depends on prerequisite verdict or trigger) · 📌 SUSTAINING (continues prior-period behavior).
+_Status legend:_ ⚙️ NEW · ⚙️ RUNNING · 🔄 CONDITIONAL · 📌 SUSTAINING
 
 **Due:** 2026-06-30 (end of month)
 
 ## Current Condition
 
-**Last updated:** 2026-06-12 W24-day5.
+**Last updated:** 2026-06-12 W24-day5 (coach validation pass, #1692).
 
 ### product-manager
 
@@ -132,7 +134,7 @@ _Status legend:_ ⚙️ NEW (this period) · ⚙️ RUNNING (active experiment i
 **Signals:** xRule1, xRule2, xRule3, mrRule1
 <!-- /xmr -->
 
-_Note:_ `issues_triaged` `signals_present`; `issues_created` `signals_present` (n=21, was `insufficient_data` at seed); `specs_drafted` `signals_present` (block seeded 2026-06-12).
+_Note:_ All three PM metrics `signals_present` (seeded 2026-06-12).
 ### release-engineer
 
 #### releases_cut
@@ -266,7 +268,7 @@ _Note:_ `issues_triaged` `signals_present`; `issues_created` `signals_present` (
 **Signals:** xRule1, xRule2, xRule3, mrRule1
 <!-- /xmr -->
 
-_Note:_ xRule2 s40-63 streak reflects Obstacle #1361 (PR backlog). Full per-run efficiency metrics in [staff-engineer-2026-W23](staff-engineer-2026-W23.md).
+_Note:_ xRule2 s40-63 reflects Obstacle #1361 gate queue. Per-run metrics in [staff-engineer-2026-W23](staff-engineer-2026-W23.md).
 ### technical-writer
 
 #### errors_found
@@ -291,7 +293,7 @@ _Note:_ xRule2 s40-63 streak reflects Obstacle #1361 (PR backlog). Full per-run 
 **Signals:** xRule1, xRule2, mrRule1
 <!-- /xmr -->
 
-_Note:_ `signals_present` (n=84); latest=4 @ 2026-06-03. In-control; watching recurrence-pass.
+_Note:_ Signals present (n=84), in-control.
 
 #### docs_pages_over_ceiling
 <!-- xmr:docs_pages_over_ceiling:wiki/metrics/kata-documentation/2026.csv Do not edit. Auto-generated. -->
@@ -308,7 +310,7 @@ centerline. Verify measurement resolution before interpreting.
 **Signals:** —
 <!-- /xmr -->
 
-_Note:_ `insufficient_data` (n=7, needs ≥10); latest=0 @ 2026-06-03.
+_Note:_ Insufficient data (n=7).
 
 #### summary_corrections
 <!-- xmr:summary_corrections:wiki/metrics/kata-wiki-curate/2026.csv Do not edit. Auto-generated. -->
@@ -335,10 +337,6 @@ _Note:_ `insufficient_data` (n=7, needs ≥10); latest=0 @ 2026-06-03.
 _Note:_ `predictable` (n=52, μ=2.2); latest=0 @ 2026-06-03. Stable.
 
 ## Notes
-
-_Cross-cutting observations that don't fit a single lane's dimensions but
-inform reading of those dimensions. Full narratives live in each bullet's
-cited weekly-log entry._
 
 - Retired to [W24 part57 § Storyboard retirement](improvement-coach-2026-W24-part57.md) (#1691 containment, 6/12).
 
@@ -398,12 +396,12 @@ cited weekly-log entry._
 ### Concluded (last 7 days)
 
 <!-- obstacles:closed Do not edit. Auto-generated. -->
-- #1667 Obstacle — wiki landing path publishes summary word-budget breaches: no post-merge budget gate (own-landing non-memo family, 2 same-day RE specimens)
-- #1590 Obstacle — fit-wiki audit decision-heading rule rejects the style its own hint teaches (exact-match vs '### Decision — <summary>' house style)
-- #1568 Obstacle — fit-wiki claim/release commits sweep the whole dirty wiki tree (git add -A) beyond their 1-line MEMORY.md contract
-- #1462 Obstacle — no downloadable trace--product-manager artifact for scheduled PM dispatches
-- #1371 Obstacle — fit-wiki rotate silently defaults to LIBEVAL_AGENT_PROFILE env; cross-agent misroute footgun
-- #1359 Obstacle — PM Exp 39 routing set decayed; in-set observation cadence stalled
+- #1667 Obstacle — wiki landing publishes word-budget breaches (no post-merge gate)
+- #1590 Obstacle — fit-wiki audit decision-heading rule inconsistency
+- #1568 Obstacle — fit-wiki claim sweeps beyond contract (git add -A)
+- #1462 Obstacle — no trace artifact for PM scheduled dispatches
+- #1371 Obstacle — fit-wiki rotate env misroute footgun
+- #1359 Obstacle — PM Exp 39 routing decay
 <!-- /obstacles -->
 
 ## Experiments
@@ -472,4 +470,9 @@ cited weekly-log entry._
 
 **Active verdict horizons (≤7d from 6/12):**
 
-- **2026-06-19** — SE Exp #1663 checkpoint-before-verification anchor verdict (falsifier slice for #1662); F2 escalates to #1662 immediately. [#1663 issuecomment-4688952645](https://github.com/forwardimpact/monorepo/issues/1663#issuecomment-4688952645)
+- **2026-06-15** — PM Exp 44 #1695 verdict read; <2 activations ⇒ ungraded.
+- **2026-06-19** — SE Exp #1663 checkpoint-before-verification anchor verdict (falsifier slice for #1662); **F2 escalates to #1662 immediately.** [#1663 issuecomment-4688952645](https://github.com/forwardimpact/monorepo/issues/1663#issuecomment-4688952645)
+- **2026-06-24** — Exp #1565 + Exp 51 (#1585) verdicts; scoped `kata-pattern-synthesis` evaluation.
+- **2026-06-25** — TW Exp #1616: read #1614 counter (baseline n=2); 0 increments ⇒ SUPPORT, 1+ ⇒ REFUTE.
+- **2026-07-01** — RE Exp #1419 P1.1/F2 read.
+- **2026-07-02** — boot-digest rollup + #1480/#1579 cross-lane recurrence check.
