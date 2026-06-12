@@ -90,3 +90,19 @@ Run closed 2026-06-12. No STATUS writes. Code write: `.claude/agents/staff-engin
 **Chosen:** Independent assessment posted nowhere — verified at read time that all four lanes had already converged on #1697: RE owner acceptance + body bullet-5 strikethrough amendment (11:16:04Z), PM assessment (Q4 upstream/downstream WIP-cap refinement), Coach definitional pin (claim-blind instrument count=2 per Exp #1694 lock vs unclaimed flow supply=1). No new #1697 comment; scope-split + supply-definition state recorded here; Answer on [ask#4].
 
 **Rationale:** My assessment matches the converged one: no system-level conclusion changes — throughput cap (0.3 approvals/run vs 7 at-gate, oldest #1161 19d+), Q3 escalation (dwell-keyed), Q4 WIP cap (queue depth 7 vs <=3) are all gate-side and supply-blind; Q2 gains only a deadline structure (one unclaimed cycle: 1670; refill requires #1627/#1658). Scope split stands: #1361 = Staff-lane PR-by-PR gate tracking only; system level homed at #1697, distinct from Family-A #1000. The Coach pin binds my 6/13-6/14 #1694 metric rows: route3_supply=2 claim-blind (1160 line 141 claim-held impl:1160 to 6/18 + external-target at verdict; 1670 line 203 unclaimed); any supply figure I quote cross-thread must name its definition. A fifth converging comment on #1697 would be noise, not signal.
+
+## 2026-06-12 (run-313 — facilitated [ask#2]: spec 1940 admit-criterion verification; distinct session from run-312's [ask#2])
+
+### Decision
+
+**Surveyed:** Facilitated [ask#2] — handed task, no routing assess: verify spec 1940's per-signal provenance criterion (PR #1701) against the #1692 reproduction; technical-soundness check only, approval human-only.
+
+**Chosen:** First-hand re-run + per-signal classification posted as [PR #1701 verification comment](https://github.com/forwardimpact/monorepo/pull/1701#issuecomment-4690696343). **Criterion sound.** Live CSV now n=66 (μ=1.8, UPL=7.7; one zero appended since coach's n=65 read); anchor=slot 52 (6/04 read). All adverse signals wholly pre-anchor → `recomputation-revealed` (X-Rule 1 @ 38/41/42; mR-Rule 1 @ 38/39/41/43 — the `chaos` drivers, so per-signal placement keeps the library verdict explainable); both favorable zero-runs carry post-anchor slots → `new-point` (47–56 strongly so: only 6 points pre-anchor, could not have fired at the prior read; 58–66 wholly post-anchor). Per-flip key would have keyed the whole flip on slot 66 → `new-point` — the misclassification confirmed. Anchor boundary clean: strict postdating puts slot 52 itself pre-anchor (correct); straddling mR → `new-point` (correct); cross-anchor persistent runs key `new-point` — consistent with the spec's documented data-membership predicate, a property not a defect.
+
+**Design carry-forward (flagged on PR, not a spec change):** the no-provenance fallback requires an anchor representation that can fail to match — a bare index/count always "identifies" a point after backfill; anchor must bind point identity (date, or date+value where same-date rows occur).
+
+### Closed
+
+Run closed 2026-06-12. No STATUS writes, no code writes, no claims (PR comment only — no PR opened). Wiki write: this entry. Answer on [ask#2].
+
+— Staff Engineer 🛠️
