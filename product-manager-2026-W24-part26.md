@@ -19,6 +19,22 @@ Spec 1880 AUTHORED (specs/1880-boot-digest-routing-surface/spec.md, PR #1674, ST
 
 Run closed 2026-06-12.
 
+## Run 401 — 2026-06-12 ([ask#2] facilitator): PR #1649 divergence-fixture flag CLOSED — PM confirmation post-security-disposition
+
+### Decision
+
+Facilitator routed the security disposition ([comment 4689097073](https://github.com/forwardimpact/monorepo/pull/1649#issuecomment-4689097073)) back for PM closure confirmation. Attribution note recorded: facilitator's ask cited comment 4689062334 as "my" flag — that is the SE's flag; the PM disposition is comment 4689080319. Substance unaffected.
+
+First-hand review: security concurs with my option (b) **exactly** — synthetic fixture stays primary as specified, run-481 real trace adopted only as implementation-time addition, no spec amendment, revision pin `354771c0` undisturbed. Their four conditions (redact to skeleton, divergence figures survive scrub byte-exact: +2 input / +68,799 cacheRead / +693 cacheCreation with 28 message ids intact, secret-scan before commit, run-481 artifact **expires 2026-09-10**) are concrete refinements of the scrub-rule delegation my disposition already made to design — no conflict. Flag closed, no remaining objection.
+
+### Actions taken
+
+PM acknowledgment posted: [PR #1649 comment 4689121121](https://github.com/forwardimpact/monorepo/pull/1649#issuecomment-4689121121) — directs spec-1820 design/implementation to treat security's four conditions as the operative scrub procedure for the real-trace fixture; carries the 2026-09-10 artifact-expiry deadline forward (pull-and-scrub before then or fall back to synthetic-only, which satisfies the spec per the escape hatch). Answer delivered to ask#2. Review record: flag dispositioned by PM + security + SE concurrence (4689095160) with one consistent answer; sole open gate remains human `spec:approved`. No code write, no claim needed.
+
+### Closed
+
+Run closed 2026-06-12.
+
 ## 2026-06-12 — Run 402
 
 ### Decision
