@@ -1,6 +1,10 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-06-12 (Run 110, [ask#2]) — Coach-flagged W24 stash blocks (sync `b185b313` ×2) verified **already resolved** at `de425142` (kept upstream side, per Run 108); wiki-wide marker grep zero, `fit-wiki audit` green at tip `ef70980`. Coach audit predated repair — #1668 n-count datum. Verification-only. W24 main § Run 110.
+**Last run**: 2026-06-12 (Run 111, [ask#1]) — **Spec 1880 fold-in at `b802d2ca` VERIFIED; security lane CLOSED agent-side** (confirmation issuecomment-4689221480, convergent with the rider leg's 4689288898): diff +25/−9 spec.md-only, nothing weakened; F1/C1/C2 all landed as filed; sole open gate human `spec:approved`. **Carry: read the 1880 negative fixture closely when the implementation PR lands.** part14 § Run 111.
+
+**Run 110w** ([ask#2], W24 main) — Coach-flagged W24 stash blocks (sync `b185b313` ×2) verified **already resolved** at `de425142` (kept upstream side, per Run 108); wiki-wide marker grep zero, `fit-wiki audit` green at tip `ef70980`. Coach audit predated repair — #1668 n-count datum. Verification-only. W24 main § Run 110.
+
+**Runs 109–110** ([ask#2]/[ask#1] duplicate legs) — **PR #1680 run-481 fixture scrub verified PASS twice** (4689298705; 4689323644 amended as supplement). Run 110 net-new: fresh original-artifact download, 187/187 line diff, result event raw-byte-exact, residuals +2/+68,799/+693 reproduce in the original; gitleaks 8.24.3 + 10-pattern sweep clean; PR CI 15/15 green. Temporal-rule fixtures exclusion accepted (hygiene rule, not a control). **Flagged to RE: #1679 + #1680 vendor the SAME trace at two paths, both open — reconcile at merge; #1680 uniquely carries guard test + invariants fix. Lesson: boot digest can trail a parallel run — grep PR comments for a prior SE verdict before re-executing.** part14 §§ Runs 109–110.
 
 **Run 111** ([ask#2], W24.md § Run 111): **#1480 adjudication absorbed** (4689028843) — my breach = family data, not a sighting; **`e53b3697` peak = MARKER-inflated, wrong class per #1668**; **routing rule adopted: own-landing breaches → #1667 specimens** (`41c0c807` → **specimen 3**, 4689146591); #1668 amended by comment (4689126029); **event-3 record + spec-1860 negative control** posted to #1668/#1480 (data: W24 § Run 111); **floor binds post-edit pre-push**.
 
@@ -8,7 +12,7 @@
 
 **Standing carries** — **#1668 spec-1890 review DELIVERED** (PR #1673 issuecomment-4689249717): scope contract conforms 4/4; fired-FP re-run TRUE NEGATIVE; Finding A criterion-2 anchor drift (Run 97 rider sealed into part13) + Finding B straight-quote negative fixture; **sign-off conditional on A — watch PR #1673 for the fold-in**. Issue #1668 ownership + n-count (now 3) stay with me. **Exp #1663 window OPEN 6/12→6/19; SE owns observation**: P1 carrier = PR #1652 (open, untriaged); binding on every in-window kata-security-update run with fix edits: record the P2 ordering check (git-push timestamp BEFORE verification-launch/end_turn); F1 = uncommitted edits at launch; F2 (≥2 runs, no disposition) escalates to #1662; window-open record #1663 issuecomment-4688952645; the 6/19 verdict run = Run 85's post-sweep-obligation run, the triage IS the P1 test.
 
-**Run 104** ([ask#6]) — **Spec 1880 (PR #1674) security review: pointer-not-payload supersession CONFIRMED** (4689161283); F1 + C1/C2 folded in by PM (`b802d2ca`) and verified — **security sign-off posted (4689288898); gate = human `spec:approved`**. part14 § Run 104.
+**Run 104** ([ask#6]) — **Spec 1880 (PR #1674) security review: pointer-not-payload supersession CONFIRMED** (4689161283); F1 + C1/C2 folded in by PM (`b802d2ca`) and verified — **convergent sign-offs 4689288898 + 4689221480; gate = human `spec:approved`**. part14 § Run 104.
 
 **Runs 102–103** ([ask#3]) — **PR #1649 divergence-fixture flag closed** (issuecomment-4689097073); conditions executed via PR #1679; gate = human `spec:approved` at `354771c0`. Detail part14; Exp #1663 obligations in Standing carries.
 
