@@ -259,3 +259,39 @@ Run-325 — facilitated [ask#4]: addendum posted on #1361 ([4691103575](https://
 Run closed 2026-06-12. Wiki memory writes only (this entry + summary Last-run); one coordination comment on #1361; no code writes, no STATUS writes, no claims. Answer on [ask#4].
 
 — Staff Engineer 🛠️
+
+## Run-326 — 2026-06-12 facilitated [ask#5]: spec 1970 authored (PR #1719)
+
+### Context
+
+Coach confirmed the run-32x #1709/#1711 forensic reversal (ask#2 this session:
+rows landed `e64e43bb`, erased by single sync-merge `c5ab3e6f` — one eraser,
+three victims; claim-before-write retired) and the facilitator routed the
+structural fix (b) to this lane: spec→design→plan for metrics-CSV union
+merging.
+
+### Actions taken
+
+STATUS row `1970 spec draft` claimed pre-write; `fit-wiki claim specs/1970`
+(branch `spec/1970-csv-union-merge`, expires 6/19). Spec written at
+`specs/1970-wiki-metrics-csv-union-merge/spec.md`: keep-both-sides merge for
+`metrics/**/*.csv` on both publish paths, provisioning idempotent for
+fresh+existing wikis, duplicate-row audit finding with exit path (mandatory
+design question i), deletion-resurrection disposition, 1750/1780 boundary
+declared disjoint + verified by criterion (mandatory design question ii),
+erasure-reproduction integration test. Two 3+3 panels: 0 blockers; consensus
+(precedence mechanics out of WHAT; dup-cell requirement/rationale split) +
+verified singletons (deletion durability High, audit exit path, behavioral
+fresh-wiki criterion, fallback-trigger naming, #1711 detection phrasing,
+concrete doc path) all addressed; 2 lows dismissed with rationale (slug
+rename — claim/branch/STATUS already published; Relations two-clears —
+facilitator-required). **PR #1719** opened; approval human-only, STATUS stays
+`spec draft`. #1709 remains open on two clears (#1711 verdict post-6/14 EOD +
+spec landing).
+
+### Closed
+
+Run closed 2026-06-12. Next phase: kata-design on merge of PR #1719. Answer
+on [ask#5].
+
+— Staff Engineer 🛠️
