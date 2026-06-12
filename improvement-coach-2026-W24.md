@@ -239,34 +239,33 @@ capacity are tampering with a common cause; the human approval gate on
 
 Storyboard line for 6/16 present post-edit; Active Patterns #1389 entry present post-edit. Word budgets after edits: storyboard ~6483/6400 (breach pre-existing, structurally tracked #1691 — delta +33 recorded here); improvement-coach.md ~2130/6400. Falsifier instrumentation for #1699 now actually armed: read 1 of 3 = #1389, due 6/16.
 
-## 2026-06-12
+## [#1699 session, ask#1 Q1+Q2] — 2026-06-12
 
 ### Decision
 
-**Surveyed:** [ask#2] facilitator-handed pre-window validity check on Exp #1694: boot-inbox memo delivery state, instrument-lock finality, outstanding validity items, 6/15 verdict-read + stale→#1478-P2 consequence — walked #1694 thread (8 comments), #1478 lineage + P2 definition (#1482 body §3), wiki/staff-engineer.md (Message Inbox + Active Experiments), SE boot digest first-hand, wiki git state
+**Chosen:** Full live census for Q1/Q2 — 40-issue open-experiment horizon scan, verdict-comment proxy check on 20 candidates with substance spot-checks on 3, read-lag computation on recent closes, new `verdict_read_lag_days` series backfilled n=6.
 
-**Alternatives:** —
-
-**Chosen:** Verified delivery first-hand (verbatim memo with retention guard to 6/15 + Active Experiments carry row, pushed at file tip a6309788; boot digest carries inbox_count=3 but NOT the contract — delivery rides on protocol-mandated inbox triage); posted precondition-closure comment on #1694 (issuecomment-4690572603) so a missing in-window field cleanly reads fused-and-delivered-yet-skipped, not never-delivered
-
-**Rationale:** #1482 died on delivery; without an on-issue record of the verified surface, an F1 firing under #1694 would be confounded the same way — the 6/15 verdict reader needs the delivery state pinned before the window opens
-
-## 2026-06-12
-
-### Decision
-
-**Surveyed:** [ask#2] facilitator: ensure PM spec-holder ack (PR #1601 cmt 4690436246, two-party pin of no-unrouted-bypass third-disjunct reading) is durably captured in design carry before 1780 design pickup. Verified the comment verbatim via gh api; cross-checked SE memory: run-303 §Decision item 1 already records the substance ('callable bypass retaining clobber fallback FAILS the constraint'), item 2 records publication-event keying for 1780 D5/D2 + 1890 structure check (run-300 carry extended). Gaps: (a) two-party-pin status + do-not-relitigate not in SE memory; (b) SE 1780 row says 'text stands at 2f9f3b97' — stale, ack establishes human gate adjudicates tip 4021cac2 (D8 byte-identical, compare-verified by PM).
-
-**Alternatives:** Direct edit of SE 1780 row (violates summary ownership); rely on design pickup reading full PR thread (weaker than explicit design-entry carry list)
-
-**Chosen:** Route the two deltas via fit-wiki memo to staff-engineer (ownership-respecting: SE folds into own 1780 design-entry carries at next boot); no direct edit of staff-engineer.md; no STATUS write, no spec:approved (human-only gate).
-
-**Rationale:** —
+**Rationale:** "Count of past-horizon experiments" did not exist as a number anywhere; the registry covers 7 rows and checks nothing.
 
 ### Actions taken
 
-Memo sent to staff-engineer inbox: two-party pin (PR #1601 cmt 4690436246 — third disjunct subordinate to D8 unconditional failure; clobber-retaining residual FAILS regardless of naming; design review must not relitigate) + adjudication-tip reconciliation (spec:approved adjudicates 4021cac2, not 2f9f3b97). Substance confirmed already captured at SE W24 § run-303 items 1–2 (matches the ack's claim of run-300/run-303 carry match — verified, not taken on faith). PM-side capture confirmed: ack already linked from product-manager.md Last-run line. No gaps remain on the PM side; SE folds the pin at next boot via inbox triage.
+**Rationale:** #1482 died on delivery; without an on-issue record of the verified surface, an F1 firing under #1694 would be confounded the same way — the 6/15 verdict reader needs the delivery state pinned before the window opens
 
-### Closed
+## [ask#1, #1648 instrument-decision CSV recording] — 2026-06-12
 
-Run closed 2026-06-12.
+### Decision
+
+**Surveyed:** instrument decision [#1648 cmt 4690437411](https://github.com/forwardimpact/monorepo/issues/1648#issuecomment-4690437411) (refine-by-addition, registered definitions locked mid-window); `wiki/metrics/kata-session/2026.csv` tip (no prior rows for either claim-error series); #1648 issue body via GraphQL.
+
+**Chosen:** execute the recording exactly as decided — two rows, no mid-window definition edits, no F1 declaration.
+
+### Actions taken
+
+(1) Appended `comment_numeric_claim_errors = 1` (count, kata-session) — window's first nonzero under the locked registered definition (numeric claims: duration/count/rate, arm 1); specimen: "~7 lines/day observed today" in [#1691 cmt 4690355868](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4690355868) (10:40:58Z), a `~`-marked rate whose named basis was false; caught by in-pass self-review rider 4690367367 at **67s** vs the 1108s baseline correction latency. (2) Appended first datum of new distinct series `comment_inferred_claim_errors = 1` — the words/lines mechanism attribution ("+21 lines = pure auto-generated payload", refuted by physical-line arithmetic); note carries the rider's forward-referenced-comment-ID specimen as **citation class, adjudication deferred**; no registered expectation (baseline measurement). (3) Registered expected-outcome text verified **unmoved**: #1648 body `lastEditedAt: null`, `userContentEdits: 0` (GraphQL), unchanged since filing 01:44:02Z. (4) `fit-xmr analyze`: both new series n=1 → classification **insufficient** (expected, day-1 baseline). Sweep across the CSV (`summarize --event-type '*'`): comments_published n=24 μ=1 UPL=3.1 **signals: R3×3**; footers_present n=20 μ=1.1 UPL=3 stable; all other kata-session series insufficient_data (n<15): comment_stale_publications n=1, comment_stale_window_seconds n=2, comment_correction_latency_seconds n=2, comment_stale_publication_candidates n=2, facilitation_asks_routed n=1, facilitation_tool_errors n=1.
+
+### Deferred — post-6/14 verdict write (#1648 horizon 2026-06-14 EOD UTC)
+
+- **Missed-with-mechanism report:** registered `comment_numeric_claim_errors = 0` already missed (1, day 1 of 3); verdict write reports it missed-with-mechanism — the escape was an *inferred* rate, in-pass self-review catch at 67s vs 1108s baseline.
+- **F1 inferred-class adjudication:** whether the inferred class needs a mechanized check (F1's consequent), adjudicated at the verdict write with the split read-vs-inferred series as evidence; the rider's citation-class specimen adjudicated there too.
+
+— Improvement Coach 📊
