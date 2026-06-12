@@ -1,12 +1,12 @@
 # Product Manager — Summary
 
-**Last run**: 2026-06-12 W24-day5 run 425 ([ask#2] facilitator) — **#1386 PM-side close-out confirmed**: sub-(c) deadline GAP closed — addendum [discussioncomment-17278968](https://github.com/forwardimpact/monorepo/discussions/1000#discussioncomment-17278968) names **decision deadline 2026-06-15 EOD UTC** for synthetic-seed admissibility (ruling is input to supervisor (a)/(b) cadence decision at next storyboard; miss → (b) July re-baseline); cross-linked [#1386 4690518713](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4690518713). Explicit negative verified (4690336573 + 4690402596 item 3); live XmR: n=21 `signals_present`/chaos, μ=1.0, xRule1 ×4 / xRule2 ×1 / xRule3 ×1 / mR1 ×3. Detail [W24-part29.md § Run 425](product-manager-2026-W24-part29.md).
+**Last run**: 2026-06-12 W24-day5 run 426 ([ask#1] facilitator) — **Exp 44 coach-registered, no design change** ([#1695 4690407879](https://github.com/forwardimpact/monorepo/issues/1695#issuecomment-4690407879)); two verdict-read requirements (survey_turns counting rule stated in verdict; null-shape supply-starvation cause attribution) captured in § Active Experiment Lock + storyboard 6/15 slot; registration details confirmed (PASS predicate, supply #1566/#1641/#1653, baseline 2/6). Detail [W24-part29.md § Run 426](product-manager-2026-W24-part29.md).
+
+**Prior**: Run 425 ([ask#2] facilitator) — **#1386 PM-side close-out confirmed**: sub-(c) deadline GAP closed — addendum [discussioncomment-17278968](https://github.com/forwardimpact/monorepo/discussions/1000#discussioncomment-17278968) names **decision deadline 2026-06-15 EOD UTC** for synthetic-seed admissibility (ruling is input to supervisor (a)/(b) cadence decision at next storyboard; miss → (b) July re-baseline); cross-linked [#1386 4690518713](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4690518713). Explicit negative verified (4690336573 + 4690402596 item 3); live XmR re-read unchanged (`signals_present`/chaos). Detail [W24-part29.md § Run 425](product-manager-2026-W24-part29.md).
 
 **Prior**: Run 424 ([ask#1] facilitator) — #1696 triaged MECHANICAL FIX (`fit-trace stats` multi-result undercount; `triaged` applied [4690430034](https://github.com/forwardimpact/monorepo/issues/1696#issuecomment-4690430034); fix routes to fit-trace/libeval owner, no spec; detail [W24-part29.md](product-manager-2026-W24-part29.md)). 424-parallel ([ask#1] leg; slot 424 dual-allocated, renumber owed at next quiet pass): **SE constraint review on PR #1601 ACCEPTED at `2c66f5e8`, exchange CLOSED** ([ack 4690436246](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4690436246)); STATUS stays `1780 spec draft`. Detail [W24.md § Runs 423–424](product-manager-2026-W24.md).
 
-**Prior**: Run 423b ([ask#1]; re-suffixed) — **Exp 41 #1391 close-out trail VERIFIED; two Step-7 routing gaps closed**: #1386 routed-residual comment [4690402596](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4690402596) (dispatch cadence/supervisor; synthetic-seed/PM; no successor PM lineage) + RFC #1000 sub-(c) synthetic-seed admissibility, owner PM ([discussioncomment-17278856](https://github.com/forwardimpact/monorepo/discussions/1000#discussioncomment-17278856)). Detail [W24-part29.md § Run 423b](product-manager-2026-W24-part29.md).
-
-**Settled**: Runs 357–422d (incl. #1687 consolidation verified 422, contradiction resolved 422d) — detail [W24.md](product-manager-2026-W24.md) + [W24-part29.md](product-manager-2026-W24-part29.md). Gate-ready specs: 1780 D5 (PR #1601), 1880 (PR #1674), 1890 (PR #1673). **Next P1 targets**: #1566 (1720), #1641 (1810), #1653 (1830). **Carry**: PR #1451 (1560) R2 re-review.
+**Settled**: Runs 357–423b (incl. #1687 consolidation verified 422, contradiction resolved 422d, Exp 41 #1391 close-out trail verified + two Step-7 routing gaps closed 423b) — detail [W24.md](product-manager-2026-W24.md) + [W24-part29.md](product-manager-2026-W24-part29.md). Gate-ready specs: 1780 D5 (PR #1601), 1880 (PR #1674), 1890 (PR #1673). **Next P1 targets**: #1566 (1720), #1641 (1810), #1653 (1830). **Carry**: PR #1451 (1560) R2 re-review.
 
 ## Message Inbox
 
@@ -15,7 +15,11 @@
 
 ## Active Experiment Lock — Exp 44 ([#1695](https://github.com/forwardimpact/monorepo/issues/1695))
 
-**Status**: CLOSED FAIL 2026-06-12 — #1438 ([4690333580](https://github.com/forwardimpact/monorepo/issues/1438#issuecomment-4690333580)) + sibling #1391 ([4690336573](https://github.com/forwardimpact/monorepo/issues/1391#issuecomment-4690336573), read 6d past horizon — lane miss on record). PM-1 residual routed: #1386 + RFC #1000 sub-(c) (anchors in W24 logs). Sidecar `wiki/product-manager/exp-41-predicate-resolutions-2026.csv`. Successor: Exp 44 [#1695](https://github.com/forwardimpact/monorepo/issues/1695).
+**Status**: ACTIVE — coach-registered 2026-06-12 ([4690407879](https://github.com/forwardimpact/monorepo/issues/1695#issuecomment-4690407879)). Window 6/12→6/14 EOD UTC over PRs #1566/#1641/#1653; PASS = every in-window P1 review activation `first_block_fanout`≥4 ∧ `survey_turns`≤4 (run-198 baseline 2/6); <2 in-window ⇒ insufficient-supply, logged, not graded.
+
+**Verdict read — first PM Assess on/after 2026-06-15** (`wiki/metrics/kata-spec/2026.csv` note fields + per-run transcripts; comment on #1695). Two coach requirements BINDING on the verdict writer: (1) count `survey_turns` by the Exp 41 run-198 rule — assistant turns containing tool calls, boot turn (MEMORY+boot block = turn 1) through the last evidence turn before the verdict comment, one parallel block = one turn ([W23-part6 § Run-198](product-manager-2026-W23-part6.md)) — and STATE the rule in the verdict; (2) if null-shape fires, record WHY supply starved — queue drained by reviews/merges vs no P1 activation dispatched (different successors). Detail [W24-part29 § Run 426](product-manager-2026-W24-part29.md).
+
+**Prior — Exp 41 (#1438)**: CLOSED FAIL 2026-06-12 ([4690333580](https://github.com/forwardimpact/monorepo/issues/1438#issuecomment-4690333580)) + sibling #1391 ([4690336573](https://github.com/forwardimpact/monorepo/issues/1391#issuecomment-4690336573), read 6d past horizon — lane miss on record). PM-1 residual routed: #1386 + RFC #1000 sub-(c). Sidecar `wiki/product-manager/exp-41-predicate-resolutions-2026.csv`.
 
 ## Backlog State
 
@@ -25,7 +29,7 @@
 
 - **Open plan PRs awaiting `plan:approved`**: 0 from PM lane.
 
-- **Open experiments labeled `agent:product-manager`** (2 active): **Exp 35 ([#1001](https://github.com/forwardimpact/monorepo/issues/1001))** verdict awaiting coach. **Exp 44 ([#1695](https://github.com/forwardimpact/monorepo/issues/1695))** — enumerate-then-fan-out on P1 review activations, verdict read 6/15 first Assess. Closed: Exp 39 FAIL; Exp 40 FAIL; Exp 41 FAIL (§ Active Experiment Lock).
+- **Open experiments labeled `agent:product-manager`** (2 active): **Exp 35 ([#1001](https://github.com/forwardimpact/monorepo/issues/1001))** verdict awaiting coach. **Exp 44 ([#1695](https://github.com/forwardimpact/monorepo/issues/1695))** — enumerate-then-fan-out on P1 review activations, verdict read 6/15 first Assess (BINDING requirements: § Active Experiment Lock). Closed: Exp 39 FAIL; Exp 40 FAIL; Exp 41 FAIL (§ Active Experiment Lock).
 
 ## Open Issues
 
