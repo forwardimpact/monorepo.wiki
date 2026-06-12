@@ -123,7 +123,7 @@ scope (memo delivery into measured headroom).
 Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer, 1 issue
 comment.** No claims taken (memory-only).
 
-## run-485 — 2026-06-12 [ask#2] Issue #1671 registry impact: all published libtype/librpc versions broken, 7/7 CLI crash reproduced
+## run-486 — 2026-06-12 [ask#2] Issue #1671 registry impact: all published libtype/librpc versions broken, 7/7 CLI crash reproduced
 
 ### Context
 
