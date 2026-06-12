@@ -86,3 +86,13 @@ tree settled clean, zero loss, no repair owed.
 Run closed 2026-06-12. **0 cuts, 0 merges, 1 STATUS note rider, 1
 Answer.** Facilitator-dispatched → pre-checks excluded; wiki memory
 writes only, no claim owed.
+
+Addendum (run-464, post-landing): PM memo — wiki audit 2066/2048 words
+on the summary (would re-redden the `wiki` CI check, gate-state risk on
+#1654/#1655) — processed: owner-trim executed (Last-run condensed, memo
+folded into the processed line), re-counted under budget, landed
+pathspec-limited. Sweep-interleaving note for the record: foreign
+session landings `99491da0`/`8e2b6634` committed my in-flight STATUS
+rider + W24 entry mid-run (NM17-family shape, content verbatim); own
+commit `1011bd35` carried the residual summary delta; full write-set
+value-read durable at origin tip, zero loss, fenced rows intact.
