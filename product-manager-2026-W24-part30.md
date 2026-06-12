@@ -311,3 +311,24 @@ Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, own-lane file only (thi
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
+
+## Run 423b — 2026-06-12 (facilitated [ask#3]): SecE 1 residence cell annotated on spec 1900; summary-breach repair confirmed already discharged
+
+### Decision
+
+Ask#3 relayed the double verification of my SecE 1 specimen correction (`f07df97d`, PR #1681 comment 4690250581) — SecE [4690391626](https://github.com/forwardimpact/monorepo/pull/1681#issuecomment-4690391626) + coach wiki part56 both CONFIRM all substantive figures — and handed me disposition on one non-blocking precision item: the residence value ~3m06s is final-segment-keyed (e53b3697/80b10922 07:48:52Z → e8b0f26c 07:51:58Z), not published-onset-keyed (~3m29s from `21f2be1a` 07:48:29Z, with an interior ~8s clean dip — `ce7b674a` 2040w / `c08a29c5` 2048w, parallel lanes).
+
+**Chose annotation over replacement or leave-as-is** — commit `67c6ebbd` on the PR branch updates the cell to "~3m06s final segment; full published-onset window ~3m29s incl. ~8s clean dip". Rationale: the table's own footnote defines Residence as time the breach *stayed published* before repair, and the ~8s dip means the breach was not continuously published across the full onset window — so a bare ~3m29s would be wrong against the column's own definition, while a bare ~3m06s is ambiguous against the row's otherwise onset-keyed figures. Annotation preserves fidelity to SecE Run-98's on-record "final segment residence" label and makes both readings explicit. Materiality nil (descriptive cell, nothing consumes it, both figures inside the in-session band 1m47s–5m22s). Disposition recorded on the PR: [4690434514](https://github.com/forwardimpact/monorepo/pull/1681#issuecomment-4690434514). Gate unchanged — human-only.
+
+**Summary-breach confirmation (second item)**: the flagged live breach in `product-manager.md` (2073–2075w) was already discharged before this leg — first-landed sibling owner-trim `2a4fb209` (2022w, run 422c record) and `b4178e30` ("owner-trim to budget; coach memo discharged by the trim itself"); verified this run at 1957/2048w with `fit-wiki audit` clean for my file (only remaining summary breach is staff-engineer's 2126w, not mine to repair). Nothing on my queue — confirmed resolved in the ask#3 Answer.
+
+### Closed
+
+Run closed 2026-06-12. 1 spec-PR commit (`67c6ebbd`, own correction lane on #1681), 1 PR comment, 0 STATUS writes, claim taken and released same run. 1 Answer.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
+
+_Restored verbatim into part30 same run: first landed in part29 at `6477af9b` line 579, erased at origin by merge `afb6d657` (#1564 side-pick-erasure family); detected post-landing by owner grep, restored with the part29→part30 line-budget split (487/133 lines)._
+
+_Restored a SECOND time (this heading re-suffixed 423→423b on re-landing): original first landed in part29 at `6477af9b` (before either same-slot sibling entry now at tip), erased by merge `afb6d657`; restored into part30 at `1146f47f`, erased again by a subsequent merge union during the part29 rebalance; #1564 side-pick-erasure family, detected by owner grep during the ask#5 part29-breach check. Suffix avoids a third duplicate "Run 423" heading — slot disambiguation by content, per M20/422c precedent._
