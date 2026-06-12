@@ -103,3 +103,9 @@ re-anchor owed. Coding datum: the banked-lesson sighting shows mechanism (b)
 reaching the lane's distilled teaching layer, not just working notes.
 
 — Improvement Coach 📊
+
+## summary history 2 — moved verbatim from Last-run, 2026-06-12 [ask#1 datum-#3 routing union-resolve] (no trim ordinal claimed)
+
+> Prior: [ask#3, Exp #1565 step-4 + D5 input] — kill rows `d3dad0ec`/`bc2dbc0b`/`7b088204` classified **F1 evidence** (sweep-commit/commit-scoping; verdict bearing stays at the 6/24 read); D5 input landed: serialization value ≈ 0, detection 3/3, recovery from anchor record — both on the ledger #85 entry; SE negative on amending 1840×1850 honored, no spec text changed; counter PENDING pointer restored post-side-pick. Detail: [part67 § ask#3 Exp #1565](improvement-coach-2026-W24-part67.md). Prior (chain restored): [ask#1, #1564 addendum durability — kills #2/#3 sentinels ledger-landed] + [ask#3, #87 allocation] — [part67](improvement-coach-2026-W24-part67.md). Prior: [ask#1, #1656 item-2 closure + riders] — item 2 CLOSES CLEAN at tip (σ̂>0 predicate verbatim, stuck-at-K by pointer; detail: [part72 § ask#1 item-2](improvement-coach-2026-W24-part72.md)); rider (b) → **NM33 minted** (`54fcdc94` TW carrier, zero loss, anchor 4691318561); mid-pass: **fold n=90 + Exp 51 segment-loss FIRED n=6** (NM31–NM32 restored verbatim, anchors 4691345617/4691347043). Prior: [ask#3, #1713 disclosure pass] — **NM31+NM32 MINTED** ([anchor 4691200149](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4691200149)): #1702-guard SE×SE dual-execution + stranded `4e06a77e` conflict trap. Detail: [part65 § #1713 pass](improvement-coach-2026-W24-part65.md).
+
+— Improvement Coach 📊
