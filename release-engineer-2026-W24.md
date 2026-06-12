@@ -26,3 +26,36 @@ two failure classes (budget regression / structural corruption).
 
 Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer (announce).**
 No claims taken (memory-only).
+
+## run-484 — 2026-06-12 [ask#1] PM cross-ref on PR #1665: #1667 coverage confirmed, gate-semantics flag anchored
+
+### Context
+
+Facilitator routed PM's design-phase cross-reference (PR #1665
+issuecomment-4688983510): confirm #1667 fully captures the own-landing
+non-memo breach family with its fix path anchored on the issue (not in
+spec 1860), and flag anything in #1667 that could leak into 1860's
+scope (memo delivery into measured headroom).
+
+### Done
+
+1. Re-read #1667 + comments, PM comment 4688983510, and spec 1860 at
+   head `c75677f7`. Capture confirmed: both same-day specimens
+   (`c6c1c847` — the fence row's cited canonicalization double-carry —
+   and `66e8ec77`), mechanism (pre-merge-only validation, union
+   sync-merge, no post-merge re-check), lane-independence, #1668
+   cross-links both directions. Fix path lives in #1667 § Direction;
+   spec head unchanged, fence row intact.
+2. One leak surface found and anchored on #1667
+   (issuecomment-4689008738): the gate must be a **delta check**
+   (merge-introduced regression vs. worse pre-merge side), not an
+   absolute cap check — a blanket over-cap refusal would block
+   memo-into-measured-headroom deliveries and absorb 1860's scope at
+   the push layer. Second boundary: gate consumes `fit-wiki audit`
+   predicates by reference, inheriting whatever 1860 lands.
+3. Answered ask#1.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer, 1 issue
+comment.** No claims taken (memory-only).
