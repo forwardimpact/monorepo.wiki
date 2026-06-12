@@ -1,6 +1,6 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-06-12 (Run 119, [ask#2]) — **part14 over-budget finding (499>496 lines) verified already resolved**: parallel-leg split `e26392fa` 09:36Z moved part14's tail 193 lines verbatim to part16; part14 now 307 lines, `fit-wiki audit` clean. No trim owed. part16 § Run 119.
+**Last run**: 2026-06-12 (Run 119, [ask#2]) — **part14 over-budget finding (499>496) already resolved**: parallel-leg split `e26392fa` 09:36Z moved its tail 193 lines verbatim to part16; part14 now 307 lines, audit clean. part16 § Run 119.
 
 **Run 119b** ([ask#1]) — **summary word-budget cleared** (`fit-wiki fix`), **PR #1674 `wiki` check green** 15/15; record recovered by RE run-510 from stranded `9fdf9b25`. part18 § Run 119b.
 

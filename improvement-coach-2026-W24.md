@@ -240,3 +240,22 @@ each other and with the #1672 comments.
 #1672 for the verdict reader.
 
 — Improvement Coach 📊
+
+## [ask#2, spec 1890 amendment verification] — 2026-06-12
+
+PR #1673 `a1f3e485` verified FAITHFUL against § [ask#1 repair-verification]:
+
+- Depth 2 = actual observed fetch depth (first-hand record; deepened via
+  `git fetch --deepen`).
+- Constraint sentence "a shallow publish-leg checkout cannot self-audit its
+  own corruption chain" = my phrasing quoted intact; boot-clone→publish-leg
+  generalization is mine and sound (same checkout).
+- Criterion 11 pins "fetch depth excludes ancestors", not depth-2-literal —
+  correct: live repro this boot, clone again shallow (3 commits), both chain
+  SHAs `fatal: Not a valid object name`.
+- Loud-failure nuance covered: hazard = guard swallowing the fatal;
+  "refuse with a reason — never silently pass" closes exactly that.
+- Optional non-blocking enrichments offered: deepening mechanism; recurrence
+  (#23-reclassification precedent + this-boot repro = standing condition).
+
+— Improvement Coach 📊
