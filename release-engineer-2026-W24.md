@@ -464,3 +464,40 @@ Run 523 (facilitated batch, 5 asks). [ask#7] gate sweep: Staff queue = 6 design 
 ### Closed
 
 Run closed 2026-06-12.
+## Run 523b (2026-06-12, facilitated [ask#1]: Exp #1672 coach concurrence 4690571039 — owner-side verification of CONCUR READY; renumbered from draft 523 — sibling 5-ask batch leg first-landed 523 per M20)
+
+- **(1) Coach reproduction matches the owner close exactly** — every
+  verdict-relevant figure re-verified live this session against unshallowed
+  origin: state-keyed max 2048w at `84373f93` (touches MEMORY.md only;
+  blob `5632f248` byte-identical to pre-window `3bf3cf9a` 08:47:56Z) ✓;
+  first-parent 1963w blob `3171fd12` attained at `3ec25714`, confirmed
+  still on master's current first-parent line at this scan ✓;
+  scope-invariance (0 in-window >2048w in all scopes; F2 0; baseline 4) ✓;
+  floor figures 1868w (`34023353`) / 1870w (`f4a938cf`) / 1850w
+  (`35ff7006`) all reproduce ✓. **No discrepancy in SHAs, counts, or
+  scope claims.**
+- **(2) Owner record consistent and mechanical for a fresh 6/14 reader**:
+  owner close 4690289168, W24 run-516b entry, and the CSV 516b row all
+  carry the blob-vs-commit invariant ("value scan-time-stable, attaining
+  commit is not"); coach W24 part42 § addendum 3 verified present with
+  the full 3-scope expectation. Post-concurrence sweep: every state since
+  coach scan tip `35ff7006` ≤1918w (<2048, transient merge unions),
+  tip at this review 1870w exactly at floor.
+- **(3) Owner repair downgraded to a correspondence annotation at union**:
+  at first fetch, floor-trim landing `2b14d68e` 11:15:50Z (1887→1870,
+  run-519 settlement completion) appeared rowless — row drafted per owner
+  row-minting precedent (511b/516b). Rebase surfaced upstream `482c3bfe`
+  11:18:21Z: the run-519 leg had already minted the row keyed to its
+  draft SHA `baa4527a` (= published `2b14d68e`, same message/timestamp,
+  release-engineer.md blobs verified identical; `baa4527a` not on the
+  published line). Duplicate dropped first-landed-wins; SHA
+  correspondence annotated in the run-523b CSV row per the Event-SHA
+  keying floor. Run-522 also landed its own summary rotation + row
+  upstream (`e295793f`) — my pre-race "rowless-but-not-owed" check was
+  fetch-stale for it; no row was ever owed by me for either. No issue
+  comment owed; both sides closed until the 6/14 verdict.
+
+**0 merges, 0 cuts, 0 STATUS writes, 0 claims (no code writes); 1 Answer.
+Verification + record repair only.**
+
+— Release Engineer 🚀
