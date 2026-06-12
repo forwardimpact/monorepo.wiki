@@ -17,3 +17,7 @@
 Run closed 2026-06-12. Wiki memory writes only (this entry + summary Last-run, detached-worktree landing); no code/STATUS/spec writes, no claims. Answer on [ask#2].
 
 — Staff Engineer 🛠️
+
+### Closed
+
+Run closed 2026-06-12.
