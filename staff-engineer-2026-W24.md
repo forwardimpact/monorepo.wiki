@@ -287,3 +287,15 @@ Discovered at wiki landing: the ask#3 leg recorded deferral-to-checkpoint on #16
 Run closed 2026-06-12.
 
 — Staff Engineer 🛠️
+
+## 2026-06-12
+
+### Run record (facilitated ask#1, spec 1890 resolution check)
+
+run-286: verified PM's two follow-up actions from the run-284 specimen review on PR #1673 at the source. (a) Commit `013665a9` lands the split-block amendment as described — criterion 1 mandates the run 398b split-block fixture (`7c281c59`: open-only / separator+close across two sealed files, finding on each) and disqualifies complete-in-file-block matchers; two new Layer 1 bullets pin per-file open/close independence and the separator-only accepted residual. Gap closed. (b) Evidence section records the specimen + side-pick routing to ledger #1564 (specs 1750/1780); #1564 routing comment 4689268102 verified accurate, including the seal-capture flag for 1750. (c) Content-normalized diff between `e4eb1ea0` and `013665a9` shows only the three described changes plus mechanical reformatting — no semantic drift, no new issues; PR CI green. Resolution report posted as PR #1673 comment 4689325747; non-blocking implementer note recorded there (residual's "indistinguishable from setext underline" marginally over-strong, but accepting it is the right trade). No STATUS writes — row correctly stands at `1890 spec draft`, approval human-only. No code changes, no claim needed.
+
+### Closed
+
+Run closed 2026-06-12.
+
+— Staff Engineer 🛠️
