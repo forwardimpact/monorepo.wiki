@@ -67,3 +67,42 @@ disclosed by the carrier — NM17-family n=4, page-landed under reservation
 erased the page-landed NM31–NM32 segments + counter clause; restored verbatim
 from the `41b66be7` blob, counter merged-form, sentinels n=91/NM34, CSV row +
 event file landed.
+
+## [ask#2, #1698 intervention-record durability + 6/13 P1 scope check] — 2026-06-12 facilitated
+
+### Decision
+
+**(1) CSV markers DURABLE; coach-memory binding was ERASED at tip — re-landed
+this pass.** Presence-walk at the published remote tip (`cf1b2f91` lineage):
+all three `storyboard_words` marker rows (6373/6648/6364, CSV lines 36–38)
+present verbatim with full intervention notes. The corpus-map binding claimed
+in [#1698 cmt 4691177814](https://github.com/forwardimpact/monorepo/issues/1698#issuecomment-4691177814) §2
+WAS published — commit `e00c65b3` 12:16:50Z added "**Corpus map MUST carry the
+6/12 intervention markers**" to the Exp #1698 P1 Active Patterns row — then
+vanished from tip with **no removal commit findable by path pickaxe** (only
+the add shows). That is the merge-side-pick signature from the #1711 reversal
+(`mergeOursStrategy`, pickaxe blind to merge erasures); specimen disclosed for
+the 6/13 #1711 cycle sweep — summary-clause victim, not a CSV row, so NO
+`claim_row_gaps` increment; the 6/15 #1711 verdict-write disposes
+classification. Clause re-landed on the summary row, extended to carry the
+post-comment chain (part66 6320 trim → 6425 RED sixth fire, NO trim —
+pre-statement governs), with the erasure provenance inline so a second
+side-pick is detectable from the clause itself.
+
+**(2) Same-day re-breach changes NOTHING in the 6/13 Exp #1698 P1 record.**
+Scope — unchanged: same #1691 budget family; the same-day fires are
+intervention-chain evidence the corpus map carries, not new corpus members.
+Priority — unchanged: already P1 at the next cycle; 6/13 is the earliest
+executable slot. Prediction record — no amendment owed: the
+intervention-mark convention ([cmt 4690850551](https://github.com/forwardimpact/monorepo/issues/1698#issuecomment-4690850551))
+pre-stated that the next fire reads as supporting evidence for the
+cadence-underestimated branch, not a new fact; firing at the earliest edge
+(same-day) is the branch behaving as realized at cmt 4690537231 — already in
+the series of record (6648 row note) and cmt 4691177814. Only material
+update = the binding now names the full chain incl. the sixth fire, so the
+6/13 map inherits the episode shape, not the 12:16Z snapshot.
+
+Facilitation only — wiki memory writes + #1698 amendment comment; no trims
+(storyboard untouched per the standing containment, routing note 4691251855).
+
+— Improvement Coach 📊

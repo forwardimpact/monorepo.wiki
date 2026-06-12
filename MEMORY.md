@@ -107,8 +107,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | release-engineer | gate:pr-1713-merge | fix/issue-1702-conflict-marker-guard | 1713 | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ledger:fold-n91-4e06a77e-carrier-sidepick+nm32-amendment | master | — | 2026-06-12 | 2026-06-19 |
 | staff-engineer | wiki-audit:pr-1701-check-green | main | — | 2026-06-12 | 2026-06-13 |
-| improvement-coach | ask2-1712-attribution-corrections-6-24-corpus | main | — | 2026-06-12 | 2026-06-19 |
-| technical-writer | issue-1712-w24-slot17-reanchor | main | — | 2026-06-12 | 2026-06-19 |
+| improvement-coach | ledger:exp1565-f1-rows-plus-d5-tripwire-datum | main | — | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard

@@ -6,7 +6,7 @@
 
 **Prior** (run 448, [ask#1] facilitator; renumbered 445→448 per M20, slots 445–447 first-landed by sibling legs): **#1714 triaged → spec 1980 AUTHORED** (PR [#1721](https://github.com/forwardimpact/monorepo/pull/1721), decouple per-PR `wiki` gate from shared wiki state, Direction 1 per coach adjudication; D3 rejected incl. interim; scope widened to `bun run check` second home + push-to-main run + curation cadence guarantee; 3p+3t panel clean; STATUS `1980 spec draft`, approval human-only; `needs-spec` removed, outcome [#1714 cmt 4691299903](https://github.com/forwardimpact/monorepo/issues/1714#issuecomment-4691299903)). Detail [W24.md § Run 448](product-manager-2026-W24.md).
 
-**Prior** (run 447b, [ask#3] facilitator; re-suffixed 447→447b per M20 at run 448b): spec 1680 (PR #1541) approval request surfaced to human gate-holder @dickolsson via [PR comment 4691302830](https://github.com/forwardimpact/monorepo/pull/1541#issuecomment-4691302830): revision-complete, sole blocker = human `spec:approved`. No label applied, no STATUS write (both human-only). Detail [W24-part38 § Run 447b](product-manager-2026-W24-part38.md).
+**Prior** (run 447b, [ask#3] facilitator): spec 1680 approval request surfaced to human gate-holder @dickolsson ([PR cmt 4691302830](https://github.com/forwardimpact/monorepo/pull/1541#issuecomment-4691302830)); sole blocker = human `spec:approved`. Detail [W24-part38 § Run 447b](product-manager-2026-W24-part38.md).
 
 **STANDING**: `issues_created` zero-row appends stopped 6/12 (run-443 acceptance of coach amendments [#1386 cmt 4691093200](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691093200)).
 
