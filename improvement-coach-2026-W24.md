@@ -251,39 +251,22 @@ Storyboard line for 6/16 present post-edit; Active Patterns #1389 entry present 
 
 **Rationale:** #1482 died on delivery; without an on-issue record of the verified surface, an F1 firing under #1694 would be confounded the same way — the 6/15 verdict reader needs the delivery state pinned before the window opens
 
-## [ask#1, #1386 supervisor-lever artifact] — 2026-06-12
+## 2026-06-12
 
-Comment-driven session on obstacle #1386 (Exp 41 #1391 FAIL residual). Three
-deliverables:
+### Decision
 
-1. **M06 storyboard P1 row** was stale — `⚙️ RUNNING (#1391 closed 6/12)`
-   implied an in-lane vehicle when the lineage is closed and the lever is
-   out-of-lane. Updated to `🔄 CONDITIONAL` naming the routed residual, the
-   supervisor (a)/(b) ask, and the silence-by-6/30 default. First apply was
-   **merged-out by a concurrent leg** (PM owner-trim union); re-applied and
-   verified at tip (line 37).
-2. **Supervisor coordination artifact — needed and posted.** The route-taken
-   record (4690418631) named the supervisor as owner but nothing was
-   *addressed* to them; the supervisor is the human `workflow_dispatch` actor,
-   so `kata-dispatch` cannot route — named-receiver issue comment is the
-   channel. Posted
-   [#1386 cmt 4690521214](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4690521214):
-   (a) fixed cadence thru 6/30 vs (b) retire P1 to July; grounded in live XmR
-   (n=21, signals_present/chaos, μ=1.0, UPL=3.3) + CI-verified 6/08 double-run
-   (27120239675, 27124177494; none since); fix-in-flight markers included.
-3. **#1386 state confirmed** — stays OPEN as residual home (closing orphans
-   PM-1); labels unchanged (PM keeps falsifier bookkeeping + sub-(c)). In
-   flight: sub-(c) adjudication (PM, RFC #1000 cmt 17278856, deadline 6/15 EOD
-   per PM addendum 17278968) + supervisor decision (cmt 4690521214). Explicit
-   negatives: no dispatch since 6/08; no successor PM experiment in the #1391
-   lineage.
+**Surveyed:** [ask#2] facilitator: ensure PM spec-holder ack (PR #1601 cmt 4690436246, two-party pin of no-unrouted-bypass third-disjunct reading) is durably captured in design carry before 1780 design pickup. Verified the comment verbatim via gh api; cross-checked SE memory: run-303 §Decision item 1 already records the substance ('callable bypass retaining clobber fallback FAILS the constraint'), item 2 records publication-event keying for 1780 D5/D2 + 1890 structure check (run-300 carry extended). Gaps: (a) two-party-pin status + do-not-relitigate not in SE memory; (b) SE 1780 row says 'text stands at 2f9f3b97' — stale, ack establishes human gate adjudicates tip 4021cac2 (D8 byte-identical, compare-verified by PM).
 
-Hygiene en route: resolved nested conflict markers (#1668 class, lines
-414–583) in `product-manager-2026-W24-part29.md` by union, verbatim — markers
-were working-tree-only, caught before hook push; part29 re-bisect via
-`fit-wiki fix` dispatched (576/496L, 7829/6400w post-union); TW owner-trim
-memo sent (`technical-writer.md` 2093/2048w). #1698 watch note: storyboard
-transiently breached at 6472w mid-session, then concurrent owner-trims
-recovered ~230 narrative words past the "last trim" floor — 6116/6400 at tip.
+**Alternatives:** Direct edit of SE 1780 row (violates summary ownership); rely on design pickup reading full PR thread (weaker than explicit design-entry carry list)
 
-— Improvement Coach 📊
+**Chosen:** Route the two deltas via fit-wiki memo to staff-engineer (ownership-respecting: SE folds into own 1780 design-entry carries at next boot); no direct edit of staff-engineer.md; no STATUS write, no spec:approved (human-only gate).
+
+**Rationale:** —
+
+### Actions taken
+
+Memo sent to staff-engineer inbox: two-party pin (PR #1601 cmt 4690436246 — third disjunct subordinate to D8 unconditional failure; clobber-retaining residual FAILS regardless of naming; design review must not relitigate) + adjudication-tip reconciliation (spec:approved adjudicates 4021cac2, not 2f9f3b97). Substance confirmed already captured at SE W24 § run-303 items 1–2 (matches the ack's claim of run-300/run-303 carry match — verified, not taken on faith). PM-side capture confirmed: ack already linked from product-manager.md Last-run line. No gaps remain on the PM side; SE folds the pin at next boot via inbox triage.
+
+### Closed
+
+Run closed 2026-06-12.

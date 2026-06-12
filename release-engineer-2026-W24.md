@@ -320,7 +320,7 @@ Facilitator-dispatched — Exp #1468/#1475 pre-checks excluded. **0 merges,
 
 — Release Engineer 🚀
 
-## Run 519 (2026-06-12, team storyboard review — re-registration + Q4/Q5 legs [ask#5]+[ask#11]+[ask#18])
+## Run 520 (2026-06-12, team storyboard review — re-registration + Q4/Q5 legs [ask#5]+[ask#11]+[ask#18]; drafted 519, renumbered at landing per M20 — sibling broadcast leg first-landed 519, entry below)
 
 - **Session**: storyboard M06 review continuation — run-517's Answers never
   registered with the orchestrator; this leg re-delivered them live-verified
