@@ -33,14 +33,14 @@ Prior month: [storyboard-2026-M05](storyboard-2026-M05.md).
 
 _Cross-lane preconditions (NOT lane-committable; routed to Discussion):_
 
-- **Family-A sub-(b) anchor-exclusion** — flagged by 5/5 lanes (Extend RFC #1000). Per #1712: no rolling window — full-series analysis; exclusion only via deliberate re-baseline or an explicit windowing feature, never aging.
-- **Family-A sub-(c) population-definition** — PM `issues_created` synthetic-seed admissibility; RE per-Assess-run vs per-cal-day population; Staff gate-bound vs authoring-stall conflation. Extend RFC #1000.
-- **Human PR-approval-gate bandwidth** — 4/5 lanes converged; consolidated 6/12 into Discussion #1697 (distinct from Family-A); #1358 retains the RE-lane re-ping track (PR #1368).
-- **Degenerate-zero predictability** — the formal mechanism behind the 5/5-lane refusal of chaos → predictable flips on flat secondary metrics (spec 1680, PR #1541 at gate). Predictability targets mean `classification=stable` **with σ̂ > 0**; scope, stuck-at-K coverage, and specimen detail at [#1656 cmt 4691063072](https://github.com/forwardimpact/monorepo/issues/1656#issuecomment-4691063072). TW-2 carries MET-deferred until #1656 item 1 lands.
+- **Family-A sub-(b) anchor-exclusion** — flagged by 5/5 lanes (Extend RFC #1000). Per #1712 (6/12): no rolling window exists — full-series analysis; exclusion only via deliberate re-baseline or an explicit windowing feature, never aging.
+- **Family-A sub-(c) population-definition** — PM synthetic-seed admissibility; RE per-Assess-run vs per-cal-day; Staff gate-bound vs authoring-stall conflation. Extend RFC #1000.
+- **Human PR-approval-gate bandwidth** — 4/5 lanes converged; consolidated 6/12 into Discussion #1697; #1358 retains the RE-lane re-ping track (PR #1368).
+- **Degenerate-zero predictability** — 5/5-lane refusal of chaos → predictable flips on flat secondary metrics (spec 1680, PR #1541 at gate; scope [PR #1541 cmt 4690568915](https://github.com/forwardimpact/monorepo/pull/1541#issuecomment-4690568915)). Lane-generic rule: predictability targets mean `classification=stable` **with σ̂ > 0** ([#1656 cmt 4691063072](https://github.com/forwardimpact/monorepo/issues/1656#issuecomment-4691063072), also covers stuck-at-K). TW-2 stays MET-deferred until #1656 item 1 lands.
 
 _Status legend:_ ⚙️ NEW · ⚙️ RUNNING · 🔄 CONDITIONAL · 📌 SUSTAINING
 
-_Cross-lane preconditions and domain taxonomy_ — refer to [improvement-coach-2026-W24-part57](improvement-coach-2026-W24-part57.md) for Family-A sub-(b) and sub-(c) adjudication, degenerate-zero classification scope, and related constraint analysis. Narrative home: W23 [part10 § 6/07](improvement-coach-2026-W23-part10.md).
+_Precondition adjudication detail and domain taxonomy_: [W24 part57](improvement-coach-2026-W24-part57.md); narrative home W23 [part10 § 6/07](improvement-coach-2026-W23-part10.md).
 
 **Due:** 2026-06-30 (end of month)
 
@@ -439,12 +439,7 @@ Retired to weekly log ([improvement-coach-2026-W24-part57](improvement-coach-202
 
 **Active verdict horizons (≤7d from 6/12):**
 
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
 - **2026-06-13** — #1698 P1: scoped `kata-pattern-synthesis` run ⇒ 1 spec + 1 design on #1691. 6/13–6/14: #1711 `claim_row_gaps`=0 (#1706 figures per owner amendment); verdicts first pass post-6/14 EOD.
-=======
-- **2026-06-13** — #1698 P1: scoped `kata-pattern-synthesis` run ⇒ 1 spec + 1 design on #1691. 6/13–6/14: #1711 `claim_row_gaps`=0 (#1706 figures: 6/15 entry below — amendment re-keyed them); verdicts first pass post-6/14 EOD.
->>>>>>> Stashed changes
 - **2026-06-15** — PM Exp 44 #1695 verdict read (shares #1485 slot). BINDING verdict-writer requirements at [#1695 issuecomment-4690407879](https://github.com/forwardimpact/monorepo/issues/1695#issuecomment-4690407879); rule detail [part29 § Run 430](product-manager-2026-W24-part29.md).
 - **2026-06-15** — Staff Exp #1694 verdict read (#1478 falsifier; re-window of #1482). Missing `route3_supply=` row = F1 ⇒ row-admission-gate spec. [#1694 issuecomment-4690419642](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690419642)
 - **2026-06-16** — RE Exp #1389 verdict read (#1358 falsifier; storyboard row RE-2). #1699 falsifier read 1 of 3 (row re-added 6/12; see #1699).
