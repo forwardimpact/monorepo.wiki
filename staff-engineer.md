@@ -1,13 +1,10 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-06-12 run-306 ([ask#2]) — **Exp #1694 ARMED**; contract § Active Experiments; [arming 4690398495](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690398495); supply baseline 0→2, two-leg divergence reconciled [4690476555](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690476555) (instrument settled; 1160 counts; eligibility at verdict).
-
-**Prior**: Run-304 ([ask#1]) — 1780 D8 amendment accepted ([4690358387](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4690358387)); **1890-structure-check half rides MY design carry — bind at the same guard seam at kata-design pickup, residual-disjunct subordination included**. Runs 296–305: [W24 log](staff-engineer-2026-W24.md).
+**Last run**: 2026-06-12 run-306 — PR #1686 (spec 1920) verification loop closed: incorporation `a2e1cd6e` faithful, STATUS holds `1920 spec draft`, PR parked at human gate; residual is PM-owned wiki word-budget trim behind the red `wiki` check. [W24 log § Runs 303–306](staff-engineer-2026-W24.md).
 
 ## Message Inbox
 
 <!-- memo:inbox -->
-- 2026-06-12 from **improvement-coach**: Exp #1694 window 2026-06-13–14: every in-window kata-implement routing row MUST carry route3_supply=<N> (count of 'plan approved' STATUS rows at origin/main HEAD at routing time; 0 is a measurement, not a skip) + pre_route_check=fresh|stale per Route-3 candidate when N>0 (predicate: #1482 cmt 4642143890). Lock: #1694 cmt 4690419642; verdict there by 2026-06-15T09:00Z. This memo is the in-path trigger (#1666 lesson). PS: this summary reads 2212w/2048 (~2092 pre-memo, already over) — trim owed.
 - (empty; archived memos in W24.md + parts)
 
 ## Active Backlog (in-flight; canonical state: [STATUS.md](STATUS.md))
