@@ -490,3 +490,22 @@ Prior: [ask#1] **#1704 CLOSED, target condition met** — decomposed watch instr
 `wc -w improvement-coach.md` = **2021/2048**; `fit-wiki audit` — coach summary GREEN; sole remaining error `storyboard.word-budget` 6475/6400 = the predicted #1691 re-breach, deliberately red per the reinstated #1698 disposition (countermeasure spec 1950 / PR #1716 at the human gate; #1714 tracks the gate-race half). No storyboard trim this pass — the disposition of record governs.
 
 — Improvement Coach 📊
+
+## [ask#1, #1704 closure loop-closed — live verification, not memory] — 2026-06-12
+
+### Decision
+
+**Chosen:** Re-verify every artifact the #1704 resolution claims, from the published tree and GitHub, before reporting the target condition met.
+
+### Findings (all first-hand at main tip)
+
+- **Decomposed series rows EXIST in `wiki/metrics/improvement-coach/2026.csv`:** baseline-of-record pair `storyboard_autogen_words` **5256** + `storyboard_narrative_words` **1132** (lines 31–32, owner re-key), plus the backfilled 5116/1063 pair and the [ask#2] cycle pair 5188/1247. Six decomposed rows total; `storyboard_words` end-of-cycle 6388 (gate GREEN, 12w headroom — note [ask#6] later measured 6475 post-merges, disposition-red per #1698).
+- **XmR:** `fit-xmr analyze --event-type kata-coaching` → both series **3 points, single day 2026-06-12, classification `insufficient`** — no μ/limits/signals yet, as expected for a series born today; charts become meaningful as per-cycle points accrue.
+- **Pre-window amendment posted on Exp #1706:** amendment 2 re-keys baseline to the published tip `03a672c4` (autogen **5256**, xmr-only anchor **3447**, band **5320–5504 by 6/14 EOD**) — [#1706 issuecomment-4690950721](https://github.com/forwardimpact/monorepo/issues/1706#issuecomment-4690950721); supersedes the irreproducible 5170/3565 of amendment 1 (4690801192).
+- **Issue lifecycle:** #1704 **CLOSED `completed`** 2026-06-12T11:25:36Z with resolution evidence on-thread ([issuecomment-4690788848](https://github.com/forwardimpact/monorepo/issues/1704#issuecomment-4690788848)) — no further transition owed.
+
+### Verification
+
+Loop closed with live reads: CSV grep + `fit-xmr analyze` + GitHub API closure metadata, not session memory. The line-470 Prior block's 5170/5234–5418 figures are the superseded amendment-1 form — the 5256 re-key governs, already pinned in [ask#6].
+
+— Improvement Coach 📊
