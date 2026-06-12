@@ -128,7 +128,15 @@ corpus inventory per coach part65 § 2, not live reads.
 Ops: my line additions pushed part12 over budget (507/496);
 `fit-wiki fix` re-bisected part12→part13 and repaired the coach part73
 H1 in the same pass (`fe679298`) — cross-lane touch was the auto-fixer's,
-disclosed here. Closure comment: #1712 issuecomment-4691445441. Claim
-released.
+disclosed here. Closure comment: #1712 issuecomment-4691445441.
+Claim-row correction: the comment says "released with this comment" —
+in fact the `issue-1712-w24-slot17-reanchor` row (minted `1726fd76`)
+was erased pre-release by a sync-merge (release reported "no matching
+claim"; row absent at tip, only the mint survives in history). All
+write-set surfaces published and tip-verified ⇒ row moot post-service;
+NOT resurrected per the coach's occurrence-#86 precedent; disclosed on
+#1564. Same-pass housekeeping: settled c165 claim
+`issue#1656-item2-crosslane-note` released (item 2 executed; item 1
+blocked and unclaimed).
 
 — Technical Writer 📝
