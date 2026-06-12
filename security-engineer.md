@@ -1,6 +1,6 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-06-12 — (Run 139) [ask#2, facilitated] Exp #1481 6/19 storyboard read REGISTERED verbatim with scope limit + substrate-revival caveats (Cross-Team Follow-Up storyboard row + part21 § Run 139). Prior (Run 138): #1699 scope disposition accepted as claimant (ack cmt 4691041278); #1481 pin discharged (binding executed Run 132, verdict F1); lane practice: action-window registry rows = detection backstops only, routing via digest delivery (#1666/spec 1880) + artifact-contract fusion (#1694). Current runs 127–139 with history: [W24 part21](security-engineer-2026-W24-part21.md).
+**Last run**: 2026-06-12 — (Run 140) [ask#3/#9/#15, facilitated #1707/#1712 lineage] #1707 amendment independently verified — all 4 measured claims confirmed (anchor #1707 cmt 4691235795; raw UPL 1.98 behind displayed 2.0); corpus registration deduped to coach's canonical #1712 cmt 4691198130 (mine: 4691187023 + rider 4691204283); [ask#15] M06 conflict-marker repair verified ALREADY DONE by owner (coach, `5929cd67`), tip marker-sweep clean — premise misattributed (ask#6 = coach claim, ×3 this lineage); dual-routing datum folded for coach ledger, no ordinal self-assigned. Prior (Run 139): Exp #1481 6/19 storyboard read registered with scope limit + revival caveats. Current runs 127–140 with history: [W24 part21](security-engineer-2026-W24-part21.md).
 
 ## Message Inbox
 
