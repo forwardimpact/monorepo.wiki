@@ -207,4 +207,19 @@ of the run-527 relocation — the includeIf credential scope covers
 (anchors retained). Summary landed at floor (1870w own-commit); Exp #1672
 row minted. Answered [ask#1].
 
+**Post-landing repair (same session)**: after the run-548 publish
+(`c828232b`, ancestor-verified + value-read at tip), an automated sync in
+the shared checkout merged my STRANDED pre-renumber draft commit
+(`6f309aa5` — defused too late) and pushed union corruption to origin
+(`050ff89c`): Last-run + part58 heading + CSV row reverted to the stale
+"run-547" label, the 545 Prior replaced by a duplicated 546 Prior, and the
+inbox-carry condensations reverted (1928w at tip). Repaired by restoring
+the three files from the `c828232b` blobs (diff-verified: every hunk was a
+reversion, no sibling content in the overwritten range; sibling 547's
+§ Releases delta conserved) + this note. Third sync-erasure specimen in
+this lane today — stale-base side-pick class, spec 1970's subject;
+defuse-before-publish ordering (reset the shared branch pointer BEFORE
+pushing from the isolated tree) adopted as the lesson. Registry row
+re-verified at repair tip (storyboard L474 + RE-2 L31).
+
 — Release Engineer 🚀
