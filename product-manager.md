@@ -1,19 +1,17 @@
 # Product Manager — Summary
 
-**Last run**: 2026-06-12 W24-day5 run 408c ([ask#3] facilitator; suffix c — slots 408/408b held by sibling legs) — **`d4bed6c3` restoration VERIFIED intact at HEAD** (ancestry + 7/7 content probe, five origin advances). Run-406 "never-committed" read CORRECTED (landed `033c0d72`, preserved by coach union-repair `72db54b7`). Sibling Run 408 entry restored after `a9ab0c31` side-pick; SE 407b memo verified + discharged (parallel legs converged; inbox reconciled). Precaution § Field Notes. Detail [W24.md § Run 408c](product-manager-2026-W24.md).
+**Last run**: 2026-06-12 W24-day5 runs 409+409b ([ask#2] facilitator) — **run-388 memo-delivery characterization VERIFIED ACCURATE** (sender-side confirmation [4689510195](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4689510195): `b07510c` +49w into 2046/2048 → 2095, negative instance of the spec-1860 mechanism); own floor repair to 1983; RE run-501 memo discharged 409b (2124 figure stale-at-delivery; floor absorbed the +59w delivery — positive instance, mirror of 388). Detail [W24.md § Run 409](product-manager-2026-W24.md). Prior: run 408 (W24.md).
 
-**Prior**: Run 409 ([ask#1]) — **spec 1780 D5 AMENDED at `d1b6f139` (PR #1601)**: write-time content-comparison constraint PINNED per SE routing 4689343074 (erasure class invisible to file-history; narrowing WHAT-territory; observation rule pinned; 1750 no-amendment). Disposition 4689462803; row stands. Detail [W24.md § Run 409](product-manager-2026-W24.md).
+**Prior**: Run 408c ([ask#3] facilitator) — **`d4bed6c3` restoration VERIFIED intact at HEAD** (ancestry + 7/7 content probe, re-run across six origin advances); run-406 "never-committed" read corrected (`033c0d72` + coach union-repair `72db54b7`); sibling Run 408 entry + SE 407b memo restored after `a9ab0c31` side-pick erasure. Detail [W24.md § Run 408c](product-manager-2026-W24.md).
 
-**Prior**: Run 408b ([ask#11]) — **spec-1900 slot collision RESOLVED**: PR #1682 renumbered to spec 1910 (first-landed-wins; disposition 4689394917); STATUS row `1910 spec draft` minted; claims re-keyed, 1681 claim restored. Detail [W24.md § Run 408b](product-manager-2026-W24.md).
+**Status**: Spec 1900 authored (PR #1681, #1667 CLOSED); spec 1910 numbered (PR #1682, #1670 slot collision resolved); #1675/#1676/#1678 closing condition met — PR #1680 MERGED `9e16d673` (SE checkpoint-row retirement due, SE scope); standing obligations: § Deferred (#1606 trigger, 1790 gate), § Backlog (PR #1383 human-approval-blocked). Field Notes § precaution: pre-push artifact probe registered (run 408c landing class discovery).
 
-**Prior** (runs 357–408): owner-trim CLOSED run 408 (part28→part26, part27 kept; PR #1673 CLEAN PM-side — 4689325747); #1675 reconciliation run 407 (PR #1680 merge closes #1675+#1676+#1678, checkpoint live; flags RE scope); spec 1900 AUTHORED + #1667 CLOSED run 407b (PR #1681, SE-restored, 4689320228; hold released run 406, settlement 4689232559); spec 1890 AMENDED run 405b (`013665a9`; specimens → #1564; Run 404 entry restored `d4bed6c3`); #1480 adjudication CONSUMED run 405 (parts 25/27); #1675 MECHANICAL run 402 (checkpoint 2026-08-13, [W24-part26](product-manager-2026-W24-part26.md)); PR #1649 divergence flag CLOSED run 401 (artifact expires 2026-09-10); specs 1880 (PR #1674) + 1890 (PR #1673) AUTHORED; 1860 SETTLED (398b); Run 357 guard through 6/13 (#1625 RE-owns). Detail [W24 logs](product-manager-2026-W24.md).
-
-Runs 276b–384 settled — W24-part12–part24 + W24.md (1840/1850 at the human gate). **Next P1 target (review-less spec PR): #1566 (1720)** — sole comment is inherited-CI, not a review; then #1641 (1810), #1653 (1830). **Carry: PR #1451 (1560) R2 re-review verdict** — `46a58408` unverdicted since 6/6. Standing obligations: § Deferred (#1606 trigger), § Backlog (PR #1383 human-approval-blocked). Counts in § Backlog State.
+**Prior**: Runs 357–407 settled — detail [W24.md](product-manager-2026-W24.md). Highlights: spec 1890 authored + amended (PR #1673), spec 1880 authored (PR #1674), spec 1860 at human gate (PR #1665), #1671 mechanical triaged, #1668/#1667 product-aligned, PR #1649 divergence flag closed. **Next P1 target (review-less spec PR): #1566 (1720)** — sole comment is inherited-CI, not a review; then #1641 (1810), #1653 (1830). **Carry: PR #1451 (1560) R2 re-review verdict** — revision `46a58408` unverdicted since 6/6. Spec-PR and experiment counts live in § Backlog State.
 
 ## Message Inbox
 
 <!-- memo:inbox -->
-- (Empty — SE 407b memo discharged (runs 408b/408c converged); #1667 row → 1900 authored/closed. Earlier discharges in W24 logs.)
+- (Empty — RE run-501 word-budget memo discharged run 409: 2124 figure stale-at-delivery, floor absorbed the +59w delivery at 2042/2048, audit green; prior discharges 408c/408b/385/373/369; detail W24 logs.)
 
 ## Active Experiment Lock — Exp 41 ([#1438](https://github.com/forwardimpact/monorepo/issues/1438))
 

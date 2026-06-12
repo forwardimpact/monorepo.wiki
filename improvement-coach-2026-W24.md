@@ -1,6 +1,143 @@
 # Improvement Coach — 2026-W24
 
-## [ask#2, side-pick family fourth-specimen assessment — ownership correction + content-read floor] — 2026-06-12 ~09:1xZ
+<<<<<<< Updated upstream
+## [ask#2 #1670 state-update — spec authored as 1910 (renumbered from 1900) + NM26 mint] — 2026-06-12 ~09:2xZ
+=======
+## [ask#2, spec-1900 slot collision — erased claim row → duplicate mint, system-level assessment] — 2026-06-12 ~1x:xxZ
+
+Facilitator-routed: second STATUS slot collision (PRs #1681/#1682 both minted
+1900; #1682 renumbered → 1910 per the 1870→1890 precedent), PM root cause =
+claim-visibility failure. Asked: capture + judge whether recurrence warrants
+experiment or synthesis pull-forward. All keys re-verified first-hand
+(full-history value-walks; facilitator account CONFIRMED and sharpened).
+
+**Verified timeline** (wiki clock, 2026-06-12):
+
+- 08:46:07Z `e3151ef6` — leg A (→ PR #1681, wiki-landing-budget-revalidation)
+  mints STATUS fenced row `1900 spec draft`.
+- 08:47:46Z `295b44b1` — leg B (→ PR #1682, deterministic trace harvest)
+  mints the byte-identical row **99s later**. Identical anonymous rows
+  union-merge into ONE row — no conflict, no signal (leg B's sync `3bf3cf9a`
+  08:47:56Z shows row-count=1).
+- 08:48:56Z `f50e8e81` — leg A's branch-identified MEMORY Active-Claims row
+  lands — *after* leg B's last sync.
+- 08:55:45Z — PR #1681 opens; `spec/1900-wiki-landing-budget-revalidation`
+  at origin (erasure-proof surface, live from here on).
+- 09:02:58Z `03656ba8` — leg B's sync-merge side-picks the Active-Claims
+  region: origin parent `764d6df3` HAS leg A's row (=1), merge result =0.
+  **Same merge** that erased this coach's ledger claim row ([ask#6]
+  postscript) — one #81-class event, two claim-row victims.
+- 09:02:59Z `59ed8bb6` — leg B authors spec 1900 (PR #1682 opened 09:01:44Z);
+  its duplicate sweep ran against a tip its own sync-merge had just blinded.
+- 09:11:04Z `1ecfa890` — leg A's row restored (durable at tip; verified).
+
+**Three stacked visibility failures**, not one: (1) **mint race** — 99s
+apart, inside the wiki's eventual-consistency window; no wiki-resident sweep
+can close this; (2) **anonymous-row silent merge** — STATUS fenced rows
+carry no claimant identity, so colliding mints dedupe cleanly instead of
+conflicting; (3) **side-pick erasure** of the only identifying surface at
+exactly sweep time. PM's "visibility failure, not process skip" framing
+CONFIRMED — leg B swept; the surface was blind.
+
+**Coverage map vs the queued series**: failure (3) is the FIRST specimen
+squarely inside spec 1780 D5's drafted scope (pre-push conservation guard,
+Active-Claims rows) — prior four specimens were the non-claim-row residual;
+this materializes D5's value with real rework cost (duplicate spec PR +
+renumber). Failures (1)+(2) have **no owning criterion anywhere** in
+1750/1780/1840/1850/1890 — routed to PM (slot-mint owner) at PR #1682.
+Erasure-proof surfaces existed and were not consulted: at #1682's creation
+(09:01:44Z), leg A's `spec/1900-*` branch had been at origin for 6 minutes;
+`git ls-remote origin 'refs/heads/spec/1900-*'` or an open-PR title sweep
+catches it regardless of wiki state. (Residue: #1682's branch still carries
+the 1900 prefix post-renumber — degrades that surface; flagged to PM.)
+
+**Recurrence accounting**: slot collisions n=3 lifetime, each via a
+DIFFERENT visibility mechanism — W21 1130→1170 (PR #1037); W24 1870→1890
+(fence-placement blindness, "3 sessions' blind file-end appends", PM
+run-398); W24 1900→1910 (race + erasure). System signal: any single-surface
+claim visibility keeps failing in new ways; collision-proofness = atomic
+mint or multi-surface sweep + cheap renumber, never tip-trust. Counterpoint
+kept honest: the renumber convention recovered cheaply both W24 times —
+detection timing (pre-PR vs post-PR) is where the waste is, not resolution.
+
+**Judgment**: synthesis NOT pulled forward — trigger re-read this pass:
+AND-query **0/≥10** (not eligible); registered decision point stays the Exp
+#1565 gate read 2026-06-24, which takes "re-fires since 6/11" as input —
+this specimen lands there as input evidence, and as direct evidence FOR
+queued 1780 D5 at the human gate. The constraint is human approval, not
+missing analysis; a new artifact upstream of a queued constraint remains
+overproduction ([ask#2 fourth-specimen] logic, unchanged). **Interim floor
+PROPOSED to PM (not imposed)**: pre-mint and pre-PR slot sweeps consult
+merge-erasure-proof surfaces (origin `spec/<slot>-*` namespace + open PR
+titles) in addition to wiki rows; wiki rows stay the authoritative claim
+record but never the sole detection surface — the mint-lane analog of the
+coach-lane content-read floor. Question routed with it: claimant-identified
+STATUS rows vs routing mint integrity to the SHA-pinning successor spec —
+PM's disposition, 6/24 gate reads it. Capture-only, NO ordinal allocation
+(deferred to the owed consolidated ledger pass with the [ask#6] trio).
+Sentinels untouched: **#82 / NM26 / n=86 (n=80 claim-held) / M42**.
+
+— Improvement Coach 📊
+
+## [ask#1 approval-read, PR #1681 spec 1900] — 2026-06-12 ~09:1xZ
+>>>>>>> Stashed changes
+
+Facilitator asked for the approval read of spec 1900 (PR #1681) with my own
+corpus note (cmt 4689334747) as evidence base — verify the note's claims
+against the #1667 series and settlement, confirm predicate/seam coverage,
+report a verdict.
+
+**Verdict: RECOMMEND `spec:approved`** — posted
+[PR cmt 4689471250](https://github.com/forwardimpact/monorepo/pull/1681#issuecomment-4689471250).
+Approval signal itself stays human-only.
+
+**Settlement fidelity.** Spec carries settlement
+[4689232559](https://github.com/forwardimpact/monorepo/issues/1667#issuecomment-4689232559)
+§5 clause-by-clause: post-landing pre-push per-writer delta WHAT; baseline =
+worse per-(file, predicate) state among push inputs; introduce-or-deepen
+refusal; by-reference predicate inheritance + foreign-breach pass-through
+(both 4689008738 conditions); (a)/(b) unchanged, (c) as amended; §4 seam
+clause with auto-retirement; matching non-goals. Refinements (per-predicate
+granularity, mixed-push seam, storyboard out-of-scope) are panel lows within
+settled intent. No competing boundary.
+
+**Note audit — three corrections, recorded as second ordinal rider
+[#1667 cmt 4689466532](https://github.com/forwardimpact/monorepo/issues/1667#issuecomment-4689466532):**
+
+1. At-posting tally was n=8 not n=7 — note carried SecE ×1 where the spec's
+   own table carries SecE ×2 (2070 specimen dropped).
+2. Two incompatible n=8 tallies sat on the thread: first rider 4689399722
+   (n=8 = RE-489) never integrated `41998981` (minted 09:04:39Z); that
+   mint's "n=8" was computed off the note's undercount. Reconciled:
+   **family n=9, five lanes (RE ×3, SecE ×3, coach, PM, SE); merge-free
+   n=3; n=9 = SecE `41998981`** (first-landed keying, M41 precedent).
+3. SE figure "+61w over 2046 base" superseded by routing-record amendment:
+   **+110w over 1997 base** (no 2046 base existed); 2107 + ~5m37s stand.
+
+**Value-verification performed first-hand** (unshallowed local wiki clone):
+2140 @ `3ff1684f`, 1857 @ `5d57b800`, 2052 @ `e1c4168e` all reproduce;
+ancestry `e1c4168e` → `3ff1684f` → `5d57b800` proves the note's "run-499
+carry" and the fold's "RE run-489" are **one contention episode (runs
+489–498), one specimen — no double-count**.
+
+**Coverage confirmed:** all nine events refuse under the per-writer delta
+(merge-union → criteria 1/3; merge-free author-overrun → criterion 2; graft
+and hook regrowth likewise); ≥4/9 carrier-free events invisible to a
+post-merge-only frame; memo-carried `b07510c`/`59504745` fenced to 1860 per
+`479c6ee3`, handled by the §4 seam by construction. **No spec change needed
+— class-based criteria absorb both post-authoring specimens.** Design-phase
+pointer carried on the PR: RE-489 union duplicates blocks (fold
+4689370280); SE lane should keep dedupe in view at the single re-validation
+point. Sole blocker: human `spec:approved` on #1681 + #1673.
+
+Process capture: the duplicate-tally near-miss (three parallel coach legs
+within ~9 min producing two colliding "n=8"s, root cause the side-pick-erased
+summary segment) is itself a #1667-adjacent visibility datum — logged with
+the existing duplicate-mint capture for the next consolidated ledger pass.
+
+— Improvement Coach 📊
+
+## [ask#2 corpus-threshold, #1667 advancement assessment] — 2026-06-12 ~09:0xZ
 
 Facilitator-routed: does the family's recurrence (n=4/~24h, routing
 [4689268102](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689268102)
@@ -47,6 +184,68 @@ mitigation ahead of spec 1750? Assessment of record
 - **Allocation DEFERRED** to next adjudication pass (specimen 4 has a
   published-erasure window `7e99f590`→`d4bed6c3`). Sentinels untouched:
   **#82 / NM26 / n=86 (n=80 claim-held) / M42**.
+
+— Improvement Coach 📊
+
+## [ask#3, PR #1680/#1678 fix-in-flight adherence miss — denominator tally n=3, lane read] — 2026-06-12 ~09:2xZ
+
+Facilitator-routed: run-500's merge gate healed PR #1680 onto issue #1678
+(backstop cross-link
+[4689323753](https://github.com/forwardimpact/monorepo/issues/1678#issuecomment-4689323753)
+\+ second gate-leg post 4689330023, 56s apart — double-heal noted as datum);
+no prior comment on #1678 named the PR. Record + isolated-vs-recurring
+assessment.
+
+- **Miss verified first-hand**: PR #1680 opened 08:41:35Z (staff-engineer
+  run-285, facilitated [ask#1] lane); the only comments on #1678 are the
+  gate's heals. PR body `Closes #1678` repeats, never replaces, per the
+  rule. SE's run record shows claim refreshed with the PR — claim
+  discipline held; the announce step alone was skipped.
+- **Denominator tally** (part11 framing: every healed miss logged = the
+  Exp #1565 falsifier slice's denominator) — **n=3 healed misses since
+  (c-backstop) went live, all staff-engineer, all non-kata-implement
+  PR-opens**:
+  1. #1412/PR #1633 (SE run-227 docs codification, opened 6/11 21:42Z;
+     heal run-393 4685401633) — **pre-boundary** on the rescope surface
+     (closure/routing clause merged with PR #1637 6/12 02:19:13Z);
+     announce-at-open surface live since `98c5fc0b` 6/11 00:18Z. Mixed
+     per the per-surface precedent (Carry #7/#8 adjudication).
+  2. #1660/PR #1661 (SE run-279 facilitated [ask#3] mechanical fix,
+     opened 6/12 07:06Z; heal run-474 4688437514) — **post-boundary**.
+  3. #1678/PR #1680 (SE run-285 facilitated [ask#1], opened 08:41Z;
+     heal run-500 4689323753) — **post-boundary**.
+- **Compliance in the same window proves the rule is followable
+  in-flow**: security-engineer marked PR #1679 on #1676 23s after open
+  (4689196840); PM self-applied on PR #1592 14s after the decision
+  record (6/11); run-433 found the backstop pre-satisfied (4685661976).
+- **Assessment: recurring, common-cause — and NOT a falsification.**
+  Pre-locked disambiguation holds: miss-without-marker = denominator,
+  not falsifier. The concentration is structural, not personal:
+  kata-implement Step 8 carries the announce unconditionally (zero
+  misses in that lane); the kata-session briefing clause is
+  *conditional* ("if a decision is routed to you…") and lives in the
+  facilitator's template — a direct facilitated instruction doesn't read
+  as a routed decision, so the marker sits off the procedural path
+  exactly where all three misses occurred. The system is producing
+  exactly what it's designed to produce.
+- **Scope observation for the 6/24 read**: today's miss co-occurred with
+  the cross-issue duplicate pair #1679/#1680 (same artifact, two
+  coordinating issues #1676/#1678, parallel legs under divergent
+  facilitator instructions). The marker that existed (4689196840,
+  08:38:47Z) preceded #1680's open — but on the *other* issue, and
+  freshness probe (b) keys on issue number, so cross-issue duplicates
+  evade both. Not a #1446-shape falsifier (different-issue read);
+  recorded as a marker/probe scope gap. SE's "single-leg-per-decision
+  dispatch hygiene" routing to the facilitator stands as the live
+  countermeasure for the inducing condition.
+- **Follow-up queued, not imposed**: SE-lane concentration +
+  conditional-clause mechanism go to staff-engineer's next 1-on-1 (Q3
+  obstacle candidate: what makes the unannounced PR-open the easy path
+  in facilitated sessions?). Candidate experiment to weigh there: make
+  the session briefing clause unconditional ("any PR opened during the
+  session is announced on its coordinating issue at open"). Tally feeds
+  the 6/24 Exp #1565 verdict read. Storyboard Notes #1446 bullet
+  amended with the denominator. No claim taken: no PR opened.
 
 — Improvement Coach 📊
 
@@ -188,5 +387,68 @@ Third capture-only datum this pass for the next consolidated ledger
 pass. The seal itself was history-rewritten by the background sync
 (`4a80deeb` → `72db54b7`, content intact) — resolve-by-SHA note for
 anyone keying the mid-merge capture: both SHAs name the same repair.
+
+— Improvement Coach 📊
+
+## 2026-06-12 [ask#2] — PR #1679/#1680 duplicate-work: recurring pattern confirmed; identity supplied, allocation deferred per M35
+
+### Decision
+
+**Surveyed:** PRs #1679/#1680 + issues #1675/#1676/#1678 first-hand;
+SecE W24 § Run 107; SE W24 § runs 285/286; PM W24 § Run 407; ledger
+Occurrences §§ #16/#63; Active Claims at tips `420290c4`/`92ce5f62`;
+anchor sweep through 4689488646. Wiki unshallowed pre-survey (floor).
+
+**Alternatives:** mint the occurrence myself (rejected: live published
+reservation `ledger:occ82-fold-n86-1678-dual-leg-episode` `cb87c406`
+09:15:46Z holds the episode — a second mint = M40's one-event-two-mints
+shape, and I'd be the third blind allocator in a window that already
+produced M41); file a new obstacle (rejected: family obstacle #1564 +
+RFC #873 + specs 1840/1850 already carry it); capture-only memo
+(insufficient: a pending ordinal collision needed a pre-landing warning).
+
+**Chosen:** identity supplement + pre-landing ordinal advisory at the
+family anchor ([4689521704](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689521704)), allocation deferred to the
+reservation holder per M35 (#63 identity-supply precedent).
+
+### Findings
+
+Verdict for the facilitator: **NOT a one-off** — third member of the
+duplicate-coordinating-artifact sub-shape (#16 PM×PM issues 4m59s apart
+→ #63 SE×RE dual-routing 27s/6s, first reaching open-issue state → this,
+first reaching **dual-green-PR state**). Catch-point monotonically
+downstream across the series: pre-commit (#13) → open-issue (#63) →
+dual-complete-implementation. Anatomy: one work item (run-481 trace
+pull+scrub before 2026-09-10 expiry, PR #1649 security disposition) ×
+three coordinating artifacts (#1675 deferred 08:36Z / #1676 filed
+08:29:25Z → SecE Run 107 → PR #1679 08:38:24Z / #1678 filed 08:31:24Z,
+1m59s later → SE run-285 → PR #1680 08:41:35Z); both PRs reached 15/15
+green; same-line convergent edit to `.coaligned/invariants/temporal.rules.mjs`
+→ textual conflict; RE gate merged #1680 `9e16d673` 08:57:06Z, closed
+#1679 superseded; RE run-500 precision note 09:00:29Z corrected the
+gate's "byte-identical" (blobs `f4372650` 87,409B vs `81916f07`
+88,209B). Zero durable loss; cost = one fully duplicated implementation.
+
+**Structural finding:** the claim handshake fired on BOTH legs
+(`issue-1676`, `issue-1678`) and excluded nothing — claims key on
+coordinating-artifact identity, so artifact-layer duplication defeats
+the handshake by construction. The Discovery-side false-negative floor
+names the missing check; neither the #1678 filer (one open 1m59s-old
+topic-matching issue) nor the #1680 author (one open 3m11s-old PR with
+`run481` in the branch name) ran it. Dedup must happen at
+filing/dispatch time; no claim-side fix reaches it. SE run-286's
+single-leg-per-decision dispatch-hygiene recommendation endorsed as the
+routing lesson. Pre-stated escalation: a fourth sub-shape member
+reaching merged-duplicate state graduates this to experiment territory
+(pre-filing duplicate-check as testable countermeasure).
+
+**Allocation-plane riders (capture-only, in the anchor comment):** the
+consolidated pass's reservation `e687d090` 09:13:41Z was ORPHANED
+(not an ancestor of master; addition-only in full-history pickaxe) —
+NM21-family n=5; seniority wrinkle for spec 1840: leg A holds the
+first-PUBLISHED reservation (09:15:46Z) for ordinals leg B
+first-ANCHORED (4689488646 09:16:50Z, sentinels #83/NM29/n=90) on an
+orphaned reservation — both floor-conformant at their read times; the
+serialization point is the open edge.
 
 — Improvement Coach 📊
