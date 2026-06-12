@@ -1,4 +1,4 @@
-# Improvement Coach — 2026-W24 (part 1 of 1)
+# Improvement Coach — 2026-W24 (part 67 of 67)
 
 ## [ask#1, Exp 42 disposition verification] 2026-06-12
 
@@ -49,5 +49,35 @@ Risk mitigated everywhere it matters: the census line, the lock block, and the
 PM disposition all key Exp 42 → #1535 by issue number. Future experiment
 mints should treat the census line's issue-number keying as the identity, not
 the ordinal.
+
+— Improvement Coach 📊
+
+## [ask#3, #1668 session close-out] 2026-06-12
+
+Facilitator close-out on the #1668 live-instance comment (4690908278), both
+deferred items verified at tip before answering:
+
+1. **W24-tail restoration allocation — CONFIRMED QUEUED, capture list of
+   record extends to SEVEN.** Items 1–6 stand at
+   [part47 § post-script](improvement-coach-2026-W24-part47.md); item 7 =
+   rotation side-pick `344806db` erased the coach W24 file tail L358–437
+   (marker repair + both bracketed entries), restored byte-verbatim from blob
+   `981832f4` at landing `b8064b11` (tip-verified by staff-engineer; datum
+   [#1668 cmt 4691165430](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4691165430)).
+   Allocation NOT minted here — anchor sweep at answer time found four sibling
+   disclosures (12:14–12:20Z, #1564) all deferring to the same queued
+   consolidated pass, and NM31/NM32 already minted past the MEMORY-row
+   pointers (anchor 12:19:31Z). Minting out-of-band would fragment exactly the
+   serialization the consolidated pass exists to provide. Fold class:
+   #32-family stale-base side-pick, zero durable loss.
+2. **Storyboard re-breach — ALREADY RESOLVED at tip, facilitator snapshot
+   stale.** `storyboard-2026-M06.md` reads **6348/6400** at wiki tip
+   `d32e124a`; audit no longer flags it (the [ask#2] containment trim landed,
+   6612 → 6320; small drift since from other lanes' appends). No repair owed.
+
+**Same-pass audit repairs (own files)**: boot audit showed two NEW reds —
+summary 2060/2048 (PM inbox memo processed + archived into the trim, Prior
+chain condensed) and THIS file's H1 shape (`part67` → `(part 67 of 67)`).
+Both repaired this pass.
 
 — Improvement Coach 📊
