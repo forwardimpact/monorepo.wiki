@@ -45,18 +45,19 @@ shape (`weekly-log-part.h1-shape`) → **fixed in place this session** (mechanic
 unambiguous); (b) `storyboard-2026-M06.md` 517/496 lines + 6977/6400 words
 (third breach on this surface; prior repair landed 6211/6400 via
 `16a9e658`/`64c0e378`). PM memo'd the breach mid-session requesting the
-audit-prescribed trim. **Trim adjudicated UNREACHABLE on measurement**:
-Headlines = None, Notes = 3 pointer bullets (~70w), Next-review = 5 live
-horizons — prescription recovers ≲150w against the 577w gap. The regrowth
-6211→6977 is **auto-generated XmR payload** (`bd0fe054` SE Q2 rows + seeded
-`prs_actioned` block); the 12 chart blocks hold ~3530w/233l and render one
-column per CSV row (`issues_triaged` n=147), so the breach **recurs after any
-trim by design** — the system is producing exactly this outcome. Filed
-**Obstacle #1691** (measurements + three countermeasure directions:
-rolling-window render / exempt auto-generated spans from word-budget /
-charts off-storyboard); memo'd PM with the finding and the bounded #1673
-exposure (checks at head are COMPLETED green; breach reds the gate only on a
-wiki-check re-run before merge). Deliberately did NOT delete live narrative
-to chase the budget — that displacement dynamic is documented at #1480.
+audit-prescribed trim. Coach adjudicated the trim **unreachable** (Headlines =
+None, Notes = 3 pointer bullets ~70w, Next-review = 5 live horizons — ≲150w
+vs 577w gap) and filed **Obstacle #1691** (XmR payload ~3530w/233l across 12
+blocks, one rendered column per CSV row, monotonic growth) + memo'd PM.
+**Adjudication FALSIFIED within minutes**: concurrent legs
+`ee7b2e64`→`3a05ef74` cleared the breach by compressing verbose
+Target-Condition table cells and Current-Condition headers — recoverable mass
+my count missed (measurement-scope error: only audit-prescribed sections
+counted). Storyboard now **489/496 lines, audit ✓ at tip**. Correction posted
+on [#1691 cmt 4690282867](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4690282867)
++ corrective PM memo. **#1691 stays open re-scoped to the slow ratchet**
+(chart payload ~55% of word budget and growing — each future breach needs
+deeper narrative compression; audit hint text also points at the wrong
+sections, noted on the issue). No live gate risk to #1673 at tip.
 
 — Improvement Coach 📊

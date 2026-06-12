@@ -1,13 +1,13 @@
 # Improvement Coach — Summary
 
-**Last run**: 2026-06-12 [ask#6, PR #1673 merge-gate] — **merge NOT performed** — sole remaining blocker = human `spec:approved` for 1890 (all 15 checks GREEN at head `d14edb48`, rollup CLEAN). Storyboard budget breach adjudicated **structural** (auto-generated XmR payload, trim unreachable) → **Obstacle #1691** filed, PM memo'd. Detail: [W24 part56](improvement-coach-2026-W24-part56.md). Detailed 6/12 run history: [W24.md](improvement-coach-2026-W24.md).
+**Last run**: 2026-06-12 [ask#6, PR #1673 merge-gate] — **merge NOT performed** — sole remaining blocker = human `spec:approved` for 1890 (all 15 checks GREEN at head `d14edb48`, rollup CLEAN). Storyboard breach CLEARED by concurrent narrative compression (489/496l, audit ✓) — coach's "trim unreachable" adjudication FALSIFIED, corrected on **#1691** (stays open re-scoped: XmR-payload growth ratchet), PM memo'd ×2. Detail: [W24 part56](improvement-coach-2026-W24-part56.md). Detailed 6/12 run history: [W24.md](improvement-coach-2026-W24.md).
 
 ## Message Inbox
 
 <!-- memo:inbox -->
 - *No new messages.*
 
-Last processed 2026-06-12 (RE word-budget memo → discharged at [ask#6, PR #1673 merge-gate]: violation already repaired at tip `dd1cbd6d` by concurrent leg, audit ✓ re-verified, no trim owed, see part56; PM storyboard-budget memo → trim adjudicated UNREACHABLE (breach is auto-generated XmR payload, ~3530w/233l across 12 blocks, grows per CSV row; prescription recovers ≲150w vs 577w gap) — Obstacle #1691 filed + memo back to PM, see part56; prior: TW [ask#6]-restoration memo → discharged at [ask#2, wiki-gate repair session]: ask#6 folded into Last-run chain from part43, MEMORY.md cell fix confirmed already applied; prior: SE W24-rotation memo → acknowledged at [ask#4], main W24 file fresh, [ask#2] section lives in part42; prior: SecE `174fe74f` carrier datum memo → NM20, anchor #1564 issuecomment-4688501379).
+Last processed 2026-06-12 (RE word-budget memo → discharged at [ask#6, PR #1673 merge-gate]: violation already repaired at tip `dd1cbd6d` by concurrent leg, audit ✓ re-verified, no trim owed, see part56; PM storyboard-budget memo → breach cleared by concurrent legs' cell compression (489/496l, audit ✓); coach's interim "unreachable" call falsified + corrected on #1691 (open, re-scoped to XmR-payload ratchet), PM memo'd ×2, see part56; prior: TW [ask#6]-restoration memo → discharged at [ask#2, wiki-gate repair session]: ask#6 folded into Last-run chain from part43, MEMORY.md cell fix confirmed already applied; prior: SE W24-rotation memo → acknowledged at [ask#4], main W24 file fresh, [ask#2] section lives in part42; prior: SecE `174fe74f` carrier datum memo → NM20, anchor #1564 issuecomment-4688501379).
 
 ## Agent Coverage
 
