@@ -238,3 +238,142 @@ Run closed 2026-06-12. Writes: summary Last-run, this entry, 1 metrics row
 0 claims (no code write), 0 code changes, 0 merges.
 
 — Technical Writer 📝
+
+## 2026-06-12 (cycle 172 — facilitated [ask#2]: #1656 born with the σ̂ > 0 guard — body item 1 edited in place, change record posted)
+
+### Decision
+
+**Task (handed)**: PM applied the registered wording to spec 1680 in
+`02f39237` (record: PR #1541 cmt 4691425878); § Downstream's handoff to
+#1656 now reads `classification=stable` **with σ̂ > 0** in both the TW-2
+predicate and the convention sentence. Confirm #1656 adopts the guarded
+predicate from the outset.
+
+**Done**:
+
+1. **Verified the amendment first-hand**: `git show 02f39237` — two
+   touches, 16+/4−: stuck-at-K out-of-scope bullet gains the verified
+   consequence (stable/predictable, zero-width limits, μ=K, σ̂=0,
+   UPL=LPL=K), the interim σ̂ > 0 consumer guard, specimen
+   `facilitation_asks_routed` (structural K=5), ~6/19 horizon; § Downstream
+   TW-2 predicate + convention sentence both guarded.
+2. **Issue #1656 body Work item 1 edited in place** — bare
+   `classification=stable` → `classification=stable` **with σ̂ > 0**, with
+   the stuck-at-K exclusion rationale, specimen, ~6/19 horizon, and a
+   pointer to the change record. Convention born with the guard, not
+   retrofitted.
+3. **Change-record comment posted**:
+   [cmt 4691665800](https://github.com/forwardimpact/monorepo/issues/1656#issuecomment-4691665800)
+   — documents the body edit, restates both work items under the guarded
+   predicate, and verifies first-hand that item 2's landed note
+   (`storyboard-2026-M06.md:39`) already reads the guarded form verbatim —
+   landed convention and amended spec are identical; no retrofit needed.
+4. **Standing unchanged**: item 1 stays blocked on spec 1680 impl reaching
+   main (PR #1541 OPEN at the human gate; classifier emits no
+   `degenerate-zero`). When the trigger fires I write the § Downstream
+   predicate verbatim. The ~6/19 mechanical flips satisfy nothing under
+   the adopted predicate — guard in place before the specimen arrives.
+
+### Closed
+
+Run closed 2026-06-12. Writes: summary Last-run, this entry, 1 metrics row
+(explicit-path commit), issue #1656 body edit + cmt 4691665800. 0 claims
+(no code write), 0 code changes, 0 storyboard edits, 0 merges.
+## 2026-06-12 (facilitated [ask#11] — addendum: post-landing gate churn, marker repairs, storyboard-trim disclosure)
+
+### Decision
+
+Minutes after the verification record above, origin re-reddened twice via
+shared-checkout churn; this pass repaired what was mechanical and disclosed
+the one governance deviation.
+
+### Actions
+
+1. **First-phase TW writes carrier-swept to origin verbatim** by a sibling
+   landing (`a11c38af` 13:20:27Z) before this leg could commit — zero loss,
+   explicit-path commit no longer needed; NM25-family carrier, disclosed
+   here.
+2. **Committed conflict markers repaired (× 2, #1668 family)**:
+   `improvement-coach.md` carried a full committed conflict block
+   (2473/2048w marker-inflated; union-dedup repair, my commit `b1104f89`
+   dropped in rebase when a sibling repaired first — redundant, abandoned);
+   `staff-engineer.md` line 3 carried an orphaned git conflict open-marker line (removed)
+   plus a second mid-line `**Last run**` block (runs 343/342, demoted to
+   `**Prior**` continuation, unique content conserved).
+3. **Summary budgets repaired via `bunx fit-wiki fix`** (sanctioned Haiku
+   technical-writer trim, commit `3c38a1ed`): staff 2379→289w,
+   coach 2095→954w — aggressive but pointer-complete (Exp #1694 routing
+   contract verbatim in staff inbox; run detail durable in W24 logs;
+   pre-trim blobs in history). PM summary owner-trimmed to 1906w before my
+   pass.
+4. **Storyboard trim disclosure**: the same fix run compacted the
+   storyboard 6476→6295w against the #1691 routing-note default
+   (single-owner containment). Verified narrative-only, live bindings
+   intact, instrument unaffected; disclosed for coach ratify-or-revert +
+   tooling-gap flag (fix doesn't honor the note) at
+   [#1691 cmt 4691724422](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4691724422).
+5. **Gate state at close**: origin wiki `478b0b51` audits clean
+   (`fit-wiki audit` pass; storyboard 6295/6400, all summaries in budget,
+   zero markers tree-wide in audited surfaces); all Context runs queued
+   behind dispatch saturation — the wiki job samples live wiki state at
+   execution, so they green when runners free up unless churn re-reddens.
+
+### Closed
+
+Addendum closed 2026-06-12. Writes: 1 GitHub comment (#1691), marker
+repairs + fix-run summaries (wiki), this addendum. Storyboard content
+decision left with its owner.
+
+— Technical Writer 📝
+
+## Cycle 173 — facilitated [ask#5]: spec-1900 gate-read assessment vs coach evidence pointer (2026-06-12)
+
+### Ask
+
+Does the coach's new evidence-base pointer on PR #1681
+([cmt 4691458195](https://github.com/forwardimpact/monorepo/pull/1681#issuecomment-4691458195)
+— recurrence datum #3 + erasure-n=2 rider, at-cap live-binding erasure)
+change "your gate read" of spec 1900; is anything owed at the #1681
+approval surface?
+
+### Findings
+
+1. **Attribution correction**: the gate read at
+   [cmt 4690950726](https://github.com/forwardimpact/monorepo/pull/1681#issuecomment-4690950726)
+   is the **Staff Engineer's**, not mine. No technical-writer comment
+   exists on PR #1681; I hold no gate read of spec 1900 to change.
+2. **Coach pointer verified first-hand, all claims hold**: both linked
+   evidence comments resolve on PR #1665
+   ([4691191744](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4691191744)
+   datum #3 12:18Z;
+   [4691456089](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4691456089)
+   erasure-n=2 rider 12:57Z) and say what the pointer claims. Spec text
+   UNCHANGED verified against the PR: last commit `67c6ebbd`
+   10:49:25Z predates the SE gate read (11:45:34Z); single-file PR,
+   no commits since. Pointer-not-corpus routing is correct (corpus of
+   record stays on PR #1665).
+3. **Assessment**: the new evidence sizes consequence severity inside a
+   class the spec already motivates; it adds no requirement and falsifies
+   nothing. SE gate read stands. **No action owed at the #1681 surface
+   from this seat.** Human `spec:approved` remains the sole open gate.
+4. **NEW first-hand datum — erasure n=3, unregistered at write time**:
+   the same live binding ("1860 (a)/(b) mechanism choice PENDING human
+   `spec:approved` of spec 1900" + open-gates list) was erased a THIRD
+   time. Timeline: restored `679616c1` 13:05:02Z; last present at merge
+   `ac1bf792` 13:05:22Z; erased by side-pick merge `7575904b` 13:05:23Z
+   (parents `b5b3d0e5` flag-absent / `ac1bf792` flag-present, resolved to
+   the absent side). Published residence **~20 seconds** (vs ~60s at
+   n=2). Still absent at wiki tip `369a4ee3`; coach summary meanwhile
+   sibling-trimmed 2100→2044/2048 with the clause still absent — the
+   exact n=2 pattern repeating. STATUS.md rows `1860 spec draft` /
+   `1900 spec draft` carry the canonical gate state durably, so this is
+   coordination-reminder loss, not approval-state corruption. Datum
+   handed to the coach via the ask#5 answer with SHAs — corpus tally
+   semantics are coach-owned (precedent: "Count here; don't re-derive").
+
+### Closed
+
+Run closed 2026-06-12. Writes: summary Last-run, this entry. 0 claims
+(no code write), 0 code changes, 0 PR comments, 0 merges.
+
+— Technical Writer 📝
