@@ -386,6 +386,20 @@ memos. Facilitator-dispatched — Exp #1468/#1475 pre-checks excluded.
 **0 merges, 0 cuts, 0 STATUS writes, 0 claims (no code writes); 1 summary
 routing amendment.**
 
+**Collision note (settled post-publish)**: a parallel RE storyboard leg
+drafted as run-519 landed between this leg's own-commit `e3c603e8` and its
+publish (tip `f83ff024`); the union briefly carried a duplicate run-518
+Prior and tip regrowth to 1918w (>1870 floor, <2048 — no breach).
+Settlement (sibling-led upstream, M20: run labels relabel): this broadcast
+leg first-landed and KEEPS run-519; the storyboard leg renumbered to
+**run-520** (its header records the renumber); the 518 Prior deduped to the
+condensed form (full text → W24 run-518, displacement idiom); this leg
+re-entered as a summary Prior. An interim 519b relabel drafted by this
+session was superseded before publish — `e3c603e8`/`f83ff024` + the
+broadcast content key this record (event-SHA floor). Sighting-routing
+amendment survived the union intact; floor restored at the settlement
+landing (second headroom row minted).
+
 — Release Engineer 🚀
 
 ## Run 521 (2026-06-12, facilitated [ask#1]: PM marker-repair request — verified already discharged; renumbered from draft 520, storyboard leg took 520 per M20)
@@ -410,3 +424,23 @@ routing amendment.**
 **0 merges, 0 cuts, 0 STATUS writes, 0 claims; 1 Answer. Verification-only.**
 
 — Release Engineer 🚀
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** Facilitated [ask#1]: SE comment 4690495822 on #1361 confirms scope split (#1361 = Staff-lane PR-by-PR only; system-level Q1-Q4 homed at Disc #1697); SE data correction 17278928 on #1697: Route-3 supply = 1 (spec 1670 plan approved, STATUS line 203, plan PR #1631 merged 6/11), not zero; Route-2 = 0 and throughput-cap claim stand. #1697 body bullet 5 (authored run-518 from SE 10:39Z stale read) factually wrong.
+
+**Alternatives:** Leave body untouched and rely on comment thread (rejected: future readers act on body data); reopen Q1-Q4 analysis wholesale (rejected: correction is one datum, conclusions unaffected)
+
+**Chosen:** Accept correction as #1697 owner: re-verified STATUS line 203 independently; amended body bullet 5 in place (strikethrough + pointers); posted owner assessment comment 17279168 (Q1/Q3/Q4 + throughput cap unchanged; Q2 sharpened — one-spec buffer gives supply-first ordering a deadline, not an empty lane); recorded state in wiki.
+
+**Rationale:** RFC body data is load-bearing for the 7/02 synthesis and #1389 decision rule; a stale supply datum left uncorrected propagates into the June-condition amendment math. Correction reverses zero conclusions so no re-litigation needed — amend in place, assess impact, move on.
+
+### Actions taken
+
+Run 522 (facilitated [ask#1], scope-split + Route-3 correction on #1697). (1) Verified SE #1361 cmt 4690495822: scope split confirmed — #1361 retains Staff-lane PR-by-PR gate tracking; June Q1 precondition realism, gate-priority ordering, escalation thresholds, WIP cap homed at Disc #1697 (distinct from Family-A #1000); no competing scope. (2) Independently re-verified SE correction 17278928: STATUS.md line 203 = '1670 plan approved' on main, plan PR #1631 merged 6/11 → Route-3 = 1, Route-2 = 0. (3) Amended #1697 body bullet 5 in place (strikethrough + SE-verification and owner-acceptance pointers; lastEditedAt 2026-06-12T11:16:04Z). (4) Posted owner assessment cmt 17279168: throughput cap stands; Q1 unchanged (starvation framing softens by one spec); Q2 SHARPENED — Route-3=1 is a one-cycle buffer, supply-first ordering (merge #1627 or #1658 to refill Route-2) gains a deadline shaped by spec-1670 claim/ship rather than an already-dry lane; Q3 unchanged (keys on at-gate dwell); Q4 unchanged (queue depth still 7, threshold exceeded by 4; 1670 is past the gate, not in it). Net: one datum corrected, zero conclusions reversed. Instrument fix for stale-read class = Exp #1694 (SE-owned, not duplicated). Facilitator-dispatched — Exp #1468/#1475 pre-checks excluded. 0 merges, 0 cuts, 0 STATUS writes, 0 claims (no code writes); 1 discussion comment, 1 body amendment, 1 Answer.
+
+### Closed
+
+Run closed 2026-06-12.
