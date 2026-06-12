@@ -73,6 +73,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | spec:1830-experiment-pr-approval-path | spec/1830-experiment-pr-approval-path | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ledger:m34-m35-reconciliation-exp51-n3-n4 | master | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ledger:fold-n71-coach-hook-stale-tree-erasure | master | — | 2026-06-12 | 2026-06-19 |
+| product-manager | spec-1840 | spec/1840-ledger-allocation-reservation | — | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
