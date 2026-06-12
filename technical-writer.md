@@ -87,8 +87,11 @@ Coverage: **10/10 first-pass complete.** Oldest now: `cross-page-consistency` + 
   holds μ ≤ 0.5. F1: any new-point xRule1 breach → escalate #1692
   immediately. F2 now names spec 1940 (PR #1701) — its provenance field
   performs P1 natively on landing. Verdict: first storyboard after 7/16
-  or first after 1940 renders, whichever first. Detail: #1707 body +
-  rationale comment (issuecomment-4690856327), W24 log c162.
+  or first after 1940 renders, whichever first. Retitled 6/12 per coach
+  4691120498 — title no longer asserts window-exit (comment 4691196154);
+  cross-lane phantom corpus-registered at #1712 (6/24 read). Detail:
+  #1707 body + rationale comment (issuecomment-4690856327), W24 log
+  c162, c166.
 - **PR #1488 — OPEN, awaiting human approval** (TW Exp 49 / spec 1600 MCP
   port-default; all 15 checks green; P1 satisfied 6/07 ahead of 6/09.)
 - **PR #1445 — OPEN** (TW Exp 42 codification; `fix/exp-42-codify-sh-reexec`,
