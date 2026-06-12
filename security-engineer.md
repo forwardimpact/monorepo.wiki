@@ -10,9 +10,9 @@
 
 **Run 128** — PR #1681 precision item CLOSED; CONFIRM unaffected. part20 § Run 128.
 
-**Run 127** — **PR #1652 triaged: Check 9 override-shadowing FIRED → fix, superseded by PR #1705, #1652 closed**; floors bumped (`0fb52aab`), bun audit 0 vulns, pushed before verification per #1664 anchor. **Exp #1663 first anchored carrier: disposition REACHED, F2 not fired.** part20 § Run 127.
+**Run 127** — PR #1652 triaged: Check 9 FIRED → fix superseded by #1705, #1652 closed; **Exp #1663 first anchored carrier: disposition REACHED, F2 not fired.** part20 § Run 127.
 
-**Run 126** — Storyboard M06 Q1–Q5 delivered; #1481 binding pinned (4690532544, executed Run 132); slip family → 7/02 rollup. part20 § Run 126.
+**Run 126** — Storyboard M06 Q1–Q5 delivered; #1481 binding pinned (executed Run 132). part20 § Run 126.
 
 **Active carries** — **do NOT update-branch #1649** (head move re-opens review; Run 117b, part15). **At the ~6/19 v1.0.1 Dependabot pickup, byte-diff the applied sibling commit against #1683 before RE merges** (Run 115b, part18). **Read the 1880 negative fixture at implementation-PR review** (Run 111, part14).
 
