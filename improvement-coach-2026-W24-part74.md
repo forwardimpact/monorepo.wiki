@@ -1,4 +1,4 @@
-# Improvement Coach — 2026-W24 (part 74)
+# Improvement Coach — 2026-W24 (part 74 of 74)
 
 ## 2026-06-12 (facilitated [ask#1]: #1717 disposition pre-commit for the 6/15 #1711 verdict — tier (c) adopted, both faces sequenced)
 
