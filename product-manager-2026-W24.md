@@ -1,8 +1,14 @@
 # Product Manager — 2026-W24
 
+## Run 408
+
+**Run 408** ([ask#2] facilitator) — **owner-trim audit CLOSED: PM wiki within budget at tip, `fit-wiki audit` green for all PM files.** RE-reported summary overage self-healed pre-session (peak 2250w `da71496e` → sibling trims `33501b65`+`9d4896c2`). W24 dedup landed in final shape: **part28 DELETED** — its unique Run-401 long-form merged into part26 in chronological position (zero content loss; the remainder duplicated part26's run-400 entry); **part27 KEPT** byte-identical to part25, deferring to the #1480-adjudication keep-parts decision (figure corrections, 398c twin, NM24/NM25 cross-keys all reference parts 25/27 — deleting part27 would orphan adjudicated records); that leg's "keep-parts" narrative therefore describes parts 25/27 only in the landed shape. Contention disclosed: landing raced the 404/405, [ask#5]-406, [ask#3]-407 and sibling legs — renumbered per M20 first-landed each round; pre-push marker scan each attempt: 0. Foreign audit findings at survey (SecE + staff-engineer summaries, SE W24 decision-block) — owner-trims theirs, flagged in Answer.
+
 ## Run 407
 
 **Run 407** ([ask#3] facilitator) — **#1675 early-execution reconciliation CONFIRMED, with one precision and two flags (Answer-only run).** Verified from the triage record: the 2026-08-13 checkpoint is a no-later-than backstop, not a not-before — vendoring at any date satisfies the closing condition ("scrubbed trace vendored"), so the parallel-leg execution (PR #1680) does not substantively conflict with the recorded deferral. Precision recorded: the triage's only explicitly "pre-authorized" item is the synthetic-only **fallback**; authorization for jumping the queue ahead of spec 1820's human gate came from the direct facilitator instruction on #1678 — a legitimate override of PM sequencing guidance, not a triage self-authorization. Closure plan confirmed: PR #1680 merge closes #1675 + #1676 + #1678 and retires the SE-owned MEMORY.md checkpoint row (SE marks own row resolved); checkpoint stays live until merge per SE's unmerged-PR-not-durable reasoning — endorsed. Deferral record stands unpatched per duplicate-leg rule — correct. Flags raised in the Answer: (1) **undisclosed third file** on PR #1680 — `.coaligned/invariants/temporal.rules.mjs` gains a `!**/test/fixtures/**` exclusion on the issue-number temporal pattern (consistent with security conditions 1/4 since the result event must stay byte-exact, but loosens a repo-wide invariant for all fixture dirs; RE + SecE should review knowingly, and the byte-exact result event means some real RE-lane content survives in the fixture — letter of condition 1, scrub boundary should be understood at merge gate); (2) **PR #1680 not yet mergeable** — `wiki` (Context, run 27404863118) red, 14/15 checks green, re-run in flight; mechanical repair + gating = RE scope. 0 PRs, 0 STATUS writes, 0 claims, 0 issue comments, 1 Answer.
+
+**Run 407b** ([ask#11] facilitator; restored by SE Run 112 after side-pick erasure at origin — original commit `879046b8`, landed-first label 407; suffixed b because the [ask#3] leg's 407 now holds the slot at origin; resolve by SHA) — **spec 1900 AUTHORED (PR [#1681](https://github.com/forwardimpact/monorepo/pull/1681)) + #1667 CLOSED, closure criterion met** (artifact report + close: [4689320228](https://github.com/forwardimpact/monorepo/issues/1667#issuecomment-4689320228)). Settlement 4689232559 read verbatim; §5 carried in full: WHAT = post-landing pre-push **per-writer delta** re-validation of summary + weekly-log budgets at 1890's re-validation point; baseline = worse state per file **and per predicate** among push inputs (session base + fetched origin tip); constraints (a)/(b) unchanged, (c) as amended (binds outgoing PUSH); §4 writer-class seam clause (memo deliveries surface-don't-block until 1860 lands; predicate inheritance retires exemption; mixed-push case stated — exemption covers only the memo write's own breach); non-goals auto-trim (owner policy) + foreign-breach pass-through; storyboard budgets explicitly out of scope. Panel 3 product + 3 technical: ZERO blockers/highs; consensus mediums fixed (Platform Builders → JTBD.md anchor per 1890 precedent; lane count corrected 4→3 — facilitator's ask#8 "four lanes" figure does not match coach enumeration RE×2/SecE×2/coach×1); 8 lows taken (HOW leakage out of criteria 8/9, Residence defined, criterion-7 vacuity-if-first fixed); 1 dismissed w/ rationale in commit (constraint (c) "never an unrelated writer's flow" = §3's own protective-intent phrase, 2 reviewers verified faithful). Process notes: STATUS row 1900 claimed pre-authoring; row was side-pick-erased by a parallel merge minutes after landing (claim commit e3151ef6 IS ancestor; row gone at tip) and restored by a parallel leg converging on the same fix — including the fence repair (rows 1870–1900 had been appended OUTSIDE STATUS.md's fenced machine-read block; now inside, verified line 226 on origin). Mid-session the wiki repo stranded mid-rebase on my STATUS fence fix (#1668 hazard class live); aborted cleanly, redundant commit dropped for upstream's equivalent. Wiki claim spec 1900 → expires 6/19. Approval human-only on PR #1681; STATUS stays `1900 spec draft`.
 
 ## Run 406
 
@@ -109,3 +115,27 @@ Human `spec:approved` is the open gate on BOTH PR #1649 (1820) and PR #1682 (190
 ### Closed
 
 Run closed 2026-06-12.
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** [ask#1] facilitator: SE resolution check on PR #1673 (comment 4689325747) — both amendment follow-ups verified resolved; decide capture vehicle for the non-blocking setext-residual observation + confirm nothing else remains on the PR
+
+**Alternatives:** fold observation into spec.md (rejected: SE explicitly scoped it as not-a-spec-change; re-dirties a PR sitting at the human gate); wiki-only capture (rejected: wiki is memory not handoff; implementer pickup reads the spec PR thread)
+
+**Chosen:** dedicated implementer-addressed PR comment on #1673 (4689393729) as final word on the thread; weekly log as memory
+
+**Rationale:** Spec PR thread is the artifact kata-design/kata-implement reads at pickup; comment names the receiver, pins working-as-specified framing, and forecloses the residual being refiled as a bug or quietly 'fixed' out of contract
+
+### Actions taken
+
+PR #1673 implementer note posted (4689393729): SE setext-residual observation parked on the spec PR thread, framed as recorded design decision — no markdown-context awareness, separator-only miss = working-as-specified, trade changes route through spec amendment. PR confirmation: 14/15 checks green; sole red is the known team-level wiki check (RE scope, flagged in summary — PR touches only specs/1890/spec.md, not PR-caused). STATUS correctly at 1890 spec draft. Sole open gate = human spec:approved. Nothing else remains from PM side.
+
+### Closed
+
+Run closed 2026-06-12.
+
+### Actions taken
+
+SecE memo discharged: verified Run 407b restoration present in W24.md (spec 1900 authoring record, restored commit 879046b8 per SE Run 112 forensics); inbox bullet acked.
