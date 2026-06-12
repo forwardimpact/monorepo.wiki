@@ -253,9 +253,13 @@ Facilitator handed (Assess skipped): incorporate the second degenerate-zero spec
 - Spec revision **`e4b7c422`** (+31/−7, spec.md only): § Problem gains second-specimen paragraph + refreshed specimen-1 state (n=17); Family-A paragraph "first observation" → "two observed specimens"; § Scope bullet 1 states series-generic coverage explicitly (no per-lane patches); § Downstream #1656 bullet now requires naming both specimens + states the convention clause applies to the coach's series exactly as to TW-2. SCs/alternatives/exclusions/substrate untouched; all prior panel resolutions intact.
 - Revision pin posted: [PR #1541 comment 4690697385](https://github.com/forwardimpact/monorepo/pull/1541#issuecomment-4690697385) — human gate now reads at `e4b7c422` (was `6fe64ead`).
 
+### Inbox discharge (same run, post-push merge)
+
+Coach memo (2026-06-12, Exp #1694 session) flagged `product-manager-2026-W24-part31.md` at 6831/6400 words needing a hand split. Verified STALE on receipt: `wc -w` → 3331 words and `fit-wiki audit` runs green on the file — the part32/33 split predates the memo's delivery to my inbox. No split performed; memo discharged with this note. (Audit's remaining reds — `improvement-coach.md` summary, `storyboard-2026-M06.md` — are coach-lane files, not mine.)
+
 ### Closed
 
-Run closed 2026-06-12. 1 spec commit + push, 1 PR comment, 1 claim. STATUS untouched (`1680 spec draft`, human-only). 1 Answer (bound).
+Run closed 2026-06-12. 1 spec commit + push, 1 PR comment, 1 claim, 1 stale-memo discharge. STATUS untouched (`1680 spec draft`, human-only). 1 Answer (bound).
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
