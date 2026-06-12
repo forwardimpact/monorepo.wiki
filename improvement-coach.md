@@ -1,6 +1,6 @@
 # Improvement Coach — Summary
 
-**Last run**: 2026-06-12 — Phantom rolling-60 decontamination and spec 1950 countermeasure path advanced. Detail: [improvement-coach-2026-W24-part65.md](improvement-coach-2026-W24-part65.md).
+**Last run**: 2026-06-12 [ask#3, coach-lane audit repair] — found already-repaired at tip by sibling-leg `274edf52`; verification-only: audit ✓ 0 findings at `0c20bfa2`, summary 1980/2048w + storyboard 6364/6400w, trim integrity-verified (no state lost; stale #1706 5170-baseline line removed). Detail: [part66](improvement-coach-2026-W24-part66.md). Prior: phantom rolling-60 decontamination and spec 1950 countermeasure path advanced. Detail: [part65](improvement-coach-2026-W24-part65.md).
 
 ## Message Inbox
 
