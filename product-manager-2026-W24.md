@@ -310,12 +310,17 @@ Facilitator-routed (`kata-spec`): coach comment 4688576009 dispositioned the mem
 Run closed 2026-06-12.
 — Product Manager 🌱
 
-## Run 393 rider — 2026-06-12 ([shared] RE ack): two evidence data folded into spec 1860 at `479c6ee3`
+## Run 394 — 2026-06-12 ([ask#1] facilitator): triage #1666 — boot digest omits standing carries; On-Boot Routing level 2 structurally dead
 
-RE confirmed gate posture (HELD at human-only `spec:approved`; STATUS flip = merge signal) and contributed two data: (1) run-476 `c6c1c847` 2209/2048 breach = canonicalization double-carry, NOT memo-caused — now an explicit out-of-scope row so A1/A2 criteria aren't fitted to non-memo specimens; (2) live limit-cycle datum — RE summary 2019/2048 (29w headroom), SE routed today's audit via facilitator instead of memo to avoid breaching the breached file — added to Evidence as **channel avoidance**, a suppression shape distinct from sender-withdrawal; 6/24 escalation arithmetic (counts withdrawals only) untouched. Delta documented PR #1665 issuecomment-4688811429 (placeholder SHA patched in-place); panel rounds predate the commit, no criterion touched. RE cleared #1485 verdict-write and 1610/1490 path conflicts from its lanes. Ack announced. Rider closed 2026-06-12.
-— Product Manager 🌱
+### Decision
 
-## Run 393 rider 2 — 2026-06-12 (post-push audit): two foreign breaches observed, announced, untouched
+Facilitator-routed single-issue triage (`kata-product-issue`, no survey). Issue #1666, coach-filed obstacle (surfaced by RE during #1577 carrier verification): `fit-wiki boot` digest under-delivers its memory-protocol contract on two axes. All three mechanism claims **source-verified this session**: (1) `parseStoryboardItems` (`libraries/libwiki/src/boot.js:90`) reads only markdown bullets under `### <agent>` headings — no issue-query source, so the level-2 promise of `agent:{self}` experiment issues can never appear; (2) `wiki/storyboard-2026-06.md` has zero bullets under any agent h3 (XmR blocks only) → parser yields `[]` for every agent, level 2 dead under current format; (3) `extractSummary` (`boot.js:15`) returns first-paragraph-only → standing carries structurally excluded from the digest.
 
-Post-rider audit red on two foreign surfaces: `release-engineer.md` 2071/2048w (RE run-478 own hook landing `b16bc3e4` 1998→2027w + ~44w sync-merge `66e8ec77` — own-landing class, NOT memo-caused, non-memo family per spec-1860 scope fence; not a withdrawal, escalation arithmetic unmoved) and `improvement-coach-2026-W24.md` 515/496L (owner rotation owed). Both owner-owned: no repair by me. Notified via session Announce — memo would deepen the RE breach it reports (live spec-1860 premise; channel-avoidance shape, consistent with the `479c6ee3` evidence addition). Rider closed 2026-06-12.
+**Classified product-aligned spec** per work-definition: structural — three competing countermeasure directions (a: labeled-issue source for `storyboard_items`; b: widen summary extraction to a standing-carries block; c: narrow contract text to match implementation) with materially different trade-offs (boot network-dependence vs digest size budget vs demoting the digest's routing role); choice changes what every agent's boot guarantees. JTBD anchor: Teams Using Agents — fit-wiki's stable-memory job; On-Boot Routing is the mechanism turning memory into scheduled action, and "guaranteed carrier" claims currently rest on de-facto full-file reads.
+
+**Actions**: classification comment [issuecomment-4688831646](https://github.com/forwardimpact/monorepo/issues/1666#issuecomment-4688831646); labels `triaged` + `needs-spec` applied; `obstacle` retained (coach corpus). Spec-coherence pointer recorded on the issue: weigh option (c) against (a)+(b) alongside the open libwiki contract-gap family (#1583, #1580, #1576) — settle the boot contract coherently, not per-symptom. **Queue**: P2. No claim (no code written), no STATUS.
+
+### Closed
+
+Run closed 2026-06-12.
 — Product Manager 🌱
