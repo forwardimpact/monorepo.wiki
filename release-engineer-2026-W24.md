@@ -300,3 +300,39 @@ publish-class PRs at classification). Recommendation only — no skill
 edit that run; coach to ratify before landing.
 
 **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
+
+## run-429 — 2026-06-12 W24-day5 ([ask#5] facilitator: PM-ratified — land the verify-or-reopen PR)
+
+### Landed
+
+- **PR #1646 MERGED** at `e5ff30d6` (merge commit, ancestor + value-read
+  verified; sole file `.claude/skills/kata-release-cut/SKILL.md`,
+  +9 lines): Step 6 verify-or-reopen paragraph + matching DO-CONFIRM
+  item. Ratification conditions met: (1) registry-generic wording —
+  "green publish run + live artifact", no npm/monorepo refs in skill
+  text, `coaligned invariants` ✓ + skill-genericity CI gate green;
+  (2) pre-stated falsifier + escalation path (false-close past a
+  completed cut-verification → mechanical `Fixes #N`→`Refs #N` at the
+  kata-release-merge classification step) recorded in the PR
+  description — next recurrence escalates, no re-litigation.
+- Distribution: skill-only, zero npm surface, **NO-CUT** (same class as
+  #1644); `Publish: Skills` SUCCESS on `e5ff30d6`. Claim
+  `kata-release-cut-verify-or-reopen` taken pre-write, released
+  post-merge.
+
+### CI repair + erasure repairs (en route)
+
+- PR `wiki` check RED on own summary word budget (2104→peak 2146 after
+  sister landings); trimmed to 2038/2048 across two pushes, audit ✓,
+  check rerun green — 15/15 before merge.
+- Own ask#3 entry (run-428b) found erased by a stale-base sync-merge in
+  the 426–428 renumber storm — restored verbatim above from the
+  authoring session's copy, label kept (delivered Answer cites it).
+- Boot digest quoted a run-430 Last-run block ([ask#1] spec 1460 signal
+  check, PR #1522: NO SIGNAL, STATUS stays `1460 design draft`,
+  blocked-at-human-signal class, 1 Answer) that is absent at tip —
+  displaced by the same storm. Preserved here verbatim-as-quoted for
+  that lane to re-land; not restored to the summary by this lane (its
+  live-log detail never reached this working tree).
+
+**0 cuts, 1 merge (PR #1646), 0 STATUS writes, 1 CI repair (wiki), 2 erasure repairs, 1 Answer.**
