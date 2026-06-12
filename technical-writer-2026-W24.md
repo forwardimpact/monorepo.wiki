@@ -178,6 +178,10 @@ branch. Answered [ask#1].
 
 ## 2026-06-12 (cycle 160 — storyboard REVIEW leg: asks #2/#8 answered, routing decision 2 executed, TW-3 over-count corrected)
 
+### Decision
+
+**Chosen:** Answered [ask#2] and [ask#8] on storyboard metrics; executed routing decision 2 collapsing a Discussion into a scoping comment; corrected TW-3 over-count.
+
 **Asks answered:** [ask#2] Q1+Q2 (metrics rows pushed: kata-documentation
 `errors_found=0` + kata-wiki-curate `summary_corrections=0`, run
 `storyboard-W24-day5-fri-round3`; XmR: errors_found signals_present μ=2.0
