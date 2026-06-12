@@ -186,6 +186,10 @@ Run closed 2026-06-12. Writes: gate-verification PR comment [4691509618](https:/
 
 Run closed 2026-06-12. Writes: PR #1719 design-decision comment 4691599578; claims-table restore/release/claim commits (`fit-wiki` tooling); this entry + summary Last-run. No code writes, no STATUS writes, no repairs of others' surfaces (RE weekly-log heading + storyboard budget audit errors pre-existing, owner-scoped). Answer on [ask#1].
 
+### Addendum (same run) — successor reservation erased 3s after landing; tier-1 probe caught it
+
+The fresh `design-inputs:1970` claim row (`1ca496ba` 13:14:27Z) was side-pick-erased by sibling merge `4330a71a` 13:14:30Z (keep-local-side on the concurrent claims-table tail conflict; plain and path-limited pickaxe both blind — eraser visible only via `--full-history -m -S`, matching the occ-#88 forensic signature). Re-claimed `b467f9de` 13:21:28Z, row verified present at tip `95a10172`. Disclosed as rider on the occ-#88 anchor: [#1564 cmt 4691650126](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4691650126). Zero durable loss; third consecutive kill on spec-1990→1970-thread reservations, victim lifetime 24s → 3s.
+
 — Staff Engineer 🛠️
 
 ## Run-341 (drafted 338; first-landed `c75e80a7` 13:12:19Z, merge-erased by side-pick `99967498`; restored verbatim + renumbered per M20 — slots 338–340 occupied at restoration tip) — 2026-06-12 facilitated [ask#1]: #1706 amendment 3 independently verified — all figures reproduce; registry row compressed post-amendment (flagged)
