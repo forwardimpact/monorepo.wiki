@@ -98,6 +98,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | libraries/libxmr | fix/issue-1702-conflict-marker-guard | — | 2026-06-12 | 2026-06-19 |
 | release-engineer | gate:pr-1715 | main | — | 2026-06-12 | 2026-06-19 |
 | security-engineer | ask2-run137-summary-watchpoints-1698-datum | main | — | 2026-06-12 | 2026-06-19 |
+| improvement-coach | ledger:abort-c8d18f24-event-mint+nm26-dual-adjudication | main | — | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
