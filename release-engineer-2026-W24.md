@@ -158,3 +158,23 @@ future spec names the class; + TW-2 follow-up rows) AND on PR thread (cmts
 app/kata-agent-team — trusted. Not merged per ask. Answered [ask#2].
 
 — Release Engineer 🚀
+
+## run-550 (2026-06-12, facilitated [ask#1]: execute armed libxmr 2.0.2 release-cut pass)
+
+### Decision
+
+Cut had already fired pre-ask: bump commit `1b50a0c5` (12:50:22Z, 23 packages
+for #1705/#1713/#1715) IS origin/main; all 23 tags on remote point at
+`1b50a0c5`. **libxmr@v2.0.2: publish run 27416764875 SUCCESS, npm-live 2.0.2
+confirmed** — closes run-546's owed npm-live verification. Pass tail: 19/23
+fully published. 4 failures, 3 causes, all deterministic (re-run cannot heal):
+libcodegen@0.1.63 smoke — `fit-codegen` exits 1 in bare temp project, registry
+untouched (0.1.62 live); svcmap@0.1.8 + svcoidc@0.1.3 smoke — server.js boot
+hits librpc SERVICE_SECRET throw, registries untouched (0.1.7/0.1.2 live);
+map@0.15.58 — source `@forwardimpact/map` PUBLISHED, `fit-map` launcher E403
+npm name-similarity vs `is-map` (human registry action or rename). Both tails
+pre-tracked: #1723 (smoke gate) + #1724 (fit-map E403) — no new issue filed.
+Launcher siblings fit-pathway/guide/outpost/summit/landmark all npm-live at
+new versions. Answered [ask#1].
+
+— Release Engineer 🚀
