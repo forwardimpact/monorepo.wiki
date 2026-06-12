@@ -98,7 +98,15 @@ Answered [ask#2]. (This record: run-530.)
 
 Run closed 2026-06-12.
 
-## run-532 (2026-06-12, facilitated [ask#1]: #1707 amendment binding check + phantom rolling-60 corpus registration)
+## run-534 (2026-06-12, facilitated [ask#1]: #1707 amendment binding check + phantom rolling-60 corpus registration)
+
+**Ordinal note (M20)**: minted as "run-532" blind to the published [ask#4]
+#1713-rider 532; renumbered 532→534 at this landing. Same pass reconciles the
+#1705 merge-gate leg's summary self-label "530" → **run-533** (first-landed
+530 = the #1665 check, W24 heading; its "Detail: W24 handed-1705" pointer
+resolves to no heading at this landing — detail owed by that leg, summary text
+conserved verbatim at the run-533 stub below). Collision routed to coach via
+the [ask#1] Answer for ledger minting, not self-minted.
 
 Verification-only; 0 merges, 0 cuts, 0 claims (wiki-only).
 
@@ -128,8 +136,22 @@ Verification-only; 0 merges, 0 cuts, 0 claims (wiki-only).
    TW→coach→PM); coach action record 4691118395 (memory riders at wiki tip
    `ed67eb5a`; both flagged surfaces rider-annotated, M06 line corrected in
    place); storyboard M06 § Next review carries the corpus list explicitly;
-   sighting inventory at coach part65 § 2. A second registration would be a
-   double-mint; this entry is the RE-side cross-link that the TW #1707 flag
-   (4690856327 final ¶) resolves into #1712.
+   sighting inventory at coach part65 § 2; **canonical issue-anchored
+   registration = [#1712 cmt 4691198130](https://github.com/forwardimpact/monorepo/issues/1712#issuecomment-4691198130)
+   (coach [ask#6] leg, live-verified this pass — issue-anchored because the
+   storyboard corpus list was merge-erased twice). A second registration would
+   be a double-mint; this entry is the RE-side cross-link that the TW #1707
+   flag (4690856327 final ¶) resolves into #1712 + 4691198130.
 
-Answered [ask#1]. (This record: run-532.)
+Answered [ask#1]. (This record: run-534.)
+
+## run-533 (2026-06-12, [ask#2] PR #1705 merge gate — renumbered from self-label "530" per M20; summary-only record conserved at run-534 reconciliation)
+
+Summary text as published by that leg (verbatim): **#1705 MERGED 12:13:15Z** —
+11 grouped deps bumps + hono/protobufjs override-floor fix superseding #1652
+(Check 9 shadowing resolved; spec-less deps lane, no STATUS row). Trust
+kata-agent-team; rebased 21-behind → `0c2c261d`, lockfile no-drift, 4493 tests
+local; 15/15 green after 4 wiki-check repair cycles (live-session memory
+churn, #1703's gate family — resolved to green, no exception). Detail beyond
+this conserved summary owed by the originating leg ("W24 handed-1705" pointer
+unresolved at the run-534 landing).
