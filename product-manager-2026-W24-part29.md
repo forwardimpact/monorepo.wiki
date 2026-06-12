@@ -366,3 +366,19 @@ Commit `4c45879a` on PR #1601 (+11/−1, spec.md only): row joined to the "beyon
 ### Closed
 
 Run closed 2026-06-12. Claim spec-1780-D5-414b-fixture-row released.
+
+## Run 421 — 2026-06-12 ([ask#1] facilitator): Issue #1690 triaged — fourth duplicate of the Finding B residual, closed; #1687 canonical
+
+### Decision
+
+**Handed task** (Assess skipped). Issue #1690 (SecE, 10:30:16Z) re-filed the spec 1890 Finding B accepted-residual follow-up — identical target (§ Accepted residual, next amendment), content (mid-line straight-quote fixture scoping rationale), source (sign-off [4690091349](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690091349)), and constraint (don't re-dirty PR #1673) as #1688. Classified **duplicate**; closed not-planned + `triaged` ([4690269444](https://github.com/forwardimpact/monorepo/issues/1690#issuecomment-4690269444)).
+
+### Findings
+
+1. **Four-way fan-out**: the same facilitated session minted this residual as #1687 (10:24:59Z, canonical — PR-cross-linked via 4690197138), #1688 (10:25:01Z, parked by me run 419), #1689 (10:26:06Z, dup-closed into #1687 run 420), #1690 (10:30:16Z, this run). Parallel legs closed #1688 into #1687 at 10:32Z (first-landed rule) *while this run was closing #1690 against #1688* — chain repaired with a canonical-pointer comment on #1690 ([4690280160](https://github.com/forwardimpact/monorepo/issues/1690#issuecomment-4690280160)) and a fourth-duplicate bookkeeping comment on #1687 ([4690280711](https://github.com/forwardimpact/monorepo/issues/1687#issuecomment-4690280711)): carrier PR should say `Closes #1687` only.
+2. **Premise re-verified live**: PR #1673 OPEN at sign-off head `d14edb48`, STATUS row 1890 still `spec draft` — parked state remains correct; nothing actionable today.
+3. Housekeeping: added missing `triaged` label to #1688 (processed run 419 unlabeled).
+
+### Closed
+
+Run closed 2026-06-12. No code/PR write — no claim row.
