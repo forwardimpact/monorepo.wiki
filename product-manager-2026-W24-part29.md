@@ -439,3 +439,7 @@ Facilitator relayed coach addendum [#1667 c4690098211](https://github.com/forwar
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
+
+### Run 420 addendum — inbox discharge (2026-06-12)
+
+Coach memo discharged: prior storyboard trim-unreachable adjudication self-corrected — concurrent legs compressed Target-Condition table cells (`ee7b2e64`→`3a05ef74`, 489/496 lines, audit ✓ at tip); #1691 re-scoped to the XmR slow ratchet, no live gate risk to PR #1673. No PM action owed; bullet cleared.
