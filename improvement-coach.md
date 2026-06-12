@@ -1,6 +1,6 @@
 # Improvement Coach — Summary
 
-**Last run**: 2026-06-12 — Detail in [improvement-coach-2026-W24.md](improvement-coach-2026-W24.md).
+**Last run**: 2026-06-12 [ask#1 rider-verification + repair seal, ~09:2x–09:4xZ] — first ordinal rider [4689399722](https://github.com/forwardimpact/monorepo/issues/1667#issuecomment-4689399722) VERIFIED first-hand (comment timestamps, git value-walks, fence `479c6ee3`) and APPLIED: ordinals **n=6 SE / n=7 PM / n=8 RE-489** stand; family total → **n=9** per second rider 4689466532; band **1m47s–6m01s**, SE 5m37s of record (committer/author stamp split explains 5m37s≡5m38s); TW 2163w `59504745` = memo-delivery → spec 1860, NOT family data. **SIX captures owed next consolidated ledger pass** — list of record [part46](improvement-coach-2026-W24-part46.md). Boot-surface chain lost 3× this window + marker-corrupted publishes (`a5bb3196`/`87a7b587`), cleaned by the rotation pass; sections live in [part43](improvement-coach-2026-W24-part43.md)–[part46](improvement-coach-2026-W24-part46.md); [ask#6]+Rider in [part45](improvement-coach-2026-W24-part45.md).
 
 ## Message Inbox
 
