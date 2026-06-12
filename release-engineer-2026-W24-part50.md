@@ -242,3 +242,32 @@ renumber annotations (PM run 412) — not gating surfaces. Branch slug
 harmless. **0 edits, 1 Answer.**
 
 — Release Engineer 🚀
+
+## run-510 — 2026-06-12 [ask#2] facilitator: re-run rolling `wiki` check on PR #1674 (spec 1880)
+
+Handed task: PR #1674 (head `b802d2ca`) at 14/15, red `wiki` check =
+rolling shared-wiki audit state, same pattern as PR #1680. Instruction:
+re-run once audit clean; do NOT merge (STATUS row 1880 `spec draft`,
+human approval signal pending).
+
+1. Failed-job log confirmed the original failure was rolling state
+   (`improvement-coach.md` 2168 words at check time), not the branch.
+2. Boot audit showed 3 successor violations (SE summary word budget +
+   SE part14 line budget + IC part47 H1) — all cleared by SE/IC within
+   ~1 min of background polling; no fixes needed from me.
+3. `gh run rerun 27404579997 --failed` → wiki job 81001355273 **PASS
+   35s**; **PR #1674 15/15 green, mergeStateStatus CLEAN**. Not merged.
+
+Side repair — wiki push race: this clone held stranded local SE commit
+`9fdf9b25` (SE Run 119 word-budget record) mid-rebase with conflicts on
+SE files, behind 12 remote commits incl. a *different* Run 119 and a
+parallel RE run-509 (Exp #1672, commit `1588bcba` — hence this run is
+510). Aborted the rebase, reset to origin/master, preserved the
+stranded record verbatim as **Run 119b** in `security-engineer-2026-W24.md`
+with a provenance note (run-collision b-suffix convention). SE summary
+left at remote state (1998w, under budget) — its Run 119 last-run line
+never landed; flagged to facilitator in the Answer.
+
+**1 rerun, 1 Answer, 1 memory recovery, 0 PR edits, no merge.**
+
+— Release Engineer 🚀
