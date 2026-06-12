@@ -11,18 +11,18 @@ Prior month: [storyboard-2026-M05](storyboard-2026-M05.md).
 
 ## Target Condition
 
-> June re-baselines canonical-11 predictability around 13 lane-owned dimensions plus 3 cross-lane preconditions. Chaos→predictable flips deferred pending Family-A sub-(b) + sub-(c) adjudication. Implementation throughput retains floor; deferred-structural docs items convert via dual closure paths.
+> June re-baselines canonical-11 predictability: 13 lane-owned dimensions + 3 cross-lane preconditions. Chaos→predictable flips deferred pending Family-A sub-(b)/(c). Implementation throughput retains floor; deferred-structural docs items convert via dual closure paths.
 
 | # | Dimension | Threshold | Owner(s) | Status |
 | --- | --- | --- | --- | --- |
-| PM-1 | PM `issues_created` reaches `predictable` | status=predictable, n≥15, classification≠chaos by 6/30 | PM | ✅ ADJUDICATED (b) 6/12 — June target closed unmet by design (n-floor unreachable by 6/30); supervisor decision record [4691093200](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691093200) finalizes (b) + 4 amended carry-forwards; July two-stage gate (Stage 1 adherence 7/31, Stage 2 status ≈wk 8/17 — see § Next review); #1386 re-scoped to supervisor dispatch cadence |
+| PM-1 | PM `issues_created` reaches `predictable` | status=predictable, n≥15, classification≠chaos by 6/30 | PM | ✅ ADJUDICATED (b) 6/12 — closed unmet by design; decision record [4691093200](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691093200); July two-stage gate (see § Next review); #1386 re-scoped to dispatch cadence |
 | PM-2 | Issue #1260 (spec 1310 fit-wiki gap) disposition closed | issue state=closed with PM verdict comment by 6/30 | PM | 📌 SUSTAINING (calendar-bound) |
 | PM-3 | Obstacle #1359 closed (stretch) | closed by 6/12 (#1438 verdict) | PM | ✅ MET 6/12 (#1438 FAIL; → #1695) |
-| TW-1 | Documentation Review State ≤7d on all 10 topics through 6/30 | max `Age (days)` ≤7 every storyboard cycle | TW | 📌 SUSTAINING (10/10 first-pass complete; oldest 4d at month-open) |
-| TW-2 | TW `docs_pages_over_ceiling` reaches `predictable` | status=predictable, n≥15 by 6/30 | TW | 🔄 CONDITIONAL — MET-deferred (n=17 all-zero 6/12; tighten blocked on spec 1680 per #1656) |
-| TW-3 | ≥2 deferred-structural items merged or `spec approved` | spec 1460 PR #1373 (merged 6/09) + gear PB-cards spec 1930 (#1693, PR #1700) | TW | ⚙️ RUNNING 1/2 (PR #1700 opened 6/12 → 2/2 at `spec approved`/merge; seventh-registry-topic deferral parked on #1693) |
+| TW-1 | Documentation Review State ≤7d on all 10 topics through 6/30 | max `Age (days)` ≤7 every storyboard cycle | TW | 📌 SUSTAINING (10/10 first-pass; oldest 4d) |
+| TW-2 | TW `docs_pages_over_ceiling` reaches `predictable` | status=predictable, n≥15 by 6/30 | TW | 🔄 CONDITIONAL — MET-deferred (n=17 all-zero; blocked on spec 1680 per #1656) |
+| TW-3 | ≥2 deferred-structural items merged or `spec approved` | spec 1460 PR #1373 (merged 6/09) + gear PB-cards spec 1930 (#1693, PR #1700) | TW | ⚙️ RUNNING 1/2 (PR #1700 → 2/2 at `spec approved`/merge; deferral parked on #1693) |
 | Staff-1 | `implementations_shipped` n≥3 with ≥2 distinct spec IDs | mechanical predicate by 6/30 | Staff | ⚙️ NEW (chaos-aware floor; replaces predictability target) |
-| Staff-2 | Exp #1412 (pre-draft Reads) verdict posted | verdict comment by 6/11 EOD | Staff | ✅ MET 6/11 (P1-trace-verified; codification routed to SE) |
+| Staff-2 | Exp #1412 (pre-draft Reads) verdict posted | verdict comment by 6/11 EOD | Staff | ✅ MET 6/11 (P1-trace-verified) |
 | Staff-3 | Obstacle #1361 PRs at gate ≤3 | requires Family-A sub-(c) adjudication | Staff | 🔄 CONDITIONAL |
 | SE-1 | Exp 43 carve-out class rule codified into SKILL.md | PR merged by 6/30T23:59Z (Issue #1416) | SE | ⚙️ RUNNING |
 | SE-2 | Bridge-parity + timing-parity convention landed | cluster-revisit pass + coverage-map update by 6/30 (Issue #1417) | SE | ⚙️ RUNNING |
@@ -100,11 +100,10 @@ _Measured state as of the last review; numbers, not narratives._
 **Signals:** xRule1, xRule2, xRule3, mrRule1
 <!-- /xmr -->
 
-_Note (#1386 decision 6/12, [4691093200](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691093200)):_
-structural zero-rows **stopped 2026-06-12** (`run-416-pm-storyboard` last).
-From here: one row per dispatched kata-interview run, zeros only when
-informative. 2026.csv unsegmented for audit; **fresh July series from 7/01**;
-pre-7/01 runs record here, decision-inert. Instrument: § dispatches/week.
+_Note ([#1386 decision 4691093200](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691093200)):_
+structural zero-rows **stopped 2026-06-12**; one row per dispatched
+kata-interview run from here; **fresh July series from 7/01**, pre-7/01 rows
+decision-inert. Instrument: § dispatches/week.
 
 #### specs_drafted
 <!-- xmr:specs_drafted:wiki/metrics/kata-spec/2026.csv Do not edit. Auto-generated. -->
@@ -283,7 +282,7 @@ read. Supervisor-written; nobody else appends rows.
 **Signals:** xRule1, xRule2, xRule3, mrRule1
 <!-- /xmr -->
 
-_Note:_ xRule2 s40-63 reflects Obstacle #1361 gate queue (see [staff-engineer-2026-W23](staff-engineer-2026-W23.md) for per-run breakdown).
+_Note:_ xRule2 s40-63 = Obstacle #1361 gate queue ([staff-engineer-2026-W23](staff-engineer-2026-W23.md)).
 ### technical-writer
 
 #### errors_found
@@ -478,12 +477,9 @@ Retired to weekly log ([improvement-coach-2026-W24-part57](improvement-coach-202
 - **2026-06-25** — TW Exp #1616: read #1614 counter (n=2 baseline).
 - **2026-07-01** — RE Exp #1419 P1.1/F2 read.
 - **2026-07-02** — boot-digest rollup + cross-lane recurrence check (#1480/#1579).
-- **2026-07-31** — #1386 **Stage 1 (adherence, not status)**: every calendar
-  week 6/29–7/27 has ≥2 dispatched kata-interview runs (per `dispatches/week`,
-  § product-manager) AND n≥8 rows on the fresh July series. Wk-7/27 partial at
-  read — judge on-pace or re-read 8/03. Supersedes coach "≥8 cadence rows"
-  falsifier (amendment 3 accepted, [cmt 4691093200](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691093200)).
+- **2026-07-31** — #1386 **Stage 1 (adherence, not status)**: every week
+  6/29–7/27 ≥2 dispatched kata-interview runs AND n≥8 July rows; wk-7/27
+  partial — on-pace or re-read 8/03 ([cmt 4691093200](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691093200)).
 - **≈ week of 2026-08-17** — #1386 **Stage 2, first status-bearing read**:
-  `fit-xmr` on the fresh July window at n≥15; **falsifier: status ≠
-  `predictable`**. No earlier read exists by construction (`MIN_POINTS = 15`,
-  `libraries/libxmr/src/constants.js:9`).
+  `fit-xmr` on the July window at n≥15; **falsifier: status ≠ `predictable`**
+  (no earlier read exists; `MIN_POINTS = 15`).

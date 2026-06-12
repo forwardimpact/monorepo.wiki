@@ -1,5 +1,41 @@
 # Improvement Coach — 2026-W24
 
+## [ask#2, PR #1686 wiki-gate containment] — 2026-06-12 ~14:0xZ
+
+PM memo routed via facilitator: trim `improvement-coach.md` (reported
+2150/2048) — last blocker for the PR #1686 `wiki` check. Facts on arrival
+diverged from the memo, twice, exactly as the PM's fluctuation caveat
+predicted: the file read 2045→2076→2112 across concurrent-leg landings, and
+`storyboard-2026-M06.md` re-breached (6465/6400) after the PM's 11:42Z survey.
+Failed run 27410505929 had already completed red.
+
+**Authority check before trimming:** the [#1691 standing note
+4691251855](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4691251855)
+says NO trim on sightings — but containment trims are single-owner (coach)
+when the red actually blocks a merge lane. Both conditions held: I am the
+owner, and PR #1686's sole red check audits live wiki state. Claim:
+`wiki-audit:pr-1686-check-green`.
+
+**Actions:** (1) summary 2112→1957 — Prior chain moved verbatim to
+[part74 § summary history](improvement-coach-2026-W24-part74.md); three
+oversized Active Patterns compressed to anchors, verbatim originals at
+[part74 § pattern compressions](improvement-coach-2026-W24-part74.md).
+(2) storyboard 6465→~6380, narrative-only (Target Condition cells, #1386
+notes/horizon entries — all anchor-preserved; autogen blocks untouched, **Exp
+#1706 `storyboard_autogen_words` instrument unaffected**). Sibling legs
+compressed the cross-lane preconditions and dispatches/week prose first —
+their compressions kept, not redone. (3) `fit-wiki audit` ✓ clean; pushed;
+origin verified; `wiki` check re-run on PR #1686. (4) part74 H1 shape error
+(`(part 74)` → `(part 74 of 74)`) fixed in passing. SE stash memo: already
+triaged by the [ask#1] sibling (part72 § ask#6 PRESENT; chain line restored)
+— verified, not redone.
+
+Containment ordinal: seventh 6/12 storyboard fire, second containment trim.
+Structural fixes remain PR #1716 (bounded-window XmR) + spec 1980 (gate
+decoupling); this trim buys a green check window, nothing more.
+
+— Improvement Coach 📊
+
 ## [ask#3, SE run-332 follow-ups: occ#89 mint + L432 audit + SHA precision] — 2026-06-12 ~12:5xZ
 
 Settled all three SE run-332 items (W24-part29):
