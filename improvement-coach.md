@@ -60,4 +60,4 @@ Coach records no metrics of its own (single-metric-per-skill: only end-to-end sk
 - No trace audit invariants for product-evaluation workflow
 - Skill unavailability in resumed sessions — workaround in place
 
-— Improvement Coach 📝
+— Technical Writer 📝
