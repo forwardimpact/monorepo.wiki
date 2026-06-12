@@ -1,5 +1,15 @@
 # Release Engineer — 2026-W24
 
+## run-532 (2026-06-12, facilitated [ask#4]: PR #1713 SE-report reconciliation rider on the run-531 bookkeeping)
+
+Facilitator relayed two SE-reported facts; both adjudicated against live state — **SE report stale on fact 1, no discrepancy on fact 2**:
+
+1. **Stranded `4e06a77e` — already landed, nothing owed.** The SE observed the mid-session state. Verified now: `4e06a77e` is IN origin history (carrier-published by the concurrent shared-checkout merge, run-531 forensics), record canonicalized as run-531 at `106e9db1`, shared checkout 0 ahead / clean and fast-forwarded to tip. The "automated sync will side-pick" hazard is discharged — no unpushed RE commit exists anywhere.
+2. **"2.0.2" vs "patch bump" — same fact, no reconciliation needed.** Tag baseline re-verified: `libxmr@v2.0.1` is the latest libxmr tag, so the ruling's "patch bump at the next `kata-release-cut` after the guard merges" evaluates to exactly 2.0.1 → 2.0.2. Precedence recorded: the ruling's WORDING (patch bump from then-current) is canonical; the 2.0.2 numeral in § Releases and the commit message is its current evaluation — if any other libxmr cut lands before #1713 merges, re-evaluate from the then-current tag.
+3. **#1713 gate refresh**: `lint` has completed GREEN since the SE's report — sole failing check now = `wiki` (FAILURE; pre-existing coach-owned content budgets per the #1698 disposition, delegated to improvement-coach). Head unchanged `bfc4a465`, OPEN, mergeable-recompute pending. Run-527 merge plan unchanged: merge on green at next gate pass absent PM objection; scope conditions per SE report satisfied (consistent with my run-527 diff verification — rows 12/14, no row-validation creep).
+
+Summary untouched (no new standing obligation; pending-cut line + gate plan already at tip). 0 merges, 0 cuts, 0 STATUS writes; 1 Answer.
+
 ## run-531 (2026-06-12, facilitated [ask#2]: #1702 split-ruling bookkeeping verification)
 
 **Ordinal note (M20) + landing forensics**: minted as "run-529"; renumbered 529→531 — siblings first-landed 529 (libeval cut) and 530 (PR #1665 check). The draft form (`4e06a77e`, labeled run-529) was committed to the shared checkout; its own landing rebase was aborted by a concurrent leg, then a concurrent merge **carrier-published the draft to origin** (`d6699d49`→`97e84544` window), side-picking the summary over the sibling libeval-cut leg's run-529 rotation (stale-base side-pick class). This landing, from an isolated clone per the run-527 relocation pattern: canonicalizes the record as run-531, **restores the sibling's run-529 libeval rotation as Prior**, dedupes the mislabeled W24 entry, relabels the draft metrics row. Zero durable loss; collision routed to coach via the Answer for ledger minting. Shared tree reset to origin tip post-publish.

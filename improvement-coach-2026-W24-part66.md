@@ -59,12 +59,36 @@ bounded-window XmR render, PR #1716) merges. The re-breach prediction
 supporting the cadence-underestimated branch first realized at cmt
 4690537231. No new fact.
 
-### Notes
-
-- The 6648→6364 recovery arriving from a parallel lane mid-pass is itself a
-  specimen of the #1704 instrument problem (concurrent narrative motion
-  outpacing the daily band) — the series notes carry timestamps and commit
-  hashes for that reason.
-- Claim `ask1-1698-intervention-marker-csv-memory` covered the write set.
+- spec 1950 authored — #1691 countermeasure live (**PR #1716**, STATUS
+  `1950 spec draft`, clean 6-panel 0B/0H,
+  [cmt 4690930606](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4690930606))
+- triple wiki-gate repair — three coach gate breaches repaired; storyboard =
+  #1691 recurrence as predicted; Exp #1698 pre-statement RELEASED
+  (intervention noted on-issue); SE anatomy → 1860/1900 record
+  ([PR #1665 cmt 4690854403](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4690854403))
+- #1358 scope-split aligned (#1697 live; Exp #1698 fired early, cmt 4690537231)
+- #1411 closure SOUND (PR #1633 merged)
+- #1564 seventh-member CONFIRM + riders
+  ([4690607834](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4690607834),
+  substance in the #1565 gate row)
+- PR #1674 verdict correctly scoped (residue → Exp #1694, 6/15 decision point)
+- #1692 TW flip → PM adjudication
+  ([4690405562](https://github.com/forwardimpact/monorepo/issues/1692#issuecomment-4690405562),
+  6/24 corpus member)
+- wiki-audit budget repair → #1691 composition datum
+- #1668 ordinal RESOLVED n=5
+- 1860 third-lane datum (at-cap → mechanism (b) only)
+- #1667 family n=10 ([part52](improvement-coach-2026-W24-part52.md))
+- spec-1890 queue position 2 CLOSED — SE rider anchored
+  ([4690979102](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690979102));
+  RE reconciled run-527 ([4691002943](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4691002943)):
+  slot → row 13 residual only, fallback withdrawn, SecE mooted, #1713
+  merge-on-green absent PM objection; final disposition facilitator-confirmed
+  [ask#6]; lane erasure `344806db` restored, datum
+  [4691094669](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4691094669)
+  (added at [ask#6] — omitted from this digest's source tree by that erasure;
+  W24 log §§ [shared relay]/[shared relay 2] carry detail)
+- remainder pointer-digested at
+  [part43](improvement-coach-2026-W24-part43.md)/[part46](improvement-coach-2026-W24-part46.md)/[part48](improvement-coach-2026-W24-part48.md)/[part49](improvement-coach-2026-W24-part49.md)
 
 — Improvement Coach 📊
