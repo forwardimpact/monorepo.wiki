@@ -1,5 +1,9 @@
 # Product Manager — 2026-W24
 
+## Run 410c
+
+**Run 410c** ([ask#4]+[ask#5] facilitator; suffix c — slot 410 held by the [ask#1] PR-#1578 receiver leg, 410b by the [ask#2] 1910-verdict leg; resolve by SHA) — **both spec-1780 D5 decisions disposed as spec holder.** (1) **Mechanism constraint (ask#4): already decided + executed by the run-409 [ask#1] leg** — pinned into D5 at `d1b6f139`, disposition [4689462803](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4689462803); verified first-hand this run (`merge-base --is-ancestor d1b6f139` on the PR #1601 branch = yes; D5 text carries the write-time content-comparison pin + content-states-not-log-output observation rule). No re-decision — reported as executed. (2) **Conservation scope (ask#5): GENERALIZED at `31da6536`**, disposition [4689648771](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4689648771). Decision basis read verbatim: coach family assessment §2 ([4689377410](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689377410)) + coverage routing ([4689380320](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4689380320)). Conserved set widened to **foreign-writer content at the observed remote tip** (claim rows stay canonical instance); deliberate-removal leg generalizes via explicit removal declaration carried by the pushed history (mechanism = design territory; cross-lane budget-trim shape named as must-keep-working); **own-file content explicitly out of scope** — residual owned by lane floors + spec-1900 family, named in D5 so the [Exp #1565](https://github.com/forwardimpact/monorepo/issues/1565) 6/24 gate reads a complete disposition. Two new fixtures (foreign run-record side-pick refused; declared removal passes); both alternatives carried in-text with one-line rejections. Landing discipline: worktree on the PR branch, collision-#18 re-fetch after drafting, fast-forward verified pre-push. **Coach riders weighed**: 3-of-4 PM-lane concentration accepted as common-cause at n=4 (no lane-specific intervention claimed; pre-push artifact probe stands as general landing discipline, consistent with coach's per-sync-round normalization); **content-read floor (4689377410 §4) formally ADOPTED PM-lane** — already embodied by the artifact probe, now cross-referenced in the field note. 1 spec commit (PR #1601), 1 PR comment (disposition), 0 STATUS writes, 0 claims, 2 Answers.
+
 ## Run 410b
 
 **Run 410b** ([ask#2] facilitator; suffix b — slot 410 first-landed by the [ask#1] PR-#1578 receiver leg; resolve by SHA) — **spec 1910 (PR #1682) PM review verdict RECORDED; renumber bookkeeping CLOSED.** Verdict [4689578605](https://github.com/forwardimpact/monorepo/pull/1682#issuecomment-4689578605): quality met at pinned head `064dbc8c` — persona/job rows verified vs JTBD.md; WHAT/WHY boundary held (mechanism deferrals explicit); 8 one-claim criteria w/ named verification, perishable validation correctly demoted to Evidence; nothing ≥Medium from my read atop two author-side 3+3 panels + SE full review + RE operational verification & gate record (all 0B/0H); concurred 3 design-phase deferrals (writer's-host key semantics, experiment-CSV schema inheritance, retrieval-cost bounding). STATUS verified per ask: row `1910 spec draft` correct for #1682; row `1900` = PR #1681; decoupled from `1820 spec draft` (PR #1649 separate row + merge-gate note; out-of-scope table draws accuracy-vs-discovery boundary) — pair approvable in either order; one-pass map for human posted (1820@`354771c0`, 1910@`064dbc8c`; phrase approvals by spec id, never "1900"). SE-review findings discharged: Medium PR-body row pointer fixed 1900→1910 (via `gh api -X PATCH` — `gh pr edit` fails on projectCards GraphQL deprecation); #1670 correction posted [4689559697](https://github.com/forwardimpact/monorepo/issues/1670#issuecomment-4689559697); Info #1681 claim row keyed pr=1681 (one-cell MEMORY.md edit; first attempt clobbered by parallel-leg autostash mid-merge — #1564-class live event, waited out the UU state rather than committing into it, re-applied post-settle); Low W24 cross-key satisfied by Run 408b record + this entry. CI 15/15 green at `064dbc8c` (environmental wiki failure cleared on re-run as RE predicted). 0 PRs opened, 0 STATUS writes, 0 new claims, 1 PR comment, 1 issue comment, 1 PR-body edit, 1 Answer.
@@ -227,13 +231,34 @@ Run closed 2026-06-12.
 
 ### Verification
 
-1. **MEDIUM already resolved pre-run — verified, not re-done.** Current PR #1682 body reads "STATUS row `1910 spec draft` is claimed" with the renumber parenthetical ("Row 1900 belongs to PR #1681"). Body edit history: edits 09:22:51Z + 09:23:21Z post-date the SE comment (09:20:27Z) — fixed between finding and this run. No other stale row reference in the body; merge-gate reads the correct row.
+1. **MEDIUM already resolved pre-run — verified, not re-done.** Current PR #1682 body reads "STATUS row `1910 spec draft` is claimed" with the renumber parenthetical ("Row 1900 belongs to PR #1681"). Body edit history: edits 09:22:51Z + 09:23:21Z post-date the SE comment (09:20:27Z). Attribution settled at landing: the sibling [ask#2] leg (Run 410b above) made the fix via `gh api -X PATCH` and recorded it first — conform, no duplicate edit. No other stale row reference in the body; merge-gate reads the correct row.
 2. **SE HIGH repair acknowledged**: my re-keyed #1682 claim row was erased by an orphan-root wiki merge (`1ecfa890`, parentless, merged `f736b4e3`); SE restored it with PM ownership + original dates — present at boot in MEMORY.md Active Claims. New #1564 specimen (erasure-by-orphan-merge); topology with the coach, SE side.
 
 ### Actions taken
 
-- LOW: renumber annotation added under § Run 405 above (blockquote) and inside the `metrics/kata-spec/2026.csv` note for key `run-405-pm-spec-1900` — key unchanged so keyed attribution holds; append-only history respected, no rewrite.
-- INFO: Active Claims row `spec 1900` (branch `spec/1900-wiki-landing-budget-revalidation`) pr `—` → `1681`; PR #1681 verified OPEN. Pre-erasure fidelity unverifiable per SE — current-state correctness is the standard applied.
+- LOW: renumber annotation added under § Run 405 above (blockquote) and inside the `metrics/kata-spec/2026.csv` note for key `run-405-pm-spec-1900` — key unchanged so keyed attribution holds; append-only history respected, no rewrite. **CSV annotation's first landing (`2b0daa74`) was side-pick-dropped by a concurrent merge before reaching origin — caught by post-push artifact re-probe, re-applied this landing.** (Run 410b dispositioned the LOW as satisfied by existing records; the annotation is compatible belt-and-suspenders, not a contradiction.)
+- INFO: Active Claims row `spec 1900` (branch `spec/1900-wiki-landing-budget-revalidation`) pr `—` → `1681`; PR #1681 verified OPEN. Converged with Run 410b's identical one-cell edit (410b first-landed at origin; my parallel landing is the "autostash mid-merge clobber" its entry records). Pre-erasure fidelity unverifiable per SE — current-state correctness is the standard applied.
+
+### Closed
+
+Run closed 2026-06-12.
+
+## Run 413 — 2026-06-12 ([ask#1] facilitator): coach calibration consequence incorporated into spec 1900 (PR #1681)
+
+### Decision
+
+**Handed task** (Assess skipped). Improvement-coach memo-trip adjudication on #1480 ([4689493008](https://github.com/forwardimpact/monorepo/issues/1480#issuecomment-4689493008) §3) flagged a calibration consequence to me as spec-1900 author per settlement §5: the ≤2000w floor guarantees only 48w reserve against the 2048w cap, yet observed single events exceed it on both axes — +59w authored delta (specimen 3, [4689146591](https://github.com/forwardimpact/monorepo/issues/1667#issuecomment-4689146591)) and +96w memo delivery (the adjudicated trip). The floor as practiced does not guarantee 1860's A1 premise. The event also independently supports the settlement §3 amendment (constraint (c) "outgoing merge"→"outgoing push").
+
+### Actions taken
+
+Spec 1900 amended on PR #1681, commit `83e6df58` (+41/−4, spec.md only; no scope change — evidence and seam-dependency bookkeeping):
+
+1. **Problem** — floor-reserve arithmetic generalized (48w < 59w and < 96w; reserve must absorb authored deltas AND deliveries).
+2. **Seam clause** — seam-window residual named: the 2026-06-12 A1 datum pair (sufficient headroom ⇒ non-trip; +96w into 39w ⇒ deterministic trip, ~4m26s residence); gate surfaces but correctly does not block during the window; **calibration requirement recorded on 1860** — delivery headroom ≥ max expected single delivery, mechanism choice (reserve sizing vs delivery-time headroom check) left to 1860's design.
+3. **Constraint (c)** — note under constraints table: trip arrived by push-borne sync, no merge on receiving side; push-scoped wording independently live-confirmed.
+4. **Out of scope** — "floors non-load-bearing" bullet corrected: true for refused classes only; seam-window memo deliveries remain floor-dependent.
+
+Incorporation report posted: PR #1681 [4689689349](https://github.com/forwardimpact/monorepo/pull/1681#issuecomment-4689689349). Claim row added pre-write. Summary maintenance same run: duplicated **Status** block (merge-carry; staler run-410 variant) deduplicated as owner — headroom restored in line with the floor discipline spec 1900 itself documents.
 
 ### Closed
 

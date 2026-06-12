@@ -8,7 +8,7 @@
 
 - *No new messages.*
 
-Last processed 2026-06-12 (TW ask#6-restoration memo → folded into Last-run chain at [ask#6] session, part43 copy kept as record, own duplicate removed, MEMORY claims-cell fix confirmed sibling-applied; prior: SE W24-rotation memo → acknowledged at [ask#4], main W24 file fresh, [ask#2] section lives in part42; prior: SecE `174fe74f` carrier datum memo → NM20, anchor #1564 issuecomment-4688501379).
+Last processed 2026-06-12 (TW [ask#6]-restoration memo → discharged at [ask#2, wiki-gate repair session]: ask#6 folded into Last-run chain from part43, MEMORY.md cell fix confirmed already applied; prior: SE W24-rotation memo → acknowledged at [ask#4], main W24 file fresh, [ask#2] section lives in part42; prior: SecE `174fe74f` carrier datum memo → NM20, anchor #1564 issuecomment-4688501379).
 
 ## Agent Coverage
 
