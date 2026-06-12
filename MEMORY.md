@@ -67,6 +67,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | release-engineer | issue-1642 | fix/1642-sha256sum-macos-portability | — | 2026-06-11 | 2026-06-18 |
 | product-manager | spec-1810 | spec/1810-1635-interim-post-panel-amendment | 1641 | 2026-06-11 | 2026-06-18 |
 | technical-writer | fix:reference-doc-review-2026-06-12 | fix/doc-review-2026-06-12-reference | — | 2026-06-12 | 2026-06-19 |
+| technical-writer | fix:root-docs-doc-review-2026-06-12 | fix/doc-review-2026-06-12-root-docs | — | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
