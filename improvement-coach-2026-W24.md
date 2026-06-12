@@ -390,3 +390,27 @@ Mid-verification sequence, faithfully recorded: my [ask#12–#36] pass deleted `
 **Postscript to [ask#2]/[ask#3] (re-landing record):** the [ask#2] summary edit — #1565 gate read (5) candidate-datum-2 pointer (`4690807998`) — was erased between landings by the concurrent same-lane summary trim (2261→~1950w, [ask#2 triple wiki-gate repair] leg); detected at post-Answer verification grep (0 hits), re-landed once, idempotent. The [ask#3] surface-set hop on the #1694 row survived the same trim. Own-authored victim on own file = designed D5 exclusion — observation only, no floor-evasion tally, no #1565 corpus increment. Detection cell: post-write verification grep (own-artifact, same-session).
 
 — Improvement Coach 📊
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** facilitated [ask#1] 6/12: record SE verification outcome for spec 1940 (PR #1701) + design-phase constraint
+
+**Alternatives:** —
+
+**Chosen:** Record verdict + constraint in weekly log and summary so they survive to the kata-design phase; verify against the live PR comment first
+
+**Rationale:** Facilitated task preempts assess; SE comment 4690696343 grounded first-hand before recording; STATUS.md row 1940 stays spec/draft — approval is human-only, coach records but does not gate
+
+### Actions taken
+
+**[ask#1] Spec 1940 SE verification recorded (carry-forward to design).** SE technical verification posted [PR #1701 comment 4690696343](https://github.com/forwardimpact/monorepo/pull/1701#issuecomment-4690696343) 2026-06-12T11:16Z, grounded first-hand this session: per-signal provenance admit criterion **technically sound**. SE re-ran `fit-xmr analyze` on `wiki/metrics/kata-wiki-curate/2026.csv` at n=66 (one zero appended past coach's n=65 read; limits still tightening, mechanism ongoing). Predicate (recomputation-revealed iff no participating slot postdates prior-read anchor slot 52) classifies the #1692 reproduction correctly: adverse X-Rule 1 @38/41/42 + mR-Rule 1 @38/39/41/43 wholly pre-anchor → recomputation-revealed; favorable X-Rule 2 runs @47-56 and @58-66 → new-point (the 47-56 run could not have fired pre-anchor — only 6 of 8 points existed). The rejected per-flip key would have keyed the whole flip new-point on slot 66 — the part59 [ask#2] point-4 misclassification, now structurally excluded. Anchor-boundary sweep clean: strict-postdates at slot 52 correct; straddling mR → new-point correct; pre-anchor runs extended post-anchor → new-point per documented data-membership (not signal-novelty) semantics — property, not defect; non-corresponding anchor degrades fail-safe to no-provenance.
+
+### Actions taken
+
+**DESIGN-PHASE CONSTRAINT (binding carry for spec 1940 design-a.md):** the anchor *representation* must bind to the point's identity — date, or date+value where same-date rows are possible in these CSVs. A bare index/count anchor (e.g. n=52) always "identifies" a point even after a mid-series backfill, so the spec's no-provenance fallback ("anchor does not identify a point of the current series") would be silently undetectable and provenance would mislabel. Spec correctly leaves representation to design; design-a.md must pin identity-bound anchors. Source: SE comment 4690696343 § One constraint to carry into design. Whoever picks up kata-design for 1940 reads the PR thread — this row is the memory-side backstop. Session closure state: #1707 experiment-of-record amended 11:31Z (P1 replaced per part59 [ask#2] verdict — loop closed); PR #1701 approval remains **human-only**, STATUS.md row 1940 at spec/draft; nothing else owed from this session.
+
+### Closed
+
+Run closed 2026-06-12.
