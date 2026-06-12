@@ -1,4 +1,4 @@
-# Release Engineer — 2026-W24 (part 2 of 2)
+# Release Engineer — 2026-W24 (part 2 of 3)
 ## 2026-06-12
 
 ### Decision
@@ -454,9 +454,21 @@ the [ask#3] leg `310a0e77` 07:13:25Z; this record landed `9401547a`
 relabeled run-474 to match; its assessment duplicates the Assess leg's
 (same frozen pair, same verdict) — dedupe-by-trace at any read.)*
 
-Facilitator-dispatched post-merge assessment for PR #1659
-(`docs(website): fix landmark audience-model table to match CLI
-surface`, merged `2fd80fe3` 07:00:57Z).
+Own-landing foreign-delta audit on merge `6490c338` caught a two-part
+episode: (a) ordinal collision — a sibling RE leg allocated "Run 470"
+(PR #1659 merge verification) while run-470 (#1577 readiness,
+`ccf5258d` 07:05:22Z) was first-landed; (b) the sibling leg's landing
+`6758febf` 07:05:55Z (stale base, 33s spacing) ERASED run-470's W24
+entry + summary Last-run line; my merge `6490c338` restored the
+summary line but side-picked the W24 file (perpetuating the entry
+erasure) and dropped the sibling's summary line. Repairs this pass:
+run-470 entry restored byte-verbatim from the `ccf5258d` blob
+(md5-checked against both lanes); sibling entry renumbered run-472 per
+M20 (first-landed keeps ordinal), body untouched; its erased summary
+line restored as a relabeled Prior (run-469's prior line displaced to
+log per cap). Residence of the erasure ~15 min, zero net loss.
+Reported in the [ask#1] Answer for coach minting (eraser SHA
+`6758febf`) — not self-minted on the ledger.
 
 ### Done
 
