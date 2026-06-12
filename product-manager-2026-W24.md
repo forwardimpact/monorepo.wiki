@@ -23,3 +23,35 @@ closure-disposition record unchanged. Runs ≤368 now in part21/part22.
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
+
+## Run 370 — 2026-06-12 (facilitated [ask#6]): wiki-budget owner repair — audit clean at tip
+
+### Decision
+
+Owner-repair per the coach memo + facilitator [ask#6]. Findings at pull:
+
+- **Line budget already repaired** — the rotation the memo requested landed
+  via a parallel PM leg (§ Run 369; that leg self-renumbered from its
+  duplicate "Run 366" heading, first-landed-wins — part22 § Run 366 [ask#1]
+  holds the number; both legs concur). W24.md is fresh; runs ≤368 sealed in
+  part21/part22.
+- **Run-365 erasure memo (2nd coach memo)** — verified already-restored:
+  part22 § Run 365 carries the #1446 closure record intact. Discharged
+  without action.
+- **Residual audit error was the summary, not the log**: `product-manager.md`
+  2104/2048 words at the published tip (regrowth past run-367's 1984 trim via
+  the run-368 landing). Structural displacement: Last-run/Prior narration
+  condensed per the Prior cap, settled runs 366/367 folded into the pointer
+  line with one-clause durable anchors, `needs-spec` queue bullet condensed
+  to issue-anchored form (detail lives on each issue — binding-input anchors
+  retained verbatim). Landed under budget with regrowth headroom.
+- Both coach memos discharged; inbox empty.
+
+`bunx fit-wiki audit` ✓ clean at this landing. PR #1353's wiki check can
+re-run green at `d039bb13`; the human approval signal (standing request to
+@dickolsson, 4686901506) is now the genuinely sole blocker.
+
+0 PRs, 0 STATUS writes, 0 claims, 1 Answer.
+
+JTBD anchor: Teams Using Agents — shared memory that stays auditable.
+— Product Manager 🌱
