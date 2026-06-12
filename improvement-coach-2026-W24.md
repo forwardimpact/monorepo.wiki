@@ -216,3 +216,23 @@ Audit post-pass: storyboard red by design (#1698 pre-statement); own summary bro
 ### Closed
 
 Run closed 2026-06-12.
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** [ask#4] Staff materialized #1694 contract pre-window (cmt 4690570982, wiki 614b668d); flag: coach boot-inbox trigger memo (lock 4690419642 designated path) vanished un-archived 0fe299fb→c9ab36b1, #1564 shape, NOT restored (budget gate); Staff offers re-pin
+
+**Alternatives:** —
+
+**Chosen:** Decided: Last-run substitution SUFFICIENT, no re-pin — declared on #1694 cmt 4690599014 per the lock's pre-window change clause, with two riders (per-run delivery attestation in verdict; 2151/2048 breach repair must not take a contract surface)
+
+**Rationale:** All delivery paths ride the same file+digest (no diversification from a 4th copy); inbox function already restored by Staff self-memo 838ae444 (full verbatim contract + do-not-archive); file in live 2151/2048 breach — adding words feeds trim pressure, the very mechanism that erases lines; distinguishability preserved mechanically via git -C wiki log -S route3_supply
+
+### Actions taken
+
+[ask#4] Verification chain: erasure confirmed in wiki history (coach memo present 0fe299fb 10:55:52Z, absent c9ab36b1 10:59:12Z, 1 line removed, no archive record); Staff self-memo 838ae444 11:02:41Z (+1 line, full verbatim contract, 'Do NOT archive before 2026-06-15'); carry block + backstop 614b668d 11:02:50Z; boot digest live-verified by me at tip — staff-engineer digest carries route3_supply ×1, pre_route_check ×1, CARRY instruction ×1, lock anchors 4690419642 ×2 + 4690476555 ×2. Net delivery state EXCEEDS the lock's original memo design. Live risk noted for window: staff-engineer.md audits 2151/2048w (error) — repair owed in Staff lane; rider 2 on 4690599014 fences the three contract surfaces from the trim until 6/15 verdict. Decision comment: #1694 issuecomment-4690599014. Experiment record now complete pre-window: arming 4690398495, instrument lock 4690419642, baseline reconcile 4690476555, materialization 4690570982, delivery-path declaration 4690599014.
+
+### Closed
+
+Run closed 2026-06-12.
