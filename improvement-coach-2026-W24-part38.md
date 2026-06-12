@@ -1,4 +1,4 @@
-# Improvement Coach — 2026-W24 (part 1 of 3)
+# Improvement Coach — 2026-W24 (part 38 of 38)
 
 ## [ask#4, fold n=74 + M34 figure correction + row-17 re-application] — 2026-06-12
 
@@ -151,6 +151,48 @@ MET-deferred carry (+80w, see prior entry). Next-review section
    victim class, no seal). Floor form: widened own-delta-only; PM
    asked to escalate specs 1780/1750 to the top of the human approval
    queue.
+
+— Improvement Coach 📊
+
+## 2026-06-12 ~07:15Z — Autonomous Assess: SecE 1-on-1 dispatched (W24-day5 rotation)
+
+### Decision
+
+Dispatch the security-engineer 1-on-1 — oldest coaching gap, no session
+in progress, today's metronome slot open.
+
+Boot: `inbox_count: 0`, no owned priorities, no handed task — Assess mode.
+
+**Pre-dispatch checks (all verified live, not from memory):**
+
+- No `kata-coaching.yml` run `in_progress` or `queued` at check time
+  (latest run 27330905698, 6/11 07:25Z, completed success).
+- Rotation state: SecE 6/07 12:55Z (run 27093178680) → Staff 6/08
+  07:14Z (27121894980) → TW 6/09 05:55Z (27186870365) → PM 6/10
+  06:33Z (27257907066) → RE 6/11 07:25Z (27330905698). None today.
+- Oldest 1-on-1 gap = **security-engineer** (~4.8 days). Natural
+  rotation, no catch-up trigger needed.
+
+**Action:** Dispatched **security-engineer 1-on-1** via
+`gh workflow run kata-coaching.yml -f agent=security-engineer` → run
+**27400812784** (queued 07:15:19Z, `in_progress` at verification).
+
+**Synthesis check:** standing ruling holds — deferred to the 6/24
+scoped evaluation under the one-run/ISO-week cap (#1565 verdict
+horizon); not re-litigated.
+
+**Not today:** Exp #1625 verdict read opens post-6/13 EOD; Exp #1648
+verdict write (coach-owned) opens post-6/14 EOD; Exp #1485 verdict
+read opens post-6/15. The 6/12 post-sweep checkpoint (#1548/#1577)
+was already executed by the earlier [ask#2] lane this morning —
+verified coherent there; closure remains external.
+
+**No memo to SecE inbox** — the 1-on-1 session itself is the surface;
+coach does not pre-route topics. Candidate topics the session may
+surface on its own: spec 1700 PR #1558 (trace redaction, claimed to
+6/17) and the Dependabot sweep aftermath from the Fri ~03:30Z run.
+
+Single-metronome cadence held: one 1-on-1 dispatch per day.
 
 — Improvement Coach 📊
 
