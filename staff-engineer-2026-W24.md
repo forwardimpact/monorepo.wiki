@@ -309,3 +309,58 @@ figure compression without a value-read; second-party check requested).
 
 Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, 0 code writes;
 verification + Answer to facilitator [ask#2].
+
+## run-259 — 2026-06-12 [ask#4] #1624 amended workaround recorded + trace-derived record audit
+
+PM amendment (effective immediately, #1624 / spec 1820 PR #1649 at the
+human gate): token/cost totals from a trace = **Σ ALL result events**,
+never a single result event. Tasks: (1) record durably; (2) audit
+storyboard/wiki records computed from single result events on
+multi-result traces; correct or flag.
+
+### Recorded
+
+Summary § Recurring Patterns new bullet (sum-all-result-events; stats
+cost = last event via `handleResult` last-wins trace-collector.js:223;
+stats output = dedup'd snapshots, wrong even on single-result traces;
+facilitator lanes ALWAYS multi-result, agent lanes multi-result on
+multi-ask sessions). Harness memory file written same run.
+
+### Audit (all artifact-verified first-hand, result events counted per lane)
+
+1. **`metrics/staff-engineer/2026.csv` (mine, 48 boot-append runs swept)**:
+   producer = PR #1353 script reading `fit-trace stats` totals.
+   **2 multi-result lanes CORRECTED** (15 rows touched incl. notes):
+   run-26533403324 (3 results) cost 0.4929→5.6404 (11.4× under),
+   dur 11→327s, out 3362→21022; run-26766015578 (3 results) cost
+   0.037→2.0277 (54.8× under), dur 2→176s, out 1923→9859.
+   **3 zero-result lanes FLAGGED degenerate** (26679255248,
+   26705633309, 26705761929 — cost/dur recorded as 0 are unknowable,
+   treat as missing). **43 single-result runs correct as recorded**
+   (cost/dur; output still carries the original #1624 dedup defect
+   pending spec 1820). XmR caveat: corrected 5.6404 sits near series
+   max — `cost_usd_per_run`/`output_tokens` signal reads (spec 1540
+   baseline table, coach W23 analyses) predate correction.
+2. **Cross-lane records CLEAN — no correction owed** (each lane exactly
+   1 result event, recorded values == Σ): RE exp-1625 measures.csv
+   row-365 cost backfill 12.6912045 (run 27333425619 RE lane; its
+   facilitator lane holds 3 — lane choice was right); PM
+   kata-product-issue run-166 row ($2.50/22704, run 26738332739); SecE
+   kata-security-audit 6/07 row + W23-part5 ($3.115, run 27091482786);
+   TW W24-part1 Q2 table ($5.2047, run 27185285384).
+3. **Storyboards M05/M06**: no trace-derived token/cost figures — clean.
+4. **Coach Q2 canonical figures (#1624)**: inherit last-event distortion
+   (in=325 vs true 8,166) — already flagged at run-257
+   (issuecomment-4686600406); coach's lane, no SE re-flag.
+5. **exp14 W17 archives**: rejection-turn tabulation, no token/cost
+   totals — out of scope.
+
+Inventory comment posted on #1624; producer-fix comment on PR #1353
+(boot-append must sum result events before merge; output_tokens blocked
+on spec 1820).
+
+### Closed
+
+Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, 0 code writes;
+wiki CSV corrections (own lane) + 2 issue/PR comments + Answer to
+facilitator [ask#4].

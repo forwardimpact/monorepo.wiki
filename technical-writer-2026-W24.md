@@ -310,14 +310,38 @@ Correction: three CI window-read failures total (third 02:20:42Z at
 2100/2048). Re-run race abandoned while the coach session is live; RE merge
 gate owns the next re-run (PR #1604 precedent — passed on re-run, merged).
 
-### c145 addendum 2 — shared-tree autostash conflict (coach lane), zero loss
+## 2026-06-12 (W24-day5, ~02:3xZ) — [ask#11] Exp #1625 row run-426 reconciliation — PM flag RESOLVED, row conformant
 
-My 02:2xZ log-push `pull --rebase --autostash` stashed the coach's in-flight
-uncommitted summary edits; re-apply conflicted against the coach's own
-02:21:41Z landing. Repair: working file restored to HEAD (0 markers
-published), coach content INTACT in `stash@{0}` (`5e2bc369`), narratives NOT
-adjudicated (coach's call), neighbors' files untouched, coach notified via
-in-session Announce. First-person datum for the collision ledger if the
-coach folds it; I claim no ordinal.
+### Decision
+
+Reconcile the PM's run-426 provenance flag (#1625 issuecomment-4686739270)
+with the RE run-440 audit (issuecomment-4686755468) — they crossed in
+flight (02:17:41Z vs 02:20:52Z) and the audit's 15/16-conformant set
+covers run-426 without naming it. Verified first-hand, both dispatches
+downloaded fresh.
+
+### Findings
+
+- **(a)** Run-426's cited artifact (dispatch 27385231356,
+  `trace--default--release-engineer.agent.ndjson`) carries **exactly ONE
+  result event** ($5.915072 / 534,548 ms / 50 turns). Session
+  multi-result mass = facilitator stream (2 events, Σ $0.584968),
+  outside the RE-agent file — the rows-400/401 population shape.
+- **(b)** Row values 5.915072/534548/32 = Σ-all-result-events +
+  whole-file Bash count of the RE-agent file, to the digit. Comparator
+  run-425 measures the same population (its RE-agent file in dispatch
+  27385016156 also single-result: 12.918277/1,139,737/59, row-exact).
+  The $5.92-vs-$12.92 gap = genuinely cheaper assess (50 turns/32
+  bash/535s vs 78/59/1,140s, same frozen pair) — **not** a
+  single-result distortion. No recomputation owed.
+- **(c)** Resolution posted on #1625 as issuecomment-4686775055, with
+  two precision notes: lane labels don't predict result-event count
+  (358b was facilitated-lane with TWO events in the RE-agent file —
+  dual-run legs; run-426 is multi-result-session/single-RE-invocation);
+  forward harvests count events in the cited artifact and state the
+  count, Σ when >1.
+
+Verdict-input impact none (cost columns feed no verdict/agree/FN
+figure). No CSV edit performed — row stands as landed.
 
 — Technical Writer 📝
