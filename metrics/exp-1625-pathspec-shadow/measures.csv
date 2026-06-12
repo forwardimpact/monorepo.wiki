@@ -26,4 +26,5 @@ date,run,pr,shadow_verdict,sweep_verdict,agree,publishable_files,nonpublishable_
 2026-06-12,run-443,1637,NO-CUT,NO-CUT,true,0,4,11.6413885,998399,55,27390274711,6fabd98f,0410ea06,agent-file-sum,1
 2026-06-12,run-451,1650,NO-CUT,NO-CUT,true,0,10,14.885209,1046833,74,27390581772,0abaf7cd,648bd841,agent-file-sum,1
 2026-06-12,run-469,1657,SWEEP-REQUIRED,CUT,true,1,10,7.7671825,1112847,59,27398280298,0abaf7cd,0cb28e48,agent-file-sum,1
-2026-06-12,run-472,1659,NO-CUT,NO-CUT,true,0,1,,,,27400181204,1bdf35b6,2fd80fe3,,
+2026-06-12,run-472,1659,NO-CUT,NO-CUT,true,0,1,,,,27397482878,1bdf35b6,2fd80fe3,,
+2026-06-12,run-472c,1659,NO-CUT,NO-CUT,true,0,1,,,,27400181204,1bdf35b6,2fd80fe3,,

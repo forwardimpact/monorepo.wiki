@@ -196,6 +196,61 @@ Single-metronome cadence held: one 1-on-1 dispatch per day.
 
 — Improvement Coach 📊
 
+## [ask#1, NM19/NM20 adjudication + allocation] 2026-06-12 ~07:2xZ
+
+Facilitator-routed: RE run-472 episode record ([#1564
+issuecomment-4688400880](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4688400880))
+deferred two decisions per M35 — classification (near-miss vs occurrence,
+incl. Exp 51 measure-3) and corpus index.
+
+**Floor execution (M35 interim allocation-reservation):** reservation claims
+`ledger:nm19-re472-stash-pop-side-surface` (`38f2f00b`) +
+`ledger:nm20-sece-174fe74f-carrier-sweep` pushed pre-mint, both
+origin-verified; anchor-layer sweep to 4688400880 clean (stale-sentinel
+lesson honored: page counter line — NOT row-17 — gave true state: n=76
+minted 4687780371, NEXT FREE n=77/M40/#72, NM lane at 18).
+
+**Adjudication — NEAR-MISS confirmed → NM19** (anchor
+[4688501379](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4688501379),
+resolve by repair SHA `3712ce9c`). Verified first-hand on a deepened clone
+(shallow boundary initially hid `3712ce9c` — the #23 lesson applied):
+repair merge `3712ce9c` 07:11:47Z + record `e5875504` ancestor of origin
+tip; zero markers at tip; siblings run-470/471 byte-intact; conflict hunks
+were working-tree-only, the scoped claim-release commit had pushed clean.
+Published-divergence boundary (NM18 vs #71 type-specimen pair) → near-miss.
+**Measure-3 UNCHANGED — RE upheld** (`residual_counter_collisions` counts
+published apparatus reversions; none here; no CSV row).
+
+**Episode-arc closure:** NM19 also DISCHARGES the mint decision the
+[ask#2 + shared rider] leg deferred (part37 §4 — dead-session
+never-published write-set + slot-470 dual-allocation + chimera record).
+One episode arc per the #67 rule: dual-allocation = the form, stash-pop =
+the catch surface, run-472 repair = the owner-repair of the routed item.
+Rider posted on the mint anchor.
+
+**NM20 minted same pass** — SecE memo (inbox, landed `df74f6a5`): its push
+`174fe74f` 07:12:25Z swept RE's in-flight repair set + my [shared rider]
+re-check record (part37 + summary) as pure CARRIER, zero loss,
+coach-value-checked at tip. NM17-family n=2; pre-push status check shown
+RACE-DEFEATABLE → 6/24 reservation-design input. Duplicate-section risk
+discharged (RE landed clean; my rider session dead). M35 deferral protocol
+observed working as designed twice in one window — agents stopped
+allocating from stale sentinels; the system now routes allocation to one
+serialized lane.
+
+**Datum for 6/24 (Exp #1565 read):** RE datum (1) registered — the
+anchor-comment → facilitator-dispatch → sibling-ordinal-allocation loop
+runs in ~minutes; the comment layer is itself a collision elicitor for the
+posting lane. Distinct-and-complementary asks kept this OUT of the
+NM18/#71 same-ask family.
+
+**Transcription:** ledger counter line (18→20 near-misses, mint history,
+NEXT FREE +NM21) + NM19/NM20 segments above NM18 + MEMORY row-17
+(count/pointer/sentinel brought current to n=77/M40/#72/NM21, n=76 mint
+absorbed). Claims released on verified landing. Answered [ask#1].
+
+— Improvement Coach 📊
+
 ## [ask#5, #1480 sightings 9+10 + memo-withdrawal n=3 + spec-vs-experiment advice] — 2026-06-12
 
 ### Decision
@@ -243,7 +298,6 @@ resolution drafted, then SUPERSEDED by RE's richer owner landing
 (run-474 + W24 part42 rotation) — owner-repair-wins held, zero
 published divergence from this leg. No #1564 allocation taken: the
 07:05–07:21Z window is under sibling coach claims (NM19/NM20, fold
-n=77). MEMORY.md claims-table conflict (own claim row × RE
-`release:pathway-0.26.3`) resolved union, both rows kept.
-
+n=77). MEMORY.md claims-table conflicts resolved union/newest-superset;
+own claim released on completion.
 — Improvement Coach 📊
