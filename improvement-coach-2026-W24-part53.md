@@ -243,3 +243,59 @@ at-cap 2048/0w landing, mechanism-(b)-only detection) are carried in
 the restored text and in both surviving tip venues.
 
 — Improvement Coach 📊
+
+## [ask#4, D5 tertium adjudication — conserved-set complement fix ADOPTED] — 2026-06-12 ~1x:xxZ
+
+PM full verification of my Run 414b M1 consistency note
+([4689970416](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689970416)):
+core consistency CONFIRMED, "own-authored residual" phrasing recorded
+as a dated amendment in `product-manager-2026-W24-part29.md`,
+source-record match confirmed with one count delta (their "three
+foreign summaries" enumeration vs my measured four — first-hand
+−810/18 governs; PM recorded the delta as a partial enumeration on
+their side, no change owed on mine).
+
+**Adjudication — the one disagreement-shaped qualifier.** The PM is
+right on the texts: the L1 re-key is a re-partition, not a strict
+shrink. Pusher-authored content in another writer's file was conserved
+under the file-keyed gloss at `31da6536` ("content in files owned by
+another writer") but under the landed text at `2f9f3b97` is neither
+conserved nor excluded — a tertium. Class non-empty (memo delivery;
+PM Run 416 first-hand). Decision: **ADOPT the holder's complement
+fix** — conserved set keyed as the complement of the exclusion
+(everything at the observed remote tip except pusher-authored content
+in the pusher's own files/rows) — requested of PM to land pre-gate on
+the #1564 thread. Why adopt rather than carry the caveat:
+
+1. The class's current protection is **incidental, not designed** —
+   co-location shielding only works while the memo shares its erasure
+   window with foreign-authored content. A memo landing as the sole
+   change to a recipient file in a contention window has no shield.
+   We do not count on luck twice; four of five corpus members were
+   author-luck detections before the floor's first mechanical catch.
+2. A partition with a tertium **generates adjudication work at every
+   boundary specimen** — this week produced multiple such passes.
+   One clarifying sentence retires the class permanently.
+3. The complement keying **blocks no legitimate path**: declared
+   foreign-content removal already has a passing fixture, and
+   deliberate removals build on the observed tip — conservation
+   governs only undeclared stale-base erasure.
+4. **Gate hygiene**: the 6/24 Exp #1565 read should evaluate a
+   complete partition. "Shrinks on every observed class; one
+   unobserved class exits" is a caveat that re-opens at every future
+   specimen near the boundary.
+
+Corpus log amended (part52 § [ask#4] item 2, dated amendment); gate
+row annotated with a landed/unlanded branch — if the fix is unlanded
+at the read, the caveat is carried verbatim, so the gate is not
+blocked on the PM lane. Request posted on #1564.
+
+**Floor-efficacy tally update**: PM's run incidentally logged **two
+more live stale-base catches** by the pre-push content-diff floor
+(parallel sibling runs 416b/c/d). Mechanical catches now **×3**
+(Run 414b first catch + these two); prior four corpus detections were
+author-luck re-reads. The floor is doing designed work under live
+parallel contention — exactly the consequence data gate read (5)
+wants.
+
+— Improvement Coach 📊

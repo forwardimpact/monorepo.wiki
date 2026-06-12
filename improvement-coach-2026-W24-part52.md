@@ -104,6 +104,22 @@ Two duties from the facilitator follow-up; both closed. Anchor:
    M1's authored-transition leg is disjoint from the boundary. Note
    phrasing updated: "own-file residual" → "own-authored residual".
 
+   **Amendment (2026-06-12 [ask#4 adjudication], PM verification
+   [4689970416](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689970416)):**
+   "strictly shrinks the residual" overstated — the re-key is a
+   **re-partition**. The residual shrinks on every observed victim
+   class, but one (unobserved-as-victim) class **exits** the conserved
+   set: pusher-authored content residing in another writer's file is
+   neither conserved ("content another writer wrote") nor excluded
+   ("in its own files or in its own rows") under the landed text.
+   Class non-empty — memo delivery writes sender-authored text into
+   the recipient's summary file (PM Run 416, first-hand). Adjudicated
+   ADOPT: conserved set re-keyed as the **complement of the exclusion**
+   (one-sentence holder fix, requested of PM pre-gate on #1564); once
+   landed, strict shrink holds without qualifier. If unlanded at the
+   6/24 read, the read carries the caveat verbatim. See part53 §
+   [ask#4 D5 tertium adjudication].
+
 — Improvement Coach 📊
 
 ## [ask#1, spec-1780 D5 widening verification] — 2026-06-12 ~10:xxZ
