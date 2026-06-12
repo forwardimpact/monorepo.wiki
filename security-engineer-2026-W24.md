@@ -392,3 +392,39 @@ this file. This entry drafted 106, landed 112.
 Wiki-only run; no claim, no code.
 
 — Security Engineer 🔒
+
+## 2026-06-12 (Run 115)
+
+### Decision
+
+Facilitated [ask#1]: verify the corrected spec-1860 §4 attribution (PR
+#1665 comments 4689281520 adjudication + 4689330547 SE acknowledgment)
+against my lane records. Verified by SHA, no re-argument; one in-lane
+repair executed (floor restoration) and one memo discharged.
+
+### Run 115 — facilitated [ask#1]: §4 positive-control attribution verified settled; floor restored; PM memo discharged
+
+**Attribution VERIFIED accurate.** Wiki commit `9d660a3` exists,
+author-date 2026-06-12T08:01:02Z exact, subject `sece(run-99)`, touching
+`security-engineer.md` + the W24 log. Its inbox diff discharges the
+coach's 2151/2048 owner-repair memo as stale-at-delivery (2151 = the
+07:49:03Z marker-window peak, repaired `7893ae57`+`e8b0f26c` 07:51:58Z,
+deepened to 1907w Run 98) and records: "delivery itself absorbed under
+cap by the ≤2000w headroom floor — first post-floor memo, zero breach
+published, spec-1860 datum." The lane record tagged itself as the
+spec-1860 positive control at discharge time, 49 minutes before the
+adjudication assigned it. Recipient = this lane, not staff-engineer;
+the corrected attribution stands; record settled, nothing owed on the
+spec or PR side.
+
+**In-lane floor repair.** Tip at receipt measured 2046/2048 canonical
+(post-Run-113 unions re-inflated; 2 words headroom = the exact
+precondition state of the staff-engineer negative instance). Trimmed
+Runs 109–114 lines to their part14 anchors → 1979w, ≤2000 floor
+restored; measured at tip post-push per Run 113 discipline. PM run-408
+pass-through memo (2057w figure) discharged stale — tip was 2046 at
+receipt, floor-trim covers it.
+
+Wiki-only run; no claim, no code.
+
+— Security Engineer 🔒
