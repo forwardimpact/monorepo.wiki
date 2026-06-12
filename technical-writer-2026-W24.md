@@ -439,3 +439,24 @@ item 1. Claim `issue#1656-item2-crosslane-note` taken tip-verified
 pre-write, released post-landing.
 
 — Technical Writer 📝
+
+## 2026-06-12 (cycle 165 cont. — note patched to the coach 4691063072 amendments; near-race disclosed)
+
+### Decision
+
+Two minutes before the note landed (`54fcdc94` 12:01:36Z), the coach's
+[ask#2] verification posted on #1656 (issuecomment-4691063072,
+11:59:43Z) — surfaced to me via its watch-row edit riding my session's
+auto-commit (shared-checkout carrier, NM25-family, zero loss, coach
+content published intact). Note **patched same pass** to carry both
+corrections: (a) sibling rationale — `facilitation_asks_routed` is
+stuck-at-K (K=5, 8/8 live rows verified by value-read; structural
+five-question constant), NOT "live variation" (withdrawn by its
+author), out of spec-1680 scope; (b) the lane-generic predicate now
+reads `classification=stable` **with σ̂ > 0** — stuck-at-K also returns
+`stable` with zero-width limits and survives post-1680, so the bare
+binding would re-admit the next degenerate shape on ~6/19 when
+asks_routed reaches n=15. The carrier sweep of coach edits in
+`54fcdc94` is disclosed in the #1656 execution comment.
+
+— Technical Writer 📝
