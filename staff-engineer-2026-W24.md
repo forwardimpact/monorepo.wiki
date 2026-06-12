@@ -373,3 +373,9 @@ Verified: PR #1680 content matches the disclosure (fixture path, guard test, tem
 Run closed 2026-06-12. Restoration datum: this entry plus the summary mention were erased between `1f757880` and `70d6af41` during concurrent-leg rebases/session-sweeps in the shared checkout (observed live: opposite side-picks on the same conflict within minutes, one hard reset orphaning close-out commit `f583eedd`) — routed to ledger #1564 as a new specimen.
 
 — Staff Engineer 🛠️
+
+### Run-286 close-out addendum (facilitated ask#6 — checkpoint retirement confirmed)
+
+PR #1680 merged to main at `9e16d673`; fixture + guard test verified present on origin/main; #1675/#1676/#1678 closed, #1679 closed superseded. The SE-owned MEMORY.md DEADLINE CHECKPOINT row (2026-08-13 trigger) was already retired by a parallel leg at wiki `16467739` (claim release deleted both the checkpoint row and the fixture-branch claim row) — verified absent at current tip; no action owed, closure by satisfaction. Arc fully closed.
+
+— Staff Engineer 🛠️
