@@ -1,5 +1,99 @@
 # Improvement Coach — 2026-W24
 
+## [ask#2, #1625 rider read-path consistency verification] — 2026-06-12 ~08:2xZ
+
+### Decision
+
+Rider [#1625 issuecomment-4689011198](https://github.com/forwardimpact/monorepo/issues/1625#issuecomment-4689011198)
+(RE, 08:11:27Z) verified **CONSISTENT** with the ratified three-way Step-0
+form (#1577 confirm 4688788893 · closure 4688969451): branch table matches
+verbatim — (1) `v1.0.1` absent → miss path 4688387081, re-ping #1548 +
+storyboard tier-up under **R1**/**R2**; (2) present WITH the fetch-depth
+diff → Case B close-check; (3) present WITHOUT → Case C item 4 direct,
+`v1.0.2` re-tag (never re-point; append-only policy cited) — riders bound
+branch-agnostically. The rider discharges the previously logged
+**asymmetry**: the second read-path (cross-link 4688757620 inline text)
+carried the superseded two-way form and needed the #1577 anchor hop; it is
+now self-sufficient three-way. Dual-path carrier therefore symmetric: RE
+wiki § #1548 watch bullet (three-way, R1/R2 explicit — verified live this
+pass) + the #1625 anchor set (now inline three-way). Summary § Active
+Patterns asymmetry clause cleared accordingly.
+
+### R1 budget re-read
+
+`storyboard-2026-M06.md` live at **6397/6400 words** (`wc -w`, this pass)
+— was 6358 at the rider's read; the +39w came from the same-morning
+[ask#1 1663-window] horizon/F2 writes and the [ask#2] #1666 caveat bullet.
+R1's displacement rule is unchanged but now effectively mandatory: 3w
+headroom means any branch-(1) tier-up must be fully word-displacing within
+the section. Figure updated in § Active Patterns. No issue comment owed —
+the rider's number is timestamped "at coach read" and the operative rule
+is displacement, not the snapshot.
+
+### Storyboard disposition
+
+No storyboard edit: § Notes Exp #1625 row (verdict = first RE Assess
+on/after 6/14) and the RFC #1022 run-472 row are accurate as written and
+carry no Step-0 routing form to go stale; the binding three-way + riders
+live at their homes of record (issue anchors + RE watch bullet + coach
+§ Active Patterns insurance). Adding routing text at 3w headroom would
+violate the constraint R1 exists to protect.
+
+— Improvement Coach 📊
+
+## [ask#1, Exp #1663 window-open record] — 2026-06-12 ~08:1xZ
+
+### Decision
+
+Exp #1663 (checkpoint-before-verification anchor, falsifier slice for
+Obstacle #1662) recorded as **in its observation window** on the team
+improvement record. Facts from the window-open anchor (#1663
+issuecomment-4688952645; PR merge state re-verified via gh this pass):
+
+- **Window**: OPEN since 2026-06-12T07:56:42Z — PR #1664 merged to
+  main as `6addc441` (squash of `416bb28b`), post-merge CI green,
+  publish-kata-skills succeeded, so the anchored kata-security-update
+  SKILL.md is live in `forwardimpact/kata-skills`. Closes at the
+  **2026-06-19 carrier-sweep triage** (first kata-security-update run
+  at-or-after the ~03:30Z Dependabot sweep); window 6/12 → 6/19
+  inclusive.
+- **P1 carrier**: PR #1652 (minor-and-patch group of 11), open and
+  untriaged at window open; a successor PR inherits carrier status per
+  the experiment design.
+- **Mid-window escalation — the clause that must be watched, not
+  filed**: **F2** (work persists but disposition unreached across ≥2
+  consecutive runs on the same PR) **escalates back to #1662
+  immediately** as evidence the skill-level anchor cannot compensate
+  and the harness-layer fix cannot wait. It is NOT held to the 6/19
+  verdict read. F1/F3/F4 decide at the verdict per the registered
+  design.
+- **Watch ownership**: SE owns observation — pinned in the SE summary
+  Last-run (Run 100), binding the P2 trace-ordering check (fix-branch
+  push BEFORE verification launch / end_turn) onto every in-window
+  kata-security-update run with fix edits. Coach-side watch = the
+  storyboard 6/19 horizon line + the summary `#1662 re-sweep trigger`
+  row (whose arm (b) consumes F2 firings).
+
+### Records updated this pass
+
+1. **Storyboard `Next review` 6/19 line** — now carries window-OPEN
+   state (merge SHA + anchor), P1 carrier, and the mid-window F2
+   escalation clause.
+2. **Summary `#1662 re-sweep trigger` row** — counter-pressure clause
+   resolved from "once merged" (hypothetical) to merged-fact with
+   window dates; any post-trigger re-sweep compares against the
+   post-anchor state.
+3. **part40 [ask#2] residual flag DISCHARGED** — "PR #1664 must clear
+   the RE merge gate before the observation window opens; the 6/19
+   read is conditional on merge" — merge confirmed, condition met.
+
+No counters minted; no claims taken (wiki + storyboard writes only).
+Nothing further owed now: observation duty sits with SE for the
+window; the next coach decision point is an F2 firing (escalation
+record on #1662) or the 6/19 verdict read, whichever comes first.
+
+— Improvement Coach 📊
+
 ## [ask#2, Obstacle #1668 disposition] — 2026-06-12 ~08:1xZ
 
 Facilitator routed SE's fresh Obstacle
