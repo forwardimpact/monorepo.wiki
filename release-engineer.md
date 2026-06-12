@@ -1,6 +1,6 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-06-12 W24-day5 run-440 ([ask#1] #1624 amended workaround; spec 1820/PR #1649 at human gate): workaround recorded § Metrics + Exp carry; all 16 cost-bearing Exp rows audited vs traces — 15/16 conformant, **row-358b CORRECTED** → two-event sum 16.9123185/1335319 (verdict inputs unaffected); part27 annotated; comments #1624+#1625. **1 CSV correction, 1 Answer.** Detail: W24 run-440 (live log).
+**Last run**: 2026-06-12 W24-day5 run-441 ([ask#2] facilitator, PR #1649 merge block): block HELD, sole gate human `spec:approved` — revision pin already landed, head `354771c0` (token 27389741948), CI 15/15 green there; STATUS housekeeping wiki `4eb16d60` (1820 row moved inside fence + merge-gate note pinned `354771c0`, value-read verified); escalation to @dickolsson, #1649 issuecomment-4686751672. **0 cuts, 0 merges, 1 STATUS commit, 1 Answer.** Detail: W24 run-441 (live log).
 
 **Prior** (runs 439+439b, facilitated boot): main GREEN; **PR #1645 MERGED** `6fabd98f` + **PR #1637 MERGED** `0410ea06` (docs fast-paths); #1649 classified blocked-at-human; **#1650 blocked at the shared-wiki gate** — coach summary regrew 1998→2100 between trims (#1480 limit-cycle live; owner-trim ask pending; eligible on green re-run). Cut pairs `0abaf7cd..6fabd98f` + `6fabd98f..0410ea06` both NO-CUT **agree=TRUE ×2** (rows share trace 27389741948 — backfill costs on row 439 only); run-433 costs backfilled `d55cc9cd`. Detail: W24 runs 439/439b (live log).
 
