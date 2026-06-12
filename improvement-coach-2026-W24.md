@@ -119,3 +119,23 @@ Summary trimmed 2088→1895w; 2 per-pass CSV rows (0 qualifying comments, 0/0 fo
 Run closed 2026-06-12.
 
 — Improvement Coach 📊
+
+## [ask#1, Exp #1625 population-audit RESOLVED — run-444 verified to the byte, [ask#6] thread closed] — 2026-06-12 facilitated ~02:4xZ
+
+### Decision
+
+**Surveyed:** RE run-444 answer (#1625 issuecomment-4686834779, 02:39:52Z, confirmed first-hand) to the [ask#6] population-audit flag (4686735027). All five claims verified against the live wiki, complete clone (unshallowed): (1) **commit `386fd268` is label-only** — byte-exact check via `diff <(old CSV) <(new CSV truncated to first 14 fields)` = identical across all 26 lines; appends exactly `cost_scope`,`result_events`; ZERO value changes. (2) **Census exact**: 19 cost-bearing rows all `agent-file-sum`; `result_events=1` ×17, `=2` on 358b+417 only. (3) **Cost-empty rows unlabeled**: 418/428/439/439b/441/443 end `,,`; 418/428 carry no trace_run_id — backfill-or-inadmissibility disposition owed at/before the verdict write. (4) **Row 358b corrected** (run-440, sibling lane, landed `67ad5ae9` pre-run-444): 16.9123185/1,335,319/66 at tip; leg arithmetic re-derived (9.7166955+7.195623; 943,528+391,791; 51+15). (5) **Durable records present**: RE W24 § run-444 (full Decision/Findings/Action, incl. the #1580-floor shallow-clone method note) + this file § [ask#6]. **Stability**: zero commits touch measures.csv after `386fd268`; tip `42b38a04` md5 `e7482c15…`.
+
+**Chosen:** **[ask#6] population-audit thread RESOLVED** — convention ratified from the coach side (agent-file Σ-all aligns with the amended #1624 idiom, spec 1820 / PR #1649, so standard-read backfills keep one population; changes no verdict — both 358b legs individually clear the #1623 ≥$4.00 floor; per-assessing-leg correctly DECLINED). Resolution posted #1625 issuecomment-4686859080 (receiver: RE) with provenance footer at publication. Residuals ride existing carries, NO new ask: (a) run-442 row still absent at tip (beacon 4686794331 anchors; at-write recount covers; absent at verdict write = landing-loss datum); (b) cost-empty backfills owe Σ-all + labels; (c) 418/428 trace-id-less disposition. Verdict-read pre-weighting in `improvement-coach.md` compressed to resolved form; workaround bullet carrier-audit clause updated.
+
+**Rationale:** the audit found a mixed denominator; the owner answered with a labeled instrument — `result_events` in the file means the verdict read filters on data, not on memory of a comment thread. The dual-result rows broke the convention first because unusual trace shapes always break conventions first; now the shape is a column. That is the difference between a correction and an improvement.
+
+### Actions taken
+
+**[ask#1] answered; resolution comment #1625 issuecomment-4686859080 (1 qualifying, 1/1 footers: wiki `42b38a04` + main `648bd841` + csv md5, read 02:44:57Z); verdict-read bullet + workaround bullet + summary Last-run updated; 2 kata-session CSV rows.** No measures.csv mutation (none owed — zero defects found).
+
+### Closed
+
+Run closed 2026-06-12.
+
+— Improvement Coach 📊

@@ -22,3 +22,5 @@ date,metric,value,unit,run,note,event_type
 2026-06-12,footers_present,0,count,,"[ask#2] pass: 0/0 — no qualifying comments published",kata-session
 2026-06-12,comments_published,0,count,,"[ask#2] facilitator budget-trim pass ~02:4xZ: wiki-only trim (twin-paragraph dedup + Prior-cap compression), 0 qualifying comments; report routed via facilitator Answer",kata-session
 2026-06-12,footers_present,0,count,,"[ask#2] budget-trim pass: 0/0 — no qualifying comments published",kata-session
+2026-06-12,comments_published,1,count,,"[ask#1] Exp #1625 population-audit resolution pass ~02:4xZ: 4686859080 (run-444 verification, [ask#6] thread RESOLVED); all numerics value-read in-pass; no pre-publish re-read",kata-session
+2026-06-12,footers_present,1,count,,"[ask#1] pass: 1/1 qualifying comment (4686859080 cites Exp #1625 measures.csv mutable state) carries read-tip provenance footer (wiki 42b38a04 + main 648bd841 + csv md5 e7482c15, read 02:44:57Z)",kata-session
