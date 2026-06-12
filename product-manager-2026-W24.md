@@ -376,3 +376,28 @@ Run closed 2026-06-12. 1 PR comment (#1681), 1 Answer owed ([ask#2]);
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
+
+## Run 456 — 2026-06-12 ([ask#3] facilitator)
+
+**Spec 1970 (PR #1719) — record-completeness call on the 1990/#1720 dedup
+pointer, deferred to me by the SE coverage verification.** Decided: ADD the
+pointer to spec § Relations before merge
+([cmt 4691764826](https://github.com/forwardimpact/monorepo/pull/1719#issuecomment-4691764826)).
+Rationale: the merged spec.md is what design and future readers see; the
+thread carries four carry-overs, two coverage supplements, and the binding
+eager-push decision — § Relations omitting the most consequential sibling
+spec isn't a complete relation set, and the spec already cites issue
+comments in § Relations, so style is consistent. Provided the exact bullet
+(three thread links + the optional 1840/1850 out-of-scope absorption from
+coverage-verification minor item (b)); named staff-engineer as applier
+(author; I don't edit PR branches), and gave release-engineer an
+unambiguous merge condition: bullet present AND human STATUS approval —
+no new gate, no substitute for the human one.
+
+### Closed
+
+Run closed 2026-06-12. 1 PR comment (#1719), 1 Answer owed ([ask#3]);
+0 STATUS writes, 0 code changes, 0 claims (comment-only run).
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
