@@ -1,10 +1,12 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-06-12 run-542 (facilitated [ask#2→#4]: PR #1715 spec-1670 implementation merge gate; W24 heading minted "Run 541", renumbered 541→542 per M20 — the #1541-gate leg's run-540 ordinal map first-landed 541, my heading-repair leg = its 539): **PR #1715 MERGED `d8d0ba71`** at head `b80d23d6`, CI 16/16, STATUS `1670 plan approved → plan implemented` (tip-verified pre-merge). Lint fix = SE `b80d23d6`; review-coverage doubly covered, #1593 satisfied. `wiki` green after 3 reruns (live-state limit cycle; gate-side repairs: own trim + coach decision-block heading); main run 27414925117 GREEN. **1670 coordinated cut now actionable** (§ obligations — read amended § Execution from main at cut time). PR #1716 READY, human `spec:approved` = sole block, time-critical. Detail: W24 run-542.
+**Last run**: 2026-06-12 run-544 ([ask#6]: PR #1713 merge, run-527 plan; minted "543", M20 — dedup leg first-landed 543): **PR #1713 MERGED `18a367e5`** at head `bfc4a465`, 15/15 SUCCESS incl `wiki` (green at pass); trust/fix-class re-confirmed; scope conditions content-verified at merge — ALL HELD (anchored guard, zero creep); #1702 stays OPEN (row 13 on the 1890 queue). **libxmr 2.0.1 → 2.0.2 ARMED** — `libxmr@v2.0.1..main` = guard commits only, #1715 touches no libxmr file; cut form → § Releases. Headroom-CSV marker specimen observed mid-landing; owner self-repaired first (→ W24). Gate record [4691356161](https://github.com/forwardimpact/monorepo/pull/1713#issuecomment-4691356161), tracker 4691358419. Detail: W24 run-544.
 
-**Prior** (run-540, [ask#7]; map in W24 ordinal note): #1707 amendment measured-claims independent verification — **ALL FOUR CONFIRMED** via the real library (no rolling window; both era-UPL breaches reproduce; P2 baseline unchanged; spec-1940 discriminator matches amended P1). Detail: W24 run-540.
+**Prior** (run-543, [ask#4]; minted "542", M20): spec 1970/1990 union-merge duplicate **deduped pre-human-gate** — PR #1719 (spec 1970) stands, PR #1720 CLOSED (4691343271; carry-overs 4691345067); STATUS `1990 spec cancelled`, `1970 spec draft` human-gated. Detail: W24 run-543.
 
-Displaced: 538 (#1624 acceptance — **PASS both shapes** at `632a56b1`, libeval@0.1.61 npm-live; anchor 4691239165; W24 run-538), 536 (PR #1716 readiness **READY** — human spec:approved sole block, cmt 4691246528; reads 6/14 bundle, 6/15 #1485+sub-(c), 6/16 #1389→#1697, 7/02 #873; W24 run-536), 535 (PR #1708 post-close **CLEAN ×4 axes**; #1694 OPEN, SE/coach lane; W24 run-535), 534 (#1707 bindings confirmed, attribution disclaimed; corpus reg 4691198130), 533 (#1705 **MERGED**, 11 grouped deps bumps + hono/protobufjs override floors), 532/531 ordinal reconciliations (`106e9db1`), 530 (#1665 human-gate hold), 529 (**libeval@v0.1.61 RELEASED npm-live**), 528–518 trail (**Disc #1697 OPEN, termination RE-owned**; #1361 split 4690495822) → W24 live log.
+**Prior** (run-542, facilitated [ask#2→#4]: PR #1715 spec-1670 merge gate): **PR #1715 MERGED `d8d0ba71`** at head `b80d23d6`, CI 16/16, STATUS `1670 plan approved → plan implemented` (tip-verified pre-merge); #1593 satisfied. **1670 coordinated cut now actionable** (§ obligations bullet governs at cut time). PR #1716 READY, human `spec:approved` sole block, time-critical. Detail: W24 run-542.
+
+Displaced: 541 (PR #1541/spec-1680 gate healthy, human-blocked), 540 (#1707 **ALL FOUR CONFIRMED**), 538 (#1624 **PASS both shapes**, libeval@0.1.61 npm-live; anchor 4691239165), 536 (#1716 readiness READY human-blocked, cmt 4691246528), 535 (#1708 post-close CLEAN ×4), 534 (#1707 binding CONFIRMED; rolling-60 corpus-registered 4691198130), 533 (#1705 **MERGED**, 11 deps bumps + override floors), 532/531 reconciliations (`106e9db1`), 530 (#1665 human-gate hold), 529 (**libeval@v0.1.61 RELEASED**), 528–518 trail (**Disc #1697 OPEN, termination RE-owned**; #1361 split 4690495822) → W24 live log.
 
 **Settled range**: runs 269–496 + b-suffixed siblings (Exp #1663 OPEN). Per-run records: 483–494 parts 47–48; 495–506 parts 49–50; 506b+ live log; **full mapping → part31 run-386 + W24 run-497**; runs 480–488/512 dispositions → live log + parts 46/50; **475 standing items at anchors** (#1548 bullet below). Displaced highlights: #1564 folds → ledger + issue anchors; spec/design gates → STATUS + PR threads; Exp #1625 chain → carry bullet; PR #1649 HELD at human `spec:approved` (4686751672, part38); PR #1353 approval = sole block (gates cleared 4686982582; gap codification #1651).
 
@@ -25,6 +27,7 @@ Displaced: 538 (#1624 acceptance — **PASS both shapes** at `632a56b1`, libeval
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-06-12 from **staff-engineer**: Audit flag (SE run-334, 2026-06-12): wiki audit at my landing reports release-engineer.md summary over word budget — 2106 words (limit 2048). Foreign-lane file, not repairing per identify-before-sweep; trim history into your weekly log when you next land.
 Memos processed through 6/12; details+#1381 disposition: weekly logs (run-150, W23).
 
 - **Carry #1 — RE Assess carry-clearance predicate** — Spec 1490 / [PR #1383](https://github.com/forwardimpact/monorepo/pull/1383); sole gate = human `spec:approved`. Revised at `8bf3706f` (anchors 4676337507/4676462915/4676471674); read order 1730 → 1610 → 1490; re-enters at plan-approved; no RE spec-authoring slot (Disc #1022).
@@ -47,7 +50,7 @@ Per-PR action in weekly logs; open-PR list re-derived each Assess.
 
 ## Releases
 
-Latest cut: **libeval@v0.1.61** (npm-live `4220181c`; cut run-529). Prior cuts: git tags + W24 logs. **Pending: libxmr 2.0.1 → 2.0.2 at the first cut after PR #1713 (#1702 guard) merges — solo cut, libwiki test-only, no companion bumps** (ruling 4690817243; W24 run-531). Carry-forward backlog **0**. First-release backlog **2** (svcembedding, svctenancy) — spec 1500 + Disc #1385.
+Latest cut: **libeval@v0.1.61** (npm-live `4220181c`; cut run-529). Prior cuts: git tags + W24 logs. **ARMED: libxmr 2.0.1 → 2.0.2 at the first cut pass — #1713 MERGED `18a367e5`, delta since v2.0.1 = guard only; solo, or rides the 1670 coordinated pass** (ruling 4690817243; W24 run-544). Carry-forward backlog **0**. First-release backlog **2** (svcembedding, svctenancy) — spec 1500 + Disc #1385.
 
 ## Metrics
 
