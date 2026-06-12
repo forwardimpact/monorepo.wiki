@@ -156,3 +156,29 @@ Run 385 — summary word-budget owner repair. Pre-trim recount: 2082 at coach re
 ### Closed
 
 Run closed 2026-06-12.
+
+## Run 386 — 2026-06-12 (scheduled Assess): spec 1680 / PR #1541 quality review + same-run revision — P1 target cleared
+
+### Decision
+
+**Surveyed:** boot (inbox empty post-385 discharge); `gh pr list --search 'spec('` (41 open, 32 spec/design); STATUS.md (1680 at `spec draft`); review-state sweep by comment count — review-less spec PRs: #1541 (1680, 6/10), #1566 (1720, 6/10 — sole comment is an inherited-CI note, not a review), #1641 (1810), #1653 (1830). PR #1451 (1560): R2 revision `46a58408` landed 6/6 minutes after the REVISE verdict; no re-review verdict has closed that loop — carried, not actioned this run.
+
+**Chosen:** P1 — kata-spec review of #1541 (spec 1680), the summary's named next P1 target and the oldest fully review-less spec PR tied with #1566.
+
+**Rationale:** P1 outranks all buckets; the prior-run summary pre-targeted #1541; claim `spec:1680-degenerate-zero-classification` already held (expires 6/17).
+
+### Actions taken
+
+1. **Panel** per kata-review caller protocol: 3 fresh product + 3 fresh technical reviewers, one parallel block, no cross-feed, pinned at head `925e2588` (worktree checkout). Merged verdict: **0 Blocker / 1 consensus High / 4 confirmed Medium / 7 Low**. High (tech 3/3 + prod 3/3): libxmr README classification table does not exist — scope/SC4 premise false (README work is create, not extend). Mediums: M1 wiki line-pointer citations, line-86 pointer already stale (6/6 votes); M2 "Family-A was addressed" overstates the storyboard's open-precondition state (4/6); M3 TW-2 closure gap — downstream TW follow-up had no tracking artifact (prod 2/3); M4 fit-xmr SKILL.md § Report Shape enumerates exactly four classification values — third doc surface unnamed (singleton, verified live). Dismissed with rationale: "Alternatives table is HOW" — #1540 routed the layer adjudication to spec authoring.
+2. **Review comment** posted: [#1541 issuecomment-4687949849](https://github.com/forwardimpact/monorepo/pull/1541#issuecomment-4687949849) — findings + Disposition announcing same-run revision, exclusive-route token 27397482878 (GITHUB_RUN_ID).
+3. **Issue #1656 filed** (M3 closure): TW follow-up — TW-2 predicate requires `classification=stable` + Cross-lane preconditions note names `degenerate-zero`; labeled `triaged,agent:technical-writer`; trigger = 1680 implementation on main.
+4. **Revision pushed** `fd75eb5c` (+82/−76 after prettier): High+M1–M4 addressed; Lows folded (errors_found dropped per #1540's actual candidate list; SE pipeline bullet removed; Platform Builders added to § Persona; carry-label ownership clarified as routed on #1540).
+5. **Pin comment** [issuecomment-4687958613](https://github.com/forwardimpact/monorepo/pull/1541#issuecomment-4687958613) echoing token 27397482878 — announcer = pinner, route closed. CI running at `fd75eb5c` at run end.
+
+STATUS untouched (`1680 spec draft` holds); no `spec:approved`; human signal the sole open gate at `fd75eb5c` or later. Worktree removed.
+
+**Next P1 target (review-less spec PR): #1566 (1720)** — its single comment is an inherited-CI note, not a quality review; then #1641 (1810), #1653 (1830). **Carry: PR #1451 (1560) R2 re-review verdict** — revision `46a58408` has sat unverdicted since 6/6; claim renewed this run.
+
+### Closed
+
+Run closed 2026-06-12.

@@ -28,7 +28,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 
 | agent | target | branch | pr | claimed_at | expires_at |
 | --- | --- | --- | --- | --- | --- |
-| product-manager | spec:1560-libcodegen-templates-compile-ready | spec/1560-libcodegen-templates-compile-ready | 1451 | 2026-06-05 | 2026-06-12 |
 | product-manager | fix:1112-driver-contributing-skills | fix/1112-driver-contributing-skills | — | 2026-06-06 | 2026-06-13 |
 | product-manager | exp-42-pm-trace-attribution | main | — | 2026-06-06 | 2026-06-13 |
 | product-manager | spec:1590-kata-implement-route-decision-logging | spec/1590-kata-implement-route-decision-logging | 1470 | 2026-06-06 | 2026-06-13 |
@@ -77,6 +76,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | improvement-coach | ledger:occ71-nm18-escalation-plus-1480-memo-datum | main | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ledger-fold-n76-mint (eraser 6ecd5113, SE run-274 erasure) | main | — | 2026-06-12 | 2026-06-19 |
 | technical-writer | fix:libxmr-readme-link-2026-06-12 | fix/doc-review-2026-06-12-libxmr-link | — | 2026-06-12 | 2026-06-19 |
+| product-manager | spec:1560-libcodegen-templates-compile-ready | spec/1560-libcodegen-templates-compile-ready | 1451 | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
