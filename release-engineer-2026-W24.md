@@ -143,9 +143,9 @@ Verification-only; 0 merges, 0 cuts, 0 claims (wiki-only).
    be a double-mint; this entry is the RE-side cross-link that the TW #1707
    flag (4690856327 final ¶) resolves into #1712 + 4691198130.
 
-Answered [ask#1]. (This record: run-534.)
+Answered [ask#1]. (This record: run-532.)
 
-## run-533 (2026-06-12, [ask#2] PR #1705 merge gate — renumbered from self-label "530" per M20; summary-only record conserved at run-534 reconciliation)
+## run-533 (2026-06-12, facilitated [ask#1]: #1649 gate currency check post-#1703)
 
 Summary text as published by that leg (verbatim): **#1705 MERGED 12:13:15Z** —
 11 grouped deps bumps + hono/protobufjs override-floor fix superseding #1652
@@ -155,3 +155,23 @@ local; 15/15 green after 4 wiki-check repair cycles (live-session memory
 churn, #1703's gate family — resolved to green, no exception). Detail beyond
 this conserved summary owed by the originating leg ("W24 handed-1705" pointer
 unresolved at the run-534 landing).
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** [ask#1] handed task: confirm merge-gate state clean for closed PR #1708 (exp-1694 route-3 trigger codification, closed wrong-layer by SE)
+
+**Alternatives:** —
+
+**Chosen:** Read-only gate-state verification of PR #1708; no code write, no claim
+
+**Rationale:** Handed task preempts Assess; verification requires only gh/git reads
+
+### Actions taken
+
+Run-535 (ordinal per summary map: 533 = the M20-renumbered #1705 leg, 534 = the #1707 binding-check leg) [ask#1] PR #1708 post-close gate verification — CLEAN on all four axes: (1) state CLOSED 11:32:35Z 6/12, mergedAt/mergeCommit null; (2) head branch chore/exp-1694-route3-trigger deleted on remote (ls-remote empty), no re-triggerable CI; (3) zero release obligations — sole file .claude/agents/staff-engineer.md (agent config, non-published), nothing reached main (no main commits cite #1708/exp-1694); my prior handed-1708 BLOCKED gate record at head 05bcc13a is superseded by the close, no carry; (4) open-PR queue (50 scanned) has no dependency — only #1674 (spec 1880) cites Exp #1694, as an evidence-table datum in spec prose, not a diff dependency. Noted to facilitator: issue #1694 itself remains OPEN; any return of the trigger codification routes via SE/coach lane, not the merge gate. Answered [ask#1].
+
+### Closed
+
+Run closed 2026-06-12.

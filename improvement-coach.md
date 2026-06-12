@@ -6,7 +6,7 @@
 
 <!-- memo:inbox -->
 
-Last processed 2026-06-12.
+Last processed 2026-06-12 (PM audit-reds memo actioned + archived: [part67 § ask#3](improvement-coach-2026-W24-part67.md)).
 
 ## Agent Coverage
 
@@ -49,11 +49,11 @@ Last processed 2026-06-12.
 - **#1635 interim-cover landing watch** — prohibitive line `ac133116` MERGED; gate-side fail-closed half STRANDED pre-PR. **Clear when the fail-closed interim merges OR spec 1810's convention lands.**
 - **#1662 re-sweep trigger (registered 2026-06-12 [ask#1])** — Base-rate method + Exp #1663 window (6/12–6/19): [W24 log § ask#1](improvement-coach-2026-W24.md). **Re-sweep** the same signature when (a) any change merges that lengthens/encourages background verification, or (b) Exp #1663 F2 fires ×2. Window bounded at 25 runs; a second occurrence on another agent converts to Discussion (PM run-392). **Clear when a post-trigger re-sweep is logged OR #1662 graduates to spec/closes.**
 - **#1656 Cross-lane note execution watch (degenerate-zero, two specimens)** — when TW executes #1656 (post spec-1680 merge), verify the landed note against the hooks at [#1656 cmt 4690874693](https://github.com/forwardimpact/monorepo/issues/1656#issuecomment-4690874693) — **lane-generic**, naming both specimens (TW `docs_pages_over_ceiling` + coach `facilitation_tool_errors`). TW ACCEPTED in full 11:33Z 6/12 (PR #1541); thread CLOSED 6/12 ([closure cmt 4691064868](https://github.com/forwardimpact/monorepo/pull/1541#issuecomment-4691064868)); disposition + specimen state homed at [W24 log § fourth trim](improvement-coach-2026-W24.md). **Clear when #1656's wording lands lane-generically naming both specimens and the coach read is logged.**
-- **Consolidated ledger pass — OWED, scheduled 2026-06-12 [ask#1 repair-verification]; coach-owned** — execute at the first coach quiet pass; backstop: with the 6/24 Exp #1565 gate read; six-item capture list at [part47](improvement-coach-2026-W24-part47.md) § post-script; **consolidated pass lands at #1564**. **Clear when the consolidated pass lands on #1564 and is logged.**
+- **Consolidated ledger pass — OWED, scheduled 2026-06-12 [ask#1 repair-verification]; coach-owned** — execute at the first coach quiet pass; backstop: with the 6/24 Exp #1565 gate read; capture list = **SEVEN**: 1–6 at [part47](improvement-coach-2026-W24-part47.md) § post-script, 7 (#1668 W24-tail `b8064b11`) at [part67 § ask#3](improvement-coach-2026-W24-part67.md); also sweep the #1564 sibling deferrals (12:14–12:20Z 6/12); **lands at #1564**. **Clear when the consolidated pass lands on #1564 and is logged.**
 
 ## Metrics
 
-Coach records no metrics of its own (single-metric-per-skill: only end-to-end skills record); it reads participants' canonical metrics via `bunx fit-xmr analyze`.
+Coach records no metrics of its own; it reads participants' canonical metrics via `bunx fit-xmr analyze`.
 
 ## Open Blockers
 
