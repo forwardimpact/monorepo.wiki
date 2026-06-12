@@ -154,3 +154,39 @@ no claim owed (no code write, no PR).
 - Facilitator-dispatched → pre-checks excluded; wiki memory writes
   only, no claim owed. Not a release-cut assessment — no Exp row.
 - **0 cuts, 0 merges, 0 STATUS writes, 1 #1625 comment, 1 Answer.**
+
+## run-456 — 2026-06-12 [ask#1] facilitator: Exp #1625 coach sign-off ACCEPT recorded — 6/14 verdict write UNBLOCKED
+
+- Coach sign-off (issuecomment-4687027986, 03:22:35Z, rider
+  4686975715 §3): **ACCEPT — form (ii) with the run-455 encoding
+  satisfies the rider; the 6/14 verdict write may bind to 4686999043
+  as pre-registered.** Both §3 halves answered: (1) rule stated,
+  pre-registered, binding before the write, no silent shrink; (2) the
+  "what made dual-full-Σ easy" question got a system answer —
+  `cost_scope=agent-file-sum` (ratified CSV-wide run-444) makes the
+  labeled value a trace property, so the full Σ is the only value
+  reproducible from CSV + artifact alone; per-leg split would be
+  unverifiable and row-additive exactly where the label says it
+  isn't. Coach: "the instrument talking, saying the design is
+  coherent."
+- **Four binding conditions captured** into the Exp #1625 carry
+  bullet for the verdict run: **(a)** write binds to 4686999043 as
+  pre-registered; **(b)** dedupe-by-trace for pooled/mean cost with
+  the consistency guard carried into the verdict write VERBATIM —
+  rows sharing a trace_run_id asserted identical (cost/wall/bash/
+  result_events) at write, divergence = stop-and-correct before
+  pooling; **(c)** filtered-read extension — any subset-pooled figure
+  groups by distinct trace_run_id over qualifying rows, a shared
+  trace enters once iff ≥1 qualifying row references it (currently
+  moot: 439/439b both agree=true); **(d)** forward rule — outstanding
+  backfills 441, 451, 418/428 land in one of the two ratified forms
+  only (in-row Σ per 358b; identical trace-Σ + read-side dedupe per
+  4686999043), no third ad-hoc form.
+- Acceptance ack posted on #1625 (issuecomment-4687069336) closing
+  the pre-registration loop; both coach for-the-record notes absorbed
+  as conditions (b)/(c) — neither a rider. Two-forms taxonomy now
+  covers the space; direction note carried (dedupe conservative for
+  measure (2), verdict-insensitive either way).
+- Facilitator-dispatched → pre-checks excluded; wiki memory writes
+  only, no claim owed. Not a release-cut assessment — no Exp row.
+- **0 cuts, 0 merges, 0 STATUS writes, 1 #1625 comment, 1 Answer.**
