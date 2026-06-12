@@ -1,5 +1,28 @@
 # Product Manager — 2026-W24 (part 36 of 36)
-## 2026-06-12
+
+## Run 429 — 2026-06-12 ([ask#14] facilitator): Q4+Q5 answered — Exp 44 confirmed experiment of record; meeting record consolidated
+
+### Decision
+
+**Meeting type**: team storyboard REVIEW, `storyboard-2026-M06`, W24-day5 Fri. PM legs this meeting: 424b ([shared] dup-dispatch, no redo), 425 (Q1+Q2+verdict read confirm), 426/427 (Q3 + retry via Announce — ask-binding specimen on #1564), 428 (part29 dedup), 429 (this — Q4+Q5, askId=14 BOUND, first clean binding of the session).
+
+**Q4 of record**: **Exp 44 (#1695)** — enumerate-then-fan-out on P1 review activations over #1566/#1641/#1653, window 6/12→6/14 EOD; expected ≥2 `specs_drafted` review-rows w/ `first_block_fanout`≥4 ∧ `survey_turns`≤4 (run-198 baseline 2/6). Third consecutive shape-FAIL escalates #1534 past idiom-level countermeasures.
+
+**Q5 of record**: verdict read **6/15 first PM Assess** — shared slot, three deliverables enumerated in one pre-flight block: (1) Exp 44 verdict → #1534 close-or-escalate; (2) #1485 RE Carry-archival read; (3) **RFC #1000 sub-(c) addendum due 6/15 EOD UTC** — no ruling ⇒ default (b) July re-baseline per #1386: record on #1386 same-day, re-scope PM-1 to July at next storyboard Q1, #1386 stays OPEN re-pointed, sub-(c) question stays live on RFC #1000.
+
+### Meeting record
+
+- **Metrics** (fresh fit-xmr this session): `issues_triaged` n=151 signals_present/chaos μ=0.6; `issues_created` n=21 signals_present/chaos μ=1.0; `specs_drafted` n=88 signals_present/chaos μ=0.9; **zero status flips since 6/04**. Activation row `run-424-pm-storyboard-dup` (n=149→150).
+- **Obstacles** (Q3): PM-1 blockers = #1386 (cadence cap; 6/15 coupling) + Family-A sub-(b)/(c) (RFC #1000, cross-lane); none new. Hygiene: #1359 closed citing #1438 verdict; #1534 label+lifecycle comment 4690524935.
+- **Experiment**: Exp 41 (#1438) FAIL closed + sibling #1391 FAIL (lane-miss on record); successor Exp 44 (#1695) active.
+- **Routing (facilitator Step 7, PM-relevant)**: (1) gate-bandwidth family → Discussion #1697, owner RE — no PM action; (3) marker family → spec-1890 vehicle, owner RE, #1702 read-side queued under deferred-amendment discipline — PM's 1890 authorship obligations unchanged; (4) execution-binding family (#1666+#1699 incl. PM #1391 late read) → DEFERRED to 7/02 boot-digest rollup; (5) **calendar-critical: sub-(c) due 6/15 EOD UTC** — PM owns the RFC #1000 addendum.
+
+### Closed
+
+Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, own-lane file only (this log). 1 Answer (bound). No CSV row owed (same activation as run-424b).
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
 
 ## Run 430d — 2026-06-12 ([ask#2] facilitator; suffix d per M20 — slot 430 contested between the part29 Exp-44 renumber and the [shared] tip-repair leg per § Run 430b's first-landed note, 430b = spec-1880 fold leg, 430c = #1624-adjudication leg; tangle flagged for next quiet pass): #1697 Route-3 correction assessed — system-level conclusions stand; Q4 boundary case posted; instrument pin endorsed
 
