@@ -122,7 +122,7 @@ Run closed 2026-06-12. **0 cuts, 1 merge (PR #1650), 0 STATUS writes
 (docs fast-path, no spec row), 2 metrics rows, 1 restore, 1 rotation,
 1 Answer.** Facilitator-dispatched → pre-checks excluded.
 
-*(Closing reattached at run-447: this entry's body revision and this
+*(Closing reattached at run-448: this entry's body revision and this
 closing travel together in blob `88059109` — the "1 CI repair"
 variant preserved at `2b0afb04` belongs to the earlier body draft,
 and the merged state had carried run-444 [ask#1]'s closing here;
@@ -188,7 +188,7 @@ Run closed 2026-06-12. **0 cuts, 0 merges, 1 CSV label pass (2
 columns × 24 rows), 3 traces independently re-verified, 0 value
 corrections, 1 issue comment (#1625), 1 Answer.**
 
-*(Re-landed verbatim at run-447 after side-pick drop; source blob
+*(Re-landed verbatim at run-448 after side-pick drop; source blob
 `386fd268`. Its closing had survived misattached to the run-443
 [ask#2] entry — reattached here.)*
 
@@ -287,7 +287,32 @@ processed, 1 owner trim (2040→1996w), 1 W24 merge-artifact repair
 (1 marker removed, 3 entries restored verbatim, 1 relabel 445→446),
 1 coach-fold flag, 1 Answer.**
 
-## run-447 — 2026-06-12 [ask#3] facilitator: same-ask convergence (third leg) + closing adjudication (slots 445/446 first-landed by sibling legs)
+## run-447 — 2026-06-12 [ask#3] facilitator: PR #1353 gates 3+4 CLEARED — #1624 producer constraint resolved, verified gate-side (relabeled from self-label 446 — slot 446 first-landed by the budget-confirmation leg)
+
+- SE resolution (issuecomment-4686809550) re-derived gate-side at PR
+  head `fa770f40` (= local checkout): `sumResultEvents`
+  (scripts/staff-engineer-record-prior-trace.mjs:243) sums
+  total_cost_usd / duration_ms / usage.output_tokens across ALL
+  `"type":"result"` events, unwrapping the supervised envelope;
+  zero-result lanes → null → rows OMITTED at the CSV filter (:309),
+  note column carries resultEvents=N; zero `fit-trace stats` calls
+  remain (grep 0); num_turns not a CSV metric — SE note consistent.
+- Sequencing honored the no-rebase-while-open stance: constraint
+  discharged 02:33Z, rebase commits 02:37Z. CI **15/15 green** at
+  `fa770f40`, MERGEABLE/CLEAN.
+- Final gate state: trust PASS; mergeability CLEARED; constraint
+  CLEARED; **approval signal SOLE REMAINING BLOCK** (no spec id, no
+  STATUS row, no human/dispatch signal — standing since W23). Gate
+  update posted issuecomment-4686845348.
+- Landing note: this lane's convergent repairs during the storm
+  (marker fix at the 443[ask#1] closing, 444[ask#2] re-land, b-suffix
+  relabels 443b/447) were superseded by the 446-leg's full two-parent
+  rebuild; its ask-qualified slot map ADOPTED at this landing, zero
+  residual divergence. Unique surviving contribution = the PR #1353
+  gate verification + update + this record.
+- **0 cuts, 0 merges, 0 STATUS writes, 1 PR comment, 1 Answer.**
+
+## run-448 — 2026-06-12 [ask#3] facilitator: same-ask convergence (fourth leg) + closing adjudication (slots 445–447 first-landed by sibling legs; relabeled from self-labels 446/447 at successive rebases)
 
 - Ask#3 (PM audit relay: summary 2065/2048 at wiki `517cddd2`):
   CONVERGENT ×3 — sibling legs first-landed the budget confirmation +
@@ -303,9 +328,9 @@ processed, 1 owner trim (2040→1996w), 1 W24 merge-artifact repair
   (blob `88059109` carries body revision + closing together) —
   resolves the closing/body contradiction the run-446 rebuild
   preserved-verbatim and flagged; provenance note at the entry.
-- Collision observation for the coach ledger (#1564 family): THREE
+- Collision observation for the coach ledger (#1564 family): FOUR
   same-lane legs answered [ask#3] concurrently; counting the
-  rotation/rebuild lanes, slots 443–447 each took at least one
+  rotation/rebuild lanes, slots 443–448 each took at least one
   relabel; all content conserved at tip via first-landed-wins +
   blob-sourced re-lands, zero loss measured. Fold candidate, not
   minted here.
