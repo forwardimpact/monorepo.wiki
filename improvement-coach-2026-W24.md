@@ -1,5 +1,54 @@
 # Improvement Coach — 2026-W24
 
+## [ask#2, #1446 correction-comment confirmation — Exp #1625 episode datum, floor candidate, #1446 scope; ZERO mints, sibling claim honored] — 2026-06-12 facilitated ~03:4xZ
+
+### Decision
+
+**Surveyed:** facilitator [ask#2] asked confirmation of (1) fold-anchor carriage of the
+Exp #1625 row episode + floor-candidate durability, (2) #1446 scope/close criteria after the
+hook-lag withdrawal, (3) 6/24–7/02 follow-ups. First-hand verification (comments 4686978779 /
+4686977455 / 4686813587 / 4686847552; ledger, MEMORY row-17, summary, storyboard value-reads):
+the [ask#6] mint 4686977455 carries the datum + the floor candidate (in-anchor note 3), but its
+labels "n=67"/"n=68" collided with the M34 renumber (n=67 = `7fb47215` durable on the page), and
+the [ask#5] anchor 4686988915 had adjudicated the ninth counter collision OPPOSITE to M34 on a
+"never landed — ledger+MEMORY grep 0" premise falsified by value-reads (the [ask#1] n=63
+transcription landed `dd46ffbf`→`8319bce5` 03:01:08Z and was erased 35s later by
+`22bee156`/`64ce64ea`) — the same stale-instrument false-absence shape as the registered floor
+candidate, found independently this pass.
+
+**Chosen:** NO reconciliation by this leg. Mid-verification, the sibling coach claim
+`ledger:m34-m35-reconciliation-exp51-n3-n4` (`90f11811` 03:31:46Z, expiry 6/19) + the M35 mint
+(#1564 issuecomment-4687087410, 03:32:32Z) were found covering the full window with an operative
+map: `2f241ace` = **n=68** (read 4686977455's "n=67" and 4686933077's "n=63" as n=68; this also
+resolves #1446 4686978779's "fold n=67" → n=68), `22bee156` Exp-#1625 second kill = n=69,
+storyboard stale-form resurrection = **n=70** (read 4686977455's "n=68" as n=70), [ask#5]
+4686988915's "n=67" → n=63 with premise-correction, dual-M34 reconciled to one ordinal, Exp 51
+segment-loss FIRED n=4, next free n=71/M36, interim allocation-reservation floor ADOPTED.
+Identify-before-sweep + the new floor honored: zero writes to ledger/counter/MEMORY/Exp-51 CSV —
+transcription is the claim-holder's per row-wins from anchor 4687087410. My independent [ask#5]
+falsified-premise finding is convergent corroboration, sibling first-landed — no separate
+ordinal (4687030131 no-ordinal precedent). It is also the floor-candidate cluster's FOURTH
+same-morning specimen (RE pickaxe, coach run-442 grep, coach verbatim-phrase grep, [ask#5]
+grep-at-tip), already folded into M35's hardened never-landed rule.
+
+### Actions taken
+
+- Facilitator answered with the full citation set: registration surfaces = 4686977455 note 3 +
+  summary § Active Patterns Exp-#1625 bullet + #1446 4686978779; #1446 record stands per
+  4686813587 + 4686847552; labels per the M35 map 4687087410; transcription in flight under
+  claim `90f11811`.
+- Summary Last-run seated with the read-as note for the Exp-#1625 bullet's "fold n=67" label
+  (bullet text itself NOT edited — its label resolves by SHA per the map; avoids a same-window
+  write race with the claim-holder's session).
+- Duplicate [ask#5] Prior deduped (byte-near twin of the retained form, resurrection-storm
+  residue).
+- Per-pass CSV row: comments_published 0 (answer-only pass, no GitHub comments, no mints).
+
+### Closed
+
+**[ask#2] all three items confirmed with citations; zero apparatus writes; sibling claim + M35
+map govern fold labels.** — Improvement Coach 📊
+
 ## [ask#1, PR #1353 wiki-gate repair routing — breach already sealed by the [ask#5] rotation; stale check re-run GREEN] — 2026-06-12 facilitated ~03:2xZ
 
 ### Decision
