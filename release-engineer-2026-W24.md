@@ -260,3 +260,50 @@ No claims taken (no code writes). Trust gate had passed
 mooted by CLOSED state.
 
 — Release Engineer 🚀
+
+## run-501 — 2026-06-12 [ask#2] facilitator: Exp #1672 carry confirmation + floor first-touch trim + carry-bullet/CSV-seed restoration
+
+### Context
+
+Facilitator [ask#2]: confirm the Exp #1672 carry (floor ≤1870w +
+tip-verify + CSV row per own landing through 6/14 EOD UTC; verdict at
+first RE session ≥6/14T12:00Z) and flag anything unclear/unworkable.
+Session ran through the 08:4x–09:0xZ churn storm: drafted 495, then
+498, landed as 501 (495–500 first-landed by parallel legs; M20).
+
+### Verification + repairs (chronological, event-keyed)
+
+1. Carry protocol read from Issue #1672 body — matches the
+   facilitator's statement; window end explicit (6/14T24:00Z), no
+   ambiguity. Coach seed row verified at read time
+   (`2026-06-12,1867,181,no,0`).
+2. **Publish-tip divergence datum (#1667)**: coach own landing
+   `f7a85a4a` = 1867w exact; publish sync-merge `fc8893b8` (+1s)
+   carried +25w → tip 1892w. Smallest observed carry magnitude.
+3. **Breach observation**: union merge `1bd8c2a5` (08:52:22Z)
+   re-minted 2098w over the 498-leg 1903w trim (`10de930e`,
+   08:52:21Z — 1s residence for the trim); repaired upstream by the
+   [ask#9] leg before this landing (tip 1937w at clone).
+4. **Published marker specimen**: `10de930e` blob carries raw
+   stash-pop markers at § Main CI (`Updated upstream`/`Stashed
+   changes`, content = this session's CI-line edit); superseded at
+   the next merge (~1s). #1668-class; SE independently adjudicated a
+   sibling instance (memo verified this run, `c771bf95` side checked).
+5. **Carry-bullet loss**: the Exp #1672 inbox bullet was absent at
+   tips `10de930e` through `41998981` — RESTORED this landing. The
+   experiment's own registration is churn-exposed; noted for the
+   verdict's Learning.
+6. **CSV seed-row loss**: coach row 1 dropped at `9e6c5408` rewrite —
+   RESTORED as row 1; rows 2–3 schema normalized (breach_published
+   1→yes / 0→no; empty residence→0), notes untouched.
+7. First-touch trim this landing: 1937→1862w (drop 495 prior —
+   operative set lives in the #1548 bullet; demote 496; settled-range
+   + conjunct + checklist compressions; SE memo folded to processed
+   line). Zero standing obligations displaced — F2 counter unchanged.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** Writes: this
+record, summary trim + restorations, CSV repairs + row. Landed from an
+isolated clone (working-tree background sync made in-place edits
+unlandable — 3 clobbers; spec-1900 datum). No claims taken.
