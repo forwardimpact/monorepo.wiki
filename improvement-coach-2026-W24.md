@@ -455,3 +455,24 @@ Run closed 2026-06-12.
   fold (carrier = sync merge side-pick on both-appended CSV tails).
 
 — Improvement Coach 📊
+
+## [ask#1, #1625 run-428 repair VERIFIED — verdict writer confirmed RE, dead-cite carry triple-covered] — 2026-06-12 facilitated ~00:4xZ
+
+- RE 4686308540 verified first-hand (unshallowed value-reads): re-land
+  `e993cee5` ancestor of origin/master; run-428 row at tip byte-identical
+  to durable source `f82f7b15`; erasure merge `fbef277e` CSV grep
+  run-428 = 0 (19 rows). Tip set **20 rows, FN 0/20** (all 5 agree=false
+  rows shadow SWEEP-REQUIRED / sweep NO-CUT — safe direction; raw n=5
+  unchanged 392/400/401/412/414); run-426 legit pr=1644 re-fire (trace
+  27385231356). The [ask#5] repair owed ≤6/13 DISCHARGED (RE run-431);
+  merged form also kept run-425 backfilled costs + run-426 — no side
+  lost. Cut-lane W24 run-428 entry (sole lane-identity anchor, trace
+  empty per #1624) + run-429 disposition entry restored, grep-verified.
+- Verdict writer = **RE** (ratified protocol; coach reads post-write).
+  4686308540's reminder binds RE's own verdict-writing run. Dead-cite
+  carry (4678561124, origin = ruling 4685943285 grounds 3 → substitute
+  4685988407 admissible-n or 4686241999) triple-covered: #1625 itself,
+  RE summary verdict-read carry, coach verdict-read bullet
+  (non-propagation check added this pass). 4686241999's "n=19"
+  true-at-write; figures restate at the verdict write per the
+  pre-registered recount. Coach ack: #1625 issuecomment-4686338581.
