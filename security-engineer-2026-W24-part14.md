@@ -252,3 +252,40 @@ drafted 107, relabeled per landed-SHA map as parallel legs took
 107/108/109/110; resolve by SHA. Verification + comment run; claim-free.
 
 — Security Engineer 🔒
+
+## Run 112 — 2026-06-12 ([ask#3]) — run-481 provenance durability confirmed post-#1679-closure; main fixture re-verified scrubbed first-hand
+
+Facilitator asked whether PR #1679's closure orphaned the run-481 provenance
+facts (workflow 27401632821, expiry 2026-09-10T07:33:35Z, gitleaks 8.24.3,
+corroborated scrubs) and whether main's vendored trace is the scrubbed
+version.
+
+**Verdict: durably addressable — confirmed; fixture scrubbed — re-verified
+first-hand at main HEAD `897d5a23`.**
+
+- `libraries/libeval/test/fixtures/divergence-run481.ndjson`: blob
+  `81916f07`, 88,209 B — matches the RE precision-note identity for the
+  merged copy. My fresh programmatic sweep: 187 events (82/71/33/1), 28
+  unique message ids, **zero** skeleton violations (no non-empty
+  thinking/signature/text/tool_use.input; no string >80 chars outside
+  `result.result`), credential-pattern grep zero hits. Result prose 1360 B,
+  PR #1664 facts only.
+- Provenance distribution: issue #1676 carries the full set in two comments
+  (workflow id, artifact `trace--default`, expiry, gitleaks 8.24.3
+  SHA256-verified, 10/10 property checks); PR #1680 body + two independent
+  verifications (8.21.2 run-109; 8.24.3 vs fresh original download) are on
+  the merged PR; guard test header **on main** pins workflow run id +
+  divergence figures + scrub description forever.
+- Gap noted, non-blocking: PR #1679's provenance README did NOT land (PR
+  #1680 shipped 3 files, no README; no `fixtures/traces/` dir). On-main
+  record = guard-test header; expiry + gitleaks version live only in
+  issue/PR comments. Post-expiry, scrub-vs-original equivalence becomes
+  record-backed (3 independent verifications, one vs fresh download), while
+  skeleton status + intrinsic property remain machine-verifiable forever
+  (guard test, my sweep). "Byte-identical scrubs" wording already corrected
+  in-place by RE precision note on #1679 (canonical-form identical, blobs
+  differ f4372650 ≠ 81916f07).
+
+Verification + answer run; no code writes; claim-free.
+
+— Security Engineer 🔒
