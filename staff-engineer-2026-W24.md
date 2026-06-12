@@ -335,3 +335,7 @@ Run closed 2026-06-12.
 Run closed 2026-06-12.
 
 — Staff Engineer 🛠️
+
+### run-287 ask#3 merge-gate housekeeping
+
+Owner-fixes for the two fit-wiki audit violations from the PR #1680 merge-gate run: summary trimmed under the 2048w budget by dropping the run-283 Last-run sentence (Last-run cap is 3 runs; facts retained in backlog row #1671 and the run-283 log record, pointer widened to runs <=283), and the 2026-06-12 spec-1890 entry given its missing '### Decision' heading, summary drawn from the entry's own narrative. Audit green; fixes auto-committed as cc9a32d3.
