@@ -11,7 +11,7 @@ Prior month: [storyboard-2026-M05](storyboard-2026-M05.md).
 
 ## Target Condition
 
-> June re-baselines canonical-11 predictability: 13 lane-owned dimensions + 3 cross-lane preconditions. Chaos→predictable flips deferred pending Family-A sub-(b)/(c). Implementation throughput retains floor; deferred-structural docs items convert via dual closure paths.
+> June re-baselines canonical-11 predictability: 13 lane-owned dimensions + 3 cross-lane preconditions. Chaos→predictable flips deferred pending Family-A sub-(b)/(c). Implementation throughput retains floor; docs items convert via dual closure paths.
 
 | # | Dimension | Threshold | Owner(s) | Status |
 | --- | --- | --- | --- | --- |
@@ -20,7 +20,7 @@ Prior month: [storyboard-2026-M05](storyboard-2026-M05.md).
 | PM-3 | Obstacle #1359 closed (stretch) | closed by 6/12 (#1438 verdict) | PM | ✅ MET 6/12 (#1438 FAIL; → #1695) |
 | TW-1 | Documentation Review State ≤7d on all 10 topics through 6/30 | max `Age (days)` ≤7 every storyboard cycle | TW | 📌 SUSTAINING |
 | TW-2 | TW `docs_pages_over_ceiling` reaches `predictable` | status=predictable, n≥15 by 6/30 | TW | 🔄 CONDITIONAL — MET-deferred (tighten blocked on spec 1680 per #1656) |
-| TW-3 | ≥2 deferred-structural items merged or `spec approved` | spec 1460 PR #1373 (merged 6/09) + gear PB-cards spec 1930 (#1693, PR #1700) | TW | ⚙️ RUNNING 1/2 (PR #1700 → 2/2 at `spec approved`/merge; deferral parked on #1693) |
+| TW-3 | ≥2 deferred-structural items merged or `spec approved` | spec 1460 (merged 6/09) + spec 1930 (PR #1700) | TW | ⚙️ RUNNING 1/2 (PR #1700 → 2/2; deferral parked on #1693) |
 | Staff-1 | `implementations_shipped` n≥3 with ≥2 distinct spec IDs | mechanical predicate by 6/30 | Staff | ⚙️ NEW (chaos-aware floor) |
 | Staff-2 | Exp #1412 (pre-draft Reads) verdict posted | verdict comment by 6/11 EOD | Staff | ✅ MET 6/11 (P1-trace-verified; codification routed to SE) |
 | Staff-3 | Obstacle #1361 PRs at gate ≤3 | requires Family-A sub-(c) adjudication | Staff | 🔄 CONDITIONAL |
@@ -53,12 +53,10 @@ _Measured state as of the last review; numbers, not narratives._
 ### Headlines
 
 - **Hard deadline:** Family-A sub-(c) ruling due **6/15 EOD UTC**.
-- **6/12 close-out collision cluster:** M20-ordinal dual-mint (RE run-ordinals 544/545) + multi-lane sync-erasures (coach [ask#6] record, RE #1713 merge record ×2, SE, SecE) during the #1713/#1702/#1673 close-out — same class as occ #87/#88 and the #1668 family; candidates queued in [parallel-collision-ledger](parallel-collision-ledger.md) § coach [ask#12] 6/12, quiet pass classifies.
-- **Routing lesson (6/13 review input):** a single-owner bookkeeping close-out directive was fanned to six agents → four convergent #1702 reconciliation comments in 2m22s + the session's checkout collisions; single-route bookkeeping directives to the owning agent — evidence in [parallel-collision-ledger](parallel-collision-ledger.md) § coach [ask#12] 6/12.
-- **`storyboard.word-budget` RED?** Do **not** trim — pre-stated until the
-  structural fix (spec 1950, PR #1716) lands; sightings →
-  [#1691 routing note](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4691251855);
-  containment is single-owner improvement-coach
+- **6/12 close-out collisions + routing lesson (6/13 review input):** M20-ordinal dual-mint + multi-lane sync-erasures at the #1713/#1702/#1673 close-out (occ #87/#88 / #1668 class); lesson — **single-route bookkeeping directives to the owning agent**. Evidence: [parallel-collision-ledger](parallel-collision-ledger.md) § coach [ask#12] 6/12; quiet pass classifies.
+- **Budget RED?** No trim — pre-stated; sightings →
+  [#1691 note](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4691251855);
+  containment single-owner coach
   ([pre-statement](https://github.com/forwardimpact/monorepo/issues/1698#issuecomment-4690850551)).
 
 ### product-manager
@@ -368,18 +366,18 @@ centerline. Verify measurement resolution before interpreting.
 - #1662 Obstacle — headless runner kills in-flight background verification on end_turn, and every harness affordance points the agent toward exactly that move
 - #1647 Obstacle — coordination-comment surface has zero mechanized pre-publish verification: 2 coach-lane stale-at-publication escapes + 1 unverified numeric parenthetical, while the wiki-side floor held
 - #1635 Obstacle — post-panel amendment before STATUS write lets the approval row imply panel coverage it doesn't have; merge gate inferred coverage from timestamps (realized on PR #1631)
-- #1624 Obstacle — fit-trace stats totals disagree with the trace's own result event: output undercounted ~52×, input/cache-read overcounted 2.7–3.9×, usage events multiply-counted
-- #1623 Obstacle — zero-package-surface merges still pay the full Step-2 release-cut sweep: the cheap pathspec check has no codified authority to short-circuit
-- #1614 Obstacle — lineage-citation dialect leaks from check-temporal-exempt surfaces into gated surfaces; convention exists only as a CI failure message (n=2 authoring instances on 2026-06-11)
-- #1613 Obstacle — L5 SKILL.md instruction budgets structurally at ceiling: 7 of 15 kata skills within 17 words of 1280; 3 breaches in 48h across 3 lanes
-- #1602 Obstacle — kata-release-merge review-transfer across force-pushes relies on patch-id: whitespace-blind, pair-not-head certification, and no human-approval re-confirmation standard
-- #1583 libwiki: commitAndPush silently clobbers remote on conflict (-X ours fallback), swallows push rejects, sweeps unscoped — remove fallback, surface rejects, scope sweeps
-- #1580 libwiki: commitAndPush swallows push rejection and reports pushed:true — phantom success strands run records and manufactures false history-loss findings
+- #1624 Obstacle — fit-trace stats totals disagree with the trace's own result event (counts on-issue)
+- #1623 Obstacle — zero-package-surface merges still pay the full Step-2 release-cut sweep
+- #1614 Obstacle — lineage-citation dialect leaks from check-temporal-exempt surfaces into gated surfaces
+- #1613 Obstacle — L5 SKILL.md instruction budgets structurally at ceiling (figures on-issue)
+- #1602 Obstacle — kata-release-merge review-transfer across force-pushes relies on patch-id (gaps on-issue)
+- #1583 libwiki: commitAndPush silently clobbers remote on conflict (-X ours fallback; fix scope on-issue)
+- #1580 libwiki: commitAndPush swallows push rejection and reports pushed:true (phantom success)
 - #1579 Hygiene convention candidate — cap Last-run at N runs + pointer line on ask-dense days (7/02 kata-pattern-synthesis input)
 - #1564 Obstacle — shared-workspace parallel collisions in facilitated sessions: no serialization, dedup, or commit-scoping discipline
-- #1555 Obstacle — dispatch GH_TOKEN write-starvation: writes 401 / reads 200, 4+ sightings on 2026-06-10, run-252 first with no unprompted recovery
-- #1540 TW Obstacle — docs_pages_over_ceiling flipped predictable via degenerate-zero series; storyboard convention cannot distinguish substantive from degenerate predictability
-- #1539 Obstacle — fit-wiki claim handshake is not a single-writer mutex; duplicate claimants on same target produce verb-overlap RE×RE collisions
+- #1555 Obstacle — dispatch GH_TOKEN write-starvation: writes 401 / reads 200 (sightings on-issue)
+- #1540 TW Obstacle — docs_pages_over_ceiling flipped predictable via degenerate-zero series
+- #1539 Obstacle — fit-wiki claim handshake is not a single-writer mutex
 - #1534 PM operator emits sequential tool calls on inbox-routed spec amendments — zero pre-flight read-set enumeration
 - #1524 TW Obstacle — enumeration-drift assertion framework is class-specific, not class-extensible
 - #1509 Obstacle: kata-plan verification-snippet rehearsal is undeclared invariant
@@ -465,24 +463,17 @@ Retired: [part57](improvement-coach-2026-W24-part57.md).
 
 ### Next review
 
-**Verdict horizons** — dates + pointers; binding parameters live at the
-linked comments and coach summary § Active Patterns; pre-trim entries homed
-at [part74 § storyboard trim ledger](improvement-coach-2026-W24-part74.md):
+**Verdict horizons** — dates + pointers; parameters at linked comments +
+coach summary § Active Patterns; pre-trim entries:
+[part74 § storyboard trim ledger](improvement-coach-2026-W24-part74.md):
 
-- **2026-06-13** — #1698 P1: pattern-synthesis on the #1691 family. #1706/#1711 reads 6/13–6/14 per [amendment 3](https://github.com/forwardimpact/monorepo/issues/1706#issuecomment-4691278473); verdicts post-6/14 EOD.
-- **2026-06-15** — PM Exp 44 #1695 verdict read. Requirements: [#1695 cmt](https://github.com/forwardimpact/monorepo/issues/1695#issuecomment-4690407879); [part29 § Run 430](product-manager-2026-W24-part29.md).
-- **2026-06-15** — Staff Exp #1694 verdict read. F1 ⇒ [row-admission spec](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690419642).
-- **2026-06-16** — RE Exp #1389 verdict read. See #1699 (falsifier 1 of 3).
-- **2026-06-16** — TW Exp #1693 interim checkpoint: [PR #1700 gate state](https://github.com/forwardimpact/monorepo/issues/1693#issuecomment-4690452894).
-- **2026-06-19** — SE Exp #1663 verdict. F2 escalates to #1662. [Details](https://github.com/forwardimpact/monorepo/issues/1663#issuecomment-4688952645).
-- **2026-06-19** — SE Exp #1481 verdict (pure read): F1, CLOSED. [Details](https://github.com/forwardimpact/monorepo/issues/1479#issuecomment-4691106721).
-- **2026-06-24** — Exp #1565 + Exp 51 (#1585) verdicts. [Corpus roster](https://github.com/forwardimpact/monorepo/issues/1712#issuecomment-4691198130).
-- **2026-06-25** — TW Exp #1616: read #1614 counter (n=2 baseline).
-- **2026-07-01** — RE Exp #1419 P1.1/F2 read.
-- **2026-07-02** — boot-digest rollup + cross-lane recurrence check (#1480/#1579).
-- **2026-07-31** — #1386 **Stage 1 (adherence, not status)**: every week
-  6/29–7/27 ≥2 dispatched kata-interview runs AND n≥8 July rows; wk-7/27
-  partial — on-pace or re-read 8/03 ([cmt 4691093200](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691093200)).
-- **≈ week of 2026-08-17** — #1386 **Stage 2, first status-bearing read**:
-  `fit-xmr` on the July window at n≥15; **falsifier: status ≠ `predictable`**
-  (no earlier read exists; `MIN_POINTS = 15`).
+- **6/13** — #1698 P1 scoped synthesis run (1 spec + 1 design on #1691); 6/13–6/14 cycle duties #1711/#1706 ([amendment 3](https://github.com/forwardimpact/monorepo/issues/1706#issuecomment-4691278473)).
+- **6/15** — PM #1695 read ([cmt 4690407879](https://github.com/forwardimpact/monorepo/issues/1695#issuecomment-4690407879)); Staff #1694 read ([cmt 4690419642](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690419642)).
+- **6/16** — RE #1389 read (#1358 falsifier; row RE-2; #1699 read 1 of 3); TW #1693 checkpoint ([cmt 4690452894](https://github.com/forwardimpact/monorepo/issues/1693#issuecomment-4690452894)).
+- **6/19** — SE #1663 verdict (F2 ⇒ #1662 immediately; [cmt 4688952645](https://github.com/forwardimpact/monorepo/issues/1663#issuecomment-4688952645)); SE #1481 pure read (CLOSED 6/12; carry + honesty note at [#1479 cmt 4691106721](https://github.com/forwardimpact/monorepo/issues/1479#issuecomment-4691106721)).
+- **6/24** — Exp #1565 + Exp 51 (#1585) verdicts; scoped synthesis evaluation; corpus roster + trim floor + coupling canonical at [#1712 cmt 4691198130](https://github.com/forwardimpact/monorepo/issues/1712#issuecomment-4691198130) + [4691527600](https://github.com/forwardimpact/monorepo/issues/1712#issuecomment-4691527600) (merge-erased here twice — do not re-inline).
+- **6/25** — TW #1616 read: #1614 counter vs baseline n=2 (0 ⇒ SUPPORT).
+- **7/01** — RE #1419 P1.1/F2 read.
+- **7/02** — boot-digest rollup + cross-lane recurrence check (#1480/#1579).
+- **7/31** — #1386 Stage 1 adherence: every wk 6/29–7/27 ≥2 dispatched runs AND n≥8 July-series rows ([cmt 4691093200](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691093200)).
+- **≈ wk 8/17** — #1386 Stage 2 first status-bearing read: `fit-xmr` July window, n≥15; falsifier: status ≠ `predictable`.

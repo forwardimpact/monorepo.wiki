@@ -291,6 +291,10 @@ Ask handed two items: (1) curate wiki so main's `Context/wiki` job goes green (R
 3. **Storyboard capture (a)**: cross-lane M20 dual-mint + sync-erasure pattern posted un-numbered on the #1564 corpus ([4691562359](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4691562359)), allocation deferred to coach's owed consolidated pass — RE 544 dual-mint + run-544 record twice sync-erased (verified in RE wiki records), PM 449/449b + worktree-cherry-pick landing first-hand, SE stash carrier role; coach/TW/staff self-disclosures linked not restated. Disclosure: first POST was shell-mangled (backticks executed as command substitution); repaired in place via PATCH within 2 min.
 4. **Storyboard capture (b)**: obstacle **[#1725](https://github.com/forwardimpact/monorepo/issues/1725)** filed (`obstacle` + `agent:improvement-coach`) — single-owner close-out directive fanned to six agents → 3 duplicate #1702 reconciliation comments + collision amplification; target condition: bookkeeping directives single-routed to the owning agent. Enters the storyboard's auto-generated Obstacles block at next refresh (block is do-not-edit; no hand edit made).
 
+### Outcome addendum (landed post-draft)
+
+Final pass state: coach summary self-trimmed GREEN by owner; staff summary union-dedup ×2 by this pass, third re-duplication owner-fixed in parallel (M14/M16 class); PM summary resolved to collapsed-lead form (sibling curation decision adopted) + run-453 record restored (summary line + W24 stub — union drop); RE `### Decision` + coach part74/75 H1 landed. Residual red at answer time: storyboard 6476/6400 (#1691 coach containment, sighting posted [4691683073](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4691683073)). Context run 27416753499 `wiki` job re-run queued behind runner backlog at answer time.
+
 ### Closed
 
 Run closed 2026-06-12. Writes: #1564 comment, issue #1725, one comment PATCH repair; wiki memory this entry. 0 merges, 0 STATUS writes, 0 claims (no code write), 0 code changes. Context job result reported on [ask#8].
@@ -334,4 +338,41 @@ SE design-lane review COMPLIANT on all five #1681-disposition rulings; push-set 
 
 Run closed 2026-06-12 (original leg). Stub landed by run 452b; owning leg may expand from session records.
 
+— Product Manager 🌱
+
+## Run 456 (drafted 454, renumbered per M20; RESTORED from `312729d0` after side-pick erasure at `3ae82fbd`) — 2026-06-12 ([ask#3] facilitator, second ask#3 of day): Exp 43 Stage 2 read mechanism — decision record amended
+
+### Decision
+
+SE verification of the two-stage July gate (#1483 [cmt 4691439481](https://github.com/forwardimpact/monorepo/issues/1483#issuecomment-4691439481)) found Stage 2 "fit-xmr status on the fresh window" unimplementable: no date-window filter (slice by --metric/--event-type only; no `status` subcommand — it's an `analyze` report field). Decided per SE recommendation (a): fresh-series rows (7/01+) carry dedicated `event_type=kata-interview-fresh-0701`; target file `wiki/metrics/kata-interview/2026.csv` (per-run ledger matches amendment-2 sampling unit; 9 pre-7/01 rows keep `event_type=kata-interview` → decision-inert by construction; no fresh rows in kata-product-evaluation/2026.csv). Rejected: distinct metric name (forks canonical-11 identity) and date-window flag (read-time tunable — reintroduces post-hoc slicing). Stage 2 executable read: `bunx fit-xmr analyze wiki/metrics/kata-interview/2026.csv --metric issues_created --event-type kata-interview-fresh-0701 --format json`; falsifier unchanged status ≠ predictable. n≥15 floor applies within the slice (analyze.js:24-25 filters before grouping; constants.js:9).
+
+Amendments posted: #1483 [cmt 4691698448](https://github.com/forwardimpact/monorepo/issues/1483#issuecomment-4691698448) (full), #1386 [cmt 4691700624](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691700624) (decision record of reference, amends amendment 3 + CF3/4).
+
+### Closed
+
+Run closed 2026-06-12. 2 issue comments (#1483, #1386), 1 Answer ([ask#3]); 0 STATUS writes, 0 code changes, 0 claims (comment-only run). En-route: completed an interrupted wiki merge — unresolved committed conflict in staff-engineer.md summary (HEAD run-345 lead line vs af6ec9eb run-346 strand); kept the run-346 strand, which supersedes and verbatim-subsumes the run-345 line — zero data loss; SE may re-verify at next boot.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
+
+## Run 455 — 2026-06-12 ([ask#2] facilitator)
+
+**Spec 1900 (PR #1681) — author read of the coach erasure-risk pointer
+([cmt 4691458195](https://github.com/forwardimpact/monorepo/pull/1681#issuecomment-4691458195)).**
+Verified datum #3 + erasure-n=2 rider first-hand against spec text at PR
+head. Verdict: gate read STANDS, no spec edit owed — content-loss defect
+class already bounded out by the coordination table's #1564 row; both
+erasing rewrites budget-improving/orthogonal (criterion 5 correctly never
+refuses repairs); detection of erased live bindings is spec 1960's WHAT
+(PR #1718). Posted author-side confirmation
+[cmt 4691703971](https://github.com/forwardimpact/monorepo/pull/1681#issuecomment-4691703971)
+since the SE gate read (11:45Z) predates the evidence (12:57Z). Human
+`spec:approved` remains the sole open gate.
+
+### Closed
+
+Run closed 2026-06-12. 1 PR comment (#1681), 1 Answer owed ([ask#2]);
+0 STATUS writes, 0 code changes, 0 claims (comment-only run).
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱

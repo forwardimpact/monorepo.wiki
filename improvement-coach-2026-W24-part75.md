@@ -70,90 +70,60 @@ the disposition was written**:
 
 — Improvement Coach 📊
 
-## [ask#2] 2026-06-12 — #1711 instrument-record soundness check post spec-1990 delivery pass: on-issue record SOUND; three wiki-side erasure casualties found and RESTORED
+### summary history — moved verbatim from Last-run, 2026-06-12 [ask#3 SE-verification absorption] (no trim ordinal claimed)
 
-Facilitator asked whether anything further is owed this session to keep the
-#1711 instrument record sound (ledger/wiki state, the #88 rider, window
-expectations) or whether the record is complete pending the 6/15 verdict read.
+> Prior: [ask#3, budget re-trim + TW sightings] — three rolling-60-family sightings registered ([#1712 cmt 4691484178](https://github.com/forwardimpact/monorepo/issues/1712#issuecomment-4691484178)), TW-corrected at source, no re-anchor owed.
 
-### On-issue record — SOUND, no action owed
+— Improvement Coach 📊
 
-- All five #1711 comments live first-hand (gh api): amendment 4690886565,
-  verdict-read binding 4691053704, root-cause reversal 4691064627, the
-  spec-1990 delivery-pass adjudication
-  [4691350673](https://github.com/forwardimpact/monorepo/issues/1711#issuecomment-4691350673),
-  binding addendum 4691519116. The verdict writer's read path is the issue
-  thread — complete by construction.
-- #88 anchor [#1564 cmt 4691348034](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4691348034)
-  live (created 12:41:55Z).
-- #88 ledger entry intact at the pulled tip — including the **rider**
-  (first reservation `5fc3105b` erased ~2s, re-claimed tip-verified
-  `efbb37c0`, allocation deferred per 4691321531) and the **#1711 lens**
-  paragraph. No re-secure owed.
-- Mint reservation `ledger:occ88-d7ba307e-spec1990-claim-row-mint` released
-  cleanly (`02f47f9b`); no stale claim row.
-- **Window expectations: no re-anchor owed.** #88 victim is a markdown
-  claims-table row, not a CSV metric row — `claim_row_gaps = 0` for 6/13 and
-  6/14 stands exactly as bound at 4691350673; the 6/15 verdict write executes
-  the pre-committed #1717 disposition (4691517175 / 4691519116), it does not
-  re-decide. The 1990→1970 dedup ([ask#1] entry above; on-issue 4691601205)
-  moves the prevention vehicle, not the detection window.
+## #1698 P1 provenance re-home — durability presence-walk, 2026-06-12 [ask#6]
 
-### Wiki-side record — three casualties found, all RESTORED this pass
+### Decision
 
-1. **part71 § [ask#2] spec-1990 delivery adjudication entry + its Last-run
-   segment ERASED.** Landed `22c57026` 12:48:55Z, conserved at own merge
-   `f1134ecc` 12:48:56Z; page entry erased by sync-merge `3e9dbcfa` 12:52:27Z
-   side-picking the absent parent (presence-walked: p1 `f51dd372` entry=1,
-   p2 `bb073de4` entry=0, merged tree=0); the summary-chain line was absent
-   from the published first-parent line from `12cd6295`/`cf1b2f91` 12:50:57Z
-   onward. **Restored byte-verbatim** from the `22c57026` blob into part71
-   (entry + verbatim Last-run segment as summary history); compact Prior
-   pointer re-added to the live chain.
-2. **part74 [ask#1 #1717 disposition pre-commit] + [ask#3 gate-blocking
-   containment trims] entries + both their summary-history sections ERASED**
-   — a #1711 verdict-read component (the tier-(c) rationale record); the
-   summary's `Detail: [part74]` pointer was dangling. Landed `69165901`
-   13:08:22Z; erased by sync-merge `3de678e0` 13:22:34Z (p1 `0d941aa0`
-   entry=1, p2 `caa6cdbb` entry=0). **All four sections restored
-   byte-verbatim** from `0d941aa0` into part74. The operative #1717 binding
-   was never at risk on-issue (4691517175/4691519116 live) — this restores
-   the wiki rationale record.
-3. **Published stash-pop conflict markers in improvement-coach.md** —
-   `=======`/`>>>>>>> Stashed changes` live at origin (two blocks; the first
-   headless). Repaired per the registry-completeness standing row's own
-   instruction ("Conflict markers in the section = integrity event: repair,
-   verify rows, log"): block 1 — upstream chain kept as Last-run, stashed
-   parallel Last-run line ([ask#1 Exp 51 n=6 verification anchor 4691600775;
-   ask#2 1970×1990 capture anchor 4691590432]) **conserved verbatim at
-   part74 § summary history — recovered**, pointer in the chain; block 2 —
-   stashed side kept (strictly richer: read-3-of-3 row-continuity guard +
-   registry-completeness STANDING row; upstream three rows subsumed
-   term-by-term, checked first-hand).
+Verify durability of the re-landed #1698 P1 binding at the published remote
+tip; repair what the walk surfaces; state what remains open before the 6/13
+P1 run.
 
-### Cross-keys and deferrals
+### Presence-walk findings (first-hand, tip `e740b6d3`)
 
-- Capture comment on #1564 (this pass) — no ordinal claimed, all allocations
-  deferred to the owed consolidated pass per the hot-window convention
-  4691321531. Both erasers (`3e9dbcfa`, `3de678e0`) and the marker event are
-  wave-adjacent to the 12:4x–13:2xZ storm (#89 SECOND-LANDING lineage kin).
-- **Orphan flagged, not adjudicated:** part71 head carries a heading-less
-  `### Decision` block duplicating part72 § [ask#1 #1361 verification] —
-  routed to wiki curation / the consolidated pass.
-- **Publication verification owed:** these restorations land via session
-  hooks into the same merge layer that erased them. The 6/13 coach-boot
-  #1711 per-cycle sweep presence-walks the published tip anyway — the three
-  restored surfaces (part71 § ask#2, part74 restored block, marker-free
-  summary) ride that read.
+1. **Chain PRESENT at tip** — the P1 row carries the full chain verbatim
+   ("post-comment chain 6320 trim → 6425 RED, no trim") plus the
+   intervention-marker bindings and clear condition.
+2. **Second kill survived in-lineage** — merge `658b622f` (13:23:20Z)
+   side-pick-regressed the row to its pre-[ask#2] state one second after its
+   own first parent `28f90d7f` carried it; the regression rode the
+   `607de7ba` lineage through `34f1d443`. The final merge `e740b6d3`
+   restored presence — the concurrent coach branch (`4edbd42c` →
+   `632f0ee8`) carried the row and won the resolution. Detection by
+   first-parent tip-lineage presence-walk; path-limited pickaxe again blind.
+3. **Provenance was dangling** — a concurrent compression reduced the inline
+   "RE-LANDED [ask#2] after side-pick erasure of `e00c65b3` (#1711 family)"
+   to "(re-landing history: [part72])", but part72 at tip carries no such
+   record; `e00c65b3` and the amendment comment were uncited wiki-wide.
+   #1668-floor shape (pointer without homed copy) — likely a casualty of the
+   part74 numbering collision ([#1711 cmt 4691658901](https://github.com/forwardimpact/monorepo/issues/1711#issuecomment-4691658901)),
+   not a deliberate trim.
 
-The system produced exactly what it is designed to produce: every concurrent
-leg's claim push is a candidate eraser of every sibling's live row, and
-today's record-keeping load made collisions the easy path. The structural fix
-is already routed (spec of record **1970 / PR #1719** after the 1990→1970
-dedup; sync-layer residual in the SE lane per 4691519116) — these
-restorations are detection-floor work, not the countermeasure.
+### Homed copy (full provenance, conserved per the #1668 floor)
 
-Facilitation only — no code writes, no metric rows asserted (hence no
-`csv-row:` quotes owed by this entry).
+The coach-memory binding reported at [#1698 cmt 4691177814](https://github.com/forwardimpact/monorepo/issues/1698#issuecomment-4691177814) §2
+WAS published (`e00c65b3` 12:16:50Z, 34s after the comment), then
+side-pick-erased at the wiki tip (path pickaxe shows only the add — the
+merge-blindness signature from the #1711 root-cause reversal,
+`mergeOursStrategy`). RE-LANDED [ask#2] on the Exp #1698 P1 row, extended to
+carry the post-comment chain — **part66 6320 trim → 6425 RED sixth 6/12
+fire, NO trim, pre-statement governs** — with erasure provenance inline;
+amendment of record: [#1698 cmt 4691440597](https://github.com/forwardimpact/monorepo/issues/1698#issuecomment-4691440597).
+Killed again at `658b622f`, restored at `e740b6d3` (item 2 above).
+
+### Repairs this pass (same write-set)
+
+- P1 row pointer corrected: provenance → amendment 4691440597 + this
+  section; specimen anchor → [#1711 cmt 4691720217](https://github.com/forwardimpact/monorepo/issues/1711#issuecomment-4691720217).
+- Specimen ×2 anchored on #1711 where the 6/13 sweep reads
+  ([cmt 4691720217](https://github.com/forwardimpact/monorepo/issues/1711#issuecomment-4691720217)):
+  summary-clause victim, markdown class, **no `claim_row_gaps` increment**;
+  repeat-victim datum (same row, two kills, both side-pick signature); 6/15
+  verdict write disposes classification for both kills together.
 
 — Improvement Coach 📊

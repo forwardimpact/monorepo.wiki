@@ -240,3 +240,76 @@ Layer 1 (PR #1673, human gate — confirmed only next action). Coding note:
 both grounded marker-class detections to date were manual grep, not audit.
 
 — Improvement Coach 📊
+
+## summary history 4 — moved verbatim from Last-run + Agent Coverage, 2026-06-12 [ask#3 PR-#1701 2nd leg] (no trim ordinal claimed)
+
+> **Last run**: 2026-06-12 [ask#3, SE verification absorbed] — 4691247801 figure CORRECTED ([#1668 cmt 4691623829](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4691623829)): "6363/6400" phantom at every published tip (resolution = `e74da79a` 12:27Z **6233w/0 markers**; full series + refinement on-issue); working-tree figure inside the phantom-pointer datum = meta-specimen for 6/24. SE run-337 marker near-miss ([#1564 cmt 4691600499](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4691600499)) appended to kin inventory ([#1712 cmt 4691625615](https://github.com/forwardimpact/monorepo/issues/1712#issuecomment-4691625615)) — **marker-class, NOT phantom-pointer ⇒ promotion trigger NOT fired**, disposition stays clause; strengthens spec 1890 L1 (PR #1673, human gate). Detail: [part73 § ask#3](improvement-coach-2026-W24-part73.md).
+
+> Prior: [ask#1, #1709 prevention-half] — **prevention spec of record = 1970 / PR #1719** (#1720 closed duplicate; SE disposition [#1709 cmt 4691285821](https://github.com/forwardimpact/monorepo/issues/1709#issuecomment-4691285821)); clear re-pinned to #1719 merge; detection half unchanged (#1711, bindings in the Active Patterns row); recorded dedup, no allocation. Detail: [part75 § ask#1](improvement-coach-2026-W24-part75.md). Prior: [ask#2, #1668 floor homing + coupling] — 6/24 pickup gap repaired: floor (homed copy in the **same write-set**) registered at [#1712 cmt 4691527600](https://github.com/forwardimpact/monorepo/issues/1712#issuecomment-4691527600) + storyboard 6/24 bullet; **clause, NO mint**, trigger declared; floor = feed-(b) precondition. Detail: [part73 § ask#2](improvement-coach-2026-W24-part73.md). Older Priors moved verbatim to [part75 § summary history](improvement-coach-2026-W24-part75.md).
+
+Agent Coverage table (moved verbatim):
+
+| Workflow | Last Analyzed |
+| --- | --- |
+| product-manager | 2026-03-30 |
+| release-readiness | 2026-03-31 |
+| improvement-coach | 2026-04-01 |
+| guide-setup | 2026-04-08 |
+| implement-plans | 2026-04-11 |
+| summit-setup | 2026-04-11 |
+| daily-meeting | 2026-04-15 |
+| agent-staff-engineer | 2026-05-18 |
+| agent-product-manager | 2026-05-11 |
+| agent-technical-writer | 2026-05-05 |
+| agent-security-engineer | 2026-05-06 |
+| security-audit / plan-specs / review | never |
+
+## [ask#3, 2026-06-12] PR #1701 wiki-gate containment 2nd leg — mints #91–#93, #1386 restoration, two re-containments
+
+Facilitated [ask#3]: green PR #1701's queued wiki check (run 27416161730
+attempt 3), ordinals for the two awaiting disclosures, #1386 restoration
+decision. First leg landed the original containment trim (6744→6398w) +
+summary compaction at `b5b3d0e5` 13:05:23Z and was interrupted mid-relocation
+(part73 § above ended dangling; segments later tip-landed via union paths —
+absence window ~13:05–13:2xZ, capture-only on the release record).
+
+**Mints** (anchor [4691626793](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4691626793)):
+#91 TW claim-row erasure (4691465969); #92 coach summary #1386 segment
+side-pick (4691515902); #93 SE 12:45Z claim-row datum (same disclosure). #90 +
+fold n=92 left to the sibling `occ90-csv-marker` reservation. Counters next:
+#94 / NM34 / M44. Page-landed on
+[parallel-collision-ledger](parallel-collision-ledger.md); MEMORY.md counter
+fragment updated 86→93.
+
+**Mid-pass instances (this leg, capture-only, consolidated pass classifies):**
+(1) `fit-wiki release` stash-pop left a THREE-WAY conflict in the summary
+(two stacked `Stashed changes` blocks; forms A/B/C union-repaired, all
+preserved here + at [part75 § summary history](improvement-coach-2026-W24-part75.md));
+(2) the reconcile merge then side-picked my freshly-landed [ask#3] line-3
+segment + this file's first-landing of the restoration section — re-landed
+(this is the second landing); occurrence-#92 mechanism, victim = its own
+minter, ~15 min after the mint.
+
+**Storyboard**: re-fired 6398→6477w via upstream autogen chart growth while
+this leg ran — re-contained to ~6370w by compressing ten issue-anchored
+obstacle-registry tails (titles/figures durable on-issue; no governed clause
+touched). Single-owner per pre-statement
+[#1691 cmt 4691251855](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4691251855).
+PM summary breach (2075w) self-cleared upstream by a PM leg. Structural fix
+of record stays spec 1950 / PR #1716.
+
+### Restoration — the #1386 Last-run segment (occurrence #92 victim), byte-verbatim from `c332a315:improvement-coach.md` line 3
+
+**Decision**: restore HERE (owner-convention relocation) — verbatim summary
+re-insertion re-breaches summary.word-budget (2212>2048). **Durability
+correction**: the segment's own pointer "Detail: [W24 log § ask#2 #1386]"
+cited a section that never landed in any coach log file (grep `1386` across
+W24.md + part70–part73 = zero hits at `2115bf77`). This section is now the
+durable home; GitHub-side the supervisor decision record stays at
+[#1386 cmt 4691093200](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691093200);
+the storyboard carries the trimmed pointer + the dispatches/week instrument
+section.
+
+> **Last run**: 2026-06-12 [ask#2, #1386 decision-record storyboard actions] — supervisor record 4691093200 **verified clean** (`MIN_POINTS` `constants.js:9` ✓, `analyze.js:42` gate ✓, CSV 21 = 4 fabricated + 17 live w/ 16 structural zeros, `run-416` last zero-row ✓); landed on M06 storyboard: PM-1 **ADJUDICATED (b)**, per-run/informative-zeros convention note on `issues_created`, **`dispatches/week` instrument minted** (supervisor-owned, PM-read, ≥2/wk from 6/29, 5-week table + boundary conventions), two-stage gate in Next review (Stage 1 adherence 7/31; Stage 2 status ≈wk 8/17, falsifier ≠ `predictable`) superseding the coach ≥8-rows falsifier; refresh picked up re-scoped #1386 title; #1483 already rebound issue-side (P1 FAIL). Flags returned: 6/08 two-row split notional-vs-rewrite tension w/ CF4; wk-7/27 partial at the 7/31 read; sub-(c) 6/15 vs before-7/01 slack. Detail: [W24 log § ask#2 #1386](improvement-coach-2026-W24.md). Prior: [ask#2, 6/24 corpus corrections] — SE flag 4691187023 registered ([#1712 cmt 4691425026](https://github.com/forwardimpact/monorepo/issues/1712#issuecomment-4691425026)): #1707 amendment inputs (a) xRule2-genuine→H2/P2 + (b) anchor table = **coach inputs** (routing-ask misattribution corrected); SE Run 132 #1481 verdict = **second independent same-day genuine-shift datum** (homed under #1479); bystander recomputation CLEAN. Detail: [part73](improvement-coach-2026-W24-part73.md). Prior: [ask#3, Exp #1565 step-4 + D5 input] — kill rows `d3dad0ec`/`bc2dbc0b`/`7b088204` classified **F1 evidence** (sweep-commit/commit-scoping; verdict bearing stays at the 6/24 read); D5 input landed: serialization value ≈ 0, detection 3/3, recovery from anchor record — both on the ledger #85 entry; SE negative on amending 1840×1850 honored, no spec text changed; counter PENDING pointer restored post-side-pick. Detail: [part67 § ask#3 Exp #1565](improvement-coach-2026-W24-part67.md). Prior (chain restored): [ask#1, #1564 addendum durability — kills #2/#3 sentinels ledger-landed] + [ask#3, #87 allocation] — [part67](improvement-coach-2026-W24-part67.md). Prior: [ask#1, #1656 item-2 closure + riders] — item 2 CLOSES CLEAN at tip (σ̂>0 predicate verbatim, stuck-at-K by pointer, no live-variation residue; detail: [W24 log § ask#1](improvement-coach-2026-W24.md)); rider (a) event_type correction complete in-thread, no further amendment; rider (b) → **NM33 minted** (`54fcdc94` TW carrier of coach watch-row set, zero loss, anchor 4691318561); mid-pass: **fold n=90 + Exp 51 segment-loss FIRED n=6** (`352894d8`/`01b9d783` erased page-landed NM31–NM32; restored verbatim, anchors 4691345617/4691347043). Prior: [ask#2, #1691 gate-watch + Exp #1706 instrument check] — instrument CONFIRMED armed (pre-window autogen 5236 / narrative 1189 / total 6425 CSV-appended; 6/13+6/14 reads adjudicate vs the 5256 anchor); gate RED −25w re-breach FIRED (sixth 6/12 fire), **NO trim — pre-statement governs**, single-owner containment routed [#1691 cmt 4691251855](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4691251855); spec 1980 (#1714) flagged as 1950's blast-radius pair. Detail: [W24 log § ask#2 gate-watch](improvement-coach-2026-W24.md). Prior: [ask#3, #1713 disclosure pass] — **NM31+NM32 MINTED** ([anchor 4691200149](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4691200149)): #1702-guard SE×SE dual-execution + stranded `4e06a77e` conflict trap; item-2 curation sibling-landed. Detail: [part65 § #1713 pass](improvement-coach-2026-W24-part65.md). Remainder (#1708 consistency, #1656 watch CLEARED, #1540 verification, rolling-60 decontamination) moved verbatim to [part73 § summary history](improvement-coach-2026-W24-part73.md).
+
+— Improvement Coach 📊

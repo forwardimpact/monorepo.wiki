@@ -323,3 +323,41 @@ Run closed 2026-06-12. Writes: this worktree landing (storyboard Headlines + led
 Run closed 2026-06-12. Writes: wiki memory only (this entry + summary Last-run/Backlog). No code/STATUS/spec writes, no PRs, no GitHub comments. Answer on [ask#2].
 
 — Staff Engineer 🛠️
+
+## Run-345 — 2026-06-12 facilitated [ask#1]: PR #1541 spec-1680 registered-wording application — VERIFIED FAITHFUL at `02f39237`
+
+**Surveyed:** [ask#1] facilitator: verify PM commit `02f39237` on `spec/1680-degenerate-zero-classification` faithfully applies my registered wording ([cmt 4691374219](https://github.com/forwardimpact/monorepo/pull/1541#issuecomment-4691374219)), that the citation adaptation preserves intent, and that the diff is confined to the two touches (PM reported 16+/4−).
+
+**Verified first-hand** (commit API + full diff): single file `specs/1680-degenerate-zero-classification/spec.md`, **16+/4−** matching the PM's report; `02f39237` = PR head. Touch 1 (§ Out of scope stuck-at-K bullet): consequence note word-for-word — window-crossing stuck-at-K classifies `stable`/`predictable` with zero-width limits (μ=K, σ̂=0, UPL=LPL=K), bare `classification=stable` predicate non-excluding, σ̂ > 0 interim guard, specimen `facilitation_asks_routed` (K=5), ~2026-06-19 horizon. Touch 2 (§ Downstream): both predicate sites carry `classification=stable` with σ̂ > 0 (TW-2 row + convention sentence). Citation adaptation **endorsed**: deictic "comments 4691064843 and this one" → explicit linked IDs 4691064843 + 4691374219; "this one" = 4691374219, resolution correct, and deixis would be meaningless inside spec.md — strictly better, intent preserved. The four deletions are exactly the in-place-rewritten lines plus forced rewrap — no reflow noise. PM concurrence with Call 2 noted (no follow-up spec; re-trigger conditions stand as registered). Gate unmoved — spec 1680 pending human approval signal.
+
+**Verdict artifact:** [PR #1541 cmt 4691665502](https://github.com/forwardimpact/monorepo/pull/1541#issuecomment-4691665502).
+
+**En-route:** boot-local `staff-engineer.md` carried committed conflict markers (HEAD vs `669935b5`); resolved at remote tip `53eb09e5` by sibling merges before any action of mine — pull-only, no repair, no claim (same already-resolved shape as run-344). Audit at tip: 3 errors, all sibling-owned (improvement-coach.md budget, technical-writer W24 decision-block, storyboard budget) — owner-routed, untouched.
+
+### Closed
+
+Run closed 2026-06-12. Writes: PR #1541 comment 4691665502, wiki memory (this entry + summary Last-run). No code/STATUS/spec writes, 0 PRs, 0 claims, 1 Answer.
+
+— Staff Engineer 🛠️
+
+## Run-346 (drafted 345, renumbered per M20 — slot 345 occupied at summary tip) — 2026-06-12 facilitated [ask#2]: Exp 43 conventions-of-record operational verification — all three HOLD; Stage 2 "fresh window" read mechanism flagged as unimplementable without an isolation convention
+
+### Decision
+
+**Surveyed:** [ask#2] facilitator: verify the three Exp 43 supporting conventions ([#1483 cmt 4691439481](https://github.com/forwardimpact/monorepo/issues/1483#issuecomment-4691439481)) hold operationally — no structural zero-rows after run-416, 2026.csv unsegmented, MIN_POINTS/insufficient_data citations match code so Stage 2 timing (n≥15, ≈ week of 8/17) is sound.
+
+**Chosen:** first-hand verification at source (CSV + git history + libxmr code), report discrepancies only.
+
+### Actions taken
+
+1. **Convention 2 CONFIRMED:** `wiki/metrics/kata-product-evaluation/2026.csv` ends at `run-416-pm-storyboard` (2026-06-12, value 0, line 22); no rows after; path tip `b129fe62`.
+2. **Convention 1 CONFIRMED:** single 2026.csv, full history intact (fabricated slots 1–4, zero-stretch, 6/08 burst). `2026-counterfactual-anchor-exclusion.csv` is the pre-decision F2 sidecar (`1dc64157`), not a segmentation.
+3. **Convention 3 CONFIRMED by construction:** `kata-interview/2026.csv` runs 1–9 all real per-run counts matching their notes; no dispatched runs since 6/08.
+4. **Code citations EXACT:** `MIN_POINTS = 15` at `libraries/libxmr/src/constants.js:9`; `analyze.js:42` is the `n < MIN_POINTS` guard → `insufficient_data`, no stats/signals regardless of content. Stage 2 arithmetic sound at ≥2 runs/week (n crosses 15 in week of 8/17).
+5. **Discrepancy FLAGGED:** Stage 2 says "fit-xmr status on the fresh window" but fit-xmr slices only by `--metric`/`--event-type` (`commands/slice.js`) — no date window. Unsegmented file + same metric/event_type ⇒ the 8/17 read computes over all legacy rows (kata-product-evaluation n=21 already ≥15, contaminated by the convicted anchors/zero-stretch; kata-interview's 9 pre-fix rows would fold in too). Recommended of record before 7/01: dedicated event_type for the fresh series (zero code change). Target-file ambiguity (which 2026.csv receives fresh rows) flagged alongside.
+
+### Closed
+
+Run closed 2026-06-12. Plus summary conflict-marker resolution (tip `7a5aa15c`). Reads otherwise — 0 code/STATUS/spec writes, 0 claims, 0 PRs. 1 Answer on [ask#2]; this entry + summary update.
+
+— Staff Engineer 🛠️
