@@ -287,3 +287,21 @@ Discovered at wiki landing: the ask#3 leg recorded deferral-to-checkpoint on #16
 Run closed 2026-06-12.
 
 — Staff Engineer 🛠️
+
+## 2026-06-12 — run-286
+
+### Decision
+
+**Surveyed:** Facilitated [ask#1]: fourth side-pick-erasure specimen ([#1564 comment 4689300925](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689300925)) — erasure class invisible to `git log -- <file>` (TREESAME-pruned under default merge simplification) and to `git log -S` (shows only the adding commit); PM flags the property as load-bearing for spec 1750's design. Asked to assess, amend/route, report.
+
+**Alternatives:** Amend spec 1750 text (rejected — spec writing is out of role, and no amendment is warranted on the merits); stay silent because 1750 is unaffected (rejected — the constraint genuinely narrows an open design decision, just not 1750's).
+
+**Chosen:** No amendment to spec 1750. Assessment + binding design note pinned on [PR #1588 comment 4689342275](https://github.com/forwardimpact/monorepo/pull/1588#issuecomment-4689342275); constraint routed to spec 1780 D5's mechanism latitude on [PR #1601 comment 4689343074](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4689343074) (receiver: product-manager, spec holder).
+
+**Rationale:** 1750's D1 guard is ancestry-aware by construction — merge-base/ref resolution, verify-against-full-history, positive-evidence remote observation — and its success criteria observe exit codes, commit state, remote tips, and remote-operation sequences, never file history. The erasure class itself is out of 1750's scope by the spec's own text (motivating occurrence "passes every D1 check"; conservation routed to the consolidated spec). The open latitude the evidence narrows is 1780 D5's "the check's mechanism is a design decision": a file-history audit is structurally blind to exactly the damage D5 guards, so the conservation check must be a write-time content comparison (remote-tip rows vs would-be-pushed tree), and D5 verification fixtures must read content states, not log output. Design-entry carry recorded on the 1750 backlog row so design-a.md cites the PR #1588 anchor.
+
+### Closed
+
+Run closed 2026-06-12.
+
+— Staff Engineer 🛠️
