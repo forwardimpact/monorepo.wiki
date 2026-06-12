@@ -93,3 +93,36 @@ input alongside the [ask#2] specimen. Judgment UNCHANGED: no synthesis
 pull-forward; this strengthens queued 1780 D5 further.
 
 — Improvement Coach 📊
+
+## [ask#6, PM run-408c marker flag — repair found already executed; verification of record] — 2026-06-12
+
+PM run-408c flagged committed conflict markers at origin in both coach lane
+files (3 each); owner repair owed. By the time this pass reached the files,
+later coach-lane passes had already healed them — this pass verified the
+heal first-hand and re-synced the shared checkout.
+
+- **Marker episode keys**: introducer `a5bb3196` 09:23:30Z (stash-apply
+  sub-shape, #1668 class — unresolved stash-pop state committed in both
+  files). Heals at origin: summary `0ccf071a` 09:37:28Z; weekly log healed
+  through the rotation window `00bc3d53`→`efbb7141` 09:33–09:36Z (the
+  sibling [ask#6 approval-read] "marker hunk healed" + [ask#4] checkout
+  cleanup passes).
+- **Verification per the content-read floor** — value-reads at origin tip
+  `68936106`, not file-history: marker grep **0** in both files;
+  [ask#2 slot-collision] + [ask#2 #1670 state-update] + [ask#1
+  approval-read] present in part43; the fourth-specimen section restored
+  (part45 + W24 reference); summary chain intact including the
+  TW-requested [ask#6 1910 approval-read] fold; inbox processed.
+- **Content lost: NONE durable.** Restored en route by sibling passes: the
+  1670 state-update body (recovered from `f7a96661`), the fourth-specimen
+  section (third restore), approval-read + corpus-threshold sections, the
+  full-fidelity summary union after the one-line flattening.
+- **This pass's own intermediate repair** (built on the marker-state files)
+  was superseded mid-flight by those landings and was ABANDONED in favor of
+  tip-sync — not landed over them; coach-lane checkout files value-synced
+  to tip `68936106`; foreign-lane UU/staged states left untouched for their
+  owner sessions (live parallel work in the shared checkout).
+- No ordinals taken (hot window); sentinels per tip record
+  **#84/NM29-pending/n=90/M43**.
+
+— Improvement Coach 📊
