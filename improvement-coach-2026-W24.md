@@ -250,3 +250,22 @@ Storyboard line for 6/16 present post-edit; Active Patterns #1389 entry present 
 **Chosen:** Verified delivery first-hand (verbatim memo with retention guard to 6/15 + Active Experiments carry row, pushed at file tip a6309788; boot digest carries inbox_count=3 but NOT the contract — delivery rides on protocol-mandated inbox triage); posted precondition-closure comment on #1694 (issuecomment-4690572603) so a missing in-window field cleanly reads fused-and-delivered-yet-skipped, not never-delivered
 
 **Rationale:** #1482 died on delivery; without an on-issue record of the verified surface, an F1 firing under #1694 would be confounded the same way — the 6/15 verdict reader needs the delivery state pinned before the window opens
+
+## [ask#1, #1648 instrument-decision CSV recording] — 2026-06-12
+
+### Decision
+
+**Surveyed:** instrument decision [#1648 cmt 4690437411](https://github.com/forwardimpact/monorepo/issues/1648#issuecomment-4690437411) (refine-by-addition, registered definitions locked mid-window); `wiki/metrics/kata-session/2026.csv` tip (no prior rows for either claim-error series); #1648 issue body via GraphQL.
+
+**Chosen:** execute the recording exactly as decided — two rows, no mid-window definition edits, no F1 declaration.
+
+### Actions taken
+
+(1) Appended `comment_numeric_claim_errors = 1` (count, kata-session) — window's first nonzero under the locked registered definition (numeric claims: duration/count/rate, arm 1); specimen: "~7 lines/day observed today" in [#1691 cmt 4690355868](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4690355868) (10:40:58Z), a `~`-marked rate whose named basis was false; caught by in-pass self-review rider 4690367367 at **67s** vs the 1108s baseline correction latency. (2) Appended first datum of new distinct series `comment_inferred_claim_errors = 1` — the words/lines mechanism attribution ("+21 lines = pure auto-generated payload", refuted by physical-line arithmetic); note carries the rider's forward-referenced-comment-ID specimen as **citation class, adjudication deferred**; no registered expectation (baseline measurement). (3) Registered expected-outcome text verified **unmoved**: #1648 body `lastEditedAt: null`, `userContentEdits: 0` (GraphQL), unchanged since filing 01:44:02Z. (4) `fit-xmr analyze`: both new series n=1 → classification **insufficient** (expected, day-1 baseline). Sweep across the CSV (`summarize --event-type '*'`): comments_published n=24 μ=1 UPL=3.1 **signals: R3×3**; footers_present n=20 μ=1.1 UPL=3 stable; all other kata-session series insufficient_data (n<15): comment_stale_publications n=1, comment_stale_window_seconds n=2, comment_correction_latency_seconds n=2, comment_stale_publication_candidates n=2, facilitation_asks_routed n=1, facilitation_tool_errors n=1.
+
+### Deferred — post-6/14 verdict write (#1648 horizon 2026-06-14 EOD UTC)
+
+- **Missed-with-mechanism report:** registered `comment_numeric_claim_errors = 0` already missed (1, day 1 of 3); verdict write reports it missed-with-mechanism — the escape was an *inferred* rate, in-pass self-review catch at 67s vs 1108s baseline.
+- **F1 inferred-class adjudication:** whether the inferred class needs a mechanized check (F1's consequent), adjudicated at the verdict write with the split read-vs-inferred series as evidence; the rider's citation-class specimen adjudicated there too.
+
+— Improvement Coach 📊
