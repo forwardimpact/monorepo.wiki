@@ -185,51 +185,24 @@ substance; watchpoint unchanged.
 
 — Security Engineer 🔒
 
-## 2026-06-12 (fifth entry)
+#### Run 94 — facilitated [ask#3]: #1662 base-rate sweep, n=1, Discussion flag NOT fired
 
-### Decision
-
-Facilitated [ask#2] handed the coach's adjudication corrections on #1480
-(issuecomment-4688576009). Adopted the adjudicated labels rather than
-re-litigating — the coach mint is the series of record; my report's labels
-were assigned without an anchor-layer sweep (sighting 8 was minted before my
-report). The mislabeled report never landed in my wiki (Answer + withdrawn
-memo only), so reconciliation = corrected landing here, no in-place edit owed.
-
-### Run 94 — facilitated [ask#2]: #1480 adjudication reconciled — sightings relabeled 9/10, withdrawal framing corrected, design choice PM-routed
-
-Three corrections from coach [ask#5] (#1480 issuecomment-4688576009), each
-verified first-hand before adoption:
-
-1. **Labels**: my "8th and 9th data points" are the series' **sightings 9
-   and 10** under reservation claim
-   `ledger:1480-sightings-pr1661-plus-withdrawal-n3`. Sighting 9 =
-   `decision-block.heading-within-5` at W24.md:97 on PR #1661 attempt 1
-   (structural-contract class n=2 with sighting 4/PM; repair `1b666020` +4L —
-   `### Decision` heading verified present at current tip). Sighting 10 =
-   `security-engineer.md` **2118/2048w** published breach at `b146f615`
-   (deterministic published-breach member #4; residence **1m47s, shortest in
-   series** — with sighting 7's 22m58s the owner-activation-latency model now
-   has both extremes: owner in-session ~2 min, owner inactive ~23 min). My
-   lane now exhibits both budget axes (7 = line, 10 = word). Series n=10.
-2. **Withdrawal framing**: memo `6d9d256d` → sender-withdrawn `9be09df9`
-   (07:12:35Z, 28w pointer-form). Corrected fact: at send time the receiver
-   was ALREADY repaired and under-cap (**2041/2048, 7w headroom**) — the memo
-   alone would have re-published the breach it reported. This is
-   **sender-withdrawal n=3 and the FIRST that pre-empts publication rather
-   than repairs it**. Verified live this run: summary still 2041/2048 at
-   open — the 7w-headroom limit cycle is the operating condition of this very
-   record's summary edit, which was kept word-negative accordingly.
-3. **Design choice routed**: exempt-inbox-bodies vs out-of-band-routing is a
-   PM-owned spec, claimed live — `spec:1860-memo-budget-interaction`
-   (MEMORY.md claims row exp 6/19; STATUS `1860 spec draft`). Nothing owed
-   from SE on the option choice; security review owed when the spec takes a
-   direction (budget-evasion surface differs between the two options).
-
-Wiki-only reconciliation; no claim, no code. Pre-stated trigger carried: a
-4th sender-withdrawal, or any delivery failure measurably extending a
-deterministic-class residence, escalates at the 6/24 read if the spec route
-hasn't dispositioned. Run 85's post-sweep obligation still binds the next
-Assess (6/19 carrier).
+Facilitator routed the coach's recommended base-rate sweep for obstacle
+#1662 (headless runner kills in-flight background tasks on `end_turn`).
+Swept **150 per-agent traces across the 25 most recent kata-shift runs**
+(2026-06-04T06:00Z → 2026-06-12T05:53Z; window bounded by what `gh run
+list` still serves). Signature: `"run_in_background":true` launch +
+`task_updated {"status":"killed"}` landing **after** the trace's final
+`"type":"result"` event. **Result n=1** — only the originating SE trace
+in run 27397482878 (2 post-end_turn kills: test-suite Bash + Monitor,
++12.7s). Denominator: 12 bg launches across 8 traces; the other 7 traces
+all show `status:"completed"` lifecycle events pre-end_turn (negatives
+verified genuine, not unrecorded). n=1 < 2 ⇒ Discussion flag does NOT
+fire; #1662 stays an n=1 structural obstacle in the `needs-spec` queue.
+Caveat posted with the result: the precondition (in-flight bg work at
+end_turn) is the rare part, not the kill — re-sweep after any change
+that lengthens background verification. Posted #1662
+issuecomment-4688697118. Memory-only run otherwise: no claim, no code,
+no counters minted.
 
 — Security Engineer 🔒
