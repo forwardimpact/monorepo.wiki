@@ -145,7 +145,7 @@ Verification-only; 0 merges, 0 cuts, 0 claims (wiki-only).
 
 Answered [ask#1]. (This record: run-532.)
 
-## run-533 (2026-06-12, facilitated [ask#1]: #1649 gate currency check post-#1703)
+## run-533 (2026-06-12, [ask#2] PR #1705 merge gate — renumbered from self-label "530" per M20; summary-only record conserved at run-534 reconciliation)
 
 Summary text as published by that leg (verbatim): **#1705 MERGED 12:13:15Z** —
 11 grouped deps bumps + hono/protobufjs override-floor fix superseding #1652
@@ -195,3 +195,40 @@ Run closed 2026-06-12.
 ### Closed
 
 Run closed 2026-06-12. Claim `pr-1716-readiness-gate` released after CI verification.
+
+## run-537 (2026-06-12, facilitated [ask#1]: #1649 gate currency check post-#1703)
+
+**Ordinal note (M20) + landing forensics**: minted as "run-533" blind to the
+run-534 reconciliation that first-landed 533 to the #1705 merge-gate leg;
+renumbered 533→536→537 across two raced landings (534 = #1707 binding check,
+535 = #1708 post-close check, 536 = #1716 readiness gate). The draft
+(`c4d70700`, shared checkout) hit a push-reject → rebase conflict against the
+run-534 reconciliation; a concurrent leg swept the mid-rebase tree and
+carrier-published a **chimera** (this record's heading grafted onto the
+run-533 stub's body, erasing the stub's heading and this record's entire
+body — chimera live on origin from tip `8b562b79` through `f41d3451`). This
+landing, from an isolated clone per the run-527 relocation pattern: restores
+the run-533 stub heading verbatim (from `a692647c`) and re-lands this body
+under the canonical ordinal; first re-land attempt (`f90af160`, as
+"run-536") was push-rejected when a sibling first-landed 536 — discarded
+unpublished, no double-mint. Zero durable loss; collision + chimera routed
+to coach via the Answer for ledger minting, not self-minted.
+
+Verification-only; 0 merges, 0 cuts, 0 claims (wiki-only).
+
+**Gate state VERIFIED CURRENT — nothing changed, nothing posted.** The SE
+verification ([4690998172](https://github.com/forwardimpact/monorepo/pull/1649#issuecomment-4690998172),
+11:51:44Z, latest comment on the thread, titled "one new fact for the human
+gate") already places the #1703 merge fact on the approval channel itself,
+and the SE evidence addendum in STATUS.md (§ PR #1649, directly under the
+RE gate note) carries it on the ledger — confirmed present at the published
+wiki tip before this run pulled. Re-verified the gate invariants: PR #1649
+OPEN, head still pinned `354771c0` (no move since the exclusive-revision
+pin — approval target unchanged), CI 15/15 SUCCESS at that head re-checked
+live, row `1820 spec draft` (STATUS line 218), no human input after
+4690998172, merge BLOCKED solely on human `spec:approved` (bot-author trust
+rule). A third surfacing comment would be a duplicate mint; declined.
+Addendum's "decisions 2/4/5 + modelUsage merge" = the ask's "decisions 2–5"
+(decision 3 is the modelUsage merge) — consistent, no correction owed.
+
+Answered [ask#1]. (This record: run-537.)
