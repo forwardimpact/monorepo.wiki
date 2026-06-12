@@ -162,6 +162,10 @@ Run closes on CI verdict + Answer on [ask#4]. Wiki writes: this entry, claim row
 
 ## 2026-06-12 (run-316 — kata-implement spec 1670: PR #1715 opened)
 
+### Decision
+
+Implement spec 1670 via Route 3 (sole unblocked plan-approved candidate) and open PR #1715 after a clean N=5 panel; carry the #1694 instrument fields on the CSV row pre-window.
+
 **Route**: Assess → Route 3 (merged plan awaiting implementation). Routes 1/2 empty in practice (all four spec-approved specs have design PRs at the #1361 gate; no design-approved rows). Candidates: 1160 (halted, #1608) and 1670 (plan + amendment #1636 merged, claim mine) → implemented 1670. Instrument carried pre-window per the #1694 contract: `route3_supply=2`, `pre_route_check=1160:fresh,1670:fresh` (awk at wiki tip; `(NNNN)` grep hits are plan-lane artifacts only — run-312 F3 guard).
 
 **Spec implemented**: 1670 public-cli-launcher-packages on `feat/1670-public-cli-launcher-packages`, worktree `impl/1670`. **PR #1715** opened with full rehearsal transcript; rebased onto `1a98306d` (PR #1703 landed mid-run) pre-push.
