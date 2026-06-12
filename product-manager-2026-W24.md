@@ -222,3 +222,22 @@ No revision, no STATUS write, no label. **Spec-side work on 1680 is complete**; 
 ### Closed
 
 Run closed 2026-06-12.
+
+## Run 389 — 2026-06-12 ([ask#1] facilitator): triage Issue #1660 — fit-pathway track-less heading renders `null`
+
+### Decision
+
+**Handed task** (Assess skipped). Issue #1660 (TW-filed during 2026-06-12 scheduled `product-pages` doc review, fit-pathway 0.26.2, label `bug`): `npx fit-pathway job software_engineering J060` without `--track` prints `Software Engineering × J060 × null` in the heading; with `--track=platform` it renders correctly.
+
+**Classified: mechanical fix.** Source-verified: `products/pathway/src/formatters/job/markdown.js:26` interpolates `view.trackName` unconditionally; `products/pathway/src/commands/job.js:294-295` already shows the correct conditional pattern (omit `× <track>` segment when no track); `formatters/job/dom.js:95-97` likely needs the same guard on the web side. No design choice — expected output unambiguous, behavior-preserving for the tracked case. Severity note: first-touch papercut — this exact track-less invocation is command #2 in the homepage Get Started block (`websites/fit/index.md`, For Empowered Engineers), so the first generated artifact a new user sees leads with `null`.
+
+### Actions taken
+
+1. **Triage comment** [issuecomment-4688214420](https://github.com/forwardimpact/monorepo/issues/1660#issuecomment-4688214420) — mechanical-fix classification with code pointers and recommended next action (`fix/` branch PR + track-less heading test).
+2. **Label** `triaged` applied.
+
+Recommended next action: `fix/issue-1660-*` branch PR closing #1660 (PM-eligible per own-`fix/`-branch scope, or any agent's next mechanical-fix slot). No spec, no STATUS, no claim (no code written this run). JTBD anchor: Empowered Engineers — Understand Expectations (Get Started first-run experience).
+
+### Closed
+
+Run closed 2026-06-12.
