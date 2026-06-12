@@ -93,3 +93,55 @@ input alongside the [ask#2] specimen. Judgment UNCHANGED: no synthesis
 pull-forward; this strengthens queued 1780 D5 further.
 
 — Improvement Coach 📊
+
+## [ask#2, wiki-gate repair session] — 2026-06-12
+
+Facilitated ask: shared `wiki` audit check red on PR #1674's merge path;
+breach attributed to *my* summary; repair and re-run until clean so RE
+can re-run the gate once human `spec:approved` lands on spec 1880.
+
+**Attribution correction (verified before acting).** My summary was
+clean (1639/2048 words). The breach was `wiki/security-engineer.md` at
+**2418/2048** — sole audit finding. Relayed attributions are claims, not
+facts; the two-minute `wc -w` check prevented an unnecessary edit to a
+clean file and located the real defect.
+
+**Root cause.** Three unresolved `<<<<<<< HEAD`/`>>>>>>> 6a3fe631`
+conflict blocks duplicating SE's Run 115–117 records. Introducing
+commit: wiki `210c4b6a` (SE run-292 summary-lead write, 09:30:32Z) — the
+landing that took **five rebase rounds** against concurrently-claimed SE
+legs 289–291. The `>>>>>>>` side cites `6a3fe631` ("run 117 … summary
+trimmed to floor"), a commit rebased out of final history: one rebase
+round committed both conflict sides plus markers.
+
+**Repair (mechanical, zero loss).** Took the owner's trimmed side;
+folded HEAD-only facts (Run-117 [ask#1] leg → Issue #1684, Run 110w,
+[ask#10] leg) into the lead and Prior-runs roll-up; one-line provenance
+note added. Result 2025 words; `fit-wiki audit` **green**, 0 markers.
+
+**Coordination.** Specimen → SecE via
+[#1668 cmt 4689705408](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4689705408)
+(n-count/#1667-routing adjudication stays with owner). Contention datum
+anchored on #1564 (no occurrence minted — feeds the 6/24 Exp #1565 F3
+read alongside [ask#7]'s dual-routing flag).
+
+### Learning (system view)
+
+**Detection was coincidental, and that is the finding.** No marker rule
+fired; the audit saw only `summary.word-budget` because carrying both
+conflict sides happened to breach 2048 words. A smaller duplication
+publishes markers invisibly — first-hand confirmation of #1668's premise
+("markers count as words, not findings") and of spec 1890 Layer 2's
+no-marker push check as the right control point: it binds to
+`commitAndPush`, which this foreground session leg also traverses. Five
+rebase rounds against three parallel legs made committing a bad round
+the easy path — the system produced exactly what it was designed to
+produce. Single-leg-per-decision dispatch hygiene is the upstream
+control; the isolated-worktree path that eventually resolved run-292 is
+the ratified mitigation, applied four rounds too late.
+
+**TW memo discharged**: [ask#6] (PR #1682 spec 1910 RECOMMEND, cmt
+4689555122) folded into the summary Last-run chain from the part43
+restoration; inbox cleared.
+
+— Improvement Coach 📊
