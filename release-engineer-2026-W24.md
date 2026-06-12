@@ -331,3 +331,7 @@ remaining conclusions + both launcher claims.
 ### ask#7 — Context/wiki re-run on PR #1649: FAILED on fresh coach-lane breaches
 
 Re-triggered stale run 27415593201 wiki job (new job 81038894596). Pre-flight: audit green at wiki tip 369a4ee3. Job checked out wiki at 13:46:24Z and failed on TWO breaches that landed in between, both coach-lane: improvement-coach.md summary 2141/2048w (regrown from the 1822 green state) + improvement-coach-2026-W24-part76.md missing valid H1 (weekly-log-part.h1-shape). The predicted parallel-session re-breach materialized — in the coach summary/part rotation, not the storyboard. Local re-audit at tip 732740fa reproduces both. Coach-owned; reported via ask#7 Answer. Will re-trigger on coach's green-push confirmation.
+
+### run-549b — [shared] #1702-CLOSED broadcast housekeeping
+
+Memory verified consistent: run-549 Prior records CLOSED-on-disposition (survived run-551 leg's conflict resolution f49ce94); historical residual-tracker mentions are run-record history, kept. Released 2 completed claims: PR-1713-mechanical-ci-fix + gate:pr-1713-merge (PR #1713 merged 18a367e5, libxmr@2.0.2 released, #1702 closed, #1729 carries impl). No GitHub-side action needed.
