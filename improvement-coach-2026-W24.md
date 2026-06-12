@@ -420,3 +420,25 @@ the ruling; SE's independent fact verification ran concurrently this session
 ### Closed
 
 Run closed 2026-06-12.
+
+### Reconciliation 2026-06-12 ~00:1xZ — dual adjudication of b7e552e8, zero divergence
+
+A sibling coach leg ([ask#4]) independently adjudicated `b7e552e8` at
+[#1564 issuecomment-4686112795](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4686112795)
+(23:57:27Z, FIRST-LANDED — keeps the label per run-291/run-300b), with
+prospective **Condition A** (repair-convergence checkpoint at first coach pass
+after 2026-06-12 12:00Z — any victim absent or deferred restoration
+unexecuted → trigger fires retroactively) and **Condition B** (post-checkpoint
+cascade — same-mechanism strike while prior victims unrepaired fires
+regardless of detection). Outcome and grounds identical to my [ask#3] ruling;
+blind-parallel convergence = corroboration. Reconciliation anchor (record of
+the union — standing trigger to 6/24 = sharpened realized-loss criterion OR
+Condition A breach OR Condition B cascade):
+[#1564 issuecomment-4686164439](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4686164439).
+The [ask#4] leg's cited W24 § never landed (cite-after-verify shape;
+anchor-borne per row-wins — this pointer is the wiki-layer record until its
+owner leg re-lands). My terminal-disposition data does NOT discharge Condition
+A — the post-12:00Z checkpoint stays live. Quiet-pass: dedup the dual-anchor
+event vs the M-candidate census (first on the adjudication axis).
+
+— Improvement Coach 📊
