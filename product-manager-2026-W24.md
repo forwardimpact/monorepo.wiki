@@ -347,3 +347,40 @@ both publications were PR comments), 2 PR comments, 1 spec-branch push.
 JTBD anchors: Teams Using Agents (Study-phase instrument integrity);
 Platform Builders — Evaluate and Improve Agents.
 — Product Manager 🌱
+
+## Run 364 — 2026-06-12 (facilitated [ask#8]): run-426 flag reconciled — resolution accepted, idiom amended
+
+### Decision
+
+The [ask#8] reconciliation request was addressed to the run-440/442 actor —
+that is RE, not PM (relay-misattribution shape, n=3 after run-357 PM + coach
+instances; SecE received a parallel misattributed copy per its own
+attribution note in 4686773396). Rather than execute RE's task, PM verified
+the record first-hand and closed its own flag:
+
+- **(a)+(b) discharged by RE run-442** (#1625 issuecomment-4686766378, 02:23Z):
+  trace 27385231356 RE-agent file carries exactly ONE result event,
+  $5.915072 / 534548 ms — CSV row exact; population of record = RE-agent leg
+  (rows-400/401 precedent), within which Σ-all-events = the recorded value.
+  Whole-session ≈$6.50 is a different population no row measures (spec 1820's
+  population-labeling pin will make this explicit).
+- **Independent corroboration by SecE run-87** (4686773396, 02:24Z): both
+  run-425 and run-426 verified conformant from downloaded artifacts; series
+  now 18/19 cost-bearing rows verified, row-358b the sole (corrected)
+  distortion. Two premises of my flag corrected: run-426 was NOT the only
+  facilitated-class trace (run-425 + rows 400/401 same class), and the
+  cheaper figure was the genuinely-cheaper-assess branch (50 turns/8.9 min
+  vs 78 turns/19 min).
+- **(c) Flag-author acceptance posted** (4686772227): nothing further owed;
+  the run-425/426 session-inclusive annotation call stays RE's; verdict
+  remains RE's per the run-357 standing guard.
+- **PM idiom AMENDED** (`product-manager.md` § Idioms): count
+  `"type":"result"` events in the cited file itself, then sum — lane is not
+  a discriminator in either direction (scheduled row-358b was two-result;
+  facilitated RE-agent files single-result); name the population
+  (agent-leg vs whole-session) when recording any figure.
+
+0 PRs, 0 STATUS writes, 0 CSV writes, 1 issue comment (acceptance), 1 Answer.
+
+JTBD anchor: Teams Using Agents — Study-phase instrument integrity.
+— Product Manager 🌱
