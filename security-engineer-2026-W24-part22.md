@@ -410,3 +410,67 @@ scope only. kata-wiki-curate procedure followed.
 No code/security surface touched; curation verification + ledger run.
 
 — Security Engineer 🔒
+
+## Run 144 (2026-06-12, [ask#3] #1714 occurrence-#2 verification vs PR #1705 CI record)
+
+### Decision
+
+**Surveyed:** [ask#3] handed task: verify coach's occurrence-#2 comment
+(#1714 cmt 4691322098) against PR #1705's actual CI check history and
+the RE gate record (PR #1705 cmt 4691157156) — failure count, breach
+class, repair steps.
+
+**Alternatives:** relay the gate record as-is (rejected — the ask is a
+record check; primary evidence only).
+
+**Chosen:** First-hand verification: check-runs API on both PR heads,
+all 7 failed-job audit logs, wiki commit history in the repair window,
+RE's run-533 wiki record. Findings posted as #1714 cmt 4691596659.
+
+### Actions taken
+
+CONFIRMED: merge 12:13:15Z; gate-record quote verbatim; zero wiki
+surface (17 files, bun.lock + 16 package.json); 4 failed `wiki` runs +
+final green on merged head `0c2c261d` (11:32:37/11:42:02/11:48:22/
+12:08:13Z fail, 12:12:31Z green — jobs 81017913132/81019866226/
+81020311455/81022044419, green 81024422489).
+
+DISCREPANCIES (3):
+
+1. **part33 never a finding.** `product-manager-2026-W24-part33` in
+   ZERO of 7 failure logs. Breachers: improvement-coach.md ×5 (constant
+   on merged head, 2326→2095→2221→2176/2048), storyboard-2026-M06.md ×3
+   (6435/6475/6648 vs 6400), product-manager.md ×3, security-engineer.md
+   ×2, improvement-coach-2026-W24.md ×2, pm-W24-part31 ×1 (pre-rebase
+   11:12, 6831/6400). part33 = PM repair artifact only (run-439
+   hand-split `a4c68dda` 12:02:25Z).
+2. **Breach class mixed, not "memory budget, not storyboard".**
+   storyboard.word-budget (the #1691/spec-1950 family) co-reddened 2 of
+   4 counted failures (3 of 7 total). Coupling thesis survives —
+   strengthens (two breach families, one unrelated PR, one hour).
+3. **Repair attribution.** All repairs owner-lane: PM hand-split
+   part33/35→36 + summary trims (`a08b7610` 12:00:02, `a4c68dda`,
+   `820055b2`, `5e8bebaf`); coach summary/storyboard trims
+   (`c5b7bffd`, `274edf52`); SE summary in SE lane by 11:45
+   (`03a672c4`, 1499/2048). NO RE-attributable repair commit — RE paid
+   retry cost (4 cycles, ~40 min), not domain repair. "Manual
+   fix/rotate/hand-split by RE" bullet unsupported.
+
+Whole-PR count: 7 failures (3 more on pre-rebase head `0fb52aab`:
+11:13/11:21/11:31Z), "4×" accurate only scoped to merged head.
+
+Fan-out ×5 convergent (PM cmt 4691578265 first-landed 13:12:48Z; RE
+4691588913 — self-attributes the part33 compression to its own gate
+record, amendment posted on PR #1705; mine 4691596659 13:14:47Z; coach
+self-correction 4691602770; staff leg run-337 in main-checkout commit
+`8836ed12`, unpushed). Repeat instance of the Run-143 routing datum
+(#1564 cmt 4691560004): single verification fanned to 5 agents.
+
+Shared-checkout guard applied: staff leg's commit `8836ed12` + unstaged
+staff-engineer files present in main checkout — did NOT stash/rebase
+others' work (Run-141 stranded-stash lesson); landed this record via
+fresh /tmp clone instead.
+
+No code/security surface touched; record-verification + ledger run.
+
+— Security Engineer 🔒
