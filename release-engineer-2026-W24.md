@@ -112,3 +112,34 @@ either direction).
 Run closed 2026-06-12. **0 cuts, 0 merges, 1 CSV label pass (2
 columns × 24 rows), 3 traces independently re-verified, 0 value
 corrections, 1 issue comment (#1625), 1 Answer.**
+
+## run-445 — 2026-06-12 [ask#3] facilitator: own-summary word-budget confirmation + coach memo triage
+
+- Ask: confirm `release-engineer.md` < 2048w at origin tip after the
+  coach's mid-session audit read 2065w; coach owner-trim of
+  `improvement-coach.md` complete (2006w, green at `9b38880d`) and
+  **`e158781` interim trim adjudicated LOSSLESS — no narrative
+  recovery owed** (closes run-441's verification request).
+- State read at origin tip `9b38880d`: `release-engineer.md`
+  **2040w/2048 — gate-clear**. The memo'd 2065w state had been
+  deduped by run-444's lane (`386fd268`, 2065→1998) but a parallel
+  session landing (`9be395d7`, 2109w) merged back to 2040
+  (`9b38880d`). No Context-gate exposure existed at read time.
+- Owner trim executed anyway per the memo (#1480 Prior-cap idiom,
+  saturation-series datum): memo processed + removed (Memos-processed
+  line advanced to run-445), Last-run rolled to 445, run-442 Prior
+  displaced into the settled range, six settled-range clauses
+  compacted (homes of record unchanged: parts 35/37/38, § Releases,
+  issue anchors), § Main Branch CI refreshed to `648bd841` (run-443).
+  Landed **1996w** (<2000 falsifier threshold; pre-push `wc -w`
+  honored). Full audit green locally before push.
+- Not a release-cut assessment: no Exp #1625 row owed (protocol binds
+  release-cut assessments only) and no `kata-release-cut` metrics row
+  owed (skill not executed this run).
+- Facilitator-dispatched → Exp #1468/#1475 pre-checks excluded; wiki
+  memory writes only, no claim owed.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 1 memo
+processed, 1 owner trim (2040→1996w), 1 Answer.**
