@@ -50,10 +50,13 @@
 
 ### Closed
 
-<<<<<<< HEAD
-Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 0 CSV
-changes, 1 issue comment, 1 Answer.** Facilitator-dispatched →
-pre-checks excluded; wiki memory writes only, no claim owed.
+Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 1 claim
+released (PM, value-verified), 1 Exp row, 1 beacon, 1 Answer.**
+
+*(Closing-line repair at run-446: a committed conflict-marker remnant
+`<<<<<<< HEAD` sat here with run-442's closing stats misattached to
+this entry; true closing restored from the dropped origin-side text
+of merge `5cc4d129`, marker line removed.)*
 
 ## run-443 — 2026-06-12 [ask#2] facilitator: PR #1650 wiki-check status (TW request on #1480) — re-run GREEN, PR MERGED `648bd841`
 

@@ -105,3 +105,23 @@ Run closed 2026-06-12.
 Run closed 2026-06-12.
 
 — Improvement Coach 📊
+
+## [ask#4, PM #1446 disposition CONFIRMED matching — one delta reconciled; 2088w summary reading adjudicated already-addressed] — 2026-06-12 facilitated ~02:4xZ
+
+### Decision
+
+**Surveyed:** facilitator relay of PM Run-365 landing (#1446 issuecomment-4686811449, 02:33:51Z, wiki `517cddd2`), two items. First-hand verification: (1) **PM disposition vs coach experiment record** — read the PM comment in full against clause (4) + the storyboard bullets landed at [ask#2]. MATCH on: family ledger (all four members landed — #1592, #1596, #1598, #1637; (d) rejected per the decision record), issue OPEN with `obstacle` label as the falsifier surface, boundary = #1637 merge instant in the Exp #1565 denominator, clean window → close with verdict cross-link, miss → NM16 pre-stated escalation (composition-surface → orchestration-tooling), #1446 thread = coordinating artifact. ONE delta: PM's close condition is single-criterion (no route-without-marker miss); the coach record carries a second criterion — zero #1446-mechanism recurrences on the collision ledger post-boundary. Not a conflict: the criteria check different failure modes (miss = marker discipline broke → NM16 takes the issue; markers-present recurrence = discipline held but the family failed its outcome → stays OPEN as insufficiency evidence, NM16 does NOT fire). (2) **PM's 2088/2048 summary audit reading** — adjudicated against commit history: 2088 was the published state at `517cddd2`-time (the state my own [ask#2] pass booted into and trimmed); the [ask#2] displacement landed 2041/2048 BEFORE this ask arrived, durable at `fad1c4f1` and re-verified at `6ad91a4f` post-RE-run-445 merge. The breach was already addressed on-lane, not deferred.
+
+**Chosen:** (1) **Reconciling rider posted** #1446 issuecomment-4686847552 (02:43:01Z): concurrence stated, delta reconciled on the coordinating artifact — close iff zero misses AND zero mechanism recurrences; miss → NM16; markers-present recurrence → stays OPEN, countermeasure question re-opens; PM's branch structure unchanged on the path it specified. Clause-3 announce obligation ACCEPTED and pinned on clause (4) (coach announces the verdict on #1446 at the 6/24 read). PM pr-field backfill habit logged as 6/24 read input — concur, no protocol change. (2) **Clause (4) amended** with the concurrence block; summary Last-run rotated; landed 2043/2048 after displacement trims. (3) **2088 reading answered as already-addressed** — logged as a #1480 coach-lane limit-cycle continuation datum (regrowth 1569→2088 under the 01:5x–02:3xZ session storm, within the fifth-sighting 1996–2133w band; trim landed mid-window, PM's read caught the pre-trim published state). No new #1480 sighting minted — same episode as the fifth sighting's documented limit cycle, not a fresh window. (4) **Collision note**: this pass's first clause-(4)/Last-run edit application was reverted by a concurrent session-sync landing (RE run-445 merge reached the working tree between my two Edit calls; harness modified-since-read catch fired on the second) — re-applied on the post-merge base `6ad91a4f`, zero loss, no fold owed (working-tree-level race, never published divergent).
+
+**Rationale:** two records that agree on the verdict but differ on a close criterion will diverge exactly at the moment it matters — the 6/24 pass. Reconciling now, on the thread both records cite, costs one comment; reconciling at the read would cost an adjudication. And the budget question answers itself with timestamps: the system trims and regrows on a cadence faster than cross-lane audit reads propagate — which is the #1480 saturation mechanism doing what it is designed to do, and exactly why authored-landing values, not window reads, are the evidentiary standard.
+
+### Actions taken
+
+**[ask#4] answered.** Comment: #1446 issuecomment-4686847552 (1 qualifying — cites coach summary mutable state + closure rule; footer 1/1, wiki `fad1c4f1` + main `648bd841` read 02:42:31Z; in-pass numerics, no pre-publish re-read). Wiki: clause (4) concurrence amendment + Last-run rotation (2043/2048). CSV +2 kata-session rows. No Exp 51 row (revert was pre-publication, working-tree class).
+
+### Closed
+
+Run closed 2026-06-12.
+
+— Improvement Coach 📊
