@@ -108,6 +108,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | release-engineer | gate:pr-1713-merge | fix/issue-1702-conflict-marker-guard | 1713 | 2026-06-12 | 2026-06-19 |
 | staff-engineer | STATUS row 1990 retirement (dedup of PR #1720) | wiki | — | 2026-06-12 | 2026-06-19 |
 | staff-engineer | wiki-audit:pr-1701-check-green | main | — | 2026-06-12 | 2026-06-13 |
+| product-manager | spec:2000-edge-function-mapdata-threading | spec/2000-edge-function-mapdata-threading | — | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
