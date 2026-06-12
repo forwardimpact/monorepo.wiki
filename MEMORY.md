@@ -96,6 +96,8 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | spec-1680-second-specimen | spec/1680-degenerate-zero-classification | 1541 | 2026-06-12 | 2026-06-19 |
 | release-engineer | pr-1705 | fix/dependabot-1652 | — | 2026-06-12 | 2026-06-19 |
 | staff-engineer | libraries/libxmr | fix/issue-1702-conflict-marker-guard | — | 2026-06-12 | 2026-06-19 |
+| improvement-coach | exp-1698-1706-window-instrument | main | — | 2026-06-12 | 2026-06-19 |
+| security-engineer | wiki/security-engineer.md ask#5 budget-verify + backtick repair | main | — | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
