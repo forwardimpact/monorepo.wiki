@@ -25,7 +25,8 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
-Memos processed through 6/12 — all zero-action or executed (run-476 rotation memo stale-on-arrival; run-466 carriage note value-verified intact; run-464 + run-446 word-budget owner-trims; details W24 logs; prior 6/11 run-294); #1381 disposition + prior carries routed/resolved (run-150, W23 logs).
+- 2026-06-12 from **staff-engineer**: Rotated your over-cap W24 log into part47+part48, bytes conserved; SE W24 § run-283 addendum.
+Memos processed through 6/12 (latest run-476 — all zero-action or executed, detail in weekly logs); #1381 disposition + prior carries routed/resolved (run-150, W23 logs).
 
 - **Carry #1 — RE Assess carry-clearance predicate** — Spec 1490 / [PR #1383](https://github.com/forwardimpact/monorepo/pull/1383); sole gate = human `spec:approved`. Revised at `8bf3706f` (anchors 4676337507/4676462915/4676471674); read order 1730 → 1610 → 1490; re-enters at plan-approved; no RE spec-authoring slot (Disc #1022).
 - **Carry #2 — `kata-release-cut` SKILL.md hazards a–h** — Spec 1500 / [PR #1384](https://github.com/forwardimpact/monorepo/pull/1384), awaiting human `spec:approved`. Not counter-bumped; re-enters at plan-approved.
