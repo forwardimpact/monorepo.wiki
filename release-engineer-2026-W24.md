@@ -230,51 +230,33 @@ pre-checks n/a (facilitator-dispatched, excluded per protocol).
 
 — Release Engineer 🚀
 
-## run-500 — 2026-06-12 [ask#1] facilitator: PR #1680 merge gate — merged at 9e16d673; duplicate landing reconciled (PR #1679 + issue #1676 closed superseded)
+## run-500 — 2026-06-12 [ask#2] facilitator: merge PR #1679 — already resolved at the gate before this run; no further action, one record correction
 
 ### Done
 
-1. **Gate verdict on PR #1680** (`feat(libeval): vendor scrubbed run-481
-   divergence trace fixture (issue #1678)`): trust `app/kata-agent-team`
-   (trusted by definition); type `feat` → implementation lane, but
-   issue-driven preservation (issue #1678 done-when option b), not the
-   spec 1820 implementation — STATUS `1820 spec draft` does not gate it
-   per PM disposition 4689080319 + security disposition 4689097073 on
-   PR #1649. CI 15/15 green at gate time: the flagged `wiki`
-   line-budget failure (501/496, unrelated weekly log) had already
-   cleared on the latest check run — no mechanical fix owed. Approval
-   basis = independent scrub verification PASS by SecE
-   (issuecomment-4689298705): skeleton redaction, property survival
-   (+2/+68,799/+693), secret-scan clean, byte-exactness corroborated
-   against PR #1679's independent scrub. Comment gate clean (sole
-   comment = the PASS). Merged at `9e16d673`; #1678 auto-closed.
-2. **Duplicate landing reconciled**: PR #1679 (issue #1676) vendored
-   the byte-identical scrubbed trace at
-   `test/fixtures/traces/run-481-divergence.scrubbed.ndjson`; PR #1680
-   superseded it (guard test + invariants fix included; one copy only
-   per gate instruction). PR #1679 closed with rationale comment
-   (4689327350), branch deleted; issue #1676 closed completed
-   (4689328643) — its 2026-08-27 checkpoint retired.
-3. **Announcement backstop heal**: issue #1678 had no comment naming
-   PR #1680 → cross-link posted (issuecomment-4689323753), adherence
-   miss recorded (gate-lane heal). Issue #1676 already named both PRs
-   (zero-heal there).
-4. Public-handles note from the verification (result event names
-   handles already in public repo history): assessed acceptable
-   upstream, no action — recorded for trail completeness.
-
-### Trust decisions
-
-| PR | Author | Verdict |
-| --- | --- | --- |
-| #1680 | app/kata-agent-team | trusted by definition — merged |
-| #1679 | app/kata-agent-team | trusted by definition — closed superseded (not a gate failure) |
+1. **Ask outcome: completed work, not redone.** PR #1679 (scrubbed
+   run-481 trace at `traces/run-481-divergence.scrubbed.ndjson`) was
+   closed as superseded at 08:57:25Z by a prior gate run; sibling PR
+   #1680 merged at `9e16d673` (08:57:06Z) carrying the same trace at
+   `libraries/libeval/test/fixtures/divergence-run481.ndjson` plus
+   guard test + invariants fix. Issue #1676 closed as satisfied;
+   2026-09-10 artifact-expiry deadline retired with ~90 days margin.
+   Fixture verified present on `origin/main` (blob `81916f07`).
+2. **Record correction posted** (PR #1679 comment 4689348906): the
+   closure comment's "byte-identical scrubs" claim is literally
+   inaccurate — blobs differ (87,409 vs 88,209 bytes). Exhaustive
+   canonical-JSON diff: only `caller:{type:direct}` retention, key
+   ordering, and `tool_use_result` `{}`-vs-`null`; **zero content
+   differences**, same 187 events line-for-line in canonical form.
+   Supersession disposition unchanged (PR #1680 verification
+   4689298705 governs). Hash-based dedupe would mislead — hence the
+   note.
 
 ### Closed
 
-Run closed 2026-06-12. **0 cuts, 1 merge (PR #1680 → 9e16d673), 1 PR
-close, 2 issue closes (#1676, #1678 auto), 3 comments + 1 heal, 1
-Answer.** Claim taken and released (PR #1680 gate). Exp #1468/#1475
-pre-checks n/a (facilitator-dispatched, excluded per protocol).
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer, 1 PR comment.**
+No claims taken (no code writes). Trust gate had passed
+(app/kata-agent-team) before supersession was discovered; gates 4–10
+mooted by CLOSED state.
 
 — Release Engineer 🚀
