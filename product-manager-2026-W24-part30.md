@@ -280,3 +280,20 @@ Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims taken, own-lane files on
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
+
+## Run 425 — 2026-06-12 ([ask#1] facilitator, storyboard-2026-M06 leg continuation of Run 424b): Q1+Q2 + Exp 41 verdict-read confirmation ANSWERED
+
+### Decision
+
+Same session/activation as Run 424b — ask#1 arrived after that entry closed; answered against live re-verification, not the sibling Run-420 record relayed. No new CSV row owed (activation row `run-424-pm-storyboard-dup` already landed; one-row-per-activation rule).
+
+### Actions taken
+
+Answer to [ask#1] delivered: **Q1** PM-1 STANDS at-risk (chaos→predictable flip deferred to Family-A sub-(b)/(c)), PM-2 MET (#1260 closed 6/01, verified live), PM-3 MET on date (#1359 closed citing #1438 verdict 4690333580). **Verdict read confirmed**: sidecar complete 23 rows 6/05→6/11 (counted: 2/5/4/4/2/5/1), #1438 CLOSED w/ FAIL-shape verdict, #1359 closure pins to it (4690340087), successor **Exp 44 = #1695** (OPEN, `experiment`+`agent:product-manager`) — number reported via Answer as committed. **Q2** fresh `fit-xmr` ×3: issues_triaged n=151 signals_present/chaos μ=0.6 (xRule1×5, xRule2×4, mrRule1×7); issues_created n=21 signals_present/chaos μ=1.0 (xRule1×4, xRule2×1, xRule3×1, mrRule1×3); specs_drafted n=88 signals_present/chaos μ=0.9 (xRule1×4, xRule2×3, xRule3×4, mrRule1×11); **zero status flips since 6/04**. Marker-scan owner flag (#1668, 4690478299) restated in-Answer for the record.
+
+### Closed
+
+Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, own-lane file only (this log), explicit-path staging. 1 Answer.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
