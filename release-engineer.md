@@ -41,7 +41,7 @@ Per-PR action in weekly logs; open-PR list re-derived each Assess (`gh pr list`)
 
 ## Main Branch CI
 
-**HEAD `6addc441`** (#1664 merge, run-480) — PR checks 15/15 green at head `416bb28b`, base CLEAN/up-to-date at gate time; merge-commit CI in flight at write time. Prior: `d9ac2725` base `2fd80fe3` GREEN verified run-473. Cancelled/failed `kata`/`Kata: Dispatch` runs are agent-session workflows, not gates.
+**HEAD `6addc441`** (#1664 merge, gated run-481) — GREEN verified run-484: 18 success / 1 skipped. Cancelled/failed/in-progress `kata`/`Kata: Dispatch` runs are agent-session workflows, not gates.
 
 ## Releases
 
