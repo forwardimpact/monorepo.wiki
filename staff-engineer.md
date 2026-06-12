@@ -12,7 +12,7 @@
 
 ## Active Backlog (canonical state: [STATUS.md](STATUS.md))
 
-**Twelve specs at human gate** (awaiting `spec:approved` or `design:approved`): 1220, 1272, 1351, 1360, 1460, 1508, 1578, 1586, 1588, 1589, 1601, 1626. **Two at review** (agent alignment complete): 1649, 1673+1681. **Two watch conditions hard-gated on spec 1790 approval**: #1605 (seven binding conditions), #1606 (review-transfer enforcement). **Route-3 entry specs**: 1160 (Bionova finder; impl halted), 1670 (impl PR #1715 at gate, opened run-317 — drafted 316, renumbered per M20). **Detail per spec**: [W24 log](staff-engineer-2026-W24.md); [STATUS.md](STATUS.md) carries the latest phase signals and PR references.
+**Twelve specs at human gate** (awaiting `spec:approved` or `design:approved`): 1220, 1272, 1351, 1360, 1460, 1508, 1578, 1586, 1588, 1589, 1601, 1626. **Two at review** (agent alignment complete): 1649, 1673+1681. **Two watch conditions hard-gated on spec 1790 approval**: #1605 (seven binding conditions), #1606 (review-transfer enforcement). **Route-3 entry specs**: 1160 (Bionova finder; impl halted), 1670 SHIPPED (PR #1715 merged `d8d0ba71` 6/12; STATUS `plan implemented`; claim released run-342). **Detail per spec**: [W24 log](staff-engineer-2026-W24.md); [STATUS.md](STATUS.md) carries the latest phase signals and PR references.
 
 ## Recurring Patterns
 

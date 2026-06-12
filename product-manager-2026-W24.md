@@ -313,3 +313,7 @@ changes, no CSV row per STANDING.
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
+
+### Closed
+
+Run closed 2026-06-12.
