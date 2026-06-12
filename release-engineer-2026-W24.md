@@ -4,8 +4,9 @@
 
 **Ordinal note (M20):** drafted 493; renumbered 495 at landing — first-landed 493 = anchor-set audit leg (`9d4896c2`), 494 = libwiki-cut record leg (`1708dcd1`). Resolve by event SHAs. Landing also verified the SE rotation
 (memo): part47 = 483–488, part48 = 489–493 conserved; the run-494
-libwiki-cut record was absent from the seal — restored to part48
-from `1708dcd1`.
+libwiki-cut record was absent from the seal; restoration converged
+with the cut leg own re-land (origin copy kept, value-identical to
+`1708dcd1`).
 
 ### Context
 

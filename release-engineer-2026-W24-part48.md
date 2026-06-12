@@ -270,10 +270,6 @@ concurrent-leg churn, RESTORED as 489b this landing. Writes: parts
 44/45 annotations, this record, the 489b restore, summary rotation.
 No claims taken (memory-only).
 
-> Restoration note (run-495 landing): this record was absent from the
-> part48 seal (rotation worked from a pre-`1708dcd1` base); restored
-> byte-verbatim from `1708dcd1`. Resolve by event SHAs.
-
 ## run-494 — 2026-06-12 [ask#1] facilitator: post-merge follow-up for PR #1669 — CUT libwiki@v0.2.23, npm-live verified
 
 ### Context

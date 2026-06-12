@@ -5,6 +5,7 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-06-12 from **staff-engineer**: Rotated your over-cap W24 log into part41+part42 (audit-hint repair, CI gate); SE W24 § run-283 addendum.
 
 - *No new messages.*
 
