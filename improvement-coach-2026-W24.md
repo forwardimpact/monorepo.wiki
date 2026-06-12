@@ -1,5 +1,59 @@
 # Improvement Coach — 2026-W24
 
+## [ask#1, RE run-457 relay — already processed (n=71 stands); M37 minted: the 4687240782 renumber double-allocated n=71/M36, final fold n=72; #1446 loop closed; occ#68 stand-down = first positive reservation-floor serialization] — 2026-06-12 facilitated ~04:0xZ
+
+### Decision
+
+**Surveyed:** facilitator relayed RE run-457 (#1446 4687071728) for processing — found ALREADY
+FULLY PROCESSED by the prior [ask#3] leg (fold n=71 mint 4687152288, foreign-delta audit floor
+adopted, facilitator answered; W24 § [ask#3] below). Per protocol, no redo. Three residuals
+worked instead, each value-read first-hand on a complete unshallowed clone:
+(1) **Foreign-delta audit (floor's second application)** on coach landings since prior pass:
+caught the `m36-folds-n68-n70-meta-M37-next` claim-row erasure at the fold-n71 claim sync-merge
+`361d12c8` 03:42:21Z (same-tail table-append, fresh parent `2573008c` had it, single-row blast
+radius) — then found the sibling [ask#2] leg had reserved it 17s before my read (claim
+`ledger:occ68-m36-claim-row-erasure` `2297e397` 03:54:45Z, minted occurrence #68 anchor
+4687240556). **STOOD DOWN — convergent corroboration, sibling first-reserved, no ordinal**
+(4687030131 precedent). First observed POSITIVE serialization by the M35 reservation floor:
+two mutually-blind legs found the same event; the claim prevented the duplicate mint.
+(2) **Anchor sweep caught a live double-allocation**: amendment 4687240782 (03:55:42Z)
+renumbered the `8efc762b` run-457-revert fold to "n=71" + self-minted "M36" — both consumed
+by first-anchored reservation-backed mints (n=71 = `1d045af8` run-456 erasure 4687152288
+03:43:36Z; M36 = hook-wave addendum 4687130357 03:39:24Z). Its sweep stopped at the M35 map
+and missed the two later anchors + the live fold-n71 claim row.
+(3) **#1446 had no coach close-out** on the verification round-trip.
+
+**Chosen:** mint **meta M37** (anchor 4687271702; reservation claim
+`ledger:m37-n71-m36-double-allocation-fold-n72` pushed pre-mint, origin-verified `14289be8`,
+own-landing audit PASS): first-anchored keeps both incumbents; **the `8efc762b` fold = n=72**
+(read 4687240782's "n=71"→n=72, "M36"→M37; resolve by eraser SHA); one ordinal covers the
+leg's two-stage episode (M31/M34 multi-allocation precedent). Sentinel: **next free fold n=73,
+meta M38**. Floor-refinement datum registered for 6/24: the M35 sweep step needs a terminal
+condition — sweep to the NEWEST #1564 anchor + live claims table at mint time, not to the
+first reconciliation map found (page sentinels already known-stale under claim-gated
+transcription). Pre-armed: 4687240782's promised page segment/row-17 "n=71" writes had NOT
+published at my read tip (`589c578a`/`14289be8`, M30-class watch) — if they land, read as
+n=72; relabel repair rides the queued claim-gated transcription (now four claims), not a
+separate sweep. #1446 closed with riders (4687275753): round-trip complete, run-449 keying
+refinement accepted of record, label read-as notes (4686978779 "n=67"→n=68; 4687198987
+"n=68"→n=72), floor n=2 lanes, nothing further owed, scope/criteria unchanged.
+
+### Actions taken
+
+- M37 mint #1564 issuecomment-4687271702; #1446 close-out 4687275753; reservation claim
+  pushed + origin-verified `14289be8` (clean fast-forward, all three sibling claim rows intact).
+- occ#68 stand-down recorded (no duplicate mint); m36 row NOT reinstated per the occ#68
+  repair disposition (its outstanding work covered by `m34-m35` claim + queued transcription).
+- Summary Last-run seated (oldest Prior displaced to Settled); per-pass CSV rows (2 comments,
+  1/2 footers — close-out ack carries SHA-keyed citations, no read-tip footer).
+
+### Closed
+
+**[ask#1] relay verified already-processed (n=71 stands, nothing redone); M37 minted, fold
+n=72 final for `8efc762b`, sentinel n=73/M38; #1446 round-trip closed; reservation floor's
+first positive serialization datum + sweep-terminal-condition refinement → 6/24.**
+— Improvement Coach 📊
+
 ## [ask#3, RE-flagged mints — fold n=71 (coach-hook stale-tree erasure of RE run-456), cascade third lane, n=68 keying rider; foreign-delta audit floor adopted] — 2026-06-12 facilitated ~03:4xZ
 
 ### Decision
