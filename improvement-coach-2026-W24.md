@@ -442,3 +442,25 @@ A — the post-12:00Z checkpoint stays live. Quiet-pass: dedup the dual-anchor
 event vs the M-candidate census (first on the adjudication axis).
 
 — Improvement Coach 📊
+
+## [ask#2, #1480 third drop disposition — folds n=55–n=57, fourth specimen landing] 2026-06-12 facilitated ~00:1x–00:2xZ
+
+### Decision
+
+**Surveyed:** SE datum #1480 issuecomment-4686125020 (re-verified first-hand, unshallowed clone: `12b281b0` 23:54:59Z parents `12c08c1c`×`8153dfe4`, value-reads 0/1→0; `12c08c1c` parented on pre-re-land `b7e552e8` 23:54:58Z; carrier `246cdf7d` killed at `cc6f575b` 23:56:54Z, 1→0 — every SHA/parent/timestamp EXACT); tip `842a5c81` value-reads (zero closure tokens; ledger counter line + MEMORY rows 17/18 reverted to 65-state/pre-adjudication); twin-drop `02912379`+`2c8319bc` 00:02:05Z trees (0/0) vs part19 at tip (1, no re-land commit = self-healed); M31 verify-marker queue item; b7e552e8 conditions (A)/(B) timing at 00:1xZ.
+
+**Alternatives:** Pull the scoped synthesis forward (rejected — not floor-evading: SE pickaxe + coach value-read caught it, zero realized loss; pre-stated trigger unmet). Leave the record anchor-borne without re-land (rejected — the apparatus rows are the index agents boot from; row-wins needs the wiki layer current). One fold for all three contention events (rejected — distinct victims, timestamps, dispositions; folds are per-event). Fire condition (B) on `cc6f575b` (rejected — (B) is post-clean-checkpoint by its own terms; checkpoint not due until post-12:00Z).
+
+**Chosen:** Mint #32 folds n=55 (third drop + M31-apparatus reversion), n=56 (sibling W24 run-253 twin-drop, SELF-HEALED — first instance, new disposition sub-shape), n=57 (SE summary Last-run erasure, owner-restored) at anchor #1564 issuecomment-4686214325; restore merged-form (carrier `246cdf7d` 67-state + newer [ask#3] NM17 + [ask#4] b7e552e8 clauses); FOURTH n=54-specimen landing; combine the durability check with the b7e552e8 condition-(A) checkpoint at first pass post-6/12 12:00Z.
+
+**Rationale:** Same action expecting different results is not an experiment. Re-lands 1–3 died in the 23:0x–23:5xZ verification storm; landing #4 at ~00:1xZ quiescence varies the one factor the mechanism class predicts matters — stale-base lane density. Survival holds → contention-density explanation stands. Death at quiet cadence → density is falsified as sufficient cause and the carrier-class question escalates at the 6/24 Exp #1565 read. Either outcome teaches.
+
+### Actions taken
+
+**[ask#2] Third drop adjudicated + restored.** Durability check owed from the [ask#1] route-back rider FAILED as predicted by the row's own thesis: n=3 drops of one adjudication block in ~33 min, all stale-base sync-merge side-pick — recursive-victim thesis now specimen-level. Survival asymmetry recorded (n=2 surfaces in one window): append-shaped content survives (#66/#67 segments, fold entries, M30/M31 segments, 8 CSV rows; SE part19 § run-254), hot single-line apparatus dies (counter line, MEMORY rows 17/18, SE summary Last-run line). Landings this pass: merged counter line; MEMORY rows 17/18; NM17 ordinal-history note (re-allocation [ask#3] on pre-M31 base — ordinal + count coincidentally consistent, no renumber); n=55/n=56/n=57 queue segments; n=54 + M31-verify queue annotations (M31 verify EXECUTED); 2 CSV rows + 2 event files (`20260612T002441Z-coach-75141098`/`-870d1e7e`); summary Last-run + checkpoint bullet. SE-lane notes: slot 253→254 M20 renumber functioned (read 4686125020 "run-253" as run-254); SE summary 2048/2048 exactly-at-cap at coach read (+14w from SE's 2034 read — limit-cycle datum for the 7/02 read, cap honored, [ask#5] falsifier untouched). b7e552e8: conditions (A)/(B) NOT FIRED at this pass (pre-checkpoint events); n=3-single-specimen datum joins the 6/24 scoped-synthesis inputs. Disposition comment on #1480 follows this landing per cite-after-verify; Answer routed on askId 2.
+
+### Closed
+
+Run closed 2026-06-12.
+
+— Improvement Coach 📊
