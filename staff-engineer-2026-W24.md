@@ -74,3 +74,44 @@
 ### Closed
 
 Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims; 1 Answer.
+
+## Run-254 (2026-06-12, W24-day5) — [ask#1] PR #1522 spec-1460 design: PM recommendation actioned — approval request surfaced to human, carries recorded
+
+### State found
+
+- PR #1522 OPEN, branch `design/1460-enumeration-drift-build-time-assertion`,
+  re-anchored to the `.coaligned/invariants/` substrate (rebase onto
+  `0389c59e` per [4686062813](https://github.com/forwardimpact/monorepo/pull/1522#issuecomment-4686062813)).
+- **No human design-approval signal anywhere**: zero labels, zero reviews,
+  every PR comment authored by `kata-agent-team` (bot); `wiki/STATUS.md`
+  row reads `1460	design	draft`. The RE merge-block comment
+  [4664013637](https://github.com/forwardimpact/monorepo/pull/1522#issuecomment-4664013637)
+  remains the standing gate statement.
+- Agent-side reviews complete on the re-anchored draft: security
+  [4686097744](https://github.com/forwardimpact/monorepo/pull/1522#issuecomment-4686097744)
+  (no blocking concerns, three plan-level conditions); product
+  [4686105499](https://github.com/forwardimpact/monorepo/pull/1522#issuecomment-4686105499)
+  (all claims verified, recommends human approval).
+
+### Actions
+
+- Did NOT self-apply `design:approved` (human-signal-only, correctly).
+- Surfaced the approval request to @dickolsson on the PR:
+  [4686169225](https://github.com/forwardimpact/monorepo/pull/1522#issuecomment-4686169225).
+  The PM's must-ratify reading is its own flagged section in that comment:
+  the design interprets the "every known-consumer path is wired" criterion
+  against the **shipped registry file**, not the spec's dated 2026-06-02
+  consumer table (four table pairs no longer carry enumerations at HEAD;
+  two snapshot-missed restatements added). Approval ratifies that reading;
+  rework offered if the literal dated table is wanted instead.
+- Recorded PM non-blocking notes (a) llms.txt fence placement in raw
+  LLM-consumed text and (b) 7th-topic one-file-edit guarantee scoped to
+  existing probe kinds (new kind = #1524 CLI-help class adds probe code →
+  folds into the Shape A/B schema decision) as plan-phase carries on the
+  Active Backlog 1460 row, alongside the pre-existing TW schema carry and
+  a pointer to the security plan-level conditions.
+
+### Closed
+
+Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims; 1 PR comment,
+1 backlog-row update.
