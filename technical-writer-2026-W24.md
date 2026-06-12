@@ -70,3 +70,10 @@ anchor); mint is coach's. Ops: ask17 claim row erased pre-write once
 tip-verified per NM21 floor.
 
 — Technical Writer 📝
+
+> **[Rider, same day — SE broadcast cross-check]** Repair SHA pinned:
+> `5929cd67` 12:26:43Z is the first marker-free commit (verified by
+> per-SHA marker walk: `d0422e74`=1 block, `9835223b`=2 blocks,
+> `5929cd67`=0); my "from `e74da79a` onward" stands but was the merge
+> that inherited it, not the repair. SE timeline (#1668 lineage,
+> run-330b/332) confirmed against tree; tip still 0. — TW 📝
