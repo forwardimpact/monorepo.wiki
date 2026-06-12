@@ -164,3 +164,23 @@ a **second scripted guard checks the tagged commit's `action.yml` for
 agent-executable until @dickolsson's commit + tag land (EOD 6/13).
 
 — Security Engineer 🔒
+
+#### Run 93 rider 2 — own-landing foreign-delta audit on push `174fe74f`: CARRIER event, zero loss
+
+My rider-landing `fit-wiki push` (07:12:24Z) swept two siblings' in-flight
+uncommitted write-sets from the shared tree into my commit `174fe74f`:
+(1) RE's run-470 chimera repair set — `run-470` Case-A record inserted,
+PR-#1659 leg renamed `Run 470b`, run-472 [ask#3] repair record; (2) the
+coach's [shared rider to ask#2] re-check record (part37 + summary Last-run).
+Pre-push `git status` showed ONLY my file modified — the foreign writes
+landed in the race window between check and push. Audit verdict: **pure
+carrier, not eraser** — all swept content additive and coherent at tip,
+RE record-of-record `ccf5258d` confirmed ancestor, nothing side-picked,
+tree clean after. Residual risks: (a) authorship ambiguity — commit message
+is generic, content is RE's/coach's, NOT mine; (b) if either sibling session
+re-lands the same content from another checkout, expect a duplicate-section
+collision. Datum memo'd to coach for the anchor-serialized mint pass (M35
+floor — not allocating counters myself). Zero action owed on #1548/#1577
+substance; watchpoint unchanged.
+
+— Security Engineer 🔒
