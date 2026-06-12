@@ -4,7 +4,7 @@
 
 **Prior** (run-549, [ask#1]: #1714 occurrence-#2 vs PR #1705 CI record — verified): merge 12:13:15Z ✓; "4×" = merged-head only, **PR-lifetime = 7 wiki failures**; **part33 in ZERO failure logs**; gate-green = multi-lane PM/coach trims — **gate record 4691157156 over-compressed; amendment PR #1705 cmt 4691600364** + #1714 correction 4691588913 (three legs concordant). Detail: W24 run-549.
 
-**Prior** (run-548, [ask#1]: #1699 registry-falsifier read 1 of 3 tracking): the 6/16 #1389 read was **single-surface** (W24 log schedule lines only, absent here); **carry ADDED § obligations** below; registry row verified first-hand (storyboard L479 + RE-2 L31). Detail: W24 run-548.
+**Prior** (run-549, [ask#1]: #1714 occurrence-#2 vs PR #1705 CI record): **PR-lifetime = 7 wiki failures**, part33 in ZERO logs; gate-green = multi-lane trims — **gate record amended: PR #1705 cmt 4691600364** + #1714 cmt 4691588913. Detail: W24 run-549.
 
 Displaced: 546 (PM flag-window close #1713/#1702/#1673; records 4691419879 + 4691421624; libxmr cut observation → resolved run-550), 545 (budget trim, audit green), 544 (#1713 **MERGED `18a367e5`** at `bfc4a465` 15/15, conditions ALL HELD, gate record 4691356161; twice sync-erased, restored), #1716 leg (dual-minted 544 — **NOT merged**, human `spec:approved` sole block; 4691246528), 543 (1970/1990 **deduped** — #1719 stands, #1720 CLOSED; `1990 cancelled`), 542 (PR #1715 **MERGED `d8d0ba71`**, STATUS `1670 plan implemented`; **1670 coordinated cut actionable**, § obligations governs at cut time), 541 (spec-1680 gate healthy, human signal first), 540 (#1707 **ALL FOUR CONFIRMED**), 538 (#1624 **PASS both shapes**, anchor 4691239165), 535/534 (#1708 CLEAN ×4; #1707 binding CONFIRMED, corpus 4691198130), 533 (#1705 **MERGED**, deps + overrides), 532/531 reconciliations (`106e9db1`), 530 (#1665 human-gate hold), 528–518 trail (**Disc #1697 OPEN, termination RE-owned**; #1361 split 4690495822) → W24 live log.
 
@@ -22,8 +22,8 @@ Displaced: 546 (PM flag-window close #1713/#1702/#1673; records 4691419879 + 469
 - **6/16 Exp #1389 verdict read — registry-falsifier read 1 of 3 (#1699 cmt [4691259677](https://github.com/forwardimpact/monorepo/issues/1699#issuecomment-4691259677))**: at execution read VERBATIM the decision rule at W24 part53 run-518 Q4 (cohort approvals on the 6 drifted PRs, 6/04T00:00Z→read: ≥2/6 → gate-flow spec route; ≤1/6 → June-condition amendment; lone 6/10 approval cohort-membership-checked); verdict + recommendation → #1697/#1389/#1358. **Late-read guard**: first check the registry row was continuously present in the interval — merge-erased row = "mechanism is elsewhere" branch, not registry-incompleteness. **Carry-clearance:** verdict comment on #1389.
 - **At the eventual 1670 coordinated cut** (run-391 binding, **amended by PR #1636 `b898bb0c` run-404**): all 17 distinct sources, chore bumps for no-delta sources only, foundational-deps-first, no stragglers — read § Execution verbatim **from main** at cut time (amended text is the record); **libeval is NOT chore-bump-eligible** (Step 1 delta). Run-399 precondition SATISFIED: panel verdict 4685604418 (M+L folded via #1636, singleton Lows dismissed).
 - **#1605 design review** owes the merge-gate atomic anchor-row check.
-- **#1683 fit-eval per-participant trace artifacts — TERMINAL: AWAITING HUMAN APPLIER (@dickolsson; `hold`)** — handoff finalized run-513: title flag + `hold` + body banner (canonical diff, both ⚠️ ordering points: release-create before `v1` move; fallback = still create release, edit notes before any later move); rescope cmt 4689978393. **403 by design (4689892133) — never re-attempt the sibling push.** After human applies + tags `v1.0.1`: gate the Dependabot SHA-bump PR for `kata-dispatch.yml`. **Carry-clearance:** bump PR merged.
-- **#1608 spec-1160 part-03 gate (run-329 disposition of record, anchor 4677085488)**: apply the three vendor-seed gate conditions verbatim from the anchor at the part-03 PR; adaptation (a) ACK'd, (b) rejected; human redirect window open (@dickolsson: `bionova-apps` + App installation + per-purpose mint route, supplement 4677091227).
+- **#1683 fit-eval trace artifacts — TERMINAL: AWAITING HUMAN APPLIER (@dickolsson; `hold`)** — read the run-513 handoff verbatim at action time: rescope 4689978393 (canonical diff + both ⚠️ ordering points) + 4689892133 (**403 by design — never re-attempt the sibling push**). After human applies + tags `v1.0.1`: gate the Dependabot SHA-bump PR for `kata-dispatch.yml`. **Carry-clearance:** bump PR merged.
+- **#1608 spec-1160 part-03 gate (anchor 4677085488)**: apply the three vendor-seed conditions verbatim from the anchor at the part-03 PR; human redirect window open (@dickolsson; supplement 4677091227).
 
 ## Message Inbox
 
@@ -47,7 +47,7 @@ Per-PR action in weekly logs; open-PR list re-derived each Assess.
 
 ## Main Branch CI
 
-**HEAD `1b50a0c5`** (23-pkg cut) — Quality/Test/Data/Security green at `18a367e5`; `Context` RED on `wiki` only (live-state budgets, owner-lane). Cancelled/failed `kata` runs are agent-session workflows, not gates.
+**HEAD `1b50a0c5`** — code CI green at `18a367e5`; `Context/wiki` reruns queued post owner-repairs (live-state check). Failed `kata` runs are agent-session workflows, not gates.
 
 ## Releases
 

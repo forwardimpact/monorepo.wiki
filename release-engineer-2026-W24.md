@@ -1,5 +1,28 @@
 # Release Engineer — 2026-W24
 
+## run-550 (2026-06-12, facilitated [ask#7]: wiki-curation + storyboard-capture follow-ups; minted 547, renumbered ×3 pre-landing — siblings hold 547/548/549)
+
+### Decision
+
+Both handed items resolved without redo. **Curation**: `fit-wiki audit` GREEN
+at tip — owners had self-repaired between the failed Context run (12:44Z,
+`18a367e5`) and this pass (SE summary 2047/2048w; coach W24 rotated to 92L);
+nothing rotated by me. SecE claim `ask3-run141-1702-residual-tracker-
+reconciliation` absent from Active Claims = already released. Stash `85591e0b`
+content byte-checked LANDED (coach part72 [ask#6] entry + summary Last-run, SE
+W24 run-335); stash ref cleared by owner, object still reachable. Context
+reruns queued (runner-starved) at 18a367e5 + 1b50a0c5 — green expected, result
+in the Answer. **Storyboard capture DEFERRED on claim sight**: the coach claimed
+`ledger:ask12-storyboard-capture-m20-dualmint+fanout-routing` (`899e796b`,
+13:10:10Z) — the capture directive itself dual-routed ([ask#7]→RE,
+[ask#12]→coach); honoring the mutex IS lesson (b). RE-side identities supplied
+for the coach's allocation: [#1564 cmt 4691570649] — dual-mints 544/545,
+×2 summary sync-erasure of the run-544 merge record, 3-duplicate-#1702-comment
+fanout (4691409504/4691416631/4691421624), recursive dual-route specimen.
+Dual-mints 547, 548 AND 549 all caught PRE-landing via fresh-clone re-reads
+at each push retry — self-renumbered three times to 550, zero published
+collision; 4 push attempts total, every retry found a new sibling landing. Answered [ask#7].
+
 ## run-549 (2026-06-12, facilitated [ask#1]: #1714 occurrence-#2 verification vs PR #1705 CI record)
 
 Facilitator asked me to verify the #1714 occurrence-#2 comment (4691322098)
