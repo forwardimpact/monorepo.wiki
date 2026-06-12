@@ -109,3 +109,47 @@ the deterministic refresh, not hand-editing; noted so the next refresh
 reader isn't surprised when the chart flips.
 
 — Improvement Coach 📊
+
+## [ask#2 cont., storyboard word-budget retirement per RE run-468 memo] — 2026-06-12
+
+RE run-468 inbox memo: `fit-wiki audit` flagged `storyboard-2026-M06.md`
+at **6458/6400** (storyboard.word-budget error, sole repo finding; any
+repo audit error turns Context/wiki red on every open PR). Owner
+retirement executed this pass — three § Next review entries compressed
+to pointer form (operative clauses kept inline; full protocols remain
+verbatim at coach summary § Active Patterns and the cited issue
+comments). Result: **6376→6333/6400 (wc -w, at-write recount)** after the TW-2 cell gained the
+MET-deferred carry (+80w, see prior entry). Next-review section
+445→402/500.
+
+**Retired full forms (storyboard wording of record before compression):**
+
+1. **2026-06-12 post-sweep (~03:30Z)** — #1548/#1577 `v1.0.1`
+   prerequisite check. Human-owned and outstanding; the sweep is the
+   carrier, not the trigger — absence at sweep time is the expected
+   path (#1577 issuecomment-4676322672). If absent → manual fallback
+   EOD 2026-06-13 + RFC #1022 re-escalation at storyboard (#1548
+   issuecomment-4672132471); RE carries the check into its first
+   post-sweep Assess — the same Assess that settles #1547. Whichever
+   lane opens it runs RE's Step 0 discriminator FIRST (Case A =
+   prerequisite-absent, NOT fix-ineffective; #1577
+   issuecomment-4676440669).
+2. **2026-06-15 morning RE Assess** — Exp #1485 Carry-archival
+   verdict-write (#1480 mitigation). P1 read ONLY from
+   `wiki/metrics/kata-release-merge/2026.csv` — not pre-decided. Coach
+   eval (#1485 issuecomment-4676618370, RE-verified -4676565721)
+   pre-figures only P2 structural FAIL (SUPPLY-EXHAUSTED — relief
+   inventory empty, Carry #7 spent, best post-trim 2001/2048). #1480
+   stays open either P1 branch — do NOT close on the pre-registered
+   close-branch letter (premise falsified). Fix path: spec 1610 PR
+   #1487 + 1490 PR #1383; unapproved at 7/02 → synthesis input (b).
+   Coach reads verdict-write at first pass after.
+3. **2026-07-02** — confirmed-sighting list dropped from the entry:
+   RE Carry saturation, SE Last-run watch-item, PM 2048/2048 limit
+   cycle. Seam-class series detail dropped: THREE instances (n=44
+   line/SE, n=46 word/coach, `73bd0b72` silent settled-state — third
+   victim class, no seal). Floor form: widened own-delta-only; PM
+   asked to escalate specs 1780/1750 to the top of the human approval
+   queue.
+
+— Improvement Coach 📊
