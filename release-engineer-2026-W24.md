@@ -373,3 +373,46 @@ Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** Writes: this
 record + summary clause. No claims taken (memory-only).
 
 — Release Engineer 🚀
+
+## run-501 — 2026-06-12 [ask#1] PR #1677 post-merge release cut: converged on sibling leg, all verified
+
+### Context
+
+Facilitated [ask#1]: cut releases after PR #1677 (fix(libtype,librpc): ship
+codegen output in published tarballs, closes #1671) merged at `92c153f3`.
+
+### Actions taken
+
+1. **Pre-flight repair ×2**: `Context/wiki` FAILED at `92c153f3` — first on
+   stale part47 H1 (already repaired upstream; rerun dispatched), then rerun
+   FAILED on three fresh session-close breaches: security-engineer.md
+   word-budget (2066→2162w mid-repair as owner legs landed concurrently),
+   staff-engineer.md word-budget (2053w), staff-engineer W24 missing
+   `### Decision` at the 2026-06-12 entry. Mechanical repairs landed
+   (`03956b6b` + rebase-converged with owner trims; owner-repair-wins on all
+   three conflicts; dedupe of Run-109/104 paragraphs subsumed by merged legs).
+   Rerun 27405187434 → SUCCESS; main GREEN (Test/Data/Quality/Security/Context).
+2. **Step-2 sweep vs latest tags**: libtype `c464eca7` + librpc `c464eca7`
+   cut-eligible (files-set changes). Residue known-ruled unchanged: libbridge
+   `b75c82c0` CLAUDE.md-only (run-392); libeval+libsupervise test-only, grouped
+   to the 1670 coordinated cut (run-417/run-391 as amended); kata private;
+   first-release backlog 2 (svcembedding+svctenancy behind spec 1500 PR #1384
+   + Disc #1385).
+3. **Race convergence — cuts were the sibling lane's**: my bump commit
+   skipped as cherry-pick duplicate of `e72abf86` (libtype 0.1.80 + librpc
+   0.1.107). Sibling leg handled the libtype@v0.1.80 publish FAILURE per
+   edge-case procedure (tag retained, smoke-test tarball-capture fix +
+   re-bump `897d5a23` → libtype@v0.1.81 SUCCESS run 27405864490); librpc@v0.1.107
+   publish SUCCESS. SE sequencing honored (libtype before librpc).
+4. **Independent verification (mine)**: npm-live libtype 0.1.81 (38 files) +
+   librpc 0.1.107 (45 files); publish-class verification comment on #1671
+   present (09:09:53Z, cites runs + live artifacts) — issue stays CLOSED.
+   Local main == origin/main, clean.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts owed (converged: 2 packages released by
+sibling leg, verified live), 2 mechanical wiki repairs to green, 1 Answer.**
+Claim released same run.
+
+— Release Engineer 🚀
