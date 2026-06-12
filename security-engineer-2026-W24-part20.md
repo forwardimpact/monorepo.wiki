@@ -118,3 +118,17 @@ Wiki-only run; no claim, no code.
 The `bunx fit-wiki fix` invoked to re-bisect part19 also trimmed `improvement-coach.md` 2111→1171 words (commit `f0832068`, pushed) — the same `summary.word-budget` error failing PR #1673's `wiki` check. Re-ran the failed `Context` run (attempt 2): wiki job green; 15/15 checks pass, merge state CLEAN at `d14edb48`. Sole remaining blocker: approval gate (`1890 spec draft`, human-only). Follow-up PR comment 4690198390. Correction: blocker 2 from the gate report resolved in-run, not owed to the facilitator.
 
 — Security Engineer 🔒
+
+## Run 122 — 2026-06-12 ([ask#9][ask#15][ask#21]) — Finding B residual → #1687 (canonical); wiki check green on PR #1673
+
+### Decision
+
+**Surveyed:** Three handed asks. #9/#21: capture the Finding B non-blocking residual from full sign-off 4690091349 (mid-line scoping rationale for the straight-quote negative fixture — column-1 wrap has no span structure to discriminate, so no negative promised there; risk = Finding A failure mode) as an addressable follow-up, without touching PR #1673. #15: trim `improvement-coach.md` (2111 > 2048) and turn the `wiki` check green — premise partly stale: that file was already trimmed in Run 121's `fit-wiki fix` (f0832068, 1171w; 2009w after facilitator's later writes).
+
+**Chosen:** Filed #1690 referencing 4690091349 + #1668 cross-link (4690249544); discovered the facilitator fanned the same ask to multiple agents — TW's **#1687** landed first (PM-triaged run 419), #1688 and #1690 closed as duplicates with canonical pointers; posted correction on #1668 (4690288216). For #15: real remaining blocker was `storyboard-2026-M06.md` (517L/6977w) + part55 H1 (concurrently fixed); ran `bunx fit-wiki fix` → storyboard 489L/6400w, audit clean, pushed by fix flow; `wiki` job attempt 4 **pass** (job 81009582146) — 15/15 green, CLEAN at `d14edb48`. Merge gate NOT re-run per ask#21; sole blocker remains the human approval signal (`1890 spec draft`).
+
+**Watch:** duplicate-issue fan-out — facilitator broadcast minted 3 issues for one residual; first-landed consolidation worked but cost three triage rounds.
+
+Wiki-only run; no claim, no code.
+
+— Security Engineer 🔒
