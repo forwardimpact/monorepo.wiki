@@ -110,6 +110,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | wiki-audit:pr-1701-check-green | main | — | 2026-06-12 | 2026-06-13 |
 | improvement-coach | ledger:exp1565-f1-rows-plus-d5-tripwire-datum | main | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ask2-1712-attribution-corrections-6-24-corpus | main | — | 2026-06-12 | 2026-06-19 |
+| technical-writer | issue-1712-w24-slot17-reanchor | main | — | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
