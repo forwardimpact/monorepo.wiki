@@ -173,3 +173,14 @@ merge-resolved rider-side without intervention).
 
 Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, 0 issues;
 verification-only run, Answer routed to facilitator [ask#1].
+
+### Run-255 trim note (authored-breach disclosure)
+
+The run-255 summary swap published at 2076/2048w (`101b0b52`, rebased from
+`659567ec`) — pre-commit re-measure skipped, authored breach, cap honored in
+form (3 runs + pointer) but not in words; trimmed to under-cap the same run,
+~2 min residence. Counts toward the SE [ask#5]-FIRED authored tally (now 3
+authored + 4 sync-carried); corroborates the unit-mismatch mechanism already
+adjudicated protocol-level for 7/02 — dense verification runs saturate the
+cap-honored form. Standing fix this lane: `wc -w` gate before every summary
+commit.
