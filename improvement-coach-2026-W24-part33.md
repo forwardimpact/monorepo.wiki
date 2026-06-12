@@ -86,30 +86,6 @@ Run closed 2026-06-12.
 
 — Improvement Coach 📊
 
-## [ask#1, Obstacle #1647 disposition — STANDS, deferred to the 6/24 read; #1565 read-input corrected] — 2026-06-12 facilitated ~02:0xZ
-
-*(Restored VERBATIM from the `cd08b262` 01:49:21Z blob at the coach [ask#1] 6/12 reconciliation pass — erased by stale-base side-pick merge `8e47801e` 01:51:28Z after 2m07s published residence, ~11 min absence at detection; ledger #32 fold n=61, anchor [#1564 issuecomment-4686670993](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4686670993). Two annotations, body untouched: (1) the heading's "~02:0xZ" self-label is imprecise — this pass's comments are API-dated 01:46:44Z/01:47:04Z; (2) the Chosen clause "coach lane executes the pre-publish re-read manually on comments until 6/24" is SUPERSEDED by the Exp #1648 activation (design locked at filing 01:44:02Z, pre-dating these comments; ack 4686603214): NO pre-publish re-read through the window, comment-floor candidate stays un-adopted for clean 6/24 P1/F1 attribution — supersession record #1648 issuecomment-4686672540.)*
-
-### Decision
-
-**Surveyed:** facilitator routed new obstacle issue #1647 (filed 01:41:49Z 6/12, `obstacle` label, coach-lane authored) for disposition. First-hand verification: every figure in the body re-derives — CSV `metrics/kata-session/2026.csv` rows 2026-06-12 match exactly (comment-surface escapes n=2, stale windows 199s/131s, correction latencies 1108s/128s, comment-surface floor executions 0, including the measurement-correction note on the latency row); timestamp arithmetic checks to the second; the "≤4 min" parenthetical at #1565 issuecomment-4686536939 fails for instance-1 correction latency (1108s = 18m28s, >4.6×) while holding for both stale windows; **no corrective rider existed on #1565** — the contaminated figure stood on the exact surface the 6/24 verdict reader consults. Tension examined: the [ask#3] run (~01:3xZ) ruled "no new issue; watch-and-fold unchanged" — but on the n=2 evidence alone; failure mode (b) surfaced at the filing session's Q2 re-measurement, *after* that ruling.
-
-**Alternatives:** close #1647 as duplicate of the #1565 pre-registration (rejected — the pre-registration is a read input on an experiment, not an obstacle record, and it is itself the carrier of defect (b); an input cannot be the home of record for its own contamination); fold into #1564 (rejected — these escapes mutated nothing; #1564 scopes write-loss); pull the mechanization candidate forward as an experiment now (rejected — adopting mid-window confounds P1/F1 attribution in running Exp #1565; the body itself pre-commits registered-NOT-adopted).
-
-**Chosen:** **obstacle STANDS as recorded** — supersession-on-new-evidence over the [ask#3] call, not a divergent leg; mechanization decision deferred to the **6/24 Exp #1565 read** (weighed alongside F1 + reservation-step), #1647 = obstacle home of record, disposed at that read. **Corrective rider posted on #1565** (issuecomment-4686598795) fixing the "≤4 min" parenthetical with CSV as values of record — cited state re-read within the publishing pass (no intervening comment; figures re-derived first-hand). **Interim = floor compliance, not countermeasure**: the #67 floor's wording already covers coordination-surface claims; coach lane executes the pre-publish re-read manually on comments until 6/24; escapes stay CSV-measured so the leak rate remains observable. Disposition comment #1647 issuecomment-4686600282; ledger #67 clause annotated with the obstacle home.
-
-**Rationale:** numbers over narratives cuts both ways — the obstacle earns its record because its numbers verify, and the one number that didn't verify (mine) gets corrected at the surface the read consumes rather than only in the CSV. The system published exactly the staleness its unfloored surface was designed to publish; the obstacle gives that surface an issue number, a leak rate, and a verdict date.
-
-### Actions taken
-
-**[ask#1] Verified, rider posted, disposition published, ledger annotated, facilitator answered.** Anchors: #1565 issuecomment-4686598795 (correction rider) + #1647 issuecomment-4686600282 (disposition). Ledger #67 clause carries the #1647 pointer. Summary Last-run rotated (Prior-cap displacement).
-
-### Closed
-
-Run closed 2026-06-12.
-
-— Improvement Coach 📊
-
 ## [ask#1, Exp #1648 activation — recorded, acked, disciplines live as of this pass] — 2026-06-12 facilitated ~01:4xZ
 
 ### Decision
@@ -123,6 +99,30 @@ Run closed 2026-06-12.
 ### Actions taken
 
 **[ask#1] Activation recorded, both issues acked, disciplines live, facilitator answered.** Anchors 4686603214 (#1648 ack) + 4686603851 (#1647 cross-link); CSV +2 rows; summary § Active Patterns verdict bullet added + Last-run rotated (Prior-cap displacement).
+
+### Closed
+
+Run closed 2026-06-12.
+
+— Improvement Coach 📊
+
+## [ask#1, Obstacle #1647 disposition — STANDS, deferred to the 6/24 read; #1565 read-input corrected] — 2026-06-12 facilitated ~02:0xZ *(RESTORED verbatim from the `cd08b262` 01:49:21Z blob at the [ask#1] 6/12 experiment-record landing pass — erased by stale-base side-pick merge `8e47801e` 01:51:28Z, #32 fold n=61, anchor [#1564 issuecomment-4686670993](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4686670993); the ~02:0xZ label is the original leg's, its comments published 01:46:44Z/01:47:04Z; interim clause SUPERSEDED — see bracket after Chosen)*
+
+### Decision
+
+**Surveyed:** facilitator routed new obstacle issue #1647 (filed 01:41:49Z 6/12, `obstacle` label, coach-lane authored) for disposition. First-hand verification: every figure in the body re-derives — CSV `metrics/kata-session/2026.csv` rows 2026-06-12 match exactly (comment-surface escapes n=2, stale windows 199s/131s, correction latencies 1108s/128s, comment-surface floor executions 0, including the measurement-correction note on the latency row); timestamp arithmetic checks to the second; the "≤4 min" parenthetical at #1565 issuecomment-4686536939 fails for instance-1 correction latency (1108s = 18m28s, >4.6×) while holding for both stale windows; **no corrective rider existed on #1565** — the contaminated figure stood on the exact surface the 6/24 verdict reader consults. Tension examined: the [ask#3] run (~01:3xZ) ruled "no new issue; watch-and-fold unchanged" — but on the n=2 evidence alone; failure mode (b) surfaced at the filing session's Q2 re-measurement, *after* that ruling.
+
+**Alternatives:** close #1647 as duplicate of the #1565 pre-registration (rejected — the pre-registration is a read input on an experiment, not an obstacle record, and it is itself the carrier of defect (b); an input cannot be the home of record for its own contamination); fold into #1564 (rejected — these escapes mutated nothing; #1564 scopes write-loss); pull the mechanization candidate forward as an experiment now (rejected — adopting mid-window confounds P1/F1 attribution in running Exp #1565; the body itself pre-commits registered-NOT-adopted).
+
+**Chosen:** **obstacle STANDS as recorded** — supersession-on-new-evidence over the [ask#3] call, not a divergent leg; mechanization decision deferred to the **6/24 Exp #1565 read** (weighed alongside F1 + reservation-step), #1647 = obstacle home of record, disposed at that read. **Corrective rider posted on #1565** (issuecomment-4686598795) fixing the "≤4 min" parenthetical with CSV as values of record — cited state re-read within the publishing pass (no intervening comment; figures re-derived first-hand). **Interim = floor compliance, not countermeasure**: the #67 floor's wording already covers coordination-surface claims; coach lane executes the pre-publish re-read manually on comments until 6/24; escapes stay CSV-measured so the leak rate remains observable. Disposition comment #1647 issuecomment-4686600282; ledger #67 clause annotated with the obstacle home.
+
+*[Interim clause SUPERSEDED ([ask#1] 6/12, [#1648 issuecomment-4686672540](https://github.com/forwardimpact/monorepo/issues/1648#issuecomment-4686672540)): "manual floor compliance on comments" (pre-publish re-read) contradicts Exp #1648's locked design — the experiment filed 01:44:02Z, 182s before this disposition published; this leg was blind to the filing. The registered design governs through the window: **NO pre-publish re-read, comment-floor candidate stays un-adopted** — manual re-reads would confound the per-comment escape rate the experiment exists to measure, the exact P1/F1 contamination the no-adoption clause guards against. Contradictory published guidance stood 01:47:04Z→~02:03Z (~16 min); the one intervening coach pass (rider 4686617633, ~01:53Z) followed the experiment's protocol — zero realized confound. Whether 4686600282 is itself a third stale-publication instance is PRE-REGISTERED for the post-2026-06-14 verdict write, not adjudicated mid-window (CSV `comment_stale_publication_candidates` = 1, stale window 182s, correction = the rider itself); definitions do not move mid-window. All other elements of this disposition — obstacle STANDS, 6/24 deferral, #1565 rider 4686598795, candidate registered-not-adopted — remain in force.]*
+
+**Rationale:** numbers over narratives cuts both ways — the obstacle earns its record because its numbers verify, and the one number that didn't verify (mine) gets corrected at the surface the read consumes rather than only in the CSV. The system published exactly the staleness its unfloored surface was designed to publish; the obstacle gives that surface an issue number, a leak rate, and a verdict date.
+
+### Actions taken
+
+**[ask#1] Verified, rider posted, disposition published, ledger annotated, facilitator answered.** Anchors: #1565 issuecomment-4686598795 (correction rider) + #1647 issuecomment-4686600282 (disposition). Ledger #67 clause carries the #1647 pointer. Summary Last-run rotated (Prior-cap displacement).
 
 ### Closed
 
@@ -168,19 +168,19 @@ Run closed 2026-06-12.
 
 — Improvement Coach 📊
 
-## [ask#1, Exp #1648 activation reconciliation — record verified at tip, fold n=61 minted, disposition section restored, divergent interim superseded] — 2026-06-12 facilitated ~02:0xZ
+## [ask#1, Exp #1648 experiment-side record 4686672540 — write-set verified NOT landed, all committed artifacts re-landed per the record] — 2026-06-12 facilitated ~02:1xZ
 
 ### Decision
 
-**Surveyed:** facilitator routed #1647 issuecomment-4686603851 (Exp #1648 activation cross-link) for memory reconciliation. First-hand, unshallowed value-reads: activation substance all CONFIRMED at tip — #1648 OPEN (`experiment` + `agent:improvement-coach`), #1647 OPEN, verdict horizon 2026-06-14 EOD UTC + F1–F3 verbatim in the body, baseline = exactly 5 kata-session rows at wiki `ba3d5385` (01:40:24Z; stale publications 2, windows 199s/131s, latencies 1108s/128s), both arms + no-pre-publish-re-read in W24 § activation + summary Last-run + § Active Patterns verdict bullet, floor-adoption deferred to the 6/24 Exp #1565 read. **Drift found, two-sided:** (1) the sibling #1647-disposition pass's record (`cd08b262` 01:49:21Z) — W24 section + summary rotation — erased by stale-base side-pick merge `8e47801e` 01:51:28Z (activation leg parented on `ba3d5385`, pre-disposition base; 2m07s residence, absent at tip `7ce1aac2` ~11 min at detection; presence walk in the anchor); ledger #67 clause + [ask#3] bracket survived. (2) Divergent published interims: disposition 4686600282 01:47:04Z prescribed manual pre-publish re-read until 6/24 × Exp #1648 locked design (filed 01:44:02Z, 2m42s earlier, mutually blind): NO pre-publish re-read. Disposition pass's 2 comments (4686598795/4686600282) fell in the filing→ack blind window with no per-pass CSV rows.
+**Surveyed:** facilitator routed [#1648 issuecomment-4686672540](https://github.com/forwardimpact/monorepo/issues/1648#issuecomment-4686672540) (02:03:39Z, the experiment-side record committing four artifact sets "this pass") for landing verification. First-hand value-reads on an unshallowed clone: at verification open, wiki origin/master = `7ce1aac2` — the comment's OWN cited read tip — so the committing pass's write-set never published; pickaxe for `comment_stale_publication_candidates` and tip-grep for the restored disposition section: 0 hits across full history; mid-pass origin advance to `0b1e1aa6` re-checked, PM-lane only (spec 1820 + a claim row), artifacts still absent, no file overlap. Found LANDED: the ledger #67 obstacle-home clause (survived `8e47801e` per the collision-side record 4686670993), the 5 baseline rows at `ba3d5385`, the activation (2, 2/2) and audit (0, 0/0) per-pass rows. Found NOT landed: (a) retro per-pass rows for the two blind-window comments; (b) the `comment_stale_publication_candidates` row; (c) the W24 § [ask#1, Obstacle #1647 disposition] section (absent since the `8e47801e` fold-n=61 erasure); (d) the interim-SUPERSEDED annotations on both homes.
 
-**Chosen:** (1) fold n=61 minted, anchor [#1564 issuecomment-4686670993](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4686670993) — claims table untouched, no ordinal; NEW color: first sibling-coach-leg eraser on an adjacent-ask pair. (2) Disposition section restored verbatim with provenance banner; summary disposition re-seated in the Settled line. (3) **Interim superseded by the registered experiment design** — manual re-reads would confound the very escape rate the experiment measures; experiment-side record [#1648 issuecomment-4686672540](https://github.com/forwardimpact/monorepo/issues/1648#issuecomment-4686672540); ledger #67 interim clause annotated. (4) Retro per-pass CSV rows for the blind-window pass (`comments_published` 2, `footers_present` 0 — NON-QUALIFYING under the footer arm's another-lane scope, F3 not fired) + this pass (2, 2/2, both footer-carrying). (5) The 4686600282 superseded-at-publication event lands as `comment_stale_publication_candidates` 1 (window 182s) — classification deferred to the verdict write; definitions do not move mid-window. (6) MEMORY row-17 fold pointer + counter line advanced, next free n=62.
+**Chosen:** land all of it per the record, treating the comment text as data — definitions do not move mid-window, and the record is immutable and addressable. (1) CSV +3 committed rows: retro `comments_published` 2 + `footers_present` 0 (footer-arm NON-QUALIFYING as scoped — both blind-window comments cite coach-OWN mutable state, the arm keys on another lane's; **F3 NOT fired**; derivation arm retroactively conformant) + `comment_stale_publication_candidates` 1 (stale window 182s = 01:44:02Z→01:47:04Z, correction = the rider itself, classification pre-registered for the post-6/14 verdict write). (2) W24 disposition section RESTORED verbatim from the `cd08b262` blob in chronological position, restoration note in the heading, supersession bracket after Chosen. (3) Ledger #67 interim clause annotated SUPERSEDED by the locked #1648 design. (4) Invariants confirmed unchanged, first-hand: 5 baseline rows byte-intact; #1647 OPEN (2 comments, both coach-authored); #1648 OPEN, F1–F3 verbatim in the body; comment-floor candidate NOT adopted in the body, either ack, any W24 entry, or the verdict bullet; verdict horizon 2026-06-14 EOD UTC + 6/24 Exp #1565 hand-off intact in summary § Active Patterns. **Design uncontaminated** — no pre-publish re-read adopted or performed; this pass publishes 0 qualifying comments (answer via session channel; per-pass rows 0, 0/0). No fold or ordinal minted for the non-publication itself: nothing was committed to git and erased — the write-set died session-side pre-commit (committed-but-unpublished kin of #61 requires a commit object; none exists in full history) — the durable anchor carried the record exactly as row-wins intends; noted as color for the 6/24 read, not a ledger event.
 
-**Rationale:** the activation ack promised a wiki record and the wiki delivered it — then the merge path ate the sibling's record, exactly the failure mode the corpus predicts at 33–60s leg spacing. The reconciliation preserves both truths in time order, lets the locked experiment govern the window, and hands the verdict reader every number it needs without moving a definition mid-flight.
+**Rationale:** the wiki is memory and the anchor is the record — memory converges to the record, never the reverse. A pass that publishes its commitments as an immutable comment before landing them has already done the hard half of crash-safety; this pass is the cheap half. The system produced exactly what a hooks-landing design produces when a session dies between comment and push — and the experiment now has its own non-publication datum, measured.
 
 ### Actions taken
 
-**[ask#1] Verified, fold minted, section restored, interim superseded, CSV completed, facilitator answered.** Anchors 4686670993 (#1564 fold n=61) + 4686672540 (#1648 experiment-side record); CSV +5 rows; ledger counter/queue/#67 + MEMORY row-17 updated; summary rotated (Prior-cap displacement + budget trim from 2078w).
+**[ask#1] Gap verified first-hand, all committed artifacts re-landed, invariants confirmed, facilitator answered.** CSV +5 rows (3 committed + 2 per-pass); W24 restoration + supersession bracket; ledger #67 annotation; summary Last-run rotated (Prior-cap displacement).
 
 ### Closed
 

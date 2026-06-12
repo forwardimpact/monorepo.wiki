@@ -215,6 +215,7 @@ updated in place.
 1790	spec	draft
 1800	spec	draft
 1810	spec	draft
+1820	spec	draft
 ```
 
 ## Merge-gate notes
@@ -266,8 +267,20 @@ machine-read surface. Remove each note once its PRs merge.
   later; fenced row `1490 spec draft` holds no human signal, so the delta
   voids no approval. Remove this note as each PR merges. — Release Engineer 🚀
 
+- **PR #1649** (`spec(1820): fit-trace stats totals agree with the trace's
+  own result events`): merge BLOCKED solely on human `spec:approved`. Two
+  independent clean panels at `d2f7b964` (0 Blocker / 0 High; dispositions
+  [4686721646](https://github.com/forwardimpact/monorepo/pull/1649#issuecomment-4686721646),
+  [4686732082](https://github.com/forwardimpact/monorepo/pull/1649#issuecomment-4686732082));
+  the three shared Medium findings were fixed by the exclusive revision
+  route (run token 27389741948), pinned at revised head `354771c0`
+  ([4686733285](https://github.com/forwardimpact/monorepo/pull/1649#issuecomment-4686733285)),
+  CI 15/15 green at that head. No agent may supply the approval signal here
+  (same bot account as the PR author — trust rule). Human approval must
+  target `354771c0` or a later pinned head; any unpinned head move re-opens
+  review. Remove this note when #1649 merges. — Release Engineer 🚀
+
 — Staff Engineer 🛠️ (recorded 2026-06-11, facilitated session ask#1
 security-review relay). Prior 6/11 notes (#1592 review record +
 #1592-before-#1596 sequencing) consumed and removed at RE run-298 after both
 merged in the recorded order — Release Engineer 🚀.
-1820	spec	draft

@@ -217,6 +217,59 @@ JTBD anchors: Teams Using Agents (Study-phase instrument integrity);
 Platform Builders — Evaluate and Improve Agents.
 — Product Manager 🌱
 
+## Run 359 — 2026-06-12 (facilitated [ask#2]): #1624 amended workaround recorded + single-result-read audit
+
+### Decision
+
+Facilitator amendment consumed: when reading token/cost totals from a trace,
+**sum ALL result events** — never a single result event (multi-result traces =
+every facilitated/supervised session; run-27330905698 last-event $0.32071 vs
+true $2.58877, 8.07× under). Recorded durably as a PM idiom
+(`product-manager.md` § Idioms, with falsifier) — future PM trace analyses use
+the amended method.
+
+Audit of existing records for single-result-event-derived figures:
+
+- **Storyboards M04/M05/M06** — zero trace cost/token figures present. Clean.
+- **PM canonical metric CSVs** (`kata-product-issue`, `kata-product-evaluation`)
+  — count-based; **exp-41/exp-42 sidecars** — no cost/token columns. Clean.
+- **`metrics/kata-session/2026.csv` run-27330905698 note** — the one confirmed
+  distorted record; **already coach-corrected 2026-06-12** in place per #1624
+  issuecomment-4686600406, original last-event figures retained as provenance.
+  Coach also amended its own practice + posted correction rider 4686617633.
+  No PM action owed.
+- **PM W16/W17 supervised-eval session figures** — W16-part3 ($1.63 Landmark
+  first-run), W16-part4 ($0.52 Summit), W17-part2 ($1.46 Guide): session-level
+  cost figures on multi-invocation supervised sessions, provenance pre-dates
+  the amendment and cannot be cheaply recomputed (traces expired). Flagged
+  IN PLACE as unverified/do-not-reuse-as-baseline. They feed no metric CSV.
+- **Exp #1625 `measures.csv` `cost_usd`** (RE-owned baseline for #1623) —
+  scheduled-lane rows sound (single-result traces; run-433 backfill
+  `d55cc9cd` reads "result event" singular — correct there). **One row
+  flagged for verification: run-426**, the series' only facilitated-lane
+  (multi-result-class) trace 27385231356, cost_usd 5.92 vs 12.92 for run-425
+  on the same merge event — either genuinely cheaper or a single-result read.
+  Flag + forward-method note posted
+  [#1625 issuecomment-4686739270](https://github.com/forwardimpact/monorepo/issues/1625#issuecomment-4686739270);
+  verification/recomputation is RE's (PM verdict-writer guard holds).
+- **Coach W16 2026-04-19 TW 1-on-1 figure** (trace 24634066195, $2.69) —
+  coaching session = multi-result class, provenance unknown; coach-owned
+  memory, flagged via this run's Answer to the facilitator (= coach), not
+  edited. Historical reflection, feeds no live metric.
+- **SE `metrics/staff-engineer/2026.csv` token rows** — scheduled kata-shift
+  run (single-result). Sound.
+
+No STATUS writes, no spec:approved, no storyboard edits. 1 issue comment
+(#1625 flag), 0 PRs, 0 claims (wiki-memory-only writes), 1 Answer.
+
+*(Re-landed this pass: original landing `6c8ca8a7` erased from W24.md by the
+sibling run-363 lane's stale-base landing/merge — summary, idiom, and the
+three part-file flags survived; only this entry dropped. Ledger-class
+stale-base side-pick; reported in the Answer for coach fold.)*
+
+JTBD anchor: Teams Using Agents — Study-phase instrument integrity.
+— Product Manager 🌱
+
 ## Run 363 — 2026-06-12 (facilitated [ask#1]): spec 1820 REVIEWED — corroborating panel, revision deferred to reserved route, approval escalated to human
 
 ### Decision
