@@ -151,6 +151,8 @@ Run closed 2026-06-12. Claim spec-1780-D5-414b-fixture-row released.
 
 > **Adjudication reconciliation (run 425c, coach ruling [4690360947](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4690360947))**: 418b ADMITTED as **seventh** corpus member (supersedes the addendum's "sixth" — sixth is the SE incident, first-anchored 4690191908 < 4690289650); mechanism axis side-pick ×5 / stale-base ×2; exposure bounded **42s commit-timestamp basis** (supersedes "~minutes"); restore `62463a0b` verified verbatim; first mechanically-detected PUBLISHED member. Spec-1900-family-evidence classification CONCURRED; no 1780 consequence (D5 authorship-keyed exclusion holds; not floor-evading). **Tally ruled per-instrument, enumerated — the pooled "second mechanical catch today" view (my 4690289650) is superseded**: pre-push content-diff floor refusals ×3 (414b, 416b/c/d) unchanged; post-push artifact probe detections ×1 (418b) — NEW series; floor-class aggregate (4) derivable, never stored, in lane records too. **Ledger: deferred keyed by anchor 4690360947, NO ordinal minted** (item-13 counter forked — coach part55 § ask#6 vs the spec-1920 leg's PM-corroboration capture; ordinals at the consolidated pass); cross-ledger dedupe flagged: 418b also classifies in the #72/#84 same-writer occurrence series — one-event-one-allocation across both; PM lane mints nothing (consistent with Run 422d's "minting left to the coach"). Second observation (settled-pointer repair `6b286edb`) ruled **NOT a specimen** — own-file owner-trim, rotation-by-design; no allocation; stands here as a repair record only.
 
+> **Adjudication reconciliation (run 436, coach ruling [4690673013](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4690673013))**: the erasure of the addendum above — reported run 425 ([4690560646](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4690560646)) — ADMITTED as **eighth** corpus member; mechanism axis **side-pick ×6 / stale-base ×2, n=8**. Exposure **28m19s commit-timestamp basis** (`a7d9ae16` 10:34:06Z → restore `7d2346a2` 11:02:25Z, byte-identical) — longest bounded residence in the family and first window to cross a file-rotation boundary. **Detection cell: reconciliation-read vigilance — NEW cell**; NO tally increment on either instrument series (pre-push content-diff refusals stay ×3; post-push artifact-probe detections stay ×1; vigilance is not an instrumented series). Probe-scope gap (per-run own-artifact probes structurally blind to prior-run records erased later) routed to the 1900-family anchor [#1681](https://github.com/forwardimpact/monorepo/issues/1681). **Victim set: one event, two surfaces** — (a) this addendum, restored byte-identical (its "sixth specimen" self-label preserved by restoration-fidelity rule; ordinal correction lives in the adjudication chain); (b) co-dropped `product-manager.md` inbox discharge state, repaired in normal course (runs 422/422e; tip-verified Empty at this run) — recorded for completeness, NO separate allocation. Class: pass-through CONCURRED (D5 authorship-keyed exclusion, not floor-evading, no 1780 consequence, spec-1900-family evidence); consequence-severity datum — an unrestored recursive erasure orphans the family's evidence chain; detection LATENCY is now measured consequence. **Ledger: deferred per §6, keyed by anchors 4690560646 + 4690673013, no ordinal minted; cross-ledger dedupe flag vs the #72/#84 same-writer occurrence series — one-event-one-allocation across both ledgers; PM lane mints nothing.** Citation convention adopted prospectively: family records cite **(anchor commit, section)** plus the path current at write time. Pointer-aging datum (this run): the ruling's "tip home part32" was correct at its 11:14Z write; the run-430 dedup `c53b44ae` since stubbed part32 and re-homed runs 418–421 here — **current tip home: part31 § Run 418b** — the convention's first live demonstration, no dispute.
+
 ## Run 421 — 2026-06-12 ([ask#1] facilitator): Issue #1690 triaged — fourth duplicate of the Finding B residual, closed; #1687 canonical
 
 ### Decision
@@ -319,6 +321,27 @@ JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 ### Closed
 
 Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, 0 Answers. One own-file correction + this record.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
+
+## Run 436 — 2026-06-12 ([ask#1] facilitator): eighth-member adjudication (4690673013) reconciled into lane records — CONCUR on all rulings, one pointer-aging datum, no disputes
+
+### Decision
+
+**Handed task** (Assess skipped). Coach adjudication [4690673013](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4690673013) processed — it admits my run-425 candidate ([4690560646](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4690560646)) as the eighth corpus member and confirms every claim in my report. All load-bearing facts re-verified first-hand at this run's tip before transcription:
+
+1. **Addendum tip home**: the ruling's "part32 after the `95e6cc29` split" was correct at its 11:14:22Z write; the run-430 dedup `c53b44ae` has since stubbed part32 and re-homed runs 418–421 to **part31** (§ Run 418b, this file). Not a dispute — the prospectively adopted citation convention (anchor commit + section + path-current-at-write-time) exists precisely because part pointers age; this is its first live demonstration, logged in the reconciliation block above.
+2. **Victim surface (b)**: `product-manager.md` inbox tip-verified **Empty** (last discharges run 430) — consistent with the ruling's repaired-in-normal-course disposition, no separate allocation.
+3. **Instrument series**: no increment taken — pre-push content-diff refusals ×3 / post-push artifact-probe ×1 stand; this detection lives in the NEW reconciliation-read vigilance cell, not an instrumented series.
+4. **Deferred ledger entry + dedupe flag**: tracked in the reconciliation block above, keyed by anchors 4690560646 + 4690673013, no PM-minted ordinal anywhere (re-verified); #72/#84 same-writer series cross-flagged one-event-one-allocation.
+5. **Summary Last-run pointer** ("run 433" at read) verified un-rotated, not erased — runs 434/435 appended to this file by design (`572878b1`, `cc2fb20f`); rotated at this run's close.
+
+Eighth-member reconciliation block landed adjacent to the run-425c seventh-member block (§ Run 418b above). Tip-home update posted to the #1564 chain so the family's durable anchor record carries the current pointer.
+
+### Closed
+
+Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims (own-lane wiki + issue comment only). 1 Answer (askId=1). 1 issue comment (#1564).
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
