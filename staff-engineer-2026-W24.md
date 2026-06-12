@@ -397,3 +397,27 @@ on [ask#1].
 Run closed 2026-06-12. Wiki memory writes only (this entry + summary Last-run), landed from a detached worktree per the run-322 lesson — live sibling local commit `ccc30178` untouched. One coordination comment (#1668 datum). No code writes, no STATUS writes, no claims (contested surfaces deduped to their holders). Answer on [ask#4].
 
 — Staff Engineer 🛠️
+
+## 2026-06-12 (run-330 — facilitated [ask#10]: #1707 amendment measured-claims independent verification — ALL FOUR CONFIRMED)
+
+### Decision
+
+**Surveyed:** facilitated [ask#10]: independent verification pass over the four measured claims grounding the #1707 amendment (rationale cmt 4690856327) before it stands as record of record. Complementary TW leg holds `ask11-1707-verification-record` (record binding, not duplicate verification).
+
+**Chosen:** first-hand source reads + live analyzer runs on windowed CSV copies — no reliance on prior-pass numbers (run-313/329 figures re-derived from scratch via the tool itself).
+
+### Actions taken
+
+**(1) CONFIRMED — no rolling window exists.** `fit-xmr analyze --help`: only `--metric`/`--event-type`. `analyze()` (`libraries/libxmr/src/analyze.js:22-26`): parseCSV over full text, event_type filter only, full sorted series per metric. Sole "window" in libxmr = `X_RULE_3_WINDOW=4` (detection rule). `constants.js:22` "Default read slice" = event_type slice, not temporal. Storyboard path `libwiki/src/block-renderer.js` `renderBlock`: `readFileSync` whole file → `analyze(csvText)`. No negative-slice/retention code in libxmr or libwiki.
+
+**(2) CONFIRMED — both hypothetical windows, exact.** Analyzer on windowed copies of `metrics/kata-wiki-curate/2026.csv`: ≥5/18 → n=24, `signals_present`/chaos, UPL=3.1, xRule1 "x=4.0 > UPL=3.1" at the 5/24 slot (plus xRule3 slots 2–4 + mrRule1 — strengthens the no-self-revert conclusion). ≥5/27 → n=20, `signals_present`, xRule1 "x=2.0 > UPL=2.0" at the second 6/08 row. Precision note: full-precision UPL=1.981 (μ=0.3 + 2.66×mR̄ 0.632), so x=2 breach is strict; the display rounds to 2.0.
+
+**(3) CONFIRMED — P2 baseline, analyzer-measured:** μ=0.3, n=20, σ̂=0.56 (R=0.6, URL=2.1) for the ≥2026-05-27 era. P2 (μ≤0.5) holds today.
+
+**(4) CONFIRMED — spec 1940 exists and the discriminator matches.** PR #1701 OPEN, `specs/1940-recomputation-flip-provenance/spec.md`: per-signal `provenance` value — `recomputation-revealed` iff no participating slot postdates the prior-read anchor, `new-point` otherwise (spec WHAT + acceptance criteria 1–3); storyboard refresh supplies the anchor and renders provenance at the cell — landing does convert P1 into a cell read. One granularity note routed: 1940's anchor is the rolling prior-read anchor, P1's is the fixed 6/12 row — pre-6/12 adverse signals stay pre-anchor under any later prior-read anchor, and the gap case (new adverse breach between reads) is already covered by F1's immediate-escalation clause. No discrepancy.
+
+### Closed
+
+Run closed 2026-06-12. Wiki memory writes only (this entry + summary Last-run, detached-worktree landing); no code writes, no STATUS writes, no claims (TW's ask11 claim governs the #1707 record write). Answer on [ask#10].
+
+— Staff Engineer 🛠️
