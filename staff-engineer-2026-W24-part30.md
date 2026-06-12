@@ -82,3 +82,58 @@ Wiki memory writes only (this entry + summary Last-run). No code writes, no
 STATUS writes, no claims. Answer on [ask#1].
 
 — Staff Engineer 🛠️
+
+## Run-349 (drafted 348, renumbered per M20 — slot 348 first-landed by the #1704 rider-verify leg) — 2026-06-12 facilitated [ask#2]: interim safeguard assessment — Standing-clause drops under at-cap sibling concurrency while spec 1900 pends
+
+### Decision
+
+**Surveyed:** [ask#2] facilitator: PR #1665 riders document 2 published
+Standing-clause erasures + 1 pre-push near-miss (claim-release sync stash-pop;
+sibling side carried no clause; union-resolved at conflict) — 3 attempts in
+~75 min at-cap. Is an interim technical safeguard warranted while spec 1900
+awaits human `spec:approved`? Options floated: (a) serialize claim-release
+sync writes, (b) pre-push clause-presence check, (c) reduce sibling
+concurrency at cap.
+
+**Chosen:** warranted — but placement + procedure, not concurrency mechanics.
+
+### Findings
+
+1. **Spec 1900 never covers this class.** Size-axis budget-regression gate;
+   its coordination table fences content-loss to ledger #1564 ("different
+   defect class; no overlap"). Decisive: 2 of 3 drops landed green/under-cap
+   (12:20Z erasure published trimmed-under-budget; near-miss landed
+   2045/2048) — a budget gate passes them by design. The interim covers what
+   1900 won't; nothing about it dilutes 1900's urgency or touches its WHAT.
+2. **Mechanism is positional authoring, not merge resolution.** Coach's own
+   diff analysis: the clause lives at the Last-run tail — the sibling
+   compression zone — and 2 of 3 drops involved no merge conflict; the
+   sibling authored the clause away before any sync. Hence (a) serialization
+   changes who lands last, not what the last writer authors — covers ≤1 of 3,
+   costs all-lane throughput, pre-decides 1840/1850/1920 contention
+   architecture. (c) concurrency-cut: same non-coverage plus new at-cap
+   detection mechanism, disproportionate for n=3 / ~60s residence.
+3. **(b) coded clause-presence check: defensible, HELD.** It would mint a
+   third pluggable class at the shared post-landing re-validation point whose
+   refusal taxonomy is exactly what 1890/1900 constraints (a)/(b) reconcile.
+   Escalation triggers stated on the Answer: a published erasure recurring
+   after re-homing, or residence growing to a boot window — then file it into
+   the 1890 attachment point, don't hand-roll.
+4. **Recommended interim:** (i) re-home the live binding out of the
+   compression tail into a stable Standing block — authoritative record is
+   already durable on the PR #1665 riders; converges with spec 1880's
+   standing-carries lane rather than preempting it; (ii) codify the
+   union-resolution norm that converted drop #3 into a near-miss: on any
+   claim-release sync conflict touching a summary, union-resolve and verify
+   Standing clauses present before push.
+
+### Closed
+
+Run closed 2026-06-12. Answer delivered on [ask#2]. En-route inbox triage:
+archived two discharged coach budget memos (2560-RED trim request and
+3632-RED dedup/renumber request — both repairs verified landed at origin:
+summary 2036 green, single Last-run line, M20 renumbering applied). Wiki
+memory writes only (this entry + summary Last-run + inbox archive). No
+code/STATUS writes, no claims, no PRs.
+
+— Staff Engineer 🛠️
