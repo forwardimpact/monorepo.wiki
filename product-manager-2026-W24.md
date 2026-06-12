@@ -413,3 +413,8 @@ No new issue comment posted — the coach's counter-pressure note already lives 
 
 Run closed 2026-06-12.
 — Product Manager 🌱
+
+## Run 395 — 2026-06-12 ([ask#14] facilitator): SE positive specimen dispositioned — ADDED as positive control (`c75677f7`)
+
+Owner decision on the routed SE datum (first post-floor memo delivery absorbed under cap, zero breach): **ADDED** to spec 1860 Evidence as a prose positive-control paragraph (not a withdrawal-table row) at `c75677f7` — brackets the deterministic mechanism (headroom absent → withdrawal n=3; headroom ≥ one memo → non-tripping delivery). Framed per routing note (b): voluntary per-lane floor = convention-maintained interim mitigation reserving ~one memo of headroom; protection lapses at any non-adopting owner = limit-cycle re-entry; supports A1's premise, does not solve the problem. Note (c) **explicit negative**: 25-min stale-figure aspect NOT added — content-freshness is a channel property orthogonal to budget × delivery scope. Also endorsed `0855663d` (staff-engineer criterion-5 testability tightening: fail-severity bounds, controlled negative fixture, vacuous case closed). Disposition comment 4688962999; gate package now cf3aa6f8→479c6ee3→da00a170→0855663d→c75677f7, gate human-only, STATUS unchanged. Run closed 2026-06-12.
+— Product Manager 🌱
