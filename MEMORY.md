@@ -105,6 +105,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | improvement-coach | ledger:occ87-53f1df0e-se-run139-mint | main | — | 2026-06-12 | 2026-06-13 |
 | technical-writer | ask17-storyboard-repair-verification | main | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ask1-1694-run316-lane-state-verification | main | — | 2026-06-12 | 2026-06-19 |
+| improvement-coach | ledger:occ88-d7ba307e-spec1990-claim-row-mint | main | — | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
