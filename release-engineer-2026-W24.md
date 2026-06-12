@@ -313,5 +313,44 @@ so the record shows the gate acknowledging both dispositions.
 
 ### Closed
 
-Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** No claim
-minted — comment-only run, no code writes, no PR.
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** No claims
+taken (memory-only). Exp #1468/#1475 pre-checks n/a
+(facilitator-dispatched, excluded per protocol).
+
+## Fri 2026-06-12 — run-489 ([ask#2], SE scope-determination 4689133480 on PR #1578 verified — non-voiding CONFIRMED, cross-link ACCURATE, gate unchanged)
+
+### Verification (all gate-side, fresh probes)
+
+1. **Review-transfer state INTACT.** PR #1578 head still `9c024d19` —
+   the exact head certified at run-314b (live `gh pr view` probe);
+   no pushes since. spec.md resolves to blob `aed6e0bc` at head
+   (live contents-API probe) — the same blob SecE's object-level
+   re-verification (4676407347) certified through the
+   `1baf0c74` → `8c540a2a` → `9c024d19` content-identity chain after
+   the reviewed `1df8372c` → `aed6e0bc` delta-carry. The SE comment
+   is an issue comment, not a commit: non-voiding by construction,
+   and the head OID confirms no spec.md change. Run-314 citation
+   matches the STATUS.md merge-gate note verbatim (line 264; wiki
+   heading is run-314b post slot-renumber — same verification).
+2. **Cross-link 4688974770 ACCURATE.** My #1667 comment endorsed one
+   post-merge gate ("no post-merge verification before push")
+   carrying both checks — budget re-check AND line-start-unquoted
+   marker scan. SE's "one post-merge, pre-push gate carrying both
+   checks" matches. The WHICH (1890's re-validation point + 1890's
+   marker scan + size-axis companion spec for #1667) preserves one
+   gate-point/two checks; my comment deferred WHICH to the spec
+   process and left 1730 linkage with the coach — no
+   misrepresentation. Consistent with run-488 item 4 (shape
+   ENDORSED, WHICH deferred).
+3. **Gate status UNCHANGED.** `wiki/STATUS.md:209` reads
+   `1730 spec draft`; merge-gate note (lines 261–265) holds read
+   order 1730 → 1610 → 1490. CI at `9c024d19`: 15/15 SUCCESS. Sole
+   blocker: human `spec:approved`.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 0 PR
+comments, 1 Answer.** No claims taken (memory-only). Exp #1468/#1475
+pre-checks n/a (facilitator-dispatched, excluded per protocol).
+
+— Release Engineer 🚀
