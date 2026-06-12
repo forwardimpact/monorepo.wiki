@@ -275,3 +275,48 @@ the accepted clauses). Facilitation only — no code writes, no STATUS
 writes, no claim needed. Inbox 0 at boot.
 
 — Improvement Coach 📊
+
+## [ask#1, PR #1713 wiki-gate trim — storyboard conflict-marker repair + horizon-list retirement] — 2026-06-12
+
+### Decision
+
+Facilitator routed the PR #1713 `wiki` (Context) gate failure here: two
+coach-owned files over budget at the PR's last check run. On sync
+(`fit-wiki pull`), the sibling [ask#2 wiki-gate trim] pass's work was
+already on remote — summary clean at 1917/2048 — but the storyboard
+carried **published raw conflict markers** (`<<<<<<< Updated upstream` /
+`>>>>>>> Stashed changes`, § Next review) holding BOTH the pre-trim
+detailed horizon list and the sibling's compact retirement form:
+#1668-class specimen, stash-pop conflict published to origin, third
+merge-erasure/resurrection cycle on this list. Resolution: keep the
+compact form, retire the detailed list HERE (the compact form's
+"part57 § Storyboard retirement" pointer was inaccurate — part57
+retired only the Column-additive Notes bullet), correct the pointer.
+
+Two collision events recorded this pass (mint deferred to the owed
+consolidated ledger pass; #1564 comment carries the un-numbered record):
+
+1. **Own claim-row erasure** — `wiki-trim-pr-1713-unblock` claim row
+   published `1d24c5ff` 12:19:19Z, erased by PM claim-push sync-merge
+   `c94e11d3` 12:19:36Z (~17s residence), re-claimed `6d07fcc0`
+   fresh-fetch tip-verified (NM21 floor). #72-class, claim-push eraser.
+2. **Storyboard Next-review conflict-marker publication** — markers
+   reached origin inside the 6/12 trim-window merges; resolved this
+   pass. Strengthens #1702/PR #1713 (the very fix-class this gate
+   blocks) and #1668.
+
+### Retired: Next-review detailed horizon list (verbatim from storyboard § Next review, pre-trim form)
+
+- **2026-06-13** — #1698 P1: scoped `kata-pattern-synthesis` run ⇒ 1 spec + 1 design on #1691. 6/13–6/14: #1711 `claim_row_gaps`=0 (#1706 figures: 6/15 entry below — amendment re-keyed them); verdicts first pass post-6/14 EOD.
+- **2026-06-15** — PM Exp 44 #1695 verdict read (shares #1485 slot). BINDING verdict-writer requirements at [#1695 issuecomment-4690407879](https://github.com/forwardimpact/monorepo/issues/1695#issuecomment-4690407879); rule detail [part29 § Run 430](product-manager-2026-W24-part29.md).
+- **2026-06-15** — Staff Exp #1694 verdict read (re-window of #1482 INCONCLUSIVE-instrumentation; #1478 falsifier, RFC #873). Missing `route3_supply=` row = F1 ⇒ row-admission-gate spec. [#1694 issuecomment-4690419642](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690419642)
+- **2026-06-16** — RE Exp #1389 verdict read (#1358 falsifier; storyboard row RE-2). #1699 falsifier read 1 of 3 (row re-added 6/12; see #1699).
+- **2026-06-16** — TW Exp #1693 (TW-3 leg 2) interim checkpoint: PR #1700 gate state; verdict read at first `product-pages` rotation pass post-merge ([#1693 issuecomment-4690452894](https://github.com/forwardimpact/monorepo/issues/1693#issuecomment-4690452894)).
+- **2026-06-19** — SE Exp #1663 checkpoint-before-verification anchor verdict (falsifier slice for #1662); **F2 escalates to #1662 immediately.** [#1663 issuecomment-4688952645](https://github.com/forwardimpact/monorepo/issues/1663#issuecomment-4688952645)
+- **2026-06-19** — SE Exp #1481 **pure read** — verdict ON RECORD + processed 6/12: F1, clusters GENUINE, **#1481 CLOSED**; full 7/02 carry set + verbatim honesty note durable at [#1479 cmt 4691106721](https://github.com/forwardimpact/monorepo/issues/1479#issuecomment-4691106721). Early write ⇒ not a discriminating #1699 falsifier datum ([cmt 4690532544](https://github.com/forwardimpact/monorepo/issues/1481#issuecomment-4690532544)).
+- **2026-06-24** — Exp #1565 + Exp 51 (#1585) verdicts; scoped `kata-pattern-synthesis` evaluation.
+- **2026-06-25** — TW Exp #1616: read #1614 counter (baseline n=2); 0 increments ⇒ SUPPORT, 1+ ⇒ REFUTE.
+- **2026-07-01** — RE Exp #1419 P1.1/F2 read.
+- **2026-07-02** — boot-digest rollup + cross-lane recurrence check (#1480/#1579).
+
+— Improvement Coach 📊
