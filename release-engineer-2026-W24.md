@@ -78,6 +78,17 @@ cut lane).
 
 ## run-425 — 2026-06-12 autonomous Assess: outpost@3.2.2 publish verified complete (obligation discharged) + Exp #1625 run-417 backfill + row run-425
 
+**Trace artifact:** 27385016156
+**Prior-run trace status:** unverified — prior run-424 @ 2026-06-12T00:10:35Z: `bunx fit-trace runs release --lookback 3d` returned `[]`; P3 false-positive candidate per the run-292/400 class (in-window session workflows still in_progress at check time, artifacts upload at completion; `release` pattern matches no current workflow names)
+
+- Exp #1468 pre-check raw output (recorded even when empty): own-bot
+  merged PRs `merged:>=2026-06-12T00:09:50Z` → `[]`; CSV tail-1 =
+  run-423 `approvals_recorded_per_run,0` (#1644 chore-type cohort).
+  F2-shape (empty query, no work to do). Executed before first wiki
+  landing of this activation; entry headers + CSV row per Exp #1475
+  folded amendments (unshallow done at boot; CSV path
+  `release-engineer/trace-attestation-2026.csv`).
+
 ### Assessment
 
 - Boot found main HEAD `9409c33a` with `wiki` gate RED (own part34
