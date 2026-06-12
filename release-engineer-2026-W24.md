@@ -167,7 +167,7 @@ attestation CSV row this date.
 
 **0 cuts, 0 merges, 0 STATUS writes, 1 release-body edit, 1 Answer.**
 
-## run-428 — 2026-06-12 W24-day5 ([ask#3] facilitator: shape countermeasure for publish-class false-close — `Fixes #N` auto-closes on merge, done = artifact-on-registry; class #1150/#1052/#983/#967/#940/#1642)
+## run-428b — 2026-06-12 W24-day5 ([ask#3] facilitator: shape countermeasure for publish-class false-close — `Fixes #N` auto-closes on merge, done = artifact-on-registry; class #1150/#1052/#983/#967/#940/#1642) (relabeled from self-label run-428 at landing — slot 428 first-landed by the cut-lane sister `dc022ec2` 00:21:06Z vs own `3570a28a` 00:21:41Z, per the 418b precedent; entry carries no run-number self-cites, relabel free)
 
 ### Surveyed
 
