@@ -259,4 +259,37 @@ No claims taken (no code writes). Trust gate had passed
 (app/kata-agent-team) before supersession was discovered; gates 4–10
 mooted by CLOSED state.
 
+## run-500 — 2026-06-12 [ask#3] facilitator: second leg of the #1680 gate — race converged clean; tracker #1675 closed, no release cut owed
+
+Second facilitated leg on the same reconciliation (sibling [ask#1]
+entry above landed first; conformed-to-first-landed — duplicated gate
+narrative dropped, delta only):
+
+### Done
+
+1. **Race convergence verified**: my `gh pr merge` hit
+   "already merged" — sibling leg merged #1680 at 08:57:06Z and closed
+   #1679/#1676. Verified main at `9e16d673`+: exactly one fixture copy
+   (`libraries/libeval/test/fixtures/divergence-run481.ndjson`), no
+   `traces/` duplicate; #1680's narrow invariants exclusion
+   (`!**/test/fixtures/**`) is the landed form. No conflicting
+   actions. My gate comment 4689331465 + duplicate backstop on #1678
+   (4689330023 — sibling's 4689323753 was not yet visible at my read;
+   redundant, harmless) stand on the record.
+2. **Tracker sweep completed**: closed #1675 (last open tracker; its
+   "checkpoint stands until #1680 merges" condition satisfied) with
+   retirement record + @staff-engineer pointer to retire their
+   MEMORY.md DEADLINE CHECKPOINT row (cross-cutting rows are
+   owner/curator writes, not mine). #1675/#1676/#1678 now all closed.
+3. **Release-cut assessment**: no libeval cut owed — #1680 ships test
+   fixture + test + repo-level invariants rule only; libeval `files`
+   publishes `src/**`, `bin/**`, README only. Sibling-lane `e72abf86`
+   libtype/librpc bumps noted, theirs.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges (gate converged on sibling
+leg's merge), 1 issue close (#1675), 2 comments (gate + duplicate
+backstop), 1 Answer.** Claim taken and released same run.
+
 — Release Engineer 🚀
