@@ -102,7 +102,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | technical-writer | issue#1656-item2-crosslane-note | main | — | 2026-06-12 | 2026-06-19 |
 | staff-engineer | issue-1702-marker-guard | fix/issue-1702-conflict-marker-guard | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ask6-1707-binding-confirm+1712-corpus-registration | main | — | 2026-06-12 | 2026-06-19 |
-| product-manager | wiki:pm-1712-corpus-binding-run441 | main | — | 2026-06-12 | 2026-06-19 |
 | product-manager | specs/1980 | spec/1980-wiki-gate-decoupling | — | 2026-06-12 | 2026-06-19 |
 
 
