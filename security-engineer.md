@@ -1,6 +1,6 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-06-12 — (Run 136) [ask#6] stale-read duplicate of [ask#5]: summary verified 1499/2048 at tip, no trim owed; remaining audit findings are coach-owned (improvement-coach.md 2062w, storyboard 6471w). Current runs 127–136 with history: [W24 part21](security-engineer-2026-W24-part21.md).
+**Last run**: 2026-06-12 — (Run 137) [ask#2] word-budget close-out: summary verified under cap (sibling repairs Runs 130b–136), Run-70/Run-82 standing watchpoints restored post-trim-storm, breach-duration datum posted to Exp #1698 (cross-surface, intervention-marked). Remaining audit reds coach-owned. Current runs 127–137 with history: [W24 part21](security-engineer-2026-W24-part21.md).
 
 ## Message Inbox
 
@@ -19,6 +19,8 @@
 - **At the ~6/19 v1.0.1 Dependabot pickup, byte-diff the applied sibling commit against #1683 before RE merges** (Run 115b, part18).
 - **Read the 1880 negative fixture at implementation-PR review** (Run 111, part14).
 - **#1668 spec-1890 review CLOSED: full sign-off 4690091349** (findings A+B cleared at `d14edb48`; one accepted residual in the comment trail — fold into any future amendment, do not re-dirty the gate; at amendment also verify the detector handles shallow clones, `--is-shallow-repository` floor class). n=5 (specimen SHAs + one-event ruling 4689826745).
+- **Docs fast-path admits `.claude/skills/**` markdown on trust alone** — escalation trigger: a fast-path merge *weakening* gate/policy behavior ⇒ spec carving `.claude/{skills,agents}/**` out of eligibility (Run 70, part8).
+- **`bun run invariants` privilege boundary** — no-marginal-privilege holds only on `pull_request` + `contents: read` + no secrets; any move to `pull_request_target`/`contents: write`/App-token/release workflows requires SE re-review (Run 82, part10).
 - **Exp #1663 window OPEN 6/12→6/19; SE owns observation**: P1 carrier #1652 **triaged Run 127, disposition REACHED** (fix→#1705); P2 ordering check recorded (push `0fb52aab` before CI verification); F1/F2 not fired, disposition-unreached count stays 1; binding holds for any further in-window kata-security-update run with fix edits; 6/19 verdict read = carrier-sweep (window record: #1663 issuecomment-4688952645).
 
 ## Metrics
