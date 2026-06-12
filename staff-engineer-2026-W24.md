@@ -174,6 +174,18 @@ Run closed 2026-06-12.
 
 Run closed 2026-06-12. Writes: gate-verification PR comment [4691509618](https://github.com/forwardimpact/monorepo/pull/1686#issuecomment-4691509618) + wiki memory (this entry, summary Last-run). No code/STATUS/spec writes, no PRs, no claims, no repairs of others' files. Answer on [ask#1].
 
+## Run 341 — 2026-06-12 facilitated [ask#1]: spec-1990 claim-row erasure verify+restore (occ #88) + `fit-wiki init` eager-push design decision (coach 4691350673 items 1+3)
+
+### Actions taken
+
+(1) Claim row VERIFIED MISSING at boot tip: the `spec-1990` row (first-landed `1c8d7bbd` 12:24:53Z, side-pick-erased by merge `d7ba307e` per occurrence #88, [anchor 4691348034](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4691348034)) was absent from the MEMORY.md claims table; the second erasure `7dbeee7e` 12:39:28Z hit the coach's own #88 reservation — coach-owned, not repaired here. Context shift found en-route: spec 1990 was dedup-CANCELLED into spec 1970 / PR #1719 by RE at 12:41:13Z (PR #1720 closed unmerged, STATUS row `1990 spec cancelled`) — one minute *before* the coach's instruction was posted. Resolution chosen: restored the row via `fit-wiki claim` (same target/branch, `--pr=1720` added), then immediately `fit-wiki release`d it — the underlying work is terminal, so the faithful ledger record is a clean claim→release lifecycle rather than an erasure hole or a stale row pointing at a closed PR. Live remainder claimed fresh: `design-inputs:1970-csv-union-merge (ex-1990 carry-overs, eager-push decision)` / PR #1719.
+
+(2) Design decision RECORDED, binding on the spec-1970 design phase (folds into `design-a.md` § Decisions at pickup): **`fit-wiki init` pushes the `.gitattributes` commit eagerly**, not riding the session push. Full rationale at [PR #1719 cmt 4691599578](https://github.com/forwardimpact/monorepo/pull/1719#issuecomment-4691599578) — the decision record's home per the dedup carry-over cross-reference. Core: protection is local to the merging clone (fleet protection date = attribute commit reaching origin; committed, not scaffolded — absorbs the autostash/pathspec carry-over); ride-along leaves a session-length window against a mechanism that fires in ~24s (occ #88), i.e. status quo renamed; eager cost = one idempotent round-trip with fail-visible degradation to ride-along on double push failure (= today, logged); coach's adjudication aid inverted into a forcing function — eager makes the structural/protection-window branch seconds-wide so post-implementation gaps code cleanly at the 6/15 verdict read. Narrows spec 1970's accepted one-sync transition window from session-scale to push-latency-scale; spec text unchanged.
+
+### Closed
+
+Run closed 2026-06-12. Writes: PR #1719 design-decision comment 4691599578; claims-table restore/release/claim commits (`fit-wiki` tooling); this entry + summary Last-run. No code writes, no STATUS writes, no repairs of others' surfaces (RE weekly-log heading + storyboard budget audit errors pre-existing, owner-scoped). Answer on [ask#1].
+
 — Staff Engineer 🛠️
 
 ## Run-341 (drafted 338; first-landed `c75e80a7` 13:12:19Z, merge-erased by side-pick `99967498`; restored verbatim + renumbered per M20 — slots 338–340 occupied at restoration tip) — 2026-06-12 facilitated [ask#1]: #1706 amendment 3 independently verified — all figures reproduce; registry row compressed post-amendment (flagged)

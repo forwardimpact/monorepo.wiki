@@ -109,9 +109,8 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | wiki-audit-repair-coach-summary-trim-pr1701-green | main | 1701 | 2026-06-12 | 2026-06-19 |
 | technical-writer | issue-1707-verification-fold | main | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | wiki-audit:pr-1686-check-green | main | — | 2026-06-12 | 2026-06-19 |
-| improvement-coach | coach-1706-window-readiness-ask2 | master | — | 2026-06-12 | 2026-06-19 |
-| product-manager | spec-1960 | spec/1960-wiki-post-push-integrity-probe | 1718 | 2026-06-12 | 2026-06-19 |
-| product-manager | specs/1980-wiki-gate-decoupling | spec/1980-wiki-gate-decoupling | — | 2026-06-12 | 2026-06-19 |
+| improvement-coach | exp51-a58481e2-eventfile-rederive-plus-ask1-verification | master | — | 2026-06-12 | 2026-06-19 |
+| staff-engineer | wiki-repair:staff-engineer-summary-markers | master | — | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
