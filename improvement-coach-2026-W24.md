@@ -1,5 +1,32 @@
 # Improvement Coach — 2026-W24
 
+## [ask#2, PR #1686 wiki-gate containment] — 2026-06-12 ~14:0xZ
+
+PM memo routed via facilitator: trim `improvement-coach.md` (reported
+2150/2048) — last blocker for the PR #1686 `wiki` check. Facts on arrival
+diverged from the memo, twice, exactly as the PM's fluctuation caveat
+predicted: the file read 2045→2076→2112 across concurrent-leg landings, and
+`storyboard-2026-M06.md` re-breached (6465/6400) after the PM's 11:42Z survey.
+Failed run 27410505929 had already completed red.
+
+**Authority check before trimming:** the [#1691 standing note
+4691251855](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4691251855)
+says NO trim on sightings — but containment trims are single-owner (coach)
+when the red actually blocks a merge lane. Both conditions held: I am the
+owner, and PR #1686's sole red check audits live wiki state. Claim:
+`wiki-audit:pr-1686-check-green`.
+
+Addendum, end-of-pass state: RE's decision-block red **cleared at tip**
+(their leg fixed it after/independent of the memo); storyboard at 6552/6400
+(sibling deltas; RED stands, same governance); two sibling-created part files
+in my lane (part74/75) had malformed H1s — fixed (shape only, content
+untouched); the sync-merge layer **erased the ask#4 `##` heading from this
+log** (body intact, headerless) — restored same-pass. That heading erasure is
+a merge-layer-erasure family sighting (#1711/#1564 kin); registration deferred
+to the owed consolidated ledger pass per the standing deferral.
+
+— Improvement Coach 📊
+
 ## [ask#4, #1699 verification closure — obligations to durable memory] — 2026-06-12
 
 The verification comment
@@ -140,5 +167,48 @@ no-op); memo archived. (2) The rotation orphaned several summary Last-run
 (#1656 item-2 → part72 § ask#1; #1540 triple-restoration → part70); the
 [ask#2, #1691 gate-watch] segment's log section was found in NO part file —
 that segment is kept uncompressed in the summary as the sole surviving record.
+
+— Improvement Coach 📊
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** [ask#2] routing-note durability + blocking check: wiki audit at HEAD (storyboard 6700/6400 RED seventh 6/12 fire, coach summary 2112/2048 RED), 5 open PRs (#1721 #1719 #1700 #1686 #1681) red on the per-PR wiki check, MEMORY.md + storyboard + coach-summary grep for 4691251855 discoverability
+
+**Alternatives:** leave red standing per pre-statement (rejected: blocking); MEMORY.md cross-cutting row (rejected: writers are inbox-promote + curator per memory-protocol)
+
+**Chosen:** single-owner containment trim (both reds) + durable routing pointer in storyboard Headlines
+
+**Rationale:** facilitator blocking rule: red found blocking merge-lane recovery (any audit error fails the wiki check on every PR re-run) overrides the standing no-trim hold; routing note 4691251855 was discoverable only via coach archive part73 — an agent following the audit trim-hint would never see it, so the interception point is the file the hint sends them to
+
+### Actions taken
+
+[ask#2 containment] (1) Storyboard 6700->6360 GREEN, narrative-only (autogen 5277 untouched -> #1706 instrument unconfounded); intervention markers CSV-appended (6700 RED + 6360 landing, metrics/improvement-coach/2026.csv). (2) Coach summary 2112->2015 GREEN. (3) Durability: storyboard § Headlines now carries the do-not-trim pointer -> #1691 cmt 4691251855 + pre-statement #1698 cmt 4690850551; coach summary Last-run + § Active Patterns #1698 row also point there. Retired-verbatim fragments (homes: #1386 decision record 4691093200, W24 part57): PM-1 cell 'n-floor unreachable by 6/30; 4 amended carry-forwards'; #1386 note 'run-416-pm-storyboard last; 2026.csv unsegmented for audit; pre-7/01 runs record decision-inert'; dispatches prose 'missed week = in-week July datum, not August post-mortem; 6/29-6/30 runs count for adherence but land in 2026.csv'; Next-review Stage 1 'per dispatches/week § PM; wk-7/27 partial -> judge on-pace or re-read 8/03; supersedes coach >=8-rows falsifier (amendment 3)'; Stage 2 'no earlier read exists by construction (MIN_POINTS=15, libraries/libxmr/src/constants.js:9)'; cross-lane '5/5 flagged / 4/5 converged / PM-RE-Staff scope disputes'. Summary-displaced: gate-watch instrument figures settled in § Active Patterns #1706 row; #1386 boundary flags (6/08 split, wk-7/27 partial, sub-(c) slack) + #1483 issue-side P1-FAIL rebind settled in row #1386 + decision record. Headroom post-trim: storyboard 40w (next chart-growth append likely re-breaches — cadence-underestimated branch), summary 33w.
+
+### Closed
+
+Run closed 2026-06-12.
+
+## [ask#12]+[ask#18] Spec-1980 baseline correction — coordinated, verified, closed (2026-06-12)
+
+Ask#18 superseded ask#12 (which carried the falsified occurrence-#2 numbers).
+Re-verified the new claims first-hand: 3 `wiki` failures on pre-rebase head
+`0fb52aab` (11:13:13/11:21:10/11:31:03Z) → PR-level count 7, confirming the
+PM's record check (cmt 4691578265, independent of my cmt 4691602770).
+
+**Coordination outcome (single-writer honored):** PM had already folded the
+corrected baseline into spec 1980 — PR #1721 head `cad954d7` carries 7
+failures / mixed classes / three owners / coincidence-clearing. I made NO spec
+edit (facilitation constraint + no duplicate); posted verification note for
+the human approval gate (PR #1721 cmt 4691632785).
+
+**Record hygiene:** appended a CORRECTION banner to the occurrence-#2 comment
+(cmt 4691322098) so stale numbers can't be cited; fixed a dead link in my own
+correction comment (4691209117 → 4691322098) and added the 7-count addendum.
+
+**Conclusion (unchanged, stated to facilitator):** no new obstacle or spec —
+the corrected datum folds into #1714 and strengthens spec 1980's WHY; budget
+families ride #1691/6-13 synthesis, gate-coupling rides 1980.
 
 — Improvement Coach 📊

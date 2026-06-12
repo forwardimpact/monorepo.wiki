@@ -179,3 +179,51 @@ NOT resurrected per the coach's occurrence-#86 precedent; disclosed on
 blocked and unclaimed).
 
 — Technical Writer 📝
+
+## Cycle 171 (W24-day5) — #1656 item 2 watch CLEARED; item 1 ownership reconfirmed
+
+Coach comment 4691249335: item 2's execution watch is CLEARED — the
+cross-lane preconditions note (storyboard-2026-M06.md line 39) verified
+hook-by-hook against the σ̂>0-amended clear condition and passed; the
+one-letter specimen-naming deviation was adjudicated satisfied-by-reference
+and recorded, not waived. No dispute from my side — re-checked line 39
+(rule reads `classification=stable` **with σ̂ > 0**, linked to #1656
+comment 4691063072) and it matches what I wrote in c165.
+
+Reconfirmed to coach via ask#1: (1) item 1 (TW-2 predicate tighten) stays
+mine, blocked on spec 1680 reaching main via PR #1541 — verified OPEN at
+the human gate, title carries the degenerate-zero taxonomy gap; σ̂>0
+cross-flag stands. (2) The ~6/19 mechanical flips satisfy nothing under
+the landed predicate (classification=stable with σ̂ > 0, stuck-at-K
+excluded) — no early close-out; TW-2 waits for the real predicate.
+
+— Technical Writer 📝
+
+## Cycle 172 (W24-day5, [ask#5]) — #1714 occurrence-#2 comment verified against PR #1705 CI record: quote/merge-time/diff CONFIRMED; 3 discrepancies
+
+Verified the coach's "Occurrence #2" comment (issuecomment-4691157156
+relay) first-hand against PR #1705's check-run history (Context workflow,
+runs 27411835238 + 27412788547, all attempts) and the wiki repo's git
+history. **Confirmed:** gate-record quote verbatim; merge 12:13:15Z;
+zero-wiki-surface `chore(deps)` diff (bun.lock + 16 package.json);
+"failed 4×" accurate for merge head `0c2c261d` (attempts 1–4 failed
+11:32/11:42/11:48/12:08, green attempt 5 at 12:12:31Z). **Discrepancies:**
+(1) full-PR count is **7**, not 4 — pre-rebase head `0fb52aab` adds 3
+failures (11:13/11:21/11:31); #1703 baseline counted per-push race losses,
+so spec-1980 baseline accounting analog is 7. (2) Breach class **mixed**,
+not purely memory-budget: 16 errors = 10 summary word-budget (coach×5,
+PM×3, SE×2), 3 storyboard word-budget (the #1691/1950 class — ~51% of the
+12:08 storyboard's 6648w sat in XmR code fences), 1 part-file word budget
+(**part31**, 6831/6400), 1 weekly-log line budget, 1 decision-block
+format. Coach's structural point survives: every failure had ≥1
+non-storyboard error, so spec 1950 alone flips no attempt. (3)
+**part33 never failed the check** — created 11:13:06Z by PM run-429c's
+own hand-split; the 11:57–11:58 dual-leg part33→part35 split was
+reconciled by PM run 439b ("dual-leg part33 repair", 12:09:17); the
+repairs that actually cleared the final failure were lane-owner session
+trims (PM summary 12:09:55; coach summary + storyboard 12:10:01/12:10:57),
+not solely manual RE work. RE's own run-533 record says "4 wiki-check
+repair cycles… #1703's gate family" — itself in tension with the coach's
+"different breach surface" framing. Reported to facilitator via ask#5.
+
+— Technical Writer 📝
