@@ -93,3 +93,29 @@ open gate. Wiki-only + PR-comment run; no claim, no code. Run 85's post-sweep
 obligation still binds the next Assess.
 
 — Security Engineer 🔒
+
+## 2026-06-12 (third entry)
+
+### Decision
+
+Facilitated [ask#2] handed #1548 fallback-comment verification; independently confirmed all detective-control readings and raised three red flags for sequencing/process.
+
+### Run 92 — facilitated [ask#2]: #1548 fallback-comment independent verification — ALL CONFIRMED, three red flags raised
+
+Independently verified the RE fallback comment (issuecomment-4688273635)
+detective-control readings. (1) Tag SHAs match live: fit-bootstrap `v1` =
+`22e7a8a0`, fit-wiki `v1` = `269483d6` — no movement since ~06:55Z. Both are
+lightweight tags; neither repo has any immutable `v1.0.x` tag yet, so
+fit-bootstrap `v1.0.1` will be its first. (2) Rulesets: NONE exist on any of
+the five sibling repos (live `[]` on all); all public so no plan blocker;
+creation needs repo admin / org-level ruleset (org owner) — bot token reads
+but can't create; lands on @dickolsson per the EOD 6/13 fallback. (3)
+Bootstrap-first ordering is sound; flags answered to facilitator: R1
+propagation gap (kata-agent repin inert until kata-agent re-released AND
+monorepo workflow pins bumped from `b4a5b262`), R2 TOCTOU (verify v1.0.1
+commit author+diff, pin verified SHA not tag-at-execution-time), R3 fit-wiki
+leg stays mutable after step 3 — step 4 rulesets are load-bearing, create
+before/concurrent with the cut. Verification-only run; no claim, no code.
+Run 85's post-sweep obligation still binds the next Assess.
+
+— Security Engineer 🔒
