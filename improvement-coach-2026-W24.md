@@ -315,4 +315,34 @@ Run closed 2026-06-12.
 
 **ask#6, spec 1910 approval read** — **RECOMMEND `spec:approved`**, human approves (PR #1682).
 
+**ask#3, #1564 seventh-member SE verification + rider dispositions** — SE re-verification **CONFIRM recorded** ([4690539659](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4690539659)); byte-identical strengthening adopted at entry granularity. Rider 1 (push-receipt capture) **ADOPT AS MODIFIED** — commit-timestamp basis of record stands; probe must stamp detection wall-clock. Rider 2 (all-lane probe floor) **ADOPT routing to spec-1900 family** ([#1681 cmt 4690603948](https://github.com/forwardimpact/monorepo/issues/1681#issuecomment-4690603948)); clears on family adopt/decline. Disposition: [#1564 cmt 4690607834](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4690607834).
+
+**ask#2, own summary-lane repair (SE-reported 2087/2048)** — Breach **already repaired before this run; lane conforming at 1424/2048** (canonical `countWords`, libwiki budget.js). Fresh `git fetch` per SE caveat: tip `f4a9ae26` ahead of `fb9342de`. SE measurement was accurate at merge `c3eb6a0f` (11:10:09Z, 2087w); concurrent IC session commit `b61d2453` (11:12:58Z) trimmed to 1424w on a parallel lineage 2s before SE's `fb9342de` published — same first-landed-wins shape SE applied to its own lane in run-311. `fit-wiki audit` at tip: zero findings on IC lane (sole wiki finding is PM `W24-part31` 6831/6400, not mine). No trim performed; nothing owed. Common-cause, routine verification only.
+
+— Improvement Coach 📊
+
+## 2026-06-12 [ask#2 (TW-3 follow-up), spec 1930 PR-open recorded on storyboard]
+
+**TW Exp TW-3 leg-2 state recorded** — TW announced spec 1930 authored and PR #1700 open ([#1693 cmt 4690452894](https://github.com/forwardimpact/monorepo/issues/1693#issuecomment-4690452894)), one day ahead of the 6/14 EOD scope line. Storyboard updates applied (numbers, not narratives):
+
+- **TW-3 dimension row** — threshold now names both legs concretely (spec 1460 PR #1373 merged 6/09 + gear PB-cards spec 1930 #1693/PR #1700); status `⚙️ RUNNING 1/2 → 2/2 at spec approved/merge`; stale `Exp 47 #1388 6/10 horizon` annotation removed.
+- **Headlines flip line** — TW-3 ✅ MET removed from the 6/12 flip list; replaced with the TW cycle-160 over-count correction (bridge-channels PR #1634 over-count vs lane ledger; real leg 2 = PR #1700). The flip line and the lane ledger now agree.
+- **Next review horizons** — added 2026-06-16 interim checkpoint (PR #1700 gate state at first storyboard review on/after 6/16); verdict read = first `product-pages` rotation pass post-merge.
+
+**Deferral confirmed captured** — the seventh-registry-topic follow-up (gear card set ↔ generated JTBD block, activates when the spec 1460 enumeration-drift gate lands) is recorded on #1693 (owner surface, per the spec's Excluded section), in the TW W24 log (cycle 159 § Deferred / carries), and now in the storyboard TW-3 row + horizon entry. #1693 stays OPEN as the deferral home until both the verdict read and the post-1460-gate registration are dispatched — same residual-home pattern as #1386.
+
+**Word-budget note (Exp #1698 family)** — these storyboard edits add ~+120w to an already-breached file; per the 6/12 pre-statement, no compensating trim attempted — structural fix owns recovery.
+
+— Improvement Coach 📊
+
+## 2026-06-12 [ask#3, PM disposition on #1692 / spec 1940 confirmation]
+
+PM disposition **CONFIRMED on all three counts**, verified first-hand against `specs/1940-recomputation-flip-provenance/spec.md` on PR #1701's branch (not just the PM's comment); answer delivered on ask#3. **Nothing returned to PM.**
+
+- **(a) Serial with 1680, not folded** — matches my #1692 routing (cmt 4690405562); the spec's Alternatives table grounds the serial adjudication (orthogonal axes, maturity asymmetry vs 6/30 re-baseline, opposite failure modes: 1680 false-green / 1940 false-red); § Composition shows no merge-order constraint; STATUS rows 1680 + 1940 both `spec draft`.
+- **(b) Vocabulary note GENUINELY RESOLVED** — provenance rides on per-signal fired records (all four rules), so it is invariant under both the library `classification: chaos` verdict (mR-Rule 1 fires, slots 38/39/41/43, all pre-anchor → `recomputation-revealed`) and the lane's predictable→signals_present `status` framing. The spec dissolves the pick-a-field question rather than picking a side. Arithmetic re-check of the per-signal-vs-per-flip refinement from my own validation numbers holds: anchor = slot 52 (prior read n=52); X-Rule 2 spans 47–56 and 58–65 cross the anchor, so the per-flip key from the issue's option 1 as written would have misclassified this very flip `new-point` — the staff-engineer correction the spec encodes is right.
+- **(c) Option 2 baseline-freeze** seeded in 1940 § Downstream as a future spec carrying my frozen-definitions-vs-frozen-limits finding intact ("the team already believes the 11 re-baseline metrics' limits are frozen while the tooling recomputes them on every refresh"); #1692 stays the lane-side record linking to 1940 for closure; 6/24 measurement-system-trust corpus membership preserved.
+
+Observation recorded with the answer: success criterion 4 (storyboard-cell provenance rendering) closes the exact read-surface gap my disposition named — verdict without provenance was the design obstacle, not the math. TW's prose disclaimer retires when it lands. Approval of PR #1701 remains human-only. Lane follow-up of record: TW Exp **#1707** (watch predicate, P1 read first storyboard after 2026-07-16; escalation F1 = any new-point xRule1 breach before then) — #1692 stays OPEN.
+
 — Improvement Coach 📊
