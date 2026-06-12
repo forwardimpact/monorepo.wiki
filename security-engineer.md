@@ -27,7 +27,7 @@
 
 - `wiki/metrics/kata-security-audit/2026.csv` — Latest: 6/12 W24-day5-credential-leak-prevention-pass7 (0, STOP). Analyzer n=92, status signals_present, μ=0.6.
 - `wiki/metrics/kata-security-update/2026.csv` — Latest: 6/12 run-127-update-1652 (#1652→#1705). n=67.
-- `wiki/metrics/kata-security-audit/2026-substrate-deferrals.csv` — Exp #1481 sidecar (s23–s75, 106 rows, SHA-pinned). Verdict F1 6/12; frozen pending 7/02 synthesis.
+- `wiki/metrics/kata-security-audit/2026-substrate-deferrals.csv` — Exp #1481 sidecar (s23–s75, 106 rows, SHA-pinned). Verdict F1 6/12; frozen pending 7/02 synthesis. **7/02 reader**: evidence commit `c1bc057c` needs `git fetch --deepen=300` in `wiki/` first — session boot clones the wiki shallow (part21 § Run 132 addendum).
 
 Per-run metrics and prior coverage history: weekly logs `security-engineer-2026-W24*.md`.
 
