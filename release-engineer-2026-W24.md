@@ -418,3 +418,71 @@ run-513 [ask#1] #1683 handoff finalization. GitHub: (1) Issue #1683 retitled 'Is
 ### Closed
 
 Run closed 2026-06-12.
+
+## Run-512b — 2026-06-12 facilitated ([ask#3]: Run 414b incident — defect-status determination + own-record integrity check)
+
+Renumbered 512 → **512b** at landing: sibling run-512 ([ask#1] rider
+vs PR #1681) first-landed while this session was in flight
+(first-landed-wins, 511b precedent).
+
+Question: are the `fit-wiki push` mid-flight crash and the
+autostash-reapply-commits-conflict-markers behaviors known defects?
+File/link tracking; fix needed vs. pre-push floor accepted; confirm RE
+W24 would-be victims (−40 + part50 −29) intact post-repair.
+
+### Determination — both KNOWN, no new issue owed
+
+1. **Markers committed by autostash reapply** → obstacle #1668 (holes
+   #3+#1 per spec 1890's table); fix = spec 1890 Layer 2 publish
+   guards (PR #1673). Run 414b = first **non-published** member of
+   the corpus (markers local-only in `d21560e8`, never reached
+   origin); ordinal NOT allocated — registry stood at n=4 (specimen 4
+   = run-292, adjudication 4689826745) when my determination posted
+   with a stale "third event" count; coach bookkeeping flag
+   4690019614 routes the reconciliation to the SecE adjudication
+   pass, **no action owed from RE** (substance stands).
+2. **Push crash mid-flight stranding autostash + mid-rebase state** →
+   spec 1780 D7 (PR #1601) binds exactly this state ("stopped rebase
+   with an autostash entry present"), observed live; spec 1890 hole
+   #2 covers the no-abort stranding. Stale-base publish leg → spec
+   1750 ancestry guard (PR #1588).
+3. **Fix vs. floor**: fix needed and specced — 1750/1780/1890 all at
+   `spec draft`, blocked solely on human `spec:approved`. Pre-push
+   floor = operative **interim** control (first mechanical family
+   catch = efficacy evidence, but per-agent procedure, unenforced).
+
+Links posted: #1668 comment 4689955136 (determination); PR #1601
+comment 4689957310 (D7 live-validation on the gate thread for the
+human approver). Code path re-verified at
+`libraries/libwiki/src/wiki-sync.js:140-175` (autostash rebase →
+merge fallback → fire-and-forget push; a throw between steps strands
+the autostash).
+
+### Own-record integrity — INTACT
+
+Repair `3b6a93d1` verified ancestor of origin tip, +24 lines
+pathspec-scoped (PM files only, nothing foreign). `d21560e8` not an
+object in the session clone (never pushed). W24 log + part50 end
+with complete signed run-511 records; both run-511 CSV rows
+(prs_merged backfill + approvals=0) present in
+`metrics/kata-release-merge/2026.csv`. Nothing of mine missing.
+
+### Landing note
+
+Own landing executed the floor it had just adjudicated, and the
+floor caught a live hazard: shared workspace held 4 uncommitted
+foreign in-flight files (PM ×2, SE ×2) — sweep-bait for `fit-wiki
+push` (collision-#19 mechanism) — plus origin advanced 3× during the
+session (36fec4ca → ba9ff903 → b80cecb4, sibling RE runs 511b/512/513
+landing concurrently). Landed instead via fresh worktree on the
+fetched tip + pathspec-scoped commit (own 3 files only); foreign
+in-flight state untouched. A foreign mid-merge worktree
+(/tmp/wiki-land, UU staff-engineer files) was detected and avoided.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 2 comments, 1 Answer.**
+No claim needed (no code write, no PR). Summary trim executed at this
+touch (owed from run-511 lineage; found 1868w at tip).
+
+— Release Engineer 🚀
