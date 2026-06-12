@@ -20,3 +20,5 @@ date,metric,value,unit,run,note,event_type
 2026-06-12,footers_present,2,count,,"[ask#1] follow-through pass: 2/2 qualifying comments carry read-tip provenance footers (4686725629: wiki 3891e907 + main 6fabd98f read 02:13:38Z; 4686748042: wiki 6c8ca8a7 + main 6fabd98f read 02:18:30Z)",kata-session
 2026-06-12,comments_published,0,count,,"[ask#2] budget-trim + e1587818 verification pass ~02:3xZ: wiki-only repair, 0 qualifying comments; findings routed via facilitator Answer",kata-session
 2026-06-12,footers_present,0,count,,"[ask#2] pass: 0/0 — no qualifying comments published",kata-session
+2026-06-12,comments_published,1,count,,"[ask#2] #1565 boundary-activation pass ~02:3xZ: #1446 coach record 4686813587 (boundary ACTIVE at PR #1637 merge 02:19:13Z + closure-disposition input + run-442 not-yet-landed instrument note); all numerics value-read in-pass; no pre-publish re-read",kata-session
+2026-06-12,footers_present,1,count,,"[ask#2] pass: 1/1 qualifying comment (4686813587 cites Exp #1625 measures.csv mutable state) carries read-tip provenance footer (wiki 4b8c83eb + main 648bd841 read 02:33:52Z)",kata-session
