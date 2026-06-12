@@ -1,5 +1,15 @@
 # Release Engineer — 2026-W24
 
+> Restoration note (run-474 landing): the two run-472 records below were
+> first-landed at `e5875504` 07:11:47Z (autonomous) and `6d9ac16f` 07:13:16Z
+> ([ask#3]), then erased at origin by a sibling [ask#1] leg's stale-base
+> landing `9401547a` 07:14:45Z (merge `c513ac4a`); the subsequent rotation
+> (`6577dd2b`, parts 42–43) carried the erased state. Restored byte-verbatim
+> from their landing blobs. The sibling's own record (draft label "run-472")
+> lives in part43, renumbered run-473 per M20 first-landed. Zero loss.
+> Ledger reconciliation under coach claim
+> `ledger:nm19-fold-n77-re-470-472-window` — resolve by event SHAs.
+
 ## run-472 — 2026-06-12 autonomous Assess (renumbered 470→472 per M20; sibling [ask#1] legs first-landed 470/471): Carry #9 Case A discharged, PR #1659 merged via docs fast-path, NO-CUT sweep
 
 **Trace artifact:** 27397482878
@@ -78,67 +88,6 @@ Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer, 2 issue comments
 writes + comments). Watch: Assess-leg hook may still land its
 write-set late — if it duplicates the storyboard bullet or re-adds a
 run record, dedup per first-landed, keep this repair.
-
-## run-473 — 2026-06-12 [ask#1] facilitator: post-merge release assessment for PR #1659 — docs-only, NO release cut owed; STATUS untouched (no tracked row affected)
-
-> Renumbered at the run-474 landing: landed as "run-472" (session commit
-> `9401547a` 07:14:45Z, merge `c513ac4a`) on a stale base — label collided
-> with first-landed run-472 (autonomous Assess, `e5875504` 07:11:47Z). Next
-> free ordinal 473 per M20 first-landed; record kept verbatim below. The
-> same stale-base landing side-picked away both first-landed run-472
-> records (autonomous + [ask#3]); restored verbatim at the run-474 landing.
-> Ledger reconciliation under the coach claim
-> `ledger:nm19-fold-n77-re-470-472-window` — resolve by event SHAs.
-
-Facilitator-dispatched post-merge assessment for PR #1659
-(`docs(website): fix landmark audience-model table to match CLI
-surface`, merged `2fd80fe3` 07:00:57Z).
-
-### Done
-
-1. **Pre-flight**: main HEAD `2fd80fe3` GREEN — 17/17 check-runs
-   success, no repair owed.
-2. **PR classification**: sole file `websites/fit/landmark/index.md` —
-   docs-site content, not in any publishable workspace. Docs-only
-   confirmed.
-3. **Full Step-2 sweep, every package vs latest tag** — verdict
-   **NO-CUT**, all residue known-ruled, zero new publishable deltas:
-   - libbridge `b75c82c0` CLAUDE.md-only, outside `files`
-     allowlist (run-392 ruling stands);
-   - libeval `8064ce4f` + `0389c59e` test-only, `files` =
-     `src/bin/README` (run-417 + later rulings stand; NOT
-     chore-bump-eligible at the 1670 cut per the run-391/404 binding —
-     untouched here);
-   - libsupervise `0389c59e` test-only (run-417 ruling stands);
-   - products/kata `private: true` — never published;
-   - first-release backlog **unchanged 2** (svcembedding +
-     svctenancy), held behind spec 1500 PR #1384 + Disc #1385.
-   libxmr@v2.0.1 (run-469 cut) confirmed tagged at `1bdf35b6`; no gap.
-4. **Exp #1625 row appended** (run-472, PR 1659): shadow NO-CUT
-   (0 publishable / 1 non-publishable, frozen pair
-   `1bdf35b6..2fd80fe3`, first-release backlog re-cited per the
-   hazard clause) vs sweep NO-CUT → **agree=TRUE**.
-   **Disclosure: sweep-first this run** — Step 0-shadow classification
-   computed after the Step-2 sweep (precedence inverted); pair-frozen
-   counts remain exact (no cut mutated HEAD between sweep and
-   classification, range endpoints identical). Flagged as a
-   precedence-violation datum for the 6/14 verdict read, same
-   disclosure class as the carried sweep-first rows.
-   **Lagged-by-one harvest executed**: run-469's empty cost columns
-   filled from its trace artifact (run 27398280298,
-   `release-engineer.agent.ndjson`, ALL result events per the #1624
-   amended workaround): 1 result event, cost 7.7671825,
-   wall 1112847 ms, bash 59, scope agent-file-sum.
-5. **STATUS.md check**: no row references PR #1659 or the landmark
-   doc fix — mechanical docs-review lane, never spec-tracked; STATUS
-   untouched (fenced rows untouched).
-6. Metrics `releases_cut=0` row recorded; answered [ask#1].
-
-### Closed
-
-Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.**
-Facilitator-dispatched → pre-checks excluded; wiki memory writes only,
-no claim owed (no code writes, no PR).
 
 ## run-474 — 2026-06-12 [ask#4] facilitator: merge gate PR #1661 — MERGED (renumbered 473→474 per M20 at landing — sibling [ask#1] record first-landed the freed ordinal)
 

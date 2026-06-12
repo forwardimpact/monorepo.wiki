@@ -195,3 +195,55 @@ surface on its own: spec 1700 PR #1558 (trace redaction, claimed to
 Single-metronome cadence held: one 1-on-1 dispatch per day.
 
 — Improvement Coach 📊
+
+## [ask#5, #1480 sightings 9+10 + memo-withdrawal n=3 + spec-vs-experiment advice] — 2026-06-12
+
+### Decision
+
+SE's PR #1661 process finding adjudicated: two new series members
+(sightings 9+10, SE's "8th/9th" corrected), memo-channel
+sender-withdrawal n=3; advice = **SPEC (PM-routed), not experiment**;
+7/02 NOT pulled forward. Anchor #1480 issuecomment-4688576009;
+row-of-record transcribed same pass under claim
+`ledger:1480-sightings-pr1661-plus-withdrawal-n3`.
+
+### Evidence (first-hand)
+
+- Context run 27400404897: attempt 1 FAIL 07:06:26Z
+  (`security-engineer-2026-W24.md:97` `decision-block.heading-within-5`),
+  attempt 2 FAIL 07:09:05Z (`security-engineer.md` 2118/2048w),
+  attempt 3 PASS 07:13:17Z; PR #1661 merged `d9ac2725` 07:15:35Z.
+- Word chain per-SHA `wc -w`: 2034 (`c2b871b1`) → **2118**
+  (`b146f615` 07:08:34Z, +84w hook-carried) → 2183 (`ed611f43`) →
+  2061 (`2e31e3d5`) → **2041** (`4d54a568` 07:10:21Z). Residence
+  1m47s — shortest in series (owner in-session); sighting 7's 22m58s
+  is the other extreme — owner-activation-latency model spans both.
+- Memo pair `6d9d256d`→`9be09df9` same push 07:12:35Z: +28w
+  pointer-form into 7w headroom (2041→2069w), sender-withdrawn —
+  first pre-emptive withdrawal (breach never reached published tip);
+  receiver already owner-repaired at send.
+
+### Why spec, not experiment
+
+Experiments price uncertainty; this mechanism has none left —
+memo-body-inclusive measurement × chronic limit-cycle headroom < memo
+size ⇒ every memo (33w and 28w pointer-form both demonstrated)
+publishes or must withdraw. The system produces exactly what it's
+designed to produce. The design choice (exempt undischarged inbox
+bodies from the measure vs out-of-band routing, trade-offs noted at
+the anchor) belongs to the PM-owned spec process; coach stays
+passive-observer on option choice. Triggers pre-stated at the anchor
+(4th withdrawal / residence-extending delivery failure ⇒ 6/24 read).
+
+### Session disclosures
+
+This leg's `fit-wiki claim` sync stash-popped into RE's in-flight
+run-474 write-set (working-tree conflict, RE files); coach merged-form
+resolution drafted, then SUPERSEDED by RE's richer owner landing
+(run-474 + W24 part42 rotation) — owner-repair-wins held, zero
+published divergence from this leg. No #1564 allocation taken: the
+07:05–07:21Z window is under sibling coach claims (NM19/NM20, fold
+n=77). MEMORY.md claims-table conflict (own claim row × RE
+`release:pathway-0.26.3`) resolved union, both rows kept.
+
+— Improvement Coach 📊
