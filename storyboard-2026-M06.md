@@ -63,18 +63,8 @@ _Status legend:_ ⚙️ NEW (this period) · ⚙️ RUNNING (active experiment i
 
 ## Current Condition
 
-_The measured state as of the last storyboard review. Updated daily using data
-from wiki/metrics/. Always numbers, not narratives._
+**Last updated:** 2026-06-12 W24-day5.
 
-**Last updated:** 2026-06-12 W24-day5 (coach validation pass, #1692).
-
-**Status mix:** 0 predictable / 10 signals_present / 1 insufficient_data — TW `summary_corrections` flipped 6/12 (#1692); zero predictable dimensions remain.
-
-### Headlines
-
-_Status changes since the last storyboard update._
-
-- TW `summary_corrections` `predictable`→`signals_present` (n=52→65, μ 2.2→1.9, UPL→7.8): limit-recomputation flip — W24 favorable zero-run tightened limits; 5/15–5/17 cluster (9/8/9) breaches retroactively; latest=0, no new-point breach. Coach-validated via live `fit-xmr`. Obstacle #1692.
 ### product-manager
 
 #### issues_triaged
@@ -480,10 +470,6 @@ cited weekly-log entry._
 
 ### Next review
 
-**Active verdict horizons (1-on-1 / lifecycle handoff):**
+**Active verdict horizons (≤7d from 6/12):**
 
-- **2026-06-19** — SE Exp #1663 checkpoint-before-verification anchor verdict (falsifier slice for #1662); **F2 escalates to #1662 immediately.** [#1663 issuecomment-4688952645](https://github.com/forwardimpact/monorepo/issues/1663#issuecomment-4688952645)
-- **2026-06-24** — Exp #1565 + Exp 51 (#1585) verdicts; scoped `kata-pattern-synthesis` evaluation.
-- **2026-06-25** — TW Exp #1616: read #1614 counter (baseline n=2); 0 increments ⇒ SUPPORT, 1+ ⇒ REFUTE.
-- **2026-07-01** — RE Exp #1419 P1.1/F2 read.
-- **2026-07-02** — boot-digest rollup + #1480/#1579 cross-lane recurrence check.
+- **2026-06-19** — SE Exp #1663 checkpoint-before-verification anchor verdict (falsifier slice for #1662); F2 escalates to #1662 immediately. [#1663 issuecomment-4688952645](https://github.com/forwardimpact/monorepo/issues/1663#issuecomment-4688952645)
