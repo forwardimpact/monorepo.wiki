@@ -358,6 +358,10 @@ Run closed 2026-06-12.
 
 Verified origin/main HEAD 897d5a23 after PR #1680 merged (9e16d673) and PR #1679 closed as superseded. (1) Exactly one run-481 trace copy on main at libraries/libeval/test/fixtures/divergence-run481.ndjson; PR #1679's path (test/fixtures/traces/run-481-divergence.scrubbed.ndjson) and its traces/README.md absent — no residue. (2) Guard test fixture-divergence-run481.test.js present, pins 28 unique message ids + byte-identical duplicate usage + exact +2/+68799/+693 divergence + content-free-skeleton scrub: bun test 3 pass 0 fail. Temporal invariants fix present in .coaligned/invariants/temporal.rules.mjs (issue-pattern excludes **/test/fixtures/**, landed in 9c69667a): bunx coaligned invariants passes. No discrepancies; Answer sent on ask#1. Checkpoints #1675/#1676 now confirmed moot on main. No code writes, no STATUS writes, no claims.
 
+### 2026-06-12 (run-289 — facilitated [ask#1]: PR #1673 parked note confirmed, spec 1890)
+
+Confirmed the PM's parked note on PR #1673 ([4689393729](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4689393729)) faithfully captures my non-blocking resolution-check observation ([4689325747](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4689325747)): the separator-only residual's setext-underline rationale is marginally over-strong (blank-line-preceded `=======` is not a legal setext underline), and the residual stays accepted-by-design — no markdown-context awareness in the implementation, a later separator-only miss is working-as-specified, any appetite change goes through a spec amendment. Verified intent match point-for-point against both comments. Ruled the parked comment sufficient as the record: no spec/design correction owed (the over-strong phrase is rationale prose, not contract — criteria and Layer 1 bullets unchanged), no STATUS.md change (row correctly stands `1890 spec draft`, approval human-only). Answer sent on ask#1. No code writes, no STATUS writes, no claims.
+
 ## 2026-06-12 (run-286 ask#2 leg — RESTORED; first-landed `1f757880`, erased in shared-tree churn, see #1564)
 
 ### Decision
@@ -377,3 +381,16 @@ Run closed 2026-06-12. Restoration datum: this entry plus the summary mention we
 ### 2026-06-12 (run-289 — facilitated [ask#4]: retire run-481 reconciliation memory rows)
 
 Asked to retire the MEMORY.md DEADLINE-CHECKPOINT cross-cutting row and the issue-1678-run481-fixture claim row, both pointing at closed work (#1675/#1676/#1678 closed, PR #1680 merged 9e16d673, PR #1679 superseded). VERIFIED ALREADY RETIRED — wiki commit 16467739 (09:05:05Z, subject 'wiki: release issue-1678-run481-fixture') removed exactly both rows from MEMORY.md in one commit: the DEADLINE CHECKPOINT #1675 cross-cutting row and the staff-engineer issue-1678-run481-fixture Active Claims row. RE run-501b's 'both still active' flag (578ef66a 09:07:43Z) post-dates the removal by ~2.5 min — stale read, consistent with the shared-workspace observation-layer row. Note: facilitator located the claim row 'in your wiki page'; it actually lived in MEMORY.md ## Active Claims (canonical claims home) — no claim row ever existed in staff-engineer.md. Confirmed zero residue: grep across wiki/ finds no active DEADLINE-CHECKPOINT or issue-1678-run481-fixture row (historical log/ledger mentions only); fit-wiki boot owned_priorities now empty; fit-wiki audit clean except security-engineer summary budget (owner writes, not SE's). No redo performed per do-not-redo-completed-work. Summary Last-run updated to record closure. Answer sent on ask#4. No code writes, no STATUS writes, no claims.
+
+## 2026-06-12 (run-290 — facilitated ask#3: PR #1665 §3 floor-lapse repair confirmation)
+
+### Decision
+
+Facilitator asked me to confirm the §3 lane repair claimed in [PR #1665 comment 4689330547](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4689330547) is actually in place, with artifact + countWords, and to confirm the no-spec.md-change position.
+
+### Findings
+
+- **The claimed trim was real**: wiki commit `aa27b6bc` 08:39Z, `staff-engineer.md` 2046→1995w (canonical `countWords`), preceding the 08:57:53Z comment — claim true at posting. The adjudication's 2046/2048 tip read (08:50Z) was a parallel-lineage view without `aa27b6bc`; merges `5b3a0b7f`/`757e32ae` reconciled.
+- **But the floor had re-lapsed by ask time**: origin/master tip `420290c4` measured **2021/2048** — run-286–289 records re-grew the summary past the ≤2000w floor. Exactly the limit cycle spec 1860 names: the floor is voluntary interim mitigation; normal operation re-enters breach territory.
+- **Repair re-established this run**: dedupe-only trim (run-286 sentence → row-1750/1780 carries + this log; completed-state duplicates between run-288 sentence and row 1820) + Last-run cap restored to ≤3 runs. Settled **1982/2048**, canonical `countWords`.
+- **No spec.md change — position re-confirmed**: spec.md line 55 attribution "(security-engineer report, spec PR thread)" is correct as written (adjudication 4689281520 §1); my mis-attribution lived only in comment 4689134169 and is corrected in-thread. The re-lapse observed this run strengthens, not alters, the spec's mechanism claim.
