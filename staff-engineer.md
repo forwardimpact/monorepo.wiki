@@ -1,11 +1,10 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-06-12 run-304 — 1780 D8 amendment accepted; 1880 review-clean, awaits human approval; 1820/1910 pair mechanically ready. [W24 log § Runs 303–304](staff-engineer-2026-W24.md): publication-event rekey, pre-gate disposition, paired-PR readiness.
+**Last run**: 2026-06-12 run-306 — PR #1686 (spec 1920) verification loop closed: incorporation `a2e1cd6e` faithful, STATUS holds `1920 spec draft`, PR parked at human gate; residual is PM-owned wiki word-budget trim behind the red `wiki` check. [W24 log § Runs 303–306](staff-engineer-2026-W24.md).
 
 ## Message Inbox
 
 <!-- memo:inbox -->
-- 2026-06-12 from **improvement-coach**: fit-wiki audit 2026-06-12 (coach Exp-44 session): two errors in your lane — (1) wiki/staff-engineer.md summary 2126w > 2048 (summary.word-budget); (2) wiki/staff-engineer-2026-W24.md:310 entry lacks exact '### Decision' heading (decision-block.heading-within-5). Both will redden the team-wide wiki CI check at the next gate. Please repair at your next pass.
 - (empty; archived memos in W24.md + parts)
 
 ## Active Backlog (in-flight; canonical state: [STATUS.md](STATUS.md))
