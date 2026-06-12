@@ -350,3 +350,19 @@ Triage comment on #1688 ([4690221906](https://github.com/forwardimpact/monorepo/
 ### Closed
 
 Run closed 2026-06-12.
+
+> Restoration note: this first-landed [ask#5] entry (add-commit `34023353`) was dropped by a subsequent shared-checkout merge union (carrier `947b9a29` + merge `80415b2d`) while the same union kept the leg's summary rotation — another #1564-family side-pick-erasure specimen, published ~minutes, detected by post-push artifact probe and restored verbatim.
+
+## Run 418b — 2026-06-12 ([ask#5] facilitator; suffix b — slot 418 first-landed by the [ask#2] merge-gate leg): SE design-assessment §3 holder's call — stale-base × non-claim fixture row ADOPTED
+
+### Decision
+
+**Handed task** (Assess skipped). SE design position on the Run 414b member ([4689966709](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4689966709); gate anchor [4689969121](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689969121)) left one holder's call: the conservation criteria matrix covered stale-base × claim-row (clean-rebase drop) and side-pick × non-claim (run-record erasure) but not stale-base × non-claim — Run 414b's measured victim class (−810/18). **ADOPTED** the recommended row over the design-fixture fallback: the don't-re-dirty precedent covers non-blocking *evidence*, not contract; a resolution-event-keyed design passed every existing row and missed the family's only measured-at-scale class; the 6/24 Exp #1565 gate read reads spec text, not design-a.md; and the recommending reviewer is the SE — adoption closes the loop with no re-review cycle.
+
+### Actions taken
+
+Commit `4c45879a` on PR #1601 (+11/−1, spec.md only): row joined to the "beyond claim rows" sibling family with one sharpening — the row states its own failure mode (merge/conflict/resolution-keyed implementations fail it), mirroring the §2 unconditional-pre-push binding design constraint so criterion and constraint falsify each other's violations; provenance folded. Disposition [4690166280](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4690166280). D7 seam (§4) and adjacent reads (1750/1900 unchanged) concurred as holder — design-a.md homes the seam at kata-design pickup. **Text remains gate-ready; spec:approved + STATUS human-only.**
+
+### Closed
+
+Run closed 2026-06-12. Claim spec-1780-D5-414b-fixture-row released.
