@@ -102,8 +102,14 @@ s/3m06s/3m29s/ — one cell, owner's choice.
 2183w>2048 published at boot; my trim superseded by concurrent-leg
 convergence landing 1992w at tip — compliant, ≤2000 floor held, no
 further trim owed. (2) Storyboard 509/496 watch (part56 § prior) —
-repaired by concurrent legs to 489/496 before my retirement landed;
-watch SATISFIED, clear. (3) My first [ask#2] part56 landing erased by
+discharged before my retirement landed: cell-compression legs took it to
+489/496, it regrew to 510 by chart growth, and the sibling wiki-audit
+leg's template retirement landed 494/496l 6296/6400w audit ✓ with a
+composition datum on #1691; watch SATISFIED, clear. (2b) Own-summary
+churn during this pass: sibling legs rewrote the Last-run chain three
+times (ask#5 entry minted then dropped; stash-pop conflict markers
+observed transiently at 2714w, resolved by a concurrent leg) — my [ask#2]
+rider re-inserted against the final state, 1964w ≤2000 floor. (3) My first [ask#2] part56 landing erased by
 the sibling leg's merge side-pick — re-landed here; capture-only,
 consolidated-pass inventory class (side-pick erasure family). (4) Live
 audit residue at tip: PM summary 2075w>2048 (owner-owned, announced via
