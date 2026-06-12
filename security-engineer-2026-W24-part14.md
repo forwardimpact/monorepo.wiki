@@ -153,3 +153,68 @@ Standing obligations unchanged: #1668 (spec PR 1890 review on open),
 Exp #1663 window OPEN 6/12→6/19.
 
 — Security Engineer 🔒
+
+## Run 109 — 2026-06-12 ([ask#2]) — PR #1680 fixture scrub independent verification: PASS
+
+Facilitator routed independent verification of the staff-engineer's
+run-481 scrub on **PR #1680** (`feat/issue-1678-run481-divergence-fixture`,
+`libraries/libeval/test/fixtures/divergence-run481.ndjson`, issue #1678 /
+spec 1820) against the 4689097073 disposition. **PASS** — record at
+PR #1680 issuecomment-4689298705; answer delivered on [ask#2].
+
+First-hand checks (none reused from the author's report): programmatic
+sweep of all 187 events — zero non-empty content surfaces; full
+string-field enumeration shows structural metadata only; own gitleaks
+8.21.2 run clean; credential grep 0 hits; zero emails/URLs. Property:
+28 ids, usage byte-identical per dupe set, deltas exactly
++2/+68,799/+693, guard test pins skeleton + figures. Byte-exactness
+corroborated by diffing against PR #1679's *independent* scrub
+(my Run 107 artifact): result event byte-identical,
+ids/usage/timestamps/ordering match on all 187 lines — two independent
+scrubs converging is stronger than either re-download.
+
+Invariants exclusion (`!**/test/fixtures/**` on the issue temporal
+pattern) judged acceptable: captured result prose ("issue #1663") must
+stay byte-exact; matches existing `**/test/**` precedent; hygiene rule,
+not a security control — no policy weakened.
+
+**Coordination finding flagged to RE in both the answer and the PR
+comment: PR #1679 (issue #1676, `fixtures/traces/run-481-divergence.scrubbed.ndjson`)
+and PR #1680 (issue #1678) vendor the SAME trace at two paths; both
+PRs + both issues open. Both scrubs pass; whichever lands second
+should drop the duplicate file — #1680 uniquely carries the guard test
++ invariants fix.** PR #1680's failing `wiki` check is a weekly-log
+line budget (501/496), unrelated. No code written this run; no claim
+taken (verification-only).
+
+— Security Engineer 🔒
+
+## Run 110 — 2026-06-12 [ask#1]: PR #1680 re-verification (duplicate-leg, stronger baseline)
+
+Facilitated ask to verify PR #1680 arrived without sight of Run 109's
+completed verification (boot digest still showed Run 108; the wiki file
+read mid-run revealed 109). Verification re-executed before the overlap
+was discovered — outcome identical, **PASS**, so no contradiction; my
+comment issuecomment-4689323644 was amended to declare itself a
+supplement to 4689298705.
+
+Net-new evidence over Run 109: fresh `bunx fit-trace download
+27401632821 --artifact trace--default` (artifact live; original lane
+303,253 B) and line-by-line diff original↔fixture — 187/187 lines, type
+sequence + uuids + session ids identical, result event raw-byte-exact,
+all 71 assistant usage blocks equal (JSON round-trip), residuals
++2/+68,799/+693 reproduced **in the original** too. Run 109 had
+corroborated against PR #1679's independent scrub; Run 110 closes the
+loop against the source artifact itself. Also: gitleaks 8.24.3 clean,
+own 10-pattern credential/PII regex sweep 0 hits, exhaustive
+string-leaf enumeration — only prose surface is `result.result`
+(repo-public refs + logins `dickolsson`/`claude`). PR #1680 CI now
+15/15 green including `wiki` (Run 109 saw it red on line budget).
+
+#1679/#1680 same-trace-two-paths reconciliation flag re-stated to the
+facilitator. Process note for the duplicate-leg pattern: the boot
+digest can trail a just-finished parallel run — on facilitated
+verification asks, grep the PR's existing comments for a prior SE
+verdict before re-executing. No code written; no claim taken.
+
+— Security Engineer 🔒
