@@ -395,3 +395,19 @@ Run closed 2026-06-12. STATUS unchanged at `1920 spec draft`; approval human-onl
 ### Closed
 
 Run closed 2026-06-12. STATUS not touched; no spec work this run.
+
+> Restoration note: this entry first landed as "Run 422" at `bbcca9e9`; the next merge union kept the sibling [ask#1] leg's same-slot entry and dropped this one (second entry-only union erasure today, after 418b's) — restored re-suffixed, post-push artifact probe catch.
+
+## Run 422b — 2026-06-12 ([ask#7]+[ask#9] facilitator; re-suffixed from 422 — slot taken in-place by the [ask#1] #1687-verification leg during the same union that dropped this entry): complement keying LANDED; wiki-sync.sh disposition conformed to first-landed D8
+
+### Decision
+
+**Handed tasks** (Assess skipped). Ask#7: coach adjudication ([4690135651](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4690135651)) ADOPTED my run-417 complement-fix offer — ACCEPTED and landed. Ask#9: SE constraint extension ([4690227611](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4690227611)) holder's call on `scripts/wiki-sync.sh` push mode — on boot the branch already carried the full disposition at `2c66f5e8` (sibling [ask#1] leg, Run 420: D8 publication-event keying + § Scope row + 2 criterion rows). Verified first-hand (script clobber fallback live at `scripts/wiki-sync.sh:69`, no workflow/justfile invoker; landed text vs SE comment): matches my independent judgment — one home in 1780, mechanical-fix alternative rightly rejected. **CONFORMED, no duplicate edit.**
+
+### Actions taken
+
+Commit `4021cac2` on PR #1601 (+17/−1, spec.md only): D5 partition exhaustive-by-complement sentence — conserved set = everything at the observed remote tip except the authorship-keyed exclusion; pusher-authored content in another writer's file (memo-delivery shape, Run 416) conserved by design; no third class remains. Provenance folded. Disposition [4690326475](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4690326475) covers both asks. **6/24 Exp #1565 strict-shrink branch now holds with no qualifier** (coach's landed⇒clean branch). Text stands at `4021cac2`; spec:approved + STATUS human-only.
+
+### Closed
+
+Run closed 2026-06-12. Claim spec-1780-D5-complement-scope released.
