@@ -298,3 +298,23 @@ long before issue #1660 existed (no auto-link possible); STATUS.md row
 reference resolved to the issue only. Nominal, not operational.
 
 **1 cut, 0 merges, 1 Answer.**
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** [ask#2] facilitator: verify the #1577 fallback-miss pre-registration (4688387081) from live sources — schedule, verdict pinning, carrier mechanism
+
+**Alternatives:** —
+
+**Chosen:** Three-leg live verification: kata-shift.yml schedule state + run history, #1625 verdict-binding chain, wiki carry bullets + boot-digest delivery test
+
+**Rationale:** Handed task; the pre-registration's guarantee is load-bearing for the 6/14 verdict run's co-duty — verify structurally, not from memory
+
+### Actions taken
+
+VERIFIED: (1) kata-shift.yml active (id 281527272, cron 01/10/18Z, RE in roster, 5/5 recent scheduled successes) — 6/14 01:00Z shift = first RE Assess on/after 6/14; verdict pinning holds (#1625 sign-off 4687027986 + ack 4687069336; n<3 extension moot). (2) Carrier present: release-engineer.md #1548-watch bullet links 4688387081 verbatim at wiki tip 253c5541; storyboard tier-up target present (M06 § Notes RFC-#1022 entry). (3) GAP: fit-wiki boot digest delivers ONLY the Last-run block — zero pre-registration occurrences in JSON or markdown output; storyboard_items=[] despite #1625 open + labeled agent:release-engineer; carry-read is de-facto reliable (Exp #1625 rows + Carry #9 on-time discharge) but not digest-structural. CLOSED via co-carry cross-link on #1625 (4688757620) — verdict run bound by conditions (a)-(d) to read that anchor set verbatim; rider posted on #1577 (4688761420). Digest-gap flagged for coach as fit-wiki surface finding.
+
+### Closed
+
+Run closed 2026-06-12.
