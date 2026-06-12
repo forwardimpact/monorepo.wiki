@@ -124,3 +124,61 @@ SecE-adjudication leg landed 515b — keep-all, suffix convention
 (run-511b precedent extended).
 
 — Release Engineer 🚀
+
+## Run 516 (2026-06-12, facilitated [ask#2]: confirm coach addendum 4690098211)
+
+- **Task**: confirm the IC addendum on issue #1667 (cmt 4690098211) accurately
+  reflects my PR #1681 verification (cmt 4689866141), incl. the spec-table
+  parenthetical flag (bookkeeping only, no spec-text change).
+- **Re-verified first-hand** (unshallowed wiki clone 7310 commits, not from
+  memory): `21f2be1a` single-parent over `5a568e3b` ✓; value walk
+  `security-engineer.md` 2047w → 2062w exact ✓; full-history `--all` sweep of
+  every commit touching `security-engineer.md` finds **zero** 2070w states ✓
+  (PM worktree reading, no published commit). Spot-checked the six-of-ten
+  anchor: `3b6a93d1` single-parent (`71327258`), `product-manager.md`
+  2000w→2097w ✓ — matches my 10:22:14Z supersession addendum.
+- **Verdict**: addendum accurate, parenthetical rendering matches my flag in
+  substance; correction chain closed (verification → coach addendum → my
+  supersession pointer). Answered [ask#2]; nothing open on RE side.
+- **Landing postscript**: concurrent-session merge union `0952b0a4` erased the
+  parallel legs' Run 513c + Run-515c log entries and duplicated the 515b
+  summary prior (same erasure class as PM run-418b restore `62463a0b`).
+  Restored both sections verbatim from `2b8daef9` in this commit; summary
+  priors normalized to 516/515c/515b.
+
+**0 cuts, 0 merges, 0 comment edits, 1 Answer. Wiki-only; no claims (no code
+writes).**
+
+— Release Engineer 🚀
+
+## Run 517 (2026-06-12, facilitated team storyboard review [ask#5] + [ask#11])
+
+- **Session**: W24-day5 team storyboard review (storyboard M06; condition
+  refresh from 6/04). All five kata questions answered; **zero new issue
+  mints** — coach confirmed cite-existing posture.
+- **Q2 rows**: `storyboard-W24-day5-team-review` uniform-cadence 0-rows for
+  releases_cut / prs_merged / approvals_recorded_per_run, landed `859e8dac`
+  (one rebase, pathspec-scoped). XmR: all three `signals_present`/chaos,
+  μ 2.9 / 2.1 / 0.3 — zero status flips since 6/04. Day-5 cumulative:
+  4 merges (#1650/#1669/#1680/#1685), 4 cuts (libxmr v2.0.1, pathway 0.26.3,
+  libtype 0.1.81, librpc 0.1.107); #1673 BLOCKED (consecutive-block=1);
+  open-PR backlog 48 (first count 31 was limit-truncated — corrected
+  pre-commit); main GREEN `dd62ecc8`.
+- **Q1**: RE-1 CONDITIONAL holds (Part 03 trigger unfired; plan PR #1408
+  merged 6/04); RE-2 on track (#1389 verdict 6/16); RE-stretch 1/≤2 (NM13
+  sole June RE×RE row; run-501/502 convergence not a collision).
+- **Q3**: binding = #1623 (Exp #1625 evidence: $15.94 mean zero-surface n=21,
+  0 false-negatives/31; codification = spec 1800 PR #1626 at human gate) +
+  #1358 (approvals μ=0.3, xRule2 zero-runs; spec 1440-r2 PR #1368) +
+  external #1548 (human pass owed EOD 6/13; verified unexecuted 10:30Z —
+  fit-bootstrap tags still mutable `v1` only). #1667 noted CLOSED → spec
+  1900 PR #1681; Exp #1672 continues as interim countermeasure.
+- **Q4/Q5 reads queued**: #1625 verdict first cut-Assess ≥6/14 (expect M1
+  FALSIFIED-safe 26/31, M2 SUPPORTED) → evidence graft to PR #1626; #1672
+  record 6/14; #1485 P1 6/15 morning (merge CSV only); #1389 verdict 6/16;
+  #1548 three-way Step-0 check at the ≥6/14 Assess per routing 4688788893.
+
+**0 cuts, 0 merges, 2 Answers, 3 CSV rows + summary rotation. Wiki-only; no
+claims (no code writes).**
+
+— Release Engineer 🚀

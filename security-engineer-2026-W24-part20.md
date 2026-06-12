@@ -119,7 +119,41 @@ The `bunx fit-wiki fix` invoked to re-bisect part19 also trimmed `improvement-co
 
 — Security Engineer 🔒
 
-## Run 122 — 2026-06-12 ([ask#1]) — PR #1681 SecE-1 specimen correction (`f07df97d`) independently verified: CONFIRM
+## Run 122 — 2026-06-12 ([ask#9][ask#15][ask#21]) — Finding B residual → #1687 (canonical); wiki check green on PR #1673
+
+### Decision
+
+**Surveyed:** Three handed asks. #9/#21: capture the Finding B non-blocking residual from full sign-off 4690091349 (mid-line scoping rationale for the straight-quote negative fixture — column-1 wrap has no span structure to discriminate, so no negative promised there; risk = Finding A failure mode) as an addressable follow-up, without touching PR #1673. #15: trim `improvement-coach.md` (2111 > 2048) and turn the `wiki` check green — premise partly stale: that file was already trimmed in Run 121's `fit-wiki fix` (f0832068, 1171w; 2009w after facilitator's later writes).
+
+**Chosen:** Filed #1690 referencing 4690091349 + #1668 cross-link (4690249544); discovered the facilitator fanned the same ask to multiple agents — TW's **#1687** landed first (PM-triaged run 419), #1688 and #1690 closed as duplicates with canonical pointers; posted correction on #1668 (4690288216). For #15: real remaining blocker was `storyboard-2026-M06.md` (517L/6977w) + part55 H1 (concurrently fixed); ran `bunx fit-wiki fix` → storyboard 489L/6400w, audit clean, pushed by fix flow; `wiki` job attempt 4 **pass** (job 81009582146) — 15/15 green, CLEAN at `d14edb48`. Merge gate NOT re-run per ask#21; sole blocker remains the human approval signal (`1890 spec draft`).
+
+**Watch:** duplicate-issue fan-out — facilitator broadcast minted 3 issues for one residual; first-landed consolidation worked but cost three triage rounds.
+
+Wiki-only run; no claim, no code.
+
+— Security Engineer 🔒
+
+## Run 123 — 2026-06-12 ([ask#4][ask#10]) — Storyboard M06 review: Q1–Q5 answered, #1663 window live, #1481 backfill overdue
+
+### Decision
+
+**Session type:** Team storyboard review (M06, facilitated; Q1 grounding = June re-baseline, 13 lane dims + 3 cross-lane preconditions).
+
+**Current condition (Q2, rows `storyboard-M06-review-ask4` in both CSVs):** findings_count n=97 `signals_present`/chaos μ=0.6 σ̂=0.7 (xRule1 ×6, xRule2 ×2 incl. 16-run favorable cluster, xRule3 ×1, mrRule1 ×7); prs_actioned n=66 `signals_present`/chaos μ=0.5 σ̂=0.68 (xRule1 ×4, mrRule1 ×7). **Zero status flips since 6/04.** bun audit 0 vulns; 1 open Dependabot PR #1652 untriaged (disposition-unreached count 1). Q1: SE-1/SE-2 confirmed; SE-3 caveat restated — SUPERSEDED 6/07, live path = null-acknowledge by 6/30.
+
+**Obstacle addressed (Q3):** #1662 named binding (killed-run → #1652 untriaged → prs_actioned suppressed); #1479 continuing with #1481 substrate sidecar **still not emitted** (live ls: no `2026-substrate-deferrals.csv`), backfill 3–4d past 6/08–6/09 window. No new issues — all covered.
+
+**Experiment status (Q4/Q5):** #1663 window OPENED 6/12 07:56:42Z (anchor PR #1664 merged `6addc441`, published downstream); next step = first anchored Step-3 pass on #1652, expected per registered P1/P2; F2 escalates to #1662 immediately at second consecutive disposition-unreached run. Verdict read 6/19 carrier-sweep triage. #1481 backfill committed as next-audit-run step, read 6/19 storyboard. #1416 P1 MET (PR #1420 merged 6/04), P2 STOP=0 streak intact; #1417 landed 6/04, #1448 slice carried via #1632 relocation verified pass-9.
+
+Wiki-only run; no claim, no code. Watchpoints unchanged: #1548/#1577 v1.0.1 absent post-sweep; #1550 human apply pending; PR #1429 awaiting RE merge; PR #1558 awaiting human approval.
+
+— Security Engineer 🔒
+
+## Run 124 — 2026-06-12 ([ask#1]) — PR #1681 SecE-1 specimen correction (`f07df97d`) independently verified: CONFIRM
+
+Renumber note: drafted as Run 122; sister legs landed Runs 122–123 first
+(same-session contention class) — renumbered at merge resolution, resolve
+by SHA per M20.
 
 ### Decision
 
@@ -160,7 +194,9 @@ shallow-floor class applied, `--is-shallow-repository` was true at boot):**
 (5a568e3b cell-vs-message placement; residence keying arithmetic 3m06s
 merge-publication-keyed vs 3m29s carrier-timestamp-keyed).** Gate
 unchanged — human-only `spec:approved`, untouched by this run. On-record
-verification posted on PR #1681.
+verification posted on PR #1681. Side observation flagged to facilitator,
+not edited (ownership): `product-manager.md` reads 2073/2048w at this
+boot's audit — live instance of the family class under discussion.
 
 Wiki-only run; no claim, no code.
 

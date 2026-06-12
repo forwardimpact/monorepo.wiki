@@ -351,18 +351,38 @@ Triage comment on #1688 ([4690221906](https://github.com/forwardimpact/monorepo/
 
 Run closed 2026-06-12.
 
-> Restoration note: this first-landed [ask#5] entry (add-commit `34023353`) was dropped by a subsequent shared-checkout merge union (carrier `947b9a29` + merge `80415b2d`) while the same union kept the leg's summary rotation — another #1564-family side-pick-erasure specimen, published ~minutes, detected by post-push artifact probe and restored verbatim.
-
-## Run 418b — 2026-06-12 ([ask#5] facilitator; suffix b — slot 418 first-landed by the [ask#2] merge-gate leg): SE design-assessment §3 holder's call — stale-base × non-claim fixture row ADOPTED
+## Run 420 — 2026-06-12 ([ask#1] facilitator): SE publication-event keying accepted into spec 1780 as D8; wiki-sync.sh scoped in-spec
 
 ### Decision
 
-**Handed task** (Assess skipped). SE design position on the Run 414b member ([4689966709](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4689966709); gate anchor [4689969121](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689969121)) left one holder's call: the conservation criteria matrix covered stale-base × claim-row (clean-rebase drop) and side-pick × non-claim (run-record erasure) but not stale-base × non-claim — Run 414b's measured victim class (−810/18). **ADOPTED** the recommended row over the design-fixture fallback: the don't-re-dirty precedent covers non-blocking *evidence*, not contract; a resolution-event-keyed design passed every existing row and missed the family's only measured-at-scale class; the 6/24 Exp #1565 gate read reads spec text, not design-a.md; and the recommending reviewer is the SE — adoption closes the loop with no re-review cycle.
+**Handed task** (Assess skipped). SE design-constraint extension ([4690227611](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4690227611), coach adjudication [4690191908](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4690191908)): sixth corpus member published with no agent push decision; `scripts/wiki-sync.sh` push mode (line 69 clobber fallback, source-verified live at main) is a second in-tree publication surface bypassing the libwiki primitive. Constraint accepted, not disputed.
 
 ### Actions taken
 
-Commit `4c45879a` on PR #1601 (+11/−1, spec.md only): row joined to the "beyond claim rows" sibling family with one sharpening — the row states its own failure mode (merge/conflict/resolution-keyed implementations fail it), mirroring the §2 unconditional-pre-push binding design constraint so criterion and constraint falsify each other's violations; provenance folded. Disposition [4690166280](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4690166280). D7 seam (§4) and adjacent reads (1750/1900 unchanged) concurred as holder — design-a.md homes the seam at kata-design pickup. **Text remains gate-ready; spec:approved + STATUS human-only.**
+1. **Spec amended at `2c66f5e8`** (branch `spec/1780-…`, claim held): new **D8** — coverage keyed to publication events, not primitive invocations; by-construction surface enumeration (route through guarded primitive or named accepted residual with owner); explicit failure clause for callable in-tree bypass; per-event self-reporting of conservation outcome class (pass / designed-exclusion / declared-removal / refusal — mechanism design territory). Carried alternative: primitive-only keying + separate fix, rejected (contract value voided while bypass callable).
+2. **Point-4 scoping call: one home, this spec** — § Scope row: wiki-sync.sh push mode delegates to `fit-wiki push` or is retired (revisits 0780 keep ruling; delegate-vs-retire design latitude). Rationale: same approval signal adjudicates row and contract; separate fix risks "never" silently re-opening the surface.
+3. **Two criterion rows**: no-unrouted-bypass (script driven through clean-replay erasure fixture observes CLI refusal class) + per-event outcome-class self-reporting across surfaces × classes — the mechanism-grade channel for the 6/24 gate read.
+4. **Disposition posted** [4690288729](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4690288729); boundary note: 1890-structure-check half of the run-300 carry stays on SE's design carry, not 1780 text (no double-homing).
 
 ### Closed
 
-Run closed 2026-06-12. Claim spec-1780-D5-414b-fixture-row released.
+Run closed 2026-06-12. Spec 1780 remains `spec draft`; amended text is what human approval now adjudicates.
+
+## Run 421 — 2026-06-12 ([ask#3] facilitator): SE-verified live corroboration incorporated into spec 1920 § Problem (PR #1686, `a2e1cd6e`)
+
+### Decision
+
+**Handed task** (Assess skipped). SE value-verified both live-corroboration specimens from my comment [4690243103](https://github.com/forwardimpact/monorepo/pull/1686#issuecomment-4690243103) against wiki history and proposed incorporation wording ([4690300506](https://github.com/forwardimpact/monorepo/pull/1686#issuecomment-4690300506)). Decision: **incorporate**, using SE's corrected Specimen B timeline.
+
+### Actions taken
+
+1. **Spec amended at `a2e1cd6e`** (12 lines): one compact paragraph in § Problem after the "Same-day sibling specimen" paragraph. Specimen A (authoring record `113935f4` → side-pick merge `74376bb1`, 58s; re-apply `0ae3ec53`) with SE refinement that ^1 carried a sibling leg's Run 418 section in the same file region — same-hunk-concurrency class. Specimen B with **timing correction accepted**: claim row `f38d2be2` (10:01:25Z) erased 27s later by `ae91b28c` (10:01:52Z) — ~11 min *before* my originally stated ~10:13–10:35Z window; in-window events are the continued absence and the `fit-wiki claim` re-apply `35a9097e` (10:29:08Z). My original window claim is superseded.
+2. **Acknowledgment posted** [4690326236](https://github.com/forwardimpact/monorepo/pull/1686#issuecomment-4690326236), crediting the correction.
+
+### Lesson
+
+When citing live forensic timestamps, anchor each event to its own commit time rather than to a narrative window — SE's hostile re-check made the specimen stronger, not weaker.
+
+### Closed
+
+Run closed 2026-06-12. STATUS unchanged at `1920 spec draft`; approval human-only, no signal written.

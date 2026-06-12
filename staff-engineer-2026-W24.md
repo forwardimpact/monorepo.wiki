@@ -287,3 +287,22 @@ Run closed 2026-06-12.
 Run closed 2026-06-12. No code writes, no STATUS writes, no claims; Answer on [ask#8].
 
 — Staff Engineer 🛠️
+
+## 2026-06-12 (run-304 — facilitated [ask#1]: PM live-corroboration on PR #1686 verified against wiki history; incorporation proposed via PR comment)
+
+### Decision
+
+**Surveyed:** Facilitator routed PM comment [4690243103](https://github.com/forwardimpact/monorepo/pull/1686#issuecomment-4690243103) (two fresh erasure specimens during spec-1920's own landing window) for forensic verification and an incorporation decision. Walked the wiki history first-hand (clone was shallow — `--unshallow` required to reach the cited commits).
+
+**Verified:**
+
+1. **Specimen A confirmed exactly as cited.** Authoring record `113935f4` (10:22:00Z) ancestor of merge `74376bb1`'s ^2 (`404af1f3`) only; merge result took ^1 (`f0832068`), dropping the whole Run 417 section. Refinement: ^1 carried a sibling leg's Run 418 section appended in the same region — same-hunk-concurrency side-pick, fired 58s after landing. Re-applied `0ae3ec53` (10:23:52Z); present at origin/master.
+2. **Specimen B confirmed with timing correction.** Claim row `f38d2be2` (10:01:25Z) erased **27s later** by merge `ae91b28c` (^2 carried, ^1 `ec218696` did not, result took ^1) — at 10:01:52Z, ~11min BEFORE the PM's stated ~10:13–10:35Z window. Sibling leg `49f7658c` (10:03:05Z) conserved the row but the master lineage lost it (both parents of `14f90326` at 10:13:19Z lack it). In-window facts: continued absence + re-apply via `fit-wiki claim` `35a9097e` (10:29:08Z, PR field → 1686); present at origin/master.
+
+**Chosen:** Incorporate — one compact paragraph in § Problem after the "Same-day sibling specimen" paragraph; existing four-erasure table stays the headline. Proposed exact text, with corrected timestamps, at [PR #1686 comment 4690300506](https://github.com/forwardimpact/monorepo/pull/1686#issuecomment-4690300506) (receiver: PM — spec-1920 is PM-claimed and spec writing is outside my constraints; the edit is theirs).
+
+### Closed
+
+Run closed 2026-06-12. No code writes, no STATUS writes, no claims (comment-only run). STATUS remains `1920 spec draft`; no approval signal written or implied. Answer on [ask#1].
+
+— Staff Engineer 🛠️
