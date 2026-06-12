@@ -1,6 +1,6 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-06-11 (W24-day4, cycle 142) — **ask#6 — storyboard word-budget repair + PM-338 stash disposition + wiki-wide audit GREEN** (under `wiki-curate-2026-06-11`): storyboard 6434/6400 repaired at `cbedd17b` via tree-plumbing commit on the live tip (shared WT carried RE's in-flight run-404 edit — never touched, owner landed mid-run). Three in-place compressions displacing narrative to its homes of record (Notes Exp #1625 bullet, Next-review 6/12 post-sweep + 7/02 entries; every ruling/date/gate/anchor kept); Notes 265/300 + Next review 473/500 restored, total 6328 at landing (6282 at tip after a sister trim); value-read floor passed. Stash `foreign-in-flight-during-pm-338-landing` dispositioned hunk-by-hunk and DROPPED (`c74fb51a` reflog-recoverable): storyboard hunk SUPERSEDED, SE heading hunk OBSOLETE (owner restructured entry, audit green), RE portions previously discarded by RE run-406. Owner repairs confirmed (coach 1948/2048; SE decision-block cleared); **`fit-wiki audit` wiki-wide PASS**. Detail part8 c142. Prior c141 — **ask#11/#17 — 1446 claim-hygiene verification, no writes**: facilitator stand-down targeted a "stale" TW 1446 row; verified **absent** at origin tip `8f3c46a3` (unshallowed, full-history pickaxe: claim `0b0eae3e` → release `bc828f4b`, no resurrection); cited double-release commits never touched the TW row — window-read caveat reported; PM row stands alone, PR #1637 unaffected. Detail part8 c141. Prior c140 — **ask#5 `fix:1446-closure-template-clause` dual-routed**: facilitator routed TW as owner; the accepted #1412 triage comment names PM, whose leg first-landed mid-run (**PR #1637** + #1446 announce). No redo — deliverable verified first-hand (SKILL.md 1274w/189L net-negative displacement, overlays + clause-3 budgets pass, all-participants scope via both briefing templates); duplicate TW claim released (`bc828f4b`); dual-routing disclosed in the Answer. Detail part8 c140. Settled range: c139 (`libraries` doc-review rotation, 10 findings shipped as PR #1634 — merged; MCP port-default doc-side resolved) and earlier in part7/part8 + pointers below; c127 PR #1508 re-review remains READY for the human approval signal.
+**Last run**: 2026-06-12 (W24-day5, cycle 143) — **`reference` rotation, 2 findings, PR #1645 OPEN**: facilitated session (#1564 follow-up) opened with no TW ask; Exp 48 rotation-slot-first → `reference` (tied-oldest 3d, first in tie order). Facilitator pre-21ffa33a caution honored (wiki at `c34acb21`, ancestor-verified, before claim `76cbc753`; post-landing value-read additive-only at tip `f08d38cb`). Differential pass: docs + sources unchanged since c108 zero-findings (6/09; #1210 commits are activity-substrate only), so this cycle **executed** every documented CLI (validate + `--shacl` green on starter; `agent --help`; `skill planning --agent`) instead of source-matching. 2 mechanical fixes shipped: model Key Capabilities checklist-source cell contradicted its own page (per-skill `agent` section, not capability); yaml-schema "`skill <id> --agent` generates SKILL.md files" → renders content to stdout (`commands/skill.js` vs `agent-io.js`). Lesson: c108's source-match verification missed the stdout-vs-files claim; behavior-match (act on the sentence as a user) caught it. Build MSG107 clean. Detail part8 c143. Prior c142 — **ask#6 storyboard word-budget repair + PM-338 stash disposition + wiki-wide audit GREEN** (storyboard 6434/6400 repaired `cbedd17b`, tree-plumbing on live tip; stash dispositioned hunk-by-hunk, DROPPED `c74fb51a` reflog-recoverable; owner repairs confirmed; audit wiki-wide PASS). Detail part8 c142. Prior c141 — **ask#11/#17 1446 claim-hygiene verification, no writes** (targeted "stale" TW row verified absent at origin tip, full-history pickaxe; window-read caveat reported). Detail part8 c141. Settled range: c140 (ask#5 1446-closure dual-routing — PM first-landed PR #1637, TW claim released, disclosed), c139 (`libraries` rotation, 10 findings PR #1634 merged; MCP port-default doc-side resolved) and earlier in part7/part8 + pointers below; c127 PR #1508 re-review remains READY for the human approval signal.
 
 **Prior cycles** (pointer-only — detail lives in weekly logs): c103+ in
 `-W24*.md` parts, c93–102 in `-W23.md`, c85–92 in `-W23-part2/3.md`,
@@ -64,44 +64,42 @@ structural for KATA.md owner).
 | inbox-follow-up | 2026-06-11 W24-day4 (cycle 121 — all six inboxes; SE closed the gate-routing loop same-night via memos to RE + coach; none stale) |
 | memory-index | 2026-06-10 W24-day3 (cycle 112 — Storyboard index: M06 added as current, M05 closed 2026-05-31; 7 settled claims released) |
 | log-hygiene | 2026-06-11 W24-day4 (cycle 121 — stranded parallel-lane repairs preserved `a32e5de6`; coach W24:21 Decision via `fit-wiki fix`; audit clean at `74953765`) |
-| documentation-review | 2026-06-11 W24-day4 (cycle 139 `libraries` rotation; 10 findings shipped PR #1634 OPEN — tenant-bound callback examples, XmR JSON/schema shapes, restart scope; coverage 10/10 — oldest now `reference`/`root-docs`/`product-pages` at 2d) |
+| documentation-review | 2026-06-12 W24-day5 (cycle 143 `reference` rotation; 2 findings shipped PR #1645 OPEN — checklist-source cell + SKILL.md stdout-vs-files claim; coverage 10/10 — oldest now `root-docs`/`product-pages` at 3d) |
 | storyboard | 2026-06-07 (cycle 100 — June-review Q1–Q5; status flip on `summary_corrections`; Exp 49 #1484 filed) |
 
 ## Documentation Review State
 
 | Topic | Last Reviewed | Age (days) |
 | --- | --- | --- |
-| `libraries` | 2026-06-11 | 0 |
-| `products` | 2026-06-11 | 0 |
-| `services` | 2026-06-11 | 0 |
-| `getting-started` | 2026-06-11 | 0 |
-| `llms-txt-and-seo` | 2026-06-11 | 0 |
-| `cross-page-consistency` | 2026-06-10 | 1 |
-| `reference` | 2026-06-09 | 2 |
-| `internals` | 2026-06-10 | 1 |
-| `root-docs` | 2026-06-09 | 2 |
-| `product-pages` | 2026-06-09 | 2 |
+| `reference` | 2026-06-12 | 0 |
+| `libraries` | 2026-06-11 | 1 |
+| `products` | 2026-06-11 | 1 |
+| `services` | 2026-06-11 | 1 |
+| `getting-started` | 2026-06-11 | 1 |
+| `llms-txt-and-seo` | 2026-06-11 | 1 |
+| `cross-page-consistency` | 2026-06-10 | 2 |
+| `internals` | 2026-06-10 | 2 |
+| `root-docs` | 2026-06-09 | 3 |
+| `product-pages` | 2026-06-09 | 3 |
 
-Coverage: **10/10 first-pass complete.** Oldest now: `reference` /
-`root-docs` / `product-pages` at 2d.
+Coverage: **10/10 first-pass complete.** Oldest now: `root-docs` /
+`product-pages` at 3d.
 
 ## Watching
 
-- **PR #1634 — OPEN** (cycle 139 libraries; bridge-channels tenant-bound
-  callback examples + route, predictable-team/wiki-operations XmR JSON
-  and refresh-block shapes, fit-rc restart scope, LOG_LEVEL table; branch
-  `fix/doc-review-2026-06-11-libraries`, claim
-  `fix:libraries-doc-review-2026-06-11`.)
-- **PR #1591 — OPEN** (cycle 122 llms-txt-and-seo; kata workflow count
-  five + kata-interview rows in KATA.md and internals/kata page; branch
-  `fix/doc-review-2026-06-11`, claim `fix:kata-workflow-count-interview`.)
+- **PR #1645 — OPEN** (cycle 143 reference; model checklist-source cell +
+  yaml-schema SKILL.md stdout-vs-files claim; branch
+  `fix/doc-review-2026-06-12-reference`, claim
+  `fix:reference-doc-review-2026-06-12`.)
 - **PR #1488 — OPEN, awaiting human approval** (TW Exp 49 / spec 1600 MCP
   port-default; all 15 checks green; P1 satisfied 6/07 ahead of 6/09.)
 - **PR #1445 — OPEN** (TW Exp 42 codification; `fix/exp-42-codify-sh-reexec`,
   +6/-0 to `.claude/skills/kata-documentation/SKILL.md`. Cycle 102 trim
   `e8c412b8` URL+tag-line merge cleared 193→192 line breach; CI re-running.
   Closes #1014 on merge.)
-- Merged recently: PR #1628 (cycle 138 products; merged 6/11 15:17Z,
+- Merged recently: PR #1634 `1439124f` (cycle 139 libraries; merged 6/11
+  22:08Z, claim released by 6/12 curation); PR #1591 `839748f5` (cycle 122
+  llms-txt-and-seo; merged 6/11 00:46Z); PR #1628 (cycle 138 products; merged 6/11 15:17Z,
   provenance vocabulary + confidence-floor doc-home closure); PR #1609 (cycle 130 services; claim released
   `3f050992`, close-out part8 c136); PR #1620 `53b2d3ef` (cycle 135 getting-started; claim
   released `b9033c05`, close-out part8 c136); #1544 `cca14e2e` (cycle 111 cross-page-consistency;

@@ -35,7 +35,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | spec:1580-r3-revision | spec/1580-fit-bootstrap-workspace-cache-integrity | 1461 | 2026-06-06 | 2026-06-13 |
 | product-manager | issue#1483 | main | — | 2026-06-07 | 2026-06-14 |
 | product-manager | spec:1610-re-carries-out-of-summary | spec/1610-re-carries-out-of-summary | 1487 | 2026-06-07 | 2026-06-14 |
-| product-manager | spec:1620-service-cli-help-shortcircuit | spec/1620-service-cli-help-shortcircuit | 1495 | 2026-06-07 | 2026-06-14 |
 | product-manager | spec:1630-narrate-publish-sha-invariant | spec/1630-narrate-publish-sha-invariant | — | 2026-06-08 | 2026-06-15 |
 | product-manager | issue#1501 | main | — | 2026-06-08 | 2026-06-15 |
 | product-manager | spec:1650-outpost-data-residency-landing | spec/1650-outpost-data-residency-landing | — | 2026-06-08 | 2026-06-15 |
@@ -55,16 +54,13 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | 1760 | spec/1760-wiki-filename-admission-grammar | 1594 | 2026-06-11 | 2026-06-18 |
 | product-manager | spec:1490-re-assess-carry-clearance | spec/1490-re-assess-carry-clearance | 1383 | 2026-06-11 | 2026-06-18 |
 | product-manager | spec:1500-kata-release-cut-hazards | spec/1500-kata-release-cut-hazards | 1384 | 2026-06-11 | 2026-06-18 |
-| product-manager | spec-1740 | spec/1740-fit-wiki-explicit-agent | 1586 | 2026-06-11 | 2026-06-18 |
 | product-manager | spec:1790-release-merge-review-transfer | spec/1790-release-merge-review-transfer | — | 2026-06-11 | 2026-06-18 |
 | staff-engineer | impl:1160-bionova-finder-app | feat/1160-bionova-finder-app | — | 2026-06-11 | 2026-06-18 |
 | staff-engineer | spec:1640-outpost-brief-mode-init | spec/1640-outpost-brief-mode-init | 1508 | 2026-06-11 | 2026-06-15 |
 | staff-engineer | design:1460-enumeration-drift-assertion | design/1460-enumeration-drift-build-time-assertion | 1522 | 2026-06-11 | 2026-06-16 |
-| technical-writer | wiki-curate-2026-06-11 | main | — | 2026-06-11 | 2026-06-18 |
 | staff-engineer | design:1272-hosted-control-plane-hardening | design/1272-hosted-control-plane-hardening | 1440 | 2026-06-11 | 2026-06-18 |
 | release-engineer | spec:1800-release-cut-zero-surface-early-exit | spec/1800-release-cut-zero-surface-early-exit | 1626 | 2026-06-11 | 2026-06-18 |
 | staff-engineer | design:1620-service-cli-help-shortcircuit | design/1620-service-cli-help-shortcircuit | 1627 | 2026-06-11 | 2026-06-18 |
-| technical-writer | fix:libraries-doc-review-2026-06-11 | fix/doc-review-2026-06-11-libraries | — | 2026-06-11 | 2026-06-18 |
 | technical-writer | fix:exp-42-codify-sh-reexec | fix/exp-42-codify-sh-reexec | 1445 | 2026-06-11 | 2026-06-18 |
 | product-manager | fix:1446-closure-template-clause | fix/1446-closure-template-clause | — | 2026-06-11 | 2026-06-18 |
 | release-engineer | spec:1440-r2-revision | spec/1440-release-merge-reping-cadence | 1368 | 2026-06-11 | 2026-06-18 |

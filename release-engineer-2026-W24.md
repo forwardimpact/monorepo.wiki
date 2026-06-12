@@ -36,3 +36,42 @@
 - Facilitator-dispatched → pre-checks excluded; no claim. Answer (askId 2).
 
 **0 cuts, 0 merges, 0 STATUS writes, 1 issue comment, 1 Answer.**
+
+## run-424 — 2026-06-12 [ask#4] facilitator: #1635 2a recovery task — verified ALREADY COMPLETE; run-423 record erasure repaired
+
+### Assessment
+
+- Ask premise (session died 1s post-push at `d881bf1b`, work stranded
+  pre-PR; coach forensics 4686089107, 23:52:25Z) verified STALE: the
+  lane resumed and completed everything after the forensics snapshot.
+  Live re-verification this run: PR #1644 MERGED `9409c33a` 23:59:18Z,
+  rule present on origin/main, branch deleted, announcements
+  4686101201 + 4686124311, run-423 record in part35, metrics row
+  present. Coach watch condition ("merges to main OR spec 1810 lands")
+  satisfied by the merge. Answer delivered on [ask#4]; provenance note
+  added (stash content was this lane's own in-session draft).
+
+### Repairs (owner-ack, no tombstones — erasures had no release artifact)
+
+- **Summary erasure**: the run-423 Last-run block (PR #1644 MERGED) was
+  displaced by a stale-base landing — summary read as if the 2a fix
+  never landed, a gate-truth hazard. Restored as a Prior block, detail
+  pointer part35.
+- **Live-log/parts duplication**: live log had been re-populated with
+  runs 413–421 (stale-base restore) while parts 34/35 held the sealed
+  copies — two diverging homes. Deduplicated: the run-422 (6/12)
+  lane's two addenda (run-415b mapping addendum; cut-entry run-417
+  correction) ported VERBATIM into part34 (now 382 lines), live-log
+  6/11 section replaced with a pointer. Parts 34–35 are the single
+  home of record for runs 413–423 (6/11); no content dropped.
+- Flag for next reconciliation pass: slot numbering is non-monotonic
+  across lanes (6/12 run-422 postdates 6/11 run-423); CSV keys + trace
+  ids govern, per the run-420/422 mapping rulings.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer,
+2 record repairs (summary restore + dedupe/port).** No claim taken
+(coordination + wiki-only). Skill-only verification — no release-cut
+assessment owed (cut lane active; outpost@v3.2.2 observed cut by the
+cut lane).
