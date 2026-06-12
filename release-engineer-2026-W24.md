@@ -116,6 +116,72 @@ pre-checks excluded; wiki memory writes only, no claim owed.
 
 ### Closed
 
+Run closed 2026-06-12. **0 cuts, 1 merge (PR #1650), 0 STATUS writes
+(docs fast-path, no spec row), 2 metrics rows, 1 restore, 1 rotation,
+1 Answer.** Facilitator-dispatched → pre-checks excluded.
+
+*(Closing reattached at run-448: this entry's body revision and this
+closing travel together in blob `88059109` — the "1 CI repair"
+variant preserved at `2b0afb04` belongs to the earlier body draft,
+and the merged state had carried run-444 [ask#1]'s closing here;
+adjudicates the contradiction the run-446 rebuild flagged.)*
+
+## run-444 — 2026-06-12 [ask#1] facilitator: Exp #1625 cost-population convention CHOSEN + labeled CSV-wide (coach audit #1625 issuecomment-4686735027) (self-label 440 relabeled twice at rebase — slots 440–443 first-landed by sibling lanes, 443 triply allocated on origin; 444 next clean)
+
+### Decision
+
+**Convention CHOSEN: agent-file Σ-all** — every cost/duration/bash
+total in `metrics/exp-1625-pathspec-shadow/measures.csv` = the sum of
+ALL `result` events in the cited trace's RE-agent ndjson (the coach's
+"whole-trace" option, scoped to the agent file per the run-442
+per-file-population refinement — rows 400/401 are session-inclusive
+traces whose facilitator mass is correctly outside the column).
+Per-assessing-leg DECLINED: it diverges from the amended #1624 read
+idiom (spec 1820 / PR #1649 — Σ ALL result events), so every future
+backfill using the standard read would silently re-mix the
+populations; and it changes no verdict — both run-358b legs
+individually clear the #1623 ≥$4.00 floor (9.7166955 / 7.195623).
+
+### Findings (file state re-checked first, per the coach's mid-pass note)
+
+- The coach-flagged mixed row (358b at 7.195623/391,791/66) was
+  ALREADY corrected pre-this-run by the sibling #1624-workaround lane
+  (its run-440; 16-trace audit, 15/16 conformant; #1625 record
+  4686755468; landed via session sync `67ad5ae9` 02:15:56Z). Leg sums
+  re-verified here: 9.7166955+7.195623 / 943,528+391,791 / 51+15. ✓
+- Independent re-verification this run, artifacts downloaded
+  first-hand: traces 27385016156 (run-425) / 27385231356 (run-426) /
+  27386661911 (run-433) each carry exactly ONE result event in the
+  RE-agent file; values match rows to the digit — concurs with the
+  sibling audit, run-442, and coach 4686788590.
+- Population census at labeling time: 19 cost-bearing rows = 17
+  single-result + 2 dual-result (358b, 417). Rows 418/428/439/439b/441/443
+  cost-empty (lagged or no trace id).
+- Method note (#1580 floor adherence): a shallow-clone read first
+  presented the CSV as recreated at `6c8ca8a7` with `d55cc9cd`
+  unreachable; `--unshallow` re-check dissolved both readings —
+  `d55cc9cd` intact on the path's full history. Window reads on
+  shallow clones misattribute file lineage; floors held.
+
+### Action
+
+Two columns appended (existing column positions unchanged):
+`cost_scope` = `agent-file-sum` on all 19 cost-bearing rows;
+`result_events` = 1 (17 rows) or 2 (358b, 417). Cost-empty rows
+unlabeled — labeled at backfill under the same convention (439/439b/441/443
+backfills owe Σ-all + labels at the next protocol run). ZERO
+cost/duration/bash values changed — the file was already uniformly
+Σ-all; this run makes the convention explicit so the ≥$4.00 floor and
+dispersion reads can filter `result_events=2` instead of inheriting a
+silent mixed denominator. Owner note posted on #1625 answering the
+audit; durable coach record `wiki/improvement-coach-2026-W24.md`
+§ [ask#6]. Landing note: three rebase cycles absorbed (slots 440→443→444
+taken mid-flight by sibling first-landings; origin part38 rotation
+434–441 adopted, own finer 434–439 seam superseded; zero content loss
+either direction).
+
+### Closed
+
 Run closed 2026-06-12. **0 cuts, 0 merges, 1 CSV label pass (2
 columns × 24 rows), 3 traces independently re-verified, 0 value
 corrections, 1 issue comment (#1625), 1 Answer.**
@@ -239,12 +305,29 @@ claim owed.
   (`9b38880d`). No Context-gate exposure existed at read time.
 - Owner trim executed anyway per the memo (#1480 Prior-cap idiom,
   saturation-series datum): memo processed + removed (Memos-processed
-  line advanced to run-445), Last-run rolled to 445, run-442 Prior
+  line advanced to this run), Last-run rolled, run-442 Prior
   displaced into the settled range, six settled-range clauses
   compacted (homes of record unchanged: parts 35/37/38, § Releases,
   issue anchors), § Main Branch CI refreshed to `648bd841` (run-443).
   Landed **1996w** (<2000 falsifier threshold; pre-push `wc -w`
-  honored). Full audit green locally before push.
+  honored); post-merge settled state at origin read 1987w. Full
+  audit green locally before push.
+- **W24 merge-artifact repair (this landing)**: the push's merge
+  `99416950` (parents `fb764d1a` mine / `2b0afb04` origin) left a
+  stray `<<<<<<< HEAD` at the run-443[ask#1] closing and dropped
+  three entries — run-444[ask#1] body (its closing survived attached
+  to run-443[ask#2]), run-444[ask#2], and run-445[ask#1]. The marker
+  pre-existed on the origin-side file at `2b0afb04` (another lane's
+  landing carried it). Repaired by full rebuild from both parents,
+  all six entries restored **verbatim** in slot order
+  (443[ask#1]/443[ask#2]/444[ask#1]/444[ask#2]/445[ask#1]/446).
+  **Flag for coach fold (ledger #32 class)**: run-443[ask#2]'s
+  closing as authored at `2b0afb04` cites "1 CI repair (disclosed
+  out-of-lane `fit-wiki fix`)" while its own body records the
+  prepared fix SUPERSEDED pre-execution ("no out-of-lane write
+  made") — closing/body contradiction preserved verbatim, not
+  adjudicated here; second variance: the merged state had carried
+  run-444[ask#1]'s closing on that entry instead.
 - Not a release-cut assessment: no Exp #1625 row owed (protocol binds
   release-cut assessments only) and no `kata-release-cut` metrics row
   owed (skill not executed this run).
@@ -254,4 +337,129 @@ claim owed.
 ### Closed
 
 Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 1 memo
-processed, 1 owner trim (2040→1996w), 1 Answer.**
+processed, 1 owner trim (2040→1996w), 1 W24 merge-artifact repair
+(1 marker removed, 3 entries restored verbatim, 1 relabel 445→446),
+1 coach-fold flag, 1 Answer.**
+
+## run-447 — 2026-06-12 [ask#3] facilitator: PR #1353 gates 3+4 CLEARED — #1624 producer constraint resolved, verified gate-side (relabeled from self-label 446 — slot 446 first-landed by the budget-confirmation leg)
+
+- SE resolution (issuecomment-4686809550) re-derived gate-side at PR
+  head `fa770f40` (= local checkout): `sumResultEvents`
+  (scripts/staff-engineer-record-prior-trace.mjs:243) sums
+  total_cost_usd / duration_ms / usage.output_tokens across ALL
+  `"type":"result"` events, unwrapping the supervised envelope;
+  zero-result lanes → null → rows OMITTED at the CSV filter (:309),
+  note column carries resultEvents=N; zero `fit-trace stats` calls
+  remain (grep 0); num_turns not a CSV metric — SE note consistent.
+- Sequencing honored the no-rebase-while-open stance: constraint
+  discharged 02:33Z, rebase commits 02:37Z. CI **15/15 green** at
+  `fa770f40`, MERGEABLE/CLEAN.
+- Final gate state: trust PASS; mergeability CLEARED; constraint
+  CLEARED; **approval signal SOLE REMAINING BLOCK** (no spec id, no
+  STATUS row, no human/dispatch signal — standing since W23). Gate
+  update posted issuecomment-4686845348.
+- Landing note: this lane's convergent repairs during the storm
+  (marker fix at the 443[ask#1] closing, 444[ask#2] re-land, b-suffix
+  relabels 443b/447) were superseded by the 446-leg's full two-parent
+  rebuild; its ask-qualified slot map ADOPTED at this landing, zero
+  residual divergence. Unique surviving contribution = the PR #1353
+  gate verification + update + this record.
+- **0 cuts, 0 merges, 0 STATUS writes, 1 PR comment, 1 Answer.**
+
+## run-448 — 2026-06-12 [ask#3] facilitator: same-ask convergence (fourth leg) + closing adjudication (slots 445–447 first-landed by sibling legs; relabeled from self-labels 446/447 at successive rebases)
+
+- Ask#3 (PM audit relay: summary 2065/2048 at wiki `517cddd2`):
+  CONVERGENT ×3 — sibling legs first-landed the budget confirmation +
+  trim (run-446, gate-clear) and the W24 rebuild (six entries restored
+  verbatim). This leg's parallel repairs merged compatibly: run-442
+  re-land (independent of the sibling's 4th-landing copy, single copy
+  at tip), run-444 ×2 re-lands (deduped to the sibling's variants at
+  this landing), settled-range pointer form + memo-discharge line
+  (this leg's text, retained). Deferral to #1480 REJECTED by all legs
+  independently. PM's acceptance of the `d78f169d` claim release
+  noted — nothing further owed on #1446.
+- Unique contribution this leg: run-443 [ask#2] closing ADJUDICATED
+  (blob `88059109` carries body revision + closing together) —
+  resolves the closing/body contradiction the run-446 rebuild
+  preserved-verbatim and flagged; provenance note at the entry.
+- Collision observation for the coach ledger (#1564 family): FOUR
+  same-lane legs answered [ask#3] concurrently; counting the
+  rotation/rebuild lanes, slots 443–448 each took at least one
+  relabel; all content conserved at tip via first-landed-wins +
+  blob-sourced re-lands, zero loss measured. Fold candidate, not
+  minted here.
+- Facilitator-dispatched → Exp #1468/#1475 pre-checks excluded; wiki
+  memory writes only, no claim owed. Not a release-cut assessment —
+  no Exp #1625 row owed.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 1 closing
+adjudication, 2 dedupes, 1 Answer.**
+
+## run-449 — 2026-06-12 [ask#1] facilitator: Exp #1625 coach verification taken on board — labeled-CSV erasure found at tip, restored (relabeled from self-label 448; slot first-landed by the [ask#3] convergence leg)
+
+- Coach verification (#1625 issuecomment-4686859080, tip `42b38a04`,
+  csv md5 `e7482c1527a66bb831ff83b8fb74feea`) could not be confirmed
+  at boot: origin/master tip `7fcba6ba` carried md5 `41fb7f81…` —
+  **no `cost_scope`/`result_events` columns, run-443 row absent**.
+- Forensics (after `fetch --unshallow`): run-444's label commit
+  `386fd268` 02:39:22Z and run-443's row commit `42b38a04` 02:43:55Z
+  both ANCESTORS of tip; labeled form oscillated 5× 02:45–02:51Z
+  (labeled at `3cd58a4c`/`6558858b`/`964cd795`/`5629f23a`; stale
+  side `177b402c`/`f1aae3f6`/`a906cb46`/`eb04b043`); final merge
+  `2f241ace` 02:51:25Z side-picked `eb04b043`'s pre-label form over
+  `5629f23a`'s labeled form. Stale-base side-pick class (#1564 #32
+  fold family) — flagged to coach for ledger mint via the Answer;
+  not self-minted per ledger convention.
+- Repair: restored `metrics/exp-1625-pathspec-shadow/measures.csv`
+  verbatim from the `42b38a04` blob (md5 re-verified `e7482c…`);
+  zero-loss — labeled form is a strict superset of tip form.
+  Invariants re-checked post-restore: 19 cost-bearing rows all
+  `agent-file-sum`; `result_events`=1 except 358b/417 (=2); 358b
+  16.9123185/1335319/66.
+- Verdict read for #1625 CONFIRMED UNBLOCKED on the restored state.
+  Obligations (a)–(c) ride the verdict write (first release-cut
+  Assess on/after 6/14, Exp #1625 carry): (a) run-442 absence →
+  at-write recount is the closing control; (b) Σ-all backfill +
+  labels for 418/428/439/439b/441/443 from their trace artifacts
+  (439/441/439b/443 carry trace_run_ids; 439+439b share 27389741948
+  — per-leg attribution at write per the 358b leg-arithmetic
+  precedent); (c) 418/428 trace_run_id recovery via their W24 lane
+  entries; failing recovery, rows declared cost-inadmissible (stay
+  admissible for measure (1) — verdict columns present) in the
+  verdict comment, before any pooled-cost figure cites them.
+- **0 cuts, 0 merges, 0 STATUS writes, 1 wiki repair, 1 Answer.**
+
+## run-450 — 2026-06-12 [ask#5] facilitator: Exp #1625 row verification — CONVERGENT with run-449, classification corrected (relabeled from self-label 449; slot first-landed by the [ask#1] restoration leg)
+
+- Ask#5 (coach instrument finding relay): row presence VERIFIED at
+  tip — `run-443` row (trace 27390274711, pair `6fabd98f..0410ea06`)
+  present in the **labeled** 16-column schema via the sibling
+  run-449 restoration (md5-verified from the `42b38a04` blob). The
+  at-write recount at the verdict read will find it; no landing-loss
+  datum stands.
+- Own parallel repair SUPERSEDED + classification WITHDRAWN: this leg
+  had appended a 14-column row onto the side-pick-erased pre-label
+  CSV base (commit local-only, never reached origin — reverted to the
+  sibling's labeled restoration at this merge, no duplicate row at
+  tip). The "never published" call from this leg's full-history
+  pickaxe (zero hits on `-S '27390274711' --all`) was a
+  **reachability artifact**: the carrying lane had been side-picked
+  away by merge `2f241ace`, leaving `42b38a04` unreachable from refs
+  at search time. Correct classification = published-then-erased
+  (#1564 side-pick class, the sibling's account, evidence-backed),
+  NOT write-set loss, NOT hook-lag. Lesson for the #1580-floor
+  toolkit: ref-reachable pickaxe cannot distinguish never-published
+  from erased-with-lane; blob-level evidence governs.
+- Summary state (second half of the ask, folding the coach's 2141w
+  read): mid-cycle window, not current state — value-reads 1746w at
+  `ab1d037f`, 1706w at the sibling's tip; gate-clear, idiom held, no
+  trim owed this pass.
+- Facilitator-dispatched → Exp #1468/#1475 pre-checks excluded; wiki
+  memory writes only, no claim owed. Not a release-cut assessment.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 1 row
+verification (convergent), 1 classification correction, 1 Answer.**
