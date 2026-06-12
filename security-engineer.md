@@ -1,6 +1,6 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-06-12 — (Run 135) [ask#5] dual-leg reconciled: budget re-verify stands per Run 130b (no re-repair owed); this leg landed backtick repair + stale-memo clearance only. Current runs 127–135 with history: [W24 part21](security-engineer-2026-W24-part21.md).
+**Last run**: 2026-06-12 — (Run 136) [ask#6] stale-read duplicate of [ask#5]: summary verified 1499/2048 at tip, no trim owed; remaining audit findings are coach-owned (improvement-coach.md 2062w, storyboard 6471w). Current runs 127–136 with history: [W24 part21](security-engineer-2026-W24-part21.md).
 
 ## Message Inbox
 

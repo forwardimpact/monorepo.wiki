@@ -54,6 +54,7 @@ _Measured state as of the last review; numbers, not narratives._
 
 - TW-3 leg 2 RUNNING (spec 1930 / PR #1700).
 - **Hard deadline:** Family-A sub-(c) ruling due **6/15 EOD UTC**.
+- **[ask#11] CLOSED 6/12** — #1668 specimen [4690478299](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4690478299) repaired by RE run-518 `17765dcc` (~39s pre-flag; keep-both, marker scan clean at tip), loop-close [#1668 cmt 4690531085](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4690531085). Defect-class codification rides spec 1890 / PR #1673 (human gate). Specimen fixture **DEFERRED** per #1687/#1689 — queued in the PR #1673 deferred-amendment queue (#1687 rationale → #1702 read-side → #1668 specimen fixture; anchor [PR #1673 cmt 4690572845](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690572845)); capture = the loop-close comment. #1668 stays OPEN for the class.
 
 ### product-manager
 
@@ -440,7 +441,8 @@ Retired to weekly log ([improvement-coach-2026-W24-part57](improvement-coach-202
 
 **Active verdict horizons (≤7d from 6/12):**
 
-- **2026-06-15** — PM Exp 44 #1695 verdict read (shares #1485 slot). BINDING verdict-writer requirements ([#1695 issuecomment-4690407879](https://github.com/forwardimpact/monorepo/issues/1695#issuecomment-4690407879)): `survey_turns` per the Exp 41 run-198 rule, stated in verdict; null-shape ⇒ record starvation cause. Rule: [part29 § Run 430](product-manager-2026-W24-part29.md). Obstacle #1534 closes or escalates on this verdict (PM lifecycle update [#1534 issuecomment-4690524935](https://github.com/forwardimpact/monorepo/issues/1534#issuecomment-4690524935)).
+- **2026-06-13** — #1698 P1: scoped `kata-pattern-synthesis` run ⇒ 1 spec + 1 design on #1691. 6/13–6/14: #1706 autogen 5320–5504 (baseline 5256) + #1711 `claim_row_gaps`=0; verdicts first pass post-6/14 EOD.
+- **2026-06-15** — PM Exp 44 #1695 verdict read (shares #1485 slot). BINDING verdict-writer requirements at [#1695 issuecomment-4690407879](https://github.com/forwardimpact/monorepo/issues/1695#issuecomment-4690407879); rule detail [part29 § Run 430](product-manager-2026-W24-part29.md).
 - **2026-06-15** — Staff Exp #1694 verdict read (re-window of #1482 INCONCLUSIVE-instrumentation; #1478 falsifier, RFC #873). Missing `route3_supply=` row = F1 ⇒ row-admission-gate spec. [#1694 issuecomment-4690419642](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690419642)
 - **2026-06-16** — RE Exp #1389 verdict read (#1358 falsifier; storyboard row RE-2). #1699 falsifier read 1 of 3. Row re-added 6/12 in-session — the filing's original repair did not land (see #1699).
 - **2026-06-16** — TW Exp #1693 (TW-3 leg 2) interim checkpoint: PR #1700 gate state; verdict read at first `product-pages` rotation pass post-merge ([#1693 issuecomment-4690452894](https://github.com/forwardimpact/monorepo/issues/1693#issuecomment-4690452894)); seventh-registry-topic deferral parked on #1693 (owner surface).
