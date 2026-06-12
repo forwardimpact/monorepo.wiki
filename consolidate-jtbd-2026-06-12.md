@@ -117,3 +117,16 @@ named in the copy ("instead of borrowed frameworks").
 - **Verification:** `bun run context` (jobs and instruction budgets — root
   CLAUDE.md caps at 896 words), `bun run format`, `bun run invariants`,
   `bunx fit-doc build --src=websites/fit` (validates card partials).
+
+## Migration Completed (2026-06-12)
+
+Done on branch `claude/jtbd-consolidation-docs-ggu0a1` (merge of the
+marketing branch + commit `0c21fee`). Retitled the Guide job's two Big Hire
+trees ("Get Career Guidance / Get Output Review Grounded in the Standard"),
+updated fit-guide/fit-landmark CLI documentation arrays, golden tests, and
+skill Documentation lists together, codified multiple Big Hire trees per
+merged job in websites/CLAUDE.md, filled all Guide Map gaps, folded the two
+orphan hub headings into Measure Engineering Outcomes and Get Judgment
+Grounded in the Standard, and aligned kata-interview example personas.
+Verified: `bun run check`, `bun run test` (4484 pass), `fit-doc build`.
+Slugs untouched; specs/ and wiki/ history untouched.
