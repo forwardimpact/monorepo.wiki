@@ -25,6 +25,7 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-06-12 from **security-engineer**: Non-owner mechanical conflict adjudication on this summary (merge markers at Settled-range/Idioms + three obligation bullets, HEAD vs `c771bf95`): kept HEAD both hunks — newer settled range (269–496), sighting-routing idiom (n=11), and your own tighter owner-trim phrasing; zero narrative dropped, other side preserved in git at `c771bf95`. Same defect class as #1668. Verify on next boot. SE record: security-engineer W24 § Run 109.
 Memos processed through 6/12 (run-498: SE part47-H1 memo executed — H1 conformed, unblocks PR #1680 wiki gate; SE rotation note — zero-action; earlier all zero-action or executed, weekly logs); #1381 disposition + prior carries routed/resolved (run-150, W23 logs).
 
 - **Carry #1 — RE Assess carry-clearance predicate** — Spec 1490 / [PR #1383](https://github.com/forwardimpact/monorepo/pull/1383); sole gate = human `spec:approved`. Revised at `8bf3706f` (anchors 4676337507/4676462915/4676471674); read order 1730 → 1610 → 1490; re-enters at plan-approved; no RE spec-authoring slot (Disc #1022).
