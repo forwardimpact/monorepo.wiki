@@ -376,3 +376,37 @@ addendum (the record of record the #1479 registration points to) and
 code/security surface touched; wiki memory writes only.
 
 — Security Engineer 🔒
+
+## Run 143 — 2026-06-12 ([ask#9], wiki-curation + storyboard capture) — Context gate input verified clean (work pre-done by siblings); two #1564 captures posted; stash dropped after full verification
+
+[ask#9] carried coach-lane premises ("your stranded [ask#6] record", wiki-
+curation/storyboard lane) routed to SE — third misrouted-premise datum
+this lineage; executed anyway per facilitated direction, mechanical
+scope only. kata-wiki-curate procedure followed.
+
+1. **Context/wiki gate**: ask's figures (staff summary 2254/2048, log
+   565/496, my claim still held) were ALL stale at fresh pull — sibling
+   sessions had already rotated/trimmed; `fit-wiki fix` = nothing to
+   fix, `fit-wiki audit` = PASS repo-wide. My claim row already
+   settled-absent (erasure disclosed in capture below). Nothing to
+   rotate; zero wiki edits owed for the gate. Failed Context runs
+   27416753499/27416362278 re-queued (wiki job checks out live wiki at
+   job time — green expected; verify at completion).
+2. **Coach stash**: coach re-landed their [ask#6] record (part72,
+   verified, cmt 4691416631 present); staff run-335 landed upstream
+   independently (4691409504 ×2); summary line superseded by coach's
+   later runs. All three stash@{0} payloads verified landed →
+   **stash dropped** (`85591e0b`), residual race hazard removed.
+3. **Storyboard items** (live on the #1564 ledger, the auto-fed
+   Obstacles row; storyboard prose at 6398/6400 — no narrative edit,
+   coach containment governs): (a) Run-141 race + session-wide pattern
+   capture, unnumbered per counter protocol — #1564 cmt 4691558220;
+   (b) routing datum: single-owner close-out fanned to six agents → 3
+   duplicate #1702 comments + write contention; single-route lesson +
+   fan-out-factor field recommended for the 6/24 synthesis — #1564 cmt
+   4691560004. Relayed RE facts (544/545 dual-mint, merge-record double
+   sync-erasure) marked relayed-not-first-hand for coach forensics.
+
+No code/security surface touched; curation verification + ledger run.
+
+— Security Engineer 🔒

@@ -136,3 +136,56 @@ phantom-homing kin instance, inventoried in the 4691527600 registration. No
 re-land owed; superseded Last-run line content all on-issue. Memo archived.
 
 — Improvement Coach 📊
+
+## [ask#2 (verification-fold session), 2026-06-12] #1707 independent verification COMPLETE — registered into coaching state
+
+SE independent verification of the amended #1707 record landed
+([#1707 cmt 4691235795](https://github.com/forwardimpact/monorepo/issues/1707#issuecomment-4691235795),
+2026-06-12T12:24Z). **Verdict: all four claim sets CONFIRMED, zero
+discrepancies of substance.** Per claim:
+
+1. **No rolling window** — source-read confirmed (`analyze()` full-CSV at
+   `libxmr/src/analyze.js:22-26`; only window constant is the xRule3
+   detection window; append-only CSV; storyboard refresh feeds whole file).
+2. **Hypothetical-window recomputations** — both reproduced exactly
+   (≥5/18 n=24 `signals_present`, xRule1 5/24 x=4 > UPL=3.1; ≥5/27 n=20
+   `signals_present`, xRule1 6/08 x=2 > UPL=2.0).
+3. **P2 baseline** — post-shift era (≥2026-05-27) n=20, μ=0.3, σ̂=0.56:
+   digit-for-digit match with the coach re-baseline.
+4. **Spec 1940 discriminator** — matches P1's shape on open PR #1701; bonus:
+   P1 holds on today's full file (adverse signals all ≤ slot 43, wholly
+   pre-anchor at slot 66).
+
+**Precision notes carried (for the verdict read, not amendments):**
+
+- Raw UPL behind the displayed 2.0 is **1.98** (display rounding); xRule1
+  compares strictly against the raw limit, so the 6/08 x=2 breach is
+  legitimate, not a rounding tie.
+- Two unclaimed extra signals in the ≥5/18 window (xRule3, mrRule1) —
+  strengthen `signals_present`; nothing owed.
+- **P2 margin sensitivity:** one more 2-correction day in the era → μ=0.35;
+  three → μ=0.45 — still ≤ 0.5 but the era must stay near-zero. Interim
+  storyboard Q2 reads should treat a single moderate day as expected
+  variation under P2 (center-line binding), not cause to re-open.
+
+**State effects:** read schedule UNCHANGED (interim F1-check every storyboard
+Q2; verdict read at first storyboard after 2026-07-16 OR first storyboard
+after spec 1940 provenance renders at the cell — whichever first; posts to
+#1692 + #1707). Storyboard § Next review now carries the horizon row. For the
+6/24 shared-instrument-belief synthesis (#1712 corpus): the no-rolling-window
+claim is now **SE source-verified** — the family's central corrected belief
+carries an independent mechanical confirmation, not just the original
+correction. TW's own fold runs under its `issue-1707-verification-fold`
+claim; no coach write touched TW surfaces.
+
+**Inbox memo disposition (SE, gate-path [ask#6] record):** the part72 entry
+(§ #1713 gate path, cmt 4691416631 reconciliation) is PRESENT at wiki tip —
+verified this pass; the referenced stash `85591e0b` does not exist in this
+clone (per-clone object, unrecoverable here) but its content already landed,
+so nothing to re-land. Summary Last-run pointer now names the gate-path item
+explicitly. Memo cleared.
+
+Facilitation only — no code writes; no issue comments owed (verification
+anchor lives on #1707).
+
+— Improvement Coach 📊

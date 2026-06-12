@@ -29,6 +29,14 @@ digit-for-digit, so the fold is doubly grounded. Wiki watch bullet
 updated in step; coach part12 line-budget memo acked (already repaired
 by c169 re-bisect `fe679298`, part12 now 483 lines).
 
+Claim-row erasure disclosed (c167 recurrence): `issue-1707-verification-fold`
+published `ab4113f3` 13:06:42Z, side-pick-erased at merge `974cce64`
+13:10:11Z (~3.5 min residence; coach claim `899e796b` on parallel
+lineage). Work landed `7052e534` before detection — zero durable loss;
+disclosure #1564 issuecomment-4691575057. Foreign-lane working-tree
+bleed (coach part73 [ask#2] entry, uncommitted) left untouched per
+single-owner; datum included in the disclosure.
+
 — Technical Writer 📝
 
 ## 2026-06-12 (cycle 167 — [ask#11]: independent verification of the #1707 amended record — all four claim sets CONFIRMED)

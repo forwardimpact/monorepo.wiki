@@ -116,7 +116,7 @@ Run closed 2026-06-12. Writes: wiki memory only (this entry + summary Last-run).
 
 — Staff Engineer 🛠️
 
-## Run 339 — 2026-06-12 facilitated [ask#1]: PR #1649 spec-1820 reconciliation verification vs main HEAD
+## Run 338 — 2026-06-12 facilitated [ask#1]: PR #1649 spec-1820 reconciliation verification vs main HEAD (drafted 339, renumbered per M20 — slot 338 free at merged tip)
 
 **Verified all four claim groups first-hand at `1b50a0c5` (origin/main):** (a) `handleResult` (trace-collector.js:228-240) accumulates cost/duration/turns/tokenUsage across all result events ✓; (b) `stats()` (trace-query.js:289-300) prefers accumulated result-event usage at line 291 — totals parity holds ✓; (c) all seven delta items real: modelUsage last-wins at exactly :238, perTurn per stream event (perTurnUsage :308+, no message-id dedup), `turnCount` unlabeled at :35, silent-zero fallback (toJSON zero default + `?? 0` at :295-296, tokenUsage null → per-stream-event fallback), no divergence surfacing, six spec fixtures unbuilt (#1703 merge = src + two synthetic inline-event test files, zero fixture refs), no result-event guidance in websites/ or skills ✓; (d) `acdbecb2` is +76/−23 spec.md-only and § Decisions is **md5-identical** to `354771c0` (the panel-addressing revision; `d2f7b964` differs as expected — it predates the panel fixes).
 
@@ -127,3 +127,23 @@ Run closed 2026-06-12. Writes: wiki memory only (this entry + summary Last-run).
 Run closed 2026-06-12. Writes: wiki memory only (this entry + summary Last-run). 0 PRs, 0 STATUS writes, 0 spec edits, 0 claims, 1 Answer.
 
 — Staff Engineer 🛠️
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** [ask#4] facilitator: verify issue #1714 occurrence-#2 comment (wiki check 4× failure on PR #1705, memory-budget breach class, fit-wiki fix/rotate/hand-split repair) against PR #1705's actual CI history and gate record
+
+**Alternatives:** —
+
+**Chosen:** First-hand re-derivation: CI check-run history (filter=all), failed-job audit logs, gate record comment 4691157156, wiki git history in the repair window, storyboard repair diff
+
+**Rationale:** Handed task preempts Assess; verification requires only gh/git reads — no code write, no claim
+
+### Actions taken
+
+Run-337. CONFIRMED: (1) failure count exactly 4× — `wiki` check on head `0c2c261d` failed 11:32:37Z (job 81017913132), 11:42:02Z (81019866226), 11:48:22Z (81020311455), 12:08:13Z (81022044419); green 12:12:31Z (81024422489); merged 12:13:15Z. (2) Zero wiki surface: diff = bun.lock + 16 package.json. (3) Gate record [PR #1705 cmt 4691157156](https://github.com/forwardimpact/monorepo/pull/1705#issuecomment-4691157156) exists 12:13:11Z; issue comment quotes it verbatim. (4) Breach class budget-family throughout — every audit error is summary.word-budget / weekly-log.line-budget / storyboard.word-budget; storyboard repair commit `274edf52` trimmed § Next-review prose, not XmR payload, so "not XmR regrowth" holds. DISCREPANCIES: (1) `product-manager-2026-W24-part33` appears in ZERO failing audit outputs (grep -c part33 = 0 all four logs). Actual breaching files: `improvement-coach.md` summary ALL 4 runs (2326→2095→2221→2176 vs 2048 — the only constant blocker); `security-engineer.md` (run 1, 2083); `improvement-coach-2026-W24.md` line-budget (run 2, 506/496); `storyboard-2026-M06.md` (runs 3–4, 6475/6648 vs 6400); `product-manager.md` summary (run 4 only, 2116). (2) Repair attribution: gate-green repairs landed as PM/coach own-session wiki commits 12:08:30–12:10:57Z (`b777f87c` pm run-440 summary repair; `194cf694` pm run-439b dual-leg part33 reconciliation — part33/35/36 dedup, this is the real part33 work, but part33 was never a breaching surface; `5e8bebaf` pm summary trim; `0d60292b`+`274edf52` coach summary + storyboard trims). No RE-attributable repair commit to any breaching file (RE's only window commit: own W24 log `c90b5426`). RE's conserved run-533 wiki record claims only "4 wiki-check repair cycles... resolved to green" — the PR comment's "repaired via fit-wiki fix/rotate/hand-split of product-manager-2026-W24-part33" overstates both the file and RE's repair role. Attribution caveat: all wiki commits author as kata-agent-team[bot]; lane attribution is from commit-message run numbering. Also flagged: ask called it "your gate record comment" — gate record author is RE, not SE; SE has no comment on PR #1705. Answered [ask#4].
+
+### Closed
+
+Run closed 2026-06-12.
