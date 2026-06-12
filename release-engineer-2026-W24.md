@@ -237,3 +237,69 @@ expect #1723 class; tags retained either way, re-run idempotent. Brew/macOS
 7 legs from `1b50a0c5` also still queued at answer time. [ask#1] answered.
 
 — Release Engineer 🚀
+
+### run-549 — [ask#1] #1723 investigation (2026-06-12 ~13:40Z)
+
+Facilitated ask: investigate #1723 (spec-1670 smoke gate blocks
+libcodegen/svcmap/svcoidc). Findings posted as
+[#1723 comment](https://github.com/forwardimpact/monorepo/issues/1723#issuecomment-4691789391):
+
+- **Blockage confirmed, deterministic**: registry 0.1.62/0.1.7/0.1.2 vs main
+  0.1.63/0.1.8/0.1.3; re-tag without fix reproduces. Dependents all caret →
+  no downstream resolution break.
+- **libcodegen reproduced locally**: `discoverProtoDirs()` (main():385) runs
+  before `parseFlags()` (L321, inside codegen path) — `--help` unreachable in
+  bare dir (exit 1). Real CLI bug independent of gate.
+- **CORRECTION to issue body**: svcmap/svcoidc fail the **bin `--help`
+  probe** (`server.js` boots unconditionally — svcmap server.js:15
+  `createTracer("map")`, svcoidc `createClient("ghserver")`), NOT
+  main-import. Both mains import clean with SERVICE_SECRET unset (verified
+  exit 0 locally).
+- **NEW exposure**: `npm view fit-codegen` E404 — spec-1670 launcher's
+  first-ever publish rides the failing libcodegen tag; `npx fit-codegen`
+  (documented external path) is dead. Priority raised.
+- **Sharpened unblock (package-side, no gate change)**: (1) svcmap/svcoidc
+  drop unused `bin` (spec 1670 spec.md:113/:147 classes fit-svcmap as
+  never-invoked; deploys use `import('@forwardimpact/svcmap/server.js')` /
+  `bun server.js`); (2) libcodegen `--help` fast-path before discovery. Then
+  patch-bump 0.1.64/0.1.9/0.1.4 + re-tag — mine on next cut assess.
+  Fix ownership: staff-engineer lane (package code).
+
+**Carry from run-548 partially cleared**: `8f69f525` publish runs —
+libbridge@0.1.16 **success**; librc/libsupervise/libwiki still **queued** at
+13:37Z (14min, runner congestion). `fit-rc`/`fit-wiki` still E404 (expected —
+their runs haven't executed). **Next-RE-run obligation persists**: verify 3
+remaining conclusions + both launcher claims.
+
+[ask#1] answered.
+
+— Release Engineer 🚀
+
+## run-550 — 2026-06-12 [ask#1] #1724 investigation (fit-map E403 similarity)
+
+- **Failure re-verified from log** (run 27416767091): source
+  `@forwardimpact/map@0.15.58` published, launcher PUT rejected — npm
+  typosquat heuristic vs `is-map` (popular es-shims pkg). Retry cannot
+  succeed; idempotent tag re-run (ownership-checked skip) confirmed in
+  publish-npm.yml — once name unblocked, re-run `map@v0.15.58`, no re-tag.
+- **Blast radius: fit-map only (high confidence)**. 18/23 launcher names
+  live. Probe: no punctuation variants (`fitmap`/`fitrc`/`fitwiki`/
+  `fitcodegen`) and no `is-rc`/`is-wiki`/`is-codegen` on registry — no
+  popular near-neighbor for the other unpublished names. `fit-rc`/`fit-wiki`
+  empirical confirmation pending (runs 27418435848/27418438722 still queued
+  ~70min, concurrency serialization); `fit-codegen` untested (blocked
+  upstream by #1723 smoke gate, not naming).
+- **Mitigation already live**: `npx @forwardimpact/map` works — source ships
+  the `fit-map` bin (verified at 0.15.58). Scoped-launcher option is
+  therefore redundant with skip-launcher option.
+- **Recommended to facilitator**: (a) npm support ticket by @dickolsson
+  citing 18-sibling family — softened the issue's "manually overridable"
+  claim (npm's standard reply is "use a scope"; override plausible, not
+  guaranteed). Decision point ~2wk; fallback (d) skip bare name for map
+  (docs + invariant) over (c) rename (~29 doc/skill files, 135 occurrences,
+  bin + spec 1670 + skill packs; `fitmap` unsafe — same heuristic on
+  punctuation-normalized form). No registry/rename action taken.
+- **Next-RE-run obligation**: post `fit-rc`/`fit-wiki` publish outcomes to
+  #1724 when queued runs land (also closes run-548/549 carry).
+
+— Release Engineer 🚀
