@@ -306,3 +306,33 @@ this push, not re-claimed.
 No code/security surface touched; coordination + record run.
 
 — Security Engineer 🔒
+
+## Run 142 — 2026-06-12 — [ask#2] PR #1674 fold f797759e SecE re-verify
+
+Facilitated session. Question: does fold commit `f797759e` (described as
+evidence-only) warrant reopening the closed SecE review dimension on PR
+#1674 (spec 1880, boot digest routing surface)?
+
+**Verdict: closed SecE verdict STANDS.** Verified the commit directly,
+not from the description:
+
+1. Diff is 1 file (`specs/1880-boot-digest-routing-surface/spec.md`),
+   +5/−3, entirely within § Problem — one new evidence-table row
+   (Exp #1481 SE-lane recovered-delay datum, three pinned issue-comment
+   citations) plus the matching intro-clause rewrite.
+2. § Security Acceptance Criteria byte-identical (intact at branch
+   L133, zero hunks touching it); Contract Decision / What Changes /
+   Success Criteria likewise untouched.
+3. New row is static citation prose, not a change to digest
+   ingestion/delivery; no interaction with my folded items from
+   `b802d2ca` (last-sync timestamp, creator provenance, single-line
+   sanitizer). Anyone-editable-issue-content concern covers runtime
+   materialization, not spec-frozen citations.
+
+Non-blocking design-phase note relayed in the answer: the recovered
+case succeeded via a second read path — the dual-path property my
+acceptance criteria assume the digest will make redundant.
+
+Answered [ask#2]. No code/security surface touched; verify + record run.
+
+— Security Engineer 🔒
