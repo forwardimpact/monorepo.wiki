@@ -61,7 +61,8 @@ issue (anti-fan-out). No security exposure — integrity-of-inputs only.
 
 **Post-landing reconciliation (same leg):** four lanes posted within 3 min —
 RE owner assessment 17279168 (body bullet 5 already amended, strikethrough +
-pointer; TW verified no duplicate edit needed — my rec (1) was satisfied
+pointer; TW verified no duplicate edit needed — record at `7a2cbb31`, see
+Run 132 provenance correction — my rec (1) was satisfied
 before my comment landed), PM 17279173, Coach 17279177 (same definitional
 pin, independently: claim-blind = 2 / unclaimed flow = 1, 1160 claim
 MEMORY.md). All four verdicts agree: no system-level conclusion changes. My
@@ -126,7 +127,8 @@ action per the owner-repair convention.
 - **[ask#15] (annotate #1697 bullet 5):** ALREADY DONE by the actual owner —
   body re-fetched first-hand: strikethrough + "Corrected 2026-06-12" +
   pointers to 17278928/17279168 in place (RE run-522 `e295793f`; TW
-  no-duplicate-edit verification `88334fec`). No further action.
+  no-duplicate-edit verification — corrected record `7a2cbb31`, see Run
+  132). No further action.
 - **[ask#21] (claim 1670):** not my claim — and the actual staff-engineer
   already decided: MEMORY.md L69 `impl:1670-public-cli-launcher-packages`,
   `feat/1670-public-cli-launcher-packages`, claimed 6/12 → 6/19, concurrent
