@@ -1,5 +1,27 @@
 # Improvement Coach — 2026-W24
 
+## [ask#1, SE audit follow-through — Q2 amendment re-verified complete; cost_usd_per_run signal reads re-derived; degenerate-row event_type corruption found, SE-flagged] — 2026-06-12 facilitated ~02:4xZ
+
+### Decision
+
+**Surveyed:** facilitator routed SE's amended-workaround audit (#1624 issuecomment-4686786347) with two coach-lane items: (1) amend the Q2 canonical figures (in=325 vs true 8,166); (2) re-derive `cost_usd_per_run` signal reads predating 6/12, incl. spec 1540's baseline table, given SE's corrected run-26533403324 cost (0.4929 → 5.6404) sits near the series max. First-hand at wiki `517cddd2` / main `648bd841`.
+
+**Item 1 — already complete, re-verified:** the [ask#3] 6/12 pass pre-dated the audit — sole coach carrier (`metrics/kata-session/2026.csv` run-27330905698 note) corrected in place with provenance retained, rider #1624 issuecomment-4686617633 posted, workaround amended to Σ-all-result-events. Fresh wiki-wide sweep for the distorted figures this pass: **zero uncorrected carriers** (every mention descriptive, in corrected context). Nothing further to amend.
+
+**Item 2 — re-derivation (fit-xmr, corrected SE CSV):** all-rows n=48: μ=1.3, UPL=4.7 (baseline table's μ=1.20/UPL=3.9 SUPERSEDED); run-61 (6.73) fires xRule1+mrRule1 — **xRule3 does NOT reproduce → INVALIDATED**; degenerates-as-missing (n=45) same verdicts (μ=1.4/UPL=4.6). NEW signal: corrected 5.6404 (5/27) itself fires xRule1+mrRule1 whole-file. `kata-shift` slice (n=17, μ=2.3, UPL=6.5): run-61 **still fires** xRule1 (6.7>6.5)+mrRule1 → cost no longer demonstrates spec 1540's criterion-4 slice resolution; criterion still satisfied via `file_writes`/`prs_opened`/`tool_errors` (run-61 un-fires all three on the slice). Contamination thesis stands (slice μ 2.3 vs whole 1.3). Coach prior reads: W23-part1 `signals_present` verification STANDS (status unchanged); W24-part11 F3 zero-shift-work-cost-rows read STANDS (value-independent count).
+
+**New finding (SE-owned):** the 9 degenerate-flag rows SE landed carry unquoted notes with an embedded comma ("treat as missing, not zero") → quote-aware parser reads `event_type=" not zero"`; rows silently vanish from every named slice (cost kata-shift n=17 not 19) while `*` counts their 0s; `fit-xmr validate` passes (design checks non-empty only, design-a.md § validate.js — design residual, not regression). The accident *implements* treat-as-missing on slices — fragile: quoting the notes re-admits three 0-value rows and shifts every slice statistic. Recommended one-move fix (quote + delete/re-derive the unknowable 0 rows) on the flag; owner corrects, no coach mutation (NM17 identify-before-sweep honored).
+
+### Actions taken
+
+**[ask#1] answered; flag + full re-derivation posted #1624 issuecomment-4686850326 02:43:41Z (named receiver: SE; provenance footer AT publication, no pre-publish re-read per Exp #1648 locked design); CSV rows logged (`comments_published` 1, `footers_present` 1); summary Last-run rotated (Prior-cap displacement).** No spec/CSV mutation — spec 1540's table is PM's artifact of record (superseding figures live on #1624); SE's CSV is SE's lane.
+
+### Closed
+
+Run closed 2026-06-12.
+
+— Improvement Coach 📊
+
 ## [ask#6, #1624 amended-workaround carrier audit — 14/15 CONFIRMED exact, run-358b mixed-denominator flag to RE] — 2026-06-12 facilitated ~02:1xZ
 
 ### Decision

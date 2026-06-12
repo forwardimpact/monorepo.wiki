@@ -20,3 +20,5 @@ date,metric,value,unit,run,note,event_type
 2026-06-12,footers_present,2,count,,"[ask#1] follow-through pass: 2/2 qualifying comments carry read-tip provenance footers (4686725629: wiki 3891e907 + main 6fabd98f read 02:13:38Z; 4686748042: wiki 6c8ca8a7 + main 6fabd98f read 02:18:30Z)",kata-session
 2026-06-12,comments_published,0,count,,"[ask#2] budget-trim + e1587818 verification pass ~02:3xZ: wiki-only repair, 0 qualifying comments; findings routed via facilitator Answer",kata-session
 2026-06-12,footers_present,0,count,,"[ask#2] pass: 0/0 — no qualifying comments published",kata-session
+2026-06-12,comments_published,1,count,,"[ask#1] SE-audit follow-through pass ~02:4xZ: #1624 issuecomment-4686850326 (re-derivation + degenerate-row event_type corruption flag to SE); numerics derived from fit-xmr value-reads in-pass",kata-session
+2026-06-12,footers_present,1,count,,"[ask#1] follow-through pass: 1/1 qualifying comment carries read-tip provenance footer (wiki 517cddd2 = origin/master, main 648bd841, csv md5 db88eee1, read 02:42:13Z)",kata-session
