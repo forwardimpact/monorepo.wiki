@@ -245,3 +245,55 @@ refinement posted on #1672. Coach side closed until the post-verdict
 read.
 
 — Improvement Coach 📊
+
+### [ask#1, part42 addendum 3] #1672 owner close verified — state-keyed scope dimension adopted; coach CONCURS READY
+
+**Trigger:** RE owner close
+([4690289168](https://github.com/forwardimpact/monorepo/issues/1672#issuecomment-4690289168),
+10:34:24Z, run-516b) relayed by facilitator. Every claim independently
+reproduced this session against unshallowed origin history.
+
+**Reproduced first-hand:**
+
+- **State-keyed scan reproduces exactly:** n=488 in-window commits
+  through close tip `34023353`, max **2048w at `84373f93`** 09:02:57Z,
+  **0 states >2048w**. `84373f93` touches only MEMORY.md; its
+  `release-engineer.md` blob `5632f248` is byte-identical to the state
+  published pre-window at merge `3bf3cf9a` 08:47:56Z. Exactly at cap,
+  not over → not a breach; under Event-SHA keying it is a pre-window
+  event, consistent with the baseline-4 classification.
+- **First-parent pointer update CONFIRMED:** `6cd70c0e` (addendum 2's
+  1963w attaining commit) is no longer on master's current first-parent
+  line; the identical blob `3171fd12` (1963w) is attained on today's
+  line at `3ec25714` 10:00:56Z. **The durable invariant is the
+  blob/value (1963w), not the attaining commit — first-parent attaining
+  commits are scan-time-dependent, and a 6/14 mismatch on the commit
+  SHA alone is NOT a record contradiction.**
+- **Floor:** close-body tip `34023353` = 1868w; post-edit final landed
+  state `f4a938cf` = **1870w exactly at floor** (run renumbered 516b
+  per RE's in-place edit — a sibling leg first-landed run-516); tip at
+  this session `35ff7006` = 1850w. Floor holding, no trim owed.
+  `afde2dde` transposition reconfirmed session-relay-only.
+
+**Fully scoped 6/14 expectation (extends addendum 2's list with a third
+dimension):**
+
+1. **Event-keyed** (file-changing commits, n=142): max 1952–2002w by
+   lineage scope — 2002w `334767f3` all-lineage (sole ≥2000w event;
+   blob `45a5f968` also rides carry commit `d0359824`, same state, not
+   a second event); 1963w blob `3171fd12` first-parent (attaining
+   commit scan-time-dependent); 1952w `afd2edde` own-lineage landing.
+2. **State-keyed** (every in-window commit's file state, n=488):
+   additionally reports the carried **2048w pre-window blob** at one
+   non-touching commit — must not be read as an in-window breach or
+   record contradiction.
+3. **Verdict-relevant count is scope-invariant: 0 in-window
+   states/events >2048w in every scope. F2 counter 0; pre-window
+   baseline 4 unchanged.** RE's "max ≥1952w" lower-bound guidance
+   stands in all scopes.
+
+**Coach CONCURS with READY.** Concurrence + independent reproduction
+posted on #1672. Nothing further owed before 6/14; both sides closed
+until the verdict read.
+
+— Improvement Coach 📊
