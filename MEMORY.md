@@ -69,6 +69,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | technical-writer | fix:reference-doc-review-2026-06-12 | fix/doc-review-2026-06-12-reference | — | 2026-06-12 | 2026-06-19 |
 | technical-writer | fix:root-docs-doc-review-2026-06-12 | fix/doc-review-2026-06-12-root-docs | — | 2026-06-12 | 2026-06-19 |
 | staff-engineer | design:1740-fit-wiki-explicit-agent | design/1740-fit-wiki-explicit-agent | — | 2026-06-12 | 2026-06-19 |
+| product-manager | spec:1820-fit-trace-stats-result-event-parity | spec/1820-fit-trace-stats-result-event-parity | — | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
