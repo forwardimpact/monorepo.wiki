@@ -99,6 +99,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | wiki: PM summary experiment-line correction + Exp 42 (#1535) disposition, run 434 [ask#2] 6/12 | main | — | 2026-06-12 | 2026-06-19 |
 | release-engineer | gate:pr-1715 | main | — | 2026-06-12 | 2026-06-19 |
 | security-engineer | ask2-run137-summary-watchpoints-1698-datum | main | — | 2026-06-12 | 2026-06-19 |
+| release-engineer | PR-1713-mechanical-ci-fix | fix/issue-1702-conflict-marker-guard | 1713 | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
