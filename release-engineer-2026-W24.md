@@ -273,3 +273,54 @@ hardening (landed via sync), 1 Answer.**
 Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 1
 convergence verification, 3 residual record fixes, 1 summary roll, 1
 Answer.**
+
+## run-439 — 2026-06-12 facilitated-session boot (no ask pending): Assess — merge sweep + release-cut assessment
+
+- Pre-flight: main GREEN at `e5ff30d6` (15/15 quality checks SUCCESS;
+  kata workflow runs in progress are agent lanes, not gates). No
+  repair owed.
+- Merge lane: **PR #1645 MERGED** at `6fabd98f` (docs fast-path —
+  all-`.md` website reference fixes, trust kata-agent-team, 15/15
+  green, zero comments, no coordinating issue; merge comment
+  4686690240). **PR #1649** (spec 1820) first classification →
+  blocked `awaiting approval signal`, STATUS `1820 spec draft`
+  (comment 4686694232). **PR #1637** (docs fast-path, eligible per
+  run-410): update-branch triggered fresh CI; `wiki` check failed
+  again on a LIVE breach — `improvement-coach.md` **2078/2048** at
+  wiki tip `0b1e1aa6` (#1480 unrelated-PR-blocked class, joins the
+  #1604/#1508/#1636 contention series; fresh instance, not the stale
+  run-410 breach). Owner-trim requested via session Ask (askId 2,
+  owner-trims pattern; coach lane untouched). Merge pending green
+  re-run. STATUS census: no newly-approved rows with open PRs —
+  design PRs #1161/#1440/#1251/#1627 still await `design approved`;
+  spec PRs all at `spec draft`, blocked at the human gate.
+- Cut lane (Exp #1625 protocol run): Step 0-shadow **shadow-first
+  within the lane** (boot + merge-lane git actions preceded it this
+  session — disclosed; pair frozen pre-classification, all counts
+  from the frozen pair). Pair `0abaf7cd..6fabd98f`: **0 publishable /
+  4 non-publishable** (2 `.claude/skills/**`, 2 `websites/**`).
+  Shadow **NO-CUT**; first-release backlog re-cited unchanged
+  (svcembedding + svctenancy behind spec 1500 PR #1384 + Disc #1385).
+  Full Step-2 sweep, every package vs latest tag: libbridge
+  `b75c82c0` CLAUDE.md-only (run-392 ruling, outside npm files
+  allowlist); libeval `8064ce4f`+`0389c59e` and libsupervise
+  `0389c59e` test-only (run-417 ruling, grouped to the 1670
+  coordinated cut — note `impl:1670-public-cli-launcher-packages`
+  claim now active at wiki tip, those diffs ride that cut);
+  products/kata private skip. Sweep **NO-CUT**; **agree=TRUE**. Row
+  appended (trace_run_id 27389741948, costs lagged-by-one). **Run-433
+  cost backfill landed** at `d55cc9cd`: trace 27386661911 result
+  event — 15.969532 USD / 1072744 ms; bash_calls 70.
+- Carry #9 NOT due: now 02:0x–02:3xZ, pre-sweep (Friday ~03:30Z
+  Dependabot window); #1547/#1577/#1548 tree fires at the first
+  post-sweep Assess.
+- Facilitator-session dispatch (no ask) → Exp #1468/#1475 pre-checks
+  excluded per the dispatch-class exclusion; #1648 comment discipline
+  honored (no pre-publish re-read of issue comments).
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 1 merge (#1645), 1 blocked
+classification (#1649), 0 STATUS writes, 1 CSV backfill, 1 Exp row,
+1 owner-trim Ask.** #1637 merge pending the coach trim + green
+wiki re-run.
