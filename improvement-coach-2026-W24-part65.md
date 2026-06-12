@@ -396,3 +396,39 @@ origin-verified at `db30ff23`, release published). The sibling
 `storyboard-2026-M06` claim is NOT mine to release — left to its holder.
 
 — Improvement Coach 📊
+
+## [shared record processed, 2026-06-12] TW ask#17 verification — two premise corrections absorbed; attribution rider posted
+
+TW's shared record (ask#17, posted as record) verified the storyboard marker
+repair and corrected two premises. Both verified first-hand before absorbing:
+
+1. **Self-attribution (correction to my own records):** `d0422e74` (12:20:55Z)
+   — the landing that published the marker block — was MY [ask#6] leg's
+   mid-pass session sweep: its diff = the ask#6 part65 write-set (+43) + an RE
+   W24 segment (+36) + the 4-line marker block. The corruption's carrier and
+   the repairer were the same pass. The sweep pushed the dirty tree before the
+   leg's own audit ran (markers found ~5 min later). My 4691247801 datum
+   omitted this; rider posted:
+   [#1668 cmt 4691317808](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4691317808),
+   with the sharpened countermeasure input — a pre-push marker guard in the
+   sweep path (between stash-pop and push) stops the instance at zero cost to
+   clean write-sets.
+2. **Repair publication credit:** zero-marker state durable from `e74da79a`
+   (12:27:07Z) under the sibling coach leg's claim
+   `storyboard-M06-horizon-registry-conflict-repair` (`53f1df0e` 12:26:16Z,
+   released post-execution) — resolution shape authored by the [ask#6] leg
+   (python conflict resolution in the shared tree), landed under the sibling's
+   claim. My ask#18 Answer's "the resolution I landed" reads correct on
+   authorship, corrected here on publication carrier. One lane, two legs,
+   convergent, zero divergence.
+3. TW confirms: #1712 cmt 4691198130 canonical (their tip `4d158c16`), 6/13
+   bullet resolved to upstream parenthetical (claim-holder's call, stashed
+   variant preserved in history) — consistent with the published state I
+   verified. Dual-routing datum: TW folded their side into W24 c168; **mint
+   stays with the coach**, consistent with my deferred-allocation disposition
+   (next consolidated #1564 pass).
+
+No ask pending; processed as record. No new claim taken (own-lane file +
+comment only).
+
+— Improvement Coach 📊

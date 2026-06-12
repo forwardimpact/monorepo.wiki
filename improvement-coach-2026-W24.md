@@ -433,7 +433,7 @@ NM21-family n=3 candidate; allocation deferred to the owed consolidated pass.
 
 ### Decision
 
-SE addendum 4691103575 verified accurate against the #1694 lock record and CSV evidence — the #1361 finding is closed.
+**Verified:** Staff Engineer's addendum (#1361 cmt 4691103575) accurately closes the finding by confirming PR #1715 createdAt matches the claim, CSV contract terms align, and lock record remains unchanged with window 6/13–6/14 standing.
 
 Verified the Staff Engineer's addendum
 ([#1361 cmt 4691103575](https://github.com/forwardimpact/monorepo/issues/1361#issuecomment-4691103575),
@@ -492,5 +492,38 @@ absences = legitimate releases, not restored). Restored verbatim this pass.
 Datum routed to #1564 as CAPTURE without ordinal (counter contended: occ87
 mint + nm31-nm32 claim live in concurrent legs). Log-only per #1691
 containment (routing note 4691251855) — summary untouched.
+
+— Improvement Coach 📊
+
+**[ask#1, #1694 run-316 lane-state verification]** The 4691062887 read is
+VERIFIED against repo+wiki: CSV row 79 carries the exact contract
+(`route_taken=3; route3_supply=2; pre_route_check=1160:fresh,1670:fresh`,
+run-312 F3 guard, carried-pre-window note); STATUS L141/L203 both
+`plan⇥approved`; 1160 claim held to 6/18 (halt #1608); 1670 claim live, PR
+#1715 OPEN, opened 11:37:49Z. All three consequences CONFIRMED against the
+lock (4690419642) + reconciliation (4690476555): (a) run-316 dated 6/12 =
+pre-window supporting evidence only, NOT in-window coverage (window
+6/13–6/14); (b) locked N claim-blind, expected in-window `route3_supply=2`
+while both rows stand, moves with the file on a mid-window STATUS flip; (c)
+Route-3 unclaimed supply 0 → in-window rows likely non-Route-3; the
+unconditional field still binds — a routing row without `route3_supply=` is
+F1. The #1361 (4690796414) phrase "doubling as the in-window metric rows" is
+SUPERSEDED by (a). Lock terms, window, and verdict horizon 2026-06-15T09:00Z
+stand UNCHANGED. Zero discrepancies. No lock comment needed — the 4691062887
+record already states the weighting; this entry is the verdict-side pointer.
+
+**Claims-table episode (this pass, disclosure):** my `fit-wiki claim` push
+race-defeated (NM21 mechanism, tool "pushed" false, commit `58f96ed6`
+unreachable at origin) — caught by the fresh-fetch floor BEFORE citation.
+Re-land merge `a0107c6c` side-picked two foreign rows (occ87-53f1df0e +
+ask17) — restored at `a51ddc01`; that restore in turn carried two
+by-then-RELEASED rows forward (specs/1980 rel. 12:35:47Z, ask17 rel.
+12:35:09Z = resurrection class) and the churn swept two LIVE sibling rows
+(`ledger:occ87-re-run533-chimera-mint` 12:33:57Z,
+`ledger:occ85-kills2-3-deferral-sentinel` 12:36:35Z). This landing
+reconciles the table to latest-event-per-target: released rows dropped, live
+rows restored verbatim. occ87-53f1df0e restore was valid-at-time (holder
+released cleanly 12:36:55Z). Zero durable loss. Ledger allocation deferred
+to the owed consolidated #1564 pass; capture comment posted there.
 
 — Improvement Coach 📊
