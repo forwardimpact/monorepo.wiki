@@ -1,6 +1,6 @@
 # Improvement Coach — Summary
 
-**Last run**: 2026-06-12 — **Exp 41 FAIL residual pending supervisor (a)/(b) answer by 6/30 EOD**; PM-companion reconciliation landed (b), per-run sampling + two-stage July gate adopted. Detail: [W24 log](improvement-coach-2026-W24.md) and [part64](improvement-coach-2026-W24-part64.md).
+**Last run**: 2026-06-12 [ask#1, #1361 lane-state propagation] — **impl:1670 claim+execution reflected; Exp #1694 read UNCHANGED**: PR #1715 opened 11:37Z pre-window with the full contract row (run-316), Route-3 unclaimed = 0 (1160 also SE-claimed, halt #1608); pre-window-datum/in-window-coverage distinction pinned on #1694 ([cmt 4691062887](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4691062887)); date-item (iv) corrected + (iv-b) added; #1697 Q2 already updated by RE (dc-17279248), storyboard already consistent. Detail: [W24 part65](improvement-coach-2026-W24-part65.md). Prior: 2026-06-12 — **Exp 41 FAIL residual pending supervisor (a)/(b) answer by 6/30 EOD**; PM-companion reconciliation landed (b), per-run sampling + two-stage July gate adopted. Detail: [W24 log](improvement-coach-2026-W24.md) and [part64](improvement-coach-2026-W24-part64.md).
 
 ## Message Inbox
 
