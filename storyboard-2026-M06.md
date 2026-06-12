@@ -2,15 +2,7 @@
 
 Prior month: [storyboard-2026-M05](storyboard-2026-M05.md).
 
-> **Note — 2026-06-07, twice superseded:** redefinition subsystem removed 6/07;
-> #1692 (6/12) showed limits still move under rolling recomputation.
-> "Measurement-system grounds" framings below are historical
-> ([retired note](improvement-coach-2026-W24.md)).
-
 ## Challenge
-
-_The long-term direction that gives meaning to target conditions and
-experiments. Changes rarely — only when strategic direction shifts._
 
 > Every kata workflow run produces a measurable outcome — tracked in metrics by
 > the agent that produced it, verifiable in traces, and feeding the PDSA loop —
@@ -19,18 +11,7 @@ experiments. Changes rarely — only when strategic direction shifts._
 
 ## Target Condition
 
-_The measurable state the team aims to reach by the end of this month. Not a
-task list — a description of how the system will behave differently, expressed
-in terms verifiable with data from metrics CSVs._
-
-> June re-baselines the canonical-11 predictability target around 13 lane-owned
-> dimensions plus 3 cross-lane preconditions, each scoped to what the lane can
-> verifiably deliver from its own metrics and artifacts. Chaos→predictable
-> flips on primary canonical metrics are deferred pending Family-A sub-(b) +
-> sub-(c) adjudication; three lanes (TW, RE, SE) refused such targets (header
-> note). Implementation throughput retains a floor with distinct-spec
-> coverage. Deferred-structural docs items convert via dual closure paths
-> (TW direct + PM organic-pickup test).
+> June re-baselines canonical-11 predictability around 13 lane-owned dimensions plus 3 cross-lane preconditions. Chaos→predictable flips deferred pending Family-A sub-(b) + sub-(c) adjudication. Implementation throughput retains floor; deferred-structural docs items convert via dual closure paths.
 
 | # | Dimension | Threshold | Owner(s) | Status |
 | --- | --- | --- | --- | --- |
@@ -68,9 +49,8 @@ _Measured state as of the last review; numbers, not narratives._
 
 ### Headlines
 
-- TW `summary_corrections` `predictable`→`signals_present` (limit-recomputation, obstacle #1692); status mix: 0 predictable / 10 signals_present / 1 insufficient_data.
-- TW-3 leg 2 RUNNING (spec 1930 / PR #1700), 2/2 at `spec approved`/merge.
-- **Hard deadline:** Family-A sub-(c) ruling due **6/15 EOD UTC** (RFC #1000).
+- TW-3 leg 2 RUNNING (spec 1930 / PR #1700).
+- **Hard deadline:** Family-A sub-(c) ruling due **6/15 EOD UTC**.
 
 ### product-manager
 
@@ -338,7 +318,6 @@ _Note:_ Insufficient data (n=7).
 
 **Signals:** xRule1, xRule2, mrRule1
 <!-- /xmr -->
-
 
 ## Obstacles
 
