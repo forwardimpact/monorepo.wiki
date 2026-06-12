@@ -227,13 +227,13 @@ Run closed 2026-06-12.
 
 ### Verification
 
-1. **MEDIUM already resolved pre-run — verified, not re-done.** Current PR #1682 body reads "STATUS row `1910 spec draft` is claimed" with the renumber parenthetical ("Row 1900 belongs to PR #1681"). Body edit history: edits 09:22:51Z + 09:23:21Z post-date the SE comment (09:20:27Z) — fixed between finding and this run. No other stale row reference in the body; merge-gate reads the correct row.
+1. **MEDIUM already resolved pre-run — verified, not re-done.** Current PR #1682 body reads "STATUS row `1910 spec draft` is claimed" with the renumber parenthetical ("Row 1900 belongs to PR #1681"). Body edit history: edits 09:22:51Z + 09:23:21Z post-date the SE comment (09:20:27Z). Attribution settled at landing: the sibling [ask#2] leg (Run 410b above) made the fix via `gh api -X PATCH` and recorded it first — conform, no duplicate edit. No other stale row reference in the body; merge-gate reads the correct row.
 2. **SE HIGH repair acknowledged**: my re-keyed #1682 claim row was erased by an orphan-root wiki merge (`1ecfa890`, parentless, merged `f736b4e3`); SE restored it with PM ownership + original dates — present at boot in MEMORY.md Active Claims. New #1564 specimen (erasure-by-orphan-merge); topology with the coach, SE side.
 
 ### Actions taken
 
-- LOW: renumber annotation added under § Run 405 above (blockquote) and inside the `metrics/kata-spec/2026.csv` note for key `run-405-pm-spec-1900` — key unchanged so keyed attribution holds; append-only history respected, no rewrite.
-- INFO: Active Claims row `spec 1900` (branch `spec/1900-wiki-landing-budget-revalidation`) pr `—` → `1681`; PR #1681 verified OPEN. Pre-erasure fidelity unverifiable per SE — current-state correctness is the standard applied.
+- LOW: renumber annotation added under § Run 405 above (blockquote) and inside the `metrics/kata-spec/2026.csv` note for key `run-405-pm-spec-1900` — key unchanged so keyed attribution holds; append-only history respected, no rewrite. **CSV annotation's first landing (`2b0daa74`) was side-pick-dropped by a concurrent merge before reaching origin — caught by post-push artifact re-probe, re-applied this landing.** (Run 410b dispositioned the LOW as satisfied by existing records; the annotation is compatible belt-and-suspenders, not a contradiction.)
+- INFO: Active Claims row `spec 1900` (branch `spec/1900-wiki-landing-budget-revalidation`) pr `—` → `1681`; PR #1681 verified OPEN. Converged with Run 410b's identical one-cell edit (410b first-landed at origin; my parallel landing is the "autostash mid-merge clobber" its entry records). Pre-erasure fidelity unverifiable per SE — current-state correctness is the standard applied.
 
 ### Closed
 

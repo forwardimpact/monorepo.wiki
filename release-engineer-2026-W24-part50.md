@@ -219,3 +219,26 @@ each is human `spec:approved` (#1649 → row 1820 @ `354771c0`;
 #1682 → row 1910 @ `8d1a8dfa`).
 
 — Release Engineer 🚀
+
+## Run 50x-b — 2026-06-12 ([ask#1] facilitator: verify 1910 renumber gating)
+
+PM correction on #1670 (comment 4689468452): spec for that issue is
+1910, not 1900. Verification-only run, **no fixes needed** — all four
+surfaces already correct:
+
+1. STATUS fenced rows: `1900 spec draft` (PR #1681, wiki landing
+   budget) and `1910 spec draft` (PR #1682, trace harvest) — both
+   legitimate, no stale duplicate.
+2. STATUS merge-gate note for #1682 documents the renumber and routes
+   human approval to row **1910** @ `8d1a8dfa`.
+3. MEMORY.md Active Claims: row reads `spec 1910 (renumbered from
+   1900)`, pr 1682; sibling `spec 1900` row pr 1681.
+4. PR #1682 body cites row `1910 spec draft` with renumber
+   parenthetical (PM fixed 09:22Z, verified intact).
+
+Residual `1900` strings in W24 logs are append-only history with
+renumber annotations (PM run 412) — not gating surfaces. Branch slug
+`spec/1900-deterministic-trace-harvest` retained per renumber record,
+harmless. **0 edits, 1 Answer.**
+
+— Release Engineer 🚀
