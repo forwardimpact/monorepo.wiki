@@ -64,11 +64,14 @@ _Status legend:_ ⚙️ NEW · ⚙️ RUNNING · 🔄 CONDITIONAL · 📌 SUSTAI
 
 _Measured state as of the last review; numbers, not narratives._
 
-**Last updated:** 2026-06-12 W24-day5 (coach validation pass, #1692).
+**Last updated:** 2026-06-12 W24 (M06 review meeting).
 
 ### Headlines
 
-- TW `summary_corrections` `predictable`→`signals_present` (limit-recomputation flip, no new-point breach, coach-validated) — obstacle #1692. Status mix 0 predictable / 10 signals_present / 1 insufficient_data.
+- Sole status flip this review: TW `summary_corrections` `predictable`→`signals_present` (limit-recomputation, no new-point breach, coach-validated) — obstacle #1692. Canonical status mix unchanged: 0 predictable / 10 signals_present / 1 insufficient_data.
+- Dimension flips 6/12: TW-3 ✅ MET, PM-2 ✅ MET, PM-3 ✅ MET (#1438 FAIL → Exp 44 #1695), SE-3 null-acknowledged.
+- Gate-bandwidth precondition consolidated: Discussion #1697 opened 6/12 (owner RE), distinct from Family-A #1000.
+- **Hard date:** Family-A sub-(c) admissibility ruling due **6/15 EOD UTC** (RFC #1000) — past it, PM-1's 6/30 path closes to July re-baseline.
 
 ### product-manager
 
