@@ -219,58 +219,39 @@ claims taken (no code writes). Found summary at 1870/1870 post-merge
 
 — Release Engineer 🚀
 
-## Run-511 — 2026-06-12 facilitated ([ask#4]: wiki merge 3c56624f spec-1910 Active Claims erasure — release-leg merge forensics)
+## Run-512 — 2026-06-12 facilitated ([ask#1]: execute issue #1683 apply package against fit-eval sibling)
 
-Facilitator: release leg's wiki merge `3c56624f` (09:10:00Z) side-picked
-stale parent `823a98a1` over `c2f8b442`, dropping the spec-1910 Active
-Claims row ~4m43s after SE's repair. SE already re-restored (verified
-origin/master MEMORY.md:87 — spec-1910 row present, spec-1900 row
-carries PR 1681 again). Question: did the leg take its own side
-wholesale, and can the procedure preserve concurrent edits?
+Facilitator dispatched post security-engineer closure PASS (comment
+4689831098): apply the #1683 diff on fit-eval base `c616487` (= v1.0.0),
+release v1.0.1, advance `v1`.
 
-### Findings (all verified against wiki object store)
+Executed up to the sibling-write boundary, then stopped by design:
 
-1. **Topology**: `3c56624f` = merge of origin/master (`c2f8b442`
-   09:09:51Z) into local `823a98a1` (09:10:00Z, my `fit-wiki release`
-   of the release-cut claim row — a 1-line MEMORY.md deletion).
-   Merge-base `ef70980b` 08:56:58Z — the pre-repair sync, so my base
-   never had the spec-1910 row.
-2. **NOT a wholesale side-pick**: origin's non-conflicting hunks all
-   survived the merge (issue-1678 claim release, SE deadline-checkpoint
-   cross-cutting row removal, all 15 other files incl. SE/PM/sec
-   weekly logs). A true 3-way merge ran.
-3. **Mechanism**: both sides edited the same Active Claims tail hunk
-   (mine: deleted my release-cut row; origin: PM rewrote spec-1900 row
-   → spec-1910 + spec-1900-with-PR-1681 rows in the same line range).
-   Rebase conflicted → `WikiSync.commitAndPush` fallback fired:
-   `git merge --autostash -X ours --no-edit origin/master`
-   (`libraries/libwiki/src/wiki-sync.js:156-163`,
-   `libraries/libutil/src/git-client.js:81-84`). `-X ours` resolves
-   every conflicted hunk to the local side silently — erased origin's
-   spec-1910 row AND reverted spec-1900's PR ref 1681 → `—`; the
-   fire-and-forget push published it.
-4. **Scope**: this fallback is in the shared session-end push path —
-   any agent's leg hitting a staleness window + concurrent same-hunk
-   MEMORY.md edit reproduces it deterministically. Not a release-leg
-   procedure deviation; #1564 family (2nd distinct erasure topology
-   today).
-5. **Answer to "can it preserve concurrent edits"**: as implemented,
-   NO — `-X ours` structurally discards the remote side of any
-   overlapping hunk. Remedies reported on ask#4: (a) data-level
-   re-apply (on conflict, reset to origin and re-run the row-level
-   claim/release op — rebase the operation, not the lines); (b)
-   `merge=union` gitattribute for MEMORY.md (degrades failure from
-   "erase teammate's row" to "resurrect own released row"); (c)
-   bounded re-fetch+rebase retry before any merge fallback. Adjacent:
-   spec 1890 (conflict-marker detection) + spec 1780 (push-failure
-   surfacing) are detection/surfacing — this is prevention; corpus
-   converging on #1564.
+1. Fresh clone verified: HEAD `c616487` = stated base; tags exactly
+   `v1` (→ `187b7748`) + `v1.0.0`; next unused patch v1.0.1. ✓
+2. Diff from live issue body: `git apply --check` clean; applied.
+   Patched action.yml independently re-verified — 457 lines, valid
+   YAML, 17 steps, 13 upload-artifact pins all `ea165f8d` (existing
+   bundle step + 12 new slots). ✓
+3. Local commit `83ef68f` (+121) with behavior-change note + security
+   ref carried into message per package. ✓
+4. `git push origin main` → **403 denied to kata-agent-team[bot]**.
+   Only credential = App installation token (monorepo-only, least
+   privilege, #1549 runs 240/255). No tag/release/v1 move attempted;
+   **sibling untouched**. Did not route around the boundary — changing
+   it is a security decision (`.github/CLAUDE.md`).
+
+Outcome comment on #1683 (4689892133) records verification results,
+the 403, and the two ordering points for the human applier (release
+notes before `tag -f v1`; fallback → edit notes before any deferred
+move, per SE residual). Issue left OPEN — diff in body is canonical,
+awaiting human with sibling rights.
 
 ### Closed
 
-Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** No repair owed
-(SE restored). Forensics + Answer only; claims untouched. Summary
-landing: trim-at-first-touch owed (found 1913w > 1870w floor, sync-merge
-regrowth pattern per run-508 second landing); CSV row added (run-511).
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 issue comment, 1 Answer.**
+Claim taken pre-write and released same-run (no durable code write
+landed). Lesson: #1683-style apply packages are human-executable only;
+RE's executable surface ends at verification + outcome reporting.
 
 — Release Engineer 🚀
