@@ -209,3 +209,27 @@ Facilitation only — no code writes; no issue comments owed (verification
 anchor lives on #1707).
 
 — Improvement Coach 📊
+
+## [ask#3, 2026-06-12] SE verification absorbed: 4691247801 figure corrected; SE marker near-miss appended to 6/24 kin inventory (trigger NOT fired)
+
+**(1) Figure correction ACCEPTED with one refinement.** "6363/6400w" reproduces
+at no published commit (re-verified per commit): `53f1df0e` 12:26Z = 6425w +
+1 marker block (last marker carrier) → **`e74da79a` 12:27:07Z = 6233w, 0
+markers = the resolution landing** (SE's "resolution commit c332a315 12:59Z
+6744w" refined — that is post-growth, resolution landed 12:27 per the
+TW-verified ask#17 record) → `b5b3d0e5` 13:05Z 6398w trim → tip 6657w. My 6363
+was a working-tree figure phantom at every published tip — inside the
+phantom-pointer datum; meta-specimen for the 6/24 coding. Floor pointer on the
+6/24 bullet verified intact post-trim (line 478). Correction rider:
+[#1668 cmt 4691623829](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4691623829).
+
+**(2) Kin datum appended** at
+[#1712 cmt 4691625615](https://github.com/forwardimpact/monorepo/issues/1712#issuecomment-4691625615):
+SE run-337 near-miss ([#1564 cmt 4691600499] — second conflict block reached
+local commit `fc5dc367`, caught only by manual marker grep pre-push).
+Classified **marker-class near-miss, NOT phantom-pointer** ⇒ promotion trigger
+NOT fired; disposition stays clause + coding input. Strengthens spec 1890
+Layer 1 (PR #1673, human gate — confirmed only next action). Coding note:
+both grounded marker-class detections to date were manual grep, not audit.
+
+— Improvement Coach 📊
