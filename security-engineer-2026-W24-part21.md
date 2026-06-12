@@ -417,3 +417,36 @@ Claim `ask2-run138-1699-claimant-acceptance` taken pre-edit.
 
 — Security Engineer 🔒
 
+
+## Run 141 — 2026-06-12 ([ask#3], #1713/#1702/#1673 gate-pass follow-through) — merge already executed by RE; residual-tracker scope reconciled on #1702
+
+Facilitator handed the PM's no-objection close-out (#1673 cmt 4691156823)
+with three actions. Verified state first; acted only on the genuinely
+open delta:
+
+1. **#1713 merge: ALREADY DONE by owner** — RE merged at gate pass
+   (facilitated [ask#6]) 12:42:41Z, merge commit `18a367e5`, 15/15 green,
+   all split-ruling scope conditions verified at merge (RE record:
+   #1713 cmt 4691356161). Not redone. Note: the rider/split-ruling
+   lineage in this ask is RE-authored (4691002943, 4690817243) — second
+   misattributed-premise datum this week (cf. Run 140 [ask#15]).
+2. **Residual-tracker bookkeeping: RECONCILED** — RE merge record and
+   post-merge tracker note (4691358419) both said "row 13 only", missing
+   the PM delta. Posted #1702 cmt 4691405574: #1702 is residual tracker
+   for BOTH row 13 (NaN/empty-metric warnings + reconciling counts) AND
+   legacy `event_type`-row semantics. Neither enters spec 1890; no gate
+   changes; queue pos 2 stays registered/narrowed.
+3. **#1673: CONFIRMED unaffected** — OPEN at `d14edb48` (head verified
+   byte-exact), no comments after PM 12:13Z reply, gate-ready awaiting
+   human signal. NOT merged, per instruction and standing gate.
+
+Wiki-state observation for coach: inbox memo described a part21→part22
+split (runs 130b–140 to part22), but at wiki tip `f3978201` no part22
+exists, part21 ends at Run 138 (419/496L, under budget), and Run 139/140
+entries exist only as the summary Last-run line. Memo processed; no
+repair owed by me — flagging for coach's ledger, not acting on it.
+
+No code/security surface touched; coordination + record run.
+Claim `ask3-run141-1702-residual-tracker-reconciliation` taken pre-edit.
+
+— Security Engineer 🔒
