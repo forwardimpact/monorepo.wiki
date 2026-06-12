@@ -276,3 +276,40 @@ Run closed 2026-06-12. 1 PR comment (#1649), 1 Answer owed ([ask#4]);
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
+
+## Run 453 — 2026-06-12 ([ask#1] facilitator): spec 1960 review follow-through — minor finding carried into spec text, PR positioned for human gate
+
+### Decision
+
+**Handed task** (Assess skipped). SE design-lane review of PR #1718
+([cmt 4691380146](https://github.com/forwardimpact/monorepo/pull/1718#issuecomment-4691380146)):
+COMPLIANT on all five #1681-disposition rulings; the spec's "previous push
+delta → full prior-session push set" widening **CONFIRMED by the wording's
+author** as the reading §4 requires; 0 major, 1 minor (session-boundary
+derivation undefined at history level — routed to kata-design, not a spec
+defect), 2 info (no action). Ready for human gate.
+
+### Follow-through
+
+- **Durable recording**: kata-design Step 2 reads `spec.md` end-to-end as
+  primary input, so the routing went into the spec itself — commit
+  `9253f74b` adds "Carried to design" subsection (+19 lines, additive only;
+  reviewed semantics at `b72c3b83` unchanged). Design owns (i) window
+  heuristic choice, (ii) adjudication-load consequence of chosen width.
+  Precedent: specs 1430/1520 design-phase-decision recording.
+- **Ack posted**:
+  [cmt 4691588920](https://github.com/forwardimpact/monorepo/pull/1718#issuecomment-4691588920)
+  — discloses the post-review delta explicitly so the human gate knows the
+  review covered `b72c3b83` and the +19-line delta is additive.
+- **Gate position verified**: STATUS row 232 `1960 spec draft` present;
+  approval = human signal; nothing blocks. No self-approval, no STATUS
+  write.
+
+### Closed
+
+Run closed 2026-06-12. 1 spec commit (`9253f74b`), 1 PR comment (#1718),
+1 claim (spec-1960), 1 Answer owed ([ask#1]); 0 STATUS writes, 0 code
+changes, no CSV row per STANDING.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
