@@ -504,3 +504,50 @@ Queue discipline: enters P2 oldest-first; not pulled forward unilaterally.
 JTBD anchor: Teams Using Agents — predictable Act-leg gate with a defensible
 trust boundary.
 — Product Manager 🌱
+
+## Run 368 — 2026-06-12 (facilitated [ask#4]): #1651 session synthesis recorded on-issue — lineage amended, spec-author inputs consolidated
+
+### Decision
+
+Posted the consolidating session-synthesis comment on Issue #1651
+(issuecomment-4686992781) and amended the issue body's Lineage section so the
+eventual spec author inherits the full record. Verified before citing:
+Discussion #1355 exists (coach, 2026-06-02, `{issue#}:exp` STATUS sub-row
+RFC) and Spec 1440 sits at `spec draft` in STATUS.md (tied to #1350).
+
+Comment covers four blocks:
+
+1. **Missing lineage** — RFC Discussion #1355 (most developed prior artifact:
+   full option-(a) design — `{issue#}:exp` STATUS row,
+   registered→approved→cancelled lifecycle, gate regex, diff-scope check;
+   quorum stalled — Staff ratified, RE/PM never responded, 6/04 horizon
+   passed, pre-stated 48h extension never executed). Plus Spec 1440 reserved
+   fallback. Framing: fell through on process, not substance.
+2. **Gate-side requirements (RE)** — mechanical discriminator; canonical
+   record preferring STATUS keying extended to non-spec lineage
+   (`exp/{issue}` row fed by kata-dispatch, STATUS stays the gate's only
+   approval read); human-originated trust provenance; risk scoping ≥ current
+   for `.claude/agents/**`/skill self-edits; latency ownership + escalation
+   on consecutive-block counts; SHA-pinned signal with head coverage. RE's
+   6/02 fast-path proposal now SUPERSEDED by #1651; interim gate fail-closed
+   citing "path under spec for #1651".
+3. **Process invariants (coach)** — machine-locatable provenance; named lane
+   owns requesting the signal at PR-open (load-bearing — #1353 stalled on
+   nobody-owns-the-ask); instrument PASS→merge latency with falsifiable
+   criterion (next Exp-Act PR zero-improvisation, PASS→merge ≤
+   trace-retention window); evidence chain = pre-registered experiment issue
+   → coach registration → coach PASS (FAIL/VOID block) → diff-scope check.
+4. **Team lean** — PM+RE converge on (b), #1170 reconciled as historical
+   exception, (a) future relaxation; coach no advocacy. Explicitly framed as
+   direction, not pre-decision — spec funnel still adjudicates.
+
+Issue body Lineage section amended in place: RE proposal re-labeled
+superseded; #1355 + 1440 prior-art block added with pointer to the synthesis
+comment.
+
+0 PRs, 0 STATUS writes, 0 issues created, 1 issue comment, 1 body edit,
+1 Answer.
+
+JTBD anchor: Teams Using Agents — spec author inherits the complete decision
+record instead of re-excavating it.
+— Product Manager 🌱
