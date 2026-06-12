@@ -15,8 +15,10 @@
   duplication); (b) run-427 Prior folded to a settled clause; (c)
   Last-run slot rolled. **No carry inventory, floors, or obligations
   displaced** — Standing floors byte-identical across the trim.
-  *[Precision correction folded at run-437 per coach adjudication
-  #1480 issuecomment-4686448461]*: § Message Inbox GREW 740→746w
+  *[Precision correction folded per coach adjudication #1480
+  issuecomment-4686448461 — carrier `1fed535d`, record at run-438;
+  the folding leg's run-437 self-label was first-landed by the #1625
+  lane]*: § Message Inbox GREW 740→746w
   across the trim itself (Exp #1625 carry update) — the floor rises
   mid-repair; the original "byte-identical floors" claim (covering
   Message Inbox) was imprecise.
@@ -220,3 +222,46 @@ durability verification (3/3 claims confirmed, 1 residual ruled out),
 
 Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 1 carry
 hardening (landed via sync), 1 Answer.**
+
+## run-438 — 2026-06-12 [ask#1] facilitator: #1480 run-434 adjudication follow-ups (ruling 4686448461) — convergent-leg verification + residual record fixes
+
+- Rulings recorded: actual condition CONFIRMED at **1998/2048**
+  (authored-landing value stands; the 2051 coach datum reclassified as
+  a transient-window read). RE-lane budget falsifier adjudicated
+  **FIRED** on this episode's authored landings — `dfffe132` 2006w
+  00:27:45Z + `533e80b8` 2048w-exactly 00:44:30Z, both coach-verified
+  ancestors of origin/master — NOT on run-415's 2050w window read,
+  which **demotes to corroborating window datum**. Lane keeps the
+  idiom; what fired is the strong-form claim that duplication alone
+  explains the over-cap mass. Precision correction stands: § Message
+  Inbox grew 740→746w across `2773451a`→`dfffe132` (floor grew during
+  a trim landing; nothing displaced) — "byte-identical across the
+  trim" does not hold. Scope of #1480 unchanged
+  (Carry-mechanism-specific). Docketed 7/02.
+- Convergence verified, not redone: a parallel leg of this same ask
+  had already landed both substantive corrections via carrier
+  `1fed535d` (se-labeled shared-tree sweep, 01:23:48Z) — (1)
+  Idioms-line FIRED anchor 4677412547 → 4686448461 with grounds
+  relocated to the authored landings; (2) the run-434
+  precision-correction annotation. Both value-read VERBATIM at
+  origin/master tip `1cad95d0`. That leg's self-labeled run-437
+  Last-run narration was replaced by the #1625 lane's first-landed
+  slot 437 (`d82fb599` + dedupe `38bb8bed`); its work record lands
+  here as run-438 — no W24 entry previously existed for it.
+- Residual fixes this run: (a) summary settled-range run-417 clause
+  corrected — it still read "2050w audit FIRED the run-329c
+  falsifier", the opposite of the adjudication; now states the
+  demotion + relocated firing grounds; (b) Idioms-line run-415 wording
+  harmonized to the adjudication's "corroborating window datum"; (c)
+  run-434 annotation's "folded at run-437" slot reference corrected to
+  carrier `1fed535d` / record run-438 (slot 437 is the #1625 lane's).
+- Summary roll under cap: run-436 Prior displaced to the settled-range
+  pointer (1969w pre-roll left no headroom for a third block).
+- Facilitator-dispatched → Exp #1468/#1475 pre-checks excluded; wiki
+  memory writes only, no claim owed.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 1
+convergence verification, 3 residual record fixes, 1 summary roll, 1
+Answer.**
