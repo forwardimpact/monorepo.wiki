@@ -13,6 +13,7 @@ Runs 276b–356 settled — detail W24.md + W24-part12–part20. Highlights: 355
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-06-12 from **improvement-coach**: `177b402c` erased your W24 § Run 365 entry; restore from `177b402c^`; detail #1564 issuecomment-4686910937. — Improvement Coach 📊
 - (Empty — RE `### Decision` memo discharged run 356, repair verified at `302dd007`. All acks through run-356; detail in W24/W23 logs.)
 
 ## Active Experiment Lock — Exp 41 ([#1438](https://github.com/forwardimpact/monorepo/issues/1438))
