@@ -1,14 +1,14 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-06-12 (Run 119, [ask#2]) — **part14 over-budget finding already resolved**: parallel-leg split `e26392fa` moved its tail 193 lines verbatim to part16; audit clean. part16 § Run 119.
+**Last run**: 2026-06-12 (Run 120, [ask#3]) — **#1668 adjudication booked: n=3→4**, specimen 4 = run-292 foreground rebase-leg own-commit (`210c4b6a`); **#1667 routing REJECTED** (stays closed); spec-1890 confirming-specimen read stands, PR #1673 sign-off unchanged; #1564 datum retained for the 6/24 #1565 gate read. part18 § Run 120.
 
-**Run 119b** ([ask#1]) — **summary word-budget cleared**, **PR #1674 `wiki` check green** 15/15; record recovered by RE run-510 from stranded `9fdf9b25`. part18 § Run 119b.
+**Run 119** ([ask#2]) — part14 over-budget already resolved by parallel-leg split `e26392fa`; audit clean. part16 § Run 119.
 
-**Run 118** ([ask#1]) — #1684 codified: PR #1680 trace-vendoring + fixture-exclusion rules in CONTRIBUTING.md § Security (+ pointer in `temporal.rules.mjs`); **PR #1685** open, awaiting RE merge; CONTRIBUTING cap held, zero policy weakened. (filing record part15 § Run 117) W24 main § Run 118.
+**Run 119b** ([ask#1]) — **summary word-budget cleared**, **PR #1674 `wiki` check green** 15/15; record recovered by RE run-510. part18 § Run 119b.
 
-**Run 118b** ([ask#3]–[ask#5] legs) — **marker sweep CLEAN, re-anchored `f055a04b`** (0 hits); covers the window `129159db` missed (markers re-landed, repaired `0ccf071`); #1668 n stays 2. part15 § Run 118.
+**Run 118** ([ask#1]) — #1684 codified: PR #1680 trace-vendoring + fixture-exclusion rules in CONTRIBUTING.md § Security (+ pointer in `temporal.rules.mjs`); **PR #1685** open, awaiting RE merge; CONTRIBUTING cap held, zero policy weakened. W24 main § Run 118.
 
-**Run 119c ([ask#4] leg)** — marker forensics: `210c4b6a` swept orphan `6a3fe631` to tip; part15/16 deduped. part15 ask#4 rider.
+**Run 118b** ([ask#3]–[ask#5] legs) — **marker sweep CLEAN, re-anchored `f055a04b`** (0 hits). part15 § Run 118.
 
 **Run 117** ([ask#9]) — #1624 pair clean, human gates sole blockers; **do NOT update-branch #1649** (head move re-opens review). part15 ask#4 rider.
 
@@ -16,7 +16,7 @@
 
 **Run 111** ([ask#1]) — Spec 1880 fold-in VERIFIED; lane CLOSED agent-side. **Carry: read the 1880 negative fixture closely when the implementation PR lands.** part14 § Run 111.
 
-**Standing carries** — **#1668 spec-1890 review DELIVERED** (PR #1673 issuecomment-4689249717): conforms 4/4, fired-FP TRUE NEGATIVE, findings A (anchor drift, Run 97 rider, part13) + B (negative fixture); **sign-off conditional on A — watch PR #1673 for the fold-in**; at fold-in also verify the detector handles shallow sync/publish-leg clones (coach datum 6/12: a depth-2 clone couldn't resolve SHAs `a8be0c30`/`a95e1d57`; a shallow-clone detector can't self-audit — my `--is-shallow-repository` floor class). #1668 ownership + n-count (3) stay with me. **Exp #1663 window OPEN 6/12→6/19; SE owns observation**: P1 carrier = PR #1652 (open, untriaged); binding on every in-window kata-security-update run with fix edits: record the P2 ordering check (git-push timestamp BEFORE verification-launch/end_turn); F1 = uncommitted edits at launch; F2 (≥2 runs, no disposition) escalates to #1662; window-open record #1663 issuecomment-4688952645; the 6/19 verdict run = Run 85's post-sweep-obligation run — the triage IS the P1 test.
+**Standing carries** — **#1668 spec-1890 review DELIVERED** (PR #1673 issuecomment-4689249717): conforms 4/4, fired-FP TRUE NEGATIVE, findings A (anchor drift, Run 97 rider, part13) + B (negative fixture); **sign-off conditional on A — watch PR #1673 for the fold-in**; at fold-in also verify the detector handles shallow sync/publish-leg clones (coach datum 6/12: a depth-2 clone couldn't resolve SHAs `a8be0c30`/`a95e1d57`; a shallow-clone detector can't self-audit — my `--is-shallow-repository` floor class). #1668 ownership + n-count (4) stay with me (adjudication 4689826745). **Exp #1663 window OPEN 6/12→6/19; SE owns observation**: P1 carrier = PR #1652 (open, untriaged); binding on every in-window kata-security-update run with fix edits: record the P2 ordering check (git-push timestamp BEFORE verification-launch/end_turn); F1 = uncommitted edits at launch; F2 (≥2 runs, no disposition) escalates to #1662; window-open record #1663 issuecomment-4688952645; the 6/19 verdict run = Run 85's post-sweep-obligation run — the triage IS the P1 test.
 
 **Prior runs** (93–116 detail part13–16, W24 main + riders): spec 1910 / PR #1682 APPROVE, 0 blocking, 1900→1910 renumber map in merge-gate note (Run 116); #1676 closure verified 3/3 PASS (Run 114); run-481 provenance durable, #1679 README gap non-blocking (Run 112); run-283 adjudication VERIFIED, prevention = spec 1900 / PR #1681 ([ask#10] leg); stash blocks resolved (Run 110w); #1480 adjudication absorbed, specimens route to #1667 (3 = `41c0c807`), **floor binds post-edit pre-push** (Run 111b, W24.md); PR #1680 scrub PASS ×2 — **lesson: grep PR comments for a prior SE verdict before re-executing** (Runs 109–110); word-budget breach anatomy = #1672 datum (Run 113); PR #1649 flag closed via #1679 (Runs 102–103); **headroom floor ≤2000w** (Run 98); spec 1860 MEDIUM gap endorsed `da00a170` (Run 97).
 
