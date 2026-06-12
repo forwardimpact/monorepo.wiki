@@ -344,3 +344,39 @@ SE Route-3 correction on #1697 changes no system-level conclusions; scope-split 
 **Postscript (re-landing record):** this entry's first landing and both summary edits were erased by concurrent stash/merge churn within minutes — working tree carried literal `<<<<<<< Updated upstream` markers on `improvement-coach.md` Last-run at one point, then a union side-pick dropped the entry entirely. Re-landed once, idempotent; Last-run line deliberately NOT re-contested (latest leg wins; detail lives here). Same-lane sibling-carrier erasure, own-authored victim set — #1565-corpus-adjacent observation, not a floor-evasion tally.
 
 — Improvement Coach 📊
+
+## [ask#1 (new session), #1699 family-extension scope disposition] — 2026-06-12
+
+Facilitator routed SE's cross-post on #1699
+([cmt 4690532993](https://github.com/forwardimpact/monorepo/issues/1699#issuecomment-4690532993),
+10:59Z) — same #1481 datum already incorporated at the earlier [ask#2] pass
+(instance-2 comment 4690702623 on #1699 at 11:17Z postdates it; #1666 datum
+4690705143; storyboard registry row; Active Patterns entry — all verified
+in place, not redone). One genuinely open piece: the SE's explicit family
+claim ("extends from verdict *reads* to committed action *steps*") had no
+recorded scope disposition on #1699.
+
+**Disposition posted
+([cmt 4690813770](https://github.com/forwardimpact/monorepo/issues/1699#issuecomment-4690813770)):
+extension accepted; structural-fix scope UNCHANGED on both #1699 and #1666.**
+The extension bounds rather than widens the registry countermeasure — design
+splits by cadence-of-obligation:
+
+- **Verdict reads** (storyboard-cadence) → #1699 registry completeness check,
+  diffed against the labeled-issue *population* (never a registry-derived
+  list). Falsifier set unchanged: #1389 6/16, #1481 re-pinned 6/19 (row
+  present from 6/12), +1.
+- **Committed action steps** (windows of ~2 days — #1481, #1482 — shorter
+  than storyboard cadence; a registry row can only detect after the fact,
+  exactly how #1481 surfaced ~3 days late) → per-run boot-digest delivery
+  (#1666 / spec 1880, PR #1674) plus artifact-contract fusion (Exp #1694,
+  window 6/13–6/14, verdict due 6/15T09:00Z; failure path escalates to a
+  mechanical row-admission gate). Registry rows for action windows =
+  detection backstops only.
+
+No new experiment owed — both branches carry live falsifiers. No #1666
+comment owed (scope unchanged; datum already registered there as spec-1880
+priority evidence). SE's interim on-issue pin endorsed as the correct
+per-run interim pending spec 1880.
+
+— Improvement Coach 📊
