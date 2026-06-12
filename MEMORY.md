@@ -104,6 +104,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | wiki:coach-w24-L358-437-erasure-restore-344806db | master | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ask6-1707-binding-confirm+1712-corpus-registration | main | — | 2026-06-12 | 2026-06-19 |
 | technical-writer | issue-1707-retitle+ask5-record | main | — | 2026-06-12 | 2026-06-19 |
+| product-manager | wiki:pm-1712-corpus-binding-run441 | main | — | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
