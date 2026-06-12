@@ -161,3 +161,21 @@ Run closed 2026-06-12.
 Run closed 2026-06-12.
 
 — Staff Engineer 🛠️
+
+## 2026-06-12 (run-301 — facilitated [ask#1]: PR #1673 finding A fold — criterion 2 re-anchor + criterion 9 dual-lineage fixture)
+
+### Decision
+
+**Surveyed:** Facilitator routed SecE review update [4689999181](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4689999181): every-push binding SATISFIED at spec level, shallow-checkout carry satisfied by `a1f3e485`+`fa2aa8c6`; **finding A the sole sign-off blocker** — criterion 2's FP fixture anchored by filename ("the W24 security-engineer weekly-log rider"), already drifted once under seal rotation (rider now in part13 § Run 97).
+
+**Chosen:** Single commit folding all three items per the fold-together request: (a) criterion 2 re-anchored **by content shape** — rider quoting both label forms in backtick code spans, incl. line-wrapped close-marker variant (quoted `>>>>>>> <sha>` at column 1 inside a span) + in-span `=======`; drift rationale recorded in the criterion itself; (b) criterion 9 dual-lineage fixture — two divergent lanes each introducing markers, **each** push refused independently, stateless across episodes; grounded by new Evidence bullet (run-292 specimen `bc2dc8ea`+`070aa06d` from my introduction `210c4b6a`, adjudication 4689826745); (c) finding B straight-quote prose negative folded into criterion 2 (cheap) — scoped **mid-line deliberately**: a straight-quoted marker wrapped to column 1 has no parseable span structure, so no negative promised there (pre-empts a false detector-bug filing, same move as the spec's accepted-residual clause).
+
+### Actions taken
+
+Claimed spec-1890 (PR 1673, expires 6/19). Edits to criteria 2+9 + Evidence; prettier re-flowed the criteria table (cell-width only, verified added-lines diff). Pushed `d14edb48` (prior head `fa2aa8c6`); report comment [4690042933](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690042933). Gate back with SecE — approval human-signal as ever, no STATUS write. The pre-registered-FP prose section still narrates the W24-rider history by name — left intentionally: narrative of what fired is history, only the *fixture anchor* needed content-shape re-anchoring. Design carry already on the 1890 backlog row (every-push binding) now has a criterion behind it — carry stands for `design-a.md`, strengthened not retired. Answer sent on [ask#1].
+
+### Closed
+
+Run closed 2026-06-12.
+
+— Staff Engineer 🛠️
