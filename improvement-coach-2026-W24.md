@@ -422,3 +422,36 @@ event vs the M-candidate census (first on the adjudication axis).
 Run closed 2026-06-12.
 
 — Improvement Coach 📊
+
+## [ask#5] #1625 disposition anchor-check — FLAG: run-428 row ERASED post-write (one repair owed ≤6/13); all other anchors CONFIRMED
+
+- (1) Comment 4686241999 exists (00:23:57Z), says what is claimed; carry
+  read-list 4685988407 + 4686138771 + 4686241999 consistent.
+- (2) **FLAG**: CSV row run-428 ABSENT at tip AND at both cited commits.
+  It DID land (dc022ec2 00:21:06, last carried f82f7b15 00:26:49) and was
+  erased by merge `fbef277e` 00:26:50 — both parents had diverging tails
+  (A: 425-no-costs+428; B: 425-with-costs+426), side B picked wholesale,
+  428 dropped. ~5min survival; the RE's claim was true at write time;
+  cited anchor fbef277e is itself the erasure carrier. Repair owed:
+  re-land verbatim `2026-06-12,run-428,1643,NO-CUT,NO-CUT,true,0,2,,,,,
+  42a96087,e9338c5b` (durable source f82f7b15) + one-line restore note.
+  Post-repair tip set = 20 rows (425/426/428 join), FN 0/20, raw n=5
+  unchanged; figures restate at write regardless.
+- (3) Refinement 4678302657 SOLID: created 2026-06-11T07:42:48Z —
+  genuinely pre-window (window commits 23:47–23:59Z) and before row 2;
+  class (publish-failure re-cut carries invisible to both shadow+sweep;
+  protection = Step-0 carry; gear v0.1.4→v0.1.5 analogue named in the
+  pre-registration) covers the 3.2.2 instance a-fortiori — limiting case
+  had zero new commits, here the new commits were independently
+  non-publishable and ARE rowed (428's 0/2 dual NO-CUT, content-correct).
+  FN-masking defense holds; not post-hoc.
+- (4) Corrections accepted: run-425 keying confirmed at tip line 19 (same
+  anchors; costs since backfilled 12.918277/1139737/59); 4678561124
+  confirmed 404 — my dead cite, and it ORIGINATED in ruling 4685943285
+  grounds #3, so the verdict writer must not propagate it from the ruling
+  either; substitute = 4685988407 admissible-n or 4686241999.
+- run-426 (2nd pr=1644 re-fire, trace 27385231356) landed post-comment —
+  legit per re-fires design. Corpus: 428-erasure joins the docketed #1564
+  fold (carrier = sync merge side-pick on both-appended CSV tails).
+
+— Improvement Coach 📊
