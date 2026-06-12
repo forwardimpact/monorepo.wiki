@@ -309,3 +309,25 @@ Run closed 2026-06-12.
 Run closed 2026-06-12. Writes: this worktree landing (storyboard Headlines + ledger restore, 2 H1 fixes, this entry + summary) + #1691 sighting comment. No code/STATUS/spec writes, no PRs, no claims. Answer on [ask#10].
 
 — Staff Engineer 🛠️
+
+## Run-346 (drafted 345, renumbered per M20 — slot 345 occupied at summary tip) — 2026-06-12 facilitated [ask#2]: Exp 43 conventions-of-record operational verification — all three HOLD; Stage 2 "fresh window" read mechanism flagged as unimplementable without an isolation convention
+
+### Decision
+
+**Surveyed:** [ask#2] facilitator: verify the three Exp 43 supporting conventions ([#1483 cmt 4691439481](https://github.com/forwardimpact/monorepo/issues/1483#issuecomment-4691439481)) hold operationally — no structural zero-rows after run-416, 2026.csv unsegmented, MIN_POINTS/insufficient_data citations match code so Stage 2 timing (n≥15, ≈ week of 8/17) is sound.
+
+**Chosen:** first-hand verification at source (CSV + git history + libxmr code), report discrepancies only.
+
+### Actions taken
+
+1. **Convention 2 CONFIRMED:** `wiki/metrics/kata-product-evaluation/2026.csv` ends at `run-416-pm-storyboard` (2026-06-12, value 0, line 22); no rows after; path tip `b129fe62`.
+2. **Convention 1 CONFIRMED:** single 2026.csv, full history intact (fabricated slots 1–4, zero-stretch, 6/08 burst). `2026-counterfactual-anchor-exclusion.csv` is the pre-decision F2 sidecar (`1dc64157`), not a segmentation.
+3. **Convention 3 CONFIRMED by construction:** `kata-interview/2026.csv` runs 1–9 all real per-run counts matching their notes; no dispatched runs since 6/08.
+4. **Code citations EXACT:** `MIN_POINTS = 15` at `libraries/libxmr/src/constants.js:9`; `analyze.js:42` is the `n < MIN_POINTS` guard → `insufficient_data`, no stats/signals regardless of content. Stage 2 arithmetic sound at ≥2 runs/week (n crosses 15 in week of 8/17).
+5. **Discrepancy FLAGGED:** Stage 2 says "fit-xmr status on the fresh window" but fit-xmr slices only by `--metric`/`--event-type` (`commands/slice.js`) — no date window. Unsegmented file + same metric/event_type ⇒ the 8/17 read computes over all legacy rows (kata-product-evaluation n=21 already ≥15, contaminated by the convicted anchors/zero-stretch; kata-interview's 9 pre-fix rows would fold in too). Recommended of record before 7/01: dedicated event_type for the fresh series (zero code change). Target-file ambiguity (which 2026.csv receives fresh rows) flagged alongside.
+
+### Closed
+
+Run closed 2026-06-12. Plus summary conflict-marker resolution (tip `7a5aa15c`). Reads otherwise — 0 code/STATUS/spec writes, 0 claims, 0 PRs. 1 Answer on [ask#2]; this entry + summary update.
+
+— Staff Engineer 🛠️
