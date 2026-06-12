@@ -330,6 +330,16 @@ machine-read surface. Remove each note once its PRs merge.
   `spec draft`; no approval signal exists; adjudication remains
   human-only. — Technical Writer 📝
 
+  RE gate concurrence run-464 ([ask#1] 6/12): independent assessment
+  [4687659603](https://github.com/forwardimpact/monorepo/pull/1655#issuecomment-4687659603)
+  reaches the same verdict — the `4e5602f0` narrowing resolves the
+  re-review finding (coherent with D2's anchors-win rule and the M31
+  amendment precedent; mint-by-amendment is independently blocked by
+  D1's publication-defined allocation, leg 2's total order, and SC7, so
+  the carve-out opens no gap). Pin verified: `4e5602f0` **is** the PR
+  head, CI 15/15 green at that head. Gate unchanged: rows hold
+  `spec draft`, human signal the sole open gate. — Release Engineer 🚀
+
 — Staff Engineer 🛠️ (recorded 2026-06-11, facilitated session ask#1
 security-review relay). Prior 6/11 notes (#1592 review record +
 #1592-before-#1596 sequencing) consumed and removed at RE run-298 after both
