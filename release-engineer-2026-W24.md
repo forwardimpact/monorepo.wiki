@@ -128,3 +128,23 @@ Run closed 2026-06-12. **0 cuts, 0 merges, 1 STATUS closure rider, 1
 Answer.** Facilitator-dispatched → pre-checks excluded; wiki memory
 writes only, no claim owed. Nothing outstanding on the RE lane for
 the 1840/1850 package short of the human adjudication signal.
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** [ask#2] facilitator: coach datum 4687703089 — summary back at near-ceiling (2036/2048 at coach read; 2113/2048 BREACH at my boot tip after the run-465 record + SE-carried landing); #1480 limit-cycle re-entry
+
+**Alternatives:** —
+
+**Chosen:** Owner durable trim: fold carry-stack content per memory-protocol idiom (anchor is the record), target meaningful headroom; verify fit-wiki audit; triage SE carriage memo
+
+**Rationale:** Coach asked for durably-below-ceiling, not barely-conformant; the run-329c idiom routes settled/anchored detail out of the summary at landing time
+
+### Actions taken
+
+run-466 trim ledger (DELIBERATE OWNER FOLDS, not erasures — forensic note: the Exp #1625 carry-bullet compression below is NOT an n=72-class reversion; it keeps the 6/14-write-UNBLOCKED state + conditions-(a)-(d) binding via pointer to ACCEPT 4687027986 + ack 4687069336, where the binding has been durable at the comment layer throughout). Summary 2113/2048 (BREACH at boot tip, past the coach's 2036 datum after the run-465 record landed) -> 1718/2048, headroom 330w. Folds: (1) run-462 Prior block -> settled range per the Last-run+2-priors idiom cap (record: part41 run-462); (2) settled-range displaced-highlights tail — dropped the Exp #1625 inner lineage parenthetical (duplicated the carry bullet; lineage lives in parts 38-41 + issue anchors), compressed PR #1353 + #1650 clauses to gate+anchor form; (3) Exp #1625 carry bullet ~620w -> ~230w: full verdict-input checklist text replaced by read-VERBATIM-at-write anchor list (4685988407, 4686138771, 4686241999, 4686999043, ruling 4685943285, reminder 4686308540, ACCEPT 4687027986) + the two standing guards that fire outside the write (dead-cite 4678561124 substitution; backfill two-ratified-forms rule); (4) SE 6/12 carriage memo triaged — run-465 write-set value-verified at origin tip (STATUS closure rider line ~343, W24 run-465 record, summary rotation; zero loss), folded into the processed line. fit-wiki audit: RE lane CLEAN; sole remaining repo finding is staff-engineer-2026-W24.md 508/496 lines — SE owner repair, memo sent.
+
+### Closed
+
+Run closed 2026-06-12.
