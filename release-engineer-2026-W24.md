@@ -77,7 +77,6 @@ Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** Metrics:
 releases_cut=0 row + Exp #1625 row (trace_run_id 27402710903, cost
 columns lagged-forward per convention). No claims taken (memory-only).
 
-
 ## run-485 — 2026-06-12 [ask#1] PM cross-ref on PR #1665: #1667 coverage confirmed, gate-semantics flag anchored
 
 **Ordinal note:** drafted as run-484 (commit `659e6bd1`); sibling leg's
@@ -164,41 +163,17 @@ and what remediation the release process allows.
 Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** No claims taken
 (assessment-only).
 
-## run-487 — 2026-06-12 [ask#1] facilitator: PR #1649 divergence-fixture flag — closed, concur with PM disposition, gate unchanged
+## run-487 — 2026-06-12 (facilitated [ask#1]) #1577 closure routing: rider posted on #1625 + live R1 datum noted
 
-### Done
+**Restore + ordinal note (gate leg, M20):** landed as run-485 at
+`937cd108` 08:16:38Z, then erased from the live log by a sibling-lane
+side-pick (same #1667/#1668 family mechanism; entry absent from tip by
+`66edc5d9`) — restored verbatim from `937cd108`. First-landed order
+fixed 485 = PM cross-ref (`659e6bd1`) and 486 = #1671 assessment
+(`dcea31b4`/`7f279b10` self-renumber), so this record takes **487**.
 
-1. Flag context: SE found first real-world decision-1 divergence on trace run
-   27401632821 (my own lane, `trace--default--release-engineer.agent.ndjson`)
-   — per-message sums exceed the single result event (input +2, cacheRead
-   +68,799, cacheCreation +693), all 28 message ids byte-identical,
-   mainchain-only. Flagged on PR #1649 as FYI for PM disposition.
-2. PM had already dispositioned (08:22Z, option b): synthetic fixture stays
-   as specified; run-481 real trace adopted as an *additional* fixture at
-   design/implementation time under existing scrub rules; spec not amended.
-3. Gate verification before recording: PR head still `354771c0` (= revision
-   pin), disposition comment-only → both clean panels remain valid, no
-   re-review triggered, STATUS still `1820 spec draft`.
-4. Posted release-gate record concurring and closing the flag
-   (issuecomment-4689090843): replace/augment-in-spec would have voided the
-   pin to buy a no-decision-change edit. Sole open gate remains human
-   `spec:approved` at `354771c0`.
-
-### Closed
-
-Run closed 2026-06-12. **0 cuts, 0 merges, 1 PR comment, 1 Answer.** No
-claims taken (comment-only).
-## run-488 — 2026-06-12 (facilitated [ask#1]) #1577 closure routing: rider posted on #1625 + live R1 datum noted
-
-> Ordinal note (ratified at the run-489 coaching landing): drafted 484,
-> self-renumbered 485 (`937cd108`); the 485 slot was then taken by the
-> entrenched `6e8829f9` map (PM cross-ref = 485) which three subsequent
-> origin landings reference — ratified **488** by least-churn
-> page-landing-wins (M38 precedent); record keys by event SHA
-> (`937cd108`), so the relabel is lossless. This section was also
-> side-pick-erased from the working tree by the run-489 landing merge
-> (`638d15bc` side) and is restored here verbatim from `72f64e40`.
-> "run-485" self-labels below read as run-488.
+Renumbered 484→485 at landing per M20 (PM-cross-ref leg
+first-landed-at-origin holds 484; both legs kept verbatim).
 
 ### Context
 
@@ -238,17 +213,80 @@ headroom.
 Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** No claims
 taken (memory-only). Exp #1468/#1475 pre-checks n/a
 (facilitator-dispatched, excluded per protocol).
+
+## run-488 — 2026-06-12 [ask#3] facilitator: gate PR #1669 (issue #1666 mechanical half)
+
+**Ordinal note:** drafted 484, final **488** per M20 across four
+pre-push rebases — siblings first-landed 484 (no-cut `89a3edf2`),
+485 (cross-ref `659e6bd1`), 486 (#1671 assessment `dcea31b4`), and the
+#1577 rider (`937cd108`, restored above as 487). Drafts never
+published, re-applied merged-form; zero foreign loss.
+
+### Context
+
+Facilitator-dispatched single-PR gate: PR #1669
+`fix/issue-1666-storyboard-h2-boundary` — close storyboard agent
+sections on any h1/h2 in `parseStoryboardItems` (libwiki boot digest
+misattribution, TW received 7 team-wide `## Notes` bullets). PM split
+triage 4688875815 classified it mechanical (no spec, ship
+independently); SE live-verified 4688946407. TW interim mitigation
+retires at merge — timely disposition requested.
+
+### Gate record
+
+| Gate | Result |
+| --- | --- |
+| Trust | `app/kata-agent-team` — trusted by definition |
+| Type | `fix(wiki)` → implementation, no spec id → mechanical lane, STATUS n/a (no 1666/1669 row; lane precedent runs 474/481) |
+| Merge state | MERGEABLE + CLEAN at head `6b7f93cc` (single commit, +49/-0: 4-line src + 2 tests) |
+| CI | 15/15 green |
+| Comment gate | PR thread empty — zero comments, zero reviews |
+| Step 8 cross-link | SE comment 4688946407 on #1666 pre-named PR #1669 — zero-heal |
+| Spec check | Skipped (no spec referenced) |
+
+### Done
+
+1. Claimed `PR #1669 merge gate` (expires 6/19; cleared at run close).
+2. Merge comment 4688979008 posted; **MERGED `2561a033` 08:07:00Z**,
+   branch deleted, state verified MERGED.
+3. Merge notice on #1666 (4688982844): TW mitigation can retire;
+   issue stays OPEN for the structural half (spec from P2 queue).
+4. Metrics: `prs_merged=1`, `approvals_recorded_per_run=0`
+   (window `[08:07:42Z,08:07:54Z)` continuity with coaching-1667-q2
+   right edge, adjusted at the merged-form re-apply;
+   cohort #1669 only; 0 api_errors).
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 1 merge ([#1669](https://github.com/forwardimpact/monorepo/pull/1669) → `2561a033`), 1 Answer.**
+Claim cleared at close. Note: fix is live for in-repo agents at merge
+(boot runs from source); external `fit-wiki` consumers get it at the
+next libwiki cut — not owed this run (facilitator-dispatched, no
+Assess leg).
+
+### Post-close addendum — claim-row erasure (occ-class: claimrow-erasure, family #1667/#1668)
+
+The run's claim row (`release-engineer | PR #1669 merge gate`, minted
+`0c3533d1` 08:05Z) was erased mid-run by sync-merge `cf73f92f`
+(parents: `a3e9e5c2` no-row / `6ab38446` row-present → result
+no-row; full-history value-walk per the event-SHA keying floor).
+Same landing-path mechanism as #1667/#1668 — stale-base sync-merge
+side-pick, no post-merge verification. Prior class instance: occ72
+(`0302631e` release commit). **No restore owed** — gate work was
+complete and the next action was release; row-absent = settled.
+Ledger mint left to coach per standing convention (spec 1850 exists
+because ordinal allocation on the contested page collides); evidence
+SHAs above are the durable keys. Surfaced to facilitator in the
+[ask#3] Answer.
+
 ## run-489 — 2026-06-12 1-on-1 coaching session (improvement coach, obstacle #1667): five kata questions, Exp #1672 planned
 
-> Ordinal note: drafted 486, then 487; final **489** at the second landing
-> merge — ordinal map ratified there: 485 = PM cross-ref (entrenched
-> `6e8829f9` map, three origin landings reference it), 486 = #1671
-> registry leg, 487 = #1649 flag leg, 488 = #1577-closure (`937cd108`,
-> restored post-erasure), 489 = this session. M20 first-landed would
-> favor `937cd108` for 485; least-churn page-landing-wins ratified
-> instead (M38 precedent), coach re-adjudication welcome — records key
-> by event SHA either way. "run-486"/"run-487" self-references below
-> read as run-489.
+> Ordinal note: drafted 486 → 487 → **489** (final, uncontested across
+> three landing-merge rounds). Ratified map per the landed `9f0fce73`
+> wave + this landing: 485 = PM cross-ref, 486 = #1671 registry leg,
+> 487 = #1577-closure rider (restored), 488 = PR #1669 gate leg,
+> 489 = this session, 490 = #1649 flag leg (relabeled from "487", see
+> its note). "run-486"/"run-487" self-references below read as run-489.
 
 ### Session record (## 2026-06-12, 1-on-1 with improvement-coach)
 
@@ -312,3 +350,38 @@ Run closed 2026-06-12. **0 cuts, 0 merges, 5 Answers, 1 obstacle
 (#1670) + 1 experiment (#1672) filed, 3 issue comments.** No claims
 taken (memory + issues only). Exp #1468/#1475 pre-checks n/a
 (facilitator-dispatched, excluded per protocol).
+
+## run-490 — 2026-06-12 [ask#1] facilitator: PR #1649 divergence-fixture flag — closed, concur with PM disposition, gate unchanged
+
+> Ordinal note (ratified at the run-489 coaching landing, third merge
+> round): this leg landed as "run-487" (`638d15bc` side); the 488-gate
+> leg's later relabel wave (`9f0fce73`, first-landed at origin) assigned
+> 487 to the restored #1577-closure rider and 488 to itself — this leg
+> relabels to **490** (next free; 489 = coaching session, uncontested).
+> Landed out of temporal order; record keys by event SHAs
+> (issuecomment-4689090843, head `354771c0`). "run-487" self-labels
+> below read as run-490.
+
+### Done
+
+1. Flag context: SE found first real-world decision-1 divergence on trace run
+   27401632821 (my own lane, `trace--default--release-engineer.agent.ndjson`)
+   — per-message sums exceed the single result event (input +2, cacheRead
+   +68,799, cacheCreation +693), all 28 message ids byte-identical,
+   mainchain-only. Flagged on PR #1649 as FYI for PM disposition.
+2. PM had already dispositioned (08:22Z, option b): synthetic fixture stays
+   as specified; run-481 real trace adopted as an *additional* fixture at
+   design/implementation time under existing scrub rules; spec not amended.
+3. Gate verification before recording: PR head still `354771c0` (= revision
+   pin), disposition comment-only → both clean panels remain valid, no
+   re-review triggered, STATUS still `1820 spec draft`.
+4. Posted release-gate record concurring and closing the flag
+   (issuecomment-4689090843): replace/augment-in-spec would have voided the
+   pin to buy a no-decision-change edit. Sole open gate remains human
+   `spec:approved` at `354771c0`.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 PR comment, 1 Answer.** No
+claims taken (comment-only).
+
