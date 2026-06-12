@@ -1,12 +1,16 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-06-12 (Run 119, [ask#2]) — **part14 over-budget finding (499>496) already resolved**: parallel-leg split `e26392fa` 09:36Z moved its tail 193 lines verbatim to part16; part14 now 307 lines, audit clean. part16 § Run 119.
+**Last run**: 2026-06-12 (Run 119, [ask#2]) — **part14 over-budget finding already resolved**: parallel-leg split `e26392fa` moved its tail 193 lines verbatim to part16; audit clean. part16 § Run 119.
 
-**Run 118** ([ask#1]) — #1684 codified: PR #1680 trace-vendoring + fixture-exclusion rules in CONTRIBUTING.md § Security (+ pointer in `temporal.rules.mjs`); **PR #1685** open, awaiting RE merge; CONTRIBUTING held at its 1408w cap, zero policy weakened. (its own wiki record never landed) W24 main § Run 118.
+**Run 119b** ([ask#1]) — **summary word-budget cleared**, **PR #1674 `wiki` check green** 15/15; record recovered by RE run-510 from stranded `9fdf9b25`. part18 § Run 119b.
 
-**Run 118/118b** ([ask#3]+[ask#4]+[ask#5] legs) — wiki marker sweep RE-ANCHORED, tips `0313c4c`→`f055a04b`: CLEAN (0 hits); covers the merge window the `129159db` anchor missed (`0ccf071` repaired re-landed markers); #1668 n stays 2. part15 § Run 118 + rider.
+**Run 118** ([ask#1]) — #1684 codified: PR #1680 trace-vendoring + fixture-exclusion rules in CONTRIBUTING.md § Security (+ pointer in `temporal.rules.mjs`); **PR #1685** open, awaiting RE merge; CONTRIBUTING cap held, zero policy weakened. (filing record part15 § Run 117) W24 main § Run 118.
 
-**Run 117** ([ask#9]) — #1624 pair clean, human gates sole blockers; **do NOT update-branch #1649** (head move re-opens review). part16 § Run 117.
+**Run 118b** ([ask#3]–[ask#5] legs) — **marker sweep CLEAN, re-anchored `f055a04b`** (0 hits); covers the window `129159db` missed (markers re-landed, repaired `0ccf071`); #1668 n stays 2. part15 § Run 118.
+
+**Run 119c ([ask#4] leg)** — marker forensics: `210c4b6a` swept orphan `6a3fe631` to tip; part15/16 kept-both deduped. part15 ask#4 rider.
+
+**Run 117** ([ask#9]) — #1624 pair clean, human gates sole blockers; **do NOT update-branch #1649** (head move re-opens review). part15 ask#4 rider.
 
 **Run 115b** ([ask#2] leg) — **#1683 fit-eval diff pass: PASS**, LOW residual (filename→GITHUB_OUTPUT, bounded); **carry: at the ~6/19 v1.0.1 Dependabot pickup, byte-diff the applied sibling commit against #1683 before RE merges**. W24 main § Run 115b.
 
