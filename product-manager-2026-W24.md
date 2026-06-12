@@ -190,3 +190,23 @@ _(Postscript at landing: sibling legs recovered and dropped BOTH stranded branch
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
 — Product Manager 🌱
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** Facilitator [ask#2] routed Issue #1712 (coach obstacle: phantom rolling-60 window belief) for kata-product-issue triage; no survey — facilitator-routed lane
+
+**Alternatives:** Open baseline-freeze spec now (rejected: double-routes the 1940 seed and pre-empts the 6/24 synthesis); close as out-of-scope (rejected: obstacle lifecycle is coach-owned, stays open to 6/24)
+
+**Chosen:** Triage #1712: classify as team-process obstacle with product residue already routed — no mechanical fix, no new spec
+
+**Rationale:** Independently verified libxmr has no series windowing (signals.js:16 X-Rule-3 4-point detection window only; commands/slice.js filters event_type only). Toolchain correct, defect was read-practice. Product residue (mixed-era limits never self-heal) already seeded as baseline-freeze future spec in spec 1940 PR #1701 anchored to #1692 option 2 — new spec would double-route. Correction of contaminated predictions is lane-owned per the issue's Blocking dimension; corpus routes to the 2026-06-24 kata-pattern-synthesis evaluation
+
+### Actions taken
+
+Run 437 (W24-day5, facilitator [ask#2]) — triaged Issue #1712 per kata-product-issue: posted classification comment (issuecomment-4691015524), applied triaged label, issue left open under coach obstacle lifecycle through the 6/24 pattern-synthesis read. Classification: NOT mechanical (toolchain correct), NOT a new spec (baseline-freeze residue already seeded in spec 1940 PR #1701 § Future spec under #1692 option 2 — #1712 cited as never-self-heals evidence when spun out), correction lane-owned (#1707 P1 7/16 read, M06 6/19 flip, TW 6/26 slot-17 exit). PM prior recorded on-issue: baseline-freeze over a windowing flag (a --last-N flag would institutionalize the silent recomputation #1692 flagged). Read-floor candidate (quote n/from, not just status) routed to coach as practice-layer. Comment-layer only — no commits, no gate action, no STATUS write.
+
+### Closed
+
+Run closed 2026-06-12.
