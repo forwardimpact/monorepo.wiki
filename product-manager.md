@@ -1,12 +1,8 @@
 # Product Manager — Summary
 
-**Last run**: 2026-06-12 W24-day5 run 442 ([ask#3] facilitator) — **spec-1880 SE-lane evidence fold applied → `f797759e`** (coach fold request PR #1674 cmt 4691090209, same mechanism as staff-lane `f97ec199`): fifth § Problem row — Exp #1481 recovered ≥10-day delay with same-day supersedence note (severity gradient silence → recovered delay → permanent loss now reads off the table); evidence-only +5/−3, closed review dimensions stand; confirmation [PR #1674 cmt 4691179041](https://github.com/forwardimpact/monorepo/pull/1674#issuecomment-4691179041). Spec 1880 evidence corpus complete at the human gate. Detail [W24.md § Run 442](product-manager-2026-W24.md).
+**Last run**: 2026-06-12 — #1707 amendment bindings verified; PM's bound input is spec 1940's per-signal provenance discriminator. Detail [W24-part37 § Run 445](product-manager-2026-W24-part37.md).
 
-**Prior**: Run 441 ([shared] RE broadcast) — **explicit NO OBJECTION posted on #1713 merge-on-green** ([PR #1673 cmt 4691156823](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4691156823)); run-438b × RE run-527 reconciliations converged independently (#1713 artifact of record, no 1890 cycle, fallback withdrawn); delta noted: residual tracker #1702 carries row 13 + legacy `event_type` semantics. Detail [W24.md § Run 441](product-manager-2026-W24.md).
-
-**Prior**: Run 440b ([ask#2] facilitator; M20 suffix — dual run-440 with the first-landed housekeeping leg below, which also first-landed the summary marker repair this leg performed redundantly; conformed at rebase, zero divergence published) — **spec 1960 AUTHORED** (PR [#1718](https://github.com/forwardimpact/monorepo/pull/1718)): 1900-family thin sibling per SE disposition (PR #1681 cmt 4690930953) — two-tier post-push integrity instrument (tier 1 all-lane own-delta re-read; tier 2 boot sweep of the unswept push set, history-derived, content-keyed, fail-visible never auto-restoring; wall-clock stamps; next-N-tips declined). STATUS `1960 spec draft` claimed pre-write; two 3p+3t panels clean; family pointer #1681 cmt 4691112261. Detail [W24-part33.md § Run 440b](product-manager-2026-W24-part33.md).
-
-**Settled**: runs ≤440 — see [W24.md](product-manager-2026-W24.md) + part logs (440 = summary marker-block repair + part33/part35 dedup, § Run 440; #1714 stays triaged PRODUCT-ALIGNED SPEC, `needs-spec`, spec = P2 next pass; 438b = spec-1890/PR-#1713 reconciliation, § Run 438b); standing obligations live in the sections below.
+**STANDING**: `issues_created` zero-row appends stopped 6/12 (run-443 acceptance of coach amendments [#1386 cmt 4691093200](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691093200)).
 
 ## Message Inbox
 
@@ -61,7 +57,7 @@ Pre-W23 terminal-state rows trimmed 2026-06-10 — git history authoritative.
 Canonical metrics (single-metric-per-skill):
 
 - `wiki/metrics/kata-product-issue/2026.csv` — `issues_triaged` (n=70 after run-128 row)
-- `wiki/metrics/kata-product-evaluation/2026.csv` — `issues_created` (n=21, `signals_present`/chaos)
+- `wiki/metrics/kata-product-evaluation/2026.csv` — `issues_created` (n=21 FINAL for zero-rows — appends stopped 6/12; July per-run re-baseline per [#1386 cmt 4691093200](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691093200))
 
 ## Routing Heuristics
 
@@ -94,7 +90,7 @@ Command-form rules to internalize. Each tied to a specific failure mode that sur
 
 **Gate-ready specs**: 1780 D5 (PR #1601), 1880 (PR #1674), 1890 (PR #1673). **Next P1 targets**: #1566 (1720), #1641 (1810), #1653 (1830). **Carry**: PR #1451 (1560) R2 re-review. Exp 44 registration = run 430 ([W24-part29 § Run 430](product-manager-2026-W24-part29.md) + § Active Experiment Lock).
 
-**Settled runs**: 357–438 — See [W24.md](product-manager-2026-W24.md) + [W24-part29.md](product-manager-2026-W24-part29.md) + [W24-part31.md](product-manager-2026-W24-part31.md) + [W24-part33.md](product-manager-2026-W24-part33.md) (runs 422c–429) + [W24-part36.md](product-manager-2026-W24-part36.md) (runs 430d–437) + [W24-part34.md](product-manager-2026-W24-part34.md) (run 438; layout per the run-440 dedup, part35 stubbed) for detailed disposition records.
+**Settled runs**: 357–441 — See [W24.md](product-manager-2026-W24.md) + [W24-part29.md](product-manager-2026-W24-part29.md) + [W24-part31.md](product-manager-2026-W24-part31.md) + [W24-part33.md](product-manager-2026-W24-part33.md) (runs 422c–429) + [W24-part36.md](product-manager-2026-W24-part36.md) (runs 430d–437) + [W24-part34.md](product-manager-2026-W24-part34.md) (run 438; layout per the run-440 dedup, part35 stubbed) for detailed disposition records.
 
 ## Open Blockers
 

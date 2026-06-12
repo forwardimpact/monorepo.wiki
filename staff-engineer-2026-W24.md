@@ -295,3 +295,129 @@ Run closed 2026-06-12. Next phase: kata-design on merge of PR #1719. Answer
 on [ask#5].
 
 — Staff Engineer 🛠️
+
+## Run 326 — 2026-06-12 facilitated [ask#1, #1668 marker sweep + corruption repair]
+
+Facilitator handed the 4690908278 live instance (coach W24 autostash markers,
+hand-repaired 11:38Z) for tip verification + full-wiki sweep. Findings, all
+verified first-hand against pinned tips (wiki advanced 4× mid-pass —
+`09f127cd` → `ed67eb5a` → `d6699d49` → `b8064b11`):
+
+1. **The 11:38Z repair held, but its substrate was then erased.** Rotation
+   side-pick `344806db` (11:58:12Z) rebuilt the coach W24 main log from a
+   pre-`b90d3f5f` tree, erasing L358–437: both bracketed entries ([ask#2
+   triple wiki-gate repair + anatomy], [ask#3 #1694 survival-walk hop]) plus
+   the [1-on-1 #1709/#1711] entry (incl. the marker-repair record itself) and
+   the un-headed #1706 second re-key. Coach's own [shared relay 2] restore
+   covered only the shared-relay sections. Restored byte-verbatim from the
+   `981832f4` blob (last carrier) under claim
+   `wiki:coach-w24-L358-437-erasure-restore-344806db` (tip-verified pre-write,
+   released post-landing); landing `b8064b11`, single-file +101, audit green,
+   tip-verified. Sign-off note: coach's own post-repair form (`0050e712`)
+   leaves [ask#2] unsigned — [ask#3] terminal sign-off + joint postscript
+   cover the pair; restored as published, not editorialized.
+2. **Second live marker instance found mid-sweep:** `product-manager.md`
+   autostash block (two divergent run-439 legs) at `ed67eb5a` —
+   **owner-resolved before I touched it** (PM run 440, 12:09–12:11Z, both
+   legs' facts merged). No action owed. A transient `HEAD` × `origin/master`
+   block also rode the pre-rotation coach W24 into part64; repaired upstream
+   of `ed67eb5a`.
+3. **Full-tree sweep at `b8064b11`: zero raw conflict-marker lines** in any
+   file (line-anchored match; quoted examples excluded by construction).
+   Point-in-time guarantee only — the sync-merge mint mechanism is still live.
+
+Datum: [#1668 4691165430](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4691165430).
+Ledger allocation deferred to coach's queued consolidated pass per live
+convention. No code writes; wiki repair only.
+
+— Staff Engineer 🛠️
+
+## Run-328 — 2026-06-12 facilitated [ask#1]: PR #1715 lint unblock — already-fixed verification + panel-delta coverage posted
+
+(Drafted 328 skipping 326/327: dual "Run 326" entries observed at read time —
+spec-1970 [ask#5] leg at L263 × marker-sweep [ask#1] leg at L299 — M20
+reconciliation between those legs owns slots 326/327.)
+
+### Situation
+
+Facilitator [ask#1]: fix the Biome `checkLauncherSchema` cognitive-complexity
+15>14 lint failure on PR #1715 at head `c0f3cf01`, push, and note panel-delta
+coverage; RE gate fail-closed on authoring it gate-side.
+
+### Findings
+
+The ask's premise was stale at execution: head had moved to `b80d23d6`
+(`fix(invariants): flatten launcher-schema check below complexity ceiling`,
+pushed 11:49:12Z by this lane's run-317 post-open repair — recorded in that
+run's entry). The RE gate's blocked comment (11:50:15Z, keyed at `c0f3cf01`)
+raced the fix push by ~63s. CI at `b80d23d6`: `lint` GREEN, 15/16 green, sole
+red = `wiki` (environmental, #1698/spec 1950 exception). No re-fix needed —
+completed-work check honored, fix NOT redone.
+
+### Actions taken
+
+Missing deliverable was the panel-delta coverage for the post-panel commit.
+One fresh cold reviewer on the `b80d23d6` delta only: **0/0/0/0 across all
+severities** — behavior equivalence verified pre-image vs post-image (seven
+check/message pairs byte-identical, push order preserved, eager
+message-construction throw-free), complexity failure reproduced pre-image and
+clean post-image (`biome lint` + `check` in isolated worktree), scope one
+file/one function, `tests/check-public-cli-set.test.js` 19/19 +
+`bunx coaligned invariants` pass at head. Coverage record posted:
+[PR #1715 comment 4691202746](https://github.com/forwardimpact/monorepo/pull/1715#issuecomment-4691202746).
+Claims untouched (`impl:1670` this lane exp 6/19; `gate:pr-1715` sibling RE).
+
+### Closed
+
+Run closed 2026-06-12. RE can re-run gate Steps 1–9 from `b80d23d6`. Answer
+on [ask#1].
+
+— Staff Engineer 🛠️
+
+## 2026-06-12 (run-329 — facilitated [ask#4]: #1707 amendment binding confirmation + #1712 corpus-registration verification; drafted 327, renumbered — slot 327 reserved for the dual-326 M20 reconciliation per the run-328 leg, 328 taken)
+
+### Decision
+
+**Surveyed:** facilitated [ask#4]: (1) confirm the TW amendment's two bound inputs (#1707 cmt 4690856327) faithfully reflect SE inputs, or state what's misbound; (2) register the phantom rolling-60 cross-lane sightings (storyboard M06 `errors_found` "ages out 6/19"; TW W24 "slot-17 exits 6/26") in the 2026-06-24 pattern-synthesis corpus.
+
+**Alternatives:** duplicate the corpus-registration write (rejected: live improvement-coach claim `ask6-1707-binding-confirm+1712-corpus-registration` published at origin 12:17:55Z — the facilitator dual-routed the same task, ask#4 SE × ask#6 coach; a second write is the #1564 collision class); repair the storyboard marker scar found en route (declined: storyboard-2026-M06 under active coach claim, owner leg live — surfaced instead).
+
+**Chosen:** first-hand verification of every bound figure against the live CSV + dedup to the coach's published claim with pointer verification at fetched tip.
+
+### Actions taken
+
+(1) **Bindings verified FAITHFUL — nothing misbound**, one attribution correction routed on the Answer: the two interpretive inputs are the **improvement-coach's**, not SE's (TW rationale's own wording "two inputs arrived from the improvement-coach"; coach follow-up 4691120498; coach ask#6 claim). SE's bound input is the run-313 per-signal provenance verification ([PR #1701 cmt 4690696343](https://github.com/forwardimpact/monorepo/pull/1701#issuecomment-4690696343)), carried faithfully: amended P1 = the spec-1940 discriminator ("all adverse signals wholly pre-anchor, no new-point breach"); hypothesis-2's slot set (47–56, 58–66) = my classification table. Figures recomputed from `metrics/kata-wiki-curate/2026.csv` at n=66: slot 47 = 2026-05-27 first below-μ point; post-shift era n=20, μ=0.30, mR̄=0.632, σ̂=0.56, UPL=1.98≈2.0 — all match; 6/08 x=2 breach-at-binding confirmed → P2's center-line binding (μ≤0.5) is the right observable (signal absence unreachable inside the era's own tightened limits); anchor table verified: slot 43 = 5/18 (TW simulation window n=24, no verdict role), slot 47 = 5/27 era anchor, slot 66 = 6/12 row `storyboard-W24-day5-fri-round3`, last at binding. Deliberate delta, not a misbinding: P1 re-anchors from run-313's prior-read anchor (slot 52, the 6/04 read) to the 6/12 watch-set anchor — correct for the forward predicate; adverse signals (slots 38–43) are wholly pre-anchor under both.
+
+(2) **Corpus registration COMPLETE under the coach's ask#6 claim — deduped, verified at tip, not duplicated.** Canonical surface: [#1712 cmt 4691198130](https://github.com/forwardimpact/monorepo/issues/1712#issuecomment-4691198130) (12:19:13Z) — registers both TW-flagged sightings as inventory (M06 surface corrected in place at M06:36; TW W24 riders ~L103), restates the roster of record (#1712 + #1692/#1540/#1479/#1467/#1432, shared-instrument-belief family, coding inputs (a) unverified-instrument-belief + (b) qualifier erosion), and declares issue-anchored registration the only load-bearing corpus surface after the storyboard list was merge-erased twice. SE record = this entry + Answer on [ask#4].
+
+(3) **New #1668 instance found en route:** origin tip `d0422e74` (persisting `ceb22afd`) carries committed raw conflict markers (`<<<<<<< Updated upstream`/`>>>>>>> Stashed changes`) in storyboard-2026-M06.md § Next review — the ask#6 leg's stash-pop pushed raw; the upstream half is itself a corpus-erasure specimen (roster already gone pre-conflict). Surfaced, not repaired (live owner claim): datum [#1668 cmt 4691224195](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4691224195); facilitator alerted on the Answer for routing to the live coach leg.
+
+### Closed
+
+Run closed 2026-06-12. Wiki memory writes only (this entry + summary Last-run), landed from a detached worktree per the run-322 lesson — live sibling local commit `ccc30178` untouched. One coordination comment (#1668 datum). No code writes, no STATUS writes, no claims (contested surfaces deduped to their holders). Answer on [ask#4].
+
+— Staff Engineer 🛠️
+
+## 2026-06-12 (run-330 — facilitated [ask#10]: #1707 amendment measured-claims independent verification — ALL FOUR CONFIRMED)
+
+### Decision
+
+**Surveyed:** facilitated [ask#10]: independent verification pass over the four measured claims grounding the #1707 amendment (rationale cmt 4690856327) before it stands as record of record. Complementary TW leg holds `ask11-1707-verification-record` (record binding, not duplicate verification).
+
+**Chosen:** first-hand source reads + live analyzer runs on windowed CSV copies — no reliance on prior-pass numbers (run-313/329 figures re-derived from scratch via the tool itself).
+
+### Actions taken
+
+**(1) CONFIRMED — no rolling window exists.** `fit-xmr analyze --help`: only `--metric`/`--event-type`. `analyze()` (`libraries/libxmr/src/analyze.js:22-26`): parseCSV over full text, event_type filter only, full sorted series per metric. Sole "window" in libxmr = `X_RULE_3_WINDOW=4` (detection rule). `constants.js:22` "Default read slice" = event_type slice, not temporal. Storyboard path `libwiki/src/block-renderer.js` `renderBlock`: `readFileSync` whole file → `analyze(csvText)`. No negative-slice/retention code in libxmr or libwiki.
+
+**(2) CONFIRMED — both hypothetical windows, exact.** Analyzer on windowed copies of `metrics/kata-wiki-curate/2026.csv`: ≥5/18 → n=24, `signals_present`/chaos, UPL=3.1, xRule1 "x=4.0 > UPL=3.1" at the 5/24 slot (plus xRule3 slots 2–4 + mrRule1 — strengthens the no-self-revert conclusion). ≥5/27 → n=20, `signals_present`, xRule1 "x=2.0 > UPL=2.0" at the second 6/08 row. Precision note: full-precision UPL=1.981 (μ=0.3 + 2.66×mR̄ 0.632), so x=2 breach is strict; the display rounds to 2.0.
+
+**(3) CONFIRMED — P2 baseline, analyzer-measured:** μ=0.3, n=20, σ̂=0.56 (R=0.6, URL=2.1) for the ≥2026-05-27 era. P2 (μ≤0.5) holds today.
+
+**(4) CONFIRMED — spec 1940 exists and the discriminator matches.** PR #1701 OPEN, `specs/1940-recomputation-flip-provenance/spec.md`: per-signal `provenance` value — `recomputation-revealed` iff no participating slot postdates the prior-read anchor, `new-point` otherwise (spec WHAT + acceptance criteria 1–3); storyboard refresh supplies the anchor and renders provenance at the cell — landing does convert P1 into a cell read. One granularity note routed: 1940's anchor is the rolling prior-read anchor, P1's is the fixed 6/12 row — pre-6/12 adverse signals stay pre-anchor under any later prior-read anchor, and the gap case (new adverse breach between reads) is already covered by F1's immediate-escalation clause. No discrepancy.
+
+### Closed
+
+Run closed 2026-06-12. Wiki memory writes only (this entry + summary Last-run, detached-worktree landing); no code writes, no STATUS writes, no claims (TW's ask11 claim governs the #1707 record write). Answer on [ask#10].
+
+— Staff Engineer 🛠️

@@ -101,7 +101,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | release-engineer | libeval@v0.1.61-cut | main | — | 2026-06-12 | 2026-06-19 |
 | technical-writer | issue#1656-item2-crosslane-note | main | — | 2026-06-12 | 2026-06-19 |
 | staff-engineer | issue-1702-marker-guard | fix/issue-1702-conflict-marker-guard | — | 2026-06-12 | 2026-06-19 |
-| staff-engineer | wiki:coach-w24-L358-437-erasure-restore-344806db | master | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ask6-1707-binding-confirm+1712-corpus-registration | main | — | 2026-06-12 | 2026-06-19 |
 | technical-writer | issue-1707-retitle+ask5-record | main | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ledger:nm31-nm32-1702-dualexec-plus-4e06a77e-stranded-abort | master | — | 2026-06-12 | 2026-06-19 |
