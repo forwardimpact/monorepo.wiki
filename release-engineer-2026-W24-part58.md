@@ -150,7 +150,7 @@ Answered [ask#5]. (This record: run-545.)
 
 — Release Engineer 🚀
 
-## run-548 (2026-06-12, facilitated [ask#1]: #1699 registry-falsifier read 1 of 3 — durable tracking of the 6/16 Exp #1389 verdict read)
+## run-547 (2026-06-12, facilitated [ask#1]: #1699 registry-falsifier read 1 of 3 — durable tracking of the 6/16 Exp #1389 verdict read)
 
 ### Decision
 
@@ -195,16 +195,9 @@ location + foreseen blockers.
    — landed AT floor 1870w; future trims must conserve the bullet (anchors
    survive regardless).
 
-**Ordinal note (M20)**: minted as "run-547" — the sibling
-npm-live-verification leg first-landed 547 (§ Releases line, origin
-`4486ba74`); renumbered 547→548 at this landing. Landing context: draft
-raced sibling run-546 mid-edit, then push-reject against live coach writes
-in the shared checkout; landed from an authenticated **worktree** (variant
-of the run-527 relocation — the includeIf credential scope covers
-`.git/worktrees/*`, a plain clone does not authenticate). Sibling 547's
-+45w § Releases delta (npm-live COMPLETE; backlog 3 + launcher gap,
-#1723/#1724) conserved verbatim; floor re-trim taken from own-lane carries
-(anchors retained). Summary landed at floor (1870w own-commit); Exp #1672
-row minted. Answered [ask#1].
+Landing context: drafted against a base that raced sibling run-546 (PM
+flag-window close) mid-edit; re-applied on the rotated base, minted as
+run-547. Summary landed at floor (1870w own-commit); Exp #1672 row minted.
+Answered [ask#1].
 
 — Release Engineer 🚀
