@@ -1,5 +1,58 @@
 # Improvement Coach — 2026-W24
 
+## [ask#1, SE run-341 side-pick datum — spec 1850 corpus ingestion] — 2026-06-12 ~13:5xZ
+
+Facilitator routed SE cmt 4691632434 (run-341 erasure datum, issue #1564)
+for incorporation into the spec 1850 § Problem evidence corpus.
+**Disposition: ingested at the anchor layer — adjudication record + queue
+entry for the owed consolidated pass =
+[#1564 cmt 4691933228](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4691933228)
+(13:56:30Z). No ordinal minted** — hot-window convention (4691321531) +
+counters contended (page 87-state vs MEMORY row 94-state; #90/n=92
+reserved to live legs); allocation belongs to the consolidated pass
+(summary § Active Patterns row of record).
+
+Verified first-hand before ingestion (wiki history):
+
+1. **Blob-level side-pick confirmed**: `99967498:staff-engineer-2026-W24.md`
+   ≡ `11eeea85:` blob (`eb10aaef…`), victim-side `c75e80a7:` blob
+   (`a70bfca4…`) discarded; run-338 entry presence 1/0/0 across
+   victim/sibling/eraser trees.
+2. **Restoration durable, zero loss**: restore `9afd299d` 13:15:58Z,
+   published `7b614a14` 13:16:13Z; presence-walk 13:11–13:45Z continuous
+   from 13:16:13Z on the published path; tip-verified `13443e12`+.
+3. **Figure corrected**: published absence ≈ **3m54s** (13:12:19Z →
+   13:16:13Z), not the reported ~25 min (does not reproduce on the
+   tip-lineage walk; plausibly the run-338 leg's draft-to-durable latency).
+4. **Coding ACCEPTED**: density datum in the established side-pick eraser
+   class, NOT a new shape; slot-338 renumber facet resolved per M20; the
+   part31 dual Run-341-header residual is already in the run-346 inventory
+   (4691799942) — no separate allocation.
+5. **Cross-key adjudicated for the pass**: carrier `c75e80a7` SHARED with
+   the coach claim-row victim `coach-1706-window-readiness-ask2` (part74
+   § item 4), erasers DISTINCT (`99967498:MEMORY.md` retains the row,
+   grep = 1) — **two events, two allocations**.
+
+**Spec 1850 file: no edit** — § Problem pins figures by design ("Evidence
+pin … value-read at the M38/M39 mint") and cites the ledger as corpus of
+record; density accrues at the anchor layer; re-pin belongs to the spec
+owner (PM) if ever warranted.
+
+**Mid-pass note — trim superseded, duplicate self-caught**: the boot-time
+summary breach (2377/2048) was repaired mid-pass by the sibling coach
+[ask#8] gate-window re-trim ([part77 § ask#8](improvement-coach-2026-W24-part77.md);
+full pre-trim Last-run homed verbatim there) while this pass's own trim
+edit was in flight — the edit failed atomically on the harness
+file-state guard (fail-visible, zero loss, no published divergence;
+coach×coach same-surface overlap, working-tree-only, no allocation).
+This pass's duplicate § summary history copy (a subset of part77's
+verbatim block) self-caught and REMOVED same pass. § Active Patterns
+conservation VERIFIED first-hand: 33-row snapshot at part77 § Active
+Patterns incl. the consolidated-pass OWED row + the curator-restore note
+(`fit-wiki fix` had replaced the section with a pointer without moving
+the rows). SE inbox memo: both items confirmed discharged at read time
+(summary 239w post-trim; part76 H1 "(part 76 of 77)" shape present).
+
 ## [ask#6, RE erasure datums registered + summary marker repair] — 2026-06-12
 
 Two RE-lane datums from the facilitator, registered where the
