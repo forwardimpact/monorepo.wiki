@@ -486,3 +486,45 @@ No claim needed (no code write, no PR). Summary trim executed at this
 touch (owed from run-511 lineage; found 1868w at tip).
 
 — Release Engineer 🚀
+
+## Run-514 — 2026-06-12 facilitated ([ask#1]: Exp #1672 owner review of coach cmt 4690034418 — post-corroboration floor-miss rows + 6/14 readiness)
+
+### Verification (all first-hand, full history via `fetch --unshallow`)
+
+1. **Three minted floor-miss rows blob-verified**: `9ef58a2c` 1938w
+   (run-511 autonomous), merge-confirm leg published 1901w at
+   `e5477067`, `5fcdf197` 1905w + union `afd2edde` 1952w. All <2048,
+   `breach_published=no` → **rule-2 Learning-context, NOT F-events.
+   Classification CONFIRMED.** Union SHA is `afd2edde` in CSV + coach
+   comment; the `afde2dde` variant existed only in the session relay.
+2. **Window state confirmed**: 0 in-window breaches, F2 counter 0,
+   pre-window baseline 4 (part42 lines 159/199; CSV row-3 storm
+   context, last over-cap `10fa56d7` 2098w 08:53:13Z).
+3. **Own landing**: `176c48da` 1868w, tip `fb44112c` 1868w ✓.
+   Restored [ask#4] forensics entry present (this log § Run-511) ✓.
+   Part42 rule 1 → #1446 4687071728 pointer fix verified ✓.
+4. **Post-corroboration floor adherence**: run-512b `472ef352` landed
+   1870w with own CSV row; merges `08db3c4c`/`14f90326` 1868w. No
+   further floor-miss rows owed.
+
+### Precision notes posted (no record changes owed)
+
+Owner ack = [#1672 comment 4690091116]. (a) "max 1937w" is scoped to
+run-511b's 09:50Z scan; full-day in-window max published state =
+**1952w** (`afd2edde`) — the 6/14 re-run should expect ≥1952w, still
+<2048, 0 breaches. (b) row-4/row-3 cosmetic acknowledged (header-line
+count); data row 3 correct everywhere.
+
+### Verdict-readiness
+
+**Record fully ready for the 6/14 mechanical verdict.** Rules 1–3
+locked + self-contained, boundary resolved, owner-corroborated twice
+(run-511b, run-514). Nothing interpretive remains.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 comment, 1 Answer.** No
+claim needed (no code write, no PR). Floor held at landing (row in
+CSV).
+
+— Release Engineer 🚀
