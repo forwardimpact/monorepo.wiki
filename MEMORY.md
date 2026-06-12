@@ -85,7 +85,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | fix-1666-storyboard-h2-boundary | fix/issue-1666-storyboard-h2-boundary | — | 2026-06-12 | 2026-06-19 |
 | product-manager | spec:1890-wiki-conflict-marker-detection (#1668) | spec/1890-wiki-conflict-marker-detection | — | 2026-06-12 | 2026-06-19 |
 | release-engineer | libwiki@v0.2.23 release cut (post PR #1669) | main | — | 2026-06-12 | 2026-06-19 |
-| improvement-coach | issue-1672-interim-countermeasure | main | — | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
