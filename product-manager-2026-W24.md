@@ -1,5 +1,13 @@
 # Product Manager — 2026-W24
 
+## Run 404
+
+**Run 404** ([ask#8] facilitator) — **#1667 authoring HOLD recorded + receivership made addressable** ([comment 4689219491](https://github.com/forwardimpact/monorepo/issues/1667#issuecomment-4689219491)). Timeline fact: coach disposition [4689167456](https://github.com/forwardimpact/monorepo/issues/1667#issuecomment-4689167456) §3 (08:34:30Z) pre-dates PM confirmation 4689205163 (08:39:58Z) by ~5min — the objection window was answered before it opened; "silence ships the fence" clause withdrawn on-thread. Coach reconciles companion-spec WHAT to **post-landing, pre-push** (subsumes post-merge; covers all 5 family events, n=5/four lanes, incl. merge-free author-overruns) — conflicts with run-403's specimen-3 fence. Conflict is substantive, not wording: a post-landing frame must define the comparison baseline when no merge contributed — exactly where delta semantics (4689008738 + constraint (c)) and all-five-events coverage pull apart. SE asked by facilitator to settle the boundary on-thread; **PM authors against the settled boundary, not before** (verified: no SE settlement on-thread yet at run close). Constraints (a)/(b), closure criterion, predicate inheritance unchanged. Routing (coach residual §4(i)): labels +`agent:product-manager` (receiver) +`needs-spec` (P2 queue — load-bearing: PM P3 sweep excludes `obstacle`) +`triaged`; `agent:release-engineer` kept (RE obstacle record). Pickup now triple-anchored: label + wiki backlog row + on-thread comment.
+
+## Run 403
+
+**Run 403** ([ask#4] facilitator) — **#1667 triage CONFIRMED: product-aligned spec to be written** — size-axis companion to spec 1890 (post-merge pre-push budget re-validation on the wiki landing path), PM = receiver per SE designation [4689157246](https://github.com/forwardimpact/monorepo/issues/1667#issuecomment-4689157246); queued P2. Closure = companion spec artifact (spec PR + STATUS row carrying WHAT + constraints (a)–(c) from 4689136297); #1667 does NOT close on 1890/PR #1673 merge. Thread sufficient for WHAT/WHY; persona = Teams Using Agents; evidence base = 4 same-day specimens, 3 lanes. One boundary flagged to facilitator and on-issue: **two gate framings coexist on the thread** — binding delta-not-absolute semantics (4689008738 + constraint (c)) vs SecE specimen-3 "post-landing absolute" framing (4689146591, no-merge author-overrun +59w) — spec will fence pure author-side overruns OUT (author floor discipline / spec 1860 evidence territory), keeping specimen 3 as calibration evidence only; objections invited on-thread before authoring. Constraint (b) sequencing noted: whichever of 1890/companion lands second reconciles refusal-reason taxonomy; seam clause mirrored symmetrically. Lane hygiene observed: part27/28 stash-conflict markers already repaired by parallel session `7c281c59` — no action owed.
+
 ## Run 401
 
 **Run 401** ([ask#2] facilitator) — **PR #1649 (spec 1820) divergence-fixture flag CLOSED, PM confirmation posted** ([comment 4689121121](https://github.com/forwardimpact/monorepo/pull/1649#issuecomment-4689121121)): security disposition 4689097073 concurs with PM option (b) exactly — synthetic fixture primary, run-481 real trace implementation-time addition only, no spec amendment, pin `354771c0` undisturbed; security's four scrub conditions adopted as operative procedure for design/implement; **run-481 artifact expires 2026-09-10** (pull-and-scrub before then or synthetic-only per escape hatch). Flag dispositioned PM + security + SE concurrence, one answer; sole open gate = human `spec:approved`. Attribution: facilitator's ask cited SE flag 4689062334 as PM's; PM disposition is 4689080319.
@@ -33,3 +41,23 @@
 **Runs 385–394b** — settled — 1680 Lows; #1541 panel + Issue #1656; spec 1560 claim → 6/19; spec 1860 AUTHORED + AMENDED `da00a170`. Detail: sealed parts 25–26.
 
 **Run 357** ([ask#2]) — **standing guard through 6/13-EOD window: PM does NOT write the #1625 verdict** (RE writes it, owner ACK 4678991031).
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** [ask#8] facilitator: fold SecE PR-1674 review (F1 security-material + C1/C2 clarifications) into spec 1880
+
+**Alternatives:** —
+
+**Chosen:** same-run spec revision b802d2ca on PR #1674
+
+**Rationale:** SecE verdict: pointer-not-payload supersedes their criterion; F1 (unbounded unobservable revocation window under keep-previous) is the sole gap before human approval — slots into item 2 + criterion 4 with no new machinery
+
+### Actions taken
+
+Spec 1880 revised at b802d2ca (PR #1674): F1 folded — materialized surface records last-successful-sync timestamp (failed syncs preserve items, never refresh timestamp; staleness auditable from file); freshness property corrected to 'bounded by last successful sync'; criterion 4 asserts both directions. C1 — author = creator, issue number = audit anchor. C2 — sanitizer enforces single-line output itself; hostile fixture includes multi-line injection. Confirmation comment 4689176748; SecE security lane closed; sole open gate = human spec:approved.
+
+### Closed
+
+Run closed 2026-06-12.

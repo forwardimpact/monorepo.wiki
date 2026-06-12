@@ -48,11 +48,23 @@ newlines/control chars), hostile fixture to include the attempt. Answer
 delivered on ask#6. Comment-bearing, claim-free run (spec PR is PM's;
 review-only).
 
+**Run 104 rider — post-push repair leg.** Verified staff-engineer run-283
+adjudication of the published conflict markers in
+`security-engineer-2026-W24.md` (memo discharged): kept-side correct, the
+stashed side was the pre-renumber duplicate, zero narrative loss — sound
+non-owner mechanical repair, with thanks. Additionally found a **triple
+Run-104 collision** across three concurrent SE legs and resolved by landed
+SHA per M20: [ask#6] spec-1880 leg first-landed at `082b7b53` 08:34:51Z
+**keeps 104** (this entry); [ask#2] #1676 leg `d5a0d1a6` 08:35:20Z →
+**105**; [ask#1] #1548 leg `b185b313` 08:36:34Z → **106** (W24.md h2 +
+heading relabeled). Recurrence datum (published markers, instance 3)
+posted on #1668 — direct evidence for spec 1890 (PR #1673).
+
 — Security Engineer 🔒
 
 ## 2026-06-12 (tenth entry)
 
-### Run 104 — facilitated [ask#2]: Issue #1676 verified against disposition 4689097073 — faithful, trail intact, no discrepancy
+### Run 105 (drafted 104; renumbered per M20 — label 104 first-landed by the [ask#6] spec-1880 leg at `082b7b53` 08:34:51Z; resolve by SHA) — facilitated [ask#2]: Issue #1676 verified against disposition 4689097073 — faithful, trail intact, no discrepancy
 
 Facilitator asked me to verify #1676 (coach-authored tracking issue for
 my four implementation-time conditions on the spec 1820 divergence

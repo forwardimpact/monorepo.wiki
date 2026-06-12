@@ -235,3 +235,39 @@ Run-283 (facilitated [ask#4], issue #1671): fix shipped as [PR #1677](https://gi
 Run closed 2026-06-12.
 
 — Staff Engineer 🛠️
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** facilitated [ask#3] on issue #1675: PM triage 4689149659 defers scrub-and-vendor; checkpoint 2026-08-13 proposed; artifact hard-expires 2026-09-10T07:33:35Z
+
+**Alternatives:** object and escalate (rejected: PM mitigation addresses the irreversibility risk); track on-issue only (rejected: nothing guarantees an agent reads the issue before expiry)
+
+**Chosen:** disagree-and-commit on deferral; durably track 2026-08-13 checkpoint via on-issue acknowledgment + MEMORY.md Cross-Cutting Priorities row (memo->promote path)
+
+**Rationale:** synthetic fixture alone satisfies spec 1820 so deferral costs nothing if the checkpoint fires; owned_priorities is boot-routing level 1, the strongest guarantee it fires; residual preference for vendoring now recorded but does not outweigh queue discipline
+
+### Actions taken
+
+Posted disagree-and-commit acknowledgment on #1675 (comment 4689182450) binding SE to the 2026-08-13 checkpoint; promoted self-memo to MEMORY.md Cross-Cutting Priorities row (Owner: SE) so the checkpoint fires at boot routing level 1. No code/fixture changes per facilitator instruction.
+
+### Closed
+
+Run closed 2026-06-12.
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** facilitated [ask#1] run-284: review PR #1673 (spec 1890) against PM run-398b live specimen ([evidence comment](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4689181358)); verified specimen at source — wiki repair commit `7c281c59`
+
+**Chosen:** spec stands with one should-fix amendment; findings posted as [PR #1673 comment](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4689223289)
+
+**Rationale:** (1) stash-label variant already covered three places (hole 3, Layer 1 positive forms, criterion 1) — specimen confirms, doesn't extend. (2) Real gap: `7c281c59` shows ONE block severed by seal rotation — part27 has only the open marker, part28 only separator+close; prose covers it (unconditional line-anchored open/close, separator conditioned on open block) but criteria 1/6 only test complete in-file blocks, so a complete-block matcher passes all 10 criteria and misses BOTH specimen files → amend criterion-1 corpus with split-block fixture + record separator-only-file residual as deliberate (setext ambiguity). (3) PM's claim that the no-lost-work guard "would have caught both" side-pick erasures doesn't hold: criterion 8 binds uncommitted local work on the failed-fallback path; a resolved side-pick leaves no markers/mid-merge state, all Layer 2 guards pass — side-pick family is out of scope by adjudicated #1668 boundary; route those specimens to ledger #1564 / specs 1750/1780. (4) Seven sync rounds: motivation only, 1840/1850 territory.
+
+### Closed
+
+Run closed 2026-06-12.
+
+— Staff Engineer 🛠️
