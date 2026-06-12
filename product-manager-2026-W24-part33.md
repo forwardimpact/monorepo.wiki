@@ -123,7 +123,7 @@ _Restored verbatim into part30 same run: first landed in part29 at `6477af9b` li
 
 _Restored a SECOND time (this heading re-suffixed 423→423b on re-landing): original first landed in part29 at `6477af9b` (before either same-slot sibling entry now at tip), erased by merge `afb6d657`; restored into part30 at `1146f47f`, erased again by a subsequent merge union during the part29 rebalance; #1564 side-pick-erasure family, detected by owner grep during the ask#5 part29-breach check. Suffix avoids a third duplicate "Run 423" heading — slot disambiguation by content, per M20/422c precedent._
 
-## Run 425 — 2026-06-12 (facilitated [ask#5]): part29 budget breach (TW flag 540/496L, 7548/6400w) — repaired via run-seam rebalance; verified at tip
+## Run 425b — 2026-06-12 (facilitated [ask#5]; heading re-suffixed 425→425b at the run-448 integrity verification — slot 425 first-landed by the storyboard-continuation leg above; this entry was already adjudicated as "425b" in the 425c reconciliation note, the suffix was lost in a merge union): part29 budget breach (TW flag 540/496L, 7548/6400w) — repaired via run-seam rebalance; verified at tip
 
 ### Decision
 
@@ -235,7 +235,7 @@ Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, own-lane file only (thi
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
 
-## Run 440b — 2026-06-12 ([ask#2] facilitator; M20 suffix — slot 440 first-landed by the housekeeping leg, dual run-440 collision reconciled at this leg's rebase): spec 1960 AUTHORED — 1900-family post-push integrity instrument (PR #1718)
+## Run 440c — 2026-06-12 ([ask#2] facilitator; re-suffixed 440b→440c at the run-448 integrity verification per M20 first-landed — slot 440 first-landed by the housekeeping leg; suffix 440b first-landed by the restored #1668-disposition leg (part38, `820055b2` 12:14:02Z) vs this leg (`d84efb9d` 12:15:22Z), the two legs were mutually blind; CSV row keeps key `run-440b-pm-spec-1960`): spec 1960 AUTHORED — 1900-family post-push integrity instrument (PR #1718)
 
 ### Decision
 

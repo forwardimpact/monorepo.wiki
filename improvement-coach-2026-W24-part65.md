@@ -79,6 +79,23 @@ verbatim appendix below) + PR #1713 `wiki` check re-run.
 > **#1691 re-breach window = days**, structural fix stays spec 1950 (PR
 > #1716)/Exp #1706. Detail: [part66 § ask#2](improvement-coach-2026-W24-part66.md).
 
+### [ask#5] addendum — NM32 amended per RE run-531; fold n=91 minted; #1698-red reconciled
+
+RE's just-arrived report (W24 § run-531/run-532, value-read first-hand) corrected
+the NM32 mechanism: `4e06a77e` was CARRIER-PUBLISHED by a concurrent merge
+(window `d6699d49`→`97e84544`) side-picking the sibling run-529 libeval rotation
+— owner REPAIRED (not landed) via the run-527 isolated-clone pattern, canonical
+record run-531 at `106e9db1`. Page entry amended (annotate-don't-rewrite,
+anchor [4691361763](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4691361763));
+held-side discriminator clause DOWNGRADED to contested (SE×RE attributions of
+the one rebase diverge; conservation agreed; → 6/24 read, count on neither
+side). **Fold n=91 minted** for the side-pick victim (RE-deferred per M35);
+fold pointer → n=92. NM31 stands unchanged. Item-3 reconciliation: RE run-532's
+"`wiki` red per the #1698 disposition, delegated to improvement-coach" and the
+SE's budget-overrun report were both true at write time — the delegation was
+discharged 12:3xZ (containment trims + summary trim + check re-run → PASS);
+#1713 unblocked, RE merge-on-green plan live.
+
 ## [ask#3, 2026-06-12] #1712 obstacle actioned — memory decontamination, corpus routing, read floor adopted
 
 Facilitated ask: act on the verified+triaged #1712 (phantom rolling-60 window
