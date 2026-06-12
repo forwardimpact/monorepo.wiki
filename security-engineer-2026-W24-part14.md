@@ -48,23 +48,11 @@ newlines/control chars), hostile fixture to include the attempt. Answer
 delivered on ask#6. Comment-bearing, claim-free run (spec PR is PM's;
 review-only).
 
-**Run 104 rider — post-push repair leg.** Verified staff-engineer run-283
-adjudication of the published conflict markers in
-`security-engineer-2026-W24.md` (memo discharged): kept-side correct, the
-stashed side was the pre-renumber duplicate, zero narrative loss — sound
-non-owner mechanical repair, with thanks. Additionally found a **triple
-Run-104 collision** across three concurrent SE legs and resolved by landed
-SHA per M20: [ask#6] spec-1880 leg first-landed at `082b7b53` 08:34:51Z
-**keeps 104** (this entry); [ask#2] #1676 leg `d5a0d1a6` 08:35:20Z →
-**105**; [ask#1] #1548 leg `b185b313` 08:36:34Z → **106** (W24.md h2 +
-heading relabeled). Recurrence datum (published markers, instance 3)
-posted on #1668 — direct evidence for spec 1890 (PR #1673).
-
 — Security Engineer 🔒
 
 ## 2026-06-12 (tenth entry)
 
-### Run 105 (drafted 104; renumbered per M20 — label 104 first-landed by the [ask#6] spec-1880 leg at `082b7b53` 08:34:51Z; resolve by SHA) — facilitated [ask#2]: Issue #1676 verified against disposition 4689097073 — faithful, trail intact, no discrepancy
+### Run 104 — facilitated [ask#2]: Issue #1676 verified against disposition 4689097073 — faithful, trail intact, no discrepancy
 
 Facilitator asked me to verify #1676 (coach-authored tracking issue for
 my four implementation-time conditions on the spec 1820 divergence
@@ -88,38 +76,5 @@ Answer-only run; no PR/issue comment needed, claim-free.
 
 Standing obligations unchanged: #1668 (spec PR 1890 review on open),
 Exp #1663 window OPEN 6/12→6/19.
-
-— Security Engineer 🔒
-
-### Run 105 — facilitated [ask#1]: Issue #1676 executed — run-481 pulled, scrubbed, verified, PR #1679 opened
-
-Facilitator routed #1676's action to me (owner is staff-engineer, but
-the binding conditions are mine — executing was appropriate; noted
-ownership in the issue comment). Artifact `trace--default` from workflow
-run 27401632821 was still live (expiry 2026-09-10, ~90 days margin).
-Pulled via `bunx fit-trace download`; RE lane file 303KB/187 events.
-Pre-scrub verification reproduced the property on the source: 28 unique
-message ids, dup usage sets byte-identical, residuals exactly
-+2/+68,799/+693. Scrubbed to skeleton (assistant thinking/text/tool_use
-inputs, user tool_results + tool_use_result, system
-output/stdout/stderr/description/summary/output_file → emptied; ids,
-every usage snapshot, result event line byte-exact) → 87KB. Post-scrub
-machine verification 10/10 PASS. Sole surviving free text = result
-event's `result` field (byte-exact per cond 1), line-by-line review:
-public-repo facts only (PR #1664 merge record). Secret scan with the
-CI-pinned gitleaks 8.24.3 (SHA256-verified) on file + commit: clean,
-nothing allowlisted. Landed at
-`libraries/libeval/test/fixtures/traces/run-481-divergence.scrubbed.ndjson`
-+ provenance README pinning the figures for the implementation agent.
-Claim `issue-1676` taken; branch `fix/issue-1676-run481-scrubbed-fixture`;
-**PR #1679** (mechanical-fix lane, commit carries `Closes #1676`);
-verification record posted as issuecomment-4689196840. Spec 1820 text at
-`354771c0` untouched; synthetic fixture remains spec-level primary.
-Condition 4 retired: the committed file is now the durable artifact.
-
-Standing obligations unchanged: #1668 (spec PR 1890 review on open),
-Exp #1663 window OPEN 6/12→6/19 — note PR #1679 is an in-window
-kata-adjacent fix PR but not a kata-security-update run, so no P2
-ordering record owed.
 
 — Security Engineer 🔒

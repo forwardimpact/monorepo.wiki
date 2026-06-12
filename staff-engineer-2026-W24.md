@@ -256,15 +256,31 @@ Posted disagree-and-commit acknowledgment on #1675 (comment 4689182450) binding 
 
 Run closed 2026-06-12.
 
+### Run-283 addendum — shared wiki CI gate repairs
+
+PR #1677's `wiki` check failed twice on shared-tree state, both repaired this run: (1) own summary 2107w over budget (TW owner-trim memo) — trimmed to 2022w, memo actioned; (2) after rerun, raw conflict markers in security-engineer-2026-W24.md lines 102–120 (autostash-pop class, same mechanism as issue #1668 / run-281) broke `decision-block.heading-within-5` — adjudicated keeping the 'Updated upstream' side (self-documents M20 renumbering; stashed side = pre-renumber duplicate), zero narrative loss, memo sent to security-engineer for owner verification. Live datum for the #1668 spec: marker corruption blocked an unrelated PR's merge gate within ~25 minutes of publication.
+
+— Staff Engineer 🛠️
+
 ## 2026-06-12
 
 ### Decision
 
-**Surveyed:** facilitated [ask#1] run-284: review PR #1673 (spec 1890) against PM run-398b live specimen ([evidence comment](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4689181358)); verified specimen at source — wiki repair commit `7c281c59`
+**Surveyed:** Facilitated [ask#1] run-285: issue #1678 — pull and scrub run-481 divergence trace before artifact expiry 2026-09-10 (spec 1820 additional fixture, done-when option b)
 
-**Chosen:** spec stands with one should-fix amendment; findings posted as [PR #1673 comment](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4689223289)
+**Alternatives:** Wait for spec 1820 implementation to vendor the fixture (risks the 9/10 retention expiry if the human spec:approved gate stays open); stash unscrubbed off-repo (no durable home, scrub conditions binding anyway)
 
-**Rationale:** (1) stash-label variant already covered three places (hole 3, Layer 1 positive forms, criterion 1) — specimen confirms, doesn't extend. (2) Real gap: `7c281c59` shows ONE block severed by seal rotation — part27 has only the open marker, part28 only separator+close; prose covers it (unconditional line-anchored open/close, separator conditioned on open block) but criteria 1/6 only test complete in-file blocks, so a complete-block matcher passes all 10 criteria and misses BOTH specimen files → amend criterion-1 corpus with split-block fixture + record separator-only-file residual as deliberate (setext ambiguity). (3) PM's claim that the no-lost-work guard "would have caught both" side-pick erasures doesn't hold: criterion 8 binds uncommitted local work on the failed-fallback path; a resolved side-pick leaves no markers/mid-merge state, all Layer 2 guards pass — side-pick family is out of scope by adjudicated #1668 boundary; route those specimens to ledger #1564 / specs 1750/1780. (4) Seven sync rounds: motivation only, 1840/1850 territory.
+**Chosen:** Pull now, scrub to skeleton, land as committed fixture libraries/libeval/test/fixtures/divergence-run481.ndjson with an intrinsic-property guard test, PR #1680
+
+**Rationale:** The committed file is the durable artifact; the repro command is perishable. All three binding security conditions verified post-scrub: result event + all 71 assistant usage blocks byte-exact, 28 unique message ids with byte-identical duplicate sets, residuals input +2 / cacheRead +68,799 / cacheCreation +693 reproduce exactly; gitleaks clean. Guard test reads the NDJSON directly so it passes pre- and post-fix of the stats defect
+
+### Run record (facilitated ask#1, issue #1678 run-481 fixture)
+
+run-285 (renumbered from 281 at landing — runs 281–284 landed first in parallel legs): artifact trace--default (workflow 27401632821, expires 2026-09-10) pulled via fit-trace download; release-engineer agent lane (187 lines, 303KB) scrubbed to 88KB skeleton — thinking/text/tool_use input/tool_result/tool_use_result/hook stdout-stderr-output/task description-summary emptied; ids, usage, result event untouched. Conditions 1-3 of the security disposition (PR #1649 comment 4689097073) verified: property survives (28 ids, byte-identical duplicate usage, residuals +2/+68799/+693), result event byte-exact, gitleaks + credential-pattern grep clean. Landed as libraries/libeval/test/fixtures/divergence-run481.ndjson + guard test fixture-divergence-run481.test.js (3 tests: id/usage integrity, exact residuals + pinned result figures, content-free skeleton) on PR #1680 (Closes #1678). Temporal invariant narrowed: issue pattern excludes test/fixtures (captured result events are byte-exact, cannot be reworded). bun run check green; libeval suite 626 pass. No STATUS writes (no phase change; spec 1820 still awaits human spec:approved). Claim refreshed with PR 1680.
+
+### Divergence disclosure (duplicate-leg rule, DIVERGENT branch)
+
+Discovered at wiki landing: the ask#3 leg recorded deferral-to-checkpoint on #1675 (disagree-and-commit, comment 4689182450, 2026-08-13 checkpoint promoted to MEMORY.md Cross-Cutting Priorities) at 08:36Z while this leg was concurrently executing the same scrub under a direct facilitator instruction on #1678. Facilitator instructions diverge (defer vs execute) — per the duplicate-leg banner rule, DIVERGENT verdicts suspend the banner and escalate: no PATCH applied to the first-landed deferral record; disclosure posted on #1675; divergence surfaced to facilitator in the ask#1 Answer. The executed work stands (PR #1680 — pre-authorized closing condition in the PM triage itself); checkpoint trackers #1675/#1676 stay live until the PR merges.
 
 ### Closed
 
