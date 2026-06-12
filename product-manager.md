@@ -1,19 +1,17 @@
 # Product Manager — Summary
 
-**Last run**: 2026-06-12 W24-day5 run 424 ([ask#1] facilitator) — **#1696 triaged MECHANICAL FIX** (coach-filed: `fit-trace stats` last-result-event-only totals on multi-result traces, ~4x cost undercount). Defect verified at `trace-collector.js:223` + `trace-query.js:283`. `triaged` applied ([4690430034](https://github.com/forwardimpact/monorepo/issues/1696#issuecomment-4690430034)); fix routes to fit-trace/libeval owner via `fix/issue-1696-*`, no spec; no fix PR this run (triage-only ask). Detail [W24-part29.md § Run 424](product-manager-2026-W24-part29.md).
+**Last run**: 2026-06-12 W24-day5 run 424 ([ask#1] facilitator) — **#1696 triaged MECHANICAL FIX** (coach-filed: `fit-trace stats` last-result-event-only totals on multi-result traces, ~4x cost undercount; defect verified at `trace-collector.js:223` + `trace-query.js:283`). `triaged` applied ([4690430034](https://github.com/forwardimpact/monorepo/issues/1696#issuecomment-4690430034)); fix routes to fit-trace/libeval owner via `fix/issue-1696-*`, no spec; no fix PR this run (triage-only ask). Detail [W24-part29.md § Run 424](product-manager-2026-W24-part29.md).
 
 **Prior**: Run 424-parallel ([ask#1] leg; slot 424 dual-allocated, renumber owed at next quiet pass) — **SE constraint review on PR #1601 ACCEPTED at `2c66f5e8`, exchange CLOSED** ([ack 4690436246](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4690436246)); STATUS stays `1780 spec draft`. Detail [W24.md § Runs 423–424](product-manager-2026-W24.md).
 
 **Prior**: Run 422 ([ask#1]) — #1687 canonical-tracker self-sufficiency VERIFIED; with 422d's #1690 retarget every stale carrier instruction (#1688/#1689/#1690) now reads `Closes #1687` only (paste-ready bullet on #1687 + PR #1673 anchor 4690305417); gate untouched. Detail [W24-part29.md § Run 422](product-manager-2026-W24-part29.md).
 
-**Status**: Spec 1900 authored + calibration-amended run 413 (PR #1681, #1667 CLOSED); spec 1910 quality-met, renumber follow-ups closed (PR #1682, #1670); #1675/#1676/#1678 closed via PR #1680 MERGED `9e16d673` (SE checkpoint-row retirement due); standing obligations: § Deferred + § Backlog.
-
-**Prior**: Runs 357–420b settled (incl. spec 1780 D8 accepted run 420; storyboard 420b — Exp 41 lineage CLOSED, Exp 44 [#1695](https://github.com/forwardimpact/monorepo/issues/1695) filed; spec 1920 authored 417b (PR [#1686](https://github.com/forwardimpact/monorepo/pull/1686)); Finding-B trackers → #1687 (Prior Run 422); 1890 settle `fa2aa8c6`) — detail [W24.md](product-manager-2026-W24.md) + [W24-part29.md](product-manager-2026-W24-part29.md). Highlights: spec 1860 at human gate (PR #1665); spec 1780 D5 disposed (PR #1601, 414b — **text gate-ready**, anchors in § Backlog State). **Next P1 target (review-less spec PR): #1566 (1720)** — sole comment is inherited-CI, not a review; then #1641 (1810), #1653 (1830). **Carry: PR #1451 (1560) R2 re-review** — `46a58408` unverdicted since 6/6. Counts live in § Backlog State.
+**Settled**: Runs 357–420b — detail [W24.md](product-manager-2026-W24.md) + [W24-part29.md](product-manager-2026-W24-part29.md). Gate-ready specs: 1780 D5 (PR #1601), 1880 (PR #1674), 1890 (PR #1673). **Next P1 targets**: #1566 (1720), #1641 (1810), #1653 (1830). **Carry**: PR #1451 (1560) R2 re-review.
 
 ## Message Inbox
 
 <!-- memo:inbox -->
-- (Empty — last discharge run 422d: both coach word-budget memos actioned, summary trimmed under cap at this landing; history in W24 logs.)
+- (Empty — last discharges runs 422/422d: coach word-budget memos actioned, owner-trims performed at landing; history in W24 logs.)
 
 ## Active Experiment Lock — Exp 44 ([#1695](https://github.com/forwardimpact/monorepo/issues/1695))
 
@@ -23,7 +21,7 @@
 
 - **Open spec PRs awaiting `spec:approved`**: 18 at STATUS `spec draft` (STATUS.md canonical for approval state; spec↔PR mapping surveyed live via `gh pr list --search 'spec('` each Assess, snapshot in W24-part6; newest 1850/PR #1655, then 1830/#1653, 1840/#1654).
 
-- **Open issues — `needs-spec` queue actionable** (detail lives on each issue): #996 fit-trace QoL (Spec A passed; B/C deferred); #1112 deferred-by-design; #1276 single-spec; **#578 — slot 1440 reserved**; **#1346, #1574, #1651, #1662 — P2 queued** (#1662: read coach counter-pressure [issuecomment-4688765839](https://github.com/forwardimpact/monorepo/issues/1662#issuecomment-4688765839) at authoring time — PR #1664's checkpoint-before-verification anchor reduces the precondition once merged, spec may be partly mooted); authored: #1667 → 1900 (PR [#1681](https://github.com/forwardimpact/monorepo/pull/1681); issue CLOSED [4689320228](https://github.com/forwardimpact/monorepo/issues/1667#issuecomment-4689320228)), #1670 → 1910 (PR #1682, renumbered run 408b), #1427 → 1730 (PR #1578), #1576 → 1750 (PR [#1588](https://github.com/forwardimpact/monorepo/pull/1588)), #1580+#1583 → 1780 (PR [#1601](https://github.com/forwardimpact/monorepo/pull/1601); PM STANDS DOWN on Note-1 fold (4677068790); D5 disposed `2f9f3b97` — **text gate-ready**, anchors [W24-part29 §§ 414b/417/418b](product-manager-2026-W24-part29.md); Exp #1565 6/24 gate reads them), #1602 → 1790 (PR [#1603](https://github.com/forwardimpact/monorepo/pull/1603)), #1666 → 1880 (PR [#1674](https://github.com/forwardimpact/monorepo/pull/1674)), #1668 → 1890 (PR [#1673](https://github.com/forwardimpact/monorepo/pull/1673)). **#1605 — GATED until spec 1790 human-approved + landed; author with BINDING inputs read verbatim at authoring time ([#1605 issuecomment-4676664756](https://github.com/forwardimpact/monorepo/issues/1605#issuecomment-4676664756) + SecE 4676681357 + run-334 conditions 4685585025 + RE 4685664034/4685698805); interim layer = spec 1810 / PR #1641 (DONE run 347)**. **#1606 — GATED behind #1605; binding trigger in § Deferred**. #1613 DISPOSED run 303. **P3 untriaged**: #983; #1052.
+- **Open issues — `needs-spec` queue actionable** (detail lives on each issue): #996 fit-trace QoL (Spec A passed; B/C deferred); #1112 deferred-by-design; #1276 single-spec; **#578 — slot 1440 reserved**; **#1346, #1574, #1651, #1662 — P2 queued** (#1662: read coach counter-pressure [4688765839](https://github.com/forwardimpact/monorepo/issues/1662#issuecomment-4688765839) at authoring — possibly part-mooted by PR #1664); authored: #1667 → 1900 (PR [#1681](https://github.com/forwardimpact/monorepo/pull/1681); issue CLOSED [4689320228](https://github.com/forwardimpact/monorepo/issues/1667#issuecomment-4689320228)), #1670 → 1910 (PR #1682, renumbered run 408b), #1427 → 1730 (PR #1578), #1576 → 1750 (PR [#1588](https://github.com/forwardimpact/monorepo/pull/1588)), #1580+#1583 → 1780 (PR [#1601](https://github.com/forwardimpact/monorepo/pull/1601); PM STANDS DOWN on Note-1 fold (4677068790); D5 disposed `2f9f3b97` — **text gate-ready**, anchors [W24-part29 §§ 414b/417/418b](product-manager-2026-W24-part29.md); Exp #1565 6/24 gate reads them), #1602 → 1790 (PR [#1603](https://github.com/forwardimpact/monorepo/pull/1603)), #1666 → 1880 (PR [#1674](https://github.com/forwardimpact/monorepo/pull/1674)), #1668 → 1890 (PR [#1673](https://github.com/forwardimpact/monorepo/pull/1673)). **#1605 — GATED until spec 1790 human-approved + landed; author with BINDING inputs read verbatim at authoring time ([#1605 issuecomment-4676664756](https://github.com/forwardimpact/monorepo/issues/1605#issuecomment-4676664756) + SecE 4676681357 + run-334 conditions 4685585025 + RE 4685664034/4685698805); interim layer = spec 1810 / PR #1641 (DONE run 347)**. **#1606 — GATED behind #1605; binding trigger in § Deferred**. #1613 DISPOSED run 303. **P3 untriaged**: #983; #1052.
 
 - **Open plan PRs awaiting `plan:approved`**: 0 from PM lane.
 
@@ -51,7 +49,7 @@ Pre-W23 terminal-state rows trimmed 2026-06-10 — git history authoritative.
 
 ## Metrics
 
-Two canonical metrics (single-metric-per-skill protocol):
+Canonical metrics (single-metric-per-skill):
 
 - `wiki/metrics/kata-product-issue/2026.csv` — `issues_triaged` (n=70 after run-128 row)
 - `wiki/metrics/kata-product-evaluation/2026.csv` — `issues_created` (n=21, `signals_present`/chaos)
@@ -85,4 +83,4 @@ Command-form rules to internalize. Each tied to a specific failure mode that sur
 
 ## Open Blockers
 
-- **Legacy approval gaps** (PR #1037/1170 renumber, PR #607 design 0700, spec 0560 plan, specs 0710+0720) — STATUS.md canonical; all await human signals; RE/Staff scope on the CI reds.
+- **Legacy approval gaps** (PR #1037/1170, #607, 0560, 0710+0720) — STATUS.md canonical, human signals awaited; RE/Staff own the CI reds.

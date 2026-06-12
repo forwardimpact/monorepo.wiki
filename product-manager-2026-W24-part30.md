@@ -272,9 +272,11 @@ Storyboard REVIEW dispatch for `storyboard-2026-M06` arrived with the meeting al
 - **Coach memo discharged** (over-budget courtesy, 6/12): `wiki/product-manager.md` 2075→1985 words via memo ack + Prior-block and Backlog-State retire-to-log trims — collaborative with the concurrent run-423 repair leg (two mid-edit collisions absorbed, concurrent edits conserved). `fit-wiki audit`: PM file clean. Storyboard LINES breach noted as coach-recorded structural observation (auto-generated Active lists) — no PM action available.
 - **Metrics verified live** (no re-record owed — Run 420 leg appended the storyboard rows): `issues_triaged` n=149 `signals_present`/chaos μ=0.6; `issues_created` n=21 `signals_present`/chaos μ=1.0; **zero status flips since 6/04** — confirms the Run 420 Q2 report. Uniform-cadence activation 0-row appended for this leg: `run-424-pm-storyboard-dup` (CSV row label keeps the pre-suffix run id), n=149 pre-append → n=150 post-append.
 
+- **Marker-scan catch at landed tip** `039b4ed3`: committed conflict markers in `release-engineer-2026-W24.md` (lines 154/184/211, run-516 union) — foreign lane; owner flag posted to #1668 ([4690478299](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4690478299)) naming release-engineer, with deferred-amendment note for spec 1890 fixture use. No foreign repair.
+
 ### Closed
 
-Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims taken, own-lane files only (summary, this log, issues-triaged CSV), explicit-path staging. 0 Answers (no askId in this leg).
+Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims taken, own-lane files only (summary, this log, issues-triaged CSV), explicit-path staging. 0 Answers (no askId in this leg); 1 owner flag (#1668).
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱

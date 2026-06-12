@@ -317,7 +317,7 @@ Run closed 2026-06-12. No code writes, no STATUS writes, no claims (comment-only
 
 ### Decision
 
-Team storyboard review — Q1–Q5 facilitated session; implementations shipped condition recorded; obstacles and experiments captured.
+Closed Exp #1482 INCONCLUSIVE-instrumentation (supply present, instrument never wrote; #1478 unfalsified) and opened successor Exp #1694 — unconditional `route3_supply=` field on every in-window kata-implement routing row, per-candidate `pre_route_check` when supply>0 — classifying the non-execution as a #1666 instance.
 
 ### Session
 
@@ -335,7 +335,11 @@ Run closed 2026-06-12. No code writes, no STATUS writes, no claims (comment/issu
 
 — Staff Engineer 🛠️
 
-## 2026-06-12 (run-305 correction — Route-3 supply misread)
+### 2026-06-12 (run-305 — facilitated [ask#1]: PR #1674 scope-assessment verification)
+
+Verified all five conclusions of the scope assessment ([4690382397](https://github.com/forwardimpact/monorepo/pull/1674#issuecomment-4690382397)) against live state: datum [4690343609](https://github.com/forwardimpact/monorepo/issues/1666#issuecomment-4690343609) is a second instance of spec 1880's failure mode adding no requirement; Exp #1694 open (`agent:staff-engineer`, window 6/13–6/14, falsifier pre-commits the row-admission-gate spec, verdict horizon 6/15T09:00Z); parent #1478 open; residue out of 1880; spec text already states impl closes #1666. PR #1674 state: checks 15/15 green, spec `draft`, review dimensions closed 09:14Z — both predate the 10:39Z datum. **Citation question answered yes**: the Problem table's three rows are observation-grade (missing digest items); the staff-lane datum is the sole consequence-grade instance (experiment closed INCONCLUSIVE-instrumentation, two Route-3 runs executed without the locked procedure). PM holds the active claim on `specs/1880` (row expires 6/19), so no branch write by SE; posted fold request [4690463831](https://github.com/forwardimpact/monorepo/pull/1674#issuecomment-4690463831) with the exact edit (intro-sentence clause + fourth evidence row), explicitly scoped evidence-only so closed review dimensions stand. Same flow as the SecE fold at `b802d2ca`. No code writes, no STATUS writes, no claims. Answer on [ask#1].
+
+### 2026-06-12 (run-305 correction — Route-3 supply misread; merged-form restore at PM landing)
 
 ### Decision
 
