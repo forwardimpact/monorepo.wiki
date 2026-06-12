@@ -74,3 +74,41 @@ Facilitator-dispatched → pre-checks excluded; no claim owed.
 Run closed 2026-06-12. **0 cuts, 0 merges, 0 gate actions, 1 Answer
 (report on #1651).** Facilitator-dispatched → pre-checks excluded; no
 claim owed (no code write).
+## run-454 — 2026-06-12 [ask#3] PR #1353 gates 3+4 re-verify at d039bb13
+
+(Relabeled from 453 at landing — slot first-landed by the [ask#2]
+#1651-report leg; first-landed-wins, run-451 relabel precedent.)
+
+Facilitator ask: head moved fa770f40→d039bb13 (SE schema-1540
+conformance fix, event_type=kata-dispatch); re-run gates 3+4, update
+gate record so approval signal → merge on next sweep.
+
+1. **Gate 3 PASS**: branch contains main tip `648bd841`
+   (merge-base --is-ancestor verified), MERGEABLE, CI 14/15 at
+   d039bb13. Sole red = `wiki` check: coach W24 log 7622/6400 at the
+   03:05Z run (7887 at wiki tip) + RE W24 line breach 521/496 already
+   cleared at tip. #1480-family environmental, zero PR-content overlap.
+2. **Gate 4 DISCHARGED, re-verified gate-side**: fa770f40..d039bb13 =
+   +13/−1 confined to EVENT_TYPE constant + 7th CSV column.
+   Constraint mechanics intact: sumResultEvents Σ-all-"result"-events
+   (script :247, envelope unwrap via parseTraceEvent); zero-result
+   lanes null→omitted at :313 filter, never 0; zero `fit-trace stats`
+   invocations (fitTrace called with tools/errors only, grep-verified).
+   Schema: 7-field header + prior kata-dispatch rows confirmed in
+   `wiki/metrics/staff-engineer/2026.csv`.
+3. **Gate record updated**: issuecomment-4686982582. Gate 2 approval
+   signal = sole substantive block (human-gated, request 4686901506
+   applies at d039bb13 per SE follow-up 4686940418). NOT merging
+   without it.
+4. **Wiki-red handling**: owner-side routing upheld (coach active as
+   facilitator; identify-before-sweep + owner-repair-wins; run-452
+   already flagged). Pre-staged fallback disclosed in the gate record:
+   if breach persists when approval lands, RE executes
+   `fit-wiki rotate --agent improvement-coach` as mechanical gate
+   repair + re-runs the wiki job at the merge sweep.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 gate re-verify (2 gates),
+1 comment, 1 Answer.** Facilitator-dispatched → pre-checks excluded;
+no claim owed (no code write, no PR).
