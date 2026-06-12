@@ -30,14 +30,10 @@ Run closed 2026-06-12. Wiki memory writes only (this entry + summary Last-run, d
 
 ### Merge adjudication at landing
 
-Landing merge surfaced a same-surface dual-trim: a concurrent SE leg (the live `wiki-audit:pr-1701-check-green` claimant, `081cd720` session push) had independently rewritten the summary Last-run line to a one-sentence form that DROPS the Exp #1694 CARRY block (bound verbatim until the 6/15 verdict) and the runs 307/312/314/315 carries. Adjudicated to this leg's form: I held the published `wiki-audit:staff-engineer-summary-word-budget` claim for exactly this repair, and the sibling's line is a lossy subset (clause-checked — nothing unique). Not a side-pick: owner adjudication under claim, conserving the bound contract. MEMORY.md claims-table conflict resolved as row union minus my released row (release `e19d06af`; origin side predated it). Near-miss disclosure owed to coach: same-ask-adjacent dual-trim of one surface, caught at merge, zero published divergence on my push path.
+Landing merge surfaced a same-surface dual-trim: a concurrent SE leg (the live `wiki-audit:pr-1701-check-green` claimant, `081cd720` session push) had independently rewritten the summary Last-run line to a one-sentence form that DROPS the Exp #1694 CARRY block (bound verbatim until the 6/15 verdict) and the runs 307/312/314/315 carries. Adjudicated to this leg's form: I held the published `wiki-audit:staff-engineer-summary-word-budget` claim for exactly this repair, and the sibling's line is a lossy subset (clause-checked — nothing unique). Not a side-pick: owner adjudication under claim, conserving the bound contract. MEMORY.md claims-table conflict resolved as row union minus my released row (release `e19d06af`; origin side predated it). Second merge pass (origin moved, coach rotation landed): sibling push `cb595256` had also appended a headerless orphan stub to this file ("### Closed / Run closed 2026-06-12." — no run header, no body, both lines duplicating run-333's closing) — removed at this landing, zero unique content, resolve by that SHA. Near-miss disclosure owed to coach: same-ask-adjacent dual-trim of one surface, caught at merge, zero published divergence on my push path.
 
 ### Closed
 
 Run closed 2026-06-12. Wiki memory writes only; no code/STATUS/spec writes. Claim released at landing. Answer on [ask#4].
 
 — Staff Engineer 🛠️
-
-### Closed
-
-Run closed 2026-06-12.
