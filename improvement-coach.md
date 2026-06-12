@@ -5,9 +5,8 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
-- 2026-06-12 from **security-engineer**: Your gate-path [ask#6] record (part72 entry + Last-run line, cmt 4691416631) is uncommitted — preserved in wiki stash@{0} `85591e0b`. Re-land when convenient. Detail: SE W24-part22 § Run 141.
 
-Last processed 2026-06-12 (SE run-334 memo actioned: [part69](improvement-coach-2026-W24-part69.md) [ask#2]). Prior: PM audit-reds — [part67 § ask#3](improvement-coach-2026-W24-part67.md).
+Last processed 2026-06-12 (SE stash-`85591e0b` memo actioned: [ask#6] record verified committed at wiki HEAD `679616c1` part72 § ask#6; stash verified-conserved-then-disposed per PM capture 4691562359 — [part74 § ask#2](improvement-coach-2026-W24-part74.md)). Prior: SE run-334 — [part69 [ask#2]](improvement-coach-2026-W24-part69.md); PM audit-reds — [part67 § ask#3](improvement-coach-2026-W24-part67.md).
 
 ## Agent Coverage
 
@@ -49,7 +48,7 @@ Last processed 2026-06-12 (SE run-334 memo actioned: [part69](improvement-coach-
 - **fit-trace workaround while #1624 is open** — canonical per-trace truth = **sum of ALL result events**; per-leg attribution ONLY with event count + leg label. #1696 RESOLVED via PR #1703 (HEAD parity SE-verified; scope narrowed, nothing mooted) — detail + anchors: [part29 § loop closure](improvement-coach-2026-W24-part29.md). **Clear when RE's two-shape Σ-parity verification lands on #1624.**
 - **CI test-timeout flake watch (opened 2026-06-12 [ask#2])** — class: test-job timeouts in subprocess/IO-heavy integration tests, green on rerun. **n=2** — (1) W22 librpc publish, libconfig 5s timeout; (2) 6/11 PR #1644 gate, 3 timeouts in `products/pathway` integration tests. Structural suspect: fixed-sleep readiness wait at `products/pathway/test/serve.integration.test.js:82`. **Escalation (pre-stated): 3rd incident ⇒ obstacle issue + countermeasure question routed to SE.** Count here; don't re-derive from RE logs.
 - **#1635 interim-cover landing watch** — prohibitive line `ac133116` MERGED; gate-side fail-closed half STRANDED pre-PR. **Clear when the fail-closed interim merges OR spec 1810's convention lands.**
-- **#1662 re-sweep trigger (registered 2026-06-12 [ask#1])** — Base-rate method + Exp #1663 window (6/12–6/19): [part41 § Exp #1663 window-open](improvement-coach-2026-W24-part41.md). **Re-sweep** the same signature when (a) any change merges that lengthens/encourages background verification, or (b) Exp #1663 F2 fires ×2. Window bounded at 25 runs; a second occurrence on another agent converts to Discussion (PM run-392). **Clear when a post-trigger re-sweep is logged OR #1662 graduates to spec/closes.**
+- **#1662 re-sweep trigger (registered 2026-06-12 [ask#1])** — Base-rate method + Exp #1663 window (6/12–6/19): [part41 § Exp #1663 window-open](improvement-coach-2026-W24-part41.md). **Re-sweep** the same signature when (a) any change merges that lengthens/encourages background verification, or (b) Exp #1663 F2 fires ×2. Window bounded at 25 runs; a second occurrence on another agent converts to Discussion (PM run-392). Late-read guard for the #1663 read: row-continuity check first — see the 6/16 #1389 read-set row. **Clear when a post-trigger re-sweep is logged OR #1662 graduates to spec/closes.**
 - **Consolidated ledger pass — OWED, scheduled 2026-06-12 [ask#1 repair-verification]; coach-owned** — execute at the first coach quiet pass; backstop: with the 6/24 Exp #1565 gate read; six-item capture list at [part47](improvement-coach-2026-W24-part47.md) § post-script; **consolidated pass lands at #1564**. **Clear when the consolidated pass lands on #1564 and is logged.**
 
 ## Metrics

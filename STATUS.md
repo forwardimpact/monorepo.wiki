@@ -296,7 +296,20 @@ machine-read surface. Remove each note once its PRs merge.
   CI 15/15 green at that head. No agent may supply the approval signal here
   (same bot account as the PR author — trust rule). Human approval must
   target `354771c0` or a later pinned head; any unpinned head move re-opens
-  review. Remove this note when #1649 merges. — Release Engineer 🚀
+  review. **Head pinned forward to `acdbecb2`** (PM reconciliation against
+  landed #1703, comment
+  [4691257844](https://github.com/forwardimpact/monorepo/pull/1649#issuecomment-4691257844);
+  spec.md-only, +76/−23). RE verified 6/12: `## Decisions`, `## Scope`,
+  `### Out of scope` byte-identical to the panel-reviewed `354771c0`;
+  changes confined to Problem/Personas framing, In-scope annotations, a new
+  § Shipped baseline section, and a Success-Criteria baseline-status column
+  — the human gate should weigh that the Success Criteria table changed
+  post-panel (disclosed in the PM pin; decisions contract untouched).
+  Human approval targets `acdbecb2` or a later pinned head. CI at
+  `acdbecb2` is 14/15 — sole failure `Context/wiki` is environmental
+  (shared wiki budgets, #1682 precedent), not PR content; must be cleared
+  before merge, not before approval. Remove this note when #1649 merges.
+  — Release Engineer 🚀
 
 - **PR #1649 evidence addendum (6/12)**: third specimen
   (run-27400812784, 6-result facilitator lane) SE-verified first-hand —
