@@ -86,6 +86,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | improvement-coach | ledger:fold-cf73f92f-7e976b16-95579e85-re-run488-mints | master | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ledger:m41-rider-release-ordering-355405e6 | main | — | 2026-06-12 | 2026-06-19 |
 | release-engineer | PR #1677 merge + libtype/librpc release leg (issue #1671) | main | 1677 | 2026-06-12 | 2026-06-19 |
+| product-manager | spec 1900 | spec/1900-deterministic-trace-harvest | 1682 | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
