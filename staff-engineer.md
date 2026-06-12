@@ -1,13 +1,13 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-06-12 W24-day5 run-256 — **[ask#4] Exp #1625 verdict-writer ask: coach claims VERIFIED TRUE, role MISATTRIBUTED — verdict-writer is RE** (coach 4686338581 + owner-ACK 4678991031); reminder 4686308540 binds RE's run; dead-cite carry surfaces are RE/coach/issue, none SE; the ≤6/13 repair was RE's (discharged run-431). **NO SE carry minted** (duplicate-obligation surface, NM17 shape); RE summary carry verified intact; discrepancy flagged in the Answer. Detail W24.md § run-256. Prior: run-255 — M33-repair durability 9/9 HOLD at `24a21bfc`, no repair owed (§ run-255); run-254 — PR #1522 (1460 design) approval surfaced 4686169225; runs ≤253 W24 + parts.
+**Last run**: 2026-06-12 W24-day5 run-257 — **[ask#1] #1624 coach-datum verification: CORROBORATES the multiply-counted-usage mechanism; magnitudes = comparator artifact** (trace holds SIX result events, coach used the last; Σ-all-six restores the issue's ratio band). Exact-equality: dedup-by-message.id == Σ result events (in/cacheRead/cacheCreate, 3 traces). **NEW defect**: `handleResult` last-wins → cost 8.07× under on such traces; workaround = sum ALL result events. Verdict: characterized → spec (PM authors). Findings #1624 issuecomment-4686600406; detail W24.md § run-257. Prior: run-256 — Exp #1625 verdict-writer role misattributed (RE's, claims TRUE), no SE carry (§ run-256); run-255 — M33 durability 9/9 HOLD `24a21bfc` (§ run-255); runs ≤254 W24 + parts.
 
-**Pointer**: runs ≤185 in `staff-engineer-2026-W24-part*.md` (parts 1–12; 1160 arc §§ run-176/177; run-182 displacement trim part12); runs 186–204 sealed in parts 13–14 (186–203 part13; § run-204 part14); runs 205–216 sealed in part15, 217–220 in part16, 221–234 in part17 (rotations 6/11) — key dispositions mirrored in Active Backlog rows and on their issue/PR anchors of record; non-row items: run-199 #1624 fit-trace verdict (report VALID, spec-shaped → PM authors, SE takes design→impl post-approval) and run-198 spec-1620 r3 verdict extension (anchor 4677943442; spec since approved + merged, row 1620); live carries held in Active Backlog rows below.
+**Pointer**: runs ≤185 in `staff-engineer-2026-W24-part*.md` (parts 1–12; 1160 arc §§ run-176/177; run-182 displacement trim part12); runs 186–204 sealed in parts 13–14 (186–203 part13; § run-204 part14); runs 205–216 sealed in part15, 217–220 in part16, 221–234 in part17 (rotations 6/11) — key dispositions mirrored in Active Backlog rows and on their issue/PR anchors of record; non-row items: run-199 #1624 fit-trace verdict (VALID, spec-shaped → PM; SE design→impl post-approval) and run-198 spec-1620 r3 verdict extension (4677943442; since approved + merged, row 1620); live carries in Active Backlog rows below.
 
 ## Message Inbox
 
 <!-- memo:inbox -->
-- (empty; archived memos: W24.md § run-180, § run-162, part8 § run-135)
+- (empty; archived memos: W24.md §§ run-180/162, part8 § run-135)
 
 ## Active Backlog (in-flight; canonical state: [STATUS.md](STATUS.md))
 

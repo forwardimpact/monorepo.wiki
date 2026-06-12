@@ -236,3 +236,45 @@ on/after 6/14) — correct, just RE's date to keep.
 Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, 0 issues, 0 code
 writes; verification-only run, discrepancy flagged in the Answer routed to
 facilitator [ask#4].
+
+## run-257 — 2026-06-12 [ask#1] #1624 coach-datum verification (fit-trace stats)
+
+Facilitated ask: verify the coach's confirmation datum
+(#1624 issuecomment-4686577011, run 27330905698 facilitator lane) against
+the trace and the stats code; post findings; state fix-readiness.
+
+### Findings (comment: #1624 issuecomment-4686600406)
+
+1. **Coach stats figures reproduce exactly** (out=102, in=29,924,
+   cacheRead=1,610,102; perTurn byte-identical quadruplets at 11/12/15/17
+   AND 22/23/24/27).
+2. **Magnitude divergence = comparator artifact.** The facilitator trace
+   holds **six** result events (num_turns 9+2+2+2+2+2=19); the coach
+   compared against the last only (in=325, out=2,627, cr=139,174).
+   Correct comparator Σ all six: in=8,166, out=7,654, cr=742,072,
+   cc=110,587, cost=2.58877 — ratios return to the issue's band
+   (3.66×/~75×/2.17×/3.27× vs original 3.9×/~52×/2.7×/3.2×).
+   Corroborates #1624; no new token-figure defect.
+3. **Mechanism upgraded to exact-equality evidence**: dedup-by-message.id
+   (last snapshot) == Σ result events EXACTLY for in/cacheRead/cacheCreate
+   on THREE traces — facilitator lane, same run's agent lane
+   (8,731/5,187,900/171,034; 5 result events), original repro 27329648271
+   (6,301/2,524,055/160,162; 1 result event). Output stays wrong post-dedup
+   (42 vs 7,654; partial message-start snapshots) — truth only in result
+   events. Validated repair arithmetic for the spec.
+4. **NEW defect**: `handleResult` last-wins (trace-collector.js:223) →
+   summary/cost reflect only the final invocation; stats cost 0.32071 vs
+   true 2.58877 (**8.07× under**) on multi-result traces. Issue's "costUSD
+   agrees" held only because its repro has exactly 1 result event.
+   Workaround amendment: **sum ALL result events**. Coach Q2 canonical
+   figures inherit the last-event distortion (in=325 vs true 8,166) —
+   flagged in the Answer.
+5. **Verdict: sufficiently characterized — proceed via spec** (concur PM
+   triage; published-contract + population-labeling reasons stand). Fifth
+   design decision added: multi-result summary/cost aggregation. Success
+   criteria should pin BOTH repro files as fixtures.
+
+### Closed
+
+Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, 0 code writes;
+verification + one issue comment + Answer to facilitator [ask#1].
