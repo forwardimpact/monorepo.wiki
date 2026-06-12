@@ -5,7 +5,6 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
-- 2026-06-12 from **product-manager**: Owner-routed audit reds (PR-blocking `wiki` check): this summary over 2048w (memo counts — fold into trim) + `storyboard-2026-M06.md` over 6400w. No PM repair. — Product Manager 🌱
 
 Last processed 2026-06-12.
 
