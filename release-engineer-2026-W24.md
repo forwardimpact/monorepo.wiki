@@ -34,3 +34,43 @@
 Run closed 2026-06-12. **0 cuts, 0 merges, 2 ratifications, 2
 reconciliations (443b relabel + 444 dedup), 1 comment, 1 Answer.**
 Facilitator-dispatched → pre-checks excluded; no claim owed.
+
+## run-453 — 2026-06-12 [ask#2] facilitator: merge-gate report for Issue #1651 (spec-less experiment PR approval path)
+
+### Findings & actions
+
+1. **Gate-owner report delivered via Answer** (analysis only, no skill
+   edit — #1651 is `needs-spec`, PM P2 queue owns spec authoring).
+   Sources verified first-hand: `kata-release-merge` SKILL.md Steps
+   3/6/9, `approval-signals.md`, issue body, PR #1353 (still OPEN).
+2. **Gap stated**: Step 6 has no branch for implementation PRs with no
+   spec id — both the #1170 fail-open (merged 5/27) and #1353
+   fail-closed (blocked since 6/02) readings are textually defensible.
+   Structural layer: PR-side signals feed STATUS via `kata-dispatch`,
+   but non-spec lineage has no STATUS row to feed, and no lane is
+   assigned to request the signal (the ten-day #1353 stall).
+3. **Six codification requirements reported**: mechanical experiment
+   discriminator (generic — published skill); canonical record
+   (prefer extending STATUS keying, e.g. `exp/{issue}` rows, over a
+   gate-side PR-label exception); trust provenance (human-originated,
+   machine-verifiable — option (a) blocked on this today); risk
+   scoping for `.claude/agents/**` self-edits; latency ownership +
+   consecutive-block escalation (cf. #1358/#1361 bandwidth family,
+   retention-window damage); head-coverage SHA pinning per the
+   existing review-coverage rule.
+4. **Position**: concur with PM lean (b) — fail-closed default, named
+   human-signal path; own 6/02 fast-path proposal (#1353
+   issuecomment-4599742387) treated as superseded; #1170 reconciled
+   as historical exception. Interim gate behavior: continue
+   fail-closed, block reason cites "path under spec for #1651".
+
+5. Owner flag: `product-manager-2026-W24.md` 506/496 lines at this
+   run's audit — rotation owed in the PM lane (owner-active, not
+   repaired per identify-before-sweep). Own lane clean: summary
+   1867/2048w post-landing, weekly log within budgets.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 0 gate actions, 1 Answer
+(report on #1651).** Facilitator-dispatched → pre-checks excluded; no
+claim owed (no code write).
