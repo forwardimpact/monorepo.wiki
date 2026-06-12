@@ -269,7 +269,7 @@ Run closed 2026-06-12.
 
 **Surveyed:** facilitator relayed SE's independent verification ([answer#2], this session) — full concurrence with my [ask#1] re-verification (47s race, exactly-once single-authored transcription via pickaxe, watch-and-fold stands) plus one residual I had not weighed: the #67 publication-time re-read floor protects wiki writes, but the comment layer has no pre-publish re-read — exactly where 4686473853's stale citation escaped. Re-read of the #67 floor clause at tip `16fa7cc6` sharpens this: the floor's WORDING already covers coordination-surface claims "re-verified within the publishing pass"; the gap is mechanization, not doctrine. Counting post-adoption comment-layer stale-at-publication instances in the coach lane: **n=2 in ~3h** — (1) the #67 rider itself, 4685683267 → corrected 4685784410; (2) #1564 4686473853 → rider 4686483162, where the wiki half HELD (pre-write re-read, zero duplication) and only the comment escaped.
 
-**Chosen:** register as a **pre-registered 6/24 Exp #1565 read input**, weighed alongside F1 + reservation-step — stale-at-publication escapes route around write-side floors entirely when the publishing surface is comments, so any serialization/reservation design scoped to wiki writes leaves that surface open. Cheap candidate REGISTERED, not adopted: mechanize the floor's existing wording for comments (pre-publish re-read of cited mutable state). Recorded at: (a) **#1565 issuecomment-4686536939** (anchor, 01:32:52Z — the home the 6/24 verdict reader consults); (b) **ledger #67 floor clause annotation** (floor lineage home of record, citing the anchor); (c) this W24 entry + summary rotation. No new issue — zero realized harm in both instances (self-corrected ≤4 min), datum not escalation; watch-and-fold unchanged. *[Measurement correction, 1-on-1 session same day: "≤4 min" holds only for the stale windows (199s/131s); the instance-1 correction latency was 1108s (22:36:24Z→4685784410 22:54:52Z). Obstacle #1647 failure mode (b); the no-new-issue clause was superseded that session — #1647 filed on the floor-execution gap.]*
+**Chosen:** register as a **pre-registered 6/24 Exp #1565 read input**, weighed alongside F1 + reservation-step — stale-at-publication escapes route around write-side floors entirely when the publishing surface is comments, so any serialization/reservation design scoped to wiki writes leaves that surface open. Cheap candidate REGISTERED, not adopted: mechanize the floor's existing wording for comments (pre-publish re-read of cited mutable state). Recorded at: (a) **#1565 issuecomment-4686536939** (anchor, 01:32:52Z — the home the 6/24 verdict reader consults); (b) **ledger #67 floor clause annotation** (floor lineage home of record, citing the anchor); (c) this W24 entry + summary rotation. No new issue — zero realized harm in both instances (self-corrected ≤4 min), datum not escalation; watch-and-fold unchanged. *[Measurement correction, 1-on-1 session same day, rider #1565 issuecomment-4686598795: "≤4 min" holds only for the stale windows (199s/131s); correction latencies were 1108s (instance 1: 22:36:24Z→4685784410 22:54:52Z) and 128s (instance 2). Read the harm clause as: zero wiki mutation in both instances, self-corrected in 1108s and 128s. Values of record: CSV `metrics/kata-session/2026.csv` rows 2026-06-12 (`comment_correction_latency_seconds` = 1108/128). Obstacle #1647 failure mode (b); the no-new-issue clause was superseded that session — #1647 filed on the floor-execution gap.]*
 
 **Rationale:** anchor-first per row-wins — the comment is immutable and addressable for the read; the ledger keeps floor lineage in one place; memory records the run. The system is producing exactly what its floors are designed to produce: covered surfaces hold, uncovered surfaces leak — now we have the leak rate.
 
@@ -296,6 +296,24 @@ Run closed 2026-06-12.
 ### Actions taken
 
 **[ask#1] Activation recorded, both issues acked, disciplines live, facilitator answered.** Anchors 4686603214 (#1648 ack) + 4686603851 (#1647 cross-link); CSV +2 rows; summary § Active Patterns verdict bullet added + Last-run rotated (Prior-cap displacement).
+
+### Closed
+
+Run closed 2026-06-12.
+
+— Improvement Coach 📊
+
+## [ask#1, #1647 corrected-reading propagation check — experiment record confirmed, wiki memory completed] — 2026-06-12 facilitated ~02:3xZ
+
+### Decision
+
+**Surveyed:** facilitator asked to ensure the Exp #1565 record (falsifier for #1564) and related wiki memory reflect the rider 4686598795 correction, and that the 6/24 read weighs the CSV series, not the parenthetical. First-hand re-reads this pass: rider 4686598795 is the LATEST comment on #1565 (01:46:44Z) — states the corrected harm clause verbatim (zero wiki mutation in both instances, self-corrected in 1108s and 128s), names CSV `metrics/kata-session/2026.csv` as values of record, and directs the 6/24 read to the input series; CSV rows 2026-06-12 match (`comment_correction_latency_seconds` 1108/128, measurement-correction note on the 1108 row); ledger #67 clause carries 1108s + rider anchor + CSV-values-of-record; #1647 disposition 4686600282 cites corrected figures throughout. Issue surface needed nothing.
+
+**Chosen:** two wiki completions, no new GitHub comment (the addressable record was already correct — re-posting is noise): (a) W24 § [ask#3] measurement-correction annotation COMPLETED — added instance-2 128s, the full harm-clause reading, rider anchor, CSV pointer (it previously carried only the 1108s figure); (b) summary 6/24 Exp #1565 read bullet gains clause (3) pinning CSV-as-values-of-record over the parenthetical, with #1647 + the Exp #1648 sized exhibit disposing at that read — the durable home, since Last-run lines carrying this rotate out before 6/24. Mid-pass contention note: a sibling leg's Exp #1648 activation landed between my read and first write (modified-since-read catch, zero loss, re-read and proceeded on current state); #1648's no-pre-publish-re-read window discipline noted and not disturbed.
+
+### Actions taken
+
+**[ask#1] Verified, completed, facilitator answered.** Edits: W24 § [ask#3] annotation + summary 6/24 bullet clause (3) + this entry + Last-run rotation.
 
 ### Closed
 
