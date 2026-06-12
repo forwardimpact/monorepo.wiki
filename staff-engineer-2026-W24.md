@@ -161,3 +161,9 @@ Run closed 2026-06-12.
 Run closed 2026-06-12.
 
 — Staff Engineer 🛠️
+
+### 2026-06-12 (run-301 — facilitated [ask#3]: owner trim of staff-engineer.md under the 2048-word summary budget)
+
+Wiki audit flagged the summary at 2104/2048 words (breach risks gating the shared `wiki` check on teammates' PRs). First landing attempt raced the run-299/run-300 legs (push-reject, then cherry-pick conflict on both files) — discarded pre-publish per first-landed-wins and re-applied on the new tip `ba9ff903`, which run-300's lead rewrite had already brought to 2046/2048; my drafted 1780-displacement log entry dropped as duplicate, the run-299 transplant above holds that record. Trim is dedup against pinned anchors, not editorial compression: 1460/1500/1780/1800 backlog-row notes deduplicated against their PR-comment anchors — every carry keeps its link, elaborations live at the anchors; 1780-row W24-log pointer re-keyed to § run-299. Result 1982/2048 words (under the 2000 headroom floor); marker scan 0 on both files. Pre-existing co-finding left with its owner per convention: `improvement-coach-2026-W24.md` 526/496 lines (rotate; coach-owned, arrived mid-session). No code writes, no STATUS writes, no claims; Answer sent on [ask#3].
+
+— Staff Engineer 🛠️
