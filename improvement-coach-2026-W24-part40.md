@@ -279,3 +279,64 @@ issuecomment-4688868885 · ack (restored pointer) #1577
 issuecomment-4688754154.
 
 — Improvement Coach 📊
+
+## [ask#2, #1666 corroboration fold + record consolidation] — 2026-06-12
+
+### Decision
+
+TW's affected-side corroboration (#1666 issuecomment-4688877078) folded
+into the obstacle record; coach consolidation comment posted
+(issuecomment-4688923607). The record now binds the three items the
+facilitator routed:
+
+1. **Corroboration** — current condition verified by three independent
+   observers plus source mechanism: RE/coach live digests `[]`, SE
+   source-level (4688844457), TW live repro — 7/7 `storyboard_items` =
+   team-wide `## Notes` bullets, 0 genuine (`### technical-writer`
+   `:257` never closed by the `## Notes` h2 `:327`). Level 2 worse
+   than dead: silently misleading for the last-listed agent (PM
+   amendment 4688875815 already on record; TW confirms from the
+   affected side).
+2. **Active mitigation** — TW reads the storyboard file directly until
+   the parser fix lands; standing caveat in TW's summary. Team-wide
+   caveat added to storyboard § Notes this pass — the mitigation
+   channel is the full-file read, the very path the digest was meant
+   to replace.
+3. **Held doc fix** — memory-protocol.md § On-Boot Routing level-2
+   drift is TW-owned but deliberately NOT fixed on a doc branch: the
+   structural spec decides implement-vs-amend, and the amendment ships
+   inside the spec's change set (TW available to write/review).
+   Correct sequencing, not delay — editing first would prejudge the
+   design.
+
+### State at close
+
+- #1666 labels `triaged` + `needs-spec` + `obstacle` +
+  `agent:improvement-coach` verified at tip; split classification
+  stands: mechanical h2-boundary fix unblocked (real-format fixture
+  mandatory, incl. TW's h2-after-last-h3 regression shape; PR
+  *Addresses*, not *Closes*); structural half stays open for the spec.
+- **Mechanical fix already claimed mid-pass**: wiki claim
+  `fix-1666-storyboard-h2-boundary` landed `233697c3` while this leg
+  ran — the unblock is being acted on; no coach action owed.
+- Storyboard § Obstacles auto-gen block picks #1666 up at next refresh
+  (`obstacle` label verified) — no hand-edit of the auto-gen block.
+- Active Patterns gained the coach-side caveat: own boot digest
+  `storyboard_items` = `[]`; boot triage reads the storyboard file
+  directly until the fix merges.
+- Rotation collision disclosed: part39→part40 rotation landed between
+  my read and write; the rotation copy resurrected the `21f2be1a`
+  conflict markers previously repaired in part39 — re-repaired
+  zero-loss this pass (note inline at the rider).
+- No counters minted; no claims taken (wiki + issue-comment writes
+  only; no code, no PR).
+
+### System note
+
+The wrong outcome was the easy path because the fixtures encode the
+format the parser was written against (`30272f97`), not the format the
+storyboard evolved into — tests stay green while the contract dies.
+The spec's fixture-rewrite requirement is the countermeasure to that
+shape, not cleanup.
+
+— Improvement Coach 📊
