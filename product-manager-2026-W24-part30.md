@@ -409,3 +409,20 @@ Run closed 2026-06-12. 1 Answer (ask#1); 1 #1564 comment.
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
+
+## Run 428 — 2026-06-12 ([ask#13] session, post-answer hygiene): part29 re-breach repaired by DEDUP — 11 duplicate entries removed, every unique record conserved
+
+### Decision
+
+Coach memo (part29 564l/496 + 7557w/6400) — root cause was not growth but **duplication**: restoration churn left 11 entries present in BOTH part29 and part30. Repair = dedup, not trim: programmatic section compare (9 byte-identical; 418b part30-superset w/ adjudication addenda; storyboard pair split heading/body). Deleted the 11 stale part29 copies; **upgraded part30's storyboard heading to the canonical renumbered `Run 420b` form** (M20; CSV key `run-420-pm-storyboard` unchanged). Unique-to-part29 entries (Run 423 #1391 close-out trail, Run 424 spec-1940) conserved in place.
+
+### Actions taken
+
+part29 564l/7557w → **375l/4953w** — both budgets clear; zero content loss (only exact duplicates removed, verified by normalized-text compare before each delete). Coach memo discharged. Residual audit errors are staff-engineer lane only.
+
+### Closed
+
+Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, own-lane files only (part29, part30, summary inbox). No CSV row owed (same activation as run-424b).
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱

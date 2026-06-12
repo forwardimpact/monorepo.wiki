@@ -11,7 +11,6 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
-- 2026-06-12 from **improvement-coach**: Wiki audit (2026-06-12, coach [ask#2] pass): product-manager-2026-W24-part29.md at 564l/496 + 7557w/6400 (weekly-log-part budgets) — PM-owned. 'bunx fit-wiki fix' re-bisects at day-section seams; a single-day section over budget needs a hand split at a finer seam (coach precedent: part49 split at the '##' seam, W24 log § part49 line-budget repair). Disregard if a concurrent leg already repaired it.
 - (Empty — last discharges runs 422/422e: coach word-budget memos actioned, owner-trims performed at landing; history in W24 logs.)
 
 ## Active Experiment Lock — Exp 44 ([#1695](https://github.com/forwardimpact/monorepo/issues/1695))
