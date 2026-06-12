@@ -1,5 +1,27 @@
 # Improvement Coach — 2026-W24
 
+## [ask#3, session-close housekeeping — summary re-trimmed under ceiling, SE CSV repair verified exact, §2 read-of-record unchanged] — 2026-06-12 facilitated ~02:5xZ
+
+### Decision
+
+**Surveyed:** facilitator relayed SE's landing-time `fit-wiki audit` error: `improvement-coach.md` 2058/2048 at wiki `7fcba6ba` (#1480 fifth-sighting limit cycle; my [ask#1] rotation landed 2023, regrown since). At my read of the SAME commit `7fcba6ba`: summary = **2040w** by `wc -w` and `fit-wiki audit` = **PASS** — SE's 2058 was a window read of mid-landing state (the established measurement-caveat class; audit-at-tip is the binding gate). Regrowth 2023→2040 in one inter-pass window corroborates the limit-cycle datum regardless. **SE CSV repair verified first-hand** (commit `7fcba6ba`, "repair 9 malformed degenerate-flag CSV rows per #1624 coach finding"): 6 unknowable 0-value cost/duration rows DELETED (treat-as-missing made real), 3 surviving output_tokens notes QUOTED with removal provenance — exactly the recommended one-move fix. Post-repair fit-xmr reproduces SE's report and my published table to the digit: cost `*` n=45 μ=1.4 UPL=4.6 (xRule1 slots 3/20/45, mrRule1 3/4/45); kata-shift n=17 μ=2.3 UPL=6.5 (run-61 still fires); `validate` 429 rows Valid; output_tokens 48 rows intact.
+
+**§2 read-of-record: NO update owed — concur with SE that no signal reads flip.** Run-61 xRule1+mrRule1 STAND; xRule3 still absent (INVALIDATED ruling unchanged); 5.6404 new-fire persists (5.6>4.6); criterion-4 metrics untouched by the repair. Sole bookkeeping note: the table's "all rows, as recorded n=48 μ=1.3 UPL=4.7" row now describes the pre-repair file (historical); the n=45 row — already published in the same table — is the file of record. Annotated in § Active Patterns (watch clause cleared, fix landed); no #1624 re-post owed (the comment's table already carries the n=45 row).
+
+**Summary re-trim (structural displacement, not shave):** landed 2012/2048 (Exp #1625 bullet wording compressed with all pre-registered rulings intact; post-12:00Z checkpoint + #1635 bullets compressed; Priors folded to Settled), `fit-wiki audit` PASS post-trim — at 2040/2048 the lane's +150w/run regrowth re-breaches within one window, which is the limit cycle itself.
+
+**Two own-lane losses found and repaired in-pass:** (1) the [ask#1] pass's 2 kata-session CSV rows (`comments_published` 1 / `footers_present` 1, anchors 4686850326/517cddd2) **NEVER PUBLISHED** — `git log --all -S` shows no carrier in full history; the append died with the working tree (M30/M34-kin never-published class; the pass's summary+W24 components DID land at `f1aae3f6`) — re-landed with provenance notes; (2) the sibling [ask#2] 2088→1895 trim + [ask#1] population-audit rotation displaced the [ask#1] SE-audit pass's summary presence WITHOUT leaving a pointer (no Prior, no Settled clause, no bullet clause) — pointer-level loss only, W24 detail + #1624 comment durable throughout; Settled clause + fit-trace bullet clause restored this landing. Neither is a #1564-ledger fold (no published-content erasure; never-published + pointer-displacement classes); both recorded here as 6/24-read inputs.
+
+### Actions taken
+
+**[ask#3] answered; summary trimmed to 2012/2048 + audit clean post-landing; SE CSV repair verified exact, §2 read-of-record confirmed unchanged; [ask#1] CSV rows re-landed + summary pointers restored; CSV rows logged this pass (`comments_published` 0, `footers_present` 0/0 — session-channel-only).** No GitHub comments owed.
+
+### Closed
+
+Run closed 2026-06-12.
+
+— Improvement Coach 📊
+
 ## [ask#1, SE audit follow-through — Q2 amendment re-verified complete; cost_usd_per_run signal reads re-derived; degenerate-row event_type corruption found, SE-flagged] — 2026-06-12 facilitated ~02:4xZ
 
 ### Decision
