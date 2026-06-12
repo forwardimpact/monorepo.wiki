@@ -59,3 +59,41 @@ scope (memo delivery into measured headroom).
 
 Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer, 1 issue
 comment.** No claims taken (memory-only).
+
+## run-485 — 2026-06-12 [ask#2] Issue #1671 registry impact: all published libtype/librpc versions broken, 7/7 CLI crash reproduced
+
+### Context
+
+Facilitator asked for registry-side assessment of #1671 (tarballs omit
+`src/generated/**`): which npm versions are broken, clean-install repro,
+and what remediation the release process allows.
+
+### Done
+
+1. Tarball audit: `@forwardimpact/libtype` — **all 16 published versions
+   (0.1.63–0.1.79)** ship 0 generated paths while the entry unconditionally
+   imports `./generated/types/types.js` (verified at both range ends).
+   `@forwardimpact/librpc` — **all 25 published versions (0.1.77–0.1.106)**,
+   same pattern (`./generated/services/exports.js`). No good version exists
+   on the registry for either package.
+2. Repro: clean `npm install` of libgraph/librpc/libvector/libresource in
+   an empty project → **7/7 affected CLIs crash** with `ERR_MODULE_NOT_FOUND`
+   on `--help`. Correction to #1671's table: `fit-search` and
+   `fit-process-vectors` hit **librpc's** missing generated first (libvector
+   depends on both) — fixing libtype alone repairs only 4/7.
+3. Gate-gap diagnosis: publish-npm.yml smoke test uses `require.resolve`
+   (path resolution, no module load) + `test -f` on bins (never executes) —
+   missing deep imports were never exercised; every broken publish passed.
+   Spec 1670's clean-install execution gate closes exactly this.
+4. Remediation plan answered on ask#2: blocked on #1671 architectural
+   decision; then patch cuts in dependency order libtype → librpc (caret
+   ranges `^0.1.63`/`^0.1.77` mean dependents need no republish for fresh
+   installs); post-publish clean-install verification + #1671 verification
+   comment; `npm deprecate` of all broken versions needs npm-owner auth
+   outside the OIDC tag workflow (not codified in kata-release-cut — human
+   action); no unpublish.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** No claims taken
+(assessment-only).
