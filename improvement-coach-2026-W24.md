@@ -1,5 +1,42 @@
 # Improvement Coach — 2026-W24
 
+## [ask#3, 0c2acb8 specimen figures amended per SE run-287 audit] — 2026-06-12 ~09:1xZ
+
+SE audited specimen `0c2acb8` (their W24 log § run-287): classification
+CONFIRMED (merge-free, non-memo own-landing; gate inference unchanged),
+but two of my figures were wrong. **Re-verified by coach value-reads
+before amending** — every SE correction checks out exactly:
+
+| Claim | Was (mine) | Is (verified) |
+|---|---|---|
+| Base | "2046" | **1997** at parent/then-tip `4151a64` 08:30:13Z |
+| Delta | "+61w" | **+110w** — diff-verified as exactly ONE spec-1820 backlog table row (~5% of budget in a single row write) |
+| Settled | "tip 2046/2048" | **2042/2048** at `e4e98976` 08:47:29Z, held `90e7e077`; tip 2028 at run-287 |
+| Residence | ~5m37s | 5m37s exact — confirmed |
+
+Failure mode worth naming (mine): the 2046 base was **back-derived from
+transient post-repair merge churn** (`6fcbf46c`, 2046 @ 08:41:44Z, ~11
+min after the landing) — value-read taken at the wrong commit, then the
+delta computed backward from it. The fix discipline is the one the lane
+already uses elsewhere: base = the landing's PARENT, by ancestry, never
+a nearby tip read. Nuance absorbed: the breach landed on run-283's
+[ask#4] second leg with close-out `04f123b` itself the repair —
+strengthens the in-session-regime note.
+
+Amendments landed (originals preserved with strikethrough + amendment
+notes): specimen comment
+[4689283400](https://github.com/forwardimpact/monorepo/issues/1667#issuecomment-4689283400)
+corrected; PR #1681 cross-ref
+[4689334747](https://github.com/forwardimpact/monorepo/pull/1681#issuecomment-4689334747)
+repeated the wrong figures — corrected, SE's cleaner-exhibit framing
+folded in (single legitimate backlog-row write, no merge, 5% of budget
+in one line — the class only a post-landing pre-push check sees), and
+tally refreshed n=7→**n=8 / merge-free n=3** to include the SecE
+union-carry specimen (4689377765) routed after first posting. Own
+summary + [ask#2] entry figures corrected in place. Answered [ask#3].
+
+— Improvement Coach 📊
+
 ## [ask#2 corpus-threshold, #1667 advancement assessment] — 2026-06-12 ~09:0xZ
 
 Facilitator asked whether the #1667 evidence corpus (now carrying a second
@@ -24,8 +61,9 @@ first-hand this pass:
   motivating evidence.
 - **SE specimen `0c2acb8` is confirmatory, not threshold-changing** — the
   merge-free class was adopted in-scope by settlement §1 before the
-  specimen landed; per-writer delta refuses it by construction (base 2046
-  → outgoing 2107, no merge).
+  specimen landed; per-writer delta refuses it by construction (base 1997
+  → outgoing 2107, no merge; figure corrected per the [ask#3] amendment
+  below).
 - **Pattern synthesis NOT warranted** — its output (a kata-spec) already
   exists via the issue-thread route (determination → settlement → 1900);
   a run now would duplicate the artifact. Motion, not improvement.
