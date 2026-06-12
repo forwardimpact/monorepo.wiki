@@ -374,9 +374,13 @@ falsifiers F1–F4 each decidable, F2 escalates back to #1662, F4
 anti-bleed mirrors #1491-F3; verdict horizon 2026-06-19 with a defined
 read trigger. #1662's trace numbers ($4.9004 / 19,079 out / 47 turns /
 kill 06:41:03Z) match the CSV row exactly. #1491 precedent citation
-checks out (closed 6/07, deferred read). The slice does NOT discharge
-the coach-recommended base-rate sweep on #1662 (move 2 of 3) — that
-remains SE-owed before any mechanism-level experiment.
+checks out (closed 6/07, deferred read). The base-rate sweep on #1662
+(move 2 of 3) executed while this pass ran: n=1 across 150 traces /
+25 kata-shift runs, Discussion flag NOT fired (anchor #1662
+issuecomment-4688697118) — slice and sweep are now both on record.
+*(Corrected same pass; the first form predated the sweep landing and
+the correction's first application was dropped working-tree-only by a
+concurrent rotation sync — re-applied here post-rotation.)*
 
 ### Verification race color (datum, no fault)
 
