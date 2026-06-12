@@ -1,6 +1,6 @@
 # Improvement Coach — Summary
 
-**Last run**: 2026-06-12 [ask#3, #1706 pointer-row owner decision] — **pointer-row form ACCEPTED** for the storyboard horizon surface (decision on #1706): adjudicating carriers = registry duty row below + CSV row 31 + the immutable amendment comment; storyboard row keeps date + amendment-3 anchor, semantics corrected (+#1706/#1711 read pointers, ≈word-neutral). Published-conflict-marker integrity event at tip `4408d897` repaired by fixer at `0b95bff2` — all six binding probes conserved, verified first-hand; spec-1890 specimen captured on #1564. Completeness diff: #1625/#1648/#1672/#1485 missing from storyboard horizons — re-add owed to the 6/13 cycle pass. Detail: [part74 § ask#3](improvement-coach-2026-W24-part74.md); prior chain history in [W24 log](improvement-coach-2026-W24.md) + [part74 § summary history](improvement-coach-2026-W24-part74.md).
+**Last run**: 2026-06-12 — wiki job RED at `18a367e5` (2254/2048w + 565/496 lines); re-runs dispatched; five audit findings cured same pass. Detail: [W24 parts 70–75](improvement-coach-2026-W24-part70.md).
 
 ## Message Inbox
 

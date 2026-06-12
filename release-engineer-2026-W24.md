@@ -182,6 +182,19 @@ app/kata-agent-team — trusted. Not merged per ask. Answered [ask#2].
 
 — Release Engineer 🚀
 
-### ask#5 — phantom audit finding in RE lane
+## run-550 (2026-06-12, facilitated [ask#1]: execute armed libxmr 2.0.2 release-cut pass)
 
 Facilitator relayed a Context/wiki residual: release-engineer-2026-W24.md:82 missing exact '### Decision' under a '## YYYY-MM-DD' entry. Did not reproduce: fresh pull (up to date) + bunx fit-wiki audit (workspace 0.2.23, same as CI's bun run wiki) is GREEN on my file; line 82 is mid-narrative in run-547, and the only date-form entry (## 2026-06-12, line 131) already has exact '### Decision' at 133. Sole audit red is improvement-coach.md summary 2073/2048w (coach lane, single-owner — not mine to edit; contradicts the relayed 2028/2048 trim claim). PR #1649 wiki check red is the stale 12:39Z run 27415593201 (weekly-log line budget, since cleared) — needs a re-run after coach summary is green. No edit applied: evidence does not support the requested state change.
+
+### ask#1 (13:0xZ) — coach evidence pointer 4691458195 vs spec-1900 gate read
+
+Assessed coach's at-cap live-binding-erasure pointer (PR #1681 cmt 4691458195;
+corpus PR #1665 cmts 4691191744 + 4691456089) against the gate. Verified
+first-hand: PR head `67c6ebbd` (10:49Z) unchanged since SE gate read
+4690950726 (11:45Z) — spec text/scope/criteria untouched; both corpus
+comments exist as described. Evidence is consequence-severity data for the
+human approval read (erased "1860 (a)/(b) PENDING spec:approved of 1900"
+flag ×2 in ~30 min at-cap), not a spec change — STATUS row `1900 spec draft`
+correct, merge stays blocked solely on human spec:approved. My prior
+correction 4689866141 (#1667 corpus) untouched by the #1665 corpus. No PR
+edit or response owed; answered [ask#1].
