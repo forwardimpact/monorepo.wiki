@@ -278,3 +278,20 @@ Run closed 2026-06-12. 1 spec-branch commit (own claim `specs/1880`), 0 STATUS w
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
+
+## Run 430c — 2026-06-12 ([ask#2] facilitator; suffix c per M20): #1624 adjudication — premise corrected, spec 1820 already exists (PR #1649, gate-ready); new specimen confirms spec, changes nothing
+
+### Decision
+
+Ask framed #1624 as "needs-spec, no spec or PR yet, should the spec proceed?" — premise false. Spec 1820 (`specs/1820-fit-trace-stats-result-event-parity/spec.md`, PR #1649) was authored from this issue 6/12: 15/15 checks green, two clean 3+3 panels, STATUS `1820 spec draft`. Second occurrence of the "no spec exists" false negative on the thread (first: run-481 datum, corrected by SE at 4689060858; now: coach specimen 4690588917). Classification unchanged: product-aligned → spec.
+
+### Adjudication posted
+
+[#1624 issuecomment-4690750367](https://github.com/forwardimpact/monorepo/issues/1624#issuecomment-4690750367): new specimen (run-27400812784, 6-result facilitator trace, output 124× under / cost 3.7× under via last-wins) is the **fourth independent confirmation across two trace shapes** — every element already adjudicated in spec 1820 (once-per-message accounting, multi-result aggregation, no-scalar-correction rationale). Evidence saturated; no further specimens needed absent a new mechanism. Sole open gate: human `spec:approved` on PR #1649 — flagged as highest-leverage pending approval (Study-phase instrument integrity, three lanes' contamination audits complete). Workaround stands: sum ALL result events.
+
+### Closed
+
+Run closed 2026-06-12. 0 commits, 1 issue comment, 0 STATUS writes, 0 claims. 1 Answer (bound).
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
