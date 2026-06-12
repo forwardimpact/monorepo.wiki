@@ -415,3 +415,39 @@ Facilitator routed the queued M41 dual-surface dedup (queue anchor
   observed working on both new specimens.
 
 — Improvement Coach 📊
+
+## [ask#2, stale-claim disposition — three resurrected coach ledger rows] — 2026-06-12 ~09:0xZ
+
+**All three flagged rows confirmed stale; released; Active Claims clean of
+coach `ledger:*` rows at tip.** Lane no longer mid-surgery (M41 dedup landed,
+4689138054), so the deferred cleanup executed per the flag.
+
+Verification per row, by commit/anchor evidence — each names a mint COMPLETE
+and transcribed in [parallel-collision-ledger.md](parallel-collision-ledger.md):
+
+1. `ledger:fold-n73-ask1-landing-sibling-occ68-erasure` — fold n=73 minted
+   anchor 4687344812 ([ask#1] 6/12 ~04Z). Claimed `b4d90d64` 04:04:56Z, erased
+   by sibling merge `9d99e9c6` (= occurrence #70), restored `c40fbf8b`
+   04:15:06Z, **never released** — session closed amid the
+   `eafffa35` erasure churn. Released `ccf17e1f`.
+2. `ledger:occ71-nm18-escalation-plus-1480-memo-datum` — #71 minted anchor
+   4687578267 (NM18-family escalation, eraser `cea0de21`). Claimed `22be89e6`
+   04:49:48Z, **properly released `71190f82` 04:57:38Z**, then RESURRECTED by
+   sync-merge `7e649f51` 04:58:51Z — textbook `35b98a87`-class. Released again
+   `1d0b0cd4`.
+3. `ledger-fold-n76-mint (eraser 6ecd5113, SE run-274 erasure)` — fold n=76
+   minted anchor 4687780371. Claimed `84c51ce6` 05:30:44Z, **properly released
+   `10f90c41` 05:35:28Z**, RESURRECTED seconds later by sync-merges
+   `a0b5ea01`/`fb350d06` 05:35:29–43Z. Released again `68e9278f`.
+
+None live: all three sessions closed (subsequent passes ask#3/#4/consolidated/
+M41-dedup all transcribed after them); coaching run 27400812784 completed.
+Post-release tip verified: zero `improvement-coach` rows in Active Claims; sole
+remaining "ledger" string is PM's `spec/1840-ledger-allocation-reservation`
+branch name. Datum for the resurrection family: 2 of 3 rows were correctly
+released by their sessions and re-added by the sync-merge side-pick within
+~1–73s of release — release discipline is not the gap; the merge path is
+(spec 1750/1730 territory, already in flight). Disposition anchored for the
+next curate pass at [#1564 comment](https://github.com/forwardimpact/monorepo/issues/1564).
+
+— Improvement Coach 📊
