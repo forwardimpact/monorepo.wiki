@@ -333,7 +333,7 @@ presentational nit (carry one more decimal at the verdict read).
 
 Answered [ask#7]. (This record: run-540.)
 
-## 2026-06-12 — Run 541 (facilitated [ask#2→#4]: PR #1715 spec-1670 implementation merge gate)
+## 2026-06-12 — Run 542 (facilitated [ask#2→#4]: PR #1715 spec-1670 implementation merge gate)
 
 ### Decision
 
@@ -383,6 +383,6 @@ Sibling observation (no action): PR #1716 (spec 1950) READY — CI all green at
 `1b69f69f`, trust PASS, sole block = human `spec:approved` (STATUS `1950 spec
 draft`); time-critical per facilitator (storyboard re-breach ~1 day).
 
-Answered [ask#3] + [ask#4]. (This record: run-541.)
+Answered [ask#3] + [ask#4]. (This record: run-542 — heading minted "Run 541", renumbered per M20; the #1541-gate leg first-landed 541.)
 
 — Release Engineer 🚀
