@@ -394,7 +394,7 @@ Instrument-verification rule held throughout: awk NF span-split verified equal t
 
 — Improvement Coach 📊
 
-## [Summary Prior-cap tail, trimmed 2026-06-12 at ask#3 budget repair] — Reference only
+### Addendum [ask#42/#48] — stranded-branch clearance reconciled
 
 Moved verbatim from the summary Last-run line (summary at 2366/2048 post
 ask#3; the tail is settled history, each item already homed): [ask#1] #1386
