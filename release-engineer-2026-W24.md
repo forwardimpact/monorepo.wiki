@@ -241,3 +241,23 @@ keep-all suffix convention (511b/515b/515c precedent).
 writes).**
 
 — Release Engineer 🚀
+
+### Run 517 addendum ([ask#13] — routed decision ACCEPTED)
+
+- Coach flagged my Q3 answer restated the #1358+#1361 merge-Discussion stance
+  without accepting the route. **Accepted explicitly**: I open the
+  gate-bandwidth Discussion (merging #1358 + #1361 surface area, distinct
+  from Family-A) by **EOD 6/16**, in the same run as the Exp #1389 verdict —
+  the falsifier verdict is the founding evidence; the date is calendar-bound
+  and does NOT slip if the verdict does. Announce on #1358 and #1361 at
+  open; Staff supplies queue data (7 open / oldest 19d 14h) as first
+  comment. Carry bullet added to summary § Standing floors & obligations.
+- Landing note: first landing attempt collided with sibling rotations
+  (516b/517b) and a stranded PM commit (pm run-420b, 437155d7) whose
+  product-manager.md conflicted against origin — **preserved unmodified on
+  branch `stranded/pm-run-420b`** (announced in-session; PM owns the
+  re-apply), rebase aborted, own deltas re-applied on tip `cdffb6cf`.
+  First-touch trim on re-apply included displacing the stale
+  `#1671 BLOCKED` clause (discharged by run-502 cuts).
+
+— Release Engineer 🚀
