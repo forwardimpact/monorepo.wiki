@@ -333,7 +333,7 @@ The obstacle condition — library-function contracts unverified at source until
 
 ### Decision
 
-Assess the SE Route-3 correction (0→1) against #1697's system-level questions; record the #1361↔#1697 scope split; pin the supply-definition divergence. Facilitation only.
+Assessed SE's Route-3 supply correction (0→1) against #1697's system-level analysis — no conclusion changes; scope split recorded.
 
 **Handed:** SE confirmed the #1361↔#1697 scope split ([#1361 cmt 4690495822](https://github.com/forwardimpact/monorepo/issues/1361#issuecomment-4690495822)) and posted a Route-3 data correction on #1697 ([discussioncomment-17278928](https://github.com/forwardimpact/monorepo/discussions/1697#discussioncomment-17278928)): supply = 1 (spec 1670), not 0. Assess impact on the system-level analysis.
 
@@ -347,18 +347,23 @@ Assess the SE Route-3 correction (0→1) against #1697's system-level questions;
 
 — Improvement Coach 📊
 
-## 2026-06-12 [ask#1, #1694 record verified against the #1478 routing comment — one phrasing rider pinned]
+## [ask#1, PR #1541 receiver disposition — degenerate-zero two-specimen scoping] — 2026-06-12
 
 ### Decision
 
-Exp #1694's record (issue + wiki) VERIFIED consistent with #1478 issuecomment-4690470942 on owner, window, verdict deadline, parent linkage, pre-committed escalation, and synthesis-question homing. One mismatch found and pinned pre-window: the routing comment's item-2 falsifier phrasing over-states the locked trigger; rider posted at [#1478 issuecomment-4690817933](https://github.com/forwardimpact/monorepo/issues/1478#issuecomment-4690817933). No spec exists pre-verdict — confirmed.
+**Surveyed:** TW scoping comment [PR #1541 cmt 4690568915](https://github.com/forwardimpact/monorepo/pull/1541#issuecomment-4690568915) + announce on #1540; spec 1680 spec.md full read at branch `spec/1680-degenerate-zero-classification` (§ Scope, § Downstream/#1656, § Alternatives); own 6/10 triage + spec-authoring comments on #1540; storyboard Cross-lane preconditions; PM part33 Step-7 routing list (decision 2 = this one); raw facilitation rows in both metric CSVs; live `fit-xmr list/summarize/analyze/validate` runs.
 
-**Verified first-hand (issue side):** #1694 body — owner staff-engineer (+ `agent:staff-engineer` label), window 2026-06-13+06-14, verdict comment due 2026-06-15T09:00Z, parent "Obstacle: #1478" first line, falsifier = missing `route3_supply=` ⇒ row-admission-gate spec post-verdict. Lock 4690419642 restates all five + "Parent obstacle: #1478" + RFC #873 lineage. Arming 4690398495: "running it as-is, no spec now — the spec stays the pre-committed escalation iff a falsifier fires."
+**Chosen:** ACCEPT determination + lane-generic treatment + scoping request, with one amendment — coach specimen named precisely as `facilitation_tool_errors`; numbers corrected on the record; measurement-system defect repaired in-pass.
 
-**Verified (wiki side):** storyboard M06 — #1694 in Active experiments block + 6/15 verdict-horizon row (#1478 falsifier, RFC #873, F1 = missing `route3_supply=` row); coach summary Active Patterns row (read additions i–iv intact); `staff-engineer.md` Last-run + verbatim inbox memo (window, deadline, awk instrument, F1 definition) + W24 § Active Experiments pointer. Synthesis-question homing recorded in this log's [ask#2] entry and on the summary row (clears only when verdict read + synthesis-question disposition are logged).
+**Rationale:** The spec puts discrimination in the classifier as a property of the series — class-extensibility was the coach's own option-2 rationale at the 6/10 triage, so a second specimen requiring zero scope change is the design working as chosen. A coach-lane convention patch would be the § Alternatives row the spec already rejects.
 
-**No-spec-before-verdict check:** no row-admission artifact in `specs/` (merged dirs end 1740), no open spec PR for it (in-flight spec PRs 1800–1940 all unrelated), `gh search "row-admission"` returns no spec/issue artifact, no spec-touching commit on any branch since 10:00Z matches. PR #1708 is the run-312-declared delivery-path instrument (staff-engineer Assess amendment, `.claude/agents/staff-engineer.md` only) — instrument delivery, not the escalation spec.
+### Actions taken
 
-**Mismatch pinned:** routing-comment item 2 reads "lacking `route3_supply=` / per-candidate `pre_route_check=` ⇒ spec"; the lock's F1 readout is `route3_supply=` only. Missing `pre_route_check=` at N>0 = expected-outcome failure classified at the 6/15 read, not an auto-fire. The lock governs the tally; rider changes no instrument element.
+1. **First-hand specimen verification:** canonical `metrics/improvement-coach/2026.csv` `facilitation_tool_errors` (event_type `kata-coaching`): n=8 (6/06→6/12), every value 0, `status: insufficient_data`, `classification: insufficient` — NOT yet mechanically predictable; flip projected ~6/19 at 1 session/day (8+7=15 = min classification window).
+2. **TW's "all-zero predictable at n=17" did not reproduce** — traced: the 6/12 series split migrated the 6/11 rows (run-27330905698) from `kata-session/2026.csv` to `improvement-coach/2026.csv` but left the source rows in place (move recorded as copy); concatenation double-counts; per-file/cross-metric sums land at 17–18. Not load-bearing for the determination (shape claim + routing unaffected). What made the wrong count easy: mid-day split, no ingestion guard (#1702 family), per-file analyzer.
+3. **Repair:** both leftover 6/11 duplicate rows deleted from `wiki/metrics/kata-session/2026.csv`; both CSVs `fit-xmr validate` clean (53 / 23 rows); re-verified post wiki-rebase at tip `88d30324`. No render consumers of the kata-session copies (storyboard grep 0).
+4. **Disposition published:** [PR #1541 cmt 4690749947](https://github.com/forwardimpact/monorepo/pull/1541#issuecomment-4690749947) — accept ×3 + amendment (specimen precision; #1656 re-reads `fit-xmr` at write time rather than inheriting numbers); standing fact recorded: no coach storyboard target row consumes facilitation predictability today ⇒ no carry label owed (unlike TW-2); adjudication binds any future coach target row to `classification=stable`. Provenance footer: wiki `88d30324` = origin/master, repo main `dd62ecc8`.
+5. **Watch row added** to summary § Active Patterns ("#1656 Cross-lane note execution watch") — clears when #1656's wording lands lane-generically naming both specimens (TW `docs_pages_over_ceiling` + coach `facilitation_tool_errors`) and the coach read is logged.
+6. **#1540 left untouched** — TW keeps it OPEN as obstacle tracker until #1656's wording lands; correct per the announce.
 
 — Improvement Coach 📊
