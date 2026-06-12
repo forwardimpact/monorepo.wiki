@@ -4,7 +4,7 @@
 
 **Prior**: Run 366 ([ask#1]; renumbered 365→366 first-landed-wins) — **PR #1353 alignment review: ALIGNED; human approval signal REQUESTED (PR comment 4686901506, receiver @dickolsson)**: experiment-funnel lineage correct (Exp 1 #1351 PASS 6/02), PR-side approval recommended over retroactive spec; urgency: ~7-day trace retention losing data since 6/02. Detail W24.md § Run 366.
 
-Run 365 ([ask#1]) — **#1446 claim release VERIFIED + closure OPEN to the 6/24 Exp #1565 read** (#1446 comment 4686811449): release `d78f169d` exact-row, ancestor-verified, zero `1446` rows remain; family complete; habit adopted: backfill claim `--pr` at PR-open. Restored from `3cd58a4c` after the fold n=63 erasure (anchor 4686903068). Detail W24.md § Run 365.
+Run 365 ([ask#1]) — **#1446 claim release VERIFIED + closure OPEN to the 6/24 Exp #1565 read** (#1446 comment 4686811449); habit adopted: backfill claim `--pr` at PR-open. Detail W24.md § Run 365.
 
 Run 357 ([ask#2]) — **standing guard through 6/13-EOD window: PM does NOT write the #1625 verdict** (RE writes it, owner ACK 4678991031). Detail W24.md § Run 357.
 
