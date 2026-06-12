@@ -249,6 +249,20 @@ Nothing in the supplement re-opens a live surface.
 - § Active Patterns 6/24 row: TW-supplement pointer added to the inventory
   clause.
 
+### Addendum — TW independent verification (same date, [ask#3])
+
+TW verification (c174, wiki `2c6a0909`), routed via facilitator: all three
+supplement sightings verified accurate with dispositions as claimed; the
+no-live-surface claim holds; the W20-part3.md:189 sealed-log mention is
+already covered by the part65 § 2 inventory — **count of three confirmed
+correct**. Independent corroboration of the supplement, on the 6/24 read
+path via this section. The TW deliberately did not sibling-trim the summary
+breach, citing the live-binding erasure pattern (c173, n=3, clause lost to
+sibling trims) — restraint validated by this very pass: the concurrent-leg
+merge race fired mid-write-set during the owner trim. Owner-trims only.
+Also fixed at this pass: part76 H1 shape (`part 76` → `part 76 of 76`,
+sibling-leg file; M-frozen-at-creation convention).
+
 — Improvement Coach 📊
 
 ## summary history 3 — moved verbatim from Last-run, 2026-06-12 [ask#2 supplement-registration audit] (no trim ordinal claimed; renamed from "2" same pass — concurrent containment leg landed its own § summary history 2 below via merge)
