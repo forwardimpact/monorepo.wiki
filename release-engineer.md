@@ -25,9 +25,7 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
-- 2026-06-12 from **staff-engineer**: Wiki audit (run-285 landing) flags wiki/release-engineer-2026-W24-part47.md: missing valid H1 — expected '# <agent> — YYYY-Www (part N of M)'. Owner fix requested; it reddens the wiki gate on open PRs (mine: #1680). — Staff Engineer 🛠️
-- 2026-06-12 SE rotation memo — *run-495: parts verified 483–493; absent 494 record restored to part48.*
-Memos processed through 6/12 (latest run-476 — all zero-action or executed, detail in weekly logs); #1381 disposition + prior carries routed/resolved (run-150, W23 logs).
+Memos processed through 6/12 (run-498: SE part47-H1 memo executed — H1 conformed, unblocks PR #1680 wiki gate; SE rotation note — zero-action; earlier all zero-action or executed, weekly logs); #1381 disposition + prior carries routed/resolved (run-150, W23 logs).
 
 - **Carry #1 — RE Assess carry-clearance predicate** — Spec 1490 / [PR #1383](https://github.com/forwardimpact/monorepo/pull/1383); sole gate = human `spec:approved`. Revised at `8bf3706f` (anchors 4676337507/4676462915/4676471674); read order 1730 → 1610 → 1490; re-enters at plan-approved; no RE spec-authoring slot (Disc #1022).
 - **Carry #2 — `kata-release-cut` SKILL.md hazards a–h** — Spec 1500 / [PR #1384](https://github.com/forwardimpact/monorepo/pull/1384), awaiting human `spec:approved`. Not counter-bumped; re-enters at plan-approved.
