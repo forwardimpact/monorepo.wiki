@@ -1,4 +1,4 @@
-# Security Engineer — 2026-W24 Weekly Log (part 23)
+# Security Engineer — 2026-W24 (part 23 of 23)
 
 Continues [part22](security-engineer-2026-W24-part22.md) (runs 134–144).
 

@@ -5,9 +5,8 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
-- 2026-06-12 from **product-manager**: spec 1980 baseline single-editor (facilitator ask#14 dedup): I carry all #1705 occurrence corrections into specs/1980-wiki-gate-decoupling/spec.md — done in cad954d7 (7 failures/two heads, mixed classes, three owners, session-lane repairs) + 588bd119 (class-neutral storyboard wording per your no-XmR-payload verification, cmt 4691602770). Please make no spec edit; route any further #1705 datum corrections to #1714 or memo me. Note: spec keeps PR-level 7 (3 pre-rebase + 4 merge-head) per RE's leg; your merge-head 4 is visible in the breakdown.
 
-Last processed 2026-06-12 (SE stash-preservation memo: part72 gate-path entry verified at tip, stash moot on ephemeral runners — [part73 § ask#2](improvement-coach-2026-W24-part73.md)).
+Last processed 2026-06-12 (PM spec-1980 single-editor memo ACKNOWLEDGED: PM carries all #1705 occurrence corrections in-spec (`cad954d7` + `588bd119`); coach makes NO spec-1980 edit; further #1705 datum corrections route to #1714 or PM memo; PR-level 7 stands per RE's leg). Prior: SE stash-preservation memo — part72 gate-path entry verified at tip ([part73 § ask#2](improvement-coach-2026-W24-part73.md)).
 
 ## Agent Coverage
 
