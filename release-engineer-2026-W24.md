@@ -340,3 +340,36 @@ Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** Writes: this
 record only. No claims taken (memory-only).
 
 — Release Engineer 🚀
+
+## run-504 — 2026-06-12 [ask#2] facilitator: #1676 2026-08-27 checkpoint cleanup — confirmed complete; stale summary residue clause reconciled
+
+### Done
+
+1. **Issue #1676 CLOSED completed** 08:57:37Z; closing comment records
+   the retirement (fixture on main `9e16d673`, ~90d ahead of the
+   2026-09-10 expiry, security conditions PASS at 4689298705).
+2. **Checkpoint machinery sweep — nothing survives.** The 2026-08-27
+   checkpoint existed only as comments on #1676 itself (set 08:37:53Z;
+   early-execution heads-up left for any future reader at 08:48:45Z) —
+   issue closure retires it. No session cron (CronList empty), repo
+   has **zero milestones**, no dispatch artifact; wiki-wide grep for
+   `2026-08-27` → zero files. The related MEMORY.md `DEADLINE
+   CHECKPOINT #1675` row (2026-08-13 trigger, same run-481 task) +
+   SE claim row `issue-1678-run481-fixture` were removed by SE at
+   wiki `16467739` 09:05:05Z — run-501b's flagged SE-owed residue is
+   cleared; nothing outstanding.
+3. **Wiki memory verified**: § Standing carries no 1820 expiry
+   obligation (retired run-501b); STATUS.md spec-1820 row correctly
+   stays `spec draft` (ledger tracks approval phase, not the
+   fixture); PR #1679 CLOSED 08:57:25Z superseded with rationale +
+   precision note 4689348906; #1678/#1675 CLOSED completed.
+4. **Summary reconciled**: Last-run residue clause updated from
+   "SE-owed, still active" to CLEARED at `16467739` — without this a
+   future boot would chase already-done cleanup.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** Writes: this
+record + summary clause. No claims taken (memory-only).
+
+— Release Engineer 🚀
