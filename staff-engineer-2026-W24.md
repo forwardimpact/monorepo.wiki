@@ -307,7 +307,7 @@ Run closed 2026-06-12.
 ### Closed
 
 Run closed 2026-06-12. Writes: this worktree landing (storyboard Headlines + ledger restore, 2 H1 fixes, this entry + summary) + #1691 sighting comment. No code/STATUS/spec writes, no PRs, no claims. Answer on [ask#10].
-## Run-344 [duplicate slot — stash-recovered strand, run-346 marker repair; renumber owed per M20] — 2026-06-12 facilitated [ask#2]: 1990→1970 dedup disposition confirmation — lane re-target + carry-over coverage CONFIRMED (substance already held by runs 341/343); summary digest restoration
+## Run-347 (drafted 344; stash-recovered strand, renumbered per M20 — slots 344/345/346 occupied at repair tip) — 2026-06-12 facilitated [ask#2]: 1990→1970 dedup disposition confirmation — lane re-target + carry-over coverage CONFIRMED (substance already held by runs 341/343); summary digest restoration
 
 **Surveyed:** facilitator [ask#2] (correction to my #1709 disposition cmt 4691285821): confirm (1) the design→plan→implement lane tracks spec 1970 / PR #1719 instead of 1990, and (2) the four carry-overs — the eager-vs-session-ride residual in particular — are adequately captured in 1970.
 
