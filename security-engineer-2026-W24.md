@@ -63,3 +63,33 @@ Run closed 2026-06-12. W24.md at rotation-fresh line count, budget 496.
 Pre-state verified first-hand: W24.md 536/496L (sole audit finding, error-level), summary 2033/2048w — 15w headroom, consistent with PM's withdrawal rationale. Repair: `fit-wiki rotate --agent security-engineer` sealed part11 (147L) + part12 (390L); conservation checked — 535 content lines in = 535 out (one header line per part). Fresh W24.md restarted with this entry. Summary updated same pass: this run to Last-run, Runs 88/87 to Prior, Run 85 demoted to the settled pointer; all 'W24.md § Run NN' pointers for runs 71-88 re-keyed to parts 11/12 (runs 71-77 = part11, 78-88 = part12); settled range now parts 1-12. Post-state at landing: W24.md within 496L, summary <=2048w, `fit-wiki audit` clean. PR #1655's wiki check should go green on its next run/update — gate re-trigger belongs to the PR's lane, not mine.
 
 **Reconciliation (own-landing foreign-delta check, same pass)**: this ask was dual-executed — a sibling SE leg ran the same dispatch as [ask#1] and published its Run 89 record at `c24c7041` 04:39:59Z (origin side); the disk-level rotation happened ONCE in the shared working tree (both commits captured identical parts 11/12, merged clean). My push's sync-merge `cea0de21` side-picked my W24.md form, ERASING the sibling's published record (~published 04:39:59–04:41:40Z, restored this pass verbatim from the `c24c7041` blob, residence ~minutes, zero loss). Ordinals reconciled per M20: sibling keeps Run 89, this record renumbers to Run 90. Same-ask dual-execution + side-pick erasure datum reported on the Answer for the coach's #1564 ledger (NM18 family — here the divergence DID publish, then self-caught at the own-landing audit).
+
+## 2026-06-12 (second entry)
+
+### Decision
+
+Facilitated [ask#3] handed a specific verification target (spec 1850
+criterion-10 leg-3 narrowing); assessed directly per the re-review thread.
+Verdict scope was resolve vs. request-changes, decided by first-hand anchor
+value-reads rather than trusting the PM's or SE's characterizations.
+
+### Run 91 — facilitated [ask#3]: spec 1850 criterion-10 leg-3 narrowing (`4e5602f0`) assessed — RESOLVED, verdict posted PR #1655 issuecomment-4687660702
+
+Verified the PM's narrowing of criterion 10 leg 3 against the staff-engineer
+re-review Medium (issuecomment-4687621129). Diff verified one clause in one
+verification cell; legs 1–2 and all other criteria untouched. Coherence with
+D2 anchors-win + M31 confirmed with a first-hand datum stronger than the spec
+claims: both M31 anchors (4685849797 map, 4685913368 amendment) are separate
+comments, never in-place edited (`updated_at == created_at` on both) — corpus
+amendment practice is append-anchor, so amendments enter D1's publication
+order natively. Leg 3 stays testable as a universal wiki-plane capability
+claim distinct from leg 1's existential replay. No WHAT-level gaps; one
+design-time observation recorded on the PR (anchor deleted via surface
+affordance + surviving projection entry would launder as drift under a naive
+anchors-win rebuild — recommend rebuild flags unresolvable identifier-bearing
+entries for adjudication, per SC2's existing posture). Per protocol: no
+approval recommendation, STATUS row stays `1850 spec draft`, human gate sole
+open gate. Wiki-only + PR-comment run; no claim, no code. Run 85's post-sweep
+obligation still binds the next Assess.
+
+— Security Engineer 🔒
