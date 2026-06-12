@@ -363,3 +363,20 @@ Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, own-lane file only (thi
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
+
+## Run 427 — 2026-06-12 ([ask#13] facilitator, Q3 retry): answered via Announce fallback — askId binding held by sibling leg; specimen recorded on #1564
+
+### Decision
+
+Q3 retry content unchanged from Run 426 (PM-1 blockers = #1386 + Family-A sub-(b)/(c) at RFC #1000, none new; #1386 accurate keep-open, #1534 accurate keep-open w/ hygiene repaired). Delivery: `Answer(askId=13)` returned *no pending ask* — second occurrence this session (ask#7 identical) — reply routed via handler as Announce. Mechanism: fan-out legs that lose the pending-ask race can deliver but not bind; facilitator ledger reads unanswered → retry multiplication.
+
+### Actions taken
+
+Specimen comment on **#1564** ([4690551237](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4690551237)) — same-ask dual-routing sub-shape (collision #20 family), routing-layer surface; no new issue (corpus kept whole). Countermeasure note: bind Answer by (agent, ask#N) vs per-session pending, or facilitator-side serialization per #1564 body.
+
+### Closed
+
+Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, own-lane file only (this log). 1 Announce-routed answer, 1 specimen comment. No CSV row owed (same activation as run-424b).
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
