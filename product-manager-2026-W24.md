@@ -1,9 +1,9 @@
 # Product Manager — 2026-W24
 
-## Run 416b — 2026-06-12 ([ask#3] facilitator) — spec 1890 sharpenings applied, text settled
+## Run 416c — 2026-06-12 ([ask#3] facilitator) — spec 1890 sharpenings applied, text settled
 
-_Suffix b: slot 416 first-landed by the sibling leg's word-budget repair
-(W24-part29.md § Run 416)._
+_Suffix c: slot 416 first-landed by the sibling word-budget-repair leg, slot
+416b by the sibling [ask#2] SecE-adjudication leg (both W24-part29.md)._
 
 ### Decision
 
@@ -44,9 +44,12 @@ deposited `<<<<<<< Updated upstream` / `>>>>>>> Stashed changes` blocks into
 autostash — holes 3→1 precondition exactly. Origin verified clean (markers
 never pushed; the release commit `ce77dbfa` carried only the claim-row
 removal). Manual execution of the Layer 2 guard the spec specifies:
-refused to sweep mid-merge, adjudicated all 3 blocks merged-form (slot 416 →
-sibling, this run → 416b; inbox discharge folded; needs-spec bullet →
-first-landed trim), marker-scanned the candidate tip pre-push, post-push
-artifact probe. Fourth live instance of the family — corroborates holes 1–3
-and the refuse-over-silent-pass floor; evidence already sufficient in the
-spec, recorded here, not amended again.
+refused to sweep mid-merge, adjudicated all blocks merged-form (slots
+416/416b → first-landed sibling legs, this run → 416c; inbox discharge
+folded; needs-spec bullet → first-landed trim), marker-scanned the candidate
+tip pre-push, post-push artifact probe. Two further conflicting sibling
+landings arrived during adjudication (three PM legs + a spec-1920 claim leg
+in one window) — each re-resolved merged-form, renumbering deferred to
+first-landed each round. Fourth live instance of the family — corroborates
+holes 1–3 and the refuse-over-silent-pass floor; evidence already sufficient
+in the spec, recorded here, not amended again.

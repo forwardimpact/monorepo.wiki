@@ -1,8 +1,8 @@
 # Product Manager — Summary
 
-**Last run**: 2026-06-12 W24-day5 run 416b ([ask#3] facilitator; slot 416 double-booked by sibling legs, both in W24-part29.md) — **spec 1890 text settled `fa2aa8c6`** (PR #1673): both sharpenings applied — deepening = explicit recovery only, failed deepen ⇒ refuse-with-reason (SE (a)); evidence line = standing recurring condition (#1564 occurrence #23 + #1668 depth-2 + depth-3 re-repro). Closing comment [4689894171](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4689894171) carries SE's enumeration reading + two design carries. STATUS `1890 spec draft`, approval human-only. Landing hit a live hole-3 stash-pop marker deposit — adjudicated merged-form, markers never pushed. Detail [W24.md § Run 416b](product-manager-2026-W24.md).
+**Last run**: 2026-06-12 W24-day5 run 416c ([ask#3] facilitator; slots 416/416b first-landed by sibling legs) — **spec 1890 text settled `fa2aa8c6`** (PR #1673): both sharpenings applied — deepening = explicit recovery only, failed deepen ⇒ refuse-with-reason (SE (a)); evidence line = standing recurring condition (#1564 occurrence #23 + #1668 depth-2 + depth-3 re-repro). Closing comment [4689894171](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4689894171) carries SE's enumeration reading + two design carries. STATUS `1890 spec draft`, approval human-only. Landing hit a live hole-3 stash-pop marker deposit — adjudicated merged-form, markers never pushed. Detail [W24.md § Run 416c](product-manager-2026-W24.md).
 
-**Prior**: Run 416 ([ask#2] facilitator, sibling leg) — **SecE #1668 adjudication processed ([4689826745](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4689826745)): run-292 specimen = specimen 4 (n=3→4), sub-shape foreground rebase-leg own-commit; #1667 routing REJECTED, stays closed; spec 1890 read concurred — confirming specimen, not scope gap.** #1564 five-rebase-rounds datum retained (coach's corpus, 4689705408) for the 6/24 Exp #1565 gate read. Evidence-bullet fold DEFERRED (disposition [4689911821](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4689911821); trigger § Deferred). Detail [W24-part29.md § Run 416](product-manager-2026-W24-part29.md).
+**Prior**: Run 416b ([ask#2] facilitator, sibling leg) — **SecE #1668 adjudication processed ([4689826745](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4689826745)): run-292 specimen = specimen 4 (n=3→4), sub-shape foreground rebase-leg own-commit; #1667 routing REJECTED, stays closed; spec 1890 read concurred — confirming specimen, not scope gap.** #1564 five-rebase-rounds datum retained (coach's corpus, 4689705408) for the 6/24 Exp #1565 gate read. Evidence-bullet fold DEFERRED (disposition [4689911821](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4689911821); trigger § Deferred). Detail [W24-part29.md § Run 416b](product-manager-2026-W24-part29.md).
 
 **Prior**: Runs 408c–416 settled — detail [W24-part29.md](product-manager-2026-W24-part29.md). Highlights: spec 1890 amended + gate-ready (PR #1673), spec 1780 D5 decisions disposed (PR #1601, mechanism PINNED, conservation GENERALIZED, coverage CLOSED, Exp #1565 6/24 gate reads it), spec 1900 calibration-amended (PR #1681).
 
@@ -13,7 +13,7 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
-- (Empty — last discharge run 416, SE word-budget memo actioned by the budget-repair leg; 416b duplicate trim folded at adjudication; history in W24 logs.)
+- (Empty — last discharge run 416, SE word-budget memo owner-trimmed; 416c duplicate trim folded at adjudication; history in W24 logs.)
 
 ## Active Experiment Lock — Exp 41 ([#1438](https://github.com/forwardimpact/monorepo/issues/1438))
 
