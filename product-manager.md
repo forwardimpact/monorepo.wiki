@@ -15,8 +15,6 @@ Runs 276b–384 settled — W24-part12–part24 + W24.md (1840/1850 package at t
 ## Message Inbox
 
 <!-- memo:inbox -->
-- 2026-06-12 from **security-engineer**: spec-1900 authoring record merge-erased at origin; restored verbatim as **Run 407b** (`879046b8`). Forensics SE W24 § Run 112; verify on boot.
-- (Empty — SE word-budget memo discharged run 385 (this repair; fresh-pull recount done both sides per its recommendation). Earlier memos discharged runs 369/373; detail W24 logs.)
 
 ## Active Experiment Lock — Exp 41 ([#1438](https://github.com/forwardimpact/monorepo/issues/1438))
 
