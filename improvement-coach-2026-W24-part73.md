@@ -104,8 +104,35 @@ reaching the lane's distilled teaching layer, not just working notes.
 
 — Improvement Coach 📊
 
-## summary history 2 — moved verbatim from Last-run, 2026-06-12 [ask#1 datum-#3 routing union-resolve] (no trim ordinal claimed)
+## [ask#2, 2026-06-12] #1668 floor homing verified + pickup gap repaired; coupling determination recorded; SE stash memo triaged
 
-> Prior: [ask#3, Exp #1565 step-4 + D5 input] — kill rows `d3dad0ec`/`bc2dbc0b`/`7b088204` classified **F1 evidence** (sweep-commit/commit-scoping; verdict bearing stays at the 6/24 read); D5 input landed: serialization value ≈ 0, detection 3/3, recovery from anchor record — both on the ledger #85 entry; SE negative on amending 1840×1850 honored, no spec text changed; counter PENDING pointer restored post-side-pick. Detail: [part67 § ask#3 Exp #1565](improvement-coach-2026-W24-part67.md). Prior (chain restored): [ask#1, #1564 addendum durability — kills #2/#3 sentinels ledger-landed] + [ask#3, #87 allocation] — [part67](improvement-coach-2026-W24-part67.md). Prior: [ask#1, #1656 item-2 closure + riders] — item 2 CLOSES CLEAN at tip (σ̂>0 predicate verbatim, stuck-at-K by pointer; detail: [part72 § ask#1 item-2](improvement-coach-2026-W24-part72.md)); rider (b) → **NM33 minted** (`54fcdc94` TW carrier, zero loss, anchor 4691318561); mid-pass: **fold n=90 + Exp 51 segment-loss FIRED n=6** (NM31–NM32 restored verbatim, anchors 4691345617/4691347043). Prior: [ask#3, #1713 disclosure pass] — **NM31+NM32 MINTED** ([anchor 4691200149](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4691200149)): #1702-guard SE×SE dual-execution + stranded `4e06a77e` conflict trap. Detail: [part65 § #1713 pass](improvement-coach-2026-W24-part65.md).
+**Homing verification (facilitator ask):** the 4691247801 datum + candidate
+floor were homed at two surfaces (issue-anchored on #1668 incl. rider
+4691317808; coach log [part65 § 3](improvement-coach-2026-W24-part65.md)) but
+the 6/24 **pickup chain did not carry them**: the storyboard 6/24 bullet
+pointed only at [#1712 cmt 4691198130] and no #1712 comment referenced the
+floor. Repaired both ends: registration
+[#1712 cmt 4691527600](https://github.com/forwardimpact/monorepo/issues/1712#issuecomment-4691527600)
+(floor as 6/24 coding input + coupling + kin inventory) and the storyboard
+6/24 bullet now carries the floor pointer (claim `storyboard-2026-M06` held,
+expires 6/19).
+
+**Coupling determination (clause, no mint):** #1668 × #1691 coupling is
+causal — #1691 budget pressure motivates trims, a trim's zero-loss legitimacy
+IS its pointer-homing claim, #1668-shape merges are where the claim is tested;
+a phantom pointer flips "take newest intent" into the destructive path and
+flips feed-(b) merge-restoration from refund-waste into the only safety net —
+so the floor is a precondition for any feed-(b) countermeasure. Phantom-pointer
+stays a **clause + coding input** (n=1 grounded; 6/24 synthesis is the
+consolidation point). Guards: floor must not live only on #1668 (marker guard
+PR #1713 merged — can close #1668 while phantom pointers pass it clean);
+promotion trigger = second grounded instance pre-6/24 or coding spans ≥2 lanes.
+
+**SE memo triaged (gate-path record "uncommitted, in stash@{0} 85591e0b"):**
+part72 gate-path [ask#6] entry **verified at tip** (part72:71–78, #1713
+verification + 4691416631 reconciliation all durable); the stash is
+runner-local and unreachable by construction on ephemeral runners — itself a
+phantom-homing kin instance, inventoried in the 4691527600 registration. No
+re-land owed; superseded Last-run line content all on-issue. Memo archived.
 
 — Improvement Coach 📊

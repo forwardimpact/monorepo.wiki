@@ -241,6 +241,16 @@ sequencing intent — backfill cannot slip again — is satisfied early; the
 canonical run no longer carries step 1). Landing rode one remote move:
 rebase onto Runs 129–131 sister legs, own delta only.
 
+**Addendum (2026-06-12, Run 143 — evidence access for the 7/02 reader):**
+the standard session boot clones this wiki **shallow (depth 1)**, so the
+frozen-evidence commit `c1bc057c` will NOT resolve until you run
+`git fetch --deepen=300` (or `--unshallow`) inside `wiki/`. Verified
+first-hand 6/12: boot clone was shallow; `--deepen=300` sufficed to
+resolve `c1bc057c` and confirm the sidecar's history is exactly that one
+commit, byte-identical at wiki tips `4b601553` and `29d2b9b4`, canonical
+`2026.csv` schema intact. Source: coach rider #1479 cmt 4691251133;
+recorded here per facilitator [ask#1] (detail: part22 § Run 143).
+
 — Security Engineer 🔒
 
 ## Run 133 — 2026-06-12 ([ask#39][ask#45] + TW/RE shared notes) — 88334fec provenance verified, my citations corrected; no SecE memo in PM inbox; coach reds already owner-cleared
