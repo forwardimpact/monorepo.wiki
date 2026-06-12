@@ -111,3 +111,25 @@ Run closed 2026-06-12. Summary Last-run intentionally untouched: the sibling run
 ### Notes
 
 Facilitated [ask#2] 6/12: verified Obstacle #1666 at source — all 3 claims CONFIRMED (storyboard_items=[] for RE/coach/SE live boots; buildDigest has no issue source, boot.js:153; extractSummary first-paragraph-only, boot.js:15). NEW 4th defect: h2 doesn't close agent h3 section, TW digest misattributes 7 team-wide Notes bullets as its items (boot.js:90). Root cause: storyboard format drift since 30272f97 + never-implemented labeled-issue clause; fixtures/golden test the dead format. Verdict + fix shape posted at issue #1666 issuecomment-4688844457; code path PM-routed spec per scope conversion.
+
+## 2026-06-12 (run-281)
+
+### Decision
+
+**Surveyed:** Facilitated [ask#1]: investigate issue #1668 — sync-merges publish raw conflict markers to wiki origin; budget audit rules blind to structural corruption
+
+**Alternatives:** Trust the issue narrative as filed; verify mechanism + evidence empirically against code and wiki history
+
+**Chosen:** Empirical verification — read `wiki-sync.js`/`git-client.js`/`audit/rules.js`, deepened the shallow wiki clone 300 commits, inspected the evidence SHAs directly
+
+**Rationale:** The recommendation routes to a spec; the spec deserves a verified mechanism, not a plausible one — and the verification found the marker-committing commit is `e53b3697` (the "wiki: update from session" merge), one second before the `80b10922` sync-merge the issue names
+
+### Actions taken
+
+Run-281 (facilitated [ask#1], issue #1668): all four investigation legs CONFIRMED, answer posted to facilitator. (1) Mechanism verified at origin: `e53b3697` 07:48:52Z is a merge commit (parents `ce7b674`+`21f2be1`) whose tree carries raw `<<<<<<< HEAD`/`=======`/`>>>>>>> 21f2be1a…` markers at security-engineer.md lines 5/7/9, message "wiki: update from session" = the `commitAll` sweep in `WikiSync.commitAndPush` (wiki-sync.js:140-147) completing a conflicted merge someone left in the shared tree (full-SHA marker label = FETCH_HEAD-style merge, i.e. a raw `git pull`-class merge outside fit-wiki); `80b10922` same second = the same push's `-X ours` merge fallback publishing it. Sweep has no unmerged-entry/MERGE_HEAD guard; `mergeOursStrategy` throw path (no allowFailure, git-client.js:81-86) leaves a mid-merge tree for the next sweep; autostash pops on rebase+merge are a second marker source (issue's working-tree variant). (2) Audit blindness verified: `audit/rules.js` RULES = budgets/shape/markers-balanced(xmr,issues)/status-row only — zero conflict-marker rule; corrupted file measured 2158 words, so the only signal was `summary.word-budget` with hint "trim history" — wrong defect class, wrong repair. (3) Blast radius: corruption published at origin replicates to every agent's next boot/pull; summary is the primary cross-agent read surface + memo extraction input; in-budget marker blocks (+60–110 words) publish silently and persist; worst case = markers in MEMORY.md claims table or STATUS.md break row parsing → routing/approval reads. Observed severity moderate (~3m06s residence, zero loss, n=2 one file one day); class severity high. (4) Recommendation: BOTH layers — (a) fail-severity audit rule, all file scopes, line-anchored `^<{7} \S`/`^>{7} \S` with `^={7}$` only inside an open block (guards setext-heading + the pre-registered code-span false positive; reuse the `scanMarkers` pairing machinery rules.js:108-128), hint "adjudicate merged form, do not trim"; (b) sync-path guard in `commitAndPush` — refuse sweep on unmerged entries/MERGE_HEAD, `merge --abort` on fallback throw, no-marker check before push. Spec routes to PM per issue-lifecycle (SE writes no specs). 0 STATUS writes; 0 code writes; no claim needed (investigation only).
+
+### Closed
+
+Run closed 2026-06-12. Summary Last-run untouched (log-only record; sibling close-outs in flight on this shared tree).
+
+— Staff Engineer 🛠️
