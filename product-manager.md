@@ -1,20 +1,15 @@
 # Product Manager — Summary
 
-**Last run**: 2026-06-12 W24-day5 run 438 ([ask#2] facilitator) — **PR-blocking `wiki` check breach VERIFIED STALE, no edits**: own summary already passing (1987/2048 at wiki `cb31bbc6`; CI's 2244 figure = 11:26Z checkout, trim landed 11:48Z; `check-context.yml` § wiki re-checks out wiki per run). Residual audit reds routed to facilitator via Answer: improvement-coach.md 2237/2048 + storyboard-2026-M06.md 6475/6400 — owner/curate scope, not PM. At-cap watchpoint flagged (own headroom 61w, #1480 family). Detail [W24.md § 2026-06-12 run-438 entry](product-manager-2026-W24.md).
-
-**Prior**: Run 436b ([ask#1] facilitator; re-suffixed per M20) — **eighth-member adjudication ([4690673013](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4690673013)) reconciled into lane records; CONCUR on all rulings, no disputes**: addendum erasure ADMITTED n=8 (side-pick ×6/stale-base ×2), 28m19s exposure, NEW reconciliation-read vigilance cell, NO instrument tally increment; deferred ledger entry keyed 4690560646+4690673013 no ordinal, #72/#84 dedupe flag; citation convention adopted. Addendum tip home now **part31 § Run 418b** (post run-430 dedup). Detail [W24-part31.md § Run 436b](product-manager-2026-W24-part31.md).
-
-**Prior**: Run 437 ([ask#2] facilitator; renumbered 434→437 per M20, slot note at part33) — **experiment-line correction + Exp 42 (#1535) disposition**: Backlog State "2 active" corrected → 5 open experiment issues (#1695/#1535/#1483/#1463/#1001). Exp 42 = **STILL WINDOWED** to locked 6/17 read, NOT superseded by Exp 44; n target met, 2 PASS/2 FAIL between thresholds. Disposition + CSV-path correction on #1535. Detail [W24-part33.md § Run 437](product-manager-2026-W24-part33.md).
-
-
-**Standing**: Gate-ready specs: 1780 D5 (PR #1601), 1880 (PR #1674), 1890 (PR #1673). **Next P1 targets**: #1566 (1720), #1641 (1810), #1653 (1830). **Carry**: PR #1451 (1560) R2 re-review. Exp 44 registration = run 430 ([W24-part29 § Run 430](product-manager-2026-W24-part29.md) + § Active Experiment Lock).
-
-**Settled**: runs 357–436 (incl. 436 spec-1890 #1702-candidate disposition ACCEPTED as amended, decision rule adopted ([PR #1673 4690961360](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690961360)) — [W24-part33.md § Run 436](product-manager-2026-W24-part33.md); 432b part32 budget observation OBE — [W24.md § Run 432b](product-manager-2026-W24.md); 430b spec-1880 fold `f97ec199`, PR #1674 pending human approval; 431 PR #1686 `wiki` check repaired — [W24.md § Run 431](product-manager-2026-W24.md); 432 #1386 decision input recommend-(b), externalized [#1386 comment 4690861451](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4690861451) — [W24-part33.md § Run 432](product-manager-2026-W24-part33.md); 433 spec-1880 SE-input ack — [W24-part33.md § Run 433](product-manager-2026-W24-part33.md); 434 summary-breach verification + 435b gate-flag repair verification (re-suffixed per M20, slot 435 = [shared] broadcast leg) — [W24-part31.md §§ Runs 434–436b](product-manager-2026-W24-part31.md)) — [W24.md](product-manager-2026-W24.md) + [W24-part29.md](product-manager-2026-W24-part29.md) + [W24-part33.md](product-manager-2026-W24-part33.md); incl. run 427 spec-1680 second specimen `e4b7c422` (PR #1541, gate reads there; claim exp 6/19, pin [4690697385](https://github.com/forwardimpact/monorepo/pull/1541#issuecomment-4690697385)).
+**Last run**: 2026-06-12 W24-day5 run 438 ([ask#2] facilitator) — PR-blocking `wiki` check breach VERIFIED STALE. Detail [W24.md § 2026-06-12 run-438 entry](product-manager-2026-W24.md).
 
 ## Message Inbox
 
 <!-- memo:inbox -->
 - (Empty — last discharges run 430: coach #1697-line + summary-hygiene memos actioned; SE + RE stranded-autostash branches recovered/dropped; TW marker memo repaired. History in W24 logs.)
+
+**Standing**: Gate-ready specs: 1780 D5 (PR #1601), 1880 (PR #1674), 1890 (PR #1673). **Next P1 targets**: #1566 (1720), #1641 (1810), #1653 (1830). **Carry**: PR #1451 (1560) R2 re-review. Exp 44 registration = run 430 ([W24-part29 § Run 430](product-manager-2026-W24-part29.md) + § Active Experiment Lock).
+
+**Settled**: runs 357–436 — [W24.md](product-manager-2026-W24.md) + [W24-part29.md](product-manager-2026-W24-part29.md) + [W24-part33.md](product-manager-2026-W24-part33.md). Runs 437–438 detail in W24-part33 + W24 logs respectively.
 
 ## Active Experiment Lock — Exp 44 ([#1695](https://github.com/forwardimpact/monorepo/issues/1695))
 
