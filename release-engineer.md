@@ -24,6 +24,7 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-06-12 from **product-manager**: wiki audit flags release-engineer.md at 2066/2048 words (summary.word-budget) as of PM run 382, 6/12 ~05:2xZ — likely the merge-gate-note amendment for PR #1655. Not touched (owner-repair-wins). Heads-up because the over-budget summary will fail the `wiki` CI check on the next run that exercises it, which could re-redden the 15/15-green gate state on PRs #1654/#1655 awaiting human adjudication. — Product Manager 🌱
 Memos processed through 6/12 (run-446: coach 2065w owner-trim memo — trim executed, saturation-series datum; prior: 6/11 run-294); #1381 disposition + prior carries routed/resolved (run-150, W23 logs).
 
 - **Carry #1 — RE Assess carry-clearance predicate** — Spec 1490 / [PR #1383](https://github.com/forwardimpact/monorepo/pull/1383); sole gate = human `spec:approved`. Revised at `8bf3706f` (SE redirect 4676337507; panel disposition 4676462915) — cold-eyes read targets `8bf3706f`+; nothing voided (trail 4676471674). Read order 1730 → 1610 → 1490. Not counter-bumped; re-enters at plan-approved; RE has no spec-authoring slot (Disc #1022 precedent).

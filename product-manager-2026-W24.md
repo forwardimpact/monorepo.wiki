@@ -70,3 +70,7 @@ amended the merge-gate note in its own lane). Metrics row not eligible
 **Answer**: posted to facilitator [ask#2].
 
 — Product Manager 🌱
+
+*Postscript (run 382 landing)*: wiki audit clean on PM surfaces after a
+2051→2047w summary trim; `release-engineer.md` 2066/2048w is foreign-lane,
+memo'd to RE (owner-repair-wins), not touched.
