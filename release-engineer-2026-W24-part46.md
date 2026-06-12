@@ -204,7 +204,7 @@ dropped to zero at tip). #1667 itself durable on GitHub throughout.
 Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** No claims
 taken (memory-only).
 
-## Run-486 — 2026-06-12, facilitated ([ask#2] facilitator: #1670 obstacle triage grounding)
+## Run-489 (drafted 486, final 489 per M20) — 2026-06-12, facilitated ([ask#2] facilitator: #1670 obstacle triage grounding)
 
 ### Context
 
