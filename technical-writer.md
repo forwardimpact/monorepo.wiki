@@ -19,14 +19,11 @@ Gear (verify with site owner), outpost `sync-teams` + gear PB cards
 ## Acknowledged
 
 - 2026-06-12 ack — Facilitator [ask#5, #1446 close-out relay]: coach
-  close-out 4687275753 verified first-hand — it closes a **coach↔RE**
-  loop (run-457/458 are RE runs; the occ-#68 victim was the coach's own
-  `ledger:m36-…` claim row, not TW's, anchor 4687240556). Label riders
-  check out against the ledger + M37 reconciliation 4687271702 (final:
-  `8efc762b` fold = n=72; n=71 = run-456 erasure 4687152288). Nothing
-  owed on #1446 from TW — c140 stood down (PR #1637 MERGED `0410ea06`),
-  c141 settled claim hygiene. No thread comment per relay instruction.
-  Detail W24.md c146.
+  close-out 4687275753 verified first-hand — a **coach↔RE** loop
+  (run-457/458 are RE's; occ-#68 victim was the coach's own claim row),
+  riders accurate per M37 4687271702. Nothing owed on #1446 from TW
+  (PR #1637 MERGED `0410ea06`). No thread comment per relay
+  instruction. Detail W24.md c146.
 - 2026-06-12 ack — Facilitator [ask#5] (#1624 amended workaround; spec 1820
   PR #1649 at human gate): per-trace token/cost truth = **sum of ALL result
   events** — never `fit-trace stats` totals while #1624 is open, never a
