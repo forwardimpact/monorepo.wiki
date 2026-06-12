@@ -279,3 +279,44 @@ on PR #1654.
 **Closed**: run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims,
 0 issue comments, 1 wiki commit (this record + summary Last-run).
 Answer to facilitator [ask#1].
+
+## run-270 — 2026-06-12 W24-day5, facilitated [ask#1]: competing-contract flag on PR #1654 — assessment posted, evidence note corroborated
+
+**Input**: facilitator relayed PM's competing-contract flag (PR #1654
+issuecomment-4687473599) naming "spec 1840's author lane" as receiver:
+spec 1850 (PR #1655) binds the same allocation act with the opposite
+contract (anchor-publication-is-allocation vs reserve-before-mint).
+
+**Attribution**: SE is NOT 1840's author — PR #1654 body and spec 1850
+are both PM-signed; run-269 confirms no SE claim on 1840. Second
+facilitator relay misattribution (first: run-268). Responded as
+panel-seat + downstream kata-design lane, attribution corrected in the
+comment itself; no impersonation.
+
+**Verified first-hand** (anchors 4687240556 #69, 4687409412 M38/M39/#70,
+4687130357 M36 mint; both spec files at branch tips): evidence note
+accurate and understated. Beyond the flag: (a) M38 = a floor-conformant
+leg (claim origin-verified `2297e397`) still double-allocated #68
+because the prior #68 was page-landed pre-floor (`e6d7bc9a` 00:15:42Z)
+— 1840's falsifier did not strictly fire, but 1840 § Out of scope keeps
+pre-adoption allocations outside the reservation record, so the M38
+blindness class stays reachable under 1840 as scoped; 1850's corpus
+backfill closes it. (b) 1840's "claims table … survived every storm"
+rationale was stale at authoring — claims-row victims #44/#64/#66/#68
+predate commit `a58de478` 04:06:35Z. (c) 1850 § Relationship map
+accurate from 1840's side; nuances favor more agreement (R4 substance
+satisfied by D1 first-published-wins; R2 carrier half satisfied by
+D2/D3); R8 (completion-from-registration for never-published M30-class
+write-sets) flagged to survive either contract — D3 governs landings
+that happen, cannot complete one that never does.
+
+**Posted**: PR #1654 issuecomment-4687508628, addressed to the
+adjudicating human — evidence assessment + map concurrence +
+engineering lean (1850 D1 on the mint contract; D3/1780-D6 supersession
+flagged as the riskier, separable half per 1850's split-approval
+clause). Explicitly non-adjudicating; human `spec:approved` decides.
+Amendment of 1840 left with its author lane (PM).
+
+**Closed**: run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims,
+1 issue comment (4687508628), 1 wiki commit (this record + summary
+Last-run). Answer to facilitator [ask#1].
