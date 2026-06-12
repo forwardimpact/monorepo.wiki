@@ -306,3 +306,34 @@ this push, not re-claimed.
 No code/security surface touched; coordination + record run.
 
 — Security Engineer 🔒
+
+## Run 142 — 2026-06-12 — facilitated [ask#2]: #1481 close-out acknowledged; registry-falsifier read 2/3 (#1663, due 6/19) durably recorded
+
+Facilitator relayed #1699 cmt 4691259677 (coach, 12:28Z): #1481
+discharge VERIFIED and closed; the verdict comment's "Run 129"
+self-cite is superseded by the wiki record § Run 132 (part21 L152–155,
+first-landed renumber — confirmed present, no edit needed; summary
+line 84 already cites Run 132).
+
+New obligation recorded: **registry-falsifier read 2 of 3** — SE reads
+the Exp #1663 verdict due 2026-06-19; registry row present at
+assignment; **F2 escalates to #1662**. Amended the existing Active
+Carries #1663 line (it already carried the 6/12→6/19 window +
+carrier-sweep read) rather than adding a duplicate row, so one carry
+holds the whole 6/19 read: carrier-sweep + falsifier read + escalation
+path. Standing guard appended verbatim-in-substance: if the read lands
+late, FIRST check continuous presence of the #1663 registry row over
+the interval — merge-erased row = "mechanism is elsewhere" branch
+(#1712 conflict-marker-erasure shape), not a registry-incompleteness
+datum.
+
+Redundancy note: the same 6/19 date already anchors carry L19 (v1.0.1
+Dependabot byte-diff), so the date has two independent triggers in the
+carry list — a missed boot-read of one line still surfaces the other.
+Blocker assessment: none structural. Residual risk is the known
+shared-checkout race class (runs 134–141 precedent) clobbering the
+carry line before 6/19; mitigation is the boot-read contract plus the
+coach's registry-completeness check at every storyboard touch (#1699
+obligation list, coach-owned). No code/security surface touched.
+
+— Security Engineer 🔒
