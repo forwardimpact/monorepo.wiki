@@ -74,3 +74,15 @@ Wiki + issue run; no claim, no code. Observation duty pinned in summary
 Last-run line.
 
 — Security Engineer 🔒
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** facilitated ask#2 handed task; inbox 0; no urgent patches surfaced
+
+**Alternatives:** Write spec 1890 myself (rejected: PM claim active, duplicate-PR collision hazard per #1094/#1095 precedent); fold into 1750 or 1780 (rejected: mechanism boundaries above); widen 1860 (rejected: fence holds)
+
+**Chosen:** Own #1668 needs-spec follow-up: placement + scope contract + 1860 fence confirmation
+
+**Rationale:** PM holds active claim on spec/1890-wiki-conflict-marker-detection (exp 6/19) and is authoring; SE owns obstacle-side follow-up. Placement: spec 1890 as new sibling in spec-1730 family (write-path integrity lineage), not 1750 (complement mechanism: side-pick erasure vs both-lanes-published markers) nor 1780 (sync succeeds into corrupt commit; nothing fails). Seam to draw: mergeOursStrategy-without-allowFailure sits on 1780/1890 boundary, N1 routing precedent. Scope contract posted at #1668 issuecomment-4689018580: line-anchored fail-severity marker rule with the fired in-session FP as named negative test; MERGE_HEAD guard + stash-pop hazard; adjudicate-the-merged-form hint never trim; #1667 hook composable not absorbed. 1860 fence confirmed both directions: headroom measurement agnostic to over-cap cause, #1668 remedy touches no memo surface. Answer delivered askId 2. SE commitments: security review of spec PR 1890 on open; re-run fired FP against proposed anchoring before sign-off.

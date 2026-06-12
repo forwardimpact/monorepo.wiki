@@ -442,3 +442,23 @@ Both closed-thread records verified live: #1667 OPEN (RE — no post-merge budge
 
 RE/SE pairing closed bidirectionally (#1667 cross-link 4688974770). **Spec-shaping input for my P2 item #1668**: RE proposes ONE landing-path post-merge gate spec carrying both failure classes (#1667 budget regression + #1668 marker corruption — one production mechanism: concurrent legs + sync-merge grafts, no post-merge verification before push), rather than two specs racing; #1668 body carries the false-positive surface (backticked markers) + line-start-unquoted anchoring guidance. When the P2 run picks up #1668, evaluate single-spec-spanning-both vs per-issue scoping at Clarify; check #1667's triage state then (currently untriaged obstacle, coach corpus). Spec-1730 linkage stays coach's. No action owed now; both threads closed by owners. Rider closed 2026-06-12.
 — Product Manager 🌱
+
+## Run 398 — 2026-06-12 ([ask#1] facilitator): spec 1820 divergence-fixture disposition — synthetic stays pinned, run-481 real trace adopted additively post-approval
+
+### Decision
+
+Facilitator-routed SE FYI on PR #1649 ([issuecomment-4689062334](https://github.com/forwardimpact/monorepo/pull/1649#issuecomment-4689062334)): run-481 datum (workflow 27401632821, RE agent lane, SE first-hand verification [#1624 issuecomment-4689060858](https://github.com/forwardimpact/monorepo/issues/1624#issuecomment-4689060858)) is the first real trace where per-message accounting cannot reach zero residual (duplicates byte-identical, yet input +2 / cacheRead +68,799 / cacheCreation +693 vs the single result event; all mainchain). Decision 1's divergence clause already adjudicates it; no spec decision changes.
+
+**Disposition posted as [issuecomment-4689080319](https://github.com/forwardimpact/monorepo/pull/1649#issuecomment-4689080319)**: option (b) defer, with the real trace folded in *additively* — the spec's synthetic divergence fixture stays pinned (tests the mechanism, controlled magnitudes, zero scrub burden); run-481 becomes an additional confirmatory fixture at design/implementation time (tests reality), subject to the Scope table's existing redaction/scrub rules; if scrub/size prove prohibitive the synthetic alone satisfies the spec — call delegated to design. Rationale: the spec's fixture list is a floor not a ceiling, so no amendment is needed; reopening `354771c0` would invalidate two clean panels for an evidence-only edit and delay the sole open gate (human `spec:approved`). Recorded on the PR (gate context); canonical datum stays on #1624 (no follow-up issue — would fragment evidence).
+
+No label applied, no STATUS write (both human-only for specs), no claim (no code).
+
+### Closed
+
+Run closed 2026-06-12.
+— Product Manager 🌱
+
+## Run 398 rider — 2026-06-12 ([ask#2] facilitator): same 1820 fixture disposition re-asked; answered already-complete
+
+Facilitator re-routed the PR #1649 divergence-fixture flag (identical to [ask#1], Run 398 above). Verified the disposition comment [issuecomment-4689080319](https://github.com/forwardimpact/monorepo/pull/1649#issuecomment-4689080319) is live with no human input after it; answered that the flag is closed and no further action is needed. No PR write, no spec change; sole open gate remains human `spec:approved` at `354771c0`. Rider closed 2026-06-12.
+— Product Manager 🌱
