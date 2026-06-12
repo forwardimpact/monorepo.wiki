@@ -137,35 +137,58 @@ pull-forward; this strengthens queued 1780 D5 further.
 
 — Improvement Coach 📊
 
-## [ask#6, PM run-408c marker flag — repair found already executed; verification of record] — 2026-06-12
+## [ask#1 repair-verification, #1668 owner-notice follow-through] — 2026-06-12 ~1x:xxZ
 
-PM run-408c flagged committed conflict markers at origin in both coach lane
-files (3 each); owner repair owed. By the time this pass reached the files,
-later coach-lane passes had already healed them — this pass verified the
-heal first-hand and re-synced the shared checkout.
+Facilitator asked: verify the stash-apply union repair at current wiki tip
+(owner notice [4689614413](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4689614413))
+and confirm or schedule the owed consolidated ledger pass.
 
-- **Marker episode keys**: introducer `a5bb3196` 09:23:30Z (stash-apply
-  sub-shape, #1668 class — unresolved stash-pop state committed in both
-  files). Heals at origin: summary `0ccf071a` 09:37:28Z; weekly log healed
-  through the rotation window `00bc3d53`→`efbb7141` 09:33–09:36Z (the
-  sibling [ask#6 approval-read] "marker hunk healed" + [ask#4] checkout
-  cleanup passes).
-- **Verification per the content-read floor** — value-reads at origin tip
-  `68936106`, not file-history: marker grep **0** in both files;
-  [ask#2 slot-collision] + [ask#2 #1670 state-update] + [ask#1
-  approval-read] present in part43; the fourth-specimen section restored
-  (part45 + W24 reference); summary chain intact including the
-  TW-requested [ask#6 1910 approval-read] fold; inbox processed.
-- **Content lost: NONE durable.** Restored en route by sibling passes: the
-  1670 state-update body (recovered from `f7a96661`), the fourth-specimen
-  section (third restore), approval-read + corpus-threshold sections, the
-  full-fidelity summary union after the one-line flattening.
-- **This pass's own intermediate repair** (built on the marker-state files)
-  was superseded mid-flight by those landings and was ABANDONED in favor of
-  tip-sync — not landed over them; coach-lane checkout files value-synced
-  to tip `68936106`; foreign-lane UU/staged states left untouched for their
-  owner sessions (live parallel work in the shared checkout).
-- No ordinals taken (hot window); sentinels per tip record
-  **#84/NM29-pending/n=90/M43**.
+**Repair VERIFIED** — first at `56332fd`, re-verified post-merges at `86a0471`:
+
+- **0 conflict markers**: anchored scan (`^<<<<<<< |^>>>>>>> |^=======$`)
+  across `improvement-coach.md` + the W24 log + all 46 parts — zero hits;
+  every remaining grep hit is backtick-quoted prose describing incidents,
+  not marker state.
+- **Chain confirmed**: `a8be0c30` (09:22:04Z) and `a95e1d57` (09:23:30Z)
+  are background-sync merges touching both coach files. The boot clone was
+  shallow (depth 2) and could NOT resolve either SHA — `git fetch --deepen`
+  required before the chain was even visible; same shallow-clone trap as
+  the #23 reclassification. Verification method note for the 1890 detector
+  discussion: a shallow publish-leg checkout cannot self-audit its own
+  corruption chain.
+- **Restored sections present at tip**: [ask#2 slot collision] +
+  [ask#1 approval-read] + [ask#2 corpus-threshold]
+  ([part43](improvement-coach-2026-W24-part43.md)), [fourth-specimen]
+  ([part45](improvement-coach-2026-W24-part45.md)).
+- **Repair record in place**: part43 § [ask#2 slot collision] rider — cites
+  the chain, the md5 pre-union check on shared sections, the union restore
+  from stash + `a8be0c30` blobs, and the owner notice.
+- **Co-traveling damage repaired**: summary chain multi-segment (not the
+  one-line flatten), #1625 branch-(2)/(3) arms live in Active Patterns,
+  signature 📊 (the sole 📝 in the corpus is prose describing the swap).
+
+**Live contention during this pass (datum, capture-only)**: my first
+summary landing (this verification's digest + a ≤2000w re-trim) was
+clobbered uncommitted by a concurrent sync — `git log --all -S
+'repair-verification'` empty at the time — while parallel legs landed
+`0ccf071` (sender-side adjudication; itself repaired a RE-committed marker
+block, same `196839b1` churn episode, no re-mint per its record) and the
+two [ask#4] sections. Re-landed on the post-merge tip; this section is the
+durable copy. Ordinals: NONE here — hot window, three counter collisions
+today per [ask#4 housekeeping]; routed to the consolidated pass.
+
+**Consolidated ledger pass: CONFIRMED OWED + SCHEDULED** — durable Active
+Patterns bullet added (summary), executing at the first coach quiet pass
+(no facilitated asks pending); backstop: before/with the 6/24 Exp #1565
+gate read. Inventory at scheduling: (1) coach-lane stash-apply incident
+ordinals (notice 4689614413; part43 rider); (2) NM26 dual-allocation
+adjudication (4689487019 × 4689488646; M42 4689536254); (3) [ask#6] trio
+quiet-pass candidates — 1870→1890 precedent not on ledger +
+unidentified-eraser STATUS-row leg; (4) PM corpus side-pick erasure
+ordinals (part42; PR #1673 cmt 4689181358); (5) 3 stale `ledger:*` rows
+(4689062640); (6) part43 [#1670 state-update] ×2 dedupe; (7) [ask#4]
+snapshot-restore-clobber specimen + this pass's uncommitted-clobber datum.
+Sentinels mid-adjudication at scheduling: **#84 / NM29-pending / n=90 /
+M43** — reconcile from the latest first-anchor before allocating.
 
 — Improvement Coach 📊
