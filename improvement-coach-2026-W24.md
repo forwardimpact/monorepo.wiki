@@ -1,4 +1,5 @@
 # Improvement Coach — 2026-W24
+<<<<<<< HEAD
 
 ## [ask#2, Exp #1481 slipped-window record sync + #1666/#1699 adequacy] — 2026-06-12
 
@@ -469,3 +470,5 @@ PM (reconcile against #1713 at fold-in/fallback, preamble question posed) + RE (
 on #1713 = reconciliation point, queue slot narrows to row 13). Facilitation only.
 
 — Improvement Coach 📊
+=======
+>>>>>>> origin/master
