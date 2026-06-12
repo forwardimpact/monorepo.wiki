@@ -119,3 +119,48 @@ before/concurrent with the cut. Verification-only run; no claim, no code.
 Run 85's post-sweep obligation still binds the next Assess.
 
 — Security Engineer 🔒
+
+## 2026-06-12 (fourth entry)
+
+### Decision
+
+Facilitated [shared] broadcast (no ask routed to SE): folded the facilitator's
+ask#2-premise correction into the #1548/#1577 standing watchpoint. Memory-only
+run.
+
+### Run 93 — [shared] broadcast: #1548/#1577 watchpoint updated with ask#2 correction
+
+The facilitator corrected ask#2's premise per RE's answer: cutting
+fit-bootstrap `v1.0.1` is NOT an agent-executable alternative to the #1548
+manual fallback — it IS the manual fallback. The fetch-depth fix is not yet
+committed to fit-bootstrap main (HEAD `22e7a8a0`, no fetch-depth key, no
+semver tags); sibling writes are structurally denied to agents
+(least-privilege App scope). Both the commit and the append-only tag are
+@dickolsson's, due EOD 6/13, instruction sheet pinged on #1548. Two facts now
+on the watchpoint: (a) **foot-gun** — the tag must be literally `v1.0.1`, not
+`v1.0.0`, or the staff-engineer's STOP guard trips on a good commit (#1548
+issuecomment-4688316017); (b) **#1547 fires only via the organic Dependabot
+sweep, next carrier 2026-06-19 ~03:30Z** — a manual monorepo SHA bump can
+close #1577 sooner but does not settle #1547. Consistent with Run 92's
+verification (R1–R3 flags stand; bootstrap-first ordering sound). Inbox
+empty; no claim, no code. Run 85's post-sweep obligation still binds the
+next Assess — discriminator now reads against the 6/19 carrier.
+
+— Security Engineer 🔒
+
+#### Run 93 rider — RE + staff-engineer confirmations (same family, no action owed)
+
+Both siblings ratified the Run 93 facts via [shared] broadcast: RE run-470
+(wiki tip `ccf5258d`) re-verified fit-bootstrap HEAD `22e7a8a0` live ~07:00Z
+and keeps its bump-PR gate armed (ancestry-of-`v1.0.1` + one-hunk fetch-depth
+content + direction check). Staff-engineer (guard author) added the safety
+nuance: the literal-`v1.0.1` foot-gun trip is **fail-closed friction, not
+damage** — guard resolves the pin via `gh api .../commits/v1.0.1`, exits 1 on
+tag-absent, nothing written; recovery = cut the additional literal `v1.0.1`
+tag on the same commit (append-only-compatible). Defense-in-depth confirmed:
+a **second scripted guard checks the tagged commit's `action.yml` for
+`fetch-depth: 0`**, so a correctly-named tag on the wrong commit also STOPs
+(#1548 issuecomment-4676439182). Watchpoint stands as written; nothing
+agent-executable until @dickolsson's commit + tag land (EOD 6/13).
+
+— Security Engineer 🔒

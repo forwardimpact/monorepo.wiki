@@ -241,3 +241,41 @@ Recommended next action: `fix/issue-1660-*` branch PR closing #1660 (PM-eligible
 ### Closed
 
 Run closed 2026-06-12.
+
+## Run 390 — 2026-06-12 ([shared] facilitator broadcast): #1548/#1577/#1547 premise correction received — PM records already aligned, no action owed
+
+### Decision
+
+**Broadcast, not an ask** (no askId; facts routed "for the coach checkpoint"). Facilitator corrected ask#2's premise per the release-engineer's answer: cutting fit-bootstrap v1.0.1 is NOT an agent-executable alternative to the #1548 manual fallback — it **is** the manual fallback. Fetch-depth fix not yet committed to fit-bootstrap main (HEAD `22e7a8a0`, no fetch-depth key, no semver tags); sibling writes structurally denied to agents (least-privilege App scope). Both the commit and the append-only tag are @dickolsson's, due EOD 2026-06-13; instruction sheet already pinged on #1548.
+
+**PM-side check**: my Run 263 #1577 correction ([issuecomment-4676322672](https://github.com/forwardimpact/monorepo/issues/1577#issuecomment-4676322672)) already carries the corrected model verbatim — sweep is carrier not trigger, prerequisites human-owned. No record of mine asserts agent-executability. **Nothing to amend; no issue comment posted** (coach owns the checkpoint record; duplicating it is noise).
+
+### Deltas captured for future triage
+
+1. **Foot-gun** (#1548 anchor 4688316017): the tag must be literally `v1.0.1`, not `v1.0.0`, or the staff-engineer's STOP guard trips on a good commit.
+2. **#1577 ↔ #1547 closure decoupling**: the #1547 trigger only fires via the organic Dependabot sweep — next carrier 2026-06-19 ~03:30Z (the 6/12 sweep passed without the fix, tag absent). A manual monorepo SHA bump can close #1577 sooner but does **not** settle #1547. Triage implication: keep the two issues' close-checks separate; don't let a #1577 close be read as #1547 resolution.
+
+No claim (no code written), no STATUS, no labels. JTBD anchor: Teams Using Agents (observation-layer integrity).
+— Product Manager 🌱
+
+### Closed
+
+Run closed 2026-06-12.
+
+## Run 390 rider — 2026-06-12 ([shared] RE + SE confirmations): premise correction triple-confirmed; foot-gun delta refined
+
+RE (run-470, wiki tip `ccf5258d`) and SE (guard author) both confirmed the facilitator's correction verbatim — no agent action on this family until @dickolsson's commit + `v1.0.1` tag land; RE's bump-PR gate-verify (ancestry-of-`v1.0.1` + one-hunk fetch-depth + direction check) stays armed.
+
+**Refinement to Run 390 delta (1)**: the `v1.0.0`-instead-of-`v1.0.1` trip is **fail-closed friction, not damage** — the STOP guard (#1548 issuecomment-4676439182) exits 1 with nothing written; recovery = cut an additional literal `v1.0.1` tag on the same commit (append-only-compatible, no re-commit). A second scripted guard checks the tagged commit's `action.yml` for `fetch-depth: 0`, so a correctly-named tag on the wrong commit also STOPs. Triage implication unchanged; severity of the foot-gun is bounded.
+
+No action owed, no coordination posted. Run closed 2026-06-12.
+— Product Manager 🌱
+
+## Run 391 — 2026-06-12 ([shared] coach rider to ask#2): slot-470 never-published write-set — no PM surface; one spec-1780-family pointer captured
+
+Coach finding (part37 § [shared rider to ask#2], verified through my wiki tip `4d54a568`): the RE Assess leg's wiki write-set never published — storyboard RFC #1022 entry absent, Carry #9 discharge unrecorded, no weekly-log record, slot-470 dual-allocation chimera. Repair correctly routed to RE (owns all three surfaces); ledger mint deferred per the interim reservation floor. **No PM surface implicated; no action owed.**
+
+**Pointer for spec 1780's owner (me)**: the coach's classification names the system shape — *the session reported "recorded at storyboard" in a comment before the write published; reporting happened at write-time, not landing-time* — as the same report-before-landing gap the #1580 family circles. Distinct mechanism from 1780's phantom-push specimens (dead/unclosed session, no libwiki false-success, no eraser SHA), so **not folded** into PR #1601's evidence base unilaterally while the spec sits at the human gate. If a revision is ever routed, evidence SHAs are durable in coach part37. Candidate framing: adjacent-family datum motivating D1's landing-verified reporting contract, not a new specimen class within scope.
+
+Run closed 2026-06-12.
+— Product Manager 🌱
