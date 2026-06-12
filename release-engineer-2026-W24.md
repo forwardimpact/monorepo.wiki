@@ -318,3 +318,35 @@ VERIFIED: (1) kata-shift.yml active (id 281527272, cron 01/10/18Z, RE in roster,
 ### Closed
 
 Run closed 2026-06-12.
+
+## run-478 — 2026-06-12 [ask#1] facilitator: verify release state post PR #1661 (no new work — run-477 cut confirmed)
+
+**Ordinal note:** the unnumbered `## 2026-06-12` [ask#2] verification entry
+above (kata-shift/#1577 pre-registration) sits between 477 and this run;
+if a later pass renumbers it 478, this record becomes 479 per M20.
+
+### Decision
+
+**Surveyed:** [ask#1] facilitator asks to check unreleased changes on main
+post PR #1661 and cut releases. Boot digest showed run-477 already executed
+this exact ask (cut pathway 0.26.2→0.26.3).
+
+**Chosen:** Verification-only pass per protocol ("do not redo completed
+work"); re-verify cut artifacts from live sources, then Answer.
+
+### Verified
+
+1. HEAD `818977e0` = `chore(pathway): bump to 0.26.3`; tag `pathway@v0.26.3`
+   points at HEAD; no commits on main since the bump → no unreleased changes.
+2. Publish: Package run 27401137861 status=completed conclusion=success.
+3. npm: `@forwardimpact/pathway` 0.26.3 = dist-tag latest (live registry
+   read; note `fit-pathway` is the CLI alias, registry name is scoped).
+4. STATUS.md: no row owed — STATUS.md is the spec approval ledger; issue
+   #1660 was a mechanical fix (PR #1661, auto-closed). Row 202 `1660 spec
+   draft` is the unrelated SPEC 1660 (collision adjudicated BENIGN, run-477).
+5. Sweep-vs-cut: run-477's Exp #1625 disclosure covered the merge range;
+   range unchanged since.
+
+**0 cuts, 0 merges, 1 Answer.**
+
+Run closed 2026-06-12.
