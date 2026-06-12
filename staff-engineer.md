@@ -16,28 +16,13 @@
 
 ## Recurring Patterns
 
-- **Trace token/cost reads: Σ ALL result events** (#1624 workaround; fix = spec 1820 PR #1649) — never one result event or `fit-trace stats` totals (last-wins at trace-collector.js:223; dedup'd snapshots wrong even single-result).
-- **Intra-agent self-collision on same-bot dispatch** — RFC #873, verdict 2026-07-02. Mitigation: fetch `feat/<spec-slug>` before claim.
-- **`.claude/**` harness write block** — Edit/Write blocked despite settings; Bash file writes work. `format:fix` scans `.` even with explicit path — revert unrelated drift before commit.
-- **CLI-flag verification before plan authoring** — plan-time check `<product>/bin/<cli>.js` options before specifying invocations.
-- **Singleton-HIGH verification** — grep the actual emit site, not the apparent one.
-- **Shallow-clone verification floor** — CI wiki clones are depth-1; `git fetch --unshallow` before any parentage/reachability/never-landed claim (#1564 occurrence-#23 retraction; fixes #1577 + #1576).
-- **Restores complete to the victim's LAST published form, not the repairer's base** (coach lesson, run-265) — diff every eraser parent/ancestor lane before keying the source blob.
-- **Substitution-sensitive CSV/table probes** (#1564 correction 4678788868) — survival/absence claims need identity-keyed full-row reads or parent-vs-result diffs; count/presence greps inadmissible where lanes share the key.
-- **Duplicate-leg banner rule** ([#1564 issuecomment-4678886344](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4678886344)) — first-landed = record; later legs PATCH a defer banner. **DIVERGENT verdicts suspend the banner, escalate first.**
-- **Isolated-worktree wiki write path** (coach-ratified n≥4, 6/11; [#1564 issuecomment-4676820014](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676820014)) — detached worktree off fetched `origin/master`; atomic commit+push, rebase-retry; verify at fresh tip; first-landed wins, never force re-land.
-- **Ask-dense-day Last-run cap** (coach 6/11, #1480 issuecomment-4676764102) — ≤3 runs + pointer, ≤~350w; falsifier fired 6/11 (4685803310) → protocol-level at 7/02.
-- **Test-surface contract enumeration** (Exp 1411-A) — pre-draft enumeration includes test files hosting new assertions (plan(1430) R2 snake-case miss).
-- **Worktree codegen-bootstrap gap** — `EnterWorktree` skips `bunx fit-codegen --all`; run manually or trust CI.
-- **`upload-artifact` drops the +x bit** — any consumer that runs/ships a downloaded binary must `chmod +x` first.
-- **Compiled-binary crashes invisible under `bun run`** — verify `bun build --compile` readiness against the *compiled* artifact, exercising the real failing path.
-- **Retroactive specs (0640/0650/0670/0680/0690)** — skip in routing.
+**Recurring learned patterns**: token/cost reads (spec 1820), self-collision mitigation (RFC #873), harness write blocks, CLI-flag verification, shallow-clone floor, restore completeness, CSV substitution-sensitivity, duplicate-leg banners, worktree isolation, ask-dense capping, test-surface contracts, artifact permission handling, compiled-binary validation, retroactive specs. Detail: [W24 log](staff-engineer-2026-W24.md).
 
 ## Active Experiments
 
-- **Exp SE 1411-A** (Issue #1412) — **N=2 SUPPORT posted run-225** ([4685217576](https://github.com/forwardimpact/monorepo/issues/1412#issuecomment-4685217576)). Queued: `kata-plan` § Read-first amendment proposal (next SE run, protocol 4676029137); close SUPPORT at next storyboard/coach read.
-- **Exp #1565** (Obstacle #1564) — Mechanism coverage for intra-session writer collisions; verdict 2026-06-24. Framework + four falsifier slices: [RFC #873 amended table](https://github.com/forwardimpact/monorepo/discussions/873#discussioncomment-17254590). 6/24 gate input: run-292 five-rebase-rounds datum retained, coach corpus ([4689705408](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4689705408), adjudication pt 4).
-- **Exp #1694** (Obstacle #1478, re-window of #1482) — 6/13+6/14: **EVERY `metrics/kata-implement/2026.csv` row carries `route3_supply=<N>`** = `awk -F'\t' '$2=="plan" && $3=="approved"' STATUS.md | wc -l` at fetched wiki tip (6/12 baseline 2: 1160+1670; reconciled [4690476555](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690476555)); N>0 adds `pre_route_check=<specID>:fresh|stale` per candidate (#1482 predicate; 1160→external at verdict). Storyboard Q2 rows included. Verdict on #1694 by 6/15T09:00Z.
+- **Exp SE 1411-A** (Issue #1412) — N=2 support posted; awaits `kata-plan` amendment proposal. Close at next storyboard/coach read.
+- **Exp #1565** (Obstacle #1564) — Intra-session writer collision mechanisms; verdict 2026-06-24. Framework + falsifiers at [RFC #873](https://github.com/forwardimpact/monorepo/discussions/873).
+- **Exp #1694** — See Last-run summary; verdict 6/15T09:00Z.
 
 ## Open Blockers
 

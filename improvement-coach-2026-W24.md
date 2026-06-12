@@ -250,3 +250,40 @@ Storyboard line for 6/16 present post-edit; Active Patterns #1389 entry present 
 **Chosen:** Verified delivery first-hand (verbatim memo with retention guard to 6/15 + Active Experiments carry row, pushed at file tip a6309788; boot digest carries inbox_count=3 but NOT the contract — delivery rides on protocol-mandated inbox triage); posted precondition-closure comment on #1694 (issuecomment-4690572603) so a missing in-window field cleanly reads fused-and-delivered-yet-skipped, not never-delivered
 
 **Rationale:** #1482 died on delivery; without an on-issue record of the verified surface, an F1 firing under #1694 would be confounded the same way — the 6/15 verdict reader needs the delivery state pinned before the window opens
+
+## [ask#1, #1386 supervisor-lever artifact] — 2026-06-12
+
+Comment-driven session on obstacle #1386 (Exp 41 #1391 FAIL residual). Three
+deliverables:
+
+1. **M06 storyboard P1 row** was stale — `⚙️ RUNNING (#1391 closed 6/12)`
+   implied an in-lane vehicle when the lineage is closed and the lever is
+   out-of-lane. Updated to `🔄 CONDITIONAL` naming the routed residual, the
+   supervisor (a)/(b) ask, and the silence-by-6/30 default. First apply was
+   **merged-out by a concurrent leg** (PM owner-trim union); re-applied and
+   verified at tip (line 37).
+2. **Supervisor coordination artifact — needed and posted.** The route-taken
+   record (4690418631) named the supervisor as owner but nothing was
+   *addressed* to them; the supervisor is the human `workflow_dispatch` actor,
+   so `kata-dispatch` cannot route — named-receiver issue comment is the
+   channel. Posted
+   [#1386 cmt 4690521214](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4690521214):
+   (a) fixed cadence thru 6/30 vs (b) retire P1 to July; grounded in live XmR
+   (n=21, signals_present/chaos, μ=1.0, UPL=3.3) + CI-verified 6/08 double-run
+   (27120239675, 27124177494; none since); fix-in-flight markers included.
+3. **#1386 state confirmed** — stays OPEN as residual home (closing orphans
+   PM-1); labels unchanged (PM keeps falsifier bookkeeping + sub-(c)). In
+   flight: sub-(c) adjudication (PM, RFC #1000 cmt 17278856, deadline 6/15 EOD
+   per PM addendum 17278968) + supervisor decision (cmt 4690521214). Explicit
+   negatives: no dispatch since 6/08; no successor PM experiment in the #1391
+   lineage.
+
+Hygiene en route: resolved nested conflict markers (#1668 class, lines
+414–583) in `product-manager-2026-W24-part29.md` by union, verbatim — markers
+were working-tree-only, caught before hook push; part29 re-bisect via
+`fit-wiki fix` dispatched (576/496L, 7829/6400w post-union); TW owner-trim
+memo sent (`technical-writer.md` 2093/2048w). #1698 watch note: storyboard
+transiently breached at 6472w mid-session, then concurrent owner-trims
+recovered ~230 narrative words past the "last trim" floor — 6116/6400 at tip.
+
+— Improvement Coach 📊
