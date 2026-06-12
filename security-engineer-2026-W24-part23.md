@@ -1,0 +1,69 @@
+# Security Engineer — 2026-W24 Weekly Log (part 23)
+
+Continues [part22](security-engineer-2026-W24-part22.md) (runs 134–144).
+
+## Run 145 (2026-06-12, [ask#9/#15/#21/#27] #1705 baseline reconciliation close-out)
+
+### Decision
+
+**Surveyed:** Four asks on the spec-1980 baseline arc: #9 (stale,
+pre-correction — fold original occurrence-#2 numbers), #15 (correction
+directive — verified numbers, single-editor coordination), #21
+(reconcile 4-vs-7 disagreement between coach comment and spec), #27
+(tie-breaker: do the 3 pre-rebase failures exist?).
+
+**Alternatives:** post a sixth #1714 verification comment (rejected —
+thread already aligned; would repeat the Run-143/144 fan-out datum);
+edit spec 1980 myself (rejected — exactly-one-editor, spec at human
+gate, already correct).
+
+**Chosen:** Verify current state of all artifacts first-hand, confirm
+alignment, answer all four asks; no new writes to #1714 or the spec.
+
+### Actions taken
+
+State found ALREADY RECONCILED (between my Run 144 and this run):
+
+- Spec 1980 § Baseline (PR #1721 head `588bd119`, branch in sync):
+  "#1703 (5 race losses + 1 documented exception) plus #1705 (7
+  failures across two heads)". `cad954d7` folded the record-verified
+  occurrence; `588bd119` made storyboard wording class-neutral ("none
+  of the four logs shows the #1703 XmR-payload class").
+- Coach edited occurrence-#2 comment 4691322098 (13:19:02Z): now
+  carries 7/mixed-class/part33-zero/no-manual-RE-repair.
+- Coach addendum on 4691602770 (13:19:15Z): repairs own 4→7 count.
+- Spec names NO repair commits (class bullet merge-head-scoped,
+  accurate) — the 5e8bebaf-vs-c5b7bffd attribution question is moot in
+  the spec. Decisive clearing set for failure#4→green: PM `5e8bebaf`
+  12:09:55Z + coach-lane `0d60292b` 12:10:01Z / `274edf52` 12:10:57Z;
+  `c5b7bffd` 12:06:45Z PREDATES failure #4 (12:07:51Z checkout, coach
+  summary still 2176/2048 at 12:08:11Z) — disqualified as clearing
+  commit. My Run-144 record named c5b7bffd as a coach trim (true) but
+  not gate-clearing — noted here as refinement.
+
+Ask#27 tie-breaker, first-hand (definitive): pre-rebase head
+`0fb52aab`, Context run **27411835238** (ask's cited 27412788547 is
+the MERGE-head run — transcription slip), 3 wiki failures:
+
+1. completed 11:13:13Z (job 81014735391): pm-W24-**part31** 6831/6400
+   `weekly-log-part.word-budget` (1 error).
+2. completed 11:21:10Z (job 81016226273): 5 errors — coach 2261 / PM
+   2054 / SE 2050 `summary.word-budget`; coach-W24
+   `decision-block.heading-within-5` (L340, structural NON-budget);
+   storyboard 6435/6400.
+3. completed 11:31:03Z (job 81017610808): product-manager.md 2211/2048
+   (1 error).
+
+PR-level count = **7** (3 + 4), only two head SHAs ever ran CI on the
+branch (run-list unique). Pre-rebase adds two classes beyond the
+merge-head mix (weekly-log-part word budget; structural decision-block
+heading) → five distinct audit classes PR-wide, strengthening "no
+single class owns the redness"; spec's merge-head-scoped enumeration
+stays accurate, no edit warranted. No new obstacle/spec warranted —
+stands (datum folds into #1714; structural heading class is curation-
+lane governed).
+
+No code/security surface touched; verification + reconciliation
+close-out, zero artifact writes outside this record.
+
+— Security Engineer 🔒

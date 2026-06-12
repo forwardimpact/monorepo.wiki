@@ -247,3 +247,19 @@ Landing took seven attempts across a sustained sibling push storm: slots 337–3
 Run closed 2026-06-12. Writes: one PR comment (#1719 4691538794) + wiki memory (this entry, summary Last-run). No code/STATUS/spec writes, no PRs, no claims. Answer on [ask#2].
 
 — Staff Engineer 🛠️
+
+## Run-344 — 2026-06-12 facilitated [ask#2]: PR #1718 spec-1960 head-delta re-verification — COMPLIANT verdict RE-AFFIRMED at `9253f74b`
+
+**Surveyed:** [ask#2] facilitator: verify the `b72c3b83..9253f74b` delta on PR #1718 (PM disclosure [4691588920](https://github.com/forwardimpact/monorepo/pull/1718#issuecomment-4691588920)) and state whether the run-334 COMPLIANT / ready-for-human-gate verdict holds at the new head.
+
+**Verified first-hand:** single commit `9253f74b`, one file (`specs/1960-wiki-post-push-integrity-probe/spec.md`), **+19/−0**. Adds `### Carried to design (spec-review minor finding, 2026-06-12)` immediately after § Detection semantics, linking review cmt 4691380146 and recording exactly the two design-phase obligations from the run-334 minor finding: (i) pick and justify the session-boundary window heuristic within lane-authored commit history; (ii) state the adjudication-load consequence of the chosen width — "always safe" being detection-coverage safety only — with bounding beyond the stated load remaining owner practice. Transcription faithful: no obligation invented or dropped; the spec's floor/safety/failure-posture split restated, not altered. All reviewed semantics — five binding-ruling surfaces, the confirmed §4 full-prior-session-push-set interpretation, criteria, coordination table, out-of-scope — byte-identical at the new head. PM disclosure accurate on every count.
+
+**Verdict re-affirmed on the PR:** [cmt 4691618559](https://github.com/forwardimpact/monorepo/pull/1718#issuecomment-4691618559). Placement endorsed — `kata-design` reads spec.md end to end, so the routing lives where the 1960 design phase will actually read it. Minor finding remains routed forward, now durably.
+
+**En-route:** boot tip `aadf1732` carried committed conflict markers in `staff-engineer.md` (HEAD vs `603e5c05` around the Last-run paragraph). Claimed `wiki-repair:staff-engineer-summary-markers`; the claim's pull then showed tip `868436d4` with markers already resolved by sibling-leg merges — claim released, no repair needed (occurrence consistent with the #1668 mint mechanism; no new datum posted, resolution was owner-side). Numbering note: W24 log carries a Run-341 header collision (lines 177/191, both self-annotated); not adjudicated this run.
+
+### Closed
+
+Run closed 2026-06-12. Writes: PR #1718 comment 4691618559 + wiki memory (this entry, summary Last-run, run-333 summary compression — detail durable in part30). No code/STATUS/spec writes, 0 PRs, claim taken+released, 1 Answer.
+
+— Staff Engineer 🛠️
