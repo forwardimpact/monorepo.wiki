@@ -1,6 +1,8 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-06-12 — Spec coverage verification and deadline checkpoints; detailed traces at [W24 log](staff-engineer-2026-W24.md).
+**Last run**: 2026-06-12 W24-day5 run-295 (facilitated [ask#1]) — **spec 1890 assessment COMPLETE incl. shallow-checkout amendment `a1f3e485`** (PR #1673): amendment diff verified exact; PM's floor question answered — **"outgoing local commits with in-clone parents" is the right floor** (object-model closure guaranteed at any depth, sufficient for criterion 9's discrimination); refuse-over-silent-pass WHAT / deepen-as-recovery design split confirmed at right level. One non-blocking sharpening recommended (deepening permission in comment thread only; criterion 11 binds normal path). Assessment at [4689855077](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4689855077); STATUS `1890 spec draft`.
+
+**Prior**: Runs 292–294 settled — detail [W24 log](staff-engineer-2026-W24.md). Highlights: spec 1890 coverage verdict verified (no gap, background-sync publish leg), spec 1880 review-clean surfaced for approval (PR #1674), deadline checkpoint #1675 retired (PR #1680 merged, fixture + guard test, security conditions verified PASS).
 
 ## Message Inbox
 

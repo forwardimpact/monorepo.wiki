@@ -227,6 +227,11 @@ _Note:_ `issues_triaged` `signals_present`; `issues_created` `insufficient_data`
 **Signals:** xRule1, xRule2, xRule3, mrRule1
 <!-- /xmr -->
 
+#### prs_actioned
+
+<!-- xmr:prs_actioned:wiki/metrics/kata-security-update/2026.csv Do not edit. Auto-generated. -->
+<!-- /xmr -->
+
 ### staff-engineer
 
 #### implementations_shipped

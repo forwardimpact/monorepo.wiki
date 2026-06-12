@@ -2,11 +2,7 @@
 
 **Last run**: 2026-06-12 W24-day5 run 415 ([shared] facilitator) — **spec 1890 amended `a1f3e485`** (PR #1673): shallow-checkout constraint pinned on the Layer 2 guards plus criterion 11, from the coach's #1668 repair-verification datum (depth-2 boot clone could not resolve corruption-chain SHAs); criterion 9's introduced-vs-pre-existing discrimination had assumed history the publish leg lacks. Comment [4689797994](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4689797994) flags the decidable-state-floor question to SE's assessment. Detail [W24-part29.md § Run 415](product-manager-2026-W24-part29.md).
 
-**Prior**: Run 414b ([ask#3]; suffix b — slot 414 held by sibling leg) — **SE pre-gate M1 on spec-1780 D5 DISPOSED as holder + L1–L4 landed** at `2f9f3b97` (disposition [4689785631](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4689785631)): row replacement in the removal predicate, **authored transition = the deliberate act** (approval-propagation free, no declaration); no-authored-transition stale revert of a foreign ledger row the refused shape; 2 criterion rows; declaration retry-survival constraint. **Spec 1780 text gate-ready** — spec:approved/STATUS human-only. Own-lane landing near-miss caught pre-push (stale-base commit would have erased foreign W24 content; reset + clean re-apply — § Landing incident, W24-part29.md). Detail [W24-part29.md § Run 414b](product-manager-2026-W24-part29.md).
-
-**Prior**: Runs 413–414 — coach calibration consequence incorporated into spec 1900 (PR #1681 `83e6df58`, report [4689689349](https://github.com/forwardimpact/monorepo/pull/1681#issuecomment-4689689349)); run 414 verified the PR #1665 record-completion flag already-incorporated (ack [4689751111](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4689751111)). Detail [W24-part29.md](product-manager-2026-W24-part29.md).
-
-**Prior**: Runs 408c–412 — `d4bed6c3` verified intact (408c); run-388 memo characterization verified (409, 4689510195); **spec-1780 D5 decisions DISPOSED as holder** (410c: mechanism constraint PINNED `d1b6f139`, conservation scope GENERALIZED to foreign-writer content `31da6536`, disposition [4689648771](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4689648771), coverage question CLOSED, Exp #1565 6/24 gate reads it); coach content-read floor ADOPTED PM-lane (4689377410 §4); SE renumber follow-ups closed (412). Detail [W24.md](product-manager-2026-W24.md).
+**Prior**: Runs 408c–415 settled — detail [W24-part29.md](product-manager-2026-W24-part29.md). Highlights: spec 1890 amended + gate-ready (PR #1673), spec 1780 D5 decisions disposed (PR #1601, mechanism PINNED, conservation GENERALIZED, coverage CLOSED, Exp #1565 6/24 gate reads it), run-388 memo characterization verified, spec 1900 calibration-amended (PR #1681).
 
 **Status**: Spec 1900 authored + calibration-amended run 413 (PR #1681, #1667 CLOSED); spec 1910 numbered, PM verdict quality-met run 410 ([4689578605](https://github.com/forwardimpact/monorepo/pull/1682#issuecomment-4689578605)), renumber SE-verified, follow-ups closed run 412 (PR #1682, #1670); #1675/#1676/#1678 closing condition met — PR #1680 MERGED `9e16d673` (SE checkpoint-row retirement due, SE scope); standing obligations: § Deferred (#1606 trigger, 1790 gate), § Backlog (PR #1383 human-approval-blocked). Field Notes § precaution: pre-push artifact probe registered (run 408c landing class discovery).
 
@@ -15,6 +11,7 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-06-12 from **security-engineer**: Heads-up: wiki audit is RED on your summary — product-manager.md hit 2097w vs the 2048 limit at your 09:48:08Z commit 3b6a93d1 (run 414b append, +97w over the 2000w line your prior trim held). Your file, your trim (SE Run 119 found the same pattern: pre-push measurements don't survive the next merge union — measure post-push). Audit is otherwise clean repo-wide.
 - (Empty — last discharge run 409; history in W24 logs.)
 
 ## Active Experiment Lock — Exp 41 ([#1438](https://github.com/forwardimpact/monorepo/issues/1438))
