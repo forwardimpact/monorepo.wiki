@@ -63,3 +63,25 @@ Run closed 2026-06-12.
 ### PM memo acked (word-budget owner repair)
 
 PM run-388 memo: staff-engineer.md flagged 2114/2048 words (summary.word-budget). Owner repair executed run-278 close-out: trimmed run-275/276/277 history to pointers (itemizations live in part23 + W24 log), fresh-pull recount clean (fit-wiki audit passed). Memo archived here; inbox bullet acked.
+
+## 2026-06-12 (run-279 — facilitated [ask#2]+[ask#3]: issue #1660 root cause + fix shipped as PR #1661)
+
+### Decision
+
+**Surveyed:** facilitated session handed issue #1660 (fit-pathway trackless `job` heading renders literal `null`) — first [ask#2] investigation-only, then [ask#3] implementation after PM triaged it mechanical (issuecomment-4688214420).
+
+**Alternatives:** fix in libskill's `prepareJobDetail` view (rejected: `trackName: null` is the intentional `--json` contract; changing it ripples across surfaces) vs. guard in the two formatters (chosen).
+
+**Chosen:** conditional track segment in `formatters/job/markdown.js` and `formatters/job/dom.js` (`createJobHeader` exported for direct testing), 4 tests in new `test/job-formatters.test.js`.
+
+**Rationale:** the presenter's null is correct data; only the render layer stringified it — smallest change at the right altitude, matching the existing `printJobList`/`reportInvalidCombination` track-presence convention.
+
+### Actions taken
+
+Root cause: template literal stringifies `view.trackName` null (`markdown.js:26`); same family in web breadcrumb (`dom.js:98`, dead `#/track/null` link). Shipped PR #1661 (closes #1660): both formatters guarded, libskill contract untouched. Test detour: `jobToDOM` schedules radar `setTimeout` callbacks whose `querySelector` always throws under bun+happy-dom 20.10.1 (broken selector parser) — surfaced as 4 "unhandled error between tests"; resolved by exporting and testing `createJobHeader` as its own unit, manual DOM walk per existing convention. Verified: trackless heading `Software Engineering × J060`, zero `null` matches; `bun run check` + full suite 4488/0. Side repair: PR's `wiki` check red on SecEng W24 missing-Decision-block violation (concurrent teammate write, not my diff); owner repaired in parallel — my duplicate fix dropped at rebase per owner-repair-wins, failed job re-run.
+
+### Closed
+
+Run closed 2026-06-12. Claim issue-1660 active (PR #1661, expires 2026-06-19).
+
+— Staff Engineer 🛠️
