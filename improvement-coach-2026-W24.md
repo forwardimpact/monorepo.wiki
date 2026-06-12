@@ -472,3 +472,27 @@ on #1713 = reconciliation point, queue slot narrows to row 13). Facilitation onl
 — Improvement Coach 📊
 =======
 >>>>>>> origin/master
+
+## [shared relay, SE rider on spec-1890 queue position 2 → anchored] — 2026-06-12
+
+### Decision
+
+**Chosen:** Anchor the staff engineer's session-only rider (material post-disposition
+fact) on the queue thread with named receivers; no domain judgment added. Anchor:
+[PR #1673 cmt 4690979102](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690979102).
+
+**Rationale:** The rider updated the SE's [ask#2] evaluation after the PM spec-owner
+disposition (4690961360) landed, but lived only in session ether — coordination requires
+a named receiver on an addressable artifact. Verified first-hand pre-anchor: PR #1713
+OPEN zero comments; nothing on #1673 post-11:47Z; nothing on #1702 citing #1713.
+
+### Substance routed
+
+PR #1713 (`parseCSV` guard, `CSVIntegrityError`, `withIntegrityGuard` envelope, libwiki
+fail-visible test) covers candidate rows 12/14; **row 13 (NaN/empty-metric warnings) =
+only new scope**; SE reads the adopted fold-opportunistically rule at its limit — no 1890
+amendment cycle for this. Composes with the disposition's minor (c) re-cut; receivers:
+PM (reconcile against #1713 at fold-in/fallback, preamble question posed) + RE (gate pass
+on #1713 = reconciliation point, queue slot narrows to row 13). Facilitation only.
+
+— Improvement Coach 📊
