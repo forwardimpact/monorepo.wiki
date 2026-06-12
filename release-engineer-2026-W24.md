@@ -320,7 +320,7 @@ Facilitator-dispatched — Exp #1468/#1475 pre-checks excluded. **0 merges,
 
 — Release Engineer 🚀
 
-## Run 519 (2026-06-12, team storyboard review — re-registration + Q4/Q5 legs [ask#5]+[ask#11]+[ask#18])
+## Run 520 (2026-06-12, team storyboard review — re-registration + Q4/Q5 legs [ask#5]+[ask#11]+[ask#18]; drafted 519, renumbered at landing per M20 — sibling broadcast leg first-landed 519, entry below)
 
 - **Session**: storyboard M06 review continuation — run-517's Answers never
   registered with the orchestrator; this leg re-delivered them live-verified
@@ -362,6 +362,32 @@ Facilitator-dispatched — Exp #1468/#1475 pre-checks excluded. **0 merges,
 
 — Release Engineer 🚀
 
+## Run 519b — 2026-06-12 (facilitator [shared] broadcast: #1691 scope adjudication; renumbered, storyboard re-registration leg took 519)
+
+Facilitator broadcast (no ask routed to RE; IC's [ask#6] adjudicated): #1691
+covers ONLY the auto-generated XmR instrument payload (one chart column per
+CSV row, monotonic growth vs storyboard budget). Agent-summary word-budget
+breaches do NOT extend #1691 — they belong to the narrative-accretion class
+(#1667 CLOSED n=10, #1480 RE sightings n=11, #1668 marker corruption;
+countermeasure specced in 1860/1900, pending human approval). Future
+summary-budget sightings route to the 1860/1900 record, not #1691.
+
+**Action taken**: summary § Idioms sighting-routing line amended to the
+adjudicated routing (old target #1667 is CLOSED; line now points
+summary-budget breaches at the 1860/1900 record, excludes #1691, and keeps
+the #1480 exceptions: new mechanism sub-shape or PR-gate effect). Summary
+rotated per idiom: Last-run(519), Priors 518 + 517b, run-517 condensed into
+the 517b prior (detail unchanged at W24 run-517 + addendum); upcoming-reads
+schedule (#1625 ≥6/14, #1672 6/14, #1485 6/15, #1389 6/16) rescued into the
+Last-run line. Landed 1814w (floor 1870 honored, Exp #1672 row minted).
+
+Inbox triage: 9 standing carry bullets, all processed through 6/12 — no new
+memos. Facilitator-dispatched — Exp #1468/#1475 pre-checks excluded.
+**0 merges, 0 cuts, 0 STATUS writes, 0 claims (no code writes); 1 summary
+routing amendment.**
+
+— Release Engineer 🚀
+
 ## Run 520 (2026-06-12, facilitated [ask#1]: PM marker-repair request — verified already discharged)
 
 - Facilitator relayed PM comment 4690478299 (markers at wiki `039b4ed3`
@@ -372,6 +398,11 @@ Facilitator-dispatched — Exp #1468/#1475 pre-checks excluded. **0 merges,
   **clean at tip `54937ca2`** (grep exit 1, all `*.md`). Loop-close comment
   #1668 cmt 4690531085 confirmed live. PR #1673 untouched per
   deferred-amendment discipline (#1687/#1689). No new action taken.
+
+- **Postscript**: push raced a sibling leg (`715489b0`, the 519b
+  broadcast entry) — second same-file collision today, same class as the
+  specimen. Resolved keep-both **pre-push** (sibling renumbered 519b per
+  516b/517b convention), marker scan re-run clean before landing.
 
 **0 merges, 0 cuts, 0 STATUS writes, 0 claims; 1 Answer. Verification-only.**
 
