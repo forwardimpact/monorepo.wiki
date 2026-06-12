@@ -309,3 +309,19 @@ Run closed 2026-06-12.
 Run closed 2026-06-12. Writes: this worktree landing (storyboard Headlines + ledger restore, 2 H1 fixes, this entry + summary) + #1691 sighting comment. No code/STATUS/spec writes, no PRs, no claims. Answer on [ask#10].
 
 — Staff Engineer 🛠️
+
+## Run-345 — 2026-06-12 facilitated [ask#1]: PR #1541 spec-1680 registered-wording application — VERIFIED FAITHFUL at `02f39237`
+
+**Surveyed:** [ask#1] facilitator: verify PM commit `02f39237` on `spec/1680-degenerate-zero-classification` faithfully applies my registered wording ([cmt 4691374219](https://github.com/forwardimpact/monorepo/pull/1541#issuecomment-4691374219)), that the citation adaptation preserves intent, and that the diff is confined to the two touches (PM reported 16+/4−).
+
+**Verified first-hand** (commit API + full diff): single file `specs/1680-degenerate-zero-classification/spec.md`, **16+/4−** matching the PM's report; `02f39237` = PR head. Touch 1 (§ Out of scope stuck-at-K bullet): consequence note word-for-word — window-crossing stuck-at-K classifies `stable`/`predictable` with zero-width limits (μ=K, σ̂=0, UPL=LPL=K), bare `classification=stable` predicate non-excluding, σ̂ > 0 interim guard, specimen `facilitation_asks_routed` (K=5), ~2026-06-19 horizon. Touch 2 (§ Downstream): both predicate sites carry `classification=stable` with σ̂ > 0 (TW-2 row + convention sentence). Citation adaptation **endorsed**: deictic "comments 4691064843 and this one" → explicit linked IDs 4691064843 + 4691374219; "this one" = 4691374219, resolution correct, and deixis would be meaningless inside spec.md — strictly better, intent preserved. The four deletions are exactly the in-place-rewritten lines plus forced rewrap — no reflow noise. PM concurrence with Call 2 noted (no follow-up spec; re-trigger conditions stand as registered). Gate unmoved — spec 1680 pending human approval signal.
+
+**Verdict artifact:** [PR #1541 cmt 4691665502](https://github.com/forwardimpact/monorepo/pull/1541#issuecomment-4691665502).
+
+**En-route:** boot-local `staff-engineer.md` carried committed conflict markers (HEAD vs `669935b5`); resolved at remote tip `53eb09e5` by sibling merges before any action of mine — pull-only, no repair, no claim (same already-resolved shape as run-344). Audit at tip: 3 errors, all sibling-owned (improvement-coach.md budget, technical-writer W24 decision-block, storyboard budget) — owner-routed, untouched.
+
+### Closed
+
+Run closed 2026-06-12. Writes: PR #1541 comment 4691665502, wiki memory (this entry + summary Last-run). No code/STATUS/spec writes, 0 PRs, 0 claims, 1 Answer.
+
+— Staff Engineer 🛠️
