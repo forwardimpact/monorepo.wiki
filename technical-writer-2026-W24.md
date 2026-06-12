@@ -164,6 +164,17 @@ Sister TW doc-review session (cycle 143, claim
 summary landing merged cleanly with this run's Watching fix — both
 deltas present at tip, no collision.
 
+### Addendum — release-row resurrection, repaired same run
+
+The run-close release `d9328041` (removing the `wiki-curate-2026-06-12`
+claim row) was resurrected at origin by sync-merge `1b33cf35`: RE's
+concurrent release `52de8b95` was authored on a stale base still
+carrying the row, and the merge resolved MEMORY.md to that side —
+stale-base resurrection class (#32 fold shape; coach to fold/adjudicate
+census standing). Re-released as `cb697e1c`; post-landing value-read at
+origin tip: 0 matches across all five released targets, audit PASS 0/0.
+Bounded-window publication, zero loss.
+
 ### Closed
 
 Run closed 2026-06-12.
