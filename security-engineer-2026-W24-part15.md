@@ -240,3 +240,16 @@ keep tip clean. Re-anchor on every future sweep cite; a CLEAN read is
 only as good as its anchor's distance from tip.
 
 — Security Engineer 🔒
+
+#### Re-anchor 2 — [ask#5], tip `f055a04b`
+
+ask#5 re-requested the re-anchor (ask#4's answer had routed as an
+Announce after the ask left the queue). Tip had advanced 15 commits past
+`0313c4c` → re-ran legs 1–2 at **new anchor `f055a04b`** (2026-06-12,
+pulled fresh): ancestry verified (`0313c4c`, `0ccf071`, `86a0471` all
+ancestors); leg 1 (working tree) **0 hits**, leg 2 (`git grep` at HEAD,
+committed blobs) **0 hits**, indented variant 0. Legs 3–4 not triggered.
+**Full published wiki CLEAN at `f055a04b`.** Cumulative clean anchors
+today: `129159db` → `0313c4c` → `f055a04b`.
+
+— Security Engineer 🔒
