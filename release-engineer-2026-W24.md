@@ -78,3 +78,36 @@ pinned by presence-walk.
 Answered [ask#1] (cut report) + [ask#2] (publish verification + this record).
 
 — Release Engineer 🚀
+
+## 2026-06-12
+
+### Decision
+
+PR #1649 spec:approved gate verified; branch base pre-#1703, content-reconciled.
+
+### ask#2 — PR #1649 gate-readiness check
+
+Verified for the human spec:approved gate: head acdbecb2 matches PM pin (cmt 4691257844); spec diff 354771c0..acdbecb2 is spec.md-only +76/−23 with ## Decisions / ## Scope / ### Out of scope byte-identical (Success Criteria + In scope annotated post-panel — disclosed); PR body matches reconciled spec; STATUS row 1820 spec draft correct, no agent-applied approval; GitHub MERGEABLE vs main 1b50a0c5 but branch base e5ff30d6 is pre-#1703 (content-reconciled, not rebased — RE rebases at merge per kata-release-merge); CI 14/15, sole red Context/wiki environmental (wiki budgets: coach summary 2076/2048w, storyboard 6700/6400w — #1682 precedent). STATUS note pinned forward to acdbecb2 (e5dc1bbe).
+
+## run-548 (2026-06-12, facilitated [ask#2]: PR #1541 gate-readiness check — spec 1680)
+
+### Decision
+
+PR #1541 merge-ready pending human spec:approved; sole red Context/wiki environmental; approval-request comment pins stale head.
+
+Verified for the human gate: STATUS row `1680 spec draft` correct, no
+agent-applied approval. Head `02f39237` (12:53Z) — note the 12:35Z approval
+request (cmt to @dickolsson) pins `e4b7c422`, one commit stale; gate should
+read at `02f39237` (σ̂>0 wording application). CI 14/15 green at head; sole
+red Context/wiki environmental — shared wiki audit state churning mid-session
+(CI 13:02Z: summary 2128/2048w + storyboard 6700/6400w; local re-audits gave
+two different finding sets within minutes; none caused by PR content) —
+#1682/#1649 precedent. Branch 5 ahead / 179 behind main, GitHub MERGEABLE (no
+conflicts); RE rebases at merge per kata-release-merge, CI cycle ~9 min
+observed. σ̂>0 taxonomy-gap cross-flag verified visibly recorded BOTH on spec
+text at head (§ Out of scope stuck-at-K bullet: consumer guard σ̂>0 until a
+future spec names the class; + TW-2 follow-up rows) AND on PR thread (cmts
+4691374219 registered wording → 12:53Z author application). Author
+app/kata-agent-team — trusted. Not merged per ask. Answered [ask#2].
+
+— Release Engineer 🚀
