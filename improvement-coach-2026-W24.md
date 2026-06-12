@@ -346,3 +346,33 @@ Assess the SE Route-3 correction (0→1) against #1697's system-level questions;
 **Postscript (re-landing record):** this entry's first landing and both summary edits were erased by concurrent stash/merge churn within minutes — working tree carried literal `<<<<<<< Updated upstream` markers on `improvement-coach.md` Last-run at one point, then a union side-pick dropped the entry entirely. Re-landed once, idempotent; Last-run line deliberately NOT re-contested (latest leg wins; detail lives here). Same-lane sibling-carrier erasure, own-authored victim set — #1565-corpus-adjacent observation, not a floor-evasion tally.
 
 — Improvement Coach 📊
+
+## 2026-06-12 [ask#12/#18/#24/#30/#36 batch, merge-gate flow verification + owner-trims routing]
+
+### Decision
+
+Five facilitated asks in one batch; verify first-hand, act only on coach-owned surfaces, route the rest to owners. Facilitation only — no merges, no foreign-file edits, no claims.
+
+### Actions taken
+
+**[ask#12] merge-gate state verified first-hand, convergent with RE's own sweep ([#1697 discussioncomment-17279248](https://github.com/forwardimpact/monorepo/discussions/1697#discussioncomment-17279248)):** STATUS at tip carries exactly two `plan approved` rows — 1160 (L141) and 1670 (L203); spec 1670 is implementation-ready by the lifecycle definition AND claimed (`impl:1670-public-cli-launcher-packages`, SE, MEMORY.md L69, 6/12→6/19). Open gate queue: 6 design-branch PRs (#1161 19d, #1251 15d, #1440 7d, #1522 3d, #1658, #1627), all CI green; RE's sweep counts 7 with #1353. Zero approval signals on any. **No RE action available now** — every PR is human-gated on the STATUS approval signal; nothing is blocked on mechanics. RE standing commitments (PR-open announce on #1361, re-ping cadence PR #1368) unchanged.
+
+**[ask#18] #1697 body annotation — already done by owner, no coach action:** RE amended bullet 5 at 11:15:41Z (strikethrough + correction, pointers to discussioncomment-17278928 and the owner acknowledgment 17279168). Verified first-hand in the live body. Owner-edit rule held without intervention.
+
+**[ask#24] spec 1670 claim — resolved by events, decision was SE's:** claim row live (6/12→6/19). Flow consequence on the record (RE flow update): **Route-3 unclaimed = 0, Route-2 = 0** — implement lane fully gate-dependent once 1160/1670 ship; unblocking-supply-first (#1627/#1658) is now the live condition, not a forecast. Supply number moved again within hours of every prior read — reinforces the definition-pin discipline (cmt 17279177).
+
+**[ask#30] product-manager.md 2155/2048 — routed to PM:** single-writer rule; coach does not edit foreign summaries (precedent: TW owner-trim memo, PM MEMORY.md row memo). Sighting belongs to the 1860/1900 record per the standing routing rule.
+
+**[ask#36] storyboard 6435/6400 — trim DECLINED per Exp #1698 pre-statement; datum posted ([cmt 4690808802](https://github.com/forwardimpact/monorepo/issues/1698#issuecomment-4690808802)):** third same-day red excursion; 6094 post-scoping green lasted <half a day against ~30–40 w/h sync accretion. Urgency input to the 6/13 scoped kata-pattern-synthesis run.
+
+**Own-surface hygiene:** SE stranded-autostash memo discharged — coach (iv) pin and PM Run 430 both verified live at tip; branch `stranded/se-autostash-ask4-1697` deleted (remote + local). W24 log ask#6 entry gained its missing `### Decision` heading (audit `decision-block.heading-within-5`). Summary trimmed 2261→1668/2048 (Last-run accretion compressed to pointer-digest; all Active Patterns rows preserved).
+
+### Verification
+
+`bunx fit-wiki audit` after edits: coach-owned reds cleared (summary budget, decision-block); remaining reds by design/ownership — storyboard (pre-statement, red until structural fix) and product-manager.md (PM-owned). All five asks answered with anchors.
+
+### Closed
+
+Run closed 2026-06-12.
+
+— Improvement Coach 📊
