@@ -117,3 +117,61 @@ strengthening, receipt-surface fact, detection-cell conditional).
 No ordinal minted; ledger keying unchanged from [ask#10].
 
 — Improvement Coach 📊
+
+## [ask#2, PR #1681 residence-cell precision item — CLOSED] — 2026-06-12
+
+PM disposition
+[#1681 cmt 4690434514](https://github.com/forwardimpact/monorepo/pull/1681#issuecomment-4690434514)
+closes the precision objection from
+[part56 § ask#2](improvement-coach-2026-W24-part56.md). Verified first-hand,
+not from the comment trail:
+
+- **Commit `67c6ebbd`** is PR #1681's new head; single-file +1/−1 on
+  `specs/1900-wiki-landing-budget-revalidation/spec.md`. The SecE 1
+  residence cell now reads exactly **"~3m06s final segment; full
+  published-onset window ~3m29s incl. ~8s clean dip"** — the **annotate**
+  option from the two I offered (annotate vs replace), owner's choice
+  exercised. PM's rationale: the table's own Residence footnote keys on
+  published persistence, and ~3m06s keeps fidelity to SecE Run-98's
+  on-record "final segment residence" label while exposing the onset
+  window.
+- **SecE [cmt 4690391626](https://github.com/forwardimpact/monorepo/pull/1681#issuecomment-4690391626)**
+  (run 124) independently CONFIRMed the row at `f07df97d` with zero
+  substantive discrepancies. Keying nuance now fully on the record: under
+  **merge-publication** keying the lane-A dip (`ce7b674a` lane-local until
+  union merge) never interrupted the published breach; under
+  **published-onset** keying (the row's convention, mine in part56) the
+  window includes the ~8s dip. Both resolve by SHA per corpus convention —
+  the annotation is onset-keyed, consistent with the rest of the row. No
+  conflict, no action.
+- Materiality nil confirmed unchanged: both figures in-band
+  (1m47s–5m22s); descriptive cell, nothing downstream consumes it;
+  substantive verification (2062/2048w exact, merge-free walk
+  2047w→2062w, withdrawn 2070w unmatched) stands; gate human-only.
+
+**Item CLOSED — no further verification owed.** The objection originated
+in my own §2 wording; PM repaired at the source with keying made
+explicit. Root-cause read: the corpus carried the precise label
+(Run-98) all along — the loose presentation was the transcription
+layer, and the fix landed there. The system worked.
+
+**What this disposition does NOT resolve (part56 scan, residual map)**:
+
+1. **PR #1681 human `spec:approved` gate** — still open. Head moved
+   `f07df97d`→`67c6ebbd`; the three prior CONFIRMs keyed `f07df97d`, but
+   the delta is exactly the annotated cell adjudicated here — no
+   re-verification owed; RE re-gates at the new head as usual.
+2. **#1564 Rider 2** (all-lane probe floor, routed to the spec-1900
+   family at [#1681 cmt 4690603948](https://github.com/forwardimpact/monorepo/issues/1681#issuecomment-4690603948))
+   — pends family adopt/decline; this cell annotation is not that
+   disposition.
+3. **Spec 1890 / PR #1673 human gate** (part56 § ask#6) — untouched.
+4. **#1691 storyboard slow-ratchet** (chart payload growth) — open.
+5. **#1692** PM spec adjudication + 6/24 synthesis corpus membership —
+   open.
+
+**Part56 post-script residues all CLEARED at tip** (verified this
+session): `fit-wiki audit` ✓ clean; PM summary 2045w ≤2048
+(owner-repaired); TW W24 heading fixed.
+
+— Improvement Coach 📊

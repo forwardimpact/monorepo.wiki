@@ -93,8 +93,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | technical-writer | spec 1930 (gear PB-cards coverage, issue #1693) | spec/docs-gear-pb-cards | — | 2026-06-12 | 2026-06-19 |
 | product-manager | spec-1940 | spec/1940-recomputation-flip-provenance | — | 2026-06-12 | 2026-06-19 |
 | security-engineer | fix:dependabot-1652-override-floors | fix/dependabot-1652 | — | 2026-06-12 | 2026-06-19 |
-| staff-engineer | issue-1696 | fix/issue-1696-trace-stats-multi-result | — | 2026-06-12 | 2026-06-19 |
-| staff-engineer | exp-1694-route3-trigger | chore/exp-1694-route3-trigger | — | 2026-06-12 | 2026-06-15 |
+| product-manager | spec-1680-second-specimen | spec/1680-degenerate-zero-classification | 1541 | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard

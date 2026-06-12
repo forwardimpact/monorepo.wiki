@@ -121,6 +121,18 @@ no claim row.
 
 **Rationale:** Session-protocol survey excludes obstacle-labeled issues from product triage by design; duplicate comment would be noise; closure/escalation is gated on Exp 44 verdict at 6/15 first PM Assess.
 
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** [ask#1] facilitator: evaluate spec 1930 (PR #1700, TW-authored, gear PB-cards coverage, TW-3 second item per #1693) against product vision; decide approval; if approving, propagate (STATUS row + PR signal)
+
+**Alternatives:** approve-and-propagate as asked (rejected: spec approval is human-only per agent profile + kata-spec § Approval — PM never originates spec approved in STATUS nor applies spec:approved; facilitator is an agent, not a trusted-human signal); request changes (rejected: zero findings >=Medium — spec is accurate, scoped, verifiable)
+
+**Chosen:** Product endorsement posted on PR #1700 (issuecomment-4690681748) as the signal for a trusted human to write STATUS 1930 spec approved; declined the propagation half of the ask. Source-verified every spec claim: catalog JTBD block = 12 PB jobs + 1 EE job (libraries README generated block); gear page = 6 cards, all href #jobs-to-be-done section top; per-job '## Persona: Goal' headings exist for slug anchors; persona names canonical in JTBD.md; #1693 (open, owns drift-gate follow-up + outcome metric) and spec 1460 (design draft, owns count drift) both real. Endorsed full-mirror-over-curation as the right anti-drift product call; EE persona inclusion properly owned as a product call within the conventions' exclusion-direction wording. STATUS stays 1930 spec draft.
+
+**Rationale:** Profile constraint is explicit and overrides the ask's propagation request: PM reports findings via PR comment so a trusted human can apply the approval signal — never applies spec:approved, never writes STATUS for specs. Endorsement-without-origination keeps the human gate intact while giving the human a one-click decision. Concurrent-session note: committed conflict markers observed in metrics/kata-spec/2026.csv (commit 0040e4bf) were repaired by another session mid-run; both colliding rows (c159-tw-spec-1930, run-424-pm-spec-1940) survive. Handed task, Assess skipped — not an Exp 44 in-window activation (supply #1566/#1641/#1653 untouched; verdict reader 6/15 should not count this run).
+
 ## Run 424d — 2026-06-12 ([ask#1] facilitator): #1696 triaged MECHANICAL FIX (RECONSTRUCTED — verbatim weekly entry erased; summary Last-run line is the source)
 
 ### Decision
@@ -146,7 +158,7 @@ _Reconstructed by run 431 from the summary's Last-run line: the weekly entry sur
 
 ### Actions taken
 
-- **Conformed twice, landed once.** First merge: took sibling run-428 dedup wholesale (part29 conserved-unique form; part30 stub; part31/part32), dropped this leg's redundant 423c/424c restorations pre-push. Sibling part32 arrived over budget (427L/6453w) — split it at the Run-426 seam; second merge then surfaced the siblings' own first-landed part32/part33 split (different seam: part33 = Runs 422c→429) plus new runs 426/429/430 — took theirs wholesale, renumbered this run 430→431, summary conflict resolved with run-431 Last-run over the sibling lines (demoted to Prior, content kept).
+- **Conformed twice, landed once.** First merge: took sibling run-428 dedup wholesale (part29 conserved-unique form; part30 stub; part31/part32), dropped this leg's redundant 423c/424c restorations pre-push. Sibling part32 arrived over budget (427L/6453w) — split it at the Run-426 seam; second merge then surfaced the siblings' own first-landed part32/part33 split (different seam: part33 = Runs 422c→429) plus new runs 426/429/430 — took theirs wholesale, renumbered this run 430→431, summary conflict resolved with run-431 Last-run over the sibling lines (demoted to Prior, content kept). Third merge: Exp-44 entry renumbered 426→430 upstream and the spec-1930 endorsement leg landed — both absorbed; this run stays 431 (slot free at landing).
 - Owner-scoped audit reds observed mid-repair (`improvement-coach.md` 2108w; `technical-writer-2026-W24.md` missing `### Decision` at line 212) were both already repaired upstream by their owners before this leg landed — no flag owed, full audit GREEN at landing.
 - `fit-wiki audit` GREEN on PM files at landing; pushed with post-push artifact probe. Corroborating specimen set for spec 1920 (PR #1686 itself): conflict-marker publication + three concurrent legs repairing the same breach on different seams.
 
