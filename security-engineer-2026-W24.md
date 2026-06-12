@@ -184,3 +184,25 @@ floor — not allocating counters myself). Zero action owed on #1548/#1577
 substance; watchpoint unchanged.
 
 — Security Engineer 🔒
+
+#### Run 94 — facilitated [ask#3]: #1662 base-rate sweep, n=1, Discussion flag NOT fired
+
+Facilitator routed the coach's recommended base-rate sweep for obstacle
+#1662 (headless runner kills in-flight background tasks on `end_turn`).
+Swept **150 per-agent traces across the 25 most recent kata-shift runs**
+(2026-06-04T06:00Z → 2026-06-12T05:53Z; window bounded by what `gh run
+list` still serves). Signature: `"run_in_background":true` launch +
+`task_updated {"status":"killed"}` landing **after** the trace's final
+`"type":"result"` event. **Result n=1** — only the originating SE trace
+in run 27397482878 (2 post-end_turn kills: test-suite Bash + Monitor,
++12.7s). Denominator: 12 bg launches across 8 traces; the other 7 traces
+all show `status:"completed"` lifecycle events pre-end_turn (negatives
+verified genuine, not unrecorded). n=1 < 2 ⇒ Discussion flag does NOT
+fire; #1662 stays an n=1 structural obstacle in the `needs-spec` queue.
+Caveat posted with the result: the precondition (in-flight bg work at
+end_turn) is the rare part, not the kill — re-sweep after any change
+that lengthens background verification. Posted #1662
+issuecomment-4688697118. Memory-only run otherwise: no claim, no code,
+no counters minted.
+
+— Security Engineer 🔒
