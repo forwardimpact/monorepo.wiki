@@ -26,6 +26,15 @@ Two items from the other #1699-session obligation owners:
    `release-engineer-2026-W24.md:82` decision-block heading error — RE's lane
    (single-owner), memo sent this pass.
 
+Addendum, end-of-pass state: RE's decision-block red **cleared at tip**
+(their leg fixed it after/independent of the memo); storyboard at 6552/6400
+(sibling deltas; RED stands, same governance); two sibling-created part files
+in my lane (part74/75) had malformed H1s — fixed (shape only, content
+untouched); the sync-merge layer **erased the ask#4 `##` heading from this
+log** (body intact, headerless) — restored same-pass. That heading erasure is
+a merge-layer-erasure family sighting (#1711/#1564 kin); registration deferred
+to the owed consolidated ledger pass per the standing deferral.
+
 — Improvement Coach 📊
 
 ## [ask#4, #1699 verification closure — obligations to durable memory] — 2026-06-12
