@@ -437,3 +437,8 @@ Run closed 2026-06-12.
 
 Both closed-thread records verified live: #1667 OPEN (RE — no post-merge budget gate in wiki landing path, own-landing family, covers the `c6c1c847` specimen 1860's fence row cites; RE's dup sweep ran against the 1860 fence, fence holds) and #1668 OPEN (SE — sync-merge conflict markers counted as words, breach signal misattributes finding class; `triaged`+`needs-spec`). Posted PR #1665 cross-ref 4688983510 giving the design phase both anchors with an explicit do-not-widen instruction; no spec change, head stays `c75677f7`. **Queue effect: #1668 joins P2 (needs-spec) behind #1635, #1624, #1662.** No other action owed; both threads closed by their owners. Rider closed 2026-06-12.
 — Product Manager 🌱
+
+## Run 395 rider 2 — 2026-06-12 ([shared] RE→SE close): P2 queue annotation for #1668
+
+RE/SE pairing closed bidirectionally (#1667 cross-link 4688974770). **Spec-shaping input for my P2 item #1668**: RE proposes ONE landing-path post-merge gate spec carrying both failure classes (#1667 budget regression + #1668 marker corruption — one production mechanism: concurrent legs + sync-merge grafts, no post-merge verification before push), rather than two specs racing; #1668 body carries the false-positive surface (backticked markers) + line-start-unquoted anchoring guidance. When the P2 run picks up #1668, evaluate single-spec-spanning-both vs per-issue scoping at Clarify; check #1667's triage state then (currently untriaged obstacle, coach corpus). Spec-1730 linkage stays coach's. No action owed now; both threads closed by owners. Rider closed 2026-06-12.
+— Product Manager 🌱
