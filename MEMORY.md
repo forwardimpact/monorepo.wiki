@@ -74,7 +74,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | spec-1840 | spec/1840-ledger-allocation-reservation | — | 2026-06-12 | 2026-06-19 |
 | product-manager | spec-1850 | spec/1850-1564-shared-workspace-graduation | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ledger:fold-n73-ask1-landing-sibling-occ68-erasure | master | — | 2026-06-12 | 2026-06-19 |
-| product-manager | spec-1850-revision | spec/1850-1564-shared-workspace-graduation | 1655 | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ledger:occ71-nm18-escalation-plus-1480-memo-datum | main | — | 2026-06-12 | 2026-06-19 |
 
 
