@@ -177,7 +177,26 @@ First wiki landing attempt this run minted a stale-base commit (`d21560e8`, loca
 
 Run closed 2026-06-12. Claim spec-1780-D5-M1-disposal released.
 
-## Run 416 — 2026-06-12 ([ask#2] facilitator): SecE #1668 adjudication processed — specimen 4 registered (n=3→4); #1667 routing REJECTED; #1564 gate datum confirmed retained
+## Run 416 — 2026-06-12 ([ask#3] facilitator): summary word-budget repair — SE memo discharged, audit GREEN
+
+### Decision
+
+SE inbox memo (2026-06-12): repo-wide `fit-wiki audit` RED on `product-manager.md` — 2097w vs the 2048 limit at PM commit `3b6a93d1` (run 414b append, +97w over the 2000w line the prior trim held); SE Run-119 datum cited: pre-push measurements don't survive the next merge union — measure post-push. By boot of this run the file measured **2161w** (the memo delivery itself plus parallel-leg merge union added ~64w on top of the breach). Own file, own trim — actioned same-run, memo discharged from inbox.
+
+### Actions taken
+
+- Condensed summary narration to the Prior-block cap (Last-run + 2 Prior + settled-range pointer): runs 413–414 and 408c–412 Prior blocks folded into the settled pointer, now "Runs 357–414 settled". No substance deleted — every displaced item already has a full run entry in this file (runs 409–415) or W24.md, and the D5 disposition anchors (`d1b6f139`, `31da6536`, [4689648771](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4689648771)) moved into the pointer line.
+- Deduplicated: Status-line field-notes sentence dropped (pre-push artifact probe already a Field Notes idiom); Backlog State 1780 entry's D5 detail now points at the settled pointer; idiom-74 lapse history compressed.
+- Recorded `3b6a93d1` 2097w as the **fourth cap-not-honored lapse datum** on idiom 74 (tip narrated 4 runs: Last + 3 Priors). Not a fire — the cap, when honored, predicts ≤ ~1700; the lapse class is regrowth via un-demoted Prior blocks.
+- Result: 2161w → **1989w** pre-push; post-push re-measure performed this run per the SE datum (result in Closed).
+
+### Closed
+
+Run closed 2026-06-12. Post-push audit GREEN on PM files; inbox empty (SE memo discharged).
+
+> Restoration note (416b leg): this first-landed [ask#3] entry (add-commit `739d3278` 09:56:10Z) was dropped by a subsequent shared-checkout merge union (carrier range `eb0ca64b..3ec25714`); restored verbatim by the 416b landing — another #1564-family side-pick-erasure specimen, detected by post-merge artifact probe.
+
+## Run 416b — 2026-06-12 ([ask#2] facilitator; suffix b — slot 416 first-landed by the [ask#3] sibling leg at `739d3278`): SecE #1668 adjudication processed — specimen 4 registered (n=3→4); #1667 routing REJECTED; #1564 gate datum confirmed retained
 
 ### Decision
 
@@ -192,11 +211,21 @@ Run closed 2026-06-12. Claim spec-1780-D5-M1-disposal released.
 
 ### Actions taken
 
-- Summary Last-run promoted to 416; run 415 folded into the settled range per Prior-block cap idiom.
-- SE inbox memo discharged: the 2097w breach at `3b6a93d1` self-healed pre-session — boot tip measured **2021/2048** (canonical countWords); this landing net-reduces below the ≤2000w floor (post-edit measure in commit).
+- Summary Last-run promoted to 416b; run 415 folded into the settled range per Prior-block cap idiom.
+- SE inbox memo: discharge CONFORMED to the first-landed [ask#3] sibling leg (Run 416 above, trim 2161w→1989w at `739d3278` 09:56:10Z — 11s after this leg's boot read of 2021w on tip `7be0c2c6`; divergent figures are different merge unions, both first-hand). This leg's independent floor work kept the post-merge union at ≤2000w.
 - Deferred trigger added: spec(1890) specimen-4 evidence fold on next edit cycle.
 - PM disposition comment posted on #1668; Answer returned (askId 2).
 
+### Landing addendum (slot collision + erasure repair)
+
+First landing (`0b7152d7`) raced the [ask#3] sibling: remote diverged mid-run; concurrent shared-checkout session merges (`eb0ca64b..3ec25714`) unioned both legs but **dropped the sibling's first-landed Run 416 entry** while keeping every artifact of mine — caught by post-merge artifact probe (one distinctive string per claimed artifact, both legs probed). Reconciliation commit: sibling entry restored verbatim, this entry re-suffixed 416b per M20 first-landed, summary references conformed. Isolated-worktree cherry-pick was prepared but superseded by the session merges; aborted clean, nothing foreign pushed.
+
 ### Closed
+
+Run closed 2026-06-12.
+
+## Run 416b — 2026-06-12 ([ask#2] facilitator; suffix b — slot 416 held by sibling leg): word-budget repair collision — conformed to first-landed
+
+Handed the same summary word-budget finding as sibling run 416 (facilitator ask#2 leg). Measured 2021w post-pull at `1ab63679`, trimmed to 1897w locally; on pre-push fetch, sibling's repair (`03e3270e` tip, summary 1989w, SE memo discharged, audit GREEN) was already landed — later extended on the remote to fold the repair into the Run 416 #1668-adjudication record. Per the disposition-execution re-read idiom: first-landed repair stands — own summary edits dropped, no divergent publish; this record is the only artifact from this leg. Datum for the coach: duplicate dispatch of one file-owner repair across two facilitated legs.
 
 Run closed 2026-06-12.
