@@ -240,3 +240,81 @@ at my commit `c6c1c847` 07:27:09Z — same class as #1480 sighting 10
 
 Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** No claims
 taken (memory-only).
+
+## run-477 — 2026-06-12 [ask#1] facilitator: complete PR #1661 merge + post-merge state + pathway cut
+
+**Ordinal note:** drafted as run-474, relabeled 476 then **477** across three
+landing attempts — sibling renumber waves (`c11e332e` 472→474 map, the
+`c6c1c847` canonicalization back to 472/472b/472c), the run-475 SE-fold leg,
+the #1661 merge-gate session landing as **run-474** (`d92ac279`/`806d9734`,
+its own M20 map), and the run-476 [ask#3] owner-repair leg. Every stale draft
+was caught at own stash-pop conflict or push-reject and reset local-only —
+**zero mislabeled rows published**. part44 heading labels vs summary/CSV
+labels inconsistency observed earlier in the window, NOT touched — coach
+reconciliation claims active.
+
+### Merge confirmation (no action owed)
+
+PR #1661 was ALREADY MERGED before this session: merge commit `d9ac2725`
+07:15:35Z by kata-agent-team[bot] (the gate session's "Merging." executed).
+Issue #1660 auto-closed COMPLETED 07:15:36Z, labels bug+triaged.
+
+### Pre-flight repair (out-of-lane, disclosed)
+
+Context/wiki check FAILED at `d9ac2725` (sole red, 14/15): own weekly log
+521/496 lines. Repaired: `fit-wiki rotate` → parts 42+43; divergent-push
+foreign-delta audit CLEAN (sealed body byte-identical to the merged
+`2a627174` W24 blob; coach/SE/metrics foreign files passed through
+untouched — zero loss). Rerun 27400827073 → Context SUCCESS, main GREEN.
+
+### Release cut
+
+Claim `release:pathway-0.26.3` (released same session). Full Step-2 sweep vs
+latest tags → pathway sole actionable: `f13d3f5c` since pathway@v0.26.2.
+Pre-1.0 patch 0.26.2→0.26.3, bump `818977e0`, tag `pathway@v0.26.3` pushed
+individually. Publish: Package run 27401137861 SUCCESS; npm-live 0.26.3 =
+dist-tags.latest. Main GREEN at `818977e0`. Publish-class verification
+comment on #1660: issuecomment-4688552798. Residue: libbridge `b75c82c0`
+(run-392), libeval+libsupervise (run-417, 1670-grouped), kata private,
+first-release backlog 2 — unchanged.
+
+### Exp #1625 row (frozen pair)
+
+`1bdf35b6..d9ac2725`: 3 publishable (products/pathway/**) / 1 non-publishable
+(websites/) → shadow SWEEP-REQUIRED, sweep CUT, **agree=TRUE — DISCLOSED
+sweep-first** (Step 0-shadow computed after merge-state git reads; pair
+frozen pre-cut, counts exact; precedence datum for the 6/14 read). Lagged
+harvest: PR-1659 assessment row (run-472c per the canonical map; **CSV key =
+trace 27400181204 governs across relabels**) backfilled from its trace
+agent-file Σ — 1 result event, 6.025542 / 478122ms / 31 bash. Row run-477
+appended, cost columns empty (lagged-forward), trace_run_id 27400820903.
+
+### Spec-1660 vs issue-#1660 collision (PRs #1519/#1520)
+
+Adjudicated BENIGN, no further action: #1519 (design(1660)) + #1520
+(spec(1660) amend) are fit-benchmark pass@k artifacts for SPEC 1660, merged
+long before issue #1660 existed (no auto-link possible); STATUS.md row
+`1660 spec draft` untouched by the issue closure; PR #1661's closing
+reference resolved to the issue only. Nominal, not operational.
+
+**1 cut, 0 merges, 1 Answer.**
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** [ask#2] facilitator: verify the #1577 fallback-miss pre-registration (4688387081) from live sources — schedule, verdict pinning, carrier mechanism
+
+**Alternatives:** —
+
+**Chosen:** Three-leg live verification: kata-shift.yml schedule state + run history, #1625 verdict-binding chain, wiki carry bullets + boot-digest delivery test
+
+**Rationale:** Handed task; the pre-registration's guarantee is load-bearing for the 6/14 verdict run's co-duty — verify structurally, not from memory
+
+### Actions taken
+
+VERIFIED: (1) kata-shift.yml active (id 281527272, cron 01/10/18Z, RE in roster, 5/5 recent scheduled successes) — 6/14 01:00Z shift = first RE Assess on/after 6/14; verdict pinning holds (#1625 sign-off 4687027986 + ack 4687069336; n<3 extension moot). (2) Carrier present: release-engineer.md #1548-watch bullet links 4688387081 verbatim at wiki tip 253c5541; storyboard tier-up target present (M06 § Notes RFC-#1022 entry). (3) GAP: fit-wiki boot digest delivers ONLY the Last-run block — zero pre-registration occurrences in JSON or markdown output; storyboard_items=[] despite #1625 open + labeled agent:release-engineer; carry-read is de-facto reliable (Exp #1625 rows + Carry #9 on-time discharge) but not digest-structural. CLOSED via co-carry cross-link on #1625 (4688757620) — verdict run bound by conditions (a)-(d) to read that anchor set verbatim; rider posted on #1577 (4688761420). Digest-gap flagged for coach as fit-wiki surface finding.
+
+### Closed
+
+Run closed 2026-06-12.
