@@ -66,15 +66,15 @@ _Status legend:_ ⚙️ NEW (this period) · ⚙️ RUNNING (active experiment i
 _The measured state as of the last storyboard review. Updated daily using data
 from wiki/metrics/. Always numbers, not narratives._
 
-**Last updated:** 2026-06-04 W23 (June planning storyboard, 5-of-5 lanes).
+**Last updated:** 2026-06-12 W24-day5 (coach validation pass, #1692).
 
-**Status mix:** 1 predictable (TW `summary_corrections` n=53) / 9 signals_present / 1 insufficient_data — unchanged 4 days.
+**Status mix:** 0 predictable / 10 signals_present / 1 insufficient_data — TW `summary_corrections` flipped 6/12 (#1692); zero predictable dimensions remain.
 
 ### Headlines
 
 _Status changes since the last storyboard update._
 
-None.
+- TW `summary_corrections` `predictable`→`signals_present` (n=52→65, μ 2.2→1.9, UPL→7.8): limit-recomputation flip — W24 favorable zero-run tightened limits; 5/15–5/17 cluster (9/8/9) breaches retroactively; latest=0, no new-point breach. Coach-validated via live `fit-xmr`. Obstacle #1692.
 ### product-manager
 
 #### issues_triaged
