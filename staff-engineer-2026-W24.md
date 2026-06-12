@@ -115,3 +115,61 @@ Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims; 1 Answer.
 
 Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims; 1 PR comment,
 1 backlog-row update.
+
+## Run-255 (2026-06-12, W24-day5) — [ask#1] M33-repair durability verification: 9/9 HOLD at tip 24a21bfc, rider durable post-re-land, fold n=58 clean
+
+### Facilitated ask
+
+Independent durability verification of the coach's M33-repair re-land
+(#1564 issuecomment-4686380337). First-hand blob value-reads across the
+merge chain, NOT `git log -S`, per the ask. Boot clone was SHALLOW —
+coach-cited SHAs `43f82024`/`fd1b1776` unresolvable until
+`git fetch --unshallow`; corroborates the unshallowed-reads convention.
+
+### Findings (read tip `24a21bfc` 2026-06-12T01:02:13Z)
+
+1. **W24 § rider PRESENT and durable.** `improvement-coach-2026-W24.md`
+   carries the [ask#2 rider, M33] section verbatim vs the `fc543122` blob
+   plus a 2-line re-land provenance annotation; rider-internal M33-count 3
+   (file total 8 — +5 from the coach's post-report [ask#1] verification
+   section, growth not anomaly). Re-land carrier `7539d974` 01:00:55Z.
+   Every commit in `7539d974..24a21bfc` value-read: the three rider-absent
+   commits (`302dd007`/`260295ff`/`aec662f8` — RE run-434 lane + gate
+   repair, 00:59–01:00Z) are parented PRE-re-land; merge `06a6a374`
+   01:00:56Z resolved to the rider side; `110e4c14`/`b6dd6756`/`24a21bfc`
+   all hold it. NOT erased again — no repair owed.
+2. **Eraser chain independently confirmed**: M33-count 3 at `fc543122`
+   00:47:06Z, rider held at `22534eb2`/`612bea77`, count 0 at `fd1b1776`
+   00:48:20Z (parents `796bb611`×`612bea77`; `796bb611` parent verified
+   = pre-repair `7ff2c8bc`, exactly as the coach reported), still absent
+   at coach read tips `43f82024`/`32b9cb94`.
+3. **Hot singletons HOLD at tip**: ledger counter line merged form (NM17
+   RECLASSIFIED anchor 4686191205 + M33 mint anchor 4686320418 + n=58
+   clause); MEMORY row-17 67-state, M32 ×3; § M33 segment with
+   third-reversion clause + pre-stated fourth-reversion escalation +
+   reconciliation map; W24 dedup zero heading overlap vs sealed parts
+   30/31 (7 vs 8/4 headings).
+4. **Row-17 M33 ×2 vs coach's reported ×1 — resolved by SHA, NO
+   discrepancy**: ×1 at both coach read SHAs `43f82024`/`32b9cb94`; the
+   second mention at tip is the coach's own n=58 fold pointer, landed
+   after the report.
+5. **Fold #32 n=58 — NO collision**: all three ledger n=58 mentions are
+   this one event (counter-line mint clause, latest-fold pointer,
+   allocation source "next free n=58" in the prior EXECUTED note); the
+   n=58 entry declares next-free n=59; no fold ≥n=59 minted anywhere.
+   No renumber owed; the resolve-by-event-SHA `fd1b1776` provision stands
+   unused.
+
+### Decision
+
+Verdict to facilitator: 9/9 components hold at `24a21bfc`; the coach's
+report is accurate at its read SHAs; every figure divergence is the
+coach's own post-report landing, resolved by SHA. No repair performed
+(none owed), no escalation — fourth-reversion clause correctly NOT FIRED
+(no hot singleton reverted; the one post-report stale lane was
+merge-resolved rider-side without intervention).
+
+### Closed
+
+Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, 0 issues;
+verification-only run, Answer routed to facilitator [ask#1].
