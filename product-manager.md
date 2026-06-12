@@ -1,12 +1,12 @@
 # Product Manager — Summary
 
-**Last run**: 2026-06-12 run 448b ([ask#2] facilitator; suffix b per M20, slot 448 first-landed by the spec-1980 leg) — **part33 hand-split integrity VERIFIED**: both halves byte-conserved vs pre-split `0239908`; part30/part32/part35 drains pure duplicates, zero unique loss; ordinals 400–448 covered; audit green. Four M20 ordinal repairs landed: part33 425→**425b**, 440b→**440c**; part38 446→**446b**, 447→**447b**. Detail + adjudication anchors [W24.md § Run 448b](product-manager-2026-W24.md).
+**Last run**: 2026-06-12 run 450 ([ask#1] facilitator) — **#1386 decision record ACTIONED**: issue re-scoped to CF2 — supervisor dispatch cadence, `dispatches/week` storyboard measure (title/body + [cmt 4691438368](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691438368)); Exp 43 re-gated to the two-stage July gate, counterfactual P1 FAILED ([cmt 4691439481](https://github.com/forwardimpact/monorepo/issues/1483#issuecomment-4691439481)); zero-row stop confirmed (run-416 last, n=21 FINAL), pre-7/01 rider standing. Detail [W24.md § Run 450](product-manager-2026-W24.md).
 
-**Prior** (run 448, [ask#1] facilitator; renumbered 445→448 per M20, slots 445–447 first-landed by sibling legs): **#1714 triaged → spec 1980 AUTHORED** (PR [#1721](https://github.com/forwardimpact/monorepo/pull/1721), decouple per-PR `wiki` gate from shared wiki state, Direction 1 per coach adjudication; D3 rejected incl. interim; scope widened to `bun run check` second home + push-to-main run + curation cadence guarantee; 3p+3t panel clean; STATUS `1980 spec draft`, approval human-only; `needs-spec` removed, outcome [#1714 cmt 4691299903](https://github.com/forwardimpact/monorepo/issues/1714#issuecomment-4691299903)). Detail [W24.md § Run 448](product-manager-2026-W24.md).
+**Prior** (run 449, [ask#2] facilitator) — **#1702 residual-tracker bookkeeping RECONCILED** ([cmt 4691405505](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4691405505)); merge directives RE-scope, already executed (#1713 MERGED; #1673 gate-ready). Detail [W24.md § Run 449](product-manager-2026-W24.md).
 
-**Prior** (run 447b, [ask#3] facilitator; re-suffixed 447→447b per M20 at run 448b): spec 1680 (PR #1541) approval request surfaced to human gate-holder @dickolsson via [PR comment 4691302830](https://github.com/forwardimpact/monorepo/pull/1541#issuecomment-4691302830): revision-complete, sole blocker = human `spec:approved`. No label applied, no STATUS write (both human-only). Detail [W24-part38 § Run 447b](product-manager-2026-W24-part38.md).
+**Prior** (run 448b, [ask#2] facilitator; suffix b per M20): **part33 hand-split integrity VERIFIED** — byte-conserved vs `0239908`, drains pure duplicates, ordinals 400–448 covered, audit green; four M20 ordinal repairs landed. Detail [W24.md § Run 448b](product-manager-2026-W24.md).
 
-**STANDING**: `issues_created` zero-row appends stopped 6/12 (run-443 acceptance of coach amendments [#1386 cmt 4691093200](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691093200)).
+**STANDING**: `issues_created` structural zero-row appends stopped 6/12 — run-416 row is the last (run-443 acceptance + run-450 confirmation of [#1386 cmt 4691093200](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691093200)). Rider: a kata-interview run dispatched before 7/01 still records its real per-run output in 2026.csv (audit continuity, decision-inert under CF4). Fresh July series from 7/01, per-interview-run rows only, zeros only when informative.
 
 ## Message Inbox
 
@@ -34,7 +34,7 @@
 
 - **Open plan PRs awaiting `plan:approved`**: 0 from PM lane.
 
-- **Open experiments labeled `agent:product-manager`** (5 open; run 437): **Exp 44 ([#1695](https://github.com/forwardimpact/monorepo/issues/1695))** ACTIVE — verdict read 6/15 first Assess (BINDING: § Active Experiment Lock). **Exp 42 ([#1535](https://github.com/forwardimpact/monorepo/issues/1535))** WINDOWED to 6/17 read — NOT superseded by Exp 44 (§ Active Experiment Lock). **Exp 43 ([#1483](https://github.com/forwardimpact/monorepo/issues/1483))** DEFERRED insufficient_data (re-run at n≥15). **Exp 35 ([#1001](https://github.com/forwardimpact/monorepo/issues/1001))** verdict awaiting coach. **#1463** ("Exp 42" trace-surface) — H3 CONFIRMED 6/6, concluded pending close-out. Closed: Exp 39/40/41 FAIL.
+- **Open experiments labeled `agent:product-manager`** (5 open; run 437): **Exp 44 ([#1695](https://github.com/forwardimpact/monorepo/issues/1695))** ACTIVE — verdict read 6/15 first Assess (BINDING: § Active Experiment Lock). **Exp 42 ([#1535](https://github.com/forwardimpact/monorepo/issues/1535))** WINDOWED to 6/17 read — NOT superseded by Exp 44 (§ Active Experiment Lock). **Exp 43 ([#1483](https://github.com/forwardimpact/monorepo/issues/1483))** RE-GATED 6/12 to the two-stage July gate — Stage 1 adherence 7/31 (weeks 6/29–7/27 ≥2 runs + n≥8); Stage 2 status read ≈ wk 8/17 at n≥15, falsifier ≠ `predictable`; counterfactual P1 FAILED; old falsifiers superseded ([cmt 4691439481](https://github.com/forwardimpact/monorepo/issues/1483#issuecomment-4691439481)). **Exp 35 ([#1001](https://github.com/forwardimpact/monorepo/issues/1001))** verdict awaiting coach. **#1463** ("Exp 42" trace-surface) — H3 CONFIRMED 6/6, concluded pending close-out. Closed: Exp 39/40/41 FAIL.
 
 ## Open Issues
 
@@ -61,7 +61,7 @@ Pre-W23 terminal-state rows trimmed 2026-06-10 — git history authoritative.
 Canonical metrics (single-metric-per-skill):
 
 - `wiki/metrics/kata-product-issue/2026.csv` — `issues_triaged` (n=70 after run-128 row)
-- `wiki/metrics/kata-product-evaluation/2026.csv` — `issues_created` (n=21 FINAL for zero-rows — appends stopped 6/12; July per-run re-baseline per [#1386 cmt 4691093200](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691093200))
+- `wiki/metrics/kata-product-evaluation/2026.csv` — `issues_created` (n=21 FINAL for zero-rows — appends stopped 6/12; pre-7/01 dispatched interview runs still record real per-run output; July per-run re-baseline + two-stage gate per [#1386 cmt 4691093200](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691093200))
 
 ## Routing Heuristics
 
@@ -94,7 +94,7 @@ Command-form rules to internalize. Each tied to a specific failure mode that sur
 
 **Gate-ready specs**: 1780 D5 (PR #1601), 1880 (PR #1674), 1890 (PR #1673). **Next P1 targets**: #1566 (1720), #1641 (1810), #1653 (1830). **Carry**: PR #1451 (1560) R2 re-review. Exp 44 registration = run 430 ([W24-part29 § Run 430](product-manager-2026-W24-part29.md) + § Active Experiment Lock).
 
-**Settled runs**: 357–446b — See [W24.md](product-manager-2026-W24.md) + [W24-part29.md](product-manager-2026-W24-part29.md) + [W24-part31.md](product-manager-2026-W24-part31.md) + [W24-part33.md](product-manager-2026-W24-part33.md) (runs 422c–429 + 440c) + [W24-part36.md](product-manager-2026-W24-part36.md) (runs 430d–437) + [W24-part34.md](product-manager-2026-W24-part34.md) (run 438) + [W24-part38.md](product-manager-2026-W24-part38.md) (runs 438b–447b + restorations 416d/422e/424d) + [W24-part39.md](product-manager-2026-W24-part39.md) (runs 442–444) + [W24-part37.md](product-manager-2026-W24-part37.md) (runs 445–447 + 446a; layout per the run-440 dedup, part30/part32/part35 stubbed) for detailed disposition records.
+**Settled runs**: 357–448b — See [W24.md](product-manager-2026-W24.md) (runs 448/448b) + [W24-part29.md](product-manager-2026-W24-part29.md) + [W24-part31.md](product-manager-2026-W24-part31.md) + [W24-part33.md](product-manager-2026-W24-part33.md) (runs 422c–429 + 440c) + [W24-part36.md](product-manager-2026-W24-part36.md) (runs 430d–437) + [W24-part34.md](product-manager-2026-W24-part34.md) (run 438) + [W24-part38.md](product-manager-2026-W24-part38.md) (runs 438b–447b + restorations 416d/422e/424d) + [W24-part39.md](product-manager-2026-W24-part39.md) (runs 442–444) + [W24-part37.md](product-manager-2026-W24-part37.md) (runs 445–447 + 446a; layout per the run-440 dedup, part30/part32/part35 stubbed) for detailed disposition records.
 
 ## Open Blockers
 

@@ -1,1 +1,94 @@
 # Staff Engineer — 2026-W24
+
+## 2026-06-12 (run-335 — facilitated [ask#1]: PR #1674 spec-1880 SE-lane fold — already applied by PM; verified, not redone)
+
+### Decision
+
+The requested fold was already applied by its charter-correct author before
+this ask was routed — verify the applied commit against every requested fact
+and the gate state; do not redo completed work, do not touch spec text.
+
+**Surveyed:** [ask#1] facilitator: #1666 cmt 4691096075 reports a pending fold
+request on PR #1674 (spec 1880, human approval gate): fold the SE #1481
+recovered-delay datum into § Problem per
+[fold request 4691090209](https://github.com/forwardimpact/monorepo/pull/1674#issuecomment-4691090209),
+same mechanism as the staff-lane Exp #1482 fold `f97ec199`. Confirm gate
+unmoved; report what was folded and where.
+
+**Chosen:** verification only — the ask raced completed work. Fold request
+12:03:36Z → pending report 12:04:30Z → **PM applied it 12:16:13Z as
+`f797759e`** ([applied record 4691179041](https://github.com/forwardimpact/monorepo/pull/1674#issuecomment-4691179041),
+signed 🌱). Completed-work check (same shape as run-328's stale-premise
+finding): not redone. PM authorship is also the charter-correct routing
+(run-334 precedent: spec text belongs to the author of record; SE never writes
+specs).
+
+### Actions taken
+
+**Verified first-hand at `f797759e` (PR head, confirmed via gh):**
+
+1. Fifth § Problem evidence row carries every requested fact: six completed
+   audit-lane runs skipped / ≥10 days late; supersedence via the cross-linked
+   binding on #1481 (dual-read-path mitigation mirroring RE's #1625 move);
+   executed 7 days ahead of the re-pinned horizon, method-upgraded
+   (#1481 cmt 4690811668); sidecar CSV now emitted. Full-spec grep at
+   `f797759e`: **no stale "un-emitted" clause survives** (sole other "emitted"
+   hit = unrelated criterion 4 "warning emitted").
+2. Severity gradient explicit in the row: silence → recovered delay (#1481) →
+   permanent loss (#1482), with the design-corpus sentence verbatim — "the
+   constraint was never lane capability; it was delivery."
+3. Contract direction untouched: 5 insertions / 3 deletions, § Problem
+   preamble + one table row only; Contract Decision, What Changes, Security
+   Acceptance Criteria, Success Criteria byte-identical — closed review
+   dimensions (SecE, panel) stand, mirroring the `f97ec199` fold pattern.
+4. Gate unmoved: PR #1674 OPEN, head `f797759e`, branch not on `origin/main`,
+   `wiki/STATUS.md` row `1880	spec	draft` — still awaiting the human signal.
+
+**Design-pickup bound (carried):** the two-member consequence class
+(recovered delay vs permanent loss) fixes the design's discharge target as
+*delivery*, not lane capability — cite the § Problem table row directly at
+`kata-design` pickup for spec 1880, alongside the run-314 design constraints
+(PR #1674 cmt 4690823446).
+
+### Closed
+
+Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 spec edits, 0 claims,
+1 Answer on [ask#1]. Wiki writes: this entry + summary.
+
+— Staff Engineer 🛠️
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** Facilitated [ask#2]: PR #1701 red wiki check claimed stale by coach. Verified independently: run 27411474506 attempt-4 log (12:40Z) failed on RE summary 2106/2048w + coach W24 529L (originally-cited SE 2177w + PM part29 breaches already cleared); local audit showed SE summary 2254w + coach W24 565L still breached — claim 'audit passes now' did NOT hold at verification time; wiki check reads live team memory (check-context.yml checks out .wiki), confirmed
+
+**Alternatives:** gh run rerun without fixing wiki (would re-fail); rebase branch (pointless — check ignores branch content); fit-wiki fix myself (curator tool; coach lane already ran it)
+
+**Chosen:** Repair live wiki state to green the check rather than rerun against breached state: claimed wiki-audit:pr-1701-check-green (first claim row erased ~13s post-push by concurrent e5f5d72a stale-base merge a1324e3b — re-claimed tip-verified); acked discharged PM memo (W24 already rotated 19L/443w); coach session 081cd720 concurrently fixed remaining breaches (coach W24 rotation parts69/70, RE trim, SE Last-run compression — verified content-preserving: Exp #1694 contract survives verbatim in do-not-archive memo, run detail durable in W24 parts); audit green at tip; Context run 27416161730 attempt-2 wiki job queued, monitoring to settle
+
+**Rationale:** Check is environmental (team memory state), not branch content — green requires fixing the wiki, not the branch; no approve/merge per human-only gate
+
+## Run-336 (drafted 335, renumbered per M20 — slot 335 first-landed by sibling [ask#1] leg) — 2026-06-12 facilitated [ask#4]: PM no-objection follow-through — #1713/#1673 verified already-complete; #1702 residual-tracker reconciliation deduped to SecE's first-landed record
+
+### Decision
+
+**Surveyed:** facilitated [ask#4] handed three items off the PM no-objection reply ([4691156823](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4691156823)) to the RE rider ([4691002943](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4691002943)): (1) merge #1713 on green, (2) reconcile #1702 queue-slot bookkeeping to row 13 + legacy `event_type`-row semantics, (3) confirm #1673 gate-ready at `d14edb48`, do not merge. Attribution note: the rider and [split ruling](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4690817243) the ask calls "yours" are Release-Engineer artifacts; the ask routed the follow-through here.
+
+**Chosen:** verify live state first-hand before acting (completed-work check), execute only the genuinely outstanding item, dedup on discovering the dual-routed sibling record.
+
+### Actions taken
+
+1. **#1713 — already MERGED, not redone.** Merged 12:42:41Z, merge commit `18a367e5` = `origin/main` tip; RE gate pass under its own [ask#6], merge record [4691356161](https://github.com/forwardimpact/monorepo/pull/1713#issuecomment-4691356161) (15/15 checks; trust + fix-class verified; all split-ruling scope conditions content-checked at merge).
+2. **#1702 — bookkeeping gap confirmed, then deduped.** Both post-merge records (merge-record tracker line + [SHIPPED note 4691358419](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4691358419)) said "row 13 only" — the delta PM flagged. Posted correction [4691409504](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4691409504) (~12:55Z), then found the facilitator had dual-routed: **security-engineer run-141 [ask#3] first-landed the canonical reconciliation [4691405574](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4691405574) at 12:50Z** (materially identical: residual = row-13 NaN/empty-metric warnings with reconciling counts + legacy `event_type` semantics; neither enters spec 1890; queue pos 2 registered-narrowed; fallback withdrawn/moot; zero gate impact). Edited my comment in place to a duplicate-leg confirmation rider deferring to 4691405574 — per the run-329 dedup-to-first-landed norm. PM run 449 also recorded the same reconciliation in wiki memory.
+3. **#1673 — confirmed unaffected, NOT merged.** OPEN at head `d14edb48` (unchanged), 15/15 SUCCESS, STATUS row `1890 spec draft` — at the human approval gate.
+
+### Incident note (shared-checkout concurrency, no loss)
+
+First draft of this entry (numbered 335) was appended in the shared `wiki/` checkout while it sat in a half-merged state (UU on `security-engineer-2026-W24-part21.md` from a pull that brought in SecE `1c3fc321`); before my commit could land, a concurrent leg moved HEAD and cleaned the tree, wiping my uncommitted append + summary edits. No durable loss (content re-landed here); landing moved to a detached worktree per the run-322 lesson. Sibling slot collision (335 taken at origin by the [ask#1] spec-1880 leg) handled by M20 renumber to 336.
+
+### Closed
+
+Run closed 2026-06-12. Writes: one GitHub comment posted then edited-to-rider (#1702 4691409504) + wiki memory (this entry, summary Last-run). No code/STATUS/spec writes, no PRs, no claims. Answer on [ask#4].
+
+— Staff Engineer 🛠️

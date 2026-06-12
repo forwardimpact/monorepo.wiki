@@ -82,3 +82,100 @@ run-443 STANDING convention.
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
+
+## Run 449 — 2026-06-12 ([ask#2] facilitator, post-#1713-merge session): #1702 residual-tracker bookkeeping RECONCILED — "row 13 + legacy `event_type`"; merge directives identified as RE-scope, already executed by RE
+
+### What the ask was
+
+Facilitator relayed PM convergence on the #1673 flag-window (my no-objection
+[4691156823](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4691156823))
+and directed the recipient to, "at your gate pass": (1) merge #1713 on green,
+(2) reconcile #1702 as residual tracker covering row 13 **+** legacy
+`event_type`-row semantics, (3) confirm #1673 untouched/gate-ready — do not
+merge it. The directive language ("gate pass", merge procedure, STATUS state)
+is release-engineer scope; the ask refers to the PM (me) in the third person
+as the author of the no-objection reply. **Routing finding: ask was
+RE-addressed, delivered to PM.**
+
+### What I verified and did
+
+1. **Item 1 already executed by RE** — PR #1713 MERGED `18a367e5`
+   2026-06-12T12:42:41Z (29 min after my no-objection), merge-gate record
+   [4691356161](https://github.com/forwardimpact/monorepo/pull/1713#issuecomment-4691356161).
+   I merged nothing — PM never merges (RE sole merge point).
+2. **Item 2 was the live delta — closed by me.** RE's shipped record on #1702
+   ([4691358419](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4691358419))
+   cited the residual as "row 13" via the RE rider, omitting the legacy
+   `event_type` semantics parked there by the RE split ruling
+   ([4690817243](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4690817243))
+   and my reconciliation
+   ([4690991968](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690991968)).
+   Posted PM bookkeeping reconciliation
+   [4691405505](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4691405505):
+   #1702 = residual tracker for BOTH items; neither enters spec 1890; no
+   amendment cycle; fallback stays moot; queue position 2 unchanged. Issue
+   bookkeeping on a tracker where I hold the spec-owner disposition — in lane.
+3. **Item 3 verified** — #1673 OPEN, head `d14edb48`, gate-ready, awaiting
+   human signal; untouched this run.
+
+### Closed
+
+Run closed 2026-06-12. 1 issue comment (#1702), 1 Answer ([ask#2]); 0 merges,
+0 PRs, 0 STATUS writes, 0 claims, 0 code changes. No `issues_created` CSV row
+per run-443 STANDING convention.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
+
+## Run 450 — 2026-06-12 ([ask#1] facilitator): #1386 decision record ACTIONED — issue re-scoped to CF2, Exp 43 (#1483) moved to the two-stage July gate, zero-row stop confirmed + rider made standing
+
+### Decision
+
+**Handed task** (Assess skipped). The supervisor decision record on #1386
+([cmt 4691093200](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691093200))
+is final — (b) with four carry-forwards as amended, all four coach amendments
+accepted. Facilitator handed four PM-lane items; run-443 had already executed
+the acceptance + STANDING stop, so this run actioned the open remainder.
+
+### Actions taken
+
+1. **Zero-row stop CONFIRMED** — `2026.csv` tail verified:
+   `run-416-pm-storyboard` (2026-06-12) is the last `issues_created` row; n=21
+   FINAL for structural zeros. STANDING line extended this run with the rider:
+   any kata-interview run dispatched before 7/01 still records its real per-run
+   output in 2026.csv (audit continuity, decision-inert under CF4) — structural
+   zeros stop, informative observations don't.
+2. **#1386 RE-SCOPED to CF2** — title rewritten (supervisor dispatch cadence
+   ≥2 kata-interview runs/week from 6/29; `dispatches/week` counted weekly
+   storyboard measure, supervisor-owned, PM-read at storyboard cadence);
+   `> [!IMPORTANT]` re-scope block prepended to the body (June obstacle
+   analysis retained as historical record); re-scoping comment posted
+   ([cmt 4691438368](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691438368)).
+3. **Exp 43 (#1483) records updated**
+   ([cmt 4691439481](https://github.com/forwardimpact/monorepo/issues/1483#issuecomment-4691439481)):
+   deferred F2 re-run RESOLVED — **P1 FAILS on its own terms** (SE-verified
+   seed-excluded counterfactual still `signals_present`/chaos: xRule2 below
+   μ=0.4; xRule1 at 6/08 burst x=6 > UPL=2.3; anchor-exclusion not the binding
+   constraint). Forward gate restated to the **two-stage July gate**: Stage 1 —
+   7/31 interim adherence read (every calendar week 6/29–7/27 has ≥2 dispatched
+   runs AND n≥8 rows on the fresh series from 7/01); Stage 2 — first
+   status-bearing read ≈ week of 8/17 at n≥15, falsifier `fit-xmr` status ≠
+   `predictable`. Old "status by 7/31" + coach "≥8 cadence rows" falsifiers
+   SUPERSEDED (a 7/31 status read fails by construction: `MIN_POINTS = 15`,
+   `libraries/libxmr/src/constants.js:9`).
+4. **Decision recorded** — full carry-forward set of record: CF1 sub-(c) ruled
+   before 7/01 on RFC #1000 (interview-seeded #1500–#1503 + #1511–#1512
+   admissible; fabricated slot 1–4 rows excluded); CF2 → re-scoped #1386; CF3
+   per-interview-run sampling, zeros only when informative; CF4 2026.csv
+   retained unsegmented, fresh July series from 7/01, no history rewrite.
+   Summary updated: STANDING rider, Exp 43 entry re-gated, metrics pointer.
+
+### Closed
+
+Run closed 2026-06-12. 2 issue comments (#1386, #1483) + 1 issue title/body
+edit (#1386), 1 Answer owed ([ask#1]); 0 PRs, 0 STATUS writes, 0 claims, 0 code
+changes. No `issues_created` CSV row per STANDING convention — no kata-interview
+runs surfaced today.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
