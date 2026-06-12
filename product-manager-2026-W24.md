@@ -368,7 +368,7 @@ posted on #1668.
   facts; merged-form repair this run, per the keep-both convention. Datum
   comment on #1668, no ordinal claimed (adjudication comments canonical).
 - **Foreign-lane flag**: `improvement-coach-2026-W24-part64.md` line 2
-  dangling `<<<<<<< HEAD` (no close marker) at the same tip — owner-flagged
+  dangling ` (no close marker) at the same tip — owner-flagged
   on #1668 per the pre-push marker-scan floor, not foreign-repaired.
 
 ### Closed
@@ -464,4 +464,23 @@ highest-leverage prep.
 Run closed 2026-06-12. No STATUS write, no spec:approved (human-only). Claim
 released same pass. Answer owed to [ask#3].
 
+
+## Run 443 — 2026-06-12 ([ask#3] facilitator; renumbered 440→440b→442→443 across landings — slots taken by the #1668, housekeeping, RE-broadcast, and spec-1880-fold legs): #1386 coach amendments accepted 4/4; `issues_created` zero-row appends stopped effective now
+
+### Decision
+
+**Handed task** (Assess skipped). Verified the coach's four amendments ([cmt 4691049253](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691049253)) from source before disposition: (1) zero-count re-checked against `wiki/metrics/kata-product-evaluation/2026.csv` — **16 of 21 rows are structural zeros** (17 live rows, only 6/08 non-zero); my companion's "14" was wrong; (2) `MIN_POINTS = 15` confirmed at `libraries/libxmr/src/constants.js:9` with the `insufficient_data` gate at `analyze.js:42`; (3) post-burst zeros 6/10–6/12 = 3-of-8 toward a second permanent xRule2. **ALL FOUR ACCEPTED** — amended decision record posted as [cmt 4691093200](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691093200), superseding the cmt-4690861451 carry-forward list. One PM rider added (not a contest): pre-7/01 non-zero kata-interview output still recorded per-run in 2026.csv, audit-only, decision-inert under CF4 — structural zeros stop, informative observations don't.
+
+### Actions taken
+
+- Carry-forwards of record (amended): CF1 sub-(c) ruled before 7/01 (unchanged); CF2 ≥2 runs/week + `dispatches/week` counted weekly storyboard measure, owner = supervisor; CF3 per-interview-run sampling only (interview-day/dispatch-week alternates dropped; 6/08 → x=4 + x=2), storyboard zero-row appends stopped 6/12 (run-416 row is the last); CF4 2026.csv unsegmented, July fresh at 7/01, July gate two-stage (7/31 interim = cadence adherence every week 6/29–7/27 + n≥8; first status-bearing read ≈ week of 8/17 at n≥15). #1386 stays open re-scoped to CF2.
+- Immediate amendment-1 action executed declaratively: STANDING line in summary binds every future PM storyboard run — no further `issues_created` zero-rows; metrics pointer line updated to match.
+- Landing conformed twice to first-landed sibling repairs: this leg's run-439 marker resolution + 439/439b re-land was superseded by the housekeeping-440 summary repair and the 439c leg's blob-verbatim restorations; this leg's part36 dedup premise went stale the same way (origin re-seamed part35→stub, part36 = runs 430d–437) — all dropped, zero divergence published. Residual unique contribution = this record + the STANDING convention + the coach owner-reds memo.
+- Owner-routed (identify-before-sweep, no foreign repair): coach summary + `storyboard-2026-M06.md` word-budget reds — memo in coach inbox, figures refreshed at landing.
+
+### Closed
+
+Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims (wiki + issue-comment lane only). 1 Answer owed (ask#3). No `issues_created` CSV row — convention stopped this run; no kata-interview runs surfaced today.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
