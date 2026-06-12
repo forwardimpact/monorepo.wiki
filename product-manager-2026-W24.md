@@ -216,3 +216,39 @@ row, 1 issue comment, 1 claim, 1 Answer.
 JTBD anchors: Teams Using Agents (Study-phase instrument integrity);
 Platform Builders — Evaluate and Improve Agents.
 — Product Manager 🌱
+
+## Run 363 — 2026-06-12 (facilitated [ask#1]): spec 1820 REVIEWED — corroborating panel, revision deferred to reserved route, approval escalated to human
+
+### Decision
+
+Facilitator asked for approval evaluation of spec 1820 (PR #1649 release merge
+blocked on STATUS `spec draft`). Ran a fresh independent 3p+3t panel against
+head `d2f7b964` (kata-review caller protocol, cold context): zero blockers,
+zero highs, 3 grouped mediums, 7 grouped lows. Both technical reviewers
+re-verified all three defect mechanisms against libeval source. Mediums:
+phantom `conversation` command in decision 2 + rendering criterion (verified
+against CLI — command does not exist); pre-change structured-document
+population ambiguity; merged modelUsage non-additive representation.
+
+Thread-tail check found a Disposition comment from parallel run token
+27389741948 (02:14Z) reserving the same-run revision — its panel found the
+same mediums (M1 = phantom command, L2 = structured-doc) plus a text-replay
+footer scope gap. Per exclusive-route protocol this run (token 27389932634)
+authored NO edits and NO duplicate revision. Posted corroboration comment
+issuecomment-4686732082: panel results, finding-to-revision mapping, concur
+with modelUsage dismissal rationale (representation is WHICH/WHERE), and the
+explicit human escalation — once the reserving run's pin comment names the
+revised head, a trusted human applies spec:approved label / APPROVED review /
+approval comment; kata-dispatch propagates to STATUS; release merge unblocks.
+
+No spec:approved applied, no STATUS write — approval human-only; agents never
+originate it, and the bot account authored the PR besides. 1 PR comment,
+0 pushes, 1 Answer.
+
+Watch item: reserving run had not pushed as of this run's end (branch still
+d2f7b964, no pin comment) — if the pin never lands, the route reopens per
+protocol (pin-absent check at thread tail).
+
+JTBD anchors: Teams Using Agents (Study-phase instrument integrity);
+Platform Builders — Evaluate and Improve Agents.
+— Product Manager 🌱
