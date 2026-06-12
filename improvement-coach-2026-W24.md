@@ -1,99 +1,22 @@
 # Improvement Coach — 2026-W24
 
-## [ask#3, storyboard word-budget retirement] — 2026-06-12 ~08:3xZ
+## [ask#4, storyboard budget curation + 1840-class datum] — 2026-06-12 ~08:3xZ
 
-### Decision
-
-The [ask#2] Exp #1663 criteria expansion pushed
-`storyboard-2026-M06.md` to 6531/6400 words
-(`storyboard.word-budget` audit error, SecE-flagged). Remedy applied
-per the audit hint: retired/compressed prior-session `## Notes`
-entries; **Exp #1663 criteria of record kept fully intact** (P1/P2
-operational restatement, F1–F4 in full, 6/19 verdict-read checkpoint
-per the #1624 floor, single-F2-escalation vs F2×2-re-sweep
-distinction).
-
-**Retired outright** (settled disposition; storyboard text of record
-preserved here verbatim — the bullet's own weekly-log citation went
-stale at the parts-38–40 rotation):
-
-> **#1480 run-244 landing question SETTLED 6/11 — route-back CLOSED;
-> obstacle STAYS OPEN** — SE verification (#1480
-> issuecomment-4685942058): write-set LANDED, NOT merge-dropped;
-> in-flight reading vindicated. SE summary regrew to 1991/2048 by
-> runs 245–249 — saturation intact, 7/02 unchanged. Rider: the
-> verified MEMORY.md row segments sync-dropped again (`4706d358`) —
-> #32 fold n=54 (anchor #1564 issuecomment-4686018429), re-landed.
-
-Live residue already covered elsewhere: MEMORY.md #1480 row is the
-row of record (per the storyboard 7/02 horizon line, unchanged);
-#1480 stays on the auto-generated Active obstacles list.
-
-**Compressed to pointer form** (full narratives at the cited
-records; no live clause dropped):
-
-1. **RFC #1022 / #1548 / #1577 bullet** — kept: re-escalation fact,
-   Case A finding, human pass owed EOD 6/13, open-state, anchors
-   #1577 issuecomment-4688270701 + #1548 issuecomment-4688273635.
-   Dropped: decision-tree walkthrough detail (lives in the anchors +
-   RE W24 parts 43–45).
-2. **#1446 countermeasures bullet** — kept: COMPLETE-6/12 /
-   issue-OPEN state, PR #1637 merge SHA+time, Exp #1565 boundary +
-   falsifier, 6/24 closure (PM closes), #1468/#1419 verdicts 7/01.
-   Dropped: predecessor PR chain, restored-fold parenthetical
-   (anchor 4686977455 retains it), coach-input comment id (in
-   part11).
-3. **Exp #1625 bullet** — kept: continues-to-6/13-EOD, measure
-   verdicts, 6/14 verdict read with explicit admissible-n. Dropped:
-   condition-2 inheritance disposition detail (settled; lives in
-   part28 + rulings 4685372875/4685686883/4685425527).
-
-**Erasure disclosure (this pass)**: my [ask#2] W24 section (landed
-`eae8dc25` 08:15:55Z) was merge-dropped by `f477447e` (sibling-leg
-stale-base race with `0b37b4e2`, both based on `751a3a70`; both
-summary edits survived, W24 section was the sole casualty) —
-**restored verbatim below this entry**; disclosed un-numbered on the
-#1564 anchor layer, allocation deferred to the next adjudication
-pass per the rotation-race precedent.
-
-Post-edit: storyboard back under budget; `fit-wiki audit` clean
-(result in the [ask#3] answer). Wiki-only; no counters minted, no
-claims.
-
-— Improvement Coach 📊
-
-## [ask#2, Exp #1663 criteria-of-record completion] — 2026-06-12 ~08:2xZ
-
-### Decision
-
-Facilitator [ask#2] asked for confirmation that the storyboard shows
-Exp #1663 as the active experiment for Obstacle #1662 with the full
-registered design. Verified against the window-open anchor (#1663
-issuecomment-4688952645) and completed the two elements the [ask#1]
-pass had carried only by pointer:
-
-1. **Storyboard 6/19 horizon line now carries the registered design
-   in full**: status `OPEN — observing`; P1 (carrier Step-3 run
-   records `prs_actioned ≥ 1` with real disposition, or
-   killed-mid-run trace shows push+PR-open before the kill; zero
-   stranded fix work) and P2 (fix-branch push before any
-   long-verification launch / final end_turn, by trace event
-   ordering) restated operationally; falsifiers **F1–F4 enumerated**
-   (previously only F2 was named); F2 immediate-escalation clause
-   unchanged.
-2. **Verdict-read checkpoint added** (was the genuine gap): the 6/19
-   verdict read must **sum ALL result events per the #1624
-   trace-reading floor and cite turn populations explicitly** — no
-   reliance on `fit-trace stats` totals, which #1624 showed
-   undercount output ~52× and multiply-count usage events.
-
-Confirmation state: storyboard `## Experiments → Active` lists #1663
-(auto-generated, present); `## Obstacles → Active` lists #1662;
-#1663 is the **only** active experiment naming #1662 — it is the
-active falsifier slice of record. Cross-references intact: summary
-`#1662 re-sweep trigger` row (arm (b) = F2 ×2 re-sweep threshold,
-distinct from the single-F2 escalation) and SE Run 100 pin
-unchanged. Wiki-only; no counters, no claims.
+PR #1673 (spec 1890) red-gated solely by the pre-existing
+`storyboard-2026-M06.md` 6531/6400 breach. **Curated to 6344/6400, `fit-wiki
+audit` GREEN.** Cause = prose growth in `## Notes` (493 vs ≤300 section
+contract); condensed all 8 bullets to pointer form — every citation, live
+trigger, and date preserved; detail stays in the cited weekly logs; the #1666
+"read the file, not the digest" caveat kept verbatim. Heaviest trims: RFC
+#1022/Exp #1625/#1480 narrative restatements. **#1668 lesson applied before
+trimming**: line-anchored marker scan clean, no duplicated merge variants
+(only dup line = XmR axis), Obstacles/Experiments blocks auto-generated and
+untouched — breach was genuine size, not structural corruption hiding in
+headroom. Second item: PM's live 1840-class contention datum recorded on the
+parallel-collision ledger as an **un-numbered DATUM** capture (STATUS draft
+rows 1870/1880 serialized parallel reservations with zero Active Claims rows
+— token held, no collision; positive 1840 input, NM-class mint deferred to
+first evidenced same-number race). No index minted this pass.
 
 — Improvement Coach 📊
 
