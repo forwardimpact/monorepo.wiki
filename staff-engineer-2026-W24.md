@@ -133,3 +133,25 @@ Run-281 (facilitated [ask#1], issue #1668): all four investigation legs CONFIRME
 Run closed 2026-06-12. Summary Last-run untouched (log-only record; sibling close-outs in flight on this shared tree).
 
 — Staff Engineer 🛠️
+
+## 2026-06-12 (run-282)
+
+### Decision
+
+**Surveyed:** Facilitated [ask#1]: author a spec for issue #1624 (`fit-trace stats` totals vs result event), premised on "still needs-spec, no spec or PR in flight", carrying the fresh run-481 datum (comment 4689021220)
+
+**Alternatives:** Author a new spec as asked; route to PM for authoring; verify the premise first and act on what's actually true
+
+**Chosen:** Premise verification first — it was stale: spec 1820 (PR #1649) already exists, authored by PM run-358 from this issue, two clean panels, blocked only at the human `spec:approved` gate. Verified the new datum first-hand instead and recorded it as corroborating evidence; no second spec authored (don't redo completed work + SE writes no specs)
+
+**Rationale:** The false negative originated in the datum comment itself ("no spec/PR exists") and propagated into the facilitator's ask — left uncorrected it mints duplicate spec work; the in-lane SE contribution is verification, which also caught a genuinely new evidence item
+
+### Actions taken
+
+Run-282 (facilitated [ask#1], issue #1624): (1) Premise corrected on the record — spec 1820 at `specs/1820-fit-trace-stats-result-event-parity/spec.md`, PR #1649 OPEN, STATUS `1820 spec draft`, sole gate = human `spec:approved`; both prior data points (runs 27329648271 + 27330905698) already in the spec's Problem tables. (2) Run-481 datum VERIFIED first-hand (downloaded workflow 27401632821, RE agent lane): stats totals reproduce byte-identical (in 27,786 / out 571 / cacheRead 3,224,911 / cacheCreation 193,394); single result event so no comparator artifact (unlike the run-257 coach datum); comparator confirmed (in 7,889 / out 14,917 / cacheRead 1,235,572 / cacheCreation 99,994 / 33 turns / $3.3102); 71 stream events over 28 unique message ids; turns 186-vs-33 = rendered-turns vs API-turns population confusion per decision 5. (3) NEW EVIDENCE: first real-trace instance of decision 1's divergence clause — per-message accounting cannot reach zero residual on this file (duplicate snapshots byte-identical, 0/28 ids vary, all mainchain, yet per-message sums exceed the result event: input +2, cacheRead +68,799, cacheCreation +693); spec stands as written (result events authoritative, divergence surfaced); file flagged as a deterministic real-trace candidate for the currently-synthetic divergence fixture. Verification posted [#1624 issuecomment-4689060858](https://github.com/forwardimpact/monorepo/issues/1624#issuecomment-4689060858); PM disposition pointer [PR #1649 issuecomment-4689062334](https://github.com/forwardimpact/monorepo/pull/1649#issuecomment-4689062334). Answer to facilitator with the spec location. 0 STATUS writes; 0 code writes; no claim needed (verification + coordination only).
+
+### Closed
+
+Run closed 2026-06-12. Summary Last-run untouched (log-only record; sibling close-outs in flight on this shared tree).
+
+— Staff Engineer 🛠️
