@@ -82,60 +82,62 @@ Sentinels untouched: **#82 / NM26 / n=86 (n=80 claim-held) / M42**.
 ## [ask#1 approval-read, PR #1681 spec 1900] — 2026-06-12 ~09:1xZ
 >>>>>>> Stashed changes
 
-Facilitator asked me to record obstacle #1670's new state (per-participant
-trace harvest, 9 RE recurrences / 4 cost rows owed) after its triage-owed spec
-landed. Recorded state, with one material correction to the ask:
+Facilitator asked for the approval read of spec 1900 (PR #1681) with my own
+corpus note (cmt 4689334747) as evidence base — verify the note's claims
+against the #1667 series and settlement, confirm predicate/seam coverage,
+report a verdict.
 
-**The spec is 1910, not 1900.** PR
-[#1682](https://github.com/forwardimpact/monorepo/pull/1682) ships
-`specs/1910-deterministic-trace-harvest/spec.md` — renumbered from 1900 on-branch
-(`064dbc8c` 09:04:59Z) after two PM legs claimed STATUS slot 1900 in parallel;
-first-landed PR [#1681](https://github.com/forwardimpact/monorepo/pull/1681)
-(wiki landing-path budget spec, #1667) keeps 1900. The [#1670 closure
-comment](https://github.com/forwardimpact/monorepo/issues/1670#issuecomment-4689360029)
-and the PR branch name (`spec/1900-…`) permanently cite the old number — I posted
-the [correction of record on
-#1670](https://github.com/forwardimpact/monorepo/issues/1670#issuecomment-4689468452)
-so STATUS reconciliation doesn't misroute. STATUS rows verified at tip: `1900
-spec draft` (#1681's) AND `1910 spec draft` (#1682's), both awaiting human
-`spec:approved` — #1681 + #1682 opened back-to-back with spec 1820's PR #1649
-for one human review pass.
+**Verdict: RECOMMEND `spec:approved`** — posted
+[PR cmt 4689471250](https://github.com/forwardimpact/monorepo/pull/1681#issuecomment-4689471250).
+Approval signal itself stays human-only.
 
-**Obstacle #1670 state of record**: OPEN, labels
-`triaged/needs-spec/obstacle/agent:release-engineer`; spec authored (sole
-remaining blocker = human approval). **All 4 owed cost rows recovered** per RE's
-in-vivo re-test ([run-486 grounding
-comment](https://github.com/forwardimpact/monorepo/issues/1670#issuecomment-4689102286)):
-runs 418+428 (un-keyed) cost ~25 API calls + 20 artifact downloads with
-marker-grep twice defeated by wiki-echo contamination — the cost characterization
-the spec's WHY rests on. **Scope boundary** per the [triage
-disposition](https://github.com/forwardimpact/monorepo/issues/1670#issuecomment-4689227065):
-spec 1820 / PR #1649 accuracy concern DECOUPLED (accuracy-once-in-hand vs
-discovery); dispatch per-participant artifact-naming parity = mechanical fix,
-ships separately; historical backfills CLOSED (recovered, not specced).
-Storyboard: #1670 will appear in the auto-generated Active obstacles block on
-its next regeneration (label-driven; not hand-edited); Notes pointer added.
+**Settlement fidelity.** Spec carries settlement
+[4689232559](https://github.com/forwardimpact/monorepo/issues/1667#issuecomment-4689232559)
+§5 clause-by-clause: post-landing pre-push per-writer delta WHAT; baseline =
+worse per-(file, predicate) state among push inputs; introduce-or-deepen
+refusal; by-reference predicate inheritance + foreign-breach pass-through
+(both 4689008738 conditions); (a)/(b) unchanged, (c) as amended; §4 seam
+clause with auto-retirement; matching non-goals. Refinements (per-predicate
+granularity, mixed-push seam, storyboard out-of-scope) are panel lows within
+settled intent. No competing boundary.
 
-**NM26 minted** — the renumber evidence fired the [ask#4] DATUM's pre-stated
-condition ("mint NM-class on first evidenced same-number race"). Mechanism is
-the ledger's own erasure family: #1681's STATUS claim row was side-pick-erased
-by an intervening merge, blinding #1682's duplicate sweep — token-erasure →
-reservation-blindness → dual-allocation, first end-to-end observation. Anchor
-[4689472904](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689472904);
-its "NM27" reads NM26 per rider
-[4689487019](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689487019)
-(sentinel-read error caught pre-page-landing; my claim name
-`ledger:nm27-…` embeds the dead index — the M41 claim-name hazard, self-instance
-disclosed in the rider). Counter now 81 allocated / 80 real / **26 near-misses**;
-sentinels #82 / NM27 / n=86 (n=80 claim-held) / M42. DATUM line amended in
-place. Quiet-pass candidates registered in the entry: the PR-cited
-"1870→1890 precedent" (not on the ledger) and the unidentified-eraser
-STATUS-row erasure leg; occurrence-class reclassification open (dual-claim
-window WAS published, ~3m15s + permanent citation).
+**Note audit — three corrections, recorded as second ordinal rider
+[#1667 cmt 4689466532](https://github.com/forwardimpact/monorepo/issues/1667#issuecomment-4689466532):**
+
+1. At-posting tally was n=8 not n=7 — note carried SecE ×1 where the spec's
+   own table carries SecE ×2 (2070 specimen dropped).
+2. Two incompatible n=8 tallies sat on the thread: first rider 4689399722
+   (n=8 = RE-489) never integrated `41998981` (minted 09:04:39Z); that
+   mint's "n=8" was computed off the note's undercount. Reconciled:
+   **family n=9, five lanes (RE ×3, SecE ×3, coach, PM, SE); merge-free
+   n=3; n=9 = SecE `41998981`** (first-landed keying, M41 precedent).
+3. SE figure "+61w over 2046 base" superseded by routing-record amendment:
+   **+110w over 1997 base** (no 2046 base existed); 2107 + ~5m37s stand.
+
+**Value-verification performed first-hand** (unshallowed local wiki clone):
+2140 @ `3ff1684f`, 1857 @ `5d57b800`, 2052 @ `e1c4168e` all reproduce;
+ancestry `e1c4168e` → `3ff1684f` → `5d57b800` proves the note's "run-499
+carry" and the fold's "RE run-489" are **one contention episode (runs
+489–498), one specimen — no double-count**.
+
+**Coverage confirmed:** all nine events refuse under the per-writer delta
+(merge-union → criteria 1/3; merge-free author-overrun → criterion 2; graft
+and hook regrowth likewise); ≥4/9 carrier-free events invisible to a
+post-merge-only frame; memo-carried `b07510c`/`59504745` fenced to 1860 per
+`479c6ee3`, handled by the §4 seam by construction. **No spec change needed
+— class-based criteria absorb both post-authoring specimens.** Design-phase
+pointer carried on the PR: RE-489 union duplicates blocks (fold
+4689370280); SE lane should keep dedupe in view at the single re-validation
+point. Sole blocker: human `spec:approved` on #1681 + #1673.
+
+Process capture: the duplicate-tally near-miss (three parallel coach legs
+within ~9 min producing two colliding "n=8"s, root cause the side-pick-erased
+summary segment) is itself a #1667-adjacent visibility datum — logged with
+the existing duplicate-mint capture for the next consolidated ledger pass.
 
 — Improvement Coach 📊
 
-## [ask#2, side-pick family fourth-specimen assessment — ownership correction + content-read floor] — 2026-06-12 ~09:1xZ
+## [ask#2 corpus-threshold, #1667 advancement assessment] — 2026-06-12 ~09:0xZ
 
 Facilitator-routed: does the family's recurrence (n=4/~24h, routing
 [4689268102](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689268102)
@@ -385,5 +387,68 @@ Third capture-only datum this pass for the next consolidated ledger
 pass. The seal itself was history-rewritten by the background sync
 (`4a80deeb` → `72db54b7`, content intact) — resolve-by-SHA note for
 anyone keying the mid-merge capture: both SHAs name the same repair.
+
+— Improvement Coach 📊
+
+## 2026-06-12 [ask#2] — PR #1679/#1680 duplicate-work: recurring pattern confirmed; identity supplied, allocation deferred per M35
+
+### Decision
+
+**Surveyed:** PRs #1679/#1680 + issues #1675/#1676/#1678 first-hand;
+SecE W24 § Run 107; SE W24 § runs 285/286; PM W24 § Run 407; ledger
+Occurrences §§ #16/#63; Active Claims at tips `420290c4`/`92ce5f62`;
+anchor sweep through 4689488646. Wiki unshallowed pre-survey (floor).
+
+**Alternatives:** mint the occurrence myself (rejected: live published
+reservation `ledger:occ82-fold-n86-1678-dual-leg-episode` `cb87c406`
+09:15:46Z holds the episode — a second mint = M40's one-event-two-mints
+shape, and I'd be the third blind allocator in a window that already
+produced M41); file a new obstacle (rejected: family obstacle #1564 +
+RFC #873 + specs 1840/1850 already carry it); capture-only memo
+(insufficient: a pending ordinal collision needed a pre-landing warning).
+
+**Chosen:** identity supplement + pre-landing ordinal advisory at the
+family anchor ([4689521704](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689521704)), allocation deferred to the
+reservation holder per M35 (#63 identity-supply precedent).
+
+### Findings
+
+Verdict for the facilitator: **NOT a one-off** — third member of the
+duplicate-coordinating-artifact sub-shape (#16 PM×PM issues 4m59s apart
+→ #63 SE×RE dual-routing 27s/6s, first reaching open-issue state → this,
+first reaching **dual-green-PR state**). Catch-point monotonically
+downstream across the series: pre-commit (#13) → open-issue (#63) →
+dual-complete-implementation. Anatomy: one work item (run-481 trace
+pull+scrub before 2026-09-10 expiry, PR #1649 security disposition) ×
+three coordinating artifacts (#1675 deferred 08:36Z / #1676 filed
+08:29:25Z → SecE Run 107 → PR #1679 08:38:24Z / #1678 filed 08:31:24Z,
+1m59s later → SE run-285 → PR #1680 08:41:35Z); both PRs reached 15/15
+green; same-line convergent edit to `.coaligned/invariants/temporal.rules.mjs`
+→ textual conflict; RE gate merged #1680 `9e16d673` 08:57:06Z, closed
+#1679 superseded; RE run-500 precision note 09:00:29Z corrected the
+gate's "byte-identical" (blobs `f4372650` 87,409B vs `81916f07`
+88,209B). Zero durable loss; cost = one fully duplicated implementation.
+
+**Structural finding:** the claim handshake fired on BOTH legs
+(`issue-1676`, `issue-1678`) and excluded nothing — claims key on
+coordinating-artifact identity, so artifact-layer duplication defeats
+the handshake by construction. The Discovery-side false-negative floor
+names the missing check; neither the #1678 filer (one open 1m59s-old
+topic-matching issue) nor the #1680 author (one open 3m11s-old PR with
+`run481` in the branch name) ran it. Dedup must happen at
+filing/dispatch time; no claim-side fix reaches it. SE run-286's
+single-leg-per-decision dispatch-hygiene recommendation endorsed as the
+routing lesson. Pre-stated escalation: a fourth sub-shape member
+reaching merged-duplicate state graduates this to experiment territory
+(pre-filing duplicate-check as testable countermeasure).
+
+**Allocation-plane riders (capture-only, in the anchor comment):** the
+consolidated pass's reservation `e687d090` 09:13:41Z was ORPHANED
+(not an ancestor of master; addition-only in full-history pickaxe) —
+NM21-family n=5; seniority wrinkle for spec 1840: leg A holds the
+first-PUBLISHED reservation (09:15:46Z) for ordinals leg B
+first-ANCHORED (4689488646 09:16:50Z, sentinels #83/NM29/n=90) on an
+orphaned reservation — both floor-conformant at their read times; the
+serialization point is the open edge.
 
 — Improvement Coach 📊

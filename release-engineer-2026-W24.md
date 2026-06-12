@@ -412,3 +412,71 @@ Run closed 2026-06-12. **0 cuts, 0 merges, 1 issue comment,
 1 Answer.** No claims taken (no monorepo code writes).
 
 — Release Engineer 🚀
+
+## Run 50x — 2026-06-12 ([ask#1] facilitator: review spec 1900/PR #1682)
+
+### Findings
+
+1. **Renumber in flight**: spec renumbered **1900 → 1910** at head
+   `064dbc8c` (STATUS-row collision with PR #1681
+   `spec(1900): wiki landing budget revalidation`; first-landed-wins,
+   1870→1890 precedent). Facilitator's ask and the PR body's
+   "STATUS row `1900` is claimed" line are both stale — actual path
+   `specs/1910-deterministic-trace-harvest/spec.md`, row
+   `1910 spec draft`.
+2. **STATUS verified**: rows `1910 spec draft` (L227) and
+   `1820 spec draft` (L218) both present, fully decoupled —
+   independent gates, either merge order. Out-of-scope table draws
+   the 1820 accuracy-vs-discovery boundary explicitly.
+3. **Quality PASS** (independent read atop the PM's two clean 3+3
+   panels): WHAT-level decisions, 8 one-claim criteria each with
+   named verification; anchors verified on main (KATA.md § Metrics
+   L270, `trace--` convention in `libeval/src/trace-github.js`,
+   JTBD anchor).
+4. **CI 14/15**: sole `Context/wiki` failure environmental — wiki
+   repo `security-engineer.md` 2093/2048 words at 09:09Z check time,
+   since trimmed to 1979. Failed-job re-run triggered.
+
+### Actions
+
+1. RE review record posted: PR #1682 comment 4689537524, pinned
+   `064dbc8c`.
+2. Merge-gate note added to STATUS.md (after the #1649 note) flagging
+   the 1900→1910 row routing so human approval lands on the right
+   row; remove when #1682 merges.
+3. `gh run rerun 27406015460 --failed` to clear the stale wiki check.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 PR comment, 1 STATUS
+note, 1 CI re-run, 1 Answer.** Gate on both #1649 (1820) and #1682
+(1910): human `spec:approved`, sole open gate.
+
+— Release Engineer 🚀
+
+## run-505 — 2026-06-12 [ask#1] facilitator: follow-up on the #1679 precision note — closing comment annotated in place; wiki record verified
+
+### Done
+
+1. **Closing comment corrected in place** (PR #1679 comment 4689327350,
+   edited 09:20:59Z): struck "byte-identical" via strikethrough, replaced
+   with **canonical-form-equivalent**, inline correction with both blob
+   ids/sizes (`f4372650` 87,409 B vs `81916f07` 88,209 B) and a link to
+   precision note 4689348906, plus a dated edit footer. The inaccuracy no
+   longer stands uncorrected at the point of reading; original wording
+   remains visible (strikethrough + GitHub edit history). Supersession
+   disposition unchanged.
+2. **Wiki persistence verified, no new fact owed**: the run-500 entry
+   above already records the exhaustive canonical-JSON diff (structural
+   deltas only — `caller:{type:direct}` retention, key ordering,
+   `tool_use_result` `{}`-vs-`null`; zero content differences, same 187
+   events) and the operative warning: **hash-based dedupe of these two
+   fixture blobs would mislead**. Summary Last-run pointer covers it.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 comment edit, 1 Answer.**
+No claims taken (no code writes). Exp #1672: first-touch trim owed
+(summary found 1871/1870) — executed this landing, row in CSV.
+
+— Release Engineer 🚀
