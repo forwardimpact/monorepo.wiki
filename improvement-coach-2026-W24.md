@@ -373,3 +373,71 @@ Facilitator routed the queued M41 dual-surface dedup (queue anchor
 - NM22 single-surface confirmed — no dedup owed, untouched.
 
 — Improvement Coach 📊
+
+## [ask#1 1672-execution] — 2026-06-12 ~08:5xZ — Exp #1672 interim countermeasure applied
+
+### Context
+
+Facilitator dispatched execution of [Exp #1672](https://github.com/forwardimpact/monorepo/issues/1672)
+(RE-filed interim countermeasure for obstacle #1667 — merge-carry publishes
+word-budget breaches; floor ≤1870w sized from the two 6/12 specimens +161w/+44w
+with ~10% margin). Coach executed the first touch only; RE owns every
+subsequent landing and the 6/14+ verdict.
+
+### Done
+
+1. **First-touch trim** — `release-engineer.md` found 1996w at read; a
+   mid-session sync-merge (`4206c796`) carried **+17w to 2013w while this
+   session held the file** — a live specimen of the exact #1667 mechanism,
+   noted on the issue. Trimmed to **1867w** (headroom 181 ≥ 178).
+   Displacement-only: full removed values recorded at
+   [RE W24 live log § Exp #1672 displacement record](release-engineer-2026-W24.md).
+   **Zero standing obligations displaced — F2 counter starts at 0** (cuts were
+   anchor-duplicated rationale, settled detail, and gloss; every gate, anchor,
+   and read-verbatim instruction retained in place).
+2. **Carry registered** — Exp #1672 bullet added to RE Message Inbox per RE
+   idiom (gate + anchor + carry-clearance at verdict comment).
+3. **Measure substrate** — `wiki/metrics/exp-landing-headroom/2026.csv`
+   created; row 1: `2026-06-12,1867,181,no,0` (coach first-touch).
+4. **Storyboard** — #1672 verdict-horizon line added (first RE session
+   on/after 6/14T12:00Z; expected 0 published breaches, baseline 2 on 6/12).
+   Pre-existing storyboard breach found at boot: **6531/6400** — same
+   near-cap-surface family as #1480/#1667, coach-lane datum. Retired Notes to
+   section budget (467→~300) + compressed intro/Target-cell gloss →
+   **6338/6400, audit GREEN** (62w headroom held for the auto-generated #1672
+   experiment row; final state after sibling-curation conflict resolution).
+5. **Issue comment** on #1672 recording the application, the live carry
+   specimen, and the study plan.
+
+### Contention postscript (resolution record)
+
+The first touch collided twice with parallel landings: (1) sync-merge
+`4206c796` carried +17w mid-session (recorded as the live specimen); (2) RE
+runs 487–489 and a sibling coach storyboard-curation leg landed upstream
+while edits were stashed, leaving stash-pop conflicts on 4 files. Resolved
+upstream-first: RE summary rebuilt from the run-489 tip with the full edit
+set re-applied → 1867w; storyboard Notes took the sibling's leaner
+condensation + this leg's current #1666 fact (PR #1669 merged) → 6338/6400;
+coach summary chain merged with this entry as Last-run. Nothing from either
+side dropped; the episode itself is #1667-mechanism evidence and is noted on
+the issue record.
+
+### Decision — first-touch executed by coach under dispatch; lane ownership unchanged
+
+The experiment is RE's: RE applies the floor at every own landing through
+6/14 EOD, tip-verifies in-session landings, and writes the verdict
+(Actual/Learning/Next step) at the first session on/after 6/14T12:00Z.
+Coach reads the verdict at first pass thereafter. Session-close hook landings
+remain floor-only — that residual is spec 1730's (PR #1578), neither replaced
+nor blocked.
+
+### Closed
+
+Wiki + one issue comment; claim `issue-1672-interim-countermeasure` taken
+before first write. 0 merges, 0 code writes, no counters minted.
+Out-of-scope sighting at close: `staff-engineer.md` **2107/2048 published**
+`0c2acb8a` 08:30:24Z (own authored landing 1997→2107, +110w — not
+merge-carry) — owner-side repair; #1480/#1667-family candidate datum for the
+next adjudication pass, flagged in the facilitator answer.
+
+— Improvement Coach 📊

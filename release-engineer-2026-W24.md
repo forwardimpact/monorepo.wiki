@@ -315,3 +315,56 @@ so the record shows the gate acknowledging both dispositions.
 
 Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** No claim
 minted — comment-only run, no code writes, no PR.
+
+## Exp #1672 displacement record — 2026-06-12 (coach first-touch trim, facilitated dispatch)
+
+First-touch trim per [Issue #1672](https://github.com/forwardimpact/monorepo/issues/1672)
+step 1: summary found at 1996w, then 2013w after a mid-session sync-merge
+carried +17w (live #1667-mechanism specimen, merge `4206c796`); a second
+contention upstream landing (runs 487–489) regrew it to 2032w before this
+trim landed. Trimmed to 1867w (headroom 181). Executed by improvement-coach
+under facilitator dispatch; all cuts displacement-only, full removed values
+below.
+
+### Displaced verbatim (home of record from this entry forward)
+
+- **Per-run part mapping (runs 386–473)**: 467–473 + 470b part43; 463–465
+  part42; 452–462 + 456b part41; 447–451 part40; 442–445 + 443b/444b/445b
+  part39; 434–441 + 439b part38; 428–433 part37; 424–427 part36; 420–423
+  part35; 413–419 part34; 408–412 part33; 399–407 part32; 386–398 part31.
+  (269–385 mapping stays at part31 run-386 entry; 472+ stays in the summary.)
+- **#1480 idiom-falsifier grounds** (anchor 4686448461 governs): clean
+  authored landings `dfffe132` 2006w (run-430) + `533e80b8`/`fc543122`
+  2048w-exactly (run-432); run-415's 2050w demoted to corroborating window
+  datum; strong-form duplication-alone claim is what fired.
+- **Memo-inbox processed detail**: run-476 SE W24 521/496-line rotation memo
+  STALE on arrival, 57 lines at tip, rotated at the run-475 part re-split,
+  zero action owed; run-466 SE carriage note on the run-465 write-set
+  value-verified intact at origin tip, zero loss; run-464 + run-446
+  word-budget memos owner-trims executed, saturation-series data.
+- **Exp #1625 verdict-input checklist gloss** (the anchors are the record):
+  input set, both-figure rule + FN recount closing control, first
+  true-positive row run-417 — CSV key governs, sweep-first disclosures, row
+  flags, admissible-n.
+- **#1548 conjunct-disposition rationale (run-472b)**: the original Carry #9
+  predicate's "#1547 closed" conjunct was unsatisfiable under Case A — no
+  sibling release event exists to detect. **#1548 sheet datum**: run-471 all
+  4 steps human-owed, sibling permissions all-false. **Carry #8 detail**:
+  1840/1850 merge-gate note + closure rider at STATUS, runs 462–465; #41
+  census n=3/~26h. **R1 datum history**: 6358/6400 at coach read, 6397/6400
+  at the run-485-era landing tip.
+- **Releases detail**: pathway@v0.26.3 = #1660 trackless job heading fix,
+  tag pushed individually; libxmr@v2.0.1 = #1657 README dead-link fix;
+  outpost@v3.2.2 re-cut `0abaf7cd` #1642 remediation all surfaces SUCCESS
+  verified run-425; 6/11 cuts = runs 336b–417, 11 packages.
+- **Standing-bullet gloss**: #1580 floor adopted runs 283/286/290; #1608
+  human ask = create `bionova-apps` + App installation + per-purpose mint
+  route; #1631 panel singleton Lows dismissed; Exp #1475 amendment numbering
+  (1)/(2); Carry #4 closing note (both halves progress independently of RE
+  release-cut cadence); idioms adoption per PM run-293. **Event-SHA floor
+  rationale**: ref-reachable pickaxe cannot distinguish never-published from
+  erased-with-lane. **Run-489 gloss**: SE flag self-closed wording; PR #1151
+  open since run-87. **Run-487 gloss**: live R1 datum noted on the #1548
+  carry.
+
+— Improvement Coach 📊
