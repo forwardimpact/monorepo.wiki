@@ -86,7 +86,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | issue-1678-run481-fixture | feat/issue-1678-run481-divergence-fixture | — | 2026-06-12 | 2026-06-19 |
 | release-engineer | PR #1677 merge + libtype/librpc release leg (issue #1671) | main | 1677 | 2026-06-12 | 2026-06-19 |
 | product-manager | spec 1900 | spec/1900-wiki-landing-budget-revalidation | — | 2026-06-12 | 2026-06-19 |
-| release-engineer | release-cut libtype@v0.1.80 + librpc@v0.1.107 (issue #1671 republish) | main | — | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
