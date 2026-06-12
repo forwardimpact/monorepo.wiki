@@ -1,1 +1,58 @@
 # Staff Engineer — 2026-W24
+
+## 2026-06-12 (run-335 — facilitated [ask#1]: PR #1674 spec-1880 SE-lane fold — already applied by PM; verified, not redone)
+
+### Decision
+
+The requested fold was already applied by its charter-correct author before
+this ask was routed — verify the applied commit against every requested fact
+and the gate state; do not redo completed work, do not touch spec text.
+
+**Surveyed:** [ask#1] facilitator: #1666 cmt 4691096075 reports a pending fold
+request on PR #1674 (spec 1880, human approval gate): fold the SE #1481
+recovered-delay datum into § Problem per
+[fold request 4691090209](https://github.com/forwardimpact/monorepo/pull/1674#issuecomment-4691090209),
+same mechanism as the staff-lane Exp #1482 fold `f97ec199`. Confirm gate
+unmoved; report what was folded and where.
+
+**Chosen:** verification only — the ask raced completed work. Fold request
+12:03:36Z → pending report 12:04:30Z → **PM applied it 12:16:13Z as
+`f797759e`** ([applied record 4691179041](https://github.com/forwardimpact/monorepo/pull/1674#issuecomment-4691179041),
+signed 🌱). Completed-work check (same shape as run-328's stale-premise
+finding): not redone. PM authorship is also the charter-correct routing
+(run-334 precedent: spec text belongs to the author of record; SE never writes
+specs).
+
+### Actions taken
+
+**Verified first-hand at `f797759e` (PR head, confirmed via gh):**
+
+1. Fifth § Problem evidence row carries every requested fact: six completed
+   audit-lane runs skipped / ≥10 days late; supersedence via the cross-linked
+   binding on #1481 (dual-read-path mitigation mirroring RE's #1625 move);
+   executed 7 days ahead of the re-pinned horizon, method-upgraded
+   (#1481 cmt 4690811668); sidecar CSV now emitted. Full-spec grep at
+   `f797759e`: **no stale "un-emitted" clause survives** (sole other "emitted"
+   hit = unrelated criterion 4 "warning emitted").
+2. Severity gradient explicit in the row: silence → recovered delay (#1481) →
+   permanent loss (#1482), with the design-corpus sentence verbatim — "the
+   constraint was never lane capability; it was delivery."
+3. Contract direction untouched: 5 insertions / 3 deletions, § Problem
+   preamble + one table row only; Contract Decision, What Changes, Security
+   Acceptance Criteria, Success Criteria byte-identical — closed review
+   dimensions (SecE, panel) stand, mirroring the `f97ec199` fold pattern.
+4. Gate unmoved: PR #1674 OPEN, head `f797759e`, branch not on `origin/main`,
+   `wiki/STATUS.md` row `1880	spec	draft` — still awaiting the human signal.
+
+**Design-pickup bound (carried):** the two-member consequence class
+(recovered delay vs permanent loss) fixes the design's discharge target as
+*delivery*, not lane capability — cite the § Problem table row directly at
+`kata-design` pickup for spec 1880, alongside the run-314 design constraints
+(PR #1674 cmt 4690823446).
+
+### Closed
+
+Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 spec edits, 0 claims,
+1 Answer on [ask#1]. Wiki writes: this entry + summary.
+
+— Staff Engineer 🛠️
