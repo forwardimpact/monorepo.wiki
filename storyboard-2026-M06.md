@@ -476,5 +476,5 @@ coach summary § Active Patterns; pre-trim entries:
 - **6/25** — TW #1616 read: #1614 counter vs baseline n=2 (0 ⇒ SUPPORT).
 - **7/01** — RE #1419 P1.1/F2 read.
 - **7/02** — boot-digest rollup + cross-lane recurrence check (#1480/#1579).
-- **7/31** — #1386 Stage 1 adherence: every wk 6/29–7/27 ≥2 dispatched runs AND n≥8 July-series rows ([cmt 4691093200](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691093200)).
+- **7/31** — #1386 Stage 1 adherence: every wk 6/29–7/27 ≥2 dispatched runs AND n≥8 July-series rows ([cmt 4691093200](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691093200)). Wk-7/27 partial: on-pace if ≥2 dispatched by 7/31, else 8/03 re-read ([ruling 3](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691543184)); supervisor confirm/overrule pending ([ask 4691829947](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691829947)) — silence = default in force.
 - **≈ wk 8/17** — #1386 Stage 2 first status-bearing read, n≥15 on the `kata-interview-fresh-0701` slice of `metrics/kata-interview/2026.csv` (`fit-xmr analyze … --event-type kata-interview-fresh-0701`); falsifier: `status` ≠ `predictable` ([amendment 4691698448](https://github.com/forwardimpact/monorepo/issues/1483#issuecomment-4691698448)).

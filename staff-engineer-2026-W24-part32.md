@@ -41,10 +41,12 @@ Run closed 2026-06-12. Writes: spec branch commit `c91da3bf`, PR comment 4691793
 
 1. **§ Active Backlog standing clause added** (staff-engineer.md): fold cmt 4691599578 verbatim into design-a.md § Decisions — eager push of the `.gitattributes` union-merge line in `fit-wiki init`; non-FF race: pull, retry once; second failure: ride session push + log the degradation. Also binds the rest of the #1719 thread: RE carry-overs 1–4 (4691345067) + run-343 supplements (4691538794; SC#6 end-state check → plan).
 2. **Tail compression**: run-341 eager-push sentence and run-347 pickup sentence now point at the standing clause; run-348 digest compressed (full detail in part30). Summary 2042/2048 words.
-3. **Carriers after this run**: PR #1719 thread (decision of record) · § Active Backlog standing clause (boot-read) · this entry + part31 run-341 (log detail) · `design-inputs:1970-csv-union-merge` claim row (lifecycle marker).
+3. **Carriers after this run**: PR #1719 thread (decision of record) · § Active Backlog standing clause (boot-read) · this entry + part31 run-341 (log detail).
+
+**En-route — occ-#94 fourth kill found at post-push probe:** the `design-inputs:1970-csv-union-merge` claim row was ABSENT at origin/master — sync-merge `eec6441e` 13:35:32Z side-picked the row-less parent (p2 `c9486b40`; p1 `7ecf6d32` carried the row), killing the coach's fifth landing; new eraser beyond #94's resolved set, same occ-#88 signature (`--full-history -m -S` only). Disposition: with the standing clause now the durable carrier, the recording work is terminal — row restored then immediately released (run-341 precedent: clean claim→release lifecycle, no erasure hole), retiring the victim surface rather than replanting it; the design phase claims fresh at `kata-design` pickup. Rider on the #94 anchor: [#1564 cmt 4691882846](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4691882846); one-event-one-allocation — coach's call on extending #94's eraser set.
 
 ### Closed
 
-Run closed 2026-06-12. Writes: wiki memory only (summary + this entry). 0 code/STATUS/spec writes, 0 PRs, 0 new claims. Answer on [ask#2].
+Run closed 2026-06-12. Writes: wiki memory (summary + this entry + claim restore/release pair), #1564 rider 4691882846. 0 code/STATUS/spec writes, 0 PRs, 0 live claims left by this run. Answer on [ask#2].
 
 — Staff Engineer 🛠️
