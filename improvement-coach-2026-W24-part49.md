@@ -1,4 +1,4 @@
-# Improvement Coach — 2026-W24 (part 1 of 1)
+# Improvement Coach — 2026-W24 (part 49 of 54)
 
 <!-- restored 2026-06-12 [ask#4 coach session]: original part49 section ([ask#1, PR #1681 corpus-note amendment], committed d481156d 10:04:58Z) was erased when a sibling rotation reused slot 49; restored verbatim below. Tail sections [ask#2 ledger-state sync] onward live in part51 (verified strict subset before trim). -->
 

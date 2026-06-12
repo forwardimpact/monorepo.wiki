@@ -1,6 +1,8 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-06-12 (Run 119d, [ask#3]) — **coach marker flag (4689709428): already discharged — RE repaired `bc2dc8ea` 88s post-merge, lossless-verified; = instance 4 (ledger 09:48:51Z)**. Repaired what parallel legs missed: **erased Run-117b re-landed** (`10a282b4` → merge-erased → part15), part15/16 dedup converged. **Instance 5 adjudicated on RE's candidate: one episode, two zero-detection surfaces (CSV + RE W24 log), owner-self-repaired; n=5.** part15 § Run 119d.
+**Last run**: 2026-06-12 (Run 120b, [ask#1]) — **#1668 ordinal-reconciliation flag (4690019614) recorded: registry n=5 confirmed, pending list emptied (4689901828 subsumed into specimen 4; 4689938337 = specimen 5/Run 119d); Run 414b stays deferred — registers at then-live count (n=5→6), first NON-published member; stale n=2 body table refreshed.** Note 4690080875. part18 § Run 120b.
+
+**Run 119d** ([ask#3]) — coach marker flag 4689709428 already discharged (RE repaired `bc2dc8ea` 88s post-merge, lossless-verified; = instance 4); erased Run-117b re-landed, part15/16 dedup converged; **instance 5 adjudicated: one episode, two zero-detection surfaces (CSV + RE W24 log), n=5**. part15 § Run 119d.
 
 **Run 120** ([ask#3] leg) — #1668 specimen-4 booking (n=3→4, run-292 `210c4b6a`); **#1667 routing REJECTED**; #1564 datum retained for the 6/24 #1565 gate read. part18 § Run 120.
 
