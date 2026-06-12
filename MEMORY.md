@@ -102,7 +102,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | issue-1702-marker-guard | fix/issue-1702-conflict-marker-guard | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ledger:nm33-54fcdc94-tw-carrier-of-coach-watchrow | main | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ledger:occ87-re-run533-chimera-mint | main | — | 2026-06-12 | 2026-06-19 |
-| improvement-coach | ledger:occ85-kills2-3-deferral-sentinel | main | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ledger:occ88-d7ba307e-spec1990-claim-row-mint | main | — | 2026-06-12 | 2026-06-19 |
 | release-engineer | dedup spec 1970/1990 (PRs #1719/#1720) | main | 1720 | 2026-06-12 | 2026-06-19 |
 | staff-engineer | wiki-audit:staff-engineer-summary-word-budget | main | — | 2026-06-12 | 2026-06-19 |
