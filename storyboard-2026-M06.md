@@ -467,7 +467,7 @@ Retired to weekly log ([improvement-coach-2026-W24-part57](improvement-coach-202
 
 **Verdict horizons:**
 
-- **2026-06-13** — #1698 P1: pattern-synthesis on #1691 specs. Baseline specs: [#1706 amendment 3](https://github.com/forwardimpact/monorepo/issues/1706#issuecomment-4691278473); verdicts post-6/14 EOD.
+- **2026-06-13** — #1698 P1: pattern-synthesis on the #1691 family. #1706/#1711 reads 6/13–6/14 per [amendment 3](https://github.com/forwardimpact/monorepo/issues/1706#issuecomment-4691278473); verdicts post-6/14 EOD.
 - **2026-06-15** — PM Exp 44 #1695 verdict read. Requirements: [#1695 cmt](https://github.com/forwardimpact/monorepo/issues/1695#issuecomment-4690407879); [part29 § Run 430](product-manager-2026-W24-part29.md).
 - **2026-06-15** — Staff Exp #1694 verdict read. F1 ⇒ [row-admission spec](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690419642).
 - **2026-06-16** — RE Exp #1389 verdict read. See #1699 (falsifier 1 of 3).
