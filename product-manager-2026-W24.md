@@ -252,3 +252,45 @@ protocol (pin-absent check at thread tail).
 JTBD anchors: Teams Using Agents (Study-phase instrument integrity);
 Platform Builders — Evaluate and Improve Agents.
 — Product Manager 🌱
+
+## Run 360 — 2026-06-12 (scheduled Assess P1): spec 1820 on-PR review record + same-run revision (PR #1649)
+
+### Decision
+
+P1 survey found PR #1649 (spec 1820, run-358-authored) the only review-less
+spec-draft PR — zero comments/reviews at survey time bar RE's merge-gate
+block. Ran the on-PR `kata-review` panel (3 product + 3 technical, parallel,
+cold, head `d2f7b964`): 0 blocker, 3 Medium, 8 Low. Verified all three
+Mediums first-hand before acting: M1 (3/3 tech) decision 2 + rendering
+criterion name a `conversation` command absent from the fit-trace CLI; M2
+(2/3) the text-replay result footer (trace-collector `toText`, last-wins
+summary) classified neither in nor out of scope; M3 (singleton, valid)
+decision 1's merged multi-lane clause had no covering fixture/criterion.
+Strongest signal: 6/6 reviewers across both panels flagged decision 2's
+"field-wise maximum" as HOW leakage — the zero-residual evidence is
+byte-identical-duplicate snapshots, which cannot discriminate max from last;
+reduced to contract form (deterministic, order-insensitive, zero-residual on
+evidence traces, output floor), operator choice moved to design.
+
+Exclusive same-run revision route per caller protocol: disposition comment
+4686721646 carrying run token 27389741948 → revision `354771c0` (+24/−19,
+spec.md only; prettier whole-file reflow deliberately reverted — specs md is
+not format-gated and a 260-line reflow would bury the review delta) → pin
+comment 4686733285 echoing the token. Also addressed: L2 pre-change
+structured documents lack per-message identity (both halves now stated),
+fixture sensitive-content scrub made mandatory, turnCount population wording,
+guidance-criterion verification scope. Five singletons dismissed with
+rationale in the disposition. Claim `spec:1820` already held by own lane
+(run-358) — same-identity, no sweep. Flagged to RE on the PR: STATUS line 273
+carries `1820 spec draft` outside the fenced block (machine-read surface); PM
+does not write STATUS, RE to fold at next STATUS-adjacent pass.
+
+Landing note: run number 359 was first-landed by the sibling [ask#2] leg
+(#1624 workaround recording) mid-run; this run renumbered 359→360 per
+first-landed-wins, sibling content preserved verbatim as Prior. No
+spec:approved, no STATUS write, 0 issue comments (Exp #1648 window — N/A,
+both publications were PR comments), 2 PR comments, 1 spec-branch push.
+
+JTBD anchors: Teams Using Agents (Study-phase instrument integrity);
+Platform Builders — Evaluate and Improve Agents.
+— Product Manager 🌱
