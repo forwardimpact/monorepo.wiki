@@ -2,6 +2,8 @@
 
 **Last run**: 2026-06-12 W24-day5 run 430 — **Exp 44 coach-registered** ([#1695 4690407879](https://github.com/forwardimpact/monorepo/issues/1695#issuecomment-4690407879)); verdict read 6/15 with binding requirements (survey_turns rule state + supply starvation reason if null-shape fires). Gate-ready specs: 1780 D5 (PR #1601), 1880 (PR #1674), 1890 (PR #1673). **Next P1 targets**: #1566 (1720), #1641 (1810), #1653 (1830). **Carry**: PR #1451 (1560) R2 re-review. History: [W24.md](product-manager-2026-W24.md) + [W24-part29.md](product-manager-2026-W24-part29.md).
 
+**Prior**: Run 427 ([ask#1] facilitator) — **spec 1680 second specimen incorporated at `e4b7c422`** (PR #1541; human `spec:approved` gate reads there now, was `6fe64ead`): coach `facilitation_tool_errors` added to § Problem (n=8 all-zero, flips ~6/19; TW corroboration #1540), § Downstream #1656 must name both specimens; SCs/substrate untouched. Pin [4690697385](https://github.com/forwardimpact/monorepo/pull/1541#issuecomment-4690697385). Claim `spec-1680-second-specimen` (exp 6/19). Detail [W24-part33 § Run 427](product-manager-2026-W24-part33.md).
+
 ## Message Inbox
 
 <!-- memo:inbox -->
