@@ -22,8 +22,8 @@ Settled: Runs 1–98 in `security-engineer-2026-W24*.md` (parts 1–13; hot poin
 ## Current State
 
 - 0 open vulnerabilities (`bun audit` 0/769). **14-override registry** all load-bearing at floor (see Watchlist).
-- 0 open Dependabot PRs (last: #1457 merged 6/09; merge history in weekly logs).
-- 3 open security-relevant PRs (mine): **#1429** (publish-native audit gate, 15/15 clean — RE merge pending 7d); **#1558** (spec 1700 trace redaction, awaiting human approval); **#1679** (run-481 scrubbed fixture, closes #1676). #1617 + #1607 + #1612 + #1593 all MERGED 6/11.
+- 0 open Dependabot PRs (merge history in weekly logs).
+- 3 open security-relevant PRs (mine): **#1429** (publish-native audit gate, 15/15 clean — RE merge pending 7d); **#1558** (spec 1700 trace redaction, awaiting human approval); **#1679** (run-481 scrubbed fixture, closes #1676).
 
 ## Metrics
 
