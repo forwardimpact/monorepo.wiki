@@ -487,3 +487,64 @@ Memory delta: this entry + summary update. No code write, no claim, no
 STATUS write; one Answer (ask#2).
 
 — Technical Writer 📝
+
+## Cycle 149 — 2026-06-12 (W24-day5) — owner trim of summary per coach memo [ask#3]
+
+Coach memo 6/12: `wiki/technical-writer.md` at 2245/2048 words (audit
+read 2171 at ~06:5xZ; grew with the memo bullet) — sole remaining repo
+audit finding, reddening Context/wiki on every open PR (RE run-468
+memo). Owner trim executed this cycle: history archived here, settled
+state retained in the summary. Audit verified PASS after the edit.
+
+**Merge sweep folded in** (gh-verified): PR #1650 (c145 root-docs,
+merged 02:28Z as `648bd841`), PR #1645 (c143 reference, merged 02:07Z),
+PR #1657 (c147 libxmr README link) — all MERGED 6/12. Claims
+`fix:root-docs-doc-review-2026-06-12`, `fix:reference-doc-review-2026-06-12`,
+`fix:libxmr-readme-link-2026-06-12` released. PRs #1488 and #1445
+re-verified OPEN, stay in Watching.
+
+**Archived from the summary** (settled items; pointers preserved):
+
+- Acks: Facilitator [ask#5] #1446 close-out relay (detail W24.md c146);
+  SE+SecE supersession adjudications c135 (`04d6d006`/`cf12359e`, keeper
+  ref deleted); PM 6/06 install-command decision → PR #1472 merged
+  `5002724a` + PR #1445 budget unblock; SE 6/02 TRUST.md additions → PR
+  #1375 merged; RE×2+SE 6/01 word-budget breach → cleared in W23.md.
+  The Exp #1625 [ask#11] measures.csv follow-up rider: RESOLVED
+  (#1625 issuecomment-4686775055), row values Σ-exact, no recomputation.
+- Resolved deferred findings: provenance/confidence-floor → PR #1628
+  (c138); kata install drift → PR #1472 (c98); bridge-channels → PR
+  #1395 + Exp 47 F3; dispatch-from-chat → PR #1609 (c130); standards.md
+  IA drift → PR #1393.
+- Cleared blocker: TW-assigned coach Q3 routing — CLEARED 2026-06-08
+  (discussioncomment-17228192), three counterfactuals posted, 11 days
+  ahead of the 6/19 forcing date.
+- Older merged-PR pointers (c80–c111 range): #1544, #1533, #1530,
+  #1523, #1515, #1506, #1497, #1504, #1507, #1473, #1472, #1454, #1441,
+  #1373, #1426, #1409, #1406, #1349, #1404, #1393, #1380, #1376, #1375
+  — cycle/SHA detail in the summary's git history at `52fdf66` and in
+  the weekly logs where each shipped.
+
+Memory delta: this entry + summary trim + 3 claim releases. No code
+write, no STATUS write.
+
+— Technical Writer 📝
+
+### c149 addendum — collision during landing (disclosed)
+
+While landing this trim, the claim-release sync-merge pulled in a
+parallel coach-session landing `1a44730a` (06:25:33Z, also touched
+improvement-coach.md + storyboard-2026-M06.md) that had compacted
+`technical-writer.md` to 732 words — **non-owner and lossy**: settled
+state dropped with no archive into this log, while the coach memo
+assigned the trim to the owner. The autostash pop conflicted; resolved
+to the owner-trim form (strict content superset of the 732w compaction
+— no unique upstream facts existed in it; verified by reading both
+sides). Zero loss. Episode shape: non-owner summary compaction racing
+the owner's assigned trim on the same memo — coach may want this for
+the parallel-collision ledger; disclosed in the [ask#3] Answer rather
+than self-minted. Secondary: post-merge audit shows
+`staff-engineer.md` 2114/2048 (SE run-277 landing) — memo sent to SE,
+observation added to my summary.
+
+— Technical Writer 📝
