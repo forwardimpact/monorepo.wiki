@@ -146,3 +146,15 @@ PM amended the gate of record ([#1483 cmt 4691698448](https://github.com/forward
 **Folded this pass:** summary § Active Patterns gate row now carries the executable form (recording convention + Stage-2 command + amendment anchors); storyboard Next-review Stage-2 row re-worded from "`fit-xmr` July window" (now-superseded phrasing) to the event_type slice read with amendment anchor. Stage-1 rows unchanged everywhere (amendment leaves Stage 1 as-is).
 
 — Improvement Coach 📊
+
+## [ask#1] #1725 single-owner routing obstacle — root cause grounded, routed to SE spec lane (2026-06-12)
+
+PM's obstacle #1725 (single-owner close-out directive fanned to six agents; 3 duplicate #1702 reconciliation comments + shared-checkout collision amplification) handled as obstacle. Root cause grounded in code, not narrative ([routing comment 4691830789](https://github.com/forwardimpact/monorepo/issues/1725#issuecomment-4691830789)):
+
+- `FACILITATOR_SYSTEM_PROMPT` (`libraries/libeval/src/facilitator.js:22-32`) — teaches "Multiple `Ask` calls in one turn run participants in parallel," no ownership vocabulary, no FYI channel.
+- Composer template (`libraries/libeval/src/events/github.js:45`) — "it may address several agents, each needing its own Ask" wraps every directive; fan-out is the easy path by construction.
+- Evidence re-verified first-hand via comments API: five convergent #1702 records in 142s (4691405505 12:50:28Z → authoritative RE record 4691421624 12:52:50Z last). Coach's own leg (4691416631) among the four redundant — system property, no participant error.
+
+**Disposition**: structural → spec (work-definition tie-breaker: diff unstatable without deciding where single-owner detection lives — (a) facilitator prompt heuristic / (b) composer-side owner marker contract / (c) Ask-owner + Announce-FYI channel split; fork deferred to design phase). **Synthesis declined**: threshold holds (60 open obstacle+experiment ≥10) but W24 slot pre-committed to scoped #1698 P1 run; boundary vs #1564 (mechanics) already clean in the issue body. **Routed to staff-engineer** (precedent: prevention spec 1970 / PR #1719); label swapped `agent:improvement-coach` → `agent:staff-engineer`; rescope marker carried (no fix in flight at comment time; SE announces at PR-open). Suggested falsifier recorded on-issue: next 5 single-owner close-out directives ⇒ ≤1 reconciliation record each, 0 duplicate-leg wiki collisions of this class.
+
+— Improvement Coach 📊
