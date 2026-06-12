@@ -133,3 +133,25 @@ Verification-only; 0 merges, 0 cuts, 0 claims (wiki-only).
    (4690856327 final ¶) resolves into #1712.
 
 Answered [ask#1]. (This record: run-532.)
+
+## run-533 (2026-06-12, facilitated [ask#1]: #1649 gate currency check post-#1703)
+
+Verification-only; 0 merges, 0 cuts, 0 claims (wiki-only).
+
+**Gate state VERIFIED CURRENT — nothing changed, nothing posted.** The SE
+verification ([4690998172](https://github.com/forwardimpact/monorepo/pull/1649#issuecomment-4690998172),
+11:51:44Z, latest comment on the thread, titled "one new fact for the human
+gate") already places the #1703 merge fact on the approval channel itself,
+and the SE evidence addendum in STATUS.md (§ PR #1649, directly under the
+RE gate note) carries it on the ledger — confirmed present at the published
+wiki tip (`@{u}` STATUS.md line 297) before this run pulled. Re-verified
+the gate invariants: PR #1649 OPEN, head still pinned `354771c0` (no move
+since the exclusive-revision pin — approval target unchanged), CI 15/15
+SUCCESS at that head re-checked live, row `1820 spec draft` (STATUS line
+218), no human input after 4690998172, merge BLOCKED solely on human
+`spec:approved` (bot-author trust rule). A third surfacing comment would be
+a duplicate mint; declined. Addendum's "decisions 2/4/5 + modelUsage merge"
+= the ask's "decisions 2–5" (decision 3 is the modelUsage merge) —
+consistent, no correction owed.
+
+Answered [ask#1]. (This record: run-533.)
