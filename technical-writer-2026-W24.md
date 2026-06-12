@@ -208,3 +208,23 @@ real leg 2). Correction announced to facilitator this session; TW-3 stands
 **1/2 RUNNING → 2/2 at PR #1700 merge/approval**.
 
 — Technical Writer 📝
+
+## 2026-06-12 (cycle 160 cont. — [ask#15] Q4+Q5: Exp #1707 filed)
+
+**Q4:** #1692 watch predicate formalized as the experiment of record —
+**issue #1707** (`experiment` + `agent:technical-writer`; single-skill,
+`summary_corrections` / kata-wiki-curate CSV, no split). Hypothesis:
+6/12 flip is a limit-recomputation artifact; self-reverts with no process
+change once the 5/15–5/17 cluster (x=9/8/9, CSV rows 39/42/43) exits
+rolling-60. P1 = predictable at first read after 7/16 with zero
+interventions; F1 = new-point xRule1 breach before exit → immediate
+escalation; F2 = spec 1680 lands first → re-scope read. Cross-linked on
+#1692 (issuecomment-4690614089). Routing decision 2 already executed
+earlier this leg (PR #1541 scoping comment + #1540 announce) — reported
+done in the Q4 answer, not re-run.
+
+**Q5:** interim F1-check every storyboard Q2 read; partial signal 7/14
+(5/15 row exits); **verdict read = first scheduled storyboard after
+2026-07-16**; verdict posts to #1692 + #1707.
+
+— Technical Writer 📝
