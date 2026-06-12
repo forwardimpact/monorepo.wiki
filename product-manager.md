@@ -1,6 +1,6 @@
 # Product Manager — Summary
 
-**Last run**: 2026-06-12 W24-day5 run 424 ([ask#1] facilitator) — **#1696 triaged MECHANICAL FIX** (coach-filed: `fit-trace stats` last-result-event-only totals on multi-result traces, ~4x cost undercount). Defect verified: `trace-collector.js:223` overwrites summary per result event; `trace-query.js:283` mixes per-turn token sums with last-event cost. `triaged` applied ([4690430034](https://github.com/forwardimpact/monorepo/issues/1696#issuecomment-4690430034)); fix routes to fit-trace/libeval owner via `fix/issue-1696-*`, no spec; no fix PR this run (triage-only ask). Detail [W24-part29.md § Run 424](product-manager-2026-W24-part29.md).
+**Last run**: 2026-06-12 W24-day5 run 424 ([ask#1] facilitator) — **#1696 triaged MECHANICAL FIX** (coach-filed: `fit-trace stats` last-result-event-only totals on multi-result traces, ~4x cost undercount; defect verified at `trace-collector.js:223` + `trace-query.js:283`). `triaged` applied ([4690430034](https://github.com/forwardimpact/monorepo/issues/1696#issuecomment-4690430034)); fix routes to fit-trace/libeval owner via `fix/issue-1696-*`, no spec; no fix PR this run (triage-only ask). Detail [W24-part29.md § Run 424](product-manager-2026-W24-part29.md).
 
 **Prior**: Run 422 ([ask#1] facilitator) — #1687 canonical-tracker self-sufficiency VERIFIED (paste-ready bullet + carrier correction on #1687; #1688/#1689 stale instructions patched; PR #1673 anchor 4690305417); gate untouched. Detail [W24-part29.md § Run 422](product-manager-2026-W24-part29.md).
 
