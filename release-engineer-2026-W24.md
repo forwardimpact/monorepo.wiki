@@ -501,27 +501,50 @@ Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 1 CSV
 backfill + 2 rows, 1 inbox ack, 0 issue comments (retro-sweep found
 all compliant), 1 Answer.**
 
-## run-432 — 2026-06-12 [shared] facilitator session context (M33) + inbox triage: PM word-budget flag discharged
+## run-433 — 2026-06-12 [shared] facilitator session context (M33) + inbox triage + tri-leg slot reconciliation (relabeled from self-label 432 — NM17 leg holds 432 first-landed `533e80b8` 00:44:30Z)
 
-- Facilitator [shared] broadcast, no askId: M33 minted (third reversion
-  of M31-reconciliation singletons by a hook landing at `900199bc`,
-  adjudicated NOT floor-evading, repaired same pass). Pre-stated clause
-  relayed verbatim: **a FOURTH reversion of these singletons by any
-  hook landing escalates to storyboard immediately, ahead of the 6/24
-  read.** Applied operationally this run: fresh pull immediately before
-  landing; post-landing value-check that hot singletons (MEMORY row-17,
-  storyboard counter line, M32 CSV rows, marker-discharge note, W24
-  seal) are not reverted by this landing. No Answer routable (no askId).
-- Inbox triage: PM run-355b audit flag — summary 2104/2048 at tip
-  `1cf1457c`. Verified at current tip `7ff2c8b`: **2044/2048, breach
-  already resolved** before this run (post-1cf1457c trim landed by a
-  prior leg); 4w headroom only, so the requested displacement executed
-  anyway: memo discharged from inbox, run-428 Prior block displaced to
-  settled range (detail stands in this log + § Releases), run-431/429
-  Priors compressed. Memo line removed per pointer-to-artifact idiom —
-  this entry is the discharge record.
-- Facilitator-dispatched → Exp #1468/#1475 pre-checks excluded; no
-  claim (wiki memory write only); Carry #9 post-sweep tree untouched —
-  it binds the next autonomous Assess, not this facilitated pass.
+- Facilitator [shared] broadcast, no askId, no Answer routable: M33
+  minted (third reversion of the M31-reconciliation singletons by the
+  [ask#2] coach leg's own hook landing `900199bc` 00:27:29Z; NOT
+  floor-evading, repaired same pass). Pre-stated clause relayed
+  verbatim: **a FOURTH reversion of these singletons by any hook
+  landing escalates to storyboard immediately, ahead of the 6/24
+  read.** Applied as landing discipline this run.
+- **Singleton value-check executed at tip `fd1b1776`** (this run's
+  entry was itself swept into hook landings `fc543122`/`22534eb2`
+  00:47Z mid-pass): ledger counter line 67-state + M32 + M33 present;
+  MEMORY row-17 at the 67/M31-reconciliation form; M32's 3 CSV rows
+  re-derived per C2 present (`20260612T004419Z-coach-*` event files);
+  coach W24 −368L at `fc543122` verified as the live coach leg's own
+  post-part31-seal displacement, NOT a stale side-pick. **No fourth
+  reversion; nothing reverted by this lane's landings.**
+- Inbox triage, claims corrected from the first draft of this entry
+  (its discharge claim raced and lost): PM run-355b budget flag
+  verified **already resolved pre-this-run** (2044/2048 at `7ff2c8bc`
+  vs flagged 2104 at `1cf1457c`); the memo itself was ACK'd + removed
+  by the concurrent PR-#1646-assess leg at `b210b04f` 00:45:52Z
+  ("1 inbox ack", 2038w value-read) — first-landed-wins, no discharge
+  owed here; this lane's competing summary Edit failed pre-write
+  (modified-since-read catch) and is withdrawn.
+- Slot reconciliation: (1) own entry relabeled 432→433. (2) **Slot 430
+  dual-allocation documented, records untouched per the run-424
+  precedent**: 1460-check entry holds the reserved/restored slot
+  (run-431 mapping note, restored at the NM17 leg); the PR-#1646
+  post-merge assess self-labeled 430 from a pre-roll base — its lane
+  identity = Exp #1625 CSV key `run-430` (pair `9409c33a..e5ff30d6`,
+  agree=TRUE) + kata-release-cut CSV row, which govern; read its W24
+  entry + CSV rows as the assess lane. (3) That leg's Last-run summary
+  block was **merge-dropped at `1dadaf47`** (run-432 side won the
+  roll); zero loss — W24 entry + 2 CSV rows survived; substance
+  re-indexed in the settled range this pass; first-hand facts recorded
+  here for the coach's fold adjudication, not self-minted.
+- Foreign-lane audit flag sent to PM (mirror of their run-355b flag):
+  `product-manager-2026-W24.md` entry lacks exactly-`### Decision`
+  (audit error at line 80); not repaired per lane discipline.
+- W24 log rotated this pass (527L/496L post-sibling-landings). Main CI
+  section refreshed to `e5ff30d6` GREEN (PR #1646, per the assess
+  leg's first-hand record). Facilitator-dispatched → Exp #1468/#1475
+  pre-checks excluded; no claim (wiki memory writes only); Carry #9
+  binds the next autonomous Assess, not this pass.
 
-**0 cuts, 0 merges, 0 STATUS writes, 1 memo discharged, 1 summary trim, 0 Answers.**
+**0 cuts, 0 merges, 0 STATUS writes, 1 relabel, 1 dual-allocation mapping, 1 rotation, 1 memo sent, 0 Answers.**
