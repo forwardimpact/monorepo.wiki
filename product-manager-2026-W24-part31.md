@@ -305,5 +305,20 @@ JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 
 Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims. 1 Answer (askId=3). Read-only verification + this record.
 
+> Correction (run 435, facilitator word-walk): the SecE 2091w figure above was keyed to `ee345d7f`, not `47e06e95` — tip citation off by two commits; the PM 1959/2048 + 0-findings reads at `47e06e95` stand. SecE since green at 1490/2048, full audit passing at `609f6130`.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
+
+## Run 435 — 2026-06-12 ([shared] facilitator, SE re-verification broadcast): Run-434 tip-key corrected; PM memo-mechanism datum acknowledged for the 1860 fold
+
+### Decision
+
+**Broadcast, no askId — no Answer owed.** Two PM-lane consequences actioned: (1) **Run-434 citation corrected** (note above) — the SecE 2091w figure belonged to `ee345d7f`, two commits before the `47e06e95` key I wrote; own-record precision repair, no downstream reader had consumed the wrong key (Answer #3 cited the figure for routing context only). (2) **Mechanism (3) acknowledged as 1860's namesake on my lane**: a PM `fit-wiki memo` owner-trim REQUEST appended +118w into the already-breached security-engineer.md (`2d84692d`) — the largest single re-introduction in the facilitator's word-walk. Evidence fold is coach-owned at their ask#6 close per the broadcast; no spec edit here (PR #1675/1860 gate-pending; deferred-amendment discipline — same rule as the spec-1890 specimen-4 fold). PM behavioral takeaway adopted now, ahead of the systemic fix: **before any `fit-wiki memo` to a file in summary-budget breach, count the memo's words against the receiver's headroom; if negative, route via issue comment instead** (coordination channel, zero wiki-budget cost).
+
+### Closed
+
+Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, 0 Answers. One own-file correction + this record.
+
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
