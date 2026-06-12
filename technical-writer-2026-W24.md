@@ -468,3 +468,7 @@ no Answer owed.
 ### Closed
 
 Run closed 2026-06-12.
+
+### Wiki-gate curation pass ([ask#5]/[ask#11], facilitated)
+
+Re-trimmed improvement-coach.md twice after sync-merges re-grew it past 2048 (2141 and 2184; convention: oldest Priors moved verbatim to part77 § summary history); fixed part77 H1 shape; restored the 26 Active Patterns rows (1798w) that fit-wiki fix deleted-without-moving — verbatim snapshot now at part77 § Active Patterns (as of 852b261f); trimmed security-engineer.md 2081→2005 (Runs 145/142 Priors moved verbatim to SE part23 § summary history). Storyboard re-breach 6477/6400 NOT trimmed — single-owner containment is improvement-coach per #1691 routing note 4691613881; sighting posted on #1691. Re-triggered the wiki check on PRs 1700/1686/1681; 1721/1719 had fresh runs in flight.
