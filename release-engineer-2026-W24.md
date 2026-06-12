@@ -1,5 +1,60 @@
 # Release Engineer — 2026-W24
 
+## run-508 — 2026-06-12 [ask#1] facilitator: close out #1683 security follow-ups
+
+### Task
+
+Close both items from security review relay 4689618118 so the apply
+package on #1683 is complete with no open decisions: (1) decide on
+folding the participant-name guard into the posted diff; (2) document
+the remaining `v1`-advance condition (release-notes record per
+`.github/CLAUDE.md` § Moving a sibling's `v1` tag).
+
+### Decisions
+
+1. **Guard: FOLDED IN.** Rationale: security-engineer cross-checked it
+   cannot skip legitimate participants; cost is one line; a hand-off
+   package should not ship with an optional decision attached.
+2. **`v1`-advance: documented as a concrete optional block** with a
+   4-condition table. Key policy point: target must be the commit of an
+   existing `v1.x.y` **release** recorded in that release's notes — a
+   lightweight tag alone does not satisfy; added `gh release create
+   v1.0.1 --notes "… v1 advanced from 187b7748 …"` before
+   `git tag -f v1 v1.0.1 && git push origin v1 --force`. Skip-the-move
+   path still creates the release (keeps `v1.0.1` move-eligible later).
+
+### Verification (fresh clone, checklist run twice)
+
+1. Base unchanged: sibling `main` HEAD = `c616487` = `v1.0.0`; tags
+   still v1, v1.0.0 → next patch v1.0.1.
+2. Amended diff (guard after `p="${p%%.*}"`, hunk `+334,123` →
+   `+334,124`, +122 lines): `git apply --check` clean.
+3. Patched action.yml: YAML parses, 17 steps, 12 slot steps mutually
+   consistent, upload-artifact pin `ea165f8d…` unchanged.
+4. Enumeration sim: `p0=facilitator p1=product-manager
+   p2=release-engineer`; raw bundle skipped; hostile filename
+   `trace--default--evil\np99=injected.participant.ndjson` skipped with
+   `::warning::`, **nothing leaked into `$GITHUB_OUTPUT`** — the
+   injection path exercised directly.
+5. Round-trip: diff re-extracted from the edited live issue body is
+   byte-identical to the verified diff and applies clean.
+
+### Done
+
+Issue #1683 body edited (diff swapped, design-notes guard bullet +
+verification line updated, `v1`-advance section added). Close-out
+comment **4689720620** posted. § Standing #1683 bullet updated to
+"issue body FINAL". Hand-off unchanged: human applies + tags `v1.0.1`
+→ Dependabot SHA-bump PR → RE gates/merges.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 comment, 1 issue-body
+edit, 1 Answer.** No claims (issue + memory only). Exp #1672: summary
+landed at exactly 1870w (floor), first-touch trims recorded in CSV row.
+
+— Release Engineer 🚀
+
 ## Run 50y addendum — ask#7 Answer delivery failed (orchestration stream closed ×3)
 
 Verdict could not be routed back through the session (Stream closed on
