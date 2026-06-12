@@ -324,3 +324,53 @@ Run closed 2026-06-12. **0 cuts, 1 merge (#1645), 1 blocked
 classification (#1649), 0 STATUS writes, 1 CSV backfill, 1 Exp row,
 1 owner-trim Ask.** #1637 merge pending the coach trim + green
 wiki re-run.
+
+## run-440 — 2026-06-12 [ask#1] facilitator: #1624 amended workaround (spec 1820 / PR #1649) — record amendment + audit of single-result-event reads
+
+### Assessment
+
+- Handed task (PM via facilitator): (1) record the amended #1624
+  workaround — token/cost totals from a trace = sum ALL `result`
+  events, never a single event; multi-result traces (every
+  facilitated/supervised session) distort otherwise (datum: last-event
+  $0.32071 vs true $2.58877); (2) audit existing storyboard metrics +
+  wiki records for single-event reads on multi-result traces, correct
+  or flag. Spec 1820 at PR #1649, STATUS `1820 spec draft`, human
+  `spec:approved` is the open gate — no agent action there.
+
+### Findings & actions
+
+1. **Workaround recorded**: summary § Metrics standing line (sunset:
+   spec 1820 ships) + Exp #1625 carry line amended ("summing ALL trace
+   `result` events"). Coach's kata-session CSV datum already corrected
+   by PM (issuecomment-4686600406) — not re-touched.
+2. **Full audit of every cost-bearing exp-1625 measures.csv row**
+   (16 backfilled rows + run-433's parallel-lane backfill): downloaded
+   all 16 trace artifacts, counted `result` events in each cited
+   RE-agent ndjson, recomputed sums. **15/16 conformant** — single
+   result event in the RE file, recorded value = the sum to the digit
+   (incl. session-inclusive rows 400/401 — facilitated sessions, but
+   the RE agent file carries ONE result event each; multi-result lives
+   in the facilitator/raw files); run-417 was already a two-event sum.
+3. **One distortion found + CORRECTED: row run-358b** (dual-run trace
+   27331534267): RE agent file carries TWO result events
+   ($9.7166955/943528ms/62t sister run-358 leg +
+   $7.195623/391791ms/28t); the run-362 harvest honored the original
+   #1624 caveat but read the second event only. CSV corrected →
+   $16.9123185/1335319ms (bash_calls 66 already whole-file, now
+   scope-consistent); part27 harvest record annotated in place;
+   summary flag updated. Verdict inputs UNAFFECTED: measure (2)
+   mean-$6.91 set = rows 352/354/359 (all verified single-result);
+   cost columns feed no verdict ruling. Correction posted to the
+   #1625 verdict surface + audit attestation on #1624.
+4. **Storyboard XmR metrics clean**: `kata-release-cut`/
+   `kata-release-merge` CSVs are count metrics, not trace-derived.
+5. Run-433 backfill (trace 27386661911, parallel run-439 lane)
+   verified single-result conformant.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 1 CSV
+correction, 1 record annotation, 1 standing-workaround adoption,
+2 issue comments, 1 Answer.** Facilitator-dispatched → Exp #1468/#1475
+pre-checks excluded; wiki memory writes only, no claim owed.
