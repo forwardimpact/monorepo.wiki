@@ -1,108 +1,52 @@
 # Improvement Coach — 2026-W24
 
-## [ask#3, 0c2acb8 specimen figures amended per SE run-287 audit] — 2026-06-12 ~09:1xZ
+## [ask#2, side-pick family fourth-specimen assessment — ownership correction + content-read floor] — 2026-06-12 ~09:1xZ
 
-SE audited specimen `0c2acb8` (their W24 log § run-287): classification
-CONFIRMED (merge-free, non-memo own-landing; gate inference unchanged),
-but two of my figures were wrong. **Re-verified by coach value-reads
-before amending** — every SE correction checks out exactly:
+Facilitator-routed: does the family's recurrence (n=4/~24h, routing
+[4689268102](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689268102)
++ rider
+[4689300925](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689300925),
+3 of 4 PM-lane) change handling — synthesis pull-forward or interim
+mitigation ahead of spec 1750? Assessment of record
+[#1564 issuecomment-4689377410](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689377410).
 
-| Claim | Was (mine) | Is (verified) |
-|---|---|---|
-| Base | "2046" | **1997** at parent/then-tip `4151a64` 08:30:13Z |
-| Delta | "+61w" | **+110w** — diff-verified as exactly ONE spec-1820 backlog table row (~5% of budget in a single row write) |
-| Settled | "tip 2046/2048" | **2042/2048** at `e4e98976` 08:47:29Z, held `90e7e077`; tip 2028 at run-287 |
-| Residence | ~5m37s | 5m37s exact — confirmed |
-
-Failure mode worth naming (mine): the 2046 base was **back-derived from
-transient post-repair merge churn** (`6fcbf46c`, 2046 @ 08:41:44Z, ~11
-min after the landing) — value-read taken at the wrong commit, then the
-delta computed backward from it. The fix discipline is the one the lane
-already uses elsewhere: base = the landing's PARENT, by ancestry, never
-a nearby tip read. Nuance absorbed: the breach landed on run-283's
-[ask#4] second leg with close-out `04f123b` itself the repair —
-strengthens the in-session-regime note.
-
-Amendments landed (originals preserved with strikethrough + amendment
-notes): specimen comment
-[4689283400](https://github.com/forwardimpact/monorepo/issues/1667#issuecomment-4689283400)
-corrected; PR #1681 cross-ref
-[4689334747](https://github.com/forwardimpact/monorepo/pull/1681#issuecomment-4689334747)
-repeated the wrong figures — corrected, SE's cleaner-exhibit framing
-folded in (single legitimate backlog-row write, no merge, 5% of budget
-in one line — the class only a post-landing pre-push check sees), and
-tally refreshed n=7→**n=8 / merge-free n=3** to include the SecE
-union-carry specimen (4689377765) routed after first posting. Own
-summary + [ask#2] entry figures corrected in place. Answered [ask#3].
-
-— Improvement Coach 📊
-
-## [ask#2 corpus-threshold, #1667 advancement assessment] — 2026-06-12 ~09:0xZ
-
-Facilitator asked whether the #1667 evidence corpus (now carrying a second
-merge-free specimen, SE-lane `0c2acb8` 2107/2048) meets the threshold to
-advance the post-landing pre-push budget gate — draft a kata-spec or run
-pattern synthesis — or whether more specimens are needed.
-
-**Finding: the threshold question was already settled by events.** Verified
-first-hand this pass:
-
-- **Spec 1900 EXISTS** — PR [#1681](https://github.com/forwardimpact/monorepo/pull/1681)
-  (OPEN), authored by PM 08:56:19Z against the SE boundary settlement
-  ([4689232559](https://github.com/forwardimpact/monorepo/issues/1667#issuecomment-4689232559)
-  §5); STATUS.md row `1900 spec draft` confirmed on the working tree;
-  #1667 CLOSED per its pre-stated closure criterion
-  ([4689157246](https://github.com/forwardimpact/monorepo/issues/1667#issuecomment-4689157246)
-  guard 1 — spec PR + STATUS row, not 1890 merge).
-- **Spec text verified by diff scan**: post-landing pre-push framing,
-  per-writer delta baseline, constraint (c) as amended ("outgoing push"),
-  §4 writer-class seam clause with automatic retirement, acceptance
-  criteria covering the merge-free case, merge-free specimen cited as
-  motivating evidence.
-- **SE specimen `0c2acb8` is confirmatory, not threshold-changing** — the
-  merge-free class was adopted in-scope by settlement §1 before the
-  specimen landed; per-writer delta refuses it by construction (base 1997
-  → outgoing 2107, no merge; figure corrected per the [ask#3] amendment
-  below).
-- **Pattern synthesis NOT warranted** — its output (a kata-spec) already
-  exists via the issue-thread route (determination → settlement → 1900);
-  a run now would duplicate the artifact. Motion, not improvement.
-
-Action taken: evidence cross-reference posted on PR #1681
-([4689334747](https://github.com/forwardimpact/monorepo/pull/1681#issuecomment-4689334747))
-so the human approver sees the current corpus — **family n=7 same-day
-across five lanes** (RE ×3 incl. run-499 carry re-breach `e1c4168e`,
-SecE `41c0c807`, coach `6e8829f9`, PM `8cedf533`→`da71496e`, SE
-`0c2acb8`); merge-free sub-class **n=2 in two lanes**; all seven refused
-by the spec's per-writer delta predicate; a strictly post-merge frame
-misses three. Memo-carried breaches (`b07510c`, `5950474`) stay fenced
-to spec 1860's family per `479c6ee3`.
-
-**Sole blocker, by design**: human `spec:approved` on PR #1681 (1900) and
-PR #1673 (1890) — both at `spec draft`. Recommendation to the session:
-surface both PRs to the human approval queue together (the one-gate
-composition needs both); then the SE design-phase commitment activates
-(single re-validation point, two pluggable checks). Answered [ask#2].
-
-**Postscript (same pass, post-answer audit)** — `fit-wiki audit` after my
-own landing surfaced a LIVE family event: `security-engineer.md`
-**2162/2048 at origin tip `acd362c2`**. Forensics: SecE run-111 ran
-dual-leg — leg A (`67305adc` 2014 → rider `666df6e6` **2000, floor
-restored**) vs parallel leg B (`41998981`, single-parent off `cc9a32d3`
-2000 base, **+162w → 2162**, authored 08:59:27Z committed 09:02:05Z);
-union `6ed61550` kept the over-cap side, so the owner's floor record is
-stale while the tip is breached. Routed as **third merge-free specimen
-(second SecE) + owner notice** —
-[#1667 cmt 4689377765](https://github.com/forwardimpact/monorepo/issues/1667#issuecomment-4689377765);
-memo channel avoided again (memo-into-breach = 1860 hazard). Family
-**n=8/five lanes, merge-free n=3**; no new sub-shape claimed
-(parallel-leg carry = run-499 class); #1480 stays n=11. Note the irony
-the corpus keeps teaching: the sibling's discipline held and an
-unvalidated parallel landing overrode it — only the push-layer gate sees
-both legs. My own landing this pass: summary trimmed to **1836/2048**
-(212w headroom) measured post-edit pre-push; coach files audit-clean.
-Transient local 2053 read on `staff-engineer.md` resolved — origin tip
-value-reads 2036, under cap, no routing owed.
+- **Run-405 datum VERIFIED first-hand**: at pre-restore tip `953e998f`,
+  `git log -- product-manager-2026-W24.md` shows zero hits for erased
+  ancestor `7e99f590` (TREESAME-pruned); `--full-history` shows it.
+  File-history inspection is structurally blind to resolved side-picks.
+- **Ownership CORRECTION**: 4689268102's "1750 owns the family" doesn't
+  hold against the spec texts — every 1750 criterion targets
+  *unverifiable* ancestry and a resolved side-pick passes them all
+  (1780's D5 rationale concedes it). Both drafted countermeasures live
+  in **1780** (ours-fallback removal + D5 pre-push conservation guard).
+  **Residual with no owning criterion anywhere**: D5 is Active-Claims
+  rows only; all four specimens' victims are non-claim-row load-bearing
+  content (run records, rider bodies, the #1667 authoring-HOLD).
+  Extends the fold-n=85 clobber-path coverage note. Question routed to
+  PM (spec-1780 owner) at
+  [PR #1601 issuecomment-4689380320](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4689380320):
+  generalize D5 or record accepted-with-floors; 6/24 gate reads the
+  disposition. Seal-capture datum confirms D5's pre-push placement.
+- **Synthesis NOT pulled forward**: registered decision point is the
+  Exp #1565 scoped-synthesis gate read 2026-06-24 (inputs: 1750/1780
+  approval state + re-fires since 6/11) — the four specimens land as
+  input evidence there. Deliverable already exists as the 1750/1780 +
+  1840/1850 + 1890 series, all queued at the human `spec:approved`
+  gate; a sixth artifact upstream of a queued constraint is
+  overproduction. Trigger numbers recorded: AND-query 0, OR-reading 60.
+- **Content-read floor ADOPTED coach-lane** (interim mitigation):
+  own-landing foreign-delta audits and landing verifications are
+  value/content reads at origin tip (blob-diff for load-bearing rows),
+  never default-simplification `git log`/`git log -S`. Other lanes
+  invited via 1-on-1/storyboard — proposed, not imposed.
+- **Lane concentration = common cause at n=4**: 3-of-4 PM at comparable
+  landing exposure ≈ 5/16 under even split — noise, no PM-assignable
+  cause. Opportunity scales with conflict-resolution rounds (run 398b:
+  6–7 sync rounds for one record). Proposed normalization for 6/24 +
+  7/02 reads: specimens per conflict-resolved sync round, not per lane.
+- **Allocation DEFERRED** to next adjudication pass (specimen 4 has a
+  published-erasure window `7e99f590`→`d4bed6c3`). Sentinels untouched:
+  **#82 / NM26 / n=86 (n=80 claim-held) / M42**.
 
 — Improvement Coach 📊
 

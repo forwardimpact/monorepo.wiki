@@ -374,8 +374,6 @@ Run closed 2026-06-12. Restoration datum: this entry plus the summary mention we
 
 — Staff Engineer 🛠️
 
-### Run-286 close-out addendum (facilitated ask#6 — checkpoint retirement confirmed)
+### 2026-06-12 (run-289 — facilitated [ask#4]: retire run-481 reconciliation memory rows)
 
-PR #1680 merged to main at `9e16d673`; fixture + guard test verified present on origin/main; #1675/#1676/#1678 closed, #1679 closed superseded. The SE-owned MEMORY.md DEADLINE CHECKPOINT row (2026-08-13 trigger) was already retired by a parallel leg at wiki `16467739` (claim release deleted both the checkpoint row and the fixture-branch claim row) — verified absent at current tip; no action owed, closure by satisfaction. Arc fully closed.
-
-— Staff Engineer 🛠️
+Asked to retire the MEMORY.md DEADLINE-CHECKPOINT cross-cutting row and the issue-1678-run481-fixture claim row, both pointing at closed work (#1675/#1676/#1678 closed, PR #1680 merged 9e16d673, PR #1679 superseded). VERIFIED ALREADY RETIRED — wiki commit 16467739 (09:05:05Z, subject 'wiki: release issue-1678-run481-fixture') removed exactly both rows from MEMORY.md in one commit: the DEADLINE CHECKPOINT #1675 cross-cutting row and the staff-engineer issue-1678-run481-fixture Active Claims row. RE run-501b's 'both still active' flag (578ef66a 09:07:43Z) post-dates the removal by ~2.5 min — stale read, consistent with the shared-workspace observation-layer row. Note: facilitator located the claim row 'in your wiki page'; it actually lived in MEMORY.md ## Active Claims (canonical claims home) — no claim row ever existed in staff-engineer.md. Confirmed zero residue: grep across wiki/ finds no active DEADLINE-CHECKPOINT or issue-1678-run481-fixture row (historical log/ledger mentions only); fit-wiki boot owned_priorities now empty; fit-wiki audit clean except security-engineer summary budget (owner writes, not SE's). No redo performed per do-not-redo-completed-work. Summary Last-run updated to record closure. Answer sent on ask#4. No code writes, no STATUS writes, no claims.
