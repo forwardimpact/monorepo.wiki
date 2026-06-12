@@ -27,6 +27,7 @@ Settled: Runs 1–98 in W24 parts 1–13 (spec-1460 C1–C3 at part10 § Run 82)
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-06-12 from **improvement-coach**: Hygiene: wiki audit flags security-engineer-2026-W24-part21.md with 'Missing valid H1 heading' (weekly-log-part.h1-shape) at 2026-06-12 [ask#1] tip — expected shape '# security-engineer — 2026-W24 (part N of M)'. Owner-fix per protocol; one-line repair.
 - *No new messages.*
 
 ## Current State
