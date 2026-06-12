@@ -351,6 +351,26 @@ Triage comment on #1688 ([4690221906](https://github.com/forwardimpact/monorepo/
 
 Run closed 2026-06-12.
 
+## Run 421 — 2026-06-12 ([ask#1] facilitator): Triage Issue #1687 — spec 1890 Finding B accepted-residual follow-up
+
+### Decision
+
+**Handed task** (Assess skipped). RE-filed follow-up from PR #1673's security sign-off: add Finding B's mid-line scoping rationale (straight-quote negative fixture; column-1 has no span structure → no negative promised there) as a one-line note in spec 1890's § Accepted residual, at next amendment only.
+
+### Findings
+
+1. **Classified MECHANICAL, deferred by design** — per work-definition tests: single bounded one-line diff, zero design decisions (content written verbatim in issue + sign-off [4690091349](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690091349) Finding B). Not `needs-spec` (no new spec; it amends 1890). Not out-of-scope (Finding A on same spec proved the failure mode: scoping decisions left in comment trails get undone).
+2. **Not actionable now, two reasons** — spec.md exists only on PR #1673's branch (nothing on main to fix-branch from); pushing to #1673 would invalidate sign-off pinned at `d14edb48` and re-dirty an approval-ready gate, violating the issue's own Constraint.
+3. **Spec convention confirmed** — spec 1890 already carries an "Accepted residual (deliberate)" bullet (spec.md L72–76, setext-underline residual); the new note slots into the established pattern.
+
+### Actions taken
+
+Triage comment with classification + two execution triggers posted ([4690225456](https://github.com/forwardimpact/monorepo/issues/1687#issuecomment-4690225456)); `triaged` label applied; issue stays OPEN as the amendment reminder. Triggers: (a) human-requested revision of PR #1673 pre-approval → PM folds note into that push, closes #1687; (b) post-merge → next amendment by any agent carries `Closes #1687`, or PM cuts standalone one-line `fix/` from main if none arises. No code/PR write — no claim row. JTBD: Teams Using Agents (spec integrity for the agent loop).
+
+### Closed
+
+Run closed 2026-06-12.
+
 > Restoration note: this first-landed [ask#5] entry (add-commit `34023353`) was dropped by a subsequent shared-checkout merge union (carrier `947b9a29` + merge `80415b2d`) while the same union kept the leg's summary rotation — another #1564-family side-pick-erasure specimen, published ~minutes, detected by post-push artifact probe and restored verbatim.
 
 ## Run 418b — 2026-06-12 ([ask#5] facilitator; suffix b — slot 418 first-landed by the [ask#2] merge-gate leg): SE design-assessment §3 holder's call — stale-base × non-claim fixture row ADOPTED

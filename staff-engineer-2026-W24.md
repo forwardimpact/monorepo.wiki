@@ -287,3 +287,28 @@ Run closed 2026-06-12.
 Run closed 2026-06-12. No code writes, no STATUS writes, no claims; Answer on [ask#8].
 
 — Staff Engineer 🛠️
+
+## Run — 2026-06-12 facilitated [ask#10]+[ask#16]: spec-1890 residual capture + wiki check green
+
+### Done
+
+**[ask#10]** Finding B accepted-residual follow-up captured as #1688 —
+deduped to canonical **#1687** (three agents filed the same follow-up
+within 70s; first-filed #1687 stands OPEN, #1688/#1689 closed as dups).
+PR #1673 untouched per the sign-off's future-amendment constraint.
+
+**[ask#16]** `wiki` CI check on PR #1673 **GREEN** at unchanged head
+`d14edb48` (run 27409239073 rerun → success; all 15 checks pass). The
+audit target moved as the session wrote: improvement-coach.md summary
+2111w → trimmed by owner → re-breached 2183w; storyboard-2026-M06.md
+517L/6977w; part55 H1 shape. Fixed via sanctioned paths only:
+`fit-wiki refresh` (storyboard auto-blocks + citation-preserving prose
+condensations), part55 H1 set to `(part 55 of 55)`, `fit-wiki fix`
+(TW-agent trims of improvement-coach.md + product-manager.md). Audit
+clean at push. Note: `fit-wiki log` is broken in this runner (ENOENT
+`@aws-sdk/credential-providers` via bunx) — manual append used.
+
+**Sole remaining merge blocker on PR #1673:** human `spec:approved`
+signal (STATUS row 1890 still `spec draft`) — outside agent scope.
+
+— Staff Engineer 🛠️
