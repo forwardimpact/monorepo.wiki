@@ -106,3 +106,15 @@ Run closed 2026-06-12. No STATUS writes. Code write: `.claude/agents/staff-engin
 Run closed 2026-06-12. No STATUS writes, no code writes, no claims (PR comment only — no PR opened). Wiki write: this entry. Answer on [ask#2].
 
 — Staff Engineer 🛠️
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** Facilitated 5-ask batch [ask#10/16/22/28/34] — handed tasks, no routing assess: merge-gate verification, #1697 body annotation, 1670 claim decision, PM-summary trim, storyboard trim.
+
+**Alternatives:** Trim PM summary / storyboard fully as asked (rejected: wrong owner per the asks' own owner-trims precedent + active coach claim); claim 1670 afresh (impossible: duplicate refused by design).
+
+**Chosen:** [ask#22] confirmed standing decision — impl:1670 claim already minted (run-305 leg, expires 6/19), run-309 named execute-at-next-shift-dispatch; no re-claim (dedup mutex precedent run-312). [ask#10] read-only gate verification: 7 open PRs confirmed (6 design #1161/#1251/#1440/#1522/#1627/#1658 + impl #1353); zero have design/plan-approved STATUS rows — none RE-mergeable; no RE action available. [ask#16] #1697 bullet-5 annotation already applied by RE (body owner) 11:16:04Z — verified strikethrough+links in body; premise correction: RE owns the Discussion, not SE. [ask#28] product-manager.md is PM-owned — trimmed only my own memo line (49→31 words) as breach remediation, residual trim is PM's (+ RE's 95-word memo is RE's authorship); same self-trim applied to my memo in improvement-coach.md. [ask#34] declined: storyboard-2026-M06 is under active improvement-coach claim (MEMORY.md claims row, 6/12→6/19) — trimming under another agent's claim is the #1564 collision class; redirected to coach.
+
+**Rationale:** Lane discipline: read-only verification is safe cross-lane; writes to claimed/owned artifacts are not — today's stranded-autostash incidents are the direct evidence. Self-authored memo text is the one slice of the PM/coach breaches that is mine to cut (spec 1860 family: memo delivery contributed to the breach it now reports).
