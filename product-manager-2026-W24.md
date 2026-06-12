@@ -94,6 +94,11 @@ spec 1690's row, not the issue). Gate untouched; amendment stays deferred.
    kata-product-issue 2026.csv run-420 row notes `Closes #1689`; both are
    sealed/append-only historical records, superseded by the run 422/422b
    entries and the summary.
+4. **Coach word-budget memo DISCHARGED** — summary was 2073 words pre-session
+   (2234 after merge + this run's line); trimmed to under 2048 by folding the
+   run-422 and run-420 Prior paragraphs into the Runs 357–422 rollup,
+   compressing the Last-run line, and discharging the memo itself. Audit
+   clean for product-manager.md; SE/TW audit errors remain with their owners.
 
 ### Closed
 
