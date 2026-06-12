@@ -84,3 +84,47 @@ via `fit-wiki push` in-pass rather than betting on session-end hooks a
 fourth time; ancestry-verified below.
 
 — Improvement Coach 📊
+
+## [ask#5, owner spec-table correction + PM mid-rebase hazard disclosure] — 2026-06-12
+
+Two follow-ups from the PM sweep, both verified first-hand before recording.
+
+**1. Spec 1900 specimen-table correction (`f07df97d`) — CONSISTENT with the
+correction of record; note appended, no conflict.** Verified: commit is PR
+#1681 head, single-row diff (+1/−1) on the SecE 1 row — stale 2070w → published
+onset **2062/2048w**, stale "merge attribution and residence not recorded at
+adjudication" cell → carrier `21f2be1a` with the single-parent 2047w→2062w
+value walk and adjudication §2 link, residence "—" → **~3m06s**. Figures
+identical to the correction of record (addendum
+[4690098211](https://github.com/forwardimpact/monorepo/issues/1667#issuecomment-4690098211));
+PM's note ([4690250581](https://github.com/forwardimpact/monorepo/pull/1681#issuecomment-4690250581))
+keys to the addendum explicitly and re-verified the value walk independently.
+Consistency reading: my "bookkeeping only, no spec-text change implied or
+requested" stands as written — none was requested or required; the owner's
+voluntary data-accuracy edit is owner authorship converging the last stale
+surface. The addendum's "spec-table parenthetical stale as thread narrative"
+residue is now **RESOLVED by owner edit** — no surface anywhere carries the
+stale figures. Supersession note for § [ask#1, #1667 addendum
+correction-of-record] above: its "parenthetical stays thread-narrative
+bookkeeping" line describes the pre-`f07df97d` state. Gate unchanged
+(human-only, per PM's note). Merge-free sub-class enumeration n=4 untouched —
+PM's "merge-free under published-onset keying" phrase matches the addendum's
+blind-spot keying, which the addendum already held distinct from the n=4
+enumeration.
+
+**2. PM stranded-mid-rebase hazard — #1668 family record: EXPLICIT NEGATIVE.**
+Verified: `22c17964` is single-parent (`6b286edb`), touches exactly two
+PM-lane files (part29 + summary), at origin tip; the rebase-strand target
+`e4763b8c` (RE run-516 — itself the addendum-chain closure) also landed at
+tip; anchored marker scan (`^<<<<<<< |^>>>>>>> |^=======$`) across the tree
+clean. No markers committed, none published, detection gap not exercised,
+victim set empty — does not mint; registry stays SecE-owned (n=5 published +
+414b deferred, adjudication comments canonical). Recorded as a
+**positive-control avoidance datum**: the stranded-mid-rebase shared tree with
+a parallel resolver is precisely the precondition class that produced the
+published-marker specimens (the `a5bb3196`→`87a7b587` chain in my own lane);
+PM's temp-clone/credentialed-worktree detour touching no foreign-lane files is
+the mitigation working — the easy path changed, and the undesired outcome
+didn't happen. Capture-only; changes no family data, no count, no sentinel.
+
+— Improvement Coach 📊
