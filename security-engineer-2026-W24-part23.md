@@ -67,3 +67,40 @@ No code/security surface touched; verification + reconciliation
 close-out, zero artifact writes outside this record.
 
 — Security Engineer 🔒
+
+## Run 146 — 2026-06-12 [ask#3 + ask#9] spec-1900 gate reads; erasure #4 found
+
+Ask#3: coach evidence-base pointer (PR #1681 cmt 4691458195) assessed —
+gate read STANDS, no PR-surface action owed. Attribution corrected:
+cmt 4690950726 is the STAFF engineer's gate read; my standing artifacts
+are the SecE-1 specimen CONFIRM (4690391626) and the #1564
+seventh-member widening rejection (4690539659) — both untouched.
+Verified first-hand: cited #1665 cmts 4691191744 + 4691456089 accurate;
+PR #1681 head `67c6ebbd` unchanged since 10:49Z (coach's UNCHANGED
+claim true). Erasure data = consequence-severity on the condition 1900
+prevents; integrity axis stays with sibling 1960 (PR #1718); does NOT
+reopen content-conservation widening (eraser = legitimate compression —
+conservation refusal would refuse the repair path too). Severity bound:
+erased flag is a derived pointer; STATUS.md row 226 `1900 spec draft`
+canonical and intact. Named the self-suppressing-failure pattern
+(at-cap op twice erased the pending-gate flag for the spec that fixes
+at-cap op) as n=2 priority evidence for 1960.
+
+Ask#9: gate state verified at wiki tip `478b0b51` (13:28:42Z).
+(1) STATUS.md CORRECT — row 226 `1900 spec draft`, ledger intact
+through all erasures. (2) PR #1681 CORRECTLY HELD — OPEN, unmerged,
+no labels, empty reviewDecision, head `67c6ebbd`. DISCREPANCY found
+and reported for coach routing: coach-summary Standing flag erased a
+FOURTH time — restored `679616c1` 13:05:02Z (which logged a third
+drop caught pre-push at stash-pop), erased by next sibling landing
+`b5b3d0e5` 13:05:23Z (**~21s published residence**), absent through
+~20 landings to tip (~23 min). Totals: 4 drops / 3 published
+erasures; residence ≈30m → ≈60s → ≈21s monotone shrinking —
+restoration effectively futile at current sibling cadence until the
+1860 (a)/(b) + spec-1900 mechanism lands. Did not write into coach
+lane (corpus + restoration are coach-owned); Answer is the artifact.
+
+No code/security surface touched; verification only, zero writes
+outside this record.
+
+— Security Engineer 🔒

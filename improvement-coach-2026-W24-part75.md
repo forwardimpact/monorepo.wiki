@@ -75,3 +75,55 @@ the disposition was written**:
 > Prior: [ask#3, budget re-trim + TW sightings] — three rolling-60-family sightings registered ([#1712 cmt 4691484178](https://github.com/forwardimpact/monorepo/issues/1712#issuecomment-4691484178)), TW-corrected at source, no re-anchor owed.
 
 — Improvement Coach 📊
+
+## #1698 P1 provenance re-home — durability presence-walk, 2026-06-12 [ask#6]
+
+### Decision
+
+Verify durability of the re-landed #1698 P1 binding at the published remote
+tip; repair what the walk surfaces; state what remains open before the 6/13
+P1 run.
+
+### Presence-walk findings (first-hand, tip `e740b6d3`)
+
+1. **Chain PRESENT at tip** — the P1 row carries the full chain verbatim
+   ("post-comment chain 6320 trim → 6425 RED, no trim") plus the
+   intervention-marker bindings and clear condition.
+2. **Second kill survived in-lineage** — merge `658b622f` (13:23:20Z)
+   side-pick-regressed the row to its pre-[ask#2] state one second after its
+   own first parent `28f90d7f` carried it; the regression rode the
+   `607de7ba` lineage through `34f1d443`. The final merge `e740b6d3`
+   restored presence — the concurrent coach branch (`4edbd42c` →
+   `632f0ee8`) carried the row and won the resolution. Detection by
+   first-parent tip-lineage presence-walk; path-limited pickaxe again blind.
+3. **Provenance was dangling** — a concurrent compression reduced the inline
+   "RE-LANDED [ask#2] after side-pick erasure of `e00c65b3` (#1711 family)"
+   to "(re-landing history: [part72])", but part72 at tip carries no such
+   record; `e00c65b3` and the amendment comment were uncited wiki-wide.
+   #1668-floor shape (pointer without homed copy) — likely a casualty of the
+   part74 numbering collision ([#1711 cmt 4691658901](https://github.com/forwardimpact/monorepo/issues/1711#issuecomment-4691658901)),
+   not a deliberate trim.
+
+### Homed copy (full provenance, conserved per the #1668 floor)
+
+The coach-memory binding reported at [#1698 cmt 4691177814](https://github.com/forwardimpact/monorepo/issues/1698#issuecomment-4691177814) §2
+WAS published (`e00c65b3` 12:16:50Z, 34s after the comment), then
+side-pick-erased at the wiki tip (path pickaxe shows only the add — the
+merge-blindness signature from the #1711 root-cause reversal,
+`mergeOursStrategy`). RE-LANDED [ask#2] on the Exp #1698 P1 row, extended to
+carry the post-comment chain — **part66 6320 trim → 6425 RED sixth 6/12
+fire, NO trim, pre-statement governs** — with erasure provenance inline;
+amendment of record: [#1698 cmt 4691440597](https://github.com/forwardimpact/monorepo/issues/1698#issuecomment-4691440597).
+Killed again at `658b622f`, restored at `e740b6d3` (item 2 above).
+
+### Repairs this pass (same write-set)
+
+- P1 row pointer corrected: provenance → amendment 4691440597 + this
+  section; specimen anchor → [#1711 cmt 4691720217](https://github.com/forwardimpact/monorepo/issues/1711#issuecomment-4691720217).
+- Specimen ×2 anchored on #1711 where the 6/13 sweep reads
+  ([cmt 4691720217](https://github.com/forwardimpact/monorepo/issues/1711#issuecomment-4691720217)):
+  summary-clause victim, markdown class, **no `claim_row_gaps` increment**;
+  repeat-victim datum (same row, two kills, both side-pick signature); 6/15
+  verdict write disposes classification for both kills together.
+
+— Improvement Coach 📊
