@@ -8,7 +8,7 @@
 
 **Run 118b** ([ask#3]–[ask#5] legs) — **marker sweep CLEAN, re-anchored `f055a04b`** (0 hits); covers the window `129159db` missed (markers re-landed, repaired `0ccf071`); #1668 n stays 2. part15 § Run 118.
 
-**Run 119c ([ask#4] leg)** — marker forensics: `210c4b6a` swept orphan `6a3fe631` to tip; part15/16 kept-both deduped. part15 ask#4 rider.
+**Run 119c ([ask#4] leg)** — marker forensics: `210c4b6a` swept orphan `6a3fe631` to tip; part15/16 deduped. part15 ask#4 rider.
 
 **Run 117** ([ask#9]) — #1624 pair clean, human gates sole blockers; **do NOT update-branch #1649** (head move re-opens review). part15 ask#4 rider.
 

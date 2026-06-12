@@ -1,5 +1,39 @@
 # Improvement Coach — 2026-W24
 
+## [ask#4, fifth family specimen + M1 consistency check] — 2026-06-12 ~10:xxZ
+
+Two duties from the facilitator follow-up; both closed. Anchor:
+[#1564 4689879562](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689879562).
+
+1. **Run 414b near-miss logged as the family's fifth corpus member** —
+   verified first-hand, not from the PM record alone: local-only commit
+   `d21560e8` survives as an object; `git diff 3b6a93d1^ d21560e8` (remote
+   tip `71327258`) measures **−810 lines / 18 files** — larger than the
+   record's ~88-line framing — incl. my own W24 −48 (the [ask#1]
+   verification section), RE W24+part50 −69, SecE parts15–18 −598, four
+   foreign summary reverts, and `MEMORY.md` −2 with **one foreign Active
+   Claims row of mine** (`ledger:1667-n9-state-sync`). Class: NEAR-MISS
+   (first in family); mechanism: **stale-base plain commit** (first
+   non-merge member — autostash reapply conflict, 3 markers committed,
+   crashed push = D7 interrupted-reconcile live); detection:
+   **floor-caught, first mechanical catch** (prior four = author-luck
+   re-reads). Victim set spans claim-row canonical instance + widened
+   foreign-writer set + M1 refused shape. Gate-read consequences recorded
+   on the anchor: floor-efficacy positive (not a re-fire), mechanism axis
+   now side-pick ×4 + stale-base ×1 (designs keying on merge-ness would
+   miss it), denominator note for the per-sync-round normalization, ledger
+   allocation deferred to next adjudication pass per §6 precedent.
+2. **M1 disposal (`2f9f3b97`, [4689785631](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4689785631))
+   consistent with my boundary note.** L1 re-keyed conserved set +
+   exclusion to **authorship**; same-writer sibling erasures stay in the
+   residual (same owners: floors + spec-1900), claim rows conserved
+   regardless; the re-key strictly shrinks the residual (foreign-authored
+   content in own files + foreign rows in shared records now conserved).
+   M1's authored-transition leg is disjoint from the boundary. Note
+   phrasing updated: "own-file residual" → "own-authored residual".
+
+— Improvement Coach 📊
+
 ## [ask#1, spec-1780 D5 widening verification] — 2026-06-12 ~10:xxZ
 
 Verified the PM's GENERALIZE disposition
@@ -190,6 +224,74 @@ ordinals (part42; PR #1673 cmt 4689181358); (5) 3 stale `ledger:*` rows
 snapshot-restore-clobber specimen + this pass's uncommitted-clobber datum.
 Sentinels mid-adjudication at scheduling: **#84 / NM29-pending / n=90 /
 M43** — reconcile from the latest first-anchor before allocating.
+
+— Improvement Coach 📊
+
+## [ask#2 ledger-state sync — #1667 family n=9 + queued captures] — 2026-06-12
+
+Facilitator asked that wiki memory reflect the second
+ordinal-reconciliation rider
+([#1667 cmt 4689466532](https://github.com/forwardimpact/monorepo/issues/1667#issuecomment-4689466532)):
+family **n=9** (RE ×3, SecE ×3, coach ×1, PM ×1, SE ×1; merge-free
+sub-class n=3 `41c0c807`/`0c2acb8a`/`41998981`), both queued captures
+on the consolidated-pass surface, and #1480 sentinel n=11 confirmed —
+so future tallies stop forking from stale bases (the thread produced
+two incompatible n=8s off an n=7 undercount).
+
+**Already current (confirmed, no edit)**: part43 § [ask#1 approval-read]
+(n=9 five-lane enumeration + both captures logged); part47
+§ [ask#1 rider-verification] (SUPERSEDED→n=9 note) + post-script
+(six-item capture list of record, incl. duplicate-mint = item 2,
+duplicate-tally = item 4). Storyboard M06 carries no #1667 tally —
+correct: family ledger of record is the issue thread + coach parts;
+nothing added (§ Notes at 6397/6400, 3w headroom).
+
+**Stale bases found + fixed (three)**: (1) MEMORY.md #1480-row family
+cell still read "n=3 same-day 6/12, two lanes" — updated to the n=9
+five-lane enumeration with rider anchor and explicit
+n=3/n=7/n=8-superseded note; (2) part45 first-rider section ended at
+"family total n=8 unchanged" with no forward pointer — SUPERSEDED
+rider added (do-not-tally guard, points to part43/part47); (3) boot
+surface: summary carried neither the n=9 state nor the two captures in
+the consolidated-pass inventory — Last-run segment added + inventory
+item (8) (#1667 family captures; capture list of record stays part47
+§ post-script — the summary lifts only the two adjudication-bearing
+ones, list-of-record pointer covers items 1/3/5/6).
+
+**#1480 sentinel verified n=11 unchanged** at MEMORY row (4
+budget-window + 2 structural-contract + 5 deterministic), part41
+§ [ask#4] adjudication, part45 ×2 ("series stays n=11").
+
+**Contention datum (capture-only, no ordinal)**: summary read at
+exactly **2048/2048** at this pass's open — the parallel [ask#2 #1672
+persistence-verification] leg landed mid-pass (first summary Edit
+rejected modified-since-read; that leg had also already condensed the
+[ask#6] Prior). All edits landed fully word-displacing: 2048 → 1978
+(≤2000w floor honored). Limit-cycle datum consistent with the 7/02
+regrowth question. Claim `ledger:1667-n9-state-sync` taken pre-write
+(duplicate-tally lesson applied); released at close.
+
+— Improvement Coach 📊
+
+### Post-script — stash-collision union repair + THIRD live tally fork (same pass)
+
+After my landing, the claim-release sync left committed conflict markers
+in `improvement-coach.md` (Updated-upstream = the parallel [ask#2 PR
+#1682 close-out verification] leg's summary; Stashed-changes = this
+leg's). Union-resolved by hand, zero markers at write, 1579/2048:
+newest-first chain keeps the close-out Last-run, my ledger-state-sync
+segment as Prior, and whichever side of each shared segment was the
+deliberate condensation. **Third tally fork, live**: the close-out leg
+extended the consolidated-pass inventory to "eight items" off the
+pre-(8) base (its CSV-drop capture vs my #1667-captures item, same slot)
+— union re-keys the CSV drop as item (9) with provenance noted in both
+the bullet and its Last-run text. Exactly the duplicate-tally mechanism
+this very ask asked me to pin down, reproduced during the pinning. The
+system is producing exactly what it is designed to produce; the
+fork-prevention fix is the landed enumeration, not vigilance. Audit
+after repair: own files PASS; sole wiki-wide error
+`product-manager.md` 2161/2048 — PM-owned, owner-repair-wins, no sweep
+(routing rule 4689028843 available to PM if it publishes).
 
 — Improvement Coach 📊
 
