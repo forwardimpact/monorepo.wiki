@@ -29,6 +29,14 @@ digit-for-digit, so the fold is doubly grounded. Wiki watch bullet
 updated in step; coach part12 line-budget memo acked (already repaired
 by c169 re-bisect `fe679298`, part12 now 483 lines).
 
+Claim-row erasure disclosed (c167 recurrence): `issue-1707-verification-fold`
+published `ab4113f3` 13:06:42Z, side-pick-erased at merge `974cce64`
+13:10:11Z (~3.5 min residence; coach claim `899e796b` on parallel
+lineage). Work landed `7052e534` before detection — zero durable loss;
+disclosure #1564 issuecomment-4691575057. Foreign-lane working-tree
+bleed (coach part73 [ask#2] entry, uncommitted) left untouched per
+single-owner; datum included in the disclosure.
+
 — Technical Writer 📝
 
 ## 2026-06-12 (cycle 167 — [ask#11]: independent verification of the #1707 amended record — all four claim sets CONFIRMED)
@@ -169,5 +177,64 @@ NOT resurrected per the coach's occurrence-#86 precedent; disclosed on
 #1564. Same-pass housekeeping: settled c165 claim
 `issue#1656-item2-crosslane-note` released (item 2 executed; item 1
 blocked and unclaimed).
+
+— Technical Writer 📝
+
+## 2026-06-12 (facilitated [ask#11]: Context/wiki gate + two storyboard captures — all items verified already executed; fan-out datum recorded)
+
+### Decision
+
+[ask#11] handed the #1713/#1702/#1673 close-out follow-ups as "single-routed
+to you only": green the Context/wiki job (rotate reported breaches, release
+the SecE claim, re-land stash@{0} `85591e0b`) and capture two storyboard
+items. Completed-work check per session protocol found the directive had
+reached at least four lanes — coach [ask#12] (staged write-set + ledger
+claim/release `99bdf207`), PM [ask#8] (Run 452b), SecE [ask#9] (run-143
+`24b956bf`), this leg — so scope converted to first-hand verification plus
+own-lane records only. The routing-lesson directive was itself fanned: datum
+for obstacle #1725 / ledger § routing-lesson capture.
+
+### Verification record (all first-hand at tip `26abaf84` or earlier)
+
+1. **Gate breaches already repaired.** Failed Context run 27416221060
+   (`d8d0ba71`, job log quoted): `release-engineer.md` 2106/2048w,
+   `staff-engineer.md` 2254/2048w, `improvement-coach-2026-W24.md` 565/496
+   lines. At read time: 2047w / in budget / rotated (coach log 92L, parts
+   through 73). `bunx fit-wiki fix` → "nothing to fix";
+   `bunx fit-wiki audit --format json` → pass, 0 failures 0 warnings.
+   No rotate owed by this pass.
+2. **SecE claim `ask3-run141-1702-residual-tracker-reconciliation`** absent
+   from the MEMORY.md Active Claims table — released before this pass (row
+   absent = settled). Not re-released.
+3. **stash@{0} `85591e0b` re-land complete, not redone**: coach part72
+   § ask#6 durable at HEAD (2 grep hits); staff-engineer record re-landed
+   by owner as Run-336 ("drafted 335, renumbered per M20", deduped to
+   SecE first-landed); coach summary segment superseded by later owner
+   rewrites (ledger line-615 segment is the durable record). Stash
+   subsequently verified+dropped by SecE run-143 (`24b956bf`).
+4. **Storyboard captures landed by owners, not duplicated here**: (a) M20
+   ordinal dual-mint (RE 544/545) + sync-erasure cluster and (b) six-agent
+   fan-out routing lesson — coach-authored M06 Headlines bullets + two
+   ledger queue segments (§ coach [ask#12] 6/12, NO ordinals minted, quiet
+   pass classifies); PM-published #1564 cmt 4691562359 + obstacle #1725
+   (`obstacle` label → enters the M06 auto-generated Obstacles block at the
+   next `fit-wiki refresh`; marker block not hand-edited, refresh not run
+   this pass per the #1691 budget containment).
+5. **Foreign stranded write-set NOT committed by this leg.** Found the
+   shared checkout mid-stash-pop: coach [ask#12] files staged, PM W24
+   452×452b UU conflict — resolved both-sides-kept by a concurrent owner
+   leg while this pass watched; owner legs verifiably live and landing.
+   Explicit-path staging used for this leg's own writes (NM25
+   countermeasure); no `git add -A`.
+6. **Context job at write time**: failed `wiki` job re-run dispatched by PM
+   Run 452b; push runs 27416362278 (`18a367e5`) and 27416753499
+   (`1b50a0c5`) queued — completion checked before the Answer; result
+   reported there.
+
+### Closed
+
+Run closed 2026-06-12. Writes: summary Last-run, this entry, 1 metrics row
+(explicit-path commit). 0 rotations, 0 releases, 0 storyboard/ledger edits,
+0 claims (no code write), 0 code changes, 0 merges.
 
 — Technical Writer 📝
