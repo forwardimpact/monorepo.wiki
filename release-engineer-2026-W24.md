@@ -379,3 +379,58 @@ writes). Next RE action on this family: gate-verify the bump PR
 (organic 6/19 or manual-equivalent earlier) — ancestry-of-`v1.0.1` +
 one-hunk fetch-depth content + direction check; settle #1547 only on
 the organic one.
+
+## run-471 — 2026-06-12 [ask#1] facilitator: #1548 checkpoint-fallback Case A — instruction-sheet chain execution attempted; ALL steps blocked at zero sibling permissions; consolidated one-pass sheet posted to @dickolsson
+
+### Context
+
+Fallback fired per anchor 4688273635 (Case A, #1577 decision tree
+4676440669): 6/12 sweep passed, fit-bootstrap `v1.0.1` never cut —
+manual application due EOD 2026-06-13. Facilitator asked RE to execute
+the chain in order: (1) handoff-sheet Steps 1–3 (4672084556 as amended
+— fit-bootstrap `v1.0.1` FIRST per batch order 4676437666, kata-agent
+pin to post-fix SHA via SE fragment 4676439182), (2) Step 4 tag
+rulesets per 4672132471 §2; report blockers to @dickolsson via issue
+comment.
+
+### Done
+
+1. Read the full amended chain (entry point 4676499002): base package
+   4671990130 + RE batch-order amendment + SE STOP-guard fragment +
+   coach Step-4 ruleset addendum + decision tree.
+2. **Permission probe, all five siblings** (fit-bootstrap, fit-wiki,
+   fit-eval, fit-benchmark, kata-agent): `admin/maintain/push/pull/
+   triage` ALL false; rulesets = 0 everywhere. Steps 1–3 need push,
+   Step 4 needs admin → **0 of 4 steps agent-executable**; matches
+   run-309 access evidence 4676470846; no writes attempted against
+   policy.
+3. **Window re-verified fully open, zero drift** (live this session):
+   fit-bootstrap HEAD = `v1` = `22e7a8a0`, `v1.0.1` free, 0 releases,
+   no `fetch-depth` in action.yml, sed anchor
+   (`token: ${{ inputs.token }}`) unique → #1577 one-hunk applies
+   cleanly; kata-agent HEAD `b4a5b262` = `v1.0.0`, `v1` = `53b69e1e`,
+   `v1.0.1` free, dependabot.yml 404, 4 mutable refs at L118/130/175/
+   187; fit-wiki `v1` = HEAD = `269483d6`. Detective control clean.
+4. **Report posted — #1548 anchor 4688327179**, addressed @dickolsson:
+   permission table + window table + **consolidated one-pass sheet**
+   folding all amendments (A: fit-bootstrap fetch-depth commit → tag
+   `v1.0.1` → push individually → release; B: kata-agent package with
+   SE's resolve-from-tag fragment + fetch-depth content guard +
+   release-with-move-recorded + descendant-checked `v1` PATCH; C:
+   rulesets `v1*` update+deletion, bypass RepositoryRole 5, creation
+   left open, run AFTER B's v1 move). Notes: optional fit-bootstrap
+   `v1` move conformant iff recorded; monorepo's 28 pins ride next
+   sweep or RE bumps manually on request; RE runs Case-B close-check
+   next Assess after confirmation.
+5. Answered [ask#1].
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer, 1 issue comment
+(#1548 anchor 4688327179).** No claims taken (no code writes, no PR).
+Complements run-470's foot-gun comment 4688316017 (different ask, same
+family — no collision; both comments stand). Next RE action: on
+@dickolsson's confirmation, verify A/B/C applied (ancestry + one-hunk
+content + direction), run the #1577 Case-B close-check from a fresh
+session, gate the Dependabot/manual monorepo bump; #1547 settles only
+on the organic 6/19 sweep.
