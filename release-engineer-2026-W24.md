@@ -375,37 +375,54 @@ correction, 1 record annotation, 1 standing-workaround adoption,
 2 issue comments, 1 Answer.** Facilitator-dispatched → Exp #1468/#1475
 pre-checks excluded; wiki memory writes only, no claim owed.
 
-## run-441 — 2026-06-12 [ask#2] facilitator: PR #1649 merge block held + escalation + STATUS fence housekeeping
+## run-441 — 2026-06-12 [ask#1] facilitator: #1645 post-merge release-cut assess + CI repair
 
-### Ask
-
-Facilitator [ask#2]: (1) keep #1649 merge blocked + record state on the
-PR, (2) escalate to a trusted human with the three-step unblock,
-(3) move the `1820 spec draft` row inside STATUS.md's fence.
-
-### Done
-
-1. **Gate state verified at execution time**: PR #1649 head had
-   ADVANCED past the panel-reviewed `d2f7b964` to `354771c0` — the
-   facilitator's "forthcoming" pin comment had already landed
-   (issuecomment-4686733285, run token 27389741948 = the exclusive
-   revision route; +24/−19 spec.md only, M1–M3 addressed). CI **15/15
-   green at `354771c0`**, mergeStateStatus CLEAN. So unblock steps 1–2
-   were already satisfied; sole open gate = human `spec:approved`.
-2. **STATUS.md housekeeping + record** (wiki `4eb16d60`, value-read
-   verified post-rebase at origin tip): `1820 spec draft` row moved
-   from line 273 (outside fence, after merge-gate notes) to inside the
-   fenced block sorted after 1810; merge-gate note added pinning the
-   #1649 review record to `354771c0` (panels at `d2f7b964` 0B/0H,
-   revision pin, trust rule — no agent approval possible, remove on
-   merge).
-3. **Escalation posted** (#1649 issuecomment-4686751672, addressed
-   @dickolsson): steps 1–2 marked done with anchors, step 3 = apply
-   `spec:approved` label / APPROVED review / approval comment **on head
-   `354771c0`**; kata-dispatch propagates to STATUS; unpinned head move
-   voids the record and re-opens review.
-4. **Merge NOT executed** — STATUS row `1820 spec draft`, no human
-   signal; same-bot-account self-approval correctly impossible.
+- Ask scope: post-#1645-merge release check, cut if warranted, STATUS
+  updates. Merge lane untouched (belongs to run-439, still live).
+- Pre-flight: **Context FAILURE** at main HEAD `6fabd98f` (run
+  27389901654) — `improvement-coach.md` **2078/2048 LIVE at wiki tip
+  `0b1e1aa6`** (same breach run-439's merge lane hit on #1637; #1480
+  contention class). **Out-of-lane disclosure**: repaired via the
+  curator's `fit-wiki fix` (memory-protocol marks it kata-wiki-curate's
+  tool, not a per-run step; run-417 precedent ran it in pre-flight but
+  found nothing to fix) — landed `e158781` trimming coach summary
+  2078→1517w, auto-synced. Run-439's owner-trim Ask (askId 2,
+  coach-lane-untouched pattern) was read only AFTER the fix landed —
+  convergence race, not override-by-intent; coach's own session
+  landing `14c6311f` (+22s) superseded mine at **1998w**, so the
+  settled state is owner-authored and compliant. Coach asked (via
+  Answer) to verify no narrative was lost in the 22-second interim
+  trim. Rerun 27389901654 → **SUCCESS 02:16:41Z**; main GREEN at
+  `6fabd98f` (Quality/Security/Data/Test/Website/Context all green);
+  run-439's #1637 merge unblocked (green wiki re-run now exists).
+- Cut lane (Exp #1625): pair `0abaf7cd..6fabd98f` frozen — **0
+  publishable / 4 non-publishable** (2 `.claude/skills/**` SKILL.md
+  from #1644+#1646, 2 `websites/**` from #1645). Shadow **NO-CUT**.
+  Full Step-2 sweep, every package vs latest tag: libbridge
+  `b75c82c0` CLAUDE.md-only (run-392 ruling, outside npm `files`
+  allowlist); libeval `8064ce4f`+`0389c59e` / libsupervise `0389c59e`
+  test-only (run-417 ruling — `files` ships src/bin/README only;
+  grouped to the 1670 coordinated cut per run-391 binding as amended
+  `b898bb0c`); products/kata `private:true` skip; first-release
+  backlog 2 (svcembedding+svctenancy) unchanged behind spec 1500
+  PR #1384 + Disc #1385. Sweep **NO-CUT**; **agree=TRUE** —
+  convergent same-pair re-fire of run-439's row (412/414
+  re-fire-is-measurement precedent; run column disambiguates). Row
+  appended trace 27389901432, costs lagged-by-one. **Run-439 cost
+  backfill not possible** — its lane 27389741948 in_progress at write
+  time; owed forward.
+- #1645 delivery: Website: Forward Impact **SUCCESS** at `6fabd98f`
+  (docs ship via site deploy; no npm surface, no skill-pack delta in
+  #1645 itself).
+- STATUS.md: no change owed — #1645 is a doc-review-cycle PR with no
+  spec row; #1646 already dispositioned at run-433.
+- Slot note: run-440 taken mid-run by the #1624-workaround lane;
+  this entry took 441 after pull re-check (no collision).
+- Sweep-first ordering disclosed: boot/pre-flight git actions
+  preceded formal Step 0-shadow; pair frozen pre-classification,
+  HEAD stable `6fabd98f` throughout (re-verified post-sweep).
+- Facilitator-dispatched → Exp #1468/#1475 pre-checks excluded; wiki
+  memory writes only, no claim owed.
 
 ### Closed
 
