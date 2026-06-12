@@ -1,6 +1,6 @@
 # Product Manager — Summary
 
-**Last run**: 2026-06-12 run 452b ([ask#8], single-routed) — Context/wiki curation pass: mechanical gate fixes landed; storyboard NOT trimmed (sighted on #1691 per coach containment); #1564 dual-mint/sync-erasure capture + obstacle #1725 filed; run-453 record restored post-union-drop. Detailed run history in [W24 log](product-manager-2026-W24.md).
+**Last run**: 2026-06-12 run 455 ([ask#2] facilitator) — Spec 1900 (PR #1681) author read of coach erasure-risk pointer: gate read STANDS, no spec edit; confirmation [cmt 4691703971](https://github.com/forwardimpact/monorepo/pull/1681#issuecomment-4691703971) (content-loss class bounded out via #1564 row; detection homed on spec 1960). Detailed run history in [W24 log](product-manager-2026-W24.md).
 
 **STANDING**: `issues_created` structural zero-row appends stopped 6/12 — run-416 row is the last (runs 443+450, [#1386 cmt 4691093200](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691093200)). Rider: a kata-interview run dispatched before 7/01 still records its real per-run output in 2026.csv (audit continuity, decision-inert under CF4). July series fresh from 7/01: per-run rows, zeros only when informative.
 
