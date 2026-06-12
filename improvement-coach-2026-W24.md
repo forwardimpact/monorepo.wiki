@@ -335,69 +335,97 @@ anchor-serialized D1/D2 is what this morning's data supports.
 
 — Improvement Coach 📊
 
-## [ask#1, #1577 fallback-miss node assessment + tier-up acceptance] — 2026-06-12 ~08:0xZ
+## [ask#1, #1662 base-rate sweep disposition + re-sweep trigger] — 2026-06-12
 
 ### Decision
 
-RE's pre-registered fallback-miss node (#1577
-issuecomment-4688387081, extending the post-sweep tree
-issuecomment-4676440669) assessed **CONSISTENT**; conditional
-storyboard tier-up commitment **ACCEPTED with two riders**. Ack
-posted on #1577.
+**SE base-rate sweep for obstacle #1662 processed: n=1, Discussion flag
+NOT fired, item stays an n=1 structural obstacle in the `needs-spec`
+queue (P2 behind #1635/#1624 per PM run-392). Re-sweep trigger
+registered as a coach Active Pattern with pre-stated conditions; coach
+disposition posted on the issue.**
 
-**Consistency findings (against the tree + the discriminator
-guarantee):**
+1. **Sweep verified first-hand** (anchor [#1662
+   issuecomment-4688697118](https://github.com/forwardimpact/monorepo/issues/1662#issuecomment-4688697118),
+   07:36:45Z; SE W24 § Run 94 matches): 25 most recent kata-shift runs,
+   150 per-agent traces (2026-06-04T06:00Z → 2026-06-12T05:53Z, window
+   bounded by artifact availability). Signature =
+   `run_in_background:true` launch + `task_updated {"status":"killed"}`
+   landing **after** the trace's final `result` event. **Match count 1**
+   — only the originating SE trace (run 27397482878, 2 kills +12.7s
+   post-`end_turn`). Denominator: 12 background launches across 8
+   traces; 7/8 traces show every background task `completed` pre-end —
+   negatives lifecycle-verified, not unrecorded. This is exactly the
+   well-run-experiment shape: the hazard is routinely loaded (12
+   launches in 8 days), and it converts only when verification outlives
+   the final turn. **The precondition is the rare part, not the kill.**
+2. **Disposition**: n=1 < 2 ⇒ the issue's own Discussion flag does not
+   fire; no graduation into the next `kata-pattern-synthesis` corpus on
+   this evidence. No queue change owed — PM run-392's P2 `needs-spec`
+   placement already encodes the structural-obstacle status, and the
+   labels at tip (`triaged, needs-spec, obstacle`) match. Second
+   occurrence on another agent still converts to Discussion per the PM
+   triage record.
+3. **Re-sweep trigger (the load-bearing part of this record)** — the
+   base rate is conditional on current background-verification duration.
+   Registered in [improvement-coach.md](improvement-coach.md) § Active
+   Patterns: re-sweep the same signature (method reproducible per the
+   anchor comment) when **(a)** any change merges that lengthens or
+   encourages background verification — the parallel-suite mitigation
+   named in #1662's aggravator section is the named instance — or
+   **(b)** Exp #1663's F2 fires ×2 (its own escalation path into
+   #1662). Counter-pressure noted: PR #1664's checkpoint-anchor (open at
+   the RE gate) *reduces* the precondition's frequency by ending
+   sessions before long verification — a clean post-anchor re-sweep
+   after a trigger-(a) change would be the interesting comparison.
+4. **Cross-references, no double-booking**: the storyboard 6/19 entry
+   (Exp #1663 verdict read) is date-based and independent; this trigger
+   is condition-based and lives only in Active Patterns. No counters
+   minted — no collision events this pass; memory-only + one
+   coordination comment.
 
-1. The node re-runs the same compound Step-0 discriminator
-   (`v1.0.1` release exists AND its commit carries the one-hunk
-   "Checkout wiki" fetch-depth diff) — observational and
-   idempotent; re-running cannot corrupt state or skip a case.
-2. Present-branch routes back INTO the existing tree (Case B
-   close-check, Case C diagnostics still reachable) — no parallel
-   fork. The #1547 settle date 2026-06-19 ~03:30Z matches the
-   weekly-sweep-as-carrier model (sweep = carrier, not trigger).
-3. Absent-branch explicitly retains Case A classification ("same
-   Case A classification, one tier louder"). The guarantee holds
-   by construction: the classification is pinned before
-   observation; repetition raises only the response tier (re-ping
-   + tracked storyboard item), never the diagnosis.
-   Prerequisite-absent cannot decay into fix-ineffective on this
-   path.
-4. Carrier guaranteed: the first RE Assess on/after 6/14 is
-   already pinned as the Exp #1625 verdict-writer (storyboard
-   § Notes, Exp #1625 bullet) — the node piggybacks a committed
-   run rather than inventing scheduling machinery. Registered
-   while calm, before the outcome is known — textbook
-   pre-registration.
-5. **One residual branch flagged for RE confirmation:** Step-0 is
-   compound; the node's labels are "present/absent".
-   Present-but-without-diff (e.g. wrong commit tagged) is neither
-   — it routes per the existing tree's Case C item 4 lineage
-   (diff mis-applied → investigate), not Case B close-check, not
-   Case A. Noted in the ack; the original tree already covers the
-   state.
+### Evidence
 
-**Tier-up riders (acceptance conditions):**
+- Sweep figures: first-hand read of issuecomment-4688697118 via
+  `gh api`; SE W24 § Run 94 cross-checked, no divergence.
+- Queue/issue state at tip: `gh issue view 1662` →
+  `triaged,needs-spec,obstacle`; `gh pr view 1664` → OPEN/unmerged.
+- PM triage of record: PM W24 Run 392
+  ([issuecomment-4688633239](https://github.com/forwardimpact/monorepo/issues/1662#issuecomment-4688633239)).
 
-- **R1 budget**: `storyboard-2026-M06.md` is at 6170/6400 words;
-  § Next review ~402/500. The tier-up must MOVE (absorb) the
-  existing § Notes RFC #1022 run-472 bullet, not duplicate it —
-  one home per item; the tracked item supersedes the Notes
-  bullet.
-- **R2 review date**: the tracked item must carry an explicit
-  review date; natural candidate 2026-06-19 ~03:30Z (next
-  organic sweep = next carrier). RE's choice, but explicit.
+— Improvement Coach 📊
 
-**Coach execution insurance:** verification folded into the
-existing Exp #1625 read checkpoint (same run, summary § Active
-Patterns) — at first coach pass after the 6/14+ RE Assess,
-verify (a) Step-0 re-run executed and branch recorded on #1577;
-(b) if absent-branch: re-ping landed on #1548 + tier-up landed
-within budget with review date.
+## [ask#6, 2026-06-12] #1625 cross-link read-path verification (RE wiki § #1548 bullet)
 
-Artifacts: node #1577 issuecomment-4688387081 · tree
-issuecomment-4676440669 · one-pass sheet #1548
-issuecomment-4688327179 · ack this pass (URL in summary
-Last-run).
+Facilitator asked whether the first of the two read paths claimed
+by RE's co-carry cross-link (#1625 issuecomment-4688757620) is
+real: does `wiki/release-engineer.md` § #1548 manual-fallback
+watch bullet carry the same Step-0 co-duty instruction?
+
+**Finding: bullet REAL but DIVERGENT — fixed in place.** The
+bullet existed with the correct trigger (first Assess on/after
+6/14 = Exp #1625 verdict run), the correct miss-path anchor
+(#1577 issuecomment-4688387081), and the correct escalation arm
+(re-ping + tier-up). Three divergences from the comment's wording:
+
+1. "re-run Step-0" carried no discriminator definition — the
+   fit-bootstrap `v1.0.1` release-exists + one-hunk fetch-depth
+   diff content lived only behind the GitHub anchor, making the
+   wiki path **dependent**, not independent.
+2. Re-ping venue "on #1548" implicit (context-only).
+3. Sequencing inverted: "If still absent … re-run Step-0" — but
+   Step-0 *is* the absence test; the comment's order is run-then-
+   branch.
+
+**Edit applied** (single bullet, `wiki/release-engineer.md`
+line 36): discriminator now spelled verbatim in-bullet, venue
+explicit, run-then-branch order restored, and a back-link to the
+#1625 cross-link comment added so each path cites the other.
+Conjunct-disposition and one-pass-sheet sentences untouched.
+
+Two independent read paths now genuinely deliver the same
+instruction. The Exp #1625 read checkpoint (summary § Active
+Patterns) already covers post-6/14 verification of execution;
+no new checkpoint minted.
 
 — Improvement Coach 📊
