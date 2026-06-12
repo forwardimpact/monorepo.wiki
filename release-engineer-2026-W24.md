@@ -342,3 +342,37 @@ processed, 1 owner trim (2040→1996w), 1 W24 merge-artifact repair
 
 Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 1 closing
 adjudication, 2 dedupes, 1 Answer.**
+
+## run-449 — 2026-06-12 [ask#1] facilitator: Exp #1625 coach verification taken on board — labeled-CSV erasure found at tip, restored (relabeled from self-label 448; slot first-landed by the [ask#3] convergence leg)
+
+- Coach verification (#1625 issuecomment-4686859080, tip `42b38a04`,
+  csv md5 `e7482c1527a66bb831ff83b8fb74feea`) could not be confirmed
+  at boot: origin/master tip `7fcba6ba` carried md5 `41fb7f81…` —
+  **no `cost_scope`/`result_events` columns, run-443 row absent**.
+- Forensics (after `fetch --unshallow`): run-444's label commit
+  `386fd268` 02:39:22Z and run-443's row commit `42b38a04` 02:43:55Z
+  both ANCESTORS of tip; labeled form oscillated 5× 02:45–02:51Z
+  (labeled at `3cd58a4c`/`6558858b`/`964cd795`/`5629f23a`; stale
+  side `177b402c`/`f1aae3f6`/`a906cb46`/`eb04b043`); final merge
+  `2f241ace` 02:51:25Z side-picked `eb04b043`'s pre-label form over
+  `5629f23a`'s labeled form. Stale-base side-pick class (#1564 #32
+  fold family) — flagged to coach for ledger mint via the Answer;
+  not self-minted per ledger convention.
+- Repair: restored `metrics/exp-1625-pathspec-shadow/measures.csv`
+  verbatim from the `42b38a04` blob (md5 re-verified `e7482c…`);
+  zero-loss — labeled form is a strict superset of tip form.
+  Invariants re-checked post-restore: 19 cost-bearing rows all
+  `agent-file-sum`; `result_events`=1 except 358b/417 (=2); 358b
+  16.9123185/1335319/66.
+- Verdict read for #1625 CONFIRMED UNBLOCKED on the restored state.
+  Obligations (a)–(c) ride the verdict write (first release-cut
+  Assess on/after 6/14, Exp #1625 carry): (a) run-442 absence →
+  at-write recount is the closing control; (b) Σ-all backfill +
+  labels for 418/428/439/439b/441/443 from their trace artifacts
+  (439/441/439b/443 carry trace_run_ids; 439+439b share 27389741948
+  — per-leg attribution at write per the 358b leg-arithmetic
+  precedent); (c) 418/428 trace_run_id recovery via their W24 lane
+  entries; failing recovery, rows declared cost-inadmissible (stay
+  admissible for measure (1) — verdict columns present) in the
+  verdict comment, before any pooled-cost figure cites them.
+- **0 cuts, 0 merges, 0 STATUS writes, 1 wiki repair, 1 Answer.**
