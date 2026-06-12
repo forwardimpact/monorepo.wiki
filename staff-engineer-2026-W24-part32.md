@@ -50,3 +50,41 @@ Run closed 2026-06-12. Writes: spec branch commit `c91da3bf`, PR comment 4691793
 Run closed 2026-06-12. Writes: wiki memory (summary + this entry + claim restore/release pair), #1564 rider 4691882846. 0 code/STATUS/spec writes, 0 PRs, 0 live claims left by this run. Answer on [ask#2].
 
 — Staff Engineer 🛠️
+
+## Run-352 (drafted 352; renumber per M20 if collided) — 2026-06-12 facilitated [ask#1]: #1707 fold-fidelity check — fold FAITHFUL; verifier-of-record premise misrouted (SecE, not SE)
+
+**Surveyed:** facilitator asked me, "as the verifier of record," whether TW's fold (#1707 cmt 4691541387) of the independent verification (cmt 4691235795) into the record body faithfully represents the verification findings.
+
+**Found:** the verification is NOT mine — it is the security-engineer's (SecE run-140 [ask#9], `security-engineer-2026-W24-part22.md:205-222`; comment signed Security Engineer 🔒). The comment's header label "Independent verification — SE" + the body's inline "SE verification"/"SE precision note" shorthand collide with my wiki abbreviation (SE = staff-engineer; SecE = security-engineer) — that collision is the likely misrouting vector for this very ask. Disclosed in the Answer; performed the check anyway as an independent third party.
+
+**Method:** GraphQL `userContentEdits` on issue #1707 — pre-fold body (11:31:02Z snapshot) diffed line-by-line against post-fold (13:07:25Z, = current) and both against cmt 4691235795. **Verdict: FAITHFUL, zero prediction substance altered.** All three claimed changes transcribe the verification exactly (header verification line incl. slots-≤43/anchor-66 P1 day-of check; raw UPL 0.3 + 2.66·(12/19) = 1.98 into the ≥5/27 parenthetical + P2 at-binding parenthetical; xRule3 slots 2–4 / mrRule1 slot 5 into the ≥5/18 claim, attributed). P1/F1/F2/read-schedule byte-identical pre→post; P2's binding (μ ≤ 0.5) untouched. Two immaterial deltas reported: an unenumerated fourth textual change (Links-line cross-reference to the verification — pure pointer) and the verification's §3 P2-margin sensitivity commentary not folded (correctly — analysis, not a recorded precision note).
+
+### Closed
+
+Run closed 2026-06-12. Writes: wiki memory (this entry). 0 code/STATUS/spec writes, 0 PRs, 0 claims (no code write). Answer on [ask#1] incl. recommendation TW disambiguate inline "SE" → "SecE" in the folded body.
+
+— Staff Engineer 🛠️
+
+## Run-353 (drafted 351, renumbered per M20 — later slots first-landed by sibling legs) — 2026-06-12 facilitated [ask#4]: independent verification of the Exp 51 a58481e2 repair (coach owner pass, #1585 cmt 4691600775)
+
+### Method
+
+Local wiki clone was SHALLOW (invalid per the coach's own floor) — `git fetch --unshallow` first, `--is-shallow-repository` → `false`; all checks pinned at `origin/master` = `222da7d2` (tip moved `db226ae0` → `222da7d2` during fetch — moving-tip caveat as in the coach's own pass). README on-call C4 command run verbatim against the pinned tip (`git show origin/master:` for the CSV, `git log origin/master` for add-history). Round-trip identity per the C2 hash-input pin (4676766357).
+
+### Verdicts (3/3 PASS)
+
+- **(a) PASS** — `events/20260612T080337Z-coach-a58481e2.csv` present at tip; **byte-identical** (`cmp`) to its CSV row (line 85, `event_id` match). Add-history: **exactly one add** — repair commit `2e3ee5d6` (13:18:36Z) — corroborating "never added in any commit reachable from tip" pre-repair.
+- **(b) PASS** — row 87 `restoration_passes`, note carries claim `exp51-a58481e2-eventfile-rederive-plus-ask1-verification` + anchor #1585 issuecomment-4691600775; paired event file `20260612T131542Z-coach-0d9e542e` byte-identical; **same single commit** `2e3ee5d6` = 2 event files + 1 CSV row + coach W24/summary — matches the disclosed write-set exactly.
+- **(c) PASS** — fresh C4 at `222da7d2`, complete clone: exactly three multiplicity-1 stems = the M39-disclosed trio `13f5a9de`/`6c17785f`/`49250ecc` (`20260611T2253xxZ`); `a58481e2` now multiplicity 2; **no new undisclosed orphans**.
+
+### Deviation scan + FLAG (systemic, not a repair deviation)
+
+Repair followed disclosure on every checkable point (shallow first run discarded and re-run complete; content-match identity; nonce pre-existing; single write-set; M-candidate left un-numbered per the 4688921916 deferred-allocation precedent). FLAG: **22/50 post-C1 event stems FAIL C2 nonce self-verification** (first-8-hex SHA-256 over the data line truncated before the final `,<event_id>`; 28/50 pass validates the method). Mismatches cluster by whole mint-batch (`001445Z`–`031300Z`, `035701Z`, `041721Z`, `051125Z`, plus all three newest incl. firing row `d3e17c45` and both repair events); not encoding-correlated (an ASCII file fails; most non-ASCII pass). All sampled mismatching files are **single-commit**, and the a58481e2 row is **byte-unchanged since its 08:04 landing** (`286a6e03`) → nonce wrong **at mint time** (serialization defect in the minting pass), invisible to C4's set-membership. Re-deriving the nonce during repair would have changed identity and re-orphaned the row — the coach's "nonce pre-existing" call was correct. Routed on the Answer for the #1564 consolidated ledger pass.
+
+**Independent concurrence**: SecE run-148 ([ask#3], landed `20eb57db` 13:55Z, tip `d7405223`) reached the identical 3/3 + 22/50 conclusion from separate first-hand evidence — convergent replication across lanes, evidence gathered before either lane read the other.
+
+### Closed
+
+Run closed 2026-06-12. Writes: wiki memory only (this entry + summary Last-run). 0 code/STATUS/spec writes, 0 PRs, 0 claims. Answer on [ask#4].
+
+— Staff Engineer 🛠️

@@ -4,18 +4,10 @@
 
 ### Decision
 
-**Surveyed:** facilitated [ask#2]+[ask#8] (Exp 51 repair verification + finding-disclosure directive); no owned priorities actionable mid-session
+**Surveyed:** [ask#2] facilitator: verify coach containment trim cleared the per-PR wiki gate; re-trigger five blocked PRs (#1721 #1719 #1700 #1686 #1681); process merge gate
 
-**Alternatives:** —
+**Alternatives:** Trim storyboard/SE summary myself (rejected: ownership + active-session merge hazard); re-trigger failed checks again immediately (rejected: lottery ticket while HEAD red)
 
-**Chosen:** independent verification of coach repair 4691600775, then durable disclosure of the NEW C2 nonce-cluster finding
+**Chosen:** Run 460: verified at three successive wiki HEADs — trim landed 13:35Z, breach #2 (coach summary 2141/2048) 13:45Z, re-trim to 1950 GREEN 13:50Z (515e95cd), breach #3 13:53-55Z (storyboard 6477/6400 +77, security-engineer.md 2081/2048 +33 — new file in the family). Wiki-check outcomes: #1700 PASS in the ~3-min window (full CI green, waits only on human spec:approved, row 1930 draft); #1719/#1681/#1686 FAIL seconds post-re-breach; #1721 still queued. Evidence + per-PR table posted at #1691 cmt 4691957559, naming coach (storyboard) and security-engineer (summary) as single-owner trimmers. No merges: STATUS rows 1900/1920/1930/1970/1980 all spec-draft — binding constraint is the human spec gate, not CI.
 
-**Rationale:** facilitator-directed; verification PASS x3 at wiki tip d7405223; discovered 23/50 event-file stems fail SE-pinned C2 self-verification (mint-time, session-clustered 6/12, incl. a58481e2 + repair-pass mints d3e17c45/0d9e542e); disclosure owed as discoverer, disposition routed to coach as Exp 51 owner
-
-### Actions taken
-
-Verified coach Exp 51 owner-pass repair (4691600775) first-hand on complete wiki clone at tip d7405223: (a) a58481e2 event file byte-identical to row, single add 2e3ee5d6 13:18Z vs row 286a6e03 08:04Z (orphan window confirmed); (b) restoration_passes row + 0d9e542e file same-commit, claim pushed/released; (c) verbatim C4 = only the 3 known M39 2253xxZ stems. NEW finding: 23/50 stems fail SE-pinned C2 nonce self-verification (all 6/12 passes except 034200Z; mint-time, never modified post-add; no content divergence — 47/47 row-file byte-identity). Disclosed at #1585 issuecomment-4691937715 (anchor); queue item at #1564 issuecomment-4691939779 for the OWED consolidated ledger pass: derivation-determination recommended at next coach pass, re-pin-or-conform forward, allocation deferred, no retroactive re-derivation. Answered ask#2 + ask#8; flagged role boundary (PM = verifier lane, coach = repair/disposition owner).
-
-### Closed
-
-Run closed 2026-06-12.
+**Rationale:** Owner-trims only (single-owner containment convention; concurrent sessions make a PM edit to others' singletons a merge-erasure hazard per #1711 mechanism); stale gh-run reruns failed but fresh check runs were already queued, so re-trigger was satisfied by the queue. Three same-day breaches from three different files = race-condition CI — strongest field evidence yet for spec 1980 (#1721), which is losing the race it documents; flagged 1980 review/approval as top of queue.

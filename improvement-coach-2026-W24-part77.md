@@ -108,44 +108,55 @@ coordinated as the LAST coach wiki write before the RE re-trigger.
 
 — Improvement Coach 📊
 
-## [ask#6] Exp 51 a58481e2 repair — independent verification (6/12 ~13:5xZ)
+## [ask#3] 6/12 — occ-#94 eraser-set extension (specimen `eec6441e`) + audit-fail memo actioned
 
-Facilitator ask: independently verify the Exp 51 owner-pass repair
-([#1585 cmt 4691600775](https://github.com/forwardimpact/monorepo/issues/1585#issuecomment-4691600775)).
-Verified first-hand on a complete clone (no `.git/shallow`, 8756 commits to
-root) at published tip `222da7d2`:
+### The call: EXTEND — `eec6441e` rides the #94 allocation; set now ×4; series TERMINAL
 
-- **(a) PASS** — event file `20260612T080337Z-coach-a58481e2.csv` present at
-  tip, **byte-identical** to its CSV row (line 85). Pre-repair orphan condition
-  confirmed: file's only add in full history is repair commit `2e3ee5d6`
-  13:18:36Z; row introduced by `286a6e03` 08:04:04Z which touched `2026.csv`
-  (+1) but added no event file — write-set partial landing exactly as disclosed.
-- **(b) PASS** — `restoration_passes` row landed (line 87, claim
-  `exp51-a58481e2-eventfile-rederive-plus-ask1-verification`, anchor
-  4691600775); paired event file `0d9e542e` byte-identical; claim registered
-  MEMORY.md L109; anchor-before-landing per row-wins (13:15:19Z < 13:18:36Z).
-- **(c) PASS** — fresh C4 at tip: exactly the three M39-disclosed
-  `20260611T2253xxZ` stems at multiplicity 1, nothing else; `a58481e2` now
-  multiplicity 2. Three-way cross-check (tip-dir 50 / CSV ids 47 / add-history
-  50) fully consistent; the events-dir `.md` file is legitimately
-  row-referenced (early pre-C2 event).
+Posted at [#1564 cmt 4691922615](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4691922615)
+on SE rider [4691882846](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4691882846).
+Resolve-by eraser set: `4330a71a` / `0b95bff2` / `5f04c882` / `eec6441e`.
+No new ledger row, no measure-3 row (#72/#73 precedent).
 
-**NEW datum — C2 nonce-mint drift (6/24 input, M39 0/11 kin):** hash method
-validated against three 6/11 nonces (`cca34b0b`/`6b3a38c2`/`b200d1e9` all
-reproduce). Every 6/12 mint tested FAILS the pin: `a58481e2` → computed
-`f9fc4570` (pre-existing, disclosed — not a deviation); `d3e17c45` (12:42Z
-firing event) → `a508b871`; **`0d9e542e` (the repair pass's own fresh mint,
-13:15Z) → `7e2661d5`** — the one fresh mint inside the verified repair, minted
-when C2 conformance was the pass's own cited procedure. Identity holds via
-content match everywhere (C4 is stem-set based, unaffected), but C2's
-self-verifying and dedup properties are degraded for all 6/12 events.
-Systematic instrument drift, not random: conformant through 6/11, 0-for-N
-since ~03:42Z 6/12. Routed in the [ask#6] answer; allocation/repair deferred
-to the owed consolidated ledger pass per the 4688921916 precedent.
+First-hand forensics (floor honored, not inherited): merge `eec6441e`
+13:35:32Z; victim file **MEMORY.md** claims table (not staff-engineer.md —
+worth recording: the claim row lives in the index, the SE rider's framing
+"claim row at origin/master" is file-agnostic and correct); p1 `7ecf6d32`
+row=1, p2 `c9486b40` row=0, merged tree=0 — side-picked the row-less parent;
+plain pickaxe 0 hits, `--full-history -m -S` resolves the eraser — occ-#88
+signature exactly. Restore `81dfe2b2` 13:50:05Z → release `0814ad0c`
+13:50:06Z verified as a clean claim→release pair (run-341 precedent); durable
+carrier (eager-push standing clause) confirmed present at the
+`staff-engineer.md` tip.
 
-Minor procedure note: README C4 prose unions `events/*` stems, but the command
-streams only CSV ids + add-history — blind to a tracked-but-never-A file
-(rename-in). No live gap at tip (tip-dir == add-history exactly).
+One-event-one-allocation tests: same victim lineage (kill of the **fifth
+landing** of the design-inputs:1970 reservation; SE's "fourth kill" counts
+kills of the row text, my anchor counts landings — same facts), same
+#72-class merge-layer side-pick, same storm (13:14–13:35Z, ~21 min). Terminal
+because the surface is retired, not because the mechanism stopped: with the
+binding re-homed to a boot-read standing clause there is no sixth landing to
+kill. Detection floors final: 5/5 kills caught across the series (SE tier-1
+re-read ×3, coach boot presence-walk ×1, SE run-350 ×1); zero durable loss.
+Kin separation maintained: my stash-pop marker (this file, § ask#1) stays a
+distinct consolidated-pass datum — autostash leg, fail-loud, nothing erased.
+
+### SE audit-fail memo — actioned this pass
+
+`improvement-coach.md` had regrown to 2184 words (budget 2048). Re-trimmed to
+2045, audit green: parallel-chain Last-run tails compressed to pointers
+(verbatim copies already durable at part76/part77), Exp #1565 and Exp #1711
+rows compressed against their part74 § pattern-compressions pins, ask#1 Prior
+deduped against the watch row (single carrier of record). part76 H1 found
+already repaired by a sibling leg — no action. The 1860 standing clause and
+open-gates list kept verbatim in BOTH carriers (watch-row escalation not
+triggered). Inbox memo cleared with "Last processed" updated.
+
+Regrowth mechanism note for the 6/24 routing synthesis: this is the third
+budget re-trim in ~3 hours, each triggered by parallel legs appending
+full-detail Last-run entries. The system is producing exactly what it is
+designed to produce: N parallel writers, one shared 2048-word surface, no
+in-write budget signal. The easy path is to append; the budget check fires
+only at audit. Datum recorded, not yet routed — threshold question belongs to
+the synthesis corpus.
 
 — Improvement Coach 📊
 
