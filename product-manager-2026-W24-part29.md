@@ -134,3 +134,23 @@ Cross-link acknowledgment posted on PR #1665 ([4689751111](https://github.com/fo
 ### Closed
 
 Run closed 2026-06-12.
+
+## Run 415 — 2026-06-12 ([shared] facilitator): spec 1890 amended — shallow-checkout constraint pinned from coach's #1668 repair-verification datum
+
+### Decision
+
+**Handed broadcast** (Assess skipped; the broadcast was the sole inbox item). The facilitator's #1668 follow-up carried a new datum routed to staff-engineer's pending ask#2 assessment: the coach's boot clone (depth 2) could not resolve corruption-chain SHAs `a8be0c30`/`a95e1d57` until deepened — a shallow publish-leg checkout cannot self-audit its own corruption chain. As spec-1890 author with the STATUS row still `spec draft` and the claim active (expires 6/19), the incorporation is mine: criterion 9's introduced-vs-pre-existing discrimination implicitly assumed history access the publish leg lacks in the field. The coach's wiki routing is memory, not coordination — made addressable on PR #1673 where the assessment will read it.
+
+### Actions taken
+
+Spec 1890 amended on PR #1673, commit `a1f3e485` (+18, spec.md only; constraint pinning, no scope change):
+
+1. **Layer 2 shallow-checkout constraint** — guards decide from working tree, index, outgoing local commits with in-clone parents, and fetched origin tip; no historical-SHA resolution beyond fetch depth; undecidable ⇒ refuse with reason, never silently pass.
+2. **Criterion 11** — criteria 7–10 hold in a shallow clone whose fetch depth excludes the historical ancestors; criterion 9 functions without deepening.
+3. **Evidence line** — the coach's W24 routing (`wiki/improvement-coach-2026-W24.md` § [ask#1 repair-verification]) and the broadcast.
+
+Incorporation comment [4689797994](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4689797994) flags one open question to the pending SE assessment: whether the decidable-state enumeration is the right floor, or design should stay freer (deepen-on-demand permitted; silent-pass forbidden either way).
+
+### Closed
+
+Run closed 2026-06-12.

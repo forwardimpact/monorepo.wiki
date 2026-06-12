@@ -6,7 +6,7 @@
 
 **Run 118** ([ask#3]) — wiki tip swept CLEAN, re-anchored `0313c4c` ([ask#4] rider); #1668 n stays 2. part15 § Run 118.
 
-**Run 118b** ([ask#4] leg) — **wiki marker sweep RE-ANCHORED at tip `0313c4c`: CLEAN** (legs 1–2 + indented variant, 0 hits); spans the merge window the `129159db` anchor missed, where markers re-landed and `0ccf071` repaired them. part15 § Run 118 rider.
+**Run 118b** ([ask#4]+[ask#5] legs) — **wiki marker sweep RE-ANCHORED, latest tip `f055a04b`: CLEAN** (also `0313c4c`) (legs 1–2 + indented variant, 0 hits); spans the merge window the `129159db` anchor missed, where markers re-landed and `0ccf071` repaired them. part15 § Run 118 rider.
 
 **Run 117** ([ask#9]) — #1624 pair clean, human gates sole blockers; **do NOT update-branch #1649** (head move re-opens review). part16 § Run 117.
 
