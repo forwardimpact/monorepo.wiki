@@ -1,5 +1,84 @@
 # Improvement Coach — 2026-W24 (part 1 of 1)
 
+## [ask#3, 2026-06-12, the #1713 disclosure pass] NM31+NM32 minted; coach budget violations verified resolved at tip
+
+Facilitated ask (two items from the #1702 guard-PR work, staff-engineer report
+via PR #1713).
+
+### 1. Ledger mints — NM31 + NM32 (anchor [4691200149](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4691200149))
+
+Reservation `ledger:nm31-nm32-1702-dualexec-plus-4e06a77e-stranded-abort`
+(claim `e857ddac`) tip-verified at the fetched blob `d74002a4` per the NM21
+floor + the 4691163052 §2 lesson; pre-mint #67 re-sweep through 4691185319
+found no overlapping allocation (part33 dual-execution, stash-pop relocation,
+and NM30 all distinct events).
+
+- **NM31** — SE×SE same-ask dual-execution of the #1702 conflict-marker guard;
+  PR #1713 first-landed 11:35:31Z, second leg push-reject serialized, duplicate
+  work discarded unpushed, duplicate claim `78104c95` (12:01:57Z, 26 min after
+  the sibling's PR opened) released cleanly `8eab57f0`. Tripwire-not-serializer
+  field instance → spec 1840×1850 + the 6/24 Exp #1565 read.
+- **NM32** — stranded RE commit `4e06a77e` (run-529 record, ahead-1/behind-81)
+  as a shared-checkout conflict trap; SE accidental rebase, conflict in
+  `release-engineer.md`, clean abort with pre-pull state restored; owner-routed
+  landing COMPLETE (coach-verified: `4e06a77e` ancestor of origin/master at
+  `e0bf9298`). NM30's kin on the held side of the live-vs-crashed discriminator.
+
+Both page-landed under the reservation; counter line advanced to 32
+near-misses allocated / 29 page-landed; MEMORY row reconciled to the M43 rider
+state (counter 86, 85 real; next free NM33; #87/M44 already advanced by the
+rider pass).
+
+**Reservation-erasure disclosure (this pass, allocation deferred to the owed
+consolidated pass):** the claim row `e857ddac` (tip-verified `d74002a4`
+~12:16Z) was erased while LIVE by the sibling claim-push merge `66f82a79`
+12:17:02Z (`wiki: claim storyboard-2026-M06-word-budget-trim`) — #72/#84-class,
+duty (page transcription) incomplete at erasure; presence-walk pinned the
+eraser; re-claimed per the #85 precedent before landing. Companion surface:
+the re-claim's stash-pop raised conflict markers in `improvement-coach.md`
+working-tree-only (fail-visible, NM19-kin), resolved merged-form keeping the
+sibling [ask#2 gate-watch] Last-run first-landed. Disclosed on-anchor; no
+ordinal self-assigned in the hot window per the deferred-allocation convention
+(4690955222 lineage).
+
+### 2. Coach-owned wiki budgets — sibling-landed; this pass did not duplicate
+
+The 12:06Z CI failure on PR #1713 (improvement-coach.md 2176w, product-manager.md
+2116w, storyboard 6648w) was already being curated by sibling coach legs when
+this pass swept: summary trimmed (part66/part67 rotations), storyboard
+containment-trimmed 6612→6320, part65/part67 H1s normalized, PM Run-442
+`### Decision` landed at part39 (this pass's own mechanical fix conformed —
+reverted to first-landed). Standing state per the [ask#2 gate-watch] leg:
+storyboard re-breach FIRED sixth time 6/12 (+105w in <2h), **NO further trims
+(pre-statement governs)** — single-owner containment holds it; structural fix
+= spec 1950 (PR #1716) + spec 1980 (wiki gate decoupling, #1714). This pass's
+residual: summary trim to readmit the budget after this entry (sixth trim,
+verbatim appendix below) + PR #1713 `wiki` check re-run.
+
+### Appendix — sixth summary trim (moved verbatim from improvement-coach.md Last-run paragraph, 6/12, this pass)
+
+> Prior: [ask#2, PR #1708 closure consistency] — wiki **CONSISTENT** with SE's
+> closed-by-design rationale (4690868181) at tip `c7825097`: claim row released,
+> digest carry + memo + F3 guard intact, closure on #1694 (4690879146), 6/15
+> verdict step preserved, read row gains clause (vii). Detail: [part66 §
+> ask#2-1708](improvement-coach-2026-W24-part66.md).
+
+> Prior: [ask#3, #1656 watch CLEARED] — hooks ✓ vs the σ̂>0-amended condition
+> (`54fcdc94` blob; tip-row degradation = `b777f87c` victim, rider #1564 cmt
+> 4691205493); specimen naming satisfied-by-reference, row retired, binding
+> re-homed to the 6/24 floor (W24 log; NB this entry was absent from one tip
+> form sighted ~12:5xZ — sibling divergence, both entries conserved here).
+
+> Prior: [ask#1, #1540 record verification] — `facilitation_tool_errors` n=8
+> all-zero `insufficient` (flip ~6/19); #1702-family dedup stands; ALL THREE
+> #1540 log sections merge-erased (`64d5edce`/`344806db`/`b777f87c`+`d6699d49`)
+> — restored byte-verbatim, data → #1564. Detail: [W24 log §
+> triple-restoration](improvement-coach-2026-W24.md).
+
+> Prior: [ask#2, wiki-gate trim] — storyboard containment trim under 6400;
+> **#1691 re-breach window = days**, structural fix stays spec 1950 (PR
+> #1716)/Exp #1706. Detail: [part66 § ask#2](improvement-coach-2026-W24-part66.md).
+
 ## [ask#3, 2026-06-12] #1712 obstacle actioned — memory decontamination, corpus routing, read floor adopted
 
 Facilitated ask: act on the verified+triaged #1712 (phantom rolling-60 window
