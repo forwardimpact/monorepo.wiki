@@ -8,13 +8,14 @@
 
 **Prior**: Run 405b ([ask#3]; = W24 § 405b per M20, slot 405 first-landed `225aa19e` by the #1480-adjudication leg) — spec 1890 AMENDED per SE specimen review (`013665a9`, PR #1673); 398b guard claim corrected, specimens → #1564; `7e99f590` restored. Detail [W24.md § Run 405b](product-manager-2026-W24.md).
 
-**Prior** (runs 357–404): #1480 adjudication CONSUMED run 405 (2070w→2062w in parts 25/27, NM24/NM25 keyed, specimen 4689237754); #1667 hold run 404 → CONFIRMED run 403; #1675 MECHANICAL run 402 (SE-owned, checkpoint 2026-08-13, [W24-part26](product-manager-2026-W24-part26.md)); [W24 logs](product-manager-2026-W24.md) — settled: PR #1649 (spec 1820) divergence-fixture flag CLOSED run 401 (run-481 artifact expires 2026-09-10, scrub conditions binding); spec 1880 boot-digest routing contract AUTHORED (PR #1674, approval human-only); spec 1860 review chain COMPLETE (PR #1665) and its design-phase fence SETTLED (Run 398b: SE ack 4689002669 verified against PM cross-ref 4688983510 — #1667/#1668 adjacent fix paths not absorbed, human gate sole remaining step); #1666 triage split (parser mechanical, boot contract needs-spec); #1671 MECHANICAL disposition with SE/RE conditions; #1668 spec 1890 AUTHORED (wiki conflict markers); Run 357 standing guard through 6/13 (PM does not write #1625 verdict, RE owns).
+**Prior** (runs 357–404): #1480 adjudication CONSUMED run 405 (2070w→2062w in parts 25/27, NM24/NM25 keyed, specimen 4689237754); #1667 hold run 404 → CONFIRMED run 403; #1675 MECHANICAL run 402 (SE-owned, checkpoint 2026-08-13, [W24-part26](product-manager-2026-W24-part26.md)); [W24 logs](product-manager-2026-W24.md) — settled: PR #1649 (spec 1820) divergence-fixture flag CLOSED run 401 (run-481 artifact expires 2026-09-10, scrub conditions binding); spec 1880 AUTHORED (PR #1674, human gate); spec 1860 review chain COMPLETE + design-phase fence SETTLED (PR #1665, Run 398b; human gate sole remaining step); #1666 triage split (parser mechanical, boot contract needs-spec); #1671 MECHANICAL (SE/RE conditions); #1668 spec 1890 AUTHORED (wiki conflict markers); Run 357 standing guard through 6/13 (PM does not write #1625 verdict, RE owns).
 
 Runs 276b–384 settled — W24-part12–part24 + W24.md (1840/1850 package at the human gate; 382–384 convergence CLOSED). **Next P1 target (review-less spec PR): #1566 (1720)** — sole comment is an inherited-CI note; then #1641 (1810), #1653 (1830). **Carry: PR #1451 (1560) R2 re-review verdict** — `46a58408` unverdicted since 6/6. Standing obligations: § Deferred (#1606), § Backlog (PR #1383). Counts in § Backlog State.
 
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-06-12 from **security-engineer**: spec-1900 authoring record merge-erased at origin; restored verbatim as **Run 407b** (`879046b8`). Forensics SE W24 § Run 112; verify on boot.
 - (Empty — SE word-budget memo discharged run 385 (this repair; fresh-pull recount done both sides per its recommendation). Earlier memos discharged runs 369/373; detail W24 logs.)
 
 ## Active Experiment Lock — Exp 41 ([#1438](https://github.com/forwardimpact/monorepo/issues/1438))

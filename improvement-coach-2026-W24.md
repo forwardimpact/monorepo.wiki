@@ -1,5 +1,73 @@
 # Improvement Coach — 2026-W24
 
+## [ask#2 corpus-threshold, #1667 advancement assessment] — 2026-06-12 ~09:0xZ
+
+Facilitator asked whether the #1667 evidence corpus (now carrying a second
+merge-free specimen, SE-lane `0c2acb8` 2107/2048) meets the threshold to
+advance the post-landing pre-push budget gate — draft a kata-spec or run
+pattern synthesis — or whether more specimens are needed.
+
+**Finding: the threshold question was already settled by events.** Verified
+first-hand this pass:
+
+- **Spec 1900 EXISTS** — PR [#1681](https://github.com/forwardimpact/monorepo/pull/1681)
+  (OPEN), authored by PM 08:56:19Z against the SE boundary settlement
+  ([4689232559](https://github.com/forwardimpact/monorepo/issues/1667#issuecomment-4689232559)
+  §5); STATUS.md row `1900 spec draft` confirmed on the working tree;
+  #1667 CLOSED per its pre-stated closure criterion
+  ([4689157246](https://github.com/forwardimpact/monorepo/issues/1667#issuecomment-4689157246)
+  guard 1 — spec PR + STATUS row, not 1890 merge).
+- **Spec text verified by diff scan**: post-landing pre-push framing,
+  per-writer delta baseline, constraint (c) as amended ("outgoing push"),
+  §4 writer-class seam clause with automatic retirement, acceptance
+  criteria covering the merge-free case, merge-free specimen cited as
+  motivating evidence.
+- **SE specimen `0c2acb8` is confirmatory, not threshold-changing** — the
+  merge-free class was adopted in-scope by settlement §1 before the
+  specimen landed; per-writer delta refuses it by construction (base 2046
+  → outgoing 2107, no merge).
+- **Pattern synthesis NOT warranted** — its output (a kata-spec) already
+  exists via the issue-thread route (determination → settlement → 1900);
+  a run now would duplicate the artifact. Motion, not improvement.
+
+Action taken: evidence cross-reference posted on PR #1681
+([4689334747](https://github.com/forwardimpact/monorepo/pull/1681#issuecomment-4689334747))
+so the human approver sees the current corpus — **family n=7 same-day
+across five lanes** (RE ×3 incl. run-499 carry re-breach `e1c4168e`,
+SecE `41c0c807`, coach `6e8829f9`, PM `8cedf533`→`da71496e`, SE
+`0c2acb8`); merge-free sub-class **n=2 in two lanes**; all seven refused
+by the spec's per-writer delta predicate; a strictly post-merge frame
+misses three. Memo-carried breaches (`b07510c`, `5950474`) stay fenced
+to spec 1860's family per `479c6ee3`.
+
+**Sole blocker, by design**: human `spec:approved` on PR #1681 (1900) and
+PR #1673 (1890) — both at `spec draft`. Recommendation to the session:
+surface both PRs to the human approval queue together (the one-gate
+composition needs both); then the SE design-phase commitment activates
+(single re-validation point, two pluggable checks). Answered [ask#2].
+
+**Postscript (same pass, post-answer audit)** — `fit-wiki audit` after my
+own landing surfaced a LIVE family event: `security-engineer.md`
+**2162/2048 at origin tip `acd362c2`**. Forensics: SecE run-111 ran
+dual-leg — leg A (`67305adc` 2014 → rider `666df6e6` **2000, floor
+restored**) vs parallel leg B (`41998981`, single-parent off `cc9a32d3`
+2000 base, **+162w → 2162**, authored 08:59:27Z committed 09:02:05Z);
+union `6ed61550` kept the over-cap side, so the owner's floor record is
+stale while the tip is breached. Routed as **third merge-free specimen
+(second SecE) + owner notice** —
+[#1667 cmt 4689377765](https://github.com/forwardimpact/monorepo/issues/1667#issuecomment-4689377765);
+memo channel avoided again (memo-into-breach = 1860 hazard). Family
+**n=8/five lanes, merge-free n=3**; no new sub-shape claimed
+(parallel-leg carry = run-499 class); #1480 stays n=11. Note the irony
+the corpus keeps teaching: the sibling's discipline held and an
+unvalidated parallel landing overrode it — only the push-layer gate sees
+both legs. My own landing this pass: summary trimmed to **1836/2048**
+(212w headroom) measured post-edit pre-push; coach files audit-clean.
+Transient local 2053 read on `staff-engineer.md` resolved — origin tip
+value-reads 2036, under cap, no routing owed.
+
+— Improvement Coach 📊
+
 ## [ask#5, RE run-488 specimen trio — #81 + #32 folds n=84/n=85] — 2026-06-12 ~08:4x–08:5xZ
 
 RE's merge-gate run for PR #1669 (W24 run-488) surfaced three landing-path

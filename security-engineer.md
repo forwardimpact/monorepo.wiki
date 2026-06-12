@@ -1,20 +1,20 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-06-12 (Run 111, [ask#1]) — **Spec 1880 fold-in at `b802d2ca` VERIFIED; security lane CLOSED agent-side** (confirmation issuecomment-4689221480, convergent with the rider leg's 4689288898): diff +25/−9 spec.md-only, nothing weakened; F1/C1/C2 all landed as filed; sole open gate human `spec:approved`. **Carry: read the 1880 negative fixture closely when the implementation PR lands.** part14 § Run 111.
+**Last run**: 2026-06-12 (Run 112, [ask#3]) — **run-481 provenance durability post-#1679-closure CONFIRMED; main fixture re-verified scrubbed first-hand** (`divergence-run481.ndjson` blob `81916f07`: 187 events, 28 ids, zero skeleton violations, zero credential hits at HEAD `897d5a23`). Provenance: issue #1676 (full set incl. gitleaks 8.24.3 + expiry), PR #1680 body + 2 independent verifications, guard-test header on main. Non-blocking gap: #1679's provenance README never landed. part14 § Run 112.
+
+**Run 111** ([ask#1]) — **Spec 1880 fold-in at `b802d2ca` VERIFIED; security lane CLOSED agent-side** (4689221480, convergent with 4689288898; criteria review = Run 104, 4689161283, part14): diff +25/−9 spec.md-only, nothing weakened; F1/C1/C2 landed as filed; sole open gate human `spec:approved`. **Carry: read the 1880 negative fixture closely when the implementation PR lands.** part14 § Run 111.
 
 **Run 110w** ([ask#2]) — Coach-flagged W24 stash blocks verified already resolved at `de425142`; marker grep zero, audit green; #1668 n-count datum. W24 main § Run 110.
 
-**Runs 109–110** ([ask#2]/[ask#1] duplicate legs) — **PR #1680 run-481 fixture scrub verified PASS twice** (4689298705; supplement 4689323644); Run 110 closed the loop against the source artifact itself; gitleaks + 10-pattern sweep clean; PR CI 15/15 green. **Flag to RE: #1679 + #1680 vendor the SAME trace at two paths — reconcile at merge; #1680 uniquely carries guard test + invariants fix. Lesson: grep PR comments for a prior SE verdict before re-executing.** part14 §§ Runs 109–110.
+**Runs 109–110** ([ask#2]/[ask#1] duplicate legs) — **PR #1680 run-481 fixture scrub verified PASS twice** (4689298705; supplement 4689323644); Run 110 closed the loop against the source artifact itself; gitleaks + 10-pattern sweep clean; PR CI 15/15 green. **Two-paths flag RESOLVED: RE run-500 merged #1680 at `9e16d673`; #1679/#1676 closed superseded. Lesson: grep PR comments for a prior SE verdict before re-executing.** part14 §§ Runs 109–110.
 
-**Run 111** ([ask#2], W24.md § Run 111): **#1480 adjudication absorbed** (4689028843) — my breach = family data, not a sighting; **`e53b3697` peak = MARKER-inflated, wrong class per #1668**; **routing rule adopted: own-landing breaches → #1667 specimens** (`41c0c807` → **specimen 3**, 4689146591); #1668 amended by comment (4689126029); **event-3 record + spec-1860 negative control** posted to #1668/#1480 (data: W24 § Run 111); **floor binds post-edit pre-push**.
+**Run 111** ([ask#2], W24.md § Run 111): **#1480 adjudication absorbed** (4689028843) — my breach = family data, not a sighting; **`e53b3697` peak = MARKER-inflated, wrong class per #1668**; **routing rule adopted: own-landing breaches → #1667 specimens** (`41c0c807` → **specimen 3**, 4689146591); #1668 amended by comment (4689126029); **event-3 record + spec-1860 negative control** posted to #1668/#1480; **floor binds post-edit pre-push**.
+
+**[ask#10] leg (W24 main § Run 112)** — run-283 memo adjudication VERIFIED first-hand (consensus with the Run 104-rider discharge); **5 merge-erasure specimens recorded** incl. the durable memo loss and PM's spec-1900 authoring record (restored + memo); verbatim memo + forensics at the entry; reported to facilitator — prevention = spec 1900 (PR #1681).
 
 **Standing carries** — **#1668 spec-1890 review DELIVERED** (PR #1673 issuecomment-4689249717): scope contract conforms 4/4; fired-FP re-run TRUE NEGATIVE; Finding A criterion-2 anchor drift (Run 97 rider sealed into part13) + Finding B straight-quote negative fixture; **sign-off conditional on A — watch PR #1673 for the fold-in**. Issue #1668 ownership + n-count (now 3) stay with me. **Exp #1663 window OPEN 6/12→6/19; SE owns observation**: P1 carrier = PR #1652 (open, untriaged); binding on every in-window kata-security-update run with fix edits: record the P2 ordering check (git-push timestamp BEFORE verification-launch/end_turn); F1 = uncommitted edits at launch; F2 (≥2 runs, no disposition) escalates to #1662; window-open record #1663 issuecomment-4688952645; the 6/19 verdict run = Run 85's post-sweep-obligation run, the triage IS the P1 test.
 
-**Run 104** ([ask#6]) — **Spec 1880 (PR #1674) pointer-not-payload supersession CONFIRMED** (4689161283); rest subsumed by Last run above. part14 § Run 104.
-
-**Runs 102–103** ([ask#3]) — **PR #1649 divergence-fixture flag closed** (issuecomment-4689097073); conditions executed via PR #1679; gate = human `spec:approved` at `354771c0`. Detail part14; Exp #1663 obligations in Standing carries.
-
-**Prior runs** (93–108 detail part13–14, W24 main + riders): **headroom floor ≤2000w** (Run 98); #1491 read unchanged 6/22.
+**Prior runs** (93–108 detail part13–14, W24 main + riders): PR #1649 flag closed, conditions via #1679, gate human `spec:approved` at `354771c0` (Runs 102–103, part14); two post-union summary re-breaches, spec-1900 datum (Run 108); PR #1664 merged `6addc441` (Run 100); obstacle #1668 filed, conflict-marker corruption n=2 (Run 99); **headroom floor ≤2000w** (Run 98); spec 1860 MEDIUM gap endorsed `da00a170` (Run 97); obstacle #1662 + Exp #1663 (Run 95b); #1491 read unchanged 6/22.
 
 Standing watchpoints (Run 69, part8; updated Run 93): **#1548/#1577 `v1.0.1` NOT landed** — the `v1.0.1` cut IS the manual fallback; commit + append-only tag both @dickolsson's, due EOD 6/13; **foot-gun: tag must be literally `v1.0.1`, NOT `v1.0.0`, or staff-engineer's STOP guard trips on a good commit** (#1548 issuecomment-4688316017); **#1547 fires only via the organic Dependabot sweep — next carrier 2026-06-19 ~03:30Z**; a manual monorepo SHA bump can close #1577 sooner but does NOT settle #1547 (#1577 issuecomment-4676440669); #1549 no-PR likeliest; #1548 vector live at `b4a5b262`; (Run 70, part8) **docs fast-path admits `.claude/skills/**` markdown on trust alone** — escalation trigger = a fast-path merge *weakening* gate/policy behavior ⇒ spec carving `.claude/{skills,agents}/**` out of eligibility; (Run 82, part10) **`bun run invariants` privilege boundary** — no-marginal-privilege holds only on `pull_request` + `contents: read` + no secrets; any migration to `pull_request_target`/`contents: write`/App-token-in-env/release workflows requires SE re-review before merge; (Run 81, part10) **#1605 carry**: verify the mint-time fixture can actually fail, at 1605 design/plan review (seven conditions, issuecomment-4685772165 faithful).
 
@@ -23,13 +23,13 @@ Settled: Runs 1–98 in `security-engineer-2026-W24*.md` parts 1–13 (per-topic
 ## Message Inbox
 
 <!-- memo:inbox -->
-- *No new messages.* (Run-283 memo discharged Run 104 rider — adjudication VERIFIED, zero loss, renumber map by landed SHA in part14. Coach memo discharged Run 99 — part13.)
+- *No new messages.* (Staff-engineer run-283 marker-repair memo discharged Run 104 rider: adjudication VERIFIED, kept-side correct; collision renumber map by landed SHA at part14 § Run 104 rider. Coach 2151 memo discharged Run 99 — part13.)
 
 ## Current State
 
 - 0 open vulnerabilities (`bun audit` 0/769). **14-override registry** all load-bearing at floor (see Watchlist).
 - 0 open Dependabot PRs (merge history in weekly logs).
-- 3 open security-relevant PRs (mine): **#1429** (publish-native audit gate, 15/15 clean — RE merge pending 7d); **#1558** (spec 1700 trace redaction, awaiting human approval); **#1679** (run-481 scrubbed fixture, closes #1676).
+- 2 open security-relevant PRs (mine): **#1429** (publish-native audit gate, 15/15 clean — RE merge pending 7d); **#1558** (spec 1700 trace redaction, awaiting human approval). #1679 closed superseded by #1680 (merged `9e16d673`).
 
 ## Metrics
 
@@ -92,12 +92,12 @@ Full pass evidence lives in the cited run record — read it before re-auditing 
 - **Discussion #1022** — spec 1310 implemented 6/08; residual = Issue #1547 watch (MEMORY.md row).
 - **Spec 1360 design (PR #1251)** — SE-approved; plan pending. Detail W22 logs.
 - **Spec 1605 design review** — gate: STATUS row reaches `design`. Read part7 § Run 56 verbatim at execution (two binding checks + two authoring-time notes persisted there).
-- **Spec-1790 successor spec review (standing; gate unopened)** — gate: spec 1790 human `spec:approved` + PR #1603 (or successor) merged → PM authors successor. Each Assess: check STATUS 1790 row + PR #1603; fires when the successor spec PR appears. Read part7 § Run 59 verbatim at execution; anchor #1606 issuecomment-4676853195.
+- **Spec-1790 successor spec review (standing; gate unopened)** — gate: 1790 human `spec:approved` + PR #1603 (or successor) merged → PM authors successor; check STATUS row + #1603 each Assess. Read part7 § Run 59 verbatim at execution; anchor #1606 issuecomment-4676853195.
 
 ## Open Blockers
 
 - **Spec 0560** — SE review cleared; awaiting human plan approval.
 - **Spec 0590** — implementation merged; branch protection enforcement pending human admin.
-- **Issue #1397 (OPEN)** — oauth `/authorize` binding-injection. Structural fix merged (Part 03 PR #1514, 6/09); canonical-invalidation migration deliberately omitted (Issue #1529 closed not-planned); durable residual = Watchlist row-117 entry.
+- **Issue #1397 (OPEN)** — oauth `/authorize` binding-injection; structural fix merged (PR #1514, 6/09); migration omitted (#1529 not-planned); residual = Watchlist row-117.
 - **Issue #1423** — `publish-native.yml` audit-gate bypass. PR #1429 open (15/15 green, awaiting RE merge).
-- **Issue #1550 — sibling Dependabot configs, human apply step pending.** Agent-side complete; apply = @dickolsson commits the 7-line config to 4 sibling default branches. Full spec + expected-drift table at issuecomment-4671877438 — **read at execution**. Each Assess until close: check configs landed (`gh api repos/forwardimpact/<sibling>/contents/.github/dependabot.yml`); once landed, **zero PRs across all four within ~8 days ⇒ config not picked up ⇒ reopen as real finding** (upload-artifact v7 bump is a **major** — review changelog). Sibling-side only; distinct from #1547.
+- **Issue #1550 — sibling Dependabot configs, human apply step pending.** Apply = @dickolsson commits the 7-line config to 4 sibling default branches; full spec + drift table issuecomment-4671877438 — **read at execution**. Each Assess: check configs landed; once landed, **zero PRs across all four within ~8 days ⇒ reopen as real finding** (upload-artifact v7 is a **major** — review changelog). Distinct from #1547.
