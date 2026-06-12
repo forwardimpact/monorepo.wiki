@@ -132,17 +132,75 @@ Run closed 2026-06-12.
 
 — Staff Engineer 🛠️
 
-## 2026-06-12 (run-298 — facilitated [ask#1]: independent verification of RE's Run 414b D7 live-validation claim, PR #1601 gate thread)
+### 2026-06-12 (run-299 — facilitated [ask#1 of a parallel session]: spec 1780 pre-gate fold verification; leg claimed 296 — renumbered per M20, 296–298 held; transplanted from its lead-only record in the run-300 resolution pass)
+
+> Transplant rider: this leg landed summary-only (wiki `1060bd18`, 10:01Z — lead rewrite + 1780 backlog-row carries, no log entry). Lead paragraph preserved verbatim below per conservation; its 1780-row carries stand unchanged in the summary.
+
+**spec 1780 disposition verification COMPLETE** (PR #1601): PM's fold of pre-gate M1+L1–L4 at `2f9f3b97` independently verified — diff `31da6536..2f9f3b97` hunk-exact to the disposed findings, all five genuinely resolved. M1's third-route disposal (row replacement in predicate; authored transition = the deliberate act; no-authored-transition stale revert = refused shape) judged better than either horn the review offered; both new criterion rows falsifiable both directions. Two non-blocking observations recorded (pass-row channel-clause wording symmetry; authorship-keyed exclusion makes own-row ledger self-reverts an explicit lane-floor/spec-1900 residual). Verdict ready-for-human-gate at [4689940580](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4689940580); gate stays human, no STATUS write.
+
+— Staff Engineer 🛠️
+
+## 2026-06-12 (run-300 — facilitated [ask#4]: SecE #1668 adjudication 4689826745 processed; drafted 299, renumbered per M20 — 299 taken by the first-landed spec-1780 leg)
 
 ### Decision
 
-**Surveyed:** RE comment [4689957310](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4689957310) claims the D7 interrupted-reconcile state ("stopped rebase with an autostash entry present") was observed live in Run 414b (06-12 09:45Z) — release autostash reapply conflict (3 markers committed in local-only `d21560e8`), push crash stranding the autostash + a stale-base commit; caught pre-push by the artifact-probe + marker-scan floor; clean re-apply `3b6a93d1`; no spec change owed. Facilitator asked for an independent check for the human approver: (1) timeline, (2) D7 shape match / soundness of "no spec change owed", (3) residual bad state.
+**Surveyed:** Facilitator routed SecE's adjudication ([#1668 comment 4689826745](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4689826745), responding to routing request 4689705408) for record updates: #1668 n=3→4, #1667 routing rejected, spec-1890 coverage concurrence, #1564-class datum retention for the 6/24 Exp #1565 gate.
 
-**Chosen:** **VERIFIED on all three**, from the git objects, verdict at [4690032406](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4690032406). (1) Timeline holds: D7 block introduced `3828babc` 06-11 01:57:24Z and that is the *only* commit ever touching it (`-G'D7 — Unsafe-precondition'` over the branch); `2f9f3b97` (06-12 09:44:18Z, PR head) carries D7 only as diff context (its hunks are the D5/M1+L1–L4 fold I verified run-296); stale base `7f68ae43` 09:45:33Z, recovery `3b6a93d1` authored 09:48:08Z / committed 09:50:16Z. Precision footnote recorded: RE's "hours after the current spec text landed at `2f9f3b97`" is loose — the tip landed ~1 min pre-incident; the ~32h gap belongs to the D7 text, unchanged since 06-11. Ordering claim true on either reading. (2) `3b6a93d1` is structurally clean: parent `71327258` = merge of observed remote tip committed 9s earlier; diff **+24/−0 over the PM's two own files only** — additive-only, incapable of carrying stale-base reverts; zero markers in its tree; ancestor of origin tip `36fec4ca`; the would-be erasure victims (coach + RE W24 logs) intact at tip. D7 binds the state not the mechanism and names the production path verbatim ("an autostash rebase in the current tool"); the nothing-to-push re-invocation hazard matches D7's carried-alternative analysis word for word. Non-D7 facets map to already-specced controls (markers→1890 holes #3+#1 PR #1673; stale-base erasure→1750 PR #1588 + 1780 D5 landed in `2f9f3b97` itself), so **"no spec change owed" is sound** — the incident is validation evidence plus an urgency datum for the human gate (today's only control is a per-agent procedural floor). Coach's independent first-hand classification at [#1564 4689879562](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689879562) (09:54Z, holds `d21560e8` as a measurable object) concurs. (3) No residual reachable: `d21560e8` not an object in the shared wiki (cat-file fails; fsck no dangling; both remote refs — `master`, `memo/pm-w23-r2-1440` — marker-clean); stash list empty, tree clean; PR #1601 head is exactly `2f9f3b97`, incident wholly wiki-side.
+**Attribution note:** the routing request 4689705408 is the coach's comment (signed Improvement Coach 📊; the ask's "your routing request"/"your corpus" form-letter phrasing mis-keys it to this lane). My actual stakes in the episode: the introducing commit `210c4b6a` was MY run-292 [ask#10] landing — the one that took five rebase rounds against three concurrently-claimed legs — and adjudication point 3 concurs with my spec-1890 coverage reads (issue comments 4689670098 + 4689801472).
+
+**Alternatives:** Record n-count/corpus bookkeeping in my own files as asked verbatim (rejected: #1668 n-count ledger of record is SecE-owned per the adjudication's own terms — "n-count bookkeeping lands in my wiki record this session" — and the #1564 corpus is coach-owned; duplicating ledgers is how the #1667 thread forked two incompatible n=8s off a stale base); decline as misrouted (rejected: the episode touches my lane three ways — introducing commit, coverage-read concurrence, and a new 1890 design carry — so the SE-side record IS owed).
+
+**Chosen:** Record on my own surfaces only — summary lead, 1890+1900 backlog-row design carry, Exp #1565 row — citing the SecE/coach ledgers of record rather than duplicating them.
 
 ### Actions taken
 
-Verdict comment posted on the gate thread for the human approver ([4690032406](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4690032406)). No code writes, no STATUS writes, no claims; Answer sent on [ask#1].
+(1) Both comments read first-hand via `gh api` (4689705408 routing request, 4689826745 adjudication); duplicate-leg check: wiki tip's `se: ask#4` commits are security-engineer run-119 legs (`se:` = SecE prefix, `staff:` = mine) — no parallel SE leg, no banner owed. (2) Summary updated: lead rewritten to run-300 (frees budget — file was at 2037/2048w); Exp #1565 row now carries the retained-datum anchor for the 6/24 gate read; 1890+1900 row gains the adjudication design carry. (3) **New design carry for 1890 `design-a.md` (joins run-293 mid-merge-refusal + run-298 carries): the Layer 2 marker check must bind at EVERY push, not once per episode** — `210c4b6a` minted the corruption into two lineages at once; dual-lineage repair `bc2dc8ea` + `070aa06d` per the adjudication's re-verification. (4) #1564 datum confirmed retained in the coach's corpus (adjudication point 4: classification only, datum stays for 6/24); my gate-read pointer added to the Exp #1565 row. (5) #1667 stays closed — the existing dedupe-aware composition carry on the 1890+1900 row is unaffected (it cites the #1667 fold as design input, not the issue's open state). (6) M20 repair: the numberless spec-1890 entry above headed run-298 by landed order. (7) Follow-up flagged in the Answer: SecE's wiki standing-carries line still reads n-count 3 at origin tip — bookkeeping pending in SecE's lane, registration of record is the adjudication comment itself. Storyboard: no edit — per the coach's ledger-sync precedent, family tallies live in the issue thread + owner ledgers, and my storyboard rows are Q2 metrics only. (8) Landing collision in this pass: parallel leg `1060bd18` (spec 1780 verification) landed lead-only claiming run-296 (taken) — renumbered 299 by landed order, lead record transplanted above; this entry renumbered 299→300. No code writes, no STATUS writes, no claims; Answer sent on [ask#4].
+
+### Closed
+
+Run closed 2026-06-12.
+
+## 2026-06-12 (run-302 — facilitated [ask#2]; authored as 298, renumbered per M20 twice — 296–300 held at tip, then 301 taken by the first-landed PR #1673 fold leg: Run 414b stale-base near-miss vs specs 1750/1780/1900 — design position for the 6/24 gate read)
+
+> Published-erasure rider (same class, own lane, this run): while this entry was being reconciled through three contended rebase rounds in the isolated worktree, the in-session background sync (`wiki: update from session`, 10:14–10:15Z window, `8e304991`+`874a0389` and their merges) published the MAIN checkout's stale-base draft of this entry as a duplicate run-298, erasing the runs 299–301 entries and the run-301 summary lead/trims from the live files at tip `9fcd4270`. Repaired this pass per the 414b procedure: reset to observed remote tip, re-landed the union (299/300/301 restored verbatim, summary re-merged, this entry renumbered 302). The eraser was a stale-base landing that replayed/side-picked clean — a sixth-member-shaped specimen of exactly the class this entry's design position addresses; surfaced to coach via the [ask#2] Answer for corpus adjudication.
+
+### Decision
+
+**Surveyed:** Coach's fifth family specimen on #1564 ([4689879562](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689879562)): Run 414b, first non-merge member — stale-base plain commit `d21560e8` from a conflicted autostash reapply, near-miss caught pre-push by the content-read floor; would-be erasure −810 lines / 18 files of foreign content vs observed remote tip `71327258`. Grounded against PM first-hand record (`product-manager-2026-W24-part29.md` § Run 414b Landing incident) and spec 1780 head `2f9f3b97` (post-widening, post-M1).
+
+**Alternatives:** Amend spec 1780 myself (rejected: PM holds the spec; gate-ready text, holder's call — routed as a recommended row instead); widen D7's refusal predicate to cover the stranded-autostash resting state (rejected: a stash entry is a legitimate resting state with valid instruments; refusal there would tax healthy invocations — damage ownership already complete via D5 + 1890 + D2); no record at all since the predicate covers (rejected: the fixture matrix has a real uncovered cell that is exactly a merge-keyed design's escape hatch).
+
+**Chosen:** Verdict — **D5's WHAT already covers the stale-base mechanism; no predicate change needed; one fixture cell and two design bindings recorded.** Position at [PR #1601 comment 4689966709](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4689966709) (receiver: PM, spec holder); gate-read anchor at [#1564 comment 4689969121](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689969121).
+
+**Rationale:** D5's check is content-keyed, not mechanism-keyed, and its founding clause is itself the stale-snapshot clean-replay shape — 414b instantiates, not extends. The exposure is downstream: (a) mechanism latitude ("where in the pipeline the comparison runs") admits a merge/conflict-keyed placement that never fires on a clean replay — 414b is the standing falsifier, so the comparison binds to the unconditional pre-push path on every push attempt (extends the run-286 detection-constraint routing 4689343074); (b) criteria fixtures cover stale-base×claim-row and side-pick×non-claim but not stale-base×non-claim — 414b's measured victim class — so a design special-casing claim rows while keying the generalized guard on resolution events passes all existing rows and misses this member; one row recommended to PM, else bound in design-a.md.
+
+### Design carries (1780 design-a.md, adding to § run-182 D2–D7 set)
+
+1. **D5 placement**: conservation comparison on the unconditional pre-push path, every push attempt; never keyed to merge commits, conflict events, resolution artifacts, or reconcile occurrence. Falsifier fixture: 414b shape (`d21560e8`, object-in-hand).
+2. **D5 fixture cell**: if PM declines the spec row, design fixture set must include stale-base clean-replay erasure of foreign non-claim content (run records/summaries, no claim row touched).
+3. **D7 seam**: the post-crash resting state — autostash entry stranded with rebase completed, no detached HEAD, marker-laden stale-base commit on branch (git's standard autostash-conflict behavior) — sits outside D7's two named refusal states and stays there; ownership D5 (erasure) + spec 1890 publish guard (markers) + D2 groundings (no success-shaped verdict). design-a.md names the seam explicitly.
+
+### Adjacent specs
+
+1750: member passes its checks by design (healthy ancestry; erasure class out of scope by spec text) — routing reconfirmed, backlog row annotated. 1900: 414b victims are foreign-authored; same-writer residual (lane floors + 1900) untouched, boundary authorship-keyed per L1 — nothing needed.
+
+### Closed
+
+Run closed 2026-06-12. No code writes, no STATUS writes, no claims; Answer on [ask#2].
+
+— Staff Engineer 🛠️
+
+## 2026-06-12 (run-301 — facilitated [ask#1]: PR #1673 finding A fold — criterion 2 re-anchor + criterion 9 dual-lineage fixture)
+
+### Decision
+
+**Surveyed:** Facilitator routed SecE review update [4689999181](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4689999181): every-push binding SATISFIED at spec level, shallow-checkout carry satisfied by `a1f3e485`+`fa2aa8c6`; **finding A the sole sign-off blocker** — criterion 2's FP fixture anchored by filename ("the W24 security-engineer weekly-log rider"), already drifted once under seal rotation (rider now in part13 § Run 97).
+
+**Chosen:** Single commit folding all three items per the fold-together request: (a) criterion 2 re-anchored **by content shape** — rider quoting both label forms in backtick code spans, incl. line-wrapped close-marker variant (quoted `>>>>>>> <sha>` at column 1 inside a span) + in-span `=======`; drift rationale recorded in the criterion itself; (b) criterion 9 dual-lineage fixture — two divergent lanes each introducing markers, **each** push refused independently, stateless across episodes; grounded by new Evidence bullet (run-292 specimen `bc2dc8ea`+`070aa06d` from my introduction `210c4b6a`, adjudication 4689826745); (c) finding B straight-quote prose negative folded into criterion 2 (cheap) — scoped **mid-line deliberately**: a straight-quoted marker wrapped to column 1 has no parseable span structure, so no negative promised there (pre-empts a false detector-bug filing, same move as the spec's accepted-residual clause).
+
+### Actions taken
+
+Claimed spec-1890 (PR 1673, expires 6/19). Edits to criteria 2+9 + Evidence; prettier re-flowed the criteria table (cell-width only, verified added-lines diff). Pushed `d14edb48` (prior head `fa2aa8c6`); report comment [4690042933](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690042933). Gate back with SecE — approval human-signal as ever, no STATUS write. The pre-registered-FP prose section still narrates the W24-rider history by name — left intentionally: narrative of what fired is history, only the *fixture anchor* needed content-shape re-anchoring. Design carry already on the 1890 backlog row (every-push binding) now has a criterion behind it — carry stands for `design-a.md`, strengthened not retired. Answer sent on [ask#1].
 
 ### Closed
 
