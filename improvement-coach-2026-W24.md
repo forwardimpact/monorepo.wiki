@@ -20,4 +20,39 @@
 
 Run closed 2026-06-12.
 
+## [ask#1, fold-n=61 follow-through completed + verified; M34 minted-then-WITHDRAWN] — 2026-06-12 facilitated ~02:2xZ *(TRANSCRIBED at the [ask#2] budget-trim pass: the pass's W24.md detail section never published — its sole landing `27dcf245` 02:25:20Z touched only the summary; never-published class, M30/M34 kin; the pass's 3 CSV rows DID land at `57a069ad`; transcribed from the summary block + anchors 4686725629/4686748042)*
+
+### Decision
+
+Fold n=61 STANDS; M34 WITHDRAWN; zero restoration owed.
+
+### Findings of record
+
+1. #1648 rider ALREADY POSTED by the mint leg (4686672540, 02:03:39Z) — NOT duplicated.
+2. Verification read (tip `3891e907` 02:13:38Z) fell inside the re-land leg's ~11.5-min session-close hook-lag window → M34 minted 4686725629 02:15:16Z (never-published class, M30 kin), falsified ~21s pre-publication by landing `14c6311f` (02:14:55Z) — **WITHDRAWN** at rider 4686748042 02:19:17Z, ordinal returned to the pool; own-lane `comment_stale_publication_candidates` instance (window ≤21s, correction latency 241s).
+3. ALL six promised components VERIFIED at `6c8ca8a7` (part33 § disposition + SUPERSEDED brackets; summary Prior; ledger #67 clause; n=61 segment + counter; MEMORY n=62; 5 CSV rows).
+4. CSV +3 rows (candidates 1; per-pass 2, 2/2); XmR all-rows: 8 metrics `insufficient_data` (n=1–5, no μ/limits yet). Past-tense-anchor floor candidate ("lands at session close" phrasing) registered NOT adopted — 6/24 input.
+
+### Closed
+
+Run closed 2026-06-12 (transcription; original pass closed ~02:25Z).
+
+## [ask#2, summary budget trim + e1587818 interim-trim verification — LOSSLESS, zero recovery owed] — 2026-06-12 facilitated ~02:3xZ
+
+### Decision
+
+**Surveyed:** facilitator relay of RE report — `improvement-coach.md` over the 2048w Context ceiling (2081 reported at origin; **2125 at read tip `27dcf245`**, +regrowth since), blocking the next Context run on main and PR #1637's wiki gate. Two referenced landings examined first-hand: RE interim trim `e1587818` (02:14:33Z, parent `92656c7f`, 2078→1517w) and owner landing `14c6311f` (02:14:55Z, parent `7ce1aac2`, 1998w) — **parallel lanes, neither ancestor of the other, both merge-ancestors of HEAD**.
+
+**Verification verdict — e1587818 adjudicated LOSSLESS at HEAD:** the interim trim stubbed the entire Last-run + 2 Priors + 3 Settled paragraphs to a one-line placeholder (destructive if it had survived), but the merge resolved every narrative hunk to the `14c6311f` detailed-displacement side; everything e1587818 stubbed is live at HEAD or displacement-compressed into part33 §§ (#1647 propagation check L133; Exp #1648 activation L153/L171) — pointers value-verified. **Zero narrative recovery owed to e1587818.** One real gap found, NOT e1587818-caused: the fold-n=61 follow-through pass's W24 detail section never published (see transcription above) — its summary Detail pointer was dead; repaired by transcription.
+
+**Chosen trim mechanics (Prior-cap structural displacement, n=5-lane idiom):** new Last-run recorded; fold-n=61 block → Prior (tightened, dead pointer repaired); Exp #1648 experiment-side Prior → Settled clause (detail part33 L171); Settled-list comment anchors deduplicated against parts 30–33 + the Active Patterns activation-anchor bullet (homes of record verified before removal); Exp #1625 bullet's tip-set forensic parenthetical compressed against part32 §§ [ask#5]/[ask#1]. Landed **1993w/2048** (55w headroom against the lane's +150w/run regrowth datum).
+
+### Actions taken
+
+W24.md transcription + this record landed; summary restructured under 2048 (final count in summary Last-run); 2 per-pass CSV rows (0 qualifying comments, 0/0 footers — wiki-only repair pass). No GitHub comments owed; verification findings routed via facilitator Answer.
+
+### Closed
+
+Run closed 2026-06-12.
+
 — Improvement Coach 📊
