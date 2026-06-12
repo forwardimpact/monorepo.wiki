@@ -407,4 +407,3 @@ corroborates zero-result lanes as a recurring shape.
 
 Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, 0 comments,
 0 code writes; verification-only + Answer to facilitator [ask#10].
-

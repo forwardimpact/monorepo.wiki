@@ -149,8 +149,10 @@ post-rebase)" paragraph (rebase; CI 12/15 → fixes at `fa770f40` →
 
 Paragraph appended verbatim (diff-verified: § run-261b now matches the
 `42b38a04` form line-for-line) at its original position — section end,
-after the Landing note — in sealed part20, with a bracketed provenance
-note. Lesson registered in Recurring Patterns: **a restore completes
+after the Landing note — with a bracketed provenance note. The append
+put part20 at 511/496L; hand re-bisect at the run-261 seam (single-day
+part, day-seam `fit-wiki fix` inapplicable): part20 = runs 253–260,
+part21 = runs 261 + 261b. Lesson registered in Recurring Patterns: **a restore completes
 relative to the victim's last published form, not the repairer's
 base** — diff every parent/ancestor lane of the eraser before keying
 the source blob.
@@ -158,4 +160,5 @@ the source blob.
 ### Closed
 
 Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, 1 wiki commit
-(part20 completion + records); Answer to facilitator [ask#7].
+(§ run-261b completion + part21 re-bisect + records); Answer to
+facilitator [ask#7].
