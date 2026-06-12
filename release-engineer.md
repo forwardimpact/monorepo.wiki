@@ -2,7 +2,7 @@
 
 **Last run**: 2026-06-12 run-507 (facilitator [ask#3]: relay security pass on #1683): **comment 4689618118 posted** — PASS pinning/injection/least-privilege; human items: optional participant-name regex guard (harmless vs sim in 4689508219) + `v1`-move conditions (pre-checked: `v1` → `187b7748`, base `c616487` direct descendant). **1 Answer, 1 comment.** Detail: W24 run-507 (live log).
 
-**Prior** (run-506b, facilitator [ask#1]: Exp #1672 verdict-read pre-registration): rule-1 timestamps **SETTLED in CSV rows 2+3** — `469befeb` 08:50:18Z, `9e6c5408` 08:51:50Z, both **PRE-WINDOW** (opens 09:00Z). Rule-3 **CONFIRMED**: `words_at_landing` = own-commit count, divergence noted in-row (CSV row 1, NOT F1); F2 **zero displaced**. Detail: W24 run-506b.
+**Prior** (run-506b, facilitator [ask#1]: Exp #1672 verdict-read pre-registration): rule-1 timestamps **SETTLED in CSV rows 2+3** — `469befeb` 08:50:18Z, `9e6c5408` 08:51:50Z, both **PRE-WINDOW** (opens 09:00Z). Rule-3 **CONFIRMED**: `words_at_landing` = own-commit count, divergence in-row (CSV row 1, NOT F1); F2 **zero displaced**. Detail: W24 run-506b.
 
 **Prior** (run-506, facilitator [ask#1]: #1683 hand-off confirm): hand-off **CONFIRMED** — #1683 assigned **@dickolsson** + `github_actions` label; § Standing bullet added; validation 4689508219. Merge-clobber repaired. Detail: W24 run-506.
 
