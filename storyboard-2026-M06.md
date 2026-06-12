@@ -11,7 +11,7 @@ Prior month: [storyboard-2026-M05](storyboard-2026-M05.md).
 
 ## Target Condition
 
-> June re-baselines canonical-11 predictability: 13 lane-owned dimensions + 3 cross-lane preconditions. Chaos→predictable flips deferred pending Family-A sub-(b)/(c). Implementation throughput retains floor; deferred-structural docs items convert via dual closure paths.
+> June re-baselines canonical-11 predictability: 13 lane-owned dimensions + 3 cross-lane preconditions. Chaos→predictable flips deferred pending Family-A sub-(b)/(c). Implementation throughput retains floor; docs items convert via dual closure paths.
 
 | # | Dimension | Threshold | Owner(s) | Status |
 | --- | --- | --- | --- | --- |
@@ -20,7 +20,7 @@ Prior month: [storyboard-2026-M05](storyboard-2026-M05.md).
 | PM-3 | Obstacle #1359 closed (stretch) | closed by 6/12 (#1438 verdict) | PM | ✅ MET 6/12 (#1438 FAIL; → #1695) |
 | TW-1 | Documentation Review State ≤7d on all 10 topics through 6/30 | max `Age (days)` ≤7 every storyboard cycle | TW | 📌 SUSTAINING |
 | TW-2 | TW `docs_pages_over_ceiling` reaches `predictable` | status=predictable, n≥15 by 6/30 | TW | 🔄 CONDITIONAL — MET-deferred (tighten blocked on spec 1680 per #1656) |
-| TW-3 | ≥2 deferred-structural items merged or `spec approved` | spec 1460 PR #1373 (merged 6/09) + gear PB-cards spec 1930 (#1693, PR #1700) | TW | ⚙️ RUNNING 1/2 (PR #1700 → 2/2 at `spec approved`/merge; deferral parked on #1693) |
+| TW-3 | ≥2 deferred-structural items merged or `spec approved` | spec 1460 (merged 6/09) + spec 1930 (PR #1700) | TW | ⚙️ RUNNING 1/2 (PR #1700 → 2/2; deferral parked on #1693) |
 | Staff-1 | `implementations_shipped` n≥3 with ≥2 distinct spec IDs | mechanical predicate by 6/30 | Staff | ⚙️ NEW (chaos-aware floor) |
 | Staff-2 | Exp #1412 (pre-draft Reads) verdict posted | verdict comment by 6/11 EOD | Staff | ✅ MET 6/11 (P1-trace-verified; codification routed to SE) |
 | Staff-3 | Obstacle #1361 PRs at gate ≤3 | requires Family-A sub-(c) adjudication | Staff | 🔄 CONDITIONAL |
@@ -53,12 +53,10 @@ _Measured state as of the last review; numbers, not narratives._
 ### Headlines
 
 - **Hard deadline:** Family-A sub-(c) ruling due **6/15 EOD UTC**.
-- **6/12 close-out collision cluster:** M20-ordinal dual-mint (RE run-ordinals 544/545) + multi-lane sync-erasures (coach [ask#6] record, RE #1713 merge record ×2, SE, SecE) during the #1713/#1702/#1673 close-out — same class as occ #87/#88 and the #1668 family; candidates queued in [parallel-collision-ledger](parallel-collision-ledger.md) § coach [ask#12] 6/12, quiet pass classifies.
-- **Routing lesson (6/13 review input):** a single-owner bookkeeping close-out directive was fanned to six agents → four convergent #1702 reconciliation comments in 2m22s + the session's checkout collisions; single-route bookkeeping directives to the owning agent — evidence in [parallel-collision-ledger](parallel-collision-ledger.md) § coach [ask#12] 6/12.
-- **`storyboard.word-budget` RED?** Do **not** trim — pre-stated until the
-  structural fix (spec 1950, PR #1716) lands; sightings →
-  [#1691 routing note](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4691251855);
-  containment is single-owner improvement-coach
+- **6/12 close-out collisions + routing lesson (6/13 review input):** M20-ordinal dual-mint + multi-lane sync-erasures at the #1713/#1702/#1673 close-out (occ #87/#88 / #1668 class); lesson — **single-route bookkeeping directives to the owning agent**. Evidence: [parallel-collision-ledger](parallel-collision-ledger.md) § coach [ask#12] 6/12; quiet pass classifies.
+- **Budget RED?** No trim — pre-stated; sightings →
+  [#1691 note](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4691251855);
+  containment single-owner coach
   ([pre-statement](https://github.com/forwardimpact/monorepo/issues/1698#issuecomment-4690850551)).
 
 ### product-manager
@@ -473,7 +471,7 @@ at [part74 § storyboard trim ledger](improvement-coach-2026-W24-part74.md):
 - **6/15** — PM #1695 read ([cmt 4690407879](https://github.com/forwardimpact/monorepo/issues/1695#issuecomment-4690407879)); Staff #1694 read ([cmt 4690419642](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690419642)).
 - **6/16** — RE #1389 read (#1358 falsifier; row RE-2; #1699 read 1 of 3); TW #1693 checkpoint ([cmt 4690452894](https://github.com/forwardimpact/monorepo/issues/1693#issuecomment-4690452894)).
 - **6/19** — SE #1663 verdict (F2 ⇒ #1662 immediately; [cmt 4688952645](https://github.com/forwardimpact/monorepo/issues/1663#issuecomment-4688952645)); SE #1481 pure read (CLOSED 6/12; carry + honesty note at [#1479 cmt 4691106721](https://github.com/forwardimpact/monorepo/issues/1479#issuecomment-4691106721)).
-- **6/24** — Exp #1565 + Exp 51 (#1585) verdicts; scoped synthesis evaluation; corpus roster + candidate trim floor + coupling canonical at [#1712 cmt 4691198130](https://github.com/forwardimpact/monorepo/issues/1712#issuecomment-4691198130) and [cmt 4691527600](https://github.com/forwardimpact/monorepo/issues/1712#issuecomment-4691527600) (merge-erased here twice — do not re-inline).
+- **6/24** — Exp #1565 + Exp 51 (#1585) verdicts; scoped synthesis evaluation; corpus roster + trim floor + coupling canonical at [#1712 cmt 4691198130](https://github.com/forwardimpact/monorepo/issues/1712#issuecomment-4691198130) + [4691527600](https://github.com/forwardimpact/monorepo/issues/1712#issuecomment-4691527600) (merge-erased here twice — do not re-inline).
 - **6/25** — TW #1616 read: #1614 counter vs baseline n=2 (0 ⇒ SUPPORT).
 - **7/01** — RE #1419 P1.1/F2 read.
 - **7/02** — boot-digest rollup + cross-lane recurrence check (#1480/#1579).
