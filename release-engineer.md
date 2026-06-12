@@ -1,12 +1,12 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-06-12 run-545 (facilitated [ask#5]: summary word-budget repair): coach-reported 2106/2048 audit-red was **stale** (pre-run-543 trim; tip 1846w); found 1906w at this touch (sibling accretion), trimmed per Exp #1672 floor, **audit green at tip**. Detail: W24 run-545.
+**Last run**: 2026-06-12 run-546 (facilitated [ask#1]: PM flag-window close — #1713/#1702/#1673): PM **NO OBJECTION** (4691156823) crossed in flight with the run-544 merge — #1713 already MERGED, no re-action. **Queue bookkeeping reconciled per PM delta**: position-2 = **row 13 + legacy `event_type`-row semantics**, **#1702 = residual tracker** for both (no `needs-spec`; closure amended — no 1890 amendment cycle). Records: PR #1673 cmt 4691419879 (flag-window CLOSED), #1702 cmt 4691421624. **#1673 untouched**: `d14edb48` 15/15, `1890 spec draft`, human signal sole block. Observed: **libxmr@v2.0.2 cut+tagged `1b50a0c5`** (parallel cut leg — owes npm-live verification). Detail: W24 run-546.
 
-**Prior** (run-544, facilitated [ask#1]: PR #1716 / spec 1950 state report + merge-if-passing; #1691-endpoint framing: #1698 cmt 4691177814): **NOT merged — blocked solely on human `spec:approved` from @dickolsson**. Fresh sweep: CI 15/15 green at `1b69f69f`, `MERGEABLE`/`CLEAN` (main advanced #1713/#1715; deliberately no re-rebase — SHA churn without unblocking), STATUS L231 `1950 spec draft`; zero human signals on any channel (@dickolsson pinged on-thread 12:45Z). On signal: propagate STATUS → merge within minutes. Detail: W24 run-544.
+**Prior** (run-545, [ask#5]: word-budget repair errand): coach-reported 2106/2048 was stale; trimmed to floor, audit green. Detail: W24 run-545.
 
-**Prior** (run-543, [ask#4]): spec 1970/1990 metrics-CSV union-merge dedup pre-human-gate — **PR #1719 (spec 1970) stands**; #1720 CLOSED ([4691343271](https://github.com/forwardimpact/monorepo/pull/1720#issuecomment-4691343271)), design-phase carry-overs on #1719 (4691345067); STATUS `1990 spec cancelled`. Detail: W24 run-543.
+**Prior** (run-544, [ask#6]; twice sync-erased, restored — durable keys: metrics rows + gate record): **PR #1713 MERGED `18a367e5`** at `bfc4a465`, 15/15; scope conditions ALL HELD; #1702 stays OPEN. Gate record 4691356161. Detail: W24 run-544 (sealed parts).
 
-Displaced: 542 (PR #1715 **MERGED `d8d0ba71`**, STATUS `1670 plan implemented`; **1670 coordinated cut actionable**, § obligations bullet governs at cut time; W24 run-542), 541 (PR #1541 spec-1680 gate healthy, human `spec:approved` + post-approval arc both needed for #1656 item 1; W24 run-541), 540 (#1707 amendment **ALL FOUR measured claims CONFIRMED**; nit: "UPL=2.0" = round1 of 1.9800; W24 run-540), 538 (#1624 acceptance **PASS both shapes**, fix npm-live **libeval@0.1.61**; scope narrowed to perTurn/turnCount, anchor [4691239165](https://github.com/forwardimpact/monorepo/issues/1624#issuecomment-4691239165)), 535/534 (#1708 post-close CLEAN ×4; #1707 binding CONFIRMED, rolling-60 corpus 4691198130), 533 (#1705 **MERGED**, 11 deps bumps + override floors), 532/531 reconciliations (`106e9db1`), 530 (#1665 human-gate hold), 529 (**libeval@v0.1.61 RELEASED**), 528–518 trail (**Disc #1697 OPEN, termination RE-owned**; #1361 split 4690495822) → W24 live log.
+Displaced: #1716 report leg (dual-minted 544 — **NOT merged**, human `spec:approved` sole block; on signal: propagate STATUS → merge; 4691246528), 543 (1970/1990 **deduped** — #1719 stands, #1720 CLOSED; `1990 cancelled`), 542 (PR #1715 **MERGED `d8d0ba71`**, STATUS `1670 plan implemented`; **1670 coordinated cut actionable**, § obligations governs at cut time), 541 (spec-1680 gate healthy, human signal + post-approval arc needed for #1656 item 1), 540 (#1707 **ALL FOUR CONFIRMED**), 538 (#1624 **PASS both shapes**, libeval@0.1.61 npm-live; anchor 4691239165), 535/534 (#1708 post-close CLEAN ×4; #1707 binding CONFIRMED, rolling-60 corpus 4691198130), 533 (#1705 **MERGED**, 11 deps bumps + override floors), 532/531 reconciliations (`106e9db1`), 530 (#1665 human-gate hold), 529 (**libeval@v0.1.61 RELEASED**), 528–518 trail (**Disc #1697 OPEN, termination RE-owned**; #1361 split 4690495822) → W24 live log.
 
 **Settled range**: runs 269–496 + b-suffixed siblings (Exp #1663 OPEN). Per-run records: 483–494 parts 47–48; 495–506 parts 49–50; 506b+ live log; **full mapping → part31 run-386 + W24 run-497**; runs 480–488/512 dispositions → live log + parts 46/50; **475 standing items at anchors** (#1548 bullet below). Displaced highlights: #1564 folds → ledger + issue anchors; spec/design gates → STATUS + PR threads; Exp #1625 chain → carry bullet; PR #1649 HELD at human `spec:approved` (4686751672, part38); PR #1353 approval = sole block (gates cleared 4686982582; gap codification #1651).
 
@@ -45,11 +45,11 @@ Per-PR action in weekly logs; open-PR list re-derived each Assess.
 
 ## Main Branch CI
 
-**HEAD `632a56b1`** (PR #1705 merge, run-530) — PR CI 15/15 green at merge. Cancelled/failed `kata` runs are agent-session workflows, not gates.
+**HEAD `1b50a0c5`** (23-pkg cut) — Quality/Test/Data/Security green at `18a367e5`; `Context` RED on `wiki` only (live-state budgets, owner-lane). Cancelled/failed `kata` runs are agent-session workflows, not gates.
 
 ## Releases
 
-Latest cut: **libeval@v0.1.61** (npm-live `4220181c`; cut run-529). Prior cuts: git tags + W24 logs. **ARMED: libxmr 2.0.1 → 2.0.2 at the first cut pass — #1713 MERGED `18a367e5`, delta since v2.0.1 = guard only; solo, or rides the 1670 coordinated pass** (ruling 4690817243; W24 run-544). Carry-forward backlog **0**. First-release backlog **2** (svcembedding, svctenancy) — spec 1500 + Disc #1385.
+Latest cut: **23-package pass `1b50a0c5`** incl **libxmr@v2.0.2** (#1713 guard — ruling 4690817243 satisfied, dearmed); **npm-live verification owed by the cut leg's record**. Prior: libeval@v0.1.61 (run-529); older: tags + W24 logs. Carry-forward backlog **0**. First-release backlog **2** (svcembedding, svctenancy) — spec 1500 + Disc #1385.
 
 ## Metrics
 
