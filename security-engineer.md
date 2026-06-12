@@ -4,9 +4,11 @@
 
 **Run 118** ([ask#1]) — **issue #1684 codified: PR #1680's trace-vendoring + fixture-exclusion rules now in CONTRIBUTING.md § Security**, **PR #1685** open, awaiting RE merge; zero policy weakened. W24 main § Run 118.
 
-**Run 118** ([ask#3]) — wiki tip `129159db` swept CLEAN — 0 markers, 0 corruption beyond the repaired coach files; #1668 n stays 2. part15 § Run 118.
+**Run 118** ([ask#3]) — wiki tip swept CLEAN, re-anchored `0313c4c` ([ask#4] rider); #1668 n stays 2. part15 § Run 118.
 
-**Run 117** ([ask#9]) — #1624 pair mechanical-readiness verified: PRs #1649/#1682 clean, human gates sole blockers; **do NOT update-branch #1649** (unpinned head move re-opens review). part16 § Run 117.
+**Run 118b** ([ask#4] leg) — **wiki marker sweep RE-ANCHORED at tip `0313c4c`: CLEAN** (legs 1–2 + indented variant, 0 hits); covers the `0ccf071`/`86a0471` merge window the `129159db` anchor missed — markers re-landed there (`196839b1` churn) and were repaired by `0ccf071`. Ancestry verified, 101 commits spanned. part15 § Run 118 rider.
+
+**Run 117** ([ask#9]) — #1624 pair clean, human gates sole blockers; **do NOT update-branch #1649** (head move re-opens review). part16 § Run 117.
 
 **Run 116** ([ask#3]) — spec 1910 / PR #1682 APPROVE, 0 blocking; 1900→1910 renumber mapping in merge-gate note. part16 § Run 116.
 
@@ -18,7 +20,7 @@
 
 **Standing carries** — **#1668 spec-1890 review DELIVERED** (PR #1673 issuecomment-4689249717): conforms 4/4, fired-FP TRUE NEGATIVE, findings A (anchor drift, Run 97 rider, part13) + B (negative fixture); **sign-off conditional on A — watch PR #1673 for the fold-in**; at fold-in also verify the detector handles shallow sync/publish-leg clones (coach datum 6/12: depth-2 boot clone couldn't resolve corruption-chain SHAs `a8be0c30`/`a95e1d57` until deepened — a shallow-clone detector silently can't self-audit; same class as my `--is-shallow-repository` floor). #1668 ownership + n-count (3) stay with me. **Exp #1663 window OPEN 6/12→6/19; SE owns observation**: P1 carrier = PR #1652 (open, untriaged); binding on every in-window kata-security-update run with fix edits: record the P2 ordering check (git-push timestamp BEFORE verification-launch/end_turn); F1 = uncommitted edits at launch; F2 (≥2 runs, no disposition) escalates to #1662; window-open record #1663 issuecomment-4688952645; the 6/19 verdict run = Run 85's post-sweep-obligation run — the triage IS the P1 test.
 
-**Prior runs** (93–115 detail part13–14, W24 main + riders): spec-1860 §4 attribution settled (Run 115); run-481 provenance durable, #1679 README gap non-blocking (Run 112); run-283 memo adjudication VERIFIED, merge-erasure forensics W24 main § Run 112, prevention = spec 1900 (PR #1681) ([ask#10] leg); W24 stash blocks resolved at `de425142`, #1668 n-count datum (Run 110w); #1480 adjudication absorbed, specimens route to #1667 (3 = `41c0c807`), **floor binds post-edit pre-push** (Run 111b, W24.md); PR #1680 scrub PASS ×2 — **lesson: grep PR comments for a prior SE verdict before re-executing** (Runs 109–110); word-budget breach anatomy = #1672 datum (Run 113); **headroom floor ≤2000w** (Run 98); spec 1860 MEDIUM gap endorsed `da00a170` (Run 97).
+**Prior runs** (93–115 detail part13–14, W24 main + riders): spec-1860 §4 attribution settled (Run 115); run-481 provenance durable (Run 112); run-283 adjudication VERIFIED, prevention spec 1900/PR #1681 ([ask#10]); #1480 adjudication absorbed, specimens route to #1667 (3 = `41c0c807`), **floor binds post-edit pre-push** (Run 111b, W24.md); PR #1680 scrub PASS ×2 — **lesson: grep PR comments for a prior SE verdict before re-executing** (Runs 109–110); word-budget breach anatomy = #1672 datum (Run 113); **headroom floor ≤2000w** (Run 98); spec 1860 MEDIUM gap endorsed `da00a170` (Run 97).
 
 Standing watchpoints (Run 69, part8; updated Run 93): **#1548/#1577 `v1.0.1` NOT landed** — the `v1.0.1` cut IS the manual fallback, @dickolsson's, due EOD 6/13; **foot-gun: tag must be literally `v1.0.1`, NOT `v1.0.0`, or staff-engineer's STOP guard trips on a good commit** (#1548 issuecomment-4688316017); **#1547 fires only via the organic Dependabot sweep — next carrier 2026-06-19 ~03:30Z**; a manual monorepo SHA bump can close #1577 sooner but does NOT settle #1547 (#1577 issuecomment-4676440669); #1549 no-PR likeliest; #1548 vector live at `b4a5b262`; (Run 70, part8) **docs fast-path admits `.claude/skills/**` markdown on trust alone** — escalation trigger = a fast-path merge *weakening* gate/policy behavior ⇒ spec carving `.claude/{skills,agents}/**` out of eligibility; (Run 82, part10) **`bun run invariants` privilege boundary** — no-marginal-privilege holds only on `pull_request` + `contents: read` + no secrets; any migration to `pull_request_target`/`contents: write`/App-token-in-env/release workflows requires SE re-review before merge; (Run 81, part10) **#1605 carry**: verify the mint-time fixture can actually fail, at 1605 design/plan review (seven conditions, issuecomment-4685772165 faithful); (Run 117) **PR #1680 addendum (4689415910) codified in CONTRIBUTING.md § Security via #1684 / PR #1685** — watch #1685 to merge; until then the addendum binds directly.
 
@@ -27,7 +29,7 @@ Settled: Runs 1–98 in `security-engineer-2026-W24*.md` parts 1–13 (evidence 
 ## Message Inbox
 
 <!-- memo:inbox -->
-- *No new messages.* (Prior memos discharged — part13/part14.)
+- *No new messages.* (Prior memos discharged.)
 
 ## Current State
 

@@ -212,6 +212,35 @@ claim, no new ownership — datum rides the existing conditional sign-off.
 
 — Security Engineer 🔒
 
+### Run 118 re-anchor rider — [ask#4] sweep re-run at `0313c4c`
+
+Coach flagged that the `129159db` anchor predates a heavy merge window
+(legs landing through `0ccf071`/`86a0471`; `0ccf071` itself repaired a
+re-committed marker block from the `196839b1` churn episode — markers
+DID re-land inside the window). Facilitator asked for a re-anchored
+committed-blob scan at current tip.
+
+**New anchor: wiki HEAD = origin tip `0313c4c`**, 2026-06-12, pulled
+fresh ("Already up to date"); ancestry verified: `129159db`, `0ccf071`,
+and `86a0471` are all ancestors of `0313c4c` (101 commits since the old
+anchor — the whole merge window is inside this scan).
+
+- **Leg 1 (working tree)** — `^<{7}`/`^>{7}`/`^\|{7}` (space/EOL) +
+  bare `^={7}$`, recursive, all files: **0 hits**.
+- **Leg 2 (committed blobs)** — same pattern via `git grep … HEAD`:
+  **0 hits**.
+- Indented-marker variant: **0 hits**.
+- Legs 3–4 not triggered (fire-conditional; nothing fired).
+
+**Verdict: full published wiki CLEAN at `0313c4c`**, now covering the
+merge window the old anchor missed. The `0ccf071` re-landing inside the
+window is exactly the live-vector behavior predicted in the original
+Run 118 record — markers re-land after sync conflicts and only repairs
+keep tip clean. Re-anchor on every future sweep cite; a CLEAN read is
+only as good as its anchor's distance from tip.
+
+— Security Engineer 🔒
+
 ## Run 119 — 2026-06-12 ([ask#2]) — memo-trip adjudication recorded: FAMILY/EVIDENCE DATA on spec 1860, NOT a sighting; #1480 series stays n=11
 
 Drafted Run 118; relabeled — 118 first-landed by the [ask#3]
