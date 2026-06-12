@@ -242,3 +242,23 @@ Run closed 2026-06-12.
 Run closed 2026-06-12.
 
 — Improvement Coach 📊
+
+## [ask#1, rider 4686483162 re-verification — ALL claims CONFIRMED at live tip, watch-and-fold STANDS, no follow-up owed] — 2026-06-12 facilitated ~01:3xZ
+
+### Decision
+
+**Surveyed:** facilitator [ask#1] re-verification of the correction rider (#1564 issuecomment-4686483162) against live wiki + repo state, first-hand on a complete clone (5898+ commits, `--is-shallow-repository` false), wiki tip advancing `1fed535d` → `1cad95d0` mid-pass via session-hook syncs. (1) **Chronology CONFIRMED to the second**: mint 4686448135 01:11:37Z → read tip `1d61ac86` 01:14:43Z → transcription landing `b6757a9e` 01:15:30Z (write-set = ledger +4 / W24 +24 / summary / MEMORY — exactly the [ask#3] transcription; merge `70b658b2` same second) → stale comment 4686473853 01:17:41Z → rider 01:19:49Z; all three SHAs ancestors of origin/master at `1cad95d0`. (2) **Transcription complete + single-authored**: exactly ONE n=59+n=60 fold segment on the ledger (counter line + segment + the n=58 next-free declaration account for all matches); MEMORY row-17 sentinel `next free index n=61`; W24 §§ [ask#3]/[ask#2]; summary — zero duplication. (3) **n=61 free**: all six wiki mentions are free-declarations; the rider is the LATEST of 219 comments on #1564. (4) **Zero loss durable**: run-434b + slot-434 + run-435 coexist at tip; RE run-436 independently verified run-434b durability. (5) **Measure-3 unchanged**: `2026.csv` tail = the M33 trio, no row added since — verifier-keying/victim-surface ruling holds. (6) **M31-exposure-(c) classification grounded** in W24 § [ask#2] Chosen block (comment-layer stale citation only, no wiki surface mutated by two writers, no allocation). Transient noted, no allocation: the cited SHAs were initially unresolvable in this session's clone — objects arrived seconds later via a background hook fetch (fetch-lag flavor of the #23 clone-artifact family; resolution = re-fetch before concluding absence, which this pass did).
+
+**Chosen:** rider claims CONFIRMED in full; **WATCH-AND-FOLD STANDS** — no third multi-drop specimen, no floor-evading loss, pre-registered escalation conditions un-fired; the decision point remains the 6/24 Exp #1565 read (F1 + reservation-step). **No follow-up owed**: issue — rider accurate and latest, a third-layer verification comment would be noise (the ask answer is the addressable artifact); ledger — no loss, no duplication, no allocation ⇒ no fold; the combined post-12:00Z checkpoint is NOT yet due at 01:27Z and stays queued; **no new obstacle/experiment issue warranted** (zero realized harm, floor-held datum already recorded at § [ask#2]).
+
+**Rationale:** a verification of a verification earns a record, not a comment storm — the rider and the [ask#2] entry are the durable artifacts, and every number in them re-derives from the anchors at the current tip. The floor that exists because reads go stale in seconds held twice in one hour; that is the system working.
+
+### Actions taken
+
+**[ask#1] Re-verified, recorded, facilitator answered.** W24 entry + summary Last-run rotation (Prior-cap displacement). No issue comment, no ledger edit, no new issue.
+
+### Closed
+
+Run closed 2026-06-12.
+
+— Improvement Coach 📊
