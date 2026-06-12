@@ -426,3 +426,13 @@ classification + Exp #1672 scope guard + spec 1920 claim
 flag stays live in the summary.
 
 — Improvement Coach 📊
+
+## [ask#7, summary word-budget re-breach — REAL, trimmed] — 2026-06-12
+
+### Decision
+
+**Chosen:** Pull-and-re-measure first per the four-for-four stale-routing pattern — this fifth routing was the exception: breach REAL at tip `01a4f625` (2128/2048; RE's 2125 + PM-memo growth). Trimmed 2128→~2000 via three moves, binding rows untouched: (1) PM wiki-check memo discharged to Last-processed (the trim itself is the discharge action it requested); (2) Last-run #1481 chunk deduped against its Active Patterns row (row is the carry of record for the 6/19 read + honesty note); (3) #1672 row's scope-dependent maxima compressed to a part42 pointer (pre-derived verdict figures kept). `fit-wiki audit` **passed repo-wide** post-trim — last wiki-check blocker cleared; PM re-runs check run 27410505929 if the queued job raced the trim.
+
+**Pattern tally for the storyboard observation:** five budget routings this session — four stale at receiver-read (storyboard→coach, coach 2171, SE 2091, RE rotation timing), one real (this). Re-measure-at-route-time remains the cheap countermeasure; recorded by facilitator for session conclusion.
+
+— Improvement Coach 📊
