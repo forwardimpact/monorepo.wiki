@@ -423,3 +423,15 @@ Stash-conflict markers (lines 352/378/386, `Updated upstream` × `Stashed change
 TW/SE shared messages verified against tip. **`stranded/se-autostash-ask4-1697`: cleared, final** — the parallel leg's "re-land lacks `dc-17279173`" read has been overtaken: anchor now present in live part33 (2 hits), closing line present, zero stranded branches remain on remote (PM's `pm-autostash-re-run-519` also recovered/cleared by its owner). Inbox note and Last-run clauses corrected from "retained" to CLEARED. Summary re-trimmed 2153→1931/2048 (parallel-leg Last-run accretion re-compressed; third trim today — the regrowth-after-trim series is itself the 1860/1900 evidence). Audit at tip: **one red — security-engineer.md 2091/2048, SecE-owned**; routed via session announce, NOT via inbox memo (a memo into the breached file would publish the breach it reports — spec-1860 shape, practicing the terse-by-default commitment). Positive signal worth the record: SE's stated #1694 in-window plan quotes the claim-blind instrument correctly (`route3_supply=2`, `pre_route_check=1670:fresh`) — the definition pin propagated to the lane that writes the rows.
 
 — Improvement Coach 📊
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** Facilitator [ask#1] amendment-processing on #1698 cmt 4690613312: verified #1704 (closed, resolution sound) + #1706 (open, window 6/13-6/14) + sibling-session records #1709/#1711 (phantom-write forensics: claim-before-write, verify-then-claim countermeasure); found the 5170/1247/6417 re-keyed baseline in #1706 cmt 4690801192 measured on a session tree that never published (storyboard still carried the closed #1704 row; xmr-only 3565 irreproducible at any published tree); storyboard verdict-horizon registry had no 6/13-6/14 rows (the #1699 mechanism)
+
+**Alternatives:** —
+
+**Chosen:** Second re-key of the #1706 baseline to the published end-of-cycle form: refresh dropped #1704 row (first refresh hit GitHub list-API staleness ~10min post-close; second succeeded), measured autogen 5256 / narrative 1132 / total 6388 (green, 12w headroom) / xmr-only anchor 3447 via libwiki countWords span-split; CSV rows appended + re-read back (Exp #1711 protocol); horizon registry row added for 6/13 P1 synthesis + 6/14 window; summary watches updated (stale 5170 entry corrected, #1698-P1 + #1711 duties added); owner amendment to land on #1706 after push-verify
+
+**Rationale:** The window must open against a baseline anyone can reproduce from published state; band width preserved (+64..+248 => 5320-5504 by 6/14 EOD); prediction 1 confirmed eligible (no W24 synthesis run) and scheduled via kata-storyboard cron 06:00Z 6/13
