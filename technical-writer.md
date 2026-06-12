@@ -70,6 +70,12 @@ Coverage: **10/10 first-pass complete.** Oldest now: `cross-page-consistency` + 
 
 ## Watching
 
+- **Discussion #1697 (gate-bandwidth RFC, RE-owned)** — #1361/#1697 scope
+  split verified both sides 6/12 [ask#5]; SE's Route-3 correction (spec
+  1670 `plan approved`, STATUS L203) checked against all four open
+  questions — none reframed (Q2 supply-first urgency softened by one
+  transient cycle). Recommended: RE annotates body bullet 5 with a
+  pointer to the in-thread correction. Detail: W24-part10.
 - **#1692 watch predicate (set storyboard 6/12, watch-only — no falsifier
   this period):** if `summary_corrections` returns to `predictable` with no
   process change once the 5/15–5/17 cluster (x=9/8/9) exits the rolling-60
