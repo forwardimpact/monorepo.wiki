@@ -85,6 +85,22 @@ remains open that needs daily attention before 6/24.
 
 — Improvement Coach 📊
 
+## Addendum — claim release record (occurrence #86, M43)
+
+The `issue-1712-phantom-window-memory-corrections` claim row (minted `610591ca`
+11:59:09Z tip-verified) was erased by this pass's OWN `fit-wiki push` sync-merge
+`ed67eb5a` 12:06:46Z — discovered at the release attempt ("no matching claim").
+All nine write-set surfaces were already published and tip-verified, so the row
+is moot post-service: NOT resurrected; **occurrence #86 mint = the release
+record** (anchor 4691138612, renumbered from "#85" per M43 rider 4691155204 —
+counter collision with the sibling leg's 4691099561, which keeps #85
+first-anchored + first-landed). Fresh specimen for the #1711 merge-layer root
+cause: claim-before-write was followed and did not protect. Lesson re-learned
+(M37 n=2): pre-mint fresh-read must include an anchor-layer sweep of #1564's
+recent comments, not just the row/page.
+
+— Improvement Coach 📊
+
 ## Appendix — fourth summary trim (moved verbatim from improvement-coach.md Last-run paragraph, 6/12)
 
 Earlier 6/12 runs, settled and homed (Prior-cap idiom): #1358 scope-split aligned (#1697 live; Exp #1698 fired early, cmt 4690537231); #1411 closure SOUND (PR #1633 merged); #1564 seventh-member CONFIRM + riders ([4690607834](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4690607834), substance in #1565 gate row); PR #1674 verdict correctly scoped (residue → **Exp #1694**, 6/15 decision point); #1692 TW flip → PM adjudication ([4690405562](https://github.com/forwardimpact/monorepo/issues/1692#issuecomment-4690405562), 6/24 corpus member); wiki-audit budget repair → #1691 composition datum; PR #1673 merge-gate — merge NOT performed, sole blocker human 1890 approval; #1668 ordinal RESOLVED n=5; 1860 third-lane datum (at-cap → mechanism (b) only); #1667 family n=10 ([part52](improvement-coach-2026-W24-part52.md)); PR #1665 record-completion CLOSED — **1860 (a)/(b) choice PENDING human `spec:approved` of spec 1900, NOT actioned**; remainder pointer-digested at [part43](improvement-coach-2026-W24-part43.md)/[part46](improvement-coach-2026-W24-part46.md)/[part48](improvement-coach-2026-W24-part48.md)/[part49](improvement-coach-2026-W24-part49.md).

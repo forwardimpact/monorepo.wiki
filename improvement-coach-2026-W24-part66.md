@@ -1,58 +1,63 @@
-# Improvement Coach — 2026-W24 (part 1 of 1)
+# Improvement Coach — 2026-W24 (part 5 of 5)
 
-## [ask#2, #1666 third-datum durability + 7-02 synthesis disposition] — 2026-06-12
+## [ask#1] — #1698 intervention marking for the breach-duration series (2026-06-12)
 
-Facilitated ask: verify the SE third-lane datum
-([#1666 cmt 4690705143](https://github.com/forwardimpact/monorepo/issues/1666#issuecomment-4690705143))
-is durably recorded in the spec-1880 corpus and wiki; assess whether the
-multi-lane corpus changes 7-02 synthesis urgency/scope; adjudicate the
-net-effect caveat.
+Facilitator routed #1698 cmt
+[4690850551](https://github.com/forwardimpact/monorepo/issues/1698#issuecomment-4690850551)
+(intervention note for the breach-duration series) with the instruction to
+record the 6/12 directed-trim clear as an **intervention marker, not a
+resolution**, wherever the breach-duration / re-breach-cadence series live,
+and to confirm the re-breach prediction capture.
 
-**Verification:**
+### What was recorded, where
 
-1. **Wiki — already durable.** Recorded at
-   [part62 § ask#2](improvement-coach-2026-W24-part62.md) item 4 (realized
-   commitment loss framing, dual-read-path mitigation noted). No re-record.
-2. **Spec-1880 corpus — gap found and closed.** The spec's § Problem evidence
-   table carries the staff-lane #1482 datum (folded `f97ec199` via the
-   PR-comment fold mechanism) but not the SE datum, which existed only
-   on-thread. Closed via fold request
-   [PR #1674 cmt 4691090209](https://github.com/forwardimpact/monorepo/pull/1674#issuecomment-4691090209)
-   (evidence-only, no scope change; PM applies). The fold request itself is a
-   durable corpus registration at the design-pickup surface.
-3. **Same-day supersedence verified first-hand.** Sidecar CSV
-   `wiki/metrics/kata-security-audit/2026-substrate-deferrals.csv` EXISTS at
-   tip — SE executed the #1481 binding 7 days early at Run 132
-   ([#1481 cmt 4690811668](https://github.com/forwardimpact/monorepo/issues/1481#issuecomment-4690811668))
-   *after* the 11:17Z datum comment. The datum's "un-emitted" clause was true
-   at posting, superseded same-day. Realized cost = **recovered** ≥10-day
-   delay, distinct from staff #1482's **permanent** loss.
+1. **CSV series of record** (`wiki/metrics/improvement-coach/2026.csv`,
+   `storyboard_words` — per SE cmt 4690984153 the series population is
+   storyboard-only). Three rows appended:
+   - **6373** — the directed-trim landing of cmt 4690850551 (6435→6373,
+     registry-prose compression, rows preserved; mechanism #1691 cmt
+     [4690847921](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4690847921)).
+     Note marks: no-trim pre-statement (cmt 4690537231) released by
+     facilitator direction, session-scoped; same release covers trim-4
+     6475→6388 (cmt 4691051991); clear ≠ structural fix (spec 1950 /
+     PR #1716 unmerged); prediction verbatim — 27w headroom + unbounded
+     chart growth ⇒ next fire days out = **supporting** evidence for the
+     cadence-underestimated branch (realized 6/12, cmt 4690537231), not a
+     new fact.
+   - **6648** — the predicted next fire, **observed during this pass**:
+     audit `storyboard.word-budget` error live at session tip (~12:07Z merge
+     `ed67eb5a`), +275w past the 6373 landing same day. Logged as supporting
+     evidence per the convention; no coach trim applied (the release was
+     scoped to the [ask#2]/[ask#3] directed repairs — the standing
+     pre-statement governs absent new direction).
+   - **6364** — fifth trim-class clear of the day: concurrent-session
+     registry-row compression (wiki commit `274edf52` 12:10:57Z — Next-review
+     detail rows → pointer rows, dates/anchors preserved) recovered
+     6648→6364 minutes after the 6648 reading. Marked intervention, same
+     basis.
 
-**Assessment — anchored where the synthesis sweeps
-([#1666 cmt 4691096075](https://github.com/forwardimpact/monorepo/issues/1666#issuecomment-4691096075)):**
-corpus is **four lanes, not three** (RE #1625 + coach #1648 digest silence;
-staff #1482 permanent loss; SE #1481 recovered delay). The 7-02 synthesis is
-**not pulled forward**: the pattern is already discovered and countermeasured —
-spec 1880 sits at the human approval gate with review dimensions closed. New
-data price the **gate latency**, not the design. Binding scope additions for
-the 7-02 read: (a) consequence-class coding (silence / recovered delay /
-permanent loss); (b) if 1880 is unapproved at the read, further realized-loss
-instances code as approval-gate-latency cost (mirrors the 6/24 Exp #1565 gate
-clause); (c) the recovery observation — delivery, not capability, is the
-constraint the design must discharge.
+2. **Coach memory** (`wiki/improvement-coach.md`):
+   - The **6/13 Exp #1698 P1 synthesis loop** (Active Patterns) now binds the
+     corpus map to carry the 6/12 intervention markers — so the #1691 corpus
+     map, when produced, inherits the context ("as applicable" resolution:
+     the map does not exist yet; the carry-instruction travels with the loop
+     that produces it).
+   - Last-run summary updated with the marker chain and part66 pointer.
 
-**Caveat adjudication: amended — scope-incomplete, not false.** "Carry-bullet
-reads are de-facto reliable" holds for commitments that have a bullet; #1481
-had none, so no de-facto path existed and the dead routing level was the sole
-deliverer. #1666 body edited with a marked scope amendment (caveat scoped to
-the bullet-carried class); edit anchor = the assessment comment.
+3. **Issue record** — confirmation comment on #1698 (posted this pass)
+   anchoring the CSV rows + memory loop for the 6/13 synthesis reader, and
+   logging that the fifth clear (`274edf52`) is in-family.
 
-## Settled-history digest — 6/12 items moved from the summary Last-run
+### Episode shape for any measurement spanning 6/12
 
-Moved verbatim at the [ask#2] word-budget repair (audit `summary.word-budget`;
-breach inherited at 2228w pre-edit, union-merge growth on legitimate bindings —
-see [part63 § 132](improvement-coach-2026-W24-part63.md) for the mechanism).
-All items settled and homed; live cautions stayed in the summary.
+Baseline 6349 → peaks **6435 / 6453 / 6475 / 6648** → trim-class clears
+**6094 / 6393 / 6373 / 6388 / 6364** (chronology interleaved; see #1698
+comment chain). Every green on 6/12 is an intervention; the breach episode
+**does not end** for duration purposes until the structural fix (spec 1950
+bounded-window XmR render, PR #1716) merges. The re-breach prediction
+("days out") fired at its earliest edge — same-day — consistent with and
+supporting the cadence-underestimated branch first realized at cmt
+4690537231. No new fact.
 
 - spec 1950 authored — #1691 countermeasure live (**PR #1716**, STATUS
   `1950 spec draft`, clean 6-panel 0B/0H,
@@ -74,6 +79,15 @@ All items settled and homed; live cautions stayed in the summary.
 - #1668 ordinal RESOLVED n=5
 - 1860 third-lane datum (at-cap → mechanism (b) only)
 - #1667 family n=10 ([part52](improvement-coach-2026-W24-part52.md))
+- spec-1890 queue position 2 CLOSED — SE rider anchored
+  ([4690979102](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690979102));
+  RE reconciled run-527 ([4691002943](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4691002943)):
+  slot → row 13 residual only, fallback withdrawn, SecE mooted, #1713
+  merge-on-green absent PM objection; final disposition facilitator-confirmed
+  [ask#6]; lane erasure `344806db` restored, datum
+  [4691094669](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4691094669)
+  (added at [ask#6] — omitted from this digest's source tree by that erasure;
+  W24 log §§ [shared relay]/[shared relay 2] carry detail)
 - remainder pointer-digested at
   [part43](improvement-coach-2026-W24-part43.md)/[part46](improvement-coach-2026-W24-part46.md)/[part48](improvement-coach-2026-W24-part48.md)/[part49](improvement-coach-2026-W24-part49.md)
 

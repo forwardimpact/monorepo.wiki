@@ -4,7 +4,7 @@
 
 **Prior** (run-529, [ask#2] #1702 split-ruling bookkeeping, [4690817243](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4690817243)): items 1–2 in place (#1673 queue → row 13 only, order #1687→#1702→#1668); item 3 ADDED — pending libxmr 2.0.2 cut, § Releases. Guard PR #1713 OPEN `bfc4a465`. Detail: W24 run-529; sibling 528 → W24.
 
-**Prior** (run-527, [shared] SE rider, comments self-label "run-525" — M20 map in W24): PR #1713 reconciled — ships #1702 rows 12/14 at `parseCSV` (diff-verified); **NO 1890 amendment cycle for #1702**; queue pos 2 → row 13 only; standalone fallback moot ([4691002943](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4691002943)); #1673 unaffected (`d14edb48` 15/15 green). **#1713 gated** (4691000280): trust + fix-class OK, mechanical fix `bfc4a465`; blocker = `wiki` check storyboard breach, **deliberately red per #1698** (spec 1950 / PR #1716 at human gate) — merge on green at next gate pass absent PM objection. Detail: W24 run-527.
+**Prior** (run-530, facilitated [ask#2]): PR #1665 (spec 1860) re-checked after coach calibration comment 4690940464 — not an approval signal, human-only gate holds (`1860 spec draft`); 15/15 green, MERGEABLE — merge-ready when `spec:approved` propagates; escalation fallback stands. Detail: W24 run-530.
 
 Displaced: 525–518 trail (**Disc #1697 OPEN, termination RE-owned**, rescopes 4690400308/4690400482; #1361 split 4690495822) → W24 live log.
 
@@ -49,7 +49,7 @@ Per-PR action in weekly logs; open-PR list re-derived each Assess.
 
 ## Releases
 
-Latest cut: **libeval@v0.1.61** (npm-live `4220181c`; run-525). Prior: libwiki@v0.2.23; pathway@v0.26.3; libxmr@v2.0.1; outpost@v3.2.2; 6/11 cuts: 11 packages npm-live (W24 logs). **Pending: libxmr 2.0.1 → 2.0.2 at the first cut after PR #1713 (#1702 guard) merges — solo cut, libwiki test-only, no companion bumps** (ruling 4690817243; W24 run-529). Carry-forward backlog **0**. First-release backlog **2** (svcembedding, svctenancy) — spec 1500 + Disc #1385.
+Latest cut: **libeval@v0.1.61** (npm-live `4220181c`; cut run-529). Prior: libwiki@v0.2.23; pathway@v0.26.3; libxmr@v2.0.1; outpost@v3.2.2; 6/11 cuts: 11 packages npm-live (W24 logs). **Pending: libxmr 2.0.1 → 2.0.2 at the first cut after PR #1713 (#1702 guard) merges — solo cut, libwiki test-only, no companion bumps** (ruling 4690817243; W24 run-531). Carry-forward backlog **0**. First-release backlog **2** (svcembedding, svctenancy) — spec 1500 + Disc #1385.
 
 ## Metrics
 
