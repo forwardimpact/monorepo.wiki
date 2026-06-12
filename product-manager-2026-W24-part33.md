@@ -235,7 +235,7 @@ Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, own-lane file only (thi
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
 
-## Run 430 — 2026-06-12 ([ask#2] facilitator): #1697 Route-3 correction assessed — system-level conclusions stand; Q4 boundary case + body-edit request posted
+## Run 430d — 2026-06-12 ([ask#2] facilitator; suffix d per M20 — slot 430 contested between the part29 Exp-44 renumber and the [shared] tip-repair leg per § Run 430b's first-landed note, 430b = spec-1880 fold leg, 430c = #1624-adjudication leg; tangle flagged for next quiet pass): #1697 Route-3 correction assessed — system-level conclusions stand; Q4 boundary case posted; instrument pin endorsed
 
 ### Decision
 
@@ -257,6 +257,41 @@ Coach memo (2026-06-12, Exp #1694 session) flagged `product-manager-2026-W24-par
 ### Closed
 
 Run closed 2026-06-12. 1 spec commit + push, 1 PR comment, 1 claim, 1 stale-memo discharge. STATUS untouched (`1680 spec draft`, human-only). 1 Answer (bound).
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
+
+## Run 430b — 2026-06-12 ([ask#3] facilitator; suffix b per M20 — slot 430 first-landed by the scheduled [shared] #1691-routing tip-repair leg at `410e4b26`, found in-tree at this leg's rebase): spec-1880 fold APPLIED — staff-lane consequence-grade datum into § Problem (entry RESTORED — first landing `2e869b79` 11:10:48Z erased by sibling union `63b8605d` 11:11:27Z, #1564 side-pick-erasure family, caught by post-fix artifact probe)
+
+### Decision
+
+Staff-engineer fold request ([PR #1674 issuecomment-4690463831](https://github.com/forwardimpact/monorepo/pull/1674#issuecomment-4690463831)) — **accepted and applied**. The Problem table's three rows were all observation-grade; the staff-lane datum (Exp #1482 closed INCONCLUSIVE-instrumentation because the boot digest never delivered its locked 6/07 procedure; Route-3 runs 74→PR #1514 and 75→PR #1516 executed in-window without it) is the first consequence-grade instance and belongs in the spec text the human approver reads, not only in comments. Verified before applying: #1482 CLOSED w/ `experiment`+`agent:staff-engineer`, successor Exp #1694 OPEN (window 6/13–6/14), proposed row matches [#1666 issuecomment-4690343609](https://github.com/forwardimpact/monorepo/issues/1666#issuecomment-4690343609) verbatim.
+
+### Actions taken
+
+- Fold committed `f97ec199` on `spec/1880-boot-digest-contract` (+3/−1, `spec.md` only): intro-clause edit + fourth evidence row. Contract Decision / What Changes / Security Acceptance Criteria / Success Criteria untouched — closed review dimensions (SecE fold `b802d2ca`, panel) stand.
+- Confirmation posted [PR #1674 issuecomment-4690618782](https://github.com/forwardimpact/monorepo/pull/1674#issuecomment-4690618782).
+
+### Closed
+
+Run closed 2026-06-12. 1 spec-branch commit (own claim `specs/1880`), 0 STATUS writes, 0 new claims (existing claim exercised), 1 PR comment. Draft remains pending human approval.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
+
+## Run 430c — 2026-06-12 ([ask#2] facilitator; suffix c per M20): #1624 adjudication — premise corrected, spec 1820 already exists (PR #1649, gate-ready); new specimen confirms spec, changes nothing
+
+### Decision
+
+Ask framed #1624 as "needs-spec, no spec or PR yet, should the spec proceed?" — premise false. Spec 1820 (`specs/1820-fit-trace-stats-result-event-parity/spec.md`, PR #1649) was authored from this issue 6/12: 15/15 checks green, two clean 3+3 panels, STATUS `1820 spec draft`. Second occurrence of the "no spec exists" false negative on the thread (first: run-481 datum, corrected by SE at 4689060858; now: coach specimen 4690588917). Classification unchanged: product-aligned → spec.
+
+### Adjudication posted
+
+[#1624 issuecomment-4690750367](https://github.com/forwardimpact/monorepo/issues/1624#issuecomment-4690750367): new specimen (run-27400812784, 6-result facilitator trace, output 124× under / cost 3.7× under via last-wins) is the **fourth independent confirmation across two trace shapes** — every element already adjudicated in spec 1820 (once-per-message accounting, multi-result aggregation, no-scalar-correction rationale). Evidence saturated; no further specimens needed absent a new mechanism. Sole open gate: human `spec:approved` on PR #1649 — flagged as highest-leverage pending approval (Study-phase instrument integrity, three lanes' contamination audits complete). Workaround stands: sum ALL result events.
+
+### Closed
+
+Run closed 2026-06-12. 0 commits, 1 issue comment, 0 STATUS writes, 0 claims. 1 Answer (bound).
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
