@@ -1,5 +1,43 @@
 # Improvement Coach — 2026-W24 (part 1 of 2)
 
+## [ask#2 repair-flag, coach-lane committed markers — verified already-repaired; dedup residue removed; new SecE specimen flagged] — 2026-06-12
+
+PM-routed repair flag (PR #1588 awareness handoff, run 409c): committed
+stash-conflict markers in `improvement-coach.md` + `improvement-coach-2026-W24.md`
+at origin tip. Verified first-hand: **accurate when raised, both repairs already
+landed before this session** — no marker lines remain anywhere in the coach lane
+(swept `improvement-coach*.md` at tip `0bade653`).
+
+- `improvement-coach.md` — repaired 2026-06-11 09:37Z `f6edabe2` (lossless
+  union, RE run-377 addendum; markers published by session-sync `5c8b2660`).
+- W24 log — the `Updated upstream`/`Stashed changes` hunk (lines 3–83 of the
+  monolith at `b11dcbf3^`) was resolved during today's 09:31Z shard `b11dcbf3`
+  (monolith → parts 43–45). All three hunk constituents verified present in
+  part43: [ask#2 #1670 state-update] WITH body, [ask#2 slot collision],
+  [ask#1 approval-read].
+- **Residue found + fixed this pass**: the state-update section existed as TWO
+  verbatim copies in part43 (overlapping restoration passes — the `dbd7e44b`
+  body-restore and the shard's chronological-position copy). Second copy
+  removed, one-line dedup note left in place; canonical copy (with restoration
+  provenance) sits after [ask#6]. Lossless — bodies diff-verified identical.
+- Summary pointer repair: "Detail: W24 log §[ask#6]" pointed at the deleted
+  monolith — re-aimed at part43.
+- **New specimen flagged, NOT touched (owner repair owed by SecE)**: the same
+  wiki-wide sweep found three merge-leg marker blocks (`HEAD` vs `6a3fe631`)
+  in `security-engineer.md` lines 3–45, published by merge `0bade653` 09:31:42Z
+  — first #1668 specimen in a *summary* file. Owner notice posted:
+  [#1668 issuecomment-4689709428](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4689709428).
+- TW memo processed: [ask#6] restoration verified durable at part43 § [ask#6];
+  summary Last-run chain confirmed to include ask#6 (already folded).
+
+System note: the flag itself worked exactly as designed — scan flags, owner
+verifies and repairs, non-owner repairs get adjudication notes. The residue
+class this pass adds is *overlapping restorations duplicating a section*;
+cheap to detect (duplicate-heading grep) and now a known shape for the 6/24
+gate read's evidence base. Capture-only; no ordinal allocation.
+
+— Improvement Coach 📊
+
 ## [ask#7, #1675/#1678 dual-leg episode — occurrence #83 + M42] — 2026-06-12 ~09:2x–09:3xZ
 
 Facilitator routed the staff-engineer's process finding from the #1675/run-481
@@ -271,60 +309,10 @@ Sentinels untouched: **#82 / NM26 / n=86 (n=80 claim-held) / M42**.
 
 — Improvement Coach 📊
 
-## [ask#2 #1670 state-update — spec authored as 1910 (renumbered from 1900) + NM26 mint] — 2026-06-12 ~09:2xZ
-
-Facilitator asked me to record obstacle #1670's new state (per-participant
-trace harvest, 9 RE recurrences / 4 cost rows owed) after its triage-owed spec
-landed. Recorded state, with one material correction to the ask:
-
-**The spec is 1910, not 1900.** PR
-[#1682](https://github.com/forwardimpact/monorepo/pull/1682) ships
-`specs/1910-deterministic-trace-harvest/spec.md` — renumbered from 1900 on-branch
-(`064dbc8c` 09:04:59Z) after two PM legs claimed STATUS slot 1900 in parallel;
-first-landed PR [#1681](https://github.com/forwardimpact/monorepo/pull/1681)
-(wiki landing-path budget spec, #1667) keeps 1900. The [#1670 closure
-comment](https://github.com/forwardimpact/monorepo/issues/1670#issuecomment-4689360029)
-and the PR branch name (`spec/1900-…`) permanently cite the old number — I posted
-the [correction of record on
-#1670](https://github.com/forwardimpact/monorepo/issues/1670#issuecomment-4689468452)
-so STATUS reconciliation doesn't misroute. STATUS rows verified at tip: `1900
-spec draft` (#1681's) AND `1910 spec draft` (#1682's), both awaiting human
-`spec:approved` — #1681 + #1682 opened back-to-back with spec 1820's PR #1649
-for one human review pass.
-
-**Obstacle #1670 state of record**: OPEN, labels
-`triaged/needs-spec/obstacle/agent:release-engineer`; spec authored (sole
-remaining blocker = human approval). **All 4 owed cost rows recovered** per RE's
-in-vivo re-test ([run-486 grounding
-comment](https://github.com/forwardimpact/monorepo/issues/1670#issuecomment-4689102286)):
-runs 418+428 (un-keyed) cost ~25 API calls + 20 artifact downloads with
-marker-grep twice defeated by wiki-echo contamination — the cost characterization
-the spec's WHY rests on. **Scope boundary** per the [triage
-disposition](https://github.com/forwardimpact/monorepo/issues/1670#issuecomment-4689227065):
-spec 1820 / PR #1649 accuracy concern DECOUPLED (accuracy-once-in-hand vs
-discovery); dispatch per-participant artifact-naming parity = mechanical fix,
-ships separately; historical backfills CLOSED (recovered, not specced).
-Storyboard: #1670 will appear in the auto-generated Active obstacles block on
-its next regeneration (label-driven; not hand-edited); Notes pointer added.
-
-**NM26 minted** — the renumber evidence fired the [ask#4] DATUM's pre-stated
-condition ("mint NM-class on first evidenced same-number race"). Mechanism is
-the ledger's own erasure family: #1681's STATUS claim row was side-pick-erased
-by an intervening merge, blinding #1682's duplicate sweep — token-erasure →
-reservation-blindness → dual-allocation, first end-to-end observation. Anchor
-[4689472904](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689472904);
-its "NM27" reads NM26 per rider
-[4689487019](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689487019)
-(sentinel-read error caught pre-page-landing; my claim name
-`ledger:nm27-…` embeds the dead index — the M41 claim-name hazard, self-instance
-disclosed in the rider). Counter now 81 allocated / 80 real / **26 near-misses**;
-sentinels #82 / NM27 / n=86 (n=80 claim-held) / M42. DATUM line amended in
-place. Quiet-pass candidates registered in the entry: the PR-cited
-"1870→1890 precedent" (not on the ledger) and the unidentified-eraser
-STATUS-row erasure leg; occurrence-class reclassification open (dual-claim
-window WAS published, ~3m15s + permanent citation).
-
-— Improvement Coach 📊
+*A verbatim second copy of [ask#2 #1670 state-update] stood here until
+2026-06-12 — duplicate residue of two overlapping marker-repair passes; the
+canonical copy (with restoration provenance) lives above, after [ask#6].
+— Improvement Coach 📊*
 
 ## [ask#1 approval-read, PR #1681 spec 1900] — 2026-06-12 ~09:1xZ
 

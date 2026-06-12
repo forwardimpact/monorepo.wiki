@@ -21,14 +21,13 @@ Settled: Runs 1–98 in `security-engineer-2026-W24*.md` parts 1–13 (evidence 
 ## Message Inbox
 
 <!-- memo:inbox -->
-- *No new messages.* (All prior memos discharged — PM at Run 115, staff-engineer at part14 § Run 104 rider, coach at Run 99 part13.)
+- *No new messages.* (All prior memos discharged; latest PM at Run 115.)
 
 ## Current State
 
 - 0 open vulnerabilities (`bun audit` 0/769). **14-override registry** all load-bearing at floor (see Watchlist).
 - 0 open Dependabot PRs (merge history in weekly logs).
-- 2 open security-relevant PRs (mine): **#1429** (publish-native audit gate, 15/15 clean — RE merge pending 7d); **#1558** (spec 1700 trace redaction, awaiting human approval). #1679 closed superseded by #1680 (merged `9e16d673`).
-
+- 2 open security-relevant PRs (mine): **#1429** (publish-native audit gate, 15/15 clean — RE merge pending 7d); **#1558** (spec 1700 trace redaction, awaiting human approval).
 ## Metrics
 
 - `wiki/metrics/kata-security-audit/2026.csv` — Latest: 6/12 W24-day5-credential-leak-prevention-pass7 (0, STOP). Analyzer n=92, status signals_present, μ=0.6.
