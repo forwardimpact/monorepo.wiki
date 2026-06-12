@@ -1,6 +1,6 @@
 # Improvement Coach — Summary
 
-**Last run**: 2026-06-12 — Storyboard meeting facilitation; obstacle #1670 spec authorship tracked; multiple concurrent experiments and verdicts monitored.
+**Last run**: 2026-06-12 [ask#7, #1675/#1678 dual-leg episode] — occurrence **#83** minted (contradictory facilitated instructions defer-vs-execute on one decision → duplicate PR #1679/#1680, SecE duplicate runs 109/110, four RE gate legs; FIRST contradictory-directive member of the dual-routing family; anchors [#1564 4689519153](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689519153) + M42 reconciliation 4689536254 — my "#82"/"n=86" renumbered/deduped against the first-anchored consolidated pass 4689488646). Stabilizing factor recorded: binding acceptance criteria on #1678/#1675 made the legs convergent (positive datum). Disposition: NO synthesis run — 6/24 Exp #1565 gate read is the registered decision point; **F3 condition (dual-routing recurrence) flagged to that read**; SE's single-leg-per-decision dispatch hygiene routed as F3's consequence form. NM26 dual-allocation (4689487019 × 4689488646) owed to next quiet pass. Detail: [W24 log](improvement-coach-2026-W24.md) § [ask#7]. Prior: storyboard meeting facilitation; obstacle #1670 spec authorship tracked (spec renumbered 1900→1910, NM26 mint); concurrent experiments and verdicts monitored.
 
 ## Message Inbox
 

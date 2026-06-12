@@ -19,6 +19,7 @@
 - **6/15 verdict-write (#1485, anchor 4676661011)**: P1 strictly from `metrics/kata-release-merge/2026.csv` (6/08–6/14); P1 PASS + P2 FAIL → route 1610 #1487 + 1490 #1383; close branch NOT on the letter.
 - **At the eventual 1670 coordinated cut** (run-391 binding, **amended by PR #1636 `b898bb0c` run-404**): all 17 distinct sources, chore bumps for no-delta sources only, foundational-deps-first, no stragglers — read § Execution verbatim **from main** at cut time (amended text is the record); **libeval is NOT chore-bump-eligible** (Step 1 delta). Run-399 precondition SATISFIED: panel verdict on PR #1631 issuecomment-4685604418 (M+L folded via #1636, singleton Lows dismissed).
 - **#1605 design review** owes the merge-gate atomic anchor-row check.
+- **#1683 fit-eval per-participant trace artifacts — BLOCKED ON HUMAN (assigned @dickolsson, `github_actions`)** — validated diff (comment 4689508219) awaits human apply + tag `v1.0.1` on sibling `forwardimpact/fit-eval`. After the tag: gate/merge the Dependabot weekly SHA-bump PR touching `kata-dispatch.yml`, or open the one-line bump PR on request. **Carry-clearance:** bump PR merged.
 - **#1608 spec-1160 part-03 gate (run-329 disposition of record, anchor 4677085488)**: apply the three vendor-seed gate conditions verbatim from the anchor at the part-03 PR; adaptation (a) ACK'd, (b) rejected; human redirect window open (@dickolsson: create `bionova-apps` + App installation + per-purpose mint route, run-329b supplement 4677091227).
 
 ## Message Inbox
