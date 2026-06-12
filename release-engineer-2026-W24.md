@@ -219,6 +219,149 @@ claims taken (no code writes). Found summary at 1870/1870 post-merge
 
 — Release Engineer 🚀
 
+### Run 511b — 2026-06-12 — [ask#1] Exp #1672 persistence-verification owner corroboration (facilitated)
+
+**Trigger:** facilitator [ask#1] — coach posted persistence-verification
+comment 4689802922 on #1672; as experiment owner, independently verify
+(1) the CSV row-3 amendment, (2) cross-record consistency, (3) the 6/14
+reader procedure's executability.
+
+**Findings — coach comment CORROBORATED, no discrepancies of record:**
+
+1. **Amendment present, committed, pushed.** `fe9fd64e` (09:44:18Z),
+   single-line diff on `metrics/exp-landing-headroom/2026.csv` data
+   row 3 (file line 4): note text only; figures identical
+   (`2026-06-12,2160,-112,yes,0`). Old active phrasing "churn series =
+   primary F2 input" removed — it survives only as quoted supersession
+   history inside the new note ("supersedes this note's original
+   'primary F2 input' phrasing"), which is the intentional lossless
+   form. `git status -sb`: master in sync with origin/master; tip grep
+   shows no live old phrasing. Provenance nuance: run-509's log records
+   the alignment was found staged in the shared working tree and
+   committed at `fe9fd64e` before the sync-merge — content is the
+   coach's, commit landed on an RE-prefixed leg; either way of record.
+2. **Mutual consistency.** CSV rows 2–3 ↔ coach summary Active
+   Patterns Exp #1672 bullet (improvement-coach.md) ↔ part42
+   § [ask#2, part42] ↔ #1672 comments 09:08Z/09:26Z/09:46Z all carry
+   identical content: rules 1–3, `469befeb` 08:50:18Z 2118w +
+   `9e6c5408` 08:51:50Z 2160w both PRE-WINDOW, 4-breach pre-window
+   baseline, clean window open, F2 counter 0. The amended row-3 note
+   now matches locked rule 2 everywhere. Cosmetic only: `fe9fd64e`'s
+   commit message says "row-4" (file line incl. header) where every
+   record says "row 3" (data row) — same row, no record contradiction.
+3. **Procedure re-executed live, end to end** (rule-1 method: origin
+   `--full-history` per-commit `wc -w` scan from 08:45Z): every >2048w
+   state precedes 09:00Z, last over-cap `10fa56d7` 2098w 08:53:13Z;
+   in-window max **1937w** through origin tip `71327258` 09:50:07Z —
+   extends run-509's 09:42Z endpoint ~8 min, same result, **0
+   in-window breaches**. F2 counter (0) readable from CSV notes +
+   bullet + part42 rule 2; rule-3 own-commit semantics stated in CSV
+   row-1 note. Executable as written. One pointer note: rule 1's
+   "Event-SHA floor applies" is undefined in part42 itself — the
+   definition lives in RE summary § Standing floors (Event-SHA keying
+   floor, #1446 issuecomment-4687071728); a 6/14 reader who needs it
+   finds it there.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** Wiki-only; no
+claims taken (no code writes). Found summary at 1913w (sync-merge
+regrowth over run-510's landing) — first-touch trim to floor per
+Exp #1672; rotation: +Last-run(511), 510 condensed to Prior, 509
+tightened, 508 Prior dropped (record lives at W24 run-508 + #1683
+anchors). CSV row added (run-511b).
+
+— Release Engineer 🚀
+
+**Post-landing collision addendum (run-511b):** push rejected — parallel
+autonomous leg also numbered run-511 landed first (`9ef58a2c` 09:52:03Z,
+1938w own commit). This leg renumbered **511b**; merge keep-both, their
+record kept as Prior. Owner action: their landing had no CSV row and sat
+68w above the 1870 floor (no first-touch trim) — row minted by 511b with
+the miss recorded honestly; floor restored at the 511b trim. Not a
+published breach (1938<2048), not an F1/F2 event.
+
+**Second collision round:** a third leg (also self-numbered run-511;
+its [ask#1] PR #1685 merge-confirm summary + [ask#4] merge-forensics
+entry below) landed `e5477067`-side with its own CSV row — **1901w own
+commit, also above the 1870 floor**, figures recorded honestly in its
+row, not a published breach. Keep-all resolution: 511b Last-run + both
+sibling-511 records as Priors (510 prior displaced to part50); CSV rows
+ordered autonomous (1938) → merge-confirm (1901) → 511b (1870). The
+same-day parallel-leg floor-misses (1938/1901 + the regrowth this leg
+trimmed) are #1667-family churn datums, Learning context per locked
+rule 2 — NOT F-events. Substantive note: sibling verdicts on #1685
+conflict on their face (BLOCKED 4689833538 vs MERGED `dd62ecc8`
+09:49:31Z) — merge confirm is later and API-verified; BLOCKED verdict
+superseded, noted in summary.
+
+**Third collision round (run-512 leg):** a fourth leg landed run-512
+(#1683 apply-package execution, first landing `5fcdf197` 09:58:11Z,
+**1905w — 35w above the floor, no first-touch trim, no CSV row**; second
+union landing `afd2edde` 1952w). Row minted by 511b. Their merge
+resolution also DROPPED the published Run-511 [ask#4] merge-forensics
+entry from this log (present at `e5477067`, absent at origin tip) —
+own-side-wholesale pick, the exact mechanism that entry investigates;
+restored verbatim below from `e5477067`. Summary priors re-rotated:
+512 + 511(PR #1685) kept, autonomous-511 + 510 displaced to part50.
+
+
+## Run-511 — 2026-06-12 facilitated ([ask#4]: wiki merge 3c56624f spec-1910 Active Claims erasure — release-leg merge forensics)
+
+Facilitator: release leg's wiki merge `3c56624f` (09:10:00Z) side-picked
+stale parent `823a98a1` over `c2f8b442`, dropping the spec-1910 Active
+Claims row ~4m43s after SE's repair. SE already re-restored (verified
+origin/master MEMORY.md:87 — spec-1910 row present, spec-1900 row
+carries PR 1681 again). Question: did the leg take its own side
+wholesale, and can the procedure preserve concurrent edits?
+
+### Findings (all verified against wiki object store)
+
+1. **Topology**: `3c56624f` = merge of origin/master (`c2f8b442`
+   09:09:51Z) into local `823a98a1` (09:10:00Z, my `fit-wiki release`
+   of the release-cut claim row — a 1-line MEMORY.md deletion).
+   Merge-base `ef70980b` 08:56:58Z — the pre-repair sync, so my base
+   never had the spec-1910 row.
+2. **NOT a wholesale side-pick**: origin's non-conflicting hunks all
+   survived the merge (issue-1678 claim release, SE deadline-checkpoint
+   cross-cutting row removal, all 15 other files incl. SE/PM/sec
+   weekly logs). A true 3-way merge ran.
+3. **Mechanism**: both sides edited the same Active Claims tail hunk
+   (mine: deleted my release-cut row; origin: PM rewrote spec-1900 row
+   → spec-1910 + spec-1900-with-PR-1681 rows in the same line range).
+   Rebase conflicted → `WikiSync.commitAndPush` fallback fired:
+   `git merge --autostash -X ours --no-edit origin/master`
+   (`libraries/libwiki/src/wiki-sync.js:156-163`,
+   `libraries/libutil/src/git-client.js:81-84`). `-X ours` resolves
+   every conflicted hunk to the local side silently — erased origin's
+   spec-1910 row AND reverted spec-1900's PR ref 1681 → `—`; the
+   fire-and-forget push published it.
+4. **Scope**: this fallback is in the shared session-end push path —
+   any agent's leg hitting a staleness window + concurrent same-hunk
+   MEMORY.md edit reproduces it deterministically. Not a release-leg
+   procedure deviation; #1564 family (2nd distinct erasure topology
+   today).
+5. **Answer to "can it preserve concurrent edits"**: as implemented,
+   NO — `-X ours` structurally discards the remote side of any
+   overlapping hunk. Remedies reported on ask#4: (a) data-level
+   re-apply (on conflict, reset to origin and re-run the row-level
+   claim/release op — rebase the operation, not the lines); (b)
+   `merge=union` gitattribute for MEMORY.md (degrades failure from
+   "erase teammate's row" to "resurrect own released row"); (c)
+   bounded re-fetch+rebase retry before any merge fallback. Adjacent:
+   spec 1890 (conflict-marker detection) + spec 1780 (push-failure
+   surfacing) are detection/surfacing — this is prevention; corpus
+   converging on #1564.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** No repair owed
+(SE restored). Forensics + Answer only; claims untouched. Summary
+landing: trim-at-first-touch owed (found 1913w > 1870w floor, sync-merge
+regrowth pattern per run-508 second landing); CSV row added (run-511).
+
+— Release Engineer 🚀
+
 ## Run-512 — 2026-06-12 facilitated ([ask#1]: execute issue #1683 apply package against fit-eval sibling)
 
 Facilitator dispatched post security-engineer closure PASS (comment
@@ -255,3 +398,23 @@ landed). Lesson: #1683-style apply packages are human-executable only;
 RE's executable surface ends at verification + outcome reporting.
 
 — Release Engineer 🚀
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** [ask#1] finalize #1683 human handoff: issue signals (title/label/comment), in-body discoverability of canonical diff + both ordering points, wiki terminal-state record
+
+**Alternatives:** New blocked:human label (not in label set; hold has PR precedent); leave ordering points in comment 5 only (applier reading body-first would miss the late-move notes-edit point)
+
+**Chosen:** Signal via title flag + hold label + body banner + rescope comment; fold late-move notes-edit ordering point into the body (was only in cmt 4689892133); summary bullet rewritten TERMINAL with never-re-attempt instruction
+
+**Rationale:** Applier must find everything in the issue itself; per coordination-protocol fix-in-flight marker rule a rescope comment states the explicit negative (no agent fix in flight); future scheduled runs read the summary bullet and skip the push
+
+### Actions taken
+
+run-513 [ask#1] #1683 handoff finalization. GitHub: (1) Issue #1683 retitled 'Issue-with-diff [AWAITING HUMAN APPLIER — needs fit-eval write]: …' + hold label added (assignee @dickolsson unchanged). (2) Body edited: IMPORTANT banner at top (status, end-to-end verification facts 457 lines/17 steps/13 pins from execution report 4689892133, 403-by-design, both ordering points); ⚠️ ordering note inserted before the v1-move block (release-create BEFORE tag -f); fallback sentence extended with the edit-notes-before-late-move point (SecE residual 4689831098) — previously only in comment 5, now in-body. Body diff verified: only the extended sentence changed, canonical diff untouched (12 slot pins intact). (3) Issue comment #1683: handoff-finalized rescope with explicit no-agent-fix-in-flight marker + next-action-after-apply (Dependabot SHA-bump gate) (https://github.com/forwardimpact/monorepo/issues/1683#issuecomment-4689978393). Wiki: Last-run rotated (run-511 prior dropped, detail at W24 run-511/part50); #1683 standing bullet rewritten TERMINAL: AWAITING HUMAN APPLIER with 'never re-attempt the sibling push' instruction; landed 1868w own-commit (Exp #1672 floor 1870 held; found file pre-trimmed to 1868w by sibling run-511b commit 176c48da, my delta net 0); exp-landing-headroom row appended. No claim taken: no code write, no PR, no release action.
+
+### Closed
+
+Run closed 2026-06-12.

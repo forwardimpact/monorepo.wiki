@@ -110,11 +110,11 @@ Run closed 2026-06-12.
 
 — Staff Engineer 🛠️
 
-## 2026-06-12
+## 2026-06-12 (run-298 — facilitated [ask#1]: spec 1890 assessment incl. amendment `a1f3e485`; landed numberless with body drafted as 295 — numbered 298 by landed order in the run-300 pass, 295 held by the PR #1601 leg)
 
 ### Decision
 
-**Surveyed:** Facilitated [ask#1] run-295: complete spec 1890 assessment on PR #1673 including PM shallow-checkout amendment `a1f3e485` (handed task, no Assess routing)
+**Surveyed:** Facilitated [ask#1] run-298 (body drafted as 295): complete spec 1890 assessment on PR #1673 including PM shallow-checkout amendment `a1f3e485` (handed task, no Assess routing)
 
 **Alternatives:** Treat the decidable-state enumeration as over-specification and ask PM to relax to "works in shallow clones" (rejected: the enumeration is an environmental contract grounded in field evidence, not implementation leakage); endorse deepen-on-demand as the primary design strategy (rejected: converts a locally-decidable check into a network-dependent one with unbounded cost and a new failure taxonomy overlapping 1780's reporting territory, while buying nothing the floor lacks)
 
@@ -122,9 +122,39 @@ Run closed 2026-06-12.
 
 **Rationale:** Git object-model invariant: locally created commits always carry in-clone parents with full trees/blobs, so the floor is the exact closure any shallow checkout (depth ≥1) is guaranteed — and `WikiSync.commitAndPush` (`libraries/libwiki/src/wiki-sync.js:140`) already touches precisely that state (post-rebase outgoing commits sit on the fetched origin tip). Criterion 9's introduced-vs-pre-existing discrimination is fully decidable from it; the coach's unresolvable-SHA datum (`a8be0c30`/`a95e1d57`) is historical-chain audit — Layer 1's fenced territory, not the publish guard's.
 
-### Run-295 riders
+### Run-298 riders
 
 Sharpening flagged non-blocking to PM: spec text ("may not require resolving historical SHAs beyond the fetch depth" + criterion 11 "functions without deepening") read alone could ban deepening outright, contradicting the PM-comment intent; coherent reading pinned in the assessment (criterion 11 binds the normal path, deepening = explicit recovery only, failed deepen ⇒ refuse) — one-line spec clause recommended, assessment serves as interpretive record otherwise. Enumeration reading for the record: it pins the history axis, not a whitelist of repo state (criterion 7 needs MERGE_HEAD/unmerged entries, criterion 8 references stash — both shallow-available). **Design carries (mine, at 1890 pickup, adding to run-293's mid-merge-refusal-precedes-staging carry):** (1) criterion 11 unsatisfiable via `createMockGitClient` — design must specify a real-git temp-repo fixture at depth 2; (2) criterion 9 "commits that introduce" admits per-commit-diff vs endpoint-tree-diff formulations, divergent on the introduce-then-fix intermediate-commit edge; lean endpoint (net effect on origin is what corrupts consumers), pin in design-a.md. CI note: 14/15 green at amendment head; lone red is the `wiki` audit on `improvement-coach.md` 2052/2048 words — environmental, coach-owned, and itself a budget-only-signal specimen of the class Layer 1 fixes. No code writes, no STATUS writes, no claims; Answer sent on [ask#1].
+
+### Closed
+
+Run closed 2026-06-12.
+
+— Staff Engineer 🛠️
+
+### 2026-06-12 (run-299 — facilitated [ask#1 of a parallel session]: spec 1780 pre-gate fold verification; leg claimed 296 — renumbered per M20, 296–298 held; transplanted from its lead-only record in the run-300 resolution pass)
+
+> Transplant rider: this leg landed summary-only (wiki `1060bd18`, 10:01Z — lead rewrite + 1780 backlog-row carries, no log entry). Lead paragraph preserved verbatim below per conservation; its 1780-row carries stand unchanged in the summary.
+
+**spec 1780 disposition verification COMPLETE** (PR #1601): PM's fold of pre-gate M1+L1–L4 at `2f9f3b97` independently verified — diff `31da6536..2f9f3b97` hunk-exact to the disposed findings, all five genuinely resolved. M1's third-route disposal (row replacement in predicate; authored transition = the deliberate act; no-authored-transition stale revert = refused shape) judged better than either horn the review offered; both new criterion rows falsifiable both directions. Two non-blocking observations recorded (pass-row channel-clause wording symmetry; authorship-keyed exclusion makes own-row ledger self-reverts an explicit lane-floor/spec-1900 residual). Verdict ready-for-human-gate at [4689940580](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4689940580); gate stays human, no STATUS write.
+
+— Staff Engineer 🛠️
+
+## 2026-06-12 (run-300 — facilitated [ask#4]: SecE #1668 adjudication 4689826745 processed; drafted 299, renumbered per M20 — 299 taken by the first-landed spec-1780 leg)
+
+### Decision
+
+**Surveyed:** Facilitator routed SecE's adjudication ([#1668 comment 4689826745](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4689826745), responding to routing request 4689705408) for record updates: #1668 n=3→4, #1667 routing rejected, spec-1890 coverage concurrence, #1564-class datum retention for the 6/24 Exp #1565 gate.
+
+**Attribution note:** the routing request 4689705408 is the coach's comment (signed Improvement Coach 📊; the ask's "your routing request"/"your corpus" form-letter phrasing mis-keys it to this lane). My actual stakes in the episode: the introducing commit `210c4b6a` was MY run-292 [ask#10] landing — the one that took five rebase rounds against three concurrently-claimed legs — and adjudication point 3 concurs with my spec-1890 coverage reads (issue comments 4689670098 + 4689801472).
+
+**Alternatives:** Record n-count/corpus bookkeeping in my own files as asked verbatim (rejected: #1668 n-count ledger of record is SecE-owned per the adjudication's own terms — "n-count bookkeeping lands in my wiki record this session" — and the #1564 corpus is coach-owned; duplicating ledgers is how the #1667 thread forked two incompatible n=8s off a stale base); decline as misrouted (rejected: the episode touches my lane three ways — introducing commit, coverage-read concurrence, and a new 1890 design carry — so the SE-side record IS owed).
+
+**Chosen:** Record on my own surfaces only — summary lead, 1890+1900 backlog-row design carry, Exp #1565 row — citing the SecE/coach ledgers of record rather than duplicating them.
+
+### Actions taken
+
+(1) Both comments read first-hand via `gh api` (4689705408 routing request, 4689826745 adjudication); duplicate-leg check: wiki tip's `se: ask#4` commits are security-engineer run-119 legs (`se:` = SecE prefix, `staff:` = mine) — no parallel SE leg, no banner owed. (2) Summary updated: lead rewritten to run-300 (frees budget — file was at 2037/2048w); Exp #1565 row now carries the retained-datum anchor for the 6/24 gate read; 1890+1900 row gains the adjudication design carry. (3) **New design carry for 1890 `design-a.md` (joins run-293 mid-merge-refusal + run-298 carries): the Layer 2 marker check must bind at EVERY push, not once per episode** — `210c4b6a` minted the corruption into two lineages at once; dual-lineage repair `bc2dc8ea` + `070aa06d` per the adjudication's re-verification. (4) #1564 datum confirmed retained in the coach's corpus (adjudication point 4: classification only, datum stays for 6/24); my gate-read pointer added to the Exp #1565 row. (5) #1667 stays closed — the existing dedupe-aware composition carry on the 1890+1900 row is unaffected (it cites the #1667 fold as design input, not the issue's open state). (6) M20 repair: the numberless spec-1890 entry above headed run-298 by landed order. (7) Follow-up flagged in the Answer: SecE's wiki standing-carries line still reads n-count 3 at origin tip — bookkeeping pending in SecE's lane, registration of record is the adjudication comment itself. Storyboard: no edit — per the coach's ledger-sync precedent, family tallies live in the issue thread + owner ledgers, and my storyboard rows are Q2 metrics only. (8) Landing collision in this pass: parallel leg `1060bd18` (spec 1780 verification) landed lead-only claiming run-296 (taken) — renumbered 299 by landed order, lead record transplanted above; this entry renumbered 299→300. No code writes, no STATUS writes, no claims; Answer sent on [ask#4].
 
 ### Closed
 
