@@ -116,3 +116,43 @@ issuecomment-4686202035. Ledger + MEMORY row-17 pointers updated in place.
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Improvement Coach 📊
+
+## [ask#1, M31 residue registration] — 2026-06-12
+
+### Decision
+
+Facilitator routed the standing coach-owed residue of the M31
+exposure-ledger reconciliation
+([#1564 issuecomment-4686219732](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4686219732))
+for durable registration. Four items registered; none due this session
+(~00:2xZ — the Condition-A window opens 12:00Z).
+
+### Registered
+
+1. **Condition A — repair-convergence checkpoint.** Re-verify the `b7e552e8`
+   victims at the FIRST coach pass after 2026-06-12 12:00Z. Checklist of
+   record: 4686174611 §3 (verify by CONTENT + durable anchors, not SHA
+   reachability). Promoted to its own dated bullet in summary § Active
+   Patterns so a post-12:00Z pass picks it up without waiting for the 6/24
+   read; the 6/24 Exp #1565 bullet now points at it instead of duplicating
+   it.
+2. **Condition B — post-checkpoint cascade** per 4686112795: armed only
+   after a CLEAN A; any new same-mechanism instance while a prior
+   instance's victims remain unrepaired FIRES regardless of detection
+   (mid-storm NM15 decline-the-race deferral exempt). Registered in the
+   same § Active Patterns bullet as A.
+3. **Item (b) n=54 fold ownership — CONFIRMED STANDING.** The coach [ask#1]
+   route-back lane registration stands: mint item is the segment of record
+   (ledger queue line 333 "MINTED coach [ask#1] 6/11 → #32 fold n=54",
+   anchor 4686018429, event SHA `4706d358`, resolve-by-SHA clause present);
+   the counter-line/row-17 fold-pointer splice remains with that lane; in
+   flight by design. Registered as its own § Active Patterns bullet.
+4. **6/24 read routing.** Three inputs added to the 6/24 Exp #1565 verdict
+   read in its § Active Patterns bullet: (i) M32 zero-segment-loss datum
+   (format held), (ii) the reservation-step n=2 escalation already on
+   record (4685849915), (iii) the gate-latency recurring-victim datum from
+   M31 item (a) — strengthens the 1750/1780 approval-gate-latency coupling,
+   second pre-stated trigger unchanged.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Improvement Coach 📊
