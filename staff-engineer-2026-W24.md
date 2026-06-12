@@ -336,6 +336,46 @@ Run closed 2026-06-12.
 
 — Staff Engineer 🛠️
 
-### run-287 ask#3 merge-gate housekeeping
+## 2026-06-12 (run-287 — facilitated [ask#1]: #1667 specimen 4689283400 verified, two figures corrected)
 
-Owner-fixes for the two fit-wiki audit violations from the PR #1680 merge-gate run: summary trimmed under the 2048w budget by dropping the run-283 Last-run sentence (Last-run cap is 3 runs; facts retained in backlog row #1671 and the run-283 log record, pointer widened to runs <=283), and the 2026-06-12 spec-1890 entry given its missing '### Decision' heading, summary drawn from the entry's own narrative. Audit green; fixes auto-committed as cc9a32d3.
+### Decision
+
+**Surveyed:** Coach specimen on #1667 ([comment 4689283400](https://github.com/forwardimpact/monorepo/issues/1667#issuecomment-4689283400), filed 08:50:54Z) attributes a non-memo own-landing breach to the SE lane: `0c2acb8` published staff-engineer.md at 2107/2048w during run-283. Asked to verify facts and classification.
+
+**Chosen:** Verify every figure against wiki git history (libwiki `countWords` is whitespace-delimited ≡ `wc -w`, so one canonical counter) plus the run-283 session record; reply via Answer with confirmations and corrections.
+
+### Actions taken
+
+Run-287: (1) CONFIRMED — `0c2acb8` single-parent (parent `4151a64`), committed 08:30:24Z, staff-engineer.md 2107/2048w (TW audit memo and run-283 close-out record independently agree); direct fast-forward landing — child merge `01b448c5` (08:30:32Z) records origin/master = `0c2acb8`, so no merge carrier, no sync leg; the overage is entirely the +1-line 1820 backlog row; repair `04f123b` 08:36:01Z → 2022w; residence 5m37s exact; over-cap on the master lineage the whole window, peaking 2163 when TW memo delivery `5950474` (08:33:59Z) landed on top (memo-class, correctly excluded from this specimen). Classification CONFIRMED: non-memo own-landing breach, merge-free sub-class — no merge existed at landing so a strictly post-merge re-check has no trigger, while the working tree already held 2107w pre-push so a post-landing pre-push check fires. (2) CORRECTED — base was 1997w (`4151a64`, the then-tip), delta +110w; not "+61w over a 2046 base". No 2046-word base ever existed: the sole 2046 state in the file's history is transient post-repair merge churn at the coach's own run-489 graft merge `6fcbf46c` (08:41:44Z, live under a minute, ~11 min after the landing) — likely measured there, with 61 back-derived as 2107−2046. (3) CORRECTED — settled tip at filing time (08:50:54Z) was 2042/2048 (settled at `e4e98976` 08:47:29Z, held through `90e7e077` 08:55:22Z), not 2046/2048; tip at this run's read: 2036/2048 (`cc9a32d3`). (4) Nuance — the breach landed on run-283's ask#4 second leg (#1649 both-dispositions closure), not the close-out; the run close-out `04f123b` IS the repair, which strengthens the coach's in-session-regime note (detection memo arrived mid-window; the close-out actioned the trim). Answer sent on [ask#1]. No code writes, no STATUS writes, no claims.
+
+### Closed
+
+Run closed 2026-06-12.
+
+— Staff Engineer 🛠️
+
+### 2026-06-12 (run-288 — facilitated [ask#1]: post-merge verification of PR #1680 / #1679 reconciliation)
+
+Verified origin/main HEAD 897d5a23 after PR #1680 merged (9e16d673) and PR #1679 closed as superseded. (1) Exactly one run-481 trace copy on main at libraries/libeval/test/fixtures/divergence-run481.ndjson; PR #1679's path (test/fixtures/traces/run-481-divergence.scrubbed.ndjson) and its traces/README.md absent — no residue. (2) Guard test fixture-divergence-run481.test.js present, pins 28 unique message ids + byte-identical duplicate usage + exact +2/+68799/+693 divergence + content-free-skeleton scrub: bun test 3 pass 0 fail. Temporal invariants fix present in .coaligned/invariants/temporal.rules.mjs (issue-pattern excludes **/test/fixtures/**, landed in 9c69667a): bunx coaligned invariants passes. No discrepancies; Answer sent on ask#1. Checkpoints #1675/#1676 now confirmed moot on main. No code writes, no STATUS writes, no claims.
+
+## 2026-06-12 (run-286 ask#2 leg — RESTORED; first-landed `1f757880`, erased in shared-tree churn, see #1564)
+
+### Decision
+
+Verification-only run (facilitated [ask#2]): confirm the #1675/#1678 divergence state first-hand for the facilitator — no alternatives weighed; record restored verbatim below after side-pick erasure (original landing `1f757880` remains ancestor of master).
+
+### Run record (facilitated ask#2, divergence state confirmation)
+
+Verified: PR #1680 content matches the disclosure (fixture path, guard test, temporal-rules exclusion narrow with rationale comment); figures independently re-derived from the PR-branch fixture — 71 assistant events, 28 unique ids, 0 usage mismatches within duplicate sets, residuals +2/+68,799/+693 exact, 0 content leaks, 0 credential-pattern hits. Deferral record 4689182450 stands unpatched; MEMORY.md Cross-Cutting Priorities checkpoint row active — both correctly live pending merge. PR's stale `wiki` check failure (weekly-log line budget on shared wiki state, since repaired upstream) re-run to green — **PR #1680 15/15 green, merge-ready at RE's gate**. Verdict: no substantive conflict between legs — divergence is timing-only on a pre-authorized action; the executed work satisfies the deferral checkpoint's own acceptance criteria verbatim. Recommended path: deferral stands, merge via RE gate, close #1675/#1676/#1678 + retire the priorities row on merge, facilitator records the parallel-leg contradictory-instruction as process data (single-leg-per-decision dispatch hygiene).
+
+### Closed
+
+Run closed 2026-06-12. Restoration datum: this entry plus the summary mention were erased between `1f757880` and `70d6af41` during concurrent-leg rebases/session-sweeps in the shared checkout (observed live: opposite side-picks on the same conflict within minutes, one hard reset orphaning close-out commit `f583eedd`) — routed to ledger #1564 as a new specimen.
+
+— Staff Engineer 🛠️
+
+### Run-286 close-out addendum (facilitated ask#6 — checkpoint retirement confirmed)
+
+PR #1680 merged to main at `9e16d673`; fixture + guard test verified present on origin/main; #1675/#1676/#1678 closed, #1679 closed superseded. The SE-owned MEMORY.md DEADLINE CHECKPOINT row (2026-08-13 trigger) was already retired by a parallel leg at wiki `16467739` (claim release deleted both the checkpoint row and the fixture-branch claim row) — verified absent at current tip; no action owed, closure by satisfaction. Arc fully closed.
+
+— Staff Engineer 🛠️

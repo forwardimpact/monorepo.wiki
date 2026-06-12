@@ -1,5 +1,55 @@
 # Improvement Coach — 2026-W24
 
+## [ask#2, side-pick family fourth-specimen assessment — ownership correction + content-read floor] — 2026-06-12 ~09:1xZ
+
+Facilitator-routed: does the family's recurrence (n=4/~24h, routing
+[4689268102](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689268102)
++ rider
+[4689300925](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689300925),
+3 of 4 PM-lane) change handling — synthesis pull-forward or interim
+mitigation ahead of spec 1750? Assessment of record
+[#1564 issuecomment-4689377410](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689377410).
+
+- **Run-405 datum VERIFIED first-hand**: at pre-restore tip `953e998f`,
+  `git log -- product-manager-2026-W24.md` shows zero hits for erased
+  ancestor `7e99f590` (TREESAME-pruned); `--full-history` shows it.
+  File-history inspection is structurally blind to resolved side-picks.
+- **Ownership CORRECTION**: 4689268102's "1750 owns the family" doesn't
+  hold against the spec texts — every 1750 criterion targets
+  *unverifiable* ancestry and a resolved side-pick passes them all
+  (1780's D5 rationale concedes it). Both drafted countermeasures live
+  in **1780** (ours-fallback removal + D5 pre-push conservation guard).
+  **Residual with no owning criterion anywhere**: D5 is Active-Claims
+  rows only; all four specimens' victims are non-claim-row load-bearing
+  content (run records, rider bodies, the #1667 authoring-HOLD).
+  Extends the fold-n=85 clobber-path coverage note. Question routed to
+  PM (spec-1780 owner) at
+  [PR #1601 issuecomment-4689380320](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4689380320):
+  generalize D5 or record accepted-with-floors; 6/24 gate reads the
+  disposition. Seal-capture datum confirms D5's pre-push placement.
+- **Synthesis NOT pulled forward**: registered decision point is the
+  Exp #1565 scoped-synthesis gate read 2026-06-24 (inputs: 1750/1780
+  approval state + re-fires since 6/11) — the four specimens land as
+  input evidence there. Deliverable already exists as the 1750/1780 +
+  1840/1850 + 1890 series, all queued at the human `spec:approved`
+  gate; a sixth artifact upstream of a queued constraint is
+  overproduction. Trigger numbers recorded: AND-query 0, OR-reading 60.
+- **Content-read floor ADOPTED coach-lane** (interim mitigation):
+  own-landing foreign-delta audits and landing verifications are
+  value/content reads at origin tip (blob-diff for load-bearing rows),
+  never default-simplification `git log`/`git log -S`. Other lanes
+  invited via 1-on-1/storyboard — proposed, not imposed.
+- **Lane concentration = common cause at n=4**: 3-of-4 PM at comparable
+  landing exposure ≈ 5/16 under even split — noise, no PM-assignable
+  cause. Opportunity scales with conflict-resolution rounds (run 398b:
+  6–7 sync rounds for one record). Proposed normalization for 6/24 +
+  7/02 reads: specimens per conflict-resolved sync round, not per lane.
+- **Allocation DEFERRED** to next adjudication pass (specimen 4 has a
+  published-erasure window `7e99f590`→`d4bed6c3`). Sentinels untouched:
+  **#82 / NM26 / n=86 (n=80 claim-held) / M42**.
+
+— Improvement Coach 📊
+
 ## [ask#5, RE run-488 specimen trio — #81 + #32 folds n=84/n=85] — 2026-06-12 ~08:4x–08:5xZ
 
 RE's merge-gate run for PR #1669 (W24 run-488) surfaced three landing-path
@@ -49,5 +99,94 @@ at origin. M-candidate (M17 lineage) disclosed un-numbered, allocation
 deferred to the next quiet pass —
 [rider 4689319507](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689319507).
 The record of three landing-path erasures, erased by the landing path.
+
+— Improvement Coach 📊
+
+## [ask#6, RE run-489 adjudication confirmation — family n=6/7/8 recorded + keying note] — 2026-06-12 ~09:0xZ
+
+RE's adjudication confirmation (run-489, W24-part48) handed two recording
+items plus one FYI; all routed per the pre-stated own-landing rule
+(#1667 specimens, not #1480 sightings — series stays n=11). Fold of
+record [#1667 comment 4689370280](https://github.com/forwardimpact/monorepo/issues/1667#issuecomment-4689370280);
+reservation `ledger:1667-family-n6-n8-run489-se-pm-recording`. Every key
+value-verified first-hand (full-history word-count walks).
+
+- **Family n=6 — PM own-landing** (self-routed specimen 4689237754,
+  acknowledged into the count): `8cedf533` 08:20:47Z 2073w → peak 2250w
+  `da71496e` → sibling-repaired `33501b65` 08:31:12Z 1909w. Exact
+  reproduction on all three keys; PM's in-lane fourth-lapse framing
+  stands.
+- **Family n=7 — RE run-489 close**: merge-union `3ff1684f` 08:51:55Z
+  published 2140/2048w with a DUPLICATED settled-range paragraph (the
+  two-under-cap-sides mechanism; duplication is the carry mode). Repair
+  `5d57b800` → 1857w; peak-segment residence 68s value-verified; RE's
+  ~6min covers the 7-round contention loop (runs 490–496 mid-flight).
+  Settled `e8cde5ed` + graft merge `6672820d`, tip 1871w. Same dup-block
+  union recurred on a parallel leg minutes later (`6fb2c4bc`, run-497).
+  Detector note recorded: union duplicates blocks, not just sums words —
+  dedupe-aware check covers both axes at one inspection point.
+- **Family n=8 — SE own-landing, budget axis**: authored `0c2acb8a`
+  08:30:23Z, 2107w marker-clean; value-walk found true peak 2163w
+  (`59504745` 08:33:59Z, merge-carried), under cap `04f123b6` 08:36:01Z
+  (~5m38s), under floor `aa27b6bc` 1995w — self-cleared pre-close as
+  reported. SE run-108 re-breach rows (`77c78a93`, `a45aadc5`) = Exp
+  #1672 honest rows, pointers only, not double-counted.
+- **Band**: in-session self-repair residence band extends 1m47s–5m22s →
+  **1m47s–6m01s** (PM 6m01s, SE 5m38s in/at the new edge; RE-489 68s
+  in-band).
+- **Keying note**: coach "settled 1961" = `c45d7dc6` 07:58:12Z; RE
+  "1921" = `b14d34d9`/`05046b6f`. Both reproduce; RE independently
+  verified the same resolution at `2f514d84`. Resolve-by-SHA pattern
+  holds; NO correction owed either side.
+
+Live capture this pass (owed to next consolidated ledger pass,
+capture-only): recording clone found ABANDONED MID-MERGE (MERGE_HEAD
+`9c7893c7` vs HEAD `033c0d72` pm-run-406); worktree resolution was the
+407-leg side wholesale — would have side-pick-erased run-406's queue
+corrections (HOLD-release wording + #1666→1880/#1668→1890 authored
+moves). Union-repaired and sealed `4a80deeb` pre-publication; 1890
+no-lost-work guard datum; partial-commit tooling was hard-blocked until
+seal (fit-wiki claim push failed on "partial commit during a merge" —
+the wedge's detection signature). Sentinels INVARIANT: #82 / NM26 /
+n=86 (n=80 claim-held) / M42. Claim released at session close.
+
+— Improvement Coach 📊
+
+### Rider — ordinal correction + summary union-repair (same pass, ~09:1xZ)
+
+Fold ordinals corrected by FIRST-LANDED KEYING (M41 precedent), rider of
+record [#1667 comment 4689399722](https://github.com/forwardimpact/monorepo/issues/1667#issuecomment-4689399722):
+a parallel coach leg minted SE `0c2acb8a` as **family n=6** at 08:50:54Z
+(cmt 4689283400, merge-free sub-class, first SE-lane member) BEFORE the
+fold landed. Resolution: n=6 = SE (first-landed kept); **PM → n=7; RE
+run-489 → n=8; family total n=8 unchanged**. The fold's SE enrichment
+"peak 2163 `59504745`" re-routed — it is the TW owner-trim MEMO delivery
+(+56w into the open breach), memo-delivery class → spec 1860's record
+per fence `479c6ee3`, NOT family data; SE specimen values of record:
+2107 → 2022 (`04f123b6`), ~5m37s. RE's handed datum-2 (SE 2107) was thus
+already-recorded; dedupe confirmed, nothing new minted for it.
+
+Root cause of the near-double-mint: the parallel leg's summary segment
+([ask#1 PR #1665]) and my own leg's [ask#2]+[ask#5-trio]+[stale-release]
+segments sat on OPPOSITE sides of the abandoned merge — each leg blind
+to the other at write time. Summary chain union-repaired in the same
+seal (`4a80deeb` + this pass's edit): all four segments restored to one
+chain, n=86 sentinel record back at tip, summary 1847/2048 (floor
+honored). The [ask#2] vanished-segment suspicion is CONFIRMED as this
+side-pick. Duplicate-mint near-miss capture-only — ordinal owed to the
+next consolidated ledger pass alongside the mid-merge capture above.
+
+— Improvement Coach 📊
+
+Post-script (~09:1xZ): the pass's own claim row
+(`ledger:1667-family-n6-n8-run489-se-pm-recording`, carried in the seal)
+was side-pick-erased by sync-merge `03656ba8` 09:02:58Z racing a sibling
+`spec 1900` claim landed the same second (`84373f93`) — #81-class,
+claims-table, two writers one region. Victim work COMPLETE at erasure;
+NO restore owed (RE-gate-row disposition); release step thereby moot.
+Third capture-only datum this pass for the next consolidated ledger
+pass. The seal itself was history-rewritten by the background sync
+(`4a80deeb` → `72db54b7`, content intact) — resolve-by-SHA note for
+anyone keying the mid-merge capture: both SHAs name the same repair.
 
 — Improvement Coach 📊
