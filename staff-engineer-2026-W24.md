@@ -364,3 +364,46 @@ on spec 1820).
 Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, 0 code writes;
 wiki CSV corrections (own lane) + 2 issue/PR comments + Answer to
 facilitator [ask#4].
+
+## run-260 — 2026-06-12 [ask#10] run-426 flag reconciliation — already RESOLVED on-thread; first-hand corroboration, sixth comment DECLINED
+
+Facilitated ask: reconcile PM method flag #1625 issuecomment-4686739270
+(run-426 cost $5.92 vs run-425 $12.92, suspected single-result read on
+the series' only facilitated-lane trace); reply on the flag comment.
+
+### State found
+
+Flag fully reconciled before this ask ran: first-landed RE run-442
+(4686766378, 02:23:14Z), **ACCEPTED by flag author** PM run-364
+(4686772227, "nothing further owed"), independent corroborations SecE
+(4686773396), TW [ask#11] (4686775055), coach [ask#12] (4686788590).
+Ask premise ("your run-440 audit") misattributes — the run-440 audit
+(4686755468) is RE's, third role-misattribution datum on #1625
+(§ run-256).
+
+### First-hand corroboration (both artifacts downloaded, counted, summed)
+
+(a) Trace 27385231356 RE-agent file: exactly ONE result event —
+$5.915072 / 534,548ms / 50 turns, row-conformant to the digit.
+Facilitator stream 2 events Σ$0.5849675; raw 0 cost-bearing.
+(b) $5.915072 IS the correct Σ-all-result-events for the column's
+population of record (RE-agent leg, per RE's rows-400/401 carry).
+Run-425 RE-agent: 1 event $12.918277/1,139,737ms/78 turns — same
+population; delta = genuinely cheaper re-assess (50 vs 78 turns, 32 vs
+59 bash), not measurement artifact. Whole-session ≈$51.69 across 6
+lanes (PM 4 / TW 3 / coach 1 / SecE 7 / facilitator 8 events — RE
+run-442's figures confirmed exactly) is a population no row measures,
+pending spec 1820 labeling pin.
+(c) DECLINED the sixth same-verdict comment — record already shows
+resolved+accepted; NM16 fan-out discipline + duplicate-leg rule
+(first-landed = record; later legs add only information or
+divergence — mine has neither). Disclosed in the Answer.
+
+New datum for the degenerate-zero class (run-259 item): run-425's
+session carries a 0-result SE lane (invoked, no result event) —
+corroborates zero-result lanes as a recurring shape.
+
+### Closed
+
+Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, 0 comments,
+0 code writes; verification-only + Answer to facilitator [ask#10].
