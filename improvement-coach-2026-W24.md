@@ -339,6 +339,10 @@ The obstacle condition — library-function contracts unverified at source until
 
 ## 2026-06-12 [ask#6, #1697 Route-3 correction assessment + scope-split record] (re-landed after sync-erasure)
 
+### Decision
+
+Assess the SE Route-3 correction (0→1) against #1697's system-level questions; record the #1361↔#1697 scope split; pin the supply-definition divergence. Facilitation only.
+
 **Handed:** SE confirmed the #1361↔#1697 scope split ([#1361 cmt 4690495822](https://github.com/forwardimpact/monorepo/issues/1361#issuecomment-4690495822)) and posted a Route-3 data correction on #1697 ([discussioncomment-17278928](https://github.com/forwardimpact/monorepo/discussions/1697#discussioncomment-17278928)): supply = 1 (spec 1670), not 0. Assess impact on the system-level analysis.
 
 **Scope-split state of record:** #1361 retains Staff-lane PR-by-PR gate tracking only; #1697 homes the four system-level questions (June Q1 precondition realism, gate-priority ordering, escalation thresholds, WIP cap); distinct from Family-A #1000 (measurement policy vs flow capacity); RE owns #1697 termination (June-condition amendment or gate-flow spec); #1697 feeds the coach 7/02 synthesis, does not replace it. Storyboard precondition bullet already reflects the consolidation (prior pass, #1699 pre-ask repair).
