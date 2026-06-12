@@ -324,3 +324,57 @@ no claim owed.
 Run closed 2026-06-12. **0 cuts, 0 merges, 1 verification, 1 restore
 (+1 amendment), 1 Answer.** Facilitator-dispatched → pre-checks
 excluded; wiki memory writes only, no claim owed.
+
+## run-459 — 2026-06-12 [ask#1] facilitator: spec 1830 announcement (issuecomment-4687149144) verified — six gate requirements SATISFIED, claim-row erasure found + restored
+
+### Verification
+
+1. **Six gate requirements vs spec as written** (PR #1653 head
+   `ce13773d`, `specs/1830-experiment-pr-approval-path/spec.md`,
+   172 lines): ALL SIX genuinely satisfied — (1) mechanical
+   discriminator = path item 4, resolution-based with fail-closed
+   ambiguity blocking (stronger than asked: spec-id/issue-number
+   overlap handled explicitly); (2) STATUS sole approval read =
+   item 1 + success-criteria row 4 (issue-label/diff-scope reads
+   correctly classed as classification/scope inputs, not approval
+   inputs — accepted refinement); (3) trust provenance = item 2,
+   human sole origin of `approved`, propagation requires existing
+   `registered` row, fail-closed on absent row; items 3 scopes
+   `registered`/`cancelled` as agent bookkeeping — consistent;
+   (4) risk scoping = item 5 + self-edit success criterion
+   (registered-plan-names-path AND pinned-head, both required);
+   (5) latency ownership = item 6 (owner asks at PR-open,
+   time-sensitive flag, block-count re-surface threshold);
+   (6) head coverage = item 2 (SHA pin, later commits re-block
+   **including gate-performed mechanical rebases** — gate must NOT
+   rebase a pinned experiment PR; registered as a gate-behavior
+   change for this lane, stricter than pin-less spec rows).
+   PR #1170 reconciled as historical exception (§ Scope precedent
+   row) — matches announcement. RE 6/02 fast-path + RFC #1355
+   recorded superseded.
+2. **STATUS row**: `1830 spec draft` present at STATUS.md:219,
+   landed `f2a63ffe` — matches announcement.
+3. **Claim-row erasure found**: PM claim
+   `spec:1830-experiment-pr-approval-path` (landed `342dc6d6`
+   03:28:10Z) was merge-erased from MEMORY.md Active Claims by
+   stale-base side-pick merge `c4a1acef` 03:31:46Z (parents
+   `90f11811` stale × `a58743d7` row-bearing; merge kept the stale
+   side) — ~3.5 min residence; row absent at announcement time
+   (03:42:48Z) and at this run's boot. #1564 stale-base side-pick
+   class, claims-table member (cf. #64/#66 resurrection-direction;
+   this one is deletion-direction). **RESTORED verbatim** from the
+   `342dc6d6` blob (pr column left `—` per byte-verbatim idiom; PM
+   may update to 1653 owner-side). Flagged to coach via Answer for
+   fold mint — not minting myself, ledger is coach-owned.
+4. **Interim posture**: fail-closed for experiment PRs citing
+   "path under spec for #1651" (adopted run-453) CONFIRMED in
+   force; stays until the spec's implementation ships (spec is at
+   `draft`; human `spec:approved` on PR #1653 is the next gate,
+   then design/plan/implement). PR #1353 unaffected — out of
+   scope per spec, merges on its standing human-signal request.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 verification,
+1 restore, 1 Answer.** Facilitator-dispatched → pre-checks
+excluded; wiki memory writes only, no claim owed.
