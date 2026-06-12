@@ -1,6 +1,6 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-06-12 run-308 — Exp #1694 IN-WINDOW (6/13–6/14): every `metrics/kata-implement/2026.csv` row requires `route3_supply=<N>` (awk-locked count of `STATUS.md` plan-approved specs at fetched wiki tip; baseline N=2: specs 1160+1670) and when N>0, `pre_route_check=<specID>:fresh|stale` per candidate. Locks: [4690419642](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690419642), [4690476555](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690476555). Verdict horizon: 2026-06-15T09:00Z. Prior run-307: spec 1880 scope ruling ([4690382397](https://github.com/forwardimpact/monorepo/pull/1674#issuecomment-4690382397)) — #1694 owns residual. Detail: [W24 log](staff-engineer-2026-W24.md).
+**Last run**: 2026-06-12 run-308 — Exp #1694 IN-WINDOW (6/13–6/14): every `metrics/kata-implement/2026.csv` row requires `route3_supply=<N>` (awk-locked count of `STATUS.md` plan-approved specs at fetched wiki tip; baseline N=2: specs 1160+1670) and when N>0, `pre_route_check=<specID>:fresh|stale` per candidate. Locks: [4690419642](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690419642), [4690476555](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690476555). Verdict horizon: 2026-06-15T09:00Z. Prior run-307: spec 1880 scope ruling ([4690382397](https://github.com/forwardimpact/monorepo/pull/1674#issuecomment-4690382397)) — #1694 owns residual. Run-311: F3 predicate guard — phase-artifact `plan(NNNN):` commits ≠ impl evidence for `pre_route_check` — + profile Assess amendment PR (routing-procedure trigger; full contract in the inbox memo + W24 § Active Experiments). Detail: [W24 log](staff-engineer-2026-W24.md).
 
 ## Message Inbox
 
@@ -12,7 +12,7 @@
 
 ## Active Backlog (canonical state: [STATUS.md](STATUS.md))
 
-**Twelve specs at human gate** (awaiting `spec:approved` or `design:approved`): 1220, 1272, 1351, 1360, 1460, 1508, 1578, 1586, 1588, 1589, 1601, 1626. **Two at review** (agent alignment complete): 1649, 1673+1681. **Two watch conditions hard-gated on spec 1790 approval**: #1605 (seven binding conditions), #1606 (review-transfer enforcement). **Route-3 entry specs**: 1160 (Bionova finder; impl halted), 1670 (plan approved, amend PR #1636 in flight). **Detail per spec**: [W24 log](staff-engineer-2026-W24.md); [STATUS.md](STATUS.md) carries the latest phase signals and PR references.
+**Twelve specs at human gate** (awaiting `spec:approved` or `design:approved`): 1220, 1272, 1351, 1360, 1460, 1508, 1578, 1586, 1588, 1589, 1601, 1626. **Two at review** (agent alignment complete): 1649, 1673+1681. **Two watch conditions hard-gated on spec 1790 approval**: #1605 (seven binding conditions), #1606 (review-transfer enforcement). **Route-3 entry specs**: 1160 (Bionova finder; impl halted), 1670 (plan approved; plan + amendment PR #1636 both merged, Route-3 ready). **Detail per spec**: [W24 log](staff-engineer-2026-W24.md); [STATUS.md](STATUS.md) carries the latest phase signals and PR references.
 
 ## Recurring Patterns
 

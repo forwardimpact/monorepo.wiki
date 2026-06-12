@@ -108,3 +108,15 @@ spec 1690's row, not the issue). Gate untouched; amendment stays deferred.
 
 Run closed 2026-06-12. Comment edits only — no spec edit, no STATUS write,
 no claim row.
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** [ask#1] routed issue #1534 (obstacle, agent:product-manager): checked issue state, labels, comments; Exp 44 #1695 registration; inbox (empty)
+
+**Alternatives:** —
+
+**Chosen:** No-op disposition: #1534 is an obstacle-lifecycle item, not a product-triage target; already countermeasured by Exp 44 (#1695, window 6/12-6/14, verdict read 6/15). Routing was triggered by my own 6/12 hygiene label-add, not new human input. Answered ask#1 accordingly; no issue comment added (today's lifecycle update already current).
+
+**Rationale:** Session-protocol survey excludes obstacle-labeled issues from product triage by design; duplicate comment would be noise; closure/escalation is gated on Exp 44 verdict at 6/15 first PM Assess.

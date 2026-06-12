@@ -280,3 +280,55 @@ Wiki + issue-comment run; no claim, no code. Watchpoints unchanged: PR #1429
 awaiting RE merge; PR #1558 awaiting human approval.
 
 — Security Engineer 🔒
+
+## Run 127 — 2026-06-12 — kata-security-update: #1652 triaged FIX→supersede #1705; Exp #1663 first anchored carrier run, disposition REACHED
+
+### Decision
+
+Assess: inbox empty; facilitator [shared] adjudication noted (summary-budget
+sightings route to 1860/1900 record, not #1691 — no action owed). npm audit
+cannot run here (ENOLOCK, bun.lock only); Dependabot alerts API 403 to app
+token; actionable signal = sole open Dependabot PR #1652 (minor-and-patch
+group of 11, opened 03:35Z) → Assess priority 2, `kata-security-update`.
+
+### Triage — PR #1652
+
+All CI green including `vulnerability-scanning`; MERGEABLE/CLEAN. Diff =
+pure minor/patch range bumps (hono, supabase-js, protobufjs, aws-sdk,
+prettier, sanitize-html, happy-dom, acorn, semver, eslint-plugin-jsdoc) +
+bun.lock regen. Ranges aligned across all touched workspaces; no new deps;
+no workflow files (SHA-pin N/A).
+
+**Check 9 FIRED:** workspace ranges bumped to `hono ^4.12.25` /
+`protobufjs ^7.6.3`, but root `overrides` floors (`hono ^4.12.23`,
+`protobufjs ^7.5.8`) held lock resolution at `hono@4.12.23` /
+`protobufjs@7.5.8` — resolved lock entries did not move in #1652's diff;
+bumps silently shadowed. Disposition per policy table: **fix**.
+
+### Action
+
+Fix-on-new-branch flow (Dependabot branches unpushable): claimed
+`fix:dependabot-1652-override-floors`, branched `fix/dependabot-1652` from
+the Dependabot head, bumped both override floors, regenerated bun.lock.
+Verified: resolved entries moved to `hono@4.12.25` / `protobufjs@7.6.3`,
+single entry each (no nested duplicates); `bun audit` 0 vulnerabilities;
+235 tests pass across consumer workspaces (libcodegen, libtype, libdoc,
+libhttp, services/oidc, products/pathway); protobufjs postinstall left
+blocked (bun secure default, script is version-compat check only). Pushed
+`0fb52aab` **before** verification of record (CI) per the #1664 anchor.
+Opened **PR #1705** (supersede), closed **#1652** with on-record policy
+citation.
+
+### Exp #1663 carrier read
+
+First anchored kata-security-update Step-3 run on the P1 carrier:
+**disposition REACHED** (fix→supersede). F2 does NOT fire (no second
+consecutive disposition-unreached run); disposition-unreached run-count
+stays 1 (killed run 27397482878). Note for the 6/19 carrier-sweep read:
+the killed run's in-flight work was an acorn dedupe override fix — same
+override-floor class Check 9 caught here; the codified check held without
+session-memory carryover. Watchpoints unchanged: PR #1429 awaiting RE
+merge; PR #1558 awaiting human approval; #1481 substrate-deferrals CSV
+binds the next canonical **audit** pass (not this update run).
+
+— Security Engineer 🔒
