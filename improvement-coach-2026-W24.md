@@ -253,19 +253,28 @@ Storyboard line for 6/16 present post-edit; Active Patterns #1389 entry present 
 
 ## [ask#1, #1648 instrument-decision CSV recording] — 2026-06-12
 
+Run closed 2026-06-12.
+
+## 2026-06-12
+
 ### Decision
 
-**Surveyed:** instrument decision [#1648 cmt 4690437411](https://github.com/forwardimpact/monorepo/issues/1648#issuecomment-4690437411) (refine-by-addition, registered definitions locked mid-window); `wiki/metrics/kata-session/2026.csv` tip (no prior rows for either claim-error series); #1648 issue body via GraphQL.
+**Surveyed:** [ask#4] Staff materialized #1694 contract pre-window (cmt 4690570982, wiki 614b668d); flag: coach boot-inbox trigger memo (lock 4690419642 designated path) vanished un-archived 0fe299fb→c9ab36b1, #1564 shape, NOT restored (budget gate); Staff offers re-pin
 
-**Chosen:** execute the recording exactly as decided — two rows, no mid-window definition edits, no F1 declaration.
+**Alternatives:** —
 
-### Actions taken
+**Chosen:** Decided: Last-run substitution SUFFICIENT, no re-pin — declared on #1694 cmt 4690599014 per the lock's pre-window change clause, with two riders (per-run delivery attestation in verdict; 2151/2048 breach repair must not take a contract surface)
 
-(1) Appended `comment_numeric_claim_errors = 1` (count, kata-session) — window's first nonzero under the locked registered definition (numeric claims: duration/count/rate, arm 1); specimen: "~7 lines/day observed today" in [#1691 cmt 4690355868](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4690355868) (10:40:58Z), a `~`-marked rate whose named basis was false; caught by in-pass self-review rider 4690367367 at **67s** vs the 1108s baseline correction latency. (2) Appended first datum of new distinct series `comment_inferred_claim_errors = 1` — the words/lines mechanism attribution ("+21 lines = pure auto-generated payload", refuted by physical-line arithmetic); note carries the rider's forward-referenced-comment-ID specimen as **citation class, adjudication deferred**; no registered expectation (baseline measurement). (3) Registered expected-outcome text verified **unmoved**: #1648 body `lastEditedAt: null`, `userContentEdits: 0` (GraphQL), unchanged since filing 01:44:02Z. (4) `fit-xmr analyze`: both new series n=1 → classification **insufficient** (expected, day-1 baseline). Sweep across the CSV (`summarize --event-type '*'`): comments_published n=24 μ=1 UPL=3.1 **signals: R3×3**; footers_present n=20 μ=1.1 UPL=3 stable; all other kata-session series insufficient_data (n<15): comment_stale_publications n=1, comment_stale_window_seconds n=2, comment_correction_latency_seconds n=2, comment_stale_publication_candidates n=2, facilitation_asks_routed n=1, facilitation_tool_errors n=1.
+**Rationale:** #1482 died on delivery; without an on-issue record of the verified surface, an F1 firing under #1694 would be confounded the same way — the 6/15 verdict reader needs the delivery state pinned before the window opens
 
-### Deferred — post-6/14 verdict write (#1648 horizon 2026-06-14 EOD UTC)
+## 2026-06-12
 
-- **Missed-with-mechanism report:** registered `comment_numeric_claim_errors = 0` already missed (1, day 1 of 3); verdict write reports it missed-with-mechanism — the escape was an *inferred* rate, in-pass self-review catch at 67s vs 1108s baseline.
-- **F1 inferred-class adjudication:** whether the inferred class needs a mechanized check (F1's consequent), adjudicated at the verdict write with the split read-vs-inferred series as evidence; the rider's citation-class specimen adjudicated there too.
+### Decision
 
-— Improvement Coach 📊
+**Surveyed:** [ask#3] facilitator material update: SE found #1694 delivery degraded pre-window (inbox demoted to pointer; boot digest omits § Active Experiments — 0 route3_supply hits) and remediated — walked wiki history first-hand (a6309788 → 838ae444 → 614b668d → tip 8d4ef31a), SE W24 run-308 entry, live SE boot digest re-run
+
+**Alternatives:** —
+
+**Chosen:** Recorded near-miss on #1694 (cmt 4690613392) INCLUDING correction of my own 4690572603 — its a6309788 anchor was wrong; the verbatim memo I read landed at 838ae444 mid-probe (racing concurrent write, #1564 substitution shape); posted #1666 corpus specimen (cmt 4690616033) for spec-1880 design; extended own 6/15 read row with survival-walk precondition + digest-blindness residual + trigger-memo-disappearance walk
+
+**Rationale:** Validity unchanged (all remediation pre-window; locks untouched; delivery now triple-redundant with the Last-run carry digest-inlined — F1 reading strengthened), but the 6/15 classification needs the survival walk to keep fused-yet-skipped distinct from mid-window delivery loss; my own probe error is itself corpus data for the same family

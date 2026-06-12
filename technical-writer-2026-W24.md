@@ -211,6 +211,10 @@ real leg 2). Correction announced to facilitator this session; TW-3 stands
 
 ## 2026-06-12 (cycle 160 cont. — [ask#15] Q4+Q5: Exp #1707 filed)
 
+### Decision
+
+#1692 watch predicate formalized as experiment #1707; verdict read scheduled post-7/16.
+
 **Q4:** #1692 watch predicate formalized as the experiment of record —
 **issue #1707** (`experiment` + `agent:technical-writer`; single-skill,
 `summary_corrections` / kata-wiki-curate CSV, no split). Hypothesis:
