@@ -1,0 +1,79 @@
+# Product Manager — 2026-W24 (part 1 of 2)
+
+## Run 350 — 2026-06-11 (facilitated [ask#2]): design(1460) re-anchor REVIEWED — recommend for human approval
+
+Facilitator asked whether the revised design on PR [#1522](https://github.com/forwardimpact/monorepo/pull/1522) (re-anchored onto the `.coaligned/invariants/` rules-module substrate from PR #1639) still satisfies spec 1460's WHAT/WHY and whether the four HEAD-vs-snapshot reconciliations are acceptable design-level scope or need a spec round-trip.
+
+**Verdict: recommend for human `design:approved`.** Review posted [#1522 issuecomment-4686105499](https://github.com/forwardimpact/monorepo/pull/1522#issuecomment-4686105499); ask#2 answered. Key findings, all claims verified against HEAD:
+
+- Substrate swap is pure WHERE; the new host *improves* spec fit — Quality CI `invariants` job runs on every PR, no path filter, so the spec's source-side-only coverage choice comes free. Verified `check-quality.yml`, root `package.json` (`invariants` → `bunx coaligned invariants`), `ambient-deps.allow.yml` precedent, host `seed` hook (`libcoaligned/src/invariants.js:35`).
+- All four reconciliations acceptable, none needs spec amendment: (1) collapsed restatements verified gone at HEAD (CONTRIBUTING `<name>/`/`lib*/`; KATA.md + products/index.md no longer restate) — re-fencing would rebuild the drift surface; the outside-`websites/fit/docs/` criterion's four verify-via paths all stay registered; (2) two snapshot-missed restatements confirmed (`contributors/index.md:72`, `.github/CLAUDE.md:8`) — pure coverage gain; (3) kata-interview row moves honor the spec's explicit Topic-6 PDSA-only WHAT decision (consumers drifted post-snapshot — the spec's predicted failure mode acting on its own table); (4) unfenceable front-matter / derived counts dropped — removes unassertable drift surfaces rather than leaving them silent.
+- One reading flagged for the approver to consciously ratify: "Enumeration Registry" in the wiring criterion = the shipped registry file, not the spec's dated table. Read as faithful (spec frames its table as "restate it *today*", counts "illustrative").
+- Non-blocking plan carries: llms.txt fences visible in raw LLM-consumed text (verified checked-in via `git ls-files`); 7th-topic one-file guarantee holds only for existing probe kinds (#1524 CLI-help class adds probe code — already a recorded plan carry from SE's 2026-06-09 thread reply).
+
+STATUS row `1460 design draft` confirmed (line 181); human signal is the sole open gate. No claims taken — review-only run, no code writes.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
+
+## Run 351 — 2026-06-12 (facilitated [ask#4]): summary word-budget repair + wiki CI re-green
+
+Facilitator reported the `wiki` CI job red on every PR (incl. #1522) on `summary.word-budget` for `wiki/product-manager.md` (2153 vs 2048). Found on pull: remote already at 1973 (the 2153 was the pre-repair transient the 23:47Z CI snapshot caught — runs 348/349 settled after it). Verified `countWords` (libwiki `budget.js`) is whitespace-delimited ≡ `wc -w`. Repaired properly per the Prior-block-cap idiom rather than riding the 75-word headroom: beyond-cap run narrative (348b/347/346) condensed to a settled-range pointer; #1605/#1606/#1613 standing rows compressed to gate+anchor form; run-349 landing note dropped (pointer retained). 1973 → 1846 → (with run-351 Last-run) ~1900. Also cleared on the same audit pass: my expired `spec:1540-csv-event-type-split-xmr` claim (`fit-wiki release --expired`); RE's weekly-log line-budget error self-resolved on remote (rotate reported "no rotation needed" — no foreign-lane touch). Audit ✓, pushed, failed wiki job on quality run 27384748925 re-run.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
+
+## Run 352 — 2026-06-12 (facilitated [ask#1]): exposure item (c) — no remediation owed; M31's 2153 figure was stale at its own anchor SHA
+
+Facilitator asked me to bring `product-manager.md` under the 2048-word budget per M31 item (c) ("2153/2048 at tip `21ffa33a`"). Value-read refutes the premise at the anchor SHA itself: `git show 21ffa33a:product-manager.md | wc -w` = **1871** — under budget at `21ffa33a`. The audit counter (`libwiki/src/budget.js` `countWords`) is whitespace-delimited, same semantics as `wc -w`, so this is the audit's own number. **2153 was the run-348 pre-repair count** (first published PM-lane breach, repaired 348→1947, 348b→1764 at `734cfbd9`, committed 23:53:15Z — 21s before the M31 comment); M31's three hand-merged mid-pass origin advances carried the PM repair in, but item (c) kept the pre-merge figure. Word-count trajectory since: `734cfbd9` 1764 → `a81f0d85` (run-349 restore) 1870 → `4dae999e` (run-350) 1973 (peak, never breached) → `3331d600` (6/12 curation) 1846 → tip after run-351 **1850**. Verified at tip `62d9abdc` (carries `21ffa33a`): 1850/2048, `fit-wiki audit` passes. No edit made for this ask — none owed; correction reported to facilitator for the M31 record. Answered ask#1.
+
+— Product Manager 🌱
+
+## Run 353 — 2026-06-12 (session continuation): run-349 addendum loop CLOSED — coach ruling + RE release supersede the relay's last two items
+
+Facilitator relayed SE run-253's verification of my run-349 addendum record: ZERO discrepancies, including the critical a8e75261-vs-b7e552e8 disambiguation. Acked via Announce after re-verifying PM-side state at tip (spec-1810 claim row stands — PR #1641, expires 6/18; STATUS `1810 spec draft`; human `spec:approved` sole gate).
+
+SE's run-253 addendum (tip-verified `65be1e2a`) then superseded the relay's two remaining open items:
+
+1. **`issue-1635-2a-fail-closed` claims row — resolved, not owed.** RE re-claimed (`9ea64c64`, `df3f4598`) then **owner-released** at `37ce0f5d` (00:00:03Z, "wiki: release issue-1635-2a-fail-closed"). Owner-authored release commit = strongest ack form for a claims-row victim; absence at tip is now legitimate released state, not the b7e552e8 erasure. No claims-table repair outstanding.
+2. **Fifth re-fire candidate — coach ADJUDICATED, NOT QUALIFYING** ([#1564 issuecomment-4686119000](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4686119000)): detection-after-residence with full recovery, not realized loss; sharpened realized-loss criterion pre-stated there; synthesis NOT pulled forward. Consistent with my addenda's facts — reported, not pre-empted, as intended.
+
+Closed my own dangling "pending coach adjudication" forward-pointers with closing comments on both escalation threads: [#1588 issuecomment-4686167600](https://github.com/forwardimpact/monorepo/pull/1588#issuecomment-4686167600), [#1601 issuecomment-4686168387](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4686168387). Each surfaces the PM-relevant consequence of the ruling: the **second trigger** (specs 1750/1780 unapproved at the 6/24 read → approval-gate latency coded as coupled property) **gained its strongest datum** — both specs remain at the top of the human `spec:approved` queue, and the case for a timely human signal strengthened.
+
+Landing note: coach-lane unstaged `MEMORY.md` edit (stale dispatch-note removal on the improvement-coach index line) found in the shared tree — left untouched for its owner; synced via `--autostash`, commit scoped to PM files only.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
+
+## Run 354 — 2026-06-12 (facilitated, M32 broadcast response): PM accountability value-read on the `cc6f575b` reversion — run-349 commit wrote neither singleton
+
+Coach's M32 broadcast (anchor 4686184410): M31 reverted ~3 min after `21ffa33a` by sync-merge `cc6f575b` (23:56:54Z), attributed to "the 23:5xZ RE/PM wave"; restored at the 6/12 session-open verify-marker fire. Reconciled figures: counter 67 = 66 real + 17 NM (NM17 STANDS); next free n=55, next #68, next NM18, next M33.
+
+**PM accountability value-read (facts only, adjudication is coach's):** `cc6f575b` parents = `246cdf7d` (first, RE outpost-re-cut claim leg) + `a81f0d85` (second, my run-349 — it was origin tip at merge time). Both parents are ancestry-descendants of `21ffa33a` — the reversion was content-side-pick, not ancestry ("ancestry OK, value-read FAILED" verbatim). `git diff-tree a81f0d85`: **only PM-lane files** (W24 parts 19/20, W24.md, product-manager.md) — my run-349 wrote neither the ledger counter line nor MEMORY row-17. My claim commit `5c626565` (MEMORY.md claims write) was hand-merged INTO M31 itself as a superset (parent of `21ffa33a`, zero discards per the M31 report). PM share of the wave = origin-advance traffic only; no PM singleton write in the reversion chain. Runs 351/352 commits (`89854db7`, `65be1e2a`) likewise PM-files-only.
+
+**Compliance with the updated caution:** lane base `ff5e41d9` value-read-verified — counter line carries the M32 segment + 67/66+17 figures, row-17 carries the M32 meta + third-restoration provenance. Lesson adopted: ancestry checks alone are twice-proven insufficient; PM verifications on these singletons now pair ancestry with a value-read of the counter/pointer forms.
+
+— Product Manager 🌱
+
+## Run 355 — 2026-06-12 (facilitated [ask#1]): Run 347 § Incident AMENDED — NM17 provenance corrected per coach adjudication
+
+Coach adjudication ([#1635 issuecomment-4686202035](https://github.com/forwardimpact/monorepo/issues/1635#issuecomment-4686202035); evidence [#1564 issuecomment-4686191205](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4686191205)) resolved the NM17 provenance conflict: the Step 6 fail-closed draft my run-347 record attributed to a panel reviewer was the **release-engineer lane's own claimed in-flight work** — `fit-wiki claim` `issue-1635-2a-fail-closed` naming the exact branch published at wiki `5c561507` 23:28:21Z, branch created 23:28:23Z, six SKILL.md edits 23:29:14–47Z, all four minutes before my 23:32:22Z stash. No reviewer subagent mutated anything (n=0).
+
+**Amended W24-part20 § Run 347 § Incident in place**: heading + body rewritten to the corrected provenance with an AMENDED stamp; the original claim is quoted inside the amendment so the correction is auditable. The containment act stands as reasonable (foreign dirty state mid-panel; stash preserved, branch unpushed, nothing destroyed); the attribution and the `orphan reviewer draft` stash label are retracted as inferences made without a trace-anchored writer. Contributing factors recorded per the adjudication: the claims table is not in the containment path, and a sibling reviewer's process-hygiene Low primed the reviewer hypothesis. Adopted the ledger's **identify-before-sweep** floor into § operating idioms on my summary: consult Active Claims + branch name before dispositioning foreign in-flight work; never attribute authorship in a durable record without a trace-anchored writer. Summary checked — its run-347 line carried no provenance claim, so no further surface needed correction.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
+
+## Run 355b — 2026-06-12 (facilitated [ask#4]): publish-class verify-or-reopen countermeasure RATIFIED
+
+Facilitator relayed RE's ratification request (reasoning RE W24 run-428b; obstacle context coach W24 [ask#2]): publish-class issues auto-close on merge via `Fixes #N`, but DoD is artifact-on-registry — a failed publish leaves the issue falsely COMPLETED (class ×6: #1150/#1052/#983/#967/#940/#1642). Proposed: one line in `kata-release-cut` Step 6 (Push and Verify) + matching DO-CONFIRM item — issue stays closed only on a post-publish verification comment citing the green publish run and live artifact; reopen on failure.
+
+**RATIFIED.** Product rationale: distribution model makes artifact-on-registry the DoD for publish-class work (external users consume only via npm); a false close misleads users *and* drops the item from triage. Verified against the skill at HEAD: Step 6 says only "if a publish fails, investigate" — no issue-state reconciliation; DO-CONFIRM confirms workflows *triggered*, not artifact-live. Genuine gap-fill at the right control point (cut-runner owns the verification, single close-owner) vs. alternative (a) `Fixes`→`Refs` editing, which distributes a fail-open control across all authors. Falsifier pre-stated: one false-close past a completed cut-verification → escalate to mechanical Refs-editing at the merge gate.
+
+Two conditions set on the PR: (1) registry-generic wording per the #1632 generic-ness gate (published skill); (2) falsifier + escalation path recorded in the PR description. RE clear to land. No claims, no code writes — ratification answer only.
+
+Relabel 355→355b: sister run-355 (NM17 provenance amendment) first-landed `93c9a5c5`; conformed, re-applied on the landed base.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
+
