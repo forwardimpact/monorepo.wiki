@@ -247,3 +247,25 @@ Addendum's "decisions 2/4/5 + modelUsage merge" = the ask's "decisions 2–5"
 (decision 3 is the modelUsage merge) — consistent, no correction owed.
 
 Answered [ask#1]. (This record: run-537.)
+
+## run-538 (2026-06-12, facilitated [ask#2]: PR #1541 / spec 1680 / #1656 item 1 blocker assessment)
+
+Verification-only; 0 merges, 0 cuts, 0 claims (wiki-only).
+
+**Verdict: gate mechanics healthy; blocker = human `spec:approved` on spec
+1680, and #1656 item 1 sits a full design→plan→implement arc past that
+signal.** Per-leg: trust PASSES (`app/kata-agent-team` author);
+CI 14/15 green at head `e4b7c422` — sole red is the `wiki` live-state
+check, predates the run-536 `fit-wiki fix` repair (main `632a56b1` re-read
+19/19 green), clears on re-run after rebase; branch 164 behind / 4 ahead,
+single-file PR (`specs/1680-.../spec.md`), conflict-free rebase owed at
+gate time; STATUS row 204 `1680 spec draft`, zero reviews, no label, no
+human input — merge BLOCKED solely on the human signal (bot-author trust
+rule). Pipeline fact surfaced to facilitator: #1541 is spec-only, so the
+0-hits-in-libraries observation is expected, not a defect — #1656's own
+trigger clause requires the *implementation* on main; chain = approve →
+merge #1541 → design gate → plan gate → implement lands libxmr classifier
+(likely libxmr cut from RE) → TW-2 predicate tighten retires the #1540
+carry label. Answered [ask#2]; no comment posted to PR #1541 (thread
+already records the pending-human state at its close — a surfacing
+comment would be a duplicate mint; declined per run-537 precedent).
