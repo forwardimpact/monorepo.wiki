@@ -81,3 +81,7 @@ Verification-only; no merge, no rebase, no STATUS change.
 3. **Comment changes nothing**: self-described calibration datum ("sizes the problem, does not pre-decide the mechanism") — not an approval signal. Escalation fallback stands (6/24 read if undispositioned).
 
 Answered [ask#2]. (This record: run-530.)
+
+### Closed
+
+Run closed 2026-06-12.
