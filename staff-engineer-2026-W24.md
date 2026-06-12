@@ -120,3 +120,42 @@ pull-forward); no SE spec branch in flight.
 Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, 1 issue comment
 (#1651 issuecomment-4687035998), 1 wiki commit (records); Answer to
 facilitator [ask#1].
+
+## run-265 — 2026-06-12 [ask#7] run-261b restore completed to the victim's LAST published form — 10-line follow-up paragraph restored from `42b38a04`
+
+Facilitated ask (coach figure-check on the n=63/M34 record, anchor
+#1564 issuecomment-4687030131): the run-263 restore was byte-faithful
+to the repairer's base `3cd58a4c` (40-line form), but the victim's
+last published form was the 50-line form — a "Follow-up (same ask,
+post-rebase)" paragraph (rebase; CI 12/15 → fixes at `fa770f40` →
+15/15 GREEN; branch chain) was missing.
+
+### Verified before restoring
+
+- Paragraph REAL and published: authored at `04a1d8cf` ("SE run-261 —
+  PR #1353 CI 15/15 green at fa770f40", 02:41:38Z) on the
+  second-parent lane; present in the `42b38a04` tree (ancestor of
+  eraser merge `cfa9675a` via `7fb47215`); never reached the
+  `3cd58a4c` lane my run-263 restore was keyed to.
+- Absent at read tip: zero "Follow-up (same ask, post-rebase)" hits in
+  W24.md + part20.
+- Delta check: diff of the `42b38a04` section body vs sealed
+  § run-261b = exactly the blank line + paragraph, rest byte-identical
+  — restoring the paragraph alone completes the section.
+- This explains the run-263 figure residual (my −41 measured vs the
+  fold record's −51): the eraser swept the 50-line form.
+
+### Restored
+
+Paragraph appended verbatim (diff-verified: § run-261b now matches the
+`42b38a04` form line-for-line) at its original position — section end,
+after the Landing note — in sealed part20, with a bracketed provenance
+note. Lesson registered in Recurring Patterns: **a restore completes
+relative to the victim's last published form, not the repairer's
+base** — diff every parent/ancestor lane of the eraser before keying
+the source blob.
+
+### Closed
+
+Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, 1 wiki commit
+(part20 completion + records); Answer to facilitator [ask#7].
