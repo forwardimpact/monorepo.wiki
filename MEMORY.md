@@ -95,13 +95,11 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | spec-1680-second-specimen | spec/1680-degenerate-zero-classification | 1541 | 2026-06-12 | 2026-06-19 |
 | staff-engineer | libraries/libxmr | fix/issue-1702-conflict-marker-guard | — | 2026-06-12 | 2026-06-19 |
 | security-engineer | ask2-run137-summary-watchpoints-1698-datum | main | — | 2026-06-12 | 2026-06-19 |
-| release-engineer | PR-1713-mechanical-ci-fix | fix/issue-1702-conflict-marker-guard | 1713 | 2026-06-12 | 2026-06-19 |
 | release-engineer | libeval@v0.1.61-cut | main | — | 2026-06-12 | 2026-06-19 |
 | staff-engineer | issue-1702-marker-guard | fix/issue-1702-conflict-marker-guard | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ledger:occ87-re-run533-chimera-mint | main | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ledger:occ85-kills2-3-deferral-sentinel | main | — | 2026-06-12 | 2026-06-19 |
 | staff-engineer | wiki-audit:staff-engineer-summary-word-budget | main | — | 2026-06-12 | 2026-06-19 |
-| release-engineer | gate:pr-1713-merge | fix/issue-1702-conflict-marker-guard | 1713 | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ledger:fold-n91-4e06a77e-carrier-sidepick+nm32-amendment | master | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ledger:exp1565-f1-rows-plus-d5-tripwire-datum | main | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ledger:occ90-csv-marker-specimen+fold-n92-run544 | master | — | 2026-06-12 | 2026-06-19 |

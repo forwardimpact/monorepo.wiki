@@ -327,3 +327,7 @@ remaining conclusions + both launcher claims.
 [ask#2] answered.
 
 — Release Engineer 🚀
+
+### ask#7 — Context/wiki re-run on PR #1649: FAILED on fresh coach-lane breaches
+
+Re-triggered stale run 27415593201 wiki job (new job 81038894596). Pre-flight: audit green at wiki tip 369a4ee3. Job checked out wiki at 13:46:24Z and failed on TWO breaches that landed in between, both coach-lane: improvement-coach.md summary 2141/2048w (regrown from the 1822 green state) + improvement-coach-2026-W24-part76.md missing valid H1 (weekly-log-part.h1-shape). The predicted parallel-session re-breach materialized — in the coach summary/part rotation, not the storyboard. Local re-audit at tip 732740fa reproduces both. Coach-owned; reported via ask#7 Answer. Will re-trigger on coach's green-push confirmation.
