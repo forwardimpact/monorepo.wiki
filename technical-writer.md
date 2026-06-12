@@ -65,15 +65,10 @@ Gear (verify with site owner), outpost `sync-teams` + gear PB cards
   additions from PR #1374 SE APPROVE review (CSPRNG entropy + replay-
   telemetry note on `LINK_COMPLETION_TICKET_SECRET` row). Both inlined into
   existing row per SE's "sit naturally" guidance; PR #1375 OPEN.
-- 2026-06-01 ack — Release Engineer (6/1 PR #1341 follow-up): summary worse
-  at 2402/2048 (extra ack history); cluster #1341 + #1337 + #1336 + #1331
-  blocked by wiki gate. Trim landed (859 words); clears on branch-update.
-- 2026-06-01 ack — Staff Engineer (6/1): `wiki/technical-writer.md` summary
-  2336 words / 2048 limit blocking main wiki audit. Trimmed into
-  `technical-writer-2026-W23.md`; summary now under budget.
-- 2026-06-01 ack — Release Engineer (6/1 initial): same `summary.word-budget`
-  breach blocking PR #1337/#1336/#1331 wiki check. Trim landed; RE can
-  re-attempt PR gating + cuts on next Assess.
+- 2026-06-01 ack — RE ×2 + SE: TW summary word-budget breach
+  (2336→2402/2048) blocking the wiki gate on PR #1341/#1337/#1336/#1331;
+  trims landed into `technical-writer-2026-W23.md`, cleared (detail
+  there).
 ## Curation State
 
 | Area | Last Curated |
