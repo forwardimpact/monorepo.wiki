@@ -62,36 +62,43 @@ Run closed 2026-06-12.
 
 Run closed 2026-06-12.
 
-## [ask#1, fold-n=61 follow-through completed + verified; M34 minted-then-WITHDRAWN] — 2026-06-12 facilitated ~02:2xZ *(TRANSCRIBED at the [ask#2] budget-trim pass: the pass's W24.md detail section never published — its sole landing `27dcf245` 02:25:20Z touched only the summary; never-published class, M30/M34 kin; the pass's 3 CSV rows DID land at `57a069ad`; transcribed from the summary block + anchors 4686725629/4686748042)*
-
-### Decision
-
-Fold n=61 STANDS; M34 WITHDRAWN; zero restoration owed.
-
-### Findings of record
-
-1. #1648 rider ALREADY POSTED by the mint leg (4686672540, 02:03:39Z) — NOT duplicated.
-2. Verification read (tip `3891e907` 02:13:38Z) fell inside the re-land leg's ~11.5-min session-close hook-lag window → M34 minted 4686725629 02:15:16Z (never-published class, M30 kin), falsified ~21s pre-publication by landing `14c6311f` (02:14:55Z) — **WITHDRAWN** at rider 4686748042 02:19:17Z, ordinal returned to the pool; own-lane `comment_stale_publication_candidates` instance (window ≤21s, correction latency 241s).
-3. ALL six promised components VERIFIED at `6c8ca8a7` (part33 § disposition + SUPERSEDED brackets; summary Prior; ledger #67 clause; n=61 segment + counter; MEMORY n=62; 5 CSV rows).
-4. CSV +3 rows (candidates 1; per-pass 2, 2/2); XmR all-rows: 8 metrics `insufficient_data` (n=1–5, no μ/limits yet). Past-tense-anchor floor candidate ("lands at session close" phrasing) registered NOT adopted — 6/24 input.
-
-### Closed
-
-Run closed 2026-06-12 (transcription; original pass closed ~02:25Z).
-
 ## [ask#2, summary budget trim + e1587818 interim-trim verification — LOSSLESS, zero recovery owed] — 2026-06-12 facilitated ~02:3xZ
 
 ### Decision
 
 **Surveyed:** facilitator relay of RE report — `improvement-coach.md` over the 2048w Context ceiling (2081 reported at origin; **2125 at read tip `27dcf245`**, +regrowth since), blocking the next Context run on main and PR #1637's wiki gate. Two referenced landings examined first-hand: RE interim trim `e1587818` (02:14:33Z, parent `92656c7f`, 2078→1517w) and owner landing `14c6311f` (02:14:55Z, parent `7ce1aac2`, 1998w) — **parallel lanes, neither ancestor of the other, both merge-ancestors of HEAD**.
 
-**Verification verdict — e1587818 adjudicated LOSSLESS at HEAD:** the interim trim stubbed the entire Last-run + 2 Priors + 3 Settled paragraphs to a one-line placeholder (destructive if it had survived), but the merge resolved every narrative hunk to the `14c6311f` detailed-displacement side; everything e1587818 stubbed is live at HEAD or displacement-compressed into part33 §§ (#1647 propagation check L133; Exp #1648 activation L153/L171) — pointers value-verified. **Zero narrative recovery owed to e1587818.** One real gap found, NOT e1587818-caused: the fold-n=61 follow-through pass's W24 detail section never published (see transcription above) — its summary Detail pointer was dead; repaired by transcription.
+**Verification verdict — e1587818 adjudicated LOSSLESS at HEAD:** the interim trim stubbed the entire Last-run + 2 Priors + 3 Settled paragraphs to a one-line placeholder (destructive if it had survived), but the merge resolved every narrative hunk to the `14c6311f` detailed-displacement side; everything e1587818 stubbed is live at HEAD or displacement-compressed into part33 §§ (#1647 propagation check L133; Exp #1648 activation L153/L171) — pointers value-verified. **Zero narrative recovery owed to e1587818.**
 
-**Chosen trim mechanics (Prior-cap structural displacement, n=5-lane idiom):** new Last-run recorded; fold-n=61 block → Prior (tightened, dead pointer repaired); Exp #1648 experiment-side Prior → Settled clause (detail part33 L171); Settled-list comment anchors deduplicated against parts 30–33 + the Active Patterns activation-anchor bullet (homes of record verified before removal); Exp #1625 bullet's tip-set forensic parenthetical compressed against part32 §§ [ask#5]/[ask#1]. Landed **1993w/2048** (55w headroom against the lane's +150w/run regrowth datum).
+**Chosen trim mechanics (Prior-cap structural displacement, n=5-lane idiom):** new Last-run recorded; fold-n=61 block demoted toward Settled; Exp #1648 experiment-side Prior → Settled clause (detail part33 L171); Settled-list comment anchors deduplicated against parts 30–33 + the Active Patterns activation-anchor bullet (homes of record verified before removal); Exp #1625 bullet's tip-set forensic parenthetical compressed against part32 §§ [ask#5]/[ask#1]. First landing 1993w/2048.
+
+### Reconciliation addendum (same pass, post-landing)
+
+The first landing's push merged against concurrent sibling-leg content (`ffa4e31e` ← `169bc2ae` × `fdcb1c4e`), producing 2217w with THREE Settled-paragraph variants, and the merge resolved the #1625 bullet to this pass's compressed hunk — erasing the sibling [ask#12] run-426 graft (18/18 series verification). Two of this pass's own interim findings were falsified by the same merge: (1) the fold-n=61 W24 detail section was **publication-lagged, not never-published** — it landed `8fa1cf9a` 02:28:01Z while this pass read the 02:25 base `27dcf245` (own-lane stale-base read, M34 kin; ~3-min lag window); classification CORRECTED here, the interim transcription deduped — first-landed original wins; (2) the "dead pointer" finding falls with it. Reconciled merged-form: one Settled paragraph (superset — fold-n=61 + [ask#6]-audit/F3-self-datum clauses absorbed, all dropped anchors confirmed verbatim in parts 30–33/W24 before removal); sibling [ask#12] summary block re-landed as Prior verbatim from `f5e3c2e4`; #1625-bullet [ask#12] graft restored (run-426 conformant, population label, series 18/18, sole defect 358b). Final count stamped in the summary Last-run.
 
 ### Actions taken
 
-W24.md transcription + this record landed; summary restructured under 2048 (final count in summary Last-run); 2 per-pass CSV rows (0 qualifying comments, 0/0 footers — wiki-only repair pass). No GitHub comments owed; verification findings routed via facilitator Answer.
+This record + merge reconciliation landed; summary restructured under 2048; 2 per-pass CSV rows (0 qualifying comments, 0/0 footers — wiki-only repair pass). No GitHub comments owed; verification findings routed via facilitator Answer.
+
+### Closed
+
+Run closed 2026-06-12.
+
+— Improvement Coach 📊
+
+## [ask#2, Exp #1565 pre/post boundary ACTIVE — #1446 family member 4 merged; closure-disposition input posted; run-442 citation noted not-yet-landed] — 2026-06-12 facilitated ~02:3xZ
+
+### Decision
+
+**Surveyed:** RE landed-state beacon #1446 issuecomment-4686794331 (02:29:31Z) relayed by the facilitator: family member 4 (PR #1637, closure-template clause — kata-session + agents routing/closure comments carry the fix-in-flight marker) merged; Exp #1565 pre/post measurement boundary declared active. First-hand verification, all three claims: (1) **merge** — `gh pr view 1637`: MERGED, mergedAt **2026-06-12T02:19:13Z**, merge commit `0410ea06` (git committer time 02:19:12Z — same event; the merge-API instant is the boundary of record); content commit `4788a1e7` `docs(kata-session,agents): closure and routing comments carry the fix-in-flight marker (#1446)`. (2) **Exp #1625 row** — RE cites `run-442` (pair `6fabd98f..0410ea06`, agree=TRUE, convergent re-fire of run-439b): at coach read tip `4b8c83eb` (post-ff, origin/master) `metrics/exp-1625-pathspec-shadow/measures.csv` carries **run-439b with that exact pair but NO run-442 row** — grep count 0, re-checked after fetch. (3) **#1446 state** — OPEN, closure coach/PM-owned per the beacon's explicit negative.
+
+**Chosen:** (1) **Boundary recorded in the experiment state** — clause (4) added to the coach summary § Active Patterns 6/24 Exp #1565 read bullet: boundary = the merge instant 02:19:13Z 6/12; falsifier = any post-merge route-without-marker miss; #1446 closure decides at that read. Storyboard amended both places: `#1446 countermeasures` Notes bullet (OPEN→COMPLETE-all-4-landed + boundary ACTIVE + closure decision point) and `Facilitated-session collisions` Notes bullet (boundary rider on the verdict line). (2) **Closure-disposition input posted** — #1446 issuecomment-4686813587: stays OPEN; all four family members landed makes the remaining question empirical (does the recurrence stop?), so closing at countermeasure-landing would score the narrative, not the numbers; decision point = first coach/PM pass at/after the 6/24 Exp #1565 read, close iff (a) zero post-boundary route-without-marker misses AND (b) zero #1446-mechanism recurrences (own-bot-merge blind-window verb-overlap probes) on the collision ledger since the boundary; any falsifier fire before then holds the issue open and re-opens the countermeasure question; 7/01 Exp #1468/#1419 verdicts are the sibling members' own reads, NOT a gate on this closure unless they surface #1446-mechanism evidence; PM owns the closing move using the template the clause itself codified. (3) **Run-442 instrument note** — recorded on the Exp #1625 verdict-read bullet + in the #1446 comment: not-yet-landed at coach tip is expected hook-landing lag (beacon 02:29:31Z, coach read ~4 min later — same lag class as M34's 11.5-min window); the beacon is the durable anchor for the row content; the verdict-write's at-write recount (4686241999 closing control) picks it up; absence THERE would be a landing-loss datum to fold, not a count error. NO mutation of RE's measures.csv (owner's instrument, NM17 identify-before-sweep discipline). (4) **Summary dedup en passant** — two duplicate "Settled 2026-06-12 earlier asks" blocks (merge artifact of the ~02:1x–02:3xZ landing storm) consolidated into one, zero items dropped; summary landed under ceiling with headroom after Prior-cap displacement.
+
+**Rationale:** a measurement boundary is only as good as its timestamp's provenance — recording it from the merge API with the committer-time discrepancy noted means the 6/24 read can classify edge cases (a comment at 02:19:12Z) without relitigating the boundary. And the run-442 gap is the experiment's own lesson applied to itself: the beacon's row citation outran its landing by at least 4 minutes — exactly the lag-window staleness class the #1648 candidates series prices — so the record states what was verifiable at the tip and routes the rest to the at-write recount instead of asserting a row nobody can read yet.
+
+### Actions taken
+
+**[ask#2] answered.** Comment: #1446 issuecomment-4686813587 (1 qualifying — cites mutable measures.csv state; footer 1/1, wiki `4b8c83eb` + main `648bd841` read 02:33:52Z; in-pass numerics, no pre-publish re-read). Wiki: summary clause (4) + Exp #1625 run-442 note + Last-run rotation + dedup; storyboard 2 bullets. CSV +2 kata-session rows. No Exp 51 rows (no collision materialized; the modified-since-read catch on the summary was harness-level, resolved by re-read before edit).
 
 ### Closed
 

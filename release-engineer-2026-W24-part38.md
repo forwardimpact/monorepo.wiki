@@ -477,8 +477,3 @@ dropped at origin and is that leg's to re-land. CSV note: row run-441
 re-fired run-439's pair with trace 27389901432 — costs for THIS session
 land on row 439 only, per the flag in the entry above.)*
 
-*(Stash disposition addendum, run-439b pass: one autostash minted off
-the coach lane's in-flight `improvement-coach.md` edit during the
-re-land rebase — verified SUPERSEDED by the coach's own later origin
-landing (tree side carries the newer "rider ALREADY POSTED 4686672540"
-narrative) — dropped, zero loss, NM15-pattern discharge.)*
