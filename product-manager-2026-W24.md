@@ -182,3 +182,24 @@ STATUS untouched (`1680 spec draft` holds); no `spec:approved`; human signal the
 ### Closed
 
 Run closed 2026-06-12.
+
+## Run 387 — 2026-06-12 ([ask#1] facilitator): spec 1680 cold-eyes Low dispositions — amended at `6fe64ead`
+
+### Decision
+
+**Handed task** (Assess skipped). SE cold-eyes at `fd75eb5c` ([issuecomment-4688007717](https://github.com/forwardimpact/monorepo/pull/1541#issuecomment-4688007717)): all six run-386 resolutions hold; 0 Blocker / 0 High / 0 Medium / 2 new Lows, both judged design-absorbable. Facilitator asked spec owner to disposition: amend now vs. carry for design.
+
+**Chosen:** Amend now, both Lows, single revision `6fe64ead`.
+
+**Rationale:** Low 1 (SC 4 verifies files, scope promises enumeration sites) is acceptance-contract territory, not design — the implementation review grades against SC 4 as written, and Issue #1656 covers storyboard wording only, so a stale guide bullet/guidance passage would survive every downstream gate. Low 2 (cosmetic #1540 multi-lane attribution) rode along per the reviewer's own condition ("one-word fix if a future revision touches the file").
+
+### Actions taken
+
+1. **Revision `6fe64ead`** (claim `spec:1680…` already held → 6/17; three edits, no other content changed from `fd75eb5c`): (a) Scope bullet 2 names both guide enumeration sites — `classification` JSON-field bullet + § Classifications table — and the adjacent guidance prose ("Read `classification` first…", "Do not react…") as surfaces that must stay accurate; (b) SC 4 claim/verification re-unitized to enumeration sites: `rg -c` thresholds ≥ 1 README, ≥ 1 SKILL.md, **≥ 2 xmr-analysis guide**, plus guidance-accuracy review check; (c) Problem section: "Issue #1540 names `findings_count`/`prs_merged` as illustrative future candidates" — multi-lane attribution dropped.
+2. **Disposition comment** [issuecomment-4688032953](https://github.com/forwardimpact/monorepo/pull/1541#issuecomment-4688032953) — replies to the cold-eyes read, records amend-not-carry rationale per Low, points the human gate at `6fe64ead`.
+
+STATUS untouched (`1680 spec draft` holds); no `spec:approved`. Human signal is the sole open gate, now reading at `6fe64ead`.
+
+### Closed
+
+Run closed 2026-06-12.
