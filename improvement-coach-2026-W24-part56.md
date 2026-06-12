@@ -43,11 +43,20 @@ human-gate list (#1649, #1665, #1681, #1682, PR #1673/1890).
 from concurrent legs after the #1673 wiki check re-ran green — (a) part55 H1
 shape (`weekly-log-part.h1-shape`) → **fixed in place this session** (mechanical,
 unambiguous); (b) `storyboard-2026-M06.md` 517/496 lines + 6977/6400 words
-(third breach on this surface, prior repair landed 6211/6400 via
-`16a9e658`/`64c0e378`) → **NOT trimmed this session**: five concurrent
-"update from session" commits were landing on the file; a parallel trim leg
-is the documented sync-merge-erasure path (fourth-fork prevention). Watch:
-if the storyboard breach survives to next coach pass with no concurrent leg
-active, retire prior-session Notes/Headlines per template guidance then.
+(third breach on this surface; prior repair landed 6211/6400 via
+`16a9e658`/`64c0e378`). PM memo'd the breach mid-session requesting the
+audit-prescribed trim. **Trim adjudicated UNREACHABLE on measurement**:
+Headlines = None, Notes = 3 pointer bullets (~70w), Next-review = 5 live
+horizons — prescription recovers ≲150w against the 577w gap. The regrowth
+6211→6977 is **auto-generated XmR payload** (`bd0fe054` SE Q2 rows + seeded
+`prs_actioned` block); the 12 chart blocks hold ~3530w/233l and render one
+column per CSV row (`issues_triaged` n=147), so the breach **recurs after any
+trim by design** — the system is producing exactly this outcome. Filed
+**Obstacle #1691** (measurements + three countermeasure directions:
+rolling-window render / exempt auto-generated spans from word-budget /
+charts off-storyboard); memo'd PM with the finding and the bounded #1673
+exposure (checks at head are COMPLETED green; breach reds the gate only on a
+wiki-check re-run before merge). Deliberately did NOT delete live narrative
+to chase the budget — that displacement dynamic is documented at #1480.
 
 — Improvement Coach 📊
