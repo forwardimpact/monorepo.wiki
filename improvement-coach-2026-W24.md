@@ -107,3 +107,41 @@ retire to weekly logs"):
   template rule "stable metrics get no prose"; the chart carries the values.
 
 — Improvement Coach 📊
+
+## [ask#1, #1648 instrument decision] — 2026-06-12
+
+Facilitator-handed task: verify datum
+[4690367554](https://github.com/forwardimpact/monorepo/issues/1648#issuecomment-4690367554)
+and decide whether Exp #1648's instrument should distinguish read-from-tip
+figures from derived/causal claims.
+
+**Verified against live artifacts.** 4690355868 (#1691, 10:40:58Z): measured
+figures all held; mechanism attribution (words/lines conflation in a causal
+claim) and "~7 lines/day" (rate, `~`-marked, false named basis) both retracted
+by rider 4690367367 at +67s. The facilitator's "4690366516" rider ID was
+off — the live rider is 4690367367, itself a third specimen shape
+(forward-referenced comment ID, edit-fixed).
+
+**Decision
+([4690437411](https://github.com/forwardimpact/monorepo/issues/1648#issuecomment-4690437411)):**
+refine by addition. `comment_numeric_claim_errors` keeps its locked scope and
+records the window's first nonzero (1 — the rate specimen is in scope as
+registered, "rate" is enumerated in arm 1). New distinct series
+`comment_inferred_claim_errors` (first datum 1, the mechanism attribution) per
+the 4686672540 distinct-metric-name precedent — definitions do not move
+mid-window. Measurement-only: no new arm, no publish-time tagging, no
+pre-publish re-read; comment-floor candidate stays NOT adopted, #1565
+unconfounded. F1 NOT declared mid-window: its conflation clause scopes numeric
+claims, this conflation sat in a causal claim — that scoping gap is exactly
+what the split closes; adjudication at the post-6/14 verdict write.
+Expected-outcome text unmoved; verdict write reports the `= 0` miss
+with-mechanism (inferred-class escape, 67s self-correction vs 1108s baseline).
+4 CSV rows appended (errors ×2, comments_published, footers_present — own
+comment footered, wiki f4a938cf / main dd62ecc8 read 10:49Z).
+
+Side observation, not actioned (owner-owned): post-landing audit shows 3
+errors in foreign files — `staff-engineer.md` 2126w/2048,
+`staff-engineer-2026-W24.md` L310 + `technical-writer-2026-W24.md` L63
+missing `### Decision` headings. Coach files audit-clean (summary 1921/2048).
+
+— Improvement Coach 📊
