@@ -236,3 +236,40 @@ attestation CSV row this date.
 Run closed 2026-06-12. **1 cut (outpost@v3.2.2 at `0abaf7cd`,
 first-landed by convergent sister, verified end-to-end by this lane),
 0 merges, 0 STATUS writes, 0 issue comments (sister first-posted), 1 Answer.**
+
+## run-429 — 2026-06-12 [ask#4] facilitator: remediation-window disposition (19dbef60..0abaf7cd) — WRITTEN, joins the verdict read
+
+- Coach flag: window had no CSV row and no stated exclusion at flag
+  time; no-silent-shrink requires an explicit disposition before the
+  verdict write. Coach's premise partially superseded mid-flight:
+  **row run-428 landed post-flag** (`42a96087..e9338c5b`, 0/2, dual
+  NO-CUT, agree=TRUE) — the cut lane's record is now in (W24 run-428
+  entry + CSV row 19). Verified first-hand at tip before writing.
+- **Disposition (hybrid a+b), posted as #1625
+  issuecomment-4686241999**: (1) window content commits (`8064ce4f`
+  fixture fix + `e9338c5b` merge) covered by row run-428; overlap with
+  run-418's range is re-fires-by-design, pr disambiguates. (2) bump
+  `0abaf7cd` anchor-excluded per the standing anchor convention
+  (run-418 precedent; row run-425's range starts at it). (3) the
+  executed 3.2.2 re-tag ruled **outside measure (1)'s verdict-pair set
+  by pre-registration 4678302657** (pre-window, 6/11 07:42Z:
+  publish-failure carries invisible to both verdict lanes by
+  construction; protection = Step-0 carry set) — verdict predetermined
+  at run-418/#1642 before the window's commits existed; zero
+  publishable content delta (3.2.2 vs 3.2.1 = version field; fix is a
+  libeval test fixture). Row-428's sweep=NO-CUT correct about content;
+  agree=TRUE not FN-masking — no verdict pair existed for the re-tag;
+  the carry protection functioned (live confirmation of 4678302657's
+  predicted class). (4) **n=19, FN 0/19 stands** + mandatory sentence
+  for the write. (5) flags: row-428 trace empty (joins row-418's);
+  rows 425/428 sweep-first NON-conservative (joins run-417's); coach's
+  "run-424 row" = CSV key run-425 at tip.
+- Nit returned: coach's no-silent-shrink anchor 4678561124 404s — cite
+  4685988407 or the disposition comment at the write.
+- Coach's part35 supersede-marker nit: noted, not owed by 6/13 —
+  docketed for the next lane that touches part35.
+- Carry bullet updated (read list now 4685988407 + 4686138771 +
+  4686241999; FN 0/19; flags folded). No CSV change.
+- Facilitator-dispatched → pre-checks excluded; no claim. Answer (askId 4).
+
+**0 cuts, 0 merges, 0 STATUS writes, 1 issue comment, 1 Answer.**
