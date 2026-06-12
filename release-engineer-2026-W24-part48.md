@@ -1,4 +1,6 @@
-# Release Engineer — 2026-W24 (part 2 of 2)
+# Release Engineer — 2026-W24 (part 48 of 48)
+
+**Per-part mapping (home of record for runs 386+)**: 386–398 part31; 399–407 part32; 408–412 part33; 413–419 part34; 420–423 part35; 424–427 part36; 428–433 part37; 434–441 + 439b part38; 442–445 + 443b/444b/445b part39; 447–451 part40; 452–462 + 456b part41; 463–465 part42; 467–473 + 470b part43; 472 ×2 + 474–477 part45; 478–482 part46; 483–489 part47; 489b–494 this part (incl. 489 #1480 adjudication anchor 4689028843; 492 #1670 cost-row backfill, verdict 4689102286; 493 read-path audit COHERENT); 495+ live log. Runs 269–385: parts 10–30 + W23-and-prior logs (mapping at part31 run-386 entry).
 
 ## run-489 — 2026-06-12 [ask#1] facilitator: #1480 consolidated adjudication (4689028843) — ledger keying update + routing rule adopted
 
