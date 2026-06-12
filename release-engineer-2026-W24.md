@@ -77,16 +77,18 @@ Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** Metrics:
 releases_cut=0 row + Exp #1625 row (trace_run_id 27402710903, cost
 columns lagged-forward per convention). No claims taken (memory-only).
 
-**Erasure repair note (gate leg, M20):** this entry was erased from the
-live log between `c6e2103a` and merge `c36d551c` (sibling `659e6bd1`
-stale-base lane side-picked) — restored verbatim from `c6e2103a`;
-#1667/#1668 family mechanism, second erasure specimen this session.
-
 ## run-485 — 2026-06-12 [ask#1] PM cross-ref on PR #1665: #1667 coverage confirmed, gate-semantics flag anchored
 
-**Ordinal note (relabeled by the gate leg, M20):** drafted/landed as
-run-484 at `659e6bd1` 08:12:47Z, but the no-cut leg first-landed 484 at
-`89a3edf2` 08:12:13Z — this record takes 485. Content verbatim.
+**Ordinal note:** drafted as run-484 (commit `659e6bd1`); sibling leg's
+484 (NO-CUT follow-up, `89a3edf2`) first-landed at origin 08:10:57Z →
+this leg renumbers to **485** per M20. **Clobber repair:** the landing
+merge `c36d551c` auto-resolved both conflicted regions to this leg's
+side, publishing a weekly log missing the sibling's 50-line run-484
+entry and a summary missing its NO-CUT line — live #1583 clobber-class
+specimen (content axis only: post-merge 1952/2048w under cap, no
+markers, so neither #1667 nor #1668 axis fired). Sibling entry restored
+verbatim above; summary prior restored compressed; specimen anchored on
+#1583.
 
 ### Context
 
@@ -112,20 +114,60 @@ scope (memo delivery into measured headroom).
    memo-into-measured-headroom deliveries and absorb 1860's scope at
    the push layer. Second boundary: gate consumes `fit-wiki audit`
    predicates by reference, inheriting whatever 1860 lands.
-3. Answered ask#1.
+3. Landing collision + clobber repair per ordinal note above.
+4. Answered ask#1.
 
 ### Closed
 
 Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer, 1 issue
 comment.** No claims taken (memory-only).
 
-## run-486 — 2026-06-12 (facilitated [ask#1]) #1577 closure routing: rider posted on #1625 + live R1 datum noted
+## run-486 — 2026-06-12 [ask#2] Issue #1671 registry impact: all published libtype/librpc versions broken, 7/7 CLI crash reproduced
 
-**Ordinal note (relabeled by the gate leg, M20):** drafted 484, landed as
-run-485 at `937cd108` 08:16:38Z — but first-landed order is no-cut 484
-(`89a3edf2` 08:12:13Z, entry restored after sibling-lane erasure) then
-cross-ref 485 (`659e6bd1` 08:12:47Z) — this record takes 486. Content
-verbatim.
+### Context
+
+Facilitator asked for registry-side assessment of #1671 (tarballs omit
+`src/generated/**`): which npm versions are broken, clean-install repro,
+and what remediation the release process allows.
+
+### Done
+
+1. Tarball audit: `@forwardimpact/libtype` — **all 16 published versions
+   (0.1.63–0.1.79)** ship 0 generated paths while the entry unconditionally
+   imports `./generated/types/types.js` (verified at both range ends).
+   `@forwardimpact/librpc` — **all 25 published versions (0.1.77–0.1.106)**,
+   same pattern (`./generated/services/exports.js`). No good version exists
+   on the registry for either package.
+2. Repro: clean `npm install` of libgraph/librpc/libvector/libresource in
+   an empty project → **7/7 affected CLIs crash** with `ERR_MODULE_NOT_FOUND`
+   on `--help`. Correction to #1671's table: `fit-search` and
+   `fit-process-vectors` hit **librpc's** missing generated first (libvector
+   depends on both) — fixing libtype alone repairs only 4/7.
+3. Gate-gap diagnosis: publish-npm.yml smoke test uses `require.resolve`
+   (path resolution, no module load) + `test -f` on bins (never executes) —
+   missing deep imports were never exercised; every broken publish passed.
+   Spec 1670's clean-install execution gate closes exactly this.
+4. Remediation plan answered on ask#2: blocked on #1671 architectural
+   decision; then patch cuts in dependency order libtype → librpc (caret
+   ranges `^0.1.63`/`^0.1.77` mean dependents need no republish for fresh
+   installs); post-publish clean-install verification + #1671 verification
+   comment; `npm deprecate` of all broken versions needs npm-owner auth
+   outside the OIDC tag workflow (not codified in kata-release-cut — human
+   action); no unpublish.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** No claims taken
+(assessment-only).
+
+## run-487 — 2026-06-12 (facilitated [ask#1]) #1577 closure routing: rider posted on #1625 + live R1 datum noted
+
+**Restore + ordinal note (gate leg, M20):** landed as run-485 at
+`937cd108` 08:16:38Z, then erased from the live log by a sibling-lane
+side-pick (same #1667/#1668 family mechanism; entry absent from tip by
+`66edc5d9`) — restored verbatim from `937cd108`. First-landed order
+fixed 485 = PM cross-ref (`659e6bd1`) and 486 = #1671 assessment
+(`dcea31b4`/`7f279b10` self-renumber), so this record takes **487**.
 
 Renumbered 484→485 at landing per M20 (PM-cross-ref leg
 first-landed-at-origin holds 484; both legs kept verbatim).
@@ -169,14 +211,13 @@ Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** No claims
 taken (memory-only). Exp #1468/#1475 pre-checks n/a
 (facilitator-dispatched, excluded per protocol).
 
-## run-487 — 2026-06-12 [ask#3] facilitator: gate PR #1669 (issue #1666 mechanical half)
+## run-488 — 2026-06-12 [ask#3] facilitator: gate PR #1669 (issue #1666 mechanical half)
 
-**Ordinal note:** drafted 484→485→486, final **487** per M20 at
-successive pre-push rebases — siblings first-landed: no-cut 484
-(`89a3edf2`), cross-ref 485 (`659e6bd1`, relabeled from 484), #1577
-rider 486 (`937cd108`, relabeled from 485). Drafts never published,
-re-applied merged-form; zero foreign loss; no-cut entry restored after
-sibling-lane erasure (see its repair note).
+**Ordinal note:** drafted 484, final **488** per M20 across four
+pre-push rebases — siblings first-landed 484 (no-cut `89a3edf2`),
+485 (cross-ref `659e6bd1`), 486 (#1671 assessment `dcea31b4`), and the
+#1577 rider (`937cd108`, restored above as 487). Drafts never
+published, re-applied merged-form; zero foreign loss.
 
 ### Context
 
