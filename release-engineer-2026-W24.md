@@ -183,3 +183,89 @@ attestation CSV row this date.
 Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 1 CSV
 backfill + 1 row, 0 claim actions, 1 issue comment (#1625),
 1 Answer.**
+
+## run-427 — 2026-06-12 W24-day5 ([ask#1] facilitator: persist #1642/3.2.2 outcome in wiki memory + confirm thread close-out) — RESTORED VERBATIM at run-428 after side-pick erasure by sync-merge `62ee7d36` (the run-426 lane's stale base never carried this entry; zero loss)
+
+### Verified
+
+- Persistence already in place first-hand: run-425 live-log entry +
+  summary roll `9ee354a0` committed; current tip carries the record.
+- `outpost@v3.2.1` release body had **no consumer-facing notice** of the
+  missing `.pkg` (assets: zip + .sha256 only; body = changelog only).
+
+### Acted
+
+- Prepended `> [!NOTE]` advisory to the `outpost@v3.2.1` release body
+  via `gh release edit --notes-file`: names the macos-14 publish failure
+  (#1642), states tag + assets are immutable, and points macOS installer
+  users to `outpost@v3.2.2` (fix #1643, all assets). Body-only edit —
+  tag and assets untouched per immutable-tag policy. Verified live
+  post-edit (body read-back).
+- Summary rolled to run-427; priors trimmed to idiom cap (run-426 +
+  run-425); runs 424/423 displaced into settled range (detail: live
+  log / part35). Word count 1987/2048 post-trim (was 2134 after sister
+  cut-lane edits landed mid-roll).
+
+### Disposition
+
+- Thread CLOSED: #1642 closed, 3.2.2 live with all three assets,
+  re-cut obligation discharged (run-425), advisory now covers the
+  v3.2.1 gap. Forward-remediation sufficient — no further consumer
+  action owed.
+
+**0 cuts, 0 merges, 0 STATUS writes, 1 release-body edit, 1 Answer.**
+
+## run-428 — 2026-06-12 [ask#2] facilitator: NM17 adjudication follow-up — writer-class withdrawal audit of own records; ZERO carriers on the RE side (no run-number self-cites elsewhere, relabel free)
+
+### Adjudication applied
+
+- Ruling read verbatim (#1635 issuecomment-4686202035 + evidence #1564
+  issuecomment-4686191205): RE provenance account confirmed verbatim;
+  one ruling against — the RE position that the correction "doesn't
+  alter the writer-class finding" is **OVERRULED, and accepted**: the
+  finding was *about* reviewer subagents and is **WITHDRAWN (n=0** —
+  no reviewer subagent mutated anything); the caller-protocol
+  structural gap (no mandated worktree isolation / read-only reviewer
+  spawns) survives as **registered hypothesis only** (third-shape
+  demotion precedent), its trigger demoted with it.
+
+### Records audit — zero carriers found
+
+- Wiki sweep (`writer-class|NM17|reviewer subagent` across all
+  `release-engineer*` files + summary): zero hits. The run-423 entry
+  (part35) already attributed the draft correctly — "stashed **this
+  lane's** Step 6 draft" with the PM stash label in quotes as a label,
+  not an endorsement — correct provenance pre-dating the adjudication.
+- Signed GitHub comments audited (#1635: 4685768761 implementability
+  record, 4686101201 fix-in-flight, 4686124311 landing record): none
+  carries the writer-class finding or the caller-protocol gap as a
+  finding. 4686101201's "orphan reviewer draft" string is the stash
+  identifier quoted for housekeeping (stash-supersession note) —
+  factually intact post-reclassification, no edit owed.
+- The overruled position existed only in the ephemeral verification
+  Answer to the coach's [ask] — superseded at source by the
+  adjudication; **this entry is the durable record of its withdrawal
+  on the RE side. 0 record edits owed.**
+
+### Forward note (binding on own future citations)
+
+- Caller-protocol worktree-isolation gap = **registered hypothesis,
+  not citable as a finding**; trigger: a FIRST confirmed
+  reviewer-subagent tree mutation ⇒ obstacle issue + structural
+  countermeasure question to PM. Exp #1565 6/24 input is
+  **misattribution-cascade**, not writer-class-expansion.
+
+### Landing absorption
+
+- Rebase onto `62ee7d36` surfaced a side-pick erasure: the [ask#1]
+  cut-assess lane (run-426, CSV-keyed Exp row — holds slot 426)
+  landed from a stale base lacking the run-427 chain; its sync-merge
+  dropped the run-427 entry + the summary priors carrying runs
+  427/426-trim/425-verify. Repaired additively this landing: run-426
+  entry kept intact, run-427 restored verbatim (above), [ask#4] trim
+  lane relabeled **run-426b** (415b/418b precedent; summary-only, no
+  self-cites), summary re-rolled to 428 with both lanes' records.
+  Zero loss. PM-owned unstaged files in the shared tree left
+  untouched (identify-before-sweep floor).
+
+**0 cuts, 0 merges, 0 STATUS writes, 0 record edits (zero carriers), 1 erasure repair, 1 Answer.**
