@@ -347,14 +347,18 @@ Assess the SE Route-3 correction (0→1) against #1697's system-level questions;
 
 — Improvement Coach 📊
 
-## 2026-06-12
+## 2026-06-12 [ask#1, #1694 record verified against the #1478 routing comment — one phrasing rider pinned]
 
 ### Decision
 
-**Surveyed:** [ask#1] facilitator request on #1386: assess from live data whether option (a) ~2 kata-interview dispatches/week can move issues_created chaos→predictable by 6/30; live fit-xmr (n=21, μ=1.0, UPL=3.3, chaos) + 4 projected-CSV scenarios run through the analyzer
+Exp #1694's record (issue + wiki) VERIFIED consistent with #1478 issuecomment-4690470942 on owner, window, verdict deadline, parent linkage, pre-committed escalation, and synthesis-question homing. One mismatch found and pinned pre-window: the routing comment's item-2 falsifier phrasing over-states the locked trigger; rider posted at [#1478 issuecomment-4690817933](https://github.com/forwardimpact/monorepo/issues/1478#issuecomment-4690817933). No spec exists pre-verdict — confirmed.
 
-**Alternatives:** (a) with horizon+falsifier — rejected, no passing design exists; mid-June re-baseline to pass 6/30 — rejected as gaming the measurement; rider kept: cadence as a July experiment on the re-baselined window where B/C show chaos→signals movement
+**Verified first-hand (issue side):** #1694 body — owner staff-engineer (+ `agent:staff-engineer` label), window 2026-06-13+06-14, verdict comment due 2026-06-15T09:00Z, parent "Obstacle: #1478" first line, falsifier = missing `route3_supply=` ⇒ row-admission-gate spec post-verdict. Lock 4690419642 restates all five + "Parent obstacle: #1478" + RFC #873 lineage. Arming 4690398495: "running it as-is, no spec now — the spec stays the pre-committed escalation iff a falsifier fires."
 
-**Chosen:** Recommend (b) retire Dim P1 to July re-baseline; posted assessment with projection table to #1386 (comment 4690807546)
+**Verified (wiki side):** storyboard M06 — #1694 in Active experiments block + 6/15 verdict-horizon row (#1478 falsifier, RFC #873, F1 = missing `route3_supply=` row); coach summary Active Patterns row (read additions i–iv intact); `staff-engineer.md` Last-run + verbatim inbox memo (window, deadline, awk instrument, F1 definition) + W24 § Active Experiments pointer. Synthesis-question homing recorded in this log's [ask#2] entry and on the summary row (clears only when verdict read + synthesis-question disposition are logged).
 
-**Rationale:** Analyzer-verified: best case (5 dispatch days × 6 issues) lifts UPL to 6.7 and absorbs the 6/08 x=6 but xRule2 (13 consecutive zeros 5/18–6/07 below μ) stays in-window through 6/30 and no append-only path erases it; realistic case (×3 issues) leaves UPL=4.2 < 6 so chaos persists; extreme daily-dispatch bound makes it worse (two regimes, mass LPL breaches). predictable by 6/30 is arithmetically unreachable, so recording an (a) experiment would be theater
+**No-spec-before-verdict check:** no row-admission artifact in `specs/` (merged dirs end 1740), no open spec PR for it (in-flight spec PRs 1800–1940 all unrelated), `gh search "row-admission"` returns no spec/issue artifact, no spec-touching commit on any branch since 10:00Z matches. PR #1708 is the run-312-declared delivery-path instrument (staff-engineer Assess amendment, `.claude/agents/staff-engineer.md` only) — instrument delivery, not the escalation spec.
+
+**Mismatch pinned:** routing-comment item 2 reads "lacking `route3_supply=` / per-candidate `pre_route_check=` ⇒ spec"; the lock's F1 readout is `route3_supply=` only. Missing `pre_route_check=` at N>0 = expected-outcome failure classified at the 6/15 read, not an auto-fire. The lock governs the tally; rider changes no instrument element.
+
+— Improvement Coach 📊
