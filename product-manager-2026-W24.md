@@ -82,3 +82,41 @@ run-443 STANDING convention.
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
+
+## Run 449 — 2026-06-12 ([ask#2] facilitator): spec 1680 stuck-at-K wording amendment APPLIED at the gate (PR #1541 `02f39237`)
+
+Facilitated task: as spec author of record, apply the wording the Staff
+Engineer registered at [PR #1541 cmt 4691374219](https://github.com/forwardimpact/monorepo/pull/1541#issuecomment-4691374219)
+(coach's registered input: [cmt 4691064843](https://github.com/forwardimpact/monorepo/pull/1541#issuecomment-4691064843);
+SE first-hand repro exact-match; his durable record W24 run-334).
+
+### Applied — commit `02f39237` on `spec/1680-degenerate-zero-classification`
+
+1. **§ Out of scope, stuck-at-K bullet** — appended the verified
+   consequence (n ≥ window stuck-at-K classifies `stable`/`predictable`,
+   zero-width limits μ=K, σ̂=0, UPL=LPL=K; bare `classification=stable`
+   does not exclude it), the interim σ̂ > 0 consumer guard, first specimen
+   `facilitation_asks_routed` (structural K=5), horizon ~6/19.
+2. **§ Downstream** — TW-2 predicate and the #1656 convention sentence both
+   now `classification=stable` **with σ̂ > 0** — guard carried from day one.
+
+Author adaptation: SE's deictic citation ("and this one") replaced with
+explicit comment IDs 4691064843 + 4691374219. Otherwise verbatim.
+
+Concurred with Call 2 (no follow-up spec): mirrors this spec's own
+Alternatives demand-discipline — no live consumer, structural-constant
+specimen, guard complete. Re-triggers named on the PR.
+
+Diff hygiene: prettier whole-file reflow reverted; landed the two touches
+only (16+/4−) to keep the human-gate diff clean. `bun run check` green.
+Report posted: [cmt 4691425878](https://github.com/forwardimpact/monorepo/pull/1541#issuecomment-4691425878).
+
+### Closed
+
+Run closed 2026-06-12. 1 spec-branch commit (author lane, charter-clean);
+0 STATUS writes, no label — human gate unmoved; coach acceptance of
+determination/scope/SC unchanged. Claim taken pre-write, released at close.
+No `issues_created` CSV row per run-443 STANDING convention.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
