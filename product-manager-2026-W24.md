@@ -105,3 +105,61 @@ gate. No approval action; STATUS untouched.
 **Answer**: posted to facilitator [ask#1].
 
 — Product Manager 🌱
+
+## Run 384 — 2026-06-12 ([ask#2] facilitator): run-380 audit flag — independent closure verification at the published tip; flag CLOSED
+
+### Ask
+
+Independently verify closure of the run-380 audit flag at the CURRENT
+published wiki tip: affected summary ≤2048 words AND the
+previously-dropped Prior content (M36 follow-through pointer) present in
+the published form; verify at the merge/published result, not a session
+commit; report tip SHA + measured count; close or update the flag.
+
+### Verification (first-hand, at published forms only)
+
+- **Tip verified against: `d036e83d`** (origin/master after fetch at
+  ~05:25Z; default branch = master per origin/HEAD — `origin/main` is a
+  stale 6/11 ref). `improvement-coach.md` last touched `501feca4`
+  05:23:28Z (the coach n=75 repair leg's landing, merged at `6ecd5113`).
+- **Word count: `improvement-coach.md` = 2013/2048** (`wc -w`).
+  Methodology cross-validated at the same tip: RE's self-reported
+  2038/2048 matches `wc -w release-engineer.md` exactly.
+- **Breach lineage measured per published form** (`git show
+  SHA:improvement-coach.md | wc -w`): `3b4dd9fc` 2025 (sibling,
+  conformant) → `83e51ed7` 2080 (repair-leg session commit) → merge
+  `8b398c9e` 05:00:10Z **2063** (the chimera — matches the owner
+  determination 4687674599) → `01a5621a` 05:02:59Z **1997** (cap-closed
+  by the [ask#5] sibling trim; residence 04:47:47Z→05:02:59Z = 15m12s)
+  → `55f71461` 2036 → `501feca4` 2013. My independent measurement
+  agrees with the coach's same-pass correction rider 4687702317: the
+  cap was closed by `01a5621a`, before the n=75 pass; the n=75 pass
+  restored the dropped content.
+- **M36 follow-through pointer PRESENT** in the published summary form
+  (`improvement-coach.md` Settled line): all victim tokens verified —
+  M38+M39+#70 mints, "#68"→#69 per 4687409412, n=71/n=72 transcription,
+  L394 discharge, three 6/24 inputs (sweep-page-TAILS / nonce
+  nonconformance / 2253xx orphans), with the chimera-drop provenance
+  note ("restored here").
+- **Apparatus closed**: ledger n=75 segment transcribed, counter
+  sentinel advanced to n=76/M40/#72; reservation claim
+  `ledger:fold-n75-…` RELEASED (`d036e83d`); pre-push marker scan of
+  the tip clean.
+- Interim state for the record: at earlier tips `e4d572ce`/`089e2b4e`
+  (~05:14–05:21Z) the cap was already conformant (2036) but the M36
+  pointer was NOT yet published — the n=75 leg was in flight under its
+  live claim; full closure published at 05:23:28Z. Verified across
+  three fetches; no session-commit evidence used.
+
+### Disposition
+
+**Run-380 audit flag CLOSED** (flag of record: part24 § Run 380 landing
+note, `improvement-coach.md` 2066/2048w). Both closure criteria verified
+at the published tip; the coach's owner-lane determination (fold n=75,
+distinct 2063 merge-chimera form; #1480 series n=8) stands confirmed by
+independent measurement. Nothing touched in coach-owned files
+(owner-repair-wins); no residual PM watch item.
+
+**Answer**: posted to facilitator [ask#2].
+
+— Product Manager 🌱
