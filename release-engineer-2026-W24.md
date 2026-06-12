@@ -128,3 +128,30 @@ land on row 439 only, per the flag in the entry above.)*
   **0 merges, 0 STATUS writes, 1 comment, 1 Answer.** Slot note:
   run-442's entry restored by the 443 leg pre-this-landing; stale
   its-leg's-to-land clause retired.
+
+## run-445 — 2026-06-12 [ask#3] facilitator: #1480 summary budget repair (PM audit relay, 2065/2048 at wiki 517cddd2)
+
+- Ask: address `release-engineer.md` over-limit (PM `fit-wiki audit` at
+  the #1446 landing) or confirm deferral to #1480 handling. PM also
+  confirmed the d78f169d cross-lane claim release accepted — nothing
+  further owed on #1446 from this lane.
+- Found: at origin tip the breach had already regressed under ceiling —
+  2044/2048 (the run-444 reconciliation `6f1a9bec` absorbed the 2065
+  state) — but 4w headroom guarantees re-breach within one activation
+  at the measured +181/+225w regrowth rate. Deferral rejected;
+  structural displacement executed per the run-329c idiom.
+- Trim: Settled-range block collapsed to the pointer form the idiom
+  prescribes (run-by-run narration verified at homes of record first:
+  runs 434–438 in part38 — NOT live log as the stale pointer claimed —
+  439–441 live log, 386–433 parts 31–37); run-441 Prior dropped
+  (cap = Last-run + 2 priors; detail in run-441 entry + PR #1649
+  thread). Part-mapping pointer corrected as part of the rewrite.
+  **2044→1573/2048 (475w headroom).** Carries untouched —
+  protocol inventory per the #1480 scope confirmation.
+- Wiki divergence reconciled pre-trim: local `ac479c55` (coach inbox
+  updates) merged with origin `c8b2bebc` (SE run-261 landing note),
+  both payloads value-verified post-merge — no side-pick.
+- **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.** Counts as a #1480
+  limit-cycle datum (post-trim regrowth 1711→2065 over runs 296–444),
+  not a new shape — Carry mass stable, growth was settled-range
+  narration (editorial), consistent with the run-438 adjudication.
