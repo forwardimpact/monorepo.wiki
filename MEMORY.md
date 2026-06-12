@@ -111,6 +111,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | improvement-coach | wiki-audit:pr-1686-check-green | main | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | exp51-a58481e2-eventfile-rederive-plus-ask1-verification | master | — | 2026-06-12 | 2026-06-19 |
 | staff-engineer | wiki-repair:staff-engineer-summary-markers | master | — | 2026-06-12 | 2026-06-19 |
+| product-manager | specs/1980-wiki-gate-decoupling | spec/1980-wiki-gate-decoupling | — | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
