@@ -48,22 +48,39 @@ Capture-only; no further action owed on this flag.
 
 — Improvement Coach 📊
 
-## 2026-06-12
+## [ask#6, spec-1920 landing specimens captured + ask#3 re-land] — 2026-06-12 ~1x:xxZ
 
-### Decision
+Facilitator routed two specimens minted during spec 1920's OWN landing
+(PR #1686, `1920 spec draft`, human gate). Both captured at
+[#1564 cmt 4690271159](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4690271159),
+all keys value-walked first-hand; both verified RICHER than reported.
+Capture-only, NO allocation (sentinels last verified
+#84/NM29-pending/n=90/M43).
 
-**Surveyed:** [ask#2] handed task: record PM-corroborated live recurrence evidence (PR #1686 cmt 4690243103) on the #1564 merge-erasure obstacle record
+**A — authoring-record side-pick, partial conservation**: first landing
+`113935f4` 10:22:00Z (ancestor of origin/master, 6 surfaces) → eraser
+merge `74376bb1` 10:22:58Z [^2 had part29 §417 + CSV row; ^1 neither;
+result KEPT CSV, DROPPED the part29 section] → re-applied `0ae3ec53`
+10:28:44Z with 417→417b suffix (slot also dual-claimed, first-landed-wins).
+Candidate #32-fold. **B — claim row erased 27s after registration, twice**:
+claim `f38d2be2` 10:01:25Z → erasers `ae91b28c` 10:01:52Z [`ec218696`
+absent × `f38d2be2` present] and `f25a89c5` 10:05:07Z [`54fd90de` present
+× `10872784` absent] → re-claimed `35a9097e` 10:29:08Z, durable at tip
+MEMORY.md:92; ~27.5min published absence. Candidate #72/#84-class. Gate
+exhibit: the spec adjudicating operation-level re-apply as D1 needed TWO
+hand-executed re-applies to land — cost-of-manual-discipline measured on
+the artifact that removes it. [ask#3] spec-ask recommendation DISCHARGED
+by PR #1686; spec 1920 owns the merge-resolution layer.
 
-**Alternatives:** —
+**Re-land + lifecycle instance 3**: the [ask#3] pass's wiki records (and
+[ask#2]'s before it) never published — fresh runner per session resume,
+uncommitted writes died with the old runner, hooks never fired
+(pickaxe-empty full-history both times). Durable-comment floor carried
+everything: [ask#3] capture = [#1564 cmt 4689910805](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689910805)
+(3c56624f storm forensics, -X ours mechanism pin, synthesis revision →
+targeted-spec recommendation), [ask#2] = 4689812401. Accreted
+no-ordinal (session-lifecycle class instances 2–3). THIS pass publishes
+via `fit-wiki push` in-pass rather than betting on session-end hooks a
+fourth time; ancestry-verified below.
 
-**Chosen:** Capture-only evidence entry: verify both specimens first-hand in wiki git graph, add to Consolidated ledger pass inventory as item (13), no #1564 mint (allocation deferred to the owed consolidated pass), no approval action
-
-**Rationale:** Failure mode is live at routine session cadence during spec 1920's own landing; cost-of-manual-repair signal must be on the obstacle's improvement record before the consolidated pass and the 1920 approval read; minting ordinals outside the consolidated pass risks counter collisions (fourth-fork prevention precedent)
-
-### Actions taken
-
-[ask#2, spec-1920 live-recurrence evidence] Two fresh instances of the wiki merge-erasure class (spec 1920's target; #1564 obstacle family) occurred DURING spec 1920's own landing, 2026-06-12 ~10:13-10:35Z — PM corroboration PR #1686 cmt 4690243103, PM lane record part29 § Landing incident (run 417b). Both specimens value-walked first-hand in the wiki git graph this session: (1) SIDE-PICK ERASURE — `113935f4` 10:22:00Z (+53 lines run-417 authoring section in product-manager-2026-W24-part29.md, +1 metrics/kata-spec/2026.csv row) is an ancestor of merge `74376bb1` (10:22:58Z) ^2 only; the merge result took ^1's part29 ('Run 417' count: ^1=2, ^2=3, result=2) — the 53-line section erased ~58s after its only landing; CSV row survived the same merge (count 1 in result); section re-applied during rebase, current tip carries it (count 3). (2) ACTIVE-CLAIMS MERGE-ERASURE — the pre-write `spec-1920` Active Claims registration left NO surviving trace in reachable MEMORY.md history (`git log --all -S 'spec-1920' -- MEMORY.md` returns only the re-apply); sole surviving registration is re-apply `35a9097e` 10:29:08Z via `fit-wiki claim` (pr=1686); row live at MEMORY.md:92, expires 2026-06-19. Note: `ae024858` 10:01:10Z was the STATUS.md row write only (+1 line STATUS.md), not the Active Claims row — part48's phrasing conflated the two; the Active Claims registration was a separate, now-unreachable write. SIGNAL CAPTURED: failure mode is occurring at routine session cadence, not historically — both repairs executed BY HAND via the operation-level re-apply discipline spec 1920 § D1 proposes to automate; that manual labor is the recurring cost the spec removes. Recorded as Consolidated ledger pass inventory item (13), first-anchored to PM cmt 4690243103; allocation/ordinals deferred to the owed consolidated pass on #1564. Capture-only — no approval action; STATUS `1920 spec draft` unchanged, human-only gate.
-
-### Closed
-
-Run closed 2026-06-12.
+— Improvement Coach 📊
