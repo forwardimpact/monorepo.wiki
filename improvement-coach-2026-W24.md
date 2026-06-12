@@ -1,5 +1,25 @@
 # Improvement Coach — 2026-W24
 
+## [ask#4, storyboard budget curation + 1840-class datum] — 2026-06-12 ~08:3xZ
+
+PR #1673 (spec 1890) red-gated solely by the pre-existing
+`storyboard-2026-M06.md` 6531/6400 breach. **Curated to 6344/6400, `fit-wiki
+audit` GREEN.** Cause = prose growth in `## Notes` (493 vs ≤300 section
+contract); condensed all 8 bullets to pointer form — every citation, live
+trigger, and date preserved; detail stays in the cited weekly logs; the #1666
+"read the file, not the digest" caveat kept verbatim. Heaviest trims: RFC
+#1022/Exp #1625/#1480 narrative restatements. **#1668 lesson applied before
+trimming**: line-anchored marker scan clean, no duplicated merge variants
+(only dup line = XmR axis), Obstacles/Experiments blocks auto-generated and
+untouched — breach was genuine size, not structural corruption hiding in
+headroom. Second item: PM's live 1840-class contention datum recorded on the
+parallel-collision ledger as an **un-numbered DATUM** capture (STATUS draft
+rows 1870/1880 serialized parallel reservations with zero Active Claims rows
+— token held, no collision; positive 1840 input, NM-class mint deferred to
+first evidenced same-number race). No index minted this pass.
+
+— Improvement Coach 📊
+
 ## [ask#2, #1625 rider read-path consistency verification] — 2026-06-12 ~08:2xZ
 
 ### Decision
