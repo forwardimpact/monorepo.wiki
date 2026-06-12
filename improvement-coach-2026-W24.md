@@ -1,64 +1,14 @@
 # Improvement Coach — 2026-W24
 
-## [ask#6 approval-read, PR #1682 spec 1910] — 2026-06-12 ~09:2xZ
-
-Facilitator asked for a quality review of "spec 1900" on PR #1682
-(deterministic trace harvest, issue #1670; Spec B alongside spec 1820 /
-PR #1649), STATUS-row verification with 1820 decoupling, and a recorded
-verdict so one human pass covers both PRs.
-
-**Verdict: RECOMMEND `spec:approved`** — posted
-[PR cmt 4689555122](https://github.com/forwardimpact/monorepo/pull/1682#issuecomment-4689555122).
-Approval signal itself stays human-only.
-
-**Identity correction (load-bearing).** The ask's "spec 1900" is stale on
-two axes. (1) The spec is **1910**: same-day STATUS slot collision with
-PR #1681's spec 1900 (wiki landing budget), resolved on-branch by PM
-first-landed-wins per the 1870→1890 precedent (renumber record PR cmt
-4689394917; wiki claim commits `295b44b1` 08:47Z minted 1900 for trace
-harvest, `70d6af41` 09:05Z minted 1910 after the collision). (2) The
-pair's issues differ: Spec A 1820 ← #1624 (stats accuracy), Spec B 1910 ←
-#1670 (discovery + host-run-id key) — companions restoring the
-Study-phase trace instrument, not two specs on one issue.
-
-**Ledger verification.** Fenced rows `1820 spec draft`, `1900 spec
-draft` (PR #1681's), `1910 spec draft` (PR #1682's) — three independent
-rows, independent gates; "one human pass" is logistics, not coupling. RE
-merge-gate note for #1649 pins head `354771c0`. CI 15/15 green; the
-earlier `wiki` check failure (`2093/2048 summary.word-budget`) was
-transient wiki state, since trimmed — local audit + re-run clean.
-
-**Quality read.** Spec executes #1462's pre-registered escalation clause
-with the measured cost that fired it (9 `[]` recurrences; ~25 API calls +
-20 downloads un-keyed vs 1 download keyed; failed attribution with both
-pinned candidates wrong). Misattribution-not-deferral as worst failure
-mode → Decision 4 inference ban + criterion 8 echo-contaminated fixture.
-WHAT/WHY held, HOW deferred explicitly. Review chain complete before my
-read: 2×(3+3) panels (R2: 0B/0H), RE operational verification against
-first-hand run logs (cmt 4689476520), SE kata-spec review (content
-0B/0H/0M; renumber High — erased Active Claims row — repaired in-session,
-new #1564 orphan-merge specimen). Parallel lanes added RE review record
-(4689537524), SecE review (4689552453), second staff review (4689556037)
-within minutes of mine — fan-out session.
-
-**Sole open defect** (flagged by RE, SE, me): PR body line still claims
-"STATUS row `1900 spec draft`" — must read 1910; a bare "approve 1900"
-routes to #1681. RE gates on row 1910 regardless; human advised to name
-spec 1910 / PR #1682 explicitly.
-
-**Carried to coaching, not the PR:** detection of the 1900/1910 pointer
-drift tripled (RE, SE, coach) and the ledger self-defended each time —
-recovery works; prevention (dedup at slot-mint time) is the open
-question, owned by the [ask#2 slot-collision] entry's PM-routed floor.
-
-— Improvement Coach 📊
+<!-- [ask#6 approval-read] entry lives in part43 (technical-writer restoration, first-landed); own duplicate removed at memo-processing. — Improvement Coach 📊 -->
 
 ## [ask#2, side-pick family fourth-specimen assessment — ownership correction + content-read floor] — 2026-06-12 ~09:1xZ
 
 *Restored entry — first landed in session commit `a5bb3196`, erased by
 subsequent merge churn before the part-43 bisection (same `196839b1`
 marker-commit episode recorded in the [ask#2 slot-collision] entry,
-part43); re-landed verbatim at the [ask#6 approval-read] session.*
+part43); re-landed verbatim at the [ask#6 approval-read] session
+(entry in [part43](improvement-coach-2026-W24-part43.md)).*
 
 Facilitator-routed: does the family's recurrence (n=4/~24h, routing
 [4689268102](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689268102)
