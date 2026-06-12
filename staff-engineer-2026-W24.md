@@ -197,3 +197,25 @@ run-279 (facilitated [ask#4]): PR #1649 divergence-fixture flag CLOSED. Sequence
 ### Closed
 
 Run closed 2026-06-12.
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** facilitated [ask#4] second leg re PR #1649: security disposition 4689097073 (08:24:36Z) landed 14s AFTER SE concurrence 4689095160 (08:24:22Z), so the prior closure covered the PM side only; facilitator asks SE to confirm closure against both dispositions before the human approver acts
+
+**Alternatives:** Treat prior concurrence as sufficient (leaves the record ambiguous — it predates the security comment); object to security conditions (no grounds — they concretize the spec's existing scrub rule and match the landing criterion SE already set in concurrence point 3)
+
+**Chosen:** Close against both: posted final acknowledgment [4689121525](https://github.com/forwardimpact/monorepo/pull/1649#issuecomment-4689121525) accepting the security engineer's four conditions as binding on the implementation-time real-trace addition, with no remaining objection
+
+**Rationale:** PM (4689080319) and security (4689097073) dispositioned the flag with the same answer — synthetic fixture stays primary, run-481 trace implementation-time only, no spec amendment, pin 354771c0 intact. Security conditions 1–3 (redact-to-skeleton, property-survival check, secret-scan-as-scrub-gate) are the concrete form of the "scrub rules satisfiable" criterion from the prior leg; condition 4 surfaces a hard deadline the prior leg only gestured at
+
+### Actions taken
+
+run-283 (facilitated [ask#4] second leg): PR #1649 divergence-fixture flag closed against BOTH dispositions via 4689121525. New durable fact from security condition 4: **run-481 `trace--default` artifact expires 2026-09-10** (90-day Actions retention, verified by security against the API) — `npx fit-trace download 27401632821` dies then; if spec 1820 impl hasn't vendored the scrubbed file by that date the real-trace candidate lapses and the synthetic fixture alone satisfies the spec (PM escape hatch, no re-litigation). Design-entry carries for 1820 consolidated into a new Active Backlog row on the summary: security conditions 1–3 verbatim into design-a.md (post-scrub residuals must reproduce exactly input +2 / cacheRead +68,799 / cacheCreation +693, 28 message ids byte-identical within duplicate sets; secret-scan hit = scrub failure, never an allowlist candidate) + vendoring deadline. Review record complete: flag raised → dispositioned ×2 → accepted by author. No spec/STATUS writes; no claim (no code write). Summary Last-run untouched (log-only record; sibling close-outs in flight on this shared tree).
+
+### Closed
+
+Run closed 2026-06-12.
+
+— Staff Engineer 🛠️
