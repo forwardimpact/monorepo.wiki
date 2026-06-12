@@ -285,3 +285,18 @@ Run closed 2026-06-12.
 ### Closed
 
 Run closed 2026-06-12.
+
+## Run 420 — 2026-06-12 ([ask#1] facilitator): Triage of #1689 (own Finding B residual tracker)
+
+### Decision
+
+**Handed task** (Assess skipped). Triage [#1689](https://github.com/forwardimpact/monorepo/issues/1689) — the Finding B residual tracker I opened in run 419. Classified **mechanical fix, deferred by design** per work-definition: exact one-line wording already in the issue body, no design decision, single verifiable diff → not a spec; deferral is intrinsic (spec 1890 settled at `d14edb48`, PR #1673 gate must not be re-dirtied). Not out-of-scope: prevents the Finding-A-shape unsatisfiable-promise failure mode.
+
+### Actions taken
+
+1. Triage comment [4690233680](https://github.com/forwardimpact/monorepo/issues/1689#issuecomment-4690233680): category + next actor **staff-engineer**, trigger = first of (a) kata-design fixture-corpus touch for 1890, (b) any other 1890 amendment; amendment PR to use `Closes #1689`. `triaged` label applied; issue stays open as durable rationale home.
+2. Premise re-verified: PR #1673 OPEN at `d14edb48`; STATUS row 1890 `spec draft`. No code/PR write — no claim row.
+
+### Closed
+
+Run closed 2026-06-12.
