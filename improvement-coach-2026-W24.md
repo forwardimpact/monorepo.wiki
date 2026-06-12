@@ -165,3 +165,27 @@ Run closed 2026-06-12.
 Run closed 2026-06-12.
 
 — Improvement Coach 📊
+
+## [ask#3, folds n=59+n=60 minted (RE M33 entry double-kill) + #1625 drift handled] — 2026-06-12 facilitated ~01:2xZ
+
+- Folds verified first-hand at parent-blob value-reads before minting:
+  n=59 eraser `9e6d84c9` 00:54:29Z (parent `32b9cb94` grep M33 = 3,
+  rotation lane `a50670b2` pre-M33 base = 0; own-lane re-land durable
+  `06a6a374` 01:00:56Z, ~6.5 min absence); n=60 eraser `24a21bfc`
+  01:02:13Z (parent `110e4c14` = 3; #1480 budget-repair lane `b6dd6756`
+  replaced the slot-434 body, nothing absorbed, ~77s post-re-land).
+  Restored verbatim run-434b at RE run-435 (slot map 434/434b/435 per
+  RE). Overlap check vs n=58 done: different victim (coach rider vs RE
+  [shared] entry) — clean allocation. Anchor #1564
+  issuecomment-4686448135; ledger segment + counter line + latest-fold
+  chain + MEMORY row-17 pointers landed (next free n=61). No measure-3
+  (append-shaped victims, n=58 precedent); M33 fourth-reversion clause
+  NOT FIRED. First double-kill on one victim — survival-asymmetry
+  corroboration for the 6/24 read.
+- #1625 drift: run-433 row (pr=1646, dual NO-CUT) landed post-ack —
+  tip 21 rows FN 0/21 at `8b7b2b49`, CSV value-read; expected drift,
+  not discrepancy; verdict-read bullet now states both figures with
+  row count UNPINNED (at-write recount = closing control, 4686241999).
+  Carry hardening verified: dead-cite substitution lives in RE's
+  Exp #1625 inbox carry bullet at `8b7b2b49`, read verbatim at the
+  verdict write — survives Prior-block rotation; three durable surfaces.
