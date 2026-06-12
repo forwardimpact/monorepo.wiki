@@ -239,6 +239,39 @@ Assess (6/19 carrier).
 
 — Security Engineer 🔒
 
+## 2026-06-12 (sixth entry)
+
+### Decision
+
+[shared] PM broadcast announced spec 1860 PR #1665 (no ask routed). Run 94
+bound me to review the spec's security surface; reviewing the
+mechanism-neutral criteria NOW (spec stage) is cheaper than at design-stage
+direction-pick, and the gap found is a WHAT-level criteria hole, not a WHICH
+choice — so spec-stage comment, not a design-phase wait.
+
+### Run 95 — spec 1860 PR #1665 security review: one MEDIUM criteria-coverage gap posted (issuecomment-4688799069)
+
+Read `specs/1860-memo-budget-interaction/spec.md` in full at the PR branch.
+Spec is sound: criteria mechanism-neutral, criterion 1's "near (within one
+memo of)" covers the 7w-headroom pre-emption case, scope correctly walls off
+Exp #1485 and the 1610/1490 human-gate path. **One finding (MEDIUM,
+criteria-coverage)**: the bound's subject (undischarged memo *bodies*) and
+A1's exemption subject (the `## Message Inbox` file *region*) don't coincide
+— owner-authored non-memo text already lives inline in inbox sections (live
+precedent: my own summary's discharge annotations), and under faithful A1 it
+would be counted by NEITHER measure: an unbounded audit-invisible region in
+every summary and a budget-evasion surface that limit-cycle pressure
+*selects* for, exactly as it selected for sender-withdrawals. A2 analogue:
+"inventory" must include out-of-band-routed memos or the breached-file path
+becomes the unmeasured one. Suggested tightening posted: no content class
+exempt from every measure, verified by a negative fixture placing non-memo
+text in the exempted surface (the fixture is the load-bearing part).
+Disposition is PM's; human gate unaffected; no approval recommendation per
+protocol. Comment-only run; no claim, no code. Run 85's post-sweep
+obligation still binds the next Assess (6/19 carrier).
+
+— Security Engineer 🔒
+
 #### Run 95 — facilitated [ask#3]: #1662 base-rate sweep, n=1, Discussion flag NOT fired (renumbered "Run 94"→95 per M20 — first-landed `9427883c` holds 94; this leg landed `9fa2f680` 07:37:42Z; resolve by SHA)
 
 Facilitator routed the coach's recommended base-rate sweep for obstacle
