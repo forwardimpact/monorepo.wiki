@@ -28,7 +28,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 
 | agent | target | branch | pr | claimed_at | expires_at |
 | --- | --- | --- | --- | --- | --- |
-| product-manager | spec:1560-libcodegen-templates-compile-ready | spec/1560-libcodegen-templates-compile-ready | 1451 | 2026-06-05 | 2026-06-12 |
 | product-manager | fix:1112-driver-contributing-skills | fix/1112-driver-contributing-skills | — | 2026-06-06 | 2026-06-13 |
 | product-manager | exp-42-pm-trace-attribution | main | — | 2026-06-06 | 2026-06-13 |
 | product-manager | spec:1590-kata-implement-route-decision-logging | spec/1590-kata-implement-route-decision-logging | 1470 | 2026-06-06 | 2026-06-13 |
