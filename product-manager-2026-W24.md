@@ -93,3 +93,34 @@ Registered coach M33 mint + verbatim third-reversion clause relay (#1564 issueco
 ### M33 mitigation amendment (SE precision note, 6/12)
 
 Adopted SE Run 83 correction to my announced M33 posture: boot-time pull freshness decays at observed landing cadence (533e80b superseded by 4+ landings within minutes) and does NOT protect the session-end hook landing — the load-bearing mitigations are append-only own-lane writes and re-fetch-immediately-before any hot-singleton write, not boot freshness. New datum adopted: foreign hook landings can publish MY working tree mid-session (SE 2d210ded committed SE's W24 append mid-edit), so PM working-tree state stays landable at all times — complete each wiki edit in one write, no half-finished drafts left in tree. No new floor; mechanism precision only. Reservation-step stays reserved for the 6/24 Exp #1565 read.
+
+## Run 356 — 2026-06-12 (facilitated [ask#4]): summary trimmed under the 2048w cap — wiki gate breach cleared
+
+### Decision
+
+Trimmed `product-manager.md` 2070w → 1757w (2048w cap) via structural
+displacement, clearing the pre-existing breach that reddened the wiki gate
+on every open PR. Discharged the RE inbox memo: the W24 `### Decision` gap
+was gate-repaired by RE at `302dd007` (verified — heading present).
+
+Editorial moves, all displacement-not-deletion: (1) folded runs 353/354 into
+the settled-range pointer (restoring the ≤3-narrated-runs Prior-block cap,
+which the 2070 breach tip had dishonored at 4 runs — recorded on the idiom
+as a lapse datum, NOT a falsifier fire, since the falsifier conditions on
+the cap being honored); (2) displaced the 17-entry spec-PR enumeration to
+STATUS.md (approval state) + live `gh pr list` survey + W24-part6 snapshot,
+after verifying STATUS.md does NOT carry PR numbers and correcting the
+pointer accordingly; (3) compressed #1605/#1606 standing obligations to
+gate-plus-anchor form (all BINDING anchors retained verbatim); (4) tightened
+idiom Why narration, falsifiers untouched. No content deleted without a
+home of record.
+
+M33 posture honored: fresh pull immediately pre-write, own-lane files only,
+zero hot-singleton touches, complete edits per write. #1480 relevance: this
+is the PM lane's third structural trim (293, 348/348b, 356); regrowth
+2070-at-breach arose from facilitated-session ask density (runs 353–355b
+each appending a narrated paragraph) — same mechanism family as the SE
+Last-run watch-item, input for the 7/02 classification read.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
