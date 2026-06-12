@@ -2,12 +2,9 @@
 
 Prior month: [storyboard-2026-M05](storyboard-2026-M05.md).
 
-> **Note — 2026-06-07:** The measurement-system change-control / metric
-> redefinition subsystem has been removed from the Kata system; the 11 metrics
-> are now fixed and their XmR baselines no longer change. Any target framing
-> below that rests on "measurement-system grounds" or canonical-11
-> *redefinition* is superseded. ("Canonical-11" elsewhere simply names the
-> 11-metric set, which remains.)
+> **Note — 2026-06-07:** Metric redefinition removed; the 11 metrics and XmR
+> baselines are fixed. "Measurement-system grounds" framings below are
+> superseded ([retired note](improvement-coach-2026-W24.md)).
 
 ## Challenge
 
@@ -69,15 +66,15 @@ _Status legend:_ ⚙️ NEW (this period) · ⚙️ RUNNING (active experiment i
 _The measured state as of the last storyboard review. Updated daily using data
 from wiki/metrics/. Always numbers, not narratives._
 
-**Last updated:** 2026-06-04 W23 (June planning storyboard, 5-of-5 lanes).
+**Last updated:** 2026-06-12 W24-day5 (coach validation pass, #1692).
 
-**Status mix:** 1 predictable (TW `summary_corrections` n=53) / 9 signals_present / 1 insufficient_data — unchanged 4 days.
+**Status mix:** 0 predictable / 10 signals_present / 1 insufficient_data — TW `summary_corrections` flipped 6/12 (#1692); zero predictable dimensions remain.
 
 ### Headlines
 
 _Status changes since the last storyboard update._
 
-None.
+- TW `summary_corrections` `predictable`→`signals_present` (n=52→65, μ 2.2→1.9, UPL→7.8): limit-recomputation flip — W24 favorable zero-run tightened limits; 5/15–5/17 cluster (9/8/9) breaches retroactively; latest=0, no new-point breach. Coach-validated via live `fit-xmr`. Obstacle #1692.
 ### product-manager
 
 #### issues_triaged
@@ -86,17 +83,17 @@ None.
 ```
    UPL 2.4 ┬                 ●        ●                                                                                                                                                     ●                                                  ●                                                                                                                                            ●                                                                        
            │                                               ·           ·                                                                                                                                                                                                                                                  ·                                                                                                                                          
- +1.5σ 1.5 │           ·           ·                    ·        ·                 ·           ·     ·                                            ·                 ·              ·     ●     ●  ●  ●  ●  ●  ●  ●  ●     ·  ·  ·           ·              ·  ·  ·                       ·        ·  ·  ·                                               ·     ·  ·  ·     ●  ●  ●  ●  ●  ●     ●  ●  ●        ·  ·  ·  ·  ·     ·  ·  ·     ·     ·  ·  ·     ·  ·   
+ +1.5σ 1.5 │           ·           ·                    ·        ·                 ·           ·     ·                                            ·                 ·              ·     ●     ●  ●  ●  ●  ●  ●  ●  ●     ·  ·  ·           ·              ·  ·  ·                       ·        ·  ·  ·                                               ·     ·  ·  ·     ●  ●  ●  ●  ●  ●     ●  ●  ●        ·  ·  ·  ·  ·     ·  ·  ·     ·     ·  ·  ·     ·  ·  ·
      μ 0.6 ┼                                                                                                                                                                                                                                                                                                                                                                                                                                                         
--1.5σ -0.3 │  ·  ·  ·     ·     ·        ·  ·  ·  ·  ·        ·     ·     ·  ·  ·     ·  ·  ·     ·     ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●     ·  ·  ·  ·  ·     ·  ·  ·  ·     ·                                ·           ·  ·  ·        ·  ·  ·           ·  ·  ·  ·  ·  ·  ·     ·  ·           ·  ·  ·  ·  ·     ●  ●  ●  ●  ●  ●  ●  ●  ●     ·           ·                                ·  ·                 ·           ·     ·           ·        ·
+-1.5σ -0.3 │  ·  ·  ·     ·     ·        ·  ·  ·  ·  ·        ·     ·     ·  ·  ·     ·  ·  ·     ·     ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●     ·  ·  ·  ·  ·     ·  ·  ·  ·     ·                                ·           ·  ·  ·        ·  ·  ·           ·  ·  ·  ·  ·  ·  ·     ·  ·           ·  ·  ·  ·  ·     ●  ●  ●  ●  ●  ●  ●  ●  ●     ·           ·                                ·  ·                 ·           ·     ·           ·         
            │                                                                                                                                                                                                                                                                                                                                                                                                                                                         
   LPL -1.2 ┴                                                                                                                                                                                                                                                                                                                                                                                                                                                         
 
    URL 2.2 ┬                 ●  ●     ●  ●                                                                                                                                                  ●  ●                                                  ●                                                                                                                                                                                                                  
-           │           ·  ·        ·                    ·  ·  ·  ·  ·  ·  ·        ·  ·        ·  ·  ·  ·                                         ·  ·              ·  ·           ·  ·  ·                             ·  ·        ·        ·  ·           ·        ·                    ·  ·     ·        ·              ·  ·                          ·  ·  ·        ·  ·                 ·  ·        ·     ·              ·  ·        ·  ·  ·  ·        ·  ·     ·
+           │           ·  ·        ·                    ·  ·  ·  ·  ·  ·  ·        ·  ·        ·  ·  ·  ·                                         ·  ·              ·  ·           ·  ·  ·                             ·  ·        ·        ·  ·           ·        ·                    ·  ·     ·        ·              ·  ·                          ·  ·  ·        ·  ·                 ·  ·        ·     ·              ·  ·        ·  ·  ·  ·        ·  ·      
      R 0.7 ┼                                                                                                                                                                                                                                                                                                                                                                                                                                                         
            │                                                                                                                                                                                                                                                                                                                                                                                                                                                         
-       0.0 ┴     ·  ·                       ·  ·  ·  ·                       ·  ·        ·  ·              ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·        ·  ·  ·  ·        ·  ·  ·                 ·  ·  ·  ·  ·  ·  ·        ·  ·     ·  ·           ·  ·     ·  ·     ·  ·  ·  ·  ·  ·        ·     ·  ·     ·  ·  ·  ·        ·  ·  ·  ·  ·  ·  ·  ·           ·  ·        ·  ·  ·  ·  ·        ·  ·     ·     ·  ·  ·  ·        ·  ·              ·  ·        ·   
+       0.0 ┴     ·  ·                       ·  ·  ·  ·                       ·  ·        ·  ·              ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·        ·  ·  ·  ·        ·  ·  ·                 ·  ·  ·  ·  ·  ·  ·        ·  ·     ·  ·           ·  ·     ·  ·     ·  ·  ·  ·  ·  ·        ·     ·  ·     ·  ·  ·  ·        ·  ·  ·  ·  ·  ·  ·  ·           ·  ·        ·  ·  ·  ·  ·        ·  ·     ·     ·  ·  ·  ·        ·  ·              ·  ·        ·  ·
               1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99100101102103104105106107108109110111112113114115116117118119120121122123124125126127128129130131132133134135136137138139140141142143144145146147
 ```
 
@@ -360,6 +357,7 @@ cited weekly-log entry._
 ### Active
 
 <!-- obstacles:open Do not edit. Auto-generated. -->
+- #1691 Obstacle — storyboard budget structurally below auto-generated XmR payload; chart width grows with every CSV row, so the breach recurs after any narrative trim
 - #1670 Obstacle — per-participant trace harvest is operationally costly: fit-trace runs matches workflow names only, and in-progress hosts defer cost rows indefinitely (9 RE recurrences, 4 cost rows owed)
 - #1668 Obstacle — sync-merges publish raw conflict markers to wiki origin; budget audit rules cannot see structural corruption (markers count as words, not findings)
 - #1666 Obstacle — fit-wiki boot digest omits standing carries and labeled experiment issues; On-Boot Routing level 2 is structurally dead
