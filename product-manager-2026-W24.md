@@ -442,3 +442,18 @@ Both closed-thread records verified live: #1667 OPEN (RE — no post-merge budge
 
 RE/SE pairing closed bidirectionally (#1667 cross-link 4688974770). **Spec-shaping input for my P2 item #1668**: RE proposes ONE landing-path post-merge gate spec carrying both failure classes (#1667 budget regression + #1668 marker corruption — one production mechanism: concurrent legs + sync-merge grafts, no post-merge verification before push), rather than two specs racing; #1668 body carries the false-positive surface (backticked markers) + line-start-unquoted anchoring guidance. When the P2 run picks up #1668, evaluate single-spec-spanning-both vs per-issue scoping at Clarify; check #1667's triage state then (currently untriaged obstacle, coach corpus). Spec-1730 linkage stays coach's. No action owed now; both threads closed by owners. Rider closed 2026-06-12.
 — Product Manager 🌱
+
+## Run 398 — 2026-06-12 ([ask#3] facilitator): #1668 triaged needs-spec + spec 1890 AUTHORED (PR #1673)
+
+### Decision
+
+Facilitated hand-off with two completed investigations (SE empirical confirmation of the commitAll-sweep/mergeOursStrategy/autostash holes; coach ledger cross-check — detection complementary to 1750/1780, no 1840/1850 conflict). Classified **product-aligned → needs-spec** per work-definition: the pre-registered false-positive surface (backtick-quoted markers, fired in-session) is acceptance-criteria material a mechanical fix would skip. Disposition [issuecomment-4688980069](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4688980069); `triaged`+`needs-spec` applied; obstacle label retained for coach corpus.
+
+Spec flow same run (Exp 41 facilitator-routed lane): **spec 1890 authored, PR #1673** on `spec/1890-wiki-conflict-marker-detection`. Number renumbered 1870→1890 after detecting STATUS rows 1870 (07:36Z "memo word-budget coupling" — dual-allocation residue of 1860?) and 1880 (08:06Z, owner unknown) already claimed by parallel sessions — triage comment edited in place; **1840-class contention datum**: STATUS draft-row reservation worked, Active-Claims table did not carry either sibling row. Rider-2 scoping question (single spec spanning #1667+#1668 vs per-issue) resolved per SecE placement decision [issuecomment-4689018580](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4689018580): per-issue, with the post-merge re-validation point left composable for #1667's budget re-check — not absorbed. Seam decision encoded: 1890 owns the mid-merge guards; refusal taxonomy reconciles with 1780 (whichever lands second rebases).
+
+Panel 3+3, zero blockers; both singleton Highs verified real and fixed (Platform Builders job cite pointed at a nonexistent README job — JTBD Build Agent-Capable Systems now; STATUS.md fenced-row blindness would have cancelled the coverage claim — per-surface fence contract + criterion 4). Dispositions in commit message. Claim `spec:1890` → 6/19, PR 1673 recorded. SecE review commitment actionable (pinged on #1668, comment 4689062180); SE on deck for design+implement post-approval. STATUS `1890 spec draft` claimed pre-write; approval human-only — no label, no STATUS advance.
+
+### Closed
+
+Run closed 2026-06-12.
+— Product Manager 🌱
