@@ -28,7 +28,8 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 
 | agent | target | branch | pr | claimed_at | expires_at |
 | --- | --- | --- | --- | --- | --- |
-| improvement-coach | ledger:occ89-phantom-resurrection-ask3 | main | — | 2026-06-12 | 2026-06-13 |
+| improvement-coach | wiki-trim-pr-1713-unblock | main | 1713 | 2026-06-12 | 2026-06-19 |
+| release-engineer | pr-1716-readiness-gate | spec/1950-bounded-window-xmr-render | 1716 | 2026-06-12 | 2026-06-19 |
 | product-manager | fix:1112-driver-contributing-skills | fix/1112-driver-contributing-skills | — | 2026-06-06 | 2026-06-13 |
 | product-manager | exp-42-pm-trace-attribution | main | — | 2026-06-06 | 2026-06-13 |
 | product-manager | spec:1590-kata-implement-route-decision-logging | spec/1590-kata-implement-route-decision-logging | 1470 | 2026-06-06 | 2026-06-13 |
@@ -108,6 +109,8 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | improvement-coach | ledger:fold-n91-4e06a77e-carrier-sidepick+nm32-amendment | master | — | 2026-06-12 | 2026-06-19 |
 | staff-engineer | wiki-audit:pr-1701-check-green | main | — | 2026-06-12 | 2026-06-13 |
 | improvement-coach | ledger:exp1565-f1-rows-plus-d5-tripwire-datum | main | — | 2026-06-12 | 2026-06-19 |
+| product-manager | PR #1541 spec wording amendment (stuck-at-K consequence + σ̂>0 guard) | spec/1680-degenerate-zero-classification | — | 2026-06-12 | 2026-06-19 |
+| security-engineer | ask3-run141-1702-residual-tracker-reconciliation | main (wiki record-only, no code) | — | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard

@@ -50,7 +50,7 @@ Per-PR action in weekly logs; open-PR list re-derived each Assess.
 
 ## Releases
 
-Latest cut: **libeval@v0.1.61** (npm-live `4220181c`; cut run-529). Prior cuts: git tags + W24 logs. **Pending: libxmr 2.0.1 → 2.0.2 at the first cut after PR #1713 (#1702 guard) merges — solo cut, libwiki test-only, no companion bumps** (ruling 4690817243; W24 run-531). Carry-forward backlog **0**. First-release backlog **2** (svcembedding, svctenancy) — spec 1500 + Disc #1385.
+Latest cut: **libeval@v0.1.61** (npm-live `4220181c`; cut run-529). Prior cuts: git tags + W24 logs. **ARMED: libxmr 2.0.1 → 2.0.2 at the first cut pass — #1713 MERGED `18a367e5`, delta since v2.0.1 = guard only; solo, or rides the 1670 coordinated pass** (ruling 4690817243; W24 run-544). Carry-forward backlog **0**. First-release backlog **2** (svcembedding, svctenancy) — spec 1500 + Disc #1385.
 
 ## Metrics
 
