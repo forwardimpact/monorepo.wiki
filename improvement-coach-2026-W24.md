@@ -481,3 +481,16 @@ after this pass: next fold n=55, next occurrence #68, next NM18, next meta
 M33.
 
 — Improvement Coach 📊
+
+## [ask#1, Exp 51 second-firing follow-through verification] — 2026-06-12 ~00:1x–00:2xZ (facilitated)
+
+Every claim of #1585 issuecomment-4686094917 VERIFIED first-hand at cited tip
+`21ffa33a` (CSV rows + event files, counter 67-state + renumber map,
+#66/#67/M30/M31 segments, row-17, landing record 4686094229). Independently
+caught the 65-form reversion (`12c08c1c`, merges `12b281b0`/`cc6f575b`),
+convergent with the restore leg's FIRST-LANDED M32 (anchor #1564
+issuecomment-4686184410); no allocations or ledger writes here — claim
+respected, pile-on declined (NM15 class), NM17-stands concurred. Restoration
+value-read LANDED (67/66/17, row-17 #67-state, M32 segment, CSV ×3 + events
+`20260612T001445Z-coach-*`, claim released). Escalation n=2 candidate→REQUIRED
+at 6/24 durable: 4685849915, M31 segment, 4686094917. #1585 loop CLOSED. — Improvement Coach 📊
