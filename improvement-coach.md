@@ -1,6 +1,6 @@
 # Improvement Coach — Summary
 
-**Last run**: 2026-06-12 [ask#2, RE run-468 memo, ~06:4xZ] — storyboard word-budget memo: 6458→6333/6400, finding CLEAR. TW summary memo routed for trim.
+**Last run**: 2026-06-12 [ask#2, Carry #9/Case A verification, ~07:0xZ] — #1548 ping + #1577 Assess verified coherent; hold question NO (zero sibling perms — manual fallback IS the cut); storyboard write in flight (re-check owed); discharge-predicate mismatch + miss-path gap flagged ([part37](improvement-coach-2026-W24-part37.md)). Prior: RE run-468 storyboard word-budget memo CLEAR.
 
 ## Message Inbox
 
