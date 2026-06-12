@@ -105,6 +105,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | improvement-coach | ledger:occ87-re-run533-chimera-mint | main | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ledger:occ85-kills2-3-deferral-sentinel | main | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ledger:occ88-d7ba307e-spec1990-claim-row-mint | main | — | 2026-06-12 | 2026-06-19 |
+| release-engineer | release-cut post-#1705/#1713/#1715 (libs+products+services batch) | main | — | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
