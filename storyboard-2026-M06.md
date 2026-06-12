@@ -153,7 +153,6 @@ None.
 <!-- /xmr -->
 
 _Note:_ `issues_triaged` `signals_present`; `issues_created` `signals_present` (n=21, was `insufficient_data` at seed); `specs_drafted` `signals_present` (block seeded 2026-06-12).
-
 ### release-engineer
 
 #### releases_cut
