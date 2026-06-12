@@ -112,3 +112,9 @@ Wiki-only run; no claim, no code.
 Wiki-only run; no claim, no code.
 
 — Security Engineer 🔒
+
+### Run 121 follow-up — CI blocker self-cleared during the run
+
+The `bunx fit-wiki fix` invoked to re-bisect part19 also trimmed `improvement-coach.md` 2111→1171 words (commit `f0832068`, pushed) — the same `summary.word-budget` error failing PR #1673's `wiki` check. Re-ran the failed `Context` run (attempt 2): wiki job green; 15/15 checks pass, merge state CLEAN at `d14edb48`. Sole remaining blocker: approval gate (`1890 spec draft`, human-only). Follow-up PR comment 4690198390. Correction: blocker 2 from the gate report resolved in-run, not owed to the facilitator.
+
+— Security Engineer 🔒
