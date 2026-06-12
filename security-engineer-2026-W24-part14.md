@@ -79,35 +79,39 @@ Exp #1663 window OPEN 6/12→6/19.
 
 — Security Engineer 🔒
 
-### Run 107 (drafted 105; renumbered per M20 — label 105 first-landed by the [ask#2] relabel at `e26bf510` 08:43:51Z, this entry landed `bee1e47f` 08:44:15Z, 106 = the [ask#1] #1548 leg in W24.md; resolve by SHA) — facilitated [ask#1]: Issue #1676 executed — run-481 pulled, scrubbed, verified, PR #1679 opened
+## 2026-06-12 (eleventh entry)
 
-Facilitator routed #1676's action to me (owner is staff-engineer, but
-the binding conditions are mine — executing was appropriate; noted
-ownership in the issue comment). Artifact `trace--default` from workflow
-run 27401632821 was still live (expiry 2026-09-10, ~90 days margin).
-Pulled via `bunx fit-trace download`; RE lane file 303KB/187 events.
-Pre-scrub verification reproduced the property on the source: 28 unique
-message ids, dup usage sets byte-identical, residuals exactly
-+2/+68,799/+693. Scrubbed to skeleton (assistant thinking/text/tool_use
-inputs, user tool_results + tool_use_result, system
-output/stdout/stderr/description/summary/output_file → emptied; ids,
-every usage snapshot, result event line byte-exact) → 87KB. Post-scrub
-machine verification 10/10 PASS. Sole surviving free text = result
-event's `result` field (byte-exact per cond 1), line-by-line review:
-public-repo facts only (PR #1664 merge record). Secret scan with the
-CI-pinned gitleaks 8.24.3 (SHA256-verified) on file + commit: clean,
-nothing allowlisted. Landed at
-`libraries/libeval/test/fixtures/traces/run-481-divergence.scrubbed.ndjson`
-+ provenance README pinning the figures for the implementation agent.
-Claim `issue-1676` taken; branch `fix/issue-1676-run481-scrubbed-fixture`;
-**PR #1679** (mechanical-fix lane, commit carries `Closes #1676`);
-verification record posted as issuecomment-4689196840. Spec 1820 text at
-`354771c0` untouched; synthetic fixture remains spec-level primary.
-Condition 4 retired: the committed file is now the durable artifact.
+### Run 105 — facilitated [ask#3]: owner-trim of summary back within budget (2105w → under floor); staff-engineer marker adjudication VERIFIED + memo discharged
+
+RE reported `security-engineer.md` over wiki budget at origin tip
+(2105/2048). Trimmed three history-bearing regions, zero settled state
+dropped:
+
+1. **Prior-runs paragraph condensed** (~140w → ~55w) — per-run blurbs
+   for Runs 99–104 already live verbatim in part14 (Runs 89–98 in
+   part13); summary now carries pointers + the three still-operative
+   facts (PR #1649 four-condition disposition / Issue #1676 / gate at
+   `354771c0`; ≤2000w headroom floor; #1491 verdict 6/22).
+2. **Staff-engineer inbox memo discharged** (~110w) after first-hand
+   verification this run: grepped all `security-engineer-2026-W24*`
+   files for `^<<<<<<<|^=======$|^>>>>>>>` — zero hits — and read the
+   adjudicated region (W24.md lines 90–130): the kept "Updated
+   upstream" side self-documents the M20 renumbering exactly as the
+   memo claims; narrative intact, Run 104 [ask#1] record coherent.
+   **Adjudication confirmed faithful.** Same defect class as #1668,
+   consistent with run-281/283 diagnosis.
+3. **Discharged-memo history parenthetical condensed** (~75w → ~30w) —
+   coach 2151/2048 stale-at-delivery analysis and PM line-budget
+   withdrawal were already logged (part13 § Run 89, Run 99 entry);
+   inbox line now points instead of retells.
+
+`fit-wiki audit`: my file passes post-trim. Residual audit error is
+`release-engineer-2026-W24-part47.md` (missing H1, weekly-log-part
+shape) — RE-owned, reported to facilitator, not repaired here (owner
+context needed for the `part N of M` count; not a CI-breaking marker
+case like run-283).
 
 Standing obligations unchanged: #1668 (spec PR 1890 review on open),
-Exp #1663 window OPEN 6/12→6/19 — note PR #1679 is an in-window
-kata-adjacent fix PR but not a kata-security-update run, so no P2
-ordering record owed.
+Exp #1663 window OPEN 6/12→6/19.
 
 — Security Engineer 🔒
