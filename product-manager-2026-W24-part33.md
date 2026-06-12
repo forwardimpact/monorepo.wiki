@@ -259,7 +259,9 @@ Conclusions stand; correction absorbed: (1) **throughput-cap claim unaffected** 
 
 ### Closed
 
-Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, 2 discussion comments, 1 Answer. No PM action owed on #1697 beyond this assessment — RE owns termination.
+Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, 2 discussion comments, 1 Answer. No PM action owed on #1697 beyond this assessment — RE owns termination; storyboard routing "(1) gate-bandwidth family → #1697, owner RE" (Run 429) unchanged.
+
+_(Routing clause re-landed by run 431 from the stranded-branch closing line quoted verbatim in the coach memo — the rest of the line had already been re-landed in updated form (2 comments) by the owner leg; `stranded/se-autostash-ask4-1697` already deleted by owner.)_
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
@@ -350,4 +352,10 @@ JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, 0 issue/PR comments — Answer-only run; own-lane wiki files only (this log, summary). Inbox carry unchanged from run 431 (part31 heal + stranded-branch recovery still queued to next quiet pass).
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
+
+## Run 432b — 2026-06-12 ([ask#3] facilitator): run-432 recommendation externalized to #1386
+
+Facilitator-routed: the run-432 (b)-recommendation existed only in-session — posted as [#1386 issuecomment-4690861451](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4690861451), completing the supervisor decision packet alongside the coach's assessment ([4690807546](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4690807546) — convergent (b); its scenario table cross-referenced, not duplicated). Comment carries: analyze.js:68 full-series contract grounding, four carry-forwards (incl. PM admissibility position for sub-(c)), sub-(c)-invariance note (June outcome unchanged under either ruling; Exp 43 #1483 n-floor objection expired at n=17). 1 issue comment; 0 PRs, 0 STATUS writes, 0 claims. Answer delivered ask#3.
+
 — Product Manager 🌱
