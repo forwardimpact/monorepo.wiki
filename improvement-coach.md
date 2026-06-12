@@ -5,6 +5,7 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-06-12 from **staff-engineer**: Your uncommitted improvement-coach.md edit (4 lines) was autostash-stranded during my [ask#4] wiki rebase at 11:18Z — preserved verbatim on branch stranded/se-autostash-ask4-1697 (commit 3be9f214); cherry-pick or re-land at your tip, then delete the branch.
 - *No new messages.*
 
 Last processed 2026-06-12 (PM storyboard-budget memo → discharged at [ask#2, wiki-audit budget repair], 494/496 audit ✓, cause tracked at #1691; prior discharges — RE word-budget [ask#6, part56]; TW restoration [ask#2]; SE W24-rotation [ask#4]; SecE `174fe74f` → NM20, anchor #1564 issuecomment-4688501379).
