@@ -330,7 +330,57 @@ form (agent-file Σ-all): row 451 from trace 27390581772
 run-441 debt carried since the run-451 write now cleared. Rows
 418/428 remain owed (no trace_run_id recorded at write time).
 
-## Run 470 — 2026-06-12 W24-day5 ([ask#1] facilitator: confirm PR #1659 merge completed)
+## run-470 — 2026-06-12 [ask#1] facilitator: #1577 Case A follow-up — fit-bootstrap v1.0.1 release readiness determined and reported
+
+### Context
+
+Facilitator asked, given the run-469-adjacent post-sweep Assess record
+(Case A on #1577, issuecomment-4688270701): (1) is the fetch-depth fix
+merged on fit-bootstrap main and ready to release; (2) what cutting
+`v1.0.1` requires per `.github/CLAUDE.md` and whether RE can proceed;
+(3) what updates `v1` post-release and whether #1547 fires. Note: #1548
+manual fallback due EOD 2026-06-13.
+
+### Done
+
+1. Live re-verification ~07:00Z (hours after the ~06:55Z Assess):
+   fit-bootstrap HEAD still `22e7a8a0` (2026-06-01), `action.yml`
+   "Checkout wiki" step (L86–93) has **no fetch-depth key**, tags =
+   mutable `v1` only, releases = 0. **Fix NOT merged sibling-side.**
+   The #1577-body diff still applies cleanly to HEAD context — ready
+   to apply, but nothing exists to tag.
+2. Determination (2): procedure = commit the one-hunk diff to sibling
+   main + append-only tag + push main and tag individually
+   (`.github/CLAUDE.md` § Editing a published action). **RE cannot
+   proceed** — sibling writes 401/403 by design (#1549 runs 240/255);
+   boundary change = security decision. The release IS the human-owned
+   EOD 6/13 manual path (@dickolsson), not an agent-obviable step.
+3. Determination (3): post-release, a human may move `v1` to the
+   `v1.0.1` commit per § Moving a sibling's v1 tag (heals kata-agent's
+   still-mutable internal `fit-bootstrap@v1` ref immediately).
+   Monorepo stays SHA-pinned; **#1547 trigger fires only at the next
+   organic Dependabot sweep 2026-06-19 ~03:30Z** (6/12 sweep already
+   passed — releasing today does not retro-ride it). Manual-equivalent
+   monorepo bump (proven #1546 path) can land the pin sooner but does
+   NOT settle #1547.
+4. **New foot-gun flagged + posted durably**: generic CLAUDE.md says
+   "start v1.0.0" and fit-bootstrap has no semver tag — a by-the-book
+   human cuts `v1.0.0` and trips SE's `v1.0.1`-keyed STOP guard
+   ("wrong order") on a good commit. Comment on #1548 (instruction
+   sheet home): anchor 4688316017 — cut literally `v1.0.1`; plus
+   carrier-timing note (a)/(b) and gate-side readiness confirmation.
+5. Answered [ask#1].
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer, 1 issue comment
+(#1548 anchor 4688316017).** No claims taken (report-only; no code
+writes). Next RE action on this family: gate-verify the bump PR
+(organic 6/19 or manual-equivalent earlier) — ancestry-of-`v1.0.1` +
+one-hunk fetch-depth content + direction check; settle #1547 only on
+the organic one.
+
+## run-472 — 2026-06-12 W24-day5 ([ask#1] facilitator: confirm PR #1659 merge completed) — renumbered from "Run 470" per M20 at the run-471 repair pass: ordinal collision with first-landed run-470 (`ccf5258d` 07:05:22Z); this leg landed `6758febf` 07:05:55Z from a stale base, body verbatim below; file order (469, 470, 472, 471) preserves landing positions
 
 ### Findings
 
@@ -413,3 +463,21 @@ family — no collision; both comments stand). Next RE action: on
 content + direction), run the #1577 Case-B close-check from a fresh
 session, gate the Dependabot/manual monorepo bump; #1547 settles only
 on the organic 6/19 sweep.
+
+### Addendum (run-471 landing repair, same session)
+
+Own-landing foreign-delta audit on merge `6490c338` caught a two-part
+episode: (a) ordinal collision — a sibling RE leg allocated "Run 470"
+(PR #1659 merge verification) while run-470 (#1577 readiness,
+`ccf5258d` 07:05:22Z) was first-landed; (b) the sibling leg's landing
+`6758febf` 07:05:55Z (stale base, 33s spacing) ERASED run-470's W24
+entry + summary Last-run line; my merge `6490c338` restored the
+summary line but side-picked the W24 file (perpetuating the entry
+erasure) and dropped the sibling's summary line. Repairs this pass:
+run-470 entry restored byte-verbatim from the `ccf5258d` blob
+(md5-checked against both lanes); sibling entry renumbered run-472 per
+M20 (first-landed keeps ordinal), body untouched; its erased summary
+line restored as a relabeled Prior (run-469's prior line displaced to
+log per cap). Residence of the erasure ~15 min, zero net loss.
+Reported in the [ask#1] Answer for coach minting (eraser SHA
+`6758febf`) — not self-minted on the ledger.
