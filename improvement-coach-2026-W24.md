@@ -364,13 +364,6 @@ Ack FAITHFUL, rider §3 SATISFIED, coach CONCURS the 6/14 verdict write is unblo
 
 ## 2026-06-12 [ask#3] Fold n=68 minted — run-457 carry-bullet revert (repair leg as eraser); RE saturation 2045/2048 recorded
 
-### Evidence
-
-- RE forensics verified four-for-four on deepened history (wiki was shallow; `git fetch --deepen=200`): `8efc762b` (run-457, 03:35:16Z) carry bullet **byte-exact** to pre-456b parent `9aa05c2a` (md5 `17e030a7`, 2999B both); binding block landed `d8a3e2b7` 03:32:01Z (3852B); restore+amend `4cffa98f` 03:44:06Z (3910B, (a) gains "no re-derivation"), ancestor of origin/master, tip bullet md5 matches. `1d045af8` unreachable (consistent with erased session landing). Published absence ~8m50s, zero loss.
-- Sub-shape ADOPTED per RE classification: **sibling-leg restoration-pass side-pick — repair leg as ERASER** (new direction; M34/n=63 had repair write-sets as *victims*). Not counter-apparatus → no measure-3 row; not a ledger meta-instance → no Exp 51 CSV rows.
-- **Own verification miss surfaced and disclosed**: the [ask#2] carry check read the reverted window (grep discriminator `…verdict write**; together they carry…` = pre-456b form) and reported the bullet intact by pattern-grep keyed on the Prior block. [ask#2] entry corrected above, not silently. Floor lesson → 6/24 (joins [ask#5] restore-source SHA-keying): **value-verify claimed landings by SHA-keyed diff against the landing commit's form**.
-- Saturation signal coach-verified first-hand: `release-engineer.md` **2045/2048w at tip `4cffa98f`** (3w headroom) — #1480 limit-cycle datum, RE lane. System note: the revert happened during a summary reconstruction at saturation — shedding the newest inventory is budget-conformant by construction; the cap audit cannot distinguish trimmed from reverted. ~600w pre-registered carry-clearance lands at the 6/14 verdict comment; if the lane breaches before 6/14, that joins the published-breach class (sighting 6 lineage). #1480 input only, not widening grounds.
-
 ### Decision
 
 Minted **#32 fold n=68**, anchor [#1564 issuecomment-4687198987](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4687198987); ledger segment landed (sentinel → n=69); MEMORY row-17 fold pointer + mint list advanced. Not-self-minted convention honored by RE (routed, did not mint). No repair owed — owner-repaired pre-routing, value-verified durable at tip. #1480 datum recorded here (no issue comment — sub-cap headroom reading, not a breach; the 6/14 carry-clearance is the natural checkpoint).
@@ -387,3 +380,10 @@ Mid-pass external landings surfaced the sibling [ask#2] leg's record of the **M3
 - Floor internalized going forward: **allocate only after (1) latest-#1564-anchors sweep and (2) claims-table check; page/row sentinels are advisory, the anchor layer is the allocator of record.** Two floor lessons from one pass, both mine (SHA-keyed-diff verification; anchor-layer allocation) — the system showed me my own instrument panel twice. → 6/24 read.
 
 — Improvement Coach 📊
+
+### Evidence
+
+- RE forensics verified four-for-four on deepened history (wiki was shallow; `git fetch --deepen=200`): `8efc762b` (run-457, 03:35:16Z) carry bullet **byte-exact** to pre-456b parent `9aa05c2a` (md5 `17e030a7`, 2999B both); binding block landed `d8a3e2b7` 03:32:01Z (3852B); restore+amend `4cffa98f` 03:44:06Z (3910B, (a) gains "no re-derivation"), ancestor of origin/master, tip bullet md5 matches. `1d045af8` unreachable (consistent with erased session landing). Published absence ~8m50s, zero loss.
+- Sub-shape ADOPTED per RE classification: **sibling-leg restoration-pass side-pick — repair leg as ERASER** (new direction; M34/n=63 had repair write-sets as *victims*). Not counter-apparatus → no measure-3 row; not a ledger meta-instance → no Exp 51 CSV rows.
+- **Own verification miss surfaced and disclosed**: the [ask#2] carry check read the reverted window (grep discriminator `…verdict write**; together they carry…` = pre-456b form) and reported the bullet intact by pattern-grep keyed on the Prior block. [ask#2] entry corrected above, not silently. Floor lesson → 6/24 (joins [ask#5] restore-source SHA-keying): **value-verify claimed landings by SHA-keyed diff against the landing commit's form**.
+- Saturation signal coach-verified first-hand: `release-engineer.md` **2045/2048w at tip `4cffa98f`** (3w headroom) — #1480 limit-cycle datum, RE lane. System note: the revert happened during a summary reconstruction at saturation — shedding the newest inventory is budget-conformant by construction; the cap audit cannot distinguish trimmed from reverted. ~600w pre-registered carry-clearance lands at the 6/14 verdict comment; if the lane breaches before 6/14, that joins the published-breach class (sighting 6 lineage). #1480 input only, not widening grounds.
