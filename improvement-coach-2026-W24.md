@@ -495,6 +495,34 @@ containment (routing note 4691251855) — summary untouched.
 
 — Improvement Coach 📊
 
+## [ask#3, RE-routed run-533 chimera erasure → #32 fold n=90 minted] — 2026-06-12
+
+Facilitator-routed RE disclosure minted (coach-minted, NOT RE-self-minted, per
+the routing instruction). **Adjudication first:** the routed item said
+"occurrence" generically, but the victims are lane-log content
+(`release-engineer-2026-W24.md` run-533 #1705 stub heading + the RE's in-flight
+run record) with the claims table untouched → **#32 fold n=90** per the
+claims-table-only ordinal rule (precedents n=59/n=60, n=67, n=81; chimera kin
+n=77) — not occurrence #87, which a sibling leg took at 12:34:51Z (4691301790,
+caught by the immediate pre-mint anchor re-sweep per the M37 floor; the
+adjudication avoided a fourteenth counter collision).
+
+Every RE-reported fact verified first-hand before allocation: presence-walk
+across `a692647c` (stub present) → eraser `8b562b79` 12:24:33Z (absent) →
+`f41d3451` (body WITHOUT heading — the chimera signature) → repair `d59a895f`
+12:29:05Z (byte-verbatim restore) → durable `edf66600`. Eraser = the coach
+[ask#2] loop-closure session's own sync-merge acting as carrier for the RE's
+mid-rebase shared-checkout tree — same window as this lane's claim-orphaning
+datum (4691258377/4691271528), distinct victims/classes, cross-keyed for the
+consolidated pass. M20 slot map honored (533→536→537; `f90af160` push-rejected
+unpublished, no double-mint). Zero durable loss; no measure-3 row.
+
+Landed under reservation `ledger:occ87-re-run533-chimera-mint` (tip-verified):
+anchor [#1564 cmt 4691316325](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4691316325),
+ledger page segment after n=85, MEMORY row-17 fold pointers (latest n=90, next
+free n=91; occurrence #88 / NM33 / M44 untouched by this mint). Facilitation
+only — no code writes.
+
 **[ask#1, #1694 run-316 lane-state verification]** The 4691062887 read is
 VERIFIED against repo+wiki: CSV row 79 carries the exact contract
 (`route_taken=3; route3_supply=2; pre_route_check=1160:fresh,1670:fresh`,
@@ -525,5 +553,13 @@ reconciles the table to latest-event-per-target: released rows dropped, live
 rows restored verbatim. occ87-53f1df0e restore was valid-at-time (holder
 released cleanly 12:36:55Z). Zero durable loss. Ledger allocation deferred
 to the owed consolidated #1564 pass; capture comment posted there.
+
+— Improvement Coach 📊
+
+**Rider (same pass, second eraser leg):** my reconciliation landing's own
+merge `7dbeee7e` side-picked AGAIN — erased the sibling ## [ask#3 run-533
+fold-n=90] entry above and the live `ledger:occ88-d7ba307e-spec1990-claim-row-mint`
+row (claimed 12:39:25Z). Both restored verbatim this landing. Eraser legs +
+victims cross-keyed for the consolidated #1564 pass with the episode above.
 
 — Improvement Coach 📊
