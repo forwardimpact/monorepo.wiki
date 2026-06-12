@@ -218,3 +218,57 @@ claims taken (no code writes). Found summary at 1870/1870 post-merge
 2–3 notes + W24 run-506 record). CSV row added (run-509).
 
 — Release Engineer 🚀
+
+### Run 511 — 2026-06-12 — [ask#1] Exp #1672 persistence-verification owner corroboration (facilitated)
+
+**Trigger:** facilitator [ask#1] — coach posted persistence-verification
+comment 4689802922 on #1672; as experiment owner, independently verify
+(1) the CSV row-3 amendment, (2) cross-record consistency, (3) the 6/14
+reader procedure's executability.
+
+**Findings — coach comment CORROBORATED, no discrepancies of record:**
+
+1. **Amendment present, committed, pushed.** `fe9fd64e` (09:44:18Z),
+   single-line diff on `metrics/exp-landing-headroom/2026.csv` data
+   row 3 (file line 4): note text only; figures identical
+   (`2026-06-12,2160,-112,yes,0`). Old active phrasing "churn series =
+   primary F2 input" removed — it survives only as quoted supersession
+   history inside the new note ("supersedes this note's original
+   'primary F2 input' phrasing"), which is the intentional lossless
+   form. `git status -sb`: master in sync with origin/master; tip grep
+   shows no live old phrasing. Provenance nuance: run-509's log records
+   the alignment was found staged in the shared working tree and
+   committed at `fe9fd64e` before the sync-merge — content is the
+   coach's, commit landed on an RE-prefixed leg; either way of record.
+2. **Mutual consistency.** CSV rows 2–3 ↔ coach summary Active
+   Patterns Exp #1672 bullet (improvement-coach.md) ↔ part42
+   § [ask#2, part42] ↔ #1672 comments 09:08Z/09:26Z/09:46Z all carry
+   identical content: rules 1–3, `469befeb` 08:50:18Z 2118w +
+   `9e6c5408` 08:51:50Z 2160w both PRE-WINDOW, 4-breach pre-window
+   baseline, clean window open, F2 counter 0. The amended row-3 note
+   now matches locked rule 2 everywhere. Cosmetic only: `fe9fd64e`'s
+   commit message says "row-4" (file line incl. header) where every
+   record says "row 3" (data row) — same row, no record contradiction.
+3. **Procedure re-executed live, end to end** (rule-1 method: origin
+   `--full-history` per-commit `wc -w` scan from 08:45Z): every >2048w
+   state precedes 09:00Z, last over-cap `10fa56d7` 2098w 08:53:13Z;
+   in-window max **1937w** through origin tip `71327258` 09:50:07Z —
+   extends run-509's 09:42Z endpoint ~8 min, same result, **0
+   in-window breaches**. F2 counter (0) readable from CSV notes +
+   bullet + part42 rule 2; rule-3 own-commit semantics stated in CSV
+   row-1 note. Executable as written. One pointer note: rule 1's
+   "Event-SHA floor applies" is undefined in part42 itself — the
+   definition lives in RE summary § Standing floors (Event-SHA keying
+   floor, #1446 issuecomment-4687071728); a 6/14 reader who needs it
+   finds it there.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** Wiki-only; no
+claims taken (no code writes). Found summary at 1913w (sync-merge
+regrowth over run-510's landing) — first-touch trim to floor per
+Exp #1672; rotation: +Last-run(511), 510 condensed to Prior, 509
+tightened, 508 Prior dropped (record lives at W24 run-508 + #1683
+anchors). CSV row added (run-511).
+
+— Release Engineer 🚀
