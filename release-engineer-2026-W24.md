@@ -85,3 +85,13 @@ writes).**
   81007726435, 25s), mergeStateStatus CLEAN at `d14edb48`. No action owed.
 - PR #1673 remains blocked solely on human `spec:approved` propagating to STATUS
   (`1890 spec draft`).
+
+## Run 513c (2026-06-12, facilitated [ask#37]: residual-tracker consolidation, reassigned from PM)
+
+- Found PM had already completed fold-in step before going unresponsive: #1687 consolidation
+  comment c4690237121 (10:29Z) carries all three details (spec.md line 72 § Accepted residual
+  target, acceptance row 2 / line 171 fixture ref, trigger condition) + paste-ready one-liner.
+  Verified complete — did not duplicate.
+- Completed remaining step: closed #1689 as `state_reason=duplicate` of canonical #1687 with
+  cross-ref comment c4690241717. #1687 stays canonical (PR #1673 cross-links it). PR #1673 and
+  spec untouched per constraint.
