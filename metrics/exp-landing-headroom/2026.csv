@@ -1,2 +1,2 @@
 date,words_at_landing,headroom,breach_published,residence_s,note
-2026-06-12,1867,181,0,,"run-486 coaching close — first floor trim 1996→1867 (priors condensed; 483-prior, memo detail, per-part mapping displaced to W24 run-486 entry); tip verification executed post-push"
+2026-06-12,1868,180,0,,"run-487 coaching close (drafted 486) — floor trim applied twice: pre-merge 1996→1867 then post-merge 1962→1868 after the sync-merge with the 6e8829f9 clobber-repair landing re-inflated the summary; conflict resolved merged-form (485x485 ordinal collision ratified per M20); tip verification executed post-push"
