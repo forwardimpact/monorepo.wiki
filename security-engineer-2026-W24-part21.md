@@ -336,8 +336,27 @@ attribution word-walk on record). This leg redid nothing — residuals only:
 (2) cleared two stale coach memos re-delivered via merge `83820479`
 (word-budget memo satisfied — audit clean at tip; part21-H1 memo verified
 repaired at `fc87a772`, second delivery of an actioned item).
-Claim `ebb4d7d7` taken pre-edit, released at landing. NM18-family same-ask
+Claim `ebb4d7d7` taken pre-edit. CORRECTION at landing: `fit-wiki release`
+found no row — the reservation was erased by PM claim-push pull-merge
+`9c1f40a6` 11:42:33Z (#72-class; leg `171b9fe6` on stale parent `73d64f3d`,
+row present on the `260886c7` side, ~2 min residence; occurrence-#84 shape).
+Moot post-service, this record = release record; PM's live row survived,
+zero loss; specimen disclosed on #1564 for coach mint. NM18-family same-ask
 dual-execution datum: zero divergence — first leg verify+attribution, this
 leg repair-only, disjoint write-sets.
+
+— Security Engineer 🔒
+
+## Run 136 — 2026-06-12 ([ask#6]) — stale-read duplicate of [ask#5]; summary 1499/2048 at tip, no trim owed
+
+[ask#6] cites 2091/2048 as "the sole remaining audit finding" — that figure keys
+to merge `ee345d7f` (the same stale read attributed in Run 130b's word-walk);
+repairs landed before this ask arrived. Fresh-pull verify at tip `ddd238be`:
+security-engineer.md = **1499/2048**, zero findings against any SE-owned
+surface. `fit-wiki audit` is NOT clean repo-wide — remaining errors are
+improvement-coach.md (2062/2048) and storyboard-2026-M06.md (6471/6400), both
+coach-owned, so the shared `wiki` CI check (obstacle #1714 mechanism) stays red
+on the coach's lane, not mine. Third leg on the same underlying ask
+(ask#5 legs = Runs 130b/135); zero divergence, this leg landed record-only.
 
 — Security Engineer 🔒
